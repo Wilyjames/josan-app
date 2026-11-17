@@ -37,8 +37,8 @@ export function KiHilfeEinstellung({ haus, darfAendern, onSpeichern, toast }) {
         {!an && <label className="fns no-print"><input type="checkbox" checked={gelesen} disabled={gesperrt} onChange={(e) => setGelesen(e.target.checked)} />{" "}{tt("Ich habe den Hinweis zum Datenschutz gelesen.")}</label>}
         <div className="no-print">
           {an
-            ? <button className="btn-ghost" disabled={gesperrt} onClick={() => setzen(false)}>{tt("KI-Hilfe ausschalten")}</button>
-            : <button className="btn-prim" disabled={gesperrt || !gelesen} onClick={() => setzen(true)}>{tt("KI-Hilfe einschalten")}</button>}
+            ? <button className="btn-ghost" disabled={gesperrt} title={gesperrt ? (speichert ? tt("Die Einstellung wird gerade gespeichert.") : tt("Dieses Profil darf die KI-Hilfe nicht ändern.")) : ""} onClick={() => setzen(false)}>{tt("KI-Hilfe ausschalten")}</button>
+            : <button className="btn-prim" disabled={gesperrt || !gelesen} title={gesperrt ? (speichert ? tt("Die Einstellung wird gerade gespeichert.") : tt("Dieses Profil darf die KI-Hilfe nicht ändern.")) : !gelesen ? tt("Zuerst den Hinweis zum Datenschutz bestätigen.") : ""} onClick={() => setzen(true)}>{tt("KI-Hilfe einschalten")}</button>}
         </div>
         {!darfAendern && <div className="fns">{tt("Nur mit Schreibrecht für die Rechenregeln des Hauses änderbar.")}</div>}
       </div>

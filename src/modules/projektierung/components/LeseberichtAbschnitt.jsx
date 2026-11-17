@@ -103,12 +103,12 @@ export function LeseberichtAbschnitt({ dossier, plan, haus, nurLesen, toast, akt
         {kiAn && !nurLesen && <div className="no-print" data-anker="lesebericht-ki">
           <h4>{tt("KI-Hilfe (Vorschläge)")}</h4>
           <div className="hint">{tt("Die KI schlägt nur für unsichere oder nicht gefundene Angaben einen Wert vor. Jeder Vorschlag wird einzeln übernommen und im Verlauf des Dossiers vermerkt.")}</div>
-          <button className="btn-ghost" disabled={fragt || !seitenText} onClick={kiFragen}>{fragt ? tt("Die KI wird gefragt …") : tt("Vorschläge der KI holen")}</button>
+          <button className="btn-ghost" disabled={fragt || !seitenText} title={!seitenText ? tt("Der Text des Sicherungsplans liegt nur direkt nach dem Lesen der PDF-Datei vor.") : fragt ? tt("Die KI wird gerade gefragt.") : ""} onClick={kiFragen}>{fragt ? tt("Die KI wird gefragt …") : tt("Vorschläge der KI holen")}</button>
           {!seitenText && <div className="fns">{tt("Der Text des Sicherungsplans liegt nur direkt nach dem Lesen der PDF-Datei vor.")}</div>}
           {vorschlaege && vorschlaege.length === 0 && <div className="fns">{tt("Keine Vorschläge.")}</div>}
           {vorschlaege && vorschlaege.length > 0 && <table className="tbl"><tbody>{vorschlaege.map((v) => (
             <tr key={v.feld}><td>{v.feld}</td><td className="tnum">{String(v.wertVorschlag)}</td><td className="tnum">{v.seite ?? "–"}</td><td>{v.begruendung}</td>
-              <td><button className="linkbtn" disabled={!onDossier} onClick={() => uebernehmen(v)}>{tt("Übernehmen")}</button></td></tr>
+              <td><button className="linkbtn" disabled={!onDossier} title={!onDossier ? tt("Nur lesbar: Vorschläge können hier nicht übernommen werden.") : ""} onClick={() => uebernehmen(v)}>{tt("Übernehmen")}</button></td></tr>
           ))}</tbody></table>}
         </div>}
       </div>

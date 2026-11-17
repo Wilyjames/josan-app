@@ -31,7 +31,7 @@ export function BeispielWahl({ onWahl, beispiele = BEISPIELE }) {
               <div className="kl">{tt("Beispiel")} {i + 1} · <span className="tnum">{b.modell && b.modell.kopf ? b.modell.kopf.nummer : ""}</span></div>
               <div><strong>{tt(b.titel)}</strong></div>
               <div className="fns">{tt(b.zeigt)}</div>
-              <button type="button" className="btn-ghost no-print" data-anker={`projektierung-beispiel-${b.id}`} disabled={typeof onWahl !== "function"} onClick={() => waehlen(b)}>{tt("Beispiel öffnen")}</button>
+              <button type="button" className="btn-ghost no-print" data-anker={`projektierung-beispiel-${b.id}`} disabled={typeof onWahl !== "function"} title={typeof onWahl !== "function" ? tt("Das Beispiel wird hier nur gezeigt, es lässt sich an dieser Stelle nicht öffnen.") : ""} onClick={() => waehlen(b)}>{tt("Beispiel öffnen")}</button>
             </div>
           ))}
         </div>

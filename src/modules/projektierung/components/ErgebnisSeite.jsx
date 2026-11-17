@@ -84,10 +84,10 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
           {eintrag && (eintrag.betriebsstelle || eintrag.strecke) ? <span className="pj-zf-ort">{[eintrag.betriebsstelle, eintrag.strecke].filter(Boolean).join(" · ")}</span> : null}
         </div>
         <div className="pj-laden no-print">
-          <button type="button" className="btn-prim pj-haupt pj-laden-knopf" data-anker="projektierung-herunterladen" disabled={Boolean(laeuft)} onClick={dossierLaden}>
+          <button type="button" className="btn-prim pj-haupt pj-laden-knopf" data-anker="projektierung-herunterladen" disabled={Boolean(laeuft)} title={laeuft ? tt("Ein PDF wird gerade erzeugt.") : ""} onClick={dossierLaden}>
             <Zeichen art="herunter" />{laeuft === "dossier" ? tt("Das Dossier wird erzeugt …") : tt("Projektierung herunterladen (PDF)")}</button>
           <span className="pj-laden-unter">{tt("Ein PDF mit allem: Projektierungsblatt, Zeichnung, Stückliste, Personal, Material, Hinweise.")}</span>
-          {blaetter.length > 0 && <button type="button" className="pj-knopf herunter" data-anker="projektierung-blatt-herunterladen" disabled={Boolean(laeuft)} onClick={() => blattLaden(false)}>{tt("Nur das Projektierungsblatt")}</button>}
+          {blaetter.length > 0 && <button type="button" className="pj-knopf herunter" data-anker="projektierung-blatt-herunterladen" disabled={Boolean(laeuft)} title={laeuft ? tt("Ein PDF wird gerade erzeugt.") : ""} onClick={() => blattLaden(false)}>{tt("Nur das Projektierungsblatt")}</button>}
         </div>
       </div>
       <dl className="pj-zf-zahlen">
