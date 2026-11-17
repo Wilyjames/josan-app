@@ -224,7 +224,10 @@ describe("banc congés · nicht erfasst · garde de source (les écrans lisent l
     expect(VB).not.toMatch(/urlaubsAnspruchStandard\(m\)/);
     expect(lis("../../maDesign2/stunden/Stunden.jsx")).toContain("const std = urlaubAnspruchStandardFest(ma || {}, kontoRoh.jahr);");   // P1 P54 (d1), delta M5 (2xnd · 1) : la garde est la MÊME — l'écran passe toujours par `…Fest` — ; seule l'écriture a gagné l'ANNÉE DU COMPTE
     expect(lis("../../abwesenheit/useUrlaubVorschau.js")).toContain("standard: m ? urlaubAnspruchStandardFest(m, konto && konto.jahr) : null");   // P1 P54 (d1), delta M5 (2xnd · 1) : la garde est la MÊME — l'écran passe toujours par `…Fest` — ; seule l'écriture a gagné l'ANNÉE DU COMPTE
-    expect(lis("../../abwesenheit/resturlaub.js"), "P1 P54 (d1), delta M5 (2xnd · 6) : ce lecteur-là aussi passe désormais par la porte").toContain("urlaubAnspruchStandardFest(m, k.jahr)");
+    const RU = lis("../../abwesenheit/resturlaub.js");
+    expect(RU, "P1 P54 (d1), delta M5 (2xnd · 6) : ALLUMÉ, ce lecteur-là aussi passe par la porte").toContain("urlaubAnspruchStandardFest(m, k.jahr)");
+    expect(RU, "CORRECTION M5 (1gag) : ÉTEINT, la ligne d'hier mot pour mot — la prod ne bouge pas au déploiement").toContain("urlaubsAnspruchStandard(m, k.jahr)");
+    expect(RU, "et c'est bien la clé du lot qui sépare les deux").toContain("urlaubRegelAn() ?");
     const B5 = lis("../../lohn/components/AbwesenheitHinweise.jsx");
     expect(B5.split("\n")[18]).toBe('export const UNBEZAHLT_KUERZUNG_TEXT = "Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit";');
     expect(B5).toContain("tt(URLAUB_NICHT_ERFASST)");
