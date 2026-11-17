@@ -11,7 +11,7 @@
 //  modules/ln/lnDrehen.js : une Fassung neuve, l'ancienne reste rangée).
 //  `LnDrehKnopf` : le même outil derrière un bouton, pour un aperçu posé à côté.
 // ============================================================
-import { useEffect, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -57,7 +57,7 @@ export function LnDrehAnsicht({ file, fileId, name, baustelle = "", onClose, onG
     try {
       setEntwurf(istPdf ? await pdfDrehen(basis.data, neu) : await bildDrehen(basis.data, neu[1] || 0));
       setSchritte(neu);
-    } catch (e) { setFehler(tt((e && e.message) || "Drehen nicht möglich")); }
+    } catch (e) { setFehler(klartextBreit(tt((e && e.message) || "Drehen nicht möglich"))); }
     finally { setLaeuft(false); }
   };
   const drehe = (nummern, grad) => {
@@ -75,7 +75,7 @@ export function LnDrehAnsicht({ file, fileId, name, baustelle = "", onClose, onG
       try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* l'écran se relira au prochain passage */ }
       if (toast) toast(tt("Drehung gespeichert — die vorherige Fassung bleibt erhalten."));
       if (onGedreht) onGedreht({ ...r.datei, name: titel, fileId: r.dateiId });
-    } catch (e) { setFehler(tt((e && e.message) || "Speichern nicht möglich")); }
+    } catch (e) { setFehler(klartextBreit(tt((e && e.message) || "Speichern nicht möglich"))); }
     finally { setLaeuft(false); }
   };
 

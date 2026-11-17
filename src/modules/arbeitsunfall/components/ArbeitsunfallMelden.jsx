@@ -112,7 +112,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
                 const d = e.target.files && e.target.files[0]; setFehler(null);
                 if (!d) return setFoto(null);
                 try { setFoto(await prepFile(d, 1600, { erlaubt: ["image/"] })); }
-                catch (x) { setFoto(null); setFehler({ feld: "au-foto", text: (x && x.message) || tt("Datei konnte nicht gelesen werden") }); }
+                catch (x) { setFoto(null); setFehler({ feld: "au-foto", text: klartextBreit((x && x.message) || tt("Datei konnte nicht gelesen werden")) }); }
               }} />
               {foto && <small data-anker="arbeitsunfall.foto-name">{foto.name}</small>}</label>}
           </div>
