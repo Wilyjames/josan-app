@@ -2059,3 +2059,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:42:55Z · PROD hf/1122 e0844d2522 : carte prod-apres-HF1122-M6.json = attendue octet par octet (842, 62ca571b00d8).
 - 10:57:58Z · HF11 bbb3ff2b20 NON CONFORME : mq2-emo (🏁 retiré, liste gelée) + mq2-generator-regen (ma-app.js édité à la main, sortie de générateur).
 - 11:39:03Z · hf/1123p 8ffabcc619 CONFORME prod AUS et AN ((a) 97/97 ; (b) rouges = clauses « éteinte par défaut » + artefacts ; globaux 0 neuf ; carte 850 fb972fdf2930) ; R9 écritures indirect.
+- 11:51:18Z · PROD hf/1123p 8ffabcc619 clés AUS : carte prod-apres-HF1123p-M6.json = attendue HF1118 octet par octet (842, 62ca). Passe styles 8ffa : 1 rouge (v10.loi, hérité).
