@@ -33,11 +33,11 @@ import { clean, euro } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY, kraftstoffRepository } from "./repository.js";
-import { belegFehlt } from "./logic.js"; import { motivPflichtAn } from "./motivPflicht.js";
+import { belegFehlt } from "./logic.js"; import { motivPflichtAn } from "./motivPflicht.js"; import { FAHRT_MOTIVE } from "./verbrauchSchaetzung.js";
 
 export const NACHTRAEGLICH_SCHALTER = "kraftstoff:ma_nachtraeglich";
 export const NOTFALL_TITEL = "Nachträgliche Tankung — zu prüfen";
-export const AUS_TEXT = "Diese Funktion ist noch nicht freigeschaltet";
+export const AUS_TEXT = "Diese Funktion ist noch nicht freigeschaltet"; export const NOTFALL_MOTIV_TEXT = "Grund aus der Liste wählen (Materialabholung, Werkstatt, Fahrt für das Büro, Sonstiges)"; /** HF7 v2 (17.11) : le motif de la liste fermée, choisi par le Mitarbeiter dans le formulaire ; "" = il vaut. */ export const notfallMotivFehler = (motiv) => (FAHRT_MOTIVE.some((m) => m.id === motiv) ? "" : NOTFALL_MOTIV_TEXT);
 
 /** L'interrupteur : « ein » seulement. */
 export function nachtraeglichAn(karte = null) {
@@ -86,7 +86,7 @@ const torAus = (karte) => { if (!nachtraeglichAn(karte)) throw new Error(AUS_TEX
 /** ① La Notfall-Tankung. `eingabe` = { maId, name, betrag, liter, grund, dateiIds, getanktAm, clientRequestId }. */
 export async function notfallEinreichen(eingabe = {}, { karte = null, einreichen = null } = {}) {
   torAus(karte);
-  const f = notfallFehler(eingabe);
+  const f = notfallFehler(eingabe) || (eingabe.motiv ? notfallMotivFehler(eingabe.motiv) : "");
   if (f) throw new Error(f);
   const betrag = rund2(zahl(eingabe.betrag));
   const liter = rund2(zahl(eingabe.liter));
@@ -95,7 +95,7 @@ export async function notfallEinreichen(eingabe = {}, { karte = null, einreichen
     maId: eingabe.maId, name: eingabe.name,
     clientRequestId: eingabe.clientRequestId || null,
     schichtId: null, besonderheit: true,
-    besonderheitGrund: "Notfall-Tankung: " + grund, grund, ...(motivPflichtAn() ? { motiv: "sonstiges" } : {}),   // HF7 (17.11) : sous kraftstoff:motiv_pflicht, la porte (motivPflicht.js) et le serveur refusaient TOUTE Notfall-Tankung, déposée sans motif par un écran qui n'a pas la liste ; elle porte « sonstiges », dont le mot obligatoire est besonderheitGrund. AUS : la demande d'hier. Banc : src/__tests__/hf7/hf7-notfall-tankung-motiv-pflicht.test.js
+    besonderheitGrund: "Notfall-Tankung: " + grund, grund, ...(eingabe.motiv ? { motiv: eingabe.motiv } : motivPflichtAn() ? { motiv: "sonstiges" } : {}),   // HF7 (17.11) : sous kraftstoff:motiv_pflicht, la porte (motivPflicht.js) et le serveur refusaient TOUTE Notfall-Tankung, déposée sans motif par un écran qui n'avait pas la liste. v2 : le formulaire a la liste, le motif envoyé est celui que le Mitarbeiter a choisi ; « sonstiges » n'est plus que le filet d'un appel sans motif. Banc : src/__tests__/hf7/hf7-notfall-tankung-motiv-pflicht.test.js
     betragVorschlag: betrag,
     // le ticket est la pièce jointe de la demande (n°139, `dateiIds`) : la garde du Leitstand « ouvrir avant de décider » le compte
     dateiId: (eingabe.dateiIds || []).filter(Boolean)[0], dateiIds: (eingabe.dateiIds || []).filter(Boolean),

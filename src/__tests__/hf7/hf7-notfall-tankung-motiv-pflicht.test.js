@@ -25,7 +25,9 @@ S.setDemo(true);
 const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { _readFromFuerBank } = await import("../../data/backendFlag.js");
 const { FUELREQ_KEY } = await import("../../modules/kraftstoff/repository.js");
-const { notfallEinreichen, NOTFALL_TITEL } = await import("../../modules/kraftstoff/maNachtraeglich.js");
+const { notfallEinreichen, NOTFALL_TITEL, notfallMotivFehler, NOTFALL_MOTIV_TEXT } = await import("../../modules/kraftstoff/maNachtraeglich.js");
+const { readFileSync } = await import("node:fs");
+const FORM = readFileSync("src/modules/maB3/TankNachtraeglich.jsx", "utf8");
 const { MOTIV_PFLICHT_TEXT } = await import("../../modules/kraftstoff/motivPflicht.js");
 const { motivFehler } = await import("../../modules/kraftstoff/verbrauchSchaetzung.js");
 
@@ -97,5 +99,55 @@ describe("HF7 · ce qui ne change pas", () => {
     const { kraftstoffRepository } = await import("../../modules/kraftstoff/repository.js");
     await expect(kraftstoffRepository.einreichen({ maId: "ma-hf7", name: "Anna Beispiel", besonderheit: true,
       besonderheitGrund: "Fahrt", schichtId: null, startAdresse: "A", zielAdresse: "B" })).rejects.toThrow(MOTIV_PFLICHT_TEXT);
+  });
+});
+
+// ============================================================
+//  HF7 v2 (17.11, le propriétaire précise : « il n'y a pas de Grund à sélectionner, et l'Anfrage n'arrive
+//  jamais ») — LE FORMULAIRE REÇOIT LA LISTE DES MOTIFS de la demande ordinaire (FAHRT_MOTIVE), en choix
+//  OBLIGATOIRE ; le motif envoyé est celui que le Mitarbeiter a choisi ; son texte libre reste.
+//  Le motif automatique (« sonstiges ») ne reste que le filet de la porte, pour un appel sans motif.
+// ============================================================
+describe("HF7 v2 · le Mitarbeiter choisit son Grund", () => {
+  it("le Grund choisi est celui qui arrive dans le dépôt (vrai repository), les deux clés allumées", async () => {
+    karte(true);
+    for (const motiv of ["materialabholung", "werkstatt", "buero", "sonstiges"]) {
+      const r = await versuch({ ...NOTFALL, motiv, clientRequestId: "ks-notfall:hf7-" + motiv });
+      expect(r.fehler, motiv).toBeUndefined();
+    }
+    const alle = await anfragen();
+    expect(alle.map((a) => a.motiv)).toEqual(["materialabholung", "werkstatt", "buero", "sonstiges"]);
+    expect(alle.every((a) => a.status === "eingereicht" && a.nachtraeglich && a.besonderheitGrund === "Notfall-Tankung: " + NOTFALL.grund)).toBe(true);
+    expect(alle.every((a) => motivFehler(a) === null)).toBe(true);
+  });
+  it("le Grund choisi arrive aussi quand motiv_pflicht est AUS", async () => {
+    karte(false);
+    await versuch({ ...NOTFALL, motiv: "werkstatt" });
+    expect((await anfragen())[0].motiv).toBe("werkstatt");
+  });
+  it("un Grund hors de la liste est refusé avec sa raison, rien n'est déposé", async () => {
+    karte(true);
+    expect((await versuch({ ...NOTFALL, motiv: "urlaub" })).fehler).toBe(NOTFALL_MOTIV_TEXT);
+    expect(await anfragen()).toEqual([]);
+  });
+  it("aucun Grund : le formulaire refuse avec la raison (le bouton reste fermé et la dit)", () => {
+    expect(notfallMotivFehler("")).toBe(NOTFALL_MOTIV_TEXT);
+    expect(notfallMotivFehler(undefined)).toBe(NOTFALL_MOTIV_TEXT);
+    expect(notfallMotivFehler("werkstatt")).toBe("");
+    expect(NOTFALL_MOTIV_TEXT).toBe("Grund aus der Liste wählen (Materialabholung, Werkstatt, Fahrt für das Büro, Sonstiges)");
+    expect(FORM).toContain('const fehler = notfallFehler({ dateiIds: fotos.map((_, i) => "f" + i), betrag, liter, grund }) || notfallMotivFehler(motiv);');
+    expect(FORM).toMatch(/data-a="tkNotfallSenden" disabled=\{busy \|\| !!fehler\} title=\{busy \? tt\("Wird gerade gesendet"\) : fehler \? tt\(fehler\) : undefined\}/);
+    expect(FORM).toContain('{fehler && <p className="mx-nk-h" data-t04="fehlt">{tt(fehler)}</p>}');
+  });
+  it("le formulaire porte la liste de la maison, par JosanWahl (pas de liste native), et envoie le choix", () => {
+    expect(FORM).toContain('import JosanWahl from "../gemeinsam/JosanWahl.jsx"');
+    expect(FORM).toContain('import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js"');
+    expect(FORM).toMatch(/<JosanWahl[^>]*data-t04="motiv"/);
+    expect(FORM).toContain("FAHRT_MOTIVE.map((m) => <option key={m.id} value={m.id}>{tt(m.wort)}</option>)");
+    expect(FORM).not.toMatch(/<select/);
+    expect(FORM).toMatch(/await einreichen\(\{[^}]*\bmotiv\b/);
+  });
+  it("un refus de la porte ou du serveur se dit toujours : le toast d'erreur est là", () => {
+    expect(FORM).toMatch(/await einreichen\([\s\S]*?\} catch \(err\) \{ toast && toast\(tt\(err\.message\), "err"\); \}/);
   });
 });
