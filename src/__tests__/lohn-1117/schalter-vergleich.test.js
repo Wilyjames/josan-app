@@ -6,7 +6,7 @@ import fs from "node:fs";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../../lib/woche.js";
-import { schalterVergleich, schalterVergleichCsv, RECHEN_SCHALTER } from "../../../scripts/lohn/schalter-vergleich.js";
+import { schalterVergleich, schalterVergleichCsv, uezVergleich, RECHEN_SCHALTER } from "../../../scripts/lohn/schalter-vergleich.js";
 
 const NACHT = { id: "sv-nacht", name: "SV-Nacht", vertrag: "vollzeit_168" };
 const TAG = { id: "sv-tag", name: "SV-Tag", vertrag: "vollzeit_168" };
@@ -60,6 +60,35 @@ describe("Messwerkzeug Schalter-Vergleich (erfundene Welt)", () => {
   });
 });
 
+describe("Messwerkzeug : die ÜZ-Regel als Wochentag-Regel (erfundene Welt)", () => {
+  // die Regeln wie im Befund : « Überstundenzuschlag » Typ tag, Mo–So, 25 %, ab 01.09.2026 — und die LN-Version nach 8 h, gleiches Datum
+  const REGELN = [
+    { id: "z-sa", typ: "tag", name: "Überstundenzuschlag", von: "", bis: "", proz: 25, tage: [0, 1, 2, 3, 4, 5, 6], aktiv: true, gueltigAb: "2026-09-01" },
+    { id: "ln-z-uez", typ: "ueberstunden", name: "Überstundenzuschlag", von: "", bis: "", proz: 25, tage: [], aktiv: true, gueltigAb: "2026-09-01", herkunft: "ln-abgleich", referenzStunden: 8 },
+  ];
+  const K2 = { ...KEYS, "state:lohnsaetze": { loehne: KEYS["app:stammdaten"].loehne, zuschlaege: { regeln: REGELN, feiertage: [] } } };
+  const u = uezVergleich({ keys: K2, karte: {}, monate: MONATE, heute: "2026-11-17", ab: "2026-10-01" });
+  it("die falsche Regel wird gefunden ; umgewandelt ab 01.10. : September bleibt, Oktober verliert den Zuschlag auf die ersten 8 h", () => {
+    expect([u.gefunden, u.ab]).toEqual([1, "2026-10-01"]);
+    expect([u.umgewandelt["2026-09"].betroffen, u.umgewandelt["2026-09"].brutto]).toEqual([0, 0]);
+    const okt = u.umgewandelt["2026-10"];
+    expect(okt.betroffen).toBe(2);
+    expect(okt.zuschlaege).toBeLessThan(0);
+    expect([okt.grundlohn, okt.stunden]).toEqual([0, 0]);
+    expect(okt.brutto).toBe(okt.zuschlaege);
+  });
+  it("« Wochentag-Regel aus » wirkt auch auf den September (die LN-Version nach 8 h gilt dann ab 01.09.)", () => {
+    expect(u.aus["2026-09"].betroffen).toBe(2);
+    expect(u.aus["2026-09"].zuschlaege).toBeLessThan(0);
+    expect(u.aus["2026-10"].zuschlaege).toBe(u.umgewandelt["2026-10"].zuschlaege);
+  });
+  it("ein Datum, an dem schon eine Version steht, wird als Fehler der App genannt, nicht gerechnet ; ohne falsche Regel : nichts", () => {
+    expect(uezVergleich({ keys: K2, karte: {}, monate: MONATE, heute: "2026-11-17", ab: "2026-09-01" }).umgewandelt).toMatch(/^fehler: .*schon eine Version/);
+    expect(uezVergleich({ keys: KEYS, karte: {}, monate: MONATE, heute: "2026-11-17" }).gefunden).toBe(0);
+    expect(schalterVergleichCsv({ ...schalterVergleich({ keys: K2, karte: {}, monate: MONATE, heute: "2026-11-17", schalter: [] }), uez: u })).toMatch(/ÜZ-REGEL umgewandelt ab 2026-10-01;2026-10;2;2;/);
+  });
+});
+
 const SICHERUNG = process.env.LOHN_SV_SICHERUNG, AUS = process.env.LOHN_SV_AUS;
 describe.skipIf(!SICHERUNG || !AUS)("Messlauf auf einer echten Sicherung (nur Summen, Dateien außerhalb des Dépôts)", () => {
   it("rechnet und schreibt die Tafel", () => {
@@ -67,6 +96,8 @@ describe.skipIf(!SICHERUNG || !AUS)("Messlauf auf einer echten Sicherung (nur Su
     const karte = process.env.LOHN_SV_KARTE ? JSON.parse(fs.readFileSync(process.env.LOHN_SV_KARTE, "utf8")) : {};
     const monate = String(process.env.LOHN_SV_MONATE || "2026-10,2026-11").split(",").map((s) => s.trim()).filter(Boolean);
     const erg = schalterVergleich({ keys: roh && roh.keys ? roh.keys : roh, karte, monate, heute: process.env.LOHN_SV_BIS || null });
+    const k = roh && roh.keys ? roh.keys : roh;
+    erg.uez = uezVergleich({ keys: k, karte, monate, heute: process.env.LOHN_SV_BIS || null, ab: process.env.LOHN_SV_UEZ_AB || null });
     fs.writeFileSync(AUS, schalterVergleichCsv(erg) + "\nGRENZEN\n" + erg.grenzen.join("\n") + "\n");
     expect(erg.monate).toEqual(monate);
   }, 600_000);
