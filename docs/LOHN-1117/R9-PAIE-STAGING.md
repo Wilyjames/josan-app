@@ -1,4 +1,4 @@
-# R9 paie — staging — chaîne Lohn du 17.11.2026 (B1 → B1e, NZ, FZ, UP, D1)
+# R9 paie — staging — chaîne Lohn du 17.11.2026 (B1 → B1e, NZ, FZ, A4, UP, C2, B3, D1)
 
 Joué par M6 au **staging**, après la pose de hf/1125. Rien en production. Aucune écriture SQL de paie : les données d'essai se créent **par l'application**. Seule la ligne `app_config.read_from` change (les clés).
 Personnes et montants **inventés** ; ne noter dans le bus que des écarts et des noms de champs.
@@ -6,7 +6,7 @@ Personnes et montants **inventés** ; ne noter dans le bus que des écarts et de
 ## 0. Préparation (une fois)
 
 Mois d'essai : **octobre 2026** (les règles NZ et FZ valent dès le 01.10.2026 ; le 03.10 est un férié national, un samedi). Témoin : **septembre 2026**.
-Vérifier d'abord : les six clés ci-dessous sont **absentes** de `read_from` ; octobre et septembre ne sont pas clos (Lohn-Monat et Büro).
+Vérifier d'abord : les neuf clés ci-dessous sont **absentes** de `read_from` ; octobre et septembre ne sont pas clos (Lohn-Monat et Büro).
 Noter l'état de `lohn:feiertag_stundengenau`, `lohn:entscheide_1111_nz6h`, `lohn:einstellungen` (attendus comme en prod : an / an / ein).
 
 Créer par l'app (Stammdaten, Planung, Anträge, Lohn › Büro) :
@@ -18,6 +18,9 @@ Créer par l'app (Stammdaten, Planung, Anträge, Lohn › Büro) :
 | P3 | « Probe Urlaub » | Vollzeit, chantier | 20 €/h | Urlaub accordé 12.–16.10 ; Schicht mer. 14.10 07:00–15:30, **pointée** (Ist saisie), constat de Durchführung **laissé ouvert** |
 | P4 | « Probe Teilzeit » | Teilzeit, chantier | 20 €/h | un jour UP (unproduktiv) le jeu. 22.10, **sans** heures tapées |
 | P5 | « Probe Büro » | Vollzeit, Büro, Stundenlohn | 20 €/h | Urlaub accordé 12.–16.10 ; Schicht de chantier mer. 14.10 07:00–15:30, bestätigt et pointée |
+| P2c | « Probe Früh » | Vollzeit, chantier | 20 €/h | Schicht planifiée sam. 03.10 00:00–08:00, **pointée 23:50–08:00** (arrivé 10 min avant minuit, la veille) |
+| P7 | « Probe Doppel » | Vollzeit, chantier | 20 €/h | lun. 19.10 : posée sur **deux lignes du même Kasten** (deux fonctions), 07:00–15:00 ; relevé 07:00–12:00 sur la première ligne |
+| P8 | « Probe Teilurlaub » | Teilzeit, chantier | 20 €/h | décembre 2026 : Urlaub accordé 21.–31.12 (le ven. 25.12 est férié) ; le même cas avec un Minijob (P8b) |
 | P6 | « Probe AZK » | Vollzeit, chantier, AZK | 20 €/h | septembre : une Schicht dont un Zeitbefund change les heures ; octobre : une Schicht ordinaire |
 
 Toutes les Schichten : bestätigt (la paie ne compte que celles-là). Faire une **Sicherung** (export) du staging : c'est le point de retour.
@@ -39,6 +42,11 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 - P2, Schicht du 02.10 21:00–06:00 : FZ **> 0 → 0** (elle commence la veille).
 - Passe devant `lohn:feiertag_stundengenau` allumé. Septembre et les jours ordinaires : inchangés.
 
+### 2.2b `lohn:fz_beginn_plantag_1117` (A4 : le jour de début est celui du plan) — après 2.2
+- P2c, Schicht planifiée le 03.10 00:00–08:00, pointée 23:50 la veille : FZ **0 h → toute la Schicht pointée** (≥ 7,5 h).
+- Contre-épreuve : une Schicht planifiée le 02.10 23:30, pointée en retard à 00:05 : FZ **toute la Schicht → 0 h** (comme le ponctuel).
+- Sans pointage décalé d'un jour (P2) : inchangé.
+
 ### 2.3 UP Teilzeit — pas de clé : réglage daté `up.teilzeit.stunden` (Lohn › Einstellungen, fiche A20)
 - Sans version enregistrée : P4, jour UP = **8 h** (comme avant).
 - Enregistrer par l'app la valeur **6**, valable dès le 01.10.2026 → P4, jour UP du 22.10 = **6 h**. Un jour UP de septembre : 8 h. Un Vollzeit : 8 h. Des heures tapées sur l'entrée l'emportent toujours.
@@ -55,6 +63,17 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 - **Clore le mois Büro d'octobre** au staging : la photo porte 4 jours / 640 € (égale à l'écran). Mesurer la durée de la clôture (la photo relit tout le plan) et la noter.
 - Éteindre la clé : l'écran revient à 5 jours ; le mois clos garde sa photo.
 
+### 2.5b `lohn:doppelzeile_einmal_1117` (C2 : deux lignes du même Kasten, payée une fois)
+- P7, 19.10 : Lohn-Monat **2 lignes → 1 ligne**, heures **celles du relevé seul** (5 h, 100 € de Grundlohn au lieu des deux lignes additionnées).
+- Prüfassistent : l'alerte « Doppelte Stunden am selben Tag » (haute) **reste affichée**, avec le relevé ; elle disparaît seulement quand la seconde ligne est retirée du plan. C'est voulu : la clôture attend la correction du plan.
+- Nachweis PDF et AZK de P7 : une seule ligne ce jour-là. Les autres personnes du Kasten : identiques.
+- Connu, hors lot : l'ancienne impression Lohnabrechnung (App.jsx) compte encore les deux lignes.
+
+### 2.5c `lohn:feiertag_im_urlaub_1117` (B3 : un férié dans un congé est un Feiertag) — mois d'essai : décembre 2026
+- P8 (Teilzeit) : Urlaub de décembre **9 jours → 8 jours** (= le compte de congés) ; le 25.12 devient **Feiertag** ; heures et euros du mois **inchangés**.
+- P8b (Minijob) : même règle, même argent.
+- Export DATEV : la ligne du 25.12 passe de la Lohnart Urlaub à la Lohnart Feiertag. Un Vollzeit avec le même congé : identique avant/après.
+
 ### 2.6 `lohn:azk_kette_befund_1117` (D1, déjà en prod, encore AUS)
 - P6 : le report AZK de septembre vers octobre suit les heures **du Zeitbefund** (comme le Lohn-Monat de septembre) et non les heures du plan. Écart attendu = l'écart du Zeitbefund, ni plus ni moins. Lohn-Monat de septembre : inchangé.
 
@@ -62,7 +81,7 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 
 1. P1–P6 : chaque valeur = relevé « avant » + les seuls écarts listés en 2.1–2.6.
 2. Une personne inventée **sans aucun cas** (Vollzeit, postes de jour, ni férié ni Urlaub) : identique au centime avant/après.
-3. Export DATEV d'octobre : mêmes lignes qu'avant, sauf NZ (P1), FZ (P2), Urlaub (P3, P5), UP (P4).
+3. Export DATEV d'octobre : mêmes lignes qu'avant, sauf NZ (P1), FZ (P2, P2c), Urlaub (P3, P5, P8), UP (P4), la seconde ligne de P7.
 4. Lohnbuch (Dokumentation) = écran Lohn-Monat pour P1–P4.
 5. Recharger avec un second navigateur : mêmes chiffres (la clé est lue à l'ouverture).
 
@@ -76,4 +95,4 @@ Tous les écarts constatés sont dans la liste, aucun autre ; le retour arrière
 
 ## Hors de ce R9 (pas encore corrigé)
 
-A4 (FZ qui bascule autour de minuit quand le pointage déplace le premier jour), postes non bestätigt avec Istzeit, Istzeit saisie avec la fin décalée de la pause, jours Büro d'octobre : en attente de la décision du propriétaire. VMA 25 € Büro / 8 € chantier : réglage de l'app (Lohn › Konditionen), posé par le propriétaire.
+Postes non bestätigt avec Istzeit, Istzeit saisie avec la fin décalée de la pause, jours Büro d'octobre : en attente de la décision du propriétaire. VMA 25 € Büro / 8 € chantier : réglage de l'app (Lohn › Konditionen), posé par le propriétaire.
