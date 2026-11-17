@@ -30,7 +30,7 @@ export function statusMapMitIst(statusMap, ist) {
   for (const [k, rec] of Object.entries(ist)) {
     if (!istFreigegeben(rec)) continue;
     const alt = statusMap.get(k);
-    if (alt && alt.st === "bestaetigt") continue;
+    if (alt && alt.st !== "offen") continue;   // Entscheid M6 17.11. 15:13Z : nur « offen » (oder kein Stand) wird gehoben — eine Ablehnung, ein Mensch, gewinnt
     if (!out) out = new Map(statusMap);
     out.set(k, { ...(alt || {}), st: "bestaetigt", durchIst: true });
   }
@@ -55,9 +55,14 @@ export function statusMapMitAbrechnung(statusMap, zeitbefunde) {
     const o = zb && zb.ort, a = zb ? abrechnungVon(zb) : null;
     if (!o || !o.weekTag || o.bi == null || o.d == null || o.pi == null || !a || !Number.isInteger(a.minuten) || a.minuten < 0) continue;
     const k = `${o.weekTag}_${o.bi}_${o.d}_${o.pi}`, alt = statusMap.get(k);
-    if (alt && alt.st === "bestaetigt") continue;
+    if (alt && alt.st !== "offen") continue;   // nur « offen » (oder kein Stand) : die Ablehnung eines Menschen gewinnt
     if (!out) out = new Map(statusMap);
     out.set(k, { ...(alt || {}), st: "bestaetigt", durchAbrechnung: true });
   }
   return out || statusMap;
 }
+
+/** Entscheid M6 (17.11. 15:13Z) : die abgelehnte Schicht mit zählender Istzeit bleibt abgelehnt — und wird dem Lohn
+ *  im Prüfassistenten gemeldet (« abgelehnt, aber Istzeit freigegeben »), damit er in der App entscheidet. Nur unter
+ *  einem der beiden Schalter. */
+export function refusSignalAn() { return istGiltAn() || abrechnungGiltAn(); }

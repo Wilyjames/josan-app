@@ -41,6 +41,22 @@ describe("C1 · décompte du Lohn-Manager sur une Schicht non « bestätigt »",
     expect(statusMapMitAbrechnung(schon, befund([ABR]))).toBe(schon);
     expect(statusMapMitAbrechnung(null, befund([ABR]))).toBe(null);
   });
+  it("AN : le contrôle des minutes — un décompte négatif ou non entier ne confirme pas", () => {
+    lohnEntscheidSetzen(ABRECHNUNG_GILT_SCHALTER, true);
+    const roh = offen();
+    for (const minuten of [-30, -1, 12.5, 0.5, null, NaN, undefined, "abc"])
+      expect(statusMapMitAbrechnung(roh, befund([{ ...ABR, minuten }])), String(minuten)).toBe(roh);
+    expect(statusMapMitAbrechnung(roh, befund([{ ...ABR, minuten: 0 }])).get(e.id)).toMatchObject({ st: "bestaetigt", durchAbrechnung: true });
+  });
+  it("AN : LE REFUS D'UN HUMAIN GAGNE — « abgelehnt » avec un décompte reste refusé, hors paie, et signalé", () => {
+    lohnEntscheidSetzen(ABRECHNUNG_GILT_SCHALTER, true);
+    const z = befund([ABR]), refus = new Map([[e.id, { st: "abgelehnt", grund: "erfunden" }]]);
+    expect(statusMapMitAbrechnung(refus, z)).toBe(refus);
+    const res = monat(z, refus);
+    expect(res.rows).toEqual([]);
+    expect(res.abgelehntMitIst.map((x) => x.datum)).toEqual(["2026-11-10"]);
+    expect(statusMapMitAbrechnung(new Map([[e.id, { st: "geaendert" }]]), z).get(e.id).st).toBe("geaendert");
+  });
   it("AUS (défaut) : comme avant — 480 min décomptées, 0 payée ; la carte est rendue telle quelle", () => {
     const z = befund([ABR]), roh = offen();
     expect(statusMapMitAbrechnung(roh, z)).toBe(roh);
