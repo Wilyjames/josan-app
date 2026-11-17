@@ -2051,3 +2051,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:11:48Z · 3039 nom écrasé CONFORME (15/15, sans code 5 rouges, styles 0 neuf, globaux 0 neuf).
 - 09:23:23Z · hf/1120 9ffa58e2d0 CONFORME prod (globaux 0 neuf vs 5a8b, audit-knopf vert ; carte 842 62ca).
 - 09:30:10Z · PROD hf/1120 9ffa58e2d0 : carte prod-apres-HF1120-M6.json = attendue octet par octet (842, 62ca571b00d8). Réserve audit-knopf levée en prod.
+- 10:03:59Z · hf/1121 dc778dc205 CONFORME prod (HF8 23/23 sans code 12 rouges, styles 0 neuf ; HF7v2 13/13 sans code 10 rouges ; globaux 0 neuf vs 9ffa).
