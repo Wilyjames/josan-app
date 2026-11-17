@@ -16,25 +16,91 @@
 //
 //  La règle des semaines servies NE BOUGE PAS (une semaine entière d'absence
 //  reste hors Soll et hors Gutschrift : neutre). PUR.
+//
+//  ------------------------------------------------------------
+//  T45 (17.11.2026) — ET LE CRÉDIT SUIT LES JOURS DE LA PERSONNE.
+//  Interrupteur `lohn:gutschrift_personentage`, livré ÉTEINT.
+//
+//  Le bloc ci-dessus a fermé le bug 03-M1 pour qui travaille CINQ jours, et
+//  l'a laissé ouvert pour les autres : `urlaubstageListe` rend lundi–vendredi
+//  pour tout le monde, et le crédit est `h/5` en dur. Pour un 3 j/sem à 24 h
+//  (fiche § 4), cela faisait trois erreurs, de signes différents :
+//   (A) un férié ou un congé un jour qu'elle TRAVAILLE : crédité 4,8 h pour
+//       une journée qui en vaut 8 → −3,2 h d'AZK sur un congé approuvé ;
+//   (B) un férié un jour qu'elle NE travaille PAS (mais lun–ven) : crédité
+//       4,8 h pour une journée qui ne vaut rien → +4,8 h offerts ;
+//   (C) le SAMEDI : `urlaubstageListe` n'en rend jamais, donc le férié du
+//       samedi de qui travaille le samedi n'était JAMAIS crédité — 8 h
+//       perdues, et rien à l'écran ne le disait.
+//  Pour AT = 5 les trois valent zéro : un temps plein lun–ven ne bouge pas.
+//
+//  LA RÈGLE (M5, verdict 20261117T013559Z-M5-M3_ma-a-jrnr) : on crédite à un
+//  jour d'absence ce que la personne AURAIT travaillé ce jour-là — principe
+//  du « Lohnausfall ». Férié : EFZG § 2. Maladie : EFZG § 4. Congé : le
+//  salaire suit BUrlG § 11, mais pour le COMPTE D'HEURES un jour de congé
+//  vaut le temps prévu de la personne ce jour-là. Donc `h/AT` un jour
+//  travaillé, 0 sinon. C'est une règle de paie de la maison, pas un avis
+//  juridique.
+//
+//  ⚠ `:58` et `:61` SONT UNE PAIRE — 5 jours × h/5 = h = le Soll de la
+//  semaine servie. Faire suivre la liste sans changer le diviseur (ou
+//  l'inverse) déséquilibre l'AZK. Les deux bougent ensemble, ou aucun : c'est
+//  le banc ③ de t45-gutschrift-personentage.
+//
+//  ⚠ Sans heures de contrat (`vertragsWochenstunden.fehlt`), `h` est le
+//  défaut de secours (`sd.zielStunden`, 40 h). On GARDE alors `/5` : diviser
+//  un 40 h inventé par 3 inventerait 13,3 h par jour de congé sur une donnée
+//  qui n'existe pas. Banc ⑥.
+//
+//  Fiche : travail/M3/fiches/45/stundenkonto-gutschrift-personne.md
+//  Fiche d'interrupteur : docs/schalter/lohn-gutschrift-personentage.md
+//  ------------------------------------------------------------
 // ============================================================
 import { isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { vertragsWochenstunden, STUNDENKONTO_STANDARD } from "./vertragsWochen.js";
-import { urlaubstageListeLunVen } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : LA PAIE SORT ENTIÈREMENT DE (d2) (M5, gsb5 point 3), et ne pas toucher ce fichier NE SUFFIT PAS — il appelait `urlaubstageListe`, qui suit maintenant la personne. Il lui faut sa liste lun–ven, parce que le crédit ci-dessous divise par 5 EN DUR (l.61) : les deux forment une paire, 5 jours × h/5 = h. Les découpler créditerait h/5 là où la journée vaut h/3 — le bug 03-M1 que ce fichier a été écrit pour fermer */
+import { urlaubstageListeLunVen, urlaubstageListeVon, arbeitstageAnzahl } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : LA PAIE SORT ENTIÈREMENT DE (d2) (M5, gsb5 point 3), et ne pas toucher ce fichier NE SUFFIT PAS — il appelait `urlaubstageListe`, qui suit maintenant la personne. Il lui faut sa liste lun–ven, parce que le crédit ci-dessous et sa liste forment une PAIRE : 5 jours × h/5 = h. Les découpler créditerait h/5 là où la journée vaut h/3 — le bug 03-M1 que ce fichier a été écrit pour fermer. · T45 (17.11.2026) : la paire se déplace ENSEMBLE sous `lohn:gutschrift_personentage` — `urlaubstageListeVon` + `arbeitstageAnzahl`. Clé ÉTEINTE, on reste sur `urlaubstageListeLunVen` et sur le ÷ 5, à l'octet. ⚠ NE PAS « réaligner » ce fichier sur l'un des deux termes seulement */
+import { schalterAn } from "../../lib/schalterKarte.js";   /* T45 : la carte, comme lib/arbeitstage.js — pas backendFlag directement */
 import { antragGehoertZu } from "../verwaltung/antragZuordnung.js";
 import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
+
+export const GUTSCHRIFT_PERSONENTAGE_SCHALTER = "lohn:gutschrift_personentage";
+
+let GUTSCHRIFT_PERSONENTAGE = null;   // forçage de banc seulement ; `null` = on lit la carte
+export function gutschriftPersonentageSetzen(an) { GUTSCHRIFT_PERSONENTAGE = an == null ? null : !!an; }
+/** Le crédit suit-il les jours de la personne ? Clé éteinte = tout comme avant. */
+export function gutschriftPersonentageAn() {
+  if (GUTSCHRIFT_PERSONENTAGE !== null) return GUTSCHRIFT_PERSONENTAGE;
+  try { return schalterAn(GUTSCHRIFT_PERSONENTAGE_SCHALTER) === true; } catch { return false; }
+}
+
+//  Les TROIS appels restent écrits en toutes lettres, chacun avec ses deux
+//  branches : la liste de la personne sous la clé, `urlaubstageListeLunVen`
+//  sinon. Pas de fonction d'enrobage — le banc ⑱ de (d2)
+//  (src/lib/__tests__/p1-p54d2-arbeitstage.test.js) compte les trois appels
+//  nommés dans ce fichier, et il a raison de le faire : c'est ce qui empêche
+//  qu'on rebranche la liste qui suit la personne sans toucher au diviseur.
+
+/** Le diviseur d'une semaine : les jours de la personne, 5 sinon.
+ *  `fehlt` = aucune heure de contrat connue — on ne divise pas un défaut. */
+function teilerVon(ma, vw, tagIso) {
+  if (!gutschriftPersonentageAn() || !ma || (vw && vw.fehlt)) return 5;
+  const n = arbeitstageAnzahl(ma, tagIso || null);
+  return n > 0 ? n : 5;
+}
 
 const ARTEN = { urlaub: "Urlaub", krank: "Krank" };
 
 /** { jour ISO → "Urlaub" | "Krank" | "Feiertag" } pour ce Mitarbeiter. */
 export function abwesenheitsTage({ ma, antraege = [], feiertage = [] }) {
+  const an = gutschriftPersonentageAn();
   const out = {};
   for (const f of feiertage || []) {
     const iso = String(f || "").slice(0, 10);
-    for (const t of urlaubstageListeLunVen(iso, iso)) out[t] = "Feiertag";
+    for (const t of (an && ma ? urlaubstageListeVon(iso, iso, ma) : urlaubstageListeLunVen(iso, iso))) out[t] = "Feiertag";
   }
   for (const a of antraege || []) {
     if (!a || !ARTEN[a.typ] || !abwesenheitInKraft(a) || !antragGehoertZu(a, ma)) continue;
-    for (const t of urlaubstageListeLunVen(a.von, a.bis)) if (!out[t]) out[t] = ARTEN[a.typ];
+    for (const t of (an && ma ? urlaubstageListeVon(a.von, a.bis, ma) : urlaubstageListeLunVen(a.von, a.bis))) if (!out[t]) out[t] = ARTEN[a.typ];
   }
   return out;
 }
@@ -46,6 +112,7 @@ export function abwesenheitsTage({ ma, antraege = [], feiertage = [] }) {
  *  @returns {{ minuten:number, tage:Array<{tag:string, art:string, minuten:number}> }}
  */
 export function stundenkontoGutschrift(sd, ma, einsaetze, tage, bis, standard = STUNDENKONTO_STANDARD) {
+  const an = gutschriftPersonentageAn();
   const gearbeitet = new Set((einsaetze || []).map((e) => e && e.date instanceof Date ? isoDay(e.date) : "").filter(Boolean));
   const wochen = [...new Set((einsaetze || []).map((e) => e && e.weekTag).filter(Boolean))];
   const bisIso = bis instanceof Date ? isoDay(bis) : "9999-12-31";
@@ -54,11 +121,12 @@ export function stundenkontoGutschrift(sd, ma, einsaetze, tage, bis, standard = 
     const mo = montagVonWeekTag(wt);
     if (!mo) continue;
     const so = new Date(mo); so.setDate(so.getDate() + 6);
-    const h = vertragsWochenstunden(sd, ma, isoDay(mo), standard).stunden;
-    for (const t of urlaubstageListeLunVen(isoDay(mo), isoDay(so))) {
+    const vw = vertragsWochenstunden(sd, ma, isoDay(mo), standard); const h = vw.stunden;
+    const teiler = teilerVon(ma, vw, isoDay(mo));
+    for (const t of (an && ma ? urlaubstageListeVon(isoDay(mo), isoDay(so), ma) : urlaubstageListeLunVen(isoDay(mo), isoDay(so)))) {
       const art = tage && tage[t];
       if (!art || t >= bisIso || gearbeitet.has(t)) continue;
-      liste.push({ tag: t, art, minuten: Math.round((h * 60) / 5) });
+      liste.push({ tag: t, art, minuten: Math.round((h * 60) / teiler) });
     }
   }
   liste.sort((a, b) => a.tag.localeCompare(b.tag));
