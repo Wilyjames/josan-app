@@ -13,10 +13,17 @@
 // ============================================================
 import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
 import { clean } from "../../lib/format.js";
+import { verlaufAkteur } from "../../lib/verlauf.js";
 
 export const IST_SCHRITTE_SCHALTER = "lohn:ist_schritte_schreiben_1117";
 export const IST_SCHRITTE_GRUND = "durch Lohnbuchhaltung (Istzeit)";
 export function istSchritteAn() { return lohnEntscheidAn(IST_SCHRITTE_SCHALTER); }
+export const IST_SCHRITTE_KEIN_LOHN = "fehler: kein_lohn";
+/** Nur die Lohnbuchhaltung holt Schritte nach : die Rolle der SITZUNG ist « lohn » (und die des Aufrufs widerspricht nicht). */
+export function istSchrittAkteurLohn(rolle) {
+  const r = clean(rolle).toLowerCase();
+  return clean((verlaufAkteur() || {}).drole).toLowerCase() === "lohn" && (!r || r === "lohn");
+}
 
 /** Die stellvertretende Bestätigung dieses Laufs : die Tür der Bestätigung lässt sie unter dem Schalter für die
  *  Rolle « lohn » durch (sonst : Schreibrecht « Bestätigungen (stellvertretend) », wie bisher). */
@@ -28,6 +35,9 @@ export function istSchrittBestaetigung(args, drole) {
  *  freigegeben) oder `{ bestaetigung, durchfuehrung }` mit « gesetzt » | « schon » | « fehler: … ». */
 export async function istSchritteNachholen({ ort, wert, kanal, akteur, rolle } = {}) {
   if (!istSchritteAn() || kanal !== "lohn" || !ort || !wert || clean(wert.st) !== "ok" || !wert.von || !wert.bis) return null;
+  // 17.11.2026 (M6/CTRL) : der Kanal kommt vom Client — er beweist nichts. Es zählt die ROLLE DES AKTEURS der Sitzung
+  // (dieselbe Quelle wie die Tür der Bestätigung) ; `rolle` des Aufrufs muss dazu passen. Sonst : kein Schritt.
+  if (!istSchrittAkteurLohn(rolle)) return { bestaetigung: IST_SCHRITTE_KEIN_LOHN, durchfuehrung: IST_SCHRITTE_KEIN_LOHN };
   const [{ planungRepository }, { weekEinsaetze, schnappschuss }, { bestaetigungRepository }, { wochenStatus, sKey, alleSchichtenVon }, { durchfuehrungRepository }, { statusVon, dsKey }, { dayDate, isoDay }] = await Promise.all([
     import("../../data/repositories/planung.js"), import("../../lib/woche.js"), import("../bestaetigung/repository.js"), import("../bestaetigung/logic.js"),
     import("../durchfuehrung/repository.js"), import("../durchfuehrung/logic.js"), import("../../lib/dates.js")]);
