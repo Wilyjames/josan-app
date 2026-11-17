@@ -665,7 +665,7 @@ const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichte
 const DispoChatFaeden=faul(()=>import("../modules/chat/components/DispoChatFaeden.jsx"));
 // 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de Proprietaire).
 const DispoPosteingang=faul(()=>import("../modules/chat/components/DispoPosteingang.jsx"));
-const BaustellenPostfach=faul(()=>import("../modules/dateien/components/BaustellenPostfach.jsx"));
+const BaustellenPostfach=faul(()=>import("../modules/dateien/components/BaustellenPostfach.jsx"));const PlanVeraltetLeiste=faul(()=>import("../modules/phasec/PlanVeraltetLeiste.jsx"));   // 17.11 · dokument:nachfuehren_auf_kommando
 const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBereich.jsx"));   // fzteam (hm72/bju8) : vue du Teamleiter, sous read_from["fuhrpark:team_sicht"]
 const VerwaltungBereich=faul(()=>import("../modules/verwaltung/components/VerwaltungBereich.jsx"));
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet Kunden des Stammdaten.
@@ -1382,7 +1382,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         const satz=planFolgerMeldung(b,{abgeleitet:tt("Aus dem Wochenplan abgeleitet")});   // Nachtrag ③ (K3-PRÜFER-B) : la phrase composée, chaque partie sous son mot
         // La trace de la derivation, lisible dans la console : combien de grappes,
         // ce qui est ne, ce qui s est relie, ce qui a ete passe et pourquoi.
-        if(!b.nichtGemessen)console.info("[planFolger]",JSON.stringify({grappen:b.grappen,ln:b.ln,checkliste:b.checkliste,uebersprungen:b.uebersprungen}));
+        if(!b.nichtGemessen)console.info("[planFolger]",JSON.stringify({grappen:b.grappen,ln:b.ln,checkliste:b.checkliste,uebersprungen:b.uebersprungen,...(b.wartet?{wartet:b.wartet.length}:{})}));   /* 17.11 · dokument:nachfuehren_auf_kommando : les pièces qui attendent « Nach Plan aktualisieren » */
         if(satz&&planFolgerSatzRef.current!==satz){planFolgerSatzRef.current=satz;
           toast(tt(satz),"plan");}   // 09.11 · KOMM-11 (A) : data-typ="plan" — tu dans Team (kommRahmen.css), bruit hors sujet
       }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;if(planFolgerWartet.current){planFolgerWartet.current=false;setPlanFolgerAnstoss(x=>x+1);}});
@@ -5932,7 +5932,7 @@ function Dispo(props){
         {view==="speicher"&&<SpeicherView {...props}/>}
         {/* P6 : Baustellen-Postfach — dossier complet du chantier (LN, RE, Tankbelege,
             conso carburant, matériel, photos, Ereignisse, communication) en LECTURE. */}
-        {view==="postfach"&&<BaustellenPostfach data={data} lnState={props.lnState}
+        {view==="postfach"&&<PlanVeraltetLeiste data={data} drole={drole} toast={props.toast}/>}{view==="postfach"&&<BaustellenPostfach data={data} lnState={props.lnState}
           rechnreg={props.rechnreg} toast={props.toast} drole={drole}
           updateWeek={props.updateWeek} setLnState={props.setLnState}/>}
         {/* CORRECTION 3 : Cockpit « System-Health / Diagnose » — nur Administrator

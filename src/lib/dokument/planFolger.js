@@ -96,7 +96,7 @@ import { pushFehler } from "../../modules/diagnose/errorLog.js";
 import { nachfuehrenLetzte, dokumenteInvalidierungBuendeln } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 import { lnZeitraumPerioden, lnZeitraumTeilt, SCHALTER_AUF_KOMMANDO } from "../lnZeitraum.js"; // HOTFIX LN-ZEITRAUM 11.11
-import { zeitraumWaehlen } from "./zeitraumKette.js";
+import { zeitraumWaehlen } from "./zeitraumKette.js"; import { nachfuehrenAufKommandoAn, veraltetMerken, veraltetVergessen, gruppenSchluessel } from "./nachfuehrenAufKommando.js";   // 17.11 · « tout sur commande »
 
 
 
@@ -206,7 +206,7 @@ export async function planFolgerAufKommando({ schalter = null } = {}) {
   try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(SCHALTER_AUF_KOMMANDO); }
   catch { return false; }
 }
-async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null, akteMitCheckliste = null, akten = null } = {}) {
+async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null, akteMitCheckliste = null, akten = null, freigabe = null, nurGruppe = null, nachKommando = null } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
@@ -214,7 +214,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     // R3.4 : ce que la dérivation voyait autrement, sans changement du plan depuis (rien d'écrit).
     gehalten: 0, ohneKommando: 0, akte: { angelegt: [], uebernommen: 0, offen: [] } };
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
-  const nurAufKommando = await planFolgerAufKommando({ schalter: aufKommando });
+  const nurAufKommando = await planFolgerAufKommando({ schalter: aufKommando }); const geste = freigabe instanceof Set && freigabe.size > 0; const haltNachKommando = !geste && (typeof nachKommando === "boolean" ? nachKommando : nachfuehrenAufKommandoAn()); let gruppeJetzt = "";   // 17.11 · dokument:nachfuehren_auf_kommando : AN, une pièce existante n'est plus réécrite par le passage, elle attend le clic (geste = la liste des chaînes libérées par ce clic)
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true }; const lnArtKarte = await lnArtKarteLesen();   // HOTFIX LN-PAPIER (AN) : une lecture par passage
   const zaehle = (ziel, r, was) => {
@@ -273,9 +273,9 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
         // K4 · DOK-BOOT 30.10.2026 (#43 6515725237) : ein Lade-Durchgang (`anlass: "laden"`, keine Geste)
         // legt nie eine NEUE VERSION an — der Wächter deckt nur die Geburt (`planfolger_geburt`, leseAufrufe.js).
         // Die neue Version entsteht beim Plan-Schreiben DIESER Sitzung (planGeschriebenAbonnieren) oder per Geste.
-        if (stand.veraltet !== true || anlass === "laden") return { art: "unveraendert", gehalten: true, dokument: letzte };
-        auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am, id: "dok-" + empreinte(JSON.stringify([letzte.id, stand.am])) };
-      } else if (nurAufKommando && !bestellt) {
+        const kette = letzte.wurzel || letzte.id; if (haltNachKommando && stand.veraltet === true) { veraltetMerken(letzte, { gruppe: gruppeJetzt, am: stand.am || null, von: stand.von || null }); (bilanz.wartet = bilanz.wartet || []).push(kette); return { art: "unveraendert", gehalten: true, veraltet: true, dokument: letzte }; } if (stand.veraltet !== true) veraltetVergessen(kette); if (geste && !freigabe.has(kette)) return { art: "unveraendert", gehalten: true, dokument: letzte }; if (stand.veraltet !== true || (anlass === "laden" && !geste)) return { art: "unveraendert", gehalten: true, dokument: letzte };   // 17.11 · AN : marquée, pas écrite ; au clic, SEULE la chaîne libérée s'écrit
+        auftrag = { ...auftrag, von: geste ? von : (stand.von || PLANFOLGER_VON_PLAN), am: geste ? new Date().toISOString() : stand.am, id: "dok-" + empreinte(JSON.stringify([letzte.id, geste ? "geste" : stand.am])) }; if (geste) veraltetVergessen(kette);
+      } else if (geste) { return { art: "unveraendert", gehalten: true, dokument: null }; } else if (nurAufKommando && !bestellt) {
         bilanz.ohneKommando += 1;
         return { art: "unveraendert", gehalten: true, keineGeburt: true, dokument: null };
       } else {
@@ -285,7 +285,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am || null, id };
       }
     }
-    const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true }); if (geburtId) { if (r && r.refus) GEBURT_NACH_REFUS.add(geburtId); else GEBURT_NACH_REFUS.delete(geburtId); }   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
+    if (geste && !(p && typeof p.letzte === "function")) return { art: "unveraendert", gehalten: true, dokument: null }; const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: !geste, ...(haltNachKommando ? { nurGeburt: true } : {}) }, { gebuendelt: true }); if (geburtId) { if (r && r.refus) GEBURT_NACH_REFUS.add(geburtId); else GEBURT_NACH_REFUS.delete(geburtId); }   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
     if (r && r.keineGeburt) bilanz.ohneKommando += 1;   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
     if (p && r && !r.refus) {
       if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
@@ -295,8 +295,8 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
   };
   const akteAn = typeof akteMitCheckliste === "boolean" ? akteMitCheckliste : await akteMitChecklisteAn(); let aktenTuer = null, aktenRegister, registerGelesen = false;   /* HF14 (17.11.2026) · dokument:akte_mit_checkliste — UNE lecture du registre par passage ; une Akte qui manque est ouverte par la porte existante (même numérotation, même droit, même trace) ; sous « auf Kommando » rien n'est ouvert ; ambiguë, refusée ou illisible : la Checkliste naît comme avant et le bilan le dit. */ const akteDerGrappe = async (gruppe) => { const was = gruppe.baustelle || "?"; try { if (!aktenTuer) aktenTuer = akten || await aktenStandard(); if (!registerGelesen) { try { aktenRegister = await aktenTuer.lesen(); registerGelesen = true; } catch (e) { bilanz.akte.offen.push(`${was}: Register nicht lesbar (${String((e && e.message) || e)})`); return null; } } const da = aktenTuer.finden(aktenRegister, gruppe); if (da && da.nummer) { bilanz.akte.uebernommen += 1; return da.nummer; } if (nurAufKommando) return null; const k = gruppenKaesten(weeks, gruppe)[0]; const r = await aktenTuer.konsolidieren({ gruppe, kunde: String((k && k.kasten && k.kasten.kunde) || "").trim(), grund: AKTE_MIT_CHECKLISTE_GRUND }); if (r && r.mehrdeutig && r.mehrdeutig.length) { bilanz.akte.offen.push(`${was}: mehrdeutig (${r.mehrdeutig.join(", ")})`); return null; } if (!r || !r.eintrag || !r.eintrag.nummer) { bilanz.akte.offen.push(`${was}: keine Akte möglich (weder Name noch A-Nr. noch Projekt-Nr.)`); return null; } if (r.neu) bilanz.akte.angelegt.push(r.eintrag.nummer); else bilanz.akte.uebernommen += 1; registerGelesen = false; return r.eintrag.nummer; } catch (e) { bilanz.akte.offen.push(`${was}: ${String((e && e.message) || e)}`); return null; } };
   for (const gruppe of checklisteGrappen({ weeks })) { await kurzAtmen();   // PERF 03.11 : entre deux grappes, la main revient à l'écran (une macro-tâche dès qu'un morceau dépasse 12 ms)
-    bilanz.grappen += 1;
-    let ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe); if (akteAn && ab.checklisten.some((e) => !e.akte)) { const nr = await akteDerGrappe(gruppe); if (nr) ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe, { akte: nr }); }   // HOTFIX LN-PAPIER (AN) : le choix du LN-Manager par Schicht ; HF14 : la Checkliste naît avec l'Akte de sa grappe
+    if (nurGruppe && gruppenSchluessel(gruppe) !== nurGruppe) continue; gruppeJetzt = gruppenSchluessel(gruppe); bilanz.grappen += 1;   // 17.11 : le clic ne rejoue que SA grappe
+    let ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe); if (akteAn && !haltNachKommando && ab.checklisten.some((e) => !e.akte)) { const nr = await akteDerGrappe(gruppe); if (nr) ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe, { akte: nr }); }   // HOTFIX LN-PAPIER (AN) : le choix du LN-Manager par Schicht ; HF14 : la Checkliste naît avec l'Akte de sa grappe ; 17.11 : sous dokument:nachfuehren_auf_kommando, l'Akte n'est reprise qu'au clic
     const planStaende = planStaendeDerGruppe(weeks, gruppe);
     for (const u of ab.uebersprungen) bilanz.uebersprungen.push(`${gruppe.baustelle || "?"}: ${u}`);
     if (ab.ln.length && ab.offen && ab.offen.length) bilanz.offen.push(`${gruppe.baustelle || "?"}: ${ab.offen.join(", ")}`);
@@ -459,7 +459,7 @@ function planFolgerDiag(art) {
   try { if (einmalJeTab("diag-planfolger|" + art)) pushFehler({ typ: "warnung", kategorie: "planfolger", message: PLANFOLGER_DIAG[art], quelle: "lib/dokument/planFolger.js" }); }
   catch { /* un journal muet ne change rien au passage */ }
 }
-export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", anlass = null, kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS } = {}) {
+export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", anlass = null, kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS, freigabe = null, nurGruppe = null, nachKommando = null } = {}) {
   if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) { planFolgerDiag("ohneRechte"); return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true }; }
   if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
   // 04.11.2026 · AUD-D08-406 — l'hôte (App.jsx) ne passe que le plan et les Stammdaten : les absences
@@ -485,11 +485,11 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
     try { await koepfeFuerPlanFolger(); }
     catch (e) { if (e && e.code === KOEPFE_AUSGEFALLEN) { planFolgerDiag("koepfeAusgefallen"); return { ...leereBilanz(), nichtGemessen: true, koepfeAusgefallen: true }; } }
   }
-  const offenVorher = geburtOffen.n; const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass });
+  const offenVorher = geburtOffen.n; const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass, freigabe, nurGruppe, nachKommando });
   const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length && geburtOffen.n === offenVorher;   // L-REFUS-6 · F-PLAN-06 : une naissance refusée puis retenue par la marque d'onglet ne range pas la signature (le rechargement la retente)
   const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;
   // Retenu seulement si propre, sans écriture, et le catalogue n'a pas bougé pendant le passage.
-  const behalten = sig && lager && sauber && !geschrieben && kopfMarke(await ruhigAsync(kopf)) === vorher;
+  const behalten = sig && lager && sauber && !geschrieben && !(bilanz.wartet && bilanz.wartet.length) && kopfMarke(await ruhigAsync(kopf)) === vorher;   // 17.11 : une pièce qui attend un clic garde le passage ouvert (la marque se recalcule à chaque ouverture)
   if (lager) ruhig(() => (behalten ? lager.setItem(schluessel, sig) : lager.removeItem(schluessel)));   // stockage plein ou refusé : on repassera
   return bilanz;
 }
@@ -578,4 +578,4 @@ export function lnPapierGilt(weeks, gruppe, karte = null) {
 async function lnArtKarteLesen() {
   if (!lnVorbereitetNurAufWunsch()) return null;
   try { return lnArtKarteAus(await lnArtSGet("state:ln", {})); } catch { return {}; }
-} /** HF14 (17.11.2026) · `dokument:akte_mit_checkliste` = "an" (clé neuve, AUS) : l'Akte de la grappe naît avec la Checkliste préparée par le plan. Fiche : docs/schalter/dokument-akte-mit-checkliste.md. */ export const AKTE_MIT_CHECKLISTE_SCHALTER = "dokument:akte_mit_checkliste"; export const AKTE_MIT_CHECKLISTE_GRUND = "Akte mit der Checkliste aus dem Wochenplan angelegt"; async function akteMitChecklisteAn() { try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(AKTE_MIT_CHECKLISTE_SCHALTER); } catch { return false; } } async function aktenStandard() { const [{ aktenRepository }, { akteFuerGruppe }] = await Promise.all([import("../../modules/projekte/repository.js"), import("../akte.js")]); return { lesen: () => aktenRepository.lesen(), finden: akteFuerGruppe, konsolidieren: ({ gruppe, kunde, grund }) => aktenRepository.konsolidieren({ gruppe, kunde }, { grund }) }; }
+} /** HF14 (17.11.2026) · `dokument:akte_mit_checkliste` = "an" (clé neuve, AUS) : l'Akte de la grappe naît avec la Checkliste préparée par le plan. Fiche : docs/schalter/dokument-akte-mit-checkliste.md. */ export const AKTE_MIT_CHECKLISTE_SCHALTER = "dokument:akte_mit_checkliste"; export const AKTE_MIT_CHECKLISTE_GRUND = "Akte mit der Checkliste aus dem Wochenplan angelegt"; async function akteMitChecklisteAn() { try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(AKTE_MIT_CHECKLISTE_SCHALTER); } catch { return false; } } async function aktenStandard() { const [{ aktenRepository }, { akteFuerGruppe }] = await Promise.all([import("../../modules/projekte/repository.js"), import("../akte.js")]); return { lesen: () => aktenRepository.lesen(), finden: akteFuerGruppe, konsolidieren: ({ gruppe, kunde, grund }) => aktenRepository.konsolidieren({ gruppe, kunde }, { grund }) }; } /** 17.11.2026 · « Nach Plan aktualisieren » — LE GESTE de la personne sur UNE pièce marquée (dokument:nachfuehren_auf_kommando) : le même passage, pour SA grappe et SA chaîne seulement, écrit par la même porte (`nachfuehren`, droit de la personne), trace à son nom ; pas de naissance, l'Akte reprise ici (HF14). */ export async function nachPlanAktualisieren(data, { ablage, von = "Disposition", wer = "", kette = "", gruppe = "", darf = undefined, rechteFrist = undefined } = {}) { const k = String(kette || "").trim(); if (!k || !ablage) return { refus: { code: "keine_kette" }, geschrieben: 0 }; const b = await planFolgenAufGeraet(data, { ablage, von, wer, anlass: "geste", lager: null, freigabe: new Set([k]), nurGruppe: String(gruppe || "") || null, ...(darf ? { darf } : {}), ...(rechteFrist != null ? { rechteFrist } : {}) }); const neu = [...((b.ln && b.ln.neue_version) || []), ...((b.checkliste && b.checkliste.neue_version) || [])]; const refus = [...((b.ln && b.ln.refus) || []), ...((b.checkliste && b.checkliste.refus) || [])]; return { bilanz: b, geschrieben: neu.length, refus, ohneRecht: !!b.ohneRecht }; }

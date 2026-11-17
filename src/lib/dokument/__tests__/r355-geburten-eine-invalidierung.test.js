@@ -73,6 +73,6 @@ describe("R3.5.5 · Geburten : eine Invalidierung je Durchgang", () => {
     const src = (await import("node:fs")).readFileSync(new URL("../planFolger.js", import.meta.url), "utf8");
     // 28.10.2026 · train-r355 (EXT-14): mit EXT-25 de90d9f75 trägt derselbe Aufruf zusätzlich ohneGeste: true
     // (verweigerte Geburt wird nie nachgespielt). gebuendelt bleibt Pflicht, nur der Aufruf ist länger.
-    expect(src).toMatch(/ablage\.nachfuehren\(\{ \.\.\.auftrag, ohneGeste: true \}, \{ gebuendelt: true \}\)/);
+    expect(src).toMatch(/ablage\.nachfuehren\(\{ \.\.\.auftrag, ohneGeste: !geste, \.\.\.\(haltNachKommando \? \{ nurGeburt: true \} : \{\}\) \}, \{ gebuendelt: true \}\)/); expect(src).toContain("const geste = freigabe instanceof Set && freigabe.size > 0;");   // acte de registre 17.11 (M6.DIAG, dokument:nachfuehren_auf_kommando) : la même écriture groupée ; `ohneGeste` vaut `!geste`, VRAI pour tout passage (geste = un clic « Nach Plan aktualisieren » seulement) — la définition de `geste` est exigée à côté
   });
 });
