@@ -1226,14 +1226,14 @@ export const bueroKrankInWartezeit = (ma, iso) => krankInWartezeit(ma, iso);   /
 
 /** maId → die Abwesenheitstage des Monats (ohne die Büro-Arbeitstage), für
  *  jede Büro-Fiche im Modus Stundenlohn. Rein. */
-export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], schulungen = [], konfig: konfigRoh = {}, einsaetze = [], modus = BUERO_ABWESENHEIT_STUNDEN }) { const konfig = konfigAm(konfigRoh, monat);   // L04 (AN)
+export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], schulungen = [], konfig: konfigRoh = {}, einsaetze = [], modus = BUERO_ABWESENHEIT_STUNDEN, ist = null, befund = null }) { const konfig = konfigAm(konfigRoh, monat);   // L04 (AN)
   const map = new Map();
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   for (const ma of (sd && sd.mitarbeiter) || []) {
     if (!ma || !istBuero(ma) || !ma.name) continue;
     const k = (konfig || {})[ma.id]; const fix = !!(k && k.modus === "fix");   // m3 (07.11) : le Fixgehalt lit aussi ses absences (seulement pour retirer les jours NON payés)
     const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [],
-      stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd })
+      stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd, ist, befund })
       .filter((x) => x && x.kuerzel !== "Büro" && bueroImArbeitsverhaeltnis(ma, x.datum));   // 06.11.2026 · AUDIT L-M1 (décision A, point 7) : hors Eintritt…Austritt, aucun jour d'absence (le férié du 25.12 après une sortie au 15.12 se payait 160 €)
     if (fix && !lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) continue;   // D1 : AUS = le Fixgehalt ne lit pas ses absences, comme avant
     if (fix) for (const a of antraege || []) if (a && abwesenheitInKraft(a) && urlaubUnbezahlt(a) && gleicherName(a.name, ma.name))
@@ -1372,7 +1372,7 @@ const _monatPlus = (monat, d) => { const [j, m] = monat.split("-").map(Number); 
  *  Soll/Tag (`kategorienAusDaten`, ein Tag eine Kategorie). Der Saldo wird ab
  *  dem Monat des Büro-Beginns (einsatzbereichAb, sonst Eintritt) vorgetragen.
  *  NUR ANZEIGE : nichts davon fließt in `bueroLohnMonat`. Ohne Soll : []. */
-export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [] }) {
+export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [], ist = null, befund = null }) {
   const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
   const sollTag = bueroSollTag((konfig || {})[maId]);
   if (!ma || sollTag == null || !/^\d{4}-\d{2}$/.test(String(bisMonat || ""))) return [];
@@ -1392,7 +1392,7 @@ export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege
       if (ma.austritt && iso > ma.austritt) continue;
       tage++;
     }
-    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [], stundenProTag: sollTag, feiertage, einsaetze: einsaetze || [], sd });
+    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [], stundenProTag: sollTag, feiertage, einsaetze: einsaetze || [], sd, ist, befund });
     const ist = _r2(kats.reduce((a, x) => a + (+x.stunden || 0), 0));
     const soll = _r2(tage * sollTag);
     const saldo = _r2(ist - soll);
