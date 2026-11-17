@@ -457,6 +457,10 @@
 .pj details > summary { cursor: pointer; }
 .pj .fns { line-height: 1.45; }
 
+/* ── Le bouton d'un Hinweis : il ouvre l'endroit où l'information se corrige (17.11.2026) ── */
+.pj .pj-hinweis-ziel { margin: 8px 0 2px; }
+.pj .pj-klaeren-geste { flex-wrap: wrap; }
+
 /* ── Le verdict du Sicherungsplan dans le Wochenplan (17.11.2026, Baustein 1) ──
    Hors de `.pj` : sur le Kasten de la Schicht et dans la ligne « Plan senden ».
    Une ligne de texte avec un point d'état, jamais une pastille. */

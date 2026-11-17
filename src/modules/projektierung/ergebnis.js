@@ -51,7 +51,7 @@ export function verbindungen({ schichten = 0, geprueft = false } = {}) {
 /** Les fonctions, groupées par ce qu'on veut faire. `segs` : les écrans du module (ProjektierungBereich). */
 export const FUNKTIONEN = Object.freeze([
   { titel: "Projektierung im Einzelnen", segs: ["blatt", "tabelle", "system", "handschalter", "lageplan", "weitere", "fa"] },
-  { titel: "Sicherungsplan", segs: ["lesebericht", "betra"] },
+  { titel: "Sicherungsplan", segs: ["angaben", "lesebericht", "betra"] },
   { titel: "Wochenplan, Personal, Material", segs: ["abgleich", "wochenplan", "bedarf", "einweisung"] },
   { titel: "Ausgabe und Weitergabe", segs: ["pdf", "austausch", "versionen"] },
   { titel: "Nachvollziehen", segs: ["rechenweg", "parameter", "pruefliste", "regeln"] },
@@ -68,6 +68,7 @@ export const FUNKTION_SATZ = Object.freeze({
   lageplan: "Warngeber, Zentrale und Posten in den Lageplan des Sicherungsplans einzeichnen.",
   weitere: "Die übrigen Sicherungsmaßnahmen des Plans projektieren.",
   fa: "Feste Absperrung: Länge und Material.",
+  angaben: "Jede Angabe des Sicherungsplans von Hand berichtigen oder ergänzen: was das PDF nicht hergibt oder falsch angibt.",
   lesebericht: "Was aus dem PDF gelesen wurde, Feld für Feld, und was unklar blieb.",
   betra: "Betra und La einlesen und mit dem Sicherungsplan abgleichen.",
   wochenplan: "Schichten aus dem Plan anlegen, jede Schicht prüfen, Felder in den Wochenplan übernehmen.",

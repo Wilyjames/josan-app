@@ -9,7 +9,9 @@
 //  de téléchargement, avec son geste :
 //    · « bitte prüfen »           → une remarque (obligatoire sur une borne
 //                                    officielle) et « Quittieren » ;
-//    · « muss korrigiert werden » → « Korrigieren » ouvre la saisie des voies.
+//    · « muss korrigiert werden » → « Korrigieren » ouvre la saisie des voies ;
+//    · depuis le 17.11.2026, CHAQUE Hinweis ouvert porte le bouton qui ouvre
+//      l'endroit exact où l'information se corrige (hinweisZiel.js).
 //  Plus aucun ouvert : une phrase le dit, et le PDF sort complet, sans tampon
 //  (ausgabeStatus.js). L'écran ne décide rien : dossier.js (`quittieren`).
 // ============================================================
@@ -37,7 +39,7 @@ function bezugText(h) {
  * @param {function} [p.toast]
  * @param {boolean}  [p.nurLesen]    exemple ou dossier d'un autre : on lit, on n'acquitte pas
  */
-export function HinweiseKlaeren({ dossier, akteur, haus, onDossier, onZiel, toast, nurLesen = false }) {
+export function HinweiseKlaeren({ dossier, akteur, haus, onDossier, onZiel, zielVon = null, onHinweisZiel = null, toast, nurLesen = false }) {
   const [bemerkungen, setBemerkungen] = useState({});
   const [meldung, setMeldung] = useState(null);
   const optionen = useMemo(() => ({ haus: haus || {} }), [haus]);
@@ -84,6 +86,7 @@ export function HinweiseKlaeren({ dossier, akteur, haus, onDossier, onZiel, toas
           const pflicht = !sperrend && bemerkungPflicht(h.code);
           const bezug = bezugText(h);
           const fehler = meldung && meldung.schluessel === h.schluessel ? meldung.satz : null;
+          const ziel = zielVon && onHinweisZiel ? zielVon(h) : null;
           return (
             <li key={`${h.schluessel}#${i}`} className={"pj-klaeren-zeile" + (sperrend ? " sperrend" : "")} data-anker="projektierung-hinweis-offen" data-art={h.art}>
               <div className="pj-klaeren-was">
@@ -93,8 +96,12 @@ export function HinweiseKlaeren({ dossier, akteur, haus, onDossier, onZiel, toas
                 {fehler ? <span className="pj-klaeren-fehler" role="alert">{tt(fehler)}</span> : null}
               </div>
               <div className="pj-klaeren-geste no-print">
+                {/* Le geste qui corrige : il ouvre l'endroit exact (hinweisZiel.js) ; sans lui, l'écran « Prüfen und freigeben ». */}
+                {ziel && !nurLesen
+                  ? <button type="button" className="pj-knopf" data-anker={`projektierung-hinweis-korrigieren-${i}`} data-ziel={ziel.reiter} onClick={() => onHinweisZiel(h)}>{tt(ziel.knopf)}</button>
+                  : (sperrend || !darfQuittieren) && onZiel ? <button type="button" className="pj-knopf" data-anker={`projektierung-hinweis-korrigieren-${i}`} onClick={() => onZiel("dossier")}>{sperrend ? tt("Korrigieren") : tt("Öffnen")}</button> : null}
                 {sperrend || !darfQuittieren
-                  ? (onZiel && <button type="button" className="pj-knopf" data-anker={`projektierung-hinweis-korrigieren-${i}`} onClick={() => onZiel("dossier")}>{sperrend ? tt("Korrigieren") : tt("Öffnen")}</button>)
+                  ? null
                   : <>
                     <input className="inp pj-klaeren-bemerkung" aria-label={tt("Bemerkung")} placeholder={pflicht ? tt("Bemerkung (erforderlich)") : tt("Bemerkung (freiwillig)")}
                       data-anker={`projektierung-hinweis-bemerkung-${i}`} value={bemerkungen[h.schluessel] ?? ""}

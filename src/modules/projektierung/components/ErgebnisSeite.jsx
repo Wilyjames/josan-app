@@ -35,7 +35,7 @@ import { Zeichen } from "./Zeichen.jsx";
 const zahl = (x) => String(x).replace(".", ",");
 const anzahlText = (r) => (r.anzahl == null ? tt("offen") : `${r.mindestens ? `${tt("mindestens")} ` : ""}${r.anzahl}${r.offen ? " + ?" : ""}`);
 
-export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, bedarf, firma, datei, toast, onZiel, oeffneZiel, onPdf, onDossier, lf, zusatzTeile, fuss = null, beispiel = false, schichtenZahl = 0, planung = {} }) {
+export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, bedarf, firma, datei, toast, onZiel, zielVon = null, onHinweisZiel = null, oeffneZiel, onPdf, onDossier, lf, zusatzTeile, fuss = null, beispiel = false, schichtenZahl = 0, planung = {} }) {
   const [laeuft, setLaeuft] = useState(null);
   const soll = useMemo(() => (dossier && plan ? sollvorgaben({ dossier, plan, haus: planung.haus }) : null), [dossier, plan, planung.haus]);
   // L'état de ce qui sort : « Entwurf » seulement tant qu'un Hinweis reste ouvert (ausgabeStatus.js).
@@ -97,7 +97,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
         {kennzahlen && <div><dt>{tt("Warngeber")}</dt><dd className="tnum">{kennzahlen.warngeber || "–"}</dd></div>}
         {soll && <div className="breit"><dt>{tt("Ort, Gleis, Kilometer")}</dt><dd>{soll.ort.adresse || "–"}</dd></div>}
       </dl>
-      <HinweiseKlaeren dossier={dossier} akteur={planung.akteur} haus={planung.haus} onDossier={onDossier} onZiel={onZiel} toast={toast} nurLesen={beispiel} />
+      <HinweiseKlaeren dossier={dossier} akteur={planung.akteur} haus={planung.haus} onDossier={onDossier} onZiel={onZiel} zielVon={zielVon} onHinweisZiel={onHinweisZiel} toast={toast} nurLesen={beispiel} />
       {fuss}
       </div>
     </section>
