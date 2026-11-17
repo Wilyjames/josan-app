@@ -25,7 +25,7 @@
 import { kmText } from "./schema.js";
 import { istEntwurf } from "./ausgabeStatus.js";
 import { LAGEPLAN_CODE as C, OBJEKT_ART, freieObjekte, hausSymbol, zeichnen } from "./lageplan.js";
-import { dessinPlan } from "./lageplanEtiketten.js";
+import { METER_VERSATZ, dessinPlan } from "./lageplanEtiketten.js";
 import { ansichtFeld, ansichtVorschlag, ansichtWahl, zeichnungUmsetzen } from "./lageplanAnsicht.js";
 import { FORMAT_HOCH, FORMAT_QUER, W, elementeZeichnen, fussElemente, kopfzeile, schriftenLaden, umbruch, zeichner } from "./dossierPdfTeile.js";
 
@@ -166,7 +166,7 @@ function zeichnungElemente(z, stand, ort, k, bild) {
       if (!zone) [[s.punkte[0], s.anfangGekappt], [s.punkte[s.punkte.length - 1], s.endeGekappt]].forEach(([p, gekappt]) => { if (!gekappt) z.kreis(X(p.x), Y(p.y), e * 0.16 * k, { fill: "planRot" }); });
     }
     if (o.punktfoermig) z.kreis(X(o.x), Y(o.y), e * 0.35 * k, { fill: "planRot", fuellDeckkraft: 0.6 });
-    if (o.sichtbar && o.meter != null) z.text(`${o.meter} m`, X(o.x), Y(o.y + (zone ? -e * 0.55 : e * 0.85)), { ...halo, farbe: "planRot" });
+    if (o.sichtbar && o.meter != null) z.text(`${o.meter} m`, X(o.x), Y(o.y + (zone ? METER_VERSATZ.zone : METER_VERSATZ.linie) * e), { ...halo, farbe: "planRot" });
   }
 
   for (const o of dessin.fest) {

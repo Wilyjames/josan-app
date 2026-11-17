@@ -42,7 +42,7 @@ import {
   freieObjekte, freiesObjektEntfernen, freiesObjektSetzen, freiesObjektVerschieben,
 } from "../lageplan.js";
 import { automatischEinzeichnen } from "../lageplanAuto.js";
-import { dessinPlan } from "../lageplanEtiketten.js";
+import { METER_VERSATZ, dessinPlan } from "../lageplanEtiketten.js";
 import { HANDSCHALTER_TEXT } from "../hinweisTextHandschalter.js";
 
 // Chaque code de lageplan.js a sa phrase ici (le banc lageplan.test.js le vérifie).
@@ -89,6 +89,7 @@ const FREI_WORT = {
 };
 /** Les tailles du plan à l'écran : 0 = tout le plan dans la largeur ; sinon un facteur, jamais sous la largeur lisible. */
 const GROESSEN = [0, 1, 1.5, 2.25, 3.4];
+/** Les cellules des tableaux du Lageplan : sur un petit écran le texte passe à la ligne, il n'est pas coupé. */
 const LESBAR_PX = 760;
 const PALETTE = [OBJEKT_ART.POSTEN_HFE, OBJEKT_ART.HANDSCHALTER, OBJEKT_ART.WARNGEBER, OBJEKT_ART.ZENTRALE];
 const FREI_KURZ = { [OBJEKT_ART.POSTEN_HFE]: "ZFS", [OBJEKT_ART.HANDSCHALTER]: "HS", [OBJEKT_ART.WARNGEBER]: "WG", [OBJEKT_ART.ZENTRALE]: "ZP" };
@@ -314,7 +315,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
         {!zone && o.stuecke.map((s, i) => [s.punkte[0], s.punkte[s.punkte.length - 1]].map((p, k) => (
           (k === 0 ? s.anfangGekappt : s.endeGekappt) ? null : <circle key={`${i}-${k}`} cx={zehntel(p.x)} cy={zehntel(p.y)} r={e * 0.16} fill={ROT} />)))}
         {o.punktfoermig && <circle cx={zehntel(o.x)} cy={zehntel(o.y)} r={e * 0.35} fill={ROT} fillOpacity="0.6" />}
-        {o.sichtbar && o.meter != null && <text x={zehntel(o.x)} y={zehntel(o.y + (zone ? -e * 0.55 : e * 0.85))} fill={ROT} {...schrift} {...(zone ? halt : {})}>{`${o.meter} m`}</text>}
+        {o.sichtbar && o.meter != null && <text x={zehntel(o.x)} y={zehntel(o.y + (zone ? METER_VERSATZ.zone : METER_VERSATZ.linie) * e)} fill={ROT} {...schrift} {...(zone ? halt : {})}>{`${o.meter} m`}</text>}
       </g>);
   }
 
@@ -435,20 +436,20 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
 
         {hatBild && <div className="no-print" data-anker="projektierung-lageplan-palette">
           {!fest && handschalter && <button className="btn-prim" data-anker="projektierung-lageplan-auto" onClick={autoZeichnen}>{tt("Handschalter und Warnmittel automatisch einzeichnen")}</button>}
-          {!fest && <div className="seg">{PALETTE.map((art) => (
+          {!fest && <div className="seg" style={{ flexWrap: "wrap", maxWidth: "100%" }}>{PALETTE.map((art) => (
             <button key={art} className={werkzeug === art ? "on" : ""} data-anker={`projektierung-lageplan-werkzeug-${art}`} onClick={() => setWerkzeug(werkzeug === art ? null : art)}>{tt(FREI_WORT[art])}</button>))}</div>}
           {!fest && werkzeug && <div className="hint">{tt("In den Plan klicken, um das gewählte Symbol zu setzen.")}</div>}
         </div>}
-        {hatBild && <div className="table-scroll"><table className="tbl" data-anker="projektierung-lageplan-legende"><thead><tr><th>{tt("Symbol")}</th><th>{tt("Bedeutung")}</th></tr></thead>
+        {hatBild && <div className="table-scroll pj-umbruch"><table className="tbl" data-anker="projektierung-lageplan-legende"><thead><tr><th>{tt("Symbol")}</th><th>{tt("Bedeutung")}</th></tr></thead>
           <tbody>{Object.keys(FREI_WORT).map((art) => (
-            <tr key={art}><td><svg viewBox="0 0 40 40" width="28" height="28" role="img" aria-label={tt(FREI_WORT[art])}>{freiSymbol(art, 20, 20, 12, 14, haus)}</svg></td><td style={{ whiteSpace: "normal" }}>{tt(FREI_WORT[art])}</td></tr>))}</tbody></table></div>}
+            <tr key={art}><td><svg viewBox="0 0 40 40" width="28" height="28" role="img" aria-label={tt(FREI_WORT[art])}>{freiSymbol(art, 20, 20, 12, 14, haus)}</svg></td><td>{tt(FREI_WORT[art])}</td></tr>))}</tbody></table></div>}
         {autoHinweise.map((h, i) => (
           <div key={`auto-${h.code}-${i}`} className="hint" data-anker={`projektierung-lageplan-auto-hinweis-${h.code}`}>
             <span className="kf-chip grau">{tt("bitte prüfen")}</span>{" "}{hinweisSatz(h) || (CODE_TEXT[h.code] ? tt(CODE_TEXT[h.code]) : tt("Hinweis ohne Beschreibung"))}</div>))}
-        {frei.length > 0 && <div className="table-scroll"><table className="tbl" data-anker="projektierung-lageplan-freie"><thead><tr>
+        {frei.length > 0 && <div className="table-scroll pj-umbruch pj-zeilen"><table className="tbl" data-anker="projektierung-lageplan-freie"><thead><tr>
           <th>{tt("Symbol")}</th><th className="r">{`km`}</th><th>{tt("Herkunft")}</th><th /></tr></thead>
           <tbody>{frei.map((o) => (
-            <tr key={o.id}><td style={{ whiteSpace: "normal" }}>{tt(FREI_WORT[o.art])}{o.etikett ? ` · ${o.etikett}` : ""}</td>
+            <tr key={o.id}><td>{tt(FREI_WORT[o.art])}{o.etikett ? ` · ${o.etikett}` : ""}</td>
               <td className="r tnum b">{o.km == null ? "—" : kmText(o.km)}</td>
               <td><span className="kf-chip grau">{o.auto ? tt("automatisch") : tt("von Hand")}</span>
                 {o.schematisch && <>{" "}<span className="kf-chip orange">{tt("schematisch, ohne Eichung")}</span></>}
@@ -472,13 +473,13 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
         {stand.objekte.some((o) => o.verschoben) && <div className="hint" data-anker="projektierung-lageplan-verschoben">
           {tt("Verschobene Objekte behalten ihren Kilometer: Die Verschiebung ist nur zeichnerisch. Die dünne Linie führt zum wirklichen Ort am Gleis.")}</div>}
 
-        {hatBild && referenzen.length > 0 && <div className="table-scroll"><table className="tbl" data-anker="projektierung-lageplan-referenzen"><thead><tr>
+        {hatBild && referenzen.length > 0 && <div className="table-scroll pj-umbruch pj-zeilen pj-punkte"><table className="tbl" data-anker="projektierung-lageplan-referenzen"><thead><tr>
           <th>{tt("Referenzpunkt")}</th><th>{`km`}</th><th /></tr></thead>
           <tbody>{referenzen.map((r, i) => {
             const vorschlag = r.km == null && eich ? eich.punktZuKm(r) : null;
             const rund = vorschlag && !vorschlag.fehler ? kmGerundet(vorschlag.km, vorschlag.mProPx) : null;
             return (
-              <tr key={i}><td className="b tnum">{i + 1}</td>
+              <tr key={i}><td className="b tnum"><span className="pj-schmal-wort">{tt("Punkt")}{" "}</span>{i + 1}</td>
                 <td className="tnum">{fest ? (r.km == null ? "—" : kmText(r.km)) : (
                   <input className="inp num" style={{ maxWidth: 150 }} inputMode="decimal" key={`${i}|${r.km}`} data-anker={`projektierung-lageplan-km-${i}`} aria-label={tt("Kilometer des Referenzpunkts")}
                     defaultValue={r.km == null ? "" : kmText(r.km)} placeholder={rund ? `≈ ${rund.km.toFixed(rund.stellen).replace(".", ",")}` : "12,345"}
@@ -487,7 +488,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
                 <td>{!fest && <button className="btn-dark no-print" data-anker={`projektierung-lageplan-entfernen-${i}`} onClick={() => senden(referenzEntfernen(z, i))}>{tt("Entfernen")}</button>}</td></tr>);
           })}</tbody></table></div>}
 
-        {stand.objekte.length > 0 && <div className="table-scroll"><table className="tbl" data-anker="projektierung-lageplan-objekte"><thead><tr>
+        {stand.objekte.length > 0 && <div className="table-scroll pj-umbruch pj-zeilen"><table className="tbl" data-anker="projektierung-lageplan-objekte"><thead><tr>
           <th>{tt("Objekt")}</th><th className="r">{`km`}</th><th>{tt("Lage im Plan")}</th><th /></tr></thead>
           <tbody>{stand.objekte.map((o) => (
             <tr key={o.id}><td>{tt(OBJEKT_WORT[o.id])}{o.kuerzel ? ` (${o.kuerzel})` : ""}</td>
