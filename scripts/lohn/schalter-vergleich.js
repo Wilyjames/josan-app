@@ -15,6 +15,13 @@
 //   · Schalter, die nur einen Schirm oder die Uhr betreffen (Abzüge « verfügbar », Nachtschicht von gestern) ;
 //   · geschlossene Monate behalten in der App ihre Photo — hier werden sie gerechnet, als wären sie offen.
 //  Das Ergebnis ist darum eine SCHÄTZUNG der offenen Monate, nicht die Abrechnung.
+//
+//  NUR SUMMEN (M5, 18.11.2026) : das Ergebnis trägt keinen Namen UND keinen Betrag einer einzelnen Person — die Spalte
+//  « größter Einzelbetrag » ist darum gestrichen. Zeigt ein Monat nur EINE betroffene Person, ist die Summe ihr Betrag :
+//  diese Zeile dann nicht in den Bus, nur dem Inhaber.
+//  DER MESSLAUF IM BANK IST ÜBERSPRUNGEN (`describe.skipIf`), solange LOHN_SV_SICHERUNG und LOHN_SV_AUS fehlen : das ist
+//  gewollt und zugelassen (M5) — der Lauf braucht eine echte Sicherung, die nie im Dépôt liegt. Die Rechnung selbst
+//  ist durch die Fälle der erfundenen Welt gedeckt.
 // ============================================================
 import { lnAbgleichVergleich } from "../../src/modules/lohn/lnAbgleichVergleich.js";
 import { _readFromFuerBank } from "../../src/data/backendFlag.js";
@@ -46,7 +53,7 @@ function tafel(keys, karte, monate, heute) {
 function unterschied(vor, nach, monate) {
   const je = {};
   for (const monat of monate) {
-    const s = { personen: 0, betroffen: 0, stunden: 0, grundlohn: 0, zuschlaege: 0, abwesenheiten: 0, brutto: 0, vma: 0, bruttoVorher: 0, groessterEinzelBrutto: 0 };
+    const s = { personen: 0, betroffen: 0, stunden: 0, grundlohn: 0, zuschlaege: 0, abwesenheiten: 0, brutto: 0, vma: 0, bruttoVorher: 0 };
     const schluessel = new Set([...vor.keys(), ...nach.keys()].filter((k) => k.startsWith(monat + "|")));
     for (const k of schluessel) {
       const a = vor.get(k) || {}, n = nach.get(k) || {};
@@ -54,7 +61,6 @@ function unterschied(vor, nach, monate) {
       const d = Object.fromEntries(FELDER.map((f) => [f, R2((n[f] || 0) - (a[f] || 0))]));
       if (FELDER.some((f) => d[f] !== 0)) s.betroffen++;
       for (const f of ["stunden", "grundlohn", "zuschlaege", "abwesenheiten", "brutto", "vma"]) s[f] += d[f];
-      if (Math.abs(d.brutto) > Math.abs(s.groessterEinzelBrutto)) s.groessterEinzelBrutto = d.brutto;
     }
     for (const f of Object.keys(s)) s[f] = R2(s[f]);
     je[monat] = s;
@@ -109,7 +115,7 @@ export function uezVergleich({ keys = {}, karte = {}, monate = [], heute = null,
 /** Die Tafel als Text (Semikolon, deutsches Komma) — ohne einen einzigen Namen. */
 export function schalterVergleichCsv(erg) {
   const de = (x) => String(x).replace(".", ",");
-  const K = ["personen", "betroffen", "stunden", "grundlohn", "zuschlaege", "abwesenheiten", "brutto", "vma", "bruttoVorher", "groessterEinzelBrutto"];
+  const K = ["personen", "betroffen", "stunden", "grundlohn", "zuschlaege", "abwesenheiten", "brutto", "vma", "bruttoVorher"];
   const zeilen = [["schalter", "monat", ...K].join(";")];
   const block = (name, je) => { for (const m of erg.monate) zeilen.push([name, m, ...K.map((k) => de(je[m][k]))].join(";")); };
   for (const s of erg.schalter) { if (typeof erg.je[s] === "string") zeilen.push([s, erg.je[s]].join(";")); else block(s, erg.je[s]); }
