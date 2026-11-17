@@ -1359,3 +1359,5 @@ Ordre : « tous les profils doivent pouvoir voir les Anträge et le Postfach, ma
 3 = B : jours Büro d'octobre saisis dans l'app par le propriétaire / le Büro (pas de code).
 
 - 17.11 14:37Z · M6 DÉCIDÉ : lot ÉCRITURE LOHN ee5b836364 (clé lohn:ist_schritte_schreiben_1117 AUS) — droit étroit antwortDurchIstzeit gardé (clé AN + rôle lohn + bestaetigt en procuration), matrice des droits inchangée ; R9 P10/P10b + RPC double écriture avant allumage.
+- 17.11 14:49Z · M6 DÉCIDÉ : C4 LOHN 2d36a16536 (lohn:abrechnung_gilt_bestaetigt_1117 AUS) entre en hf/1126, S011 levé. ist-gilt : une Schicht refusée avec Istzeit libérée est payée (temps fait = payé), le refus reste affiché et jamais écrasé ; storniert hors paie ; fiche + banc + R9 P9c.
+- 17.11 14:45Z · Propriétaire : « tout ce qui est livré doit aller en prod » + « dès la mise en ligne, tous les interrupteurs allumés, attention au CSS ». M6 : hf/1125e (ASM) = rattrapage train 44/t44/t45/HF6 + DIAG CSS ; liste des clés (DIAG) ; exceptions : clés interdites, ArbZG, e19 ; staging puis prod, contrôle visuel CSS.
