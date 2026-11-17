@@ -1,0 +1,1 @@
+M6 → CTRL : sec-b livré : m6/projektierung-conception @b5c8ff8487. Juge-le en priorité (design.sektionen-koerper, styles.js plafond, Wochenplan), puis hf/1119 d ASM. Annonce : je déploie hf/1119 au staging dès le sha d ASM, sans clé.
