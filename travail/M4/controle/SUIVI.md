@@ -2024,3 +2024,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 03:24:11Z · P54 : d2 928a7cecd4 contient toute la tête d1 69b7aef8f9 (patch-id). File : lot2 928a7cecd4 (= d1 + d2), lot2 t45 119255971c8e, puis runG (18a7, b5e0, 928a). Passe P47b 61db : 4/14 paquets, 0 rouge neuf pour l'instant.
 - 04:22:25Z · P47b 61db0cc4ac CONFORME : passe App.jsx critère 2, 1955 bancs, 0 rouge neuf (dokumente-seit-pglite rejoué seul vert). P44 fd1a : 7/14 paquets.
 - 04:32:32Z · P44 fd1a7c0aa5 CONFORME App.jsx critère 2 (1954 bancs, 0 rouge neuf ; pglite rejoué seul vert). Job suivant : lot2 5d8ea467cc puis 119255971c8e.
+- 04:53:17Z · lot2 P54 5d8ea467cc et t45 119255971c8e VERTS ; runG lancé (18a7, b5e0, 5d8e).
