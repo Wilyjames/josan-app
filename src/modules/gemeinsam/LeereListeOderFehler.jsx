@@ -16,7 +16,7 @@ import { useLeseFehler } from "../../lib/leseFehlerHook.js";
 export const LEERE_LISTE_SCHALTER = "fehler:leere_liste_erneut_laden";
 
 /** Le seul lecteur de l'interrupteur (standard AUS). */
-export function leereListeAn() {
+export function leereListeAn() { // eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source
   try { return schalterAn(LEERE_LISTE_SCHALTER) === true; } catch { return false; }
 }
 

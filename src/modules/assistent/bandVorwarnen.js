@@ -34,7 +34,7 @@ export function bandMitVorwarnen(beifahrer, view, quellen = {}) {
   if (!josanSchalterAn(JOSAN_SCHALTER.VORWARNEN)) return beifahrer;
   if (!beifahrer || !beifahrer.gelesen || !Array.isArray(beifahrer.saetze)) return beifahrer;
   const q = quellen || {};
-  let saetzeVor = [];
+  let saetzeVor;
   if (Array.isArray(q.saetze)) saetzeVor = q.saetze;
   else { try { saetzeVor = vorwarnungen(q).saetze || []; } catch { return beifahrer; } }
   const hier = saetzeVor.filter((s) => s && s.ziel && txt(s.ziel.view) && txt(s.ziel.view) === txt(view));

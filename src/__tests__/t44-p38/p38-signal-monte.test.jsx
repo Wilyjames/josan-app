@@ -17,7 +17,7 @@
 //  `week`, même `waState`, même `drole`) — les deux ne peuvent pas se
 //  contredire.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createElement as h } from "react";
