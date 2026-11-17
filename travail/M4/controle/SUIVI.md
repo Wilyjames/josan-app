@@ -2055,3 +2055,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:05:33Z · hf/1121 en prod (M6). R9 HF7 sur preuve INDIRECTE (garde serveur lue, 2 dépôts réels acceptés depuis le 12.11, pglite 52/52) : pas de geste réel MA au staging. Noté comme écart à R9 ; M6 surveille le 1er dépôt réel.
 - 10:18:09Z · PROD hf/1121 dc778dc205 : carte prod-apres-HF1121-M6.json = attendue octet par octet (842, 62ca571b00d8).
 - 10:28:24Z · HF7 v2 complément : globaux a8ea vs 9ffa 0 neuf. Passe voisins 1329 bancs NULLE (timeout 1800 s, pas de ligne Test Files) → remplacée par les voisins kraftstoff ciblés sur hf/1122 (runV).
+- 10:41:41Z · hf/1122 e0844d2522 CONFORME prod clés AUS (lots prouvés sans code ; voisins 751 : 1 rouge hérité ; globaux 0 neuf).
