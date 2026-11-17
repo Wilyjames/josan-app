@@ -12,6 +12,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
+import { pdfWorker } from "../pdfWorker.js";
 import { lageplanSeite } from "../lageplanBild.js";
 import { leereZeichnung, seiteWaehlen } from "../lageplan.js";
 import LageplanZeichnung from "./LageplanZeichnung.jsx";
@@ -43,7 +44,9 @@ export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl,
       try {
         const pdfjs = await pdfjsLaden();
         // Des octets neufs à chaque rendu : pdf.js peut vider le tampon qu'il reçoit.
-        const r = await lageplanSeite(pdfjs, await datei.arrayBuffer(), seite, ZIELBREITE);
+        const bytes = await datei.arrayBuffer();
+        // `lageplanSeite` rend ses refus en valeur : pas de reprise à faire ici, le worker gardé suffit.
+        const r = await lageplanSeite(pdfjs, bytes, seite, ZIELBREITE, { worker: pdfWorker(pdfjs) });
         if (lebt) setBild({ seite, ...r });
       } catch { if (lebt) setBild({ seite, fehler: "seite_nicht_lesbar" }); }
     })();

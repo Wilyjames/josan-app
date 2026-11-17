@@ -24,6 +24,7 @@ import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
 import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
+import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
@@ -220,6 +221,11 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   async function listeLaden() {
     try { const r = await projektierungRepository.auflisten(); if (!r.fehler) setListe(r.eintraege || []); } catch { /* la liste reste celle d'avant */ }
   }
+  // Au montage : le lecteur de PDF se prépare (bibliothèque et worker), pour que la première lecture ne l'attende pas.
+  useEffect(() => {
+    const t = setTimeout(() => { pdfWorkerVorwaermen(pdfjsLaden); }, 400);
+    return () => clearTimeout(t);
+  }, []);
   // Au montage : les dossiers enregistrés et les réglages de la maison.
   useEffect(() => {
     let lebt = true;
@@ -288,9 +294,13 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     if (!f) return;
     try {
       const pdfjs = await pdfjsLaden();
-      const doc = await pdfjs.getDocument({ data: new Uint8Array(await f.arrayBuffer()), verbosity: 0 }).promise;
+      const bytes = await f.arrayBuffer();
+      const seitenzahl = await mitPdfWorker(pdfjs, async (worker) => {
+        const aufgabe = pdfjs.getDocument({ data: new Uint8Array(bytes.slice(0)), verbosity: 0, ...(worker ? { worker } : {}) });
+        try { return (await aufgabe.promise).numPages; } finally { try { await aufgabe.destroy(); } catch { /* déjà refermé */ } }
+      });
       setDatei(f);
-      setLesung({ unklar: 0, seitenzahl: doc.numPages });
+      setLesung({ unklar: 0, seitenzahl });
     } catch { if (toast) toast(tt("Die Datei konnte nicht gelesen werden.")); }
   }
 
@@ -299,7 +309,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     setLiest(true);
     try {
       const pdfjs = await pdfjsLaden();
-      const { seiten, unklareKaestchen } = await siplaSeiten(pdfjs, await f.arrayBuffer());
+      const bytes = await f.arrayBuffer();
+      const { seiten, unklareKaestchen } = await mitPdfWorker(pdfjs, (worker) => siplaSeiten(pdfjs, bytes, { worker }));
       const modell = siplaModell(seiten, { mitLesung: true });
       const neu = { id: dossierIdNeu(), modell, datei: { name: f.name }, akteur, zeit: jetzt() };
       // Le même numéro est déjà là : la nouvelle lecture reprend ce qui vaut encore. Sinon le modèle choisi, sinon un dossier neuf.

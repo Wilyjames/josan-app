@@ -61,7 +61,7 @@ export async function lageplanSeite(pdfjs, bytes, seitenNr, zielBreite, optionen
   // dans pdf.js 6 le document n'a plus de `destroy` (mesuré, voir geraet.js).
   let aufgabe = null;
   try {
-    aufgabe = pdfjs.getDocument({ data, useWorkerFetch: false, isEvalSupported: false, verbosity: 0 });
+    aufgabe = pdfjs.getDocument({ data, useWorkerFetch: false, isEvalSupported: false, verbosity: 0, ...(optionen.worker ? { worker: optionen.worker } : {}) });
     const doc = await aufgabe.promise;
     if (!Number.isInteger(seitenNr) || seitenNr < 1 || seitenNr > doc.numPages) return { fehler: C.SEITE_UNBEKANNT, seiten: doc.numPages };
     const page = await doc.getPage(seitenNr);
