@@ -215,3 +215,5 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 17.11 16:09Z · PROD V2a : datei:groesse_4mb, ln:bestellung_gebiert = an (R9 staging OK, bus e8cddece3b) · HF14/HF16/HF13 restent AUS (non prouvés).
 - 17.11 16:25Z · C1+C2+V2a prod +15 : 6 lignes bruit, 0 « 42501 ». fuhrpark:bedarf_glocke : UNE salve de 99 cloches fz_bedarf à 16:09:38Z (7 destinataires, rattrapage des MA planifiés sans véhicule), rien depuis. kv.spiegel_fehler_alarm : 0 cloche. Gardé allumé.
 - 17.11 16:43Z · PROD+STAGING fuhrpark:bedarf_glocke = aus (risque ping-pong entre comptes Dispo, DIAG) jusqu au correctif cdadf963dc + fuhrpark:bedarf_glocke_nur_voll. Les 99 cloches déjà parties restent.
+
+17:37:39Z M6 prod : dokument:akte_mit_checkliste = "an" (HF14, R9 staging OK 6760a698b1, OK CTRL 17:36Z). Avant : ln:auf_kommando an, akten 9, Checklisten ouvertes 164 dont 0 sur un chantier ayant une Akte. Carte 885 md5 d72eb1b52868 sha256 d1eba2b49d84 = attendu CTRL. err24 1 h avant : 0.
