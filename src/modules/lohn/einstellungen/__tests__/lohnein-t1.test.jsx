@@ -134,7 +134,7 @@ describe("③ Regel", () => {
     expect(verlaufVon(liste, "mindest.tagMinuten").map((v) => v.wert)).toEqual([460, 450, 420]);
   });
   it("angebunden ist nur, was der Rechnung wirklich ankommt (P1 P49 : A9) ; sonst Speichern unmöglich", () => {
-    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).map((e) => e.id).sort()).toEqual(["A11-pause-ab", "A14-mindest", "A15-ln-vma-satz", "A15-ln-vma-schwelle", "A20-up-teilzeit", "A5-basis-ab", "A6-ausfall-ab", "A9-fz-schicht", "F1-minijob"]);
+    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).map((e) => e.id).sort()).toEqual(["A11-pause-ab", "A14-mindest", "A15-ln-vma-satz", "A15-ln-vma-schwelle", "A20-up-teilzeit", "A5-basis-ab", "A6-ausfall-ab", "A9-fz-schicht", "F1-minijob", "H1-urlaub-teilzeit", "H1-urlaub-vollzeit"]);   // repose sur hf/1125e : A20 (UP-Tag Teilzeit) de 1125d ET les deux lignes H1 du droit a conges par defaut (P1 P54 c) — on garde les deux
     expect(versionPruefen({ schluessel: "hinweis.mindestlohn", wert: 14, gueltigAb: "2027-01", grund: "x" }).fehler).toEqual([FEHLER.NICHT_EINSTELLBAR]);
   });
   const pr = (eingabe, ctx = {}) => versionPruefen({ schluessel: "mindest.tagMinuten", ...eingabe }, { eintrag: PROBE, ...ctx });
@@ -245,7 +245,9 @@ describe("⑧ Schirm, erster Rendu", () => {
     expect(h).toContain("Anbindung folgt");
   });
   it("« Ändern » nur an einer angebundenen Zeile (P1 P49 : A9) und nur mit dem Recht", () => {
-    for (const r of ["master", "lohn"]) expect((html(r).match(/>Ändern</g) || []).length, r).toBe(9);   // P1 P49 : les 8 réglages reliés au calcul · 17.11 : + A20 (UP-Tag Teilzeit)
+    for (const r of ["master", "lohn"]) expect((html(r).match(/>Ändern</g) || []).length, r).toBe(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).length);   // P1 P49 : les réglages reliés au calcul — P1 P54 (c) : comptés sur le catalogue (l'inventaire est épinglé au ③), plus à la main
+    //  Repose sur hf/1125e : 1125d figeait ce compte à 9 en toutes lettres. On GARDE sa borne, en plus du compte sur le catalogue — 9 d'avant + les deux lignes H1.
+    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).length, "le compte des réglages reliés au calcul").toBe(11);
     expect(html("chefin")).not.toMatch(/>Ändern</);
   });
   it("erster offener Monat", () => {
