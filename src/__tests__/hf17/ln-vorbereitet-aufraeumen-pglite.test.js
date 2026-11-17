@@ -31,7 +31,7 @@ const block = (von, bis) => SQL.slice(SQL.indexOf(von), bis ? SQL.indexOf(bis) :
 const VORSCHAU = block("-- ① VORSCHAU", "-- ② LE PASSAGE").trim().replace(/;\s*$/, "");
 const PASSAGE = block("-- ② LE PASSAGE", "-- ③ CONTRÔLE");
 const passage = (lauf, ketten, fiches) => PASSAGE.replace("'ln-aufraeumen-REMPLIR'", `'${lauf}'`)
-  .replace(/v_ketten  integer := -1;/, `v_ketten  integer := ${ketten};`).replace(/v_fiches  integer := -1;/, `v_fiches  integer := ${fiches};`);
+  .replace(/v_ketten {2}integer := -1;/, `v_ketten  integer := ${ketten};`).replace(/v_fiches {2}integer := -1;/, `v_fiches  integer := ${fiches};`);
 
 const fiche = (id, { wurzel = id, version = 1, vorgaenger = null, zustand = "Entwurf", felder = {}, vorlage = "LNW-INFRAGO", mehr = {} } = {}) => ({
   id, wurzel, vorgaenger, version, vorlage, zustand, sids: [], felder, tabellen: {}, zuErgaenzen: [],
