@@ -25,6 +25,8 @@ import { logEreignis } from "../../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { planKontrolle } from "../planKontrolle.js";
 import { schichtAusPlan } from "../wochenplan.js";
+import { schichtenSerieAn } from "../schalter.js";
+import SchichtenSerie from "./SchichtenSerie.jsx";
 import { kontrolleSatz } from "../hinweisTextKontrolle.js";
 import { ROLLE_WORT, datumDe } from "../hinweisTextWochenplan.js";
 import { KontrolleBlock } from "./SchichtProjektierung.jsx";
@@ -122,6 +124,8 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
         {meldung && <div className="hint" data-anker="projektierung-planung-anlegen-meldung" data-code={meldung.code}>
           <span className={`kf-chip ${meldung.fehler ? "orange" : "gruen"}`}>{tt(meldung.fehler ? "Nicht angelegt" : "Angelegt")}</span>{" "}{tt(kontrolleSatz({ code: meldung.code }))}
           {meldung.uhrzeitOffen && <>{" "}{tt(kontrolleSatz({ code: "anlegen_uhrzeit_offen" }))}</>}</div>}
+        {/* Baustein 2 (17.11.2026) : tous les jours du plan en un geste, derrière sa clé (éteinte). */}
+        {schichtenSerieAn() && <SchichtenSerie dossier={dossier} soll={soll} schichten={k.schichten} weeks={weeks || []} heute={tag} darf={darf} beispiel={beispiel} akteur={akteur} updateWeek={updateWeek} toast={toast} />}
 
         {vorgaben && <details className="pj-klappe" data-anker="projektierung-planung-vorgaben" open={n === 0}>
           <summary>{tt("Vorgaben aus dem Sicherungsplan")}<span className="pj-klappe-unter">{tt("Gültigkeit, Arbeitszeit, Ort, Personal und Material je Schicht")}</span></summary>

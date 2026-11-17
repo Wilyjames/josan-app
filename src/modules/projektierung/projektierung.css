@@ -457,6 +457,24 @@
 .pj details > summary { cursor: pointer; }
 .pj .fns { line-height: 1.45; }
 
+/* ── Toutes les Schichten du plan en un geste (17.11.2026, Baustein 2) ── */
+.pj .pj-serie { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: var(--pj-flaeche); box-shadow: 0 0 0 1px var(--pj-linie); display: flex; flex-direction: column; gap: 12px; }
+.pj .pj-serie-kopf { display: flex; flex-direction: column; gap: 4px; }
+.pj .pj-serie-titel { font-size: 15px; font-weight: 700; color: var(--pj-tinte); }
+.pj .pj-serie-satz { font-size: 12.5px; line-height: 1.5; color: var(--pj-leise); }
+.pj .pj-serie-wahl { display: flex; flex-wrap: wrap; gap: 8px; }
+.pj .pj-serie-wochen { display: flex; flex-direction: column; gap: 10px; }
+.pj .pj-serie-woche { display: flex; align-items: flex-start; gap: 12px; }
+.pj .pj-serie-kw { flex: 0 0 56px; padding-top: 11px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-serie-tage { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.pj .pj-serie-tag { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 40px; padding: 6px 10px; border-radius: 10px; box-shadow: 0 0 0 1px var(--pj-linie); background: var(--pj-flaeche); font-size: 13px; font-weight: 600; color: var(--pj-tinte); cursor: pointer; }
+.pj .pj-serie-tag input { width: 18px; height: 18px; margin: 0; accent-color: var(--pj-akzent); flex: none; }
+.pj .pj-serie-tag.an { box-shadow: 0 0 0 1.5px var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 7%, var(--pj-flaeche)); }
+.pj .pj-serie-tag.aus { cursor: default; color: var(--pj-leise); background: color-mix(in srgb, var(--pj-tinte) 3%, var(--pj-flaeche)); }
+.pj .pj-serie-tag-name { white-space: nowrap; }
+.pj .pj-serie-tag-grund { flex: 1 1 100%; font-size: 11.5px; font-weight: 500; color: var(--pj-leise); }
+.pj .pj-serie-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+
 /* ── Le bouton d'un Hinweis : il ouvre l'endroit où l'information se corrige (17.11.2026) ── */
 .pj .pj-hinweis-ziel { margin: 8px 0 2px; }
 .pj .pj-klaeren-geste { flex-wrap: wrap; }
@@ -544,6 +562,12 @@
   .pj .pj-schicht > summary > .pj-schicht-ort { grid-column: 1 / -1; white-space: normal; }
   .pj .pj-schicht > .pj-kontrolle { padding-left: 6px; }
   .pj .pj-anlegen { flex-direction: column; align-items: stretch; }
+  .pj .pj-serie { padding: 14px; }
+  .pj .pj-serie-woche { flex-direction: column; gap: 6px; }
+  .pj .pj-serie-kw { flex: 0 0 auto; padding-top: 0; }
+  .pj .pj-serie-tage { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .pj .pj-serie-tag { min-height: 46px; }
+  .pj .pj-serie-fuss .btn-prim { width: 100%; min-height: 48px; }
   .pj .pj-anlegen > div { flex: 0 0 auto; }
   .pj .pj-anlegen .btn-prim { width: 100%; min-height: 48px; }
   .pj .pj-anlegen-datum .inp { width: 100%; min-height: 46px; }

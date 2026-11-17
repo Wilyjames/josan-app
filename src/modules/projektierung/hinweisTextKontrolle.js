@@ -103,6 +103,7 @@ const SAETZE = {
   anlegen_beispiel: "Aus einem Beispiel wird keine Schicht angelegt.",
   anlegen_akteur_fehlt: "Ohne den Namen des Bearbeiters wird keine Schicht angelegt.",
   anlegen_ohne_nummer: "Ohne Sicherungsplan-Nummer wird keine Schicht angelegt.",
+  serie_schon_angelegt: "An diesem Tag nennt schon eine Schicht diesen Sicherungsplan.",
   anlegen_ok: "Die Schicht ist im Wochenplan angelegt, ohne Personal. Bitte das Personal im Wochenplan setzen; die Kontrolle zeigt, was noch fehlt.",
   anlegen_uhrzeit_offen: "Die Uhrzeit ergibt sich aus Abschnitt 1.4 nicht eindeutig und bleibt leer.",
 };

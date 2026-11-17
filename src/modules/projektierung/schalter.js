@@ -49,6 +49,15 @@ export function kastenSiplaAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_KASTEN_SIPLA) === true; } catch { return false; }
 }
 
+/**
+ * Toutes les Schichten de la Gültigkeit en un geste (17.11.2026, Baustein 2) : une clé à part,
+ * ÉTEINTE par défaut. Éteinte, l'écran n'offre que la Schicht d'un jour, comme avant.
+ */
+export const SCHALTER_SCHICHTEN_SERIE = "projektierung:schichten_serie";
+export function schichtenSerieAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_SCHICHTEN_SERIE) === true; } catch { return false; }
+}
+
 /** Qui voit le module allumé : les profils qui écrivent le Wochenplan, selon
  *  le droit en vigueur (le standard de la maison ou sa surcharge des
  *  Stammdaten), et eux seuls. */

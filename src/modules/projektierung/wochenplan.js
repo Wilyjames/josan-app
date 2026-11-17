@@ -419,19 +419,33 @@ export function schichtAusPlan({ soll, datum, heute = null, weeks = [], darf = f
   }
   if (!ziel) return { fehler: "anlegen_woche_fehlt" };
   const uhrzeit = (soll.arbeitszeit && soll.arbeitszeit.uhrzeit) || "";
-  const felder = soll.felder || {};
-  const adresse = (soll.ort && soll.ort.adresse) || "";
-  const mutator = (week) => {
-    if (!week || !Array.isArray(week.blocks)) return;
+  return { ...ziel, datum, uhrzeit, mutator: kastenAusPlan(soll, [ziel.tag]) };
+}
+
+/**
+ * Le Kasten né du plan, pour un ou plusieurs jours de la même semaine : UN bloc (une Baustelle),
+ * chaque jour marqué « geplant » et rempli des champs du plan. Aucune personne n'est posée.
+ * @param {object} soll      `sollvorgaben()`
+ * @param {number[]} tage    les jours de la semaine, 0 = lundi
+ * @returns {(week:object)=>void}  le mutateur de `updateWeek`
+ */
+export function kastenAusPlan(soll, tage) {
+  const uhrzeit = (soll && soll.arbeitszeit && soll.arbeitszeit.uhrzeit) || "";
+  const felder = (soll && soll.felder) || {};
+  const adresse = (soll && soll.ort && soll.ort.adresse) || "";
+  const liste = [...new Set((Array.isArray(tage) ? tage : []).filter((d) => Number.isInteger(d) && d >= 0 && d < 7))].sort((a, b) => a - b);
+  return (week) => {
+    if (!week || !Array.isArray(week.blocks) || !liste.length) return;
     const nb = emptyBlock();
     nb.addr = adresse;
-    const D = nb.days[ziel.tag];
-    markeSetzen(D, "geplant", true);
-    if (uhrzeit) D.uhrzeit = uhrzeit;
-    let z = {};
-    for (const feld of ZUSATZ_TEXTFELDER) if (String(felder[feld] || "").trim()) z = textFeldSetzen(z, feld, felder[feld]);
-    D.z = z;
+    for (const d of liste) {
+      const D = nb.days[d];
+      markeSetzen(D, "geplant", true);
+      if (uhrzeit) D.uhrzeit = uhrzeit;
+      let z = {};
+      for (const feld of ZUSATZ_TEXTFELDER) if (String(felder[feld] || "").trim()) z = textFeldSetzen(z, feld, felder[feld]);
+      D.z = z;
+    }
     week.blocks.push(nb);
   };
-  return { ...ziel, datum, uhrzeit, mutator };
 }
