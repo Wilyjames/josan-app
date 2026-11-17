@@ -69,9 +69,15 @@ const REFUS = Object.freeze({
   KEIN_PLAN: "kein_sicherungsplan", ZU_GROSS: "wert_zu_gross", NICHT_QUITTIERT: "nicht_quittiert", VERSION: "version_unbekannt", VORGAENGER: "vorgaenger_fehlt",
   ANDERER: "anderer_sicherungsplan", GLEICHER: "gleicher_sicherungsplan", KENNUNG: "gleiche_id", GRUND_VERSION: "grund_neue_version_fehlt", BEMERKUNG: "bemerkung_fehlt", BLATT: "blatt_nicht_erzeugt", UEBERLAUF: "blatt_ueberlauf", SONST: "abgelehnt",
   PRUEFLISTE: "pruefliste_offen", ARCHIV: "archiv_nur_lesen", BLATT_UNBEKANNT: "blatt_unbekannt",
+  US_ROLLE: "unterschrift_rolle_unbekannt", US_TEXT: "unterschrift_text_zu_lang", US_DATUM: "unterschrift_datum_ungueltig", US_BILD: "unterschrift_bild_ungueltig",
 });
 /** La phrase de chaque refus : ce que l'écran dit à la place du code. */
 export const FEHLER_SATZ = {
+  // Les signatures de la feuille (dossier.js, unterschriftSetzen) : mêmes phrases que hinweisTextDossier.js.
+  [REFUS.US_ROLLE]: "Diese Zeile gibt es auf dem Projektierungsblatt nicht.",
+  [REFUS.US_TEXT]: "Firma und Name dürfen höchstens 60 Zeichen lang sein.",
+  [REFUS.US_DATUM]: "Dieses Datum ist ungültig und wurde nicht übernommen.",
+  [REFUS.US_BILD]: "Die Unterschrift konnte nicht übernommen werden. Bitte noch einmal unterschreiben.",
   [REFUS.PRUEFLISTE]: "Die Prüfliste hat noch offene oder abweichende Punkte, die Planprüfung lässt sich nicht abschließen.",
   [REFUS.ARCHIV]: "Eine frühere Version wird nur gelesen, an ihr wird nichts geändert.",
   [REFUS.BLATT_UNBEKANNT]: "Dieses Blatt gibt es in der Projektierung nicht.",
@@ -108,9 +114,10 @@ const AKTION = Object.freeze({
   ANGELEGT: "angelegt", KORRIGIERT: "korrigiert", ENTFERNT: "korrektur_entfernt", OPTION: "option_gesetzt", QUITTIERT: "quittiert",
   ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", ZURUECK: "zurueckgegeben", GEOEFFNET: "wieder_geoeffnet", EXPORTIERT: "exportiert", SONST: "unbekannt",
   QUITTUNG_WEG: "quittung_zurueckgenommen", GEHOLT: "zurueckgeholt", NEUE_VERSION: "neue_version", ZEICHNUNG: "zeichnung_geaendert",
-  UEBERNOMMEN: "uebernommen", VORLAGE: "aus_vorlage", IMPORTIERT: "importiert", BLATT_WERT: "blatt_wert_gesetzt", MODELL: "modell_ersetzt",
+  UEBERNOMMEN: "uebernommen", VORLAGE: "aus_vorlage", IMPORTIERT: "importiert", BLATT_WERT: "blatt_wert_gesetzt", MODELL: "modell_ersetzt", UNTERSCHRIFT: "unterschrift_gesetzt",
 });
 export const SPUR_WORT = {
+  [AKTION.UNTERSCHRIFT]: "Unterschriften des Blatts geändert",
   [AKTION.ANGELEGT]: "Dossier angelegt",
   [AKTION.KORRIGIERT]: "Wert eingegeben",
   [AKTION.ENTFERNT]: "Eingabe entfernt",
