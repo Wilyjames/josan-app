@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-15 18:17.
+Compile le 2026-11-17 23:38.
 
 ## Le compte
 
@@ -205,7 +205,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 39 | SYNCHRONICITÉ, ECHTZEIT, NOTIFICATIONS OPTIMISÉES. | Revier seul | R17 | 0 | — |
 | 40 | LA SUPPRESSION EST UNE CASCADE AUTOMATIQUE, DOCUMENTÉE. | code+dossier | R8 | 11 | R08 |
 | 41 | LA SORTIE D'USINE — à la FIN du chantier, pas avant. | code+dossier | R26 | 11 | R25 |
-| 42 | LA DÉMO PARTAGÉE, EN LIGNE, BRANCHÉE PAR LE SEUL MASTER. | code+dossier | R25 | 5 | R25 |
+| 42 | LA DÉMO PARTAGÉE, EN LIGNE, BRANCHÉE PAR LE SEUL MASTER. | code+dossier | R25 | 6 | R25 |
 | 43 | LA GRANDE RECETTE FINALE — DES TESTS ULTRA-PUISSANTS, SANS AGENTS. | code | METHODE-v10 | 1 | — |
 | 44 | TOUS LES MODULES : OPTIMISÉS ET RESTRUCTURÉS. | code | METHODE-v10 | 7 | — |
 | 45 | UNTERKUNFT, VERSION COMPLÈTE. | code | R13 | 22 | — |
@@ -397,7 +397,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 238 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR PROPRIETAIRE. Ce qu'il ordonne | code | — | 12 | — |
 | 239 | FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET | code | — | 7 | — |
 | 240 | LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS | code | — | 4 | — |
-| 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | code | — | 43 | — |
+| 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | code | — | 44 | — |
 | 242 | « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la | code | — | 2 | — |
 | 243 | LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. Réponse de | code | — | 6 | — |
 | 244 | LE DÉPÔT DU BROUILLON DE LA CHECKLISTE AU BAUSTELLEN-POSTFACH EST | code | — | 1 | — |
@@ -463,7 +463,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 308 | CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA | code+dossier | — | 6 | REPRISE-ET-FENETRES-2026-10-01 |
 | 309 | LE QUALITÄTSMANAGER LIT LE LOHN, SANS L'ÉCRIRE, POUR POUVOIR | code+dossier | — | 3 | REPRISE-ET-FENETRES-2026-10-01 |
 | 310 | LA SEITEN-ABDECKUNG REND 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG | code+dossier | — | 21 | REPRISE-ET-FENETRES-2026-10-01 |
-| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | code+dossier | — | 48 | REPRISE-ET-FENETRES-2026-10-01 |
+| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | code+dossier | — | 49 | REPRISE-ET-FENETRES-2026-10-01 |
 | 312 | SEUL CELUI QUI A REÇU OU SIGNÉ LE DOCUMENT LE REND AU MANAGER. La | code+dossier | — | 3 | REPRISE-ET-FENETRES-2026-10-01 |
 | 313 | CE QUE L'ÉCRAN DIT D'UN CHAMP SUIT LA VORLAGE DU CHANTIER, ET UN | code+dossier | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
 | 314 | LES TROIS VORLAGEN SONT LA LOI DU LEISTUNGSNACHWEIS, ET LE SYSTÈME | code+dossier | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
@@ -610,7 +610,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | code | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | code | — | 4 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | code | — | 2 | — |
-| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 43 | — |
+| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 46 | — |
 | 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | code | — | 8 | — |
 | 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | Revier seul | FENSTER-Koordination (die Klauseln 458, 459 und 460 werden von Agenten programmiert) | 0 | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | code | — | 3 | — |
@@ -625,7 +625,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 471 | LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le | Revier seul | FENSTER-Koordination (die Roten der Kette 6 werden korrigiert, die Kette deployt) | 0 | — |
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | Revier seul | FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit) | 0 | — |
 | 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | code | FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen) | 17 | — |
-| 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 17 | — |
+| 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 18 | — |
 | 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 12 | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | Revier seul | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
 | 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 24 | — |
