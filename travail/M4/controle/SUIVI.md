@@ -2027,3 +2027,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 04:53:17Z · lot2 P54 5d8ea467cc et t45 119255971c8e VERTS ; runG lancé (18a7, b5e0, 5d8e).
 - 04:54:20Z · P54 d2 2f2697d2fd = 5d8ea467cc + 1 banc (p1-p54d2-cases) : 32/32 en Berlin ET en UTC ; 4 expect réécrits à date locale (même valeur), 4 ajoutés, 0 affaibli. La passe App.jsx de 5d8e (runG) vaut pour 2f26.
 - 05:07:22Z · runG réordonné (attente M5) : passes App.jsx 2f2697d2fd (P54 d1+d2 complet), 119255971c8e (t45), puis 18a70e34a4 (HF7, 3 paquets gardés), b5e0ea5fd9 (I1). ~1 h par passe.
+- 05:59:03Z · Prod hf/1117 + projektierung:modul (ordre propriétaire 05:58:27Z, R9 staging VERT lu) : attendus code 829 5cfa759c6af9, puis +modul 830 7e315c6336ad.
