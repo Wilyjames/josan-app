@@ -211,3 +211,5 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 17.11 15:49Z · PROD VAGUE B (gardes serveur, migrations présentes) : fuhrpark:schaden_nur_eigenes_fahrzeug, ln:sakra_aendern, ma:homonym_kein_namensrueckfall, notation:note_korrigieren_server, planung:archivierte_woche_gesperrt = an ; monatsabschluss_ma_nur_status = ein · staging +15 propre (0 42501).
 - 17.11 15:52:29Z · PROD + STAGING : ui:responsive_gesamt = "aus" (était "an") sur ordre URGENT du propriétaire (capture, « remets les paramètres d avant » : 100 % ≈ 80 % d avant, nav trop large). AUS = l ancien rendu (feuille R3.1.1 inerte). Carte prod 869 24d352a47c63. ui:barrierefrei (ARIA seul) gardée.
 - 17.11 16:05Z · VB prod +15 : 3 lignes bruit, 0 « 42501 / permission denied ». VERT.
+- 17.11 16:09:04Z · PROD VAGUES C1+C2 (13 clés, liste DECISIONS 15:56Z/15:57Z) · carte 882 f8b81ba949ef = attendu CTRL.
+- 17.11 16:09Z · PROD V2a : datei:groesse_4mb, ln:bestellung_gebiert = an (R9 staging OK, bus e8cddece3b) · HF14/HF16/HF13 restent AUS (non prouvés).
