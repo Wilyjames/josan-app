@@ -3,9 +3,9 @@
 17.11.2026, DIAG, sur ordre du propriétaire relayé par M6. Une capture prod, au téléphone, montre le volet
 des notifications, onglet « Woche ».
 - Code :
-  - `src/modules/notifications/components/glockeLinien.jsx` : icônes, commande « Erinnerung » ;
-  - `glockePanelLage.js` : clé, contexte, place du panneau ;
-  - `glockePanel.css` : toutes les règles sous `.nbell-panel.gl2` ;
+  - `src/modules/notifications/glockeLinien.jsx` : icônes, commande « Erinnerung » (hors de `components/` : ce n'est pas un écran) ;
+  - `src/modules/notifications/components/glockePanelLage.js` : clé, place du panneau ;
+  - `src/modules/notifications/glockePanel.css` : toutes les règles sous `.nbell-panel[data-gl2]` (aucune classe neuve) ;
   - quelques ajouts en fin de ligne dans `NotificationBell.jsx` et `NotificationCenter.jsx`. Aucune ligne
     déplacée : des bancs citent ces fichiers par numéro de ligne.
 - `src/styles.js` n'est pas touché (21 440 lignes).

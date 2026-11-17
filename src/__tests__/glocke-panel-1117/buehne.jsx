@@ -1,5 +1,5 @@
 // HOTFIX CLOCHE (17.11.2026) — scène du banc : le VRAI NotificationCenter, dans un panneau
-// de la forme que monte NotificationBell (clé EIN : `.nbell-panel.gl2`, portail sur <body>,
+// de la forme que monte NotificationBell (clé EIN : `.nbell-panel[data-gl2]`, portail sur <body>,
 // clé posée par le lecteur pur lib/schalterKarte.js), avec les cartes de la capture du propriétaire (kritisch, 10 jours,
 // « Zur Kenntnis genommen » + « Öffnen » + « Erinnerung »). Chargée dans la page par le banc.
 import { createRoot } from "react-dom/client";
@@ -21,7 +21,8 @@ export const LISTE = [
 export function zeigen(neu = true) {
   schalterLeserSetzen(neu ? () => ({ [GLOCKE_PANEL_SCHALTER]: "an" }) : null);
   const d = document.createElement("div");
-  d.className = "nbell-panel" + (neu ? " gl2" : "");
+  d.className = "nbell-panel";
+  if (neu) d.setAttribute("data-gl2", "");
   d.setAttribute("data-anker", "buehne-panel");
   d.style.setProperty("--gl2-top", "70px");
   document.body.appendChild(d);

@@ -15,11 +15,11 @@
 //   · cartes : même marge, même bord, même fond, en clair et en sombre (glockePanel.css).
 //  Rien ne change côté données : mêmes gestes, mêmes ancres (data-anker), mêmes appels.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../i18n.js";
 import "./glockePanel.css";
 
 const svg = (kinder) => (
-  <svg className="gl2-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{kinder}</svg>
 );
 const ICONS = {
@@ -36,7 +36,7 @@ export function AktIcon({ kind }) { return ICONS[kind] || null; }
 /** « Erinnerung » (3 h) et « 24 h » : une commande groupée, mêmes ancres et mêmes gestes qu'avant. */
 export function ErinnernGruppe({ a, n, onAktion, grund }) {
   return (
-    <span className="gl2-erinnern" role="group" aria-label={tt("Erinnerung")}>
+    <span role="group" aria-label={tt("Erinnerung")}>
       <button data-anker="glocke.aktion-snooze" data-id={n.id} data-wert={a.stunden}
         className={"nc-akt nc-akt-snooze" + (a.prim ? " prim" : "")}
         onClick={(e) => { e.stopPropagation(); onAktion(n, a, { grund }); }}>
