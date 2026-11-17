@@ -34,7 +34,7 @@ function prop(name, rechte) {
   const ckl = balise(SRC, "Checkliste");
   const m = new RegExp(`${name}=\\{([^}]*)\\}`).exec(ckl);
   if (!m) throw new Error(`${name} fehlt`);
-  // eslint-disable-next-line no-new-func
+
   return new Function("kannSchreiben", "kannAkteAnlegen", "kannPunktPruefen", "punktPruefen",
     `return (${m[1]});`)(rechte.dateien, rechte.akte, rechte.abzeichnen, () => {});
 }

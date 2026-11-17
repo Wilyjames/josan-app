@@ -41,7 +41,7 @@ export default function VerlustMelden({ weeks = [], toast, an, maAn, akteur, sch
 export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenVorgabe = null, vorgabe = null, onGebucht = null }) {
   const q = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: !datenVorgabe });
   const d = datenVorgabe || q.data || {};
-  const inventar = d.inventar || [], bewegungen = d.bewegungen || [], verluste = d.verlusteNachtraeglich || [];
+  const inventar = d.inventar || []; const bewegungen = useMemo(() => d.bewegungen || [], [d.bewegungen]); const verluste = useMemo(() => d.verlusteNachtraeglich || [], [d.verlusteNachtraeglich]);
   const heute = berlinTag(new Date());
   const vg = vorgabe || {}; const [bs, setBs] = useState(clean(vg.baustelle)), [artikelId, setArtikelId] = useState(clean(vg.artikelId)), [menge, setMenge] = useState(vg.menge != null ? String(vg.menge) : "1");   /* volet MA : la déclaration du MA pré-remplit la feuille, le bureau la relit */
   const [feststellung, setFeststellung] = useState(clean(vg.feststellungsDatum) || heute), [vermutet, setVermutet] = useState("");

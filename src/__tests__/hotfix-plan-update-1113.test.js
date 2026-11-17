@@ -35,7 +35,7 @@ const APP = readFileSync(resolve(__dirname, "../legacy/App.jsx"), "utf8");
 function gardeAusApp(saveT, kuerzlichGeschrieben) {
   const m = APP.match(/const inTipparbeit=\(tag\)=>([\s\S]*?);\n/);
   expect(m, "la garde `inTipparbeit` est lue dans App.jsx").toBeTruthy();
-  // eslint-disable-next-line no-new-func
+
   return new Function("saveT", "kuerzlichGeschrieben", "return (tag)=>" + m[1])(saveT, kuerzlichGeschrieben);
 }
 

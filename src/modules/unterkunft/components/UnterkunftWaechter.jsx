@@ -211,7 +211,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
           typen: ["unterkunft_pruefung_kandidat"], sollIds: lot.map((n) => n.id) });
       });
     })().catch((e) => console.warn("[unterkunft] Prüfung im Hintergrund", e));
-  }, [qc, aktiv, weeks, mitarbeiter, baustellenAdr, kraftstoffWerte, verbrauch,
+  }, [tore, qc, aktiv, weeks, mitarbeiter, baustellenAdr, kraftstoffWerte, verbrauch,
     qU.isSuccess, qU.data, qZ.isSuccess, qZ.data, qK.isSuccess, qK.data,
     qR.isSuccess, qR.data, qLt.isSuccess, qLt.data, qD.isSuccess, qD.data,
     qFg.isSuccess, qFg.data, qFgV.isSuccess, qFgV.data]);
@@ -256,7 +256,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
         });
       }
     })().catch((e) => console.warn("[unterkunft] Bedarf und Leerstand", e));
-  }, [aktiv, weeks, mitarbeiter, baustellenAdr, qU.isSuccess, qU.data, qZ.isSuccess, qZ.data,
+  }, [tore, aktiv, weeks, mitarbeiter, baustellenAdr, qU.isSuccess, qU.data, qZ.isSuccess, qZ.data,
     qVt.isSuccess, qVt.data, qRg.isSuccess, qRg.data]);
 
   // ============================================================
@@ -289,7 +289,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
           typen: [UK_FREIGABE_TYP], sollIds: f.sollIds });
       });
     })().catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
-  }, [aktiv, mitarbeiter, qEnt.isSuccess, qEnt.data]);
+  }, [tore, aktiv, mitarbeiter, qEnt.isSuccess, qEnt.data]);
 
   return null;
 }

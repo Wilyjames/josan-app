@@ -23,6 +23,6 @@ export default function FuehrerscheinWaechter({ fp = {} }) {
       for (const n of lot) gesendet.current.add(n.id);
       await notificationsRepository.raeumeAuf({ praefix: FS_PRAEFIX, typen: ["fz_fuehrerschein"], sollIds: soll });
     }).catch((e) => console.warn("[fuhrpark] fuehrerschein notification", e));
-  }, [fp.fuehrerscheine, fp.geladen, fp.zuordnungen, fp.fahrzeugAnfragen, fp.protokolle]);
+  }, [fp.fuehrerscheine, fp.geladen, fp.zuordnungen, fp.fahrzeugAnfragen, fp.protokolle]);   // eslint-disable-line react-hooks/exhaustive-deps -- `fp` est un objet recomposé à chaque rendu : l'effet suit les champs qu'il lit, sinon il rejouerait à chaque rendu ; `tor` ne change jamais (useState)
   return null;
 }
