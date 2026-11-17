@@ -2113,3 +2113,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 15:50Z · VAGUE B PROD 15:49:10Z : carte prod-apres-VB-M6.json = prod-attendu-1125d-VB-CTRL.json octet par octet (869, 24db61ff6804). CONTRÔLÉ. DÉCIDÉ M6 : 9c56 en prod seulement après R9 staging (ou 2 clés aus avant pose) ; D2 !!rId → LOHN.
 - 15:51Z · hf/1126 fusion refaite 8424 : globaux 0 neuf (tête 3, base 3). Lots 13/13 bons. Styles en cours. M6 : prochaines vagues V2 (HF14/16/18/20 + dokumente:archiv_nachholen, après R9), VC (~15 clés écritures/envois), paie après R9 LOHN + M5.
 - 15:52Z · URGENT M6 (propriétaire) : ui:responsive_gesamt an→aus (pas de DELETE), staging puis prod. Attendu : journal-allumage/prod-attendu-R311-aus-CTRL.json (869).
+- 15:53Z · ui:responsive_gesamt aus (15:52:29Z staging + prod) : carte prod-apres-r311-aus-M6.json = attendu octet par octet (869, 24d352a47c63). CONTRÔLÉ ; référence prod 869 / 24d352a47c63.
