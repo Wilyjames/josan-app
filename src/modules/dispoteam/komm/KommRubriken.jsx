@@ -102,7 +102,7 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   </>;
 }
 
-export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null }) {
+export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null, nurAnsicht = false }) {   // 17.11 komm:alle_sehen : `nurAnsicht` = ce profil lit, ne décide ni n'ouvre (onOeffnen ignoré)
   const [f, setF] = useState("todo");
   // `rechte` : la matrice du monde komm (DEV, kommWelt.antragRechte) ; sinon les droits réels de l'écran Rechte.
   const R = useMemo(() => (rechte ? { entscheidet: (d, k) => (rechte[k] || []).includes(d), entscheider: (k) => rechte[k] || [], label: (d) => DROLE_LABEL[d] || d }
@@ -114,12 +114,12 @@ export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null
   const gruppen = antraegeNachDienst(alle.filter((a) => antragPasst(a, f)).sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || ""))), drole, R).map((g) => ({ ...g, zeilen: g.antraege.map((a) => antragZeile(a, jetzt, { drole, rechte }))   /* B17 : le masque « Abwesenheit » suit le DROIT du lecteur (komm:abwesenheit_maske) */ })); const liste = gruppen.flatMap((g) => g.zeilen);
   return <>
     <div className="lh"><h1>{tt("Anträge")}</h1></div>
-    <p className="rq-lead">{tt("Angemeldet als")} {tt(DROLE_LABEL[drole] || drole || "")}.{regeln.meine.length ? " " + tt("Du entscheidest:") + " " + regeln.meine.map((x) => tt(x)).join(", ") + "." : ""}
+    <p className="rq-lead">{tt("Angemeldet als")} {tt(DROLE_LABEL[drole] || drole || "")}.{regeln.meine.length ? " " + tt("Du entscheidest:") + " " + regeln.meine.map((x) => tt(x)).join(", ") + "." : ""}{nurAnsicht && <span className="rq-hint km-block" data-anker="team.antr.nur-ansicht">{tt("Nur Ansicht — entscheiden können nur die unten genannten Profile. Urlaub zeigt hier nur den Zeitraum.")}</span>}
       {regeln.regeln.length > 0 && <span className="rq-hint km-block km-regeln" data-auf={regelnAuf ? "ja" : undefined}>{regeln.regeln.join(" · ")}</span>}
       {regeln.regeln.length > 0 && <button type="button" className="km-regeln-btn" aria-expanded={regelnAuf} onClick={() => setRegelnAuf((x) => !x)} data-anker="team.antr.regeln">{tt(regelnAuf ? "Weniger" : "Wer entscheidet was?")}</button>}</p>
     <Chips liste={ANTRAG_FILTER} wert={f} setWert={setF} zahl={(k) => alle.filter((a) => antragPasst(a, k)).length} />
     <div className="list km-rubrik">{gruppen.map((g) => <Fragment key={g.id}>{gruppen.length > 1 && <div className="km-antr-dienst" style={{ "--c": g.ik.farbe }} data-anker={"team.antr.dienst." + g.id}><AbtAv ik={g.ik} cls="xs" /><b>{tt(g.label)}</b><small>{g.zeilen.length}</small></div>}{g.zeilen.map((z) => (
-      <button key={z.id} className="row an-row" onClick={() => onOeffnen(z)} data-anker={"team.antr." + z.id}>
+      <button key={z.id} className="row an-row" onClick={onOeffnen && !nurAnsicht ? () => onOeffnen(z) : undefined} aria-disabled={nurAnsicht ? "true" : undefined} title={nurAnsicht ? tt("Nur Ansicht") : undefined} data-anker={"team.antr." + z.id}>
         <span className="an-av"><span className="av" style={{ "--ab": avatarFarbe(z.name) }}>{z.ini}</span><span className="an-t" style={{ "--c": z.typ.c }}><Ic n={z.typ.i} /></span></span>
         <span className="body"><span className="l"><span className="nm">{z.titel}</span><span className="tm">{tt(z.tm)}</span></span>
           <span className="l"><span className="pv">{z.pv}</span><span className={"ast " + z.status.k}>{tt(z.status.l)}</span></span></span></button>))}</Fragment>)}
