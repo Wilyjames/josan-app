@@ -1,4 +1,4 @@
-# Clés livrées AUS (hf/1124 → hf/1125d) — état pour l'allumage · CTRL 17.11 14:52Z
+# Clés livrées AUS (hf/1124 → hf/1125d) — état pour l'allumage · CTRL 17.11 14:50Z
 
 Règle : allumer PAR VAGUE ; staging d'abord ; carte « après » par vague (cmp CTRL). Paie : geste staging R9, 0 écriture SQL de paie.
 
