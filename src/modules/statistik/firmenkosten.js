@@ -83,7 +83,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     if (istBuero(st.ma)) continue;   // L-M13..15 (LAUF 4) : le Büro-Personal est payé par la paie Büro (Soll/Tag, Krank, fixe) — son absence se lit plus bas, au seau « buero », jamais deux fois
     gesehen.add(st.ma.id || st.ma.name); const eig = einsaetzeJe.get(namensSchluessel(st.ma.name)) || [], ant = antraegeJe.get(namensSchluessel(st.ma.name)) || [];   // R3.4 perf : la part de CET homme, triée une fois — pas à chacun de ses mois (kategorienAusDaten ne lit que ses lignes à lui)
     for (const monat of monate) {
-      const kats = kategorienAusDaten({ monat, ma: st.ma, antraege: ant, schulungen, feiertage, einsaetze: eig, sd: st.sd || sd }).filter((k) => drin(k.datum));
+      const kats = kategorienAusDaten({ monat, ma: st.ma, antraege: ant, schulungen, feiertage, einsaetze: eig, sd: st.sd || sd, ist, befund }).filter((k) => drin(k.datum));
       if (!kats.length) continue;
       kategorien += geldLinie(kategorienLohn(st.sd || sd, st.ma, kats).betrag);
     }

@@ -11,18 +11,18 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
-import { urlaubArbeitKonflikte } from "../arbeitStattUrlaub.js";
+import { urlaubArbeitKonflikte } from "../arbeitStattUrlaub.js"; import { useIstFuerUrlaub } from "../useIstFuerUrlaub.js";   // B1c (17.11)
 
 const datumDe = (iso) => { const [j, m, t] = String(iso || "").split("-"); return t ? `${t}.${m}.${j.slice(2)}` : "—"; };
 
 export default function UrlaubArbeitHinweis({ antraege = [], data = null }) {
   const q = useQuery({ queryKey: ["verwaltung", "einsatzfreigaben"], queryFn: () => verwaltungRepository.einsatzFreigaben(), retry: false });
-  const liste = q.data;
+  const liste = q.data; const ist = useIstFuerUrlaub();
   const konflikte = useMemo(() => {
     const freigaben = Array.isArray(liste) ? Object.fromEntries(liste.filter((f) => f && f.antragId).map((f) => [f.antragId, f])) : null;
     const einsaetze = data && Array.isArray(data.weeks) ? allEinsaetze(data) : [];
-    return urlaubArbeitKonflikte({ antraege: Array.isArray(antraege) ? antraege : [], einsaetze, freigaben });
-  }, [antraege, data, liste]);
+    return urlaubArbeitKonflikte({ antraege: Array.isArray(antraege) ? antraege : [], einsaetze, freigaben, ist });
+  }, [antraege, data, liste, ist]);
   if (!konflikte.length) return null;
   return (
     <div className="hint warn no-print" data-testid="urlaub-arbeit-hinweis" role="status">

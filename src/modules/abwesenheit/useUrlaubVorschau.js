@@ -7,7 +7,7 @@ import { useVerwaltung } from "../verwaltung/hooks.js";
 import { urlaubAnspruchStandardFest } from "../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11) : EIN = aucun 24/12 du contrat, rien saisi = « Rest unbekannt » ; AUS = prod
 import { allEinsaetze } from "../../lib/woche.js";   // rev 1111 : le Mitarbeiter se trouve comme à la réservation (maVonAntrag)
 import { feiertageZeitraum, feiertageFuerKonto, maVonAntrag } from "./wirkung.js";
-import { urlaubGenehmigungVorschau } from "./urlaubGenehmigung.js";
+import { urlaubGenehmigungVorschau } from "./urlaubGenehmigung.js"; import { useIstFuerUrlaub } from "./useIstFuerUrlaub.js";   // B1c (17.11)
 
 /** (antrag) → Vorschau, oder `null` (kein Urlaub, Daten laden noch).
  *  `antraege` + `state:buero` : der Rest „vorher“ ist der effektive Rest wie im
@@ -15,7 +15,7 @@ import { urlaubGenehmigungVorschau } from "./urlaubGenehmigung.js";
 export function useUrlaubVorschau(data, antraege = []) {
   const vw = useVerwaltung();
   const sd = data && data.stammdaten;
-  const [buero, setBuero] = useState([]);
+  const [buero, setBuero] = useState([]); const ist = useIstFuerUrlaub();
   useEffect(() => {
     let ok = true;
     sGet("state:buero", []).then((l) => { if (ok) setBuero(Array.isArray(l) ? l : []); }).catch(() => {});
@@ -26,8 +26,8 @@ export function useUrlaubVorschau(data, antraege = []) {
     const m = maVonAntrag(a, sd);   // rev 1111 TRANCHÉ : `maId` d'abord, le nom sinon — le même que `urlaubGenehmigtWirkung` débitera
     const konto = m ? (vw.urlaubKonto || {})[m.id] || null : null;
     const belegtDurch = m && konto ? belegteTageAusFakten({ ma: m, antraege, buero,
-      schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sd, konto), einsaetze: data && Array.isArray(data.weeks) ? allEinsaetze(data) : null }) : null;   // audit 10.11 Urlaub B1 : la Schicht payée garde son jour
+      schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sd, konto), einsaetze: data && Array.isArray(data.weeks) ? allEinsaetze(data) : null, ist }) : null;   // audit 10.11 Urlaub B1 : la Schicht payée garde son jour
     return urlaubGenehmigungVorschau({ antrag: a, konto, standard: m ? urlaubAnspruchStandardFest(m) : null,
       feiertage: feiertageZeitraum(sd, a.von, a.bis || a.von), belegtDurch });
-  }, [vw.laedt, vw.urlaubKonto, vw.schulungen, sd, antraege, buero, data]);
+  }, [vw.laedt, vw.urlaubKonto, vw.schulungen, sd, antraege, buero, data, ist]);
 }

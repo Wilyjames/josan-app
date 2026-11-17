@@ -79,7 +79,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:sperre_failclosed": [["abschluss"],["durchfuehrung"],["lohn"]],
   "lohn:teamleiter_lesen": [["abschluss"],["akten"],["alle-profil"],["anschlaege"],["antraege"],["auditmappen"],["bestaetigung"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["durchfuehrung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notifications"],["postfach"],["projekte"],["projektierung"],["qm-freigaben"],["smart"],["sonstige_antraege"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "lohn:uez_je_tag": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
-  "lohn:urlaub_arbeit_mit_ist_1117": [["antraege"],["nachweis"]],
+  "lohn:urlaub_arbeit_mit_ist_1117": [["antraege"],["nachweis"],["verwaltung"]],
   "lohn:urlaub_kuerzung_entscheidung": [["lohn"]],
   "lohn:urlaub_ohne_vertrag_unbezahlt": [["antraege"],["dokumente"],["erloeszuordnung"],["fin"],["kraftstoff"],["ln"],["lohn"],["nachweis"]],
   "lohn:urlaubsentgelt_nur_bezahlt": [["antraege"],["nachweis"]],
