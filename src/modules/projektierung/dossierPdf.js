@@ -29,7 +29,8 @@
 import { blattPdf } from "./blatt.js";
 import { blattLfPdf } from "./blattLf.js";
 import { seitenVon, weiterePdf } from "./blattWeitere.js";
-import { ZUSTAND, blattOptionen, modellMitKorrekturen, planVon } from "./dossier.js";
+import { ausgabeStatus, blattOptionen, modellMitKorrekturen, planVon } from "./dossier.js";
+import { STATUS_VOLLSTAENDIG, istEntwurf } from "./ausgabeStatus.js";
 import { berlinDatum, berlinZeit } from "../../lib/dates.js";
 import { lageplanEintraege, lageplanSeiten } from "./lageplanPdf.js";
 import { lageplanAnlage } from "./blattLageplan.js";
@@ -92,10 +93,12 @@ export function teileVon(eingabe) {
   return DOSSIER_TEILE.map(([teil, titel]) => ({ teil, titel, vorhanden: Boolean(da[teil]), grund: da[teil] ? null : TEIL_GRUND[teil] || null }));
 }
 
-/** Le nom du fichier : le numéro du plan, la version, l'état. */
-export function dossierDateiname(dossier) {
+/** Le nom du fichier : le numéro du plan, la version, l'état de sortie. Planification terminée
+ *  (tous les Hinweise traités, ausgabeStatus.js) : pas de suffixe, le fichier est le document. */
+export function dossierDateiname(dossier, optionen) {
   const sauber = (s) => String(s || "").replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
-  return `${["Projektierung", sauber(dossier && dossier.nummer), dossier && dossier.version != null ? `V${dossier.version}` : null, sauber(dossier && dossier.zustand)].filter(Boolean).join("_")}.pdf`;
+  const stand = dossier ? ausgabeStatus(dossier, optionen) : null;
+  return `${["Projektierung", sauber(dossier && dossier.nummer), dossier && dossier.version != null ? `V${dossier.version}` : null, stand === STATUS_VOLLSTAENDIG ? null : sauber(stand)].filter(Boolean).join("_")}.pdf`;
 }
 
 /**
@@ -116,15 +119,17 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
   const datumText = optionen.datumText || ((zeit) => (zeit ? berlinDatum(zeit) : ""));
   const zeitText = optionen.zeitText || ((zeit) => (zeit ? berlinZeit(zeit) : ""));
   const firma = eingabe.firma || "";
-  const blattAngaben = blattOptionen(dossier, { firma, datum: datumText });
-  const entwurf = dossier.zustand !== ZUSTAND.GEPRUEFT && dossier.zustand !== ZUSTAND.EXPORTIERT;
+  // L'état de ce qui sort : « ENTWURF » seulement tant qu'un Hinweis reste ouvert (ausgabeStatus.js).
+  const status = ausgabeStatus(dossier, { haus });
+  const blattAngaben = blattOptionen(dossier, { firma, datum: datumText, haus, status });
+  const entwurf = istEntwurf(status);
   const nummer = dossier.nummer || (modell.kopf && modell.kopf.nummer) || "";
   const datum = optionen.datum || datumText(new Date().toISOString());
   // Le besoin : celui de l'écran (avec les listes Lf, FA, Sonderfälle) ou, sans lui, refait du plan.
   const bedarf = eingabe.bedarf || {};
   const material = bedarf.material || materialGesamt(plan, { optionen: dossier.optionen || {}, modell, haus });
   const personal = bedarf.personal || personalVon(plan);
-  const ctx = { dossier, plan, modell, firma, haus, kopf: { nummer, entwurf }, blattAngaben, datum, zeitText, datumText, material, personal };
+  const ctx = { dossier, plan, modell, firma, haus, kopf: { nummer, entwurf, status }, blattAngaben, datum, zeitText, datumText, material, personal };
 
   const gewaehlt = (teil) => (Array.isArray(optionen.teile) ? optionen.teile.includes(teil) : !optionen.teile || optionen.teile[teil] !== false);
   const { PDFDocument } = pdfLib;
@@ -162,7 +167,7 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
       return { eigene: weitereSeiten(ctx, messen, { mitBlaettern: Boolean(r) }), fremde: r ? [await fremd(r.bytes)] : [] };
     },
     [TEIL.LAGEPLAENE]: async () => ({ lageplaene: zeichnungen.eintraege.length }),
-    [TEIL.LF]: async () => { const r = await blattLfPdf(pdfLib, eingabe.lf.plan, { status: dossier.zustand, ...(eingabe.lf.optionen || {}) }); merken(TEIL.LF, r); return { fremde: [await fremd(r.bytes)] }; },
+    [TEIL.LF]: async () => { const r = await blattLfPdf(pdfLib, eingabe.lf.plan, { ...(eingabe.lf.optionen || {}), status }); merken(TEIL.LF, r); return { fremde: [await fremd(r.bytes)] }; },
     [TEIL.HINWEISE]: async () => ({ eigene: hinweisSeiten(ctx, messen) }),
     [TEIL.REGELN]: async () => ({ eigene: regelSeiten(ctx, messen) }),
     [TEIL.UNTERSCHRIFTEN]: async () => ({ eigene: unterschriftSeiten(ctx, messen) }),
@@ -208,7 +213,7 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
     for (const quelle of l.fremde || []) for (const kopie of await doc.copyPages(quelle, quelle.getPageIndices())) doc.addPage(kopie);
     if (l.lageplaene) {
       const r = await lageplanSeiten(pdfLib, doc, schrift, { blaetter: plan.blaetter, zeichnungen: dossier.zeichnungen, planBytes: eingabe.planBytes, anlagen: modell.anlagen },
-        { nummer, status: dossier.zustand, version: dossier.version, datum });
+        { nummer, status, version: dossier.version, datum });
       for (const s of r.seiten) eigenePages.push({ page: s.page, format: s.format });
       for (const h of r.hinweise) hinweise.push({ teil: TEIL.LAGEPLAENE, ...h });
       merken(TEIL.LAGEPLAENE, r);
@@ -218,10 +223,10 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
 
   // ── 4. Le pied de page des pages fabriquées ici, compté sur le document entier ──
   const alle = doc.getPages();
-  const links = [`${W.FUSS_DOSSIER} ${nummer}`, dossier.version != null ? `${W.VERSION} ${dossier.version}` : null, W.ZUSTAND[dossier.zustand] || null, `${W.ERZEUGT} ${datum}`].filter(Boolean).join(" · ");
+  const links = [`${W.FUSS_DOSSIER} ${nummer}`, dossier.version != null ? `${W.VERSION} ${dossier.version}` : null, W.ZUSTAND[status] || null, `${W.ERZEUGT} ${datum}`].filter(Boolean).join(" · ");
   for (const { page, format } of eigenePages) elementeZeichnen(pdfLib, page, fussElemente(messen, format, links, W.SEITE_VON(alle.indexOf(page) + 1, alle.length)), schrift);
 
-  return { bytes: await doc.save(), seiten: alle.length, dateiname: dossierDateiname(dossier), inhalt, fehlend, hinweise, ueberlaeufe };
+  return { bytes: await doc.save(), seiten: alle.length, dateiname: dossierDateiname(dossier, { haus }), inhalt, fehlend, hinweise, ueberlaeufe };
 }
 
 /**

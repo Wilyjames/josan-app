@@ -21,7 +21,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { TEIL, dossierPdfBericht, teileVon } from "../dossierPdf.js";
 
-export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, toast, onPdf, lf, zusatzTeile, bedarf }) {
+export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, haus, toast, onPdf, lf, zusatzTeile, bedarf }) {
   const [abgewaehlt, setAbgewaehlt] = useState({});
   const [laeuft, setLaeuft] = useState(false);
   if (!dossier || !plan) return null;
@@ -34,7 +34,7 @@ export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, t
       const pdfLib = await import("pdf-lib");
       const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
       const r = await dossierPdfBericht(pdfLib, { dossier, plan, modell, planBytes, firma, lf, zusatzTeile, bedarf },
-        { teile: Object.fromEntries(teile.map((t) => [t.teil, !abgewaehlt[t.teil]])) });
+        { teile: Object.fromEntries(teile.map((t) => [t.teil, !abgewaehlt[t.teil]])), haus });
       const url = URL.createObjectURL(new Blob([r.bytes], { type: "application/pdf" }));
       window.open(url, "_blank", "noopener");
       setTimeout(() => URL.revokeObjectURL(url), 60000);

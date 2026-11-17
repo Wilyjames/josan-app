@@ -21,6 +21,7 @@
 // ============================================================
 import { SEITE, umbrechen } from "./blattPlan.js";
 import { kmText } from "./schema.js";
+import { istEntwurf } from "./ausgabeStatus.js";
 import { kennzifferText, lfGleise, lfSchema } from "./lfSchema.js";
 import { lfZeilen } from "./lfSignalisierung.js";
 import * as W from "./blattLfWortlaut.js";
@@ -175,7 +176,7 @@ function tabelleZeichnen(z, zeilen, x, y, breite) {
 export function blattLfPlan(plan, messen, optionen = {}) {
   const ueberlaeufe = [];
   const kopf = optionen.kopf || {};
-  const entwurf = optionen.status !== "geprueft" && optionen.status !== "exportiert";
+  const entwurf = istEntwurf(optionen.status);
   const gleise = lfGleise(plan);
   const zeilen = lfZeilen(plan);
 

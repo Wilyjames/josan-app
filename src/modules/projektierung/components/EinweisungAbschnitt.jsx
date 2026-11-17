@@ -59,8 +59,9 @@ export function EinweisungAbschnitt({ dossier, plan, modell, haus, schichten, to
         {fiche && (
           <div data-anker="projektierung-einweisung-vorschau">
             <div className="hint">
-              <span className={`kf-chip ${fiche.zustand.gueltig ? "gruen" : "orange"}`} data-anker="projektierung-einweisung-stand">
-                {fiche.zustand.gueltig ? tt("geprüft, Schicht in der Gültigkeit") : fiche.zustand.geprueft ? tt("geprüft, Schicht außerhalb der Gültigkeit") : tt("Entwurf, nicht geprüft")}
+              <span className={`kf-chip ${fiche.zustand.gueltig || (fiche.zustand.abgeschlossen && fiche.zustand.imZeitraum === true) ? "gruen" : "orange"}`} data-anker="projektierung-einweisung-stand">
+                {fiche.zustand.gueltig ? tt("geprüft, Schicht in der Gültigkeit") : fiche.zustand.geprueft ? tt("geprüft, Schicht außerhalb der Gültigkeit")
+                  : fiche.zustand.abgeschlossen ? (fiche.zustand.imZeitraum === true ? tt("Planung abgeschlossen, Schicht in der Gültigkeit") : tt("Planung abgeschlossen, Schicht außerhalb der Gültigkeit")) : tt("Entwurf, nicht geprüft")}
               </span>
             </div>
             {bloecke.map((b) => (

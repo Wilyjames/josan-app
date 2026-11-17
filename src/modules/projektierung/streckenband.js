@@ -25,6 +25,7 @@
 // ============================================================
 import { kmZahl } from "./regeln.js";
 import { GLEIS_STATUS, gleisStatus, kmText } from "./schema.js";
+import { istEntwurf } from "./ausgabeStatus.js";
 
 /** Textes des Hinweise (clé = code), à étaler par l'intégrateur. */
 export const STRECKENBAND_TEXT = Object.freeze({
@@ -234,7 +235,7 @@ export function streckenband(modell, plan, optionen = {}) {
   // ── Titre et phrase d'échelle (fixes sur chaque page) ──
   const nr = (modell && modell.kopf && modell.kopf.nummer) || "";
   text(`Streckenband zum Sicherungsplan Nr. ${nr}`.trim(), 8, 16, { size: 11, fett: true, fest: true, rolle: "titel" });
-  const entwurf = opt.status !== "geprueft" && opt.status !== "exportiert";
+  const entwurf = istEntwurf(opt.status);
   if (entwurf) text("ENTWURF – nicht geprüft", seitenBreite - 8, 16, { size: 10, fett: true, anker: "r", farbe: "rot", fest: true, rolle: "entwurf" });
   const richtungText = absteigend ? "Kilometrierung auf dem Plan absteigend (großer km links)." : "Kilometrierung aufsteigend (kleiner km links).";
   const massstabText = sk.linear

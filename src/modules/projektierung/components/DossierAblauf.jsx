@@ -243,8 +243,8 @@ export function spurZeilen(dossier) {
 }
 
 /** Les cases « Planer » et « Planprüfer » de la feuille, dates à l'allemande. */
-export function blattAngaben(dossier, firma) {
-  return blattOptionen(dossier, { firma: firma || "", datum: (zeit) => (zeit ? berlinDatum(zeit) : "") });
+export function blattAngaben(dossier, firma, haus) {
+  return blattOptionen(dossier, { firma: firma || "", datum: (zeit) => (zeit ? berlinDatum(zeit) : ""), haus });
 }
 
 /**
@@ -367,7 +367,7 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null }
       // Le plan de voies du Sicherungsplan sur la feuille, tant que son PDF est ouvert dans cette session.
       const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
       const lageplan = { planBytes, anlage: lageplanAnlage(dossier.modell, (dossier.zeichnungen || {})[0]) };
-      const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
+      const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma, haus), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
       const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
       window.open(url, "_blank", "noopener");
       setTimeout(() => URL.revokeObjectURL(url), 60000);
@@ -458,7 +458,7 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null }
           </div>}
           {sicht.ohneProjektierung && <div className="hint" data-anker="projektierung-dossier-ohne-projektierung">{tt("Für diesen Plan ist keine Projektierung nötig.")}</div>}
           {!kontrolliert && plan.blaetter.length > 0 && <div className="no-print">
-            <button className="btn-ghost sm" data-anker="projektierung-dossier-blatt-entwurf" disabled={laeuft} onClick={() => blattOeffnen(false)}>{tt("Blatt als PDF (Entwurf)")}</button></div>}
+            <button className="btn-ghost sm" data-anker="projektierung-dossier-blatt-entwurf" disabled={laeuft} onClick={() => blattOeffnen(false)}>{sicht.offen.length ? tt("Blatt als PDF (Entwurf)") : tt("Blatt als PDF")}</button></div>}
         </div>
       </section>
 

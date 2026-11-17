@@ -67,7 +67,9 @@ describe("① le dossier complet", () => {
 
     // La page de garde : le plan, l'état, le sommaire.
     for (const wort of ["Projektierungsdossier", "XX9-26-00001", "Banc Sicherung GmbH", "Inhalt", `Seite 1 von ${r.seiten}`, "09.03.2026 08:00"]) expect(s[0].texte, wort).toContain(wort);
-    expect(s[0].texte.join(" ")).toContain("ENTWURF");
+    // 17.11.2026 : le seul Hinweis à acquitter l'est (dossierBauen) : la sortie est complète, sans tampon (ausgabeStatus.test.js).
+    expect(s[0].texte.join(" ")).not.toContain("ENTWURF");
+    expect(s[0].texte.join(" ")).toContain("Planung abgeschlossen");
     // Chaque partie commence à la page que le sommaire annonce.
     const erste = (teil) => s[r.inhalt.find((t) => t.teil === teil).seite - 1];
     expect(erste(TEIL.TABELLE31).texte).toContain(String(planVon(dossier, {}).tabelle31.find((x) => x.gleis === "ngl1").annaeherungsstrecke));
@@ -82,7 +84,7 @@ describe("① le dossier complet", () => {
     expect(erste(TEIL.REGELN).texte).toContain("Sicherheitszuschlag");
     expect(erste(TEIL.REGELN).texte.join(" ")).toContain("DGUV Regel 101-024");
     expect(s[r.seiten - 1].texte).toEqual(expect.arrayContaining(["Unterschrift", "Planer", `Seite ${r.seiten} von ${r.seiten}`]));
-    expect(r.dateiname).toBe("Projektierung_XX9-26-00001_V1_entwurf.pdf");
+    expect(r.dateiname).toBe("Projektierung_XX9-26-00001_V1.pdf");
   }, 60000);
 });
 

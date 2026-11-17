@@ -27,6 +27,7 @@
 import { SEITE, umbrechen } from "./blattPlan.js";
 import { druckbar } from "./blatt.js";
 import { kmText } from "./schema.js";
+import { istEntwurf } from "./ausgabeStatus.js";
 import { AUFTRAGSORT_FREIE_STRECKE } from "./blattWortlaut.js";
 import * as W from "./blattWeitereWortlaut.js";
 
@@ -87,7 +88,7 @@ function zeichner(messen) {
 
 /** Titre, mention ENTWURF, cadre et en-tête communs. */
 function kopf(z, titel, k, optionen) {
-  const entwurf = optionen.status !== "geprueft" && optionen.status !== "exportiert";
+  const entwurf = istEntwurf(optionen.status);
   const teil = optionen.von > 1 ? W.blattVon(optionen.nr, optionen.von) : "";
   z.text(`${titel} ${k.sicherungsplanNr || ""}${teil}`, 15, 50, { size: 10, fett: true, max: 560, feld: "titel" });
   if (entwurf) z.text(W.ENTWURF, 827, 50, { size: 10, fett: true, anker: "r", farbe: "rot" });

@@ -21,7 +21,7 @@ import { blattAngaben } from "./DossierAblauf.jsx";
 const BREITE = 1800;
 const HOECHSTENS = 6;
 
-export function BlattVorschau({ dossier, plan, firma, datei, onOeffnen }) {
+export function BlattVorschau({ dossier, plan, firma, datei, haus, onOeffnen }) {
   const [stand, setStand] = useState({ bilder: null, fehler: false });
   const zahl = plan && Array.isArray(plan.blaetter) ? plan.blaetter.length : 0;
   useEffect(() => {
@@ -30,7 +30,7 @@ export function BlattVorschau({ dossier, plan, firma, datei, onOeffnen }) {
     const uhr = setTimeout(async () => {
       try {
         const [pdfLib, pdfjs] = await Promise.all([import("pdf-lib"), pdfjsLaden()]);
-        const { bytes } = await blattBytes(pdfLib, { dossier, plan, datei, angaben: blattAngaben(dossier, firma) });
+        const { bytes } = await blattBytes(pdfLib, { dossier, plan, datei, angaben: blattAngaben(dossier, firma, haus) });
         const bilder = [];
         for (let nr = 1; nr <= Math.min(zahl, HOECHSTENS); nr += 1) {
           const seite = await mitPdfWorker(pdfjs, (worker) => lageplanSeite(pdfjs, bytes, nr, BREITE, { worker }));
@@ -42,7 +42,7 @@ export function BlattVorschau({ dossier, plan, firma, datei, onOeffnen }) {
       } catch { if (aktuell) setStand({ bilder: null, fehler: true }); }
     }, 250);
     return () => { aktuell = false; clearTimeout(uhr); };
-  }, [dossier, plan, firma, datei, zahl]);
+  }, [dossier, plan, firma, datei, zahl, haus]);
 
   if (!zahl) return null;
   return (

@@ -27,14 +27,14 @@ import { FunktionenVerzeichnis } from "./FunktionenVerzeichnis.jsx";
 import { FUNKTIONEN } from "../ergebnis.js";
 import ErgebnisSeite from "./ErgebnisSeite.jsx";
 import PersonalMaterialSeite from "./PersonalMaterialSeite.jsx";
-import { dateiSpeichern, personalMaterial } from "../ergebnis.js";
+import { dateiSpeichern, personalMaterial, standWort } from "../ergebnis.js";
 import "../projektierung.css";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
-import { ZUSTAND, alsVorlageUebernehmen, blattOptionen, blattWertSetzen, dossierAnlegen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
+import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, dossierAnlegen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
 import { kmText } from "../schema.js";
@@ -90,7 +90,6 @@ const SPEICHER_SATZ = {
   akteur_fehlt: "Ohne den Namen des Bearbeiters wird nichts in das Dossier eingetragen.",
 };
 const SPEICHER_UNBEKANNT = "Das Dossier wurde nicht gespeichert.";
-const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", geprueft: "geprüft", exportiert: "exportiert" };
 // 17.11.2026 · « c'est trop, on est perdu » : trois entrées seulement. Le RÉSULTAT (tout sur un écran :
 // téléchargement, dessin, personnel, matériel, Wochenplan, liens avec l'app), le CONTRÔLE avant la sortie,
 // et TOUTES LES FONCTIONS, nommées une à une sur une page (FunktionenVerzeichnis.jsx).
@@ -217,6 +216,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       offen: offenVorPruefung(dossier, { haus }).length,
     };
   }, [plan, dossier, haus]);
+  // L'état de ce qui sort : « Entwurf » seulement tant qu'un Hinweis reste ouvert (ausgabeStatus.js).
+  const ausgabe = useMemo(() => (dossier ? ausgabeStatus(dossier, { haus }) : null), [dossier, haus]);
   const mitSystem = Boolean(plan) && plan.blaetter.some((b) => b.blattArt === "warnsystem");
   async function listeLaden() {
     try { const r = await projektierungRepository.auflisten(); if (!r.fehler) setListe(r.eintraege || []); } catch { /* la liste reste celle d'avant */ }
@@ -398,15 +399,15 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   // Les parties du dossier PDF que d'autres fichiers fabriquent.
   const zusatzTeile = useMemo(() => {
     if (!plan || !m) return [];
-    const teile = [{ titel: "Streckenband", seiten: async (pdfLib) => (await streckenbandPdf(pdfLib, m, plan)).bytes }];
+    const teile = [{ titel: "Streckenband", seiten: async (pdfLib) => (await streckenbandPdf(pdfLib, m, plan, { planKmAbsteigend: optionen.planKmAbsteigend === true, zentraleKm: optionen.zentraleKm, status: ausgabe })).bytes }];
     if (mitSystem) {
       const p = protokolleVon(m, plan, optionen.aufbau, { haus, optionen }).protokolle;
       if (p.length) teile.push({ titel: "Protokolle des Warnsystems", seiten: async (pdfLib) => (await protokollePdf(pdfLib, p, { firma })).bytes });
     }
-    const liste = schichten && schichten.schichten && schichten.schichten.length ? einweisungenFuerSchichten(dossier, plan, m, schichten.schichten, { haus }).filter((e) => e && !e.fehler) : [];
+    const liste = schichten && schichten.schichten && schichten.schichten.length ? einweisungenFuerSchichten(dossier, plan, m, schichten.schichten, { haus, status: ausgabe }).filter((e) => e && !e.fehler) : [];
     if (liste.length) teile.push({ titel: "Einweisungen der Schichten", seiten: async (pdfLib) => (await einweisungSeiten(pdfLib, liste, { firma })).bytes });
     return teile;
-  }, [plan, m, mitSystem, optionen, haus, schichten, dossier, firma]);
+  }, [plan, m, mitSystem, optionen, haus, schichten, dossier, firma, ausgabe]);
 
   // Le dossier PDF va au registre des documents de la maison ; un exemple n'y va jamais.
   async function pdfAblegen(bytes) {
@@ -492,7 +493,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     ...(plan.festeAbsperrungen.length > 0 ? { fa: () => <FaAbschnitt {...eingabe} /> } : {}),
     wochenplan: () => <WochenplanAbschnitt {...gemeinsam} heute={heute} nurLesen={gesperrt} oeffneZiel={oeffneZiel} qualis={qualis}
       onWochenplan={updateWeek && !istBeispiel(dossier) ? wochenplanSchreiben : undefined} updateWeek={updateWeek && !istBeispiel(dossier) ? updateWeek : undefined} drole={drole} akteur={akteur} beispiel={istBeispiel(dossier)} />,
-    pdf: () => <DossierPdfKnopf dossier={dossier} plan={plan} modell={m} datei={datei} firma={firma} toast={toast} onPdf={pdfAblegen}
+    pdf: () => <DossierPdfKnopf dossier={dossier} plan={plan} modell={m} datei={datei} firma={firma} haus={haus} toast={toast} onPdf={pdfAblegen}
       zusatzTeile={zusatzTeile} bedarf={bedarf || undefined} lf={ersteLf ? { plan: ersteLf.plan } : undefined} />,
     ...(vorgaengerDossier ? { versionen: () => <VersionVergleich alt={vorgaengerDossier} neu={dossier} haus={haus} /> } : {}),
     austausch: () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />,
@@ -509,7 +510,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   const werkzeugBereich = bereiche.find((b) => b.id === "werkzeuge") || null;
   const offenZahl = kennzahlen ? kennzahlen.offen : 0;
   const pm = dossier && bedarf ? personalMaterial(bedarf) : null;
-  const schrittStand = !dossier ? {} : { einsatz: pm ? `${pm.koepfe.mindestens ? "≥ " : ""}${pm.koepfe.zahl} ${tt(pm.koepfe.zahl === 1 ? "Person" : "Personen")} · ${pm.positionen} ${tt(pm.positionen === 1 ? "Position" : "Positionen")}` : "", pruefung: offenZahl > 0 ? `${offenZahl} ${tt("offen")}` : tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf") };
+  const schrittStand = !dossier ? {} : { einsatz: pm ? `${pm.koepfe.mindestens ? "≥ " : ""}${pm.koepfe.zahl} ${tt(pm.koepfe.zahl === 1 ? "Person" : "Personen")} · ${pm.positionen} ${tt(pm.positionen === 1 ? "Position" : "Positionen")}` : "", pruefung: offenZahl > 0 ? `${offenZahl} ${tt("offen")}` : tt(standWort(ausgabe)) };
   const zumBereich = (id) => setReiter(bereichZiel(bereiche, id, da, null));
   const eintrag = dossier ? liste.find((e) => e.id === dossier.id) || null : null;
   async function zurListe() { await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setReiter("uebersicht"); listeLaden(); }
@@ -518,7 +519,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   return (
     <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>
       <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
-        satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf")} · ${tt("Version")} ${dossier.version}`
+        satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}`
           : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.")}
         kennzahl={{ wert: liste.length, label: "Projektierungen" }}
         aktionen={[
@@ -542,7 +543,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
       {/* Un dossier ouvert : le résultat, sur un seul écran. */}
       {aktiv === "uebersicht" && dossier && plan && <ErgebnisSeite dossier={dossier} plan={plan} modell={m} eintrag={eintrag} kennzahlen={kennzahlen} bedarf={bedarf || undefined} firma={firma} datei={datei} toast={toast}
-        offen={offenZahl} onZiel={setReiter} oeffneZiel={oeffneZiel} onPdf={pdfAblegen} lf={ersteLf ? { plan: ersteLf.plan } : undefined} zusatzTeile={zusatzTeile} beispiel={istBeispiel(dossier)}
+        onZiel={setReiter} oeffneZiel={oeffneZiel} onPdf={pdfAblegen} onDossier={setDossier} lf={ersteLf ? { plan: ersteLf.plan } : undefined} zusatzTeile={zusatzTeile} beispiel={istBeispiel(dossier)}
         schichtenZahl={schichten && schichten.schichten ? schichten.schichten.length : 0}
         planung={{ haus, data, toast, qualis, heute, drole, akteur, updateWeek: updateWeek && !istBeispiel(dossier) ? updateWeek : undefined }}
         fuss={
@@ -665,7 +666,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       </section>}
 
       {modus === "sipla" && aktiv === "weitere" && plan && <WeitereAbschnitt modell={m} plan={plan} optionen={optionen} setzen={setzen} gesperrt={gesperrt} toast={toast}
-        blattAngaben={blattOptionen(dossier, { firma: firma || "" })} />}
+        blattAngaben={blattOptionen(dossier, { firma: firma || "", haus, status: ausgabe })} />}
 
       {modus === "sipla" && aktiv === "lageplan" && plan && plan.blaetter.length > 0 && <LageplanAbschnitt modell={m} plan={plan} optionen={optionen} datei={datei} onDatei={planDateiWaehlen} anlagen={m.anlagen} seitenzahl={lesung ? lesung.seitenzahl : 0}
         blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossier, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}

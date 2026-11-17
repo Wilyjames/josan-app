@@ -22,12 +22,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
 import * as pdfLib from "pdf-lib";
-import { planVon } from "../dossier.js";
+import { dossierAnlegen, offenVorPruefung, planVon } from "../dossier.js";
+import { siplaModell } from "../siplaModell.js";
+import { schulfall } from "./siplaFixture.js";
 import { dossierMit } from "./szenarienFixture.js";
 import { FUNKTIONEN, FUNKTION_SATZ, blattBytes, dateiSpeichern, verbindungen } from "../ergebnis.js";
 import { ErgebnisSeite } from "../components/ErgebnisSeite.jsx";
 import { FunktionenVerzeichnis } from "../components/FunktionenVerzeichnis.jsx";
-import { blattAngaben } from "../components/DossierAblauf.jsx";
+import { blattAngaben, hinweisQuittieren } from "../components/DossierAblauf.jsx";
 
 globalThis.window = globalThis.window || { addEventListener() {}, removeEventListener() {}, location: { href: "http://localhost/", search: "" } };
 globalThis.document = globalThis.document || { addEventListener() {}, removeEventListener() {}, hidden: false, documentElement: { style: {}, classList: { add() {}, remove() {} } } };
@@ -95,10 +97,43 @@ describe("② l'écran de résultat", () => {
     expect(bild).toContain("Schicht im Wochenplan anlegen");
     expect(bild).not.toContain("projektierung-planung-vorgaben");
   });
-  it("ce qui reste à régler est dit une fois, avec son geste", () => {
-    expect(bild).toContain("2 Hinweise sind vor der Planprüfung zu klären.");
-    expect(bild).toContain('data-anker="projektierung-naechster-schritt-knopf"');
-    expect(html(ErgebnisSeite, { dossier, plan, offen: 0 })).not.toContain("projektierung-naechster-schritt");
+  it("ce qui reste à régler est listé sous le bouton, chaque Hinweis avec son geste", () => {
+    // Le cas d'école porte un Hinweis à acquitter ; sans vitesse (2.9), des Hinweise à corriger.
+    const arten = new Set();
+    for (const mehr of [{}, { tabellen: { v: { agl1: 0, ngl2: 0 } } }]) {
+      const dossier = dossierAnlegen({ id: "d-offen", modell: siplaModell(schulfall(mehr)), datei: { name: "plan.pdf" }, akteur: { id: "p1", name: "Planerin Banc" }, zeit: "2026-03-02T09:00:00.000Z" }).dossier;
+      const plan = planVon(dossier, { haus: {} });
+      const bild = html(ErgebnisSeite, { dossier, plan, onZiel() {} });
+      const offen = offenVorPruefung(dossier, { haus: {} });
+      expect(offen.length).toBeGreaterThan(0);
+      offen.forEach((o) => arten.add(o.art));
+      expect(bild).toMatch(new RegExp(`data-anker="projektierung-hinweise-klaeren" data-offen="${offen.length}"`));
+      expect(bild.match(/data-anker="projektierung-hinweis-offen"/g)).toHaveLength(offen.length);
+      expect(bild).toContain("Danach ist das PDF vollständig.");
+      expect(bild).toMatch(/data-anker="projektierung-stand" data-stand="entwurf"/);
+      // Sans compte ni porte d'écriture on lit, on n'acquitte pas ; avec, chaque « zu prüfen » a son champ et son bouton.
+      expect(bild).not.toContain("projektierung-hinweis-quittieren-");
+      const mit = html(ErgebnisSeite, { dossier, plan, onDossier() {}, onZiel() {}, planung: { akteur: { id: "p1", name: "Planerin Banc" } } });
+      const zuPruefen = offen.filter((o) => o.art === "zu_quittieren").length;
+      expect((mit.match(/data-anker="projektierung-hinweis-quittieren-\d+"/g) || [])).toHaveLength(zuPruefen);
+      expect((mit.match(/data-anker="projektierung-hinweis-korrigieren-\d+"/g) || [])).toHaveLength(offen.length - zuPruefen);
+    }
+    expect([...arten].sort()).toEqual(["sperrend", "zu_quittieren"]);
+  });
+  it("tous les Hinweise traités : la page le dit, l'état est « Planung abgeschlossen », plus de « Entwurf »", () => {
+    let fertig = dossierAnlegen({ id: "d-fertig", modell: siplaModell(schulfall()), datei: { name: "plan.pdf" }, akteur: { id: "p1", name: "Planerin Banc" }, zeit: "2026-03-02T09:00:00.000Z" }).dossier;
+    expect(offenVorPruefung(fertig, { haus: {} }).length).toBeGreaterThan(0);
+    for (const o of offenVorPruefung(fertig, { haus: {} })) {
+      const r = hinweisQuittieren(fertig, { schluessel: o.schluessel, bemerkung: "Vor Ort geklärt", akteur: { id: "p1", name: "Planerin Banc" }, zeit: "2026-03-02T09:00:00.000Z" }, { haus: {} });
+      expect(r.fehler, o.code).toBeUndefined();
+      fertig = r.dossier;
+    }
+    const seite = html(ErgebnisSeite, { dossier: fertig, plan: planVon(fertig, { haus: {} }), onZiel() {} });
+    expect(seite).toMatch(/data-anker="projektierung-hinweise-geklaert" data-stand="vollstaendig"/);
+    expect(seite).toContain("Alle Hinweise sind geklärt, das PDF ist vollständig.");
+    expect(seite).toMatch(/data-anker="projektierung-stand" data-stand="vollstaendig"[^>]*>Planung abgeschlossen/);
+    expect(seite).not.toContain("projektierung-hinweise-klaeren");
+    expect(seite).not.toMatch(/Entwurf/);
   });
   it("aucune pastille de jour, rien sans dossier", () => {
     expect(bild).not.toContain("wchip");

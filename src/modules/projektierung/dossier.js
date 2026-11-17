@@ -43,6 +43,7 @@ import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js
 import { PARAMETER, regelwerk } from "./regelwerk.js";
 import { prueflisteAuswerten } from "./pruefliste.js";
 import { BEDARF_HINWEIS_ART } from "./hinweisTextBedarf.js";
+import { STATUS_VOLLSTAENDIG } from "./ausgabeStatus.js";
 
 export const ZUSTAND = Object.freeze({ ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", EXPORTIERT: "exportiert" });
 
@@ -275,6 +276,18 @@ export function offenVorPruefung(dossier, optionen) {
     .map((h) => ({ schluessel: h.schluessel, code: h.code, art: h.art }));
 }
 
+/**
+ * L'état de CE QUI SORT (ausgabeStatus.js) : « geprüft » / « exportiert » d'un dossier contrôlé ;
+ * « vollständig » dès que plus aucun Hinweis n'est à corriger ni à quittieren ; sinon l'état du
+ * dossier (Entwurf). L'état du dossier, lui, ne bouge pas : la Planprüfung reste à une 2e personne.
+ */
+export function ausgabeStatus(dossier, optionen) {
+  if (!dossier) return ZUSTAND.ENTWURF;
+  if (dossier.zustand === ZUSTAND.GEPRUEFT || dossier.zustand === ZUSTAND.EXPORTIERT) return dossier.zustand;
+  try { return offenVorPruefung(dossier, optionen).length ? dossier.zustand || ZUSTAND.ENTWURF : STATUS_VOLLSTAENDIG; }
+  catch { return dossier.zustand || ZUSTAND.ENTWURF; }
+}
+
 export function zurPruefungGeben(dossier, { akteur, zeit }, optionen) {
   if (!wer(akteur)) return { fehler: "akteur_fehlt" };
   if (dossier.zustand !== ZUSTAND.ENTWURF) return { fehler: "falscher_zustand" };
@@ -325,12 +338,16 @@ export function alsExportiertMarkieren(dossier, { akteur, zeit }) {
 }
 
 /** Ce que la feuille imprime dans ses cases « Planer » et « Planprüfer ». */
-export function blattOptionen(dossier, { firma = "", datum = (zeit) => String(zeit || "").slice(0, 10) } = {}) {
+export function blattOptionen(dossier, { firma = "", datum = (zeit) => String(zeit || "").slice(0, 10), haus, status } = {}) {
   const zeile = (p, zeit) => (p ? { firma, name: p.name, datum: datum(zeit) } : null);
   const planZeit = [...(dossier.spur || [])].reverse().find((s) => s.aktion === "zur_pruefung");
+  const stand = status || ausgabeStatus(dossier, { haus });
+  // La case « Planer » : remplie dès que la planification est terminée (date de la remise à la
+  // Planprüfung, ou sans remise celle de la dernière écriture) ; vide tant que c'est un Entwurf.
+  const fertig = stand === STATUS_VOLLSTAENDIG && dossier.zustand === ZUSTAND.ENTWURF;
   return {
-    status: dossier.zustand,
-    planer: dossier.zustand === ZUSTAND.ENTWURF ? null : zeile(dossier.planer, planZeit && planZeit.zeit),
+    status: stand,
+    planer: fertig ? zeile(dossier.planer, dossier.geaendert || dossier.angelegt) : dossier.zustand === ZUSTAND.ENTWURF ? null : zeile(dossier.planer, planZeit && planZeit.zeit),
     pruefer: dossier.pruefer ? zeile(dossier.pruefer, dossier.pruefer.zeit) : null,
   };
 }

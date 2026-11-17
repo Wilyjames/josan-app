@@ -108,3 +108,7 @@ export function personalMaterial(bedarf) {
     positionen: material.length, offen: material.filter((x) => x.offen).length,
   };
 }
+
+/** Le mot de l'état de CE QUI SORT (ausgabeStatus.js), pour l'écran. */
+export const STAND_WORT = Object.freeze({ entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", vollstaendig: "Planung abgeschlossen", geprueft: "geprüft", exportiert: "geprüft und ausgegeben" });
+export const standWort = (status) => STAND_WORT[status] || STAND_WORT.entwurf;

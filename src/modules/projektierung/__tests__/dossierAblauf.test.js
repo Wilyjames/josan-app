@@ -372,8 +372,10 @@ describe("④ le contrôle à deux", () => {
     expect(marke(bild(d, PRUEFER), "projektierung-dossier-pruefen")).not.toContain("disabled");
   });
 
-  it("la feuille d'un dossier contrôlé porte les deux noms, dates à l'allemande ; un entwurf n'en porte aucun", () => {
-    expect(blattAngaben(neu(), "Banc GmbH")).toEqual({ status: "entwurf", planer: null, pruefer: null });
+  it("la feuille d'un dossier contrôlé porte les deux noms, dates à l'allemande ; un entwurf n'en porte aucun ; planification terminée, le Planer seul", () => {
+    expect(blattAngaben(neu(MIT_RAEUMZEIT), "Banc GmbH")).toEqual({ status: "entwurf", planer: null, pruefer: null });
+    // 17.11.2026 : plus aucun Hinweis ouvert, la sortie est complète (ausgabeStatus.js) ; la case du Planprüfer reste à la 2e personne.
+    expect(blattAngaben(neu(), "Banc GmbH")).toEqual({ status: "vollstaendig", planer: { firma: "Banc GmbH", name: "Planer", datum: "01.03.2026" }, pruefer: null });
     expect(blattAngaben(geprueft(), "Banc GmbH")).toEqual({
       status: "geprueft",
       planer: { firma: "Banc GmbH", name: "Planer", datum: "02.03.2026" },

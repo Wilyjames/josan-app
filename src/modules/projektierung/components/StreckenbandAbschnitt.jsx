@@ -11,15 +11,17 @@ import { tt } from "../../../i18n.js";
 import { STRECKENBAND_TEXT, seitenZahl, streckenband } from "../streckenband.js";
 import { streckenbandSvg } from "../streckenbandSvg.js";
 import { streckenbandPdf } from "../streckenbandPdf.js";
+import { ausgabeStatus } from "../dossier.js";
 
 const STUFEN = [0.75, 1, 1.5, 2, 3];
 const hinweisWort = (h) => { const v = STRECKENBAND_TEXT[h.code]; return typeof v === "function" ? v(h) : v || h.code; };
 
-export function StreckenbandAbschnitt({ dossier, plan, modell, optionen, toast }) {
+export function StreckenbandAbschnitt({ dossier, plan, modell, optionen, haus, toast }) {
   const [stufe, setStufe] = useState(1);
   const [laeuft, setLaeuft] = useState(false);
   const o = optionen || {};
-  const status = dossier ? dossier.zustand : undefined;
+  // Le tampon « ENTWURF » suit l'état de ce qui sort (ausgabeStatus.js), pas l'état du dossier.
+  const status = useMemo(() => (dossier ? ausgabeStatus(dossier, { haus }) : undefined), [dossier, haus]);
   const absteigend = o.planKmAbsteigend === true;
   const band = useMemo(() => (modell && plan ? streckenband(modell, plan, { planKmAbsteigend: absteigend, zentraleKm: o.zentraleKm, status }) : null), [modell, plan, absteigend, o.zentraleKm, status]);
   const bild = useMemo(() => (band && !band.fehler ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(streckenbandSvg(band, { titel: tt("Streckenband") }))}` : null), [band]);
