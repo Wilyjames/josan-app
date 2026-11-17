@@ -2069,7 +2069,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter le même Nachtrag ajoute une NOUVELLE version avec sa propre marque `nachtrag` (grund, von, ts, monat) ; aucune fusion avec la précédente",
-     "quelle": "src/modules/zeitbefund/repository.js:903"
+     "quelle": "src/modules/zeitbefund/repository.js:927"
     },
     {
      "porte": "zeitbefundRepository.abrechnungNachtragen",
@@ -2079,7 +2079,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_nachtrag",
-     "quelle": "src/modules/zeitbefund/repository.js:1005"
+     "quelle": "src/modules/zeitbefund/repository.js:1029"
     },
     {
      "porte": "zeitbefundRepository.abrechnungNachtragen",
@@ -2429,7 +2429,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même marque relit la korrektur, retrouve l'ancienne marque sous la même rolle et la remplace par une nouvelle (ts, kommentar) ; les deux autres regards (gesehenVon des autres rôles) ne bougent pas",
-     "quelle": "src/modules/zeitbefund/repository.js:738"
+     "quelle": "src/modules/zeitbefund/repository.js:762"
     },
     {
      "porte": "zeitbefundRepository.korrekturAlsGelesen",
@@ -2439,7 +2439,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_korrektur_gesehen",
-     "quelle": "src/modules/zeitbefund/repository.js:744"
+     "quelle": "src/modules/zeitbefund/repository.js:768"
     },
     {
      "porte": "zeitbefundRepository.korrekturAlsGelesen",
@@ -6042,7 +6042,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:964 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:965 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -6232,7 +6232,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:949 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:950 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -8300,7 +8300,7 @@
      "filter": {
       "key": "eq.state:antraege"
      },
-     "quelle": "src/modules/zeitbefund/repository.js:590"
+     "quelle": "src/modules/zeitbefund/repository.js:614"
     }
    },
    "erwartet": {
@@ -8384,7 +8384,7 @@
      "filter": {
       "key": "eq.state:antraege"
      },
-     "quelle": "src/modules/zeitbefund/repository.js:1284"
+     "quelle": "src/modules/zeitbefund/repository.js:1308"
     }
    },
    "erwartet": {
@@ -14111,7 +14111,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:725 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:809 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -19090,7 +19090,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1410 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -19161,7 +19161,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1410 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -19234,7 +19234,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1410 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -19307,7 +19307,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:783 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -19455,7 +19455,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -19523,7 +19523,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:639 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -19599,7 +19599,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:947 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:948 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -31575,7 +31575,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung",
-    "quelle": "src/modules/zeitbefund/repository.js:1391"
+    "quelle": "src/modules/zeitbefund/repository.js:1415"
    },
    "lesen": [
     {
@@ -31597,7 +31597,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung",
-     "quelle": "src/modules/zeitbefund/repository.js:1391"
+     "quelle": "src/modules/zeitbefund/repository.js:1415"
     }
    ],
    "deckt": [
@@ -34387,7 +34387,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1392"
+    "quelle": "src/modules/zeitbefund/repository.js:1416"
    },
    "lesen": [
     {
@@ -34409,7 +34409,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1392"
+     "quelle": "src/modules/zeitbefund/repository.js:1416"
     }
    ],
    "deckt": [
@@ -34522,7 +34522,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
-      "quelle": "src/modules/zeitbefund/repository.js:1387"
+      "quelle": "src/modules/zeitbefund/repository.js:1411"
      },
      "gelesen": "une seule reprise effective : le premier appel marque l'entrée zurueckgenommen ; le second ne retrouve plus de cible non reprise (le filtre exclut !k.zurueckgenommen) et échoue avant toute écriture"
     },
@@ -34534,7 +34534,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la reprise sur un décompte déjà repris ne retrouve plus de cible et refuse avec le même motif ; aucune seconde marque, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/zeitbefund/repository.js:882"
+     "quelle": "src/modules/zeitbefund/repository.js:906"
     },
     {
      "porte": "zeitbefundRepository.abrechnungZuruecknehmen",
@@ -34544,7 +34544,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_abrechnung_zurueck",
-     "quelle": "src/modules/zeitbefund/repository.js:903"
+     "quelle": "src/modules/zeitbefund/repository.js:927"
     },
     {
      "porte": "zeitbefundRepository.abrechnungZuruecknehmen",
@@ -34721,7 +34721,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
-    "quelle": "src/modules/zeitbefund/repository.js:1387",
+    "quelle": "src/modules/zeitbefund/repository.js:1411",
     "werte": [
      {
       "was": "collision du magasin",
@@ -34761,7 +34761,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
-     "quelle": "src/modules/zeitbefund/repository.js:1387",
+     "quelle": "src/modules/zeitbefund/repository.js:1411",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",

@@ -3828,7 +3828,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1392"
+    "quelle": "src/modules/zeitbefund/repository.js:1416"
    },
    "lesen": [
     {
@@ -3850,7 +3850,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1392"
+     "quelle": "src/modules/zeitbefund/repository.js:1416"
     }
    ],
    "deckt": [
@@ -3899,7 +3899,7 @@
      "filter": {
       "key": "eq.state:antraege"
      },
-     "quelle": "src/modules/zeitbefund/repository.js:1284"
+     "quelle": "src/modules/zeitbefund/repository.js:1308"
     }
    },
    "erwartet": {
@@ -3986,13 +3986,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-    "quelle": "src/modules/zeitbefund/repository.js:1393",
+    "quelle": "src/modules/zeitbefund/repository.js:1417",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:1284"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1308"
      },
      {
       "was": "état final",
@@ -4026,12 +4026,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-     "quelle": "src/modules/zeitbefund/repository.js:1393",
+     "quelle": "src/modules/zeitbefund/repository.js:1417",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:antraege",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:1284"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1308"
      },
      "endzustand": "le premier onglet retire l'Antrag et les provenances des jours couverts ; le second, rejoué sur l'état frais après la collision, ne retrouve plus l'Antrag et échoue, l'absence reste retirée une seule fois, rien n'est perdu ni dupliqué"
     }
