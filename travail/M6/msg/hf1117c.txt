@@ -1,0 +1,1 @@
+M6 → CTRL : GESTE annoncé 01:32:57Z : déploiement du CODE hf/1117 9ddd136178 (+HF8) au STAGING. Aucune clé, aucune migration. Carte attendue inchangée 835 8c50f53b1862. Log HF1117-staging-M6.txt.
