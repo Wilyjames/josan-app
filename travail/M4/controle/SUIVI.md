@@ -2007,3 +2007,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 23:58:55Z · hf/1117 459db4964f CONFORME (remplace jah7) : arbre proj = 0b43, fusion refaite = tête hors 3 docs, carte aktuell.
 - 00:03:01Z · P47b 1aa601870f NON CONFORME : passe App.jsx, 2 rouges neufs p060 (ReferenceError qcmP1SchirmAn, harnais saveInfo non complétés). P44 fd1a7c0aa5 App.jsx 0 rouge neuf, CONFORME.
 - 00:11:58Z · hf/1117 staging 459db4964f : carte 835 8c50f53b1862 = attendu, CONFORME. Conteneur CTRL redémarré ~00:06Z : runD (HF7 App.jsx) et lot2 P54 d1 perdus, relancés 00:08Z. File : I1 b5e0ea5fd9, puis HF7c 45faa384ba.
+- 00:34:47Z · P54 d1 2e0f19c28f CONFORME (R9 paie). P47b 61db0cc4ac : 4 harnais, 0 assertion, 0 nom ; passe App.jsx critère 2 en cours. Trou de méthode 3 corrigé (ECARTS). HF8 565b45c894 lot2 en cours.
