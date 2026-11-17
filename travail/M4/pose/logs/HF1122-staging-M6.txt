@@ -1,0 +1,6 @@
+Tue Nov 17 10:22:17 UTC 2026
+e0844d2522 Hotfix hf/1122 : chaîne après Lohn D1, circuit Tank et Plan senden
+Current Version ID: 7ed411d8-b0fb-48bb-8b87-aa1c1f707e32
+✓ Témoin écrit : le staging a reçu index-qlHg0WRc.js (e0844d2522) à 2026-11-17T10:22:39.650Z.
+  La porte de production l'acceptera pendant trente minutes.
+Tue Nov 17 10:22:39 UTC 2026
