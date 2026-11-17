@@ -1185,7 +1185,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "hf/1117 FINALE 47facd2c81 gelée, CTRL CONFORME ; STAGING 01:46Z, carte 835 conforme ; err24 +15 = 0 (02:02Z) ; reste : essais R9 au matin → migration prod → prod",
+   "note": "hf/1119 5a8bbc4a9a PROD 08:31:30Z : écrans Projektierung (résultat, Personal/Material, téléphone) + sec-b + Wochenplan nom. Staging 08:14:49Z +15 propre ; CTRL CONFORME 08:18Z ; réserve audit-knopf (11 title) → hf/1120. Carte 842 62ca571b00d8.",
    "id": "HF7b",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
