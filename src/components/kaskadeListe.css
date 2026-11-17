@@ -1,0 +1,13 @@
+/* ============================================================
+   17.11.2026 · ui:kaskade_leiste_kompakt (AUS) — la bannière « Löschung unterbrochen – prüfen », repliée.
+   Ces règles ne touchent QUE .off-kaskaden, qui n'est rendu que sous la clé (KaskadeListe.jsx).
+   src/styles.js non touché.
+   ============================================================ */
+.off-leiste .off-kaskaden { flex-basis: 100%; min-width: 0; }
+.off-leiste .off-kaskaden:not([open]) { flex-basis: auto; }
+.off-leiste .off-kaskaden > summary { display: inline-flex; cursor: pointer; list-style: none; }
+.off-leiste .off-kaskaden > summary::-webkit-details-marker { display: none; }
+.off-leiste .off-kaskaden-liste { display: flex; flex-wrap: wrap; gap: 6px 9px; margin-top: 6px; }
+@media (max-width: 640px) {
+  .off-leiste .off-kaskaden-liste { max-height: 25vh; overflow-y: auto; overscroll-behavior: contain; }
+}
