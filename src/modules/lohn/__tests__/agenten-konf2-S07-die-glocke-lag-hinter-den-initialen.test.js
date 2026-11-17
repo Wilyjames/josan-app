@@ -164,7 +164,18 @@ describe("KONF2 · S07 — l'écran : le groupe mène bien à la cloche de cet h
     // prend la fiche du salarié REGARDÉ, jamais celle de la session) tient parce que le
     // maId n'est passé QUE hors vue empruntée (`!viewAs&&`) — renforcée ici : le texte
     // exige ce verrou, et le comportement prouve qu'un maId faux retombe sur maByName.
-    expect(APP).toMatch(/const me=maeClientAn\(\)\?meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\):maByName\(data\.stammdaten,name\);/);   // D5 (39) : recalé sur la forme sous la clé mae:client (AUS : maByName, le 38)
+    // 16.11.2026 · T44 · 41 P44 (M3.ma-b) — RE-ANCRAGE, et la garde de ⑧ en SORT RENFORCÉE.
+    //  T-08 (audit transverse) greffe une troisième voie DEVANT, sous sa propre clé
+    //  `auth:ma_sitzung_id` (livrée ÉTEINTE) : allumée, la fiche se trouve par l'id de la
+    //  SESSION. C'est exactement ce que ⑧ interdit sous vue empruntée — la ligne du dépôt
+    //  `travail/M4/lignes/T41/P44.txt` ne portait PAS le verrou. Il est posé : la voie T-08
+    //  commence par le même `!viewAs&&` que la voie mae:client. Sous vue empruntée, les
+    //  deux clés allumées ou non, `me` reste la fiche du salarié REGARDÉ.
+    //  0 assertion retirée : la voie mae:client est recopiée mot pour mot ci-dessous.
+    expect(APP).toMatch(/const me=\(!viewAs&&authSchalterAn\("auth:ma_sitzung_id"\)&&maId&&\(\(data\.stammdaten&&data\.stammdaten\.mitarbeiter\)\|\|\[\]\)\.find\(x=>x\.id===maId\)\)\|\|\(maeClientAn\(\)\?meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\):maByName\(data\.stammdaten,name\)\);/);   // D5 (39) sous mae:client, précédé de T-08 (41 P44) sous auth:ma_sitzung_id
+    expect(APP).toContain("maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name)");   // la ligne du 39, intacte
+    //  le verrou de ⑧, exigé sur les DEUX voies : aucune ne lit la session sous vue empruntée.
+    expect(APP.match(/const me=\(!viewAs&&[^\n]*/)[0].split("!viewAs&&").length - 1).toBe(2);
     const { meineFiche } = await import("../../einsatzsteuerung/meineSchicht.js");
     const { maByName } = await import("../../../lib/lohn.js");
     const sd = { mitarbeiter: [{ id: "ma-1", name: "Jon Doe" }, { id: "ma-2", name: "Max Muster" }] };
