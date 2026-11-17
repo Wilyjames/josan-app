@@ -22,6 +22,8 @@
 //  de la semaine. Les DEUX termes bougent ensemble ou aucun (banc ③).
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { urlaubstageListeLunVen } from "../../../lib/arbeitstage.js";
 import { abwesenheitsTage, stundenkontoGutschrift,
   GUTSCHRIFT_PERSONENTAGE_SCHALTER, gutschriftPersonentageSetzen } from "../stundenkontoGutschrift.js";
 import { urlaubRegelTageSetzen } from "../../../lib/arbeitstage.js";
@@ -55,6 +57,56 @@ const d2An = () => { urlaubRegelSetzen(true); urlaubRegelTageSetzen(true); };
 
 beforeEach(() => { urlaubRegelSetzen(null); urlaubRegelTageSetzen(null); gutschriftPersonentageSetzen(null); });
 afterEach(() => { urlaubRegelSetzen(null); urlaubRegelTageSetzen(null); gutschriftPersonentageSetzen(null); });
+
+describe("T45 · ⓪ `tageZwischen` recopié dans la paie = celui de lib/arbeitstage.js", () => {
+  //  Remarque de paiea39-r, décidée par M5 (kmqn) : la paie porte sa propre
+  //  copie de `tageZwischen`, parce que celui de lib/arbeitstage.js n'est pas
+  //  exporté et que la paie ne doit pas en exporter un deuxième. Une copie
+  //  SANS garde dérive. Ces deux clauses sont cette garde : l'une sur le
+  //  TEXTE, l'autre sur le COMPORTEMENT, par les surfaces publiques.
+  const corps = (fichier) => {
+    const src = readFileSync(fichier, "utf8");
+    const i = src.indexOf("function tageZwischen(vonIso, bisIso) {");
+    expect(i, `tageZwischen introuvable dans ${fichier}`).toBeGreaterThan(-1);
+    const j = src.indexOf("\n}", i);
+    expect(j, `fin de tageZwischen introuvable dans ${fichier}`).toBeGreaterThan(i);
+    return src.slice(i, j + 2);
+  };
+
+  it("le texte des deux fonctions est identique, octet pour octet", () => {
+    //  Les COMMENTAIRES au-dessus diffèrent exprès (celui de la paie dit
+    //  pourquoi il y a une copie) ; c'est le corps qui doit être le même.
+    expect(corps("src/modules/lohn/stundenkontoGutschrift.js"))
+      .toBe(corps("src/lib/arbeitstage.js"));
+  });
+
+  it("et les deux rendent les mêmes jours, bornes et cas illisibles compris", () => {
+    //  Chemin de lecture : avec des cases lun–ven, `tageDerPerson` (la copie
+    //  de la paie) filtré sur lundi–vendredi doit rendre EXACTEMENT ce que
+    //  rend `urlaubstageListeLunVen` (qui passe par celui de lib).
+    d2An(); gutschriftPersonentageSetzen(true);
+    const cinq = mann([1, 2, 3, 4, 5]);
+    const cas = [
+      [MO, FR],                        // une semaine ouvrée
+      [MO, MO],                        // un seul jour
+      [SA, "2026-06-07"],              // un week-end entier : zéro jour
+      [FR, MO],                        // bornes inversées : zéro jour
+      ["", FR],                        // début illisible
+      ["pas-une-date", FR],            // début illisible, autrement
+      [MO, ""],                        // fin vide : `bis` retombe sur `von`
+      ["2026-12-28", "2027-01-04"],    // à cheval sur l'année
+      ["2026-03-25", "2026-03-31"],    // passage à l'heure d'été (29.03)
+      ["2026-10-20", "2026-11-02"],    // retour à l'heure d'hiver (25.10)
+      ["2024-02-26", "2024-03-04"],    // 29 février d'une année bissextile
+    ];
+    for (const [von, bis] of cas) {
+      const antraege = [{ maId: "m1", typ: "urlaub", status: "genehmigt", von, bis }];
+      const vus = Object.keys(abwesenheitsTage({ ma: cinq, antraege })).sort();
+      expect(vus, `période ${JSON.stringify([von, bis])}`)
+        .toEqual(urlaubstageListeLunVen(von, bis).slice().sort());
+    }
+  });
+});
 
 describe("T45 · la clé existe et part ÉTEINTE", () => {
   it("la clé se nomme lohn:gutschrift_personentage", () => {

@@ -95,6 +95,15 @@ assumé par écrit avec une échappatoire (`stundenTag`). Hors lot, noté au DIA
 
 ## Bancs
 
-`src/modules/lohn/__tests__/t45-gutschrift-personentage.test.js` — 18 clauses,
+`src/modules/lohn/__tests__/t45-gutschrift-personentage.test.js` — 25 clauses,
 dont ① AUS à l'octet, ② un temps plein ne bouge pas, ③ la paire tient,
-⑨ (d2) seul ne bouge rien ici (c'est le banc ⑱ de (d2) vu de ce côté).
+⑧bis le régime du lundi, ⑨ (d2) seul ne bouge rien ici (c'est le banc ⑱ de
+(d2) vu de ce côté).
+
+⓪ garde la **copie de `tageZwischen`** que ce fichier porte — celui de
+`lib/arbeitstage.js` n'est pas exporté, et la paie ne doit pas en exporter un
+deuxième. Deux clauses, parce qu'une copie sans garde dérive : le **texte des
+deux corps** doit être identique à l'octet (les commentaires au-dessus
+diffèrent exprès), et les deux doivent rendre **les mêmes jours** sur onze
+périodes — bornes inversées, dates illisibles, `bis` vide, passage d'année, les
+deux changements d'heure, le 29 février.
