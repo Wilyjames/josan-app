@@ -21,7 +21,7 @@ import LageMitarbeiter from "../modules/smart/components/LageMitarbeiter.jsx";
 import { lageFuer } from "../lib/smart/lage.js";
 import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { KOMPASS_SCHWERPUNKT } from "../lib/kompass.js";
-import { startKennzahlen, startKachelnOhne, startStand, startMaKennzahlen } from "../lib/smart/startseite.js";
+import { startKennzahlen, startStand, startMaKennzahlen } from "../lib/smart/startseite.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const rendu = (C, p) => renderToStaticMarkup(createElement(C, p));

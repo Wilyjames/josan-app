@@ -51,9 +51,6 @@
 //  RÈGLE avec la VRAIE porte de la maison, joue l'autorité pour de vrai,
 //  et tient le branchement à la source, commentaires ÔTÉS.
 // ============================================================
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { austrittSchichten } from "../modules/einsatzsteuerung/logic.js";
 import { ersterGesperrterMonat } from "../lib/bugs947/monatsgarde.js";

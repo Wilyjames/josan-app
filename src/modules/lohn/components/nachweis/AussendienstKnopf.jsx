@@ -1,4 +1,4 @@
-// ============================================================
+/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ⑦b — DER KNOPF « AUSSENDIENST » IN DER TAGESZEILE DES NACHWEISES.
 //  Proprietaire (Korrektur 09.11.2026) : « un BOUTON pour marquer un jour Außendienst, là où le Lohn-Manager voit le
 //  jour du Mitarbeiter ». Steht an jeder 999-Zeile (Baustelle) und jeder Büro-Zeile ab dem 01.12.2026 ; schaltet

@@ -71,8 +71,6 @@ const alle = (el, f, out = []) => {
   if (el.props) { if (f(el)) out.push(el); alle(el.props.children, f, out); }
   return out;
 };
-const text = (e) => [].concat(e.props.children).flat(9).filter((x) => typeof x === "string").join("");
-const knopf = (tree, re) => alle(tree, (e) => e.type === "button" && re.test(text(e)));
 const fpLeer = () => ({ laedt: false, fehler: null, fahrzeuge: [], panneMelden: spy.panne, fahrzeugAnfrageStellen: spy.anfrage });
 
 beforeEach(() => {

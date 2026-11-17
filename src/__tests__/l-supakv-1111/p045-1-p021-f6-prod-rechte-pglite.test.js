@@ -24,7 +24,6 @@ const admin = async (text, p) => {
   await G.db.query("select set_config('request.jwt.claims', '', false)");
   return (await G.db.query(text, p)).rows;
 };
-const TYPEN = [{ id: "t-test", name: "Testschein", kategorie: "schein", pflicht: true, warnungTage: [30, 7], voraussetzungFuerFunktionen: [] }];
 const ls = new Map();
 
 beforeAll(async () => {

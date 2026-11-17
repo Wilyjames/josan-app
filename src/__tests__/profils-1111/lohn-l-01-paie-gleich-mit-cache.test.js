@@ -43,7 +43,7 @@ const MONATE = ["2026-09", "2026-10", "2026-11"];
 function welt() {
   const d = demoData();
   const vorlage = d.weeks[0].blocks[0];
-  const sd = normSd({ ...d.stammdaten, mitarbeiter: LEUTE.map(({ std, ...m }) => m),
+  const sd = normSd({ ...d.stammdaten, mitarbeiter: LEUTE.map((e) => { const m = { ...e }; delete m.std; return m; }),
     loehne: Object.fromEntries(LEUTE.map((m) => [m.id, { std: m.std }])), zuschlaege: { ...ZUSCHLAG_DEF } });
   const pad = (n) => String(n).padStart(2, "0");
   const weeks = [];

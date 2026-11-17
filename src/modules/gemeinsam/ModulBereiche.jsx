@@ -1,4 +1,4 @@
-// ============================================================
+/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
 //  03.11.2026 · Die Bereiche eines Moduls als klickbare Karten (Material,
 //  Material-QR, Kraftstoff, Unterkunft, Mitteilungen ; das LN-Modul hat
 //  LnBereiche.jsx, dieselbe Form). Zweite Hand (Inhaber : « grossier, mal

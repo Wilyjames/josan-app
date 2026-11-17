@@ -14,7 +14,7 @@
 //  porte EIN (la policy restrictive est un ET avec vrai : rien ne change) et le KV est mesuré entier.
 //  DONNÉES INVENTÉES.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, KONTEN, SPALTEN } from "./_welt.js";
 import { katalog, saeen, matriceTabellen, kvSchluessel, matriceKv, matriceStorage } from "./_matrice.js";
 

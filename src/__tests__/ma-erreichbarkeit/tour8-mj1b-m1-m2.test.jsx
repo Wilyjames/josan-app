@@ -11,7 +11,6 @@
 //         abgelehntLeser.
 //  DONNÉES INVENTÉES.
 // ============================================================
-/* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, afterEach } from "vitest";
 import { vi } from "vitest";

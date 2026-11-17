@@ -8,7 +8,6 @@
 //  Abnahme läuft, zeigte das Gegenteil und verbrauchte dabei ein Versand-Kontingent.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { mailGleich } from "../einladung.js";
 import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 

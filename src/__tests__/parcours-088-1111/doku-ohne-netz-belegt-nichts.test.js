@@ -1,4 +1,3 @@
-/* global process */
 // VERT depuis rev-dokumentation 14 (11.11.2026) — l écran refuse « Inhalt anzeigen » hors ligne et le dit (DokumentationBereich.jsx, anzeigen). La part serveur (lectures tombées EN LIGNE, repository.js zusammenstellen) est décrite pour le lot paie : docs/REVUE-1111/dokumentation-hors-perimetre.md.
 // ============================================================
 //  PARCOURS 088 (11.11.2026) — Material / Lager · Dokumentation (le « Buch »

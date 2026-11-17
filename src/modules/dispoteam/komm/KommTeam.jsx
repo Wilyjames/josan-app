@@ -905,7 +905,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     : async (m, grundRoh) => {
       const { grund, fehler } = entfernenGrund(grundRoh);
       if (fehler) { if (toast) toast(tt(fehler), "err"); return false; }
-      let ok = false;
+      let ok;
       try { ok = await teamServer.alleEntfernen(m.id, grund); }
       catch (e) { console.warn("[alle] entfernen", e); if (toast) toast(tt(entfernenFehlerText(e)), "err"); return false; }
       await alleLaden();

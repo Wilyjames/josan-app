@@ -13,7 +13,6 @@
 //   ④ la porte : une Dispo qui écrit state:wa l'écrit ; un MA ne la lit pas.
 //  DONNÉES INVENTÉES.
 // ============================================================
-/* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { vi } from "vitest";

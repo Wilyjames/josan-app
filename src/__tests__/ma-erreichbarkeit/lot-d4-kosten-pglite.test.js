@@ -9,7 +9,6 @@
 //  corrige pas en montant la borne.
 //  DONNÉES INVENTÉES.
 // ============================================================
-/* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";

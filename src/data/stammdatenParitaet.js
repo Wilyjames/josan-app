@@ -33,7 +33,7 @@ import { ficheAusZeile, ficheGleich } from "./repositories/stammdatenTabellen.js
 
 /** ① — la règle du nom, côté client et côté SQL. Alignées par
  *  20261026231000 (décision S04 du 26.10) : `btrim` des deux côtés. */
-export function nameZeilenfaehig(name, regel = "client") {
+export function nameZeilenfaehig(name) {   // la règle est la même des deux côtés (btrim) : un second argument, s'il vient, ne change rien
   if (typeof name !== "string") return false;
   return name.trim() !== "";
 }

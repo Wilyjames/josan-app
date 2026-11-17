@@ -190,7 +190,6 @@ describe("⑧ Auflage 4 : Josan-Zeile sauber gekürzt, die Art als Etikett", () 
 });
 
 describe("⑨ Auflage 5 : ruhiger — Karte ohne Kästen, « Erinnerungen & Anfahrt » als eine Gruppe, Freie Tage dezent, keine Emojis", () => {
-  const EMOJI = /[⏰🔔🔕🚗🌿]/u;
   it("MaErinnerungen : EINE Gruppe mit Wecker, Push, Fahrzeug — alles antippbar, Wortlaute, keine Emojis", async () => {
     const { MaErinnerungen } = await import("../modules/ma/maPlanSchirm.jsx");
     const html = renderToStaticMarkup(createElement(MaErinnerungen, { notif: "inaktiv", onIcs: () => {}, onNotif: () => {}, fahrzeugStart: "Musterallee 1" }));

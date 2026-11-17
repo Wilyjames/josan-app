@@ -1,7 +1,6 @@
 // FAUTE T28-2 (M3.t28, 12.11) — App.jsx : 4 états vides dérivés du plan disaient « rien » quand la lecture du plan tombait.
 // Banc de source (App.jsx ne s'importe pas seul) : rouge sans le patch, vert avec. À poser en src/__tests__/t28/faute-t28-2.test.js.
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { quelle, appAllein } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 const L = quelle().split("\n");
 describe("FAUTE T28-2 · Empty suit ui:fehlerzustand", () => {
