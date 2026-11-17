@@ -8,7 +8,7 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js"; import { urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11)
-import { krankAbSiebterWoche, urlaubKuerzungUnbezahlt, urlaubKuerzungAusgeblendet } from "../abwesenheitHinweise.js"; import { urlaubKuerzungEntscheidungAn, darfKuerzungEntscheiden } from "../urlaubKuerzung.js"; import UrlaubKuerzungEntscheidung from "./UrlaubKuerzungEntscheidung.jsx";   // B5 (13.11) : lohn:urlaub_kuerzung_entscheidung
+import { krankAbSiebterWoche, mitKrankKetteSd, urlaubKuerzungUnbezahlt, urlaubKuerzungAusgeblendet } from "../abwesenheitHinweise.js"; import { urlaubKuerzungEntscheidungAn, darfKuerzungEntscheiden } from "../urlaubKuerzung.js"; import UrlaubKuerzungEntscheidung from "./UrlaubKuerzungEntscheidung.jsx";   // B5 (13.11) : lohn:urlaub_kuerzung_entscheidung
 import { urlaubUnbezahlt } from "../../abwesenheit/regeln.js";
 import { gleicherName } from "../../../lib/format.js"; import { urlaubAnspruchAnzeige } from "../../verwaltung/logic.js";   // 12.11 · B5 lit le droit comme la Verwaltung (compte, puis fiche)
 
@@ -20,7 +20,7 @@ export const UNBEZAHLT_KUERZUNG_TEXT = "Urlaubsanspruch anteilig gekürzt wegen 
 
 export default function AbwesenheitHinweise({ antraege = null, sd = null, monat, heute = null, urlaubKonto = null, drole = null, akteur = null, toast = null, kuerzungStore = null }) {   // B5 (13.11) : drole/akteur/toast pour la décision (clé AN) ;   // urlaubKonto : `uebersicht().urlaubKonto` (maId → compte), le MÊME objet que lit l'onglet Urlaub de la Verwaltung
   const h = heute || heuteIso();
-  const krank = useMemo(() => krankAbSiebterWoche({ antraege: antraege || [], monat, heute: h }), [antraege, monat, h]);
+  const krank = useMemo(() => mitKrankKetteSd(sd, () => krankAbSiebterWoche({ antraege: antraege || [], monat, heute: h })), [antraege, monat, h, sd]);
   const kuerzung = useMemo(() => {
     if (urlaubKuerzungAusgeblendet() && !urlaubKuerzungEntscheidungAn()) return [];   // hotfix B5 (13.11) : AN = aucune réduction automatique affichée (« l'app ne réduit rien ») ; AUS = comme avant. P1 P36 (14.11) : sous lohn:urlaub_kuerzung_entscheidung AN, la ligne devient une PROPOSITION que le Lohnmanager décide : elle reste visible.
     const jahr = Number(String(monat || "").slice(0, 4));
