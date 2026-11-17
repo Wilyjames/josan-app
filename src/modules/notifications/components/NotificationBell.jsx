@@ -7,7 +7,7 @@
 //  l'élément concerné (n.ziel = { view, wi } côté Dispo legacy,
 //  { tab } côté MA, { route } quand le module v2 existera).
 // ============================================================
-import { useState, useRef, useEffect } from "react"; import { useAnkerUnterkante } from "../../../hooks/useAnkerUnterkante.js"; import { useRueckTaste } from "../../maB3/rueckTaste.js";
+import { useState, useRef, useEffect } from "react"; import { createPortal } from "react-dom"; import { schalterAn } from "../../../lib/schalterKarte.js"; import { GLOCKE_PANEL_SCHALTER, usePanelLage } from "./glockePanelLage.js";   /* HOTFIX CLOCHE 17.11 (glocke:panel_v2, AUS) */ import { useAnkerUnterkante } from "../../../hooks/useAnkerUnterkante.js"; import { useRueckTaste } from "../../maB3/rueckTaste.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
@@ -57,7 +57,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  A10 (2e moitié) : la liste lue, la barre du téléphone suit la cloche —
   //  une fois par identité de liste, jamais dans la vue empruntée.
   const aufgeraeumtFuer = useRef(null);
-  const wrapRef = useRef(null);const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
+  const wrapRef = useRef(null); const panelNeu = schalterAn(GLOCKE_PANEL_SCHALTER); const panelRef = usePanelLage(open && panelNeu, wrapRef); const huelle = (x) => (panelNeu && typeof document !== "undefined" && document.body ? createPortal(x, document.body) : x);   /* HOTFIX CLOCHE : EIN = le panneau dans un portail sur <body>, au-dessus de tout ; AUS = à sa place d'avant */const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen: gelesenRoh, markAlleGelesen: alleGelesenRoh, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
     ablehnungGrundKorrigieren, lesemarkierungOffen } =
@@ -113,7 +113,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   useEffect(() => {
     if (!open) return;
     const aufKlick = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
+      if (wrapRef.current && !wrapRef.current.contains(e.target) && !(panelRef.current && panelRef.current.contains(e.target))) setOpen(false);   // HOTFIX CLOCHE : le panneau du portail n'est plus sous wrapRef
     };
     const aufTaste = (e) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("pointerdown", aufKlick, true);
@@ -122,7 +122,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       document.removeEventListener("pointerdown", aufKlick, true);
       document.removeEventListener("keydown", aufTaste);
     };
-  }, [open]);
+  }, [open, panelRef]);
 
   // ============================================================
   //  24.09.2026 — LE LIEN DU PUSH ARRIVAIT NULLE PART (chaîne push).
@@ -299,7 +299,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
             onClick={() => setRuf(null)}>✕</button>
         </div>
       )}
-      {open && (
+      {open && huelle(
         <>
           {/* 12.09.2026 — LE RATTRAPE-CLIC EST PARTI, ET C'EST LUI QUI MENTAIT.
               `.nbell-ov` était un voile `position:fixed; inset:0` censé
@@ -313,7 +313,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               recouvrait la barre d'un calque z-index 40 : un clic sur un autre
               outil de la barre lui était pris. Retiré ; la fermeture reste où
               elle a toujours été, au-dessus. */}
-          <div className="nbell-panel" data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
+          <div className={"nbell-panel" + (panelNeu ? " gl2" : "")} ref={panelRef} data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
             <PushErreichbarkeit aktiv={open && !!who && who.art === "dispo" && quittiert} />
             <AnrufStammdaten.Provider value={who && who.art === "ma" ? null : stammdaten}><NotificationCenter
               list={pf.liste || list} laedt={laedt || pf.laedt}
