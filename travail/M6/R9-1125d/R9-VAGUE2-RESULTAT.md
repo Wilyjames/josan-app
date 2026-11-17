@@ -121,3 +121,66 @@ Script suivi : `SCRIPT-VAGUE2-DIAG.md`. Preuves = relectures SQL (comptes, ids, 
 - LN `dok-1r7c8je1p3b` et ses versions v2–v4 (grappe `09.11-15.11.26|1`).
 - 5 clés allumées : `dokument:akte_mit_checkliste`, `ln:pflicht_liste_typ`, `ln:bestellung_gebiert`, `datei:groesse_4mb`,
   `dokumente:archiv_nachholen` = "an". Aucune autre clé touchée par M6.
+
+## Suite 16:35Z (demande coordinatrice, après le RENDU DIAG 6c5l)
+
+Même cadre : staging seul, login de test `r9-m6-1117@example.invalid` (mot de passe régénéré à chaque passage par l'API
+admin du staging, gardé dans l'environnement du processus seulement), aucun SQL d'écriture, aucun DELETE.
+Erreurs app (`err24.mjs staging 1.2`, filtrées) : **0** sur toute la suite.
+
+| Clé | Verdict | Preuve courte |
+|---|---|---|
+| HF13 `dokumente:archiv_nachholen` | **KO au staging — cas (c) de DIAG** | a) haltegrund nul pour v1–v5 ; b) la réponse d'écriture porte `version` ; 0 appel à la porte d'archivage en 260 s |
+| HF14 `dokument:akte_mit_checkliste` | **OK** | Akte créée à l'écran (AKTE-2026-0001) ; la Checkliste suivante v4 (puis v5) porte ce numéro, le manque « AKTE » a disparu |
+| HF16 `ln:pflicht_liste_typ` | **NON PROUVÉ — bloqué** | aucune pièce LN « zu ergänzen » avec la Pflicht lnwTyp n'a pu naître (détail plus bas) |
+
+### HF13 — cas (c)
+- **(a)** `dokumente_vorversionen_plan('state:dokumente')`, wurzel `dok-1r7c8je1p3b` (lecture seule, 16:33Z) : v1, v2, v3
+  `geltend=false`, `haltegrund` **nul** ; v4 `geltend`. Relu après le geste : v1–v5 nuls, v6 geltend. Donc ni `gehalten`
+  ni zustand : la porte aurait dû être appelée.
+- **(b)** Deux changements de plan avec capture réseau (Kasten `16.11-22.11.26|1` recommandé ; Uhrzeit 15:30→15:45 à 16:34Z,
+  puis 15:45→15:30 à 16:40Z) → LN v5 `dok-1gin2934i9u` / v6 `dok-1920nrisve`, puis `dok-if3ofdoz03`.
+  - L'écriture ne passe PAS par `rpc/dokument_setzen` (aucun appel) mais par **`rpc/dokumente_zeilen_setzen`**
+    (HTTP 200, corps de requête ~2,26 Mo, 150 lignes).
+  - Corps de la réponse (relevé complet au 2e geste) : clés `ok, zeilen, domaene, version, umgeschrieben` ;
+    `ok=true`, **`version=1608`**, **pas de champ `cas`** ; `zeilen` = 150 entrées `{id, teil, version}`.
+  - `rpc/dokument_version_archivieren` : **0 appel** dans les 260 s suivant chaque écriture (≥ 3 fenêtres de 75 s),
+    aucun avertissement console. `dokumente_versionen` reste 1 150 ; 0 ligne de la chaîne.
+- Lecture : (a) nul + (b) version présente ⇒ **cas (c)** de DIAG (sortie `schalter_aus` probable : `archivAktiv` lu avant
+  la carte). Le correctif `ohne_version` (b5a32069f7) ne couvrirait pas ce cas. À DIAG pour le correctif suivant.
+
+### HF14 — OK
+- Avant : registre des Akten vide (0) ; Kasten de test `02.11-08.11.26|40` (« RETEST35 … », données de test) : Checkliste
+  `dok-1y6np96w9w4` v3, `akte` nulle, manque « AKTE » présent.
+- Geste 1 (16:50:58Z) : LN › Mehr › Vorbereiten (auf Bestellung), KW 45, cette Baustelle → « Akte anlegen » →
+  message « Akte angelegt: AKTE-2026-0001 ». `public.akten` : 1 ligne (AKTE-2026-0001).
+- Geste 2 (16:56:07Z) : Wochenplan KW 45, ce Kasten, Uhrzeit 07:00-16:00 → 07:00-16:15. Bilan du passage :
+  `checkliste.neue_version = ["dok-9kisq12ulp"]`.
+- Relu : `dok-9kisq12ulp` v4, `vorgaenger` = v3, **`akte = AKTE-2026-0001`**, le manque « AKTE » a disparu.
+  Une 2e écriture (17:24Z) a donné v5 `dok-16805i7nkf4`, elle aussi avec AKTE-2026-0001. Akten : toujours 1 (rien d'ouvert
+  en plus sous `ln:auf_kommando`). Le compteur `akte.uebernommen` du bilan n'a pas été lu (ligne console tronquée) ; la
+  preuve est la fiche elle-même.
+
+### HF16 — bloqué (recette DIAG suivie, sans aboutir)
+- Kunde inventé « R9 Testkunde Nord » : absent des Kundenstammdaten (relu), aucun gabarit déduit du nom.
+- Essai 1, Kasten de test existant `VT2609-B01` (KW 48) : Kunde du jour = « R9 Testkunde Nord », LN commandé. Le LN né
+  (`dok-13jfg8d24b0`) appartient à la grappe qui commence le 21.09 (`21.09-27.09.26|1`) et prend son Auftraggeber
+  (déjà réglé) → **pas** de Pflicht lnwTyp.
+- Essai 2, Kasten neuf « VT-R9 Testbaustelle » (KW 48, Mi, 07:00-15:00, Kunde du Kasten = « R9 Testkunde Nord », LN
+  commandé) : **aucune personne n'a pu être inscrite par l'automate** (le choix dans la liste des noms s'affiche, mais rien
+  n'est écrit au plan, 3 essais) → pas de grappe (62 grappes avant et après), pas de LN.
+- Essai 3, Kasten `02.11-08.11.26|40` : Kunde du jour = « R9 Testkunde Nord », LN commandé → la grappe a déjà un LN
+  (`dok-1qh04cv85d4`, « archiviert ») : `ln.unveraendert`, rien ne naît.
+- Résultat : 0 pièce « zu ergänzen » avec la Pflicht lnwTyp ⇒ le filtre « LNW-Typ des Kunden » ne peut pas apparaître ;
+  la confirmation n'a pas été jouée ; Kundenstammdaten inchangées. Pour aboutir : un Kasten neuf avec une personne inscrite
+  à la main (geste humain), ou un Kasten d'une grappe sans aucun LN.
+- Remarque UI notée au passage : dans Schicht-Details › Auftrag und Nachweis, quand le Kunde du plan porte déjà un type
+  (InfraGO/FWD/FSG), « Sonstiges » ne s'ouvre pas (`kundeWahl` reste le type) — on ne peut pas y saisir un autre Kunde.
+
+### Traces de la suite (toutes de test, aucune effacée)
+- Akte AKTE-2026-0001 (Kasten `02.11-08.11.26|40`) ; Checklisten v4, v5 de ce Kasten ; Uhrzeit de ce Kasten laissée à
+  07:00-16:15 ; Kunde du jour « R9 Testkunde Nord » sur ce Kasten et sur un jour de `VT2609-B01` (KW 48).
+- LN `dok-13jfg8d24b0` (grappe `21.09-27.09.26|1`) ; versions v5–v7 du LN HF18 (Uhrzeit du Kasten `16.11-22.11.26|1`
+  remise à 07:00-15:30).
+- KW 48 : 3 blocs ajoutés (un vide, deux « VT-R9 Testbaustelle », dont un avec un jour, une Uhrzeit et des lignes vides).
+- Toutes les cases « LN vorbereitet (App) » décochées (relu : 0 Kasten commandé au staging).
