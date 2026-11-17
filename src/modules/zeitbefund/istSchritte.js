@@ -28,7 +28,7 @@ export function istSchrittAkteurLohn(rolle) {
 /** Die stellvertretende Bestätigung dieses Laufs : die Tür der Bestätigung lässt sie unter dem Schalter für die
  *  Rolle « lohn » durch (sonst : Schreibrecht « Bestätigungen (stellvertretend) », wie bisher). */
 export function istSchrittBestaetigung(args, drole) {
-  return !!(istSchritteAn() && args && args.durchIstzeit === true && args.status === "bestaetigt" && args.stellvertretend === true && clean(drole) === "lohn");
+  return !!(istSchritteAn() && args && args.durchIstzeit === true && args.status === "bestaetigt" && args.stellvertretend === true && clean(drole).toLowerCase() === "lohn");
 }
 
 /** Holt für die Zelle `ort` nach, was noch « offen » ist. Rendert `null` (AUS, anderer Kanal, Istzeit nicht
