@@ -40,3 +40,11 @@ lohn:ist_gilt_bestaetigt_1117 · lohn:krank_kette_feiertag_1117 · lohn:ln_versi
 lohn:ln_versionen_uez_schutz_1117 · lohn:monat_export_geldspalten_1117 · lohn:nachtschicht_gestern_1117 ·
 lohn:nachweis_pause_abrechnung_1117 · lohn:verlauf_jahr_monatssumme_1117
 Rappel M5 : lohn:doppelzeile_einmal_1117 (C2) reste AUS (bulletin sans filtre zaehltMit).
+
+## F. COMPLÉMENT (22:18Z) — clés plus ANCIENNES (déjà dans le code de prod avant ce soir), toujours AUS en prod
+Trouvées en croisant TOUTES les fiches docs/schalter (316) avec la carte 886. Mêmes règles de R9.
+- AFFICHAGE / outil : chat:teamchat_id_drossel · diag:neuladen · gf:kachel_nicht_gemessen · zeit:zf_mineurs (à lire : fiche)
+- ÉCRITURE : dokumente:archiv_nachholen (HF13 : rattrapage d'archive, R9 écriture + relecture) · ln:pflicht_liste_typ (HF16 : geste confirmé, écrit par la porte) · planung:arbzg_nacht
+- PAIE (R9 LOHN + OK écrit M5) : lohn:azk_kette_befund_1117 · lohn:buero_arbeit_vor_urlaub_1117 · lohn:fz_beginn_plantag_1117 · lohn:fz_ganze_schicht_okt_1117 · lohn:nz_ohne_pause_1117 · lohn:urlaub_arbeit_mit_ist_1117 · lohn:urlaub_kuerzung_entscheidung
+- RESTE AUS (M5) : lohn:doppelzeile_einmal_1117
+Limite : une clé SANS fiche n'est pas dans cette liste.
