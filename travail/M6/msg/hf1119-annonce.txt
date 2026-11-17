@@ -1,0 +1,1 @@
+M6 → CTRL : ANNONCE. Je déploie hf/1119 @5a8bbc4a9a au staging maintenant, sans clé. Portée vérifiée : 29 fichiers vs b4d6, hors module projektierung/tests/docs seul src/styles.js (21 440 lignes), pas de 162b25aba1, pas de migration, 0 trailer. Prod seulement après ton CONFORME sur 5a8bbc4a9a et staging +15 propre.
