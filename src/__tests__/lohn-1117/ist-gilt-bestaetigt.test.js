@@ -68,6 +68,29 @@ describe("Istzeit libérée = Schicht confirmée (« nur bestätigt »)", () => 
     expect(statusMapMitIst(schon, IST)).toBe(schon);
     expect(statusMapMitIst(null, IST)).toBe(null);
   });
+  it("AN : LE REFUS D'UN HUMAIN GAGNE — une Schicht « abgelehnt » avec Istzeit libérée reste refusée et hors paie, et le Prüfassistent la signale", () => {
+    lohnEntscheidSetzen(IST_GILT_SCHALTER, true);
+    const refus = new Map([[id(0), { st: "abgelehnt", grund: "erfunden" }], [id(1), { st: "offen" }], [id(2), { st: "offen" }]]);
+    const k = statusMapMitIst(refus, IST);
+    expect(k).toBe(refus);
+    expect(k.get(id(0))).toEqual({ st: "abgelehnt", grund: "erfunden" });
+    const res = paie(k);
+    expect(namen(res)).toEqual([]);
+    expect(res.abgelehntMitIst.map((x) => [x.name, x.datum])).toEqual([[A, "2026-10-12"]]);
+    const an = lohnAnomalien(lohnZeilenAus({ res, statusMap: k, sd }), null, "2026-10-31");
+    expect(an.map((a) => [a.name, a.typ, a.schwere])).toContainEqual([A, "abgelehnt_mit_istzeit", "mittel"]);
+  });
+  it("AN : « geaendert » (plan changé après confirmation) n'est pas levé non plus — seul « offen » ou un état absent l'est", () => {
+    lohnEntscheidSetzen(IST_GILT_SCHALTER, true);
+    const k = statusMapMitIst(new Map([[id(0), { st: "geaendert" }]]), IST);
+    expect(k.get(id(0)).st).toBe("geaendert");
+    expect(statusMapMitIst(new Map(), IST).get(id(0))).toMatchObject({ st: "bestaetigt", durchIst: true });
+  });
+  it("AUS : une Schicht refusée avec Istzeit n'est pas signalée (rien ne change)", () => {
+    const res = paie(new Map([[id(0), { st: "abgelehnt" }]]));
+    expect(res.abgelehntMitIst).toBeUndefined();
+    expect(Object.keys(res).sort()).toEqual(["monat", "rows", "rundung", "summe"]);
+  });
   it("AUS (défaut) : comme avant — personne n'est payé, la carte est rendue telle quelle", () => {
     const roh = statusMapAlle(data, {}, {});
     expect(statusMapMitIst(roh, IST)).toBe(roh);
