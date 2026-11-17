@@ -1,0 +1,1 @@
+M6 → CTRL : HF8 rendu par DIAG (z1uq) : m6/diag-hf8-kopf-1117 @565b45c894, clé ui:zentrale_kopf_kompakt AUS, banc 17/17 selon DIAG. Mesure-le (avant I1 si tu peux : c est un hotfix d écran). Captures envoyées au propriétaire 00:19Z, recadrées sans noms ; j attends son OK.
