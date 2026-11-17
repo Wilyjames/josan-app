@@ -25,7 +25,7 @@ import { quelleMeta } from "../logic.js";
 import { C } from "../../../styles.js";
 import KpiKachel from "../../../components/KpiKachel.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import { zentraleKopfAn, vonSatz, kennzahl } from "../../gemeinsam/zentraleKopf.js"; import { zentraleKopfKompaktAn } from "../../gemeinsam/zentraleKopfKompakt.js";   // T32 ; HF8 (ui:zentrale_kopf_kompakt)
 import { LN_ZENTRALE_MENUES, lnZentrale, lnZentraleStart, boxStandChip } from "../arZentrale.js";
-import { lesbar } from "../../../lib/farbeLesbar.js";
+import { lesbar } from "../../../lib/farbeLesbar.js"; import "../lnZentralePremium.css"; import { lnPremiumAttribute, lnZentralePremiumAn } from "../lnZentralePremium.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // HF9 (16.11) : sous ui:ln_zentrale_premium (AUS : rien)
 
 // 02.11.2026 · Inhaber : « les couleurs doivent être harmonieuses … faire
 // en fonction de ce qui est dans l'application ». Aucune couleur propre :
@@ -48,6 +48,7 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
   const teil = teilWahl || lnZentraleStart(vorab.zahlen);
   const z = useMemo(() => lnZentrale(boxen, lnState, { teil, baustelle, suche }), [boxen, lnState, teil, baustelle, suche]);
   const umschalten = (key) => setAuf((s) => { const n = new Set(s); if (n.has(key)) n.delete(key); else n.add(key); return n; });
+  const pr = lnZentralePremiumAn(); const ik = (e) => (pr ? secIkone(e) : e);   // HF9 : AN, les emojis deviennent les icônes de la maison
   const teilDef = LN_ZENTRALE_MENUES.flatMap((m) => m.teile.map((t) => ({ ...t, menue: m }))).find((t) => t.id === teil);
 
   const kpis = [
@@ -56,7 +57,7 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
   ];
 
   return (
-    <div className="lnz rf-ln-eingang" data-anker="ln.zentrale">
+    <div className="lnz rf-ln-eingang" data-anker="ln.zentrale" {...lnPremiumAttribute()}>
       {zentraleKopfAn() && <ModulKopf anker="ln-zentrale" ueber={tt("Ressort")} titel="Leistungsnachweise" satz={vonSatz(vorab.zahlen["bearb-angenommen"], vorab.zahlen["ausgabe-alle"], "angenommen")} kennzahl={kennzahl(vorab.zahlen["eingang-neu"], "zu prüfen")} kompakt={zentraleKopfKompaktAn()} />}   {/* T32 : sous ui:zentrale_kopf (AUS : rien) */}
       {/* Ordnung : KW · Baustelle · Suche — wie die Ordnungsleiste der Module */}
       <div className="lnz-ordnung rf-ln-werkzeuge no-print">
@@ -72,7 +73,7 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
       {/* Bilanz : die Kacheln des Hauses, klickbar */}
       <div className="kpis">
         {kpis.map(([id, label, farbe, ic]) => (
-          <KpiKachel key={id} l={label} v={z.zahlen[id] || 0} c={farbe} ic={ic} anker={`ln.zentrale.kpi-${id}`}
+          <KpiKachel key={id} l={label} v={z.zahlen[id] || 0} c={farbe} ic={ik(ic)} anker={`ln.zentrale.kpi-${id}`}
             onOpen={() => setTeilWahl(id)} titel="Anzeigen" />))}
       </div>
 
@@ -85,7 +86,7 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
               style={{ borderLeftColor: aktiv ? C.prim : undefined }}>
               <button type="button" className="lnz-menue-kopf" onClick={() => setTeilWahl(m.teile[0].id)}>
                 <span className="ln-card-tag">{String(mi + 1).padStart(2, "0")}</span>
-                <b className="ln-card-t">{m.ic} {tt(m.titel)}</b>
+                <b className="ln-card-t">{ik(m.ic)} {tt(m.titel)}</b>
               </button>
               <div className="fns" style={{ margin: 0 }}>{tt(m.unter)}</div>
               <div className="lnz-teile">
@@ -100,7 +101,7 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
 
       {/* Die Liste des gewählten Teils */}
       <div className="lnz-pfad rf-ln-tabkopf">
-        <span className="fns" style={{ margin: 0 }}>{teilDef ? `${teilDef.menue.ic} ${tt(teilDef.menue.titel)} ›` : ""}</span>
+        <span className="fns" style={{ margin: 0 }}>{teilDef ? (pr ? <>{secIkone(teilDef.menue.ic)} {tt(teilDef.menue.titel)} ›</> : `${teilDef.menue.ic} ${tt(teilDef.menue.titel)} ›`) : ""}</span>
         <b>{teilDef ? tt(teilDef.label) : ""}</b><span className="wchip gold">{z.eintraege.length}</span>
       </div>
       {!z.eintraege.length && <div className="okrow">✓ <span>{tt("Nichts in diesem Menü für diese Woche.")}</span></div>}
@@ -111,8 +112,8 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
         return (
           <article key={box.key} className="ln-card rf-ln-zeile" style={{ borderLeftColor: FARBE[chip.ton] }} data-anker="ln.zentrale.zeile" data-id={box.key}>
             <div className="ln-card-h">
-              <span className="ln-card-tag">🗓 {zeitraumText(box)}{box.anzahlTage ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</span>
-              <b className="ln-card-t">🛠 {box.title}</b>
+              <span className="ln-card-tag">{pr ? <>{secIkone("🗓")} </> : "🗓 "}{zeitraumText(box)}{box.anzahlTage ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</span>
+              <b className="ln-card-t">{pr ? <>{secIkone("🛠")} </> : "🛠 "}{box.title}</b>
               <span className={"wchip rf-ln-status " + chip.ton}>{tt(chip.text)}</span>
               <span className="wchip gold rf-ln-art">{art.vorbereitet ? `📱 ${tt("App")}` : `📄 ${tt("Papier")}`}</span>
               {art.quellen.map((q) => <span key={q} className="wchip gold rf-ln-quelle">{quelleMeta(q).ic} {tt(quelleMeta(q).label)}</span>)}
