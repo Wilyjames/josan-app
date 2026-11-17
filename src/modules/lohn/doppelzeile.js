@@ -31,3 +31,9 @@ export function doppelzeilenVon(einsaetze, zaehlt = null) {
   }
   return out;
 }
+
+/** Eine Liste ohne ihre Zweitzeilen (Druck « Lohnabrechnung », legacy/App.jsx) ; AUS oder keine Zweitzeile : DIESELBE Liste. */
+export function ohneDoppelzeilen(liste) {
+  const d = doppelzeilenVon(liste);
+  return d.size ? liste.filter((e) => !d.has(e.id)) : liste;
+}
