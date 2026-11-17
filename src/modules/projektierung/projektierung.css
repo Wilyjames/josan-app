@@ -359,6 +359,25 @@
 .pj .pj-anlegen { align-items: flex-end; gap: 14px 20px; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 2.2%, var(--pj-flaeche)); box-shadow: 0 0 0 1px var(--pj-linie); }
 .pj .pj-anlegen-datum .inp { min-height: 44px; border-radius: 10px; }
 
+/* ── Besetzung vor Schichtbeginn (BesetzungAbgleich.jsx) ── */
+.pj .pj-abgleich-liste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.pj .pj-abgleich-zeile { display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; gap: 14px 22px; align-items: start; padding: 16px 18px; border: 1px solid var(--pj-linie); border-left: 4px solid var(--pj-leise); border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 1.6%, var(--pj-flaeche)); }
+.pj .pj-abgleich-zeile[data-stand="passt"] { border-left-color: var(--st-ok, #376E44); }
+.pj .pj-abgleich-zeile[data-stand="abweichung"] { border-left-color: var(--st-warn, #B7791F); background: color-mix(in srgb, var(--st-warn, #B7791F) 6%, var(--pj-flaeche)); }
+.pj .pj-abgleich-zeile[data-stand="nicht_besetzt"] { border-left-color: var(--st-warn, #B7791F); }
+.pj .pj-abgleich-wann { display: flex; flex-direction: column; gap: 3px; }
+.pj .pj-abgleich-tag { font-size: 16px; font-weight: 650; color: var(--pj-tinte); }
+.pj .pj-abgleich-zeit { font-size: 12.5px; color: var(--pj-leise); }
+.pj .pj-abgleich-was { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pj .pj-abgleich-ort { font-size: 15px; font-weight: 600; color: var(--pj-tinte); overflow-wrap: anywhere; }
+.pj .pj-abgleich-plan { font-size: 12.5px; color: var(--pj-leise); }
+.pj .pj-abgleich-rollen { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--tx-body, #3D4756); }
+.pj .pj-abgleich-rolle b { font-weight: 650; color: var(--pj-tinte); }
+.pj .pj-abgleich-rolle.fehlt, .pj .pj-abgleich-rolle.fehlt b { color: var(--st-warn, #8A5119); }
+.pj .pj-abgleich-satz { font-size: 13.5px; font-weight: 500; line-height: 1.45; color: var(--pj-tinte); }
+.pj .pj-abgleich-stand { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-size: 13.5px; }
+.pj .pj-abgleich-gesten { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
 /* ── Ce à quoi le module est relié : six cartes, chacune avec son bouton ── */
 .pj .pj-verbunden { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
 .pj .pj-verbindung { gap: 8px; padding: 18px 18px 16px; border: 1px solid var(--pj-linie); border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 1.6%, var(--pj-flaeche)); transition: border-color .14s, box-shadow .14s, transform .12s; }
@@ -408,6 +427,11 @@
   .pj .pj-band { padding: 4px 14px; }
   .pj .pj-anlegen { padding: 14px; }
   .pj .pj-verbunden { gap: 10px; }
+  .pj .pj-abgleich-zeile { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .pj .pj-abgleich-wann { flex-direction: row; align-items: baseline; gap: 10px; }
+  .pj .pj-abgleich-stand { align-items: stretch; }
+  .pj .pj-abgleich-gesten { justify-content: stretch; }
+  .pj .pj-abgleich-gesten .pj-knopf { flex: 1 1 auto; justify-content: space-between; }
   .pj .pj-pfad .pj-knopf { flex: 1 1 auto; }
   .pj .pj-pm-gesten { width: 100%; align-items: stretch; }
   .pj .pj-klaeren-zeile { flex-direction: column; align-items: stretch; }

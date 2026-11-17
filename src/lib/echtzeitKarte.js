@@ -173,6 +173,8 @@ export const ECHTZEIT_KARTE = {
   "state:personalakte": [["abschluss"],["chat-unread"],["dateien"],["datencenter"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"],["lohnkosten"],["nachweis"],["qualis"],["statistik"],["verwaltung"]],
   "state:planungsfaelle": [["abschluss"],["bestaetigung"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:projekte": [["akten"],["projekte"],["qm-freigaben"],["statistik"],["unterkunft"]],
+  "state:projektierung_index": [["projektierung"]],
+  "state:projektierung_regelwerk": [["projektierung"]],
   "state:psaq": [["bestaetigung"],["unbestaetigt"]],
   "state:qm_freigaben": [["qm-freigaben"]],
   "state:qualis": [["abschluss"],["dateien"],["datencenter"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["lohn"],["lohnkosten"],["nachweis"],["qualis"],["statistik"],["verwaltung"]],
@@ -259,9 +261,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "plan:treffpunkt_nur_uk_kraft",
   "state:dokumentkatalog",
   "state:fileindex",
-  "state:nachfassen",
-  "state:projektierung_index",
-  "state:projektierung_regelwerk"
+  "state:nachfassen"
 ];
 
 /** Familles nommées par le code et lues par aucune requête TanStack. */

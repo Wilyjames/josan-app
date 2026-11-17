@@ -52,7 +52,7 @@ export function verbindungen({ schichten = 0, geprueft = false } = {}) {
 export const FUNKTIONEN = Object.freeze([
   { titel: "Projektierung im Einzelnen", segs: ["blatt", "tabelle", "system", "handschalter", "lageplan", "weitere", "fa"] },
   { titel: "Sicherungsplan", segs: ["lesebericht", "betra"] },
-  { titel: "Wochenplan, Personal, Material", segs: ["wochenplan", "bedarf", "einweisung"] },
+  { titel: "Wochenplan, Personal, Material", segs: ["abgleich", "wochenplan", "bedarf", "einweisung"] },
   { titel: "Ausgabe und Weitergabe", segs: ["pdf", "austausch", "versionen"] },
   { titel: "Nachvollziehen", segs: ["rechenweg", "parameter", "pruefliste", "regeln"] },
   { titel: "Technik", segs: ["aufbau", "akustik", "streckenband", "sonder", "lf"] },
@@ -72,6 +72,7 @@ export const FUNKTION_SATZ = Object.freeze({
   betra: "Betra und La einlesen und mit dem Sicherungsplan abgleichen.",
   wochenplan: "Schichten aus dem Plan anlegen, jede Schicht prüfen, Felder in den Wochenplan übernehmen.",
   bedarf: "Reserve und Mengen setzen, Material auf die Schichten verteilen und in den Wochenplan schreiben.",
+  abgleich: "Vor Schichtbeginn: Passt die eingeteilte Besetzung zum Sicherungsplan? Anzahl, Funktionen, gültige Qualifikationen.",
   einweisung: "Die Einweisung der Schichten als Unterlage.",
   pdf: "Das Dossier als PDF, mit Auswahl der Teile.",
   austausch: "Ein Dossier als Datei weitergeben oder übernehmen.",

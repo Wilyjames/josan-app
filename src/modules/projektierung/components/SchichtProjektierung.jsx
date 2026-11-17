@@ -35,6 +35,8 @@ import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/
 import { projektierungDarf, projektierungModulAn } from "../schalter.js";
 import { STAND_WORT, nummernDerSchicht, nummernImPlan, schichtVerbindung, verbindungLaden } from "../verbindung.js";
 import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen } from "../meldungen.js";
+import { abgleichKandidaten, besetzungMeldungen } from "../besetzungAbgleich.js";
+import { useAbgleichDossiers } from "../abgleichAbfrage.js";
 import { verbindungText } from "../hinweisTextVerbindung.js";
 import { SPRUNG_ANSICHT, qualisGemerkt, qualisMerken, sprungAbonnieren, sprungAnfordern, sprungNehmen, sprungOhneZiel } from "../sprung.js";
 import { THEMA_WORT, abweichungenAufteilung, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
@@ -186,18 +188,40 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
   const nummern = useMemo(() => nummernImPlan(weeks), [weeks]);
   const q = useQuery({ queryKey: ["projektierung", "verbindung", nummern.join(",")], queryFn: () => lesen(nummern), staleTime: EINE_MINUTE });
   const [tor] = useState(() => waechterTor());
+  // Les destinataires suivent les droits d'écriture du Wochenplan : la sentinelle se rejoue quand ils changent.
+  const adressen = meldungEmpfaenger(ALLE_PROFILE, projektierungDarf).join(",");
+  // ③ L'Abgleich der Besetzung (17.11.2026) : les dossiers des Schichten des prochains jours se
+  //    chargent à part ; leur personnel est jugé contre le Sicherungsplan (besetzungAbgleich.js).
+  const frisch = q.isSuccess && q.data && Array.isArray(q.data.eintraege) && q.data.frisch === true;
+  const kandidaten = useMemo(() => (frisch ? abgleichKandidaten({ weeks, eintraege: q.data.eintraege, heute }) : []), [frisch, q.data, weeks, heute]);
+  const qa = useAbgleichDossiers(kandidaten);
   useEffect(() => {
     // Jamais sur une source vide ou non lue (n°266) : un plan pas encore chargé
     // ou un index lu dans le miroir ressemblerait à « plus rien à signaler ».
-    if (!Array.isArray(weeks) || !weeks.length || !q.isSuccess || !q.data || !Array.isArray(q.data.eintraege) || !q.data.frisch) return;
-    const empfaenger = meldungEmpfaenger(ALLE_PROFILE, projektierungDarf);
-    const { meldungen, soll } = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger });
-    if (!empfaenger.length) return;
-    tor.lauf(sollSignatur(meldungen.map((m) => [m.id, m.titel, m.text])), async () => {
-      if (meldungen.length) await notificationsRepository.sendeAlle(meldungen);
-      await notificationsRepository.raeumeAuf({ praefix: MELDUNG_PRAEFIX, typen: [MELDUNG_TYP], sollIds: soll });
-    }).catch((e) => { if (!istVerweigerung(e)) console.warn("[projektierung] Erinnerungen", e); });
-  }, [weeks, heute, q.isSuccess, q.data, tor]);
+    if (!Array.isArray(weeks) || !weeks.length || !frisch) return undefined;
+    // Des Schichten à juger et leurs dossiers pas (encore) lus : on attend. Ranger maintenant
+    // effacerait les avertissements de l'Abgleich, qui portent le même préfixe.
+    if (kandidaten.length && !(qa.isSuccess && qa.data && Array.isArray(qa.data.dossiers) && qa.data.fehlend === 0)) return undefined;
+    const empfaenger = adressen ? adressen.split(",") : [];
+    if (!empfaenger.length) return undefined;
+    let lebt = true;
+    (async () => {
+      const erinnerungen = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger });
+      let besetzung = { meldungen: [], soll: [] };
+      if (kandidaten.length) {
+        const { abgleichRechnen } = await import("../besetzungAbgleichLaden.js");
+        besetzung = besetzungMeldungen({ abgleiche: abgleichRechnen({ dossiers: qa.data.dossiers, haus: qa.data.haus, weeks, qualis: Array.isArray(qualis) ? qualis : null, heute }), empfaenger, heute });
+      }
+      if (!lebt) return;
+      const meldungen = [...erinnerungen.meldungen, ...besetzung.meldungen];
+      const soll = [...erinnerungen.soll, ...besetzung.soll];
+      await tor.lauf(sollSignatur(meldungen.map((m) => [m.id, m.titel, m.text, m.prioritaet])), async () => {
+        if (meldungen.length) await notificationsRepository.sendeAlle(meldungen);
+        await notificationsRepository.raeumeAuf({ praefix: MELDUNG_PRAEFIX, typen: [MELDUNG_TYP], sollIds: soll });
+      });
+    })().catch((e) => { if (!istVerweigerung(e)) console.warn("[projektierung] Erinnerungen", e); });
+    return () => { lebt = false; };
+  }, [weeks, heute, frisch, q.data, tor, kandidaten, qa.isSuccess, qa.data, qualis, adressen]);
   return null;
 }
 

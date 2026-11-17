@@ -104,7 +104,7 @@ const REITER_WORT = {
   uebersicht: "Ergebnis", personal: "Personal und Material", funktionen: "Alle Funktionen", tabelle: "Tabelle 3.1 · Annäherungsstrecken", dossier: "Prüfen und freigeben", parameter: "Alle Parameter", lesebericht: "Lesebericht", pruefliste: "Prüfliste", rechenweg: "Rechenweg", betra: "Betra und La", regeln: "Rechenregeln",
   system: "Warnsystem und Stückliste", blatt: "Projektierungsblatt und Angaben von Hand", handschalter: "Handschalter", aufbau: "Aufstellplan und Protokolle", akustik: "Akustik",
   weitere: "Weitere Maßnahmen", fa: "Feste Absperrung", sonder: "Sonderfälle", lf: "Lf-Signalisierung",
-  lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Wochenplan: Schichten und Übernahme", einweisung: "Einweisung", bedarf: "Material: Reserve, Mengen, Schichten", kalkulation: "Kalkulation",
+  lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Wochenplan: Schichten und Übernahme", abgleich: "Besetzung vor Schichtbeginn", einweisung: "Einweisung", bedarf: "Material: Reserve, Mengen, Schichten", kalkulation: "Kalkulation",
   pdf: "Dossier als PDF", austausch: "Export und Import", versionen: "Versionen", lffrei: "Lf ohne Sicherungsplan", hausregeln: "Rechenregeln des Hauses",
 };
 const zelle = (v) => (v == null ? "—" : v === "gestrichen" ? "—" : String(v));
@@ -117,6 +117,7 @@ import BlattEingabenAbschnitt from "./BlattEingabenAbschnitt.jsx";
 import AkustikAbschnitt from "./AkustikAbschnitt.jsx";
 import LfAbschnitt from "./LfAbschnitt.jsx";
 import StreckenbandAbschnitt from "./StreckenbandAbschnitt.jsx";
+import BesetzungAbgleich from "./BesetzungAbgleich.jsx";
 import EinweisungAbschnitt from "./EinweisungAbschnitt.jsx";
 import { BedarfAbschnittMitLager } from "./BedarfAbschnitt.jsx";
 import KalkulationAbschnitt from "./KalkulationAbschnitt.jsx";
@@ -505,7 +506,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     ...(vorgaengerDossier ? { versionen: () => <VersionVergleich alt={vorgaengerDossier} neu={dossier} haus={haus} /> } : {}),
     austausch: () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />,
   };
-  const fest = { uebersicht: true, funktionen: true, personal: Boolean(plan) && Boolean(dossier), tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
+  const fest = { uebersicht: true, funktionen: true, abgleich: true, personal: Boolean(plan) && Boolean(dossier), tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
   const da = (k) => Boolean(fest[k] || zusatz[k]);
   const bereiche = BEREICHE.filter((b) => b.segs.some(da));
   const aktiv = da(reiter) ? reiter : "uebersicht";
@@ -590,6 +591,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           listeLaden();
         }}
         onNeuAufbauen={async () => { const r = await projektierungRepository.indexNeuAufbauen({ akteur, rolle: drole || null }); if (!r.fehler) setListe(r.eintraege || []); }} />}
+      {/* L'Abgleich der Besetzung : à l'accueil dès qu'un dossier existe, et comme fonction à part. */}
+      {((aktiv === "uebersicht" && !dossier && liste.length > 0) || aktiv === "abgleich") && <BesetzungAbgleich weeks={weeks} eintraege={liste} qualis={qualis} heute={heute} oeffneZiel={oeffneZiel} onOeffnen={oeffnen} />}
       {aktiv === "uebersicht" && !dossier && wochenplanTafel}
 
       {modus === "sipla" && dossier && zusatz[aktiv] && zusatz[aktiv]()}
