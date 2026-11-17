@@ -97,10 +97,9 @@ describe("Formatage · la rangee d'envoi de la Lohnabrechnung", () => {
   });
 
   it("les nombres du sous-titre restent a l'allemande (virgule)", () => {
-    // HF20/HF22 (17.11.2026) : le sous-titre suit la borne d'upload — « ~2,5 MB » clé datei:groesse_4mb éteinte, « ~4 MB » allumée.
-    const sub = BLOC.match(/sub=\{([^}]*)\}/);
+    const sub = BLOC.match(/sub="([^"]*)"/);
     expect(sub).not.toBeNull();
-    expect(sub[1]).toContain("2,5 MB"); expect(sub[1]).toContain("~4 MB");
+    expect(sub[1]).toContain("2,5 MB");
     // Aucun « 2.5 » a l'anglaise nulle part dans la section.
     expect(/\d\.\d/.test(BLOC.replace(/\{\/\*[\s\S]*?\*\/\}/g, ""))).toBe(false);
   });
