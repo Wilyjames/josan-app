@@ -17,9 +17,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as pdfLib from "pdf-lib";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
-import { DOSSIER_ANGABEN_FREI, ZUSTAND, optionSetzen } from "../dossier.js";
-import { FA1_ABBAU_TAGE, FA1_ARBEITEN, FA1_FELDER, FA1_TEXT_MAX, datumPlusTage, faAbschnitt1, faAbschnitt1Setzen, faAbschnitt1Text, faGleise, gleisKurz, istFaAufAbbau } from "../faAbschnitt1.js";
-import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
+import { ANGABE_FREI_MAX_ZEICHEN, DOSSIER_ANGABEN_FREI, ZUSTAND, optionSetzen } from "../dossier.js";
+import { FA1_ABBAU_TAGE, FA1_ARBEITEN, FA1_FELDER, FA1_TEXT_MAX, FA1_UNTERSCHRIFT_KEY, FA1_UNTERSCHRIFT_MAX, datumPlusTage, faAbschnitt1, faAbschnitt1Setzen, faAbschnitt1Text, faAbschnitt1Unterschrift, faAbschnitt1UnterschriftSetzen, faGleise, gleisKurz, istFaAufAbbau } from "../faAbschnitt1.js";
+import { FA1_BLAU, faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { SCHALTER_FA_ABSCHNITT1, faAbschnitt1An } from "../schalter.js";
 import { FUNKTIONEN, FUNKTION_SATZ } from "../ergebnis.js";
 import FaAbschnitt1 from "../components/FaAbschnitt1.jsx";
@@ -192,17 +192,114 @@ describe("④ le PDF et le presse-papiers", () => {
     expect(faAbschnitt1Text({ noetig: false })).toBe("");
   });
 
-  it("le PDF : un vrai PDF lisible, avec le renvoi au plan d'origine, les valeurs et les cases", async () => {
+  const seitenText = async (bytes) => {
+    const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), useSystemFonts: true }).promise;
+    const seiten = [];
+    for (let i = 1; i <= doc.numPages; i += 1) seiten.push((await (await doc.getPage(i)).getTextContent()).items.map((x) => x.str).join(" "));
+    return { doc, seiten };
+  };
+
+  it("le PDF a la forme du Sicherungsplan : en-tête, 1.1 à 1.11 dans l'ordre, pied avec la référence du formulaire", async () => {
     const f = fall();
-    const a1 = faAbschnitt1(f.modell, f.plan, { ngl2: { betra: "F 000000 26" } }, { akteurName: "Planerin Banc" });
-    const r = await faAbschnitt1Pdf(pdfLib, a1, { firma: "Banc GmbH", erstellt: "17.11.2026" });
-    expect(r.seiten).toBeGreaterThanOrEqual(1);
+    const a1 = faAbschnitt1(f.modell, f.plan, { ngl2: { betra: "F 000000 26", telefon: "0000 0000000" } }, { akteurName: "Planerin Banc" });
+    const r = await faAbschnitt1Pdf(pdfLib, a1);
+    expect(r.seiten).toBe(2);
     expect(new TextDecoder().decode(r.bytes.slice(0, 5))).toBe("%PDF-");
-    const doc = await pdfjs.getDocument({ data: new Uint8Array(r.bytes), useSystemFonts: true }).promise;
-    expect(doc.numPages).toBe(r.seiten);
-    let text = "";
-    for (let i = 1; i <= doc.numPages; i += 1) text += ` ${(await (await doc.getPage(i)).getTextContent()).items.map((x) => x.str).join(" ")}`;
-    for (const stueck of ["Abschnitt 1 zum Sicherungsplan", "Auf- und Abbau Feste Absperrung", "gehört zum Sicherungsplan XX1-26-00001", "F 000000 26", "Gleis 101", "71,440", "17.12.2026", "Planerin Banc", "Banc GmbH", "1.11 Ausschaltung von ATWS-Ketten", `Seite 1 von ${r.seiten}`]) expect(text, stueck).toContain(stueck);
+    const { doc, seiten } = await seitenText(r.bytes);
+    expect((await doc.getPage(1)).view).toEqual([0, 0, 595, 842]);
+    const text = seiten.join(" ");
+    const ordre = ["Sicherungsplan Nr.", "zu Betra Nr.", "F 000000 26", "(Notwendige Angaben eintragen, Zutreffendes ankreuzen, Nicht zutreffendes streichen)", "In Kraft ab", "19.10.2026", "Außer Kraft ab", "12.12.2026",
+      "Angaben des ausführenden Unternehmens zur Arbeitsstelle", "1.1", "Ausführendes Unternehmen", "Banc GmbH, Musterweg 1, 12345 Musterstadt", "1.2", "Auf- und Abbau Feste Absperrung",
+      "1.3", "Bauablauf ist beigefügt (falls vorhanden)", "Bahnhof", "Betriebsstelle:", "Gleis(e)/Weiche(n)/Signal(e) Nr.", "71,440", "72,043", "feste Arbeitsstelle", "1.4", "17.12.2026 / 23:59 Uhr",
+      "1.5.1 Allgemeine Angaben", "Größte Arbeitsbreite in Richtung", "Entfällt", "Gleis 101", "Gleis 302", "2,50", "Räumzeit (Arbeitsgleis):", "1.5.2 Einsatz von Fahrzeugen, Maschinen und Geräte",
+      "1.6", "1.7", "XX1-26-00001", "1.8", "1.9", "Keine eingesetzten Nachunternehmen / Gewerke", "1.10 Mindestdauer von Sperrpausen", "1.11 Vertragliche Regelungen", "Anlagen:", "Lageplan",
+      "Planerin Banc, 0000 0000000", "(Ausführendes Unternehmem: Name in Druckbuchstaben, Telefon-Nr.)", "(Datum)", "(Unterschrift)"];
+    let ab = 0;
+    for (const stueck of ordre) { const k = text.indexOf(stueck, ab); expect(k, stueck).toBeGreaterThanOrEqual(0); ab = k; }
+    expect(seiten[0]).toContain("132.0118V10 Sicherungsplan (Muster), Version 2.0");
+    expect(seiten[0]).toContain("Seite 1");
+    expect(seiten[1]).toContain("Seite 2");
+    for (const s of seiten) expect(s).toContain("Gültig ab: 01.05.2026");
+    // Ce que seul le SiPla-Workflow donne n'est jamais écrit ; aucun nom de personne du formulaire non plus.
+    for (const nie of ["Fachautor", "elektronisch", "U-ID", "gez.", "Eingangsdatum: 1", "Abschnitt 1 Nr.: 7"]) expect(text, nie).not.toContain(nie);
+  });
+
+  it("le PDF est en couleur : les valeurs saisies et les croix sont en bleu marine, le formulaire en noir", async () => {
+    expect(FA1_BLAU).toEqual([0, 0, 128 / 255]);
+    const f = fall();
+    const r = await faAbschnitt1Pdf(pdfLib, faAbschnitt1(f.modell, f.plan));
+    const { doc } = await seitenText(r.bytes);
+    const ops = await (await doc.getPage(1)).getOperatorList();
+    const farben = new Set();
+    ops.fnArray.forEach((fn, i) => { if (fn === pdfjs.OPS.setFillRGBColor || fn === pdfjs.OPS.setStrokeRGBColor) farben.add(JSON.stringify(Array.from(ops.argsArray[i]))); });
+    const liste = [...farben].join(" ");
+    expect(liste).toMatch(/#000080|\[0,0,128\]/);
+    expect(liste).toMatch(/#000000|\[0,0,0\]/);
+  });
+
+  it("la signature tracée dans l'app arrive sur sa ligne, avec sa date ; sans elle la ligne reste vide", async () => {
+    const f = fall();
+    const BILD = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+    const bilder = async (eingaben) => {
+      const r = await faAbschnitt1Pdf(pdfLib, faAbschnitt1(f.modell, f.plan, eingaben));
+      const { doc, seiten } = await seitenText(r.bytes);
+      const ops = await (await doc.getPage(2)).getOperatorList();
+      return { zahl: ops.fnArray.filter((fn) => fn === pdfjs.OPS.paintImageXObject).length, text: seiten[1] };
+    };
+    const ohne = await bilder({});
+    expect(ohne.zahl).toBe(0);
+    expect(ohne.text).not.toContain("17.11.2026");
+    const mit = await bilder(faAbschnitt1UnterschriftSetzen({}, { bild: BILD, datum: "2026-11-17" }).eingaben);
+    expect(mit.zahl).toBe(1);
+    expect(mit.text).toContain("17.11.2026");
+  });
+});
+
+describe("④ bis · la signature de l'Abschnitt 1", () => {
+  const BILD = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+
+  it("poser, relire, remplacer, retirer : une signature pour le dossier, à côté des saisies par voie", () => {
+    const basis = { ngl2: { beschaeftigte: "3" } };
+    const r = faAbschnitt1UnterschriftSetzen(basis, { bild: BILD, datum: "2026-11-17" });
+    expect(r.eingaben).toEqual({ ngl2: { beschaeftigte: "3" }, [FA1_UNTERSCHRIFT_KEY]: { bild: BILD, datum: "2026-11-17" } });
+    expect(faAbschnitt1Unterschrift(r.eingaben)).toEqual({ bild: BILD, datum: "2026-11-17", datumText: "17.11.2026" });
+    expect(faAbschnitt1Unterschrift(basis)).toBeNull();
+    expect(faAbschnitt1Unterschrift(null)).toBeNull();
+    // La signature ne se prend pas pour une voie, et une saisie de champ ne l'efface pas.
+    const f = fall();
+    const a1 = faAbschnitt1(f.modell, f.plan, r.eingaben);
+    expect(a1.unterschrift.datumText).toBe("17.11.2026");
+    expect(a1.gleis).toBe("ngl2");
+    expect(faAbschnitt1Setzen(r.eingaben, "ngl2", "beschaeftigte", "6", "6").eingaben).toEqual({ [FA1_UNTERSCHRIFT_KEY]: { bild: BILD, datum: "2026-11-17" } });
+    expect(faAbschnitt1Setzen(r.eingaben, FA1_UNTERSCHRIFT_KEY, "dauer", "x", "")).toEqual({ fehler: "feld_unbekannt" });
+    expect(faAbschnitt1UnterschriftSetzen(r.eingaben, { bild: null }).eingaben).toEqual(basis);
+    expect(faAbschnitt1UnterschriftSetzen({ [FA1_UNTERSCHRIFT_KEY]: { bild: BILD } }, { bild: null }).eingaben).toBeNull();
+  });
+
+  it("refus : autre chose qu'un PNG du pad, une image trop lourde pour le dossier, une date illisible", () => {
+    expect(faAbschnitt1UnterschriftSetzen({}, { bild: "Planerin Banc" })).toEqual({ fehler: "unterschrift_bild_ungueltig" });
+    expect(faAbschnitt1UnterschriftSetzen({}, { bild: "data:image/jpeg;base64,AAAA" })).toEqual({ fehler: "unterschrift_bild_ungueltig" });
+    expect(faAbschnitt1UnterschriftSetzen({}, { bild: `data:image/png;base64,${"A".repeat(FA1_UNTERSCHRIFT_MAX)}` })).toEqual({ fehler: "unterschrift_bild_ungueltig" });
+    expect(faAbschnitt1UnterschriftSetzen({}, { bild: BILD, datum: "17.11.2026" })).toEqual({ fehler: "unterschrift_datum_ungueltig" });
+    expect(faAbschnitt1UnterschriftSetzen({}, { bild: BILD }).eingaben[FA1_UNTERSCHRIFT_KEY]).toEqual({ bild: BILD, datum: null });
+    // Avec les saisies, la signature tient dans le champ libre du dossier.
+    expect(FA1_UNTERSCHRIFT_MAX).toBeLessThan(ANGABE_FREI_MAX_ZEICHEN);
+  });
+
+  it("l'écran : la ligne « Unterschrift » avec son bouton ; signée, l'image et sa date ; archivé, le bouton dit pourquoi", () => {
+    const f = fall();
+    const html = (mehr = {}) => renderToStaticMarkup(createElement(FaAbschnitt1, { plan: f.plan, modell: f.modell, optionen: {}, setzen: () => true, heute: "2026-11-17", ...mehr }));
+    const leer = html();
+    expect(leer).toContain('data-anker="projektierung-fa1-unterschrift" data-unterschrieben="nein"');
+    expect(leer).toContain('data-anker="projektierung-fa1-unterschrift-oeffnen"');
+    expect(leer).toContain("Noch nicht unterschrieben.");
+    const mit = html({ optionen: { faAbschnitt1: { [FA1_UNTERSCHRIFT_KEY]: { bild: BILD, datum: "2026-11-17" } } } });
+    expect(mit).toContain('data-unterschrieben="ja"');
+    expect(mit).toContain("Unterschrieben am 17.11.2026");
+    expect(mit).toContain('data-anker="projektierung-fa1-unterschrift-bild"');
+    expect(mit).toContain('data-anker="projektierung-fa1-unterschrift-entfernen"');
+    expect(mit).toContain("Neu unterschreiben");
+    expect(html({ nurLesen: true })).toMatch(/data-anker="projektierung-fa1-unterschrift-oeffnen" disabled="" title="Ein archiviertes Dossier wird nicht mehr geändert\."/);
   });
 });
 

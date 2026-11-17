@@ -67,6 +67,12 @@ export const FA1_FELDER = Object.freeze([
   { id: "telefon", nr: "", gruppe: "Anlagen und Unterschrift", titel: "Telefon-Nr.", frei: true },
 ]);
 export const FA1_TEXT_MAX = 600;
+/** La signature de l'Abschnitt 1, tracée dans l'app : une pour le dossier, gardée à côté des saisies par voie. */
+export const FA1_UNTERSCHRIFT_KEY = "_unterschrift";
+/** Le dossier borne un champ libre à 20 000 caractères : la signature en prend au plus 12 000, le reste va aux saisies. */
+export const FA1_UNTERSCHRIFT_MAX = 12000;
+const BILD_FORM = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
+const TAG_FORM = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 const sauber = (x) => String(x ?? "").replace(/\s+/g, " ").trim();
 const km3 = (x) => (typeof x === "number" && Number.isFinite(x) ? x.toFixed(3).replace(".", ",") : "");
@@ -154,7 +160,7 @@ function vorschlaege(modell, fa, { akteurName } = {}) {
 export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName } = {}) {
   const gleise = faGleise(modell, plan);
   const nummer = sauber(modell && modell.kopf && modell.kopf.nummer);
-  if (!gleise.length) return { noetig: false, gleise, gleis: null, nummer, felder: [], offen: [], geaendert: 0 };
+  if (!gleise.length) return { noetig: false, gleise, gleis: null, nummer, felder: [], offen: [], geaendert: 0, unterschrift: null };
   const fa = gleise.find((g) => g.gleis === gleis) || gleise[0];
   const eigen = (eingaben && typeof eingaben === "object" && eingaben[fa.gleis] && typeof eingaben[fa.gleis] === "object") ? eingaben[fa.gleis] : {};
   const vor = vorschlaege(modell, fa, { akteurName });
@@ -165,7 +171,7 @@ export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName } 
     return { ...f, wert, vorschlag: v.wert, herkunft: hat && eigen[f.id] !== v.wert ? "eigen" : v.herkunft };
   });
   return {
-    noetig: true, gleise, gleis: fa.gleis, nummer, felder,
+    noetig: true, gleise, gleis: fa.gleis, nummer, felder, unterschrift: faAbschnitt1Unterschrift(eingaben),
     // Ce que le formulaire exige et qui reste vide (les champs libres — Betra, courriel, téléphone — ne bloquent pas).
     offen: felder.filter((f) => !f.frei && !sauber(f.wert)).map((f) => f.id),
     geaendert: felder.filter((f) => f.herkunft === "eigen").length,
@@ -174,7 +180,7 @@ export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName } 
 
 /** Une saisie posée dans optionen.faAbschnitt1 ; rendre la valeur proposée efface la saisie. */
 export function faAbschnitt1Setzen(eingaben, gleis, id, text, vorschlag) {
-  if (!FA1_FELDER.some((f) => f.id === id) || !gleis) return { fehler: "feld_unbekannt" };
+  if (!FA1_FELDER.some((f) => f.id === id) || !gleis || gleis === FA1_UNTERSCHRIFT_KEY) return { fehler: "feld_unbekannt" };
   const wert = String(text ?? "").replace(/\s+/g, " ").trim();
   if (wert.length > FA1_TEXT_MAX) return { fehler: "wert_zu_gross" };
   const alle = { ...(eingaben && typeof eingaben === "object" ? eingaben : {}) };
@@ -182,6 +188,28 @@ export function faAbschnitt1Setzen(eingaben, gleis, id, text, vorschlag) {
   if (wert === String(vorschlag ?? "")) delete zeile[id]; else zeile[id] = wert;
   if (Object.keys(zeile).length) alle[gleis] = zeile; else delete alle[gleis];
   return { eingaben: Object.keys(alle).length ? alle : null };
+}
+
+/** La signature gardée, avec sa date écrite comme sur le formulaire ; null tant que personne n'a signé. */
+export function faAbschnitt1Unterschrift(eingaben) {
+  const u = eingaben && typeof eingaben === "object" ? eingaben[FA1_UNTERSCHRIFT_KEY] : null;
+  if (!u || typeof u !== "object" || typeof u.bild !== "string" || !BILD_FORM.test(u.bild)) return null;
+  const m = TAG_FORM.exec(String(u.datum || ""));
+  return { bild: u.bild, datum: m ? u.datum : null, datumText: m ? `${m[3]}.${m[2]}.${m[1]}` : "" };
+}
+
+/**
+ * Pose, remplace ou retire (`bild: null`) la signature de l'Abschnitt 1. Jamais fabriquée : seul le tracé du pad entre.
+ * @param {object} eingaben  optionen.faAbschnitt1
+ * @param {{bild:string|null, datum?:string|null}} p  `bild` : PNG en data URL ; `datum` : AAAA-MM-JJ
+ */
+export function faAbschnitt1UnterschriftSetzen(eingaben, { bild, datum } = {}) {
+  const alle = { ...(eingaben && typeof eingaben === "object" ? eingaben : {}) };
+  if (bild == null) { delete alle[FA1_UNTERSCHRIFT_KEY]; return { eingaben: Object.keys(alle).length ? alle : null }; }
+  if (typeof bild !== "string" || !BILD_FORM.test(bild) || bild.length > FA1_UNTERSCHRIFT_MAX) return { fehler: "unterschrift_bild_ungueltig" };
+  if (datum != null && !TAG_FORM.test(String(datum))) return { fehler: "unterschrift_datum_ungueltig" };
+  alle[FA1_UNTERSCHRIFT_KEY] = { bild, datum: datum || null };
+  return { eingaben: alle };
 }
 
 /** Le texte de tout l'Abschnitt 1, pour le presse-papiers. */
