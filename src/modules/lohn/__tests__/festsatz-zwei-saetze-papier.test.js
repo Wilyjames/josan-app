@@ -73,7 +73,7 @@ const pdfText = async (n) => {
 };
 
 // ---------- L'écran : les lignes du panneau Lohnkosten ----------
-const zahl = (s) => { const t = String(s || "").replace(/<[^>]*>/g, "").replace(/[€\s −-]/g, "").replace(/\./g, "").replace(",", ".");
+const zahl = (s) => { const t = String(s || "").replace(/<[^>]*>/g, "").replace(/[€\s\u00a0−-]/g, "").replace(/\./g, "").replace(",", ".");
   return t === "" || t === "—" || isNaN(+t) ? null : +t; };
 const schirm = () => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false, retryOnMount: false } } });
