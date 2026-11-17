@@ -195,6 +195,19 @@ export const BEDARF_GLOCKE_SCHALTER = "fuhrpark:bedarf_glocke";
 export const BEDARF_GLOCKE_TYP = "fz_bedarf";
 export function bedarfGlockeAn() { try { return schalterAn(BEDARF_GLOCKE_SCHALTER); } catch { return false; } }
 export const BEDARF_GLOCKE_EMPFAENGER = Object.freeze(["dispo:fuhrpark", "dispo:chefin"]);
+/** 17.11.2026 (M6.DIAG, écart CTRL fz_bedarf) — QUI SONNE. Tout compte Dispo faisait tourner la sentinelle ; or les
+ *  Zuordnungen ne se lisent qu'avec `fuhrpark.select` et les Führerscheine qu'avec la vue pleine (`fuhrpark_fs_voll` :
+ *  voll_lesen, write ou sonder.fuehrerschein_pflegen). Un compte qui voit moins calcule un autre texte (motif) ou un
+ *  autre `soll` : la cloche est réécrite NON LUE, ou retirée puis ravivée, à chaque ouverture — ping-pong entre
+ *  rôles. Sous `read_from["fuhrpark:bedarf_glocke_nur_voll"] = "an"` (AUS) : seul un compte qui voit TOUT envoie et
+ *  retire. AUS : tout compte, comme avant. `darf` = `hatRecht` (lib/rechte.js), injecté. */
+export const BEDARF_GLOCKE_NUR_VOLL_SCHALTER = "fuhrpark:bedarf_glocke_nur_voll";
+export const BEDARF_GLOCKE_VOLL_RECHTE = Object.freeze(["fuhrpark.voll_lesen", "fuhrpark.write", "sonder.fuehrerschein_pflegen"]);
+export function bedarfGlockeSender(darf) {
+  const nurVoll = (() => { try { return schalterAn(BEDARF_GLOCKE_NUR_VOLL_SCHALTER) === true; } catch { return false; } })();
+  if (!nurVoll) return true;
+  try { return typeof darf === "function" && darf("fuhrpark.select") === true && BEDARF_GLOCKE_VOLL_RECHTE.some((r) => darf(r) === true); } catch { return false; }
+}
 
 /** Les cloches qu'émettrait la règle maintenant : une par besoin OUVERT et par
  *  destinataire, id stable (semaine, MA, période) ; `soll` = les ids à garder —
