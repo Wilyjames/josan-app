@@ -54,3 +54,8 @@ Limite : une clé SANS fiche n'est pas dans cette liste.
 - netz:app_config_wache : en DERNIER et SEULE, après un staging où read_from reste écrivable.
 - ma:heute_karte_lesung, ma:startpunkt_meldung_lesung : PAS bloquées pour écriture (0 écriture serveur, d'accord avec DIAG). Raison du soin : chacune n'est qu'une 2e clé ; comme ma:heute_karte (et la clé startpunkt) sont DÉJÀ « an » en prod (V5), l'allumer active À L'INSTANT un geste MA jamais essayé en prod (carte du jour posée sur le téléphone ; message de point de départ). R9 = compte MA au téléphone (390 px) : carte et message justes pour 1 jour connu ; aucune cloche en double.
 - plan:schreiben_eine_lesung : ÉCRITURE du plan (la sauvegarde ne relit plus la copie KV). R9 = deux sauvegardes du même Wochenplan depuis 2 sessions, puis relire : aucune perte (fusion W2 intacte).
+
+## H. RENVOI (22:28Z) — l'inventaire de M6 FAIT FOI : travail/M6/inventaire-1117/ (bus @8a1e63772e)
+Ma liste ne voyait que les clés « a:b » avec une fiche. Manquaient notamment : notify.ohne_recht_nur_eigene · statistik.quartal_sprung ·
+lohn:teamleiter_lesen · portes C15 e21_02 / e23 (scharf=false). ui:responsive_gesamt_fein : RESTE OFF (décision), retirée du groupe B.
+Clés hf/1129 : cartes rendues au fil des lots, sur la carte prod réelle du moment.
