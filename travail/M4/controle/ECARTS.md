@@ -649,3 +649,4 @@ Les bancs globaux sur hf/1118 b4d6 sortent audit-knopf-ohne-grund ROUGE NEUF (11
 - hf/1126 part avec le registre Gate Sweep d'avant (liens.mjs exit 1 : 7 portes neuves non portées — lnDrehen, antwortDurchIstzeit, projektierungRepository.*).
 - À faire dans hf/1127 : Gate Sweep complet rejoué et committé, tables ecran-leseplan / liens / profil-tage refaites, 21 cellules sceaux-morts rejouées ; PROJ fiches l.109 → l.110.
 - Aucune des 7 portes ne s'allume avant cette dette payée.
+- Les 7 portes (liens.mjs sur be77e6e64c) : bestaetigungRepository.antwortDurchIstzeit, lnDrehenRepository.lnDrehen, projektierungRepository.indexNeuAufbauen, .loeschen, .regelwerkSpeichern, .regelwerkZuruecksetzen, .speichern.
