@@ -11,47 +11,47 @@ ROLLEN-VRAIS-DROITS | les 10 Stellen classées au 42 (6d9e6bce9e) passent à rec
 # --- 16.11 14:5xZ, M3 (T44.1, ordre M6 1s93) ---
 HF2 | migration 20261116140100_hf2_wa_ohne_lese_rest.sql : state:wa_ohne dans app_state_lese_rest (permission « * », comme state:wa) + banc hf2-wa-ohne-lese-rest-pglite | M6 | m6/hf2-wa-ohne-1116 @7c9ccd898a | POSÉE EN PROD 14:27Z (hors train, à porter dans le gel 44)
 # BILAN 39-42 (CTRL, travail/M4/controle/BILAN-39-42.md après corrections 10:41Z et 10:59Z) : 43 MANQUANT + 13 PARTIEL = 56 lots. Fiche de chaque lot : travail/M3/fiches/44/<clé>.md
-B44 P1 P12 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 P1 P44 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 P1 P56 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 P1 P12 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 P1 P44 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 P1 P56 | CODÉ, branche m3/t44-* (voir RENDU M3 cz6c) | M3 | — | à cueillir
 B44 41 C8 | MANQUANT (BILAN 39-42) | ma-b, m3/t44-41-c8-1116b @8dad3c6e64 | CTRL CONFORME 22:12Z (passe App.jsx 0 rouge neuf) | livré éteint
-B44 41 H5 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 41 P37 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 H5 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 41 P37 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 41 P38 | MANQUANT (BILAN 39-42) | ma-b, 1116b @8233cf97cc | CTRL CONFORME 22:12Z (porté par P39) ; cueillir avant P39 | livré éteint
 B44 41 P39 | MANQUANT (BILAN 39-42) | ma-b, 1116c @9c6b8ad3af, clé plan:senden_hinweis | CTRL CONFORME 22:12Z ; carte régénérée au train | livré éteint
-B44 41 P48 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 41 P53 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 41 P60 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 41 P64 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 41 P65 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 P48 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 41 P53 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 41 P60 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 41 P64 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 41 P65 | CODÉ, branche m3/t44-* (voir RENDU M3 cz6c) | M3 | — | à cueillir
 B44 41 P73 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | déjà au gel (d57a246b18 ancêtre de 8b2c35a640) ; M6 21:51Z | FERMÉ
-B44 41 P74 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 P74 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 41 SM-04 | MANQUANT (BILAN 39-42) | ma-b, @95b32bfbcb, aucune clé | CTRL CONFORME 22:39Z | livré
-B44 41 VW-06 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 41 FZ-08 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 A23 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 A24 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 B9 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 C10 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 C11 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 I1 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 I2 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 I4 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 K2 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 K3 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 L3 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 P92 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 P103 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 P122 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 PN-18 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 PN-20 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 ST-16 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 KS-03 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 VW-06 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 41 FZ-08 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 A23 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 A24 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 B9 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 C10 | CODÉ, branche m3/t44-* (voir RENDU M3 cz6c) | M3 | — | à cueillir
+B44 42 C11 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 I1 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 I2 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 I4 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 K2 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 K3 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 L3 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 P92 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 P103 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 P122 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 PN-18 | CODÉ, branche m3/t44-* (voir RENDU M3 cz6c) | M3 | — | à cueillir
+B44 42 PN-20 | CODÉ, branche m3/t44-* (voir RENDU M3 cz6c) | M3 | — | à cueillir
+B44 42 ST-16 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 KS-03 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 42 KS-16 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6 à CTRL) | énoncé trouvé : 11 gabarits coord/l4-cet-t24 @0a8e54366f ; défaut au Drehbuch (fichier interdit) | ouvert, hors T44
-B44 42 FZ-05 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 FZ-13 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 FZ-14 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 VW-15 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 42 FZ-05 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 FZ-13 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 FZ-14 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 VW-15 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 42 SM-09 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | 0 clé smart orpheline au gel ; M6 21:51Z | FERMÉ
 B44 42 ST-19 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | r33-* 688/688 verts au gel ; M6 21:51Z | FERMÉ
 B44 P1 P54 | CTRL CONFORME 06:19Z (d1+d2 complet) ; (b) ABANDONNÉ, ne pas cueillir 5d9a910bde ; (c) absorbé | ma-b : m3/t44-p1-p54d2-1116 @2f2697d2fd (d1 inclus) ; clés lohn:urlaub_regel + lohn:urlaub_regel_tage AUS | R9 paie staging + capture propriétaire avant tout allumage ; réserves conversion, marqueur compte vide, cas datés | prêt à cueillir, clés AUS
