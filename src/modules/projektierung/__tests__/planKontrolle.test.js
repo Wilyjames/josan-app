@@ -22,7 +22,7 @@ import { dossierMit, PLANER } from "./szenarienFixture.js";
 import { planVon } from "../dossier.js";
 import { OFFEN_CODES, detailWoche, materialAmTag, planKontrolle, schichtKontrolle, sollvorgaben, uhrzeitAusPlan } from "../planKontrolle.js";
 import { schichtAusPlan, schichtenLesen } from "../wochenplan.js";
-import { KONTROLLE_TEXT, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
+import { KONTROLLE_TEXT, abweichungenAufteilung, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
 import { HINWEIS_TEXT } from "../hinweisText.js";
 
 globalThis.window = globalThis.window || { addEventListener() {}, removeEventListener() {}, location: { href: "http://localhost/", search: "" } };
@@ -112,6 +112,38 @@ describe("③ personnel", () => {
     const z = mit(k, "person_ohne_qualifikation");
     expect(z).toHaveLength(1);
     expect(kontrolleSatz(z[0])).toBe("Cem Probe: für 425 WS HFE ist kein gültiger Nachweis hinterlegt. Nachweis eintragen oder Person ersetzen.");
+  });
+  it("la MÊME Schicht : 4 écarts avec le registre complet, 7 avec un registre lu mais vide — et le titre dit pourquoi", () => {
+    // Un 425 de moins ; au Kasten : la Zentrale et 1 Warngeber sur 2, ni Handschalter ni Sh 2.
+    const schicht = { pers: VOLL.slice(0, 3), mat: [["Zentrale", 1], ["Warngeber", 1]] };
+    const voll = pruefe(schicht);
+    expect(voll.urteil).toBe("abweichung");
+    expect(voll.zaehler.abweichungen).toBe(4);
+    expect(voll.zaehler.jeThema).toEqual({ personal: 1, material: 3 });
+    expect(voll.zaehler.nachweise).toBe(0);
+    expect(abweichungenAufteilung(voll.zaehler)).toBe("Personal 1, Material 3");
+    // Registre lu mais vide : les trois personnes posées n'ont aucun justificatif → 3 écarts de plus, rien d'autre ne change.
+    const leer = pruefe(schicht, { qualis: [] });
+    expect(leer.zaehler.abweichungen).toBe(7);
+    expect(leer.zaehler.jeThema).toEqual({ personal: 4, material: 3 });
+    expect(leer.zaehler.nachweise).toBe(3);
+    expect(mit(leer, "person_ohne_qualifikation").map((z) => z.name)).toEqual(["Anna Beispiel", "Emil Probe", "Bert Muster"]);
+    expect(abweichungenAufteilung(leer.zaehler)).toBe("Personal 4, Material 3 · davon 3 ohne gültigen Nachweis im Qualifikationsregister");
+    const ohneNachweise = (k) => zeilen(k).filter((z) => !["person_ohne_qualifikation", "person_qualifiziert"].includes(z.code)).map(kontrolleSatz);
+    expect(ohneNachweise(leer)).toEqual(ohneNachweise(voll));
+    // Registre non lu : personne n'est jugée, on retrouve 4, et le contrôle le dit.
+    const ungelesen = pruefe(schicht, { qualis: null });
+    expect(ungelesen.zaehler.abweichungen).toBe(4);
+    expect(ungelesen.zaehler.nachweise).toBe(0);
+    expect(mit(ungelesen, "qualis_nicht_gelesen")).toHaveLength(1);
+    // Sans écart : pas de décompte.
+    expect(abweichungenAufteilung(pruefe().zaehler)).toBe("");
+    expect(abweichungenAufteilung(null)).toBe("");
+    // À l'écran : le décompte sous le titre.
+    const html = renderToStaticMarkup(createElement(KontrolleBlock, { kontrolle: leer }));
+    expect(html).toContain("7 Abweichungen vom Sicherungsplan");
+    expect(html).toContain('data-anker="projektierung.kontrolle.aufteilung">Personal 4, Material 3 · davon 3 ohne gültigen Nachweis im Qualifikationsregister<');
+    expect(renderToStaticMarkup(createElement(KontrolleBlock, { kontrolle: pruefe() }))).not.toContain("projektierung.kontrolle.aufteilung");
   });
   it("registre non lu : personne n'est jugée, le vert porte un Vorbehalt", () => {
     const k = pruefe({}, { qualis: null });

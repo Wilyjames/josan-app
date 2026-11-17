@@ -121,6 +121,21 @@ export const THEMA_WORT = Object.freeze({
   gueltigkeit: "Gültigkeit", arbeitszeit: "Arbeitszeit (Abschnitt 1.4)", zustand: "Zustand der Projektierung",
   personal: "Personal", material: "Material", ort: "Ort, Gleis, Kilometer und Betra",
 });
+/**
+ * D'où vient le nombre d'écarts d'une Schicht : par thème, et combien tiennent au registre des qualifications.
+ * « Personal 4, Material 3 · davon 3 ohne gültigen Nachweis im Qualifikationsregister ». Vide sans écart.
+ * (17.11.2026 : la même Schicht montre 4 écarts avec un registre complet et 7 avec un registre vide — le
+ * titre seul ne disait pas pourquoi.)
+ */
+export function abweichungenAufteilung(zaehler) {
+  const z = zaehler || {};
+  const teile = Object.entries(z.jeThema || {}).filter(([, n]) => n > 0).map(([t, n]) => `${THEMA_KURZ[t] || THEMA_WORT[t] || t} ${n}`);
+  if (!teile.length) return "";
+  const n = z.nachweise || 0;
+  return `${teile.join(", ")}${n ? ` · davon ${n} ohne gültigen Nachweis im Qualifikationsregister` : ""}`;
+}
+const THEMA_KURZ = { arbeitszeit: "Arbeitszeit", zustand: "Projektierung", ort: "Ort" };
+
 const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", geprueft: "geprüft", exportiert: "exportiert", ohne_dossier: "ohne Dossier" };
 
 const deTag = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(iso)); return m ? `${m[3]}.${m[2]}.${m[1]}` : String(iso); };
