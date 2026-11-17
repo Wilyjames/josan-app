@@ -1750,7 +1750,7 @@ export default function DokumentAnsicht({
                 <b>{tt("Version")} {v.version}</b>{alle.length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) === v && <span className="wchip green" data-testid="dka-version-gilt">{tt("gilt")}</span>}{alle.filter((x) => x.version === v.version).length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) !== v && <span className="dka-e-grund" data-testid="dka-version-rettung">{tt("Rettungsfassung")}</span>}
                 <span className={"wchip " + chipVon(v.zustand)}>{tt(v.zustand)}</span>
                 {v.erstelltAm && <span className="dka-e-grund">{berlinDatum(v.erstelltAm)}</span>}
-                {v.vorgaenger && <span className="dka-e-grund">{tt("folgt auf Version")} {(alle.find((x) => x.id === v.vorgaenger) || { version: tt("nicht in dieser Kette") }).version}</span>}   /* P80/G18 : le predecesseur se LIT par son id — « version - 1 » mentait des qu'une Rettungsfassung portait le meme numero */
+                {v.vorgaenger && <span className="dka-e-grund">{tt("folgt auf Version")} {(alle.find((x) => x.id === v.vorgaenger) || { version: tt("nicht in dieser Kette") }).version}</span>}{/* P80/G18 : le predecesseur se LIT par son id — « version - 1 » mentait des qu'une Rettungsfassung portait le meme numero */}
               </button>
             </li>
           ))}
