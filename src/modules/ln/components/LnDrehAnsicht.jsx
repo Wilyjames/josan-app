@@ -104,7 +104,7 @@ export function LnDrehAnsicht({ file, fileId, name, baustelle = "", onClose, onG
           <span className="grow" />
           {offen && <span className="ln-dreh-offen" data-anker="ln-drehen-offen">{tt("nicht gespeichert")}</span>}
           {offen && <button type="button" className="btn-ghost sm" data-anker="ln-drehen-zurueck" disabled={laeuft} onClick={() => anwenden({})}>{tt("Zurücksetzen")}</button>}
-          <button type="button" className="btn-dark sm" data-anker="ln-drehen-speichern" disabled={!offen || laeuft} onClick={speichern}>
+          <button type="button" className="btn-dark sm" data-anker="ln-drehen-speichern" disabled={!offen || laeuft} title={!offen ? tt("Noch nichts gedreht") : laeuft ? tt("Bitte warten …") : ""} onClick={speichern}>
             {laeuft ? tt("Bitte warten …") : tt("Drehung speichern")}</button>
           {fehler && <span className="ln-dreh-fehler" role="alert" data-anker="ln-drehen-fehler">{fehler}</span>}
         </div>
