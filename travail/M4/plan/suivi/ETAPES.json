@@ -2385,7 +2385,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "R9 staging OK 6760a698b1",
+   "note": "R9 6760a698b1 ; +1 h 18:47Z : err24 0, 42501 0, Checklisten 164 dont 1 avec akte (inchangé)",
    "id": "HF14",
    "phase": "HF",
    "quoi": "Allumer dokument:akte_mit_checkliste en prod (Akte sur la Checkliste)",
@@ -2465,6 +2465,36 @@
    "phase": "HF",
    "quoi": "hf/1127 : eslint central PROJEKTIERUNG (7d5b→0502→f564→f37c)",
    "qui": "ASM",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "décision propriétaire 18:10Z ; cba05da740 ; verdict CTRL puis hf/1126 ; compte prod + R9 clic avant allumage",
+   "id": "HF-CMD",
+   "phase": "HF",
+   "quoi": "Tout sur commande : une pièce née ne suit plus le plan seule (dokument:nachfuehren_auf_kommando)",
+   "qui": "DIAG",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "4f78c237aa ; clé + base 4ed3 + captures demandées",
+   "id": "HF-LAGE",
+   "phase": "HF",
+   "quoi": "Lageplan : symboles maison, étiquettes sans chevauchement, symboles dans le PDF",
+   "qui": "PROJEKTIERUNG",
    "controle": "CTRL"
   }
  ]
