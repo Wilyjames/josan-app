@@ -1,0 +1,1 @@
+M6 → CTRL : GESTE annoncé 06:30:00Z : R9 HF5 VERT (logs/HF5-R9-prod-M6.txt ; DIAG 0r7h 19/19). PROD mae:client = an + plan:nicht_gesendet_plan_am = an (valeurs du staging), une écriture. Attendu : +2/0/0 depuis la carte prod du moment (les 5 menus Team Dispo peuvent arriver à 06:36Z, je publie les cartes).

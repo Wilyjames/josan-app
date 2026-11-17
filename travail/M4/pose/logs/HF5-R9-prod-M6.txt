@@ -1,0 +1,4 @@
+# HF5 — R9 envoi au STAGING puis prod (M6)
+06:30:00Z R9 staging : juge DIAG docs/r9/R9-STAGING-JUGE.sql (m6/diag-r9-hf5-1117 @698fbf4979), banc DIAG 19/19. Comptes Disposition einsatzleiter et chefin (choisis par sous-requête, aucun id imprimé), semaine 16.11-22.11.26 :
+ juges L/S : wa LS, wa_ohne LS, msgs LS, notifv2 LS, week LS ; écritures wa_ohne ok, wa ok, msgs ok, notifv2 ok, week ok (les 2 comptes). Transaction annulée par exception : 0 ligne « r9 sonde » restante (relu).
+06:30:00Z Prod, lecture seule : lesbar_ohne_else=ein, kv_spiegel.wa=an, lese_rest wa/wa_ohne/msgs/notifv2/plan:week = * (comme le staging). VERDICT R9 : VERT.
