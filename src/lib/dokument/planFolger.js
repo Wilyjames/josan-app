@@ -128,7 +128,7 @@ export const PLANFOLGER_PAUSE_MS = 2000;
 /** Ce que le plan DÉRIVE pour une grappe, sans rien écrire : les brouillons
  *  du Leistungsnachweis (un par période) et de la Checkliste, ou la raison
  *  pour laquelle il n'y en a pas. Pur : un banc le mesure sans magasin. */
-export function planAbleiten(data, gruppe) {
+export function planAbleiten(data, gruppe, { akte = null } = {}) {   // HF14 : l'Akte de la grappe, quand le passage la connaît (défaut : null, comme avant)
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : [];
   const out = { ln: [], checkliste: null, checklisten: [], uebersprungen: [], offen: [], vorgabe: null };
   if (!gruppe) return out;
@@ -159,7 +159,7 @@ export function planAbleiten(data, gruppe) {
     const tage = (Array.isArray(g.einsaetze) ? g.einsaetze : []).map((e) => e && e.datum);
     for (const p of lnZeitraumPerioden({ tage, einstellung: lnz }) || []) {
       const teil = postfachDerGruppe(weeks, { ...gruppe, zeitraum: zeitraumWaehlen(p.von, p.bis) });
-      const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte: null, sammelAnr: true }) : null;
+      const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte, sammelAnr: true }) : null;
       if (e) out.checklisten.push(e);
     }
     out.checkliste = out.checklisten[0] || null;
@@ -169,12 +169,12 @@ export function planAbleiten(data, gruppe) {
   //      A-Nummer elle naît avec son manque écrit ; à plusieurs, une par
   //      A-Nummer (516).
   if (anrs.length <= 1) {
-    out.checkliste = checklisteEntwurf(bund, { akte: null });
+    out.checkliste = checklisteEntwurf(bund, { akte });
     out.checklisten = out.checkliste ? [out.checkliste] : [];
   } else {
     for (const anr of anrs) {
       const teil = postfachDerGruppe(weeks, { ...gruppe, nurAnr: anr });
-      const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte: null }) : null;
+      const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte }) : null;
       if (e) out.checklisten.push(e);
     }
     if (!out.checklisten.length) out.uebersprungen.push("checkliste_anr_" + anrs.length);
@@ -206,13 +206,13 @@ export async function planFolgerAufKommando({ schalter = null } = {}) {
   try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(SCHALTER_AUF_KOMMANDO); }
   catch { return false; }
 }
-async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null } = {}) {
+async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null, akteMitCheckliste = null, akten = null } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
     offen: [], vorgabe: { standard: [], name: [] },
     // R3.4 : ce que la dérivation voyait autrement, sans changement du plan depuis (rien d'écrit).
-    gehalten: 0, ohneKommando: 0 };
+    gehalten: 0, ohneKommando: 0, akte: { angelegt: [], uebernommen: 0, offen: [] } };
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
   const nurAufKommando = await planFolgerAufKommando({ schalter: aufKommando });
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
@@ -293,9 +293,10 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     }
     return r;
   };
+  const akteAn = typeof akteMitCheckliste === "boolean" ? akteMitCheckliste : await akteMitChecklisteAn(); let aktenTuer = null, aktenRegister, registerGelesen = false;   /* HF14 (17.11.2026) · dokument:akte_mit_checkliste — UNE lecture du registre par passage ; une Akte qui manque est ouverte par la porte existante (même numérotation, même droit, même trace) ; sous « auf Kommando » rien n'est ouvert ; ambiguë, refusée ou illisible : la Checkliste naît comme avant et le bilan le dit. */ const akteDerGrappe = async (gruppe) => { const was = gruppe.baustelle || "?"; try { if (!aktenTuer) aktenTuer = akten || await aktenStandard(); if (!registerGelesen) { try { aktenRegister = await aktenTuer.lesen(); registerGelesen = true; } catch (e) { bilanz.akte.offen.push(`${was}: Register nicht lesbar (${String((e && e.message) || e)})`); return null; } } const da = aktenTuer.finden(aktenRegister, gruppe); if (da && da.nummer) { bilanz.akte.uebernommen += 1; return da.nummer; } if (nurAufKommando) return null; const k = gruppenKaesten(weeks, gruppe)[0]; const r = await aktenTuer.konsolidieren({ gruppe, kunde: String((k && k.kasten && k.kasten.kunde) || "").trim(), grund: AKTE_MIT_CHECKLISTE_GRUND }); if (r && r.mehrdeutig && r.mehrdeutig.length) { bilanz.akte.offen.push(`${was}: mehrdeutig (${r.mehrdeutig.join(", ")})`); return null; } if (!r || !r.eintrag || !r.eintrag.nummer) { bilanz.akte.offen.push(`${was}: keine Akte möglich (weder Name noch A-Nr. noch Projekt-Nr.)`); return null; } if (r.neu) bilanz.akte.angelegt.push(r.eintrag.nummer); else bilanz.akte.uebernommen += 1; registerGelesen = false; return r.eintrag.nummer; } catch (e) { bilanz.akte.offen.push(`${was}: ${String((e && e.message) || e)}`); return null; } };
   for (const gruppe of checklisteGrappen({ weeks })) { await kurzAtmen();   // PERF 03.11 : entre deux grappes, la main revient à l'écran (une macro-tâche dès qu'un morceau dépasse 12 ms)
     bilanz.grappen += 1;
-    const ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe);   // HOTFIX LN-PAPIER (AN) : le choix du LN-Manager par Schicht
+    let ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe); if (akteAn && ab.checklisten.some((e) => !e.akte)) { const nr = await akteDerGrappe(gruppe); if (nr) ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe, { akte: nr }); }   // HOTFIX LN-PAPIER (AN) : le choix du LN-Manager par Schicht ; HF14 : la Checkliste naît avec l'Akte de sa grappe
     const planStaende = planStaendeDerGruppe(weeks, gruppe);
     for (const u of ab.uebersprungen) bilanz.uebersprungen.push(`${gruppe.baustelle || "?"}: ${u}`);
     if (ab.ln.length && ab.offen && ab.offen.length) bilanz.offen.push(`${gruppe.baustelle || "?"}: ${ab.offen.join(", ")}`);
@@ -528,9 +529,8 @@ function ruhig(f) { try { return f(); } catch { return null; } }
 async function ruhigAsync(f) { try { return await f(); } catch { return null; } }
 
 function leereBilanz() {
-  return { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
-    checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
-    offen: [], vorgabe: { standard: [], name: [] }, gehalten: 0 };
+  return { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
+    offen: [], vorgabe: { standard: [], name: [] }, gehalten: 0, akte: { angelegt: [], uebernommen: 0, offen: [] } };
 }
 
 // ============================================================
@@ -578,4 +578,4 @@ export function lnPapierGilt(weeks, gruppe, karte = null) {
 async function lnArtKarteLesen() {
   if (!lnVorbereitetNurAufWunsch()) return null;
   try { return lnArtKarteAus(await lnArtSGet("state:ln", {})); } catch { return {}; }
-}
+} /** HF14 (17.11.2026) · `dokument:akte_mit_checkliste` = "an" (clé neuve, AUS) : l'Akte de la grappe naît avec la Checkliste préparée par le plan. Fiche : docs/schalter/dokument-akte-mit-checkliste.md. */ export const AKTE_MIT_CHECKLISTE_SCHALTER = "dokument:akte_mit_checkliste"; export const AKTE_MIT_CHECKLISTE_GRUND = "Akte mit der Checkliste aus dem Wochenplan angelegt"; async function akteMitChecklisteAn() { try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(AKTE_MIT_CHECKLISTE_SCHALTER); } catch { return false; } } async function aktenStandard() { const [{ aktenRepository }, { akteFuerGruppe }] = await Promise.all([import("../../modules/projekte/repository.js"), import("../akte.js")]); return { lesen: () => aktenRepository.lesen(), finden: akteFuerGruppe, konsolidieren: ({ gruppe, kunde, grund }) => aktenRepository.konsolidieren({ gruppe, kunde }, { grund }) }; }
