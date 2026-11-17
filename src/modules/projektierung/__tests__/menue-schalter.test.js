@@ -186,6 +186,10 @@ describe("④ la coque", () => {
     expect(APP).toContain('import{ProjektierungAnschluss}from"../modules/projektierung/components/SchichtProjektierung.jsx";import{projektierungTitel}from"../modules/projektierung/sprung.js";');
     expect(APP).toContain('const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||projektierungTitel(view);');
     expect(APP).toContain('faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"))');
+    // Baustein 1 (17.11.2026, jeton M6) : le verdict du Sicherungsplan sur le Kasten, derrière sa propre clé (éteinte).
+    expect(APP).toContain('import{projektierungTitel}from"../modules/projektierung/sprung.js";import KastenSipla from"../modules/projektierung/components/KastenSipla.jsx";');
+    expect(APP).toContain('onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}<KastenSipla weekTag={week.tag} bi={bi} d={d}/>');
+    expect(APP.split("KastenSipla").length - 1).toBe(3);   // le nom importé, son fichier, l'élément
   });
 
   it("le module n'est nommé dans la coque que sur ces lignes-là", () => {

@@ -2,8 +2,8 @@
 //  PROJEKTIERUNG · LE VERDICT DU SICHERUNGSPLAN, DANS LE WOCHENPLAN
 //
 //  Concept d'optimisation, Baustein 1 (17.11.2026). Deux lecteurs du verdict
-//  partagé (abgleichStand.js), tous deux ÉTEINTS quand le module l'est (ils
-//  rendent `null` avant tout hook) :
+//  partagé (abgleichStand.js), tous deux ÉTEINTS tant que la clé
+//  `projektierung:kasten_sipla` l'est (ils rendent `null` avant tout hook) :
 //
 //    · `KastenSipla` (défaut) : sur le Kasten d'une Schicht qui cite un
 //      Sicherungsplan projeté — une ligne de texte, pas de pastille, qui dit
@@ -16,12 +16,12 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
-import { projektierungDarf, projektierungModulAn } from "../schalter.js";
+import { kastenSiplaAn, projektierungDarf } from "../schalter.js";
 import { KASTEN_WORT, kastenStand, useAbgleichStand, wochenStand } from "../abgleichStand.js";
 import { sprungAnfordern } from "../sprung.js";
 import "../projektierung.css";
 
-const darf = (drole) => projektierungModulAn() && projektierungDarf(drole || (verlaufAkteur() || {}).drole);
+const darf = (drole) => kastenSiplaAn() && projektierungDarf(drole || (verlaufAkteur() || {}).drole);
 const oeffnen = (s) => { if (s) sprungAnfordern({ id: s.dossierId || null, nummer: s.nummer || null }); };
 
 function Marke({ schluessel }) {

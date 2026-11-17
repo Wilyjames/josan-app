@@ -18,6 +18,7 @@ import KastenSipla, { PlanSendenSipla } from "../components/KastenSipla.jsx";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 
 const W = "09.03-15.03.26";
+const AN = { "projektierung:modul": "an", "projektierung:kasten_sipla": "an" };
 const schicht = (bi, tag, stand, mehr = {}) => ({ schluessel: `${W}|${bi}|${tag}`, stand, nummer: "NW1-26-04064", dossierId: "d1", saetze: [], ...mehr });
 const STAND = { heute: "2026-03-09", schichten: [schicht(0, 1, "passt"), schicht(1, 1, "abweichung", { saetze: ["Sicherungsposten: 1 von 2 eingeteilt."] }), schicht(1, 1, "passt", { nummer: "NW1-26-04065" }), schicht(2, 3, "nicht_besetzt"), { schluessel: "16.03-22.03.26|0|0", stand: "abweichung", saetze: [] }] };
 
@@ -58,16 +59,21 @@ describe("③ le compte d'une semaine", () => {
 describe("④ les deux lecteurs", () => {
   const kasten = (p) => renderToStaticMarkup(createElement(KastenSipla, { weekTag: W, drole: "einsatzleiter", ...p }));
   const senden = (p) => renderToStaticMarkup(createElement(PlanSendenSipla, { weekTag: W, drole: "einsatzleiter", ...p }));
-  it("module éteint ou profil sans droit : rien", () => {
+  it("clé éteinte (même module allumé) ou profil sans droit : rien", () => {
     abgleichStandSetzen(STAND);
     expect(kasten({ bi: 1, d: 1 })).toBe("");
     expect(senden()).toBe("");
-    _readFromFuerBank({ "projektierung:modul": "an" });
+    _readFromFuerBank({ "projektierung:modul": "an" });               // le module seul ne suffit pas
+    expect(kasten({ bi: 1, d: 1 })).toBe("");
+    expect(senden()).toBe("");
+    _readFromFuerBank({ "projektierung:kasten_sipla": "an" });        // la clé sans le module non plus
+    expect(kasten({ bi: 1, d: 1 })).toBe("");
+    _readFromFuerBank(AN);
     expect(kasten({ bi: 1, d: 1, drole: "lohn" })).toBe("");
     expect(senden({ drole: "lohn" })).toBe("");
   });
-  it("module allumé : la phrase du Kasten, sans pastille, et la phrase avant l'envoi", () => {
-    _readFromFuerBank({ "projektierung:modul": "an" });
+  it("clé allumée : la phrase du Kasten, sans pastille, et la phrase avant l'envoi", () => {
+    _readFromFuerBank(AN);
     expect(kasten({ bi: 1, d: 1 })).toBe("");                       // rien de calculé : muet
     abgleichStandSetzen(STAND);
     const k = kasten({ bi: 1, d: 1 });

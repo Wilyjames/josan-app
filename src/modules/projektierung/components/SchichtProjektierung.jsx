@@ -32,7 +32,7 @@ import { berlinTag, dayDate, isoDay, montagVonWeekTag } from "../../../lib/dates
 import { ALLE_PROFILE } from "../../../lib/roles.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/waechterTor.js";
-import { projektierungDarf, projektierungModulAn } from "../schalter.js";
+import { kastenSiplaAn, projektierungDarf, projektierungModulAn } from "../schalter.js";
 import { STAND_WORT, nummernDerSchicht, nummernImPlan, schichtVerbindung, verbindungLaden } from "../verbindung.js";
 import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen } from "../meldungen.js";
 import { abgleichGesamt, abgleichKandidaten, besetzungMeldungen } from "../besetzungAbgleich.js";
@@ -217,7 +217,7 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
     return f && f.weeks === weeks && f.heute === heute && f.qualis === qualis && f.kandidaten === kandidaten && f.daten === qa.data ? gerechnet : null;
   }, [frisch, kandidaten, gerechnet, weeks, heute, qualis, qa.data]);
   // Le Wochenplan lit ce rendu ; entre deux calculs il garde le précédent (pas de clignotement).
-  useEffect(() => { if (abgleich) abgleichStandSetzen({ heute, schichten: abgleichGesamt(abgleich.liste).schichten }); }, [abgleich, heute]);
+  useEffect(() => { if (abgleich && kastenSiplaAn()) abgleichStandSetzen({ heute, schichten: abgleichGesamt(abgleich.liste).schichten }); }, [abgleich, heute]);
   useEffect(() => () => abgleichStandSetzen(null), []);
   useEffect(() => {
     // Jamais sur une source vide ou non lue (n°266) : un plan pas encore chargé

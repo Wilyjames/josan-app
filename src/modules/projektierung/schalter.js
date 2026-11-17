@@ -40,6 +40,15 @@ export function projektierungModulAn() {
   try { return schalterAn(SCHALTER_KEY) === true; } catch { return false; }
 }
 
+/**
+ * Le verdict du Sicherungsplan dans le Wochenplan (Kasten et « Plan senden », 17.11.2026) :
+ * une clé à part, ÉTEINTE par défaut. Éteinte, les deux lecteurs rendent `null` avant tout hook.
+ */
+export const SCHALTER_KASTEN_SIPLA = "projektierung:kasten_sipla";
+export function kastenSiplaAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_KASTEN_SIPLA) === true; } catch { return false; }
+}
+
 /** Qui voit le module allumé : les profils qui écrivent le Wochenplan, selon
  *  le droit en vigueur (le standard de la maison ou sa surcharge des
  *  Stammdaten), et eux seuls. */
