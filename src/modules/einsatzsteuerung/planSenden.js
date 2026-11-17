@@ -425,7 +425,7 @@ export function nichtGesendeteSchichten({ week, waState, stammdaten, ausser = nu
     const b = (week.blocks || [])[e.block];
     const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
     const neuRegel = planAmAn(); const am = neuRegel ? (D ? planAm(D.stand) : null) : D && D.stand && D.stand.am;   // HF5 : sous plan:nicht_gesendet_plan_am, le tampon d'un MA ne compte pas (planAm, comme la Lage)
-    const grund = !gesendet ? "neu" : (am && (neuRegel ? amVergleich(am, gesendet) > 0 : am > gesendet)) ? "geaendert" : null;
+    const kk = neuRegel && gesendet ? namensSchluessel(e.name) : ""; const kopieRegime = !!kk && hatKopieInWoche(week, kk); const jetzt = kopieRegime ? personInhalt(b, e.tag, kk) : null; const kopie = kopieRegime ? kopieVon(D, kk) : null; const grund = !gesendet ? "neu" : kopieRegime ? (jetzt && (!kopie || !inhaltGleich(kopie.i, jetzt)) ? "geaendert" : null) : (am && (neuRegel ? amVergleich(am, gesendet) > 0 : am > gesendet)) ? "geaendert" : null;   // HF6 (17.11) : dès que la personne a une copie envoyée, la marque se juge comme le bouton (planSendenLage, veraltet) — sur SA copie, plus sur le tampon du jour, que la ligne d'un collègue ou le matériel font bouger : « Plan senden » ne renvoyait pas à ces personnes et leur marque restait. Banc : src/__tests__/hf6/hf6-nicht-gesendet-nach-plan-senden.test.js
     if (grund) out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, grund);
   });
   return out;
