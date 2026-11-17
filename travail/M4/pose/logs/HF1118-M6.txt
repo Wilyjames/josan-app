@@ -2,3 +2,4 @@
 06:42:16Z STAGING b4d6a29b15 ; Current Version ID: 682cb978-edf8-4f67-8c18-c717ccf09115 ; carte staging read_from : 840 clés · md5 ace907ae2995
 06:43:59Z STAGING 3 clés hf/1118 = an ; après : staging read_from : 843 clés · md5 981b6d9eecfa
 ajout ['kraftstoff:tage_vor_annehmen', 'ui:ln_zentrale_premium', 'zahlfeld:illisible_zurueck'] perdu [] change []
+06:59:28Z err24 staging +15 : staging 0.27 h : 0 lignes d'erreur (plafond 1000) ; hors filtre 0
