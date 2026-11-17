@@ -18,6 +18,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { Zeichen } from "./Zeichen.jsx";
 import { C } from "../../../styles.js";
 import { berlinTag } from "../../../lib/dates.js";
@@ -114,7 +115,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
         </div>
         <div className="pj-anlegen no-print" data-anker="projektierung-planung-anlegen">
           <label className="pj-anlegen-datum">{tt("Neue Schicht aus dem Sicherungsplan")}
-            <input className="inp" type="date" value={datum} min={g ? g.von : undefined} max={g ? g.bis : undefined} onChange={(e) => { setDatum(e.target.value); setMeldung(null); }} /></label>
+            <DatumFeld className="inp" value={datum} min={g ? g.von : undefined} max={g ? g.bis : undefined} onChange={(e) => { setDatum(e.target.value); setMeldung(null); }} /></label>
           <div>
             <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-planung-anlegen-knopf" disabled={laeuft || !darf || beispiel} title={beispiel ? tt(kontrolleSatz({ code: "anlegen_beispiel" })) : !darf ? tt(kontrolleSatz({ code: "anlegen_kein_recht" })) : laeuft ? tt("Die Schicht wird gerade angelegt.") : ""} onClick={anlegen}><Zeichen art="plus" />{tt("Schicht im Wochenplan anlegen")}</button>
             <div className="fns">{tt("Angelegt werden SiPla, Betra, Art der Arbeit, Unterlagen, Ort und Kilometer sowie die Uhrzeit, wenn Abschnitt 1.4 sie eindeutig nennt. Personal wird nicht gesetzt.")}</div>
