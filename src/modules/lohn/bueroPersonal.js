@@ -30,6 +30,9 @@ import { lohnRepository } from "./repository.js"; import { konditionFehler, kond
 // aus der Dispo-Rolle), E-Mail (nur ohne Konto, nur mit Verwaltungsrecht),
 // Geburtsdatum, Adresse (`start`, wie die Stammdaten-Maske), Eintritt/Austritt,
 // Urlaub — und der Schalter « nicht über die App abrechnen » (9′).
+import { ARBEITSTAGE_FELD, arbeitstageGleich } from "./arbeitstageFeld.js";   /* T44 · P1 P54 (d2) (c) : les jours de travail, sous la cle, M6 rv0j */
+import { arbeitstageNormalisieren, urlaubRegelTageAn } from "../../lib/arbeitstage.js";
+
 export const FICHE_FELDER = Object.freeze(["name", "tel", "bueroFunktion", "email", "geburtstag", "start",
   "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen"]);
 
@@ -63,6 +66,10 @@ export function bueroFicheFelder(felder = {}) {
     f.urlaubTage = u != null && Number.isFinite(u) ? u : "";
   }
   if (da("nichtAbrechnen")) f.nichtAbrechnen = !!felder.nichtAbrechnen;
+  //  T44 P1 P54 (d2) (c) : les jours de travail. SOUS LA CLÉ SEULEMENT — éteinte,
+  //  le champ n'existe pas pour cette porte, et rien ne peut l'écrire. Une
+  //  saisie illisible retombe sur null = lun–ven, jamais sur « aucun jour ».
+  if (urlaubRegelTageAn() && da(ARBEITSTAGE_FELD)) f[ARBEITSTAGE_FELD] = arbeitstageNormalisieren(felder[ARBEITSTAGE_FELD]);
   return f;
 }
 
@@ -301,6 +308,10 @@ export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole,
   const patch = {};
   for (const k of FICHE_FELDER)
     if (Object.prototype.hasOwnProperty.call(neu, k) && (neu[k] ?? "") !== (ma[k] ?? (k === "nichtAbrechnen" ? false : ""))) patch[k] = neu[k];
+  //  Les jours se comparent par VALEUR : deux tableaux égaux ne sont jamais
+  //  `===`, et la boucle ci-dessus écrirait donc à chaque enregistrement.
+  if (urlaubRegelTageAn() && Object.prototype.hasOwnProperty.call(neu, ARBEITSTAGE_FELD)
+    && !arbeitstageGleich(neu[ARBEITSTAGE_FELD], ma[ARBEITSTAGE_FELD])) patch[ARBEITSTAGE_FELD] = neu[ARBEITSTAGE_FELD];
   if (!Object.keys(patch).length) return { ok: true, nichts: true };
   if (Object.prototype.hasOwnProperty.call(patch, "datevPersonalnr") && !darfDatevPnr(drole))
     return { ok: false, fehler: tt(DATEV_PNR_RECHT_FEHLT) };
