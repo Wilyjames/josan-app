@@ -106,12 +106,34 @@ Le même « ÷ 5 » vit ailleurs, pour le Soll **journalier** du Büro-Personal 
 - c'est un autre calcul (Soll/jour du Büro) et un autre écran.
 À signaler à M5 pour qu'elle décide s'ils rejoignent ce lot ou un suivant. **Je ne les touche pas.**
 
-## 10. POINTS QUE JE NE TRANCHE PAS (pour M6, copie M5)
+## 10. TRANCHÉ PAR M5 (verdict `20261117T013559Z-M5-M3_ma-a-jrnr`)
 
-1. **Le fondement juridique du cas Urlaub.** M5 cite EFZG §2 pour le **férié** ; je le reprends tel quel. Pour l'**Urlaub** et le **Krank**, l'arithmétique est la même mais je n'avance aucun article : c'est à M5 de dire sous quelle règle le crédit d'un jour de congé vaut `h/AT`.
-2. **Le cas (C), samedi** : aujourd'hui un férié ou un congé un samedi n'est jamais crédité, pour personne. Le corriger élargit le lot (il faut que `urlaubstageListe` rende le samedi pour qui le travaille — c'est déjà d2) ; ne pas le corriger laisse un trou muet. Je recommande de le corriger dans ce lot, puisque d2 apporte déjà la donnée.
-3. **Adosser ou non la clé à celle de d2** (§ 6).
-4. **Les trois `/5` du Büro** (§ 9).
-5. **Le rattrapage du passé** : ce lot change l'AZK **affiché**, calculé à la volée — il ne réécrit rien. Faut-il pour autant montrer au propriétaire l'écart sur les mois déjà payés ? Je recommande une mesure en lecture seule avant allumage, comme pour les soldes de P54d2 § 10.5.
+### 10.1 Le fondement — et ce qu'il n'est pas
+M5, mot pour mot :
+> On crédite à un jour d'absence ce que la personne AURAIT travaillé ce jour-là (principe du « Lohnausfall ») : férié : EFZG § 2 ; maladie : EFZG § 4 ; congé : le salaire suit BUrlG § 11, mais pour le compte d'heures, un jour de congé vaut le temps prévu de la personne ce jour-là.
+
+Donc : **`h/AT` pour un jour qu'elle travaille, `0` pour un jour qu'elle ne travaille pas.** La fiche cite **ces deux articles et rien d'autre** (EFZG § 2, EFZG § 4) ; BUrlG § 11 est nommé pour le salaire, pas pour le compte d'heures.
+Et M5 le borne explicitement — à reprendre tel quel sur la capture : **« C'est une règle de paie de la maison, sur la capture au propriétaire, pas un avis juridique. »**
+
+### 10.2 Le cas (C), le samedi : corrigé DANS ce lot
+Tranché : **oui, sous la même clé.** d2 apporte déjà les jours de la personne, et « laisser un trou muet n'est pas acceptable ». Le banc 7 passe donc du statut « à décider » à celui d'exigence.
+
+### 10.3 Mesure avant allumage, et le sens de l'écart
+Tranché : **oui.** Une lecture seule de l'écart d'AZK **par personne et par mois**, montrée au propriétaire **avant AN**. Rien n'est réécrit, puisque l'AZK se calcule à la lecture (`Stunden.jsx:240`).
+**Avertissement de M5 à ne pas perdre** : le **cas (B) fait BAISSER l'AZK affiché** de certains temps partiels — ceux qui recevaient `h/5` pour un férié tombant un jour non travaillé. Ce n'est pas un détail de présentation : c'est la part du changement qui se voit contre la personne, et elle doit figurer **sur la capture**. M5 l'écrit dans ECARTS.
+
+### 10.4 Le ÷ 5 du Büro : hors lot, définitivement
+`buero.js:1209`, `:1362`, `bueroKalender.js:134` — **hors de ce lot** (choix assumé par écrit, autre calcul). Noté au DIAG, et rien de plus. La § 9 reste exacte ; elle n'appelle plus de décision.
+
+### 10.5 Confirmé sans réserve par M5
+- la clé `lohn:gutschrift_personentage`, **AUS**, inerte à l'octet ;
+- la garde « `fehlt: true` → on garde `/5` » (banc 6) ;
+- l'ordre : **d2 livré et vert**, puis ce lot remplace **les deux termes ensemble** (banc 3) ;
+- le banc 10 **des deux côtés** (ici et dans P54d2).
+
+### 10.6 Reste ouvert, pour M6 seul
+- **Adosser ou non la clé à celle de d2** (§ 6) — M5 ne l'a pas tranché, c'est une question d'orchestration.
+- **À qui revient le lot** (M5 : « M6 décide à qui il revient »).
+- **La condition de départ** : M5 écrit « Ce lot ne se code pas avant que d2 soit vert ». Si le code part d'un d2 **partiel**, cela doit être dit au verdict — voir § 11.
 
 sans code · aucun fichier de `src` touché · lecture seule au gel `8b2c35a640`
