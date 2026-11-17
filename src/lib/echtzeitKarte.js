@@ -43,6 +43,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:abzug_verfuegbar_alles_1117": [["lohn"]],
   "lohn:abzug_verfuegbar_altformat": [["lohn"]],
   "lohn:algo_okt_1114": [["antraege"],["lohn"],["nachweis"]],
+  "lohn:azk_journal_berlintag_1117": [["antraege"],["nachweis"]],
   "lohn:azk_kette_befund_1117": [["antraege"],["nachweis"]],
   "lohn:azk_lesefehler_sperre": [["abschluss"],["antraege"],["nachweis"],["verwaltung"]],
   "lohn:bestaetigt_ein_richter": [["abschluss"],["alle-profil"],["anschlaege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["kraftstoff"],["lehren"],["ln"],["lohn"],["nachweis"],["nichtkonformitaeten"],["projekte"],["sonstige_antraege"],["unbestaetigt"],["unterkunft"],["unterweisung"],["verwaltung"],["zeitbefund"]],
