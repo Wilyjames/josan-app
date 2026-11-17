@@ -10,7 +10,7 @@
 //  RÉELLEMENT pris, `belegteTageAusFakten`, n°235) — aucun second calcul.
 // ============================================================
 import { ansichtenVon } from "../../lib/roles.js";
-import { urlaubAnspruchStandardFest } from "../verwaltung/urlaubSaisieFest.js";   /* P1 P54 (d1) delta M5 (2xnd · 6) : ce lecteur lisait `urlaubsAnspruchStandard` et PASSAIT donc à côté de « nicht erfasst » — défaut d'avant, nommé au DIAG. Puisque le point 1 touche la ligne, il prend la porte des deux autres */
+import { urlaubsAnspruchStandard } from "../../lib/vertrag.js"; import { urlaubAnspruchStandardFest } from "../verwaltung/urlaubSaisieFest.js"; import { urlaubRegelAn } from "../../lib/urlaubRegel.js";   /* P1 P54 (d1), delta M5 (2xnd · 6) puis CORRECTION M5 (1gag) : ce lecteur lisait `urlaubsAnspruchStandard` et passait donc à côté de « nicht erfasst » — la colonne « reste de congés » dérivait un 24/12 du contrat là où la Verwaltung disait « nicht erfasst ». C'est un défaut D'AVANT ce lot, nommé au DIAG, et il ne se corrige PAS sous une clé éteinte : `verwaltung:urlaub_saisie_fest` vaut « ein » en PROD, donc passer à `…Fest` changerait la colonne dès le déploiement. Il est donc derrière `lohn:urlaub_regel` */
 import { urlaubRestAnzeige, belegteTageAusFakten } from "../verwaltung/logic.js";
 import { feiertageFuerKonto } from "./wirkung.js";
 
@@ -27,7 +27,7 @@ export function resturlaubJeName({ mitarbeiter = [], urlaubKonto = {}, antraege 
     if (!m || !m.name) continue;
     const k = (urlaubKonto || {})[m.id] || {};
     const belegt = belegteTageAusFakten({ ma: m, antraege, buero, schulungen, feiertage: feiertageFuerKonto(sd, k) });
-    out.set(m.name, urlaubRestAnzeige(k, now, urlaubAnspruchStandardFest(m, k.jahr), belegt));   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */
+    out.set(m.name, urlaubRestAnzeige(k, now, urlaubRegelAn() ? urlaubAnspruchStandardFest(m, k.jahr) : urlaubsAnspruchStandard(m, k.jahr), belegt));   /* P1 P54 (d1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date (point 1 ; sans effet sous AUS). CORRECTION M5 (1gag) : ÉTEINT, la ligne d'hier mot pour mot — le défaut du contrat ; ALLUMÉ, la porte `…Fest` des huit autres lecteurs */
   }
   return out;
 }

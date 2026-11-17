@@ -107,15 +107,26 @@ compte d'une année donnée la passent — ils l'avaient tous sous la main
 **Sans année, c'est l'année d'aujourd'hui** — la signature garde son défaut,
 donc sous la clé AUS rien ne change.
 
-### Un défaut d'avant, corrigé au passage (delta M5 · 6)
+### Un défaut d'avant — et pourquoi il n'est PAS corrigé sous AUS (delta M5 · 6, corrigé par `1gag`)
 
-`abwesenheit/resturlaub.js:30` lisait `urlaubsAnspruchStandard` et **passait
-donc à côté de « nicht erfasst »** : la colonne « reste de congés » de la
-liste des absences dérivait un 24/12 du contrat là où la Verwaltung, elle,
-disait « nicht erfasst ». C'est antérieur à ce lot (nommé au DIAG par M5),
-mais le point 1 touchait cette ligne : elle prend donc `urlaubAnspruchStandardFest`,
-la porte des huit autres lecteurs. **C'est un changement de comportement sous
-`verwaltung:urlaub_saisie_fest` EIN, et il est voulu.**
+`abwesenheit/resturlaub.js:30` lit `urlaubsAnspruchStandard` et **passe donc à
+côté de « nicht erfasst »** : la colonne « reste de congés » de la liste des
+absences dérive un 24/12 du contrat là où la Verwaltung, elle, dit
+« nicht erfasst ». C'est antérieur à ce lot, et **nommé au DIAG**.
+
+Ma première écriture le corrigeait sans condition. **M5 l'a refusée** (`1gag`),
+et elle a raison : `verwaltung:urlaub_saisie_fest` vaut **« ein » en PROD**
+(cartes V5b.12 et V6). Passer à `…Fest` sans clé aurait changé cette colonne
+**dès le déploiement**, la clé du lot éteinte. La règle de la maison est sans
+exception : **tout comportement neuf derrière une clé AUS.**
+
+Donc, sur cette ligne :
+- **clé AUS** → la ligne d'hier, **mot pour mot** : le défaut du contrat, avec
+  l'année du compte (sans effet sous AUS). **L'écart d'hier reste**, et c'est
+  voulu — il est au DIAG, il n'est pas corrigé en douce ;
+- **clé AN** → `urlaubAnspruchStandardFest`, la porte des huit autres lecteurs.
+
+**Le Resturlaub ne suit la porte `…Fest` que sous AN.**
 
 ## Point C : sous `verwaltung:urlaub_saisie_fest` EIN (la PROD)
 
