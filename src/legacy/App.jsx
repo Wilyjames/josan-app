@@ -6366,7 +6366,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
           <span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="heute-z2"><span className="grow fns" title={e.baustelle}>{e.baustelle}</span>
           <span className="heute-marken">{isSakraEinsatz(e)&&<span className="sakra-chip">{tt("⭐ Sakra")}</span>}
           {(()=>{const a=(anwesen||{})[e.id];if(!a)return null;
-            const l=a.st==="vorort"?"🟢 vor Ort":a.st==="unterwegs"?"🚗 unterwegs":"🏁 Feierabend";
+            const l=a.st==="vorort"?"🟢 Vor Ort":a.st==="unterwegs"?"🚗 Unterwegs":"🏁 Feierabend";
             // 05.09 (design premium) : ce jeton portait son vert EN LIGNE
             // (#E9F3EA, un vert cousu à la main, absent de la palette) — donc
             // aucun pendant sombre : crème sur charbon. `.wchip green` est le
