@@ -1,4 +1,4 @@
-import { DATEI_DATA_URL_MAX } from "./dateiGrenze.js";
+import { DATEI_DATA_URL_MAX, DATEI_DATA_URL_MAX_4MB } from "./dateiGrenze.js";
 import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js";
 import * as Speicher from "./storage.js";   // F27 : `sGetStand` s'il existe (a/l-storage-1111), sans dépendre de l'ordre des wagons
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
@@ -14,13 +14,13 @@ export async function compressImage(file,max=1600,q=0.82){const url=await readDa
   const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   return c.toDataURL("image/jpeg",q);}
-export { DATEI_DATA_URL_MAX };   // la borne de prepFile (module feuille, 06.11 : partagée avec les Sprachnachrichten)
+export { DATEI_DATA_URL_MAX }; export const DATEI_GROESSE_4MB_SCHALTER="datei:groesse_4mb"; /** HF20 (17.11.2026, propriétaire) : la borne de prepFile — ~4 Mo de fichier sous la clé "an", sinon celle d'hier. docs/schalter/datei-groesse-4mb.md */ export function dateiDataUrlMax(){try{return schalterAn(DATEI_GROESSE_4MB_SCHALTER)===true?DATEI_DATA_URL_MAX_4MB:DATEI_DATA_URL_MAX;}catch{return DATEI_DATA_URL_MAX;}} export function dateiZuGrossText(){return dateiDataUrlMax()===DATEI_DATA_URL_MAX_4MB?"Datei zu groß (max. ~4 MB)":"Datei zu groß (max. ~2,5 MB)";}   // la borne de prepFile (module feuille, 06.11 : partagée avec les Sprachnachrichten)
 // l-revue-b (11.11.2026) · P098-2 : `erlaubt` (facultatif) — la liste des types admis (« application/pdf », ou un préfixe « image/ »). Un type hors liste est refusé AVANT toute lecture ; sans `erlaubt`, rien ne change pour les autres appelants.
 export const DATEI_TYP_TEXT="Nur PDF oder Foto";
 export async function prepFile(file,max=1600,{erlaubt=null,erlaubtText=DATEI_TYP_TEXT}={}){
   if(Array.isArray(erlaubt)){const typ=String((file&&file.type)||"");if(!erlaubt.some((t)=>typeof t==="string"&&t&&(t.endsWith("/")?typ.startsWith(t):typ===t)))throw new Error(erlaubtText);}
   let data=file.type&&file.type.startsWith("image/")?await compressImage(file,max):await readDataUrl(file);
-  if(data.length>DATEI_DATA_URL_MAX)throw new Error("Datei zu groß (max. ~2,5 MB)");
+  if(data.length>dateiDataUrlMax())throw new Error(dateiZuGrossText());
   return{name:file.name,type:file.type||"application/octet-stream",data};}
 // 30.09.2026 · K0 du concept Datencenter (clause 267, constat C6) — L'EMPREINTE
 // NAÎT AVEC LE DÉPÔT. Le SHA-256 des octets est posé dans l'objet fichier au
