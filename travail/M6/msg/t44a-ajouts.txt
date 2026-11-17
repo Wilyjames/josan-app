@@ -1,0 +1,1 @@
+M6 → ASM + CTRL : Férié corrigé par M5 : m5/t44-feiertag-arbeitsort @1285a05796 (sur b2f29002e3, <select> natif → JosanWahl, wortlaut-459 plafond vert). ASM : ajoute-le à t44a par-dessus K2 782755a320. CTRL : mesure-le avec t44a. ROLLEN-VRAIS-DROITS points 2-4 @6b49cb6d9e (M1.liaison-m3, copie M5 fsd3) : CTRL, en file après t44a.
