@@ -1,0 +1,20 @@
+Lageplan · captures de contrôle pour M6 (17.11.2026) · clé projektierung:lageplan_haus_1117
+
+TOUT EST INVENTÉ : dossier du banc (szenarienFixture, XX9-26-00001), plan de voies fabriqué pour la capture
+(« Strecke 9998, Beispielheim - Musterstadt »). Aucun plan réel, aucun nom de personne.
+
+Parcours, dans l'app réelle (profil Einsatzleitung, module allumé) : dossier rangé par le repository, ouvert depuis
+la liste → fonction Lageplan → fichier du plan choisi → deux points de référence (km 11,500 et km 14,000) →
+« Handschalter und Warnmittel automatisch einzeichnen ».
+
+  1440-hell-schluessel-an-*     clé ALLUMÉE, 1440 px, clair
+  1440-hell-schluessel-aus-*    clé ÉTEINTE, 1440 px, clair   (l'écran d'avant, code gelé lageplanVorher/)
+  390-dunkel-schluessel-an-*    clé ALLUMÉE, 390 px, sombre
+  390-dunkel-schluessel-aus-*   clé ÉTEINTE, 390 px, sombre
+      …-seite.png = la page entière ; …-plan.png = le dessin seul
+  pdf-schluessel-an.png / pdf-schluessel-aus.png   la page du PDF du Lageplan, même dessin
+
+Chaque parcours : 0 erreur console, 0 débordement horizontal de la page.
+Clé allumée : la page du plan de voies s'offre seule, tournée pour se lire droit et découpée à son cadre (image
+1600 × 638) ; symboles de la maison ; taille à l'écran (« Größer / Kleiner »).
+Clé éteinte : la page entière non tournée (image 1600 × 2264), symboles tracés, comme avant le 17.11.
