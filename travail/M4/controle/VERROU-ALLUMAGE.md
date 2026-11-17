@@ -207,3 +207,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 
 - 17.11 15:07:07Z · PROD hf/1125d 4ed30914fe (CTRL CONFORME 14:49Z + styles 15:01Z ; staging 14:50:13Z +15 err 0) · version 0c35fa2d · carte 851 609dd420f468 inchangée · aucun allumage prod (vague 1 au staging seulement).
 - 17.11 15:21:44Z · PROD VAGUE 1 (hf/1125d) : glocke:panel_v2, komm:alle_sehen, ln:pflicht_liste, ui:ma_ln_suivi_v2, plan:material_veraltet = "an", ma:status_ehrlich = "ein" · carte 857 5c0f26d68189 = attendu CTRL · visuel DIAG local 4ed3 vu par M6 · +15 à 15:37Z.
+- 17.11 15:45Z · PROD VAGUE A : lesen:team_buendel, ln:postfach_tafel, offline_leiste:halt_online, ui:plan_leer_neu_laden = an ; smart:dossier_link_sicht, smart:radar_oeffnen_recht = ein · staging +15 propre · RPC team_buendel_lesen présente.
