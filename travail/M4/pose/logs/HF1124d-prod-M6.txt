@@ -397,3 +397,5 @@ Deployed josan-app triggers (2.23 sec)
   josan-cockpit.de (custom domain)
   www.josan-cockpit.de (custom domain)
 Current Version ID: abd401b7-e335-4441-9f12-dd15b5f2fecd
+
++15 (14:28Z) : err24 prod 1 h = 15 lignes, toutes bruit (13 Hook ran, 2 Email link). Aucune erreur app après hf/1124d + boot_auto_neu_laden. VERT.
