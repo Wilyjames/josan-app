@@ -60,6 +60,65 @@ export function tintenAnteil(bild) {
   return tinte / n;
 }
 
+/** Les pixels d'une image de pdf.js : ses octets, ou (navigateur) son bitmap peint sur un canvas réduit. */
+function bildPixel(bild) {
+  if (!bild || !bild.width || !bild.height) return null;
+  if (bild.data) return { data: bild.data, width: bild.width, height: bild.height };
+  if (bild.bitmap && typeof OffscreenCanvas === "function") {
+    try {
+      const k = Math.min(1, 700 / Math.max(bild.width, bild.height));
+      const w = Math.max(1, Math.round(bild.width * k)); const h = Math.max(1, Math.round(bild.height * k));
+      const ctx = new OffscreenCanvas(w, h).getContext("2d");
+      ctx.drawImage(bild.bitmap, 0, 0, w, h);
+      return { data: ctx.getImageData(0, 0, w, h).data, width: w, height: h };
+    } catch { return null; }
+  }
+  return null;
+}
+
+/**
+ * Le cadre de l'ENCRE d'une grande image (17.11.2026) : un plan de voies numérisé occupe une bande de sa
+ * page, le reste est blanc. Rendu en parts (0 à 1) de la largeur et de la hauteur de l'image, origine en
+ * haut à gauche. Par axe, c'est la suite de colonnes encrées la plus lourde, les blancs de moins de 9 %
+ * comptés dedans (le titre du plan se tient un peu à l'écart des voies) : une marque isolée au bord
+ * (perforation, pli) reste dehors. Une marge de 4 % garde ce qu'un calque non lu porterait au bord.
+ * null : rien à resserrer.
+ * @param {{data:Uint8Array|Uint8ClampedArray, width:number, height:number}} bild
+ */
+export function tintenKasten(bild) {
+  if (!bild || !bild.data || !bild.width || !bild.height) return null;
+  const { data: d, width: B, height: H } = bild;
+  const schritt = Math.round(d.length / (B * H));
+  if (schritt !== 3 && schritt !== 4) return null;
+  const nx = Math.min(B, 420); const ny = Math.min(H, 420);
+  const spalten = new Uint32Array(nx); const zeilen = new Uint32Array(ny);
+  for (let j = 0; j < ny; j += 1) {
+    const y = Math.min(H - 1, Math.floor(((j + 0.5) * H) / ny));
+    for (let i = 0; i < nx; i += 1) {
+      const x = Math.min(B - 1, Math.floor(((i + 0.5) * B) / nx));
+      const k = (y * B + x) * schritt;
+      const deckend = schritt === 4 ? d[k + 3] > 128 : true;
+      if (deckend && (d[k] < 200 || d[k + 1] < 200 || d[k + 2] < 200)) { spalten[i] += 1; zeilen[j] += 1; }
+    }
+  }
+  const lauf = (z) => {
+    const luecke = Math.max(2, Math.round(z.length * 0.09));
+    let best = null; let von = -1; let bis = -1; let summe = 0;
+    const schliessen = () => { if (von >= 0 && (!best || summe > best.summe)) best = { von, bis, summe }; von = -1; summe = 0; };
+    for (let i = 0; i < z.length; i += 1) {
+      if (z[i] > 0) { if (von < 0) von = i; bis = i; summe += z[i]; }
+      else if (von >= 0 && i - bis > luecke) schliessen();
+    }
+    schliessen();
+    return best;
+  };
+  const sx = lauf(spalten); const sy = lauf(zeilen);
+  if (!sx || !sy) return null;
+  const rand = 0.04;
+  const k = { x0: Math.max(0, sx.von / nx - rand), x1: Math.min(1, (sx.bis + 1) / nx + rand), y0: Math.max(0, sy.von / ny - rand), y1: Math.min(1, (sy.bis + 1) / ny + rand) };
+  return k.x1 - k.x0 > 0.97 && k.y1 - k.y0 > 0.97 ? null : k;
+}
+
 /** true = cochée, false = vide, null = douteuse. */
 export function kastenZustand(anteil) {
   if (anteil == null) return null;
@@ -68,10 +127,10 @@ export function kastenZustand(anteil) {
   return null;
 }
 
-function bildHolen(page, name) {
+function bildHolen(page, name, warten = 4000) {
   const lager = name.startsWith("g_") ? page.commonObjs : page.objs;
   return new Promise((fertig) => {
-    const uhr = setTimeout(() => fertig(null), 4000);
+    const uhr = setTimeout(() => fertig(null), warten);
     try {
       lager.get(name, (o) => { clearTimeout(uhr); fertig(o); });
     } catch {
@@ -232,6 +291,9 @@ async function seiteLesen(pdfjs, doc, nr) {
     let voll = [1, 0, 0, 1, 0, 0];
     const vollStapel = [];
     const kasten = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity, n: 0 };
+    // 17.11.2026 : le cadre des seules IMAGES de la page. Un plan de voies collé comme image y tient au plus
+    // juste ; le cadre de tout le dessin, lui, s'élargit des marques de perforation et des traits isolés.
+    const bildKasten = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
     let bildDrehung = 0; let bildFlaeche = 0;
     // La découpe du formulaire incorporé en cours (son BBox, dans le repère de la page) : ce qui est tracé
     // hors d'elle n'est pas peint — un plan posé hors de sa découpe laisse une page blanche, pas un dessin.
@@ -250,6 +312,12 @@ async function seiteLesen(pdfjs, doc, nr) {
       if (bild) { lx = Math.max(0, lx); rx = Math.min(B, rx); uy = Math.max(VORDRUCK_RAND.unten, uy); oy = Math.min(H - VORDRUCK_RAND.oben, oy); if (rx - lx < 40 || oy - uy < 40) return; }
       if (oy > H - VORDRUCK_RAND.oben || uy < VORDRUCK_RAND.unten || lx < 0 || rx > B) return;      // en-tête, pied, hors page
       kasten.x0 = Math.min(kasten.x0, lx); kasten.x1 = Math.max(kasten.x1, rx); kasten.y0 = Math.min(kasten.y0, uy); kasten.y1 = Math.max(kasten.y1, oy); kasten.n += bild ? 3 : 1;
+    };
+    const merkeBild = (ax, ay, bx, by) => {
+      const lx = Math.max(0, Math.min(ax, bx) - x0); const rx = Math.min(x1 - x0, Math.max(ax, bx) - x0);
+      const uy = Math.max(VORDRUCK_RAND.unten, Math.min(ay, by) - y0); const oy = Math.min(y1 - y0 - VORDRUCK_RAND.oben, Math.max(ay, by) - y0);
+      if (rx - lx < 40 || oy - uy < 40) return;
+      bildKasten.x0 = Math.min(bildKasten.x0, lx); bildKasten.x1 = Math.max(bildKasten.x1, rx); bildKasten.y0 = Math.min(bildKasten.y0, uy); bildKasten.y1 = Math.max(bildKasten.y1, oy);
     };
     const ecke = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
     for (let i = 0; i < ops.fnArray.length; i += 1) {
@@ -277,6 +345,13 @@ async function seiteLesen(pdfjs, doc, nr) {
         const punkte = (Number(arg && arg[1]) || 0) * (Number(arg && arg[2]) || 0);
         if ((Math.abs(bx - ax) > 40 || Math.abs(by - ay) > 40) && !(punkte > 0 && punkte < 64)) {
           merke(ax, ay, bx, by, true);
+          // Une image qui tient la page (un plan numérisé) : seule sa part encrée compte pour le cadre du plan.
+          // Une image illisible ici (un calque que pdf.js ne rend pas hors du navigateur) n'élargit pas le cadre trouvé.
+          const gross = Math.abs(bx - ax) * Math.abs(by - ay) > 0.5 * (x1 - x0) * (y1 - y0);
+          const pixel = gross ? bildPixel(await bildHolen(page, arg[0], 700)) : null;
+          const tinte = pixel ? tintenKasten(pixel) : null;
+          if (tinte) { const [cx, cy] = ecke(voll, tinte.x0, 1 - tinte.y1); const [dx, dy] = ecke(voll, tinte.x1, 1 - tinte.y0); merkeBild(cx, cy, dx, dy); }
+          else if (!gross || pixel) merkeBild(ax, ay, bx, by);
           // La plus grande image dit le sens du plan : collée tournée, son axe des x monte ou descend.
           const flaeche = Math.abs(bx - ax) * Math.abs(by - ay);
           if (flaeche > bildFlaeche) { bildFlaeche = flaeche; bildDrehung = Math.abs(voll[1]) > 2 * Math.abs(voll[0]) ? (voll[1] > 0 ? 90 : 270) : 0; }
@@ -331,6 +406,11 @@ async function seiteLesen(pdfjs, doc, nr) {
     const gezeichnet = kasten.n >= 3 && kasten.x1 - kasten.x0 > 60 && kasten.y1 - kasten.y0 > 60
       ? { x0: Math.round(kasten.x0), y0: Math.round(kasten.y0), x1: Math.round(kasten.x1), y1: Math.round(kasten.y1) } : null;
     if (gezeichnet) blatt.inhaltKasten = gezeichnet;
+    // Champ NEUF (17.11.2026), présent seulement quand des images tiennent une vraie part du dessin : leur cadre.
+    const bB = bildKasten.x1 - bildKasten.x0; const bH = bildKasten.y1 - bildKasten.y0;
+    if (gezeichnet && bB > 100 && bH > 100 && bB * bH >= 0.2 * (gezeichnet.x1 - gezeichnet.x0) * (gezeichnet.y1 - gezeichnet.y0)) {
+      blatt.bildKasten = { x0: Math.round(bildKasten.x0), y0: Math.round(bildKasten.y0), x1: Math.round(bildKasten.x1), y1: Math.round(bildKasten.y1) };
+    }
     // Sans texte couché lisible : un dessin nettement plus haut que large sur sa page est un plan couché.
     const gedreht = inhaltDrehungVon(lettern) || bildDrehung || (gezeichnet && lettern.gerade < 400 && gezeichnet.y1 - gezeichnet.y0 > 1.25 * (gezeichnet.x1 - gezeichnet.x0) ? 90 : 0);
     if (gedreht) blatt.inhaltDrehung = gedreht;
