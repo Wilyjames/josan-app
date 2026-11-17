@@ -2125,3 +2125,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:09Z · PROD C1+C2 16:09:04Z (882 f8b81ba949ef) et V2a 16:09:17Z (884 5509b92a142e) : cartes = attendus octet par octet. CONTRÔLÉS ; référence prod 884 / 5509b92a142e.
 - 16:22Z · PROJ 9acb + 9c56 (fcfd) : lots 6/6 bons, globaux 0 neuf ; redémarrage ~16:22Z : styles relancés, puis reposes M3.
 - 16:22Z · ack M5 lfs3 : D6 Verlauf-Jahr e7709f745a SUR AUS, 3 champs non testés.
+- 16:26Z · C1+C2+V2a prod +15 VERT (M6). ÉCART (envoi) : fuhrpark:bedarf_glocke a produit à l'allumage UNE salve de 99 cloches fz_bedarf vers 7 profils (rattrapage des MA planifiés sans véhicule), rien depuis. Non vu au staging comme salve. Leçon : pour toute clé qui envoie, compter au staging ce que le PREMIER passage enverra en prod (lecture seule) avant d'allumer. À vérifier par DIAG : la marque d'envoi empêche une 2e salve (idempotence).
