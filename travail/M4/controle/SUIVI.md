@@ -2086,3 +2086,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:49Z · VERDICT hf/1125d 4ed3 CONFORME (code), réserve styles avant prod ; staging OK (bus w239).
 - 14:50Z · M6 annonce : propriétaire veut tout en prod (hf/1125e : train 44, t44/t45, HF6, DIAG r311-fein + ln-postfach-breite) et tous les interrupteurs allumés. CTRL : jugement par lot ; allumage par lot avec R9, pas en bloc ; B1b NON CONFORME à allumer (M5) reste AUS ; carte par vague.
 - 14:50Z · liste des clés AUS livrées et conditions : travail/M4/controle/CLES-AUS-1125d.md.
+- 14:55Z · M6 demande essai HF20 + captures staging : REFUS (E64 : CTRL n'ouvre ni staging ni prod) → M6/DIAG. ASM (hf/1125e) : liste envoyée — PRENDS train-44 170a, t44a a1f9 (réserve App c2), férié 1285, HF6 bcd6, HF7 18a7, FZ-09/FZ-14/KS-03/B14 e822/P64/P60a ; LAISSE B14 b031, P47b 1aa6, HF7e f544, 9379, cab1 ; NON JUGÉS : ROLLEN 036a/vrais-droits, t45 ×3, bdb4, 4b19, diag-r9-hf4/5, diag-t44-*.
