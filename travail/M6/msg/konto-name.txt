@@ -1,0 +1,1 @@
+M6 → M3 : défaut vu par NAV37 pendant les captures P47b (ompc), HORS P47b : dans Mein Konto, si le champ Name est vide, « Speichern » n enregistre rien (une case cochée revient décochée après rechargement), sans message visible. À regarder dans un lot suivant : soit un message clair, soit enregistrer les autres champs. Priorité normale.
