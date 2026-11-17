@@ -83,6 +83,40 @@ année** avant d'interroger les réglages. Donc : **un réglage changé en cours
 d'année ne réécrit pas l'année en cours**, et une version « gültig ab
 2027-01 » ne touche pas 2026. Épinglé (⑦).
 
+## La date arrive jusqu'aux lecteurs (delta M5, verdict `2xnd` · 1)
+
+Lire le droit « au 1er janvier de l'année » ne suffit pas si le lecteur ne dit
+pas DE QUELLE ANNÉE est le compte qu'il calcule. En janvier 2027, le
+Resturlaub **de 2026** doit se calculer avec la version **2026**, même si une
+version « gültig ab 2027-01 » existe déjà.
+
+`urlaubsAnspruchStandard(ma, jahr)` et `urlaubAnspruchStandardFest(ma, jahr)`
+prennent donc l'**année du compte Urlaub**, et les lecteurs qui calculent le
+compte d'une année donnée la passent — ils l'avaient tous sous la main
+(`konto.jahr`) :
+
+| lecteur | d'où vient l'année |
+|---|---|
+| `abwesenheit/resturlaub.js:30` | `k.jahr` |
+| `verwaltung/components/VerwaltungBereich.jsx` (4 appels + le hinweis) | `k.jahr`, `vw.urlaubKonto[maId].jahr` |
+| `maDesign2/stunden/Stunden.jsx:226` | `kontoRoh.jahr` |
+| `abwesenheit/useUrlaubVorschau.js:30` | `konto.jahr` |
+| `lohn/components/BueroPersonal.jsx:53` | `urlaubKonto[m.id].jahr` |
+| `legacy/App.jsx:21329` | `kontoRoh.jahr` |
+
+**Sans année, c'est l'année d'aujourd'hui** — la signature garde son défaut,
+donc sous la clé AUS rien ne change.
+
+### Un défaut d'avant, corrigé au passage (delta M5 · 6)
+
+`abwesenheit/resturlaub.js:30` lisait `urlaubsAnspruchStandard` et **passait
+donc à côté de « nicht erfasst »** : la colonne « reste de congés » de la
+liste des absences dérivait un 24/12 du contrat là où la Verwaltung, elle,
+disait « nicht erfasst ». C'est antérieur à ce lot (nommé au DIAG par M5),
+mais le point 1 touchait cette ligne : elle prend donc `urlaubAnspruchStandardFest`,
+la porte des huit autres lecteurs. **C'est un changement de comportement sous
+`verwaltung:urlaub_saisie_fest` EIN, et il est voulu.**
+
 ## Point C : sous `verwaltung:urlaub_saisie_fest` EIN (la PROD)
 
 Depuis le 12.11, une personne sans saisie reste **« nicht erfasst »** — « le
@@ -96,6 +130,17 @@ règle n'a pas de quoi répondre, « nicht erfasst » reste.
 
 Branché dans `verwaltung/urlaubSaisieFest.js#urlaubAnspruchStandardFest`,
 **sans toucher l'écran** (voir le BLOQUÉ ci-dessous).
+
+### Et l'écran NOMME la règle (delta M5 · 3)
+
+« nicht erfasst » disait qu'**aucune source** ne donnait de droit. Sous la
+règle, c'est faux : la règle en donne un, et elle a un nom. `anspruchQuelle`
+rend donc `{ wert, quelle: "der Urlaubsregel" }`, et le hinweis sous le champ
+devient **« Leer = aus der Urlaubsregel (14) »** au lieu de
+« Leer = nicht erfasst (kein Wert aus dem Vertrag) ».
+Quand la règle n'a rien à dire, « nicht erfasst » revient. Règle éteinte : la
+ligne d'hier, mot pour mot. `urlaubAnspruch.js` n'est tenu par aucune garde
+T36 — le texte a donc pu être livré, contrairement au gris du champ.
 
 > **⚠ C'est le vrai écart de ce lot.** Le jour de l'allumage, des personnes
 > aujourd'hui « nicht erfasst » **reçoivent un droit**. À montrer au
@@ -158,10 +203,13 @@ ou sortie en cours d'année). On ne sait pas si l'app la proratise.
 
 ## Banc
 
-`src/lib/__tests__/p1-p54d1-urlaubsregel.test.js`, **37 cas**. Il remplace
+`src/lib/__tests__/p1-p54d1-urlaubsregel.test.js`, **46 cas**. Il remplace
 `p1-p54c-urlaub-standard-parameter.test.js` et **reprend ses 24 cas** ; aucun
 n'a été perdu.
 
+⑩ le delta M5 (l'année du compte jusqu'aux lecteurs, le Resturlaub 2026 lu en
+janvier 2027, le texte « aus der Urlaubsregel », et la ligne d'hier sous la
+clé éteinte) ·
 ① l'ÉTEINT (chaque interrupteur seul, la saisie qui passe avant, le décompte
 lun–ven à l'octet) · ② la règle a (défauts, 26/15, illisible, la sorte de
 contrat, b et c non proposées) · ③ Minijob einbeziehen · ④ Untergrenze
@@ -182,7 +230,23 @@ insert into app_config (key, value) values ('lohn:urlaub_regel', 'an');
 ```
 
 Le magasin des réglages doit l'être aussi (`lohn:einstellungen` = `ein`, déjà
-le cas en prod). **Les deux sont nécessaires.**
+le cas en prod). **Les deux sont nécessaires** pour que les VALEURS soient
+servies.
+
+### ⚠ Le cas `lohn:urlaub_regel` AN avec `lohn:einstellungen` AUS (delta M5 · 4)
+
+Il ne se produit pas en prod aujourd'hui (`lohn:einstellungen` y vaut `ein`),
+mais il est **possible**, et il n'est pas neutre :
+
+- aucune version n'est servie → la règle rend **24 / 12**, les défauts du code,
+  **sans Untergrenze, sans arrondi, sans Minijob** (ces options sont des
+  réglages, et aucun réglage n'est lu) ;
+- **MAIS le point C agit quand même** : sous `verwaltung:urlaub_saisie_fest`
+  EIN, les personnes « nicht erfasst » reçoivent **24 / 12**.
+
+Autrement dit : allumer `lohn:urlaub_regel` seul ne change aucune valeur de
+réglage, mais **donne un droit à des gens qui n'en avaient pas**. Allumer les
+deux, ou aucun.
 
 ## Retour arrière
 

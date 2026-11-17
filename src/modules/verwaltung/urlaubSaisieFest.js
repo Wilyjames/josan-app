@@ -72,8 +72,8 @@ export const URLAUB_NICHT_ERFASST = "nicht erfasst";
  *  urlaubRestAnzeige / urlaubGenehmigungVorschau. AUS : `urlaubsAnspruchStandard`
  *  (Urlaub/J., sinon Vollzeit 24 · Teilzeit 12). EIN : la saisie « Urlaub/J. »
  *  seule — `null` sans saisie, jamais le contrat. */
-export function urlaubAnspruchStandardFest(ma) {
-  if (!urlaubSaisieFestAn()) return urlaubsAnspruchStandard(ma);
+export function urlaubAnspruchStandardFest(ma, jahr = null) {
+  if (!urlaubSaisieFestAn()) return urlaubsAnspruchStandard(ma, jahr);
   //  POINT C (M5, 8ozg). Sous `lohn:urlaub_regel` AN, le droit d'une personne
   //  sans saisie est le résultat de la RÈGLE. La garde du 12.11 — « le contrat
   //  ne devine pas » — visait un défaut câblé dans le code, que personne
@@ -83,6 +83,6 @@ export function urlaubAnspruchStandardFest(ma) {
   //  Minijob sans la case « Minijob einbeziehen »), elle rend `null`, et la
   //  personne reste « nicht erfasst ».
   //  ÉTEINTE, la ligne d'hier mot pour mot.
-  if (urlaubRegelAn()) return urlaubsAnspruchStandard(ma);
-  return urlaubsAnspruchStandard({ urlaubTage: ma ? ma.urlaubTage : null });
+  if (urlaubRegelAn()) return urlaubsAnspruchStandard(ma, jahr);
+  return urlaubsAnspruchStandard({ urlaubTage: ma ? ma.urlaubTage : null }, jahr);
 }

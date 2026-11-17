@@ -1766,7 +1766,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sdU, (vw.urlaubKonto || {})[m.id]), einsaetze });
     }
     return out;
-  }, [mitarbeiter, antraege, bueroTage, vw.schulungen, vw.urlaubKonto, sdU, weeks]); const kontoOpts = (maId) => { if (!luAn(LU_SCHALTER.JAHRESWECHSEL)) return {}; const m = mitarbeiter.find((x) => x.id === maId); return { standard: m ? urlaubAnspruchStandardFest(m) : null, belegtDurch: belegtParMa[maId] || {} }; };   // P1 P37 (AN) · 18-H1/H4 : le passage d'année (lu ou écrit) prend le droit du contrat et les jours réellement pris ; AUS = {}
+  }, [mitarbeiter, antraege, bueroTage, vw.schulungen, vw.urlaubKonto, sdU, weeks]); const kontoOpts = (maId) => { if (!luAn(LU_SCHALTER.JAHRESWECHSEL)) return {}; const m = mitarbeiter.find((x) => x.id === maId); return { standard: m ? urlaubAnspruchStandardFest(m, ((vw.urlaubKonto || {})[maId] || {}).jahr) : null, belegtDurch: belegtParMa[maId] || {} }; };   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */   // P1 P37 (AN) · 18-H1/H4 : le passage d'année (lu ou écrit) prend le droit du contrat et les jours réellement pris ; AUS = {}
   const ansicht = useDateiAnsicht({ toast }); //  23.10.2026 — LE FORMULAIRE DEPOSE PAR L HOMME SE LIT : la Verwaltung decide sur lui, et il tombait dans le dossier des telechargements.
   const formularOeffnen = async (a) => {
     if (!a.fileId) return toast && toast(tt("Kein Formular beigefügt"), "err");
@@ -1875,9 +1875,9 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     const k = vw.urlaubKonto[m.id] || { anspruch: "", genommen: "", uebertrag: "", jahr: now.getFullYear() };
     // n°64 (04.08) : droit dérivé du contrat — Vollzeit 24 / Teilzeit 12 —
     // prérempli quand aucun Anspruch n'a été saisi ; la main garde le dernier mot.
-    const std = urlaubAnspruchStandardFest(m);
+    const std = urlaubAnspruchStandardFest(m, k.jahr);   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */
     setEntwurf({ anspruch: (k.anspruch ?? "") === "" && std != null && !urlaubSaisieFestAn() ? std : (k.anspruch ?? ""),   /* fix congés ① (EIN) : le défaut se montre en gris (placeholder), il ne se pré-remplit plus — un « Speichern » sans saisie n'invente aucun nombre */
-      genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear(), std, hinweis: anspruchHinweis(m), uebertragHinweisAm: uebertragHinweisAm(k) || "",   // 30.10.2026 · W1-e (19-H2) : gleich dem Standard → "" gespeichert
+      genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear(), std, hinweis: anspruchHinweis(m, k.jahr), uebertragHinweisAm: uebertragHinweisAm(k) || "",   // 30.10.2026 · W1-e (19-H2) : gleich dem Standard → "" gespeichert
       // 03.09.2026 — CE QUE L'ÉCRAN AVAIT SOUS LES YEUX EN OUVRANT LA FICHE.
       // Le formulaire envoyait ses quatre chiffres tels quels : une approbation
       // de congé passée pendant la saisie était écrasée par le `genommen` lu à
@@ -1951,7 +1951,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
             const m = mitarbeiter.find((x) => x.id === dossierMa);
             if (!m) return <div className="hint">{tt("Bitte einen Mitarbeiter wählen.")}</div>;
             const k = vw.urlaubKonto[m.id] || {};
-            const std = urlaubAnspruchStandardFest(m);          // n°64 : Vollzeit 24 · Teilzeit 12
+            const std = urlaubAnspruchStandardFest(m, k.jahr);          // n°64 : Vollzeit 24 · Teilzeit 12   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */
             const anz = urlaubAnspruchAnzeige(k, std);
             const belegt = belegtParMa[m.id] || {};          // n°235
             const gen = urlaubGenommenEffektiv(k, belegt);
@@ -2074,7 +2074,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 // contrat ne dérive AUCUN droit, le reste tombait en négatif.
                 // Les deux cellules lisent désormais les helpers d'affichage,
                 // ceux que la fiche individuelle utilise 70 lignes plus haut.
-                const std = urlaubAnspruchStandardFest(m);
+                const std = urlaubAnspruchStandardFest(m, k.jahr);   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */
                 const anspr = urlaubAnspruchAnzeige(k, std);
                 // n°235 : le solde se calcule sur ce qui a été RÉELLEMENT pris.
                 const belegt = belegtParMa[m.id] || {};

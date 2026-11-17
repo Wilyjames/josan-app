@@ -16,7 +16,7 @@ const vollzeit = { id: "m9", vertrag: "vollzeit_168" };
 const jsx = (z, von, bis) => z.slice(z.indexOf(von) + von.length, z.lastIndexOf(bis));
 
 // la ligne du bloc Urlaub de la fiche MA (std), puis l'affichage du droit
-const stdZeile = zeile("urlaubsAnspruchStandard(ma||{});").trim();
+const stdZeile = zeile("urlaubsAnspruchStandard(ma||{},kontoRoh.jahr);").trim();   // P1 P54 (d1), delta M5 (2xnd · 1) : la garde est la MÊME — l'écran passe toujours par `…Fest` — ; seule l'écriture a gagné l'ANNÉE DU COMPTE
 const stdCode = stdZeile.slice(0, stdZeile.indexOf(";") + 1);
 const anspruchZ = zeile('<span className="grow b">{tt("Urlaubsanspruch")} {yr}</span>');
 const anspruchCode = jsx(anspruchZ, '<span className="mono">{', '}</span></div>');
@@ -27,7 +27,10 @@ const restCode = restZ.slice(restZ.indexOf(">{restA.unbekannt?") + 2, restZ.inde
 const platzCode = feldZ.slice(feldZ.indexOf("placeholder={") + 13, feldZ.indexOf("} title={"));
 
 function block(ma = vollzeit) {
-  const std = ausfuehren(`${stdCode} return std;`, { urlaubSaisieFestAn, urlaubAnspruchStandardFest, urlaubsAnspruchStandard, ma });
+  //  P1 P54 (d1), delta M5 : la ligne lit un nom de plus, `kontoRoh`. Le harnais
+  //  est COMPLÉTÉ, pas allégé — aucune assertion n'est touchée, et le compte
+  //  injecté est celui de l'année en cours, donc le droit lu est le même qu'avant.
+  const std = ausfuehren(`${stdCode} return std;`, { urlaubSaisieFestAn, urlaubAnspruchStandardFest, urlaubsAnspruchStandard, ma, kontoRoh: { jahr: 2026 } });
   const konto = {}; const now = new Date(2026, 10, 12);
   const anz = urlaubAnspruchAnzeige(konto, std);
   const total = anz.wert == null ? 0 : anz.wert;
