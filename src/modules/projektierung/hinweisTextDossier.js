@@ -152,6 +152,7 @@ export const ANGABE_WORT = Object.freeze({
   pruefliste: "Prüfliste",
   sonder: "Sonderfälle",
   fa: "Feste Absperrung",
+  faAbschnitt1: "Abschnitt 1 für den Auf- und Abbau der Festen Absperrung",
   bedarf: "Bedarf",
   handschalter: "Handschalter",
   wochenplan: "Wochenplan",

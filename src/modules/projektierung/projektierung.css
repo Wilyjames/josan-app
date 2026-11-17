@@ -187,6 +187,36 @@
 .pj .pj-us-pad canvas { background: #fff; border-radius: 8px; }
 .pj .pj-us-gesten { display: flex; flex-wrap: wrap; gap: 8px; }
 .pj .pj-us-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 4px; }
+/* L'Abschnitt 1 « Auf- und Abbau Feste Absperrung » : une ligne par champ du formulaire — libellé, valeur, copie. */
+.pj .pj-fa1 { display: flex; flex-direction: column; gap: 18px; }
+.pj .pj-fa1-kopf { display: flex; flex-direction: column; gap: 12px; }
+.pj .pj-fa1-satz { margin: 0; max-width: 78ch; font-size: 14px; line-height: 1.55; color: var(--pj-tinte); }
+.pj .pj-fa1-leise { font-size: 12px; font-weight: 400; color: var(--pj-leise); }
+.pj .pj-fa1-gleise, .pj .pj-fa1-gesten { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pj .pj-fa1-stand { margin: 0; font-size: 13px; line-height: 1.5; color: var(--pj-leise); }
+.pj .pj-fa1-stand b { color: var(--pj-tinte); font-weight: 600; }
+.pj .pj-fa1-gruppe { display: flex; flex-direction: column; background: var(--pj-flaeche); border: 1px solid var(--pj-linie); border-radius: 12px; overflow: hidden; }
+.pj .pj-fa1-titel { margin: 0; padding: 11px 16px; font-size: 13px; font-weight: 600; letter-spacing: .01em; color: var(--pj-tinte); background: color-mix(in srgb, var(--pj-tinte) 4%, var(--pj-flaeche)); border-bottom: 1px solid var(--pj-linie); }
+.pj .pj-fa1-zeile { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--pj-linie); }
+.pj .pj-fa1-zeile:last-child { border-bottom: 0; }
+.pj .pj-fa1-label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--pj-tinte); }
+.pj .pj-fa1-zeile[data-leer="ja"] .pj-fa1-label .pj-fa1-leise, .pj .pj-fa1-zeile[data-herkunft="eigen"] .pj-fa1-label .pj-fa1-leise { color: var(--pj-akzent); font-weight: 500; }
+.pj .pj-fa1-zeile .inp { width: 100%; min-height: 40px; }
+.pj .pj-fa1-text { display: block; resize: none; overflow: hidden; padding-top: 9px; padding-bottom: 9px; line-height: 1.4; font: inherit; }
+/* La maison donne trois lignes à toute zone de texte (styles.js, R2) ; ici une ligne suffit, le champ grandit seul. */
+.pj .pj-fa1-zeile textarea.pj-fa1-text.inp { min-height: 40px; }
+.pj .pj-fa1-wahl { display: flex; flex-wrap: wrap; gap: 8px; }
+.pj .pj-fa1-wahl .pj-knopf[aria-pressed="true"], .pj .pj-fa1-gleise .pj-knopf[aria-pressed="true"] { background: var(--pj-tinte); border-color: var(--pj-tinte); color: var(--pj-flaeche); }
+.pj .pj-fa1-kopie { min-width: 92px; }
+.pj .pj-fa1-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+@media (max-width: 760px) {
+  .pj .pj-fa1-zeile { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label kopie" "feld feld"; align-items: start; padding: 12px 14px; }
+  .pj .pj-fa1-label { grid-area: label; align-self: center; }
+  .pj .pj-fa1-kopie { grid-area: kopie; min-height: 40px; }
+  .pj .pj-fa1-zeile > .pj-fa1-text, .pj .pj-fa1-zeile > .pj-fa1-wahl { grid-area: feld; }
+  .pj .pj-fa1-zeile textarea.pj-fa1-text.inp { min-height: 46px; font-size: 16px; }
+  .pj .pj-fa1-gesten .pj-haupt, .pj .pj-fa1-gesten .pj-knopf { flex: 1 1 auto; }
+}
 .pj .pj-fn-erst { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 14px 16px; border: 1px solid var(--pj-linie); border-radius: 12px; background: var(--pj-flaeche); }
 .pj .pj-fn-erst-satz { flex: 1 1 320px; font-size: 13.5px; line-height: 1.5; color: var(--pj-tinte); }
 .pj .pj-fn-erst-gesten { display: flex; flex-wrap: wrap; gap: 8px; }
