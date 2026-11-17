@@ -531,7 +531,7 @@ async function vorgaengerAuslagern(vorgaenger, listeNachher) {
     return { ok: false, grund: "gehalten", haltegrund: (eintrag && eintrag.haltegrund) || haltegrundVon(alt) };
   }
   const gv = gelesenVersion(DOKUMENTE_KEY);
-  if (!gv || !gv.da || gv.v == null) return { ok: false, grund: "ohne_version" };
+  if (!gv || !gv.da || gv.v == null) { if (schalterAn(ARCHIV_NACHHOLEN_SCHALTER)) archivNachholen({ key: DOKUMENTE_KEY, alt }).then((n) => { if (n && n.ok) dokumentSpur("ausgangsdokument_version_archiviert", alt, { wurzel: alt.wurzel || alt.id, version: alt.version }); }, () => {}); return { ok: false, grund: "ohne_version" }; }   /* HF13 · R9 staging 17.11 (M6.DIAG) : la version de la clé inconnue de l'onglet — même rattrapage, qui RELIT la version (sKopf) */
   const { versionArchivieren } = await import("./versionenArchiv.js");
   const r = await versionArchivieren(DOKUMENTE_KEY, alt.id, gv.v);
   if (r && r.ok) dokumentSpur("ausgangsdokument_version_archiviert", alt, { wurzel: alt.wurzel || alt.id, version: alt.version });
