@@ -25,7 +25,7 @@
 // ============================================================
 import { schichtInhalt } from "./planStand.js";
 import { namensSchluessel } from "./format.js";
-import { kopieNormalisieren } from "./planKopieForm.js";
+import { kopieNormalisieren } from "./planKopieForm.js"; import { schalterAn } from "./schalterKarte.js";
 
 const nk = (x) => namensSchluessel(x || "");
 
@@ -41,14 +41,14 @@ export function personInhalt(b, d, k) {
     if (![c[1], c[2]].some((n) => n && nk(n) === k)) continue;
     r.push([c[0] || "", c[1] || "", c[2] || "", c[3] || "", c[6] || ""]);
   }
-  if (!r.length) return null;
+  if (!r.length) return null; const mat = schalterAn(MATERIAL_VERALTET_SCHALTER) ? { mv: 1, m: (s.m || []).map((x) => JSON.stringify(x)).sort().map((x) => JSON.parse(x)) } : null;   // HF12 : sous AN, le matériel du jour (trié) et la marque `mv`
   return {
     z: s.zelle, t: s.titel || "", a: s.a || "", rn: s.rn || "",
-    r: r.map((x) => JSON.stringify(x)).sort().map((x) => JSON.parse(x)),
+    r: r.map((x) => JSON.stringify(x)).sort().map((x) => JSON.parse(x)), ...(mat || {}),
   };
 }
-
-export const inhaltGleich = (a, b) => JSON.stringify(inhaltStabil(a || null)) === JSON.stringify(inhaltStabil(b || null));   // F-PLAN-09 (11.11.2026) : la copie relue du jsonb a ses clés réordonnées par Postgres — l'ordre des clés ne compte plus, celui des tableaux si (inhaltStabil, fin du fichier)
+/** HF12 (17.11.2026) · `plan:material_veraltet` = "an" (clé neuve, AUS) : le matériel du jour entre dans ce que l'homme a reçu — un changement de matériel repart avec « Plan senden ». Une copie SANS la marque `mv` (posée clé éteinte) se compare sans le matériel : ni l'allumage ni le retour arrière ne périment personne. */ export const MATERIAL_VERALTET_SCHALTER = "plan:material_veraltet"; const ohneMaterial = (x) => { if (!x || typeof x !== "object" || !("mv" in x || "m" in x)) return x; const { mv, m, ...rest } = x; return rest; };
+export const inhaltGleich = (a, b) => { if (!(a && a.mv && b && b.mv)) { a = ohneMaterial(a); b = ohneMaterial(b); } return JSON.stringify(inhaltStabil(a || null)) === JSON.stringify(inhaltStabil(b || null)); };   // F-PLAN-09 (11.11.2026) : la copie relue du jsonb a ses clés réordonnées par Postgres — l'ordre des clés ne compte plus, celui des tableaux si (inhaltStabil, fin du fichier)
 
 /** L'entrée de copie de l'homme `k` pour ce jour, si elle vaut pour CE sid. */
 export function kopieVon(D, k) {
