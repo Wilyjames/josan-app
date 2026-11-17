@@ -225,6 +225,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "antraege:motiv_nur_entscheider",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/antraege-motiv-nur-entscheider.md",
+   "migration": "20261117100000_antraege_motiv_nur_entscheider.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "antraege.vorschuss_nicht_selbst",
    "prod": null,
    "staging": null,

@@ -25,3 +25,4 @@ Le banc échoue si une migration lit une garde absente du fichier, ou si le fich
 
 ## Gardes ajoutées après le train 34
 - `read_from` `komm:antraege_ansicht` (AUS, `valeur_ein` = `eigene`), lue par 20261112431180 (Anträge eigene), fiche `docs/schalter/komm-antraege-ansicht.md`.
+- `read_from` `antraege:motiv_nur_entscheider` (AUS, `valeur_ein` = `an`), lue par 20261117100000 (le motif d'un Antrag reste à son auteur et à son décideur), fiche `docs/schalter/antraege-motiv-nur-entscheider.md`.

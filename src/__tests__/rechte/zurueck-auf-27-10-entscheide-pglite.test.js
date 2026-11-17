@@ -163,7 +163,16 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     // t24 · notation-brett (20261107132500 ③) resserre APRÈS le Stichtag la part MA de state:notation (notenVorschlaege : les siennes) ;
     // le Rückweg ne la rouvre pas (même règle que B1, KV-DROITS, LN-L123) : elle reste celle de 132500, sans « ma » de plus.
     const NACH_STICHTAG_ENGER = ["state:notation", "state:fuelreq", ...LOT_L_1111];   // train 33 : + state:fuelreq (20261111422100, S-FLOTTE-03)   // lot L (20261111111300) : state:monatsabschluss, la part MA = le statut seul
-    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k)) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
+    for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k) && k !== "state:antraege") expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);   // state:antraege : acte de registre 17.11 ci-dessous
+    // ACTE DE REGISTRE (17.11.2026, décision de M6) — 20261117100000 (le motif d'un Antrag reste à son auteur et à son décideur)
+    // resserre APRÈS le Stichtag state:antraege : elle n'ajoute QUE trois règles « ohne » marquées motiv1117 (urlaub, gespraech,
+    // sonstige ; jetons antraege.motiv_*, sautées tant que read_from["antraege:motiv_nur_entscheider"] n'est pas « an »).
+    // Le Rückweg ne les retire pas. Ôtées ces trois règles, state:antraege est le Stichtag à l'identique.
+    { const ist = sch["C1.b"]["state:antraege"];
+      const motiv = (ist.spec.ohne || []).filter((r) => r && r.motiv1117);
+      expect(motiv.map((r) => [r.wenn && r.wenn.typ, r.recht, r.durch])).toEqual([["urlaub", "antraege.motiv_urlaub", "state:antraege"], ["gespraech", "antraege.motiv_sonstige", "state:antraege"], ["sonstige", "antraege.motiv_sonstige", "state:antraege"]]);
+      const ohneMotiv = { ...ist, spec: { ...ist.spec, ohne: ist.spec.ohne.filter((r) => !(r && r.motiv1117)) } };
+      expect(["state:antraege", ohneDispo(ohneMotiv)]).toEqual(["state:antraege", W.S27.schalter["C1.b"]["state:antraege"]]); }
     for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain(k === "state:notation" ? "de ses propositions" : k === "state:fuelreq" ? "(20261111422100)" : "LOT L 11.11.2026");
     // A.mig (train 32) : la note ne suffit pas — lot L n'ajoute QUE la part « ma » (statut seul) et sa clé d'interrupteur ;
     // ôtées ces deux clés et la phrase « LOT L », state:monatsabschluss est le Stichtag (à L-D1 près), à l'identique.
