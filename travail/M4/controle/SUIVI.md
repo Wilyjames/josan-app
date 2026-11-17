@@ -2016,3 +2016,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 01:44:44Z · hf/1117 47facd2c81 (gelée) CONFORME : diff = HF7c seul (8 blobs identiques) + 2 docs chaîne. Staging 835 / prod 829 attendus inchangés.
 - 01:45:07Z · File : P54 d1 nouvelle tête attendue (M5 vgk3 point 6 : resturlaub derrière la clé) — 60d2 mesurée en provisoire ; P54 d2 1/3 e0a3f1ca94 (clé lohn:urlaub_regel_tage AUS, touche le décompte paie → R9) en file après K2/I4/K3 ou selon M6.
 - 02:01:23Z · hf/1117 47facd2c81 staging : 835 8c50f53b1862 = attendu, CONFORME. lot2 K2/I4/K3 lancés à la suite. File : P54 d2 524320afad (2/3, App.jsx) et t45 Gutschrift 3462987975 (App.jsx, clé lohn:gutschrift_personentage, R9 paie).
+- 02:16:43Z · K2 85b2b608e7, I4 9f620882c0, K3 b28e66b9c4 CONFORMES (lot2 verts ; K3 : 75 bancs gate-sweep, 1 rouge hérité lauf4/liens ⑦).
