@@ -176,3 +176,15 @@ function kartenAnkunft(melden) {
 export function useProjektierungSchalter() {
   return useSyncExternalStore(kartenAnkunft, projektierungModulAn, projektierungModulAn);
 }
+
+/**
+ * Les signatures de la feuille, saisies dans l'app (17.11.2026, le propriétaire : « au niveau des noms on
+ * doit pouvoir eingeben les noms directement, avec le Datum ; à la partie Unterschrift un panel où on
+ * peut unterschreiben sur le tel ou l'ordi, comme pour les Leistungsnachweise »). L'écran ÉCRIT le dossier
+ * (Firma, Name, Datum, Unterschrift par ligne). Une clé à part, ÉTEINTE par défaut : éteinte, ni écran ni
+ * carte, et la feuille sort comme avant.
+ */
+export const SCHALTER_UNTERSCHRIFTEN = "projektierung:unterschriften";
+export function unterschriftenAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_UNTERSCHRIFTEN) === true; } catch { return false; }
+}

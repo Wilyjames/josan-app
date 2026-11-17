@@ -24,6 +24,7 @@ import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import { bereichVonSeg, bereichZiel } from "../../gemeinsam/modulBereiche.js";
 import { Schritte } from "./Schritte.jsx";
 import { FunktionenVerzeichnis } from "./FunktionenVerzeichnis.jsx";
+import UnterschriftenAbschnitt from "./UnterschriftenAbschnitt.jsx";
 import { FUNKTIONEN } from "../ergebnis.js";
 import ErgebnisSeite from "./ErgebnisSeite.jsx";
 import PersonalMaterialSeite from "./PersonalMaterialSeite.jsx";
@@ -34,9 +35,9 @@ import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
-import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, dossierAnlegen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
+import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, unterschriftSetzen, dossierAnlegen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
-import { heuteZuTunAn, hinweisBearbeitenAn, materialHausregelnAn, neueFassungAn } from "../schalter.js";
+import { heuteZuTunAn, hinweisBearbeitenAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -81,6 +82,7 @@ const REFUS_SATZ = {
   wert_ausserhalb_regel: "Dieser Wert liegt außerhalb der Grenzen der Regel und wurde nicht übernommen.",
   akteur_fehlt: "Ohne den Namen des Bearbeiters wird nichts in das Dossier eingetragen.",
   feld_unbekannt: "Diese Angabe gehört nicht zum Dossier.",
+  wert_ungueltig: "Dieser Wert ist ungültig und wurde nicht übernommen.",
 };
 // Ce que l'enregistrement refuse, dit à l'écran. Le dossier reste alors dans la page.
 const SPEICHER_SATZ = {
@@ -108,7 +110,7 @@ const REITER_WORT = {
   system: "Warnsystem und Stückliste", blatt: "Projektierungsblatt und Angaben von Hand", handschalter: "Handschalter", aufbau: "Aufstellplan und Protokolle", akustik: "Akustik",
   weitere: "Weitere Maßnahmen", fa: "Feste Absperrung", sonder: "Sonderfälle", lf: "Lf-Signalisierung",
   lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Wochenplan: Schichten und Übernahme", abgleich: "Besetzung vor Schichtbeginn", einweisung: "Einweisung", bedarf: "Material: Reserve, Mengen, Schichten", kalkulation: "Kalkulation",
-  pdf: "Dossier als PDF", austausch: "Export und Import", versionen: "Versionen", lffrei: "Lf ohne Sicherungsplan", hausregeln: "Rechenregeln des Hauses",
+  unterschrift: "Unterschriften", pdf: "Dossier als PDF", austausch: "Export und Import", versionen: "Versionen", lffrei: "Lf ohne Sicherungsplan", hausregeln: "Rechenregeln des Hauses",
   angaben: "Angaben des Sicherungsplans bearbeiten",
 };
 const zelle = (v) => (v == null ? "—" : v === "gestrichen" ? "—" : String(v));
@@ -311,6 +313,14 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     setDossier(d);
     if (toast) toast(tt("Die Angaben des Sicherungsplans sind übernommen."));
     setReiter("dossier");
+  }
+
+  /** Une ligne du cadre des signatures de la feuille : Firma, Name, Datum, Unterschrift (clé `projektierung:unterschriften`). */
+  function unterschrift(rolle, werte) {
+    const r = unterschriftSetzen(dossier, { rolle, werte, akteur, zeit: jetzt() });
+    if (r.fehler) { if (toast) toast(tt(REFUS_SATZ[r.fehler] || DOSSIER_FEHLER_SATZ[r.fehler] || hinweisText(r.fehler))); return false; }
+    if (r.dossier !== dossier) setDossier(r.dossier);
+    return true;
   }
 
   /** Une saisie à la main sur une feuille (champ « en noir ») ; `undefined` rend la valeur du système. */
@@ -528,6 +538,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       zusatzTeile={zusatzTeile} bedarf={bedarf || undefined} lf={ersteLf ? { plan: ersteLf.plan } : undefined} />,
     ...(vorgaengerDossier ? { versionen: () => <VersionVergleich alt={vorgaengerDossier} neu={dossier} haus={haus} /> } : {}),
     austausch: () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />,
+    ...(unterschriftenAn() ? { unterschrift: () => <UnterschriftenAbschnitt dossier={dossier} blatt={blattOptionen(dossier, { firma: firma || "", haus })} heute={heute} onUnterschrift={unterschrift} onZiel={setReiter} /> } : {}),
   };
   const fest = { uebersicht: true, funktionen: true, abgleich: true, personal: Boolean(plan) && Boolean(dossier), tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), angaben: Boolean(dossier) && Boolean(plan) && hinweisBearbeitenAn(), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
   const da = (k) => Boolean(fest[k] || zusatz[k]);
@@ -582,7 +593,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         {dossier && <button type="button" className="pj-knopf" data-anker="projektierung-pfad-ergebnis" onClick={() => setReiter("uebersicht")}>{tt("Zum Ergebnis")}</button>}
       </div>}
       {aktiv === "funktionen" && <FunktionenVerzeichnis da={(k) => k !== "funktionen" && da(k)} wort={REITER_WORT} onWahl={setReiter} mitDossier={Boolean(dossier)}
-        gibt={(k) => k !== "angaben" || hinweisBearbeitenAn()} onListe={() => setReiter("uebersicht")} liest={liest}
+        gibt={(k) => (k !== "angaben" || hinweisBearbeitenAn()) && (k !== "unterschrift" || unterschriftenAn())} onListe={() => setReiter("uebersicht")} liest={liest}
         onLesen={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }} />}
 
       {manuell && <ManuellErfassung start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}

@@ -18,7 +18,8 @@
 //    · la voie avertie est nommée (deux feuilles d'un même plan ne se
 //      distinguaient pas) ;
 //    · tant que le dossier n'est pas contrôlé, la feuille porte « ENTWURF ».
-//  Les signatures ne sont jamais fabriquées : la colonne reste vide.
+//  Les signatures ne sont jamais fabriquées : la colonne reste vide tant que personne n'a signé dans
+//  l'app (dossier.js, `unterschriftSetzen`) ; la signature tracée est alors posée dans sa case.
 // ============================================================
 import { kmText, schema } from "./schema.js";
 import { istEntwurf } from "./ausgabeStatus.js";
@@ -355,7 +356,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
   rect(27, 464, 478, 107, { strich: 1.4 });
   const spalten = [[100, 115, "Firma"], [215, 105, "Name"], [320, 75, "Datum"], [395, 110, "Unterschrift"]];
   for (const [x, w, titel] of spalten) zelle(x, 464, w, 11, titel, { size: 8 });
-  const zeilen = [["Planer", optionen.planer], ["Planprüfer", optionen.pruefer], ["Montage / Funktionsprüfung", null], ["TFA", null]];
+  const zeilen = [["Planer", optionen.planer], ["Planprüfer", optionen.pruefer], ["Montage / Funktionsprüfung", optionen.montage || null], ["TFA", optionen.tfa || null]];
   zeilen.forEach(([rolle, wer], i) => {
     const y = 475 + i * 24;
     zelle(27, y, 73, 24, rolle, { fett: true, size: rolle.length > 12 ? 6 : 8.5, feld: rolle });
@@ -363,6 +364,8 @@ export function blattPlan(blatt, messen, optionen = {}) {
     // « Firma » : la maison par défaut sur les lignes Planer et Planprüfer (17.11.2026) ; nom, date et signature ne sont jamais fabriqués.
     const firma = w.firma || (i < 2 ? FIRMA_VORGABE : "");
     [firma, w.name, w.datum, ""].forEach((v, k) => zelle(spalten[k][0], y, spalten[k][1], 24, v, { size: 8.5, feld: `${rolle}_${spalten[k][2]}` }));
+    // La signature tracée dans l'app (une image), dans sa case ; sans elle la case reste vide.
+    if (w.bild) el.push({ t: "signatur", bild: w.bild, x: spalten[3][0] + 4, y: y + 2, w: spalten[3][1] - 8, h: 20 });
   });
   rect(512, 464, 150, 107, { strich: 1.4 });
   rect(662, 464, 151, 107, { strich: 1.4 });
