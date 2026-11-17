@@ -37,7 +37,7 @@ import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, unterschriftSetzen, dossierAnlegen, lageplanDateiSetzen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
-import { faAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, lageplanBehaltenAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
+import { faAbschnitt1An, faNurAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, lageplanBehaltenAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -566,7 +566,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     kalkulation: () => <KalkulationAbschnitt {...eingabe} />,
     sonder: () => <SonderAbschnitt {...eingabe} />,
     ...(plan.festeAbsperrungen.length > 0 ? { fa: () => <FaAbschnitt {...eingabe} /> } : {}),
-    ...(faAbschnitt1An() && plan.festeAbsperrungen.length > 0 ? { fa1: () => <FaAbschnitt1 {...gemeinsam} setzen={setzen} nurLesen={Boolean(dossier.archiv)} heute={heute} akteurName={akteur ? akteur.name : undefined} onZiel={setReiter} /> } : {}),
+    ...((faAbschnitt1An() && plan.festeAbsperrungen.length > 0) || (plan.faGleise || []).length > 0 ? { fa1: () => <FaAbschnitt1 {...gemeinsam} setzen={setzen} nurLesen={Boolean(dossier.archiv)} heute={heute} akteurName={akteur ? akteur.name : undefined} onZiel={setReiter} /> } : {}),
     wochenplan: () => <WochenplanAbschnitt {...gemeinsam} heute={heute} nurLesen={gesperrt} oeffneZiel={oeffneZiel} qualis={qualis}
       onWochenplan={updateWeek && !istBeispiel(dossier) ? wochenplanSchreiben : undefined} updateWeek={updateWeek && !istBeispiel(dossier) ? updateWeek : undefined} drole={drole} akteur={akteur} beispiel={istBeispiel(dossier)} />,
     pdf: () => <DossierPdfKnopf dossier={dossier} plan={plan} modell={m} datei={datei} firma={firma} haus={haus} toast={toast} onPdf={pdfAblegen}
@@ -628,7 +628,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         {dossier && <button type="button" className="pj-knopf" data-anker="projektierung-pfad-ergebnis" onClick={() => setReiter("uebersicht")}>{tt("Zum Ergebnis")}</button>}
       </div>}
       {aktiv === "funktionen" && <FunktionenVerzeichnis da={(k) => k !== "funktionen" && da(k)} wort={REITER_WORT} onWahl={setReiter} mitDossier={Boolean(dossier)}
-        gibt={(k) => (k !== "angaben" || hinweisBearbeitenAn()) && (k !== "unterschrift" || unterschriftenAn()) && (k !== "fa1" || faAbschnitt1An())} onListe={() => setReiter("uebersicht")} liest={liest}
+        gibt={(k) => (k !== "angaben" || hinweisBearbeitenAn()) && (k !== "unterschrift" || unterschriftenAn()) && (k !== "fa1" || faAbschnitt1An() || faNurAbschnitt1An())} onListe={() => setReiter("uebersicht")} liest={liest}
         onLesen={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }} />}
 
       {manuell && <ManuellErfassung start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}

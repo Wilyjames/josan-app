@@ -35,7 +35,8 @@
 //       × pour-cent, arrondie au centime ; le montage n'est pas majoré ;
 //    5. le total = sous-totaux + majorations, sans nouvel arrondi.
 // ============================================================
-import { planen } from "./logic.js";
+import { ohneFaProjektierung, planen } from "./logic.js";
+import { faNurAbschnitt1An } from "./schalter.js";
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
 const positiv = (x) => (istZahl(x) && x >= 0 ? x : null);
@@ -300,7 +301,8 @@ export function variantePlanen(modell, optionen, aenderung = {}, { haus } = {}) 
     return { ...g, vArbeitKmh: v, ...(jeGleis[`${g.art}${g.nr}`] || {}) };
   });
   const variante = { ...modell, gleise };
-  return { modell: variante, plan: planen(variante, { haus, ...(optionen || {}) }) };
+  const plan = planen(variante, { haus, ...(optionen || {}) });
+  return { modell: variante, plan: faNurAbschnitt1An() ? ohneFaProjektierung(plan) : plan };
 }
 
 /** Ce qui bouge entre deux Kalkulationen : par poste, et au total (null sans taux). */

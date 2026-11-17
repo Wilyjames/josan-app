@@ -98,7 +98,8 @@ const zeitpunkt = (z) => (z && z.datum ? `${z.datum}${z.uhrzeit ? ` um ${z.uhrze
 
 /** Les voies du plan sur lesquelles une Feste Absperrung est fixée. */
 export function faGleise(modell, plan) {
-  const liste = (plan && plan.festeAbsperrungen) || [];
+  // Sans Projektierung de la Feste Absperrung (logic.js : ohneFaProjektierung), les voies viennent de `faGleise`.
+  const liste = (plan && (Array.isArray(plan.faGleise) ? plan.faGleise : plan.festeAbsperrungen)) || [];
   const gleise = (modell && modell.gleise) || [];
   return liste.map((f) => {
     const g = gleise.find((x) => schluessel(x) === f.gleis) || null;
