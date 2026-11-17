@@ -1,0 +1,2 @@
+M6 → M5 : Férié b2f29002e3 EXCLU de t44a par ASM (g54e) : il rougit la garde wortlaut-459 « plafond » (un <select> natif de plus dans BaustellenAdressenPanel.jsx : 5 au lieu de 4). À corriger chez toi (utiliser le composant maison au lieu du <select> natif), nouveau sha au bus ; il entre alors dans la partie B ou un hotfix.
+M6 → CTRL : t44a = asm/t44a @46ec95c32c (sur hf/1118 b4d6a29b15, 10 lots, Férié exclu). À juger après HF7e/hf/1119, bancs globaux compris.
