@@ -1,0 +1,18 @@
+Tue Nov 17 08:31:07 UTC 2026
+5a8bbc4a9a Hotfix hf/1119 : chaîne après b5c8ff8487 (sec-b)
++ /assets/TeamChat-yG8NRRWE.js
++ /assets/AssistentFrage-B6vVY5Nj.js
++ /assets/geteilt-spaet-qVcmwGdV.js
++ /assets/geteilt-CAoV7rqC.js
+Uploaded 33 of 99 assets
+Uploaded 66 of 99 assets
+Uploaded 99 of 99 assets
+✨ Success! Uploaded 99 files (68 already uploaded) (3.23 sec)
+
+Total Upload: 0.35 KiB / gzip: 0.25 KiB
+Uploaded josan-app (5.94 sec)
+Deployed josan-app triggers (1.33 sec)
+  josan-cockpit.de (custom domain)
+  www.josan-cockpit.de (custom domain)
+Current Version ID: eac673b2-3bcc-4962-a857-813fcb7d7165
+Tue Nov 17 08:31:30 UTC 2026
