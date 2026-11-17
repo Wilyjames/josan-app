@@ -2136,3 +2136,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:33Z · HF22 f0da : NON CONFORME en l'état — ln:drehen absent de echtzeitKarte.js ; w2-datenschicht rouge à f0da (20/21), vert à 4ed3. Correctif = régénérer la carte. Code lu bon (porte AUS, profil+droit, original gardé, 0 DELETE).
 - 17:33Z · H5+P58 sur 4ed3 (105ae608db) : lots 3/3 bons, globals 0 neuf ; styles : 2 « neufs » = timeouts 20 s sous charge (tutorial-moteur, p2.phasec), rejoués seuls (run34).
 - 17:33Z · En file : run32 (hf/1126 refaite : lots, globals, styles, App.jsx), run33 (Sipla 5c9d), run34 (C2-bulletin 5f8c + rejeu 2 styles).
+- 17:34Z · HF22 remède 6c92598000 (+ b7d0 fiche FAKTEN) : CONFORME AUS. echtzeitKarte +1 « ln:drehen » ; w2-datenschicht + gs0-d2 (307→308, +1 lnDrehen) + hf22 = 41/41 ; echtzeit-karte --check 0 ; E64 propre (AGENT).
