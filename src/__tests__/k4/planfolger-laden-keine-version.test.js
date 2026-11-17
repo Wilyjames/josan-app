@@ -49,7 +49,7 @@ describe("K4 · DOK-BOOT 30.10 · Lade-Durchgang nach der Doku-Rettung", () => {
   });
   it("planFolgenAufGeraet reicht anlass durch, App.jsx setzt laden ohne eigenes Plan-Schreiben", () => {
     const pf = fs.readFileSync(new URL("../../lib/dokument/planFolger.js", import.meta.url), "utf8");
-    expect(pf).toMatch(/planFolgen\(data, \{ ablage: aufKoepfen \|\| ablage, von, anlass \}\)/);
+    expect(pf).toMatch(/planFolgen\(data, \{ ablage: aufKoepfen \|\| ablage, von, anlass, freigabe, nurGruppe, nachKommando \}\)/);   // acte de registre 17.11 (M6.DIAG) : `anlass` passe toujours, tel quel ; s'ajoutent les options du clic « Nach Plan aktualisieren » (absentes = passage d'avant)
     const app = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toMatch(/planGeschriebenAbonnieren\(\(\)=>\{planGeschrieben\.current=true;/);
     expect(app).toMatch(/const anlass=planGeschrieben\.current\?"plan":"laden";planGeschrieben\.current=false;/);
