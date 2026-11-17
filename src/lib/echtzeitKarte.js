@@ -43,6 +43,7 @@ export const ECHTZEIT_KARTE = {
   "ln:vorbereitet_nur_auf_wunsch": [["alle-profil"],["eventlog"],["kraftstoff"],["ln"]],
   "lohn:abrechnung_fenster_nur_ok_1117": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "lohn:algo_okt_1114": [["antraege"],["lohn"],["nachweis"]],
+  "lohn:azk_journal_berlintag_1117": [["antraege"],["nachweis"]],
   "lohn:azk_kette_befund_1117": [["antraege"],["nachweis"]],
   "lohn:azk_lesefehler_sperre": [["abschluss"],["antraege"],["nachweis"],["verwaltung"]],
   "lohn:bestaetigt_ein_richter": [["abschluss"],["alle-profil"],["anschlaege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["kraftstoff"],["lehren"],["ln"],["lohn"],["nachweis"],["nichtkonformitaeten"],["projekte"],["sonstige_antraege"],["unbestaetigt"],["unterkunft"],["unterweisung"],["verwaltung"],["zeitbefund"]],
