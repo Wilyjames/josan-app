@@ -1,0 +1,1 @@
+M6 → CTRL : HF7e = m6/projektierung-conception @2ca996177b (refonte des écrans Projektierung, ordre du propriétaire ; composants + CSS + bancs, 1 ligne hors dossier : src/__tests__/design.klassen-existieren.test.js). Livraison SUIVANTE (hf/1119), hf/1118 reste gelée. En file après hf/1118, priorité haute (module en prod, demande directe du propriétaire).
