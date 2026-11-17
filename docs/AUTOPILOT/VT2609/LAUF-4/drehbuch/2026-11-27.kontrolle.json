@@ -1905,9 +1905,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1795)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1746",
+   "torOrt": "src/modules/fuhrpark/repository.js:1795",
    "eingabe": {
     "maId": "m10",
     "maName": "Mitarbeiter 10",
@@ -1943,7 +1943,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1223",
+     "zeile": "src/modules/fuhrpark/repository.js:1224",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -1982,9 +1982,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1795)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1746",
+   "torOrt": "src/modules/fuhrpark/repository.js:1795",
    "eingabe": {
     "maId": "m10",
     "maName": "Mitarbeiter 10",
@@ -2044,7 +2044,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1765",
+     "zeile": "src/modules/fuhrpark/repository.js:1814",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2052,7 +2052,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1222",
+     "zeile": "src/modules/fuhrpark/repository.js:1223",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2062,7 +2062,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1236",
+     "zeile": "src/modules/fuhrpark/repository.js:1237",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la demande en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
@@ -2072,7 +2072,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1245",
+     "zeile": "src/modules/fuhrpark/repository.js:1246",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_anfrage_gestellt",
@@ -2082,7 +2082,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1251",
+     "zeile": "src/modules/fuhrpark/repository.js:1252",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2129,9 +2129,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1795)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1746",
+   "torOrt": "src/modules/fuhrpark/repository.js:1795",
    "eingabe": {
     "maId": "m10",
     "maName": "Mitarbeiter 10",
@@ -2167,7 +2167,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1765",
+     "zeile": "src/modules/fuhrpark/repository.js:1814",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2218,9 +2218,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1795)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1746",
+   "torOrt": "src/modules/fuhrpark/repository.js:1795",
    "eingabe": {
     "maId": "m02",
     "maName": "Mitarbeiter 2",
@@ -2267,7 +2267,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1240",
+     "zeile": "src/modules/fuhrpark/repository.js:1241",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -2314,9 +2314,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1753)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1802)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1753",
+   "torOrt": "src/modules/fuhrpark/repository.js:1802",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2354,7 +2354,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:2041",
+     "zeile": "src/modules/fuhrpark/repository.js:2090",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -2393,9 +2393,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1753)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1802)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1753",
+   "torOrt": "src/modules/fuhrpark/repository.js:1802",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2462,7 +2462,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1765",
+     "zeile": "src/modules/fuhrpark/repository.js:1814",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2470,7 +2470,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1490",
+     "zeile": "src/modules/fuhrpark/repository.js:1491",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2480,7 +2480,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1488",
+     "zeile": "src/modules/fuhrpark/repository.js:1489",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même panne en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
@@ -2490,7 +2490,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1531",
+     "zeile": "src/modules/fuhrpark/repository.js:1532",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "panne_gemeldet",
@@ -2500,7 +2500,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1537",
+     "zeile": "src/modules/fuhrpark/repository.js:1538",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2548,9 +2548,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1753)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1802)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1753",
+   "torOrt": "src/modules/fuhrpark/repository.js:1802",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2587,7 +2587,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1765",
+     "zeile": "src/modules/fuhrpark/repository.js:1814",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2638,9 +2638,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1753)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1802)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1753",
+   "torOrt": "src/modules/fuhrpark/repository.js:1802",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2688,7 +2688,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1510",
+     "zeile": "src/modules/fuhrpark/repository.js:1511",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -8117,9 +8117,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
+   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:205)",
    "tor": "aktenRepository.punktGeprueft",
-   "torOrt": "src/modules/projekte/repository.js:204",
+   "torOrt": "src/modules/projekte/repository.js:205",
    "eingabe": {
     "akteNr": "AKTE-2026-0001",
     "punkt": "A.2.1",
@@ -8176,7 +8176,7 @@
      "porte": "aktenRepository.punktGeprueft",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:204",
+     "zeile": "src/modules/projekte/repository.js:205",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8184,7 +8184,7 @@
      "porte": "aktenRepository.punktGeprueft",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:221",
+     "zeile": "src/modules/projekte/repository.js:222",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -8194,7 +8194,7 @@
      "porte": "aktenRepository.punktGeprueft",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:217",
+     "zeile": "src/modules/projekte/repository.js:218",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même état, la porte relit l'entrée dans la file de state:akten, voit que geprueft vaut déjà la cible et rend l'état tel quel : aucune écriture, aucune seconde ligne de journal, aucun nouvel horodatage",
@@ -8204,7 +8204,7 @@
      "porte": "aktenRepository.punktGeprueft",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:235",
+     "zeile": "src/modules/projekte/repository.js:236",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "checkliste_punkt_geprueft",
@@ -8259,9 +8259,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
+   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:205)",
    "tor": "aktenRepository.punktGeprueft",
-   "torOrt": "src/modules/projekte/repository.js:204",
+   "torOrt": "src/modules/projekte/repository.js:205",
    "eingabe": {
     "akteNr": "AKTE-2026-0001",
     "punkt": "A.2.1",
@@ -8302,7 +8302,7 @@
      "porte": "aktenRepository.punktGeprueft",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:206",
+     "zeile": "src/modules/projekte/repository.js:207",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben",
@@ -8346,9 +8346,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
+   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:205)",
    "tor": "aktenRepository.punktGeprueft",
-   "torOrt": "src/modules/projekte/repository.js:204",
+   "torOrt": "src/modules/projekte/repository.js:205",
    "eingabe": {
     "akteNr": "AKTE-2026-0001",
     "punkt": "A.2.1",
@@ -8399,7 +8399,7 @@
      "porte": "aktenRepository.punktGeprueft",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:231",
+     "zeile": "src/modules/projekte/repository.js:232",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -8439,9 +8439,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:376)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:378)",
    "tor": "projekteRepository.aendern",
-   "torOrt": "src/modules/projekte/repository.js:376",
+   "torOrt": "src/modules/projekte/repository.js:378",
    "eingabe": {
     "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
@@ -8505,7 +8505,7 @@
      "porte": "projekteRepository.aendern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:741",
+     "zeile": "src/modules/projekte/repository.js:743",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8513,7 +8513,7 @@
      "porte": "projekteRepository.aendern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:383",
+     "zeile": "src/modules/projekte/repository.js:385",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -8523,7 +8523,7 @@
      "porte": "projekteRepository.aendern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:381",
+     "zeile": "src/modules/projekte/repository.js:383",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même patch rejoué écrit les mêmes valeurs, date de nouveau « geaendert » et ajoute une seconde ligne de Verlauf ; un patch donné en fonction est appliqué sur l'état relu",
@@ -8533,7 +8533,7 @@
      "porte": "projekteRepository.aendern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:395",
+     "zeile": "src/modules/projekte/repository.js:397",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "projekt_geaendert",
@@ -8597,9 +8597,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:376)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:378)",
    "tor": "projekteRepository.aendern",
-   "torOrt": "src/modules/projekte/repository.js:376",
+   "torOrt": "src/modules/projekte/repository.js:378",
    "eingabe": {
     "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
@@ -8638,7 +8638,7 @@
      "porte": "projekteRepository.aendern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:741",
+     "zeile": "src/modules/projekte/repository.js:743",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben",
@@ -8689,9 +8689,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:376)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:378)",
    "tor": "projekteRepository.aendern",
-   "torOrt": "src/modules/projekte/repository.js:376",
+   "torOrt": "src/modules/projekte/repository.js:378",
    "eingabe": {
     "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
@@ -8739,7 +8739,7 @@
      "porte": "projekteRepository.aendern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:392",
+     "zeile": "src/modules/projekte/repository.js:394",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -8786,9 +8786,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:325)",
    "tor": "projekteRepository.anlegen",
-   "torOrt": "src/modules/projekte/repository.js:323",
+   "torOrt": "src/modules/projekte/repository.js:325",
    "eingabe": {
     "felder": {
      "titel": "VT2609-B08 LAUF 4 Essai",
@@ -8864,7 +8864,7 @@
      "porte": "projekteRepository.anlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:741",
+     "zeile": "src/modules/projekte/repository.js:743",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8872,7 +8872,7 @@
      "porte": "projekteRepository.anlegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:342",
+     "zeile": "src/modules/projekte/repository.js:344",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -8882,7 +8882,7 @@
      "porte": "projekteRepository.anlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:342",
+     "zeile": "src/modules/projekte/repository.js:344",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même titre, la même Projekt-Nr et le même Kunde, la porte rend le projet existant : pas de seconde id, pas de seconde ligne au Verlauf",
@@ -8892,7 +8892,7 @@
      "porte": "projekteRepository.anlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:358",
+     "zeile": "src/modules/projekte/repository.js:360",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "projekt_angelegt",
@@ -8953,9 +8953,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:325)",
    "tor": "projekteRepository.anlegen",
-   "torOrt": "src/modules/projekte/repository.js:323",
+   "torOrt": "src/modules/projekte/repository.js:325",
    "eingabe": {
     "felder": {
      "titel": "VT2609-B08 LAUF 4 Essai",
@@ -9006,7 +9006,7 @@
      "porte": "projekteRepository.anlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:741",
+     "zeile": "src/modules/projekte/repository.js:743",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben",
@@ -9056,9 +9056,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:325)",
    "tor": "projekteRepository.anlegen",
-   "torOrt": "src/modules/projekte/repository.js:323",
+   "torOrt": "src/modules/projekte/repository.js:325",
    "eingabe": {
     "felder": {
      "titel": "VT2609-B09 LAUF 4 Essai",
@@ -9113,7 +9113,7 @@
      "porte": "projekteRepository.anlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:353",
+     "zeile": "src/modules/projekte/repository.js:355",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -9159,9 +9159,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:606)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:608)",
    "tor": "projekteRepository.katalogSetzen",
-   "torOrt": "src/modules/projekte/repository.js:606",
+   "torOrt": "src/modules/projekte/repository.js:608",
    "eingabe": {
     "kunde": "AVG Karlsruhe",
     "code": "250",
@@ -9222,7 +9222,7 @@
      "porte": "projekteRepository.katalogSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:741",
+     "zeile": "src/modules/projekte/repository.js:743",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9230,7 +9230,7 @@
      "porte": "projekteRepository.katalogSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:611",
+     "zeile": "src/modules/projekte/repository.js:613",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -9240,7 +9240,7 @@
      "porte": "projekteRepository.katalogSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:611",
+     "zeile": "src/modules/projekte/repository.js:613",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même prix rejoué remplace la même entrée du catalogue (rien ne s'additionne) mais relogue à chaque appel ; un prix vide supprime le code",
@@ -9250,7 +9250,7 @@
      "porte": "projekteRepository.katalogSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:614",
+     "zeile": "src/modules/projekte/repository.js:616",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "katalog_preis",
@@ -9311,9 +9311,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:606)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:608)",
    "tor": "projekteRepository.katalogSetzen",
-   "torOrt": "src/modules/projekte/repository.js:606",
+   "torOrt": "src/modules/projekte/repository.js:608",
    "eingabe": {
     "kunde": "AVG Karlsruhe",
     "code": "250",
@@ -9349,7 +9349,7 @@
      "porte": "projekteRepository.katalogSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:741",
+     "zeile": "src/modules/projekte/repository.js:743",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben",
@@ -9399,9 +9399,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:606)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:608)",
    "tor": "projekteRepository.katalogSetzen",
-   "torOrt": "src/modules/projekte/repository.js:606",
+   "torOrt": "src/modules/projekte/repository.js:608",
    "eingabe": {
     "kunde": "AVG Karlsruhe",
     "code": "275",
@@ -9448,7 +9448,7 @@
      "porte": "projekteRepository.katalogSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:612",
+     "zeile": "src/modules/projekte/repository.js:614",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -13795,9 +13795,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:1151)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:1175)",
    "tor": "zeitbefundRepository.kastenNachPlan",
-   "torOrt": "src/modules/zeitbefund/repository.js:1151",
+   "torOrt": "src/modules/zeitbefund/repository.js:1175",
    "eingabe": {
     "bestaetigt": true,
     "eintraege": [
@@ -13887,7 +13887,7 @@
      "porte": "zeitbefundRepository.kastenNachPlan",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1406",
+     "zeile": "src/modules/zeitbefund/repository.js:1430",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13895,7 +13895,7 @@
      "porte": "zeitbefundRepository.kastenNachPlan",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1163",
+     "zeile": "src/modules/zeitbefund/repository.js:1187",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13905,7 +13905,7 @@
      "porte": "zeitbefundRepository.kastenNachPlan",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:221",
+     "zeile": "src/modules/zeitbefund/repository.js:226",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même lot retombe sur « schon erfasst » pour chaque ligne déjà posée ; aucune seconde écriture dans state:ist, le retour nomme chaque ligne sautée",
@@ -13915,7 +13915,7 @@
      "porte": "zeitbefundRepository.kastenNachPlan",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1208",
+     "zeile": "src/modules/zeitbefund/repository.js:1232",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_nach_plan",
@@ -13973,9 +13973,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:1151)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:1175)",
    "tor": "zeitbefundRepository.kastenNachPlan",
-   "torOrt": "src/modules/zeitbefund/repository.js:1151",
+   "torOrt": "src/modules/zeitbefund/repository.js:1175",
    "eingabe": {
     "bestaetigt": true,
     "eintraege": [
@@ -14040,7 +14040,7 @@
      "porte": "zeitbefundRepository.kastenNachPlan",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1406",
+     "zeile": "src/modules/zeitbefund/repository.js:1430",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben",
@@ -14087,9 +14087,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:1151)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:1175)",
    "tor": "zeitbefundRepository.kastenNachPlan",
-   "torOrt": "src/modules/zeitbefund/repository.js:1151",
+   "torOrt": "src/modules/zeitbefund/repository.js:1175",
    "eingabe": {
     "bestaetigt": true,
     "eintraege": [
@@ -14153,7 +14153,7 @@
      "porte": "zeitbefundRepository.kastenNachPlan",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:221",
+     "zeile": "src/modules/zeitbefund/repository.js:226",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -18639,9 +18639,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:425)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:427)",
    "tor": "projekteRepository.loeschen",
-   "torOrt": "src/modules/projekte/repository.js:425",
+   "torOrt": "src/modules/projekte/repository.js:427",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
@@ -18670,7 +18670,7 @@
      "porte": "projekteRepository.loeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:426",
+     "zeile": "src/modules/projekte/repository.js:428",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund angeben — die Löschung wird protokolliert",
@@ -18711,9 +18711,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:425)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:427)",
    "tor": "projekteRepository.loeschen",
-   "torOrt": "src/modules/projekte/repository.js:425",
+   "torOrt": "src/modules/projekte/repository.js:427",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
@@ -18767,7 +18767,7 @@
      "porte": "projekteRepository.loeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:741",
+     "zeile": "src/modules/projekte/repository.js:743",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18775,7 +18775,7 @@
      "porte": "projekteRepository.loeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:438",
+     "zeile": "src/modules/projekte/repository.js:440",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18785,7 +18785,7 @@
      "porte": "projekteRepository.loeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:431",
+     "zeile": "src/modules/projekte/repository.js:433",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la suppression rejouée trouve le projet absent : elle rend sans réécrire le magasin ni poser de seconde ligne de Verlauf (le premier appel a retiré projet et Nachträge)",
@@ -18795,7 +18795,7 @@
      "porte": "projekteRepository.loeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:474",
+     "zeile": "src/modules/projekte/repository.js:476",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "projekt_geloescht",
@@ -18875,9 +18875,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:425)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:427)",
    "tor": "projekteRepository.loeschen",
-   "torOrt": "src/modules/projekte/repository.js:425",
+   "torOrt": "src/modules/projekte/repository.js:427",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
@@ -18906,7 +18906,7 @@
      "porte": "projekteRepository.loeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:741",
+     "zeile": "src/modules/projekte/repository.js:743",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben",
@@ -18957,9 +18957,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:425)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:427)",
    "tor": "projekteRepository.loeschen",
-   "torOrt": "src/modules/projekte/repository.js:425",
+   "torOrt": "src/modules/projekte/repository.js:427",
    "eingabe": {
     "id": "<id du projet VT2609-B09 LAUF 4 Essai>",
     "titel": "VT2609-B09 LAUF 4 Essai",
@@ -19007,7 +19007,7 @@
      "porte": "projekteRepository.loeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:446",
+     "zeile": "src/modules/projekte/repository.js:448",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -21431,9 +21431,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlanZuruecknehmen (src/modules/zeitbefund/repository.js:1308)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlanZuruecknehmen (src/modules/zeitbefund/repository.js:1332)",
    "tor": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1308",
+   "torOrt": "src/modules/zeitbefund/repository.js:1332",
    "eingabe": {
     "eintraege": [
      {
@@ -21501,7 +21501,7 @@
      "porte": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1406",
+     "zeile": "src/modules/zeitbefund/repository.js:1430",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21509,7 +21509,7 @@
      "porte": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1315",
+     "zeile": "src/modules/zeitbefund/repository.js:1339",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -21519,7 +21519,7 @@
      "porte": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:221",
+     "zeile": "src/modules/zeitbefund/repository.js:226",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer la même reprise retrouve une case déjà sans provenance nach_plan et la saute (« nicht nach Plan gesetzt ») ; aucune seconde suppression dans state:ist",
@@ -21529,7 +21529,7 @@
      "porte": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1349",
+     "zeile": "src/modules/zeitbefund/repository.js:1373",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_nach_plan_zurueck",
@@ -21605,9 +21605,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:677)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:701)",
    "tor": "zeitbefundRepository.korrigieren",
-   "torOrt": "src/modules/zeitbefund/repository.js:677",
+   "torOrt": "src/modules/zeitbefund/repository.js:701",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -21683,9 +21683,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:677)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:701)",
    "tor": "zeitbefundRepository.korrigieren",
-   "torOrt": "src/modules/zeitbefund/repository.js:677",
+   "torOrt": "src/modules/zeitbefund/repository.js:701",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -21733,7 +21733,7 @@
      "porte": "zeitbefundRepository.korrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1406",
+     "zeile": "src/modules/zeitbefund/repository.js:1430",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben",
@@ -21780,9 +21780,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:677)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:701)",
    "tor": "zeitbefundRepository.korrigieren",
-   "torOrt": "src/modules/zeitbefund/repository.js:677",
+   "torOrt": "src/modules/zeitbefund/repository.js:701",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -21841,7 +21841,7 @@
      "porte": "zeitbefundRepository.korrigieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:221",
+     "zeile": "src/modules/zeitbefund/repository.js:226",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -21884,9 +21884,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizierungZuruecknehmen (src/modules/zeitbefund/repository.js:1229)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizierungZuruecknehmen (src/modules/zeitbefund/repository.js:1253)",
    "tor": "zeitbefundRepository.qualifizierungZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1229",
+   "torOrt": "src/modules/zeitbefund/repository.js:1253",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -21925,7 +21925,7 @@
      "porte": "zeitbefundRepository.qualifizierungZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1230",
+     "zeile": "src/modules/zeitbefund/repository.js:1254",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
@@ -21960,9 +21960,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizierungZuruecknehmen (src/modules/zeitbefund/repository.js:1229)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizierungZuruecknehmen (src/modules/zeitbefund/repository.js:1253)",
    "tor": "zeitbefundRepository.qualifizierungZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1229",
+   "torOrt": "src/modules/zeitbefund/repository.js:1253",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -22001,7 +22001,7 @@
      "porte": "zeitbefundRepository.qualifizierungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1406",
+     "zeile": "src/modules/zeitbefund/repository.js:1430",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben",
@@ -22048,9 +22048,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizierungZuruecknehmen (src/modules/zeitbefund/repository.js:1229)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizierungZuruecknehmen (src/modules/zeitbefund/repository.js:1253)",
    "tor": "zeitbefundRepository.qualifizierungZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1229",
+   "torOrt": "src/modules/zeitbefund/repository.js:1253",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -22108,7 +22108,7 @@
      "porte": "zeitbefundRepository.qualifizierungZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:221",
+     "zeile": "src/modules/zeitbefund/repository.js:226",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -23753,9 +23753,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1795)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1746",
+   "torOrt": "src/modules/fuhrpark/repository.js:1795",
    "eingabe": {
     "maId": "m10",
     "maName": "Mitarbeiter 10",
@@ -24092,9 +24092,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
+   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:205)",
    "tor": "aktenRepository.punktGeprueft",
-   "torOrt": "src/modules/projekte/repository.js:204",
+   "torOrt": "src/modules/projekte/repository.js:205",
    "eingabe": {
     "akteNr": "AKTE-2026-0001",
     "punkt": "A.2.1",
@@ -24173,9 +24173,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:376)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:378)",
    "tor": "projekteRepository.aendern",
-   "torOrt": "src/modules/projekte/repository.js:376",
+   "torOrt": "src/modules/projekte/repository.js:378",
    "eingabe": {
     "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
@@ -24267,9 +24267,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:606)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:608)",
    "tor": "projekteRepository.katalogSetzen",
-   "torOrt": "src/modules/projekte/repository.js:606",
+   "torOrt": "src/modules/projekte/repository.js:608",
    "eingabe": {
     "kunde": "AVG Karlsruhe",
     "code": "250",
@@ -25454,9 +25454,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1753)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1802)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1753",
+   "torOrt": "src/modules/fuhrpark/repository.js:1802",
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "erledigt"

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-17T19:13:34.642Z",
+ "erzeugtAm": "2026-11-17T21:20:05.345Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8036
+   "gestes": 8078
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,16 +27,16 @@
   "liens": 5586,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8036,
-  "gestesPorteurs": 5990,
-  "liensOuverts": 5524,
+  "gestes": 8078,
+  "gestesPorteurs": 6029,
+  "liensOuverts": 5586,
   "liensFermes": 961,
-  "liensSansGeste": 62,
-  "portesSansGeste": 7,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
   "portesEcriture": 611,
   "chaines": 17,
   "portesCiteesInconnues": 54,
-  "lectures": 14074,
+  "lectures": 14134,
   "ancresIntrouvables": 213
  },
  "parJour": {
@@ -442,6 +442,48 @@
      ]
     },
     {
+     "id": "2026-11-26|einsatzleiter|ohne-grund|projektierungRepository.loeschen#kontrolle",
+     "tor": "projektierungRepository.loeschen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
+      "lien:projektierungRepository.loeschen>tabelle:app_state",
+      "lien:projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.loeschen>tabelle:papierkorb",
+      "lien:projektierungRepository.loeschen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.loeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|einsatzleiter|ohne-grund|projektierungRepository.regelwerkSpeichern#kontrolle",
+     "tor": "projektierungRepository.regelwerkSpeichern",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|einsatzleiter|ohne-grund|projektierungRepository.regelwerkZuruecksetzen#kontrolle",
+     "tor": "projektierungRepository.regelwerkZuruecksetzen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-26|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
      "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
      "akteur": "einsatzleiter",
@@ -609,6 +651,20 @@
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:papierkorb",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:rechte_katalog",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|einsatzleiter|ohne-r2|projektierungRepository.indexNeuAufbauen#kontrolle",
+     "tor": "projektierungRepository.indexNeuAufbauen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:role_permissions"
      ]
     },
     {
@@ -1197,6 +1253,76 @@
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:papierkorb",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:rechte_katalog",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|einsatzleiter|passage|projektierungRepository.indexNeuAufbauen#kontrolle",
+     "tor": "projektierungRepository.indexNeuAufbauen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|einsatzleiter|passage|projektierungRepository.loeschen#kontrolle",
+     "tor": "projektierungRepository.loeschen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
+      "lien:projektierungRepository.loeschen>tabelle:app_state",
+      "lien:projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.loeschen>tabelle:papierkorb",
+      "lien:projektierungRepository.loeschen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.loeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|einsatzleiter|passage|projektierungRepository.regelwerkSpeichern#kontrolle",
+     "tor": "projektierungRepository.regelwerkSpeichern",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|einsatzleiter|passage|projektierungRepository.regelwerkZuruecksetzen#kontrolle",
+     "tor": "projektierungRepository.regelwerkZuruecksetzen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|einsatzleiter|passage|projektierungRepository.speichern#kontrolle",
+     "tor": "projektierungRepository.speichern",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.speichern>tabelle:app_state",
+      "lien:projektierungRepository.speichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.speichern>tabelle:papierkorb",
+      "lien:projektierungRepository.speichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.speichern>tabelle:role_permissions"
      ]
     },
     {
@@ -3348,6 +3474,76 @@
       "lien:projekteRepository.nachtragStatus>tabelle:papierkorb",
       "lien:projekteRepository.nachtragStatus>tabelle:rechte_katalog",
       "lien:projekteRepository.nachtragStatus>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|projektierungRepository.indexNeuAufbauen#kontrolle",
+     "tor": "projektierungRepository.indexNeuAufbauen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|projektierungRepository.loeschen#kontrolle",
+     "tor": "projektierungRepository.loeschen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
+      "lien:projektierungRepository.loeschen>tabelle:app_state",
+      "lien:projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.loeschen>tabelle:papierkorb",
+      "lien:projektierungRepository.loeschen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.loeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|projektierungRepository.regelwerkSpeichern#kontrolle",
+     "tor": "projektierungRepository.regelwerkSpeichern",
+     "akteur": "gf",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|projektierungRepository.regelwerkZuruecksetzen#kontrolle",
+     "tor": "projektierungRepository.regelwerkZuruecksetzen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|projektierungRepository.speichern#kontrolle",
+     "tor": "projektierungRepository.speichern",
+     "akteur": "gf",
+     "deckt": [
+      "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.speichern>tabelle:app_state",
+      "lien:projektierungRepository.speichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.speichern>tabelle:papierkorb",
+      "lien:projektierungRepository.speichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.speichern>tabelle:role_permissions"
      ]
     },
     {
@@ -9705,6 +9901,76 @@
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:papierkorb",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:rechte_katalog",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|statistiker|falscher-akteur|projektierungRepository.indexNeuAufbauen#kontrolle",
+     "tor": "projektierungRepository.indexNeuAufbauen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|statistiker|falscher-akteur|projektierungRepository.loeschen#kontrolle",
+     "tor": "projektierungRepository.loeschen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
+      "lien:projektierungRepository.loeschen>tabelle:app_state",
+      "lien:projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.loeschen>tabelle:papierkorb",
+      "lien:projektierungRepository.loeschen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.loeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|statistiker|falscher-akteur|projektierungRepository.regelwerkSpeichern#kontrolle",
+     "tor": "projektierungRepository.regelwerkSpeichern",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|statistiker|falscher-akteur|projektierungRepository.regelwerkZuruecksetzen#kontrolle",
+     "tor": "projektierungRepository.regelwerkZuruecksetzen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|statistiker|falscher-akteur|projektierungRepository.speichern#kontrolle",
+     "tor": "projektierungRepository.speichern",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.speichern>tabelle:app_state",
+      "lien:projektierungRepository.speichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.speichern>tabelle:papierkorb",
+      "lien:projektierungRepository.speichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.speichern>tabelle:role_permissions"
      ]
     },
     {
@@ -16898,6 +17164,41 @@
     "projekteRepository.nachtragStatus>tabelle:papierkorb",
     "projekteRepository.nachtragStatus>tabelle:rechte_katalog",
     "projekteRepository.nachtragStatus>tabelle:role_permissions",
+    "projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+    "projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+    "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+    "projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+    "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+    "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+    "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>kv:state:eventlog",
+    "projektierungRepository.loeschen>lokal:verlauf:offen",
+    "projektierungRepository.loeschen>tabelle:app_state",
+    "projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+    "projektierungRepository.loeschen>tabelle:papierkorb",
+    "projektierungRepository.loeschen>tabelle:rechte_katalog",
+    "projektierungRepository.loeschen>tabelle:role_permissions",
+    "projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+    "projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+    "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+    "projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+    "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
+    "projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+    "projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>kv:state:eventlog",
+    "projektierungRepository.speichern>lokal:verlauf:offen",
+    "projektierungRepository.speichern>tabelle:app_state",
+    "projektierungRepository.speichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.speichern>tabelle:papierkorb",
+    "projektierungRepository.speichern>tabelle:rechte_katalog",
+    "projektierungRepository.speichern>tabelle:role_permissions",
     "qmFreigabeRepository.freigabeErteilen>kv:state:eventlog",
     "qmFreigabeRepository.freigabeErteilen>kv:state:notifv2",
     "qmFreigabeRepository.freigabeErteilen>kv:state:qm_freigaben",
@@ -28010,6 +28311,76 @@
      ]
     },
     {
+     "id": "2026-11-28|einsatzleiter|recht-entzogen|projektierungRepository.indexNeuAufbauen#kontrolle",
+     "tor": "projektierungRepository.indexNeuAufbauen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|recht-entzogen|projektierungRepository.loeschen#kontrolle",
+     "tor": "projektierungRepository.loeschen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
+      "lien:projektierungRepository.loeschen>tabelle:app_state",
+      "lien:projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.loeschen>tabelle:papierkorb",
+      "lien:projektierungRepository.loeschen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.loeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|recht-entzogen|projektierungRepository.regelwerkSpeichern#kontrolle",
+     "tor": "projektierungRepository.regelwerkSpeichern",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|recht-entzogen|projektierungRepository.regelwerkZuruecksetzen#kontrolle",
+     "tor": "projektierungRepository.regelwerkZuruecksetzen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|einsatzleiter|recht-entzogen|projektierungRepository.speichern#kontrolle",
+     "tor": "projektierungRepository.speichern",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.speichern>tabelle:app_state",
+      "lien:projektierungRepository.speichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.speichern>tabelle:papierkorb",
+      "lien:projektierungRepository.speichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.speichern>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-28|einsatzleiter|rueckweg|notationRepository.ereignisEntscheiden#kontrolle",
      "tor": "notationRepository.bewertungZuruecknehmen",
      "akteur": "einsatzleiter",
@@ -30782,24 +31153,6 @@
       "lien:kraftstoffRepository.aufrechnungFreischalten>tabelle:papierkorb",
       "lien:kraftstoffRepository.aufrechnungFreischalten>tabelle:rechte_katalog",
       "lien:kraftstoffRepository.aufrechnungFreischalten>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle",
-     "tor": "kraftstoffRepository.chatSenden",
-     "akteur": "kraftstoff",
-     "deckt": [
-      "lien:kraftstoffRepository.chatSenden>kv:state:eventlog",
-      "lien:kraftstoffRepository.chatSenden>kv:state:fuelreq",
-      "lien:kraftstoffRepository.chatSenden>kv:state:notifv2",
-      "lien:kraftstoffRepository.chatSenden>lokal:josan.glocke.warteschlange",
-      "lien:kraftstoffRepository.chatSenden>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.chatSenden>tabelle:app_state",
-      "lien:kraftstoffRepository.chatSenden>tabelle:kv_dateien_stand",
-      "lien:kraftstoffRepository.chatSenden>tabelle:notifications",
-      "lien:kraftstoffRepository.chatSenden>tabelle:papierkorb",
-      "lien:kraftstoffRepository.chatSenden>tabelle:rechte_katalog",
-      "lien:kraftstoffRepository.chatSenden>tabelle:role_permissions"
      ]
     },
     {
@@ -40268,6 +40621,41 @@
     "projekteRepository.varianteVerwerfen>tabelle:papierkorb",
     "projekteRepository.varianteVerwerfen>tabelle:rechte_katalog",
     "projekteRepository.varianteVerwerfen>tabelle:role_permissions",
+    "projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+    "projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+    "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+    "projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+    "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+    "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+    "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>kv:state:eventlog",
+    "projektierungRepository.loeschen>lokal:verlauf:offen",
+    "projektierungRepository.loeschen>tabelle:app_state",
+    "projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+    "projektierungRepository.loeschen>tabelle:papierkorb",
+    "projektierungRepository.loeschen>tabelle:rechte_katalog",
+    "projektierungRepository.loeschen>tabelle:role_permissions",
+    "projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+    "projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+    "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+    "projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+    "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
+    "projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+    "projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>kv:state:eventlog",
+    "projektierungRepository.speichern>lokal:verlauf:offen",
+    "projektierungRepository.speichern>tabelle:app_state",
+    "projektierungRepository.speichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.speichern>tabelle:papierkorb",
+    "projektierungRepository.speichern>tabelle:rechte_katalog",
+    "projektierungRepository.speichern>tabelle:role_permissions",
     "rechnungRepository.bestaetigen>kv:state:eventlog",
     "rechnungRepository.bestaetigen>kv:state:notifv2",
     "rechnungRepository.bestaetigen>kv:state:rechnungzuordnung",
@@ -42318,119 +42706,6 @@
      ]
     },
     {
-     "id": "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
-     "tor": "durchfuehrungRepository.alleDurchgefuehrt",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:durchfuehrung",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:eventlog",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaft",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaften",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:notation",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:notifv2",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>lokal:josan.glocke.warteschlange",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>lokal:v2:boot_auto_neu_laden",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>lokal:v2:schalter_gemerkt",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>lokal:verlauf:offen",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:app_state",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:kv_dateien_stand",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:notifications",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:papierkorb",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:rechte_katalog",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle",
-     "tor": "durchfuehrungRepository.sakraMeldung",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:durchfuehrungRepository.sakraMeldung>kv:state:eventlog",
-      "lien:durchfuehrungRepository.sakraMeldung>lokal:verlauf:offen",
-      "lien:durchfuehrungRepository.sakraMeldung>tabelle:app_state",
-      "lien:durchfuehrungRepository.sakraMeldung>tabelle:kv_dateien_stand",
-      "lien:durchfuehrungRepository.sakraMeldung>tabelle:papierkorb",
-      "lien:durchfuehrungRepository.sakraMeldung>tabelle:rechte_katalog",
-      "lien:durchfuehrungRepository.sakraMeldung>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.setzen#kontrolle",
-     "tor": "durchfuehrungRepository.setzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:durchfuehrungRepository.setzen>kv:state:durchfuehrung",
-      "lien:durchfuehrungRepository.setzen>kv:state:eventlog",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
-      "lien:durchfuehrungRepository.setzen>kv:state:notation",
-      "lien:durchfuehrungRepository.setzen>kv:state:notifv2",
-      "lien:durchfuehrungRepository.setzen>lokal:josan.glocke.warteschlange",
-      "lien:durchfuehrungRepository.setzen>lokal:v2:boot_auto_neu_laden",
-      "lien:durchfuehrungRepository.setzen>lokal:v2:schalter_gemerkt",
-      "lien:durchfuehrungRepository.setzen>lokal:verlauf:offen",
-      "lien:durchfuehrungRepository.setzen>tabelle:app_state",
-      "lien:durchfuehrungRepository.setzen>tabelle:kv_dateien_stand",
-      "lien:durchfuehrungRepository.setzen>tabelle:notifications",
-      "lien:durchfuehrungRepository.setzen>tabelle:papierkorb",
-      "lien:durchfuehrungRepository.setzen>tabelle:rechte_katalog",
-      "lien:durchfuehrungRepository.setzen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-29|einsatzleiter|recht-entzogen|klaerungRepository.antworten#kontrolle",
-     "tor": "klaerungRepository.antworten",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:klaerungRepository.antworten>kv:state:eventlog",
-      "lien:klaerungRepository.antworten>kv:state:lnklaerung",
-      "lien:klaerungRepository.antworten>kv:state:notifv2",
-      "lien:klaerungRepository.antworten>lokal:josan.glocke.warteschlange",
-      "lien:klaerungRepository.antworten>lokal:verlauf:offen",
-      "lien:klaerungRepository.antworten>tabelle:app_state",
-      "lien:klaerungRepository.antworten>tabelle:kv_dateien_stand",
-      "lien:klaerungRepository.antworten>tabelle:notifications",
-      "lien:klaerungRepository.antworten>tabelle:papierkorb",
-      "lien:klaerungRepository.antworten>tabelle:rechte_katalog",
-      "lien:klaerungRepository.antworten>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-29|einsatzleiter|recht-entzogen|kontrolleRepository.setzen#kontrolle",
-     "tor": "kontrolleRepository.setzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
-      "lien:kontrolleRepository.setzen>kv:state:eventlog",
-      "lien:kontrolleRepository.setzen>lokal:v2:boot_auto_neu_laden",
-      "lien:kontrolleRepository.setzen>lokal:v2:schalter_gemerkt",
-      "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
-      "lien:kontrolleRepository.setzen>tabelle:app_state",
-      "lien:kontrolleRepository.setzen>tabelle:kv_dateien_stand",
-      "lien:kontrolleRepository.setzen>tabelle:papierkorb",
-      "lien:kontrolleRepository.setzen>tabelle:rechte_katalog",
-      "lien:kontrolleRepository.setzen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-29|einsatzleiter|recht-entzogen|lohnKlaerungRepository.antworten#kontrolle",
-     "tor": "lohnKlaerungRepository.antworten",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:lohnKlaerungRepository.antworten>kv:state:eventlog",
-      "lien:lohnKlaerungRepository.antworten>kv:state:lohnklaerung",
-      "lien:lohnKlaerungRepository.antworten>kv:state:notifv2",
-      "lien:lohnKlaerungRepository.antworten>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.antworten>lokal:verlauf:offen",
-      "lien:lohnKlaerungRepository.antworten>tabelle:app_state",
-      "lien:lohnKlaerungRepository.antworten>tabelle:kv_dateien_stand",
-      "lien:lohnKlaerungRepository.antworten>tabelle:notifications",
-      "lien:lohnKlaerungRepository.antworten>tabelle:papierkorb",
-      "lien:lohnKlaerungRepository.antworten>tabelle:rechte_katalog",
-      "lien:lohnKlaerungRepository.antworten>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.abwesenheitAbgleichen#kontrolle",
      "tor": "rueckRepository.abwesenheitAbgleichen",
      "akteur": "einsatzleiter",
@@ -43716,6 +43991,26 @@
      ]
     },
     {
+     "id": "2026-11-29|gf|veraltet|lnDrehenRepository.lnDrehen#kontrolle",
+     "tor": "lnDrehenRepository.lnDrehen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:lnDrehenRepository.lnDrehen>kv:file:*",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:eventlog",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:fileindex",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:ln",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:boot_auto_neu_laden",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:schalter_gemerkt",
+      "lien:lnDrehenRepository.lnDrehen>lokal:verlauf:offen",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:app_state",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:kv_dateien_stand",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:leistungsnachweise",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:papierkorb",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:rechte_katalog",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-29|gf|veraltet|lnManagementRepository.alsErhalten#kontrolle",
      "tor": "lnManagementRepository.alsErhalten",
      "akteur": "gf",
@@ -44635,6 +44930,26 @@
      "akteur": "lnb",
      "deckt": [
       "lien:lnAnfrageRepository.erledigen>kv:state:lnanfragen"
+     ]
+    },
+    {
+     "id": "2026-11-29|lnb|passage|lnDrehenRepository.lnDrehen#kontrolle",
+     "tor": "lnDrehenRepository.lnDrehen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:lnDrehenRepository.lnDrehen>kv:file:*",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:eventlog",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:fileindex",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:ln",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:boot_auto_neu_laden",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:schalter_gemerkt",
+      "lien:lnDrehenRepository.lnDrehen>lokal:verlauf:offen",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:app_state",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:kv_dateien_stand",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:leistungsnachweise",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:papierkorb",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:rechte_katalog",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:role_permissions"
      ]
     },
     {
@@ -46157,6 +46472,26 @@
       "lien:lnAnfrageRepository.anfordern>kv:state:lnanfragen",
       "lien:lnAnfrageRepository.anfordern>kv:state:notifv2",
       "lien:lnAnfrageRepository.anfordern>lokal:josan.glocke.warteschlange"
+     ]
+    },
+    {
+     "id": "2026-11-29|qm|falscher-akteur|lnDrehenRepository.lnDrehen#kontrolle",
+     "tor": "lnDrehenRepository.lnDrehen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:lnDrehenRepository.lnDrehen>kv:file:*",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:eventlog",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:fileindex",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:ln",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:boot_auto_neu_laden",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:schalter_gemerkt",
+      "lien:lnDrehenRepository.lnDrehen>lokal:verlauf:offen",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:app_state",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:kv_dateien_stand",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:leistungsnachweise",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:papierkorb",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:rechte_katalog",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:role_permissions"
      ]
     },
     {
@@ -51658,16 +51993,6 @@
     "klaerungRepository.antworten>tabelle:papierkorb",
     "klaerungRepository.antworten>tabelle:rechte_katalog",
     "klaerungRepository.antworten>tabelle:role_permissions",
-    "kontrolleRepository.setzen>kv:state:elkontrolle",
-    "kontrolleRepository.setzen>kv:state:eventlog",
-    "kontrolleRepository.setzen>lokal:v2:boot_auto_neu_laden",
-    "kontrolleRepository.setzen>lokal:v2:schalter_gemerkt",
-    "kontrolleRepository.setzen>lokal:verlauf:offen",
-    "kontrolleRepository.setzen>tabelle:app_state",
-    "kontrolleRepository.setzen>tabelle:kv_dateien_stand",
-    "kontrolleRepository.setzen>tabelle:papierkorb",
-    "kontrolleRepository.setzen>tabelle:rechte_katalog",
-    "kontrolleRepository.setzen>tabelle:role_permissions",
     "koordinationRepository.berichtAlsGelesen>kv:state:eventlog",
     "koordinationRepository.berichtAlsGelesen>kv:state:koordination",
     "koordinationRepository.berichtAlsGelesen>kv:state:notifv2",
@@ -51943,6 +52268,19 @@
     "lnAnfrageRepository.anfordern>kv:state:notifv2",
     "lnAnfrageRepository.anfordern>lokal:josan.glocke.warteschlange",
     "lnAnfrageRepository.erledigen>kv:state:lnanfragen",
+    "lnDrehenRepository.lnDrehen>kv:file:*",
+    "lnDrehenRepository.lnDrehen>kv:state:eventlog",
+    "lnDrehenRepository.lnDrehen>kv:state:fileindex",
+    "lnDrehenRepository.lnDrehen>kv:state:ln",
+    "lnDrehenRepository.lnDrehen>lokal:v2:boot_auto_neu_laden",
+    "lnDrehenRepository.lnDrehen>lokal:v2:schalter_gemerkt",
+    "lnDrehenRepository.lnDrehen>lokal:verlauf:offen",
+    "lnDrehenRepository.lnDrehen>tabelle:app_state",
+    "lnDrehenRepository.lnDrehen>tabelle:kv_dateien_stand",
+    "lnDrehenRepository.lnDrehen>tabelle:leistungsnachweise",
+    "lnDrehenRepository.lnDrehen>tabelle:papierkorb",
+    "lnDrehenRepository.lnDrehen>tabelle:rechte_katalog",
+    "lnDrehenRepository.lnDrehen>tabelle:role_permissions",
     "lnManagementRepository.akzeptanzZuruecknehmen>kv:state:eventlog",
     "lnManagementRepository.akzeptanzZuruecknehmen>kv:state:ln",
     "lnManagementRepository.akzeptanzZuruecknehmen>kv:state:notifv2",
@@ -76752,6 +77090,140 @@
      ]
     },
     {
+     "id": "2026-12-03|einsatzleiter|recht-entzogen|bestaetigungRepository.antwortDurchIstzeit#kontrolle",
+     "tor": "bestaetigungRepository.antwortDurchIstzeit",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:conf2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:eventlog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:notifv2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:josan.glocke.warteschlange",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:boot_auto_neu_laden",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:schalter_gemerkt",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:verlauf:offen",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:app_state",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:kv_dateien_stand",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:notifications",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:papierkorb",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:rechte_katalog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:role_permissions",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:tankbelege"
+     ]
+    },
+    {
+     "id": "2026-12-03|einsatzleiter|recht-entzogen|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+     "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:durchfuehrung",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:eventlog",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaft",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaften",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:notation",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:notifv2",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>lokal:josan.glocke.warteschlange",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>lokal:v2:boot_auto_neu_laden",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>lokal:v2:schalter_gemerkt",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>lokal:verlauf:offen",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:app_state",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:kv_dateien_stand",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:notifications",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:papierkorb",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:rechte_katalog",
+      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle",
+     "tor": "durchfuehrungRepository.sakraMeldung",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:durchfuehrungRepository.sakraMeldung>kv:state:eventlog",
+      "lien:durchfuehrungRepository.sakraMeldung>lokal:verlauf:offen",
+      "lien:durchfuehrungRepository.sakraMeldung>tabelle:app_state",
+      "lien:durchfuehrungRepository.sakraMeldung>tabelle:kv_dateien_stand",
+      "lien:durchfuehrungRepository.sakraMeldung>tabelle:papierkorb",
+      "lien:durchfuehrungRepository.sakraMeldung>tabelle:rechte_katalog",
+      "lien:durchfuehrungRepository.sakraMeldung>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|einsatzleiter|recht-entzogen|durchfuehrungRepository.setzen#kontrolle",
+     "tor": "durchfuehrungRepository.setzen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:durchfuehrungRepository.setzen>kv:state:durchfuehrung",
+      "lien:durchfuehrungRepository.setzen>kv:state:eventlog",
+      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
+      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
+      "lien:durchfuehrungRepository.setzen>kv:state:notation",
+      "lien:durchfuehrungRepository.setzen>kv:state:notifv2",
+      "lien:durchfuehrungRepository.setzen>lokal:josan.glocke.warteschlange",
+      "lien:durchfuehrungRepository.setzen>lokal:v2:boot_auto_neu_laden",
+      "lien:durchfuehrungRepository.setzen>lokal:v2:schalter_gemerkt",
+      "lien:durchfuehrungRepository.setzen>lokal:verlauf:offen",
+      "lien:durchfuehrungRepository.setzen>tabelle:app_state",
+      "lien:durchfuehrungRepository.setzen>tabelle:kv_dateien_stand",
+      "lien:durchfuehrungRepository.setzen>tabelle:notifications",
+      "lien:durchfuehrungRepository.setzen>tabelle:papierkorb",
+      "lien:durchfuehrungRepository.setzen>tabelle:rechte_katalog",
+      "lien:durchfuehrungRepository.setzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|einsatzleiter|recht-entzogen|klaerungRepository.antworten#kontrolle",
+     "tor": "klaerungRepository.antworten",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:klaerungRepository.antworten>kv:state:eventlog",
+      "lien:klaerungRepository.antworten>kv:state:lnklaerung",
+      "lien:klaerungRepository.antworten>kv:state:notifv2",
+      "lien:klaerungRepository.antworten>lokal:josan.glocke.warteschlange",
+      "lien:klaerungRepository.antworten>lokal:verlauf:offen",
+      "lien:klaerungRepository.antworten>tabelle:app_state",
+      "lien:klaerungRepository.antworten>tabelle:kv_dateien_stand",
+      "lien:klaerungRepository.antworten>tabelle:notifications",
+      "lien:klaerungRepository.antworten>tabelle:papierkorb",
+      "lien:klaerungRepository.antworten>tabelle:rechte_katalog",
+      "lien:klaerungRepository.antworten>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|einsatzleiter|recht-entzogen|kontrolleRepository.setzen#kontrolle",
+     "tor": "kontrolleRepository.setzen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
+      "lien:kontrolleRepository.setzen>kv:state:eventlog",
+      "lien:kontrolleRepository.setzen>lokal:v2:boot_auto_neu_laden",
+      "lien:kontrolleRepository.setzen>lokal:v2:schalter_gemerkt",
+      "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
+      "lien:kontrolleRepository.setzen>tabelle:app_state",
+      "lien:kontrolleRepository.setzen>tabelle:kv_dateien_stand",
+      "lien:kontrolleRepository.setzen>tabelle:papierkorb",
+      "lien:kontrolleRepository.setzen>tabelle:rechte_katalog",
+      "lien:kontrolleRepository.setzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|einsatzleiter|recht-entzogen|lohnKlaerungRepository.antworten#kontrolle",
+     "tor": "lohnKlaerungRepository.antworten",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:lohnKlaerungRepository.antworten>kv:state:eventlog",
+      "lien:lohnKlaerungRepository.antworten>kv:state:lohnklaerung",
+      "lien:lohnKlaerungRepository.antworten>kv:state:notifv2",
+      "lien:lohnKlaerungRepository.antworten>lokal:josan.glocke.warteschlange",
+      "lien:lohnKlaerungRepository.antworten>lokal:verlauf:offen",
+      "lien:lohnKlaerungRepository.antworten>tabelle:app_state",
+      "lien:lohnKlaerungRepository.antworten>tabelle:kv_dateien_stand",
+      "lien:lohnKlaerungRepository.antworten>tabelle:notifications",
+      "lien:lohnKlaerungRepository.antworten>tabelle:papierkorb",
+      "lien:lohnKlaerungRepository.antworten>tabelle:rechte_katalog",
+      "lien:lohnKlaerungRepository.antworten>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-03|einsatzleiter|vorab-november|wr-vt2609-k4-erfassen-5#kontrolle",
      "tor": "rueckRepository.erfassen",
      "akteur": "einsatzleiter",
@@ -77337,6 +77809,27 @@
       "lien:abschlussRepository.schliessen>tabelle:papierkorb",
       "lien:abschlussRepository.schliessen>tabelle:rechte_katalog",
       "lien:abschlussRepository.schliessen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|veraltet|bestaetigungRepository.antwortDurchIstzeit#kontrolle",
+     "tor": "bestaetigungRepository.antwortDurchIstzeit",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:conf2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:eventlog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:notifv2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:josan.glocke.warteschlange",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:boot_auto_neu_laden",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:schalter_gemerkt",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:verlauf:offen",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:app_state",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:kv_dateien_stand",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:notifications",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:papierkorb",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:rechte_katalog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:role_permissions",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:tankbelege"
      ]
     },
     {
@@ -79322,6 +79815,27 @@
      ]
     },
     {
+     "id": "2026-12-03|lohn|ohne-grund|bestaetigungRepository.antwortDurchIstzeit#kontrolle",
+     "tor": "bestaetigungRepository.antwortDurchIstzeit",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:conf2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:eventlog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:notifv2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:josan.glocke.warteschlange",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:boot_auto_neu_laden",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:schalter_gemerkt",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:verlauf:offen",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:app_state",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:kv_dateien_stand",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:notifications",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:papierkorb",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:rechte_katalog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:role_permissions",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:tankbelege"
+     ]
+    },
+    {
      "id": "2026-12-03|lohn|ohne-grund|lohnRepository.konditionenZuruecknehmen#kontrolle",
      "tor": "lohnRepository.konditionenZuruecknehmen",
      "akteur": "lohn",
@@ -79416,6 +79930,27 @@
       "lien:abschlussRepository.schliessen>tabelle:papierkorb",
       "lien:abschlussRepository.schliessen>tabelle:rechte_katalog",
       "lien:abschlussRepository.schliessen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|passage|bestaetigungRepository.antwortDurchIstzeit#kontrolle",
+     "tor": "bestaetigungRepository.antwortDurchIstzeit",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:conf2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:eventlog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:notifv2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:josan.glocke.warteschlange",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:boot_auto_neu_laden",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:schalter_gemerkt",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:verlauf:offen",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:app_state",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:kv_dateien_stand",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:notifications",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:papierkorb",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:rechte_katalog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:role_permissions",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:tankbelege"
      ]
     },
     {
@@ -80511,6 +81046,27 @@
       "lien:abschlussRepository.schliessen>tabelle:papierkorb",
       "lien:abschlussRepository.schliessen>tabelle:rechte_katalog",
       "lien:abschlussRepository.schliessen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|qm|falscher-akteur|bestaetigungRepository.antwortDurchIstzeit#kontrolle",
+     "tor": "bestaetigungRepository.antwortDurchIstzeit",
+     "akteur": "qm",
+     "deckt": [
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:conf2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:eventlog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:notifv2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:josan.glocke.warteschlange",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:boot_auto_neu_laden",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:schalter_gemerkt",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:verlauf:offen",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:app_state",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:kv_dateien_stand",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:notifications",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:papierkorb",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:rechte_katalog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:role_permissions",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:tankbelege"
      ]
     },
     {
@@ -84449,6 +85005,20 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwortDurchIstzeit>kv:state:conf2",
+    "bestaetigungRepository.antwortDurchIstzeit>kv:state:eventlog",
+    "bestaetigungRepository.antwortDurchIstzeit>kv:state:notifv2",
+    "bestaetigungRepository.antwortDurchIstzeit>lokal:josan.glocke.warteschlange",
+    "bestaetigungRepository.antwortDurchIstzeit>lokal:v2:boot_auto_neu_laden",
+    "bestaetigungRepository.antwortDurchIstzeit>lokal:v2:schalter_gemerkt",
+    "bestaetigungRepository.antwortDurchIstzeit>lokal:verlauf:offen",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:app_state",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:kv_dateien_stand",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:notifications",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:papierkorb",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:rechte_katalog",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:role_permissions",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:tankbelege",
     "bueroRepository.bearbeiten>kv:state:buero",
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
@@ -84616,6 +85186,13 @@
     "durchfuehrungRepository.alleDurchgefuehrt>tabelle:papierkorb",
     "durchfuehrungRepository.alleDurchgefuehrt>tabelle:rechte_katalog",
     "durchfuehrungRepository.alleDurchgefuehrt>tabelle:role_permissions",
+    "durchfuehrungRepository.sakraMeldung>kv:state:eventlog",
+    "durchfuehrungRepository.sakraMeldung>lokal:verlauf:offen",
+    "durchfuehrungRepository.sakraMeldung>tabelle:app_state",
+    "durchfuehrungRepository.sakraMeldung>tabelle:kv_dateien_stand",
+    "durchfuehrungRepository.sakraMeldung>tabelle:papierkorb",
+    "durchfuehrungRepository.sakraMeldung>tabelle:rechte_katalog",
+    "durchfuehrungRepository.sakraMeldung>tabelle:role_permissions",
     "durchfuehrungRepository.setzen>kv:state:durchfuehrung",
     "durchfuehrungRepository.setzen>kv:state:eventlog",
     "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
@@ -85017,6 +85594,17 @@
     "kettenRepository.abbrechen>tabelle:papierkorb",
     "kettenRepository.abbrechen>tabelle:rechte_katalog",
     "kettenRepository.abbrechen>tabelle:role_permissions",
+    "klaerungRepository.antworten>kv:state:eventlog",
+    "klaerungRepository.antworten>kv:state:lnklaerung",
+    "klaerungRepository.antworten>kv:state:notifv2",
+    "klaerungRepository.antworten>lokal:josan.glocke.warteschlange",
+    "klaerungRepository.antworten>lokal:verlauf:offen",
+    "klaerungRepository.antworten>tabelle:app_state",
+    "klaerungRepository.antworten>tabelle:kv_dateien_stand",
+    "klaerungRepository.antworten>tabelle:notifications",
+    "klaerungRepository.antworten>tabelle:papierkorb",
+    "klaerungRepository.antworten>tabelle:rechte_katalog",
+    "klaerungRepository.antworten>tabelle:role_permissions",
     "kontrolleRepository.setzen>kv:state:elkontrolle",
     "kontrolleRepository.setzen>kv:state:eventlog",
     "kontrolleRepository.setzen>lokal:v2:boot_auto_neu_laden",
@@ -85608,6 +86196,17 @@
     "lohnKlaerungRepository.anlegen>tabelle:papierkorb",
     "lohnKlaerungRepository.anlegen>tabelle:rechte_katalog",
     "lohnKlaerungRepository.anlegen>tabelle:role_permissions",
+    "lohnKlaerungRepository.antworten>kv:state:eventlog",
+    "lohnKlaerungRepository.antworten>kv:state:lohnklaerung",
+    "lohnKlaerungRepository.antworten>kv:state:notifv2",
+    "lohnKlaerungRepository.antworten>lokal:josan.glocke.warteschlange",
+    "lohnKlaerungRepository.antworten>lokal:verlauf:offen",
+    "lohnKlaerungRepository.antworten>tabelle:app_state",
+    "lohnKlaerungRepository.antworten>tabelle:kv_dateien_stand",
+    "lohnKlaerungRepository.antworten>tabelle:notifications",
+    "lohnKlaerungRepository.antworten>tabelle:papierkorb",
+    "lohnKlaerungRepository.antworten>tabelle:rechte_katalog",
+    "lohnKlaerungRepository.antworten>tabelle:role_permissions",
     "lohnKlaerungRepository.fallVerwerfen>kv:state:eventlog",
     "lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
     "lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
@@ -88208,6 +88807,76 @@
      ]
     },
     {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|projektierungRepository.indexNeuAufbauen#kontrolle",
+     "tor": "projektierungRepository.indexNeuAufbauen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+      "lien:projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.indexNeuAufbauen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|projektierungRepository.loeschen#kontrolle",
+     "tor": "projektierungRepository.loeschen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.loeschen>kv:state:eventlog",
+      "lien:projektierungRepository.loeschen>lokal:verlauf:offen",
+      "lien:projektierungRepository.loeschen>tabelle:app_state",
+      "lien:projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.loeschen>tabelle:papierkorb",
+      "lien:projektierungRepository.loeschen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.loeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|projektierungRepository.regelwerkSpeichern#kontrolle",
+     "tor": "projektierungRepository.regelwerkSpeichern",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|projektierungRepository.regelwerkZuruecksetzen#kontrolle",
+     "tor": "projektierungRepository.regelwerkZuruecksetzen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+      "lien:projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|projektierungRepository.speichern#kontrolle",
+     "tor": "projektierungRepository.speichern",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:projektierungRepository.speichern>kv:state:eventlog",
+      "lien:projektierungRepository.speichern>lokal:verlauf:offen",
+      "lien:projektierungRepository.speichern>tabelle:app_state",
+      "lien:projektierungRepository.speichern>tabelle:kv_dateien_stand",
+      "lien:projektierungRepository.speichern>tabelle:papierkorb",
+      "lien:projektierungRepository.speichern>tabelle:rechte_katalog",
+      "lien:projektierungRepository.speichern>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.abwesenheitAbgleichen#kontrolle",
      "tor": "rueckRepository.abwesenheitAbgleichen",
      "akteur": "einsatzleiter",
@@ -89935,6 +90604,26 @@
      ]
     },
     {
+     "id": "2026-12-04|lnb|ohne-m2|lnDrehenRepository.lnDrehen#kontrolle",
+     "tor": "lnDrehenRepository.lnDrehen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:lnDrehenRepository.lnDrehen>kv:file:*",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:eventlog",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:fileindex",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:ln",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:boot_auto_neu_laden",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:schalter_gemerkt",
+      "lien:lnDrehenRepository.lnDrehen>lokal:verlauf:offen",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:app_state",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:kv_dateien_stand",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:leistungsnachweise",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:papierkorb",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:rechte_katalog",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.dateiLoeschen#kontrolle",
      "tor": "lnManagementRepository.dateiLoeschen",
      "akteur": "lnb",
@@ -90632,6 +91321,26 @@
      ]
     },
     {
+     "id": "2026-12-04|lnb|recht-entzogen|lnDrehenRepository.lnDrehen#kontrolle",
+     "tor": "lnDrehenRepository.lnDrehen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:lnDrehenRepository.lnDrehen>kv:file:*",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:eventlog",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:fileindex",
+      "lien:lnDrehenRepository.lnDrehen>kv:state:ln",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:boot_auto_neu_laden",
+      "lien:lnDrehenRepository.lnDrehen>lokal:v2:schalter_gemerkt",
+      "lien:lnDrehenRepository.lnDrehen>lokal:verlauf:offen",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:app_state",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:kv_dateien_stand",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:leistungsnachweise",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:papierkorb",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:rechte_katalog",
+      "lien:lnDrehenRepository.lnDrehen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-04|lnb|recht-entzogen|lnManagementRepository.boxManuellZuordnen#kontrolle",
      "tor": "lnManagementRepository.boxManuellZuordnen",
      "akteur": "lnb",
@@ -90879,6 +91588,27 @@
       "lien:abschlussRepository.schliessen>tabelle:papierkorb",
       "lien:abschlussRepository.schliessen>tabelle:rechte_katalog",
       "lien:abschlussRepository.schliessen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-04|lohn|ohne-m2|bestaetigungRepository.antwortDurchIstzeit#kontrolle",
+     "tor": "bestaetigungRepository.antwortDurchIstzeit",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:conf2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:eventlog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>kv:state:notifv2",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:josan.glocke.warteschlange",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:boot_auto_neu_laden",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:v2:schalter_gemerkt",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>lokal:verlauf:offen",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:app_state",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:kv_dateien_stand",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:notifications",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:papierkorb",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:rechte_katalog",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:role_permissions",
+      "lien:bestaetigungRepository.antwortDurchIstzeit>tabelle:tankbelege"
      ]
     },
     {
@@ -95824,6 +96554,20 @@
     "bestaetigungRepository.antwort>tabelle:rechte_katalog",
     "bestaetigungRepository.antwort>tabelle:role_permissions",
     "bestaetigungRepository.antwort>tabelle:tankbelege",
+    "bestaetigungRepository.antwortDurchIstzeit>kv:state:conf2",
+    "bestaetigungRepository.antwortDurchIstzeit>kv:state:eventlog",
+    "bestaetigungRepository.antwortDurchIstzeit>kv:state:notifv2",
+    "bestaetigungRepository.antwortDurchIstzeit>lokal:josan.glocke.warteschlange",
+    "bestaetigungRepository.antwortDurchIstzeit>lokal:v2:boot_auto_neu_laden",
+    "bestaetigungRepository.antwortDurchIstzeit>lokal:v2:schalter_gemerkt",
+    "bestaetigungRepository.antwortDurchIstzeit>lokal:verlauf:offen",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:app_state",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:kv_dateien_stand",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:notifications",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:papierkorb",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:rechte_katalog",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:role_permissions",
+    "bestaetigungRepository.antwortDurchIstzeit>tabelle:tankbelege",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
@@ -97324,6 +98068,19 @@
     "lnAnfrageRepository.anfordern>kv:state:notifv2",
     "lnAnfrageRepository.anfordern>lokal:josan.glocke.warteschlange",
     "lnAnfrageRepository.erledigen>kv:state:lnanfragen",
+    "lnDrehenRepository.lnDrehen>kv:file:*",
+    "lnDrehenRepository.lnDrehen>kv:state:eventlog",
+    "lnDrehenRepository.lnDrehen>kv:state:fileindex",
+    "lnDrehenRepository.lnDrehen>kv:state:ln",
+    "lnDrehenRepository.lnDrehen>lokal:v2:boot_auto_neu_laden",
+    "lnDrehenRepository.lnDrehen>lokal:v2:schalter_gemerkt",
+    "lnDrehenRepository.lnDrehen>lokal:verlauf:offen",
+    "lnDrehenRepository.lnDrehen>tabelle:app_state",
+    "lnDrehenRepository.lnDrehen>tabelle:kv_dateien_stand",
+    "lnDrehenRepository.lnDrehen>tabelle:leistungsnachweise",
+    "lnDrehenRepository.lnDrehen>tabelle:papierkorb",
+    "lnDrehenRepository.lnDrehen>tabelle:rechte_katalog",
+    "lnDrehenRepository.lnDrehen>tabelle:role_permissions",
     "lnManagementRepository.boxManuellZuordnen>kv:state:eventlog",
     "lnManagementRepository.boxManuellZuordnen>kv:state:ln",
     "lnManagementRepository.boxManuellZuordnen>lokal:verlauf:offen",
@@ -98013,6 +98770,41 @@
     "projekteRepository.varianteVerwerfen>tabelle:papierkorb",
     "projekteRepository.varianteVerwerfen>tabelle:rechte_katalog",
     "projekteRepository.varianteVerwerfen>tabelle:role_permissions",
+    "projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+    "projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+    "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+    "projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+    "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+    "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+    "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>kv:state:eventlog",
+    "projektierungRepository.loeschen>lokal:verlauf:offen",
+    "projektierungRepository.loeschen>tabelle:app_state",
+    "projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+    "projektierungRepository.loeschen>tabelle:papierkorb",
+    "projektierungRepository.loeschen>tabelle:rechte_katalog",
+    "projektierungRepository.loeschen>tabelle:role_permissions",
+    "projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+    "projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+    "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+    "projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+    "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
+    "projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+    "projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>kv:state:eventlog",
+    "projektierungRepository.speichern>lokal:verlauf:offen",
+    "projektierungRepository.speichern>tabelle:app_state",
+    "projektierungRepository.speichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.speichern>tabelle:papierkorb",
+    "projektierungRepository.speichern>tabelle:rechte_katalog",
+    "projektierungRepository.speichern>tabelle:role_permissions",
     "rechnungRepository.aufheben>kv:state:eventlog",
     "rechnungRepository.aufheben>kv:state:rechnungzuordnung",
     "rechnungRepository.aufheben>lokal:verlauf:offen",
@@ -127851,279 +128643,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "bestaetigungRepository.antwortDurchIstzeit",
-   "modul": "bestaetigung",
-   "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 355,
-   "profile": [
-    "master",
-    "gf",
-    "teamleiter",
-    "einsatzleiter",
-    "lohn",
-    "mitarbeiter"
-   ],
-   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
-   "liens": [
-    "bestaetigungRepository.antwortDurchIstzeit>kv:state:conf2",
-    "bestaetigungRepository.antwortDurchIstzeit>kv:state:eventlog",
-    "bestaetigungRepository.antwortDurchIstzeit>kv:state:notifv2",
-    "bestaetigungRepository.antwortDurchIstzeit>lokal:josan.glocke.warteschlange",
-    "bestaetigungRepository.antwortDurchIstzeit>lokal:v2:boot_auto_neu_laden",
-    "bestaetigungRepository.antwortDurchIstzeit>lokal:v2:schalter_gemerkt",
-    "bestaetigungRepository.antwortDurchIstzeit>lokal:verlauf:offen",
-    "bestaetigungRepository.antwortDurchIstzeit>tabelle:app_state",
-    "bestaetigungRepository.antwortDurchIstzeit>tabelle:kv_dateien_stand",
-    "bestaetigungRepository.antwortDurchIstzeit>tabelle:notifications",
-    "bestaetigungRepository.antwortDurchIstzeit>tabelle:papierkorb",
-    "bestaetigungRepository.antwortDurchIstzeit>tabelle:rechte_katalog",
-    "bestaetigungRepository.antwortDurchIstzeit>tabelle:role_permissions",
-    "bestaetigungRepository.antwortDurchIstzeit>tabelle:tankbelege"
-   ]
-  },
-  {
-   "porte": "lnDrehenRepository.lnDrehen",
-   "modul": "ln",
-   "datei": "src/modules/ln/lnDrehen.js",
-   "zeile": 74,
-   "profile": [],
-   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
-   "liens": [
-    "lnDrehenRepository.lnDrehen>kv:file:*",
-    "lnDrehenRepository.lnDrehen>kv:state:eventlog",
-    "lnDrehenRepository.lnDrehen>kv:state:fileindex",
-    "lnDrehenRepository.lnDrehen>kv:state:ln",
-    "lnDrehenRepository.lnDrehen>lokal:v2:boot_auto_neu_laden",
-    "lnDrehenRepository.lnDrehen>lokal:v2:schalter_gemerkt",
-    "lnDrehenRepository.lnDrehen>lokal:verlauf:offen",
-    "lnDrehenRepository.lnDrehen>tabelle:app_state",
-    "lnDrehenRepository.lnDrehen>tabelle:kv_dateien_stand",
-    "lnDrehenRepository.lnDrehen>tabelle:leistungsnachweise",
-    "lnDrehenRepository.lnDrehen>tabelle:papierkorb",
-    "lnDrehenRepository.lnDrehen>tabelle:rechte_katalog",
-    "lnDrehenRepository.lnDrehen>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "projektierungRepository.indexNeuAufbauen",
-   "modul": "projektierung",
-   "datei": "src/modules/projektierung/repository.js",
-   "zeile": 401,
-   "profile": [
-    "master",
-    "gf"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 654,
-     "ecran": "ProjektierungBereich",
-     "ansichten": [
-      "projekte"
-     ],
-     "ancres": [
-      "projektierung",
-      "projektierung-blatt",
-      "projektierung-blatt-zeile",
-      "projektierung-datei",
-      "projektierung-fa",
-      "projektierung-gespeichert"
-     ]
-    }
-   ],
-   "liens": [
-    "projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
-    "projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
-    "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
-    "projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
-    "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
-    "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
-    "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "projektierungRepository.loeschen",
-   "modul": "projektierung",
-   "datei": "src/modules/projektierung/repository.js",
-   "zeile": 366,
-   "profile": [
-    "master",
-    "gf"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 650,
-     "ecran": "ProjektierungBereich",
-     "ansichten": [
-      "projekte"
-     ],
-     "ancres": [
-      "projektierung",
-      "projektierung-blatt",
-      "projektierung-blatt-zeile",
-      "projektierung-datei",
-      "projektierung-fa",
-      "projektierung-gespeichert"
-     ]
-    }
-   ],
-   "liens": [
-    "projektierungRepository.loeschen>kv:state:eventlog",
-    "projektierungRepository.loeschen>lokal:verlauf:offen",
-    "projektierungRepository.loeschen>tabelle:app_state",
-    "projektierungRepository.loeschen>tabelle:kv_dateien_stand",
-    "projektierungRepository.loeschen>tabelle:papierkorb",
-    "projektierungRepository.loeschen>tabelle:rechte_katalog",
-    "projektierungRepository.loeschen>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "projektierungRepository.regelwerkSpeichern",
-   "modul": "projektierung",
-   "datei": "src/modules/projektierung/repository.js",
-   "zeile": 431,
-   "profile": [
-    "master",
-    "gf"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 663,
-     "ecran": "ProjektierungBereich",
-     "ansichten": [
-      "projekte"
-     ],
-     "ancres": [
-      "projektierung",
-      "projektierung-blatt",
-      "projektierung-blatt-zeile",
-      "projektierung-datei",
-      "projektierung-fa",
-      "projektierung-gespeichert"
-     ]
-    },
-    {
-     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 677,
-     "ecran": "ProjektierungBereich",
-     "ansichten": [
-      "projekte"
-     ],
-     "ancres": [
-      "projektierung",
-      "projektierung-blatt",
-      "projektierung-blatt-zeile",
-      "projektierung-datei",
-      "projektierung-fa",
-      "projektierung-gespeichert"
-     ]
-    },
-    {
-     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 684,
-     "ecran": "ProjektierungBereich",
-     "ansichten": [
-      "projekte"
-     ],
-     "ancres": [
-      "projektierung",
-      "projektierung-blatt",
-      "projektierung-blatt-zeile",
-      "projektierung-datei",
-      "projektierung-fa",
-      "projektierung-gespeichert"
-     ]
-    }
-   ],
-   "liens": [
-    "projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
-    "projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
-    "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
-    "projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
-    "projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
-    "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
-    "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "projektierungRepository.regelwerkZuruecksetzen",
-   "modul": "projektierung",
-   "datei": "src/modules/projektierung/repository.js",
-   "zeile": 458,
-   "profile": [
-    "master",
-    "gf"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 668,
-     "ecran": "ProjektierungBereich",
-     "ansichten": [
-      "projekte"
-     ],
-     "ancres": [
-      "projektierung",
-      "projektierung-blatt",
-      "projektierung-blatt-zeile",
-      "projektierung-datei",
-      "projektierung-fa",
-      "projektierung-gespeichert"
-     ]
-    }
-   ],
-   "liens": [
-    "projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
-    "projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
-    "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
-    "projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
-    "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
-    "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
-    "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "projektierungRepository.speichern",
-   "modul": "projektierung",
-   "datei": "src/modules/projektierung/repository.js",
-   "zeile": 310,
-   "profile": [
-    "master",
-    "gf"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 274,
-     "ecran": "ProjektierungBereich",
-     "ansichten": [
-      "projekte"
-     ],
-     "ancres": [
-      "projektierung",
-      "projektierung-blatt",
-      "projektierung-blatt-zeile",
-      "projektierung-datei",
-      "projektierung-fa",
-      "projektierung-gespeichert"
-     ]
-    }
-   ],
-   "liens": [
-    "projektierungRepository.speichern>kv:state:eventlog",
-    "projektierungRepository.speichern>lokal:verlauf:offen",
-    "projektierungRepository.speichern>tabelle:app_state",
-    "projektierungRepository.speichern>tabelle:kv_dateien_stand",
-    "projektierungRepository.speichern>tabelle:papierkorb",
-    "projektierungRepository.speichern>tabelle:rechte_katalog",
-    "projektierungRepository.speichern>tabelle:role_permissions"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
