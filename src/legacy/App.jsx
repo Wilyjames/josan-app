@@ -345,7 +345,7 @@ import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js
 // cellule, et l'aperçu qui précède toute écriture d'un classeur de Dispo. Ils
 // n'écrivent rien : ils rendent ce qu'ils ont fabriqué à cet appelant-ci, et
 // c'est ICI que passe la porte du plan.
-import SchichtDetail from "../modules/einsatzsteuerung/components/SchichtDetail.jsx";
+const SchichtDetail=faul(()=>import("../modules/einsatzsteuerung/components/SchichtDetail.jsx"));   /* L-PERF-C2 ② · T44 H5 : le détail d'une Schicht ne s'ouvre qu'au clic sur une cellule — il ne part plus dans le morceau d'entrée. Pur chargement différé : AUCUN interrupteur, aucun comportement ne change. `faul()` porte déjà sa barrière d'erreur et son <Suspense>, donc le point d'usage (l.12253) reste une balise nue — ⚠ ne rien envelopper autour, et ne pas « réaligner » cette ligne sur un import statique */
 // PHASE C · 29.09.2026 (clause 219) — le tourniquet des quatre écrans.
 // IMPORT DIRECT, et c'est voulu : il ne contient QUE l'abonnement à la porte,
 // et cet abonnement doit exister AVANT le premier clic — sinon le clic tombe
