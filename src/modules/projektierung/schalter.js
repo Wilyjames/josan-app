@@ -97,6 +97,17 @@ export function faNurAbschnitt1An() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_FA_NUR_ABSCHNITT1) === true; } catch { return false; }
 }
 
+/**
+ * Le Lageplan du 17.11.2026 (symboles de la maison, étiquettes sans chevauchement, plus de pose schématique,
+ * symboles posés dans le PDF, page du plan de voies tournée et agrandie, plan en deux rangées, taille à
+ * l'écran) : UNE clé pour tout, ÉTEINTE par défaut. Éteinte, l'écran et le PDF du Lageplan sont ceux d'avant,
+ * par le code d'avant gardé mot pour mot (lageplanVorher/) — dessin, PDF et écriture identiques.
+ */
+export const SCHALTER_LAGEPLAN_HAUS = "projektierung:lageplan_haus_1117";
+export function lageplanHausAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_LAGEPLAN_HAUS) === true; } catch { return false; }
+}
+
 export const SCHALTER_LAGEPLAN_BEHALTEN = "projektierung:lageplan_behalten";
 export function lageplanBehaltenAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_LAGEPLAN_BEHALTEN) === true; } catch { return false; }
