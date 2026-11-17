@@ -22,27 +22,27 @@
 //     au compte suit après leur fusion (voir le RENDU LOS-B1).
 // ============================================================
 import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { schalterAn } from "../../data/backendFlag.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { schalterAn } from "../../data/backendFlag.js"; import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js"; import { feiertageFuerJahr } from "../../lib/lohn.js";
 // 13.11.2026 · HOTFIX B5 — règle du propriétaire (11.11) : « l'app ne réduit rien ». Clé `lohn:urlaub_kuerzung_ausblenden` :
 // AUS (défaut) = la réduction au prorata ② s'affiche comme avant ; AN = le Lohn-Monat ne la montre plus. Rien n'est écrit.
 export const URLAUB_KUERZUNG_AUSBLENDEN_SCHALTER = "lohn:urlaub_kuerzung_ausblenden";
 export function urlaubKuerzungAusgeblendet() { try { return schalterAn(URLAUB_KUERZUNG_AUSBLENDEN_SCHALTER) === true; } catch { return false; } }
 
-const TAG_MS = 86400000;
+const TAG_MS = 86400000; let ketteSd = null; /** B4 : reicht die Stammdaten (Feiertage) an krankAbSiebterWoche, ohne dessen Aufruf umzuschreiben (Wortlaut-Garde qcm-los-b1). */ export function mitKrankKetteSd(sd, fn) { ketteSd = sd || null; try { return fn(); } finally { ketteSd = null; } } export const KRANK_KETTE_FEIERTAG_SCHALTER = "lohn:krank_kette_feiertag_1117"; export function krankKetteFrei(sd, jahr) { if (!sd || !jahr || !lohnEntscheidAn(KRANK_KETTE_FEIERTAG_SCHALTER)) return null; const eigene = (sd.zuschlaege && sd.zuschlaege.feiertage) || [], tage = new Set(); for (const j of [jahr - 1, jahr, jahr + 1]) for (const f of feiertageFuerJahr(eigene, j, sd)) tage.add(String(f).slice(0, 10)); return (ms) => tage.has(new Date(ms).toISOString().slice(0, 10)); }   // B4 : Feiertage (Vorjahr bis Folgejahr) als Prüfung frei(ms) — null, wenn der Schalter AUS ist oder sd fehlt
 const tagMs = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").slice(0, 10)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
 const isoVon = (ms) => new Date(ms).toISOString().slice(0, 10);
 const R2 = (x) => Math.round(x * 100) / 100;
 
 /** Le week-end seul entre deux arrêts ne coupe pas la maladie : le lendemain
  *  de `bis` est-il, en sautant samedi et dimanche, au plus `von` ? */
-function schliesstAn(bisMs, vonMs) {
+function schliesstAn(bisMs, vonMs, frei = null) {   // B4 (17.11.2026) : `frei(ms)` — unter lohn:krank_kette_feiertag_1117 schneidet auch ein Feiertag die Kette nicht
   let n = bisMs + TAG_MS;
-  while ([0, 6].includes(new Date(n).getUTCDay()) && n < vonMs) n += TAG_MS;
+  while (([0, 6].includes(new Date(n).getUTCDay()) || (frei && frei(n))) && n < vonMs) n += TAG_MS;
   return vonMs <= n;
 }
 
 /** Les chaînes de maladie d'UNE personne : [{ von, bis, tage }] (calendaires). */
-export function krankKetten(antraege = [], name) {
+export function krankKetten(antraege = [], name, frei = null) {
   const st = (antraege || [])
     .filter((a) => a && a.typ === "krank" && abwesenheitInKraft(a) && gleicherName(a.name, name))
     .map((a) => ({ v: tagMs(a.von), b: tagMs(a.bis || a.von) }))
@@ -51,7 +51,7 @@ export function krankKetten(antraege = [], name) {
   const out = [];
   for (const x of st) {
     const l = out[out.length - 1];
-    if (l && (x.v <= l.b || schliesstAn(l.b, x.v))) l.b = Math.max(l.b, x.b);
+    if (l && (x.v <= l.b || schliesstAn(l.b, x.v, frei))) l.b = Math.max(l.b, x.b);
     else out.push({ v: x.v, b: x.b });
   }
   return out.map((k) => ({ von: isoVon(k.v), bis: isoVon(k.b), tage: Math.round((k.b - k.v) / TAG_MS) + 1 }));
@@ -59,8 +59,8 @@ export function krankKetten(antraege = [], name) {
 
 /** ① L'alerte de la Paie : qui entre (ou est) dans sa 7e semaine de maladie
  *  pendant `monat` (« AAAA-MM »), au plus tard `heute`. */
-export function krankAbSiebterWoche({ antraege = [], monat, heute } = {}) {
-  const m = /^(\d{4})-(\d{2})$/.exec(String(monat || ""));
+export function krankAbSiebterWoche({ antraege = [], monat, heute, sd = ketteSd } = {}) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(monat || "")), frei = m ? krankKetteFrei(sd, +m[1]) : null;
   const hMs = tagMs(heute);
   if (!m || !Number.isFinite(hMs)) return [];
   const anfang = Date.UTC(+m[1], +m[2] - 1, 1), ende = Math.min(Date.UTC(+m[1], +m[2], 0), hMs);
@@ -68,7 +68,7 @@ export function krankAbSiebterWoche({ antraege = [], monat, heute } = {}) {
   for (const a of antraege || []) if (a && a.typ === "krank" && a.name) namen.set(namensSchluessel(a.name), a.name);
   const out = [];
   for (const name of namen.values()) {
-    for (const k of krankKetten(antraege, name)) {
+    for (const k of krankKetten(antraege, name, frei)) {
       const ab = tagMs(k.von) + 42 * TAG_MS;              // premier jour de la 7e semaine
       if (ab > tagMs(k.bis) || ab > ende || tagMs(k.bis) < anfang) continue;
       out.push({ name, seit: k.von, bis: k.bis, siebteWocheAb: isoVon(ab), tage: k.tage });
