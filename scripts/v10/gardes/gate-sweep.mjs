@@ -776,8 +776,21 @@ export function schreibHuelleVon(wurzel = SRC) {
         einheiten.set(p + "|" + o + "." + mn, { direkt, code, datei: p, obj: o });
       }
     }
-    kontexte.set(p, { funktionen: new Set(funktionen.keys()), objekte: objMethoden, tabellen });
+    // 17.11.2026 · `importNackt` — LES IMPORTS NOMMÉS D'UN FICHIER RELATIF : nom local -> { fichier, nom exporté }.
+    // Une porte qui appelle NUE une fonction importée (`bestaetigungAntwortRoh(a)`, bestaetigung/istzeitTor.js)
+    // écrit par elle ; sans cette carte la coque ne suivait entre fichiers que `<magasinExporté>.<méthode>(`.
+    const importe = new Map();
+    for (const im of text.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'](\.{1,2}\/[^"']+)["']/g)) {
+      const ziel = join(dirname(p), im[2]);
+      for (const teil of im[1].split(",")) {
+        const t = /^\s*([A-Za-z_$][\w$]*)(?:\s+as\s+([A-Za-z_$][\w$]*))?\s*$/.exec(teil);
+        if (t) importe.set(t[2] || t[1], { datei: ziel, name: t[1] });
+      }
+    }
+    kontexte.set(p, { funktionen: new Set(funktionen.keys()), objekte: objMethoden, tabellen, importe });
   }
+  /** Les objets bruts des magasins EXPORTÉS par un fichier (`_roh` de `seriellesRepository(K, _roh)` / `mitWache(_roh)`). */
+  const rohObjekteVon = (datei) => [...exporte.values()].filter((e) => e.datei === datei).map((e) => e.obj);
   /** Les unités qu'un code APPELLE, lues dans le contexte de son fichier. */
   const kantenVon = (datei, obj, code) => {
     const k = kontexte.get(datei);
@@ -811,7 +824,18 @@ export function schreibHuelleVon(wurzel = SRC) {
       if (k.tabellen.has(t)) for (const x of k.tabellen.get(t)) raus.add(datei + "|" + x + "." + mn);
     }
     RUF_NACKT.lastIndex = 0;
-    while ((r = RUF_NACKT.exec(code))) if (k.funktionen.has(r[2])) raus.add(datei + "|" + r[2]);
+    while ((r = RUF_NACKT.exec(code))) {
+      if (k.funktionen.has(r[2])) { raus.add(datei + "|" + r[2]); continue; }
+      // `importNackt` : la fonction nue vient d'un autre fichier. Elle n'est suivie que si elle est le PASSE-PLAT
+      // d'un magasin : son corps appelle `<objetBrut>.<méthode>(` où l'objet brut est celui d'un magasin EXPORTÉ
+      // par ce fichier-là (`export const xRepository = seriellesRepository(K, _roh, …)`). Mesuré avant de borner :
+      // suivre TOUTE fonction importée reclassait cinq portes de plus, dont une lecture (`.rpc(` de lecture,
+      // `schalterAn` qui relit app_config) — un instrument qui crie au loup ne mesure plus rien.
+      const im = k.importe && k.importe.get(r[2]);
+      const ziel = im ? einheiten.get(im.datei + "|" + im.name) : null;
+      if (ziel && rohObjekteVon(im.datei).some((o) => new RegExp("(^|[^\\w$.])" + o.replace(/[$]/g, "\\$") + "\\s*\\.\\s*[A-Za-z_$][\\w$]*\\s*\\(").test(ziel.code)))
+        raus.add(im.datei + "|" + im.name);
+    }
     return raus;
   };
   const kanten = new Map();
@@ -3290,6 +3314,14 @@ export const KRITERIEN = JSON.stringify({
     //    d'une porte non reclassée ne bouge ; verts 4469 -> 4559, rouges
     //    0 -> 47, tous sur les 27 reclassées.
     "schreibHuelle",
+    //  · `importNackt` (17.11.2026, LOHN, décision CTRL a) — la coque d'écriture suit AUSSI une fonction NUE
+    //    importée par son nom d'un fichier relatif, quand cette fonction est le passe-plat d'un magasin exporté
+    //    par ce fichier (son corps appelle `<objetBrut>.<méthode>(`). Deux portes de la maison ont cette forme :
+    //    `istzeitBestaetigungRepository.antwortDurchIstzeit` (→ `bestaetigungAntwortRoh`) et
+    //    `lohnSammelRepository.sammelZuruecknehmen` (→ `freigabeZuruecknehmenRoh`), jusque-là rangée « lecture »
+    //    alors qu'elle reprend des Freigaben. Mesure contre c046ac6de7 : portes d'écriture 611 -> 612, cette
+    //    seule porte ; la règle NON bornée (toute fonction importée) en reclassait cinq, dont une lecture.
+    "importNackt",
     //  · `spiegelHelfer` (14.11.2026, train 41 · P1 P25, preuve demandee par
     //    M4 …upei) — UNE PREUVE QUI NE TOURNE PAS N'EST PAS UNE PREUVE. Les
     //    lignes d'une fonction d'appui que la facade n'appelle QUE sous
