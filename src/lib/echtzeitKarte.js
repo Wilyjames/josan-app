@@ -39,6 +39,7 @@ export const ECHTZEIT_KARTE = {
   "ln:signatur_konto": [["dokumente"]],
   "ln:vorbereitet_nur_auf_wunsch": [["alle-profil"],["eventlog"],["kraftstoff"],["ln"]],
   "lohn:abrechnung_fenster_nur_ok_1117": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["unterkunft"],["verwaltung"]],
+  "lohn:abrechnung_gilt_bestaetigt_1117": [["abschluss"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:abzug_verfuegbar_alles_1117": [["lohn"]],
   "lohn:abzug_verfuegbar_altformat": [["lohn"]],
   "lohn:algo_okt_1114": [["antraege"],["lohn"],["nachweis"]],
@@ -217,7 +218,7 @@ export const ECHTZEIT_KARTE = {
   "state:wa_ohne": [["durchfuehrung"],["einsatzsteuerung"]],
   "state:warueck": [["abschluss"],["bestaetigung"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:woerterbuch": [["smart"]],
-  "state:zeitbefunde": [["bestaetigung"],["lohn"],["unbestaetigt"],["zeitbefund"]],
+  "state:zeitbefunde": [["abschluss"],["antraege"],["bestaetigung"],["lohn"],["nachweis"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
 };
 
 /** Familles (préfixe) → queryKeys de leurs lecteurs. */
