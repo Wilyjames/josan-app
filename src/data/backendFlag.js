@@ -68,7 +68,7 @@ function ladeKonfig() {
       const tot = istSitzungTot(error, status); if (tot) sitzungTotMelden();
       if (error || !Array.isArray(data)) { if (!konfig) konfigSetzen(null); return tot; }   // L-REFUS-6 · T-03 (11.11) : une relecture TOMBÉE (réseau, 5xx) garde la carte déjà lue — sinon 5 min en « kv » en pleine session (lecture ET écriture changent de chemin)   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
       const zeile = (k) => data.find((z) => z && z.key === k);
-      konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);   schalterMerken((zeile("read_from") && zeile("read_from").value) || null);   // off-l-03 ③ : la dernière valeur LUE des interrupteurs « hors ligne » reste sur l'appareil
+      konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);   schalterMerken((zeile("read_from") && zeile("read_from").value) || null); bootSchalterMerken((zeile("read_from") && zeile("read_from").value) || null);   // off-l-03 ③ : la dernière valeur LUE des interrupteurs « hors ligne » reste sur l'appareil
       spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null); return data;   // Vereinigung (K3-QCM-2, Nachzug auf r363.3m) : der Schalter der Schreibquittung vom Train UND das `return data` der Welle — die Boot-Lesung gibt ihre Zeilen weiter (appConfigZeilen, R5)
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
@@ -392,6 +392,16 @@ export function schalterMerken(karte) {
     for (const k of GEMERKTE_SCHALTER) if (karte && karte[k] === "an") o[k] = "an";
     if (Object.keys(o).length) localStorage.setItem(GEMERKT_KEY, JSON.stringify(o)); else localStorage.removeItem(GEMERKT_KEY);
   } catch { /* stockage indisponible : on reste sur la carte en mémoire */ }
+}
+// 17.11.2026 · DÉPLOIEMENT SANS COUPURE (M6.DIAG) — `boot_auto_neu_laden` se lit dans public/boot-wache.js, AVANT
+// l'app : quand l'app ne démarre pas, il n'y a pas de carte. La dernière valeur LUE reste sur l'appareil, sous sa
+// propre clé (la liste GEMERKTE_SCHALTER ci-dessus ne bouge pas). AUS par défaut ; fiche docs/schalter/boot-auto-neu-laden.md.
+export const BOOT_SCHALTER = "boot_auto_neu_laden"; export const BOOT_SCHALTER_KEY = "v2:boot_auto_neu_laden";
+export function bootSchalterMerken(karte) {
+  try {
+    if (typeof localStorage === "undefined") return;
+    if (karte && karte[BOOT_SCHALTER] === "an") localStorage.setItem(BOOT_SCHALTER_KEY, "an"); else localStorage.removeItem(BOOT_SCHALTER_KEY);
+  } catch { /* stockage indisponible : boot-wache reste sur AUS */ }
 }
 /** Comme `schalterAn`, mais pour un interrupteur de `GEMERKTE_SCHALTER`, sans carte lue (hors ligne) : la
  *  dernière valeur lue au serveur sur cet appareil. Tout autre interrupteur : la carte seule (AUS sans elle). */
