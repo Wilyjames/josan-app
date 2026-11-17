@@ -2046,3 +2046,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 08:18:40Z · hf/1119 5a8bbc4a9a CONFORME prod (fusion refaite, globaux 0 neuf vs b4d6, carte 842 62ca inchangée) ; réserve audit-knopf.
 - 08:36:15Z · PROD hf/1119 5a8bbc4a9a : carte lue prod-apres-HF1119-M6.json = attendue HF1118 octet par octet (842, 62ca571b00d8). Passe styles 5a8b vs b4d6 : 0 neuf.
 - 08:50:54Z · Férié 1285a05796 CONFORME (R9 paie) ; t44a a1f9a546d6 fusion refaite CONFORME ; passe App c2 relancée.
+- 08:54:41Z · HF6 2bc94d581b CONFORME (cueilli seul sur 5a8b ; banc 10/10, sans code 5 rouges ; voisins 67/67) ; R9 staging.
