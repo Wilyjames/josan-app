@@ -107,8 +107,8 @@ describe("Istzeit libérée = Schicht confirmée (« nur bestätigt »)", () => 
     const alle = [panel, bereich].flatMap((s) => [...s.matchAll(/lohnAnomalien\(([^;]{0,160})/g)].map((m) => m[1]));
     expect(alle).toHaveLength(3);
     for (const arg of alle) expect(arg.split(/, null,|,\s*null,/)[0]).not.toMatch(/\.(filter|slice|map|concat)\(/);
-    // exception connue et voulue : la vue par personne (lib/smart/verbunden.js) filtre sur UN nom — le signal n'y paraît pas
-    expect(quelle("lib/smart/verbunden.js")).toMatch(/const meine = zeilen\.filter\(\(z\) => gleicherName\(z\.name, name\)\);\s*const anomalien = lohnAnomalien\(meine,/);
+    // la vue par personne (lib/smart/verbunden.js) ne filtre plus à nu : lohnZeilenDerPerson garde le signal de CETTE personne (banc signal-verbunden)
+    expect(quelle("lib/smart/verbunden.js")).toMatch(/const meine = lohnZeilenDerPerson\(zeilen, \(n\) => gleicherName\(n, name\)\);[^\n]*\n\s*const anomalien = lohnAnomalien\(meine,/);
   });
   it("un filtre posé avant lohnAnomalien perd le signal — c'est ce que le cas précédent interdit", () => {
     lohnEntscheidSetzen(IST_GILT_SCHALTER, true);

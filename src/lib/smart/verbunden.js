@@ -55,7 +55,7 @@ import { maPlanbar } from "../../modules/verwaltung/logic.js"; import { maIdVonN
 import { nkFuerProbe } from "../audit/nichtkonformitaeten.js";
 import { lnWarteschlange, dossierMeta } from "../../modules/ln/dossier.js";
 import { wochenStatus } from "../../modules/bestaetigung/logic.js";
-import { lohnZeilenAus, lohnAnomalien } from "../../modules/lohn/pruefassistent.js";
+import { lohnZeilenAus, lohnAnomalien } from "../../modules/lohn/pruefassistent.js"; import { lohnZeilenDerPerson } from "../../modules/lohn/zeilenDerPerson.js";
 import { wasFehlt, idTeile } from "../../modules/zeitbefund/logic.js";
 import { belegungAm } from "../../modules/unterkunft/logic.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, tuevInfo } from "../../modules/fuhrpark/logic.js";
@@ -429,7 +429,7 @@ function lohnDerPerson(welt, name) {
     statusMap: hat(welt, "statusMap") ? welt.statusMap : null,
     sd: hat(welt, "stammdaten") ? welt.stammdaten : null,
   });
-  const meine = zeilen.filter((z) => gleicherName(z.name, name));
+  const meine = lohnZeilenDerPerson(zeilen, (n) => gleicherName(n, name));   // 17.11.2026 (M6) : mit der Meldung « abgelehnt / geändert, aber Istzeit freigegeben » dieser Person
   const anomalien = lohnAnomalien(meine, welt.lohnRegeln || null, welt.jetzt || null)
     .filter((a) => gleicherName(a.name, name));
   const eintraege = anomalien.map((a) => eintrag(txt(a.typ) || "Abweichung", {
