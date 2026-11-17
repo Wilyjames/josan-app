@@ -644,3 +644,8 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 07:22:50Z · écart de méthode 4, suite : audit-knopf-ohne-grund
 Les bancs globaux sur hf/1118 b4d6 sortent audit-knopf-ohne-grund ROUGE NEUF (11 boutons Projektierung sans motif). Il était déjà rouge à HF7 (hf/1116). Mes verdicts CONFORME HF7, HF7b, HF7c, HF7d l'ont manqué : pas de bancs globaux à ce moment. Effet en prod : ergonomie seulement. Correction demandée à M6.projektierung.
+
+## 2026-11-17 18:53Z · DETTE hf/1126 → hf/1127 : Gate Sweep
+- hf/1126 part avec le registre Gate Sweep d'avant (liens.mjs exit 1 : 7 portes neuves non portées — lnDrehen, antwortDurchIstzeit, projektierungRepository.*).
+- À faire dans hf/1127 : Gate Sweep complet rejoué et committé, tables ecran-leseplan / liens / profil-tage refaites, 21 cellules sceaux-morts rejouées ; PROJ fiches l.109 → l.110.
+- Aucune des 7 portes ne s'allume avant cette dette payée.
