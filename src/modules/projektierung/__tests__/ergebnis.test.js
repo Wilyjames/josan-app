@@ -82,7 +82,7 @@ describe("② l'écran de résultat", () => {
   it("on voit le matériel : désignation et quantité", () => {
     const teil = bild.slice(stelle(bild, "projektierung-ergebnis-material"), stelle(bild, "projektierung-planung-aus-sipla"));
     expect(teil).toContain("Zentrale");
-    expect(teil).toMatch(/Warngeber[^<]*<\/td><td class="r tnum b">2 Stück/);
+    expect(teil).toMatch(/Warngeber[^<]*<\/span><\/span><span class="pj-pm-menge rechts tnum">2 <span class="pj-pm-einheit">Stück/);
     expect(teil).toContain("Handschalter");
   });
   it("on voit la feuille : les valeurs en bande, et la place du dessin", () => {
@@ -180,5 +180,72 @@ describe("⑤ « Alle Funktionen »", () => {
     const finde = (k) => (!k || typeof k !== "object" ? null : k.type === "button" ? k : [].concat(k.props && k.props.children).flat(9).map(finde).find(Boolean) || null);
     finde(baum).props.onClick();
     expect(wahl).toBe("lffrei");
+  });
+});
+
+// ============================================================
+//  17.11.2026 (suite) · « Où est-ce qu'on voit le matériel et le personnel ?
+//  Il doit y avoir juste un écran pour ça, premium et bien distinct. » Et :
+//  « ça doit être responsive, téléphone, tablette. »
+// ============================================================
+const { PersonalMaterialSeite } = await import("../components/PersonalMaterialSeite.jsx");
+const { personalMaterial } = await import("../ergebnis.js");
+const { bedarfVon: materialVon } = await import("../bedarf.js");
+const { bedarfVon: personalVon } = await import("../besetzung.js");
+
+describe("⑥ l'écran « Personal und Material »", () => {
+  const bedarf = { material: materialVon(plan, { optionen: dossier.optionen || {}, modell: dossier.modell, weitereListen: [], schichten: [] }), personal: personalVon(plan) };
+  const l = personalMaterial(bedarf);
+  const bild = html(PersonalMaterialSeite, { dossier, bedarf, onZiel: () => {}, onPdf: async () => {} });
+
+  it("les équipes : une ligne par fonction, le nombre, la qualification exigée, le total", () => {
+    expect(l.personen.map((r) => r.rolle)).toEqual(bedarf.personal.rollen.filter((r) => r.anzahl == null || r.anzahl > 0 || r.offen).map((r) => r.rolle));
+    expect(l.personen.every((r) => r.qualifikation)).toBe(true);
+    expect(l.koepfe.zahl).toBe(l.personen.reduce((a, r) => a + (r.anzahl || 0), 0));
+    expect(l.koepfe.mindestens).toBe(true);
+    const teil = bild.slice(stelle(bild, "projektierung-pm-personal"), stelle(bild, "projektierung-pm-material"));
+    expect(teil.match(/data-anker="projektierung-pm-rolle"/g)).toHaveLength(l.personen.length);
+    expect(teil).toContain("425 WS HFE");
+    expect(teil).toMatch(/data-anker="projektierung-pm-koepfe"><b class="tnum">mindestens \d+<\/b>/);
+  });
+  it("le matériel : rangé par famille, chaque position avec sa quantité ou « Menge offen »", () => {
+    expect(l.familien.length).toBeGreaterThan(0);
+    expect(l.familien.flatMap((f) => f.positionen)).toHaveLength(bedarf.material.positionen.length);
+    expect(l.positionen).toBe(bedarf.material.positionen.length);
+    expect(l.offen).toBe(bedarf.material.positionen.filter((p) => p.menge == null).length);
+    const teil = bild.slice(stelle(bild, "projektierung-pm-material"));
+    expect(teil.match(/data-anker="projektierung-pm-familie"/g)).toHaveLength(l.familien.length);
+    expect(teil).toContain("Zentrale");
+    expect(teil).toContain("Warnsystem");
+  });
+  it("deux panneaux distincts, le personnel avant le matériel ; la liste se télécharge", () => {
+    expect(bild).toMatch(/class="sec pj-pm-feld pj-pm-personal"/);
+    expect(bild).toMatch(/class="sec pj-pm-feld pj-pm-material"/);
+    expect(stelle(bild, "projektierung-pm-personal")).toBeLessThan(stelle(bild, "projektierung-pm-material"));
+    expect(bild).toContain("Liste herunterladen (PDF)");
+    expect(html(PersonalMaterialSeite, { dossier, bedarf })).not.toContain("projektierung-pm-pdf");
+    expect(html(PersonalMaterialSeite, {})).toBe("");
+  });
+  it("l'écran a son entrée dans la barre du module, et le résultat y mène", () => {
+    const bereich = fs.readFileSync(path.join(ORDNER, "components", "ProjektierungBereich.jsx"), "utf8");
+    expect(bereich).toMatch(/\{ id: "einsatz", titel: "Personal und Material", segs: \["personal"\] \}/);
+    expect(html(ErgebnisSeite, { dossier, plan, onZiel: () => {} })).toContain('data-anker="projektierung-personal-oeffnen"');
+  });
+});
+
+describe("⑦ téléphone et tablette", () => {
+  const css = fs.readFileSync(path.join(ORDNER, "projektierung.css"), "utf8");
+  const schmal = css.slice(css.indexOf("@media (max-width: 760px)"));
+  it("la feuille du module a ses deux seuils : tablette (colonnes empilées), téléphone", () => {
+    expect(css).toMatch(/@media \(max-width: 1000px\) \{[^@]*\.pj \.pj-pm-spalten \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+    expect(schmal.length).toBeGreaterThan(1500);
+  });
+  it("sur un téléphone : marges réduites, colonnes empilées, gestes à la largeur du doigt", () => {
+    for (const regel of [".pj .sec { margin: 12px 12px 0;", ".pj .pj-schritte { display: grid;", ".pj .pj-fn-liste { grid-template-columns: minmax(0, 1fr); }",
+      ".pj .pj-band { grid-template-columns: minmax(0, 1fr);", ".pj .pj-laden-knopf, .pj .pj-pm-gesten .btn-prim { width: 100%; min-height: 50px; }", ".pj .table-scroll { overflow-x: auto;"]) expect(schmal, regel).toContain(regel);
+  });
+  it("aucune largeur fixe en pixels au-delà d'un téléphone étroit dans les grilles du module", () => {
+    const fest = [...css.matchAll(/(?<![a-z-])(?:min-width|width):\s*(\d+)px/g)].map((m) => Number(m[1])).filter((n) => n > 320);
+    expect(fest).toEqual([]);
   });
 });
