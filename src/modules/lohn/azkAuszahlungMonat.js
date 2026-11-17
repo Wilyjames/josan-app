@@ -28,15 +28,15 @@ const R2 = (x) => Math.round((+x || 0) * 100) / 100;
  *  Quellen wie `azkVormonatAuto` / `azkJournalFuer` ; `null`, wenn die Rechnung
  *  es nicht braucht (Abbau nicht bezahlt, „auch ohne Guthaben“, vor dem Stichtag). */
 export function azkGuthabenBezahlbarFuer({ monat, name, sd, einsaetze = [], kategorienVon = () => [], merk = {}, maId = null,
-  ist = {}, bereich = null, sollStunden = null, azkKorrekturen = null, azkEinstellungen = null } = {}) {
+  ist = {}, bereich = null, sollStunden = null, azkKorrekturen = null, azkEinstellungen = null, befund = null } = {}) {
   if (!azkBrauchtGuthaben(sd, monat)) return null;
-  const journal = azkJournalFuer({ name, sd, einsaetze, kategorienVon, merk, maId, bisMonat: monat, bereich, sollStunden, ist, azkKorrekturen, azkEinstellungen });
+  const journal = azkJournalFuer({ name, sd, einsaetze, kategorienVon, merk, maId, bisMonat: monat, bereich, sollStunden, ist, befund, azkKorrekturen, azkEinstellungen });
   return azkGuthabenAusJournal(journal, monat, sd);
 }
 
 /** Für den Nachweis-Schirm (NachweisTab) : dieselben Quellen wie seine Kette
  *  (`azkVormonatAuto`, Journal), die Kategorien je Monat wie dort gebaut. */
-export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist = {}, merk = {}, bereich = null, nurBuero = false,
+export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist = {}, befund = null, merk = {}, bereich = null, nurBuero = false,
   sollStunden = null, azkEinstellungen = null, azkKorrekturen = null, antraege = [], schulungen = [], buero = [] } = {}) {
   if (!ma || !azkBrauchtGuthaben(sd, monat)) return null;
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
@@ -44,16 +44,16 @@ export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist 
     const alle = kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd });
     return bereich !== "buero" ? alle.filter((k) => !istBueroKategorie(k)) : (nurBuero ? alle : alle.filter(istBueroKategorie));
   };
-  return azkGuthabenBezahlbarFuer({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, bereich, sollStunden, azkKorrekturen, azkEinstellungen });
+  return azkGuthabenBezahlbarFuer({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, befund, bereich, sollStunden, azkKorrekturen, azkEinstellungen });
 }
 
 /** LN-ABGLEICH 04.11.2026 — für den Nachweis-Schirm (nur Baustelle) : aus der Kette des Schirms der Aufbau
  *  (Stunden) des Vormonats, der in `monat` ausgezahlt wird, und der bezahlbare Saldo davor. */
-export function azkKetteSchirm({ monat, ma, sd, einsaetze = [], ist = {}, merk = {}, azkEinstellungen = null, azkKorrekturen = null, antraege = [], schulungen = [], buero = [] } = {}) {
+export function azkKetteSchirm({ monat, ma, sd, einsaetze = [], ist = {}, befund = null, merk = {}, azkEinstellungen = null, azkKorrekturen = null, antraege = [], schulungen = [], buero = [] } = {}) {
   if (!ma) return { vormonatAufbau: 0, bezahlbar: 0 };
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd }).filter((k) => !istBueroKategorie(k));
-  const k = azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, bereich: "baustelle", azkKorrekturen, azkEinstellungen, mitAufbau: true });
+  const k = azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, befund, bereich: "baustelle", azkKorrekturen, azkEinstellungen, mitAufbau: true });
   return { vormonatAufbau: k.vormonatAufbau, bezahlbar: k.bezahlbar };
 }
 
@@ -120,7 +120,7 @@ export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFue
       if (!schlussMonat && !(probe.azk && (probe.azk.abbau > 0 || (folge && (probe.azk.aufbau > 0 || vorAufbau > 0 || probe.azk.abbauOhneSaldo > 0))))) continue;   // LN-KONFORMITÄT 05.11.2026 : die Probe kennt den Vormonat nicht (0) — ihr Abbau ist auf 0 gekappt ; ein Monat UNTER dem Soll fragt die Kette trotzdem (Rejeu : Krank 64 h + Feiertag gegen Soll 168, Saldo 58,75 h — der Nachweis zahlte den Abbau, der Lohn-Monat nicht)
       const kor = (Array.isArray(azkKorrekturen) ? azkKorrekturen : []).filter((k) => k && String(k.maId) === String(ma.id) && ((k.bereich === "buero") === (t.bereich === "buero")));
       const kategorienVon = (m) => { const alle = katsVon(m, key); return t.bereich === "buero" ? (auf.nurBuero ? alle : alle.filter(istBueroKategorie)) : alle.filter((k) => !istBueroKategorie(k)); };
-      const quellen = { name: ma.name, sd, einsaetze: t.einsaetze, kategorienVon, merk: merk || {}, maId: ma.id, ist, bereich: t.bereich, sollStunden: t.soll, azkKorrekturen: kor, azkEinstellungen: ein };
+      const quellen = { name: ma.name, sd, einsaetze: t.einsaetze, kategorienVon, merk: merk || {}, maId: ma.id, ist, befund, bereich: t.bereich, sollStunden: t.soll, azkKorrekturen: kor, azkEinstellungen: ein };
       const kAuto = azkVormonatAuto({ monat, ...quellen, mitAufbau: true }); const azkVormonat = kAuto.vormonat;
       const azkGuthabenBezahlbar = azkGuthabenBezahlbarFuer({ monat, ...quellen });
       const n = nachweisMonat({ monat, name: ma.name, sd, einsaetze: t.einsaetze, kategorien: t.kategorien, azkVormonat, azkGuthabenBezahlbar, azkVormonatAufbau: kAuto.vormonatAufbau, azkBezahlbar: kAuto.bezahlbar,
@@ -229,7 +229,7 @@ export function azkEntscheidUebersicht({ monat, sd, einsaetze = [], kategorienJe
     const pa = probe.azk || {};
     if (!(pa.aufbau > 0 || (pa.entscheid && pa.entscheid.abbau.defizit > 0) || vorAufbau > 0 || hatEntscheid || entFolge.verlauf.length)) continue;
     const rechne = (ein) => {
-      const quellen = { name: ma.name, sd, einsaetze, kategorienVon, merk: merk || {}, maId: ma.id, ist, bereich: "baustelle", azkKorrekturen: kor, azkEinstellungen: ein };
+      const quellen = { name: ma.name, sd, einsaetze, kategorienVon, merk: merk || {}, maId: ma.id, ist, befund, bereich: "baustelle", azkKorrekturen: kor, azkEinstellungen: ein };
       const k = azkVormonatAuto({ monat, ...quellen, mitAufbau: true });
       return nachweisMonat({ monat, name: ma.name, sd, einsaetze, kategorien: auf.baustelleKategorien, azkVormonat: k.vormonat, azkGuthabenBezahlbar: azkGuthabenBezahlbarFuer({ monat, ...quellen }),
         azkVormonatAufbau: k.vormonatAufbau, azkBezahlbar: k.bezahlbar, ist, befund, azkKorrekturen: kor, azkEinstellungen: ein, ohneEigenenSoll: false });
