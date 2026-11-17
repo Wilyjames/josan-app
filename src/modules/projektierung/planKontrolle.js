@@ -63,6 +63,8 @@ export const OFFEN_CODES = Object.freeze([
   "geltung_unbekannt", "randtag_ohne_schichtzeit", "schichtzeit_fehlt", "datum_der_schicht_fehlt",
   "material_mehrdeutig", "material_einheit_passt_nicht", "material_menge_fehlt", "rolle_nicht_eingetragen",
 ]);
+/** Les écarts qui tiennent au registre des qualifications, pas à la planification elle-même. */
+export const NACHWEIS_CODES = Object.freeze(["person_ohne_qualifikation", "person_nachweis_abgelaufen"]);
 /** Ce qui n'a pas été jugé ici, sans empêcher le verdict : dit à côté du vert. */
 export const VORBEHALT_CODES = Object.freeze([
   "qualis_nicht_gelesen", "material_nicht_eingetragen", "material_nicht_gelesen", "material_atws_pauschal", "material_soll_offen",
@@ -235,6 +237,10 @@ function kontrolleVon(b, s, k) {
     abweichungen: alle.filter((z) => z.stufe === STUFE.ABWEICHUNG).length,
     hinweise: alle.filter((z) => z.stufe === STUFE.HINWEIS).length,
     ok: alle.filter((z) => z.stufe === OK).length,
+    // D'où vient le nombre : écarts par thème, et ceux qui tiennent au registre des qualifications
+    // (aucun justificatif valable pour la fonction, ou justificatif échu) — ils se lèvent au registre, pas au Wochenplan.
+    jeThema: Object.fromEntries(THEMEN.map((t) => [t, themen[t].filter((z) => z.stufe === STUFE.ABWEICHUNG).length]).filter(([, n]) => n > 0)),
+    nachweise: alle.filter((z) => z.stufe === STUFE.ABWEICHUNG && NACHWEIS_CODES.includes(z.code)).length,
   };
   const offen = alle.filter((z) => z.stufe === STUFE.HINWEIS && OFFEN_CODES.includes(z.code)).map((z) => z.code);
   const vorbehalte = [...new Set(alle.filter((z) => VORBEHALT_CODES.includes(z.code)).map((z) => z.code))];

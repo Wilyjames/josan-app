@@ -37,7 +37,7 @@ import { STAND_WORT, nummernDerSchicht, nummernImPlan, schichtVerbindung, verbin
 import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen } from "../meldungen.js";
 import { verbindungText } from "../hinweisTextVerbindung.js";
 import { SPRUNG_ANSICHT, qualisGemerkt, qualisMerken, sprungAbonnieren, sprungAnfordern, sprungNehmen, sprungOhneZiel } from "../sprung.js";
-import { THEMA_WORT, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
+import { THEMA_WORT, abweichungenAufteilung, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
 
 const STAND_CHIP = { fehlt: "kf-chip orange", entwurf: "kf-chip grau", zur_pruefung: "kf-chip orange", geprueft: "kf-chip gruen", abgelaufen: "kf-chip orange" };
 const EINE_MINUTE = 60_000;
@@ -80,6 +80,7 @@ export function KontrolleBlock({ kontrolle, mitOk = true }) {
     <div data-anker="projektierung.kontrolle" data-urteil={kontrolle.urteil}>
       {/* Une Schicht passée : son personnel et son matériel ne sont plus jugés, le vert plein ne s'affiche pas. */}
       <span className={kontrolle.urteil === "entspricht" && kontrolle.vergangen ? "kf-chip grau" : URTEIL_CHIP[kontrolle.urteil] || "kf-chip grau"} data-anker="projektierung.kontrolle.urteil" data-vergangen={kontrolle.vergangen ? "ja" : undefined}>{tt(urteilWort(kontrolle.urteil, z.abweichungen, { vergangen: kontrolle.vergangen === true }))}</span>
+      {kontrolle.urteil === "abweichung" && abweichungenAufteilung(z) && <div className="fns" data-anker="projektierung.kontrolle.aufteilung">{tt(abweichungenAufteilung(z))}</div>}
       {(kontrolle.vorbehalte || []).length > 0 && kontrolle.urteil === "entspricht" && <div className="fns">{tt("Vorbehalt: nicht alles war hier prüfbar, siehe Hinweise.")}</div>}
       {(kontrolle.themen || []).map((t) => {
         const zeilen = t.zeilen.filter((x) => mitOk || x.stufe !== "ok");
