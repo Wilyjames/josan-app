@@ -53,6 +53,7 @@ describe("HF22 · LnDateiVorschau (rendu)", () => {
     const foto = html(h(LnDrehAnsicht, { file: FOTO, fileId: "f-foto", onClose: () => {} }));
     for (const t of ["↺ 90°", "↻ 90°", "180°", "Drehung speichern", "Herunterladen", "Liegt der Leistungsnachweis schief? Drehen, dann speichern."]) expect(foto, t).toContain(t);
     expect(foto).toMatch(/data-anker="ln-drehen-speichern" disabled=""/);
+    expect(foto).toMatch(/data-anker="ln-drehen-speichern" disabled="" title="Noch nichts gedreht"/);   // S38 : un bouton éteint dit pourquoi
     expect(foto).not.toContain("nicht gespeichert"); expect(foto).not.toContain("Zurücksetzen");
     expect(foto).toContain('role="dialog"'); expect(foto).toContain('aria-label="foto.jpg"');
     const pdf = html(h(LnDrehAnsicht, { file: PDF, fileId: "f-alt", onClose: () => {} }));
