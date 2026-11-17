@@ -653,3 +653,6 @@ Les bancs globaux sur hf/1118 b4d6 sortent audit-knopf-ohne-grund ROUGE NEUF (11
 
 ## 2026-11-17T21:18:45Z · hf/1125e 788bb2dd00 en prod avec 3 gardes rouges au banc
 hf15-pflicht-liste-schirm, hf16-pflicht-liste-typ (compteur de lignes LnManagementView.jsx 1851 → 1854, P74), s01-quellen-register ② (citation planung.wocheLesen, P122). Comportement jugé CONFORME ; seules les gardes ont dérivé. Dette : le recalage DIAG (gardes seules) entre dans hf/1126 cand5 et au prochain candidat de la ligne hf/1125e. Contrôle : suite complète tête vs base sur chaque candidat (le trou glob.sh est fermé).
+
+## 2026-11-17T21:33:19Z · hf/1127 : 9 sceaux-morts DÉCLARÉS, pas rejoués
+8 cellules du 29.11 (remplaçants vivants le 03.12, rejeu ~45 min) + chatSenden 28.11 (aucun remplaçant, R1 NICHT_SPIELBAR). Choix M6 (ordre du propriétaire : urgence), précédent 167879fba6. Dette hf/1128 : rejouer les 8 cellules sur le 03.12. Contrôle CTRL : le commit de déclaration doit nommer les 9 clés et leur cause.
