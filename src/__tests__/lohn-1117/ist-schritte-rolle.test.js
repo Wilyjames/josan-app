@@ -11,7 +11,7 @@ import { bestaetigungRepository } from "../../modules/bestaetigung/repository.js
 import { durchfuehrungRepository } from "../../modules/durchfuehrung/repository.js";
 import { wochenStatus } from "../../modules/bestaetigung/logic.js";
 import { statusVon, dsKey } from "../../modules/durchfuehrung/logic.js";
-import { IST_SCHRITTE_SCHALTER, IST_SCHRITTE_GRUND, IST_SCHRITTE_KEIN_LOHN, istSchrittAkteurLohn } from "../../modules/zeitbefund/istSchritte.js";
+import { IST_SCHRITTE_SCHALTER, IST_SCHRITTE_GRUND, IST_SCHRITTE_KEIN_LOHN, istSchrittAkteurLohn, istSchrittBestaetigung } from "../../modules/zeitbefund/istSchritte.js";
 import { lohnEntscheidSetzen } from "../../lib/lohnEntscheide1111.js";
 
 const TAG = "02.11-08.11.26", MONTAG = "2026-11-02", NAME = "Testperson Alpha", ID = "ma-schritt-a";
@@ -64,5 +64,8 @@ describe("garde de rôle · le kanal « lohn » vient du client, seul le rôle d
     als("Lohn"); expect([istSchrittAkteurLohn("lohn"), istSchrittAkteurLohn(""), istSchrittAkteurLohn("chefin")]).toEqual([true, true, false]);
     als("einsatzleiter"); expect(istSchrittAkteurLohn("lohn")).toBe(false);
     setVerlaufAkteur(null); expect(istSchrittAkteurLohn("lohn")).toBe(false);
+    lohnEntscheidSetzen(IST_SCHRITTE_SCHALTER, true);
+    const a = { status: "bestaetigt", stellvertretend: true, durchIstzeit: true };   // la porte de la Bestätigung juge la casse comme le juge des étapes
+    expect([istSchrittBestaetigung(a, "Lohn"), istSchrittBestaetigung(a, "LOHN "), istSchrittBestaetigung(a, "einsatzleiter")]).toEqual([true, true, false]);
   });
 });
