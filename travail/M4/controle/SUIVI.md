@@ -2085,3 +2085,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:48Z · ack M5 rjb2 : hf/1125d paie SUR clés AUS 1052/1052 ; ist-gilt 047e hors hf/1125d.
 - 14:49Z · VERDICT hf/1125d 4ed3 CONFORME (code), réserve styles avant prod ; staging OK (bus w239).
 - 14:50Z · M6 annonce : propriétaire veut tout en prod (hf/1125e : train 44, t44/t45, HF6, DIAG r311-fein + ln-postfach-breite) et tous les interrupteurs allumés. CTRL : jugement par lot ; allumage par lot avec R9, pas en bloc ; B1b NON CONFORME à allumer (M5) reste AUS ; carte par vague.
+- 14:52Z · liste des clés AUS livrées et conditions : travail/M4/controle/CLES-AUS-1125d.md.
