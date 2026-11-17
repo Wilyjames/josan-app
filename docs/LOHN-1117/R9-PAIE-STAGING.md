@@ -6,7 +6,7 @@ Personnes et montants **inventés** ; ne noter dans le bus que des écarts et de
 ## 0. Préparation (une fois)
 
 Mois d'essai : **octobre 2026** (les règles NZ et FZ valent dès le 01.10.2026 ; le 03.10 est un férié national, un samedi). Témoin : **septembre 2026**.
-Vérifier d'abord : les quatorze clés ci-dessous sont **absentes** de `read_from` ; octobre et septembre ne sont pas clos (Lohn-Monat et Büro).
+Vérifier d'abord : les seize clés ci-dessous (dont `lohn_revue_lib`) sont **absentes** de `read_from` ; octobre et septembre ne sont pas clos (Lohn-Monat et Büro).
 Noter l'état de `lohn:feiertag_stundengenau`, `lohn:entscheide_1111_nz6h`, `lohn:einstellungen` (attendus comme en prod : an / an / ein).
 
 Créer par l'app (Stammdaten, Planung, Anträge, Lohn › Büro) :
@@ -86,6 +86,7 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 ### 2.5d `lohn:ist_gilt_bestaetigt_1117` (lecture : l'Istzeit libérée vaut confirmation)
 - P9 : Lohn-Monat **absent → présent**, payé aux heures de l'Istzeit ; Nachweis et AZK le portent ; le Prüfassistent ne réclame plus sa Bestätigung.
 - P9b (Istzeit non libérée) et P10 (sans Istzeit) : **toujours absents**.
+- Une Schicht « geändert » (confirmée, puis plan modifié) avec Istzeit libérée : reste hors paie, signalée « Schicht geändert, aber Istzeit freigegeben — bitte bestätigen ».
 - **P9c (refusée par le Mitarbeiter, Istzeit libérée) : reste refusée et hors paie** — le refus d'un humain gagne. Le Prüfassistent affiche « Schicht abgelehnt, aber Istzeit freigegeben » (gravité moyenne) ; la Bestätigung montre toujours le refus et son motif. Corriger le refus par l'app (Einsatzleitung) → P9c entre dans la paie ; l'alerte disparaît.
 - Les écrans Bestätigung et Durchführung montrent encore « offen » pour P9 : normal, ce lot n'écrit rien.
 - Relever la somme du Lohn-Monat d'octobre avant/après : l'écart = P9 seul. En production l'écart sera grand (toutes les Schichten à Istzeit libérée entrent) : le relever mois par mois avant d'allumer.
@@ -102,6 +103,14 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 ### 2.5d-quater `lohn:abzug_verfuegbar_alles_1117` (D2 : le plafond d'une retenue)
 - P13, Lohn › Lohnabzüge, Vorschuss à couper sur octobre : « verfügbar » **Brutto → Brutto − retenue Fuhrpark confirmée**. Couper le Vorschuss au plafond : Auszahlung d'octobre ≥ 0.
 - Le calcul du Lohn-Monat lui-même : inchangé.
+
+### 2.5d-quinquies `lohn_revue_lib` (D3 : clé EXISTANTE, fiche docs/schalter/lohn-revue-lib.md — l'arrondi des absences payées)
+- Créer P14 « Probe Cent » (Vollzeit, chantier, **14,03 €/h**) : un jour d'Urlaub (8 h) et un jour UP de **7,5 h** en octobre, plus une Schicht ordinaire.
+- AUS : la somme des lignes DATEV (et des catégories du Nachweis) dépasse le Brutto de la ligne de **1 centime**. AN : somme des lignes = Brutto, au centime.
+- Toute personne dont les absences payées ont des heures entières : identique avant/après.
+
+### 2.5d-sexies `lohn:ln_versionen_uez_schutz_1117` (A3 : protection, sans effet sur les données d'aujourd'hui)
+- Avant/après sur tout le monde : identique (les versions LN-ABGLEICH sont déjà enregistrées). Rien d'autre à jouer.
 
 ### 2.5e `lohn:ist_schritte_schreiben_1117` (écriture : la saisie du Lohn rattrape les étapes) — session du rôle **Lohn**
 - P10 : dans Lohn, poser et **libérer** l'Istzeit 07:00–15:30 → la Bestätigung passe à « bestätigt » (en procuration, au nom de la personne du Lohn), la Durchführung à « durchgeführt » ; Verlauf : deux lignes avec le motif « durch Lohnbuchhaltung (Istzeit) ».
