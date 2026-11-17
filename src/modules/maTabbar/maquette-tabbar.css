@@ -54,3 +54,15 @@
 @media (max-width:1023px){
   html:has(.maapp > .mx-tabbar){scroll-padding-bottom:calc(60px + env(safe-area-inset-bottom, 0px) + var(--sp-2))}
 }
+
+/* T44 · P58 (b), 17.11.2026 — LA CIBLE TACTILE DES SEPT BOUTONS, sous `ma:nav_grossziel` (ÉTEINTE).
+   Mesuré au navigateur (banc src/__tests__/t44-p58/p58-48px.nav.test.jsx) : la barre du bas tient déjà
+   les 48 px ; le menu de gauche n'en fait que 40. La règle de la maison est 48 (celle du .jd-knopf).
+   Sans l'attribut — donc clé éteinte — aucune de ces deux règles ne s'applique : la barre d'aujourd'hui, à l'octet.
+   Ni le nombre ni l'ordre des boutons ne changent (décision M3 du 17.11) ; seule la hauteur minimale est posée.
+   Aucune couleur, aucune taille de police, aucune declaration forcee — la palette reste seule juge du dessin.
+   (Le mot « forcee » plutot que le mot-cle CSS : le banc hotfix-team-ohne-seitenleiste interdit ce mot-cle
+    partout apres la marque « HOTFIX 09.11 », commentaires compris, et il a raison de le faire.) */
+.maapp .mx-side[data-grossziel] nav button,
+.maapp .mx-side[data-grossziel] .mx-me{min-height:48px}
+.maapp .mx-tabbar[data-grossziel] button{min-height:48px}
