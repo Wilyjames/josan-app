@@ -567,6 +567,12 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         ]} />
       <input ref={dateiFeld} type="file" accept="application/pdf" hidden data-anker="projektierung-datei" disabled={liest}
         onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; dateiLesen(f); }} />
+      {/* Téléphone (17.11.2026) : sous 640 px la coque masque l'en-tête du module, donc ses deux gestes.
+          Un dossier ouvert garde ici son retour à la liste ; au-dessus de 640 px cette ligne ne paraît pas. */}
+      {dossier && <div className="pj-telefon-kopf no-print" data-anker="projektierung-telefon-kopf">
+        <button type="button" className="pj-knopf zurueck" data-anker="projektierung-telefon-zur-liste" onClick={zurListe}>{tt("Alle Projektierungen")}</button>
+        <span className="pj-telefon-nummer tnum">{dossier.nummer}</span>
+      </div>}
       <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />
       {bereichAktiv === "werkzeuge" && aktiv !== "funktionen" && <div className="pj-pfad no-print" data-anker="projektierung-pfad">
         <button type="button" className="pj-knopf zurueck" data-anker="projektierung-pfad-funktionen" onClick={() => setReiter("funktionen")}>{tt("Alle Funktionen")}</button>
