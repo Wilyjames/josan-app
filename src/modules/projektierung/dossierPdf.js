@@ -32,7 +32,7 @@ import { seitenVon, weiterePdf } from "./blattWeitere.js";
 import { ausgabeStatus, blattOptionen, modellMitKorrekturen, planVon } from "./dossier.js";
 import { STATUS_VOLLSTAENDIG, istEntwurf } from "./ausgabeStatus.js";
 import { berlinDatum, berlinZeit } from "../../lib/dates.js";
-import { lageplanEintraege, lageplanSeiten } from "./lageplanPdf.js";
+import { lageplanPdfWahl } from "./lageplanWahl.js";
 import { lageplanAnlage } from "./blattLageplan.js";
 import { materialGesamt } from "./bedarfGesamt.js";
 import {
@@ -85,7 +85,7 @@ export function teileVon(eingabe) {
     [TEIL.BEDARF]: Boolean(plan),
     [TEIL.FESTE_ABSPERRUNG]: Boolean(plan) && (plan.festeAbsperrungen || []).length > 0,
     [TEIL.WEITERE]: (weitere.anwendbar || []).some((x) => x !== "feste_absperrung"),
-    [TEIL.LAGEPLAENE]: lageplanEintraege(blaetter, dossier && dossier.zeichnungen).eintraege.length > 0,
+    [TEIL.LAGEPLAENE]: lageplanPdfWahl().lageplanEintraege(blaetter, dossier && dossier.zeichnungen).eintraege.length > 0,
     [TEIL.LF]: Boolean(eingabe.lf && eingabe.lf.plan),
     [TEIL.ZUSATZ]: (eingabe.zusatzTeile || []).some((t) => t && typeof t.seiten === "function"),
     [TEIL.HINWEISE]: true, [TEIL.REGELN]: Boolean(plan), [TEIL.UNTERSCHRIFTEN]: true,
@@ -146,7 +146,7 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
   const fremd = async (quelle) => (quelle && typeof quelle.getPageCount === "function" ? quelle : PDFDocument.load(quelle, { updateMetadata: false }));
   const weitereSeitenListe = plan.weitere ? seitenVon(modell, plan.weitere) : [];
   const weitereOpt = { ...blattAngaben, planKmAbsteigend: (dossier.optionen || {}).planKmAbsteigend === true };
-  const zeichnungen = lageplanEintraege(plan.blaetter, dossier.zeichnungen);
+  const zeichnungen = lageplanPdfWahl().lageplanEintraege(plan.blaetter, dossier.zeichnungen);
 
   // ── 1. Chaque partie se prépare : ses pages propres (mesurées) et ses feuilles reprises ──
   const bau = {
@@ -212,7 +212,7 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
     if (l.eigene) l.eigene.seiten.forEach(zeichne);
     for (const quelle of l.fremde || []) for (const kopie of await doc.copyPages(quelle, quelle.getPageIndices())) doc.addPage(kopie);
     if (l.lageplaene) {
-      const r = await lageplanSeiten(pdfLib, doc, schrift, { blaetter: plan.blaetter, zeichnungen: dossier.zeichnungen, planBytes: eingabe.planBytes, anlagen: modell.anlagen },
+      const r = await lageplanPdfWahl().lageplanSeiten(pdfLib, doc, schrift, { blaetter: plan.blaetter, zeichnungen: dossier.zeichnungen, planBytes: eingabe.planBytes, anlagen: modell.anlagen },
         { nummer, status, version: dossier.version, datum });
       for (const s of r.seiten) eigenePages.push({ page: s.page, format: s.format });
       for (const h of r.hinweise) hinweise.push({ teil: TEIL.LAGEPLAENE, ...h });
