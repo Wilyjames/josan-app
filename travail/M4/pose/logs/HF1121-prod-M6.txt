@@ -1,0 +1,8 @@
+Tue Nov 17 10:05:24 UTC 2026
+Total Upload: 0.35 KiB / gzip: 0.25 KiB
+Uploaded josan-app (6.16 sec)
+Deployed josan-app triggers (1.92 sec)
+  josan-cockpit.de (custom domain)
+  www.josan-cockpit.de (custom domain)
+Current Version ID: 924df349-13fe-4452-8e29-62bdc2238da3
+Tue Nov 17 10:05:47 UTC 2026
