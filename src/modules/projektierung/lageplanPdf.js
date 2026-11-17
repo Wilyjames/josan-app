@@ -24,7 +24,8 @@
 // ============================================================
 import { kmText } from "./schema.js";
 import { istEntwurf } from "./ausgabeStatus.js";
-import { LAGEPLAN_CODE as C, OBJEKT_ART, zeichnen } from "./lageplan.js";
+import { LAGEPLAN_CODE as C, OBJEKT_ART, freieObjekte, hausSymbol, zeichnen } from "./lageplan.js";
+import { dessinPlan } from "./lageplanEtiketten.js";
 import { FORMAT_HOCH, FORMAT_QUER, W, elementeZeichnen, fussElemente, kopfzeile, schriftenLaden, umbruch, zeichner } from "./dossierPdfTeile.js";
 
 /** Ce que ce fichier ne peut pas décider : des codes, et leur phrase imprimée. */
@@ -75,7 +76,8 @@ export const L = Object.freeze({
   SCHRIFTFELD: "Angaben", LEGENDE: "Legende", HINWEISE: "Hinweise zur Zeichnung",
   NR: "Sicherungsplan Nr.", GLEIS: "Gewarnt vor Fahrten in", SEITE: "Seite des Plans", ANLAGE_ZU: "Anlage zu", VERSION: "Zustand / Version", DATUM: "Datum",
   ARBEITSSTELLE: "Arbeitsstelle (Länge in m)", ANNAEHERUNG: "Annäherungsstrecke (Länge in m)", BEGINN: "Beginn der Annäherungsstrecke mit km",
-  WARNGEBER: "WG = Warngeber", ZENTRALE: "Zentrale", REFERENZ: "Referenzpunkt der Eichung mit km", SONSTIGES: "weiteres Objekt, beschriftet",
+  WARNGEBER: "WG = Warngeber", ZENTRALE: "Zentrale", POSTEN: "ZFS = Posten mit Handschalter", HANDSCHALTER: "HS = Handschalter",
+  EINSCHALTPUNKT: "Einschaltpunkt", GRENZE: "Grenze des Warnbereichs", REFERENZ: "Referenzpunkt der Eichung mit km", SONSTIGES: "weiteres Objekt, beschriftet",
   GESTRICHELT: "gestrichelt: gerade verlängert oder verschoben, Lage unsicher", PFEIL: "Pfeil: liegt außerhalb des Bildes",
   MASSSTAB: (m) => `etwa ${m} m (aus der Eichung)`, KEINE_HINWEISE: "Keine Hinweise.",
   WEITERE: (n) => `… und ${n} weitere Hinweise`, KURZ: Object.freeze({ [OBJEKT_ART.WARNGEBER]: "WG", [OBJEKT_ART.ZENTRALE]: "Zentrale" }),
@@ -87,7 +89,11 @@ export const ZIELBREITE_SCHIRM = 1600;
 
 const endlich = (z) => typeof z === "number" && Number.isFinite(z);
 const hatMass = (b) => Boolean(b) && endlich(b.breite) && endlich(b.hoehe) && b.breite > 0 && b.hoehe > 0;
-const istGezeichnet = (z) => Boolean(z) && ((Array.isArray(z.referenzen) && z.referenzen.length > 0) || (z.versatz && Object.keys(z.versatz).length > 0));
+// Un dessin qui ne porte que des symboles posés (à la main ou par « automatisch einzeichnen ») est un dessin : il sort aussi.
+const istGezeichnet = (z) => Boolean(z) && ((Array.isArray(z.referenzen) && z.referenzen.length > 0) || (z.versatz && Object.keys(z.versatz).length > 0) || freieObjekte(z).length > 0);
+/** Les espèces d'objets libres qui ont leur ligne de légende, dans l'ordre imprimé. */
+const FREI_LEGENDE = [[OBJEKT_ART.POSTEN_HFE, "posten"], [OBJEKT_ART.HANDSCHALTER, "handschalter"], [OBJEKT_ART.EINSCHALTPUNKT, "einschaltpunkt"], [OBJEKT_ART.WARNBEREICH_GRENZE, "grenze"]];
+const LEGENDE_ZEILE = 10.5;
 const istLinie = (o) => Array.isArray(o.stuecke);
 
 /** Les dessins à sortir, dans l'ordre des feuilles ; un dessin dont la feuille a disparu est signalé, pas tracé. */
@@ -104,8 +110,9 @@ export function lageplanEintraege(blaetter, zeichnungen) {
 }
 
 /** La place du plan et des cases d'information : la disposition qui laisse le plan le plus grand. */
-function anordnung(verhaeltnis) {
-  const BAND = 138;
+function anordnung(verhaeltnis, mehr = 0) {
+  // `mehr` : la hauteur que demandent les lignes de légende des symboles posés (0 : la page d'avant, au point près).
+  const BAND = 138 + mehr;
   const kandidaten = [
     { format: FORMAT_QUER, plan: { x: 21, y: 64, w: 580, h: 502 }, info: { x: 607, y: 64, w: 214, h: 502 }, spalte: true },
     { format: FORMAT_QUER, plan: { x: 21, y: 64, w: 800, h: 502 - BAND - 6 }, info: { x: 21, y: 566 - BAND, w: 800, h: BAND }, spalte: false },
@@ -139,7 +146,15 @@ function zeichnungElemente(z, stand, ort, k, bild) {
   const strich = (an) => (an ? [e * 0.5 * k, e * 0.35 * k] : null);
   const halo = { size: e * 0.62 * k, fett: true, anker: "m", halo: e * 0.2 * k };
   const merkmale = { gestrichelt: false, pfeil: false, sonstiges: false };
+  /** L'image de la maison centrée sur (x, y) du dessin ; rend sa demi-hauteur (unités du dessin × e). */
+  const haus = (hs, x, y) => {
+    z.el.push({ t: "bild", art: hs.bild, x: X(x - (hs.breite * e) / 2), y: Y(y - (hs.hoehe * e) / 2), w: hs.breite * e * k, h: hs.hoehe * e * k });
+    return (hs.hoehe * e) / 2;
+  };
   const eich = stand.eichung;
+  // Ce qui se trace et où s'écrit chaque étiquette : les règles de l'écran (lageplanEtiketten.js).
+  const dessin = dessinPlan(stand, bild, { mitBildern: true });
+  const etikett = (key, o, halb) => { const p = dessin.ort.get(key) || { x: o.x, y: o.y + halb + e }; return [X(p.x), Y(p.y)]; };
   if (eich) z.pfad(eich.punkte.map(pkt), { farbe: "planBlau", breite: e * 0.06 * k, deckkraft: 0.6, gestrichelt: [e * 0.3 * k, e * 0.3 * k] });
 
   for (const o of stand.objekte.filter(istLinie)) {
@@ -153,35 +168,72 @@ function zeichnungElemente(z, stand, ort, k, bild) {
     if (o.sichtbar && o.meter != null) z.text(`${o.meter} m`, X(o.x), Y(o.y + (zone ? -e * 0.55 : e * 0.85)), { ...halo, farbe: "planRot" });
   }
 
-  for (const o of stand.objekte.filter((x) => !istLinie(x) && x.sichtbar && endlich(x.x) && endlich(x.y))) {
+  for (const o of dessin.fest) {
+    const key = `o:${o.id}`;
     const r = e * 0.72;
     const anker = o.anker && endlich(o.anker.x) ? o.anker : { x: o.x, y: o.y };
     const lose = Boolean(o.ausserhalb || o.extrapoliert);
     if (lose || o.verschoben) merkmale.gestrichelt = true;
     z.linie(X(anker.x), Y(anker.y), X(o.x), Y(o.y), { farbe: "planDunkel", breite: e * 0.06 * k, deckkraft: 0.7, gestrichelt: strich(o.verschoben) });
     z.kreis(X(anker.x), Y(anker.y), e * 0.15 * k, { fill: "planDunkel" });
-    const textY = anker.y >= o.y ? o.y - r - e * 0.3 : o.y + r + e * 0.75;
-    if (o.art === OBJEKT_ART.BEGINN) {
+    const hs = dessin.haus.get(key) || null;
+    const halb = hs ? (hs.hoehe * e) / 2 : r;
+    const [tx, ty] = etikett(key, o, halb);
+    const wort = dessin.text.get(key) || "";
+    if (hs) {
+      // Une image ne se met pas en pointillé : un cercle pointillé autour d'elle dit que la place est incertaine.
+      if (lose) z.kreis(X(o.x), Y(o.y), (halb + e * 0.25) * k, { farbe: o.ausserhalb ? "planRot" : "planDunkel", breite: e * 0.08 * k, gestrichelt: strich(true) });
+      haus(hs, o.x, o.y);
+      z.text(wort, tx, ty, { ...halo, farbe: o.ausserhalb ? "planRot" : "planDunkel" });
+    } else if (o.art === OBJEKT_ART.BEGINN) {
       z.kreis(X(o.x), Y(o.y), r * k, { fill: "weiss", farbe: o.ausserhalb ? "planRot" : "planDunkel", breite: e * 0.1 * k, gestrichelt: strich(lose) });
       z.text(o.kuerzel || "", X(o.x), Y(o.y + e * 0.2), { size: e * 0.52 * k, fett: true, anker: "m", farbe: "planDunkel" });
-      z.text(`km ${kmText(o.km)}`, X(o.x), Y(textY), { ...halo, farbe: o.ausserhalb ? "planRot" : "planDunkel" });
-    } else if (o.art === OBJEKT_ART.WARNGEBER) {
-      z.pfad([[X(o.x), Y(o.y - r)], [X(o.x + r), Y(o.y + r * 0.75)], [X(o.x - r), Y(o.y + r * 0.75)]], { geschlossen: true, fill: "planGelb", farbe: "planDunkel", breite: e * 0.1 * k, rund: true, gestrichelt: strich(o.extrapoliert) });
-      z.text(L.KURZ[o.art], X(o.x), Y(textY), { ...halo, farbe: "planDunkel" });
-    } else if (o.art === OBJEKT_ART.ZENTRALE) {
-      z.pfad([[X(o.x - r), Y(o.y - r * 0.7)], [X(o.x + r), Y(o.y - r * 0.7)], [X(o.x + r), Y(o.y + r * 0.7)], [X(o.x - r), Y(o.y + r * 0.7)]], { geschlossen: true, fill: "weiss", farbe: "planDunkel", breite: e * 0.1 * k, gestrichelt: strich(o.extrapoliert) });
-      z.text(L.KURZ[o.art], X(o.x), Y(textY), { ...halo, farbe: "planDunkel" });
+      z.text(wort, tx, ty, { ...halo, farbe: o.ausserhalb ? "planRot" : "planDunkel" });
     } else {
       // Une espèce que ce fichier ne connaît pas (un symbole ajouté ailleurs) : un losange, et son nom écrit.
       merkmale.sonstiges = true;
       z.pfad([[X(o.x), Y(o.y - r)], [X(o.x + r), Y(o.y)], [X(o.x), Y(o.y + r)], [X(o.x - r), Y(o.y)]], { geschlossen: true, fill: "weiss", farbe: "planDunkel", breite: e * 0.1 * k, rund: true, gestrichelt: strich(lose) });
-      z.text([o.kuerzel || o.name || o.art || o.id, endlich(o.km) ? `km ${kmText(o.km)}` : null].filter(Boolean).join(" · "), X(o.x), Y(textY), { ...halo, farbe: "planDunkel" });
+      z.text(wort, tx, ty, { ...halo, farbe: "planDunkel" });
     }
     if (o.ausserhalb && o.pfeil && endlich(o.pfeil.winkel)) {
       merkmale.pfeil = true;
       const c = Math.cos(o.pfeil.winkel);
       const s = Math.sin(o.pfeil.winkel);
-      z.pfad([[r + e * 0.15, -e * 0.3], [r + e * 0.8, 0], [r + e * 0.15, e * 0.3]].map(([px, py]) => [X(o.x + px * c - py * s), Y(o.y + px * s + py * c)]), { geschlossen: true, fill: "planRot" });
+      const ab = hs ? halb + e * 0.25 : r;
+      z.pfad([[ab + e * 0.15, -e * 0.3], [ab + e * 0.8, 0], [ab + e * 0.15, e * 0.3]].map(([px, py]) => [X(o.x + px * c - py * s), Y(o.y + px * s + py * c)]), { geschlossen: true, fill: "planRot" });
+    }
+  }
+
+  // Les symboles posés par le planificateur ou par « automatisch einzeichnen » (zeichnung.objekte) :
+  // les formes de l'écran (freiSymbol de LageplanZeichnung.jsx), les images de la maison où il y en a.
+  merkmale.frei = new Set();
+  // Le Beginn remplacé partout par le poste posé n'a plus sa ligne de légende.
+  merkmale.beginn = dessin.fest.some((o) => o.art === OBJEKT_ART.BEGINN);
+  for (const o of dessin.frei) {
+    const r = e * 0.72;
+    const hs = hausSymbol(o);
+    const halb = hs ? (hs.hoehe * e) / 2 : r;
+    merkmale.frei.add(o.art);
+    if (o.anker && endlich(o.anker.x) && endlich(o.anker.y)) {
+      if (o.verschoben || o.schematisch) merkmale.gestrichelt = true;
+      z.linie(X(o.anker.x), Y(o.anker.y), X(o.x), Y(o.y), { farbe: "planDunkel", breite: e * 0.06 * k, deckkraft: 0.7, gestrichelt: strich(o.verschoben || o.schematisch) });
+    }
+    if (hs) haus(hs, o.x, o.y);
+    else if (o.art === OBJEKT_ART.HANDSCHALTER) {
+      z.pfad([[X(o.x - r * 0.9), Y(o.y - r * 0.65)], [X(o.x + r * 0.9), Y(o.y - r * 0.65)], [X(o.x + r * 0.9), Y(o.y + r * 0.65)], [X(o.x - r * 0.9), Y(o.y + r * 0.65)]], { geschlossen: true, fill: "weiss", farbe: "planDunkel", breite: e * 0.1 * k, rund: true });
+      z.kreis(X(o.x), Y(o.y), r * 0.36 * k, { fill: "planRot", farbe: "planDunkel", breite: e * 0.06 * k });
+    } else if (o.art === OBJEKT_ART.EINSCHALTPUNKT) {
+      z.pfad([[X(o.x), Y(o.y - r * 0.6)], [X(o.x + r * 0.6), Y(o.y)], [X(o.x), Y(o.y + r * 0.6)], [X(o.x - r * 0.6), Y(o.y)]], { geschlossen: true, fill: "planRot", farbe: "weiss", breite: e * 0.06 * k });
+    } else if (o.art === OBJEKT_ART.WARNBEREICH_GRENZE) {
+      z.linie(X(o.x), Y(o.y - r), X(o.x), Y(o.y + r), { farbe: "planRot", breite: e * 0.16 * k, kappe: "rund" });
+    }
+    const wort = o.etikett || o.kuerzel || "";
+    if (wort) { const [tx, ty] = etikett(`f:${o.id}`, o, halb); z.text(wort, tx, ty, { ...halo, farbe: o.ausserhalb ? "planRot" : "planDunkel" }); }
+    if (o.ausserhalb && o.pfeil && endlich(o.pfeil.winkel)) {
+      merkmale.pfeil = true;
+      const c = Math.cos(o.pfeil.winkel);
+      const s = Math.sin(o.pfeil.winkel);
+      z.pfad([[halb + e * 0.45, -e * 0.3], [halb + e * 1.1, 0], [halb + e * 0.45, e * 0.3]].map(([px, py]) => [X(o.x + px * c - py * s), Y(o.y + px * s + py * c)]), { geschlossen: true, fill: "planRot" });
     }
   }
 
@@ -209,7 +261,15 @@ export function lageplanBlattPlan(eintrag, messen, optionen = {}) {
   const z = zeichner(messen);
   const { blatt, zeichnung } = eintrag;
   const bild = hatMass(eintrag.bild) ? eintrag.bild : null;
-  const a = anordnung(bild ? bild.breite / bild.hoehe : 580 / 502);
+  // Les lignes de légende qu'ajoutent les symboles posés : la page leur fait la place, le plan cède la sienne.
+  const warnsystem = blatt.blattArt === "warnsystem";
+  const freiArten = new Set(freieObjekte(zeichnung).map((o) => o.art));
+  const freiZeilen = [
+    ...FREI_LEGENDE.filter(([art]) => freiArten.has(art)).map(([, zeile]) => zeile),
+    !warnsystem && freiArten.has(OBJEKT_ART.WARNGEBER) ? "wg" : null, !warnsystem && freiArten.has(OBJEKT_ART.ZENTRALE) ? "zentrale" : null,
+  ].filter(Boolean);
+  const mehr = freiZeilen.length * LEGENDE_ZEILE;
+  const a = anordnung(bild ? bild.breite / bild.hoehe : 580 / 502, mehr);
   const entwurf = istEntwurf(optionen.status);
   kopfzeile(z, { titel: `${L.TITEL} ${optionen.nummer || blatt.sicherungsplanNr || ""}${eintrag.von > 1 ? L.BLATT_VON(eintrag.nr, eintrag.von) : ""}`, entwurf }, a.format);
 
@@ -247,7 +307,7 @@ export function lageplanBlattPlan(eintrag, messen, optionen = {}) {
   // ── Les trois cases : cartouche, légende, alertes ──
   const i = a.info;
   const [feld, legende, liste] = a.spalte
-    ? [{ x: i.x, y: i.y, w: i.w, h: 92 }, { x: i.x, y: i.y + 98, w: i.w, h: 152 }, { x: i.x, y: i.y + 256, w: i.w, h: i.h - 256 }]
+    ? [{ x: i.x, y: i.y, w: i.w, h: 92 }, { x: i.x, y: i.y + 98, w: i.w, h: 152 + mehr }, { x: i.x, y: i.y + 256 + mehr, w: i.w, h: i.h - 256 - mehr }]
     : [{ x: i.x + i.w * 0.7 + 3, y: i.y, w: i.w * 0.3 - 3, h: i.h }, { x: i.x, y: i.y, w: i.w * 0.36 - 3, h: i.h }, { x: i.x + i.w * 0.36 + 3, y: i.y, w: i.w * 0.34 - 6, h: i.h }];
 
   kasten(z, feld, L.SCHRIFTFELD);
@@ -263,24 +323,33 @@ export function lageplanBlattPlan(eintrag, messen, optionen = {}) {
 
   kasten(z, legende, L.LEGENDE);
   const u = 7;
-  const warnsystem = blatt.blattArt === "warnsystem";
+  const FREI_WORT = { posten: L.POSTEN, handschalter: L.HANDSCHALTER, einschaltpunkt: L.EINSCHALTPUNKT, grenze: L.GRENZE, wg: L.WARNGEBER, zentrale: L.ZENTRALE };
+  const beginnHaus = hausSymbol({ art: OBJEKT_ART.BEGINN, kuerzel: eintrag.kuerzel }, { postenGesetzt: freiArten.has(OBJEKT_ART.POSTEN_HFE) });
+  /** Une image de la maison dans la légende : 9,6 points de haut, centrée sur (cx, cy). */
+  const legendeBild = (art, cx, cy) => { const hs = hausSymbol({ art }); const h = 9.6; const w = (h * hs.breite) / hs.hoehe; z.el.push({ t: "bild", art: hs.bild, x: cx - w / 2, y: cy - h / 2, w, h }); };
   const zeilenL = [
-    ["zone", L.ARBEITSSTELLE], ["as", L.ANNAEHERUNG], ["beginn", L.BEGINN], warnsystem ? ["wg", L.WARNGEBER] : null, warnsystem ? ["zentrale", L.ZENTRALE] : null,
+    ["zone", L.ARBEITSSTELLE], ["as", L.ANNAEHERUNG], stand && !stand.fehler && merkmale.beginn === false ? null : ["beginn", L.BEGINN], warnsystem ? ["wg", L.WARNGEBER] : null, warnsystem ? ["zentrale", L.ZENTRALE] : null,
+    ...freiZeilen.map((zeile) => [zeile, FREI_WORT[zeile]]),
     ["referenz", L.REFERENZ], merkmale.sonstiges ? ["sonstiges", L.SONSTIGES] : null, merkmale.gestrichelt ? ["gestrichelt", L.GESTRICHELT] : null, merkmale.pfeil ? ["pfeil", L.PFEIL] : null,
   ].filter(Boolean);
   let ly = legende.y + 16;
   const lBis = legende.y + legende.h - (stand && stand.eichung ? 22 : 3);
   for (const [art, wort] of zeilenL) {
     const zeilen = umbruch(wort, legende.w - 34, 6.3, false, messen);
-    const h = Math.max(10.5, zeilen.length * 7.6 + 2);
+    const h = Math.max(LEGENDE_ZEILE, zeilen.length * 7.6 + 2);
     if (ly + h > lBis) { z.ueberlaeufe.push({ feld: "legende", text: wort }); continue; }
     const cx = legende.x + 15;
     const cy = ly + 3.5;
     if (art === "zone") z.linie(cx - 9, cy, cx + 9, cy, { farbe: "planRot", breite: u * 0.5, deckkraft: 0.45 });
     if (art === "as") { z.linie(cx - 9, cy, cx + 9, cy, { farbe: "planRot", breite: 1 }); z.kreis(cx - 9, cy, 1.3, { fill: "planRot" }); z.kreis(cx + 9, cy, 1.3, { fill: "planRot" }); }
-    if (art === "beginn") { z.kreis(cx, cy, 4.6, { fill: "weiss", farbe: "planDunkel", breite: 0.8 }); z.text(eintrag.kuerzel || "", cx, cy + 1.4, { size: 3.6, fett: true, anker: "m", farbe: "planDunkel" }); }
-    if (art === "wg") z.pfad([[cx, cy - 4.4], [cx + 4.6, cy + 3.4], [cx - 4.6, cy + 3.4]], { geschlossen: true, fill: "planGelb", farbe: "planDunkel", breite: 0.8, rund: true });
-    if (art === "zentrale") z.pfad([[cx - 5, cy - 3.3], [cx + 5, cy - 3.3], [cx + 5, cy + 3.3], [cx - 5, cy + 3.3]], { geschlossen: true, fill: "weiss", farbe: "planDunkel", breite: 0.8 });
+    if (art === "beginn" && beginnHaus) legendeBild(OBJEKT_ART.POSTEN_HFE, cx, cy);
+    else if (art === "beginn") { z.kreis(cx, cy, 4.6, { fill: "weiss", farbe: "planDunkel", breite: 0.8 }); z.text(eintrag.kuerzel || "", cx, cy + 1.4, { size: 3.6, fett: true, anker: "m", farbe: "planDunkel" }); }
+    if (art === "wg") legendeBild(OBJEKT_ART.WARNGEBER, cx, cy);
+    if (art === "zentrale") legendeBild(OBJEKT_ART.ZENTRALE, cx, cy);
+    if (art === "posten") legendeBild(OBJEKT_ART.POSTEN_HFE, cx, cy);
+    if (art === "handschalter") { z.pfad([[cx - 5.6, cy - 3.6], [cx + 5.6, cy - 3.6], [cx + 5.6, cy + 3.6], [cx - 5.6, cy + 3.6]], { geschlossen: true, fill: "weiss", farbe: "planDunkel", breite: 0.8, rund: true }); z.kreis(cx, cy, 2, { fill: "planRot", farbe: "planDunkel", breite: 0.4 }); }
+    if (art === "einschaltpunkt") z.pfad([[cx, cy - 3.6], [cx + 3.6, cy], [cx, cy + 3.6], [cx - 3.6, cy]], { geschlossen: true, fill: "planRot" });
+    if (art === "grenze") z.linie(cx, cy - 4.4, cx, cy + 4.4, { farbe: "planRot", breite: 1.4, kappe: "rund" });
     if (art === "referenz") { z.kreis(cx, cy, 3, { fill: "weiss", farbe: "planBlau", breite: 0.7 }); z.linie(cx - 5, cy, cx + 5, cy, { farbe: "planBlau", breite: 0.5 }); z.linie(cx, cy - 5, cx, cy + 5, { farbe: "planBlau", breite: 0.5 }); }
     if (art === "sonstiges") z.pfad([[cx, cy - 4.4], [cx + 4.4, cy], [cx, cy + 4.4], [cx - 4.4, cy]], { geschlossen: true, fill: "weiss", farbe: "planDunkel", breite: 0.8 });
     if (art === "gestrichelt") z.linie(cx - 9, cy, cx + 9, cy, { farbe: "planRot", breite: 1, gestrichelt: [3, 2] });
@@ -365,6 +434,16 @@ export async function lageplanSeiten(pdfLib, doc, schrift, eingabe, optionen = {
   const ueberlaeufe = [];
   if (!eintraege.length) return { seiten, hinweise, ueberlaeufe };
   const quelle = await quelleLaden(pdfLib, eingabe.planBytes);
+  // Les symboles de la maison : incrustés une fois dans le document, seulement si une page en porte.
+  const symbole = {};
+  const symboleLaden = async (elemente) => {
+    const arten = [...new Set(elemente.filter((e) => e.t === "bild").map((e) => e.art))].filter((art) => !(art in symbole));
+    if (!arten.length) return;
+    const { SYMBOL_BILD, symbolBytes } = await import("./symbolBilder.js");
+    for (const art of arten) {
+      try { symbole[art] = SYMBOL_BILD[art] ? (SYMBOL_BILD[art].typ === "png" ? await doc.embedPng(symbolBytes(art)) : await doc.embedJpg(symbolBytes(art))) : null; } catch { symbole[art] = null; }
+    }
+  };
   for (const [i, eintrag] of eintraege.entries()) {
     const h = await hintergrundVon(doc, quelle, eintrag.zeichnung);
     const z = eintrag.zeichnung;
@@ -375,7 +454,8 @@ export async function lageplanSeiten(pdfLib, doc, schrift, eingabe, optionen = {
       anlage: (eingabe.anlagen || []).find((x) => x.seite === z.seite) || null,
     }, schrift.messen, optionen);
     const page = doc.addPage([plan.format.breite, plan.format.hoehe]);
-    elementeZeichnen(pdfLib, page, plan.elemente, schrift, { hintergrund: h.seite ? { seite: h.seite, drehung: h.drehung } : null });
+    await symboleLaden(plan.elemente);
+    elementeZeichnen(pdfLib, page, plan.elemente, schrift, { hintergrund: h.seite ? { seite: h.seite, drehung: h.drehung } : null, symbole });
     seiten.push({ page, format: plan.format, blattNr: eintrag.blattNr });
     for (const x of plan.hinweise) hinweise.push({ ...x, blatt: eintrag.blattNr + 1 });
     for (const x of plan.ueberlaeufe) ueberlaeufe.push({ ...x, blatt: eintrag.blattNr + 1 });

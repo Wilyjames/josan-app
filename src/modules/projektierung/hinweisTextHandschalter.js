@@ -24,7 +24,8 @@ export const HANDSCHALTER_TEXT = Object.freeze({
   hs_plan_km_unbekannt: "Die Kilometer, die der Lageplan abdeckt, sind nicht eingetragen: Ob ein Einschaltpunkt außerhalb des Plans liegt, ist nicht entschieden.",
   hs_erkannt_ohne_blatt: "Ein Handschalter ist erkannt, es gibt aber kein Projektierungsblatt dafür.",
   hs_nicht_angekreuzt: "Im Sicherungsplan ist kein Handschalter angekreuzt.",
-  auto_eichung_fehlt: "Der Lageplan ist nicht geeicht: Die Posten werden schematisch am linken und rechten Bildrand gesetzt. Für die genaue Lage zwei Punkte mit bekanntem Kilometer anklicken.",
+  auto_eichung_fehlt: "Der Lageplan ist noch nicht geeicht, deshalb wird nichts eingezeichnet. Bitte zuerst zwei Punkte mit bekanntem Kilometer im Plan anklicken und ihren Kilometer eintragen. Danach werden Posten, Handschalter, Warngeber und Zentrale an ihrem Kilometer eingezeichnet.",
+  auto_schematisch_entfernt: (h) => `${h.anzahl != null ? `${h.anzahl} früher` : "Die früher"} schematisch gesetzten Symbole wurden entfernt: Ihre Lage war nicht aus dem Plan abgeleitet.`,
   auto_bild_fehlt: "Ohne Bild des Lageplans wird nichts eingezeichnet.",
   auto_nichts_zu_zeichnen: "Für dieses Blatt gibt es keinen Handschalter einzuzeichnen.",
   auto_objekt_am_bildrand: (h) => `Ein Punkt (km ${km(h.km)}) liegt außerhalb des Bildes: Das Symbol steht am Bildrand mit Pfeil und Kilometer.`,
@@ -43,6 +44,5 @@ export const HANDSCHALTER_TEXT = Object.freeze({
   weichen_vereinfachte_planung_ueberschritten: (h) => `${h.blatt != null ? `Blatt ${h.blatt + 1}: ` : ""}${h.anzahl != null ? `${h.anzahl} Einschaltstellen` : "Zu viele Einschaltstellen"}. Die vereinfachte ATWS-Planung (Vordruck V17) erlaubt höchstens ${h.max != null ? h.max : "zwei"}; es ist eine vollständige Planung erforderlich (RRil 132.0118A08).`,
   weichen_ueber_systemgrenze: (h) => `${h.blatt != null ? `Blatt ${h.blatt + 1}: ` : ""}${h.anzahl != null ? `${h.anzahl} Einschaltstellen` : "Zu viele Einschaltstellen"}, das gewählte Warnsystem erlaubt laut Hersteller ${h.max != null ? `höchstens ${h.max}` : "weniger"} je Zentrale.`,
   weichen_blatt_unbekannt: (h) => `Der Fahrweg ${h.fahrweg || ""} gehört zu einem Blatt, das es nicht (mehr) gibt.`,
-  auto_warngeber_verteilt: (h) => `${h.gesamt != null ? `${h.gesamt} Warngeber` : "Die Warngeber"}${h.abstandM != null ? ` im Abstand von ${h.abstandM} m` : ""} sind um die Mitte der Arbeitsstelle verteilt eingezeichnet: Die genaue Lage bitte anpassen.`,
   auto_warngeber_km_fehlen: "Der Plan berechnet keine Kilometer der Warngeber: Sie werden nicht automatisch gesetzt.",
 });
