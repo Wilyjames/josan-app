@@ -1352,3 +1352,8 @@ Ordre : « les LN vorbereitet doivent être désormais sur commande … tout ce 
 
 ## 17.11 11:47Z — Anträge et Postfach visibles par tous
 Ordre : « tous les profils doivent pouvoir voir les Anträge et le Postfach, mais chacun ne doit pouvoir bearbeiten que ce qui lui revient ». DÉCIDÉ : hotfix DIAG, clé neuve AUS, garde serveur inchangée ; Anträge privés (Krank, Lohn) signalés avant ouverture.
+
+## 17.11 ~14:15Z — Paie d'octobre (réponses du propriétaire à LOHN)
+1 = A : une Istzeit posée par la Lohnbuchhaltung fait compter le poste à la paie même non bestätigt / constat ouvert ; « ça doit faire automatiquement toutes les étapes intermédiaires ». DÉCIDÉ M6 : lot LECTURE d'abord (clé AUS, hf/1126), puis lot ÉCRITURE des étapes (clé séparée AUS, porte existante, trace Verlauf, jamais d'écrasement humain, R9 staging).
+2 = A : Istzeit avec fin décalée de la pause : inchangé.
+3 = B : jours Büro d'octobre saisis dans l'app par le propriétaire / le Büro (pas de code).
