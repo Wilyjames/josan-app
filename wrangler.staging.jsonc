@@ -21,8 +21,17 @@
   "compatibility_date": "2026-07-19",
   "workers_dev": true,
   "preview_urls": false,
+  // 17.11.2026 · DÉPLOIEMENT SANS COUPURE (workers/assets-tor.js) : un Worker ne tourne
+  // QUE devant /assets/* — un ancien chunk absent reçoit un 404 propre, plus jamais
+  // index.html. Clé ASSETS_OHNE_LUECKE : « aus » = la porte laisse tout passer ;
+  // « an » = le 404 propre ET la reprise des fichiers du build précédent
+  // (scripts/deploy-alte-assets.mjs, avant `wrangler deploy`). Fiche docs/schalter/assets-ohne-luecke.md.
+  "main": "./workers/assets-tor.js",
+  "vars": { "ASSETS_OHNE_LUECKE": "aus" },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/assets/*"],
     "not_found_handling": "single-page-application"
   }
 }
