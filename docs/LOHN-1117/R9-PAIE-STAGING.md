@@ -151,6 +151,7 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 
 ### 2.5d-quindecies `lohn:ln_versionen_marke_1117` (A2 : une version LN-ABGLEICH supprimée ne revient plus)
 - Au staging seulement : Stammdaten › Zuschläge, supprimer les trois versions LN-ABGLEICH (ÜZ, FZ 150 %, NZ 20–06), **recharger avec un second navigateur**. AUS : les trois sont revenues. AN : **elles restent supprimées** ; `app:stammdaten` porte `lnAbgleichRegeln` (vérifier que le champ est bien enregistré et relu — non prouvé en banc serveur).
+- **Avec un login Lohn SEUL** (ni Geschäftsführung ni administrateur), migration 20261117100000 posée : supprimer les trois versions, recharger avec un second navigateur → elles restent supprimées et `lnAbgleichRegeln` est bien dans `app:stammdaten`. Sans la migration, le serveur répond « ok » sans rien écrire (mesure CTRL) : la clé ne s'allume pas avant elle.
 - Supprimer une règle de la maison : aucun champ en plus. Remettre ensuite le staging à la Sicherung.
 
 ### 2.5e `lohn:ist_schritte_schreiben_1117` (écriture : la saisie du Lohn rattrape les étapes) — session du rôle **Lohn**
