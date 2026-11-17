@@ -1,0 +1,8 @@
+HF17 « vorbereitete LN aufräumen » — R9 staging, M6, 17.11
+Runbook : m6/ln-nur-auf-wunsch @ba8d5fc6df docs/r9/LN-VORBEREITET-AUFRAEUMEN.sql. Ordre propriétaire 11:40Z.
+⓪ staging : clés an/an/an ; veraltet false ; commandé 0/0 ; LNW avant : archiviert 21, Entwurf 11, gesendet 1, zu ergänzen 30, zurück erhalten 1 (64).
+⓪ prod (lecture) : clés an/an/an ; veraltet false ; commandé 0/0 ; LNW : archiviert 33, Entwurf 76, gesendet 3, unterschrieben 4, zu ergänzen 123 (239).
+① Vorschau staging : 6 UNBENUTZT = 28 chaînes / 35 fiches. Prod : 105 / 184 (= mesure agent) ; BLEIBT 5+4 chaînes.
+② staging-1 12:12:42Z : 35 archivées. ③ après 1 min : archiviert 56, Entwurf 5, gesendet 1, zu ergänzen 1, zurück 1 (64, total inchangé) ; non-LNW inchangé (zu ergänzen 102) ; veraltet false.
+④ retour audit_q14c_lnw_rueckweg('ln-aufraeumen-staging-1') : zurueck 35 ; ③ = état ⓪ exact.
+② staging-2 : 35 archivées (staging laissé rangé). err24 staging 0,5 h : 0.

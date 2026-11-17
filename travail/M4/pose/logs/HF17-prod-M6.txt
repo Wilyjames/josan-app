@@ -1,0 +1,7 @@
+HF17 « vorbereitete LN aufräumen » — PROD, M6, 17.11
+Runbook m6/ln-nur-auf-wunsch @73a94e8d33 (garde aussi les chaînes avec LN papier reçu). Ordre propriétaire 11:40Z. CTRL : pas de STOP (12:16Z).
+⓪ 12:16Z : commandé 0/0 ; veraltet false ; LNW : archiviert 33, Entwurf 76, gesendet 3, unterschrieben 4, zu ergänzen 123 (239) ; non-LNW : zu ergänzen 607.
+① Vorschau (73a9) : 0=24 ; 1 BLEIBT signiert 5 ch/11 ; 2 BLEIBT Umlauf 4 ch/11 ; 4 BLEIBT Papier 3 ch/14 ; 6 UNBENUTZT 102 ch/170.
+② 12:17:08Z lauf ln-aufraeumen-prod-1 : ergebnis 102 chaînes / 170 fiches / 170 archiviert. Aucun DELETE. Sauvegarde audit_q14c_laeufe/_sicherung.
+③ +1 min : LNW archiviert 203, Entwurf 13, gesendet 3, unterschrieben 4, zu ergänzen 16 (239, total inchangé) ; non-LNW 607 inchangé ; veraltet false ; classes 1/2/4 identiques ; err24 : 1 ligne « permission denied dokumente_vorversionen_plan_text » (lecture seule d'une fenêtre, pas l'app).
+Retour possible : select public.audit_q14c_lnw_rueckweg('ln-aufraeumen-prod-1'); (écrase toute modif postérieure sur ces fiches).
