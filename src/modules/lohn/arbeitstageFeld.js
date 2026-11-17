@@ -67,4 +67,13 @@ export function arbeitstageGleich(a, b) {
  *  cours**, comme le Land de T44. Jamais une date rétroactive : un mois passé,
  *  clos ou déjà parti en DATEV, ne change pas parce qu'on coche une case
  *  aujourd'hui. L'écran n'en propose pas d'autre. */
-export const arbeitstageAb = (heute = null) => `${String(heute || new Date().toISOString().slice(0, 10)).slice(0, 7)}-01`;
+export function arbeitstageAb(heute = null) {
+  //  LA DATE LOCALE, JAMAIS `toISOString` (M5, ioeq 5b — comme
+  //  `bundeslandAbStandard` de T44). Le 1er janvier à 00h30 à Berlin, l'heure
+  //  UTC est encore le 31 décembre : `toISOString` aurait rendu le 1er du mois
+  //  PRÉCÉDENT, et la borne du Verlauf aurait figé un mois de trop — en hiver
+  //  comme en été, l'Allemagne est toujours en avance sur UTC.
+  const d = heute == null || heute instanceof Date ? (heute || new Date()) : null;
+  if (!d) return `${String(heute).slice(0, 7)}-01`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
+}
