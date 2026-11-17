@@ -530,8 +530,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
-    let schritte = null; if (wert && !ma) { try { schritte = await istSchritteNachholen({ ort, wert, kanal, akteur, rolle }); } catch (e) { console.warn("[zeitbefund] istSchritte", e); } }   // 17.11 : unter lohn:ist_schritte_schreiben_1117 ; AUS = null
-    invalidiere();
+    let schritte = null; if (wert && !ma) { try { schritte = await istSchritteNachholen({ ort, wert, kanal, akteur, rolle }); } catch (e) { console.warn("[zeitbefund] istSchritte", e); } } invalidiere();   // 17.11 : unter lohn:ist_schritte_schreiben_1117 ; AUS = null
     return { id, ist: wert, quelle, ...(schonAbgerechnet ? { nachAbrechnung: true } : {}), ...(schritte ? { schritte } : {}) };
   },
 
