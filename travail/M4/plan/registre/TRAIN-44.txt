@@ -15,7 +15,7 @@ B44 P1 P12 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 
 B44 P1 P44 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 P1 P56 | CODÉ, branche m3/t44-* (voir RENDU M3 cz6c) | M3 | — | à cueillir
 B44 41 C8 | MANQUANT (BILAN 39-42) | ma-b, m3/t44-41-c8-1116b @8dad3c6e64 | CTRL CONFORME 22:12Z (passe App.jsx 0 rouge neuf) | livré éteint
-B44 41 H5 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 41 H5 | À CODER | ma-a : m3/t44-h5-1117 (cueillir a/u-app1-f-1111 @806a725da7), sans clé | verrou App.jsx = ma-a | en cours 17.11
 B44 41 P37 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 41 P38 | MANQUANT (BILAN 39-42) | ma-b, 1116b @8233cf97cc | CTRL CONFORME 22:12Z (porté par P39) ; cueillir avant P39 | livré éteint
 B44 41 P39 | MANQUANT (BILAN 39-42) | ma-b, 1116c @9c6b8ad3af, clé plan:senden_hinweis | CTRL CONFORME 22:12Z ; carte régénérée au train | livré éteint
@@ -27,7 +27,7 @@ B44 41 P65 | CODÉ, branche m3/t44-* (voir RENDU M3 cz6c) | M3 | — | à cueill
 B44 41 P73 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | déjà au gel (d57a246b18 ancêtre de 8b2c35a640) ; M6 21:51Z | FERMÉ
 B44 41 P74 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 41 SM-04 | MANQUANT (BILAN 39-42) | ma-b, @95b32bfbcb, aucune clé | CTRL CONFORME 22:39Z | livré
-B44 41 VW-06 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 41 VW-06 | À CODER | ma-b : m3/t44-vw06-1117 (logic.js:696), clé neuve AUS | après VW-04 | en cours 17.11
 B44 41 FZ-08 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 42 A23 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 42 A24 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
@@ -39,7 +39,7 @@ B44 42 I2 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 |
 B44 42 I4 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 42 K2 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 42 K3 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
-B44 42 L3 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 42 L3 | MIGRATION seule → BLOQUE A.mig M4 (m1ju 06:31Z) | M4 | — | chez M4
 B44 42 P92 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 42 P103 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 42 P122 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
@@ -59,9 +59,9 @@ B44 40 C7 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3
 B44 41 P44 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 P47 | PARTIEL (BILAN 39-42) | ma-b, m3/t44-41-p47b-1116 @61db0cc4ac, clé schale:qcm_p1_schirm AUS ; roles.js à l octet ; ne pas cueillir 337865a5c1 | CTRL CONFORME 04:22Z (critère 2, 1955 bancs, 0 rouge neuf) ; capture OK propriétaire 05:53Z ; allumage avec le train 44 | livré éteint
 B44 41 P57 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 41 P58 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 P58 | À CODER (teilVorab + onglets ≥ 48 px) | ma-a : m3/t44-p58-1117, clé neuve AUS, banc nav37 | après H5 | en cours 17.11
 B44 41 P78 | PARTIEL (BILAN 39-42) | ma-a, @0e418aa762, clé ln:anschreiben_sperre AUS | CTRL CONFORME 23:04Z ; carte régénérée au train ; rights-adjacent : allumage sur ordre écrit | livré éteint
-B44 41 VW-04 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 VW-04 | À CODER | ma-b : m3/t44-vw04-1117 (cueillir 21791cbf0d), clé personal:medizin_dokument_maske AUS | verwaltung = ma-b | en cours 17.11
 B44 41 FZ-09 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 B14 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 I5 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
