@@ -10,6 +10,7 @@
 //  contredire. Pure, sans écriture, sans réseau.
 // ============================================================
 import { schichtLuecken } from "../../lib/schichtVollstaendig.js";
+import { schalterAn } from "../../data/backendFlag.js";   // T44 P44 : la clé de « Zu tun », AUS
 import { clean } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 
@@ -49,7 +50,21 @@ export function sollLueckenDerWoche(week) {
 const ZU_TUN_TUER = "tuer";   // = ZU_TUN.TUER (lib/planung/wochenVorschlag.js)
 
 /** Les Schichten refusées de la semaine, comme points « Zu tun » à remplacer. */
+// ------------------------------------------------------------
+//  T44 · 41 P44 (ordre M3 ldwa, 16.11) — L'INTERRUPTEUR DE « ZU TUN ».
+//  L'hôte (App.jsx:11322) passe enfin `statusVon` au PlanungsPanel : « Zu tun »
+//  compte alors AUSSI les Schichten refusées de la semaine. C'est un
+//  comportement neuf — l'écran dit un nombre différent — donc il passe derrière
+//  une clé, livrée AUS. À AUS, la fonction rend la liste vide : exactement ce
+//  qu'elle rend aujourd'hui, puisque personne ne lui passait `statusVon`.
+//  Une lecture de carte qui échoue vaut AUS.
+//  Fiche : docs/schalter/planung-zutun-abgelehnt.md
+// ------------------------------------------------------------
+export const P44_ABGELEHNT_SCHALTER = "planung:zutun_abgelehnt";
+export function p44AbgelehntAn() { try { return schalterAn(P44_ABGELEHNT_SCHALTER) === true; } catch { return false; } }
+
 export function abgelehnteDerWoche(week, statusVon, t = (x) => x) {
+  if (!p44AbgelehntAn()) return [];   //  AUS : la liste vide d'aujourd'hui, au bit près
   const out = [];
   if (!week || !Array.isArray(week.blocks) || typeof statusVon !== "function") return out;
   week.blocks.forEach((b, bi) => {
