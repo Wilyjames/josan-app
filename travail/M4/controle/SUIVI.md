@@ -2130,3 +2130,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:39Z · ASM : verdict PROJ fcfd (styles 0 neuf) + reposes M3 CONFORMES, écart auteur 85dc/7387.
 - 16:42Z · fuhrpark:bedarf_glocke an→aus en prod (M6, risque ping-pong DIAG). Attendu prod-attendu-glocke-aus-CTRL.json 884 2ff10ab8e4bb = prod-apres-bedarf-aus-M6.json (cmp IDENTIQUE). NOUVELLE RÉFÉRENCE PROD. Écart glocke clos côté prod ; correctif DIAG cdadf963dc (bedarf_glocke_nur_voll) à juger dans hf/1126.
 - 16:58Z · VERDICTS : hf/1126 0808 CONFORME AUS final (lots 9/9, globals 4=4, styles 0) ; DIAG Kraftstoff 72bfa54bbf CONFORME AUS (8/8, 1547/1547, sans code 6 rouges) ; R9 HF5 5ec70698ce CONFORME (22/22).
+- 17:06Z · M5 : remesure ist-schritte + RLS Durchführung (droit schreiben.durchfuehrung, pas le motif) + D2 + attentes 4jpv/ROLLEN/férié/p068 répondues. M3 7xlu/kkue : auteur H5/P58 corrigé à la cueillette, pas de repose.
