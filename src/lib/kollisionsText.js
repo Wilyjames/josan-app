@@ -120,6 +120,7 @@ const FESTE_SCHLUESSEL = {
   if (/^foto:/.test(roh)) return { text: tt("Foto"), roh };
   if (/^chat:/.test(roh)) return { text: tt("Chat"), roh };
   if (/^backup:/.test(roh)) return { text: tt("Sicherung"), roh };
+  const lesefehler = /^lesefehler:(.+)$/.exec(roh); if (lesefehler) return { text: tt(lesefehler[1]), roh };   // T44 I2 : le nom d'une requête tombée (lib/lesefehlerKanal.js)
   return { text: roh, roh };
 }
 
