@@ -11,7 +11,7 @@
 //    réponse (c'est le « vrai droit »), et la retirer remet le standard.
 //  Aucune donnée réelle.
 // ============================================================
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
 import { jsStellen, bestandLesen } from "../../../scripts/rechte/rollen-inventar.mjs";
 import { setRechteZeilen, setRechteKatalog, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
 import { gfReiterAktiv, gfMenuGruppe, gfNav, GF_NAV_GRUPPE } from "../../modules/koordination/gfKontrolle.js";
@@ -77,6 +77,33 @@ describe("ROLLEN-VRAIS-DROITS · ② comportement par défaut identique", () => 
   });
   it("les rubriques de tuile « argent » ne changent pas (ce ne sont pas des profils)", () => {
     expect([...KACHEL_GELD_DOMAENEN]).toEqual(["kraftstoff", "fuhrpark", "verwaltung", "lohn", "statistiker"]);
+  });
+});
+
+describe("ROLLEN-VRAIS-DROITS · ④ le standard de lohn.urlaubkuerzung_entscheiden (M5 ci8p ; modèle lohnein-t1 ⑦)", () => {
+  it("le standard de lohn.urlaubkuerzung_entscheiden = lohn + master (18 cas, table non lue et table lue sans le droit)", async () => {
+    const profile = [...DROLEN, "", null];
+    expect(profile).toHaveLength(18);
+    for (const zeilen of [[], fremd]) {
+      setRechteZeilen(zeilen);
+      expect(profile.filter((r) => darfKuerzungEntscheiden(r)).sort(), `${zeilen.length} lignes`).toEqual(["lohn", "master"]);
+    }
+    // La liste écrite dans l'appel (urlaubKuerzung.js) est le repli quand le catalogue ne connaît pas le droit :
+    // on retire le droit du catalogue (simulé, aucune source touchée) — la même réponse.
+    vi.resetModules();
+    vi.doMock("../../lib/rechteKatalog.js", async (orig) => {
+      const m = await orig();
+      return { ...m, standardRollen: (r) => (r === "lohn.urlaubkuerzung_entscheiden" ? null : m.standardRollen(r)) };
+    });
+    try {
+      const speicher = await import("../../lib/rechteSpeicher.js");
+      const { darfKuerzungEntscheiden: ohneKatalog } = await import("../../modules/lohn/urlaubKuerzung.js");
+      for (const zeilen of [[], fremd]) {
+        speicher.setRechteZeilen(zeilen);
+        expect(profile.filter((r) => ohneKatalog(r)).sort(), `repli, ${zeilen.length} lignes`).toEqual(["lohn", "master"]);
+      }
+      speicher.setRechteZeilen([]);
+    } finally { vi.doUnmock("../../lib/rechteKatalog.js"); vi.resetModules(); }
   });
 });
 
