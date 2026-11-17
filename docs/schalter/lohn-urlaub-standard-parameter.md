@@ -67,20 +67,49 @@ devine pas » : une personne sans saisie reste **« nicht erfasst »**, et
 lot n'y change rien** : aucune personne ne gagne un droit parce qu'un paramètre
 a été posé.
 
-Le paramètre sert à **PROPOSER**, par `urlaubAnspruchVorschlag(ma)`
-(`modules/verwaltung/urlaubSaisieFest.js`) :
+Le paramètre sert à **PROPOSER**. La fonction est **livrée et mesurée** :
 
-- le **gris** du champ « Urlaub/J. » de la fiche (`StammdatenSchirm.jsx`) ;
-- et la valeur offerte quand on saisit quelqu'un.
+```
+modules/verwaltung/urlaubSaisieFest.js#urlaubAnspruchVorschlag(ma)
+```
 
-Le gris dit **les deux choses à la fois** — « nicht erfasst · Vorschlag 14 » —
-pour qu'une case vide ne puisse jamais se lire comme « cette personne a 14 ».
-Le survol le répète en toutes lettres.
+Elle rend le défaut du contrat **paramètre compris** — et `null` quand la clé
+est **AUS**, donc l'écran reste celui d'aujourd'hui au caractère près. Elle
+**n'entre dans aucun calcul** : `anspruchQuelle` reste
+`{ wert: null, quelle: null }` sous EIN, et `urlaubAnspruch.js` n'est pas
+touché.
 
-`urlaubAnspruchVorschlag` rend `null` quand la clé est **AUS** : l'écran est
-alors celui d'aujourd'hui, au caractère près. Elle **n'entre dans aucun
-calcul** — `anspruchQuelle` reste `{ wert: null, quelle: null }` sous EIN, et
-`urlaubAnspruch.js` n'est pas touché.
+### ⛔ BLOQUÉ : le branchement au gris du champ « Urlaub/J. »
+
+La seconde moitié de la règle M5 (c) — **le gris du champ et la valeur
+proposée à la saisie** — demande de toucher la ligne 1143 de
+`modules/stammdaten/StammdatenSchirm.jsx`. Trois gardes l'épinglent :
+
+1. **`__tests__/t36/e1-stammdaten-gleicher-text.test.js`** — la preuve T36 E1 :
+   l'écran est **octet pour octet** la fonction sortie d'App.jsx, et chacun de
+   ses noms libres se résout vers la même source. Un nom importé de plus
+   (`urlaubAnspruchVorschlag`) casse le sha ET la table de résolution. Le banc
+   dit lui-même : la fixture ne se réécrit **que sur la base, jamais après le
+   déplacement**.
+2. **`__tests__/u-app1-conges-1111/urlaub-nicht-erfasst.test.js`** — il
+   **exécute** l'expression du placeholder avec une liste fermée de noms :
+   un nom de plus lève `ReferenceError`.
+3. **`modules/verwaltung/__tests__/r33-urlaub-je-jahr-wirkt.test.js`** — il
+   épingle l'expression du placeholder **mot pour mot**.
+
+Le texte essayé (et retiré) disait les deux choses à la fois, pour qu'une case
+vide ne se lise jamais comme un droit :
+
+```
+nicht erfasst · Vorschlag 14
+```
+
+**Ma reco** : le passage sanctionné existe — une **6ᵉ correction déclarée** dans
+`__tests__/t36/_design-stamm-5.js` (qui ramène déjà cinq divergences voulues à
+leur forme d'avant), plus la mise à jour des deux autres gardes. Toucher la
+preuve d'identité T36 est une décision de CTRL, pas la mienne : **je ne l'ai
+pas prise**. Le reste du lot ne l'attend pas — la fonction est là, il ne reste
+qu'à l'appeler.
 
 ## Droits : AUCUN de neuf
 
@@ -112,6 +141,14 @@ l'**Urlaubsentgelt** des jours pris. C'est de l'argent.
 
 **Capture de l'écran de réglages au propriétaire avant la prod.**
 
+Deux bornes de banc touchées, nommées ici pour qu'on les relise :
+`modules/lohn/einstellungen/__tests__/lohnein-t1.test.jsx` ③ gagne les deux ids
+`H1-urlaub-vollzeit` / `H1-urlaub-teilzeit` à son inventaire des lignes
+*angebunden*, et son ⑧ compte désormais les boutons « Ändern » **sur ce même
+inventaire** (`LOHN_EINSTELLUNGEN.filter(e => e.angebunden).length`) au lieu du
+chiffre 8 écrit à la main — comme le font déjà les trois lignes au-dessus de
+lui. Aucune assertion retirée.
+
 ## Banc
 
 `src/lib/__tests__/p1-p54c-urlaub-standard-parameter.test.js`, **24 cas** :
@@ -124,7 +161,7 @@ l'**Urlaubsentgelt** des jours pris. C'est de l'argent.
 - **⑨⑩⑪ l'écran** : les deux lignes branchées, expliquées, à confirmer ; le droit
   existant ; aucun droit neuf dans `roles.js` ;
 - **Ⓚ–Ⓡ la PROD** (saisie_fest EIN) : AUS + 14 → Teilzeit 14 ; **EIN + 14 →
-  toujours `null` sans saisie**, et le gris propose 14 ; la saisie reste
+  toujours `null` sans saisie**, et le Vorschlag vaut 14 ; la saisie reste
   au-dessus de tout ; clé éteinte → aucun Vorschlag ; Minijob → rien à
   proposer ; `anspruchQuelle` reste vide.
 
