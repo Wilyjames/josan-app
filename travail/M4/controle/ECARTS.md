@@ -671,3 +671,7 @@ Elle élargirait les droits serveur du rôle lohn (state:erinner, state:planungs
 ## 2026-11-17T22:37:48Z · projektierung:lesung_erweitert allumée sans preuve staging
 Aucun Sicherungsplan lu au staging ; PASS seulement chez PROJ (Lesebericht). La clé change la lecture du plan → valeurs du dossier. Condition : 1er Sipla lu en prod comparé par PROJ à son Lesebericht (1.1, 1.7, 2.4–2.7, 3.3) ; au 1er écart, clé → AUS.
 Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refusée, pas de contournement). Preuve hors prod : plan réel FF5 (14 lignes neuves, 0 erreur) + plans FA réels relus champ par champ. La comparaison du 1er Sipla prod se fait par M6 (valeurs 1.1, 1.7, 2.4–2.7, 3.3, sans nom) → PROJ compare.
+
+## 2026-11-17T22:54:42Z · Gate Sweep importNackt (LOHN c698) : 2 limites nommées
+- lohnSammelRepository.sammelZuruecknehmen : porte d'ÉCRITURE (reprise de Freigaben) jusque-là rangée « lecture » ; révélée par c698 ; fiche de faits à écrire + jugement.
+- S2 (CAS) et P1 (AUDIT) rot sur sammelZuruecknehmen et istzeitTor.antwortDurchIstzeit : l'instrument ne lit pas le corps de la fonction brute importée. Dette : assembler le corps importé. Ni l'une ni l'autre « scharf » avant.
