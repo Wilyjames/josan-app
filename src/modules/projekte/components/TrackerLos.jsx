@@ -5,7 +5,7 @@
 //  Bemerkung, Rechnung brutto et « Bezahlt von … am » (lnFeldPatch, porte aendern) ; sans droit : lecture.
 //  Tout le calcul vient de tracker.js (ba-14). Monté seulement sous read_from["projekte:nachtrag_tracker"] = "an".
 // ============================================================
-import { useState } from "react"; import DatumFeld from "../../../components/DatumFeld.jsx";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
@@ -37,7 +37,7 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
   const k = t.kpi; const abrufe = los.abrufe || [];
   const setze = (index, feld) => async (v) => {
     try { setFehler(""); if (onSpeichern) await onSpeichern(lnFeldPatch(los.id, index, feld, feld === "rechnungBrutto" && v !== "" ? Number(String(v).replace(",", ".")) : v)); }
-    catch (e) { setFehler(String((e && e.message) || e)); }
+    catch (e) { setFehler(klartextBreit(String((e && e.message) || e))); }
   };
   const anzeigeNr = (nr) => { const p = (los.positionen || []).find((x) => clean(x.nr).replace(/\.+$/, "") === nr); return p ? p.nr : nr; };
   return (

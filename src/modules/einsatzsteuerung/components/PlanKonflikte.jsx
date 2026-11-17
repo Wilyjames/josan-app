@@ -29,7 +29,7 @@
 //  plan-konflikt-<n>-server, plan-konflikt-<n>-nimm-meins,
 //  plan-konflikt-<n>-nimm-server, plan-konflikte-schliessen.
 // ============================================================
-import { useState } from "react"; import "../planungLesbar.css"; // M3.css-planung 11.11 : lisibilité Wochenplan / Wochen-Übersicht / Wochenbilanz (feuille chargée avec l'app)
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import "../planungLesbar.css"; // M3.css-planung 11.11 : lisibilité Wochenplan / Wochen-Übersicht / Wochenbilanz (feuille chargée avec l'app)
 import { tt } from "../../../i18n.js";
 import { konfliktOrt } from "../../../lib/planMerge.js";
 
@@ -124,7 +124,7 @@ export default function PlanKonflikte({ konflikte, woche, onWahl, onSchliessen }
     if (!onWahl || laeuft) return;
     setLaeuft(pfad + "|" + wahl); setFehler("");
     try { await onWahl(pfad, wahl, grund); }
-    catch (e) { setFehler((e && e.message) || tt("Die Antwort konnte nicht gespeichert werden.")); }
+    catch (e) { setFehler(klartextBreit((e && e.message) || tt("Die Antwort konnte nicht gespeichert werden."))); }
     finally { setLaeuft(""); }
   };
 

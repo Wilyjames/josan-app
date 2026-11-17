@@ -8,7 +8,7 @@
 //  Historie ohne Eingabe (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428) ;
 //  der Server (trg_12) verweigert ohnehin.
 // ============================================================
-import { useEffect, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
@@ -52,7 +52,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
       setWert(""); setReferenz("");
       toast && toast(tt("Satz gespeichert"));
     } catch (e) {
-      setFehler([String((e && e.message) || e)]);
+      setFehler([klartextBreit(String((e && e.message) || e))]);
     } finally { setLaeuft(false); }
   };
   return (

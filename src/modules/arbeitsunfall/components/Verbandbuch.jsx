@@ -5,7 +5,7 @@
 //  le droit reçoit 42501 et ne voit RIEN ici, pas même le cadre.
 //  Export PDF : la maison (lib/export/pdf.js#erzeugePremiumPdf), paysage.
 // ============================================================
-import { useEffect, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
 import { VERBANDBUCH_KOPF, verbandbuchZeilen } from "../logic.js";
@@ -18,7 +18,7 @@ export default function Verbandbuch({ toast = null }) {
   useEffect(() => {
     let lebt = true;
     arbeitsunfallRepository.verbandbuch().then((l) => { if (lebt) setListe(l); },
-      (e) => { if (!lebt) return; if (e && e.code === "42501") setVerboten(true); else setFehler((e && e.message) || "Verbandbuch nicht lesbar"); });
+      (e) => { if (!lebt) return; if (e && e.code === "42501") setVerboten(true); else setFehler(klartextBreit((e && e.message) || "Verbandbuch nicht lesbar")); });
     return () => { lebt = false; };
   }, []);
   if (verboten) return null;

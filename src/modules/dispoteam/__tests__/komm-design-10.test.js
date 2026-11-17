@@ -131,7 +131,7 @@ describe("E8 · ＋ → Anforderung pose details.bezug.konv (serveur 270500)", (
     vi.doUnmock("../../../supabase.js");
     const d = fs.readFileSync(path.resolve(process.cwd(), "src/modules/anforderungen/components/DispoAnforderungen.jsx"), "utf8");
     const senden = d.slice(d.indexOf("const senden = async"), d.indexOf("return (", d.indexOf("const senden = async")));
-    expect(senden).toMatch(/catch \(e\) \{ setFehler\(\[\(e && e\.message\) \|\| "Nicht gespeichert"\]\); \}/);
+    expect(senden).toMatch(/catch \(e\) \{ setFehler\(\[klartextBreit\(\(e && e\.message\) \|\| "Nicht gespeichert"\)\]\); \}/);   // T44-I1 : via klartextBreit (AUS = identité)
     expect(senden.indexOf("onFertig()")).toBeLessThan(senden.indexOf("catch (e)"));
     expect(d).toMatch(/fehler\.length > 0 && <p className="dt-anf-fehler" role="alert"/);
   });

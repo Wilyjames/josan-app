@@ -33,7 +33,7 @@
 //  voile couvre tout, le retour est retenu, le pad se dessine au doigt) se
 //  prouve par une recette sur staging, pas par le banc de rendu.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { klartextBreit } from "../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt as ttGeraet, ttFor } from "../i18n.js";
 import { clean } from "../lib/format.js";
@@ -276,7 +276,7 @@ export default function KundenModus({
       // Wortlaut 475 : « Alle Seiten ansehen » ouvre la feuille en grand.
       if (oeffnen) setLesen(true);
     } catch (e) {
-      setFehler(String((e && e.message) || e));
+      setFehler(klartextBreit(String((e && e.message) || e)));
     } finally { setLaeuft(false); }
   };
 
@@ -315,7 +315,7 @@ export default function KundenModus({
     } catch (e) {
       // Une porte qui JETTE (stockage refusé, binaire hors ligne) : le trait
       // reste, et le message de la panne se montre tel quel.
-      setFehler(String((e && e.message) || e));
+      setFehler(klartextBreit(String((e && e.message) || e)));
     } finally { setLaeuft(false); }
   };
 
@@ -338,7 +338,7 @@ export default function KundenModus({
       // « unhandled rejection », la demande de correction n'était jamais
       // envoyée, et personne ne le savait. Même règle, même lieu que sa
       // voisine — une panne se dit, elle ne se perd pas.
-      setFehler(String((e && e.message) || e));
+      setFehler(klartextBreit(String((e && e.message) || e)));
     } finally { setLaeuft(false); }
   };
 

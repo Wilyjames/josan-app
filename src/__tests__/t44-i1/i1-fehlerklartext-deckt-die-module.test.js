@@ -1,7 +1,7 @@
 // ============================================================
 //  T44 · I1 (16.11.2026, DIAG) — fiche 42-I1 : LES MESSAGES D'ERREUR DES
 //  MODULES PASSENT PAR fehlerKlartext.
-//  Au gel 8b2c35a640, 74 sites (50 fichiers) mettent `e.message` brut dans
+//  Au gel 8b2c35a640, 73 sites (49 fichiers, hors exceptions) mettent `e.message` brut dans
 //  un état affiché (setFehler, setMeldung, setRefus …) : « TypeError: Failed
 //  to fetch », textes PostgREST anglais, RAISE français. Les toasts, eux,
 //  passent déjà par toastText (App.jsx).

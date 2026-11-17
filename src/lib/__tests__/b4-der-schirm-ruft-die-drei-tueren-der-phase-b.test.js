@@ -386,7 +386,7 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
     expect(corps).toContain("const gelesen=dispoLesen(wb,{von,bis});");
     expect(corps).toContain("setDispoVorschau({ergebnis:gelesen,laedt:false,fehler:\"\",von,bis,datei:fnameRoh});");
     expect(corps, "un échec de lecture doit écrire son motif, jamais disparaître")
-      .toMatch(/catch\(eLesen\)\{[\s\S]{0,600}fehler:String\(/);
+      .toMatch(/catch\(eLesen\)\{[\s\S]{0,600}fehler:klartextBreit\(String\(/);   // T44-I1 : le motif passe par klartextBreit (AUS = identité)
     const iLaedt = corps.indexOf("laedt:true");
     const iLesen = corps.indexOf("const gelesen=dispoLesen(");
     expect(iLaedt, "l'écran s'ouvre AVANT la lecture").toBeGreaterThan(0);

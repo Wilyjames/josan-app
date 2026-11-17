@@ -60,7 +60,7 @@
 //    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern,
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
-import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { anreiseAbreise, dossierMitVorabend, angebotAnlegbar, unterkunftAusAngebot } from "../angebotZurUnterkunft.js"; import { unterkunftRepository } from "../repository.js"; import { frage } from "../../../lib/frage.js";   // M1.ba-01 12.11 · T42
 import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
 import { useQuery } from "@tanstack/react-query";
@@ -1060,7 +1060,7 @@ export default function UnterkunftEntscheidung({
       await qP.refetch();
       if (toast) toast(tt("Von JOSAN bestätigt."));
     } catch (e) {
-      setParamFehler((e && e.message) || tt("Die Bestätigung wurde nicht gespeichert."));
+      setParamFehler(klartextBreit((e && e.message) || tt("Die Bestätigung wurde nicht gespeichert.")));
     } finally { setBestaetigtLaeuft(false); }
   }
 
@@ -1237,7 +1237,7 @@ export default function UnterkunftEntscheidung({
       await unterkunftEntscheidungRepository.kandidatHinzufuegen(neu, akteur);
       setNeu({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
       if (toast) toast(tt("Kandidat eingetragen."));
-    } catch (e) { setNeuFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    } catch (e) { setNeuFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   }
 
   async function kandidatEntfernen(d) {
