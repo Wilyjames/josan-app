@@ -1,0 +1,4 @@
+
+=== hf/1126 B cand6 6dec7195ca (OK CTRL 21:28Z, réserve App.jsx) ===
+21:28:51Z migration A2 20261117100000 posée staging : forme app:stammdaten md5 82f3645063be → 3f5f36ca143a ; teile 30 → 31 ; lnAbgleichRegeln = {"g":["stamm","lohn"]} ; forme moins cette clé = md5 82f3645063be (seule cette clé a changé)
+21:29:47Z déployé staging index-CWahBY8S.js
