@@ -1,4 +1,4 @@
-# R9 paie — staging — chaîne Lohn du 17.11.2026 (B1 → B1e, NZ, FZ, A4, UP, C2, B3, Istzeit = confirmation, D1)
+# R9 paie — staging — chaîne Lohn du 17.11.2026 (hf/1125 : B1 → B1e, NZ, FZ, A4, UP, C2 · hf/1126 : B3, Istzeit = confirmation, C1, C4, D2, A3, C5, C3, B4, D7, D6, D5, A1 · D1)
 
 Joué par M6 au **staging**, après la pose de hf/1125. Rien en production. Aucune écriture SQL de paie : les données d'essai se créent **par l'application**. Seule la ligne `app_config.read_from` change (les clés).
 Personnes et montants **inventés** ; ne noter dans le bus que des écarts et des noms de champs.
@@ -29,6 +29,11 @@ Créer par l'app (Stammdaten, Planung, Anträge, Lohn › Büro) :
 | P13 | « Probe Abzug » | Vollzeit, chantier | 20 €/h | octobre : une retenue Fuhrpark **confirmée** par le Lohn ; puis un Vorschuss à couper sur octobre |
 | P10 | « Probe Schritt » | Vollzeit, chantier | 20 €/h | Schicht mar. 27.10 07:00–15:00, jamais bestätigt, Durchführung ouverte, **sans Istzeit au départ** |
 | P10b | « Probe Abgelehnt » | Vollzeit, chantier | 20 €/h | Schicht mar. 27.10, **refusée** par le Mitarbeiter (motif), sans Istzeit au départ |
+| P15 | « Probe Nachtende » | Vollzeit, chantier | 20 €/h | un poste de nuit daté d'HIER 22:00–06:00, bestätigt — à jouer entre 00:00 et 06:00 (ou avec l'horloge du poste d'essai) |
+| P16 | « Probe Pause » | Vollzeit, chantier | 20 €/h | Schicht lun. 16.11 07:00–15:00, bestätigt ; décompte du Lohn-Manager de 600 min (plus long que la plage), puis de 240 min |
+| P17 | « Probe Krank » | Vollzeit, chantier | 20 €/h | deux arrêts maladie accordés : 16.11–24.12.2026 et 28.12.2026–15.01.2027 (le ven. 25.12 est férié, 26./27. week-end) |
+| P18 | « Probe Geld » | Vollzeit, chantier, AZK | 20 €/h | octobre : une Schicht ordinaire, du AZK-Geld versé (Abbau) et un jour avec VMA |
+| P19 | « Probe Jahr » | Vollzeit, chantier | **14,03 €/h** | la même Schicht 07:00–15:05 le 6 d'octobre, de novembre et de décembre |
 | P6 | « Probe AZK » | Vollzeit, chantier, AZK | 20 €/h | septembre : une Schicht dont un Zeitbefund change les heures ; octobre : une Schicht ordinaire |
 
 Toutes les Schichten : bestätigt (la paie ne compte que celles-là), **sauf P9, P9b, P9c, P10, P10b, P11**. Vérifier que `state:lohnkonfig` porte bien « nur bestätigt » au staging, comme en prod. Faire une **Sicherung** (export) du staging : c'est le point de retour.
@@ -112,6 +117,31 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 ### 2.5d-sexies `lohn:ln_versionen_uez_schutz_1117` (A3 : protection, sans effet sur les données d'aujourd'hui)
 - Avant/après sur tout le monde : identique (les versions LN-ABGLEICH sont déjà enregistrées). Rien d'autre à jouer.
 
+### 2.5d-septies `lohn:nachtschicht_gestern_1117` (C5 : le poste de nuit d'hier n'est payé qu'une fois fini)
+- P15, entre minuit et la fin du poste : AUS, le Lohn-Monat compte déjà la Schicht ; AN, **elle n'y est pas encore** ; après 06:00 elle y entre. Un mois passé, un poste de jour : identiques.
+
+### 2.5d-octies `lohn:nachweis_pause_abrechnung_1117` (C3 : la colonne Pause d'un jour décompté)
+- P16, Stundenzettel : décompte 600 min → colonne Pause **négative → pause du plan (jamais négative)** ; décompte 240 min → Pause **géante → pause du plan**. Heures payées : celles du décompte, avant comme après.
+
+### 2.5d-nonies `lohn:krank_kette_feiertag_1117` (B4 : un férié collé au week-end ne coupe pas la chaîne de maladie)
+- P17, Lohn-Monat de décembre 2026 puis de janvier 2027 : alerte « 7. Krankheitswoche » **absente → présente** (7e semaine dès le 28.12). Aucun montant ne change.
+- Témoin : mêmes arrêts avec deux vrais jours ouvrés entre eux → pas d'alerte, clé AN ou AUS.
+
+### 2.5d-decies `lohn:azk_journal_berlintag_1117` (D7 : la date d'une correction AZK)
+- P18 : faire une correction AZK à la main **entre 00:00 et 02:00** (heure de Berlin) le 1er d'un mois → AUS, la ligne du journal porte la veille ; AN, **le jour même**. Heures et soldes de la ligne : identiques.
+
+### 2.5d-undecies `lohn:verlauf_jahr_monatssumme_1117` (D6 : Verlauf « Jahr » = somme des mois)
+- P19, Verlauf du Mitarbeiter, vue Jahr : Brutto de la rangée 2026 **= somme des trois Lohn-Monate** (AUS : un centime de plus). Vues Monat / Woche / Tag et CSV du mois : identiques.
+
+### 2.5d-duodecies `lohn:monat_export_geldspalten_1117` (D5 : PDF et Excel du Lohn-Monat)
+- P18, Lohn-Monat d'octobre, export PDF puis Excel : colonnes **« AZK-Geld » avant « Brutto », « VMA » après** ; la ligne se recalcule (Grundlohn + Zuschläge + Abw. + AZK-Geld = Brutto ; Brutto + VMA − Abzüge = Auszahlung) ; ligne Summe cohérente.
+- Un mois sans AZK-Geld ni VMA ni Ausgleich : le document a ses neuf colonnes, identique à AUS. CSV du mois et DATEV : identiques.
+- **Ouvrir réellement** les deux fichiers (largeurs, alignement) : ce rendu n'a pas été joué en banc.
+
+### 2.5d-terdecies `lohn:feiertag_zusatz_behaelt_kalender_1117` (A1 lecture : un Feiertag ajouté seul garde le calendrier)
+- Au staging seulement : dans l'ANCIEN éditeur (Stammdaten › Zuschläge) ajouter « 01.11.2027 ». AUS : Lohn › Konditionen › Feiertage 2027 ne montre plus que ce jour, une Schicht du 01.01.2027 n'a plus de FZ. AN : **le calendrier 2027 est là, plus le jour ajouté** ; FZ du 01.01.2027 revenu.
+- Une année écrite par la porte neuve (un jour retiré) : identique AN / AUS. 2026 : identique.
+
 ### 2.5e `lohn:ist_schritte_schreiben_1117` (écriture : la saisie du Lohn rattrape les étapes) — session du rôle **Lohn**
 - P10 : dans Lohn, poser et **libérer** l'Istzeit 07:00–15:30 → la Bestätigung passe à « bestätigt » (en procuration, au nom de la personne du Lohn), la Durchführung à « durchgeführt » ; Verlauf : deux lignes avec le motif « durch Lohnbuchhaltung (Istzeit) ».
 - Reposer la même Istzeit, puis la corriger (15:45) : aucune nouvelle ligne de Bestätigung ni de Durchführung.
@@ -119,6 +149,7 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 - Une Durchführung déjà « nicht durchgeführt » posée par l'Einsatzleitung : inchangée.
 - La même saisie par l'Einsatzleitung (autre canal), ou une Istzeit non libérée : aucune étape.
 - **Double écriture** : si le staging écrit aussi par la RPC serveur (`dualSchreiben`), vérifier dans la base que la confirmation de P10 existe côté tables et pas seulement en KV. Si la RPC refuse le rôle lohn : l'Istzeit reste écrite, l'étape ① ne tient qu'en KV ou sort en erreur → le noter (rôle, message, sans donnée) et le renvoyer à LOHN ; la clé reste AUS en prod.
+- **Garde de rôle** : la même saisie libérée depuis une session Einsatzleitung, Teamleitung ou Geschäftsführung (même si l'écran envoie le canal « lohn ») : l'Istzeit s'écrit, **aucune étape n'est posée** (rapport `fehler: kein_lohn`), aucun motif « durch Lohnbuchhaltung » au Verlauf.
 - Éteindre la clé, puis poser une Istzeit sur une autre Schicht offen : rien n'est rattrapé ; avec la session Lohn, la procuration est refusée.
 
 ### 2.6 `lohn:azk_kette_befund_1117` (D1, déjà en prod, encore AUS)
@@ -142,4 +173,4 @@ Tous les écarts constatés sont dans la liste, aucun autre ; le retour arrière
 
 ## Hors de ce R9 (pas encore corrigé)
 
-Décisions du propriétaire du 17.11 : l'Istzeit saisie avec la fin décalée de la pause continue telle quelle (rien à changer) ; les jours Büro d'octobre sont à saisir dans l'app par le Büro (pas de code). Reste ouvert : l'ancienne impression Lohnabrechnung (App.jsx) pour C2. VMA 25 € Büro / 8 € chantier : réglage de l'app (Lohn › Konditionen), posé par le propriétaire.
+Décisions du propriétaire du 17.11 : l'Istzeit saisie avec la fin décalée de la pause continue telle quelle (rien à changer) ; les jours Büro d'octobre sont à saisir dans l'app par le Büro (pas de code). Reste ouvert (jeton App.jsx) : l'ancienne impression Lohnabrechnung pour C2 ; A2 ; l'ancien éditeur de Feiertage (A1 de fond). Q3 : pas de lot — la règle « qui libère une Istzeit » tient par les droits (banc q3-ist-freigabe-rechte) ; une garde serveur reste à décider par M6. VMA 25 € Büro / 8 € chantier : réglage de l'app (Lohn › Konditionen), posé par le propriétaire.
