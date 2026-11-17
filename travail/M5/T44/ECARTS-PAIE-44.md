@@ -64,3 +64,10 @@ Relecture paiea39-r (15:56Z) : correctif festsatz SÛR (86se 15:50Z) ; 6 rouges 
 - Date d'effet par Lohn-Einstellungen (gültig ab), lue au 1er janvier de l'année du compte : aucune année passée réécrite.
 - Minijob : droit légal aussi (BUrlG) ; option « einbeziehen », cochée par défaut recommandée.
 - (d1, relecture paiea39-r ogny / cen2, DÉCIDÉ M5 00:10Z) : le droit se lit à l'ANNÉE DU COMPTE Urlaub (les lecteurs la passent) ; une version gültig ab 2027-01 ne change jamais le Resturlaub ni l'Abgeltung de 2026. L'Untergrenze ne relève que le DÉFAUT ; une saisie à la main garde la priorité, même sous 4 semaines (risque légal → Hinweis dans un lot suivant). Sous lohn:einstellungen AUS, lohn:urlaub_regel AN donne 24 / 12, et le point C agit quand même.
+
+## P1 P54 (d2) jours de la personne + conversion des soldes (M5, 17.11.2026 01:02Z) · sous lohn:urlaub_regel (AUS) · DÉCIDÉ M5 (l2lg)
+- Le décompte d'un compte Urlaub suit l'UNITÉ du compte (marqueur einheit : absent = lun–ven). Sous AN sans conversion, rien ne change pour un compte.
+- La conversion (option 3, recompte exact depuis tageListe, année en cours et report seulement) change le solde visible des Teilzeit avec cases. Exemple de fiche : 3 j/sem, 12 jours, 1 semaine prise → solde de 7 (lun–ven) à 9 (jours de la personne) = de 1,4 à 3 semaines. C'est du congé dû rendu, en HAUSSE pour la personne.
+- Touchés : Resturlaub, Urlaubsabgeltung, Urlaubsentgelt (jours pris comptés par jours de la personne).
+- Mesure en lecture seule → montrée au propriétaire → écrite par l'app, en une fois, tracée. Jamais une année close. anspruch saisi à la main et comptes sans dates : intouchés, signalés.
+- stundenkontoGutschrift.js (crédit AZK) : HORS d2, garde la liste lun–ven ; son passage aux jours de la personne (le /5 en dur) = lot suivant, écart nommé (bug 03-M1).
