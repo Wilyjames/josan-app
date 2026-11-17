@@ -49,6 +49,24 @@ export function urlaubMinimumHinweisAn() {
 const leer = (v) => v == null || String(v).trim() === "";
 const zahl = (v) => { const n = Number(String(v).trim()); return Number.isFinite(n) ? n : null; };
 
+/** LE JOUR DE RÉFÉRENCE des cases — DELTA M5 `h72w` a).
+ *  Le plus petit entre AUJOURD'HUI et le 31.12 de l'année du compte :
+ *   · année en cours → les cases d'aujourd'hui, comme l'écran ;
+ *   · année passée → les cases EN VIGUEUR à la fin de cette année-là
+ *     (`arbeitstageVerlauf`). Un compte 2025 d'une personne passée depuis à
+ *     3 jours garde son minimum de 20, et ne tombe pas à 12.
+ *  Sans année : aujourd'hui. L'appelant qui passe une date garde la main. */
+export function minimumStichtag(jahr, heute = null) {
+  const d = heute instanceof Date ? heute : heute == null ? new Date() : null;
+  const heuteIso = d
+    ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+    : String(heute).slice(0, 10);
+  const j = Number(jahr);
+  if (!Number.isFinite(j) || j <= 0) return heuteIso;
+  const ende = `${j}-12-31`;
+  return ende < heuteIso ? ende : heuteIso;
+}
+
 /** Les jours de décompte d'une semaine, pour CETTE personne. Suit les cases de
  *  P54d2 dès que leur clé est allumée, et vaut 5 sinon. */
 export const zaehlTageJeWoche = (ma, datum = null) => arbeitstageAnzahl(ma, datum);
@@ -62,7 +80,13 @@ export const urlaubMinimumTage = (ma, datum = null) => URLAUB_MINIMUM_WOCHEN * z
  *  juger LE chiffre que l'écran montre, jamais un autre. */
 export function urlaubWertEffektiv(ma, konto = null, jahr = null) {
   const roh = konto && konto.anspruch;
-  if (!leer(roh) && zahl(roh) != null) return { wert: zahl(roh), feld: FELD_KONTO, quelle: "Urlaubskonto" };
+  //  DELTA M5 `h72w` b) — DÈS QUE LE COMPTE PORTE QUELQUE CHOSE, c'est lui
+  //  qu'on juge, lisible ou non. `urlaubAnspruchAnzeige` (`logic.js:993`) fait
+  //  `+roh || 0` : une donnée ancienne illisible AFFICHE 0, et le Hinweis doit
+  //  juger ce 0 — sinon il irait chercher la fiche et jugerait un chiffre que
+  //  personne ne voit. Signaler ce 0 est utile : c'est le seul endroit où
+  //  l'illisible se remarque.
+  if (!leer(roh)) return { wert: +roh || 0, feld: FELD_KONTO, quelle: "Urlaubskonto" };
   const q = anspruchQuelle(ma, jahr);
   if (q.wert == null) return { wert: null, feld: null, quelle: null };   // « nicht erfasst » : rien à juger
   const ausFiche = !leer(ma && ma.urlaubTage) && zahl(ma && ma.urlaubTage) != null;
@@ -93,7 +117,7 @@ export function urlaubUnterMinimum(ma, konto = null, jahr = null, datum = null) 
   if (!urlaubMinimumHinweisAn()) return null;
   const e = urlaubWertEffektiv(ma, konto, jahr);
   if (e.wert == null) return null;
-  const tageJeWoche = zaehlTageJeWoche(ma, datum);
+  const tageJeWoche = zaehlTageJeWoche(ma, datum || minimumStichtag(jahr));
   const minimum = URLAUB_MINIMUM_WOCHEN * tageJeWoche;
   if (!(e.wert < minimum)) return null;
   const kern = { wert: e.wert, minimum, wochen: URLAUB_MINIMUM_WOCHEN, tageJeWoche, feld: e.feld, quelle: e.quelle };

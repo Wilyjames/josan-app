@@ -66,6 +66,31 @@ propre clé (motif de maison `obmq` + `94ec`). Stammdaten en particulier passe
 par `FicheLueckenHinweis.jsx` et **jamais** par la ligne 1143, tenue par la
 preuve d'identité T36.
 
+## La date des cases — delta M5 `h72w` a)
+
+Les cases comptées sont celles **en vigueur le jour de référence**, et ce
+jour est **le plus petit entre aujourd'hui et le 31.12 de l'année du
+compte** (`minimumStichtag`).
+
+- Compte de l'**année en cours** → les cases d'aujourd'hui, comme l'écran.
+- Compte d'une **année passée** → les cases d'alors (`arbeitstageVerlauf`).
+  Une personne passée de 5 cases à 3 au 01.07.2026 garde, pour son compte
+  2025, un minimum de **20** — pas 12. Sinon on reprocherait à un compte
+  ancien un décompte qui n'existait pas encore.
+
+L'appelant qui passe une date explicitement garde la main.
+
+## Un anspruch illisible au compte vaut 0 — delta M5 `h72w` b)
+
+Dès que la cellule du compte porte **quelque chose**, c'est elle qu'on juge.
+`urlaubAnspruchAnzeige` fait `+roh || 0` : une donnée ancienne illisible
+(« abc », « k. A. ») **affiche 0**, donc le Hinweis juge 0 et parle. On ne
+retombe ni sur la fiche ni sur le standard : le Hinweis jugerait alors un
+chiffre que personne ne voit, et l'illisible passerait inaperçu.
+
+C'est le seul endroit où cette vieille donnée se remarque — et elle ne se
+remarque que si la clé est allumée.
+
 ## Seuil
 
 **Strictement en dessous** : 20 ne se signale pas, 19,5 si.
