@@ -2057,3 +2057,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:28:24Z · HF7 v2 complément : globaux a8ea vs 9ffa 0 neuf. Passe voisins 1329 bancs NULLE (timeout 1800 s, pas de ligne Test Files) → remplacée par les voisins kraftstoff ciblés sur hf/1122 (runV).
 - 10:41:41Z · hf/1122 e0844d2522 CONFORME prod clés AUS (lots prouvés sans code ; voisins 751 : 1 rouge hérité ; globaux 0 neuf).
 - 10:42:55Z · PROD hf/1122 e0844d2522 : carte prod-apres-HF1122-M6.json = attendue octet par octet (842, 62ca571b00d8).
+- 10:57:58Z · HF11 bbb3ff2b20 NON CONFORME : mq2-emo (🏁 retiré, liste gelée) + mq2-generator-regen (ma-app.js édité à la main, sortie de générateur).
