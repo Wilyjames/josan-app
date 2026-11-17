@@ -18,6 +18,7 @@
 // ============================================================
 import { lnAbgleichVergleich } from "../../src/modules/lohn/lnAbgleichVergleich.js";
 import { _readFromFuerBank } from "../../src/data/backendFlag.js";
+import { uezFalschAngelegt, uezNach8hUmwandeln } from "../../src/modules/lohn/zuschlagSaetze.js";
 
 export const RECHEN_SCHALTER = [
   "lohn:nz_ohne_pause_1117", "lohn:fz_ganze_schicht_okt_1117", "lohn:fz_beginn_plantag_1117",
@@ -75,6 +76,36 @@ export function schalterVergleich({ keys = {}, karte = {}, monate = [], heute = 
   } finally { _readFromFuerBank(null); }
 }
 
+// ------------------------------------------------------------
+//  18.11.2026 · DIE ÜZ-REGEL ALS WOCHENTAG-REGEL (Befund LOHN, Lesung der Produktion). Eine Regel « Ü… » vom Typ
+//  « tag » über Mo–So zahlt ihren Satz auf JEDE Stunde (zuschlagSaetze.js#uezAlsWochentag). Zwei Heilungen, beide
+//  nur HIER gerechnet, nie geschrieben :
+//   · « umgewandelt ab <Datum> » — der Knopf der App (uezNach8hUmwandeln : neue Version « nach X h/Tag » ab dem Datum ;
+//     alles davor rechnet weiter wie heute) ;
+//   · « Wochentag-Regel aus » — die falsche Regel ist nicht mehr aktiv (wirkt auf alle Monate).
+// ------------------------------------------------------------
+const lohnTeilOrt = (keys) => (keys["state:lohnsaetze"] && keys["state:lohnsaetze"].zuschlaege ? "state:lohnsaetze" : "app:stammdaten");
+const falscheRegeln = (keys) => { const Z = (keys[lohnTeilOrt(keys)] || {}).zuschlaege || {}; const r = Z.regeln || []; return r.map((x, i) => i).filter((i) => r[i] && r[i].aktiv !== false && uezFalschAngelegt(r, i)); };
+function mitZuschlaegen(keys, zuschlaege) { const ort = lohnTeilOrt(keys); return { ...keys, [ort]: { ...(keys[ort] || {}), zuschlaege } }; }
+
+/** Rend { gefunden, ab, umgewandelt: {<monat>: …} | "fehler: …", aus: {<monat>: …}, grenzen } — nur Summen. */
+export function uezVergleich({ keys = {}, karte = {}, monate = [], heute = null, ab = null } = {}) {
+  const idx = falscheRegeln(keys);
+  if (!idx.length) return { gefunden: 0, ab: null, umgewandelt: null, aus: null, monate, grenzen: GRENZEN };
+  const sdTeil = keys[lohnTeilOrt(keys)], datum = ab || `${[...monate].sort()[0]}-01`;
+  try {
+    const vor = tafel(keys, karte, monate, heute);
+    let umgewandelt;
+    try {
+      let sd = sdTeil; for (const i of idx) sd = uezNach8hUmwandeln(sd, i, { gueltigAb: datum }).sd;
+      umgewandelt = unterschied(vor, tafel(mitZuschlaegen(keys, sd.zuschlaege), karte, monate, heute), monate);
+    } catch (e) { umgewandelt = "fehler: " + ((e && e.message) || String(e)); }
+    const Z = sdTeil.zuschlaege, ausZ = { ...Z, regeln: Z.regeln.map((r, i) => (idx.includes(i) ? { ...r, aktiv: false } : r)) };
+    const aus = unterschied(vor, tafel(mitZuschlaegen(keys, ausZ), karte, monate, heute), monate);
+    return { gefunden: idx.length, ab: datum, umgewandelt, aus, monate, grenzen: GRENZEN };
+  } finally { _readFromFuerBank(null); }
+}
+
 /** Die Tafel als Text (Semikolon, deutsches Komma) — ohne einen einzigen Namen. */
 export function schalterVergleichCsv(erg) {
   const de = (x) => String(x).replace(".", ",");
@@ -83,5 +114,9 @@ export function schalterVergleichCsv(erg) {
   const block = (name, je) => { for (const m of erg.monate) zeilen.push([name, m, ...K.map((k) => de(je[m][k]))].join(";")); };
   for (const s of erg.schalter) { if (typeof erg.je[s] === "string") zeilen.push([s, erg.je[s]].join(";")); else block(s, erg.je[s]); }
   block("ALLE ZUSAMMEN", erg.alle);
+  if (erg.uez && erg.uez.gefunden) {
+    if (typeof erg.uez.umgewandelt === "string") zeilen.push(["ÜZ-REGEL umgewandelt ab " + erg.uez.ab, erg.uez.umgewandelt].join(";")); else block("ÜZ-REGEL umgewandelt ab " + erg.uez.ab, erg.uez.umgewandelt);
+    block("ÜZ-REGEL (Wochentag Mo–So) aus", erg.uez.aus);
+  } else if (erg.uez) zeilen.push("ÜZ-REGEL;keine falsch angelegte ÜZ-Regel gefunden");
   return zeilen.join("\n") + "\n";
 }
