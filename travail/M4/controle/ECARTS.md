@@ -659,3 +659,6 @@ hf15-pflicht-liste-schirm, hf16-pflicht-liste-typ (compteur de lignes LnManageme
 
 ## 2026-11-17T21:36:45Z · hf/1126 6dec posé avec josan-v2-001 « matrice cle -> domaine » rouge
 3 paires du code absentes de app_state_schreibmatrix : state:erinner|durchfuehrung, state:planungsfaelle|durchfuehrung, state:warueck|durchfuehrung (LOHN 5d083c04b3, antwortDurchIstzeit sous durchfuehrung). AUS : effet 0. Interdit d'allumer lohn:ist_schritte_schreiben_1117 avant : migration additive des 3 paires (LOHN) + R9 LOHN au staging + OK écrit M5. Banc vert exigé au prochain candidat de la ligne.
+
+## 2026-11-17T21:38:36Z · libellé « zeitbefund » dans AKTION_LABEL (788b, en prod)
+« zeitbefund » est un domaine récolté par le balayage k1676 à cause de la forme d'appel de zf06Spiegel.js l.111, pas une action. Dette hf/1128 : nommer l'entrée avant journal() (remède M3.ma-a 36m7) et retirer ce libellé ; k1676 doit rester vert.
