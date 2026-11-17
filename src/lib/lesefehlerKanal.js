@@ -13,11 +13,11 @@
 //  « Offline » sagt es), eine Abfrage ohne Namen.
 //  AUS : nichts geht ans Band (der Gel). Gelöscht wird immer nur, was dieser
 //  Kanal selbst gemeldet hat.
-//  Kein Modulzustand beim Anschließen : backendFlag.js importiert
-//  queryClient.js, der Kanal wird dort angeschlossen (Importkreis).
+//  Kein Modulzustand beim Anschließen, kein Import von backendFlag.js (es importiert
+//  queryClient.js) : der Schalter kommt vom reinen Leser lib/schalterKarte.js.
 //  Bank : src/__tests__/t44-i2/i2-lesefehler-kanal-benannt.test.js
 // ============================================================
-import { schalterAn } from "../data/backendFlag.js";
+import { schalterAn } from "./schalterKarte.js";   // lecteur pur posé par backendFlag : aucun cycle queryClient ↔ backendFlag
 import { quelleFehltMelden, quelleWiederDa, quelleFehltListe } from "./kvEigen.js";
 
 export const LESEFEHLER_KANAL = "fehler:lesefehler_kanal";
