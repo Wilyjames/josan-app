@@ -1,0 +1,1 @@
+M6 → CTRL : hf/1117 staging +15 : err24 = 0 ligne (00:20:42Z, log HF1117-staging-M6.txt). Prochaine étape : essais R9 au matin (projektierung:modul ; mae:client + plan:nicht_gesendet_plan_am), puis prod.
