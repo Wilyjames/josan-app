@@ -49,10 +49,10 @@ export function nachweisBaustelleFuer({ ma, monat, sd, einsaetze = [], ist = {},
   const hand = merk[merkKey] != null ? +merk[merkKey].azkVormonat || 0 : null;
   const azkKorrekturen = azkKorrekturenFuer(q.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" });
   const azkEinstellungen = azkEinstellungenFuer(q.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" });   // K1-AZK (fix/azk-sammelpdf) : sonst rechnete das Sammel-PDF mit dem Vertrags-Soll, das Einzel-PDF mit der Einstellung
-  const azkVormonat = hand != null ? hand : (azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist,
+  const azkVormonat = hand != null ? hand : (azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist, befund,
     kategorienVon: (m) => katVon(m).filter((k) => !istBueroKategorie(k)), merk, maId: ma.id, bereich: "baustelle",
     sollStunden: null, azkKorrekturen, azkEinstellungen }) || 0);
-  const schirm = { monat, ma, sd, einsaetze, ist, merk, antraege: q.antraege || [], schulungen: (q.verwaltung && q.verwaltung.schulungen) || [], buero: q.buero || [], azkEinstellungen, azkKorrekturen }; const kette = azkKetteSchirm(schirm);   // paie A2 : l'Aufbau du mois d'avant (versé ce mois) et le solde payable — les MÊMES que l'Einzel-Nachweis (NachweisTab) ; sans eux le Sammel-PDF imprimait un autre Gesamt que le Lohn-Monat
+  const schirm = { monat, ma, sd, einsaetze, ist, befund, merk, antraege: q.antraege || [], schulungen: (q.verwaltung && q.verwaltung.schulungen) || [], buero: q.buero || [], azkEinstellungen, azkKorrekturen }; const kette = azkKetteSchirm(schirm);   // paie A2 : l'Aufbau du mois d'avant (versé ce mois) et le solde payable — les MÊMES que l'Einzel-Nachweis (NachweisTab) ; sans eux le Sammel-PDF imprimait un autre Gesamt que le Lohn-Monat
   return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund, kategorien: aufteilung.baustelleKategorien, azkVormonat, azkKorrekturen, azkEinstellungen, azkVormonatAufbau: kette.vormonatAufbau, azkBezahlbar: kette.bezahlbar, azkGuthabenBezahlbar: azkGuthabenBezahlbarSchirm({ ...schirm, bereich: "baustelle", nurBuero: false, sollStunden: null }) });
 }
 
