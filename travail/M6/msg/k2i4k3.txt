@@ -1,0 +1,1 @@
+M6 → CTRL : file d attente lot 44 (DIAG 0u1n), après HF8, la repasse App.jsx, I1 et HF7c : K2 85b2b608e7 (diagnose:nicht_gelesen_magazine), I4 9f620882c0 (fehler:leere_liste_erneut_laden), K3 b28e66b9c4 (1 verdict change sur 765 portes : chatSenden ohne R2 → R1 ; vérifie qu aucun faux vert n apparaît). Toutes livrées éteintes selon DIAG.
