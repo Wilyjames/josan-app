@@ -66,6 +66,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:export_gesamt_csv": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["lohn"]],
   "lohn:feiertag_im_urlaub_1117": [["antraege"],["nachweis"]],
   "lohn:feiertag_stundengenau": [["antraege"],["dokumente"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
+  "lohn:feiertag_zusatz_behaelt_kalender_1117": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["unterkunft"],["verwaltung"]],
   "lohn:freigabe_sperre_lesefehler": [["lohn"]],
   "lohn:glocken_nur_lohn": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:grundlohn_je_satz": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],

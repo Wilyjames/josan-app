@@ -226,12 +226,12 @@ export function deutscheFeiertage(jahr,sd){const mk=jahr+"|"+lnAbgleichAb(sd),ge
 }const FEIERTAG_MERK=new Map();
 /** Les jours feries a retenir pour UNE annee : ceux que la maison a ecrits
  *  quand elle en a ecrit, le calcul sinon. */
-export function feiertageFuerJahr(liste,jahr,sd){
+export const FEIERTAG_ZUSATZ_SCHALTER="lohn:feiertag_zusatz_behaelt_kalender_1117"; export function feiertageFuerJahr(liste,jahr,sd){
   const j=Number(jahr);
   const eigene=(Array.isArray(liste)?liste:[]).map(x=>String(x==null?"":x).trim()).filter(Boolean);
   if(!Number.isInteger(j))return eigene;
   const praefix=`${String(j).padStart(4,"0")}-`;
-  return eigene.some(x=>x.startsWith(praefix))?eigene:eigene.concat(deutscheFeiertage(j,sd));
+  if(!eigene.some(x=>x.startsWith(praefix)))return eigene.concat(deutscheFeiertage(j,sd)); if(!lohnEntscheidAn(FEIERTAG_ZUSATZ_SCHALTER))return eigene; const kal=deutscheFeiertage(j,sd); return eigene.some(x=>x.startsWith(praefix)&&kal.includes(x))?eigene:eigene.concat(kal);   // A1 (17.11.2026) : unter lohn:feiertag_zusatz_behaelt_kalender_1117 löscht ein Jahr, das NUR Zusatztage trägt (alter Editor « + Feiertag »), den Kalender nicht mehr
 }
 // ============================================================
 //  05.09.2026 · DÉCISION 3 (les 26 du matin) — UNE RÈGLE DE ZUSCHLAG PORTE
