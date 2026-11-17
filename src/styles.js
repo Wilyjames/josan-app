@@ -7037,7 +7037,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wp select{border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-1);
  font-variant-numeric:tabular-nums;transition:border-color var(--tr),box-shadow var(--tr)}
 .wp select:hover{border:var(--bd-strong)}
-.wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.mainbar .plansend:focus-visible{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.plansend-i{font-size:var(--fs-md);line-height:1;flex:0 0 auto}.plansend-t{flex:0 0 auto}.plansend-n{flex:0 0 auto;min-width:20px;padding:0 5px;border-radius:999px;background:var(--st-info);color:var(--st-info-fl);font-size:var(--fs-xxs);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;line-height:18px;text-align:center}
+.wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.mainbar .plansend:focus-visible{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.plansend-i{font-size:var(--fs-md);line-height:1;flex:0 0 auto}.plansend-t{flex:0 0 auto}.plansend-n{flex:0 0 auto;min-width:20px;padding:0 5px;border-radius:999px;background:var(--st-info);color:var(--st-info-fl);font-size:var(--fs-xxs);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;line-height:18px;text-align:center}.plansend-h{flex:0 0 auto;font-weight:var(--fw-text);opacity:.78;font-size:var(--fs-xxs);display:none}@media(min-width:1100px){.plansend-h{display:inline}}
 [data-theme=dark] .wp button,[data-theme=dark] .wp select{border-color:#303C4C}
 .plan-toolbar .conf-pill{border:var(--bd);border-radius:999px;box-shadow:var(--sh-1);
  color:#8F6E2C;font-variant-numeric:tabular-nums}
