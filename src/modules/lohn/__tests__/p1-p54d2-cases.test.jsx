@@ -12,7 +12,7 @@
 //
 //  Données FICTIVES (« MA-Test »). Aucun nom de personne, aucune donnée de paie.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
@@ -193,7 +193,12 @@ describe("P1 P54 (d2) (c) · ④ l'écran, et AUCUN droit neuf", () => {
 describe("P1 P54 (d2) (c) · ⑤ les cases sont DATÉES", () => {
   const AB = "2026-11-01", VEILLE = "2026-10-31";
   const PASSE = "2026-10-05";   // un LUNDI d'octobre : un mois déjà passé
-  beforeEach(() => { LES_DEUX(); });
+  //  L'HORLOGE EST TENUE (M5, tct0 b) : sans cela, « le 1er du mois en cours »
+  //  vieillirait et ce fichier mentirait en décembre. On ne fausse QUE `Date` :
+  //  les portes d'écriture passent par des promesses, et fausser les minuteries
+  //  les ferait attendre une horloge qui n'avance plus.
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(2026, 10, 17, 12)); LES_DEUX(); });
+  afterEach(() => { vi.useRealTimers(); });
 
   it("première saisie : le Verlauf garde lun–ven jusqu'à la veille du 1er du mois", async () => {
     expect(arbeitstageAb(), "le 1er du mois en cours, comme le Land de T44").toBe(AB);
@@ -271,13 +276,46 @@ describe("P1 P54 (d2) (c) · ⑤ les cases sont DATÉES", () => {
 //  +1 l'hiver, +2 l'été — donc le défaut vaut toute l'année.
 // ------------------------------------------------------------
 describe("P1 P54 (d2) (c) · ⑥ « ab » à l'heure locale", () => {
+  afterEach(() => { vi.useRealTimers(); });
+  //  LA LIGNE D'AVANT, gardée ici pour la comparaison — c'est elle qu'on accuse.
+  const ancienneLigne = (d) => `${d.toISOString().slice(0, 7)}-01`;
+  //  Construits en heure LOCALE : le cas attendu est alors vrai sur TOUTE
+  //  machine, quel que soit le fuseau.
+  const HIVER = () => new Date(2026, 0, 1, 0, 30);
+  const ETE = () => new Date(2026, 6, 1, 0, 30);
+
   it("le 1er du mois à 00h30 : le mois EN COURS, hiver comme été", () => {
-    expect(arbeitstageAb(new Date("2026-01-01T00:30:00+01:00")), "hiver (UTC+1) : l'UTC est encore le 31 décembre").toBe("2026-01-01");
-    expect(arbeitstageAb(new Date("2026-07-01T00:30:00+02:00")), "été (UTC+2) : l'UTC est encore le 30 juin").toBe("2026-07-01");
+    expect(arbeitstageAb(HIVER())).toBe("2026-01-01");
+    expect(arbeitstageAb(ETE())).toBe("2026-07-01");
   });
+
+  it("et la preuve que `toISOString` mentait — par le calcul, sans dépendre du fuseau", () => {
+    //  La maison lance ses bancs en heure de Berlin :
+    //    env -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY TZ=Europe/Berlin npx vitest run <fichiers>
+    //  Là, le défaut se voit. Ailleurs (TZ=UTC, ou un fuseau en retard), les
+    //  deux lignes disent la même chose — et ce cas le DIT, il ne se saute pas.
+    for (const [d, vorherMonat] of [[HIVER(), "2025-12-01"], [ETE(), "2026-06-01"]]) {
+      const avance = d.getTimezoneOffset() < 0;   // ce fuseau est-il en avance sur UTC, à CET instant-là ?
+      if (avance) {
+        expect(ancienneLigne(d), "en avance sur UTC : l'ancienne ligne figeait le mois PRÉCÉDENT").toBe(vorherMonat);
+        expect(ancienneLigne(d)).not.toBe(arbeitstageAb(d));
+      } else {
+        expect(ancienneLigne(d), "à l'heure d'UTC ou en retard : les deux lignes disent la même chose").toBe(arbeitstageAb(d));
+      }
+    }
+  });
+
   it("en plein mois, et sur une date écrite, rien ne change", () => {
-    expect(arbeitstageAb(new Date("2026-03-17T12:00:00+01:00"))).toBe("2026-03-01");
+    expect(arbeitstageAb(new Date(2026, 2, 17, 12))).toBe("2026-03-01");
     expect(arbeitstageAb("2026-03-17"), "une date écrite se lit telle quelle").toBe("2026-03-01");
-    expect(arbeitstageAb(), "et sans rien : le 1er du mois en cours").toBe("2026-11-01");
+  });
+
+  it("sans rien : le 1er du mois en cours, quelle que soit la date du jour", () => {
+    //  L'horloge est tenue : ce cas ne vieillit pas (M5, tct0 b).
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 10, 17, 12));
+    expect(arbeitstageAb()).toBe("2026-11-01");
+    vi.setSystemTime(new Date(2027, 1, 3, 23, 45));
+    expect(arbeitstageAb(), "février 2027, et toujours le 1er du mois en cours").toBe("2027-02-01");
   });
 });
