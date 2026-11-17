@@ -17,6 +17,7 @@
 //  autre jour), la feuille garde son schéma seul, comme avant.
 // ============================================================
 import { OBJEKT_ID, zeichnen } from "./lageplan.js";
+import { ansichtFeld, bildZuSeite } from "./lageplanAnsicht.js";
 
 const endlich = (z) => typeof z === "number" && Number.isFinite(z);
 const kastenOk = (k) => Boolean(k) && [k.x0, k.y0, k.x1, k.y1].every(endlich) && k.x1 - k.x0 > 60 && k.y1 - k.y0 > 60;
@@ -112,23 +113,28 @@ export function lageplanOrte(blatt, zeichnung, lp) {
   for (const [ort, id] of Object.entries(ORT_VON_OBJEKT)) {
     const o = r.objekte.find((x) => x.id === id);
     if (!o || o.sichtbar === false) continue;
-    const p = bildPunktZuOrt(o, bild, lp);
+    const p = bildPunktZuOrt(o, bild, lp, zeichnung.ansicht);
     if (p) orte[ort] = p;
   }
   return Object.keys(orte).length ? orte : null;
 }
 
 /**
- * Un point de l'image de la page entière → sa place sur le plan tel que la feuille le montre.
+ * Un point de l'image du dessin → sa place sur le plan tel que la feuille le montre.
  * Image (y vers le bas) → page (y vers le haut) → découpe → plan tourné pour se lire droit
  * (la même pose que blatt.js : 90 = un quart de tour dans le sens des aiguilles).
+ * @param {object|null} [ansicht]  la vue du dessin (lageplanAnsicht.js) ; absente : l'image est la page entière
  * @returns {{x:number, y:number}|null}  fractions 0..1 ; null hors de la découpe
  */
-export function bildPunktZuOrt(punkt, bild, lp) {
+export function bildPunktZuOrt(punkt, bild, lp, ansicht = null) {
   const f = lp && lp.feld;
   if (!f || !punkt || !endlich(punkt.x) || !endlich(punkt.y) || !bild || !(bild.breite > 0) || !(bild.hoehe > 0)) return null;
-  const px = f.seiteX + (punkt.x / bild.breite) * f.seiteBreite;
-  const py = f.seiteY + (1 - punkt.y / bild.hoehe) * f.seiteHoehe;
+  // La page incrustée n'est jamais tournée d'elle-même (lageplanEinbetten la refuse sinon).
+  const sicht = ansichtFeld({ breite: f.seiteBreite, hoehe: f.seiteHoehe, drehung: 0 }, ansicht);
+  if (!sicht) return null;
+  const aufSeite = bildZuSeite(punkt, sicht, bild);
+  const px = f.seiteX + aufSeite.x;
+  const py = f.seiteY + aufSeite.y;
   const u = (px - f.links) / (f.rechts - f.links);
   const hoch = (py - f.unten) / (f.oben - f.unten);
   if (u < 0 || u > 1 || hoch < 0 || hoch > 1) return null;

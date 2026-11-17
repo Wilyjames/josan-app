@@ -26,6 +26,7 @@ import { kmText } from "./schema.js";
 import { istEntwurf } from "./ausgabeStatus.js";
 import { LAGEPLAN_CODE as C, OBJEKT_ART, freieObjekte, hausSymbol, zeichnen } from "./lageplan.js";
 import { dessinPlan } from "./lageplanEtiketten.js";
+import { ansichtFeld, ansichtVorschlag, ansichtWahl, zeichnungUmsetzen } from "./lageplanAnsicht.js";
 import { FORMAT_HOCH, FORMAT_QUER, W, elementeZeichnen, fussElemente, kopfzeile, schriftenLaden, umbruch, zeichner } from "./dossierPdfTeile.js";
 
 /** Ce que ce fichier ne peut pas décider : des codes, et leur phrase imprimée. */
@@ -51,7 +52,7 @@ export const LAGEPLAN_DRUCK_TEXT = Object.freeze({
   [C.ZU_WENIG_PUNKTE]: "Für die Eichung fehlen Referenzpunkte: mindestens zwei Punkte mit Kilometer.",
   [C.PUNKT_UNGUELTIG]: "Ein Referenzpunkt hat keine gültige Lage im Bild.",
   [C.KM_UNGUELTIG]: "Der Kilometer ist keine Zahl.",
-  [C.KM_DOPPELT]: "Zwei Referenzpunkte tragen denselben Kilometer.",
+  [C.KM_DOPPELT]: "Zwei Referenzpunkte tragen denselben Kilometer. Das geht nur bei einem Plan in mehreren Zeilen: am Ende einer Zeile und am Anfang der nächsten, mit je einem weiteren Punkt in beiden Zeilen.",
   [C.PUNKT_DOPPELT]: "Zwei Referenzpunkte liegen an derselben Stelle.",
   [C.KM_NICHT_MONOTON]: "Die Kilometer laufen entlang der Linie nicht in einer Richtung: Ein Kilometer ist falsch eingetragen oder ein Punkt falsch gesetzt. Bei einem Bogen von mehr als 90° einen Zwischenpunkt setzen.",
   [C.BLATT_KM_FEHLT]: "Im Projektierungsblatt fehlen Kilometer: Es kann nichts eingezeichnet werden.",
@@ -155,7 +156,7 @@ function zeichnungElemente(z, stand, ort, k, bild) {
   // Ce qui se trace et où s'écrit chaque étiquette : les règles de l'écran (lageplanEtiketten.js).
   const dessin = dessinPlan(stand, bild, { mitBildern: true });
   const etikett = (key, o, halb) => { const p = dessin.ort.get(key) || { x: o.x, y: o.y + halb + e }; return [X(p.x), Y(p.y)]; };
-  if (eich) z.pfad(eich.punkte.map(pkt), { farbe: "planBlau", breite: e * 0.06 * k, deckkraft: 0.6, gestrichelt: [e * 0.3 * k, e * 0.3 * k] });
+  if (eich) for (const zeile of eich.zeilen || [eich.punkte]) z.pfad(zeile.map(pkt), { farbe: "planBlau", breite: e * 0.06 * k, deckkraft: 0.6, gestrichelt: [e * 0.3 * k, e * 0.3 * k] });
 
   for (const o of stand.objekte.filter(istLinie)) {
     const zone = o.art === OBJEKT_ART.ARBEITSSTELLE;
@@ -399,8 +400,13 @@ async function quelleLaden(pdfLib, planBytes) {
   try { return { doc: await pdfLib.PDFDocument.load(bytes, { updateMetadata: false }) }; } catch { return { code: P.HINTERGRUND_UNLESBAR }; }
 }
 
-/** La page d'origine d'un dessin, incrustée dans `doc` — ou le code de ce qui l'empêche. */
-async function hintergrundVon(doc, quelle, zeichnung) {
+/**
+ * La page d'origine d'un dessin, incrustée dans `doc` — ou le code de ce qui l'empêche.
+ * La page est prise DANS LA VUE du dessin (lageplanAnsicht.js) : tournée pour se lire droit, découpée au cadre
+ * du plan. Un dessin d'avant (sans vue) est porté dans la vue proposée par le plan lu, comme à l'écran :
+ * `zeichnung` rendu est alors ce dessin porté ; sans cela, le dessin reçu.
+ */
+async function hintergrundVon(doc, quelle, zeichnung, anlage = null) {
   if (quelle.code) return { code: quelle.code };
   const nr = zeichnung.seite;
   if (!Number.isInteger(nr)) return { code: P.SEITE_OFFEN };
@@ -410,12 +416,20 @@ async function hintergrundVon(doc, quelle, zeichnung) {
     const box = page.getCropBox();
     const drehung = drehungVon(page.getRotation().angle);
     const quer = drehung === 90 || drehung === 270;
-    const mass = { breite: quer ? box.height : box.width, hoehe: quer ? box.width : box.height };
-    if (!hatMass(mass) || !page.node.Contents()) return { code: P.HINTERGRUND_UNLESBAR };
-    const z = hatMass(zeichnung.bild) ? zeichnung.bild : null;
-    if (z && Math.abs((z.breite / z.hoehe) / (mass.breite / mass.hoehe) - 1) > 0.01) return { code: P.HINTERGRUND_ANDERES_FORMAT };
-    const seite = await doc.embedPage(page, { left: box.x, bottom: box.y, right: box.x + box.width, top: box.y + box.height });
-    return { seite, drehung, mass };
+    const ganz = { breite: quer ? box.height : box.width, hoehe: quer ? box.width : box.height };
+    if (!hatMass(ganz) || !page.node.Contents()) return { code: P.HINTERGRUND_UNLESBAR };
+    const seitenMass = { breite: box.width, hoehe: box.height, drehung };
+    const ansicht = ansichtWahl(zeichnung, seitenMass, ansichtVorschlag(anlage));
+    const feld = ansichtFeld(seitenMass, ansicht);
+    const mass = { breite: feld.breite, hoehe: feld.hoehe };
+    // Le dessin d'avant doit d'abord tenir à sa page entière : une autre forme est refusée, rien n'est étiré.
+    const alt = hatMass(zeichnung.bild) ? zeichnung.bild : null;
+    const altMass = zeichnung.ansicht ? mass : ganz;
+    if (alt && Math.abs((alt.breite / alt.hoehe) / (altMass.breite / altMass.hoehe) - 1) > 0.01) return { code: P.HINTERGRUND_ANDERES_FORMAT };
+    const breite = zeichnung.ansicht && alt ? alt.breite : ZIELBREITE_SCHIRM;
+    const getragen = zeichnungUmsetzen(zeichnung, seitenMass, ansicht, { breite, hoehe: zeichnung.ansicht && alt ? alt.hoehe : Math.round((breite * mass.hoehe) / mass.breite) });
+    const seite = await doc.embedPage(page, { left: box.x + feld.links, bottom: box.y + feld.unten, right: box.x + feld.rechts, top: box.y + feld.oben });
+    return { seite, drehung: feld.drehung, mass, zeichnung: getragen };
   } catch { return { code: P.HINTERGRUND_UNLESBAR }; }
 }
 
@@ -445,13 +459,14 @@ export async function lageplanSeiten(pdfLib, doc, schrift, eingabe, optionen = {
     }
   };
   for (const [i, eintrag] of eintraege.entries()) {
-    const h = await hintergrundVon(doc, quelle, eintrag.zeichnung);
-    const z = eintrag.zeichnung;
+    const anlage = (eingabe.anlagen || []).find((x) => x.seite === eintrag.zeichnung.seite) || null;
+    const h = await hintergrundVon(doc, quelle, eintrag.zeichnung, anlage);
+    const z = h.zeichnung || eintrag.zeichnung;
     const bild = hatMass(z.bild) ? z.bild : h.mass ? { breite: ZIELBREITE_SCHIRM, hoehe: Math.round((ZIELBREITE_SCHIRM * h.mass.hoehe) / h.mass.breite) } : null;
     const kuerzel = eintrag.blatt.blattArt === "postenplan" ? "Sipo" : { handschalter: "HFE", technisch: "TD", posten: "Sipo" }[eintrag.blatt.einschaltArt] || "";
     const plan = lageplanBlattPlan({
-      ...eintrag, bild, hintergrund: Boolean(h.seite), grund: h.code || null, nr: i + 1, von: eintraege.length, kuerzel,
-      anlage: (eingabe.anlagen || []).find((x) => x.seite === z.seite) || null,
+      ...eintrag, zeichnung: z, bild, hintergrund: Boolean(h.seite), grund: h.code || null, nr: i + 1, von: eintraege.length, kuerzel,
+      anlage,
     }, schrift.messen, optionen);
     const page = doc.addPage([plan.format.breite, plan.format.hoehe]);
     await symboleLaden(plan.elemente);
