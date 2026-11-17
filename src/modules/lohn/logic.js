@@ -27,7 +27,7 @@
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
 import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { doppelzeilenVon } from "./doppelzeile.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
@@ -334,12 +334,12 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       nachtraege: 0,
     };
   };
-  const doppelGemerkt = [], doppel = doppelzeilenVon(einsaetze, (e) => !!(e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap)));   // C2 (17.11) : unter lohn:doppelzeile_einmal_1117 die Zweitzeilen derselben Person im selben Kasten ; AUS = leer
+  const abgelehntIst = [], doppelGemerkt = [], doppel = doppelzeilenVon(einsaetze, (e) => !!(e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap)));   // C2 (17.11) : unter lohn:doppelzeile_einmal_1117 die Zweitzeilen derselben Person im selben Kasten ; AUS = leer
   const gezahlt = (e) => !!(e && e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap) && !doppel.has(e.id) && !konstatOffen(e, karte.istFuer(e), e.date));
   for (const e of (lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG) ? mitUezTagesVorlauf((einsaetze || []).filter(gezahlt), (x) => istEinsatz(x, karte.istFuer(x)).e.net) : einsaetze)) {   // D1 (13.11) : sous lohn:uez_je_tag ; AUS = la boucle d'avant   // m6 (07.11) : l'ÜZ du JOUR — le Vorlauf ne compte que les Einsätze payés, au net payé
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue; if (e.lohnDoppelzeile || doppel.has(e.id)) { doppelGemerkt.push(e); continue; }   // C2 : die Zweitzeile wird nicht bezahlt, aber gemeldet
-    if (!zaehltMit(e, K, statusMap)) continue;
+    if (!zaehltMit(e, K, statusMap)) { if (statusMap && (statusMap.get(e.id) || {}).st === "abgelehnt" && refusSignalAn() && istEinsatz(e, karte.istFuer(e)).ist) abgelehntIst.push(e); continue; }   // 17.11 : abgelehnt bleibt abgelehnt, wird aber gemeldet
     if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
     // n°321 — DEUX PORTES REMPLISSENT CETTE CARTE, ET ELLES NE POSAIENT PAS LA
     // MÊME CLÉ. Ici le nom de la CELLULE du plan (déjà `clean`é par
@@ -497,7 +497,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     mitarbeiter: s.mitarbeiter + 1, azkAuszahlung: rund2(s.azkAuszahlung + (A.azkAuszahlung || 0)), ausgleich: rund2(s.ausgleich + (A.ausgleich || 0)),
   }), { ausgleich: 0, count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mindestTage: 0, mindestMin: 0, mindest: 0, mitarbeiter: 0, azkAuszahlung: 0 }); if (!summe.azkAuszahlung) delete summe.azkAuszahlung; if (!summe.ausgleich) delete summe.ausgleich;   // B-13 : vor dem Stichtag keine Spur, nicht einmal ein Feld zu null
   summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung); if (!summe.mindest && !summe.mindestTage) { delete summe.mindest; delete summe.mindestTage; delete summe.mindestMin; } // règle datée : aucune trace avant son Stichtag
-  return { monat: monat || null, rows, summe, rundung: K.rundung };
+  return { monat: monat || null, rows, summe, rundung: K.rundung, ...(abgelehntIst.length ? { abgelehntMitIst: abgelehntIst.map((e) => ({ id: e.id, name: e.name, maId: e.maId || null, datum: isoDay(new Date(e.date)), weekTag: e.weekTag || null, block: e.block != null ? e.block : null, tag: e.tag != null ? e.tag : null })) } : {}) };
 }
 
 // ============================================================
