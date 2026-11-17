@@ -14,7 +14,7 @@ import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pr
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
-import { funktionsCode, funktionsKuerzel, funktionsLabel, mitStandardFunktion } from "../../lib/funktionen.js";
+import { funktionsCode, funktionsKuerzel, funktionsLabel, mitStandardFunktion } from "../../lib/funktionen.js"; import { urlaubstageListeVon } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : les jours de travail de la personne, derrière lohn:urlaub_regel + lohn:urlaub_regel_tage (AUS). Les corps vivent dans arbeitstage.js — ce fichier est cité PAR NUMÉRO DE LIGNE (bancs SIM5 « le 1:1 »), il ne gagne pas une ligne : import posé sur une ligne EXISTANTE, et pas derrière un // qui l aurait avalé */
 // S24 (CONFIRMATION KONF2, 05.09.2026) — la PHRASE du motif vit à côté de la
 // RÈGLE qui la produit (`maPlanbar`), et non recopiée dans chacun de ses
 // lecteurs. `tt` et `berlinDatum` sont des feuilles sans I/O : le module reste
@@ -1055,18 +1055,18 @@ export function istUrlaubAnrechenbar(art) {
  *  CORRECTION 25.07 : personne ne décomptait quoi que ce soit. Un congé
  *  approuvé laissait `genommen` intact, donc le solde affiché restait faux
  *  jusqu'à ce qu'un humain le corrige — ce que personne ne faisait. */
-export function urlaubstage(vonIso, bisIso) {
-  const von = String(vonIso || "").slice(0, 10);
-  const bis = String(bisIso || vonIso || "").slice(0, 10);
-  if (!von) return 0;
-  const a = new Date(von + "T12:00:00"), b = new Date((bis || von) + "T12:00:00");
-  if (isNaN(a) || isNaN(b) || b < a) return 0;
-  let n = 0;
-  for (const d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
-    const wd = d.getDay();
-    if (wd !== 0 && wd !== 6) n++;   // 0 = dimanche, 6 = samedi
-  }
-  return n;
+export function urlaubstage(vonIso, bisIso, ma = null) {
+  //  T44 · P1 P54 (d2) — `ma` est FACULTATIF, et il le reste : sans lui, lundi
+  //  à vendredi, exactement comme hier (0 = dimanche, 6 = samedi).
+  //  `urlaubstage` et `urlaubstageListe` suivent la personne ENSEMBLE, sous la
+  //  même clé, parce que celle-ci garde la PORTE D'ENTRÉE de la réservation
+  //  (`verwaltung/repository.js` : `if (!(urlaubstage(…) > 0)) return…`). Si
+  //  seule la Liste suivait, le samedi d'une personne qui travaille le samedi
+  //  serait refusé À LA PORTE, avant même d'atteindre la liste — et le défaut
+  //  ne se verrait nulle part.
+  //  Le corps vit dans `lib/arbeitstage.js` : ce fichier est cité par numéro
+  //  de ligne (bancs SIM5 « le 1:1 »), il ne gagne pas une ligne.
+  return urlaubstageListe(vonIso, bisIso, ma).length;
 }
 // ============================================================
 //  n°217 — UN JOUR NE COMPTE JAMAIS DEUX FOIS.
@@ -1089,26 +1089,26 @@ export function urlaubstage(vonIso, bisIso) {
 //  Une entrée d'avant ce correctif n'a pas de `tageListe` : sa période
 //  entière fait foi (elle a compté tous ses jours ouvrés).
 // ============================================================
-/** Les jours OUVRÉS d'une période, en ISO — même règle que `urlaubstage`. */
-export function urlaubstageListe(vonIso, bisIso) {
-  const von = String(vonIso || "").slice(0, 10);
-  const bis = String(bisIso || vonIso || "").slice(0, 10);
-  if (!von) return [];
-  const a = new Date(von + "T12:00:00"), b = new Date((bis || von) + "T12:00:00");
-  if (isNaN(a) || isNaN(b) || b < a) return [];
-  const out = [];
-  for (const d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
-    const wd = d.getDay();
-    if (wd !== 0 && wd !== 6) out.push(d.toISOString().slice(0, 10));
-  }
-  return out;
+/** Les jours OUVRÉS d'une période, en ISO — même règle que `urlaubstage`.
+ *  T44 · P1 P54 (d2) : avec `ma` et les DEUX clés allumées, ce sont les jours
+ *  de travail de CETTE personne, lus à LEUR date (`arbeitstageVerlauf`) — donc
+ *  passer quelqu'un à 3 j/sem en novembre ne recompte pas son congé de janvier.
+ *  Sans `ma`, clé éteinte, ou fiche sans cases : lun–ven, à l'octet.
+ *  Le corps vit dans `lib/arbeitstage.js` (ce fichier ne gagne pas une ligne). */
+export function urlaubstageListe(vonIso, bisIso, ma = null) {
+  return urlaubstageListeVon(vonIso, bisIso, ma);
 }
 
+//  LA LISTE QUI NE SUIT JAMAIS PERSONNE vit, elle aussi, dans
+//  `lib/arbeitstage.js` : `urlaubstageListeLunVen`. C est celle que la paie
+//  garde (`lohn/stundenkontoGutschrift.js`, dont le credit divise par 5 EN
+//  DUR) ; le pourquoi y est ecrit en entier.
+
 /** Les jours qu'une entrée du registre compte RÉELLEMENT. */
-export function wirksameUrlaubstage(eintrag) {
+export function wirksameUrlaubstage(eintrag, ma = null) {
   if (!eintrag) return [];
   if (Array.isArray(eintrag.tageListe)) return eintrag.tageListe;
-  return urlaubstageListe(eintrag.von, eintrag.bis);
+  return urlaubstageListe(eintrag.von, eintrag.bis, ma);   /* T44 · P1 P54 (d2) : le repli des entrées d'AVANT `tageListe` suit la personne ; une demande déjà posée, elle, garde sa liste gelée (ci-dessus) — le passé ne bouge pas */
 }
 
 // ============================================================
@@ -1163,7 +1163,7 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     if (!a || !abwesenheitInKraft(a) || !antragGehoertZu(a, ma)) continue;   // r33 (V3) : l identifiant d abord, le nom en repli
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
     if (!kuerzel || (a.typ === "krank" && !krankVerdraengtUrlaub(a))) continue;   // 27.10.2026 (R3.2) : le jour revient au compte AVEC l'AU (§ 9 BUrlG)
-    for (const t of urlaubstageListe(a.von, a.bis)) liste.push({ datum: t, kuerzel });
+    for (const t of urlaubstageListe(a.von, a.bis, ma)) liste.push({ datum: t, kuerzel });
   }
   for (const s of schulungen || []) {
     // 05.09.2026 · S23 — LE TROISIÈME LECTEUR QUE LE n°425 AVAIT MANQUÉ.
@@ -1180,12 +1180,12 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     if (!s || !s.von) continue;
     const wer = clean(s.mitarbeiterId);
     if (wer && wer !== ma.id) continue;
-    for (const t of urlaubstageListe(s.von, s.bis)) liste.push({ datum: t, kuerzel: "UP" });
+    for (const t of urlaubstageListe(s.von, s.bis, ma)) liste.push({ datum: t, kuerzel: "UP" });
   }
   for (const f of feiertage || []) {
     const iso = String(f || "").slice(0, 10);
     if (!iso) continue;
-    for (const t of urlaubstageListe(iso, iso)) liste.push({ datum: t, kuerzel: "Feiertag" });
+    for (const t of urlaubstageListe(iso, iso, ma)) liste.push({ datum: t, kuerzel: "Feiertag" });   /* T44 · P1 P54 (d2), tranché par M3 (9xv6) : un férié qui tombe un jour NON travaillé n'est pas un jour de la personne */
   }
   const out = {};
   for (const e of einTagEineKategorie(liste)) out[e.datum] = e.kuerzel;
@@ -1229,11 +1229,11 @@ export function urlaubGenommenEffektiv(konto, belegtDurch) {
 
 /** À la réservation : les jours de [von,bis] qu'AUCUNE entrée existante ne
  *  compte déjà. C'est eux, et eux seuls, qui s'ajoutent à `genommen`. */
-export function neueUrlaubstage(gebucht, vonIso, bisIso) {
+export function neueUrlaubstage(gebucht, vonIso, bisIso, ma = null) {
   const belegt = new Set();
   for (const e of Object.values(gebucht || {}))
     for (const t of wirksameUrlaubstage(e)) belegt.add(t);
-  return urlaubstageListe(vonIso, bisIso).filter((t) => !belegt.has(t));
+  return urlaubstageListe(vonIso, bisIso, ma).filter((t) => !belegt.has(t));
 }
 
 /** Au storno : ce que l'entrée annulée avait AJOUTÉ au compte (`tage`) se
@@ -1244,7 +1244,7 @@ export function neueUrlaubstage(gebucht, vonIso, bisIso) {
  *  transférer.
  *  Retourne { zurueck, umbuchung: {antragId → [jours]} } — `zurueck` est le
  *  nombre de jours effectivement rendus au solde. */
-export function urlaubStornoPlan(gebucht, antragId) {
+export function urlaubStornoPlan(gebucht, antragId, ma = null) {
   const alle = { ...(gebucht || {}) };
   const eintrag = alle[antragId];
   const meine = wirksameUrlaubstage(eintrag);
@@ -1254,7 +1254,7 @@ export function urlaubStornoPlan(gebucht, antragId) {
   let transferiert = 0;
   for (const tag of meine) {
     if (rest.some(([, e]) => wirksameUrlaubstage(e).includes(tag))) continue;
-    const erbe = rest.find(([, e]) => urlaubstageListe(e.von, e.bis).includes(tag));
+    const erbe = rest.find(([, e]) => urlaubstageListe(e.von, e.bis, ma).includes(tag));
     if (erbe) { (umbuchung[erbe[0]] = umbuchung[erbe[0]] || []).push(tag); transferiert++; }
   }
   const beitrag = eintrag ? (+eintrag.tage || 0) : 0;
