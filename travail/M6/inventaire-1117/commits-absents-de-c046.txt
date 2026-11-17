@@ -1,0 +1,60 @@
+35abf93394 2026-11-17 m3/n450-ancrage-c10-1117 | T44 P1 P54 (b) : le plancher de conges, derriere lohn:urlaub_mindest_teilzeit (AUS)
+036fa96290 2026-11-17 m3/t44-h5-1117 | T44 H5 : SchichtDetail passe par faul() — il ne part plus dans le morceau d'entree
+ade5bb7072 2026-11-17 m3/t44-h5-1117 | T44 H5 : le banc b4 nomme SchichtDetail sous sa forme faul(), comme la source
+5d9a910bde 2026-11-16 m3/t44-p1-p54b-1116 | T44 P1 P54 (b) : le plancher de conges, derriere lohn:urlaub_mindest_teilzeit (AUS)
+33b052f84c 2026-11-17 m3/t44-p1-p54c-1116 | P1 P54 (c) : le droit à congés par défaut devient un réglage Lohn daté, éteint
+bedcdae922 2026-11-17 m3/t44-p1-p54d1-1116 | P1 P54 (c) : le droit à congés par défaut devient un réglage Lohn daté, éteint
+5242dd73f4 2026-11-17 m3/t44-p58-1117 | T44 P58 (b) : la cible tactile des sept boutons de la navigation MA, eteinte
+0ef4057a85 2026-11-16 m3/t44-p60a-mqprofil-1116 | T44.9 P60 (a) : la cloche du profil exige DEUX cles — ma:startpunkt_meldung_profil, neuve et AUS
+6cb67cff25 2026-11-17 m3/t44-p64-sur1125e-1117b | T44.9 P64 + FZ-08 : « Meine Meldungen » (Fahrzeug et Fahrgemeinschaft) arrivent dans l'ecran VIVANT, ETEINT
+f5a02971cc 2026-11-16 m3/t44-p90-1116 | T44 42 P90 mi-2 (+ m-a) : les 3 lignes du jeton sont posees, l'arbitrage rendu
+026f76c2fa 2026-11-17 m3/t44-vw06-1117 | T44 VW-06 : la date d une Schulung des qu on touche autre chose que « paye » (cle AUS)
+6b852f40ea 2026-11-17 m3/t45-minimum-sur1125e-1117b | P1 P54 (c) : le droit à congés par défaut devient un réglage Lohn daté, éteint
+dbb5a3b795 2026-11-17 m3/t45-minimum-sur1125e-1117b | P1 P54 (d2) · 1/3 : les jours de travail de la personne comptent, éteints
+320d9c4cce 2026-11-17 m3/t45-minimum-sur1125e-1117b | P1 P54 (d2) · 2/3 : la porte de réservation suit la personne, éteinte
+e5d767aee9 2026-11-17 m3/t45-minimum-sur1125e-1117b | Repose 1125e : 2 bancs additifs epinglent les deux moities de l'union (M5 qddo)
+dc06435bdb 2026-11-17 m3/t45-urlaub-minimum-1117 | P1 P54 (c) : le droit à congés par défaut devient un réglage Lohn daté, éteint
+e0a3f1ca94 2026-11-17 m3/t45-urlaub-minimum-1117 | P1 P54 (d2) · 1/3 : les jours de travail de la personne comptent, éteints
+edaea2c588 2026-11-17 m3/t45-urlaub-minimum-1117 | P1 P54 (d2) · 2/3 : la porte de réservation suit la personne, éteinte
+3e1df2fee0 2026-11-14 m4/hotfix-1114-uk-abgerechnet | hotfix uk-abgerechnet : 16 bancs, le nom de la case est aussi « abgerechnet als » dans leurs données (0 ass
+18a7cf0c35 2026-11-14 m4/hotfix-1114-uk-abgerechnet | hotfix uk-abgerechnet : 3 bancs voiture/Tankgeld, le nom de la case est aussi « abgerechnet als » dans leurs
+9809594c6a 2026-11-14 m4/hotfix-1114-uk-abgerechnet | hotfix uk-abgerechnet : banc rouge — la Zuweisung Unterkunft suit abgerechnet seul (5 rouges sur le gel 40)
+e19a2f3b47 2026-11-14 m4/hotfix-1114-uk-abgerechnet | hotfix uk-abgerechnet : banc rouge — voiture (A1 A2 B1 C1-C4 D) et Tankgeld suivent abgerechnet seul ; témo
+afef9279a8 2026-11-14 m4/hotfix-1114-uk-abgerechnet | hotfix uk-abgerechnet : la Zuweisung Unterkunft prend pd.abgerechnet seul (Zuordnungen, KW-Belegung, Prüfung,
+4721755e33 2026-11-14 m4/hotfix-1114-uk-abgerechnet | hotfix uk-abgerechnet : voiture (planBedarf, FahrtenTab, Fahrgemeinschaft) et Tankgeld (tankgeld.js, kraftstof
+a392ffabc2 2026-11-15 m4/hotfix-sicherung-gel40-1115 | Hotfix 433830 : rétention de la base 7 quotidiennes + 12 mensuelles (une ligne de 432690) ; JS DB_REGEL = mê
+4686a71ea9 2026-11-15 m5/t42-mois-clos-1115 | T42 mois clos · bancs ROUGES d'abord : lohn:klaerung_monat_real et rueck:sperre_alle_schichten (AUS)
+57063bc824 2026-11-15 m5/t42-mois-clos-1115 | T42 mois clos · le code, derrière ses deux clés AUS (remplacements seuls, nombre de lignes tenu)
+c1834bcb8c 2026-11-15 m5/t44-noms-1-1115 | 44 · NOMS-1 (1/…) : dans 31 fichiers de l'app et du monde de démo, les noms de personnes des COMMENTAIRES 
+0708863389 2026-11-15 m5/t44-noms-1-1115 | 44 · NOMS-1 (M4 lg6c) : .gitignore — docs/AUTOPILOT/KW44-SAUVEGARDE-*.json (la sauvegarde staging de woche-
+72284b37dd 2026-11-15 m5/t44-noms-1-1115 | 44 · NOMS-A (décision M4 cgu2) : read_from dispo:import_alias_aus_daten (AUS par défaut) — les 4 tables d
+9d6e82d7f1 2026-11-16 m5/t44-noms-2a-1116 | 44 · NOMS-2a (1/2) : 66 fixtures de la racine — les noms de personnes et leurs formes en identifiant devien
+83e66025e3 2026-11-16 m5/t44-noms-2a-1116 | 44 · NOMS-2a (2/2) : 5 bancs — dans les chaînes et commentaires seulement, les noms de personnes deviennen
+04b5f2f3b9 2026-11-16 m5/t44-noms-3b-1116 | 44 · NOMS-3b (1) : 56 bancs et fixtures (les plus grosses occurrences d'abord) — noms de personnes remplac�
+9ee8fabb6e 2026-11-16 m5/t44-noms-3b-1116 | 44 · NOMS-3b (2) : 5 bancs — noms de personnes remplacés par les noms fictifs stables (même table), chaî
+a6c2db26f4 2026-11-16 m5/t44-noms-3c-1116 | NOMS-3c (scripts) : noms remplacés dans 60 scripts (commentaires, exemples, données de démo)
+fa187ed54c 2026-11-16 m5/t44-noms-3d-1116 | NOMS-3d (docs) : noms remplacés dans 67 documents (prose, maquettes, mondes de banc)
+23e6feaadf 2026-11-16 m5/t44-noms-3ef-1116 | NOMS-3e : les 2 sources lisent leur liste dans privat/
+b9c1357307 2026-11-16 m5/t44-noms-3ef-1116 | NOMS-3e/3f (1/3) : privat/ hors dépôt — module scripts/privat/namen.mjs, .gitignore, banc anti-retour
+727ab484d3 2026-11-16 m5/t44-noms-3ef-1116 | NOMS-3f : 18 fichiers à clé réelle — listes et témoins hors dépôt
+165057080d 2026-11-16 m5/t44-noms-3g-1116 | NOMS-3g : les sorties générées qui portaient des noms — hors arbre ou neutralisées
+b58b2d1d39 2026-11-17 m6/antraege-motiv-nur-entscheider-1117 | serveur 17.11 : le motif d'un Antrag reste à son auteur et à son décideur (antraege:motiv_nur_entscheider, 
+8052ad62db 2026-11-17 m6/app-4mb-1117 | HF20 · « LOHNABRECHNUNG HOCHLADEN » dit la borne en vigueur (max. ~4 MB sous datei:groesse_4mb)
+e62c9597af 2026-11-16 m6/diag-hf2b-1116 | HF2.b banc : state:wa_ohne fermée à la Dispo sous app_state.lesbar_ohne_else (cause du « Versand unvollstä
+5cae111d48 2026-11-16 m6/diag-t44-i1-1116 | I1 (T44) : banc rouge — 74 messages d'erreur bruts dans 50 fichiers ; klartextBreit derrière fehler:klartex
+4c89a230a1 2026-11-16 m6/diag-v2f2-1116 | V2.f2 banc : essai de geste Plansperre sous la carte read_from V2 entière (avant la prod de V2)
+4ed365c344 2026-11-16 m6/diag-v3f-1116 | V3.f bancs : essai de geste de la vague paie V3 sous la carte read_from ENTIÈRE (aaab743c486c), avant / aprè
+5eb5460e70 2026-11-16 m6/diag-v4f-1116 | V4.f : essai de geste de la vague paie V4 sous la carte entière (V3 → V4, 33 clés) — serveur (aucun obje
+cc2f26ab57 2026-11-16 m6/diag-v5f-1116 | V5.f : essai de geste de la vague V5 sous la carte entière (V4 → V5, 165 clés) — serveur (portes, valeur
+1118004709 2026-11-16 m6/diag-v6f-1116 | V6.f DIAG : essai de geste R9, carte ENTIERE (apres V5b 815 -> apres V6 828)
+387d4057d0 2026-11-16 m6/diag-zq02-tafel-1116 | zq02 : banc — ln:postfach_tafel a des lecteurs vivants (postfach.js naechsteAktion/deckungsStandVon) ; sous 
+32461ba5cd 2026-11-17 m6/docs-1117 | docs : cinq fiches d'interrupteurs qui manquaient
+f4cfbcc7bf 2026-11-17 m6/docs-1117 | docs : mode d'emploi SQL du rattrapage des versions dépassées de state:dokumente (HF13)
+7bfa85de49 2026-11-17 m6/e19b-serveur-1117 | e19b serveur : porte C15 e19_01 (AUS) — le chat d'Abteilung, l'écriture à l'Abteilung
+0502ab7221 2026-11-17 m6/eslint-central-1117 | Zentrales eslint ohne Warnungen
+f5647c57b9 2026-11-17 m6/eslint-central-1117 | Zentrales eslint: fünf neue Befunde aus HF12, HF13 und HF17
+49e7889b60 2026-11-17 m6/hotfix-appjsx-ln-1117 | Hotfix propriétaire : App.jsx — aide d'upload « ~4 MB » et outil « LN drehen » sur l'ancien écran LN
+a3963159b0 2026-11-17 m6/ln-drehen-inventar-1117 | HF22 : lnDrehen.js inscrit à l'inventaire des écritures par lignes (D7_SCHREIBSTELLEN)
+07128ce3f2 2026-11-17 m6/lohn-r9-runbook-1117 | Lohn 1117: Runbook R9 Paie Staging (B1 bis B1e, NZ, FZ, UP, D1) — nur erfundene Daten
+8974c1baeb 2026-11-17 m6/lohn-schreibmatrix-ist-schritte-1117 | lohn ist-schritte : migration additive — trois couples de la matrice serveur (domaine durchfuehrung)
+484b1326eb 2026-11-17 m6/projektierung-optimierung | Lageplan: Kontrollaufnahmen Schalter an und aus, 1440 hell und 390 dunkel, PDF-Seite (erfundene Daten)
