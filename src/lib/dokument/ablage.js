@@ -70,7 +70,7 @@ import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } 
 // peut quitter la clé chaude » et les deux portes serveur vivent dans
 // versionenArchiv.js ; ce fichier ne fait que les appeler, derrière
 // read_from["dokumente:archiv"] (Standard AUS : rien ne change).
-import { archivAktiv, archivKette, ketteVereinen, haltegrundVon, auslagerPlan, archivFehlerSpur } from "./versionenArchiv.js";
+import { archivAktiv, archivKette, ketteVereinen, haltegrundVon, auslagerPlan, archivFehlerSpur, archivNachholen, ARCHIV_NACHHOLEN_GRUENDE, ARCHIV_NACHHOLEN_SCHALTER } from "./versionenArchiv.js"; import { schalterAn } from "../schalterKarte.js";
 import {
   zonenVon, papierPflichten,
   unterschreiben as unterschreibenAufObjekt,
@@ -537,7 +537,7 @@ async function vorgaengerAuslagern(vorgaenger, listeNachher) {
   if (r && r.ok) dokumentSpur("ausgangsdokument_version_archiviert", alt, { wurzel: alt.wurzel || alt.id, version: alt.version });
   // r3638 : une porte qui jette (droit, réseau) entre au Verlauf, nommée — elle ne se tait plus.
   else { const fehler = archivFehlerSpur(r, alt); if (fehler) dokumentSpur("ausgangsdokument_version_archiv_fehler", alt, fehler); }
-  return r;
+  if (r && !r.ok && ARCHIV_NACHHOLEN_GRUENDE.includes(r.grund) && schalterAn(ARCHIV_NACHHOLEN_SCHALTER)) archivNachholen({ key: DOKUMENTE_KEY, alt }).then((n) => { if (n && n.ok) dokumentSpur("ausgangsdokument_version_archiviert", alt, { wurzel: alt.wurzel || alt.id, version: alt.version }); }, () => {});   /* HF13 : un refus doux se rattrape plus tard, sans faire attendre le geste */ return r;
 }
 
 const _ablageRoh = {
