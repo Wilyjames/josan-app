@@ -38,7 +38,8 @@
 //    · `zeichnungenSetzen`      le dessin laisse lui aussi sa ligne au fil.
 //  Tous rendent `{ dossier }` ou `{ fehler }`, sans rien muter.
 // ============================================================
-import { blattGleise, erkannteWerte, planen } from "./logic.js";
+import { blattGleise, erkannteWerte, ohneFaProjektierung, planen } from "./logic.js";
+import { faNurAbschnitt1An } from "./schalter.js";
 import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js";
 import { PARAMETER, regelwerk } from "./regelwerk.js";
 import { prueflisteAuswerten } from "./pruefliste.js";
@@ -165,8 +166,10 @@ export function modellMitKorrekturen(modell, korrekturen = {}) {
 
 /** Le calcul du dossier : figé s'il est contrôlé, refait sinon. */
 export function planVon(dossier, optionen = {}) {
-  if (dossier.gepruefterPlan && (dossier.zustand === ZUSTAND.GEPRUEFT || dossier.zustand === ZUSTAND.EXPORTIERT)) return dossier.gepruefterPlan;
-  return planen(modellMitKorrekturen(dossier.modell, dossier.korrekturen), { ...optionen, ...dossier.optionen });
+  // Clé projektierung:fa_nur_abschnitt1 : la Feste Absperrung ne se projette pas — ni dans un calcul refait, ni dans un calcul figé d'avant.
+  const ohneFa = faNurAbschnitt1An() ? ohneFaProjektierung : (plan) => plan;
+  if (dossier.gepruefterPlan && (dossier.zustand === ZUSTAND.GEPRUEFT || dossier.zustand === ZUSTAND.EXPORTIERT)) return ohneFa(dossier.gepruefterPlan);
+  return ohneFa(planen(modellMitKorrekturen(dossier.modell, dossier.korrekturen), { ...optionen, ...dossier.optionen }));
 }
 
 /** Les alertes du dossier, chacune avec son espèce et son acquittement. */

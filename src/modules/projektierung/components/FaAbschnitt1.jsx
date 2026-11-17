@@ -213,7 +213,8 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
             {g === gruppen[gruppen.length - 1] && <Signatur unterschrift={a1.unterschrift} gesperrt={fest} onSetzen={unterschreiben} />}
           </div>))}
 
-        {typeof onZiel === "function" && (
+        {/* sans Projektierung de la Feste Absperrung (plan.faGleise), la fonction « Feste Absperrung » n'existe pas : pas de renvoi */}
+        {typeof onZiel === "function" && !(plan && Array.isArray(plan.faGleise)) && (
           <div className="pj-fa1-fuss no-print">
             <span className="pj-fa1-leise">{tt("Länge, System und Material der Festen Absperrung stehen in der Funktion Feste Absperrung.")}</span>
             <button type="button" className="pj-knopf" data-anker="projektierung-fa1-zur-fa" onClick={() => onZiel("fa")}>{tt("Feste Absperrung öffnen")}</button>
