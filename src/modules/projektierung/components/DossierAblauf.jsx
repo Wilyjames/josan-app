@@ -404,10 +404,8 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null }
             <span className="kf-chip orange">{tt("Vom Planprüfer zurückgegeben")}</span>{" "}<b>{sicht.rueckgabe.von && sicht.rueckgabe.von.name}</b>
             {" · "}<span className="tnum">{berlinZeit(sicht.rueckgabe.zeit)}</span><div>{sicht.rueckgabe.grund}</div></div>}
           {imEntwurf && sicht.offen.length > 0 && <div className="hint" data-anker="projektierung-dossier-offen">
-            <b>{tt("Vor der Planprüfung noch offen")} ({sicht.offen.length})</b>
-            {sicht.offen.map((h, i) => (
-              <div key={`${h.schluessel}#${i}`}><span className={ART_CHIP[h.art]}>{tt(ART_WORT[h.art])}</span>{" "}{tt(hinweisText(h.code))}
-                {bezugText(h) && <span className="fns">{" · "}{bezugText(h)}</span>}</div>))}
+            <b>{tt("Vor der Planprüfung noch offen")} ({sicht.offen.length})</b>{" · "}
+            {tt("Die offenen Hinweise stehen unten unter „Hinweise“: dort korrigieren oder mit Bemerkung quittieren.")}
           </div>}
           {imEntwurf && !sicht.offen.length && <div className="hint" data-anker="projektierung-dossier-bereit">
             {tt("Alle Hinweise sind korrigiert oder quittiert, das Dossier kann zur Planprüfung gegeben werden.")}</div>}
@@ -464,6 +462,32 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null }
         </div>
       </section>
 
+      <section className="sec" data-anker="projektierung-dossier-hinweise">
+        <div className="sec-h"><span className="sec-n">⚠️</span><span className="sec-t">{tt("HINWEISE")} ({sicht.gruppen.reduce((n, g) => n + g.hinweise.length, 0)})</span></div>
+        <div className="sec-b">
+          {!sicht.gruppen.length && <div className="hint">{tt("Keine Hinweise zu diesem Plan.")}</div>}
+          {sicht.gruppen.map((g) => (
+            <div key={g.art} data-anker={`projektierung-dossier-hinweise-${g.art}`}>
+              <div className="b">{tt(ART_WORT[g.art])} ({g.hinweise.length})</div>
+              {g.hinweise.map((h, i) => (
+                <div key={`${h.schluessel}#${i}`} className="hint">
+                  <span className={ART_CHIP[h.art]}>{tt(ART_WORT[h.art])}</span>{" "}{tt(hinweisText(h.code))}
+                  {bezugText(h) && <div className="fns">{bezugText(h)}</div>}
+                  {h.quittiert && <div><span className="kf-chip gruen">{tt("quittiert")}</span>{" "}<b>{h.quittiert.von && h.quittiert.von.name}</b>
+                    {" · "}<span className="tnum">{berlinZeit(h.quittiert.zeit)}</span>{h.quittiert.bemerkung && <>{" · "}{h.quittiert.bemerkung}</>}
+                    {imEntwurf && <>{" "}<button className="linkbtn no-print" data-anker={`projektierung-dossier-quittung-zurueck-${g.art}-${i}`}
+                      onClick={() => quittungZurueck(h.schluessel)}>{tt("Quittung zurücknehmen")}</button></>}</div>}
+                  {imEntwurf && h.art === HINWEIS_ART.ZU_QUITTIEREN && !h.quittiert && <div className="no-print">
+                    {h.pflicht && <><span className="kf-chip orange">{tt("Bemerkung erforderlich")}</span>{" "}</>}
+                    <input className="inp" aria-label={tt("Bemerkung")} placeholder={tt("Bemerkung")} data-anker={`projektierung-dossier-bemerkung-${g.art}-${i}`}
+                      value={bemerkungen[h.schluessel] ?? ""} onChange={(e) => setBemerkungen((alt) => ({ ...alt, [h.schluessel]: e.target.value }))} />{" "}
+                    <button className="btn-ghost sm" data-anker={`projektierung-dossier-quittieren-${g.art}-${i}`} onClick={() => quittierenKlick(h.schluessel)}>{tt("Quittieren")}</button>
+                  </div>}
+                </div>))}
+            </div>))}
+        </div>
+      </section>
+
       <section className="sec" data-anker="projektierung-dossier-gleise">
         <div className="sec-h"><span className="sec-n">🛤️</span><span className="sec-t">{tt("GLEISE UND EINGABEN")}</span>
           {!bearbeitbar && <div className="sec-act no-print">
@@ -491,32 +515,6 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null }
                       onClick={() => entfernen(g.schluessel, f.feld)}>{tt("Eingabe entfernen")}</button></>}
                   </td>}</tr>); })}
               </tbody></table></div></div>))}
-        </div>
-      </section>
-
-      <section className="sec" data-anker="projektierung-dossier-hinweise">
-        <div className="sec-h"><span className="sec-n">⚠️</span><span className="sec-t">{tt("HINWEISE")} ({sicht.gruppen.reduce((n, g) => n + g.hinweise.length, 0)})</span></div>
-        <div className="sec-b">
-          {!sicht.gruppen.length && <div className="hint">{tt("Keine Hinweise zu diesem Plan.")}</div>}
-          {sicht.gruppen.map((g) => (
-            <div key={g.art} data-anker={`projektierung-dossier-hinweise-${g.art}`}>
-              <div className="b">{tt(ART_WORT[g.art])} ({g.hinweise.length})</div>
-              {g.hinweise.map((h, i) => (
-                <div key={`${h.schluessel}#${i}`} className="hint">
-                  <span className={ART_CHIP[h.art]}>{tt(ART_WORT[h.art])}</span>{" "}{tt(hinweisText(h.code))}
-                  {bezugText(h) && <div className="fns">{bezugText(h)}</div>}
-                  {h.quittiert && <div><span className="kf-chip gruen">{tt("quittiert")}</span>{" "}<b>{h.quittiert.von && h.quittiert.von.name}</b>
-                    {" · "}<span className="tnum">{berlinZeit(h.quittiert.zeit)}</span>{h.quittiert.bemerkung && <>{" · "}{h.quittiert.bemerkung}</>}
-                    {imEntwurf && <>{" "}<button className="linkbtn no-print" data-anker={`projektierung-dossier-quittung-zurueck-${g.art}-${i}`}
-                      onClick={() => quittungZurueck(h.schluessel)}>{tt("Quittung zurücknehmen")}</button></>}</div>}
-                  {imEntwurf && h.art === HINWEIS_ART.ZU_QUITTIEREN && !h.quittiert && <div className="no-print">
-                    {h.pflicht && <><span className="kf-chip orange">{tt("Bemerkung erforderlich")}</span>{" "}</>}
-                    <input className="inp" aria-label={tt("Bemerkung")} placeholder={tt("Bemerkung")} data-anker={`projektierung-dossier-bemerkung-${g.art}-${i}`}
-                      value={bemerkungen[h.schluessel] ?? ""} onChange={(e) => setBemerkungen((alt) => ({ ...alt, [h.schluessel]: e.target.value }))} />{" "}
-                    <button className="btn-ghost sm" data-anker={`projektierung-dossier-quittieren-${g.art}-${i}`} onClick={() => quittierenKlick(h.schluessel)}>{tt("Quittieren")}</button>
-                  </div>}
-                </div>))}
-            </div>))}
         </div>
       </section>
 

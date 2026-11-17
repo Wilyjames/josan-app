@@ -25,14 +25,15 @@ export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, 
   const t = useMemo(() => tafel({ weeks: weeks || LEER, eintraege: eintraege || LEER, heute: tag, geltungen: geltungen || KEINE }), [weeks, eintraege, tag, geltungen]);
   const k = t.kpis;
   const kachel = (anker, wert, wort, farbe, unter) => (
-    <div className="kpi" data-anker={`projektierung-tafel-${anker}`}><div className="ka" style={{ background: farbe }} />
+    <div className="kpi" data-null={wert ? undefined : "ja"} data-anker={`projektierung-tafel-${anker}`}><div className="ka" style={{ background: farbe }} />
       <div className="kpi-row"><div className="kv">{wert}</div></div><div className="kl">{tt(wort)}{unter ? ` · ${unter}` : ""}</div></div>);
   const schichtenWort = (n) => `${n} ${tt(n === 1 ? "Schicht" : "Schichten")}`;
 
   return (
     <section className="sec" data-anker="projektierung-tafel">
-      <div className="sec-h"><span className="sec-n">📅</span><span className="sec-t">{tt("WOCHENPLAN · PROJEKTIERUNGEN")} ({k.aufgaben})</span></div>
+      <div className="sec-h"><span className="sec-n">📅</span><span className="sec-t">{tt("KONTROLLE DES WOCHENPLANS")}{k.aufgaben ? ` · ${k.aufgaben} ${tt("offen")}` : ""}</span></div>
       <div className="sec-b">
+        <div className="hint">{tt("Welche Schicht noch keinen Sicherungsplan nennt und welcher Plan noch keine geprüfte Projektierung hat.")}</div>
         {!weeks && <div className="hint" data-anker="projektierung-tafel-ohne-daten">{tt("Der Wochenplan ist noch nicht geladen.")}</div>}
         <div className="kpis" data-anker="projektierung-tafel-kennzahlen">
           {kachel("ohne-sipla", k.ohneSipla, "Schichten ohne Sicherungsplan-Nummer", k.ohneSipla ? C.amber : C.green)}

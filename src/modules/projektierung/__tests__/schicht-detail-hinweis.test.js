@@ -81,7 +81,7 @@ describe("Schicht-Detail · la phrase « Betra und SiPla gelten … » sous les 
     expect(anzahl(html, PUCE), "la puce du module, une fois").toBe(1);
     expect(html.indexOf(PUCE)).toBeLessThan(html.indexOf(HINWEIS));
     // Le module AJOUTE : ce que l'écran peignait clé éteinte est encore là, autour de son bloc.
-    const debut = html.indexOf('<div class="hint no-print" ' + PUCE);
+    const debut = html.indexOf('<div class="hint no-print pj-ruhig" ' + PUCE);
     expect(debut).toBeGreaterThan(-1);
     expect(html.slice(0, debut), "avant le bloc du module : le rendu éteint").toBe(reference.slice(0, debut));
     expect(html.endsWith(reference.slice(debut)), "après le bloc du module : le rendu éteint").toBe(true);

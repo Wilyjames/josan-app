@@ -41,7 +41,7 @@ function ersterTag(geltung, heute) {
   return heute && heute > geltung.von ? heute : geltung.von;
 }
 
-export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, qualis, heute, updateWeek, drole, akteur, beispiel = false }) {
+export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, qualis, heute, updateWeek, drole, akteur, beispiel = false, quellen = null }) {
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   const tag = heute || berlinTag(new Date());
   const k = useMemo(() => (dossier && plan ? planKontrolle({ dossier, plan, weeks: weeks || [], heute: tag, qualis: Array.isArray(qualis) ? qualis : null, stammdaten: data && data.stammdaten, haus }) : null),
@@ -71,33 +71,46 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
   const g = soll.geltung;
   const z = k.zaehler;
 
+  const n = k.schichten.length;
+  const lage = !weeks ? "ohne" : !n ? "leer" : z.abweichungen ? "abweichung" : z.offen ? "offen" : "entspricht";
+  const satz = lage === "ohne" ? tt("Der Wochenplan ist noch nicht geladen, die Schichten wurden nicht geprüft.")
+    : lage === "leer" ? tt("Noch nennt keine Schicht im Wochenplan diesen Sicherungsplan.")
+      : lage === "abweichung" ? `${z.abweichungen} ${tt("von")} ${n} ${tt(n === 1 ? "Schicht" : "Schichten")} ${tt(z.abweichungen === 1 ? "weicht vom Sicherungsplan ab." : "weichen vom Sicherungsplan ab.")}`
+        : lage === "offen" ? `${z.offen} ${tt("von")} ${n} ${tt(n === 1 ? "Schicht" : "Schichten")}: ${tt("Kontrolle noch offen.")}`
+          : n === 1 ? tt("Die Schicht entspricht dem Sicherungsplan.") : `${tt("Alle")} ${n} ${tt("Schichten entsprechen dem Sicherungsplan.")}`;
+  // Le constat « aucune Schicht » est déjà la phrase de tête : on ne le répète pas en dessous.
+  const hinweise = k.hinweise.filter((h) => !(lage === "leer" && h.code === "keine_schicht_im_wochenplan"));
+
   return (
     <section className="sec" data-anker="projektierung-planung-aus-sipla">
-      <div className="sec-h"><span className="sec-n">📋</span><span className="sec-t">{tt("PLANUNG AUS DEM SICHERUNGSPLAN")} · {soll.nummer}</span></div>
+      <div className="sec-h"><span className="sec-n">📋</span><span className="sec-t">{tt("KONTROLLE DER PLANUNG")} · {soll.nummer}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Jede Planung beginnt mit dem Sicherungsplan. Diese Vorgaben gelten für jede Schicht, die ihn nennt; die Kontrolle unten prüft jede Schicht dagegen.")}</div>
+        <div className="pj-urteil" data-anker="projektierung-planung-urteil" data-urteil={lage}>
+          <div className="pj-urteil-text">
+            <div className="pj-urteil-satz">{satz}</div>
+            <div className="pj-urteil-unter">{tt("Jede Planung beginnt mit dem Sicherungsplan. Geprüft wird jede Schicht, die ihn nennt: Gültigkeit, Arbeitszeit, Ort und Kilometer, Betra, Personal mit Nachweis, Material.")}</div>
+          </div>
+          {n > 0 && <div className="kpis" data-anker="projektierung-planung-kontrolle-zaehler">
+          <div className="kpi"><div className="ka" style={{ background: C.green }} /><div className="kpi-row"><div className="kv">{z.entsprechen}</div></div><div className="kl">{tt("entsprechen dem Sicherungsplan")}</div></div>
+          <div className="kpi"><div className="ka" style={{ background: z.abweichungen ? C.amber : C.green }} /><div className="kpi-row"><div className="kv">{z.abweichungen}</div></div><div className="kl">{tt("mit Abweichungen")}</div></div>
+          <div className="kpi"><div className="ka" style={{ background: C.blue }} /><div className="kpi-row"><div className="kv">{z.offen}</div></div><div className="kl">{tt("Kontrolle offen")}</div></div>
+        </div>}
+        </div>
+        {hinweise.map((h) => <div key={h.code} className="hint" data-anker={`projektierung-planung-hinweis-${h.code}`}>{tt(kontrolleSatz(h))}</div>)}
 
-        <div className="table-scroll" data-anker="projektierung-planung-soll"><table className="tbl"><thead><tr><th>{tt("Sollvorgabe")}</th><th>{tt("Aus dem Sicherungsplan")}</th></tr></thead>
-          <tbody>
-            <tr><td className="b">{tt("Zustand der Projektierung")}</td><td><span className={`kf-chip ${soll.geprueft ? "gruen" : "orange"}`}>{tt(ZUSTAND_WORT[soll.zustand] || "Entwurf")}</span></td></tr>
-            <tr><td className="b">{tt("Gültigkeit")}</td><td>{g ? `${datumDe(g.von)}${g.vonZeit ? ` ${g.vonZeit}` : ""} – ${datumDe(g.bis)}${g.bisZeit ? ` ${g.bisZeit}` : ""}` : tt("nicht lesbar")}</td></tr>
-            <tr><td className="b">{tt("Arbeitszeit (Abschnitt 1.4)")}</td><td>{soll.arbeitszeit.fenster.length ? soll.arbeitszeit.fenster.join(" · ") : soll.arbeitszeit.unlesbar.length ? `${tt("nicht lesbar")}: ${soll.arbeitszeit.unlesbar.join(" · ")}` : tt("nicht angegeben")}</td></tr>
-            <tr><td className="b">{tt("Ort, Gleis, Kilometer")}</td><td>{soll.ort.adresse || tt("nicht angegeben")}</td></tr>
-            <tr><td className="b">{tt("Betra")}</td><td>{soll.betra || tt("im Sicherungsplan nicht genannt")}</td></tr>
-          </tbody></table></div>
-
-        <div className="table-scroll" data-anker="projektierung-planung-personal"><table className="tbl"><thead><tr><th>{tt("Personal je Schicht")}</th><th className="r">{tt("Anzahl")}</th><th>{tt("Geforderte Qualifikation")}</th></tr></thead>
-          <tbody>{soll.personal.length ? soll.personal.map((r) => (
-            <tr key={r.rolle}><td className="b">{tt(ROLLE_WORT[r.rolle] || r.rolle)}</td><td className="r tnum">{anzahlText(r)}</td><td>{r.qualifikation}</td></tr>))
-            : <tr><td colSpan={3}>{tt(kontrolleSatz({ code: "kein_personal_aus_plan" }))}</td></tr>}</tbody></table></div>
-
-        <div className="table-scroll" data-anker="projektierung-planung-material"><table className="tbl"><thead><tr><th>{tt("Material je Schicht")}</th><th className="r">{tt("Menge")}</th></tr></thead>
-          <tbody>{soll.material.length ? soll.material.map((p) => (
-            <tr key={p.schluessel}><td className="b">{p.bezeichnung}</td><td className="r tnum">{p.menge == null ? tt("offen") : `${zahl(p.menge)} ${p.einheit}`}</td></tr>))
-            : <tr><td colSpan={2}>{tt(kontrolleSatz({ code: "material_kein_soll" }))}</td></tr>}</tbody></table></div>
-
-        <div className="fgrid no-print" data-anker="projektierung-planung-anlegen">
-          <label>{tt("Datum der Schicht")}
+        <div className="pj-schichten" data-anker="projektierung-planung-kontrolle-liste">
+          {k.schichten.map((s) => (
+            <details key={s.schluessel} className="pj-schicht" data-anker="projektierung-planung-kontrolle-schicht" data-urteil={s.urteil}>
+              <summary>
+                <b className="tnum">{TAGE[s.tag]} {datumDe(s.datum)}</b>{" "}<span className="tnum">{s.uhrzeit || "—"}</span>{" "}<span className="pj-schicht-ort">{s.baustelle}</span>{" "}
+                <span className={s.vergangen && s.urteil === "entspricht" ? "kf-chip grau" : URTEIL_CHIP[s.urteil] || "kf-chip grau"}>{tt(s.entfaellt ? "entfällt" : s.vergangen ? `vergangen · ${s.urteil === "abweichung" ? "Abweichung" : s.urteil === "entspricht" ? "Personal und Material nicht mehr geprüft" : "offen"}` : s.urteil === "abweichung" ? `${s.zaehler.abweichungen} ${s.zaehler.abweichungen === 1 ? "Abweichung" : "Abweichungen"}` : s.urteil === "entspricht" ? "entspricht" : "offen")}</span>
+                {oeffneZiel && s.ziel && <>{" "}<button type="button" className="linkbtn no-print" data-anker="projektierung-planung-schicht-oeffnen" onClick={(e) => { e.preventDefault(); oeffneZiel(s.ziel); }}>{tt("Schicht öffnen")}</button></>}
+              </summary>
+              <KontrolleBlock kontrolle={s} mitOk={false} />
+            </details>))}
+        </div>
+        <div className="pj-anlegen no-print" data-anker="projektierung-planung-anlegen">
+          <label className="pj-anlegen-datum">{tt("Neue Schicht aus dem Sicherungsplan")}
             <input className="inp" type="date" value={datum} min={g ? g.von : undefined} max={g ? g.bis : undefined} onChange={(e) => { setDatum(e.target.value); setMeldung(null); }} /></label>
           <div>
             <button type="button" className="btn-prim" data-anker="projektierung-planung-anlegen-knopf" disabled={laeuft || !darf || beispiel} onClick={anlegen}>{tt("Schicht im Wochenplan anlegen")}</button>
@@ -109,23 +122,31 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
           <span className={`kf-chip ${meldung.fehler ? "orange" : "gruen"}`}>{tt(meldung.fehler ? "Nicht angelegt" : "Angelegt")}</span>{" "}{tt(kontrolleSatz({ code: meldung.code }))}
           {meldung.uhrzeitOffen && <>{" "}{tt(kontrolleSatz({ code: "anlegen_uhrzeit_offen" }))}</>}</div>}
 
-        <div className="kpis" data-anker="projektierung-planung-kontrolle-zaehler">
-          <div className="kpi"><div className="ka" style={{ background: C.green }} /><div className="kpi-row"><div className="kv">{z.entsprechen}</div></div><div className="kl">{tt("entsprechen dem Sicherungsplan")}</div></div>
-          <div className="kpi"><div className="ka" style={{ background: z.abweichungen ? C.amber : C.green }} /><div className="kpi-row"><div className="kv">{z.abweichungen}</div></div><div className="kl">{tt("mit Abweichungen")}</div></div>
-          <div className="kpi"><div className="ka" style={{ background: C.blue }} /><div className="kpi-row"><div className="kv">{z.offen}</div></div><div className="kl">{tt("Kontrolle offen")}</div></div>
-        </div>
-        {k.hinweise.map((h) => <div key={h.code} className="hint" data-anker={`projektierung-planung-hinweis-${h.code}`}><span className="kf-chip grau">{tt("Hinweis")}</span>{" "}{tt(kontrolleSatz(h))}</div>)}
-        <div data-anker="projektierung-planung-kontrolle-liste">
-          {k.schichten.map((s) => (
-            <details key={s.schluessel} data-anker="projektierung-planung-kontrolle-schicht" data-urteil={s.urteil}>
-              <summary>
-                <b className="tnum">{TAGE[s.tag]} {datumDe(s.datum)}</b>{" "}<span className="tnum">{s.uhrzeit || "—"}</span>{" "}{s.baustelle}{" "}
-                <span className={s.vergangen && s.urteil === "entspricht" ? "kf-chip grau" : URTEIL_CHIP[s.urteil] || "kf-chip grau"}>{tt(s.entfaellt ? "entfällt" : s.vergangen ? `vergangen · ${s.urteil === "abweichung" ? "Abweichung" : s.urteil === "entspricht" ? "Personal und Material nicht mehr geprüft" : "offen"}` : s.urteil === "abweichung" ? `${s.zaehler.abweichungen} ${s.zaehler.abweichungen === 1 ? "Abweichung" : "Abweichungen"}` : s.urteil === "entspricht" ? "entspricht" : "offen")}</span>
-                {oeffneZiel && s.ziel && <>{" "}<button type="button" className="linkbtn no-print" data-anker="projektierung-planung-schicht-oeffnen" onClick={(e) => { e.preventDefault(); oeffneZiel(s.ziel); }}>{tt("Schicht öffnen")}</button></>}
-              </summary>
-              <KontrolleBlock kontrolle={s} mitOk={false} />
-            </details>))}
-        </div>
+        <details className="pj-klappe" data-anker="projektierung-planung-vorgaben" open={n === 0}>
+          <summary>{tt("Vorgaben aus dem Sicherungsplan")}<span className="pj-klappe-unter">{tt("Gültigkeit, Arbeitszeit, Ort, Personal und Material je Schicht")}</span></summary>
+          <div className="pj-zwei">
+            <div className="pj-spalte">
+              <div className="table-scroll" data-anker="projektierung-planung-soll"><table className="tbl"><thead><tr><th>{tt("Sollvorgabe")}</th><th>{tt("Aus dem Sicherungsplan")}</th></tr></thead>
+                <tbody>
+                  <tr><td className="b">{tt("Zustand der Projektierung")}</td><td><span className={`kf-chip ${soll.geprueft ? "gruen" : "orange"}`}>{tt(ZUSTAND_WORT[soll.zustand] || "Entwurf")}</span></td></tr>
+                  <tr><td className="b">{tt("Gültigkeit")}</td><td>{g ? `${datumDe(g.von)}${g.vonZeit ? ` ${g.vonZeit}` : ""} – ${datumDe(g.bis)}${g.bisZeit ? ` ${g.bisZeit}` : ""}` : tt("nicht lesbar")}</td></tr>
+                  <tr><td className="b">{tt("Arbeitszeit (Abschnitt 1.4)")}</td><td>{soll.arbeitszeit.fenster.length ? soll.arbeitszeit.fenster.join(" · ") : soll.arbeitszeit.unlesbar.length ? `${tt("nicht lesbar")}: ${soll.arbeitszeit.unlesbar.join(" · ")}` : tt("nicht angegeben")}</td></tr>
+                  <tr><td className="b">{tt("Ort, Gleis, Kilometer")}</td><td>{soll.ort.adresse || tt("nicht angegeben")}</td></tr>
+                  <tr><td className="b">{tt("Betra")}</td><td>{soll.betra || tt("im Sicherungsplan nicht genannt")}</td></tr>
+                </tbody></table></div>
+              <div className="table-scroll" data-anker="projektierung-planung-personal"><table className="tbl"><thead><tr><th>{tt("Personal je Schicht")}</th><th className="r">{tt("Anzahl")}</th><th>{tt("Geforderte Qualifikation")}</th></tr></thead>
+                <tbody>{soll.personal.length ? soll.personal.map((r) => (
+                  <tr key={r.rolle}><td className="b">{tt(ROLLE_WORT[r.rolle] || r.rolle)}{quellen && quellen[r.rolle] ? <div className="fns">{quellen[r.rolle]}</div> : null}</td><td className="r tnum">{anzahlText(r)}</td><td>{r.qualifikation}</td></tr>))
+                  : <tr><td colSpan={3}>{tt(kontrolleSatz({ code: "kein_personal_aus_plan" }))}</td></tr>}</tbody></table></div>
+            </div>
+            <div className="pj-spalte">
+              <div className="table-scroll" data-anker="projektierung-planung-material"><table className="tbl"><thead><tr><th>{tt("Material je Schicht")}</th><th className="r">{tt("Menge")}</th></tr></thead>
+                <tbody>{soll.material.length ? soll.material.map((p) => (
+                  <tr key={p.schluessel}><td className="b">{p.bezeichnung}</td><td className="r tnum">{p.menge == null ? tt("offen") : `${zahl(p.menge)} ${p.einheit}`}</td></tr>))
+                  : <tr><td colSpan={2}>{tt(kontrolleSatz({ code: "material_kein_soll" }))}</td></tr>}</tbody></table></div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
   );

@@ -27,7 +27,7 @@ export function RechenwegAbschnitt({ plan, modell, optionen, haus }) {
         <div className="sec-act no-print">{weg && <button className="btn-ghost" data-anker="projektierung-rechenweg-drucken" onClick={() => window.print()}>{tt("Rechenweg drucken")}</button>}</div></div>
       <div className="sec-b">
         <div className="hint no-print">{tt("Jede Zahl des Plans mit gegebenen Werten, Formel, Berechnung, Rundung und Quelle – zum Nachrechnen von Hand.")}</div>
-        {r.hinweise.map((h, i) => <div key={i} className="wchip" data-anker={`projektierung-rechenweg-hinweis-${h.code}`}>{tt(hinweisText(h))}</div>)}
+        {r.hinweise.map((h, i) => <div key={i} className="hint" data-anker={`projektierung-rechenweg-hinweis-${h.code}`}>{tt(hinweisText(h))}</div>)}
         {r.wege.length > 0 && <div className="no-print fgrid"><label className="f2">{tt("Welche Zahl?")}
           <JosanWahl data-anker="projektierung-rechenweg-wahl" value={weg ? weg.id : ""} onChange={(e) => setGewaehlt(e.target.value)}>
             {GRUPPEN.map(([art, wort]) => { const liste = r.wege.filter((w) => w.art === art); return liste.length ? (

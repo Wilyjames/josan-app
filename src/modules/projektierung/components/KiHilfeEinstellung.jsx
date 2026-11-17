@@ -32,7 +32,7 @@ export function KiHilfeEinstellung({ haus, darfAendern, onSpeichern, toast }) {
       <div className="sec-h"><span className="sec-n">🤖</span><span className="sec-t">{tt("KI-HILFE BEIM LESEN (OPTION)")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Der Sicherungsplan wird ohne KI gelesen, regelbasiert und nachprüfbar. Die KI-Hilfe ist eine Option: Sie schlägt für unsicher oder nicht gelesene Angaben einen Wert vor; übernommen wird nur, was jemand einzeln bestätigt.")}</div>
-        <div className="wchip">{tt(KI_DATENSCHUTZ_SATZ)}</div>
+        <div className="hint">{tt(KI_DATENSCHUTZ_SATZ)}</div>
         <div className="kpis"><div className="kpi"><div className="kv">{an ? tt("an") : tt("aus")}</div><div className="kl">{tt("KI-Hilfe")}</div></div></div>
         {!an && <label className="fns no-print"><input type="checkbox" checked={gelesen} disabled={gesperrt} onChange={(e) => setGelesen(e.target.checked)} />{" "}{tt("Ich habe den Hinweis zum Datenschutz gelesen.")}</label>}
         <div className="no-print">

@@ -38,6 +38,7 @@ import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen
 import { verbindungText } from "../hinweisTextVerbindung.js";
 import { SPRUNG_ANSICHT, qualisGemerkt, qualisMerken, sprungAbonnieren, sprungAnfordern, sprungNehmen, sprungOhneZiel } from "../sprung.js";
 import { THEMA_WORT, abweichungenAufteilung, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
+import "../projektierung.css";
 
 const STAND_CHIP = { fehlt: "kf-chip orange", entwurf: "kf-chip grau", zur_pruefung: "kf-chip orange", geprueft: "kf-chip gruen", abgelaufen: "kf-chip orange" };
 const EINE_MINUTE = 60_000;
@@ -77,7 +78,7 @@ export function KontrolleBlock({ kontrolle, mitOk = true }) {
   if (!kontrolle || !kontrolle.urteil) return null;
   const z = kontrolle.zaehler || { abweichungen: 0 };
   return (
-    <div data-anker="projektierung.kontrolle" data-urteil={kontrolle.urteil}>
+    <div className="pj-kontrolle pj-ruhig" data-anker="projektierung.kontrolle" data-urteil={kontrolle.urteil}>
       {/* Une Schicht passée : son personnel et son matériel ne sont plus jugés, le vert plein ne s'affiche pas. */}
       <span className={kontrolle.urteil === "entspricht" && kontrolle.vergangen ? "kf-chip grau" : URTEIL_CHIP[kontrolle.urteil] || "kf-chip grau"} data-anker="projektierung.kontrolle.urteil" data-vergangen={kontrolle.vergangen ? "ja" : undefined}>{tt(urteilWort(kontrolle.urteil, z.abweichungen, { vergangen: kontrolle.vergangen === true }))}</span>
       {kontrolle.urteil === "abweichung" && abweichungenAufteilung(z) && <div className="fns" data-anker="projektierung.kontrolle.aufteilung">{tt(abweichungenAufteilung(z))}</div>}
@@ -86,10 +87,10 @@ export function KontrolleBlock({ kontrolle, mitOk = true }) {
         const zeilen = t.zeilen.filter((x) => mitOk || x.stufe !== "ok");
         if (!zeilen.length) return null;
         return (
-          <div key={t.thema} data-anker="projektierung.kontrolle.thema" data-thema={t.thema}>
-            <div className="fns"><b>{tt(THEMA_WORT[t.thema] || t.thema)}</b></div>
+          <div key={t.thema} className="pj-kontrolle-thema" data-anker="projektierung.kontrolle.thema" data-thema={t.thema}>
+            <div className="fns pj-kontrolle-thema-t"><b>{tt(THEMA_WORT[t.thema] || t.thema)}</b></div>
             {zeilen.map((x, i) => (
-              <div key={`${x.code}|${i}`} className="fns" data-anker="projektierung.kontrolle.zeile" data-stufe={x.stufe} data-code={x.code}>
+              <div key={`${x.code}|${i}`} className="fns pj-kontrolle-zeile" data-anker="projektierung.kontrolle.zeile" data-stufe={x.stufe} data-code={x.code}>
                 <span className={STUFE_CHIP[x.stufe] || "kf-chip grau"}>{tt(STUFE_WORT[x.stufe] || "Hinweis")}</span>{" "}{tt(kontrolleSatz(x))}
               </div>))}
           </div>);
@@ -117,7 +118,7 @@ function Zeilen({ z, datum, gehZu, eingabe }) {
   const q = useQuery({ queryKey: ["projektierung", "verbindung", nummern.join(",")], queryFn: () => lesen(nummern), enabled: nummern.length > 0, staleTime: EINE_MINUTE });
   // « Chaque planification commence par le Sicherungsplan » : une Schicht ouverte sans numéro le dit.
   if (!nummern.length) return eingabe ? (
-    <div className="hint no-print" data-anker="schicht-detail.projektierung" data-stand="ohne_sipla">
+    <div className="hint no-print pj-ruhig" data-anker="schicht-detail.projektierung" data-stand="ohne_sipla">
       <span className="kf-chip grau">{tt("Kein Sicherungsplan eingetragen")}</span>{" "}
       <button type="button" className="linkbtn" onClick={() => (gehZu ? gehZu({}) : sprungOhneZiel())}>{tt("Sicherungsplan lesen")}</button>
       <div className="fns">{tt(kontrolleSatz({ code: "schicht_ohne_sicherungsplan" }))}</div>
@@ -126,7 +127,7 @@ function Zeilen({ z, datum, gehZu, eingabe }) {
   const zeilen = gelesen ? schichtVerbindung(z, q.data.eintraege, { datum, heute: berlinTag(new Date()) }).zeilen : [];
   const springe = (ziel) => (gehZu ? gehZu(ziel) : sprungAnfordern(ziel));
   return (
-    <div className="hint no-print" data-anker="schicht-detail.projektierung">
+    <div className="hint no-print pj-ruhig" data-anker="schicht-detail.projektierung">
       {!gelesen && <span className="kf-chip grau">{tt("Projektierung")}: {tt(q.isLoading ? "wird gelesen" : "nicht gelesen")}</span>}
       {gelesen && !q.data.frisch && <div className="fns">{tt(verbindungText("verbindung_nicht_frisch"))}</div>}
       {zeilen.map((s) => (

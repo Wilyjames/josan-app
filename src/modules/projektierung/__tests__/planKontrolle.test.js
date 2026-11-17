@@ -293,7 +293,17 @@ describe("⑩ les blocs à l'écran", () => {
   it("PlanungAusSipla : les Sollvorgaben, le geste, la liste ; rien sans plan", () => {
     const dossier = geprueft();
     const html = renderToStaticMarkup(createElement(PlanungAusSipla, { dossier, plan: planVon(dossier, { haus: {} }), haus: {}, data: { weeks: woche() }, qualis: QUALIS, heute: "2026-03-01" }));
-    expect(html).toContain("PLANUNG AUS DEM SICHERUNGSPLAN");
+    // 17.11.2026 · l'écran s'ouvre sur le verdict du contrôle, les exigences du plan se déplient en dessous.
+    expect(html).toContain("KONTROLLE DER PLANUNG");
+    expect(html).toMatch(/data-anker="projektierung-planung-urteil" data-urteil="entspricht"/);
+    expect(html).toContain("Die Schicht entspricht dem Sicherungsplan.");
+    expect(html.indexOf('data-anker="projektierung-planung-urteil"')).toBeLessThan(html.indexOf('data-anker="projektierung-planung-vorgaben"'));
+    expect(html.indexOf('data-anker="projektierung-planung-kontrolle-schicht"')).toBeLessThan(html.indexOf('data-anker="projektierung-planung-vorgaben"'));
+    const leer = renderToStaticMarkup(createElement(PlanungAusSipla, { dossier, plan: planVon(dossier, { haus: {} }), haus: {}, data: { weeks: [] }, qualis: QUALIS, heute: "2026-03-01" }));
+    expect(leer).toMatch(/data-anker="projektierung-planung-urteil" data-urteil="leer"/);
+    expect(leer).toContain("Noch nennt keine Schicht im Wochenplan diesen Sicherungsplan.");
+    expect(leer, "le constat n'est pas répété sous le verdict").not.toContain("projektierung-planung-hinweis-keine_schicht_im_wochenplan");
+    expect(leer, "sans Schicht, les exigences sont dépliées").toMatch(/data-anker="projektierung-planung-vorgaben" open=""/);
     expect(html).toContain("Schicht im Wochenplan anlegen");
     expect(html).toContain("425 WS HFE");
     expect(html).toContain('data-anker="projektierung-planung-kontrolle-schicht"');
