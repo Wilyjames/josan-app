@@ -110,7 +110,7 @@ export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data
         <span className="sec-act no-print">
           <button className="linkbtn" data-anker="projektierung-bedarf-csv" onClick={() => downloadText(`materialbedarf_${nummer}.csv`, BOM + (personal ? personalCsv(personal) : "") + bedarfCsv(abgleich, FAMILIE_WORT), "text/csv;charset=utf-8")}>{tt("Liste exportieren (CSV)")}</button>
           {onPdf && <>{" "}<button className="linkbtn" data-anker="projektierung-bedarf-pdf" onClick={onPdf}>{tt("Material- und Personalliste (PDF)")}</button></>}
-          {onLagerBedarf && <>{" "}<button className="linkbtn" data-anker="projektierung-bedarf-melden" disabled={!meldung.zeilen.length} onClick={() => onLagerBedarf(meldung)}>{tt("An das Lager melden")}</button></>}
+          {onLagerBedarf && <>{" "}<button className="linkbtn" data-anker="projektierung-bedarf-melden" disabled={!meldung.zeilen.length} title={!meldung.zeilen.length ? tt("Keine Position mit Menge: Es gibt nichts an das Lager zu melden.") : ""} onClick={() => onLagerBedarf(meldung)}>{tt("An das Lager melden")}</button></>}
         </span></div>
       <div className="sec-b">
         <div className="kpis" data-anker="projektierung-bedarf-kacheln">

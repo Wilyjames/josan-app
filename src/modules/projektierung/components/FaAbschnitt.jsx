@@ -72,8 +72,8 @@ export function FaAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen }) 
             <div>{fa.profil.befestigung ? tt(BEFESTIGUNG_WORT[fa.profil.befestigung]) : tt("aus der Betriebsanleitung")}</div></div>
           <div><div className="fns">{tt("Bahnerdung erforderlich")}</div>
             <div className="seg">
-              <button className={eingaben.erdung === true ? "on" : ""} disabled={fest} data-anker="projektierung-fa-erdung-ja" onClick={() => schreiben({ erdung: true })}>{tt("Ja")}</button>
-              <button className={eingaben.erdung === false ? "on" : ""} disabled={fest} data-anker="projektierung-fa-erdung-nein" onClick={() => schreiben({ erdung: false })}>{tt("Nein")}</button></div></div>
+              <button className={eingaben.erdung === true ? "on" : ""} disabled={fest} data-anker="projektierung-fa-erdung-ja" title={fest ? tt("Nur lesbar: Dieses Dossier kann hier nicht geändert werden.") : ""} onClick={() => schreiben({ erdung: true })}>{tt("Ja")}</button>
+              <button className={eingaben.erdung === false ? "on" : ""} disabled={fest} data-anker="projektierung-fa-erdung-nein" title={fest ? tt("Nur lesbar: Dieses Dossier kann hier nicht geändert werden.") : ""} onClick={() => schreiben({ erdung: false })}>{tt("Nein")}</button></div></div>
         </div>
 
         <div className="table-scroll"><table className="tbl" data-anker="projektierung-fa-tabelle"><thead><tr>
