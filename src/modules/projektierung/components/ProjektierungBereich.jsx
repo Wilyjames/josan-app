@@ -36,7 +36,7 @@ import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, dossierAnlegen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
-import { materialHausregelnAn } from "../schalter.js";
+import { heuteZuTunAn, materialHausregelnAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -135,6 +135,8 @@ import { DOSSIER_FEHLER_SATZ } from "../hinweisTextDossier.js";
 import DossierPdfKnopf from "./DossierPdfKnopf.jsx";
 import WochenplanAbschnitt from "./WochenplanAbschnitt.jsx";
 import WochenplanTafel from "./WochenplanTafel.jsx";
+import HeuteZuTun from "./HeuteZuTun.jsx";
+import { abgleichErgebnisSetzen } from "../abgleichStand.js";
 import { istBeispiel } from "../beispiel.js";
 import { sprungEintrag, sprungNehmen } from "../sprung.js";
 import ParameterAbschnitt from "./ParameterAbschnitt.jsx";
@@ -593,6 +595,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
       {/* Sans dossier : ce qu'on attend, les Projektierungen enregistrées, puis la planification à contrôler. */}
       {aktiv === "uebersicht" && !dossier && !akteur && <div className="pj-meldung" data-anker="projektierung-ohne-akteur"><span className="pj-achtung">{tt("muss korrigiert werden")}</span>{" "}{tt(REFUS_SATZ.akteur_fehlt)}</div>}
+      {/* Baustein 5 (17.11.2026) : « Heute zu tun », en tête de l'accueil, derrière sa clé (éteinte). */}
+      {aktiv === "uebersicht" && !dossier && !manuell && heuteZuTunAn() && <HeuteZuTun data={data} eintraege={liste} ohneDossiers={liste.length === 0} heute={heute}
+        onOeffnen={oeffnen} oeffneZiel={oeffneZiel} onLesen={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }} />}
       {aktiv === "uebersicht" && !dossier && !manuell && <section className={"sec pj-ablage" + (zieht ? " zieht" : "")} data-anker="projektierung-start"
         onDragOver={(e) => { e.preventDefault(); if (!zieht) setZieht(true); }} onDragLeave={() => setZieht(false)}
         onDrop={(e) => { e.preventDefault(); setZieht(false); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f && !liest) dateiLesen(f); }}>
@@ -620,7 +625,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         }}
         onNeuAufbauen={async () => { const r = await projektierungRepository.indexNeuAufbauen({ akteur, rolle: drole || null }); if (!r.fehler) setListe(r.eintraege || []); }} />}
       {/* L'Abgleich der Besetzung : à l'accueil dès qu'un dossier existe, et comme fonction à part. */}
-      {((aktiv === "uebersicht" && !dossier && liste.length > 0) || aktiv === "abgleich") && <BesetzungAbgleich weeks={weeks} eintraege={liste} qualis={qualis} heute={heute} oeffneZiel={oeffneZiel} onOeffnen={oeffnen} data={data} verf={verf} antraege={antraege} updateWeek={updateWeek} drole={drole} toast={toast} />}
+      {((aktiv === "uebersicht" && !dossier && liste.length > 0) || aktiv === "abgleich") && <BesetzungAbgleich weeks={weeks} eintraege={liste} qualis={qualis} heute={heute} oeffneZiel={oeffneZiel} onOeffnen={oeffnen} data={data} verf={verf} antraege={antraege} updateWeek={updateWeek} drole={drole} toast={toast} onErgebnis={heuteZuTunAn() ? abgleichErgebnisSetzen : undefined} />}
       {aktiv === "uebersicht" && !dossier && wochenplanTafel}
 
       {modus === "sipla" && dossier && zusatz[aktiv] && zusatz[aktiv]()}

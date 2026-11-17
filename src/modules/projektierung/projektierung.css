@@ -480,6 +480,26 @@
 .pj .pj-serie-tag-grund { flex: 1 1 100%; font-size: 11.5px; font-weight: 500; color: var(--pj-leise); }
 .pj .pj-serie-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 
+/* ── « Heute zu tun » (17.11.2026, Baustein 5) ──
+   En tête de l'accueil : une ligne par tâche — quand, la phrase, où, un seul bouton. */
+.pj .pj-zutun-kopf { margin: 0 0 12px; font-size: 13.5px; color: var(--pj-leise); }
+.pj .pj-zutun-kopf b { font-size: 15px; font-weight: 700; color: var(--pj-tinte); }
+.pj .pj-zutun-leer { margin: 0; padding: 14px 16px; border-radius: 12px; border-left: 3px solid var(--st-ok, #376E44); background: color-mix(in srgb, var(--st-ok, #376E44) 5%, var(--pj-flaeche)); font-size: 14.5px; font-weight: 500; line-height: 1.5; color: var(--pj-tinte); }
+.pj .pj-zutun[data-bereit="nein"] .pj-zutun-leer { border-left-color: var(--pj-leise); background: color-mix(in srgb, var(--pj-tinte) 3%, var(--pj-flaeche)); color: var(--pj-leise); }
+.pj .pj-zutun-liste { margin: 0 0 4px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.pj .pj-zutun-zeile { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 13px 16px 13px 18px; border-radius: 14px; background: var(--pj-flaeche); box-shadow: 0 0 0 1px var(--pj-linie), var(--pj-schatten, 0 1px 2px rgba(20, 30, 45, .05)); position: relative; }
+.pj .pj-zutun-zeile::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--pj-leise); }
+.pj .pj-zutun-zeile[data-nah="ja"]::before, .pj .pj-zutun-zeile[data-art="besetzung_abweichung"]::before, .pj .pj-zutun-zeile[data-art="plan_erneuern"]::before { background: var(--st-warn, #B7791F); }
+.pj .pj-zutun-wann { display: flex; flex-direction: column; gap: 1px; }
+.pj .pj-zutun-tag { font-size: 15px; font-weight: 700; color: var(--pj-tinte); }
+.pj .pj-zutun-zeile[data-nah="ja"] .pj-zutun-tag { color: var(--pj-gold-tx, #7A5A12); }
+.pj .pj-zutun-frist { font-size: 12px; color: var(--pj-leise); }
+.pj .pj-zutun-was { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pj .pj-zutun-satz { font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--pj-tinte); }
+.pj .pj-zutun-ort { font-size: 12.5px; color: var(--pj-leise); overflow-wrap: anywhere; }
+.pj .pj-zutun .pj-knopf.wahl { margin-top: 8px; width: auto; align-self: flex-start; }
+.pj .pj-zutun-zeile .pj-knopf { justify-self: end; }
+
 /* ── Les postes du plan et la proposition de personnel (17.11.2026, Baustein 4) ──
    Sous la Schicht incomplète de l'Abgleich, sur toute sa largeur : ce qui manque dans les
    fonctions du Wochenplan, deux gestes, puis la proposition de la maison, un poste par ligne. */
@@ -653,6 +673,10 @@
   .pj .pj-hw-mehr { min-height: 44px; }
   .pj .pj-hw-gruppe[data-art="info"] .pj-hw { flex-direction: column; align-items: stretch; }
   .pj .pj-serie { padding: 14px; }
+  .pj .pj-zutun-zeile { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 14px 14px 18px; }
+  .pj .pj-zutun-wann { flex-direction: row; align-items: baseline; gap: 10px; }
+  .pj .pj-zutun-zeile .pj-knopf { width: 100%; min-height: 48px; justify-content: space-between; }
+  .pj .pj-zutun .pj-knopf.wahl { width: 100%; min-height: 46px; justify-content: center; }
   .pj .pj-vorschlag-gesten { flex-direction: column; align-items: stretch; }
   .pj .pj-vorschlag-gesten .btn-prim, .pj .pj-vorschlag-gesten .pj-knopf { width: 100%; min-height: 48px; justify-content: center; }
   .pj .pj-vorschlag-zeile { grid-template-columns: minmax(0, 1fr); gap: 2px; }

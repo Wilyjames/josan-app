@@ -95,6 +95,7 @@ export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler 
  * @param {string} [p.heute]      le jour courant, ISO (sinon le jour de Berlin)
  * @param {object} [p.data]  @param {Array} [p.antraege]  @param {object} [p.verf]  les sources du Planungsassistent (Baustein 4)
  * @param {Function} [p.updateWeek]  @param {string} [p.drole]  @param {Function} [p.toast]
+ * @param {Function} [p.onErgebnis]  reçoit le verdict (`abgleichGesamt()`, null tant qu'il se calcule) — Baustein 5
  */
 export default function BesetzungAbgleich(p) {
   // Clé éteinte : le composant d'avant, sans un hook de plus.
@@ -110,7 +111,7 @@ function MitVorschlag(p) {
   return <Abgleich {...p} vorschlag={vorschlag} />;
 }
 
-function Abgleich({ weeks, eintraege, qualis = null, heute = null, oeffneZiel, onOeffnen, vorschlag = null }) {
+function Abgleich({ weeks, eintraege, qualis = null, heute = null, oeffneZiel, onOeffnen, vorschlag = null, onErgebnis = null }) {
   const tag = heute || berlinTag(new Date());
   const kandidaten = useMemo(() => abgleichKandidaten({ weeks, eintraege, heute: tag }), [weeks, eintraege, tag]);
   const schluessel = kandidaten.map((k) => `${k.id}@${k.version}`).join(",");
@@ -136,5 +137,12 @@ function Abgleich({ weeks, eintraege, qualis = null, heute = null, oeffneZiel, o
     if (!bereit || !gelesen.rechnen) return null;
     return abgleichGesamt(gelesen.rechnen({ dossiers: gelesen.dossiers, haus: gelesen.haus, weeks, qualis: register, heute: tag }));
   }, [schluessel, bereit, gelesen, weeks, register, tag]);
-  return <BesetzungAbgleichAnsicht gesamt={gesamt} laedt={Boolean(schluessel) && !bereit} fehler={bereit && gelesen.fehlend > 0} ohneRegister={!register} oeffneZiel={oeffneZiel} onOeffnen={onOeffnen} vorschlag={vorschlag} />;
+  const ansicht = <BesetzungAbgleichAnsicht gesamt={gesamt} laedt={Boolean(schluessel) && !bereit} fehler={bereit && gelesen.fehlend > 0} ohneRegister={!register} oeffneZiel={oeffneZiel} onOeffnen={onOeffnen} vorschlag={vorschlag} />;
+  // Baustein 5 : « Heute zu tun » lit le même verdict, sans le recalculer. Sans `onErgebnis` : l'écran d'avant, sans un hook de plus.
+  return onErgebnis ? <><ErgebnisMelder gesamt={gesamt} onErgebnis={onErgebnis} />{ansicht}</> : ansicht;
+}
+
+function ErgebnisMelder({ gesamt, onErgebnis }) {
+  useEffect(() => { onErgebnis(gesamt); }, [gesamt, onErgebnis]);
+  return null;
 }

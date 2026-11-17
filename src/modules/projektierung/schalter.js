@@ -78,6 +78,15 @@ export function besetzungVorschlagAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_BESETZUNG_VORSCHLAG) === true; } catch { return false; }
 }
 
+/**
+ * « Heute zu tun » à l'accueil du module (17.11.2026, Baustein 5) : une clé à part, ÉTEINTE par
+ * défaut. Éteinte, l'accueil est celui d'avant.
+ */
+export const SCHALTER_HEUTE_ZU_TUN = "projektierung:heute_zu_tun";
+export function heuteZuTunAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_HEUTE_ZU_TUN) === true; } catch { return false; }
+}
+
 /** Qui voit le module allumé : les profils qui écrivent le Wochenplan, selon
  *  le droit en vigueur (le standard de la maison ou sa surcharge des
  *  Stammdaten), et eux seuls. */

@@ -74,5 +74,22 @@ export const KASTEN_WORT = Object.freeze({
   offen: "Abgleich mit dem Sicherungsplan nicht vollständig möglich",
 });
 
+// ── Le verdict de l'écran « Abgleich » du module, pour « Heute zu tun » (Baustein 5) ──
+// L'écran de l'accueil calcule l'Abgleich (dossiers chargés, registre) ; la liste « Heute zu
+// tun », plus haut sur la même page, le lit ici au lieu de le recalculer. `null` = pas encore rendu.
+let ergebnis = null;
+const ergebnisHoerer = new Set();
+export function abgleichErgebnisSetzen(wert) {
+  const neu = wert && Array.isArray(wert.schichten) ? wert : null;
+  if (neu === ergebnis) return;
+  ergebnis = neu;
+  for (const h of [...ergebnisHoerer]) {
+    try { h(); } catch { /* un lecteur en panne ne retient pas les autres */ }
+  }
+}
+export function abgleichErgebnisLesen() { return ergebnis; }
+const ergebnisAbonnieren = (h) => { ergebnisHoerer.add(h); return () => { ergebnisHoerer.delete(h); }; };
+export function useAbgleichErgebnis() { return useSyncExternalStore(ergebnisAbonnieren, abgleichErgebnisLesen, abgleichErgebnisLesen); }
+
 /** Pour les bancs. */
-export function _abgleichStandLeeren() { stand = null; hoerer.clear(); }
+export function _abgleichStandLeeren() { stand = null; hoerer.clear(); ergebnis = null; ergebnisHoerer.clear(); }
