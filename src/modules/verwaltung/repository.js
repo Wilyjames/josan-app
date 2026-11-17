@@ -2189,9 +2189,9 @@ const kv = {
   // pouvoir les compter.
   async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [], halb = false, ma = null }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé   /* T44 · P1 P54 (d2) : `ma` FACULTATIF — sans lui, lun–ven, à l'octet */
     if (!maId) throw new Error("Mitarbeiter fehlt");
-    if (!(urlaubstage(von, bis, ma) > 0)) return { tage: 0, konto: null };   /* T44 · P1 P54 (d2) : LA PORTE suit la personne elle aussi — sinon le samedi de qui travaille le samedi est refusé ICI, avant d'atteindre la liste, et le défaut ne se voit nulle part */
+    //  LA PORTE A DESCENDU DE DEUX LIGNES (M5 5bcw/aaui) : elle suit l UNITE DU COMPTE, et il faut donc avoir LU le compte. Elle est posee sur la ligne de `const konto` ci-dessous. Rien n est insere : ce fichier est cite par numero de ligne (4122), tout est remplace sur place.
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
-    const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
+    const konto = { ...((S.urlaubKonto || {})[maId] || {}) }; if (!(urlaubstage(von, bis, kontoFolgtPerson(konto) ? ma : null) > 0)) return { tage: 0, konto: null };   /* M5 5bcw/aaui : un compte NON converti garde la porte d hier — une demande sans jour lun-ven est refusee, jamais inscrite a 0 (le « samedi gratuit »). Seul un compte converti, ou vide qui se convertit en reservant, accepte un samedi, et il le compte. */
     const gebucht = { ...(konto.gebuchteAntraege || {}) };
     if (antragId && gebucht[antragId]) return { tage: 0, konto, schonGebucht: true };
     if (!istUrlaubAnrechenbar(art)) {
