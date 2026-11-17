@@ -3,7 +3,7 @@
 //  Entscheid des Inhabers (17.11.2026) : « si le Lohnbuchhaltung met le Istzeit ça doit faire automatiquement
 //  toutes les étapes intermédiaires non faites, c.-à-d. bestätigen le Schicht, accepter le Durchführung usw. »
 //  Regeln (M6, 17.11.) : eigener Schalter, AUS ; nur die bestehenden Türen (bestaetigungRepository.antwort über
-//  `antwortDurchIstzeit` — die Wache urteilt dort nach dem Schreibrecht « Durchführung », das die Rolle lohn hat ;
+//  `antwortDurchIstzeit` in bestaetigung/istzeitTor.js — eigenes Repository, Wache « Durchführung », das Recht der Rolle lohn ;
 //  durchfuehrungRepository.setzen) — kein SQL ; der Grund steht im Verlauf (« durch Lohnbuchhaltung (Istzeit) ») ;
 //  ein Stand, den ein Mensch schon gesetzt hat, wird NIE überschrieben (nur « offen » wird nachgeholt) ;
 //  zweimal dieselbe Istzeit schreibt nichts zweimal ; nur die KÜNFTIGE Eingabe über den Kanal « lohn » —
@@ -50,7 +50,7 @@ export async function istSchritteNachholen({ ort, wert, kanal, akteur, rolle } =
     const st = wochenStatus(week, d.conf, d.conf2).get(e.id);
     if (st && st.st !== "offen") out.bestaetigung = "schon";
     else {
-      await bestaetigungRepository.antwortDurchIstzeit({ tag: week.tag, name: e.name, monday: week.monday, schichtKey: sKey(e), status: "bestaetigt", grund: IST_SCHRITTE_GRUND,
+      await (await import("../bestaetigung/istzeitTor.js")).istzeitBestaetigungRepository.antwortDurchIstzeit({ tag: week.tag, name: e.name, monday: week.monday, schichtKey: sKey(e), status: "bestaetigt", grund: IST_SCHRITTE_GRUND,
         quelle: "manuell", gesteTs: new Date().toISOString(), erfasstVon: clean(akteur), snap: schnappschuss(e, week.monday), alleSchichten: alleSchichtenVon(week, e.name),
         zuweisungId: e.zuweisungId || null, maId: e.maId || null, baustelle: e.baustelle, ziel: { weekTag: week.tag, bi: e.block, tag: e.tag } });
       out.bestaetigung = "gesetzt";
