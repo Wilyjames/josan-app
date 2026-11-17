@@ -96,12 +96,25 @@ export function arbeitstageWirksam(ma, datum = null) {
 /** « Arbeitstage pro Woche » — UN SEUL champ sert aux deux (M5 § B point 1). */
 export const arbeitstageAnzahl = (ma, datum = null) => arbeitstageWirksam(ma, datum).length;
 
-/** Ce jour-ci (ISO) est-il un jour de travail de la personne ? */
+/** Ce jour-ci (ISO) est-il un jour de travail de la personne ? Suit les clés. */
 export function istArbeitstag(ma, iso, datum = null) {
   const t = String(iso || "").slice(0, 10);
   if (!VERLAUF_TAG.test(t)) return false;
   const wd = new Date(t + "T12:00:00").getDay();
   return arbeitstageWirksam(ma, datum || t).includes(wd === 0 ? 7 : wd);
+}
+
+/** Les mêmes, SANS les clés : les jours de la fiche, sinon lun–ven.
+ *  C'est ce que lit la MESURE des soldes (`verwaltung/urlaubEinheit.js`) : elle
+ *  doit dire la vérité pendant que la clé est encore ÉTEINTE, puisque l'ordre
+ *  est « mesurer en lecture seule → montrer au propriétaire → écrire ». Une
+ *  mesure qui ne répondrait que clé allumée ne servirait à rien. */
+export const arbeitstageRoh = (ma, datum = null) => arbeitstageAm(ma, datum) || ARBEITSTAGE_STANDARD;
+export function istArbeitstagRoh(ma, iso) {
+  const t = String(iso || "").slice(0, 10);
+  if (!VERLAUF_TAG.test(t)) return false;
+  const wd = new Date(t + "T12:00:00").getDay();
+  return arbeitstageRoh(ma, t).includes(wd === 0 ? 7 : wd);
 }
 
 /** L'écriture d'un changement de jours qui vaut À PARTIR de `ab` : le patch

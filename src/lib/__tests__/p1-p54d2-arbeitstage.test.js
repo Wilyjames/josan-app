@@ -161,6 +161,17 @@ describe("P1 P54 (d2) · ⑱ LA PAIE NE BOUGE PAS — la liste lun–ven lui res
     //  Rouge le jour où quelqu'un lui rebranche `urlaubstageListe` : son crédit
     //  divise par 5 EN DUR (l.61), les deux forment une paire, et les découpler
     //  rouvre le bug 03-M1 (−3,2 h par jour de congé d'un 3 j/sem).
+    //
+    //  CE QUE CE BANC PROUVE, ET CE QU'IL NE PROUVE PAS (note de M3.ma-a, 87e9).
+    //  Sur CETTE branche, il prouve l'inertie : rien ici ne fait suivre la
+    //  personne à ce fichier. Le lot t45 (`lohn:gutschrift_personentage`,
+    //  branche m3/t45-gutschrift-1117) lui donne, SOUS SA PROPRE CLÉ, la liste
+    //  de la personne ET le diviseur `arbeitstageAnzahl` — les deux ENSEMBLE,
+    //  ce qui est justement la paire. Là-bas, ce banc reste une GARDE (on ne
+    //  peut pas rebrancher la liste sans toucher au diviseur) mais il ne prouve
+    //  plus l'inertie à lui seul : ce sont les 18 clauses de t45 qui s'en
+    //  chargent. Je ne l'étends pas ici — il dirait une chose fausse de ce
+    //  côté-ci, où la clé de t45 n'existe pas.
     expect(SRC.match(/[^a-zA-Z]urlaubstageListe\(/g) || [], "aucun appel à la liste qui suit la personne").toEqual([]);
     expect((SRC.match(/urlaubstageListeLunVen\(/g) || []).length, "les trois appels passent par la liste nommée").toBe(3);
   });

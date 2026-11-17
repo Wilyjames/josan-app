@@ -75,12 +75,10 @@ qui l'aurait avalé en silence.
 
 ## Ce que cette tranche NE fait PAS (et qui a ses propres bancs rouges)
 
-1. **Les soldes existants** — marqueur d'unité par compte
-   (`urlaubKonto[maId].einheit`), mesure en lecture seule, conversion
-   idempotente, trace au Verlauf. Décidé par M5 (`gsb5`, option 3 : recompte
-   exact depuis `tageListe`), détaillé § 10 de la fiche `P54d2.md` de ma-a.
-   **Tant que la conversion n'a pas tourné, un compte reste dans son unité** —
-   c'est ce marqueur qui rend l'allumage inoffensif pour les soldes.
+1. ~~Les soldes existants~~ — **livré, tranche 3/3**, voir
+   « Les soldes » plus bas. Ce qui n'est PAS fait, et qui ne doit pas l'être
+   ici : **la conversion n'a été exécutée nulle part**. La fonction existe,
+   éteinte, avec son banc idempotent (M5, `gsb5`).
 2. **Les règles b et c** à l'écran, et **les cases** sur la fiche. Reco de ma-a
    (§ 9.3) et de M3 : **Lohn → Büro-Personal** (`BueroPersonal.jsx`, à côté de
    « Urlaub/J. ») — ni Stammdaten, bloqué par la preuve d'identité T36, ni
@@ -117,6 +115,98 @@ dans `wirkung.js` pour prouver que la porte d'approbation existe. Mon premier
 jet écrivait `{ ma: m, maId: m.id` et la cassait. `maId` est donc resté en
 premier : la garde retrouve sa ligne, et **aucune assertion n'a été touchée**.
 
+## Les soldes (livré, tranche 3/3)
+
+### Le piège, en un exemple
+
+Une personne à 3 j/sem, droit 12, qui a posé une semaine civile entière :
+
+| | anspruch | genommen | reste | en semaines |
+|---|---|---|---|---|
+| aujourd'hui (lun–ven) | 12 | 5 | 7 | **1,4** |
+| règle allumée, sans rien faire | 12 | 5 | 7 | **2,33** |
+
+`anspruch` vaut **12 avant et 12 après** (Teilzeit standard 12 ; règle c =
+4 × 3 = 12). Le chiffre ne bouge pas, sa valeur double presque, et **personne ne
+voit rien à l'écran**. Le sens de l'erreur est **défavorable à la personne** :
+c'est du congé dû.
+
+### La garde qui rend l'allumage inoffensif (M5, `gsb5` point 4)
+
+Chaque compte porte **son** unité : `urlaubKonto[maId].einheit`, absent =
+`"lun-ven"` (l'état de tous les comptes aujourd'hui — **aucune donnée à
+écrire** pour cela). **Le décompte d'un compte suit SON unité, pas la clé
+seule** : `repository.js` passe `ma` à `neueUrlaubstage` **seulement** si
+`kontoFolgtPerson(konto)`. Clé allumée sans conversion = chaque compte reste
+lun–ven, et le cas « ne rien faire » devient impossible **par construction**.
+
+**Une exception, et je la déclare** : un compte **vide** (aucune demande au
+registre, rien de pris, aucun report) suit la personne **immédiatement**. La
+garde de M5 protège les **soldes existants** ; un compte vide n'en porte aucun.
+Sans cette exception, une personne nouvellement embauchée qui travaille le
+samedi ne pourrait pas poser son samedi tant que quelqu'un n'aurait pas
+« converti » un compte qui ne contient rien.
+
+### Le recompte, pas un prorata (M5, `gsb5` point 1)
+
+Le prorata est une moyenne qui ne vaut que sur des semaines pleines, et il ment
+**dans les deux sens** : lu/ma/me posés (3 jours tous travaillés) → vrai coût 3,
+prorata 1,8, on **offre** 1,2 jour ; je/ve posés (aucun travaillé) → vrai coût 0,
+prorata 1,2, on **prend** 1,2 jour qui n'est pas dû. Le recompte depuis
+`gebuchteAntraege[].tageListe` est exact dans tous les cas, et il est
+**vérifiable** : les dates sont là, gelées.
+
+### Ce qui n'est JAMAIS touché
+
+- `genommenJahre` des années **closes** — on ne réécrit jamais une année passée ;
+- `anspruch` **saisi à la main** — décision humaine dans l'ancienne unité ; elle
+  se re-décide, elle ne se convertit pas en silence. Elle est **signalée** ;
+- un compte **sans `tageListe`** — aucun recompte deviné. Il garde son unité, et
+  il **se voit** dans la mesure (`ohneListe`) ;
+- les `tageListe` elles-mêmes : la preuve reste vérifiable après coup.
+
+### L'ordre, qui ne se négocie pas
+
+**Mesurer en lecture seule → montrer au propriétaire → écrire en une fois.**
+
+1. `urlaubEinheit.js` — le marqueur, le recompte, `umstellungMessen()`. Il
+   **n'écrit rien et ne lit aucun magasin** : on lui passe les données.
+   La mesure dit la vérité **pendant que la clé est éteinte** : c'est à cela que
+   servent `istArbeitstagRoh` / `arbeitstageRoh`, qui ne consultent pas les clés.
+2. La capture au propriétaire — **hors de ce lot**.
+3. `urlaubEinheitSchreiben.js` — `einheitUmstellen()`, la porte d'écriture.
+   **Éteinte** : sans les deux clés, elle ne lit même pas le magasin et rend 0.
+
+### Pourquoi un module à part pour l'écriture
+
+M5 (`gsb5`) : « l'écriture passe par l'**APP** — une fonction du repository,
+tracée au Verlauf — **jamais par SQL** ». C'est bien cette fonction-là. Elle vit
+dans son propre fichier parce que `repository.js` est cité **par numéro de
+ligne** (4122, à l'unité) : il ne peut pas gagner une méthode. **Même magasin,
+même clé, même trace — seule l'adresse du code diffère.**
+
+### Une mesure qui corrige la fiche `P54d2.md` § 10.9
+
+§ 10.9 dit que le marqueur survit à la bascule d'année « par construction, et
+il n'y a rien à ajouter ». **C'est vrai pour la survie** : `urlaubSpeichern`
+reconstruit le compte avec `{ ...bisher, … }`, donc un champ déjà **au
+magasin** survit — banc ㉑, vert, et il reste écrit pour le jour où quelqu'un
+remplacera ce spread par une liste énumérée.
+
+**Ce n'est pas vrai pour l'entrée** : cette même porte lit une liste **fermée**
+de champs sur son argument (`anspruch`, `genommen`, `uebertrag`, `jahr`) et jette
+le reste. Lui passer `einheit` ne le pose pas — **mesuré, et le banc le dit**.
+C'est exactement ce qui manquait : une porte d'**entrée**. Elle existe
+maintenant.
+
+### Droits
+
+`droits : urlaubkonto (lecture seule d'un droit existant)` — la même clé que
+`urlaubSpeichern` (`roles.js` `urlaubkonto`, posée le 30.10.2026). **Aucune clé
+neuve, aucun droit donné ni retiré, `roles.js` intact.** Le contrôle est
+facultatif (`drole` absent = l'appelant l'a déjà fait, comme ailleurs dans ce
+module) et **refuse** quand il est demandé et manquant.
+
 ## Allumage
 
 ```sql
@@ -150,3 +240,29 @@ branchement NON posé : **6 rouges**, tous pour la bonne raison.
 **Passe** : 152 bancs (tout ce qui lit `urlaubstage`, `verwaltung/logic.js`,
 `stundenkontoGutschrift`, `arbeitstage`, `urlaubVerbuchen`, `resturlaub`) —
 **2457 verts, 0 rouge**.
+
+### Bancs de la tranche 3/3
+
+`src/modules/verwaltung/__tests__/p1-p54d2-einheit.test.js`, **20 cas** : le
+marqueur absent = lun–ven · le compte vide suit la personne · le recompte exact
+(les deux sens du mensonge du prorata) · aucune `tageListe` = rien de deviné ·
+`anspruch` saisi signalé, pas converti · années closes intactes · la mesure
+**n'écrit rien** (banc ㉔) · `kontoUmstellen` idempotente.
+
+`src/modules/verwaltung/__tests__/p1-p54d2-porte.test.js`, **15 cas** : les 6 de
+la porte (tranche 2/3) · ㉑ le marqueur survit à la bascule d'année, et
+`urlaubSpeichern` **ne sait pas le poser** · ㉕ l'écriture : éteinte elle ne lit
+rien, allumée elle écrit le recompte exact (5 → 1) et pose le marqueur, la trace
+nomme **les deux soldes, les deux unités et la règle**, rejouée elle n'écrit
+rien et **ne réécrit pas `convertiAm`**, un compte sans demande datée n'est pas
+touché, et sans le droit la porte refuse.
+
+**Mordant prouvé par mutation** (le module est neuf : un rouge « d'abord » n'y
+dirait que « le fichier n'existe pas »). Quatre mutations, quatre rouges, chacun
+sur le bon banc : la porte qui n'écoute plus la clé → ㉕ ÉTEINT ; le marqueur
+non posé → ㉕ ALLUMÉ + idempotence ; la mesure qui ne voit plus « déjà
+converti » → idempotence ; la trace qui ne dit plus l'unité → la trace.
+
+**Passe de la tranche 3/3** : les **89** mêmes bancs — **1707 verts, 1 ignoré,
+0 rouge**. Lignes verrouillées revérifiées : 4122 / 1473 / 3114 / 2082 / 77 /
+1902, à l'unité.

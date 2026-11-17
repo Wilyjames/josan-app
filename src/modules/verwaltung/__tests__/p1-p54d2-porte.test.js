@@ -14,13 +14,14 @@
 //  ROUGE ATTENDU sur 8b2c35a640 : la porte y refuse le samedi.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
-import { setVerlaufAkteur } from "../../../lib/verlauf.js";
+import { MEM, setDemo, setGlobalDemo, sGet, sSet } from "../../../lib/storage.js";
+import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../lib/roles.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { URLAUB_REGEL_SCHALTER } from "../../../lib/urlaubRegel.js";
 import { URLAUB_REGEL_TAGE_SCHALTER } from "../../../lib/arbeitstage.js";
-import { verwaltungRepository } from "../repository.js";
+import { verwaltungRepository, VERWALTUNG_KEY } from "../repository.js";
+import { einheitUmstellen, EINHEIT_AKTION, UMSTELLUNG_AUS, UMSTELLUNG_NICHTS, UMSTELLUNG_KEIN_RECHT } from "../urlaubEinheitSchreiben.js";
 
 const LOHN = { name: "Lohn-Test", rolle: "Lohnbuchhaltung", drole: "lohn" };
 //  Mardi et samedi — le samedi est un vrai jour de travail pour cette personne.
@@ -67,5 +68,147 @@ describe("P1 P54 (d2) · la porte de réservation", () => {
     const s = await verwaltungRepository.urlaubStornieren({ ma: MA, maId: MA.id, antragId: "a-3", akteur: LOHN, grund: "Banc : Storno" });
     expect(s.konto.genommen, "le compte revient à zéro").toBe(0);
     expect(s.konto.gebuchteAntraege["a-3"], "et l'entrée disparaît du registre").toBeUndefined();
+  });
+});
+
+// ------------------------------------------------------------
+//  ㉑ LE MARQUEUR D'UNITÉ SURVIT À LA BASCULE D'ANNÉE.
+//
+//  C'est déjà vrai par construction : `repository.js` construit le compte
+//  repris avec un SPREAD (`{ ...bisher, … }`), et un champ inconnu de ce code
+//  survit donc à la sauvegarde. Idem pour `jahresUebergang` et
+//  `urlaubKontoAnzeige` (logic.js), qui rendent eux aussi des spreads.
+//
+//  Ce banc est vert le premier jour, et il faut l'écrire quand même : le jour
+//  où quelqu'un remplacera un de ces spreads par une liste de champs énumérés,
+//  `einheit` disparaîtrait EN SILENCE — un compte converti redeviendrait
+//  lun–ven, et plus rien ne le dirait. (Fiche P54d2 § 10.9, banc 21.)
+//
+//  MESURE DU JOUR, et elle corrige la fiche sur un point : le marqueur SURVIT
+//  (§ 10.9 a raison), mais il ne peut pas ENTRER par `urlaubSpeichern` — cette
+//  porte lit une liste FERMÉE de champs sur son argument et jette le reste.
+//  Le compte est donc posé ici comme la conversion le laisse : au magasin.
+// ------------------------------------------------------------
+describe("P1 P54 (d2) · ㉑ le marqueur d'unité survit à la bascule d'année", () => {
+  const lager = async () => ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[MA.id] || {};
+  const legen = async (k) => { const S = (await sGet(VERWALTUNG_KEY, null)) || {}; await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [MA.id]: k } }); };
+
+  it("un compte « personne » garde son marqueur quand l'année change", async () => {
+    await legen({ anspruch: 12, genommen: 3, uebertrag: 2, jahr: 2026,
+      einheit: "personne", convertiAm: "2026-11-17T06:00:00Z" });
+    expect((await lager()).einheit, "posé").toBe("personne");
+    //  La porte d'écriture reconstruit le compte (`{ ...bisher, … }`) : c'est
+    //  elle qui pourrait perdre le champ en route.
+    await verwaltungRepository.urlaubSpeichern(MA.id, { anspruch: 12, genommen: 3, uebertrag: 2, jahr: 2027 }, LOHN);
+    const k = await lager();
+    expect(k.jahr, "l'année a bien changé").toBe(2027);
+    expect(k.einheit, "et le marqueur a suivi — sinon le compte redeviendrait lun–ven en silence").toBe("personne");
+    expect(k.convertiAm, "la date de conversion aussi").toBe("2026-11-17T06:00:00Z");
+  });
+  it("un compte sans marqueur n'en gagne pas un en route", async () => {
+    await verwaltungRepository.urlaubSpeichern(MA.id, { anspruch: 12, genommen: 3, uebertrag: 2, jahr: 2026 }, LOHN);
+    await verwaltungRepository.urlaubSpeichern(MA.id, { anspruch: 12, genommen: 3, uebertrag: 2, jahr: 2027 }, LOHN);
+    expect((await lager()).einheit, "absent = lun-ven, et rien ne l'invente").toBeUndefined();
+  });
+  it("et `urlaubSpeichern` ne sait pas le POSER — c'est pour cela qu'il faut une autre porte", async () => {
+    await verwaltungRepository.urlaubSpeichern(MA.id, { anspruch: 12, genommen: 3, uebertrag: 2, jahr: 2026,
+      einheit: "personne", convertiAm: "2026-11-17T06:00:00Z" }, LOHN);
+    const k = await lager();
+    expect(k.einheit, "jeté en silence : liste fermée de champs (mesuré, pas supposé)").toBeUndefined();
+    expect(k.genommen, "le reste de la saisie passe normalement").toBe(3);
+  });
+});
+
+// ------------------------------------------------------------
+//  ㉕ L'ÉCRITURE DE LA CONVERSION, TRACÉE AU VERLAUF.
+//
+//  M5 (gsb5) : « l'écriture passe par l'APP — une fonction du repository,
+//  tracée au Verlauf — jamais par SQL », et « aucune écriture de soldes n'est
+//  exécutée : seulement la fonction, sous AUS, avec banc idempotent ».
+//
+//  Le cas, en une phrase : une semaine civile posée AVANT (comptée lun–ven,
+//  5 jours) ; la personne travaille mardi et samedi ; le recompte exact ne
+//  trouve qu'un seul de ces cinq jours. 5 → 1, et l'écart est au Verlauf.
+// ------------------------------------------------------------
+describe("P1 P54 (d2) · ㉕ la conversion écrit, une fois, et se trace", () => {
+  const lager = async () => ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[MA.id] || {};
+  const spuren = async () => (await verlaufListe("verwaltung")).filter((e) => e.aktion === EINHEIT_AKTION);
+  //  Posé la clé ÉTEINTE : c'est l'histoire réelle d'un compte d'aujourd'hui.
+  const alteWoche = async () => {
+    const r = await verwaltungRepository.urlaubVerbuchen({ ma: MA, maId: MA.id, antragId: "a-alt", von: "2026-11-16", bis: "2026-11-22", akteur: LOHN });
+    expect(r.tage, "cinq jours lun–ven, comme aujourd'hui").toBe(5);
+  };
+  const umstellen = () => einheitUmstellen({ mitarbeiter: [MA], akteur: LOHN, drole: "lohn",
+    jetzt: "2026-11-17T06:00:00Z", regel: "feste_tage" });
+
+  it("ÉTEINT : la porte ne lit rien et n'écrit rien", async () => {
+    await alteWoche();
+    const r = await umstellen();
+    expect(r.geschrieben).toBe(0);
+    expect(r.grund).toBe(UMSTELLUNG_AUS);
+    const k = await lager();
+    expect(k.genommen, "le compte est intact").toBe(5);
+    expect(k.einheit, "et sans marqueur").toBeUndefined();
+    expect(await spuren(), "aucune ligne au Verlauf").toHaveLength(0);
+  });
+
+  it("ALLUMÉ : le recompte exact est écrit, et le marqueur posé", async () => {
+    await alteWoche();
+    LES_DEUX();
+    const r = await umstellen();
+    expect(r.geschrieben, "un compte converti").toBe(1);
+    expect(r.zeilen[0], "la ligne dit l'avant, l'après et l'écart").toMatchObject({ maId: MA.id, alt: 5, neu: 1, abweichung: -4, vorher: "lun-ven", nachher: "personne" });
+    const k = await lager();
+    expect(k.genommen, "un seul des cinq jours est un jour de travail de cette personne").toBe(1);
+    expect(k.einheit, "et le compte porte SON unité").toBe("personne");
+    expect(k.convertiAm).toBe("2026-11-17T06:00:00Z");
+    expect(k.convertiRegel, "la règle appliquée est écrite au compte").toBe("feste_tage");
+    expect(k.gebuchteAntraege["a-alt"].tageListe, "les dates gelées ne bougent pas — la preuve reste vérifiable").toEqual(["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"]);
+  });
+
+  it("la trace nomme les deux soldes, les deux unités et la règle", async () => {
+    await alteWoche();
+    LES_DEUX();
+    await umstellen();
+    const s = await spuren();
+    expect(s, "une ligne par compte converti").toHaveLength(1);
+    expect(s[0].vorher).toBe("5 (lun-ven)");
+    expect(s[0].nachher).toBe("1 (personne)");
+    expect(s[0].details).toMatchObject({ mitarbeiterId: MA.id, alt: 5, neu: 1, abweichung: -4, einheit: "personne", regel: "feste_tage" });
+    expect(String(JSON.stringify(s[0])).includes(MA.name), "aucun nom de personne dans la trace").toBe(false);
+  });
+
+  it("IDEMPOTENTE : rejouée, elle n'écrit rien et ne réécrit pas sa date", async () => {
+    await alteWoche();
+    LES_DEUX();
+    await umstellen();
+    const r2 = await einheitUmstellen({ mitarbeiter: [MA], akteur: LOHN, drole: "lohn",
+      jetzt: "2026-12-01T09:00:00Z", regel: "feste_tage" });
+    expect(r2.geschrieben).toBe(0);
+    expect(r2.grund).toBe(UMSTELLUNG_NICHTS);
+    const k = await lager();
+    expect(k.genommen, "le solde ne se recompte pas deux fois").toBe(1);
+    expect(k.convertiAm, "et la date du premier passage tient").toBe("2026-11-17T06:00:00Z");
+    expect(await spuren(), "une seule ligne, pas deux").toHaveLength(1);
+  });
+
+  it("un compte SANS demande datée n'est pas touché du tout", async () => {
+    LES_DEUX();
+    const S = (await sGet(VERWALTUNG_KEY, null)) || {};
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [MA.id]: { anspruch: 12, genommen: 4, uebertrag: 0, jahr: 2026 } } });
+    const r = await umstellen();
+    expect(r.geschrieben, "rien deviné").toBe(0);
+    const k = await lager();
+    expect(k.genommen).toBe(4);
+    expect(k.einheit, "il reste dans son unité, et il SE VOIT dans la mesure").toBeUndefined();
+  });
+
+  it("sans le droit d'écrire au compte, la porte refuse", async () => {
+    await alteWoche();
+    LES_DEUX();
+    const r = await einheitUmstellen({ mitarbeiter: [MA], akteur: LOHN, drole: "mitarbeiter",
+      jetzt: "2026-11-17T06:00:00Z", regel: "feste_tage" });
+    expect(r.grund).toBe(UMSTELLUNG_KEIN_RECHT);
+    expect((await lager()).genommen, "le compte est intact").toBe(5);
   });
 });
