@@ -457,6 +457,19 @@
 .pj details > summary { cursor: pointer; }
 .pj .fns { line-height: 1.45; }
 
+/* ── Le verdict du Sicherungsplan dans le Wochenplan (17.11.2026, Baustein 1) ──
+   Hors de `.pj` : sur le Kasten de la Schicht et dans la ligne « Plan senden ».
+   Une ligne de texte avec un point d'état, jamais une pastille. */
+.pj-kasten-sipla { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 2px; background: none; border: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--tinte, #1A2738); text-align: left; cursor: pointer; }
+.pj-kasten-sipla::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--tx-muted, #6B7480); }
+.pj-kasten-sipla[data-stand="passt"]::before { background: var(--st-ok, #376E44); }
+.pj-kasten-sipla[data-stand="abweichung"] { color: var(--st-warn, #8A5119); }
+.pj-kasten-sipla[data-stand="abweichung"]::before, .pj-kasten-sipla[data-stand="nicht_besetzt"]::before { background: var(--st-warn, #B7791F); }
+.pj-kasten-sipla:hover, .pj-kasten-sipla:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.pj-kasten-sipla:focus-visible { outline: 2px solid var(--akzent, #B0893C); outline-offset: 2px; border-radius: 4px; }
+.pj-senden-sipla { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+.pj-senden-sipla-satz { color: var(--st-warn, #8A5119); font-weight: 600; font-size: 13px; overflow-wrap: anywhere; }
+
 /* ── Tablette et téléphone ── */
 @media (max-width: 1000px) {
   .pj .pj-pm-spalten { grid-template-columns: minmax(0, 1fr); }
