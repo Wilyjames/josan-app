@@ -72,6 +72,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:nachweis_verlauf_feiertage_berechnet": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:nachweis_zuschlag_vertrag_tag": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:netminutes_24h_null": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
+  "lohn:nz_ohne_pause_1117": [["antraege"],["dokumente"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:ohne_pause_schicht": [["antraege"],["dokumente"],["kraftstoff"]],
   "lohn:pruef_vertrag_volumen": [["lohn"]],
   "lohn:pruefassistent_mineurs": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
