@@ -2951,7 +2951,7 @@ const _kraftstoffRepositoryRoh = {
           p_notiz: args.notiz, p_request_id: uid(),
         }, !!anfrageUuid);
       })().catch((e) => console.error("[kraftstoff] RPC", e));
-    return kv.annehmen(args, opt);
+    return notfallBelegNachAnnahme(args, await kv.annehmen(args, opt));   // HF9 (17.11) : sous kraftstoff:notfall_beleg_uebernehmen, le ticket d'une Notfall-Tankung acceptée devient son Tankbeleg (fin du fichier) ; AUS : rien ne change
   },
 
   async ablehnen(args, opt) {
@@ -3808,3 +3808,28 @@ async function rueckzahlungAusnahmeGewaehrenRoh({ anfrageId, grund, forderungGru
   return neu;
 }
 export const kraftstoffAusnahme = seriellesRepository(FUELREQ_KEY, { rueckzahlungAusnahmeGewaehren: rueckzahlungAusnahmeGewaehrenRoh }, { versuche: 2, wache: torWache("kraftstoff") });
+
+// ============================================================
+//  HF9 (17.11.2026, ordre du propriétaire : « corriger en profondeur le circuit Tank ») — LE TICKET D'UNE
+//  NOTFALL-TANKUNG ACCEPTÉE EST SON TANKBELEG. `annehmen` pose pour toute demande un Tankbeleg vide (« fehlt ») :
+//  le Mitarbeiter, qui avait joint son ticket à la demande (obligatoire, T04), se le voyait réclamer aussitôt.
+//  Sous read_from["kraftstoff:notfall_beleg_uebernehmen"] = "ein" (clé NEUVE, ÉTEINTE ; absente ou autre valeur =
+//  l'app d'aujourd'hui), le ticket de la demande est déposé par LA MÊME PORTE que l'envoi du Mitarbeiter
+//  (`belegEinreichen` : doublons, mois, différence, miroir serveur). Un échec de ce dépôt ne défait pas
+//  l'acceptation : le Beleg reste réclamé, comme aujourd'hui. Un accord à 0,00 € ne dépose rien (rien à justifier).
+//  Banc : src/__tests__/hf9/hf9-notfall-beleg-nach-annahme.test.js. Fiche : docs/schalter/kraftstoff-notfall-beleg-uebernehmen.md.
+// ============================================================
+export const NOTFALL_BELEG_SCHALTER = "kraftstoff:notfall_beleg_uebernehmen";
+async function notfallBelegNachAnnahme(args, r) {
+  try {
+    if (!r || !r.transaktionId || !(+r.betragFreigegeben > 0) || readFromKarte()[NOTFALL_BELEG_SCHALTER] !== "ein") return r;
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const a = S.anfragen.find((x) => x.id === (args && args.anfrageId));
+    const n = a && a.nachtraeglich;
+    const ids = n ? [...new Set((Array.isArray(n.dateiIds) ? n.dateiIds : []).map((x) => clean(x)).filter(Boolean))] : [];
+    if (!n || !ids.length || !(+n.betrag > 0)) return r;
+    await _kraftstoffRepositoryRoh.belegEinreichen({ maId: a.maId, transaktionId: r.transaktionId, dateiId: ids[0], dateiIds: ids.slice(1),
+      belegBetrag: n.betrag, tankstelle: clean(n.tankstelle) || "", clientRequestId: "ks-notfall-beleg:" + a.id, nurEigene: false });
+    return { ...r, notfallBelegUebernommen: true };
+  } catch (e) { console.warn("[kraftstoff] Notfall-Beleg nicht übernommen — der Beleg bleibt angefordert", e); return r; }
+}
