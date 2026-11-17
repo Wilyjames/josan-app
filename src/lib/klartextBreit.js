@@ -16,7 +16,6 @@ import { schalterAn } from "./schalterKarte.js";
 export const KLARTEXT_BREIT_SCHALTER = "fehler:klartext_breit";
 
 export function klartextBreit(alt) {
-  let an = false;
-  try { an = schalterAn(KLARTEXT_BREIT_SCHALTER) === true; } catch { an = false; }
+  const an = (() => { try { return schalterAn(KLARTEXT_BREIT_SCHALTER) === true; } catch { return false; } })();
   return an ? fehlerKlartext(alt) : alt;
 }
