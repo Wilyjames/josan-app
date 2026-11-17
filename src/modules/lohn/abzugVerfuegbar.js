@@ -15,6 +15,7 @@
 // ============================================================
 import { gleicherName } from "../../lib/format.js";
 import { schalterAn } from "../../data/backendFlag.js";
+import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
 
 /** M1.ba-03 · L11 (audit M2 lohn.md, MAJEURE), interrupteur AUS : le Vorschuss au format ANCIEN
  *  (`status: "abgezogen"`, `abzugMonat`/`abzugBetrag`, sans `abzuege[]`) que la paie retient
@@ -23,13 +24,17 @@ import { schalterAn } from "../../data/backendFlag.js";
 export const ABZUG_VERFUEGBAR_ALTFORMAT_SCHALTER = "lohn:abzug_verfuegbar_altformat";
 const altFormatAn = () => { try { return schalterAn(ABZUG_VERFUEGBAR_ALTFORMAT_SCHALTER) === true; } catch { return false; } };
 
+/** D2 (17.11.2026) : `lohn:abzug_verfuegbar_alles_1117` — AUS = die Rechnung von heute. Fiche docs/schalter/lohn-abzug-verfuegbar-alles-1117.md. */
+export const ABZUG_VERFUEGBAR_ALLES_SCHALTER = "lohn:abzug_verfuegbar_alles_1117";
+export const abzugAllesAn = () => lohnEntscheidAn(ABZUG_VERFUEGBAR_ALLES_SCHALTER);
+
 const monatVon = (x) => String(x || "").slice(0, 7);
 
 /** Le Brutto du mois encore disponible pour une retenue, au centime ; `null` si la ligne
  *  de paie de cet homme n'existe pas ce mois-là (« une ignorance n'est pas une limite »).
  *  `vorschuesse` : les Anträge (typ « vorschuss », `abzuege: [{ monat, betrag }]`) ;
  *  `kraftstoff` : les Lohnabzüge carburant (`status`, `maName`, `monat`, `betrag`). */
-export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kraftstoff = [] } = {}) {
+export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kraftstoff = [], fuhrpark = [] } = {}) {
   const m = monatVon(monat);
   if (!m) return null;
   // n°321 : la ligne de paie porte le nom de la CELLULE, `name` vient des Stammdaten.
@@ -44,7 +49,11 @@ export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kr
     for (const z of liste)
       if (monatVon(z.monat) === m) schon += (+z.betrag || 0);
   }
-  for (const l of kraftstoff || [])
-    if (l && l.status === "bestaetigt" && gleicherName(l.maName, name) && monatVon(l.monat) === m) schon += (+l.betrag || 0);
+  // D2 (17.11.2026), Schalter AUS : die Paie (logic.js#abzuegeJeMitarbeiter) hält auch den bestätigten Fuhrpark-Abzug ein und findet
+  // einen Kraftstoff-Abzug ohne Namen über die maId — beides fehlte hier : « verfügbar » zu hoch, Auszahlung negativ möglich.
+  const alles = abzugAllesAn(), rId = String(r.maId == null ? "" : r.maId).trim();
+  const seiner = (l) => gleicherName(l.maName, name) || (alles && !!rId && String(l.maId == null ? "" : l.maId).trim() === rId);
+  for (const l of [...(kraftstoff || []), ...(alles ? fuhrpark || [] : [])])
+    if (l && l.status === "bestaetigt" && seiner(l) && monatVon(l.monat) === m) schon += (+l.betrag || 0);
   return Math.max(0, Math.round((brutto - schon) * 100) / 100);
 }
