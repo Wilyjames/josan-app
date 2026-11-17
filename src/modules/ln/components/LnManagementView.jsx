@@ -33,7 +33,7 @@ import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMo
 // direct du LN-Manager rejoint les deux chemins du Sakra.
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnVorbereitetNurAufWunsch, lnPapierDarf, lnArtKarteAus, lnArtWirksam, LN_ART } from "../../../lib/lnPapier.js"; import { lnPapierStandardZeitraum, lnPapierBoxZeitraum, lnPapierZeitraum, LN_PAPIER_DIALOG_TITEL, LN_PAPIER_ZEITRAUM_FEHLT } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../../dateien/logic.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   /* HOTFIX LN-PAPIER phase 3 (13.11) */
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
-import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx"; import LnDateiVorschau from "./LnDrehAnsicht.jsx";   // HF22 : l'aperçu d'un LN porte l'outil « drehen » (clé ln:drehen)
 import { euroOderStrich } from "../../../lib/format.js";
 import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert, lnMonatAusKey } from "../logic.js"; import LnEinreichungen from "./LnEinreichungen.jsx"; import { lnEinreichungen } from "../lnTafelStand.js";
 import {
@@ -1146,7 +1146,7 @@ export default function LnManagementView(props) {
   return (
     <div className="ln-mgmt rf-ln" data-anker="ln" data-ln-css={lnOrdreCssAn() ? "an" : undefined}> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={arZp.hier} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} mitRe={kopfAn} />
       {ansicht.datei &&
-        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
+        <LnDateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} toast={props.toast} setLnState={setLnState} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
       <input ref={fileInput} type="file" accept={lnVorbereitetNurAufWunsch() ? "image/*,.heic,.heif," + PDF_ACCEPT : PDF_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />{p3Dialog && <LnPapierZeitraumDialog dialog={p3Dialog} onClose={() => setP3Dialog(null)} onWaehlen={(z) => { uploadBox.current = { ...p3Dialog.box, p3: z }; setP3Dialog(null); fileInput.current && fileInput.current.click(); }} />}{/* HOTFIX LN-PAPIER 12.11 (AN) : la photo reçue par WhatsApp (galerie ou fichiers du téléphone), convertie en PDF à la source */}
 

@@ -593,7 +593,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "koordination/KoordinationWaechter", "projekte/LvWaechter",   // lv-lose L4 (09.11.2026) : la cloche LV, un Wächter comme les autres
       "kraftstoff/DateiLink", "kraftstoff/FahrtenWahl", "kraftstoff/FreigabeFahrten",   // DateiLink : `if (!dateiId) return null` ; cs4n 09.11.2026 : sans jours de Schicht (FahrtenWahl) ou sans Anfrage multi-jours (FreigabeFahrten), rien à choisir — ils PEIGNENT dans kraftstoff/__tests__/cs4n-mehrtage-ma-schirm et cs4n-mehrtage-leitstand
       "kraftstoff/KraftstoffWaechter", "kraftstoff/LeitstandDoppelbelege", "kraftstoff/KraftstoffDossier",   // 27.10.2026 (R3.2) : sans Beleg refusé comme doublon, rien à décider — il PEINT dès qu’un essai attend (kraftstoff/__tests__/r32-doppelbeleg-sperre) ; 12.11.2026 (M2.reste-non-fait, Wortlaut 523 ①) : KraftstoffDossier rend `null` sous l’interrupteur AUS kraftstoff:wochen_archiv — il PEINT allumé (m2-reste-1112/k523-1-kraftstoff-wochenarchiv)
-      "ln/LnPruefPanel",                   // liste vide
+      "ln/LnPruefPanel", "ln/LnDrehAnsicht",                   // liste vide · HF22 (17.11) : LnDateiVorschau sans pièce = DateiVorschau sans pièce = rien ; peint dans hf22/ln-drehen-ansicht et hf22/ln-drehen-buehne
       // 30.09.2026 · Wortlaut 263 ② — `if (!dokument || !gabarit) return null`.
       // L'écran de correction du Leistungsnachweis-Manager se monte DANS
       // `dateien/DokumentAnsicht`, qui ne l'ouvre que sur un document et son

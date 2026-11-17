@@ -64,7 +64,7 @@
 //  `.lnp-`), jetons de P0, aucune couleur en dur, une colonne sous 390 px,
 //  cibles de 44 px, focus visible. Chaque texte passe par `tt()`.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
+import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { LnDrehKnopf } from "./LnDrehAnsicht.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { clean } from "../../../lib/format.js";
@@ -349,7 +349,7 @@ export default function LnPostfach({
     // rendu de plus à chaque sélection ; la réponse arrive donc par le même
     // chemin que la pièce, et l'écran ne cascade pas.
     Promise.resolve(id ? getFile(id) : null)
-      .then((f) => { if (lebendig) setVorschau(f && f.data ? f : null); })
+      .then((f) => { if (lebendig) setVorschau(f && f.data ? { ...f, fileId: id } : null); })
       .catch(() => { if (lebendig) setVorschau(null); });
     return () => { lebendig = false; };
   }, [offenesDossier]);
@@ -1185,7 +1185,7 @@ export default function LnPostfach({
               <button type="button" className="btn-ghost" data-anker="ln-postfach.vorschau-laden"
                 onClick={() => downloadDataUrl(vorschau.name || "Leistungsnachweis", vorschau.data)}>
                 ⬇ {tt("Herunterladen")}
-              </button>
+              </button> <LnDrehKnopf file={vorschau} toast={toast} />
             </>
             : <p className="lnp-hinweis">
               {tt("Zu dieser Fassung ist keine Datei hinterlegt — es gibt nichts anzuzeigen.")}
