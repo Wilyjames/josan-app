@@ -29,7 +29,7 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   // 12.10.2026 · n°485 (constat VT2609 n°27) — les AUTRES fils du même
   // chantier, là où dorment les messages écrits avant la fusion.
   baustelleFragmentIds , abteilungChatRolleFehler, vonNameAnzeige } from "./logic.js";
-import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js";
+import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js"; import { chatAbteilungenLesen } from "./abteilungLesen.js";   /* 17.11 komm:alle_sehen (AUS) */
 // 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
 // vit à part : la porte pose exactement la même question que l'écran.
 import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFaden.js";
@@ -1359,7 +1359,7 @@ const _chatRepositoryRoh = {
     { const kw = kommWelt(); if (kw) return kw.postfach; }
     const erlaubt = abteilungIds
       ? CHAT_ABTEILUNGEN.filter((a) => abteilungIds.includes(a.id))
-      : chatAbteilungenFuer(drole);
+      : chatAbteilungenLesen(drole);   // 17.11 komm:alle_sehen : AUS = chatAbteilungenFuer ; EIN = + POST_OFFEN, en lecture (chat/abteilungLesen.js)
     if (!erlaubt.length) return [];
     const ids = new Set(erlaubt.map((a) => a.id));
     // n°442 — LES CANDIDATS SE CALCULENT AVANT DE SE LIRE. L'index reste une
