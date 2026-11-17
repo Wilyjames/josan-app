@@ -339,7 +339,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
   for (const e of (lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG) ? mitUezTagesVorlauf((einsaetze || []).filter(gezahlt), (x) => istEinsatz(x, karte.istFuer(x)).e.net) : einsaetze)) {   // D1 (13.11) : sous lohn:uez_je_tag ; AUS = la boucle d'avant   // m6 (07.11) : l'ÜZ du JOUR — le Vorlauf ne compte que les Einsätze payés, au net payé
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue; if (e.lohnDoppelzeile || doppel.has(e.id)) { doppelGemerkt.push(e); continue; }   // C2 : die Zweitzeile wird nicht bezahlt, aber gemeldet
-    if (!zaehltMit(e, K, statusMap)) { if (statusMap && (statusMap.get(e.id) || {}).st === "abgelehnt" && refusSignalAn() && istEinsatz(e, karte.istFuer(e)).ist) abgelehntIst.push(e); continue; }   // 17.11 : abgelehnt bleibt abgelehnt, wird aber gemeldet
+    if (!zaehltMit(e, K, statusMap)) { const stand = statusMap ? (statusMap.get(e.id) || {}).st : null; if ((stand === "abgelehnt" || stand === "geaendert") && refusSignalAn() && istEinsatz(e, karte.istFuer(e)).ist) abgelehntIst.push({ ...e, lohnStand: stand }); continue; }   // 17.11 : abgelehnt / geändert bleibt, wird aber gemeldet
     if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
     // n°321 — DEUX PORTES REMPLISSENT CETTE CARTE, ET ELLES NE POSAIENT PAS LA
     // MÊME CLÉ. Ici le nom de la CELLULE du plan (déjà `clean`é par
@@ -497,7 +497,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     mitarbeiter: s.mitarbeiter + 1, azkAuszahlung: rund2(s.azkAuszahlung + (A.azkAuszahlung || 0)), ausgleich: rund2(s.ausgleich + (A.ausgleich || 0)),
   }), { ausgleich: 0, count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mindestTage: 0, mindestMin: 0, mindest: 0, mitarbeiter: 0, azkAuszahlung: 0 }); if (!summe.azkAuszahlung) delete summe.azkAuszahlung; if (!summe.ausgleich) delete summe.ausgleich;   // B-13 : vor dem Stichtag keine Spur, nicht einmal ein Feld zu null
   summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung); if (!summe.mindest && !summe.mindestTage) { delete summe.mindest; delete summe.mindestTage; delete summe.mindestMin; } // règle datée : aucune trace avant son Stichtag
-  return { monat: monat || null, rows, summe, rundung: K.rundung, ...(abgelehntIst.length ? { abgelehntMitIst: abgelehntIst.map((e) => ({ id: e.id, name: e.name, maId: e.maId || null, datum: isoDay(new Date(e.date)), weekTag: e.weekTag || null, block: e.block != null ? e.block : null, tag: e.tag != null ? e.tag : null })) } : {}) };
+  return { monat: monat || null, rows, summe, rundung: K.rundung, ...(abgelehntIst.length ? { abgelehntMitIst: abgelehntIst.map((e) => ({ id: e.id, name: e.name, maId: e.maId || null, datum: isoDay(new Date(e.date)), stand: e.lohnStand, weekTag: e.weekTag || null, block: e.block != null ? e.block : null, tag: e.tag != null ? e.tag : null })) } : {}) };
 }
 
 // ============================================================
