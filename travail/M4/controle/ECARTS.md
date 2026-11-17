@@ -656,3 +656,6 @@ hf15-pflicht-liste-schirm, hf16-pflicht-liste-typ (compteur de lignes LnManageme
 
 ## 2026-11-17T21:33:19Z · hf/1127 : 9 sceaux-morts DÉCLARÉS, pas rejoués
 8 cellules du 29.11 (remplaçants vivants le 03.12, rejeu ~45 min) + chatSenden 28.11 (aucun remplaçant, R1 NICHT_SPIELBAR). Choix M6 (ordre du propriétaire : urgence), précédent 167879fba6. Dette hf/1128 : rejouer les 8 cellules sur le 03.12. Contrôle CTRL : le commit de déclaration doit nommer les 9 clés et leur cause.
+
+## 2026-11-17T21:36:45Z · hf/1126 6dec posé avec josan-v2-001 « matrice cle -> domaine » rouge
+3 paires du code absentes de app_state_schreibmatrix : state:erinner|durchfuehrung, state:planungsfaelle|durchfuehrung, state:warueck|durchfuehrung (LOHN 5d083c04b3, antwortDurchIstzeit sous durchfuehrung). AUS : effet 0. Interdit d'allumer lohn:ist_schritte_schreiben_1117 avant : migration additive des 3 paires (LOHN) + R9 LOHN au staging + OK écrit M5. Banc vert exigé au prochain candidat de la ligne.
