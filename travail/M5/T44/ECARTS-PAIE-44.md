@@ -81,3 +81,4 @@ Relecture paiea39-r (15:56Z) : correctif festsatz SÛR (86se 15:50Z) ; 6 rouges 
   - (C) absence un samedi travaillé : AZK en HAUSSE (aujourd'hui, rien n'est crédité).
 - Affichage calculé à la lecture, sans réécriture. Une mesure en lecture seule est montrée au propriétaire avant AN. Sans contrat (fehlt), on garde /5.
 - Hors lot : le ÷5 du Büro (buero.js, bueroKalender.js), noté au DIAG.
+- (complément 02:01Z) Il faut 3 clés AN pour que le crédit change : lohn:urlaub_regel, lohn:urlaub_regel_tage et lohn:gutschrift_personentage. Une semaine se calcule avec le régime de jours du LUNDI (liste et diviseur). Code @3462987975 éteint ; cueillette après d2 complet (b7eu).
