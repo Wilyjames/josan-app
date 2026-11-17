@@ -35,8 +35,12 @@ import { kontrolleSatz } from "./hinweisTextKontrolle.js";
 import { schichtenZumPlan } from "./wochenplan.js";
 import { dossierZurNummer } from "./verbindung.js";
 
-/** Une Schicht est « bientôt » : aujourd'hui et les N jours suivants. */
-export const ABGLEICH_VORLAUF_TAGE = 2;
+/**
+ * La fenêtre (ordre du propriétaire, 17.11.2026 : « 7 jours, pour chaque KW ») : aujourd'hui,
+ * les 7 jours suivants, puis jusqu'au dimanche de cette semaine-là. La Kalenderwoche en cours
+ * et la suivante sont donc toujours jugées en entier, quel que soit le jour où l'on planifie.
+ */
+export const ABGLEICH_VORLAUF_TAGE = 7;
 /** La cloche devient « kritisch » (à accuser) à partir de ce nombre de jours. */
 export const ABGLEICH_KRITISCH_TAGE = 1;
 export const ABGLEICH_ART = "besetzung";
@@ -50,6 +54,22 @@ const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
 const istTag = (v) => typeof v === "string" && ISO_TAG.test(v);
 const tage = (von, bis) => Math.round((Date.parse(`${bis}T12:00:00Z`) - Date.parse(`${von}T12:00:00Z`)) / 86400000);
 
+/** Le dernier jour de la fenêtre : `heute` + N jours, porté au dimanche de sa Kalenderwoche. */
+export function abgleichBis(heute, vorlaufTage = ABGLEICH_VORLAUF_TAGE) {
+  const ziel = istTag(heute) ? tagPlus(heute, vorlaufTage) : null;
+  if (!ziel) return null;
+  return tagPlus(ziel, (7 - new Date(`${ziel}T12:00:00Z`).getUTCDay()) % 7);
+}
+
+/** La Kalenderwoche (ISO 8601) d'un jour ISO ; null si illisible. */
+export function abgleichKw(isoTag) {
+  if (!istTag(isoTag)) return null;
+  const x = new Date(`${isoTag}T12:00:00Z`);
+  x.setUTCDate(x.getUTCDate() + 3 - ((x.getUTCDay() + 6) % 7));
+  const w1 = new Date(Date.UTC(x.getUTCFullYear(), 0, 4, 12));
+  return 1 + Math.round(((x - w1) / 86400000 - 3 + ((w1.getUTCDay() + 6) % 7)) / 7);
+}
+
 /**
  * L'Abgleich d'un dossier : ses Schichten des prochains jours, chacune avec son état.
  * @param {object} p
@@ -62,7 +82,7 @@ const tage = (von, bis) => Math.round((Date.parse(`${bis}T12:00:00Z`) - Date.par
 export function besetzungAbgleich({ kontrolle, heute, vorlaufTage = ABGLEICH_VORLAUF_TAGE, dossierId = null } = {}) {
   const leer = { nummer: (kontrolle && kontrolle.nummer) || null, dossierId, schichten: [], zaehler: { geprueft: 0, passt: 0, abweichung: 0, nichtBesetzt: 0, offen: 0 } };
   if (!kontrolle || !Array.isArray(kontrolle.schichten) || !istTag(heute)) return leer;
-  const bis = tagPlus(heute, vorlaufTage);
+  const bis = abgleichBis(heute, vorlaufTage);
   const schichten = [];
   for (const s of kontrolle.schichten) {
     if (s.entfaellt || !istTag(s.datum) || s.datum < heute || s.datum > bis) continue;
@@ -75,7 +95,7 @@ export function besetzungAbgleich({ kontrolle, heute, vorlaufTage = ABGLEICH_VOR
       .map((z) => ({ rolle: z.rolle, soll: z.soll ?? null, ist: z.ist ?? 0, fehlt: z.fehlt ?? 0, mindestens: z.mindestens === true, qualifikation: z.qualifikation || "", gedeckt: z.code === "rolle_gedeckt" }));
     const erklaert = stand === ABGLEICH_STAND.ABWEICHUNG ? abweichungen : stand === ABGLEICH_STAND.NICHT_BESETZT ? nichtGesetzt.filter((z) => z.code === "rolle_nicht_eingetragen") : stand === ABGLEICH_STAND.OFFEN ? offen : [];
     schichten.push({
-      schluessel: s.schluessel, datum: s.datum, tageBis: tage(heute, s.datum), uhrzeit: s.uhrzeit || "", baustelle: s.baustelle || "", ziel: s.ziel || null,
+      schluessel: s.schluessel, datum: s.datum, kw: abgleichKw(s.datum), tageBis: tage(heute, s.datum), uhrzeit: s.uhrzeit || "", baustelle: s.baustelle || "", ziel: s.ziel || null,
       nummer: kontrolle.nummer || null, dossierId, stand, rollen,
       saetze: erklaert.map(kontrolleSatz).filter(Boolean),
       nachweise: abweichungen.filter((z) => z.code === "person_ohne_qualifikation" || z.code === "person_nachweis_abgelaufen").length,
@@ -99,7 +119,7 @@ export const ABGLEICH_MAX_DOSSIERS = 20;
  */
 export function abgleichKandidaten({ weeks, eintraege, heute, vorlaufTage = ABGLEICH_VORLAUF_TAGE } = {}) {
   if (!istTag(heute)) return [];
-  const bis = tagPlus(heute, vorlaufTage);
+  const bis = abgleichBis(heute, vorlaufTage);
   const zeilen = (Array.isArray(eintraege) ? eintraege : []).filter((e) => e && typeof e.id === "string" && e.nummer);
   const aus = [];
   for (const nummer of [...new Set(zeilen.map((e) => String(e.nummer).toUpperCase()))]) {
@@ -123,12 +143,12 @@ export function abgleichGesamt(abgleiche) {
 /** La phrase du verdict d'ensemble. */
 export function abgleichSatz(z) {
   const n = (z && z.geprueft) || 0;
-  if (!n) return "In den nächsten Tagen nennt keine Schicht einen Sicherungsplan mit Projektierung.";
+  if (!n) return "In dieser und der nächsten Kalenderwoche nennt keine Schicht einen Sicherungsplan mit Projektierung.";
   const wort = (k) => (k === 1 ? "1 Schicht" : `${k} Schichten`);
   if (z.abweichung) return `${z.abweichung} von ${wort(n)} ${z.abweichung === 1 ? "passt" : "passen"} nicht zum Sicherungsplan.`;
   if (z.nichtBesetzt) return `${z.nichtBesetzt} von ${wort(n)} ${z.nichtBesetzt === 1 ? "ist" : "sind"} noch nicht besetzt.`;
   if (z.offen) return `${z.offen} von ${wort(n)} ${z.offen === 1 ? "ist" : "sind"} hier nicht vollständig prüfbar.`;
-  return `${wort(n)} der nächsten Tage ${n === 1 ? "ist" : "sind"} nach Sicherungsplan besetzt.`;
+  return `${wort(n)} dieser und der nächsten Kalenderwoche ${n === 1 ? "ist" : "sind"} nach Sicherungsplan besetzt.`;
 }
 
 const SCHLUSS = "Bitte vor Schichtbeginn klären: Niemand geht ins Gleis, bevor die Besetzung dem Sicherungsplan entspricht.";

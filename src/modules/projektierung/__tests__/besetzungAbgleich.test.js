@@ -19,7 +19,7 @@ import { emptyBlock } from "../../../lib/woche.js";
 import { dossierMit } from "./szenarienFixture.js";
 import { planVon } from "../dossier.js";
 import { planKontrolle } from "../planKontrolle.js";
-import { ABGLEICH_STAND, ABGLEICH_VORLAUF_TAGE, abgleichSatz, besetzungAbgleich, besetzungMeldungen } from "../besetzungAbgleich.js";
+import { ABGLEICH_STAND, ABGLEICH_VORLAUF_TAGE, abgleichBis, abgleichKw, abgleichSatz, besetzungAbgleich, besetzungMeldungen } from "../besetzungAbgleich.js";
 import { MELDUNG_PRAEFIX, MELDUNG_TYP } from "../meldungen.js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -63,7 +63,7 @@ describe("① une Schicht des prochains jours, complète et titrée", () => {
     expect(s.rollen.map((r) => [r.rolle, r.ist, r.soll])).toEqual([["sicherungsaufsicht", 1, 1], ["bediener_warnsystem", 1, 1], ["posten_handschalter", 2, 2]]);
     expect(s.saetze).toEqual([]);
     expect(a.zaehler).toEqual({ geprueft: 1, passt: 1, abweichung: 0, nichtBesetzt: 0, offen: 0 });
-    expect(abgleichSatz(a.zaehler)).toBe("1 Schicht der nächsten Tage ist nach Sicherungsplan besetzt.");
+    expect(abgleichSatz(a.zaehler)).toBe("1 Schicht dieser und der nächsten Kalenderwoche ist nach Sicherungsplan besetzt.");
     const m = besetzungMeldungen({ abgleiche: [a], weeks, empfaenger: AN, heute: "2026-03-09" });
     expect(m.meldungen).toEqual([]);
     expect(m.soll).toEqual([]);
@@ -137,10 +137,20 @@ describe("④ personne n'est posé", () => {
 
 describe("⑤ ce qui n'est pas jugé", () => {
   it(`la fenêtre est de ${ABGLEICH_VORLAUF_TAGE} jours : une Schicht plus lointaine ou passée n'y est pas`, () => {
-    expect(ABGLEICH_VORLAUF_TAGE).toBe(2);
-    expect(abgleich({ pers: VOLL.slice(0, 3), tag: 4 }).a.schichten).toEqual([]);
+    expect(ABGLEICH_VORLAUF_TAGE).toBe(7);
+    // 7 jours, portés au dimanche : la KW en cours et la suivante, en entier.
+    expect(abgleichBis("2026-03-09")).toBe("2026-03-22");   // un lundi
+    expect(abgleichBis("2026-03-05")).toBe("2026-03-15");   // un jeudi : toute la KW suivante y est
+    expect(abgleichBis("2026-03-08")).toBe("2026-03-15");   // un dimanche
+    expect(abgleichBis(null)).toBe(null);
+    expect(abgleichKw("2026-03-09")).toBe(11);
+    expect(abgleichKw("2026-01-01")).toBe(1);
+    expect(abgleichKw("2027-01-03")).toBe(53);
+    // la Schicht du jeudi 12.03 : vue dès le jeudi d'avant, pas encore le dimanche 22.02
+    expect(abgleich({ pers: VOLL.slice(0, 3), tag: 3, heute: "2026-03-05" }).a.schichten[0]).toMatchObject({ datum: "2026-03-12", kw: 11, tageBis: 7 });
+    expect(abgleich({ pers: VOLL.slice(0, 3), tag: 3, heute: "2026-02-22" }).a.schichten).toEqual([]);
     expect(abgleich({ pers: VOLL.slice(0, 3), tag: 1, heute: "2026-03-11" }).a.schichten).toEqual([]);
-    expect(abgleich({ pers: VOLL.slice(0, 3), tag: 4, vorlaufTage: 7 }).a.schichten).toHaveLength(1);
+    expect(abgleich({ pers: VOLL.slice(0, 3), tag: 3, heute: "2026-02-22", vorlaufTage: 21 }).a.schichten).toHaveLength(1);
   });
   it("sans destinataire ou sans jour : aucune cloche, et c'est dit", () => {
     const { a, weeks } = abgleich({ pers: VOLL.slice(0, 3) });
@@ -154,7 +164,8 @@ describe("⑥ charger, calculer, montrer", () => {
   const eintraege = [{ id: dossier.id, nummer: NR, zustand: "geprueft", version: 1 }];
   it("les candidats : seulement les dossiers dont une Schicht tombe dans la fenêtre", () => {
     expect(abgleichKandidaten({ weeks: woche({ tag: 1 }), eintraege, heute: "2026-03-09" })).toEqual([{ id: dossier.id, nummer: NR, version: 1, naechste: "2026-03-10" }]);
-    expect(abgleichKandidaten({ weeks: woche({ tag: 5 }), eintraege, heute: "2026-03-09" })).toEqual([]);
+    expect(abgleichKandidaten({ weeks: woche({ tag: 5 }), eintraege, heute: "2026-03-09" })).toHaveLength(1);
+    expect(abgleichKandidaten({ weeks: woche({ tag: 5 }), eintraege, heute: "2026-02-22" })).toEqual([]);
     expect(abgleichKandidaten({ weeks: woche({ tag: 1 }), eintraege: [], heute: "2026-03-09" })).toEqual([]);
     expect(abgleichKandidaten({ weeks: woche({ tag: 1 }), eintraege, heute: null })).toEqual([]);
   });
@@ -181,7 +192,7 @@ describe("⑥ charger, calculer, montrer", () => {
     const gut = renderToStaticMarkup(createElement(BesetzungAbgleichAnsicht, { gesamt: abgleichGesamt([abgleich().a]) }));
     expect(gut).toMatch(/data-anker="projektierung-abgleich" data-urteil="entspricht"/);
     expect(gut).toContain("Besetzung passt");
-    expect(renderToStaticMarkup(createElement(BesetzungAbgleichAnsicht, { gesamt: abgleichGesamt([]) }))).toContain("In den nächsten Tagen nennt keine Schicht einen Sicherungsplan mit Projektierung.");
+    expect(renderToStaticMarkup(createElement(BesetzungAbgleichAnsicht, { gesamt: abgleichGesamt([]) }))).toContain("In dieser und der nächsten Kalenderwoche nennt keine Schicht einen Sicherungsplan mit Projektierung.");
   });
   it("la fonction est nommée dans « Alle Funktionen »", () => {
     expect(FUNKTIONEN.flatMap((g) => g.segs)).toContain("abgleich");

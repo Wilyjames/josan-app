@@ -6,8 +6,8 @@
 //  qualifications valables — et l'Einsatzleitung est avertie d'un écart
 //  avant que quiconque entre dans la voie.
 //
-//  Cet écran montre le même verdict que la cloche : les Schichten d'aujourd'hui
-//  et des deux jours suivants qui citent un Sicherungsplan projeté, chacune
+//  Cet écran montre le même verdict que la cloche : les Schichten de la Kalenderwoche en
+//  cours et de la suivante qui citent un Sicherungsplan projeté, chacune
 //  avec son état, ses rôles (posé / exigé) et, en cas d'écart, la phrase qui
 //  dit quoi corriger. Deux composants :
 //    · `BesetzungAbgleichAnsicht` : la vue, sans chargement (au banc) ;
@@ -18,13 +18,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
-import { ABGLEICH_STAND, ABGLEICH_VORLAUF_TAGE, ABGLEICH_WORT, abgleichGesamt, abgleichKandidaten, abgleichSatz } from "../besetzungAbgleich.js";
+import { ABGLEICH_STAND, ABGLEICH_WORT, abgleichGesamt, abgleichKandidaten, abgleichSatz } from "../besetzungAbgleich.js";
 import { tagDe } from "../meldungen.js";
 import { ROLLE_WORT } from "../hinweisTextWochenplan.js";
 
 const STAND_CHIP = { passt: "kf-chip gruen", abweichung: "kf-chip orange", nicht_besetzt: "kf-chip orange", offen: "kf-chip grau" };
 const URTEIL = (z) => (!z.geprueft ? "leer" : z.abweichung ? "abweichung" : z.nichtBesetzt || z.offen ? "offen" : "entspricht");
-const WANN = (n) => (n === 0 ? "heute" : n === 1 ? "morgen" : n === 2 ? "übermorgen" : "");
+const WANN = (n) => (n === 0 ? tt("heute") : n === 1 ? tt("morgen") : n === 2 ? tt("übermorgen") : n > 2 ? `${tt("in")} ${n} ${tt("Tagen")}` : "");
 
 /**
  * @param {object} p
@@ -45,17 +45,17 @@ export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler 
         <div className="pj-urteil" data-anker="projektierung-abgleich-urteil" data-urteil={laedt ? "leer" : URTEIL(z)}>
           <div className="pj-urteil-text">
             <span className="pj-urteil-satz">{laedt ? tt("Die Besetzung der nächsten Schichten wird geprüft …") : tt(abgleichSatz(z))}</span>
-            <span className="pj-urteil-unter">{tt("Geprüft wird jede Schicht von heute bis in")} {ABGLEICH_VORLAUF_TAGE} {tt("Tagen, die einen Sicherungsplan mit Projektierung nennt: Anzahl, Funktionen und gültige Qualifikationen der eingeteilten Personen. Bei einer Abweichung wird die Einsatzleitung in der Glocke gewarnt, bevor jemand ins Gleis geht.")}</span>
+            <span className="pj-urteil-unter">{tt("Geprüft wird jede Schicht dieser und der nächsten Kalenderwoche, mindestens 7 Tage voraus, die einen Sicherungsplan mit Projektierung nennt: Anzahl, Funktionen und gültige Qualifikationen der eingeteilten Personen. Jede Änderung im Wochenplan wird sofort neu geprüft. Bei einer Abweichung wird die Einsatzleitung in der Glocke gewarnt, bevor jemand ins Gleis geht.")}</span>
           </div>
         </div>
         {fehler && <div className="hint" data-anker="projektierung-abgleich-fehler"><span className="pj-achtung">{tt("Nicht alle Dossiers konnten gelesen werden.")}</span>{" "}{tt("Die betroffenen Schichten sind hier nicht geprüft.")}</div>}
-        {ohneRegister && schichten.length > 0 && <div className="hint" data-anker="projektierung-abgleich-ohne-register">{tt("Das Qualifikationsregister ist hier nicht gelesen: Geprüft sind Anzahl und Funktionen, die Nachweise nicht.")}</div>}
+        {ohneRegister && schichten.length > 0 && <div className="hint" data-anker="projektierung-abgleich-ohne-register">{tt("Die Nachweise der Mitarbeiter (Personal → Dokumente & Befähigungen) sind hier noch nicht geladen: Geprüft sind Anzahl und Funktionen, die Qualifikationen noch nicht.")}</div>}
         {schichten.length > 0 && <ul className="pj-abgleich-liste">
           {schichten.map((s) => (
             <li key={`${s.nummer}|${s.schluessel}`} className="pj-abgleich-zeile" data-anker="projektierung-abgleich-schicht" data-stand={s.stand}>
               <div className="pj-abgleich-wann">
                 <span className="pj-abgleich-tag tnum">{tagDe(s.datum)}</span>
-                <span className="pj-abgleich-zeit">{[WANN(s.tageBis) ? tt(WANN(s.tageBis)) : null, s.uhrzeit || null].filter(Boolean).join(" · ")}</span>
+                <span className="pj-abgleich-zeit">{[s.kw ? `${tt("KW")} ${s.kw}` : null, WANN(s.tageBis) || null, s.uhrzeit || null].filter(Boolean).join(" · ")}</span>
               </div>
               <div className="pj-abgleich-was">
                 <span className="pj-abgleich-ort">{s.baustelle || tt("Schicht ohne Bezeichnung")}</span>
