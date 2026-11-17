@@ -54,7 +54,6 @@ import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDER
 export { p57aAn, MA_PROFIL_P57A_SCHALTER }; // eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source
 import { readFromKarte as kastenKarte } from "../../data/backendFlag.js";
 import { startpunktMeldungSenden } from "../notifications/startpunktMeldung.js";
-import { schalterAn } from "../../data/backendFlag.js";
 import { meineMeldungen } from "../fuhrpark/meineMeldungen.js";
 import { meineFgMeldungen } from "../fahrgemeinschaft/meineMeldungen.js";
 import { meineMeldungenProfilAn } from "./meineMeldungenSchalter.js";
