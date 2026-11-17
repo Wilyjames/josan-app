@@ -49,7 +49,7 @@
 //     seconde. L'unicité ne dépend plus de personne.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben } from "../../lib/roles.js"; import { rechtOderStandard, ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 import { readFromKarte } from "../../lib/schalterKarte.js";
 
 /** KS-04 : INTERRUPTEUR `read_from["kraftstoff:rueckzahlung_ausnahme"] = "ein"`, STANDARD AUS (absent, toute autre
@@ -88,7 +88,9 @@ export const AUSNAHME_EINSICHT = "berichte_lesen";
 //  KS-04 (C5, train 41, VERDICT M5 voie A) : l'Einsatzleitung n'a PAS la vue « fuel » (la borne de vues de
 //  qm1-das-fuenfzehnte-profil ne monte pas) ; elle ne peut donc pas ouvrir le registre, et elle n'en reçoit pas
 //  la cloche — un avis vers un écran fermé serait un mensonge. ÉCART À L'ORDRE, dit en clair : trois témoins sur quatre.
-export const AUSNAHME_ZEUGEN = ["chefin", "teamleiter", "qm"];
+//  ROLLEN-VRAIS-DROITS (17.11) : les témoins suivent le droit « kraftstoff.ausnahme_zeuge » (neuf, hors catalogue : sans ligne de table = ce standard, dans cet ordre).
+export const AUSNAHME_ZEUGE_RECHT = "kraftstoff.ausnahme_zeuge";
+export const ausnahmeZeugen = () => [...new Set(Object.values(ROLLE_ZU_DROLE))].filter((d) => rechtOderStandard(AUSNAHME_ZEUGE_RECHT, d, ["chefin", "teamleiter", "qm"]));
 
 /** `ausnahme:<anfrageId>` — la Kennung déterministe (I1). Deux appels du même
  *  geste portent la même, donc écrivent la même ligne. */

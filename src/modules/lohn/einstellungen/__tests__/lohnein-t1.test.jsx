@@ -19,7 +19,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ZUSCHLAG_DEF, LN_VMA, MINDEST_TAG_MINUTEN, normSd, netMinutes } from "../../../../lib/lohn.js";
 import { NZ_MAX_6H, NZ_MAX_STUNDEN, FZ_GANZE_SCHICHT } from "../../../../lib/lnOptimierung.js";
 import { berechneLohnMonat } from "../../logic.js";
-import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG, LOHN_EINSTELLUNGEN_RECHT_STANDARD, eintragFuer } from "../katalog.js";
+import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG, eintragFuer } from "../katalog.js";
 import { versionAm, einstellungAm, verlaufVon, versionPruefen, nurAngefuegt, vorschauVergleich, wertLesen, FEHLER } from "../regel.js";
 import { lohnEinstellungenAn, darfLohnEinstellungen, lohnEinstellungenRepository, AUS_TEXT } from "../repository.js";
 import LohnEinstellungen from "../LohnEinstellungen.jsx"; import { ersterOffenerMonat } from "../regel.js";
@@ -226,7 +226,7 @@ describe("⑥ AUS", () => {
 
 describe("⑦ Recht", () => {
   it("Standard : Administrator (master) und Lohnbuchhaltung (lohn)", () => {
-    expect([...LOHN_EINSTELLUNGEN_RECHT_STANDARD].sort()).toEqual(["lohn", "master"]);
+    expect(["master", "lohn", "chefin", "teamleiter", "einsatzleiter", "verwaltung", "qm"].filter((r) => darfLohnEinstellungen(r)).sort()).toEqual(["lohn", "master"]);   // ROLLEN-VRAIS-DROITS : le standard, lu par le droit lui-même
     expect(darfLohnEinstellungen("master")).toBe(true);
     expect(darfLohnEinstellungen("lohn")).toBe(true);
     for (const r of ["chefin", "teamleiter", "einsatzleiter", "verwaltung", "qm", "", null]) expect(darfLohnEinstellungen(r), String(r)).toBe(false);

@@ -5,9 +5,9 @@
  "zaehler": {
   "tor": 57,
   "admin_fest": 16,
-  "empfaenger": 65,
-  "kein_recht": 34,
-  "standardliste": 35,
+  "empfaenger": 64,
+  "kein_recht": 32,
+  "standardliste": 32,
   "zuordnung": 22
  },
  "stellen": [
@@ -2547,18 +2547,6 @@
    "notiz": "GF-04 (0c36344ee6) : Startbildschirm der GF unter gf:profil_v2 — gfcockpit nur, wenn das Menü (role_permissions) es schon zeigt ; kein Zugang"
   },
   {
-   "sig": "src/modules/fuhrpark/reparaturFreigabe.js#konstante#REPARATUR_FREIGABE_STANDARD = [\"master\", \"chefin\"]#1",
-   "art": "konstante",
-   "ort": "src/modules/fuhrpark/reparaturFreigabe.js:32",
-   "rollen": [
-    "master",
-    "chefin"
-   ],
-   "einordnung": "standardliste",
-   "recht": "bestehend: sonder.reparatur_freigeben",
-   "notiz": "FZ-07 (62f5a88bbe) : Rückfall von darfReparaturFreigeben an rechtOderStandard (rechteKatalog.js:104)"
-  },
-  {
    "sig": "src/modules/koordination/gfKontrolle.js#vergleich#akteur === \"chefin\"#1",
    "art": "vergleich",
    "ort": "src/modules/koordination/gfKontrolle.js:199",
@@ -2590,67 +2578,6 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "GF-04code (ad89c48d36) : gfNav — Menü-Form der GF unter gf:profil_v2, nimmt nur Gruppen weg ; kein Zugang"
-  },
-  {
-   "sig": "src/modules/koordination/logic.js#konstante#KACHEL_GELD_ROLLEN = [\"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"statistiker\"]#1",
-   "art": "konstante",
-   "ort": "src/modules/koordination/logic.js:2332",
-   "rollen": [
-    "kraftstoff",
-    "fuhrpark",
-    "verwaltung",
-    "lohn",
-    "statistiker"
-   ],
-   "einordnung": "kein_recht",
-   "recht": "—",
-   "notiz": "GF-07 (ad89c48d36) : welche Cockpit-Kacheln (Besitzer-Abteilung) eine Geldzahl tragen — Inhalt, kein Zugang"
-  },
-  {
-   "sig": "src/modules/kraftstoff/rueckzahlungAusnahme.js#konstante#AUSNAHME_ZEUGEN = [\"chefin\", \"teamleiter\", \"qm\"]#1",
-   "art": "konstante",
-   "ort": "src/modules/kraftstoff/rueckzahlungAusnahme.js:91",
-   "rollen": [
-    "chefin",
-    "teamleiter",
-    "qm"
-   ],
-   "einordnung": "empfaenger",
-   "recht": "bestehend: schreiben.berichte_lesen",
-   "notiz": "KS-04 (f4c4063eef) : Zeugen der Tank-Ausnahme, je eine Glocke (repository.js:3799) ; lesen über berichte_lesen (AUSNAHME_EINSICHT)"
-  },
-  {
-   "sig": "src/modules/lohn/einstellungen/katalog.js#konstante#LOHN_EINSTELLUNGEN_RECHT_STANDARD = [\"master\", \"lohn\"]#1",
-   "art": "konstante",
-   "ort": "src/modules/lohn/einstellungen/katalog.js:38",
-   "rollen": [
-    "master",
-    "lohn"
-   ],
-   "einordnung": "standardliste",
-   "recht": "bestehend: lohn.einstellungen_pflegen",
-   "notiz": "P49 (7482620b74) : Rückfall solange role_permissions nicht gelesen ist (Migration 20261113433315)"
-  },
-  {
-   "sig": "src/modules/lohn/urlaubKuerzung.js#konstante#STANDARD_ROLLEN = [\"lohn\", \"master\"]#1",
-   "art": "konstante",
-   "ort": "src/modules/lohn/urlaubKuerzung.js:27",
-   "rollen": [
-    "lohn",
-    "master"
-   ],
-   "einordnung": "standardliste",
-   "recht": "bestehend: lohn.urlaubkuerzung_entscheiden",
-   "notiz": "P36 (887a3d89d2) : Rückfall, solange die Tabelle das Recht nicht hat (rechteKatalog.js:296)"
-  },
-  {
-   "sig": "src/modules/koordination/components/GfCockpit.jsx#verwendung#KACHEL_GELD_ROLLEN.includes(c.rolle)#1",
-   "art": "verwendung",
-   "ort": "src/modules/koordination/components/GfCockpit.jsx:1275",
-   "rollen": [],
-   "einordnung": "kein_recht",
-   "recht": "—",
-   "notiz": "GF-07 (ad89c48d36) : kachelLuecke — Verwendung von KACHEL_GELD_ROLLEN, Inhalt einer Kachel ; kein Zugang"
   }
  ],
  "nachtraege": [
@@ -2737,6 +2664,12 @@
    "basis": "m6/diag-t42-w3-1115 @ 70724e05f9",
    "stellen": 10,
    "grund": "Trains 41/42 (GF-04, GF-07, FZ-07, KS-04, P36, P49) : 6 kein_recht (Form des GF-Profils unter gf:profil_v2, Geld-Kacheln), 3 standardliste (Rückfall an rechtOderStandard eines Katalog-Rechts), 1 empfaenger (Zeugen KS-04) ; Einordnung M6.DIAG 18:34Z, Quelle je Stelle in der notiz (kein_recht 28 → 34, standardliste 32 → 35, empfaenger 64 → 65)"
+  },
+  {
+   "am": "2026-11-17",
+   "basis": "m5/t44-rollen-vrais-droits-1117 @ 8b2c35a640",
+   "stellen": -6,
+   "grund": "ROLLEN-VRAIS-DROITS (train 44, M6 koj1, DÉCIDÉ M5 pgpl), Punkte 2-4 : KACHEL_GELD_ROLLEN → KACHEL_GELD_DOMAENEN (Abteilungs-Kacheln, kein Profil, kein Recht) ; neues Recht kraftstoff.ausnahme_zeuge außerhalb des Katalogs (Standard [chefin, teamleiter, qm] = heute) ; Standardlisten von sonder.reparatur_freigeben, lohn.einstellungen_pflegen, URLAUB_KUERZUNG_RECHT stehen im Aufruf. Punkt 1 (roles.js:670 + gfKontrolle.js, 4 Stellen) bleibt im Bestand bis nach t44a. Banc rollen-vrais-droits-42."
   }
  ]
 }

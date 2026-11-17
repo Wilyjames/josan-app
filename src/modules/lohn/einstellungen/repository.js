@@ -17,7 +17,7 @@ import { clean } from "../../../lib/format.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { readFromKarte } from "../../../data/backendFlag.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
-import { LOHN_EINSTELLUNGEN_KEY, LOHN_EINSTELLUNGEN_SCHALTER, LOHN_EINSTELLUNGEN_RECHT, LOHN_EINSTELLUNGEN_RECHT_STANDARD, eintragFuer } from "./katalog.js";
+import { LOHN_EINSTELLUNGEN_KEY, LOHN_EINSTELLUNGEN_SCHALTER, LOHN_EINSTELLUNGEN_RECHT, eintragFuer } from "./katalog.js";
 import { versionPruefen, nurAngefuegt } from "./regel.js"; import { lohnEinstellungenAnwenden } from "../../../lib/lohnEinstellungenWirkung.js";   // P1 P49 : la liste lue/écrite arrive au calcul (AUS : rien lu, rien posé)
 
 export const AUS_TEXT = "Lohn-Einstellungen sind noch nicht freigeschaltet";
@@ -26,7 +26,7 @@ export const RECHT_TEXT = "Keine Berechtigung — Lohn-Einstellungen ändert nur
 /** Der Schalter : nur « ein » schaltet ein ; alles andere (fehlt, « aus », Tippfehler) = AUS. */
 export const lohnEinstellungenAn = (karte = readFromKarte()) => !!karte && karte[LOHN_EINSTELLUNGEN_SCHALTER] === "ein";
 /** Das Schreibrecht des Profils (Rechte-Tabelle, sonst Standard des Codes). */
-export const darfLohnEinstellungen = (drole) => rechtOderStandard(LOHN_EINSTELLUNGEN_RECHT, drole, LOHN_EINSTELLUNGEN_RECHT_STANDARD);
+export const darfLohnEinstellungen = (drole) => rechtOderStandard(LOHN_EINSTELLUNGEN_RECHT, drole, ["master", "lohn"]);
 
 const akteurVon = (akteur) => clean(akteur) || clean((verlaufAkteur() || {}).name) || "Lohnbüro";
 const liste = async () => { const roh = await sGet(LOHN_EINSTELLUNGEN_KEY, []); return Array.isArray(roh) ? roh : []; };

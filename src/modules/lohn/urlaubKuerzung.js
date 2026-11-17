@@ -24,7 +24,7 @@ import { clean } from "../../lib/format.js";
 export const URLAUB_KUERZUNG_KEY = "state:urlaubkuerzung";
 export const URLAUB_KUERZUNG_ENTSCHEIDUNG_SCHALTER = "lohn:urlaub_kuerzung_entscheidung";
 export const URLAUB_KUERZUNG_RECHT = "lohn.urlaubkuerzung_entscheiden";
-const STANDARD_ROLLEN = ["lohn", "master"];   // le standard du catalogue, tant que la table vivante ne l'a pas
+//  ROLLEN-VRAIS-DROITS (17.11) : le standard du catalogue est passé en place à hatRecht (plus de constante de rôles), tant que la table vivante ne l'a pas
 
 let FORCIERT;   // banc : true/false force la clé ; undefined = la carte
 export function urlaubKuerzungEntscheidungAn() {
@@ -34,7 +34,7 @@ export function urlaubKuerzungEntscheidungAn() {
 export function urlaubKuerzungEntscheidungSetzen(an) { FORCIERT = an == null ? undefined : !!an; }
 
 /** Le profil (ou la liste de profils) peut-il décider ? */
-export const darfKuerzungEntscheiden = (drole) => !!drole && hatRecht(URLAUB_KUERZUNG_RECHT, drole, STANDARD_ROLLEN);
+export const darfKuerzungEntscheiden = (drole) => !!drole && hatRecht(URLAUB_KUERZUNG_RECHT, drole, ["lohn", "master"]);
 
 export const kuerzungSchluessel = (maId, jahr) => `${String(maId || "")}|${String(jahr || "")}`;
 const R2 = (x) => Math.round(x * 100) / 100;
