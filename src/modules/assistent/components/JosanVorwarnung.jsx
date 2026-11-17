@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
+// ============================================================
 //  JA7 · « JOSAN WARNT VOR » — la carte de la Lage (PLAN-SMART-1112 §5.c).
 //
 //  Les faits que `vorwarnungen()` a rangés chez CE profil, REGROUPÉS PAR NATURE :

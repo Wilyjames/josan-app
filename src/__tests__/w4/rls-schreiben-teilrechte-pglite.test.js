@@ -57,7 +57,7 @@ const T = {
   zuordnen: (z) => ({ ...z, "bl-a": { baustelleKey: "KW43|1", von: "LN-Management" } }),
   aufheben: (z) => { delete z["bl-d"]; return z; },
   kaskade: (z) => { delete z["bl-a"]; return { ...z, "bl-d": { ...z["bl-d"] } }; },
-  zweiAufEinmal: () => ({ "bl-a": { baustelleKey: "KW43|9" }, "bl-d": { baustelleKey: "KW43|9" } }),
+  zweiAufEinmal: (z) => ({ "bl-a": { baustelleKey: "KW43|9" }, "bl-d": { baustelleKey: "KW43|9" } }),
 };
 
 beforeAll(async () => {

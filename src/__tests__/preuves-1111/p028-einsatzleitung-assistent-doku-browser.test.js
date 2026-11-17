@@ -1,3 +1,4 @@
+/* global process */
 // ROUGE VOULU : le Josan-Assistent dit « Ausgeführt … Den Schirm öffnen — durchgeführt » sans rien ouvrir, et la Dokumentation écrit « 1 Auffälligkeiten » — à verdir par la correction dans src/lib/assistent/auftragKatalog.js (l.163/174/206) + src/legacy/App.jsx (l.4735) et src/modules/dokumentation/components/DokumentationBereich.jsx (l.377-381)
 // RÉÉCRITURE DÉCLARÉE 12.11 (M2.chef-preuves) : témoin Lohn — le retour popstate est silencieux (P040-03, 70bdcc54d4, App.jsx:4830) ; le refus nommé est vérifié via l'assistant. 12 expect avant, 15 après. P028-1 : le compte rendu est capté à son apparition (MutationObserver, window.__berichte) ; précondition et assertions inchangées. Puis (M2 08:43Z) la précondition « compte rendu affiché » devient « l'écran visé s'est ouvert » ; 15 → 16 expect.
 // ============================================================

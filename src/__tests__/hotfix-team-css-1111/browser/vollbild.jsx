@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
+// ============================================================
 //  HOTFIX-TEAM-CSS (11.11.2026) · scène du banc navigateur : la TÊTE de la colonne de gauche de Team —
 //  la sortie RÉELLE du plein écran (VollbildLeiste, KommVollbild.jsx) devant le titre RÉEL d'une rubrique
 //  (AufgabenPanel, KommRubriken.jsx), dans le cadre de KommTeam (#komm-maquette.teamapp › #app › #left),

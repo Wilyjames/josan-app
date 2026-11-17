@@ -17,6 +17,7 @@
 //  MC-P3 : tué par un banc de COMPORTEMENT (rendu), plus seulement une épingle.
 //  DONNÉES INVENTÉES.
 // ============================================================
+/* global process */
 process.env.TZ = "Europe/Berlin";   // m6 : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, afterEach } from "vitest";
 import { vi } from "vitest";

@@ -36,6 +36,9 @@
 // ============================================================
 import { describe, expect, it } from "vitest";
 import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
 import {
   kontenStatus, kontenGelesen, kontenFehlerText, adminAntwortFehler,
 } from "../kontenFehler.js";

@@ -14,6 +14,7 @@
 //      d'absence), M7 (veraltet sur le seul nom canonique).
 //  DONNÉES INVENTÉES.
 // ============================================================
+/* global process */
 process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect } from "vitest";
 import { vi } from "vitest";

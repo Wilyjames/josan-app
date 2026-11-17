@@ -35,7 +35,7 @@ import {
 } from "../modules/dokumentation/logic.js";
 import { SCHREIB_BEREICHE, DROLE_LABEL, STATS_BASE, DISPO_ALLOW, unentziehbar } from "../lib/roles.js";
 import { AKTION_LABEL } from "../modules/verlauf/aktionen.js";
-import { quelle as appQuelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
 // 13.09.2026 — CE BANC NE PASSAIT QUE DANS UN SEUL MODE DE CHECKOUT.
@@ -55,7 +55,7 @@ const GLOCKE_KNOPF = src("../modules/notifications/components/NotificationBell.j
 const VORSCHAU = src("../components/DateiVorschau.jsx");
 const VERLAUF = src("../modules/verlauf/components/VerlaufView.jsx");
 const SUCHE = src("../lib/konsequenzen.js");
-const APP = appQuelle();
+const APP = quelle();
 const BAUSTELLE = src("../modules/dateien/components/BaustellenPostfach.jsx");
 const FUHRPARK = src("../modules/fuhrpark/components/FuhrparkBereich.jsx");
 const PDF = src("../lib/export/pdf.js");

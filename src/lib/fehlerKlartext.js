@@ -314,7 +314,7 @@ const KLAMMER_ENDE = /\s*\(([a-z][a-z0-9]*(?:[._:][a-z0-9_]+)+)\)\s*$/;
 function ohneSchluessel(s) {
   let t = s;
   if (t.includes(":")) t = t.replace(SCHLUESSEL, (key) => {
-    let name;
+    let name = "";
     try { name = kollisionsMeldung(key, "", null); } catch { name = ""; }
     return name || key;
   });

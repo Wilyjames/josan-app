@@ -1,4 +1,4 @@
-// 28.10.2026 EXT-31 : no-undef préexistant (venu avec de90d9f75), sans changement de comportement
+/* global __dirname */   // 28.10.2026 EXT-31 : no-undef préexistant (venu avec de90d9f75), sans changement de comportement
 // ============================================================
 //  R3.3 · PERF P3 (27.10.2026) — LE NAVIGATEUR ÉCRIT LE DOCUMENT SEUL.
 //  supabase.js réel (setTeil) + storage.js réel (sSet) contre la porte

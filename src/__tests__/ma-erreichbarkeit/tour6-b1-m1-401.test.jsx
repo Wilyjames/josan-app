@@ -13,6 +13,7 @@
 //  m-401 : une session morte n'est pas une lecture « gelesen ».
 //  DONNÉES INVENTÉES.
 // ============================================================
+/* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, afterEach } from "vitest";
 import { vi } from "vitest";

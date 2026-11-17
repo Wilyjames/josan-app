@@ -6,7 +6,7 @@
 //   Chefin » : faux. Attendu : la répartition vraie, tirée de antragZiel (la source des cartes).
 // P055-F6 — « Krankmeldungen gelten sofort » était dit à un profil dont la Krank attend. Attendu : le texte suit darfEntscheiden.
 import { describe, it, expect } from "vitest";
-import { zeile, ausfuehren, klammerAb } from "../lot-c-app-1111/_app.js";
+import { zeile, ausfuehren, klammerAb, jsxAusfuehren } from "../lot-c-app-1111/_app.js";
 import { korrekturPruefen } from "../../modules/durchfuehrung/abschluss.js";
 
 describe("u-app1-d · P055-F3 — un motif ne se demande qu'à qui peut corriger un mois clos", () => {

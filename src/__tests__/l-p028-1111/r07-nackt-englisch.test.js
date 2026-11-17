@@ -5,6 +5,8 @@ import { describe, it, expect } from "vitest";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 const still = (f) => { const w = console.warn; console.warn = () => {}; try { return f(); } finally { console.warn = w; } };
 const k = (e) => still(() => fehlerKlartext(e));
+const FR = /\b(est|une?|les?|pas|que|par|il|moi|ici|vide|illisible|absente?s?)\b|n.est|s.écrit|préfixe/i;
+const TECH = /state:|app_state|[a-z]+_[a-z]+|PGRST|SQLSTATE|undefined|\bnull\b|Error\b|chunk|JSON|constraint|relation|schema/;
 
 const ALLG = "Die Aktion ist fehlgeschlagen — bitte erneut versuchen. Bleibt der Fehler, bitte den Admin informieren.";
 describe("R7 · rien de nu", () => {

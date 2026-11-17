@@ -18,6 +18,7 @@ import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from 
 import { wKey } from "../../modules/bestaetigung/logic.js";
 import { packWeek } from "../../lib/woche.js";
 const DATEI = "20261111430000_schicht_nach_versand_auch_vergangen.sql";
+const SQL = fs.readFileSync(path.join(MIG, DATEI), "utf8");
 const MA = "00000000-0000-4000-8000-00000000a001";
 const KONTO = "00000000-0000-4000-8000-00000000a0a1";
 const NAME = "Anna  Muster";   //  double espace : la clé passe par namensSchluessel
@@ -72,6 +73,10 @@ const bestaetigtTage = async (db) => (await db.query(`select extract(isodow from
   from public.zuweisungen z join public.schichten s on s.id = z.schicht_id
   where z.status = 'bestaetigt' order by 1`)).rows.map((r) => r.d);
 
+//  Le client, pour une case : confirmable ssi envoyée ET visible.
+const jsBestaetigbar = (w, d, ws, heute) =>
+  schichtFreigegeben({ tag: w.tag, monday: w.monday, name: NAME, waState: ws, heute })
+  && zelleBestaetigbar({ week: w, block: w.blocks[0], d, zellName: NAME, waState: ws, heute });
 
 
 const schalter = (db, an) => db.query(`insert into public.app_config (key, value) values ('read_from', $1)

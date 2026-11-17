@@ -4,7 +4,7 @@
 // appel LITTÉRAL par code, pour que le balayage du journal (K-1676) les voie.
 import { logEreignis } from "../../lib/verlauf.js";
 
-const ohneAktion = (e = {}) => { const rest = { ...e }; delete rest.aktion; delete rest.domaene; return rest; };
+const ohneAktion = ({ aktion: _weg, domaene: _d, ...rest } = {}) => rest;
 export const aenderungSpur = {
   beantragt: (x) => logEreignis({ domaene: "antraege", aktion: "urlaub_aenderung_beantragt", ...ohneAktion(x) }),
   angenommen: (x) => logEreignis({ domaene: "antraege", aktion: "urlaub_aenderung_angenommen", ...ohneAktion(x) }),

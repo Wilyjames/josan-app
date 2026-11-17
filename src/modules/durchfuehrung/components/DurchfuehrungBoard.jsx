@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
+// ============================================================
 //  DurchfuehrungBoard — l'Einsatzplaner constate, APRÈS coup, si chaque
 //  Mitarbeiter a fait sa Schicht (Wortlaut 24.07 : « le einsatzplaner doit
 //  pouvoir dire signifier a la fin si le mitarbeiter a fait le schicht ou

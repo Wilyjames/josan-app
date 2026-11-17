@@ -5,6 +5,9 @@
 //  ① die App öffnet auf dem Plan ; ② oben die sieben Tage + EINE nächste
 //  Aktion ; ③ der Knopf « bestätigen » ruft dieselbe Geste wie die Leiste.
 // ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -13,6 +16,7 @@ import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx";
 import { css } from "../styles.js";
 import { quelle, bisNaechste } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
+const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const APP = quelle();
 const MAPLAN = bisNaechste(APP, "function MaPlan(", "function MaStunden(");   // T36 MaPlan : réécriture déclarée, même tranche/ligne (src/__tests__/_quelle.js)
 

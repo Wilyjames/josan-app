@@ -4,6 +4,7 @@
 //  20261107180100, règle « offen » = bestaetigung_offen_anwesend (D4, A).
 //  DONNÉES INVENTÉES.
 // ============================================================
+/* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import fs from "node:fs";

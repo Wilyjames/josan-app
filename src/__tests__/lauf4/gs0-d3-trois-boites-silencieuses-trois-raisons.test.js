@@ -121,15 +121,15 @@ describe("LAUF 4 · GS-0 · D3 ⑧ trois boîtes silencieuses, trois raisons", (
   it("④ projekteRepository.anlegen : son corps ne porte aucune cloche — la ligne 532 est dans une AUTRE porte", () => {
     const src = readFileSync(PROJEKTE, "utf8").split("\n");
     const ligneDe = (re) => src.findIndex((l) => re.test(l)) + 1;
-    const anlegen = ligneDe(/^ {2}async anlegen\(felder, akteur\)/);
-    const suivante = ligneDe(/^ {2}async aendern\(id, patch, akteur\)/);
+    const anlegen = ligneDe(/^  async anlegen\(felder, akteur\)/);
+    const suivante = ligneDe(/^  async aendern\(id, patch, akteur\)/);
     expect(anlegen).toBeGreaterThan(0);
     expect(suivante).toBeGreaterThan(anlegen);
     // le corps d'`anlegen` : aucun appel d'avis
     const corps = src.slice(anlegen - 1, suivante - 1).join("\n");
     expect(corps).not.toMatch(/\bmelde\s*\(|notificationsRepository\.sende/);
     // et la ligne que le registre cite pour sa cellule NOTIFICATION
-    const variante = ligneDe(/^ {2}async varianteAnnehmen\(/);
+    const variante = ligneDe(/^  async varianteAnnehmen\(/);
     expect(variante).toBeGreaterThan(suivante);
     const citee = src.findIndex((l) => l.includes('typ: "machbarkeit_angenommen"')) + 1;
     expect(citee).toBeGreaterThan(variante);        // la cloche citée appartient à varianteAnnehmen

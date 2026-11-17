@@ -46,7 +46,7 @@ describe("FAUTE-A2-partiels-22 · geste de masse et ce que la boîte a vu", () =
   it("EIN sans `gesehen` (autre appelant) : le geste d'avant", async () => {
     _readFromFuerBank({ [MASSE_GESEHEN_SCHALTER]: "an" });
     await anderswo();
-    await durchfuehrungRepository.alleDurchgefuehrt({ tag: TAG, eintraege: zeilen.map((e) => { const z = { ...e }; delete z.gesehen; return z; }), akteur: "Einsatzleitung" });
+    await durchfuehrungRepository.alleDurchgefuehrt({ tag: TAG, eintraege: zeilen.map(({ gesehen, ...z }) => z), akteur: "Einsatzleitung" });
     expect(await st("MA A", "b0:t0:p0")).toBe("durchgefuehrt");
   });
 

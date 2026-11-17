@@ -9,6 +9,7 @@
 // ============================================================
 import { describe, expect, it } from "vitest";
 import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
+import { readFileSync } from "node:fs";
 import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const APP = quelle();

@@ -124,7 +124,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx"; import * as ausstan
 // qui redeclare un nom NE SE PARSE PAS. App.jsx etait casse sur v2-socle, le
 // lint le disait en un mot et aucun banc ne le lisait.
 import SitzungsWache from "../components/SitzungsWache.jsx";
-import { expiredCerts, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";
+import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
 import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { heuteKarteBauen, heuteKarteSchreiben, HEUTE_KARTE_SCHALTER } from "../modules/einsatzsteuerung/maHeuteKarte.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */ import { schalterAn, schalterAn as authSchalterAn } from "../data/backendFlag.js"; const PASSWORT_MIN=()=>(authSchalterAn("auth:passwort_zehn")?10:6);   /* C6 · T-02 (audit transverse, 41) : plancher 10 derrière read_from["auth:passwort_zehn"] (AUS = 6 comme avant ; fiche docs/schalter/auth-passwort-zehn.md) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
 import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
@@ -10200,7 +10200,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               // Schicht, pas d'une seule. Deux hommes dehors dont un seul a
               // déclaré ses heures, c'est une Schicht dont les heures réelles
               // sont incomplètes — la paie du second vaudrait 0.
-              const formatOk=/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(String(D.uhrzeit||"").replace(/[\s(,/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*0+\s*(?:min\.?|['′])?)\s*\)?\s*$/i,""));   // hotfix 13.11 (décision M4 (b)) : le marqueur « ohne Pause / P0 » (lib/ohnePauseSchicht.js) n'est pas une faute de format
+              const formatOk=/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(String(D.uhrzeit||"").replace(/[\s(,/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*0+\s*(?:min\.?|[\'′])?)\s*\)?\s*$/i,""));   // hotfix 13.11 (décision M4 (b)) : le marqueur « ohne Pause / P0 » (lib/ohnePauseSchicht.js) n'est pas une faute de format
               const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;
               const istAlleErfasst=b.pers.every((pp,pi)=>{
                 const pd=pp.perDay[d];
@@ -10228,7 +10228,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 style={{background:AMPEL_FARBE[am.ampel],color:"#fff",marginLeft:4,cursor:"help"}}>
                 ✔ {tt(AMPEL_WORT[am.ampel])}</span>;
             })()}
-            {(()=>{const ok=!clean(D.uhrzeit)||(m=>!!m&&+m[1]<24&&+m[2]<60&&((+m[3]<24&&+m[4]<60)||(+m[3]===24&&+m[4]===0))&&!(+m[1]===+m[3]&&+m[2]===+m[4]))(/^\s*(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})\s*$/.exec(String(D.uhrzeit||"").replace(/[\s(,/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*0+\s*(?:min\.?|['′])?)\s*\)?\s*$/i,"")));   /* hotfix 13.11 (décision M4 (b)) : le marqueur « ohne Pause / P0 » n est pas une faute de format */   /* 031-F2 / P061-2 / P091-4 (Lot C b58cf86fc7) : une heure impossible ou une durée nulle avertit ; 24:00 reste une fin ; le tiret long est un tiret — l écran avertit seulement, la paie est à lib/lohn.js */
+            {(()=>{const ok=!clean(D.uhrzeit)||(m=>!!m&&+m[1]<24&&+m[2]<60&&((+m[3]<24&&+m[4]<60)||(+m[3]===24&&+m[4]===0))&&!(+m[1]===+m[3]&&+m[2]===+m[4]))(/^\s*(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})\s*$/.exec(String(D.uhrzeit||"").replace(/[\s(,/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*0+\s*(?:min\.?|[\'′])?)\s*\)?\s*$/i,"")));   /* hotfix 13.11 (décision M4 (b)) : le marqueur « ohne Pause / P0 » n est pas une faute de format */   /* 031-F2 / P061-2 / P091-4 (Lot C b58cf86fc7) : une heure impossible ou une durée nulle avertit ; 24:00 reste une fin ; le tiret long est un tiret — l écran avertit seulement, la paie est à lib/lohn.js */
               /* 01.10.2026 · Wortlaut 311 — chaque champ du jour porte son ÉTIQUETTE
                  visible (k2-feld) : le texte d'attente disparaissait dès la saisie,
                  et « InfraGo » ou « A-2291 » ne disaient plus ce qu'ils étaient. */

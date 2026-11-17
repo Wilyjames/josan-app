@@ -24,6 +24,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
+import { readFileSync } from "node:fs";
 import {
   SCHREIB_BEREICHE, DISPO_PLAN_SCHREIBT,
   schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";

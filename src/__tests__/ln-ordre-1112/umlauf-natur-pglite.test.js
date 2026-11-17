@@ -42,7 +42,7 @@ const GESTEN = {
   versenden: (w) => an("d-entwurf", (d) => ({ ...d, zustand: "gesendet", umlauf: [...d.umlauf, { id: `u-${w}`, an: "Kunde-A", am: AM }], geaendertAm: AM })),
   unterschreiben: (w) => an("d-gesendet", (d) => ({ ...d, zustand: "unterschrieben", unterschriften: [...d.unterschriften, { id: `s-${w}`, zone: "kunde", am: AM }], geaendertAm: AM })),
   archivieren: (w) => an("d-unterschrieben", (d) => ({ ...d, zustand: "archiviert", verlauf: [...d.verlauf, { id: `v-${w}`, was: "archiviert", am: AM }], geaendertAm: AM })),
-  qm: () => an("d-zurueck", (d) => ({ ...d, felder: { pruefung: "ok" }, geaendertAm: AM })),
+  qm: (w) => an("d-zurueck", (d) => ({ ...d, felder: { pruefung: "ok" }, geaendertAm: AM })),
   freigabe: (w) => plus("d-entwurf", eintrag("freigabe", w)),
   zuordnung: (w) => plus("d-zurueck", eintrag("zuordnung", w)),
   checkAnnehmen: (w) => plus("d-check", eintrag("angenommen", w)),

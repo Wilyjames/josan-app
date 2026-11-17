@@ -56,7 +56,7 @@ export async function lnPapierDatei(file, { max = 1600 } = {}) {
   if (!lnVorbereitetNurAufWunsch()) return null;
   if (istBild(file)) {
     let pf;
-    try { pf = await prepFile(file, max); } catch (e) { throw new Error((e && /groß/.test(String(e.message))) ? e.message : LN_BILD_NICHT_LESBAR, { cause: e }); }
+    try { pf = await prepFile(file, max); } catch (e) { throw new Error((e && /groß/.test(String(e.message))) ? e.message : LN_BILD_NICHT_LESBAR); }
     if (!/^data:image\/(jpeg|jpg|png)/i.test(String(pf && pf.data))) throw new Error(LN_BILD_NICHT_LESBAR);
     return lnBildAlsPdf(pf);
   }

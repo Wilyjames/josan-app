@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
+// ============================================================
 //  HOTFIX 13.11 (ordre du propriétaire) — L'INTERRUPTEUR « ARBEITSZEITREGELUNG ».
 //
 //  « mets un écran dans l'app où on peut l'activer ou pas : la
@@ -12,7 +12,7 @@
 //  Verlauf. Le bouton n'est montré qu'à qui porte le droit (Geschäftsführung,
 //  Master) ; le serveur refuse les autres de toute façon.
 // ============================================================
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
 
 export const ARBZG_REGELUNG_RPC = "arbzg_regelung_setzen";

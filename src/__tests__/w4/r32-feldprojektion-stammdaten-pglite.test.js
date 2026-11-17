@@ -116,7 +116,7 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
   it("Ganz-Ersetzen : la Lohnbuchhaltung n'efface que SA part, le Teamleiter rien ; la Geschäftsführung est refusée (Schreibrechte), l'Administrator remplace", async () => {
     await setzen(db, "app:stammdaten", SD());
     ok(await upsert(db, "lohn", "app:stammdaten", { firma: "X" }), "lohn");
-    const rest = { ...SD() }; for (const k of ["vertragStunden", "pausenregel", "absenzRegeln", "nachweisSaetze"]) delete rest[k];
+    const { vertragStunden, pausenregel, absenzRegeln, nachweisSaetze, ...rest } = SD();
     expect((await lesen(db, "app:stammdaten")).value).toEqual(rest);
     await setzen(db, "app:stammdaten", SD());
     // r35 (28.10, Inhaber) : le Teamleiter (stammdaten_import) efface ce qu'il tient — stamm,

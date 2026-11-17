@@ -32,6 +32,7 @@
 //  Aucun réseau : magasin en mémoire (MEM/DEMO de lib/storage.js).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe, EVENTLOG_KEY } from "../../../lib/verlauf.js";
 import { durchfuehrungRepository } from "../repository.js";

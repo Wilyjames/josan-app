@@ -55,7 +55,7 @@ export function qualisDateiNachgereicht(qualis, id, fileId, fname) {
   if (!Array.isArray(qualis)) return null;
   return qualis.map((x) => {
     if (!x || x.id !== id) return x;
-    const rest = { ...x }; delete rest.dateiNachreichen;
+    const { dateiNachreichen: _weg, ...rest } = x;
     return { ...rest, fileId, fname };
   });
 }

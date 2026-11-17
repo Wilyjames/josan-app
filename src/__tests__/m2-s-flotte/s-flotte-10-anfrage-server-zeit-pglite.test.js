@@ -80,7 +80,7 @@ describe("S-FLOTTE-10 · PR-off-c-02 : l'heure du serveur", () => {
     const avant = (await voll(neu)).anfragen.find((a) => a.id === "f1");
     // le téléphone n'a pas relu : il renvoie f1 avec SON heure, sans les champs du serveur, et ajoute f6
     const res = await maSchreibt(neu, [anfrage("f6", FALSCH)], (w) => ({ ...w, anfragen: w.anfragen.map((a) => {
-      if (a.id !== "f1") return a; const rest = { ...a }; delete rest.eingegangenAm; delete rest.createdAtGeraet; return { ...rest, createdAt: FALSCH }; }) }));
+      if (a.id !== "f1") return a; const { eingegangenAm, createdAtGeraet, ...rest } = a; return { ...rest, createdAt: FALSCH }; }) }));
     expect(res).toBe("ok");
     const by = Object.fromEntries((await voll(neu)).anfragen.map((a) => [a.id, a]));
     expect(by.f1).toMatchObject({ createdAt: avant.createdAt, createdAtGeraet: FALSCH, eingegangenAm: avant.eingegangenAm });

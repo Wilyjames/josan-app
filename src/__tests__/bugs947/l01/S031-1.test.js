@@ -12,6 +12,7 @@
 //  vit dans lib/bugs947/zeit.js et juge la CHAINE, sans passer par parseHM.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { parseHM } from "../../../lib/format.js";
 import { istHM, hmMinuten } from "../../../lib/bugs947/zeit.js";
 import { quelle } from "../../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)

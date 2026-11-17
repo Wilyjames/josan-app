@@ -8,6 +8,7 @@
 //   ③ mutants : slot sans `palette`, forme palette rendant la ligne brute → rouge.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MQ2_CSS } from "../stil.js";
 import { SchichtUnterkunftAnzeige } from "../../unterkunft/components/MaUnterkunftKommend.jsx";

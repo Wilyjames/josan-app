@@ -65,7 +65,7 @@ beforeAll(async () => {
     await admin("update public.profiles set drole = $2 where id = $1", [GF, rolle]);
     await G.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: GF, role: "authenticated" })]);
     await G.db.exec("set role authenticated");
-    let ja; try { ja = (await G.db.query("select public.app_state_lesbar($1) as l", [KEY])).rows[0].l === true; } finally { await G.db.exec("reset role"); }
+    let ja = false; try { ja = (await G.db.query("select public.app_state_lesbar($1) as l", [KEY])).rows[0].l === true; } finally { await G.db.exec("reset role"); }
     if (ja) { witness = rolle; break; }
   }
   if (!witness) throw new Error("aucun rôle de ce monde ne lit " + KEY);

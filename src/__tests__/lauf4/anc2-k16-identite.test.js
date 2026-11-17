@@ -10,7 +10,8 @@
 //  Non posé, avec la raison : mitarbeiter-neue-version (l'annonce de version
 //  n'est plus rendue dans App.jsx ; elle vit dans src/modules/pwa/).
 // ============================================================
- import "node:process";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path"; import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 

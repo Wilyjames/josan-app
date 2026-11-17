@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
+// ============================================================
 //  PraesenzKontrolle — Bloc 7 (mission 48) : le comparatif
 //  Planung ⇄ tatsächliche Durchführung, ENFIN à l'écran.
 //

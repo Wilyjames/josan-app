@@ -53,7 +53,7 @@ async function ablehnen({ dazwischen = null } = {}) {
       return { ok: true, antrag: ANTRAG, antraege: [neu] };
     } },
     setAntraege: async () => true,
-    abwesenheitWirkung,
+    abwesenheitWirkung, nachrichtEinfuegen,
     wirkungKontext: () => ({ data, akteur: "GF", sage: () => {},
       setMsgs: (f) => setMsgs((alt) => f(alt === undefined ? msgsRender : alt)) }),
     ANTRAG_META: { urlaub: { label: "Urlaub / Abwesenheit" } },

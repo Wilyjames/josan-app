@@ -7,6 +7,7 @@
 //  Schlüssel, externer Dienst nur hinter Schalter (Standard AUS) ;
 //  ⑤ « Neue Anfragen » nach Baustelle und KW ; ⑥ Schirm und Verdrahtung.
 // ============================================================
+/* global process */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";

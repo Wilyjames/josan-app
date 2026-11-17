@@ -1,3 +1,4 @@
+/* global process */
 // ROUGE VOULU : la recherche du Leitstand Kraftstoff date une Anfrage du jour UTC de `createdAt` ; déposée
 // entre 00:00 et 01:00 (02:00 l'été) heure allemande, elle s'affiche à la VEILLE — à verdir par la correction
 // dans src/modules/kraftstoff/sucheQuellen.js:15 (`tagDe` lit le préfixe AAAA-MM-JJ de la chaîne ISO).

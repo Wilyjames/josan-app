@@ -12,6 +12,7 @@
 //  de « illisible ».
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { parseHM } from "../../../lib/format.js";
 import { quelle } from "../../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 

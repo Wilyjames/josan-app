@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
+// ============================================================
 //  SMART · LOT F — LA PAGE DU DOSSIER DE DÉCISION.
 //  (Concept version 2, §8.)
 //
@@ -555,7 +555,7 @@ export default function DossierSchirm({
  *  qu'au profil que `dossierSichtbar` admet — la liste le filtrait déjà, le lien non. */
 export const DOSSIER_LINK_SCHALTER = "smart:dossier_link_sicht";
 export function dossierLinkGesperrt(akte, profil, karte = null) {
-  let an;
+  let an = false;
   try { const k = karte || readFromKarteA2(); an = !!k && k[DOSSIER_LINK_SCHALTER] === "ein"; } catch { an = false; }
   if (!an || !akte) return false;
   return !dossierSichtbarA2(akte, profil);

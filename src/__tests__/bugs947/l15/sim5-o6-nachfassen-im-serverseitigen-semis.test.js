@@ -20,6 +20,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs";
+import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { SCHREIB_BEREICHE } from "../../../lib/roles.js";

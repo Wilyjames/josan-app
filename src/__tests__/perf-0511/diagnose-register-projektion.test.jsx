@@ -321,7 +321,7 @@ describe("PERF 05.11 · Diagnose — registres projetés au build", () => {
     vi.resetModules();
     vi.doMock("../../diagnose/gate-sweep.json", () => ({ default: G2 }));
     vi.doMock("../../diagnose/seiten-abdeckung.json", () => ({ default: A2 }));
-    let b;
+    let b = "";
     try {   // les mocks défaits même si une attente échoue : rien d'autre dans le fichier ne les voit
       const proj = await import("../../modules/diagnose/registerLaden.js");
       const r = await proj.registerLaden();

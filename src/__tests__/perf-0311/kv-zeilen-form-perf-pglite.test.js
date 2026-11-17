@@ -32,6 +32,7 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
 
+const dom = async (d) => (await q(db, "select to_jsonb(x) j from public.kv_zeilen_domaenen x where domaene = $1", [d]))[0].j;
 async function vergleichen(domaene, wert) {
   const text = JSON.stringify(wert);
   const r = (await q(db, `with d as (select x from public.kv_zeilen_domaenen x where x.domaene = $1),

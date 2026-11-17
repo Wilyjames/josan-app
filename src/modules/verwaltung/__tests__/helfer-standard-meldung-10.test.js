@@ -4,6 +4,7 @@
 //   ② un homme SANS fonction se lit comme Helfer (Verwaltung, plan, Lohn-Sperre) ;
 //   ③ les fiches existantes ne sont PAS réécrites (aucune donnée ne bouge).
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { STANDARD_FUNKTION_CODE, standardFunktion, normFunktion, mitStandardFunktion } from "../../../lib/funktionen.js";
 import { einsatzFunktionen } from "../../datencenter/deckungLage.js";
 import { funktionenVon } from "../logic.js";

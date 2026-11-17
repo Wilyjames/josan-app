@@ -12,6 +12,7 @@ const MIG = path.resolve(process.cwd(), "supabase", "migrations");
 const lies = (f) => fs.readFileSync(path.join(MIG, f), "utf8");
 const block = (src, name) => {
   const i = src.indexOf("create or replace function public." + name + "(");
+  const j = src.indexOf("$$;", src.indexOf("$$", src.indexOf(" as $$", i) + 5) - 2);
   return src.slice(i, src.indexOf("$$;", i + 10) + 3);
 };
 const blockEnd = (src, name) => { // corps plpgsql "end $$;"

@@ -3,6 +3,7 @@
 // table n'est pas lue ; la migration W4 sème le standard du catalogue. Si les
 // deux divergent, l'écran sans table et le serveur ne diraient pas la même
 // chose : ce banc lit chaque appel dans src et compare.
+/* global process */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";

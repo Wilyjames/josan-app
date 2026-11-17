@@ -38,6 +38,7 @@ async function essai(wer, sql, params = []) {
 const lies = async (wer) => { const r = await essai(wer, "select public.app_state_eigen_lesen('state:notation') r"); return r.ok ? r.rows[0].r : r.code; };
 const direkt = async (wer) => { const r = await essai(wer, "select value::text v from public.app_state where key = 'state:notation'"); return r.ok ? (r.rows[0] ? "ganz" : "0rows") : r.code; };
 const PROFILE = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm", "ma"];
+const direktAlle = async () => Object.fromEntries(await Promise.all(PROFILE.map(async (w) => [w, await direkt(w)])));
 const spec = async () => (await db.query("select spec::text s from public.app_state_eigen_spec where grundschluessel = 'state:notation'")).rows[0].s;
 const OHNE_MENU = ["unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb"];
 const GANZ = ["master", "chefin", "teamleiter", "einsatzleiter", "lohn", "qm"];

@@ -1,4 +1,4 @@
-// 28.10.2026 EXT-31 : le banc lit process.cwd() (no-undef, préexistant)
+/* global process */   // 28.10.2026 EXT-31 : le banc lit process.cwd() (no-undef, préexistant)
 // ============================================================
 //  BANC · ABW-CPU-SIGNAL-FANOUT (22.10.2026) — UNE ÉCRITURE NE DEVIENT PAS
 //  N × K LECTURES.

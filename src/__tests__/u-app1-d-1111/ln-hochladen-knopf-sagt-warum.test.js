@@ -3,6 +3,7 @@
 // Rouge sur la prod c074bf6fbd. Les trois autres boutons du même banc sont dans des modules (kraftstoff,
 // material) : FAUTE à leurs propriétaires.
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const APP = quelle().split("\n");

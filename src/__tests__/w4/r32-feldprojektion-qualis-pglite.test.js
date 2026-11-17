@@ -57,7 +57,7 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
     await setzen(db, "state:qualis", Q());
     const r = await aendern(db, "einsatzleiter", "state:qualis", (l) => G.zertAdd(l.map((q) => {
       if (q.id !== "q-bert") return q;
-      const rest = { ...q }; delete rest.deletedAt; delete rest.archiviertGrund; return rest; })));
+      const { deletedAt, archiviertGrund, ...rest } = q; return rest; })));
     ok(r, "einsatzleiter");
     expect((await lesen(db, "state:qualis")).value).toEqual(G.zertAdd(Q()));
   });

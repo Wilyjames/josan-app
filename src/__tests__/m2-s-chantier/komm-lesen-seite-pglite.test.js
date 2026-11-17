@@ -95,7 +95,7 @@ describe("S-KOMM-30 · lectures paginées « …_seite », additives", () => {
         let b = ohneZeit(await ruf(neu, w, s2, p2));
         if (a === null || a?.fehler) { expect(b, `${nom} ${w}`).toEqual(a); tab[nom][w] = a === null ? "null" : a.fehler; continue; }
         expect(b.seite.mehr, `${nom} ${w}`).toBe(false);
-        const rest = { ...b }; delete rest.seite;
+        const { seite: _s, ...rest } = b;
         expect({ ...rest, [liste]: nachId(rest[liste]), ...(rest.vermerke ? { vermerke: nachId(rest.vermerke), reaktionen: nachId(rest.reaktionen) } : {}) }, `${nom} ${w}`)
           .toEqual({ ...a, [liste]: nachId(a[liste]), ...(a.vermerke ? { vermerke: nachId(a.vermerke), reaktionen: nachId(a.reaktionen) } : {}) });
         tab[nom][w] = a[liste].length;

@@ -35,7 +35,7 @@ const FAKE = "https://bank.supabase.co";
 const DIR = process.env.RENDU_DIR || "";
 const warten = (ms) => new Promise((r) => { setTimeout(r, ms); });
 
-let server, browser, db, APP, rest, MA = null, TAG = 0;
+let server, browser, db, APP, rest, MA = null, SCHICHT = null, BAUSTELLE = "", TAG = 0;
 const fremd = [];
 const seitenFehler = [];
 const konsolenFehler = [];   // React journalise ici l'erreur que sa frontière attrape (pas de pageerror)
@@ -78,7 +78,7 @@ beforeAll(async () => {
   let tags;
   ({ db, tags } = await weltBauen({ log: () => {} }));
   MA = JSON.parse((await admin("select value from public.app_state where key = 'app:stammdaten'"))[0].value).mitarbeiter[0];
-  ({ tagIndex: TAG } = await schichtHeute(tags));
+  ({ schichtId: SCHICHT, baustelle: BAUSTELLE, tagIndex: TAG } = await schichtHeute(tags));
   await schalter(null);   // Arbeitszeitregelung ABSENTE = AUS (la prod : « aus »)
   server = http.createServer((req, res) => {
     const p = decodeURIComponent(new URL(req.url, "http://x").pathname);

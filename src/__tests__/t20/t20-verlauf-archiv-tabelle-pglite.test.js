@@ -41,7 +41,7 @@ vi.mock("../../supabase.js", () => ({
 
 const TAG = "state:eventlog_archiv_tag_";
 const ADMIN = "00000000-0000-4000-8000-00000000f201";
-const eintrag = (i, ts) => ({ id: "t20-" + i, ts, domaene: i % 2 ? "planung" : "personal",
+const eintrag = (i, ts, extra = {}) => ({ id: "t20-" + i, ts, domaene: i % 2 ? "planung" : "personal",
   aktion: i % 7 ? "schicht_bestaetigt" : "eintrag_richtiggestellt", akteur: "Rolle " + (i % 5),
   ref: i % 7 ? { tag: i % 7 } : { korrigiert: "t20-" + (i - 1) }, details: { notiz: "Zeile " + i + " ".repeat(400) } });
 const tag = (n) => new Date(Date.UTC(2026, 8, 1) + n * 86400000).toISOString().slice(0, 10);

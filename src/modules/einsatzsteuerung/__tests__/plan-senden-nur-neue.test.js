@@ -12,6 +12,8 @@
 //  observe QUI partirait, sans rien envoyer (elle répond non).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { planSendenLage, planAnAlleSenden, schichtFreigegeben, weltFuerMa } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
 import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)

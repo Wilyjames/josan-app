@@ -34,6 +34,7 @@
 //  qui part. L'entree de ce ref meurt a l'enregistrement.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
 import { quelle } from "../../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const APP = quelle();

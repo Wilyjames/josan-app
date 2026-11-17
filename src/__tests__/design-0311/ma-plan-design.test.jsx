@@ -6,6 +6,9 @@
 //  ② die Regel bleibt : vorbei = nur die Einsatzleitung (Wortlaut unverändert).
 //  ③ Raster Seite/Tage, Strich-Icons statt Emoji, Feuille nur aus Jetons.
 // ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -18,6 +21,7 @@ import { MA_PLAN_FEIN_CSS } from "../../styles/maPlanFein.js";
 import { css } from "../../styles.js";
 import { quelle, appAllein, bisNaechste } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
+const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const APP = quelle();
 const MAPLAN = bisNaechste(APP, "function MaPlan(", "function MaStunden(");   // T36 MaPlan : réécriture déclarée, même tranche/ligne (src/__tests__/_quelle.js)
 

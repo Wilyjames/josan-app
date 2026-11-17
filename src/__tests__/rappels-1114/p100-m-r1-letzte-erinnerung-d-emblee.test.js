@@ -66,6 +66,7 @@ const zeile = async (quelle) => eins(`select an, titel, text, daten, ziel, zurue
 const tagRoh = (status = "") => ["07:00-15:00", "Kunde", "A-1", "", "", "", status];
 const zelle = (gm, maId = "") => ["SAKRA", gm, "", "", ...(maId ? [maId, ""] : [])];
 const A2 = `bestaetigung-erinnerung:${TAG}:m1:2`;
+const A1 = `bestaetigung-erinnerung:${TAG}:m1:1`;
 const B1 = `bestaetigung-erinnerung:${TAG}:m2:1`;
 const B2 = `bestaetigung-erinnerung:${TAG}:m2:2`;
 

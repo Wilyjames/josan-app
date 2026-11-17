@@ -8,6 +8,7 @@
 //  widersprach dem Standard 24, den die Urlaub-Verwaltung nennt.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../../../lib/vertrag.js";
 import { urlaubAnspruchAnzeige } from "../logic.js";
 import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)

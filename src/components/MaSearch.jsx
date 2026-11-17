@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
+// ============================================================
 //  MaSearch — recherche globale CÔTÉ MITARBEITER (mobile-first).
 //  Sources limitées à CE MA (routage strict) : ses Schichten (plan), le
 //  matériel (inventaire + « Mein Material »), ses Anträge, ses fils de chat.

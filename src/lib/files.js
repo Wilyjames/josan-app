@@ -342,6 +342,9 @@ export async function anhangOderOhneNetz(id,f){
 //  c'est-à-dire toujours, pour un Mitarbeiter.
 //  Banc : src/__tests__/lot-g-1111/p002-5-ln-entfernen.test.js
 // ============================================================
+function indexRechtRefus(e){
+  return !!e&&(String(e.code||"")==="42501"||Number(e.status)===403||/Keine Berechtigung|row-level security/i.test(String(e.message||"")));
+}
 
 // ------------------------------------------------------------
 //  BA06-T2 (11.11.2026, terrain M1.ba-06) — DÉPÔT HORS LIGNE.

@@ -17,7 +17,7 @@ describe("FAUTE T30-1 : der leere Plan-Schirm bekommt « Erneut laden »", () =>
     expect(app).toMatch(/import PlanLeerNeuLaden from "\.\.\/components\/PlanLeerNeuLaden\.jsx";/);
   });
   it("der Schirm « Dein Plan ist noch nicht verfügbar » zeichnet es", () => {
-    expect(app).toMatch(/Dein Plan ist noch nicht verfügbar\. Bitte später erneut versuchen\."\)\}<\/div><PlanLeerNeuLaden\/><\/>\}/);
+    expect(app).toMatch(/Dein Plan ist noch nicht verfügbar\. Bitte später erneut versuchen\.\"\)\}<\/div><PlanLeerNeuLaden\/><\/>\}/);
   });
   it("« Abmelden » bleibt, und nichts wurde eingefügt : die Datei hat weiter 22520 Zeilen", () => {
     expect(app).toContain('{onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}');

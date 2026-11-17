@@ -12,6 +12,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
 import KontoUmhaengen from "../../modules/stammdaten/KontoUmhaengen.jsx";
 import { umhaengZiele, umhaengFrage, kontoUmhaengenAusfuehren } from "../../modules/stammdaten/kontoUmhaengen.js";
 import { quelle, appAllein } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)

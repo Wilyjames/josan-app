@@ -1,5 +1,6 @@
 // 09.10.2026 · Stammdaten : rechercher un Mitarbeiter dans la liste.
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { maPasst, suchFalten } from "../maSuche.js";
 import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 

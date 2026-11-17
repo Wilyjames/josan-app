@@ -12,6 +12,7 @@
 //  zero du stock), il la rejoue sur des donnees vraies.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { lagerInventar } from "../modules/material/logic.js";
 import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 

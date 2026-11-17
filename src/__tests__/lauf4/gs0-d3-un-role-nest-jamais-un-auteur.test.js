@@ -34,6 +34,7 @@
 //  d'absorber ce genre de rouge exprès (`banc/pruefer.mjs:124-128`).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const S = await import("../../lib/storage.js");

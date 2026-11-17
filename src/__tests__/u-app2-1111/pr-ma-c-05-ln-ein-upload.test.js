@@ -5,6 +5,7 @@
 // pendant tout le dépôt et rien ne dit « en cours ».
 // Cause : src/legacy/App.jsx `upLn` (≈ l.20516-20531) : aucun verrou entre le choix du fichier et `setLnForm(null)`.
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
 import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const app = quelle();

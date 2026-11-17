@@ -35,12 +35,16 @@
 //  seul possible.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 import { austrittSchichten, austrittOffeneZusagen, leereZeile } from "../logic.js";
 import { emptyBlock, weekEinsaetze, setBestaetigungsTor, setDurchfuehrung } from "../../../lib/woche.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { mitarbeiterEntfernen, austrittsDatum, verwaisteLohnsaetze } from "../../../lib/stammdaten.js";
 import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
+const ICI = dirname(fileURLToPath(import.meta.url));
 const APP = quelle();
 
 // Le témoin de la confirmation KONF2, retiré le 05.09.2026 à l'écran.

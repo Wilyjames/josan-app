@@ -619,7 +619,7 @@ const FREMDE_ABTEILUNG_STATUS = ["offen", "zugewiesen", "in_arbeit", "blockiert"
 export function fremdeAbteilungGesperrt(t, rolle) {
   const r = text(rolle);
   if (!t || !r) return false;
-  let an; try { an = schalterAn(FREMDE_ABTEILUNG_SCHALTER); } catch { an = false; }
+  let an = false; try { an = schalterAn(FREMDE_ABTEILUNG_SCHALTER); } catch { an = false; }
   if (!an) return false;
   return !darfAufgabeMelden(t, r) && !darfAufgabePruefen(t, r);
 }

@@ -10,6 +10,7 @@
 //  ⑤ ein zweiter Lauf legt Entzogenes nicht wieder an.
 //  ROT AUF DER BASIS : die Migration fehlt (readFileSync wirft).
 // ============================================================
+/* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";

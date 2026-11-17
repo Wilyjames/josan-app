@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
+// ============================================================
 //  OfflineLeiste — le bandeau qui dit la vérité sur le réseau.
 //
 //  P8. Une file d'attente invisible est presque aussi mauvaise qu'une perte :
@@ -50,7 +50,6 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [offen, setOffen] = useState(0);
   // T-10 : la file est-elle restée en mémoire (quota plein) ? Relu à chaque nouveau compte, jamais au rendu.
   const [nurSpeicher, setNurSpeicher] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- voulu (T-10) : la file se relit à chaque nouveau compte, jamais au rendu
   useEffect(() => { try { setNurSpeicher(offen > 0 && ausstehendeSchreibungen().some((x) => x && x.nurImSpeicher)); } catch { setNurSpeicher(false); } }, [offen]);
   // n°404-suite : ce qu'une session morte a refusé attend un OK explicite —
   // le bandeau le compte à part et le dit (K-0169 : la saisie repartait seule).

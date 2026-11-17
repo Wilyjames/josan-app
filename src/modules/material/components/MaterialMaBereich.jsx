@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
+// ============================================================
 //  MaterialMaBereich — CÔTÉ MITARBEITER (mobile). Quand un MA prend du matériel
 //  au Lager pour un chantier, il le SCANNE : c'est documenté (qui, quoi, quand,
 //  quelle Baustelle). « Mein Material » liste ce qu'il a pris et doit rapporter

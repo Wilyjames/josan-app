@@ -1,3 +1,4 @@
+/* global process */
 // P013-F6 (parcours 013, 11.11.2026) — le monde de la boot-bank fabriquait, après le passage à l'heure d'hiver (25.10.2026), des
 // semaines dont le « lundi » était le DIMANCHE 23:00 (tag « 08.11-14.11.26 », « Fr 05.11.26 »). Corrigé au LOT H dans
 // scripts/r33/boot-bank/welt.mjs:103 ; ce banc (rouge avant, vert après) le garde.

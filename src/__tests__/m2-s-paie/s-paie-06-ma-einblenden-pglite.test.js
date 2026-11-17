@@ -66,7 +66,7 @@ function triplet(r) {
 
 const ein = async (db, t) => (await db.query("select public.app_state_ma_einblenden($1::jsonb, $2::jsonb, $3::jsonb)::text v", t.map((x) => JSON.stringify(x)))).rows[0].v;
 
-async function welt(mitMig) {
+async function welt(mitMig, nAntraege) {
   const db = await basisAufbauen({ ohne: mitMig ? [] : [MIG] });
   const mas = Array.from({ length: 300 }, (_, i) => ({ id: i === 0 ? "anna-a" : `ma-${i}`, name: i === 0 ? "Anna Arndt" : `Vor${i} Nach${i}`, email: i === 0 ? "ma@df.test" : null }));
   W.mas = mas;

@@ -37,7 +37,7 @@ const S = await import("../../lib/storage.js");
 S.setDemo(true);
 const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const LP = await import("../../lib/lnPapier.js");
-await import("../../lib/dokument/ablage.js");
+const { dokumentAblage } = await import("../../lib/dokument/ablage.js");
 const { getFile } = await import("../../lib/files.js");
 const { postfachLesen, fuerBaustelle } = await import("../../modules/ln/postfach.js");
 const { ALLE_PROFILE } = await import("../../lib/roles.js");

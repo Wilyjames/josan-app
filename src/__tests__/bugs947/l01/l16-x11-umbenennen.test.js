@@ -4,6 +4,7 @@
 //  demandes.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
 import { umbenennenPlan, karteUmhaengen, antraegeUmbenennen, wocheUmbenennen,
   nameGeteilt, personenSchluessel } from "../../../lib/bugs947/umbenennen.js";
 import { wKey } from "../../../modules/bestaetigung/logic.js";

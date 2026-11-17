@@ -6,7 +6,7 @@
 //   MJ4 : state:wa_ohne est dans BACKUP_KEYS (banc voisin interaktion.backup-portee).
 //  Le monde est celui des sondes du relecteur (zz-probe-t9.test.jsx).
 // ============================================================
-process.env.TZ = "Europe/Berlin";
+/* global process */ process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, afterEach } from "vitest";
 import { vi } from "vitest";
 vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));   // D5 (39) : ce banc juge le lot SOUS la clé mae:client (EIN)

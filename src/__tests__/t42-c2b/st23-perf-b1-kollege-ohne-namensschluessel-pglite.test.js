@@ -85,7 +85,7 @@ describe("ST-23 · PERF-B1 : un collègue à clé de nom NULL dans une Schicht d
     expect(neu.split(FILTER).length, "le filtre est à sa place dans PERF-B1").toBe(2);
     const mutant = neu.replace(FILTER, "\n                 group by x.tag)");
     await db.exec(mutant);
-    let tot;
+    let tot = false;
     try {
       const v = JSON.parse(await kurz())[TAG];
       tot = Object.keys(v.t).length !== 1 || !("carl collega" in v.t);
