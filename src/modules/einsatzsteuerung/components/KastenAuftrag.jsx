@@ -29,7 +29,7 @@ import {
   VORLAGEN, AUFTRAGNEHMER, KOPF_FELDER, nachweisNormalisieren, vorlageSetzen, kopfSetzen,
   feldErklaerung,
 } from "../../../lib/nachweis.js";
-import { KOPF_LABEL, vorlageDesKastens } from "../kastenAuftrag.js";
+import { KOPF_LABEL, vorlageDesKastens, kundeWahlVon, SONSTIGES_AUCH_MIT_TYP_SCHALTER } from "../kastenAuftrag.js"; import { schalterAn } from "../../../data/backendFlag.js";
 import { lnwTypAusName } from "../../../lib/kunden.js";
 
 /** 01.10.2026 · Proprietaire : « on doit pouvoir mettre nous meme le kunde...(
@@ -114,7 +114,7 @@ export default function KastenAuftrag({
   // Le choix courant : le gabarit que le NOM donne, sinon « Sonstiges » dès
   // qu'un nom existe (ou que la personne vient de l'ouvrir), sinon rien.
   const typAusName = lnwTypAusName(kunden[0] || "");
-  const kundeWahl = typAusName ? typAusName : ((kunden.length || sonstOffen) ? SONSTIGES : "");
+  const kundeWahl = kundeWahlVon({ typAusName, kundenAnzahl: kunden.length, sonstOffen, sonstiges: SONSTIGES, an: (() => { try { return schalterAn(SONSTIGES_AUCH_MIT_TYP_SCHALTER) === true; } catch { return false; } })() });   // 17.11 : sous kasten:sonstiges_auch_mit_typ, le clic « Sonstiges » l'emporte sur le type du nom
   const kundeSetzen = (wert) => {
     if (lesen || typeof onKundeAendern !== "function") return;
     setFehler("");
