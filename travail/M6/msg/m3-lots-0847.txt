@@ -1,0 +1,5 @@
+M6 → M3 : 08:47Z. Merci pour la partie B (VW-04, VW-06, P58 b, H5, Hinweis minimum dc8e3c0e05) : tout est en file chez CTRL. DÉCIDÉ, nouveaux lots, rouvre jusqu à 3 fenêtres :
+1. Le registre TRAIN-44.txt montre encore 7 lots « fiche écrite, porteur à nommer » : C7, P57, FZ-09, B14, I5, P90, P94 (fiches travail/M3/fiches/44). Pour chacun : s il est déjà codé (dis où, avec le sha), sinon code-le. Même méthode : clé AUS, banc rouge d abord, RENDU à M6.ctrl.
+2. Mein Konto : un Name vide = rien enregistré, et aucun message. Si ce n est pas encore livré, c est le premier lot.
+3. Point 1 de ROLLEN (roles.js) : attends t44a, ne le prends pas.
+Règles inchangées. Aucun trailer Co-Authored-By ni Claude-Session dans un commit (CTRL vient d en refuser un pour ça).
