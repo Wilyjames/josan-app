@@ -41,7 +41,7 @@ describe("HOTFIX 17.11 · la ligne d'une personne dans une carte du Wochenplan",
   it("la marque « nicht gesendet » a sa propre ligne, sous le nom, et ne prend plus la colonne du nom", () => {
     const r = regel(".wm-linien .wm-crow>[data-nicht-gesendet]");
     expect(r, "la règle de la marque").toBeTruthy();
-    expect(r).toContain("grid-column:2/-1");
+    expect(r).toContain("grid-column:1/-1");
     expect(r).toContain("grid-row:2");
     expect(r).toContain("justify-self:start");
   });
@@ -55,5 +55,93 @@ describe("HOTFIX 17.11 · la ligne d'une personne dans une carte du Wochenplan",
     expect(r, "la règle des compléments").toBeTruthy();
     expect(r).toContain("grid-column:3");
     expect(r).toContain("grid-row:1");
+  });
+});
+
+// ============================================================
+//  SUITE DU 17.11 (capture de 09:07, production) — « À LA RACINE ».
+//  Mesuré dans Chromium à 390, 820 et 1440 px, la marque injectée telle que
+//  NichtGesendetMarke la rend :
+//   · 390 px, vue du jour : le nom tombait de 209–260 px à 43–75 px. Là, et là
+//     seulement, le nom peut revenir à la ligne (`white-space:normal`,
+//     `overflow-wrap:break-word`, styles/wochenplan.js) dans une colonne
+//     `minmax(0,1fr)` SANS PLANCHER : c'est ce couple qui le cassait lettre par
+//     lettre. La colonne du nom reçoit un plancher : plus aucun enfant, présent
+//     ou à venir, ne peut l'écraser.
+//   · 820 et 1440 px, vue de la semaine : le nom tombait à 0 px ; avec la règle
+//     il garde sa largeur (23–60 px et 68–105 px, celle d'une ligne sans marque).
+//     Dans ces cartes de 88 à 133 px la marque faisait une grosse pastille
+//     centrée et coupait « ÄNDERU/NG » : elle prend toute la largeur de la ligne
+//     (sous la fonction aussi) et devient une étiquette compacte, alignée à gauche.
+//   · LE FRÈRE : la table du Kasten (« Abgerechnet als »). Le champ du nom n'y
+//     est pas comprimé (160 → 160 px), mais au téléphone la marque, en ligne et
+//     sans retour, était coupée au bord de la cellule (168 px) : elle revient
+//     à la ligne dans sa cellule.
+// ============================================================
+const WP = lesen("src/styles/wochenplan.js");
+//  Le sélecteur porte `${T}` (la vue du jour, gabarit du fichier) : la fin de la règle se cherche APRÈS le sélecteur.
+const regelWp = (selektor) => {
+  const i = WP.indexOf(selektor + "{");
+  return i < 0 ? null : WP.slice(i + selektor.length + 1, WP.indexOf("}", i + selektor.length));
+};
+
+describe("HOTFIX 17.11 · à la racine : le nom ne peut plus se casser lettre par lettre", () => {
+  it("vue du jour : le nom y revient toujours à la ligne — c'est là qu'il lui faut un plancher", () => {
+    const r = regelWp(".wm ${T} .wm-crow b");
+    expect(r).toContain("white-space:normal");
+    expect(r).toContain("overflow-wrap:break-word");
+  });
+  it("vue du jour : la colonne du nom a un plancher, plus jamais minmax(0,…)", () => {
+    const kopf = ".wm ${T} .wm-crow{grid-template-columns:";
+    const i = WP.indexOf(kopf);
+    expect(i, "la grille de la vue du jour").toBeGreaterThan(-1);
+    const r = WP.slice(i + kopf.length - "grid-template-columns:".length, WP.indexOf("}", i + kopf.length));
+    expect(r).toContain("grid-template-columns:minmax(18px,max-content) minmax(min(12ch,60%),1fr) auto");
+    expect(r).not.toContain("minmax(0,");
+  });
+  it("vue du jour : la marque reste sous le NOM (pas sous la fonction)", () => {
+    const r = regelWp(".wm ${T} .wm-crow>[data-nicht-gesendet]");
+    expect(r, "la règle de la marque dans la vue du jour").toBeTruthy();
+    expect(r).toContain("grid-column:2/-1");
+  });
+  it("vue de la semaine : la marque est une étiquette compacte, alignée à gauche", () => {
+    const r = regel(".wm-linien .wm-crow>[data-nicht-gesendet]");
+    expect(r).toContain("text-align:left");
+    expect(r).toContain("padding:1px 6px");
+    expect(r).toContain("border-radius:8px");
+  });
+  it("aucune ligne sans marque ne change : la grille de base est intacte et le nom garde nowrap + ellipse hors vue du jour", () => {
+    expect(regel(".wm-linien .wm-crow")).toContain("white-space:nowrap");
+    expect(regel(".wm-linien .wm-crow b")).toContain("text-overflow:ellipsis");
+  });
+});
+
+describe("HOTFIX 17.11 · le frère : la marque dans la table du Kasten", () => {
+  it("le Kasten peint toujours la marque dans les jetons de « Abgerechnet als »", () => {
+    expect(APP).toContain("chips={<><NichtGesendetMarke grund={ngS}/>");
+  });
+  it("la marque revient à la ligne dans sa cellule au lieu d'être coupée au bord", () => {
+    //  Mesuré : `.dispo-plan .k2-team .wchip{white-space:nowrap}` (0,3,0) battait une règle `.k2-team td […]` (0,2,1) —
+    //  la marque restait coupée. Le sélecteur porte donc `.dispo-plan` : (0,3,1).
+    const r = regel(".dispo-plan .k2-team td [data-nicht-gesendet]");
+    expect(r, "la règle de la marque dans le Kasten, assez forte pour battre le nowrap des jetons").toBeTruthy();
+    expect(lesen("src/styles/refonte/dispo.js")).toContain(".dispo-plan .k2-team .wchip{white-space:nowrap}");
+    expect(r).toContain("display:inline-block");
+    expect(r).toContain("white-space:normal");
+    expect(r).toContain("max-width:calc(100% - 6px)");
+  });
+  it("la marque est toujours rendue avec l'attribut que ces règles visent", () => {
+    const M = lesen("src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx");
+    expect(M).toContain('className="wchip amber" data-nicht-gesendet={grund}');
+    expect(M).toContain('className="wchip red" data-nicht-gesendet="ohneAkte"');
+  });
+});
+
+describe("HOTFIX 17.11 · garde-fous de la maison", () => {
+  it("styles.js reste neutre en lignes (21 440)", () => {
+    expect(STYLE.split("\n").length - 1).toBe(21440);
+  });
+  it("styles/wochenplan.js reste neutre en lignes (288)", () => {
+    expect(WP.split("\n").length - 1).toBe(288);
   });
 });
