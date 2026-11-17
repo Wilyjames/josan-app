@@ -2394,9 +2394,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "21:27Z",
-   "preuve": "788bb2dd00 prod 21:27:45Z ; carte 885 puis kraftstoff chrono an 886 9ba1f1fea808 = attendu CTRL",
+   "etat": "FAIT",
+   "heure": "2026-11-17T21:52:09Z",
+   "preuve": "788bb2dd00 prod 21:27:45Z ; carte 885 puis kraftstoff chrono an 886 9ba1f1fea808 = attendu",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2405,12 +2405,12 @@
    "phase": "HF",
    "quoi": "hf/1125e : rattrapage train 44 + Kraftstoff chronologique (72bf) + recalage kontrollen",
    "qui": "ASM",
-   "controle": "CTRL"
+   "controle": "CTRL cmp IDENTIQUE 21:29Z"
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "21:45Z",
+   "etat": "FAIT",
+   "heure": "2026-11-17T21:52:09Z",
    "preuve": "6dec7195ca prod 21:45:53Z ; migration A2 (seule lnAbgleichRegeln) ; carte 886 inchangée ; clés neuves AUS",
    "prevu": "",
    "attendu": "",
@@ -2420,7 +2420,7 @@
    "phase": "HF",
    "quoi": "hf/1126 : LOHN (C3→2305, d407, A2, C2 bulletin, A1 fond), fz-bedarf cdad, PROJ jusqu à 6c10 + Sipla 5c9d, HF22 LN drehen (→8fdb), HF13 b5a3+d18b, 7 fiches de faits",
    "qui": "ASM",
-   "controle": "CTRL"
+   "controle": "CTRL CONFORME 21:28Z (réserve App.jsx) ; M5 CONFORME paie"
   },
   {
    "apres": [],
