@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-17T13:01:43.757Z",
+ "erzeugtAm": "2026-11-17T13:14:14.493Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -125128,7 +125128,7 @@
    "ecrans": [
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 639,
+     "zeile": 641,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
@@ -125165,7 +125165,7 @@
    "ecrans": [
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 635,
+     "zeile": 637,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
@@ -125202,7 +125202,7 @@
    "ecrans": [
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 648,
+     "zeile": 650,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
@@ -125218,7 +125218,7 @@
     },
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 662,
+     "zeile": 664,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
@@ -125234,7 +125234,7 @@
     },
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 669,
+     "zeile": 671,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
@@ -125271,7 +125271,7 @@
    "ecrans": [
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 653,
+     "zeile": 655,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
