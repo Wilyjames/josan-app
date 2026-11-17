@@ -25,7 +25,7 @@ const Q_VERSIONEN = Object.freeze({ queryKey: ["lohn-einstellungen"], queryFn: (
 const Q_ABSCHLUSS = Object.freeze({ queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
 const monatDe = (m) => (m ? `${m.slice(5, 7)}.${m.slice(0, 4)}` : "—");
 const euroDe = (x) => `${(+x || 0).toFixed(2).replace(".", ",")} €`;
-const wertDe = (e, w) => (e.typ === "schalter" ? (w ? tt("an") : tt("aus")) : `${String(w).replace(".", ",")}${e.typ === "euro" ? " €" : e.typ === "stunden" ? " h" : e.typ === "minuten" ? " min" : ""}`);
+const wertDe = (e, w) => (e.typ === "schalter" ? (w ? tt("an") : tt("aus")) : `${String(w).replace(".", ",")}${e.typ === "euro" ? " €" : e.typ === "stunden" ? " h" : e.typ === "minuten" ? " min" : e.typ === "tage" ? " " + tt("Tage") : ""}`);   /* P1 P54 (c) : l'unité des deux réglages de congés */
 
 function quelleVon(e, versionen, monat) {
   if (e.art === "entschieden") return { text: tt("Entschieden 14.11."), klasse: "wchip" };   // P1 P49 : Entscheidungen des Inhabers (Katalog ENTSCHEIDUNG)
