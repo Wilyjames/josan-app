@@ -22,6 +22,7 @@ import { tt } from "../../../i18n.js";
 import { berlinZeit, heuteIso } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { planBezuege } from "../planBezug.js";
 
 export const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "Zur Prüfung", geprueft: "Geprüft", exportiert: "Exportiert" };
 export const ZUSTAND_CHIP = { entwurf: "kf-chip grau", zur_pruefung: "kf-chip orange", geprueft: "kf-chip gruen", exportiert: "kf-chip gruen" };
@@ -35,6 +36,7 @@ export const GUELTIG = Object.freeze({
 });
 const ZUSTAND_RANG = { entwurf: 0, zur_pruefung: 1, geprueft: 2, exportiert: 3 };
 const LOESCH_WORT = "LÖSCHEN";
+const OHNE_BEZUG = Object.freeze({ zu: [], von: [] });
 
 /** « 09.03.2026 » → « 2026-03-09 », ou null. */
 export function tagIso(z) {
@@ -116,6 +118,7 @@ const zeitraum = (z) => (z.gueltigVon && z.gueltigBis ? `${z.gueltigVon.datum} �
  * @param {boolean}  [p.nurLesen]      ni supprimer, ni dupliquer, ni refaire
  */
 export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, onDuplizieren, onNeuAufbauen, nurLesen }) {
+  const bezuege = useMemo(() => planBezuege(zeilen), [zeilen]);
   const [suche, setSuche] = useState("");
   const [zustand, setZustand] = useState("alle");
   const [sortierung, setSortierung] = useState("geaendert");
@@ -123,6 +126,7 @@ export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, o
 
   return (
     <section className="sec" data-anker="projektierung-liste">
+      {/* les plans qui vont ensemble : le plan de Feste Absperrung cite en 1.7 le plan des travaux (planBezug.js) */}
       <div className="sec-h"><span className="sec-n">🗃️</span><span className="sec-t">{tt("GESPEICHERTE PROJEKTIERUNGEN")} ({sicht.gesamt})</span>
         {!nurLesen && onNeuAufbauen && <div className="sec-act no-print">
           <button className="btn-ghost sm" data-anker="projektierung-liste-neu-aufbauen" title={tt("Die Liste wird aus den gespeicherten Dossiers neu erstellt.")} onClick={() => onNeuAufbauen()}>{tt("Liste neu aufbauen")}</button></div>}</div>
@@ -145,7 +149,13 @@ export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, o
             <th>{tt("Planer")}</th><th>{tt("Planprüfer")}</th><th>{tt("Geändert")}</th><th className="no-print" /></tr></thead>
             <tbody>{sicht.zeilen.map((z) => { const offen = aktivId === z.id; return (
               <tr key={z.id} data-anker={`projektierung-liste-zeile-${z.id}`}>
-                <td className="b">{z.nummer}{z.lesung > 1 && <div className="fns">{tt("Lesung")} <span className="tnum">{z.lesung}</span></div>}{z.betra && <div className="fns">{tt("Betra")} {z.betra}</div>}</td>
+                <td className="b">{z.nummer}{z.lesung > 1 && <div className="fns">{tt("Lesung")} <span className="tnum">{z.lesung}</span></div>}{z.betra && <div className="fns">{tt("Betra")} {z.betra}</div>}
+                  {(bezuege.get(z.id) || OHNE_BEZUG).zu.map((b) => (
+                    <div key={`zu-${b.nummer}`} className="fns" data-anker={`projektierung-liste-bezug-${z.id}`}>{tt("gehört zu")}{" "}
+                      {b.id && onOeffnen ? <button className="linkbtn" data-anker={`projektierung-liste-bezug-oeffnen-${z.id}`} onClick={() => onOeffnen({ id: b.id })}>{b.nummer}</button> : <span className="tnum">{b.nummer}</span>}</div>))}
+                  {(bezuege.get(z.id) || OHNE_BEZUG).von.map((b) => (
+                    <div key={`von-${b.id}`} className="fns" data-anker={`projektierung-liste-zugehoerig-${z.id}`}>{tt("zugehörig")}{" "}
+                      {onOeffnen ? <button className="linkbtn" data-anker={`projektierung-liste-zugehoerig-oeffnen-${z.id}`} onClick={() => onOeffnen({ id: b.id })}>{b.nummer}</button> : <span className="tnum">{b.nummer}</span>}</div>))}</td>
                 <td>{z.betriebsstelle || z.strecke || "—"}{z.betriebsstelle && z.strecke && <div className="fns">{z.strecke}</div>}</td>
                 <td><span className="tnum">{zeitraum(z)}</span><div><span className={z.gueltig.chip}>{tt(z.gueltig.wort)}</span></div></td>
                 <td><span className={ZUSTAND_CHIP[z.zustand] || "kf-chip grau"}>{tt(ZUSTAND_WORT[z.zustand] || "Entwurf")}</span></td>
