@@ -75,7 +75,7 @@ export const lohnPruefRegelnMitStandard = (r) => ({ ...LOHN_PRUEF_REGELN_STANDAR
 export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
   statusMap = null, sd = null } = {}) {
   const h2 = (min) => Math.round(((+min || 0) / 60) * 100) / 100;
-  return (res.rows || []).map((r) => {
+  const zeilen = (res.rows || []).map((r) => {
     // n°321 : le nom d'une avance ou d'un ticket carburant est SAISI ; celui
     // de la ligne de paie vient de la cellule du plan. La branche par `maId`
     // ne rattrape rien quand l'objet n'en porte pas — et le Prüfassistent est
@@ -182,7 +182,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       unbezahlteAbwesenheit: Object.values(r.katJe || {}).filter((k) => k && k.bezahlt === false && +k.stunden > 0)
         .map((k) => k.kuerzel || ""),
     };
-  });
+  }); if (res.abgelehntMitIst) Object.defineProperty(zeilen, "abgelehntMitIst", { value: res.abgelehntMitIst, enumerable: false }); return zeilen;   // 17.11 (M6) : für die Meldung « abgelehnt, aber Istzeit freigegeben »
 }
 
 /** Ce qui doit EMPÊCHER de fermer un mois : les anomalies graves, plus les
@@ -400,7 +400,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
         // c'est le Zusatz de S08 : la ligne doit nommer SON homme (05.09).
         { view: "loehne", name: clean(z.name) });
   }
-  const rang = { hoch: 0, mittel: 1, niedrig: 2 };
+  const rang = { hoch: 0, mittel: 1, niedrig: 2 }; for (const x of (zeilen && zeilen.abgelehntMitIst) || []) out.push({ maId: x.maId || null, name: clean(x.name), typ: "abgelehnt_mit_istzeit", schwere: "mittel", text: `${x.datum}: Schicht abgelehnt, aber Istzeit freigegeben — bitte entscheiden`, ziel: x.weekTag ? { view: "unbest", weekTag: x.weekTag } : { view: "unbest" } });   // 17.11 (M6) : die Ablehnung gewinnt, der Lohn entscheidet
   return out.sort((a, b) => (rang[a.schwere] - rang[b.schwere])
     || String(a.name).localeCompare(String(b.name), "de"));
 }
@@ -510,7 +510,7 @@ export function lohnErklaerung({ grundlohn = 0, zulagen = [], zuschlagProzent = 
  *  responsable »). Le Mitarbeiter n'est pas un profil Dispo : il se nomme
  *  par son mot, et l'écran le traduit. */
 export const PRUEF_URSACHE = Object.freeze({
-  nicht_bestaetigt: { satz: "Schichten nicht bestätigt", verantwortlich: ["einsatzleiter", "mitarbeiter"] },
+  nicht_bestaetigt: { satz: "Schichten nicht bestätigt", verantwortlich: ["einsatzleiter", "mitarbeiter"] }, abgelehnt_mit_istzeit: { satz: "Schicht abgelehnt, aber Istzeit freigegeben", verantwortlich: ["lohn", "einsatzleiter"] },
   stunden_ohne_durchfuehrung: { satz: "Stunden ohne Durchführung", verantwortlich: ["einsatzleiter", "mitarbeiter"] },
   abwesend_mit_stunden: { satz: "Abwesend und trotzdem Stunden", verantwortlich: ["einsatzleiter", "verwaltung"] },
   doppelte_stunden: { satz: "Doppelte Stunden am selben Tag", verantwortlich: ["einsatzleiter"] },
