@@ -6,7 +6,7 @@ Personnes et montants **inventés** ; ne noter dans le bus que des écarts et de
 ## 0. Préparation (une fois)
 
 Mois d'essai : **octobre 2026** (les règles NZ et FZ valent dès le 01.10.2026 ; le 03.10 est un férié national, un samedi). Témoin : **septembre 2026**.
-Vérifier d'abord : les onze clés ci-dessous sont **absentes** de `read_from` ; octobre et septembre ne sont pas clos (Lohn-Monat et Büro).
+Vérifier d'abord : les quatorze clés ci-dessous sont **absentes** de `read_from` ; octobre et septembre ne sont pas clos (Lohn-Monat et Büro).
 Noter l'état de `lohn:feiertag_stundengenau`, `lohn:entscheide_1111_nz6h`, `lohn:einstellungen` (attendus comme en prod : an / an / ein).
 
 Créer par l'app (Stammdaten, Planung, Anträge, Lohn › Büro) :
@@ -23,11 +23,15 @@ Créer par l'app (Stammdaten, Planung, Anträge, Lohn › Büro) :
 | P8 | « Probe Teilurlaub » | Teilzeit, chantier | 20 €/h | décembre 2026 : Urlaub accordé 21.–31.12 (le ven. 25.12 est férié) ; le même cas avec un Minijob (P8b) |
 | P9 | « Probe Offen » | Vollzeit, chantier | 20 €/h | Schicht lun. 26.10 07:00–15:00, **jamais bestätigt**, Durchführung laissée ouverte ; Istzeit 07:00–15:30 **libérée** |
 | P9b | « Probe Gemeldet » | Vollzeit, chantier | 20 €/h | même Schicht, jamais bestätigt ; Istzeit seulement **annoncée** (non libérée) |
+| P9c | « Probe Refus » | Vollzeit, chantier | 20 €/h | même Schicht du 26.10, **refusée** par le Mitarbeiter (motif) ; Istzeit 07:00–15:30 **libérée** |
+| P11 | « Probe Abrechnung » | Vollzeit, chantier | 20 €/h | Schicht mer. 28.10 07:00–15:00, jamais bestätigt, **sans Istzeit** ; décompte du Lohn-Manager de 480 min |
+| P12 | « Probe Fenster » | Vollzeit, chantier | 20 €/h | Schicht de nuit sam. 24.10 22:00–06:00, bestätigt ; relevé Ist 14:00–22:00 **non libéré** ; décompte du Lohn-Manager de 450 min |
+| P13 | « Probe Abzug » | Vollzeit, chantier | 20 €/h | octobre : une retenue Fuhrpark **confirmée** par le Lohn ; puis un Vorschuss à couper sur octobre |
 | P10 | « Probe Schritt » | Vollzeit, chantier | 20 €/h | Schicht mar. 27.10 07:00–15:00, jamais bestätigt, Durchführung ouverte, **sans Istzeit au départ** |
 | P10b | « Probe Abgelehnt » | Vollzeit, chantier | 20 €/h | Schicht mar. 27.10, **refusée** par le Mitarbeiter (motif), sans Istzeit au départ |
 | P6 | « Probe AZK » | Vollzeit, chantier, AZK | 20 €/h | septembre : une Schicht dont un Zeitbefund change les heures ; octobre : une Schicht ordinaire |
 
-Toutes les Schichten : bestätigt (la paie ne compte que celles-là), **sauf P9, P9b, P10, P10b**. Vérifier que `state:lohnkonfig` porte bien « nur bestätigt » au staging, comme en prod. Faire une **Sicherung** (export) du staging : c'est le point de retour.
+Toutes les Schichten : bestätigt (la paie ne compte que celles-là), **sauf P9, P9b, P9c, P10, P10b, P11**. Vérifier que `state:lohnkonfig` porte bien « nur bestätigt » au staging, comme en prod. Faire une **Sicherung** (export) du staging : c'est le point de retour.
 
 ## 1. Relevé « avant » (toutes clés AUS)
 
@@ -76,13 +80,28 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 ### 2.5c `lohn:feiertag_im_urlaub_1117` (B3 : un férié dans un congé est un Feiertag) — mois d'essai : décembre 2026
 - P8 (Teilzeit) : Urlaub de décembre **9 jours → 8 jours** (= le compte de congés) ; le 25.12 devient **Feiertag** ; heures et euros du mois **inchangés**.
 - P8b (Minijob) : même règle, même argent.
+- Lohnausfallprinzip : les heures du Feiertag = les heures que l'app compte pour le jour d'absence de cette personne (son Soll/Tag), à son taux.
 - Export DATEV : la ligne du 25.12 passe de la Lohnart Urlaub à la Lohnart Feiertag. Un Vollzeit avec le même congé : identique avant/après.
 
 ### 2.5d `lohn:ist_gilt_bestaetigt_1117` (lecture : l'Istzeit libérée vaut confirmation)
 - P9 : Lohn-Monat **absent → présent**, payé aux heures de l'Istzeit ; Nachweis et AZK le portent ; le Prüfassistent ne réclame plus sa Bestätigung.
 - P9b (Istzeit non libérée) et P10 (sans Istzeit) : **toujours absents**.
+- **P9c (refusée par le Mitarbeiter, Istzeit libérée) : reste refusée et hors paie** — le refus d'un humain gagne. Le Prüfassistent affiche « Schicht abgelehnt, aber Istzeit freigegeben » (gravité moyenne) ; la Bestätigung montre toujours le refus et son motif. Corriger le refus par l'app (Einsatzleitung) → P9c entre dans la paie ; l'alerte disparaît.
 - Les écrans Bestätigung et Durchführung montrent encore « offen » pour P9 : normal, ce lot n'écrit rien.
 - Relever la somme du Lohn-Monat d'octobre avant/après : l'écart = P9 seul. En production l'écart sera grand (toutes les Schichten à Istzeit libérée entrent) : le relever mois par mois avant d'allumer.
+
+### 2.5d-bis `lohn:abrechnung_gilt_bestaetigt_1117` (C4 : le décompte du Lohn-Manager vaut confirmation)
+- P11 : Lohn-Monat **absent → présent**, payé 480 min (160 €).
+- Une Schicht refusée avec un décompte : reste hors paie, signalée au Prüfassistent comme P9c.
+- Reprendre le décompte par l'app : P11 ressort de la paie.
+
+### 2.5d-ter `lohn:abrechnung_fenster_nur_ok_1117` (C1 : les Zuschläge d'un décompte suivent la proposition)
+- P12 : minutes payées 450 avant et après ; **NZ / SZ : ceux de l'après-midi 14:00–22:00 → ceux du plan 22:00–06:00**.
+- Libérer le relevé : les Zuschläge suivent alors le relevé libéré (comme avant).
+
+### 2.5d-quater `lohn:abzug_verfuegbar_alles_1117` (D2 : le plafond d'une retenue)
+- P13, Lohn › Lohnabzüge, Vorschuss à couper sur octobre : « verfügbar » **Brutto → Brutto − retenue Fuhrpark confirmée**. Couper le Vorschuss au plafond : Auszahlung d'octobre ≥ 0.
+- Le calcul du Lohn-Monat lui-même : inchangé.
 
 ### 2.5e `lohn:ist_schritte_schreiben_1117` (écriture : la saisie du Lohn rattrape les étapes) — session du rôle **Lohn**
 - P10 : dans Lohn, poser et **libérer** l'Istzeit 07:00–15:30 → la Bestätigung passe à « bestätigt » (en procuration, au nom de la personne du Lohn), la Durchführung à « durchgeführt » ; Verlauf : deux lignes avec le motif « durch Lohnbuchhaltung (Istzeit) ».
@@ -100,7 +119,7 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 
 1. P1–P6 : chaque valeur = relevé « avant » + les seuls écarts listés en 2.1–2.6.
 2. Une personne inventée **sans aucun cas** (Vollzeit, postes de jour, ni férié ni Urlaub) : identique au centime avant/après.
-3. Export DATEV d'octobre : mêmes lignes qu'avant, sauf NZ (P1), FZ (P2, P2c), Urlaub (P3, P5, P8), UP (P4), la seconde ligne de P7, les lignes de P9 et P10.
+3. Export DATEV d'octobre : mêmes lignes qu'avant, sauf NZ (P1), FZ (P2, P2c), Urlaub (P3, P5, P8), UP (P4), la seconde ligne de P7, les lignes de P9, P10, P11, les Zuschläge de P12.
 4. Lohnbuch (Dokumentation) = écran Lohn-Monat pour P1–P4.
 5. Recharger avec un second navigateur : mêmes chiffres (la clé est lue à l'ouverture).
 
