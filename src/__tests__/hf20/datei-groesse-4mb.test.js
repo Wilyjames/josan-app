@@ -58,3 +58,17 @@ describe("HF20 · la taille acceptée à l'upload", () => {
     expect(readFileSync(new URL("../../../docs/schalter/datei-groesse-4mb.md", import.meta.url), "utf8")).toContain("datei:groesse_4mb");
   });
 });
+
+describe("HF20 · le sous-titre de « LOHNABRECHNUNG HOCHLADEN » dit la borne en vigueur", () => {
+  const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+  const ZEILE = APP.split("\n").find((z) => z.includes('t="LOHNABRECHNUNG HOCHLADEN"'));
+  it("clé éteinte : le texte d'hier reste l'attribut, à l'identique", () => {
+    expect(ZEILE).toContain('sub="PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil."');
+  });
+  it("clé allumée : « max. ~4 MB », posé seulement quand la borne de prepFile est la grande", () => {
+    expect(ZEILE).toContain('{...(dateiDataUrlMax()>DATEI_DATA_URL_MAX?{sub:"PDF oder Foto (max. ~4 MB). Der Mitarbeiter sieht sie sofort in seinem Profil."}:{})}');
+    expect(APP).toMatch(/import \{[^}]*\bdateiDataUrlMax, DATEI_DATA_URL_MAX \} from "\.\.\/lib\/files\.js";/);
+    aus(); expect(dateiDataUrlMax() > DATEI_DATA_URL_MAX).toBe(false);
+    an(); expect(dateiDataUrlMax() > DATEI_DATA_URL_MAX).toBe(true);
+  });
+});
