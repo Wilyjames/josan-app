@@ -21,7 +21,7 @@
 // ============================================================
 import { normSd } from "../../lib/lohn.js";
 import { unpackWeek } from "../../lib/woche.js";
-import { lohnEinsaetzeAus, lohnMonatKonfig } from "./lohnMonatQuelle.js"; import { statusMapMitIst } from "./istGilt.js";
+import { lohnEinsaetzeAus, lohnMonatKonfig } from "./lohnMonatQuelle.js"; import { statusMapMitIst, statusMapMitAbrechnung } from "./istGilt.js";
 import { berechneLohnMonat, statusMapAlle, zaehltMit } from "./logic.js";
 import { kategorienAusDaten } from "./nachweis.js";
 import { azkAuszahlungJeMa } from "./azkAuszahlungMonat.js";
@@ -45,7 +45,7 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null, bueroBezahlt = nul
   const data = { weeks, stammdaten: sd };
   const einsaetze = lohnEinsaetzeAus(data).map((e) => ({ ...e }));
   const konfig = lohnMonatKonfig(keys["state:lohnkonfig"] || {}, heute);
-  const statusMap = konfig.nurBestaetigt ? statusMapMitIst(statusMapAlle(data, keys["state:conf"] || {}, keys["state:conf2"] || {}), keys["state:ist"] || {}) : null;   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
+  const statusMap = konfig.nurBestaetigt ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, keys["state:conf"] || {}, keys["state:conf2"] || {}), keys["state:ist"] || {}), keys["state:zeitbefunde"] || {}) : null;   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
   const ist = keys["state:ist"] || {};
   const antraege = keys["state:antraege"] || [];
   const vw = keys["state:verwaltung"] || {};

@@ -10,7 +10,7 @@
 import { useMemo } from "react";
 import { zaehltMit } from "../lohn/logic.js";
 import { useLohnKonfig } from "../lohn/hooks.js";
-import { lohnMonatKonfig, useLohnStatusMap } from "../lohn/lohnMonatQuelle.js"; import { statusMapMitIst } from "../lohn/istGilt.js";
+import { lohnMonatKonfig, useLohnStatusMap } from "../lohn/lohnMonatQuelle.js"; import { statusMapMitIst, statusMapMitAbrechnung } from "../lohn/istGilt.js";
 
 /** Pur : la porte de la paie pour une Konfig et une carte de statuts. */
 export function lohnPforte(konfig, statusMap) {
@@ -47,7 +47,7 @@ export async function lohnQuellenLesen(lesen, data, { heute = undefined } = {}) 
   try {
     const konfig = lohnMonatKonfig(await lohnRepository.konfig(), heute);
     if (!konfig.nurBestaetigt) lohnZaehlt = lohnPforte(konfig, null);
-    else if (conf !== undefined && conf2 !== undefined) lohnZaehlt = lohnPforte(konfig, statusMapMitIst(statusMapAlle(data, conf || {}, conf2 || {}), ist));   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
+    else if (conf !== undefined && conf2 !== undefined) lohnZaehlt = lohnPforte(konfig, statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, conf || {}, conf2 || {}), ist), zeitbefunde));   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
   } catch { lohnZaehlt = null; }
   return { befund, lohnZaehlt };
 }
