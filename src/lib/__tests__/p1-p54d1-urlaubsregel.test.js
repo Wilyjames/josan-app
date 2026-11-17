@@ -292,6 +292,22 @@ describe("P1 P54 (d1) · Ⓣ delta M5 (1) : l'ANNÉE DU COMPTE arrive aux lecteu
     expect(rest(2026).wert, "le compte de 2026, lu en 2027 : douze, pas quatorze").toBe(12);
     expect(rest(2027).wert, "le compte de 2027 : quatorze").toBe(14);
   });
+  it("CORRECTION M5 (1gag) : la liste des absences garde la LIGNE D'HIER sous la clé éteinte", () => {
+    //  `verwaltung:urlaub_saisie_fest` vaut « ein » en PROD. Si ce lecteur
+    //  passait à `…Fest` sans clé, la colonne « reste de congés » changerait
+    //  DÈS LE DÉPLOIEMENT, la clé du lot éteinte. Tout comportement neuf est
+    //  derrière une clé AUS : l'écart d'hier (liste des absences ≠ Verwaltung)
+    //  reste donc, et il est nommé au DIAG — il n'est pas corrigé sous AUS.
+    SAISIE_FEST_EIN();
+    const ma = { id: "ma-1", name: "MA-Test", vertrag: "teilzeit_80", urlaubTage: null };
+    const rest = (n = new Date("2026-11-17T12:00:00Z")) => resturlaubJeName({ mitarbeiter: [ma], now: n,
+      urlaubKonto: { "ma-1": { jahr: 2026, anspruch: "", genommen: 0, uebertrag: 0 } } }).get("MA-Test");
+    expect(rest().wert, "ÉTEINT : le défaut du contrat, comme hier — PAS « nicht erfasst »").toBe(12);
+    LES_DEUX();
+    expect(rest().wert, "ALLUMÉ : la porte …Fest, comme les huit autres lecteurs").toBe(12);
+    lohnEinstellungenAnwenden([V(URLAUB_TEILZEIT_SCHLUESSEL, 14)]);
+    expect(rest().wert, "et la règle s'applique").toBe(14);
+  });
   it("sous la clé ÉTEINTE, l'année ne change rien", () => {
     SAISIE_FEST_EIN(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14, "2027-01"));
     expect(urlaubAnspruchStandardFest(teilzeit(), 2027), "« nicht erfasst », comme la prod d'aujourd'hui").toBe(null);
