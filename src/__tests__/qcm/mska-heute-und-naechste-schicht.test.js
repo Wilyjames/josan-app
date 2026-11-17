@@ -202,7 +202,12 @@ describe("MSK.A ④ die Schale zeigt sie, die App schreibt sie", () => {
     // qu'avec l'interrupteur `ma:heute_karte` (AUS par défaut).
     expect(zeile).toContain("const maHeuteKonto=(nurLesen||viewAs)?null:kontoAktuell()");
     expect(zeile).toContain("if(!maHeuteKonto||!maHeuteAn)return");
-    expect(zeile).toContain("kastenKarte(HEUTE_KARTE_SCHALTER)===\"an\"");
+    // ACTE DE REGISTRE 17.11.2026 (M6, DIAG) : l'ancienne attente figeait le DÉFAUT — `kastenKarte(CLÉ)` (alias de
+    // readFromKarte, qui ne prend AUCUN argument et rend la carte entière) n'était jamais "an" : la clé ne pouvait
+    // pas s'allumer. Même attente sur la forme corrigée ; plus strict : l'ancienne forme a disparu.
+    // Preuve qu'elle s'allume : src/__tests__/ma-karte-lesefehler-1117/.
+    expect(zeile).toContain("(kastenKarte()||{})[HEUTE_KARTE_SCHALTER]===\"an\"");
+    expect(zeile).not.toContain("kastenKarte(HEUTE_KARTE_SCHALTER)");
   });
 
   it("das Konto der Karte ist das ANGEMELDETE, aus der einen Quelle (s'allume quand M4 a posé la ligne)", () => {
