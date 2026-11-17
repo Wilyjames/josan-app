@@ -1,6 +1,6 @@
 // ============================================================
 //  17.11.2026 — LE MOTIF D'UN ANTRAG reste à son auteur et à qui le décide (décision de M6).
-//  SERVEUR. Migration 20261117100000 (spec de state:antraege + jetons antraege.motiv_urlaub / _sonstige).
+//  SERVEUR. Migration 20261118090000 (spec de state:antraege + jetons antraege.motiv_urlaub / _sonstige).
 //  Lecture réelle (sGet) et écriture réelle (sSet, Zeiterfassung) contre PGlite, sous la session
 //  de chacun des 15 profils de bureau, avec les droits de production.
 //   ⓪ AUS : chaque lecture = celle d'AVANT la migration, à l'octet (lue avant de la jouer) ;
@@ -11,7 +11,7 @@
 //   ③ EIN : einsatzleiter écrit la liste (statut d'un Krank) : aucun motif caché ne se perd ;
 //   ④ EIN : lnb, Zeiterfassung « Abwesenheit über einen Zeitraum » avec un grund : passe, le grund
 //      est gardé (« durch », projection armée comme en prod).
-//  ROUGE SANS 20261117100000 : ①.  Monde inventé. AUCUN navigateur.
+//  ROUGE SANS 20261118090000 : ①.  Monde inventé. AUCUN navigateur.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
@@ -26,7 +26,7 @@ import { ALLE_PROFILE } from "../../lib/roles.js";
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
 const A = "state:antraege";
-const MIG = "20261117100000_antraege_motiv_nur_entscheider.sql";
+const MIG = "20261118090000_antraege_motiv_nur_entscheider.sql";
 const PROFILE = ["master", ...ALLE_PROFILE.filter((p) => p !== "master")];
 const URLAUB_ENTSCHEIDER = new Set(["master", "chefin", "lohn", "teamleiter", "verwaltung"]);   // sonder.antrag_urlaub (prod)
 const SONSTIGE_ENTSCHEIDER = new Set(["master", "chefin", "teamleiter"]);                        // sonder.antrag_sonstige (prod)
@@ -128,7 +128,7 @@ afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.schlie
 
 const sieht = (drole, typ) => (typ === "urlaub" ? URLAUB_ENTSCHEIDER.has(drole) : SONSTIGE_ENTSCHEIDER.has(drole));
 
-describe("Anträge : le motif reste à l'auteur et au décideur (20261117100000)", () => {
+describe("Anträge : le motif reste à l'auteur et au décideur (20261118090000)", () => {
   it("⓪ la migration est posée ; AUS : chaque lecture = celle d'avant la migration, sans erreur (aussi sous « eigene »)", () => {
     expect(GESPIELT, MIG).toBe(true);
     expect(SCHARF, "projection par champ armée, comme en prod (ETAT-CIBLE feld_scharf)").toBe(true);

@@ -1,7 +1,7 @@
 # Interrupteur `antraege:motiv_nur_entscheider` — le motif d'un Antrag reste à son auteur et à son décideur
 
 17.11.2026, DIAG, décision de M6 (suite du hotfix `komm:alle_sehen`). SERVEUR, migration
-`supabase/migrations/20261117100000_antraege_motiv_nur_entscheider.sql`. Aucun changement côté client.
+`supabase/migrations/20261118090000_antraege_motiv_nur_entscheider.sql`. Aucun changement côté client.
 
 ## Ce que fait l'interrupteur
 - AUS (défaut, clé absente) : chaque lecture et chaque écriture de `state:antraege` comme avant, à l'octet

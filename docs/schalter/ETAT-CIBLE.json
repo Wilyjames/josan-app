@@ -238,7 +238,7 @@
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/antraege-motiv-nur-entscheider.md",
-   "migration": "20261117100000_antraege_motiv_nur_entscheider.sql"
+   "migration": "20261118090000_antraege_motiv_nur_entscheider.sql"
   },
   {
    "quelle": "read_from",
