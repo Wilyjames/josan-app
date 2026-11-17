@@ -1,0 +1,7 @@
+HF1128 prod — M6 — 17.11.2026
+build 1a67cef37c (asm/hf-1128-cand = c046 + a396 + 8052 + 63c6), bundle index-DPyK2YJ2.js, arbre 245c3e014d = fusion CTRL
+staging 22:40:19Z puis témoin renouvelé 23:11:53Z ; prod 23:11:53Z–23:13:04Z
+23:13:14Z read_from prod += ln:drehen, dokumente:archiv_nachholen = an
+23:13:15Z carte 895 · md5 8ce21844216c · sha256 4a51e6a8c443 (cmp CTRL demandé)
+R9 : i drehen PASS 1280 (390 : bannière Kaskade couvre la barre, correctif hf/1129) ; j 4 MB PASS ; l archiv_nachholen PASS en base 1150→1152 ; k pflicht_liste_typ NON PROUVÉ → AUS ; m paie non fait → 5 clés en attente
+réserve CTRL : passe App.jsx en cours (même pari que 6dec)
