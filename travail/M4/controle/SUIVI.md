@@ -2053,3 +2053,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:30:10Z · PROD hf/1120 9ffa58e2d0 : carte prod-apres-HF1120-M6.json = attendue octet par octet (842, 62ca571b00d8). Réserve audit-knopf levée en prod.
 - 10:03:59Z · hf/1121 dc778dc205 CONFORME prod (HF8 23/23 sans code 12 rouges, styles 0 neuf ; HF7v2 13/13 sans code 10 rouges ; globaux 0 neuf vs 9ffa).
 - 10:05:33Z · hf/1121 en prod (M6). R9 HF7 sur preuve INDIRECTE (garde serveur lue, 2 dépôts réels acceptés depuis le 12.11, pglite 52/52) : pas de geste réel MA au staging. Noté comme écart à R9 ; M6 surveille le 1er dépôt réel.
+- 10:18:09Z · PROD hf/1121 dc778dc205 : carte prod-apres-HF1121-M6.json = attendue octet par octet (842, 62ca571b00d8).
