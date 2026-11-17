@@ -670,3 +670,4 @@ Elle élargirait les droits serveur du rôle lohn (state:erinner, state:planungs
 
 ## 2026-11-17T22:37:48Z · projektierung:lesung_erweitert allumée sans preuve staging
 Aucun Sicherungsplan lu au staging ; PASS seulement chez PROJ (Lesebericht). La clé change la lecture du plan → valeurs du dossier. Condition : 1er Sipla lu en prod comparé par PROJ à son Lesebericht (1.1, 1.7, 2.4–2.7, 3.3) ; au 1er écart, clé → AUS.
+Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refusée, pas de contournement). Preuve hors prod : plan réel FF5 (14 lignes neuves, 0 erreur) + plans FA réels relus champ par champ. La comparaison du 1er Sipla prod se fait par M6 (valeurs 1.1, 1.7, 2.4–2.7, 3.3, sans nom) → PROJ compare.
