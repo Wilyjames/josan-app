@@ -40,6 +40,16 @@ describe("D2 · abzugVerfuegbar = Brutto − ce que la paie retient déjà", () 
     expect(frei({ fuhrpark: [{ ...FUHRPARK[0], monat: "2026-11" }] })).toBe(500);
     expect(frei({ fuhrpark: [{ ...FUHRPARK[0], status: "offen" }] })).toBe(500);
   });
+  it("AN : une ligne de paie SANS maId ne ramasse pas les retenues sans maId d'un autre (vide ≠ vide)", () => {
+    lohnEntscheidSetzen(ABZUG_VERFUEGBAR_ALLES_SCHALTER, true);
+    const ohneId = [{ ...res.rows[0], maId: "" }, { ...res.rows[0], name: "P-BANK-NULL", maId: null }];
+    const fremd = [{ id: "f9", status: "bestaetigt", maId: "", maName: "P-BANK-FREMD", betrag: 400, monat: MONAT }, { id: "f10", status: "bestaetigt", maName: "P-BANK-FREMD", betrag: 50, monat: MONAT }];
+    const kraftFremd = [{ id: "k9", status: "bestaetigt", maId: null, maName: "", betrag: 150, monat: MONAT }];
+    expect(abzugVerfuegbar({ name: NAME, monat: MONAT, zeilen: ohneId, vorschuesse: [], kraftstoff: kraftFremd, fuhrpark: fremd })).toBe(500);
+    expect(abzugVerfuegbar({ name: "P-BANK-NULL", monat: MONAT, zeilen: ohneId, vorschuesse: [], kraftstoff: kraftFremd, fuhrpark: fremd })).toBe(500);
+    // et par le nom, la même ligne sans maId reste trouvée
+    expect(abzugVerfuegbar({ name: NAME, monat: MONAT, zeilen: ohneId, vorschuesse: [], kraftstoff: [], fuhrpark: [{ ...fremd[0], maName: NAME }] })).toBe(100);
+  });
   it("AUS (défaut) : comme avant — le Fuhrpark et le Kraftstoff sans nom ne sont pas soustraits (500 €)", () => {
     expect(frei({ fuhrpark: FUHRPARK })).toBe(500);
     expect(frei({ kraftstoff: KRAFT_OHNE_NAME })).toBe(500);
