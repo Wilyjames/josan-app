@@ -36,6 +36,11 @@ export const DOSSIER_TEXT = Object.freeze({
   pruefliste_offen: "Die Prüfliste hat noch offene oder abweichende Punkte, die Planprüfung lässt sich nicht abschließen.",
   archiv_nur_lesen: "Eine frühere Version wird nur gelesen, an ihr wird nichts geändert.",
   blatt_unbekannt: "Dieses Blatt gibt es in der Projektierung nicht.",
+  // Les signatures de la feuille (dossier.js, unterschriftSetzen).
+  unterschrift_rolle_unbekannt: "Diese Zeile gibt es auf dem Projektierungsblatt nicht.",
+  unterschrift_text_zu_lang: "Firma und Name dürfen höchstens 60 Zeichen lang sein.",
+  unterschrift_datum_ungueltig: "Dieses Datum ist ungültig und wurde nicht übernommen.",
+  unterschrift_bild_ungueltig: "Die Unterschrift konnte nicht übernommen werden. Bitte noch einmal unterschreiben.",
 });
 
 /** Les champs d'une feuille saisis à la main (dossier.js, BLATT_FELDER). */
