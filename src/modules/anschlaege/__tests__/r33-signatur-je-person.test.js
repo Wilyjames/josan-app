@@ -59,7 +59,22 @@ it("die Sitzung trägt die E-Mail, und das Brett signiert über dispoLeser", asy
   expect(verlaufAkteur().email).toBeUndefined();
   setVerlaufAkteur(null);
   const app = (await import("../../../__tests__/t36/appMitMsgsView.js")).appMitMsgsView();   // T36 W3 : MsgsView vit dans modules/mitteilungen ; App.jsx lu avec MsgsView remis à sa place (réécriture déclarée)
-  expect(app).toMatch(/droles:droleList,email:account\?\.email\|\|""\}\);/);
+  // RECALAGE MOTIVÉ — T44 · 41 C8 (décision M6 du 16.11.2026, 17:37Z ; même geste
+  // quà `src/lib/__tests__/w3f-fichen-nach-dem-profil.test.js` l.136, qui épinglait
+  // le même texte). L'appel porte un champ de plus, le `maId` de l'acteur, derrière
+  // la clé `verlauf:akteur_ma_id` (livrée ÉTEINTE). L'assertion d'avant épinglait le
+  // TEXTE EXACT jusqu'au `});` final : tout champ ajouté la cassait, même un champ
+  // éteint qui ne pose rien. Elle est RECALÉE, pas affaiblie —
+  //  · l'e-mail reste ACCROCHÉ à `droles:droleList,` : il ne peut pas avoir
+  //    glissé ailleurs dans le fichier (①) ;
+  //  · le `});` final reste épinglé, avec ce qui le précède désormais vraiment (②) —
+  //    donc un champ ajouté en SILENCE casse encore ce banc, exactement comme avant.
+  // Ce que ce banc ne peut pas dire, parce qu'il LIT le source sans l'exécuter : que
+  // le champ reste absent sous AUS et n'apparaît que sous AN. Cela est mesuré là où
+  // ça s'exécute — `src/__tests__/u-app3-f-1111/verlauf-akteur-buero-maid.test.js`,
+  // qui évalue CETTE ligne d'App.jsx avec la clé éteinte puis allumée.
+  expect(app).toMatch(/droles:droleList,email:account\?\.email\|\|""/);   // ①
+  expect(app).toMatch(/email:account\?\.email\|\|"",\.\.\.\(akteurMaIdAn\(\)\?\{maId:account\?\.mitarbeiter_id\|\|""\}:\{\}\)\}\);/);   // ②
   expect(app).toMatch(/const dl=dispoLeser\(\{email:\(a&&a\.email\)\|\|"",name:n,drole\},\{dispoProfile:dispoProfiles\}\);/);
   expect(app).toMatch(/return \{istDispo:true,drole,id:dl\.id,frueher:dl\.frueher,/);
   expect(app).not.toMatch(/id:n\?\("d:"\+slug\(n\)\):\("drole:"\+drole\)/);
