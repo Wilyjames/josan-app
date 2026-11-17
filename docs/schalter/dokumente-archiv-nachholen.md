@@ -20,6 +20,10 @@ minute) : sous `dokumente:archiv_ohne_warten`, la porte répond `nachzug_aussteh
   tard avec la version RELUE de la clé (`sKopf`), au plus trois fois. Un refus qui tranche (`gehalten`,
   `fiche_fehlt`, `unlesbare_fiche`, porte en panne) arrête tout de suite. Le geste n'attend pas : c'est un ménage.
   Le serveur rejuge chaque demande (signature, sortie, Umlauf, version en vigueur) : rien ne part qui ne partait pas.
+- **Allumée, aussi (R9 staging 17.11, M6.DIAG)** : quand l'onglet ne connaît pas la version de la clé juste après son
+  écriture (`gelesenVersion` vide ou `v` nul → sortie `ohne_version`, AVANT la porte), la même boucle part : elle relit
+  la version (`sKopf`) puis demande. Éteinte : sortie muette, comme avant. Au staging, la R9 a vu trois versions
+  dépassées d'un LN sans AUCUNE demande d'archivage : c'est la seule sortie silencieuse que la clé ne couvrait pas.
 
 ## Ce qu'elle ne fait pas
 
@@ -29,7 +33,8 @@ déploiement, pas de code.
 
 ## Preuve
 
-`src/__tests__/hf13/hf13-dok-archiv-nachholen.test.js`.
+`src/__tests__/hf13/hf13-dok-archiv-nachholen.test.js` ; `src/__tests__/hf13-tables-1117/` (pglite, clés de la prod :
+le chemin du planFolger archive ; version inconnue → rattrapée sous la clé, muette sans elle).
 
 ## Retour arrière
 
