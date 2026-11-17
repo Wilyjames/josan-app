@@ -56,6 +56,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:entscheide_1111_vma999_okt": [["antraege"],["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["kraftstoff"],["lohn"]],
   "lohn:entscheide_1111_werkstudent_okt": [["antraege"],["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["kraftstoff"],["lohn"]],
   "lohn:export_gesamt_csv": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["lohn"]],
+  "lohn:feiertag_arbeitsort": [["antraege"],["dokumente"],["kraftstoff"]],
   "lohn:feiertag_stundengenau": [["antraege"],["dokumente"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:freigabe_sperre_lesefehler": [["lohn"]],
   "lohn:glocken_nur_lohn": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
