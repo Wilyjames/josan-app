@@ -59,6 +59,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:export_gesamt_csv": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["lohn"]],
   "lohn:feiertag_stundengenau": [["antraege"],["dokumente"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:freigabe_sperre_lesefehler": [["lohn"]],
+  "lohn:fz_ganze_schicht_okt_1117": [["antraege"],["dokumente"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:glocken_nur_lohn": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:grundlohn_je_satz": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:lnw_bis_2400": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
