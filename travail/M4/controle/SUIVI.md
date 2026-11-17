@@ -2061,3 +2061,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:39:03Z · hf/1123p 8ffabcc619 CONFORME prod AUS et AN ((a) 97/97 ; (b) rouges = clauses « éteinte par défaut » + artefacts ; globaux 0 neuf ; carte 850 fb972fdf2930) ; R9 écritures indirect.
 - 11:51:18Z · PROD hf/1123p 8ffabcc619 clés AUS : carte prod-apres-HF1123p-M6.json = attendue HF1118 octet par octet (842, 62ca). Passe styles 8ffa : 1 rouge (v10.loi, hérité).
 - 11:55:46Z · PROD 8 clés projektierung:* AN (11:54:52Z) : carte prod-apres-HF1123p-cles-M6.json = prod-attendu-HF1123p-CTRL.json octet par octet (850, fb972fdf2930).
+- 12:14:16Z · HF17 runbook LN aufräumen (ba8d5fc6df) relu : 0 DELETE, gardes, sauvegarde, retour existant ; bancs hf17 5/5 + pglite 7/7. Remarques : v_ketten/v_fiches pris juste avant ③ ; rueckweg écrase une modif postérieure.
