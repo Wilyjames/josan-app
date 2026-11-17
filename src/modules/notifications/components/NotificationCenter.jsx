@@ -7,7 +7,7 @@
 //  sans quitter la cloche (bestaetigen/ablehnen/snooze) ou ouvre l'écran
 //  pré-positionné (nav). L'accusé kritisch reste garanti (§5).
 // ============================================================
-import { useState, useContext } from "react";
+import { useState, useContext } from "react"; import { AktIcon, ErinnernGruppe } from "./glockeLinien.jsx"; import { GLOCKE_PANEL_SCHALTER } from "./glockePanelLage.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // HOTFIX CLOCHE 17.11 (glocke:panel_v2) : icônes au trait, commande « Erinnerung » groupée
 import "./glockeCibles.css"; import { tt } from "../../../i18n.js";   // W10-glocke (M3, 12.11) : la feuille des cibles s'importe SUR CETTE LIGNE — plusieurs bancs citent NotificationCenter.jsx par numero de ligne (254, 291, 384)
 import { istMaMeldung } from "../maMeldung.js";
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
@@ -228,7 +228,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
   // close (kritisch accusée, wichtig lue) ou info LUE.
   const gedimmt = !offen && (prioKlasse(n.prioritaet) !== "info" || !!n.gelesen_am);
   const frist = offen && n.deadline ? relFrist(n.deadline, now) : null;
-  const aktionen = aktionenFuer(n, { now });
+  const aktionen = aktionenFuer(n, { now }); const linien = schalterAn(GLOCKE_PANEL_SCHALTER);   // HOTFIX CLOCHE 17.11 : vrai seulement dans le panneau neuf (clé glocke:panel_v2)
   // n°191 : quand le geste tombe, l'écran DIT pourquoi. La phrase n'est pas
   // inventée ici — c'est mot pour mot celle que `relanceStufe` donne au
   // planificateur dès que `stundenBisStart < 0`, donc déjà traduite.
@@ -301,11 +301,11 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
                 value={grund} onClick={(e) => e.stopPropagation()}
                 onChange={(e) => setGrund(e.target.value)} />
             )}
-            {aktionen.map((a) => (
+            {aktionen.filter((a) => !linien || a.kind !== "snooze").map((a) => (
               <button key={a.key} data-anker={"glocke.aktion-" + a.kind} data-id={n.id} data-wert={a.stunden}
                 className={"nc-akt nc-akt-" + a.kind + (a.prim ? " prim" : "")}
                 onClick={(e) => { e.stopPropagation(); onAktion(n, a, { grund }); }}>
-                {AKT_ICON[a.kind] || ""}{tt(a.label)}
+                {linien ? <AktIcon kind={a.kind} /> : (AKT_ICON[a.kind] || "")}{tt(a.label)}
               </button>
             ))}
             {/* SZENARIEN S73 — « le snooze 24 h n'est atteignable par
@@ -313,7 +313,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
                 depuis toujours, et l'écran ne l'a jamais fourni, donc c'était
                 3 h ou rien. Une échéance qu'on repousse de trois heures dix
                 fois de suite est un réveil, pas un report. */}
-            {aktionen.filter((a) => a.kind === "snooze").map((a) => (
+            {aktionen.filter((a) => a.kind === "snooze").map((a) => linien ? <ErinnernGruppe key={a.key + ":g"} a={a} n={n} onAktion={onAktion} grund={grund} /> : (
               <button key={a.key + ":24"} className="nc-akt nc-akt-snooze nc-snooze-24" data-anker="glocke.aktion-snooze-24" data-id={n.id} data-wert={24}
                 title={tt("Auf morgen verschieben")}
                 onClick={(e) => { e.stopPropagation(); onAktion(n, { ...a, stunden: 24 }, { grund }); }}>
