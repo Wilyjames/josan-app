@@ -9,6 +9,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { SPERR_ART, betraAbgleich, betraIstLeer, betraNormal } from "../betra.js";
 import { betraPdfLesen } from "../betraLesen.js";
@@ -78,7 +79,7 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
     </JosanWahl>
   );
   const datum = (liste, i, z, k) => (
-    <input className="inp" type="date" disabled={nurLesen} data-anker={`projektierung-betra-${liste}-${i}-${k}`} value={z[k] || ""} onChange={(e) => zeileSetzen(liste, i, k, e.target.value || null)} />
+    <DatumFeld className="inp" disabled={nurLesen} data-anker={`projektierung-betra-${liste}-${i}-${k}`} value={z[k] || ""} onChange={(e) => zeileSetzen(liste, i, k, e.target.value || null)} />
   );
   const zeit = (liste, i, z, k) => (
     <input className="inp" type="time" disabled={nurLesen} data-anker={`projektierung-betra-${liste}-${i}-${k}`} value={z[k] || ""} onChange={(e) => zeileSetzen(liste, i, k, e.target.value || null)} />
@@ -106,9 +107,9 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
 
         <div className="no-print fgrid" data-anker="projektierung-betra-kopf">
           <label>{tt("Betra-Nummer")}<TextFeld anker="projektierung-betra-nummer" wert={betra.nummer} platzhalter={abgleich.nummer.plan} gesperrt={nurLesen} onWert={(v) => feld("nummer", v)} /></label>
-          <label>{tt("Gültig von")}<input className="inp" type="date" disabled={nurLesen} data-anker="projektierung-betra-von" value={betra.gueltigVon || ""} onChange={(e) => feld("gueltigVon", e.target.value || null)} /></label>
+          <label>{tt("Gültig von")}<DatumFeld className="inp" disabled={nurLesen} data-anker="projektierung-betra-von" value={betra.gueltigVon || ""} onChange={(e) => feld("gueltigVon", e.target.value || null)} /></label>
           <label>{tt("Uhrzeit")}<input className="inp" type="time" disabled={nurLesen} data-anker="projektierung-betra-von-zeit" value={betra.gueltigVonZeit || ""} onChange={(e) => feld("gueltigVonZeit", e.target.value || null)} /></label>
-          <label>{tt("Gültig bis")}<input className="inp" type="date" disabled={nurLesen} data-anker="projektierung-betra-bis" value={betra.gueltigBis || ""} onChange={(e) => feld("gueltigBis", e.target.value || null)} /></label>
+          <label>{tt("Gültig bis")}<DatumFeld className="inp" disabled={nurLesen} data-anker="projektierung-betra-bis" value={betra.gueltigBis || ""} onChange={(e) => feld("gueltigBis", e.target.value || null)} /></label>
           <label>{tt("Uhrzeit")}<input className="inp" type="time" disabled={nurLesen} data-anker="projektierung-betra-bis-zeit" value={betra.gueltigBisZeit || ""} onChange={(e) => feld("gueltigBisZeit", e.target.value || null)} /></label>
           <label>{tt("Besonderheiten der Betra")}<TextFeld anker="projektierung-betra-besonderheiten" wert={betra.besonderheiten} gesperrt={nurLesen} onWert={(v) => feld("besonderheiten", v)} /></label>
           {!nurLesen && <label>{tt("Betra oder La als PDF lesen")}<input className="inp" type="file" accept="application/pdf" data-anker="projektierung-betra-datei" disabled={laeuft}
