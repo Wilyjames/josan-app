@@ -21,6 +21,10 @@ import { berlinTag } from "../../../lib/dates.js";
 import { ABGLEICH_STAND, ABGLEICH_WORT, abgleichGesamt, abgleichKandidaten, abgleichSatz } from "../besetzungAbgleich.js";
 import { tagDe } from "../meldungen.js";
 import { ROLLE_WORT } from "../hinweisTextWochenplan.js";
+import { besetzungVorschlagAn } from "../schalter.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
+import BesetzungVorschlag from "./BesetzungVorschlag.jsx";
+import { useVorschlagKontext } from "../vorschlagKontext.js";
 
 const STAND_CHIP = { passt: "kf-chip gruen", abweichung: "kf-chip orange", nicht_besetzt: "kf-chip orange", offen: "kf-chip grau" };
 const URTEIL = (z) => (!z.geprueft ? "leer" : z.abweichung ? "abweichung" : z.nichtBesetzt || z.offen ? "offen" : "entspricht");
@@ -34,8 +38,9 @@ const WANN = (n) => (n === 0 ? tt("heute") : n === 1 ? tt("morgen") : n === 2 ? 
  * @param {boolean} [p.ohneRegister] le registre des titres n'est pas lu ici
  * @param {Function} [p.oeffneZiel]  la porte de navigation de la coque (vers le Kasten du Wochenplan)
  * @param {Function} [p.onOeffnen]   ouvre la Projektierung d'un dossier (id)
+ * @param {Function} [p.vorschlag]   (schicht) → les postes du plan et la proposition (Baustein 4) ; absent = comme avant
  */
-export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler = false, ohneRegister = false, oeffneZiel, onOeffnen }) {
+export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler = false, ohneRegister = false, oeffneZiel, onOeffnen, vorschlag = null }) {
   const z = (gesamt && gesamt.zaehler) || { geprueft: 0, passt: 0, abweichung: 0, nichtBesetzt: 0, offen: 0 };
   const schichten = (gesamt && gesamt.schichten) || [];
   return (
@@ -74,6 +79,7 @@ export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler 
                   {onOeffnen && s.dossierId && <button type="button" className="pj-knopf klein" data-anker="projektierung-abgleich-projektierung" onClick={() => onOeffnen(s.dossierId)}>{tt("Projektierung")}</button>}
                 </span>
               </div>
+              {vorschlag && (s.stand === ABGLEICH_STAND.ABWEICHUNG || s.stand === ABGLEICH_STAND.NICHT_BESETZT) ? vorschlag(s) : null}
             </li>))}
         </ul>}
       </div>
@@ -87,8 +93,24 @@ export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler 
  * @param {Array}  p.eintraege    les lignes d'index des dossiers (la liste du module)
  * @param {Array|null} [p.qualis] le registre des titres ; null = non lu
  * @param {string} [p.heute]      le jour courant, ISO (sinon le jour de Berlin)
+ * @param {object} [p.data]  @param {Array} [p.antraege]  @param {object} [p.verf]  les sources du Planungsassistent (Baustein 4)
+ * @param {Function} [p.updateWeek]  @param {string} [p.drole]  @param {Function} [p.toast]
  */
-export default function BesetzungAbgleich({ weeks, eintraege, qualis = null, heute = null, oeffneZiel, onOeffnen }) {
+export default function BesetzungAbgleich(p) {
+  // Clé éteinte : le composant d'avant, sans un hook de plus.
+  return besetzungVorschlagAn() ? <MitVorschlag {...p} /> : <Abgleich {...p} />;
+}
+
+/** Baustein 4 : le même Abgleich, avec sous chaque Schicht incomplète les postes du plan et la proposition. */
+function MitVorschlag(p) {
+  const ctxFuer = useVorschlagKontext({ data: p.data, antraege: p.antraege, verf: p.verf, qualis: p.qualis });
+  const tag = p.heute || berlinTag(new Date());
+  const darf = typeof p.updateWeek === "function" && darfSchreiben("plan", p.drole, schreibRechteAktuell());
+  const vorschlag = (s) => <BesetzungVorschlag schicht={s} weeks={p.weeks || []} ctxFuer={ctxFuer} darf={darf} heute={tag} updateWeek={p.updateWeek} oeffneZiel={p.oeffneZiel} toast={p.toast} />;
+  return <Abgleich {...p} vorschlag={vorschlag} />;
+}
+
+function Abgleich({ weeks, eintraege, qualis = null, heute = null, oeffneZiel, onOeffnen, vorschlag = null }) {
   const tag = heute || berlinTag(new Date());
   const kandidaten = useMemo(() => abgleichKandidaten({ weeks, eintraege, heute: tag }), [weeks, eintraege, tag]);
   const schluessel = kandidaten.map((k) => `${k.id}@${k.version}`).join(",");
@@ -114,5 +136,5 @@ export default function BesetzungAbgleich({ weeks, eintraege, qualis = null, heu
     if (!bereit || !gelesen.rechnen) return null;
     return abgleichGesamt(gelesen.rechnen({ dossiers: gelesen.dossiers, haus: gelesen.haus, weeks, qualis: register, heute: tag }));
   }, [schluessel, bereit, gelesen, weeks, register, tag]);
-  return <BesetzungAbgleichAnsicht gesamt={gesamt} laedt={Boolean(schluessel) && !bereit} fehler={bereit && gelesen.fehlend > 0} ohneRegister={!register} oeffneZiel={oeffneZiel} onOeffnen={onOeffnen} />;
+  return <BesetzungAbgleichAnsicht gesamt={gesamt} laedt={Boolean(schluessel) && !bereit} fehler={bereit && gelesen.fehlend > 0} ohneRegister={!register} oeffneZiel={oeffneZiel} onOeffnen={onOeffnen} vorschlag={vorschlag} />;
 }

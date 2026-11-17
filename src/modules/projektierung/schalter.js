@@ -68,6 +68,16 @@ export function materialHausregelnAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_MATERIAL_HAUS) === true; } catch { return false; }
 }
 
+/**
+ * Les postes que le Sicherungsplan exige, posés ouverts au Wochenplan, et la proposition de
+ * personnel de la maison (17.11.2026, Baustein 4). Une clé à part, ÉTEINTE par défaut :
+ * éteinte, l'Abgleich montre l'écart comme avant, sans geste de plus.
+ */
+export const SCHALTER_BESETZUNG_VORSCHLAG = "projektierung:besetzung_vorschlag";
+export function besetzungVorschlagAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_BESETZUNG_VORSCHLAG) === true; } catch { return false; }
+}
+
 /** Qui voit le module allumé : les profils qui écrivent le Wochenplan, selon
  *  le droit en vigueur (le standard de la maison ou sa surcharge des
  *  Stammdaten), et eux seuls. */

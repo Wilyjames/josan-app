@@ -480,6 +480,27 @@
 .pj .pj-serie-tag-grund { flex: 1 1 100%; font-size: 11.5px; font-weight: 500; color: var(--pj-leise); }
 .pj .pj-serie-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 
+/* ── Les postes du plan et la proposition de personnel (17.11.2026, Baustein 4) ──
+   Sous la Schicht incomplète de l'Abgleich, sur toute sa largeur : ce qui manque dans les
+   fonctions du Wochenplan, deux gestes, puis la proposition de la maison, un poste par ligne. */
+.pj .pj-vorschlag { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; margin-top: 2px; padding-top: 14px; border-top: 1px solid var(--pj-linie); }
+.pj .pj-vorschlag-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.pj .pj-vorschlag-titel { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-vorschlag-liste { font-size: 15px; font-weight: 650; color: var(--pj-tinte); font-variant-numeric: tabular-nums; }
+.pj .pj-vorschlag-satz { flex: 1 1 100%; font-size: 12.5px; line-height: 1.5; color: var(--pj-leise); }
+.pj .pj-vorschlag-gesten { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pj .pj-vorschlag-meldung { font-size: 13.5px; line-height: 1.5; color: var(--pj-tinte); }
+.pj .pj-vorschlag-plan { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 2.5%, var(--pj-flaeche)); box-shadow: 0 0 0 1px var(--pj-linie); }
+.pj .pj-vorschlag-posten { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.pj .pj-vorschlag-zeile { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--pj-linie); }
+.pj .pj-vorschlag-zeile:first-child { border-top: 0; padding-top: 2px; }
+.pj .pj-vorschlag-funktion { font-size: 13px; font-weight: 700; color: var(--pj-tinte); font-variant-numeric: tabular-nums; }
+.pj .pj-vorschlag-person { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pj .pj-vorschlag-name { font-size: 15px; font-weight: 650; color: var(--pj-tinte); overflow-wrap: anywhere; }
+.pj .pj-vorschlag-grund { font-size: 12.5px; color: var(--st-ok, #376E44); }
+.pj .pj-vorschlag-weitere { font-size: 12.5px; color: var(--pj-leise); overflow-wrap: anywhere; }
+.pj .pj-vorschlag-leer { font-size: 13.5px; font-weight: 500; color: var(--st-warn, #8A5119); }
+
 /* ── Les Hinweise d'un dossier, en cartes (17.11.2026 : « rends-moi ça extrêmement premium ») ──
    Un bilan en trois chiffres, puis une carte par Hinweis : la phrase en titre, le texte de
    la BzS en citation repliable, une seule ligne de gestes. Aucune pastille. */
@@ -632,6 +653,10 @@
   .pj .pj-hw-mehr { min-height: 44px; }
   .pj .pj-hw-gruppe[data-art="info"] .pj-hw { flex-direction: column; align-items: stretch; }
   .pj .pj-serie { padding: 14px; }
+  .pj .pj-vorschlag-gesten { flex-direction: column; align-items: stretch; }
+  .pj .pj-vorschlag-gesten .btn-prim, .pj .pj-vorschlag-gesten .pj-knopf { width: 100%; min-height: 48px; justify-content: center; }
+  .pj .pj-vorschlag-zeile { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pj .pj-vorschlag-plan { padding: 12px 14px; }
   .pj .pj-serie-woche { flex-direction: column; gap: 6px; }
   .pj .pj-serie-kw { flex: 0 0 auto; padding-top: 0; }
   .pj .pj-serie-tage { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }

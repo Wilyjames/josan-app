@@ -185,7 +185,7 @@ export function BedarfKurz({ bedarf, onBedarf }) {
   );
 }
 
-export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek, qualis, heute }) {
+export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek, qualis, heute, verf, antraege }) {
   const [dossier, setDossierRoh] = useState(null);
   const [haus, setHaus] = useState(KEIN_HAUS);
   const [liste, setListe] = useState([]);
@@ -620,7 +620,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         }}
         onNeuAufbauen={async () => { const r = await projektierungRepository.indexNeuAufbauen({ akteur, rolle: drole || null }); if (!r.fehler) setListe(r.eintraege || []); }} />}
       {/* L'Abgleich der Besetzung : à l'accueil dès qu'un dossier existe, et comme fonction à part. */}
-      {((aktiv === "uebersicht" && !dossier && liste.length > 0) || aktiv === "abgleich") && <BesetzungAbgleich weeks={weeks} eintraege={liste} qualis={qualis} heute={heute} oeffneZiel={oeffneZiel} onOeffnen={oeffnen} />}
+      {((aktiv === "uebersicht" && !dossier && liste.length > 0) || aktiv === "abgleich") && <BesetzungAbgleich weeks={weeks} eintraege={liste} qualis={qualis} heute={heute} oeffneZiel={oeffneZiel} onOeffnen={oeffnen} data={data} verf={verf} antraege={antraege} updateWeek={updateWeek} drole={drole} toast={toast} />}
       {aktiv === "uebersicht" && !dossier && wochenplanTafel}
 
       {modus === "sipla" && dossier && zusatz[aktiv] && zusatz[aktiv]()}
