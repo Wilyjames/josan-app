@@ -88,6 +88,6 @@ describe("Istzeit de la Lohnbuchhaltung → les étapes manquantes sont posées"
     expect([await bestaetigung(), await durchfuehrung()]).toEqual(["offen", "offen"]);
     expect(istSchrittBestaetigung({ status: "bestaetigt", stellvertretend: true, durchIstzeit: true }, "lohn")).toBe(false);
     await expect(bestaetigungRepository.antwort({ tag: TAG, name: NAME, schichtKey: "b0:t0:p0", status: "bestaetigt", stellvertretend: true, durchIstzeit: true, quelle: "manuell", grund: "x", snap: {}, alleSchichten: [] })).rejects.toThrow(/Berechtigung/);
-    await expect(bestaetigungRepository.antwortDurchIstzeit({ tag: TAG, name: NAME, schichtKey: "b0:t0:p0", status: "bestaetigt", quelle: "manuell", grund: "x", snap: {}, alleSchichten: [] })).rejects.toThrow(/Berechtigung/);
+    await expect((await import("../../modules/bestaetigung/istzeitTor.js")).istzeitBestaetigungRepository.antwortDurchIstzeit({ tag: TAG, name: NAME, schichtKey: "b0:t0:p0", status: "bestaetigt", quelle: "manuell", grund: "x", snap: {}, alleSchichten: [] })).rejects.toThrow(/Berechtigung/);
   });
 });

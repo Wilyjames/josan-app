@@ -127,6 +127,9 @@ describe("③ l'inventaire des plumes directes des six clés est celui qui a ét
       // bestaetigungRepository (torWache bestaetigung), rueckRepository, positions (PlanEdit, nurLesen).
       "src/modules/bestaetigung/repository.js": 12,
       "src/modules/bestaetigung/namenUmhaengen.js": 2,   // torWache("verwaltung")
+      // hf/1128 · AUDITÉE (LOHN) : la porte antwortDurchIstzeit dans son propre repository — torWache("durchfuehrung")
+      // (refusée aux trois profils, cas ci-dessus), puis rôle de session « lohn » et clé lohn:ist_schritte_schreiben_1117 (AUS).
+      "src/modules/bestaetigung/istzeitTor.js": 1,
       "src/modules/durchfuehrung/repository.js": 3,      // durchfuehrungRepository (Zeiterfassung, Sakra MA)
       "src/modules/zeitbefund/repository.js": 6,         // Zeiterfassung (vue durchfuehrung), setIst/setAnwesen
       "src/lib/baustelleCascade.js": 3,                  // darfKaskade : sonder.baustelle_ueberall_loeschen

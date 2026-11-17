@@ -343,7 +343,7 @@ async function rpcWoche({ monday }) {
 // ============================================================
 // revue 11.11 (D3, positionen.js) : les retours (state:warueck) et les cas (state:planungsfaelle) suivent la renumérotation de state:conf2 — sinon « Rückgängig » répond « übersprungen ». Appelé DANS la file de state:conf2 (celle de rueckRepository aussi).
 /** D2 (revue 11.11, POUR PROPRIETAIRE) — interrupteur `read_from["bestaetigung:woche_ablehnung_kommend"] = "an"` (docs/schalter/bestaetigung-woche-ablehnung.md). AUS : comportement d'hier, byte pour byte. */
-export const WOCHE_ABLEHNUNG_KOMMEND = "bestaetigung:woche_ablehnung_kommend";
+export const WOCHE_ABLEHNUNG_KOMMEND = "bestaetigung:woche_ablehnung_kommend"; export const bestaetigungAntwortRoh = (a) => _bestaetigungRepositoryRoh.antwort(a);   // hf/1128 : nur für ./istzeitTor.js (dort bewacht) — antwort urteilt weiter selbst (antwortRechtFehler)
 const wocheAblehnungNurKommend = (rueck) => !!(rueck && rueck.umfang === "woche" && rueck.antwort === "abgelehnt") && (() => { try { return schalterAn(WOCHE_ABLEHNUNG_KOMMEND); } catch { return false; } })();
 async function positionenNachziehen(tag, abbildFuer) { const [rueck, faelle] = await Promise.all([sGet(RUECK_KEY, []), sGet(FAELLE_KEY, [])]); const abbild = abbildFuer(positionsSchluessel(rueck, faelle, tag)); const r = rueckPositionenNachziehen(rueck, tag, abbild); const f = faellePositionenNachziehen(faelle, tag, abbild); if (r.geaendert) await sSet(RUECK_KEY, r.liste); if (f.geaendert) await sSet(FAELLE_KEY, f.liste); return { rueck: r.geaendert, faelle: f.geaendert }; }
 const _bestaetigungRepositoryRoh = {
@@ -352,7 +352,7 @@ const _bestaetigungRepositoryRoh = {
 
   /** Réponse unitaire du MA. 'tables' : RPC en plus (best-effort), le
    *  sidecar KV reste le modèle de lecture jusqu'au câblage P3. */
-  async antwortDurchIstzeit(args) { const a = { ...(args || {}), durchIstzeit: true, stellvertretend: true }; if (!istSchrittBestaetigung(a, (verlaufAkteur() || {}).drole)) throw new Error(tt("Keine Berechtigung: nur die Istzeit der Lohnbuchhaltung bestätigt auf diesem Weg")); return _bestaetigungRepositoryRoh.antwort(a); },   /** 17.11.2026 · lohn:ist_schritte_schreiben_1117 — die Bestätigung, die die Istzeit der Lohnbuchhaltung nachholt (zeitbefund/istSchritte.js). Die Wache urteilt hier nach dem Schreibrecht « Durchführung » (das die Rolle lohn hat) ; AUS, andere Rolle oder anderer Stand : abgelehnt. @rueckweg zuruecknehmen */ /** @rueckweg zuruecknehmen — une confirmation posée à la place d'un homme se reprend. */
+  /** @rueckweg zuruecknehmen — une confirmation posée à la place d'un homme se reprend. */
   async antwort(args) {
     // VT10F-G1-004 — le droit AVANT le magasin, et avant la RPC.
     const rf = istSchrittBestaetigung(args, (verlaufAkteur() || {}).drole) ? null : antwortRechtFehler(args && args.name, args && args.maId);   // 17.11 : unter lohn:ist_schritte_schreiben_1117 bestätigt die Istzeit der Lohnbuchhaltung stellvertretend
@@ -607,7 +607,7 @@ export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigu
   // 17.09.2026 — domaine `bestaetigung` : « qui repond A LA PLACE du
   // Mitarbeiter ». Le Mitarbeiter qui repond pour lui-meme n'a pas de profil
   // Dispo — la garde se tait, exactement comme le domaine le dit.
-  wache: torWache("bestaetigung", { je: { antwortDurchIstzeit: "durchfuehrung" } }),   // 17.11 : die nachgeholte Bestätigung urteilt nach « Durchführung »
+  wache: torWache("bestaetigung"),
 });
 // PR-dispo-c-06 : l'instant du geste est frappé UNE fois, avant la file — le rejeu (409) garde le même.
 { const antwortSeriell = bestaetigungRepository.antwort;
