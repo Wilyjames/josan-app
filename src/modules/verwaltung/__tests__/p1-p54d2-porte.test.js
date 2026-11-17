@@ -212,3 +212,68 @@ describe("P1 P54 (d2) · ㉕ la conversion écrit, une fois, et se trace", () =>
     expect((await lager()).genommen, "le compte est intact").toBe(5);
   });
 });
+
+// ------------------------------------------------------------
+//  ㉖ LE TROU DE L'EXCEPTION DU COMPTE VIDE (M5, 5bcw).
+//
+//  Un compte VIDE suit la personne tout de suite (il n'a aucun solde à
+//  perdre). Mais sa première réservation le remplit : `kontoLeer` devient faux,
+//  `kontoFolgtPerson` aussi — et le compte se relirait en lun–ven alors que sa
+//  première demande a été comptée en jours de la personne. DEUX UNITÉS sur le
+//  même compte, exactement ce que la garde interdit.
+//
+//  La réservation qui profite de l'exception fige donc SON unité dans la MÊME
+//  écriture. M5 l'a lu dans le code avant moi ; je ne l'avais pas vu.
+// ------------------------------------------------------------
+describe("P1 P54 (d2) · ㉖ le compte vide fige son unité à la première réservation", () => {
+  const lager = async () => ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[MA.id] || {};
+  const SA2 = "2026-11-28";   // le samedi suivant
+  const poser = (antragId, tag) => verwaltungRepository.urlaubVerbuchen({ ma: MA, maId: MA.id, antragId, von: tag, bis: tag, akteur: LOHN });
+
+  it("la première demande pose le marqueur, et la DEUXIÈME reste dans la même unité", async () => {
+    LES_DEUX();
+    const un = await poser("a-1", SA);
+    expect(un.tage, "le compte était vide : il suit la personne tout de suite").toBe(1);
+    const k1 = await lager();
+    expect(k1.einheit, "et son unité est FIGÉE dans la même écriture").toBe("personne");
+    expect(k1.convertiRegel).toBe("compte vide");
+    expect(k1.genommen).toBe(1);
+    //  Sans le marqueur, ce compte n'est plus vide : la porte le relirait en
+    //  lun–ven et REFUSERAIT ce second samedi — deux unités sur un compte.
+    const deux = await poser("a-2", SA2);
+    expect(deux.tage, "le second samedi passe encore").toBe(1);
+    const k2 = await lager();
+    expect(k2.genommen, "et le solde avance de un, pas de zéro").toBe(2);
+    expect(k2.einheit, "l'unité ne bouge plus").toBe("personne");
+    expect(k2.convertiAm, "et la date de bascule non plus").toBe(k1.convertiAm);
+  });
+
+  it("CLÉ ÉTEINTE ensuite : tout se relit lun–ven, ce compte-là compris", async () => {
+    LES_DEUX();
+    await poser("a-1", SA);
+    expect((await lager()).einheit).toBe("personne");
+    schalterLeserSetzen(null);   // la clé retombe
+    const apres = await poser("a-2", SA2);
+    expect(apres.tage, "sans les clés, un samedi est refusé — le marqueur ne décide RIEN tout seul").toBe(0);
+  });
+
+  it("sans fiche (le Büro-Kalender), aucun marqueur n'est posé", async () => {
+    LES_DEUX();
+    //  `bueroUrlaubHalbtag` ne connaît que l'id : la porte a compté lun–ven,
+    //  et marquer « personne » mentirait sur ce qui vient d'être écrit.
+    const r = await verwaltungRepository.urlaubVerbuchen({ maId: MA.id, antragId: "a-1", von: "2026-11-17", bis: "2026-11-17", akteur: LOHN });
+    expect(r.tage, "un mardi, compté lun–ven").toBe(1);
+    expect((await lager()).einheit, "et le compte reste dans son unité").toBeUndefined();
+  });
+
+  it("un compte qui porte DÉJÀ un solde ne gagne pas le marqueur en passant", async () => {
+    LES_DEUX();
+    const S = (await sGet(VERWALTUNG_KEY, null)) || {};
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [MA.id]: { anspruch: 12, genommen: 4, uebertrag: 0, jahr: 2026 } } });
+    const r = await verwaltungRepository.urlaubVerbuchen({ ma: MA, maId: MA.id, antragId: "a-1", von: "2026-11-17", bis: "2026-11-17", akteur: LOHN });
+    expect(r.tage, "la porte compte lun–ven : ce compte a un solde à protéger").toBe(1);
+    const k = await lager();
+    expect(k.einheit, "et il attend la conversion, comme la garde de M5 l'exige").toBeUndefined();
+    expect(k.genommen).toBe(5);
+  });
+});

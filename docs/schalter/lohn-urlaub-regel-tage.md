@@ -147,6 +147,21 @@ Sans cette exception, une personne nouvellement embauchée qui travaille le
 samedi ne pourrait pas poser son samedi tant que quelqu'un n'aurait pas
 « converti » un compte qui ne contient rien.
 
+**ET LE TROU QUE M5 A LU DANS CETTE EXCEPTION** (`5bcw`), parce qu'il faut
+l'écrire : la première réservation REMPLIT le compte. `kontoLeer` devient faux,
+`kontoFolgtPerson` aussi, et le compte se relirait en lun–ven alors que sa
+première demande a été comptée en jours de la personne. **Deux unités sur le
+même compte** — exactement ce que la garde interdit. La réservation qui profite
+de l'exception **fige donc son unité dans la MÊME écriture** (`einheit`,
+`convertiAm`, `convertiRegel: "compte vide"`), sur une ligne existante de
+`repository.js`. Trois gardes : pas de fiche → rien (le Büro-Kalender a compté
+lun–ven, et marquer « personne » mentirait sur ce qui vient d'être écrit) ;
+rien de décompté → rien ; déjà « personne » → rien (`convertiAm` n'est pas
+réécrit).
+
+**Le marqueur ne décide RIEN tout seul** : clé éteinte ensuite, tout se relit
+lun–ven, ce compte-là compris — `kontoFolgtPerson` commence par la clé.
+
 ### Le recompte, pas un prorata (M5, `gsb5` point 1)
 
 Le prorata est une moyenne qui ne vaut que sur des semaines pleines, et il ment
@@ -304,13 +319,16 @@ marqueur absent = lun–ven · le compte vide suit la personne · le recompte ex
 `anspruch` saisi signalé, pas converti · années closes intactes · la mesure
 **n'écrit rien** (banc ㉔) · `kontoUmstellen` idempotente.
 
-`src/modules/verwaltung/__tests__/p1-p54d2-porte.test.js`, **15 cas** : les 6 de
+`src/modules/verwaltung/__tests__/p1-p54d2-porte.test.js`, **19 cas** : les 6 de
 la porte (tranche 2/3) · ㉑ le marqueur survit à la bascule d'année, et
 `urlaubSpeichern` **ne sait pas le poser** · ㉕ l'écriture : éteinte elle ne lit
 rien, allumée elle écrit le recompte exact (5 → 1) et pose le marqueur, la trace
 nomme **les deux soldes, les deux unités et la règle**, rejouée elle n'écrit
 rien et **ne réécrit pas `convertiAm`**, un compte sans demande datée n'est pas
-touché, et sans le droit la porte refuse.
+touché, et sans le droit la porte refuse · ㉖ le compte vide fige son unité à
+la première réservation (M5 `5bcw`) : la deuxième demande reste dans la même
+unité, la clé éteinte ensuite tout redevient lun–ven, sans fiche aucun marqueur,
+et un compte qui porte déjà un solde n'en gagne pas en passant.
 
 **Mordant prouvé par mutation** (le module est neuf : un rouge « d'abord » n'y
 dirait que « le fichier n'existe pas »). Quatre mutations, quatre rouges, chacun
