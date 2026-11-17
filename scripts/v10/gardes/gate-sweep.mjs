@@ -1669,6 +1669,13 @@ export function kontrollenVon(tor) {
   // AJOUTE doit pouvoir se reprendre ») n'est pas celle de l'idempotence, et
   // la precision de ⑧ ne doit pas y changer un verdict.
   const haeuftAnGanz = korpus.some((z) => IDIOM.anhaengen.test(ohneLesung(z.code)));
+  // T44 · K3 (17.11.2026, M6.DIAG) — L'ANGLE MORT T50 DE ⑪. `haeuftAnGanz` exige une lettre apres `...` :
+  // `[...(x || []), neu]` EMPILE sans etre vu, et ⑪ disait « ohne R2 » (elle remplace). Mesure au gel
+  // (docs/t50/mesure.mjs) : 16 portes ; 15 ont une soeur au nom, dont 7 fausses (T50-38) — les passer
+  // VERT cacherait des defauts. Donc : la porte qui n'empile QUE entre parentheses est vue ; SANS soeur
+  // elle est R1 (chatSenden, vrai rouge depuis juillet) ; AVEC soeur elle GARDE « ohne R2 » jusqu'au
+  // resserrage de l'appariement (T50-38 « Conseil pour la fonte »). Banc : src/__tests__/t44-k3/.
+  const nurGeklammert = !haeuftAnGanz && korpus.some((z) => IDIOM.anhaengenGeklammert.test(ohneLesung(z.code)));
   // LE REMPLACEMENT D'UNE CLE ENTIERE PAR LA VALEUR RECUE (⑦, D4).
   const eigeneParameter = parameterVon(korpus).filter((p) => p.length > 1 && !/^(async|await|function)$/.test(p));
   const schreibZeilen = korpus.filter((z) => /\b(?:sSet|schreibungVormerken)\s*\(/.test(z.code));
@@ -2249,7 +2256,7 @@ export function kontrollenVon(tor) {
   // faute, lever une retenue, constater qu'un acompte manque — le geste
   // suivant repose l'autre valeur. Une porte qui AJOUTE une pièce à une liste,
   // elle, doit une porte pour la reprendre : c'est exactement ce que ⑪ demande.
-  else if (IDIOM.selbstUmkehr.test(name) || !haeuftAnGanz) k["RÜCKWEG"] = ohne("R2");
+  else if (IDIOM.selbstUmkehr.test(name) || (!haeuftAnGanz && !nurGeklammert)) k["RÜCKWEG"] = ohne("R2");   // T44 K3 : `[...(` n'est plus « remplace » d'office
   else if (IDIOM.nachlaufend.test(name)) k["RÜCKWEG"] = ohne("R3");
   // UN ARCHIVE NE REND RIEN : « on archive, on ne détruit pas » (doctrine
   // n°430). La pièce déposée aux archives n'est pas une décision qu'on
@@ -2324,7 +2331,7 @@ export function kontrollenVon(tor) {
       const a = /\bif\s*\(\s*!\s*([A-Za-z_$][\w$]*)\s*\)\s*(?:return|throw)\b/.exec(z.code);
       if (a && gefunden.has(a[1])) unbekanntAbgewiesen = true;
     }
-    k["RÜCKWEG"] = bruder ? gruen(RUECKWEG_WORT + bruder)
+    k["RÜCKWEG"] = bruder ? (nurGeklammert ? ohne("R2") : gruen(RUECKWEG_WORT + bruder))   // T44 K3 : soeur au nom seul + `[...(` → pas de vert (T50-38)
       : (/(alsgelesen|markgelesen|lesemark|lesung)/i.test(name) ? ohne("R5")
         : (nurRepli && unbekanntAbgewiesen ? ohne("R2") : rot("R1")));
   }
