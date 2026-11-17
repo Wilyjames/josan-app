@@ -27,6 +27,14 @@ describe("B3 · Teilzeit de chantier : Urlaub 21.–31.12.2026 par-dessus le 25.
     expect(an).toMatchObject({ urlaub: konto, am2512: ["Feiertag"] });
     expect({ stunden: an.stunden, betrag: an.betrag }).toEqual({ stunden: aus.stunden, betrag: aus.betrag });
   });
+  it("AN : Lohnausfallprinzip — le Feiertag est payé les heures de SON jour d'absence (ici 6 h), à son taux", () => {
+    lohnEntscheidSetzen(FEIERTAG_IM_URLAUB_SCHALTER, true);
+    const k = kategorienAusDaten({ monat: "2026-12", ma: TEIL, antraege: [urlaub(TEIL)], feiertage: fei, einsaetze: [], sd, heute: "2026-12-31", stundenProTag: 6 });
+    const fz = k.find((x) => x.datum === "2026-12-25"), u = k.find((x) => x.datum === "2026-12-24");
+    expect([fz.kuerzel, fz.stunden, fz.imUrlaub]).toEqual(["Feiertag", 6, true]);
+    expect(fz.stunden).toBe(u.stunden);
+    expect(kategorienLohn(sd, TEIL, k).betrag).toBe(9 * 6 * 20);
+  });
   it("AN : sans congé, ce Teilzeit n'a toujours rien le 25.12", () => {
     lohnEntscheidSetzen(FEIERTAG_IM_URLAUB_SCHALTER, true);
     expect(kats(TEIL, [])).toEqual([]);
