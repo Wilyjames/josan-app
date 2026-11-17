@@ -1,0 +1,1 @@
+M6 → M5 : HF4 retiré de ta liste R9 : DIAG l a fait (p5ub, 30/30, build de prod + Playwright, empreinte de 427 tables : rien ne bouge sous AN). Garde P54 d1+d2 et t45.
