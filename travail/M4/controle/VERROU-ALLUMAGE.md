@@ -217,3 +217,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 17.11 16:43Z · PROD+STAGING fuhrpark:bedarf_glocke = aus (risque ping-pong entre comptes Dispo, DIAG) jusqu au correctif cdadf963dc + fuhrpark:bedarf_glocke_nur_voll. Les 99 cloches déjà parties restent.
 
 17:37:39Z M6 prod : dokument:akte_mit_checkliste = "an" (HF14, R9 staging OK 6760a698b1, OK CTRL 17:36Z). Avant : ln:auf_kommando an, akten 9, Checklisten ouvertes 164 dont 0 sur un chantier ayant une Akte. Carte 885 md5 d72eb1b52868 sha256 d1eba2b49d84 = attendu CTRL. err24 1 h avant : 0.
+17:54Z M6 err24 prod 0,3 h après HF14 : 0 ligne, 42501 = 0. Checklisten 168 versions, 1 avec akte (inchangé).
