@@ -94,6 +94,7 @@ export const D7_SCHREIBSTELLEN = Object.freeze([
   ["state:ln", "src/legacy/App.jsx"],
   ["state:ln", "src/modules/ln/repository.js"],
   ["state:ln", "src/modules/ln/managementRepository.js"],
+  ["state:ln", "src/modules/ln/lnDrehen.js"],   // HF22 (17.11.2026) : « LN drehen » réécrit le rec d'UN Kasten (fileId, dateien, fassungen) par sSet, comme ses voisins — une ligne, par la porte par lignes ; aucun droit neuf
   ["state:ln", "src/modules/ln/dossierRepository.js"],
   ["state:lnanfragen", "src/modules/ln/anfrageRepository.js"],
   ["state:nachweis", "src/modules/lohn/components/NachweisTab.jsx"],
