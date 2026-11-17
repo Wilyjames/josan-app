@@ -43,7 +43,11 @@ const KME_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftst
 // H-CSS-POSTFACH (12.11) : la densité téléphone du Baustellen-Postfach, posée en <style> par
 // stilEinsetzen() (modules/dateien/postfachTelefon.js ; BaustellenPostfach.jsx l'appelle au montage).
 import { POSTFACH_TELEFON_CSS } from "../modules/dateien/postfachTelefon.js";
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// HF9 (17.11, M6.DIAG) : la feuille de l'écran LN-Zentrale premium, importée par son composant (LnZentrale.jsx:28 `import "../lnZentralePremium.css"`,
+// LnZentrale importé en statique par LnManagementView.jsx:82, qui rend LnSec) — Vite la pose au chargement du module, donc absente
+// de `css`. Lue ici comme les feuilles Team. Elle définit .lnp-mehr (le « Mehr » de LnSec.jsx:18), sous [data-lnp] seulement.
+const LNP_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/lnZentralePremium.css"), "utf8");
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
@@ -114,6 +118,13 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
     expect(re.test(STYLE), "la règle .mxb3-datei est dans la feuille lue").toBe(true);
     expect(re.test(STYLE.replace(B3_CSS, "")), "sans ma-b3.css, la classe est introuvable (banc rouge)").toBe(false);
     expect(re.test(STYLE.replace(/\.mxb3-datei/g, ".mxb3-xxx")), "règle retirée → rouge").toBe(false);
+  });
+
+  it("TÉMOIN · le banc lit lnZentralePremium.css : sans cette feuille, .lnp-mehr est signalée ; retirer sa règle la fait rougir", () => {
+    const re = /\.lnp-mehr(?![a-z0-9-])/;
+    expect(re.test(STYLE), "la règle .lnp-mehr est dans la feuille lue").toBe(true);
+    expect(re.test(STYLE.replace(LNP_CSS, "")), "sans lnZentralePremium.css, la classe est introuvable (banc rouge)").toBe(false);
+    expect(re.test(STYLE.replace(/\.lnp-mehr/g, ".lnp-xxx")), "règle retirée → rouge").toBe(false);
   });
 
   it("TÉMOIN · le banc lit ma-eingang.css : sans cette feuille, .kme-ordnung est signalée ; retirer sa règle la fait rougir", () => {
