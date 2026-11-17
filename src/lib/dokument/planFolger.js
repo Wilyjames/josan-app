@@ -262,7 +262,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     // K4-PLANFOLGER-TIEFE (PRÜFER-25 Auflage (b)) : „laden“ reist als `nurGeburt` bis in die Ablage — ohne
     // Vergleich (Doublure, Köpfe gefallen) oder mit blinden Köpfen wird eine bestehende Kette dort gehalten.
     if (anlass === "laden") auftrag = { ...auftrag, nurGeburt: true };
-    if (nurAufKommando) auftrag = { ...auftrag, keineGeburt: true };   // HOTFIX LN-ZEITRAUM : interrupteur EIN — aucune naissance sans commande
+    const bestellt = auftrag.bestellt === true; if (bestellt) { auftrag = { ...auftrag }; delete auftrag.bestellt; }   /* HF18 : un LN COMMANDÉ au Kasten peut naître (ln:bestellung_gebiert) */ if (nurAufKommando && !bestellt) auftrag = { ...auftrag, keineGeburt: true };   // HOTFIX LN-ZEITRAUM : interrupteur EIN — aucune naissance sans commande
     const p = await holePruefer();
     const schon = p ? p.pruefe(auftrag) : null;
     if (schon) return schon;
@@ -275,7 +275,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
         // Die neue Version entsteht beim Plan-Schreiben DIESER Sitzung (planGeschriebenAbonnieren) oder per Geste.
         if (stand.veraltet !== true || anlass === "laden") return { art: "unveraendert", gehalten: true, dokument: letzte };
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am, id: "dok-" + empreinte(JSON.stringify([letzte.id, stand.am])) };
-      } else if (nurAufKommando) {
+      } else if (nurAufKommando && !bestellt) {
         bilanz.ohneKommando += 1;
         return { art: "unveraendert", gehalten: true, keineGeburt: true, dokument: null };
       } else {
@@ -303,7 +303,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     if (ab.ln.length && (ab.vorgabe === "standard" || ab.vorgabe === "name")) bilanz.vorgabe[ab.vorgabe].push(gruppe.baustelle || "?");
     for (const v of ab.ln) {
       let r;
-      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN }, planStaende); }
+      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN, ...(lnVorbereitetNurAufWunsch() && lnBestellungGebiert() ? { bestellt: true } : {}) }, planStaende); }   // HF18 : sous ln:vorbereitet_nur_auf_wunsch, un ordre LN n'existe QUE pour une grappe commandée
       catch (e) { r = { refus: { code: "fehler", text: String(e && e.message || e) } }; }
       zaehle(bilanz.ln, r, gruppe.baustelle || "?");
     }
@@ -563,7 +563,7 @@ const geburtOffen = { n: 0 };
 //  chaque grappe). Rien de déjà rangé n'est effacé ni archivé.
 //  docs/schalter/ln-vorbereitet-nur-auf-wunsch.md.
 // ============================================================
-import { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER, lnArtWirksam, lnArtKarteAus, LN_ART } from "../lnPapier.js"; import { sGet as lnArtSGet } from "../storage.js";
+import { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER, lnArtWirksam, lnArtKarteAus, LN_ART, lnBestellungGebiert } from "../lnPapier.js"; import { sGet as lnArtSGet } from "../storage.js";
 export { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER };
 /** VRAI : sous AN, aucun Kasten de la grappe n'a commandé le LN vorbereitet — le papier fait foi. */
 export function lnPapierGilt(weeks, gruppe, karte = null) {
