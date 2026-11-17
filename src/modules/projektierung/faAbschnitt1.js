@@ -11,8 +11,8 @@
 //  vient sa valeur :
 //    · "sipla"   : lue dans le Sicherungsplan d'origine (dates, lieu, voie, km) ;
 //    · "vorgabe" : la formule habituelle de la maison pour ce travail ;
-//    · "eingabe" : ce que le plan ne dit pas (Betra, courriel, téléphone) ;
-//    · "konto"   : le nom de la personne connectée ;
+//    · "eingabe" : ce que le plan ne dit pas (Betra, téléphone) ;
+//    · "konto"   : le nom et l'adresse e-mail de la personne connectée ;
 //    · "eigen"   : la valeur saisie par l'utilisateur, qui l'emporte toujours.
 //  Rien n'est écrit ici ; les saisies se gardent au dossier sous
 //  optionen.faAbschnitt1 = { [voie]: { [champ]: texte } }.
@@ -108,7 +108,7 @@ export function faGleise(modell, plan) {
 }
 
 /** Ce que le plan d'origine propose, champ par champ. */
-function vorschlaege(modell, fa, { akteurName } = {}) {
+function vorschlaege(modell, fa, { akteurName, akteurEmail } = {}) {
   const kopf = (modell && modell.kopf) || {};
   const a1 = (modell && modell.abschnitte1) || [];
   const erstes = a1[0] || {};
@@ -126,7 +126,8 @@ function vorschlaege(modell, fa, { akteurName } = {}) {
   const unternehmen = sauber(modell && modell.sicherungsunternehmen).replace(/,$/, "");
   return {
     inKraft: s(zeitpunkt(ik)), ausserKraft: s(zeitpunkt(ak)), betra: kopf.betra ? s(kopf.betra) : e(),
-    unternehmen: unternehmen ? s(unternehmen) : v(FIRMA_VORGABE), email: e(),
+    unternehmen: unternehmen ? s(unternehmen) : v(FIRMA_VORGABE),
+    email: sauber(akteurEmail) ? { wert: sauber(akteurEmail), herkunft: "konto" } : e(),
     arbeiten: v(FA1_ARBEITEN),
     ort: erstes.ort === "freie_strecke" ? s("Freie Strecke") : erstes.ort === "bahnhof" ? s("Bahnhof") : e(),
     nebenDemGleis: v("Nein"),
@@ -155,16 +156,16 @@ function vorschlaege(modell, fa, { akteurName } = {}) {
  * @param {object} modell   le plan lu (avec ses corrections)
  * @param {object} plan     planen(modell)
  * @param {object} [eingaben]  optionen.faAbschnitt1
- * @param {{gleis?:string, akteurName?:string}} [wahl]
+ * @param {{gleis?:string, akteurName?:string, akteurEmail?:string}} [wahl]  le nom et l'adresse du compte connecté
  * @returns {{noetig:boolean, gleise:Array, gleis:string|null, nummer:string, felder:Array, offen:string[], geaendert:number}}
  */
-export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName } = {}) {
+export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName, akteurEmail } = {}) {
   const gleise = faGleise(modell, plan);
   const nummer = sauber(modell && modell.kopf && modell.kopf.nummer);
   if (!gleise.length) return { noetig: false, gleise, gleis: null, nummer, felder: [], offen: [], geaendert: 0, unterschrift: null };
   const fa = gleise.find((g) => g.gleis === gleis) || gleise[0];
   const eigen = (eingaben && typeof eingaben === "object" && eingaben[fa.gleis] && typeof eingaben[fa.gleis] === "object") ? eingaben[fa.gleis] : {};
-  const vor = vorschlaege(modell, fa, { akteurName });
+  const vor = vorschlaege(modell, fa, { akteurName, akteurEmail });
   const felder = FA1_FELDER.map((f) => {
     const v = vor[f.id] || { wert: "", herkunft: "eingabe" };
     const hat = typeof eigen[f.id] === "string";

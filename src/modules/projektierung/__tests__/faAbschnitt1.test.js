@@ -23,6 +23,7 @@ import { FA1_BLAU, faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { SCHALTER_FA_ABSCHNITT1, faAbschnitt1An } from "../schalter.js";
 import { FUNKTIONEN, FUNKTION_SATZ } from "../ergebnis.js";
 import FaAbschnitt1 from "../components/FaAbschnitt1.jsx";
+import { kontoEmailLesen } from "../kontoEmail.js";
 import { PLANER, ZEIT, agl, ngl, rechnen } from "./szenarienFixture.js";
 
 const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
@@ -303,6 +304,27 @@ describe("④ bis · la signature de l'Abschnitt 1", () => {
   });
 });
 
+describe("l'adresse e-mail du compte connecté", () => {
+  const sitzung = (email) => async () => ({ data: { session: email === undefined ? null : { user: { email } } } });
+  it("se lit dans la session ; hors session, illisible ou mal formée : rien", async () => {
+    expect(await kontoEmailLesen({ sitzung: sitzung("planung@banc.example") })).toBe("planung@banc.example");
+    expect(await kontoEmailLesen({ sitzung: sitzung("  planung@banc.example ") })).toBe("planung@banc.example");
+    expect(await kontoEmailLesen({ sitzung: sitzung(undefined) })).toBe("");
+    expect(await kontoEmailLesen({ sitzung: sitzung("ohne-at") })).toBe("");
+    expect(await kontoEmailLesen({ sitzung: sitzung(null) })).toBe("");
+    expect(await kontoEmailLesen({ sitzung: async () => { throw new Error("keine Sitzung"); } })).toBe("");
+  });
+  it("devient la proposition de 1.1 ; une saisie l'emporte ; sans compte, la ligne reste libre", () => {
+    const f = fall();
+    const feld = (a1) => a1.felder.find((x) => x.id === "email");
+    expect(feld(faAbschnitt1(f.modell, f.plan, {}, { akteurEmail: "planung@banc.example" }))).toMatchObject({ wert: "planung@banc.example", herkunft: "konto" });
+    expect(feld(faAbschnitt1(f.modell, f.plan, {}, {}))).toMatchObject({ wert: "", herkunft: "eingabe" });
+    const a1 = faAbschnitt1(f.modell, f.plan, {}, { akteurEmail: "planung@banc.example" });
+    const eigen = faAbschnitt1(f.modell, f.plan, { [a1.gleis]: { email: "buero@banc.example" } }, { akteurEmail: "planung@banc.example" });
+    expect(feld(eigen)).toMatchObject({ wert: "buero@banc.example", herkunft: "eigen", vorschlag: "planung@banc.example" });
+  });
+});
+
 describe("⑤ la clé et l'écran", () => {
   it("éteinte par défaut ; allumée seulement avec le module", () => {
     expect(SCHALTER_FA_ABSCHNITT1).toBe("projektierung:fa_abschnitt1");
@@ -364,7 +386,11 @@ describe("⑤ la clé et l'écran", () => {
     expect(seite).toContain('data-anker="projektierung-fa1-freiwillig"');
     expect(seite).not.toContain("bitte eintragen");
     expect(seite).toContain('data-anker="projektierung-fa1-aendern"');
-    // Avec le nom du compte, le nom se lit aussi.
+    // Avec le compte connecté, le nom et l'adresse e-mail se lisent aussi : plus rien à saisir pour eux.
+    const mitKonto = html(f, { akteurName: "Planerin Banc", akteurEmail: "planung@banc.example" });
+    expect(mitKonto).toMatch(/data-anker="projektierung-fa1-feld-email" data-lesen="ja">planung@banc\.example</);
+    expect(mitKonto).toMatch(/data-anker="projektierung-fa1-zeile-email" data-herkunft="konto"/);
+    expect(mitKonto).toContain("aus Ihrem Konto");
     expect(html(f, { akteurName: "Planerin Banc" })).toMatch(/data-anker="projektierung-fa1-feld-name" data-lesen="ja">Planerin Banc</);
   });
 
