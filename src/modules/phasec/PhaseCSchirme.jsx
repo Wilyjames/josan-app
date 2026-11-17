@@ -78,7 +78,7 @@ import {
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx"; import { kontrolleErfassungSpeichern } from "../projekte/kontrolleErfassungSpeichern.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../lib/audit/nichtkonformitaeten.js"; import { saveFile } from "../../lib/files.js";
 import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx"; import { usePanelEscape } from "./escape.js";   // REV-PHASEC 2 : Échap ferme, le pad garde la priorité
-import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; const PHASEC_GESTEN = new Map(); const EINSAETZE_MERK = new WeakMap(); const einsaetzeGemerkt = (weeks, dok, lies) => { if (!dok || typeof dok !== "object" || !weeks || typeof weeks !== "object") return lies(dok); let m = EINSAETZE_MERK.get(weeks); if (!m) { m = new WeakMap(); EINSAETZE_MERK.set(weeks, m); } if (!m.has(dok)) m.set(dok, lies(dok)); return m.get(dok); };   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait) · MOD-PHASEC 4 (11.11.2026) : UNE lecture du plan par document et par état du plan
+import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; import { nachfuehrenAufKommandoAn } from "../../lib/dokument/nachfuehrenAufKommando.js"; const PHASEC_GESTEN = new Map(); const EINSAETZE_MERK = new WeakMap(); const einsaetzeGemerkt = (weeks, dok, lies) => { if (!dok || typeof dok !== "object" || !weeks || typeof weeks !== "object") return lies(dok); let m = EINSAETZE_MERK.get(weeks); if (!m) { m = new WeakMap(); EINSAETZE_MERK.set(weeks, m); } if (!m.has(dok)) m.set(dok, lies(dok)); return m.get(dok); };   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait) · MOD-PHASEC 4 (11.11.2026) : UNE lecture du plan par document et par état du plan
 
 /**
  *  `ziel` ARRIVE EN PROP, il n'est pas écouté ici — et c'est délibéré.
@@ -428,7 +428,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   }, [schirm, checklistenGruppe, weeks, aktenRegister, projekte, matQuelle]);
   const checklisteNachgefuehrt = useRef("");
   useEffect(() => {
-    if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return; // R34 + R35 : sans Verbrauch NI registre des Akten lus, pas de suivi (sinon une version sans IST, ou sans Akte puis avec)
+    if (nachfuehrenAufKommandoAn()) return; if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return; // R34 + R35 : sans Verbrauch NI registre des Akten lus, pas de suivi (sinon une version sans IST, ou sans Akte puis avec)
     const letzte = checklistenKette[checklistenKette.length - 1];
     const u = nachfuehrEntscheid({ letzte, entwurf: checklisteLive, planStaende: planStaendeDerGruppe(weeks, checklistenGruppe) });
     if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;
