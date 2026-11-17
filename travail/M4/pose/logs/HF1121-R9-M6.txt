@@ -1,0 +1,3 @@
+# HF1121 / HF7 — R9 (M6)
+10:04:58Z Essai SQL direct sous un compte MA : 0 ligne (le MA n écrit pas state:fuelreq par UPDATE direct ; sa porte est autre) → sans preuve, non compté.
+Preuves retenues : (1) garde serveur trg_15u lu par CTRL et M6 : refuse seulement motiv vide ; (2) PROD, lecture seule : depuis le 12.11, 2 demandes besonderheit AVEC motiv acceptées par la même porte (dernière demande 17.11 09:59Z), 0 Nachträgliche (cohérent avec la panne) ; (3) bancs pglite serveur t04-1112 + m2-motiv-pflicht server + hf7 : 52/52 verts sur dc778dc205 (ASM), CTRL 13/13 et 10 rouges sans le code. HF7 ne change que le client (champ motiv + liste). VERDICT M6 : R9 VERT sur preuve indirecte, à confirmer par le premier dépôt réel en prod (suivi M6).

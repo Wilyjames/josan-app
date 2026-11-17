@@ -1,0 +1,7 @@
+Tue Nov 17 09:39:57 UTC 2026
+dc778dc205 Hotfix hf/1121 : chaîne après HF7v2 a8ead3dafa
+  https://josan-app-staging.josan-cockpit.workers.dev
+Current Version ID: e878398e-16ae-40f9-a725-bb4c402f3418
+✓ Témoin écrit : le staging a reçu index-C0MRdlTy.js (dc778dc205) à 2026-11-17T09:40:20.424Z.
+  La porte de production l'acceptera pendant trente minutes.
+Tue Nov 17 09:40:20 UTC 2026
