@@ -204,3 +204,5 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 13:27:23Z PROD hf/1124 e65e4d21fe (HF11 statut MA, HF12 material veraltet, HF13 archiv_nachholen, cloche v2 + n301 ; CTRL CONFORME 13:10Z ; staging 13:11:24Z +15 propre). Clés AUS (ma:status_ehrlich, plan:material_veraltet, dokumente:archiv_nachholen, glocke:panel_v2). Carte 850 fb972fdf2930 inchangée.
 - 13:45:09Z PROD données HF13 arriéré : 534 versions dépassées sorties de state:dokumente (7,68 → 2,55 Mo), lauf prod-hf13-1, aucun DELETE, gardées dans dokumente_versionen + vorher_text + Papierkorb ; lignes suivies (kopf 317 = fiches).
 - 14:10:04Z PROD hf/1124d 03aaf252f9 (déploiement sans coupure DIAG c40f + ASSETS_OHNE_LUECKE an ; CTRL CONFORME 13:54Z ; staging 13:52:59Z +15 propre) : 96 anciens assets repris, anciens chunks 200 JS, inconnu 404. 14:11Z boot_auto_neu_laden = an en prod (read_from).
+
+- 17.11 15:07:07Z · PROD hf/1125d 4ed30914fe (CTRL CONFORME 14:49Z + styles 15:01Z ; staging 14:50:13Z +15 err 0) · version 0c35fa2d · carte 851 609dd420f468 inchangée · aucun allumage prod (vague 1 au staging seulement).
