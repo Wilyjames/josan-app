@@ -248,6 +248,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "demo:team-chat-archiv",
   "file:foto-ablage-lkw7",
   "ln:auf_kommando",
+  "ln:drehen",
   "ln:menage",
   "ln:ordre_css",
   "ln:ordre_entscheid_ln",
