@@ -88,6 +88,19 @@ function entfaelltGrund(modell, pfad, feld, felder, plan) {
   return null;
 }
 
+/** Les rangées du tableau 2.9 de la lecture élargie (17.11.2026) : une ligne du rapport seulement si la lecture en parle. */
+const METER_FELDER = ["gleisabstandM", "seitlicherGleisbereichM", "arbeitsbreiteM", "sicherheitsraumAbstandM", "ablegenAbstandM", "abstandNebenGleisM"];
+const ZEILEN_ERWEITERT = [
+  ["gleisabstandM", "Minimaler Gleisabstand (2.9)", true],
+  ["seitlicherGleisbereichM", "Seitlicher Gleisbereich (2.9)", false],
+  ["arbeitsbreiteM", "Arbeitsbreite in Richtung dieses Gleises (2.9)", false],
+  ["sicherheitsraumAbstandM", "Mindestabstand des Sicherheitsraumes zur Gleismitte (2.9)", false],
+  ["ablegenAbstandM", "Mindestabstand für das Ablegen (2.9)", false],
+  ["abstandNebenGleisM", "Arbeiten neben dem Gleis: geringster Abstand zur Gleismitte (2.9)", false],
+  ["lueAusgeschlossen", "Ausschluss von Lü-Sendungen (2.9)", false],
+  ["faMitReduzierung", "Feste Absperrung: Reduzierung des seitlichen Gleisbereichs", true],
+];
+
 const ART_WORT = { fest: "feste Arbeitsstelle", wandernd: "kontinuierlich wandernd", punktuell: "punktuell" };
 const kmText = (x) => (typeof x === "number" ? x.toFixed(3).replace(".", ",") : null);
 const zeitText = (z) => (z && z.datum ? `${z.datum}${z.uhrzeit ? ` ${z.uhrzeit} Uhr` : ""}` : null);
@@ -102,6 +115,9 @@ export function wertText(feld, wert) {
   if (feld === "richtung") return wert === "beide" ? "aus beiden Richtungen" : String(wert);
   if (feld === "raeumzeitS") return typeof wert === "number" ? `${wert} s` : String(wert);
   if (feld === "laengeM") return `${String(wert).replace(".", ",")} m`;
+  if (METER_FELDER.includes(feld)) return typeof wert === "number" ? `${wert.toFixed(2).replace(".", ",")} m` : String(wert);
+  if (feld === "lueAusgeschlossen") return wert === true ? "Ja" : wert === false ? "Nein" : String(wert);
+  if (feld === "faMitReduzierung") return wert === true ? "mit Reduzierung" : wert === false ? "ohne Reduzierung" : String(wert);
   if (feld === "art") return ART_WORT[wert] || String(wert);
   if (feld === "inKraft" || feld === "ausserKraft") return zeitText(wert);
   return String(wert);
@@ -112,11 +128,13 @@ const gleisTitel = (g) => `${g.art === "agl" ? "Arbeitsgleis" : "Nachbargleis"} 
 /** Les rubriques connues : [chemin, libellé, champ, pilote-t-elle le calcul ?]. */
 function rubriken(modell) {
   const r = [];
+  const gelesen = (modell.lesung && modell.lesung.felder) || {};
   const kopf = { id: "kopf", titel: "Kopf des Sicherungsplans", zeilen: [
     ["kopf.nummer", "Sicherungsplan Nr.", "nummer", false],
     ["kopf.inKraft", "In Kraft ab", "inKraft", true],
     ["kopf.ausserKraft", "Außer Kraft ab", "ausserKraft", true],
     ["kopf.betra", "Betra Nr.", "betra", false],
+    ...(gelesen["kopf.betraAntrag"] ? [["kopf.betraAntrag", "Betra-Antrag (1.4)", "betraAntrag", false]] : []),
     ["kopf.ausgabe", "Ausgabe des Vordrucks", "ausgabe", false],
   ] };
   r.push(kopf);
@@ -132,6 +150,7 @@ function rubriken(modell) {
       [`${p}.arbeiten`, "Art der Arbeiten (1.2)", "arbeiten", false],
       [`${p}.betriebsstelle`, "Betriebsstelle", "betriebsstelle", false],
       [`${p}.strecke`, "VzG-Strecke", "strecke", false],
+      ...(gelesen[`${p}.nr`] ? [[`${p}.nr`, "Abschnitt 1 Nr.", "nr", false]] : []),
     ] });
   });
   for (const g of modell.gleise || []) {
@@ -147,6 +166,7 @@ function rubriken(modell) {
       [`${p}.kmBis`, "bis km", "kmBis", true],
       [`${p}.dauer`, "Dauer der Arbeiten", "dauer", false],
       [`${p}.name`, "Bezeichnung", "name", false],
+      ...ZEILEN_ERWEITERT.filter(([feld]) => gelesen[`${p}.${feld}`]).map(([feld, titel, steuert]) => [`${p}.${feld}`, titel, feld, steuert]),
     ] });
   }
   return r;

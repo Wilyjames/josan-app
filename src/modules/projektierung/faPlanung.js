@@ -113,6 +113,9 @@ function zeileVon(fa, gleis, rechnung, w, profil, eingaben) {
   const mitAtws = String((rechnung || {}).verfahren || "") === "feste_absperrung_atws";
   const abstandIstM = istZahl(je.abstandM) ? je.abstandM : null;
   const gleisabstandM = istZahl(je.gleisabstandM) ? je.gleisabstandM : gleis && istZahl(gleis.gleisabstandM) ? gleis.gleisabstandM : null;
+  // « mit / ohne Reduzierung » : la saisie du planificateur, sinon ce que le Sicherungsplan a coché (lecture élargie).
+  const reduzierungLautPlan = gleis && typeof gleis.faMitReduzierung === "boolean" ? gleis.faMitReduzierung : null;
+  const mitReduzierung = typeof je.mitReduzierung === "boolean" ? je.mitReduzierung : reduzierungLautPlan;
   let soll = null;
   let vImSystem = null;
   let abstandEinstellbar = null;
@@ -120,7 +123,7 @@ function zeileVon(fa, gleis, rechnung, w, profil, eingaben) {
   else {
     if (vKmh > FA_REGELN.vArbeitMitWarnungKmh.wert) hinweise.push("faplan_v_ueber_160");
     if (z.vMaxKmh != null) { vImSystem = vKmh <= z.vMaxKmh; if (!vImSystem) hinweise.push("faplan_v_ueber_system"); }
-    const s = faAbstandSoll(vKmh, je.mitReduzierung === true);
+    const s = faAbstandSoll(vKmh, mitReduzierung === true);
     if (!s.fehler) {
       soll = s;
       if (z.abstandMinM != null && z.abstandMaxM != null) {
@@ -148,6 +151,9 @@ function zeileVon(fa, gleis, rechnung, w, profil, eingaben) {
     gefahrenbereichM: soll ? soll.gefahrenbereichM : null, reduzierungM: soll ? soll.reduzierungM : null,
     abstandSollM: soll ? soll.sollM : null, abstandIstM, abstandEinstellbar,
     gleisabstandM, abstandBisArbeitsgleisM: gleisabstandM != null && bezug != null ? rund2(gleisabstandM - bezug) : null,
+    // Ces champs ne naissent que si le plan lu porte la valeur : sans lecture élargie, la ligne est celle d'avant.
+    ...(reduzierungLautPlan != null ? { mitReduzierung: mitReduzierung === true, reduzierungLautPlan } : {}),
+    ...(gleis && istZahl(gleis.gleisabstandM) ? { gleisabstandLautPlanM: gleis.gleisabstandM } : {}),
     hinweise: [...new Set(hinweise)],
   };
   zeile.material = faMaterial(zeile, z, profil);
