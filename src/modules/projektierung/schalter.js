@@ -58,6 +58,16 @@ export function schichtenSerieAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_SCHICHTEN_SERIE) === true; } catch { return false; }
 }
 
+/**
+ * Les règles de la maison pour le matériel (17.11.2026, Baustein 3) : pièces par poste, réserve,
+ * matériel laissé en place. Une clé à part, ÉTEINTE par défaut : éteinte, seules les saisies du
+ * dossier comptent, comme avant.
+ */
+export const SCHALTER_MATERIAL_HAUS = "projektierung:material_hausregeln";
+export function materialHausregelnAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_MATERIAL_HAUS) === true; } catch { return false; }
+}
+
 /** Qui voit le module allumé : les profils qui écrivent le Wochenplan, selon
  *  le droit en vigueur (le standard de la maison ou sa surcharge des
  *  Stammdaten), et eux seuls. */

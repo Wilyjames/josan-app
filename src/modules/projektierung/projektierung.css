@@ -457,6 +457,8 @@
 .pj details > summary { cursor: pointer; }
 .pj .fns { line-height: 1.45; }
 
+.pj .pj-bedarf-haus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+
 /* ── Toutes les Schichten du plan en un geste (17.11.2026, Baustein 2) ── */
 .pj .pj-serie { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: var(--pj-flaeche); box-shadow: 0 0 0 1px var(--pj-linie); display: flex; flex-direction: column; gap: 12px; }
 .pj .pj-serie-kopf { display: flex; flex-direction: column; gap: 4px; }

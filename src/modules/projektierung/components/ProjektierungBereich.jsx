@@ -36,6 +36,8 @@ import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, dossierAnlegen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
+import { materialHausregelnAn } from "../schalter.js";
+import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
 import { kmText } from "../schema.js";
@@ -513,7 +515,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     lf: () => <LfAbschnitt key={dossier.id} {...eingabe} />,
     streckenband: () => <StreckenbandAbschnitt {...gemeinsam} />,
     einweisung: () => <EinweisungAbschnitt {...gemeinsam} />,
-    bedarf: () => <BedarfAbschnittMitLager {...eingabe} weitereListen={weitereListen} personal={bedarf ? bedarf.personal : null} onPdf={bedarfPdfOeffnen} onLagerBedarf={darfMelden ? lagerMelden : undefined} />,
+    bedarf: () => <BedarfAbschnittMitLager {...eingabe} onZiel={setReiter} weitereListen={weitereListen} personal={bedarf ? bedarf.personal : null} onPdf={bedarfPdfOeffnen} onLagerBedarf={darfMelden ? lagerMelden : undefined} />,
     kalkulation: () => <KalkulationAbschnitt {...eingabe} />,
     sonder: () => <SonderAbschnitt {...eingabe} />,
     ...(plan.festeAbsperrungen.length > 0 ? { fa: () => <FaAbschnitt {...eingabe} /> } : {}),
@@ -633,6 +635,15 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           const r = await projektierungRepository.regelwerkZuruecksetzen({ version: hausVersion, grund, akteur, rolle: drole || null });
           if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); return false; }
           setHaus(KEIN_HAUS); setHausVersion(r.version); return true;
+        }} />}
+
+      {/* Baustein 3 (17.11.2026) : les règles de la maison pour le matériel, derrière leur clé (éteinte). */}
+      {aktiv === "hausregeln" && materialHausregelnAn() && <MaterialHausregeln haus={haus} darfAendern={Boolean(akteur)} toast={toast}
+        onSpeichern={async (bedarfNeu) => {
+          const werte = { ...haus }; if (bedarfNeu) werte.bedarf = bedarfNeu; else delete werte.bedarf;
+          const r = await projektierungRepository.regelwerkSpeichern({ werte, version: hausVersion, grund: "Vorgaben des Hauses für das Material geändert", akteur, rolle: drole || null });
+          if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); return false; }
+          setHaus(r.werte || KEIN_HAUS); setHausVersion(r.version); return true;
         }} />}
 
       {aktiv === "hausregeln" && <KiHilfeEinstellung haus={haus} darfAendern={Boolean(akteur)} toast={toast}
