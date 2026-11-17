@@ -1372,7 +1372,7 @@ const _monatPlus = (monat, d) => { const [j, m] = monat.split("-").map(Number); 
  *  Soll/Tag (`kategorienAusDaten`, ein Tag eine Kategorie). Der Saldo wird ab
  *  dem Monat des Büro-Beginns (einsatzbereichAb, sonst Eintritt) vorgetragen.
  *  NUR ANZEIGE : nichts davon fließt in `bueroLohnMonat`. Ohne Soll : []. */
-export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [], ist = null, befund = null }) {
+export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [], istKarte = null, befund = null }) {   // B1d : `istKarte` (state:ist) — `ist` est ici le nom des heures faites
   const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
   const sollTag = bueroSollTag((konfig || {})[maId]);
   if (!ma || sollTag == null || !/^\d{4}-\d{2}$/.test(String(bisMonat || ""))) return [];
@@ -1392,7 +1392,7 @@ export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege
       if (ma.austritt && iso > ma.austritt) continue;
       tage++;
     }
-    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [], stundenProTag: sollTag, feiertage, einsaetze: einsaetze || [], sd, ist, befund });
+    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [], stundenProTag: sollTag, feiertage, einsaetze: einsaetze || [], sd, ist: istKarte, befund });
     const ist = _r2(kats.reduce((a, x) => a + (+x.stunden || 0), 0));
     const soll = _r2(tage * sollTag);
     const saldo = _r2(ist - soll);
