@@ -2,25 +2,40 @@
 //  17.11.2026 · HF15 — « PFLICHTANGABEN NACHTRAGEN », l'écran (LN-Management).
 //  Lecture seule : la liste (pflichtListe.js) et, pour chaque Pflicht ouverte,
 //  le geste qui la ferme — ouvrir le document, aller aux Kundenstammdaten,
-//  aller au Wochenplan. Rien n'est écrit ici. Les numéros (Leistungsnachweis-Nr.,
+//  aller au Wochenplan. Aucun document n'est écrit ici. Les numéros (Leistungsnachweis-Nr.,
 //  Projekt-Nr., SAP…) restent visibles comme rappels : ils ne bloquent rien.
 //  Sous read_from["ln:pflicht_liste"] = "an" ; éteint, l'écran n'existe pas.
+//  HF16 : quand l'hôte passe `setStammdaten` (sous-clé ln:pflicht_liste_typ + droit des Betriebsregeln), le LNW-Typ
+//  d'un Kunde se confirme sur place, en deux temps (choisir, puis « Bestätigen ») : une fiche des Kundenstammdaten.
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
+import { dokumenteListeAbfrage, useVolleDokumente } from "../../../lib/dokument/listenLeser.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
-import { pflichtListe, pflichtGeste, PFLICHT_ARTEN } from "../pflichtListe.js";
+import { pflichtListe, pflichtGeste, PFLICHT_ARTEN, kundenTypSetzen, brauchtFiche } from "../pflichtListe.js";
+import { kundeEntscheidung, LNW_TYPEN_MIT_MUSTER, LNW_TYP_LABEL } from "../../../lib/kunden.js";
 
 const tag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 const zeitraumText = (z) => (z && z.von ? (z.bis && z.bis !== z.von ? `${tag(z.von)} – ${tag(z.bis)}` : tag(z.von)) : "");
 const LEISE = { color: "var(--tx-muted)", fontSize: "var(--fs-sm)" };   // un texte d'accompagnement, sans la boîte de `.hint`
 const oeffne = (id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id });
 
-export default function PflichtListe({ dokumente = undefined, onZuStammdaten = undefined, onZumPlan = undefined }) {
+export default function PflichtListe({ dokumente = undefined, onZuStammdaten = undefined, onZumPlan = undefined, stammdaten = undefined, setStammdaten = undefined, toast = undefined }) {
+  const [wahl, setWahl] = useState(null);   // { kunde, typ } en attente de confirmation
+  const [refus, setRefus] = useState("");
+  const bestaetigen = () => {
+    if (!wahl || !setStammdaten) return;
+    const r = kundenTypSetzen(stammdaten, wahl.kunde, wahl.typ);
+    if (r.refus) { setRefus(r.refus.text || tt("Der LNW-Typ konnte nicht gespeichert werden.")); return; }
+    setRefus(""); setStammdaten(r.stammdaten); setWahl(null);
+    toast && toast(`✓ ${wahl.kunde} · ${tt(LNW_TYP_LABEL[wahl.typ] || wahl.typ)} · ${tt("Kundenstammdaten gespeichert")}`);
+  };
   const q = useQuery({ ...dokumenteListeAbfrage(), enabled: dokumente === undefined });
-  const quelle = dokumente === undefined ? q.data : dokumente;
+  const koepfe = dokumente === undefined ? q.data : dokumente;
+  // Sous tables la liste est faite de têtes, sans le nom du Kunde : les pièces « LNW-Typ » sont lues entières ; en attendant, les têtes.
+  const voll = useVolleDokumente(koepfe, brauchtFiche);
+  const quelle = voll || koepfe;
   const [art, setArt] = useState(null);
   const L = useMemo(() => pflichtListe(quelle, { art }), [quelle, art]);
   const gesamt = useMemo(() => (art ? pflichtListe(quelle).dokumente : L.dokumente), [quelle, art, L]);
@@ -47,7 +62,20 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
           <div className="kf-item" data-anker="ln-pflicht-kunden">
             <div className="kf-item-h"><b className="kf-item-t">{tt("LNW-Typ fehlt bei")} {L.kundenOhneTyp.length} {tt("Kunden")}</b><span className="grow" />
               {onZuStammdaten && <button type="button" className="btn-ghost" onClick={onZuStammdaten}>{tt("Kundenstammdaten öffnen")}</button>}</div>
-            <div className="kf-item-z">{L.kundenOhneTyp.map((k) => <span key={k.kunde} className="kf-chip grau">{k.kunde} · {k.dokumente}</span>)}</div>
+            {!setStammdaten && <div className="kf-item-z">{L.kundenOhneTyp.map((k) => <span key={k.kunde} className="kf-chip grau">{k.kunde} · {k.dokumente}</span>)}</div>}
+            {setStammdaten && L.kundenOhneTyp.map((k) => { const e = kundeEntscheidung(stammdaten, k.kunde), offen = wahl && wahl.kunde === k.kunde; return (
+              <div key={k.kunde} className="kf-item-z" data-anker="ln-pflicht-kunde" data-kunde={k.kunde} style={{ flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)" }}>
+                <b>{k.kunde}</b><span className="kf-chip grau">{k.dokumente} {tt(k.dokumente === 1 ? "Dokument" : "Dokumente")}</span><span className="grow" />
+                {e.geregelt && <span className="kf-chip" data-anker="ln-pflicht-typ-bestaetigt">✓ {tt(LNW_TYP_LABEL[e.kunde.lnwTyp] || e.kunde.lnwTyp)} · {tt("bestätigt, die Dokumente folgen")}</span>}
+                {!e.geregelt && !offen && <div className="seg" role="group" aria-label={`${tt("LNW-Typ für")} ${k.kunde}`} style={{ flexWrap: "wrap" }}>
+                  {LNW_TYPEN_MIT_MUSTER.map((t) => <button type="button" key={t} data-anker="ln-pflicht-typ" data-typ={t} title={tt(LNW_TYP_LABEL[t] || t)} onClick={() => { setRefus(""); setWahl({ kunde: k.kunde, typ: t }); }}>{t}</button>)}</div>}
+                {!e.geregelt && offen && <>
+                  <span style={{ flexBasis: "100%" }}>{tt(LNW_TYP_LABEL[wahl.typ] || wahl.typ)} {tt("für")} „{k.kunde}“ {tt("bestätigen? Gilt für alle Leistungsnachweise dieses Kunden.")}</span>
+                  <button type="button" className="btn-mini green" data-anker="ln-pflicht-typ-ja" onClick={bestaetigen}>{tt("Bestätigen")}</button>
+                  <button type="button" className="btn-ghost" data-anker="ln-pflicht-typ-nein" onClick={() => setWahl(null)}>{tt("Abbrechen")}</button></>}
+              </div>
+            ); })}
+            {refus && <div className="hint" role="alert" data-anker="ln-pflicht-typ-refus">{refus}</div>}
             <div style={LEISE}>{tt("Ein bestätigter LNW-Typ gilt für alle Leistungsnachweise dieses Kunden: sie folgen beim nächsten Durchgang des Wochenplans.")}</div>
           </div>
         )}
