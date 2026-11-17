@@ -121,6 +121,10 @@ export function modellVergleich(alt, neu) {
       zeile(P, "v_zul", W.vZulKmh, mit(x.vZulKmh, "km/h"), mit(y.vZulKmh, "km/h"), bezug),
       zeile(P, "v_arbeit", W.vArbeitKmh, mit(x.vArbeitKmh, "km/h"), mit(y.vArbeitKmh, "km/h"), bezug),
       zeile(P, "fahrten", W.fahrten, jaNein(x.fahrten), jaNein(y.fahrten), bezug),
+      // Lecture élargie (17.11.2026) : deux plans lus sans elle ne portent pas ces champs — pas de ligne.
+      zeile(P, "gleisabstand", W.gleisabstand, mit(x.gleisabstandM, "m"), mit(y.gleisabstandM, "m"), bezug),
+      zeile(P, "seitlicher_gleisbereich", W.seitlicherGleisbereich, mit(x.seitlicherGleisbereichM, "m"), mit(y.seitlicherGleisbereichM, "m"), bezug),
+      zeile(P, "fa_reduzierung", W.faReduzierung, jaNein(x.faMitReduzierung), jaNein(y.faMitReduzierung), bezug),
     );
   }
 
