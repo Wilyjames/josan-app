@@ -96,6 +96,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:urlaub_kuerzung_entscheidung": [["lohn"]],
   "lohn:urlaub_ohne_vertrag_unbezahlt": [["antraege"],["dokumente"],["erloeszuordnung"],["fin"],["kraftstoff"],["ln"],["lohn"],["nachweis"]],
   "lohn:urlaubsentgelt_nur_bezahlt": [["antraege"],["nachweis"]],
+  "lohn:verlauf_jahr_monatssumme_1117": [["lohn"]],
   "lohn:vertrag_verlauf_nachtrag": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:vertragwechsel_rueckwirkend": [["antraege"],["dokumente"],["erloeszuordnung"],["fin"],["kraftstoff"],["ln"],["lohn"],["nachweis"]],
   "lohn:vma_regel_geschlossen": [["lohn"]],
