@@ -11,3 +11,5 @@ Lu par `doppelzeileEinmalAn()` (src/modules/lohn/doppelzeile.js), qui passe par 
 Deux Kasten différents le même jour restent deux Schichten. Une Schicht coupée (deux plages) n'est pas concernée.
 Pas encore couvert : les agrégats qui reçoivent une liste non marquée par `lohnZaehltMarkiert` (ancienne impression de `src/legacy/App.jsx`, certaines vues Statistik) — ils comptent encore les deux lignes.
 Retour en arrière : supprimer l'entrée. L'effet est immédiat ; un mois clos garde ses valeurs.
+
+**Suite du 17.11.2026 (jeton App.jsx)** : l'ancienne impression « Lohnabrechnung » (src/legacy/App.jsx) dressait sa propre liste d'Einsätze et imprimait encore la seconde ligne. Sous la MÊME clé, elle passe sa liste par `ohneDoppelzeilen` (src/modules/lohn/doppelzeile.js) : le bulletin imprimé et le Lohn-Monat disent la même chose. AUS : la même liste qu'avant. Banc : `src/__tests__/lohn-1117/c2-bulletin-liste.test.js`.
