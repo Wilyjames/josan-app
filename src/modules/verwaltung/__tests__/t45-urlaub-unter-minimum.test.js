@@ -27,7 +27,7 @@ import { urlaubAnspruchStandardFest } from "../urlaubSaisieFest.js";
 import {
   urlaubUnterMinimum, urlaubMinimumTage, urlaubWertEffektiv, zaehlTageJeWoche,
   urlaubMinimumHinweisSetzen, URLAUB_MINIMUM_SCHALTER, UNTER_MINIMUM_CHIP,
-  FELD_KONTO, FELD_FICHE, FELD_STANDARD,
+  FELD_KONTO, FELD_FICHE, FELD_STANDARD, minimumStichtag,
 } from "../urlaubMinimum.js";
 
 const AN = () => urlaubMinimumHinweisSetzen(true);
@@ -162,5 +162,92 @@ describe("T45 · ⑨ l'écran, la clé, les droits", () => {
     const roles = readFileSync(new URL("../../../lib/roles.js", import.meta.url), "utf8");
     expect(roles).not.toContain("urlaub_unter_minimum");
     expect(roles.split("\n").length).toBe(1902);
+  });
+});
+
+// ============================================================
+//  DELTA M5 `h72w` — les deux notes posées avant CTRL.
+// ============================================================
+
+describe("T45 · ⑩ LA DATE : le plus petit entre aujourd'hui et le 31.12 de l'année", () => {
+  //  Une personne passée de 5 cases à 3 au 01.07.2026. Son compte 2025 doit
+  //  être jugé avec les cases EN VIGUEUR fin 2025 — 5 — donc 20, pas 12.
+  const CHANGE = {
+    ...MA,
+    arbeitstage: [2, 3, 4],
+    arbeitstageVerlauf: [{ bis: "2026-06-30", arbeitstage: [1, 2, 3, 4, 5] }],
+  };
+
+  it("année PASSÉE : les cases de la fin de cette année-là — 5 → minimum 20", () => {
+    AN(); TROIS_JOURS();
+    const h = urlaubUnterMinimum(CHANGE, konto({ jahr: 2025, anspruch: 15 }), 2025);
+    expect(h, "15 jours sous 20 : le Hinweis est là").not.toBeNull();
+    expect(h.tageJeWoche, "les cases d'alors, pas celles d'aujourd'hui").toBe(5);
+    expect(h.minimum).toBe(20);
+    expect(minimumStichtag(2025, "2026-11-17")).toBe("2025-12-31");
+  });
+
+  it("année passée : 15 jours ne tombent PAS sous le minimum de 12 d'aujourd'hui", () => {
+    AN(); TROIS_JOURS();
+    const faux = urlaubUnterMinimum(CHANGE, konto({ jahr: 2025, anspruch: 15 }), 2025, "2026-11-17");
+    expect(faux, "jugé à la date d'aujourd'hui, 15 passerait : c'est l'erreur qu'on évite").toBeNull();
+  });
+
+  it("année EN COURS : les cases d'aujourd'hui, comme l'écran — 3 → minimum 12", () => {
+    AN(); TROIS_JOURS();
+    const h = urlaubUnterMinimum(CHANGE, konto({ jahr: 2026, anspruch: 10 }), 2026);
+    expect(h.tageJeWoche).toBe(3);
+    expect(h.minimum).toBe(12);
+    expect(minimumStichtag(2026, "2026-11-17"), "on ne va pas chercher le 31.12 a venir").toBe("2026-11-17");
+  });
+
+  it("sans année : aujourd'hui ; année à venir : aujourd'hui aussi", () => {
+    expect(minimumStichtag(null, "2026-11-17")).toBe("2026-11-17");
+    expect(minimumStichtag(2027, "2026-11-17")).toBe("2026-11-17");
+  });
+
+  it("une date passée explicitement garde la priorité : l'appelant décide", () => {
+    AN(); TROIS_JOURS();
+    const h = urlaubUnterMinimum(CHANGE, konto({ jahr: 2026, anspruch: 10 }), 2026, "2026-01-15");
+    expect(h.tageJeWoche, "15.01.2026 : les cases d'avant le 01.07").toBe(5);
+  });
+});
+
+describe("T45 · ⑪ un anspruch ILLISIBLE au compte vaut 0, comme la cellule", () => {
+  it("« abc » : la cellule montre 0, le Hinweis juge 0 et parle", () => {
+    AN();
+    const k = konto({ anspruch: "abc" });
+    expect(urlaubAnspruchAnzeige(k, 30).wert, "la cellule montre bien 0").toBe(0);
+    const e = urlaubWertEffektiv({ ...MA, urlaubTage: 30 }, k);
+    expect(e.wert, "le Hinweis juge le même 0").toBe(0);
+    expect(e.feld, "et il envoie au COMPTE, pas aux Stammdaten").toBe(FELD_KONTO);
+    const h = urlaubUnterMinimum({ ...MA, urlaubTage: 30 }, k);
+    expect(h, "0 est sous 20 : la donnée ancienne illisible est signalée").not.toBeNull();
+    expect(h.wert).toBe(0);
+  });
+
+  it("on ne retombe NI sur la fiche NI sur le standard quand le compte est illisible", () => {
+    AN();
+    const e = urlaubWertEffektiv({ ...MA, urlaubTage: 30 }, konto({ anspruch: "k. A." }));
+    expect(e.wert).toBe(0);
+    expect(e.feld).not.toBe(FELD_FICHE);
+    expect(e.feld).not.toBe(FELD_STANDARD);
+  });
+
+  it("l'égalité avec la cellule tient sur les quatre cas, illisible compris", () => {
+    AN();
+    const ma = { ...MA, urlaubTage: 24 };
+    for (const [roh, nom] of [[18, "nombre"], ["18", "texte chiffré"], ["abc", "illisible"], ["", "vide"]]) {
+      const k = konto({ anspruch: roh });
+      const cellule = urlaubAnspruchAnzeige(k, 24).wert;
+      expect(urlaubWertEffektiv(ma, k).wert, `cas ${nom} : le Hinweis juge LE chiffre de l'écran`).toBe(cellule);
+    }
+  });
+
+  it("un compte VIDE continue de passer la main à la fiche", () => {
+    AN();
+    const e = urlaubWertEffektiv({ ...MA, urlaubTage: 12 }, konto({ anspruch: "" }));
+    expect(e.wert).toBe(12);
+    expect(e.feld).toBe(FELD_FICHE);
   });
 });
