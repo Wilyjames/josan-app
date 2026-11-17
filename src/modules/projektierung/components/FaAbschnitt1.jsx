@@ -15,14 +15,15 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
-import { FA1_TEXT_MAX, faAbschnitt1, faAbschnitt1Setzen, faAbschnitt1Text } from "../faAbschnitt1.js";
+import SignaturPad from "../../../components/SignaturPad.jsx";
+import { FA1_TEXT_MAX, FA1_UNTERSCHRIFT_MAX, faAbschnitt1, faAbschnitt1Setzen, faAbschnitt1Text, faAbschnitt1UnterschriftSetzen } from "../faAbschnitt1.js";
+import { signaturKlein } from "../unterschrift.js";
 import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { dateiSpeichern } from "../ergebnis.js";
 
 const HERKUNFT_WORT = Object.freeze({
   sipla: "aus dem Sicherungsplan", vorgabe: "Vorgabe des Hauses", eingabe: "bitte eintragen", konto: "aus Ihrem Konto", eigen: "von Hand geändert",
 });
-const datumDeutsch = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 
 async function inZwischenablage(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* ancien navigateur : la voie classique */ }
@@ -58,7 +59,57 @@ function Feld({ f, gesperrt, onWert }) {
   );
 }
 
-export default function FaAbschnitt1({ plan, modell, optionen, setzen, firma, heute, akteurName, nurLesen, toast, onZiel }) {
+/** Le tracé du pad, rogné et réduit jusqu'à tenir dans le dossier (qui borne ses champs libres). */
+async function signaturPassend(strich) {
+  let bild = strich;
+  for (const breite of [360, 280, 200, 140, 100]) {
+    bild = await signaturKlein(strich, breite);
+    if (bild && bild.length <= FA1_UNTERSCHRIFT_MAX) return bild;
+  }
+  return bild;
+}
+
+/** La ligne « Unterschrift » : on signe au doigt ou à la souris, comme pour les Leistungsnachweise. */
+function Signatur({ unterschrift, gesperrt, onSetzen }) {
+  const [offen, setOffen] = useState(false);
+  const [strich, setStrich] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const u = unterschrift || null;
+  const grund = gesperrt ? tt("Ein archiviertes Dossier wird nicht mehr geändert.") : "";
+  const uebernehmen = async () => {
+    if (!strich || laeuft) return;
+    setLaeuft(true);
+    const ok = await onSetzen(await signaturPassend(strich));
+    setLaeuft(false);
+    if (ok !== false) { setOffen(false); setStrich(null); }
+  };
+  return (
+    <div className="pj-fa1-zeile pj-fa1-signatur" data-anker="projektierung-fa1-unterschrift" data-unterschrieben={u ? "ja" : "nein"}>
+      <div className="pj-fa1-label">
+        <span>{tt("Unterschrift")}</span>
+        <span className="pj-fa1-leise">{u ? `${tt("Unterschrieben")}${u.datumText ? ` ${tt("am")} ${u.datumText}` : ""}` : tt("bitte unterschreiben")}</span>
+      </div>
+      <div className="pj-fa1-zeichen">
+        {u && !offen && <div className="pj-us-bild" data-anker="projektierung-fa1-unterschrift-bild"><img src={u.bild} alt={tt("Unterschrift")} /></div>}
+        {!u && !offen && <span className="pj-fa1-leise">{tt("Noch nicht unterschrieben. Im PDF bleibt die Unterschrift leer.")}</span>}
+        {offen && <div className="pj-us-pad" data-anker="projektierung-fa1-unterschrift-pad">
+          <span className="pj-fa1-leise">{tt("Bitte hier mit dem Finger oder der Maus unterschreiben.")}</span>
+          <SignaturPad onChange={setStrich} height={150} />
+        </div>}
+        <div className="pj-us-gesten">
+          {!offen && <button type="button" className={u ? "pj-knopf" : "btn-prim pj-haupt"} data-anker="projektierung-fa1-unterschrift-oeffnen" disabled={gesperrt} title={grund}
+            onClick={() => { setStrich(null); setOffen(true); }}>{u ? tt("Neu unterschreiben") : tt("Unterschreiben")}</button>}
+          {!offen && u && <button type="button" className="pj-knopf" data-anker="projektierung-fa1-unterschrift-entfernen" disabled={gesperrt} title={grund} onClick={() => onSetzen(null)}>{tt("Unterschrift entfernen")}</button>}
+          {offen && <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-fa1-unterschrift-uebernehmen" disabled={!strich || laeuft}
+            title={laeuft ? tt("Die Unterschrift wird gerade übernommen.") : !strich ? tt("Erst im Feld unterschreiben, dann übernehmen.") : ""} onClick={uebernehmen}>{tt("Unterschrift übernehmen")}</button>}
+          {offen && <button type="button" className="pj-knopf" data-anker="projektierung-fa1-unterschrift-abbrechen" onClick={() => { setOffen(false); setStrich(null); }}>{tt("Abbrechen")}</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, akteurName, nurLesen, toast, onZiel }) {
   const eingaben = useMemo(() => ((optionen || {}).faAbschnitt1 && typeof optionen.faAbschnitt1 === "object" ? optionen.faAbschnitt1 : {}), [optionen]);
   const [gleis, setGleis] = useState(null);
   const [kopiert, setKopiert] = useState(null);
@@ -87,6 +138,12 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, firma, he
     delete rest[a1.gleis];
     setzen("faAbschnitt1", Object.keys(rest).length ? rest : undefined);
   };
+  const unterschreiben = (bild) => {
+    if (fest) return false;
+    const r = faAbschnitt1UnterschriftSetzen(eingaben, { bild, datum: bild ? heute || berlinTag(new Date()) : null });
+    if (r.fehler) { if (toast) toast(tt("Die Unterschrift konnte nicht übernommen werden. Bitte noch einmal unterschreiben.")); return false; }
+    return setzen("faAbschnitt1", r.eingaben || undefined);
+  };
   const kopieren = async (schluessel, text) => {
     const ok = await inZwischenablage(text);
     if (!ok) { if (toast) toast(tt("Kopieren ist in diesem Browser nicht möglich.")); return; }
@@ -98,7 +155,7 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, firma, he
     setLaeuft(true);
     try {
       const pdfLib = await import("pdf-lib");
-      const r = await faAbschnitt1Pdf(pdfLib, a1, { firma: firma || "", erstellt: datumDeutsch(heute || berlinTag(new Date())) });
+      const r = await faAbschnitt1Pdf(pdfLib, a1);
       dateiSpeichern(r.bytes, `Abschnitt1_FA_${a1.nummer || "Sicherungsplan"}.pdf`);
     } catch { if (toast) toast(tt("Das PDF konnte nicht erstellt werden.")); }
     setLaeuft(false);
@@ -119,7 +176,7 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, firma, he
         <div className="pj-fa1-kopf">
           <p className="pj-fa1-satz">
             {tt("Für den Auf- und Abbau der Festen Absperrung stellt das Haus einen eigenen Sicherungsplan. Hier steht sein Abschnitt 1, vorbereitet aus dem Sicherungsplan")}{" "}<b>{a1.nummer || "—"}</b>{". "}
-            {tt("Jede Angabe lässt sich ändern und einzeln kopieren, zum Eintragen in den SiPla-Workflow.")}
+            {tt("Jede Angabe lässt sich ändern und einzeln kopieren, zum Eintragen in den SiPla-Workflow. Name und Unterschrift setzen Sie ganz unten, direkt am Telefon oder am Rechner; das PDF hat die Form des Sicherungsplans.")}
           </p>
           {a1.gleise.length > 1 && (
             <div className="pj-fa1-gleise" role="group" aria-label={tt("Feste Absperrung am Gleis")}>
@@ -153,6 +210,7 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, firma, he
                 <button type="button" className="pj-knopf wahl klein pj-fa1-kopie" data-anker={`projektierung-fa1-kopieren-${f.id}`} disabled={!f.wert}
                   title={f.wert ? "" : tt("Diese Angabe ist noch leer.")} aria-label={`${tt(f.titel)}: ${tt("Kopieren")}`} onClick={() => kopieren(f.id, f.wert)}>{kopiert === f.id ? tt("Kopiert") : tt("Kopieren")}</button>
               </div>))}
+            {g === gruppen[gruppen.length - 1] && <Signatur unterschrift={a1.unterschrift} gesperrt={fest} onSetzen={unterschreiben} />}
           </div>))}
 
         {typeof onZiel === "function" && (

@@ -210,6 +210,9 @@
 .pj .pj-fa1-wahl { display: flex; flex-wrap: wrap; gap: 8px; }
 .pj .pj-fa1-wahl .pj-knopf[aria-pressed="true"], .pj .pj-fa1-gleise .pj-knopf[aria-pressed="true"] { background: var(--pj-tinte); border-color: var(--pj-tinte); color: var(--pj-flaeche); }
 .pj .pj-fa1-kopie { min-width: 92px; }
+.pj .pj-fa1-signatur { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); align-items: start; }
+.pj .pj-fa1-zeichen { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pj .pj-fa1-zeichen .pj-us-bild img { max-width: 260px; }
 .pj .pj-fa1-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 @media (max-width: 760px) {
   .pj .pj-fa1-zeile { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label kopie" "feld feld"; align-items: start; padding: 12px 14px; }
@@ -217,6 +220,9 @@
   .pj .pj-fa1-kopie { grid-area: kopie; min-height: 40px; }
   .pj .pj-fa1-zeile > .pj-fa1-text, .pj .pj-fa1-zeile > .pj-fa1-wahl { grid-area: feld; }
   .pj .pj-fa1-zeile textarea.pj-fa1-text.inp { min-height: 46px; font-size: 16px; }
+  .pj .pj-fa1-signatur { grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "feld"; }
+  .pj .pj-fa1-signatur .pj-fa1-zeichen { grid-area: feld; }
+  .pj .pj-fa1-signatur .pj-us-gesten > * { flex: 1 1 auto; }
   .pj .pj-fa1-gesten .pj-haupt, .pj .pj-fa1-gesten .pj-knopf { flex: 1 1 auto; }
 }
 .pj .pj-fn-erst { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 14px 16px; border: 1px solid var(--pj-linie); border-radius: 12px; background: var(--pj-flaeche); }
