@@ -41,7 +41,7 @@ function ersterTag(geltung, heute) {
   return heute && heute > geltung.von ? heute : geltung.von;
 }
 
-export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, qualis, heute, updateWeek, drole, akteur, beispiel = false, quellen = null }) {
+export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, qualis, heute, updateWeek, drole, akteur, beispiel = false, quellen = null, vorgaben = true, mehr = null }) {
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   const tag = heute || berlinTag(new Date());
   const k = useMemo(() => (dossier && plan ? planKontrolle({ dossier, plan, weeks: weeks || [], heute: tag, qualis: Array.isArray(qualis) ? qualis : null, stammdaten: data && data.stammdaten, haus }) : null),
@@ -83,7 +83,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
 
   return (
     <section className="sec" data-anker="projektierung-planung-aus-sipla">
-      <div className="sec-h"><span className="sec-n">📋</span><span className="sec-t">{tt("KONTROLLE DER PLANUNG")} · {soll.nummer}</span></div>
+      <div className="sec-h"><span className="sec-n">📋</span><span className="sec-t">{tt("WOCHENPLAN · KONTROLLE DER PLANUNG")} · {soll.nummer}</span></div>
       <div className="sec-b">
         <div className="pj-urteil" data-anker="projektierung-planung-urteil" data-urteil={lage}>
           <div className="pj-urteil-text">
@@ -122,7 +122,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
           <span className={`kf-chip ${meldung.fehler ? "orange" : "gruen"}`}>{tt(meldung.fehler ? "Nicht angelegt" : "Angelegt")}</span>{" "}{tt(kontrolleSatz({ code: meldung.code }))}
           {meldung.uhrzeitOffen && <>{" "}{tt(kontrolleSatz({ code: "anlegen_uhrzeit_offen" }))}</>}</div>}
 
-        <details className="pj-klappe" data-anker="projektierung-planung-vorgaben" open={n === 0}>
+        {vorgaben && <details className="pj-klappe" data-anker="projektierung-planung-vorgaben" open={n === 0}>
           <summary>{tt("Vorgaben aus dem Sicherungsplan")}<span className="pj-klappe-unter">{tt("Gültigkeit, Arbeitszeit, Ort, Personal und Material je Schicht")}</span></summary>
           <div className="pj-zwei">
             <div className="pj-spalte">
@@ -146,7 +146,8 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
                   : <tr><td colSpan={2}>{tt(kontrolleSatz({ code: "material_kein_soll" }))}</td></tr>}</tbody></table></div>
             </div>
           </div>
-        </details>
+        </details>}
+        {mehr ? <div className="no-print" data-anker="projektierung-planung-mehr">{mehr}</div> : null}
       </div>
     </section>
   );

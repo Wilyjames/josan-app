@@ -22,7 +22,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import { bereichVonSeg, bereichZiel } from "../../gemeinsam/modulBereiche.js";
-import { Schritte, SchrittReiter, SchrittWeiter } from "./Schritte.jsx";
+import { Schritte } from "./Schritte.jsx";
+import { FunktionenVerzeichnis } from "./FunktionenVerzeichnis.jsx";
+import { FUNKTIONEN } from "../ergebnis.js";
+import ErgebnisSeite from "./ErgebnisSeite.jsx";
 import "../projektierung.css";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
@@ -86,28 +89,20 @@ const SPEICHER_SATZ = {
 };
 const SPEICHER_UNBEKANNT = "Das Dossier wurde nicht gespeichert.";
 const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", geprueft: "geprüft", exportiert: "exportiert" };
-// Le parcours d'un dossier, dans l'ordre où on le fait : ce que le Sicherungsplan dit, ce qu'il faut vérifier,
-// la Projektierung, le Wochenplan (la planification contrôlée contre le Sicherungsplan), la sortie.
-// Ce qu'on ne prend qu'à l'occasion est rangé à part (« Weitere Werkzeuge »), groupé par usage.
-// Un Reiter sans composant monté, ou sans objet dans ce dossier, ne s'affiche pas.
+// 17.11.2026 · « c'est trop, on est perdu » : trois entrées seulement. Le RÉSULTAT (tout sur un écran :
+// téléchargement, dessin, personnel, matériel, Wochenplan, liens avec l'app), le CONTRÔLE avant la sortie,
+// et TOUTES LES FONCTIONS, nommées une à une sur une page (FunktionenVerzeichnis.jsx).
+// Une fonction sans composant monté, ou sans objet dans ce dossier, ne s'affiche pas.
 const BEREICHE = Object.freeze([
-  { id: "uebersicht", nr: 1, icon: "cockpit", titel: "Sicherungsplan", unter: "Was der Sicherungsplan festlegt: Kennzahlen, Tabelle 3.1, Lesebericht, Betra.", segs: ["uebersicht", "lesebericht", "betra"] },
-  { id: "pruefung", nr: 2, icon: "check", titel: "Prüfen", unter: "Hinweise klären, fehlende Angaben eintragen, zur Planprüfung geben.", segs: ["dossier"] },
-  { id: "warnsystem", nr: 3, icon: "glocke", titel: "Projektierung", unter: "Projektierungsblatt, Warnsystem, Handschalter, Lageplan, weitere Maßnahmen.", segs: ["blatt", "system", "handschalter", "lageplan", "weitere", "fa"] },
-  { id: "einsatz", nr: 4, icon: "plan", titel: "Wochenplan", unter: "Kontrolle der Planung gegen den Sicherungsplan, Personal und Material, Einweisung.", segs: ["wochenplan", "bedarf", "einweisung"] },
-  { id: "ablage", nr: 5, icon: "doc", titel: "Ausgabe", unter: "Dossier als PDF, Export, Import und Versionen.", segs: ["pdf", "austausch", "versionen"] },
-  { id: "werkzeuge", icon: "werkzeug", titel: "Weitere Werkzeuge", unter: "Parameter, Prüfliste, Rechenweg, Technik und Rechenregeln des Hauses.", segs: ["parameter", "pruefliste", "rechenweg", "regeln", "aufbau", "akustik", "streckenband", "sonder", "lf", "kalkulation", "hausregeln", "lffrei"] },
-]);
-const WERKZEUG_GRUPPEN = Object.freeze([
-  { titel: "Nachvollziehen", segs: ["parameter", "pruefliste", "rechenweg", "regeln"] },
-  { titel: "Technik", segs: ["aufbau", "akustik", "streckenband", "sonder", "lf"] },
-  { titel: "Haus", segs: ["kalkulation", "hausregeln", "lffrei"] },
+  { id: "uebersicht", titel: "Ergebnis", segs: ["uebersicht"] },
+  { id: "pruefung", titel: "Prüfen und freigeben", segs: ["dossier"] },
+  { id: "werkzeuge", titel: "Alle Funktionen", segs: ["funktionen", ...FUNKTIONEN.flatMap((g) => g.segs)] },
 ]);
 const REITER_WORT = {
-  uebersicht: "Übersicht", dossier: "Hinweise und Eingaben", parameter: "Alle Parameter", lesebericht: "Lesebericht", pruefliste: "Prüfliste", rechenweg: "Rechenweg", betra: "Betra und La", regeln: "Rechenregeln",
-  system: "Warnsystem und Stückliste", blatt: "Projektierungsblatt", handschalter: "Handschalter", aufbau: "Aufstellplan und Protokolle", akustik: "Akustik",
+  uebersicht: "Ergebnis", funktionen: "Alle Funktionen", tabelle: "Tabelle 3.1 · Annäherungsstrecken", dossier: "Prüfen und freigeben", parameter: "Alle Parameter", lesebericht: "Lesebericht", pruefliste: "Prüfliste", rechenweg: "Rechenweg", betra: "Betra und La", regeln: "Rechenregeln",
+  system: "Warnsystem und Stückliste", blatt: "Projektierungsblatt und Angaben von Hand", handschalter: "Handschalter", aufbau: "Aufstellplan und Protokolle", akustik: "Akustik",
   weitere: "Weitere Maßnahmen", fa: "Feste Absperrung", sonder: "Sonderfälle", lf: "Lf-Signalisierung",
-  lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Kontrolle der Planung", einweisung: "Einweisung", bedarf: "Personal und Material", kalkulation: "Kalkulation",
+  lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Wochenplan: Schichten und Übernahme", einweisung: "Einweisung", bedarf: "Personal und Material", kalkulation: "Kalkulation",
   pdf: "Dossier als PDF", austausch: "Export und Import", versionen: "Versionen", lffrei: "Lf ohne Sicherungsplan", hausregeln: "Rechenregeln des Hauses",
 };
 const zelle = (v) => (v == null ? "—" : v === "gestrichen" ? "—" : String(v));
@@ -133,7 +128,6 @@ import { DOSSIER_FEHLER_SATZ } from "../hinweisTextDossier.js";
 import DossierPdfKnopf from "./DossierPdfKnopf.jsx";
 import WochenplanAbschnitt from "./WochenplanAbschnitt.jsx";
 import WochenplanTafel from "./WochenplanTafel.jsx";
-import { BeispielWahl } from "./BeispielWahl.jsx";
 import { istBeispiel } from "../beispiel.js";
 import { sprungEintrag, sprungNehmen } from "../sprung.js";
 import ParameterAbschnitt from "./ParameterAbschnitt.jsx";
@@ -199,7 +193,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   const [datei, setDatei] = useState(null);
   const [lesung, setLesung] = useState(null);
   const [liest, setLiest] = useState(false);
-  const [beispieleOffen, setBeispieleOffen] = useState(false);
+  const [zieht, setZieht] = useState(false);
   const akteur = useMemo(() => {
     const name = akteurPerson(akteurName) || akteurPerson(verlaufAkteur());
     return name ? { id: name, name } : null;
@@ -492,35 +486,19 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     ...(vorgaengerDossier ? { versionen: () => <VersionVergleich alt={vorgaengerDossier} neu={dossier} haus={haus} /> } : {}),
     austausch: () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />,
   };
-  const fest = { uebersicht: true, lffrei: true, hausregeln: true, dossier: Boolean(dossier), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
+  const fest = { uebersicht: true, funktionen: true, tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
   const da = (k) => Boolean(fest[k] || zusatz[k]);
   const bereiche = BEREICHE.filter((b) => b.segs.some(da));
   const aktiv = da(reiter) ? reiter : "uebersicht";
   const bereichAktiv = bereichVonSeg(BEREICHE, aktiv, "uebersicht");
-  const reiterAktiv = (BEREICHE.find((b) => b.id === bereichAktiv) || BEREICHE[0]).segs.filter(da);
   const modus = aktiv === "lffrei" ? "lf" : "sipla";
 
-  // Les étapes visibles : le parcours quand un dossier est ouvert ; sinon la liste des Projektierungen.
-  const schrittListe = dossier ? bereiche.filter((b) => b.nr != null) : [{ id: "uebersicht", titel: "Projektierungen" }];
+  // Les entrées visibles : résultat et contrôle quand un dossier est ouvert ; sinon la liste des Projektierungen.
+  const schrittListe = dossier ? bereiche.filter((b) => b.id !== "werkzeuge") : [{ id: "uebersicht", titel: "Projektierungen" }];
   const werkzeugBereich = bereiche.find((b) => b.id === "werkzeuge") || null;
-  const mehrzahl = (n, eins, viele) => `${n} ${tt(n === 1 ? eins : viele)}`;
-  const schrittStand = !dossier ? {} : {
-    uebersicht: tt("gelesen"),
-    pruefung: kennzahlen && kennzahlen.offen > 0 ? `${kennzahlen.offen} ${tt("offen")}` : tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf"),
-    warnsystem: plan && plan.blaetter.length ? mehrzahl(plan.blaetter.length, "Blatt", "Blätter") : tt("nicht nötig"),
-    einsatz: schichten && schichten.schichten.length ? mehrzahl(schichten.schichten.length, "Schicht", "Schichten") : tt("keine Schicht"),
-    ablage: dossier.zustand === "exportiert" ? tt("ausgegeben") : "",
-  };
-  const zumBereich = (id) => setReiter(bereichZiel(bereiche, id, da, null));
-  const naechsterBereich = dossier && bereichAktiv !== "werkzeuge" ? schrittListe[schrittListe.findIndex((b) => b.id === bereichAktiv) + 1] || null : null;
-  // Ce qui reste à faire, en une phrase et un geste : la première chose que le planificateur lit.
   const offenZahl = kennzahlen ? kennzahlen.offen : 0;
-  const naechstes = !dossier ? null
-    : offenZahl > 0 ? { text: offenZahl === 1 ? "1 Hinweis ist vor der Planprüfung zu klären." : `${offenZahl} ${tt("Hinweise sind vor der Planprüfung zu klären.")}`, ziel: "dossier", knopf: "Hinweise klären" }
-      : dossier.zustand === "entwurf" ? { text: "Alle Hinweise sind geklärt. Das Dossier kann zur Planprüfung gegeben werden.", ziel: "dossier", knopf: "Zur Planprüfung" }
-        : dossier.zustand === "zur_pruefung" ? { text: "Das Dossier wartet auf die Planprüfung.", ziel: "dossier", knopf: "Planprüfung öffnen" }
-          : schichten && !schichten.schichten.length ? { text: "Die Projektierung ist geprüft. Noch nennt keine Schicht im Wochenplan diesen Sicherungsplan.", ziel: "wochenplan", knopf: "Wochenplan öffnen" }
-            : { text: "Die Projektierung ist geprüft. Die Planung der Schichten lässt sich gegen den Sicherungsplan kontrollieren.", ziel: "wochenplan", knopf: "Kontrolle der Planung" };
+  const schrittStand = !dossier ? {} : { pruefung: offenZahl > 0 ? `${offenZahl} ${tt("offen")}` : tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf") };
+  const zumBereich = (id) => setReiter(bereichZiel(bereiche, id, da, null));
   const eintrag = dossier ? liste.find((e) => e.id === dossier.id) || null : null;
   async function zurListe() { await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setReiter("uebersicht"); listeLaden(); }
 
@@ -534,57 +512,48 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         aktionen={[
           dossier ? { text: tt("Alle Projektierungen"), art: "ghost", anker: "projektierung-zur-liste", onClick: zurListe } : null,
           { text: liest ? tt("Der Sicherungsplan wird gelesen …") : tt("Sicherungsplan lesen (PDF)"), art: "prim", anker: "projektierung-datei-waehlen", onClick: () => { if (!liest && dateiFeld.current) dateiFeld.current.click(); } },
-          { text: tt("Von Hand erfassen"), art: "ghost", anker: "projektierung-manuell-oeffnen", onClick: () => setManuell({ start: null }) },
         ]} />
       <input ref={dateiFeld} type="file" accept="application/pdf" hidden data-anker="projektierung-datei" disabled={liest}
         onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; dateiLesen(f); }} />
       <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />
-      <SchrittReiter reiter={reiterAktiv} aktiv={aktiv} wort={REITER_WORT} gruppen={bereichAktiv === "werkzeuge" ? WERKZEUG_GRUPPEN : null} onWahl={setReiter} />
+      {bereichAktiv === "werkzeuge" && aktiv !== "funktionen" && <div className="pj-pfad no-print" data-anker="projektierung-pfad">
+        <button type="button" className="linkbtn" data-anker="projektierung-pfad-funktionen" onClick={() => setReiter("funktionen")}>‹ {tt("Alle Funktionen")}</button>
+        <span className="pj-pfad-titel">{tt(REITER_WORT[aktiv] || aktiv)}</span>
+        {dossier && <button type="button" className="linkbtn" data-anker="projektierung-pfad-ergebnis" onClick={() => setReiter("uebersicht")}>{tt("Zum Ergebnis")}</button>}
+      </div>}
+      {aktiv === "funktionen" && <FunktionenVerzeichnis da={(k) => k !== "funktionen" && da(k)} wort={REITER_WORT} onWahl={setReiter} mitDossier={Boolean(dossier)} />}
 
       {manuell && <ManuellErfassung start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}
 
-      {/* Un dossier ouvert : ce que dit le plan, en un bloc, et ce qui reste à faire. */}
-      {aktiv === "uebersicht" && dossier && kennzahlen && <section className="sec pj-zusammenfassung" data-anker="projektierung-kennzahlen">
-        <div className="pj-zf-kopf" data-anker="projektierung-kopf">
-          <div className="pj-zf-plan">
-            <span className="pj-zf-nr">{dossier.nummer}</span>
-            {eintrag && (eintrag.betriebsstelle || eintrag.strecke) ? <span className="pj-zf-ort">{[eintrag.betriebsstelle, eintrag.strecke].filter(Boolean).join(" · ")}</span> : null}
-            {istBeispiel(dossier) && <span className="pj-zf-ort" data-anker="projektierung-beispiel">{tt("Beispiel")}</span>}
-          </div>
-          <dl className="pj-zf-zahlen">
-            <div><dt>{tt("Zustand")}</dt><dd>{tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf")} · {tt("Version")} {dossier.version}</dd></div>
-            {m.kopf.inKraft && m.kopf.ausserKraft && <div><dt>{tt("Gültig")}</dt><dd className="tnum">{m.kopf.inKraft.datum} {m.kopf.inKraft.uhrzeit} – {m.kopf.ausserKraft.datum} {m.kopf.ausserKraft.uhrzeit}</dd></div>}
-            <div><dt>{tt("Längste Annäherungsstrecke")}</dt><dd className="tnum">{kennzahlen.asMax == null ? "–" : `${kennzahlen.asMax} m`}</dd></div>
-            <div><dt>{tt("Projektierungsblätter")}</dt><dd className="tnum">{kennzahlen.blaetter}</dd></div>
-            <div><dt>{tt("Warngeber")}</dt><dd className="tnum">{kennzahlen.warngeber || "–"}</dd></div>
-          </dl>
-        </div>
-        {naechstes && <div className="pj-naechstes no-print" data-anker="projektierung-naechster-schritt" data-ziel={naechstes.ziel}>
-          <span className="pj-naechstes-text">{tt(naechstes.text)}</span>
-          <button type="button" className="btn-dark" data-anker="projektierung-naechster-schritt-knopf" onClick={() => setReiter(naechstes.ziel)}>{tt(naechstes.knopf)}</button>
-        </div>}
+      {/* Un dossier ouvert : le résultat, sur un seul écran. */}
+      {aktiv === "uebersicht" && dossier && plan && <ErgebnisSeite dossier={dossier} plan={plan} modell={m} eintrag={eintrag} kennzahlen={kennzahlen} bedarf={bedarf || undefined} firma={firma} datei={datei} toast={toast}
+        offen={offenZahl} onZiel={setReiter} oeffneZiel={oeffneZiel} onPdf={pdfAblegen} lf={ersteLf ? { plan: ersteLf.plan } : undefined} zusatzTeile={zusatzTeile} beispiel={istBeispiel(dossier)}
+        schichtenZahl={schichten && schichten.schichten ? schichten.schichten.length : 0}
+        planung={{ haus, data, toast, qualis, heute, drole, akteur, updateWeek: updateWeek && !istBeispiel(dossier) ? updateWeek : undefined }}
+        fuss={
         <div className="pj-zf-fuss">
           {dossier.datei && dossier.datei.name ? <span>{dossier.datei.name}</span> : null}
           <HerkunftMarke modell={dossier.modell} />
           {!speicher.fehler && speicher.stand && <span data-anker="projektierung-gespeichert">{tt("Gespeichert")}{speicher.stand.geaendert ? <>{" · "}<span className="tnum">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</span>}
           {lesung && lesung.unklar > 0 && <span className="pj-achtung">{tt("Kästchen nicht eindeutig lesbar")}: {lesung.unklar}</span>}
           {speicher.fehler && <span className="pj-achtung" data-anker="projektierung-nicht-gespeichert">{tt("nicht gespeichert")} · {tt(SPEICHER_SATZ[speicher.fehler] || SPEICHER_UNBEKANNT)}</span>}
-        </div>
-      </section>}
+        </div>} />}
 
       {/* Sans dossier : ce qu'on attend, les Projektierungen enregistrées, puis la planification à contrôler. */}
       {aktiv === "uebersicht" && !dossier && !akteur && <div className="pj-meldung" data-anker="projektierung-ohne-akteur"><span className="pj-achtung">{tt("muss korrigiert werden")}</span>{" "}{tt(REFUS_SATZ.akteur_fehlt)}</div>}
-      {aktiv === "uebersicht" && !dossier && !manuell && <section className="sec pj-start" data-anker="projektierung-start">
-        <div className="pj-start-text">
-          <span className="pj-start-titel">{tt("Neue Projektierung")}</span>
-          <span className="pj-start-satz">{liest ? tt("Der Sicherungsplan wird gelesen …") : tt("Sicherungsplan nach Abschnitt 2 als PDF wählen. Gelesen werden Gleise, Maßnahmen, Geschwindigkeiten und Anlagen, berechnet wird sofort.")}</span>
-        </div>
+      {aktiv === "uebersicht" && !dossier && !manuell && <section className={"sec pj-ablage" + (zieht ? " zieht" : "")} data-anker="projektierung-start"
+        onDragOver={(e) => { e.preventDefault(); if (!zieht) setZieht(true); }} onDragLeave={() => setZieht(false)}
+        onDrop={(e) => { e.preventDefault(); setZieht(false); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f && !liest) dateiLesen(f); }}>
+        <span className="pj-ablage-titel">{liest ? tt("Der Sicherungsplan wird gelesen …") : tt("Sicherungsplan (PDF) hier ablegen")}</span>
+        <span className="pj-ablage-satz">{tt("Das Ergebnis erscheint sofort auf einer Seite: Zeichnung, Personal, Material, Kontrolle des Wochenplans – und die Projektierung als PDF zum Herunterladen.")}</span>
         <div className="pj-start-gesten no-print">
-          <button type="button" className="btn-dark" data-anker="projektierung-start-lesen" disabled={liest} onClick={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }}>{tt("Sicherungsplan lesen (PDF)")}</button>
-          <button type="button" className="linkbtn" data-anker="projektierung-beispiele-oeffnen" aria-expanded={beispieleOffen} onClick={() => setBeispieleOffen((x) => !x)}>{tt(beispieleOffen ? "Beispiele schließen" : "Mit einem Beispiel ausprobieren")}</button>
+          <button type="button" className="btn-dark" data-anker="projektierung-start-lesen" disabled={liest} onClick={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }}>{tt("Datei wählen")}</button>
+          <button type="button" className="linkbtn" data-anker="projektierung-manuell-oeffnen" onClick={() => setManuell({ start: null })}>{tt("Kein PDF? Von Hand erfassen")}</button>
         </div>
+        <ol className="pj-ablauf" aria-label={tt("So geht es")}>
+          <li><b>1</b>{tt("PDF ablegen")}</li><li><b>2</b>{tt("Ergebnis ansehen")}</li><li><b>3</b>{tt("PDF herunterladen")}</li>
+        </ol>
       </section>}
-      {aktiv === "uebersicht" && !dossier && !manuell && beispieleOffen && <BeispielWahl onWahl={(modell, titel, b) => manuellFertig(modell, b && b.optionen)} />}
 
       {aktiv === "uebersicht" && !dossier && vorlage && <div className="pj-meldung no-print" data-anker="projektierung-vorlage">{tt("Vorlage gewählt")}: <b>{vorlage.nummer}</b>. {tt("Der nächste gelesene Sicherungsplan übernimmt ihre Einstellungen.")}{" "}
         <button className="linkbtn" onClick={() => setVorlage(null)}>{tt("Vorlage verwerfen")}</button></div>}
@@ -621,7 +590,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           setHaus(r.werte || KEIN_HAUS); setHausVersion(r.version); return true;
         }} />}
 
-      {modus === "sipla" && aktiv === "uebersicht" && plan && <section className="sec" data-anker="projektierung-tabelle">
+      {modus === "sipla" && aktiv === "tabelle" && plan && <section className="sec" data-anker="projektierung-tabelle">
         <div className="sec-h"><span className="sec-n">🧮</span><span className="sec-t">{tt("TABELLE 3.1 · ERMITTLUNG DER ANNÄHERUNGSSTRECKEN")}</span></div>
         <div className="sec-b">
           <div className="hint">{plan.projektierungNoetig ? tt("Für diesen Plan ist eine Projektierung nötig.") : tt("Für diesen Plan ist keine Projektierung nötig.")}</div>
@@ -685,9 +654,6 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
       {modus === "sipla" && aktiv === "lageplan" && plan && plan.blaetter.length > 0 && <LageplanAbschnitt modell={m} plan={plan} optionen={optionen} datei={datei} onDatei={planDateiWaehlen} anlagen={m.anlagen} seitenzahl={lesung ? lesung.seitenzahl : 0}
         blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossier, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}
-
-      {/* Le pied de l'étape : où l'on va ensuite. */}
-      {dossier && !manuell && <SchrittWeiter naechster={naechsterBereich} onWahl={zumBereich} />}
 
       {modus === "lf" && <LfBereich toast={toast} firma={firma} />}
     </div>

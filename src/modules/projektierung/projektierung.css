@@ -5,7 +5,8 @@
 
    Trois partis pris (17.11.2026, ordre du propriétaire) :
      · aucune pastille : un état est un mot, précédé d'un point de couleur ;
-     · un parcours, pas un tableau de bord : cinq étapes numérotées ;
+     · un résultat sur un écran (on dépose le PDF, on télécharge, on voit
+       tout), et toutes les fonctions nommées sur une page ;
      · de l'air et une seule hiérarchie : titres sobres, pas d'icônes de
        fantaisie, des tableaux fins.
    Les couleurs et les pas viennent des jetons de la maison (styles.js).
@@ -16,11 +17,12 @@
 /* ── Le parcours ── */
 .pj .pj-schritte { display: flex; align-items: stretch; gap: 12px; margin: 16px 24px 0; padding: 0; background: var(--pj-flaeche); border-radius: 14px; box-shadow: 0 1px 2px rgba(26, 39, 56, .06), 0 0 0 1px var(--pj-linie); overflow-x: auto; }
 .pj .pj-schritt-liste { display: flex; flex: 1 1 auto; margin: 0; padding: 0; list-style: none; min-width: 0; }
-.pj .pj-schritt-li { flex: 1 1 0; min-width: 132px; display: flex; }
+.pj .pj-schritt-li { flex: 0 1 auto; min-width: 190px; display: flex; }
+.pj .pj-schritt-li:last-child { border-right: 1px solid var(--pj-linie); }
 .pj .pj-schritt-li + .pj-schritt-li { border-left: 1px solid var(--pj-linie); }
 .pj .pj-schritt { flex: 1 1 auto; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: none; border: 0; border-bottom: 2px solid transparent; text-align: left; cursor: pointer; color: var(--pj-leise); font: inherit; min-height: 60px; }
 .pj .pj-schritt:hover { background: color-mix(in srgb, var(--pj-akzent) 5%, transparent); }
-.pj .pj-schritt:focus-visible, .pj .pj-werkzeuge:focus-visible, .pj .pj-reiter-knopf:focus-visible { outline: 2px solid var(--pj-akzent); outline-offset: -2px; }
+.pj .pj-schritt:focus-visible, .pj .pj-werkzeuge:focus-visible { outline: 2px solid var(--pj-akzent); outline-offset: -2px; }
 .pj .pj-schritt.an { color: var(--pj-tinte); border-bottom-color: var(--pj-akzent); }
 .pj .pj-schritt-nr { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid var(--pj-linie); color: var(--pj-leise); background: var(--pj-flaeche); }
 .pj .pj-schritt.an .pj-schritt-nr { background: var(--pj-tinte); border-color: var(--pj-tinte); color: var(--pj-flaeche); }
@@ -30,18 +32,10 @@
 .pj .pj-werkzeuge { flex: none; align-self: center; margin-right: 14px; padding: 8px 12px; background: none; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 500; color: var(--pj-leise); cursor: pointer; white-space: nowrap; }
 .pj .pj-werkzeuge:hover, .pj .pj-werkzeuge.an { color: var(--pj-tinte); background: color-mix(in srgb, var(--pj-tinte) 6%, transparent); }
 
-/* ── Les onglets de l'étape : un trait sous l'onglet ouvert ── */
-.pj .pj-reiter { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 14px 24px 0; padding: 0 4px; border-bottom: 1px solid var(--pj-linie); }
-.pj .pj-reiter-knopf { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 9px 2px; font: inherit; font-size: 13.5px; font-weight: 500; color: var(--pj-leise); cursor: pointer; white-space: nowrap; }
-.pj .pj-reiter-knopf:hover { color: var(--pj-tinte); }
-.pj .pj-reiter-knopf.an { color: var(--pj-tinte); border-bottom-color: var(--pj-tinte); font-weight: 600; }
-.pj .pj-reiter-gruppen { flex-direction: column; gap: 0; border-bottom: 0; }
-.pj .pj-reiter-gruppe { display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid var(--pj-linie); }
-.pj .pj-reiter-gruppe-t { flex: none; width: 118px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pj-leise); }
-.pj .pj-reiter-gruppe-k { display: flex; flex-wrap: wrap; gap: 0 22px; }
-
-/* ── Le pied d'une étape ── */
-.pj .pj-weiter { display: flex; justify-content: flex-end; margin: 18px 24px 28px; }
+/* ── Le fil d'une fonction ouverte : retour au répertoire, retour au résultat ── */
+.pj .pj-pfad { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 16px 24px 0; padding: 0 2px; }
+.pj .pj-pfad-titel { flex: 1 1 auto; font-size: 17px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-pfad .linkbtn { margin: 0; white-space: nowrap; }
 
 /* ── Les blocs : une carte calme, un titre sobre, pas d'icône de fantaisie ── */
 .pj .sec { margin: 16px 24px 0; padding: 20px 22px; border-radius: 14px; box-shadow: 0 1px 2px rgba(26, 39, 56, .06), 0 0 0 1px var(--pj-linie); background: var(--pj-flaeche); gap: 14px; }
@@ -68,6 +62,8 @@
 .pj .kpis .kpi { display: flex; flex-direction: column; flex: 1 1 150px; min-width: 0; background: none; box-shadow: none; border: 0; border-left: 1px solid var(--pj-linie); border-radius: 0; padding: 2px 18px; margin: 0; }
 .pj .kpis .kpi:first-child { border-left: 0; padding-left: 0; }
 .pj .kpis .kpi .ka { display: none; }
+.pj .kpis .kpi .kpi-row { order: 1; }
+.pj .kpis .kpi .kl { order: 2; }
 .pj .kpis .kpi .kv { font-size: 22px; font-weight: 600; color: var(--pj-tinte); line-height: 1.2; }
 .pj .kpis .kpi .kv.long { font-size: 16px; }
 .pj .kpis .kpi[data-null] .kv { color: var(--pj-leise); font-weight: 400; }
@@ -92,8 +88,6 @@
 .pj .tbl .linkbtn { white-space: nowrap; }
 
 /* ── Le résumé du dossier ouvert ── */
-.pj .pj-zusammenfassung { display: flex; flex-direction: column; gap: 22px; }
-.pj .pj-zusammenfassung .sec-b { gap: 20px; }
 .pj .pj-zf-kopf { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; }
 .pj .pj-zf-plan { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .pj .pj-zf-nr { font-size: 26px; font-weight: 600; letter-spacing: -.01em; color: var(--pj-tinte); line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -106,13 +100,55 @@
 .pj .pj-naechstes-text { font-size: 14px; font-weight: 500; color: var(--pj-tinte); }
 .pj .pj-zf-fuss { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 12.5px; color: var(--pj-leise); }
 
-/* ── L'accueil : ce qu'on attend, puis les Projektierungen ── */
-.pj .pj-start { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
-.pj .pj-start-text { display: flex; flex-direction: column; gap: 4px; flex: 1 1 380px; min-width: 0; }
-.pj .pj-start-titel { font-size: 17px; font-weight: 600; color: var(--pj-tinte); }
-.pj .pj-start-satz { font-size: 13.5px; color: var(--pj-leise); line-height: 1.5; max-width: 62ch; }
-.pj .pj-start-gesten { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+/* ── L'accueil : déposer le PDF ── */
+.pj .pj-ablage { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 24px 28px; text-align: center; box-shadow: none; border: 1.5px dashed color-mix(in srgb, var(--pj-akzent) 55%, var(--pj-linie)); background: color-mix(in srgb, var(--pj-akzent) 4%, var(--pj-flaeche)); transition: background .15s, border-color .15s; }
+.pj .pj-ablage.zieht { border-color: var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 12%, var(--pj-flaeche)); }
+.pj .pj-ablage-titel { font-size: 22px; font-weight: 600; color: var(--pj-tinte); letter-spacing: -.01em; }
+.pj .pj-ablage-satz { font-size: 14px; color: var(--pj-leise); line-height: 1.55; max-width: 64ch; }
+.pj .pj-start-gesten { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; margin-top: 4px; }
 .pj .pj-start-gesten .linkbtn { margin: 0; }
+.pj .pj-ablauf { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 14px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--pj-linie); width: 100%; max-width: 620px; font-size: 13px; color: var(--pj-leise); }
+.pj .pj-ablauf li { display: inline-flex; align-items: center; gap: 8px; }
+.pj .pj-ablauf b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--pj-linie); font-size: 11.5px; font-weight: 600; color: var(--pj-tinte); background: var(--pj-flaeche); }
+
+/* ── Le résultat : le plan, le téléchargement ── */
+.pj .pj-ergebnis { display: flex; flex-direction: column; gap: 20px; }
+.pj .pj-zf-ueber { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--pj-akzent); }
+.pj .pj-zf-kopf { align-items: flex-start; }
+.pj .pj-laden { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 380px; text-align: right; }
+.pj .pj-laden-knopf { font-size: 15px; padding: 13px 22px; }
+.pj .pj-laden-unter { font-size: 12.5px; color: var(--pj-leise); line-height: 1.45; }
+.pj .pj-laden .linkbtn { margin: 0; }
+.pj .pj-vorschau { display: flex; flex-direction: column; gap: 14px; }
+.pj .pj-vorschau-warten { padding: 28px 16px; text-align: center; font-size: 13px; color: var(--pj-leise); border: 1px dashed var(--pj-linie); border-radius: 10px; }
+.pj .pj-vorschau-blatt { display: block; width: 100%; padding: 0; background: #fff; border: 1px solid var(--pj-linie); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+.pj .pj-vorschau-blatt:disabled { cursor: default; }
+.pj .pj-vorschau-blatt img { display: block; width: 100%; height: auto; }
+.pj .pj-paar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; margin: 0 24px; align-items: start; }
+.pj .pj-paar > .sec { margin-left: 0; margin-right: 0; }
+@media (max-width: 1000px) { .pj .pj-paar { grid-template-columns: minmax(0, 1fr); } .pj .pj-laden { align-items: flex-start; text-align: left; } }
+
+/* ── Ce à quoi le module est relié ── */
+.pj .pj-verbunden { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 36px; }
+.pj .pj-verbindung { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 14px 0; border-top: 1px solid var(--pj-linie); }
+.pj .pj-verbindung-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.pj .pj-verbindung-titel { font-size: 14.5px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-verbindung-stand { font-size: 12.5px; color: var(--akzent-tx, #6F5926); font-weight: 500; }
+.pj .pj-verbindung-satz { font-size: 13px; color: var(--pj-leise); line-height: 1.5; }
+.pj .pj-verbindung .linkbtn { margin: 0; min-height: 0; }
+
+/* ── Toutes les fonctions, nommées ── */
+.pj .pj-fn-gruppe { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.pj .pj-fn-gruppe-t { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
+.pj .pj-fn-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+.pj .pj-fn { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 13px 40px 13px 15px; text-align: left; background: var(--pj-flaeche); border: 1px solid var(--pj-linie); border-radius: 10px; font: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(26, 39, 56, .05); transition: border-color .12s, background .12s, box-shadow .12s, transform .12s; }
+.pj .pj-fn::after { content: "›"; position: absolute; right: 15px; top: 50%; transform: translateY(-54%); font-size: 22px; line-height: 1; color: var(--pj-akzent); transition: right .12s; }
+.pj .pj-fn:hover, .pj .pj-fn:focus-visible { border-color: var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 6%, var(--pj-flaeche)); box-shadow: 0 3px 10px rgba(26, 39, 56, .09); outline: none; }
+.pj .pj-fn:hover::after, .pj .pj-fn:focus-visible::after { right: 11px; }
+.pj .pj-fn:active { transform: translateY(1px); }
+.pj .pj-fn-titel { font-size: 14px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-fn:hover .pj-fn-titel { color: var(--akzent-tx, #6F5926); }
+.pj .pj-fn-satz { font-size: 12.5px; color: var(--pj-leise); line-height: 1.45; }
 
 /* ── La feuille de Projektierung : la voie en une ligne (AS · Arbeitsstelle · AS) ── */
 .pj .pj-blatt { display: flex; flex-direction: column; gap: 14px; padding: 16px 0 4px; border-top: 1px solid var(--pj-linie); }

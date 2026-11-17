@@ -4,8 +4,8 @@
 //  Ordre du propriétaire, 17.11.2026 : aucune pastille, pas d'exemples qui
 //  remplissent l'écran, le contrôle de la planification facile à trouver,
 //  des écrans rangés. Ce banc épingle ce qui tient cet ordre :
-//    · le parcours en cinq étapes numérotées, son état en clair ;
-//    · les onglets d'une étape, les outils groupés à part ;
+//    · la barre des entrées du module, leur état en clair (les écrans
+//      eux-mêmes : ergebnis.test.js) ;
 //    · la feuille `projektierung.css` ne déborde pas du module et ne
 //      redessine aucune pastille ;
 //    · les écrans du module n'emploient plus la puce de jour (`wchip`).
@@ -15,7 +15,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
-import { Schritte, SchrittReiter, SchrittWeiter } from "../components/Schritte.jsx";
+import { Schritte } from "../components/Schritte.jsx";
 
 const ORDNER = path.resolve(process.cwd(), "src/modules/projektierung");
 const html = (k, props) => renderToStaticMarkup(createElement(k, props));
@@ -24,7 +24,7 @@ const SCHRITTE = [
   { id: "einsatz", nr: 4, titel: "Wochenplan" }, { id: "ablage", nr: 5, titel: "Ausgabe" },
 ];
 
-describe("① le parcours", () => {
+describe("① la barre des entrées", () => {
   const bild = html(Schritte, { schritte: SCHRITTE, werkzeuge: { id: "werkzeuge", titel: "Weitere Werkzeuge" }, aktiv: "einsatz", stand: { pruefung: "2 offen", einsatz: "keine Schicht" } });
 
   it("cinq étapes numérotées dans l'ordre, chacune à son ancre", () => {
@@ -56,31 +56,7 @@ describe("① le parcours", () => {
   });
 });
 
-describe("② les onglets et le pied d'une étape", () => {
-  const WORT = { wochenplan: "Kontrolle der Planung", bedarf: "Personal und Material", einweisung: "Einweisung" };
-  it("un seul écran : pas d'onglets", () => {
-    expect(html(SchrittReiter, { reiter: ["dossier"], aktiv: "dossier", wort: {} })).toBe("");
-  });
-  it("les onglets portent leur mot et leur ancre ; l'ouvert est marqué", () => {
-    const bild = html(SchrittReiter, { reiter: ["wochenplan", "bedarf", "einweisung"], aktiv: "wochenplan", wort: WORT });
-    expect(bild).toMatch(/aria-selected="true" class="pj-reiter-knopf an" data-anker="projektierung-reiter-wochenplan">Kontrolle der Planung</);
-    expect(bild.match(/role="tab"/g)).toHaveLength(3);
-  });
-  it("les outils sont groupés ; un groupe vide ne paraît pas", () => {
-    const bild = html(SchrittReiter, { reiter: ["parameter", "rechenweg", "akustik"], aktiv: "parameter", wort: {},
-      gruppen: [{ titel: "Nachvollziehen", segs: ["parameter", "rechenweg"] }, { titel: "Technik", segs: ["akustik", "lf"] }, { titel: "Haus", segs: ["kalkulation"] }] });
-    expect(bild).toContain("Nachvollziehen");
-    expect(bild).toContain("Technik");
-    expect(bild).not.toContain("Haus");
-    expect(bild).not.toContain("projektierung-reiter-lf");
-  });
-  it("le pied nomme l'étape suivante ; rien à la dernière", () => {
-    expect(html(SchrittWeiter, { naechster: SCHRITTE[3] })).toContain("Weiter: 4 · Wochenplan");
-    expect(html(SchrittWeiter, { naechster: null })).toBe("");
-  });
-});
-
-describe("③ la feuille du module", () => {
+describe("② la feuille du module", () => {
   const css = fs.readFileSync(path.join(ORDNER, "projektierung.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const regeln = [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].map((m) => m[1].trim()).filter((sel) => sel && !sel.startsWith("@"));
 
@@ -102,7 +78,7 @@ describe("③ la feuille du module", () => {
     const mitWchip = dateien.filter((f) => /\bwchip\b/.test(fs.readFileSync(path.join(ORDNER, "components", f), "utf8")));
     expect(mitWchip).toEqual([]);
     const bereich = fs.readFileSync(path.join(ORDNER, "components", "ProjektierungBereich.jsx"), "utf8");
-    expect(bereich, "les exemples ne s'ouvrent qu'à la demande").toMatch(/beispieleOffen && <BeispielWahl/);
+    expect(bereich, "les exemples ne sont plus à l'écran").not.toContain("BeispielWahl");
     expect(bereich).not.toContain("ErsteSchritte");
   });
 });

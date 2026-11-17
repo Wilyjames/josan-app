@@ -1,17 +1,14 @@
 // ============================================================
-//  PROJEKTIERUNG · LE PARCOURS EN CINQ ÉTAPES
+//  PROJEKTIERUNG · LA BARRE DES ENTRÉES DU MODULE
 //
-//  Un dossier se fait dans un ordre : ① ce que le Sicherungsplan dit,
-//  ② ce qu'il faut vérifier, ③ la Projektierung, ④ le Wochenplan (la
-//  planification contrôlée contre le Sicherungsplan), ⑤ la sortie.
-//  Ce fichier peint cet ordre : une ligne d'étapes numérotées, chacune avec
-//  son état en clair (« 2 offen », « 1 Blatt »), puis les onglets de l'étape
-//  ouverte. Les outils qu'on ne prend qu'à l'occasion sont rangés à part
-//  (« Weitere Werkzeuge »), groupés par usage.
+//  17.11.2026 · trois entrées, pas plus : « Ergebnis » (tout sur un écran),
+//  « Prüfen und freigeben » avec son état en clair (« 2 offen »), et, à
+//  droite, « Alle Funktionen » (FunktionenVerzeichnis.jsx). Une entrée peut
+//  porter un numéro (`nr`), elle n'y est pas obligée.
 //
 //  Aucune pastille : l'état est une phrase courte sous le titre de l'étape.
-//  Les ancres sont celles de l'ancien en-tête (`projektierung.bereich-<id>`,
-//  `projektierung-reiter-<onglet>`), pour que rien de ce qui y renvoie ne casse.
+//  Les ancres sont celles de l'ancien en-tête (`projektierung.bereich-<id>`),
+//  pour que rien de ce qui y renvoie ne casse.
 // ============================================================
 import { tt } from "../../../i18n.js";
 
@@ -45,46 +42,6 @@ export function Schritte({ schritte = [], werkzeuge = null, aktiv, stand = {}, o
       {werkzeuge && <button type="button" className={"pj-werkzeuge" + (werkzeuge.id === aktiv ? " an" : "")} aria-pressed={werkzeuge.id === aktiv}
         data-anker={`projektierung.bereich-${werkzeuge.id}`} onClick={() => onWahl && onWahl(werkzeuge.id)}>{tt(werkzeuge.titel)}</button>}
     </nav>
-  );
-}
-
-/**
- * Les onglets de l'étape ouverte. `gruppen` : pour les outils, des groupes nommés au lieu d'une seule ligne.
- * @param {object} p
- * @param {string[]} p.reiter                    les onglets disponibles, dans l'ordre
- * @param {string} p.aktiv
- * @param {Record<string,string>} p.wort         le libellé de chaque onglet
- * @param {Array<{titel:string, segs:string[]}>} [p.gruppen]
- * @param {(k:string)=>void} p.onWahl
- */
-export function SchrittReiter({ reiter = [], aktiv, wort = {}, gruppen = null, onWahl }) {
-  if (reiter.length < 2) return null;
-  const knopf = (k) => (
-    <button key={k} type="button" role="tab" aria-selected={aktiv === k} className={"pj-reiter-knopf" + (aktiv === k ? " an" : "")}
-      data-anker={`projektierung-reiter-${k}`} onClick={() => onWahl && onWahl(k)}>{tt(wort[k] || k)}</button>);
-  if (gruppen) {
-    const teile = gruppen.map((g) => ({ ...g, segs: g.segs.filter((s) => reiter.includes(s)) })).filter((g) => g.segs.length);
-    return (
-      <div className="pj-reiter pj-reiter-gruppen no-print" role="tablist" data-anker="projektierung-reiter">
-        {teile.map((g) => (
-          <div key={g.titel} className="pj-reiter-gruppe">
-            <span className="pj-reiter-gruppe-t">{tt(g.titel)}</span>
-            <span className="pj-reiter-gruppe-k">{g.segs.map(knopf)}</span>
-          </div>))}
-      </div>);
-  }
-  return <div className="pj-reiter no-print" role="tablist" data-anker="projektierung-reiter">{reiter.map(knopf)}</div>;
-}
-
-/** Le pied d'une étape : où l'on va ensuite. Rien à la dernière étape. */
-export function SchrittWeiter({ naechster = null, onWahl }) {
-  if (!naechster) return null;
-  return (
-    <div className="pj-weiter no-print" data-anker="projektierung-weiter">
-      <button type="button" className="btn-dark" data-anker="projektierung-weiter-knopf" onClick={() => onWahl && onWahl(naechster.id)}>
-        {tt("Weiter")}: {naechster.nr != null ? `${naechster.nr} · ` : ""}{tt(naechster.titel)}
-      </button>
-    </div>
   );
 }
 

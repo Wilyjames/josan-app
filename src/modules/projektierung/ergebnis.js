@@ -1,0 +1,89 @@
+// ============================================================
+//  PROJEKTIERUNG · CE QUE L'ÉCRAN DE RÉSULTAT SAIT, HORS DE SES COMPOSANTS
+//
+//  17.11.2026 · « on met un PDF, on télécharge le résultat, on voit tout ».
+//  Ici, sans React : les octets de la feuille (ceux du dessin montré à
+//  l'écran et du téléchargement), la remise d'un fichier au navigateur, la
+//  liste des fonctions du module avec leur phrase, et ce à quoi le module
+//  est relié dans l'app.
+// ============================================================
+import { blattPdf } from "./blatt.js";
+import { lageplanAnlage } from "./blattLageplan.js";
+
+/** Les octets de la feuille : les mêmes que « Blatt als PDF ». */
+export async function blattBytes(pdfLib, { dossier, plan, datei, angaben }) {
+  const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
+  const lageplan = { planBytes, anlage: lageplanAnlage(dossier.modell, (dossier.zeichnungen || {})[0]) };
+  return blattPdf(pdfLib, plan.blaetter, { ...angaben, handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
+}
+
+/** Remet un fichier au navigateur sous son nom : un vrai téléchargement, pas un onglet. */
+export function dateiSpeichern(bytes, name) {
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = name; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/** Ce à quoi la Projektierung est reliée dans l'app. `ziel` : une vue de la coque ; `seg` : un écran du module. */
+export function verbindungen({ schichten = 0, geprueft = false } = {}) {
+  return [
+    { id: "wochenplan", titel: "Wochenplan", ziel: { view: "plan" }, knopf: "Wochenplan öffnen",
+      stand: schichten === 0 ? "keine Schicht nennt diesen Plan" : schichten === 1 ? "1 Schicht nennt diesen Plan" : `${schichten} Schichten nennen diesen Plan`,
+      satz: "Eine Schicht entsteht aus dem Sicherungsplan. Jede Schicht, die ihn nennt, wird gegen ihn geprüft; das Ergebnis steht auch in der Schicht selbst." },
+    { id: "material", titel: "Material", seg: "bedarf", knopf: "Material in die Schichten schreiben",
+      satz: "Der Materialbedarf der Projektierung wird in die Schichten des Wochenplans geschrieben. Die Kontrolle vergleicht danach, was eingetragen ist." },
+    { id: "personal", titel: "Personal und Qualifikationen",
+      satz: "Die Nachweise des gesetzten Personals kommen aus dem Qualifikationsregister. Fehlt ein gültiger Nachweis, meldet die Kontrolle eine Abweichung." },
+    { id: "dokumente", titel: "Dokumente des Hauses",
+      stand: geprueft ? "" : "erst nach der Planprüfung",
+      satz: "Das ausgegebene Dossier wird im Dokumentenregister abgelegt und hängt an den Schichten, die den Plan nennen." },
+    { id: "erinnerungen", titel: "Benachrichtigungen",
+      satz: "Die Disposition wird erinnert, wenn eine Schicht einen Plan ohne geprüfte Projektierung nennt, wenn ein Dossier auf die Planprüfung wartet oder ein Plan abläuft." },
+    { id: "verlauf", titel: "Protokoll", seg: "dossier", knopf: "Verlauf des Dossiers",
+      satz: "Jeder Schritt am Dossier und jede aus dem Plan angelegte Schicht steht mit Name und Zeit im Protokoll." },
+  ];
+}
+
+/** Les fonctions, groupées par ce qu'on veut faire. `segs` : les écrans du module (ProjektierungBereich). */
+export const FUNKTIONEN = Object.freeze([
+  { titel: "Projektierung im Einzelnen", segs: ["blatt", "tabelle", "system", "handschalter", "lageplan", "weitere", "fa"] },
+  { titel: "Sicherungsplan", segs: ["lesebericht", "betra"] },
+  { titel: "Wochenplan, Personal, Material", segs: ["wochenplan", "bedarf", "einweisung"] },
+  { titel: "Ausgabe und Weitergabe", segs: ["pdf", "austausch", "versionen"] },
+  { titel: "Nachvollziehen", segs: ["rechenweg", "parameter", "pruefliste", "regeln"] },
+  { titel: "Technik", segs: ["aufbau", "akustik", "streckenband", "sonder", "lf"] },
+  { titel: "Haus", segs: ["hausregeln", "kalkulation", "lffrei"] },
+]);
+
+/** Ce que fait chaque fonction, en une phrase. */
+export const FUNKTION_SATZ = Object.freeze({
+  blatt: "Die Werte des Projektierungsblatts ansehen und einzelne Angaben von Hand setzen.",
+  tabelle: "Tabelle 3.1: wie die Annäherungsstrecke je Gleis ermittelt wurde.",
+  system: "Hersteller und Warnsystem wählen, Stückliste des Systems.",
+  handschalter: "Einschaltstellen und Ausschaltstellen der Sicherungsposten festlegen.",
+  lageplan: "Warngeber, Zentrale und Posten in den Lageplan des Sicherungsplans einzeichnen.",
+  weitere: "Die übrigen Sicherungsmaßnahmen des Plans projektieren.",
+  fa: "Feste Absperrung: Länge und Material.",
+  lesebericht: "Was aus dem PDF gelesen wurde, Feld für Feld, und was unklar blieb.",
+  betra: "Betra und La einlesen und mit dem Sicherungsplan abgleichen.",
+  wochenplan: "Schichten aus dem Plan anlegen, jede Schicht prüfen, Felder in den Wochenplan übernehmen.",
+  bedarf: "Ganze Personal- und Materialliste mit Reserve, als PDF, und in die Schichten schreiben.",
+  einweisung: "Die Einweisung der Schichten als Unterlage.",
+  pdf: "Das Dossier als PDF, mit Auswahl der Teile.",
+  austausch: "Ein Dossier als Datei weitergeben oder übernehmen.",
+  versionen: "Was sich gegenüber der vorigen Version geändert hat.",
+  rechenweg: "Schritt für Schritt, wie jede Zahl entstanden ist.",
+  parameter: "Alle Werte der Berechnung, mit Herkunft und Quelle.",
+  pruefliste: "Die Prüfliste vor der Freigabe.",
+  regeln: "Die Rechenregeln dieses Dossiers und ihre Quellen.",
+  aufbau: "Aufstellplan und Protokolle des Warnsystems.",
+  akustik: "Der Warnsignalpegel entlang des Warnbereichs.",
+  streckenband: "Das Streckenband der Arbeitsstelle, maßstäblich.",
+  sonder: "Sonderfälle der Sicherung.",
+  lf: "Lf-Signalisierung zu diesem Plan.",
+  hausregeln: "Die Rechenregeln des Hauses und die KI-Hilfe einstellen.",
+  kalkulation: "Die Kosten der Sicherung kalkulieren.",
+  lffrei: "Eine Lf-Signalisierung ohne Sicherungsplan berechnen.",
+});
