@@ -30,6 +30,9 @@ const endlich = (z) => typeof z === "number" && Number.isFinite(z);
 const istLinie = (o) => Array.isArray(o.stuecke) || o.art === OBJEKT_ART.ARBEITSSTELLE || o.art === OBJEKT_ART.ANNAEHERUNG;
 /** Le sigle écrit sous un symbole fixe (le Beginn porte le sien, pris à la feuille). */
 export const FEST_KURZ = Object.freeze({ [OBJEKT_ART.WARNGEBER]: "WG", [OBJEKT_ART.ZENTRALE]: "Zentrale" });
+/** Où s'écrit la longueur d'une ligne, en unités du dessin à partir de son milieu : au-dessus de la bande de la zone
+ *  (sans mordre dessus), sous une Annäherungsstrecke. La même place à l'écran, dans le PDF et pour les obstacles. */
+export const METER_VERSATZ = Object.freeze({ zone: -0.8, linie: 0.85 });
 /** Deux km sont « le même endroit » à un mètre près. */
 const GLEICHER_KM = 0.0015;
 
@@ -133,8 +136,23 @@ export function dessinPlan(stand, bild, wahl = {}) {
   for (const o of (stand.objekte || []).filter(istLinie)) {
     if (!o.sichtbar || o.meter == null || !endlich(o.x) || !endlich(o.y)) continue;
     const zone = o.art === OBJEKT_ART.ARBEITSSTELLE;
-    hindernisse.push(etikettBox(o.x, o.y + (zone ? -e * 0.55 : e * 0.85), etikettBreite(`${o.meter} m`) * e, e));
+    hindernisse.push(etikettBox(o.x, o.y + (zone ? METER_VERSATZ.zone : METER_VERSATZ.linie) * e, etikettBreite(`${o.meter} m`) * e, e));
   }
+  // Ce qui est TRACÉ : la voie calée (le tireté), la bande de la zone et les Annäherungsstrecken. Une étiquette ne
+  // s'écrit pas dessus (remarque de la coordinatrice, 17.11.2026 : « km … chevauche le trait tireté »).
+  const entlang = (punkte, halb) => {
+    for (let i = 0; i + 1 < (punkte || []).length; i += 1) {
+      const a = punkte[i]; const b = punkte[i + 1];
+      if (!endlich(a.x) || !endlich(a.y) || !endlich(b.x) || !endlich(b.y) || b.sprung) continue;
+      const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (e * 0.9)));
+      for (let k = 0; k <= n; k += 1) {
+        const x = a.x + ((b.x - a.x) * k) / n; const y = a.y + ((b.y - a.y) * k) / n;
+        hindernisse.push({ x1: x - e * 0.45, x2: x + e * 0.45, y1: y - halb, y2: y + halb });
+      }
+    }
+  };
+  for (const o of (stand.objekte || []).filter(istLinie)) if (o.sichtbar) for (const s of o.stuecke || []) entlang(s.punkte, o.art === OBJEKT_ART.ARBEITSSTELLE ? e * 0.3 : e * 0.14);
+  if (stand.eichung) for (const zeile of stand.eichung.zeilen || [stand.eichung.punkte]) entlang(zeile, e * 0.1);
   const referenzen = (stand.zeichnung && stand.zeichnung.referenzen) || [];
   referenzen.forEach((p, i) => {
     if (!endlich(p.x) || !endlich(p.y)) return;
