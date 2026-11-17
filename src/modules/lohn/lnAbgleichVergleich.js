@@ -87,8 +87,8 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null, bueroBezahlt = nul
         grundlohn: R2(A.grund), zuschlaege: R2(A.zuschlagSum), abwesenheiten: R2(A.katBetrag), aufstockung: R2(A.mindest),
         azk: R2(A.azkAuszahlung), brutto: R2(A.brutto), vma: R2(A.vma), ausgleichAusVormonat: R2(A.ausgleich), ausgleichOffen: R2(A.ausgleichOffen) };
     }
-    const bk = bueroKategorienJeMa({ sd, monat, eintraege: buero, antraege, schulungen, konfig: bkonfig, einsaetze: gezaehlt });
-    const bAus = bueroBezahlt && bueroBezahlt.length ? bueroAusgleich({ monat, bezahltAlt: bueroBezahlt, eintraege: buero, sd, konfig: bkonfig, antraege, schulungen, einsaetze: gezaehlt }) : null;   // derselbe Bauer wie der Büro-Schirm
+    const bk = bueroKategorienJeMa({ sd, monat, eintraege: buero, antraege, schulungen, konfig: bkonfig, einsaetze: gezaehlt, ist });
+    const bAus = bueroBezahlt && bueroBezahlt.length ? bueroAusgleich({ monat, bezahltAlt: bueroBezahlt, eintraege: buero, sd, konfig: bkonfig, antraege, schulungen, einsaetze: gezaehlt, ist }) : null;   // derselbe Bauer wie der Büro-Schirm
     const bl = bueroMitAusgleich(bueroLohnMonat(buero, sd, monat, bkonfig, bk), bAus, sd);
     for (const [maId, b] of Object.entries(bl || {})) {
       const ma = (sd.mitarbeiter || []).find((m) => m && m.id === maId);
