@@ -2066,3 +2066,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 12:19:57Z · HF17 PROD 12:17:08Z : lauf 102/170/170 ; LNW 239 inchangé (archiviert 203) ; non-LNW inchangé ; veraltet false ; classes 1/2/4 identiques ; classe 0 24→126 (+102) cohérent. Contrôlé.
 - 12:46:03Z · hf/1124 3232a55f02 NON CONFORME : n301 ④ portail NotificationBell non inscrit (cloche v2) ; HF11/12/13 bons.
 - 13:10:40Z · hf/1124 e65e4d21fe CONFORME : 3232 + 9440a120e8 (cherry-pick seul DIAG 0d2f, banc n301 seul, liste 14→15 avec raison, rien retiré) + chaîne. n301 + glocke-panel verts seuls ; styles 336 : seul n301 neuf (corrigé), v10.loi ③c hérité ; globaux 3232 : seul n301 neuf. Clé glocke:panel_v2 AUS.
+- 13:11:30Z · ack : 10 messages M6 hf1116 (déjà traités, prod 842 vérifiée) ; M5 B1b f075 SUR AUS / NON CONFORME à allumer (noté) ; M5 point 13Z (noté). M6 annonce staging hf/1124 e65e (clés AUS).
