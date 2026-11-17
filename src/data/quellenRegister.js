@@ -101,7 +101,8 @@ export const QUELLEN_REGISTER = Object.freeze({
           schreiber: [{ wer: "wocheAblage.ablegen → plan_woche_schreiben", bedingung: "read_from=tables" }],
           kopie: "kv:plan:week:<tag> (kvKopie)", topic: [KV_RT],
           gewinntBeiAbweichung: "tabellen", abgleich: "tabellenAbgleichen" },   // R3.4 : la lecture rend les tables, n écrit rien
-        code: [{ datei: "src/data/repositories/planung.js", muster: "const \\[w, ausKv\\] = await Promise.all\\(\\[tabellenLesen\\(tag\\)" },
+        code: [{ datei: "src/data/repositories/planung.js", muster: "\\[w, ausKv\\] = await Promise\\.all\\(\\[tabellenLesen\\(tag\\), kv\\.readWeek\\(tag\\)\\]\\)" },   // 17.11.2026 · acte de registre (M6.DIAG, hf/1125e @788bb2dd00) : P122 a83664a2a4 a ôté le « const » (affectation dans un else) ; la citation garde la paire ENTIÈRE (tables + copie KV en parallèle), plus stricte qu'avant
+          { datei: "src/data/repositories/planung.js", muster: "if \\(kvProbieren\\) \\{ w = await tabellenLesen\\(tag\\); if \\(w\\) \\{ ausKv = null; kvUebergehen = true; \\} else \\{ ausKv = await kv\\.readWeek\\(tag\\); \\} \\}" },   // P122 (plan:schreiben_eine_lesung, AUS) : la copie KV n'est sautée que si les tables ont rendu la semaine — citée aussi
           { datei: "src/data/repositories/planung.js", muster: "abgleichBeimLesen\\(\"planung\"\\)" }],
       },
       wocheSchreiben: {

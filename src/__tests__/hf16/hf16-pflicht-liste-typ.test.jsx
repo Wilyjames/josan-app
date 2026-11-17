@@ -85,7 +85,9 @@ describe("HF16 · l'écran", () => {
     expect(E).not.toMatch(/sSet\(|\.rpc\(|mutiere|updateWeek|nachfuehren\(|\.insert\(|\.update\(/);
     const V = S("modules/ln/components/LnManagementView.jsx");
     expect(V).toContain("pflichtTypAn() && darfBetriebsregeln(drole) ? props.setStammdaten : undefined");
-    expect(V.split("\n").length - 1).toBe(1851);
+    expect(V.split("\n").length - 1).toBe(1854);   // 17.11.2026 · acte de registre (M6.DIAG, hf/1125e @788bb2dd00) : 1851 → 1854 = P74 2dd7d74147 (+3 : import LnMenagePanel/menageSichtbar, commentaire, montage sous ln:menage). Le compte reste EXACT, et les 3 lignes sont nommées ci-dessous : une autre ligne ajoutée rougit encore.
+    expect(V).toContain('import LnMenagePanel from "./LnMenagePanel.jsx"; import { menageSichtbar } from "../menageSchalter.js";');
+    expect(V).toContain('{seg === "zeitraum" && menageSichtbar(drole, (data.stammdaten && data.stammdaten.schreibrechte) || null) && <LnMenagePanel akteur={akteur} toast={toast} />}');
     expect(PFLICHT_TYP_SCHALTER).toBe("ln:pflicht_liste_typ");
     expect(readFileSync(new URL("../../../docs/schalter/ln-pflicht-liste-typ.md", import.meta.url), "utf8")).toContain("ln:pflicht_liste_typ");
   });

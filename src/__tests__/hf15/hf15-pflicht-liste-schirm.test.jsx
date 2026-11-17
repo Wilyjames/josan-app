@@ -50,7 +50,9 @@ describe("HF15 · l'écran", () => {
     for (const f of ["modules/ln/components/PflichtListe.jsx", "modules/ln/pflichtListe.js"]) expect(S(f)).not.toMatch(/sSet\(|\.rpc\(|mutiere|updateWeek|nachfuehren\(|\.insert\(|\.update\(/);
     const V = S("modules/ln/components/LnManagementView.jsx");
     expect(V).toContain('{seg === "lnw" && pflichtListeAn() && <PflichtListe');
-    expect(V.split("\n").length - 1).toBe(1851);
+    expect(V.split("\n").length - 1).toBe(1854);   // 17.11.2026 · acte de registre (M6.DIAG, hf/1125e @788bb2dd00) : 1851 → 1854 = P74 2dd7d74147 (+3 : import LnMenagePanel/menageSichtbar, commentaire, montage sous ln:menage). Le compte reste EXACT, et les 3 lignes sont nommées ci-dessous : une autre ligne ajoutée rougit encore.
+    expect(V).toContain('import LnMenagePanel from "./LnMenagePanel.jsx"; import { menageSichtbar } from "../menageSchalter.js";');
+    expect(V).toContain('{seg === "zeitraum" && menageSichtbar(drole, (data.stammdaten && data.stammdaten.schreibrechte) || null) && <LnMenagePanel akteur={akteur} toast={toast} />}');
     expect(readFileSync(new URL("../../../docs/schalter/ln-pflicht-liste.md", import.meta.url), "utf8")).toContain("ln:pflicht_liste");
   });
 });
