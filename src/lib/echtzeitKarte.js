@@ -79,6 +79,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:nachweis_eigene_zeilen_1114": [["antraege"],["lohn"],["nachweis"]],
   "lohn:nachweis_feiertag_unbezahlte_schicht": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:nachweis_feiertag_vertrag_am": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
+  "lohn:nachweis_pause_abrechnung_1117": [["antraege"],["nachweis"]],
   "lohn:nachweis_pause_gelebt": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:nachweis_verlauf_feiertage_berechnet": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:nachweis_zuschlag_vertrag_tag": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
