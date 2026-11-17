@@ -2329,7 +2329,7 @@ export const NICHT_GEMESSEN_KACHEL = "nicht gemessen";
 export const KACHEL_NICHT_GEMESSEN_SCHALTER = "gf:kachel_nicht_gemessen";
 // Kacheln dont le chiffre principal est de l'argent : sous « an », elles se taisent quand l'argent
 // n'a pas été mesuré (`geldFehler`), comme la Gesamtlage.
-export const KACHEL_GELD_ROLLEN = Object.freeze(["kraftstoff", "fuhrpark", "verwaltung", "lohn", "statistiker"]);
+export const KACHEL_GELD_DOMAENEN = Object.freeze(["kraftstoff", "fuhrpark", "verwaltung", "lohn", "statistiker"]);   // ROLLEN-VRAIS-DROITS (17.11) : des RUBRIQUES de tuile (c.rolle), pas des profils ; ex-KACHEL_GELD_ROLLEN
 
 // ============================================================
 //  GF-19 · COCKPIT-TEST K23.9 (train 41, C1b ; source feat/qcm-g1 @d2702ad865, réécrite sur la

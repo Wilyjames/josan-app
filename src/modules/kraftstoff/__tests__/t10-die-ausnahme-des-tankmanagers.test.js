@@ -48,7 +48,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { kraftstoffRepository, kraftstoffAusnahme } from "../repository.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { rueckzahlungsFaelle } from "../logic.js";
-import { AUSNAHME_STATUS, AUSNAHME_ZEUGEN, ausnahmeKennung, ausnahmen,
+import { AUSNAHME_STATUS, ausnahmeZeugen, ausnahmeKennung, ausnahmen,
   darfAusnahmeGewaehren, darfAusnahmeSehen } from "../rueckzahlungAusnahme.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
@@ -185,8 +185,8 @@ describe("④ la cloche : aux quatre profils nommés, et à l'homme", () => {
   it("les quatre la reçoivent, chacun sur son propre avis", async () => {
     const a = await bisZumGeld();
     await kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren({ anfrageId: a.id, grund: MOTIF, ...KF });
-    expect(AUSNAHME_ZEUGEN).toEqual(["chefin", "teamleiter", "qm"]);   // KS-04 voie A (verdict M5) : l'Einsatzleitung n'a pas la vue « fuel » (borne qm1 33 tenue) → ni registre ni cloche
-    for (const drole of AUSNAHME_ZEUGEN) {
+    expect(ausnahmeZeugen()).toEqual(["chefin", "teamleiter", "qm"]);   // KS-04 voie A (verdict M5) : l'Einsatzleitung n'a pas la vue « fuel » (borne qm1 33 tenue) → ni registre ni cloche
+    for (const drole of ausnahmeZeugen()) {
       const n = (await beiProfil(drole)).filter((x) => x.typ === "kraftstoff_rueckzahlung_ausnahme");
       expect(n, `${drole} doit VOIR l'exception sans aller la chercher`).toHaveLength(1);
       expect(n[0].text).toContain(ANNA.name);
@@ -249,7 +249,7 @@ describe("⑥ les deux droits, et l'écran où l'exception se lit", () => {
     for (const r of ["lohn", "material", "statistiker", "einsatzleiter"])   // KS-04 voie A : l'Einsatzleitung n'y est pas ; le registre se lit par `berichte_lesen` (+ `kraftstoff`), pas par un domaine neuf
       expect(darfAusnahmeSehen(r, null), `${r} n'est pas dans l'ordre du 24.10`).toBe(false);
 
-    for (const r of AUSNAHME_ZEUGEN)
+    for (const r of ausnahmeZeugen())
       expect(DISPO_ALLOW[r], `${r} doit pouvoir ouvrir l'écran des Rückzahlungen`)
         .toContain("fuel");
     expect(DISPO_ALLOW.einsatzleiter, "voie A : la vue « fuel » n'est PAS donnée à l'Einsatzleitung").not.toContain("fuel");
