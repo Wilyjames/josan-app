@@ -1,0 +1,13 @@
+/* ============================================================
+   HOTFIX 17.11.2026 (M6.DIAG) — LN-Management › Eingang & Prüfung › Postfach, au bureau.
+   Même cause ① que le Baustellen-Postfach (src/modules/dateien/postfachBreite.css, 56268b63a3) :
+   ≥ 900 px, `.lnp` garde l'`align-items:start` de la grille « aperçu à côté » quand la règle du
+   02.10 la repasse en flex (pas d'aperçu ouvert) : la rangée de filtres se rétrécit à son contenu.
+   Mesuré (monde local, Administrator) : filtres 500 px / 2 colonnes dans un Postfach de 1214 px à
+   1600 et de 1522 px à 1920. src/styles.js non touché. Retour au style prévu : pas de clé.
+   Borné à l'écran LN-Management (.ln-mgmt.rf-ln) ; aperçu ouvert : rien ne change.
+   ============================================================ */
+@media (min-width: 900px) {
+  .ln-mgmt.rf-ln .lnp:not(:has(> .lnp-vorschau)) { align-items: stretch; }
+  .ln-mgmt.rf-ln .lnp:not(:has(> .lnp-vorschau)) > .lnp-sichten { align-self: flex-start; }
+}
