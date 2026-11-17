@@ -16,6 +16,7 @@
 import { berlinTag, berlinTagPlus, DAYS_S } from "../../lib/dates.js";
 import { kwVon, kwSchluessel, kwLabel, kwAus, kwMontag } from "../gemeinsam/modulNavigation.js";
 import { baustelleSchluessel } from "../gemeinsam/ordnung.js";
+import { schalterAn } from "../../data/backendFlag.js";
 
 export const ZEIT_EINHEITEN = Object.freeze([
   Object.freeze({ id: "tag", label: "Tag" }),
@@ -120,11 +121,32 @@ export const inPeriode = (datum, schluessel, einheit) => zeitSchluessel(datum, e
 //  SCHICHT (`anfrageZeitpunkt`), sinon celui du dépôt. L'ordre reçu
 //  (`leitstandSortiert`) est gardé DANS chaque groupe.
 // ------------------------------------------------------------
-export function anfragenNachZeit(sortiert, einheit, tagDer) {
+// HOTFIX 17.11.2026 (ordre de Proprietaire, capture Leitstand Kraftstoff KW47) — « par ordre chronologique, du jour
+// d'aujourd'hui aux jours futurs, pas l'inverse ». Sous `read_from["kraftstoff:chronologisch_heute_zuerst"] = "an"`
+// (clé NEUVE, AUS) : la période d'AUJOURD'HUI d'abord, puis les futures (croissant), puis les passées (la plus récente
+// d'abord), « Ohne Datum » en dernier ; dans chaque période, les offenes avant les décidées (sous-titre
+// « · entschieden », plus de section). Tag, KW, Monat : même règle. AUS : les deux sections d'hier, à l'identique.
+export const CHRONO_SCHALTER = "kraftstoff:chronologisch_heute_zuerst";
+export const chronoAn = () => { try { return schalterAn(CHRONO_SCHALTER) === true; } catch { return false; } };
+export function anfragenNachZeit(sortiert, einheit, tagDer, { heute = null, chrono = null } = {}) {
   const liste = Array.isArray(sortiert) ? sortiert : [];
   const datum = (a) => (tagDer ? tagDer(a) : null) || (a && a.createdAt) || null;
   const offen = liste.filter((a) => a && a.status === "eingereicht");
   const rest = liste.filter((a) => a && a.status !== "eingereicht");
+  if (chrono == null ? chronoAn() : chrono === true) {
+    const e = zeitEinheit(einheit), h = zeitSchluessel(heute || new Date(), e);
+    const og = new Map(nachZeit(offen, { einheit: e, datum, ordnungBehalten: true }).map((g) => [g.schluessel, g]));
+    const rg = new Map(nachZeit(rest, { einheit: e, datum, ordnungBehalten: true }).map((g) => [g.schluessel, g]));
+    const alle = [...new Set([...og.keys(), ...rg.keys()])].filter((k) => k !== OHNE_DATUM);
+    const reihe = [...alle.filter((k) => h === OHNE_DATUM || k >= h).sort(), ...alle.filter((k) => h !== OHNE_DATUM && k < h).sort().reverse()];
+    if (og.has(OHNE_DATUM) || rg.has(OHNE_DATUM)) reihe.push(OHNE_DATUM);
+    const out = [];
+    for (const k of reihe) {
+      if (og.has(k)) out.push({ abschnitt: "offen", gruppen: [og.get(k)] });
+      if (rg.has(k)) out.push({ abschnitt: "entschieden", gruppen: [rg.get(k)] });
+    }
+    return out;
+  }
   return [
     { abschnitt: "offen", gruppen: nachZeit(offen, { einheit, datum, ordnungBehalten: true }) },
     { abschnitt: "entschieden", gruppen: nachZeit(rest, { einheit, datum, absteigend: true, ordnungBehalten: true }) },
