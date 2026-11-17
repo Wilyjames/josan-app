@@ -277,6 +277,91 @@ tracé, et l'écran sans ses gardes). Les cas « éteint » et les fonctions pur
 sont verts des deux côtés, comme ils doivent l'être.
 **Passe** : **113** bancs — **1941 verts, 1 ignoré, 0 rouge**.
 
+## Le delta correctif de paiea39-r et M5 (`aaui` / `b46b` / `jxcx`)
+
+Quatre défauts, tous prouvés par les sondes de `paiea39-r`, tous **défavorables
+à la personne** sauf le dernier.
+
+### 1. L'année du compte — un seul filtre pour deux défauts
+
+Le recompte ne compte QUE les jours de `tageListe` qui tombent dans
+`konto.jahr`. Une demande d'une **année close** ne compte pas ; les jours de
+**janvier** d'une demande à cheval sur le 31.12 non plus — ils attendent dans
+`genommenJahre` de l'année suivante, et on ne réécrit jamais une année passée.
+
+### 2. Le compte MIXTE — on ne remplace pas, on corrige
+
+```
+neu = alt − (les jours datés de l'année du compte, tels qu'ils ont été réservés)
+          + (les mêmes jours, recomptés en jours de la personne)
+```
+
+La part **saisie à la main**, ou posée sans demande datée, reste donc telle
+quelle. La première version REMPLAÇAIT `genommen` par le recompte : elle
+l'aurait effacée en silence.
+
+Si le solde est plus petit que ce que ses propres demandes datées ont coûté
+(donnée incohérente), le compte est **non convertible**, signalé avec sa raison
+(`GRUND_UNSTIMMIG`, compté à part dans la mesure), et il reste lun–ven. On ne
+devine rien.
+
+### 3. Le « samedi gratuit », refusé
+
+La porte suivait la **clé** ; le décompte suit l'**unité du compte**. Entre les
+deux, un trou : clés allumées, compte non converti, un samedi seul passait la
+porte — puis la liste des jours comptait lun–ven et ne trouvait rien. La
+demande s'inscrivait au registre **à 0 jour** : un congé posé, accepté, qui ne
+coûte rien.
+
+La porte suit donc la même unité que le décompte. Elle a dû **descendre de deux
+lignes** pour cela (il faut avoir lu le compte) : elle est posée sur la ligne de
+`const konto`, et la ligne qu'elle occupait porte l'explication. Rien n'est
+inséré — 4122 lignes à l'unité.
+
+### 4. Le samedi des ANCIENNES demandes : un MINORANT, et c'est voulu
+
+Une demande d'hier n'a jamais pu contenir de samedi : la porte d'hier le
+refusait. Le recompte ne peut donc pas en trouver — il rend **au plus** ce qui a
+été réservé. L'écart est **favorable à la personne**, et M5 a tranché : pas de
+correction. « Recompte exact » se lit donc : **recompte des jours datés, sans
+les samedis non réservés**.
+
+### 5. Les cases s'écrivent DATÉES (M5 `jxcx`, bloquant)
+
+`bueroFicheAendern` passe par `arbeitstageWechsel(ma, neu, ab)` : les anciens
+jours valent jusqu'à la **veille** de `ab`, dans `arbeitstageVerlauf` — comme
+`vertragVerlauf` (bug L-B4).
+
+- `ab` = **le 1er du mois en cours**. L'écran ne propose aucune date : un mois
+  passé, clos ou déjà parti en DATEV, ne change pas parce qu'on coche une case ;
+- **première saisie** sur une fiche qui n'avait rien : le Verlauf garde
+  **lun–ven** jusqu'à la veille. C'est ce que cette fiche décomptait jusque-là ;
+- **décocher** jusqu'à revenir à lun–ven passe par le même chemin (`null` daté),
+  pas par un effacement ;
+- **deux changements le même mois** : la borne de ce mois-ci est déjà posée et
+  elle **tient** — la réécrire figerait les jours d'hier à la place de ceux que
+  le mois passé a vraiment connus ;
+- la trace du Verlauf dit aussi **`ab`**, et le Verlauf de la fiche ne fait pas
+  une seconde ligne de cloche.
+
+Trois conséquences mesurées, chacune avec son banc : le **crédit AZK** de t45 ne
+bouge pas (il ne suit jamais la personne), le **férié** lu à sa date reste jugé
+avec les jours de l'époque, et la **mesure** d'une demande ancienne compte les
+jours de l'époque.
+
+### Bancs du delta
+
+`p1-p54d2-einheit.test.js` **26 cas**, `p1-p54d2-porte.test.js` **22 cas**,
+`p1-p54d2-cases.test.jsx` **28 cas**.
+**Mordant par mutation**, à chaque fois sur le bon banc : plus de filtre
+d'année → 3 rouges ; l'ancienne formule (le recompte remplace) → 2 rouges ;
+plus de garde d'incohérence → 1 rouge ; la porte qui suit la clé seule → le
+samedi gratuit revient ; les cases écrites à plat → 5 rouges ; la première
+saisie qui ne garde pas lun–ven → 5 rouges ; la borne du mois réécrite → 2
+rouges.
+**Passe** : 113 bancs — **1962 verts, 1 ignoré, 0 rouge**. Lignes verrouillées
+revues à l'unité : 4122 / 1473 / 3114 / 2082 / 77 / 1902.
+
 ## Allumage
 
 ```sql

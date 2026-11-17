@@ -62,3 +62,9 @@ export function arbeitstageGleich(a, b) {
   if (x === null || y === null) return x === y;
   return x.join(",") === y.join(",");
 }
+
+/** LE JOUR OÙ LE CHANGEMENT PREND EFFET (M5, `jxcx`) : **le 1er du mois en
+ *  cours**, comme le Land de T44. Jamais une date rétroactive : un mois passé,
+ *  clos ou déjà parti en DATEV, ne change pas parce qu'on coche une case
+ *  aujourd'hui. L'écran n'en propose pas d'autre. */
+export const arbeitstageAb = (heute = null) => `${String(heute || new Date().toISOString().slice(0, 10)).slice(0, 7)}-01`;

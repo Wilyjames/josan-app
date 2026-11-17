@@ -277,3 +277,48 @@ describe("P1 P54 (d2) · ㉖ le compte vide fige son unité à la première rés
     expect(k.genommen).toBe(5);
   });
 });
+
+// ------------------------------------------------------------
+//  ㉗ LE « SAMEDI GRATUIT », REFUSÉ (M5, aaui/b46b).
+//
+//  La porte suivait la CLÉ ; le décompte suit l'UNITÉ DU COMPTE. Entre les
+//  deux, un trou : clés allumées, compte NON converti, un samedi seul passait
+//  la porte — puis la liste des jours, elle, comptait lun–ven et ne trouvait
+//  rien. La demande s'inscrivait au registre **à 0 jour** : un congé posé,
+//  accepté, qui ne coûte rien. Un samedi gratuit.
+//
+//  La porte suit donc la même unité que le décompte. Un compte qui porte un
+//  solde garde la porte d'hier jusqu'à sa conversion.
+// ------------------------------------------------------------
+describe("P1 P54 (d2) · ㉗ le samedi gratuit", () => {
+  const lager = async () => ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[MA.id] || {};
+  const legen = async (k) => { const S = (await sGet(VERWALTUNG_KEY, null)) || {}; await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [MA.id]: k } }); };
+  const AVEC_SOLDE = { anspruch: 12, genommen: 4, uebertrag: 0, jahr: 2026 };
+
+  it("clés AN, compte NON converti : le samedi seul est REFUSÉ, et rien n'est inscrit", async () => {
+    LES_DEUX();
+    await legen({ ...AVEC_SOLDE });
+    const r = await verwaltungRepository.urlaubVerbuchen({ ma: MA, maId: MA.id, antragId: "a-1", von: SA, bis: SA, akteur: LOHN });
+    expect(r.tage, "la porte d'hier, tant que ce compte n'est pas converti").toBe(0);
+    expect(r.konto, "et surtout : AUCUNE inscription au registre").toBe(null);
+    const k = await lager();
+    expect((k.gebuchteAntraege || {})["a-1"], "pas de congé posé à 0 jour").toBeUndefined();
+    expect(k.genommen, "le solde n'a pas bougé").toBe(4);
+  });
+
+  it("le MÊME cas sur un compte converti : accepté, et compté un jour", async () => {
+    LES_DEUX();
+    await legen({ ...AVEC_SOLDE, einheit: "personne", convertiAm: "2026-11-17T06:00:00Z" });
+    const r = await verwaltungRepository.urlaubVerbuchen({ ma: MA, maId: MA.id, antragId: "a-1", von: SA, bis: SA, akteur: LOHN });
+    expect(r.tage, "ce compte suit la personne : son samedi coûte un jour").toBe(1);
+    expect(r.konto.genommen).toBe(5);
+    expect(r.konto.gebuchteAntraege["a-1"].tageListe).toEqual([SA]);
+  });
+
+  it("et le compte VIDE garde son exception : son premier samedi passe et compte", async () => {
+    LES_DEUX();
+    const r = await verwaltungRepository.urlaubVerbuchen({ ma: MA, maId: MA.id, antragId: "a-1", von: SA, bis: SA, akteur: LOHN });
+    expect(r.tage).toBe(1);
+    expect((await lager()).einheit).toBe("personne");
+  });
+});

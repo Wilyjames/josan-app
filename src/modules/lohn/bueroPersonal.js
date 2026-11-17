@@ -30,8 +30,8 @@ import { lohnRepository } from "./repository.js"; import { konditionFehler, kond
 // aus der Dispo-Rolle), E-Mail (nur ohne Konto, nur mit Verwaltungsrecht),
 // Geburtsdatum, Adresse (`start`, wie die Stammdaten-Maske), Eintritt/Austritt,
 // Urlaub — und der Schalter « nicht über die App abrechnen » (9′).
-import { ARBEITSTAGE_FELD, arbeitstageGleich } from "./arbeitstageFeld.js";   /* T44 · P1 P54 (d2) (c) : les jours de travail, sous la cle, M6 rv0j */
-import { arbeitstageNormalisieren, urlaubRegelTageAn } from "../../lib/arbeitstage.js";
+import { ARBEITSTAGE_FELD, arbeitstageGleich, arbeitstageAb } from "./arbeitstageFeld.js";   /* T44 · P1 P54 (d2) (c) : les jours de travail, sous la cle, M6 rv0j */
+import { arbeitstageNormalisieren, urlaubRegelTageAn, arbeitstageWechsel } from "../../lib/arbeitstage.js";
 
 export const FICHE_FELDER = Object.freeze(["name", "tel", "bueroFunktion", "email", "geburtstag", "start",
   "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen"]);
@@ -310,8 +310,15 @@ export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole,
     if (Object.prototype.hasOwnProperty.call(neu, k) && (neu[k] ?? "") !== (ma[k] ?? (k === "nichtAbrechnen" ? false : ""))) patch[k] = neu[k];
   //  Les jours se comparent par VALEUR : deux tableaux égaux ne sont jamais
   //  `===`, et la boucle ci-dessus écrirait donc à chaque enregistrement.
+  //  LES JOURS S'ÉCRIVENT DATÉS, JAMAIS À PLAT (M5, jxcx) : `arbeitstageWechsel`
+  //  garde les anciens jours jusqu'à la VEILLE du 1er du mois en cours. Une
+  //  case cochée aujourd'hui ne change donc pas un mois passé — ni le crédit
+  //  AZK, ni le férié lu à sa date, ni la mesure d'une demande ancienne.
+  //  Décocher jusqu'à revenir à lun–ven passe par le même chemin (null daté),
+  //  pas par un effacement.
+  const abTag = arbeitstageAb();
   if (urlaubRegelTageAn() && Object.prototype.hasOwnProperty.call(neu, ARBEITSTAGE_FELD)
-    && !arbeitstageGleich(neu[ARBEITSTAGE_FELD], ma[ARBEITSTAGE_FELD])) patch[ARBEITSTAGE_FELD] = neu[ARBEITSTAGE_FELD];
+    && !arbeitstageGleich(neu[ARBEITSTAGE_FELD], ma[ARBEITSTAGE_FELD])) Object.assign(patch, arbeitstageWechsel(ma, neu[ARBEITSTAGE_FELD], abTag));
   if (!Object.keys(patch).length) return { ok: true, nichts: true };
   if (Object.prototype.hasOwnProperty.call(patch, "datevPersonalnr") && !darfDatevPnr(drole))
     return { ok: false, fehler: tt(DATEV_PNR_RECHT_FEHLT) };
@@ -324,10 +331,12 @@ export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole,
         vorher: wert ? "abrechnen" : "nicht abrechnen", nachher: wert ? "nicht abrechnen" : "abrechnen", details: { name: ma.name || "" } }));
       continue;
     }
+    if (feld === "arbeitstageVerlauf") continue;   //  la trace est portée par `arbeitstage`, avec son « ab » — le Verlauf de la fiche n'est pas une ligne de cloche
     const a = ma[feld] == null || ma[feld] === "" ? "—" : String(ma[feld]);
     const b = wert == null || wert === "" ? "—" : String(wert);
     nebenweg(() => logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId,
-      vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero" } }));
+      vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero",
+        ...(feld === ARBEITSTAGE_FELD ? { ab: abTag } : {}) } }));
   }
   return urlaubKontoFehler ? { ok: true, patch, urlaubKontoFehler } : { ok: true, patch };
 }
