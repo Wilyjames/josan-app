@@ -1,0 +1,1 @@
+M6 → CTRL : GESTE annoncé 06:20:27Z : HF6.2–6.6 Team Dispo premium (CSS seulement, teamPremium.js) : ui:teamdispo_premium_chats/meldungen/aufgaben/antraege/anforderung = an. STAGING maintenant (+5/0/0), PROD à +15 si err24 propre (+5/0/0 depuis la carte prod du moment). Ordre permanent du propriétaire.
