@@ -30,7 +30,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { allEinsaetze } from "../../lib/woche.js"; import { einsatzWeltStand } from "../../lib/einsatzWelt.js"; import { istEntwurf } from "../../lib/wocheEntwurf.js"; const LOHN_E_CACHE = new WeakMap(); function allEinsaetzeLohn(data) { const weeks = data && data.weeks; if (!data || typeof data !== "object" || !Array.isArray(weeks) || weeks.some((w) => !w || typeof w !== "object" || istEntwurf(w))) return allEinsaetze(data); const stand = einsatzWeltStand(); const bn = (w) => (Array.isArray(w.blocks) ? w.blocks.length : -1); const c = LOHN_E_CACHE.get(data); if (c && c.stand === stand && c.weeks === weeks && c.w.length === weeks.length && weeks.every((w, i) => c.w[i] === w && c.b[i] === w.blocks && c.n[i] === bn(w))) return c.liste; const liste = allEinsaetze(data); LOHN_E_CACHE.set(data, { stand, weeks, w: weeks.slice(), b: weeks.map((w) => w.blocks), n: weeks.map(bn), liste }); return liste; }   // PR-lohn-l-01 (12.11, verdict A (b) …hd2y) : le chemin Lohn ne redéplie plus le plan à chaque appel (8 par ouverture). Cache par `data` : resservi seulement si les MÊMES semaines (objets), leurs `blocks`, leur nombre et les réglages (einsatzWeltStand) n'ont pas bougé ; une semaine en brouillon → pas de cache. Paie identique : banc profils-1111/lohn-l-01-paie-gleich-mit-cache.test.js.
 import { dayDate, heuteIso } from "../../lib/dates.js";
-import { namensSchluessel } from "../../lib/format.js"; import { doppelzeilenVon } from "./doppelzeile.js";
+import { namensSchluessel } from "../../lib/format.js"; import { doppelzeilenVon } from "./doppelzeile.js"; import { istGiltAn, statusMapMitIst } from "./istGilt.js";
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sGet } from "../../lib/storage.js";
@@ -148,7 +148,7 @@ export function lohnAusgleichBauer({ abschluesse = null, bezahltAlt = undefined,
   return fuer;
 }
 
-export const LOHN_CONFMAP_QK = ["lohn", "confmap"];
+export const LOHN_CONFMAP_QK = ["lohn", "confmap"]; export const LOHN_IST_GILT_QK = ["lohn", "ist-gilt"];
 export const LOHN_ANTRAEGE_QK = ["antraege", "lohn"];
 export const LOHN_VERWALTUNG_QK = ["verwaltung", "uebersicht"];   // W2 P12 : la clé canonique de useVerwaltung
 
@@ -160,12 +160,12 @@ export function useLohnStatusMap(data, kfg) {
     queryKey: LOHN_CONFMAP_QK,
     queryFn: async () => { const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]); return { conf, conf2 }; },   // R3.4 : ensemble, plus l'une après l'autre
     enabled: !!(kfg && kfg.nurBestaetigt),
-  });
+  }); const istGiltQ = useQuery({ queryKey: LOHN_IST_GILT_QK, queryFn: () => sGet("state:ist", {}), enabled: !!(kfg && kfg.nurBestaetigt) && istGiltAn() });   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117 ; AUS = keine Lesung
   const statusMap = useMemo(
     () => (kfg && kfg.nurBestaetigt
-      ? statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {})
+      ? statusMapMitIst(statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), istGiltQ.data)
       : null),
-    [kfg, confQ.data, data]);
+    [kfg, confQ.data, data, istGiltQ.data]);
   return { statusMap, confQ };
 }
 
