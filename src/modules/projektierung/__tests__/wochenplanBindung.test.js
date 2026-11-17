@@ -307,7 +307,10 @@ describe("⑥ les deux écrans", () => {
   it("la section du dossier : Schichten, écarts, besoin, proposition ; le bouton seulement avec onWochenplan", () => {
     const basis = { dossier: d, plan: planVon(d, { haus: {} }), data: { weeks }, heute: "2026-03-08", qualis: [], oeffneZiel: () => true };
     const mit = html(Abschnitt, { ...basis, onWochenplan: () => {} });
-    for (const anker of ["projektierung-wochenplan", "projektierung-wochenplan-kennzahlen", "projektierung-wochenplan-bedarf", "projektierung-wochenplan-schichten", "projektierung-wochenplan-vorschlag", "projektierung-wochenplan-alle", "projektierung-wochenplan-uebernehmen", "projektierung-wochenplan-schicht-oeffnen", "projektierung-wochenplan-fries"]) expect(mit, anker).toContain(`data-anker="${anker}"`);
+    for (const anker of ["projektierung-wochenplan", "projektierung-wochenplan-kennzahlen", "projektierung-planung-personal", "projektierung-wochenplan-schichten", "projektierung-wochenplan-vorschlag", "projektierung-wochenplan-alle", "projektierung-wochenplan-uebernehmen", "projektierung-wochenplan-schicht-oeffnen"]) expect(mit, anker).toContain(`data-anker="${anker}"`);
+    // 17.11.2026 · aucune pastille : plus de frise de jours, et la source de chaque exigence se lit sous le rôle.
+    expect(mit).not.toContain("wchip");
+    expect(mit).not.toContain("projektierung-wochenplan-fries");
     expect(mit).toContain("In den Wochenplan übernehmen");
     expect(mit).toContain("Sicherungsposten mit Handschalter");
     expect(mit).toContain(WOCHENPLAN_TEXT.betra_weicht_ab);
@@ -331,8 +334,9 @@ describe("⑥ les deux écrans", () => {
   });
 
   it("aucune classe hors de la feuille de style de la maison, aucun style hors la couleur d'une tuile", () => {
-    const css = readFileSync(new URL("../../../styles.js", import.meta.url), "utf8");
-    for (const datei of ["WochenplanAbschnitt.jsx", "WochenplanTafel.jsx"]) {
+    // 17.11.2026 · la feuille du module (projektierung.css) compte avec celle de la maison.
+    const css = readFileSync(new URL("../../../styles.js", import.meta.url), "utf8") + readFileSync(new URL("../projektierung.css", import.meta.url), "utf8");
+    for (const datei of ["WochenplanAbschnitt.jsx", "WochenplanTafel.jsx", "PlanungAusSipla.jsx", "Schritte.jsx"]) {
       const quelle = readFileSync(new URL(`../components/${datei}`, import.meta.url), "utf8");
       const klassen = new Set([...quelle.matchAll(/className=(?:"([^"]+)"|\{`([^`]+)`\})/g)].flatMap((m) => (m[1] || m[2]).replace(/\$\{[^}]*\}/g, " ").split(/\s+/)).filter(Boolean));
       for (const k of [...klassen, "orange", "grau", "gruen", "blau", "red", "amber", "green", "slate"]) expect(css.includes(`.${k}`), `${datei}: ${k}`).toBe(true);

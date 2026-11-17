@@ -1,0 +1,203 @@
+/* ============================================================
+   PROJEKTIERUNG · LA FEUILLE DU MODULE
+   Tout est sous `.pj` (l'écran du module) ou `.pj-kontrolle` (le bloc du
+   contrôle posé dans le Wochenplan) : rien ne déborde sur le reste de l'app.
+
+   Trois partis pris (17.11.2026, ordre du propriétaire) :
+     · aucune pastille : un état est un mot, précédé d'un point de couleur ;
+     · un résultat sur un écran (on dépose le PDF, on télécharge, on voit
+       tout), et toutes les fonctions nommées sur une page ;
+     · de l'air et une seule hiérarchie : titres sobres, pas d'icônes de
+       fantaisie, des tableaux fins.
+   Les couleurs et les pas viennent des jetons de la maison (styles.js).
+   ============================================================ */
+
+.pj { --pj-linie: var(--linie, #EAE5DB); --pj-tinte: var(--tinte, #1A2738); --pj-leise: var(--tx-muted, #6B7480); --pj-akzent: var(--akzent, #B0893C); --pj-flaeche: var(--flaeche, #fff); }
+
+/* ── Le parcours ── */
+.pj .pj-schritte { display: flex; align-items: stretch; gap: 12px; margin: 16px 24px 0; padding: 0; background: var(--pj-flaeche); border-radius: 14px; box-shadow: 0 1px 2px rgba(26, 39, 56, .06), 0 0 0 1px var(--pj-linie); overflow-x: auto; }
+.pj .pj-schritt-liste { display: flex; flex: 1 1 auto; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.pj .pj-schritt-li { flex: 0 1 auto; min-width: 190px; display: flex; }
+.pj .pj-schritt-li:last-child { border-right: 1px solid var(--pj-linie); }
+.pj .pj-schritt-li + .pj-schritt-li { border-left: 1px solid var(--pj-linie); }
+.pj .pj-schritt { flex: 1 1 auto; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: none; border: 0; border-bottom: 2px solid transparent; text-align: left; cursor: pointer; color: var(--pj-leise); font: inherit; min-height: 60px; }
+.pj .pj-schritt:hover { background: color-mix(in srgb, var(--pj-akzent) 5%, transparent); }
+.pj .pj-schritt:focus-visible, .pj .pj-werkzeuge:focus-visible { outline: 2px solid var(--pj-akzent); outline-offset: -2px; }
+.pj .pj-schritt.an { color: var(--pj-tinte); border-bottom-color: var(--pj-akzent); }
+.pj .pj-schritt-nr { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid var(--pj-linie); color: var(--pj-leise); background: var(--pj-flaeche); }
+.pj .pj-schritt.an .pj-schritt-nr { background: var(--pj-tinte); border-color: var(--pj-tinte); color: var(--pj-flaeche); }
+.pj .pj-schritt-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.pj .pj-schritt-titel { font-size: 14px; font-weight: 600; color: inherit; white-space: nowrap; }
+.pj .pj-schritt-stand { font-size: 12px; color: var(--pj-leise); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pj .pj-werkzeuge { flex: none; align-self: center; margin-right: 14px; padding: 8px 12px; background: none; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 500; color: var(--pj-leise); cursor: pointer; white-space: nowrap; }
+.pj .pj-werkzeuge:hover, .pj .pj-werkzeuge.an { color: var(--pj-tinte); background: color-mix(in srgb, var(--pj-tinte) 6%, transparent); }
+
+/* ── Le fil d'une fonction ouverte : retour au répertoire, retour au résultat ── */
+.pj .pj-pfad { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 16px 24px 0; padding: 0 2px; }
+.pj .pj-pfad-titel { flex: 1 1 auto; font-size: 17px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-pfad .linkbtn { margin: 0; white-space: nowrap; }
+
+/* ── Les blocs : une carte calme, un titre sobre, pas d'icône de fantaisie ── */
+.pj .sec { margin: 16px 24px 0; padding: 20px 22px; border-radius: 14px; box-shadow: 0 1px 2px rgba(26, 39, 56, .06), 0 0 0 1px var(--pj-linie); background: var(--pj-flaeche); gap: 14px; }
+.pj .sec-n { display: none; }
+.pj .sec-h { gap: 12px; padding: 0 0 12px !important; margin: 0; background: none !important; border-bottom: 1px solid var(--pj-linie); }
+.pj .sec-t { padding: 0; text-shadow: none; text-transform: uppercase; font-size: 12px; letter-spacing: .09em; font-weight: 600; color: var(--pj-tinte); }
+.pj .sec-b { display: flex; flex-direction: column; gap: 12px; padding: 0 !important; max-height: none; overflow: visible; }
+.pj .hint { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; color: var(--pj-leise); font-size: 13px; line-height: 1.5; }
+.pj .card { box-shadow: 0 0 0 1px var(--pj-linie); border-radius: 12px; }
+
+/* ── Aucune pastille : un point de couleur, un mot ── */
+.pj .kf-chip, .pj-ruhig .kf-chip { display: inline-block; padding: 0; margin: 0; background: none !important; border: 0; border-radius: 0; font-size: inherit; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--pj-tinte, #1A2738) !important; }
+.pj .kf-chip::before, .pj-ruhig .kf-chip::before { content: ""; display: inline-block; vertical-align: middle; margin: -2px 6px 0 0; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--tx-muted, #8A93A0); }
+.pj .kf-chip.gruen::before, .pj-ruhig .kf-chip.gruen::before { background: var(--st-ok, #376E44); }
+.pj .kf-chip.orange::before, .pj-ruhig .kf-chip.orange::before { background: var(--st-warn, #B7791F); }
+.pj .kf-chip.rot::before, .pj-ruhig .kf-chip.rot::before { background: var(--st-gefahr, #A2332F); }
+.pj .kf-chip.blau::before, .pj-ruhig .kf-chip.blau::before { background: var(--st-info, #3C6598); }
+.pj .kf-chip.grau, .pj-ruhig .kf-chip.grau { color: var(--pj-leise, #6B7480) !important; font-weight: 500; }
+.pj .pj-achtung { color: var(--st-warn, #8A5119); font-weight: 600; }
+.pj .pj-meldung { margin: 16px 24px 0; font-size: 13.5px; color: var(--pj-tinte); }
+
+/* ── Les chiffres : une ligne, pas des tuiles ── */
+.pj .kpis { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0; background: none; box-shadow: none; }
+.pj .kpis .kpi { display: flex; flex-direction: column; flex: 1 1 150px; min-width: 0; background: none; box-shadow: none; border: 0; border-left: 1px solid var(--pj-linie); border-radius: 0; padding: 2px 18px; margin: 0; }
+.pj .kpis .kpi:first-child { border-left: 0; padding-left: 0; }
+.pj .kpis .kpi .ka { display: none; }
+.pj .kpis .kpi .kpi-row { order: 1; }
+.pj .kpis .kpi .kl { order: 2; }
+.pj .kpis .kpi .kv { font-size: 22px; font-weight: 600; color: var(--pj-tinte); line-height: 1.2; }
+.pj .kpis .kpi .kv.long { font-size: 16px; }
+.pj .kpis .kpi[data-null] .kv { color: var(--pj-leise); font-weight: 400; }
+.pj [data-anker="projektierung-tafel-kennzahlen"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 14px 0; }
+.pj [data-anker="projektierung-tafel-kennzahlen"] .kpi { padding: 2px 14px; }
+.pj .kpis .kpi .kl { font-size: 11.5px; letter-spacing: .04em; text-transform: none; color: var(--pj-leise); line-height: 1.35; margin-top: 2px; }
+
+/* ── Les tableaux : fins, alignés, sans fond d'en-tête ── */
+.pj .tbl { width: 100%; border-collapse: collapse; }
+.pj .tbl th, .pj .table-scroll .tbl thead th { background: none !important; box-shadow: none !important; border-radius: 0; border-bottom: 1px solid var(--pj-tinte); padding: 8px 10px; font-size: 11px; letter-spacing: .07em; font-weight: 600; color: var(--pj-leise); text-transform: uppercase; vertical-align: bottom; }
+.pj .tbl td { padding: 10px; border-bottom: 1px solid var(--pj-linie); font-size: 13.5px; background: none !important; vertical-align: top; }
+.pj .tbl td.b .fns { font-weight: 400; }
+.pj .tbl tr:last-child td { border-bottom: 0; }
+.pj .tbl tbody tr:nth-child(even) td { background: none; }
+.pj .tbl .fns { font-size: 12px; color: var(--pj-leise); }
+.pj .tbl .fns.pj-achtung { color: var(--st-warn, #8A5119); }
+.pj .table-scroll { max-height: none; overflow-x: auto; overflow-y: visible; }
+.pj .table-scroll thead th { position: static; background: none; box-shadow: none; border-bottom: 1px solid var(--pj-tinte); }
+.pj .tbl td.b:first-child, .pj .table-scroll .tbl th:first-child { position: static; background: none; }
+.pj .tbl td.tnum:first-child:not(.r) { text-align: left; white-space: nowrap; }
+.pj .tbl tbody tr:hover td { background: color-mix(in srgb, var(--pj-akzent) 5%, transparent) !important; }
+.pj .tbl .linkbtn { white-space: nowrap; }
+
+/* ── Le résumé du dossier ouvert ── */
+.pj .pj-zf-kopf { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; }
+.pj .pj-zf-plan { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pj .pj-zf-nr { font-size: 26px; font-weight: 600; letter-spacing: -.01em; color: var(--pj-tinte); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pj .pj-zf-ort { font-size: 13.5px; color: var(--pj-leise); }
+.pj .pj-zf-zahlen { display: flex; flex-wrap: wrap; gap: 14px 34px; margin: 0; }
+.pj .pj-zf-zahlen > div { display: flex; flex-direction: column; gap: 3px; }
+.pj .pj-zf-zahlen dt { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-zf-zahlen dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-naechstes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 16px; border-radius: 10px; background: color-mix(in srgb, var(--pj-akzent) 9%, var(--pj-flaeche)); }
+.pj .pj-naechstes-text { font-size: 14px; font-weight: 500; color: var(--pj-tinte); }
+.pj .pj-zf-fuss { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 12.5px; color: var(--pj-leise); }
+
+/* ── L'accueil : déposer le PDF ── */
+.pj .pj-ablage { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 24px 28px; text-align: center; box-shadow: none; border: 1.5px dashed color-mix(in srgb, var(--pj-akzent) 55%, var(--pj-linie)); background: color-mix(in srgb, var(--pj-akzent) 4%, var(--pj-flaeche)); transition: background .15s, border-color .15s; }
+.pj .pj-ablage.zieht { border-color: var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 12%, var(--pj-flaeche)); }
+.pj .pj-ablage-titel { font-size: 22px; font-weight: 600; color: var(--pj-tinte); letter-spacing: -.01em; }
+.pj .pj-ablage-satz { font-size: 14px; color: var(--pj-leise); line-height: 1.55; max-width: 64ch; }
+.pj .pj-start-gesten { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; margin-top: 4px; }
+.pj .pj-start-gesten .linkbtn { margin: 0; }
+.pj .pj-ablauf { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 14px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--pj-linie); width: 100%; max-width: 620px; font-size: 13px; color: var(--pj-leise); }
+.pj .pj-ablauf li { display: inline-flex; align-items: center; gap: 8px; }
+.pj .pj-ablauf b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--pj-linie); font-size: 11.5px; font-weight: 600; color: var(--pj-tinte); background: var(--pj-flaeche); }
+
+/* ── Le résultat : le plan, le téléchargement ── */
+.pj .pj-ergebnis { display: flex; flex-direction: column; gap: 20px; }
+.pj .pj-zf-ueber { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--pj-akzent); }
+.pj .pj-zf-kopf { align-items: flex-start; }
+.pj .pj-laden { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 380px; text-align: right; }
+.pj .pj-laden-knopf { font-size: 15px; padding: 13px 22px; }
+.pj .pj-laden-unter { font-size: 12.5px; color: var(--pj-leise); line-height: 1.45; }
+.pj .pj-laden .linkbtn { margin: 0; }
+.pj .pj-vorschau { display: flex; flex-direction: column; gap: 14px; }
+.pj .pj-vorschau-warten { padding: 28px 16px; text-align: center; font-size: 13px; color: var(--pj-leise); border: 1px dashed var(--pj-linie); border-radius: 10px; }
+.pj .pj-vorschau-blatt { display: block; width: 100%; padding: 0; background: #fff; border: 1px solid var(--pj-linie); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+.pj .pj-vorschau-blatt:disabled { cursor: default; }
+.pj .pj-vorschau-blatt img { display: block; width: 100%; height: auto; }
+.pj .pj-paar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; margin: 0 24px; align-items: start; }
+.pj .pj-paar > .sec { margin-left: 0; margin-right: 0; }
+@media (max-width: 1000px) { .pj .pj-paar { grid-template-columns: minmax(0, 1fr); } .pj .pj-laden { align-items: flex-start; text-align: left; } }
+
+/* ── Ce à quoi le module est relié ── */
+.pj .pj-verbunden { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 36px; }
+.pj .pj-verbindung { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 14px 0; border-top: 1px solid var(--pj-linie); }
+.pj .pj-verbindung-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.pj .pj-verbindung-titel { font-size: 14.5px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-verbindung-stand { font-size: 12.5px; color: var(--akzent-tx, #6F5926); font-weight: 500; }
+.pj .pj-verbindung-satz { font-size: 13px; color: var(--pj-leise); line-height: 1.5; }
+.pj .pj-verbindung .linkbtn { margin: 0; min-height: 0; }
+
+/* ── Toutes les fonctions, nommées ── */
+.pj .pj-fn-gruppe { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.pj .pj-fn-gruppe-t { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
+.pj .pj-fn-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+.pj .pj-fn { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 13px 40px 13px 15px; text-align: left; background: var(--pj-flaeche); border: 1px solid var(--pj-linie); border-radius: 10px; font: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(26, 39, 56, .05); transition: border-color .12s, background .12s, box-shadow .12s, transform .12s; }
+.pj .pj-fn::after { content: "›"; position: absolute; right: 15px; top: 50%; transform: translateY(-54%); font-size: 22px; line-height: 1; color: var(--pj-akzent); transition: right .12s; }
+.pj .pj-fn:hover, .pj .pj-fn:focus-visible { border-color: var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 6%, var(--pj-flaeche)); box-shadow: 0 3px 10px rgba(26, 39, 56, .09); outline: none; }
+.pj .pj-fn:hover::after, .pj .pj-fn:focus-visible::after { right: 11px; }
+.pj .pj-fn:active { transform: translateY(1px); }
+.pj .pj-fn-titel { font-size: 14px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-fn:hover .pj-fn-titel { color: var(--akzent-tx, #6F5926); }
+.pj .pj-fn-satz { font-size: 12.5px; color: var(--pj-leise); line-height: 1.45; }
+
+/* ── La feuille de Projektierung : la voie en une ligne (AS · Arbeitsstelle · AS) ── */
+.pj .pj-blatt { display: flex; flex-direction: column; gap: 14px; padding: 16px 0 4px; border-top: 1px solid var(--pj-linie); }
+.pj .pj-blatt-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.pj .pj-blatt-nr { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--pj-akzent); }
+.pj .pj-blatt-gleis { font-size: 15px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-band { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr) auto; align-items: end; }
+.pj .pj-band > div { display: flex; flex-direction: column; gap: 4px; padding: 0 14px 10px; min-width: 0; text-align: center; border-bottom: 4px solid var(--pj-linie); }
+.pj .pj-band > div b { font-size: 18px; font-weight: 600; color: var(--pj-tinte); white-space: nowrap; }
+.pj .pj-band-l { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--pj-leise); white-space: nowrap; }
+.pj .pj-band > .pj-band-ende { text-align: left; padding-left: 0; border-bottom-color: transparent; }
+.pj .pj-band > .pj-band-ende.rechts { text-align: right; padding-left: 14px; padding-right: 0; }
+.pj .pj-band > .pj-band-as { border-bottom-color: var(--pj-akzent); }
+.pj .pj-band > .pj-band-arbeit { border-bottom-color: var(--pj-tinte); }
+@media (max-width: 900px) { .pj .pj-band { grid-template-columns: 1fr 1fr; gap: 10px 0; } .pj .pj-band > div { text-align: left; padding-left: 0; } }
+
+/* ── Le contrôle de la planification (étape 4) ── */
+.pj .pj-urteil { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding: 16px 18px; border-radius: 10px; border-left: 3px solid var(--pj-leise); background: color-mix(in srgb, var(--pj-tinte) 3%, var(--pj-flaeche)); }
+.pj .pj-urteil[data-urteil="entspricht"] { border-left-color: var(--st-ok, #376E44); }
+.pj .pj-urteil[data-urteil="abweichung"] { border-left-color: var(--st-warn, #B7791F); }
+.pj .pj-urteil[data-urteil="leer"] { border-left-color: var(--pj-akzent); }
+.pj .pj-urteil-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.pj .pj-urteil-satz { font-size: 18px; font-weight: 600; color: var(--pj-tinte); line-height: 1.3; }
+.pj .pj-urteil-unter { font-size: 13px; color: var(--pj-leise); line-height: 1.5; max-width: 78ch; }
+.pj .pj-urteil .kpis { flex: 0 1 auto; }
+.pj .pj-urteil .kpis .kpi { flex: 0 0 auto; min-width: 96px; }
+.pj .pj-schichten { display: flex; flex-direction: column; }
+.pj .pj-schichten:empty { display: none; }
+.pj .pj-schicht { border-bottom: 1px solid var(--pj-linie); }
+.pj .pj-schicht:first-child { border-top: 1px solid var(--pj-linie); }
+.pj .pj-schicht > summary { display: grid; grid-template-columns: 132px 108px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 12px 6px; cursor: pointer; font-size: 13.5px; color: var(--pj-tinte); }
+.pj .pj-schicht > summary:hover { background: color-mix(in srgb, var(--pj-akzent) 5%, transparent); }
+.pj .pj-schicht-ort { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pj .pj-schicht[open] > summary { font-weight: 600; }
+.pj .pj-schicht > .pj-kontrolle { padding: 4px 6px 16px 152px; }
+.pj .pj-anlegen { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; padding-top: 4px; }
+.pj .pj-anlegen-datum { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); font-weight: 600; }
+.pj .pj-anlegen > div { flex: 1 1 320px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.pj .pj-anlegen > div .fns { flex: 1 1 280px; font-size: 12px; color: var(--pj-leise); line-height: 1.45; }
+.pj .pj-klappe { border-top: 1px solid var(--pj-linie); padding-top: 4px; }
+.pj .pj-klappe > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 12px 0 10px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-klappe-unter { font-size: 12.5px; font-weight: 400; color: var(--pj-leise); }
+.pj .pj-zwei { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px 36px; align-items: start; }
+.pj .pj-spalte { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+@media (max-width: 1100px) { .pj .pj-zwei { grid-template-columns: minmax(0, 1fr); } .pj .pj-schicht > summary { grid-template-columns: 120px 96px minmax(0, 1fr); } .pj .pj-schicht > .pj-kontrolle { padding-left: 6px; } }
+
+/* ── Le contrôle d'une Schicht : dans le module et dans le Wochenplan ── */
+.pj-kontrolle { display: flex; flex-direction: column; gap: 8px; }
+.pj-kontrolle > .kf-chip { font-size: 14px; align-self: flex-start; }
+.pj-kontrolle-thema { display: flex; flex-direction: column; gap: 3px; }
+.pj-kontrolle-thema-t { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+.pj-kontrolle-zeile { line-height: 1.5; }

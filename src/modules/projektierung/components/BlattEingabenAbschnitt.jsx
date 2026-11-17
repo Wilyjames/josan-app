@@ -32,10 +32,10 @@ export default function BlattEingabenAbschnitt({ plan, nurLesen, onBlattWert }) 
   if (!blaetter.length) return null;
   const zahlEingaben = blaetter.reduce((n, b) => n + Object.values(b.felder).filter((f) => f.herkunft === "eingegeben").length, 0);
   return (
-    <div className="card" style={{ marginBottom: 12 }} data-anker="projektierung-blatteingaben">
-      <div className="card-h"><h3>{tt("ANGABEN AM BLATT (VON HAND)")}</h3>{zahlEingaben > 0 && <span className="kf-chip orange">{zahlEingaben} {tt("von Hand eingegeben")}</span>}</div>
-      <div className="card-b">
-        <div className="hint" style={{ marginBottom: 10 }}>{tt("Das System rechnet Annäherungsstrecke, Beginn der Annäherungsstrecke und Warngeber selbst. Was hier eingetragen wird, steht so auf dem Projektierungsblatt und geht vor die Berechnung; ein geleertes Feld gibt den Wert des Systems zurück.")}</div>
+    <section className="sec" data-anker="projektierung-blatteingaben">
+      <div className="sec-h"><span className="sec-t">{tt("ANGABEN AM BLATT (VON HAND)")}</span>{zahlEingaben > 0 && <span className="kf-chip orange">{zahlEingaben} {tt("von Hand eingegeben")}</span>}</div>
+      <div className="sec-b">
+        <div className="hint">{tt("Das System rechnet Annäherungsstrecke, Beginn der Annäherungsstrecke und Warngeber selbst. Was hier eingetragen wird, steht so auf dem Projektierungsblatt und geht vor die Berechnung; ein geleertes Feld gibt den Wert des Systems zurück.")}</div>
         {blaetter.map((b) => (
           <div key={b.schluessel} style={{ marginBottom: 14 }} data-anker={`projektierung-blatteingaben-${b.blatt}`}>
             {blaetter.length > 1 && <div className="b" style={{ marginBottom: 6 }}>{tt("Blatt")} {b.blatt + 1} · {b.schluessel}</div>}
@@ -68,6 +68,6 @@ export default function BlattEingabenAbschnitt({ plan, nurLesen, onBlattWert }) 
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

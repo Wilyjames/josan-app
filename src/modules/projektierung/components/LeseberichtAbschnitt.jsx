@@ -66,7 +66,7 @@ export function LeseberichtAbschnitt({ dossier, plan, haus, nurLesen, toast, akt
           {z.entfaellt > 0 && <div className="kpi"><div className="kv tnum">{z.entfaellt}</div><div className="kl">{tt("entfällt oder im Vordruck leer")}</div></div>}
           {z.ohne_fundstelle > 0 && <div className="kpi"><div className="kv tnum">{z.ohne_fundstelle}</div><div className="kl">{tt("ohne Fundstelle")}</div></div>}
         </div>
-        {b.hinweise.map((h, i) => <div key={i} className="wchip" data-anker={`lesebericht-hinweis-${h.code}`}>{tt(hinweisSatz(h))}</div>)}
+        {b.hinweise.map((h, i) => <div key={i} className="hint" data-anker={`lesebericht-hinweis-${h.code}`}>{tt(hinweisSatz(h))}</div>)}
 
         <h4>{tt("Angaben, die die Berechnung steuern")}</h4>
         <div className="table-scroll">
