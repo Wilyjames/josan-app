@@ -55,17 +55,17 @@ B44 42 VW-15 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L
 B44 42 SM-09 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | 0 clé smart orpheline au gel ; M6 21:51Z | FERMÉ
 B44 42 ST-19 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | r33-* 688/688 verts au gel ; M6 21:51Z | FERMÉ
 B44 P1 P54 | CTRL CONFORME 06:19Z (d1+d2 complet) ; (b) ABANDONNÉ, ne pas cueillir 5d9a910bde ; (c) absorbé | ma-b : m3/t44-p1-p54d2-1116 @2f2697d2fd (d1 inclus) ; clés lohn:urlaub_regel + lohn:urlaub_regel_tage AUS | R9 paie staging + capture propriétaire avant tout allumage ; réserves conversion, marqueur compte vide, cas datés | prêt à cueillir, clés AUS
-B44 40 C7 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 40 C7 | FERMÉ par P57A (preuve 12f3082d96) | m3/t44-p57a-mqprofil-1116 @12f3082d96 | train 44 @37f10a40dc CONFORME (App.jsx fusionné) | codé
 B44 41 P44 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 P47 | PARTIEL (BILAN 39-42) | ma-b, m3/t44-41-p47b-1116 @61db0cc4ac, clé schale:qcm_p1_schirm AUS ; roles.js à l octet ; ne pas cueillir 337865a5c1 | CTRL CONFORME 04:22Z (critère 2, 1955 bancs, 0 rouge neuf) ; capture OK propriétaire 05:53Z ; allumage avec le train 44 | livré éteint
-B44 41 P57 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 P57 | CODÉ (P57A) | m3/t44-p57a-mqprofil-1116 @12f3082d96 | train 44 @37f10a40dc CONFORME (App.jsx + ProfilMaquette fusionnés) | codé
 B44 41 P58 | LIVRÉ (b) seul, attend CTRL | ma-a : m3/t44-p58-1117 @5242dd73f4, cible 48 px AUS ; (a) teilVorab déjà au gel sous le nom eigenVorab | 6 boutons sur 7 sous 48 px | à juger
 B44 41 P78 | PARTIEL (BILAN 39-42) | ma-a, @0e418aa762, clé ln:anschreiben_sperre AUS | CTRL CONFORME 23:04Z ; carte régénérée au train ; rights-adjacent : allumage sur ordre écrit | livré éteint
 B44 41 VW-04 | LIVRÉ, attend CTRL | ma-b : m3/t44-vw04-1117 @339e1cf220, clé personal:medizin_dokument_maske AUS | garde n471 ④ évitée | à juger
-B44 41 FZ-09 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 B14 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 I5 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 P90 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 P94 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 FZ-09 | CTRL CONFORME | m3/t44-fz09-mqprofil-1116 @a049299443 | verdict « 7 lots CONFORMES » | à cueillir
+B44 42 B14 | CTRL CONFORME (n471 corrigé) | m3/t44-42-b14-1116 @e822130baf | verdict « 7 lots CONFORMES » | à cueillir
+B44 42 I5 | FERMÉ par P57A (preuve 12f3082d96) | m3/t44-p57a-mqprofil-1116 @12f3082d96 | train 44 @37f10a40dc CONFORME | codé
+B44 42 P90 | CTRL CONFORME (PARTIEL assumé) | m3/t44-p90-1116 @f5a02971cc | chaîne 44 17f0f84d25 CONFORME | cueilli
+B44 42 P94 | CTRL CONFORME | m3/t44-p94-1116 @7fb915eabf (ln:sakra_aendern) | chaîne 44 17f0f84d25 CONFORME | cueilli
 T45 Gutschrift | SÛR paiea39-r ; CTRL lot2 vert | m3/t45-gutschrift-1117 @119255971c (lohn:gutschrift_personentage AUS) | fusion propre sur 2f2697d2fd, banc t45 + src/lib verts (666/666) 06:29Z, pas de rebase | cueillir APRÈS P54 (train 45)
 T45 Hinweis minimum | LIVRÉ éteint, RENDU f2c3 ; M5 reçu (efld), relecture paiea39-r puis CTRL | ma-b : m3/t45-urlaub-minimum-1117 @dc8e3c0e05 sur 2f2697d2fd, clé AUS | texte allemand validé sur la capture propriétaire avant allumage | à juger
