@@ -46,7 +46,7 @@ export function lohnMonatRechner({ einsaetze = [], sd, konfig, statusMap = null,
   const befund = befundKarte({ anwesen: L.anwesen ?? null, ist, antraege: L.antraege ?? null, conf: L.conf2 ?? null, zusatz: L.zeitbefunde ?? null,
     durchfuehrung: L.durchfuehrung == null ? null : schluesselKarteNormalisieren(L.durchfuehrung) });
   const sonderfaelle = L.sonderfaelle ?? undefined;
-  const kategorienJeMaFuer = kategorienJeMaBauer({ antraege: L.antraege || null, verwaltung: L.verwaltung || null, sd, einsaetze });
+  const kategorienJeMaFuer = kategorienJeMaBauer({ antraege: L.antraege || null, verwaltung: L.verwaltung || null, sd, einsaetze, ist, befund });
   const azkAuszahlungFuer = azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund,
     azkEinstellungen: L.azkEinstellungen || [], merk: L.merk || {}, azkKorrekturen: L.azkKorrekturen || [] });
   const altQuellen = { antraege: L.antraege || null, verwaltung: L.verwaltung || null, ...azkAuszahlungFuer.quellen };
@@ -78,7 +78,7 @@ export function lohnMonatZeileRechner({ ma, einsaetze = [], sd, konfig, statusMa
   const kategorienJeMaFuer = (monat) => {
     if (!katJe.has(monat)) {
       const kats = buero ? [] : kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: (verwaltung && verwaltung.schulungen) || [],
-        feiertage: (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze: eigen, sd });
+        feiertage: (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze: eigen, sd, ist, befund });
       katJe.set(monat, new Map(kats.length ? [[key, kats]] : []));
     }
     return katJe.get(monat);

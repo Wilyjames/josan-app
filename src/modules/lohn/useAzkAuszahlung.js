@@ -68,6 +68,6 @@ export function useAzkAuszahlungBuero({ sd, einsaetze, ist, befund = null }) {
   const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
   const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() });
   const kategorienJeMaFuer = useMemo(() => azkKategorienJeMaBauer({ antraege: antraegeQ.data,
-    schulungen: (vwQ.data && vwQ.data.schulungen) || [], sd, einsaetze }), [antraegeQ.data, vwQ.data, sd, einsaetze]);
+    schulungen: (vwQ.data && vwQ.data.schulungen) || [], sd, einsaetze, ist, befund }), [antraegeQ.data, vwQ.data, sd, einsaetze, ist, befund]);
   return { ...useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund }), kategorienJeMaFuer };   // paie A3 : la carte des catégories payées sort avec le AZK-Geld — le récapitulatif Büro calcule le Brutto de chantier COMME le Lohn-Monat
 }
