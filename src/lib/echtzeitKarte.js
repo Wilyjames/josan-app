@@ -49,6 +49,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:buero_kondition_datiert": [["lohn"]],
   "lohn:buero_korrektur_uhr": [["erloeszuordnung"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"]],
   "lohn:buero_ueberlappung_server": [["antraege"],["lohn"],["nachweis"]],
+  "lohn:doppelzeile_einmal_1117": [["abschluss"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:einstellungen": [["antraege"],["dokumente"],["kraftstoff"],["lohn"],["lohn-einstellungen"]],
   "lohn:entscheide_1111_azk_konto": [["antraege"],["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["kraftstoff"],["lohn"],["verwaltung"]],
   "lohn:entscheide_1111_beginn_ende": [["antraege"],["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["kraftstoff"],["lohn"],["verwaltung"]],
