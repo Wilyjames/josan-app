@@ -24,6 +24,10 @@ minute) : sous `dokumente:archiv_ohne_warten`, la porte répond `nachzug_aussteh
   écriture (`gelesenVersion` vide ou `v` nul → sortie `ohne_version`, AVANT la porte), la même boucle part : elle relit
   la version (`sKopf`) puis demande. Éteinte : sortie muette, comme avant. Au staging, la R9 a vu trois versions
   dépassées d'un LN sans AUCUNE demande d'archivage : c'est la seule sortie silencieuse que la clé ne couvrait pas.
+  Mesuré ensuite (17.11 soir) avec la carte de la prod ENTIÈRE : sous `schreib_zeile.dokumente` = ein, le LN s'écrit
+  par `dokumente_zeilen_setzen`, qui ne pose aucune version dans l'onglet — c'est le chemin du staging. Le rattrapage
+  relit la tête après son attente (la tête de `state:dokumente` est en cache ≤ 15 s sous `lesen:frische_15s`, l'attente
+  de 75 s la dépasse) et archive. Banc : `src/__tests__/hf13-karte-1117/` (rouge sur 4ed30914fe, vert ici).
 
 ## Ce qu'elle ne fait pas
 
