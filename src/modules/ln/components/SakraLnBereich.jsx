@@ -27,7 +27,7 @@ import { frage } from "../../../lib/frage.js";
 import { eingabeBeginnt } from "../../pwa/neue-version.js";
 import { LN_STATUS_META, sakraZeitraum, LN_EINHEIT_REGEL } from "../logic.js";
 import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
-import SakraKanal from "./SakraKanal.jsx"; import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
+import SakraKanal from "./SakraKanal.jsx"; import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js"; import SakraLnSuivi from "./SakraLnSuivi.jsx"; import { lnSuiviV2An } from "../sakraLnSuivi.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
 import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
@@ -145,7 +145,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
     else toast && toast(tt("Upload entfernt"));
   };
 
-  return (
+  return lnSuiviV2An() ? <SakraLnSuivi laedt={laedt} eintraege={eintraege} nichtMoeglich={nichtMoeglich} busy={busy} nurLesen={nurLesen} zr={zr} setZr={setZr} zeitraumVon={zeitraumVon} hochladen={hochladen} zuruecknehmen={zuruecknehmen} oeffnen={oeffnen} onZurueck={onZurueck} regel={LN_EINHEIT_REGEL} hinweis={lnFotoPdfAn() ? tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei oder als Foto hoch — ein Foto wird auf dem Gerät in ein PDF umgewandelt; das LN-Management prüft und hakt den LN auf der Baustelle ab.") : tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei hoch — nur PDF wird angenommen; das LN-Management prüft und hakt den LN auf der Baustelle ab.")} leer={<LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div></LeerOderFehlerSchalter>} kanal={<SakraKanal data={data} mich={{ name, id: (me && me.id) || null, istSakra: true }} toast={toast} />} datei={<input ref={fileRef} type="file" accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT} multiple style={{ display: "none" }} onChange={dateiWaehlen} />} vorschau={ansicht.datei && <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />} /> : (   /* HF21 (17.11.2026) : le suivi v2 sous ui:ma_ln_suivi_v2 — mêmes données, mêmes gestes ; éteinte, l'écran ci-dessous, mot pour mot */
     <div className="kf-bereich">
       <div className="kf-head no-print">
         {onZurueck && <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück zu den Anträgen")}</button>}
