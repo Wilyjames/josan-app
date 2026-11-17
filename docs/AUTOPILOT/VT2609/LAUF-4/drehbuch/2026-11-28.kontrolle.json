@@ -16518,7 +16518,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:969 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:961 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -16603,7 +16603,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:969 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:961 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -16716,7 +16716,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:969 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:961 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -44704,7 +44704,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -44873,7 +44873,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -44962,7 +44962,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -45076,7 +45076,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -45170,7 +45170,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:660 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -45343,7 +45343,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:660 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -45439,7 +45439,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:660 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -45555,7 +45555,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:660 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -57691,7 +57691,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -57788,7 +57788,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:660 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -58444,7 +58444,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:969 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:961 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
