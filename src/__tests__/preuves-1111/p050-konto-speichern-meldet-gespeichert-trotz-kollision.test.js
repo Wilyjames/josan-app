@@ -16,6 +16,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { normTel } from "../../lib/format.js";
+import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 · 41 P47 : voir le harnais, plus bas
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const a = APP.indexOf("  const saveInfo=");
@@ -23,13 +24,21 @@ const b = APP.indexOf("  const upFoto=", a);
 const KORPUS = APP.slice(a, b);
 
 // u-app1-g : harnais complété — saveInfo lit aussi stableJson (P060-F4, l'App) et normTel (P070-08) ; assertions inchangées.
+// T44 · 41 P47 : MÊME GESTE, même raison. `saveInfo` lit maintenant quatre noms
+// de plus, ceux de la coche F15 (QCM du 30.10.2026), posée sous la clé
+// `schale:qcm_p1_schirm` — ÉTEINTE. Le harnais est complété, pas allégé :
+// aucune assertion n'est touchée, et la clé est injectée ÉTEINTE, donc le
+// corps mesuré est exactement celui d'avant (`kNeu` vaut `kBasis`). Si le
+// code se mettait à écrire la coche sans sa clé, ce banc tomberait.
 const sjA = APP.indexOf("export const stableJson=(v)=>{"); const sjB = APP.indexOf("\n};", sjA) + 3;
 const stableJson = new Function(APP.slice(sjA, sjB).replace("export ", "") + "\nreturn stableJson;")();
 function saveInfoBauen(setDispoProfiles, toasts) {
   const fabrik = new Function("em", "account", "drole", "pName", "pTel", "pGeb", "dispoProfiles", "setDispoProfiles", "toast", "tt", "stableJson", "normTel",
+    "qcmP1SchirmAn", "startWahlSetzen", "startPlanDa", "pStartPlan",
     KORPUS + "\nreturn saveInfo;");
   return fabrik("vera@bank.test", { email: "vera@bank.test" }, "verwaltung", "Vera Probe A", "", "", {},
-    setDispoProfiles, (m, art) => toasts.push([m, art || "ok"]), (s) => s, stableJson, normTel);
+    setDispoProfiles, (m, art) => toasts.push([m, art || "ok"]), (s) => s, stableJson, normTel,
+    () => false, startWahlSetzen, false, false);   // T44 · 41 P47 : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
 }
 const ruhe = () => new Promise((r) => setTimeout(r, 0));
 

@@ -3,6 +3,15 @@
 // téléphone « abc », anniversaire futur étaient enregistrés sans un mot. Ce banc EXÉCUTE les trois vraies lignes.
 import { describe, it, expect } from "vitest";
 import { APP, ausfuehren } from "./_app.js"; import { normTel } from "../../lib/format.js";   // u-app1-d : saveInfo lit normTel depuis P070-08
+import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 · 41 P47b : voir le harnais, plus bas
+
+// T44 · 41 P47b (correctif CTRL 0nzf) : MÊME GESTE QUE LE HARNAIS p050, même
+// raison. `saveInfo` lit maintenant quatre noms de plus, ceux de la coche F15
+// (QCM du 30.10.2026), posée sous la clé `schale:qcm_p1_schirm` — ÉTEINTE.
+// Le harnais est COMPLÉTÉ, pas allégé : aucune assertion n'est touchée, et la
+// clé est injectée ÉTEINTE, donc le corps mesuré est exactement celui d'avant
+// (`kNeu` vaut `kBasis`). `startWahlSetzen` est la VRAIE fonction du module :
+// si le code se mettait à écrire la coche sans sa clé, ce banc tomberait.
 // `stableJson` d'App.jsx, lu dans le fichier (l'importer monterait toute l'app).
 const sj = APP.findIndex((l) => l.startsWith("export const stableJson=(v)=>{"));
 const sjEnde = APP.findIndex((l, k) => k > sj && l === "};");
@@ -16,6 +25,7 @@ function saveInfo({ name = "Erfunden Eins", tel = "+49 170 000000", geb = "1990-
     em: "x@example.invalid", normTel, toast: (t, k) => toasts.push([t, k || "ok"]), tt: (s) => s, pName: name, pTel: tel, pGeb: geb,
     dispoProfiles: profile, account: { email: "x@example.invalid" }, drole: "einsatzleiter", stableJson,
     setDispoProfiles: (v) => { schreib.push(v); return antwort; },
+    qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false,   // T44 · 41 P47b : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
   });
   f();
   return new Promise((r) => setTimeout(() => r({ toasts, schreib }), 0));

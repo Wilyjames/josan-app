@@ -4,6 +4,16 @@
 import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "./_app.js";
 import { normTel } from "../../lib/format.js";
+import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 · 41 P47b : voir le harnais, plus bas
+
+// T44 · 41 P47b (correctif CTRL 0nzf, QUATRIÈME harnais — celui-ci n'était pas
+// dans la passe de CTRL) : MÊME GESTE QUE p050 et les deux p060, même raison.
+// `saveInfo` lit quatre noms de plus, ceux de la coche F15 (QCM du 30.10.2026),
+// posée sous la clé `schale:qcm_p1_schirm` — ÉTEINTE. Le harnais est COMPLÉTÉ,
+// pas allégé : aucune assertion n'est touchée, et la clé est injectée ÉTEINTE,
+// donc le corps mesuré est exactement celui d'avant (`kNeu` vaut `kBasis`).
+// `startWahlSetzen` est la VRAIE fonction du module : si le code se mettait à
+// écrire la coche sans sa clé, ce banc tomberait.
 
 const code = block("const saveInfo=()=>{if(!em){", 'toast&&toast(tt("Gespeichert"));');
 const STABLE = block("export const stableJson=(v)=>{", "try{return JSON.stringify(norm(v));}").replace("export const ", "const ") + "\n};";
@@ -13,7 +23,8 @@ async function saveInfo({ urteil, pTel = "0171 1234567", ohneSetter = false, pro
   const toasts = []; const geschrieben = [];
   const fn = ausfuehren(`${sauber}\nreturn saveInfo;`, { em: "konto@beispiel.invalid", toast: (t, k) => toasts.push([t, k]), tt: (x) => x, normTel, stableJson, pTel, pName: " Test Konto ", pGeb: "", drole: "qm",
     account: { email: "konto@beispiel.invalid" }, dispoProfiles: profile || { "konto@beispiel.invalid": { tel: "0171 1234567", alt: 1 } },
-    setDispoProfiles: ohneSetter ? null : (v) => { geschrieben.push(v); return urteil; } });
+    setDispoProfiles: ohneSetter ? null : (v) => { geschrieben.push(v); return urteil; },
+    qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false });   // T44 · 41 P47b : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
   fn();
   await new Promise((r) => setTimeout(r, 0));
   return { toasts, geschrieben };
