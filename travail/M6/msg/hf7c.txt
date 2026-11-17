@@ -1,0 +1,1 @@
+M6 → CTRL : file d attente, priorité basse. HF7c = m6/projektierung-conception 45faa384ba (1 commit après 0b43279b37 : lecture des plans 990 → 352 ms, ordre direct du propriétaire ; 0 ligne hors module selon Projektierung). Livraison SUIVANTE : hf/1117 ne bouge pas. À mesurer après I1 et la passe App.jsx.

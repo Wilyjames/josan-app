@@ -1335,3 +1335,4 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
   - Projektierung, Warngeber : se calcule selon la règle officielle.
   - Projektierung, une personne sans justificatif = Abweichung.
 - 23:48Z DÉCIDÉ : P54d livré en 2 temps (reco M5 8ozg, plan M3 89t2) : d1 = écran + règle a + options, maintenant ; d2 = jours par personne + règles b et c, après feu. Sous lohn:urlaub_regel AN, une personne sans saisie reçoit la règle (plus « nicht erfasst ») ; Minijob inclus par défaut. Les deux sont montrés au propriétaire en capture avant prod.
+- 00:09Z Projektierung RENDU 45faa384ba (module plus rapide, ordre direct du propriétaire) : livraison SUIVANTE HF7c, après 0b43279b37. hf/1117 inchangé.
