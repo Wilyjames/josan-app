@@ -73,7 +73,7 @@ import * as XLSX from "xlsx";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
-import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs"; import { historischGesperrt } from "../lib/historisch.mjs";
 import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, alleNamenAufloesen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { artikelZuName, einheitlicherName } from "../../src/modules/material/materialName.js";
 import { planStandStempeln } from "../../src/lib/planStand.js";
@@ -369,4 +369,5 @@ async function main() {
   process.exit(0);
 }
 
+historischGesperrt("woche-ersetzen-tabellen");   // 17.11.2026 (M6, CTRL) : fermé — écrivait state:eventlog en direct (l.344-351, R6) ; outil de la seule KW 44 (24.10), déjà joué, plus appelé nulle part. Une semaine se pose par woche-ersetzen.mjs (verlaufAnhaengen).
 main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });

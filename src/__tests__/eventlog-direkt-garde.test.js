@@ -58,6 +58,8 @@ export const GESCHLOSSEN = [
   "scripts/v10/balayage/reset-september.mjs", "scripts/v10/balayage/verlauf-zuruecksetzen.mjs", "scripts/v10/balayage/zeugen-wiederherstellen.mjs",
   //  06.11 (coordinateur) : la remise à zéro d'usine efface state:eventlog sans trace ; rouverte le jour d'une décision explicite.
   "scripts/production-factory-reset.mjs",
+  //  17.11 (M6, sur relevé CTRL) : l'outil de la KW 44 (24.10) écrivait le texte de state:eventlog (R6) ; déjà joué, plus appelé : fermé.
+  "scripts/dispo/woche-ersetzen-tabellen.mjs",
 ];
 //  STAGING SEULEMENT (06.11, coordinateur) : écrit sans trace, mais ne touche que staging ;
 //  refuse toute --welt autre que staging, nommé, rc 2, avant toute connexion (banc ci-dessous).
