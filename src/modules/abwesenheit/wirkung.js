@@ -71,7 +71,7 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
   try {
     // 27.10.2026 : la nature part avec la demande (« Unbezahlt frei » ne se
     // prend pas sur le solde payé), et les fériés ne sont pas des jours de congé.
-    r = await verwaltungRepository.urlaubVerbuchen({ maId: m.id, antragId: a.id, von: a.von, bis,
+    r = await verwaltungRepository.urlaubVerbuchen({ maId: m.id, ma: m, antragId: a.id, von: a.von, bis,
       art: clean(a.art) || null, feiertage: feiertageZeitraum(sd, a.von, bis),
       akteur: akteur || "Verwaltung" });
   } catch (e) {
@@ -170,7 +170,7 @@ export async function urlaubStornoWirkung(a, { data = null, akteur = null, grund
   if (!m) return { ok: false, tage: 0,
     satz: "Antrag storniert — kein Mitarbeiter zu diesem Namen: Konto NICHT geändert" };
   try {
-    const r = await verwaltungRepository.urlaubStornieren({ maId: m.id, antragId: a.id,
+    const r = await verwaltungRepository.urlaubStornieren({ maId: m.id, ma: m, antragId: a.id,
       akteur: akteur || "Verwaltung", grund: clean(grund) || "Antrag storniert — Urlaub zurückgebucht",
       korrektur: korrektur && clean(korrektur.grund) ? korrektur : null });
     return { ok: true, tage: r.tage || 0, satz: r.tage > 0
@@ -196,7 +196,7 @@ export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = n
   const sd = data && data.stammdaten;
   const m = maVonAntrag(alt, sd);
   try {
-    const r = await verwaltungRepository.urlaubVerbuchen({ maId: m.id, antragId: alt.id, von: neu.von, bis: neu.bis || neu.von,
+    const r = await verwaltungRepository.urlaubVerbuchen({ maId: m.id, ma: m, antragId: alt.id, von: neu.von, bis: neu.bis || neu.von,
       art: clean(alt.art) || null, feiertage: feiertageZeitraum(sd, neu.von, neu.bis || neu.von), akteur: akteur || "Verwaltung" });
     const d = (s.tage || 0) - (r.tage || 0);
     return { ok: true, zurueck: s.tage || 0, neu: r.tage || 0, delta: d,

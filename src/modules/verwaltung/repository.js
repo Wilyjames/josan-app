@@ -2187,9 +2187,9 @@ const kv = {
   // VIDE : ce registre est celui des jours PAYÉS, et une Fortbildung n'en
   // consomme aucun — un vrai congé posé sur les mêmes jours doit donc encore
   // pouvoir les compter.
-  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [], halb = false }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé
+  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [], halb = false, ma = null }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé   /* T44 · P1 P54 (d2) : `ma` FACULTATIF — sans lui, lun–ven, à l'octet */
     if (!maId) throw new Error("Mitarbeiter fehlt");
-    if (!(urlaubstage(von, bis) > 0)) return { tage: 0, konto: null };
+    if (!(urlaubstage(von, bis, ma) > 0)) return { tage: 0, konto: null };   /* T44 · P1 P54 (d2) : LA PORTE suit la personne elle aussi — sinon le samedi de qui travaille le samedi est refusé ICI, avant d'atteindre la liste, et le défaut ne se voit nulle part */
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
     const gebucht = { ...(konto.gebuchteAntraege || {}) };
@@ -2211,7 +2211,7 @@ const kv = {
       return { tage: 0, konto: antragId ? ohne : konto, nichtAngerechnet: true,
         art: clean(String(art)) };
     }
-    const ferien = new Set((feiertage || []).map((f) => String(f || "").slice(0, 10))); const tageListe = neueUrlaubstage(gebucht, von, bis).filter((t) => !ferien.has(t)); const halbW = halb && urlaubSaisieFestAn() ? 0.5 : 1;   // fix congés ② (EIN) : une demi-journée du Büro-Kalender compte 0,5
+    const ferien = new Set((feiertage || []).map((f) => String(f || "").slice(0, 10))); const tageListe = neueUrlaubstage(gebucht, von, bis, ma).filter((t) => !ferien.has(t)); const halbW = halb && urlaubSaisieFestAn() ? 0.5 : 1;   // fix congés ② (EIN) : une demi-journée du Büro-Kalender compte 0,5
     const tage = tageListe.length * halbW;
     if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis, ...(halbW < 1 ? { halb: true } : {}),
       ...(clean(String(art == null ? "" : art)) ? { art: clean(String(art)) } : {}) };
@@ -2722,7 +2722,7 @@ const kv = {
    *  encore ne se libère pas — il se transfère à cet Antrag (le jour reste
    *  pris). Un jour qu'une entrée restante compte déjà disparaît sans rendre
    *  (double historique). Le plan est calculé en pur par `urlaubStornoPlan`. */
-  async urlaubStornieren({ maId, antragId, akteur, grund = "", korrektur = null }) {   // 27.10.2026 (R3.2) : `korrektur` { rolle, grund } — le mois clos se corrige avec un motif, comme les Ist-Zeiten
+  async urlaubStornieren({ maId, antragId, akteur, grund = "", korrektur = null, ma = null }) {   // 27.10.2026 (R3.2) : `korrektur` { rolle, grund } — le mois clos se corrige avec un motif, comme les Ist-Zeiten
     // 17.09.2026 (Gate Sweep ⑤) — ANNULER UN CONGE DEJA COMPTE, c'est rendre
     // des jours et remettre un homme dans ses Schichten : le journal dit
     // pourquoi. L'ecran des Antraege pose la question avant d'appeler.
@@ -2793,7 +2793,7 @@ const kv = {
       }
       return { tage: 0, konto };
     }
-    const plan = urlaubStornoPlan(gebucht, antragId);
+    const plan = urlaubStornoPlan(gebucht, antragId, ma);   /* T44 · P1 P54 (d2) : `ma` FACULTATIF — sans lui, lun–ven, à l'octet */
     delete gebucht[antragId];
     for (const [zuId, tage] of Object.entries(plan.umbuchung)) {
       const e = gebucht[zuId];
