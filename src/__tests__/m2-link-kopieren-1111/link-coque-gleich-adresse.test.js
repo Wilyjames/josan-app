@@ -13,7 +13,7 @@ describe("Link kopieren · la coque et adresse.js disent la même chose", () => 
   it("le lien copié : origin + « /?ort= » + chemin encodé — linkAdresse rend la même chose", () => {
     const z = eine("const linkKopieren=()=>{");
     const roh = z.slice(z.indexOf("const url=") + "const url=".length, z.indexOf(";", z.indexOf("const url=")));
-    // eslint-disable-next-line no-new-func
+
     const bau = new Function("window", "ortPfad", `return ${roh};`);
     for (const pfad of ["/verlauf", "/plan/kw45-2026", "/finanzen", "/konto"]) {
       expect(bau({ location: { origin: "https://x.test" } }, pfad)).toBe("https://x.test" + linkAdresse(pfad));

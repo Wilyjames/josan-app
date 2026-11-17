@@ -93,7 +93,7 @@ import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; const PH
 export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = "", schreibRechte = null, toast, unterzeichner: unterzeichnerVonOben = null }) {
   const qc = useQueryClient();
 
-  const weeks = useMemo(() => (data && data.weeks) || [], [data]); const mat = useMaterial(); const matQuelle = useMemo(() => istQuelle(mat), [mat.laedt, mat.nichtErhalten, mat.bewegungen, mat.verbrauch, mat.inventar]); // R34 : le Verbrauch confirmé, pour l'IST de la Checkliste (null tant qu'il n'est pas lu)
+  const weeks = useMemo(() => (data && data.weeks) || [], [data]); const mat = useMaterial(); const matQuelle = useMemo(() => istQuelle(mat), [mat.laedt, mat.nichtErhalten, mat.bewegungen, mat.verbrauch, mat.inventar]); /* eslint-disable-line react-hooks/exhaustive-deps -- `mat` est recomposé à chaque rendu : la source suit les cinq champs qu'elle lit */ // R34 : le Verbrauch confirmé, pour l'IST de la Checkliste (null tant qu'il n'est pas lu)
   const schirm = ziel && ziel.schirm;
 
   // LE DROIT VIENT DE LA MATRICE, jamais d'un `false` gravé ni d'un `true`

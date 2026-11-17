@@ -93,7 +93,7 @@ async function main() {
         entree.erreur = e.message;
       }
       out.vues.push(entree);
-      // eslint-disable-next-line no-console
+
       console.log(v.view, "=>", JSON.stringify({ redirige: entree.redirige, contenu_vide: entree.contenu_vide, refus: entree.refus, erreur: entree.erreur }));
     }
 

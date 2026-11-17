@@ -20,7 +20,7 @@ const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { url
 /** La recherche, en fonction pure (sortie du composant à l'identique, 08.11 MA-C2) :
  *  MaSearch et la feuille de la palette (modules/ma-suche/MaC2Suche.jsx)
  *  appellent la MÊME logique. → [{ art, ic, titel, sub, tab, ziel }], 40 au plus. */
-// eslint-disable-next-line react-refresh/only-export-components -- la logique reste dans ce fichier (bancs n°300, S024-1 lisent sa source)
+
 export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], material = {}, heute = new Date(), meId = null, antraegePerId = undefined } = {}) {   // SICHT-03 (12.11) : meId optionnel ; AN = « Mes Anträge » par id
   const query = norm(q).trim();
     if (query.length < 2) return [];

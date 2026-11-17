@@ -29,7 +29,7 @@ if (!ziel) { console.error("usage: <maquette.html> <onglet> <feuille> <préparat
   const jsx = await p.evaluate(({ tab, moment, feuille, vorbereitung }) => {
     /* global W, render */
     W.view = "ph"; W.moment = moment; W.tab = tab; W.sheet = null; render();
-    // eslint-disable-next-line no-eval
+
     if (vorbereitung) (0, eval)(vorbereitung);
     openSheet(feuille);
     const main = document.getElementById("sheet");
