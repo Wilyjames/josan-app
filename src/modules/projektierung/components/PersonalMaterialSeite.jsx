@@ -29,6 +29,7 @@ export function PersonalMaterialSeite({ dossier, bedarf, onZiel, onPdf }) {
   return (
     <div className="pj-pm" data-anker="projektierung-personal-material">
       <section className="sec pj-pm-kopf">
+        <div className="sec-b">
         <div className="pj-pm-kopf-text">
           <span className="pj-zf-ueber">{tt("Aus dem Sicherungsplan")} {dossier.nummer}</span>
           <span className="pj-pm-titel">{tt("Personal und Material")}</span>
@@ -38,10 +39,12 @@ export function PersonalMaterialSeite({ dossier, bedarf, onZiel, onPdf }) {
           {onPdf && <button type="button" className="btn-prim" data-anker="projektierung-pm-pdf" disabled={laeuft} onClick={laden}>{laeuft ? tt("Die Liste wird erzeugt …") : tt("Liste herunterladen (PDF)")}</button>}
           {onZiel && <button type="button" className="linkbtn" data-anker="projektierung-pm-bearbeiten" onClick={() => onZiel("bedarf")}>{tt("Reserve, Mengen und Schichten bearbeiten")}</button>}
         </div>
+        </div>
       </section>
 
       <div className="pj-pm-spalten">
         <section className="sec pj-pm-feld pj-pm-personal" data-anker="projektierung-pm-personal">
+          <div className="sec-b">
           <div className="pj-pm-feld-kopf">
             <span className="pj-pm-feld-t">{tt("Personal je Schicht")}</span>
             <span className="pj-pm-feld-zahl" data-anker="projektierung-pm-koepfe"><b className="tnum">{koepfe}</b> {tt(l.koepfe.zahl === 1 ? "Person" : "Personen")}</span>
@@ -58,9 +61,11 @@ export function PersonalMaterialSeite({ dossier, bedarf, onZiel, onPdf }) {
                 </span>
               </li>))}
           </ul>
+          </div>
         </section>
 
         <section className="sec pj-pm-feld pj-pm-material" data-anker="projektierung-pm-material">
+          <div className="sec-b">
           <div className="pj-pm-feld-kopf">
             <span className="pj-pm-feld-t">{tt("Material")}</span>
             <span className="pj-pm-feld-zahl"><b className="tnum">{l.positionen}</b> {tt(l.positionen === 1 ? "Position" : "Positionen")}{l.offen ? ` · ${l.offen} ${tt("ohne Menge")}` : ""}</span>
@@ -84,6 +89,7 @@ export function PersonalMaterialSeite({ dossier, bedarf, onZiel, onPdf }) {
               </ul>
             </div>))}
           {l.offen > 0 && <div className="hint" data-anker="projektierung-pm-offen">{l.offen} {tt(l.offen === 1 ? "Position ohne Menge: Die Projektierung berechnet sie nicht. Sie lässt sich unter „Reserve, Mengen und Schichten bearbeiten“ eintragen." : "Positionen ohne Menge: Die Projektierung berechnet sie nicht. Sie lassen sich unter „Reserve, Mengen und Schichten bearbeiten“ eintragen.")}</div>}
+          </div>
         </section>
       </div>
     </div>

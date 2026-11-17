@@ -71,6 +71,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
   return (<>
     {/* ① le plan et le téléchargement */}
     <section className="sec pj-ergebnis" data-anker="projektierung-kennzahlen">
+      <div className="sec-b">
       <div className="pj-zf-kopf" data-anker="projektierung-kopf">
         <div className="pj-zf-plan">
           <span className="pj-zf-ueber">{tt("Ergebnis")}{beispiel ? ` · ${tt("Beispiel")}` : ""}</span>
@@ -96,6 +97,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
         <button type="button" className="btn-dark" data-anker="projektierung-naechster-schritt-knopf" onClick={() => onZiel && onZiel("dossier")}>{tt("Hinweise klären")}</button>
       </div>}
       {fuss}
+      </div>
     </section>
 
     {/* ② la feuille : les valeurs, puis le dessin */}
