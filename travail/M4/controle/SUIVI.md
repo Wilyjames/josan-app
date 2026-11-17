@@ -2010,3 +2010,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 00:34:47Z · P54 d1 2e0f19c28f CONFORME (R9 paie). P47b 61db0cc4ac : 4 harnais, 0 assertion, 0 nom ; passe App.jsx critère 2 en cours. Trou de méthode 3 corrigé (ECARTS). HF8 565b45c894 lot2 en cours.
 - 00:58:04Z · HF8 565b45c894 CONFORME : 17/17, sans le code 4 rouges, voisins 177, fusion sur hf/1117 0 conflit, lecteurs 141/141. Prod de la clé après OK capture propriétaire.
 - 01:02:14Z · runE base critère 2 en cours. File reçue (rehg) : K2 85b2b608e7, I4 9f620882c0, K3 b28e66b9c4 après I1/HF7c. P54 d1 : mon CONFORME 2e0f19c28f ne vaut plus pour la prod (réserves M5, nouvelle tête attendue).
+- 01:14:06Z · hf/1117 9ddd136178 CONFORME : diff = HF8 seul (8 blobs identiques à 565b) + 2 docs chaîne. Staging attendu 835 8c50f53b1862.
