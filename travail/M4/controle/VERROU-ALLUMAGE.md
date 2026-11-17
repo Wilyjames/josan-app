@@ -197,3 +197,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 21:26Z V6 close (err24 +15 propre). Prod actuelle 827 3713d651f5b9 (après HF8).
 - 23:14Z HOTFIX hf/1116 b99658daee en PROD 23:12:00Z (CTRL CONFORME). Clés prod : ui:teamdispo_premium_basis + _postfach (OK propriétaire) → 829 5cfa759c6af9. projektierung:modul, mae:client, plan:nicht_gesendet_plan_am : staging seulement, R9 essai de geste avant prod. Migration 20261116100000 : staging seulement.
 - 23:29Z Hotfix prod : err24 +15 propre. Prod 829 5cfa759c6af9.
+- 06:00Z PROD hf/1117 47facd2c81 + migration 20261116100000 + projektierung:modul=an : 829 5cfa759c6af9 → 830 7e315c6336ad (+1 projektierung:modul, 0 perdue, 0 changée). Ordre propriétaire « mets d abord urgemment le module projektierung en production ». R9 staging VERT. Écart : grep DELETE de la migration lu après la pose (3 lignes de commentaire seulement).

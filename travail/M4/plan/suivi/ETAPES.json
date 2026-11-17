@@ -1168,7 +1168,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "code en prod 23:12Z (clé AUS) ; migration posée STAGING seulement ; projektierung:modul allumée staging seulement ; R9 : essai de geste (écriture dossier, vrai compte) requis avant prod",
+   "note": "PROD 05:59Z : code hf/1117 47facd2c81 (version 94d45ef9) ; migration 20261116100000 (sm2/se1/lm3) ; juge prod 7 Disposition oui ; projektierung:modul=an → 830 7e315c6336ad (+1/0/0) ; R9 staging VERT (logs/HF7-R9-M6.md) ; err24 +15 vers 06:15Z",
    "id": "HF7",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",

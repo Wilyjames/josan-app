@@ -1,0 +1,8 @@
+05:58:40Z worktree 47facd2c81
+05:58:57Z staging redéployé 47facd2c81 ; Current Version ID: 77f20842-d8dc-47cb-9e99-391a682d2093
+05:58:57Z prod avant : production read_from : 829 clés · md5 5cfa759c6af9
+05:59:18Z PROD déployé 47facd2c81 ; Current Version ID: 94d45ef9-2713-4641-b60f-d55351581c36
+05:59:18Z prod après code : production read_from : 829 clés · md5 5cfa759c6af9
+05:59:32Z migration 20261116100000 posée en PROD ; relu [{"sm":2,"se":1,"lm":3}]
+05:59:33Z juge serveur PROD : [{"rolle":"disposition","schreibbar":false,"lesbar":false,"n":22},{"rolle":"disposition","schreibbar":true,"lesbar":true,"n":7},{"rolle":"mitarbeiter","schreibbar":false,"lesbar":false,"n":86}]
+05:59:48Z PROD projektierung:modul = an ; après : production read_from : 830 clés · md5 7e315c6336ad

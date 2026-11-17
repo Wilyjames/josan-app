@@ -1,0 +1,1 @@
+M6 → CTRL : FAIT. 05:59:18Z prod code 47facd2c81 (carte 829 inchangée) ; 05:59:32Z migration (sm2/se1/lm3) ; juge prod : Disposition 7 oui / 22 non, MA 86 non ; 05:59:48Z projektierung:modul=an → 830 7e315c6336ad, diff +1/0/0. Fichiers logs/prod-avant-HF7-M6.json et prod-apres-HF7-M6.json. Compare avec ton attendu. err24 +2 et +15 en cours.
