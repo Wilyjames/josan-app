@@ -412,9 +412,17 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(nb, "NotificationBell.jsx : le corps, seulement sous glocke:panel_v2").toMatch(/const panelNeu = schalterAn\(GLOCKE_PANEL_SCHALTER\);[\s\S]{0,200}?panelNeu && typeof document !== "undefined" && document\.body \? createPortal\(x, document\.body\) : x/);
       expect(nb, "NotificationBell.jsx : et il dit pourquoi").toContain("EIN = le panneau dans un portail sur <body>, au-dessus de tout ; AUS = à sa place d'avant");
     }
+    //  17.11.2026 · HF22 — L'OUTIL « LEISTUNGSNACHWEIS DREHEN » (clé ln:drehen, AUS ; fiche docs/schalter/ln-drehen.md).
+    //  `modules/ln/components/LnDrehAnsicht.jsx` est la fenêtre de DateiVorschau avec les boutons de rotation : même voile
+    //  (.datei-vorschau-bg), même raison (la cloche et les barres filtrées), donc le même portail sur le corps. Un seul appel.
+    {
+      const ld = readFileSync(join(RACINE, "modules", "ln", "components", "LnDrehAnsicht.jsx"), "utf8");
+      expect((ld.match(/createPortal\(/g) || []).length, "LnDrehAnsicht.jsx : un seul appel").toBe(1);
+      expect(ld, "LnDrehAnsicht.jsx : le portail vise le corps").toMatch(/createPortal\(voile, document\.body\)/);
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

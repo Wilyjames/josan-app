@@ -985,7 +985,7 @@ export const VERLAUF_LABEL = {
   ln_zeitraum_manuell:    { label: "LN-Zeitraum manuell zugeordnet", ic: "🗓", farbe: "blue" },
   ln_zeitraum_alle:  { label: "LN-Zeitraum auf alle Baustellen angewendet", ic: "🗓", farbe: "green" },
   ln_erhalten:       { label: "LN als erhalten markiert", ic: "📱", farbe: "green" },
-  ln_hochgeladen:    { label: "LN vom LN-Management hochgeladen", ic: "🗂", farbe: "blue" },
+  ln_hochgeladen:    { label: "LN vom LN-Management hochgeladen", ic: "🗂", farbe: "blue" }, ln_gedreht: { label: "LN gedreht", ic: "↻", farbe: "blue" },   // HF22 (17.11.2026) : modules/ln/lnDrehen.js
   re_gesetzt:        { label: "RE gesetzt", ic: "€", farbe: "green" },
   sakra_angeschrieben: { label: "Sakra angeschrieben", ic: "📨", farbe: "amber" },
   datei_geloescht:   { label: "Datei gelöscht", ic: "🗑", farbe: "amber" },
