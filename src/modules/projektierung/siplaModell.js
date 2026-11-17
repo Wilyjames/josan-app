@@ -31,6 +31,7 @@
 //    · un Hinweis quand la durée de 1.4 dépasse « Außer Kraft ab ».
 // ============================================================
 import { KASTEN_AN } from "./siplaLesen.js";
+import { abschnitt1Weitere, formularWeitere } from "./siplaWeitere.js";
 
 const AN = KASTEN_AN.replace(/[[\]]/g, "\\$&");
 const an = (muster) => new RegExp(`${AN} ${muster}`);
@@ -109,6 +110,7 @@ function feld(zeilen, start, ende) {
   return teile.filter(Boolean).join(" ").trim() || null;
 }
 
+// (le reste du formulaire — 1.1, 1.5.1, 1.9, 2.4 à 2.7, 3.3, 3.7, 5.3 — se lit dans siplaWeitere.js, sous la même clé)
 /** Numéro de Sicherungsplan du SiPla-Workflow (la même forme que wochenplan.js) : AB1-26-00001. */
 const PLAN_NUMMER = /(?<![A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;
 export const planNummernIn = (text) => [...new Set([...String(text || "").matchAll(PLAN_NUMMER)].map((m) => `${m[1].toUpperCase()}-${m[2]}-${m[3]}`))];
@@ -421,6 +423,7 @@ export function siplaModell(seiten, wahl = {}) {
   stuecke.forEach((s, i) => { s.zeilen = zeilen.slice(s.ab, i + 1 < stuecke.length ? stuecke[i + 1].ab : zeilen.length); });
 
   const abschnitte1 = stuecke.filter((s) => s.art === "a1").map((s) => abschnitt1Lesen(s.zeilen));
+  const a1Weitere = [];
   if (erweitert) {
     // Le numéro de chaque Abschnitt 1 : celui de l'en-tête de la page où il commence, s'il y est seul.
     const nummern = abschnitt1Nummern(seiten);
@@ -434,6 +437,13 @@ export function siplaModell(seiten, wahl = {}) {
     if (antraege.length === 1) [kopf.betraAntrag] = antraege;
     // 1.7 : les indications libres, et les AUTRES plans qu'elles citent (le plan des travaux d'une Feste Absperrung).
     stuecke.filter((s) => s.art === "a1").forEach((s, i) => { const w = weitereAngabenLesen(s.zeilen); if (w) abschnitte1[i].weitereAngaben = w; });
+    // 1.1, 1.5.1, 1.9 : des indications lues, qui ne pilotent aucun calcul (siplaWeitere.js).
+    stuecke.filter((s) => s.art === "a1").forEach((s, i) => {
+      const w = abschnitt1Weitere(s.zeilen);
+      Object.assign(abschnitte1[i], w.werte);
+      a1Weitere[i] = w.felder;
+      if (abschnitte1[i].weitereAngaben) { const z17 = s.zeilen.find((z) => /^1\.7 Weitere Angaben/.test(z.text)); a1Weitere[i].weitereAngaben = { seite: z17 ? z17.seite ?? null : null, sicherheit: SICHERHEIT.SICHER }; }
+    });
     const bezug = [...new Set(abschnitte1.flatMap((a) => planNummernIn(a && a.weitereAngaben)))].filter((n) => n !== String(kopf.nummer || "").toUpperCase());
     if (bezug.length) kopf.bezugPlaene = bezug;
   }
@@ -521,12 +531,24 @@ export function siplaModell(seiten, wahl = {}) {
     anlagen: feld(a3, /^Anlagen:/, erweitert ? ANLAGEN_ENDE : /^$/),
   } : null;
 
+  // Le reste du formulaire (2.4 à 2.7, Fristunterschreitung, 3.3, 3.7, 5.3) : seulement en lecture élargie, seulement ce qui est lu.
+  const weitere = erweitert ? formularWeitere(zeilen) : null;
+  if (weitere && abschnitt3) Object.assign(abschnitt3, weitere.abschnitt3);
   const ergebnis = {
     kopf, abschnitte1, gleise, keinArbeitsgleis, keinNachbargleis,
     sicherungsunternehmen: k23.length > 1 ? k23[1].text : null,
     texte, tabelle31, abschnitt3, anlagen, hinweise,
+    ...(weitere && Object.keys(weitere.abschnitt2).length ? { abschnitt2: weitere.abschnitt2 } : {}),
+    ...(weitere && Object.keys(weitere.abschnitt5).length ? { abschnitt5: weitere.abschnitt5 } : {}),
   };
-  if (wahl && wahl.mitLesung) ergebnis.lesung = lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis, erweitert, mehr29 });
+  if (wahl && wahl.mitLesung) {
+    ergebnis.lesung = lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis, erweitert, mehr29 });
+    if (weitere) {
+      a1Weitere.forEach((felder, i) => { for (const [feld, f] of Object.entries(felder || {})) ergebnis.lesung.felder[`abschnitte1.${i}.${feld}`] = f; });
+      for (const [pfad, f] of Object.entries(weitere.felder)) if (abschnitt3 || !pfad.startsWith("abschnitt3.")) ergebnis.lesung.felder[pfad] = f;
+      ergebnis.lesung.hinweise.push(...weitere.hinweise);
+    }
+  }
   return ergebnis;
 }
 
