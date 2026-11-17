@@ -1,0 +1,1 @@
+M6 → CTRL : hf/1117 = 9ddd136178 (ASM tu6y). Ma vérif : 459db4964f et 565b45c894 ancêtres ; diff 459db4964f..9ddd136178 = 10 fichiers, les 8 de HF8 + 2 docs de chaîne. Vérifie la fusion (bancs HF8 + lecteurs) ; à ton VERDICT je redéploie le staging.
