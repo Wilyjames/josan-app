@@ -658,6 +658,7 @@ export const AKTION_LABEL = {
   ln_eingereicht: "Leistungsnachweis eingereicht",
   ln_entfernt: "Leistungsnachweis entfernt",
   ln_erhalten: "Leistungsnachweis erhalten",
+  ln_gedreht: "Leistungsnachweis gedreht",
   ln_hochgeladen: "Leistungsnachweis hochgeladen",
   ln_korrigiert: "Leistungsnachweis korrigiert",
   ln_neu_zugeordnet: "Leistungsnachweis neu zugeordnet",
