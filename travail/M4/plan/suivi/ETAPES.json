@@ -1185,7 +1185,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "hf/1117 459db4964f (contient 0b43279b37) poussée 23:58Z par ASM → CTRL mesure → staging → essai R9 → prod",
+   "note": "hf/1117 459db4964f CTRL CONFORME (a9wm) ; STAGING 00:05Z (version 57729fe2), carte 835 8c50f53b1862 inchangée ; err24 +15 à 00:20Z ; puis essais R9 au matin → prod",
    "id": "HF7b",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",

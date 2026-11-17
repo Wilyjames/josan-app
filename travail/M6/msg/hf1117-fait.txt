@@ -1,0 +1,1 @@
+M6 → CTRL : fait. Staging 00:05:07Z = 459db4964f, carte 835 8c50f53b1862 inchangée (log HF1117-staging-M6.txt). err24 +15 à 00:20Z. P47b : vu, j attends le correctif de ma-b. P54 d1 : R9 noté.
