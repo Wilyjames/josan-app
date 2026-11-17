@@ -41,14 +41,12 @@ describe("HOTFIX 17.11 · la ligne d'une personne dans une carte du Wochenplan",
   it("la marque « nicht gesendet » a sa propre ligne, sous le nom, et ne prend plus la colonne du nom", () => {
     const r = regel(".wm-linien .wm-crow>[data-nicht-gesendet]");
     expect(r, "la règle de la marque").toBeTruthy();
-    expect(r).toContain("grid-column:1/-1");
-    expect(r).toContain("grid-row:2");
-    expect(r).toContain("justify-self:start");
+    expect(r).toContain("grid-column:3");   // HF8 : sur la ligne du nom, plus dessous
+    expect(r).toContain("grid-row:1");
   });
   it("la marque peut revenir à la ligne : elle ne dépasse pas d'une carte étroite", () => {
     const r = regel(".wm-linien .wm-crow>[data-nicht-gesendet]");
-    expect(r).toContain("white-space:normal");
-    expect(r).toContain("max-width:100%");
+    expect(r).toContain("white-space:nowrap");   // HF8 : une icône seule ne revient pas à la ligne
   });
   it("les compléments (voiture, hébergement, blocage) restent sur la ligne du nom, à droite", () => {
     const r = regel(".wm-linien .wm-crow>.wm-zusatz");
@@ -101,14 +99,13 @@ describe("HOTFIX 17.11 · à la racine : le nom ne peut plus se casser lettre pa
   });
   it("vue du jour : la marque reste sous le NOM (pas sous la fonction)", () => {
     const r = regelWp(".wm ${T} .wm-crow>[data-nicht-gesendet]");
-    expect(r, "la règle de la marque dans la vue du jour").toBeTruthy();
-    expect(r).toContain("grid-column:2/-1");
+    expect(r, "HF8 : dans la vue du jour la marque n'est plus sous le nom — elle est sur sa ligne, à taille de lecture").toBeTruthy();
+    expect(r).not.toContain("grid-column");
+    expect(r).toContain("font-size:var(--fs-sm)");
   });
   it("vue de la semaine : la marque est une étiquette compacte, alignée à gauche", () => {
     const r = regel(".wm-linien .wm-crow>[data-nicht-gesendet]");
-    expect(r).toContain("text-align:left");
-    expect(r).toContain("padding:1px 6px");
-    expect(r).toContain("border-radius:8px");
+    expect(r).toContain("border-radius:6px");   // HF8 : icône seule
   });
   it("aucune ligne sans marque ne change : la grille de base est intacte et le nom garde nowrap + ellipse hors vue du jour", () => {
     expect(regel(".wm-linien .wm-crow")).toContain("white-space:nowrap");
@@ -126,9 +123,7 @@ describe("HOTFIX 17.11 · le frère : la marque dans la table du Kasten", () => 
     const r = regel(".dispo-plan .k2-team td [data-nicht-gesendet]");
     expect(r, "la règle de la marque dans le Kasten, assez forte pour battre le nowrap des jetons").toBeTruthy();
     expect(lesen("src/styles/refonte/dispo.js")).toContain(".dispo-plan .k2-team .wchip{white-space:nowrap}");
-    expect(r).toContain("display:inline-block");
-    expect(r).toContain("white-space:normal");
-    expect(r).toContain("max-width:calc(100% - 6px)");
+    expect(r).toContain("position:absolute");   // HF8 : icône seule, dans le coin du champ
   });
   it("la marque est toujours rendue avec l'attribut que ces règles visent", () => {
     const M = lesen("src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx");
@@ -143,5 +138,71 @@ describe("HOTFIX 17.11 · garde-fous de la maison", () => {
   });
   it("styles/wochenplan.js reste neutre en lignes (288)", () => {
     expect(WP.split("\n").length - 1).toBe(288);
+  });
+});
+
+// ============================================================
+//  HF8 (17.11.2026, ordre du propriétaire, capture de 10:02) — « Sur le téléphone comme sur
+//  l'ordinateur, les Kasten doivent avoir la même taille uniforme ». La marque sous le nom
+//  ajoutait une ligne par personne : un Kasten de 6 personnes marquées faisait plus du double
+//  de hauteur. TRANCHÉ : la marque est une ICÔNE SEULE, sur la ligne du nom, toujours à la même
+//  place (fin de ligne, avant la voiture) ; ses mots restent dans `title` et `aria-label`.
+//  Aucune ligne en plus, nulle part ; le nom garde sa colonne et son plancher.
+//  Mesuré dans Chromium à 390, 820 et 1440 px : hauteur de la ligne avec marque = sans marque.
+// ============================================================
+const MARKE = lesen("src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx");
+
+describe("HF8 · la marque « nicht gesendet » n'ajoute plus de ligne", () => {
+  it("la marque est une icône seule : ses mots sont dans aria-label et title, plus dans le texte", () => {
+    expect(MARKE).toMatch(/role="img" aria-label=\{wort\}/);
+    expect(MARKE).toMatch(/title=\{wort \+ " — " \+/);
+    expect(MARKE).toMatch(/>📨<\/span>/);
+    expect(MARKE).toMatch(/>📵<\/span>/);
+    expect(MARKE).not.toMatch(/📨 \{/);
+    expect(MARKE).not.toMatch(/📵 \{/);
+  });
+  it("les mots restent ceux de la maison, traduits", () => {
+    expect(MARKE).toContain('tt("Änderung nicht gesendet")');
+    expect(MARKE).toContain('tt("nicht gesendet")');
+    expect(MARKE).toContain('tt("nicht zustellbar (ohne Akte)")');
+  });
+  it("carte du Wochenplan : la marque est sur la ligne du nom — plus jamais de deuxième rangée", () => {
+    const r = regel(".wm-linien .wm-crow>[data-nicht-gesendet]");
+    expect(r).toContain("grid-column:3");
+    expect(r).toContain("grid-row:1");
+    expect(r).not.toContain("grid-row:2");
+    expect(STYLE).not.toMatch(/\.wm-crow>\[data-nicht-gesendet\]\{[^}]*grid-row:2/);
+    expect(WP).not.toMatch(/\[data-nicht-gesendet\]\{[^}]*grid-column:2\/-1/);
+  });
+  it("la ligne marquée a une quatrième colonne pour la voiture ; la ligne sans marque garde ses trois colonnes", () => {
+    expect(regel(".wm-linien .wm-crow:has(>[data-nicht-gesendet])")).toContain("grid-template-columns:minmax(18px,max-content) minmax(0,1fr) auto auto");
+    expect(regel(".wm-linien .wm-crow:has(>[data-nicht-gesendet])>.wm-zusatz")).toContain("grid-column:4");
+    expect(regel(".wm-linien .wm-crow")).toContain("grid-template-columns:minmax(18px,max-content) minmax(0,1fr) auto;");
+  });
+  it("la marque ne dépasse pas la hauteur de la ligne : pas de marge, pas de retour à la ligne", () => {
+    const r = regel(".wm-linien .wm-crow>[data-nicht-gesendet]");
+    expect(r).toContain("padding:0 1px");
+    expect(r).toContain("margin:0 -2px");
+    expect(r).toContain("line-height:1.2");
+    expect(r).toContain("white-space:nowrap");
+    expect(r).not.toContain("margin:0 0 3px");
+  });
+  it("vue du jour : le plancher du nom vaut aussi pour la ligne marquée", () => {
+    const kopf = ".wm ${T} .wm-crow:has(>[data-nicht-gesendet]){";
+    const i = WP.indexOf(kopf);
+    expect(i, "la grille de la ligne marquée, vue du jour").toBeGreaterThan(-1);
+    expect(WP.slice(i + kopf.length, WP.indexOf("}", i + kopf.length))).toContain("grid-template-columns:minmax(18px,max-content) minmax(min(12ch,60%),1fr) auto auto");
+  });
+  it("table du Kasten : l'icône est posée dans le coin du champ du nom — elle ne prend aucune place dans la rangée des jetons", () => {
+    //  Mesuré : dans la rangée des jetons (Σ h/W, ★), l'icône repassait à la ligne au téléphone (cellule de 168 px) : +20 px.
+    const r = regel(".dispo-plan .k2-team td [data-nicht-gesendet]");
+    expect(r).toContain("position:absolute");
+    expect(r).toContain("top:5px");
+    expect(r).toContain("right:6px");
+    expect(STYLE).toContain(".nwahl{position:relative;display:block}");   // l'ancre de la position : NamensWahl rend les jetons DANS .nwahl
+    expect(lesen("src/modules/einsatzsteuerung/components/NamensWahl.jsx")).toMatch(/<\/span>\s*\{chips\}/);
+  });
+  it("table du Kasten : le nom ne passe pas sous l'icône", () => {
+    expect(regel(".dispo-plan .k2-team .nwahl:has(>[data-nicht-gesendet]) .nwahl-in")).toContain("padding-right:26px");
   });
 });
