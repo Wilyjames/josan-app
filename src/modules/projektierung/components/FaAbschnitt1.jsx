@@ -10,7 +10,7 @@
 //  montre donc l'Abschnitt 1 REMPLI, dans l'ordre du formulaire : les valeurs
 //  en texte, les cases cochées comme sur le papier. Rien n'est à saisir. Un
 //  champ ne s'ouvre à la saisie que si le système ne peut pas le savoir (Betra,
-//  courriel, téléphone : facultatifs) ou s'il manque ; « Angaben ändern » ouvre
+//  téléphone : facultatifs) ou s'il manque ; l'adresse e-mail vient du compte ; « Angaben ändern » ouvre
 //  tout le reste. Chaque ligne se copie (pour le SiPla-Workflow), l'ensemble
 //  sort en PDF.
 //
@@ -18,12 +18,13 @@
 //  dans UN champ du dossier : optionen.faAbschnitt1. Monté seulement quand la
 //  clé `projektierung:fa_abschnitt1` est allumée.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import SignaturPad from "../../../components/SignaturPad.jsx";
 import { FA1_TEXT_MAX, FA1_UNTERSCHRIFT_MAX, faAbschnitt1, faAbschnitt1Setzen, faAbschnitt1Text, faAbschnitt1UnterschriftSetzen } from "../faAbschnitt1.js";
 import { signaturKlein } from "../unterschrift.js";
+import { kontoEmailLesen } from "../kontoEmail.js";
 import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { dateiSpeichern } from "../ergebnis.js";
 
@@ -132,13 +133,21 @@ function Signatur({ unterschrift, gesperrt, onSetzen }) {
   );
 }
 
-export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, akteurName, nurLesen, toast, onZiel }) {
+export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, akteurName, akteurEmail, nurLesen, toast, onZiel }) {
   const eingaben = useMemo(() => ((optionen || {}).faAbschnitt1 && typeof optionen.faAbschnitt1 === "object" ? optionen.faAbschnitt1 : {}), [optionen]);
   const [gleis, setGleis] = useState(null);
   const [kopiert, setKopiert] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [aendern, setAendern] = useState(false);
-  const a1 = useMemo(() => faAbschnitt1(modell || null, plan || null, eingaben, { gleis, akteurName }), [modell, plan, eingaben, gleis, akteurName]);
+  // L'adresse du compte connecté, lue une fois dans la session : le système remplit aussi la ligne « E-Mail-Adresse ».
+  const [kontoEmail, setKontoEmail] = useState("");
+  useEffect(() => {
+    let lebt = true;
+    kontoEmailLesen().then((mail) => { if (lebt) setKontoEmail(mail); });
+    return () => { lebt = false; };
+  }, []);
+  const email = akteurEmail || kontoEmail;
+  const a1 = useMemo(() => faAbschnitt1(modell || null, plan || null, eingaben, { gleis, akteurName, akteurEmail: email }), [modell, plan, eingaben, gleis, akteurName, email]);
   const fest = Boolean(nurLesen) || typeof setzen !== "function";
 
   if (!a1.noetig) {
