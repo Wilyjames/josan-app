@@ -2012,3 +2012,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 01:02:14Z · runE base critère 2 en cours. File reçue (rehg) : K2 85b2b608e7, I4 9f620882c0, K3 b28e66b9c4 après I1/HF7c. P54 d1 : mon CONFORME 2e0f19c28f ne vaut plus pour la prod (réserves M5, nouvelle tête attendue).
 - 01:14:06Z · hf/1117 9ddd136178 CONFORME : diff = HF8 seul (8 blobs identiques à 565b) + 2 docs chaîne. Staging attendu 835 8c50f53b1862.
 - 01:31:56Z · I1 b5e0ea5fd9 : lot2 112/112, sans le code 11 rouges, voisins 694 fichiers 2 rouges hérités/bruit (n124, tutorial), lecteurs 251 (h2bis-tour7 rejoué seul vert = charge). Passe App.jsx en file (runG). Base runE vide à 01:18Z (timeout) → relancée 01:19Z, timeout 3600, passe vide = NULLE. P54 d1 nouvelle tête 60d2b9bdfa (App.jsx touché) en file. HF7c 45faa384ba lot2 en cours.
+- 01:34:01Z · HF7c 45faa384ba CONFORME (base 0b43) : 12/12, sans le code 5 rouges, voisins 1507, 0 URL neuve.
