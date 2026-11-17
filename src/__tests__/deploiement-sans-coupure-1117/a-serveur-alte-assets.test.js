@@ -176,13 +176,17 @@ describe("⑤ deploy:beide — un même dist, deux cibles", () => {
 
 describe("⑥ câblage", () => {
   const lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
-  it.each(["wrangler.jsonc", "wrangler.staging.jsonc"])("%s : Worker devant /assets/* seul, binding ASSETS, clé aus par défaut, repli SPA gardé", (f) => {
+  // ACTE DE REGISTRE 17.11.2026 (décision M6) : la clé passe de « aus » à « an » dans les DEUX configs. L'assertion
+  // « aus » devient l'assertion « an » (même forme, rien d'ôté), et la lecture du script doit maintenant dire « an ».
+  it.each(["wrangler.jsonc", "wrangler.staging.jsonc"])("%s : Worker devant /assets/* seul, binding ASSETS, clé « an » (acte 17.11), repli SPA gardé", (f) => {
     const t = lies(f);
     expect(t).toMatch(/"main":\s*"\.\/workers\/assets-tor\.js"/);
     expect(t).toMatch(/"binding":\s*"ASSETS"/);
     expect(t).toMatch(/"run_worker_first":\s*\[\s*"\/assets\/\*"\s*\]/);
-    expect(t).toMatch(/"ASSETS_OHNE_LUECKE":\s*"aus"/);
-    expect(schalterAusConfig(t)).toBe(false);
+    expect(t).toMatch(/"ASSETS_OHNE_LUECKE":\s*"an"/);
+    expect(t).not.toMatch(/"ASSETS_OHNE_LUECKE":\s*"aus"/);
+    expect((t.match(/"ASSETS_OHNE_LUECKE"/g) || []).length).toBe(1);
+    expect(schalterAusConfig(t)).toBe(true);
     expect(t).toMatch(/"not_found_handling":\s*"single-page-application"/);
   });
   it("npm : garde → reprise → wrangler, pour chaque cible", () => {
