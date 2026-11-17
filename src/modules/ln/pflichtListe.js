@@ -1,0 +1,103 @@
+// ============================================================
+//  17.11.2026 · HF15 — « PFLICHTANGABEN NACHTRAGEN » : LA LISTE, PURE.
+//
+//  Constat en prod (lecture seule, 17.11) : 87 Leistungsnachweise et 195
+//  Baustellen-Checklisten restent en « zu ergänzen ». Ce qui les y tient, ce
+//  sont des Pflichtangaben OUVERTES (`offenePflicht`, objekt.js : pflicht et
+//  pas de quittance) — LNW-Typ des Kunden, Sakra, Auftraggeber, Ausfallschicht,
+//  AKTE, Eigentum der Maßnahme… — et non les numéros (Leistungsnachweis-Nr.,
+//  Projekt-Nr., SAP…), qui sont des rappels (pflicht = false). Chaque pièce le
+//  dit dans sa propre fiche ; personne ne voyait l'ensemble, ni où le fermer.
+//
+//  Ce fichier ne lit aucun magasin et n'écrit rien : il prend la liste des
+//  documents (têtes ou fiches entières) et rend les têtes de chaîne en
+//  « zu ergänzen », groupées par Kasten, avec pour chaque Pflicht ouverte sa
+//  NATURE et le geste qui la ferme (où aller). Les rappels restent visibles,
+//  à part : ils ne bloquent rien.
+//
+//  Interrupteur de l'écran : read_from["ln:pflicht_liste"] = "an" (AUS par
+//  défaut). Fiche : docs/schalter/ln-pflicht-liste.md.
+// ============================================================
+import { offeneErgaenzungen, Z_ZU_ERGAENZEN } from "../../lib/dokument/objekt.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
+
+export const PFLICHT_LISTE_SCHALTER = "ln:pflicht_liste";
+export const pflichtListeAn = () => { try { return schalterAn(PFLICHT_LISTE_SCHALTER) === true; } catch { return false; } };
+
+/** Les natures, dans l'ordre où l'écran les propose. */
+export const PFLICHT_ARTEN = Object.freeze(["lnwTyp", "sakra", "auftraggeber", "anr", "akte", "eigentum", "ausfall", "funktion", "sonst"]);
+
+const GESTEN = Object.freeze({
+  lnwTyp: { titel: "LNW-Typ des Kunden", text: "LNW-Typ in den Kundenstammdaten bestätigen", ziel: "kunde" },
+  sakra: { titel: "Sakra", text: "Sakra im Wochenplan eintragen", ziel: "plan" },
+  auftraggeber: { titel: "Auftraggeber", text: "Kunden im Wochenplan eintragen", ziel: "plan" },
+  anr: { titel: "A-Nummer", text: "A-Nummer im Wochenplan eintragen", ziel: "plan" },
+  akte: { titel: "AKTE", text: "Akte der Baustelle anlegen", ziel: "dokument" },
+  eigentum: { titel: "Eigentum der Maßnahme", text: "Im Dokument ausfüllen", ziel: "dokument" },
+  ausfall: { titel: "Ausfallschicht", text: "Ausfallschicht im Dokument entscheiden", ziel: "dokument" },
+  funktion: { titel: "Funktionscode", text: "Funktion im Dokument klären", ziel: "dokument" },
+  sonst: { titel: "Sonstige Pflichtangabe", text: "Im Dokument ergänzen", ziel: "dokument" },
+});
+/** Le geste qui ferme une Pflicht de cette nature : `{ titel, text, ziel }`, ziel ∈ kunde | plan | dokument. */
+export const pflichtGeste = (art) => GESTEN[art] || GESTEN.sonst;
+
+const txt = (x) => String(x == null ? "" : x).trim();
+/** La nature d'une Pflichtangabe, par son champ puis par son libellé (les deux viennent du document). */
+export function pflichtArt(z) {
+  const f = txt(z && z.feld).toLowerCase(), l = txt(z && z.label).toLowerCase();
+  if (f === "lnwtyp" || l.startsWith("lnw-typ")) return "lnwTyp";
+  if (f === "sakra" || f.startsWith("sakra:") || l === "sakra" || l.startsWith("sakra —") || l.startsWith("sakra -")) return "sakra";
+  if (f === "kunde" || f === "auftraggeber" || l.startsWith("auftraggeber")) return "auftraggeber";
+  if (f === "akte" || l === "akte") return "akte";
+  if (f === "eigentum" || l.startsWith("eigentum der maßnahme")) return "eigentum";
+  if (f.startsWith("ausfall") || l.startsWith("ausfallschicht")) return "ausfall";
+  if (l.startsWith("funktionscode")) return "funktion";
+  if (f === "anr" || l === "a-nummer" || l === "a-nr.") return "anr";
+  return "sonst";
+}
+
+const LEER = Object.freeze({ dokumente: 0, gruppen: [], arten: {}, kundenOhneTyp: [] });
+const zaehle = (o, k) => { o[k] = (o[k] || 0) + 1; };
+const artenOrdnung = (o) => Object.fromEntries(PFLICHT_ARTEN.filter((a) => o[a]).map((a) => [a, o[a]]));
+
+/**
+ *  La liste. `dokumente` : les fiches (ou leurs têtes) de la Dokumentenablage.
+ *  `art` : ne garder que les pièces qui portent une Pflicht de cette nature.
+ *  Rend `{ dokumente, gruppen, arten, kundenOhneTyp }` :
+ *   · gruppen : par Kasten (le plus chargé d'abord, puis par nom) —
+ *     `{ kasten, kunde, arten, dokumente: [{ id, vorlage, zeitraum, version, pflicht, hinweise }] }` — `kasten` est le NOM
+ *     de la Baustelle (les semaines d'une même Baustelle se rangent ensemble), à défaut la clé du Kasten ;
+ *   · arten : le compte des PIÈCES par nature, sur toute la liste (les filtres) ;
+ *   · kundenOhneTyp : les Kunden dont le LNW-Typ reste à confirmer, une fois chacun.
+ */
+export function pflichtListe(dokumente, { art = null } = {}) {
+  if (!Array.isArray(dokumente) || !dokumente.length) return { ...LEER, gruppen: [], arten: {}, kundenOhneTyp: [] };
+  const abgeloest = new Set(dokumente.map((d) => txt(d && d.vorgaenger)).filter(Boolean));
+  const arten = {}, kunden = new Map(), gruppen = new Map();
+  let n = 0;
+  for (const d of dokumente) {
+    if (!d || !txt(d.id) || abgeloest.has(txt(d.id)) || d.zustand !== Z_ZU_ERGAENZEN) continue;
+    const alle = offeneErgaenzungen(d);
+    const pflicht = alle.filter((z) => z.pflicht && !z.quittung).map((z) => ({ feld: z.feld, label: z.label, grund: z.grund || "", art: pflichtArt(z) }));
+    if (!pflicht.length) continue;
+    const eigene = [...new Set(pflicht.map((x) => x.art))];
+    for (const a of eigene) zaehle(arten, a);
+    const kunde = txt(d.kunde);
+    if (eigene.includes("lnwTyp") && kunde) kunden.set(kunde, (kunden.get(kunde) || 0) + 1);
+    if (art && !eigene.includes(art)) continue;
+    n += 1;
+    // `baustelle` d'une fiche est la CLÉ du Kasten (« semaine|bloc ») ; son NOM est dans le champ `felder.baustelle`.
+    const kasten = txt(d.felder && d.felder.baustelle && d.felder.baustelle.wert) || txt(d.baustelle) || txt(d.akte) || "—";
+    const g = gruppen.get(kasten) || { kasten, kunde: "", arten: {}, dokumente: [] };
+    if (!g.kunde && kunde) g.kunde = kunde;
+    for (const a of eigene) zaehle(g.arten, a);
+    g.dokumente.push({ id: txt(d.id), vorlage: txt(d.vorlage), zeitraum: d.zeitraum || null, version: d.version || 1, pflicht,
+      hinweise: alle.filter((z) => !z.pflicht).map((z) => ({ feld: z.feld, label: z.label })) });
+    gruppen.set(kasten, g);
+  }
+  const liste = [...gruppen.values()]
+    .map((g) => ({ ...g, arten: artenOrdnung(g.arten) }))
+    .sort((a, b) => b.dokumente.length - a.dokumente.length || a.kasten.localeCompare(b.kasten, "de"));
+  return { dokumente: n, gruppen: liste, arten: artenOrdnung(arten),
+    kundenOhneTyp: [...kunden.entries()].map(([kunde, anzahl]) => ({ kunde, dokumente: anzahl })).sort((a, b) => a.kunde.localeCompare(b.kunde, "de")) };
+}
