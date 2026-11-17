@@ -36,7 +36,7 @@ import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, dossierAnlegen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
-import { heuteZuTunAn, hinweisBearbeitenAn, materialHausregelnAn, neueFassungAn } from "../schalter.js";
+import { heuteZuTunAn, hinweisBearbeitenAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -343,7 +343,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       const pdfjs = await pdfjsLaden();
       const bytes = await f.arrayBuffer();
       const { seiten, unklareKaestchen } = await mitPdfWorker(pdfjs, (worker) => siplaSeiten(pdfjs, bytes, { worker }));
-      const modell = siplaModell(seiten, { mitLesung: true });
+      const modell = siplaModell(seiten, { mitLesung: true, ...(lesungErweitertAn() ? { erweitert: true } : {}) });
       const neu = { id: dossierIdNeu(), modell, datei: { name: f.name }, akteur, zeit: jetzt() };
       // Le même numéro est déjà là : la nouvelle lecture reprend ce qui vaut encore. Sinon le modèle choisi, sinon un dossier neuf.
       const frueher = modell.kopf && modell.kopf.nummer ? liste.find((e) => e.nummer === modell.kopf.nummer) : null;

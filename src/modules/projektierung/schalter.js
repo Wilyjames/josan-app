@@ -70,6 +70,18 @@ export function hinweisBearbeitenAn() {
 }
 
 /**
+ * La lecture élargie du Sicherungsplan (17.11.2026) : le tableau 2.9 en entier (Gleisabstand, seitlicher
+ * Gleisbereich, Arbeitsbreite, Lü, Ablegen), « mit / ohne Reduzierung » de la Feste Absperrung, le numéro de
+ * chaque Abschnitt 1, le Betra-Antrag, et les corrections de lecture qui vont avec (siplaModell.js,
+ * `wahl.erweitert`). Une clé à part, ÉTEINTE par défaut : éteinte, un plan se lit exactement comme avant.
+ * Elle ne joue qu'à la LECTURE d'un fichier : un dossier déjà lu ne change pas tant qu'il n'est pas relu.
+ */
+export const SCHALTER_LESUNG_ERWEITERT = "projektierung:lesung_erweitert";
+export function lesungErweitertAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_LESUNG_ERWEITERT) === true; } catch { return false; }
+}
+
+/**
  * Toutes les Schichten de la Gültigkeit en un geste (17.11.2026, Baustein 2) : une clé à part,
  * ÉTEINTE par défaut. Éteinte, l'écran n'offre que la Schicht d'un jour, comme avant.
  */

@@ -18,6 +18,17 @@
 //      « gesperrt ») : le texte est gardé, le nombre reste `null`.
 //
 //  Rien n'est deviné : ce qui manque vaut `null` et s'ajoute aux `hinweise`.
+//
+//  17.11.2026 · LECTURE ÉLARGIE (`wahl.erweitert`, clé `projektierung:lesung_erweitert`).
+//  Sans elle, le modèle est celui d'avant, octet pour octet. Avec elle :
+//    · le tableau 2.9 se lit en entier (Gleisabstand, seitlicher Gleisbereich,
+//      Arbeitsbreite, Lü, Ablegen, Sicherheitsraum), et la suite d'une cellule
+//      « 1,50 m in Richtung / Nachbargleis 1 » n'est plus prise pour un en-tête ;
+//    · « [ ] mit / [X] ohne Reduzierung » de la Feste Absperrung ;
+//    · le numéro de chaque Abschnitt 1 (en-tête de page) et le Betra-Antrag de 1.4 ;
+//    · un km vide est « fehlt », plus « unsicher » ; le critère d'exclusion est
+//      lu en entier ; « Anlagen » de l'Abschnitt 3 s'arrête avant la signature ;
+//    · un Hinweis quand la durée de 1.4 dépasse « Außer Kraft ab ».
 // ============================================================
 import { KASTEN_AN } from "./siplaLesen.js";
 
@@ -62,6 +73,31 @@ function kopfLesen(seiten) {
     else if (!kopf.ausgabe && /Gültig ab: 16\.01\.2023/.test(t)) kopf.ausgabe = "2023";
   }
   return kopf;
+}
+
+/**
+ * Les numéros d'Abschnitt 1 de l'en-tête de page (« Abschnitt 1 Nr.: AAA; BBB »).
+ * Les pages d'un Abschnitt 1 ne portent que le sien ; les suivantes les portent
+ * tous, parfois coupés au bord : un morceau qui n'est que le début d'un autre
+ * numéro est écarté.
+ * @returns {{alle:string[], jeSeite:Object<number,string[]>}}
+ */
+export function abschnitt1Nummern(seiten) {
+  const jeSeite = {};
+  const roh = [];
+  for (const s of seiten || []) {
+    for (const z of s.zeilen || []) {
+      const m = String(z.text || "").match(/(?:^|\|\s*)Abschnitt 1 Nr\.:\s*(.+)$/);
+      if (!m) continue;
+      const teile = m[1].split(";").map((x) => x.trim()).filter((x) => /^[A-Za-z0-9-]{4,}$/.test(x));
+      jeSeite[s.nr] = teile;
+      for (const x of teile) if (!roh.includes(x)) roh.push(x);
+      break;
+    }
+  }
+  const ganz = (x) => !roh.some((y) => y !== x && y.startsWith(x));
+  for (const k of Object.keys(jeSeite)) jeSeite[k] = jeSeite[k].filter(ganz);
+  return { alle: roh.filter(ganz), jeSeite };
 }
 
 /** Le texte après un libellé, prolongé par les lignes suivantes jusqu'à `ende`. */
@@ -136,7 +172,20 @@ export function kmWerte(text) {
   return aus;
 }
 
-function gleisLesen(art, nr, zeilen, hinweise) {
+/** « [ ] mit / [X] ohne Reduzierung des seitlichen Gleisbereichs » → true (mit), false (ohne), null (rien ou les deux), "unklar". */
+export function faReduzierungLesen(zeilen) {
+  for (const z of zeilen || []) {
+    const m = String(z.text || "").match(/\[(X| |\?)\] mit \/ \[(X| |\?)\] ohne Reduzierung/);
+    if (!m) continue;
+    if (m[1] === "?" || m[2] === "?") return { wert: "unklar", seite: z.seite ?? null };
+    if (m[1] === "X" && m[2] === " ") return { wert: true, seite: z.seite ?? null };
+    if (m[1] === " " && m[2] === "X") return { wert: false, seite: z.seite ?? null };
+    return { wert: m[1] === "X" ? "unklar" : null, seite: z.seite ?? null };
+  }
+  return null;
+}
+
+function gleisLesen(art, nr, zeilen, hinweise, erweitert = false) {
   const kopfRe = art === "agl" ? /^Arbeitsgleis \(Freie Strecke[^:]*:\s*/ : /^Nachbargleis \(Freie Strecke[^:]*:\s*/;
   const g = {
     art, nr,
@@ -201,22 +250,70 @@ function gleisLesen(art, nr, zeilen, hinweise) {
     };
     g.zusatzIn214 = hat(an("im Abschnitt 2\\.14 sind zusätzliche"));
   }
+  if (erweitert) {
+    const r = faReduzierungLesen(zeilen);
+    if (r && typeof r.wert === "boolean") g.faMitReduzierung = r.wert;
+  }
   return g;
 }
 
 const SPALTE = /^(Arbeitsgleis|Nachbargleis) (\d+)$/;
+/** « 1,50 m in Richtung », la voie visée sur la même ligne ou sur la suivante. */
+const RICHTUNG_ZELLE = /^([\d.,]+)\s*m in Richtung(?:\s+(Arbeitsgleis|Nachbargleis) (\d+))?$/;
+/** Les rangées du tableau 2.9 que la lecture élargie ajoute (le libellé tient sur plusieurs lignes : la valeur peut être sur chacune). */
+const REIHEN_29_MEHR = Object.freeze({
+  lue: /^(Ausschluss von Lü-Sendungen|\(Berta, Cäsar, Dora\))/,
+  arbeitsbreite: /^Arbeitsbreite \(Agl\)/,
+  nebenGleis: /^(Bei Arbeiten neben dem Gleis|geringster Abstand zwischen|Arbeitsstelle und Gleismitte des|Ngl \[m\])/,
+  seitlich: /^Seitlicher Gleisbereich/,
+  gleisabstand: /^minimaler Gleisabstand/i,
+  sicherheitsraum: /^(Mindestabstand des|Sicherheitsraumes zur Gleismitte|\[m\] \(nur für Agl\))/,
+  ablegen: /^(Mindestabstand für das Ablegen|von Geräten, Baustoffen und|Bauteilen \[m\])/,
+});
+/** Rangée du tableau 2.9 → champ de la voie (un nombre de mètres). */
+export const FELDER_29 = Object.freeze({ gleisabstandM: "gleisabstand", seitlicherGleisbereichM: "seitlich", sicherheitsraumAbstandM: "sicherheitsraum", ablegenAbstandM: "ablegen", abstandNebenGleisM: "nebenGleis" });
+const meterZahl = (text) => (text == null ? null : zahl(String(text).replace(/\s*m$/, "")));
 
 /**
  * Un tableau à colonnes de voies (2.8, 2.9, 3.1) : pour chaque ligne dont le
  * libellé est connu, la valeur de chaque voie. L'en-tête de colonne peut se
  * répéter (suite du tableau sur la page suivante) : il fait foi à chaque fois.
  */
-function tabelleLesen(zeilen, reihen) {
+function tabelleLesen(zeilen, reihen, mehr = null) {
   const werte = {};
   let spalten = null;
+  // Lecture élargie : les cellules « 1,50 m in Richtung » de la ligne d'avant, qui attendent leur voie.
+  let offen = [];
+  const grenzeVon = () => (spalten && spalten.length > 1 ? Math.abs(spalten[1].xm - spalten[0].xm) / 2 : 90);
+  const naechste = (liste, xm) => liste.reduce((b, s) => (Math.abs(s.xm - xm) < Math.abs(b.xm - xm) ? s : b), liste[0]);
   for (const z of zeilen) {
     const zz = zellen(z);
     const kopf = zz.filter((c) => SPALTE.test(c.text));
+    if (mehr && kopf.length && kopf.length === zz.length && offen.length) {
+      // « 1,50 m in Richtung » puis « Nachbargleis 1 » : la suite de la cellule « Arbeitsbreite », pas un en-tête.
+      for (const c of kopf) {
+        const xm = (c.x0 + c.x1) / 2;
+        const o = naechste(offen, xm);
+        if (o.nach || Math.abs(o.xm - xm) > grenzeVon()) continue;
+        const m = c.text.match(SPALTE);
+        o.nach = (m[1] === "Arbeitsgleis" ? "agl" : "ngl") + m[2];
+        mehr.breiten.push({ von: o.von, nach: o.nach, m: o.m, seite: z.seite ?? null });
+      }
+      offen = [];
+      continue;
+    }
+    offen = [];
+    if (mehr && spalten) {
+      for (const c of zz) {
+        const m = c.text.match(RICHTUNG_ZELLE);
+        if (!m) continue;
+        const xm = (c.x0 + c.x1) / 2;
+        const von = naechste(spalten, xm);
+        if (Math.abs(von.xm - xm) > grenzeVon()) continue;
+        if (m[2]) mehr.breiten.push({ von: von.schluessel, nach: (m[2] === "Arbeitsgleis" ? "agl" : "ngl") + m[3], m: zahl(m[1]), seite: z.seite ?? null });
+        else offen.push({ von: von.schluessel, m: zahl(m[1]), xm });
+      }
+    }
     if (kopf.length && kopf.length === zz.length) {
       spalten = kopf.map((c) => { const m = c.text.match(SPALTE); return { schluessel: (m[1] === "Arbeitsgleis" ? "agl" : "ngl") + m[2], xm: (c.x0 + c.x1) / 2 }; });
       continue;
@@ -236,6 +333,8 @@ function tabelleLesen(zeilen, reihen) {
   return werte;
 }
 
+/** Ce qui suit « Anlagen: » de l'Abschnitt 3 sur le formulaire : la signature du responsable, puis l'Abschnitt 4. */
+const ANLAGEN_ENDE = /^(Für die Angaben im Abschnitt 3 verantwortlich|Angaben des für die Sicherungsplanung Verantwortlichen|\(OE\/Sicherungsunternehmen|\(\*\*\) elektronisch|gez\. |4\. )|U-ID:|\(Unterschrift\)/;
 const TEXT_KOPF = /^2\.(1[0-6]) /;
 const TEXT_FORTSETZUNG = [/^Gleisbereich werden angeordnet/, /^zusätzliche Warnsignalgeber auf Fahrzeugen/];
 
@@ -255,7 +354,8 @@ function texteLesen(zeilen) {
 
 /**
  * @param {Array} seiten  ce que rend siplaSeiten()
- * @param {{mitLesung?:boolean}} [wahl]  `mitLesung` (16.11.2026) : ajoute le
+ * @param {{mitLesung?:boolean, erweitert?:boolean}} [wahl]  `erweitert` (17.11.2026) : la lecture élargie
+ *   décrite en tête de fichier ; sans lui, rien ne change. `mitLesung` (16.11.2026) : ajoute le
  *   champ NEUF `lesung` (où chaque rubrique a été lue, avec quelle certitude,
  *   et la lecture plus profonde). Sans lui, le modèle est exactement celui
  *   d'avant — la saisie à la main (siplaManuell.js) refait ce modèle-là.
@@ -265,6 +365,7 @@ function texteLesen(zeilen) {
  */
 export function siplaModell(seiten, wahl = {}) {
   const hinweise = [];
+  const erweitert = Boolean(wahl && wahl.erweitert);
   const kopf = kopfLesen(seiten);
   if (!kopf.nummer) hinweise.push({ code: "kein_sicherungsplan" });
   if (kopf.nummer && !kopf.ausgabe) hinweise.push({ code: "ausgabe_unbekannt" });
@@ -305,6 +406,18 @@ export function siplaModell(seiten, wahl = {}) {
   stuecke.forEach((s, i) => { s.zeilen = zeilen.slice(s.ab, i + 1 < stuecke.length ? stuecke[i + 1].ab : zeilen.length); });
 
   const abschnitte1 = stuecke.filter((s) => s.art === "a1").map((s) => abschnitt1Lesen(s.zeilen));
+  if (erweitert) {
+    // Le numéro de chaque Abschnitt 1 : celui de l'en-tête de la page où il commence, s'il y est seul.
+    const nummern = abschnitt1Nummern(seiten);
+    if (nummern.alle.length) kopf.abschnitt1Nummern = nummern.alle;
+    stuecke.filter((s) => s.art === "a1").forEach((s, i) => {
+      const hier = nummern.jeSeite[s.zeilen[0].seite] || [];
+      if (hier.length === 1) abschnitte1[i].nr = hier[0];
+    });
+    // « Betra-Antrag 123456 » en 1.4 : la demande, pas la Betra — un champ à part, si toutes les citations s'accordent.
+    const antraege = [...new Set(abschnitte1.flatMap((a) => [...String((a && a.dauer) || "").matchAll(/Betra-?\s*[Aa]ntrag\s*(?:-?\s*Nr\.?)?\s*:?\s*(\d{5,})/g)].map((m) => m[1])))];
+    if (antraege.length === 1) [kopf.betraAntrag] = antraege;
+  }
   // L'en-tête « zu Betra Nr. » reste souvent vide alors que l'Abschnitt 1.4
   // nomme la Betra (« …, Betra F75 1332 26, Arbeiten an einzelnen Tagen ») :
   // elle est reprise de là si toutes les citations désignent le même numéro.
@@ -321,15 +434,16 @@ export function siplaModell(seiten, wahl = {}) {
   for (const s of stuecke) {
     if (s.art !== "agl" && s.art !== "ngl") continue;
     zaehler[s.art] += 1;
-    gleise.push(gleisLesen(s.art, zaehler[s.art], s.zeilen, hinweise));
+    gleise.push(gleisLesen(s.art, zaehler[s.art], s.zeilen, hinweise, erweitert));
   }
   const ganz = zeilen.map((z) => z.text);
   const keinArbeitsgleis = ganz.some((t) => /^Es ist kein Arbeitsgleis vorhanden/.test(t));
   const keinNachbargleis = ganz.some((t) => /^Es ist kein Nachbargleis vorhanden/.test(t));
 
   const von = (art) => stuecke.filter((s) => s.art === art).flatMap((s) => s.zeilen);
-  const t28 = tabelleLesen(von("t28"), { vzul: /^v\s*zul/i });
-  const t29 = tabelleLesen(von("t29"), { fahrten: /^Fahrten$/, v: /^Geschwindigkeit \[km\/h\]/ });
+  const mehr29 = erweitert ? { breiten: [] } : null;
+  const t28 = tabelleLesen(von("t28"), { vzul: /^v\s*zul/i }, erweitert ? { breiten: [] } : null);
+  const t29 = tabelleLesen(von("t29"), { fahrten: /^Fahrten$/, v: /^Geschwindigkeit \[km\/h\]/, ...(erweitert ? REIHEN_29_MEHR : {}) }, mehr29);
   // Les km de l'Arbeitsstelle, s'ils sont les mêmes dans tous les Abschnitte 1 qui en portent.
   const a1Alle = (abschnitte1 || []).filter((a) => a && a.kmVon != null && a.kmBis != null);
   const a1Km = a1Alle.length && a1Alle.every((a) => a.kmVon === a1Alle[0].kmVon && a.kmBis === a1Alle[0].kmBis) ? a1Alle[0] : null;
@@ -339,6 +453,21 @@ export function siplaModell(seiten, wahl = {}) {
     g.vArbeitKmh = zahl(t29[k] && t29[k].v);
     const f = t29[k] && t29[k].fahrten;
     g.fahrten = f == null ? null : /^Ja/.test(f) ? true : /^Nein/.test(f) ? false : null;
+    if (erweitert) {
+      // Le reste du tableau 2.9 : un champ ne naît que si un nombre a été lu.
+      const r = t29[k] || {};
+      for (const [feldName, reihe] of Object.entries(FELDER_29)) {
+        const w = meterZahl(r[reihe]);
+        if (w != null) g[feldName] = w;
+      }
+      if (r.lue != null && /^(Ja|Nein)\b/.test(r.lue)) g.lueAusgeschlossen = /^Ja\b/.test(r.lue);
+      // L'Arbeitsbreite : écrite dans la colonne de l'Arbeitsgleis, « en direction » d'une autre voie.
+      const breiten = mehr29.breiten.filter((b) => b.von === k && b.m != null);
+      if (breiten.length) g.arbeitsbreiten = breiten.map((b) => ({ m: b.m, richtung: b.nach }));
+      else if (r.arbeitsbreite != null && String(r.arbeitsbreite).trim()) g.arbeitsbreiteText = String(r.arbeitsbreite).trim();
+      const hin = mehr29.breiten.filter((b) => b.nach === k && b.m != null).map((b) => b.m);
+      if (hin.length) g.arbeitsbreiteM = Math.max(...hin);
+    }
     if (g.massnahme === 5 && g.vArbeitKmh == null) hinweise.push({ code: "geschwindigkeit_2_9_fehlt", gleis: k });
     // Un ARBEITSGLEIS circulé dont le bloc décrit la « Lage der Arbeitsstelle »
     // par une aiguille ou des signaux (« Weiche 702 »), sans km : l'Arbeitsstelle
@@ -361,7 +490,7 @@ export function siplaModell(seiten, wahl = {}) {
     sperrung: /^Sperrung$/, festeAbsperrung: /^Feste Absperrung$/, raeumzeit: /^Räumzeit \[s\]/,
     zuschlag: /^Sicherheitszuschlag \[s\]/, frist: /^Sicherheitsfrist \[s\]/, annaeherungsstrecke: /^Annäherungsstrecke \[m\]/,
     signal: /^(Ro 5|Wa 2)\b/, arbeitsunterbrechung: /^Arbeitsunterbrechung$/,
-  }) : null;
+  }, erweitert ? { breiten: [] } : null) : null;
 
   const a3 = von("a3");
   const abschnitt3 = a3.length ? {
@@ -369,7 +498,8 @@ export function siplaModell(seiten, wahl = {}) {
     "3.2": feld(a3, /^3\.2 Folgende Fahrzeuge werden mit Warnsignalgeber ausgestattet:/, /^3\.3 /),
     "3.4": feld(a3, /^3\.4 Festlegen des Sicherheitsraums \(Austrittseite\):/, /^3\.5 /),
     "3.5": feld(a3, /^der ATWS-Signalgeber \(Planung beifügen\):/, /^3\.6 /),
-    anlagen: feld(a3, /^Anlagen:/, /^$/),
+    // « Anlagen » s'arrête avant le bloc de signature (société, nom, téléphone) qui suit sur le formulaire.
+    anlagen: feld(a3, /^Anlagen:/, erweitert ? ANLAGEN_ENDE : /^$/),
   } : null;
 
   const ergebnis = {
@@ -377,7 +507,7 @@ export function siplaModell(seiten, wahl = {}) {
     sicherungsunternehmen: k23.length > 1 ? k23[1].text : null,
     texte, tabelle31, abschnitt3, anlagen, hinweise,
   };
-  if (wahl && wahl.mitLesung) ergebnis.lesung = lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis });
+  if (wahl && wahl.mitLesung) ergebnis.lesung = lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis, erweitert, mehr29 });
   return ergebnis;
 }
 
@@ -449,21 +579,34 @@ function spaltenGrenze(kopf) {
 
 /** La colonne « Ausschlusskriterium » d'un bloc de voie : chaque case de la
  *  colonne de droite appartient à la dernière mesure numérotée au-dessus. */
-function ausschlussLesen(zeilen) {
+function ausschlussLesen(zeilen, erweitert = false) {
   const kopf = zeilen.find((z) => KOPF_AUSSCHLUSS.test(z.text));
   const grenze = spaltenGrenze(kopf);
   if (grenze == null) return { gelesen: false, angekreuzt: [], unklar: [] };
   const a = { gelesen: true, angekreuzt: [], unklar: [] };
   let massnahme = null;
+  // Lecture élargie : le critère tient sur plusieurs lignes ; les lignes sans case de la colonne de
+  // droite prolongent le dernier critère, jusqu'à la case suivante ou la mesure suivante.
+  let letzter = null;
   for (const z of zeilen.slice(zeilen.indexOf(kopf) + 1)) {
     const m = z.text.match(/^([1-8]) (\[|Absperrposten|Sicherungsposten)/);
     if (m) massnahme = Number(m[1]);
     if (massnahme == null) continue;
-    for (const k of kaestchenDerZeile(z)) {
+    const kaesten = kaestchenDerZeile(z);
+    if (erweitert) {
+      if (kaesten.some((k) => k.x >= grenze)) letzter = null;
+      else if (m) letzter = null;
+      else if (letzter) {
+        const mehr = (z.teile || []).filter((t) => t.x0 >= grenze).map((t) => String(t.text || "").trim()).filter(Boolean).join(" ");
+        if (mehr) letzter.kriterium = `${letzter.kriterium || ""} ${mehr}`.trim();
+      }
+    }
+    for (const k of kaesten) {
       if (k.x < grenze) continue;
       // Les cases « gelegentlich » (2.2) partagent la colonne : ce ne sont pas des critères.
-      if (GELEGENTLICH.test(k.text)) continue;
+      if (GELEGENTLICH.test(k.text)) { letzter = null; continue; }
       const eintrag = { massnahme, kriterium: k.text || null, seite: z.seite ?? null };
+      if (erweitert) letzter = eintrag;
       // « persönliche Warnung (derzeit nicht zugelassen) » : cochée sur tous les plans lus (53 sur 53).
       if (/persönliche Warnung/.test(k.text)) eintrag.immer = true;
       if (k.an === true) a.angekreuzt.push(eintrag);
@@ -479,7 +622,17 @@ export function betriebsstellenLesen(name) {
   return m ? { streckeNr: m[1] || null, von: m[2], nach: m[3] } : null;
 }
 
-function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis }) {
+const zeitWert = (z) => { const m = z && String(z.datum || "").match(/^(\d\d)\.(\d\d)\.(\d{4})$/); return m ? `${m[3]}${m[2]}${m[1]}${String(z.uhrzeit || "00:00").replace(":", "")}` : null; };
+const zeitWort = (z) => `${z.datum}${z.uhrzeit ? ` ${z.uhrzeit} Uhr` : ""}`;
+/** La dernière fin d'une « Dauer der Arbeiten » qui dépasse « Außer Kraft ab » ; sinon null. */
+function nachAusserKraft(dauer, ausserKraft) {
+  const grenze = zeitWert(ausserKraft);
+  if (!grenze || !dauer || !dauer.zeiten) return null;
+  const spaet = dauer.zeiten.map((x) => x.bis).filter((b) => zeitWert(b) != null && zeitWert(b) > grenze).sort((x, y) => (zeitWert(x) < zeitWert(y) ? 1 : -1));
+  return spaet.length ? { bis: zeitWort(spaet[0]), ausserKraft: zeitWort(ausserKraft) } : null;
+}
+
+function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis, erweitert = false, mehr29 = null }) {
   const felder = {};
   const hinweise = [];
   const seiteVon = (liste, re) => { const z = (liste || []).find((x) => re.test(x.text)); return z ? z.seite ?? null : null; };
@@ -493,14 +646,25 @@ function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis }) {
   setze("kopf.inKraft", kopf.inKraft, seiteVon(erste, /^In Kraft ab/), seiteVon(erste, /^In Kraft ab/) != null && !kopf.inKraft);
   setze("kopf.ausserKraft", kopf.ausserKraft, seiteVon(erste, /^Außer Kraft ab/), seiteVon(erste, /^Außer Kraft ab/) != null && !kopf.ausserKraft);
   setze("kopf.ausgabe", kopf.ausgabe, kopf.ausgabe ? 1 : null);
+  if (erweitert && kopf.betraAntrag) setze("kopf.betraAntrag", kopf.betraAntrag, seiteVon(zeilen, /Betra-?\s*[Aa]ntrag/));
 
   const abschnitte1 = [];
   stuecke.filter((s) => s.art === "a1").forEach((s, i) => {
     const a = ergebnis.abschnitte1[i];
     const p = `abschnitte1.${i}`;
     const hatKm = seiteVon(s.zeilen, /^von km/);
-    setze(`${p}.kmVon`, a.kmVon, hatKm, hatKm != null && a.kmVon == null);
-    setze(`${p}.kmBis`, a.kmBis, hatKm, hatKm != null && a.kmBis == null);
+    if (erweitert) {
+      // Un km vide manque (« fehlt ») ; il n'est douteux que si la case porte un texte qui n'est pas un nombre.
+      const kmZeile = s.zeilen.find((z) => /^von km/.test(z.text));
+      const roh = kmZeile ? kmZeile.text.match(/^von km:?\s*(.*?)\s*\|?\s*bis km:?\s*(.*)$/) : null;
+      const text = (i2) => (roh ? roh[i2].replace(/^\|\s*/, "").trim() : "");
+      setze(`${p}.kmVon`, a.kmVon, hatKm, a.kmVon == null && text(1) !== "");
+      setze(`${p}.kmBis`, a.kmBis, hatKm, a.kmBis == null && text(2) !== "");
+      if (a.nr) setze(`${p}.nr`, a.nr, s.zeilen[0].seite);
+    } else {
+      setze(`${p}.kmVon`, a.kmVon, hatKm, hatKm != null && a.kmVon == null);
+      setze(`${p}.kmBis`, a.kmBis, hatKm, hatKm != null && a.kmBis == null);
+    }
     const artZeile = seiteVon(s.zeilen, /^Art der Arbeitsstelle/);
     setze(`${p}.art`, a.art, artZeile, s.zeilen.some((z) => /^Art der Arbeitsstelle/.test(z.text)) && s.zeilen.some((z) => UNKLAR_TEXT.test(z.text) && /Arbeitsstelle/.test(z.text)));
     setze(`${p}.laengeM`, a.laengeM, seiteVon(s.zeilen, /Länge (der Arbeitsstelle|des wandernden)/) ?? artZeile, a.art === "punktuell" && a.laengeM == null && a.punkte.length > 1);
@@ -515,6 +679,8 @@ function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis }) {
     const dauer = zeitraeumeLesen(a.dauer);
     setze(`${p}.dauer`, a.dauer, dauerSeite, dauerSeite != null && (!dauer || !dauer.zeiten.length));
     if (dauerSeite != null && (!dauer || !dauer.zeiten.length)) hinweise.push({ code: dauer ? "lesung_dauer_nicht_lesbar" : "lesung_dauer_leer", abschnitt: i + 1 });
+    const zuSpaet = erweitert ? nachAusserKraft(dauer, kopf.ausserKraft) : null;
+    if (zuSpaet) hinweise.push({ code: "lesung_dauer_nach_ausserkraft", abschnitt: i + 1, ...zuSpaet });
     abschnitte1.push({ dauer });
   });
 
@@ -528,7 +694,7 @@ function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis }) {
     const g = ergebnis.gleise.find((x) => `${x.art}${x.nr}` === k);
     if (!g) continue;
     const p = `gleise.${k}`;
-    const ausschluss = ausschlussLesen(s.zeilen);
+    const ausschluss = ausschlussLesen(s.zeilen, erweitert);
     // Une case douteuse dans la colonne des mesures rend la mesure douteuse.
     const grenze = spaltenGrenze(s.zeilen.find((z) => KOPF_AUSSCHLUSS.test(z.text))) ?? Infinity;
     const massnahmeUnklar = s.zeilen.some((z) => /^[1-8] /.test(z.text) || /Absperrposten/.test(z.text) ? kaestchenDerZeile(z).some((kk) => kk.an == null && kk.x < grenze) : false);
@@ -560,6 +726,28 @@ function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis }) {
       dauer = zeitraeumeLesen(teile.filter(Boolean).join(" "));
       setze(`${p}.dauer`, dauer && dauer.zeiten.length ? dauer.text : null, s.zeilen[di].seite, Boolean(dauer) && !dauer.zeiten.length);
       if (!dauer || !dauer.zeiten.length) hinweise.push({ code: dauer ? "lesung_dauer_nicht_lesbar" : "lesung_dauer_leer", gleis: k });
+      const zuSpaet = erweitert ? nachAusserKraft(dauer, kopf.ausserKraft) : null;
+      if (zuSpaet) hinweise.push({ code: "lesung_dauer_nach_ausserkraft", gleis: k, ...zuSpaet });
+    }
+    if (erweitert) {
+      // Le reste du tableau 2.9 : la page de la rangée ; « entfällt » est lu sûrement, tout autre texte sans nombre est douteux.
+      for (const [feldName, reihe] of Object.entries(FELDER_29)) {
+        const roh = roh29[reihe];
+        const seite = tabSeite("t29", REIHEN_29_MEHR[reihe]);
+        // Une case vide ne compte que là où le formulaire l'attend : Gleisabstand et Gleisbereich d'un Nachbargleis.
+        const erwartet = g.art === "ngl" && (feldName === "gleisabstandM" || feldName === "seitlicherGleisbereichM");
+        if (seite == null || (roh == null && !erwartet)) continue;
+        if (roh != null && g[feldName] == null && /^(entfällt|-|–|—)$/i.test(String(roh).trim())) continue;
+        setze(`${p}.${feldName}`, g[feldName] ?? null, seite, roh != null && g[feldName] == null);
+      }
+      if (roh29.lue != null) setze(`${p}.lueAusgeschlossen`, g.lueAusgeschlossen ?? null, tabSeite("t29", REIHEN_29_MEHR.lue), g.lueAusgeschlossen == null);
+      if (g.arbeitsbreiteM != null) {
+        const b = ((mehr29 && mehr29.breiten) || []).find((x) => x.nach === k);
+        setze(`${p}.arbeitsbreiteM`, g.arbeitsbreiteM, (b && b.seite) ?? tabSeite("t29", REIHEN_29_MEHR.arbeitsbreite));
+      }
+      // « mit / ohne Reduzierung » : ne compte que si la Feste Absperrung est la mesure de la voie.
+      const red = faReduzierungLesen(s.zeilen);
+      if (red && s.art === "ngl" && (g.massnahme === 2 || g.massnahme === 3)) setze(`${p}.faMitReduzierung`, typeof red.wert === "boolean" ? red.wert : null, red.seite, red.wert === "unklar");
     }
     if (ausschluss.unklar.length) hinweise.push({ code: "lesung_ausschluss_unklar", gleis: k, anzahl: ausschluss.unklar.length });
     // La hiérarchie du Vordruck : une mesure de rang plus bas ne se choisit
