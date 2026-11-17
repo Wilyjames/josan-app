@@ -51,8 +51,8 @@ describe("MA-DESIGN-2c · émoticônes de Plan et Stunden dans le composant de l
   it("① aucune émoticône nue dans Plan.jsx ni Stunden.jsx", () => {
     // le jeu exact des émoticônes de la maquette dans Plan (⚠ et ✋ des boutons PSA : icône au trait seule, C/A 16:11Z)
     const jeu = new Set([...PLAN.matchAll(/<Emo z=(?:"([^"]+)"|\{[^}]*"([^"]+)" : "([^"]+)"\})/g)].flatMap((m) => m.slice(1).filter(Boolean)));
-    expect([...jeu].sort()).toEqual(["⏰", "⏳", "⭐", "🏁", "🔒", "🔔", "🔕", "🔴", "🕒", "🕓", "📍", "📝", "🚗", "🟢"].sort());
-    expect(PLAN.split("<Emo z=").length - 1).toBe(24);   // compte exact (était ≥ 25 avant ⚠ / ✋, retirés sur décision)
+    expect([...jeu].sort()).toEqual(["⏰", "⏳", "⭐", "🔒", "🔔", "🔕", "🔴", "🕒", "🕓", "📍", "📝", "🚗", "🟢"].sort());   // HF11 (17.11.2026, propriétaire) : 🏁 retiré — le statut du jour (Unterwegs / Vor Ort / Feierabend) porte des icônes au trait ; 🚗 et 🟢 restent ailleurs dans Plan
+    expect(PLAN.split("<Emo z=").length - 1).toBe(21);   // compte exact (était ≥ 25 avant ⚠ / ✋, retirés sur décision ; 24 avant HF11 : les trois émoticônes du statut du jour)
     expect(nackt(PLAN)).toEqual([]);
     expect(nackt(STUNDEN)).toEqual([]);
   });
