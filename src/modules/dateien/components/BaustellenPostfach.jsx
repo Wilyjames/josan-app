@@ -27,7 +27,7 @@ import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
 import { DROLE_LABEL, schreibRechteAktuell, darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { lnPostfachDatei, lnPapierErhaltenDarf, lnPapierOhnePlantagGilt, lnPapierOhnePlantagAblegen, LN_PAPIER_OHNE_PLANTAG, LN_PAPIER_SCHON_ERFASST } from "../../../lib/lnPapier.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
-import DateiVorschau from "../../../components/DateiVorschau.jsx"; import LnDateiVorschau from "../../ln/components/LnDrehAnsicht.jsx";   // HF22 : outil « LN drehen » (clé ln:drehen)
+import LnDateiVorschau from "../../ln/components/LnDrehAnsicht.jsx";   // HF22 : outil « LN drehen » (clé ln:drehen)
 import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
