@@ -126,13 +126,22 @@ export function arbeitstageWechsel(ma, neu, ab) {
   const alt = arbeitstageNormalisieren(ma && ma.arbeitstage);
   const nach = arbeitstageNormalisieren(neu);
   const t = tagIso(ab);
-  const patch = { arbeitstage: nach || undefined };
+  const patch = { arbeitstage: nach };
   if (!t) return patch;
   const d = new Date(t + "T12:00:00");
   d.setDate(d.getDate() - 1);
   const bis = tagIso(d);
   const garde = verlaufVon(ma).filter((e) => e.bis < bis);
-  return { ...patch, arbeitstageVerlauf: alt ? [...garde, { bis, arbeitstage: alt }] : garde };
+  //  PREMIÈRE SAISIE SUR UNE FICHE QUI N'AVAIT RIEN (M5, jxcx) : le Verlauf
+  //  garde **lun–ven** jusqu'à la veille. C'est ce que cette fiche décomptait
+  //  jusque-là — sans cette ligne, une case cochée aujourd'hui changerait un
+  //  mois passé, clos ou déjà parti en DATEV.
+  //  DEUX CHANGEMENTS DANS LE MÊME MOIS : la borne de ce mois-ci est DÉJÀ
+  //  posée, et elle tient. La réécrire figerait les jours d'hier (déjà
+  //  remplacés ce mois-ci) à la place de ceux que le mois passé a vraiment
+  //  connus — un mois passé ne change jamais.
+  const schon = verlaufVon(ma).find((e) => e.bis === bis);
+  return { ...patch, arbeitstageVerlauf: [...garde, schon || { bis, arbeitstage: alt || ARBEITSTAGE_STANDARD }] };
 }
 
 // ------------------------------------------------------------

@@ -18,7 +18,8 @@ import { URLAUB_REGEL_SCHALTER } from "../../../lib/urlaubRegel.js";
 import { URLAUB_REGEL_TAGE_SCHALTER } from "../../../lib/arbeitstage.js";
 import {
   EINHEIT_LUN_VEN, EINHEIT_PERSON, GRUND_ANSPRUCH_SAISI, GRUND_KEINE_LISTE, GRUND_OK, GRUND_SCHON,
-  eintragNeuZaehlen, kontoEinheit, kontoFolgtPerson, kontoLeer, kontoMessen, kontoUmstellen, umstellungMessen,
+  eintragNeuZaehlen, eintragAltZaehlen, kontoEinheit, kontoFolgtPerson, kontoLeer, kontoMessen, kontoUmstellen, umstellungMessen,
+  GRUND_UNSTIMMIG,
 } from "../urlaubEinheit.js";
 
 //  Lundi, mardi, mercredi.
@@ -135,5 +136,90 @@ describe("P1 P54 (d2) · la CONVERSION, pure et idempotente", () => {
     expect(k.uebertrag).toBe(2);
     expect(k.anspruchAm).toBe("2026-03-01");
     expect(k.gebuchteAntraege.a1.tageListe, "le procès-verbal des demandes n'est pas réécrit").toEqual(SEMAINE);
+  });
+});
+
+// ------------------------------------------------------------
+//  ㉘ L'ANNÉE DU COMPTE ET LE COMPTE MIXTE (M5 b46b, sondes de paiea39-r).
+//
+//  Trois défauts prouvés sur la première version de la mesure, et ils allaient
+//  tous les trois dans le sens DÉFAVORABLE à la personne :
+//   2a — une demande d'une année CLOSE était recomptée, et son écart retombait
+//        sur le solde de l'année en cours ;
+//   2b — une demande à cheval sur le 31.12 comptait aussi ses jours de janvier,
+//        qui attendent pourtant dans `genommenJahre` de l'année suivante ;
+//   2c — le recompte REMPLAÇAIT `genommen`, et effaçait donc en silence ce qui
+//        avait été saisi à la main ou posé sans demande datée.
+//
+//  La formule retenue : neu = alt − (les jours datés de l'année du compte, tels
+//  qu'ils ont été réservés) + (les mêmes jours, en jours de la personne).
+//  Un seul filtre d'année règle 2a et 2b.
+// ------------------------------------------------------------
+describe("P1 P54 (d2) · ㉘ l'année du compte, et le compte mixte", () => {
+  it("2a · une demande d'une année CLOSE ne se recompte pas", () => {
+    //  Le compte est celui de 2026 ; la demande est de décembre 2025.
+    const k = { jahr: 2026, anspruch: "", genommen: 4, uebertrag: 0,
+      gebuchteAntraege: { vieux: { tage: 4, tageListe: ["2025-12-01", "2025-12-02", "2025-12-03", "2025-12-04"] } } };
+    const m = kontoMessen(k, MA);
+    expect(m.datiert, "rien de daté ne tombe dans l'année du compte").toBe(0);
+    expect(m.neu, "le solde de 2026 ne bouge pas d'un jour").toBe(4);
+    expect(m.abweichung).toBe(0);
+  });
+
+  it("2b · une demande à cheval sur le 31.12 ne compte que ses jours de l'année du compte", () => {
+    //  Lun 28.12.2026 → ven 01.01.2027. Les jours de janvier attendent dans
+    //  `genommenJahre[2027]` et ne regardent pas ce compte-ci.
+    const k = { jahr: 2026, anspruch: "", genommen: 3, uebertrag: 0, genommenJahre: { 2027: 1 },
+      gebuchteAntraege: { pont: { tage: 4, tageListe: ["2026-12-28", "2026-12-29", "2026-12-30", "2027-01-01"] } } };
+    const m = kontoMessen(k, MA);
+    expect(m.datiert, "trois jours de 2026, pas quatre").toBe(3);
+    //  28, 29, 30 déc. 2026 = lundi, mardi, mercredi : tous travaillés par MA.
+    expect(m.neu, "et le recompte ne touche que ces trois-là").toBe(3);
+    expect(kontoUmstellen(k, MA, "2026-11-17T06:00:00Z").genommenJahre, "l'année suivante est intacte").toEqual({ 2027: 1 });
+  });
+
+  it("2c · le compte MIXTE garde sa part non datée — elle n'est pas effacée", () => {
+    //  5 jours au compte : la semaine datée (5 lun–ven) plus 3 jours saisis à
+    //  la main ; MA n'en travaille que trois.
+    const k = konto({ genommen: 8 });
+    const m = kontoMessen(k, MA);
+    expect(m.datiert, "ce que la demande datée a coûté").toBe(5);
+    expect(m.neu, "8 − 5 + 3 : les trois jours saisis à la main restent").toBe(6);
+    expect(m.abweichung).toBe(-2);
+    expect(kontoUmstellen(k, MA, "2026-11-17T06:00:00Z").genommen).toBe(6);
+  });
+
+  it("2c · un compte INCOHÉRENT n'est pas converti, et il se voit", () => {
+    //  Le solde est plus petit que ce que ses propres demandes datées ont
+    //  coûté : on ne devine pas d'où vient la différence.
+    const k = konto({ genommen: 2 });
+    const m = kontoMessen(k, MA);
+    expect(m.umstellbar).toBe(false);
+    expect(m.grund).toBe(GRUND_UNSTIMMIG);
+    expect(m.neu, "rien n'est proposé").toBe(2);
+    expect(kontoUmstellen(k, MA, "2026-11-17T06:00:00Z"), "et rien n'est écrit").toBe(null);
+    expect(umstellungMessen({ mitarbeiter: [MA], urlaubKonto: { "ma-1": k } }).unstimmig, "la mesure le compte à part").toBe(1);
+  });
+
+  it("le coût d'une entrée se lit comme elle a été réservée — demi-journées comprises", () => {
+    expect(eintragAltZaehlen({ tageListe: SEMAINE }, 2026)).toBe(5);
+    expect(eintragAltZaehlen({ tageListe: SEMAINE, halb: true }, 2026)).toBe(2.5);
+    expect(eintragAltZaehlen({ tageListe: SEMAINE }, 2027), "une autre année : rien").toBe(0);
+    expect(eintragAltZaehlen({ tage: 3 }, 2026), "sans liste, rien à lire").toBe(null);
+    expect(eintragNeuZaehlen({ tageListe: SEMAINE, halb: true }, MA, 2026), "trois jours travaillés, à demi").toBe(1.5);
+  });
+
+  it("2d · LE SAMEDI DES ANCIENNES DEMANDES : le recompte est un MINORANT, et c'est voulu", () => {
+    //  Une ancienne demande n'a jamais pu contenir de samedi — la porte d'hier
+    //  le refusait. Le recompte ne peut donc pas en trouver : il rend au plus
+    //  ce qui a été réservé, jamais plus. L'écart est FAVORABLE à la personne,
+    //  et M5 a tranché : pas de correction (b46b, 2d). Écrit ici pour que
+    //  personne ne le reprenne pour un défaut.
+    const SA = { jahr: 2026, anspruch: "", genommen: 5, uebertrag: 0,
+      gebuchteAntraege: { a1: { tage: 5, tageListe: SEMAINE } } };
+    const MA_SA = { ...MA, arbeitstage: [2, 6] };   // mardi et samedi
+    const m = kontoMessen(SA, MA_SA);
+    expect(m.neu, "un seul jour de cette semaine est travaillé : le mardi").toBe(1);
+    expect(m.neu <= m.alt, "jamais plus que ce qui a été réservé").toBe(true);
   });
 });
