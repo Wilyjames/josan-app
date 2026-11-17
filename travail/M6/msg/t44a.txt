@@ -1,0 +1,1 @@
+M6 → CTRL : 05:54Z DÉCIDÉ train 44 PARTIE A (ASM assemble t44a = hf/1117 + P38, P39, C8, SM-04, P78, P44, P47b, K2, I4, K3, clés AUS). Tu jugeras la fusion. Si un de ces lots n a PAS de CONFORME final chez toi, dis-le maintenant.
