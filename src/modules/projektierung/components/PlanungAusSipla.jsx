@@ -18,6 +18,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { Zeichen } from "./Zeichen.jsx";
 import { C } from "../../../styles.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { logEreignis } from "../../../lib/verlauf.js";
@@ -104,7 +105,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
               <summary>
                 <b className="tnum">{TAGE[s.tag]} {datumDe(s.datum)}</b>{" "}<span className="tnum">{s.uhrzeit || "—"}</span>{" "}<span className="pj-schicht-ort">{s.baustelle}</span>{" "}
                 <span className={s.vergangen && s.urteil === "entspricht" ? "kf-chip grau" : URTEIL_CHIP[s.urteil] || "kf-chip grau"}>{tt(s.entfaellt ? "entfällt" : s.vergangen ? `vergangen · ${s.urteil === "abweichung" ? "Abweichung" : s.urteil === "entspricht" ? "Personal und Material nicht mehr geprüft" : "offen"}` : s.urteil === "abweichung" ? `${s.zaehler.abweichungen} ${s.zaehler.abweichungen === 1 ? "Abweichung" : "Abweichungen"}` : s.urteil === "entspricht" ? "entspricht" : "offen")}</span>
-                {oeffneZiel && s.ziel && <>{" "}<button type="button" className="linkbtn no-print" data-anker="projektierung-planung-schicht-oeffnen" onClick={(e) => { e.preventDefault(); oeffneZiel(s.ziel); }}>{tt("Schicht öffnen")}</button></>}
+                {oeffneZiel && s.ziel && <>{" "}<button type="button" className="pj-knopf klein no-print" data-anker="projektierung-planung-schicht-oeffnen" onClick={(e) => { e.preventDefault(); oeffneZiel(s.ziel); }}>{tt("Schicht öffnen")}</button></>}
               </summary>
               <KontrolleBlock kontrolle={s} mitOk={false} />
             </details>))}
@@ -113,7 +114,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
           <label className="pj-anlegen-datum">{tt("Neue Schicht aus dem Sicherungsplan")}
             <input className="inp" type="date" value={datum} min={g ? g.von : undefined} max={g ? g.bis : undefined} onChange={(e) => { setDatum(e.target.value); setMeldung(null); }} /></label>
           <div>
-            <button type="button" className="btn-prim" data-anker="projektierung-planung-anlegen-knopf" disabled={laeuft || !darf || beispiel} onClick={anlegen}>{tt("Schicht im Wochenplan anlegen")}</button>
+            <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-planung-anlegen-knopf" disabled={laeuft || !darf || beispiel} onClick={anlegen}><Zeichen art="plus" />{tt("Schicht im Wochenplan anlegen")}</button>
             <div className="fns">{tt("Angelegt werden SiPla, Betra, Art der Arbeit, Unterlagen, Ort und Kilometer sowie die Uhrzeit, wenn Abschnitt 1.4 sie eindeutig nennt. Personal wird nicht gesetzt.")}</div>
             {!darf && <div className="fns">{tt(kontrolleSatz({ code: beispiel ? "anlegen_beispiel" : "anlegen_kein_recht" }))}</div>}
           </div>

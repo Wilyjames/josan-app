@@ -36,12 +36,12 @@ export function verbindungen({ schichten = 0, geprueft = false } = {}) {
       satz: "Eine Schicht entsteht aus dem Sicherungsplan. Jede Schicht, die ihn nennt, wird gegen ihn geprüft; das Ergebnis steht auch in der Schicht selbst." },
     { id: "material", titel: "Material", seg: "bedarf", knopf: "Material in die Schichten schreiben",
       satz: "Der Materialbedarf der Projektierung wird in die Schichten des Wochenplans geschrieben. Die Kontrolle vergleicht danach, was eingetragen ist." },
-    { id: "personal", titel: "Personal und Qualifikationen",
+    { id: "personal", titel: "Personal und Qualifikationen", seg: "personal", knopf: "Personal je Schicht ansehen",
       satz: "Die Nachweise des gesetzten Personals kommen aus dem Qualifikationsregister. Fehlt ein gültiger Nachweis, meldet die Kontrolle eine Abweichung." },
-    { id: "dokumente", titel: "Dokumente des Hauses",
+    { id: "dokumente", titel: "Dokumente des Hauses", ziel: { view: "datencenter" }, knopf: "Datencenter öffnen",
       stand: geprueft ? "" : "erst nach der Planprüfung",
       satz: "Das ausgegebene Dossier wird im Dokumentenregister abgelegt und hängt an den Schichten, die den Plan nennen." },
-    { id: "erinnerungen", titel: "Benachrichtigungen",
+    { id: "erinnerungen", titel: "Benachrichtigungen", ziel: { view: "lage" }, knopf: "Lage öffnen",
       satz: "Die Disposition wird erinnert, wenn eine Schicht einen Plan ohne geprüfte Projektierung nennt, wenn ein Dossier auf die Planprüfung wartet oder ein Plan abläuft." },
     { id: "verlauf", titel: "Protokoll", seg: "dossier", knopf: "Verlauf des Dossiers",
       satz: "Jeder Schritt am Dossier und jede aus dem Plan angelegte Schicht steht mit Name und Zeit im Protokoll." },
@@ -112,3 +112,14 @@ export function personalMaterial(bedarf) {
 /** Le mot de l'état de CE QUI SORT (ausgabeStatus.js), pour l'écran. */
 export const STAND_WORT = Object.freeze({ entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", vollstaendig: "Planung abgeschlossen", geprueft: "geprüft", exportiert: "geprüft und ausgegeben" });
 export const standWort = (status) => STAND_WORT[status] || STAND_WORT.entwurf;
+
+/**
+ * Le dernier dossier ouvert, retenu le temps de la session du navigateur : après un détour par
+ * le Wochenplan (« Wochenplan öffnen »), le module se rouvre sur lui et non sur la liste.
+ * Seul l'identifiant est gardé ; « Alle Projektierungen » l'efface.
+ */
+const OFFEN_SCHLUESSEL = "projektierung:offen";
+export const letzteProjektierung = Object.freeze({
+  merken(id) { try { if (id) globalThis.sessionStorage.setItem(OFFEN_SCHLUESSEL, String(id)); else globalThis.sessionStorage.removeItem(OFFEN_SCHLUESSEL); } catch { /* sans stockage : la liste s'ouvre, comme avant */ } },
+  lesen() { try { return globalThis.sessionStorage.getItem(OFFEN_SCHLUESSEL) || null; } catch { return null; } },
+});

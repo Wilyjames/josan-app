@@ -35,7 +35,6 @@
 /* ── Le fil d'une fonction ouverte : retour au répertoire, retour au résultat ── */
 .pj .pj-pfad { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 16px 24px 0; padding: 0 2px; }
 .pj .pj-pfad-titel { flex: 1 1 auto; font-size: 17px; font-weight: 600; color: var(--pj-tinte); }
-.pj .pj-pfad .linkbtn { margin: 0; white-space: nowrap; }
 
 /* ── Les blocs : une carte calme, un titre sobre, pas d'icône de fantaisie ── */
 .pj .sec { margin: 16px 24px 0; padding: 20px 22px; border-radius: 14px; box-shadow: 0 1px 2px rgba(26, 39, 56, .06), 0 0 0 1px var(--pj-linie); background: var(--pj-flaeche); gap: 14px; }
@@ -43,7 +42,7 @@
 .pj .sec-h { gap: 12px; padding: 0 0 12px !important; margin: 0; background: none !important; border-bottom: 1px solid var(--pj-linie); }
 .pj .sec-t { padding: 0; text-shadow: none; text-transform: uppercase; font-size: 12px; letter-spacing: .09em; font-weight: 600; color: var(--pj-tinte); }
 .pj .sec-b { display: flex; flex-direction: column; gap: 12px; padding: 0 !important; max-height: none; overflow: visible; }
-.pj .hint { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; color: var(--pj-leise); font-size: 13px; line-height: 1.5; }
+.pj .hint { background: none !important; border: 0; border-radius: 0; padding: 0; margin: 0; color: var(--pj-leise); font-size: 13px; line-height: 1.5; }
 .pj .card { box-shadow: 0 0 0 1px var(--pj-linie); border-radius: 12px; }
 
 /* ── Aucune pastille : un point de couleur, un mot ── */
@@ -111,11 +110,10 @@
 .pj .pj-klaeren-fehler { font-size: 12.5px; font-weight: 600; color: var(--st-gefahr, #B4232A); }
 .pj .pj-klaeren-geste { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; }
 .pj .pj-klaeren-bemerkung { width: 230px; max-width: 100%; margin: 0; }
-.pj .pj-klaeren-geste .btn-dark, .pj .pj-klaeren-geste .btn-ghost { white-space: nowrap; }
+.pj .pj-klaeren-geste .pj-knopf { white-space: nowrap; }
 .pj .pj-geklaert { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--st-ok, #2E7D4F) 8%, var(--pj-flaeche)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-ok, #2E7D4F) 28%, var(--pj-linie)); }
 .pj .pj-geklaert-text { font-size: 14px; color: var(--pj-tinte); }
 .pj .pj-geklaert-zahl { color: var(--pj-leise); }
-.pj .pj-geklaert .linkbtn { margin: 0; }
 .pj .pj-zf-fuss { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 12.5px; color: var(--pj-leise); }
 
 /* ── L'accueil : déposer le PDF ── */
@@ -124,7 +122,6 @@
 .pj .pj-ablage-titel { font-size: 22px; font-weight: 600; color: var(--pj-tinte); letter-spacing: -.01em; }
 .pj .pj-ablage-satz { font-size: 14px; color: var(--pj-leise); line-height: 1.55; max-width: 64ch; }
 .pj .pj-start-gesten { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; margin-top: 4px; }
-.pj .pj-start-gesten .linkbtn { margin: 0; }
 .pj .pj-ablauf { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 14px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--pj-linie); width: 100%; max-width: 620px; font-size: 13px; color: var(--pj-leise); }
 .pj .pj-ablauf li { display: inline-flex; align-items: center; gap: 8px; }
 .pj .pj-ablauf b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--pj-linie); font-size: 11.5px; font-weight: 600; color: var(--pj-tinte); background: var(--pj-flaeche); }
@@ -136,7 +133,6 @@
 .pj .pj-laden { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 380px; text-align: right; }
 .pj .pj-laden-knopf { font-size: 15px; padding: 13px 22px; }
 .pj .pj-laden-unter { font-size: 12.5px; color: var(--pj-leise); line-height: 1.45; }
-.pj .pj-laden .linkbtn { margin: 0; }
 .pj .pj-vorschau { display: flex; flex-direction: column; gap: 14px; }
 .pj .pj-vorschau-warten { padding: 28px 16px; text-align: center; font-size: 13px; color: var(--pj-leise); border: 1px dashed var(--pj-linie); border-radius: 10px; }
 .pj .pj-vorschau-blatt { display: block; width: 100%; padding: 0; background: #fff; border: 1px solid var(--pj-linie); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
@@ -153,7 +149,6 @@
 .pj .pj-verbindung-titel { font-size: 14.5px; font-weight: 600; color: var(--pj-tinte); }
 .pj .pj-verbindung-stand { font-size: 12.5px; color: var(--akzent-tx, #6F5926); font-weight: 500; }
 .pj .pj-verbindung-satz { font-size: 13px; color: var(--pj-leise); line-height: 1.5; }
-.pj .pj-verbindung .linkbtn { margin: 0; min-height: 0; }
 
 /* ── Toutes les fonctions, nommées ── */
 .pj .pj-fn-gruppe { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
@@ -227,8 +222,6 @@
 .pj .pj-pm-titel { font-size: 26px; font-weight: 600; letter-spacing: -.01em; color: var(--pj-tinte); line-height: 1.15; }
 .pj .pj-pm-satz { font-size: 13.5px; color: var(--pj-leise); line-height: 1.55; max-width: 70ch; }
 .pj .pj-pm-gesten { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.pj .pj-pm-gesten .btn-prim { font-size: 14.5px; padding: 12px 20px; }
-.pj .pj-pm-gesten .linkbtn { margin: 0; }
 .pj .pj-pm-spalten { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 16px; margin: 0 24px; align-items: start; }
 .pj .pj-pm-spalten > .sec { margin-left: 0; margin-right: 0; }
 .pj .pj-pm-feld { --pj-feld: var(--pj-akzent); position: relative; padding-top: 4px; overflow: hidden; }
@@ -264,13 +257,131 @@
 .pj .pj-pm-liste.kompakt .pj-pm-menge { flex-direction: row; align-items: baseline; gap: 5px; min-width: 0; font-size: 16px; }
 .pj .pj-vorschau-unter { font-size: 12px; color: var(--pj-leise); text-align: center; margin-top: -6px; }
 
+/* ============================================================
+   LA COUCHE « PREMIUM » (17.11.2026, ordre du propriétaire : « corriger
+   les boutons, et le CSS de l'écran doit être ultra premium »)
+
+   Une seule famille de boutons dans le module :
+     · `.pj-haupt`  le geste principal de l'écran (or plein, haut, ombré) ;
+     · `.pj-knopf`  tous les autres : un vrai bouton, bordé, 40 px au moins,
+                    avec sa flèche ; plus aucun lien nu de 15 px de haut.
+   Et un écran de résultat qui respire : cartes à double ombre, filet d'or,
+   chiffres en tuiles, lignes qui répondent au survol.
+   ============================================================ */
+.pj { --pj-schatten: 0 1px 2px rgba(16, 24, 40, .05), 0 0 0 1px var(--pj-linie); --pj-schatten-hoch: 0 1px 2px rgba(16, 24, 40, .05), 0 12px 32px -12px rgba(16, 24, 40, .16), 0 0 0 1px var(--pj-linie); --pj-gold-tx: var(--akzent-tx, #6F5926); }
+
+/* ── Les boutons ── */
+.pj .pj-knopf { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 40px; margin: 0; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--pj-tinte) 16%, var(--pj-linie)); border-radius: 10px; background: var(--pj-flaeche); font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.2; letter-spacing: 0; text-decoration: none; text-align: left; color: var(--pj-tinte); cursor: pointer; box-shadow: 0 1px 1px rgba(16, 24, 40, .04); transition: border-color .14s, background .14s, box-shadow .14s, transform .08s; -webkit-tap-highlight-color: transparent; }
+.pj .pj-knopf::after { content: ""; flex: none; width: 6px; height: 6px; margin-left: 1px; border-top: 1.8px solid var(--pj-akzent); border-right: 1.8px solid var(--pj-akzent); transform: rotate(45deg); transition: transform .14s; }
+.pj .pj-knopf:hover { border-color: var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 7%, var(--pj-flaeche)); box-shadow: 0 4px 12px -4px rgba(16, 24, 40, .18); }
+.pj .pj-knopf:hover::after { transform: translateX(3px) rotate(45deg); }
+.pj .pj-knopf:active { transform: translateY(1px); box-shadow: none; }
+.pj .pj-knopf:focus-visible, .pj .pj-haupt:focus-visible { outline: 2px solid var(--pj-akzent); outline-offset: 2px; }
+.pj .pj-knopf:disabled, .pj .pj-haupt:disabled { opacity: .55; cursor: default; box-shadow: none; transform: none; }
+.pj .pj-knopf.herunter::after { transform: rotate(135deg); margin: -3px 2px 0 1px; }
+.pj .pj-knopf.herunter:hover::after { transform: translateY(2px) rotate(135deg); }
+.pj .pj-knopf.zurueck { flex-direction: row-reverse; }
+.pj .pj-knopf.zurueck::after { transform: rotate(-135deg); margin: 0 1px 0 2px; }
+.pj .pj-knopf.zurueck:hover::after { transform: translateX(-3px) rotate(-135deg); }
+.pj .pj-knopf.klein { min-height: 32px; padding: 0 10px; font-size: 12.5px; border-radius: 8px; }
+.pj .pj-knopf.stark { background: var(--pj-tinte); border-color: var(--pj-tinte); color: var(--pj-flaeche); }
+.pj .pj-knopf.stark::after { display: none; }
+.pj .pj-knopf.stark:hover { background: color-mix(in srgb, var(--pj-tinte) 86%, var(--pj-akzent)); border-color: var(--pj-tinte); }
+.pj .pj-haupt { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; margin: 0; padding: 0 22px; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 650; letter-spacing: .005em; cursor: pointer; background: linear-gradient(180deg, color-mix(in srgb, var(--pj-akzent) 88%, #fff) 0%, var(--pj-akzent) 100%); color: #1A2738; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(16, 24, 40, .12), 0 10px 22px -10px color-mix(in srgb, var(--pj-akzent) 80%, transparent); transition: box-shadow .16s, transform .08s, filter .16s; -webkit-tap-highlight-color: transparent; }
+.pj .pj-haupt:hover:not(:disabled) { filter: brightness(1.04); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 2px 4px rgba(16, 24, 40, .14), 0 16px 28px -12px color-mix(in srgb, var(--pj-akzent) 90%, transparent); transform: translateY(-1px); }
+.pj .pj-haupt:active:not(:disabled) { transform: translateY(1px); filter: brightness(.98); }
+.pj .pj-zeichen { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(26, 39, 56, .13); color: inherit; }
+.pj .pj-zeichen svg { display: block; }
+.pj .pj-laden-knopf { min-height: 54px; padding: 0 26px; font-size: 15.5px; }
+
+/* ── Les cartes ── */
+.pj .sec { border-radius: 18px; padding: 24px 26px; box-shadow: var(--pj-schatten-hoch); }
+.pj .sec-h { padding-bottom: 14px !important; align-items: center; }
+.pj .sec-t { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .1em; font-weight: 650; }
+.pj .sec-t::before { content: ""; flex: none; width: 3px; height: 14px; border-radius: 2px; background: var(--pj-akzent); }
+.pj .sec-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pj .pj-schritte { border-radius: 16px; box-shadow: var(--pj-schatten-hoch); overflow: hidden; }
+.pj .pj-schritt.an { background: color-mix(in srgb, var(--pj-akzent) 6%, transparent); }
+.pj .pj-schritt-titel { font-size: 14.5px; }
+
+/* ── Le résultat : la carte du plan ── */
+.pj .pj-ergebnis { position: relative; overflow: hidden; padding: 30px 30px 24px; background: linear-gradient(180deg, color-mix(in srgb, var(--pj-akzent) 5%, var(--pj-flaeche)) 0, var(--pj-flaeche) 130px); }
+.pj .pj-ergebnis::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--pj-akzent), color-mix(in srgb, var(--pj-akzent) 25%, transparent)); }
+.pj .pj-ergebnis > .sec-b { gap: 22px; }
+.pj .pj-zf-ueber { font-size: 11.5px; letter-spacing: .14em; font-weight: 650; color: var(--pj-gold-tx); }
+.pj .pj-zf-nr { font-size: 34px; font-weight: 650; letter-spacing: -.022em; line-height: 1.05; }
+.pj .pj-zf-ort { font-size: 14.5px; }
+.pj .pj-laden { gap: 10px; }
+.pj .pj-laden-unter { font-size: 12.5px; max-width: 340px; }
+.pj .pj-zf-zahlen { display: flex; flex-wrap: wrap; gap: 1px; border-radius: 14px; overflow: hidden; background: var(--pj-linie); box-shadow: 0 0 0 1px var(--pj-linie); }
+.pj .pj-zf-zahlen > div { flex: 1 1 170px; gap: 5px; padding: 14px 18px; background: color-mix(in srgb, var(--pj-tinte) 2.2%, var(--pj-flaeche)); min-width: 0; }
+.pj .pj-zf-zahlen > div.breit { flex: 2.2 1 300px; }
+.pj .pj-zf-neben { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: var(--pj-leise); }
+.pj .pj-zf-zahlen dt { font-size: 10.5px; letter-spacing: .1em; font-weight: 600; overflow-wrap: anywhere; hyphens: auto; }
+.pj .pj-zf-zahlen dd { font-size: 15.5px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.pj .pj-zf-fuss { padding-top: 2px; }
+.pj .pj-klaeren, .pj .pj-geklaert { border-radius: 14px; }
+.pj .pj-geklaert { align-items: center; padding: 14px 18px; }
+.pj .pj-geklaert-text { display: inline-block; position: relative; padding-left: 30px; line-height: 1.45; }
+.pj .pj-geklaert-text::before { content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--st-ok, #2E7D4F); }
+.pj .pj-geklaert-text::after { content: ""; position: absolute; left: 7px; top: 50%; width: 5px; height: 9px; margin-top: -6px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(40deg); }
+.pj .pj-klaeren-kopf { padding: 16px 18px 12px; }
+.pj .pj-klaeren-zeile { padding: 14px 18px; }
+.pj .pj-klaeren-bemerkung { min-height: 40px; border-radius: 10px; }
+
+/* ── La feuille ── */
+.pj .pj-blatt { padding: 4px 0; border-top: 0; }
+.pj .pj-band { border-radius: 14px; padding: 16px 18px 0; background: color-mix(in srgb, var(--pj-tinte) 2.2%, var(--pj-flaeche)); box-shadow: 0 0 0 1px var(--pj-linie); overflow: hidden; }
+.pj .pj-band > div { padding-bottom: 14px; }
+.pj .pj-band > div b { font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.pj .pj-vorschau-blatt { border-radius: 12px; border-color: color-mix(in srgb, var(--pj-tinte) 14%, var(--pj-linie)); box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 14px 30px -18px rgba(16, 24, 40, .28); transition: box-shadow .16s, transform .12s; }
+.pj .pj-vorschau-blatt:hover:not(:disabled) { box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 22px 40px -18px rgba(16, 24, 40, .36); transform: translateY(-1px); }
+
+/* ── Personal · Material ── */
+.pj .pj-pm-liste.kompakt .pj-pm-zeile { padding: 11px 10px; margin: 0 -10px; border-radius: 10px; border-bottom: 0; box-shadow: 0 1px 0 var(--pj-linie); transition: background .12s; }
+.pj .pj-pm-liste.kompakt .pj-pm-zeile:last-child { box-shadow: none; }
+.pj .pj-pm-liste.kompakt .pj-pm-zeile:hover { background: color-mix(in srgb, var(--pj-akzent) 6%, transparent); }
+.pj .pj-pm-liste.kompakt .pj-pm-menge { font-size: 17px; font-weight: 650; }
+.pj .pj-pm-offen { font-style: italic; }
+.pj .pj-pm-feld { padding-top: 8px; }
+.pj .pj-pm-zeile { transition: background .12s; }
+.pj .pj-pm-titel { font-size: 30px; font-weight: 650; letter-spacing: -.02em; }
+.pj .pj-pm-gesten { gap: 10px; }
+
+/* ── Le Wochenplan ── */
+.pj .pj-urteil { padding: 20px 22px; border-radius: 14px; border-left-width: 4px; background: color-mix(in srgb, var(--pj-tinte) 3%, var(--pj-flaeche)); }
+.pj .pj-urteil[data-urteil="entspricht"] { background: color-mix(in srgb, var(--st-ok, #376E44) 7%, var(--pj-flaeche)); }
+.pj .pj-urteil[data-urteil="abweichung"] { background: color-mix(in srgb, var(--st-warn, #B7791F) 8%, var(--pj-flaeche)); }
+.pj .pj-urteil[data-urteil="leer"] { background: color-mix(in srgb, var(--pj-akzent) 7%, var(--pj-flaeche)); }
+.pj .pj-urteil-satz { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+.pj .sec-h + .sec-b { padding-top: 16px !important; }
+.pj .pj-ergebnis > .sec-b, .pj .pj-pm-kopf > .sec-b, .pj .pj-ablage > .sec-b { padding-top: 0 !important; }
+.pj .pj-anlegen { align-items: flex-end; gap: 14px 20px; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 2.2%, var(--pj-flaeche)); box-shadow: 0 0 0 1px var(--pj-linie); }
+.pj .pj-anlegen-datum .inp { min-height: 44px; border-radius: 10px; }
+
+/* ── Ce à quoi le module est relié : six cartes, chacune avec son bouton ── */
+.pj .pj-verbunden { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.pj .pj-verbindung { gap: 8px; padding: 18px 18px 16px; border: 1px solid var(--pj-linie); border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 1.6%, var(--pj-flaeche)); transition: border-color .14s, box-shadow .14s, transform .12s; }
+.pj .pj-verbindung:hover { border-color: color-mix(in srgb, var(--pj-akzent) 55%, var(--pj-linie)); box-shadow: 0 10px 24px -14px rgba(16, 24, 40, .22); transform: translateY(-1px); }
+.pj .pj-verbindung-titel { font-size: 15.5px; font-weight: 650; }
+.pj .pj-verbindung-stand { color: var(--pj-gold-tx); }
+.pj .pj-verbindung-satz { flex: 1 1 auto; font-size: 13px; line-height: 1.55; }
+.pj .pj-verbindung .pj-knopf { margin-top: 6px; }
+
+/* ── L'accueil ── */
+.pj .pj-ablage { padding: 52px 24px 34px; border-radius: 20px; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pj-akzent) 10%, var(--pj-flaeche)) 0, var(--pj-flaeche) 70%); }
+.pj .pj-ablage-titel { font-size: 26px; font-weight: 650; letter-spacing: -.02em; }
+.pj .pj-pfad { align-items: center; }
+.pj .pj-pfad-titel { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+.pj .pj-fn { border-radius: 12px; padding: 15px 42px 15px 17px; }
+
 /* ── Tablette et téléphone ── */
 @media (max-width: 1000px) {
   .pj .pj-pm-spalten { grid-template-columns: minmax(0, 1fr); }
   .pj .pj-pm-gesten { align-items: flex-start; }
 }
 @media (max-width: 760px) {
-  .pj .sec { margin: 12px 12px 0; padding: 16px 14px; border-radius: 12px; }
+  .pj .sec { margin: 12px 12px 0; padding: 18px 16px; border-radius: 16px; }
   .pj .pj-schritte, .pj .pj-pfad, .pj .pj-meldung { margin-left: 12px; margin-right: 12px; }
   .pj .pj-paar, .pj .pj-pm-spalten { margin: 0 12px; }
   .pj .pj-paar > .sec, .pj .pj-pm-spalten > .sec { margin: 12px 0 0; }
@@ -281,15 +392,28 @@
   .pj .pj-schritt-titel, .pj .pj-schritt-stand { white-space: normal; }
   .pj .pj-werkzeuge { align-self: stretch; margin: 0; padding: 12px 14px; min-height: 58px; text-align: left; border-radius: 0; font-size: 14px; font-weight: 600; color: var(--pj-leise); }
   .pj .pj-zf-kopf { flex-direction: column; align-items: stretch; gap: 14px; }
-  .pj .pj-zf-nr { font-size: 22px; overflow-wrap: anywhere; }
+  .pj .pj-zf-nr { font-size: 26px; overflow-wrap: anywhere; }
   .pj .pj-laden { max-width: none; align-items: stretch; text-align: left; }
-  .pj .pj-laden-knopf, .pj .pj-pm-gesten .btn-prim { width: 100%; min-height: 50px; }
+  .pj .pj-laden-knopf, .pj .pj-pm-gesten .btn-prim { width: 100%; min-height: 54px; }
+  .pj .pj-knopf { min-height: 46px; padding: 0 16px; font-size: 14.5px; }
+  .pj .pj-knopf.klein { min-height: 40px; }
+  .pj .pj-laden .pj-knopf, .pj .pj-pm-gesten .pj-knopf, .pj .pj-verbindung .pj-knopf, .pj .pj-geklaert .pj-knopf, .pj .pj-start-gesten .pj-knopf, .pj .pj-start-gesten .pj-haupt, .pj [data-anker="projektierung-planung-aus-sipla"] > .sec-b > .pj-knopf { width: 100%; justify-content: space-between; }
+  .pj .pj-start-gesten .pj-haupt { justify-content: center; min-height: 54px; }
+  .pj .sec-h .sec-act { flex: 1 1 100%; }
+  .pj .sec-act .pj-knopf { flex: 1 1 auto; justify-content: space-between; }
+  .pj .pj-ergebnis { padding: 22px 16px 18px; }
+  .pj .pj-zf-zahlen > div { flex: 1 1 42%; padding: 12px 14px; }
+  .pj .pj-zf-zahlen > div.breit { flex: 1 1 100%; }
+  .pj .pj-geklaert { flex-direction: column; align-items: stretch; }
+  .pj .pj-band { padding: 4px 14px; }
+  .pj .pj-anlegen { padding: 14px; }
+  .pj .pj-verbunden { gap: 10px; }
+  .pj .pj-pfad .pj-knopf { flex: 1 1 auto; }
   .pj .pj-pm-gesten { width: 100%; align-items: stretch; }
-  .pj .pj-zf-zahlen { gap: 12px 22px; }
   .pj .pj-klaeren-zeile { flex-direction: column; align-items: stretch; }
   .pj .pj-klaeren-geste { flex-wrap: wrap; }
   .pj .pj-klaeren-bemerkung { flex: 1 1 100%; width: 100%; min-height: 46px; }
-  .pj .pj-klaeren-geste .btn-dark, .pj .pj-klaeren-geste .btn-ghost { flex: 1 1 100%; min-height: 46px; }
+  .pj .pj-klaeren-geste .pj-knopf { flex: 1 1 100%; min-height: 46px; }
   .pj .pj-band { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .pj .pj-band > div, .pj .pj-band > .pj-band-ende, .pj .pj-band > .pj-band-ende.rechts { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0 9px 12px; text-align: left; border-bottom: 1px solid var(--pj-linie); border-left: 4px solid var(--pj-linie); }
   .pj .pj-band > .pj-band-as { border-left-color: var(--pj-akzent); border-bottom-color: var(--pj-linie); }
@@ -298,7 +422,6 @@
   .pj .pj-ablage { padding: 28px 16px 20px; }
   .pj .pj-ablage-titel { font-size: 19px; }
   .pj .pj-start-gesten { flex-direction: column; width: 100%; }
-  .pj .pj-start-gesten .btn-dark { width: 100%; min-height: 50px; }
   .pj .pj-ablauf { gap: 8px 16px; }
   .pj .pj-urteil { padding: 14px; }
   .pj .pj-urteil-satz { font-size: 16px; }

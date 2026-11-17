@@ -26,7 +26,7 @@ import { dossierAnlegen, offenVorPruefung, planVon } from "../dossier.js";
 import { siplaModell } from "../siplaModell.js";
 import { schulfall } from "./siplaFixture.js";
 import { dossierMit } from "./szenarienFixture.js";
-import { FUNKTIONEN, FUNKTION_SATZ, blattBytes, dateiSpeichern, verbindungen } from "../ergebnis.js";
+import { FUNKTIONEN, FUNKTION_SATZ, blattBytes, dateiSpeichern, letzteProjektierung, verbindungen } from "../ergebnis.js";
 import { ErgebnisSeite } from "../components/ErgebnisSeite.jsx";
 import { FunktionenVerzeichnis } from "../components/FunktionenVerzeichnis.jsx";
 import { blattAngaben, hinweisQuittieren } from "../components/DossierAblauf.jsx";
@@ -141,6 +141,28 @@ describe("② l'écran de résultat", () => {
   });
 });
 
+describe("②bis les boutons de l'écran (17.11.2026 : « corriger les boutons, CSS ultra premium »)", () => {
+  const bild = html(ErgebnisSeite, { dossier, plan, kennzahlen: { asMax: 840, warngeber: 2 }, onZiel: () => {}, oeffneZiel: () => true, onDossier() {}, schichtenZahl: 0,
+    planung: { haus: {}, data: { weeks: [] }, heute: "2026-03-01", qualis: [], updateWeek() {}, akteur: { id: "p1", name: "Planerin Banc" } } });
+  const knoepfe = [...bild.matchAll(/<button[^>]*class="([^"]*)"[^>]*>/g)].map((m) => m[1]);
+  it("plus aucun lien nu : chaque bouton est un `pj-haupt` (geste principal) ou un `pj-knopf`, hors l'aperçu de la feuille", () => {
+    expect(knoepfe.length).toBeGreaterThanOrEqual(11);
+    for (const k of knoepfe) expect(/\bpj-(haupt|knopf|vorschau-blatt)\b/.test(k), k).toBe(true);
+    expect(bild).not.toContain("linkbtn");
+  });
+  it("deux gestes principaux seulement : télécharger, créer la Schicht ; chacun avec son signe", () => {
+    expect(knoepfe.filter((k) => /\bpj-haupt\b/.test(k))).toHaveLength(2);
+    expect(bild.match(/class="pj-zeichen"/g)).toHaveLength(2);
+  });
+  it("la feuille de style : un bouton fait 40 px au moins (46 au téléphone), a son survol, son focus et son état désactivé", () => {
+    const css = fs.readFileSync(path.join(ORDNER, "projektierung.css"), "utf8");
+    expect(css).toMatch(/\.pj \.pj-knopf \{[^}]*min-height: 40px/);
+    expect(css).toMatch(/\.pj \.pj-haupt \{[^}]*min-height: 48px/);
+    for (const regel of [".pj .pj-knopf:hover", ".pj .pj-knopf:focus-visible, .pj .pj-haupt:focus-visible", ".pj .pj-knopf:disabled, .pj .pj-haupt:disabled", ".pj .pj-knopf:active"]) expect(css, regel).toContain(regel);
+    expect(css).not.toMatch(/\.linkbtn \{[^}]*min-height: 0/);
+  });
+});
+
 describe("③ les liens avec l'app", () => {
   it("six liens, chacun avec sa phrase ; le Wochenplan dit combien de Schichten citent le plan", () => {
     const v = verbindungen({ schichten: 0 });
@@ -160,6 +182,29 @@ describe("③ les liens avec l'app", () => {
     for (const id of ["wochenplan", "material", "personal", "dokumente", "erinnerungen", "verlauf"]) expect(bild).toContain(`data-anker="projektierung-verbindung-${id}"`);
     expect(bild).toContain("Wochenplan öffnen");
     expect(html(ErgebnisSeite, { dossier, plan })).not.toContain("Wochenplan öffnen");
+  });
+  it("chacun des six a son bouton et sa cible : un écran du module ou une vue de l'app", () => {
+    const v = verbindungen({ schichten: 2 });
+    for (const x of v) { expect(x.knopf, x.id).toBeTruthy(); expect(Boolean(x.seg) !== Boolean(x.ziel), x.id).toBe(true); }
+    expect(Object.fromEntries(v.map((x) => [x.id, x.seg || x.ziel.view]))).toEqual({ wochenplan: "plan", material: "bedarf", personal: "personal", dokumente: "datencenter", erinnerungen: "lage", verlauf: "dossier" });
+    const bild = html(ErgebnisSeite, { dossier, plan, onZiel: () => {}, oeffneZiel: () => true });
+    for (const x of v) expect(bild).toContain(`data-anker="projektierung-verbindung-${x.id}-knopf"`);
+  });
+  it("le dossier ouvert est retenu le temps de la session : on y revient après un détour par le Wochenplan", () => {
+    const lager = new Map();
+    const vorher = globalThis.sessionStorage;
+    globalThis.sessionStorage = { getItem: (k) => (lager.has(k) ? lager.get(k) : null), setItem: (k, w) => lager.set(k, String(w)), removeItem: (k) => lager.delete(k) };
+    try {
+      expect(letzteProjektierung.lesen()).toBeNull();
+      letzteProjektierung.merken("d-7");
+      expect(letzteProjektierung.lesen()).toBe("d-7");
+      letzteProjektierung.merken(null);
+      expect(letzteProjektierung.lesen()).toBeNull();
+      // Sans stockage (navigation privée) : rien ne casse, la liste s'ouvre comme avant.
+      globalThis.sessionStorage = { getItem() { throw new Error("x"); }, setItem() { throw new Error("x"); }, removeItem() { throw new Error("x"); } };
+      expect(() => letzteProjektierung.merken("d-7")).not.toThrow();
+      expect(letzteProjektierung.lesen()).toBeNull();
+    } finally { globalThis.sessionStorage = vorher; }
   });
 });
 
@@ -277,7 +322,7 @@ describe("⑦ téléphone et tablette", () => {
   });
   it("sur un téléphone : marges réduites, colonnes empilées, gestes à la largeur du doigt", () => {
     for (const regel of [".pj .sec { margin: 12px 12px 0;", ".pj .pj-schritte { display: grid;", ".pj .pj-fn-liste { grid-template-columns: minmax(0, 1fr); }",
-      ".pj .pj-band { grid-template-columns: minmax(0, 1fr);", ".pj .pj-laden-knopf, .pj .pj-pm-gesten .btn-prim { width: 100%; min-height: 50px; }", ".pj .table-scroll { overflow-x: auto;"]) expect(schmal, regel).toContain(regel);
+      ".pj .pj-band { grid-template-columns: minmax(0, 1fr);", ".pj .pj-laden-knopf, .pj .pj-pm-gesten .btn-prim { width: 100%; min-height: 54px; }", ".pj .pj-knopf { min-height: 46px;", ".pj .table-scroll { overflow-x: auto;"]) expect(schmal, regel).toContain(regel);
   });
   it("aucune largeur fixe en pixels au-delà d'un téléphone étroit dans les grilles du module", () => {
     const fest = [...css.matchAll(/(?<![a-z-])(?:min-width|width):\s*(\d+)px/g)].map((m) => Number(m[1])).filter((n) => n > 320);

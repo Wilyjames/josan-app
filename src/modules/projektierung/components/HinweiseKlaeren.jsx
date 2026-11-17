@@ -68,7 +68,7 @@ export function HinweiseKlaeren({ dossier, akteur, haus, onDossier, onZiel, toas
           {kontrolliert ? tt("Das PDF gibt den geprüften Stand aus.") : tt("Alle Hinweise sind geklärt, das PDF ist vollständig.")}
           {quittiert > 0 ? <>{" "}<span className="pj-geklaert-zahl">{quittiert === 1 ? tt("1 Hinweis quittiert.") : `${quittiert} ${tt("Hinweise quittiert.")}`}</span></> : null}
         </span>
-        {onZiel && <button type="button" className="linkbtn no-print" data-anker="projektierung-hinweise-ansehen" onClick={() => onZiel("dossier")}>{tt("Hinweise ansehen")}</button>}
+        {onZiel && <button type="button" className="pj-knopf no-print" data-anker="projektierung-hinweise-ansehen" onClick={() => onZiel("dossier")}>{tt("Hinweise ansehen")}</button>}
       </div>);
   }
 
@@ -94,13 +94,13 @@ export function HinweiseKlaeren({ dossier, akteur, haus, onDossier, onZiel, toas
               </div>
               <div className="pj-klaeren-geste no-print">
                 {sperrend || !darfQuittieren
-                  ? (onZiel && <button type="button" className="btn-ghost sm" data-anker={`projektierung-hinweis-korrigieren-${i}`} onClick={() => onZiel("dossier")}>{sperrend ? tt("Korrigieren") : tt("Öffnen")}</button>)
+                  ? (onZiel && <button type="button" className="pj-knopf" data-anker={`projektierung-hinweis-korrigieren-${i}`} onClick={() => onZiel("dossier")}>{sperrend ? tt("Korrigieren") : tt("Öffnen")}</button>)
                   : <>
                     <input className="inp pj-klaeren-bemerkung" aria-label={tt("Bemerkung")} placeholder={pflicht ? tt("Bemerkung (erforderlich)") : tt("Bemerkung (freiwillig)")}
                       data-anker={`projektierung-hinweis-bemerkung-${i}`} value={bemerkungen[h.schluessel] ?? ""}
                       onChange={(e) => setBemerkungen((alt) => ({ ...alt, [h.schluessel]: e.target.value }))}
                       onKeyDown={(e) => { if (e.key === "Enter") quittierenKlick(h); }} />
-                    <button type="button" className="btn-dark sm" data-anker={`projektierung-hinweis-quittieren-${i}`} onClick={() => quittierenKlick(h)}>{tt("Quittieren")}</button>
+                    <button type="button" className="pj-knopf stark" data-anker={`projektierung-hinweis-quittieren-${i}`} onClick={() => quittierenKlick(h)}>{tt("Quittieren")}</button>
                   </>}
               </div>
             </li>);

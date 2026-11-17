@@ -27,7 +27,7 @@ import { FunktionenVerzeichnis } from "./FunktionenVerzeichnis.jsx";
 import { FUNKTIONEN } from "../ergebnis.js";
 import ErgebnisSeite from "./ErgebnisSeite.jsx";
 import PersonalMaterialSeite from "./PersonalMaterialSeite.jsx";
-import { dateiSpeichern, personalMaterial, standWort } from "../ergebnis.js";
+import { dateiSpeichern, letzteProjektierung, personalMaterial, standWort } from "../ergebnis.js";
 import "../projektierung.css";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
@@ -237,7 +237,10 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         if (!l.fehler) setListe(l.eintraege || []);
         // Arrivée par un lien de l'app (puce d'une Schicht, cloche) : le dossier demandé s'ouvre.
         const sprung = l.fehler ? null : sprungEintrag(sprungNehmen(), l.eintraege);
-        const d = sprung ? await projektierungRepository.laden(sprung.id) : null;
+        // Sans lien : le dossier qu'on avait ouvert avant de passer au Wochenplan (ou ailleurs) se rouvre.
+        const gemerkt = !sprung && !l.fehler ? (l.eintraege || []).find((e) => e.id === letzteProjektierung.lesen()) : null;
+        const zielId = sprung ? sprung.id : gemerkt ? gemerkt.id : null;
+        const d = zielId ? await projektierungRepository.laden(zielId) : null;
         if (lebt && d && !d.fehler && d.dossier) { stand.current = d.stand; setSpeicher({ fehler: null, stand: d.stand }); setDossierRoh(d.dossier); }
         if (!r.fehler && r.werte && Object.keys(r.werte).length) setHaus(r.werte);
         if (!r.fehler && r.version != null) setHausVersion(r.version);
@@ -245,6 +248,10 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     })();
     return () => { lebt = false; };
   }, []);
+
+  // Le dossier ouvert est retenu le temps de la session : on y revient après un détour par le Wochenplan.
+  const offenId = dossier ? dossier.id : null;
+  useEffect(() => { if (offenId) letzteProjektierung.merken(offenId); }, [offenId]);
 
   /** Le dossier change : il se montre tout de suite et s'enregistre à la suite des précédents. */
   function setDossier(neu) {
@@ -513,7 +520,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   const schrittStand = !dossier ? {} : { einsatz: pm ? `${pm.koepfe.mindestens ? "≥ " : ""}${pm.koepfe.zahl} ${tt(pm.koepfe.zahl === 1 ? "Person" : "Personen")} · ${pm.positionen} ${tt(pm.positionen === 1 ? "Position" : "Positionen")}` : "", pruefung: offenZahl > 0 ? `${offenZahl} ${tt("offen")}` : tt(standWort(ausgabe)) };
   const zumBereich = (id) => setReiter(bereichZiel(bereiche, id, da, null));
   const eintrag = dossier ? liste.find((e) => e.id === dossier.id) || null : null;
-  async function zurListe() { await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setReiter("uebersicht"); listeLaden(); }
+  async function zurListe() { letzteProjektierung.merken(null); await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setReiter("uebersicht"); listeLaden(); }
 
   const wochenplanTafel = <WochenplanTafel data={data} heute={heute} eintraege={liste} onOeffnen={oeffnen} oeffneZiel={oeffneZiel} geoeffnetId={dossier ? dossier.id : undefined} />;
   return (
@@ -530,9 +537,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; dateiLesen(f); }} />
       <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />
       {bereichAktiv === "werkzeuge" && aktiv !== "funktionen" && <div className="pj-pfad no-print" data-anker="projektierung-pfad">
-        <button type="button" className="linkbtn" data-anker="projektierung-pfad-funktionen" onClick={() => setReiter("funktionen")}>‹ {tt("Alle Funktionen")}</button>
+        <button type="button" className="pj-knopf zurueck" data-anker="projektierung-pfad-funktionen" onClick={() => setReiter("funktionen")}>{tt("Alle Funktionen")}</button>
         <span className="pj-pfad-titel">{tt(REITER_WORT[aktiv] || aktiv)}</span>
-        {dossier && <button type="button" className="linkbtn" data-anker="projektierung-pfad-ergebnis" onClick={() => setReiter("uebersicht")}>{tt("Zum Ergebnis")}</button>}
+        {dossier && <button type="button" className="pj-knopf" data-anker="projektierung-pfad-ergebnis" onClick={() => setReiter("uebersicht")}>{tt("Zum Ergebnis")}</button>}
       </div>}
       {aktiv === "funktionen" && <FunktionenVerzeichnis da={(k) => k !== "funktionen" && da(k)} wort={REITER_WORT} onWahl={setReiter} mitDossier={Boolean(dossier)} />}
 
@@ -563,8 +570,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <span className="pj-ablage-titel">{liest ? tt("Der Sicherungsplan wird gelesen …") : tt("Sicherungsplan (PDF) hier ablegen")}</span>
         <span className="pj-ablage-satz">{tt("Das Ergebnis erscheint sofort auf einer Seite: Zeichnung, Personal, Material, Kontrolle des Wochenplans – und die Projektierung als PDF zum Herunterladen.")}</span>
         <div className="pj-start-gesten no-print">
-          <button type="button" className="btn-dark" data-anker="projektierung-start-lesen" disabled={liest} onClick={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }}>{tt("Datei wählen")}</button>
-          <button type="button" className="linkbtn" data-anker="projektierung-manuell-oeffnen" onClick={() => setManuell({ start: null })}>{tt("Kein PDF? Von Hand erfassen")}</button>
+          <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-start-lesen" disabled={liest} onClick={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }}>{tt("Datei wählen")}</button>
+          <button type="button" className="pj-knopf" data-anker="projektierung-manuell-oeffnen" onClick={() => setManuell({ start: null })}>{tt("Kein PDF? Von Hand erfassen")}</button>
         </div>
         <ol className="pj-ablauf" aria-label={tt("So geht es")}>
           <li><b>1</b>{tt("PDF ablegen")}</li><li><b>2</b>{tt("Ergebnis ansehen")}</li><li><b>3</b>{tt("PDF herunterladen")}</li>
