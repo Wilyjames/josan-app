@@ -10,9 +10,13 @@
 //      combien le tourner pour le lire droit (`inhaltDrehung`) ;
 //    · `lageplanEinbetten()` : la page d'origine, découpée à ce cadre et
 //      incrustée dans le PDF de la feuille (pdf-lib), jamais redessinée.
+//    · `lageplanOrte()` (pur) : quand le planificateur a calé le plan dans la
+//      fonction Lageplan (lageplan.js), ses symboles se posent sur la feuille
+//      là où il les a mis, et non plus à des places schématiques.
 //  Le PDF du Sicherungsplan n'est pas gardé : sans lui (dossier rouvert un
 //  autre jour), la feuille garde son schéma seul, comme avant.
 // ============================================================
+import { OBJEKT_ID, zeichnen } from "./lageplan.js";
 
 const endlich = (z) => typeof z === "number" && Number.isFinite(z);
 const kastenOk = (k) => Boolean(k) && [k.x0, k.y0, k.x1, k.y1].every(endlich) && k.x1 - k.x0 > 60 && k.y1 - k.y0 > 60;
@@ -72,6 +76,61 @@ export async function lageplanEinbetten(pdfLib, doc, lageplan) {
     const seite = await doc.embedPage(page, { left: links, bottom: unten, right: rechts, top: oben });
     const drehung = drehungVon(anlage.inhaltDrehung);
     const quer = drehung % 180 === 90;
-    return { seite, drehung, breite: quer ? oben - unten : rechts - links, hoehe: quer ? rechts - links : oben - unten, nr: anlage.seite };
+    return {
+      seite, drehung, breite: quer ? oben - unten : rechts - links, hoehe: quer ? rechts - links : oben - unten, nr: anlage.seite,
+      // Où la découpe se trouve sur sa page (points de la page, y vers le haut) : pour y rapporter les points du dessin.
+      feld: { links, unten, rechts, oben, seiteX: box.x, seiteY: box.y, seiteBreite: box.width, seiteHoehe: box.height },
+    };
   } catch { return null; }
+}
+
+/** Le symbole de la feuille que porte chaque objet du dessin du planificateur. */
+export const ORT_VON_OBJEKT = Object.freeze({
+  zfs_links: OBJEKT_ID.BEGINN_LINKS, zfs_rechts: OBJEKT_ID.BEGINN_RECHTS,
+  wg_links: OBJEKT_ID.WARNGEBER_LINKS, wg_rechts: OBJEKT_ID.WARNGEBER_RECHTS, zp: OBJEKT_ID.ZENTRALE,
+});
+
+/**
+ * Les places des symboles de la feuille, prises au dessin du planificateur (fonction Lageplan).
+ * Le dessin est saisi sur l'image de la page entière ; la feuille montre la découpe du plan, tournée
+ * pour se lire droit : chaque point passe de l'un à l'autre. Un symbole hors de la découpe, ou un
+ * dessin non calé, ne donne rien — la feuille garde alors sa place schématique pour ce symbole.
+ * @param {object} blatt       une feuille de planen()
+ * @param {object} zeichnung   le dessin de CETTE feuille (dossier.zeichnungen[i])
+ * @param {{nr:number, drehung:number, feld:object}} lp  rendu par lageplanEinbetten()
+ * @returns {Object<string,{x:number,y:number}>|null}  fractions 0..1 du plan tel que la feuille le montre
+ */
+export function lageplanOrte(blatt, zeichnung, lp) {
+  if (!blatt || !zeichnung || typeof zeichnung !== "object" || !lp || !lp.feld) return null;
+  if (!Number.isInteger(zeichnung.seite) || zeichnung.seite !== lp.nr) return null;
+  const bild = zeichnung.bild;
+  if (!bild || !endlich(bild.breite) || !endlich(bild.hoehe) || bild.breite <= 0 || bild.hoehe <= 0) return null;
+  let r;
+  try { r = zeichnen(blatt, zeichnung, bild); } catch { return null; }
+  if (!r || r.fehler) return null;
+  const orte = {};
+  for (const [ort, id] of Object.entries(ORT_VON_OBJEKT)) {
+    const o = r.objekte.find((x) => x.id === id);
+    if (!o || o.sichtbar === false) continue;
+    const p = bildPunktZuOrt(o, bild, lp);
+    if (p) orte[ort] = p;
+  }
+  return Object.keys(orte).length ? orte : null;
+}
+
+/**
+ * Un point de l'image de la page entière → sa place sur le plan tel que la feuille le montre.
+ * Image (y vers le bas) → page (y vers le haut) → découpe → plan tourné pour se lire droit
+ * (la même pose que blatt.js : 90 = un quart de tour dans le sens des aiguilles).
+ * @returns {{x:number, y:number}|null}  fractions 0..1 ; null hors de la découpe
+ */
+export function bildPunktZuOrt(punkt, bild, lp) {
+  const f = lp && lp.feld;
+  if (!f || !punkt || !endlich(punkt.x) || !endlich(punkt.y) || !bild || !(bild.breite > 0) || !(bild.hoehe > 0)) return null;
+  const px = f.seiteX + (punkt.x / bild.breite) * f.seiteBreite;
+  const py = f.seiteY + (1 - punkt.y / bild.hoehe) * f.seiteHoehe;
+  const u = (px - f.links) / (f.rechts - f.links);
+  const hoch = (py - f.unten) / (f.oben - f.unten);
+  if (u < 0 || u > 1 || hoch < 0 || hoch > 1) return null;
+  return { 0: { x: u, y: 1 - hoch }, 90: { x: hoch, y: u }, 180: { x: 1 - u, y: hoch }, 270: { x: 1 - hoch, y: 1 - u } }[drehungVon(lp.drehung)];
 }

@@ -8,7 +8,7 @@
 //  le charge à la demande, il n'alourdit pas le reste de l'app.
 // ============================================================
 import { SEITE, blattPlan } from "./blattPlan.js";
-import { lageplanEinbetten } from "./blattLageplan.js";
+import { lageplanEinbetten, lageplanOrte } from "./blattLageplan.js";
 
 const FARBEN = {
   schwarz: [0, 0, 0], rot: [0.8, 0, 0], blau: [0.05, 0.3, 0.7], grau: [0.86, 0.86, 0.86],
@@ -39,7 +39,10 @@ export async function blattPdf(pdfLib, blaetter, optionen = {}) {
 
   // Le plan de voies du Sicherungsplan, s'il est là : incrusté une fois, repris dans la zone de dessin de chaque feuille.
   const lp = await lageplanEinbetten(pdfLib, doc, optionen.lageplan);
-  const orte = optionen.lageplan && optionen.lageplan.orte ? optionen.lageplan.orte : null;
+  // Les places des symboles : données telles quelles, ou prises au dessin du planificateur (fonction Lageplan).
+  const zeichnungen = optionen.lageplan && optionen.lageplan.zeichnungen ? optionen.lageplan.zeichnungen : null;
+  const orte = optionen.lageplan && optionen.lageplan.orte ? optionen.lageplan.orte
+    : lp && zeichnungen ? blaetter.map((blatt, i) => lageplanOrte(blatt, zeichnungen[i], lp)) : null;
   const plaene = blaetter.map((blatt, i) => blattPlan(blatt, messen, { ...optionen, nr: i + 1, von: blaetter.length, lageplan: lp ? { breite: lp.breite, hoehe: lp.hoehe, seite: lp.nr, orte: orte && orte[i] ? orte[i] : null } : null }));
   // Les symboles de la maison (poste, Warngeber, Zentrale) : incrustés une fois, seulement si une feuille en porte.
   const symbole = {};
