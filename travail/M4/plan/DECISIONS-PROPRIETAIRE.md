@@ -1367,3 +1367,4 @@ Ordre : « tous les profils doivent pouvoir voir les Anträge et le Postfach, ma
 - 17.11 15:3xZ · PROPRIÉTAIRE (réponse directe) : geld_sicht.material NON — les profils Dispo gardent les prix du Mietmaterial. Clé exclue.
 - 17.11 15:40Z · Propriétaire envoie 8 Sipla réels (hors dépôt, scratchpad M6) « vérifier avec Projektierung » → 8 défauts de lecture envoyés à PROJEKTIERUNG en hotfix (aucune donnée personnelle transmise).
 - 17.11 15:51Z · M6 DÉCIDÉ (CTRL) : DIAG 9c56804e62 répare la lecture de ma:heute_karte / ma:startpunkt_meldung, déjà « an » en prod → poser = les allumer réellement (startpunkt_meldung envoie des cloches). Prod seulement après R9 staging ; sinon passer les 2 clés à aus avant la pose et rallumer après R9.
+- 17.11 15:52Z · PROPRIÉTAIRE : rendu grand écran d avant, urgent → ui:responsive_gesamt aus (prod+staging). ui:responsive_gesamt_fein devient sans objet tant que responsive_gesamt est aus.
