@@ -175,10 +175,14 @@ export function schichtmodellPauseMin(von, bis, { quelle = null, tafel = null } 
 }
 
 // ---------- ④ ⑤ Nacht und Feiertag (aus zuschlaegeFuer, je Regel) ----------
+export const FZ_GANZE_SCHICHT_OKT_SCHALTER = "lohn:fz_ganze_schicht_okt_1117", FZ_GANZE_SCHICHT_OKT_AB = "2026-10-01";
+/** 17.11.2026 : gilt « FZ auf die ganze am Feiertag beginnende Schicht » an diesem Tag ? Nur mit dem Schalter (AUS im Standard) und ab dem 01.10.2026 ; ein unlesbarer Tag : NEIN. */
+export function fzGanzeSchichtOktGilt(datum) { if (!lohnEntscheidAn(FZ_GANZE_SCHICHT_OKT_SCHALTER)) return false; const t = datum == null || datum === "" ? "" : lnTag(datum); return !!t && t >= FZ_GANZE_SCHICHT_OKT_AB; }
 /** Die Stunden einer Regel nach den neuen Regeln, sonst `alt`. `ctx` : m, mNach (Minuten im Fenster, davon nach
  *  Mitternacht), mitternacht, pauseMin, net (Minuten), fey (Set), startTag (ISO des ersten gelebten Tages), fensterLos. */
 export function zuschlagStundenOpt(sd, r, base, ctx, alt) {
   if (!r || !ctx) return alt;
+  if (r.typ === "feiertag" && ctx.fensterLos && fzGanzeSchichtOktGilt(base)) return ctx.fey && ctx.startTag && ctx.fey.has(ctx.startTag) ? Math.max(0, +ctx.net || 0) / 60 : 0;   // 17.11.2026 · Inhaber (QCM) : die GANZE Schicht, die am Feiertag beginnt, trägt FZ, die vom Vorabend nichts — schon ab 01.10.2026 und VOR « stundengenau » (T47, 12.11) ; Schalter lohn:fz_ganze_schicht_okt_1117, AUS = wie bisher
   if (r.typ === "nacht" && NZ_MAX_6H && lnOptGilt(sd, "nachtDeckelAb", base)) {
     if (!(ctx.m > 0)) return 0;
     const roh = ctx.mitternacht ? (ctx.m - ctx.mNach) + Math.max(0, ctx.mNach - (+ctx.pauseMin || 0)) : ctx.m;
