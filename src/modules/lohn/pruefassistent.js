@@ -400,7 +400,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
         // c'est le Zusatz de S08 : la ligne doit nommer SON homme (05.09).
         { view: "loehne", name: clean(z.name) });
   }
-  const rang = { hoch: 0, mittel: 1, niedrig: 2 }; for (const x of (zeilen && zeilen.abgelehntMitIst) || []) out.push({ maId: x.maId || null, name: clean(x.name), typ: "abgelehnt_mit_istzeit", schwere: "mittel", text: `${x.datum}: Schicht abgelehnt, aber Istzeit freigegeben — bitte entscheiden`, ziel: x.weekTag ? { view: "unbest", weekTag: x.weekTag } : { view: "unbest" } });   // 17.11 (M6) : die Ablehnung gewinnt, der Lohn entscheidet
+  const rang = { hoch: 0, mittel: 1, niedrig: 2 }; for (const x of (zeilen && zeilen.abgelehntMitIst) || []) out.push({ maId: x.maId || null, name: clean(x.name), typ: "abgelehnt_mit_istzeit", schwere: "mittel", text: x.stand === "geaendert" ? `${x.datum}: Schicht geändert, aber Istzeit freigegeben — bitte bestätigen` : `${x.datum}: Schicht abgelehnt, aber Istzeit freigegeben — bitte entscheiden`, ziel: x.weekTag ? { view: "unbest", weekTag: x.weekTag } : { view: "unbest" } });   // 17.11 (M6) : die Ablehnung gewinnt, der Lohn entscheidet
   return out.sort((a, b) => (rang[a.schwere] - rang[b.schwere])
     || String(a.name).localeCompare(String(b.name), "de"));
 }
