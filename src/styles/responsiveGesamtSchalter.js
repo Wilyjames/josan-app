@@ -34,7 +34,16 @@ export function responsiveGesamtAn() {
 export function responsiveGesamtEinsetzen(doc = typeof document !== "undefined" ? document : null) {
   if (!responsiveGesamtAn()) return false;
   if (!doc || !doc.documentElement) return false;
+  if (feinAn() && !doc.documentElement.hasAttribute(FEIN_ATTR)) doc.documentElement.setAttribute(FEIN_ATTR, "");   // 17.11 · voir responsiveGesamtFein.css
   if (doc.documentElement.hasAttribute(R311_ATTR)) return false;
   doc.documentElement.setAttribute(R311_ATTR, "");
   return true;
+}
+
+// 17.11.2026 · M6.DIAG — le facteur grand écran de R3.1.1 ramené à 1 jusqu'à 2399 px (responsiveGesamtFein.css).
+// Clé read_from["ui:responsive_gesamt_fein"] = "an", STANDARD AUS ; posé par le même poseur, au même regard.
+export const FEIN_SCHALTER = "ui:responsive_gesamt_fein";
+export const FEIN_ATTR = "data-r311-fein";
+export function feinAn() {
+  try { return schalterAn(FEIN_SCHALTER) === true; } catch { return false; }
 }
