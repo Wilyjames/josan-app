@@ -2333,7 +2333,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer la même saisie (même nom, même période, même art) crée un NOUVEL Antrag (id distinct, rid()) à chaque appel, aucune clé n'identifie l'absence pour la fusionner, le même geste répété s'additionne dans state:antraege",
-     "quelle": "src/modules/zeitbefund/repository.js:550"
+     "quelle": "src/modules/zeitbefund/repository.js:574"
     },
     {
      "porte": "zeitbefundRepository.abwesenheitEintragen",
@@ -2343,7 +2343,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_abwesenheit",
-     "quelle": "src/modules/zeitbefund/repository.js:578"
+     "quelle": "src/modules/zeitbefund/repository.js:602"
     },
     {
      "porte": "zeitbefundRepository.abwesenheitEintragen",
@@ -3406,7 +3406,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-      "quelle": "src/modules/zeitbefund/repository.js:1393"
+      "quelle": "src/modules/zeitbefund/repository.js:1417"
      },
      "gelesen": "une seule reprise effective : le premier appel retire l'Antrag de state:antraege ; le second ne le retrouve plus (filter sur l'id) et est refusé avant toute écriture"
     },
@@ -3418,7 +3418,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la reprise sur un Antrag déjà retiré ne retrouve plus rien (`weg` est null) et refuse avec le même motif ANTRAG_UNBEKANNT ; aucune seconde suppression, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/zeitbefund/repository.js:1166"
+     "quelle": "src/modules/zeitbefund/repository.js:1190"
     },
     {
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
@@ -3428,7 +3428,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_abwesenheit_zurueck",
-     "quelle": "src/modules/zeitbefund/repository.js:1191"
+     "quelle": "src/modules/zeitbefund/repository.js:1215"
     },
     {
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",

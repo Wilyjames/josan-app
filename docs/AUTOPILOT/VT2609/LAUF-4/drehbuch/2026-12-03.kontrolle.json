@@ -1662,7 +1662,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter le même décompte ajoute une NOUVELLE version (append-only, le numéro compte toutes les entrées de décompte) ; aucune fusion, la version la plus récente commande",
-     "quelle": "src/modules/zeitbefund/repository.js:734"
+     "quelle": "src/modules/zeitbefund/repository.js:758"
     },
     {
      "porte": "zeitbefundRepository.abrechnungSetzen",
@@ -1672,7 +1672,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_abgerechnet",
-     "quelle": "src/modules/zeitbefund/repository.js:833"
+     "quelle": "src/modules/zeitbefund/repository.js:857"
     },
     {
      "porte": "zeitbefundRepository.abrechnungSetzen",
@@ -9062,7 +9062,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:149"
+    "quelle": "src/modules/fuhrpark/repository.js:150"
    },
    "lesen": [
     {
@@ -9084,7 +9084,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:149"
+     "quelle": "src/modules/fuhrpark/repository.js:150"
     }
    ],
    "deckt": [
@@ -9132,7 +9132,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:149"
+    "quelle": "src/modules/fuhrpark/repository.js:150"
    },
    "lesen": [
     {
@@ -9154,7 +9154,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:149"
+     "quelle": "src/modules/fuhrpark/repository.js:150"
     }
    ],
    "deckt": [
@@ -9201,7 +9201,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:149"
+    "quelle": "src/modules/fuhrpark/repository.js:150"
    },
    "lesen": [
     {
@@ -9223,7 +9223,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:149"
+     "quelle": "src/modules/fuhrpark/repository.js:150"
     }
    ],
    "deckt": [
@@ -9269,7 +9269,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:149"
+    "quelle": "src/modules/fuhrpark/repository.js:150"
    },
    "lesen": [
     {
@@ -9291,7 +9291,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:149"
+     "quelle": "src/modules/fuhrpark/repository.js:150"
     }
    ],
    "deckt": [
@@ -9344,7 +9344,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:149"
+    "quelle": "src/modules/fuhrpark/repository.js:150"
    },
    "lesen": [
     {
@@ -9366,7 +9366,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:149"
+     "quelle": "src/modules/fuhrpark/repository.js:150"
     }
    ],
    "deckt": [
@@ -15553,7 +15553,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung",
-    "quelle": "src/modules/zeitbefund/repository.js:1391"
+    "quelle": "src/modules/zeitbefund/repository.js:1415"
    },
    "lesen": [
     {
@@ -15575,7 +15575,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung",
-     "quelle": "src/modules/zeitbefund/repository.js:1391"
+     "quelle": "src/modules/zeitbefund/repository.js:1415"
     }
    ],
    "deckt": [
@@ -16905,7 +16905,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:149"
+    "quelle": "src/modules/fuhrpark/repository.js:150"
    },
    "lesen": [
     {
@@ -16927,7 +16927,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:149"
+     "quelle": "src/modules/fuhrpark/repository.js:150"
     }
    ],
    "deckt": [
@@ -16971,7 +16971,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:149"
+    "quelle": "src/modules/fuhrpark/repository.js:150"
    },
    "lesen": [
     {
@@ -16993,7 +16993,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:149"
+     "quelle": "src/modules/fuhrpark/repository.js:150"
     }
    ],
    "deckt": [
@@ -17039,7 +17039,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:1436"
+    "quelle": "src/modules/fuhrpark/repository.js:1437"
    },
    "lesen": [
     {
@@ -17062,7 +17062,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:1436"
+     "quelle": "src/modules/fuhrpark/repository.js:1437"
     }
    ],
    "deckt": [
@@ -17106,7 +17106,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:150"
+    "quelle": "src/modules/fuhrpark/repository.js:151"
    },
    "lesen": [
     {
@@ -17128,7 +17128,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:150"
+     "quelle": "src/modules/fuhrpark/repository.js:151"
     }
    ],
    "deckt": [

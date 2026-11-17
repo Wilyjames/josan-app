@@ -2066,7 +2066,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la demande en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1180"
+     "quelle": "src/modules/fuhrpark/repository.js:1181"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
@@ -2076,7 +2076,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_anfrage_gestellt",
-     "quelle": "src/modules/fuhrpark/repository.js:1185"
+     "quelle": "src/modules/fuhrpark/repository.js:1186"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
@@ -2484,7 +2484,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même panne en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1445"
+     "quelle": "src/modules/fuhrpark/repository.js:1446"
     },
     {
      "porte": "fuhrparkRepository.panneMelden",
@@ -2494,7 +2494,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "panne_gemeldet",
-     "quelle": "src/modules/fuhrpark/repository.js:1466"
+     "quelle": "src/modules/fuhrpark/repository.js:1467"
     },
     {
      "porte": "fuhrparkRepository.panneMelden",
@@ -8198,7 +8198,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même état, la porte relit l'entrée dans la file de state:akten, voit que geprueft vaut déjà la cible et rend l'état tel quel : aucune écriture, aucune seconde ligne de journal, aucun nouvel horodatage",
-     "quelle": "src/modules/projekte/repository.js:221"
+     "quelle": "src/modules/projekte/repository.js:222"
     },
     {
      "porte": "aktenRepository.punktGeprueft",
@@ -8208,7 +8208,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "checkliste_punkt_geprueft",
-     "quelle": "src/modules/projekte/repository.js:235"
+     "quelle": "src/modules/projekte/repository.js:236"
     },
     {
      "porte": "aktenRepository.punktGeprueft",
@@ -8527,7 +8527,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même patch rejoué écrit les mêmes valeurs, date de nouveau « geaendert » et ajoute une seconde ligne de Verlauf ; un patch donné en fonction est appliqué sur l'état relu",
-     "quelle": "src/modules/projekte/repository.js:426"
+     "quelle": "src/modules/projekte/repository.js:428"
     },
     {
      "porte": "projekteRepository.aendern",
@@ -8537,7 +8537,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "projekt_geaendert",
-     "quelle": "src/modules/projekte/repository.js:373"
+     "quelle": "src/modules/projekte/repository.js:375"
     },
     {
      "porte": "projekteRepository.aendern",
@@ -8896,7 +8896,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "projekt_angelegt",
-     "quelle": "src/modules/projekte/repository.js:336"
+     "quelle": "src/modules/projekte/repository.js:338"
     },
     {
      "porte": "projekteRepository.anlegen",
@@ -9244,7 +9244,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même prix rejoué remplace la même entrée du catalogue (rien ne s'additionne) mais relogue à chaque appel ; un prix vide supprime le code",
-     "quelle": "src/modules/projekte/repository.js:589"
+     "quelle": "src/modules/projekte/repository.js:591"
     },
     {
      "porte": "projekteRepository.katalogSetzen",
@@ -9254,7 +9254,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "katalog_preis",
-     "quelle": "src/modules/projekte/repository.js:592"
+     "quelle": "src/modules/projekte/repository.js:594"
     },
     {
      "porte": "projekteRepository.katalogSetzen",
@@ -13909,7 +13909,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même lot retombe sur « schon erfasst » pour chaque ligne déjà posée ; aucune seconde écriture dans state:ist, le retour nomme chaque ligne sautée",
-     "quelle": "src/modules/zeitbefund/repository.js:1068"
+     "quelle": "src/modules/zeitbefund/repository.js:1092"
     },
     {
      "porte": "zeitbefundRepository.kastenNachPlan",
@@ -18652,7 +18652,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund angeben — die Löschung wird protokolliert",
-    "quelle": "src/modules/projekte/repository.js:426"
+    "quelle": "src/modules/projekte/repository.js:428"
    },
    "lesen": [
     {
@@ -18674,7 +18674,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund angeben — die Löschung wird protokolliert",
-     "quelle": "src/modules/projekte/repository.js:426"
+     "quelle": "src/modules/projekte/repository.js:428"
     }
    ],
    "deckt": [
@@ -18789,7 +18789,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la suppression rejouée trouve le projet absent : elle rend sans réécrire le magasin ni poser de seconde ligne de Verlauf (le premier appel a retiré projet et Nachträge)",
-     "quelle": "src/modules/projekte/repository.js:416"
+     "quelle": "src/modules/projekte/repository.js:418"
     },
     {
      "porte": "projekteRepository.loeschen",
@@ -18799,7 +18799,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "projekt_geloescht",
-     "quelle": "src/modules/projekte/repository.js:428"
+     "quelle": "src/modules/projekte/repository.js:430"
     },
     {
      "porte": "projekteRepository.loeschen",
@@ -21533,7 +21533,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_nach_plan_zurueck",
-     "quelle": "src/modules/zeitbefund/repository.js:1248"
+     "quelle": "src/modules/zeitbefund/repository.js:1272"
     },
     {
      "porte": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
@@ -21907,7 +21907,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1392"
+    "quelle": "src/modules/zeitbefund/repository.js:1416"
    },
    "lesen": [
     {
@@ -21929,7 +21929,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1392"
+     "quelle": "src/modules/zeitbefund/repository.js:1416"
     }
    ],
    "deckt": [

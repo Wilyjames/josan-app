@@ -7368,7 +7368,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même position (même id, mêmes champs) la rend telle quelle : ni écriture, ni ligne de Verlauf (Gate Sweep 7)",
-     "quelle": "src/modules/fuhrpark/repository.js:752"
+     "quelle": "src/modules/fuhrpark/repository.js:753"
     },
     {
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
@@ -7378,7 +7378,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kfz_kosten_erfasst",
-     "quelle": "src/modules/fuhrpark/repository.js:778"
+     "quelle": "src/modules/fuhrpark/repository.js:779"
     },
     {
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
@@ -7703,7 +7703,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même fiche avec son id réécrit les mêmes champs, createdAt est conservé, aucun doublon ; une ligne fahrzeug_geaendert s'ajoute",
-     "quelle": "src/modules/fuhrpark/repository.js:263"
+     "quelle": "src/modules/fuhrpark/repository.js:264"
     },
     {
      "porte": "fuhrparkRepository.speichern",
@@ -7713,7 +7713,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_angelegt",
-     "quelle": "src/modules/fuhrpark/repository.js:277"
+     "quelle": "src/modules/fuhrpark/repository.js:278"
     },
     {
      "porte": "fuhrparkRepository.speichern",
@@ -8055,7 +8055,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même police avec son id réécrit les mêmes champs : aucun doublon, une ligne versicherung_geaendert de plus",
-     "quelle": "src/modules/fuhrpark/repository.js:861"
+     "quelle": "src/modules/fuhrpark/repository.js:862"
     },
     {
      "porte": "fuhrparkRepository.versicherungSpeichern",
@@ -8065,7 +8065,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "versicherung_angelegt",
-     "quelle": "src/modules/fuhrpark/repository.js:866"
+     "quelle": "src/modules/fuhrpark/repository.js:867"
     },
     {
      "porte": "fuhrparkRepository.versicherungSpeichern",
@@ -30442,7 +30442,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:820"
+    "quelle": "src/modules/fuhrpark/repository.js:821"
    },
    "lesen": [
     {
@@ -30464,7 +30464,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:820"
+     "quelle": "src/modules/fuhrpark/repository.js:821"
     }
    ],
    "deckt": [
@@ -30581,7 +30581,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une position déjà retirée, la porte rend { id, schon: true } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:781"
+     "quelle": "src/modules/fuhrpark/repository.js:782"
     },
     {
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
@@ -30591,7 +30591,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kfz_kosten_geloescht",
-     "quelle": "src/modules/fuhrpark/repository.js:798"
+     "quelle": "src/modules/fuhrpark/repository.js:799"
     },
     {
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
@@ -30934,7 +30934,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un véhicule déjà retiré, la porte rend { id, geloescht: false } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:928"
+     "quelle": "src/modules/fuhrpark/repository.js:929"
     },
     {
      "porte": "fuhrparkRepository.loeschen",
@@ -30944,7 +30944,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_geloescht",
-     "quelle": "src/modules/fuhrpark/repository.js:971"
+     "quelle": "src/modules/fuhrpark/repository.js:972"
     },
     {
      "porte": "fuhrparkRepository.loeschen",
@@ -31036,7 +31036,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:1080"
+    "quelle": "src/modules/fuhrpark/repository.js:1081"
    },
    "lesen": [
     {
@@ -31058,7 +31058,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:1080"
+     "quelle": "src/modules/fuhrpark/repository.js:1081"
     }
    ],
    "deckt": [
@@ -31175,7 +31175,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une police déjà retirée, la porte rend { id, schon: true } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:1011"
+     "quelle": "src/modules/fuhrpark/repository.js:1012"
     },
     {
      "porte": "fuhrparkRepository.versicherungLoeschen",

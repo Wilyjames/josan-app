@@ -5312,7 +5312,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "unbekannter Pfad",
-      "quelle": "src/data/repositories/planung.js:1008"
+      "quelle": "src/data/repositories/planung.js:1011"
      },
      "gelesen": "un seul conflit tranché, une seule ligne plan_konflikt_geloest au Verlauf ; le second clic ne retrouve plus le chemin dans les conflits ouverts et rend { gesetzt: false }"
     },
@@ -5324,7 +5324,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un conflit déjà tranché, la porte ne le trouve plus et rend { gesetzt: false, grund: « unbekannter Pfad » } : aucune seconde ligne de Verlauf, aucune seconde écriture de la semaine",
-     "quelle": "src/data/repositories/planung.js:1004"
+     "quelle": "src/data/repositories/planung.js:1007"
     },
     {
      "porte": "planungRepository.planKonfliktWahlSetzen",
@@ -5334,7 +5334,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_konflikt_geloest",
-     "quelle": "src/data/repositories/planung.js:1027"
+     "quelle": "src/data/repositories/planung.js:1030"
     },
     {
      "porte": "planungRepository.planKonfliktWahlSetzen",
@@ -5615,7 +5615,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le battement répété sur le même Kasten n'écrit pas tant que la pastille vit encore plus de 30 s : une seule entrée pour la session, une seule ligne de Verlauf",
-     "quelle": "src/data/repositories/planung.js:1067"
+     "quelle": "src/data/repositories/planung.js:1070"
     },
     {
      "porte": "planungRepository.praesenzSetzen",
@@ -5625,7 +5625,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_kasten_uebernommen",
-     "quelle": "src/data/repositories/planung.js:1083"
+     "quelle": "src/data/repositories/planung.js:1086"
     },
     {
      "porte": "planungRepository.praesenzSetzen",
@@ -5929,7 +5929,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué après le départ, la porte ne trouve plus la pastille et rend { gesetzt: false, unveraendert: true } : aucune écriture, aucune seconde ligne de Verlauf",
-     "quelle": "src/data/repositories/planung.js:1096"
+     "quelle": "src/data/repositories/planung.js:1099"
     },
     {
      "porte": "planungRepository.praesenzVerlassen",
@@ -5939,7 +5939,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_kasten_freigegeben",
-     "quelle": "src/data/repositories/planung.js:1102"
+     "quelle": "src/data/repositories/planung.js:1105"
     },
     {
      "porte": "planungRepository.praesenzVerlassen",
@@ -7112,7 +7112,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_zusammengefuehrt",
-     "quelle": "src/data/repositories/planung.js:972"
+     "quelle": "src/data/repositories/planung.js:975"
     },
     {
      "porte": "planungRepository.writeWeekZusammengefuehrt",
@@ -11575,7 +11575,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même fiche à l'identique rend la fiche existante : ni écriture, ni ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:1064"
+     "quelle": "src/modules/fuhrpark/repository.js:1065"
     },
     {
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
@@ -11585,7 +11585,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fuehrerschein_gesetzt",
-     "quelle": "src/modules/fuhrpark/repository.js:1077"
+     "quelle": "src/modules/fuhrpark/repository.js:1078"
     },
     {
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
@@ -11935,7 +11935,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter le même procès-verbal en écrit un second (id neuf, nouvelle ligne de Verlauf, nouvel avis) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1264"
+     "quelle": "src/modules/fuhrpark/repository.js:1265"
     },
     {
      "porte": "fuhrparkRepository.protokollAnlegen",
@@ -11945,7 +11945,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_uebernommen",
-     "quelle": "src/modules/fuhrpark/repository.js:1308"
+     "quelle": "src/modules/fuhrpark/repository.js:1309"
     },
     {
      "porte": "fuhrparkRepository.protokollAnlegen",
@@ -12368,7 +12368,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même conducteur, la porte rend le résultat sans écrire (« rien à faire, comme le trigger ») : une seule période ouverte, ni seconde ligne de Verlauf, ni second avis",
-     "quelle": "src/modules/fuhrpark/repository.js:299"
+     "quelle": "src/modules/fuhrpark/repository.js:300"
     },
     {
      "porte": "fuhrparkRepository.zuordnen",
@@ -12378,7 +12378,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zuordnung_angelegt",
-     "quelle": "src/modules/fuhrpark/repository.js:363"
+     "quelle": "src/modules/fuhrpark/repository.js:364"
     },
     {
      "porte": "fuhrparkRepository.zuordnen",
@@ -12533,7 +12533,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Fahrzeug wurde inzwischen {wer} zugeordnet — bitte neu laden und erneut wählen",
-    "quelle": "src/modules/fuhrpark/repository.js:314",
+    "quelle": "src/modules/fuhrpark/repository.js:315",
     "werte": [
      {
       "was": "collision du magasin",
@@ -12573,7 +12573,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Fahrzeug wurde inzwischen {wer} zugeordnet — bitte neu laden und erneut wählen",
-     "quelle": "src/modules/fuhrpark/repository.js:314",
+     "quelle": "src/modules/fuhrpark/repository.js:315",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -30018,7 +30018,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même saisie rejouée tant que l'avenant est « erfasst » rend l'avenant existant ; dès qu'il a avancé (Prüfung et au-delà), une nouvelle saisie est un acte neuf",
-     "quelle": "src/modules/projekte/repository.js:587"
+     "quelle": "src/modules/projekte/repository.js:589"
     },
     {
      "porte": "projekteRepository.nachtragErfassen",
@@ -30028,7 +30028,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachtrag_erfasst",
-     "quelle": "src/modules/projekte/repository.js:633"
+     "quelle": "src/modules/projekte/repository.js:635"
     },
     {
      "porte": "projekteRepository.nachtragErfassen",
@@ -30457,7 +30457,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachtrag_eingereicht",
-     "quelle": "src/modules/projekte/repository.js:671"
+     "quelle": "src/modules/projekte/repository.js:673"
     },
     {
      "porte": "projekteRepository.nachtragStatus",
@@ -37565,7 +37565,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même constat relit l'ancien sidecar (`alt`) et réécrit une provenance équivalente (même canal, nouveau ts) ; le constat délégué a sa propre idempotence, qui n'est pas celle de cette porte",
-     "quelle": "src/modules/zeitbefund/repository.js:216"
+     "quelle": "src/modules/zeitbefund/repository.js:221"
     },
     {
      "porte": "zeitbefundRepository.durchfuehrungSetzen",
@@ -37575,7 +37575,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_durchfuehrung",
-     "quelle": "src/modules/zeitbefund/repository.js:630"
+     "quelle": "src/modules/zeitbefund/repository.js:654"
     },
     {
      "porte": "zeitbefundRepository.durchfuehrungSetzen",
@@ -37921,7 +37921,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même von/bis relit `vorher` dans state:ist et réécrit un objet équivalent ; le Verlauf note vorher = nachher, aucun second effet mesurable",
-     "quelle": "src/modules/zeitbefund/repository.js:472"
+     "quelle": "src/modules/zeitbefund/repository.js:496"
     },
     {
      "porte": "zeitbefundRepository.istSetzen",
@@ -37931,7 +37931,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_ist_gesetzt",
-     "quelle": "src/modules/zeitbefund/repository.js:496"
+     "quelle": "src/modules/zeitbefund/repository.js:520"
     },
     {
      "porte": "zeitbefundRepository.istSetzen",
@@ -38277,7 +38277,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer la même Meldung (même statut) relit `vorher` dans state:anwesen (déjà posé) et réécrit la même valeur ; le motif conservé reste celui d'avant tant que l'homme reste absent (behaltenerGrund), aucune ligne supplémentaire n'apparaît hors du Verlauf",
-     "quelle": "src/modules/zeitbefund/repository.js:357"
+     "quelle": "src/modules/zeitbefund/repository.js:381"
     },
     {
      "porte": "zeitbefundRepository.melden",
@@ -38287,7 +38287,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_gemeldet",
-     "quelle": "src/modules/zeitbefund/repository.js:368"
+     "quelle": "src/modules/zeitbefund/repository.js:392"
     },
     {
      "porte": "zeitbefundRepository.melden",
@@ -38709,7 +38709,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même qualification (même statut, même motif) relit `vorher` dans state:anwesen et réécrit une valeur équivalente ; la case ne change pas de fond, seul le Verlauf s'allonge",
-     "quelle": "src/modules/zeitbefund/repository.js:337"
+     "quelle": "src/modules/zeitbefund/repository.js:361"
     },
     {
      "porte": "zeitbefundRepository.qualifizieren",
@@ -38719,7 +38719,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_qualifiziert",
-     "quelle": "src/modules/zeitbefund/repository.js:436"
+     "quelle": "src/modules/zeitbefund/repository.js:460"
     },
     {
      "porte": "zeitbefundRepository.qualifizieren",
@@ -46657,7 +46657,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_zuordnungen_beendet",
-     "quelle": "src/modules/fuhrpark/repository.js:1014"
+     "quelle": "src/modules/fuhrpark/repository.js:1015"
     },
     {
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
@@ -46824,7 +46824,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un PV déjà révoqué, la porte le rend tel quel (« idempotent, pas de trace pour un non-geste ») : aucune seconde ligne de Verlauf, aucun second avis",
-     "quelle": "src/modules/fuhrpark/repository.js:1366"
+     "quelle": "src/modules/fuhrpark/repository.js:1367"
     },
     {
      "porte": "fuhrparkRepository.protokollWiderrufen",
@@ -46834,7 +46834,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_protokoll_widerrufen",
-     "quelle": "src/modules/fuhrpark/repository.js:1400"
+     "quelle": "src/modules/fuhrpark/repository.js:1401"
     },
     {
      "porte": "fuhrparkRepository.protokollWiderrufen",
@@ -62946,7 +62946,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même correction ajoute une NOUVELLE ligne identique (id distinct, rid()) ; aucune déduplication par contenu",
-     "quelle": "src/modules/zeitbefund/repository.js:590"
+     "quelle": "src/modules/zeitbefund/repository.js:614"
     },
     {
      "porte": "zeitbefundRepository.korrigieren",
@@ -62956,7 +62956,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_korrigiert",
-     "quelle": "src/modules/zeitbefund/repository.js:683"
+     "quelle": "src/modules/zeitbefund/repository.js:707"
     },
     {
      "porte": "zeitbefundRepository.korrigieren",
@@ -63113,7 +63113,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer la même reprise sur une qualification déjà retirée ne trouve rien de plus à effacer (`if (!alt) return null;`) et ne touche pas le sidecar une seconde fois ; state:anwesen reste à null",
-     "quelle": "src/modules/zeitbefund/repository.js:1042"
+     "quelle": "src/modules/zeitbefund/repository.js:1066"
     },
     {
      "porte": "zeitbefundRepository.qualifizierungZuruecknehmen",
@@ -63123,7 +63123,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zeitbefund_qualifizierung_zurueck",
-     "quelle": "src/modules/zeitbefund/repository.js:1145"
+     "quelle": "src/modules/zeitbefund/repository.js:1169"
     },
     {
      "porte": "zeitbefundRepository.qualifizierungZuruecknehmen",
@@ -68738,7 +68738,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "unbekannter Pfad",
-    "quelle": "src/data/repositories/planung.js:1008"
+    "quelle": "src/data/repositories/planung.js:1011"
    },
    "lesen": [
     {
@@ -68760,7 +68760,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "unbekannter Pfad",
-     "quelle": "src/data/repositories/planung.js:1008",
+     "quelle": "src/data/repositories/planung.js:1011",
      "erwartung": "R2 : après avoir tranché « meins », tenter de reposer l'autre valeur par la même porte : le conflit n'existe plus, refus ; la valeur du serveur ne se repose qu'en écrivant le plan (writeWeekZusammengefuehrt)"
     }
    ],
