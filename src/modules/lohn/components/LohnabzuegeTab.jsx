@@ -22,7 +22,7 @@ import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°115 : et la COUPE au salaire du 15.
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { abzugStand, abzugFaelligkeit } from "../../antraege/logic.js";
-import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { abzugVerfuegbar } from "../abzugVerfuegbar.js";   // B-13 Folge-2 (r363.6) : das AZK-Geld aus DERSELBEN Quelle wie Lohn-Monat und DATEV
+import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { abzugVerfuegbar, abzugAllesAn } from "../abzugVerfuegbar.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // B-13 Folge-2 (r363.6) : das AZK-Geld aus DERSELBEN Quelle wie Lohn-Monat und DATEV
 // 04.09 (R01 · A9) — « 39 OFFEN » a ete lu a 3,62:1 par la sonde ; l'encre
 // lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js";
@@ -239,7 +239,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // transformait en liste vide : l'écran annonçait « Keine Vorschuss-Anträge »
   // au lieu de « je n'ai pas pu lire ». Aucun Vorschuss n'était donc jamais
   // visible, et la coupe du 15 (n°115) ne pouvait pas s'appliquer.
-  const vq = useQuery({ queryKey: ["sonstige_antraege", "lohn"], queryFn: () => sonstigeAntraegeRepository.uebersicht() });
+  const vq = useQuery({ queryKey: ["sonstige_antraege", "lohn"], queryFn: () => sonstigeAntraegeRepository.uebersicht() }); const fpAbzQ = useQuery({ queryKey: ["lohn", "fuhrpark_abzug", "bestaetigt"], queryFn: () => fuhrparkAbzugRepository.bestaetigte(), enabled: abzugAllesAn() });   // D2 : derselbe Schlüssel wie LohnBereich ; AUS = keine Lesung
   const vorschuesse = useMemo(() => (((vq.data || {}).antraege) || [])
     .filter((a) => a.typ === "vorschuss")
     .filter((a) => !suche || String(a.name || "").toLowerCase().includes(String(suche).toLowerCase()))
@@ -326,7 +326,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     // La soustraction (Brutto − Vorschüsse déjà coupés − carburant confirmé du
     // même mois) vit dans `abzugVerfuegbar.js`, où un banc la joue.
     return abzugVerfuegbar({ name, monat: m, zeilen: (monat || {}).rows || [],
-      vorschuesse: ((vq.data || {}).antraege) || [], kraftstoff: az.liste || [] });
+      vorschuesse: ((vq.data || {}).antraege) || [], kraftstoff: az.liste || [], fuhrpark: fpAbzQ.data || [] });   // D2 (17.11) : unter lohn:abzug_verfuegbar_alles_1117 auch der bestätigte Fuhrpark-Abzug
     // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
     // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
     // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
