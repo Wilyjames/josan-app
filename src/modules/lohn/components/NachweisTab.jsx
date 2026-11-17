@@ -77,9 +77,9 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // CHANTIER. Un férié travaillé est payé par ses heures + le FZ (① — déjà
       // le n°111) ; un férié chômé au chantier ne vaut RIEN (②) ; seul le côté
       // BÜRO en reçoit une, marquée `buero:true` (③, règle propre du n°143).
-      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, stundenProTag: bueroNachweisStundenProTag(ma, (quellen.bkonfig || {})[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
+      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroNachweisStundenProTag(ma, (quellen.bkonfig || {})[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
     });
-  }, [ma, monat, quellen, sd, einsaetze]);
+  }, [ma, monat, quellen, sd, einsaetze, ist, befund]);
 
   // « Appartient au document Büro » — le jour Büro lui-même, et la journée de
   // férié que le n°272 lui réserve. Ce prédicat est la répartition du n°143.
@@ -119,7 +119,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
         buero: quellen.buero || [],
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund });
       // Chaque chaîne remonte le temps avec SES seules sources.
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
@@ -234,7 +234,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
         buero: quellen.buero || [],
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund });
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
     };

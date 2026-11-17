@@ -65,7 +65,7 @@ export function lohnMonatKonfig(konfigRoh, heute = heuteIso(), jetztMs = heute &
 // sous-vue de l'App la lit désormais aussi, et l'App ne charge pas LohnBereich.)
 // n°321 : la carte est posée sous le nom des STAMMDATEN et demandée sous le
 // nom de la ligne de paie — `namensSchluessel` des deux côtés.
-export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, einsaetze }) {
+export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, einsaetze, ist = null, befund = null }) {   // B1 (17.11) : ist/befund — lus seulement sous lohn:urlaub_arbeit_mit_ist_1117
   const jeMonat = new Map();
   return (monat) => {
     if (jeMonat.has(monat)) return jeMonat.get(monat);
@@ -73,7 +73,7 @@ export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, ei
     const schulungen = (verwaltung && verwaltung.schulungen) || [];
     const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
     for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {   // EXT-15 : Büro-Personal → Lohn › Büro
-      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd });
+      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd, ist, befund });
       if (kats.length) map.set(namensSchluessel(ma.name), kats);
     }
     jeMonat.set(monat, map);
@@ -117,7 +117,7 @@ export function lohnMonatAltRechner({ einsaetze = [], sd, quellen = {}, ...argum
     if (jeMonat.has(monat)) return jeMonat.get(monat);
     if (!eAlt) eAlt = einsaetzeAlteRegel(einsaetze, sdAlt);
     const res = mitPausenregelAb(sdAlt, () => {
-      const kat = kategorienJeMaBauer({ antraege: quellen.antraege || null, verwaltung: quellen.verwaltung || null, sd: sdAlt, einsaetze: eAlt });
+      const kat = kategorienJeMaBauer({ antraege: quellen.antraege || null, verwaltung: quellen.verwaltung || null, sd: sdAlt, einsaetze: eAlt, ist: argumente.ist || null, befund: argumente.befund || null });
       const azk = azkAuszahlungBauer({ sd: sdAlt, einsaetze: eAlt, kategorienJeMaFuer: kat, ist: argumente.ist || {}, befund: argumente.befund || null,
         azkEinstellungen: quellen.azkEinstellungen || [], merk: quellen.merk || {}, azkKorrekturen: quellen.azkKorrekturen || [] });
       return berechneLohnMonat(lohnMonatArgumente({ ...argumente, einsaetze: eAlt, sd: sdAlt, monat, kategorienJeMaFuer: kat, azkAuszahlungFuer: azk, ausgleichFuer: null }));
@@ -191,8 +191,8 @@ export function useLohnMonatQuellen({ data, ist = {}, befund = null }) {
   const { statusMap } = useLohnStatusMap(data, konfig); const einsaetze = useMemo(() => (kf.laedt ? einsaetzeRoh : lohnZaehltMarkiert(einsaetzeRoh, konfig, statusMap)), [einsaetzeRoh, kf.laedt, konfig, statusMap]);   // audit 10.11 Lohn M1
   const antraegeQ = useQuery({ queryKey: LOHN_ANTRAEGE_QK, queryFn: () => sGet("state:antraege", []) });
   const vwQ = useQuery({ queryKey: LOHN_VERWALTUNG_QK, queryFn: () => verwaltungRepository.uebersicht() });
-  const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze }),
-    [antraegeQ.data, vwQ.data, sd, einsaetze]);
+  const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze, ist, befund }),
+    [antraegeQ.data, vwQ.data, sd, einsaetze, ist, befund]);
   const { fuer: azkAuszahlungFuer } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund });
   return { einsaetze, konfig, statusMap, sonderfaelle: sfall.karte ?? undefined, kategorienJeMaFuer, azkAuszahlungFuer, laedt: !!kf.laedt };
 }

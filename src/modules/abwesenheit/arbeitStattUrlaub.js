@@ -15,7 +15,7 @@
 //  La question « ce jour est-il travaillé ? » a UNE réponse : `arbeitsTageVon`
 //  (la même que la paie). Ce fichier ne la recalcule pas.
 // ============================================================
-import { arbeitsTageVon } from "../lohn/nachweis.js";
+import { arbeitsTageVon, istLeserFuer } from "../lohn/nachweis.js";
 import { abwesenheitInKraft } from "./regeln.js";
 import { gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
@@ -30,13 +30,13 @@ const tagIso = (e) => {
  *  Rend [{ antragId, name, datum, grund }] trié — `grund` :
  *   · "gearbeitet"          — une Schicht payée ce jour-là : le congé ne compte pas ;
  *   · "freigabe_abgelehnt"  — Freigabe refusée, la Schicht (à venir) reste due. */
-export function urlaubArbeitKonflikte({ antraege = [], einsaetze = [], freigaben = null, heute = berlinTag(new Date()) } = {}) {
+export function urlaubArbeitKonflikte({ antraege = [], einsaetze = [], freigaben = null, heute = berlinTag(new Date()), ist = null, befund = null } = {}) {
   const out = [];
   const arbeitJeName = new Map();
   for (const a of Array.isArray(antraege) ? antraege : []) {
     if (!a || a.typ !== "urlaub" || !abwesenheitInKraft(a) || !a.von) continue;
     const von = String(a.von).slice(0, 10), bis = String(a.bis || a.von).slice(0, 10);
-    if (!arbeitJeName.has(a.name)) arbeitJeName.set(a.name, arbeitsTageVon(einsaetze, a.name, null, heute));
+    if (!arbeitJeName.has(a.name)) arbeitJeName.set(a.name, arbeitsTageVon(einsaetze, a.name, null, heute, istLeserFuer(ist, befund)));
     const arbeit = arbeitJeName.get(a.name);
     const gesehen = new Set();
     for (const t of arbeit) {
