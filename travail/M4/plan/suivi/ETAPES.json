@@ -1185,7 +1185,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "hf/1119 5a8bbc4a9a PROD 08:31:30Z : écrans Projektierung (résultat, Personal/Material, téléphone) + sec-b + Wochenplan nom. Staging 08:14:49Z +15 propre ; CTRL CONFORME 08:18Z ; réserve audit-knopf (11 title) → hf/1120. Carte 842 62ca571b00d8.",
+   "note": "hf/1120 9ffa58e2d0 PROD 09:24:07Z : HF6 marque « nicht gesendet » jugée sur la copie (Plan senden) + nom écrasé à la racine + 14 title Projektierung (audit-knopf vert, réserve hf/1119 levée). Staging 09:05:18Z +15 propre, R9 vert, CTRL CONFORME 09:23Z. Carte 842 62ca571b00d8.",
    "id": "HF7b",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",

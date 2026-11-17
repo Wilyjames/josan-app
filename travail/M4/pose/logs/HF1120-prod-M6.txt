@@ -1,0 +1,11 @@
+Tue Nov 17 09:23:44 UTC 2026
+9ffa58e2d0 Hotfix hf/1120 : chaîne après HF6 2bc94d581b et d07b896f40 (LIENS-LAUF-4, LIENS-PLAN)
+✨ Success! Uploaded 98 files (69 already uploaded) (2.23 sec)
+
+Total Upload: 0.35 KiB / gzip: 0.25 KiB
+Uploaded josan-app (5.69 sec)
+Deployed josan-app triggers (1.39 sec)
+  josan-cockpit.de (custom domain)
+  www.josan-cockpit.de (custom domain)
+Current Version ID: 70a25eda-b0e7-4cc6-bd7c-6cb93d763308
+Tue Nov 17 09:24:07 UTC 2026
