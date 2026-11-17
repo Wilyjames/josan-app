@@ -11,7 +11,8 @@
 //  Hinweis (hinweisTextEinweisung.js). Aucun numéro de téléphone, aucune
 //  heure, aucun signal n'est supposé.
 // ============================================================
-import { ZUSTAND, HINWEIS_ART, hinweisArt, hinweisSchluessel, modellMitKorrekturen, planVon } from "./dossier.js";
+import { ZUSTAND, HINWEIS_ART, ausgabeStatus, hinweisArt, hinweisSchluessel, modellMitKorrekturen, planVon } from "./dossier.js";
+import { STATUS_VOLLSTAENDIG, VOLLSTAENDIG_WORT } from "./ausgabeStatus.js";
 import { geltung } from "./wochenplan.js";
 import { hinweisText, hinweisBezug } from "./hinweisText.js";
 import { EINWEISUNG_TEXT } from "./hinweisTextEinweisung.js";
@@ -76,7 +77,7 @@ function roSignale(plan, modell, blaetter) {
  * @param {object} [optionen] { haus }
  * @returns {object} la fiche, avec `hinweise: [{ code, … }]`
  */
-export function einweisungFuerSchicht(dossier, plan, modell, schicht, { haus } = {}) {
+export function einweisungFuerSchicht(dossier, plan, modell, schicht, { haus, status } = {}) {
   const d = dossier || {};
   const m = modell || (d.modell ? modellMitKorrekturen(d.modell, d.korrekturen) : null);
   const p = plan || (d.modell ? planVon(d, { haus: haus || {} }) : null);
@@ -92,7 +93,10 @@ export function einweisungFuerSchicht(dossier, plan, modell, schicht, { haus } =
   const g = geltung(kopf);
   const imZeitraum = g && s.datum ? s.datum >= g.von && s.datum <= g.bis : (s.imZeitraum ?? null);
   const geprueft = d.zustand === ZUSTAND.GEPRUEFT || d.zustand === ZUSTAND.EXPORTIERT;
-  if (!geprueft) hinweise.push({ code: "dossier_nicht_geprueft", zustand: d.zustand || null });
+  // Planification terminée, tous les Hinweise traités (ausgabeStatus.js) : la fiche n'est plus un
+  // Entwurf. Elle ne se dit pas « geprüft » pour autant : cela reste à la deuxième personne.
+  const abgeschlossen = !geprueft && (status || ausgabeStatus(d, { haus: haus || {} })) === STATUS_VOLLSTAENDIG;
+  if (!geprueft && !abgeschlossen) hinweise.push({ code: "dossier_nicht_geprueft", zustand: d.zustand || null });
   if (!s.datum) hinweise.push({ code: "schicht_ohne_datum" });
   if (imZeitraum === false) hinweise.push({ code: "schicht_ausserhalb_geltung", datum: s.datum, von: g ? g.von : null, bis: g ? g.bis : null });
   else if (imZeitraum == null && s.datum) hinweise.push({ code: "geltung_unbekannt" });
@@ -118,7 +122,7 @@ export function einweisungFuerSchicht(dossier, plan, modell, schicht, { haus } =
     gueltigVon: kopf.inKraft || null, gueltigBis: kopf.ausserKraft || null,
   };
   const zustand = {
-    zustand: d.zustand || null, geprueft, imZeitraum, grenze,
+    zustand: d.zustand || null, geprueft, abgeschlossen, imZeitraum, grenze,
     pruefer: geprueft && d.pruefer ? d.pruefer.name || null : null,
     // La fiche ne vaut comme instruction que contrôlée ET dans la validité.
     gueltig: geprueft && imZeitraum === true,
@@ -246,8 +250,10 @@ export function einweisungFuerSchicht(dossier, plan, modell, schicht, { haus } =
 
 /** Les fiches de plusieurs Schichten, dans l'ordre des dates. */
 export function einweisungenFuerSchichten(dossier, plan, modell, schichten, optionen) {
+  // L'état de sortie se calcule une fois pour toutes les fiches, pas une fois par Schicht.
+  const mit = { ...(optionen || {}), status: (optionen && optionen.status) || (dossier ? ausgabeStatus(dossier, { haus: (optionen && optionen.haus) || {} }) : undefined) };
   return [...(schichten || [])].sort((a, b) => String(a.datum || "").localeCompare(String(b.datum || "")))
-    .map((s) => einweisungFuerSchicht(dossier, plan, modell, s, optionen));
+    .map((s) => einweisungFuerSchicht(dossier, plan, modell, s, mit));
 }
 
 const hinweisSatz = (h) => {
@@ -279,7 +285,7 @@ export function einweisungBloecke(e) {
     { label: "Sicherungsplan", wert: `${k.sicherungsplanNr || "—"}${k.version != null ? ` · Projektierung Version ${k.version}` : ""}${k.ausgabe ? ` · Ausgabe ${k.ausgabe}` : ""}` },
     { label: "Gültig", wert: `${zeit(k.gueltigVon)} bis ${zeit(k.gueltigBis)}` },
     { label: "Betra", wert: k.betra || "", leer: !k.betra },
-    { label: "Stand der Projektierung", wert: e.zustand.geprueft ? `geprüft${e.zustand.pruefer ? ` (${e.zustand.pruefer})` : ""}` : "NICHT GEPRÜFT", fett: !e.zustand.geprueft },
+    { label: "Stand der Projektierung", wert: e.zustand.geprueft ? `geprüft${e.zustand.pruefer ? ` (${e.zustand.pruefer})` : ""}` : e.zustand.abgeschlossen ? VOLLSTAENDIG_WORT : "NICHT GEPRÜFT", fett: !e.zustand.geprueft && !e.zustand.abgeschlossen },
   ] });
 
   bloecke.push({ id: "gleise", titel: "Gleise", zeilen: e.gleise.flatMap((g) => {

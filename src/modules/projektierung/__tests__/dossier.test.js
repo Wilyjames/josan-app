@@ -167,8 +167,10 @@ describe("⑤ ce qui a été contrôlé est ce qui sort", () => {
     expect(planVon(d).blaetter[0].links.annaeherungsstreckeM).toBe(1120);
   });
 
-  it("la feuille : ENTWURF sans nom ; contrôlée, les deux noms et leurs dates, jamais de signature", () => {
-    expect(blattOptionen(neu())).toEqual({ status: "entwurf", planer: null, pruefer: null });
+  it("la feuille : ENTWURF sans nom tant qu'un Hinweis est ouvert ; planification terminée, le Planer seul ; contrôlée, les deux noms et leurs dates, jamais de signature", () => {
+    expect(blattOptionen(neu({ abschnitt1: { raeumzeit: "5 s" } }))).toEqual({ status: "entwurf", planer: null, pruefer: null });
+    // 17.11.2026 : plus aucun Hinweis ouvert, la sortie est complète (ausgabeStatus.js) ; la case du Planprüfer reste à la 2e personne.
+    expect(blattOptionen(neu())).toEqual({ status: "vollstaendig", planer: { firma: "", name: "A. Planer", datum: "2026-03-01" }, pruefer: null });
     expect(blattOptionen(geprueft(), { firma: "Banc GmbH" })).toEqual({
       status: "geprueft",
       planer: { firma: "Banc GmbH", name: "A. Planer", datum: "2026-03-02" },

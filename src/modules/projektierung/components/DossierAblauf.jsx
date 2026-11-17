@@ -31,7 +31,7 @@
 //  celui des champs en cours de frappe.
 // ============================================================
 import { lageplanAnlage } from "../blattLageplan.js";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import {
@@ -42,6 +42,7 @@ import {
 import { hinweisBezug, hinweisText as hinweisTextAllgemein } from "../hinweisText.js";
 import { ANGABE_WORT, DOSSIER_TEXT, PARAMETER_WORT } from "../hinweisTextDossier.js";
 import VersionVergleich from "./VersionVergleich.jsx";
+import HinweisKarten from "./HinweisKarten.jsx";
 import { erkannteWerte } from "../logic.js";
 import { kmText } from "../schema.js";
 import { blattPdf } from "../blatt.js";
@@ -49,8 +50,6 @@ import { blattPdf } from "../blatt.js";
 // ── Les mots de l'écran, déclarés ici pour que le banc les retrouve ──────
 const ZUSTAND_WORT = { [ZUSTAND.ENTWURF]: "Entwurf", [ZUSTAND.ZUR_PRUEFUNG]: "Zur Prüfung", [ZUSTAND.GEPRUEFT]: "Geprüft", [ZUSTAND.EXPORTIERT]: "Exportiert" };
 const ZUSTAND_CHIP = { [ZUSTAND.ENTWURF]: "kf-chip grau", [ZUSTAND.ZUR_PRUEFUNG]: "kf-chip orange", [ZUSTAND.GEPRUEFT]: "kf-chip gruen", [ZUSTAND.EXPORTIERT]: "kf-chip gruen" };
-const ART_CHIP = { [HINWEIS_ART.SPERREND]: "kf-chip orange", [HINWEIS_ART.ZU_QUITTIEREN]: "kf-chip grau", [HINWEIS_ART.INFO]: "kf-chip grau" };
-const ART_WORT = { [HINWEIS_ART.SPERREND]: "muss korrigiert werden", [HINWEIS_ART.ZU_QUITTIEREN]: "bitte prüfen", [HINWEIS_ART.INFO]: "zur Kenntnis" };
 const ART_FOLGE = [HINWEIS_ART.SPERREND, HINWEIS_ART.ZU_QUITTIEREN, HINWEIS_ART.INFO];
 const GLEIS_WORT = [["agl", "Arbeitsgleis"], ["ngl", "Nachbargleis"]];
 /** Un libellé par champ de KORREKTUR_FELDER (le banc vérifie qu'il n'en manque aucun). */
@@ -243,8 +242,8 @@ export function spurZeilen(dossier) {
 }
 
 /** Les cases « Planer » et « Planprüfer » de la feuille, dates à l'allemande. */
-export function blattAngaben(dossier, firma) {
-  return blattOptionen(dossier, { firma: firma || "", datum: (zeit) => (zeit ? berlinDatum(zeit) : "") });
+export function blattAngaben(dossier, firma, haus) {
+  return blattOptionen(dossier, { firma: firma || "", datum: (zeit) => (zeit ? berlinDatum(zeit) : ""), haus });
 }
 
 /**
@@ -301,7 +300,16 @@ export default function DossierAblauf(props) {
   return <Ablauf {...props} />;
 }
 
-function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null }) {
+function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, zielVon = null, onHinweisZiel = null, fokusGleis = null, onAngaben = null }) {
+  // Arrivée par le bouton d'un Hinweis : la saisie de la voie visée se montre et prend le curseur.
+  useEffect(() => {
+    if (!fokusGleis || !fokusGleis.gleis || typeof document === "undefined") return;
+    const feld = fokusGleis.feld ? document.querySelector(`[data-anker="projektierung-dossier-eingabe-${fokusGleis.gleis}-${fokusGleis.feld}"]`) : null;
+    const ziel = feld || document.querySelector(`[data-anker="projektierung-dossier-gleis-${fokusGleis.gleis}"]`);
+    if (!ziel) return;
+    if (typeof ziel.scrollIntoView === "function") ziel.scrollIntoView({ block: "center" });
+    if (feld && typeof feld.focus === "function") feld.focus({ preventScroll: true });
+  }, [fokusGleis]);
   const [eingaben, setEingaben] = useState({});
   const [bemerkungen, setBemerkungen] = useState({});
   const [grund, setGrund] = useState("");
@@ -367,7 +375,7 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null }
       // Le plan de voies du Sicherungsplan sur la feuille, tant que son PDF est ouvert dans cette session.
       const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
       const lageplan = { planBytes, anlage: lageplanAnlage(dossier.modell, (dossier.zeichnungen || {})[0]) };
-      const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
+      const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma, haus), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
       const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
       window.open(url, "_blank", "noopener");
       setTimeout(() => URL.revokeObjectURL(url), 60000);
@@ -458,43 +466,29 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null }
           </div>}
           {sicht.ohneProjektierung && <div className="hint" data-anker="projektierung-dossier-ohne-projektierung">{tt("Für diesen Plan ist keine Projektierung nötig.")}</div>}
           {!kontrolliert && plan.blaetter.length > 0 && <div className="no-print">
-            <button className="btn-ghost sm" data-anker="projektierung-dossier-blatt-entwurf" disabled={laeuft} onClick={() => blattOeffnen(false)}>{tt("Blatt als PDF (Entwurf)")}</button></div>}
+            <button className="btn-ghost sm" data-anker="projektierung-dossier-blatt-entwurf" disabled={laeuft} onClick={() => blattOeffnen(false)}>{sicht.offen.length ? tt("Blatt als PDF (Entwurf)") : tt("Blatt als PDF")}</button></div>}
         </div>
       </section>
 
       <section className="sec" data-anker="projektierung-dossier-hinweise">
         <div className="sec-h"><span className="sec-n">⚠️</span><span className="sec-t">{tt("HINWEISE")} ({sicht.gruppen.reduce((n, g) => n + g.hinweise.length, 0)})</span></div>
         <div className="sec-b">
-          {!sicht.gruppen.length && <div className="hint">{tt("Keine Hinweise zu diesem Plan.")}</div>}
-          {sicht.gruppen.map((g) => (
-            <div key={g.art} data-anker={`projektierung-dossier-hinweise-${g.art}`}>
-              <div className="b">{tt(ART_WORT[g.art])} ({g.hinweise.length})</div>
-              {g.hinweise.map((h, i) => (
-                <div key={`${h.schluessel}#${i}`} className="hint">
-                  <span className={ART_CHIP[h.art]}>{tt(ART_WORT[h.art])}</span>{" "}{tt(hinweisText(h.code))}
-                  {bezugText(h) && <div className="fns">{bezugText(h)}</div>}
-                  {h.quittiert && <div><span className="kf-chip gruen">{tt("quittiert")}</span>{" "}<b>{h.quittiert.von && h.quittiert.von.name}</b>
-                    {" · "}<span className="tnum">{berlinZeit(h.quittiert.zeit)}</span>{h.quittiert.bemerkung && <>{" · "}{h.quittiert.bemerkung}</>}
-                    {imEntwurf && <>{" "}<button className="linkbtn no-print" data-anker={`projektierung-dossier-quittung-zurueck-${g.art}-${i}`}
-                      onClick={() => quittungZurueck(h.schluessel)}>{tt("Quittung zurücknehmen")}</button></>}</div>}
-                  {imEntwurf && h.art === HINWEIS_ART.ZU_QUITTIEREN && !h.quittiert && <div className="no-print">
-                    {h.pflicht && <><span className="kf-chip orange">{tt("Bemerkung erforderlich")}</span>{" "}</>}
-                    <input className="inp" aria-label={tt("Bemerkung")} placeholder={tt("Bemerkung")} data-anker={`projektierung-dossier-bemerkung-${g.art}-${i}`}
-                      value={bemerkungen[h.schluessel] ?? ""} onChange={(e) => setBemerkungen((alt) => ({ ...alt, [h.schluessel]: e.target.value }))} />{" "}
-                    <button className="btn-ghost sm" data-anker={`projektierung-dossier-quittieren-${g.art}-${i}`} onClick={() => quittierenKlick(h.schluessel)}>{tt("Quittieren")}</button>
-                  </div>}
-                </div>))}
-            </div>))}
+          <HinweisKarten gruppen={sicht.gruppen} imEntwurf={imEntwurf} bemerkungen={bemerkungen}
+            onBemerkung={(schluessel, text) => setBemerkungen((alt) => ({ ...alt, [schluessel]: text }))}
+            onQuittieren={quittierenKlick} onQuittungZurueck={quittungZurueck}
+            textVon={hinweisText} bezugVon={bezugText} zielVon={zielVon} onHinweisZiel={onHinweisZiel} />
         </div>
       </section>
 
       <section className="sec" data-anker="projektierung-dossier-gleise">
         <div className="sec-h"><span className="sec-n">🛤️</span><span className="sec-t">{tt("GLEISE UND EINGABEN")}</span>
           {!bearbeitbar && <div className="sec-act no-print">
-            <button className="btn-ghost sm" data-anker="projektierung-dossier-korrigieren" onClick={() => setKorrekturOffen(true)}>{tt("Dossier korrigieren")}</button></div>}</div>
+            <button className="btn-ghost sm" data-anker="projektierung-dossier-korrigieren" onClick={() => setKorrekturOffen(true)}>{tt("Dossier korrigieren")}</button></div>}
+          {bearbeitbar && onAngaben && <div className="sec-act no-print">
+            <button type="button" className="pj-knopf" data-anker="projektierung-dossier-angaben" onClick={onAngaben}>{tt("Alle Angaben des Sicherungsplans bearbeiten")}</button></div>}</div>
         <div className="sec-b">
           <div className="hint">{imEntwurf
-            ? tt("Was der Sicherungsplan nicht hergibt oder falsch angibt, wird hier eingegeben. Der gelesene Plan bleibt unverändert, jede Eingabe trägt Namen und Zeitpunkt.")
+            ? tt("Was der Sicherungsplan nicht hergibt oder falsch angibt, wird hier eingegeben: je Gleis Geschwindigkeit, Kilometer, Maßnahme und Räumzeit. Alle übrigen Angaben (Kopf, Arbeitsstelle, Länge, Texte, Tabelle 3.1) öffnet der Knopf oben rechts. Der gelesene Plan bleibt unverändert, jede Eingabe trägt Namen und Zeitpunkt.")
             : tt("Eine Eingabe öffnet das Dossier wieder: neue Version, die bisherige Planprüfung gilt nicht mehr.")}</div>
           {sicht.gleise.map((g) => (
             <div key={g.schluessel} data-anker={`projektierung-dossier-gleis-${g.schluessel}`}>

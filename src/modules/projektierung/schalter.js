@@ -40,6 +40,63 @@ export function projektierungModulAn() {
   try { return schalterAn(SCHALTER_KEY) === true; } catch { return false; }
 }
 
+/**
+ * Le verdict du Sicherungsplan dans le Wochenplan (Kasten et « Plan senden », 17.11.2026) :
+ * une clé à part, ÉTEINTE par défaut. Éteinte, les deux lecteurs rendent `null` avant tout hook.
+ */
+export const SCHALTER_KASTEN_SIPLA = "projektierung:kasten_sipla";
+export function kastenSiplaAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_KASTEN_SIPLA) === true; } catch { return false; }
+}
+
+/**
+ * Toutes les Schichten de la Gültigkeit en un geste (17.11.2026, Baustein 2) : une clé à part,
+ * ÉTEINTE par défaut. Éteinte, l'écran n'offre que la Schicht d'un jour, comme avant.
+ */
+export const SCHALTER_SCHICHTEN_SERIE = "projektierung:schichten_serie";
+export function schichtenSerieAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_SCHICHTEN_SERIE) === true; } catch { return false; }
+}
+
+/**
+ * Les règles de la maison pour le matériel (17.11.2026, Baustein 3) : pièces par poste, réserve,
+ * matériel laissé en place. Une clé à part, ÉTEINTE par défaut : éteinte, seules les saisies du
+ * dossier comptent, comme avant.
+ */
+export const SCHALTER_MATERIAL_HAUS = "projektierung:material_hausregeln";
+export function materialHausregelnAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_MATERIAL_HAUS) === true; } catch { return false; }
+}
+
+/**
+ * Les postes que le Sicherungsplan exige, posés ouverts au Wochenplan, et la proposition de
+ * personnel de la maison (17.11.2026, Baustein 4). Une clé à part, ÉTEINTE par défaut :
+ * éteinte, l'Abgleich montre l'écart comme avant, sans geste de plus.
+ */
+export const SCHALTER_BESETZUNG_VORSCHLAG = "projektierung:besetzung_vorschlag";
+export function besetzungVorschlagAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_BESETZUNG_VORSCHLAG) === true; } catch { return false; }
+}
+
+/**
+ * « Heute zu tun » à l'accueil du module (17.11.2026, Baustein 5) : une clé à part, ÉTEINTE par
+ * défaut. Éteinte, l'accueil est celui d'avant.
+ */
+export const SCHALTER_HEUTE_ZU_TUN = "projektierung:heute_zu_tun";
+export function heuteZuTunAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_HEUTE_ZU_TUN) === true; } catch { return false; }
+}
+
+/**
+ * Une nouvelle édition du Sicherungsplan recontrôle les Schichten déjà planifiées (17.11.2026,
+ * Baustein 6) : une clé à part, ÉTEINTE par défaut. Éteinte, la relecture se compare comme avant
+ * (onglet « Versionen »), sans le bloc en tête du résultat.
+ */
+export const SCHALTER_NEUE_FASSUNG = "projektierung:neue_fassung";
+export function neueFassungAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_NEUE_FASSUNG) === true; } catch { return false; }
+}
+
 /** Qui voit le module allumé : les profils qui écrivent le Wochenplan, selon
  *  le droit en vigueur (le standard de la maison ou sa surcharge des
  *  Stammdaten), et eux seuls. */

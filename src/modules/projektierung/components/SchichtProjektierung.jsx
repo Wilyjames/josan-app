@@ -32,9 +32,12 @@ import { berlinTag, dayDate, isoDay, montagVonWeekTag } from "../../../lib/dates
 import { ALLE_PROFILE } from "../../../lib/roles.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/waechterTor.js";
-import { projektierungDarf, projektierungModulAn } from "../schalter.js";
+import { kastenSiplaAn, projektierungDarf, projektierungModulAn } from "../schalter.js";
 import { STAND_WORT, nummernDerSchicht, nummernImPlan, schichtVerbindung, verbindungLaden } from "../verbindung.js";
 import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen } from "../meldungen.js";
+import { abgleichGesamt, abgleichKandidaten, besetzungMeldungen } from "../besetzungAbgleich.js";
+import { abgleichStandSetzen } from "../abgleichStand.js";
+import { useAbgleichDossiers } from "../abgleichAbfrage.js";
 import { verbindungText } from "../hinweisTextVerbindung.js";
 import { SPRUNG_ANSICHT, qualisGemerkt, qualisMerken, sprungAbonnieren, sprungAnfordern, sprungNehmen, sprungOhneZiel } from "../sprung.js";
 import { THEMA_WORT, abweichungenAufteilung, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
@@ -186,18 +189,59 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
   const nummern = useMemo(() => nummernImPlan(weeks), [weeks]);
   const q = useQuery({ queryKey: ["projektierung", "verbindung", nummern.join(",")], queryFn: () => lesen(nummern), staleTime: EINE_MINUTE });
   const [tor] = useState(() => waechterTor());
+  // Les destinataires suivent les droits d'écriture du Wochenplan : la sentinelle se rejoue quand ils changent.
+  const adressen = meldungEmpfaenger(ALLE_PROFILE, projektierungDarf).join(",");
+  // ③ L'Abgleich der Besetzung (17.11.2026) : les dossiers des Schichten des prochains jours se
+  //    chargent à part ; leur personnel est jugé contre le Sicherungsplan (besetzungAbgleich.js).
+  const frisch = q.isSuccess && q.data && Array.isArray(q.data.eintraege) && q.data.frisch === true;
+  const kandidaten = useMemo(() => (frisch ? abgleichKandidaten({ weeks, eintraege: q.data.eintraege, heute }) : []), [frisch, q.data, weeks, heute]);
+  const qa = useAbgleichDossiers(kandidaten);
+  // Un seul calcul de l'Abgleich, pour la cloche ET pour le Wochenplan (abgleichStand.js).
+  // `fuer` dit de quelles entrées vient le rendu : un rendu d'avant n'est jamais pris pour l'actuel.
+  const [gerechnet, setGerechnet] = useState(null);
+  const dossiersGelesen = qa.isSuccess && qa.data && Array.isArray(qa.data.dossiers);
+  useEffect(() => {
+    if (!frisch || !kandidaten.length || !dossiersGelesen) return undefined;
+    let lebt = true;
+    (async () => {
+      const { abgleichRechnen } = await import("../besetzungAbgleichLaden.js");
+      const liste = abgleichRechnen({ dossiers: qa.data.dossiers, haus: qa.data.haus, weeks, qualis: Array.isArray(qualis) ? qualis : null, heute });
+      if (lebt) setGerechnet({ fuer: { weeks, heute, qualis, kandidaten, daten: qa.data }, liste, ganz: qa.data.fehlend === 0 });
+    })().catch((e) => console.warn("[projektierung] Abgleich", e));
+    return () => { lebt = false; };
+  }, [frisch, kandidaten, dossiersGelesen, qa.data, weeks, qualis, heute]);
+  const abgleich = useMemo(() => {
+    if (!frisch) return null;
+    if (!kandidaten.length) return { liste: [], ganz: true };
+    const f = gerechnet && gerechnet.fuer;
+    return f && f.weeks === weeks && f.heute === heute && f.qualis === qualis && f.kandidaten === kandidaten && f.daten === qa.data ? gerechnet : null;
+  }, [frisch, kandidaten, gerechnet, weeks, heute, qualis, qa.data]);
+  // Le Wochenplan lit ce rendu ; entre deux calculs il garde le précédent (pas de clignotement).
+  useEffect(() => { if (abgleich && kastenSiplaAn()) abgleichStandSetzen({ heute, schichten: abgleichGesamt(abgleich.liste).schichten }); }, [abgleich, heute]);
+  useEffect(() => () => abgleichStandSetzen(null), []);
   useEffect(() => {
     // Jamais sur une source vide ou non lue (n°266) : un plan pas encore chargé
     // ou un index lu dans le miroir ressemblerait à « plus rien à signaler ».
-    if (!Array.isArray(weeks) || !weeks.length || !q.isSuccess || !q.data || !Array.isArray(q.data.eintraege) || !q.data.frisch) return;
-    const empfaenger = meldungEmpfaenger(ALLE_PROFILE, projektierungDarf);
-    const { meldungen, soll } = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger });
-    if (!empfaenger.length) return;
-    tor.lauf(sollSignatur(meldungen.map((m) => [m.id, m.titel, m.text])), async () => {
-      if (meldungen.length) await notificationsRepository.sendeAlle(meldungen);
-      await notificationsRepository.raeumeAuf({ praefix: MELDUNG_PRAEFIX, typen: [MELDUNG_TYP], sollIds: soll });
-    }).catch((e) => { if (!istVerweigerung(e)) console.warn("[projektierung] Erinnerungen", e); });
-  }, [weeks, heute, q.isSuccess, q.data, tor]);
+    if (!Array.isArray(weeks) || !weeks.length || !frisch) return undefined;
+    // Des Schichten à juger et leurs dossiers pas (encore) lus : on attend. Ranger maintenant
+    // effacerait les avertissements de l'Abgleich, qui portent le même préfixe.
+    if (!abgleich || !abgleich.ganz) return undefined;
+    const empfaenger = adressen ? adressen.split(",") : [];
+    if (!empfaenger.length) return undefined;
+    let lebt = true;
+    (async () => {
+      const erinnerungen = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger });
+      const besetzung = abgleich.liste.length ? besetzungMeldungen({ abgleiche: abgleich.liste, empfaenger, heute }) : { meldungen: [], soll: [] };
+      if (!lebt) return;
+      const meldungen = [...erinnerungen.meldungen, ...besetzung.meldungen];
+      const soll = [...erinnerungen.soll, ...besetzung.soll];
+      await tor.lauf(sollSignatur(meldungen.map((m) => [m.id, m.titel, m.text, m.prioritaet])), async () => {
+        if (meldungen.length) await notificationsRepository.sendeAlle(meldungen);
+        await notificationsRepository.raeumeAuf({ praefix: MELDUNG_PRAEFIX, typen: [MELDUNG_TYP], sollIds: soll });
+      });
+    })().catch((e) => { if (!istVerweigerung(e)) console.warn("[projektierung] Erinnerungen", e); });
+    return () => { lebt = false; };
+  }, [weeks, heute, frisch, q.data, tor, abgleich, adressen]);
   return null;
 }
 

@@ -713,7 +713,7 @@ const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — la documentation téléchargeable de CHAQUE Abteilung.
 const DokumentationBereich=faul(()=>import("../modules/dokumentation/components/DokumentationBereich.jsx"));
 const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
-const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx"));const ProjektierungBereich=faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"));import{useProjektierungSchalter,projektierungMenue,projektierungNav}from"../modules/projektierung/schalter.js";import{ProjektierungAnschluss}from"../modules/projektierung/components/SchichtProjektierung.jsx";import{projektierungTitel}from"../modules/projektierung/sprung.js"; // n°108 · 16.11.2026 : module Projektierung, derrière la clé projektierung:modul (éteinte)
+const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx"));const ProjektierungBereich=faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"));import{useProjektierungSchalter,projektierungMenue,projektierungNav}from"../modules/projektierung/schalter.js";import{ProjektierungAnschluss}from"../modules/projektierung/components/SchichtProjektierung.jsx";import{projektierungTitel}from"../modules/projektierung/sprung.js";import KastenSipla from"../modules/projektierung/components/KastenSipla.jsx"; // n°108 · 16.11.2026 : module Projektierung, derrière la clé projektierung:modul (éteinte)
 const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));
 const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx")); import * as MaCab from "../modules/maHeute/cablage.js"; /* 07.11 LAUF 4 MA : le câblage MA (barre, en-tête, Schicht) — jeton A L718 */
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
@@ -10247,7 +10247,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             <span className="k2-feld" data-l={tt("A-Nr.")}><GeduldigesFeld readOnly={nurLesen} className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} ankerName="kasten-anr"
               pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"anr",v)}/></span>
             {!nurLesen&&<button className="linkbtn" title={tt("Funktionen + Namen des letzten aktiven Tages übernehmen (nichts wird überschrieben)")}
-              onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}
+              onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}<KastenSipla weekTag={week.tag} bi={bi} d={d}/>
             {/* n°325 — LE BOUTON NE DIT PLUS « 0 » TOUT SEUL.
                 Mesuré le 22.08 : `🧠 Assistent: 0` sur trois jours d'affilée,
                 alors que PERSONNE n'était planifié — le zéro venait entièrement

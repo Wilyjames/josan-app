@@ -26,15 +26,20 @@ import { WAHL_WORT } from "../hinweisTextDossier.js";
 import PlanungAusSipla from "./PlanungAusSipla.jsx";
 import { BlattVorschau } from "./BlattVorschau.jsx";
 import { blattAngaben } from "./DossierAblauf.jsx";
-import { blattBytes, dateiSpeichern, verbindungen } from "../ergebnis.js";
+import { blattBytes, dateiSpeichern, standWort, verbindungen } from "../ergebnis.js";
+import { ausgabeStatus } from "../dossier.js";
+import { istEntwurf } from "../ausgabeStatus.js";
+import HinweiseKlaeren from "./HinweiseKlaeren.jsx";
+import { Zeichen } from "./Zeichen.jsx";
 
-const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", geprueft: "geprüft", exportiert: "exportiert" };
 const zahl = (x) => String(x).replace(".", ",");
 const anzahlText = (r) => (r.anzahl == null ? tt("offen") : `${r.mindestens ? `${tt("mindestens")} ` : ""}${r.anzahl}${r.offen ? " + ?" : ""}`);
 
-export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, bedarf, firma, datei, toast, offen = 0, onZiel, oeffneZiel, onPdf, lf, zusatzTeile, fuss = null, beispiel = false, schichtenZahl = 0, planung = {} }) {
+export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, bedarf, firma, datei, toast, onZiel, zielVon = null, onHinweisZiel = null, oeffneZiel, onPdf, onDossier, lf, zusatzTeile, fuss = null, beispiel = false, schichtenZahl = 0, planung = {} }) {
   const [laeuft, setLaeuft] = useState(null);
   const soll = useMemo(() => (dossier && plan ? sollvorgaben({ dossier, plan, haus: planung.haus }) : null), [dossier, plan, planung.haus]);
+  // L'état de ce qui sort : « Entwurf » seulement tant qu'un Hinweis reste ouvert (ausgabeStatus.js).
+  const status = useMemo(() => (dossier ? ausgabeStatus(dossier, { haus: planung.haus }) : null), [dossier, planung.haus]);
   if (!dossier || !plan) return null;
   const m = modell || dossier.modell;
   const blaetter = plan.blaetter || [];
@@ -46,7 +51,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
       const pdfLib = await import("pdf-lib");
       const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
       const teile = teileVon({ dossier, plan, lf, zusatzTeile });
-      const r = await dossierPdfBericht(pdfLib, { dossier, plan, modell: m, planBytes, firma, lf, zusatzTeile, bedarf }, { teile: Object.fromEntries(teile.map((t) => [t.teil, true])) });
+      const r = await dossierPdfBericht(pdfLib, { dossier, plan, modell: m, planBytes, firma, lf, zusatzTeile, bedarf }, { teile: Object.fromEntries(teile.map((t) => [t.teil, true])), haus: planung.haus });
       dateiSpeichern(r.bytes, r.dateiname);
       if (onPdf) onPdf(r.bytes, r.dateiname);
       if (r.ueberlaeufe.length && toast) toast(tt("Ein Text passt nicht in sein Feld und wurde im Dossier gekürzt, bitte prüfen."));
@@ -58,12 +63,12 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
     if (laeuft || !blaetter.length) return;
     setLaeuft("blatt");
     try {
-      const { bytes } = await blattBytes(await import("pdf-lib"), { dossier, plan, datei, angaben: blattAngaben(dossier, firma) });
+      const { bytes } = await blattBytes(await import("pdf-lib"), { dossier, plan, datei, angaben: blattAngaben(dossier, firma, planung.haus) });
       if (oeffnen) {
         const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
         window.open(url, "_blank", "noopener");
         setTimeout(() => URL.revokeObjectURL(url), 60000);
-      } else dateiSpeichern(bytes, `Projektierungsblatt-${dossier.nummer || "Entwurf"}.pdf`);
+      } else dateiSpeichern(bytes, `Projektierungsblatt-${dossier.nummer || "Sicherungsplan"}${istEntwurf(status) ? "-Entwurf" : ""}.pdf`);
     } catch { if (toast) toast(tt("Das Blatt konnte nicht erzeugt werden.")); } finally { setLaeuft(null); }
   }
   const gehe = (v) => { if (v.seg && onZiel) onZiel(v.seg); else if (v.ziel && oeffneZiel) oeffneZiel(v.ziel); };
@@ -79,23 +84,20 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
           {eintrag && (eintrag.betriebsstelle || eintrag.strecke) ? <span className="pj-zf-ort">{[eintrag.betriebsstelle, eintrag.strecke].filter(Boolean).join(" · ")}</span> : null}
         </div>
         <div className="pj-laden no-print">
-          <button type="button" className="btn-prim pj-laden-knopf" data-anker="projektierung-herunterladen" disabled={Boolean(laeuft)} title={laeuft ? tt("Ein PDF wird gerade erzeugt.") : ""} onClick={dossierLaden}>
-            {laeuft === "dossier" ? tt("Das Dossier wird erzeugt …") : tt("Projektierung herunterladen (PDF)")}</button>
+          <button type="button" className="btn-prim pj-haupt pj-laden-knopf" data-anker="projektierung-herunterladen" disabled={Boolean(laeuft)} title={laeuft ? tt("Ein PDF wird gerade erzeugt.") : ""} onClick={dossierLaden}>
+            <Zeichen art="herunter" />{laeuft === "dossier" ? tt("Das Dossier wird erzeugt …") : tt("Projektierung herunterladen (PDF)")}</button>
           <span className="pj-laden-unter">{tt("Ein PDF mit allem: Projektierungsblatt, Zeichnung, Stückliste, Personal, Material, Hinweise.")}</span>
-          {blaetter.length > 0 && <button type="button" className="linkbtn" data-anker="projektierung-blatt-herunterladen" disabled={Boolean(laeuft)} title={laeuft ? tt("Ein PDF wird gerade erzeugt.") : ""} onClick={() => blattLaden(false)}>{tt("Nur das Projektierungsblatt")}</button>}
+          {blaetter.length > 0 && <button type="button" className="pj-knopf herunter" data-anker="projektierung-blatt-herunterladen" disabled={Boolean(laeuft)} title={laeuft ? tt("Ein PDF wird gerade erzeugt.") : ""} onClick={() => blattLaden(false)}>{tt("Nur das Projektierungsblatt")}</button>}
         </div>
       </div>
       <dl className="pj-zf-zahlen">
-        <div><dt>{tt("Zustand")}</dt><dd>{tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf")} · {tt("Version")} {dossier.version}</dd></div>
+        <div><dt>{tt("Zustand")}</dt><dd data-anker="projektierung-stand" data-stand={status}>{tt(standWort(status))}<span className="pj-zf-neben">{tt("Version")} {dossier.version}</span></dd></div>
         {m.kopf.inKraft && m.kopf.ausserKraft && <div><dt>{tt("Gültig")}</dt><dd className="tnum">{m.kopf.inKraft.datum} {m.kopf.inKraft.uhrzeit} – {m.kopf.ausserKraft.datum} {m.kopf.ausserKraft.uhrzeit}</dd></div>}
         {kennzahlen && <div><dt>{tt("Längste Annäherungsstrecke")}</dt><dd className="tnum">{kennzahlen.asMax == null ? "–" : `${kennzahlen.asMax} m`}</dd></div>}
         {kennzahlen && <div><dt>{tt("Warngeber")}</dt><dd className="tnum">{kennzahlen.warngeber || "–"}</dd></div>}
-        {soll && <div><dt>{tt("Ort, Gleis, Kilometer")}</dt><dd>{soll.ort.adresse || "–"}</dd></div>}
+        {soll && <div className="breit"><dt>{tt("Ort, Gleis, Kilometer")}</dt><dd>{soll.ort.adresse || "–"}</dd></div>}
       </dl>
-      {offen > 0 && <div className="pj-naechstes no-print" data-anker="projektierung-naechster-schritt" data-ziel="dossier">
-        <span className="pj-naechstes-text">{offen === 1 ? tt("1 Hinweis ist vor der Planprüfung zu klären.") : `${offen} ${tt("Hinweise sind vor der Planprüfung zu klären.")}`}{" "}{tt("Das PDF trägt bis dahin den Vermerk „Entwurf“.")}</span>
-        <button type="button" className="btn-dark" data-anker="projektierung-naechster-schritt-knopf" onClick={() => onZiel && onZiel("dossier")}>{tt("Hinweise klären")}</button>
-      </div>}
+      <HinweiseKlaeren dossier={dossier} akteur={planung.akteur} haus={planung.haus} onDossier={onDossier} onZiel={onZiel} zielVon={zielVon} onHinweisZiel={onHinweisZiel} toast={toast} nurLesen={beispiel} />
       {fuss}
       </div>
     </section>
@@ -103,7 +105,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
     {/* ② la feuille : les valeurs, puis le dessin */}
     <section className="sec" data-anker="projektierung-blatt">
       <div className="sec-h"><span className="sec-t">{tt("ZEICHNUNG · PROJEKTIERUNGSBLATT")}{blaetter.length > 1 ? ` (${blaetter.length})` : ""}</span>
-        {blaetter.length > 0 && <div className="sec-act no-print"><button type="button" className="linkbtn" data-anker="projektierung-blatt-bearbeiten" onClick={() => onZiel && onZiel("blatt")}>{tt("Angaben am Blatt ändern")}</button></div>}</div>
+        {blaetter.length > 0 && <div className="sec-act no-print"><button type="button" className="pj-knopf" data-anker="projektierung-blatt-bearbeiten" onClick={() => onZiel && onZiel("blatt")}>{tt("Angaben am Blatt ändern")}</button></div>}</div>
       <div className="sec-b">
         {!blaetter.length && <div className="hint" data-anker="projektierung-ohne-blatt">{tt("Für diesen Plan ist keine Projektierung nötig.")}</div>}
         {blaetter.map((b, i) => (
@@ -121,7 +123,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
               <div className="pj-band-ende rechts"><span className="pj-band-l">{tt("AS-Beginn rechts")}</span><b className="tnum">km {kmText(b.rechts.beginnKm)}</b></div>
             </div>
           </div>))}
-        <BlattVorschau dossier={dossier} plan={plan} firma={firma} datei={datei} onOeffnen={() => blattLaden(true)} />
+        <BlattVorschau dossier={dossier} plan={plan} firma={firma} datei={datei} haus={planung.haus} onOeffnen={() => blattLaden(true)} />
       </div>
     </section>
 
@@ -129,7 +131,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
     {soll && <div className="pj-paar">
       <section className="sec" data-anker="projektierung-ergebnis-personal">
         <div className="sec-h"><span className="sec-t">{tt("PERSONAL JE SCHICHT")}</span>
-          <div className="sec-act no-print"><button type="button" className="linkbtn" data-anker="projektierung-personal-oeffnen" onClick={() => onZiel && onZiel("personal")}>{tt("Personal und Material öffnen")}</button></div></div>
+          <div className="sec-act no-print"><button type="button" className="pj-knopf" data-anker="projektierung-personal-oeffnen" onClick={() => onZiel && onZiel("personal")}>{tt("Im Einzelnen")}</button></div></div>
         <div className="sec-b">
           {!soll.personal.length && <div className="hint">{tt(kontrolleSatz({ code: "kein_personal_aus_plan" }))}</div>}
           <ul className="pj-pm-liste kompakt">{soll.personal.map((r) => (
@@ -142,7 +144,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
       </section>
       <section className="sec" data-anker="projektierung-ergebnis-material">
         <div className="sec-h"><span className="sec-t">{tt("MATERIAL JE SCHICHT")}</span>
-          <div className="sec-act no-print"><button type="button" className="linkbtn" data-anker="projektierung-bedarf-oeffnen" onClick={() => onZiel && onZiel("personal")}>{tt("Ganze Liste")}</button></div></div>
+          <div className="sec-act no-print"><button type="button" className="pj-knopf" data-anker="projektierung-bedarf-oeffnen" onClick={() => onZiel && onZiel("personal")}>{tt("Ganze Liste")}</button></div></div>
         <div className="sec-b">
           {!soll.material.length && <div className="hint">{tt(kontrolleSatz({ code: "material_kein_soll" }))}</div>}
           <ul className="pj-pm-liste kompakt">{soll.material.map((p) => (
@@ -156,7 +158,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
 
     {/* ④ le Wochenplan : la planification contrôlée contre le Sicherungsplan */}
     <PlanungAusSipla dossier={dossier} plan={plan} {...planung} oeffneZiel={oeffneZiel} beispiel={beispiel} vorgaben={false}
-      mehr={<button type="button" className="linkbtn" data-anker="projektierung-wochenplan-oeffnen" onClick={() => onZiel && onZiel("wochenplan")}>{tt("Besetzung und Übernahme im Einzelnen")}</button>} />
+      mehr={<button type="button" className="pj-knopf" data-anker="projektierung-wochenplan-oeffnen" onClick={() => onZiel && onZiel("wochenplan")}>{tt("Besetzung und Übernahme im Einzelnen")}</button>} />
 
     {/* ⑤ ce à quoi le module est relié */}
     <section className="sec" data-anker="projektierung-verbindungen">
@@ -167,7 +169,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
             <div key={v.id} className="pj-verbindung" data-anker={`projektierung-verbindung-${v.id}`}>
               <div className="pj-verbindung-kopf"><span className="pj-verbindung-titel">{tt(v.titel)}</span>{v.stand ? <span className="pj-verbindung-stand">{tt(v.stand)}</span> : null}</div>
               <div className="pj-verbindung-satz">{tt(v.satz)}</div>
-              {v.knopf && ((v.seg && onZiel) || (v.ziel && oeffneZiel)) ? <button type="button" className="linkbtn no-print" onClick={() => gehe(v)}>{tt(v.knopf)}</button> : null}
+              {v.knopf && ((v.seg && onZiel) || (v.ziel && oeffneZiel)) ? <button type="button" className="pj-knopf no-print" data-anker={`projektierung-verbindung-${v.id}-knopf`} onClick={() => gehe(v)}>{tt(v.knopf)}</button> : null}
             </div>))}
         </div>
       </div>

@@ -23,6 +23,7 @@
 //  PDF à lui seul. pdf-lib est REÇU en paramètre, comme dans blatt.js.
 // ============================================================
 import { kmText } from "./schema.js";
+import { istEntwurf } from "./ausgabeStatus.js";
 import { LAGEPLAN_CODE as C, OBJEKT_ART, zeichnen } from "./lageplan.js";
 import { FORMAT_HOCH, FORMAT_QUER, W, elementeZeichnen, fussElemente, kopfzeile, schriftenLaden, umbruch, zeichner } from "./dossierPdfTeile.js";
 
@@ -209,7 +210,7 @@ export function lageplanBlattPlan(eintrag, messen, optionen = {}) {
   const { blatt, zeichnung } = eintrag;
   const bild = hatMass(eintrag.bild) ? eintrag.bild : null;
   const a = anordnung(bild ? bild.breite / bild.hoehe : 580 / 502);
-  const entwurf = optionen.status !== "geprueft" && optionen.status !== "exportiert";
+  const entwurf = istEntwurf(optionen.status);
   kopfzeile(z, { titel: `${L.TITEL} ${optionen.nummer || blatt.sicherungsplanNr || ""}${eintrag.von > 1 ? L.BLATT_VON(eintrag.nr, eintrag.von) : ""}`, entwurf }, a.format);
 
   const hinweise = [];

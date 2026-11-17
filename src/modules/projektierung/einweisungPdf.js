@@ -126,10 +126,12 @@ export async function einweisungSeiten(pdfLib, einweisungen, optionen = {}) {
     }
 
     // ── Pied : état, version, page ──────────────────────────
-    const stand = e.zustand.gueltig ? "geprüft" : e.zustand.geprueft ? "geprüft, Schicht außerhalb der Gültigkeit" : "ENTWURF, nicht geprüft";
+    const fertig = e.zustand.abgeschlossen && e.zustand.imZeitraum === true;
+    const stand = e.zustand.gueltig ? "geprüft" : e.zustand.geprueft ? "geprüft, Schicht außerhalb der Gültigkeit"
+      : fertig ? "Planung abgeschlossen" : e.zustand.abgeschlossen ? "Planung abgeschlossen, Schicht außerhalb der Gültigkeit" : "ENTWURF, nicht geprüft";
     seiten.forEach((p, i) => {
       const links = [optionen.firma, `Sicherungsplan ${e.kopf.sicherungsplanNr || ""}`, e.kopf.version != null ? `Version ${e.kopf.version}` : null, stand].filter(Boolean).join(" · ");
-      p.drawText(druckbar(links), { x: S.rand, y: S.rand - 8, size: F.klein, font: normal, color: e.zustand.gueltig ? schwarz : rgb(...ROT) });
+      p.drawText(druckbar(links), { x: S.rand, y: S.rand - 8, size: F.klein, font: normal, color: e.zustand.gueltig || fertig ? schwarz : rgb(...ROT) });
       const rechts = `Seite ${i + 1} von ${seiten.length}`;
       p.drawText(rechts, { x: S.breite - S.rand - normal.widthOfTextAtSize(rechts, F.klein), y: S.rand - 8, size: F.klein, font: normal, color: schwarz });
     });

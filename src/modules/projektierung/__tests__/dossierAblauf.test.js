@@ -328,10 +328,10 @@ describe("③ les alertes, par espèce ; une borne officielle ne s'acquitte pas 
   it("à l'écran : la remarque exigée est annoncée ; acquittée, l'alerte montre qui, quand et la remarque", () => {
     const d = neu(FA_140);
     const html = bild(d);
-    expect(anzahl(html, "Bemerkung erforderlich")).toBe(1);
+    expect(anzahl(html, "Bemerkung (erforderlich)")).toBe(1);   // 17.11.2026 : annoncée dans le champ même (cartes des Hinweise)
     expect(anzahl(html, "projektierung-dossier-quittieren-")).toBe(1);
     expect(marke(html, "projektierung-dossier-zur-pruefung")).toContain("disabled");
-    expect(bild(neu(MIT_RAEUMZEIT))).not.toContain("Bemerkung erforderlich");
+    expect(bild(neu(MIT_RAEUMZEIT))).not.toContain("Bemerkung (erforderlich)");
     const h = hinweiseVon(d).find((x) => x.code === "feste_absperrung_121_160");
     const d2 = ok(hinweisQuittieren(d, { schluessel: h.schluessel, bemerkung: "Regelungen aus 2.15 liegen vor", akteur: PLANER, zeit: T(2) }));
     const danach = bild(d2);
@@ -372,8 +372,10 @@ describe("④ le contrôle à deux", () => {
     expect(marke(bild(d, PRUEFER), "projektierung-dossier-pruefen")).not.toContain("disabled");
   });
 
-  it("la feuille d'un dossier contrôlé porte les deux noms, dates à l'allemande ; un entwurf n'en porte aucun", () => {
-    expect(blattAngaben(neu(), "Banc GmbH")).toEqual({ status: "entwurf", planer: null, pruefer: null });
+  it("la feuille d'un dossier contrôlé porte les deux noms, dates à l'allemande ; un entwurf n'en porte aucun ; planification terminée, le Planer seul", () => {
+    expect(blattAngaben(neu(MIT_RAEUMZEIT), "Banc GmbH")).toEqual({ status: "entwurf", planer: null, pruefer: null });
+    // 17.11.2026 : plus aucun Hinweis ouvert, la sortie est complète (ausgabeStatus.js) ; la case du Planprüfer reste à la 2e personne.
+    expect(blattAngaben(neu(), "Banc GmbH")).toEqual({ status: "vollstaendig", planer: { firma: "Banc GmbH", name: "Planer", datum: "01.03.2026" }, pruefer: null });
     expect(blattAngaben(geprueft(), "Banc GmbH")).toEqual({
       status: "geprueft",
       planer: { firma: "Banc GmbH", name: "Planer", datum: "02.03.2026" },

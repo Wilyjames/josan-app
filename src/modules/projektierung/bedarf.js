@@ -33,6 +33,7 @@ import { LF_MAGNET, LF_MATERIAL_BUE, LF_MATERIAL_LICHTER, LF_MATERIAL_PFEIL, lfM
 import { kennzifferText } from "./lfSchema.js";
 import { kmText } from "./schema.js";
 import { EINHEIT_WORT, FAMILIE_WORT, POSITION_WORT, POSTEN_WORT, QUELLE } from "./hinweisTextBedarf.js";
+import { materialHausregelnAn } from "./schalter.js";
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
 const EPS = 1e-9;
@@ -45,12 +46,15 @@ export const BEDARF_FELD = "bedarf";
 export const BEDARF_FAMILIEN = Object.freeze(Object.keys(FAMILIE_WORT));
 /** Ce qu'un poste porte : rien n'est supposé, le nombre par poste se saisit. */
 export const POSTEN_AUSRUESTUNG = Object.freeze(["signalhorn", "fahne", "lampe"]);
+/** Ce qu'un Warngeber demande en plus et que le plan ne calcule pas : le nombre par Warngeber est une règle de la maison. */
+export const WARNGEBER_ZUBEHOER = Object.freeze(["warngeber_optisch", "warngeber_halterung", "stromversorgung"]);
 
 /** Les réglages, leurs bornes et leur source. `wert` est le défaut ; `null` = pas de défaut. */
 export const BEDARF_PARAMETER = Object.freeze({
   reserveProzent: Object.freeze({ wert: 0, einheit: "%", min: 0, max: 50, quelle: QUELLE.reserve }),
   reserveStueck: Object.freeze({ wert: 0, einheit: STUECK, min: 0, max: 20, ganz: true, quelle: QUELLE.reserve }),
   jePosten: Object.freeze({ wert: null, einheit: STUECK, min: 0, max: 5, ganz: true, quelle: QUELLE.posten }),
+  jeWarngeber: Object.freeze({ wert: null, einheit: STUECK, min: 0, max: 5, ganz: true, quelle: QUELLE.jeWarngeberHaus }),
   menge: Object.freeze({ wert: null, min: 0, max: 100000, quelle: QUELLE.eingabe }),
 });
 
@@ -63,21 +67,60 @@ export function bedarfWertFehler(feld, wert) {
   return Boolean(p.ganz) && !Number.isInteger(wert);
 }
 
+/** Les règles de la maison pour le matériel (17.11.2026) : les champs admis dans `haus.bedarf`. */
+export const BEDARF_HAUS_FELDER = Object.freeze(["reserveProzent", "reserveStueck", "bleibtLiegen", "jePosten", "jeWarngeber"]);
+const HAUS_JE = Object.freeze({ jePosten: POSTEN_AUSRUESTUNG, jeWarngeber: WARNGEBER_ZUBEHOER });
+
 /**
- * Les réglages du besoin, lus dans le dossier. Une valeur hors bornes n'est
- * PAS appliquée : le défaut vaut, et `verstoesse` la nomme.
- * @param {object} optionen  les `optionen` du dossier
+ * `haus.bedarf` tel qu'il se range : seulement des champs connus, dans leurs bornes ; `null` retire.
+ * @returns {{fehler:true, parameter:string}|{rein:object|undefined}}
  */
-export function bedarfEinstellungen(optionen = {}) {
+export function bedarfHausWerte(wert) {
+  if (wert == null) return { rein: undefined };
+  if (typeof wert !== "object" || Array.isArray(wert)) return { fehler: true, parameter: BEDARF_FELD };
+  const rein = {};
+  for (const [k, v] of Object.entries(wert)) {
+    if (!BEDARF_HAUS_FELDER.includes(k)) return { fehler: true, parameter: `${BEDARF_FELD}.${k}` };
+    if (v == null) continue;
+    if (k === "bleibtLiegen") { if (typeof v !== "boolean") return { fehler: true, parameter: `${BEDARF_FELD}.${k}` }; rein[k] = v; continue; }
+    if (HAUS_JE[k]) {
+      if (typeof v !== "object" || Array.isArray(v)) return { fehler: true, parameter: `${BEDARF_FELD}.${k}` };
+      const je = {};
+      for (const [art, n] of Object.entries(v)) {
+        if (!HAUS_JE[k].includes(art) || (n != null && bedarfWertFehler(k, n))) return { fehler: true, parameter: `${BEDARF_FELD}.${k}.${art}` };
+        if (n != null) je[art] = n;
+      }
+      if (Object.keys(je).length) rein[k] = je;
+      continue;
+    }
+    if (bedarfWertFehler(k, v)) return { fehler: true, parameter: `${BEDARF_FELD}.${k}` };
+    rein[k] = v;
+  }
+  return { rein: Object.keys(rein).length ? rein : undefined };
+}
+
+/**
+ * Les réglages du besoin : la saisie du dossier, sinon la règle de la maison, sinon le défaut.
+ * Une valeur hors bornes n'est PAS appliquée : la suivante vaut, et `verstoesse` la nomme.
+ * `herkunft` dit d'où vient chaque réglage : "dossier", "haus" ou "standard".
+ * @param {object} optionen  les `optionen` du dossier
+ * @param {object} [hausBedarf]  `haus.bedarf` (règles de la maison), déjà filtré par la clé
+ */
+export function bedarfEinstellungen(optionen = {}, hausBedarf = undefined) {
   const roh = (optionen && optionen[BEDARF_FELD]) || {};
+  const h = bedarfHausWerte(hausBedarf);
+  const hausW = (!h.fehler && h.rein) || {};
   const verstoesse = [];
-  const lies = (feld, wert, name = feld) => {
-    if (wert == null) return BEDARF_PARAMETER[feld].wert;
-    if (bedarfWertFehler(feld, wert)) { verstoesse.push({ parameter: name }); return BEDARF_PARAMETER[feld].wert; }
-    return wert;
+  const herkunft = { jePosten: {} };
+  const lies = (feld, wert, name = feld, vomHaus = undefined, merke = () => {}) => {
+    if (wert != null && !bedarfWertFehler(feld, wert)) { merke("dossier"); return wert; }
+    if (wert != null) verstoesse.push({ parameter: name });
+    if (vomHaus != null) { merke("haus"); return vomHaus; }
+    merke("standard");
+    return BEDARF_PARAMETER[feld].wert;
   };
   const jePosten = {};
-  for (const k of POSTEN_AUSRUESTUNG) jePosten[k] = lies("jePosten", (roh.jePosten || {})[k], `jePosten.${k}`);
+  for (const k of POSTEN_AUSRUESTUNG) jePosten[k] = lies("jePosten", (roh.jePosten || {})[k], `jePosten.${k}`, (hausW.jePosten || {})[k], (w) => { herkunft.jePosten[k] = w; });
   const mengen = {};
   const ungueltig = [];
   for (const [k, v] of Object.entries(roh.mengen || {})) {
@@ -86,10 +129,13 @@ export function bedarfEinstellungen(optionen = {}) {
   }
   const zuordnung = {};
   for (const [k, v] of Object.entries(roh.zuordnung || {})) if (typeof v === "string" && v.trim()) zuordnung[k] = v.trim();
+  const eigenLiegen = roh.bleibtLiegen === true ? true : roh.bleibtLiegen === false ? false : null;
+  herkunft.bleibtLiegen = eigenLiegen != null ? "dossier" : hausW.bleibtLiegen != null ? "haus" : "standard";
   return {
-    reserveProzent: lies("reserveProzent", roh.reserveProzent), reserveStueck: lies("reserveStueck", roh.reserveStueck),
-    bleibtLiegen: roh.bleibtLiegen === true ? true : roh.bleibtLiegen === false ? false : null,
-    jePosten, mengen, zuordnung, verstoesse, ungueltig,
+    reserveProzent: lies("reserveProzent", roh.reserveProzent, "reserveProzent", hausW.reserveProzent, (w) => { herkunft.reserveProzent = w; }),
+    reserveStueck: lies("reserveStueck", roh.reserveStueck, "reserveStueck", hausW.reserveStueck, (w) => { herkunft.reserveStueck = w; }),
+    bleibtLiegen: eigenLiegen != null ? eigenLiegen : hausW.bleibtLiegen != null ? hausW.bleibtLiegen : null,
+    jePosten, jeWarngeber: { ...(hausW.jeWarngeber || {}) }, mengen, zuordnung, verstoesse, ungueltig, herkunft, haus: hausW,
   };
 }
 
@@ -145,7 +191,7 @@ function sammler() {
 }
 
 // ── 1. Le système d'avertissement : la stueckliste de chaque feuille ──
-function warnsystem(plan, s) {
+function warnsystem(plan, s, einstellungen = {}) {
   const blaetter = ((plan && plan.blaetter) || []).filter((b) => b.blattArt === "warnsystem");
   const f = { familie: "warnsystem" };
   for (const b of blaetter) {
@@ -183,9 +229,20 @@ function warnsystem(plan, s) {
       { ort, menge: istZahl(wg.laengeM) ? wg.laengeM : null, fehlt: "bedarf_warnlaenge_fehlt" });
   }
   // Ce qu'un système demande et que le plan ne calcule pas : nommé, jamais chiffré.
+  // Avec une règle de la maison (pièces par Warngeber), la quantité suit le nombre de Warngeber du plan ;
+  // 0 = la maison n'en emporte pas ; une saisie du planificateur sur le dossier passe devant.
   if (blaetter.length) {
     const ort = blaetter.map(blattOrt).join(" · ");
-    for (const art of ["warngeber_optisch", "warngeber_halterung", "stromversorgung"]) {
+    const zahlen = blaetter.map((b) => (b.stueckliste && b.stueckliste.warngeber ? (b.stueckliste.warngeber.funk || 0) + (b.stueckliste.warngeber.kabel || 0) : null));
+    const warngeber = zahlen.every(istZahl) ? zahlen.reduce((a, b) => a + b, 0) : null;
+    const jeW = einstellungen.jeWarngeber || {};
+    const eigen = einstellungen.mengen || {};
+    for (const art of WARNGEBER_ZUBEHOER) {
+      const je = jeW[art];
+      if (istZahl(je) && !istZahl(eigen[art])) {
+        if (je === 0) continue;
+        if (istZahl(warngeber) && warngeber > 0) { s.nimm({ ...f, schluessel: art, art, quelle: QUELLE.jeWarngeberHaus }, { ort, menge: je * warngeber, angabe: `${warngeber} Warngeber` }); continue; }
+      }
       s.nimm({ ...f, schluessel: art, art, quelle: QUELLE.offen, offen: true }, { ort, menge: null, fehlt: "bedarf_nicht_berechnet" });
     }
   }
@@ -300,7 +357,7 @@ function postenAusruestung(plan, blaetter, einstellungen, s) {
     if (je === 0) continue;                      // le planificateur a dit : aucun
     for (const k of arten) {
       const n = zahlen[k];
-      s.nimm({ familie: "posten", schluessel: art, art, quelle: QUELLE.posten },
+      s.nimm({ familie: "posten", schluessel: art, art, quelle: einstellungen.herkunft && einstellungen.herkunft.jePosten[art] === "haus" ? QUELLE.postenHaus : QUELLE.posten },
         { ort: POSTEN_WORT[k], menge: istZahl(je) && istZahl(n) ? je * n : null, angabe: istZahl(n) ? `${n} Posten` : null, fehlt: istZahl(je) ? "bedarf_postenzahl_unbekannt" : "bedarf_posten_ausruestung_fehlt" });
     }
   }
@@ -363,14 +420,15 @@ const hatLangsamfahrstelle = (modell) => ((modell && modell.gleise) || []).some(
  *   Une position : { schluessel, familie, art, bezeichnung, einheit, menge|null, bekannt|null, reserve,
  *   mengeMitReserve|null, herkunft:[{ort, gleis, menge, angabe}], quelle, eingabe, fehlt|null, mass, offen }.
  */
-export function bedarfVon(plan, { optionen = {}, modell = null, lfPlan = null, schichten, weitereListen = null } = {}) {
-  const einstellungen = bedarfEinstellungen(optionen);
+export function bedarfVon(plan, { optionen = {}, modell = null, lfPlan = null, schichten, weitereListen = null, haus = undefined } = {}) {
+  // Les règles de la maison pour le matériel ne valent que derrière leur clé (schalter.js) ; éteinte : le calcul d'avant.
+  const einstellungen = bedarfEinstellungen(optionen, haus && materialHausregelnAn() ? haus[BEDARF_FELD] : undefined);
   const hinweise = [];
   for (const v of einstellungen.verstoesse) hinweise.push({ code: "bedarf_reserve_ausserhalb", name: v.parameter });
   for (const k of einstellungen.ungueltig) hinweise.push({ code: "bedarf_eingabe_ungueltig", name: k });
 
   const s = sammler();
-  const blaetter = warnsystem(plan, s);
+  const blaetter = warnsystem(plan, s, einstellungen);
   for (const b of blaetter) if (!b.stueckliste) hinweise.push({ code: "bedarf_keine_stueckliste", gleis: blattOrt(b) });
   festeAbsperrungen(plan, s);
   signale(plan, s);
@@ -428,7 +486,7 @@ export function bedarfVon(plan, { optionen = {}, modell = null, lfPlan = null, s
  * `mehr` : { haus, schichten, lfPlan, weitereListen }.
  */
 export function bedarf(modell, plan, einstellungen, mehr = {}) {
-  return bedarfVon(plan, { optionen: { [BEDARF_FELD]: einstellungen || undefined }, modell, lfPlan: mehr.lfPlan || null, schichten: mehr.schichten, weitereListen: mehr.weitereListen || null });
+  return bedarfVon(plan, { optionen: { [BEDARF_FELD]: einstellungen || undefined }, modell, lfPlan: mehr.lfPlan || null, schichten: mehr.schichten, weitereListen: mehr.weitereListen || null, haus: mehr.haus });
 }
 
 const deZahl = (x) => (x == null ? "" : String(x).replace(".", ","));

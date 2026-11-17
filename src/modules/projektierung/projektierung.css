@@ -35,7 +35,6 @@
 /* ── Le fil d'une fonction ouverte : retour au répertoire, retour au résultat ── */
 .pj .pj-pfad { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 16px 24px 0; padding: 0 2px; }
 .pj .pj-pfad-titel { flex: 1 1 auto; font-size: 17px; font-weight: 600; color: var(--pj-tinte); }
-.pj .pj-pfad .linkbtn { margin: 0; white-space: nowrap; }
 
 /* ── Les blocs : une carte calme, un titre sobre, pas d'icône de fantaisie ── */
 .pj .sec { margin: 16px 24px 0; padding: 20px 22px; border-radius: 14px; box-shadow: 0 1px 2px rgba(26, 39, 56, .06), 0 0 0 1px var(--pj-linie); background: var(--pj-flaeche); gap: 14px; }
@@ -43,7 +42,7 @@
 .pj .sec-h { gap: 12px; padding: 0 0 12px !important; margin: 0; background: none !important; border-bottom: 1px solid var(--pj-linie); }
 .pj .sec-t { padding: 0; text-shadow: none; text-transform: uppercase; font-size: 12px; letter-spacing: .09em; font-weight: 600; color: var(--pj-tinte); }
 .pj .sec-b { display: flex; flex-direction: column; gap: 12px; padding: 0 !important; max-height: none; overflow: visible; }
-.pj .hint { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; color: var(--pj-leise); font-size: 13px; line-height: 1.5; }
+.pj .hint { background: none !important; border: 0; border-radius: 0; padding: 0; margin: 0; color: var(--pj-leise); font-size: 13px; line-height: 1.5; }
 .pj .card { box-shadow: 0 0 0 1px var(--pj-linie); border-radius: 12px; }
 
 /* ── Aucune pastille : un point de couleur, un mot ── */
@@ -96,8 +95,25 @@
 .pj .pj-zf-zahlen > div { display: flex; flex-direction: column; gap: 3px; }
 .pj .pj-zf-zahlen dt { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
 .pj .pj-zf-zahlen dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--pj-tinte); }
-.pj .pj-naechstes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 16px; border-radius: 10px; background: color-mix(in srgb, var(--pj-akzent) 9%, var(--pj-flaeche)); }
-.pj .pj-naechstes-text { font-size: 14px; font-weight: 500; color: var(--pj-tinte); }
+/* ── Les Hinweise, traités sous le bouton de téléchargement (HinweiseKlaeren.jsx) ── */
+.pj .pj-klaeren { border-radius: 12px; background: color-mix(in srgb, var(--pj-akzent) 8%, var(--pj-flaeche)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pj-akzent) 30%, var(--pj-linie)); }
+.pj .pj-klaeren-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 14px 16px 10px; }
+.pj .pj-klaeren-titel { font-size: 15px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-klaeren-satz { font-size: 13px; color: var(--pj-leise); }
+.pj .pj-klaeren-liste { margin: 0; padding: 0; list-style: none; }
+.pj .pj-klaeren-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px 16px; border-top: 1px solid color-mix(in srgb, var(--pj-akzent) 22%, var(--pj-linie)); }
+.pj .pj-klaeren-was { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 320px; }
+.pj .pj-klaeren-art { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-klaeren-zeile.sperrend .pj-klaeren-art { color: var(--st-gefahr, #B4232A); }
+.pj .pj-klaeren-text { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--pj-tinte); overflow-wrap: anywhere; }
+.pj .pj-klaeren-bezug { font-size: 12.5px; color: var(--pj-leise); }
+.pj .pj-klaeren-fehler { font-size: 12.5px; font-weight: 600; color: var(--st-gefahr, #B4232A); }
+.pj .pj-klaeren-geste { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; }
+.pj .pj-klaeren-bemerkung { width: 230px; max-width: 100%; margin: 0; }
+.pj .pj-klaeren-geste .pj-knopf { white-space: nowrap; }
+.pj .pj-geklaert { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--st-ok, #2E7D4F) 8%, var(--pj-flaeche)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-ok, #2E7D4F) 28%, var(--pj-linie)); }
+.pj .pj-geklaert-text { font-size: 14px; color: var(--pj-tinte); }
+.pj .pj-geklaert-zahl { color: var(--pj-leise); }
 .pj .pj-zf-fuss { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 12.5px; color: var(--pj-leise); }
 
 /* ── L'accueil : déposer le PDF ── */
@@ -106,7 +122,6 @@
 .pj .pj-ablage-titel { font-size: 22px; font-weight: 600; color: var(--pj-tinte); letter-spacing: -.01em; }
 .pj .pj-ablage-satz { font-size: 14px; color: var(--pj-leise); line-height: 1.55; max-width: 64ch; }
 .pj .pj-start-gesten { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; margin-top: 4px; }
-.pj .pj-start-gesten .linkbtn { margin: 0; }
 .pj .pj-ablauf { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 14px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--pj-linie); width: 100%; max-width: 620px; font-size: 13px; color: var(--pj-leise); }
 .pj .pj-ablauf li { display: inline-flex; align-items: center; gap: 8px; }
 .pj .pj-ablauf b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--pj-linie); font-size: 11.5px; font-weight: 600; color: var(--pj-tinte); background: var(--pj-flaeche); }
@@ -118,7 +133,6 @@
 .pj .pj-laden { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 380px; text-align: right; }
 .pj .pj-laden-knopf { font-size: 15px; padding: 13px 22px; }
 .pj .pj-laden-unter { font-size: 12.5px; color: var(--pj-leise); line-height: 1.45; }
-.pj .pj-laden .linkbtn { margin: 0; }
 .pj .pj-vorschau { display: flex; flex-direction: column; gap: 14px; }
 .pj .pj-vorschau-warten { padding: 28px 16px; text-align: center; font-size: 13px; color: var(--pj-leise); border: 1px dashed var(--pj-linie); border-radius: 10px; }
 .pj .pj-vorschau-blatt { display: block; width: 100%; padding: 0; background: #fff; border: 1px solid var(--pj-linie); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
@@ -135,7 +149,6 @@
 .pj .pj-verbindung-titel { font-size: 14.5px; font-weight: 600; color: var(--pj-tinte); }
 .pj .pj-verbindung-stand { font-size: 12.5px; color: var(--akzent-tx, #6F5926); font-weight: 500; }
 .pj .pj-verbindung-satz { font-size: 13px; color: var(--pj-leise); line-height: 1.5; }
-.pj .pj-verbindung .linkbtn { margin: 0; min-height: 0; }
 
 /* ── Toutes les fonctions, nommées ── */
 .pj .pj-fn-gruppe { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
@@ -209,8 +222,6 @@
 .pj .pj-pm-titel { font-size: 26px; font-weight: 600; letter-spacing: -.01em; color: var(--pj-tinte); line-height: 1.15; }
 .pj .pj-pm-satz { font-size: 13.5px; color: var(--pj-leise); line-height: 1.55; max-width: 70ch; }
 .pj .pj-pm-gesten { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.pj .pj-pm-gesten .btn-prim { font-size: 14.5px; padding: 12px 20px; }
-.pj .pj-pm-gesten .linkbtn { margin: 0; }
 .pj .pj-pm-spalten { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 16px; margin: 0 24px; align-items: start; }
 .pj .pj-pm-spalten > .sec { margin-left: 0; margin-right: 0; }
 .pj .pj-pm-feld { --pj-feld: var(--pj-akzent); position: relative; padding-top: 4px; overflow: hidden; }
@@ -246,13 +257,364 @@
 .pj .pj-pm-liste.kompakt .pj-pm-menge { flex-direction: row; align-items: baseline; gap: 5px; min-width: 0; font-size: 16px; }
 .pj .pj-vorschau-unter { font-size: 12px; color: var(--pj-leise); text-align: center; margin-top: -6px; }
 
+/* ============================================================
+   LA COUCHE « PREMIUM » (17.11.2026, ordre du propriétaire : « corriger
+   les boutons, et le CSS de l'écran doit être ultra premium »)
+
+   Une seule famille de boutons dans le module :
+     · `.pj-haupt`  le geste principal de l'écran (or plein, haut, ombré) ;
+     · `.pj-knopf`  tous les autres : un vrai bouton, bordé, 40 px au moins,
+                    avec sa flèche ; plus aucun lien nu de 15 px de haut.
+   Et un écran de résultat qui respire : cartes à double ombre, filet d'or,
+   chiffres en tuiles, lignes qui répondent au survol.
+   ============================================================ */
+.pj { --pj-schatten: 0 1px 2px rgba(16, 24, 40, .05), 0 0 0 1px var(--pj-linie); --pj-schatten-hoch: 0 1px 2px rgba(16, 24, 40, .05), 0 12px 32px -12px rgba(16, 24, 40, .16), 0 0 0 1px var(--pj-linie); --pj-gold-tx: var(--akzent-tx, #6F5926); }
+
+/* ── Les boutons ── */
+.pj .pj-knopf { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 40px; margin: 0; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--pj-tinte) 16%, var(--pj-linie)); border-radius: 10px; background: var(--pj-flaeche); font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.2; letter-spacing: 0; text-decoration: none; text-align: left; color: var(--pj-tinte); cursor: pointer; box-shadow: 0 1px 1px rgba(16, 24, 40, .04); transition: border-color .14s, background .14s, box-shadow .14s, transform .08s; -webkit-tap-highlight-color: transparent; }
+.pj .pj-knopf::after { content: ""; flex: none; width: 6px; height: 6px; margin-left: 1px; border-top: 1.8px solid var(--pj-akzent); border-right: 1.8px solid var(--pj-akzent); transform: rotate(45deg); transition: transform .14s; }
+.pj .pj-knopf:hover { border-color: var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 7%, var(--pj-flaeche)); box-shadow: 0 4px 12px -4px rgba(16, 24, 40, .18); }
+.pj .pj-knopf:hover::after { transform: translateX(3px) rotate(45deg); }
+.pj .pj-knopf:active { transform: translateY(1px); box-shadow: none; }
+.pj .pj-knopf:focus-visible, .pj .pj-haupt:focus-visible { outline: 2px solid var(--pj-akzent); outline-offset: 2px; }
+.pj .pj-knopf:disabled, .pj .pj-haupt:disabled { opacity: .55; cursor: default; box-shadow: none; transform: none; }
+.pj .pj-knopf.herunter::after { transform: rotate(135deg); margin: -3px 2px 0 1px; }
+.pj .pj-knopf.herunter:hover::after { transform: translateY(2px) rotate(135deg); }
+.pj .pj-knopf.zurueck { flex-direction: row-reverse; }
+.pj .pj-knopf.zurueck::after { transform: rotate(-135deg); margin: 0 1px 0 2px; }
+.pj .pj-knopf.zurueck:hover::after { transform: translateX(-3px) rotate(-135deg); }
+.pj .pj-knopf.klein { min-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: 9px; }
+.pj .pj-knopf.stark { background: var(--pj-tinte); border-color: var(--pj-tinte); color: var(--pj-flaeche); }
+.pj .pj-knopf.stark::after, .pj .pj-knopf.wahl::after { display: none; }
+.pj .pj-knopf.stark:hover { background: color-mix(in srgb, var(--pj-tinte) 86%, var(--pj-akzent)); border-color: var(--pj-tinte); }
+.pj .pj-haupt { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; margin: 0; padding: 0 22px; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 650; letter-spacing: .005em; cursor: pointer; background: linear-gradient(180deg, color-mix(in srgb, var(--pj-akzent) 88%, #fff) 0%, var(--pj-akzent) 100%); color: #1A2738; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(16, 24, 40, .12), 0 10px 22px -10px color-mix(in srgb, var(--pj-akzent) 80%, transparent); transition: box-shadow .16s, transform .08s, filter .16s; -webkit-tap-highlight-color: transparent; }
+.pj .pj-haupt:hover:not(:disabled) { filter: brightness(1.04); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 2px 4px rgba(16, 24, 40, .14), 0 16px 28px -12px color-mix(in srgb, var(--pj-akzent) 90%, transparent); transform: translateY(-1px); }
+.pj .pj-haupt:active:not(:disabled) { transform: translateY(1px); filter: brightness(.98); }
+.pj .pj-zeichen { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(26, 39, 56, .13); color: inherit; }
+.pj .pj-zeichen svg { display: block; }
+.pj .pj-laden-knopf { min-height: 54px; padding: 0 26px; font-size: 15.5px; }
+
+/* ── Les cartes ── */
+.pj .sec { border-radius: 18px; padding: 24px 26px; box-shadow: var(--pj-schatten-hoch); }
+.pj .sec-h { padding-bottom: 14px !important; align-items: center; }
+.pj .sec-t { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .1em; font-weight: 650; }
+.pj .sec-t::before { content: ""; flex: none; width: 3px; height: 14px; border-radius: 2px; background: var(--pj-akzent); }
+.pj .sec-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pj .pj-schritte { border-radius: 16px; box-shadow: var(--pj-schatten-hoch); overflow: hidden; }
+.pj .pj-schritt.an { background: color-mix(in srgb, var(--pj-akzent) 6%, transparent); }
+.pj .pj-schritt-titel { font-size: 14.5px; }
+
+/* ── Le résultat : la carte du plan ── */
+.pj .pj-ergebnis { position: relative; overflow: hidden; padding: 30px 30px 24px; background: linear-gradient(180deg, color-mix(in srgb, var(--pj-akzent) 5%, var(--pj-flaeche)) 0, var(--pj-flaeche) 130px); }
+.pj .pj-ergebnis::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--pj-akzent), color-mix(in srgb, var(--pj-akzent) 25%, transparent)); }
+.pj .pj-ergebnis > .sec-b { gap: 22px; }
+.pj .pj-zf-ueber { font-size: 11.5px; letter-spacing: .14em; font-weight: 650; color: var(--pj-gold-tx); }
+.pj .pj-zf-nr { font-size: 34px; font-weight: 650; letter-spacing: -.022em; line-height: 1.05; }
+.pj .pj-zf-ort { font-size: 14.5px; }
+.pj .pj-laden { gap: 10px; }
+.pj .pj-laden-unter { font-size: 12.5px; max-width: 340px; }
+.pj .pj-zf-zahlen { display: flex; flex-wrap: wrap; gap: 1px; border-radius: 14px; overflow: hidden; background: var(--pj-linie); box-shadow: 0 0 0 1px var(--pj-linie); }
+.pj .pj-zf-zahlen > div { flex: 1 1 170px; gap: 5px; padding: 14px 18px; background: color-mix(in srgb, var(--pj-tinte) 2.2%, var(--pj-flaeche)); min-width: 0; }
+.pj .pj-zf-zahlen > div.breit { flex: 2.2 1 300px; }
+.pj .pj-zf-neben { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: var(--pj-leise); }
+.pj .pj-zf-zahlen dt { font-size: 10.5px; letter-spacing: .1em; font-weight: 600; overflow-wrap: anywhere; hyphens: auto; }
+.pj .pj-zf-zahlen dd { font-size: 15.5px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.pj .pj-zf-fuss { padding-top: 2px; }
+.pj .pj-klaeren, .pj .pj-geklaert { border-radius: 14px; }
+.pj .pj-geklaert { align-items: center; padding: 14px 18px; }
+.pj .pj-geklaert-text { display: inline-block; position: relative; padding-left: 30px; line-height: 1.45; }
+.pj .pj-geklaert-text::before { content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--st-ok, #2E7D4F); }
+.pj .pj-geklaert-text::after { content: ""; position: absolute; left: 7px; top: 50%; width: 5px; height: 9px; margin-top: -6px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(40deg); }
+.pj .pj-klaeren-kopf { padding: 16px 18px 12px; }
+.pj .pj-klaeren-zeile { padding: 14px 18px; }
+.pj .pj-klaeren-bemerkung { min-height: 40px; border-radius: 10px; }
+
+/* ── La feuille ── */
+.pj .pj-blatt { padding: 4px 0; border-top: 0; }
+.pj .pj-band { border-radius: 14px; padding: 16px 18px 0; background: color-mix(in srgb, var(--pj-tinte) 2.2%, var(--pj-flaeche)); box-shadow: 0 0 0 1px var(--pj-linie); overflow: hidden; }
+.pj .pj-band > div { padding-bottom: 14px; }
+.pj .pj-band > div b { font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.pj .pj-vorschau-blatt { border-radius: 12px; border-color: color-mix(in srgb, var(--pj-tinte) 14%, var(--pj-linie)); box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 14px 30px -18px rgba(16, 24, 40, .28); transition: box-shadow .16s, transform .12s; }
+.pj .pj-vorschau-blatt:hover:not(:disabled) { box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 22px 40px -18px rgba(16, 24, 40, .36); transform: translateY(-1px); }
+
+/* ── Personal · Material ── */
+.pj .pj-pm-liste.kompakt .pj-pm-zeile { padding: 11px 10px; margin: 0 -10px; border-radius: 10px; border-bottom: 0; box-shadow: 0 1px 0 var(--pj-linie); transition: background .12s; }
+.pj .pj-pm-liste.kompakt .pj-pm-zeile:last-child { box-shadow: none; }
+.pj .pj-pm-liste.kompakt .pj-pm-zeile:hover { background: color-mix(in srgb, var(--pj-akzent) 6%, transparent); }
+.pj .pj-pm-liste.kompakt .pj-pm-menge { font-size: 17px; font-weight: 650; }
+.pj .pj-pm-offen { font-style: italic; }
+.pj .pj-pm-feld { padding-top: 8px; }
+.pj .pj-pm-zeile { transition: background .12s; }
+.pj .pj-pm-titel { font-size: 30px; font-weight: 650; letter-spacing: -.02em; }
+.pj .pj-pm-gesten { gap: 10px; }
+
+/* ── Le Wochenplan ── */
+.pj .pj-urteil { padding: 20px 22px; border-radius: 14px; border-left-width: 4px; background: color-mix(in srgb, var(--pj-tinte) 3%, var(--pj-flaeche)); }
+.pj .pj-urteil[data-urteil="entspricht"] { background: color-mix(in srgb, var(--st-ok, #376E44) 7%, var(--pj-flaeche)); }
+.pj .pj-urteil[data-urteil="abweichung"] { background: color-mix(in srgb, var(--st-warn, #B7791F) 8%, var(--pj-flaeche)); }
+.pj .pj-urteil[data-urteil="leer"] { background: color-mix(in srgb, var(--pj-akzent) 7%, var(--pj-flaeche)); }
+.pj .pj-urteil-satz { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+.pj .sec-h + .sec-b { padding-top: 16px !important; }
+.pj .pj-ergebnis > .sec-b, .pj .pj-pm-kopf > .sec-b, .pj .pj-ablage > .sec-b { padding-top: 0 !important; }
+.pj .pj-anlegen { align-items: flex-end; gap: 14px 20px; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 2.2%, var(--pj-flaeche)); box-shadow: 0 0 0 1px var(--pj-linie); }
+.pj .pj-anlegen-datum .inp { min-height: 44px; border-radius: 10px; }
+
+/* ── Besetzung vor Schichtbeginn (BesetzungAbgleich.jsx) ── */
+.pj .pj-abgleich-liste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.pj .pj-abgleich-zeile { display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; gap: 14px 22px; align-items: start; padding: 16px 18px; border: 1px solid var(--pj-linie); border-left: 4px solid var(--pj-leise); border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 1.6%, var(--pj-flaeche)); }
+.pj .pj-abgleich-zeile[data-stand="passt"] { border-left-color: var(--st-ok, #376E44); }
+.pj .pj-abgleich-zeile[data-stand="abweichung"] { border-left-color: var(--st-warn, #B7791F); background: color-mix(in srgb, var(--st-warn, #B7791F) 6%, var(--pj-flaeche)); }
+.pj .pj-abgleich-zeile[data-stand="nicht_besetzt"] { border-left-color: var(--st-warn, #B7791F); }
+.pj .pj-abgleich-wann { display: flex; flex-direction: column; gap: 3px; }
+.pj .pj-abgleich-tag { font-size: 16px; font-weight: 650; color: var(--pj-tinte); }
+.pj .pj-abgleich-zeit { font-size: 12.5px; color: var(--pj-leise); }
+.pj .pj-abgleich-was { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pj .pj-abgleich-ort { font-size: 15px; font-weight: 600; color: var(--pj-tinte); overflow-wrap: anywhere; }
+.pj .pj-abgleich-plan { font-size: 12.5px; color: var(--pj-leise); }
+.pj .pj-abgleich-rollen { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--tx-body, #3D4756); }
+.pj .pj-abgleich-rolle b { font-weight: 650; color: var(--pj-tinte); }
+.pj .pj-abgleich-rolle.fehlt, .pj .pj-abgleich-rolle.fehlt b { color: var(--st-warn, #8A5119); }
+.pj .pj-abgleich-satz { font-size: 13.5px; font-weight: 500; line-height: 1.45; color: var(--pj-tinte); }
+.pj .pj-abgleich-stand { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-size: 13.5px; }
+.pj .pj-abgleich-gesten { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+/* ── Ce à quoi le module est relié : six cartes, chacune avec son bouton ── */
+.pj .pj-verbunden { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.pj .pj-verbindung { gap: 8px; padding: 18px 18px 16px; border: 1px solid var(--pj-linie); border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 1.6%, var(--pj-flaeche)); transition: border-color .14s, box-shadow .14s, transform .12s; }
+.pj .pj-verbindung:hover { border-color: color-mix(in srgb, var(--pj-akzent) 55%, var(--pj-linie)); box-shadow: 0 10px 24px -14px rgba(16, 24, 40, .22); transform: translateY(-1px); }
+.pj .pj-verbindung-titel { font-size: 15.5px; font-weight: 650; }
+.pj .pj-verbindung-stand { color: var(--pj-gold-tx); }
+.pj .pj-verbindung-satz { flex: 1 1 auto; font-size: 13px; line-height: 1.55; }
+.pj .pj-verbindung .pj-knopf { margin-top: 6px; }
+
+/* ── L'accueil ── */
+.pj .pj-ablage { padding: 52px 24px 34px; border-radius: 20px; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pj-akzent) 10%, var(--pj-flaeche)) 0, var(--pj-flaeche) 70%); }
+.pj .pj-ablage-titel { font-size: 26px; font-weight: 650; letter-spacing: -.02em; }
+.pj .pj-pfad { align-items: center; }
+.pj .pj-pfad-titel { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+.pj .pj-fn { border-radius: 12px; padding: 15px 42px 15px 17px; }
+
+/* ============================================================
+   TOUT LE MODULE (17.11.2026, ordre du propriétaire : « le CSS soigné,
+   c'est pour tout le module Projektierung »)
+
+   Les 25 écrans de fonctions portent les classes de la maison (btn-ghost,
+   linkbtn, btn-dark, btn-prim, inp, seg, kpis, hint, tbl). Sous `.pj`, elles
+   prennent ici la même allure que l'écran du résultat : la famille de
+   boutons, des champs nets, des chiffres en tuiles, des tableaux aérés.
+   Aucun de ces écrans n'est récrit : seule leur feuille change.
+   ============================================================ */
+/* ── Les boutons de la maison, dans la famille du module ── */
+.pj .btn-ghost, .pj .linkbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 40px; margin: 0; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--pj-tinte) 16%, var(--pj-linie)); border-radius: 10px; background: var(--pj-flaeche); font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.2; letter-spacing: 0; text-transform: none; text-decoration: none; color: var(--pj-tinte); cursor: pointer; box-shadow: 0 1px 1px rgba(16, 24, 40, .04); transition: border-color .14s, background .14s, box-shadow .14s, transform .08s; -webkit-tap-highlight-color: transparent; }
+.pj .btn-ghost:hover:not(:disabled), .pj .linkbtn:hover:not(:disabled) { border-color: var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 7%, var(--pj-flaeche)); box-shadow: 0 4px 12px -4px rgba(16, 24, 40, .18); }
+.pj .btn-ghost:active:not(:disabled), .pj .linkbtn:active:not(:disabled), .pj .btn-dark:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.pj .btn-ghost.sm, .pj .tbl .linkbtn, .pj .tbl .btn-ghost, .pj .hint .linkbtn, .pj .pj-meldung .linkbtn, .pj .fns .linkbtn { min-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: 9px; }
+.pj .btn-dark { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid var(--pj-tinte); border-radius: 10px; background: var(--pj-tinte); font: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--pj-flaeche); cursor: pointer; box-shadow: 0 1px 2px rgba(16, 24, 40, .14); transition: background .14s, box-shadow .14s, transform .08s; }
+.pj .btn-dark:hover:not(:disabled) { background: color-mix(in srgb, var(--pj-tinte) 86%, var(--pj-akzent)); box-shadow: 0 6px 14px -6px rgba(16, 24, 40, .4); }
+.pj .btn-dark.sm { min-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
+.pj .btn-prim:not(.pj-haupt) { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; margin: 0; padding: 0 20px; border: 0; border-radius: 12px; font: inherit; font-size: 14.5px; font-weight: 650; letter-spacing: .005em; text-transform: none; cursor: pointer; background: linear-gradient(180deg, color-mix(in srgb, var(--pj-akzent) 88%, #fff) 0%, var(--pj-akzent) 100%); color: #1A2738; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(16, 24, 40, .12), 0 10px 22px -10px color-mix(in srgb, var(--pj-akzent) 80%, transparent); transition: box-shadow .16s, transform .08s, filter .16s; }
+.pj .btn-prim:not(.pj-haupt):hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+.pj .btn-ghost:focus-visible, .pj .linkbtn:focus-visible, .pj .btn-dark:focus-visible, .pj .btn-prim:focus-visible, .pj .seg button:focus-visible, .pj summary:focus-visible { outline: 2px solid var(--pj-akzent); outline-offset: 2px; }
+.pj .btn-ghost:disabled, .pj .linkbtn:disabled, .pj .btn-dark:disabled, .pj .btn-prim:disabled { opacity: .5; cursor: default; box-shadow: none; transform: none; filter: none; }
+.pj .btn-ghost.del, .pj .linkbtn.del { color: var(--st-gefahr, #A2332F); }
+.pj .btn-ghost.del:hover:not(:disabled), .pj .linkbtn.del:hover:not(:disabled) { border-color: var(--st-gefahr, #A2332F); background: color-mix(in srgb, var(--st-gefahr, #A2332F) 7%, var(--pj-flaeche)); }
+
+/* ── Les champs ── */
+.pj .inp, .pj select, .pj textarea { min-height: 40px; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--pj-tinte) 18%, var(--pj-linie)); border-radius: 10px; background: var(--pj-flaeche); font: inherit; font-size: 14px; color: var(--pj-tinte); box-shadow: inset 0 1px 1px rgba(16, 24, 40, .03); transition: border-color .14s, box-shadow .14s; }
+.pj .inp:hover:not(:disabled), .pj select:hover:not(:disabled), .pj textarea:hover:not(:disabled) { border-color: color-mix(in srgb, var(--pj-tinte) 34%, var(--pj-linie)); }
+.pj .inp:focus, .pj select:focus, .pj textarea:focus { outline: none; border-color: var(--pj-akzent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pj-akzent) 22%, transparent); }
+.pj .inp:disabled, .pj select:disabled, .pj textarea:disabled { background: color-mix(in srgb, var(--pj-tinte) 4%, var(--pj-flaeche)); color: var(--pj-leise); }
+.pj .inp::placeholder, .pj textarea::placeholder { color: color-mix(in srgb, var(--pj-leise) 70%, transparent); }
+.pj textarea { min-height: 84px; line-height: 1.5; }
+.pj .tbl .inp, .pj .tbl select { min-height: 36px; padding: 6px 10px; }
+.pj input[type="checkbox"], .pj input[type="radio"] { width: 18px; height: 18px; accent-color: var(--pj-akzent); vertical-align: -3px; }
+.pj .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 16px; align-items: end; }
+.pj .fgrid > label, .pj label.pj-feld { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
+.pj .fgrid > label > .inp, .pj .fgrid > label > select { width: 100%; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.pj .seg { display: inline-flex; flex-wrap: nowrap; gap: 3px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--pj-tinte) 6%, var(--pj-flaeche)); box-shadow: inset 0 0 0 1px var(--pj-linie); }
+.pj .seg button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--pj-leise); cursor: pointer; transition: background .14s, color .14s; }
+.pj .seg button:hover { color: var(--pj-tinte); }
+.pj .seg button.on { background: var(--pj-flaeche); color: var(--pj-tinte); box-shadow: 0 1px 2px rgba(16, 24, 40, .12), 0 0 0 1px var(--pj-linie); }
+
+/* ── Les chiffres : une rangée de tuiles ── */
+.pj .kpis { gap: 1px; border-radius: 14px; overflow: hidden; background: var(--pj-linie); box-shadow: 0 0 0 1px var(--pj-linie); }
+.pj .kpis .kpi, .pj .kpis .kpi:first-child { flex: 1 1 150px; border-left: 0; padding: 14px 18px; background: color-mix(in srgb, var(--pj-tinte) 2.2%, var(--pj-flaeche)); }
+.pj .kpis .kpi .kv { font-size: 24px; font-weight: 650; letter-spacing: -.015em; }
+.pj .kpis .kpi .kl { margin-top: 4px; font-size: 12px; }
+.pj [data-anker="projektierung-tafel-kennzahlen"] { gap: 1px; }
+.pj [data-anker="projektierung-tafel-kennzahlen"] .kpi { padding: 14px 16px; }
+.pj .pj-urteil .kpis { background: none; box-shadow: none; border-radius: 0; gap: 0; overflow: visible; }
+.pj .pj-urteil .kpis .kpi, .pj .pj-urteil .kpis .kpi:first-child { background: none; padding: 2px 18px; border-left: 1px solid color-mix(in srgb, var(--pj-tinte) 12%, var(--pj-linie)); }
+
+/* ── Les tableaux et le texte courant ── */
+.pj .tbl th, .pj .table-scroll .tbl thead th { padding: 10px 12px; border-bottom-color: color-mix(in srgb, var(--pj-tinte) 55%, var(--pj-linie)); font-size: 10.5px; letter-spacing: .09em; }
+.pj .tbl td { padding: 12px; font-size: 13.5px; line-height: 1.45; }
+.pj .tbl td.b, .pj .tbl td b { font-weight: 650; color: var(--pj-tinte); }
+.pj .table-scroll { border-radius: 12px; }
+.pj .sec-b > .b, .pj .sec-b > div > .b { font-size: 15px; font-weight: 650; letter-spacing: -.005em; color: var(--pj-tinte); padding-top: 6px; }
+.pj .hint { font-size: 13.5px; line-height: 1.55; }
+.pj .sec-b > .hint + .hint { padding-top: 10px; border-top: 1px solid var(--pj-linie); }
+.pj details > summary { cursor: pointer; }
+.pj .fns { line-height: 1.45; }
+
+.pj .pj-bedarf-haus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+
+/* ── Toutes les Schichten du plan en un geste (17.11.2026, Baustein 2) ── */
+.pj .pj-serie { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: var(--pj-flaeche); box-shadow: 0 0 0 1px var(--pj-linie); display: flex; flex-direction: column; gap: 12px; }
+.pj .pj-serie-kopf { display: flex; flex-direction: column; gap: 4px; }
+.pj .pj-serie-titel { font-size: 15px; font-weight: 700; color: var(--pj-tinte); }
+.pj .pj-serie-satz { font-size: 12.5px; line-height: 1.5; color: var(--pj-leise); }
+.pj .pj-serie-wahl { display: flex; flex-wrap: wrap; gap: 8px; }
+.pj .pj-serie-wochen { display: flex; flex-direction: column; gap: 10px; }
+.pj .pj-serie-woche { display: flex; align-items: flex-start; gap: 12px; }
+.pj .pj-serie-kw { flex: 0 0 56px; padding-top: 11px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-serie-tage { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.pj .pj-serie-tag[data-wt="0"] { grid-column: 1; } .pj .pj-serie-tag[data-wt="1"] { grid-column: 2; } .pj .pj-serie-tag[data-wt="2"] { grid-column: 3; } .pj .pj-serie-tag[data-wt="3"] { grid-column: 4; }
+.pj .pj-serie-tag[data-wt="4"] { grid-column: 5; } .pj .pj-serie-tag[data-wt="5"] { grid-column: 6; } .pj .pj-serie-tag[data-wt="6"] { grid-column: 7; }
+.pj .pj-serie-woche-satz { flex: 1 1 auto; min-height: 40px; display: flex; align-items: center; padding: 6px 12px; border-radius: 10px; background: color-mix(in srgb, var(--pj-tinte) 3%, var(--pj-flaeche)); font-size: 12.5px; color: var(--pj-leise); }
+.pj .pj-serie-tag { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 40px; padding: 6px 10px; border-radius: 10px; box-shadow: 0 0 0 1px var(--pj-linie); background: var(--pj-flaeche); font-size: 13px; font-weight: 600; color: var(--pj-tinte); cursor: pointer; }
+.pj .pj-serie-tag input { width: 18px; height: 18px; margin: 0; accent-color: var(--pj-akzent); flex: none; }
+.pj .pj-serie-tag.an { box-shadow: 0 0 0 1.5px var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 7%, var(--pj-flaeche)); }
+.pj .pj-serie-tag.aus { cursor: default; color: var(--pj-leise); background: color-mix(in srgb, var(--pj-tinte) 3%, var(--pj-flaeche)); }
+.pj .pj-serie-tag-name { white-space: nowrap; }
+.pj .pj-serie-tag-grund { flex: 1 1 100%; font-size: 11.5px; font-weight: 500; color: var(--pj-leise); }
+.pj .pj-serie-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+
+/* ── Téléphone : le retour à la liste, quand la coque masque l'en-tête du module (≤ 640 px) ── */
+.pj .pj-telefon-kopf { display: none; }
+@media (max-width: 640px) {
+  .pj .pj-telefon-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .pj .pj-telefon-kopf .pj-knopf { min-height: 46px; }
+  .pj .pj-telefon-nummer { font-size: 13px; font-weight: 650; color: var(--pj-leise); overflow-wrap: anywhere; text-align: right; }
+}
+
+/* ── « Heute zu tun » (17.11.2026, Baustein 5) ──
+   En tête de l'accueil : une ligne par tâche — quand, la phrase, où, un seul bouton. */
+.pj .pj-zutun-kopf { margin: 0 0 12px; font-size: 13.5px; color: var(--pj-leise); }
+.pj .pj-zutun-kopf b { font-size: 15px; font-weight: 700; color: var(--pj-tinte); }
+.pj .pj-zutun-leer { margin: 0; padding: 14px 16px; border-radius: 12px; border-left: 3px solid var(--st-ok, #376E44); background: color-mix(in srgb, var(--st-ok, #376E44) 5%, var(--pj-flaeche)); font-size: 14.5px; font-weight: 500; line-height: 1.5; color: var(--pj-tinte); }
+.pj .pj-zutun[data-bereit="nein"] .pj-zutun-leer { border-left-color: var(--pj-leise); background: color-mix(in srgb, var(--pj-tinte) 3%, var(--pj-flaeche)); color: var(--pj-leise); }
+.pj .pj-zutun-liste { margin: 0 0 4px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.pj .pj-zutun-zeile { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 13px 16px 13px 18px; border-radius: 14px; background: var(--pj-flaeche); box-shadow: 0 0 0 1px var(--pj-linie), var(--pj-schatten, 0 1px 2px rgba(20, 30, 45, .05)); position: relative; }
+.pj .pj-zutun-zeile::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--pj-leise); }
+.pj .pj-zutun-zeile[data-nah="ja"]::before, .pj .pj-zutun-zeile[data-art="besetzung_abweichung"]::before, .pj .pj-zutun-zeile[data-art="plan_erneuern"]::before { background: var(--st-warn, #B7791F); }
+.pj .pj-zutun-wann { display: flex; flex-direction: column; gap: 1px; }
+.pj .pj-zutun-tag { font-size: 15px; font-weight: 700; color: var(--pj-tinte); }
+.pj .pj-zutun-zeile[data-nah="ja"] .pj-zutun-tag { color: var(--pj-gold-tx, #7A5A12); }
+.pj .pj-zutun-frist { font-size: 12px; color: var(--pj-leise); }
+.pj .pj-zutun-was { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pj .pj-zutun-satz { font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--pj-tinte); }
+.pj .pj-zutun-ort { font-size: 12.5px; color: var(--pj-leise); overflow-wrap: anywhere; }
+.pj .pj-zutun .pj-knopf.wahl { margin-top: 8px; width: auto; align-self: flex-start; }
+.pj .pj-zutun-zeile .pj-knopf { justify-self: end; }
+
+/* ── La nouvelle édition du plan et les Schichten planifiées (17.11.2026, Baustein 6) ── */
+.pj .pj-fassung .sec-b { display: flex; flex-direction: column; gap: 14px; }
+.pj .pj-fassung-teil { display: flex; flex-direction: column; gap: 8px; }
+.pj .pj-fassung-titel { font-size: 14.5px; font-weight: 650; color: var(--pj-tinte); }
+.pj .pj-fassung-liste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; line-height: 1.5; color: var(--tx-body, #3D4756); }
+.pj .pj-fassung-liste li { padding-left: 14px; position: relative; overflow-wrap: anywhere; }
+.pj .pj-fassung-liste li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--pj-akzent); }
+.pj .pj-fassung-gesten { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ── Les postes du plan et la proposition de personnel (17.11.2026, Baustein 4) ──
+   Sous la Schicht incomplète de l'Abgleich, sur toute sa largeur : ce qui manque dans les
+   fonctions du Wochenplan, deux gestes, puis la proposition de la maison, un poste par ligne. */
+.pj .pj-vorschlag { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; margin-top: 2px; padding-top: 14px; border-top: 1px solid var(--pj-linie); }
+.pj .pj-vorschlag-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.pj .pj-vorschlag-titel { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-vorschlag-liste { font-size: 15px; font-weight: 650; color: var(--pj-tinte); font-variant-numeric: tabular-nums; }
+.pj .pj-vorschlag-satz { flex: 1 1 100%; font-size: 12.5px; line-height: 1.5; color: var(--pj-leise); }
+.pj .pj-vorschlag-gesten { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pj .pj-vorschlag-meldung { font-size: 13.5px; line-height: 1.5; color: var(--pj-tinte); }
+.pj .pj-vorschlag-plan { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--pj-tinte) 2.5%, var(--pj-flaeche)); box-shadow: 0 0 0 1px var(--pj-linie); }
+.pj .pj-vorschlag-posten { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.pj .pj-vorschlag-zeile { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--pj-linie); }
+.pj .pj-vorschlag-zeile:first-child { border-top: 0; padding-top: 2px; }
+.pj .pj-vorschlag-funktion { font-size: 13px; font-weight: 700; color: var(--pj-tinte); font-variant-numeric: tabular-nums; }
+.pj .pj-vorschlag-person { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pj .pj-vorschlag-name { font-size: 15px; font-weight: 650; color: var(--pj-tinte); overflow-wrap: anywhere; }
+.pj .pj-vorschlag-grund { font-size: 12.5px; color: var(--st-ok, #376E44); }
+.pj .pj-vorschlag-weitere { font-size: 12.5px; color: var(--pj-leise); overflow-wrap: anywhere; }
+.pj .pj-vorschlag-leer { font-size: 13.5px; font-weight: 500; color: var(--st-warn, #8A5119); }
+
+/* ── Les Hinweise d'un dossier, en cartes (17.11.2026 : « rends-moi ça extrêmement premium ») ──
+   Un bilan en trois chiffres, puis une carte par Hinweis : la phrase en titre, le texte de
+   la BzS en citation repliable, une seule ligne de gestes. Aucune pastille. */
+.pj .pj-hw-alle { display: flex; flex-direction: column; }
+.pj .pj-hw-bilanz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pj .pj-hw-bilanz-teil { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 16px; background: var(--pj-flaeche); box-shadow: 0 0 0 1px var(--pj-linie), var(--pj-schatten, 0 1px 2px rgba(20, 30, 45, .05)); }
+.pj .pj-hw-bilanz-zahl { font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--pj-tinte); }
+.pj .pj-hw-bilanz-wort { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-hw-bilanz-teil[data-zahl="0"] .pj-hw-bilanz-zahl { color: color-mix(in srgb, var(--pj-leise) 70%, var(--pj-flaeche)); }
+.pj .pj-hw-bilanz-teil[data-art="sperrend"]:not([data-zahl="0"]) { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--st-gefahr, #A2332F) 55%, var(--pj-linie)); }
+.pj .pj-hw-bilanz-teil[data-art="sperrend"]:not([data-zahl="0"]) .pj-hw-bilanz-zahl { color: var(--st-gefahr, #A2332F); }
+.pj .pj-hw-bilanz-teil[data-art="zu_quittieren"]:not([data-zahl="0"]) .pj-hw-bilanz-zahl { color: var(--st-warn, #8A5119); }
+.pj .pj-hw-wie { margin: 16px 0 0; max-width: 84ch; font-size: 13.5px; line-height: 1.6; color: var(--pj-leise); }
+.pj .pj-hw-gruppe { margin-top: 28px; }
+.pj .pj-hw-gruppe-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+.pj .pj-hw-gruppe-titel { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--pj-tinte); }
+.pj .pj-hw-gruppe-titel::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--pj-leise); }
+.pj .pj-hw-gruppe[data-art="sperrend"] .pj-hw-gruppe-titel::before { background: var(--st-gefahr, #A2332F); }
+.pj .pj-hw-gruppe[data-art="zu_quittieren"] .pj-hw-gruppe-titel::before { background: var(--st-warn, #B7791F); }
+.pj .pj-hw-gruppe-zahl { font-size: 12px; font-weight: 700; color: var(--pj-leise); }
+.pj .pj-hw-gruppe-satz { font-size: 12.5px; color: var(--pj-leise); }
+.pj .pj-hw-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.pj .pj-hw { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 20px 22px 20px 26px; border-radius: 16px; overflow: hidden; background: var(--pj-flaeche); box-shadow: 0 0 0 1px var(--pj-linie), var(--pj-schatten, 0 1px 2px rgba(20, 30, 45, .05)); transition: box-shadow .16s ease; }
+.pj .pj-hw:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--pj-akzent) 35%, var(--pj-linie)), var(--pj-schatten-hoch, 0 10px 28px rgba(20, 30, 45, .08)); }
+.pj .pj-hw::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--st-warn, #B7791F); }
+.pj .pj-hw[data-art="sperrend"]::before { background: var(--st-gefahr, #A2332F); }
+.pj .pj-hw[data-stand="quittiert"]::before { background: var(--st-ok, #376E44); }
+.pj .pj-hw-haupt { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pj .pj-hw-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.pj .pj-hw-text { font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: -.005em; color: var(--pj-tinte); overflow-wrap: anywhere; }
+.pj .pj-hw-erledigt { display: inline-flex; align-items: center; gap: 7px; flex: none; font-size: 12.5px; font-weight: 700; color: var(--st-ok, #376E44); white-space: nowrap; }
+.pj .pj-hw-erledigt::before { content: ""; width: 6px; height: 10px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(40deg); }
+.pj .pj-hw-bezug { font-size: 12.5px; color: var(--pj-leise); }
+.pj .pj-hw-zitat-rahmen { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 96ch; padding: 14px 16px 8px; border-radius: 12px; background: color-mix(in srgb, var(--pj-tinte) 3.5%, var(--pj-flaeche)); }
+.pj .pj-hw-zitat { margin: 0 0 6px; padding: 0; border: 0; background: none; font-size: 13.5px; line-height: 1.65; color: color-mix(in srgb, var(--pj-tinte) 80%, var(--pj-flaeche)); overflow-wrap: anywhere; }
+.pj .pj-hw-zitat.zu { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.pj .pj-hw-mehr { min-height: 36px; padding: 0 2px; background: none; border: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--pj-gold-tx, #7A5A1E); cursor: pointer; }
+.pj .pj-hw-mehr:hover, .pj .pj-hw-mehr:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.pj .pj-hw-quittung { font-size: 13px; line-height: 1.5; color: var(--pj-leise); }
+.pj .pj-hw-quittung b { color: var(--pj-tinte); font-weight: 600; }
+.pj .pj-hw-gesten { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-top: 16px; border-top: 1px solid var(--pj-linie); }
+.pj .pj-hw-quittieren { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: 1 1 380px; min-width: 0; margin-left: auto; }
+.pj .pj-hw-bemerkung { flex: 1 1 220px; max-width: 440px; min-height: 40px; margin: 0; border-radius: 10px; }
+.pj .pj-hw-gesten .pj-knopf { white-space: nowrap; }
+/* « zur Kenntnis » : une carte commune, une ligne par Hinweis. */
+.pj .pj-hw-gruppe[data-art="info"] .pj-hw-liste { gap: 0; border-radius: 16px; overflow: hidden; background: var(--pj-flaeche); box-shadow: 0 0 0 1px var(--pj-linie); }
+.pj .pj-hw-gruppe[data-art="info"] .pj-hw { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 15px 20px; border-radius: 0; box-shadow: none; }
+.pj .pj-hw-gruppe[data-art="info"] .pj-hw + .pj-hw { border-top: 1px solid var(--pj-linie); }
+.pj .pj-hw-gruppe[data-art="info"] .pj-hw::before { display: none; }
+.pj .pj-hw-gruppe[data-art="info"] .pj-hw-haupt { flex: 1 1 320px; gap: 4px; }
+.pj .pj-hw-gruppe[data-art="info"] .pj-hw-text { font-size: 13.5px; font-weight: 500; line-height: 1.55; color: color-mix(in srgb, var(--pj-tinte) 84%, var(--pj-flaeche)); }
+.pj .pj-hw-gruppe[data-art="info"] .pj-hw-gesten { flex: none; padding-top: 0; border-top: 0; }
+
+/* ── Le bouton d'un Hinweis : il ouvre l'endroit où l'information se corrige (17.11.2026) ── */
+.pj .pj-hinweis-ziel { margin: 8px 0 2px; }
+.pj .pj-klaeren-geste { flex-wrap: wrap; }
+
+/* ── Le verdict du Sicherungsplan dans le Wochenplan (17.11.2026, Baustein 1) ──
+   Hors de `.pj` : sur le Kasten de la Schicht et dans la ligne « Plan senden ».
+   Une ligne de texte avec un point d'état, jamais une pastille. */
+.pj-kasten-sipla { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 2px; background: none; border: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--tinte, #1A2738); text-align: left; cursor: pointer; }
+.pj-kasten-sipla::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--tx-muted, #6B7480); }
+.pj-kasten-sipla[data-stand="passt"]::before { background: var(--st-ok, #376E44); }
+.pj-kasten-sipla[data-stand="abweichung"] { color: var(--st-warn, #8A5119); }
+.pj-kasten-sipla[data-stand="abweichung"]::before, .pj-kasten-sipla[data-stand="nicht_besetzt"]::before { background: var(--st-warn, #B7791F); }
+.pj-kasten-sipla:hover, .pj-kasten-sipla:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.pj-kasten-sipla:focus-visible { outline: 2px solid var(--akzent, #B0893C); outline-offset: 2px; border-radius: 4px; }
+.pj-senden-sipla { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+.pj-senden-sipla-satz { color: var(--st-warn, #8A5119); font-weight: 600; font-size: 13px; overflow-wrap: anywhere; }
+
 /* ── Tablette et téléphone ── */
 @media (max-width: 1000px) {
   .pj .pj-pm-spalten { grid-template-columns: minmax(0, 1fr); }
   .pj .pj-pm-gesten { align-items: flex-start; }
 }
 @media (max-width: 760px) {
-  .pj .sec { margin: 12px 12px 0; padding: 16px 14px; border-radius: 12px; }
+  .pj .sec { margin: 12px 12px 0; padding: 18px 16px; border-radius: 16px; }
   .pj .pj-schritte, .pj .pj-pfad, .pj .pj-meldung { margin-left: 12px; margin-right: 12px; }
   .pj .pj-paar, .pj .pj-pm-spalten { margin: 0 12px; }
   .pj .pj-paar > .sec, .pj .pj-pm-spalten > .sec { margin: 12px 0 0; }
@@ -263,13 +625,44 @@
   .pj .pj-schritt-titel, .pj .pj-schritt-stand { white-space: normal; }
   .pj .pj-werkzeuge { align-self: stretch; margin: 0; padding: 12px 14px; min-height: 58px; text-align: left; border-radius: 0; font-size: 14px; font-weight: 600; color: var(--pj-leise); }
   .pj .pj-zf-kopf { flex-direction: column; align-items: stretch; gap: 14px; }
-  .pj .pj-zf-nr { font-size: 22px; overflow-wrap: anywhere; }
+  .pj .pj-zf-nr { font-size: 26px; overflow-wrap: anywhere; }
   .pj .pj-laden { max-width: none; align-items: stretch; text-align: left; }
-  .pj .pj-laden-knopf, .pj .pj-pm-gesten .btn-prim { width: 100%; min-height: 50px; }
+  .pj .pj-laden-knopf, .pj .pj-pm-gesten .btn-prim { width: 100%; min-height: 54px; }
+  .pj .pj-knopf { min-height: 46px; padding: 0 16px; font-size: 14.5px; }
+  .pj .btn-ghost, .pj .linkbtn, .pj .btn-dark { min-height: 46px; padding: 0 16px; font-size: 14.5px; }
+  .pj .btn-ghost.sm, .pj .btn-dark.sm, .pj .tbl .linkbtn, .pj .tbl .btn-ghost, .pj .hint .linkbtn, .pj .pj-meldung .linkbtn, .pj .fns .linkbtn { min-height: 44px; padding: 0 14px; font-size: 14px; }
+  .pj .btn-prim:not(.pj-haupt) { width: 100%; min-height: 50px; }
+  .pj .inp, .pj select, .pj textarea { min-height: 46px; font-size: 16px; }
+  .pj .tbl .inp, .pj .tbl select { min-height: 44px; }
+  .pj .fgrid { grid-template-columns: minmax(0, 1fr); }
+  .pj .seg { display: flex; overflow-x: auto; }
+  .pj .seg button { min-height: 44px; flex: 1 0 auto; }
+  .pj .kpis .kpi, .pj .kpis .kpi:first-child { flex: 1 1 45%; padding: 12px 14px; }
+  .pj .sec-act { width: 100%; }
+  .pj .sec-act .btn-ghost, .pj .sec-act .linkbtn, .pj .sec-act .btn-dark { flex: 1 1 auto; }
+  .pj .pj-knopf.klein { min-height: 40px; }
+  .pj .pj-laden .pj-knopf, .pj .pj-pm-gesten .pj-knopf, .pj .pj-verbindung .pj-knopf, .pj .pj-geklaert .pj-knopf, .pj .pj-start-gesten .pj-knopf, .pj .pj-start-gesten .pj-haupt, .pj [data-anker="projektierung-planung-aus-sipla"] > .sec-b > .pj-knopf { width: 100%; justify-content: space-between; }
+  .pj .pj-start-gesten .pj-haupt { justify-content: center; min-height: 54px; }
+  .pj .sec-h .sec-act { flex: 1 1 100%; }
+  .pj .sec-act .pj-knopf { flex: 1 1 auto; justify-content: space-between; }
+  .pj .pj-ergebnis { padding: 22px 16px 18px; }
+  .pj .pj-zf-zahlen > div { flex: 1 1 42%; padding: 12px 14px; }
+  .pj .pj-zf-zahlen > div.breit { flex: 1 1 100%; }
+  .pj .pj-geklaert { flex-direction: column; align-items: stretch; }
+  .pj .pj-band { padding: 4px 14px; }
+  .pj .pj-anlegen { padding: 14px; }
+  .pj .pj-verbunden { gap: 10px; }
+  .pj .pj-abgleich-zeile { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .pj .pj-abgleich-wann { flex-direction: row; align-items: baseline; gap: 10px; }
+  .pj .pj-abgleich-stand { align-items: stretch; }
+  .pj .pj-abgleich-gesten { justify-content: stretch; }
+  .pj .pj-abgleich-gesten .pj-knopf { flex: 1 1 auto; justify-content: space-between; }
+  .pj .pj-pfad .pj-knopf { flex: 1 1 auto; }
   .pj .pj-pm-gesten { width: 100%; align-items: stretch; }
-  .pj .pj-zf-zahlen { gap: 12px 22px; }
-  .pj .pj-naechstes { flex-direction: column; align-items: stretch; }
-  .pj .pj-naechstes .btn-dark { min-height: 46px; }
+  .pj .pj-klaeren-zeile { flex-direction: column; align-items: stretch; }
+  .pj .pj-klaeren-geste { flex-wrap: wrap; }
+  .pj .pj-klaeren-bemerkung { flex: 1 1 100%; width: 100%; min-height: 46px; }
+  .pj .pj-klaeren-geste .pj-knopf { flex: 1 1 100%; min-height: 46px; }
   .pj .pj-band { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .pj .pj-band > div, .pj .pj-band > .pj-band-ende, .pj .pj-band > .pj-band-ende.rechts { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0 9px 12px; text-align: left; border-bottom: 1px solid var(--pj-linie); border-left: 4px solid var(--pj-linie); }
   .pj .pj-band > .pj-band-as { border-left-color: var(--pj-akzent); border-bottom-color: var(--pj-linie); }
@@ -278,7 +671,6 @@
   .pj .pj-ablage { padding: 28px 16px 20px; }
   .pj .pj-ablage-titel { font-size: 19px; }
   .pj .pj-start-gesten { flex-direction: column; width: 100%; }
-  .pj .pj-start-gesten .btn-dark { width: 100%; min-height: 50px; }
   .pj .pj-ablauf { gap: 8px 16px; }
   .pj .pj-urteil { padding: 14px; }
   .pj .pj-urteil-satz { font-size: 16px; }
@@ -286,6 +678,33 @@
   .pj .pj-schicht > summary > .pj-schicht-ort { grid-column: 1 / -1; white-space: normal; }
   .pj .pj-schicht > .pj-kontrolle { padding-left: 6px; }
   .pj .pj-anlegen { flex-direction: column; align-items: stretch; }
+  .pj .pj-hw-bilanz { gap: 8px; }
+  .pj .pj-hw-bilanz-teil { padding: 12px; border-radius: 14px; }
+  .pj .pj-hw-bilanz-zahl { font-size: 24px; }
+  .pj .pj-hw-bilanz-wort { font-size: 11.5px; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  .pj .pj-hw { padding: 16px 16px 16px 20px; }
+  .pj .pj-hw-text { font-size: 15px; }
+  .pj .pj-hw-gesten { flex-direction: column; align-items: stretch; }
+  .pj .pj-hw-quittieren { flex: 0 0 auto; flex-direction: column; align-items: stretch; margin-left: 0; }
+  .pj .pj-hw-bemerkung { flex: 0 0 auto; max-width: none; width: 100%; min-height: 46px; font-size: 16px; }
+  .pj .pj-hw-mehr { min-height: 44px; }
+  .pj .pj-hw-gruppe[data-art="info"] .pj-hw { flex-direction: column; align-items: stretch; }
+  .pj .pj-serie { padding: 14px; }
+  .pj .pj-zutun-zeile { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 14px 14px 18px; }
+  .pj .pj-zutun-wann { flex-direction: row; align-items: baseline; gap: 10px; }
+  .pj .pj-zutun-zeile .pj-knopf { width: 100%; min-height: 48px; justify-content: space-between; }
+  .pj .pj-zutun .pj-knopf.wahl { width: 100%; min-height: 46px; justify-content: center; }
+  .pj .pj-fassung-gesten .pj-knopf { flex: 1 1 100%; min-height: 46px; justify-content: space-between; }
+  .pj .pj-vorschlag-gesten { flex-direction: column; align-items: stretch; }
+  .pj .pj-vorschlag-gesten .btn-prim, .pj .pj-vorschlag-gesten .pj-knopf { width: 100%; min-height: 48px; justify-content: center; }
+  .pj .pj-vorschlag-zeile { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pj .pj-vorschlag-plan { padding: 12px 14px; }
+  .pj .pj-serie-woche { flex-direction: column; gap: 6px; }
+  .pj .pj-serie-kw { flex: 0 0 auto; padding-top: 0; }
+  .pj .pj-serie-tage { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .pj .pj-serie-tage .pj-serie-tag { grid-column: auto; }
+  .pj .pj-serie-tag { min-height: 46px; }
+  .pj .pj-serie-fuss .btn-prim { width: 100%; min-height: 48px; }
   .pj .pj-anlegen > div { flex: 0 0 auto; }
   .pj .pj-anlegen .btn-prim { width: 100%; min-height: 48px; }
   .pj .pj-anlegen-datum .inp { width: 100%; min-height: 46px; }
@@ -299,7 +718,6 @@
   .pj .tbl th, .pj .tbl td { padding: 9px 6px; }
   .pj .tbl td { font-size: 13px; overflow-wrap: anywhere; }
   .pj .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .pj .kpis .kpi { flex: 1 1 45%; border-left: 0; padding: 4px 8px 4px 0; }
   .pj [data-anker="projektierung-tafel-kennzahlen"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pj .pj-verbunden { grid-template-columns: minmax(0, 1fr); }
   .pj .sec-h { flex-wrap: wrap; }

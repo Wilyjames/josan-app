@@ -21,6 +21,7 @@
 //  Les signatures ne sont jamais fabriquées : la colonne reste vide.
 // ============================================================
 import { kmText, schema, schemaGleise } from "./schema.js";
+import { istEntwurf } from "./ausgabeStatus.js";
 import { einschaltstellenVon } from "./weichen.js";
 import {
   AUFTRAGSORT_FREIE_STRECKE, EINSCHALTUNG_HFE, EINSCHALTUNG_TD,
@@ -151,7 +152,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
   const kasten = (x, y, an) => { rect(x, y, 9, 9, { strich: 1 }); if (an) text(AN, x + 4.5, y + 7.2, { size: 8, fett: true, anker: "m" }); };
 
   const [vonName, nachName] = blatt.vonNach || ["", ""];
-  const entwurf = optionen.status !== "geprueft" && optionen.status !== "exportiert";
+  const entwurf = istEntwurf(optionen.status);
 
   // ── Titre au-dessus du cadre ──
   const teil = optionen.von > 1 ? ` · Blatt ${optionen.nr} von ${optionen.von}` : "";

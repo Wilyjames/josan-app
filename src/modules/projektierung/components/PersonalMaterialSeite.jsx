@@ -15,6 +15,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { Zeichen } from "./Zeichen.jsx";
 import { personalMaterial } from "../ergebnis.js";
 
 const zahl = (x) => String(x).replace(".", ",");
@@ -36,8 +37,8 @@ export function PersonalMaterialSeite({ dossier, bedarf, onZiel, onPdf }) {
           <span className="pj-pm-satz">{tt("Abgeleitet aus dem Sicherungsplan und seiner Projektierung. Das braucht jede Schicht, die diesen Plan nennt; die Kontrolle im Wochenplan vergleicht genau diese Liste.")}</span>
         </div>
         <div className="pj-pm-gesten no-print">
-          {onPdf && <button type="button" className="btn-prim" data-anker="projektierung-pm-pdf" disabled={laeuft} onClick={laden}>{laeuft ? tt("Die Liste wird erzeugt …") : tt("Liste herunterladen (PDF)")}</button>}
-          {onZiel && <button type="button" className="linkbtn" data-anker="projektierung-pm-bearbeiten" onClick={() => onZiel("bedarf")}>{tt("Reserve, Mengen und Schichten bearbeiten")}</button>}
+          {onPdf && <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-pm-pdf" disabled={laeuft} onClick={laden}><Zeichen art="herunter" />{laeuft ? tt("Die Liste wird erzeugt …") : tt("Liste herunterladen (PDF)")}</button>}
+          {onZiel && <button type="button" className="pj-knopf" data-anker="projektierung-pm-bearbeiten" onClick={() => onZiel("bedarf")}>{tt("Reserve, Mengen und Schichten bearbeiten")}</button>}
         </div>
         </div>
       </section>

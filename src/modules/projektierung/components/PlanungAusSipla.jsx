@@ -18,12 +18,15 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { Zeichen } from "./Zeichen.jsx";
 import { C } from "../../../styles.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { planKontrolle } from "../planKontrolle.js";
 import { schichtAusPlan } from "../wochenplan.js";
+import { schichtenSerieAn } from "../schalter.js";
+import SchichtenSerie from "./SchichtenSerie.jsx";
 import { kontrolleSatz } from "../hinweisTextKontrolle.js";
 import { ROLLE_WORT, datumDe } from "../hinweisTextWochenplan.js";
 import { KontrolleBlock } from "./SchichtProjektierung.jsx";
@@ -104,7 +107,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
               <summary>
                 <b className="tnum">{TAGE[s.tag]} {datumDe(s.datum)}</b>{" "}<span className="tnum">{s.uhrzeit || "—"}</span>{" "}<span className="pj-schicht-ort">{s.baustelle}</span>{" "}
                 <span className={s.vergangen && s.urteil === "entspricht" ? "kf-chip grau" : URTEIL_CHIP[s.urteil] || "kf-chip grau"}>{tt(s.entfaellt ? "entfällt" : s.vergangen ? `vergangen · ${s.urteil === "abweichung" ? "Abweichung" : s.urteil === "entspricht" ? "Personal und Material nicht mehr geprüft" : "offen"}` : s.urteil === "abweichung" ? `${s.zaehler.abweichungen} ${s.zaehler.abweichungen === 1 ? "Abweichung" : "Abweichungen"}` : s.urteil === "entspricht" ? "entspricht" : "offen")}</span>
-                {oeffneZiel && s.ziel && <>{" "}<button type="button" className="linkbtn no-print" data-anker="projektierung-planung-schicht-oeffnen" onClick={(e) => { e.preventDefault(); oeffneZiel(s.ziel); }}>{tt("Schicht öffnen")}</button></>}
+                {oeffneZiel && s.ziel && <>{" "}<button type="button" className="pj-knopf klein no-print" data-anker="projektierung-planung-schicht-oeffnen" onClick={(e) => { e.preventDefault(); oeffneZiel(s.ziel); }}>{tt("Schicht öffnen")}</button></>}
               </summary>
               <KontrolleBlock kontrolle={s} mitOk={false} />
             </details>))}
@@ -113,7 +116,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
           <label className="pj-anlegen-datum">{tt("Neue Schicht aus dem Sicherungsplan")}
             <input className="inp" type="date" value={datum} min={g ? g.von : undefined} max={g ? g.bis : undefined} onChange={(e) => { setDatum(e.target.value); setMeldung(null); }} /></label>
           <div>
-            <button type="button" className="btn-prim" data-anker="projektierung-planung-anlegen-knopf" disabled={laeuft || !darf || beispiel} title={beispiel ? tt(kontrolleSatz({ code: "anlegen_beispiel" })) : !darf ? tt(kontrolleSatz({ code: "anlegen_kein_recht" })) : laeuft ? tt("Die Schicht wird gerade angelegt.") : ""} onClick={anlegen}>{tt("Schicht im Wochenplan anlegen")}</button>
+            <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-planung-anlegen-knopf" disabled={laeuft || !darf || beispiel} title={beispiel ? tt(kontrolleSatz({ code: "anlegen_beispiel" })) : !darf ? tt(kontrolleSatz({ code: "anlegen_kein_recht" })) : laeuft ? tt("Die Schicht wird gerade angelegt.") : ""} onClick={anlegen}><Zeichen art="plus" />{tt("Schicht im Wochenplan anlegen")}</button>
             <div className="fns">{tt("Angelegt werden SiPla, Betra, Art der Arbeit, Unterlagen, Ort und Kilometer sowie die Uhrzeit, wenn Abschnitt 1.4 sie eindeutig nennt. Personal wird nicht gesetzt.")}</div>
             {!darf && <div className="fns">{tt(kontrolleSatz({ code: beispiel ? "anlegen_beispiel" : "anlegen_kein_recht" }))}</div>}
           </div>
@@ -121,6 +124,8 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
         {meldung && <div className="hint" data-anker="projektierung-planung-anlegen-meldung" data-code={meldung.code}>
           <span className={`kf-chip ${meldung.fehler ? "orange" : "gruen"}`}>{tt(meldung.fehler ? "Nicht angelegt" : "Angelegt")}</span>{" "}{tt(kontrolleSatz({ code: meldung.code }))}
           {meldung.uhrzeitOffen && <>{" "}{tt(kontrolleSatz({ code: "anlegen_uhrzeit_offen" }))}</>}</div>}
+        {/* Baustein 2 (17.11.2026) : tous les jours du plan en un geste, derrière sa clé (éteinte). */}
+        {schichtenSerieAn() && <SchichtenSerie dossier={dossier} soll={soll} schichten={k.schichten} weeks={weeks || []} heute={tag} darf={darf} beispiel={beispiel} akteur={akteur} updateWeek={updateWeek} toast={toast} />}
 
         {vorgaben && <details className="pj-klappe" data-anker="projektierung-planung-vorgaben" open={n === 0}>
           <summary>{tt("Vorgaben aus dem Sicherungsplan")}<span className="pj-klappe-unter">{tt("Gültigkeit, Arbeitszeit, Ort, Personal und Material je Schicht")}</span></summary>

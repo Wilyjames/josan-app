@@ -7,7 +7,8 @@
 //  siplaManuell.js : l'écran ne fait que poser des textes dans le formulaire
 //  et montrer, sous chaque champ, la phrase de son refus.
 //
-//  Props : { start, onFertig(modell, optionen), onAbbruch, nurLesen }
+//  Props : { start, onFertig(modell, optionen), onAbbruch, nurLesen, bearbeiten }
+//    · bearbeiten : le formulaire corrige un dossier existant (17.11.2026) ;
 //    · start : rien (formulaire vide), un modèle lu (il est pré-rempli), ou
 //      un formulaire déjà commencé ;
 //    · onFertig ne part que si aucun champ n'est refusé.
@@ -59,7 +60,7 @@ export function HerkunftMarke({ modell }) {
   return <span className="kf-chip orange" data-anker="projektierung-herkunft">{tt(modell.herkunft === HERKUNFT.ERGAENZT ? "gelesen, von Hand ergänzt" : "von Hand erfasst")}</span>;
 }
 
-export default function ManuellErfassung({ start, onFertig, onAbbruch, nurLesen }) {
+export default function ManuellErfassung({ start, onFertig, onAbbruch, nurLesen, bearbeiten = false }) {
   const [f, setF] = useState(() => (istModell(start) ? formularAusModell(start) : start || leeresFormular()));
   const [versucht, setVersucht] = useState(false);
   const pruefung = formularPruefen(f);
@@ -128,10 +129,11 @@ export default function ManuellErfassung({ start, onFertig, onAbbruch, nurLesen 
   return (
     <div className="sec" data-anker="projektierung-manuell">
       <div className="sec-h">
-        <span className="sec-n">✍</span><span className="sec-t">{tt("SICHERUNGSPLAN VON HAND ERFASSEN")}</span>
+        <span className="sec-n">✍</span><span className="sec-t">{bearbeiten ? tt("ANGABEN DES SICHERUNGSPLANS BEARBEITEN") : tt("SICHERUNGSPLAN VON HAND ERFASSEN")}</span>
         <span className="kf-chip orange" data-anker="projektierung-manuell-marke">{tt(f.herkunft === HERKUNFT.ERGAENZT ? "gelesen, von Hand ergänzt" : "von Hand erfasst")}</span>
       </div>
       <div className="sec-b">
+        {bearbeiten && <div className="hint" data-anker="projektierung-manuell-bearbeiten">{tt("Hier lässt sich jede Angabe des Sicherungsplans berichtigen oder ergänzen: was das PDF nicht hergibt, was falsch gelesen wurde, was fehlt. Die PDF-Datei bleibt unverändert; die Änderung steht mit Namen und Zeitpunkt im Verlauf des Dossiers.")}</div>}
         <div className="hint">{tt("Vordruck 132.0118V10: Bitte die Angaben so übernehmen, wie sie im Sicherungsplan stehen. Leere Felder bleiben offen und erscheinen als Hinweis, nichts wird angenommen.")}</div>
 
         <div className="fns">{tt("Kopf")}</div>
@@ -257,7 +259,7 @@ export default function ManuellErfassung({ start, onFertig, onAbbruch, nurLesen 
 
         <div className="sec-act no-print">
           {versucht && offen > 0 && <span className="kf-chip orange" data-anker="projektierung-manuell-offen">{`${offen} ${tt("Felder sind zu berichtigen")}`}</span>}
-          {!nurLesen && <button type="button" className="btn-prim" data-anker="projektierung-manuell-fertig" onClick={fertig}>{tt("Übernehmen")}</button>}
+          {!nurLesen && <button type="button" className="btn-prim" data-anker="projektierung-manuell-fertig" onClick={fertig}>{bearbeiten ? tt("Änderungen übernehmen") : tt("Übernehmen")}</button>}
           {onAbbruch && <button type="button" className="btn-ghost" data-anker="projektierung-manuell-abbruch" onClick={onAbbruch}>{tt(nurLesen ? "Schließen" : "Abbrechen")}</button>}
         </div>
       </div>

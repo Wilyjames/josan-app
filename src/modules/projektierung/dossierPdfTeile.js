@@ -36,6 +36,7 @@ import { GRENZEN_FELDER, QUELLEN, STANDARD_PROFIL, profilVon } from "./systeme.j
 import { GRENZE_WORT } from "./hinweisTextSysteme.js";
 import { hinweisBezug, hinweisText } from "./hinweisText.js";
 import { HINWEIS_ART, ZUSTAND, hinweisArt, hinweisSchluessel } from "./dossier.js";
+import { STATUS_VOLLSTAENDIG, VOLLSTAENDIG_WORT } from "./ausgabeStatus.js";
 import { ENTWURF, FUSS, ROLLE_PLANER, ROLLE_PRUEFER, ROLLE_SICHERUNGSAUFSICHT, SPALTE_DATUM, SPALTE_FIRMA, SPALTE_NAME, SPALTE_UNTERSCHRIFT } from "./blattWeitereWortlaut.js";
 
 // ─────────────────────────────────────────────────────────────────────
@@ -284,14 +285,15 @@ export const W = Object.freeze({
   D_VOM: "Gültig vom", D_BIS: "Gültig bis", D_ZUSTAND: "Zustand", D_VERSION: "Version", D_PLANER: "Planer", D_PRUEFER: "Planprüfer",
   D_FIRMA: "Sicherungsunternehmen", D_DATEI: "Datei des Sicherungsplans", D_GEAENDERT: "Dossier zuletzt geändert", D_ERZEUGT: "PDF erzeugt am",
   D_FREIE_STRECKE: "Freie Strecke",
-  D_ZUR_PRUEFUNG: "zur Planprüfung gegeben am", D_GEPRUEFT_AM: "geprüft am", D_NICHT_GEPRUEFT: "noch nicht geprüft",
+  D_ZUR_PRUEFUNG: "zur Planprüfung gegeben am", D_GEPRUEFT_AM: "geprüft am", D_NICHT_GEPRUEFT: "noch nicht geprüft", D_PRUEFER_OFFEN: "bestätigt mit Unterschrift (siehe Unterschriften)",
   D_INHALT: "Inhalt", D_SEITE: "Seite", D_SEITEN: "Seiten", D_NICHT_ENTHALTEN: "Nicht enthalten",
   D_FESTGESCHRIEBEN: "Die Berechnung ist seit der Planprüfung festgeschrieben: Ausgegeben wird, was geprüft wurde.",
   D_ENTWURF: "Dieses Dossier ist nicht geprüft. Die Berechnung kann sich bis zur Planprüfung noch ändern.",
+  D_VOLLSTAENDIG: "Die Planung ist abgeschlossen: Alle Hinweise sind geklärt oder quittiert. Die Planprüfung bestätigt der Planprüfer mit seiner Unterschrift.",
   D_OHNE_PLAN: "Der Sicherungsplan selbst ist nicht Teil dieses Dossiers.",
   ZUSTAND: Object.freeze({
     [ZUSTAND.ENTWURF]: "Entwurf – nicht geprüft", [ZUSTAND.ZUR_PRUEFUNG]: "zur Planprüfung gegeben – nicht geprüft",
-    [ZUSTAND.GEPRUEFT]: "geprüft", [ZUSTAND.EXPORTIERT]: "geprüft und ausgegeben",
+    [ZUSTAND.GEPRUEFT]: "geprüft", [ZUSTAND.EXPORTIERT]: "geprüft und ausgegeben", [STATUS_VOLLSTAENDIG]: VOLLSTAENDIG_WORT,
   }),
 
   // ── Tabelle 3.1 ──
@@ -470,6 +472,8 @@ export const REGEL_WORT_WEITERE = Object.freeze({
 //            blattAngaben, datum, zeitText(iso), datumText(iso) }
 // ─────────────────────────────────────────────────────────────────────
 
+/** L'état de ce qui sort (ausgabeStatus.js) ; sans lui, celui du dossier. */
+const standVon = (ctx) => (ctx.kopf && ctx.kopf.status) || (ctx.dossier && ctx.dossier.zustand) || ZUSTAND.ENTWURF;
 const titelVon = (ctx, teil) => ({ titel: `${teil} · ${W.D_NR} ${ctx.kopf.nummer || ""}`.trim(), entwurf: ctx.kopf.entwurf });
 const zelle = (v) => (v == null || v === "" || v === "gestrichen" ? STRICH : String(v).replace(".", ","));
 
@@ -504,13 +508,13 @@ export function deckblattSeiten(ctx, messen, inhalt) {
   const letzte = (aktion) => [...(dossier.spur || [])].reverse().find((s) => s.aktion === aktion);
   const abgabe = letzte("zur_pruefung");
   const planer = dossier.planer ? [dossier.planer.name, abgabe && dossier.zustand !== ZUSTAND.ENTWURF ? `${W.D_ZUR_PRUEFUNG} ${ctx.datumText(abgabe.zeit)}` : null].filter(Boolean).join(" · ") : null;
-  const pruefer = dossier.pruefer ? [dossier.pruefer.name, dossier.pruefer.zeit ? `${W.D_GEPRUEFT_AM} ${ctx.datumText(dossier.pruefer.zeit)}` : null].filter(Boolean).join(" · ") : W.D_NICHT_GEPRUEFT;
+  const pruefer = dossier.pruefer ? [dossier.pruefer.name, dossier.pruefer.zeit ? `${W.D_GEPRUEFT_AM} ${ctx.datumText(dossier.pruefer.zeit)}` : null].filter(Boolean).join(" · ") : standVon(ctx) === STATUS_VOLLSTAENDIG ? W.D_PRUEFER_OFFEN : W.D_NICHT_GEPRUEFT;
   const datei = dossier.datei ? [dossier.datei.name, dossier.datei.sha256 ? `SHA-256 ${dossier.datei.sha256}` : null].filter(Boolean).join(" · ") : null;
   const zeilen = [
     [W.D_NR, kopf.nummer || dossier.nummer], [W.D_BETRA, kopf.betra], [W.D_ORT, ortText(modell)], [W.D_ARBEITEN, erstes.arbeiten],
     [W.D_GLEISE, ((modell && modell.gleise) || []).map((g) => gleisVoll(schluesselVon(g), g.name)).join("\n")],
     [W.D_VOM, zeit(kopf.inKraft)], [W.D_BIS, zeit(kopf.ausserKraft)],
-    [W.D_ZUSTAND, W.ZUSTAND[dossier.zustand] || W.ZUSTAND[ZUSTAND.ENTWURF]], [W.D_VERSION, dossier.version != null ? String(dossier.version) : null],
+    [W.D_ZUSTAND, W.ZUSTAND[standVon(ctx)] || W.ZUSTAND[ZUSTAND.ENTWURF]], [W.D_VERSION, dossier.version != null ? String(dossier.version) : null],
     [W.D_PLANER, planer], [W.D_PRUEFER, pruefer], [W.D_FIRMA, ctx.firma], [W.D_DATEI, datei],
     [W.D_GEAENDERT, dossier.geaendert ? ctx.zeitText(dossier.geaendert) : null], [W.D_ERZEUGT, ctx.datum],
   ];
@@ -553,7 +557,7 @@ export function deckblattSeiten(ctx, messen, inhalt) {
   }
 
   // ── Ce que le lecteur doit savoir avant de tourner la page ──
-  const vermerk = [ctx.kopf.entwurf ? W.D_ENTWURF : W.D_FESTGESCHRIEBEN, W.D_OHNE_PLAN, FUSS];
+  const vermerk = [ctx.kopf.entwurf ? W.D_ENTWURF : standVon(ctx) === STATUS_VOLLSTAENDIG ? W.D_VOLLSTAENDIG : W.D_FESTGESCHRIEBEN, W.D_OHNE_PLAN, FUSS];
   vermerk.forEach((s, i) => z.text(s, 40, 536 + i * 11, { size: 8, fett: i === 0, farbe: i === 0 && ctx.kopf.entwurf ? "rot" : "schwarz", max: 770, feld: "vermerk" }));
   return { seiten: [{ format: FORMAT_QUER, elemente: z.el }], ueberlaeufe: z.ueberlaeufe };
 }
@@ -565,7 +569,7 @@ export function tabelle31Seiten(ctx, messen) {
   const gleise = (modell && modell.gleise) || [];
   const spalten31 = plan.tabelle31 || [];
   b.absatz(plan.projektierungNoetig ? W.T_NOETIG : W.T_NICHT_NOETIG, { fett: true, size: 9 });
-  b.absatz(ctx.kopf.entwurf ? W.T_BERECHNET : W.T_FEST, { farbe: "dunkelgrau" });
+  b.absatz(ctx.kopf.entwurf || standVon(ctx) === STATUS_VOLLSTAENDIG ? W.T_BERECHNET : W.T_FEST, { farbe: "dunkelgrau" });
   const JE_SEITE = 6;
   for (let von = 0; von < Math.max(1, spalten31.length); von += JE_SEITE) {
     const teil = spalten31.slice(von, von + JE_SEITE);
@@ -883,7 +887,7 @@ export function regelSeiten(ctx, messen) {
 export function unterschriftSeiten(ctx, messen) {
   const { dossier } = ctx;
   const b = seitenBauer(messen, titelVon(ctx, W.U_TITEL));
-  b.absatz(W.U_STAND(ctx.kopf.nummer || STRICH, dossier.version ?? STRICH, W.ZUSTAND[dossier.zustand] || W.ZUSTAND[ZUSTAND.ENTWURF]), { size: 10, fett: true, nach: 8 });
+  b.absatz(W.U_STAND(ctx.kopf.nummer || STRICH, dossier.version ?? STRICH, W.ZUSTAND[standVon(ctx)] || W.ZUSTAND[ZUSTAND.ENTWURF]), { size: 10, fett: true, nach: 8 });
   b.absatz(W.U_REGEL);
   b.absatz(W.U_NICHT_ERZEUGT, { nach: 10 });
   const spalten = [[150, W.U_ROLLE], [170, SPALTE_FIRMA], [170, SPALTE_NAME], [100, SPALTE_DATUM], [198, SPALTE_UNTERSCHRIFT]];

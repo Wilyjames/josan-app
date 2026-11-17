@@ -135,6 +135,8 @@ export const QUELLE = Object.freeze({
   lf: "Signalbuch Ril 301, Modul 301.0501",
   magnet: "Gleismagnete nach Vorgabe der Betra bzw. Ril 483.0101A01",
   posten: "Anzahl der Posten aus dem Plan × Stück je Posten (Angabe der Firma, keine öffentliche Quelle)",
+  postenHaus: "Anzahl der Posten aus dem Plan × Stück je Posten (Vorgabe des Hauses)",
+  jeWarngeberHaus: "Anzahl der Warngeber aus dem Plan × Stück je Warngeber (Vorgabe des Hauses)",
   eingabe: "Eingabe des Planers",
   weitere: "Liste einer anderen Berechnung des Dossiers",
   offen: "keine Berechnung im Plan, keine öffentliche Quelle",

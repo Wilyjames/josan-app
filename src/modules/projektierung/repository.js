@@ -81,6 +81,7 @@ import { ZUSTAND, kopfAngaben } from "./dossier.js";
 import { PARAMETER, regelwerk } from "./regelwerk.js";
 import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js";
 import { geltung } from "./wochenplan.js";
+import { BEDARF_FELD, bedarfHausWerte } from "./bedarf.js";
 
 export const PROJEKTIERUNG_INDEX_KEY = "state:projektierung_index";
 // Une FAMILLE de clés (une par dossier) ne porte pas le préfixe `state:` : comme
@@ -240,6 +241,7 @@ function hausWerte(werte) {
   const rein = {};
   // `ki` : l'aide KI en option (kiHilfe.js). Un seul réglage admis, `{ an: true|false }` ; absent = éteint.
   let ki;
+  let bedarfHaus;
   for (const [k, v] of Object.entries(werte)) {
     if (k === "ki") {
       if (v == null) continue;
@@ -247,12 +249,19 @@ function hausWerte(werte) {
       ki = { an: v.an };
       continue;
     }
+    // `bedarf` : les règles de la maison pour le matériel (bedarf.js `bedarfHausWerte`), dans leurs bornes.
+    if (k === BEDARF_FELD) {
+      const b = bedarfHausWerte(v);
+      if (b.fehler) return { fehler: F.WERTE_UNGUELTIG, parameter: b.parameter };
+      bedarfHaus = b.rein;
+      continue;
+    }
     if (!eigen(PARAMETER, k) && !eigen(PARAMETER_WEITERE, k)) return { fehler: F.PARAMETER_UNBEKANNT, parameter: k };
     if (v != null) rein[k] = v;
   }
   const verstoesse = [...regelwerk(rein).verstoesse, ...regelwerkWeitere(rein).verstoesse];
   if (verstoesse.length) return { fehler: F.WERT_AUSSERHALB, verstoesse };
-  return { rein: ki ? { ...rein, ki } : rein };
+  return { rein: { ...rein, ...(ki ? { ki } : {}), ...(bedarfHaus ? { [BEDARF_FELD]: bedarfHaus } : {}) } };
 }
 
 const LEERES_REGELWERK = Object.freeze({ werte: {}, version: 0, geaendert: null, von: null });

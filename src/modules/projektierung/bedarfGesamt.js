@@ -39,5 +39,5 @@ export function weitereListenVon(modell, plan, optionen, { haus, lfErgebnis = nu
  * @param {{optionen?:object, modell?:object, haus?:object, schichten?:Array, lfErgebnis?:object}} [mehr]
  */
 export function materialGesamt(plan, { optionen = {}, modell = null, haus, schichten, lfErgebnis = null } = {}) {
-  return bedarfVon(plan, { optionen, modell, schichten, weitereListen: weitereListenVon(modell, plan, optionen, { haus, lfErgebnis }) });
+  return bedarfVon(plan, { optionen, modell, schichten, haus, weitereListen: weitereListenVon(modell, plan, optionen, { haus, lfErgebnis }) });
 }

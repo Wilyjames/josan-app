@@ -18,6 +18,7 @@ import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { downloadText } from "../../../lib/files.js";
 import { useMaterial } from "../../material/hooks.js";
+import { materialHausregelnAn } from "../schalter.js";
 import { BEDARF_FELD, BEDARF_PARAMETER, POSTEN_AUSRUESTUNG, bedarfOption, bedarfVon, bedarfWertFehler } from "../bedarf.js";
 import { bedarfCsv, lagerAbgleich, lagerMeldung } from "../bedarfLager.js";
 import { BEDARF_TEXT, FAMILIE_WORT, LAGE_CHIP, LAGE_WORT, POSITION_WORT, WEG_WORT } from "../hinweisTextBedarf.js";
@@ -69,12 +70,12 @@ function LagerZahlen({ z }) {
  *   onLagerBedarf(meldung)   reçoit la demande prête (bedarfLager.js `lagerMeldung`) ; absent = pas de bouton
  *   zuordnung                table de correspondance de la maison (bedarfLager.js `zuordnungTabelle`)
  */
-export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data, schichten, nurLesen, lager, lfPlan, weitereListen, onLagerBedarf, zuordnung, personal, onPdf }) {
+export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data, schichten, nurLesen, lager, lfPlan, weitereListen, onLagerBedarf, zuordnung, personal, onPdf, haus, onZiel }) {
   const schreibe = setzen || onOption;
   const opt = useMemo(() => optionen || {}, [optionen]);
   const weeks = useMemo(() => (data && Array.isArray(data.weeks) ? data.weeks : []), [data]);
   const bestand = lager || (data && data.material) || null;
-  const liste = useMemo(() => (plan ? bedarfVon(plan, { optionen: opt, modell, lfPlan, weitereListen, schichten: schichten || [] }) : null), [plan, opt, modell, lfPlan, weitereListen, schichten]);
+  const liste = useMemo(() => (plan ? bedarfVon(plan, { optionen: opt, modell, lfPlan, weitereListen, schichten: schichten || [], haus }) : null), [plan, opt, modell, lfPlan, weitereListen, schichten, haus]);
   const abgleich = useMemo(() => (liste ? lagerAbgleich(liste, bestand, { weeks, tabelle: zuordnung }) : null), [liste, bestand, weeks, zuordnung]);
   const meldung = useMemo(() => (abgleich ? lagerMeldung(abgleich, liste, { weeks }) : null), [abgleich, liste, weeks]);
   if (!plan || !liste || !liste.positionen.length) return null;
@@ -121,13 +122,17 @@ export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data
           <Kachel anker="projektierung-bedarf-kachel-zuordnung" wert={abgleich.lagerBekannt ? s.nichtZugeordnet + s.einheitKonflikt : "–"} wort="Ohne Artikel im Lager" farbe={!abgleich.lagerBekannt || s.nichtZugeordnet + s.einheitKonflikt ? C.amber : C.green} />
         </div>
         <div className="hint">{tt("Die Liste nennt nur Mengen, die der Plan berechnet. Wo der Plan nichts berechnet, steht „Angabe fehlt“ und der Planer trägt die Menge ein.")}</div>
+        {/* Baustein 3 (17.11.2026) : ce qui manque pour les postes se règle une fois, pour toutes les Projektierungen. */}
+        {materialHausregelnAn() && onZiel && liste.positionen.some((p) => p.fehlt === "bedarf_posten_ausruestung_fehlt" || p.fehlt === "bedarf_nicht_berechnet") && <div className="hint no-print pj-bedarf-haus" data-anker="projektierung-bedarf-haus-hinweis">
+          <span>{tt("Für einige Positionen fehlt noch die Menge. Sie lässt sich hier für dieses Dossier eintragen oder einmal für alle Projektierungen festlegen.")}</span>{" "}
+          <button type="button" className="pj-knopf klein" data-anker="projektierung-bedarf-haus-oeffnen" onClick={() => onZiel("hausregeln")}>{tt("Für alle Projektierungen festlegen")}</button></div>}
 
         <div className="no-print fgrid" data-anker="projektierung-bedarf-einstellungen">
-          <label>{tt("Reserve [%]")}<ZahlFeld anker="projektierung-bedarf-reserve-prozent" wert={roh.reserveProzent} platzhalter={BEDARF_PARAMETER.reserveProzent.wert} gesperrt={nurLesen} onWert={zahlSchreiben("reserveProzent", ["reserveProzent"])} /></label>
-          <label>{tt("Reserve je Position [Stück]")}<ZahlFeld anker="projektierung-bedarf-reserve-stueck" wert={roh.reserveStueck} platzhalter={BEDARF_PARAMETER.reserveStueck.wert} gesperrt={nurLesen} onWert={zahlSchreiben("reserveStueck", ["reserveStueck"])} /></label>
+          <label>{tt("Reserve [%]")}<ZahlFeld anker="projektierung-bedarf-reserve-prozent" wert={roh.reserveProzent} platzhalter={e.haus && e.haus.reserveProzent != null ? `${tt("Haus")}: ${e.haus.reserveProzent}` : BEDARF_PARAMETER.reserveProzent.wert} gesperrt={nurLesen} onWert={zahlSchreiben("reserveProzent", ["reserveProzent"])} /></label>
+          <label>{tt("Reserve je Position [Stück]")}<ZahlFeld anker="projektierung-bedarf-reserve-stueck" wert={roh.reserveStueck} platzhalter={e.haus && e.haus.reserveStueck != null ? `${tt("Haus")}: ${e.haus.reserveStueck}` : BEDARF_PARAMETER.reserveStueck.wert} gesperrt={nurLesen} onWert={zahlSchreiben("reserveStueck", ["reserveStueck"])} /></label>
           <label>{tt("Material bleibt zwischen den Schichten liegen")}<JaNein anker="projektierung-bedarf-bleibt" wert={e.bleibtLiegen} gesperrt={nurLesen} worte={JA_NEIN.map((w) => tt(w))} onWert={(v) => schreiben(["bleibtLiegen"], v)} /></label>
           {mitPosten && POSTEN_AUSRUESTUNG.map((k) => (
-            <label key={k}>{tt(POSITION_WORT[k])}{" "}{tt("je Posten")}<ZahlFeld anker={`projektierung-bedarf-posten-${k}`} wert={roh.jePosten && roh.jePosten[k]} gesperrt={nurLesen} onWert={zahlSchreiben("jePosten", ["jePosten", k])} /></label>))}
+            <label key={k}>{tt(POSITION_WORT[k])}{" "}{tt("je Posten")}<ZahlFeld anker={`projektierung-bedarf-posten-${k}`} wert={roh.jePosten && roh.jePosten[k]} platzhalter={e.haus && e.haus.jePosten && e.haus.jePosten[k] != null ? `${tt("Haus")}: ${e.haus.jePosten[k]}` : undefined} gesperrt={nurLesen} onWert={zahlSchreiben("jePosten", ["jePosten", k])} /></label>))}
         </div>
 
         {liste.familien.map((f) => (

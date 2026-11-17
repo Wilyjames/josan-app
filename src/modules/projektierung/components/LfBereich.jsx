@@ -34,6 +34,7 @@ import { blattLfPdf } from "../blattLf.js";
 import { LF_SIGNAL, LF_SIGNAL_KURZ, lfMagnetName } from "../blattLfWortlaut.js";
 import { HINWEIS_TEXT, hinweisText } from "../hinweisText.js";
 import { kmText } from "../schema.js";
+import { STATUS_VOLLSTAENDIG } from "../ausgabeStatus.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const KOPF_FELDER = [["strecke", "Strecke"], ["betriebsstelle", "Betriebsstelle oder Abschnitt"], ["betraNr", "Betra Nr."], ["gueltigVom", "Gültig vom"], ["gueltigBis", "Gültig bis"]];
@@ -137,7 +138,7 @@ export function LfFormular({ wert, onWert, nurLesen, anker = "projektierung-lf",
   async function blattOeffnen() {
     try {
       const pdfLib = await import("pdf-lib");
-      const { bytes, ueberlaeufe } = await blattLfPdf(pdfLib, plan, { status: "entwurf", kopf, absteigend: absteigend === true, bemerkung, planer: firma ? { firma } : undefined });
+      const { bytes, ueberlaeufe } = await blattLfPdf(pdfLib, plan, { status: sperrend > 0 ? "entwurf" : STATUS_VOLLSTAENDIG, kopf, absteigend: absteigend === true, bemerkung, planer: firma ? { firma } : undefined });
       if (ueberlaeufe.length) toast && toast(tt("Ein Text ist zu lang für sein Feld und wurde auf dem Blatt gekürzt."));
       const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
       window.open(url, "_blank", "noopener");
@@ -240,7 +241,7 @@ export function LfFormular({ wert, onWert, nurLesen, anker = "projektierung-lf",
 
       {tabelle.length > 0 && <section className="sec" data-anker={`${anker}-tabelle`}>
         <div className="sec-h"><span className="sec-n">🚦</span><span className="sec-t">{tt("SIGNALE UND GLEISMAGNETE")} ({tabelle.length})</span>
-          <div className="sec-act no-print"><button className="btn-dark" data-anker={`${anker}-pdf`} disabled={sperrend > 0} title={sperrend > 0 ? tt("Zuerst korrigieren, was unter „muss korrigiert werden“ steht.") : ""} onClick={blattOeffnen}>{tt("Blatt als PDF (Entwurf)")}</button></div></div>
+          <div className="sec-act no-print"><button className="btn-dark" data-anker={`${anker}-pdf`} disabled={sperrend > 0} title={sperrend > 0 ? tt("Zuerst korrigieren, was unter „muss korrigiert werden“ steht.") : ""} onClick={blattOeffnen}>{tt("Blatt als PDF")}</button></div></div>
         <div className="sec-b">
           {sperrend > 0 && <div className="hint">{tt("Das Blatt wird erst ausgegeben, wenn kein Hinweis mehr korrigiert werden muss.")}</div>}
           <div className="table-scroll"><table className="tbl"><thead><tr>
