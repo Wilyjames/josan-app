@@ -248,11 +248,42 @@ describe("⑤ « Alle Funktionen »", () => {
     for (const s of ["fa", "versionen", "aufbau"]) expect(bild).not.toContain(`projektierung-reiter-${s}"`);
     for (const g of FUNKTIONEN) expect(bild).toContain(g.titel);
   });
-  it("sans dossier : seules les fonctions de la maison, et l'écran le dit", () => {
-    const bild = html(FunktionenVerzeichnis, { da: (s) => s === "hausregeln" || s === "lffrei", wort: {}, onWahl: () => {} });
-    expect(bild.match(/data-anker="projektierung-reiter-/g)).toHaveLength(2);
-    expect(bild).toContain("Ohne geöffnete Projektierung");
-    expect(bild).not.toContain("Nachvollziehen");
+  // 17.11.2026, le propriétaire devant la production : « pourquoi il y a que 3 fonctions ? ».
+  // Sans Projektierung ouverte, la page ne montrait que les fonctions de la maison ; le reste
+  // du module semblait absent. Elle nomme maintenant TOUT : ce qui exige un plan paraît en
+  // gris, dit pourquoi en clair, et son clic mène à la liste des Projektierungen.
+  it("sans dossier : toutes les fonctions se voient, celles du plan en gris avec leur raison", () => {
+    const da = (s) => s === "hausregeln" || s === "lffrei" || s === "abgleich";
+    const bild = html(FunktionenVerzeichnis, { da, wort: {}, onWahl: () => {}, onListe: () => {}, onLesen: () => {} });
+    expect(bild.match(/data-anker="projektierung-reiter-/g)).toHaveLength(3);
+    expect(bild.match(/data-anker="projektierung-funktion-ohne-plan-/g)).toHaveLength(segs.length - 3);
+    for (const g of FUNKTIONEN) expect(bild).toContain(g.titel);
+    for (const s of segs) expect(bild, s).toContain(FUNKTION_SATZ[s]);
+    expect(bild).toContain("Erst einen Sicherungsplan öffnen");
+    expect(bild).toContain('data-anker="projektierung-funktionen-zur-liste"');
+    expect(bild).toContain('data-anker="projektierung-funktionen-lesen"');
+    expect(bild).not.toContain("Ohne geöffnete Projektierung");
+  });
+  it("sans dossier : une fonction éteinte par son réglage ne paraît pas, même en gris", () => {
+    const bild = html(FunktionenVerzeichnis, { da: (s) => s === "lffrei", gibt: (s) => s !== "angaben", wort: {}, onWahl: () => {} });
+    expect(bild).not.toContain("projektierung-funktion-ohne-plan-angaben");
+    expect(bild).toContain("projektierung-funktion-ohne-plan-blatt");
+  });
+  it("sans dossier : la carte grise mène à la liste, jamais à un écran vide", () => {
+    let wahl = null, liste = 0;
+    const baum = FunktionenVerzeichnis({ da: (s) => s === "lffrei", wort: {}, onWahl: (s) => { wahl = s; }, onListe: () => { liste += 1; } });
+    const alle = (k) => (!k || typeof k !== "object" ? [] : [k, ...[].concat(k.props && k.props.children).flat(9).flatMap(alle)]);
+    const grau = alle(baum).find((k) => k.type === "button" && k.props["data-anker"] === "projektierung-funktion-ohne-plan-blatt");
+    grau.props.onClick();
+    expect(liste).toBe(1);
+    expect(wahl).toBe(null);
+    expect(grau.props.disabled).toBeFalsy();
+  });
+  it("avec un dossier : rien de gris, la fonction sans objet reste absente", () => {
+    const bild = html(FunktionenVerzeichnis, { da: (s) => s !== "fa", wort: {}, onWahl: () => {}, mitDossier: true });
+    expect(bild).not.toContain("projektierung-funktion-ohne-plan-");
+    expect(bild).not.toContain("Erst einen Sicherungsplan öffnen");
+    expect(bild).not.toContain("projektierung-funktionen-zur-liste");
   });
   it("le geste rend la fonction choisie", () => {
     let wahl = null;
