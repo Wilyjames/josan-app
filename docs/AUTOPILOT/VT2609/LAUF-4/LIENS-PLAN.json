@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-17T06:31:29.410Z",
+ "erzeugtAm": "2026-11-17T07:28:53.754Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -125082,15 +125082,15 @@
    "ecrans": [
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 545,
+     "zeile": 569,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
      ],
      "ancres": [
       "projektierung",
-      "projektierung-beispiel",
       "projektierung-blatt",
+      "projektierung-blatt-zeile",
       "projektierung-datei",
       "projektierung-fa",
       "projektierung-gespeichert"
@@ -125119,15 +125119,15 @@
    "ecrans": [
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 540,
+     "zeile": 565,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
      ],
      "ancres": [
       "projektierung",
-      "projektierung-beispiel",
       "projektierung-blatt",
+      "projektierung-blatt-zeile",
       "projektierung-datei",
       "projektierung-fa",
       "projektierung-gespeichert"
@@ -125156,15 +125156,15 @@
    "ecrans": [
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 551,
+     "zeile": 576,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
      ],
      "ancres": [
       "projektierung",
-      "projektierung-beispiel",
       "projektierung-blatt",
+      "projektierung-blatt-zeile",
       "projektierung-datei",
       "projektierung-fa",
       "projektierung-gespeichert"
@@ -125172,15 +125172,15 @@
     },
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 563,
+     "zeile": 588,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
      ],
      "ancres": [
       "projektierung",
-      "projektierung-beispiel",
       "projektierung-blatt",
+      "projektierung-blatt-zeile",
       "projektierung-datei",
       "projektierung-fa",
       "projektierung-gespeichert"
@@ -125209,15 +125209,15 @@
    "ecrans": [
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 556,
+     "zeile": 581,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
      ],
      "ancres": [
       "projektierung",
-      "projektierung-beispiel",
       "projektierung-blatt",
+      "projektierung-blatt-zeile",
       "projektierung-datei",
       "projektierung-fa",
       "projektierung-gespeichert"
@@ -125246,15 +125246,15 @@
    "ecrans": [
     {
      "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-     "zeile": 254,
+     "zeile": 251,
      "ecran": "ProjektierungBereich",
      "ansichten": [
       "projekte"
      ],
      "ancres": [
       "projektierung",
-      "projektierung-beispiel",
       "projektierung-blatt",
+      "projektierung-blatt-zeile",
       "projektierung-datei",
       "projektierung-fa",
       "projektierung-gespeichert"
