@@ -16,6 +16,7 @@ import { MaTabIcon } from "./MaTabIcon.jsx";
 import { MA_NAV_TABS, pastilleKlasse, profilKuerzel, useMaNavBreit } from "./maNavLogik.js";
 import { PastilleKlasseKontext } from "./pastilleKontext.js";
 import { kopfMenuOeffnen } from "../ma-design/kopfMenu.js";
+import { grosszielAttr } from "./navGrossziel.js";   /* T44 P58 (b) : la cible tactile des sept boutons, sous `ma:nav_grossziel` (AUS) — ne change ni le nombre ni l'ordre */
 import LinienLogo from "../../components/LinienLogo.jsx";   // 08.11 2c (Proprietaire) : le logo au trait blanc et or, « JOSAN COCKPIT », comme la barre de l'admin
 
 export default function MaNav({ tab, setTab, pastille = () => null, name = "", rolle = "", onProfil = null, breit: breitVorgabe = null }) {
@@ -32,7 +33,7 @@ export default function MaNav({ tab, setTab, pastille = () => null, name = "", r
   );
   if (breit) {
     return (
-      <aside className="mx-side" data-anker="ma-tabbar" data-ruhig={ruhig ? "" : undefined} onMouseLeave={() => setRuhig(false)} onFocus={() => setRuhig(false)}>
+      <aside className="mx-side" data-anker="ma-tabbar" data-grossziel={grosszielAttr()} data-ruhig={ruhig ? "" : undefined} onMouseLeave={() => setRuhig(false)} onFocus={() => setRuhig(false)}>
         <div className="mx-brand"><LinienLogo farbe="weissgold" breite={96} mitSchrift style={{ gap: 4 }} /></div>
         <nav>{MA_NAV_TABS.map(([id, l]) => knopf(id, l, true))}</nav>
         <button type="button" className="mx-me" data-anker="ma-tab-profil" aria-current={tab === "profil" ? "page" : undefined}
@@ -43,5 +44,5 @@ export default function MaNav({ tab, setTab, pastille = () => null, name = "", r
       </aside>
     );
   }
-  return <nav className="mx-tabbar" data-anker="ma-tabbar">{MA_NAV_TABS.map(([id, l]) => knopf(id, l, false))}</nav>;
+  return <nav className="mx-tabbar" data-anker="ma-tabbar" data-grossziel={grosszielAttr()}>{MA_NAV_TABS.map(([id, l]) => knopf(id, l, false))}</nav>;
 }
