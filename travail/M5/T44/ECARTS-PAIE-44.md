@@ -71,3 +71,13 @@ Relecture paiea39-r (15:56Z) : correctif festsatz SÛR (86se 15:50Z) ; 6 rouges 
 - Touchés : Resturlaub, Urlaubsabgeltung, Urlaubsentgelt (jours pris comptés par jours de la personne).
 - Mesure en lecture seule → montrée au propriétaire → écrite par l'app, en une fois, tracée. Jamais une année close. anspruch saisi à la main et comptes sans dates : intouchés, signalés.
 - stundenkontoGutschrift.js (crédit AZK) : HORS d2, garde la liste lun–ven ; son passage aux jours de la personne (le /5 en dur) = lot suivant, écart nommé (bug 03-M1).
+
+## P2 t45 crédit du compte d'heures selon les jours de la personne (M5, 17.11.2026 01:35Z) · sous lohn:gutschrift_personentage (AUS) · après d2 · DÉCIDÉ M5 (6lsr)
+- Un jour d'absence (férié, congé, maladie) crédite à l'AZK le temps que la personne aurait travaillé ce jour-là : h/AT pour un jour qu'elle travaille, 0 sinon (EFZG § 2 et § 4 ; au congé, le temps prévu).
+- Temps plein lun–ven : AUCUN écart.
+- Temps partiel ou semaine décalée, semaine mixte seulement :
+  - (A) absence un jour travaillé : AZK en HAUSSE pour la personne ;
+  - (B) absence lun–ven un jour NON travaillé : AZK en BAISSE (le crédit h/5 offert disparaît) ;
+  - (C) absence un samedi travaillé : AZK en HAUSSE (aujourd'hui, rien n'est crédité).
+- Affichage calculé à la lecture, sans réécriture. Une mesure en lecture seule est montrée au propriétaire avant AN. Sans contrat (fehlt), on garde /5.
+- Hors lot : le ÷5 du Büro (buero.js, bueroKalender.js), noté au DIAG.
