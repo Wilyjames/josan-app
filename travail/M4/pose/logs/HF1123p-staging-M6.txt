@@ -1,0 +1,6 @@
+Tue Nov 17 11:27:32 UTC 2026
+8ffabcc619 Hotfix hf/1123p : chaîne après Projektierung 63dcc74487
+Current Version ID: 5fca16f6-40dc-4964-a0e0-e6cbb7a79010
+✓ Témoin écrit : le staging a reçu index-RF-3pV7G.js (8ffabcc619) à 2026-11-17T11:27:56.986Z.
+  La porte de production l'acceptera pendant trente minutes.
+Tue Nov 17 11:27:57 UTC 2026
