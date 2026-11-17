@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-17T21:34:49.601Z",
+ "erzeugtAm": "2026-11-17T22:53:05.913Z",
  "lots": [
   "woche3",
   "stoerung"
@@ -1352,7 +1352,7 @@
       "ma-suche-treffer@src/modules/ma-suche/MaC2Suche.jsx:43",
       "ma-suche@src/modules/ma-suche/MaC2Suche.jsx:85",
       "ma-tab-@src/legacy/App.jsx:19918[ausdruck]",
-      "ma-tab-profil@src/modules/maTabbar/MaNav.jsx:38",
+      "ma-tab-profil@src/modules/maTabbar/MaNav.jsx:39",
       "ma-tabbar@src/legacy/App.jsx:19917",
       "ma-team-b1.abteilungen@src/modules/maTeamB1/TeamChats.jsx:176",
       "ma-team-b1.antraege-voll@src/modules/maTeamB1/AntraegeKnopf.jsx:18",
@@ -1928,6 +1928,7 @@
       "src/modules/lohn/components/DatevPnrFeld.jsx",
       "src/modules/lohn/stundenlohnFeld.js",
       "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+      "src/modules/ln/components/LnDrehAnsicht.jsx",
       "src/modules/ln/components/LnDossier.jsx",
       "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
       "src/modules/kraftstoff/components/MitAutoRecap.jsx",
@@ -2014,7 +2015,6 @@
       "src/modules/ln/components/ErloesSchirm.jsx",
       "src/modules/ln/components/LnEinreichungen.jsx",
       "src/modules/ln/components/LnKopf.jsx",
-      "src/modules/ln/components/LnDrehAnsicht.jsx",
       "src/modules/ln/components/LnPlanLuecken.jsx",
       "src/modules/ln/components/LnPruefPanel.jsx",
       "src/modules/ln/components/LnBereiche.jsx",
@@ -4807,7 +4807,7 @@
       "ma-suche-treffer@src/modules/ma-suche/MaC2Suche.jsx:43",
       "ma-suche@src/modules/ma-suche/MaC2Suche.jsx:85",
       "ma-tab-@src/legacy/App.jsx:19918[ausdruck]",
-      "ma-tab-profil@src/modules/maTabbar/MaNav.jsx:38",
+      "ma-tab-profil@src/modules/maTabbar/MaNav.jsx:39",
       "ma-tabbar@src/legacy/App.jsx:19917",
       "ma-team-b1.abteilungen@src/modules/maTeamB1/TeamChats.jsx:176",
       "ma-team-b1.antraege-voll@src/modules/maTeamB1/AntraegeKnopf.jsx:18",

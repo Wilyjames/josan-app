@@ -1,13 +1,13 @@
 {
- "erzeugtAm": "2026-11-17T21:34:39.882Z",
+ "erzeugtAm": "2026-11-17T22:52:58.338Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1771,
-   "triggers": 532
+   "fonctions": 1776,
+   "triggers": 533
   },
   "regles": [
    "une table DIRECTE vient d'un from(\"table\") suivi d'insert, update, upsert ou delete dans le corps de la porte ou dans ce qu'elle appelle",
@@ -32,7 +32,7 @@
    "ecrivainNonTrouve": 15
   },
   "avecTable": 564,
-  "tables": 66,
+  "tables": 67,
   "ambigues": 608
  },
  "portes": {
@@ -10420,7 +10420,8 @@
      "sicherungen"
     ],
     "sicherung_tabellen_schreiben": [
-     "sicherung_tabellen"
+     "sicherung_tabellen",
+     "sicherung_tabellen_teile"
     ],
     "verlauf_anhaengen": [
      "app_state",
@@ -10513,6 +10514,7 @@
     "plusieurs tables",
     "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "rpc composite : sicherung_tabellen_schreiben écrit sicherung_tabellen, sicherung_tabellen_teile",
     "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
     "une écriture dont le relevé ne résout pas la clef : src/lib/dokument/loeschGeste.js:26"
    ],
@@ -10685,7 +10687,7 @@
     "tabelle:audit_kette": {
      "ecrit": "src/lib/backup.js:996",
      "fonctionServeur": "wiederherstellung_tabellen",
-     "definieEn": "supabase/migrations/20261113432340_t38r16_klassen_system_und_reprise.sql:152"
+     "definieEn": "supabase/migrations/20261113433820_sicherung_tabellen_in_teilen.sql:286"
     },
     "tabelle:divergenz_marken": {
      "ecrit": "src/lib/backup.js:1993",
@@ -10873,7 +10875,12 @@
     "tabelle:sicherung_tabellen": {
      "ecrit": "src/lib/backup.js:979",
      "fonctionServeur": "sicherung_tabellen_schreiben",
-     "definieEn": "supabase/migrations/20260912320000_k4b_die_gesten_erreichen_den_browser.sql:39"
+     "definieEn": "supabase/migrations/20261113433820_sicherung_tabellen_in_teilen.sql:203"
+    },
+    "tabelle:sicherung_tabellen_teile": {
+     "ecrit": "src/lib/backup.js:979",
+     "fonctionServeur": "sicherung_tabellen_schreiben",
+     "definieEn": "supabase/migrations/20261113433820_sicherung_tabellen_in_teilen.sql:203"
     },
     "tabelle:sicherungen": {
      "ecrit": "src/lib/backup.js:974",
@@ -10895,7 +10902,8 @@
      "sicherungen"
     ],
     "sicherung_tabellen_schreiben": [
-     "sicherung_tabellen"
+     "sicherung_tabellen",
+     "sicherung_tabellen_teile"
     ],
     "verlauf_anhaengen": [
      "app_state",
@@ -11046,6 +11054,7 @@
     "plusieurs tables",
     "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "rpc composite : sicherung_tabellen_schreiben écrit sicherung_tabellen, sicherung_tabellen_teile",
     "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
     "une écriture dont le relevé ne résout pas la clef : src/lib/dokument/loeschGeste.js:26"
    ],
@@ -11568,7 +11577,12 @@
     "tabelle:sicherung_tabellen": {
      "ecrit": "src/lib/backup.js:979",
      "fonctionServeur": "sicherung_tabellen_schreiben",
-     "definieEn": "supabase/migrations/20260912320000_k4b_die_gesten_erreichen_den_browser.sql:39"
+     "definieEn": "supabase/migrations/20261113433820_sicherung_tabellen_in_teilen.sql:203"
+    },
+    "tabelle:sicherung_tabellen_teile": {
+     "ecrit": "src/lib/backup.js:979",
+     "fonctionServeur": "sicherung_tabellen_schreiben",
+     "definieEn": "supabase/migrations/20261113433820_sicherung_tabellen_in_teilen.sql:203"
     },
     "tabelle:sicherungen": {
      "ecrit": "src/lib/backup.js:974",
@@ -246795,6 +246809,10 @@
    "backup.backupWiederherstellen",
    "backup.dashboardsZuruecksetzen"
   ],
+  "sicherung_tabellen_teile": [
+   "backup.backupWiederherstellen",
+   "backup.dashboardsZuruecksetzen"
+  ],
   "sicherungen": [
    "backup.backupWiederherstellen",
    "backup.dashboardsZuruecksetzen"
@@ -247114,6 +247132,7 @@
     "plusieurs tables",
     "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "rpc composite : sicherung_tabellen_schreiben écrit sicherung_tabellen, sicherung_tabellen_teile",
     "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
     "une écriture dont le relevé ne résout pas la clef : src/lib/dokument/loeschGeste.js:26"
    ]
@@ -247125,6 +247144,7 @@
     "plusieurs tables",
     "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
+    "rpc composite : sicherung_tabellen_schreiben écrit sicherung_tabellen, sicherung_tabellen_teile",
     "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
     "une écriture dont le relevé ne résout pas la clef : src/lib/dokument/loeschGeste.js:26"
    ]

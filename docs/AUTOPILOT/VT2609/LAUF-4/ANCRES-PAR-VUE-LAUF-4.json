@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-17T21:34:45.089Z",
+ "erzeugtAm": "2026-11-17T22:53:02.104Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -8438,7 +8438,7 @@
    {
     "anker": "ma-tab-profil",
     "datei": "src/modules/maTabbar/MaNav.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "ma-tabbar",
