@@ -68,3 +68,4 @@ B44 42 I5 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3
 B44 42 P90 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 P94 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 T45 Gutschrift | SÛR paiea39-r ; CTRL lot2 vert | m3/t45-gutschrift-1117 @119255971c (lohn:gutschrift_personentage AUS) | fusion propre sur 2f2697d2fd, banc t45 + src/lib verts (666/666) 06:29Z, pas de rebase | cueillir APRÈS P54 (train 45)
+T45 Hinweis minimum | LIVRÉ éteint, RENDU f2c3 ; M5 reçu (efld), relecture paiea39-r puis CTRL | ma-b : m3/t45-urlaub-minimum-1117 @dc8e3c0e05 sur 2f2697d2fd, clé AUS | texte allemand validé sur la capture propriétaire avant allumage | à juger
