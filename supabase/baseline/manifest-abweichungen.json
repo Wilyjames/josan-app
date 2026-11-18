@@ -1848,6 +1848,17 @@
     "20261118150200": [
       "koerper:lohn_sakra_zb_sicht(p_wert jsonb, p_name text)"
     ],
+    "20261118150300": [
+      "funktion:lohn_sakra_zb_sicht_id(p_wert jsonb, p_ma_id text, p_name text)",
+      "funktion:lohn_sakra_zb_zellen_id(p_tag text, p_ma_id text, p_name text)",
+      "funktion:lohn_zb_ma_id_an()",
+      "funktion:lohn_zb_name_eindeutig(p_name text)",
+      "koerper:app_state_ma_zeitbefunde_sicht(p_wert jsonb, p_ma_id text, p_ma_name text)",
+      "koerper:lohn_sakra_zb_sicht_id(p_wert jsonb, p_ma_id text, p_name text)",
+      "koerper:lohn_sakra_zb_zellen_id(p_tag text, p_ma_id text, p_name text)",
+      "koerper:lohn_zb_ma_id_an()",
+      "koerper:lohn_zb_name_eindeutig(p_name text)"
+    ],
     "20261118150400": [
       "funktion:lohn_zb_fremd_an()",
       "funktion:lohn_zb_fremd_garde()",
