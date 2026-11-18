@@ -15955,7 +15955,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
 }
 
 // ---------- LOHN-MONAT (Kalendermonat · Zuschläge · MA-Verlauf · Monats-Abschluss) ----------
-function ZuschlagConfig({sd,setStammdaten,drole=null}){   // K1-LOHN-ZUSCHLAG 30.10.2026 : drole für den Knopf « In ÜZ nach 8 h umwandeln » (Recht lohn.zuschlaege_bearbeiten)
+function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-ZUSCHLAG 30.10.2026 : drole für den Knopf « In ÜZ nach 8 h umwandeln » (Recht lohn.zuschlaege_bearbeiten)
   const Z=sd.zuschlaege||ZUSCHLAG_DEF;
   // n°226 : ces Regeln et cette liste de Feiertage SONT la paie (NZ/SZ/FZ et
   // la Feiertagsvergütung n°104/n°223) — même trace que LohnSaetze (n°134) :
@@ -15980,7 +15980,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null}){   // K1-LOHN-ZUSCHLAG 30
   // n°292 (Wortlaut 159 ④) : toute ecriture GELE d abord les numeros de
   // Lohnart. Ensuite, plus rien ne les deplace — ni une desactivation, ni une
   // suppression, ni un changement d ordre.
-  const upd=(i,f,v)=>{const alt=mitFestenLohnarten(Z.regeln),regeln=alt.map((r,x)=>x===i?uezEditorEntschaerfen(r,{...r,[f]:v}):r);   // 18.11.2026 (Inhaber) : unter lohn:uez_editor_sperre_1118 wird keine ÜZ-Regel « Wochentag Mo–So » aktiv — sie wird inaktiv gespeichert (kein Refus pro Taste, Wortlaut 249)
+  const deaktRef=React.useRef(false);React.useEffect(()=>{if(!deaktRef.current)return;deaktRef.current=false;if(toast)toast(`${tt("Regel deaktiviert")} — ${tt(UEZ_EDITOR_SPERRE_TEXT)}`,"warn");});const upd=(i,f,v)=>{const alt=mitFestenLohnarten(Z.regeln),regeln=alt.map((r,x)=>x===i?uezEditorEntschaerfen(r,{...r,[f]:v},()=>{deaktRef.current=true;}):r);   // 18.11.2026 (Inhaber) : unter lohn:uez_editor_sperre_1118 wird keine ÜZ-Regel « Wochentag Mo–So » aktiv — sie wird inaktiv gespeichert (kein Refus pro Taste, Wortlaut 249)
     setStammdaten({...sd,zuschlaege:{...Z,regeln}});};
   const kollisionen=lohnartKollisionen(Z.regeln);
   // Decision 30 (05.09) : le jeton se pose sur les REGLES en litige, pas sur
@@ -16909,7 +16909,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         {(()=>{const mi8=mindestJeTag(maMonat.map(e=>mindestZeile(e,lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)),befundKarteHier.istFuer(e))),{name:selMa,sonderfaelle:sfall.karte,sd});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
-    {seg==="regeln"&&<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)} style={ZS_FS}>{!darfZuschlaegeBearbeiten(drole)&&<div className="hint">{tt(ZS_NUR_LESEN)}</div>}<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole}/></fieldset>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten LESEND (Rechte-Regel ②) ; Server: 20261031099700 */}
+    {seg==="regeln"&&<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)} style={ZS_FS}>{!darfZuschlaegeBearbeiten(drole)&&<div className="hint">{tt(ZS_NUR_LESEN)}</div>}<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast}/></fieldset>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten LESEND (Rechte-Regel ②) ; Server: 20261031099700 */}
     {/* ============================================================
         29.09.2026 · Z4, CLAUSE 226 — LA MÊME DONNÉE, LA PORTE `lohn`.
         Le mois affiché commande : `wochen` porte les semaines qui le

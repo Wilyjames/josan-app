@@ -55,8 +55,20 @@ describe("Éditeur des Zuschläge · une ÜZ « Wochentag Mo–So » ne se rend 
     const so = { ...SO, proz: 60 };
     expect(uezEditorEntschaerfen(SO, so)).toBe(so);
   });
+  it("AN : le toast « Regel deaktiviert » part UNE fois — au désamorçage, jamais à chaque touche (Wortlaut 249)", () => {
+    an();
+    let n = 0; const melden = () => { n++; };
+    let r = { id: "t-m", name: "Mehrarbeit", typ: "tag", tage: [0, 1, 2, 3, 4, 5, 6], proz: 25, aktiv: true };
+    for (const name of ["Ü", "Üb", "Übe", "Über", "Übers", "Überst", "Überstu", "Überstunden"]) r = uezEditorEntschaerfen(r, { ...r, name }, melden);
+    expect([n, r.aktiv]).toEqual([1, false]);
+    let u = { ...r, name: "Übernachtung", aktiv: true }; n = 0;
+    for (const name of ["Übernachtung", "Übernachtungs", "Übernachtungszuschlag"]) u = uezEditorEntschaerfen(u, { ...u, name }, melden);
+    expect([n, u.aktiv]).toEqual([0, true]);
+  });
   it("l'éditeur passe par ces deux portes ; App.jsx garde 22 520 lignes", () => {
-    expect(SRC).toMatch(/const upd=\(i,f,v\)=>\{[^\n]*uezEditorEntschaerfen\(r,\{\.\.\.r,\[f\]:v\}\)/);
+    expect(SRC).toMatch(/const upd=\(i,f,v\)=>\{[^\n]*uezEditorEntschaerfen\(r,\{\.\.\.r,\[f\]:v\},\(\)=>\{deaktRef\.current=true;\}\)/);
+    expect(SRC).toMatch(/React\.useEffect\(\(\)=>\{if\(!deaktRef\.current\)return;deaktRef\.current=false;if\(toast\)toast\(`\$\{tt\("Regel deaktiviert"\)\}/);
+    expect(SRC).toContain("<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast}/>");
     expect(SRC).toMatch(/disabled=\{uezAktivGesperrt\(r\)\}/);
     expect(SRC.trimEnd().split("\n").length).toBe(22520);
   });

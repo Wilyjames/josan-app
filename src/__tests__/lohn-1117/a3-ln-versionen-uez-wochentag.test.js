@@ -38,6 +38,17 @@ describe("A3 · versions LN-ABGLEICH × règle ÜZ-Wochentag Mo–So", () => {
     expect(bild(welt([...ZUSCHLAG_DEF.regeln]))).toBe(standard);
     expect(zu(VORN(), SO, "08:00", "16:00").list.some((x) => /Sonntag/.test(x.name))).toBe(true);
   });
+  it("AN (motif précis, M5 18.11) : une règle « Übernachtungszuschlag » Tag Mo–So cochée reste PAYÉE et reste la base Sonntag, comme en AUS", () => {
+    const UEB = { ...UEZ_TAG, id: "z-ueb", name: "Übernachtungszuschlag", proz: 10, lohnart: 8120 };
+    const w = () => welt([UEB, ...ZUSCHLAG_DEF.regeln]);
+    const aus = { bild: bild(w()), so: (w().zuschlaege.regeln.find((r) => r.id === "ln-z-so") || {}).name };
+    expect(uezAlsWochentag(UEB)).toBe(false);
+    lohnEntscheidSetzen(LN_VERSIONEN_UEZ_SCHUTZ_SCHALTER, true);
+    expect(bild(w())).toBe(aus.bild);
+    expect((w().zuschlaege.regeln.find((r) => r.id === "ln-z-so") || {}).name).toBe(aus.so);
+    expect(aus.so).toBe("Übernachtungszuschlag");
+    expect(zu(w(), MI, "08:00", "16:00").list.some((x) => x.name === "Übernachtungszuschlag")).toBe(true);
+  });
   it("AUS (défaut) : comme avant — l'injection d'avant, à l'identique", () => {
     const vorn = VORN();
     expect((vorn.zuschlaege.regeln.find((r) => r.id === "ln-z-so") || {}).name).toBe("Überstunden");

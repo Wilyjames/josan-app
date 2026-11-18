@@ -169,7 +169,7 @@ describe("④ Warnung + Umwandeln-Knopf am Schirm", () => {
     expect(ZUS).toContain("<UezHinweis sd={sd} regeln={Z.regeln} i={i} drole={drole}");
     expect(ZUS).toContain("<ZuschlagEinheitWahl r={r}");
     expect(ZUS).toContain('r.typ==="ueberstunden"?<UezSchwelle');
-    expect(APP).toContain("<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole}/>");
+    expect(APP).toContain("<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast}/>");   // 18.11.2026 (M6, JETON 03:56Z) : + toast, pour « Regel deaktiviert »
   });
 });
 

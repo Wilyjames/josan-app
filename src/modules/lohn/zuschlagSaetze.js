@@ -35,7 +35,7 @@
 // ============================================================
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { lohnSchreibrecht } from "../../lib/lohnsaetze.js"; import { euro } from "../../lib/format.js";   // QCM B1.7 ; n°91 : der Betrag geht durch euro()
 import { ZUSCHLAG_DEF, UEZ_TYP, UEZ_REFERENZ_STANDARD, referenzStundenVon, gueltigAbVon, regelGiltAm,
-  zuschlagAusserKraftAm, mitFestenLohnarten, naechsteFreieLohnart, prozentSatz, vmaRegelAm, eurProStundeVon, EUR_PRO_STUNDE_MAX } from "../../lib/lohn.js";
+  zuschlagAusserKraftAm, mitFestenLohnarten, naechsteFreieLohnart, prozentSatz, vmaRegelAm, eurProStundeVon, EUR_PRO_STUNDE_MAX, UEZ_NAME_GENAU, uezWochentagRegel } from "../../lib/lohn.js";
 
 export const ZUSCHLAG_RECHT = "lohn.zuschlaege_bearbeiten";
 /** Wer die Zuschlagssätze eintragen darf : die Tabelle entscheidet ; solange sie nicht gelesen ist, der Standard
@@ -228,13 +228,12 @@ export async function zuschlagSatzEintragen({ sd, eingabe, drole, geschlossen = 
 //  weiter für alles vor dem Datum. Ein Datum in einem geschlossenen Monat wird
 //  verweigert. Prod-Daten : scripts/daten/uez-nach-8h.mjs (Vorschau, --ja, --rollback).
 // ============================================================
-export const UEZ_NAME_RE = /^\s*(Ü|UEZ|UEBERSTUND)/i;
+export const UEZ_NAME_RE = UEZ_NAME_GENAU;   // 18.11.2026 (M5) : un seul motif, celui de lib/lohn.js — l'ancien /^(Ü|UEZ|UEBERSTUND)/ prenait « Übernachtung »
 export const UEZ_FALSCH = "ÜZ gilt erst nach 8 h — umwandeln";
 export const UEZ_UMWANDELN = "In ÜZ nach 8 h umwandeln";
-const ALLE_TAGE = [0, 1, 2, 3, 4, 5, 6];
 /** Eine ÜZ-Regel, die als Wochentag-Regel über alle 7 Tage angelegt ist (zahlt auf jede Stunde). */
-export const uezAlsWochentag = (r) => !!r && r.typ === "tag" && UEZ_NAME_RE.test(String(r.name || ""))
-  && Array.isArray(r.tage) && ALLE_TAGE.every((d) => r.tage.map(Number).includes(d));
+export const uezAlsWochentag = uezWochentagRegel;   // la même fonction que le moteur (lib/lohn.js)
+
 /** Die Regel `i` ist falsch angelegt UND noch nicht durch eine spätere ÜZ-Version gleichen Namens abgelöst. */
 export function uezFalschAngelegt(regeln, i) {
   const liste = Array.isArray(regeln) ? regeln : [];

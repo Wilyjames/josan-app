@@ -21,10 +21,15 @@ export function uezEditorVerweigert(vorher, nachher) {
   return falschAktiv(nachher) && !falschAktiv(vorher);
 }
 /** Le passage `vorher` → `nachher`, désamorcé : la même règle, mais décochée si elle devenait une ÜZ fausse active.
- *  Rend `nachher` lui-même (même objet) quand il n'y a rien à désamorcer. */
-export function uezEditorEntschaerfen(vorher, nachher) {
-  return uezEditorVerweigert(vorher, nachher) ? { ...nachher, aktiv: false } : nachher;
+ *  Rend `nachher` lui-même (même objet) quand il n'y a rien à désamorcer. `melden` (facultatif) est appelé UNE fois,
+ *  au désamorçage — le toast « Regel deaktiviert » (M5, condition 5cwn) ; la frappe suivante ne le rappelle pas,
+ *  puisque la règle est alors déjà décochée. */
+export function uezEditorEntschaerfen(vorher, nachher, melden = null) {
+  if (!uezEditorVerweigert(vorher, nachher)) return nachher;
+  if (typeof melden === "function") { try { melden(); } catch { /* le message n'arrête jamais l'écriture */ } }
+  return { ...nachher, aktiv: false };
 }
+export const UEZ_EDITOR_DEAKTIVIERT = "Regel deaktiviert";
 /** La case « Aktiv » est grisée sur une telle règle tant qu'elle est décochée (la décocher reste toujours permis). */
 export function uezAktivGesperrt(r) {
   return lohnEntscheidAn(UEZ_EDITOR_SPERRE_SCHALTER) && !!r && !r.aktiv && uezAlsWochentag(r);
