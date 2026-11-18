@@ -2232,3 +2232,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 00:21Z · Redémarrage machine (~00:13Z) : prune, passe App.jsx 6de3 relancée (7/14). Rouge neuf trouvé : seiten-abdeckung, né dans hf/1127 → ECARTS. Position 1129b : liens-format + seiten-abdeckung = dettes de banc nommées, non bloquantes SI le global de 1b38 ne montre aucun autre rouge neuf. Bloquants : global 1b38, R9 (b) P90 + n124.
 
 - 00:28Z · R9 (b) P90 ÉCHEC = défaut de la RPC mitarbeiter_umbenennen, déjà en prod → DETTE-P90-RPC (ECARTS), non bloquante pour 1129b. Restent : global 1b38 (ASM, ~3 h) + R9 n124.
+
+- 00:33Z · DIAG 9e786ee62d (P90-RPC, clé stammdaten:umbenennen_plan_nachziehen AUS) : NON CONFORME — base 263c sans P90, conflit App.jsx sur 1b38 ; ne règle que le plan (pas wa copié, ni wa_ohne). Demandé : refaire sur 1b38 pour 1129c + banc (b)(c) ou limite nommée.
