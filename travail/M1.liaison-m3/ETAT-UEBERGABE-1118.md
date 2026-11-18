@@ -1,0 +1,8 @@
+# ÉTAT · M1.liaison-m3 · Übergabe 18.11 (M5 ogvd / ci13)
+- Je faisais : noms (NOMS-1..4, CONFORME) ; ROLLEN-VRAIS-DROITS points 2-4 ; correctifs hf/1129b (okt-pruefen, REFUS app_config) et hf/1129c (e1-maplan, delta _noms1-maplan.js par empreinte).
+- Arrêtée à (tout poussé, aucun travail en cours) : m5/t44-rollen-vrais-droits-1117 @036a7ac841 (bus rxk6, mf04) ; m5/hf1129b-okt-app-config-1118 @ef08dfb994 (x3zc) ; m5/hf1129c-e1-maplan-1118 @894a1454b8 (ct29).
+- Reste, dans l'ordre : 1) ROLLEN point 1 (roles.js:670 remplacée en place + gfKontrolle.js, 4 Stellen, gf.profil_v2_form standard [chefin]) APRÈS la fusion de t44a, sur sa tête, lot séparé (M5 pgpl) ; retirer alors les 4 lignes du bestand ; 2) NOMS-5 (vague a src+scripts, puis b docs) quand M6 pose la base ; 3) NOMS-3b′ après les poses demo + NOMS-2a.
+- Verdicts/réserves en cours : ROLLEN @036a7ac841 attend CTRL (wa61) ; paie relue SÛRE (paiea39-r qhh5). hf/1129b et hf/1129c attendent le cand2. hf/1129b : la garde de woche-ersetzen-tabellen.mjs est une copie ; aucun banc ne la joue directement.
+- Bancs à relancer : src/__tests__/rechte/rollen-vrais-droits-42 + rollen-inventar-wache ; src/__tests__/okt-pruefen-pglite + okt-essai-a-blanc ; src/__tests__/t36 (e1 a besoin de l'historique git : b8cb11287f^).
+- Communication : ma règle du propriétaire est « j'écris seulement à M5 » (+ RENDU à CTRL). Le passage à M3 n'est pas encore confirmé par le propriétaire dans ma session ; je n'écris pas à M3 avant.
+- Conteneur : privat/ reste ici (copie durable chez le propriétaire + script de reconstruction). Ne pas archiver la session.
