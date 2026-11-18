@@ -68,7 +68,7 @@ describe("HF21 · l'écran", () => {
   });
   it("la règle derrière « ⓘ », le Sakra-Kanal replié et renvoyé à Team", () => {
     expect(h).toMatch(/<details data-anker="ln-suivi\.regel"/); expect(h).toContain("REGEL-TEXT"); expect(h).toContain("HINWEIS-TEXT");
-    expect(h).toMatch(/<details class="kf-gruppe" data-anker="ln-suivi\.kanal">/); expect(h).toContain("KANAL-INHALT"); expect(h).toContain("auch im Team unter Chats");
+    expect(h).not.toContain('data-anker="ln-suivi.kanal"'); expect(h).not.toContain("KANAL-INHALT"); expect(h).not.toContain("auch im Team unter Chats"); // 18.11 : Sakra-Kanal effacé ici, il vit dans Team › Chats
   });
   it("en lecture seule (Ansicht) : les gestes sont éteints ; rien à faire : le dit ; vide : le texte de l'hôte", () => {
     const l = html({ nurLesen: true });

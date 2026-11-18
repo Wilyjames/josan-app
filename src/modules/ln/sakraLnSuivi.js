@@ -55,7 +55,54 @@ export function suiviTeile(eintraege, nichtMoeglich) {
  *  la boîte du champ est un conteneur ; sous 170 px l'icône s'efface et le calque passe en petit, sur toute la largeur.
  *  Jetons seulement. Injectée par l'écran (<style>), elle ne touche aucun autre champ de date.
  */
-export const SUIVI_STIL = `.ln-suivi-zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1);margin:var(--sp-2) 0}
+export const SUIVI_STIL = `.ln-suivi{display:grid;gap:var(--sp-3);min-width:0;text-align:left}
+.ln-suivi .mx-hero{margin:0}
+.ln-suivi-zurueck{justify-self:start}
+.ln-suivi .mx-sec-h h3{display:flex;align-items:center;gap:var(--sp-2)}
+.ln-suivi .mx-sec-h h3 .mx-i{width:18px;height:18px;color:var(--mx-gold-tief)}
+.ln-suivi .mx-sec-h small{margin-left:auto;font-weight:var(--mx-fw-stark);color:var(--mx-gold-tief)}
+@media (max-width:519px){.maapp .ln-suivi .mx-hst.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ln-suivi-liste{display:grid;gap:var(--sp-2);padding:var(--sp-1) var(--sp-3) var(--sp-3)}
+.ln-suivi-karte{display:grid;gap:var(--sp-3);padding:var(--sp-3);border-radius:var(--mx-r);background:var(--grund);box-shadow:inset 0 0 0 1px var(--linie-weich);border-left:4px solid var(--st-warn)}
+.ln-suivi-karte.ton-r{border-left-color:var(--st-gefahr)}
+.ln-suivi-karte.ton-b{border-left-color:var(--st-info)}
+.ln-suivi-karte.ton-g{border-left-color:var(--st-ok)}
+.ln-suivi-kopf,.ln-suivi-zeile{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.ln-suivi-zeile{flex-wrap:wrap;padding:var(--sp-2) var(--sp-4)}
+.ln-suivi-zeile+.ln-suivi-zeile{border-top:1px solid var(--linie-weich)}
+.ln-suivi-zeilen{padding-bottom:var(--sp-2)}
+.ln-suivi-tx{flex:1;min-width:0;display:grid;gap:2px}
+.ln-suivi-tx b{font-size:var(--mx-fs-lg);font-weight:var(--mx-fw-stark);line-height:1.25}
+.ln-suivi-tx small{color:var(--tx-muted);font-size:var(--mx-fs-sm);line-height:1.35;overflow-wrap:anywhere}
+.ln-suivi-ri{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--st-warn-fl);color:var(--st-warn)}
+.ln-suivi-ri .mx-i{width:19px;height:19px}
+.ln-suivi-ri.ton-r{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.ln-suivi-ri.ton-b{background:var(--mx-info-fl);color:var(--st-info)}
+.ln-suivi-ri.ton-g{background:var(--st-ok-fl);color:var(--st-ok)}
+.ln-suivi-ri.ton-p{background:var(--linie-weich);color:var(--tx-muted)}
+.ln-suivi-ri.gross{width:56px;height:56px;border-radius:18px}
+.ln-suivi-ri.gross .mx-i{width:28px;height:28px}
+.ln-suivi-abl{display:grid;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);border-radius:12px;background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--mx-fs-md)}
+.ln-suivi-abl span{font-weight:var(--fw-text)}
+.ln-suivi-dateien{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.ln-suivi-datei{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0;max-width:100%;padding:var(--sp-2) var(--sp-3);border-radius:12px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);color:var(--mx-gold-tief);font-weight:var(--fw-text);font-size:var(--mx-fs-sm)}
+.ln-suivi-datei .mx-i{flex:none;width:16px;height:16px}
+.ln-suivi-zrb{display:grid;gap:var(--sp-1)}
+.ln-suivi-leise{color:var(--tx-muted);font-size:var(--mx-fs-sm)}
+.ln-suivi-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.ln-suivi-akt .ln-suivi-leise{flex:1 1 100%}
+.ln-suivi .mx-mini .mx-i{width:15px;height:15px}
+.ln-suivi .mx-btn .mx-i{width:20px;height:20px}
+.ln-suivi .mx-btn{white-space:normal;text-align:center}
+.ln-suivi-ok{padding-bottom:var(--sp-3)}
+.ln-suivi-leer{display:grid;justify-items:center;gap:var(--sp-2);padding:var(--sp-6) var(--sp-4);text-align:center}
+.ln-suivi-leer>b{font-size:var(--mx-fs-xl);font-weight:var(--mx-fw-stark)}
+.ln-suivi-leer .empty{color:var(--tx-muted);font-size:var(--mx-fs-md);padding:0;border:0;background:none}
+.ln-suivi-mehr>summary{cursor:pointer;list-style:none;padding-bottom:var(--sp-4)}
+.ln-suivi-mehr>summary::-webkit-details-marker{display:none}
+.ln-suivi-mehr>summary>.mx-i{flex:none;width:18px;height:18px;color:var(--mx-blass);transition:transform .15s}
+.ln-suivi-mehr[open]>summary>.mx-i{transform:rotate(90deg)}
+.ln-suivi-mehr>.mx-lead{padding-bottom:var(--sp-3)}
 .ln-suivi-zr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--sp-1)}
 .ln-suivi-kurz{min-width:0;overflow-wrap:anywhere}
 .ln-suivi-dat{container-type:inline-size;width:100%;min-width:0;box-sizing:border-box}
