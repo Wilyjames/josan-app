@@ -2565,3 +2565,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    - pas de BLOQUE de M3.paie ;
    - après la pose : cmp, COMPTAGE, err24, vitesse +5.
    La preuve ROLLBACK seule ne suffit pas.
+- 12:27Z · M6 12:26Z : la migration 20261117100000 est en prod (effet lu en lecture seule). 69043e5814 est posé au staging à 12:26:38Z. Les 4 triggers trg_17_lohn_monat_* correspondent au dépôt (listen et nachweis existaient déjà, conf2_ds et zuweisung sont neufs). La clé est absente, donc AUS. R9-C est lancé.
+   ln_marke : le geste « supprimer une version » se fait sur le HARNAIS local et non au staging, car la marque est irréversible et touche des règles globales. CTRL ACCEPTE, à trois conditions :
+   (a) le harnais passe par le vrai chemin App.jsx (mitLnMarkeNachLoeschen) avec les 3 versions du staging copiées en fixture ;
+   (b) en AUS, les Stammdaten écrites ont un md5 identique à celui d'avant ; en AN, seule la marque est ajoutée et les Zuschläge restent intacts ;
+   (c) l'écran Stammdaten au staging, en lecture seule, AN contre AUS à 390 et 1280, avec la VITESSE.
+   ist_schritte : M6 tranche par délégation du propriétaire. Pas de droit neuf ; LOHN revoit la clé pour ne faire que ② ; ① reste à la Dispo. CTRL est d'accord. La nouvelle version de la clé sera jugée de nouveau (commit neuf, banc, OUI de M3, carte neuve).
