@@ -25,7 +25,7 @@
 //  refusée rendue comme « aucun ») et du 15e faux vert. L'écran, lui, montre
 //  alors « nicht gemessen » et pas « keine ».
 // ============================================================
-import { clean, namensSchluessel, gleicherName } from "../../lib/format.js";
+import { clean, namensSchluessel, gleicherName } from "../../lib/format.js"; import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
 import { istAbweichung } from "../durchfuehrung/differenz.js";
 import { durchMeta } from "../durchfuehrung/logic.js";
 // Le fil de Klärung existe déjà et il a SA clé de référence. On l'importe au
@@ -96,10 +96,21 @@ export const SICHT_REGEL = {
     titel: "Zeiterfassung — Leistungsnachweis", zweck: "Was der Nachweis noch braucht" },
   lohn: { kanal: "lohn", nurHeute: false, nurEigenesTeam: false,
     titel: "Zeiterfassung — Lohn", zweck: "Was vor dem Abschluss noch offen ist" },
-  sakra: { kanal: "sakra", nurHeute: true, nurEigenesTeam: true,
+  sakra: { kanal: "sakra", nurHeute: true, nurEigenesTeam: true, abrechnungKnapp: true,   // 18.11.2026 (Inhaber, option 2) : sous lohn:sakra_abrechnung_knapp_1118, les heures oui, le reste du décompte non
     titel: "Zeiterfassung — mein Team", zweck: "Wer heute da ist" },
 };
 export const sichtRegel = (s) => SICHT_REGEL[clean(s)] || SICHT_REGEL.durchfuehrung;
+
+// 18.11.2026 · DÉCISION DU PROPRIÉTAIRE (option 2, via M6) : dans la colonne « Abrechnung (Lohn-Manager) », le Sakra GARDE
+// le Vorschlag et les heures (minutes retenues, écart en heures) et NE VOIT PLUS le texte libre, la catégorie, le motif
+// 8-h-Minimum, le nom du décompteur, l'heure, la version, le nom du Beleg ni le motif du Nachtrag. Écran seulement :
+// le serveur ne change pas. Clé lohn:sakra_abrechnung_knapp_1118 — AUS = toutes les vues comme aujourd'hui.
+export const SAKRA_ABRECHNUNG_KNAPP_SCHALTER = "lohn:sakra_abrechnung_knapp_1118";
+/** `true` si la vue montre le détail du décompte (texte, catégorie, motifs, auteur, Beleg) ; `false` = les heures seules. */
+export function abrechnungDetailsZeigen(sicht) {
+  if (!sichtRegel(sicht).abrechnungKnapp) return true;
+  return !lohnEntscheidAn(SAKRA_ABRECHNUNG_KNAPP_SCHALTER);
+}
 
 export const SAKRA_OHNE_TEAM =
   "Ohne bekanntes Team zeigt diese Ansicht nichts — die Zuordnung zur Baustelle fehlt";

@@ -55,7 +55,7 @@ import { zeitbefundRepository } from "../repository.js";
 import { KORREKTUR_KATEGORIEN, PRAESENZ_STATUS, ZEITBEFUND_QK,
   praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT, IST_DAUER_NULL, BEFUND_IN_DER_ZUKUNFT } from "../logic.js";
 import {
-  sichtRegel, sichtHindernis, zeilenAus, filtern, zaehler, filterWerte,
+  sichtRegel, sichtHindernis, abrechnungDetailsZeigen, zeilenAus, filtern, zaehler, filterWerte,
   gruppieren, flachAusGruppen, FILTER_MARKEN, zellId, tastenZiel,
   historieVon, abschlussHindernis, abschlussSperrGrund,
   fuerNachweis, fuerLnwVorbereitung, satzFuer,
@@ -1221,7 +1221,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
           darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
           darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={eigeneRolle}
           onAbrechnen={onAbrechnen} onAbrechnungZurueck={onAbrechnungZurueck}
-          onGesehen={onGesehen} nachtrag={nachtrag} />
+          onGesehen={onGesehen} nachtrag={nachtrag} details={abrechnungDetailsZeigen(sicht)} />
       </td>
       {/* LE STATUT SE LIT DANS SA PASTILLE. Le contrôle à côté ne porte aucune
           couleur d'état : charte 4B.6, [[faux-vert-picto-du-bouton]]. */}
@@ -1402,7 +1402,7 @@ const ROLLE_WORT = {
 
 function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   darfSehen, refusSehen, eigeneRolle, onAbrechnen, onAbrechnungZurueck, onGesehen,
-  nachtrag = null }) {
+  nachtrag = null, details = true }) {
   const d = z.doppel || null;
   // 27.10.2026 — Inhaber-QCM : l'euro d'une personne (ici l'écart du jour,
   // minutes × Grundlohn) ne se lit que par master / chefin / lohn. Les autres
@@ -1540,7 +1540,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
         </div>
       ) : null}
 
-      {abr ? (
+      {abr && details ? (   /* 18.11.2026 (Inhaber, option 2) : `details` faux = vue Sakra sous lohn:sakra_abrechnung_knapp_1118 — les heures restent, le détail du décompte non */
         <div className="ze-abr-grund" data-anker="ze-abr-grund">
           <span className="wchip slate ze-chip">{tt(abr.label || "Sonstiges")}</span>
           <span className="ze-abr-text">{abr.text}</span>{abr.mindestGrund ? <span className="ze-abr-q" data-anker="ze-abr-mindest-grund">{tt("8-h-Minimum")}: {abr.mindestGrund}</span> : null}
