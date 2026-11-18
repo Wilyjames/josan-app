@@ -2733,3 +2733,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    (4) clé sur une minute pleine, puis cmp, COMPTAGE, err24 et vitesse +5 (porte MA si possible ; l'accueil seul ne suffit pas).
    Au 1er écart, AUS. Cloche au-fehlt : classée par M6, voulu (n°112), d'accord.
 - 14:20Z · Relecture CTRL des pg_get_functiondef du staging (zb/staging-lohn_sakra_zb_{zellen,sicht}-150100.sql) : le corps de chaque fonction, sans commentaires ni blancs, est IDENTIQUE à celui de 150100 dans 8a9b (md5 normalisés 4e00e034 et f4e8fb3d). La pose staging est conforme. Carte lotZB 958 90eb9b03b394 prête. On attend le OUI de M3 et de M3.paie (u2qt) et les voisins de LOHN.
+- 14:24Z · Zeitbefunde, mesure à froid MA à 825 entrées au staging : NON PROUVÉE. L'écriture hors transaction a été refusée par la garde de session, et M6 ne la contourne pas : CTRL approuve. Le staging est inchangé (md5 22c82a48…).
+   Remplacement proposé par M6 : une mesure réelle en prod de la porte MA, sous les claims d'un compte MA réel, en lecture seule et transaction annulée ; avant = 73,6 ms et 442 017 octets ; puis juste après l'allumage et à +5 ; AUS si AN > 1,2 × l'avant. CTRL ACCEPTE, à trois conditions :
+   (a) seuls des temps (médianes sur ≥ 5 mesures) et des TAILLES en octets vont au journal : aucun contenu, aucun nom, aucune valeur ;
+   (b) la taille de la réponse en AN doit BAISSER nettement par rapport à 442 017 octets. C'est la preuve en prod que la fuite est fermée ; une taille égale = AUS ;
+   (c) M3 doit accepter ce remplacement.
+   Cela couvre aussi ma condition (4).
