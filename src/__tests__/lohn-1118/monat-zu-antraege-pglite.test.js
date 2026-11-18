@@ -11,6 +11,7 @@ const MIG = "20261118160000_lohn_monat_zu_antraege.sql";
 const AN = "state:antraege", SCHALTER = "lohn:monat_zu_antraege_1118";
 const ROLLEN = [...DROLES, "ma"];
 const NAME = "Bert Beispiel";
+const DEL = "2026-11-05T08:00:00.000Z";
 const ant = (id, typ, status, von, bis, o = {}) => ({ id, name: NAME, typ, status, von, bis, eingereichtAm: "2026-10-01T08:00:00.000Z", ...o });
 const U_OKT = (s, o) => ant("a-okt", "urlaub", s, "2026-10-12", "2026-10-14", o);
 const U_NOV = (s, o) => ant("a-nov", "urlaub", s, "2026-11-16", "2026-11-18", o);
@@ -32,11 +33,28 @@ const FAELLE = {
   "Urlaub Okt : genehmigt, nur Kommentar": [[U_OKT("genehmigt")], [U_OKT("genehmigt", { kommentar: "erfunden" })]],
   "Urlaub Okt : genehmigt, identisch neu geschrieben": [[U_OKT("genehmigt")], [U_OKT("genehmigt")]],
   "Gespräch Okt : genehmigt (kein Abwesenheitstyp)": [[], [ant("g-okt", "gespraech", "genehmigt", "2026-10-12", "")]],
+  // M3.paie (bus 4fqi) : le tuple de paie entier — un cas par trou
+  "T1 Urlaub Okt : genehmigt → Papierkorb (deletedAt gesetzt)": [[U_OKT("genehmigt")], [U_OKT("genehmigt", { deletedAt: DEL })]],
+  "T1 Urlaub Okt : aus dem Papierkorb zurück (deletedAt entfernt)": [[U_OKT("genehmigt", { deletedAt: DEL })], [U_OKT("genehmigt")]],
+  "T2 Urlaub Okt : art bezahlt → unbezahlt": [[U_OKT("genehmigt")], [U_OKT("genehmigt", { art: "unbezahlt" })]],
+  "T3 Krank Okt : AU nachgereicht (fileId, auVorhanden)": [[K_OKT("genehmigt")], [{ ...K_OKT("genehmigt"), fileId: "f-erfunden-1", auVorhanden: true }]],
+  "T4 Urlaub Okt : name geändert": [[U_OKT("genehmigt")], [U_OKT("genehmigt", { name: "Bert Beispiel-Erfunden" })]],
+  "T5 Urlaub Okt ohne id : genehmigt neu": [[], [{ ...U_OKT("genehmigt"), id: undefined }]],
+  "T5 Urlaub Okt ohne id : genehmigt entfernt": [[{ ...U_OKT("genehmigt"), id: undefined }], []],
+  "T1 Urlaub Okt : schon im Papierkorb, Kommentar": [[U_OKT("genehmigt", { deletedAt: DEL })], [U_OKT("genehmigt", { deletedAt: DEL, kommentar: "erfunden" })]],
+  "T3 Urlaub Okt eingereicht : Datei angehängt": [[U_OKT("eingereicht")], [U_OKT("eingereicht", { fileId: "f-erfunden-2" })]],
+  "T5 Urlaub Okt ohne id : identisch neu geschrieben": [[{ ...U_OKT("genehmigt"), id: undefined }], [{ ...U_OKT("genehmigt"), id: undefined }]],
+  "Urlaub Okt : genehmigt, null statt fehlend (art: null)": [[U_OKT("genehmigt")], [U_OKT("genehmigt", { art: null })]],
 };
 const ZU = new Set(["Urlaub Okt : eingereicht → genehmigt", "Krank Okt : sofort genehmigt (neu)", "Urlaub Okt : genehmigt → storniert",
   "Urlaub Okt : genehmigt, nach November verschoben", "Urlaub Nov : genehmigt, nach Oktober verschoben", "Urlaub Okt : genehmigt, Eintrag entfernt",
-  "Urlaub Okt : genehmigt → Krank", "Urlaub 30.10–02.11 : genehmigt (Monatswechsel)"]);
+  "Urlaub Okt : genehmigt → Krank", "Urlaub 30.10–02.11 : genehmigt (Monatswechsel)",
+  "T1 Urlaub Okt : genehmigt → Papierkorb (deletedAt gesetzt)", "T1 Urlaub Okt : aus dem Papierkorb zurück (deletedAt entfernt)",
+  "T2 Urlaub Okt : art bezahlt → unbezahlt", "T3 Krank Okt : AU nachgereicht (fileId, auVorhanden)", "T4 Urlaub Okt : name geändert",
+  "T5 Urlaub Okt ohne id : genehmigt neu", "T5 Urlaub Okt ohne id : genehmigt entfernt"]);
 
+// Mesuré : le retrait d'un Antrag AVEC id est refusé aujourd'hui à tous (P0001 Listen-Wache) ; le jugement de la garde est prouvé à part.
+const OHNE_SCHREIBER = ["Urlaub Okt : genehmigt, Eintrag entfernt"];
 let alt, neu;
 async function decor(db) {
   await db.query("insert into public.app_state (key, value, version) values ('state:monatsabschluss', $1, 1) on conflict (key) do update set value = excluded.value",
@@ -74,15 +92,15 @@ describe("mois clos · absences (state:antraege) fermées au serveur (lohn:monat
     for (const w of ROLLEN) { const m = await matrix(alt, w); if (["Urlaub Okt : eingereicht → genehmigt", "Urlaub Okt : genehmigt → storniert", "Krank Okt : sofort genehmigt (neu)"].every((k) => m[k] === "ok")) schreibend.push(w); }
     expect(schreibend.length).toBeGreaterThan(0);
   });
-  it("AUS (défaut) : identique à aujourd'hui, 16 profils × 15 cas", async () => {
+  it("AUS (défaut) : identique à aujourd'hui, 16 profils × tous les cas", async () => {
     for (const w of ROLLEN) expect(await matrix(neu, w), w).toEqual(await matrix(alt, w));
   });
   it("AN : chaque écrivain d'aujourd'hui — absence genehmigt touchant un mois clos → 42501 ; novembre, demande, refus, commentaire, identique, Gespräch → passe", async () => {
     await schalter(neu, true);
     try {
-      let geprueft = 0;
+      let geprueft = 0; const pro = {};
       for (const w of ROLLEN) {
-        const an = await matrix(neu, w), aus = await matrix(alt, w);
+        const an = await matrix(neu, w), aus = await matrix(alt, w); pro[w] = an;
         for (const k of Object.keys(FAELLE)) {
           if (aus[k] !== "ok") { expect(an[k], `${w} · ${k}`).toBe(aus[k]); continue; }   // ce qu'une autre garde refuse déjà reste refusé
           expect(an[k], `${w} · ${k}`).toBe(ZU.has(k) ? "42501" : "ok");
@@ -90,7 +108,28 @@ describe("mois clos · absences (state:antraege) fermées au serveur (lohn:monat
         }
       }
       expect(geprueft).toBeGreaterThan(0);
+      const ohneSchreiber = [...ZU].filter((k) => !ROLLEN.some((w) => pro[w] && pro[w][k] === "42501"));
+      expect(ohneSchreiber).toEqual(OHNE_SCHREIBER);
     } finally { await schalter(neu, false); }
+  });
+  it("AN : le retrait d'un Antrag genehmigt (avec id) d'un mois clos est jugé aussi — Listen-Wache coupée le temps du cas (transaction annulée)", async () => {
+    const o = {};
+    for (const an of [false, true]) {
+      await schalter(neu, an);
+      await neu.exec("begin");
+      try {
+        await neu.exec("alter table public.app_state disable trigger trg_19_app_state_listen_wache");
+        await neu.query("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [AN, JSON.stringify([U_OKT("genehmigt"), U_NOV("genehmigt")])]);
+        for (const [k, wert] of [["Okt entfernt", [U_NOV("genehmigt")]], ["Nov entfernt", [U_OKT("genehmigt")]]]) {
+          o[`${an ? "AN" : "AUS"} ${k}`] = await als(neu, "master", async () => {
+            await neu.exec("savepoint s");
+            try { await neu.query("update public.app_state set value = $1 where key = $2", [JSON.stringify(wert), AN]); await neu.exec("rollback to savepoint s"); return "ok"; }
+            catch (e) { await neu.exec("rollback to savepoint s"); return e.code; }
+          });
+        }
+      } finally { await neu.exec("rollback"); await schalter(neu, false); }
+    }
+    expect(o).toEqual({ "AUS Okt entfernt": "ok", "AUS Nov entfernt": "ok", "AN Okt entfernt": "42501", "AN Nov entfernt": "ok" });
   });
   it("AN : le refus NOMME le mois clos (texte de l'écran) ; demo:state:antraege juge le mois clos du monde démo", async () => {
     await schalter(neu, true);
@@ -132,10 +171,18 @@ describe("mois clos · absences (state:antraege) fermées au serveur (lohn:monat
       } finally { await neu.exec("rollback"); }
     } finally { await schalter(neu, false); }
   });
-  it("AN : une valeur illisible n'est pas jugée ici (les autres gardes en jugent) ; une date illisible ne bloque pas", async () => {
+  it("AN : une valeur illisible n'est pas jugée ici (les autres gardes en jugent) ; une date illisible ou impossible (2026-02-30) ne bloque pas", async () => {
     await schalter(neu, true);
     try {
       expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "irgendwann", "")])).toBe(await schreibe(alt, "master", [], [ant("x", "urlaub", "genehmigt", "irgendwann", "")]));
+      // CTRL ewma (18.11 19:43Z) : une date au BON FORMAT mais IMPOSSIBLE ne bloque pas non plus (avant : 22008 sous AN)
+      for (const [von, bis] of [["2026-02-30", ""], ["2026-13-01", ""], ["2026-11-31", "2026-12-02"], ["2026-10-12", "2026-02-30"]]) {
+        for (const [start, wert] of [[[], [ant("x", "urlaub", "genehmigt", von, bis)]], [[ant("x", "krank", "genehmigt", von, bis)], [ant("x", "krank", "storniert", von, bis)]]]) {
+          const an = await schreibe(neu, "master", start, wert), aus = await schreibe(alt, "master", start, wert);
+          expect(an, `${von}..${bis}`).toBe(aus);
+          expect(an, `${von}..${bis}`).not.toBe("22008");
+        }
+      }
     } finally { await schalter(neu, false); }
   });
   it("la migration est additive et rejouable : jouée deux fois, même résultat ; aucun DELETE ; sonde réalignée", async () => {
