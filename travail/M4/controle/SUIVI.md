@@ -2389,3 +2389,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 05:09Z · cmp CTRL : monat_liste_lueckenlos (05:08:59Z) = 928 5c7ce0de4f48 IDENTIQUE. **Réf. prod = 928 5c7ce0de4f48.**
 
 - 05:13Z · statistik:nachtrag_periode (T44 PN-18, affichage seul, pas un refus) : carte NEUVE prod-attendu-np-0513-nachtragperiode-CTRL.json, base 928 5c7ce0de4f48 → 929 md5 931bfb6d0aae. OK CTRL si la R9 réelle (M6) est PASS. Lecteur client présent (StatistikBereich + nachtragPeriode.js).
+- 05:21Z · Tri du balayage CLES-NON-ALLUMEES : voir journal-allumage/TRI-BALAYAGE-0521-CTRL.md (lot A 942 e549faf33543 ; lot B 6 cartes ; lot C à M5 ; zf_mineurs + responsive_gesamt restent aus).
