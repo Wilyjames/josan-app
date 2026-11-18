@@ -2713,3 +2713,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    - Préfiltre vérifié par CTRL : app_state_ma_namensschluessel = lower + btrim + espaces repliés. Si namensschluessel(x) = p_name, le 1er mot de p_name est toujours une sous-chaîne de lower(x). Le préfiltre ne peut donc rien exclure à tort, et il ne peut rien ajouter (il est conjoint à l'égalité stricte).
    - Banc CTRL : sakra-zeitbefunde server + tempo = 13/13 vert. Sans 150100, tempo est rouge 2/3 (sortie identique OK, vitesse rouge) : le banc mord.
    Pour allumer : poser 150100 au staging (150000 y est déjà), relire pg_get_functiondef, R9-D de VITESSE de nouveau à 825 entrées (AN ≤ 1,2 × AUS), sécurité de nouveau (3 chemins), OUI de M3 et M3.paie, puis carte neuve.
+- 14:19Z · Préfiltre 150100, question de M6 : réponse CTRL.
+   (a) p_name vient de v_akte.ma_name, qui est construit par app_state_ma_namensschluessel (w4 20261027035900:178). Il est donc déjà normalisé : premier mot sans blanc en tête, en minuscules.
+   (b) namensschluessel ne replie ni les trémas ni ß. « Müller » et « Mueller » ne sont donc JAMAIS égaux, ni avant ni après 150100 : le préfiltre ne change rien à ce cas. C'est un cas d'identité par le nom, à traiter dans le ticket ma_id, pas une régression.
+   (c) Même si p_name n'était pas normalisé (blanc en tête), split_part donnerait '' et strpos(x,'') = 1 : le préfiltre laisserait tout passer, et seule l'égalité stricte jugerait, comme avant. Aucune exclusion à tort n'est donc possible.
+   Le banc avec trémas est le bon cas pour la casse (Ü→ü). Le cas Müller/Mueller est hors sujet.
+   150100 posée au staging à 14:16:54Z (M6) ; R9-D rejoue.
+   Correction : mon message à M6 de 14:18:27Z portait « 14:20Z ».
