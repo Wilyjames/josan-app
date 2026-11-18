@@ -2786,3 +2786,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Limite notée : le staging est presque vide, l'effet AN n'y est pas visible. Au 1er décompte réel d'une Teilzeit, M3 compare (réserve déjà inscrite).
    → UR CLOS pour la vitesse.
    Correction : mon message à M6 de 15:19:22Z portait « 15:16Z ».
+- 15:32Z · LOHN cf82d43dca (garde mois clos, sur 45c925b74c → 76b6) : CONFORME. C'est la tête pour le train : elle remplace 76b6. 0 trailer.
+   - 45c9 : migration NEUVE 20261118140600, un seul perform dokumente_probe_wachen_angleichen(), protégé par to_regprocedure. C'est le même geste que p49, e3, c15 et une dizaine de migrations antérieures. Aucune garde, aucun droit, aucune donnée. 140000 et 140500 ne sont pas touchées.
+   - cf82 : bancs seuls, AJOUTS uniquement. Le compteur app_state passe de 110 à 111 avec trg_17_lohn_monat_conf2_ds nommé et vérifié par son nom ; aucune assertion retirée ; une entrée ETAT-CIBLE pour la clé.
+   Banc CTRL : 12 fichiers (wache-sonden-t26, aus-01, c-eventlog, w4-reihenfolge, lohn-1117 monat-zu, etc.) = 120/120 vert.
+   Au staging, 140000 et 140500 sont déjà posées : 140600 doit y être posée AVANT le R9 écran (la sonde du staging est aujourd'hui désalignée). En prod, l'ordre sera 140000, 140500 puis 140600, au registre.
+   Pour la prod : le refus vu à l'écran, une demande qui reste offen (M3), les voisins (faits ici pour les structurels), le OUI de M3 sur cf82, puis une carte neuve.
