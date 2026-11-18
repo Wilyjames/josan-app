@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-18T11:04:45.946Z",
+ "erzeugtAm": "2026-11-18T11:30:37.977Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -5466,7 +5466,7 @@
    {
     "anker": "team.ma.gruppe",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 24
+    "zeile": 28
    },
    {
     "anker": "team.ma.gruppe.ansicht",
@@ -5476,27 +5476,27 @@
    {
     "anker": "team.ma.gruppe.antworten",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 60
+    "zeile": 64
    },
    {
     "anker": "team.ma.gruppe.bild",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 27
+    "zeile": 31
    },
    {
     "anker": "team.ma.gruppe.schreiben",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 73
+    "zeile": 77
    },
    {
     "anker": "team.ma.gruppe.zitat",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 42
+    "zeile": 46
    },
    {
     "anker": "team.ma.gruppe.zitat.band",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 71
+    "zeile": 75
    },
    {
     "anker": "team.ma.kopf",
@@ -9948,7 +9948,7 @@
    {
     "anker": "team.ma.gruppe",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 24
+    "zeile": 28
    },
    {
     "anker": "team.ma.gruppe.ansicht",
@@ -9958,27 +9958,27 @@
    {
     "anker": "team.ma.gruppe.antworten",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 60
+    "zeile": 64
    },
    {
     "anker": "team.ma.gruppe.bild",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 27
+    "zeile": 31
    },
    {
     "anker": "team.ma.gruppe.schreiben",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 73
+    "zeile": 77
    },
    {
     "anker": "team.ma.gruppe.zitat",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 42
+    "zeile": 46
    },
    {
     "anker": "team.ma.gruppe.zitat.band",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 71
+    "zeile": 75
    },
    {
     "anker": "team.ma.kanaele",
@@ -32634,7 +32634,7 @@
    {
     "anker": "team.ma.gruppe",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 24
+    "zeile": 28
    },
    {
     "anker": "team.ma.gruppe.ansicht",
@@ -32644,27 +32644,27 @@
    {
     "anker": "team.ma.gruppe.antworten",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 60
+    "zeile": 64
    },
    {
     "anker": "team.ma.gruppe.bild",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 27
+    "zeile": 31
    },
    {
     "anker": "team.ma.gruppe.schreiben",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 73
+    "zeile": 77
    },
    {
     "anker": "team.ma.gruppe.zitat",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 42
+    "zeile": 46
    },
    {
     "anker": "team.ma.gruppe.zitat.band",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
-    "zeile": 71
+    "zeile": 75
    },
    {
     "anker": "team.ma.kanaele",
