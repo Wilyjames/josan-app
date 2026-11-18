@@ -1,2 +1,3 @@
 10:39:00Z C0-01 lohn:klaerung_monat_real an (décision M6 sur ordre propriétaire 10:27Z, M5 OUI qgy1, CTRL OK). Carte 951 md5 80bb6fca7908, cmp IDENTIQUE. err24 0,1 h : 0.
 10:40:00Z C0-02 rueck:sperre_alle_schichten an. Carte 952 md5 c45048167da8, cmp IDENTIQUE. err24 0,1 h : 0. Vitesse +5 min à 10:45Z.
+ÉCART : CTRL avait demandé à 10:36Z de classer les 9 lignes err24 avant C01/C02. Le message est arrivé à M6 à 10:40:33Z, après les poses. Classement fait à 10:43Z : 9 lignes auth de niveau info (connexions, token_revoked, 1 lien mail expiré à 09:07Z), aucune après 10:32:25Z. Rien à défaire.
