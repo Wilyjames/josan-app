@@ -98,3 +98,13 @@ intacte (parcours-016 / preuves-1111 `postfach-start-kw` ③ : dépendent de la 
 - Volume du plan : `allEinsaetze` sur 19 semaines = 0,7 ms (65 kB), 3,2 ms (257 kB), 5,5 ms (769 kB) ; prod = 96 kB.
 - Invalidation « globale toutes les 15 s » : App.jsx:1796 n'est prise que pour `tout` ; le tic des 2 min et
   visibilitychange passent par versionsTout (clés changées seulement ; passe complète toutes les 30 min).
+
+### Lot 3 — la marque dès la première lecture (clé NEUVE `perf:ma_katalog_marke_sofort`, AUS par défaut), SANS migration
+Mesure prod (M6) : `dokumente_ketten_der_ids` 1 974 ms en moyenne, max 7 954 ms. Cause client : la 1re lecture passe par les
+portes d'avant (sans marque) → les chaînes ne sont pas gardées → la 2e lecture les RELIT. Les portes `…_seit(null)`
+(20261111106000) rendent déjà « réponse d'avant || {marke} » : allumé, la 1re lecture les appelle tout de suite
+(`src/lib/dokument/maKatalogSeit.js`, `sofortHolen`, une ligne remplacée + un bloc au pied du fichier).
+Avant / après (banc `src/__tests__/lenteur-1118/ma-katalog-marke-sofort.test.js`, 9/9) — deux lectures de suite, Mitarbeiter :
+éteint = 5 appels dont 2 × dokumente_ketten_der_ids ; allumé = 4 appels dont 1 × dokumente_ketten_der_ids (≈ −2 s en prod
+par chargement). Même réponse (comparée à la référence éteinte) ; écriture serveur, autres racines, autre compte, porte
+absente, porte en 5xx : couverts. Banc d'origine lot-f (ma-katalog-seit) vert sans y toucher ; 9 bancs voisins, 76 verts.
