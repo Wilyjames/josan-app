@@ -2303,3 +2303,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:51Z · Banc large 1b38+FA (EXIT 124 : timeout à 1700 s, résultat partiel). Rouges : audit-gesten, liens-format ⑤, okt-pruefen, seiten-abdeckung, phasec f1/u3 (hérités de 6dec), plus UN neuf : praefixliste-faellt-nicht-hinter-dem-code-zurueck (clé localStorage calculée de faTelefon.js non inscrite ; vert sur 1b38 seul). 1129b2 1fd40fb775 CONFORME, avec ce rouge corrigé en avant par PROJ. DIAG 59f5 proposé avec 1129b2.
 
 - 02:51Z · G3 FINI à 02:45:02Z (M6). cmp CTRL des 10 cartes G3-01…10 = toutes IDENTIQUES. **Réf. prod = 915 c46f615882dc.** Lot 1 de 1129b (918 38053a6300a5) : OK déjà donné.
+
+- 02:55Z · Lot 1 de 1129b posé à 02:46:00Z. cmp CTRL = 918 IDENTIQUE. **Réf. prod = 918 38053a6300a5.** Paie 5 : OK écrit pour P1 abzug_verfuegbar_alles → 919 0a3a89775f83 et P2 ln_versionen_uez_schutz → 920 d246c810b918.
+- LOHN 11ac1def71 (lohn:uez_wochentag_sperre_1118, AUS ; base c046, 1 commit) et DIAG e4f8f8fa42 (Tank ghost, CSS seul, .mx-tkh) : CONFORMES. Cherry-pick sur 1b38 sans conflit. lohn-1117 + bancs lohn.js/echtzeitKarte/Tank/design + praefixliste : 159 fichiers, 1984 verts. Exclus 0, trailers 0. Note : z-sa est déjà aktiv=false, donc la clé est un filet si quelqu'un la rallume.
