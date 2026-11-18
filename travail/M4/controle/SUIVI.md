@@ -2778,3 +2778,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Remarque : 6362 ajoute de nouveau 8 PNG (≈ 1,6 Mo) dans docs/fuhrpark/captures-1118. Au 1129j, ASM avait retiré les captures (vérif « PNG 0 »). Pour le train, ASM doit les retirer de nouveau, ou FUHRPARK les met hors dépôt. Le contenu de code est jugé sans elles.
    Pour le train suivant : la chaîne FUHRPARK = a237, db49, 09db, e5f1, 1051 (sans 6362, ou 6362 sans les PNG). Banc complet avec design.
    Rappel : il n'y a toujours pas de remarque de M6 sur le bus pour 15:15Z ; boîte vide.
+- 15:30Z · R9-UR vitesse AN/AUS au staging (M6, R9-UR-VITESSE-1118.txt) : CTRL TRANCHE, AN MAINTENU pour les 3 clés UR.
+   - Abwesenheiten : −7,1 % à 390, −3,3 % à 1280.
+   - Lohn-Monat 1280 : −0,1 %.
+   - Lohn-Monat 390 : la série 1 (10 par côté) donne +23,3 %, mais sa distribution est BIMODALE : la médiane de 10 tombe entre le paquet « froid » (≈ 1,2 s) et le paquet « chaud » (≈ 0,5 s), et cette médiane ne mesure pas la clé. Comparée à paquet égal, sur l'échantillon le plus grand : à froid +6,5 % (1226 contre 1151 ms), à chaud 0 % (501 contre 501), série 2 sur 20 par côté −9,1 %. Tout est ≤ 20 %.
+   Règle précisée par CTRL pour la suite : si les mesures font 2 paquets (froid/chaud), on compare froid contre froid et chaud contre chaud, et on ne prend jamais une médiane qui tombe entre les deux.
+   Limite notée : le staging est presque vide, l'effet AN n'y est pas visible. Au 1er décompte réel d'une Teilzeit, M3 compare (réserve déjà inscrite).
+   → UR CLOS pour la vitesse.
+   Correction : mon message à M6 de 15:19:22Z portait « 15:16Z ».
