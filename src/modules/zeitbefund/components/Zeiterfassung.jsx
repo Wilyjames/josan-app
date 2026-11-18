@@ -77,7 +77,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern, minutenAmTag, minutenGrenzeText } from "../abrechnung.js";
 import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN, KRANKMELDUNG_NICHT_ANGELEGT } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
-import { sakraRolleKnoepfeAn, rolleKnoepfeVerstecken } from "../sakraRolleKnoepfe.js";   /* 18.11 (propriétaire via M6) : fiche du Sakra, ce que le rôle ferme se masque, clé AUS */ import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
+import { sakraRolleKnoepfeAn, rolleKnoepfeVerstecken, durchfuehrungLesen } from "../sakraRolleKnoepfe.js";   /* 18.11 (propriétaire via M6) : fiche du Sakra, ce que le rôle ferme se masque, clé AUS */ import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
 import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js";
 import { zfMineursAn } from "../zfMineurs.js";   // T41 · P1 P17 (ZF-m3)
 import IstOhnePerson from "./IstOhnePerson.jsx";   // T41 · P1 P18 · D6 (14.11) : « Stunden ohne Person », sous read_from zeit:ist_person_zuordnen (AUS)
@@ -169,7 +169,7 @@ export default function Zeiterfassung({
   // pour pouvoir le DIRE avant le clic plutôt qu'après.
   const rolleFehler = abrechnungRolleFehler(drole);
   const darfAbrechnen = darf && !rolleFehler;
-  const refusAbrechnen = !darf ? refus : (rolleFehler ? tt(rolleFehler) : ""); const rolleAus = rolleKnoepfeVerstecken(sicht, sakraRolleKnoepfeAn());   // ze:sakra_rolle_knoepfe_aus
+  const refusAbrechnen = !darf ? refus : (rolleFehler ? tt(rolleFehler) : ""); const rolleAus = rolleKnoepfeVerstecken(sicht, sakraRolleKnoepfeAn(), maSitzung);   // ze:sakra_rolle_knoepfe_aus — seulement le refus du RÔLE (session Mitarbeiter), jamais une Sperre
   const blickFehler = blickRolleFehler(drole);
   const darfSehen = !blickFehler;
   const refusSehen = blickFehler ? tt(blickFehler) : "";
@@ -828,7 +828,7 @@ export default function Zeiterfassung({
             title={wo("lnw") ? tt(wo("lnw"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
             onClick={() => exportieren("lnw")}>{tt("An die LNW-Vorbereitung")}</button>}
-          {!(rolleAus && (!onMonatAbschliessen || !darf)) && <button type="button" className="btn-prim" data-anker="ze-abschluss"
+          {!rolleAus && <button type="button" className="btn-prim" data-anker="ze-abschluss"
             disabled={!!abschlussSperre} title={abschlussSperre}
             onClick={abschliessen}>{tt("Monat abschließen")}</button>}<IstOhnePerson drole={drole} toast={toast} />
         </div>
@@ -980,7 +980,7 @@ export default function Zeiterfassung({
                 <div className="ze-kasten" data-anker="ze-kasten">
                   <div className="ze-kasten-kopf">
                     <span className="ze-kasten-tag">{k.tag ? berlinDatum(k.tag) : tt("ohne Datum")}</span>
-                    {!(rolleAus && !darf) && <div className="ze-kasten-akt">
+                    {!rolleAus && <div className="ze-kasten-akt">
                       <button type="button" className="btn-ghost" data-anker="ze-alle-anwesend"
                         disabled={!darf || !k.kasten || laeuft || !!kastenZu(k)}
                         title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : !k.kasten
@@ -1054,7 +1054,7 @@ export default function Zeiterfassung({
       {/* LES ACTIONS AU POUCE. Sous 430 px, `.aktionen-unten` devient une
           colonne collante en bas : la pile d'annulation de la session est là
           où le pouce se trouve, pas en haut de page. */}
-      {!(rolleAus && !darf) && <div className="aktionen-unten ze-unten" data-anker="ze-unten">
+      {!rolleAus && <div className="aktionen-unten ze-unten" data-anker="ze-unten">
         <button type="button" className="btn-ghost" data-anker="ze-abwesenheit"
           disabled={!darf || laeuft}
           title={!darf ? refus : ""}
@@ -1198,7 +1198,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
               : "";
             // Un seul nom pour le motif : la forme de la maison veut un title
             // de contrôle qui soit un identifiant, et qui vaille "" sans refus.
-            const freigabeTitel = sperrGrund || grund; if (rolleAus && !darf) return null;
+            const freigabeTitel = sperrGrund || grund; if (rolleAus) return frei ? <span className="wchip green ze-chip" data-anker="ze-ist-frei-lesen">{"✓ " + tt("Freigegeben")}</span> : null;   /* la VALEUR reste, le geste part */
             return (
               <button type="button" className={"btn-ghost ze-mini" + (frei ? " ze-frei" : "")}
                 data-anker="ze-ist-freigeben"
@@ -1275,14 +1275,14 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
         </span>
         <div className="ze-zeit" data-zelle={zid("durchfuehrung")} tabIndex={0}
           onFocus={() => setZelle(zid("durchfuehrung"))}>
-          {!(rolleAus && !darf) && <JosanWahl className="inp ze-inp" value={z.durchfuehrung.status}
+          {rolleAus ? <span className="ze-durch-lesen" data-anker="ze-durch-lesen">{durchfuehrungLesen(z.durchfuehrung, tt)}</span> : <JosanWahl className="inp ze-inp" value={z.durchfuehrung.status}
             aria-label={tt("Durchführung")} data-anker="ze-durch-wahl"
             disabled={!!sperrGrund || laeuft} title={sperrGrund}
             onChange={(e) => onDurchfuehrung(z, e.target.value, z.durchfuehrung.grundId)}>
             {DURCH_STATUS.map((s) =>
               <option key={s} value={s}>{tt(durchMeta(s).label)}</option>)}
           </JosanWahl>}
-          {z.durchfuehrung.status === "nicht_durchgefuehrt" && !(rolleAus && !darf) ? (
+          {z.durchfuehrung.status === "nicht_durchgefuehrt" && !rolleAus ? (
             <JosanWahl className="inp ze-inp" value={z.durchfuehrung.grundId || ""}
               aria-label={tt("Grund")} data-anker="ze-durch-grund"
               disabled={!!sperrGrund || laeuft} title={sperrGrund}
@@ -1296,7 +1296,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
       <td className="ze-mehr" data-label={tt("Mehr")}>
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-historie"
           onClick={() => onHistorie(z.id)} title="">{tt("Verlauf")}</button>
-        {!(rolleAus && !darf) && <button type="button" className="btn-ghost ze-mini" data-anker="ze-korrektur"
+        {!rolleAus && <button type="button" className="btn-ghost ze-mini" data-anker="ze-korrektur"
           disabled={!darf || laeuft || !!spaetSperre} title={!darf ? refus : spaetSperre ? tt(spaetSperre) : ""}
           onClick={() => onKorrektur(z)}>{tt("Korrektur")}</button>}
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-klaerung"
@@ -1660,7 +1660,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
         </div>
       ) : (
         <div className="ze-abr-tat">
-          {!(rolleAus && !darfAbrechnen) && <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-oeffnen"
+          {!rolleAus && <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-oeffnen"
             disabled={!!sperre || laeuft} title={sperre}
             onClick={() => setOffen("abrechnung")}>
             {abr ? tt("Neu abrechnen") : tt("Stunden abrechnen")}

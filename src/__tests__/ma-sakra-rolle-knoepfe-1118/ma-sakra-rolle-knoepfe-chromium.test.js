@@ -10,7 +10,10 @@
 //    ② AN : aucun d'eux n'est rendu ; il ne reste AUCUN bouton désactivé dont la raison est le rôle (title = refus du
 //       rôle ou renvoi ailleurs) ; « Speichern » (désactivé faute de changement) reste, puis s'active après une saisie
 //       Ist ; Präsenz, Verlauf et les filtres restent.
-//  ③ pur : la clé n'agit que pour sicht="sakra" et seulement sur « an ».
+//    ②a (CTRL 18.11) AN : la Durchführung n'est plus un choix mais l'ÉTAT reste lisible, en texte (= la pastille), avec le
+//       motif quand « nicht durchgeführt » ; aucun bloc masqué ne cache une valeur (« Freigegeben » reste en texte).
+//  ③ pur : la clé n'agit que pour sicht="sakra", seulement sur « an », et seulement quand le refus VIENT DU RÔLE
+//     (session Mitarbeiter) — ③b une Sperre seule (ou le refus d'un profil Dispo) ne masque rien ; le motif se lit.
 //  Rouge sur 78561884d0 (② les boutons sont là), vert avec. Captures : SAKRA_ROLLE_CAPTURES=<dossier> (noms floutés).
 //  Rien ne sort de 127.0.0.1.
 // ============================================================
@@ -18,6 +21,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import path from "node:path";
+import fs from "node:fs";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import * as SRK from "../../modules/zeitbefund/sakraRolleKnoepfe.js";
@@ -61,14 +65,17 @@ const messe = (p) => p.evaluate((rolle) => {
   const k = document.querySelector('[data-anker="ma-sakra-zeit"]');
   const da = (a) => k.querySelectorAll(`[data-anker="${a}"]`).length;
   const zu = [...k.querySelectorAll("button:disabled, select:disabled")].filter((e) => e.getClientRects().length).map((e) => ({ a: e.getAttribute("data-anker") || "", t: e.title || "" }));
-  return { rolle: Object.fromEntries(rolle.map((a) => [a, da(a)])), zu, rest: ["ze-ist-speichern", "ze-praesenz-wahl", "ze-historie", "ze-filter-vor_abschluss"].map((a) => [a, da(a)]) };
+  const zeilen = [...k.querySelectorAll("tr.ze-zeile")].filter((e) => e.getClientRects().length);
+  const lesen = zeilen.map((z) => { const t = z.querySelector('[data-anker="ze-durch-lesen"]'), c = z.querySelector('[data-anker="ze-chip-durchfuehrung"]');
+    return { text: t ? t.textContent.trim() : null, sichtbar: !!t && t.getClientRects().length > 0, chip: c ? c.textContent.trim() : "" }; });
+  return { lesen, rolle: Object.fromEntries(rolle.map((a) => [a, da(a)])), zu, rest: ["ze-ist-speichern", "ze-praesenz-wahl", "ze-historie", "ze-filter-vor_abschluss"].map((a) => [a, da(a)]) };
 }, ROLLE);
 const fang = async (p, name) => {
   const d = process.env.SAKRA_ROLLE_CAPTURES; if (!d) return;
   await p.addStyleTag({ content: '[data-anker="ma-sakra-zeit"] :is(.ze-person, .ze-name){filter:blur(5px)}' });
-  for (const [teil, sel] of [["kopf", '[data-anker="ma-sakra-zeit"] .ze-kopf'], ["kasten", '[data-anker="ma-sakra-zeit"] .ze-kasten'], ["zeile", '[data-anker="ma-sakra-zeit"] tr.ze-zeile']]) {
+  for (const [teil, sel] of [["kopf", '[data-anker="ma-sakra-zeit"] .ze-kopf'], ["kasten", '[data-anker="ma-sakra-zeit"] .ze-kasten'], ["zeile", '[data-anker="ma-sakra-zeit"] tr.ze-zeile'], ["durch", '[data-anker="ma-sakra-zeit"] td.ze-durch']]) {
     if (!(await p.locator(sel).count())) continue;
-    await p.locator(sel).first().evaluate((e) => e.scrollIntoView({ block: "start" })); await p.waitForTimeout(300);
+    await p.locator(sel).first().evaluate((e) => e.scrollIntoView({ block: e.matches("td") ? "center" : "start" })); await p.waitForTimeout(300);
     await p.screenshot({ path: path.join(d, `${name}-${teil}.png`) });
   }
 };
@@ -79,6 +86,7 @@ describe("MA › fiche du Sakra : ce que le rôle ferme se masque, sous sa clé 
       const { ctx, p } = await blatt(breite, false);
       try {
         const m = await messe(p);
+        expect(m.lesen.every((x) => x.text === null), "① AUS : pas de texte de lecture, le choix d'hier").toBe(true);
         for (const a of ["ze-export-nachweis", "ze-export-lnw", "ze-abschluss", "ze-ist-freigeben", "ze-abr-oeffnen", "ze-korrektur", "ze-alle-anwesend"])
           expect(m.rolle[a], `① AUS : ${a} rendu`).toBeGreaterThan(0);
         expect(m.zu.filter((x) => ROLLE_TITEL.test(x.t)).length, "① AUS : désactivés par le rôle, comme hier").toBeGreaterThan(5);
@@ -93,6 +101,11 @@ describe("MA › fiche du Sakra : ce que le rôle ferme se masque, sous sa clé 
         expect(Object.entries(m.rolle).filter(([, n]) => n > 0).map(([a]) => a), "② AN : aucun bouton fermé par le rôle").toEqual([]);
         expect(m.zu.filter((x) => ROLLE_TITEL.test(x.t)).map((x) => `${x.a} « ${x.t.slice(0, 50)} »`), "② AN : plus aucun désactivé « par le rôle »").toEqual([]);
         for (const [a, n] of m.rest) expect(n, `② AN : ${a} reste`).toBeGreaterThan(0);
+        expect(m.lesen.length, "②a des lignes de personne").toBeGreaterThan(0);
+        for (const x of m.lesen) {
+          expect(x.sichtbar, "②a AN : la Durchführung se lit en texte").toBe(true);
+          expect(x.text.toLowerCase().startsWith(x.chip.toLowerCase()), `②a « ${x.text} » commence par l'état de la pastille « ${x.chip} »`).toBe(true);
+        }
         expect(m.zu.some((x) => x.a === "ze-ist-speichern"), "② AN : « Speichern » désactivé pour une autre raison (rien à enregistrer) reste visible").toBe(true);
         await fang(p, `an-${breite}`);
         await p.locator('[data-anker="ze-ist-von"]').first().fill("07:00");
@@ -103,10 +116,22 @@ describe("MA › fiche du Sakra : ce que le rôle ferme se masque, sous sa clé 
     }, 400000);
   }
 
-  it("③ pur : seulement sicht=\"sakra\", seulement « an »", () => {
+  it("③ pur : seulement sicht=\"sakra\", seulement « an », seulement le refus du rôle ; ③b une Sperre seule ne masque rien", () => {
     expect(SRK.SAKRA_ROLLE_KNOEPFE_SCHALTER).toBe(KEY);
-    expect(SRK.rolleKnoepfeVerstecken("sakra", true)).toBe(true);
-    for (const [s, an] of [["sakra", false], ["durchfuehrung", true], ["lohn", true], ["", true]]) expect(SRK.rolleKnoepfeVerstecken(s, an), `${s} ${an}`).toBe(false);
+    expect(SRK.rolleKnoepfeVerstecken("sakra", true, true)).toBe(true);
+    for (const [s, an, ma] of [["sakra", false, true], ["durchfuehrung", true, true], ["lohn", true, true], ["", true, true]]) expect(SRK.rolleKnoepfeVerstecken(s, an, ma), `${s} ${an}`).toBe(false);
+    // ③b : refus qui ne vient pas du rôle (profil Dispo sans droit, Sperre du jour, mois clos) → rien de masqué
+    expect(SRK.rolleKnoepfeVerstecken("sakra", true, false)).toBe(false);
+    expect(SRK.rolleKnoepfeVerstecken("sakra", true, undefined)).toBe(false);
+    const Z = fs.readFileSync(path.join(WURZEL, "src/modules/zeitbefund/components/Zeiterfassung.jsx"), "utf8");
+    expect(Z, "③b le câblage passe la session Mitarbeiter (le rôle), pas !darf").toContain("rolleKnoepfeVerstecken(sicht, sakraRolleKnoepfeAn(), maSitzung)");
+    expect(Z.includes("rolleAus && !darf"), "③b plus aucun masquage sur !darf").toBe(false);
+    // ②a : la lecture de la Durchführung, état et motif
+    expect(SRK.durchfuehrungLesen({ status: "offen" })).toBe("Noch nicht festgestellt");
+    expect(SRK.durchfuehrungLesen({ status: "durchgefuehrt" })).toBe("Durchgeführt");
+    expect(SRK.durchfuehrungLesen({ status: "nicht_durchgefuehrt", grundId: "krank" })).toBe("Nicht durchgeführt — Krank gemeldet");
+    expect(SRK.durchfuehrungLesen({ status: "nicht_durchgefuehrt", grundId: null })).toBe("Nicht durchgeführt");
+    expect(SRK.durchfuehrungLesen(null)).toBe("Noch nicht festgestellt");
     expect(SRK.sakraRolleKnoepfeAn(() => true)).toBe(true);
     expect(SRK.sakraRolleKnoepfeAn(() => false)).toBe(false);
     expect(SRK.sakraRolleKnoepfeAn(() => { throw new Error("x"); })).toBe(false);
