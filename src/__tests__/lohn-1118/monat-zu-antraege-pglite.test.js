@@ -177,35 +177,54 @@ describe("mois clos · absences (state:antraege) fermées au serveur (lohn:monat
       } finally { await neu.exec("rollback"); }
     } finally { await schalter(neu, false); }
   });
-  it("AN : dates illisibles ou impossibles — jamais 22008 ; R-x4/R-x5 : l'autre borne décide ; les DEUX illisibles sur une absence en vigueur → 42501", async () => {
+  it("AN : dates (M3.paie shjg, arbitrage M6) — forme AAAA-MM-JJ impossible = la date valide qui se trie au même endroit ; sans forme = null ; R-x4/R-x5 ; jamais 22008", async () => {
+    //  la conversion elle-même
+    const tag = async (x) => (await neu.query("select public.lohn_monat_zu_antraege_tag($1)::text t", [x])).rows[0].t;
+    const KONV = { "2026-10-12": "2026-10-12", "2026-02-30": "2026-02-28", "2028-02-30": "2028-02-29", "2026-09-31": "2026-09-30", "2026-10-32": "2026-10-31",
+      "2026-10-00": "2026-10-01", "2026-00-15": "2026-01-01", "2026-13-01": "2026-12-31", "2026-13-45": "2026-12-31", "irgendwann": null, "": null, "2026-1-5": null };
+    for (const [ein, aus] of Object.entries(KONV)) expect(await tag(ein), ein).toBe(aus);
     await schalter(neu, true);
     try {
-      // CTRL ewma : jamais 22008. R-x5 complet (M3.paie/M3 9x68 ttai) : les DEUX bornes illisibles ou impossibles sur une
-      // absence EN VIGUEUR → 42501 ; une borne lisible dans un mois ouvert → passe (comme AUS)
-      for (const [von, bis, erwartet] of [["irgendwann", "", "42501"], ["2026-02-30", "", "42501"], ["2026-13-01", "", "42501"], ["2026-02-30", "2026-13-45", "42501"], ["2026-11-31", "2026-12-02", "AUS"]]) {
-        for (const [start, wert] of [[[], [ant("x", "urlaub", "genehmigt", von, bis)]], [[ant("x", "krank", "genehmigt", von, bis)], [ant("x", "krank", "storniert", von, bis)]]]) {
-          const an = await schreibe(neu, "master", start, wert), aus = await schreibe(alt, "master", start, wert);
-          expect(aus, `constat AUS ${von}..${bis}`).toBe("ok");
-          expect(an, `${von}..${bis}`).toBe(erwartet === "AUS" ? aus : erwartet);
-          expect(an, `${von}..${bis}`).not.toBe("22008");
-        }
-      }
-      // une DEMANDE (eingereicht) ou une absence déjà à la corbeille aux dates illisibles n'est pas en vigueur : passe
-      expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "eingereicht", "2026-02-30", "")])).toBe("ok");
-      expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "2026-02-30", "", { deletedAt: DEL })])).toBe("ok");
-      // R-x4 (M3.paie) : bis impossible, von dans le mois clos → bis := von, le mois est jugé (comme un bis vide)
-      for (const [start, wert] of [[[], [ant("x", "urlaub", "genehmigt", "2026-10-12", "2026-02-30")]], [[ant("x", "krank", "genehmigt", "2026-10-12", "2026-13-45")], [ant("x", "krank", "storniert", "2026-10-12", "2026-13-45")]]]) {
-        const aus = await schreibe(alt, "master", start, wert);
-        if (aus === "ok") expect(await schreibe(neu, "master", start, wert)).toBe("42501");
-      }
-      expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "2026-11-16", "2026-02-30")])).toBe(await schreibe(alt, "master", [], [ant("x", "urlaub", "genehmigt", "2026-11-16", "2026-02-30")]));   // von en novembre (ouvert) : passe
-      // R-x5 (CTRL f2gq, M6) : miroir — von impossible, bis dans le mois clos → von := bis, le mois est jugé
-      for (const [start, wert] of [[[], [ant("x", "urlaub", "genehmigt", "2026-09-31", "2026-10-13")]], [[ant("x", "krank", "genehmigt", "2026-09-31", "2026-10-13")], [ant("x", "krank", "storniert", "2026-09-31", "2026-10-13")]]]) {
-        expect(await schreibe(alt, "master", start, wert), "constat AUS").toBe("ok");
-        expect(await schreibe(neu, "master", start, wert)).toBe("42501");
-      }
-      expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "2026-09-31", "2026-11-17")])).toBe("ok");   // bis en novembre (ouvert) : passe
+      const fall = async (name, start, wert, soll) => {
+        const aus = await schreibe(alt, "master", start, wert), an = await schreibe(neu, "master", start, wert);
+        expect(aus, `constat AUS · ${name}`).toBe("ok");
+        expect(an, name).toBe(soll);
+      };
+      //  shjg : une entrée « irgendwann » (aucun jour compté) se corrige ; ses nouvelles dates sont jugées
+      const vage = ant("y", "urlaub", "genehmigt", "irgendwann", "");
+      await fall("irgendwann → November", [vage], [{ ...vage, von: "2026-11-16", bis: "2026-11-17" }], "ok");
+      await fall("irgendwann → Oktober (zu)", [vage], [{ ...vage, von: "2026-10-19", bis: "2026-10-20" }], "42501");
+      await fall("irgendwann storniert", [vage], [{ ...vage, status: "storniert" }], "ok");
+      await fall("irgendwann neu genehmigt", [], [vage], "ok");
+      //  shjg : 2026-09-31 → 2026-10-32 se compte 30.09..31.10 — octobre clos
+      const quer = ant("z", "krank", "genehmigt", "2026-09-31", "2026-10-32");
+      await fall("09-31→10-32 storniert", [quer], [{ ...quer, status: "storniert" }], "42501");
+      await fall("09-31→10-32 Papierkorb", [quer], [{ ...quer, deletedAt: DEL }], "42501");
+      await fall("neu 2026-10-00→2026-10-32", [], [ant("n", "urlaub", "genehmigt", "2026-10-00", "2026-10-32")], "42501");
+      //  R-x4 / R-x5 (gardés) : une borne illisible vaut l'autre
+      await fall("R-x4 von Okt, bis irgendwann", [], [ant("r4", "urlaub", "genehmigt", "2026-10-12", "irgendwann")], "42501");
+      await fall("R-x5 von irgendwann, bis Okt", [], [ant("r5", "urlaub", "genehmigt", "irgendwann", "2026-10-13")], "42501");
+      await fall("R-x5 von irgendwann, bis Nov", [], [ant("r6", "urlaub", "genehmigt", "irgendwann", "2026-11-17")], "ok");
+      //  une date impossible d'un mois ouvert passe ; jamais 22008
+      for (const [von, bis] of [["2026-02-30", ""], ["2026-11-31", "2026-12-02"], ["2026-11-00", "2026-11-31"]])
+        await fall(`ouvert ${von}..${bis}`, [], [ant("o", "urlaub", "genehmigt", von, bis)], "ok");
+      //  une demande (eingereicht) et une absence déjà à la corbeille ne comptent pas
+      await fall("eingereicht 2026-10-32", [], [ant("e", "urlaub", "eingereicht", "2026-10-32", "")], "ok");
     } finally { await schalter(neu, false); }
+  });
+  it("AN : shjg — bis 2026-13-01 se compte jusqu'au 31.12 : décembre clos → 42501", async () => {
+    const ZU12 = { "2026-10": { status: "geschlossen", geschlossenAm: "2026-11-03T08:00:00.000Z", von: "Erfunden" }, "2026-12": { status: "geschlossen" }, "2026-08": { status: "offen" } };
+    const ZU10 = { "2026-10": { status: "geschlossen", geschlossenAm: "2026-11-03T08:00:00.000Z", von: "Erfunden" }, "2026-08": { status: "offen" } };
+    for (const db of [alt, neu]) await db.query("update public.app_state set value = $1 where key = 'state:monatsabschluss'", [JSON.stringify(ZU12)]);
+    await schalter(neu, true);
+    try {
+      const wert = [ant("d", "urlaub", "genehmigt", "2026-12-21", "2026-13-01")];
+      expect(await schreibe(alt, "master", [], wert), "constat AUS").toBe("ok");
+      expect(await schreibe(neu, "master", [], wert)).toBe("42501");
+    } finally {
+      await schalter(neu, false);
+      for (const db of [alt, neu]) await db.query("update public.app_state set value = $1 where key = 'state:monatsabschluss'", [JSON.stringify(ZU10)]);
+    }
   });
   it("la migration est additive et rejouable : jouée deux fois, même résultat ; aucun DELETE ; sonde réalignée", async () => {
     const fs = await import("node:fs"); const path = await import("node:path");
