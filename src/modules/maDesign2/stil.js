@@ -268,6 +268,7 @@ html[data-theme="dark"] .maapp .mx-q-plan .mx-q-verf{color:var(--auf-akzent)}
 .maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-danger{background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--st-gefahr) 45%,transparent);color:var(--st-gefahr)}
 .maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-prim{background:var(--mx-nacht);box-shadow:none;color:var(--mx-auf-nacht)}
 .maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button:is(.btn-ghost,.btn-prim,.btn-danger):disabled{opacity:.5;cursor:not-allowed}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-ghost:not(:disabled){box-shadow:inset 0 0 0 calc(var(--sp-1) * 3 / 8) var(--tinte)}
 .maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button:is(.btn-ghost,.btn-prim,.btn-danger):not(:disabled):active{transform:scale(.98)}
 .maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-wo{display:grid;gap:var(--sp-1);margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-3);background:var(--grund);color:var(--tx-muted);font-size:var(--mx-fs-xs);line-height:1.4}
 .maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-wo span::before{color:var(--mx-gold-tief)}

@@ -23,6 +23,7 @@
 //     c) les quatre compteurs sont des rangées (≥ 44 px, toute la largeur) avec une pastille, or quand > 0 ;
 //     d) « Monat abschließen » est le bouton principal (fond sombre, toute la largeur du bloc d'actions).
 //     Rouge sur e7399cbf58 (asm/hf-1129f-cand1), vert avec.
+//     e) (M6 08:52Z) « Speichern » ACTIVÉ par une saisie Ist : opacité 1, texte ≥ 4,5:1, contour ≥ 3:1 (WCAG 1.4.11).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -105,6 +106,21 @@ describe("MA › Plan › fiche du Sakra : la Zeiterfassung de l'équipe se lit 
         expect(m.zaehler.length, "④c les quatre compteurs").toBe(4);
         expect(m.zaehler.filter((z) => !(z.hoehe >= 44 && z.breit && z.pille && z.gold)).map((z) => JSON.stringify(z)), "④c rangées pleine largeur ≥ 44, pastille, or si > 0").toEqual([]);
         expect(m.abschluss, "④d « Monat abschließen » : principal, sombre, toute la largeur").toEqual({ dunkel: true, breit: true });
+        // ④e (M6 08:52Z) : un bouton ACTIF n'est jamais pâle. Les boutons pâles du harnais sont DÉSACTIVÉS (rôle Sakra :
+        //     export / clôture routés vers Lohn-Monat, Kasten réservé) ; on ACTIVE donc « Speichern » en saisissant une
+        //     heure Ist, puis on mesure : opacité 1, texte ≥ 4,5:1, contour ≥ 3:1 sur son fond (WCAG 1.4.11).
+        await p.locator('[data-anker="ze-ist-von"]').first().fill("07:00");
+        await p.locator('[data-anker="ze-ist-bis"]').first().fill("15:30");
+        await p.waitForTimeout(300);
+        const sp = await p.evaluate(() => {
+          const lum = (c) => { const m = String(c).match(/[\d.]+/g); const [r, g, b] = m.slice(0, 3).map((x) => { const v = +x / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+          const kon = (a, b) => { const [h, d] = [lum(a), lum(b)].sort((x, y) => y - x); return Math.round(((h + 0.05) / (d + 0.05)) * 100) / 100; };
+          const e = [...document.querySelectorAll('[data-anker="ma-sakra-zeit"] [data-anker="ze-ist-speichern"]')].find((x) => !x.disabled);
+          if (!e) return null;
+          const c = getComputedStyle(e), rand = (c.boxShadow.match(/rgba?\([^)]*\)/) || [c.borderTopColor])[0];
+          return { opazitaet: +c.opacity, text: kon(c.color, c.backgroundColor) >= 4.5, kontur: kon(rand, c.backgroundColor) >= 3 };
+        });
+        expect(sp, "④e « Speichern » actif après saisie Ist : net (opacité 1, texte ≥ 4,5:1, contour ≥ 3:1)").toEqual({ opazitaet: 1, text: true, kontur: true });
         expect(m.knoepfe.length, "② au moins une personne à annoncer").toBeGreaterThanOrEqual(2);
         for (const b of m.knoepfe) {
           expect(b.voll, `② « ${b.text} » (${b.breite} px) montre tout son texte`).toBe(true);
