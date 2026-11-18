@@ -1,3 +1,5 @@
 GARDE MOIS CLOS 1118, M6
 14:05:33Z : migration 20261118140500 (LOHN 76b616dab0, md5 de fichier 5decdaa9439d) jouée au STAGING en SQL direct. 140000 y reste = 69043e5814 (md5 2410fc1ec276). Après la pose : lohn_monat_zuweisung_garde sans pg_trigger_depth (relue : staging-lohn_monat_zuweisung_garde-apres-140500.sql), 4 triggers trg_17_lohn_monat_*, clé absente. Hors schema_migrations (registre).
 R9-C relancé (SQL seul) : cas 1–5, R-a, R-c, Wechselwoche, vitesse. Écran : harnais LOHN à venir. PROD : rien.
+
+R9-C sur 76b6 (14:07:13Z et 14:07:30Z, SQL seul, transaction annulée) : cas 1–5, R-a (AN refus 42501, AUS pendeln), R-c (42501/42501/ok ; AUS ok), Wechselwoche (31.10 refusé, 01.11 passe) : tous PASS. Vitesse RPC +19,7 % puis +12,6 % ; Durchführung +6,2 % / +8,9 % : PASS. md5 conf2 6d9696436f9b, durchfuehrung c7e19fd0b3f9, monatsabschluesse d283c4195d53, monatsabschluss 770ff56dfc83 inchangés. Reste : écran (harnais LOHN), OUI M3 + M3.paie sur 76b6, voisins.

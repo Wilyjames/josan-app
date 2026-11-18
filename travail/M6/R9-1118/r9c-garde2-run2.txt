@@ -1,0 +1,364 @@
+{
+ "md5": {
+  "df_avant": "c7e19fd0b3f92f239c1477c5c32bb0d8",
+  "conf2_avant": "6d9696436f9bac6713f78bb9f2ca2888",
+  "ma_sep_avant": "1d82f4f08b79ad30537c12d56074146c",
+  "mstate_avant": "770ff56dfc83797923a927ea3daf9e96",
+  "ma_sep_rouvert": "84191f0c4272d87e27830a8d8c2eafa0",
+  "mstate_rouvert": "e5af4850772728eb73e91ab31a65afac",
+  "geschlossen_09_reclos": true,
+  "geschlossen_09_rouvert": false
+ },
+ "res": [
+  {
+   "ms": null,
+   "lbl": "cle_an",
+   "msg": "geschlossen_09=true 10=true 11=false",
+   "code": "true"
+  },
+  {
+   "ms": 104.16,
+   "lbl": "S0 semis R9 sept SQL sans claims (non juge)",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 110.27,
+   "lbl": "C1a master conf2 nov (Bestaetigung stellv.)",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 55.22,
+   "lbl": "C1b lohn durchfuehrung nov",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 26.92,
+   "lbl": "C2a master conf2 sept CHANGE",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 22.86,
+   "lbl": "C2b lohn durchfuehrung sept CHANGE",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 25.76,
+   "lbl": "C2c master conf2 sept NAISSANCE (vt-r9-a)",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 21.58,
+   "lbl": "C2d lohn durchfuehrung sept DISPARITION",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 38.43,
+   "lbl": "C4a master conf2 reecriture identique",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 77.9,
+   "lbl": "C4b master conf2 reecriture complete (sept inchange, nov change)",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 38.06,
+   "lbl": "C4c lohn durchfuehrung reecriture complete (sept inchange)",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 25.43,
+   "lbl": "C2e master conf2 oct NAISSANCE (r9, 07.10)",
+   "msg": "Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 72.59,
+   "lbl": "C3a master conf2 sept CHANGE (rouvert)",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 45.05,
+   "lbl": "C3b lohn durchfuehrung sept CHANGE (rouvert)",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 23.26,
+   "lbl": "C3c master conf2 sept CHANGE (re-clos)",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 20.25,
+   "lbl": "C3d lohn durchfuehrung sept CHANGE (re-clos)",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 11.29,
+   "lbl": "C5-D8 schicht_bestaetigen nov (D8 an, chemin reel staging)",
+   "msg": "zuweisungen ist stillgelegt (D8) — Bestätigungen laufen über den Wochenplan.",
+   "code": "42501"
+  },
+  {
+   "ms": null,
+   "lbl": "d8_zu_dans_tx",
+   "msg": "sicht_nov=ok sicht_sep=ok",
+   "code": "false"
+  },
+  {
+   "ms": 15.68,
+   "lbl": "C5-1a schicht_bestaetigen nov",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 8.7,
+   "lbl": "C5-1b schicht_ablehnen nov",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 2.85,
+   "lbl": "C5-1c woche_bestaetigen KW48",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 11.93,
+   "lbl": "C5-2a schicht_bestaetigen sept",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 8.02,
+   "lbl": "C5-2b schicht_ablehnen sept",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 12.3,
+   "lbl": "C5-2c woche_bestaetigen KW39",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 13.95,
+   "lbl": "C5-3a schicht_bestaetigen sept (rouvert)",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 7.83,
+   "lbl": "C5-3b schicht_ablehnen sept (re-clos)",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": null,
+   "lbl": "z_sep_status_final",
+   "msg": "1",
+   "code": "bestaetigt"
+  },
+  {
+   "ms": null,
+   "lbl": "d8_ohne_zuweisungen",
+   "msg": "ist_gruen_sep=true",
+   "code": "true"
+  },
+  {
+   "ms": 3.38,
+   "lbl": "C5-induit presence genehmigt sept (sans claims, D8 ohne an)",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": null,
+   "lbl": "z_sep_status_apres_presence",
+   "msg": "",
+   "code": "bestaetigt"
+  },
+  {
+   "ms": 4.86,
+   "lbl": "R-a AN presence genehmigt sept sous claims master",
+   "msg": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": null,
+   "lbl": "R-a AN z_sep status apres",
+   "msg": "",
+   "code": "bestaetigt"
+  },
+  {
+   "ms": 9.39,
+   "lbl": "R-a AUS presence genehmigt sept sous claims master",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": null,
+   "lbl": "R-a AUS z_sep status apres",
+   "msg": "",
+   "code": "pendeln"
+  },
+  {
+   "ms": 18.81,
+   "lbl": "R-c AN okt clos -> nov",
+   "msg": "Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 5.45,
+   "lbl": "R-c AN nov -> okt clos",
+   "msg": "Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 9.95,
+   "lbl": "R-c AN nov -> nov",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 16.54,
+   "lbl": "R-c AUS okt clos -> nov",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 5.69,
+   "lbl": "R-c AUS nov -> okt clos",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 5.62,
+   "lbl": "R-c AUS nov -> nov",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 25.37,
+   "lbl": "W conf2 master 31.10 (b21:t5)",
+   "msg": "Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 73.34,
+   "lbl": "W conf2 master 01.11 (b21:t6)",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 21.84,
+   "lbl": "W durchfuehrung lohn 31.10",
+   "msg": "Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 46.33,
+   "lbl": "W durchfuehrung lohn 01.11",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": 14.41,
+   "lbl": "W rpc schicht_bestaetigen 31.10",
+   "msg": "Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen",
+   "code": "42501"
+  },
+  {
+   "ms": 16.13,
+   "lbl": "W rpc schicht_bestaetigen 01.11",
+   "msg": "",
+   "code": "OK"
+  },
+  {
+   "ms": null,
+   "lbl": "W statuts",
+   "msg": "tag5=2026-10-31 tag6=2026-11-01",
+   "code": "offen/bestaetigt"
+  }
+ ],
+ "df_ms_an": [
+  43.84,
+  45.93,
+  52.46,
+  45.77,
+  48.51,
+  49.19,
+  52.28,
+  46.03,
+  51.23,
+  49.95,
+  52.35,
+  49.01,
+  53.29,
+  50.89,
+  51.37
+ ],
+ "df_ms_aus": [
+  42.25,
+  43.41,
+  45.61,
+  44.57,
+  45.91,
+  46.41,
+  45.25,
+  46.15,
+  48.08,
+  45.92,
+  47.53,
+  45.88,
+  45.29,
+  46.52,
+  45
+ ],
+ "rpc_ms_an": [
+  18.47,
+  18.06,
+  18.63,
+  18.9,
+  19.48,
+  19.6,
+  19.96,
+  18.22,
+  20.01,
+  20.09,
+  19.58,
+  19.53,
+  20.93,
+  19.46,
+  24.09
+ ],
+ "rpc_ms_aus": [
+  15.66,
+  15.26,
+  16.87,
+  15.62,
+  17.6,
+  16.64,
+  15.82,
+  17.19,
+  18.73,
+  17.76,
+  18.32,
+  17.34,
+  17.93,
+  18.56,
+  18.24
+ ]
+}
