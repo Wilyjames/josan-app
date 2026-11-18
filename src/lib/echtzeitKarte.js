@@ -297,6 +297,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:monat_geteilt",
   "lohn:monat_liste_lueckenlos_1118",
   "lohn:nachweis_pdf_azk_folgemonat",
+  "lohn:sakra_abrechnung_knapp_1118",
   "lohn:sammelruecknahme",
   "lohn:segment_merken",
   "lohn:uez_editor_sperre_1118",
