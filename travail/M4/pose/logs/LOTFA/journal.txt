@@ -1,0 +1,1 @@
+LOTFA — fuhrpark:fahrzeug_akte = an, allumée en prod à 19:54:00Z (date -u, minute pleine). Carte 958 516c6ad99518 = prod-attendu-lotFA-1936-01-CTRL.json : cmp IDENTIQUE (19:54:0xZ). err24 0,1 h : 0. protokoll_josan_formular reste absente (AUS). R9 : travail/M6/R9-1118/R9-FUHRPARK-CLES-1118.txt.
