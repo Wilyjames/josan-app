@@ -89,7 +89,7 @@ async function melden(db) {
 }
 
 beforeAll(async () => {
-  alt = await basisAufbauen({ ohne: [MIG, MIG2] });
+  alt = await basisAufbauen({ ohne: [MIG, MIG2, "20261118150300_lohn_sakra_zb_ma_id.sql"] });   // 150300 greffe la ligne de 150000 : exclue avec elle
   neu = await basisAufbauen();
   await decor(alt); await decor(neu);
 }, 300000);

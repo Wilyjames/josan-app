@@ -650,6 +650,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "lohn:zb_ma_id_1118",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-zb-ma-id-1118.md",
+   "migration": "20261118150300_lohn_sakra_zb_ma_id.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "ma:arbeitsunfall",
    "prod": null,
    "staging": null,
