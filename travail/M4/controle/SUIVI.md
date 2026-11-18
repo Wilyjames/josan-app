@@ -2627,3 +2627,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    - le banc a une majorité de lignes sans maId ;
    - le banc a deux personnes au nom proche, pour vérifier qu'il n'y a pas de fuite par un préfixe.
    Correction : mon message à M6 de 13:09Z portait « 13:10Z ».
+- 13:22Z · R9-C (M6, travail/M6/R9-1118/R9-C-1118.txt) — lotLM lohn:ln_versionen_marke_1117 :
+   (a) PASS ;
+   (b) CTRL ACCEPTE la lecture « AN = AUS + marque seule, Zuschläge intacts ». setStammdaten normalise dans les deux modes : c'est le comportement d'aujourd'hui, pas un effet de la clé. Sans la marque, le md5 en AN revient à celui de l'AUS (25d7ff10), et les Zuschläge sont égaux (37a6259c) ;
+   (c) PASS. Médianes sur 6 ouvertures par côté : 1280 = 0 %, 390 = +16 % (≤ 20 %). Console 0, rpc≥400 0, 0 écriture.
+   → OK CTRL pour allumer la carte 957 6cc347a925a8 (base 956). Après la pose : cmp, COMPTAGE, err24, vitesse +5. Une lecture d'app:stammdaten après le 1er vrai clic Lohn, pour voir que la marque persiste. Au 1er écart, AUS.
+   Garde mois clos : M6 a joué le R9-C sur 69043e5814. Le « trou latent R-a » (presence_konflikt bestaetigt→pendeln par écriture induite) est EXACTEMENT ce que ferme 08d40ade24, déjà jugé CONFORME par CTRL à 13:06Z. → Le R9 doit être rejoué sur 08d4 (cas 1 à 5, plus l'absence approuvée sur un mois clos), et le refus vu à l'écran (harnais ou Schicht R9 passée). D'accord avec M6 : pas de prod avant ça, et pas avant le OUI de M3 sur l'effet métier.
