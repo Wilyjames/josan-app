@@ -161,6 +161,17 @@ async function wiederherstellen(welt, weltKurz, ts) {
   process.exit(0);
 }
 
+/** hf/1129b (M5 cka4) : comme woche-ersetzen.mjs — sans droit sur app_config, REFUS propre (rc 2) avant toute écriture. */
+async function importKonfigLesen(sqlFn, welt) {
+  try { return await sqlFn(welt, IMPORT_KONFIG_SQL); }
+  catch (e) {
+    let rolle = "?";
+    try { const r = (await sqlFn(welt, "select current_user::text as rolle"))[0]; if (r && r.rolle) rolle = r.rolle; } catch { /* le nom reste « ? » */ }
+    console.error(`REFUS : app_config illisible pour ${rolle} (${e && e.message ? e.message : e}). Rien n'est écrit.`);
+    process.exit(2);
+  }
+}
+
 async function main() {
   console.log(`argv : ${process.argv.slice(2).join(" ")}`);
   const weltKurz = argOf("welt");
@@ -252,7 +263,7 @@ async function main() {
   const neu = unpackWeek(packWeek(ausKlassor.week));
   if (!neu.monday) neu.monday = montagIso;
   if (!neu.tag) neu.tag = tag;
-  const NT = namenTabellenAusZeilen(await sql(welt, IMPORT_KONFIG_SQL));   /* NOMS-A : AUS = constantes ; EIN = app_config, ou erreur */ const entschieden = namenAnwenden(neu, NT.namenEntschieden);
+  const NT = namenTabellenAusZeilen(await importKonfigLesen(sql, welt));   /* NOMS-A : AUS = constantes ; EIN = app_config, ou erreur */ const entschieden = namenAnwenden(neu, NT.namenEntschieden);
   const aufgeloest = alleNamenAufloesen(neu, mitarbeiter, uid, { anlegen: false, tabellen: NT });
   if (aufgeloest.neueFiches.length) { console.error("REFUS : la passe des noms a voulu créer une fiche alors que l'ordre du 24.10 l'interdit. Rien n'est touché."); process.exit(1); }
   const namen = namenZuordnen(neu, mitarbeiter, NT);
