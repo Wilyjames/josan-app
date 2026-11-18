@@ -2271,3 +2271,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Global 1b38, moitié 1 (ASM) : 1 seul rouge neuf, okt-pruefen-pglite, né dans 1129a (c3f0, NOMS-A). Il ne touche que les outils d'import, pas l'app → dette nommée (ECARTS), non bloquante. J'attends la moitié 2 (~03:35Z).
 
 - 02:12Z · DIAG fcf5728e7f (v5f-client, banc seul, c108 + 1) : CONFORME pour 1129c. Acte de registre ② ③ : l état voulu après P60 a et cb13. 3 expect retirés, 28 ajoutés ; les preuves de l ancien défaut sont gardées. 0 trailer. Joué avec V5F_KARTEN=bus/travail/M6.nav37/t43-v5-ecrans-visuel : 6/6 verts.
+
+- 02:21Z · Ordre du propriétaire (dit à PROJ à 02:20Z, relayé par M6) : « tout ce qui est fait → prod en hotfix, allumé ». M6 propose un mini-hotfix hf/1129b2 = 1b38 + FA Telefon (6008 + 7567), sans 2e global. CTRL : OUI à 4 conditions (mon banc large sur 1b38+7567, la branche ASM vérifiée par patch-id, 1129b posé d abord, la clé seulement après le R9 A/B). Banc large lancé : module projektierung + 783 bancs qui lisent l arbre. Passe App.jsx 1b38 en pause.
