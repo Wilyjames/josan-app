@@ -57,3 +57,31 @@ Monde du banc : 120 MA, build de prod, CPU ×4.
 - repos.cjs : CPU au repos + profil. prof-vue.cjs, prof-top.cjs : profil CPU d'une vue.
 - Défaut du boot-bank relevé (non corrigé ici) : son sélecteur de menu ne connaît plus la barre du Mitarbeiter
   (`nav.mx-tabbar button, aside.mx-side nav button`) → le tour MA visite 0 vue.
+
+## SUITE 18.11 (après l'ordre « corrige ») — base hf/1129e @0083a3cfb2
+Mesure prod de M6 : app_state = 67 Mo, des clés `file:*` de 1,5 à 2,9 Mo ; le staging et mon banc n'ont presque pas de pièces.
+Remesuré ici : la Mitarbeiter-Ansicht ouverte par un master change d'onglet en 10–36 ms, 0 à 8 petites requêtes.
+
+### Cause lue dans le code (pas mesurable sans les pièces de prod)
+`src/modules/chat/components/ChatAnhang.jsx` : chaque bulle avec pièce jointe lisait `getFile(dateiId)` à CHAQUE montage —
+la pièce entière, sans mémoire. Monté dans TeamFil (Team MA), MaChatSchichten, DispoChatFaeden, DispoTeamPanel.
+Même forme pour les deux photos du matériel côté MA (`MaterialMaBereich.jsx`, UebergabeFoto et DokumentLink).
+Un fil avec 10 photos de prod = 15 à 29 Mo retéléchargés à chaque retour sur l'onglet, sur les 6 connexions du navigateur.
+
+### Correctif (clé NEUVE `perf:datei_ansicht_merken`, AUS par défaut = au bit près comme avant)
+- `src/lib/dateiGemerkt.js` : mémoire de session par compte pour les pièces AFFICHÉES (5 min, 48 Mo, lecture en vol partagée ;
+  jamais une pièce absente ni une erreur ; oubliée à l'écriture/suppression locale et au changement de compte).
+- `ChatAnhang.jsx` : lit par cette mémoire et, allumé, seulement quand la bulle approche de l'écran (600 px).
+- `MaterialMaBereich.jsx` : les deux photos affichées au montage lisent par cette mémoire (2 lignes remplacées).
+- Comportement visible changé (d'où la clé) : une pièce supprimée sur un AUTRE appareil peut rester ≤ 5 min dans une vignette.
+- Fiche : docs/schalter/perf-datei-ansicht-merken.md. Aucune clé posée par moi.
+
+### Preuves
+- Banc `src/__tests__/lenteur-1118/datei-gemerkt.test.js` : 10/10 verts (éteint = 2 lectures pour 2 montages ; allumé = 1).
+- Sonde navigateur `scripts/lenteur/1118/sonde-chat-anhang.cjs` (vite dev) : ÉTEINT vert (bulle hors écran lue tout de suite,
+  0 pièce gardée) ; ALLUMÉ vert (bulle hors écran pas lue avant d'approcher ; remontage sans relecture ; 2 pièces gardées).
+- 337 bancs de garde et voisins (ceux qui lisent ces fichiers, les registres, la racine, scripts/) : 3 945 verts, 1 rouge
+  DÉJÀ rouge sur la base 0083a3cfb2 intacte (`hotfix-team-glocke-1111/team-glocke-pglite`, SQL, sans rapport).
+- eslint propre sur les fichiers touchés (l'erreur react-refresh de MaterialMaBereich.jsx l.744 existe sur la base).
+- Gain attendu en prod, allumé : octets des pièces × (montages − 1) ; à chiffrer par M6 (nombre de messages avec pièce
+  dans les fils actifs) puis à mesurer AN/AUS au staging avec des pièces de taille prod.

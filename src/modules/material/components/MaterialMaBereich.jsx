@@ -13,7 +13,7 @@ import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js"; import { zustandWort } from "../baustelleArtikelweise.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js"; import { einheitZusatz } from "../materialName.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge ; §17.23 : le mot d'unité, une seule autorité
 import { effektiveZelle } from "../../../lib/woche.js";
 import { berlinZeit } from "../../../lib/dates.js"; import { useBaustellenQrDeep } from "../baustellenQr.js"; import { BaustellenAusgabeSheet } from "./BaustellenQr.jsx";   // Meldung 11 : Ausgabe-QR je Baustelle
-import { getFile, prepFile, saveFile } from "../../../lib/files.js";
+import { prepFile, saveFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : les deux photos AFFICHÉES au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2026) */ import { matDeepLink } from "../../../lib/qr.js";
@@ -42,7 +42,7 @@ function UebergabeFoto({ fileId, name, onLoaded, onOpen }) {
   const [fehler, setFehler] = useState(false);
   useEffect(() => { let aktiv = true;
     if (!fileId) return undefined;
-    getFile(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
+    dateiFuerAnsicht(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
       .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; };
   }, [fileId]);
@@ -63,7 +63,7 @@ function UebergabeFoto({ fileId, name, onLoaded, onOpen }) {
 function DokumentLink({ fileId, name, onOpen }) {
   const [datei, setDatei] = useState(null);
   useEffect(() => { let aktiv = true;
-    if (fileId) getFile(fileId).then((f) => { if (aktiv) setDatei(f || null); });
+    if (fileId) dateiFuerAnsicht(fileId).then((f) => { if (aktiv) setDatei(f || null); });
     return () => { aktiv = false; };
   }, [fileId]);
   if (!fileId) return null;
