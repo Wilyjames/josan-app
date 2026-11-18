@@ -1421,3 +1421,8 @@ Si un point n'est pas prouvable (pas de compte MA, pas de données), la clé N'E
 ## 2026-11-18 08:28Z — Hotfix design fiche Sakra « Zeiterfassung — mein Team »
 Propriétaire (capture téléphone, MA Plan, fiche Sakra) : « Hotfix. Ceci est très mal designé. Tu dois bien designer ça. Ça doit être à la hauteur. Un peu comme le design de Team. Ça doit être très beau. »
 Décision M6 : hotfix confié à DIAG (CSS scopé à la fiche, langage maDesign2/Team, aucun comportement changé, aucune clé), sur base e7399cbf58 ; captures avant/après montrées au propriétaire avant pose ; chaîne normale CTRL → ASM → staging → R9 réel 390/360 → OK CTRL → prod.
+
+## 2026-11-18 08:29Z — Réponses du propriétaire (lenteur, comptes de test)
+Q1 « depuis 08:03 heure de Berlin (1129e), l'application est-elle encore lente ? » → « Non ».
+Q2 « compte MA de test et groupe Team de test au staging ? » → « non j'ai pas accès au staging now ».
+Conséquence : B3-02 fuhrpark:aktueller_ma_schreiben, B3-03 verlauf:akteur_ma_id, B3-04 arbeitsunfall:foto, B3-05 chat:teamchat_id_drossel restent AUS (non prouvées) jusqu'à un compte MA/groupe Team de test. Lenteur : la cause principale (mois clos lus en série) est corrigée par dc92 en prod depuis 07:03Z ; 8d48 (pièces jointes, clé AUS) suit en 1129f.
