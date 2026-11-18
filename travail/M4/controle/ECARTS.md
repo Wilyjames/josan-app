@@ -693,3 +693,8 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 ## 2026-11-18 02:10Z · CTRL · okt-pruefen-pglite — rouge de banc né dans hf/1129a (c3f0c3ce0c NOMS-A, M1.liaison-m3)
 - Le cas « compte restreint » renvoie « permission denied for table app_config » au lieu d'un refus propre. Cause : IMPORT_KONFIG_SQL (wocheErsetzenPlan.js) lit maintenant read_from par un 2e select. Ce texte SQL n'est joué que par les outils d'import scripts/dispo/woche-ersetzen*.mjs, que lance un opérateur. L'app ne joue pas ce SQL. Aucun effet sur l'app en prod.
 - Dette nommée, non bloquante pour 1129b (même statut que liens-format ⑤). Correction par l'auteur (NOMS-A), pour 1129c si elle est prête, sinon pour le train suivant.
+
+## 2026-11-18 02:32Z · CTRL · 1129b posé AVANT ses migrations
+- Deploy du bundle 1b38 de 02:30:56Z à 02:31:43Z (M6). Les 4 migrations de 1129a (433820, 433830, c15_e19_01, antraege_motiv) n'étaient pas en prod. M6 les joue juste après, avec l'accord CTRL (revérifiées : 0 DELETE, 0 DROP TABLE).
+- Risque pendant ce temps : le code appelle des fonctions serveur qui n'existent pas encore. err24 +15 après les migrations le dira.
+- Règle redite : migrations en prod d'ABORD, deploy ENSUITE. CTRL le demande désormais dans chaque OK de pose.

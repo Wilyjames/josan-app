@@ -2285,3 +2285,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:30Z · Clés de 1129b : carte prod-attendu-1129b-cles-CTRL.json = 904 + 7 clés = 911 (voir le message à M6). chat:abteilung_gesten_eigene n a AUCUN lecteur dans 1b38 (son client m6/e19b-client-1117 b78f181329 n est pas dans le train). Donc la porte C15 e19_01 ne passe PAS à scharf : sa fiche exige le client d abord, sinon « Archivieren fehlgeschlagen ».
 
 - 02:31Z · Selon M6 : D6 (02:28:41Z), B4 (02:28:55Z, même minute que D6 : écart noté), nachweis_pause (02:30:43Z) allumées, cartes 902/903/904 IDENTIQUES. Fichiers pas encore sur le bus : cmp CTRL en attente. Pose de 1129b 1b38 en cours (OK CTRL 02:26Z), carte attendue 904.
+
+- 02:32Z · 1129b posé en prod (02:31:43Z, index-D3cCiwzC.js). Carte 904 identique selon M6. Écart : les migrations sont jouées après le deploy → ECARTS.
