@@ -15,6 +15,10 @@ export const HOTFIX = "20261111430100_hotfix_team_glocke.sql";
 // 18.11.2026 : HF-GLOCKE-ALLE (20261118100000) réécrit team_alle_glocke_nach, la cloche « Alle » de 430100 ;
 // le constat « sans le hotfix » doit donc retirer aussi sa suite, sinon la cloche revient par elle.
 export const SUITE = "20261118100000_hotfix_team_alle_glocke_intern.sql";
+// ACTE DE REGISTRE 18.11 (HF-GLOCKE-AN) : deux autres suites réécrivent ces fonctions — 20261118110000 (groupe,
+// josan.intern) et 20261118120000 (an = konto:<p>). Le déclencheur de 428000 les appellerait : le constat les retire
+// aussi. Même assertion (0 cloche sans le hotfix), même exigence : seule la liste des suites retirées s'allonge.
+export const SUITEN = [SUITE, "20261118110000_hotfix_team_gruppe_glocke_intern.sql", "20261118120000_hotfix_team_glocke_an_konto.sql"];
 const id = (n) => KONTEN[n].sub;
 const schalter = (db, an) => db.query(
   "insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value",
@@ -35,7 +39,7 @@ async function welt({ ohne = [] } = {}) {
 describe("constat : sans 430100 un message de groupe Team ou d'Alle ne sonne chez personne", () => {
   it("rouge avant (la cause du hotfix)", async () => {
     expect(migrationsListe()).toContain(HOTFIX);
-    const { db, rpc, g } = await welt({ ohne: [HOTFIX, ...(migrationsListe().includes(SUITE) ? [SUITE] : [])] });
+    const { db, rpc, g } = await welt({ ohne: [HOTFIX, ...SUITEN.filter((f) => migrationsListe().includes(f))] });
     try {
       await rpc("tom", "select public.team_gruppe_senden($1, 'grp-vorher-1', 'Hallo', false)", [g]);
       await rpc("anna", "select public.team_alle_senden('alle-vorher-1', 'Moin')");
