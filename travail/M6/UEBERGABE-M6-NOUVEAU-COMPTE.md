@@ -188,3 +188,6 @@ Mets à jour `annuaire/M6.md` avec les nouvelles sessions.
 | Projektierung | travail/M6/projektierung/UEBERGABE-NOUVEAU-COMPTE.md | 0fd7d1d355 | PRÊT 23:08Z ; m6/eslint-central-1117 et -1129c ne sont PAS en prod |
 | M6.asm-41-42 | travail/M6.asm-41-42/UEBERGABE-NOUVEAU-COMPTE.md | f4a8aeed0a | PRÊT 23:10Z ; dernière candidate asm/hf-1129l-cand1 = e27d61b295 |
 | M6.diag | travail/M6.diag/UEBERGABE-NOUVEAU-COMPTE.md | b592de6300 | PRÊT 23:10Z ; ticket fuhrpark-pdf pas commencé |
+
+
+**Addendum LOHN 23:11Z** : les voisins de shjg sur 92d9be5c43 sont passés (exit 0 ; 276 fichiers, dont 273 passés et 3 ignorés). Il reste pour shjg : p015 sous lanceur-sur.sh, puis le RENDU. Les voisins du hotfix 150400 (7021d7f176) ne sont pas encore joués.
