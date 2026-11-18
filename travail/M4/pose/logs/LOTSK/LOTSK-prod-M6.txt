@@ -1,0 +1,1 @@
+12:54:00Z SK-01 lohn:sakra_abrechnung_knapp_1118 an (OUI M3 jtdk, harnais R9-B PASS, CTRL carte). 956 2db03e58713e cmp IDENTIQUE. Risque écrit (M3) : donnée toujours au client, écran seul ; lot serveur Sakra ouvert pour le train suivant ; exception clause 226 à inscrire au registre (CTRL). 1re vue réelle Sakra en prod à vérifier.
