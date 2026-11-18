@@ -2275,3 +2275,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:21Z · Ordre du propriétaire (dit à PROJ à 02:20Z, relayé par M6) : « tout ce qui est fait → prod en hotfix, allumé ». M6 propose un mini-hotfix hf/1129b2 = 1b38 + FA Telefon (6008 + 7567), sans 2e global. CTRL : OUI à 4 conditions (mon banc large sur 1b38+7567, la branche ASM vérifiée par patch-id, 1129b posé d abord, la clé seulement après le R9 A/B). Banc large lancé : module projektierung + 783 bancs qui lisent l arbre. Passe App.jsx 1b38 en pause.
 
 - 02:22Z · Paie 4 : 4 cartes prêtes (PAIE4-INDEX-CTRL.md). Conditions envoyées à M6.
+
+- 02:24Z · Ordre direct du propriétaire 02:22Z (e67dacdd55) : tout allumer après contrôle, sauf les refus. LISTE-VAGUES-0218-CTRL.md écrite (V1 affichage → V5 paie). Cartes paie4 refaites dans l ordre de M6 (D5 901 160c4b0ab597, D6 902, B4 903, nachweis 904). OK D5 donné.
