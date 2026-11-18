@@ -178,3 +178,13 @@ Mets à jour `annuaire/M6.md` avec les nouvelles sessions.
   - Marque FAIT, avec la preuve, celles qui le sont.
   - Laisse les autres EN_COURS.
   - Ne marque jamais FAIT sans preuve.
+
+## 9. ÜBERGABE DE CHAQUE FENÊTRE (à donner à chaque fenêtre recréée)
+
+| fenêtre | fichier | sha | état |
+|---|---|---|---|
+| M6.ctrl | travail/M6.ctrl/UEBERGABE-NOUVEAU-COMPTE.md (+ outil travail/M6.ctrl/outils/carte.sh) | b97f694180 | PRÊT 23:07Z |
+| M6.lohn | docs/UEBERGABE-LOHN-NOUVEAU-COMPTE.md sur m6/lohn-zug-naechster-1118 | 644dc2c895 | PRÊT 23:06Z |
+| Projektierung | travail/M6/projektierung/UEBERGABE-NOUVEAU-COMPTE.md | 0fd7d1d355 | PRÊT 23:08Z ; m6/eslint-central-1117 et -1129c ne sont PAS en prod |
+| M6.asm-41-42 | travail/M6.asm-41-42/UEBERGABE-NOUVEAU-COMPTE.md | — | attendu |
+| M6.diag | travail/M6.diag/UEBERGABE-NOUVEAU-COMPTE.md | — | attendu |
