@@ -413,7 +413,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   //  ⑤ LE PLAN : le classeur, puis les trois exigences de l'application.
   const alt = unpackWeek(jsonOderNull(jetzt.value) || {});
   const neu = unpackWeek(packWeek(ausKlassor.week));
-  const NT = namenTabellenAusZeilen(await SQL(welt, IMPORT_KONFIG_SQL));   /* NOMS-A : AUS = constantes ; EIN = app_config, ou erreur */ const entschieden = namenAnwenden(neu, NT.namenEntschieden);
+  const NT = namenTabellenAusZeilen(await importKonfigLesen(SQL, welt));   /* NOMS-A : AUS = constantes ; EIN = app_config, ou erreur */ const entschieden = namenAnwenden(neu, NT.namenEntschieden);
   //  06.11.2026 (okt-entscheidungen) : le matériel décidé prend le nom et
   //  l'identifiant du Lager ; le texte qui n'a pas de champ est gardé et dit.
   const material = materialAnwenden(neu);
@@ -703,6 +703,18 @@ async function tabellenNachziehen(welt, tag, gepackt, akteurId) {
 // ------------------------------------------------------------
 //  06.11.2026 (étape 6) — LA VISIBILITÉ, LA RELECTURE.
 // ------------------------------------------------------------
+/** hf/1129b (M5 cka4) : la lecture IMPORT_KONFIG_SQL (NOMS-A) se fait AVANT toute écriture ; un compte
+ *  sans droit sur app_config est un REFUS propre (rc 2), pas une exception brute. Rien n'est écrit. */
+export async function importKonfigLesen(sqlFn, welt) {
+  try { return await sqlFn(welt, IMPORT_KONFIG_SQL); }
+  catch (e) {
+    let rolle = "?";
+    try { const r = (await sqlFn(welt, "select current_user::text as rolle"))[0]; if (r && r.rolle) rolle = r.rolle; } catch { /* le nom reste « ? » */ }
+    console.error(`REFUS : app_config illisible pour ${rolle} (${e && e.message ? e.message : e}). Rien n'est écrit.`);
+    process.exit(2);
+  }
+}
+
 /** Le compte qui parle à la base voit-il TOUTE app_state ? Preuve : droit de
  *  lecture, et RLS contournée (superuser / bypassrls) ou absente. */
 export const SICHT_SQL = "select current_user::text as rolle, coalesce((select rolsuper or rolbypassrls from pg_catalog.pg_roles where rolname = current_user), false) as umgeht_rls, "
