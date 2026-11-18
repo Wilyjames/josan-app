@@ -2362,3 +2362,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 1129c cand2 ef291bcb9f (ASM, base ce35) : pas jugé, il manque 8d8f. J'attends le cand sur 8d8f.
 
 - 04:29Z · cmp CTRL : uezW (04:27:38Z) = 925 8fd37d3e89cc IDENTIQUE ; uezE (04:28:42Z) = 926 174125a9a3d4 IDENTIQUE ; err24 0 (M6). **Réf. prod = 926 174125a9a3d4.** Écart A3 : M6 avait posé la question « aus maintenant » à M5 à 03:56Z ; sans réponse avant le correctif, A3 est restée an. 1129c : cand3 sur 8d8f demandé par M6 à ASM (+ eslint v4f, WORTLAUT-ABDECKUNG).
+
+- 04:42Z · hf/1129c cand3 f42bf423ec : contrôle EN COURS. Fait : 8d8f ancêtre ; 41 commits = les 39 de cand2 (patch-id identiques) + 72f8 (v4f S7 retirée, eslint) + chaîne f42b (WORTLAUT-ABDECKUNG et seiten-abdeckung régénérés, echtzeitKarte +4 clés) ; 0 trailer ; 0 PNG ; 0 migration ; auteurs justes, committer M6.ASM-41-42. Bancs CTRL : 2114 fichiers en 9 morceaux, en cours.
+- Cartes 1129c (base 926 174125a9a3d4) :
+ 01 stammdaten:umbenennen_plan_nachziehen → 927 md5 7c1b038421fe
+ 02 chat:abteilung_gesten_eigene → 928 md5 b9af6bdfe489
+ 03 verwaltung:urlaub_unter_minimum → 929 md5 4e725969a574
+ 04 lohn:urlaub_regel → 930 md5 5451ba628796
+ 05 lohn:urlaub_regel_tage → 931 md5 b612ff497e77
+ 06 lohn:gutschrift_personentage → 932 md5 bf4764675193
+ 01-03 : OK CTRL seul (pas de paie : urlaub_unter_minimum = Hinweis seul, ne calcule rien, ne relève jamais la valeur). 04-06 : OUI écrit M5 d'abord (gutschrift a besoin des 2 urlaub_regel*).
+- e19_01 (porte C15, pas une des 7 portes Gate Sweep) : ouvrable cette nuit SEULEMENT après chat:abteilung_gesten_eigene AN + R9 PASS ; puis scharf=true au staging d'abord, chemin d'écriture joué 2 fois (rôle permis → écrit ; rôle non permis → refusé), lecteurs pg_proc + triggers staging et prod, err24 avant/après ; puis prod. Sinon : pas cette nuit.
