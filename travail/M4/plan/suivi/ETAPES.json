@@ -2574,9 +2574,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "00:35Z",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-18T00:55:18Z",
+   "preuve": "carte 899 dc4ec4702537 IDENTIQUE CTRL ; err24 +18 = 0",
    "prevu": "",
    "attendu": "",
    "type": "etape",
