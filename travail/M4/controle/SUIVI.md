@@ -2404,3 +2404,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  C05 lohn:abrechnungen_gruppen → 947 md5 290f43c3a972
  C06 lohn:nachtschicht_gestern_1117 → 948 md5 a74a145da703
  C07 feiertag_arbeitsort : après la liste des chantiers Land ≠ HE (M5). NON M5 : urlaub_kuerzung_entscheidung (étape 2 absente), ist_schritte_schreiben + ln_versionen_marke (compte Lohn de test à réparer d'abord ; la migration a2_ln_versionen_marke en prod est lue par M6, CTRL n'ouvre pas la prod), zf_mineurs. Lot B et lot C partent tous deux de 942 : le premier posé fixe la base, je refais l'autre (noms neufs). Chaque OK CTRL exige maintenant la vitesse (règle 05:33Z).
+- 05:36Z · Ordre de pose : lot C d'abord, puis lot B. Cartes lot B 0520 RETIRÉES ; nouvelles cartes lotB2-0536 sur la base C06 (948 a74a145da703) :
+ B01 fuhrpark:ereignis_idempotent → 949 md5 83565bdfa78c
+ B02 fuhrpark:aktueller_ma_schreiben → 950 md5 e0a3a234fe94
+ B03 verlauf:akteur_ma_id → 951 md5 ae4c85cb8a34
+ B04 arbeitsunfall:foto → 952 md5 369eec320f92
+ B05 chat:teamchat_id_drossel → 953 md5 9af1d87d8a4c
+ B06 zeitbefund:zf06_restrisiken → 954 md5 7b6ae74b50ff
