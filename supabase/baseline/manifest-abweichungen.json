@@ -1832,6 +1832,21 @@
       "spalte:sicherung_tabellen_teile.teil",
       "spalte:sicherung_tabellen_teile.zeilen",
       "tabelle:sicherung_tabellen_teile"
+    ],
+    "20261118150000": [
+      "funktion:lohn_sakra_zb_an()",
+      "funktion:lohn_sakra_zb_sicht(p_wert jsonb, p_name text)",
+      "funktion:lohn_sakra_zb_spec(p_gk text, p_spec jsonb)",
+      "koerper:app_state_ma_zeitbefunde_sicht(p_wert jsonb, p_ma_id text, p_ma_name text)",
+      "koerper:lohn_sakra_zb_an()",
+      "koerper:lohn_sakra_zb_spec(p_gk text, p_spec jsonb)"
+    ],
+    "20261118150100": [
+      "funktion:lohn_sakra_zb_zellen(p_tag text, p_name text)",
+      "koerper:lohn_sakra_zb_zellen(p_tag text, p_name text)"
+    ],
+    "20261118150200": [
+      "koerper:lohn_sakra_zb_sicht(p_wert jsonb, p_name text)"
     ]
   },
   "jamais": {
