@@ -22,7 +22,7 @@ export const FADEN_GRUPPE = "dispo:gruppe";
 const rpc = async (name, args) => {
   const { supabase } = await import("../../supabase.js");
   const { data, error } = await supabase.rpc(name, args);
-  if (error) throw new Error(error.message || "Team nicht erreichbar");
+  if (error) { const f = new Error(error.message || "Team nicht erreichbar"); if (error.code) f.code = error.code; throw f; }   // 18.11 (Alle/Testkonto) : le code (42501) suit l'erreur
   return data;
 };
 const still = async (name, args) => {
