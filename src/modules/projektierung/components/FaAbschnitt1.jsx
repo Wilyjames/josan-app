@@ -29,6 +29,7 @@ import { telefonGemerkt, telefonMerken } from "../faTelefon.js";
 import { faTelefonMerkenAn } from "../schalter.js";
 import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { dateiSpeichern } from "../ergebnis.js";
+import { inZwischenablage } from "../zwischenablage.js";
 
 const HERKUNFT_WORT = Object.freeze({
   sipla: "aus dem Sicherungsplan", vorgabe: "Vorgabe des Hauses", eingabe: "bitte eintragen", konto: "aus Ihrem Konto", eigen: "von Hand geändert",
@@ -38,21 +39,9 @@ const HERKUNFT_WORT = Object.freeze({
 const FREIWILLIG = "freiwillig · steht nicht im Sicherungsplan";
 const herkunftWort = (f) => (f.frei && f.herkunft === "eingabe" ? FREIWILLIG : HERKUNFT_WORT[f.herkunft] || "");
 
-async function inZwischenablage(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch { /* ancien navigateur : la voie classique */ }
-  try {
-    const t = document.createElement("textarea");
-    t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
-    document.body.appendChild(t); t.select();
-    const ok = document.execCommand("copy");
-    t.remove();
-    return ok;
-  } catch { return false; }
-}
-
 const wachsen = (el) => { if (el && el.style) { el.style.height = "auto"; el.style.height = `${el.scrollHeight + 2}px`; } };
 
-function Feld({ f, gesperrt, onWert }) {
+export function Feld({ f, gesperrt, onWert }) {
   const anker = `projektierung-fa1-feld-${f.id}`;
   if (Array.isArray(f.wahl)) {
     return (
@@ -73,7 +62,7 @@ function Feld({ f, gesperrt, onWert }) {
 }
 
 /** La valeur remplie par le système, telle que sur le formulaire : un texte, ou les cases dont l'une est cochée. */
-function Wert({ f }) {
+export function Wert({ f }) {
   const anker = `projektierung-fa1-feld-${f.id}`;
   if (Array.isArray(f.wahl)) {
     return (
@@ -97,7 +86,7 @@ async function signaturPassend(strich) {
 }
 
 /** La ligne « Unterschrift » : on signe au doigt ou à la souris, comme pour les Leistungsnachweise. */
-function Signatur({ unterschrift, gesperrt, onSetzen }) {
+export function Signatur({ unterschrift, gesperrt, onSetzen }) {
   const [offen, setOffen] = useState(false);
   const [strich, setStrich] = useState(null);
   const [laeuft, setLaeuft] = useState(false);

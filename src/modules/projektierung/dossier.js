@@ -130,7 +130,7 @@ export const KORREKTUR_FELDER = Object.freeze(["vArbeitKmh", "vZulKmh", "kmVon",
  *  tout réglage, il laisse sa ligne au fil et rouvre un dossier déjà remis. */
 export const DOSSIER_ANGABEN_FREI = Object.freeze([
   "betra", "aufbau", "akustik", "lf", "kalkulation", "pruefliste", "sonder", "fa", "bedarf", "handschalter",
-  "wochenplan", "einweisung", "streckenband", "austausch", "manuell", "faAbschnitt1",
+  "wochenplan", "einweisung", "streckenband", "austausch", "manuell", "faAbschnitt1", "lfAbschnitt1",
 ]);
 /** Borne d'un champ libre, en caractères JSON : de quoi porter des listes de
  *  travail, pas un fichier (le dossier entier est borné à 200 000 par repository.js). */
@@ -232,8 +232,9 @@ export function korrigieren(dossier, { gleis, feld, wert, akteur, zeit }) {
 }
 
 // (17.11.2026) L'Abschnitt 1 de l'Auf- und Abbau d'une FA est le texte d'un AUTRE Sicherungsplan : il ne
-// change rien à la projection de celui-ci et ne rouvre donc pas un dossier remis ou contrôlé.
-const OHNE_WIEDEROEFFNEN = new Set(["bedarf", "kalkulation", "faAbschnitt1"]);
+// change rien à la projection de celui-ci et ne rouvre donc pas un dossier remis ou contrôlé. De même (19.11.2026)
+// l'Abschnitt 1 de l'Auf- und Abbau des signaux Lf (lfAbschnitt1.js).
+const OHNE_WIEDEROEFFNEN = new Set(["bedarf", "kalkulation", "faAbschnitt1", "lfAbschnitt1"]);
 
 /** Change un réglage du dossier (sens des km du plan, écart des Warngeber). */
 export function optionSetzen(dossier, { feld, wert, akteur, zeit }) {

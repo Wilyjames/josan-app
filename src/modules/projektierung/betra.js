@@ -112,9 +112,11 @@ export function betraNormal(roh) {
   b.langsamfahrstellen = liste(roh.langsamfahrstellen).map((l) => ({
     gleis: text(l.gleis), planGleis: text(l.planGleis), kmVon: kmZahl(l.kmVon), kmBis: kmZahl(l.kmBis), vKmh: istZahl(l.vKmh) && l.vKmh > 0 ? l.vKmh : null,
     ...(text(l.richtung) ? { richtung: text(l.richtung) } : {}), ...(text(l.bezeichnung) ? { bezeichnung: text(l.bezeichnung) } : {}),
+    // La voie et la gare des signaux (lecture élargie, clé projektierung:lf_abschnitt1) : gardées quand elles sont là.
+    ...(text(l.gleisText) ? { gleisText: text(l.gleisText) } : {}), ...(text(l.bahnhof) ? { bahnhof: text(l.bahnhof) } : {}),
     ...(istZahl(l.laengeM) && l.laengeM > 0 ? { laengeM: l.laengeM } : {}), ...(spanne4(l) || {}),
     ...(liste(l.signale).length ? { signale: liste(l.signale).filter((x) => text(x.signal) && kmZahl(x.km) != null).map((x) => ({
-      signal: text(x.signal), kennziffer: istZahl(x.kennziffer) ? x.kennziffer : null, km: kmZahl(x.km), ...(text(x.bemerkung) ? { bemerkung: text(x.bemerkung) } : {}),
+      signal: text(x.signal), kennziffer: istZahl(x.kennziffer) ? x.kennziffer : null, km: kmZahl(x.km), ...(x.seite === "rechts" || x.seite === "links" ? { seite: x.seite } : {}), ...(text(x.bemerkung) ? { bemerkung: text(x.bemerkung) } : {}),
     })) } : {}),
   }));
   return b;

@@ -27,6 +27,7 @@ const KM = "(\\d{1,3}[,.]\\d{1,3})";
 
 // « F 622047-26 », « F 515570 26 » (DB InfraGO : une lettre, le numéro, l'année) ou un numéro d'un seul tenant.
 const RE_NUMMER = /\bBetra(?:\s*-?\s*Nr\.?|\s+Nummer)\s*:?\s*([A-Z]{1,2}\s?\d{5,7}(?:[-\s]\d{2})?(?![.:\d])|[A-Za-z0-9][A-Za-z0-9/.-]*)/gi;
+const RE_NUMMER_REGIONAL = /\bBetra(?:\s*-?\s*Nr\.?|\s+Nummer)\s*:?\s*([A-Z]\d{1,2}\s\d{4}\s\d{2})(?![\d.:])/g;
 const RE_NUMMER_ZEILE = /\bBetra(?:\s*-?\s*Nr\.?|\s+Nummer)/i;
 const RE_GELTUNG = new RegExp(`(?:g[üu]ltig|Geltungsdauer|Geltungszeitraum)\\D{0,25}${DATUM}${ZEIT}\\s*(?:bis|–|-)\\s*(?:zum\\s*)?${DATUM}${ZEIT}`, "i");
 const RE_SPERRUNG = new RegExp(`\\bGleis\\s+(.+?)\\s*:?\\s+(?:ist\\s+|wird\\s+)?(durchgehend\\s+|täglich\\s+|jeweils\\s+)?gesperrt\\s+(durchgehend\\s+|täglich\\s+|jeweils\\s+)?(?:vom|von|ab)\\s+${DATUM}${ZEIT}\\s*(?:bis|–|-)\\s*(?:zum\\s*)?${DATUM}${ZEIT}`, "i");
@@ -59,7 +60,7 @@ const tagDanach = (iso) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86400000).t
  *   `betra` a la forme de betraLeer() ; `offen` = les champs restés vides ;
  *   `unklar` = les lignes qui parlent du sujet sans avoir été reconnues.
  */
-export function betraAusText(eingabe, { gestrichen = null } = {}) {
+export function betraAusText(eingabe, { gestrichen = null, lfErweitert = false } = {}) {
   const zeilen = betraZeilen(eingabe);
   const betra = betraLeer();
   const hinweise = [];
@@ -77,11 +78,13 @@ export function betraAusText(eingabe, { gestrichen = null } = {}) {
   const alleNummern = [...ganz.matchAll(RE_NUMMER)].map((m) => m[1].replace(/[.-]+$/, "")).filter((n) => /\d/.test(n));
   // La même Betra s'écrit « F 515570 26 » ici et « F 515570-26 » là : un seul numéro.
   const nummern = alleNummern.filter((n, i) => alleNummern.findIndex((x) => x.replace(/[^A-Za-z0-9]/g, "") === n.replace(/[^A-Za-z0-9]/g, "")) === i);
-  if (nummern.length === 1) { betra.nummer = nummern[0]; erkannt += 1; } else if (nummern.length > 1) hinweise.push({ code: "betra_nummer_mehrdeutig", werte: nummern });
+  // Lecture élargie (clé projektierung:lf_abschnitt1) : « Betra Nr. F63 2204 26 » (lettre et chiffres du réseau, numéro, année) se lit en entier.
+  const regional = lfErweitert ? [...new Set([...ganz.matchAll(RE_NUMMER_REGIONAL)].map((m) => m[1].replace(/\s+/g, " ")))] : [];
+  if (regional.length === 1) { betra.nummer = regional[0]; erkannt += 1; } else if (nummern.length === 1) { betra.nummer = nummern[0]; erkannt += 1; } else if (nummern.length > 1) hinweise.push({ code: "betra_nummer_mehrdeutig", werte: nummern });
 
   // La Betra de DB InfraGO se lit par rubriques (betraLesenDb.js) : ses lignes
   // ne passent pas par les formes libres ci-dessous.
-  const db = istDbBetra(zeilen) ? betraDbLesen(zeilen, { gestrichen }) : null;
+  const db = istDbBetra(zeilen) ? betraDbLesen(zeilen, { gestrichen, ...(lfErweitert ? { lfErweitert: true } : {}) }) : null;
   if (db) {
     Object.assign(betra, db.betra);
     erkannt += db.erkannt;
@@ -158,14 +161,14 @@ export function betraAusText(eingabe, { gestrichen = null } = {}) {
  * @param {{worker?: object|null}} [optionen]  le worker gardé du module (pdfWorker.js)
  * @returns {Promise<ReturnType<typeof betraAusText> & {seiten:number}>}
  */
-export async function betraPdfLesen(pdfjs, bytes, { worker = null } = {}) {
+export async function betraPdfLesen(pdfjs, bytes, { worker = null, lfErweitert = false } = {}) {
   const daten = bytes instanceof ArrayBuffer ? new Uint8Array(bytes.slice(0)) : new Uint8Array(bytes);
   const aufgabe = pdfjs.getDocument({ data: daten, useWorkerFetch: false, isEvalSupported: false, disableFontFace: true, verbosity: 0, ...(worker ? { worker } : {}) });
   // Le document est refermé à la fin, lecture réussie ou non.
-  try { return await betraSeitenLesen(pdfjs, await aufgabe.promise); } finally { try { await aufgabe.destroy(); } catch { /* déjà refermé */ } }
+  try { return await betraSeitenLesen(pdfjs, await aufgabe.promise, { lfErweitert }); } finally { try { await aufgabe.destroy(); } catch { /* déjà refermé */ } }
 }
 
-async function betraSeitenLesen(pdfjs, doc) {
+async function betraSeitenLesen(pdfjs, doc, { lfErweitert = false } = {}) {
   const zeilen = [];
   // Le texte barré (Berichtigung) : retiré caractère par caractère, d'après les traits dessinés (pdfStriche.js).
   const gestrichen = { entfernt: 0, stellen: 0, unsicher: 0 };
@@ -195,7 +198,7 @@ async function betraSeitenLesen(pdfjs, doc) {
     // « a  |  b » (deux colonnes) se lit comme une seule ligne de texte.
     for (const z of zeilenBilden(teile)) zeilen.push(z.text.replace(/\s+\|\s+/g, " "));
   }
-  const r = betraAusText(zeilen, { gestrichen });
+  const r = betraAusText(zeilen, { gestrichen, ...(lfErweitert ? { lfErweitert: true } : {}) });
   // Un PDF sans texte (scan) : rien à lire, tout se saisit à la main.
   if (!zeilen.length) return { ...r, hinweise: [{ code: "betra_pdf_ohne_text" }], seiten: doc.numPages };
   return { ...r, seiten: doc.numPages };

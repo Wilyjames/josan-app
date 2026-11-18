@@ -19,6 +19,7 @@
 //  Calcul pur, sans pdf.js : `betraDbLesen(zeilen)` reçoit des lignes de texte.
 // ============================================================
 import { isoDatum, uhrzeit } from "./betra.js";
+import { lfStellenLesen } from "./betraLfLesen.js";
 
 const D = "(\\d{1,2})\\.(\\d{1,2})\\.(\\d{2,4})";
 const WT = "(?:\\s*\\(([^)]{1,14})\\))?";
@@ -79,7 +80,7 @@ export function istDbBetra(zeilen) {
  * @returns {{betra:object, unklar:string[], hinweise:Array<{code:string}>, erkannt:number}}
  *   `betra` : seulement ce qui a été lu (pas de nummer : betraLesen.js le lit pour tous les formats).
  */
-export function betraDbLesen(roh, { gestrichen = null } = {}) {
+export function betraDbLesen(roh, { gestrichen = null, lfErweitert = false } = {}) {
   const zeilen = roh.filter((z) => !RE_FUSS.test(z) && !RE_STRICH.test(z));
   const betra = { sperrungen: [], langsamfahrstellen: [] };
   const hinweise = []; const unklar = [];
@@ -311,6 +312,16 @@ export function betraDbLesen(roh, { gestrichen = null } = {}) {
         la.signale.push({ signal: m[1].replace(/\s+/g, " ").replace(/^lf/i, "Lf").replace(/(\d)\s+([a-z])$/i, "$1$2"), kennziffer, km: zahl(m[3]), ...(m[4].trim() ? { bemerkung: m[4].trim() } : {}) });
         if (kennziffer != null && kennziffer * 10 !== la.vKmh) melde("la_kennziffer_passt_nicht", { signal: m[1], kennziffer, vKmh: la.vKmh });
       }
+    }
+  }
+  // Lecture élargie des signaux Lf (clé projektierung:lf_abschnitt1, betraLfLesen.js) : seulement quand la
+  // forme ci-dessus n'a trouvé AUCUN signal ; alors ses Langsamfahrstellen sont remplacées par celles lues ici.
+  if (lfErweitert && !betra.langsamfahrstellen.some((l) => l.signale.length)) {
+    const neu = lfStellenLesen(teile);
+    if (neu.stellen.some((l) => l.signale.length)) {
+      betra.langsamfahrstellen = neu.stellen;
+      erkannt += neu.stellen.length;
+      for (const h of neu.hinweise) hinweise.push(h);
     }
   }
   for (const l of betra.langsamfahrstellen) if (!l.signale.length) delete l.signale;

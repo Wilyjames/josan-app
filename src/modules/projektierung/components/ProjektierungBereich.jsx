@@ -37,7 +37,7 @@ import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, unterschriftSetzen, dossierAnlegen, lageplanDateiSetzen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
-import { faAbschnitt1An, faNurAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, lageplanBehaltenAn, lageplanHausAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
+import { faAbschnitt1An, faNurAbschnitt1An, lfAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, lageplanBehaltenAn, lageplanHausAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -132,6 +132,8 @@ import AustauschAbschnitt from "./AustauschAbschnitt.jsx";
 import ManuellErfassung, { HerkunftMarke } from "./ManuellErfassung.jsx";
 import FaAbschnitt from "./FaAbschnitt.jsx";
 import FaAbschnitt1 from "./FaAbschnitt1.jsx";
+import LfAbschnitt1Frei, { LfAbschnitt1, LfOhneProjektierung } from "./LfAbschnitt1.jsx";
+import { istLfAufAbbau } from "../lfAbschnitt1.js";
 import SonderAbschnitt from "./SonderAbschnitt.jsx";
 import RegelwerkEditor from "./RegelwerkEditor.jsx";
 import DossierListe from "./DossierListe.jsx";
@@ -560,7 +562,11 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   // Le cas « Feste Absperrung » (clé fa_nur_abschnitt1, faFall.js) : l'Abschnitt 1 à remplir, et rien d'autre ;
   // ou, pour le plan « Auf- und Abbau » lui-même, la seule phrase « keine Projektierung nötig ».
   const faNur = dossier && plan && faNurAbschnitt1An() ? faFall(m, plan) : null;
+  // Le cas « Lf » (clé lf_abschnitt1, lfAbschnitt1.js) : le plan « Auf- und Abbau Lf-Signale » lui-même ne demande aucune Projektierung.
+  const lfAn = lfAbschnitt1An();
+  const lfOhne = Boolean(dossier && plan && !faNur && lfAn && istLfAufAbbau(m));
   const zusatz = !plan ? {} : {
+    ...(lfOhne ? { lf_ohne: () => <LfOhneProjektierung nummer={dossier.nummer} /> } : {}),
     ...(faNur === FA_FALL.AUF_ABBAU ? { fa_ohne: () => <FaOhneProjektierung nummer={dossier.nummer} bezug={planBezug(liste, dossier.id)} onPlanOeffnen={oeffnen} /> } : {}),
     pruefliste: () => <PrueflisteAbschnitt {...eingabe} planKmAbsteigend={optionen.planKmAbsteigend === true} akteur={akteur ? akteur.name : undefined} />,
     lesebericht: () => <LeseberichtAbschnitt {...gemeinsam} nurLesen={gesperrt} akteur={akteur} onDossier={setDossier} />,
@@ -571,7 +577,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     handschalter: () => <HandschalterAbschnitt {...eingabe} einschaltstellenMax={hsEinschaltMax} ausschaltstellen={optionen.ausschaltstellen} />,
     ...(mitSystem ? { aufbau: () => <AufbauAbschnitt {...eingabe} /> } : {}),
     akustik: () => <AkustikAbschnitt {...eingabe} />,
-    lf: () => <LfAbschnitt key={dossier.id} {...eingabe} />,
+    lf: () => (lfAn ? <LfAbschnitt1 key={dossier.id} {...eingabe} heute={heute} akteurName={akteur ? akteur.name : undefined} /> : <LfAbschnitt key={dossier.id} {...eingabe} />),
     streckenband: () => <StreckenbandAbschnitt {...gemeinsam} />,
     einweisung: () => <EinweisungAbschnitt {...gemeinsam} />,
     bedarf: () => <BedarfAbschnittMitLager {...eingabe} onZiel={setReiter} weitereListen={weitereListen} personal={bedarf ? bedarf.personal : null} onPdf={bedarfPdfOeffnen} onLagerBedarf={darfMelden ? lagerMelden : undefined} />,
@@ -588,7 +594,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     ...(unterschriftenAn() ? { unterschrift: () => <UnterschriftenAbschnitt dossier={dossier} blatt={blattOptionen(dossier, { firma: firma || "", haus })} heute={heute} onUnterschrift={unterschrift} onZiel={setReiter} /> } : {}),
   };
   const fest = { uebersicht: true, funktionen: true, abgleich: true, personal: Boolean(plan) && Boolean(dossier), tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), angaben: Boolean(dossier) && Boolean(plan) && hinweisBearbeitenAn(), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
-  const faZiel = faNur === FA_FALL.ABSCHNITT1 ? "fa1" : faNur === FA_FALL.AUF_ABBAU ? "fa_ohne" : null;
+  const faZiel = faNur === FA_FALL.ABSCHNITT1 ? "fa1" : faNur === FA_FALL.AUF_ABBAU ? "fa_ohne" : lfOhne ? "lf_ohne" : null;
   const da = (k) => (faZiel ? k === faZiel : Boolean(fest[k] || zusatz[k]));
   const bereiche = BEREICHE.filter((b) => b.segs.some(da));
   const aktiv = faZiel || (da(reiter) ? reiter : "uebersicht");
@@ -801,7 +807,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         behalten={lageplanBehaltenAn() ? { zeiger: dossier.lageplanDatei || null, ausAuszug: auszug, laeuft: behaltenLaeuft, onBehalten: lageplanSeiteBehalten, onEntfernen: lageplanSeiteEntfernen } : null}
         blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossier, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}
 
-      {modus === "lf" && <LfBereich toast={toast} firma={firma} />}
+      {modus === "lf" && (lfAn ? <LfAbschnitt1Frei toast={toast} firma={firma} akteurName={akteur ? akteur.name : undefined} /> : <LfBereich toast={toast} firma={firma} />)}
     </div>
   );
 }
