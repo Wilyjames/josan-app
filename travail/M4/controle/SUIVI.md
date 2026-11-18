@@ -2642,3 +2642,16 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    - donner un sha neuf.
    Le contenu (R-a, R-b) reste jugé bon. Le staging a la version 6904 : la nouvelle migration s'y ajoutera proprement.
    Lu et acquitté : M3 4q2o et M3.paie sdii (OUI staging 255e ; « fehler: » silencieux confirmé, ticket au train suivant). 8ykb, fycd, edw8 (OUI staging 08d4, effet absence confirmé avec conditions, R-c avant la prod, R9 avec le vrai geste). kqch, 357x, rown (zeitbefunde : « ohne » doit couper textes, motifs, noms et commentaires ; cacher en cas d'homonyme ; OUI paie e8d0d5cc21 sous conditions).
+- 13:32Z · LOHN e8d0d5cc21 (sur e3e1ba1e39, base prod 813d, branche m6/lohn-sakra-zeitbefunde-server-1118), HOTFIX zeitbefunde : CONFORME, sous une condition d'identité. Auteur LOHN @bus, 0 trailer. Migration 20261118150000 additive, la ligne de spec n'est pas touchée (le md5 témoin reste). Clé lohn:sakra_zeitbefunde_server_1118, AUS = les deux greffes rendent leur valeur d'avant.
+   Les greffes se font par un motif compté : exactement 1, sinon RAISE (pas de passage silencieux, M3 rown 2). Une marque les rend rejouables. Le rollback est écrit.
+   Sous AN, une session MA reçoit :
+   - ses entrées entières, par namensschluessel et égalité stricte (pas par maId) ;
+   - son équipe du jour réduite : sid, tag, person.name, ort, quellen.kanal, et pour les korrekturen id, art, feld, minutes et zurueckgenommen ;
+   - rien d'autre.
+   Le bureau ne prend jamais la part « ma ». L'écriture du Sakra passe par einblenden : aucun champ caché n'est perdu.
+   Banc CTRL : sakra-zeitbefunde 7/7 vert. Avec la migration vidée, 2/7 rouges : le banc mord. m02 est rouge comme attendu jusqu'à la pose. Critères CTRL : (1)(2)(3)(4)(6)(7)(8) au banc ; nom proche et piège maId OK.
+   Limites, acceptées pour le hotfix (M3 rown 1) :
+   (a) un HOMONYME exact verrait les entrées entières de l'autre ; ce cas n'est pas au banc. Ticket LOHN au train suivant : ma_id rempli par l'app, et cacher en cas d'ambiguïté.
+   (b) un MA non-Sakra planifié dans la même case voit lui aussi les minutes des collègues de la case (comme l'écran Team).
+   CONDITION D'IDENTITÉ : la migration 150000 a été RÉÉCRITE entre e3e1 et e8d0. M6 doit confirmer qu'elle n'a été posée NULLE PART (staging ni prod). Si elle a été posée, il faut une migration neuve, comme pour 140000.
+   Pour allumer : R9 au staging (M3 rown 3), avec MA A sans les textes de MA B, MA A avec les siens entiers, les écrans lohn, dispo et büro identiques AN/AUS, la Meldung Sakra identique, les 3 chemins (eigen_lesen, eigen_viele_lesen, GET direct), la VITESSE et err24. Puis pg_get_functiondef relue après la pose, et OUI de M3.paie (sans BLOQUE). Puis carte neuve.
