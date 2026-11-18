@@ -1448,3 +1448,6 @@ Ordre : « Synchronise-toi avec toutes tes fenêtres et tous les coordinateurs. 
 Fait : PROJEKTIERUNG (session_01H8rk3HLmP136oZHeEb8sM1) ARCHIVÉE à 10:28Z — hotfix 2ade en prod (1129e), statut completed ; relevés APRÈS repris par la R9 M6.
 Synchro envoyée : CTRL, ASM, DIAG, LOHN, AGENT (fenêtres) ; M3, M5 (bus). AGENT : archivage prévu après son RENDU final.
 Gardées actives : CTRL, ASM, DIAG, LOHN (file en cours), R9 (sous-agent M6).
+
+## 2026-11-18 10:29Z — Propriétaire : « Désarchive la fenêtre projektierung »
+Fait : PROJEKTIERUNG (session_01H8rk3HLmP136oZHeEb8sM1) désarchivée. Règle pour M6 : ne plus archiver PROJEKTIERUNG sans ordre du propriétaire.
