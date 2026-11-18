@@ -13,7 +13,7 @@
 // ============================================================
 import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
 import { clean } from "../../lib/format.js";
-import { verlaufAkteur } from "../../lib/verlauf.js"; import { istDurchfuehrungAn, IST_BESTAETIGUNG_FEHLT } from "./istDurchfuehrung.js";   // 18.11 : nur Durchführung
+import { verlaufAkteur } from "../../lib/verlauf.js"; import { istDurchfuehrungAn, istNichtBestaetigt } from "./istDurchfuehrung.js";   // 18.11 : nur Durchführung
 
 export const IST_SCHRITTE_SCHALTER = "lohn:ist_schritte_schreiben_1117";
 export const IST_SCHRITTE_GRUND = "durch Lohnbuchhaltung (Istzeit)";
@@ -48,15 +48,15 @@ export async function istSchritteNachholen({ ort, wert, kanal, akteur, rolle } =
   try {
     const d = await bestaetigungRepository.list(week.tag);
     const st = wochenStatus(week, d.conf, d.conf2).get(e.id);
-    if (st && st.st !== "offen") out.bestaetigung = "schon"; else if (nurDs) out.bestaetigung = IST_BESTAETIGUNG_FEHLT;   // 18.11 : die Bestätigung bleibt beim Disponenten
-    else {
+    if (nurDs) out.bestaetigung = istNichtBestaetigt(st) || "schon"; else if (st && st.st !== "offen") out.bestaetigung = "schon";   // 18.11 : die Bestätigung bleibt beim Disponenten ; streng
+    else if (!nurDs) {
       await (await import("../bestaetigung/istzeitTor.js")).istzeitBestaetigungRepository.antwortDurchIstzeit({ tag: week.tag, name: e.name, monday: week.monday, schichtKey: sKey(e), status: "bestaetigt", grund: IST_SCHRITTE_GRUND,
         quelle: "manuell", gesteTs: new Date().toISOString(), erfasstVon: clean(akteur), snap: schnappschuss(e, week.monday), alleSchichten: alleSchichtenVon(week, e.name),
         zuweisungId: e.zuweisungId || null, maId: e.maId || null, baustelle: e.baustelle, ziel: { weekTag: week.tag, bi: e.block, tag: e.tag } });
       out.bestaetigung = "gesetzt";
     }
   } catch (x) { out.bestaetigung = "fehler: " + clean(x && x.message); }
-  if (out.bestaetigung === IST_BESTAETIGUNG_FEHLT) out.durchfuehrung = IST_BESTAETIGUNG_FEHLT; else try {   // fehlt die Bestätigung : nichts versuchen
+  if (nurDs && out.bestaetigung !== "schon") out.durchfuehrung = out.bestaetigung; else try {   // nicht « bestaetigt » (oder Fehler) : nichts versuchen
     const S = await durchfuehrungRepository.list();
     if (statusVon(S, week.tag, e.name, dsKey(e)) !== "offen") out.durchfuehrung = "schon";
     else {

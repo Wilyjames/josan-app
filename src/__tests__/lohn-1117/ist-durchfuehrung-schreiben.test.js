@@ -13,7 +13,7 @@ import { durchfuehrungRepository } from "../../modules/durchfuehrung/repository.
 import { wochenStatus, sKey, alleSchichtenVon } from "../../modules/bestaetigung/logic.js";
 import { statusVon, dsKey } from "../../modules/durchfuehrung/logic.js";
 import { IST_SCHRITTE_SCHALTER, istSchrittBestaetigung } from "../../modules/zeitbefund/istSchritte.js";
-import { IST_DURCHFUEHRUNG_SCHALTER, IST_BESTAETIGUNG_FEHLT, IST_BESTAETIGUNG_FEHLT_TEXT, istDurchfuehrungHinweis } from "../../modules/zeitbefund/istDurchfuehrung.js";
+import { IST_DURCHFUEHRUNG_SCHALTER, IST_BESTAETIGUNG_FEHLT, IST_BESTAETIGUNG_FEHLT_TEXT, IST_SCHICHT_ABGELEHNT, IST_SCHICHT_ABGELEHNT_TEXT, IST_SCHICHT_PENDELN, IST_SCHICHT_PENDELN_TEXT, istDurchfuehrungHinweis } from "../../modules/zeitbefund/istDurchfuehrung.js";
 import { lohnEntscheidSetzen } from "../../lib/lohnEntscheide1111.js";
 
 const TAG = "02.11-08.11.26", MONTAG = "2026-11-02", NAME = "Testperson Beta", ID = "ma-ds-b";
@@ -32,9 +32,9 @@ const durchfuehrung = async () => statusVon(await durchfuehrungRepository.list()
 const spur = async () => [JSON.stringify(await sGet("state:conf2", {})), JSON.stringify(await durchfuehrungRepository.list())];
 const als = (drole, name = LOHN.akteur) => setVerlaufAkteur({ name, drole });
 //  Le Disponent confirme en procuration (son droit d'aujourd'hui), avant la saisie du Lohn.
-async function dispoBestaetigt() {
+async function dispoBestaetigt(status = "bestaetigt") {
   als("einsatzleiter", "Dispo (erfunden)");   // le Disponent de la maison porte le rôle einsatzleiter (droit dx27aujourd'hui)
-  await bestaetigungRepository.antwort({ tag: TAG, name: NAME, monday: W.monday, schichtKey: sKey(E), status: "bestaetigt", stellvertretend: true, quelle: "manuell", grund: "telefonisch (erfunden)",
+  await bestaetigungRepository.antwort({ tag: TAG, name: NAME, monday: W.monday, schichtKey: sKey(E), status, stellvertretend: true, quelle: "manuell", grund: "telefonisch (erfunden)",
     gesteTs: "2026-11-02T06:00:00.000Z", erfasstVon: "Dispo (erfunden)", snap: schnappschuss(E, W.monday), alleSchichten: alleSchichtenVon(W, NAME), maId: ID, baustelle: E.baustelle, ziel: { weekTag: TAG, bi: 0, tag: 0 } });
   als("lohn");
 }
@@ -73,6 +73,20 @@ describe("lohn:ist_durchfuehrung_schreiben_1118 — l'Istzeit du Lohn ne pose qu
     expect(JSON.stringify(await sGet("state:conf2", {}))).toBe(conf2);
     expect(istDurchfuehrungHinweis(r)).toBeNull();
   });
+  for (const [status, code, text] of [["abgelehnt", IST_SCHICHT_ABGELEHNT, IST_SCHICHT_ABGELEHNT_TEXT], ["pendeln", IST_SCHICHT_PENDELN, IST_SCHICHT_PENDELN_TEXT]]) {
+    it(`AN, STRICT (décision M6) : Schicht « ${status} » → aucune Durchführung, rien d'écrit, le texte le dit`, async () => {
+      await dispoBestaetigt(status);
+      expect(await bestaetigung()).toBe(status);
+      lohnEntscheidSetzen(IST_DURCHFUEHRUNG_SCHALTER, true);
+      const vor = await spur();
+      const r = await setzen();
+      expect(r.schritte).toEqual({ bestaetigung: code, durchfuehrung: code });
+      expect(await spur()).toEqual(vor);
+      expect(await durchfuehrung()).toBe("offen");
+      expect(istDurchfuehrungHinweis(r)).toBe(text);
+      expect(text).toMatch(/keine Durchführung gesetzt/);
+    });
+  }
   it("AN avec l'ancienne clé aussi AN : la procuration du rôle lohn reste FERMÉE, rien n'est confirmé", async () => {
     lohnEntscheidSetzen(IST_SCHRITTE_SCHALTER, true); lohnEntscheidSetzen(IST_DURCHFUEHRUNG_SCHALTER, true);
     expect(istSchrittBestaetigung({ status: "bestaetigt", stellvertretend: true, durchIstzeit: true }, "lohn")).toBe(false);
