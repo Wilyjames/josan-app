@@ -143,9 +143,35 @@ describe("avec 430100 (interrupteurs AN)", () => {
   it("rejouable : la migration rejouée ne double ni déclencheur ni cloche", async () => {
     const fs = await import("node:fs");
     await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
+    for (const f of SUITEN.filter((x) => migrationsListe().includes(x))) await db.exec(fs.readFileSync("supabase/migrations/" + f, "utf8"));   // l'ordre du dépôt : les suites restent la dernière définition
     expect((await db.query("select count(*)::int n from pg_trigger where tgname in ('trg_hotfix_team_glocke', 'trg_hotfix_team_alle_glocke')")).rows[0].n).toBe(2);
     await db.query("delete from public.notifications where quelle_id like 'tgn:%'");
     await rpc("tom", "select public.team_gruppe_senden($1, 'grp-000007', 'y', false)", [g]);
     expect(await glocken(db, "eva", "tgn:")).toHaveLength(1);
   });
+});
+
+describe("HF-GLOCKE-GRUPPE (20261118110000) : le 2e message de groupe pendant que la cloche n'est pas lue", () => {
+  // Le 42501 de la prod (notification_update_schutz) ne se reproduit pas sous PGlite (essayé : sans la suite, le
+  // 2e message passe aussi) : ce banc tient le GESTE — l'envoi passe, la cloche est mise à jour, une seule entrée,
+  // josan.intern rendu — et la DÉFINITION en vigueur, qui doit être celle de la suite (josan.intern on / v_alt).
+  const GRUPPE = "20261118110000_hotfix_team_gruppe_glocke_intern.sql";
+  it("l'envoi passe, UNE entrée mise à jour (dernier message, non lue), josan.intern rendu", async () => {
+    if (!migrationsListe().includes(GRUPPE)) return;
+    const { db, rpc, g } = await welt();
+    try {
+      await rpc("tom", "select public.team_gruppe_senden($1, 'grp-z-1', 'Eins', false)", [g]);
+      await rpc("tom", "select public.team_gruppe_senden($1, 'grp-z-2', 'Zwei', false)", [g]);
+      for (const wer of ["eva", "anna"]) {
+        const l = await glocken(db, wer, "tgn:");
+        expect(l).toHaveLength(1);
+        expect(l[0]).toMatchObject({ text: "Neue Nachricht von Tom", gelesen_am: null });
+        expect(l[0].ziel.nachricht).toBe("grp-z-2");
+      }
+      expect((await db.query("select coalesce(current_setting('josan.intern', true), '') v")).rows[0].v).not.toBe("on");
+      const def = (await db.query("select pg_get_functiondef('public.team_gruppe_glocke_nach()'::regprocedure) d")).rows[0].d;
+      expect(def).toContain("set_config('josan.intern', 'on', true)");
+      expect(def).toContain("set_config('josan.intern', v_alt, true)");
+    } finally { await db.close(); }
+  }, 600_000);
 });
