@@ -14,6 +14,9 @@ import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { protokollBefund } from "./fotoAnhang.js";
 import { fahrzeugAkteAn, zeitText, protokollDateiname, fzZielNehmen, fzZielHoeren, meineStuecke, artWort, artIkon } from "./fahrzeugAkte.js";
 import { protokollPdfLaden, dateiHerunterladen } from "./protokollPdf.js";
+import { josanPdfLaden } from "./josanPdf.js";
+import { BESTAETIGUNGEN, ZUSTAND_ZEILEN, ZUSTAND_STUFEN } from "./josanFormular.js";
+import { LOGO } from "../../lib/logo.js";
 import { fahrzeugAkteStil } from "./components/fahrzeugAkteStil.js";
 
 /** Un geste de LECTURE : pas un contrôle de formulaire (traverse le garde). */
@@ -58,8 +61,10 @@ export function ProtokollAnsicht({ p, fahrzeug, onClose, toast }) {
     if (laedt) return; setLaedt(true);
     try {
       const lies = async (id) => { try { const d = id ? await getFile(id) : null; return d && d.data ? d.data : null; } catch { return null; } };
-      const [unterschrift, ...fotos] = await Promise.all([lies(p.unterschriftId), ...b.fotos.map(lies)]);
-      const name = await protokollPdfLaden(p, fahrzeug, { unterschrift, fotos: fotos.filter(Boolean) });
+      const fo = p.formular || null;
+      const [unterschrift, unterschriftFirma, skizze, ...fotos] = await Promise.all([lies(p.unterschriftId), lies(fo && fo.unterschriftUebergeberId), lies(fo && fo.skizzeId), ...b.fotos.map(lies)]);
+      const name = fo ? await josanPdfLaden(p, fahrzeug, { logo: LOGO, unterschrift, unterschriftFirma, skizze, fotos: fotos.filter(Boolean) })   // HF 18.11 : le formulaire Josan, à l'identique du papier
+        : await protokollPdfLaden(p, fahrzeug, { unterschrift, fotos: fotos.filter(Boolean) });
       toast && toast("✓ " + name);
     } catch (e) { toast && toast(tt((e && e.message) || "PDF konnte nicht erstellt werden"), "err"); }
     finally { setLaedt(false); }
@@ -79,6 +84,11 @@ export function ProtokollAnsicht({ p, fahrzeug, onClose, toast }) {
         {p.widerrufen && <div className="kf-abl" data-anker="fp.akte-widerrufen">⛔ {tt("Widerrufen")}: {p.widerrufGrund || "—"}{p.widerrufVon ? ` · ${p.widerrufVon}` : ""}</div>}
         {p.selbstAbholung && <div className="kf-abl kf-hinweis">{tt("Per Fahrzeug-QR, ohne Manager übernommen")}</div>}
         <dl className="fz-akte-dl">{zeilen.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        {p.formular && <div className="fz-akte-formular" data-anker="fp.akte-formular">
+          <dl className="fz-akte-dl">{ZUSTAND_ZEILEN.map(([k, l]) => <div key={k}><dt>{l}</dt><dd>{((ZUSTAND_STUFEN.find((x) => x[0] === (p.formular.zustand || {})[k])) || [null, "—"])[1]}</dd></div>)}</dl>
+          <ul className="fz-akte-best">{BESTAETIGUNGEN.filter(([k]) => k in (p.formular.bestaetigt || {})).map(([k, l]) => <li key={k}>{p.formular.bestaetigt[k] ? "☒" : "☐"} {l}</li>)}</ul>
+          <p className="hint">{tt("Bestätigt am")} {zeitText(p.formular.bestaetigtUm)} · {tt("Fassung")} {p.formular.version}</p>
+        </div>}
         <div className="fz-akte-knoepfe">
           {p.unterschriftId ? <Knopf data-anker="fp.akte-unterschrift" onClick={() => datei(p.unterschriftId, `Unterschrift · ${p.kennzeichen} · ${p.maName}`)}>✍ {tt("Unterschrift")}</Knopf>
             : <span className="kf-chip grau">{tt("ohne digitale Unterschrift")}</span>}
