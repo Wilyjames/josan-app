@@ -11,6 +11,11 @@
 //  serveur d'ici — le numéro n'y va que dans le dossier où il est imprimé,
 //  comme avant. Vider la ligne oublie le numéro.
 //
+//  Un numéro de téléphone est une donnée de personne. Sur un appareil partagé,
+//  le compte B ne reçoit jamais le numéro du compte A : la clef porte l'adresse
+//  du compte, et SANS adresse de compte rien n'est retenu ni proposé — il n'y a
+//  pas de clef « de l'appareil ».
+//
 //  Derrière la clé `projektierung:fa_telefon_merken` (schalter.js), ÉTEINTE
 //  par défaut : éteinte, rien n'est lu et rien n'est retenu.
 // ============================================================
@@ -27,30 +32,35 @@ export function telefonOk(nummer) {
 }
 
 const lager = () => { try { return globalThis.localStorage || null; } catch { return null; } };
-const schluessel = (email) => FA_TELEFON_PRAEFIX + (sauber(email).toLowerCase() || "geraet");
+const KONTO_FORM = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** La clef du compte, ou null : sans adresse de compte, pas de clef. */
+const schluessel = (email) => { const k = sauber(email).toLowerCase(); return KONTO_FORM.test(k) ? FA_TELEFON_PRAEFIX + k : null; };
 
 /**
- * Le numéro retenu pour ce compte sur cet appareil, ou "".
- * @param {string} email  l'adresse du compte connecté ("" : l'appareil)
+ * Le numéro retenu pour ce compte sur cet appareil, ou "". Sans adresse de compte : "".
+ * @param {string} email  l'adresse du compte connecté
  */
 export function telefonGemerkt(email, { speicher = lager() } = {}) {
   try {
-    const t = sauber(speicher && speicher.getItem(schluessel(email)));
+    const k = schluessel(email);
+    if (!k || !speicher) return "";
+    const t = sauber(speicher.getItem(k));
     return telefonOk(t) ? t : "";
   } catch { return ""; }
 }
 
 /**
- * Retient le numéro ; "" l'oublie. Un texte qui n'est pas un numéro n'est pas retenu.
+ * Retient le numéro ; "" l'oublie. Un texte qui n'est pas un numéro n'est pas retenu ; sans adresse de compte, rien.
  * @returns {boolean} vrai si le stockage a changé
  */
 export function telefonMerken(email, nummer, { speicher = lager() } = {}) {
   try {
-    if (!speicher) return false;
+    const k = schluessel(email);
+    if (!k || !speicher) return false;
     const t = sauber(nummer);
-    if (!t) { speicher.removeItem(schluessel(email)); return true; }
+    if (!t) { speicher.removeItem(k); return true; }
     if (!telefonOk(t)) return false;
-    speicher.setItem(schluessel(email), t);
+    speicher.setItem(k, t);
     return true;
   } catch { return false; }
 }

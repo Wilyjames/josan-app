@@ -51,13 +51,31 @@ describe("② retenu sur l'appareil, une clef par compte", () => {
     expect(telefonMerken(KONTO, "", { speicher: s })).toBe(true);
     expect(s.m.size).toBe(0);
   });
-  it("ce qui n'est pas un numéro n'est ni retenu ni rendu ; sans compte, la clef de l'appareil", () => {
+  it("ce qui n'est pas un numéro n'est ni retenu ni rendu", () => {
     const s = lager({ [FA_TELEFON_PRAEFIX + KONTO]: "kein Telefon" });
     expect(telefonGemerkt(KONTO, { speicher: s })).toBe("");
     expect(telefonMerken(KONTO, "ruf mich an", { speicher: s })).toBe(false);
     expect(s.m.get(FA_TELEFON_PRAEFIX + KONTO)).toBe("kein Telefon");
-    expect(telefonMerken("", NUMMER, { speicher: s })).toBe(true);
-    expect(s.m.get(FA_TELEFON_PRAEFIX + "geraet")).toBe(NUMMER);
+  });
+  it("appareil partagé : le compte B ne voit pas le numéro de A ; sans adresse de compte, rien n'est retenu ni proposé", () => {
+    // Le contrôle, 18.11.2026 : « Le compte A tape son numéro puis se déconnecte : le compte B ne doit PAS voir le numéro de A.
+    // Sans adresse, rien ne doit être proposé à un autre compte. Un numéro de téléphone est une donnée personnelle. »
+    const s = lager();
+    expect(telefonMerken(KONTO, NUMMER, { speicher: s })).toBe(true);          // A tape son numéro
+    expect(telefonGemerkt("buero@banc.example", { speicher: s })).toBe("");    // B, sur le même appareil
+    for (const ohne of ["", "   ", null, undefined, "geraet", "ohne-at", "a@b"]) {
+      expect(telefonGemerkt(ohne, { speicher: s }), String(ohne)).toBe("");
+      expect(telefonMerken(ohne, "0151 11111111", { speicher: s }), String(ohne)).toBe(false);
+    }
+    expect([...s.m.keys()]).toEqual([FA_TELEFON_PRAEFIX + KONTO]);              // aucune clef « de l'appareil »
+    // Une ancienne clef sans compte, si elle existait, n'est lue par personne.
+    s.m.set(FA_TELEFON_PRAEFIX + "geraet", NUMMER);
+    expect(telefonGemerkt("", { speicher: s })).toBe("");
+    expect(telefonGemerkt("buero@banc.example", { speicher: s })).toBe("");
+    // B tape le sien : chacun garde le sien.
+    expect(telefonMerken("buero@banc.example", "06157 000000", { speicher: s })).toBe(true);
+    expect(telefonGemerkt(KONTO, { speicher: s })).toBe(NUMMER);
+    expect(telefonGemerkt("buero@banc.example", { speicher: s })).toBe("06157 000000");
   });
   it("sans stockage, ou un stockage qui jette : rien, sans erreur", () => {
     expect(telefonGemerkt(KONTO, { speicher: null })).toBe("");
@@ -109,7 +127,10 @@ describe("④ la clé et l'écran", () => {
     expect(seite).toMatch(/data-anker="projektierung-fa1-zeile-telefon" data-herkunft="gemerkt"/);
     expect(seite).toContain("zuletzt von Ihnen eingetragen");
     expect(seite).not.toMatch(/<textarea[^>]*data-anker="projektierung-fa1-feld-telefon"/);
-    // Un autre compte sur le même appareil ne reçoit pas ce numéro.
+    // Un autre compte sur le même appareil ne reçoit pas ce numéro ; sans adresse de compte, personne ne le reçoit.
     expect(html(fall(), { akteurEmail: "buero@banc.example" })).not.toContain(NUMMER);
+    const ohneKonto = html(fall(), { akteurEmail: "" });
+    expect(ohneKonto).not.toContain(NUMMER);
+    expect(ohneKonto).toMatch(/<textarea[^>]*data-anker="projektierung-fa1-feld-telefon"/);
   });
 });
