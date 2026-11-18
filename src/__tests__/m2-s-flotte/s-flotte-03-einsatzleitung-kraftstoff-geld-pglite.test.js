@@ -60,7 +60,7 @@ const schalter = (db, wert) => db.query(
 describe("S-FLOTTE-03 · P023-D1 : montants Kraftstoff et Einsatzleitung", () => {
   let alt, neu; const vorher = {}, specVorher = {};
   beforeAll(async () => {
-    alt = await welt([MIG, "20261111429410_m2_kraftstoff_ma_doppel_lesen.sql", "20261118150000_lohn_sakra_zeitbefunde_server.sql", "20261118150100_lohn_sakra_zeitbefunde_tempo.sql"]);   // LOHN 18.11 : 150000 greffe le corps de 429410 → exclue avec elle (150100 la suit)
+    alt = await welt([MIG, "20261111429410_m2_kraftstoff_ma_doppel_lesen.sql", "20261118150000_lohn_sakra_zeitbefunde_server.sql", "20261118150100_lohn_sakra_zeitbefunde_tempo.sql", "20261118150300_lohn_sakra_zb_ma_id.sql"]);   // LOHN 18.11 : 150000 greffe le corps de 429410 → exclue avec elle (150100 la suit ; 150300 greffe la ligne de 150000)
     neu = await welt([]);
     for (const n of Object.keys(KONTEN)) { vorher[n] = { rest: await rest(alt, n), teil: await teil(alt, n) }; specVorher[n] = await specs(alt, n); }
   }, 240000);
