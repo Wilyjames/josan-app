@@ -6,3 +6,4 @@ base 942 e549faf33543 (inchangée après pose 1129e 07:03:15Z)
 07:06:01Z lohn:nachtschicht_gestern_1117    → 946 58cfba367be9 cmp IDENTIQUE err24 0
 07:07:01Z lohn:feiertag_arbeitsort          → 947 2f0069cf0f45 cmp IDENTIQUE err24 0
 C01 lohn:klaerung_monat_real et C02 rueck:sperre_alle_schichten : AUS (non prouvées ; mois de test clos au staging à faire).
+ÉCART M6 : C3-03 (07:03:53Z) et C3-04 (07:04:09Z) allumées à 16 s d'écart, dans 2 minutes d'horloge différentes mais pas à une minute pleine. Cadence d'une minute pleine respectée ensuite.
