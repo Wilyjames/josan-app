@@ -293,6 +293,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:nachweis_pdf_azk_folgemonat",
   "lohn:sammelruecknahme",
   "lohn:segment_merken",
+  "lohn:uez_editor_sperre_1118",
   "lohn:urlaub_kuerzung_ausblenden",
   "lohn:wochenstunden_vertrag_am",
   "plan:nicht_gesendet_hinweis",
