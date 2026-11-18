@@ -246,6 +246,11 @@ html[data-theme="dark"] .maapp .mx-q-plan .mx-q-verf{color:var(--auf-akzent)}
       (« anwese|abwesend », pastille au-dessus du mot). Ici : deux colonnes, pastille + mot sur une ligne, et la rangée
       passe sous le nom quand la place manque (390, 360). */
 .maapp .mx-sh-b>[data-anker="ma-sakra-zeit"]{flex:none;max-height:none;overflow:visible;margin-bottom:0}
+/* 18.11.2026 (suite R9 de 3bdc, M6) : dans la fiche, la table de la Zeiterfassung (.tbl-wrap, plafond de la page
+   min(64vh,600px) + overflow:auto) gardait SON défilement dans la fiche qui défile déjà : deux défilements imbriqués.
+   Dans la fiche seulement, la table prend sa hauteur ; la fiche fait le seul défilement (la largeur de la fiche reste
+   sous la requête de conteneur ze-tbl ≤ 1279 : la table y est en cartes, rien ne déborde en largeur). */
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .tbl-wrap.ze-tbl-wrap{max-height:none;overflow:visible}
 .maapp [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r{flex-wrap:wrap;row-gap:var(--sp-2)}
 .maapp .mx-sh-b [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r>span:not(.mx-pres){flex:1 1 auto;min-width:0}
 .maapp .mx-sh-b [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r>span.mx-pres{flex:1 1 calc(var(--sp-7) * 5);grid-template-columns:repeat(2,minmax(0,1fr))}
