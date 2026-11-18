@@ -626,6 +626,18 @@ export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigu
 // LOHN 18.11 · ticket M3 (b) (EIN seulement) : le retour saisi par l'écran (`erfassen` avec `nachConf2`) attend ICI sa
 // validation, qui écrit state:conf2 PUIS state:warueck. conf2 refusée → rien rangé ; le second essai (même clef d'envoi) le reprend.
 const AUSSTEHEND = new Map();
+// M3 (OUI staging, avant la prod) : un retour saisi et pas encore rangé ne se perd pas en SILENCE — tant qu'il attend,
+// quitter ou recharger la page demande confirmation (beforeunload) ; le hôte d'avertissement tombe dès que la file est vide.
+export const AUSSTEHEND_WARNUNG = "Rückmeldung noch nicht gespeichert";
+let ausstehendHoerer = null;
+function ausstehendWache() {
+  const w = typeof window !== "undefined" ? window : null;
+  if (!w || typeof w.addEventListener !== "function") return;
+  if (AUSSTEHEND.size && !ausstehendHoerer) {
+    ausstehendHoerer = (e) => { if (e && typeof e.preventDefault === "function") e.preventDefault(); if (e) e.returnValue = AUSSTEHEND_WARNUNG; return AUSSTEHEND_WARNUNG; };
+    w.addEventListener("beforeunload", ausstehendHoerer);
+  } else if (!AUSSTEHEND.size && ausstehendHoerer) { w.removeEventListener("beforeunload", ausstehendHoerer); ausstehendHoerer = null; }
+}
 const ausstehendVon = (all, id) => ((all || []).some((r) => r.id === id) ? null : (AUSSTEHEND.get(id) || null));
 const _rueckRepositoryRoh = {
   /** Tout ce que voit le board d'une semaine : retours, fälle, relances. */
@@ -679,7 +691,7 @@ const _rueckRepositoryRoh = {
       const wartet = Array.from(AUSSTEHEND.values()).find((x) => x.rueck.id === rueck.id || (ruf && x.rueck.clientRequestId === ruf));
       if (wartet) return wartet.rueck;
       const eintrag = ruf ? { ...rueck, clientRequestId: ruf } : rueck;
-      AUSSTEHEND.set(eintrag.id, { rueck: eintrag, rueckwirkend });
+      AUSSTEHEND.set(eintrag.id, { rueck: eintrag, rueckwirkend }); ausstehendWache();
       return eintrag;
     }
     // Le champ n'entre que s'il a ete DIT : une transcription sans clef garde
@@ -838,7 +850,7 @@ const _rueckRepositoryRoh = {
     const entschieden = (r) => ({ ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, uebersprungen, vorher, ...(vorbeiAusgelassen.length ? { vorbei_ausgelassen: vorbeiAusgelassen } : {}) });
     if (wartend) {   // ticket M3 (b), EIN : conf2 a passé — le retour entre dans state:warueck déjà validé, puis la ligne erfasst du Verlauf
       await sSet(RUECK_KEY, [...(all || []), entschieden(rueck)]);
-      AUSSTEHEND.delete(id);
+      AUSSTEHEND.delete(id); ausstehendWache();
       await spure({ aktion: "whatsapp_rueckmeldung_erfasst", akteur: rueck.erfasst_von || null, vorher: null, nachher: "offen", grund: rueck.grund || null,
         ref: { tag: rueck.tag, name: rueck.name, rueckId: rueck.id },
         details: { antwort: rueck.antwort || null, quelle: rueck.quelle || null, umfang: rueck.umfang || null, schichtKey: rueck.schichtKey || null,
