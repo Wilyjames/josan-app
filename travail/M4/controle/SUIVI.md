@@ -2428,3 +2428,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  C3-06 lohn:nachtschicht_gestern_1117 → 946 md5 58cfba367be9
  C3-07 lohn:feiertag_arbeitsort → 947 md5 2f0069cf0f45
  Correction : la ligne 1129e de SUIVI dit 06:29Z, l'heure exacte est 06:31Z. Lot B : cartes refaites après C3-07.
+- 06:37Z · R9 1129e PASS (M6) sauf vitesse Diagnose 1451–1651 ms vs 301 ms (1 échantillon 1129d). Diagnose n'importe aucun fichier de 1129e (vérifié CTRL : sammler.js cite projektierung en commentaire seulement). A/B demandé : ≥5 mesures par côté, médianes, écart ≤ 20 % = bruit → OK prod ; sinon pas de pose. Relevés APRÈS : FA Abschnitt 1 à 390, von/nach 2 voies, fiche Sakra réelle.
