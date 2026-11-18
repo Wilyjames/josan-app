@@ -32,7 +32,7 @@ import { readFileSync } from "node:fs";
 const CHEMIN = "src/legacy/App.jsx";
 const MODULE = "../modules/einsatzsteuerung/components/SchichtDetail.jsx";
 
-/** Le fichier sans ses commentaires — ni `/* … *​/` ni `//` jusqu'au bout de ligne. */
+/** Le fichier sans ses commentaires — ni `/* … *\/` ni `//` jusqu'au bout de ligne. */
 const ohneKommentare = (t) =>
   t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1");
 

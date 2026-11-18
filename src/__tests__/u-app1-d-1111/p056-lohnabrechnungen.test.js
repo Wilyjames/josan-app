@@ -6,7 +6,7 @@
 // 056-4 / P098-2 — un .txt / .exe était rangé comme bulletin. Attendu : refus « Bitte Datei wählen (PDF oder Foto) ».
 // 056-5 — la question de suppression disait « 2026-11 ». Attendu : « November 2026 ».
 import { describe, it, expect, afterEach } from "vitest";
-import { block, zeile, ausfuehren, klammerAb } from "../lot-c-app-1111/_app.js";
+import { block, zeile, ausfuehren } from "../lot-c-app-1111/_app.js";
 import { lohnabrechnungenGruppen } from "../../modules/lohn/lohnabrechnungen.js";   // P12 (train 41)
 import { abrechnungenGruppenAn, abrechnungenGruppenSetzen } from "../../modules/lohn/abrechnungenGruppenSchalter.js";   // T44 P12 : la cle lohn:abrechnungen_gruppen, AUS
 
