@@ -87,7 +87,14 @@ describe("le mois dans lequel on vit s'ouvre (K-1417)", () => {
     // La règle écrite ne comble aucun trou : le mois COURANT s'ajoute une fois,
     // et rien ne va chercher les mois vides d'avant.
     for (const [nom, b] of [["MonatView", block(APP, "function MonatView(")], ["MonatTab", block(LOHN, "function MonatTab(")]]) {
-      expect(b, nom).not.toMatch(/while\s*\(|fuellen|combler|luecke/i);
+      // 18.11.2026 · DÉCISION DU PROPRIÉTAIRE (QCM, « Mois vide » : « Combler entre deux mois ») — K-1417 est desserré sur
+      // UN point, dans le Lohn-Monat seul et sous la clé lohn:monat_liste_lueckenlos_1118 (AUS par défaut) : un mois vide
+      // ENTRE deux mois de la barre devient ouvrable, par UN appel à `monateLueckenlos` (modules/lohn/monatListe.js, banc
+      // lohn-1117/monat-liste-lueckenlos). Rien avant le premier mois, rien après le dernier ; clé éteinte, la barre
+      // est celle de K-1417. « Monat & Statistik » (MonatView) n'est pas touché. Tout AUTRE comblement reste interdit.
+      const ohneEntscheid1118 = nom === "MonatTab" ? b.replace(/monateLueckenlos\(/, "").replace(/\/\/ 18\.11\.2026 \(Inhaber\)[^\n]*/, "") : b;
+      if (nom === "MonatTab") expect((b.match(/monateLueckenlos\(/g) || []).length, "MonatTab : un seul appel, celui de la décision du 18.11").toBe(1);
+      expect(ohneEntscheid1118, nom).not.toMatch(/while\s*\(|fuellen|combler|luecke/i);
       const zusaetze = [...b.matchAll(/\[\.\.\.monateMitDaten,\s*monatJetzt\]/g)];
       expect(zusaetze.length, `${nom} : le mois courant ajouté une seule fois`).toBe(1);
     }

@@ -290,6 +290,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:ln_versionen_marke_1117",
   "lohn:monat_export_geldspalten_1117",
   "lohn:monat_geteilt",
+  "lohn:monat_liste_lueckenlos_1118",
   "lohn:nachweis_pdf_azk_folgemonat",
   "lohn:sammelruecknahme",
   "lohn:segment_merken",
