@@ -143,3 +143,26 @@ Avant / après (banc `src/__tests__/lenteur-1118/smart-konto-liest-statt-schreib
 - Sans clé : la réponse est une fonction pure de la ligne (migration 20261103171000) ; même version + même heure = même réponse. Autre compte, tête illisible, copie de plus de trois jours, sortie : jamais la copie.
 - Banc : `src/__tests__/lenteur-1118/koepfe-ganz-geraet.test.js` (10 cas) + les 9 bancs existants des têtes : 117 tests verts.
 - Mesure locale (banc) : rechargement, ligne inchangée → 0 appel de la porte au lieu de 1. Gain réel en prod : à mesurer par M6 au staging.
+
+## Lot 7 — Verwaltung & System : le tableau Mitarbeiter ne pose plus toutes ses lignes d'un coup (clé `perf:stamm_ma_zeilen`, AUS)
+
+- Cause : l'écran pose 8 061 nœuds, dont 5 101 pour le seul tableau « Mitarbeiter (120) », et 843 champs de saisie (7 par personne) dans la même tâche.
+- Correctif : les 20 premières lignes tout de suite, les suivantes quand la page les approche (`StammMaZeile`, sur `SichtbarZeilen`). Recherche, « + Mitarbeiter », impression : comme avant. Clé éteinte : même DOM (banc ③ et preuve T36-E2).
+- Banc T36-E1 (texte figé octet pour octet) : les trois endroits changés sont déclarés dans `src/__tests__/t36/_design-stamm-5.js`, comme F1 et T44-I1 avant. Fixture inchangée. À juger par CTRL.
+- Mesure (boot-bank, build de prod, carte prod, 120 MA, CPU×4, aller-retour 150 ms ; 2 passages avant, 2 après — pas 5) :
+
+| Verwaltung & System | clé éteinte | clé allumée |
+|---|---|---|
+| nœuds | 8 061 | 4 568 |
+| champs de saisie | 936 | 236 |
+| premier affichage | 1 025 – 1 169 ms | 604 – 622 ms |
+| plus longue tâche | 1 172 ms | 605 ms |
+| écran stable | 3 391 – 3 566 ms | 2 192 – 2 578 ms |
+
+- Reste lourd sur cet écran, non touché : « Vertragliche Wochenstunden » (874 nœuds) ; et, écran Personal, « Übersicht — alle Mitarbeiter × Dokumenttypen » (4 112 nœuds, 795 ms de tâche longue à CPU×4).
+
+## Non fait, et pourquoi
+
+- « Regrouper les 22 appels » : sans objet. Avec la carte de prod (`chat:bilanz = server`) la salve fait 21 requêtes, sans les 22 `kv_tabellen_lesen` ; ils venaient de la carte du banc.
+- « Garder les onglets Mitarbeiter montés » : refusé par mesure et par risque. Mesure : changer d'onglet Mitarbeiter prend 10 à 160 ms en local, il n'y a rien à gagner. Risque : un onglet monté fait tourner ses effets même caché — `MaChat` (App.jsx l.21385 et suivantes) pose la quittance de lecture des messages de la Dispo dans un effet ; monté en fond, il marquerait « lu » ce que la personne n'a pas vu.
+- Le propriétaire a répondu à M6 (08:29Z) que l'app n'est plus lente depuis 1129e (mois clos lus en parallèle, en prod 07:03Z).
