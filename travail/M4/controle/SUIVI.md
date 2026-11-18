@@ -2590,3 +2590,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Rückgabe avec 2 cases (sans Führerschein) : CTRL d'accord.
    Remarque : la porte est côté client. Fuhrpark vit dans app_state, sans garde serveur pour ce champ, comme toutes les portes fuhrpark aujourd'hui. Pas bloquant.
    Pour allumer fuhrpark:protokoll_josan_formular : R9 à 390/1280 (Übernahme et Rückgabe, refus sans cases, PDF A4), VITESSE, lecture d'un ancien protocole sous AN, puis une carte neuve.
+- 12:57Z · SK-01 lohn:sakra_abrechnung_knapp_1118 AN (M6 12:54Z, OUI de M3 6oi4). cmp CTRL de LOTSK-01-prod-apres : IDENTIQUE à 956 2db03e58713e. err24 : 1 ligne d'info hook. CARTE PROD = 956 2db03e58713e. Reste à voir : la vitesse +5 à 12:59Z.
+   Conditions de M3, gardées par écrit :
+   - la donnée arrive toujours au client, la clé ne la cache qu'à l'écran ;
+   - l'exception à la clause 226 est inscrite au registre (par M6) ;
+   - un lot serveur Sakra reste ouvert pour le train suivant ;
+   - la 1re vue réelle d'un Sakra en prod est à vérifier (il n'existe pas de compte Sakra de test au staging).
+   Carte lotLM REFAITE sur la base 956 : prod-attendu-lotLM-1257-01-CTRL.json = 957 6cc347a925a8 (diff = 1 clé). L'ancienne lotLM-1224-01 (956 f86672dd0062) est périmée et ne doit pas être posée. Conditions inchangées (harnais a/b/c, VITESSE). M3.paie : CONFORME, pas de BLOQUE (lndm).
+   69043e5814 : OUI staging de M3 et M3.paie (4xxw, p9ps). AVANT LA PROD, LOHN doit fermer sur la même branche :
+   R-a : un cas de banc d'écriture induite sous claims (la mutation de pg_trigger_depth survit) ;
+   R-b : un cas conf2 avec une vraie plan:week et un monday à la bascule été/hiver.
+   → 6904 n'entre PAS dans le 1129j tel quel. Il faut un sha neuf avec R-a et R-b, que CTRL rejuge.
+   Wechselwoche (décision de M3) : l'échec complet de woche_bestaetigen est accepté si le message nomme le mois clos ; un ticket LOHN suit. Lu i1z0 : le propriétaire dit NON au droit ① ; cela correspond à 255e (② seul).
