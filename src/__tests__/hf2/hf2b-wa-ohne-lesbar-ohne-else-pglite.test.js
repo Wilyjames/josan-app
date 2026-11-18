@@ -22,6 +22,13 @@
 //    values ('state:wa_ohne', '*', '…') on conflict (muster) do nothing;
 //  même audience que state:wa. La session MA n'est pas concernée (le juge
 //  lese_rest est muet hors Dispo ; 433650 B7 garde le masque MA).
+//
+//  18.11.2026 · ACTE DE REGISTRE (M6.DIAG, demande de M6 pour hf/1129c) — le banc passe dans le sens
+//  « APRÈS HF2 ». La migration HF2 20261116140100_hf2_wa_ohne_lese_rest.sql (en prod depuis hf/1125e) pose
+//  exactement la ligne proposée ci-dessus. Sous EIN, state:wa_ohne s'écrit donc pour les trois profils qui envoient.
+//  Le refus d'avant n'est PAS retiré : il devient le TÉMOIN ③. On ôte la ligne de HF2 dans ce banc seulement :
+//  le refus revient, à l'identique. La cause reste mesurée, et la réparation l'est aussi. Plus strict
+//  qu'avant : ① et ② exigent aussi que la ligne de HF2 soit là, avec son audience « * ».
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code } from "../droits-fuites/_basis.js";
@@ -46,8 +53,8 @@ const schreiben = (rolle, key, wert) => als(db, rolle, () => code(db.query(
   "insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [key, JSON.stringify(wert)])));
 const zeile = async (key) => (await db.query("select value from public.app_state where key = $1", [key])).rows[0] || null;
 
-describe("HF2.b — state:wa_ohne sous app_state.lesbar_ohne_else", () => {
-  it("AUS : les profils qui envoient écrivent state:wa ET state:wa_ohne", async () => {
+describe("HF2.b — state:wa_ohne sous app_state.lesbar_ohne_else, après HF2 (20261116140100)", () => {
+  it("⓪ AUS : les profils qui envoient écrivent state:wa ET state:wa_ohne", async () => {
     await schalter("app_state.lesbar_ohne_else", false);
     for (const r of SENDER) {
       expect(await urteil(r), r).toEqual({ "state:wa": { lesen: true, schreiben: true }, "state:wa_ohne": { lesen: true, schreiben: true } });
@@ -55,19 +62,43 @@ describe("HF2.b — state:wa_ohne sous app_state.lesbar_ohne_else", () => {
     }
   }, 120000);
 
-  it("EIN (la prod) : state:wa s'écrit, state:wa_ohne est REFUSÉE — la cause du toast", async () => {
-    await schalter("app_state.lesbar_ohne_else", true);
-    for (const r of SENDER) {
-      const u = await urteil(r);
-      expect(u["state:wa"], r).toEqual({ lesen: true, schreiben: true });
-      expect(u["state:wa_ohne"], r).toEqual({ lesen: false, schreiben: false });
-      expect(await schreiben(r, "state:wa", { [`hf2b_${r}`]: "2026-11-16T13:40:00Z" }), r).toBe("ok");
-      expect(await schreiben(r, "state:wa_ohne", { [`hf2b_${r}_ein`]: "x" }), r).not.toBe("ok");
-    }
-    await schalter("app_state.lesbar_ohne_else", false);
+  it("① HF2 est posée : app_state_lese_rest porte state:wa_ohne, audience « * », comme state:wa", async () => {
+    const r = (await db.query("select muster, permission from public.app_state_lese_rest where muster in ('state:wa_ohne', 'state:wa') order by muster")).rows;
+    expect(r.find((x) => x.muster === "state:wa_ohne"), "la ligne de 20261116140100").toEqual({ muster: "state:wa_ohne", permission: "*" });
   }, 120000);
 
-  it("CORRECTIF PROPOSÉ (dans ce banc seulement) : une ligne de app_state_lese_rest rend l'écriture, EIN comme AUS", async () => {
+  it("② EIN (la prod, après HF2) : state:wa ET state:wa_ohne s'écrivent pour les trois profils qui envoient ; la session MA reste fermée", async () => {
+    await schalter("app_state.lesbar_ohne_else", true);
+    try {
+      for (const r of SENDER) {
+        expect(await urteil(r), r).toEqual({ "state:wa": { lesen: true, schreiben: true }, "state:wa_ohne": { lesen: true, schreiben: true } });
+        expect(await schreiben(r, "state:wa", { [`hf2b_${r}`]: "2026-11-16T13:40:00Z" }), r).toBe("ok");
+        expect(await schreiben(r, "state:wa_ohne", { [`hf2b_${r}_ein`]: "x" }), r).toBe("ok");
+      }
+      const ma = await als(db, "ma", async () => (await db.query("select public.app_state_schreibbar('state:wa_ohne') s")).rows[0].s);
+      expect(ma).not.toBe(true);
+    } finally { await schalter("app_state.lesbar_ohne_else", false); }
+  }, 120000);
+
+  it("③ TÉMOIN (la cause d'avant HF2) : sans la ligne de HF2, sous EIN, state:wa s'écrit et state:wa_ohne est REFUSÉE — le toast", async () => {
+    const alt = (await db.query("select muster, permission, notiz from public.app_state_lese_rest where muster = 'state:wa_ohne'")).rows[0];
+    await db.query("delete from public.app_state_lese_rest where muster = 'state:wa_ohne'");
+    await schalter("app_state.lesbar_ohne_else", true);
+    try {
+      for (const r of SENDER) {
+        const u = await urteil(r);
+        expect(u["state:wa"], r).toEqual({ lesen: true, schreiben: true });
+        expect(u["state:wa_ohne"], r).toEqual({ lesen: false, schreiben: false });
+        expect(await schreiben(r, "state:wa", { [`hf2b_${r}`]: "2026-11-16T13:40:00Z" }), r).toBe("ok");
+        expect(await schreiben(r, "state:wa_ohne", { [`hf2b_${r}_ohne_hf2`]: "x" }), r).not.toBe("ok");
+      }
+    } finally {
+      await schalter("app_state.lesbar_ohne_else", false);
+      if (alt) await db.query("insert into public.app_state_lese_rest (muster, permission, notiz) values ($1, $2, $3) on conflict (muster) do nothing", [alt.muster, alt.permission, alt.notiz]);
+    }
+  }, 120000);
+
+  it("④ LE CORRECTIF (= HF2) rend l'écriture EIN comme AUS ; ré-insérer la ligne ne change rien (on conflict)", async () => {
     await db.query("insert into public.app_state_lese_rest (muster, permission, notiz) values ('state:wa_ohne', '*', 'HF2.b banc') on conflict (muster) do nothing");
     try {
       for (const an of [true, false]) {
@@ -82,8 +113,8 @@ describe("HF2.b — state:wa_ohne sous app_state.lesbar_ohne_else", () => {
       const ma = await als(db, "ma", async () => (await db.query("select public.app_state_schreibbar('state:wa_ohne') s")).rows[0].s);
       expect(ma).not.toBe(true);
       expect(await zeile("state:wa_ohne")).not.toBeNull();
+      expect((await db.query("select notiz from public.app_state_lese_rest where muster = 'state:wa_ohne'")).rows[0].notiz, "la ligne de HF2 n'est pas écrasée").toMatch(/^HF2 \(16\.11\.2026\)/);
     } finally {
-      await db.query("delete from public.app_state_lese_rest where muster = 'state:wa_ohne'");
       await schalter("app_state.lesbar_ohne_else", false);
     }
   }, 120000);
