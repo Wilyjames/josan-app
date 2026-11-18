@@ -187,4 +187,4 @@ Mets à jour `annuaire/M6.md` avec les nouvelles sessions.
 | M6.lohn | docs/UEBERGABE-LOHN-NOUVEAU-COMPTE.md sur m6/lohn-zug-naechster-1118 | 644dc2c895 | PRÊT 23:06Z |
 | Projektierung | travail/M6/projektierung/UEBERGABE-NOUVEAU-COMPTE.md | 0fd7d1d355 | PRÊT 23:08Z ; m6/eslint-central-1117 et -1129c ne sont PAS en prod |
 | M6.asm-41-42 | travail/M6.asm-41-42/UEBERGABE-NOUVEAU-COMPTE.md | — | attendu |
-| M6.diag | travail/M6.diag/UEBERGABE-NOUVEAU-COMPTE.md | — | attendu |
+| M6.diag | travail/M6.diag/UEBERGABE-NOUVEAU-COMPTE.md | b592de6300 | PRÊT 23:10Z ; ticket fuhrpark-pdf pas commencé |
