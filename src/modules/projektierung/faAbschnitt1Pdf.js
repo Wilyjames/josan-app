@@ -177,7 +177,19 @@ export async function faAbschnitt1Pdf(pdfLib, a1) {
   for (const cx of [120.5, 444.5]) { mitte("Gleisbezeichnung /", cx, t + 25.4, { f: true }); mitte("Feldseite", cx, t + 37.9, { f: true }); }
   for (const cx of [217.25, 541.25]) { mitte("Angaben", cx, t + 25.4, { f: true }); mitte("[m]*", cx, t + 37.9, { f: true }); }
   ["Arbeitsgleis", "(Bezeichnung) /", "Angaben zur Feldseite", "(Lage)"].forEach((z, i) => mitte(z, 313.75, t + i * 12.45, { f: true }));
-  [[w.breiteLinksGleis, 58.1], [w.breiteLinksM, 189.2], [w.arbeitsgleis, 251.6], [w.breiteRechtsGleis, 382.2], [w.breiteRechtsM, 513.3]].forEach(([v, x]) => text(v, x, t + 52, { farbe: blau }));
+  // Chaque valeur reste dans sa case (bord droit) : le corps descend jusqu'à 7, puis le texte passe sur deux lignes.
+  const zelle = (v, x, rechts) => {
+    const breite = rechts - x - 2;
+    for (let size = 10.3; size >= 7; size -= 0.5) if (breiteVon(v, size, false) <= breite) { text(v, x, t + 52 + (10.3 - size) / 2, { farbe: blau, size }); return; }
+    const zeilen = umbrechen(druckbar(v), breite, (z) => breiteVon(z, 6, false));
+    const zwei = zeilen.length > 2 ? [zeilen[0], zeilen.slice(1).join(" ")] : zeilen;
+    zwei.forEach((z, i) => {
+      let s = z;
+      while (s.length > 1 && breiteVon(s, 6, false) > breite) s = s.slice(0, -2) + "…";
+      text(s, x, t + 51.8 + i * 6.6, { farbe: blau, size: 6 });
+    });
+  };
+  [[w.breiteLinksGleis, 58.1, 186], [w.breiteLinksM, 189.2, 248.5], [w.arbeitsgleis, 251.6, 379], [w.breiteRechtsGleis, 382.2, 510], [w.breiteRechtsM, 513.3, 572.5]].forEach(([v, x, rechts]) => zelle(v, x, rechts));
   umbrechen(HINWEIS_BREITE, XR - X, (s) => normal.widthOfTextAtSize(s, 7.6)).forEach((z, i) => text(z, X, t + 68.3 + i * 9.2, { size: 7.6 }));
   y = t + 90.5; folge(X, y, [["Räumzeit (Arbeitsgleis): ", {}], [w.raeumzeit, { farbe: blau }]]);
   y += 16.2; platz(72);

@@ -82,8 +82,16 @@ const schluessel = (g) => `${g.art}${g.nr}`;
 /** « XMS / Bf Musterstadt, Gleis 22G101 » → « Gleis 22G101 ». */
 export function gleisKurz(name) {
   const t = sauber(name);
-  const m = t.match(/Gleis\s+\S+(?:\s?G\d+)?/);
-  return m ? m[0].replace(/[,;]$/, "") : t;
+  // « Gleis 22G101 », « Gleis 702/712 » : le mot après « Gleis » n'est pas une préposition.
+  const m = t.match(/Gleis\s+(?!(?:von|nach|zwischen|bei|im|in|am|auf)\b)\S+(?:\s?G\d+)?/);
+  if (m) return m[0].replace(/[,;]$/, "");
+  // Une voie de ligne : « 3280 Gleis von Bf A nach Bf B » ; on garde le numéro de ligne, on coupe la position (« Auf Höhe von … »).
+  const r = t.match(/(?:^|\s)((?:\d{4}(?:-\d)?\s+)?Gleis\s+von\s+.+?\s+nach\s+.+?)(?=\s+(?:auf\s+höhe|von|bis|zwischen)\b|[,;]|$)/i);
+  if (r) return r[1].trim();
+  // Une voie nommée par son aiguille : « … Weiche 702 von Asig … ».
+  const w = t.match(/\bWeiche\s+\S+/);
+  if (w) return w[0].replace(/[,;]$/, "");
+  return t;
 }
 
 /** « 12.12.2026 » + n jours → « 17.12.2026 » ; une date illisible revient telle quelle. */

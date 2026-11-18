@@ -41,7 +41,7 @@ import { faAbschnitt1An, faNurAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, l
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
-import { kmText } from "../schema.js";
+import { kmSpanne, kmText } from "../schema.js";
 import { PARAMETER } from "../regelwerk.js";
 import { dossierIdNeu, projektierungRepository } from "../repository.js";
 import { berlinZeit } from "../../../lib/dates.js";
@@ -739,7 +739,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           <div className="table-scroll"><table className="tbl"><thead><tr><th />
             {plan.tabelle31.map((s, i) => <th key={s.gleis}>{m.gleise[i].art === "agl" ? tt("Arbeitsgleis") : tt("Nachbargleis")} {m.gleise[i].nr}<div className="fns">{s.name}</div></th>)}</tr></thead>
             <tbody>
-              <tr><td>{tt("km von – bis")}</td>{m.gleise.map((g) => <td key={g.art + g.nr} className="tnum">{kmText(g.kmVon) || "—"} – {kmText(g.kmBis) || "—"}</td>)}</tr>
+              <tr><td>{tt("km von – bis")}</td>{m.gleise.map((g) => <td key={g.art + g.nr} className="tnum">{kmSpanne(g.kmVon, g.kmBis)}</td>)}</tr>
               <tr><td>{tt("Geschwindigkeit aus 2.9 [km/h]")}</td>{m.gleise.map((g) => <td key={g.art + g.nr} className="tnum">{(plan.tabelle31.find((s) => s.gleis === `${g.art}${g.nr}`) || {}).sperrung === "Ja" ? tt("gesperrt") : zelle(g.vArbeitKmh)}</td>)}</tr>
               {REIHEN.map(([feld, wort]) => <tr key={feld}><td>{tt(wort)}</td>{plan.tabelle31.map((s) => <td key={s.gleis} className="tnum">{zelle(s[feld])}</td>)}</tr>)}
             </tbody></table></div>

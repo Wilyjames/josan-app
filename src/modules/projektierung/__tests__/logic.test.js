@@ -176,6 +176,25 @@ describe("⑤ l'Arbeitsstelle et « Von und Nach »", () => {
     expect(vonNach("Gleis von Musterstadt nach Beispielheim (Ri 1)")).toEqual(["Musterstadt", "Beispielheim"]);
     expect(vonNach("Weiche 12")).toBeNull();
   });
+
+  it("deux écritures de plus, vues dans les plans réels : « Ort-Ort (…) » et « Richtungsgleis XX-YY »", () => {
+    expect(vonNach("Musterstadt-Beispielheim (inkl. Ausfahrabschnitt Musterstadt Gl. 802)")).toEqual(["Musterstadt", "Beispielheim"]);
+    expect(vonNach("Musterstadt - Bad Beispielheim")).toEqual(["Musterstadt", "Bad Beispielheim"]);
+    expect(vonNach("IH-Grenze km 9,500 bis Signal 94A (km 11,424), Richtungsgleis MS-BH")).toEqual(["MS", "BH"]);
+    // Une borne de travaux n'est pas un nom de lieu.
+    expect(vonNach("IH-Grenze km 9,500")).toBeNull();
+    expect(vonNach("Gleis 90G301 zwischen 90W55 und 90W24")).toBeNull();
+  });
+
+  it("chaque nom va du côté de SON kilomètre : 1.3 écrit de km 13,000 à km 12,400 → le premier nom à droite", () => {
+    const m = siplaModell(schulfall());
+    const a = m.abschnitte1[0];
+    const umgedreht = { ...m, abschnitte1: [{ ...a, kmVon: a.kmBis, kmBis: a.kmVon }, ...m.abschnitte1.slice(1)] };
+    expect(planen(umgedreht).blaetter[0].vonNach).toEqual(["22B", "11A"]);
+    // Le plan dessiné à km décroissants : le côté gauche porte le grand km, donc le nom écrit à ce km.
+    expect(planen(m, { planKmAbsteigend: true }).blaetter[0].vonNach).toEqual(["22B", "11A"]);
+    expect(planen(m).blaetter[0].vonNach).toEqual(["11A", "22B"]);
+  });
 });
 
 describe("⑥ les contrôles", () => {

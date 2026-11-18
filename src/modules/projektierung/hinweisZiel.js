@@ -35,7 +35,7 @@ export const ANGABEN_REITER = "angaben";
 const GLEIS_FELD = Object.freeze({
   geschwindigkeit_2_9_fehlt: "vArbeitKmh", geschwindigkeit_fehlt: "vArbeitKmh", geschwindigkeit_ueber_grenze: "vArbeitKmh",
   geschwindigkeit_ueber_vzul: "vArbeitKmh", gleis_mit_zwei_geschwindigkeiten: "vArbeitKmh",
-  km_fehlt: "kmVon", keine_massnahme_angekreuzt: "massnahme", mehrere_massnahmen_angekreuzt: "massnahme",
+  km_fehlt: "kmVon", sh2_km_fehlt: "kmVon", keine_massnahme_angekreuzt: "massnahme", mehrere_massnahmen_angekreuzt: "massnahme",
   ngl_massnahme_ohne_regel: "massnahme", agl_massnahme_ohne_regel: "massnahme",
   raeumzeit_fehlt: "raeumzeitS", raeumzeit_ueber_grenze: "raeumzeitS", erhoehung_sicherheitsfrist_angekreuzt: "raeumzeitS",
 });

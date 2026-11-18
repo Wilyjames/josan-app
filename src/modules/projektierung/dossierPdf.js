@@ -59,6 +59,7 @@ export const TEIL_GRUND = Object.freeze({
   [TEIL.BLAETTER]: "für diesen Plan gibt es kein Projektierungsblatt",
   [TEIL.WARNSYSTEM]: "kein Blatt mit Warnsystem",
   [TEIL.FESTE_ABSPERRUNG]: "keine Feste Absperrung im Plan",
+  FA_ABSCHNITT1: "im Plan vorhanden: Auf- und Abbau über ihren eigenen Abschnitt 1",
   [TEIL.WEITERE]: "keine weiteren Projektierungen",
   [TEIL.LAGEPLAENE]: "keine Zeichnung im Dossier",
   [TEIL.LF]: "keine Lf-Signalisierung übergeben",
@@ -90,7 +91,11 @@ export function teileVon(eingabe) {
     [TEIL.ZUSATZ]: (eingabe.zusatzTeile || []).some((t) => t && typeof t.seiten === "function"),
     [TEIL.HINWEISE]: true, [TEIL.REGELN]: Boolean(plan), [TEIL.UNTERSCHRIFTEN]: true,
   };
-  return DOSSIER_TEILE.map(([teil, titel]) => ({ teil, titel, vorhanden: Boolean(da[teil]), grund: da[teil] ? null : TEIL_GRUND[teil] || null }));
+  // Une Feste Absperrung que le plan demande, mais dont seul l'Abschnitt 1 se fait (fa_nur_abschnitt1) :
+  // elle est dans le plan, on ne dit pas le contraire sur la page de garde.
+  const faNurAbschnitt1 = Boolean(plan) && (plan.faGleise || []).length > 0;
+  const grundVon = (teil) => (teil === TEIL.FESTE_ABSPERRUNG && faNurAbschnitt1 ? TEIL_GRUND.FA_ABSCHNITT1 : TEIL_GRUND[teil] || null);
+  return DOSSIER_TEILE.map(([teil, titel]) => ({ teil, titel, vorhanden: Boolean(da[teil]), grund: da[teil] ? null : grundVon(teil) }));
 }
 
 /** Le nom du fichier : le numéro du plan, la version, l'état de sortie. Planification terminée
