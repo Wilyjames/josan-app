@@ -1,0 +1,82 @@
+R9 (preuve avant allumage) — fuhrpark:fahrzeug_akte et fuhrpark:protokoll_josan_formular
+Date : 18.11.2026 · STAGING SEULEMENT · code e27d61b295 (bundle index-BolgA_75.js, servi au staging, vérifié)
+Prod : rien touché (ni SQL, ni deploy). Aucun commit, aucun push, aucun deploy.
+Comptes : r9-buero (rôle fuhrpark), r9-ma (maId au5rgz4). Véhicule de test : R9-TEST1 (id b415d281…, inventé, sans détenteur).
+Captures : scratchpad/captures-r9/fz-keys-1118/ (84 fichiers, PNG + 1 PDF). Scripts : fzs.cjs (écrans + temps, écritures bloquées),
+fzw.cjs (écriture), fzm.cjs (Profil MA), fzp.cjs (PDF), fzk-toggle.sh ; journaux fzk-*.log, fzw-p2.log.
+
+ÉTAT DE DÉPART AU STAGING : les deux clés ABSENTES de app_config.read_from (= AUS).
+ÉTAT FINAL AU STAGING : les deux clés ABSENTES (remis à l'identique ; vérifié : value ? clé = false pour les deux).
+Mode de test : les deux clés basculées ENSEMBLE (AN/AN puis AUS/AUS). Effet séparé de chaque clé non mesuré isolément (voir « non prouvé »).
+
+────────────────────────────────────────────────────────────────────
+1. LECTEURS DE LA CLÉ
+ fuhrpark:fahrzeug_akte — client : fahrzeugAkte.js#fahrzeugAkteAn (schalterAn, carte read_from) ; lu par
+   FahrzeugAkte.jsx (carte Verlauf, Akte, Fahrtenbuch), FuhrparkBereich.jsx (lien Kennzeichen → Akte),
+   repository.js#protokollAnlegen (cloche MA détaillée) et #fahrzeugDokumentAnlegen (cloche Papier),
+   protokollAnsicht.jsx#MeineProtokolle (Profil MA), legacy/App.jsx via fzZielMerken.
+   Serveur : AUCUN — grep supabase/ (migrations, functions) vide ; pg_proc au staging : aucune fonction ne cite la clé. PASS
+ fuhrpark:protokoll_josan_formular — client : josanFormular.js#josanFormularAn ; lu par FahrzeugProtokollSheet.jsx
+   (aiguillage vers JosanProtokollSheet), repository.js#protokollAnlegen (porte formularFehler + champ formular),
+   FuhrparkBereich.jsx (lien PDF de la liste). Serveur : AUCUN (mêmes recherches). PASS
+
+2. ÉCRANS 390 / 1280, AN et AUS (scrollWidth ≤ largeur, aussi dans chaque .modal ; 0 console ; 0 réponse ≥ 400)
+ AN : Übergabe-Protokolle (15 boutons Verlauf, Fahrtenbuch 12 lignes, 22 liens Kennzeichen→Akte, 4 liens PDF),
+      Akte R9-TEST1 (Fahrer im Verlauf, Chronik 11), vue protocole depuis l'Akte (champs, formular, Unterschrift, PDF),
+      formulaire Josan (6 rubriques ; signature MA fermée et bouton grisé tant que les cases ne sont pas cochées),
+      Profil MA › Meine Übergabe-Protokolle (4) + vue protocole (r9-ma).
+      doc 390/390 et 1280/1280, modales 374/374, 900/900, 860/860, 500/500 : aucun débordement. PASS
+ PDF (AN, depuis l'Akte) : R9-TEST-1_2026-11-18_Rueckgabe.pdf, 334 874 octets, 1 page, sans écriture, 0 erreur. PASS
+   Observation (non bloquante, à corriger plus tard) : pied de page du PDF, le texte « Übergabeprotokoll » chevauche
+   l'identifiant de la pièce (captures : akte-protokoll.pdf).
+ AUS : Übergabe-Protokolle sans Verlauf/Fahrtenbuch/lien Akte/PDF ; formulaire = l'ancienne feuille (Mitarbeiter,
+      Zeitpunkt, km, Tank, Zustand…) ; Profil MA sans « Meine Übergabe-Protokolle ». 0 débordement, 0 console, 0 ≥400. PASS
+ Seul écart vu : 1 série AN 1280 (ANr2) avec 1 réponse 502 sur fonts/inter-latin.woff2 (+ son message console) —
+ panne réseau du proxy/CDN pendant la série (même période : 1 connexion au staging tombée, curl « failure receiving
+ data ») ; non reproduit dans les 3 autres séries AN 1280. Compté comme bruit d'infrastructure, pas comme défaut de l'app.
+
+3. ÉCRITURE AN, JOUÉE 2× (r9-buero → r9-ma, R9-TEST1, formulaire Josan, 1280)
+ Passe 1 : Übernahme km 12000 + Rückgabe km 12037. Passe 2 : Übernahme km 12100 + Rückgabe km 12137.
+ Avant les cases : signature MA fermée + bouton désactivé (les 4 fois). Après : 0 message d'erreur, modale fermée.
+ SQL (state:fuhrpark, version 810 → 818+) : 4 protocoles R9-TEST1, maId au5rgz4, tank voll, wer Fuhrpark-Manager,
+   unterschriftId + unterschriftUebergeberId présents, formular.version = josan-uep-2026-11,
+   bestaetigt = {fuehrerschein,sauberkeit,haftung} = true (Übernahme) / fuehrerschein=false, sauberkeit+haftung=true
+   (Rückgabe : conforme, la case Führerschein n'est obligatoire qu'à l'Übernahme). Zuordnungen : 2 périodes
+   ouvertes/fermées par les protocoles ; véhicule rendu « frei » (mitarbeiterId null) à la fin. Aucun DELETE.
+ Cloches (interceptées) : 5 émises vers ma:au5rgz4 seulement (2× « Fahrzeug übernommen », 2× « zurückgegeben »,
+   1× « Fahrzeug zugeordnet ») ; texte AN détaillé « Übernahme R9-TEST 1 · 18.11.2026, 19:58 · km 12000 · protokolliert
+   von Fuhrpark », ziel {tab:profil, fzProtokoll:<id>}. 4 cloches dispo:fuhrpark (diffusion au rôle, comptes réels)
+   RETIRÉES du lot avant envoi. Table notifications, fenêtre du test : 5 lignes, toutes an=ma:au5rgz4 ; 0 dispo:fuhrpark.
+   (La 2e passe n'a pas renvoyé « Fahrzeug zugeordnet » : dédoublonnage par id stable, indépendant des deux clés.)
+ PASS (les deux clés : Akte = cloche MA détaillée ; Josan = porte + champ formular)
+
+4. VITESSE AN contre AUS (staging, compte r9-buero, écran Fuhrpark › Übergabe-Protokolle, 6 mesures/série, séries
+   alternées AUS/AN)
+   390  : AUS médiane 484 ms (n=24) · AN 496 ms (n=18) → +2,4 %   (sans le max de chaque série : 481 / 493)
+   1280 : AUS médiane 477 ms (n=24) · AN 507 ms (n=24) → +6,3 %   (sans le max de chaque série : 474 / 502)
+   Un seul paquet (≈460–560 ms) + au plus une valeur haute par série (792, 1223, 2637 ms ; une à 30 421 ms en AN 390,
+   attente réseau) ; pas de 2 paquets froid/chaud à séparer. Écart ≤ 20 % : PASS.
+   Ouverture de l'Akte (clic Verlauf → chronique peinte) : AN médiane 55 ms (390, n=18), 49 ms (1280, n=24).
+   AUS : l'Akte n'existe pas → pas de comparaison possible (non prouvable par construction).
+   Une série AN 390 (r1) perdue (connexion au staging tombée à l'écran de login), remplacée par r3.
+
+5. COMPORTEMENT INCHANGÉ EN AUS
+ Même écran qu'avant les écritures : mêmes marqueurs (0 Verlauf, 0 Fahrtenbuch, 0 lien Akte, 0 PDF, ancienne feuille),
+ seule différence = 22 lignes de protocoles au lieu de 18 (les 4 pièces créées) ; les pièces porteuses du champ
+ `formular` s'affichent normalement dans la liste AUS. Profil MA AUS : « kein Fahrzeug », sans la liste AN.
+ Comparé à la lecture du code (AUS = return null / ancienne branche). PASS
+
+NON PROUVÉ / LIMITES
+ - Chaque clé seule (une AN, l'autre AUS) : non joué ; testé seulement les deux ensemble AN et les deux ensemble AUS.
+ - Chemin d'écriture AUS (ancienne feuille) non rejoué ici (pas demandé ; inchangé selon le code).
+ - Cloche « Papier-Protokoll » (fahrzeugDokumentAnlegen, AN fuhrpark:fahrzeug_akte) : non jouée (pas de téléversement).
+ - Cloche « de main en main » (ma:<ancien détenteur>) : non jouée volontairement (véhicule libre, pour ne viser aucun
+   compte réel).
+ - Écriture à 390 px : non jouée (écritures faites à 1280 ; le formulaire à 390 est seulement affiché).
+ - Clic de la cloche MA ouvrant la pièce (fzZielMerken) : non joué ; la liste MA et la vue ont été ouvertes à la main.
+ - Akte : pas d'équivalent AUS, donc pas de comparaison de vitesse.
+
+Garde-fous : aucun refus de permission rencontré. Aucune cloche vers un compte réel. r9-sakra non utilisé.
+VERDICT : fuhrpark:fahrzeug_akte — PASS sur 1·2·3·4·5 (avec les limites ci-dessus).
+          fuhrpark:protokoll_josan_formular — PASS sur 1·2·3·4·5 (avec les limites ci-dessus ; défaut cosmétique du pied de PDF).
+Les deux clés restent AUS en prod ; ABSENTES (= AUS) au staging, comme au départ.
