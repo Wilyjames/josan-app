@@ -29,6 +29,9 @@ export const FAHRZEUG_AKTE_CSS = `
 .fz-fb-filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
 .fz-fb-filter label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute,#64748b)}
 .fz-fb-filter .inp{width:100%;box-sizing:border-box;min-height:36px}
+.fz-akte-prot{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fz-akte-formular{margin:10px 0;padding:8px 10px;border:1px solid var(--line,#e5e7eb);border-radius:10px;font-size:13px}
+.fz-akte-best{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
 .fz-meine{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line,#e5e7eb);font-size:13px}
 .fz-meine-t{display:block;margin-bottom:4px}
 .fz-meine-l{list-style:none;margin:0;padding:0}
