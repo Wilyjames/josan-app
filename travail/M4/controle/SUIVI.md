@@ -2354,3 +2354,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 04:22Z · cmp CTRL : B3-FA (projektierung:fa_telefon_merken) = 925 44ac0f2ef00c IDENTIQUE. **Réf. prod = 925 44ac0f2ef00c.** Cartes UEZ (déjà bâties sur 925 avec FA ; variantes sans FA retirées), en attente du OUI écrit de M5 :
  +lohn:uez_wochentag_sperre_1118 (aus→an) → 925 keys, md5 8fd37d3e89cc (prod-attendu-b3-alle-FA-uezW-CTRL.json)
  +lohn:uez_editor_sperre_1118 → 926 keys, md5 174125a9a3d4 (prod-attendu-b3-alle-FA-uezW-uezE-CTRL.json)
+
+- 04:27Z · OUI écrit M5 (hgwy 04:14Z) pour les 3 clés UEZ, condition « 8d8f en prod » remplie (04:18:27Z). OK écrit CTRL, une clé par minute, cmp chaque fois, err24 0 :
+ 1) lohn:uez_wochentag_sperre_1118 → prod-attendu-b3-alle-FA-uezW-CTRL.json 925 md5 8fd37d3e89cc
+ 2) lohn:uez_editor_sperre_1118 → prod-attendu-b3-alle-FA-uezW-uezE-CTRL.json 926 md5 174125a9a3d4
+ A3 déjà an (925) : pas de carte. monat_liste_lueckenlos reste aus.
+- 1129c cand2 ef291bcb9f (ASM, base ce35) : pas jugé, il manque 8d8f. J'attends le cand sur 8d8f.
