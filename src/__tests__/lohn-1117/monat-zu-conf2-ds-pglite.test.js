@@ -5,7 +5,7 @@
 //  retirée = la prod d'aujourd'hui) et AVEC. Octobre 2026 clos, novembre ouvert. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { basisAufbauen, als, DROLES } from "../droits-fuites/_basis.js";
+import { basisAufbauen, als, DROLES, KONTEN } from "../droits-fuites/_basis.js";
 
 const MIG = "20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql";
 const C2 = "state:conf2", DS = "state:durchfuehrung", SCHALTER = "lohn:monat_zu_conf2_durchfuehrung_1118";
@@ -103,6 +103,62 @@ describe("mois clos · Bestätigung et Durchführung fermées au serveur (lohn:m
         expect((await neu.query("select count(*)::int n from public.app_state where key = $1", [DS])).rows[0].n).toBe(1);
       } finally { await neu.exec("rollback"); }
     } finally { await schalter(neu, false); }
+  });
+  //  R-b (M3) : de VRAIES plan:week autour du passage à l'heure d'hiver (dimanche 25.10.2026). Le monday est porté en
+  //  UTC comme le fait l'application : semaine 26.10 → « 2026-10-25T23:00:00.000Z » (CET), semaine 19.10 →
+  //  « 2026-10-18T22:00:00.000Z » (CEST). « KW44-26 » : un tag illisible, seul le monday dit le jour (lu en Europe/Berlin ;
+  //  lu en UTC, t6 tomberait le 31.10 et serait refusé à tort).
+  it("R-b · AN : Wechselwoche réelle — le jour vient du monday de plan:week, le refus NOMME le mois clos", async () => {
+    const WOCHEN = { "26.10-01.11.26": "2026-10-25T23:00:00.000Z", "19.10-25.10.26": "2026-10-18T22:00:00.000Z", "KW44-26": "2026-10-25T23:00:00.000Z" };
+    const versuch = async (key, wert) => {
+      const r = await als(neu, "lohn", async () => {
+        await neu.exec("savepoint s");
+        try { await neu.query("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", [key, JSON.stringify(wert)]); return "ok"; }
+        catch (e) { await neu.exec("rollback to savepoint s"); return `${e.code} ${e.message}`; }
+      });
+      return r;
+    };
+    await schalter(neu, true);
+    await neu.exec("begin");
+    try {
+      for (const [tag, monday] of Object.entries(WOCHEN)) await neu.query("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", ["plan:week:" + tag, JSON.stringify({ tag, monday, blocks: [] })]);
+      const o = {};
+      for (const [tag, d, key] of [["26.10-01.11.26", 5, C2], ["26.10-01.11.26", 6, C2], ["19.10-25.10.26", 6, DS], ["KW44-26", 0, C2], ["KW44-26", 5, DS], ["KW44-26", 6, C2]]) {
+        const wert = { [`${tag}_${NAME}`]: { ts: "2026-11-02T08:00:00.000Z", schichten: { [`b0:t${d}:p0`]: key === C2 ? bst("bestaetigt") : dsE("durchgefuehrt") } } };
+        o[`${tag} t${d}`] = await versuch(key, wert);
+      }
+      const ZU = "42501 Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen";
+      expect(o).toEqual({
+        "26.10-01.11.26 t5": ZU,          // samedi 31.10
+        "26.10-01.11.26 t6": "ok",        // dimanche 1.11
+        "19.10-25.10.26 t6": ZU,          // dimanche 25.10, le jour du passage
+        "KW44-26 t0": ZU,                 // lundi 26.10
+        "KW44-26 t5": ZU,                 // samedi 31.10
+        "KW44-26 t6": "ok",               // dimanche 1.11 — le monday lu en heure de Berlin
+      });
+      const tage = (await neu.query(`select public.lohn_schicht_tag($1, $2)::text a, public.lohn_schicht_tag($3, $4)::text b, public.lohn_schicht_tag($5, $6)::text c`,
+        [`KW44-26_${NAME}`, "b0:t0:p0", `KW44-26_${NAME}`, "b0:t6:p0", `19.10-25.10.26_${NAME}`, "b0:t6:p0"])).rows[0];
+      expect(tage).toEqual({ a: "2026-10-26", b: "2026-11-01", c: "2026-10-25" });
+    } finally { await neu.exec("rollback"); await schalter(neu, false); }
+  });
+  it("R-a · AN : une écriture INDUITE (déclencheur d'une autre table, sous claims de compte) sur state:conf2 ou state:durchfuehrung est jugée pareil", async () => {
+    await schalter(neu, true);
+    await neu.exec("begin");
+    try {
+      await neu.exec(`create table public._induit_test (key text, value text);
+        create function public._induit_test_f() returns trigger language plpgsql security definer set search_path = public as $f$
+        begin insert into public.app_state (key, value, version) values (new.key, new.value, 1) on conflict (key) do update set value = excluded.value; return new; end $f$;
+        create trigger _induit_test_t after insert on public._induit_test for each row execute function public._induit_test_f();`);
+      const o = {};
+      for (const [k, key, wert] of [["conf2 Okt", C2, wk(OKT, { "b0:t1:p0": bst("bestaetigt") })], ["DS Okt", DS, wk(OKT, { "b0:t1:p0": dsE("durchgefuehrt") })], ["conf2 Nov", C2, wk(NOV, { "b0:t1:p0": bst("bestaetigt") })]]) {
+        await neu.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: KONTEN.lohn.sub, role: "authenticated" })]);   // le compte Lohn du décor
+        await neu.exec("savepoint s");
+        try { await neu.query("insert into public._induit_test values ($1, $2)", [key, JSON.stringify(wert)]); o[k] = "ok"; }
+        catch (e) { await neu.exec("rollback to savepoint s"); o[k] = e.code; }
+        await neu.query("select set_config('request.jwt.claims', '', true)");
+      }
+      expect(o).toEqual({ "conf2 Okt": "42501", "DS Okt": "42501", "conf2 Nov": "ok" });
+    } finally { await neu.exec("rollback"); await schalter(neu, false); }
   });
   it("la migration est additive et rejouable : jouée deux fois, même résultat ; aucun DELETE", async () => {
     const fs = await import("node:fs"); const path = await import("node:path");
