@@ -2321,3 +2321,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  04 ui:kaskade_leiste_kompakt → 924 4f76f30870b2 
 
 - 03:29Z · b3 assemblé sur 20db (e675, 4c0f, 83f2, 9006, d0b6, 48a0) : 6 cherry-picks sans conflit, App.jsx 22520. Banc complet en paquets (1474 fichiers) lancé.
+
+- 03:43Z · hf/1129b2 20db posé en prod (03:41:40–03:42:21Z, M6). Cartes de repli si FA échoue (base 920) :
+ 02sansFA lohn:monat_liste_lueckenlos_1118 → 921 a1ee021928c4 
+ 03sansFA lohn:uez_wochentag_sperre_1118 → 922 522598a4bd2e 
+ 04sansFA ui:kaskade_leiste_kompakt → 923 18aaf9072957 
