@@ -156,6 +156,40 @@ describe("state:zeitbefunde · MA sans détails des collègues, Sakra = minutes 
     }
     expect((await neu.query("select count(*)::int n from public.zeitbefunde")).rows[0].n).toBe(1);   // la ligne existe bien
   });
+  it("(M6-a) AUS : app_state_eigen_spec_von('state:zeitbefunde') rend à l'octet la sortie de 813d, en session MA comme en session bureau", async () => {
+    //  la fonction n'est pas exécutable par authenticated : on l'appelle comme la porte le fait (définisseur), sous les claims de la session
+    const von = async (db, wer) => {
+      await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: KONTEN[wer].sub, role: "authenticated" })]);
+      try { return JSON.stringify((await db.query("select public.app_state_eigen_spec_von('state:zeitbefunde') s")).rows[0].s); }
+      finally { await db.query("select set_config('request.jwt.claims', '', false)"); }
+    };
+    for (const w of ["ma", "master", "lohn", "einsatzleiter"]) expect(await von(neu, w), w).toBe(await von(alt, w));
+    await schalter(neu, true);
+    try {   // AN : seule la session MA prend la part « ma » ; la ligne lue reçoit la part, la spec stockée non
+      expect(JSON.parse(await von(neu, "ma")).ma).toEqual({ projektor: "zeitbefunde", ohne: JSON.parse(await von(alt, "ma")).ohne });
+      expect(await md5(neu)).toBe("9bdd62bd1b5a3538c797622d9cce3088");
+    } finally { await schalter(neu, false); }
+  });
+  it("(M6-b) chemin tables : par REST sous RLS, le MA ne reçoit de public.zeitbefunde rien de plus que par la porte (0 ligne), AUS et AN", async () => {
+    for (const an of [false, true]) {
+      await schalter(neu, an);
+      try {
+        const rest = await als(neu, "ma", async () => (await neu.query("select befund_schluessel, korrekturen from public.zeitbefunde")).rows);
+        const tuer = await lesen(neu, "ma");
+        expect(rest, `an=${an}`).toEqual([]);
+        for (const r of rest) expect(tuer).toHaveProperty([r.befund_schluessel]);
+      } finally { await schalter(neu, false); }
+    }
+  });
+  it("(M6-c) AN : un MA sans Block-Tag ce jour-là (pas planifié) ne reçoit que ses propres entrées, aucune ligne d'équipe", async () => {
+    const w = woche(); w.blocks[0].pers = [w.blocks[0].pers[1]];   // il n'est plus au plan ; son collègue y reste
+    await neu.exec("begin");
+    try {
+      await neu.query("update public.app_state set value = $1 where key = $2", [JSON.stringify(packWeek(w)), "plan:week:" + TAG]);
+      await neu.exec(`update public.app_config set value = value || '{"${SCHALTER}": "an"}'::jsonb where key = 'read_from'`);
+      expect(Object.keys(await lesen(neu, "ma"))).toEqual([k("s1", ICH)]);
+    } finally { await neu.exec("rollback"); }
+  });
   it("(7) additive, rejouable, rollback écrit : jouée deux fois, une greffe par fonction ; aucun DELETE", async () => {
     const sql = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8");
     expect(sql.replace(/--[^\n]*/g, "")).not.toMatch(/\bdelete\s+from\b|\btruncate\b|\bdrop\s+table\b/i);
