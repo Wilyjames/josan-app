@@ -23,7 +23,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 
 const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell"].find((p) => p && fs.existsSync(p));   // M2 12.11 : CHROME_PATH d abord, sinon le headless-shell ; plus jamais le chrome complet (qui appelle Google)
-const NAME = "Dorian Hellmann", KEY = "09.11-15.11.26_0_0_0";
+const NAME = "Dorian Hellmann", KEY = "09.11-15.11.26_0_0_0", UHR = "2026-11-10T09:00:00+01:00";
 let w = null, tl = null, el = null, lib = null;
 const ohne = () => { if (!w) { console.warn("[profils-1111 tl-c] übersprungen: kein Chromium im Container"); return true; } return false; };
 const pkZeile = (s) => s.page.locator(`div:has(> .pkx-name b:text-is("${NAME}"))`).first();
@@ -33,8 +33,10 @@ beforeAll(async () => {
   if (!CHROME) return;
   lib = await import("../../../scripts/zero-pr-1111/tl-c-lib.mjs");
   w = await lib.weltStarten();
-  tl = await w.sitzung("teamleiter", { viewport: { width: 1440, height: 900 } });
-  el = await w.sitzung("einsatzleiter", { viewport: { width: 1440, height: 900 } });
+  // 18.11.2026 : l'horloge des deux navigateurs est figée dans la semaine du monde (KEY 09.11-15.11.26) ;
+  // sans elle, l'écran s'ouvre sur la semaine courante et les témoins lisaient une autre ligne (rouge depuis le 16.11).
+  tl = await w.sitzung("teamleiter", { viewport: { width: 1440, height: 900 }, uhr: UHR });
+  el = await w.sitzung("einsatzleiter", { viewport: { width: 1440, height: 900 }, uhr: UHR });
   for (const s of [tl, el]) { await lib.menue(s.page, "Durchführung"); await s.page.waitForSelector(".pkx-name", { timeout: 30000 }); await s.page.waitForTimeout(800); }
 }, 420000);
 afterAll(async () => { if (w) await w.schliessen(); });
