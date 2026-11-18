@@ -1,0 +1,5 @@
+ZEITBEFUNDE 1118, M6
+13:33:59Z : migration 20261118150000 (b4efe44abd = e8d0d5cc21 pour ce fichier, md5 du fichier bda757016af7) jouée au STAGING en SQL direct, clé absente.
+Après la pose : spec md5 9bdd62bd1b5a… inchangé ; pg_proc lohn_sakra_zb* = 3 ; greffes présentes dans app_state_eigen_spec_von et app_state_ma_zeitbefunde_sicht. Fonctions relues dans ce dossier (staging-*.sql).
+Non inscrite dans schema_migrations (comme 140000) : un db push la rejouerait (rejouable).
+PROD : rien. R9-D lancé (serveur 3 chemins en transaction annulée, écrans lohn/büro/MA 390/1280, vitesse).
