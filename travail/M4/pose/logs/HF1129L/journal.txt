@@ -1,0 +1,7 @@
+HF1129L — e27d61b295 (= 1129k fa3a655cc0 + FUHRPARK 4f275ccc71, josanSheet.jsx 1 ligne). Écrit à 18:48:39Z (date -u).
+Staging : 17:33:59–17:36:34Z puis redéployé 18:18:56–18:19:27Z, index-BolgA_75.js. R9 Fuhrpark : 475 ms, 0 erreur.
+Bancs : CTRL 2583 verts ; ASM tranche 1 361 fichiers 0 rouge ; tranche 2 15318 verts, 1 rouge de chrono (team-chat-geste, vert seul sur e27d et fa3a) — CTRL sans objection 18:37Z. M3.paie SÛR.
+Prod : npm run -s deploy 18:37:06–18:38:02Z. Index servi josan-cockpit.de : index-BolgA_75.js.
+18:38:06Z : carte 957 6cc347a925a8 = IDENTIQUE ; err24 1 h = 7 « Hook ran successfully » (bruit).
++5 18:43:12Z (15 échantillons) : accueil méd 0,269 s (min 0,195 max 0,484) ; bundle méd 0,297 s (min 0,189 max 0,403). Repère 1129k même heure (17:54Z) : accueil 0,300, bundle 0,374. err24 = 6 bruit.
+Clés fuhrpark:* restent AUS (R9 à faire).
