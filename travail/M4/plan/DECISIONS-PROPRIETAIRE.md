@@ -1426,3 +1426,7 @@ Décision M6 : hotfix confié à DIAG (CSS scopé à la fiche, langage maDesign2
 Q1 « depuis 08:03 heure de Berlin (1129e), l'application est-elle encore lente ? » → « Non ».
 Q2 « compte MA de test et groupe Team de test au staging ? » → « non j'ai pas accès au staging now ».
 Conséquence : B3-02 fuhrpark:aktueller_ma_schreiben, B3-03 verlauf:akteur_ma_id, B3-04 arbeitsunfall:foto, B3-05 chat:teamchat_id_drossel restent AUS (non prouvées) jusqu'à un compte MA/groupe Team de test. Lenteur : la cause principale (mois clos lus en série) est corrigée par dc92 en prod depuis 07:03Z ; 8d48 (pièces jointes, clé AUS) suit en 1129f.
+
+## 2026-11-18 08:44Z — Comptes de test : M6 les crée lui-même
+Propriétaire : « tu as accès au staging, tu as les comptes… même de la production… fais tout ça toi-même et allume » (B3-02 fuhrpark:aktueller_ma_schreiben, B3-03 verlauf:akteur_ma_id, B3-04 arbeitsunfall:foto, B3-05 chat:teamchat_id_drossel).
+Décision M6 : R9 crée au STAGING seulement des personnes et comptes INVENTÉS (VT-R9 Testmitarbeiter, r9-ma-1118, r9-buero-1118, groupe Team R9 seul) ; aucun compte créé ni utilisé en prod ; chaque clé prouvée AN/AUS + écriture 2× + vitesse avant carte CTRL, puis allumage une par minute.
