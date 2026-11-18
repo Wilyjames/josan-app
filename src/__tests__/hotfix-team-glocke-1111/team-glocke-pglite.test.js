@@ -18,7 +18,9 @@ export const SUITE = "20261118100000_hotfix_team_alle_glocke_intern.sql";
 // ACTE DE REGISTRE 18.11 (HF-GLOCKE-AN) : deux autres suites réécrivent ces fonctions — 20261118110000 (groupe,
 // josan.intern) et 20261118120000 (an = konto:<p>). Le déclencheur de 428000 les appellerait : le constat les retire
 // aussi. Même assertion (0 cloche sans le hotfix), même exigence : seule la liste des suites retirées s'allonge.
-export const SUITEN = [SUITE, "20261118110000_hotfix_team_gruppe_glocke_intern.sql", "20261118120000_hotfix_team_glocke_an_konto.sql"];
+// ACTE DE REGISTRE 18.11 (HF-GLOCKE-ZIEL) : 20261118130000 réécrit aussi ces fonctions (ziel.tab = "chat") → retirée du constat ;
+// et le ziel attendu (exact, toEqual) gagne tab: "chat" — l'onglet Team du Mitarbeiter. Même exigence d'égalité exacte, une clé de plus.
+export const SUITEN = [SUITE, "20261118110000_hotfix_team_gruppe_glocke_intern.sql", "20261118120000_hotfix_team_glocke_an_konto.sql", "20261118130000_hotfix_team_glocke_ziel_tab.sql"];
 const id = (n) => KONTEN[n].sub;
 const schalter = (db, an) => db.query(
   "insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value",
@@ -60,7 +62,7 @@ describe("avec 430100 (interrupteurs AN)", () => {
       const l = await glocken(db, wer, "tgn:");
       expect(l).toHaveLength(1);
       expect(l[0]).toMatchObject({ quelle_id: q(wer), typ: "team_nachricht", titel: "Halle Nord", text: "Neue Nachricht von Tom", gelesen_am: null });
-      expect(l[0].ziel).toEqual({ dispoTeam: "g:" + g, team: { art: "gruppe", gruppeId: g }, nachricht: "grp-000001" });
+      expect(l[0].ziel).toEqual({ tab: "chat", dispoTeam: "g:" + g, team: { art: "gruppe", gruppeId: g }, nachricht: "grp-000001" });
     }
     expect(JSON.stringify((await db.query("select titel, text, ziel from public.notifications")).rows)).not.toContain("Geheimer");
   });
@@ -116,7 +118,7 @@ describe("avec 430100 (interrupteurs AN)", () => {
       const l = await glocken(db, wer, "tan:");
       expect(l).toHaveLength(1);
       expect(l[0]).toMatchObject({ typ: "team_nachricht", titel: "Alle", text: "Neue Nachricht von Ben" });
-      expect(l[0].ziel).toEqual({ dispoTeam: "alle", team: { art: "alle" }, nachricht: "alle-000002" });
+      expect(l[0].ziel).toEqual({ tab: "chat", dispoTeam: "alle", team: { art: "alle" }, nachricht: "alle-000002" });
     }
     expect((await glocken(db, "ben", "tan:"))[0].ziel.nachricht).toBe("alle-000001");
     expect((await glocken(db, "anna", "tan:"))[0].ziel.nachricht).toBe("alle-000002");
