@@ -26,7 +26,7 @@ import { datesSchalterAn, MINUTEN_BERLIN } from "../../lib/dates.js";
 import { istGehoertZu } from "../../modules/zeitbefund/adapter.js";
 
 const WARUM = "V4F_KARTEN absent (dossier des cartes cibles V3/V4) : banc sauté, aucun vert inventé";
-const C = "lohn:entscheide_1111_uhrzeit", S7 = "lohn:minuten_seit_basis_berlin", A = "lohn:entscheide_1111_nz6h";
+const C = "lohn:entscheide_1111_uhrzeit", A = "lohn:entscheide_1111_nz6h";   // (S7 = lohn:minuten_seit_basis_berlin : nommée nulle part dans les cas ; constante retirée, eslint no-unused-vars)
 const TZ0 = process.env.TZ;
 afterAll(() => { process.env.TZ = TZ0; clientKarte(null); });
 
