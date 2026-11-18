@@ -63,6 +63,11 @@ export function gleisStatus(spalte) {
 }
 
 export const kmText = (km) => (typeof km === "number" && Number.isFinite(km) ? km.toFixed(3).replace(".", ",") : "");
+/** « von – bis » ; un bout absent s'écrit `leer`, et sans aucun des deux on écrit `leer` seul (jamais « — – — »). */
+export const kmSpanne = (von, bis, leer = "\u2014") => {
+  const a = kmText(von); const b = kmText(bis);
+  return a || b ? `${a || leer} \u2013 ${b || leer}` : leer;
+};
 
 /** Largeur de la colonne des noms de voie, à gauche du tracé à l'échelle. */
 const NAMEN_BREITE = 240;

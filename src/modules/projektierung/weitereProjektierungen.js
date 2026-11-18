@@ -519,7 +519,9 @@ export function sperrsignale(gleis, optionen = {}) {
   const hinweise = ["sh2_aufstellung_nach_betra"];
   const ausBetra = bereich(optionen.sperrKmVon, optionen.sperrKmBis);
   const b = ausBetra || bereich(gleis.kmVon, gleis.kmBis);
-  if (!b) return { fehler: "km_fehlt" };
+  // Sans km (voie en gare bornée par des signaux) : rien à placer, la Betra place les Sh 2.
+  // Ce n'est pas une erreur du plan : le dossier ne se bloque pas pour cela.
+  if (!b) return { fehler: "sh2_km_fehlt" };
   if (!ausBetra) hinweise.push("sh2_sperrgrenzen_aus_betra");
   const ort = optionen.ort;
   if (ort !== "freie_strecke" && ort !== "bahnhof") return { fehler: "ort_fehlt" };

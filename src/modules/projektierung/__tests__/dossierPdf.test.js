@@ -14,7 +14,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as pdfLib from "pdf-lib";
 import { siplaModell } from "../siplaModell.js";
-import { KORREKTUR_FELDER, dossierAnlegen, hinweiseVon, korrigieren, planVon, quittieren } from "../dossier.js";
+import { KORREKTUR_FELDER, dossierAnlegen, hinweiseVon, korrigieren, modellMitKorrekturen, planVon, quittieren } from "../dossier.js";
 import { PARAMETER } from "../regelwerk.js";
 import { PARAMETER_WEITERE } from "../weitereProjektierungen.js";
 import { schulfall } from "./siplaFixture.js";
@@ -70,6 +70,9 @@ describe("① le dossier complet", () => {
     // 17.11.2026 : le seul Hinweis à acquitter l'est (dossierBauen) : la sortie est complète, sans tampon (ausgabeStatus.test.js).
     expect(s[0].texte.join(" ")).not.toContain("ENTWURF");
     expect(s[0].texte.join(" ")).toContain("Planung abgeschlossen");
+    // Sans Planprüfer, la page de garde ne dit pas « bestätigt » : la case attend une signature, rien n'est encore confirmé.
+    expect(s[0].texte.join(" ")).not.toContain("bestätigt mit Unterschrift");
+    expect(s[0].texte.join(" ")).toContain("Bestätigung durch Unterschrift");
     // Chaque partie commence à la page que le sommaire annonce.
     const erste = (teil) => s[r.inhalt.find((t) => t.teil === teil).seite - 1];
     expect(erste(TEIL.TABELLE31).texte).toContain(String(planVon(dossier, {}).tabelle31.find((x) => x.gleis === "ngl1").annaeherungsstrecke));
@@ -145,6 +148,30 @@ describe("⑤ les mots et le bouton", () => {
     expect(liste.map((h) => h.schluessel)).toEqual(hinweiseVon(dossier, {}).map((h) => h.schluessel));
     expect(liste.filter((h) => h.quittiert)).toHaveLength(1);
     expect(verwaist.map((v) => v.code)).toEqual(["gibt_es_nicht"]);
+  });
+
+  it("une voie sans kilomètres : la Tabelle 3.1 dit « — », pas « — – — »", async () => {
+    const dossier = dossierBauen();
+    const modell = modellMitKorrekturen(dossier.modell, dossier.korrekturen);
+    const ohneKm = { ...modell, gleise: modell.gleise.map((g, i) => (i === 0 ? { ...g, kmVon: null, kmBis: null } : g)) };
+    const r = await dossierPdfBericht(pdfLib, { dossier, modell: ohneKm }, { teile: [TEIL.TABELLE31] });
+    const s = await seiten(r.bytes);
+    const texte = s.flatMap((x) => x.texte);
+    // Le texte se lit en WinAnsi : « — » est l'octet 0x97, « – » l'octet 0x96.
+    const kmZeile = texte.slice(texte.findIndex((t) => t.startsWith("km von")) + 1);
+    expect(kmZeile[0]).toBe("\u0097");
+    expect(texte).not.toContain("\u0097 \u0096 \u0097");
+  });
+
+  it("une Feste Absperrung faite par son Abschnitt 1 n'est pas dite « absente du plan »", () => {
+    const dossier = dossierBauen();
+    const plan = { ...planVon(dossier, {}), festeAbsperrungen: [], faGleise: [{ gleis: "ngl2" }] };
+    const fa = teileVon({ dossier, plan }).find((t) => t.teil === TEIL.FESTE_ABSPERRUNG);
+    expect(fa.vorhanden).toBe(false);
+    expect(fa.grund).not.toContain("keine Feste Absperrung");
+    expect(fa.grund).toContain("Abschnitt 1");
+    const ohne = teileVon({ dossier, plan: { ...plan, faGleise: [] } }).find((t) => t.teil === TEIL.FESTE_ABSPERRUNG);
+    expect(ohne.grund).toBe("keine Feste Absperrung im Plan");
   });
 
   it("le bouton : les parties en cases à cocher, les absentes grisées, l'avis sans fichier", () => {

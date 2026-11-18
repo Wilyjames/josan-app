@@ -258,7 +258,16 @@ describe("⑤ les signaux d'une voie fermée (Sh 2)", () => {
 
   it("sans lieu ou sans km : une erreur", () => {
     expect(sperrsignale(gleis, {})).toEqual({ fehler: "ort_fehlt" });
-    expect(sperrsignale({}, { ort: "bahnhof" })).toEqual({ fehler: "km_fehlt" });
+    expect(sperrsignale({}, { ort: "bahnhof" })).toEqual({ fehler: "sh2_km_fehlt" });
+  });
+
+  it("une voie fermée sans km (en gare, bornée par des signaux) ne bloque pas le dossier : la Betra place les Sh 2", async () => {
+    // Vu dans un plan réel : quatre voies voisines fermées le long des quais, sans aucun km dans 2.2.
+    expect(sperrsignale({ kmVon: null, kmBis: null }, { ort: "bahnhof" }).fehler).toBe("sh2_km_fehlt");
+    const { hinweisArt, HINWEIS_ART } = await import("../dossier.js");
+    const { hinweisText } = await import("../hinweisText.js");
+    expect(hinweisArt("sh2_km_fehlt")).toBe(HINWEIS_ART.ZU_QUITTIEREN);
+    expect(hinweisText({ code: "sh2_km_fehlt" })).toMatch(/Betra/);
   });
 });
 

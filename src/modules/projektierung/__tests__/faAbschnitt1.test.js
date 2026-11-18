@@ -105,6 +105,10 @@ describe("① ce que le plan d'origine donne à l'Abschnitt 1", () => {
     expect(gleisKurz("5910-1 XMS / Bf Musterstadt Gleis 22G302 von Asig 22P2 bis Asig 22N2")).toBe("Gleis 22G302");
     expect(gleisKurz("Gleis 22 G302")).toBe("Gleis 22 G302");
     expect(gleisKurz("Strecke 9999")).toBe("Strecke 9999");
+    // Une voie de ligne écrite « Gleis von … nach … » : jamais « Gleis von » ; une voie nommée par son aiguille : l'aiguille.
+    expect(gleisKurz("9999 Gleis von Bf Musterstadt nach Bf Beispielheim Auf Höhe von Weiche 211")).toBe("9999 Gleis von Bf Musterstadt nach Bf Beispielheim");
+    expect(gleisKurz("XMS / Bf Musterstadt (Pfalz) Weiche 702 von Asig 7P3 bis Esig 7AA")).toBe("Weiche 702");
+    expect(gleisKurz("XMS / Bf Musterstadt (Pfalz) Gleis 702/712 von Esig 7A bis Asig 7P2")).toBe("Gleis 702/712");
     expect(datumPlusTage("12.12.2026", 5)).toBe("17.12.2026");
     expect(datumPlusTage("28.02.2027", 5)).toBe("05.03.2027");
     expect(datumPlusTage("29.12.2026", 5)).toBe("03.01.2027");
@@ -223,6 +227,26 @@ describe("④ le PDF et le presse-papiers", () => {
     for (const s of seiten) expect(s).toContain("Gültig ab: 01.05.2026");
     // Ce que seul le SiPla-Workflow donne n'est jamais écrit ; aucun nom de personne du formulaire non plus.
     for (const nie of ["Fachautor", "elektronisch", "U-ID", "gez.", "Eingangsdatum: 1", "Abschnitt 1 Nr.: 7"]) expect(text, nie).not.toContain(nie);
+  });
+
+  it("une désignation longue reste dans sa case du tableau des Arbeitsbreiten", async () => {
+    const f = fall();
+    const lang = "XMS / Bf Musterstadt (Pfalz) Weiche 702 von Asig 7P3 bis Esig 7AA, Feldseite links";
+    const a1 = faAbschnitt1(f.modell, f.plan, { ngl2: { arbeitsgleis: lang, breiteRechtsGleis: lang } });
+    const r = await faAbschnitt1Pdf(pdfLib, a1);
+    const doc = await pdfjs.getDocument({ data: new Uint8Array(r.bytes), useSystemFonts: true }).promise;
+    const items = (await (await doc.getPage(1)).getTextContent()).items.filter((x) => /Musterstadt|Feldseite links|Weiche 702|Asig/.test(x.str) && x.transform[4] > 240);
+    expect(items.length).toBeGreaterThan(0);
+    // Les cases : Arbeitsgleis de 248,5 à 379, Nachbargleis à droite de 379 à 510.
+    for (const x of items) {
+      const links = x.transform[4]; const rechts = links + x.width;
+      const [von, bis] = links < 379 ? [248.5, 379] : [379, 510];
+      expect(links, x.str).toBeGreaterThanOrEqual(von);
+      expect(rechts, x.str).toBeLessThanOrEqual(bis);
+    }
+    // Tout le texte est là, sur une ou deux lignes.
+    const zusammen = items.filter((x) => x.transform[4] < 379).map((x) => x.str).join(" ");
+    expect(zusammen.replace(/\s+/g, " ")).toContain("Feldseite links");
   });
 
   it("le PDF est en couleur : les valeurs saisies et les croix sont en bleu marine, le formulaire en noir", async () => {

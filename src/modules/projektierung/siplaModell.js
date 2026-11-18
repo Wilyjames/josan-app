@@ -110,6 +110,9 @@ function feld(zeilen, start, ende) {
   return teile.filter(Boolean).join(" ").trim() || null;
 }
 
+/** Un nom lu (Betriebsstelle, voie) : la virgule de liste laissée en fin de nom tombe, rien d'autre. */
+const ohneSchlusskomma = (text) => (text == null ? text : text.replace(/\s*,\s*$/, "") || null);
+
 // (le reste du formulaire — 1.1, 1.5.1, 1.9, 2.4 à 2.7, 3.3, 3.7, 5.3 — se lit dans siplaWeitere.js, sous la même clé)
 /** Numéro de Sicherungsplan du SiPla-Workflow (la même forme que wochenplan.js) : AB1-26-00001. */
 const PLAN_NUMMER = /(?<![A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;
@@ -133,7 +136,7 @@ function abschnitt1Lesen(zeilen) {
     arbeiten: feld(zeilen, /^1\.2 Art der Arbeiten/, /^1\.3 /),
     ort: hat(an("Bahnhof")) ? "bahnhof" : hat(an("Freie Strecke")) ? "freie_strecke" : null,
     nebenDemGleis: hat(an("Arbeiten neben dem Gleis")),
-    betriebsstelle: feld(zeilen, /^Betriebsstelle:/, /^Gleis/),
+    betriebsstelle: ohneSchlusskomma(feld(zeilen, /^Betriebsstelle:/, /^Gleis/)),
     strecke: feld(zeilen, /^VzG-Strecken Nr\.:/, /^Gleis/),
     gleis: feld(zeilen, /^Gleis\(e\)\/Weiche\(n\)\/Signal\(e\) Nr\./, /^von km/)
       || feld(zeilen, /^Gleis \(v\.\/n\. Bf\.\) \/ Weiche \/ Signal/, /^von km/),
@@ -206,7 +209,7 @@ function gleisLesen(art, nr, zeilen, hinweise, erweitert = false) {
   const kopfRe = art === "agl" ? /^Arbeitsgleis \(Freie Strecke[^:]*:\s*/ : /^Nachbargleis \(Freie Strecke[^:]*:\s*/;
   const g = {
     art, nr,
-    name: feld(zeilen, kopfRe, /^(Lage der Arbeitsstelle|Betroffener Bereich des Nachbargleises)/),
+    name: ohneSchlusskomma(feld(zeilen, kopfRe, /^(Lage der Arbeitsstelle|Betroffener Bereich des Nachbargleises)/)),
     kmVon: null, kmBis: null, kmText: null,
     massnahme: null, angekreuzt: [], unter: {},
     vZulKmh: null, vArbeitKmh: null, fahrten: null,
