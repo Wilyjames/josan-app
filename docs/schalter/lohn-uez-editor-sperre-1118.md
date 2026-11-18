@@ -6,7 +6,7 @@ Lu par `uezEditorVerweigert` et `uezAktivGesperrt` (src/modules/lohn/uezEditorSp
 
 | AUS (aujourd'hui) | `"an"` | Type | Bancs |
 |---|---|---|---|
-| Une règle « Überstundenzuschlag » de type « Tag » sur les sept jours peut être cochée « Aktiv » ; elle majore alors toutes les heures (constat prod du 18.11). | Sur une telle règle décochée, la case « Aktiv » est grisée (info-bulle). Tout changement qui rendrait active une telle règle (cocher, 7e jour, type Tag, nom ÜZ) est refusé par une boîte « Nicht gespeichert » qui renvoie à « In ÜZ nach 8 h umwandeln » ; rien n'est écrit. Réparer reste permis (décocher, retirer un jour, changer de type, supprimer). Les autres règles ne changent pas. | écran (écriture refusée) — aucun calcul ne change | `lohn-1117/uez-editor-sperre` |
+| Une règle « Überstundenzuschlag » de type « Tag » sur les sept jours peut être cochée « Aktiv » ; elle majore alors toutes les heures (constat prod du 18.11). | Sur une telle règle décochée, la case « Aktiv » est grisée (info-bulle). Un changement qui rendrait active une telle règle (7e jour, type Tag, nom ÜZ) est enregistré, mais la règle DÉCOCHÉE : la case se décoche et se grise, l'info-bulle renvoie à « In ÜZ nach 8 h umwandeln ». Pas de refus ni de boîte à chaque touche (Wortlaut 249). Réparer reste permis (décocher, retirer un jour, changer de type, supprimer). Les autres règles ne changent pas. | écran (la règle fausse s'enregistre décochée) — aucun calcul ne change | `lohn-1117/uez-editor-sperre` |
 
 Compagnon côté calcul : `lohn:uez_wochentag_sperre_1118` (le moteur ne paie jamais une telle règle).
 Retour en arrière : supprimer l'entrée.

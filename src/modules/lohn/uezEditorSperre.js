@@ -3,7 +3,8 @@
 //  Constat en prod (18.11, lecture seule) : une règle « Überstundenzuschlag » de type « Tag » cochée sur les sept
 //  jours majorait toutes les heures. Le propriétaire l'a décochée, puis : « il faut enlever ce réglage de l'app »,
 //  et « ça doit passer cette nuit ». Le moteur l'ignore déjà sous lohn:uez_wochentag_sperre_1118 ; ici, l'écran
-//  refuse qu'on la (re)mette active : la cocher, ou rendre active une règle qui le devient (type, jours, nom).
+//  ne la laisse plus active : la case « Aktiv » est grisée sur elle, et un changement qui rendrait active une telle
+//  règle (7e jour, type Tag, nom ÜZ) l'enregistre DÉCOCHÉE — sans refus à chaque touche (Wortlaut 249).
 //  Une règle déjà fausse et active reste modifiable vers le juste (décocher, retirer un jour, changer de type).
 //  Schalter lohn:uez_editor_sperre_1118 (app_config.read_from = "an") ; AUS = l'éditeur d'aujourd'hui.
 // ============================================================
@@ -18,6 +19,11 @@ const falschAktiv = (r) => !!r && !!r.aktiv && uezAlsWochentag(r);
 export function uezEditorVerweigert(vorher, nachher) {
   if (!lohnEntscheidAn(UEZ_EDITOR_SPERRE_SCHALTER)) return false;
   return falschAktiv(nachher) && !falschAktiv(vorher);
+}
+/** Le passage `vorher` → `nachher`, désamorcé : la même règle, mais décochée si elle devenait une ÜZ fausse active.
+ *  Rend `nachher` lui-même (même objet) quand il n'y a rien à désamorcer. */
+export function uezEditorEntschaerfen(vorher, nachher) {
+  return uezEditorVerweigert(vorher, nachher) ? { ...nachher, aktiv: false } : nachher;
 }
 /** La case « Aktiv » est grisée sur une telle règle tant qu'elle est décochée (la décocher reste toujours permis). */
 export function uezAktivGesperrt(r) {
