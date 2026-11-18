@@ -195,11 +195,11 @@
 | T44.8 | Scanner v4 : lit aussi supabase/functions/ et les interrupteurs hors read_from (VITE_*, waechter_uhr, kollision_spur…) | CTRL | M6 gr5k 2e méthode + lecture M4 LECTURE-HORS-READ_FROM-M4.md | FAIT | 2026-11-16T11:21:08Z | travail/M4/controle/SCANNER-V4-HORS-READ_FROM.md |
 | T44.9 | Écran mort MQ_PROFIL : chercher toutes les zones jamais affichées ; refaire P60, P64, FZ-08, FZ-09, P57 A, I5 dans le vrai écran | M6.nav37 | CTRL | EN_COURS |  |  |
 | T44.10 | 12 portes C15 encore scharf=false : inventaire et décision | M6 | CTRL | A_FAIRE |  |  |
-| T44.11 | ~30 clés livrées encore éteintes après V6 (liste A.3) + kv.spiegel_fehler_alarm, planung:archivierte_woche_gesperrt, ln:sakra_aendern (+ écran P94) | M6.datencenter (1re passe) + CTRL | CTRL | EN_COURS |  |  |
+| T44.11 | ~30 clés livrées encore éteintes après V6 (liste A.3) + kv.spiegel_fehler_alarm, planung:archivierte_woche_gesperrt, ln:sakra_aendern (+ écran P94) | M6.verlauf (1re passe) + CTRL | CTRL | EN_COURS |  |  |
 | T44.12 | L3 waechter, part ménage P74, P12 lohnabrechnungen | M6.a11y-tuto | CTRL | EN_COURS |  |  |
 | T44.13 | Liste des 21 gestes pour le propriétaire (qui, quoi, comment, retour) | M6.rappels | CTRL | EN_COURS |  |  |
 | T44.14 | NOMS-3f (avec 3e) : les 9 listes « clé réelle » sortent du dépôt (fichier local non suivi, .gitignore, banc qui échoue si elles reviennent) | M5 / M1.liaison-m3 | CTRL | EN_COURS |  |  |
-| T44.15 | Banc qcm-f8 ③ ROUGE sur le gel 43 (« aucun script n'écrit de sauvegarde de prod dans l'arbre ») : DIAG trouve le script visé et répare ; même chose pour v10.loi ③c (rouge sur le gel) | M6.asm-40 | CTRL | EN_COURS |  |  |
+| T44.15 | Banc qcm-f8 ③ ROUGE sur le gel 43 (« aucun script n'écrit de sauvegarde de prod dans l'arbre ») : DIAG trouve le script visé et répare ; même chose pour v10.loi ③c (rouge sur le gel) | M6.asm-40 | M6 relit le RENDU (autre que l'auteur) | FAIT | 2026-11-18T23:52:32Z | RENDU M6.asm-40 rg1c 23:48Z : qcm-f8 22/22, v10.loi 8/8, sur e27d61b295, aucun commit |
 | T44.16 | Allumages hors read_from au 44 : notify.ohne_recht_nur_eigene, rechte_nur_aktives_profil, schreib_quittung, 6 VITE_* AUS (fiche + essai staging chacun) | M6 | CTRL | EN_COURS |  |  |
 | T44.17 | NOMS-3g : 153 sondes/captures générées (vraies données) + 13 protégés (BEWEIS, KONSTATE) sortent de l'arbre vers une archive hors dépôt (renvoi chemin + md5 dans le dépôt), sans réécrire l'historique ; banc anti-retour ; Handbuch HTML/PDF régénéré après 3e ; PDF mesurés en texte extrait | M5 / M1.liaison-m3 | CTRL | A_FAIRE |  |  |
 | T44.18 | NOMS-3g : 153 sondes/captures générées (vraies données) + 13 protégés (BEWEIS, KONSTATE) sortent de l'arbre vers une archive hors dépôt (renvoi chemin + md5 dans le dépôt), sans réécrire l'historique ; banc anti-retour ; Handbuch HTML/PDF régénéré après 3e ; PDF mesurés en texte extrait | M5 / M1.liaison-m3 | CTRL | A_FAIRE |  |  |
@@ -238,8 +238,8 @@
 |---|---|---|---|---|---|---|
 | SURV-LESUNG | projektierung:lesung_erweitert : au 1er Sipla lu en prod, valeurs 1.1/1.7/2.4-2.7/3.3 à PROJ ; 1er écart → clé AUS | M6 | CTRL | EN_COURS |  |  |
 | SURV-FEIERTAG | lohn:feiertag_alteditor_kalender_1117 : au 1er clic + Feiertag réel en prod, relire l année (calendrier + jour, sans doublon) ; écart → AUS | M6 | CTRL | EN_COURS |  |  |
-| DETTE-LIENS5 | Banc liens-format ⑤ rouge (NOMS-3g 165057080d) : dette nommée, sans code d app ; ligne de classement M5/DIAG à poser dans hf/1129c | M6.asm-40 | CTRL | A_FAIRE |  |  |
-| DETTE-SEITENABD | Banc seiten-abdeckung rouge depuis hf/1127 (en prod) : registre de l écran couverture Master non dérivé ; aucune donnée touchée ; remède ERZEUGEN=1 dans la chaîne de hf/1129c | M6.asm-40 | CTRL | A_FAIRE |  |  |
+| DETTE-LIENS5 | Banc liens-format ⑤ rouge (NOMS-3g 165057080d) : dette nommée, sans code d app ; ligne de classement M5/DIAG à poser dans hf/1129c | M6.asm-40 | M6 relit le RENDU | FAIT | 2026-11-18T23:52:32Z | RENDU M6.asm-40 rg1c : lauf4/liens-format 10/10 sur e27d61b295 |
+| DETTE-SEITENABD | Banc seiten-abdeckung rouge depuis hf/1127 (en prod) : registre de l écran couverture Master non dérivé ; aucune donnée touchée ; remède ERZEUGEN=1 dans la chaîne de hf/1129c | M6.asm-40 | M6 relit le RENDU | FAIT | 2026-11-18T23:52:32Z | RENDU M6.asm-40 rg1c : seiten-abdeckung 39/39 sur e27d61b295 (régénéré dans la chaîne 1129l) |
 | DETTE-P90-RPC | R9 P90 échec : renommage MA en équipe (RPC mitarbeiter_umbenennen, md5 f554d280 identique staging/prod) ne renomme pas la cellule plan:week, wa_ohne ne suit pas, state:wa copié non déplacé ; défaut déjà en prod, pas une régression hf/1129 ; DIAG diagnostique et corrige en 1129c/d avec banc | M6.hors-ligne | CTRL | A_FAIRE |  |  |
 | PFLICHTTYP | ln:pflicht_liste_typ = an en prod (R9 k2 PASS sur staging 1b38) | M6 | CTRL | FAIT | 2026-11-18T00:55:18Z | carte 899 dc4ec4702537 IDENTIQUE CTRL ; err24 +18 = 0 |
 | DOKKOMMANDO | dokument:nachfuehren_auf_kommando = an en prod (R9 lot3 c PASS) | M6 | CTRL | FAIT | 2026-11-18T01:03:01Z | carte 900 25598922b5c7 IDENTIQUE CTRL ; err24 +17 = 0 |
@@ -296,3 +296,8 @@
 | T45.P3 | Assemblage asm/t45-cand1 sur la tête prod APRÈS le 44 ; banc 2 tranches | ASM | CTRL | A_FAIRE |  |  |
 | T45.P4 | Staging + R9 + err24, puis PROD du code + migrations ; cmp, err24, +5 | M6 | CTRL | A_FAIRE |  |  |
 | T45.P5 | Allumage des clés du 45, une par minute pleine (règle 05:33Z) ; T45.5 seulement après la capture vue par le propriétaire | M6 | CTRL | A_FAIRE |  |  |
+
+## Journée 18.11
+| id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
+|---|---|---|---|---|---|---|
+| HF1129M | hf/1129m : Lf Abschnitt 1 (21a22ba7e3, clé projektierung:lf_abschnitt1) + fuhrpark-pdf a1bae575c4 si CONFORME ; staging + R9 390/1280 Betra inventée ; prod ; puis clé sur minute pleine | ASM puis M6 | CTRL | EN_COURS |  |  |

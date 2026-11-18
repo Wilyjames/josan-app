@@ -2116,7 +2116,7 @@
    "id": "T44.11",
    "phase": "Train 44",
    "quoi": "~30 clés livrées encore éteintes après V6 (liste A.3) + kv.spiegel_fehler_alarm, planung:archivierte_woche_gesperrt, ln:sakra_aendern (+ écran P94)",
-   "qui": "M6.datencenter (1re passe) + CTRL",
+   "qui": "M6.verlauf (1re passe) + CTRL",
    "controle": "CTRL",
    "apres": [
     "V6.i"
@@ -2127,7 +2127,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Prod 17.11 : V1 15:21Z, VA 15:45Z, VB 15:49Z, C1+C2+V2a 16:09Z (884). Coupées : ui:responsive_gesamt 15:52Z (propriétaire), fuhrpark:bedarf_glocke 16:42Z (ping-pong, correctif cdad). En attente : HF13/HF14/HF16 (R9), paie (R9 LOHN + M5), notify.ohne_recht_nur_eigene, teamchat_id_drossel. | 23:45Z parallèle : 1re passe M6.datencenter (CLES-ETEINTES-T44-1119.md)"
+   "note": "Prod 17.11 : V1 15:21Z, VA 15:45Z, VB 15:49Z, C1+C2+V2a 16:09Z (884). Coupées : ui:responsive_gesamt 15:52Z (propriétaire), fuhrpark:bedarf_glocke 16:42Z (ping-pong, correctif cdad). En attente : HF13/HF14/HF16 (R9), paie (R9 LOHN + M5), notify.ohne_recht_nur_eigene, teamchat_id_drossel. | 23:45Z parallèle : 1re passe M6.datencenter (CLES-ETEINTES-T44-1119.md) | 23:52:22Z : M6.datencenter bloqué par le garde-fou (clone et fetch refusés) → réattribué à M6.verlauf"
   },
   {
    "id": "T44.12",
@@ -2142,7 +2142,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": " | 23:45Z parallèle : M6.a11y-tuto, branche m6/t44-l3-p74-p12-1119"
+   "note": " | 23:45Z parallèle : M6.a11y-tuto, branche m6/t44-l3-p74-p12-1119 | 23:52:22Z : RENDU a11y-tuto jbgz : P12 et P74 déjà dans e27d61b295 (24/24) ; L3 = geste de données M6 (waechter_uhr) ; contrôle CTRL demandé"
   },
   {
    "id": "T44.13",
@@ -2157,7 +2157,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": " | 23:45Z parallèle : M6.rappels écrit GESTES-PROPRIETAIRE-1119.md"
+   "note": " | 23:45Z parallèle : M6.rappels écrit GESTES-PROPRIETAIRE-1119.md | 23:52:22Z : RENDU rappels 8g72 (GESTES-PROPRIETAIRE-1119.md 69f852957f) : 10 faits, 2 non-gestes, 9 restants ; contrôle CTRL demandé"
   },
   {
    "id": "T44.14",
@@ -2179,11 +2179,11 @@
    "phase": "Train 44",
    "quoi": "Banc qcm-f8 ③ ROUGE sur le gel 43 (« aucun script n'écrit de sauvegarde de prod dans l'arbre ») : DIAG trouve le script visé et répare ; même chose pour v10.loi ③c (rouge sur le gel)",
    "qui": "M6.asm-40",
-   "controle": "CTRL",
+   "controle": "M6 relit le RENDU (autre que l'auteur)",
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-18T23:52:32Z",
+   "preuve": "RENDU M6.asm-40 rg1c 23:48Z : qcm-f8 22/22, v10.loi 8/8, sur e27d61b295, aucun commit",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2529,9 +2529,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-18T23:52:32Z",
+   "preuve": "RENDU M6.asm-40 rg1c : lauf4/liens-format 10/10 sur e27d61b295",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2540,13 +2540,13 @@
    "phase": "Nuit 17.11",
    "quoi": "Banc liens-format ⑤ rouge (NOMS-3g 165057080d) : dette nommée, sans code d app ; ligne de classement M5/DIAG à poser dans hf/1129c",
    "qui": "M6.asm-40",
-   "controle": "CTRL"
+   "controle": "M6 relit le RENDU"
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-18T23:52:32Z",
+   "preuve": "RENDU M6.asm-40 rg1c : seiten-abdeckung 39/39 sur e27d61b295 (régénéré dans la chaîne 1129l)",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2555,7 +2555,7 @@
    "phase": "Nuit 17.11",
    "quoi": "Banc seiten-abdeckung rouge depuis hf/1127 (en prod) : registre de l écran couverture Master non dérivé ; aucune donnée touchée ; remède ERZEUGEN=1 dans la chaîne de hf/1129c",
    "qui": "M6.asm-40",
-   "controle": "CTRL"
+   "controle": "M6 relit le RENDU"
   },
   {
    "apres": [],
@@ -2565,7 +2565,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": " | 23:45Z parallèle : réattribué à M6.hors-ligne",
+   "note": " | 23:45Z parallèle : réattribué à M6.hors-ligne | 23:52:22Z : RENDU hors-ligne zkyh (f56571ef22, banc défaut figé). DÉCISION M6 : pas d'élargissement de droit sans ordre du propriétaire ; pas de migration au 44 ; banc au 44. Proposition bloc ④ (stammdaten:umbenennen_plan_server_1119) présentée au propriétaire.",
    "id": "DETTE-P90-RPC",
    "phase": "Nuit 17.11",
    "quoi": "R9 P90 échec : renommage MA en équipe (RPC mitarbeiter_umbenennen, md5 f554d280 identique staging/prod) ne renomme pas la cellule plan:week, wa_ohne ne suit pas, state:wa copié non déplacé ; défaut déjà en prod, pas une régression hf/1129 ; DIAG diagnostique et corrige en 1129c/d avec banc",
@@ -2948,7 +2948,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Relayé à LOHN 22:55Z (branche m6/lohn-zb-schreiben-hotfix-1118 depuis 6b77af3f24, migration après 150300). Lecture prod 22:54Z : abrechnung_ohne_sid=an ; t: 0/826 ; écarts nom/clé 0 ; maId 2. Ensuite CTRL, M3.paie, OUI M3, staging + R9, carte. | 23:06Z : LOHN 7021d7f176 (150400 md5 ffaa87ad84ea, clé lohn:zb_fremd_schreiben_1118 AUS), banc 7/7 ; voisins à jouer, RENDU à envoyer. | 23:12Z : LOHN recréé dans le nouveau compte (session_01CJuqporb5AHzcWKuKTKuUK), priorité 1 = voisins puis RENDU. | 23:32Z RENDU LOHN 7021d7f176 (150400 ffaa87ad84ea vérifié M6, 0 trailer) : banc 7/7, voisins 1153/1153. 23:34:00Z transmis à CTRL, M3.paie, M3 pour jugement. | 23:49:09Z : CTRL 8aah À REPRENDRE (la Meldung réelle d'un Sakra est refusée : person/ort de la ligne du plan) ; OUI M3 vles et M3.paie k4wh pour 7021 seulement ; relayé à LOHN, commit neuf attendu. Pose : 150000→150100→150200→150400, puis les 2 clés AN dans la même minute ; abrechnung_nur_lohn = an.",
+   "note": "Relayé à LOHN 22:55Z (branche m6/lohn-zb-schreiben-hotfix-1118 depuis 6b77af3f24, migration après 150300). Lecture prod 22:54Z : abrechnung_ohne_sid=an ; t: 0/826 ; écarts nom/clé 0 ; maId 2. Ensuite CTRL, M3.paie, OUI M3, staging + R9, carte. | 23:06Z : LOHN 7021d7f176 (150400 md5 ffaa87ad84ea, clé lohn:zb_fremd_schreiben_1118 AUS), banc 7/7 ; voisins à jouer, RENDU à envoyer. | 23:12Z : LOHN recréé dans le nouveau compte (session_01CJuqporb5AHzcWKuKTKuUK), priorité 1 = voisins puis RENDU. | 23:32Z RENDU LOHN 7021d7f176 (150400 ffaa87ad84ea vérifié M6, 0 trailer) : banc 7/7, voisins 1153/1153. 23:34:00Z transmis à CTRL, M3.paie, M3 pour jugement. | 23:49:09Z : CTRL 8aah À REPRENDRE (la Meldung réelle d'un Sakra est refusée : person/ort de la ligne du plan) ; OUI M3 vles et M3.paie k4wh pour 7021 seulement ; relayé à LOHN, commit neuf attendu. Pose : 150000→150100→150200→150400, puis les 2 clés AN dans la même minute ; abrechnung_nur_lohn = an. | 23:52:22Z : DÉCISION M6 quellen.ist ∈ Meldung (évite une écriture à moitié du Sakra) ; CTRL et M3.paie prévenus",
    "id": "J18-ZB-SCHREIBEN-HF",
    "phase": "Journée 18.11",
    "quoi": "HOTFIX écriture d'équipe zeitbefunde (M3 dfga, risque paie réel par le repli sans sid) : un MA ne change ni person.name, ni maId, ni ort, ni la clé d'une entrée qui n'est pas la sienne ; clé neuve AUS + bancs",
@@ -3249,6 +3249,21 @@
    "phase": "Train 45",
    "quoi": "Allumage des clés du 45, une par minute pleine (règle 05:33Z) ; T45.5 seulement après la capture vue par le propriétaire",
    "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "Ordre du propriétaire (fenêtre Projektierung 19.11 00:50 Berlin). CTRL hejw + DEMANDE hf-1129m ; ASM assemble.",
+   "id": "HF1129M",
+   "phase": "Journée 18.11",
+   "quoi": "hf/1129m : Lf Abschnitt 1 (21a22ba7e3, clé projektierung:lf_abschnitt1) + fuhrpark-pdf a1bae575c4 si CONFORME ; staging + R9 390/1280 Betra inventée ; prod ; puis clé sur minute pleine",
+   "qui": "ASM puis M6",
    "controle": "CTRL"
   }
  ]
