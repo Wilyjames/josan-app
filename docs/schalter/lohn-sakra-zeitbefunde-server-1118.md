@@ -1,26 +1,26 @@
-# Interrupteur `lohn:sakra_zeitbefunde_server_1118` — les détails de décompte de `state:zeitbefunde` fermés au serveur (18.11.2026, HOTFIX)
+# Interrupteur `lohn:sakra_zeitbefunde_server_1118` — state:zeitbefunde : le Mitarbeiter ne reçoit plus les détails de ses collègues (18.11.2026, HOTFIX)
 
 Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée `"lohn:sakra_zeitbefunde_server_1118"`. Seule la valeur `"an"` allume ; absente ou autre = AUS.
-Lu par `public.lohn_sakra_zeitbefunde_server_an()` via `public.app_state_spec_recht('zeitbefund.details_lesen_1118')` (migration `20261118150000_lohn_sakra_zeitbefunde_server.sql`). Interrupteur SERVEUR.
-**Seul M6 allume.** Ordre : migration posée (AUS : rien ne change), staging, puis prod.
+Lu par `public.lohn_sakra_zb_an()` (migration `20261118150000_lohn_sakra_zeitbefunde_server.sql`). Interrupteur SERVEUR. **Seul M6 allume.** Staging d'abord.
 
 ## Pourquoi
-Mesure LOHN du 18.11 : `state:zeitbefunde` n'a pas de part « ma » ; `app_state_eigen_lesen` sert à tout compte Mitarbeiter (donc à la vue Sakra de MaPlan) TOUTES les entrées de TOUS les collègues moins les cents : catégorie, texte libre, motif, nom, heure, version, Beleg, Nachtrag, nom et commentaire des pastilles « gesehen ». `lohn:sakra_abrechnung_knapp_1118` ne les cache qu'à l'écran.
+Mesure du 18.11 : la spec de `state:zeitbefunde` (md5 `9bdd62bd1b5a3538c797622d9cce3088`) n'a pas de part « ma » ; `app_state_eigen_lesen` servait à toute session Mitarbeiter (donc à la vue Sakra) toutes les entrées de tous les collègues moins les cents : catégorie, texte, motif, nom, heure, version, Beleg, Nachtrag, pastilles « gesehen ». `lohn:sakra_abrechnung_knapp_1118` ne les cachait qu'à l'écran.
 
 | AUS (aujourd'hui) | `"an"` | Type | Bancs |
 |---|---|---|---|
-| La règle neuve de la spec est sautée pour tous : valeur servie identique, à l'octet (16 comptes). | Un compte SANS `zeitbefund.select` reçoit chaque `korrekturen[]` sans `kategorie`, `text`, `beleg`, `akteur`, `ts`, `version`, `mindestGrund`, `nachtrag.grund/von/ts`, `gesehen.von/kommentar`, `gesehenVon.*.von/kommentar`, `zurueckgenommen.von/grund`. Restent : minutes, Vorschlag, écart en minutes, `art`, `feld`, `id`, `rolle`, la pastille (rôle, heure), le mois du Nachtrag, l'existence du retrait. Comptes concernés (banc, droits de prod) : Mitarbeiter (Sakra), unterkunft, fahrgemeinschaft, projektmanager, kraftstoff, fuhrpark, material. Inchangés : master, chefin, teamleiter, einsatzleiter, lohn, lnb, qm, verwaltung, statistiker. À l'écriture (Meldung du Sakra, map entière renvoyée), `app_state_eigen_ohne` REMET les champs cachés depuis la valeur du serveur : aucun champ de collègue perdu. | lecture fermée (serveur) — aucun calcul ne change | `src/__tests__/lohn-1117/sakra-zeitbefunde-server-pglite.test.js` |
+| Spec intacte (md5 ci-dessus) ; valeur servie identique à l'octet pour les 16 comptes. | Session MITARBEITER seulement (part « ma » ajoutée à l'exécution, la ligne de spec ne change pas) : ① SES entrées, entières moins les cents — identité par le NOM replié (`app_state_ma_namensschluessel`, nom de l'entrée ou part « \|p: » de la clé), jamais par maId, égalité stricte ; ② les entrées de SON ÉQUIPE (ort = un Block-Tag où il est planifié, `app_state_ma_zelle_eigen` par le nom seul) réduites à sid, tag, person.name, ort, quellen.*.kanal et, par correction, id, art, feld, minuten, vorschlagMinuten, abweichungMinuten, zurueckgenommen (vrai/null) ; ③ rien d'autre. Bureau (15 profils Dispo) inchangé. Écriture (Meldung du Sakra) : `app_state_ma_einblenden` remet tout ce que le MA n'a pas vu ; la règle MA (karte / ort_team) juge comme avant. | lecture fermée (serveur) — aucun calcul ne change | `src/__tests__/lohn-1117/sakra-zeitbefunde-server-pglite.test.js` |
 
-À savoir : le Mitarbeiter ne voit plus non plus ces détails sur SES propres entrées (la règle porte sur toutes les entrées ; les clés de `state:zeitbefunde` ne sont pas des identifiants de compte). L'option « part ma » du lot L 8 (ne lire que les siennes) reste hors de ce lot : elle couperait la vue d'équipe du Sakra.
+Chemin tables (`kvs:zeitbefunde = tables`) : la table `zeitbefunde` (RLS) et `kvl_zeilen` restent fermées au MA ; la porte est `app_state_eigen_lesen` (banc, critère 6).
+Effet de bord connu : le projecteur « zeitbefunde » du lot L 8 (désarmé) suit cette vue tant que la clé est AN.
 
 ## Avant de basculer (lecture seule)
 ```sql
-select value ? 'lohn:sakra_zeitbefunde_server_1118' as schon_da from public.app_config where key = 'read_from';
-select x from public.app_state_eigen_spec s, jsonb_array_elements(s.spec -> 'ohne') x where s.grundschluessel = 'state:zeitbefunde';
+select md5(spec::text) from public.app_state_eigen_spec where grundschluessel = 'state:zeitbefunde';   -- 9bdd62bd1b5a3538c797622d9cce3088
+select strpos(pg_get_functiondef('public.app_state_eigen_spec_von(text)'::regprocedure), '20261118150000 sakra_zb') > 0 as greffe;
 ```
 ## Basculer
 ```sql
 update public.app_config set value = value || '{"lohn:sakra_zeitbefunde_server_1118": "an"}'::jsonb where key = 'read_from';
 ```
-Contrôle (staging) : compte Mitarbeiter avec vue Sakra — la colonne de décompte montre les heures, la Meldung s'écrit ; compte Lohn — tout est là.
-Retour en arrière : supprimer l'entrée (la règle redevient inerte). Retrait complet : voir le ROLLBACK de la migration.
+Contrôle (staging) : compte Mitarbeiter avec vue Sakra — son équipe du jour, heures visibles, Meldung qui s'écrit ; compte Lohn et bureau — tout est là.
+Retour en arrière : supprimer l'entrée. Retrait complet : ROLLBACK écrit dans la migration.
