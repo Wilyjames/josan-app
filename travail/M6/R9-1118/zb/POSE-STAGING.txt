@@ -5,3 +5,7 @@ Non inscrite dans schema_migrations (comme 140000) : un db push la rejouerait (r
 PROD : rien. R9-D lancé (serveur 3 chemins en transaction annulée, écrans lohn/büro/MA 390/1280, vitesse).
 
 R9-D vitesse (13:57Z) : chargement à froid MA, 7/côté, < 3 % PASS (4 entrées seulement au staging). Porte MA à 825 entrées inventées (transaction annulée) : AUS 100,0 ms, AN 654,9 ms = FAIL ×6,5 ; lohn 33,8 / 32,8 ms, md5 égal. Cause : app_state_ma_zelle_eigen re-parse plan:week à chaque entrée (555 ms / 829). CLÉ NON ALLUMÉE. 150000 reste inerte au staging. LOHN : migration neuve 150100 demandée.
+
+14:16:54Z : migration 20261118150100 (LOHN 8a9b4c11e7, md5 de fichier acce3ee963a0) jouée au STAGING en SQL direct, clé absente ; spec 9bdd… inchangé ; 4 fonctions lohn_sakra_zb*.
+R9-D 14:17:44Z (transaction annulée, 825 entrées inventées, 30/côté) : porte MA AUS 97,4 ms → AN 55,8 ms PASS ; lohn 32,3/32,3 ms, md5 5b17cc2e… = AUS. Sortie AN MA 150100 = 150000 à l'octet (79bdd1b2353a…). Preuve serveur 3 chemins rejouée 14:18:06Z : identique. Fin 14:18:08Z : clé absente.
+Cloche au-fehlt (enquête LOHN, lecture seule) : AbwesenheitWaechter, voulu (n°112/453) ; dédoublonnage côté serveur (glocke_unveraendert_lesen + dublette nur gleicher Inhalt) ; la répétition vue au staging vient du blocage du R9. Non vérifié sans blocage.

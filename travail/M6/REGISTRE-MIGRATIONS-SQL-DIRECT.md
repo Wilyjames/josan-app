@@ -12,6 +12,7 @@ Relevé 13:35:29Z le 18.11. schema_migrations max = 20261116140100 en prod (1046
 | 20261118130000_hotfix_team_glocke_ziel_tab.sql | 163d9e69c262 | aucun |
 | 20261118140000 (staging seul, version 69043e5814) | 2410fc1ec276 | à relire |
 | 20261118140500 (staging seul, 76b616dab0, posée 14:05:33Z) | 5decdaa9439d | à relire |
+| 20261118150100 (staging seul, 8a9b4c11e7, posée 14:16:54Z) | acce3ee963a0 | à relire |
 | 20261118150000 (staging seul, b4efe44abd) | bda757016af7 | à relire |
 
 Les « create trigger » sont rejouables seulement s'ils sont précédés d'un drop trigger if exists : à vérifier ligne par ligne. Les 7 de prod (100000 à 130000) : balayage automatique sans suspect restant (les deux lignes de c15 sont rejouables, relu à la main). Une relecture humaine complète de chaque fichier reste un ticket ASM avant le prochain db push. 140000 et 150000 : écrites rejouables d'après leur en-tête (create or replace, drop trigger if exists, motif compté avec marque pour les greffes) ; à vérifier par ASM au même ticket.
