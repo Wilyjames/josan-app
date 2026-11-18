@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-18T14:15:28.657Z",
+ "erzeugtAm": "2026-11-18T14:37:57.405Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -24,14 +24,14 @@
   "portesEcriture": 612,
   "parArt": {
    "tabelle": 2,
-   "rpc": 549,
+   "rpc": 550,
    "mixte": 12,
-   "kv": 29,
+   "kv": 28,
    "lokal": 0,
    "service": 3,
    "ecrivainNonTrouve": 17
   },
-  "avecTable": 563,
+  "avecTable": 564,
   "tables": 67,
   "ambigues": 609
  },
@@ -72802,16 +72802,96 @@
    "modul": "fuhrpark",
    "datei": "src/modules/fuhrpark/repository.js",
    "zeile": 1794,
-   "art": "kv",
+   "art": "rpc",
+   "tablesParRpc": {
+    "glocke_senden": [
+     "notification_gelesen"
+    ]
+   },
+   "tablesParTrigger": [
+    "notification_gelesen"
+   ],
+   "tablesDeService": [
+    "notifications"
+   ],
    "kv": [
     "state:fuhrpark"
    ],
+   "kvDeService": [
+    "state:notifstatus",
+    "state:notifv2"
+   ],
+   "navigateur": [
+    "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt"
+   ],
    "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
+    "table atteinte seulement par un trigger : notification_gelesen"
    ],
    "preuves": {
     "kv:state:fuhrpark": {
      "ecrit": "src/modules/fuhrpark/repository.js:1177"
+    },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:437",
+     "par": [
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1187",
+      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:938"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:917",
+     "par": [
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1187",
+      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56"
+     ]
+    },
+    "lokal:josan.glocke.warteschlange": {
+     "ecrit": "src/modules/notifications/warteschlange.js:25",
+     "par": [
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1187",
+      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56",
+      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/fuhrpark/fahrzeugAkte.js#fahrzeugAkteAn@src/modules/fuhrpark/repository.js:1187",
+      "src/data/backendFlag.js#schalterAn@src/modules/fuhrpark/fahrzeugAkte.js:34",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/fuhrpark/fahrzeugAkte.js#fahrzeugAkteAn@src/modules/fuhrpark/repository.js:1187",
+      "src/data/backendFlag.js#schalterAn@src/modules/fuhrpark/fahrzeugAkte.js:34",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1553",
+     "par": [
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1187",
+      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56"
+     ],
+     "fonctionServeur": "glocke_senden",
+     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+    },
+    "tabelle:notifications": {
+     "ecrit": "src/modules/notifications/repository.js:1553",
+     "par": [
+      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1187",
+      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56"
+     ],
+     "fonctionServeur": "glocke_senden",
+     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
     }
    }
   },
@@ -243316,6 +243396,7 @@
    "fuhrparkAbzugTuer.abzugZurueckziehen",
    "fuhrparkRepository.fahrzeugAnfrageErledigen",
    "fuhrparkRepository.fahrzeugAnfrageStellen",
+   "fuhrparkRepository.fahrzeugDokumentAnlegen",
    "fuhrparkRepository.loeschen",
    "fuhrparkRepository.panneMelden",
    "fuhrparkRepository.panneStatusSetzen",
@@ -248102,9 +248183,9 @@
   },
   {
    "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "art": "kv",
+   "art": "rpc",
    "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
+    "table atteinte seulement par un trigger : notification_gelesen"
    ]
   },
   {

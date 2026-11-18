@@ -8806,12 +8806,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "fahrzeug_dokument_angelegt"
-    },
-    {
-     "profil": "fuhrpark",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -8819,8 +8813,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "MISSING REASON",
-    "NOTIFICATION"
+    "NOTIFICATION",
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
@@ -8863,21 +8857,20 @@
     },
     {
      "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/fuhrpark/repository.js:1187",
+     "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : déposer la pièce sans motif passe ; le dialogue « Dokument hochladen » n'a aucun champ de motif (FuhrparkBereich.jsx:1018)"
-    },
-    {
-     "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : déposer la pièce ; relire les cloches de fuhrpark, gf, kraftstoff, einsatzleiter et des Mitarbeiter concernés : aucun avis ne part de ce geste"
     }
    ],
    "deckt": [
@@ -8885,8 +8878,8 @@
     "kontrolle:fuhrparkRepository.fahrzeugDokumentAnlegen|DOUBLE CLICK",
     "kontrolle:fuhrparkRepository.fahrzeugDokumentAnlegen|IDEMPOTENCE",
     "kontrolle:fuhrparkRepository.fahrzeugDokumentAnlegen|AUDIT",
-    "kontrolle:fuhrparkRepository.fahrzeugDokumentAnlegen|MISSING REASON",
     "kontrolle:fuhrparkRepository.fahrzeugDokumentAnlegen|NOTIFICATION",
+    "kontrolle:fuhrparkRepository.fahrzeugDokumentAnlegen|MISSING REASON",
     "tor:fuhrparkRepository.fahrzeugDokumentAnlegen"
    ],
    "banc": {

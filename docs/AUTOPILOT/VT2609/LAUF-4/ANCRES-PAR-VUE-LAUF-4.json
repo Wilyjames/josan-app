@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-18T14:15:33.685Z",
+ "erzeugtAm": "2026-11-18T14:38:02.575Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4776,
+  "ancresDansLeCode": 4810,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
   "sansCandidate": 169,
   "lecturesConcernees": 511,
-  "lecturesTotales": 14136
+  "lecturesTotales": 14135
  },
  "parVue": {
   "*dispo": [
@@ -1874,6 +1874,11 @@
     "zeile": 126
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -2322,6 +2327,46 @@
     "anker": "import-vorschau.ungelesen",
     "datei": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
     "zeile": 196
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "josan-anderswo",
@@ -7086,6 +7131,11 @@
     "zeile": 20428
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -7534,6 +7584,46 @@
     "anker": "import-vorschau.ungelesen",
     "datei": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
     "zeile": 196
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "josan-anderswo",
@@ -18596,6 +18686,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -18609,6 +18789,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -18626,6 +18821,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -18634,6 +18834,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -18861,6 +19066,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -18979,6 +19189,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -19113,6 +19363,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -19126,6 +19466,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -19143,6 +19498,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -19151,6 +19511,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -19378,6 +19743,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -19496,6 +19866,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -19630,6 +20040,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -19643,6 +20143,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -19660,6 +20175,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -19668,6 +20188,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -19895,6 +20420,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -20013,6 +20543,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -20147,6 +20717,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -20160,6 +20820,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -20177,6 +20852,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -20185,6 +20865,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -20412,6 +21097,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -20530,6 +21220,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -20664,6 +21394,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -20677,6 +21497,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -20694,6 +21529,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -20702,6 +21542,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -20929,6 +21774,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -21047,6 +21897,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -21181,6 +22071,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -21194,6 +22174,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -21211,6 +22206,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -21219,6 +22219,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -21446,6 +22451,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -21564,6 +22574,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -21698,6 +22748,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -21711,6 +22851,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -21728,6 +22883,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -21736,6 +22896,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -21963,6 +23128,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -22081,6 +23251,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -22215,6 +23425,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -22228,6 +23528,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -22245,6 +23560,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -22253,6 +23573,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -22480,6 +23805,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -22598,6 +23928,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -22732,6 +24102,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -22745,6 +24205,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -22762,6 +24237,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -22770,6 +24250,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -22997,6 +24482,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -23115,6 +24605,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -23249,6 +24779,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -23262,6 +24882,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -23279,6 +24914,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -23287,6 +24927,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -23514,6 +25159,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -23632,6 +25282,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -23766,6 +25456,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -23779,6 +25559,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -23796,6 +25591,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -23804,6 +25604,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -24031,6 +25836,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -24149,6 +25959,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -24283,6 +26133,96 @@
     "zeile": 116
    },
    {
+    "anker": "fp.akte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "fp.akte-abweichung",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "fp.akte-alarme",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "fp.akte-chronik",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-halter",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "fp.akte-karte",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "fp.akte-oeffnen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-plan",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-verlauf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fp.anfragen",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1289
@@ -24296,6 +26236,21 @@
     "anker": "fp.effizienz-luecken",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "fp.fahrtenbuch",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 143
+   },
+   {
+    "anker": "fp.fahrtenbuch-abweichungen",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 147
+   },
+   {
+    "anker": "fp.fahrtenbuch-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
+    "zeile": 161
    },
    {
     "anker": "fp.fahrzeug",
@@ -24313,6 +26268,11 @@
     "zeile": 522
    },
    {
+    "anker": "fp.protokoll-akte",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1247
+   },
+   {
     "anker": "fp.protokoll-befund",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
@@ -24321,6 +26281,11 @@
     "anker": "fp.protokoll-foto",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1250
+   },
+   {
+    "anker": "fp.protokoll-pdf",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1254
    },
    {
     "anker": "fp.protokoll-unterschrift",
@@ -24548,6 +26513,11 @@
     "zeile": 911
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -24666,6 +26636,46 @@
     "anker": "fzzuord",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2321
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -27610,6 +29620,51 @@
     "zeile": 20336
    },
    {
+    "anker": "fp.akte-formular",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "fp.akte-foto",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "fp.akte-papier",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "fp.akte-papier-ansehen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 118
+   },
+   {
+    "anker": "fp.akte-papier-laden",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "fp.akte-pdf",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "fp.akte-protokoll",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "fp.akte-unterschrift",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "fp.akte-widerrufen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 84
+   },
+   {
     "anker": "fuhrpark-anfrage-ma",
     "datei": "src/legacy/App.jsx",
     "zeile": 20447
@@ -27655,6 +29710,11 @@
     "zeile": 68
    },
    {
+    "anker": "fz-josan-formular",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 130
+   },
+   {
     "anker": "fz-prot-ma-unbekannt",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 156
@@ -27673,6 +29733,46 @@
     "anker": "fz-protokoll-fotos",
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
     "zeile": 203
+   },
+   {
+    "anker": "jf-abschnitt-6",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "jf-bestaetigung-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 189
+   },
+   {
+    "anker": "jf-bestaetigungen",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "jf-fotos",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "jf-sig-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 195
+   },
+   {
+    "anker": "jf-unterschreiben",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "jf-unterschrift-gesperrt",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "jf-zustand-",
+    "datei": "src/modules/fuhrpark/josanSheet.jsx",
+    "zeile": 163
    },
    {
     "anker": "lade.wache",
@@ -29038,6 +31138,16 @@
     "anker": "ma-verfuegbarkeit",
     "datei": "src/legacy/App.jsx",
     "zeile": 21838
+   },
+   {
+    "anker": "ma.fz-protokoll-oeffnen",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 146
+   },
+   {
+    "anker": "ma.fz-protokolle",
+    "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+    "zeile": 141
    },
    {
     "anker": "mitarbeiter-aenderung-melden",
@@ -54001,7 +56111,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 103,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -54019,6 +56129,21 @@
       "zeile": 1343
      },
      {
+      "anker": "fp.akte-protokoll",
+      "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+      "zeile": 83
+     },
+     {
+      "anker": "fp.akte-widerrufen",
+      "datei": "src/modules/fuhrpark/protokollAnsicht.jsx",
+      "zeile": 84
+     },
+     {
+      "anker": "fp.protokoll-akte",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1247
+     },
+     {
       "anker": "fp.protokoll-befund",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1250
@@ -54027,21 +56152,6 @@
       "anker": "fp.protokoll-foto",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1250
-     },
-     {
-      "anker": "fp.protokoll-unterschrift",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1254
-     },
-     {
-      "anker": "fp.protokolle",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1236
-     },
-     {
-      "anker": "fp.protokolle-weitere",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1258
      }
     ]
    }
@@ -56034,7 +58144,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 461,
+    "ancresDeLaVue": 481,
     "candidates": [
      {
       "anker": "ln.kanal.zuruecknehmen",
