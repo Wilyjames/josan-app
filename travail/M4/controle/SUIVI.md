@@ -2421,3 +2421,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 06:10Z · DIAG 1d2e97d402 (sur 1129d 2258 : défilement imbriqué ze-tbl-wrap dans la fiche Sakra) : CONFORME. 1 commit DIAG, 0 trailer, CSS seul (1 règle sous .mx-sh-b>[data-anker=ma-sakra-zeit]). Banc rouge 3/3 sans, vert avec ; maDesign2 70 fichiers 259 verts. Pour hf/1129e avec AGENT dc92 + 52d3.
 - 06:13Z · PROJ 2ade3780de (sur a3ba ; vonNach du côté de son km, Sh 2 à acquitter, titres, « — » km, FA Abschnitt 1 PDF) : CONFORME. 1 commit PROJEKTIERUNG, 0 trailer, 0 ligne hors src/modules/projektierung, 0 app_config/read_from/rpc/supabase ajouté, aucune clé. Montage local 1129e (1d2e + 2ade + dc92 + 52d3, sans conflit) : projektierung + echtzeit-karte + gardes + audit-gesten + tempo 96 fichiers 1881 verts (audit-gesten ③ VERT avec 52d3). J'attends la tête ASM pour le patch-id.
 - 06:29Z · hf/1129e asm/hf-1129e-cand1 0083a3cfb2 : CONFORME. 2258 ancêtre ; 3700 = dc92, c1d1 = 52d3, 6578 = 2ade, 71df = 1d2e (patch-id identiques) + chaîne 0083 (docs seuls). 0 trailer, 0 migration, 0 PNG, 0 clé. Bancs CTRL sur la tête : 171 fichiers, 2213 verts. OK écrit CTRL prod si R9 PASS (vue MA admin sans 403 en boucle, PDF Projektierung, fiche Sakra 390, vitesse AN/AUS, vitesse prod +5 min) ; pose = 942 inchangée, cmp.
+- 06:32Z · R9 lot C (M6) : C03–C07 PASS (16 passages, console 0, rpc≥400 0, vitesse +6 % max). C01 klaerung_monat_real, C02 sperre_alle_schichten : NON PROUVÉS → restent AUS (règle 05:33Z), au propriétaire. Anciennes cartes lotC-0535/0537 et lotB2-0536 RETIRÉES. Cartes NEUVES base 942 e549faf33543 (après pose 1129e inchangée) :
+ C3-03 statistik:fix_nur_bezahlte_monate → 943 md5 b299b773f0c0
+ C3-04 abschluss:monat_veraendert_hinweis → 944 md5 bad7de005f3a
+ C3-05 lohn:abrechnungen_gruppen → 945 md5 1a10666c4085
+ C3-06 lohn:nachtschicht_gestern_1117 → 946 md5 58cfba367be9
+ C3-07 lohn:feiertag_arbeitsort → 947 md5 2f0069cf0f45
+ Correction : la ligne 1129e de SUIVI dit 06:29Z, l'heure exacte est 06:31Z. Lot B : cartes refaites après C3-07.
