@@ -1,2 +1,3 @@
 STAGING 09:40:23Z : 120000 posée (2 passages) ; md5 alle 9409f6ea, gruppe 761ed6af ; tgn/tan sans an = 0.
 R9 09:46:22Z : cloche visible MA 390 + bureau 390/1280 PASS ; 2e/3e message 204 ; 2e passage 0 ligne ; console 0. Écart : clic MA → /ma/heute (ziel sans tab) → DIAG. PROD : attend réponse propriétaire (95 cloches Alle visibles).
+PROD 10:27:31Z : 120000 posée par M6 (OUI propriétaire 10:27Z, OK CTRL 09:48Z). Avant : tgn 0 / tan 95 sans an. Après : 0 sans an, 95 avec konto:. md5 alle 9409f6ea, gruppe 761ed6af (= staging). Carte 950 0546b88e9d51 inchangée. err24 0.
