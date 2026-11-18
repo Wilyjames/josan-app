@@ -59,3 +59,6 @@ Limite : une clé SANS fiche n'est pas dans cette liste.
 Ma liste ne voyait que les clés « a:b » avec une fiche. Manquaient notamment : notify.ohne_recht_nur_eigene · statistik.quartal_sprung ·
 lohn:teamleiter_lesen · portes C15 e21_02 / e23 (scharf=false). ui:responsive_gesamt_fein : RESTE OFF (décision), retirée du groupe B.
 Clés hf/1129 : cartes rendues au fil des lots, sur la carte prod réelle du moment.
+
+## I. 00:38Z — fuhrpark:bedarf_glocke_nur_voll (correction CTRL)
+« nur_voll » = seul un compte avec TOUS les droits Fuhrpark calcule et envoie les cloches fz-bedarf (fin du ping-pong). Ce n'est PAS « besoin plein ». Sans effet tant que fuhrpark:bedarf_glocke = aus. Pas en prod cette nuit. Futur lot bedarf_glocke, avec son R9 : 2 comptes aux droits différents, compte des cloches, 0 en double.
