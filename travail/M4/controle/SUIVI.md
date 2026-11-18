@@ -2313,3 +2313,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 - 03:20Z · HF-GLOCKE-ALLE en prod à 03:02:17Z (M6), functiondef md5 = staging, err24 0, plus de 403 depuis. Paie5 : cmp CTRL PAIE5-01 (919) et 02 (920) IDENTIQUES. **Réf. prod = 920 d246c810b918.**
 - AGENT 48a0369714 (MA LN premium, Sakra-Kanal retiré de l'écran LN seulement, ui:ma_ln_suivi_v2) et LOHN e675 + 4c0fb43994 (lohn:uez_editor_sperre_1118, AUS ; App.jsx garde 22520 lignes) : CONFORMES. Cherry-pick sur 1b38 sans conflit, 188 fichiers, 2742 verts. ⚠ 48a0 met 4 captures PNG dans travail/M6/cap-1118/ du dépôt de l'app : elles ne partent PAS en prod. ASM les retire au cherry-pick.
+
+- 03:29Z · hf/1129b2 tête 20db504b1e : CONFORME. 86ec + garde PROJ (contenu = 4fb2) + migration HF-GLOCKE (identique au bus, déjà en prod). Exclus 0, trailers 0. Bancs sur 20db : 239 fichiers, 2984 verts. OK CTRL pour le deploy prod si R9 PASS. Cartes des 4 clés (base 920) :
+ 01 projektierung:fa_telefon_merken → 921 b662dcf5539e 
+ 02 lohn:monat_liste_lueckenlos_1118 → 922 f0792fdfa4a0 
+ 03 lohn:uez_wochentag_sperre_1118 → 923 0867f36a2426 
+ 04 ui:kaskade_leiste_kompakt → 924 4f76f30870b2 
