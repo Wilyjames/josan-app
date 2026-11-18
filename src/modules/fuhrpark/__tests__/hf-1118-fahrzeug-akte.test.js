@@ -99,12 +99,17 @@ describe("④ chronique, plan contre réalité, fichier, PDF", () => {
       { quelle: "plan", datumIso: "2026-11-02", name: "Anna Test" },     // tenu par Anna : pas d'écart
       { quelle: "plan", datumIso: "2026-11-02", name: "Bert Test" },     // tenu par Anna : écart
       { quelle: "plan", datumIso: "2026-11-09", name: "Anna Test" },     // personne : sans Übergabe
+      { quelle: "anfrage", datumIso: at(10), name: "Anna Test" },        // Tank par la détentrice : pas d'écart
+      { quelle: "anfrage", datumIso: at(12), name: "Bert Test" },        // Tank par un autre : écart
     ];
     const g = planGegenIst({ fahrzeugId: "fz-x", fahrten, protokolle: prot }, T0 + 400 * H);
-    expect(g).toEqual([
+    expect(g).toHaveLength(3);
+    expect(g[0].tag, "le plus récent d'abord").toBe("2026-11-09");
+    expect(g).toEqual(expect.arrayContaining([
       expect.objectContaining({ tag: "2026-11-09", art: "ohne_uebergabe", geplant: "Anna Test" }),
-      expect.objectContaining({ tag: "2026-11-02", art: "anderer", geplant: "Bert Test", gehalten: ["Anna Test"] }),
-    ]);
+      expect.objectContaining({ tag: "2026-11-02", quelle: "anfrage", art: "anderer", geplant: "Bert Test", gehalten: ["Anna Test"] }),
+      expect.objectContaining({ tag: "2026-11-02", quelle: "plan", art: "anderer", geplant: "Bert Test", gehalten: ["Anna Test"] }),
+    ]));
   });
   it("le fichier se range : Kennzeichen_Datum_Uebergabe.pdf", () => {
     expect(protokollDateiname({ kennzeichen: "xx-ts 101", art: "uebernahme", ts: "2026-11-02T23:30:00Z" })).toBe("XX-TS-101_2026-11-03_Uebergabe.pdf");
@@ -246,5 +251,37 @@ describe("⑦ l'écran Übergabe/Rückgabe", () => {
       expect(html).toMatch(/data-anker="fp\.fahrtenbuch"/);
       expect(html).toMatch(/FAHRTENBUCH/);
     }
+  });
+});
+
+describe("⑧ côté Mitarbeiter : la cloche ouvre SA pièce, en lecture", () => {
+  const fp = {
+    fahrzeuge: [{ id: "fz-x", kennzeichen: "XX-TS 101" }],
+    protokolle: [P("m1", "uebernahme", "ma-a", "Anna Test", 0, 10), P("m2", "uebernahme", "ma-b", "Bert Test", 5, 20), P("m3", "rueckgabe", "ma-b", "Bert Test", 9, 30)],
+    dokumente: [{ id: "d1", fahrzeugId: "fz-x", art: "uebergabeprotokoll", dateiId: "f", maId: "ma-a", ts: at(1) }, { id: "d2", fahrzeugId: "fz-x", art: "uebergabeprotokoll", dateiId: "g", maId: "ma-b", ts: at(2) }],
+  };
+  it("AUS : la cloche ne dépose rien", async () => {
+    const { fzZielMerken, fzZielNehmen } = await import("../fahrzeugAkte.js");
+    fahrzeugAkteSetzen(false);
+    expect(fzZielMerken({ tab: "profil", fzProtokoll: "m1" })).toBe(false);
+    expect(fzZielNehmen()).toBeNull();
+  });
+  it("AN : ses pièces seulement, et la pièce visée s'ouvre d'elle-même", async () => {
+    const akte = await import("../fahrzeugAkte.js");
+    akte.fahrzeugAkteSetzen(true);
+    expect(akte.meineStuecke(fp, "ma-a").map((x) => x.art + ":" + x.id)).toEqual(["papier:d1", "protokoll:m1"]);
+    expect(akte.fzZielMerken({ tab: "profil", fzProtokoll: "m1" })).toBe(true);
+    const { MeineProtokolle } = await import("../protokollAnsicht.jsx");
+    const html = renderToStaticMarkup(createElement(MeineProtokolle, { fp, me: { id: "ma-a", name: "Anna Test" }, toast: () => {} }));
+    expect(html).toMatch(/Meine Übergabe-Protokolle \(2\)/);
+    expect(html).not.toMatch(/Bert Test/);
+    expect(html).toMatch(/data-anker="fp\.akte-protokoll" data-id="m1"/);
+    expect(html).toMatch(/Herunterladen \(PDF\)/);
+    expect(akte.fzZielNehmen(), "la pièce est prise une fois").toBeNull();
+  });
+  it("l'app MA dépose la pièce au clic de la cloche (le Profil la prend au montage ou à l'écoute)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const app = readFileSync("src/legacy/App.jsx", "utf8");
+    expect(app).toContain("onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));{const ts=maTeamStart(z);if(ts)setTeamZiel(ts);}fzZielMerken(z);");
   });
 });

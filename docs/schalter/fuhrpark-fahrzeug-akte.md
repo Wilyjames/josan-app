@@ -1,6 +1,6 @@
 # `fuhrpark:fahrzeug_akte` — l'Akte du véhicule, le Fahrtenbuch et la cloche du Mitarbeiter
 
-**Lot** HF-FUHRPARK-ÜBERGABE (18.11.2026) · branche `m6/hf-fuhrpark-uebergabe-1118` · base `f89a34820a`
+**Lot** HF-FUHRPARK-ÜBERGABE (18.11.2026) · branche `m6/hf-fuhrpark-uebergabe-1118-v2` · base `f89a34820a`
 **État livré** ÉTEINT (clé absente = AUS = l'écran et la cloche d'avant, au mot près)
 
 ## Le besoin (propriétaire, 18.11)
@@ -21,6 +21,8 @@ remise. » Et : « le compte Mitarbeiter approprié doit recevoir la notificatio
 | Fahrtenbuch de la flotte (nouveau) | — | une ligne par détention (Übernahme → Rückgabe/Weitergabe), filtre Fahrzeug / Person / Von / Bis, durée ; liste des écarts |
 | Cloche MA à l'Übernahme/Rückgabe | `ma:<maId>`, « <Kz> — Protokoll gespeichert… », `ziel {tab:"profil"}` | même id `fz-protokoll-ma:<pid>` ; texte « Übernahme <Kz> · <date heure> · km <x> · protokolliert von <rôle> » ; `ziel {tab:"profil", fzProtokoll}` ; de main en main : aussi `ma:<ancien>` (`fz-protokoll-ma-vorher:<pid>`) |
 | Cloche MA au Papier-Protokoll | aucune | `ma:<maId de la pièce>` (`fz-papier-ma:<did>`) ; rien sans personne |
+| Profil MA › Mein Fahrzeug | inchangé | « Meine Übergabe-Protokolle » (ses pièces seulement), en lecture + PDF ; le clic de la cloche ouvre la pièce visée |
+| Wochenplan / Tank contre protocole | — | dans l'Akte : « geplant X, Fahrzeug bei Y », « Tank-Anfrage von X, Fahrzeug bei Y », « ohne Übergabe-Protokoll » |
 
 Jamais de diffusion (`ma:*`, `dispo:*`) pour ces cloches. Ids stables par pièce :
 rejouée (même `clientRequestId`), la pièce rend la pièce déjà au dossier et ne sonne pas.
@@ -30,7 +32,9 @@ rejouée (même `clientRequestId`), la pièce rend la pièce déjà au dossier e
 - client : `src/modules/fuhrpark/fahrzeugAkte.js#fahrzeugAkteAn`, lu par
   `components/FahrzeugAkte.jsx` (carte, Akte, Fahrtenbuch),
   `components/FuhrparkBereich.jsx` (lien Kennzeichen de la liste des protocoles),
-  `repository.js#protokollAnlegen` et `#fahrzeugDokumentAnlegen` (cloches).
+  `repository.js#protokollAnlegen` et `#fahrzeugDokumentAnlegen` (cloches),
+  `protokollAnsicht.jsx#MeineProtokolle` (Profil MA), `fahrzeugAkte.js#fzZielMerken`
+  (appelé par `legacy/App.jsx`, clic de la cloche MA).
 - serveur : **aucun**. Aucune migration.
 
 ## Droits
@@ -46,7 +50,8 @@ Un protocole signé n'est jamais réécrit ; aucun DELETE.
 ## Bancs
 
 `src/modules/fuhrpark/__tests__/hf-1118-fahrzeug-akte.test.js` — rouge sur la base
-(4/17 : cloche AN ×3, écran AN), vert sur la branche (17/17).
+(5/20 : cloche AN ×3, écran AN, clic de cloche MA), vert sur la branche (20/20).
+Plan du lot 2 : `docs/schalter/fuhrpark-fahrzeug-akte-lot2-plan.md`.
 
 ## Retour
 
