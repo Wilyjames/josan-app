@@ -6,3 +6,4 @@ Allumage : 2026-11-18T02:25:51Z
 Carte après : 901 · md5 a4c2129a6c45 · sha256 160c4b0ab597 = attendu CTRL IDENTIQUE
 Relevé témoin (export mois connu, colonnes Geld) : par LOHN / le propriétaire à l écran
 err24 +15 : à venir
+err24 (02:42:28Z) : production 1 h = 5 lignes, toutes info « Hook ran successfully » → 0 erreur réelle.

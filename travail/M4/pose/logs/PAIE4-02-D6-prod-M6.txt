@@ -5,3 +5,4 @@ Allumage : 2026-11-18T02:28:41Z
 Carte après : 902 · sha256 fbccceede2a5 = attendu CTRL IDENTIQUE
 Relevé témoin : à l écran (propriétaire / LOHN)
 err24 +15 : à venir
+err24 (02:42:28Z) : production 1 h = 5 lignes, toutes info « Hook ran successfully » → 0 erreur réelle.
