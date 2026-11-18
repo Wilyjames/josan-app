@@ -1457,3 +1457,7 @@ Ordre : protocoles signés visibles et relisibles ; suivi de qui a quel véhicul
 M6 : fenêtre FUHRPARK créée (session_01H8rk3FdrE5rKMdUVyYcZ5C, base 1129h f89a, branche m6/hf-fuhrpark-uebergabe-1118). Lot 1 hotfix (Verlauf par véhicule, protocoles lisibles, Fahrtenbuch de la flotte, clé neuve AUS) ; lot 2 plan d'intégration (Wochenplan, Tank, Unterkunft, journal d'audit). Constat avant code.
 11:23:46Z — Propriétaire (complément) : « Tu dois le faire en hotfix. Le compte Mitarbeiter approprié doit recevoir la notification, il doit savoir ce qui s'est passé. » → M6 : tout en hotfix ; cloche ma:<maId> au MA concerné à chaque Übernahme/Rückgabe/Papier-Protokoll (jamais de broadcast), même clé AUS ; transmis à FUHRPARK.
 11:24:59Z — Propriétaire (précision Fuhrpark) : historique complet par voiture (détenteurs, Ereignisse, pannes, carburant), voitures cliquables avec menus, protocole signé visible et TÉLÉCHARGEABLE, lien Wochenplan / Tank / planification MA, traçage des déplacements. → M6 : périmètre du hotfix FUHRPARK (fiche véhicule, PDF, plan vs réel, cloche MA).
+
+## 2026-11-18 11:31:03Z — Propriétaire : M5 n'a plus d'usage → transfert complet à M3
+« M5 doit envoyer toutes ses fenêtres à M3. M3 continue tout le travail de M5. Fenêtres actives transférées, celles à archiver archivées. M5 arrête tout, enregistre l'état, M3 continue là où M5 s'est arrêté. »
+M6 : ordre transmis sur le bus à M5 (arrêt + passation écrite) et à M3 (reprise). Les demandes ouvertes de M6 à M5 (4gxz UR-01/02, fxer preuves rollback) passent à M3.
