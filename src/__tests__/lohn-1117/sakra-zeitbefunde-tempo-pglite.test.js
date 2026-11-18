@@ -121,7 +121,7 @@ async function median(fn, n = 9) {
 }
 const tuer = () => als(db, "ma", async () => (await db.query("select public.app_state_eigen_lesen('state:zeitbefunde') v")).rows[0].v);
 
-beforeAll(async () => { db = await basisAufbauen(); await decor(); }, 300000);
+beforeAll(async () => { db = await basisAufbauen({ ohne: ["20261118150200_lohn_sakra_zb_korrektur.sql"] }); await decor(); }, 300000);   // 150200 (correctifs R-z2/nullif, banc lohn-1118/sakra-zb-korrektur) change la sortie AN exprès : ce banc mesure 150100 contre 150000
 afterAll(async () => { await db?.close(); });
 
 describe("state:zeitbefunde · vitesse de la projection Sakra (20261118150100)", () => {

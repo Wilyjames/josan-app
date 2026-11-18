@@ -24,3 +24,9 @@ update public.app_config set value = value || '{"lohn:sakra_zeitbefunde_server_1
 ```
 Contrôle (staging) : compte Mitarbeiter avec vue Sakra — son équipe du jour, heures visibles, Meldung qui s'écrit ; compte Lohn et bureau — tout est là.
 Retour en arrière : supprimer l'entrée. Retrait complet : ROLLBACK écrit dans la migration.
+
+## Correctifs du train suivant — migration NEUVE `20261118150200_lohn_sakra_zb_korrektur.sql` (150000 et 150100 inchangées)
+- `nullif(btrim(p_name), '')` : un nom vide ou blanc rend `{}` (avant : un nom `''` rendait « siennes », entières, les entrées sans nom ; aucun compte d'aujourd'hui n'y passe, `app_state_ma_akte` rend null).
+- R-z2 : la part `|p:` de la clé ne décide que si l'entrée ne porte AUCUN nom (`person.name` absent ou blanc) ; sinon seul `person.name` décide (avant : la clé seule rendait entière l'entrée d'un autre nom). Chemin « clé seule » au banc : sans `person.name`, `|p:<mon nom>` → mienne entière, `|p:<autre>` → pas mienne.
+- **Réserve R-z3 (décision M6, variante)** : une session MA dont l'akte n'a PAS de nom (`app_state_ma_akte().ma_name` null) reçoit `{}` sous AN — même pas ses propres entrées (sous AUS, le lot L les lui montre par `person.maId`). Jugé juste par M3.paie ; figé au banc. Le rendu par `ma_id` viendra avec le ticket ma_id, à part.
+- Banc : `src/__tests__/lohn-1118/sakra-zb-korrektur-pglite.test.js`.
