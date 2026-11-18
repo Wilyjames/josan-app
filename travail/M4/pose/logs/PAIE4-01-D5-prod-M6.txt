@@ -1,0 +1,8 @@
+PAIE4-01 D5 prod — M6 — 18.11.2026
+Clé : lohn:monat_export_geldspalten_1117 = an
+Ordre direct du propriétaire 02:22Z/02:29Z (DECISIONS e67dacdd55, bb7853b1fb) ; OK M5 (réserve D5 levée, bancs LOHN 810ff288e8/c6dffdd878) ; OK écrit CTRL 02:24Z
+Staging allumé depuis 17.11 22:37Z
+Allumage : 2026-11-18T02:25:51Z
+Carte après : 901 · md5 a4c2129a6c45 · sha256 160c4b0ab597 = attendu CTRL IDENTIQUE
+Relevé témoin (export mois connu, colonnes Geld) : par LOHN / le propriétaire à l écran
+err24 +15 : à venir
