@@ -2350,3 +2350,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 - 04:21Z · cmp CTRL : pose 8d8f (HF1129B3-prod-apres) = 923 2268c97b653b INCHANGÉE ; B3-alle (team:alle_testkonto_hinweis) = 924 e9cbb0e18b62 IDENTIQUE. **Réf. prod = 924 e9cbb0e18b62.** R9 réelle : ÜZ éditeur PASS, chevron PASS, Alle PASS ; LN premium (b) = relevé APRÈS (premier vrai login MA Sakra).
 - FA : OUI écrit CTRL pour la carte 925 44ac0f2ef00c. R9 A PASS 1280 + 390. Cas B (2e compte) = relevé APRÈS : le code garde la clé par compte (pj:fa1:telefon:<adresse en minuscules>), sans adresse rien n'est lu ni écrit ; les bancs FA couvrent deux comptes.
+
+- 04:22Z · cmp CTRL : B3-FA (projektierung:fa_telefon_merken) = 925 44ac0f2ef00c IDENTIQUE. **Réf. prod = 925 44ac0f2ef00c.** Cartes UEZ (déjà bâties sur 925 avec FA ; variantes sans FA retirées), en attente du OUI écrit de M5 :
+ +lohn:uez_wochentag_sperre_1118 (aus→an) → 925 keys, md5 8fd37d3e89cc (prod-attendu-b3-alle-FA-uezW-CTRL.json)
+ +lohn:uez_editor_sperre_1118 → 926 keys, md5 174125a9a3d4 (prod-attendu-b3-alle-FA-uezW-uezE-CTRL.json)
