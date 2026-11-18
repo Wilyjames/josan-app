@@ -2,3 +2,7 @@ STAGING 10:48:08Z : 130000 posée (2 passages, 0 ligne de retour) ; md5 alle 432
 R9 10:57:43Z : 1129h f89a. (1) chevron 390 PASS, 1280 survol FAIL (dégradé couvre « 10:… », préexistant, plus de vert) ; (2) toast 390 PASS ; (3) cloche MA → groupe ouvert PASS, bureau PASS, Alle non joué (personnel réel) ; (4) balayage OK. M6 propose pose (amélioration sans régression), GO CTRL demandé ; ticket DIAG 1129i (survol 1280, bouton J, fil en haut, toast 1280).
 PROD 10:58:14Z : 130000 posée (GO CTRL 10:57Z, R9 PASS sauf survol 1280 préexistant). Avant : 95 tgn/tan sans tab chat ; après : 0 sur 95. md5 alle 4325ddd0, gruppe ef605876 (= staging).
 PROD 10:58:26Z–10:59:08Z : code hf/1129h f89a34820a, sans db push, version e3ff1b56, bundle index-D1unQO4d.js.
+11:04:10Z vitesse +5 1129h : voir sortie ci-dessus consignée ; manifeste remesuré MANIFEST-1118/manifest-produktion-1104.json.
+11:04:14Z
+0.109625 0.258173 0.117000 0.136809 0.124325 
+0.391744 0.157738 0.124955 0.152097 0.167337 
