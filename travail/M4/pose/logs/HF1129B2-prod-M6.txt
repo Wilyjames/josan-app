@@ -1,0 +1,7 @@
+HF1129B2 prod — 20db504b1e (asm/hf-1129b2-cand, avance rapide 1fd4→86ec→20db)
+staging 03:17:51Z index-D9Xd7aos.js ; R9 réel : 1 Kaskade PASS 1280/390, 2 Tank CSS PASS (bouton réel NON PROUVÉ sans login MA), 4 barre des mois PASS, 5 Zuschläge PASS, 6 Alle/plan/Heute PASS ; console 0 (1 x 403 josan_rueckmeldung_lesen en MA-Ansicht admin, connu) ; 3 FA Telefon en cours
+OK écrit CTRL 03:29Z (sous condition R9 PASS)
+migrations : aucune à jouer (HF-GLOCKE déjà en prod 03:02:17Z)
+03:41:40Z→03:42:21Z deploy prod, version 76c1fc94 ; bundle prod index-D9Xd7aos.js = staging
+carte après pose : 920 md5 f0a8d18ac246 (inchangée) ; err24 prod 0,05 h = 0
+clés : en attente de l'ordre CTRL 01 FA (R9 3) → 02 → 03 → 04
