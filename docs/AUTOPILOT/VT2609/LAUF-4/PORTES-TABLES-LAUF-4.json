@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-17T22:52:58.338Z",
+ "erzeugtAm": "2026-11-18T00:04:27.135Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -21,19 +21,19 @@
   ]
  },
  "summe": {
-  "portesEcriture": 611,
+  "portesEcriture": 612,
   "parArt": {
    "tabelle": 2,
-   "rpc": 550,
+   "rpc": 549,
    "mixte": 12,
    "kv": 29,
    "lokal": 0,
    "service": 3,
-   "ecrivainNonTrouve": 15
+   "ecrivainNonTrouve": 17
   },
-  "avecTable": 564,
+  "avecTable": 563,
   "tables": 67,
-  "ambigues": 608
+  "ambigues": 609
  },
  "portes": {
   "abschlussRepository.oeffnen": {
@@ -16813,485 +16813,6 @@
     },
     "tabelle:zuweisungen": {
      "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    }
-   }
-  },
-  "bestaetigungRepository.antwortDurchIstzeit": {
-   "modul": "bestaetigung",
-   "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 355,
-   "art": "rpc",
-   "tablesParRpc": {
-    "glocke_senden": [
-     "notification_gelesen"
-    ],
-    "schicht_ablehnen": [
-     "agg_ma_stunden",
-     "app_state",
-     "app_state_bereich_override",
-     "app_state_datei_kopf",
-     "app_state_datei_segment",
-     "app_state_datei_segmente",
-     "app_state_datei_waise",
-     "app_state_ma_dateiautor",
-     "app_state_ma_zellen",
-     "app_state_ma_zellen_stand",
-     "app_state_signal",
-     "audit_kette",
-     "dokumente_blob_stand",
-     "dokumente_kopf_stand",
-     "dokumente_kopf_weg",
-     "dokumente_kopf_zeile",
-     "dokumente_zeilen_stand",
-     "erinnerungen",
-     "eventlog_archiv_marken",
-     "kraftstoff_anfrage_nummern",
-     "kv_dateien_stand",
-     "kv_zeilen",
-     "kv_zeilen_form",
-     "kv_zeilen_fremd",
-     "papierkorb",
-     "plan_week_kopie_ersetzt",
-     "rechte_katalog",
-     "role_permissions",
-     "schreib_quittungen",
-     "tankbelege",
-     "zuweisungen"
-    ]
-   },
-   "tablesParTrigger": [
-    "agg_ma_stunden",
-    "app_state",
-    "app_state_bereich_override",
-    "app_state_datei_kopf",
-    "app_state_datei_segment",
-    "app_state_datei_segmente",
-    "app_state_datei_waise",
-    "app_state_ma_dateiautor",
-    "app_state_ma_zellen",
-    "app_state_ma_zellen_stand",
-    "app_state_signal",
-    "audit_kette",
-    "dokumente_blob_stand",
-    "dokumente_kopf_stand",
-    "dokumente_kopf_weg",
-    "dokumente_kopf_zeile",
-    "dokumente_zeilen_stand",
-    "erinnerungen",
-    "eventlog_archiv_marken",
-    "kraftstoff_anfrage_nummern",
-    "kv_dateien_stand",
-    "kv_zeilen",
-    "kv_zeilen_form",
-    "kv_zeilen_fremd",
-    "notification_gelesen",
-    "papierkorb",
-    "plan_week_kopie_ersetzt",
-    "rechte_katalog",
-    "role_permissions",
-    "schreib_quittungen",
-    "tankbelege"
-   ],
-   "tablesDeService": [
-    "event_idempotenz",
-    "event_log",
-    "notifications"
-   ],
-   "kv": [
-    "state:conf2"
-   ],
-   "kvDeService": [
-    "state:eventlog",
-    "state:eventlog_archiv_stand",
-    "state:eventlog_stand",
-    "state:notifstatus",
-    "state:notifv2"
-   ],
-   "navigateur": [
-    "josan.glocke.warteschlange",
-    "v2:boot_auto_neu_laden",
-    "v2:schalter_gemerkt",
-    "verlauf:offen"
-   ],
-   "ambigu": [
-    "plusieurs tables",
-    "plusieurs fonctions serveur",
-    "rpc composite : schicht_ablehnen écrit agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege"
-   ],
-   "preuves": {
-    "kv:?": {
-     "ecrit": "src/lib/verlauf.js:578",
-     "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:222",
-      "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:52",
-      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
-     ]
-    },
-    "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:213"
-    },
-    "kv:state:eventlog": {
-     "ecrit": "src/lib/verlauf.js:709",
-     "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:222",
-      "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:52",
-      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
-     ]
-    },
-    "kv:state:eventlog_archiv_stand": {
-     "ecrit": "src/lib/verlauf.js:777",
-     "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:222",
-      "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:52",
-      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
-     ]
-    },
-    "kv:state:eventlog_stand": {
-     "ecrit": "src/lib/verlauf.js:415",
-     "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:222",
-      "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:52",
-      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
-      "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
-     ]
-    },
-    "kv:state:notifstatus": {
-     "ecrit": "src/modules/notifications/repository.js:437",
-     "par": [
-      "src/modules/bestaetigung/repository.js#melde@src/modules/bestaetigung/repository.js:382",
-      "notificationsRepository.sende@src/modules/bestaetigung/repository.js:59",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:938"
-     ]
-    },
-    "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:917",
-     "par": [
-      "src/modules/bestaetigung/repository.js#melde@src/modules/bestaetigung/repository.js:382",
-      "notificationsRepository.sende@src/modules/bestaetigung/repository.js:59"
-     ]
-    },
-    "lokal:josan.glocke.warteschlange": {
-     "ecrit": "src/modules/notifications/warteschlange.js:25",
-     "par": [
-      "src/modules/bestaetigung/repository.js#melde@src/modules/bestaetigung/repository.js:382",
-      "notificationsRepository.sende@src/modules/bestaetigung/repository.js:59",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
-     ]
-    },
-    "lokal:v2:boot_auto_neu_laden": {
-     "ecrit": "src/data/backendFlag.js:403",
-     "par": [
-      "src/modules/bestaetigung/homonymSchluessel.js#wKeyFuerEintrag@src/modules/bestaetigung/repository.js:179",
-      "src/modules/bestaetigung/homonymSchluessel.js#wKeySuchen@src/modules/bestaetigung/homonymSchluessel.js:73",
-      "src/modules/bestaetigung/homonymSchluessel.js#homonymKeinNamensrueckfallAn@src/modules/bestaetigung/homonymSchluessel.js:59",
-      "src/data/backendFlag.js#schalterAn@src/modules/bestaetigung/homonymSchluessel.js:25",
-      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
-      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
-     ]
-    },
-    "lokal:v2:schalter_gemerkt": {
-     "ecrit": "src/data/backendFlag.js:393",
-     "par": [
-      "src/modules/bestaetigung/homonymSchluessel.js#wKeyFuerEintrag@src/modules/bestaetigung/repository.js:179",
-      "src/modules/bestaetigung/homonymSchluessel.js#wKeySuchen@src/modules/bestaetigung/homonymSchluessel.js:73",
-      "src/modules/bestaetigung/homonymSchluessel.js#homonymKeinNamensrueckfallAn@src/modules/bestaetigung/homonymSchluessel.js:59",
-      "src/data/backendFlag.js#schalterAn@src/modules/bestaetigung/homonymSchluessel.js:25",
-      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
-      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
-     ]
-    },
-    "lokal:verlauf:offen": {
-     "ecrit": "src/lib/verlauf.js:1251",
-     "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:222",
-      "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:52",
-      "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
-      "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1290"
-     ]
-    },
-    "tabelle:agg_ma_stunden": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state_datei_kopf": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state_datei_segment": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state_datei_segmente": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state_datei_waise": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state_ma_zellen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state_ma_zellen_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:app_state_signal": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:audit_kette": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:erinnerungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:event_log": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1553",
-     "par": [
-      "src/modules/bestaetigung/repository.js#melde@src/modules/bestaetigung/repository.js:382",
-      "notificationsRepository.sende@src/modules/bestaetigung/repository.js:59"
-     ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
-    },
-    "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1553",
-     "par": [
-      "src/modules/bestaetigung/repository.js#melde@src/modules/bestaetigung/repository.js:382",
-      "notificationsRepository.sende@src/modules/bestaetigung/repository.js:59"
-     ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
-    },
-    "tabelle:papierkorb": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:role_permissions": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:tankbelege": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:zuweisungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     }
@@ -76443,6 +75964,16 @@
     }
    }
   },
+  "istzeitBestaetigungRepository.antwortDurchIstzeit": {
+   "modul": "bestaetigung",
+   "datei": "src/modules/bestaetigung/istzeitTor.js",
+   "zeile": 22,
+   "art": "ecrivainNonTrouve",
+   "ambigu": [
+    "écrivain non trouvé : le relevé ne voit aucune écriture dans le corps de la porte ni dans ce qu'elle appelle, ce qui n'est PAS un zéro mesuré mais une absence de source"
+   ],
+   "preuves": {}
+  },
   "kanalRepository.alsGelesen": {
    "modul": "ln",
    "datei": "src/modules/ln/kanalRepository.js",
@@ -128984,6 +128515,16 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     }
    }
+  },
+  "lohnSammelRepository.sammelZuruecknehmen": {
+   "modul": "lohn",
+   "datei": "src/modules/lohn/sammelfreigabe.js",
+   "zeile": 257,
+   "art": "ecrivainNonTrouve",
+   "ambigu": [
+    "écrivain non trouvé : le relevé ne voit aucune écriture dans le corps de la porte ni dans ce qu'elle appelle, ce qui n'est PAS un zéro mesuré mais une absence de source"
+   ],
+   "preuves": {}
   },
   "lohnkostenRepository.hinterlegen": {
    "modul": "statistik",
@@ -228406,12 +227947,6 @@
     "glocke_senden": [
      "notification_gelesen"
     ],
-    "schicht_ablehnen": [
-     "agg_ma_stunden",
-     "erinnerungen",
-     "tankbelege",
-     "zuweisungen"
-    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -228443,7 +227978,6 @@
     ]
    },
    "tablesParTrigger": [
-    "agg_ma_stunden",
     "app_state",
     "app_state_bereich_override",
     "app_state_datei_kopf",
@@ -228460,7 +227994,6 @@
     "dokumente_kopf_weg",
     "dokumente_kopf_zeile",
     "dokumente_zeilen_stand",
-    "erinnerungen",
     "eventlog_archiv_marken",
     "kraftstoff_anfrage_nummern",
     "kv_dateien_stand",
@@ -228472,8 +228005,7 @@
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
     "role_permissions",
-    "schreib_quittungen",
-    "tankbelege"
+    "schreib_quittungen"
    ],
    "tablesDeService": [
     "event_idempotenz",
@@ -228482,7 +228014,6 @@
    ],
    "kv": [
     "state:anwesen",
-    "state:conf2",
     "state:durchfuehrung",
     "state:fahrgemeinschaft",
     "state:fahrgemeinschaften",
@@ -228506,9 +228037,8 @@
    "ambigu": [
     "plusieurs tables",
     "plusieurs fonctions serveur",
-    "rpc composite : schicht_ablehnen écrit agg_ma_stunden, erinnerungen, tankbelege, zuweisungen",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -228520,13 +228050,6 @@
     },
     "kv:state:anwesen": {
      "ecrit": "src/modules/zeitbefund/repository.js:254"
-    },
-    "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:213",
-     "par": [
-      "src/modules/zeitbefund/istSchritte.js#istSchritteNachholen@src/modules/zeitbefund/repository.js:557",
-      "bestaetigungRepository.antwortDurchIstzeit@src/modules/zeitbefund/istSchritte.js:53"
-     ]
     },
     "kv:state:durchfuehrung": {
      "ecrit": "src/modules/durchfuehrung/repository.js:315",
@@ -228637,16 +228160,6 @@
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1290"
      ]
-    },
-    "tabelle:agg_ma_stunden": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/zeitbefund/istSchritte.js#istSchritteNachholen@src/modules/zeitbefund/repository.js:557",
-      "bestaetigungRepository.antwortDurchIstzeit@src/modules/zeitbefund/istSchritte.js:53",
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -228792,16 +228305,6 @@
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
-    "tabelle:erinnerungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/zeitbefund/istSchritte.js#istSchritteNachholen@src/modules/zeitbefund/repository.js:557",
-      "bestaetigungRepository.antwortDurchIstzeit@src/modules/zeitbefund/istSchritte.js:53",
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
@@ -228934,26 +228437,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    },
-    "tabelle:tankbelege": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/zeitbefund/istSchritte.js#istSchritteNachholen@src/modules/zeitbefund/repository.js:557",
-      "bestaetigungRepository.antwortDurchIstzeit@src/modules/zeitbefund/istSchritte.js:53",
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
-    },
-    "tabelle:zuweisungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:326",
-     "par": [
-      "src/modules/zeitbefund/istSchritte.js#istSchritteNachholen@src/modules/zeitbefund/repository.js:557",
-      "bestaetigungRepository.antwortDurchIstzeit@src/modules/zeitbefund/istSchritte.js:53",
-      "src/modules/bestaetigung/repository.js#rpcAntwort@src/modules/bestaetigung/repository.js:371"
-     ],
-     "fonctionServeur": "schicht_ablehnen",
-     "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     }
    }
   },
@@ -231848,14 +231331,12 @@
   "agg_ma_stunden": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.wocheBestaetigen",
    "lnManagementRepository.ablehnen",
    "lnManagementRepository.akzeptieren",
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
-   "planungRepository.writeWeek",
-   "zeitbefundRepository.istSetzen"
+   "planungRepository.writeWeek"
   ],
   "alle_kanal_profil": [
    "alleProfilRepository.setzen"
@@ -231906,7 +231387,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -232442,7 +231922,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -232978,7 +232457,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -233514,7 +232992,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -234050,7 +233527,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -234586,7 +234062,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -235122,7 +234597,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -235658,7 +235132,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -236194,7 +235667,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -236730,7 +236202,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -237266,7 +236737,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -237816,7 +237286,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -238352,7 +237821,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -238888,7 +238356,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -239424,7 +238891,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -239960,7 +239426,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -240459,7 +239924,6 @@
   "erinnerungen": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.wocheBestaetigen",
    "kraftstoffRepository.ablehnen",
    "kraftstoffRepository.annehmen",
@@ -240471,8 +239935,7 @@
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
    "lnRepository.einreichen",
-   "planungRepository.writeWeek",
-   "zeitbefundRepository.istSetzen"
+   "planungRepository.writeWeek"
   ],
   "eventlog_archiv_marken": [
    "abschlussRepository.oeffnen",
@@ -240514,7 +239977,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -241068,7 +240530,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -241621,7 +241082,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -242157,7 +241617,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -242693,7 +242152,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -243229,7 +242687,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -243794,7 +243251,6 @@
    "befundRepository.befundWiedereroeffnen",
    "befundRepository.befundZuruecknehmen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.wocheBestaetigen",
    "bueroRepository.bearbeiten",
    "bueroRepository.monatOeffnen",
@@ -244142,7 +243598,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -244682,7 +244137,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -245225,7 +244679,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -245761,7 +245214,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -246309,7 +245761,6 @@
    "befundRepository.befundZuruecknehmen",
    "bestaetigungNamenRepository.umhaengen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.bloeckeVerschieben",
    "bestaetigungRepository.wocheBestaetigen",
    "bestaetigungRepository.zeileEntfernt",
@@ -246820,7 +246271,6 @@
   "tankbelege": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.wocheBestaetigen",
    "kraftstoffRepository.ablehnen",
    "kraftstoffRepository.annehmen",
@@ -246832,8 +246282,7 @@
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
    "lnRepository.einreichen",
-   "planungRepository.writeWeek",
-   "zeitbefundRepository.istSetzen"
+   "planungRepository.writeWeek"
   ],
   "team_reaktionen": [
    "chatRepository.bloeckeVerschieben"
@@ -246841,14 +246290,12 @@
   "zuweisungen": [
    "baustelleCascade.verwaisteBaustellendatenBereinigen",
    "bestaetigungRepository.antwort",
-   "bestaetigungRepository.antwortDurchIstzeit",
    "bestaetigungRepository.wocheBestaetigen",
    "lnManagementRepository.ablehnen",
    "lnManagementRepository.akzeptieren",
    "lnManagementRepository.boxAkzeptieren",
    "lnManagementRepository.boxManuellZuordnen",
-   "planungRepository.writeWeek",
-   "zeitbefundRepository.istSetzen"
+   "planungRepository.writeWeek"
   ]
  },
  "ambigues": [
@@ -247260,16 +246707,6 @@
   },
   {
    "porte": "bestaetigungRepository.antwort",
-   "art": "rpc",
-   "ambigu": [
-    "plusieurs tables",
-    "plusieurs fonctions serveur",
-    "rpc composite : schicht_ablehnen écrit agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege"
-   ]
-  },
-  {
-   "porte": "bestaetigungRepository.antwortDurchIstzeit",
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
@@ -248836,6 +248273,13 @@
    ]
   },
   {
+   "porte": "istzeitBestaetigungRepository.antwortDurchIstzeit",
+   "art": "ecrivainNonTrouve",
+   "ambigu": [
+    "écrivain non trouvé : le relevé ne voit aucune écriture dans le corps de la porte ni dans ce qu'elle appelle, ce qui n'est PAS un zéro mesuré mais une absence de source"
+   ]
+  },
+  {
    "porte": "kanalRepository.alsGelesen",
    "art": "kv",
    "ambigu": [
@@ -250091,6 +249535,13 @@
     "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
     "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+   ]
+  },
+  {
+   "porte": "lohnSammelRepository.sammelZuruecknehmen",
+   "art": "ecrivainNonTrouve",
+   "ambigu": [
+    "écrivain non trouvé : le relevé ne voit aucune écriture dans le corps de la porte ni dans ce qu'elle appelle, ce qui n'est PAS un zéro mesuré mais une absence de source"
    ]
   },
   {
@@ -252421,9 +251872,8 @@
    "ambigu": [
     "plusieurs tables",
     "plusieurs fonctions serveur",
-    "rpc composite : schicht_ablehnen écrit agg_ma_stunden, erinnerungen, tankbelege, zuweisungen",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-17T22:53:02.104Z",
+ "erzeugtAm": "2026-11-18T00:04:31.712Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -19,7 +19,7 @@
   "avecCandidate": 48,
   "sansCandidate": 169,
   "lecturesConcernees": 511,
-  "lecturesTotales": 14134
+  "lecturesTotales": 14136
  },
  "parVue": {
   "*dispo": [
@@ -27545,14 +27545,24 @@
     "zeile": 82
    },
    {
+    "anker": "fg-meine-meldungen-ma",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20336
+   },
+   {
     "anker": "fuhrpark-anfrage-ma",
     "datei": "src/legacy/App.jsx",
     "zeile": 20447
    },
    {
+    "anker": "fuhrpark-meine-meldungen-ma",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20450
+   },
+   {
     "anker": "fuhrpark-panne-foto-ma",
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
-    "zeile": 758
+    "zeile": 783
    },
    {
     "anker": "fuhrpark-panne-melden-ma",
@@ -28932,7 +28942,7 @@
    {
     "anker": "ma-profil-dokument-angefordert",
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
-    "zeile": 555
+    "zeile": 571
    },
    {
     "anker": "ma-profil-tutorial",
@@ -28972,7 +28982,7 @@
    {
     "anker": "mitarbeiter-aenderung-melden",
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
-    "zeile": 540
+    "zeile": 556
    },
    {
     "anker": "mitarbeiter-fahrgemeinschaft",
@@ -28992,7 +29002,7 @@
    {
     "anker": "mitarbeiter-meine-dokumente",
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
-    "zeile": 514
+    "zeile": 530
    },
    {
     "anker": "mitarbeiter-nachweise",
@@ -29022,12 +29032,12 @@
    {
     "anker": "nachweis-datei-nachreichen",
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
-    "zeile": 601
+    "zeile": 617
    },
    {
     "anker": "nachweis-pruefung",
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
-    "zeile": 575
+    "zeile": 591
    },
    {
     "anker": "pdf-seiten",
@@ -55904,7 +55914,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 457,
+    "ancresDeLaVue": 459,
     "candidates": [
      {
       "anker": "ln.kanal.zuruecknehmen",
