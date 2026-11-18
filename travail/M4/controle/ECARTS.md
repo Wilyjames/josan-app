@@ -720,3 +720,7 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 
 ## 2026-11-18 05:07Z · CTRL · nom de carte réutilisé
 - J'ai refait les cartes c3-0N (sans gesten_eigene) SOUS LE MÊME NOM que les anciennes. La copie locale de M6 était l'ancienne : premier cmp de c3-02 = DIFFÉRENT, IDENTIQUE après pull. Pas d'effet (cmp avant de conclure), mais risque réel. Règle CTRL désormais : une carte refaite prend un NOM NEUF ; jamais deux contenus sous un même nom.
+
+## 2026-11-18 07:08Z · CTRL · lot C3
+- C3-03 (07:03:53Z) et C3-04 (07:04:09Z) à 16 s d'écart, contre la règle « une clé de paie par minute ». Sans effet constaté (err24 0), mais la cadence sert à isoler une clé fautive.
+- Cartes JSON de prod non poussées pour 1129e et C3 : le cmp CTRL ne peut pas être fait de mon côté ; demandé à M6.
