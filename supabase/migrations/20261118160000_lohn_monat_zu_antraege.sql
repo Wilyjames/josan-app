@@ -18,12 +18,12 @@
 --  sont lus ; un mois clos (lohnmonat_geschlossen) parmi eux → 42501 « Monat <m> ist abgeschlossen — zuerst
 --  den Monat wieder öffnen » (le texte de l'écran et de 140000).
 --  PAS jugés : une demande déposée ou refusée sans avoir été genehmigt, un commentaire (champ hors tuple), une demande déjà à la corbeille, une réécriture
---  identique, un autre type (gespraech, sonstige, tausch…) ; une date illisible ou impossible n'ERRE jamais (2026-02-30 : conversion
---  sûre lohn_monat_zu_antraege_tag, null au lieu de 22008 — CTRL ewma, 18.11 19:43Z).
---  R-x4 (M3.paie) : un bis vide OU impossible vaut von — le mois de von est jugé.
---  R-x5 (CTRL f2gq ; M3.paie/M3 9x68 ttai) : miroir — un von vide ou impossible vaut bis ; le mois de bis est jugé.
---  Les DEUX illisibles ou impossibles sur une absence en vigueur (genehmigt, sans deletedAt) : 42501 « Abwesenheit ohne
---  gültiges Datum (von/bis) » — aucune absence illisible ne passe.
+--  identique, un autre type (gespraech, sonstige, tausch…). Une date n'ERRE jamais (plus de 22008, CTRL ewma).
+--  DATES (M3.paie shjg point 3, arbitrage M6 22:39Z — remplace ttai) : une date de FORME AAAA-MM-JJ impossible devient la
+--  date valide qui se TRIE au même endroit, comme la paie (jour 00 → 01 ; jour > fin du mois → dernier jour ; mois 00 →
+--  01-01 ; mois > 12 → 12-31), des deux côtés ; une valeur sans forme de date (« irgendwann », vide) → null (rien compté).
+--  Puis von := coalesce(von, bis) (R-x5), bis := coalesce(bis, von) (R-x4) ; les mois de von..bis, ancienne ET nouvelle
+--  valeur, sont jugés. Les deux bornes nulles : aucun mois, rien jugé (la paie ne compte rien).
 -- INTERRUPTEUR NEUF : app_config.read_from["lohn:monat_zu_antraege_1118"] = "an" ; absent / autre = AUS = aujourd'hui,
 --  au caractère près (la fonction rend `new` avant toute lecture).
 -- AUCUN DELETE, aucune donnée touchée, aucun droit retiré par la seule pose. REJOUABLE. Sonde réalignée (jumeau probe_*).
@@ -48,17 +48,26 @@ grant execute on function public.lohn_monat_zu_antraege_an() to authenticated, s
 comment on function public.lohn_monat_zu_antraege_an() is
   'LOHN 20261118160000 : interrupteur read_from["lohn:monat_zu_antraege_1118"] = "an" (AUS par défaut) de la garde de mois clos sur state:antraege.';
 
--- Jour sûr : 'AAAA-MM-JJ' réel → date ; tout le reste (format, 2026-02-30, 2026-13-01…) → null, jamais d'erreur (CTRL ewma).
+-- Jour : forme AAAA-MM-JJ → la date valide qui se trie au même endroit (shjg) ; sans forme de date → null ; jamais d'erreur.
 create or replace function public.lohn_monat_zu_antraege_tag(p text)
 returns date
 language plpgsql
 immutable
 set search_path = public, pg_temp
 as $$
+declare
+  y int; m int; d int; letzter int;
 begin
-  if p is null or p !~ '^\d{4}-\d{2}-\d{2}$' then return null; end if;
-  return p::date;   -- 2026-02-30, 2026-13-01 : 22008, attrapé plus bas
-exception when others then return null;
+  if p is null or p !~ '^\d{4}-\d{2}-\d{2}$' then return null; end if;   -- pas la FORME d'une date : null (la paie ne compte rien)
+  y := substr(p, 1, 4)::int; m := substr(p, 6, 2)::int; d := substr(p, 9, 2)::int;
+  -- M3.paie shjg point 3 : la date valide qui se TRIE au même endroit, comme la paie (tri de chaînes)
+  if m = 0 then return make_date(y, 1, 1); end if;                 -- mois 00 → 01-01
+  if m > 12 then return make_date(y, 12, 31); end if;              -- mois > 12 → 12-31
+  letzter := extract(day from (make_date(y, m, 1) + interval '1 month - 1 day'))::int;
+  if d = 0 then return make_date(y, m, 1); end if;                 -- jour 00 → 01
+  if d > letzter then return make_date(y, m, letzter); end if;     -- jour > fin du mois → dernier jour
+  return make_date(y, m, d);
+exception when others then return null;   -- année 0000 et autres : null, jamais 22008
 end;
 $$;
 revoke all on function public.lohn_monat_zu_antraege_tag(text) from public, anon, authenticated;
@@ -107,17 +116,6 @@ begin
       and (select array_agg(nullif(a.ae -> f, 'null'::jsonb) order by i) from unnest(array['status', 'deletedAt', 'typ', 'art', 'von', 'bis', 'name', 'fileId', 'auVorhanden']) with ordinality u(f, i))
           is not distinct from
           (select array_agg(nullif(a.ne -> f, 'null'::jsonb) order by i) from unnest(array['status', 'deletedAt', 'typ', 'art', 'von', 'bis', 'name', 'fileId', 'auVorhanden']) with ordinality u(f, i));
-    -- R-x5 complet (M3.paie / M3, bus 9x68 ttai) : une absence EN VIGUEUR (urlaub/krank, genehmigt, sans deletedAt) dont
-    -- von ET bis sont tous deux illisibles ou impossibles ne passe pas (la paie compte ces jours par tri de chaînes).
-    if exists (select 1 from (values (a.ae), (a.ne)) q(e)
-                where q.e is not null
-                  and coalesce(q.e ->> 'status', '') = 'genehmigt' and q.e ->> 'typ' in ('urlaub', 'krank')
-                  and coalesce(q.e ->> 'deletedAt', '') = ''
-                  and public.lohn_monat_zu_antraege_tag(left(q.e ->> 'von', 10)) is null
-                  and public.lohn_monat_zu_antraege_tag(left(q.e ->> 'bis', 10)) is null) then
-      raise exception 'Abwesenheit ohne gültiges Datum (von/bis) — zuerst das Datum korrigieren'
-        using errcode = '42501';
-    end if;
     for v_monat in
       select distinct to_char(m, 'YYYY-MM')
         from (values (a.ae), (a.ne)) p(e)
