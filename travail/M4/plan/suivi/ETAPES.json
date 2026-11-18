@@ -2649,9 +2649,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-18T03:53:39Z",
+   "preuve": "20db504b1e prod 03:42:21Z D9Xd7aos ; clés 02-04 921-923 IDENTIQUES ; FA attend R9",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2660,7 +2660,7 @@
    "phase": "Nuit 17.11",
    "quoi": "hf/1129b2 (FA Telefon 517bef32c0) en prod + projektierung:fa_telefon_merken an après R9 A/B",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "CTRL cmp 923 18aaf9072957"
   },
   {
    "apres": [],
