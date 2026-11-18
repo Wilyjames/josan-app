@@ -15,6 +15,9 @@ export const HOTFIX = "20261111430100_hotfix_team_glocke.sql";
 // 18.11.2026 : HF-GLOCKE-ALLE (20261118100000) réécrit team_alle_glocke_nach, la cloche « Alle » de 430100 ;
 // le constat « sans le hotfix » doit donc retirer aussi sa suite, sinon la cloche revient par elle.
 export const SUITE = "20261118100000_hotfix_team_alle_glocke_intern.sql";
+// 18.11.2026 (09:26Z prod) : HF-GLOCKE-GRUPPE (20261118110000) réécrit de même team_gruppe_glocke_nach (josan.intern).
+export const SUITE_GRUPPE = "20261118110000_hotfix_team_gruppe_glocke_intern.sql";
+const SUITEN = () => [SUITE, SUITE_GRUPPE].filter((f) => migrationsListe().includes(f));
 const id = (n) => KONTEN[n].sub;
 const schalter = (db, an) => db.query(
   "insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value",
@@ -35,7 +38,7 @@ async function welt({ ohne = [] } = {}) {
 describe("constat : sans 430100 un message de groupe Team ou d'Alle ne sonne chez personne", () => {
   it("rouge avant (la cause du hotfix)", async () => {
     expect(migrationsListe()).toContain(HOTFIX);
-    const { db, rpc, g } = await welt({ ohne: [HOTFIX, ...(migrationsListe().includes(SUITE) ? [SUITE] : [])] });
+    const { db, rpc, g } = await welt({ ohne: [HOTFIX, ...SUITEN()] });
     try {
       await rpc("tom", "select public.team_gruppe_senden($1, 'grp-vorher-1', 'Hallo', false)", [g]);
       await rpc("anna", "select public.team_alle_senden('alle-vorher-1', 'Moin')");
@@ -139,9 +142,34 @@ describe("avec 430100 (interrupteurs AN)", () => {
   it("rejouable : la migration rejouée ne double ni déclencheur ni cloche", async () => {
     const fs = await import("node:fs");
     await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
+    for (const f of SUITEN()) await db.exec(fs.readFileSync("supabase/migrations/" + f, "utf8"));   // l'ordre du dépôt : la suite reste la dernière définition
     expect((await db.query("select count(*)::int n from pg_trigger where tgname in ('trg_hotfix_team_glocke', 'trg_hotfix_team_alle_glocke')")).rows[0].n).toBe(2);
     await db.query("delete from public.notifications where quelle_id like 'tgn:%'");
     await rpc("tom", "select public.team_gruppe_senden($1, 'grp-000007', 'y', false)", [g]);
     expect(await glocken(db, "eva", "tgn:")).toHaveLength(1);
   });
+});
+
+describe("HF-GLOCKE-GRUPPE (20261118110000) : le 2e message de groupe pendant que la cloche n'est pas lue", () => {
+  // Le 42501 de la prod (notification_update_schutz) ne se reproduit pas sous PGlite (le monde n'y applique pas
+  // la garde au propriétaire de la fonction) : ce banc tient le GESTE — l'envoi passe, la cloche est mise à jour,
+  // une seule entrée, josan.intern rendu — et la DÉFINITION en vigueur, qui doit être celle de la suite.
+  it("l'envoi passe, UNE entrée mise à jour (dernier message, non lue), josan.intern rendu", async () => {
+    if (!migrationsListe().includes(SUITE_GRUPPE)) return;
+    const { db, rpc, g } = await welt();
+    try {
+      await rpc("tom", "select public.team_gruppe_senden($1, 'grp-z-1', 'Eins', false)", [g]);
+      await rpc("tom", "select public.team_gruppe_senden($1, 'grp-z-2', 'Zwei', false)", [g]);
+      for (const wer of ["eva", "anna"]) {
+        const l = await glocken(db, wer, "tgn:");
+        expect(l).toHaveLength(1);
+        expect(l[0]).toMatchObject({ text: "Neue Nachricht von Tom", gelesen_am: null });
+        expect(l[0].ziel.nachricht).toBe("grp-z-2");
+      }
+      expect((await db.query("select coalesce(current_setting('josan.intern', true), '') v")).rows[0].v).not.toBe("on");
+      const def = (await db.query("select pg_get_functiondef('public.team_gruppe_glocke_nach()'::regprocedure) d")).rows[0].d;
+      expect(def).toContain("set_config('josan.intern', 'on', true)");
+      expect(def).toContain("set_config('josan.intern', v_alt, true)");
+    } finally { await db.close(); }
+  }, 600_000);
 });
