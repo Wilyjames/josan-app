@@ -80,3 +80,37 @@ Garde-fous : aucun refus de permission rencontré. Aucune cloche vers un compte 
 VERDICT : fuhrpark:fahrzeug_akte — PASS sur 1·2·3·4·5 (avec les limites ci-dessus).
           fuhrpark:protokoll_josan_formular — PASS sur 1·2·3·4·5 (avec les limites ci-dessus ; défaut cosmétique du pied de PDF).
 Les deux clés restent AUS en prod ; ABSENTES (= AUS) au staging, comme au départ.
+
+════════════════════════════════════════════════════════════════════
+COMPLÉMENT état mixte — fuhrpark:fahrzeug_akte AN + fuhrpark:protokoll_josan_formular AUS (absente)
+(staging seul, mêmes règles ; scripts fzw-alt.cjs, fzf.cjs, fzk-mix.sh ; journaux fzw-m1.log, fzw-m2.log, fzk-mix.log ;
+ captures mix-* dans captures-r9/fz-keys-1118/)
+
+1. ÉCRANS 390/1280 (Übergabe, Verlauf, Akte, Fahrtenbuch, vue protocole, Profil MA › Meine Übergabe-Protokolle (8)) :
+   0 débordement (page et modales), 0 erreur console, 0 réponse ≥ 400 sur 8 séries buero + 2 séries MA. PASS
+   Formulaire : l'ancienne feuille (pas de formulaire Josan). Liste des protocoles : 0 lien « PDF » (fp.protokoll-pdf). 
+   MAIS : la vue protocole de l'Akte (et celle du Profil MA) montre « Herunterladen (PDF) » (fp.akte-pdf) pour
+   CHAQUE pièce. C'est la clé fahrzeug_akte qui l'ouvre (voulu par sa fiche), pas la clé Josan.
+     - pièce SANS `formular` → PDF simple « JOSAN · Fuhrpark » (protokollPdf.js), pied de page propre (vérifié,
+       mix-pdf-stueck0.pdf).
+     - pièce AVEC `formular` → protokollAnsicht.jsx choisit josanPdfLaden sur la seule présence du champ, SANS lire
+       la clé Josan → le PDF Josan avec le pied de page défectueux sort même clé Josan AUS (mix-pdf-stueck4.pdf,
+       identique à celui d'avant).
+     En prod : n'arrive que si des pièces portent déjà `formular` (créées sous Josan AN). Prod non lue (règle : ne pas
+     toucher la prod) → à vérifier par le coordinateur avant l'allumage, ou corriger le choix dans protokollAnsicht.jsx.
+2. ÉCRITURE 2× AVEC L'ANCIENNE FEUILLE (r9-buero → r9-ma, R9-TEST1, 1280) : Übernahme 12200 + Rückgabe 12237,
+   puis Übernahme 12300 + Rückgabe 12337 ; 0 erreur, modale fermée. SQL : 4 pièces, maId au5rgz4, zustand saisi,
+   signature présente, AUCUN champ `formular` ; Übernahme bedingungenOk/schaedenUebernahme = true, Rückgabe = false
+   (normal : cases seulement à l'Übernahme) ; véhicule rendu libre. Aucun DELETE.
+   Cloches : 4 vers ma:au5rgz4 seulement, texte AN détaillé (« Übernahme R9-TEST 1 · 18.11.2026, 20:25 · km 12200 ·
+   protokolliert von Fuhrpark », ziel {tab:profil, fzProtokoll}). 4 dispo:fuhrpark retirées avant envoi.
+   Table notifications depuis le début du R9 : 9 lignes, toutes ma:au5rgz4. PASS
+3. VITESSE Übergabe-Protokolle, mixte contre AUS/AUS (séries alternées, 2×6 par côté et par largeur) :
+   390  : AUS/AUS 498 ms · mixte 519 ms → +4,2 %  (sans le max par série : 497 / 509)
+   1280 : AUS/AUS 486 ms · mixte 504 ms → +3,7 %  (sans le max par série : 482 / 503)
+   Un seul paquet ; valeurs hautes isolées seulement côté AUS (1516 ms, 30 448 ms = attente réseau). Ouverture Akte en
+   mixte : 62 ms (390), 52,5 ms (1280). Écart ≤ 20 % : PASS
+4. PIÈCES AVEC `formular` DANS L'AKTE, CLÉ JOSAN AUS : les 8 pièces de R9-TEST1 ouvertes une à une, à 390 et 1280 ;
+   les 4 pièces avec `formular` s'ouvrent (bloc formulaire affiché), 0 plantage, 0 erreur console, 0 débordement. PASS
+   (Voir la réserve du point 1 : leur bouton PDF produit le PDF Josan.)
+ÉTAT FINAL : les deux clés ABSENTES de read_from au staging (contrôlé en SQL : false/false), comme au départ.
