@@ -1,1 +1,6 @@
 STAGING 09:08:44Z : migration 20261118110000_hotfix_team_gruppe_glocke_intern posée par M6 (sql-mondes staging) ; md5 fonction b6cc0172 → 3ce8f0ab. Prod : NON posée (attend OK CTRL + R9 PASS).
+R9 staging PASS 09:10–09:25Z : 3 envois de suite (204×3), 2e message après lecture (204), 2e expéditeur 2× (204×2), 0 403, console 0. Réponse MA : impossible par conception (MA non verwalter = lecture seule), remplacée par r9-buero.
+OK CTRL 09:17Z (conditionnel R9 PASS).
+PROD 09:26:00Z : migration posée par M6 ; md5 b6cc0172 → 3ce8f0ab (= staging) ; trigger trg_hotfix_team_glocke présent (1) ; carte 949 64fea2eff205 inchangée ; err24 0.
+DÉFAUT DISTINCT, ANTÉRIEUR, NON CORRIGÉ : les cloches tgn: et tan: sont écrites sans « an » (an = NULL) ; le client (notifications/logic.js:129 passtZuWho) les écarte → la cloche de groupe/Alle n'apparaît pas dans le panneau. À traiter (DIAG).
+À FAIRE : faire entrer 20261118110000_hotfix_team_gruppe_glocke_intern.sql dans le dépôt (prochaine branche hotfix ASM).
