@@ -13,6 +13,7 @@ Ticket M3 (b), 18.11.2026 (harnais d'écran 7d8db9f44d, E1 cas 2) : le geste « 
 
 ## Réserve
 Un retour saisi puis jamais validé (onglet fermé entre les deux appels) n'est plus rangé dans la file : c'est voulu (« state:warueck seulement si conf2 passe »).
+De même (note CTRL b98g) : sous EIN, un retour dont la conf2 a été REFUSÉE n'existe plus qu'en mémoire de la page ; recharger la page le perd — la saisie est à refaire (rien n'a été écrit, ni conf2 ni state:warueck).
 
 ## Basculer
 ```sql
