@@ -1442,3 +1442,9 @@ Condition (a) : cas de banc neuf « ligne (chefin, lohn.ist_schritte_nachholen) 
 3. Fiche Sakra : masquer les boutons que le rôle Sakra ne peut jamais utiliser (An den Nachweis, An die LNW-Vorbereitung, Monat abschließen, Stunden abrechnen) → DIAG, sous clé neuve AUS, puis R9 + carte.
 4. Colonne « Abrechnung (Lohn-Manager) » vue par le Sakra : Vorschlag M6 = option (2) : le Sakra garde le Vorschlag et les heures, PAS le texte libre, le motif, le Beleg ni le nom du décompteur → LOHN, drapeau de vue SICHT_REGEL.sakra sous clé neuve AUS, puis R9 + carte.
 Règle : ne plus poser de questions au propriétaire ; M6 tranche selon ses recommandations et l'informe.
+
+## 2026-11-18 10:29Z — Synchro générale + archivage (ordre propriétaire)
+Ordre : « Synchronise-toi avec toutes tes fenêtres et tous les coordinateurs. Les fenêtres qui doivent être archivées, tu les archives. »
+Fait : PROJEKTIERUNG (session_01H8rk3HLmP136oZHeEb8sM1) ARCHIVÉE à 10:28Z — hotfix 2ade en prod (1129e), statut completed ; relevés APRÈS repris par la R9 M6.
+Synchro envoyée : CTRL, ASM, DIAG, LOHN, AGENT (fenêtres) ; M3, M5 (bus). AGENT : archivage prévu après son RENDU final.
+Gardées actives : CTRL, ASM, DIAG, LOHN (file en cours), R9 (sous-agent M6).
