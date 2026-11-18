@@ -21,8 +21,11 @@
 -- 5a (ticket M6) — LE CHEMIN DES RPC : schicht_bestaetigen / schicht_ablehnen / woche_bestaetigen
 -- (rpc_schicht_antwort, 20261106150600) écrivent la TABLE public.zuweisungen, pas state:conf2. Même
 -- garde, même interrupteur : déclencheur BEFORE INSERT OR UPDATE trg_17_lohn_monat_zuweisung.
---   · sessions de COMPTE seulement (claims, rôle ≠ service_role) ; écriture induite
---     (pg_trigger_depth() > 1 : version de la Schicht, cascade) : passe ;
+--   · sessions de COMPTE seulement (claims, rôle ≠ service_role) ; une écriture INDUITE (déclencheur d'une
+--     autre table) est jugée comme une écriture directe (R-a, M3) : l'absence approuvée qui passe une Schicht
+--     verte d'un mois clos en « pendeln » (presence_genehmigt_pruefen) → 42501 ; la version de Schicht induite
+--     (aktuelle_schicht_version) ne touche aucune colonne de Bestätigung et passe ; une cascade ON DELETE n'est
+--     pas un UPDATE ;
 --   · seule la DIFFÉRENCE d'une colonne de Bestätigung est jugée (status, bestaetigte_version,
 --     antwort_am, ablehnungsgrund, quelle, whatsapp_validiert_von) ; aktuelle_schicht_version,
 --     verbucht_*, fahrzeug_id… ne le sont pas ; un INSERT « offen » sans réponse n'est pas jugé ;
@@ -174,7 +177,6 @@ declare
   v_monat  text;
 begin
   if not public.lohn_monat_zu_conf2_ds_an() then return new; end if;
-  if pg_trigger_depth() > 1 then return new; end if;   -- écriture induite (autre déclencheur, cascade)
   v_claims := coalesce(current_setting('request.jwt.claims', true), '');
   if v_claims = '' or coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' then return new; end if;
   if tg_op = 'UPDATE' then
