@@ -2691,3 +2691,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    - atdn : 1129i SÛR paie ;
    - v6dl : point horaire.
    Réponse à M3 sur 140000 : la version du staging est celle de 6904 (md5 2410fc1ec276). 76b616dab0 la garde à l'octet et met R-a dans la migration neuve 140500. Le OUI sur 08d4 se reporte donc sur 76b6.
+- 14:11Z · FUHRPARK e5f161b186 (fast-forward sur 09db) : À REPRENDRE. Identité @bus, 0 trailer. Il inscrit FAHRZEUG_AKTE_CSS et JOSAN_CSS au banc design.klassen et ajoute 3 règles CSS ; ce changement-là est OK.
+   MAIS le banc CTRL src/__tests__/design + src/modules/fuhrpark donne 1019 verts et 1 ROUGE : design.schrift-einheitlich « aucun écran ne pose une taille hors de l'échelle ». Les tailles 11, 12, 13 et 14px de fahrzeugAkteStil.js sont hors de l'échelle. Ce banc est vert sur 813d et déjà rouge sur 09db. Maintenant que les feuilles sont inscrites, le banc les voit.
+   → FUHRPARK doit passer aux tokens de l'échelle (pas d'élargissement de l'échelle), puis CTRL rejuge avec tout src/__tests__/design.
+   La limite de 14:15Z est atteinte : AVIS CTRL = VOIE (b). 1129j part SANS FUHRPARK (DIAG 1d6c + LOHN 751b/255e), et FUHRPARK va au train suivant.
+   LM-01 : remesure à 13:55Z, accueil médiane 0,154 s sur 7 mesures. Sous 0,35 s, donc pas de ticket DIAG. LM-01 CLOS.
+   140500 au staging à 14:05:33Z : md5 5decdaa9439d = fichier de 76b6 (vérifié par CTRL). R9-C relancé.
+   Correction pour M6 : son message estampillé « 14:09Z » est arrivé à 14:07:06Z.
