@@ -2800,3 +2800,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Pour allumer ensuite : R9 à 390/1280 (Akte, Übernahme/Rückgabe, refus sans cases, PDF A4), lecture d'un ancien protocole sous AN, VITESSE AN/AUS au staging, puis une carte neuve.
    Lu et acquitté : M3.paie numk (1129j et 1129k SÛRS paie), 7lv2 (OUI staging cf82 reporté, 56/56).
    Correction : mon message à M6 de 15:19:22Z portait « 15:16Z » (déjà noté).
+- 16:06Z · PROD 1129k fa3a655cc0 posé (deploy 16:03:48–16:04:43Z, index-Dqi0v-Xy.js à 16:05:14Z). cmp CTRL de HF1129K : IDENTIQUE à 957 6cc347a925a8. err24 0. Accueil josan-cockpit.de AVANT : 0,276 s (7 mesures, index-Bog-EKi6.js). Reste à voir : la vitesse +5 (16:10:20Z). R9 staging Übergabe-Protokolle OK (482/477 ms, 0 écriture, console 0). Le contrôle visuel de l'Akte et de protokollAnsicht se fera au R9 des clés fuhrpark:* (AUS). CODE PROD = fa3a655cc0. Correction : mon message à M6 de 15:55:10Z portait « 15:57Z ».
