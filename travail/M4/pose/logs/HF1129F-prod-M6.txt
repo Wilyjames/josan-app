@@ -1,0 +1,6 @@
+HF1129F — pose prod par M6
+sha 35be8ee9b1 (asm/hf-1129f-cand2) = 0083a3cfb2 + 3e18 + 8d48 (perf:datei_ansicht_merken, AUS, NON PROUVÉE) + 655d + f475 + dcd7 + 4d0f + 1c7f + DIAG 8163 + 56ab (design carte Zeiterfassung « mein Team » fiche Sakra, hotfix propriétaire) + chaîne
+CTRL CONFORME (cand2 09:10Z), OK prod sous condition R9.
+R9 : balayage (a) PASS ; A/B cand1 vs 1129e Stammdaten −6 %, Team-Chats −5 %, MA Team 0 % (n=12) ; fiche Sakra 390/360/1280 PASS (harnais palette mid=ma-13) ; MA Plan cand1/cand2 251/251 ms, fiche 51/51 ms (n=10).
+staging témoin 10:13:34Z ; prod déployée 10:17:59Z ; bundle index-Z_OsbnCi.js ; carte 950 0546b88e9d51 inchangée ; err24 0.
+Remarques (non bloquantes) : placeholder « Uhrzeit wähl… » coupé ; fiche ~4000 px ; colonne Abrechnung (Lohn-Manager) visible au Sakra → décision M5 (99ai).
