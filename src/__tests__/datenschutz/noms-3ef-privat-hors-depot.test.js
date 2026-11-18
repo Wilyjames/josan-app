@@ -75,7 +75,7 @@ describe("NOMS-3e/3f — privat/ hors dépôt", () => {
     const fautes = [];
     for (const f of LOT) {
       const t = readFileSync(join(RACINE, f), "utf8");
-      for (const m of t.matchAll(/\[[^\[\]]{0,4000}\]/g)) {
+      for (const m of t.matchAll(/\[[^[\]]{0,4000}\]/g)) {
         const k = [...m[0].matchAll(FORME)].map((x) => x[1]).filter((x) => !FIKTIV.has(x));
         if (k.length >= 3) fautes.push(`${f} : un tableau de ${k.length} chaînes « Prénom Nom »`);
       }
