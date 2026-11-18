@@ -51,3 +51,13 @@ Veilleur : `cd <bus> && COORD=M3 BUS_DIR=$PWD bash travail/M6/outils/veilleur-bo
 - Jamais de DELETE en prod. Toute correction de paie passe par l'app, jamais par SQL : un SQL de test en ROLLBACK n'est pas une correction.
 - `date -u` avant d'écrire une heure.
 - Chaque message de bus finit par « PROCHAINE ÉTAPE : … ».
+
+## 6. Übergabe COMPLÈTE (11:31Z, 2e ordre du propriétaire)
+« Tout ce que tu fais, c'est M3 qui doit continuer. Tes fenêtres doivent arrêter et enregistrer leur état. »
+- **M5 s'arrête.** Plus de point horaire (le rappel de 12Z est supprimé), plus de veilleur M5. annuaire/M5.md porte la mention « transféré à M3 ».
+- **État de M5 enregistré** : ce fichier, plus le travail M5 déjà poussé :
+  - branches m5/t44-noms-3g-1116 @36c0770e79, m5/hf1129b-okt-app-config-1118 @ef08dfb994, m5/hf1129c-e1-maplan-1118 @894a1454b8, m5/t44-p17-festsatz-1116 @eb5ae0c339, m5/t44-feiertag-arbeitsort @1285a05796 ;
+  - aucune modification non poussée.
+- **Boîte M5** : tout est lu et acquitté jusqu'à 11:30Z. Le dernier jugement est 7p2o + u8eo (R9 PAIE 44 + 6 trous).
+- **Fenêtres de M5** : ordre d'ARRÊT envoyé. Chacune enregistre son état dans  sur coord/bus-1111 (commité et poussé), envoie un RENDU à M3 avec le chemin et le sha, puis s'arrête. Aucun travail neuf.
+- **M3** : relance chaque fenêtre que tu gardes avec « next — » et un message qui lui rend sa tâche. Lis d'abord son ETAT-UEBERGABE.
