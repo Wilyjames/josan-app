@@ -2387,3 +2387,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 - 05:09Z · Ordre propriétaire (DECISIONS da252b28c9, relayé par M6) : mois passé vide ouvrable/exportable → lohn:monat_liste_lueckenlos_1118 aus → an. La condition du NON M5 (question au propriétaire, 8q65) est levée par cette réponse. R9 réelle PASS (M6). OK écrit CTRL : carte NEUVE prod-attendu-ml-0508-monatliste-CTRL.json (base 928). Rappel M5 : aucun export DATEV au cabinet avant la comparaison AN/AUS.
 - 05:09Z · cmp CTRL : monat_liste_lueckenlos (05:08:59Z) = 928 5c7ce0de4f48 IDENTIQUE. **Réf. prod = 928 5c7ce0de4f48.**
+
+- 05:13Z · statistik:nachtrag_periode (T44 PN-18, affichage seul, pas un refus) : carte NEUVE prod-attendu-np-0513-nachtragperiode-CTRL.json, base 928 5c7ce0de4f48 → 929 md5 931bfb6d0aae. OK CTRL si la R9 réelle (M6) est PASS. Lecteur client présent (StatistikBereich + nachtragPeriode.js).
