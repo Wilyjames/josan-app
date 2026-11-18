@@ -675,3 +675,7 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 ## 2026-11-17T22:54:42Z · Gate Sweep importNackt (LOHN c698) : 2 limites nommées
 - lohnSammelRepository.sammelZuruecknehmen : porte d'ÉCRITURE (reprise de Freigaben) jusque-là rangée « lecture » ; révélée par c698 ; fiche de faits à écrire + jugement.
 - S2 (CAS) et P1 (AUDIT) rot sur sammelZuruecknehmen et istzeitTor.antwortDurchIstzeit : l'instrument ne lit pas le corps de la fonction brute importée. Dette : assembler le corps importé. Ni l'une ni l'autre « scharf » avant.
+
+## 2026-11-18 00:21Z · CTRL · deux rouges de banc (sans code d'app) — dettes nommées, payées en hf/1129c
+- **liens-format ⑤** : né dans hf/1129a (165057080d NOMS-3g). Rouge sur aca7 et 1b38, vert sur 1a67. Il manque une ligne de classement (M5). Non bloquant pour 1129b, à condition que le global de 1b38 ne montre aucun autre rouge neuf.
+- **seiten-abdeckung** (« le registre est écrit… ») : né dans hf/1127 (vert sur 3cb9, rouge sur c046/6de3/aca7/1b38) — **en prod depuis hf/1127 sans être vu** (mes globaux ne jouaient pas ce banc ; la passe App.jsx 6de3 l'a trouvé, paquet 6). src/diagnose/seiten-abdeckung.json n'est plus dérivé de ses preuves. Remède : régénérer avec ERZEUGEN=1 dans la chaîne de 1129c. Effet : seulement l'écran de couverture du Master, aucun effet sur les données.

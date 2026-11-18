@@ -2228,3 +2228,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 23:50Z · R9 staging 1129a (M6) : (a) SchichtDetail PASS, (c) 5 écrans PASS, (b) P90 BLOQUÉ (pas de personne de test planifiable). Bancs P90 relancés sur aca7 : 6 fichiers 34/34 verts. Décision : P90 reste dans cand2, mais pas de prod sans (b) PASS avec la personne de test DIAG ; sinon P90 (ea71253171) → 1129b, cand3 sans P90.
 
 - 00:16Z · hf/1129b 1b38179e1e : contenu CONFORME (patch-id = lots, exclus 0, registre ok). Pas posable : liens-format ⑤ rouge né dans 1129a (165057080d), global non joué, R9 (b) P90 + n124. 1129c : e5d7 + P90 si besoin.
+
+- 00:21Z · Redémarrage machine (~00:13Z) : prune, passe App.jsx 6de3 relancée (7/14). Rouge neuf trouvé : seiten-abdeckung, né dans hf/1127 → ECARTS. Position 1129b : liens-format + seiten-abdeckung = dettes de banc nommées, non bloquantes SI le global de 1b38 ne montre aucun autre rouge neuf. Bloquants : global 1b38, R9 (b) P90 + n124.
