@@ -3,7 +3,8 @@
 // AVANT : chaque démarrage à froid rappelait la porte (liste entière : 2,2 Mo en prod, 8 Mo au banc).
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-const S = vi.hoisted(() => ({ konto: "konto-a", kopf: { da: true, v: 7, am: "2026-11-18T07:00:00.000Z" }, koepfe: 0 }));
+const S = vi.hoisted(() => ({ konto: "konto-a", kopf: { da: true, v: 7, am: "2026-11-18T07:00:00.000Z" }, koepfe: 0, an: true }));
+vi.mock("../../lib/imLeerlauf.js", async (orig) => ({ ...(await orig()), perfSchalterAn: (k) => S.an && k === "perf:koepfe_ganz_geraet" }));
 vi.mock("../../lib/storage.js", async (orig) => ({ ...(await orig()), kontoAktuell: () => S.konto, sKopf: async () => { S.koepfe++; return S.kopf; },
   aufSchreiben: () => () => {}, aufFicheGeschrieben: () => () => {} }));
 import { kopfStandLesen, _kopfStandVergessen, KOPF_SEIT_RPC, KOPF_STAND_RPC } from "../../lib/dokument/kopfStand.js";
@@ -24,7 +25,7 @@ const neuLaden = () => _kopfStandVergessen();
 
 describe("lenteur-1118 · la réponse entière des têtes gardée sur l'appareil", () => {
   let w;
-  beforeEach(() => { vi.useFakeTimers(); S.konto = "konto-a"; S.kopf = { da: true, v: 7, am: "2026-11-18T07:00:00.000Z" }; S.koepfe = 0; w = welt(); _kopfBasisBackend(w.backend); _kopfStandVergessen(); });
+  beforeEach(() => { vi.useFakeTimers(); S.konto = "konto-a"; S.kopf = { da: true, v: 7, am: "2026-11-18T07:00:00.000Z" }; S.koepfe = 0; S.an = true; w = welt(); _kopfBasisBackend(w.backend); _kopfStandVergessen(); });
   afterEach(() => { _kopfBasisBackend(undefined); vi.useRealTimers(); });
   const lesen = () => kopfStandLesen({ rpc: w.rpc });
   const ersterStart = async () => { const a = await lesen(); await vi.advanceTimersByTimeAsync(3000); return a; };
@@ -87,6 +88,11 @@ describe("lenteur-1118 · la réponse entière des têtes gardée sur l'appareil
     neuLaden();
     const b = await kopfStandLesen({ rpc });
     expect(w.nimm()).toEqual([]); expect(b.n).toBe(3);
+  });
+  it("⑪ clé éteinte (le Standard, l'état de prod) : la copie ne sert jamais, la porte comme avant, aucune tête lue pour elle", async () => {
+    await ersterStart(); w.nimm(); neuLaden(); S.an = false; S.koepfe = 0;
+    await lesen();
+    expect(w.nimm()).toEqual([KOPF_SEIT_RPC]); expect(S.koepfe).toBe(0);
   });
   it("⑩ sans magasin sur l'appareil (navigation privée) : rien ne tombe, la porte comme avant", async () => {
     _kopfBasisBackend(null);
