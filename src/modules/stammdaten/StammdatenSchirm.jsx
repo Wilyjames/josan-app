@@ -27,6 +27,7 @@ import React from "react";
 import RechteMatrix from "../rechte/RechteMatrix.jsx";
 import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js";
 import StammFaulBlock from "./StammFaulBlock.jsx";
+import StammMaZeile from "./StammMaZeile.jsx"; import { stammMaZeileSofort } from "./stammMaZeilenSchalter.js";   // 18.11 LENTEUR : perf:stamm_ma_zeilen (AUS) — les lignes Mitarbeiter loin de l'écran attendent
 import StammKopf from "./StammKopf.jsx";
 import { StundensatzAbweichungen } from "../lohn/components/StundensatzMatrix.jsx";
 import { URLAUB_NICHT_ERFASST, urlaubAnspruchAusFiche, urlaubSaisieFestAn } from "../verwaltung/urlaubSaisieFest.js";
@@ -377,7 +378,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     // 31.10 · K1-M16-BAU : die Anlage — Fiche {id:uid(),name:"Neuer Mitarbeiter",start,tel,email leer, Standardfunktion Helfer (Meldung 10, 30.10, änderbar wie bisher)} und
     // ihre Verlauf-Zeile mitarbeiter_angelegt — lebt in modules/verwaltung/mitarbeiterAnlegen.js, exportiert : gleiches Verhalten, dieselbe Sperre, dieselbe uid. So legt auch das
     // Drehbuch einen Mitarbeiter mit fester Kennung an (stammdaten.neuerMitarbeiterMitSpur, M16) ; kein Recht wandert.
-    });const neueFicheZeigen=(id)=>{if(typeof document==="undefined")return;setTimeout(()=>{const tr=document.querySelector('table.stamm-mitarbeiter tbody tr[data-ma-id="'+id+'"]');const el=tr&&tr.querySelector("input");if(!el)return;try{tr.scrollIntoView({block:"center",behavior:"smooth"});}catch{tr.scrollIntoView();}el.focus();if(el.select)el.select();},80);};   // 25.10 (Wilfrid, « on ne peut pas ajouter de nouveaux Mitarbeiter ») : avec 87 fiches, la carte neuve naissait hors de l ecran — on l amene sous les yeux et on pose le curseur dans son Name. Le champ a le FOCUS : la garde de `StammTextFeld` (ecriture programmee) ne part donc pas toute seule.
+    });const neueFicheZeigen=(id)=>{stammMaZeileSofort(id);if(typeof document==="undefined")return;setTimeout(()=>{const tr=document.querySelector('table.stamm-mitarbeiter tbody tr[data-ma-id="'+id+'"]');const el=tr&&tr.querySelector("input");if(!el)return;try{tr.scrollIntoView({block:"center",behavior:"smooth"});}catch{tr.scrollIntoView();}el.focus();if(el.select)el.select();},80);};   // 25.10 (Wilfrid, « on ne peut pas ajouter de nouveaux Mitarbeiter ») : avec 87 fiches, la carte neuve naissait hors de l ecran — on l amene sous les yeux et on pose le curseur dans son Name. Le champ a le FOCUS : la garde de `StammTextFeld` (ecriture programmee) ne part donc pas toute seule.
   // n°168 : le retrait EMPORTE les réglages propres à la personne (son taux
   // horaire, que plus aucun écran ne montrerait) et LAISSE les faits — plan,
   // Verlauf, Nachweise, paie déjà produite. La boîte le dit maintenant, au
@@ -1130,7 +1131,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             même geste que `.ma-ohne-note` posé pour S75 la veille. Il ne
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
-        <tbody>{sd.mitarbeiter.map((m,i)=>!maPasst(m,maSuche)?null:([<tr key={m.id||i} data-ma={m.name||""} data-ma-id={m.id||""} onFocus={()=>setMaFokus(m.id)}>
+        <tbody>{sd.mitarbeiter.map((m,i)=>!maPasst(m,maSuche)?null:(<StammMaZeile key={m.id||i} rang={i} id={m.id}>{[<tr key={m.id||i} data-ma={m.name||""} data-ma-id={m.id||""} onFocus={()=>setMaFokus(m.id)}>
           <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} disabled={!maDarf||!personalaktenDarf} onSpeichern={v=>upd(m.id,"name",v)}/><BearbeitetGerade art="mitarbeiter" id={m.id} ich={maDarf&&maFokus===m.id}/></td>
           <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" disabled={!maDarf} wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
           <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" disabled={!maDarf} inputMode="tel" autoComplete="tel" wert={m.tel||""}
@@ -1177,7 +1178,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
             <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
               <VerbundenTiroir name={clean(m.name)} welt={verbundenWelt} profil={drole}/>
-            </td></tr>):null]))}</tbody></table></div>
+            </td></tr>):null]}</StammMaZeile>))}</tbody></table></div>
       {maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}
       {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
