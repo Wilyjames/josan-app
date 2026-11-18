@@ -1941,3 +1941,15 @@ html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp .
 @media (min-width:64em){#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-msgs{padding-inline:max(var(--sp-3),calc((100% - var(--mx-team-liste-b,560px)*1.5)/2))}}
 /* nav37b (sombre 1440) : le texte du bandeau « Angeheftet » sur la nuit — l'encre « sur nuit » de la palette, comme la bulle « me ». */
 #komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-cbar{color:var(--mx-auf-nacht)}
+/* 18.11 · R9 (M6, 390, groupe Team) : le toast d'erreur d'envoi (ex. « höchstens 20 … ») se posait SUR le composeur
+   (toast 776–834, composeur 742–844) pendant ~10 s : on ne voyait plus son texte. Au téléphone, fil ouvert, le toast
+   se pose AU-DESSUS du composeur. Repli fixe (hauteur du composeur d'une ligne + marge) ; là où l'ancrage CSS existe,
+   il suit le bord haut réel du composeur (champ qui grandit, bandeau de réponse). Bureau : inchangé. Le toast reste
+   pleine largeur (styles.js, ≤ 640) et ne prend pas les clics (pointer-events:none). */
+@media (max-width:819px){
+  body:has(#komm-maquette #form.comp) .toasts{bottom:calc(112px + env(safe-area-inset-bottom))}
+  @supports (anchor-name:--komm-comp){
+    #komm-maquette #form.comp{anchor-name:--komm-comp}
+    body:has(#komm-maquette #form.comp) .toasts{position-anchor:--komm-comp;bottom:calc(anchor(top) + var(--sp-2))}
+  }
+}
