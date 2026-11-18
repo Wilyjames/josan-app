@@ -39,6 +39,7 @@
 //  comme avant (absente/refusée/sans `ganz` : plus redemandée).
 //  Bank : src/__tests__/lot-b2/lotb2-koepfe-delta-pglite.test.js
 // ============================================================
+import { perfSchalterAn } from "../imLeerlauf.js";
 import { aufSchreiben, sKopf, kontoAktuell, aufFicheGeschrieben } from "../storage.js"; import { kopfBasisLaden, kopfBasisMerken, kopfBasisGeneration, kopfGanzLaden, kopfGanzMerken } from "./kopfBasisGeraet.js";   // 15.11 lenteur : la base du delta survit à un rechargement
 
 export const KOPF_STAND_RPC = "dokumente_koepfe_stand_lesen";
@@ -248,7 +249,10 @@ export function _kopfStandNahtRpc(fn) { nahtRpc = typeof fn === "function" ? fn 
 //  compte changé pendant la question : `null`, le chemin d'avant, mot pour mot.
 // ============================================================
 let ganzGefragt = null;
+export const GANZ_GERAET_SCHALTER = "perf:koepfe_ganz_geraet";
+function ganzGeraetAn() { try { return !!perfSchalterAn(GANZ_GERAET_SCHALTER); } catch { return false; } }
 async function ganzVomGeraet(konto) {
+  if (!ganzGeraetAn()) return null;   // perf:koepfe_ganz_geraet, AUS par défaut (M3, 18.11 : sujet de droits → sous clé)
   if (konto == null || ganzGefragt === konto || letzter || (basis && basis.konto === konto)) return null;
   ganzGefragt = konto;
   try {

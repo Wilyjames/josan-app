@@ -166,3 +166,8 @@ Avant / après (banc `src/__tests__/lenteur-1118/smart-konto-liest-statt-schreib
 - « Regrouper les 22 appels » : sans objet. Avec la carte de prod (`chat:bilanz = server`) la salve fait 21 requêtes, sans les 22 `kv_tabellen_lesen` ; ils venaient de la carte du banc.
 - « Garder les onglets Mitarbeiter montés » : refusé par mesure et par risque. Mesure : changer d'onglet Mitarbeiter prend 10 à 160 ms en local, il n'y a rien à gagner. Risque : un onglet monté fait tourner ses effets même caché — `MaChat` (App.jsx l.21385 et suivantes) pose la quittance de lecture des messages de la Dispo dans un effet ; monté en fond, il marquerait « lu » ce que la personne n'a pas vu.
 - Le propriétaire a répondu à M6 (08:29Z) que l'app n'est plus lente depuis 1129e (mois clos lus en parallèle, en prod 07:03Z).
+
+## Lot 6, suite — passé sous clé `perf:koepfe_ganz_geraet` (AUS)
+
+À la demande de M3 (sujet de droits). Éteinte : la copie de l'appareil n'est jamais lue, la porte est appelée comme avant (banc ⑪).
+Droits : la tête de ligne se lit sous la même règle que la porte (`app_state_lesbar`) ; droit retiré → tête illisible → copie non servie (banc ⑤) ; par compte, vidée à la sortie et au changement de compte. Le lien « droit retiré → tête illisible » est lu dans les migrations, pas joué sur une vraie base : à vérifier par R9 au staging avant d'allumer. Fiche : docs/schalter/perf-koepfe-ganz-geraet.md. La mention « sans clé » du lot 6 ci-dessus ne vaut plus.
