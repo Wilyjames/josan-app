@@ -15,7 +15,7 @@ import { protokollBefund } from "./fotoAnhang.js";
 import { fahrzeugAkteAn, zeitText, protokollDateiname, fzZielNehmen, fzZielHoeren, meineStuecke, artWort, artIkon } from "./fahrzeugAkte.js";
 import { protokollPdfLaden, dateiHerunterladen } from "./protokollPdf.js";
 import { josanPdfLaden } from "./josanPdf.js";
-import { BESTAETIGUNGEN, ZUSTAND_ZEILEN, ZUSTAND_STUFEN } from "./josanFormular.js";
+import { BESTAETIGUNGEN, ZUSTAND_ZEILEN, ZUSTAND_STUFEN, josanFormularAn } from "./josanFormular.js";
 import { LOGO } from "../../lib/logo.js";
 import { fahrzeugAkteStil } from "./components/fahrzeugAkteStil.js";
 
@@ -63,7 +63,7 @@ export function ProtokollAnsicht({ p, fahrzeug, onClose, toast }) {
       const lies = async (id) => { try { const d = id ? await getFile(id) : null; return d && d.data ? d.data : null; } catch { return null; } };
       const fo = p.formular || null;
       const [unterschrift, unterschriftFirma, skizze, ...fotos] = await Promise.all([lies(p.unterschriftId), lies(fo && fo.unterschriftUebergeberId), lies(fo && fo.skizzeId), ...b.fotos.map(lies)]);
-      const name = fo ? await josanPdfLaden(p, fahrzeug, { logo: LOGO, unterschrift, unterschriftFirma, skizze, fotos: fotos.filter(Boolean) })   // HF 18.11 : le formulaire Josan, à l'identique du papier
+      const name = fo && josanFormularAn() ? await josanPdfLaden(p, fahrzeug, { logo: LOGO, unterschrift, unterschriftFirma, skizze, fotos: fotos.filter(Boolean) })   // HF 18.11 : le formulaire Josan, à l'identique du papier — DIAG 19.11 : seulement clé AN (fuhrpark:protokoll_josan_formular) ; AUS = l'ancien PDF
         : await protokollPdfLaden(p, fahrzeug, { unterschrift, fotos: fotos.filter(Boolean) });
       toast && toast("✓ " + name);
     } catch (e) { toast && toast(tt((e && e.message) || "PDF konnte nicht erstellt werden"), "err"); }
