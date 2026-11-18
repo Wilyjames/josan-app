@@ -651,7 +651,7 @@ const KundenModusSperre=faul(()=>import("../components/KundenModus.jsx").then((m
 // `sakraMappeFn`), et tant qu'elle n'est pas là la Mappe rend « nicht
 // gemessen », jamais une Mappe vide.
 const SakraMappe=faul(()=>import("../components/SakraMappe.jsx"));
-const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));const MQ_PROFIL=true;const ProfilMaquette=faul(()=>import("../modules/ma-profil/ProfilMaquette.jsx"));   // MA-C1 (jetons A cklk/7y0p/j8ie) : Profil de la palette ; MQ_PROFIL=false = retour à MaProfil et aux trois panneaux
+const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));const MQ_PROFIL=true;const ProfilMaquette=faul(()=>import("../modules/ma-profil/ProfilMaquette.jsx")); import { fzZielMerken } from "../modules/fuhrpark/fahrzeugAkte.js";   /* HF 18.11 (AN fuhrpark:fahrzeug_akte) : la cloche d'un protocole véhicule ouvre la pièce au Profil */   // MA-C1 (jetons A cklk/7y0p/j8ie) : Profil de la palette ; MQ_PROFIL=false = retour à MaProfil et aux trois panneaux
 // 30.09.2026 · E3 (update 11, clause 219) — L'ÉCRAN n°13 DE LA SECTION 5.
 // Il se charge À LA DEMANDE, par son CHEMIN et non par `../modules/ln/index.js` :
 // ce barrel est importé EN DUR plus bas (l.262, pour les seeds et les portes),
@@ -19889,7 +19889,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
               return true;
             }catch(err){toast(tt(err.message),"err");return false;}
           }}
-          onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));{const ts=maTeamStart(z);if(ts)setTeamZiel(ts);}/* 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe / d'Alle ouvre CE fil dans Team */   /* E5 : jamais un onglet inexistant (maZiel.js) */
+          onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));{const ts=maTeamStart(z);if(ts)setTeamZiel(ts);}fzZielMerken(z);/* 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe / d'Alle ouvre CE fil dans Team */   /* E5 : jamais un onglet inexistant (maZiel.js) */
             // n°205 : une notification pouvait viser un `bereich` (un panneau)
             // mais JAMAIS un `modal` — or la moitie des demandes du
             // Mitarbeiter sont des modals. « Oeffnen » tombait donc dans le

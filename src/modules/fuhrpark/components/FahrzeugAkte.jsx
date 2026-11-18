@@ -12,37 +12,18 @@
 //  déjà référencés par la pièce (getFile), du Wochenplan (`data`) et des
 //  Kraftstoff-Anfragen que « Fahrten je Fahrzeug » lit déjà.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { getFile } from "../../../lib/files.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { dialogA11y } from "../../../lib/dialogFokus.js";
-import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fahrtenJeFahrzeug, fahrzeugNutzungssperre, fahrzeugWarnung } from "../logic.js";
-import { protokollBefund } from "../fotoAnhang.js";
 import {
   fahrzeugAkteAn, letzteBewegung, haltePerioden, fahrtenbuch, halterAbweichung, dauerText, zeitText,
-  akteChronik, CHRONIK_TYPEN, planGegenIst, papierProtokolle, protokollDateiname,
+  akteChronik, CHRONIK_TYPEN, planGegenIst, papierProtokolle, artWort, artIkon,
 } from "../fahrzeugAkte.js";
-import { protokollPdfLaden, dateiHerunterladen } from "../protokollPdf.js";
+import { Knopf, Modal, ProtokollAnsicht, PapierAnsicht } from "../protokollAnsicht.jsx";
 import { fahrzeugAkteStil } from "./fahrzeugAkteStil.js";
-
-/** Un geste de LECTURE : pas un contrôle de formulaire (traverse le garde). */
-function Knopf({ className = "btn-ghost sm", onClick, children, ...rest }) {
-  const los = () => onClick && onClick();
-  return (
-    <span className={className} role="button" tabIndex={0} {...rest}
-      style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer" }}
-      onClick={los} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); los(); } }}>
-      {children}
-    </span>
-  );
-}
-
-const artWort = (p) => (p && p.art === "uebernahme" ? "Übernahme" : "Rückgabe");
-const artIkon = (p) => (p && p.art === "uebernahme" ? "➡" : "↩");
 
 /** Les Einsätze « mit Auto » du Wochenplan, comme « Fahrten je Fahrzeug ». */
 function planEinsaetze(data) {
@@ -51,19 +32,6 @@ function planEinsaetze(data) {
     const d = dayDate(e.monday, e.tag);
     return { id: e.id, name: e.name, auto: true, baustelle: e.baustelle, uhrzeit: e.uhrzeit, datumIso: d ? isoDay(d) : null };
   }).filter((e) => e.datumIso);
-}
-
-function Modal({ titel, onClose, children, breit = false }) {
-  const fond = useRef(false);
-  return (
-    <div className="modal-bg" onMouseDown={(e) => { fond.current = e.target === e.currentTarget; }}
-      onClick={(e) => { if (fond.current && e.target === e.currentTarget) onClose(); }}>
-      <div className={"modal fz-akte" + (breit ? " gross" : "")} {...dialogA11y(titel)} onClick={(e) => e.stopPropagation()}>
-        <div className="modal-h"><b>{titel}</b><button type="button" className="m-x" aria-label={tt("Schließen")} onClick={onClose}>×</button></div>
-        <div className="modal-b">{children}</div>
-      </div>
-    </div>
-  );
 }
 
 // ------------------------------------------------------------
@@ -83,77 +51,6 @@ export function UebergabeKarteAkte({ f, fp, maName, onAkte }) {
       {abw && <div className="kf-abl kf-hinweis" data-anker="fp.akte-abweichung" data-art={abw.art}>⚠ {tt(abw.text)}</div>}
       <Knopf className="btn-ghost sm" data-anker="fp.akte-verlauf" data-id={f.id} onClick={() => onAkte(f)}>🗂 {tt("Verlauf")} ({anzahl})</Knopf>
     </div>
-  );
-}
-
-// ------------------------------------------------------------
-//  ② Le PROTOCOLE en lecture : tout ce que porte la pièce, et le PDF.
-// ------------------------------------------------------------
-export function ProtokollAnsicht({ p, fahrzeug, onClose, toast }) {
-  const [vorschau, setVorschau] = useState(null);
-  const [laedt, setLaedt] = useState(false);
-  const b = protokollBefund(p);
-  const datei = async (id, name) => {
-    try { const d = await getFile(id); if (d && d.data) setVorschau({ ...d, name }); else toast && toast(tt("Datei nicht gefunden"), "err"); }
-    catch (e) { toast && toast(tt((e && e.message) || "Datei nicht gefunden"), "err"); }
-  };
-  const herunterladen = async () => {
-    if (laedt) return; setLaedt(true);
-    try {
-      const lies = async (id) => { try { const d = id ? await getFile(id) : null; return d && d.data ? d.data : null; } catch { return null; } };
-      const [unterschrift, ...fotos] = await Promise.all([lies(p.unterschriftId), ...b.fotos.map(lies)]);
-      const name = await protokollPdfLaden(p, fahrzeug, { unterschrift, fotos: fotos.filter(Boolean) });
-      toast && toast("✓ " + name);
-    } catch (e) { toast && toast(tt((e && e.message) || "PDF konnte nicht erstellt werden"), "err"); }
-    finally { setLaedt(false); }
-  };
-  const zeilen = [
-    [tt("Art"), `${artIkon(p)} ${tt(artWort(p))}`], [tt("Mitarbeiter"), p.maName || "—"],
-    [tt("Zeitpunkt"), zeitText(p.zeitpunkt || p.ts)], ...(p.zeitpunkt ? [[tt("Erfasst"), zeitText(p.ts)], [tt("Grund"), p.zeitpunktGrund || "—"]] : []),
-    [tt("Kilometerstand"), Number.isFinite(+p.km) ? `${p.km} km` : "—"], [tt("Tankstand"), p.tank || "—"],
-    [tt("Zustand"), b.zustand || "—"], [tt("Mängel"), b.maengel || tt("keine")],
-    [tt("Schäden/Strafen übernommen"), p.schaedenUebernahme ? tt("ja") : tt("nein")],
-    [tt("Protokolliert von"), p.wer || (p.selbstAbholung ? tt("QR (ohne Manager)") : tt("Fuhrpark"))],
-    [tt("Ort"), p.ort || tt("Betrieb")],
-  ];
-  return (
-    <Modal titel={`${artWort(p)} · ${p.kennzeichen}`} onClose={onClose}>
-      <div className="fz-akte-prot" data-anker="fp.akte-protokoll" data-id={p.id}>
-        {p.widerrufen && <div className="kf-abl" data-anker="fp.akte-widerrufen">⛔ {tt("Widerrufen")}: {p.widerrufGrund || "—"}{p.widerrufVon ? ` · ${p.widerrufVon}` : ""}</div>}
-        {p.selbstAbholung && <div className="kf-abl kf-hinweis">{tt("Per Fahrzeug-QR, ohne Manager übernommen")}</div>}
-        <dl className="fz-akte-dl">{zeilen.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <div className="fz-akte-knoepfe">
-          {p.unterschriftId ? <Knopf data-anker="fp.akte-unterschrift" onClick={() => datei(p.unterschriftId, `Unterschrift · ${p.kennzeichen} · ${p.maName}`)}>✍ {tt("Unterschrift")}</Knopf>
-            : <span className="kf-chip grau">{tt("ohne digitale Unterschrift")}</span>}
-          {b.fotos.map((id, i) => <Knopf key={id} data-anker="fp.akte-foto" onClick={() => datei(id, `Foto ${i + 1} · ${p.kennzeichen}`)}>📷 {tt("Foto")} {i + 1}</Knopf>)}
-          <Knopf className="btn-prim sm" data-anker="fp.akte-pdf" title={protokollDateiname(p)} onClick={herunterladen}>⬇ {tt(laedt ? "Wird erstellt …" : "Herunterladen (PDF)")}</Knopf>
-        </div>
-        {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
-      </div>
-    </Modal>
-  );
-}
-
-function PapierAnsicht({ d, fahrzeug, onClose, toast }) {
-  const [vorschau, setVorschau] = useState(null);
-  const lies = async () => { try { const x = await getFile(d.dateiId); if (!x || !x.data) throw new Error("Datei nicht gefunden"); return x; } catch (e) { toast && toast(tt((e && e.message) || "Datei nicht gefunden"), "err"); return null; } };
-  const endung = (String(d.dateiName || "").match(/\.([a-z0-9]{2,5})$/i) || [null, "pdf"])[1];
-  return (
-    <Modal titel={`${tt("Papier-Protokoll")} · ${fahrzeug ? fahrzeug.kennzeichen : ""}`} onClose={onClose}>
-      <div className="fz-akte-prot" data-anker="fp.akte-papier" data-id={d.id}>
-        <dl className="fz-akte-dl">
-          <div><dt>{tt("Datei")}</dt><dd>{d.dateiName || d.titel || "—"}</dd></div>
-          <div><dt>{tt("Abgelegt")}</dt><dd>{zeitText(d.createdAt || d.ts)}</dd></div>
-          <div><dt>{tt("Mitarbeiter")}</dt><dd>{d.maName || "—"}</dd></div>
-          <div><dt>{tt("Abgelegt von")}</dt><dd>{d.wer || "—"}</dd></div>
-        </dl>
-        <div className="fz-akte-knoepfe">
-          <Knopf data-anker="fp.akte-papier-ansehen" onClick={async () => { const x = await lies(); if (x) setVorschau({ ...x, name: d.dateiName || d.titel }); }}>👁 {tt("Ansehen")}</Knopf>
-          <Knopf className="btn-prim sm" data-anker="fp.akte-papier-laden" onClick={async () => { const x = await lies(); if (x) dateiHerunterladen(x, protokollDateiname({ kennzeichen: fahrzeug && fahrzeug.kennzeichen, ts: d.createdAt || d.ts }, endung)); }}>⬇ {tt("Original herunterladen")}</Knopf>
-        </div>
-        {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
-      </div>
-    </Modal>
   );
 }
 
@@ -195,8 +92,8 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
           <td data-l={tt("Dauer")}>{dauerText(h.dauerMs)}</td><td className="r mono" data-l="km">{h.kmVon ?? "—"} → {h.kmBis ?? "…"}</td></tr>)}</tbody></table></div>
         : <p className="hint">{tt("Noch keine Übergabe per Protokoll.")}</p>}
 
-      {plan.length > 0 && <><h4 className="fz-akte-h">{tt("Wochenplan gegen Protokoll")}</h4>
-        <ul className="fz-akte-plan" data-anker="fp.akte-plan">{plan.map((x) => <li key={x.tag + x.geplant}><b>{x.tag.split("-").reverse().join(".")}</b> · {tt("geplant")} {x.geplant || "—"} · {x.art === "anderer" ? <span className="kf-chip orange">{tt("Fahrzeug bei")} {x.gehalten.join(", ")}</span> : <span className="kf-chip rot">{tt("ohne Übergabe-Protokoll")}</span>}{x.baustelle ? ` · ${x.baustelle}` : ""}</li>)}</ul></>}
+      {plan.length > 0 && <><h4 className="fz-akte-h">{tt("Wochenplan und Tank gegen Protokoll")}</h4>
+        <ul className="fz-akte-plan" data-anker="fp.akte-plan">{plan.map((x, i) => <li key={x.tag + x.geplant + x.quelle + i} data-quelle={x.quelle}><b>{x.tag.split("-").reverse().join(".")}</b> · {tt(x.quelle === "anfrage" ? "Tank-Anfrage von" : "geplant")} {x.geplant || "—"} · {x.art === "anderer" ? <span className="kf-chip orange">{tt("Fahrzeug bei")} {x.gehalten.join(", ")}</span> : <span className="kf-chip rot">{tt("ohne Übergabe-Protokoll")}</span>}{x.baustelle ? ` · ${x.baustelle}` : ""}</li>)}</ul></>}
 
       <h4 className="fz-akte-h">{tt("Chronik")} ({liste.length})</h4>
       <div className="fz-akte-filter" role="group" aria-label={tt("Chronik filtern")}>
@@ -217,6 +114,8 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
     </Modal>
   );
 }
+
+export { ProtokollAnsicht };
 
 // ------------------------------------------------------------
 //  ④ Le FAHRTENBUCH de la flotte : une ligne par détention, filtrable.

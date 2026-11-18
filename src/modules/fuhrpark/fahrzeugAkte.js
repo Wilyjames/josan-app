@@ -142,6 +142,10 @@ export function halterAbweichung(fahrzeug, protokolle, maName = (id) => id) {
   return null;
 }
 
+/** Le mot et l'icône d'un mouvement. */
+export const artWort = (p) => (p && p.art === "uebernahme" ? "Übernahme" : "Rückgabe");
+export const artIkon = (p) => (p && p.art === "uebernahme" ? "➡" : "↩");
+
 /** La durée, lisible : « 3 T 4 h », « 5 h 12 min », « 12 min ». */
 export function dauerText(ms) {
   if (ms == null || !Number.isFinite(ms)) return "—";
@@ -211,22 +215,26 @@ export function akteChronik({ fahrzeugId, protokolle = [], dokumente = [], ereig
   return out.filter((x) => x.wann).sort((a, b) => s(b.wann).localeCompare(s(a.wann)));
 }
 
-/** PLAN CONTRE RÉALITÉ : pour chaque jour où le Wochenplan fait rouler ce
- *  véhicule (fahrten « plan », MA nommé), qui le tenait d'après les
- *  protocoles ce jour-là. Rend les ÉCARTS seulement :
- *   · « anderer »      : planifié X, tenu par Y ;
- *   · « ohne_uebergabe » : planifié X, personne ne le tenait au protocole. */
+/** PLAN (et TANK) CONTRE RÉALITÉ : pour chaque jour où le Wochenplan fait
+ *  rouler ce véhicule (fahrten « plan », MA nommé) et pour chaque
+ *  Kraftstoff-Anfrage genehmigt sur ce véhicule (fahrten « anfrage »), qui le
+ *  tenait d'après les protocoles. Rend les ÉCARTS seulement :
+ *   · « anderer »        : planifié / tanké par X, tenu par Y ;
+ *   · « ohne_uebergabe » : personne ne le tenait au protocole.
+ *  Un jour sans heure se juge sur toute la journée ; une Anfrage datée à
+ *  l'heure, à cet instant. `quelle` : "plan" | "anfrage". */
 export function planGegenIst({ fahrzeugId, fahrten = [], protokolle = [] } = {}, jetzt = Date.now()) {
   const halte = haltePerioden(protokolle, fahrzeugId, jetzt).filter((h) => h.von);
   const out = [];
   for (const f of fahrten || []) {
-    if (!f || f.quelle !== "plan" || !f.datumIso) continue;
+    if (!f || (f.quelle !== "plan" && f.quelle !== "anfrage") || !f.datumIso || !s(f.name)) continue;
+    const nurTag = /^\d{4}-\d{2}-\d{2}$/.test(s(f.datumIso));
     const tag = berlinTag(f.datumIso) || s(f.datumIso).slice(0, 10);
-    const a = Date.parse(tag + "T00:00:00"), b = Date.parse(tag + "T23:59:59");
+    const a = nurTag ? Date.parse(tag + "T00:00:00") : Date.parse(f.datumIso), b = nurTag ? Date.parse(tag + "T23:59:59") : a;
     const am = halte.filter((h) => Date.parse(h.von) <= b && (h.bis ? Date.parse(h.bis) : jetzt) >= a);
     const geplant = s(f.name).toLowerCase();
     if (am.some((h) => s(h.maName).toLowerCase() === geplant)) continue;
-    out.push({ tag, geplant: f.name || null, gehalten: am.map((h) => h.maName).filter(Boolean),
+    out.push({ tag, quelle: f.quelle, geplant: f.name || null, gehalten: am.map((h) => h.maName).filter(Boolean),
       art: am.length ? "anderer" : "ohne_uebergabe", baustelle: f.zweck || f.nach || null });
   }
   return out.sort((x, y) => y.tag.localeCompare(x.tag));
@@ -263,4 +271,36 @@ export function papierMaMeldung(dok, { kennzeichen = "", protokolliertVon = null
     text: [`Papier-Protokoll ${s(kennzeichen) || s(dok.kennzeichen)}`.trim(), zeitText(dok.createdAt || dok.ts),
       `protokolliert von ${s(protokolliertVon) || "Fuhrpark"}`].join(" · "),
     id: `fz-papier-ma:${dok.id}`, ziel: { tab: "profil", fzDokument: dok.id } };
+}
+
+// ------------------------------------------------------------
+//  LE CLIC DE LA CLOCHE MA OUVRE LA PIÈCE (sous AN). L'app du Mitarbeiter
+//  bascule sur l'onglet Profil (maZielTab) ; elle dépose ici la pièce visée,
+//  que « Meine Übergabe-Protokolle » (Profil) ouvre en lecture. Mémoire de la
+//  page seulement : rien n'est écrit, rien n'est lu ailleurs.
+// ------------------------------------------------------------
+let zielOffen = null;
+const zielHoerer = new Set();
+/** Dépose la pièce visée par une cloche (`ziel.fzProtokoll` / `ziel.fzDokument`). Vrai si déposée. */
+export function fzZielMerken(z) {
+  if (!z || typeof z !== "object" || !fahrzeugAkteAn()) return false;
+  const id = s(z.fzProtokoll || z.fzDokument);
+  if (!id) return false;
+  zielOffen = { art: z.fzProtokoll ? "protokoll" : "papier", id };
+  for (const f of zielHoerer) { try { f(); } catch { /* un lecteur tombé n'arrête pas les autres */ } }
+  return true;
+}
+/** Prend (et retire) la pièce déposée, ou null. */
+export function fzZielNehmen() { const z = zielOffen; zielOffen = null; return z; }
+/** Écoute les dépôts (Profil déjà ouvert quand la cloche est cliquée). Rend le désabonnement. */
+export function fzZielHoeren(f) { zielHoerer.add(f); return () => zielHoerer.delete(f); }
+
+/** Les pièces d'UN Mitarbeiter (protocoles signés à son nom, Papier-Protokolle
+ *  qui le nomment), la plus récente d'abord. */
+export function meineStuecke(fp, maId) {
+  const id = s(maId);
+  if (!id) return [];
+  const prot = bewegungen((fp && fp.protokolle) || []).filter((p) => p.maId === id).map((p) => ({ art: "protokoll", id: p.id, wann: p.wann, ref: p }));
+  const pap = papierProtokolle((fp && fp.dokumente) || []).filter((d) => d.maId === id).map((d) => ({ art: "papier", id: d.id, wann: d.createdAt || d.ts || null, ref: d }));
+  return [...prot, ...pap].sort((a, b) => s(b.wann).localeCompare(s(a.wann)));
 }
