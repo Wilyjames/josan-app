@@ -2293,3 +2293,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:34Z · AGENT m6/hotfix-direct-1128 @2918eb0192 : NON. Base 1a67, sans 1b38 → ferait reculer la prod. Son contenu est déjà en prod (fe0b, dd55 dans 1b38) ou dans 1129c (docs 3246). Stop envoyé à M6 et AGENT. Lu en prod (M6) : e19_01 scharf=false, antraege:motiv absente. z-sa : LOHN la décoche par l app (compte p-rolle-lohn), sur ordre écrit du propriétaire.
 
 - 02:35Z · z-sa décochée par le propriétaire (02:33:57Z). Cartes G3 refaites sur 904. OK écrit pour la série.
+
+- 02:38Z · R9 1129b (M6) : ui:kaskade_leiste_kompakt FAIL à 1280 (184 px, couvre « Speichern » de LN-drehen) → pas allumée, correctif DIAG. Lot 1 = ma:nav_grossziel, fehler:klartext_breit, verwaltung:schulung_datum_pflicht : carte prod-attendu-1129b-lot1-CTRL.json (base G3-10 915). L ancienne carte 1129b-cles (base 904) est retirée.
