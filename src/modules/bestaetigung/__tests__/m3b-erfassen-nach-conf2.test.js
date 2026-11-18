@@ -9,7 +9,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { weekEinsaetze, setBestaetigungsTor, setDurchfuehrung } from "../../../lib/woche.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
-import { RUECK_KEY, CONF2_KEY } from "../repository.js";
+import { RUECK_KEY, CONF2_KEY, AUSSTEHEND_WARNUNG } from "../repository.js";
 import { sKey } from "../logic.js";
 import { neueRueckmeldung } from "../rueck.js";
 import * as befehle from "../befehle.js";
@@ -90,5 +90,35 @@ describe("conf2 passe", () => {
     const { w, r } = szene();
     await befehle.rueckmeldungErfassen({ week: w, drole: "einsatzleiter", rueckmeldung: r });
     expect((await warueck()).map((x) => x.st)).toEqual(["offen"]);
+  });
+});
+
+describe("M3 · un retour en attente ne se perd pas en silence (avertissement avant de quitter / recharger)", () => {
+  function fenster() {
+    const h = new Set();
+    globalThis.window = { addEventListener: (t, f) => { if (t === "beforeunload") h.add(f); }, removeEventListener: (t, f) => { if (t === "beforeunload") h.delete(f); } };
+    return { verlassen: () => { const e = { returnValue: undefined, preventDefault() { this.verhindert = true; } }; for (const f of h) f(e); return e; }, anzahl: () => h.size };
+  }
+  afterEach(() => { delete globalThis.window; });
+  it("EIN : conf2 refusée → quitter demande confirmation (« Rückmeldung noch nicht gespeichert ») ; le second essai réussi lève l'avertissement", async () => {
+    erfassenNachConf2Setzen(true);
+    const f = fenster();
+    const { w, r } = szene(); serverRefus();
+    await expect(erfasse(w, r)).rejects.toThrow(/abgeschlossen/i);
+    const e = f.verlassen();
+    expect(e.verhindert).toBe(true);
+    expect(e.returnValue).toBe(AUSSTEHEND_WARNUNG);
+    serverAuf();
+    await erfasse(w, { ...r, id: "wr-neu-erfunden-2" });
+    expect(f.anzahl()).toBe(0);
+    expect(f.verlassen().verhindert).toBeUndefined();
+  });
+  it("AUS : aucun avertissement (le retour est rangé tout de suite, comme aujourd'hui)", async () => {
+    erfassenNachConf2Setzen(false);
+    const f = fenster();
+    const { w, r } = szene(); serverRefus();
+    await expect(erfasse(w, r)).rejects.toThrow(/abgeschlossen/i);
+    expect(f.anzahl()).toBe(0);
+    serverAuf();
   });
 });
