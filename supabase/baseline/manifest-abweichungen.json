@@ -1847,6 +1847,16 @@
     ],
     "20261118150200": [
       "koerper:lohn_sakra_zb_sicht(p_wert jsonb, p_name text)"
+    ],
+    "20261118150400": [
+      "funktion:lohn_zb_fremd_an()",
+      "funktion:lohn_zb_fremd_garde()",
+      "funktion:lohn_zb_fremd_rest(p jsonb)",
+      "koerper:lohn_zb_fremd_an()",
+      "koerper:lohn_zb_fremd_garde()",
+      "koerper:lohn_zb_fremd_rest(p jsonb)",
+      "trigger:app_state.trg_15zb_lohn_zb_fremd",
+      "trigger:dokumente_wache_probe.probe_trg_15zb_lohn_zb_fremd"
     ]
   },
   "jamais": {
