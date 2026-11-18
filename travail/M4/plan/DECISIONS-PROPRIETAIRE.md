@@ -1395,3 +1395,8 @@ Contrôle ajouté avant CHAQUE allumage, en plus de l'écran/CSS/erreurs :
 3. le chemin d'écriture touché est joué une fois sur staging (transaction annulée si besoin), y compris le DEUXIÈME passage (cas mise à jour, cf. cloche Alle) ;
 4. bancs de la clé verts ; err24 avant / après (+15 min) ; aucun 4xx/5xx nouveau sur les RPC concernées dans les logs.
 Leçon : glocke:team_alle (cloche serveur) cassait chaque envoi « Alle » au 2e message depuis le 16.11.
+
+## 18.11 02:54:11Z — ordre du propriétaire : tests sur écrans réels avant prod ; tous les hotfix finis cette nuit
+« Faites les tests avec les écrans réels avant de mettre quelque chose en production. » « Tous les hotfix doivent finir cette nuit. C'est ça l'urgence. »
+- Chaque hotfix (code OU SQL) et chaque allumage : geste R9 réel sur staging (390 + 1280), y compris le chemin d'écriture joué deux fois ; les bancs et les essais SQL ne suffisent plus seuls.
+- Priorité de la nuit : finir tous les hotfix (HF-GLOCKE-ALLE, hf/1129b2, 1129c) et les allumer.
