@@ -11,3 +11,8 @@
 @media (max-width: 640px) {
   .off-leiste .off-kaskaden-liste { max-height: 25vh; overflow-y: auto; overscroll-behavior: contain; }
 }
+
+/* 18.11.2026 · R9 staging 1b38 (1280 FAIL : la liste ouverte couvrait « Speichern » de LN drehen).
+   Un dialogue modal ouvert : la liste est repliée (KaskadeListe.jsx) ET la barre passe sous tout voile
+   de la maison (le plus bas : .mx-sheet, 21). Seulement sous la clé, seulement le temps du dialogue. */
+.off-leiste:has(.off-kaskaden[data-unter-dialog]) { z-index: 1; }
