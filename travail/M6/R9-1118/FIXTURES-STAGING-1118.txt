@@ -1,0 +1,6 @@
+FIXTURES R9 au STAGING (18.11, ordre propriétaire « fais-le toi-même et allume »), toutes INVENTÉES, gardées pour de futures R9.
+F1 MA « VT-R9 Testmitarbeiter » : KV au5rgz4, mitarbeiter uuid cd3c3d0c-7179-488b-9b14-cad70f33adf3 (créé par l'app)
+F2 login r9-ma-1118@example.invalid : auth uid 2799ed2b-0b0e-4621-8817-96fd5efd5874 (API admin auth staging), profil mitarbeiter → au5rgz4
+F3 login r9-buero-1118@example.invalid : auth uid b6e89482-f329-48d5-9047-896605b258ba, disposition/fuhrpark → R9 Testperson g1lkhu2 (G38 refuse 2 comptes actifs par Personalakte)
+F4 groupe Team « VT-R9 Testgruppe » : 4b1a7d52-e2ef-456a-89ec-170339a32433, membres ef83ca26 / 2799ed2b / b6e89482 (3 comptes inventés)
+Mots de passe : régénérés par passage, en mémoire seulement. Aucun DELETE.
