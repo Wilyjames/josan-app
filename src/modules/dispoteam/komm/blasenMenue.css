@@ -15,3 +15,9 @@
   #komm-maquette.teamapp .km-menu .rx button{width:var(--tap);height:var(--tap)}
   #komm-maquette.teamapp .km-menu>button{height:auto;min-height:var(--tap)}
 }
+/* 18.11.2026 · HOTFIX (R9 propriétaire, Team › Alle à 390) : au toucher, ⌄ reste affiché (règle ci-dessus) et se posait SUR
+   l'heure des bulles courtes (« 03:5⌄ ») — et, dans une bulle reçue, sur la fin de la 1re ligne (sous son dégradé).
+   La bulle qui porte ⌄ lui garde sa colonne à droite : le texte et l'heure s'arrêtent avant. Survol (bureau) : inchangé. */
+@media (hover:none){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .m .bub:has(>.chev){padding-right:calc(var(--sp-6) + var(--sp-1))}
+}
