@@ -1,1 +1,2 @@
 STAGING 10:48:08Z : 130000 posée (2 passages, 0 ligne de retour) ; md5 alle 4325ddd0, gruppe ef605876 ; tgn/tan sans tab:chat = 0 sur 15. Code hf/1129h cand1 f89a34820a déployé staging.
+R9 10:57:43Z : 1129h f89a. (1) chevron 390 PASS, 1280 survol FAIL (dégradé couvre « 10:… », préexistant, plus de vert) ; (2) toast 390 PASS ; (3) cloche MA → groupe ouvert PASS, bureau PASS, Alle non joué (personnel réel) ; (4) balayage OK. M6 propose pose (amélioration sans régression), GO CTRL demandé ; ticket DIAG 1129i (survol 1280, bouton J, fil en haut, toast 1280).
