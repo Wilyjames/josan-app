@@ -2571,6 +2571,21 @@
    "quoi": "R9 P90 échec : renommage MA en équipe (RPC mitarbeiter_umbenennen, md5 f554d280 identique staging/prod) ne renomme pas la cellule plan:week, wa_ohne ne suit pas, state:wa copié non déplacé ; défaut déjà en prod, pas une régression hf/1129 ; DIAG diagnostique et corrige en 1129c/d avec banc",
    "qui": "DIAG",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "00:35Z",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "PFLICHTTYP",
+   "phase": "Nuit 17.11",
+   "quoi": "ln:pflicht_liste_typ = an en prod (R9 k2 PASS sur staging 1b38)",
+   "qui": "M6",
+   "controle": "CTRL"
   }
  ]
 }

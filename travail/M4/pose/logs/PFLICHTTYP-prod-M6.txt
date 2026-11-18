@@ -1,0 +1,9 @@
+PFLICHTTYP prod — M6 — 18.11.2026
+Clé : ln:pflicht_liste_typ = an (seule ; ln:pflicht_liste déjà an)
+Preuve R9 : r9-1129b k2 PASS (staging 1b38179e1e, index-D3cCiwzC.js) — client sans LNW-Typ listé, question de confirmation, kundenStammdaten.lnwTyp écrit, tient au rechargement, err24 staging 0
+Code : PflichtListe.jsx / pflichtListe.js identiques 1a67 (prod) et 1b38 ; seul écart echtzeitKarte.js +1 ligne
+Contrôle visuel CSS prod 1280 : écran de connexion normal (capture hors bus)
+Carte avant : 898 clés · md5 59a5b0fb8cfd · sha256 56256681eef5
+Allumage : 2026-11-18T00:35:31Z
+Carte après : 899 clés · md5 97bebc7a3f54 · sha256 dc4ec4702537 (PFLICHTTYP-prod-apres.json)
+0 DELETE. err24 +15 : à venir.
