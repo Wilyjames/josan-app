@@ -1,0 +1,7 @@
+R9 témoin UR-01/02 au STAGING (11:33–11:36Z) — clés lohn:urlaub_regel, urlaub_regel_tage, gutschrift_personentage (départ : 3 an, remises an).
+Témoin : 1 personne réelle Vollzeit 168 h, lun–ven, lecture écran seule (Lohn › Monat nov., AZK-Entscheid, Verwaltung › Urlaub Rest). RPC lecture seuls.
+md5 A (3 aus) = B (930+931 an) = C (3 an) = aa84ba4ea4cdc0780c4a8ef0595f8730 → IDENTIQUE.
+Vitesse 1280, 6 mesures/état : Lohn › Monat 905 → 923 ms (+2,0 %) ; Verwaltung › Urlaub 456 → 441 ms (−3,3 %). PASS.
+Console 0, rpc ≥400 0. Capture 390 Verwaltung › Urlaub état C sans débordement.
+Preuves ROLLBACK écrites, NON exécutées : preuve-ln-marke.sql, preuve-ist-schritte.sql (begin … rollback, sous-transactions annulées, garde pg_net/trigger sortant). Garde statique PASS (net.http_post seulement dans push_probe_anfordern et push_uhr_ticken, aucun trigger app_state sortant).
+Prévisions R9 : étape ① Bestätigung stellvertretend probablement REFUSÉE sous lohn (bestaetigung.stellvertretend_nur_app = ein, garde conf2 exige schreiben.bestaetigung) ; AUCUNE garde serveur de mois clos sur state:conf2 / state:durchfuehrung (refus seulement client) → le cas « mois clos » risque FAIL.
