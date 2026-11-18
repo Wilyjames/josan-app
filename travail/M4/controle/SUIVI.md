@@ -2328,3 +2328,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  04sansFA ui:kaskade_leiste_kompakt → 923 18aaf9072957 
 
 - 03:46Z · cmp CTRL : pose 1129b2 = 920 IDENTIQUE ; B2-02 monat_liste (921), B2-03 uez_wochentag_sperre (922), B2-04 kaskade_leiste_kompakt (923) IDENTIQUES. **Réf. prod = 923 18aaf9072957.** Carte FA : prod-attendu-b2-FA-924-CTRL.json, 924 4f76f30870b2 (= même jeu de clés que l ancienne b2-04).
+
+- 03:54Z · hf/1129b3 ce358c6f07 : CONFORME (patch-id e675/4c0f/83f2/9006/d0b6 = juges ; 0 PNG ; 0 trailer ; exclus 0). Banc complet 1474 fichiers en cours (morceau 1/6 : 1 rouge = team-glocke-pglite, défaut de banc né en 20db). OK CTRL pour le deploy prod si R9 PASS, migrations d'abord.
+- lohn:uez_editor_sperre_1118 : PAS de carte. Le motif est encore /^(Ü|UEZ|UEBERSTUND)/ et le toast manque : condition M5 (5cwn) non remplie.
+- ⚠ RETOUR : monat_liste_lueckenlos et uez_wochentag_sperre sont AN en prod contre le NON M5 (voir ECARTS 03:54Z). Cartes :
+ RETOUR (sans les 2 clés) → 921 7dfdb81fbbd5
+ + team:alle_testkonto_hinweis → 922 d05f77de0c53
+ + projektierung:fa_telefon_merken → 923 d8905f59f08d (si R9 FA PASS)
