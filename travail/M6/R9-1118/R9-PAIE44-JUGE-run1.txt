@@ -9,3 +9,8 @@ B1 master : LS sur verwaltung, antraege, stammdaten, lohneinstellungen ; écritu
 B2 lohn : app:stammdaten « -S », state:verwaltung « -S », lohneinstellungen « LS » ; écriture app:stammdaten « ligne ou liste absente, rien écrit » (non lisible) → NON PROUVÉ avec Lohn ; relance avec master (Chefin) en cours.
 B3 ma : « -- » sur app:stammdaten, state:antraege, state:verwaltung, state:lohneinstellungen. Le fichier attend L sur stammdaten et antraege « comme aujourd'hui » → ÉCART à juger par M5 (lecture MA via projection/RPC ?).
 RUN 2 (buero = master/Chefin, rollback vérifié, md5 identiques avant/après) : B2 juge LS sur app:stammdaten, state:verwaltung, state:lohneinstellungen ; écriture app:stammdaten ok (UPDATE 1 ligne, arbeitstage + arbeitstageVerlauf relus, rien retiré par le serveur). B3 MA toujours « -- ».
+RAPPORT FINAL R9 (agent clos) :
+- (b) ist_schritte : STOP (antwort → zuweisung_status broadcast dispo:einsatzleiter ; pas de Schicht R9 en mois clos). ln_versionen_marke : STOP (règles Zuschläge globales, marque irréversible). La clé lohn:ln_versionen_marke_1117 était « an » au STAGING : R9 l'a passée « aus » (log lcrun). Preuve rollback en attente de M5.
+- B3-04 arbeitsunfall:foto (a) écran seul : PASS 390/1280 (AN champ photo, AUS absent, console 0, 0 écriture). Remarque : input fichier non stylé à 390. Envoi non prouvé (cloches broadcast) → reste AUS.
+- B3-03 backup : NON FAIT, backupSpur envoie « Vollbackup erstellt » à dispo:chefin (comptes réels) → reste AUS, NON PROUVÉ.
+- Fixtures créées (rien supprimé) : F1–F6, VT-R9-A/B/C/D (contrats + Übertrag B).
