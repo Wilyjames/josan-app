@@ -5,3 +5,4 @@ F3 login r9-buero-1118@example.invalid : auth uid b6e89482-f329-48d5-9047-896605
 F4 groupe Team « VT-R9 Testgruppe » : 4b1a7d52-e2ef-456a-89ec-170339a32433, membres ef83ca26 / 2799ed2b / b6e89482 (3 comptes inventés)
 Mots de passe : régénérés par passage, en mémoire seulement. Aucun DELETE.
 F5 login r9-lohn-1118@example.invalid : auth uid fddcec86-cde2-463f-a779-722a793039d6 (API admin auth staging), profil disposition / drole lohn / droles {lohn}, sans mitarbeiter_id, nom « VT-R9 Lohn (Test) »
+F6 login r9-sakra-1118@example.invalid : auth uid 8c9a017c-94bf-432b-bc90-6334e182d836, profil mitarbeiter → fiche inventée « VT-R9-Sakra » KV 4ht0zoz / uuid ba26f021-91c8-4a7d-a546-fc930cd3fa74 ; rôle Sakra = fonction SA dans une Schicht R9 (Kasten VT-R9 Testbaustelle KW48). Mot de passe : env seulement.
