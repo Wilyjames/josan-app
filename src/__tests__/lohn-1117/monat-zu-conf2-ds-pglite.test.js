@@ -1,14 +1,14 @@
 // ============================================================
 //  LOHN 18.11.2026 — ticket M6 (défaut de paie confirmé CTRL) : le mois clos fermé au SERVEUR pour la
 //  Bestätigung (state:conf2) et la Durchführung (state:durchfuehrung). Migration 20261118140000,
-//  interrupteur read_from["lohn:monat_zu_conf2_ds_1118"] = "an" (AUS). Deux mondes : SANS (la migration
+//  interrupteur read_from["lohn:monat_zu_conf2_durchfuehrung_1118"] = "an" (AUS). Deux mondes : SANS (la migration
 //  retirée = la prod d'aujourd'hui) et AVEC. Octobre 2026 clos, novembre ouvert. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, DROLES } from "../droits-fuites/_basis.js";
 
 const MIG = "20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql";
-const C2 = "state:conf2", DS = "state:durchfuehrung", SCHALTER = "lohn:monat_zu_conf2_ds_1118";
+const C2 = "state:conf2", DS = "state:durchfuehrung", SCHALTER = "lohn:monat_zu_conf2_durchfuehrung_1118";
 const ROLLEN = [...DROLES, "ma"];
 const OKT = "12.10-18.10.26", NOV = "09.11-15.11.26", WECHSEL = "26.10-01.11.26";   // WECHSEL : t0..t5 octobre, t6 = 1er novembre
 const NAME = "Bert Beispiel";
@@ -27,6 +27,8 @@ const FAELLE = {
   "Durchführung Okt : durchgeführt neu": [DS, {}, wk(OKT, { "b0:t1:p0": dsE("durchgefuehrt") })],
   "Durchführung Okt : durchgeführt → nicht durchgeführt": [DS, wk(OKT, { "b0:t1:p0": dsE("durchgefuehrt") }), wk(OKT, { "b0:t1:p0": dsE("nicht_durchgefuehrt") })],
   "Durchführung Nov : durchgeführt neu": [DS, {}, wk(NOV, { "b0:t3:p0": dsE("durchgefuehrt") })],
+  "conf2 Okt : bestehend, relu et réécrit à l'identique": [C2, wk(OKT, { "b0:t1:p0": bst("bestaetigt") }), wk(OKT, { "b0:t1:p0": bst("bestaetigt") })],
+  "Durchführung Okt : bestehend, relu et réécrit à l'identique": [DS, wk(OKT, { "b0:t1:p0": dsE("durchgefuehrt") }), wk(OKT, { "b0:t1:p0": dsE("durchgefuehrt") })],
   "Durchführung Okt unverändert, nur ts der Woche neu": [DS, wk(OKT, { "b0:t1:p0": dsE("durchgefuehrt") }), { [`${OKT}_${NAME}`]: { ts: "2026-11-05T08:00:00.000Z", schichten: { "b0:t1:p0": dsE("durchgefuehrt") } } }],
 };
 const ZU = new Set(["conf2 Okt : bestätigt neu", "conf2 Okt : abgelehnt → bestätigt (eine abgelehnte Schicht bleibt abgelehnt)", "conf2 Okt : entfernt",
@@ -63,12 +65,12 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { await alt?.close(); await neu?.close(); });
 
-describe("mois clos · Bestätigung et Durchführung fermées au serveur (lohn:monat_zu_conf2_ds_1118)", () => {
+describe("mois clos · Bestätigung et Durchführung fermées au serveur (lohn:monat_zu_conf2_durchfuehrung_1118)", () => {
   it("AVANT (monde SANS) : constat — la session Lohn change la Bestätigung et la Durchführung d'octobre (clos)", async () => {
     const m = await matrix(alt, "lohn");
     for (const k of ["conf2 Okt : bestätigt neu", "conf2 Okt : abgelehnt → bestätigt (eine abgelehnte Schicht bleibt abgelehnt)", "Durchführung Okt : durchgeführt neu"]) expect(m[k], k).toBe("ok");
   });
-  it("AUS (défaut) : identique à aujourd'hui, 16 profils × 11 cas", async () => {
+  it("AUS (défaut) : identique à aujourd'hui, 16 profils × 13 cas", async () => {
     for (const w of ROLLEN) expect(await matrix(neu, w), w).toEqual(await matrix(alt, w));
   });
   it("AN : sous claims lohn (et chaque écrivain d'aujourd'hui), mois clos → 42501 ; mois ouvert, Wechselwoche côté novembre, ts seul → passe", async () => {
