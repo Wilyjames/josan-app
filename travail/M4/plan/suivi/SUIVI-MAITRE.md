@@ -275,3 +275,23 @@
 | J18-JOSAN-PDF | fuhrpark:protokoll_josan_formular reste AUS : corriger le pied de page de josanPdf.js (chevauchement) + protokollAnsicht lit la clé Josan avant josanPdfLaden ; puis R9 + carte | DIAG | CTRL | A_FAIRE |  |  |
 | J18-LNMARKE-SURV | Surveillance lohn:ln_versionen_marke_1117 : au 1er vrai clic Lohn « supprimer une version », la marque lnAbgleichRegeln doit apparaître dans app:stammdaten, sinon AUS | M6 | CTRL | EN_COURS |  |  |
 | J18-UEBERGABE | Transfert de M6 et de toutes ses fenêtres vers un autre compte (ordre du propriétaire 18.11 ≈23:00Z) | M6 | M6 (nouveau compte) ; cmp brut carte = lotFA-1936-01-CTRL | FAIT | 2026-11-18T23:30:32Z | REPRIS 23:11:15Z (rsiv/r6iy/ce4j) ; annuaire 64cab14ed8 (17 fenêtres) ; kit travail/M6/KIT-REPRISE-NOUVEAU-COMPTE.md 8c2869d95c ; prod lue 23:10:55Z 958 516c6ad99518, index-BolgA_75.js, err24 bruit |
+
+## Train 44
+| id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
+|---|---|---|---|---|---|---|
+| T44.P1 | Inventaire CTRL : chaque T44.x = DÉJÀ EN PROD (preuve sha/clé) / PARTIEL / PAS FAIT, contre e27d61b295 et carte 958 516c6ad99518 (demande esuz) | CTRL | M6 | EN_COURS |  |  |
+| T44.P2 | Liste des lots du 44 à embarquer : seulement des lots CONFORME CTRL (+ OUI M3 si paie), un par point restant ; les clés neuves AUS | M6 | CTRL | A_FAIRE |  |  |
+| T44.P3 | Assemblage asm/t44-cand1 depuis e27d61b295 (ou tête prod du moment) : cherry-pick, PNG 0, 0 trailer, banc 2 tranches (audit-* + design + lots) | ASM | CTRL | A_FAIRE |  |  |
+| T44.P4 | CTRL CONFORME sur la candidate + carte prod-attendu de chaque clé | CTRL | M6 | A_FAIRE |  |  |
+| T44.P5 | Staging : migrations (SQL direct, registre) + deploy:staging + R9 390/1280 + err24 ; OUI M3 pour la paie | M6 | CTRL | A_FAIRE |  |  |
+| T44.P6 | PROD du code (deploy, index noté) + migrations ; cmp carte, err24, vitesse +5 sur josan-cockpit.de | M6 | CTRL | A_FAIRE |  |  |
+| T44.P7 | Allumage des clés du 44 : une par minute pleine, règle 05:33Z (lecteurs, R9, écriture 2×, vitesse AN/AUS, carte CTRL, err24, +5) | M6 | CTRL | A_FAIRE |  |  |
+
+## Train 45
+| id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
+|---|---|---|---|---|---|---|
+| T45.P1 | Attribution des 5 lots du 45 : T45.1 → M6.perf ; T45.2 → M6.diag ; T45.3 → M6.a-mig + M6.diag ; T45.4 → M6.a-mig + M6.projektierung ; T45.5 → M6.a2-droits (capture au propriétaire AVANT allumage) | M6 | CTRL | EN_COURS |  |  |
+| T45.P2 | Lots codés (clé AUS, banc rouge→vert, voisins) et CONFORME CTRL (+ OUI M3 si paie) | lots 45 | CTRL | A_FAIRE |  |  |
+| T45.P3 | Assemblage asm/t45-cand1 sur la tête prod APRÈS le 44 ; banc 2 tranches | ASM | CTRL | A_FAIRE |  |  |
+| T45.P4 | Staging + R9 + err24, puis PROD du code + migrations ; cmp, err24, +5 | M6 | CTRL | A_FAIRE |  |  |
+| T45.P5 | Allumage des clés du 45, une par minute pleine (règle 05:33Z) ; T45.5 seulement après la capture vue par le propriétaire | M6 | CTRL | A_FAIRE |  |  |

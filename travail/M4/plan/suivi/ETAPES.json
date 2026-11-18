@@ -3033,6 +3033,207 @@
    "quoi": "Transfert de M6 et de toutes ses fenêtres vers un autre compte (ordre du propriétaire 18.11 ≈23:00Z)",
    "qui": "M6",
    "controle": "M6 (nouveau compte) ; cmp brut carte = lotFA-1936-01-CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "Demandé à CTRL 23:32Z (esuz). Ordre du propriétaire 19.11 00:42 Berlin : 44 et 45 en production, après le hotfix Zeitbefunde.",
+   "id": "T44.P1",
+   "phase": "Train 44",
+   "quoi": "Inventaire CTRL : chaque T44.x = DÉJÀ EN PROD (preuve sha/clé) / PARTIEL / PAS FAIT, contre e27d61b295 et carte 958 516c6ad99518 (demande esuz)",
+   "qui": "CTRL",
+   "controle": "M6"
+  },
+  {
+   "apres": [
+    "T44.P1"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T44.P2",
+   "phase": "Train 44",
+   "quoi": "Liste des lots du 44 à embarquer : seulement des lots CONFORME CTRL (+ OUI M3 si paie), un par point restant ; les clés neuves AUS",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "T44.P2"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T44.P3",
+   "phase": "Train 44",
+   "quoi": "Assemblage asm/t44-cand1 depuis e27d61b295 (ou tête prod du moment) : cherry-pick, PNG 0, 0 trailer, banc 2 tranches (audit-* + design + lots)",
+   "qui": "ASM",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "T44.P3"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T44.P4",
+   "phase": "Train 44",
+   "quoi": "CTRL CONFORME sur la candidate + carte prod-attendu de chaque clé",
+   "qui": "CTRL",
+   "controle": "M6"
+  },
+  {
+   "apres": [
+    "T44.P4"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T44.P5",
+   "phase": "Train 44",
+   "quoi": "Staging : migrations (SQL direct, registre) + deploy:staging + R9 390/1280 + err24 ; OUI M3 pour la paie",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "T44.P5"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T44.P6",
+   "phase": "Train 44",
+   "quoi": "PROD du code (deploy, index noté) + migrations ; cmp carte, err24, vitesse +5 sur josan-cockpit.de",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "T44.P6"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T44.P7",
+   "phase": "Train 44",
+   "quoi": "Allumage des clés du 44 : une par minute pleine, règle 05:33Z (lecteurs, R9, écriture 2×, vitesse AN/AUS, carte CTRL, err24, +5)",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "23:43:28Z : lots envoyés par message direct à M6.perf, M6.diag, M6.a-mig, M6.projektierung, M6.a2-droits ; bus à CTRL, ASM, M3. FAIT quand chaque fenêtre a écrit sa branche.",
+   "id": "T45.P1",
+   "phase": "Train 45",
+   "quoi": "Attribution des 5 lots du 45 : T45.1 → M6.perf ; T45.2 → M6.diag ; T45.3 → M6.a-mig + M6.diag ; T45.4 → M6.a-mig + M6.projektierung ; T45.5 → M6.a2-droits (capture au propriétaire AVANT allumage)",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "T45.P1"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T45.P2",
+   "phase": "Train 45",
+   "quoi": "Lots codés (clé AUS, banc rouge→vert, voisins) et CONFORME CTRL (+ OUI M3 si paie)",
+   "qui": "lots 45",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "T45.P2",
+    "T44.P6"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T45.P3",
+   "phase": "Train 45",
+   "quoi": "Assemblage asm/t45-cand1 sur la tête prod APRÈS le 44 ; banc 2 tranches",
+   "qui": "ASM",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "T45.P3"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T45.P4",
+   "phase": "Train 45",
+   "quoi": "Staging + R9 + err24, puis PROD du code + migrations ; cmp, err24, +5",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "T45.P4"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "T45.P5",
+   "phase": "Train 45",
+   "quoi": "Allumage des clés du 45, une par minute pleine (règle 05:33Z) ; T45.5 seulement après la capture vue par le propriétaire",
+   "qui": "M6",
+   "controle": "CTRL"
   }
  ]
 }
