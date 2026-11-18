@@ -3027,7 +3027,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "travail/M6/UEBERGABE-M6-NOUVEAU-COMPTE.md ; chaque fenêtre (CTRL, LOHN, ASM, DIAG, Projektierung) écrit son UEBERGABE-NOUVEAU-COMPTE.md et répond « PRÊT POUR TRANSFERT ». Dès « REPRIS » du nouveau M6 : l'ancien M6 désactive sa synchro et arrête tout geste.",
+   "note": "travail/M6/UEBERGABE-M6-NOUVEAU-COMPTE.md ; chaque fenêtre (CTRL, LOHN, ASM, DIAG, Projektierung) écrit son UEBERGABE-NOUVEAU-COMPTE.md et répond « PRÊT POUR TRANSFERT ». Dès « REPRIS » du nouveau M6 : l'ancien M6 désactive sa synchro et arrête tout geste. | 23:10Z : les 5 fenêtres PRÊTES (CTRL b97f694180, LOHN 644dc2c895, Projektierung 0fd7d1d355, DIAG b592de6300, ASM f4a8aeed0a) ; tableau § 9. Reste : REPRIS du nouveau M6.",
    "id": "J18-UEBERGABE",
    "phase": "Journée 18.11",
    "quoi": "Transfert de M6 et de toutes ses fenêtres vers un autre compte (ordre du propriétaire 18.11 ≈23:00Z)",
