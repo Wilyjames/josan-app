@@ -1451,3 +1451,7 @@ Gardées actives : CTRL, ASM, DIAG, LOHN (file en cours), R9 (sous-agent M6).
 
 ## 2026-11-18 10:29Z — Propriétaire : « Désarchive la fenêtre projektierung »
 Fait : PROJEKTIERUNG (session_01H8rk3HLmP136oZHeEb8sM1) désarchivée. Règle pour M6 : ne plus archiver PROJEKTIERUNG sans ordre du propriétaire.
+
+## 2026-11-18 11:23:00Z — Propriétaire : Fuhrpark, Übergabe/Rückgabe pas suivable (capture « ÜBERGABE / RÜCKGABE JE FAHRZEUG (39) »)
+Ordre : protocoles signés visibles et relisibles ; suivi de qui a quel véhicule, de quand à quand, audit ; Übernahme/Rückgabe mieux faites ; lien avec Wochenplan, Tank, Unterkunft ; vue complète des mouvements en temps réel ; niveau professionnel.
+M6 : fenêtre FUHRPARK créée (session_01H8rk3FdrE5rKMdUVyYcZ5C, base 1129h f89a, branche m6/hf-fuhrpark-uebergabe-1118). Lot 1 hotfix (Verlauf par véhicule, protocoles lisibles, Fahrtenbuch de la flotte, clé neuve AUS) ; lot 2 plan d'intégration (Wochenplan, Tank, Unterkunft, journal d'audit). Constat avant code.
