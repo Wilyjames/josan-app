@@ -7,9 +7,9 @@
 ## Ce qui se passait
 Les requêtes qui lisent les TABLES n'ont pas de temps réel : le filet les relit toutes les 2 minutes, et CHAQUE retour au
 premier plan (`visibilitychange`) les relit aussi — même après deux secondes dans un autre onglet, une autre fenêtre,
-l'appareil photo ou le sélecteur de fichiers. Mesuré au banc (boot-bank, master, écran Lage, 120 MA) : un tour = 42
-requêtes d'un coup, dont 22 × `rpc kv_tabellen_lesen` (prod : 121 ms de moyenne, 57 932 appels), sur les 6 connexions du
-navigateur que le clic suivant attend.
+l'appareil photo ou le sélecteur de fichiers. Mesuré au banc (boot-bank, master, écran Lage, 120 MA, carte prod 948 clés) : un tour = 21 requêtes en 6 vagues
+enchaînées (1,5 s à 100 ms l'aller-retour), sur les 6 connexions du navigateur que le clic suivant attend.
+(Première mesure, carte du banc sans `chat:bilanz = server` : 42 requêtes dont 22 × `kv_tabellen_lesen` — chiffre corrigé.)
 
 ## Allumée ("an")
 Un retour au premier plan moins de 60 secondes après la dernière invalidation des racines ne les réinvalide pas.

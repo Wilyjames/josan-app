@@ -120,3 +120,18 @@ Avant / après (banc `src/__tests__/lenteur-1118/sichtbar-ruhe.test.js`, 7/7) : 
 1 salve (allumé). Bancs existants de versionsTout : verts sans y toucher (11 fichiers, 71 tests). 147 bancs de registres
 de clés : 1 973 verts, 1 rouge déjà rouge sur la base (team-glocke-pglite).
 Reste à faire sur ce point : regrouper les 22 `kv_tabellen_lesen` d'un même tour en un seul appel (lot suivant).
+
+### CORRECTION du lot 4 (chiffre) et « regrouper les 22 appels »
+Les 22 × `kv_tabellen_lesen` venaient de la carte de MON banc (sans `chat:bilanz = server`). La prod porte cette clé.
+Rejoué avec la carte prod (948 clés, CARTE-prod-948-0753.json) : la salve du filet / du retour au premier plan = 21 petites
+requêtes (13 Ko) en 6 vagues enchaînées, 1,5 s à 100 ms l'aller-retour. Il n'y a donc PAS 22 appels à regrouper en prod ;
+le frein du lot 4 épargne ces 21 requêtes à chaque retour rapproché. Fiche et commentaire corrigés.
+
+### Lot 5 — au repos, le compte SMART se lit au lieu de se réécrire (sans clé : aucun changement visible)
+Mesuré au banc (carte prod, master, 3 min de repos) : chaque minute, 2 × `rpc smart_konto_schreiben` + 3 × `josan_gedaechtnis_lesen`
+par onglet ouvert, sans aucun geste. Cause : `modules/smart/auftragRepository.js`, `abgleichen` — au 2e passage (stand connu)
+la liste était RÉÉCRITE sans condition (l'écriture servait de détection de conflit), 2 écritures par minute et par onglet,
+et un `stand` qui monte pour rien. Correctif : liste inchangée sur l'appareil depuis le dernier passage → on LIT le compte
+(un changement d'ailleurs se voit à la lecture) ; une saisie locale part toujours tout de suite.
+Avant / après (banc `src/__tests__/lenteur-1118/smart-konto-liest-statt-schreibt.test.js`) : 3 rechargements au repos =
+6 écritures (rouge sur 0083a3cfb2) → 0 écriture, 6 lectures (vert). Bancs SMART existants : 5 fichiers verts (dont PGlite).
