@@ -32,10 +32,15 @@ const woche = (w) => ({ tag: w.tag, monday: w.monday, blocks: [{ titles: Array(7
   pers: [{ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { funktion: "SAS", gemeldet: NAME, abgerechnet: "", auto: "" } : null)) }],
   mat: [] }] });
 
-async function welt(mitFix) {
+//  stand6904 : la migration telle que 69043e5814 la portait (fixture figée), à la place de celle du dépôt.
+const STAND_6904 = fs.readFileSync(path.join(process.cwd(), "src/__tests__/lohn-1117/fixtures/20261118140000-stand-69043e5814.sql.txt"), "utf8");
+async function welt(mitFix, stand6904 = false) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
+  for (const f of migrationsListe()) {
+    if (f === DATEI && stand6904) { await db.exec(STAND_6904); continue; }
+    if (mitFix || f !== DATEI) await spielen(db, f);
+  }
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   await db.query("insert into public.mitarbeiter (id, name) values ($1, $2)", [MA, NAME]);
@@ -178,6 +183,14 @@ describe("5a · mois clos sur le chemin des RPC de Bestätigung (table zuweisung
     expect(an.msg).toMatch(/Monat 2026-10 ist abgeschlossen/);
     expect(an.version).toBe(2);
   }, 120000);
+  it("R-a · ROUGE sur 69043e5814 (D8 coupé) : sous AN, la même absence approuvée passait la Schicht d'octobre en « pendeln » — le trou que 08d4 ferme", async () => {
+    const db6904 = await welt(true, true);
+    try {
+      expect(STAND_6904).toMatch(/if pg_trigger_depth\(\) > 1 then return new; end if;/);
+      expect((await db6904.query("select coalesce((select c.value ->> 'd8:ohne_zuweisungen' from public.app_config c where c.key = 'read_from'), 'absent') v")).rows[0].v).not.toBe("an");
+      expect(await induit(db6904, { an: true })).toMatchObject({ r: "ok", status: "pendeln" });
+    } finally { await db6904.close(); }
+  }, 180000);
   it("rejouable : la migration jouée deux fois de plus, même refus ; aucun DELETE", async () => {
     const sql = fs.readFileSync(path.join(MIG, DATEI), "utf8");
     expect(sql.replace(/--[^\n]*/g, "")).not.toMatch(/\bdelete\s+from\b|\btruncate\b|\bdrop\s+table\b/i);
