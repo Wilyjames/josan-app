@@ -3,9 +3,9 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 57,
+  "tor": 58,
   "admin_fest": 16,
-  "empfaenger": 64,
+  "empfaenger": 65,
   "kein_recht": 32,
   "standardliste": 32,
   "zuordnung": 22
@@ -2578,6 +2578,28 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "GF-04code (ad89c48d36) : gfNav — Menü-Form der GF unter gf:profil_v2, nimmt nur Gruppen weg ; kein Zugang"
+  },
+  {
+   "sig": "src/modules/projektierung/meldungen.js#einzelkonstante#LIEST_ALLE = \"master\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/projektierung/meldungen.js:62",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: sonder.alle_postfaecher",
+   "notiz": "hérité 813d, inscrit sur décision M6 du 18.11 ; aucun droit changé. PROJEKTIERUNG 13ce88f256 (16.11) : l Administrator liest alle Dispo-Adressen (gleich notifications/logic.js SIEHT_ALLE_DISPO) ; Erinnerung ihm nicht zusätzlich adressiert (meldungen.js:86)."
+  },
+  {
+   "sig": "src/modules/zeitbefund/istSchritte.js#vergleich#r === \"lohn\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/zeitbefund/istSchritte.js:25",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: lohn.ist_schritte_nachholen (noch nicht in role_permissions ; Tor hinter Schalter AUS lohn:ist_schritte_schreiben_1117)",
+   "notiz": "hérité 813d, inscrit sur décision M6 du 18.11 ; aucun droit changé. LOHN 6b71efef06 (17.11) : istSchrittAkteurLohn — nur die Sitzungsrolle lohn holt Schritte nach ; Schuld : vor EIN in ein Recht aus role_permissions überführen."
   }
  ],
  "nachtraege": [
@@ -2670,6 +2692,12 @@
    "basis": "m5/t44-rollen-vrais-droits-1117 @ 8b2c35a640",
    "stellen": -6,
    "grund": "ROLLEN-VRAIS-DROITS (train 44, M6 koj1, DÉCIDÉ M5 pgpl), Punkte 2-4 : KACHEL_GELD_ROLLEN → KACHEL_GELD_DOMAENEN (Abteilungs-Kacheln, kein Profil, kein Recht) ; neues Recht kraftstoff.ausnahme_zeuge außerhalb des Katalogs (Standard [chefin, teamleiter, qm] = heute) ; Standardlisten von sonder.reparatur_freigeben, lohn.einstellungen_pflegen, URLAUB_KUERZUNG_RECHT stehen im Aufruf. Punkt 1 (roles.js:670 + gfKontrolle.js, 4 Stellen) bleibt im Bestand bis nach t44a. Banc rollen-vrais-droits-42."
+  },
+  {
+   "am": "2026-11-18",
+   "basis": "hf/1129j @ 813de55890",
+   "stellen": 2,
+   "grund": "1129j : 2 Stellen hérité 813d (Produktion), inscrit sur décision M6 du 18.11 ; aucun droit changé — 1 empfaenger (meldungen.js LIEST_ALLE, PROJEKTIERUNG), 1 tor (istSchritte.js, LOHN, Schalter AUS) ; tor 57 → 58, empfaenger 64 → 65"
   }
  ]
 }
