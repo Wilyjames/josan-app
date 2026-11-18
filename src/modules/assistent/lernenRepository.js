@@ -33,10 +33,29 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 const istStand = (r) => Array.isArray(r) && r.every((x) => x && typeof x === "object");
 
 /** Lit ce que le compte sait. AUS : `undefined` ; illisible : `null`. */
-export async function lernenLesen(profil, { rpc = echtesRpc, karte = null } = {}) {
+export async function lernenLesen(profil, { rpc = echtesRpc, karte = null, jetzt = Date.now } = {}) {
   if (!lernenAn(karte) || !txt(profil)) return undefined;
-  try { const r = await rpc("josan_rueckmeldung_lesen", { p_profil: txt(profil) }); return istStand(r) ? r : null; } catch { return null; }
+  const ruhe = LERNEN_VERWEIGERT.get(txt(profil));
+  if (ruhe && jetzt() - ruhe < LERNEN_RUHE_MS) return null;   // HOTFIX 18.11 : refusé → on ne redemande pas à chaque retour sur Heute
+  try { const r = await rpc("josan_rueckmeldung_lesen", { p_profil: txt(profil) }); return istStand(r) ? r : null; }
+  catch (e) { if (verweigert(e)) LERNEN_VERWEIGERT.set(txt(profil), jetzt()); return null; }
 }
+
+// ============================================================
+//  HOTFIX 18.11.2026 (lenteur MA-Ansicht, prod f42b) — un admin qui regarde
+//  l'app d'un Mitarbeiter (vue empruntée) n'a pas le profil « mitarbeiter » :
+//  la garde serveur (josan_lernen_garde) répond 42501 → HTTP 403, et
+//  AssistentFrage redemandait à CHAQUE retour sur Heute. Le refus est
+//  maintenant retenu LERNEN_RUHE_MS par profil (même modèle que les loquets
+//  KETTEN_WIEDER_MS / LIES_ZEILE_RUHE_MS). Le résultat rendu ne change pas :
+//  `null` (« illisible »), comme après le 403. Un autre échec (réseau, 5xx)
+//  ne pose aucun loquet.
+// ============================================================
+export const LERNEN_RUHE_MS = 10 * 60_000;
+const LERNEN_VERWEIGERT = new Map();   // profil → instant du refus
+const verweigert = (e) => !!e && (e.code === "42501" || e.status === 403 || /\b(42501|403|forbidden|permission denied)\b/i.test(String(e.message || "")));
+/** Bancs : oublie les refus retenus. */
+export function lernenRuheVergessen() { LERNEN_VERWEIGERT.clear(); }
 
 /** L'avis vient d'être posé sur l'appareil : il part sur le compte. Rend le
  *  stand neuf, `undefined` si AUS, `null` si le serveur a refusé. */
