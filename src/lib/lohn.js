@@ -330,7 +330,7 @@ export function regelStichtag(x){
  *  Nachtzuschlag faisait glisser le Sonntagszuschlag de 8101 à 8100 »). Filtrer
  *  le tableau rejouerait ce défaut à chaque date. */
 export function zuschlagAusserKraftAm(regeln,date){
-  const alle=Array.isArray(regeln)?regeln:[];
+  const alle=Array.isArray(regeln)?regeln:[],uezSperre=lohnEntscheidAn(UEZ_WOCHENTAG_SPERRE_SCHALTER);
   const raus=new Set();
   // ① les noms dont au moins une version est DATÉE : eux seuls sont soumis à
   //    la sélection de version.
@@ -339,7 +339,7 @@ export function zuschlagAusserKraftAm(regeln,date){
   // ② la plus récente en vigueur, par nom.
   const beste=new Map();
   alle.forEach((r,i)=>{
-    if(!r||!r.aktiv)return;
+    if(!r||!r.aktiv)return; if(uezSperre&&uezWochentagRegel(r)){raus.add(i);return;}   // 18.11.2026 (Inhaber « il faut enlever ce réglage ») : unter lohn:uez_wochentag_sperre_1118 zahlt eine ÜZ-Regel « Wochentag Mo–So » nie (ÜZ gilt erst nach der Tagesreferenz) ; AUS = wie bisher
     if(!regelGiltAm(r,date)){raus.add(i);return;}
     const n=String(r.name||"");
     if(!datiert.has(n))return;
@@ -1028,7 +1028,7 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
 //  Stammdaten-Zeile `lnAbgleichRegeln` : eine danach gelöschte Version kommt nicht wieder.
 // ============================================================
 export const LN_ZUSCHLAG_IDS=Object.freeze({nacht:"ln-z-nacht",sonntag:"ln-z-so",feiertag:"ln-z-fei",uez:"ln-z-uez"});
-export const LN_ZUSCHLAG_MARKE="eingespielt"; export const LN_VERSIONEN_UEZ_SCHUTZ_SCHALTER="lohn:ln_versionen_uez_schutz_1117";
+export const LN_ZUSCHLAG_MARKE="eingespielt"; export const LN_VERSIONEN_UEZ_SCHUTZ_SCHALTER="lohn:ln_versionen_uez_schutz_1117"; export const UEZ_WOCHENTAG_SPERRE_SCHALTER="lohn:uez_wochentag_sperre_1118"; export const uezWochentagRegel=(r)=>!!r&&r.typ==="tag"&&/^\s*(Ü|UEZ|UEBERSTUND)/i.test(String(r.name||""))&&Array.isArray(r.tage)&&[0,1,2,3,4,5,6].every((d)=>r.tage.map(Number).includes(d));
 const lnZuschlagFlag=(sd)=>(sd&&sd.lnAbgleichRegeln?{lnAbgleichRegeln:sd.lnAbgleichRegeln}:{});   // nur was gespeichert ist : normSd erfindet keinen Schlüssel (sonst schreibt die nächste Fiche den Lohnteil, K3-KOLL-LOHN)
 export function lnZuschlagVersionen(regeln,sd){
   const alle=Array.isArray(regeln)?regeln.slice():[];
