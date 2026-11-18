@@ -1,0 +1,10 @@
+R9-PAIE-44-JUGE.sql sur STAGING (rollback vérifié l.29/l.214 ; md5 state:verwaltung et app:stammdaten identiques avant/après). Comptes : genehmiger r9-m6-1117, buero r9-lohn-1118, ma r9-ma-1118.
+A carte : urlaub_regel an ; urlaub_regel_tage an ; gutschrift_personentage an ; lohn:einstellungen ein ; verwaltung:urlaub_saisie_fest ein ; zahlfeld:illisible_zurueck an ; app_state.lesbar_ohne_else ein.
+A ligne : state:verwaltung, app:stammdaten, state:antraege, state:azkkorrektur présentes ; state:lohneinstellungen ABSENTE.
+A profil : master / lohn / mitarbeiter.
+A Urlaub : comptes 17 ; genommen>0 sans tageListe 8 ; avec 7 ; anspruch saisi 15 ; einheit=personne 0 ; vides 1.
+A fiches : 155 ; teilzeit* 4 ; minijob* 0 ; arbeitstage posés 0 ; urlaubTage vide 155.
+A HF4 : state:azkkorrektur md5 114e58cd…, 0 entrées.
+B1 master : LS sur verwaltung, antraege, stammdaten, lohneinstellungen ; écriture state:verwaltung ok (einheit, convertiAm, convertiRegel, tageListe relus).
+B2 lohn : app:stammdaten « -S », state:verwaltung « -S », lohneinstellungen « LS » ; écriture app:stammdaten « ligne ou liste absente, rien écrit » (non lisible) → NON PROUVÉ avec Lohn ; relance avec master (Chefin) en cours.
+B3 ma : « -- » sur app:stammdaten, state:antraege, state:verwaltung, state:lohneinstellungen. Le fichier attend L sur stammdaten et antraege « comme aujourd'hui » → ÉCART à juger par M5 (lecture MA via projection/RPC ?).
