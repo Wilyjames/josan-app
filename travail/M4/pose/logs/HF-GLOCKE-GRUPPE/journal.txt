@@ -1,0 +1,1 @@
+STAGING 09:08:44Z : migration 20261118110000_hotfix_team_gruppe_glocke_intern posée par M6 (sql-mondes staging) ; md5 fonction b6cc0172 → 3ce8f0ab. Prod : NON posée (attend OK CTRL + R9 PASS).
