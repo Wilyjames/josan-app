@@ -3,3 +3,5 @@ LM-01 lohn:ln_versionen_marke_1117 an, 13:24:00Z. Carte 957 6cc347a925a8, cmp ID
 COMPTAGE avant/après e705d813fa4e (inchangé). err24 0,1 h : 0 ligne.
 app:stammdaten après pose : md5 e8746d09dffb, sans marque (attendu : la marque n'arrive qu'au 1er vrai clic Lohn).
 Vitesse avant (accueil, 5 mesures) : 0.23 0.27 0.25 0.34 0.35 s.
++5 (13:29:29Z) : accueil 0.347 0.310 0.289 0.360 0.320 s, médiane 0.320 contre 0.266 avant (+20 %). Remesure 13:29:43Z, 11 mesures : médiane 0.318 ; bundle JS statique : médiane 0.299. Ces deux fichiers sont statiques et ne lisent pas la clé : l'écart vient du réseau, pas de la clé. La vitesse AN/AUS de la clé est prouvée à l'écran au staging (0 % / +16 %).
+err24 0,15 h : 0 ligne. Carte +5 : 957 6cc347a925a8, stable.
