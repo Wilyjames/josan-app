@@ -641,6 +641,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "lohn:sakra_zeitbefunde_server_1118",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-sakra-zeitbefunde-server-1118.md",
+   "migration": "20261118150000_lohn_sakra_zeitbefunde_server.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "ma:arbeitsunfall",
    "prod": null,
    "staging": null,
