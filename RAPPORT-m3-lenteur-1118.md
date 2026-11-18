@@ -108,3 +108,15 @@ Avant / après (banc `src/__tests__/lenteur-1118/ma-katalog-marke-sofort.test.js
 éteint = 5 appels dont 2 × dokumente_ketten_der_ids ; allumé = 4 appels dont 1 × dokumente_ketten_der_ids (≈ −2 s en prod
 par chargement). Même réponse (comparée à la référence éteinte) ; écriture serveur, autres racines, autre compte, porte
 absente, porte en 5xx : couverts. Banc d'origine lot-f (ma-katalog-seit) vert sans y toucher ; 9 bancs voisins, 76 verts.
+
+### Lot 4 — le retour au premier plan ne relance plus la salve des tables (clé NEUVE `perf:sichtbar_ruhe`, AUS par défaut)
+Mesure au banc (boot-bank vite-dev, master, écran Lage, 120 MA, 3 minutes de repos) : 95 requêtes du démarrage au calme, puis
+au tour du filet 42 requêtes d'un coup dont 22 × `rpc kv_tabellen_lesen` (prod : 121 ms de moyenne, 57 932 appels).
+`src/lib/versionsTout.js` : ce tour part toutes les 2 minutes ET à CHAQUE `visibilitychange` visible, même après deux
+secondes dans une autre fenêtre — les mots du propriétaire : « d'un onglet à un autre, d'une fenêtre à une autre ».
+Allumé : un retour moins de 60 s après la dernière invalidation des racines ne les réinvalide pas ; le relevé des versions
+d'app_state part toujours ; le filet de 2 minutes, le premier tour et le tour complet des 30 minutes ne changent pas.
+Avant / après (banc `src/__tests__/lenteur-1118/sichtbar-ruhe.test.js`, 7/7) : trois retours en 10 s = 3 salves (éteint),
+1 salve (allumé). Bancs existants de versionsTout : verts sans y toucher (11 fichiers, 71 tests). 147 bancs de registres
+de clés : 1 973 verts, 1 rouge déjà rouge sur la base (team-glocke-pglite).
+Reste à faire sur ce point : regrouper les 22 `kv_tabellen_lesen` d'un même tour en un seul appel (lot suivant).
