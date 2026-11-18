@@ -2301,3 +2301,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:49Z · DIAG 59f5dc2436 (kaskade sous dialogue modal, base 1b38) : CONFORME. 5 fichiers, exclus 0, trailers 0. Bancs kaskade + design : 30 fichiers, 279 verts (un 1er essai rouge venait du disque plein : checkout incomplet, refait). Disque : 95 % → 82 % (worktrees retirés ; les vieux dossiers /tmp des bancs, ~7 Go, ne sont PAS effacés : refusé par l auto-mode).
 
 - 02:51Z · Banc large 1b38+FA (EXIT 124 : timeout à 1700 s, résultat partiel). Rouges : audit-gesten, liens-format ⑤, okt-pruefen, seiten-abdeckung, phasec f1/u3 (hérités de 6dec), plus UN neuf : praefixliste-faellt-nicht-hinter-dem-code-zurueck (clé localStorage calculée de faTelefon.js non inscrite ; vert sur 1b38 seul). 1129b2 1fd40fb775 CONFORME, avec ce rouge corrigé en avant par PROJ. DIAG 59f5 proposé avec 1129b2.
+
+- 02:51Z · G3 FINI à 02:45:02Z (M6). cmp CTRL des 10 cartes G3-01…10 = toutes IDENTIQUES. **Réf. prod = 915 c46f615882dc.** Lot 1 de 1129b (918 38053a6300a5) : OK déjà donné.
