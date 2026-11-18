@@ -14,6 +14,7 @@ Ticket M3 (b), 18.11.2026 (harnais d'écran 7d8db9f44d, E1 cas 2) : le geste « 
 ## Réserve
 Un retour saisi puis jamais validé (onglet fermé entre les deux appels) n'est plus rangé dans la file : c'est voulu (« state:warueck seulement si conf2 passe »).
 De même (note CTRL b98g) : sous EIN, un retour dont la conf2 a été REFUSÉE n'existe plus qu'en mémoire de la page ; recharger la page le perd — la saisie est à refaire (rien n'a été écrit, ni conf2 ni state:warueck).
+**Avertissement (M3, avant la prod)** : tant qu'un retour attend ainsi (saisi, pas encore rangé), quitter ou recharger la page demande confirmation (`beforeunload`, « Rückmeldung noch nicht gespeichert ») ; l'avertissement tombe dès que le second essai a réussi. Rien ne se perd donc en silence ; le navigateur affiche son propre texte de confirmation. Banc : `m3b-erfassen-nach-conf2` (bloc « ne se perd pas en silence »).
 
 ## Basculer
 ```sql
