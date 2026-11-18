@@ -53,8 +53,8 @@ const tabellenRtVerbunden = () => { const k = kanalZustand("tabellen_rt"); retur
 // invalidation est donc leur SEUL rafraîchissement.
 export const SCHALTER_GEZIELT = "versions_tout:gezielt";
 // 18.11.2026 · LENTEUR (M3.lent, clé AUS `perf:sichtbar_ruhe`) — CHAQUE RETOUR AU PREMIER PLAN RELANÇAIT LA SALVE DES TABLES.
-// Mesuré au banc (boot-bank, master, écran Lage, 120 MA) : un tour visible invalide les racines des tables et fait
-// repartir 42 requêtes d'un coup, dont 22 × rpc kv_tabellen_lesen (121 ms de moyenne en prod, 57 932 appels). Le filet
+// Mesuré au banc (boot-bank, master, écran Lage, 120 MA, carte prod 948 clés) : un tour visible invalide les racines des
+// tables et fait repartir 21 requêtes en 6 vagues (1,5 s à 100 ms l'aller-retour) ; sans chat:bilanz=server, 42. Le filet
 // fait ce tour toutes les 2 minutes ; le retour au premier plan le refait À CHAQUE FOIS, même après deux secondes passées
 // dans une autre fenêtre, un autre onglet, l'appareil photo ou le sélecteur de fichiers.
 // Clé allumée : un retour au premier plan moins de `SICHTBAR_RUHE_MS` (60 s) après la dernière invalidation des racines

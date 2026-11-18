@@ -99,7 +99,7 @@ const gleich = (x, y) => JSON.stringify(x) === JSON.stringify(y);
 export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
   let kontoId = null;
   const stand = {};          // art → dernier `stand` lu ou écrit
-  const kette = {};          // art → la promesse en vol (les écritures s'enchaînent)
+  const kette = {}; const synchron = {};   // kette : art → la promesse en vol (les écritures s'enchaînent) · synchron (18.11 lenteur) : art → la liste (JSON) alignée avec le compte au dernier passage
 
   const lokalLesen = (key) => { try { return lokal.getItem(key); } catch { return undefined; } };
 
@@ -118,7 +118,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
       const lokalListe = parse(lokalLesen(lk));
       if (lokalListe === null) return false;          // illisible : on n'écrase rien
       let server;
-      if (stand[art] == null || versuch > 0) server = await serverLesen(art);
+      if (stand[art] == null || versuch > 0 || JSON.stringify(lokalListe) === synchron[art]) server = await serverLesen(art);   // 18.11 lenteur (M3.lent) : rien de changé sur l'appareil depuis le dernier passage → on LIT le compte au lieu de le RÉÉCRIRE (avant : chaque rechargement espacé de 60 s réécrivait les deux listes, écriture inutile et `stand` qui monte pour rien) ; un changement d'un autre appareil se voit à la lecture, comme au premier passage
       else server = null;
       const basis = server === null ? lokalListe : server;
       const neu = listenVereinen(art, lokalListe, basis);
@@ -135,7 +135,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
         try { lokal.setItem(lk, JSON.stringify(neu)); } catch { return false; }
         melden();
       }
-      return true;
+      synchron[art] = JSON.stringify(neu); return true;
     }
     return false;
   }
@@ -168,7 +168,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
   async function laden() {
     const id = await konto();
     if (!id) return false;
-    if (kontoId !== id) { kontoId = id; for (const k of Object.keys(stand)) delete stand[k]; }
+    if (kontoId !== id) { kontoId = id; for (const k of Object.keys(stand)) delete stand[k]; for (const k of Object.keys(synchron)) delete synchron[k]; }
     erbeUebernehmen();
     const r = await Promise.all(Object.keys(KONTO_LISTEN).map(anstellen));
     return r.every(Boolean);
