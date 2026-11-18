@@ -2526,6 +2526,36 @@
    "quoi": "lohn:feiertag_alteditor_kalender_1117 : au 1er clic + Feiertag réel en prod, relire l année (calendrier + jour, sans doublon) ; écart → AUS",
    "qui": "M6",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "DETTE-LIENS5",
+   "phase": "Nuit 17.11",
+   "quoi": "Banc liens-format ⑤ rouge (NOMS-3g 165057080d) : dette nommée, sans code d app ; ligne de classement M5/DIAG à poser dans hf/1129c",
+   "qui": "ASM",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "DETTE-SEITENABD",
+   "phase": "Nuit 17.11",
+   "quoi": "Banc seiten-abdeckung rouge depuis hf/1127 (en prod) : registre de l écran couverture Master non dérivé ; aucune donnée touchée ; remède ERZEUGEN=1 dans la chaîne de hf/1129c",
+   "qui": "ASM",
+   "controle": "CTRL"
   }
  ]
 }
