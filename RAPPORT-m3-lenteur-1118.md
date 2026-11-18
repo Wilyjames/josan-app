@@ -85,3 +85,16 @@ Un fil avec 10 photos de prod = 15 à 29 Mo retéléchargés à chaque retour su
 - eslint propre sur les fichiers touchés (l'erreur react-refresh de MaterialMaBereich.jsx l.744 existe sur la base).
 - Gain attendu en prod, allumé : octets des pièces × (montages − 1) ; à chiffrer par M6 (nombre de messages avec pièce
   dans les fils actifs) puis à mesurer AN/AUS au staging avec des pièces de taille prod.
+
+### Lot 2 (même clé `perf:datei_ansicht_merken`) — les autres pièces lues entières au montage
+Six fichiers, une ligne remplacée chacun (+ l'import), aucun numéro de ligne décalé : bulle audio (AudioBlase.jsx,
+KommAudio.jsx), photo de l'Ablageort (MaterialBlattFoto.jsx), photo de contrôle de la Rückgabe (MaterialVerfolgung.jsx),
+vignette d'un Mangel (KontrolleErfassung.jsx), vignette du Baustellen-Postfach (BaustellenPostfach.jsx).
+Laissés tels quels, exprès : la Vorschau du LN-Postfach (pièce d'une décision) et tous les clics « öffnen ».
+Preuves : banc lenteur-1118 10/10 (cas ⑩ étendu) ; 154 bancs voisins → 2 467 verts, 2 rouges DÉJÀ rouges sur 0083a3cfb2
+intacte (parcours-016 / preuves-1111 `postfach-start-kw` ③ : dépendent de la date du jour) ; eslint propre.
+
+### Écarté par mesure (18.11)
+- Volume du plan : `allEinsaetze` sur 19 semaines = 0,7 ms (65 kB), 3,2 ms (257 kB), 5,5 ms (769 kB) ; prod = 96 kB.
+- Invalidation « globale toutes les 15 s » : App.jsx:1796 n'est prise que pour `tout` ; le tic des 2 min et
+  visibilitychange passent par versionsTout (clés changées seulement ; passe complète toutes les 30 min).
