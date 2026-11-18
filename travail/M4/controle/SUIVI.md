@@ -2392,3 +2392,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 05:21Z · Tri du balayage CLES-NON-ALLUMEES : voir journal-allumage/TRI-BALAYAGE-0521-CTRL.md (lot A 942 e549faf33543 ; lot B 6 cartes ; lot C à M5 ; zf_mineurs + responsive_gesamt restent aus).
 
 - 05:26Z · Ordre propriétaire 05:23:53Z (DECISIONS l.1408) « Tu les allumes tous now en hotfix ». cmp CTRL : np-0513 (05:24:11Z) = 929 931bfb6d0aae IDENTIQUE ; lotA-0520 (05:25:15Z) = 942 e549faf33543 IDENTIQUE. **Réf. prod = 942 e549faf33543.** Écart noté : lot A allumé AVANT sa R9, sur ordre direct du propriétaire (affichage seul) ; R9 en cours, défaut = fix forward. Lot B après le geste d'écriture 2× ; lot C après OUI M5. Cartes lot B toujours valides (base 942).
+
+- 05:34Z · PROJ a3ba33cf97 (blattWeitere, en-tête Sperrsignale sur 2 lignes au lieu de « … ») : CONFORME. 1 commit, auteur/committer PROJEKTIERUNG, 0 trailer, 0 clé, client seul (PDF). Cherry-pick sur f42b sans conflit ; module projektierung 90 fichiers 1826 verts. Pour hf/1129d avec le CSS DIAG (à juger).
+- Lenteur prod depuis ~05:25Z (kv_zeilen_lesen ×3 selon M6) : R9 mesure lot A an/aus au staging. RECO CTRL : dichotomie (7 clés aus / 6 an, puis moitié) ; règle : la clé fautive à aus tout de suite, carte CTRL neuve, cmp.
