@@ -679,3 +679,9 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 ## 2026-11-18 00:21Z · CTRL · deux rouges de banc (sans code d'app) — dettes nommées, payées en hf/1129c
 - **liens-format ⑤** : né dans hf/1129a (165057080d NOMS-3g). Rouge sur aca7 et 1b38, vert sur 1a67. Il manque une ligne de classement (M5). Non bloquant pour 1129b, à condition que le global de 1b38 ne montre aucun autre rouge neuf.
 - **seiten-abdeckung** (« le registre est écrit… ») : né dans hf/1127 (vert sur 3cb9, rouge sur c046/6de3/aca7/1b38) — **en prod depuis hf/1127 sans être vu** (mes globaux ne jouaient pas ce banc ; la passe App.jsx 6de3 l'a trouvé, paquet 6). src/diagnose/seiten-abdeckung.json n'est plus dérivé de ses preuves. Remède : régénérer avec ERZEUGEN=1 dans la chaîne de 1129c. Effet : seulement l'écran de couverture du Master, aucun effet sur les données.
+
+## 2026-11-18 00:27Z · CTRL · DETTE-P90-RPC — renommer un MA en équipe (défaut déjà en prod)
+- R9 (b) staging sur aca7 : ÉCHEC. Après un renommage, la cellule du plan garde l'ancien nom, wa_ohne ne suit pas, et wa est copié au lieu d'être déplacé.
+- Lu dans App.jsx:3050 (aca7). Le serveur passe d'abord (umbenennenAmServer → RPC mitarbeiter_umbenennen). imClient n'est que le repli, quand le serveur rend null (démo ou hors ligne). P90 ne change que ce repli. Le R9 a donc joué la RPC, qui est identique en prod (md5 f554d280…). Ce n'est pas une régression de hf/1129. P90 n'est ni prouvé ni démenti par ce R9.
+- Décision CTRL, d'accord avec M6 : ne bloque pas 1129b. DIAG regarde d'abord la base APRÈS la RPC, pour savoir si c'est la RPC elle-même ou seulement l'affichage (frischLesen). Correction + banc dans 1129c/d.
+- En attendant : ne renommer aucun MA en prod. M6 le dit au propriétaire.
