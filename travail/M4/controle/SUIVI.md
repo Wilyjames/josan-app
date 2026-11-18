@@ -2347,3 +2347,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  puis, après OUI M5 écrit : +uez_wochentag_sperre → b3-alle-FA-uezW 925 8fd37d3e89cc → +uez_editor_sperre → b3-alle-FA-uezW-uezE 925 174125a9a3d4
  sans FA : b3-alle-uezW 924 3d0f34c79d0a → b3-alle-uezW-uezE 924 5af9f7fdb194
  monat_liste_lueckenlos reste aus (question propriétaire 8q65).
+
+- 04:21Z · cmp CTRL : pose 8d8f (HF1129B3-prod-apres) = 923 2268c97b653b INCHANGÉE ; B3-alle (team:alle_testkonto_hinweis) = 924 e9cbb0e18b62 IDENTIQUE. **Réf. prod = 924 e9cbb0e18b62.** R9 réelle : ÜZ éditeur PASS, chevron PASS, Alle PASS ; LN premium (b) = relevé APRÈS (premier vrai login MA Sakra).
+- FA : OUI écrit CTRL pour la carte 925 44ac0f2ef00c. R9 A PASS 1280 + 390. Cas B (2e compte) = relevé APRÈS : le code garde la clé par compte (pj:fa1:telefon:<adresse en minuscules>), sans adresse rien n'est lu ni écrit ; les bancs FA couvrent deux comptes.
