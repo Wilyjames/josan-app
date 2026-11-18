@@ -2586,6 +2586,21 @@
    "quoi": "ln:pflicht_liste_typ = an en prod (R9 k2 PASS sur staging 1b38)",
    "qui": "M6",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "00:45Z",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "DOKKOMMANDO",
+   "phase": "Nuit 17.11",
+   "quoi": "dokument:nachfuehren_auf_kommando = an en prod (R9 lot3 c PASS)",
+   "qui": "M6",
+   "controle": "CTRL"
   }
  ]
 }

@@ -1,0 +1,8 @@
+DOKKOMMANDO prod — M6 — 18.11.2026
+Clé : dokument:nachfuehren_auf_kommando = an (seule)
+Décision : propriétaire 17.11 18:15Z « Non, tout sur commande ». OK écrit CTRL 00:46Z.
+Preuve R9 : r9-lot3 (c) PASS sur staging 1b38179e1e — changement du plan sans écriture, Postfach « Plan geändert », 1 clic = 1 version neuve, 0 DELETE ; err24 staging 0
+Carte avant : 899 · sha256 dc4ec4702537
+Allumage : 2026-11-18T00:45:56Z
+Carte après : 900 clés · md5 94d26197917c · sha256 25598922b5c7 = attendu CTRL IDENTIQUE
+0 DELETE. err24 +15 : à venir (~01:01Z).
