@@ -1430,3 +1430,8 @@ Conséquence : B3-02 fuhrpark:aktueller_ma_schreiben, B3-03 verlauf:akteur_ma_id
 ## 2026-11-18 08:44Z — Comptes de test : M6 les crée lui-même
 Propriétaire : « tu as accès au staging, tu as les comptes… même de la production… fais tout ça toi-même et allume » (B3-02 fuhrpark:aktueller_ma_schreiben, B3-03 verlauf:akteur_ma_id, B3-04 arbeitsunfall:foto, B3-05 chat:teamchat_id_drossel).
 Décision M6 : R9 crée au STAGING seulement des personnes et comptes INVENTÉS (VT-R9 Testmitarbeiter, r9-ma-1118, r9-buero-1118, groupe Team R9 seul) ; aucun compte créé ni utilisé en prod ; chaque clé prouvée AN/AUS + écriture 2× + vitesse avant carte CTRL, puis allumage une par minute.
+
+## 2026-11-18 10:05Z — M5 (89mk) : droit lohn.ist_schritte_nachholen
+LOHN 607878b234 (istSchritte.js : rechtOderStandard(IST_SCHRITTE_RECHT="lohn.ist_schritte_nachholen", drole, ["lohn"])) : SÛR pour M5, comportement identique (droit absent du catalogue et de la table → standard ["lohn"]).
+Condition (b) de M5, inscrite ici : AUCUNE ligne app_rechte pour lohn.ist_schritte_nachholen et AUCUNE entrée rechte_katalog sans le OUI écrit de M5 et de paiea39-r (même élargissement que celui refusé pour 8974, 5cnv).
+Condition (a) : cas de banc neuf « ligne (chefin, lohn.ist_schritte_nachholen) dans la table » à ajouter par LOHN avant le candidat.
