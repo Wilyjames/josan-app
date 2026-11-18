@@ -735,3 +735,4 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 - 11:57Z · M6.FUHRPARK 295510a3fa : author et committer « Claude <noreply@anthropic.com> » (nom de modèle dans le commit). Pas d amend : on refait le même patch sur une nouvelle branche avec une identité @bus.
 - 12:15Z · clos : FUHRPARK 295510a3fa remplacé par a237047810 (même tree, identité @bus).
 - 13:29Z · CTRL : 08d40ade24 jugé CONFORME à 13:06Z alors que la migration 140000 qu'il réécrit était déjà posée au staging (12:26:38Z). Verdict corrigé en À REPRENDRE. Cause : seule la prod a été vérifiée, pas le staging.
+- 14:05Z · clos : 08d4 remplacé par 76b616dab0 (140000 rendue octet pour octet, R-a dans la migration neuve 140500).

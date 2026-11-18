@@ -2674,3 +2674,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Harnais d'écran LOHN 77d51f2f19 (sur b4ef, scripts/recette seul, 0 code d'app, 0 trailer) : CONFORME. CTRL l'a rejoué en local (127.0.0.1, VITE_SUPABASE_* vidées, sortie hors dépôt) : exit 0, 0 rouge aux 4 cas (aus/an à 390 et 1280). L'écriture est sans perte (correction du collègue, tiers et texte Lohn intacts). Contre-preuve --ohne-fix : exit 1, 6 rouges (texte Lohn et tiers dans la réponse, texte RECETTE affiché). CTRL a regardé an-390 : forme réduite (« Sonstiges — unbekannt »), aucun texte ni nom d'auteur.
    Hors sujet : les boutons grisés sont ceux de ze:sakra_rolle_knoepfe_aus, AUS ; 1d6c les masquera.
 - 14:02Z · LOHN 87a0116f0d (sur 77d5, branche zeitbefunde) : CONFORME. Seul le banc change (3 lignes), pour R-z1 : person d'équipe avec maId, kv et telefon fictifs ; la forme réduite rend {name} seulement. Banc CTRL 10/10. md5 de 150000 = bda757016af7, inchangé (figée, OK). 0 trailer. C'est la tête de la branche ; on attend 150100 (vitesse).
+- 14:05Z · LOHN 76b616dab0 (garde mois clos, sur 8af0fb5f49 → 08d4 → 6904) : CONFORME. C'est la tête pour le train : elle remplace 08d4. 0 trailer, auteur LOHN @bus.
+   - 140000 = md5 2410fc1ec276 : octet pour octet comme 6904, posée au staging, conforme au registre.
+   - La migration NEUVE 20261118140500 (create or replace de lohn_monat_zuweisung_garde) est identique à la fonction de 6904, moins la seule ligne pg_trigger_depth (diff CTRL). Elle ne fait aucun DELETE et refait seulement le revoke d'avant.
+   - Banc CTRL monat-zu : 17/17 vert. Sans 140500, 3/17 rouges (R-a) : le banc mord.
+   - R-c est au banc (zuweisung déplacée qui entre dans un mois clos ou en sort → 42501).
+   Clos : l'écart d'identité 08d4 (ECARTS).
+   Pour la prod : le R9 au staging sur 76b6 (140500 en plus de 140000 déjà là) avec les cas 1 à 5, l'absence approuvée sur un mois clos, le refus vu à l'écran, la Wechselwoche, la VITESSE ; le OUI de M3 et de M3.paie ; les voisins verts.
