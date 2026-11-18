@@ -1,0 +1,3 @@
+GARDE MOIS CLOS 1118, M6
+14:05:33Z : migration 20261118140500 (LOHN 76b616dab0, md5 de fichier 5decdaa9439d) jouée au STAGING en SQL direct. 140000 y reste = 69043e5814 (md5 2410fc1ec276). Après la pose : lohn_monat_zuweisung_garde sans pg_trigger_depth (relue : staging-lohn_monat_zuweisung_garde-apres-140500.sql), 4 triggers trg_17_lohn_monat_*, clé absente. Hors schema_migrations (registre).
+R9-C relancé (SQL seul) : cas 1–5, R-a, R-c, Wechselwoche, vitesse. Écran : harnais LOHN à venir. PROD : rien.
