@@ -1581,9 +1581,9 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
               </span>
             );
           })}
-          <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-gesehen"
+          {!rolleAus && <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-gesehen"
             disabled={!!blickSperre || laeuft} title={blickSperre}
-            onClick={() => onGesehen && onGesehen(z)}>{tt("Gesehen")}</button>
+            onClick={() => onGesehen && onGesehen(z)}>{tt("Gesehen")}</button>}
         </div>
       ) : null}
 
@@ -1672,7 +1672,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
               {tt("Nachtrag")}
             </button>
           ) : null}
-          {abr ? (
+          {abr && !rolleAus ? (
             <button type="button" className="btn-danger ze-mini" data-anker="ze-abr-zurueck"
               disabled={!!sperre || laeuft} title={sperre}
               onClick={() => onAbrechnungZurueck && onAbrechnungZurueck(z)}>
