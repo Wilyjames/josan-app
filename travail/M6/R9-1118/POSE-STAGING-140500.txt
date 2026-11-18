@@ -3,3 +3,5 @@ GARDE MOIS CLOS 1118, M6
 R9-C relancé (SQL seul) : cas 1–5, R-a, R-c, Wechselwoche, vitesse. Écran : harnais LOHN à venir. PROD : rien.
 
 R9-C sur 76b6 (14:07:13Z et 14:07:30Z, SQL seul, transaction annulée) : cas 1–5, R-a (AN refus 42501, AUS pendeln), R-c (42501/42501/ok ; AUS ok), Wechselwoche (31.10 refusé, 01.11 passe) : tous PASS. Vitesse RPC +19,7 % puis +12,6 % ; Durchführung +6,2 % / +8,9 % : PASS. md5 conf2 6d9696436f9b, durchfuehrung c7e19fd0b3f9, monatsabschluesse d283c4195d53, monatsabschluss 770ff56dfc83 inchangés. Reste : écran (harnais LOHN), OUI M3 + M3.paie sur 76b6, voisins.
+
+15:33:18Z : migration 20261118140600 (LOHN cf82d43dca, md5 de fichier 6788a09fb7f3) jouée au STAGING en SQL direct : seulement dokumente_probe_wachen_angleichen(). Triggers sonde : 70 → 71 (le jumeau de trg_17_lohn_monat_conf2_ds). Clé absente.

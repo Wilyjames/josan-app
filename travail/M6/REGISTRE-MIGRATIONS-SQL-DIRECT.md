@@ -12,6 +12,7 @@ Relevé 13:35:29Z le 18.11. schema_migrations max = 20261116140100 en prod (1046
 | 20261118130000_hotfix_team_glocke_ziel_tab.sql | 163d9e69c262 | aucun |
 | 20261118140000 (staging seul, version 69043e5814) | 2410fc1ec276 | à relire |
 | 20261118140500 (staging seul, 76b616dab0, posée 14:05:33Z) | 5decdaa9439d | à relire |
+| 20261118140600 (staging seul, cf82d43dca, posée 15:33:18Z) | 6788a09fb7f3 | rejouable (perform seul) |
 | 20261118150100 (staging seul, 8a9b4c11e7, posée 14:16:54Z) | acce3ee963a0 | à relire |
 | 20261118150000 (staging seul, b4efe44abd) | bda757016af7 | à relire |
 
