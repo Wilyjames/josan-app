@@ -135,3 +135,11 @@ et un `stand` qui monte pour rien. Correctif : liste inchangée sur l'appareil d
 (un changement d'ailleurs se voit à la lecture) ; une saisie locale part toujours tout de suite.
 Avant / après (banc `src/__tests__/lenteur-1118/smart-konto-liest-statt-schreibt.test.js`) : 3 rechargements au repos =
 6 écritures (rouge sur 0083a3cfb2) → 0 écriture, 6 lectures (vert). Bancs SMART existants : 5 fichiers verts (dont PGlite).
+
+## Lot 6 — la liste de documents entière ne redescend plus à chaque démarrage
+
+- Cause : quand le serveur répond « ganz = true, zug = null » (le cas de la prod, mesure M6), rien n'était gardé sur l'appareil ; chaque démarrage à froid rappelait la porte et recevait la liste entière (2,2 Mo en prod).
+- Correctif : la réponse entière est gardée sur l'appareil, par compte (`kopfBasisGeraet.js` : `kopfGanzLaden` / `kopfGanzMerken`). Au démarrage, `kopfStand.js` lit la tête de la ligne (`sKopf`, quelques octets) : même version ET même heure → la copie sert, aucun appel de la porte. Sinon la porte, comme avant.
+- Sans clé : la réponse est une fonction pure de la ligne (migration 20261103171000) ; même version + même heure = même réponse. Autre compte, tête illisible, copie de plus de trois jours, sortie : jamais la copie.
+- Banc : `src/__tests__/lenteur-1118/koepfe-ganz-geraet.test.js` (10 cas) + les 9 bancs existants des têtes : 117 tests verts.
+- Mesure locale (banc) : rechargement, ligne inchangée → 0 appel de la porte au lieu de 1. Gain réel en prod : à mesurer par M6 au staging.
