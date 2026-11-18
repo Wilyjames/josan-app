@@ -2751,3 +2751,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    - 1xmo, 5nri, xz5k : OUI staging 76b6, suspension levée. Prod après le refus vu à l'écran, une demande qui reste offen, les voisins.
    - hsyn, 6468, jt5e : OUI zeitbefunde 150100. M3.paie OK, préfiltre sans faux négatif, mut 6/6. Mesure prod à la place de la mesure à froid : ≤ 88 ms, sinon AUS.
    → Pour zeitbefunde, les conditions (1) M3.paie et (c) M3 sont REMPLIES. Il reste les voisins de LOHN sur 8a9b, puis la pose prod aux conditions (3) et (4) et à celles de 14:23Z.
+- 14:52Z · LOHN 11983ef8da (zeitbefunde, sur 8a9b) : CONFORME. C'est la tête de (B). Seuls 2 bancs voisins changent (3 lignes), 0 code, 0 migration, 0 trailer.
+   - s-flotte-03 : le monde « ohne 429410 » exclut aussi 150000 et 150100. C'est juste : 150000 greffe le corps de 429410 et refuse de passer sans lui (RAISE voulu). 429410 est d'ailleurs en prod (avant la limite de schema_migrations).
+   - w4-reihenfolge : NACH_32 reçoit « 20261118150 », comme l'ordre de prod.
+   Banc CTRL : les 2 voisins + sakra-zeitbefunde (server et tempo) = 4 fichiers, 22/22 vert. Ce n'est pas un affaiblissement : la règle testée reste la même, seul le décor « sans 429410 » écarte ce qui en dépend.
+   → La condition « voisins verts » pour zeitbefunde est REMPLIE. La pose prod est permise avec la carte 958 90eb9b03b394, aux conditions (3) et (4) et à celles de 14:23Z (temps et tailles seulement, taille de la réponse MA en baisse, ≤ 88 ms).
+   Correction : mon message à M6 de 14:43:57Z portait « 14:40Z ».
