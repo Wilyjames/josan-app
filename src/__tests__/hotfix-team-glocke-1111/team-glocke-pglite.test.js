@@ -12,6 +12,9 @@ import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
 
 export const HOTFIX = "20261111430100_hotfix_team_glocke.sql";
+// 18.11.2026 : HF-GLOCKE-ALLE (20261118100000) réécrit team_alle_glocke_nach, la cloche « Alle » de 430100 ;
+// le constat « sans le hotfix » doit donc retirer aussi sa suite, sinon la cloche revient par elle.
+export const SUITE = "20261118100000_hotfix_team_alle_glocke_intern.sql";
 const id = (n) => KONTEN[n].sub;
 const schalter = (db, an) => db.query(
   "insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value",
@@ -32,7 +35,7 @@ async function welt({ ohne = [] } = {}) {
 describe("constat : sans 430100 un message de groupe Team ou d'Alle ne sonne chez personne", () => {
   it("rouge avant (la cause du hotfix)", async () => {
     expect(migrationsListe()).toContain(HOTFIX);
-    const { db, rpc, g } = await welt({ ohne: [HOTFIX] });
+    const { db, rpc, g } = await welt({ ohne: [HOTFIX, ...(migrationsListe().includes(SUITE) ? [SUITE] : [])] });
     try {
       await rpc("tom", "select public.team_gruppe_senden($1, 'grp-vorher-1', 'Hallo', false)", [g]);
       await rpc("anna", "select public.team_alle_senden('alle-vorher-1', 'Moin')");
