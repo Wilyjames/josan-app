@@ -29,6 +29,22 @@ describe("ÜZ · une règle de jour sur les sept jours ne paie plus", () => {
     expect(uezWochentagRegel({ ...FALSCH, tage: [0, 1, 2, 3, 4, 5] })).toBe(false);
     expect(uezWochentagRegel({ ...FALSCH, name: "Schmutzzulage" })).toBe(false);
   });
+  it("le motif est PRÉCIS (M5, 18.11) : Überstund…, Ueberstund…, Überstd., ÜZ, UEZ — jamais Übernachtung ni Übung", () => {
+    const tag = (name) => uezWochentagRegel({ ...FALSCH, name });
+    expect(["Überstundenzuschlag", "ueberstunden", "Überstd. 25 %", "ÜZ", "UEZ-Zuschlag"].map(tag)).toEqual([true, true, true, true, true]);
+    expect(["Übernachtung", "Übernachtungszuschlag", "Übung", "Ü-Zuschlag", "UEZA", "Üz2"].map(tag)).toEqual([false, false, false, false, false, false]);
+  });
+  it("AN : une règle « Übernachtungszuschlag » de jour sur Mo–So reste PAYÉE, comme en AUS", () => {
+    const NACHT = { id: "t-ub", name: "Übernachtungszuschlag", typ: "tag", tage: [0, 1, 2, 3, 4, 5, 6], proz: 10, aktiv: true, gueltigAb: AB, lohnart: 8120 };
+    const h = () => {
+      const r = berechneLohnMonat({ einsaetze: [schicht(new Date(2026, 10, 4), "07:00", "15:30")], sd: welt([SO, NACHT, RICHTIG]), konfig: { nurBestaetigt: false }, monat: "2026-11" });
+      return ((r.rows[0].zuschlaege || {})["Übernachtungszuschlag"] || {}).h || 0;
+    };
+    const aus = h();
+    an();
+    expect(aus).toBe(8);
+    expect(h()).toBe(aus);
+  });
   it("AUS (défaut) : comme aujourd'hui — la règle fausse paie 8 h d'ÜZ sur un jour ordinaire de 8 h", () => {
     expect(uez([SO, FALSCH, RICHTIG], "07:00", "15:30")).toBe(8);
     expect(uez([SO, FALSCH], "07:00", "15:30")).toBe(8);

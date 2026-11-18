@@ -1028,7 +1028,7 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
 //  Stammdaten-Zeile `lnAbgleichRegeln` : eine danach gelöschte Version kommt nicht wieder.
 // ============================================================
 export const LN_ZUSCHLAG_IDS=Object.freeze({nacht:"ln-z-nacht",sonntag:"ln-z-so",feiertag:"ln-z-fei",uez:"ln-z-uez"});
-export const LN_ZUSCHLAG_MARKE="eingespielt"; export const LN_VERSIONEN_UEZ_SCHUTZ_SCHALTER="lohn:ln_versionen_uez_schutz_1117"; export const UEZ_WOCHENTAG_SPERRE_SCHALTER="lohn:uez_wochentag_sperre_1118"; export const uezWochentagRegel=(r)=>!!r&&r.typ==="tag"&&/^\s*(Ü|UEZ|UEBERSTUND)/i.test(String(r.name||""))&&Array.isArray(r.tage)&&[0,1,2,3,4,5,6].every((d)=>r.tage.map(Number).includes(d));
+export const LN_ZUSCHLAG_MARKE="eingespielt"; export const LN_VERSIONEN_UEZ_SCHUTZ_SCHALTER="lohn:ln_versionen_uez_schutz_1117"; export const UEZ_WOCHENTAG_SPERRE_SCHALTER="lohn:uez_wochentag_sperre_1118"; export const UEZ_NAME_GENAU=/^\s*(?:(?:Ü|UE)BERST(?:UND|D)|(?:ÜZ|UEZ)(?![A-ZÄÖÜß0-9]))/i; export const uezWochentagRegel=(r)=>!!r&&r.typ==="tag"&&UEZ_NAME_GENAU.test(String(r.name||""))&&Array.isArray(r.tage)&&[0,1,2,3,4,5,6].every((d)=>r.tage.map(Number).includes(d));
 const lnZuschlagFlag=(sd)=>(sd&&sd.lnAbgleichRegeln?{lnAbgleichRegeln:sd.lnAbgleichRegeln}:{});   // nur was gespeichert ist : normSd erfindet keinen Schlüssel (sonst schreibt die nächste Fiche den Lohnteil, K3-KOLL-LOHN)
 export function lnZuschlagVersionen(regeln,sd){
   const alle=Array.isArray(regeln)?regeln.slice():[];

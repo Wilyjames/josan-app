@@ -41,6 +41,12 @@ describe("Éditeur des Zuschläge · une ÜZ « Wochentag Mo–So » ne se rend 
     expect(uezAktivGesperrt({ ...FALSCH, aktiv: true })).toBe(false);
     expect(uezAktivGesperrt(SO)).toBe(false);
   });
+  it("AN : une règle « Übernachtung » de jour sur Mo–So reste libre (motif précis, M5 18.11)", () => {
+    an();
+    const ub = { ...FALSCH, name: "Übernachtungszuschlag" };
+    expect(uezEditorVerweigert(ub, { ...ub, aktiv: true })).toBe(false);
+    expect(uezAktivGesperrt(ub)).toBe(false);
+  });
   it("AN : le changement est enregistré DÉCOCHÉ, sans refus (aucune saisie ne crie, Wortlaut 249) ; AUS ou rien à désamorcer = le même objet", () => {
     const sechs = { ...FALSCH, aktiv: true, tage: [0, 1, 2, 3, 4, 5] }, sieben = { ...sechs, tage: [0, 1, 2, 3, 4, 5, 6] };
     expect(uezEditorEntschaerfen(sechs, sieben)).toBe(sieben);

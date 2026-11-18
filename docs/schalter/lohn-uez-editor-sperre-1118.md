@@ -10,3 +10,5 @@ Lu par `uezEditorVerweigert` et `uezAktivGesperrt` (src/modules/lohn/uezEditorSp
 
 Compagnon côté calcul : `lohn:uez_wochentag_sperre_1118` (le moteur ne paie jamais une telle règle).
 Retour en arrière : supprimer l'entrée.
+
+**Motif précis (18.11.2026, M5)** : une règle est une « ÜZ Wochentag » seulement si son nom commence par Überstund / Ueberstund / Überstd, ou par ÜZ / UEZ en mot entier (`UEZ_NAME_GENAU`, src/lib/lohn.js), avec le type « Tag » et les sept jours. « Übernachtung », « Übung » et les autres noms en Ü ne sont jamais pris : une règle « Übernachtungszuschlag » Tag Mo–So reste payée, clé allumée (banc). Le premier motif `/^(Ü|UEZ|UEBERSTUND)/` les prenait ; la clé a été remise à AUS en prod le 18.11 à 03:54:23Z pour cette raison.

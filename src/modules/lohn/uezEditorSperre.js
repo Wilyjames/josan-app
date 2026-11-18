@@ -9,7 +9,7 @@
 //  Schalter lohn:uez_editor_sperre_1118 (app_config.read_from = "an") ; AUS = l'éditeur d'aujourd'hui.
 // ============================================================
 import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
-import { uezAlsWochentag } from "./zuschlagSaetze.js";
+import { uezWochentagRegel as uezAlsWochentag } from "../../lib/lohn.js";   // 18.11.2026 (M5) : le motif PRÉCIS — Überstund…/ÜZ/UEZ, jamais « Übernachtung »
 
 export const UEZ_EDITOR_SPERRE_SCHALTER = "lohn:uez_editor_sperre_1118";
 export const UEZ_EDITOR_SPERRE_TEXT = "Überstunden gelten erst nach der Tagesreferenz (8 h). Eine ÜZ-Regel „Wochentag Mo–So“ zahlt auf jede Stunde und wird nicht aktiv gesetzt — bitte „In ÜZ nach 8 h umwandeln“ verwenden.";

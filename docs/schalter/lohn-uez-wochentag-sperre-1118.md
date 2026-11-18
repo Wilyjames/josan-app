@@ -12,3 +12,5 @@ Constat (18.11.2026, lecture seule en prod) : une règle « Überstundenzuschlag
 
 L'éditeur continue d'afficher la règle et l'avertissement « ÜZ gilt erst nach 8 h — umwandeln » ; la supprimer reste le geste du propriétaire (« × » au bout de la ligne).
 Retour en arrière : supprimer l'entrée.
+
+**Motif précis (18.11.2026, M5)** : une règle est une « ÜZ Wochentag » seulement si son nom commence par Überstund / Ueberstund / Überstd, ou par ÜZ / UEZ en mot entier (`UEZ_NAME_GENAU`, src/lib/lohn.js), avec le type « Tag » et les sept jours. « Übernachtung », « Übung » et les autres noms en Ü ne sont jamais pris : une règle « Übernachtungszuschlag » Tag Mo–So reste payée, clé allumée (banc). Le premier motif `/^(Ü|UEZ|UEBERSTUND)/` les prenait ; la clé a été remise à AUS en prod le 18.11 à 03:54:23Z pour cette raison.
