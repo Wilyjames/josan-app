@@ -8,3 +8,4 @@ clés : en attente de l'ordre CTRL 01 FA (R9 3) → 02 → 03 → 04
 B2-02 03:43:42Z lohn:monat_liste_lueckenlos_1118 r=[{"key":"read_from"}] | production read_from : 921 clés · md5 9061555e2e85 | IDENTIQUE
 B2-03 03:44:46Z lohn:uez_wochentag_sperre_1118 r=[{"key":"read_from"}] | production read_from : 922 clés · md5 99e7fdac5830 | IDENTIQUE
 B2-04 03:45:50Z ui:kaskade_leiste_kompakt r=[{"key":"read_from"}] | production read_from : 923 clés · md5 7faa6a1b0392 | IDENTIQUE
+RETOUR 03:54:23Z lohn:uez_wochentag_sperre_1118=aus, lohn:monat_liste_lueckenlos_1118=aus (M5 NON relayé par CTRL i784 : motif Ü trop large / mois vide exportable) | 923 clés md5 2268c97b653b | diff vs carte CTRL RETOUR (921) = exactement ces 2 clés en « aus » au lieu d'absentes (règle : jamais supprimer, mettre aus)
