@@ -1404,3 +1404,6 @@ Leçon : glocke:team_alle (cloche serveur) cassait chaque envoi « Alle » au 2e
 
 ## 18.11 05:08:05Z — ordre du propriétaire : barre des mois sans trou
 Question M6 : « veux-tu pouvoir ouvrir et exporter un mois passé vide, par exemple octobre ? » Réponse : « Oui ca serait top ». → lohn:monat_liste_lueckenlos_1118 à rallumer (carte CTRL, cmp). Rappel M5 : aucun export DATEV au cabinet avant la comparaison AN/AUS.
+
+## 18.11 05:23:53Z — ordre du propriétaire : « Tu les allumes tous now en hotfix. Tu traites également ce CSS en hotfix »
+(capture : fiche de service MA, boutons anwesend/abwesend qui se chevauchent, carte coupée en bas.) Application : np + lot A (affichage seul) allumés tout de suite, cartes CTRL ; lot B après le geste d'écriture 2× (risque de données) ; lot C après le OUI M5. CSS → DIAG hotfix.
