@@ -2339,3 +2339,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 03:56Z · cmp CTRL : RETOUR posé par M6 03:54:23Z = 923 (2 clés « aus », règle maison : on n'efface pas). Ma carte refaite prod-attendu-RETOUR-aus-923-CTRL.json : IDENTIQUE (sha 18aaf9072957→ b061686042c5, md5 2268c97b653b). Mes cartes RETOUR « sans clé » retirées. **Réf. prod = 923 b061686042c5 (md5 2268c97b653b).** Cartes b3 :
  team:alle_testkonto_hinweis → 924 6ed7e7560b26 (md5 e9cbb0e18b62)
  + projektierung:fa_telefon_merken → 925 959849999c8c (md5 44ac0f2ef00c), si R9 FA PASS
+
+- 04:08Z · hf/1129b3 = m6/lohn-uez-motif-precis-1118 @8d8f64c354 (ce35 + LOHN 48dd + 8d8f) : CONFORME. 0 trailer, auteur/committer LOHN. Motif UEZ_NAME_GENAU vérifié : Überstunden/überstd./ÜZ/UEZ-… oui ; Übernachtung/Uebernachtung/Übernachtungszuschlag/ÜZE non. Un seul motif (moteur, A3, zuschlagSaetze, éditeur). Toast : la lettre s'écrit, la règle est gardée décochée, UN toast au désamorçage (ref + effet), pas un par touche → conforme à Wortlaut 249. Bancs 8d8f : 12 fichiers ciblés 114 verts ; lohn-1117 + modules/lohn 366 fichiers 3400 verts.
+- Banc complet b3 (1474 fichiers, ce35) : rouges = team-glocke-pglite (né 20db, banc), seiten-abdeckung (dette nommée), pr-tl-c-01/02/03 (hérités 1b38, rouges aussi sur 1b38), v10.loi ③c (NÉ en ce35 : docs WORTLAUT-ABDECKUNG non regénéré après les mentions « Wortlaut 249 » ; doc seul, remède = node scripts/v10/loi/wortlaut-abdeckung.mjs à la chaîne 1129c). Aucun rouge d'app.
+- OK CTRL deploy prod 8d8f si R9 PASS (390 + 1280), migrations d'abord. Cartes (base 923 2268c97b653b, md5) :
+ b3-alle 924 e9cbb0e18b62 → b3-alle-FA 925 44ac0f2ef00c (si R9 FA PASS)
+ puis, après OUI M5 écrit : +uez_wochentag_sperre → b3-alle-FA-uezW 925 8fd37d3e89cc → +uez_editor_sperre → b3-alle-FA-uezW-uezE 925 174125a9a3d4
+ sans FA : b3-alle-uezW 924 3d0f34c79d0a → b3-alle-uezW-uezE 924 5af9f7fdb194
+ monat_liste_lueckenlos reste aus (question propriétaire 8q65).

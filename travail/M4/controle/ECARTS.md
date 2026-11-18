@@ -709,3 +709,7 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 - Remède : carte RETOUR 921 7dfdb81fbbd5 (= 923 sans les 2 clés). URGENT à M6, copie M5. Les 2 clés se rallument seulement après le remède M5 (motif étroit ÜZ|Überstund|UEZ|UEBERSTUND + toast) ou la réponse du propriétaire.
 - Banc : team-glocke-pglite « rouge avant » est vert depuis 20db (la migration HF-GLOCKE 20261118100000 redéfinit team_alle_glocke_nach ; le rejeu « sans 430100 » la garde). Défaut du banc, pas de l'app. À ré-ancrer pour 1129c (exclure aussi 20261118100000 du « avant »).
 - ASM : 8 commits 86ec..d37e avec committer « Claude » (aveu xfgj). Pas de réécriture ; corrigé pour b3/1129c.
+
+## 2026-11-18 04:08Z · CTRL · b3
+- v10.loi ③c rouge NÉ en ce358c6f07 : le document WORTLAUT-ABDECKUNG n'a pas été regénéré par la chaîne d'ASM (« chaîne 0 partout » annoncé). Doc seul. Remède à la chaîne 1129c.
+- 8d8f : le motif précis ne prend plus « Überst. » abrégé (sens sûr : moins de sperre). Le toast part au milieu de la frappe quand le nom atteint « ÜZ »/« Überstd » : une fois. Remarques, pas des défauts.
