@@ -191,3 +191,53 @@ Mets à jour `annuaire/M6.md` avec les nouvelles sessions.
 
 
 **Addendum LOHN 23:11Z** : les voisins de shjg sur 92d9be5c43 sont passés (exit 0 ; 276 fichiers, dont 273 passés et 3 ignorés). Il reste pour shjg : p015 sous lanceur-sur.sh, puis le RENDU. Les voisins du hotfix 150400 (7021d7f176) ne sont pas encore joués.
+
+## 10. ARTEFACTS (pages publiées, sur l'ANCIEN compte)
+
+Ces pages appartiennent à l'ancien compte. Le nouveau M6 les republie depuis SON compte et donne les nouveaux liens au propriétaire. Les anciens liens restent lisibles tant que l'ancien compte existe.
+
+| page | lien | contenu | comment la refaire |
+|---|---|---|---|
+| Plan de travail | https://claude.ai/artifact/K7h6Zwbe2QXU9bM78mn8nr | 185 étapes, état au 18.11 à 23:06Z | `python3 -I travail/M4/plan/suivi/page.py travail/M4/plan/suivi/ETAPES.json <sortie.html>`, puis publier |
+| Soll/Ist | https://claude.ai/artifact/2m4i9QzLtzS9LupiiUXc8K | clés allumées ou éteintes (dernière mise à jour : 16.11) | à régénérer depuis la carte prod (958 516c) |
+| Plan de nuit (2 versions) | https://claude.ai/artifact/VAjm4vahpNeKpELbU3sRCV et https://claude.ai/artifact/2T3EFhAnXDPiDV6xxUk4q9 | plan de la nuit du 17 au 18.11 | archive ; ne pas republier |
+
+## 11. HISTORIQUE (le passé, pour comprendre d'où on vient)
+
+- **14.11** : M6 démarre comme coordinateur, en 2e méthode de M4. Fenêtres créées : `annuaire/M6.md`, journal `travail/M6/SYNC.md`.
+- **16.11** : M4 passe toute la modération à M6 (`travail/M4/UEBERGABE-M6-VOLLSTAENDIG.md`, à lire aussi pour les procédures de vague). Vagues V1 à V6 du train 43, hotfix Plan senden (HF2), B3. Projektierung commence (ordre direct du propriétaire).
+- **17.11** : hotfix 1116/1117 (Projektierung en prod), train eslint, nuit 17.11 (paie : D6, B4, pause ; MA-CLES ; surveillance des clés Projektierung et Feiertag).
+- **18.11** :
+  - hf/1129g à 1129l en prod ;
+  - LM-01 (lohn:ln_versionen_marke_1117) allumée à 13:24Z ;
+  - UR, SK-01 et LM-01 maintenues AN par CTRL après la preuve de vitesse au staging ;
+  - FUHRPARK 1129k/l, puis fuhrpark:fahrzeug_akte allumée à 19:54Z ;
+  - fuite Zeitbefunde trouvée ; hotfix lecture 150000/150100/150200 prêt, mais la prod est BLOQUÉE par la permission ;
+  - garde mois clos prête, même blocage ;
+  - LOHN train suivant ;
+  - hotfix d'écriture d'équipe ;
+  - transfert.
+- **Décisions du propriétaire**, toutes datées : `travail/M4/plan/DECISIONS-PROPRIETAIRE.md`. Parmi elles :
+  - 05:33Z, la règle de preuve avant chaque clé ;
+  - « ne plus poser de questions » ;
+  - « ne plus archiver Projektierung sans ordre ».
+- **Contrôle CTRL**, tout l'historique des verdicts : `travail/M4/controle/SUIVI.md`.
+
+## 12. MES ERREURS DU 18.11 ET LEURS CORRECTIONS (à ne pas refaire)
+
+| erreur | effet | correction faite | règle depuis |
+|---|---|---|---|
+| Heures écrites sans `date -u` : « 13:56Z » pour 13:54, « 14:10Z » et « 14:09Z » (≈2 min d'avance), « 13:38Z » pour 13:35:52, « 14:18Z » estimée | journaux faux, CTRL a corrigé | chaque heure corrigée sur le bus ou auprès de CTRL/LOHN | une heure vient de `date -u` dans la MÊME commande |
+| Vitesse prod mesurée sur josan-app.pages.dev (page vide) : 0,266/0,320/0,154 s | mesures +5 sans valeur pour UR, SK-01 et LM-01 | déclaré à CTRL ; scripts passés sur josan-cockpit.de ; CTRL a maintenu AN avec la vitesse prouvée au staging | +5 sur josan-cockpit.de, accueil + bundle, avec l'index servi |
+| R9 bloqué au login r9-lohn (r9d-phase) | run perdu | tué, puis relancé compte par compte avec timeout 170 | un compte par run, avec timeout |
+| r9k-fz ouvrait le mauvais sous-onglet (TÜV) | mesure du mauvais écran | clic sur « Übergabe-Protokolle » corrigé | vérifier le titre de l'écran dans la capture |
+| +5 de 1129k sur 7 mesures : +23 % | fausse alerte | remesuré sur 15 : 0,203 s, en 2 paquets réseau | ≥ 15 mesures ; s'il y a 2 paquets, froid contre froid |
+| 1129k : rouge audit-knopf-ohne-grund (lot FUHRPARK, sous clé AUS) | aucun effet pour l'utilisateur | corrigé en avant par 1129l, sans retour arrière ; CTRL et ASM ajoutent audit-* au banc | banc avec audit-* à chaque hotfix |
+| Agent R9-D : écriture de 825 entrées hors transaction au staging, refusée par le garde-fou | test de volume impossible | remplacé par la mesure de la porte MA en prod, en lecture seule (acceptée par M3 et CTRL) | jamais contourner un refus |
+| SQL de migration en prod refusé par le garde-fou (15:06Z) | fuite Zeitbefunde encore ouverte | propriétaire informé, aucun contournement | attendre la permission du propriétaire |
+| prod-apres.json oublié pour 1129l | cmp de CTRL bloquée | poussé à 18:49Z | toujours pousser prod-apres.json + journal.txt |
+| Mauvais chemin de l'outil carte (outils/m4 dans le worktree) | une passe sans carte | relancé avec /home/user/bus/outils/m4/carte-md5.mjs | chemin absolu du bus |
+| Demande M3 dfga (hotfix d'écriture, 21:19Z) lue seulement à 22:55Z | 1 h 36 de retard sur un risque de paie réel | relayée à LOHN en priorité ; excuse à M3 | lire TOUTE la boîte à chaque passe |
+| ETAPES.json pas mis à jour du 18.11 03:53Z jusqu'à 23:05Z | plan faux toute la journée | phase « Journée 18.11 » ajoutée (15 étapes), page republiée | mettre à jour le plan à CHAQUE geste |
+| Übergabe : « lotMZ à refaire » alors que CTRL l'avait déjà refaite (lotMZ-1954-01, 010d8637276a) | information périmée | corrigé grâce à CTRL | demander à CTRL l'état des cartes avant d'écrire |
+| Script de surveillance du bus trop étroit (n'a pas vu la tranche 2 d'ASM) | attente inutile, témoin staging expiré | staging redéployé, tranche 2 reçue par message | filtrer large et lire les messages directs |
