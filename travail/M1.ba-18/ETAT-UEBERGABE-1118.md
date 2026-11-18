@@ -1,0 +1,9 @@
+# ETAT M1.ba-18 — Übergabe à M3 (18.11.2026)
+
+- Ce que je faisais : couloir Unterkunft (UK) + l'item VW-02, fenêtre M1.ba-18 ; écriture par le bus uniquement, dépôts de lignes dans travail/M4/lignes/T<train>/.
+- Arrêt : rien en cours, tout est poussé, aucun travail non commité. VW-02 clos sur m5/t41-vw02-1114 @c3f84a0426. UK-05/07/10 livrés sur m5/t41-uk05-07-10-1115b @872cc3865c (base b5361271a5), vérifiés et transmis à CTRL (INFO d70t). Inchangées : m5/t40-uk-01-1114 @60384d5ca6, m5/t41-c8-unterkunft-1114 @9b02e7da68, m5/t42-leerstand-1114 @636b59b9f5.
+- Derniers ids de bus : DEMANDE d'Übergabe 20261118T112809Z-M5-M1_ba-18-abcn (accusée), mon RENDU d'état 20261118T112917Z-M1_ba-18-M3-a4zj.
+- Reste à faire, dans l'ordre : (1) rien de ma part tant que M3 n'envoie pas d'item ; (2) si M3 veut la suite du couloir UK, repartir de m5/t41-uk05-07-10-1115b ; (3) sinon cette fenêtre peut être archivée.
+- Verdicts / réserves : ne PAS refaire UK-01, UK-06, UK-08 ni UK-11 (06, 08 et 11 sont déjà au 41) ; l'ancienne branche m5/t41-uk05-07-10-1115 @75ae1ac63f est abandonnée ; épingle ⑨ (sim5-t6u-cascade-16) remesurée à 2700 sur …1115b ; AV-16 jamais reposée, AV-23 reste en place ; medizinSicht.js appartient à a2-droits, sammler.js (ST-14) à C2a ; buecher/unterkunft.js reste à moi.
+- Bancs à relancer au besoin : env -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY -u VITE_SUPABASE_SERVICE_ROLE_KEY TZ=Europe/Berlin npx vitest run src/__tests__/n471-die-kontrolle-eines-dokuments-trug-keinen-namen.test.js et src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js (suites larges en arrière-plan, au-delà de 120 s).
+- Règles reprises : j'écris désormais à M3 ; pas de PR, pas de stash, pas de force-push, on ne touche pas à main ; staging avant prod ; aucune correction de paie par SQL.
