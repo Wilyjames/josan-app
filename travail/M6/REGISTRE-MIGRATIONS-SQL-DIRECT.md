@@ -1,0 +1,16 @@
+# Migrations posées hors db push (SQL direct) — registre M6
+Relevé 13:35:29Z le 18.11. schema_migrations max = 20261116140100 en prod (1046 lignes) ET au staging (1051). Toute migration plus récente ci-dessous a été jouée en SQL direct : un db push futur la REJOUERA.
+
+| fichier | md5 du fichier (sur 813d sauf mention) | non-rejouable suspect (lignes) |
+|---|---|---|
+| 20261117100000_a2_ln_versionen_marke_lohn.sql | 971a638f78fe | aucun |
+| 20261117110000_c15_e19_01_chat_abteilung_schreiben.sql | 355cf3dd6c22 | 47 = insert … on conflict (tuer) do nothing (rejouable, garde l'état scharf) ; 146 = create trigger précédé de drop trigger if exists l.145 (rejouable) → AUCUN |
+| 20261118090000_antraege_motiv_nur_entscheider.sql | 2b3b35a6920d | aucun |
+| 20261118100000_hotfix_team_alle_glocke_intern.sql | 793ac0af931b | aucun |
+| 20261118110000_hotfix_team_gruppe_glocke_intern.sql | a975e0d330d2 | aucun |
+| 20261118120000_hotfix_team_glocke_an_konto.sql | 54a5760aa1ec | aucun |
+| 20261118130000_hotfix_team_glocke_ziel_tab.sql | 163d9e69c262 | aucun |
+| 20261118140000 (staging seul, version 69043e5814) | 2410fc1ec276 | à relire |
+| 20261118150000 (staging seul, b4efe44abd) | bda757016af7 | à relire |
+
+Les « create trigger » sont rejouables seulement s'ils sont précédés d'un drop trigger if exists : à vérifier ligne par ligne. Les 7 de prod (100000 à 130000) : balayage automatique sans suspect restant (les deux lignes de c15 sont rejouables, relu à la main). Une relecture humaine complète de chaque fichier reste un ticket ASM avant le prochain db push. 140000 et 150000 : écrites rejouables d'après leur en-tête (create or replace, drop trigger if exists, motif compté avec marque pour les greffes) ; à vérifier par ASM au même ticket.
