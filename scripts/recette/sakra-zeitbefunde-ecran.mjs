@@ -116,7 +116,7 @@ const FIXTURE = {
 // ---------- ③ le vrai serveur, dans PGlite ----------
 //  --ohne-fix : le monde de 813d (la migration 20261118150000 sautée) — le harnais doit être ROUGE (contre-preuve).
 const OHNE_FIX = args.includes("--ohne-fix");
-const db = await basisAufbauen(OHNE_FIX ? { ohne: ["20261118150000_lohn_sakra_zeitbefunde_server.sql"] } : {});
+const db = await basisAufbauen(OHNE_FIX ? { ohne: ["20261118150000_lohn_sakra_zeitbefunde_server.sql", "20261118150100_lohn_sakra_zeitbefunde_tempo.sql"] } : {});
 const KONTO = "00000000-0000-4000-8000-0000000000e1";
 await db.query("insert into auth.users (id, email) values ($1, 'recette-ma13@example.test')", [KONTO]);
 await db.query("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'recette-ma13@example.test', 'mitarbeiter', 'ma-13', 'MA-13')", [KONTO]);

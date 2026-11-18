@@ -13,6 +13,7 @@ import { emptyBlock, packWeek } from "../../lib/woche.js";
 import { letzteAbrechnung } from "../../modules/zeitbefund/abrechnung.js";
 
 const MIG = "20261118150000_lohn_sakra_zeitbefunde_server.sql";
+const MIG2 = "20261118150100_lohn_sakra_zeitbefunde_tempo.sql";   // vitesse (R9-D) : absente du monde SANS
 const SCHALTER = "lohn:sakra_zeitbefunde_server_1118";
 const ROLLEN = [...DROLES, "ma"];
 const TAG = "16.11-22.11.26";
@@ -88,7 +89,7 @@ async function melden(db) {
 }
 
 beforeAll(async () => {
-  alt = await basisAufbauen({ ohne: [MIG] });
+  alt = await basisAufbauen({ ohne: [MIG, MIG2] });
   neu = await basisAufbauen();
   await decor(alt); await decor(neu);
 }, 300000);
