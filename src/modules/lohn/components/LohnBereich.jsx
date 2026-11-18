@@ -67,7 +67,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js"; import { med
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
 import { funktionenVon } from "../../verwaltung/logic.js"; import StundensatzMatrix, { StundensatzAbweichungen } from "./StundensatzMatrix.jsx";   // Inhaber 30.10.2026 : die Matrix liest Stundenlöhne
-import { tabelleMitGeldSpalten } from "../monatExportSpalten.js"; import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY } from "../azkEinstellungenRegel.js"; import AzkEinstellungen from "./AzkEinstellungen.jsx"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js"; import { mindestJeTag } from "../logic.js"; import { geldLinie } from "../../../lib/lohn.js";   // AUD-D16-G5-003
+import { tabelleMitGeldSpalten } from "../monatExportSpalten.js"; import { monateLueckenlos } from "../monatListe.js"; import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY } from "../azkEinstellungenRegel.js"; import AzkEinstellungen from "./AzkEinstellungen.jsx"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js"; import { mindestJeTag } from "../logic.js"; import { geldLinie } from "../../../lib/lohn.js";   // AUD-D16-G5-003
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
@@ -383,7 +383,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const monate = useMemo(() => {
     const letzter = monateMitJetzt[monateMitJetzt.length - 1] || monatJetzt;
     const folge = folgeMonat(letzter);
-    return !folge || monateMitJetzt.includes(folge) ? monateMitJetzt : [...monateMitJetzt, folge];
+    return monateLueckenlos(!folge || monateMitJetzt.includes(folge) ? monateMitJetzt : [...monateMitJetzt, folge]);   // 18.11.2026 (Inhaber) : unter lohn:monat_liste_lueckenlos_1118 auch der leere Monat ZWISCHEN zwei Monaten
   }, [monateMitJetzt, monatJetzt]);
   // L'atterrissage ne bouge pas : le mois courant s'il porte des données,
   // sinon le DERNIER mois qui en porte — jamais un écran vide à l'ouverture.
