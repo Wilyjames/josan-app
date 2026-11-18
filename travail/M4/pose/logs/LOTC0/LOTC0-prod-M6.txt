@@ -1,1 +1,2 @@
 10:39:00Z C0-01 lohn:klaerung_monat_real an (décision M6 sur ordre propriétaire 10:27Z, M5 OUI qgy1, CTRL OK). Carte 951 md5 80bb6fca7908, cmp IDENTIQUE. err24 0,1 h : 0.
+10:40:00Z C0-02 rueck:sperre_alle_schichten an. Carte 952 md5 c45048167da8, cmp IDENTIQUE. err24 0,1 h : 0. Vitesse +5 min à 10:45Z.
