@@ -196,6 +196,7 @@ describe("LAUF 4 · liens-format : personne ne lit le registre par JSON.parse nu
   const NOMMENT = [
     "scripts/v10/lauf4/liens-format.mjs",
     "scripts/v10/lauf4/geste-schema.mjs",
+    "src/__tests__/datenschutz/noms-3g-generes-hors-depot.test.js",   // NOMS-3g : liste de chemins gardés, lus en TEXTE pour y chercher des noms, jamais JSON.parse
     "src/__tests__/lauf4/bilan.test.js",
     "src/__tests__/lauf4/deckung-plan.test.js",
     "src/__tests__/qcm-f8-prod-sicherungen-ausserhalb.test.js",
