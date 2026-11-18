@@ -141,6 +141,43 @@ describe("5a · mois clos sur le chemin des RPC de Bestätigung (table zuweisung
       await neu.query("update public.zuweisungen set status = 'offen', bestaetigte_version = null, antwort_am = null where id = $1", [z]);
     }
   }, 120000);
+  //  R-a (M3) : l'écriture INDUITE sous claims de compte. presence_genehmigt_pruefen (déclencheur de presence) passe une
+  //  Schicht VERTE en « pendeln » quand une absence est approuvée — c'est une Bestätigung qui change par induction.
+  async function induit(db, { an }) {
+    const z = await zid(db, "okt");
+    await db.query("update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = 1, antwort_am = '2026-10-12T06:00:00Z' where id = $1", [z]);
+    if (an) await schalter(db, true);
+    await db.exec("begin");
+    try {
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: "00000000-0000-4000-8000-0000000000c1", role: "authenticated" })]);
+      await db.exec("savepoint s");
+      let r;
+      try {
+        await db.query("insert into public.presence (mitarbeiter_id, typ, von, bis, status) values ($1, 'urlaub', '2026-10-12', '2026-10-12', 'genehmigt')", [MA]);
+        r = { r: "ok", status: (await zeile(db, "okt")).status };
+      } catch (e) { await db.exec("rollback to savepoint s"); r = { r: e.code, msg: e.message }; }
+      await db.exec("savepoint v");
+      try {   // la version de Schicht induite (aktuelle_schicht_version) sous les mêmes claims : aucune colonne de Bestätigung
+        await db.query("update public.schichten set bis = '16:00' where datum = '2026-10-12'");
+        r.version = (await db.query("select aktuelle_schicht_version v from public.zuweisungen where id = $1", [z])).rows[0].v;
+      } catch (e) { await db.exec("rollback to savepoint v"); r.version = e.code; }
+      return r;
+    } finally {
+      await db.exec("rollback");
+      if (an) await schalter(db, false);
+      await db.query("update public.zuweisungen set status = 'offen', bestaetigte_version = null, antwort_am = null where id = $1", [z]);
+    }
+  }
+  it("R-a · AVANT (monde SANS) : l'absence approuvée passe la Schicht verte d'octobre (clos) en « pendeln » par induction", async () => {
+    expect(await induit(alt, { an: false })).toMatchObject({ r: "ok", status: "pendeln", version: 2 });
+  }, 120000);
+  it("R-a · AUS : identique ; AN : le passage induit est FERMÉ (42501, le mois nommé), la version de Schicht induite passe", async () => {
+    expect(await induit(neu, { an: false })).toEqual(await induit(alt, { an: false }));
+    const an = await induit(neu, { an: true });
+    expect(an.r).toBe("42501");
+    expect(an.msg).toMatch(/Monat 2026-10 ist abgeschlossen/);
+    expect(an.version).toBe(2);
+  }, 120000);
   it("rejouable : la migration jouée deux fois de plus, même refus ; aucun DELETE", async () => {
     const sql = fs.readFileSync(path.join(MIG, DATEI), "utf8");
     expect(sql.replace(/--[^\n]*/g, "")).not.toMatch(/\bdelete\s+from\b|\btruncate\b|\bdrop\s+table\b/i);
