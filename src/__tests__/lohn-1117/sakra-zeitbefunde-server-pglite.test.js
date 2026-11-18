@@ -32,7 +32,8 @@ const eintrag = (sid, name, bi, extra = {}) => ({ sid, tag: "2026-11-16", person
   klaerungRef: GEHEIM + "klaerung", ...extra });
 const WERT = {
   [k("s1", ICH)]: eintrag("s1", ICH, 0),
-  [k("s2", TEAM)]: eintrag("s2", TEAM, 0),
+  //  R-z1 (M3.paie) : des champs secrets dans « person » d'une entrée d'équipe — la forme réduite ne garde que le nom
+  [k("s2", TEAM)]: eintrag("s2", TEAM, 0, { person: { name: TEAM, maId: "GEHEIM-maid", kv: GEHEIM + "kv", telefon: GEHEIM + "tel" } }),
   [k("s3", PRAEFIX)]: eintrag("s3", PRAEFIX, 1),
   [k("s4", FREMD)]: eintrag("s4", FREMD, 1),
   //  maId identique à celui du compte, nom différent, autre bloc : ne doit PAS passer (l'identité n'est jamais maId)
@@ -112,6 +113,7 @@ describe("state:zeitbefunde · MA sans détails des collègues, Sakra = minutes 
       expect(Object.keys(v).sort()).toEqual([k("s1", ICH), k("s2", TEAM)].sort());
       const team = v[k("s2", TEAM)];
       expect(JSON.stringify(team)).not.toContain(GEHEIM);
+      expect(team.person, "R-z1 : person réduite au nom").toEqual({ name: TEAM });
       expect(team).toEqual({ sid: "s2", tag: "2026-11-16", person: { name: TEAM }, ort: { weekTag: TAG, bi: 0, d: 0 },
         quellen: { praesenz: { kanal: "einsatzleiter" } },
         korrekturen: [{ id: "k-s2", art: "abrechnung", feld: "abrechnung", minuten: 465, vorschlagMinuten: 480, abweichungMinuten: -15, zurueckgenommen: null }] });
