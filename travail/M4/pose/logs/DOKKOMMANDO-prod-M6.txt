@@ -6,3 +6,4 @@ Carte avant : 899 · sha256 dc4ec4702537
 Allumage : 2026-11-18T00:45:56Z
 Carte après : 900 clés · md5 94d26197917c · sha256 25598922b5c7 = attendu CTRL IDENTIQUE
 0 DELETE. err24 +15 : à venir (~01:01Z).
+err24 +17 (01:02:42Z) : production 1 h = 1 ligne, info « Hook ran successfully » (bruit filtré) → 0 erreur réelle. FAIT.
