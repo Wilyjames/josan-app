@@ -1389,9 +1389,9 @@
    "motif": "ENTRÉE DE COMPTABILITÉ, NÉE DU PORT LUI-MÊME, et elle dit une limite qu'il faut connaître. `chefin-ueberwachung` était résolu vers cette ancre ; le port a donc écrit ce nom dans le geste. Mais cette ancre vient d'une TABLE GELÉE (`D4_ANKER`, sichten.js:73, rendue TeamleiterBereich.jsx:1485) que `code-anker.mjs` ne lit pas — refus assumé du push 18. Le nom porté retombe donc aussitôt dans le tas des « non résolus », et il y restera : **porter une ancre de table gelée ne vide pas le tas, elle le RENOMME**. Ce n'est pas une faute du port, c'est l'asymétrie mesurée au push 25 — le joueur résout ce que le relevé ne voit pas — vue depuis l'autre bout. Elle se fermera le jour où le relevé lira les tables gelées RENDUES, et la règle serait la même que pour le prop : une preuve locale (la table ET son lieu de rendu), ce qui écarterait toujours `REF_TABELLEN`, jamais rendue. Cinq noms sont dans ce cas, 28 citations, tous déjà dans la table."
   }
  },
- "erzeugtAm": "2026-11-18T10:38:12.067Z",
+ "erzeugtAm": "2026-11-18T11:04:50.733Z",
  "gesten": 8080,
- "releve": 5501,
+ "releve": 5503,
  "noms": 5,
  "citations": 9,
  "parProposition": {
@@ -8688,6 +8688,7 @@
       "ze-detail@src/modules/zeitbefund/components/Zeiterfassung.jsx:1325",
       "ze-doppelt-eingeteilt@src/modules/zeitbefund/components/Zeiterfassung.jsx:1153",
       "ze-durch-grund@src/modules/zeitbefund/components/Zeiterfassung.jsx:1287",
+      "ze-durch-lesen@src/modules/zeitbefund/components/Zeiterfassung.jsx:1278",
       "ze-durch-wahl@src/modules/zeitbefund/components/Zeiterfassung.jsx:1279",
       "ze-export-lnw@src/modules/zeitbefund/components/Zeiterfassung.jsx:826",
       "ze-export-nachweis@src/modules/zeitbefund/components/Zeiterfassung.jsx:821",
@@ -8701,6 +8702,7 @@
       "ze-historie-zu@src/modules/zeitbefund/components/Zeiterfassung.jsx:1702",
       "ze-historie@src/modules/zeitbefund/components/Zeiterfassung.jsx:1297",
       "ze-ist-bis@src/modules/zeitbefund/components/Zeiterfassung.jsx:1168",
+      "ze-ist-frei-lesen@src/modules/zeitbefund/components/Zeiterfassung.jsx:1201",
       "ze-ist-freigeben@src/modules/zeitbefund/components/Zeiterfassung.jsx:1204",
       "ze-ist-gemeldet@src/modules/zeitbefund/components/Zeiterfassung.jsx:1159",
       "ze-ist-geprueft@src/modules/zeitbefund/components/Zeiterfassung.jsx:1211",

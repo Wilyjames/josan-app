@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-18T10:38:07.193Z",
+ "erzeugtAm": "2026-11-18T11:04:45.946Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4774,
+  "ancresDansLeCode": 4776,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -11615,6 +11615,11 @@
     "zeile": 1287
    },
    {
+    "anker": "ze-durch-lesen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1278
+   },
+   {
     "anker": "ze-durch-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1279
@@ -11678,6 +11683,11 @@
     "anker": "ze-ist-bis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1168
+   },
+   {
+    "anker": "ze-ist-frei-lesen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1201
    },
    {
     "anker": "ze-ist-freigeben",
@@ -16836,6 +16846,11 @@
     "zeile": 1287
    },
    {
+    "anker": "ze-durch-lesen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1278
+   },
+   {
     "anker": "ze-durch-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1279
@@ -16899,6 +16914,11 @@
     "anker": "ze-ist-bis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1168
+   },
+   {
+    "anker": "ze-ist-frei-lesen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1201
    },
    {
     "anker": "ze-ist-freigeben",
@@ -29405,6 +29425,11 @@
     "zeile": 1287
    },
    {
+    "anker": "ze-durch-lesen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1278
+   },
+   {
     "anker": "ze-durch-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1279
@@ -29468,6 +29493,11 @@
     "anker": "ze-ist-bis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1168
+   },
+   {
+    "anker": "ze-ist-frei-lesen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1201
    },
    {
     "anker": "ze-ist-freigeben",
@@ -31063,6 +31093,11 @@
     "zeile": 1287
    },
    {
+    "anker": "ze-durch-lesen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1278
+   },
+   {
     "anker": "ze-durch-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1279
@@ -31126,6 +31161,11 @@
     "anker": "ze-ist-bis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1168
+   },
+   {
+    "anker": "ze-ist-frei-lesen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1201
    },
    {
     "anker": "ze-ist-freigeben",
@@ -53642,7 +53682,7 @@
      "2026-11-29|gf|funktion|chefin-lohn-export#v3",
      "2027-01-06|lohn|datev-dezember|export#regression"
     ],
-    "ancresDeLaVue": 107,
+    "ancresDeLaVue": 109,
     "candidates": [
      {
       "anker": "lohn-monat-sonderfall",
@@ -53778,7 +53818,7 @@
      "2026-11-29|einsatzleiter|passage|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
      "2026-11-29|qm|falscher-akteur|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle"
     ],
-    "ancresDeLaVue": 124,
+    "ancresDeLaVue": 126,
     "candidates": [
      {
       "anker": "einsatzleiter-durch-zuruecknehmen",
@@ -53816,9 +53856,9 @@
       "zeile": 1287
      },
      {
-      "anker": "ze-durch-wahl",
+      "anker": "ze-durch-lesen",
       "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1279
+      "zeile": 1278
      }
     ]
    }
@@ -54201,7 +54241,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 124,
+    "ancresDeLaVue": 126,
     "candidates": [
      {
       "anker": "einsatzleiter-durch-klaerung-ln",
@@ -54227,6 +54267,11 @@
       "anker": "ze-durch-grund",
       "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
       "zeile": 1287
+     },
+     {
+      "anker": "ze-durch-lesen",
+      "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+      "zeile": 1278
      },
      {
       "anker": "ze-durch-wahl",
@@ -55989,7 +56034,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 459,
+    "ancresDeLaVue": 461,
     "candidates": [
      {
       "anker": "ln.kanal.zuruecknehmen",
