@@ -38,6 +38,7 @@ import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, s
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
+import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS)
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
@@ -622,6 +623,10 @@ export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigu
 //  conflits sont EN PLUS documentés dans la table P1 planungs_faelle
 //  (best-effort : zuweisung_id nullable tant que le mapping P3 manque).
 // ============================================================
+// LOHN 18.11 · ticket M3 (b) (EIN seulement) : le retour saisi par l'écran (`erfassen` avec `nachConf2`) attend ICI sa
+// validation, qui écrit state:conf2 PUIS state:warueck. conf2 refusée → rien rangé ; le second essai (même clef d'envoi) le reprend.
+const AUSSTEHEND = new Map();
+const ausstehendVon = (all, id) => ((all || []).some((r) => r.id === id) ? null : (AUSSTEHEND.get(id) || null));
 const _rueckRepositoryRoh = {
   /** Tout ce que voit le board d'une semaine : retours, fälle, relances. */
   async uebersicht(tag) {
@@ -639,7 +644,7 @@ const _rueckRepositoryRoh = {
    *  SUITE plutôt qu'au moment de valider — la vraie barrière est dans
    *  `validieren` (rien ne s'applique sans passer par elle), celle-ci évite
    *  simplement de laisser saisir ce qui sera refusé. */
-  async erfassen(rueck, { week, istEinsatzleiter = true } = {}) {
+  async erfassen(rueck, { week, istEinsatzleiter = true, nachConf2 = false } = {}) {
     const rueckwirkend = !!(week && istRueckwirkend(week, rueck));
     if (rueckwirkend) {
       const fehler = rueckwirkendFehler({ istEinsatzleiter, grund: rueck.grund, quelle: rueck.quelle });
@@ -670,6 +675,13 @@ const _rueckRepositoryRoh = {
     const gleicherRuf = ruf
       && (all || []).find((r) => r && r.clientRequestId === ruf);
     if (gleicherRuf) return gleicherRuf;
+    if (nachConf2 && rueck && rueck.id && erfassenNachConf2An()) {   // ticket M3 (b), EIN : rien rangé ici — `validieren` écrit conf2 PUIS state:warueck
+      const wartet = Array.from(AUSSTEHEND.values()).find((x) => x.rueck.id === rueck.id || (ruf && x.rueck.clientRequestId === ruf));
+      if (wartet) return wartet.rueck;
+      const eintrag = ruf ? { ...rueck, clientRequestId: ruf } : rueck;
+      AUSSTEHEND.set(eintrag.id, { rueck: eintrag, rueckwirkend });
+      return eintrag;
+    }
     // Le champ n'entre que s'il a ete DIT : une transcription sans clef garde
     // la forme exacte qu'elle avait hier.
     await sSet(RUECK_KEY, [...(all || []), ruf ? { ...rueck, clientRequestId: ruf } : rueck]);
@@ -789,7 +801,7 @@ const _rueckRepositoryRoh = {
   /** @rueckweg verwerfen — valider et écarter sont les deux faces du même cas. */
   async validieren({ id, week, entschiedenVon, maId = null }) {
     const all = await sGet(RUECK_KEY, []);
-    const rueck = (all || []).find((r) => r.id === id && r.st === "offen");
+    const rueck = (all || []).find((r) => r.id === id && r.st === "offen") || (ausstehendVon(all, id) || {}).rueck;   // M3 (b)
     if (!rueck || !week) return null;
     // §3.4 — LA BARRIÈRE EST ICI, parce que c'est ici que le retour prend
     // effet. Valider un retour qui couvre une Schicht déjà travaillée, c'est
@@ -822,8 +834,18 @@ const _rueckRepositoryRoh = {
     const vorher = Object.fromEntries(angewendet.map((sk) => [sk, basis[sk] && basis[sk].rueck_id === id ? (schichten[sk].davor || null) : (basis[sk] || null)]));   // PR-gf-c-14 : au rejeu, l'entrée de CE retour n'est pas un « avant »
     // décision horodatée / tracée sur le retour
     const ts = jetzt.toISOString();
+    const wartend = ausstehendVon(all, id);   // ticket M3 (b) : saisi, pas encore rangé (EIN)
+    const entschieden = (r) => ({ ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, uebersprungen, vorher, ...(vorbeiAusgelassen.length ? { vorbei_ausgelassen: vorbeiAusgelassen } : {}) });
+    if (wartend) {   // ticket M3 (b), EIN : conf2 a passé — le retour entre dans state:warueck déjà validé, puis la ligne erfasst du Verlauf
+      await sSet(RUECK_KEY, [...(all || []), entschieden(rueck)]);
+      AUSSTEHEND.delete(id);
+      await spure({ aktion: "whatsapp_rueckmeldung_erfasst", akteur: rueck.erfasst_von || null, vorher: null, nachher: "offen", grund: rueck.grund || null,
+        ref: { tag: rueck.tag, name: rueck.name, rueckId: rueck.id },
+        details: { antwort: rueck.antwort || null, quelle: rueck.quelle || null, umfang: rueck.umfang || null, schichtKey: rueck.schichtKey || null,
+          empfangen_am: rueck.empfangen_am || null, rueckwirkend: wartend.rueckwirkend } });
+    } else
     await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
-      ? { ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, uebersprungen, vorher, ...(vorbeiAusgelassen.length ? { vorbei_ausgelassen: vorbeiAusgelassen } : {}) }
+      ? entschieden(r)
       : r));
     await spure({ aktion: "whatsapp_rueckmeldung_validiert", akteur: entschiedenVon || null,
       vorher: "offen", nachher: "validiert",

@@ -413,7 +413,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       //  casserait dans un flux qui écrit de la PRÉSENCE. On lit le retour
       //  rendu, et le repli garde l'ancien chemin si une porte ne rend rien.
       // ------------------------------------------------------------
-      const { ergebnis: erfasst } = await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung });
+      const { ergebnis: erfasst } = await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung, nachConf2: true });   // LOHN 18.11 ticket M3 (b) : sous bestaetigung:erfassen_nach_conf2_1118 (AUS), conf2 d'abord
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
         week, drole, schreibRechte, id: (erfasst && erfasst.id) || rueckmeldung.id,
         entschiedenVon: wer, maId: maIdOf(name) });
