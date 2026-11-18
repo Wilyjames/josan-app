@@ -3,7 +3,7 @@
 // AUS = l'éditeur d'aujourd'hui. MONDE INVENTÉ.
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { UEZ_EDITOR_SPERRE_SCHALTER, uezEditorVerweigert, uezAktivGesperrt } from "../../modules/lohn/uezEditorSperre.js";
+import { UEZ_EDITOR_SPERRE_SCHALTER, uezEditorVerweigert, uezEditorEntschaerfen, uezAktivGesperrt } from "../../modules/lohn/uezEditorSperre.js";
 import { lohnEntscheidSetzen } from "../../lib/lohnEntscheide1111.js";
 
 afterEach(() => lohnEntscheidSetzen(UEZ_EDITOR_SPERRE_SCHALTER, null));
@@ -41,8 +41,16 @@ describe("Éditeur des Zuschläge · une ÜZ « Wochentag Mo–So » ne se rend 
     expect(uezAktivGesperrt({ ...FALSCH, aktiv: true })).toBe(false);
     expect(uezAktivGesperrt(SO)).toBe(false);
   });
+  it("AN : le changement est enregistré DÉCOCHÉ, sans refus (aucune saisie ne crie, Wortlaut 249) ; AUS ou rien à désamorcer = le même objet", () => {
+    const sechs = { ...FALSCH, aktiv: true, tage: [0, 1, 2, 3, 4, 5] }, sieben = { ...sechs, tage: [0, 1, 2, 3, 4, 5, 6] };
+    expect(uezEditorEntschaerfen(sechs, sieben)).toBe(sieben);
+    an();
+    expect(uezEditorEntschaerfen(sechs, sieben)).toEqual({ ...sieben, aktiv: false });
+    const so = { ...SO, proz: 60 };
+    expect(uezEditorEntschaerfen(SO, so)).toBe(so);
+  });
   it("l'éditeur passe par ces deux portes ; App.jsx garde 22 520 lignes", () => {
-    expect(SRC).toMatch(/const upd=\(i,f,v\)=>\{[^\n]*uezEditorVerweigert\(/);
+    expect(SRC).toMatch(/const upd=\(i,f,v\)=>\{[^\n]*uezEditorEntschaerfen\(r,\{\.\.\.r,\[f\]:v\}\)/);
     expect(SRC).toMatch(/disabled=\{uezAktivGesperrt\(r\)\}/);
     expect(SRC.trimEnd().split("\n").length).toBe(22520);
   });
