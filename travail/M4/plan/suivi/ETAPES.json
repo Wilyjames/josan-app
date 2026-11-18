@@ -987,7 +987,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "15:07Z prod hf/1125d ; voir vagues d'allumage",
+   "note": "15:07Z prod hf/1125d ; voir vagues d'allumage | 23:50Z : relancé chez M3 ; accord sur le bus avec M6.diag (T45.2, même écran)",
    "id": "HF3.b",
    "phase": "HF3",
    "quoi": "Train 44 (pas en urgence) : rendre le choix des jours VISIBLE sur la carte de la Tank-Anfrage avant le clic « Annehmen » (interface seule, LeitstandAnfragen.jsx l.411/539), derrière une clé AUS ; option : vrai refus par jour avec motif",
@@ -1975,13 +1975,13 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "14:45Z ordre propriétaire : rattrapage complet → ASM construit hf/1125e sur 4ed30914fe (train 44, t44/t45, HF6, DIAG r311-fein bdb4 + ln-postfach 4b19), migrations en fin de chaîne, staging d'abord"
+   "note": "14:45Z ordre propriétaire : rattrapage complet → ASM construit hf/1125e sur 4ed30914fe (train 44, t44/t45, HF6, DIAG r311-fein bdb4 + ln-postfach 4b19), migrations en fin de chaîne, staging d'abord | 23:50Z : demandé à M3 (y8l0) la liste des 56 lots → travail/M3/T44-1-LOTS-1119.md ; les CONFORMES entrent en cand2"
   },
   {
    "id": "T44.2",
    "phase": "Train 44",
    "quoi": "P17 zeit:zf_mineurs + lohn_nachweis_festsatz_zeile (décision du propriétaire tracée)",
-   "qui": "M5",
+   "qui": "M5.paiea39-r (via M3)",
    "controle": "CTRL",
    "apres": [],
    "etat": "EN_COURS",
@@ -1990,7 +1990,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "festsatz + zf_mineurs CTRL CONFORME (qnrn) @eb5ae0c339 ; cueillette ASM ; allumage : vague paie 44 + capture Nachweis au propriétaire"
+   "note": "festsatz + zf_mineurs CTRL CONFORME (qnrn) @eb5ae0c339 ; cueillette ASM ; allumage : vague paie 44 + capture Nachweis au propriétaire | 23:50Z : M3 réaffecte à M5.paiea39-r (M5 muet depuis 18.11 13:17Z)"
   },
   {
    "id": "T44.3",
@@ -2050,7 +2050,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": " | 23:50Z : M3 relance M1.liaison-m3 (arrêtée depuis le transfert M5→M3)"
   },
   {
    "id": "T44.7",
@@ -2172,7 +2172,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "NOMS-3e/3f @727ab484d3 CTRL CONFORME (bawj) ; privat/ DÉCIDÉ (script + copie propriétaire)"
+   "note": "NOMS-3e/3f @727ab484d3 CTRL CONFORME (bawj) ; privat/ DÉCIDÉ (script + copie propriétaire) | 23:50Z : M3 relance M1.liaison-m3 (arrêtée depuis le transfert M5→M3)"
   },
   {
    "id": "T44.15",
@@ -2217,7 +2217,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": " | 23:50Z : M3 relance M1.liaison-m3 (arrêtée depuis le transfert M5→M3)"
   },
   {
    "id": "T44.18",
@@ -2232,7 +2232,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "reco M5 a34j ; staging + err24 +2 puis prod, hors vague de paie ; pas de capture (ni droit ni menu)",
+   "note": "reco M5 a34j ; staging + err24 +2 puis prod, hors vague de paie ; pas de capture (ni droit ni menu) | 23:50Z : M3 relance M1.liaison-m3 (arrêtée depuis le transfert M5→M3)",
    "titre": "Allumer zahlfeld:illisible_zurueck seule après train 44 (défaut AZK 7:30 → 7)",
    "ctrl": ""
   },

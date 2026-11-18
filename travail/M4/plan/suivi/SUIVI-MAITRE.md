@@ -186,7 +186,7 @@
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
 | T44.1 | 56 points du BILAN (43 MANQUANT + 13 PARTIEL), un lot par point, CONFORME CTRL | M3 | CTRL | EN_COURS |  |  |
-| T44.2 | P17 zeit:zf_mineurs + lohn_nachweis_festsatz_zeile (décision du propriétaire tracée) | M5 | CTRL | EN_COURS |  |  |
+| T44.2 | P17 zeit:zf_mineurs + lohn_nachweis_festsatz_zeile (décision du propriétaire tracée) | M5.paiea39-r (via M3) | CTRL | EN_COURS |  |  |
 | T44.3 | kv_spiegel azk (geste) → schreib_zeile/lies_zeile.azkeinstellungen | M6 | M5 | A_FAIRE |  |  |
 | T44.4 | lohn:teamleiter_lesen : un seul geste, 3 droits par l'écran des droits, SANS rejouer 433690 | M6 (par l'écran) | M5 | A_FAIRE |  |  |
 | T44.5 | lohn:urlaub_kuerzung_entscheidung (par l'écran) | M6 | M5 | A_FAIRE |  |  |
