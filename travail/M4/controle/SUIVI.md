@@ -2382,3 +2382,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  05 lohn:gutschrift_personentage → 931 md5 01c86ac85e72
  01-02 : OK CTRL (après deploy f42b + verdict bancs). 03+04 ENSEMBLE puis 05 : après R9 PAIE 44 PASS (OUI M5 89xo).
 - 05:10Z · hf/1129c cand3 f42bf423ec : CONFORME. Bancs CTRL 2114 fichiers (hors navigateur), 22153 verts, 3 rouges tous connus/hérités : audit-gesten ③ (rouge aussi sur 8d8f), team-glocke-pglite (banc, né 20db), be-2309 (hérité 1b38). e1-maplan (894a absent) : train suivant (décision M6). OK CTRL pour le deploy prod de f42b (0 migration), R9 1129c PASS pour 01/03 ; puis cartes c3-01, c3-02 ; c3-03+04 ensemble puis c3-05 après R9 PAIE 44 PASS.
+
+- 05:07Z · cmp CTRL : pose 1129c f42b (05:04:10–05:04:52Z) = 926 INCHANGÉE ; c3-01 umbenennen = 927 7c1b038421fe IDENTIQUE ; c3-02 urlaub_unter_minimum = 928 5cc4957278ad IDENTIQUE. **Réf. prod = 928 5cc4957278ad.** R9 PAIE 44 : B1/B3/A PASS ; B2 FAIL avec un compte Lohn seul (p-rolle-lohn ne lit pas app:stammdaten) ; gestes Teilzeit NON PROUVÉS → c3-03/04/05 NON allumées, décision M5.

@@ -717,3 +717,6 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 ## 2026-11-18 04:27Z · CTRL · A3 et 1129c
 - A3 lohn:ln_versionen_uez_schutz_1117 : AN en prod de 03:06Z à 04:18Z avec le motif large, contre le NON de M5 non levé (anzc, la5d). Le « aus maintenant » demandé à 03:58Z n'a pas été posé (la carte 925 l'a « an »). Depuis 04:18:27Z le code de prod contient 8d8f (motif précis) : la condition du OUI M5 hgwy est remplie, A3 reste an. Pas de correction de données (aucun mois payé cette nuit, selon M5).
 - 1129c cand2 ef291bcb9f est bâti sur ce35, SANS 8d8f. Le poser roulerait le motif précis en arrière, avec A3 et les clés UEZ AN : NON tant que 8d8f64c354 n'est pas ancêtre (merge-base --is-ancestor).
+
+## 2026-11-18 05:07Z · CTRL · nom de carte réutilisé
+- J'ai refait les cartes c3-0N (sans gesten_eigene) SOUS LE MÊME NOM que les anciennes. La copie locale de M6 était l'ancienne : premier cmp de c3-02 = DIFFÉRENT, IDENTIQUE après pull. Pas d'effet (cmp avant de conclure), mais risque réel. Règle CTRL désormais : une carte refaite prend un NOM NEUF ; jamais deux contenus sous un même nom.
