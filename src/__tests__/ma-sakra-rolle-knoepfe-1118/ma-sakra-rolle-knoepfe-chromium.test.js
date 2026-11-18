@@ -14,6 +14,12 @@
 //       motif quand « nicht durchgeführt » ; aucun bloc masqué ne cache une valeur (« Freigegeben » reste en texte).
 //  ③ pur : la clé n'agit que pour sicht="sakra", seulement sur « an », et seulement quand le refus VIENT DU RÔLE
 //     (session Mitarbeiter) — ③b une Sperre seule (ou le refus d'un profil Dispo) ne masque rien ; le motif se lit.
+//  ④ (M6 18.11, 1129j — constat R9 sur la prod 813de55890) : un monde AVEC un décompte complet (Abrechnung du Lohn,
+//     ERFUNDEN, posée dans state:zeitbefunde de la démo, une pastille « gesehen » de la Geschäftsführung) — le monde
+//     démo n'en avait aucun, ② ne voyait pas « Zurücknehmen » (ze-abr-zurueck) ni « Gesehen » (ze-abr-gesehen) :
+//     AUS, ils sont là, désactivés par le rôle ; AN, ils ne sont pas rendus, et le regard (pastilles) reste lisible.
+//     Rouge sur 813de55890 (④ AN : les deux boutons rendus), vert avec. Les deux ancres et le titre du refus « gesehen »
+//     rejoignent ROLLE / ROLLE_TITEL (② plus strict, rien de retiré).
 //  Rouge sur 78561884d0 (② les boutons sont là), vert avec. Captures : SAKRA_ROLLE_CAPTURES=<dossier> (noms floutés).
 //  Rien ne sort de 127.0.0.1.
 // ============================================================
@@ -30,8 +36,8 @@ const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..
 const KEY = "ze:sakra_rolle_knoepfe_aus";
 // fermés par le RÔLE dans la vue du Sakra (titres mesurés : refus du rôle ou « wird im Lohn-Monat … / liegt im LN-Management »)
 const ROLLE = ["ze-export-nachweis", "ze-export-lnw", "ze-abschluss", "ze-alle-anwesend", "ze-nach-plan", "ze-kasten-durchgefuehrt",
-  "ze-ist-freigeben", "ze-abr-oeffnen", "ze-korrektur", "ze-durch-wahl", "ze-abwesenheit", "ze-ruecknahme"];
-const ROLLE_TITEL = /nur Ist-Zeiten ein|im Lohn-Monat (übergeben|abgeschlossen)|liegt im LN-Management/;
+  "ze-ist-freigeben", "ze-abr-oeffnen", "ze-korrektur", "ze-durch-wahl", "ze-abwesenheit", "ze-ruecknahme", "ze-abr-zurueck", "ze-abr-gesehen"];
+const ROLLE_TITEL = /nur Ist-Zeiten ein|im Lohn-Monat (übergeben|abgeschlossen)|liegt im LN-Management|kann eine Korrektur nicht als gesehen/;
 let server, browser;
 const fremd = [];
 
@@ -46,7 +52,7 @@ afterAll(async () => {
   expect(fremd, "aucune requête hors 127.0.0.1").toEqual([]);
 });
 
-async function blatt(breite, an) {
+async function blatt(breite, an, { abrechnung = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: breite, height: 844 }, timezoneId: "Europe/Berlin", ...(breite < 820 ? { hasTouch: true, isMobile: true } : {}) });
   const p = await ctx.newPage();
   await p.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
@@ -59,6 +65,24 @@ async function blatt(breite, an) {
   const karten = p.locator(".mx-pl-days button, .mx-pl-days article");
   for (let i = 0; i < Math.min(await karten.count(), 5); i++) { await karten.nth(i).click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(800); if (await p.locator('[data-anker="ma-sakra-zeit"]').count()) break; }
   expect(await p.locator('[data-anker="ma-sakra-zeit"]').count(), "la carte « Zeiterfassung — mein Team » est dans la fiche").toBe(1);
+  if (abrechnung) {
+    // ④ les id des lignes affichées (props de la ligne React), puis un décompte ERFUNDEN par ligne dans le magasin de la démo
+    const ids = await p.evaluate(() => [...document.querySelectorAll('[data-anker="ma-sakra-zeit"] tr[data-anker="ze-zeile"]')].map((tr) => {
+      const k = Object.keys(tr).find((x) => x.startsWith("__reactFiber$")); let f = tr[k];
+      while (f && !(f.memoizedProps && f.memoizedProps.z)) f = f.return; return f ? f.memoizedProps.z.id : null; }).filter(Boolean));
+    expect(ids.length, "④ des lignes de personne à décompter").toBeGreaterThan(0);
+    await p.evaluate(`(async () => {
+      const st = await import("/src/lib/storage.js"); const qc = await import("/src/data/queryClient.js");
+      const alt = (await st.sGet("state:zeitbefunde", {})) || {}; const neu = { ...alt };
+      for (const id of ${JSON.stringify(ids)}) neu[id] = { ...(alt[id] || {}), korrekturen: [{ art: "abrechnung", id: "vt-abr-" + id, minuten: 480, vorschlagMinuten: 480,
+        kategorie: "einsatz_nicht_erfasst", text: "VT Decompte", akteur: "VT-Lohn", rolle: "lohn", ts: "2026-11-09T06:00:00.000Z", version: 1,
+        gesehenVon: { chefin: { von: "VT-GF", ts: "2026-11-09T06:10:00.000Z" } } }] };
+      await st.sSet("state:zeitbefunde", neu);
+      await qc.queryClient.invalidateQueries({ queryKey: ["zeitbefund"] });
+    })()`);
+    await p.waitForTimeout(1500);
+    expect(await p.locator('[data-anker="ma-sakra-zeit"] [data-anker="ze-abr-blick"]').count(), "④ le décompte est affiché (le regard des trois rôles)").toBeGreaterThan(0);
+  }
   return { ctx, p };
 }
 const messe = (p) => p.evaluate((rolle) => {
@@ -114,6 +138,30 @@ describe("MA › fiche du Sakra : ce que le rôle ferme se masque, sous sa clé 
         expect(await p.locator('[data-anker="ma-sakra-zeit"] [data-anker="ze-ist-speichern"]:not(:disabled)').count(), "② AN : Speichern s'active après une saisie Ist").toBeGreaterThan(0);
       } finally { await ctx.close(); }
     }, 400000);
+  }
+
+  for (const breite of [390, 1280]) {
+    it(`${breite} px : ④ décompte complet — AUS : Zurücknehmen et Gesehen là, désactivés par le rôle ; AN : masqués, le regard reste`, async () => {
+      for (const an of [false, true]) {
+        const { ctx, p } = await blatt(breite, an, { abrechnung: true });
+        try {
+          const m = await p.evaluate(() => { const k = document.querySelector('[data-anker="ma-sakra-zeit"]');
+            const knopf = (a) => [...k.querySelectorAll(`[data-anker="${a}"]`)].filter((e) => e.getClientRects().length).map((e) => ({ zu: e.disabled, t: e.title || "" }));
+            return { zurueck: knopf("ze-abr-zurueck"), gesehen: knopf("ze-abr-gesehen"), chef: k.querySelectorAll('[data-anker="ze-abr-blick-chefin"].green').length,
+              blick: k.querySelectorAll('[data-anker="ze-abr-blick"]').length }; });
+          expect(m.blick, `④ ${an ? "AN" : "AUS"} : le regard (pastilles) reste lisible`).toBeGreaterThan(0);
+          expect(m.chef, `④ ${an ? "AN" : "AUS"} : la pastille « gesehen » de la Geschäftsführung`).toBeGreaterThan(0);
+          if (!an) {
+            expect(m.zurueck.length, "④ AUS : « Zurücknehmen » rendu").toBeGreaterThan(0);
+            expect(m.gesehen.length, "④ AUS : « Gesehen » rendu").toBeGreaterThan(0);
+            for (const x of [...m.zurueck, ...m.gesehen]) { expect(x.zu, "④ AUS : désactivé, comme hier").toBe(true); expect(x.t, "④ AUS : refus du rôle").toMatch(ROLLE_TITEL); }
+          } else {
+            expect(m.zurueck, "④ AN : « Zurücknehmen » masqué").toEqual([]);
+            expect(m.gesehen, "④ AN : « Gesehen » masqué").toEqual([]);
+          }
+        } finally { await ctx.close(); }
+      }
+    }, 600000);
   }
 
   it("③ pur : seulement sicht=\"sakra\", seulement « an », seulement le refus du rôle ; ③b une Sperre seule ne masque rien", () => {
