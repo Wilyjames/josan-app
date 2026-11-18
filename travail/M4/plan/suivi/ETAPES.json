@@ -2601,6 +2601,21 @@
    "quoi": "dokument:nachfuehren_auf_kommando = an en prod (R9 lot3 c PASS)",
    "qui": "M6",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "DETTE-OKT-PGLITE",
+   "phase": "Nuit 17.11",
+   "quoi": "Banc okt-pruefen-pglite rouge né de c3f0 (NOMS-A, hf/1129a) : texte IMPORT_KONFIG_SQL des outils d import opérateur, l app ne le joue pas ; dette nommée non bloquante (CTRL) ; correction demandée à M1",
+   "qui": "M1",
+   "controle": "CTRL"
   }
  ]
 }
