@@ -29,7 +29,7 @@ import { aktuellerMaSchreibenAn, aktuellerMaFeld } from "./aktuellerMaSchalter.j
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
 // qui écrit sur le Fuhrpark est nommé une seule fois, dans roles.js.
-import { darfSchreiben, schreibRollen, istProfil } from "../../lib/roles.js";
+import { darfSchreiben, schreibRollen, istProfil, DROLE_LABEL } from "../../lib/roles.js";
 // 04.09.2026, constructeur B — le verrou du mois clos sur la porte NEUVE :
 // révoquer un procès-verbal déplace la responsabilité d'un véhicule et les
 // kilomètres d'un mois qui a pu être payé.
@@ -50,7 +50,7 @@ import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis } from "./bussgel
  *  Mitarbeiter, le journal et l'écran doivent lire le MÊME mot. */
 export const FZ_ANFRAGE_FAHRZEUG_ENTFERNT = "Fahrzeug entfernt";
 import { notificationsRepository } from "../notifications/repository.js";
-import { protokollDatumAn, protokollZeitFehler, protokolleVor, protokollWann } from "./protokollZeit.js";   // T08 (M1.ba-13) : le protocole daté après coup
+import { protokollDatumAn, protokollZeitFehler, protokolleVor, protokollWann } from "./protokollZeit.js"; import { fahrzeugAkteAn, protokollMaMeldungen, papierMaMeldung } from "./fahrzeugAkte.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : la cloche MA détaillée (AUS fuhrpark:fahrzeug_akte) */   // T08 (M1.ba-13) : le protocole daté après coup
 
 // Émission cloche best-effort (même pattern que le module material).
 const fpMelden = (n) => notificationsRepository.sende(n)
@@ -1184,7 +1184,7 @@ const kv = {
       dateien: neu.dateiId ? [neu.dateiId] : undefined,
       details: { fahrzeugId: neu.fahrzeugId, art: neu.art, titel: neu.titel,
         dateiName: neu.dateiName, wer: neu.wer } });
-    return neu;
+    { const m = fahrzeugAkteAn() ? papierMaMeldung(neu, { kennzeichen: (S.fahrzeuge.find((f) => f.id === neu.fahrzeugId) || {}).kennzeichen, protokolliertVon: DROLE_LABEL[clean(rolle)] || null }) : null; if (m) fpMelden(m); }   return neu;   // HF 18.11 (AN fuhrpark:fahrzeug_akte) : le Papier-Protokoll prévient la personne nommée sur la pièce, elle seule
   },
   async fahrzeugDokumentLoeschen(a) {
     // K035 : le Fahrzeugpostfach est une PREUVE (TÜV, Fahrzeugschein,
@@ -1395,7 +1395,7 @@ const kv = {
         text: `${neu.maName}: ${fz.kennzeichen} übernommen, fährt weiterhin ${zweitwagen.kennzeichen || zweitwagen.id} — ${zweitGrund}`,
         id: `fz-zweitwagen:${neu.id}`, ziel: { view: "fzzuord" } });
     }
-    if (neu.maId) fpMelden({ an: "ma:" + neu.maId, typ: "fz_protokoll", prioritaet: "normal",
+    if (fahrzeugAkteAn()) { for (const m of protokollMaMeldungen(neu, { vorherMaId: fz.mitarbeiterId || null, protokolliertVon: neu.selbstAbholung ? "QR (ohne Manager)" : (DROLE_LABEL[clean(p.rolle)] || null) })) fpMelden(m); } else if (neu.maId) fpMelden({   /* HF 18.11 : AN = Übernahme/Rückgabe · Kennzeichen · heure · km · rôle, au MA qui signe (+ celui d'avant, de main en main) ; AUS = la cloche d'avant */ an: "ma:" + neu.maId, typ: "fz_protokoll", prioritaet: "normal",
       titel, text: `${fz.kennzeichen} — ${"Protokoll gespeichert, unterschrieben am Telefon."}`,
       id: `fz-protokoll-ma:${neu.id}`, ziel: { tab: "profil" } });
     return neu;
