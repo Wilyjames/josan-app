@@ -2396,3 +2396,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 05:34Z · PROJ a3ba33cf97 (blattWeitere, en-tête Sperrsignale sur 2 lignes au lieu de « … ») : CONFORME. 1 commit, auteur/committer PROJEKTIERUNG, 0 trailer, 0 clé, client seul (PDF). Cherry-pick sur f42b sans conflit ; module projektierung 90 fichiers 1826 verts. Pour hf/1129d avec le CSS DIAG (à juger).
 - Lenteur prod depuis ~05:25Z (kv_zeilen_lesen ×3 selon M6) : R9 mesure lot A an/aus au staging. RECO CTRL : dichotomie (7 clés aus / 6 an, puis moitié) ; règle : la clé fautive à aus tout de suite, carte CTRL neuve, cmp.
 - 05:35Z · RÈGLE PROPRIÉTAIRE (DECISIONS, 05:34Z, relayée M6) : rien ne s'allume sans contrôle complet = lecteurs + R9 réelle 390/1280 avec écriture 2× + VITESSE (chaque onglet AN vs AUS, perf.cjs, aucun rpc en boucle, aucun écart > 20 %) + comportement hors fiche inchangé + carte CTRL + cmp + err24 + vitesse en prod 5 min après. Un point non prouvable (pas de compte MA, pas de données) → clé NON allumée, au propriétaire. Mes OK suivants (lot B, lot C, congé) exigent ce critère. Lot A : vitesse AN/AUS au staging sans écart (M6 05:28/05:30Z) ; lenteur prod = piste données (403 josan_rueckmeldung_lesen en MA-Ansicht, 400 schulungen, dokumente_ketten_der_ids ≈ 2 s) → AGENT + M3.
+- 05:36Z · Lot C : OUI M5 x6 (oltm 05:23Z) → cartes NEUVES base 942 :
+ C01 lohn:klaerung_monat_real → 943 md5 563b69467600
+ C02 rueck:sperre_alle_schichten → 944 md5 3f836299a3a4
+ C03 statistik:fix_nur_bezahlte_monate → 945 md5 5b1965f19b96
+ C04 abschluss:monat_veraendert_hinweis → 946 md5 658436ebc35d
+ C05 lohn:abrechnungen_gruppen → 947 md5 290f43c3a972
+ C06 lohn:nachtschicht_gestern_1117 → 948 md5 a74a145da703
+ C07 feiertag_arbeitsort : après la liste des chantiers Land ≠ HE (M5). NON M5 : urlaub_kuerzung_entscheidung (étape 2 absente), ist_schritte_schreiben + ln_versionen_marke (compte Lohn de test à réparer d'abord ; la migration a2_ln_versionen_marke en prod est lue par M6, CTRL n'ouvre pas la prod), zf_mineurs. Lot B et lot C partent tous deux de 942 : le premier posé fixe la base, je refais l'autre (noms neufs). Chaque OK CTRL exige maintenant la vitesse (règle 05:33Z).
