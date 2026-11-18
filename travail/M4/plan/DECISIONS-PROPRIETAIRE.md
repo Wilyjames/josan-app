@@ -1407,3 +1407,13 @@ Question M6 : « veux-tu pouvoir ouvrir et exporter un mois passé vide, par exe
 
 ## 18.11 05:23:53Z — ordre du propriétaire : « Tu les allumes tous now en hotfix. Tu traites également ce CSS en hotfix »
 (capture : fiche de service MA, boutons anwesend/abwesend qui se chevauchent, carte coupée en bas.) Application : np + lot A (affichage seul) allumés tout de suite, cartes CTRL ; lot B après le geste d'écriture 2× (risque de données) ; lot C après le OUI M5. CSS → DIAG hotfix.
+
+## 18.11 05:33:19Z — ordre du propriétaire : contrôle complet AVANT chaque allumage, lenteur comprise
+« Les prochains interrupteurs que vous allumez, vous devez d'abord contrôler si ça ne change pas ou si ça ne casse pas le comportement de l'application, si ça ne le rend pas plus lent. Vous devez contrôler tout ça avant d'allumer. »
+Checklist obligatoire avant CHAQUE clé (aucune exception, même sur un « now ») :
+1. lecteurs client + serveur (pg_proc, triggers) ;
+2. R9 réel staging 390 + 1280 : écran, CSS, console 0, rpc ≥400 0 ; chemin d'écriture 2× ;
+3. VITESSE : temps de chaque onglet touché, AN contre AUS (script perf.cjs), aucun rpc en boucle, aucun écart > 20 % ;
+4. comportement inchangé hors de ce que dit la fiche ;
+5. carte CTRL + cmp, err24 avant/après, et en prod un contrôle de vitesse 5 min après (journaux : 4xx/5xx, volume rpc).
+Si un point n'est pas prouvable (pas de compte MA, pas de données), la clé N'EST PAS allumée : elle est signalée au propriétaire.
