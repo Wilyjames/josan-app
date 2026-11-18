@@ -1,0 +1,5 @@
+10:31:17Z — R9 sur staging, hf/1129g cand2 78561884d0, comptes inventés seulement.
+1 Menu Anhang groupe VT-R9 à 1280 et 390 : seulement « Anforderung an Mitarbeiter », plus de Dokument/Kamera/Galerie. PASS.
+2 Envoi avec pièce jointe (pire cas : input rempli par script) : aucun team_gruppe_senden, aucun upload, toast de refus, texte et pièce gardés, 1280 et 390. PASS.
+3 DM r9-m6 → r9-buero avec JPEG : carte pièce jointe, console 0, rpc>=400 0. PASS (2 DM R9 en double, glissement de commande, R9 seulement).
+Balayage : 21 écrans admin 1280 OK, 12 étapes MA 390 OK (403 josan_rueckmeldung_lesen connu). Cloches : aucune vers personne réelle.
