@@ -686,3 +686,6 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 - Décision CTRL, d'accord avec M6 : ne bloque pas 1129b. DIAG regarde d'abord la base APRÈS la RPC, pour savoir si c'est la RPC elle-même ou seulement l'affichage (frischLesen). Correction + banc dans 1129c/d.
 - En attendant : ne renommer aucun MA en prod. M6 le dit au propriétaire.
 - 00:35Z · Mise à jour DIAG (bus c18514f07a) : (b) wa avec deux clés = voulu (r33) ; (c) wa_ohne vide = voulu (432951, rejoué en pglite sur la donnée du staging, banc de parité SQL = JS vert). Il ne reste qu'un défaut : le plan non renommé → 9e786ee62d, à refaire sur 1b38. La consigne « ne renommer aucun MA en prod » reste, jusqu'à la clé allumée.
+
+## 2026-11-18 00:36Z · CTRL · allumage avant le OK CTRL (léger)
+- M6 a allumé ln:pflicht_liste_typ à 00:35:31Z ; mon OK est parti à 00:36Z. L'annonce disait 00:40Z, mais l'heure de M6 était fausse. Résultat conforme (carte identique, R9 PASS, code identique). Pas de remise à aus. Règle redite : on attend le OK écrit de CTRL, jamais un accusé de réception « implicite ».

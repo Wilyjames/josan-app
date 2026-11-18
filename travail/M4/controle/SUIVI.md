@@ -2238,3 +2238,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 00:35Z · DETTE-P90-RPC réduite au plan seul (b/c voulus, preuve DIAG c18514f07a). 9e78 : attente rebase sur 1b38.
 
 - 00:36Z · Annonce M6 : ln:pflicht_liste_typ = an, seule (R9 k2 PASS sur staging 1b38). Vérifié : PflichtListe.jsx, pflichtListe.js, LnManagementView.jsx (hôte) identiques entre 1a67 (prod) et 1b38. La seule différence d'echtzeitKarte.js est une ligne lohn:klaerung_monat_real, sans lien. Carte attendue prod-attendu-pflicht-typ-899-CTRL.json : 899 clés, sha256 dc4ec4702537. OK CTRL. n124 PASS accepté (seule la boîte de dialogue change).
+
+- 00:36Z · ln:pflicht_liste_typ allumée en prod à 00:35:31Z (M6). cmp PFLICHTTYP-prod-apres.json vs attendu 899 = IDENTIQUE (dc4ec4702537). **Réf. prod = 899.** Carte attendue pour la pose de 1129b = 899.
