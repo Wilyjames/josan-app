@@ -301,3 +301,4 @@
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
 | HF1129M | hf/1129m : Lf Abschnitt 1 (21a22ba7e3, clé projektierung:lf_abschnitt1) + fuhrpark-pdf a1bae575c4 si CONFORME ; staging + R9 390/1280 Betra inventée ; prod ; puis clé sur minute pleine | ASM puis M6 | CTRL | EN_COURS |  |  |
+| HF-GEBURTSTAG | Hotfix vœu d anniversaire : plus d envoi direct d un texte fixe ; saisie préremplie d un vœu court varié (≥ 12 variantes, 3 propositions), modifiable ; clé chat:glueckwunsch_selbst_1119 ; dans hf/1129m | M6.a11y-tuto | CTRL | EN_COURS |  |  |

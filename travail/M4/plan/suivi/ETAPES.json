@@ -3259,11 +3259,26 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Ordre du propriétaire (fenêtre Projektierung 19.11 00:50 Berlin). CTRL hejw + DEMANDE hf-1129m ; ASM assemble. | 23:56:19Z : + 1ffe784bf7 (bancs cas limites Projektierung, vwmf)",
+   "note": "Ordre du propriétaire (fenêtre Projektierung 19.11 00:50 Berlin). CTRL hejw + DEMANDE hf-1129m ; ASM assemble. | 23:56:19Z : + 1ffe784bf7 (bancs cas limites Projektierung, vwmf) | 23:57:29Z : + hotfix vœu d'anniversaire (HF-GEBURTSTAG) quand CONFORME",
    "id": "HF1129M",
    "phase": "Journée 18.11",
    "quoi": "hf/1129m : Lf Abschnitt 1 (21a22ba7e3, clé projektierung:lf_abschnitt1) + fuhrpark-pdf a1bae575c4 si CONFORME ; staging + R9 390/1280 Betra inventée ; prod ; puis clé sur minute pleine",
    "qui": "ASM puis M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "Ordre du propriétaire 19.11 00:55 Berlin (capture du fil Alle Mitarbeiter). Branche m6/hf-geburtstag-selbst-1119.",
+   "id": "HF-GEBURTSTAG",
+   "phase": "Journée 18.11",
+   "quoi": "Hotfix vœu d anniversaire : plus d envoi direct d un texte fixe ; saisie préremplie d un vœu court varié (≥ 12 variantes, 3 propositions), modifiable ; clé chat:glueckwunsch_selbst_1119 ; dans hf/1129m",
+   "qui": "M6.a11y-tuto",
    "controle": "CTRL"
   }
  ]
