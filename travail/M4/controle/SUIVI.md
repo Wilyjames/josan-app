@@ -2732,3 +2732,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    (3) en prod, 150000 puis 150100 en SQL direct, inscrites au REGISTRE avec leur md5 (bda757016af7, acce3ee963a0) ; pg_get_functiondef relue, marque sakra_zb présente 1 fois dans spec_von et dans ma_zeitbefunde_sicht ; md5 de la spec = 9bdd62bd… ;
    (4) clé sur une minute pleine, puis cmp, COMPTAGE, err24 et vitesse +5 (porte MA si possible ; l'accueil seul ne suffit pas).
    Au 1er écart, AUS. Cloche au-fehlt : classée par M6, voulu (n°112), d'accord.
+- 14:20Z · Relecture CTRL des pg_get_functiondef du staging (zb/staging-lohn_sakra_zb_{zellen,sicht}-150100.sql) : le corps de chaque fonction, sans commentaires ni blancs, est IDENTIQUE à celui de 150100 dans 8a9b (md5 normalisés 4e00e034 et f4e8fb3d). La pose staging est conforme. Carte lotZB 958 90eb9b03b394 prête. On attend le OUI de M3 et de M3.paie (u2qt) et les voisins de LOHN.
