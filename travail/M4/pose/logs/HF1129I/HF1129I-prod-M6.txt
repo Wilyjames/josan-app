@@ -1,2 +1,6 @@
 R9-B (staging 813de55890) : chevron survol 1280 PASS (heure 1136–1166, ⌄ 1166–1200), toucher 390 PASS, rond J PASS, toast 390/1280 PASS (hors J), cloche MA → groupe ouvert en bas PASS (bureau idem), balayage 21 admin + 11/12 MA OK (403 josan_rueckmeldung_lesen connu, préexistant). Harnais Sakra : colonne Abrechnung PASS, gesehen PASS, vues lohn/dispo identiques, vitesse 0 %, MAIS boutons de rôle FAIL partiel (avec décompte : « Zurücknehmen » et « Gesehen » restent visibles désactivés sous AN) → ze:sakra_rolle_knoepfe_aus reste AUS, ticket DIAG.
 12:30:48Z témoin staging renouvelé (même sha). 12:30:5xZ–12:31:30Z deploy prod hf/1129i 813de55890, sans db push, version 563ff4ec, bundle index-DC7otNJ0.js. CTRL CONFORME 12:04Z.
++5 : 12:36:35Z
++5 : 0.272387 0.313365 0.202770 0.147137 0.183489 
++5 : 0.582250 0.456690 0.360997 0.135342 0.306161 
++5 : production 0.2 h : 2 lignes d'erreur (plafond 1000)
