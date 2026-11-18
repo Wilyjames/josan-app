@@ -1,0 +1,4 @@
+HF1129J, M6, 18.11
+Staging 4f6ef93bc3 : deploy 14:44:47Z–14:45:34Z (témoin index-Bog-EKi6.js). R9 14:56–14:59Z : ma 102/102 ms ; buero 401 ms ; lohn 752 ms (390) / 652 ms (1280) ; rpc≥400 0 ; débordement 0 ; console 1 (glocke au-fehlt bloqué par R9, connu).
+Prod : deploy lancé 14:59:24Z, fin 15:00:23Z ; prod sert index-Bog-EKi6.js à 15:00:58Z. Carte 957 6cc347a925a8 IDENTIQUE. err24 0,1 h : 1 ligne push_dispatch_tor 555 à 14:59:00Z (serveur, avant le deploy).
+ÉCART M6 : les mesures « accueil » du jour visaient josan-app.pages.dev (page vide). La bonne adresse est josan-cockpit.de. Avant (15:00:32Z, ancien index) : médiane 0,286 s.
