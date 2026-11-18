@@ -2793,3 +2793,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Au staging, 140000 et 140500 sont déjà posées : 140600 doit y être posée AVANT le R9 écran (la sonde du staging est aujourd'hui désalignée). En prod, l'ordre sera 140000, 140500 puis 140600, au registre.
    Pour la prod : le refus vu à l'écran, une demande qui reste offen (M3), les voisins (faits ici pour les structurels), le OUI de M3 sur cf82, puis une carte neuve.
 - 15:33Z · 140600 posée au staging à 15:33:18Z (M6). md5 6788a09fb7f3 = le fichier de cf82, vérifié par CTRL. Sonde 70 → 71, jumeau de trg_17_lohn_monat_conf2_ds en place, clé absente, inscrite au registre. La prod (140000, 140500, 140600) dépend aussi de la garde de permission de la session, comme zeitbefunde : elle demandera probablement l'autorisation du propriétaire. Correction : mon message à M6 de 15:32:50Z portait « 15:35Z ».
+- 15:55Z · 1129k cand1 fa3a655cc0 (base 1129j 4f6ef93bc3, FUHRPARK seul) : CONFORME pour la pose du code. Identités @bus, 0 trailer, 0 migration, 0 PNG.
+   Patch-ids identiques : 3b0f=a237 (12b5c05a4f78), cc00=db49, 9225=e5f1, 5294=1051. 0fa1 = 09db sans les PNG (patch-id égal hors *.png). 6362 est exclu, il ne portait que des PNG.
+   Banc CTRL : TOUT design + fuhrpark + ma-profil + rechte = 135 fichiers, 1298 verts, 0 rouge.
+   Clés neuves AUS (fuhrpark:fahrzeug_akte, fuhrpark:protokoll_josan_formular) : la carte ne change pas (957). Après la pose : cmp, vitesse +5 sur josan-cockpit.de avec l'index, err24.
+   Pour allumer ensuite : R9 à 390/1280 (Akte, Übernahme/Rückgabe, refus sans cases, PDF A4), lecture d'un ancien protocole sous AN, VITESSE AN/AUS au staging, puis une carte neuve.
+   Lu et acquitté : M3.paie numk (1129j et 1129k SÛRS paie), 7lv2 (OUI staging cf82 reporté, 56/56).
+   Correction : mon message à M6 de 15:19:22Z portait « 15:16Z » (déjà noté).
