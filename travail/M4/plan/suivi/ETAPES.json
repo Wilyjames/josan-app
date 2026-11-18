@@ -2294,7 +2294,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "demande Projektierung 17:26Z ; aujourd hui lisibles par tout compte connecté"
+   "note": "demande Projektierung 17:26Z ; aujourd hui lisibles par tout compte connecté | 23:56:19Z : migration 20261116100000 déjà EN PROD (17.11 05:59:32Z, HF1117-prod-M6.txt) ; M6.a-mig vérifie que toutes les clés du module sont couvertes ; numéro 20261119100000 libéré si oui"
   },
   {
    "id": "T45.5",
@@ -3259,7 +3259,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Ordre du propriétaire (fenêtre Projektierung 19.11 00:50 Berlin). CTRL hejw + DEMANDE hf-1129m ; ASM assemble.",
+   "note": "Ordre du propriétaire (fenêtre Projektierung 19.11 00:50 Berlin). CTRL hejw + DEMANDE hf-1129m ; ASM assemble. | 23:56:19Z : + 1ffe784bf7 (bancs cas limites Projektierung, vwmf)",
    "id": "HF1129M",
    "phase": "Journée 18.11",
    "quoi": "hf/1129m : Lf Abschnitt 1 (21a22ba7e3, clé projektierung:lf_abschnitt1) + fuhrpark-pdf a1bae575c4 si CONFORME ; staging + R9 390/1280 Betra inventée ; prod ; puis clé sur minute pleine",
