@@ -689,3 +689,7 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 
 ## 2026-11-18 00:36Z · CTRL · allumage avant le OK CTRL (léger)
 - M6 a allumé ln:pflicht_liste_typ à 00:35:31Z ; mon OK est parti à 00:36Z. L'annonce disait 00:40Z, mais l'heure de M6 était fausse. Résultat conforme (carte identique, R9 PASS, code identique). Pas de remise à aus. Règle redite : on attend le OK écrit de CTRL, jamais un accusé de réception « implicite ».
+
+## 2026-11-18 02:10Z · CTRL · okt-pruefen-pglite — rouge de banc né dans hf/1129a (c3f0c3ce0c NOMS-A, M1.liaison-m3)
+- Le cas « compte restreint » renvoie « permission denied for table app_config » au lieu d'un refus propre. Cause : IMPORT_KONFIG_SQL (wocheErsetzenPlan.js) lit maintenant read_from par un 2e select. Ce texte SQL n'est joué que par les outils d'import scripts/dispo/woche-ersetzen*.mjs, que lance un opérateur. L'app ne joue pas ce SQL. Aucun effet sur l'app en prod.
+- Dette nommée, non bloquante pour 1129b (même statut que liens-format ⑤). Correction par l'auteur (NOMS-A), pour 1129c si elle est prête, sinon pour le train suivant.

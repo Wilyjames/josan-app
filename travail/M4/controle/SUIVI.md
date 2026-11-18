@@ -2266,3 +2266,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 01:36Z · Décision M6 : l eslint PROJ sort de 1129c (ASM l a retiré). Il aura son propre train juste après 1129c, avec un global complet + une passe App.jsx. cand2 1129c = 6008, 36c0, e868, hf2b e62c+d014, e7ee, ma-b (21), puis la chaîne.
 
 - 01:40Z · PROJ 7567f7f41f (FA Telefon, remplace 6008) : CONFORME. Plus de clef d appareil ; sans adresse de compte, rien n est lu ni écrit. 90 fichiers, 1825 verts, 0 trailer. Effacement à la déconnexion : non demandé. Le numéro n est proposé qu au compte qui l a tapé ; le R9 le vérifie (appareil partagé, A puis B).
+
+- 02:10Z · La machine a redémarré (~02:04Z). Passe App.jsx 6de3 (hf/1128) FINIE : 14 paquets, 1984 bancs, 6 fichiers rouges, tous connus : audit-gesten (hérité, déjà rouge sur 6dec), josan-v2-001 (réglé en 1129b), tl-antraege (environnement), seiten-abdeckung (dette), n124 (hérité, réglé en 1129b), perf-stamm stamm-oeffnen-browser (rouge aussi, joué seul, sur 3cb9 → hérité). **Réserve App.jsx de hf/1128 LEVÉE.**
+- Global 1b38, moitié 1 (ASM) : 1 seul rouge neuf, okt-pruefen-pglite, né dans 1129a (c3f0, NOMS-A). Il ne touche que les outils d'import, pas l'app → dette nommée (ECARTS), non bloquante. J'attends la moitié 2 (~03:35Z).
