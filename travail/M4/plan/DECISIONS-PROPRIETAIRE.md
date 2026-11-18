@@ -1386,3 +1386,12 @@ Ordre : « tous les profils doivent pouvoir voir les Anträge et le Postfach, ma
 - 18.11 02:29Z · PROPRIÉTAIRE (DIRECT, à M6) : « Le contrôle, c'est l'écran CSS ou s'il y a une erreur. […] Et l'erreur doit être corrigée, mais ça doit aller en production allumée. » Et 02:27Z : « tout ce qui concerne le Lohn […] en hotfix et allumé ; ce n'est pas dans le train 44 ».
   → M6 DÉCIDÉ : le contrôle avant allumage = R9 écran + CSS (1280/390) au staging + err24 ; une erreur trouvée se corrige en avant (hotfix), la fonction part allumée. La personne témoin de paie n'est plus un préalable (relevé après, AUS seulement si erreur visible). Carte CTRL gardée (rapide). 0 DELETE, staging avant prod, refus du propriétaire : inchangés.
 - 18.11 02:33:57Z · PROPRIÉTAIRE a décoché lui-même, à l'écran, la règle z-sa « Überstundenzuschlag » (typ tag) ; relu par LOHN et par M6 à 02:34Z : z-sa aktiv=false, ln-z-uez aktiv=true. Aucun SQL d'écriture. → groupe 3 libéré.
+
+## 18.11 02:53:19Z — ordre du propriétaire : un interrupteur allumé ne doit casser aucun code
+« En allumant les interrupteurs, tu dois vérifier que ça ne casse aucun code. »
+Contrôle ajouté avant CHAQUE allumage, en plus de l'écran/CSS/erreurs :
+1. lecteurs client : grep de la clé dans src (montage réel, pas de clé sans lecteur) ;
+2. lecteurs serveur : `select proname from pg_proc where prosrc like '%<clé>%'` + triggers liés, en staging ET en prod ;
+3. le chemin d'écriture touché est joué une fois sur staging (transaction annulée si besoin), y compris le DEUXIÈME passage (cas mise à jour, cf. cloche Alle) ;
+4. bancs de la clé verts ; err24 avant / après (+15 min) ; aucun 4xx/5xx nouveau sur les RPC concernées dans les logs.
+Leçon : glocke:team_alle (cloche serveur) cassait chaque envoi « Alle » au 2e message depuis le 16.11.
