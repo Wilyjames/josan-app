@@ -8,3 +8,4 @@ A HF4 : state:azkkorrektur md5 114e58cd…, 0 entrées.
 B1 master : LS sur verwaltung, antraege, stammdaten, lohneinstellungen ; écriture state:verwaltung ok (einheit, convertiAm, convertiRegel, tageListe relus).
 B2 lohn : app:stammdaten « -S », state:verwaltung « -S », lohneinstellungen « LS » ; écriture app:stammdaten « ligne ou liste absente, rien écrit » (non lisible) → NON PROUVÉ avec Lohn ; relance avec master (Chefin) en cours.
 B3 ma : « -- » sur app:stammdaten, state:antraege, state:verwaltung, state:lohneinstellungen. Le fichier attend L sur stammdaten et antraege « comme aujourd'hui » → ÉCART à juger par M5 (lecture MA via projection/RPC ?).
+RUN 2 (buero = master/Chefin, rollback vérifié, md5 identiques avant/après) : B2 juge LS sur app:stammdaten, state:verwaltung, state:lohneinstellungen ; écriture app:stammdaten ok (UPDATE 1 ligne, arbeitstage + arbeitstageVerlauf relus, rien retiré par le serveur). B3 MA toujours « -- ».
