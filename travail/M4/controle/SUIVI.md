@@ -2610,3 +2610,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Banc CTRL : monat-zu 14/14 vert. Avec la migration de 6904, 1/14 rouge (R-a) : le banc mord. R-b est un banc sur du code déjà juste (la mutation « monday en UTC » de M3.paie doit maintenant être tuée ; à confirmer par M3.paie).
    EFFET MÉTIER sous AN : approuver une absence qui recouvre une Schicht confirmée d'un mois clos est refusé (42501) tant que le mois n'est pas rouvert. Pour CTRL, c'est cohérent (un mois clos est clos pour tous), mais il FAUT LE OUI DE M3 pour la paie. En prod, zuweisungen a 0 ligne aujourd'hui (d8 ohne_zuweisungen) : l'effet est nul tant que la table reste vide.
    R9 à ajouter : le message du refus d'absence doit être lisible à l'écran (quel mois, et comment rouvrir).
+- 13:09Z · ALERTE confidentialité state:zeitbefunde (constat LOHN, relayé par M6 13:08Z). CTRL n'ouvre pas la prod (E64) : la spec de prod n'est PAS vérifiée par CTRL. M6 doit la lire en lecture seule. Ce que CTRL a vérifié dans le DÉPÔT : la migration 20261111111700 (lot L 8) et le runbook docs/schalter/lot-l-sicherheit.md décrivent EXACTEMENT cette fuite. app_state_eigen_lesen sert state:zeitbefunde en entier (sans les €) tant que la spec n'a pas de part « ma ». Le projecteur zeitbefunde (« nur eigene ») a été posé DÉSARMÉ le 11.11 ; aucune migration ne l'arme. Le constat de LOHN est donc cohérent avec le dépôt.
+   Pourquoi CTRL n'arme pas simplement le projecteur : la vue « mein Team » du Sakra est une session MA, et ne recevrait plus que ses propres entrées ; l'écran Sakra casserait. La voie de M6 et LOHN (une spec « ohne » de plus, droit zeitbefund.select, clé neuve lohn:sakra_zeitbefunde_server_1118) est donc justifiée.
+   Ce que CTRL jugera dans le commit :
+   (1) une session MA non-Sakra ne reçoit que ses propres entrées, ou aucun champ texte d'un autre ;
+   (2) le Sakra garde seulement minutes et statut des membres de SON équipe (pas kategorie, text, grund, von, gesehen[].name ni gesehen[].kommentar, belegId, nachtragGrund) ;
+   (3) le bureau (dispo, lohn, chefin) est inchangé, md5 identique ;
+   (4) AUS = aujourd'hui, à l'octet ;
+   (5) un banc pglite qui lit avec un vrai jwt MA, rouge sur 813d et vert avec ;
+   (6) le chemin tables (kvs:zeitbefunde = tables) est couvert, pas seulement app_state ;
+   (7) rollback écrit.
+   Avant l'allumage : le comptage ohne_ma_id du runbook, pour savoir si des entrées ne tiennent qu'au nom.
