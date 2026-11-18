@@ -634,6 +634,11 @@ html[data-komm-voll] #komm-maquette.teamapp #rail .sp{flex:1 1 auto}
    au-dessus de la saisie (102–116 px mesurés + 14 de marge du cadre + de l'air) et se fait plus discret. ---- */
 html[data-komm-voll] .jd-knopf{bottom:140px;right:22px;width:48px;height:48px;opacity:.9}
 html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
+/* 18.11 1129i (b) (M6, 1280) : posé là, le « J » couvrait l'heure de l'avant-dernière bulle à soi (bulles jusqu'au bord du fil).
+   Au bureau, le fil garde à droite la place du rond (22 + 48 px) et un peu d'air : aucune bulle ne passe dessous. */
+@media (min-width:901px) and (min-height:521px){
+  html[data-komm-voll] body:has(.jd-knopf) #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs{padding-right:max(16px,min(63px,6%),calc(22px + 48px + var(--sp-2)))}
+}
 
 /* ---- 5 · le RAIL DES RUBRIQUES : une barre arc-en-ciel. Chaque rubrique garde sa couleur (--c, posée
    par KOMM-11) ; au repos une pilule lavée de cette couleur, ouverte un dégradé plein. ---- */
