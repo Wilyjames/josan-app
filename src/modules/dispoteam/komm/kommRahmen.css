@@ -1949,12 +1949,13 @@ html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp .
 /* 18.11 · R9 (M6, 390, groupe Team) : le toast d'erreur d'envoi (ex. « höchstens 20 … ») se posait SUR le composeur
    (toast 776–834, composeur 742–844) pendant ~10 s : on ne voyait plus son texte. Au téléphone, fil ouvert, le toast
    se pose AU-DESSUS du composeur. Repli fixe (hauteur du composeur d'une ligne + marge) ; là où l'ancrage CSS existe,
-   il suit le bord haut réel du composeur (champ qui grandit, bandeau de réponse). Bureau : inchangé. Le toast reste
-   pleine largeur (styles.js, ≤ 640) et ne prend pas les clics (pointer-events:none). */
-@media (max-width:819px){
-  body:has(#komm-maquette #form.comp) .toasts{bottom:calc(112px + env(safe-area-inset-bottom))}
-  @supports (anchor-name:--komm-comp){
-    #komm-maquette #form.comp{anchor-name:--komm-comp}
-    body:has(#komm-maquette #form.comp) .toasts{position-anchor:--komm-comp;bottom:calc(anchor(top) + var(--sp-2))}
-  }
+   il suit le bord haut réel du composeur (champ qui grandit, bandeau de réponse). Le toast reste pleine largeur
+   (styles.js, ≤ 640) et ne prend pas les clics (pointer-events:none).
+   18.11 1129i (d) (M6, 1280) : au bureau aussi le toast se posait sur la droite du composeur — la règle vaut à toute largeur ;
+   en plein écran, le toast laisse à droite la colonne du rond « J » (posé juste au-dessus de la saisie). */
+body:has(#komm-maquette #form.comp) .toasts{bottom:calc(112px + env(safe-area-inset-bottom))}
+@media (min-width:641px){html[data-komm-voll] body:has(.jd-knopf):has(#komm-maquette #form.comp) .toasts{right:calc(22px + 48px + var(--sp-2))}}
+@supports (anchor-name:--komm-comp){
+  #komm-maquette #form.comp{anchor-name:--komm-comp}
+  body:has(#komm-maquette #form.comp) .toasts{position-anchor:--komm-comp;bottom:calc(anchor(top) + var(--sp-2))}
 }
