@@ -1,0 +1,6 @@
+PAIE4-04 pause prod — M6 — 18.11.2026
+Clé : lohn:nachweis_pause_abrechnung_1117 = an
+Allumage : 2026-11-18T02:30:43Z
+Carte après : 904 · md5 d403d3ef7e11 · sha256 9d6266cdbf3f = attendu CTRL IDENTIQUE
+Relevé témoin : à l écran (propriétaire / LOHN)
+err24 +15 : à venir

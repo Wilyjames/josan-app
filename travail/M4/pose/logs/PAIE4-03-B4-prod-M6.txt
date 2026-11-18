@@ -1,0 +1,8 @@
+PAIE4-03 B4 prod — M6 — 18.11.2026
+Clé : lohn:krank_kette_feiertag_1117 = an
+Ordre du propriétaire 02:22Z/02:29Z ; OK écrit CTRL 02:24Z/02:26Z ; OK M5 (réserves levées)
+Allumage : 2026-11-18T02:28:55Z
+Carte après : 903 · sha256 129e412b8cc7 = attendu CTRL IDENTIQUE
+Relevé témoin : à l écran (propriétaire / LOHN)
+err24 +15 : à venir
+ÉCART M6 : B4 allumée à 02:28:55Z, même minute que D6 (02:28:41Z) — règle CTRL « pas 2 clés dans la même minute » non tenue.

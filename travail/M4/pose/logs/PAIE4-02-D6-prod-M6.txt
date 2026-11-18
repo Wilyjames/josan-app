@@ -1,0 +1,7 @@
+PAIE4-02 D6 prod — M6 — 18.11.2026
+Clé : lohn:verlauf_jahr_monatssumme_1117 = an
+Ordre du propriétaire 02:22Z/02:29Z ; OK écrit CTRL 02:24Z/02:26Z ; OK M5 (réserves levées)
+Allumage : 2026-11-18T02:28:41Z
+Carte après : 902 · sha256 fbccceede2a5 = attendu CTRL IDENTIQUE
+Relevé témoin : à l écran (propriétaire / LOHN)
+err24 +15 : à venir

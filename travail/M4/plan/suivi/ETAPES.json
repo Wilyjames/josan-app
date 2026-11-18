@@ -2640,7 +2640,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "",
+   "note": "posé 02:31Z, migrations 02:32Z, carte 904, clés neuves en R9",
    "id": "POSE-1129B",
    "phase": "Nuit 17.11",
    "quoi": "hf/1129b 1b38179e1e en prod + ses clés neuves allumées dans la même séance (R9 écran/CSS)",
@@ -2779,6 +2779,21 @@
    "id": "VAGUES-1-4",
    "phase": "Nuit 17.11",
    "quoi": "vagues CTRL LISTE-VAGUES-0218 : V1 affichage, V2 protection, V3 écriture (netz:app_config_wache seule en dernier), V4 envoi — R9 écran/CSS puis an",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "PAIE4-B4-PAUSE-D6",
+   "phase": "Nuit 17.11",
+   "quoi": "D6 02:28:41Z, B4 02:28:55Z, pause 02:30:43Z en prod, cartes 902-904 IDENTIQUE ; err24 +15 à faire",
    "qui": "M6",
    "controle": "CTRL"
   }

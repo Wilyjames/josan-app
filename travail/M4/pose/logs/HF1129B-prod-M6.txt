@@ -1,0 +1,12 @@
+HF1129B prod — M6 — 18.11.2026
+Build : 1b38179e1e (asm/hf-1129b-cand) = hf/1129a aca76c20f5 + 1129b
+Ordre du propriétaire 02:22Z/02:29Z ; OK CTRL 02:26Z (pose sans attendre la moitié 2 du global ; moitié 1 : 1 rouge connu okt-pruefen, dette nommée)
+R9 staging : n124 PASS, k2 PASS, P90 = défaut préexistant (DETTE-P90-RPC)
+Migrations : 4 de hf/1129a déjà appliquées en staging 17.11 23:31Z — PROD : À VÉRIFIER/APPLIQUER (voir ci-dessous)
+Témoin staging : 2026-11-18T02:30:37Z index-D3cCiwzC.js
+Deploy prod : 02:30:56Z → 02:31:43Z, bundle servi index-D3cCiwzC.js
+Carte : 904 inchangée (cmp avec PAIE4-04 IDENTIQUE)
+Contrôle visuel prod 1280/390 : pas de débordement, 0 erreur console
+err24 juste après : 2 lignes info « Hook ran successfully » = 0 erreur
+Migrations prod (oubliées avant le deploy, jouées après) : 02:32:44Z 20261113433820 · 02:32:45Z 20261113433830 · 02:32:46Z 20261117110000 · 02:32:47Z 20261118090000 — retour [] chacune ; fonctions antraege_motiv_recht, app_state_e19_01_schreib_garde, c15_e19_01_urteil présentes ; sicherungen : 1 ligne, 0 archivée ; 0 DELETE exécuté ; carte 904 inchangée ; err24 = 0 (2 info).
+ÉCART M6 : migrations appliquées ~1 min APRÈS le deploy client au lieu d avant.
