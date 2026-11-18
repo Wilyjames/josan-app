@@ -32,7 +32,6 @@
 "app_state.ma_schreiben_nur_regel": "ein",
 "app_state:stempel": "server",
 "app_state:version_halten": "an",
-"arbeitsunfall:foto": "an",
 "arbeitsunfall:foto_nur_verbandbuch": "an",
 "arbeitsunfall:unfall_ohne_fileindex": "an",
 "audit:kennzahlen_schirm": "an",
@@ -63,7 +62,6 @@
 "chat:bilanz": "server",
 "chat:nach_abschluss": "ein",
 "chat:tabellen_schutz": "an",
-"chat:teamchat_id_drossel": "an",
 "chat_nebendaten": "ein",
 "cockpit:metier": "an",
 "d8:buero_zeilen": "an",
@@ -135,7 +133,6 @@
 "flotte:fuelwk_treffpunkt": "an",
 "fuhrpark.fiche_fassung": "ein",
 "fuhrpark.rf2_archiv": "ein",
-"fuhrpark:aktueller_ma_schreiben": "an",
 "fuhrpark:bedarf_glocke": "aus",
 "fuhrpark:bedarf_glocke_nur_voll": "an",
 "fuhrpark:bussgeld_abzug": "an",
@@ -915,7 +912,6 @@
 "urlaub:uebertrag_verfall_waechter": "an",
 "verlauf": "tables",
 "verlauf.ein_lesen": "an",
-"verlauf:akteur_ma_id": "an",
 "verlauf:antraege_wie_bildschirm": "an",
 "verlauf:archiv_tabelle": "an",
 "verlauf:austritt_satz_maske": "an",
@@ -950,5 +946,6 @@
 "zeitbefund:abrechnung_ohne_sid": "an",
 "zeitbefund:ist_folgt_person": "an",
 "zeitbefund:ist_glocke_rueckwirkend_sammeln": "an",
+"zeitbefund:zf06_restrisiken": "an",
 "zeiten:ist_offen_bis_antwort": "an"
 }

@@ -724,3 +724,8 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 ## 2026-11-18 07:08Z · CTRL · lot C3
 - C3-03 (07:03:53Z) et C3-04 (07:04:09Z) à 16 s d'écart, contre la règle « une clé de paie par minute ». Sans effet constaté (err24 0), mais la cadence sert à isoler une clé fautive.
 - Cartes JSON de prod non poussées pour 1129e et C3 : le cmp CTRL ne peut pas être fait de mon côté ; demandé à M6.
+
+## 2026-11-18 08:03Z · CTRL · incident staging R9 (M6)
+- Le script R9 n'a pas trouvé le sélecteur de mois ; un « Fall anlegen » a créé une Klärung sur une personne RÉELLE du staging (poste du 01.11). Annulé par l'app (« Fall verwerfen », motif) à 08:00:00Z. Restes : numéro consommé, 2 cloches vers dispo:einsatzleiter, entrées Verlauf/klaerungSpur. 0 SQL, prod non touchée.
+- Constat « miroir sans verworfen » retiré par LOHN : la colonne existe, la ligne est verworfen=TRUE, les lecteurs filtrent !verworfen.
+- Remède R9 : avant chaque clic qui écrit, contrôle mois = août + ligne « R9 », capture avant, essai à blanc. CTRL : l'écriture R9 ne vise QUE des personnes de test ; un geste qui ne trouve pas son mois s'arrête, il ne clique pas.
