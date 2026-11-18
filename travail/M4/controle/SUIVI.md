@@ -2621,3 +2621,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    (6) le chemin tables (kvs:zeitbefunde = tables) est couvert, pas seulement app_state ;
    (7) rollback écrit.
    Avant l'allumage : le comptage ohne_ma_id du runbook, pour savoir si des entrées ne tiennent qu'au nom.
+- 13:12Z · M6 a lu la spec de prod zeitbefunde (lecture seule, 13:11Z). Elle a seulement ohne et schreiben, pas de « ma » : la fuite est CONFIRMÉE en prod. Témoin AUS : md5(spec::text) = 9bdd62bd1b5a3538c797622d9cce3088. read_from = tables. ohne_ma_id = 823 sur 825, que ce soit dans app_state ou dans la table.
+   → Critère (8) ajouté par CTRL :
+   - le filtre d'équipe du Sakra et la règle « nur eigene » passent par ma_schluessel ou le nom, pas par maId (presque toutes les lignes n'ont pas de maId) ;
+   - le banc a une majorité de lignes sans maId ;
+   - le banc a deux personnes au nom proche, pour vérifier qu'il n'y a pas de fuite par un préfixe.
+   Correction : mon message à M6 de 13:09Z portait « 13:10Z ».
