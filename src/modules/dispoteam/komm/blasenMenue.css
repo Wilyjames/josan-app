@@ -21,3 +21,12 @@
 @media (hover:none){
   #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .m .bub:has(>.chev){padding-right:calc(var(--sp-6) + var(--sp-1))}
 }
+/* 18.11.2026 · R9 (M6, staging cand2, groupe Team à 390, clé ui:teamdispo_premium_chats AN) : la feuille premium
+   (teamPremium.css, 7 identifiants + :has) remet la bulle à « padding 8px 12px 6px » — la colonne de ⌄ (règle ci-dessus)
+   disparaissait : l'heure (« 10… ») et la fin de ligne passaient sous ⌄, dont le dégradé VERT (--wa-aus) tranchait sur la
+   bulle menthe du premium et débordait sous la bulle d'une ligne (bande verte). Au toucher : la colonne tient aussi sous le
+   premium (10 identifiants), et ⌄ n'a plus de fond — rien ne passe dessous, il n'a plus rien à masquer. Survol : inchangé. */
+@media (hover:none){
+  #komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .m .bub:has(>.chev){padding-right:calc(var(--sp-6) + var(--sp-1))}
+  #komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .m .bub>.chev{background:none}
+}
