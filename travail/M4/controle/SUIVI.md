@@ -2306,3 +2306,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 - 02:55Z · Lot 1 de 1129b posé à 02:46:00Z. cmp CTRL = 918 IDENTIQUE. **Réf. prod = 918 38053a6300a5.** Paie 5 : OK écrit pour P1 abzug_verfuegbar_alles → 919 0a3a89775f83 et P2 ln_versionen_uez_schutz → 920 d246c810b918.
 - LOHN 11ac1def71 (lohn:uez_wochentag_sperre_1118, AUS ; base c046, 1 commit) et DIAG e4f8f8fa42 (Tank ghost, CSS seul, .mx-tkh) : CONFORMES. Cherry-pick sur 1b38 sans conflit. lohn-1117 + bancs lohn.js/echtzeitKarte/Tank/design + praefixliste : 159 fichiers, 1984 verts. Exclus 0, trailers 0. Note : z-sa est déjà aktiv=false, donc la clé est un filet si quelqu'un la rallume.
+
+- 02:56Z · HF-GLOCKE-ALLE (SQL : team_alle_glocke_nach + josan.intern le temps de la boucle) : OK CTRL sous conditions (R9 réel PASS, fichier dans le dépôt via 1129b2, md5 functiondef, err24, 0 403). Diff contre 20261111430100 = les 3 lignes set_config seules. Garde PROJ 4fb2d2dcd8 : CONFORME. Nouvelle checklist du propriétaire (945c9c7787, ad8e393342) ajoutée à mes OK : lecteurs client/serveur, écriture jouée 2 fois, err24 avant/après, R9 réel 390+1280.
