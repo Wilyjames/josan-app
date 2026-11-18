@@ -2411,3 +2411,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  B04 arbeitsunfall:foto → 952 md5 369eec320f92
  B05 chat:teamchat_id_drossel → 953 md5 9af1d87d8a4c
  B06 zeitbefund:zf06_restrisiken → 954 md5 7b6ae74b50ff
+- 05:36Z · feiertag_arbeitsort : 0 chantier Land ≠ HE en prod (M6, lecture SQL). Carte C07 après B06 : prod-attendu-lotC-0537-07-feiertag-CTRL.json 955 md5 a89f566f98cb. Attend OUI écrit M5.
