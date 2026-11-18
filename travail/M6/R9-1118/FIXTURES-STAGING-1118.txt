@@ -4,3 +4,4 @@ F2 login r9-ma-1118@example.invalid : auth uid 2799ed2b-0b0e-4621-8817-96fd5efd5
 F3 login r9-buero-1118@example.invalid : auth uid b6e89482-f329-48d5-9047-896605b258ba, disposition/fuhrpark → R9 Testperson g1lkhu2 (G38 refuse 2 comptes actifs par Personalakte)
 F4 groupe Team « VT-R9 Testgruppe » : 4b1a7d52-e2ef-456a-89ec-170339a32433, membres ef83ca26 / 2799ed2b / b6e89482 (3 comptes inventés)
 Mots de passe : régénérés par passage, en mémoire seulement. Aucun DELETE.
+F5 login r9-lohn-1118@example.invalid : auth uid fddcec86-cde2-463f-a779-722a793039d6 (API admin auth staging), profil disposition / drole lohn / droles {lohn}, sans mitarbeiter_id, nom « VT-R9 Lohn (Test) »
