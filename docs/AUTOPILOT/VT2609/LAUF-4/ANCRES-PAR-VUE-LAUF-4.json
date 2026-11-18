@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-18T00:04:31.712Z",
+ "erzeugtAm": "2026-11-18T02:25:53.635Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -43062,82 +43062,82 @@
    {
     "anker": "projektierung-fa1",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 155
+    "zeile": 162
    },
    {
     "anker": "projektierung-fa1-aendern",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 227
+    "zeile": 237
    },
    {
     "anker": "projektierung-fa1-alles-kopieren",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 226
+    "zeile": 236
    },
    {
     "anker": "projektierung-fa1-freiwillig",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 236
+    "zeile": 246
    },
    {
     "anker": "projektierung-fa1-gruppe",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 241
+    "zeile": 251
    },
    {
     "anker": "projektierung-fa1-pdf",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 225
+    "zeile": 235
    },
    {
     "anker": "projektierung-fa1-stand",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 231
+    "zeile": 241
    },
    {
     "anker": "projektierung-fa1-unterschrift",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 111
+    "zeile": 114
    },
    {
     "anker": "projektierung-fa1-unterschrift-abbrechen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 129
+    "zeile": 132
    },
    {
     "anker": "projektierung-fa1-unterschrift-bild",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 117
+    "zeile": 120
    },
    {
     "anker": "projektierung-fa1-unterschrift-entfernen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 126
+    "zeile": 129
    },
    {
     "anker": "projektierung-fa1-unterschrift-oeffnen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 124
+    "zeile": 127
    },
    {
     "anker": "projektierung-fa1-unterschrift-pad",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 119
+    "zeile": 122
    },
    {
     "anker": "projektierung-fa1-unterschrift-uebernehmen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 127
+    "zeile": 130
    },
    {
     "anker": "projektierung-fa1-zur-fa",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 260
+    "zeile": 270
    },
    {
     "anker": "projektierung-fa1-zurueck",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 229
+    "zeile": 239
    },
    {
     "anker": "projektierung-funktionen",
