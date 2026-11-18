@@ -200,7 +200,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
           <p className="jf-fuss">{FUSS} · {FORMULAR_VERSION}</p>
           {fehler && <div className="hint rot fp-form-fehler">✕ {fehler}</div>}
           <div className="kf-lt-akt">
-            <button type="button" className="btn-prim btn-prim-breit" data-anker="jf-unterschreiben" disabled={busy || !allesBestaetigt || !!gesperrt} onClick={speichern}>
+            <button type="button" className="btn-prim btn-prim-breit" data-anker="jf-unterschreiben" disabled={busy || !allesBestaetigt || !!gesperrt} title={uebernahme && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}` : gesperrt ? tt(fs.label) : !allesBestaetigt ? tt("Erst die Bestätigungen in Abschnitt 6 ankreuzen — dann unterschreiben.") : ""} onClick={speichern}>
               ✓ {uebernahme ? tt("Übergabe verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
             <button type="button" className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
           </div>
