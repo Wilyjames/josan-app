@@ -9,6 +9,10 @@
 //    ② 390, brouillon de plusieurs lignes (le composeur grandit) : toujours au-dessus, le texte saisi reste visible ;
 //    ③ 1280 : le conteneur des toasts garde sa place d'hier (bottom 18px).
 //  Rouge sur 35be8ee9b1 (① recouvrement 776–834 / 742–844), vert avec. Rien ne sort de 127.0.0.1.
+//  ACTE DE REGISTRE 18.11 · 1129i (d) (M6, 1280 : le toast se pose encore sur la droite du composeur) — ③ disait « au
+//  bureau, rien ne bouge » ; c'était le défaut. ③ devient plus strict, rien n'est retiré : (i) sans composeur (écran
+//  d'accueil, avant Kommunikation) la place d'hier tient toujours (bottom 18px) ; (ii) fil ouvert, le toast finit au-dessus du
+//  composeur, reste dans l'écran et ne couvre pas le rond « J ». Rouge sur f89a34820a (toast 786–826 / composeur 744–844).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -39,6 +43,7 @@ async function gruppeMitToast(breite, entwurf = "") {
   await page.goto("http://127.0.0.1:" + server.httpServer.address().port + "/?dev=dispo&welt=komm");
   await page.getByText("Administrator", { exact: true }).first().click({ timeout: 120000 });
   await page.waitForTimeout(2500);
+  const ohneComp = await page.evaluate(() => (document.querySelector("#form.comp") ? null : (document.querySelector(".toasts") ? getComputedStyle(document.querySelector(".toasts")).bottom : "kein .toasts")));
   await page.evaluate(() => document.querySelector('[data-anker="menue-eintrag-showroom"]').click());
   await page.waitForSelector("#komm-maquette #left .row", { state: "attached", timeout: 120000 });
   await page.waitForTimeout(1200);
@@ -48,7 +53,7 @@ async function gruppeMitToast(breite, entwurf = "") {
   if (entwurf) { await page.fill("#text", entwurf); await page.waitForTimeout(400); }
   await page.evaluate(() => { const c = document.querySelector(".toasts"); const d = document.createElement("div"); d.className = "toast err"; d.setAttribute("data-testid", "toast"); d.textContent = "Senden fehlgeschlagen: höchstens 20 Nachrichten pro Minute"; c.appendChild(d); });
   await page.waitForTimeout(300);
-  return { ctx, page };
+  return { ctx, page, ohneComp };
 }
 const messe = (page) => page.evaluate(() => {
   const r = (e) => { const x = e.getBoundingClientRect(); return { oben: Math.round(x.top), unten: Math.round(x.bottom) }; };
@@ -75,8 +80,15 @@ describe("Kommunikation › groupe Team : le toast d'erreur ne cache plus le com
     } finally { await ctx.close(); }
   }, 300000);
 
-  it("③ 1280 : la place des toasts est celle d'hier", async () => {
-    const { ctx, page } = await gruppeMitToast(1280);
-    try { expect((await messe(page)).bottom).toBe("18px"); } finally { await ctx.close(); }
+  it("③ 1280 : sans composeur, la place d'hier (18px) ; fil ouvert, le toast au-dessus du composeur, hors du rond « J »", async () => {
+    const { ctx, page, ohneComp } = await gruppeMitToast(1280);
+    try {
+      expect(ohneComp, "sans composeur : la place des toasts est celle d'hier").toBe("18px");
+      const m = await messe(page);
+      expect(m.toast.unten, `toast ${m.toast.oben}–${m.toast.unten}, composeur ${m.comp.oben}–${m.comp.unten}`).toBeLessThanOrEqual(m.comp.oben);
+      expect(m.toast.oben, "le toast reste dans l'écran").toBeGreaterThanOrEqual(0);
+      const ueber = await page.evaluate(() => { const j = document.querySelector(".jd-knopf"); if (!j) return false; const a = j.getBoundingClientRect(), b = document.querySelector(".toasts>.toast").getBoundingClientRect(); return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom; });
+      expect(ueber, "le toast ne couvre pas le rond « J »").toBe(false);
+    } finally { await ctx.close(); }
   }, 300000);
 });
