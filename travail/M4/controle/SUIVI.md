@@ -2764,3 +2764,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    - mais M6 refait MAINTENANT, sur josan-cockpit.de, une mesure de prod des écrans touchés (MA Zeiterfassung côté Sakra, Lohn Stammdaten, Urlaub), avec des médianes sur ≥ 5 mesures, à comparer aux valeurs AUS du staging ou du harnais pour le même écran ;
    - au-delà de +20 % sur un écran, la clé de cet écran passe AUS et je rejuge ;
    - à partir de maintenant, chaque mesure de prod porte l'URL et l'empreinte de l'index servi.
+- 15:07Z · Zeitbefunde PROD : NON POSÉ. La garde de permission de la session M6 a refusé le SQL direct de 150000 en prod. M6 ne la contourne pas : CTRL approuve. M6 a vérifié en lecture : rien exécuté (pg_proc lohn_sakra_zb* = 0, spec 9bdd inchangée, clé absente, carte 957).
+   → La FUITE reste OUVERTE en prod (tout compte MA lit les textes, motifs, noms et commentaires des collègues). La décision revient au PROPRIÉTAIRE : il doit autoriser ce geste. Tout est prêt : carte 958 90eb9b03b394, 150000 bda757016af7, 150100 acce3ee963a0, témoin porte MA 73,6 ms / 442 017 octets. CTRL le signale au propriétaire.
+   1129j CLOS : vitesse +5 sur josan-cockpit.de, accueil médiane 0,230 s contre 0,286 s avant ; err24 = seulement la ligne serveur de 14:59:00Z, d'avant le déploiement. CODE PROD = 4f6ef93bc3, CARTE PROD = 957 6cc347a925a8.
+   Correction : mon message à M6 de 15:02:37Z portait « 15:03Z ».
