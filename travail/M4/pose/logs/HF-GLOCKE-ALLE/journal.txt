@@ -4,3 +4,8 @@ cause : team_alle_glocke_nach -> notification_upsert UPDATE des 94 avis tan:alle
 02:52:27Z staging repro (tx rollback) : ERROR 42501
 02:52:35Z staging après correctif : neu=true ; 0 ligne restante
 prod : en attente OK écrit CTRL
+R9 réel staging (sous-agent) : 5/5 PASS (2 envois 390, Glückwunsch, 1280, retrait par l'app, console 0) ; rpc 200
+OK écrit CTRL 02:57Z (sous condition R9 PASS : remplie)
+03:02:17Z prod appliqué ; md5 functiondef avant 80eef9e3db88 -> après 4e15da916c34 = staging 4e15da916c34 ; trigger trg_hotfix_team_alle_glocke O
+migration à mettre au dépôt par ASM dans hf/1129b2 (condition CTRL a)
+reste : 0 « 403 team_alle_senden » sur les vrais envois suivants ; err24 +15 (~03:17Z)
