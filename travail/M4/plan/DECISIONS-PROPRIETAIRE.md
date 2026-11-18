@@ -1401,3 +1401,6 @@ Leçon : glocke:team_alle (cloche serveur) cassait chaque envoi « Alle » au 2e
 - Chaque hotfix (code OU SQL) et chaque allumage : geste R9 réel sur staging (390 + 1280), y compris le chemin d'écriture joué deux fois ; les bancs et les essais SQL ne suffisent plus seuls.
 - Priorité de la nuit : finir tous les hotfix (HF-GLOCKE-ALLE, hf/1129b2, 1129c) et les allumer.
 - 03:12:36Z : ÉCART LOHN — jeton App.jsx réutilisé après restitution (même l.15983, correction wortlaut-249), signalé par LOHN lui-même ; sha valide 83f2c2f83e.
+
+## 18.11 05:08:05Z — ordre du propriétaire : barre des mois sans trou
+Question M6 : « veux-tu pouvoir ouvrir et exporter un mois passé vide, par exemple octobre ? » Réponse : « Oui ca serait top ». → lohn:monat_liste_lueckenlos_1118 à rallumer (carte CTRL, cmp). Rappel M5 : aucun export DATEV au cabinet avant la comparaison AN/AUS.
