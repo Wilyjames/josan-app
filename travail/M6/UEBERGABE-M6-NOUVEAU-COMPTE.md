@@ -158,3 +158,23 @@ Mets à jour `annuaire/M6.md` avec les nouvelles sessions.
 - Le prod-apres.json oublié a bloqué la cmp de CTRL : toujours pousser prod-apres.json + journal.txt.
 - Un rouge de chrono sous charge (team-chat-geste) se tranche en le rejouant seul sur l'ancienne ET la nouvelle tête, puis en informant CTRL.
 - Un message de bus raté (dfga) : lire toute la boîte à chaque passe.
+
+## 8. PLAN DE TRAVAIL (à reprendre tel quel)
+
+- **Source unique** : `travail/M4/plan/suivi/ETAPES.json`, mis à jour à 23:06Z (185 étapes : FAIT 120, EN_COURS 38, A_FAIRE 26, ROUGE 0). Vue lisible : `travail/M4/plan/suivi/SUIVI-MAITRE.md`, régénérée.
+- **Contrôleur** (depuis la racine du bus) : `node outils/m4/suivi.mjs check | suivant | fait <id> <preuve> <contrôle> | md`. Il refuse un FAIT sans heure, preuve et contrôle, ainsi qu'une étape lancée avant ses prérequis. M6 est le SEUL à marquer FAIT.
+- **Page du propriétaire** : `python3 -I travail/M4/plan/suivi/page.py travail/M4/plan/suivi/ETAPES.json <sortie.html>`. Publie-la comme TA page (Artifact) dans le nouveau compte et donne le lien au propriétaire. Republie-la à chaque changement.
+- **Phase « Journée 18.11 »** (J18-*) : c'est l'état réel d'aujourd'hui (§ 4). Les étapes ouvertes, par priorité :
+  1. J18-ZB-PROD (bloqué par la permission) ;
+  2. J18-ZB-SCHREIBEN-HF (LOHN) ;
+  3. J18-MZ-PROD (bloqué par la permission) ;
+  4. J18-ANTRAEGE (LOHN, R-x5 shjg) ;
+  5. J18-MAID ;
+  6. J18-JOSAN-PDF ;
+  7. J18-LNMARKE-SURV ;
+  8. J18-UEBERGABE.
+- **À REVÉRIFIER en premier** : les anciennes étapes EN_COURS des phases HF3, HF, Train 44 et Nuit 17.11. Ce sont HF3.b, HF4, HF5, HF6*, HF8, HF9, HF13b, HF22, HF-CMD, HF-LAGE, T44.*, PJ1, SURV-*, POSE-1129B, PAIE4-RESTE, PAIE4-B4-PAUSE-D6 et MA-CLES. Elles n'ont pas été remises à jour depuis le 18.11 à 03:53Z. Une bonne partie est probablement déjà dans 1129g–1129l en prod.
+  - Contrôle chacune contre le code en prod (e27d61b295) et la carte (958 516c).
+  - Marque FAIT, avec la preuve, celles qui le sont.
+  - Laisse les autres EN_COURS.
+  - Ne marque jamais FAIT sans preuve.
