@@ -3,3 +3,7 @@ Conditions : OUI M3 (relayé CTRL 11:58Z) après témoin staging Vollzeit (aa84b
 git grep écritures arbeitstage (prod f89a) : seulement lib/arbeitstage.js (patch du formulaire BueroPersonal) — aucun écrivain automatique (grep-arbeitstage-f89a.txt).
 12:12:00Z UR-01 lohn:urlaub_regel + lohn:urlaub_regel_tage an (une écriture). Carte 954 9af1ece0e57f, cmp IDENTIQUE. COMPTAGE APRÈS md5 e705d813fa4e IDENTIQUE. err24 0,1 h : 0.
 12:13:00Z UR-02 lohn:gutschrift_personentage an. Carte 955 10ea2f7d1e97, cmp IDENTIQUE. COMPTAGE APRÈS md5 e705d813fa4e IDENTIQUE. err24 0,1 h : 0. Vitesse +5 à 12:18Z.
++5 : 12:18:08Z
++5 : 0.378574 0.462686 0.121457 0.214640 0.171537 
++5 : production 0.2 h : 0 lignes d'erreur (plafond 1000)
++5 : e705d813fa4e
