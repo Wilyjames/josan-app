@@ -2438,3 +2438,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  B3-04 arbeitsunfall:foto → 951 md5 b0e23828b6a2
  B3-05 chat:teamchat_id_drossel → 952 md5 5c4c4c315836
  B3-06 zeitbefund:zf06_restrisiken → 953 md5 df3d89a6d69e
+- 07:13Z · cmp CTRL : HF1129E-prod-apres = 942 IDENTIQUE ; C3-03..07 = 943..947 IDENTIQUES. **Réf. prod = 947 2f0069cf0f45.** Vitesse prod +5 min RAS (M6). Cartes lot B3-0709 (948→953) VALIDES ; OK CTRL par clé après geste d'écriture 2× PASS + vitesse.
