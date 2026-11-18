@@ -8,6 +8,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
@@ -15,6 +16,7 @@ import { wKey } from "../../modules/bestaetigung/logic.js";
 import { packWeek } from "../../lib/woche.js";
 
 const DATEI = "20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql";
+const NEU = "20261118140500_lohn_monat_zuweisung_garde_induit.sql";   // R-a : l'écriture induite jugée (migration NEUVE)
 const SCHALTER = "lohn:monat_zu_conf2_durchfuehrung_1118";
 const MA = "00000000-0000-4000-8000-00000000a001";
 const KONTO = "00000000-0000-4000-8000-00000000a0a1";
@@ -32,14 +34,13 @@ const woche = (w) => ({ tag: w.tag, monday: w.monday, blocks: [{ titles: Array(7
   pers: [{ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { funktion: "SAS", gemeldet: NAME, abgerechnet: "", auto: "" } : null)) }],
   mat: [] }] });
 
-//  stand6904 : la migration telle que 69043e5814 la portait (fixture figée), à la place de celle du dépôt.
-const STAND_6904 = fs.readFileSync(path.join(process.cwd(), "src/__tests__/lohn-1117/fixtures/20261118140000-stand-69043e5814.sql.txt"), "utf8");
+//  stand6904 : 20261118140000 seule (octet pour octet celle de 69043e5814), SANS 20261118140500.
 async function welt(mitFix, stand6904 = false) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) {
-    if (f === DATEI && stand6904) { await db.exec(STAND_6904); continue; }
-    if (mitFix || f !== DATEI) await spielen(db, f);
+    if (f === NEU && stand6904) continue;
+    if (mitFix || (f !== DATEI && f !== NEU)) await spielen(db, f);
   }
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
@@ -183,19 +184,61 @@ describe("5a · mois clos sur le chemin des RPC de Bestätigung (table zuweisung
     expect(an.msg).toMatch(/Monat 2026-10 ist abgeschlossen/);
     expect(an.version).toBe(2);
   }, 120000);
-  it("R-a · ROUGE sur 69043e5814 (D8 coupé) : sous AN, la même absence approuvée passait la Schicht d'octobre en « pendeln » — le trou que 08d4 ferme", async () => {
+  it("R-a · ROUGE sans 20261118140500 (140000 = 69043e5814, D8 coupé) : sous AN, la même absence approuvée passait la Schicht d'octobre en « pendeln » — le trou que 140500 ferme", async () => {
     const db6904 = await welt(true, true);
     try {
-      expect(STAND_6904).toMatch(/if pg_trigger_depth\(\) > 1 then return new; end if;/);
+      const sql140 = fs.readFileSync(path.join(MIG, DATEI), "utf8");
+      expect(crypto.createHash("md5").update(sql140).digest("hex").slice(0, 12), "140000 = 69043e5814").toBe("2410fc1ec276");
+      expect(sql140).toMatch(/if pg_trigger_depth\(\) > 1 then return new; end if;/);
+      expect(fs.readFileSync(path.join(MIG, NEU), "utf8").replace(/--[^\n]*/g, "")).not.toMatch(/pg_trigger_depth/);
       expect((await db6904.query("select coalesce((select c.value ->> 'd8:ohne_zuweisungen' from public.app_config c where c.key = 'read_from'), 'absent') v")).rows[0].v).not.toBe("an");
       expect(await induit(db6904, { an: true })).toMatchObject({ r: "ok", status: "pendeln" });
     } finally { await db6904.close(); }
   }, 180000);
-  it("rejouable : la migration jouée deux fois de plus, même refus ; aucun DELETE", async () => {
-    const sql = fs.readFileSync(path.join(MIG, DATEI), "utf8");
-    expect(sql.replace(/--[^\n]*/g, "")).not.toMatch(/\bdelete\s+from\b|\btruncate\b|\bdrop\s+table\b/i);
-    await neu.exec(sql); await neu.exec(sql);
+  //  R-c (M6) : une zuweisung DÉPLACÉE d'une Schicht à une autre (schicht_id change, rien d'autre), sous claims
+  //  de compte. Le jour est lu sur la nouvelle ET sur l'ancienne Schicht : sortir d'un mois clos ou y entrer → 42501.
+  async function verschieben(db, { von, nach, an }) {
+    await db.exec("begin");
+    try {
+      if (an) await schalter(db, true);
+      const ziel = (await db.query(`insert into public.schichten (baustelle_id, datum, von, bis, source_key)
+        values ($1, $2, '07:00', '15:00', $3) returning id`, [BAU, nach, `plan:rc:${nach}`])).rows[0].id;
+      const z = await zid(db, von);
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: "00000000-0000-4000-8000-0000000000c1", role: "authenticated" })]);
+      await db.exec("savepoint s");
+      try {
+        await db.query("update public.zuweisungen set schicht_id = $1 where id = $2", [ziel, z]);
+        return { r: "ok", datum: (await db.query("select s.datum::text d from public.zuweisungen z join public.schichten s on s.id = z.schicht_id where z.id = $1", [z])).rows[0].d };
+      } catch (e) { await db.exec("rollback to savepoint s"); return { r: e.code, msg: e.message }; }
+    } finally { await db.exec("rollback"); }
+  }
+  const WEGE = { "Okt (clos) → Nov (ouvert)": { von: "okt", nach: "2026-11-10" }, "Nov (ouvert) → Okt (clos)": { von: "nov", nach: "2026-10-13" },
+    "Nov → Nov (ouvert, témoin)": { von: "nov", nach: "2026-11-10" } };
+  it("R-c · AVANT (monde SANS) et AUS : la zuweisung se déplace dans les trois sens, identique", async () => {
+    for (const [k, w] of Object.entries(WEGE)) {
+      const a = await verschieben(alt, { ...w, an: false });
+      expect(a, k).toEqual({ r: "ok", datum: w.nach });
+      expect(await verschieben(neu, { ...w, an: false }), k).toEqual(a);
+    }
+  }, 120000);
+  it("R-c · AN : sortir d'octobre (clos) vers novembre ou y entrer → 42501, octobre nommé ; novembre → novembre passe", async () => {
+    for (const k of ["Okt (clos) → Nov (ouvert)", "Nov (ouvert) → Okt (clos)"]) {
+      const r = await verschieben(neu, { ...WEGE[k], an: true });
+      expect(r.r, k).toBe("42501");
+      expect(r.msg, k).toMatch(/Monat 2026-10 ist abgeschlossen/);
+    }
+    expect(await verschieben(neu, { ...WEGE["Nov → Nov (ouvert, témoin)"], an: true })).toEqual({ r: "ok", datum: "2026-11-10" });
+  }, 120000);
+  it("rejouable : les deux migrations jouées deux fois de plus, même refus ; aucun DELETE", async () => {
+    for (const f of [DATEI, NEU]) {
+      const sql = fs.readFileSync(path.join(MIG, f), "utf8");
+      expect(sql.replace(/--[^\n]*/g, ""), f).not.toMatch(/\bdelete\s+from\b|\btruncate\b|\bdrop\s+table\b/i);
+      await neu.exec(sql); await neu.exec(sql);
+    }
     await schalter(neu, true);
-    try { expect((await geste(neu, ...GESTEN["schicht_bestaetigen Okt"])).r).toBe("42501"); } finally { await schalter(neu, false); }
+    try {
+      expect((await geste(neu, ...GESTEN["schicht_bestaetigen Okt"])).r).toBe("42501");
+      expect((await induit(neu, { an: true })).r, "R-a après rejeu").toBe("42501");
+    } finally { await schalter(neu, false); }
   }, 120000);
 });

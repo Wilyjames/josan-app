@@ -8,6 +8,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, DROLES, KONTEN } from "../droits-fuites/_basis.js";
 
 const MIG = "20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql";
+const NEU = "20261118140500_lohn_monat_zuweisung_garde_induit.sql";   // R-a zuweisungen (migration NEUVE) : absente du monde SANS
 const C2 = "state:conf2", DS = "state:durchfuehrung", SCHALTER = "lohn:monat_zu_conf2_durchfuehrung_1118";
 const ROLLEN = [...DROLES, "ma"];
 const OKT = "12.10-18.10.26", NOV = "09.11-15.11.26", WECHSEL = "26.10-01.11.26";   // WECHSEL : t0..t5 octobre, t6 = 1er novembre
@@ -59,7 +60,7 @@ const schalter = (db, an) => db.exec(an
 async function matrix(db, wer) { const o = {}; for (const [k, [key, a, b]] of Object.entries(FAELLE)) o[k] = await schreibe(db, wer, key, a, b); return o; }
 
 beforeAll(async () => {
-  alt = await basisAufbauen({ ohne: [MIG] });
+  alt = await basisAufbauen({ ohne: [MIG, NEU] });
   neu = await basisAufbauen();
   await decor(alt); await decor(neu);
 }, 300000);
