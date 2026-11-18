@@ -18,9 +18,12 @@
 --  sont lus ; un mois clos (lohnmonat_geschlossen) parmi eux → 42501 « Monat <m> ist abgeschlossen — zuerst
 --  den Monat wieder öffnen » (le texte de l'écran et de 140000).
 --  PAS jugés : une demande déposée ou refusée sans avoir été genehmigt, un commentaire (champ hors tuple), une demande déjà à la corbeille, une réécriture
---  identique, un autre type (gespraech, sonstige, tausch…), une date illisible ou impossible (2026-02-30 : conversion
+--  identique, un autre type (gespraech, sonstige, tausch…) ; une date illisible ou impossible n'ERRE jamais (2026-02-30 : conversion
 --  sûre lohn_monat_zu_antraege_tag, null au lieu de 22008 — CTRL ewma, 18.11 19:43Z).
---  R-x4 (M3.paie) : un bis vide OU impossible vaut von — le mois de von est jugé (un von impossible : pas jugé).
+--  R-x4 (M3.paie) : un bis vide OU impossible vaut von — le mois de von est jugé.
+--  R-x5 (CTRL f2gq ; M3.paie/M3 9x68 ttai) : miroir — un von vide ou impossible vaut bis ; le mois de bis est jugé.
+--  Les DEUX illisibles ou impossibles sur une absence en vigueur (genehmigt, sans deletedAt) : 42501 « Abwesenheit ohne
+--  gültiges Datum (von/bis) » — aucune absence illisible ne passe.
 -- INTERRUPTEUR NEUF : app_config.read_from["lohn:monat_zu_antraege_1118"] = "an" ; absent / autre = AUS = aujourd'hui,
 --  au caractère près (la fonction rend `new` avant toute lecture).
 -- AUCUN DELETE, aucune donnée touchée, aucun droit retiré par la seule pose. REJOUABLE. Sonde réalignée (jumeau probe_*).
@@ -104,10 +107,22 @@ begin
       and (select array_agg(nullif(a.ae -> f, 'null'::jsonb) order by i) from unnest(array['status', 'deletedAt', 'typ', 'art', 'von', 'bis', 'name', 'fileId', 'auVorhanden']) with ordinality u(f, i))
           is not distinct from
           (select array_agg(nullif(a.ne -> f, 'null'::jsonb) order by i) from unnest(array['status', 'deletedAt', 'typ', 'art', 'von', 'bis', 'name', 'fileId', 'auVorhanden']) with ordinality u(f, i));
+    -- R-x5 complet (M3.paie / M3, bus 9x68 ttai) : une absence EN VIGUEUR (urlaub/krank, genehmigt, sans deletedAt) dont
+    -- von ET bis sont tous deux illisibles ou impossibles ne passe pas (la paie compte ces jours par tri de chaînes).
+    if exists (select 1 from (values (a.ae), (a.ne)) q(e)
+                where q.e is not null
+                  and coalesce(q.e ->> 'status', '') = 'genehmigt' and q.e ->> 'typ' in ('urlaub', 'krank')
+                  and coalesce(q.e ->> 'deletedAt', '') = ''
+                  and public.lohn_monat_zu_antraege_tag(left(q.e ->> 'von', 10)) is null
+                  and public.lohn_monat_zu_antraege_tag(left(q.e ->> 'bis', 10)) is null) then
+      raise exception 'Abwesenheit ohne gültiges Datum (von/bis) — zuerst das Datum korrigieren'
+        using errcode = '42501';
+    end if;
     for v_monat in
       select distinct to_char(m, 'YYYY-MM')
         from (values (a.ae), (a.ne)) p(e)
-        cross join lateral (select public.lohn_monat_zu_antraege_tag(left(p.e ->> 'von', 10)) v,
+        cross join lateral (select coalesce(public.lohn_monat_zu_antraege_tag(left(p.e ->> 'von', 10)),   -- R-x5 : von impossible → bis
+                                            public.lohn_monat_zu_antraege_tag(left(p.e ->> 'bis', 10))) v,
                                    coalesce(public.lohn_monat_zu_antraege_tag(left(p.e ->> 'bis', 10)),   -- R-x4 : bis vide OU impossible → von
                                             public.lohn_monat_zu_antraege_tag(left(p.e ->> 'von', 10))) b) d0
         cross join lateral (select d0.v, greatest(d0.b, d0.v) b where d0.v is not null and d0.b is not null) d
