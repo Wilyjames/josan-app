@@ -10,18 +10,21 @@
 --  la clé : un refus d'aujourd'hui — Listen-Wache, c15_e21… — garde son code) sur public.app_state (state:antraege et
 --  demo:state:antraege), fonction lohn_monat_antraege_garde(). Sessions de COMPTE seulement (claims, rôle ≠
 --  service_role). Seule la DIFFÉRENCE est jugée : les Anträge sont appariés par id (ancienne et nouvelle valeur).
---  Un Antrag COMPTE pour la paie s'il est d'un type d'absence (urlaub, krank) ET « genehmigt » avant OU après
---  l'écriture ; il est jugé quand son état de paie change : status, von, bis ou typ (approbation, storno,
---  retrait, dates déplacées, suppression). Tous les jours de l'ancienne ET de la nouvelle période (von..bis)
+--  Un Antrag COMPTE pour la paie s'il est d'un type d'absence (urlaub, krank), « genehmigt » ET sans deletedAt,
+--  avant OU après l'écriture ; il est jugé quand son TUPLE DE PAIE change (M3.paie, bus 4fqi) : status, deletedAt,
+--  typ, art, von, bis, name, fileId, auVorhanden (approbation, storno, retrait, corbeille posée ou retirée, art
+--  payé ↔ unbezahlt, AU apportée en retard, nom, dates déplacées, suppression). Un Antrag SANS id est jugé par
+--  son contenu (T5) : sans jumeau identique de l'autre côté, il est né ou a disparu. Tous les jours de l'ancienne ET de la nouvelle période (von..bis)
 --  sont lus ; un mois clos (lohnmonat_geschlossen) parmi eux → 42501 « Monat <m> ist abgeschlossen — zuerst
 --  den Monat wieder öffnen » (le texte de l'écran et de 140000).
---  PAS jugés : une demande déposée ou refusée sans avoir été genehmigt, un commentaire, un fichier, une réécriture
---  identique, un autre type (gespraech, sonstige, tausch…), une date illisible.
+--  PAS jugés : une demande déposée ou refusée sans avoir été genehmigt, un commentaire (champ hors tuple), une demande déjà à la corbeille, une réécriture
+--  identique, un autre type (gespraech, sonstige, tausch…), une date illisible ou impossible (2026-02-30 : conversion
+--  sûre lohn_monat_zu_antraege_tag, null au lieu de 22008 — CTRL ewma, 18.11 19:43Z).
 -- INTERRUPTEUR NEUF : app_config.read_from["lohn:monat_zu_antraege_1118"] = "an" ; absent / autre = AUS = aujourd'hui,
 --  au caractère près (la fonction rend `new` avant toute lecture).
 -- AUCUN DELETE, aucune donnée touchée, aucun droit retiré par la seule pose. REJOUABLE. Sonde réalignée (jumeau probe_*).
 -- ROLLBACK : drop trigger if exists trg_19z_lohn_monat_antraege on public.app_state ;
---            drop function if exists public.lohn_monat_antraege_garde(), public.lohn_monat_zu_antraege_an() ;
+--            drop function if exists public.lohn_monat_antraege_garde(), public.lohn_monat_zu_antraege_an(), public.lohn_monat_zu_antraege_tag(text) ;
 --            puis dokumente_probe_wachen_angleichen().
 -- Banc : src/__tests__/lohn-1118/monat-zu-antraege-pglite.test.js
 -- =============================================================================
@@ -40,6 +43,21 @@ revoke all on function public.lohn_monat_zu_antraege_an() from public, anon;
 grant execute on function public.lohn_monat_zu_antraege_an() to authenticated, service_role;
 comment on function public.lohn_monat_zu_antraege_an() is
   'LOHN 20261118160000 : interrupteur read_from["lohn:monat_zu_antraege_1118"] = "an" (AUS par défaut) de la garde de mois clos sur state:antraege.';
+
+-- Jour sûr : 'AAAA-MM-JJ' réel → date ; tout le reste (format, 2026-02-30, 2026-13-01…) → null, jamais d'erreur (CTRL ewma).
+create or replace function public.lohn_monat_zu_antraege_tag(p text)
+returns date
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+begin
+  if p is null or p !~ '^\d{4}-\d{2}-\d{2}$' then return null; end if;
+  return p::date;   -- 2026-02-30, 2026-13-01 : 22008, attrapé plus bas
+exception when others then return null;
+end;
+$$;
+revoke all on function public.lohn_monat_zu_antraege_tag(text) from public, anon, authenticated;
 
 create or replace function public.lohn_monat_antraege_garde()
 returns trigger
@@ -66,25 +84,34 @@ begin
   if coalesce(jsonb_typeof(v_neu), '') <> 'array' then v_neu := '[]'::jsonb; end if;
   if coalesce(jsonb_typeof(v_alt), '') <> 'array' then v_alt := '[]'::jsonb; end if;
   for a in
-    with alt as (select e ->> 'id' id, e from jsonb_array_elements(v_alt) e
-                  where jsonb_typeof(e) = 'object' and coalesce(e ->> 'id', '') <> ''),
-         neu as (select e ->> 'id' id, e from jsonb_array_elements(v_neu) e
-                  where jsonb_typeof(e) = 'object' and coalesce(e ->> 'id', '') <> '')
-    select alt.e ae, neu.e ne
-      from alt full join neu on alt.id = neu.id
-     where (coalesce(alt.e ->> 'status', '') = 'genehmigt' and alt.e ->> 'typ' in ('urlaub', 'krank'))
-        or (coalesce(neu.e ->> 'status', '') = 'genehmigt' and neu.e ->> 'typ' in ('urlaub', 'krank'))
+    with alt as (select nullif(e ->> 'id', '') id, e, o from jsonb_array_elements(v_alt) with ordinality x(e, o) where jsonb_typeof(e) = 'object'),
+         neu as (select nullif(e ->> 'id', '') id, e, o from jsonb_array_elements(v_neu) with ordinality x(e, o) where jsonb_typeof(e) = 'object'),
+         -- avec id : appariés par id
+         mit as (select a1.e ae, n1.e ne from (select * from alt where id is not null) a1
+                   full join (select * from neu where id is not null) n1 on a1.id = n1.id),
+         -- T5 (M3.paie) : sans id, jugé par CONTENU — une entrée sans jumelle identique de l'autre côté est née ou disparue
+         oa as (select e, row_number() over (partition by e order by o) n from alt where id is null),
+         onn as (select e, row_number() over (partition by e order by o) n from neu where id is null),
+         ohne as (select oa.e ae, onn.e ne from oa full join onn on oa.e = onn.e and oa.n = onn.n where oa.e is null or onn.e is null),
+         paare as (select * from mit union all select * from ohne)
+    select p.ae, p.ne from paare p
+     where (coalesce(p.ae ->> 'status', '') = 'genehmigt' and p.ae ->> 'typ' in ('urlaub', 'krank') and coalesce(p.ae ->> 'deletedAt', '') = '')
+        or (coalesce(p.ne ->> 'status', '') = 'genehmigt' and p.ne ->> 'typ' in ('urlaub', 'krank') and coalesce(p.ne ->> 'deletedAt', '') = '')
   loop
-    continue when (a.ae ->> 'status', a.ae ->> 'von', a.ae ->> 'bis', a.ae ->> 'typ')
-                  is not distinct from (a.ne ->> 'status', a.ne ->> 'von', a.ne ->> 'bis', a.ne ->> 'typ');
+    -- le tuple de paie (M3.paie, bus 4fqi) ; un null JSON vaut un champ absent
+    continue when a.ae is not null and a.ne is not null
+      and (select array_agg(nullif(a.ae -> f, 'null'::jsonb) order by i) from unnest(array['status', 'deletedAt', 'typ', 'art', 'von', 'bis', 'name', 'fileId', 'auVorhanden']) with ordinality u(f, i))
+          is not distinct from
+          (select array_agg(nullif(a.ne -> f, 'null'::jsonb) order by i) from unnest(array['status', 'deletedAt', 'typ', 'art', 'von', 'bis', 'name', 'fileId', 'auVorhanden']) with ordinality u(f, i));
     for v_monat in
       select distinct to_char(m, 'YYYY-MM')
         from (values (a.ae), (a.ne)) p(e)
-        cross join lateral (select left(p.e ->> 'von', 10) v, left(coalesce(nullif(p.e ->> 'bis', ''), p.e ->> 'von'), 10) b) d
-        cross join lateral generate_series(date_trunc('month', d.v::date), date_trunc('month', greatest(d.b::date, d.v::date)), interval '1 month') m
+        cross join lateral (select public.lohn_monat_zu_antraege_tag(left(p.e ->> 'von', 10)) v,
+                                   public.lohn_monat_zu_antraege_tag(left(coalesce(nullif(p.e ->> 'bis', ''), p.e ->> 'von'), 10)) b) d0
+        cross join lateral (select d0.v, greatest(d0.b, d0.v) b where d0.v is not null and d0.b is not null) d
+        cross join lateral generate_series(date_trunc('month', d.v), date_trunc('month', d.b), interval '1 month') m
        where p.e is not null
-         and d.v ~ '^\d{4}-\d{2}-\d{2}$' and d.b ~ '^\d{4}-\d{2}-\d{2}$'
-         and d.v::date > date '2000-01-01' and greatest(d.b::date, d.v::date) - d.v::date < 3700
+         and d.v > date '2000-01-01' and d.b - d.v < 3700
        order by 1
     loop
       if public.lohnmonat_geschlossen(v_monat, v_vor) then
