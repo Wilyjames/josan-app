@@ -6,7 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { createElement, useRef, useState } from "react"; import { josanFormularAn } from "../josanFormular.js"; import JosanProtokollSheet from "../josanSheet.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -70,7 +70,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   // paraît à l'endroit même où on l'a saisie, et il y reste jusqu'à correction.
   const [fehler, setFehler] = useState("");
   // T08 : l'heure déclarée — seulement sous read_from["fuhrpark:protokoll_datum"] ; vide = maintenant (rien n'est envoyé).
-  const [zeitAn] = useState(() => protokollDatumAn()); const [offenSeit] = useState(() => Date.now());   // l'heure d'ouverture de la feuille : référence du rendu (la porte rejuge à l'envoi)
+  const [zeitAn] = useState(() => protokollDatumAn()); const [josanAn] = useState(() => josanFormularAn()); const [offenSeit] = useState(() => Date.now());   // l'heure d'ouverture de la feuille : référence du rendu (la porte rejuge à l'envoi)
   const [zeitLokal, setZeitLokal] = useState(""); const [zeitGrund, setZeitGrund] = useState("");
   const zeitIso = zeitAn && zeitLokal ? lokalNachIso(zeitLokal) : null;
   const nachtrag = !!zeitIso && Date.parse(zeitIso) < offenSeit - NACHTRAG_AB_MIN * 60000;
@@ -123,7 +123,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
     }
     finally { laeuft.current = false; setBusy(false); }
   };
-  const fondVerlassen = () => { if (clean(km) || clean(zustand) || clean(maengel) || unterschrift || fotos.length || tank !== "voll" || (!maVorgabe && clean(maName)) || (art === "uebernahme" && (bedingungenOk || schaeden || clean(bedingungen) !== clean(fahrzeug.notiz || "")))) { setFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   // n°83 : l'écrit reste, le toast alerte
+  const fondVerlassen = () => { if (clean(km) || clean(zustand) || clean(maengel) || unterschrift || fotos.length || tank !== "voll" || (!maVorgabe && clean(maName)) || (art === "uebernahme" && (bedingungenOk || schaeden || clean(bedingungen) !== clean(fahrzeug.notiz || "")))) { setFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   if (josanAn) return createElement(JosanProtokollSheet, { fahrzeug, fp, mitarbeiter, wer, rolle, selbst, maVorgabe, toast, onClose, palette });   /* HF 18.11 : AN fuhrpark:protokoll_josan_formular = le formulaire papier Josan (APRÈS tous les hooks : leur ordre ne bouge pas) ; AUS = la feuille d'aujourd'hui, mot pour mot */   // n°83 : l'écrit reste, le toast alerte
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) fondVerlassen(); }}>
       <div className="modal ma-mat-sheet" {...dialogA11y(fahrzeug.kennzeichen)} onClick={(e) => e.stopPropagation()}>

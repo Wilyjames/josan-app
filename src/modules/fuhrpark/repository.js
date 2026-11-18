@@ -50,7 +50,7 @@ import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis } from "./bussgel
  *  Mitarbeiter, le journal et l'écran doivent lire le MÊME mot. */
 export const FZ_ANFRAGE_FAHRZEUG_ENTFERNT = "Fahrzeug entfernt";
 import { notificationsRepository } from "../notifications/repository.js";
-import { protokollDatumAn, protokollZeitFehler, protokolleVor, protokollWann } from "./protokollZeit.js"; import { fahrzeugAkteAn, protokollMaMeldungen, papierMaMeldung } from "./fahrzeugAkte.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : la cloche MA détaillée (AUS fuhrpark:fahrzeug_akte) */   // T08 (M1.ba-13) : le protocole daté après coup
+import { protokollDatumAn, protokollZeitFehler, protokolleVor, protokollWann } from "./protokollZeit.js"; import { fahrzeugAkteAn, protokollMaMeldungen, papierMaMeldung } from "./fahrzeugAkte.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : la cloche MA détaillée (AUS fuhrpark:fahrzeug_akte) */ import { josanFormularAn, formularFehler, formularSauber } from "./josanFormular.js";   /* HF 18.11 : le formulaire papier Josan (AUS fuhrpark:protokoll_josan_formular) */   // T08 (M1.ba-13) : le protocole daté après coup
 
 // Émission cloche best-effort (même pattern que le module material).
 const fpMelden = (n) => notificationsRepository.sende(n)
@@ -1312,7 +1312,7 @@ const kv = {
     // protocole antidaté se juge contre ceux d'AVANT son heure (protokolleVor) ; chevauchement : protokollZeit.js (+ serveur).
     const zeitpunkt = p && p.zeitpunkt && protokollDatumAn() ? p.zeitpunkt : null;
     const fehler = protokollFehler(p, zeitpunkt ? protokolleVor(S.protokolle, p.fahrzeugId, zeitpunkt) : S.protokolle);
-    if (fehler) throw new Error(fehler);
+    if (fehler) throw new Error(fehler); if (josanFormularAn()) { const fF = formularFehler(p.art, p.formular); if (fF) throw new Error(fF); }   // HF 18.11 (AN fuhrpark:protokoll_josan_formular) : sans les cases obligatoires, la PORTE refuse — pas seulement le bouton
     const zFehler = zeitpunkt ? protokollZeitFehler({ ...p, zeitpunkt }, S.protokolle) : null;
     if (zFehler) throw new Error(zFehler);
     const fz = S.fahrzeuge.find((f) => f.id === p.fahrzeugId);
@@ -1363,7 +1363,7 @@ const kv = {
     // APRÈS la pièce, par la porte `zuordnen` elle-même : voir
     // `protokollZuordnungFolgen` sous la façade.
     // T08 : `ts` reste l'heure de SAISIE ; `zeitpunkt` l'heure déclarée, avec son motif (hors du littéral : la branche terrain de ba-05 y ajoute `fotoIds`).
-    if (zeitpunkt) Object.assign(neu, { zeitpunkt: new Date(zeitpunkt).toISOString(), zeitpunktGrund: clean(p.zeitpunktGrund) || null });
+    if (zeitpunkt) Object.assign(neu, { zeitpunkt: new Date(zeitpunkt).toISOString(), zeitpunktGrund: clean(p.zeitpunktGrund) || null }); if (josanFormularAn()) neu.formular = formularSauber(p.formular);   // HF 18.11 : champ NEUF (version du texte, confirmations, heure) — ajouté, rien n'est réécrit
     await sSet(FUHRPARK_KEY, { ...S,
       protokolle: [...(S.protokolle || []), neu] });
     // 03.09.2026 — dette des écritures muettes (n°158). Le procès-verbal SIGNÉ

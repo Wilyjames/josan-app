@@ -1,0 +1,87 @@
+Quelle : Papierformular Josan GmbH, Foto des Inhabers 18.11.2026 (transkribiert durch M6)
+Ergänzung « Führerschein: » auf Anordnung des Inhabers vom 18.11.2026.
+Keine Namen, keine Kennzeichen, keine echten Personendaten. Eine Zeile = ein Absatz.
+Der Banc vergleicht die Texte der Anwendung ZEICHEN FÜR ZEICHEN mit diesen Zeilen.
+
+[KOPF]
+Josan GmbH
+Werner-von-Siemens-Str. 2 | 64319 Pfungstadt
+dispo@josan-gmbh.de | josan-bahnbetrieb.de
+
+[TITEL]
+Fahrzeug-Übergabeprotokoll
+Dokumentation der Übergabe eines Firmenfahrzeugs an Mitarbeitende
+
+[TITEL_RUECKGABE]
+Fahrzeug-Rückgabeprotokoll
+
+[1]
+Angaben zur Übergabe
+Übergabedatum / Uhrzeit
+Übergabeort
+Geplantes Rückgabedatum / Uhrzeit
+Empfangende Person / Mitarbeiter
+Übergebende Person
+
+[2]
+Fahrzeugangaben
+Kennzeichen
+Hersteller / Modell
+Kilometerstand bei Übergabe
+Fahrzeug-Ident.-Nr. (optional)
+Tankstand / Ladestand
+Leer
+1/4
+1/2
+3/4
+Voll
+Schlüsselanzahl
+
+[3]
+Fahrzeugzustand bei Übergabe
+Bitte ankreuzen. Vorschäden und Mängel unten sowie in der Schadensskizze genau markieren.
+in Ordnung
+Mangel
+nicht geprüft
+Karosserie / Lack
+Scheiben / Spiegel
+Reifen / Felgen
+Beleuchtung / Blinker
+Innenraum / Sauberkeit
+Sichtbare Warnleuchten
+
+[4]
+Übergebene Schlüssel, Unterlagen und Ausstattung
+Fahrzeugschlüssel / Ersatzschlüssel
+Tankkarte / Ladekarte
+Zulassungsbescheinigung Teil I
+Original
+Kopie
+Warnwesten / Warndreieck / Verbandkasten
+
+[5]
+Vorschäden, Fehlteile oder sonstige Bemerkungen
+Keine sichtbaren Vorschäden festgestellt
+Schäden dokumentiert / Fotos beigefügt
+
+[6]
+Haftung bei Schäden und Bestätigung
+Unfälle und Schäden sind unverzüglich der Josan GmbH zu melden; Reparaturen bedürfen der vorherigen Freigabe. Für schuldhaft verursachte Unfall- und Reparaturkosten gilt die gesetzliche Arbeitnehmerhaftung: keine Haftung bei leichtester Fahrlässigkeit, anteilige Haftung bei mittlerer Fahrlässigkeit und grundsätzlich volle Haftung bei grober Fahrlässigkeit oder Vorsatz.
+Sauberkeit bei Übergabe und Rückgabe: Das Fahrzeug wird sauber übergeben und ist bei Rückgabe innen und außen sauber sowie frei von Abfällen und persönlichen Gegenständen zurückzugeben.
+Führerschein: Die empfangende Person bestätigt, eine gültige Fahrerlaubnis der erforderlichen Klasse zu besitzen und den Führerschein im Original bei sich zu führen. Es besteht weder ein Fahrverbot noch ein Entzug der Fahrerlaubnis. Ein Fahrverbot, ein Entzug oder der Verlust des Führerscheins ist der Josan GmbH unverzüglich zu melden; das Fahrzeug darf dann nicht geführt werden.
+Das oben bezeichnete Fahrzeug wurde im dokumentierten Zustand mit den angekreuzten Gegenständen übergeben. Die unterzeichnenden Personen bestätigen die Angaben zum Zeitpunkt der Übergabe.
+
+[UNTERSCHRIFTEN]
+Unterschrift übergebende Person
+Unterschrift empfangende Person
+
+[FUSS]
+Josan GmbH · Fahrzeugverwaltung · Übergabeprotokoll
+
+[BESTAETIGUNGEN]
+Führerschein im Original dabei, kein Fahrverbot
+Sauberkeit gelesen
+Haftung bei Schäden gelesen
+
+[VERSION]
+josan-uep-2026-11
