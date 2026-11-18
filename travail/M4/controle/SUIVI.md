@@ -2373,3 +2373,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  06 lohn:gutschrift_personentage → 932 md5 bf4764675193
  01-03 : OK CTRL seul (pas de paie : urlaub_unter_minimum = Hinweis seul, ne calcule rien, ne relève jamais la valeur). 04-06 : OUI écrit M5 d'abord (gutschrift a besoin des 2 urlaub_regel*).
 - e19_01 (porte C15, pas une des 7 portes Gate Sweep) : ouvrable cette nuit SEULEMENT après chat:abteilung_gesten_eigene AN + R9 PASS ; puis scharf=true au staging d'abord, chemin d'écriture joué 2 fois (rôle permis → écrit ; rôle non permis → refusé), lecteurs pg_proc + triggers staging et prod, err24 avant/après ; puis prod. Sinon : pas cette nuit.
+
+- 05:02Z · Cartes 1129c refaites SANS chat:abteilung_gesten_eigene (R9 non prouvée, reste aus, e19_01 fermée cette nuit) — base 926 174125a9a3d4 ; les anciennes c3-0N sont remplacées :
+ 01 stammdaten:umbenennen_plan_nachziehen → 927 md5 7c1b038421fe
+ 02 verwaltung:urlaub_unter_minimum → 928 md5 5cc4957278ad
+ 03 lohn:urlaub_regel → 929 md5 a8c210e11a4b
+ 04 lohn:urlaub_regel_tage → 930 md5 d8f6241ccb4d
+ 05 lohn:gutschrift_personentage → 931 md5 01c86ac85e72
+ 01-02 : OK CTRL (après deploy f42b + verdict bancs). 03+04 ENSEMBLE puis 05 : après R9 PAIE 44 PASS (OUI M5 89xo).
