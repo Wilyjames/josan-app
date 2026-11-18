@@ -183,9 +183,9 @@ const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur 
         <button type="button" className="ib" aria-label={tt("Menü")} title={tt("Menü")} aria-haspopup="menu" aria-expanded={!!kopfMenue} onClick={(e) => { const a = e.currentTarget; setKopfMenue((x) => (x ? null : a)); }} data-anker="team.kopf.menue"><Ic n="dots" /></button>
       </header>
       {attMenue && <Menue anker={attMenue} label="Anhängen" art="anhang" onZu={() => setAttMenue(null)} punkte={[   /* HOTFIX 10.11 (Proprietaire : « comme WhatsApp ») : ronds de couleur, nom dessous */
-        { k: "datei", i: "doc", l: "Dokument", tun: () => anhaengen(dateiRef) },
+        ...(anhangOk ? [{ k: "datei", i: "doc", l: "Dokument", tun: () => anhaengen(dateiRef) },   /* 18.11 HOTFIX (R9 M6) : dans un groupe, le client ne porte pas la pièce (GRUPPE_ANHANG_SERVER = false) — Dokument / Kamera / Galerie n'y sont plus proposés (clic sans effet ni mot) ; « Anforderung » reste */
         { k: "kamera", i: "cam", l: "Kamera", tun: () => anhaengen(kameraRef) },
-        { k: "galerie", i: "photo", l: "Galerie", tun: () => anhaengen(bildRef) },
+        { k: "galerie", i: "photo", l: "Galerie", tun: () => anhaengen(bildRef) }] : []),
         ...(onAnforderung ? [{ k: "anforderung", i: "req", l: "Anforderung an Mitarbeiter", tun: () => onAnforderung() }] : [])]} />}
       {kopfMenue && <Menue anker={kopfMenue} onZu={() => setKopfMenue(null)} punkte={[
         { k: "info", i: "info", l: istGruppe ? "Gruppeninfo" : "Kontaktinfo", tun: () => onRechts("info") }, ...(istGruppe && onVerwalten ? [{ k: "umbenennen", i: "edit", l: "Name & Gruppenbild ändern", tun: onVerwalten }] : []),   /* KOMM-12 (Proprietaire) : la même fenêtre porte le NOM et la PHOTO du groupe — le libellé le dit */
@@ -215,7 +215,7 @@ const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur 
               onClick={() => setTyp(k)}><Ic n={TY[k].i} />{tt(TY[k].l)}</button>;
           })}
           {dringendOk && <button type="button" className="urgb" aria-pressed={dringend} onClick={() => setDringend((x) => !x)}><Ic n="warn" />{tt("Dringend")}</button>}{bestOk && <button type="button" aria-pressed={best} onClick={() => setBest((x) => !x)} data-anker="team.gruppe.mitbest"><Ic n="checks" />{tt("Mit Lesebestätigung")}</button>}
-          <button type="button" className="typanh" aria-haspopup={onAnforderung ? "menu" : undefined} onClick={(e) => { if (!onAnforderung) { anhaengen(); return; } const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang.typen"><Ic n="plus" />{tt("Anhang")}</button>
+          {(anhangOk || onAnforderung) && <button type="button" className="typanh" aria-haspopup={onAnforderung ? "menu" : undefined} onClick={(e) => { if (!onAnforderung) { anhaengen(); return; } const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang.typen"><Ic n="plus" />{tt("Anhang")}</button>}
         </div>
         <div className="cbar km-bearb-bar" hidden={!bearb} data-anker="team.bearbeiten.band">{bearb && <><span className="thumb"><Ic n="edit" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{tt("Nachricht bearbeiten")}</b> <small>{bearb.alt}</small></span><button type="button" className="ib" aria-label={tt("Bearbeiten abbrechen")} title={tt("Bearbeiten abbrechen")} onClick={bearbAbbrechen} data-anker="team.bearbeiten.abbrechen"><Ic n="x" /></button></>}</div>
         <div className="cbar" id="replyBar" hidden={!zitat} data-anker="team.zitat.band">{zitat && <><span className="thumb"><Ic n="reply" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{tt("Antwort an")} {zitat.name}</b> <small>{zitat.text}</small></span><button type="button" className="ib" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}><Ic n="x" /></button></>}</div>
@@ -233,8 +233,8 @@ const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur 
         <div className="crow" id="crow" ref={crowRef}>
           <button type="button" className="ib typtog" aria-expanded={typenAuf} aria-pressed={!!extra} aria-label={tt("Art der Nachricht")} title={tt("Art der Nachricht")}
             onClick={() => setTypenAuf((x) => !x)} data-anker="team.typen.umschalten"><Ic n="plus" /></button>
-          <button type="button" className="ib" id="attBtn" aria-expanded={!!attMenue} aria-haspopup={onAnforderung ? "menu" : undefined} aria-label={tt("Anhängen")} title={tt("Anhängen")}
-            onClick={(e) => { const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang"><Ic n="clip" /></button>
+          {(anhangOk || onAnforderung) && <button type="button" className="ib" id="attBtn" aria-expanded={!!attMenue} aria-haspopup={onAnforderung ? "menu" : undefined} aria-label={tt("Anhängen")} title={tt("Anhängen")}
+            onClick={(e) => { const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang"><Ic n="clip" /></button>}
           {!hat && anhangOk && <button type="button" className="ib" id="camBtn" aria-label={tt("Kamera")} title={tt("Kamera")} onClick={() => anhaengen(kameraRef)} data-anker="team.kamera"><Ic n="cam" /></button>}
           <button type="button" className="ib" id="emoBtn" aria-expanded={pop === "emoji"} aria-label={tt("Emoji")} title={tt("Emoji")} onClick={() => setPop((p) => (p === "emoji" ? "" : "emoji"))}><Ic n="smile" /></button>
           <div className="field"><textarea id="text" ref={taRef} rows={1} placeholder={platzhalter} aria-label={tt("Nachricht")} value={text}
@@ -831,7 +831,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const onSenden = async ({ typ, text, dringend, due, verweis, datei, antworten = null, best = false, zitat = null, zeit = "", fuerMich = false }) => {
     const art = TY[typ].art;
     if (art === "verweis" && !verweis) { if (toast) toast(tt("Verweis wählen"), "warn"); return false; }
-    if (!text && !datei && art !== "verweis") { if (toast) toast(tt(art === "frage" ? "Frage eingeben" : "Nachricht eingeben"), "warn"); return false; }
+    if (!text && !datei && art !== "verweis") { if (toast) toast(tt(art === "frage" ? "Frage eingeben" : "Nachricht eingeben"), "warn"); return false; }   /* 18.11 HOTFIX (R9 M6, pièce perdue en silence) : les trois branches de groupe ci-dessous n'envoient que le texte ; tant que le client de groupe ne porte pas la pièce, l'envoi est REFUSÉ, texte et pièce restent dans la saisie, rien ne part à moitié */ if (datei && (cur === FIX.team || cur === FIX.alle || gId) && !GRUPPE_ANHANG_SERVER) { if (toast) toast(tt("Anhänge sind in Gruppen noch nicht möglich. Bitte den Anhang entfernen — die Nachricht wurde nicht gesendet."), "warn"); return false; }
     // Titel : la première ligne (Aufgabe, Empfehlung exigent un titre côté dépôt).
     const [titel, ...rest] = String(text).split("\n");
     if (cur === FIX.team) {
