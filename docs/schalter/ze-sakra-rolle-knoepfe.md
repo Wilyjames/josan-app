@@ -7,6 +7,9 @@ Knöpfe, die die **Rolle** Sakra hier nie benutzen kann, werden ausgeblendet sta
 „Planzeiten übernehmen“, „Kasten durchgeführt“, „Freigeben“, „Korrektur“, die Durchführungs-Auswahl,
 „Abwesenheit über einen Zeitraum“, „Letzten Schritt zurücknehmen“.
 
+Ausgeblendet wird nur, wenn der Grund die **Rolle** ist (Sitzung eines Mitarbeiters, „nur Ist-Zeiten“) — nie wegen einer Sperre.
+Werte bleiben lesbar: die Durchführung steht als Text (Stand — Grund) statt der Auswahl, „✓ Freigegeben“ als Text.
+
 Ein Knopf, der aus einem **anderen** Grund gesperrt ist (z. B. „Speichern“ ohne Änderung, Monat abgeschlossen,
 Zeile ohne Schicht), bleibt sichtbar. Ist-Zeit, Präsenz, Verlauf und Klärung bleiben wie heute.
 
