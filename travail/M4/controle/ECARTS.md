@@ -698,3 +698,7 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 - Deploy du bundle 1b38 de 02:30:56Z à 02:31:43Z (M6). Les 4 migrations de 1129a (433820, 433830, c15_e19_01, antraege_motiv) n'étaient pas en prod. M6 les joue juste après, avec l'accord CTRL (revérifiées : 0 DELETE, 0 DROP TABLE).
 - Risque pendant ce temps : le code appelle des fonctions serveur qui n'existent pas encore. err24 +15 après les migrations le dira.
 - Règle redite : migrations en prod d'ABORD, deploy ENSUITE. CTRL le demande désormais dans chaque OK de pose.
+
+## 2026-11-18 03:29Z · CTRL · deux écarts de la nuit
+- LOHN a repris le jeton App.jsx après l'avoir rendu (l.15983 seule) pour 83f2. Il l'a dit lui-même (relayé par M6). Pas d'effet, mais la règle du jeton tient.
+- Mon banc sur 4c0f (188 fichiers) n'a PAS vu wortlaut-249 : ma liste était coupée à 150 fichiers (head). Remède : pour b3, TOUS les bancs qui nomment wortlaut/zuschlag/Sakra/Komm (1474 fichiers), en paquets de 250.
