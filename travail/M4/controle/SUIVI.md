@@ -2381,3 +2381,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  04 lohn:urlaub_regel_tage → 930 md5 d8f6241ccb4d
  05 lohn:gutschrift_personentage → 931 md5 01c86ac85e72
  01-02 : OK CTRL (après deploy f42b + verdict bancs). 03+04 ENSEMBLE puis 05 : après R9 PAIE 44 PASS (OUI M5 89xo).
+- 05:10Z · hf/1129c cand3 f42bf423ec : CONFORME. Bancs CTRL 2114 fichiers (hors navigateur), 22153 verts, 3 rouges tous connus/hérités : audit-gesten ③ (rouge aussi sur 8d8f), team-glocke-pglite (banc, né 20db), be-2309 (hérité 1b38). e1-maplan (894a absent) : train suivant (décision M6). OK CTRL pour le deploy prod de f42b (0 migration), R9 1129c PASS pour 01/03 ; puis cartes c3-01, c3-02 ; c3-03+04 ensemble puis c3-05 après R9 PAIE 44 PASS.
