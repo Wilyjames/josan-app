@@ -122,6 +122,28 @@ export async function faAbschnitt1Pdf(pdfLib, a1) {
     if (ende) text(ende, x2, y, { f: true });
   };
 
+  /** Le tableau des points (Lf) : quatre colonnes, l'en-tête répété en haut d'une page nouvelle. Laisse `y` sous le tableau. */
+  const SPALTEN = [79, 143.5, 285, 403, 551];
+  const KOPF_TABELLE = [["Arbeitsort", "[km]"], ["Länge der punktuellen", "Arbeitsstelle [m]"], ["geplante Dauer der", "Arbeiten [min]"], ["Wie erfolgt der Weg zum", "nächsten Punkt"]];
+  const punkteTabelle = (punkte) => {
+    const kopfZeile = () => {
+      rahmen(SPALTEN[0], y, SPALTEN[4], y + 26);
+      SPALTEN.slice(1, 4).forEach((x) => linie(x, y, x, y + 26));
+      KOPF_TABELLE.forEach(([a, b], i) => { const cx = (SPALTEN[i] + SPALTEN[i + 1]) / 2; mitte(a, cx, y + 0.8, { f: true }); mitte(b, cx, y + 13.2, { f: true }); });
+      y += 26;
+    };
+    platz(26 + 28); kopfZeile();
+    for (const p of punkte.length ? punkte : [{}]) {
+      const zellen = [p.km, p.laengeM, p.dauerMin, p.weg].map((v, i) => umbrechen(druckbar(String(v ?? "")), SPALTEN[i + 1] - SPALTEN[i] - 5, (z) => breiteVon(z, 10.3, false)));
+      const hoch = Math.max(1, ...zellen.map((z) => z.length)) * 12.4 + 2.5;
+      if (y + hoch > S.unten) { neueSeite(); kopfZeile(); }
+      rahmen(SPALTEN[0], y, SPALTEN[4], y + hoch);
+      SPALTEN.slice(1, 4).forEach((x) => linie(x, y, x, y + hoch));
+      zellen.forEach((z, i) => z.forEach((t, j) => text(t, SPALTEN[i] + 2.5, y + 1.2 + j * 12.4, { farbe: blau })));
+      y += hoch;
+    }
+  };
+
   // ── Page 1 : l'en-tête du formulaire ─────────────────────────────────
   neueSeite();
   mitte("Sicherungsplan", 237.4, 45.6, { size: 13, f: true });
@@ -158,8 +180,14 @@ export async function faAbschnitt1Pdf(pdfLib, a1) {
   y += 16.8; folge(66.2, y, [["von km: ", {}], [w.kmVon, { farbe: blau }]]); folge(233.1, y, [["bis km: ", {}], [w.kmBis, { farbe: blau }]]);
   y += 16.2; text("Art der Arbeitsstelle:", X, y);
   y += 17.9; kasten(66.9, y, Boolean(w.artArbeitsstelle));
-  folge(66.9, y, [[`${w.artArbeitsstelle} `, {}], ...(w.artArbeitsstelle === "feste Arbeitsstelle" ? [["(Arbeiten im gesamten oben angegebenen Arbeitsbereich, beinhaltet die Arbeitslänge)", { size: 7.6, dy: 2.5 }]] : [])]);
-  y += 16.3; text("Länge der Arbeitsstelle (optional): m", X, y);
+  if (a1.art === "lf") {
+    // Les signaux Lf : une « punktuelle Arbeitsstelle », un point par emplacement (lfAbschnitt1.js), dans le tableau du formulaire.
+    text(`${w.artArbeitsstelle || "punktuelle Arbeitsstelle"}, (Angabe der einzelnen Punkte):`, 66.9, y);
+    y += 16.3; punkteTabelle(Array.isArray(a1.punkte) ? a1.punkte : []);
+  } else {
+    folge(66.9, y, [[`${w.artArbeitsstelle} `, {}], ...(w.artArbeitsstelle === "feste Arbeitsstelle" ? [["(Arbeiten im gesamten oben angegebenen Arbeitsbereich, beinhaltet die Arbeitslänge)", { size: 7.6, dy: 2.5 }]] : [])]);
+    y += 16.3; text("Länge der Arbeitsstelle (optional): m", X, y);
+  }
   // ── 1.4 ──────────────────────────────────────────────────────────────
   y += 17.9; platz(46); titel("1.4", "Dauer der Arbeiten einschließlich Vor- und Nacharbeiten sowie Auf- und Abrüstzeiten von");
   y += 12.4; folge(X, y, [["Maschinen/Geräten innerhalb der Arbeitsstelle ", { f: true }], ["(am/von – bis, Datum, Uhrzeit)", {}]]);

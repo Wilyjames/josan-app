@@ -247,6 +247,10 @@
 .pj .pj-fa1-signatur { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); align-items: start; }
 .pj .pj-fa1-zeichen { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .pj .pj-fa1-zeichen .pj-us-bild img { max-width: 260px; }
+/* Lf : les points de la « punktuelle Arbeitsstelle » (LfAbschnitt1.jsx), le tableau sur toute la largeur. */
+.pj .pj-lf1-punkte { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px; min-width: 0; }
+.pj .pj-lf1-punkte .tbl .inp { width: 100%; min-width: 72px; min-height: 40px; }
+.pj .pj-lf1-punkte .tbl td:nth-child(4) .inp { min-width: 220px; }
 .pj .pj-fa1-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 @media (max-width: 760px) {
   .pj .pj-fa1-zeile { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label kopie" "feld feld"; align-items: start; padding: 12px 14px; }

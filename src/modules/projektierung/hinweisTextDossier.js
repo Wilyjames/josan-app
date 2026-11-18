@@ -41,6 +41,8 @@ export const DOSSIER_TEXT = Object.freeze({
   unterschrift_text_zu_lang: "Firma und Name dürfen höchstens 60 Zeichen lang sein.",
   unterschrift_datum_ungueltig: "Dieses Datum ist ungültig und wurde nicht übernommen.",
   unterschrift_bild_ungueltig: "Die Unterschrift konnte nicht übernommen werden. Bitte noch einmal unterschreiben.",
+  punkte_ungueltig: "Diese Punkte wurden nicht übernommen: höchstens 40 Punkte in einem Abschnitt 1.",
+  km_ungueltig: "Ein Kilometer ist nicht lesbar, zum Beispiel 35,300.",
 });
 
 /** Les champs d'une feuille saisis à la main (dossier.js, BLATT_FELDER). */
@@ -153,6 +155,7 @@ export const ANGABE_WORT = Object.freeze({
   sonder: "Sonderfälle",
   fa: "Feste Absperrung",
   faAbschnitt1: "Abschnitt 1 für den Auf- und Abbau der Festen Absperrung",
+  lfAbschnitt1: "Abschnitt 1 für Auf- und Abbau der Lf-Signale",
   bedarf: "Bedarf",
   handschalter: "Handschalter",
   wochenplan: "Wochenplan",

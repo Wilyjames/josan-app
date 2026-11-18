@@ -73,6 +73,8 @@ export const BETRA_TEXT = Object.freeze({
   la_laenge_passt_nicht: (h) => `Langsamfahrstelle km ${m(h.kmVon)} bis km ${m(h.kmBis)}: die Betra nennt ${m(h.laengeM)} m, aus den km-Angaben ergeben sich ${m(h.gerechnetM)} m.`,
   la_kennziffer_passt_nicht: (h) => `${h.signal || "Lf-Signal"}: die Kennziffer ${m(h.kennziffer)} passt nicht zur Geschwindigkeit ${m(h.vKmh)} km/h der Langsamfahrstelle.`,
   betra_nichts_erkannt: "Im Dokument wurde nichts sicher erkannt, die Angaben sind von Hand einzutragen.",
+  lf_signal_ohne_km: (h) => `Abschnitt ${h.rubrik || "—"} der Betra: ein Lf-Signal ohne lesbaren Kilometer wurde nicht übernommen${h.text ? ` („${h.text}“)` : ""}.`,
+  lf_signal_ohne_la: (h) => `Abschnitt ${h.rubrik || "—"} der Betra: ein Lf-Signal steht vor jeder Langsamfahrstelle und wurde nicht übernommen${h.text ? ` („${h.text}“)` : ""}.`,
 });
 
 /** La phrase d'un Hinweis ; un code inconnu rend le code lui-même. */

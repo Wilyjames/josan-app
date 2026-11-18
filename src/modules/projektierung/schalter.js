@@ -252,3 +252,16 @@ export const SCHALTER_FA_ABSCHNITT1 = "projektierung:fa_abschnitt1";
 export function faAbschnitt1An() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_FA_ABSCHNITT1) === true; } catch { return false; }
 }
+
+/**
+ * L'Abschnitt 1 pour l'Auf- und Abbau des signaux Lf (19.11.2026, le propriétaire : « pour les Lf c'est comme
+ * les FA : pas de Projektierung, juste l'Abschnitt 1 du SiPla »). Allumée : la Betra se lit avec les signaux Lf
+ * de sa 3.1.1 (betraLfLesen.js), l'outil « Lf ohne Sicherungsplan » devient l'Abschnitt 1 « Auf- und Abbau
+ * Lf-Signale » rempli depuis la Betra (lfAbschnitt1.js), la fonction Lf d'un dossier aussi, et un plan qui EST
+ * un « Auf- und Abbau Lf-Signale » ne demande aucune Projektierung. Une clé à part, ÉTEINTE par défaut :
+ * éteinte, la Betra se lit, les écrans Lf et le dossier restent exactement comme avant.
+ */
+export const SCHALTER_LF_ABSCHNITT1 = "projektierung:lf_abschnitt1";
+export function lfAbschnitt1An() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_LF_ABSCHNITT1) === true; } catch { return false; }
+}
