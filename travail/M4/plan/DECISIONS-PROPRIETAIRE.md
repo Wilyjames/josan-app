@@ -1400,3 +1400,4 @@ Leçon : glocke:team_alle (cloche serveur) cassait chaque envoi « Alle » au 2e
 « Faites les tests avec les écrans réels avant de mettre quelque chose en production. » « Tous les hotfix doivent finir cette nuit. C'est ça l'urgence. »
 - Chaque hotfix (code OU SQL) et chaque allumage : geste R9 réel sur staging (390 + 1280), y compris le chemin d'écriture joué deux fois ; les bancs et les essais SQL ne suffisent plus seuls.
 - Priorité de la nuit : finir tous les hotfix (HF-GLOCKE-ALLE, hf/1129b2, 1129c) et les allumer.
+- 03:12:36Z : ÉCART LOHN — jeton App.jsx réutilisé après restitution (même l.15983, correction wortlaut-249), signalé par LOHN lui-même ; sha valide 83f2c2f83e.
