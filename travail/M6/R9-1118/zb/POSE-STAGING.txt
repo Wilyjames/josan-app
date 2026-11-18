@@ -3,3 +3,5 @@ ZEITBEFUNDE 1118, M6
 Après la pose : spec md5 9bdd62bd1b5a… inchangé ; pg_proc lohn_sakra_zb* = 3 ; greffes présentes dans app_state_eigen_spec_von et app_state_ma_zeitbefunde_sicht. Fonctions relues dans ce dossier (staging-*.sql).
 Non inscrite dans schema_migrations (comme 140000) : un db push la rejouerait (rejouable).
 PROD : rien. R9-D lancé (serveur 3 chemins en transaction annulée, écrans lohn/büro/MA 390/1280, vitesse).
+
+R9-D vitesse (13:57Z) : chargement à froid MA, 7/côté, < 3 % PASS (4 entrées seulement au staging). Porte MA à 825 entrées inventées (transaction annulée) : AUS 100,0 ms, AN 654,9 ms = FAIL ×6,5 ; lohn 33,8 / 32,8 ms, md5 égal. Cause : app_state_ma_zelle_eigen re-parse plan:week à chaque entrée (555 ms / 829). CLÉ NON ALLUMÉE. 150000 reste inerte au staging. LOHN : migration neuve 150100 demandée.
