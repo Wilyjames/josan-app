@@ -1,0 +1,8 @@
+HF1129E — pose prod par M6
+sha 0083a3cfb2 (asm/hf-1129e-cand1) = 22589ef242 + dc92 (3700) + 52d3 (c1d1) + PROJ 2ade (6578) + DIAG 1d2e (71df) + chaîne
+CTRL CONFORME 06:31Z, patch-id identiques ; OK prod écrit sous condition R9 PASS + A/B Diagnose médianes ≤20 %.
+R9 1129e PASS (vue MA 1 seul 403 retenu ; PDF Kat1 1280/390 ; FA1 1280 ; Sakra 390/360 harnais ; balayage 0 écran cassé).
+A/B Diagnose : D-local médiane 548,5 ms, E-local 579 ms (+5,6 %), E-staging 501 ms → bruit.
+staging témoin renouvelé 07:02:33Z ; prod déployée 07:03:15Z ; bundle index-CwwXQbv7.js.
+Aucune migration, aucune clé.
+Relevés APRÈS : FA Abschnitt 1 à 390 ; von/nach plan 2 voies ; fiche Sakra réelle.
