@@ -2602,3 +2602,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    R-b : un cas conf2 avec une vraie plan:week et un monday à la bascule été/hiver.
    → 6904 n'entre PAS dans le 1129j tel quel. Il faut un sha neuf avec R-a et R-b, que CTRL rejuge.
    Wechselwoche (décision de M3) : l'échec complet de woche_bestaetigen est accepté si le message nomme le mois clos ; un ticket LOHN suit. Lu i1z0 : le propriétaire dit NON au droit ① ; cela correspond à 255e (② seul).
+- 12:58Z · M6 12:58Z : l'exception à la clause 226/Z2 est inscrite au registre DECISIONS (écran seulement, lot serveur Sakra obligatoire au train suivant ; LOHN fait d'abord le plan). La lotLM-1224 périmée n'est pas posée. 6904 sort du 1129j ; LOHN fait R-a et R-b sur un sha neuf.
