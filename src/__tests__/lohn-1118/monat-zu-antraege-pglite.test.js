@@ -45,13 +45,17 @@ const FAELLE = {
   "T3 Urlaub Okt eingereicht : Datei angehängt": [[U_OKT("eingereicht")], [U_OKT("eingereicht", { fileId: "f-erfunden-2" })]],
   "T5 Urlaub Okt ohne id : identisch neu geschrieben": [[{ ...U_OKT("genehmigt"), id: undefined }], [{ ...U_OKT("genehmigt"), id: undefined }]],
   "Urlaub Okt : genehmigt, null statt fehlend (art: null)": [[U_OKT("genehmigt")], [U_OKT("genehmigt", { art: null })]],
+  // M3.paie (R-x1, R-x2) : krankMitAU = fileId OU auVorhanden — chacun SEUL change la paie
+  "R-x1 Krank Okt : AU nachgereicht, fileId seul": [[K_OKT("genehmigt")], [{ ...K_OKT("genehmigt"), fileId: "f-erfunden-3" }]],
+  "R-x2 Krank Okt : AU nachgereicht, auVorhanden seul": [[K_OKT("genehmigt")], [{ ...K_OKT("genehmigt"), auVorhanden: true }]],
 };
 const ZU = new Set(["Urlaub Okt : eingereicht → genehmigt", "Krank Okt : sofort genehmigt (neu)", "Urlaub Okt : genehmigt → storniert",
   "Urlaub Okt : genehmigt, nach November verschoben", "Urlaub Nov : genehmigt, nach Oktober verschoben", "Urlaub Okt : genehmigt, Eintrag entfernt",
   "Urlaub Okt : genehmigt → Krank", "Urlaub 30.10–02.11 : genehmigt (Monatswechsel)",
   "T1 Urlaub Okt : genehmigt → Papierkorb (deletedAt gesetzt)", "T1 Urlaub Okt : aus dem Papierkorb zurück (deletedAt entfernt)",
   "T2 Urlaub Okt : art bezahlt → unbezahlt", "T3 Krank Okt : AU nachgereicht (fileId, auVorhanden)", "T4 Urlaub Okt : name geändert",
-  "T5 Urlaub Okt ohne id : genehmigt neu", "T5 Urlaub Okt ohne id : genehmigt entfernt"]);
+  "T5 Urlaub Okt ohne id : genehmigt neu", "T5 Urlaub Okt ohne id : genehmigt entfernt",
+  "R-x1 Krank Okt : AU nachgereicht, fileId seul", "R-x2 Krank Okt : AU nachgereicht, auVorhanden seul"]);
 
 // Mesuré : le retrait d'un Antrag AVEC id est refusé aujourd'hui à tous (P0001 Listen-Wache) ; le jugement de la garde est prouvé à part.
 const OHNE_SCHREIBER = ["Urlaub Okt : genehmigt, Eintrag entfernt"];
