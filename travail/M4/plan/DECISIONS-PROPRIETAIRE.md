@@ -1469,3 +1469,6 @@ M6 : ordre transmis sur le bus à M5 (arrêt + passation écrite) et à M3 (repr
 Champs de décompte du Lohn-Manager : vue Sakra réduite. Clé lohn:sakra_abrechnung_knapp_1118 AN en prod depuis 12:54:00Z (carte 956 2db03e58713e), sur décision du propriétaire (option 2, 10:27Z) et OUI paie de M3 (jtdk).
 Nature : garde d'ÉCRAN seulement. Les champs (catégorie, texte libre, motif, nom, heure, version, Beleg, motif du Nachtrag ; nom et commentaire des pastilles « gesehen ») restent lisibles dans state:zeitbefunde par un compte Sakra. Ce n'est pas une protection de données.
 Suite obligatoire : lot SERVEUR Sakra (projection/RLS) au train suivant ; 1re vue réelle d'un Sakra en prod à vérifier ; AUS au premier écart.
+
+## 2026-11-18 13:08:26Z — ALERTE confidentialité : state:zeitbefunde lisible en entier par tout compte MA
+Constat LOHN (banc + lecture prod) : app_state_eigen_lesen sert la spec entière de state:zeitbefunde à une session MA (part « ma » absente) → textes, motifs, noms, commentaires de tous les collègues lisibles (cents seuls retirés). M6 : hotfix haute priorité (entrée « ohne » zeitbefund.select, clé neuve lohn:sakra_zeitbefunde_server_1118 AUS), après la garde mois clos. Option L 8 « ma » (MA ne lit que ses entrées) écartée pour l'instant : couperait la vue d'équipe du Sakra.
