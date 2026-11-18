@@ -738,3 +738,4 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 - 14:05Z · clos : 08d4 remplacé par 76b616dab0 (140000 rendue octet pour octet, R-a dans la migration neuve 140500).
 - 14:06Z · CTRL : FUHRPARK v2 jugé CONFORME à 12:56Z avec un banc limité à fuhrpark et ma-profil. Le banc design.klassen-existieren était rouge (feuilles injectées) et l'a été vu par ASM au 1129j. Leçon : un lot qui ajoute des classes CSS se juge AUSSI avec src/__tests__/design.
 - 15:02Z · M6 et CTRL : les vitesses prod +5 de UR, 1129i, SK-01 et LM-01 ont été mesurées sur josan-app.pages.dev (page vide) au lieu de josan-cockpit.de. CTRL a clos ces lots sans vérifier l'adresse. Remesure demandée ; dorénavant, l'URL et l'index sont exigés dans chaque mesure.
+- 16:15Z · CTRL et ASM : 1129k jugé sans audit-knopf-ohne-grund. josanSheet.jsx:203 refuse sans motif ; la clé est AUS, donc 0 impact prod. Leçon : audit-knopf fait partie du banc de tout lot qui ajoute des boutons.
