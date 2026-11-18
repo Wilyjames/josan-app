@@ -2772,3 +2772,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Raison : ces clés n'agissent que côté client, sur des app_state déjà lus ; le temps serveur n'en dépend pas. La preuve AN/AUS sur le même écran, au staging ou au harnais, est donc la bonne mesure de l'effet de la clé : LM 0 % / +16 %, SK 0 %. Le réseau de prod est le même AN et AUS.
    Reste UR : CTRL ne trouve pas au SUIVI de vitesse AN/AUS d'écran pour urlaub_regel, urlaub_regel_tage et gutschrift_personentage. → R9 au staging, écran Urlaub et Lohn Monat à 390/1280, AN contre AUS, médianes sur ≥ 5 mesures. Au-delà de +20 %, UR repasse AUS.
    Règle pour la suite : la vitesse +5 en prod se mesure sur josan-cockpit.de (accueil + bundle, avec l'index noté). La vitesse propre à la clé se prouve AN/AUS au staging.
+- 15:19Z · FUHRPARK v2, tête 6362f85a44 (sur e5f1 → 1051f561c9 → 6362) : CONFORME pour le train suivant. Identité @bus, 0 trailer, 0 migration.
+   1051 : les feuilles fahrzeugAkteStil.js et josanStil.js passent aux tokens de l'échelle (var(--fs-xs|sm|md…)). L'échelle n'est pas élargie, CSS seul ; le PDF (josanPdf.js) n'est pas touché.
+   Banc CTRL : TOUT src/__tests__/design + fuhrpark + ma-profil = 111 fichiers, 1078 verts, 0 rouge (schrift-einheitlich vert).
+   Remarque : 6362 ajoute de nouveau 8 PNG (≈ 1,6 Mo) dans docs/fuhrpark/captures-1118. Au 1129j, ASM avait retiré les captures (vérif « PNG 0 »). Pour le train, ASM doit les retirer de nouveau, ou FUHRPARK les met hors dépôt. Le contenu de code est jugé sans elles.
+   Pour le train suivant : la chaîne FUHRPARK = a237, db49, 09db, e5f1, 1051 (sans 6362, ou 6362 sans les PNG). Banc complet avec design.
+   Rappel : il n'y a toujours pas de remarque de M6 sur le bus pour 15:15Z ; boîte vide.
