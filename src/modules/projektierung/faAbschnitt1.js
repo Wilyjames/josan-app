@@ -13,6 +13,7 @@
 //    · "vorgabe" : la formule habituelle de la maison pour ce travail ;
 //    · "eingabe" : ce que le plan ne dit pas (Betra, téléphone) ;
 //    · "konto"   : le nom et l'adresse e-mail de la personne connectée ;
+//    · "gemerkt" : le téléphone que la personne a tapé une fois, retenu sur son appareil (faTelefon.js) ;
 //    · "eigen"   : la valeur saisie par l'utilisateur, qui l'emporte toujours.
 //  Rien n'est écrit ici ; les saisies se gardent au dossier sous
 //  optionen.faAbschnitt1 = { [voie]: { [champ]: texte } }.
@@ -108,7 +109,7 @@ export function faGleise(modell, plan) {
 }
 
 /** Ce que le plan d'origine propose, champ par champ. */
-function vorschlaege(modell, fa, { akteurName, akteurEmail } = {}) {
+function vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon } = {}) {
   const kopf = (modell && modell.kopf) || {};
   const a1 = (modell && modell.abschnitte1) || [];
   const erstes = a1[0] || {};
@@ -147,7 +148,8 @@ function vorschlaege(modell, fa, { akteurName, akteurEmail } = {}) {
     absperrposten: v("Nein"), weitereUnternehmen: v(NZ), nachunternehmen: v("Keine eingesetzten Nachunternehmen / Gewerke"),
     sperrpausen: v(NZ), atwsKetten: v("Nein"),
     anlagen: v("Skizze zu 1.3 und 1.6, Lageplan"),
-    name: sauber(akteurName) ? { wert: sauber(akteurName), herkunft: "konto" } : e(), telefon: e(),
+    name: sauber(akteurName) ? { wert: sauber(akteurName), herkunft: "konto" } : e(),
+    telefon: sauber(akteurTelefon) ? { wert: sauber(akteurTelefon), herkunft: "gemerkt" } : e(),
   };
 }
 
@@ -156,16 +158,16 @@ function vorschlaege(modell, fa, { akteurName, akteurEmail } = {}) {
  * @param {object} modell   le plan lu (avec ses corrections)
  * @param {object} plan     planen(modell)
  * @param {object} [eingaben]  optionen.faAbschnitt1
- * @param {{gleis?:string, akteurName?:string, akteurEmail?:string}} [wahl]  le nom et l'adresse du compte connecté
+ * @param {{gleis?:string, akteurName?:string, akteurEmail?:string, akteurTelefon?:string}} [wahl]  le nom et l'adresse du compte connecté, le téléphone retenu
  * @returns {{noetig:boolean, gleise:Array, gleis:string|null, nummer:string, felder:Array, offen:string[], geaendert:number}}
  */
-export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName, akteurEmail } = {}) {
+export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName, akteurEmail, akteurTelefon } = {}) {
   const gleise = faGleise(modell, plan);
   const nummer = sauber(modell && modell.kopf && modell.kopf.nummer);
   if (!gleise.length) return { noetig: false, gleise, gleis: null, nummer, felder: [], offen: [], geaendert: 0, unterschrift: null };
   const fa = gleise.find((g) => g.gleis === gleis) || gleise[0];
   const eigen = (eingaben && typeof eingaben === "object" && eingaben[fa.gleis] && typeof eingaben[fa.gleis] === "object") ? eingaben[fa.gleis] : {};
-  const vor = vorschlaege(modell, fa, { akteurName, akteurEmail });
+  const vor = vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon });
   const felder = FA1_FELDER.map((f) => {
     const v = vor[f.id] || { wert: "", herkunft: "eingabe" };
     const hat = typeof eigen[f.id] === "string";
