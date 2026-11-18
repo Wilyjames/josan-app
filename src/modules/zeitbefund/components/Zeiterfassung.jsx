@@ -39,7 +39,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
 import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
-import { clean, euro } from "../../../lib/format.js";
+import { clean, euro } from "../../../lib/format.js"; import { istDurchfuehrungHinweis } from "../istDurchfuehrung.js";
 import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 2c : champ d'heure maison chez la Sakra
 // 30.09.2026 : le jour d'un Kasten se lit « 30.09.2026 » (berlinDatum, comme au
@@ -390,12 +390,12 @@ export default function Zeiterfassung({
   // est fermé, et il dit pourquoi.
   const istFreigeben = (z) => mitLauf(async () => {
     if (!z.ist || !z.ist.von || !z.ist.bis) return; const spaet = await spaeterGrund(z); if (!spaet.ok) return;
-    await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
+    const erg = await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von: z.ist.von, bis: z.ist.bis, pause: z.ist.pause ?? null,
       abgleich: IST_MARKE_OK, erwartet: { von: z.ist.von, bis: z.ist.bis, pause: z.ist.pause ?? null },   // PR-dispo-c-12 : libérer les heures VUES, jamais l'ancienne heure sur une correction arrivée entre-temps
       planNetto: z.plan ? z.plan.netto : null,
       akteur, rolle: drole, kanal: regel.kanal, grund: spaet.grund });
-    sage(tt("Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit."));
+    const fehlt = istDurchfuehrungHinweis(erg); sage(fehlt ? tt(fehlt) : tt("Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit."), fehlt ? "warn" : undefined);   // 18.11 : lohn:ist_durchfuehrung_schreiben_1118
   });
 
   const durchfuehrungSetzen = (z, status, grundId) => mitLauf(async () => { const spaet = await spaeterGrund(z); if (!spaet.ok) return;
