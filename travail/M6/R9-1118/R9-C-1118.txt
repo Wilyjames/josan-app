@@ -1,0 +1,16 @@
+R9-C, M6, 18.11, staging seul, sha 69043e5814 (garde mois clos) + clé lohn:ln_versionen_marke_1117. Aucune donnée réelle, aucun DELETE, aucune prod.
+
+PARTIE 1, garde mois clos (SQL, transaction annulée en fin) :
+- cas 1 à 5 PASS (refus 42501 « Monat … ist abgeschlossen — zuerst den Monat wieder öffnen » ; témoin AUS passe ; réouverture puis re-clôture OK ; réécriture complète identique OK ; RPC D8 coupé : même résultat).
+- md5 avant = après : conf2 6d9696436f9b, durchfuehrung c7e19fd0b3f9, monatsabschluesse 2026-09 1d82f4f08b79, state:monatsabschluss 770ff56dfc83.
+- vitesse SQL (15 mesures par côté, alternées) : bestaetigen+ablehnen +16 % ; Durchführung lohn +6,6 %. PASS (≤ 20 %).
+- TROU LATENT R-a : presence_genehmigt_pruefen (trg_60_presence_konflikt) passe une zuweisung de bestaetigt à pendeln par écriture induite (pg_trigger_depth > 1), que la garde laisse passer. Fermé aujourd'hui par d8:ohne_zuweisungen=an (la fonction sort avant d'écrire). Si D8 passe AUS : changement en mois clos sans refus (vu en transaction annulée).
+- NON PROUVÉ À L'ÉCRAN : cas 1 Durchführung (seule Schicht R9 = future, refusée par l'app) ; cas 1 Bestätigung (cloche vers dispo:einsatzleiter = comptes réels) ; cas 2 à 4 (aucune Schicht R9 en sept./oct.) ; cas 5 (zuweisungen hors service, D8).
+
+PARTIE 2, ln_versionen_marke :
+- écran staging, lecture seule, 6 ouvertures par côté : 1280 AUS 653 / AN 653 ms (0 %) ; 390 AUS 629,5 / AN 730 ms (+16 %). Console 0, rpc≥400 0, 0 écriture, pas de débordement, mêmes 7 lignes. app:stammdaten inchangé (version 2188).
+- harnais local, vrai chemin App.jsx (mitLnMarkeNachLoeschen), 3 versions du staging en fixture, 2 passes (H, H2) :
+  H2 avant 7096f14ab964 ; AUS écrit 25d7ff108bc1 sans marque ; AN écrit c42666124206 = AUS + marque seule (sans la marque : 25d7ff108bc1). Zuschläge 37a6259cc0c1 en AN et AUS.
+  Écart à la lettre de (b) : AUS écrit ≠ avant, car setStammdaten normalise loehne / funktionsZusaetze / zuschlaege, pareil dans les deux modes (comportement d'aujourd'hui, pas de la clé).
+  Limite : le monde dev se réinitialise au rechargement ; la persistance n'est pas prouvée par le harnais.
+Fichiers : scratchpad M6 (r9c-garde.sql, r9c-garde-run2.txt, r9cH2-*.log, r9cln-*.log, captures r9c-1118).
