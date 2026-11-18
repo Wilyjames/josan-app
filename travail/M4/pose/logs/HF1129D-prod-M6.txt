@@ -1,0 +1,3 @@
+HF1129D prod 22589ef242 (PROJ a3ba, DIAG 3bdc fiche Sakra, M5 894a, chaîne) — OK CTRL 05:51Z sous R9 PASS
+R9 : banc harnais local de 22589ef242 (staging sans Sakra planifié) 390/360/1280 PASS ; vitesse staging vs f42b sans écart >20 % ; remarque : défilement imbriqué du tableau Zeiterfassung à 390 (ze-tbl-wrap)
+06:01:11Z→06:01:54Z deploy prod, bundle index-NOamT_I8.js = staging ; carte 942 e549faf33543 inchangée ; err24 0,05 h = 0
