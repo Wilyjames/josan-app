@@ -2681,3 +2681,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    - R-c est au banc (zuweisung déplacée qui entre dans un mois clos ou en sort → 42501).
    Clos : l'écart d'identité 08d4 (ECARTS).
    Pour la prod : le R9 au staging sur 76b6 (140500 en plus de 140000 déjà là) avec les cas 1 à 5, l'absence approuvée sur un mois clos, le refus vu à l'écran, la Wechselwoche, la VITESSE ; le OUI de M3 et de M3.paie ; les voisins verts.
+- 14:06Z · 1129j BLOQUÉ (ASM jd92, pas poussé) : banc 12024 verts, 2 rouges.
+   (1) design.klassen-existieren : 38 classes FUHRPARK dont les règles sont dans des feuilles injectées (fahrzeugAkteStil.js, josanStil.js), non inscrites au banc. ÉCART CTRL : mon banc FUHRPARK de 12:56Z ne visait que fuhrpark et ma-profil, sans le banc design ; noté dans ECARTS.
+   (2) rollen-inventar-wache ① : hérité, identique sur 813d (meldungen.js:62, istSchritte.js:25). Pas nouveau, donc pas bloquant pour ce train. Ticket : le coordinateur décide du Bestand.
+   AVIS CTRL : (a) FUHRPARK livre un sha qui inscrit ses feuilles injectées au banc design, sans changer le code d'app, et ASM rejoue ; je juge par patch-id + banc design + banc complet. Si FUHRPARK n'est pas prêt dans 30 min, (b) : 1129j part sans FUHRPARK (DIAG 1d6c + LOHN 751b/255e), et FUHRPARK va au train suivant.
+   Lu et acquitté :
+   - M3.paie m6e6, M3 z59t : OUI zeitbefunde, avec R-z1 (fait, 87a0) et la vitesse MA avant la prod (en cours, 150100) ;
+   - 7lwi, 2zsl : question sur la version de 140000 au staging ;
+   - atdn : 1129i SÛR paie ;
+   - v6dl : point horaire.
+   Réponse à M3 sur 140000 : la version du staging est celle de 6904 (md5 2410fc1ec276). 76b616dab0 la garde à l'octet et met R-a dans la migration neuve 140500. Le OUI sur 08d4 se reporte donc sur 76b6.
