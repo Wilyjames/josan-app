@@ -6,7 +6,7 @@ Depuis 11:31Z, M5 ne donne plus aucun OUI ni VERDICT. Les OUI déjà donnés res
 ## 1. Fenêtres (toutes inscrites dans annuaire/M3.md)
 | adresse | session | rôle | état | état enregistré |
 |---|---|---|---|---|
-| M5.paiea39-r | session_013TyqLHo2ZKpyYM2hdHAVHW | relecture paie à quatre yeux | ACTIVE, en attente | travail/M5/ETAT-paiea39-r-UEBERGABE-1118.md (écrit par M5 : son écriture a été refusée) |
+| M5.paiea39-r | session_013TyqLHo2ZKpyYM2hdHAVHW | relecture paie à quatre yeux | ACTIVE, en attente | travail/M5.paiea39-r/ETAT-UEBERGABE-1118.md @af704e9e9e (poussé par elle à 11:51Z ; copie M5 : travail/M5/ETAT-paiea39-r-UEBERGABE-1118.md) |
 | M1.liaison-m3 | session_013TyqLHYpXtFa6ujNYn5CLC | liaison, réparations de bancs | arrêtée, rien en cours | travail/M1.liaison-m3/ETAT-UEBERGABE-1118.md @2a1897e9d1 |
 | M1.allumage | session_013TyqLHe6Y6MbP5PhmAvAT5 | C4 / migrations T41 | arrêtée | travail/M1.allumage/ETAT-UEBERGABE-1118.md @289ec53901 |
 | M1.a2-ma | session_013TyqLE5XdJocH4h32qgttN | dépôts T41 | arrêtée | travail/M1.a2-ma/… @2ad2f9757d |
