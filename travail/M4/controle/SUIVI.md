@@ -2825,3 +2825,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    AVIS CTRL : pas bloquant pour cet allumage, puisqu'il n'y a pas d'aggravation ; la garde antraege suit au train suivant (ticket M3 a). La décision finale revient à M3 et M3.paie, qui ont posé la condition « empreinte AZK/Krank ».
    Correction : mon message à M6 de 17:06:57Z portait « 17:12Z ».
 - 17:31Z · Voisins de 7d8d (LOHN) : 544/545. Le seul rouge, lot-d4-kosten, est un chrono de 495 ms contre 300 ms sous charge. CTRL l'a relancé 3 fois seul sur 7d8d : 3/3 vert. C'est un banc de temps sensible à la charge, sans lien avec la garde (aucun fichier commun). → La condition « voisins verts » de la garde mois clos est REMPLIE. Reste : la réponse de M3 à n7kn (empreinte Krank, OUI ou BLOQUE), la carte CTRL, puis l'autorisation du propriétaire pour le SQL direct.
+- 17:39Z · Garde mois clos : OUI explicites de M3 (v0bl) et M3.paie (1pc4). (a) n'est pas bloquant, ticket antraege en PRIORITÉ HAUTE, carte OK.
+   CARTE lotMZ-1731-01 = prod 957 6cc347a925a8 + lohn:monat_zu_conf2_durchfuehrung_1118 → 958 97979b757d8a (diff = 1 clé). ATTENTION : lotZB (958 90eb9b03b394) part aussi de 957. La première posée fixe la base, et CTRL refait l'autre sous un nom neuf.
+   OK CTRL pour la prod de la garde (tête cf82d43dca ; le harnais 7d8d est un script seul) :
+   - 140000 (2410fc1ec276), 140500 (5decdaa9439d) et 140600 (6788a09fb7f3) dans l'ordre, au registre ; pg_get_functiondef relue (lohn_monat_zuweisung_garde SANS pg_trigger_depth) ; 4 triggers trg_17_lohn_monat_* ;
+   - puis la clé sur une minute pleine ; cmp, COMPTAGE, err24 ; vitesse +5 (josan-cockpit.de avec l'index) ;
+   - AUS au 1er écart ;
+   - SOUS RÉSERVE de l'autorisation du propriétaire pour le SQL direct.
+   M3.css b0932ff497 (css-ze-team-desktop, base fa3a ; 2 commits ; auteur M3.css <m3@bus>, 0 trailer, 0 migration) : CONFORME pour un train futur.
+   - Clé neuve ui:ze_team_desktop, AUS = {} (aucun attribut). La feuille n'agit que sous [data-zed] et en desktop. MaPlan.jsx : 2 endroits (attribut) déclarés au t36 par un delta nommé, aucune assertion retirée. Tailles par token (--mx-fs-sm), 0 px brut de police.
+   - Banc CTRL : tout design + audit-* + ze-team-desktop + t36 + zeitbefund + ma-sakra-rolle-knoepfe = 2330 verts et 1 rouge. Ce rouge est audit-knopf (josanSheet:203), hérité de fa3a et corrigé par 4f27/1129l, sans lien avec M3.css.
+   - REMARQUE : 24 PNG dans scripts/captures-ze-team-desktop-1118/. Pour le train, il faut les retirer (règle « PNG 0 » d'ASM) ; capture.mjs peut rester.
+   - Pour allumer : R9 à 1024/1280/1440/1920 et 390 (le 390 doit rester identique), VITESSE AN/AUS, puis une carte neuve.
