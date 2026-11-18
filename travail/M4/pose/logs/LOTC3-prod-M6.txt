@@ -1,0 +1,8 @@
+LOT C3 — allumage prod par M6 (cartes CTRL lotC3-0632, OK CTRL écrit 06:32Z, M5 OUI, R9 PASS 06:05–06:26Z)
+base 942 e549faf33543 (inchangée après pose 1129e 07:03:15Z)
+07:03:53Z statistik:fix_nur_bezahlte_monate → 943 b299b773f0c0 cmp IDENTIQUE err24 0
+07:04:09Z abschluss:monat_veraendert_hinweis → 944 bad7de005f3a cmp IDENTIQUE err24 0
+07:05:02Z lohn:abrechnungen_gruppen         → 945 1a10666c4085 cmp IDENTIQUE err24 0
+07:06:01Z lohn:nachtschicht_gestern_1117    → 946 58cfba367be9 cmp IDENTIQUE err24 0
+07:07:01Z lohn:feiertag_arbeitsort          → 947 2f0069cf0f45 cmp IDENTIQUE err24 0
+C01 lohn:klaerung_monat_real et C02 rueck:sperre_alle_schichten : AUS (non prouvées ; mois de test clos au staging à faire).
