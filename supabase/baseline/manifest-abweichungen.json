@@ -1832,6 +1832,14 @@
       "spalte:sicherung_tabellen_teile.teil",
       "spalte:sicherung_tabellen_teile.zeilen",
       "tabelle:sicherung_tabellen_teile"
+    ],
+    "20261118160000": [
+      "funktion:lohn_monat_antraege_garde()",
+      "funktion:lohn_monat_zu_antraege_an()",
+      "koerper:lohn_monat_antraege_garde()",
+      "koerper:lohn_monat_zu_antraege_an()",
+      "trigger:app_state.trg_19z_lohn_monat_antraege",
+      "trigger:dokumente_wache_probe.probe_trg_19z_lohn_monat_antraege"
     ]
   },
   "jamais": {
