@@ -98,6 +98,15 @@ export function faNurAbschnitt1An() {
 }
 
 /**
+ * Le téléphone de l'Abschnitt 1 retenu sur l'appareil (faTelefon.js) : tapé une fois, proposé ensuite dans
+ * chaque Abschnitt 1. Une clé à part, ÉTEINTE par défaut : éteinte, rien n'est lu et rien n'est retenu.
+ */
+export const SCHALTER_FA_TELEFON_MERKEN = "projektierung:fa_telefon_merken";
+export function faTelefonMerkenAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_FA_TELEFON_MERKEN) === true; } catch { return false; }
+}
+
+/**
  * Le Lageplan du 17.11.2026 (symboles de la maison, étiquettes sans chevauchement, plus de pose schématique,
  * symboles posés dans le PDF, page du plan de voies tournée et agrandie, plan en deux rangées, taille à
  * l'écran) : UNE clé pour tout, ÉTEINTE par défaut. Éteinte, l'écran et le PDF du Lageplan sont ceux d'avant,
