@@ -1435,3 +1435,10 @@ Décision M6 : R9 crée au STAGING seulement des personnes et comptes INVENTÉS 
 LOHN 607878b234 (istSchritte.js : rechtOderStandard(IST_SCHRITTE_RECHT="lohn.ist_schritte_nachholen", drole, ["lohn"])) : SÛR pour M5, comportement identique (droit absent du catalogue et de la table → standard ["lohn"]).
 Condition (b) de M5, inscrite ici : AUCUNE ligne app_rechte pour lohn.ist_schritte_nachholen et AUCUNE entrée rechte_katalog sans le OUI écrit de M5 et de paiea39-r (même élargissement que celui refusé pour 8974, 5cnv).
 Condition (a) : cas de banc neuf « ligne (chefin, lohn.ist_schritte_nachholen) dans la table » à ajouter par LOHN avant le candidat.
+
+## 2026-11-18 10:27Z — Propriétaire : « Oui et le reste tu tranches selon ton Vorschlag… je t'ai dit de ne plus me poser de questions »
+1. HF-GLOCKE-AN 120000 (95 cloches « Alle » visibles) : OUI → pose prod.
+2. C01 lohn:klaerung_monat_real + C02 rueck:sperre_alle_schichten : Vorschlag M6 = allumer (refus prouvés, écrans identiques AN/AUS, M5 OUI) → cartes neuves CTRL, puis allumage une par minute.
+3. Fiche Sakra : masquer les boutons que le rôle Sakra ne peut jamais utiliser (An den Nachweis, An die LNW-Vorbereitung, Monat abschließen, Stunden abrechnen) → DIAG, sous clé neuve AUS, puis R9 + carte.
+4. Colonne « Abrechnung (Lohn-Manager) » vue par le Sakra : Vorschlag M6 = option (2) : le Sakra garde le Vorschlag et les heures, PAS le texte libre, le motif, le Beleg ni le nom du décompteur → LOHN, drapeau de vue SICHT_REGEL.sakra sous clé neuve AUS, puis R9 + carte.
+Règle : ne plus poser de questions au propriétaire ; M6 tranche selon ses recommandations et l'informe.
