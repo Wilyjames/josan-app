@@ -53,7 +53,8 @@ async function unterweisungenLesen(maId) {   // H7 · 04-12 : la lecture nue ; `
   // Complement : les lignes que la politique schulungen_eigene_select rend a
   // l'appelant. Un refus ici ne fait pas mentir le magasin, deja lu.
   try {
-    const nurEigene = nurEigeneAn(), q = supabase   // A3-lib-03 : interrupteur `unterweisung:nur_eigene` (docs/schalter/unterweisung-nur-eigene.md) — AUS = la requête d'avant, au bit près
+    const nurEigene = nurEigeneAn(); if (nurEigene && !UUID_FORM.test(String(maId || ""))) return r;   // HOTFIX 18.11 : un id Stammdaten (base36, ex. 7 car.) n'est pas un uuid → le serveur répondait 400 et l'on rendait `r` ; on le rend sans la requête
+    const q = supabase   // A3-lib-03 : interrupteur `unterweisung:nur_eigene` (docs/schalter/unterweisung-nur-eigene.md) — AUS = la requête d'avant, au bit près
       .from("schulungen")
       .select("id,source_key,thema,datum,ablauf_am,notiz" + (nurEigene ? ",mitarbeiter_id,deleted_at" : ""))
       .order("datum", { ascending: false })
@@ -62,6 +63,7 @@ async function unterweisungenLesen(maId) {   // H7 · 04-12 : la lecture nue ; `
     return tabellenZeilenErgaenzen(r, data || [], new Date(), { maId, nurEigene });
   } catch { return r; }
 }
+const UUID_FORM = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;   // HOTFIX 18.11 : schulungen.mitarbeiter_id est uuid
 import { leseFehlerFuer } from "./leseFehler.js"; import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js"; import { nurEigeneAn } from "./unterweisungSchalter.js"; export { UW_NUR_EIGENE_SCHALTER } from "./unterweisungSchalter.js";   // A3-lib-03 (13.11) : l interrupteur AUS de la table ; 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé
 
 // ============================================================
