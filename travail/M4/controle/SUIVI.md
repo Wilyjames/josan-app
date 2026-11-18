@@ -2757,3 +2757,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Banc CTRL : les 2 voisins + sakra-zeitbefunde (server et tempo) = 4 fichiers, 22/22 vert. Ce n'est pas un affaiblissement : la règle testée reste la même, seul le décor « sans 429410 » écarte ce qui en dépend.
    → La condition « voisins verts » pour zeitbefunde est REMPLIE. La pose prod est permise avec la carte 958 90eb9b03b394, aux conditions (3) et (4) et à celles de 14:23Z (temps et tailles seulement, taille de la réponse MA en baisse, ≤ 88 ms).
    Correction : mon message à M6 de 14:43:57Z portait « 14:40Z ».
+- 15:02Z · PROD 1129j 4f6ef93bc3 posé (Deployed vers 15:00:23Z, index-Bog-EKi6.js). cmp CTRL de HF1129J/prod-apres.json : IDENTIQUE à 957 6cc347a925a8, carte inchangée. err24 : 1 ligne push_dispatch_tor 555 à 14:59:00Z, côté serveur et AVANT le déploiement ; CTRL la classe sans lien, mais une 2e ligne dans l'heure = ticket DIAG. R9 de 4f6e au staging OK (lohn 752 ms contre 703 à 390, soit +7 % ; 652 contre 752 à 1280 ; ma égal). Reste à voir : la vitesse +5 sur josan-cockpit.de.
+   ERREUR DE MESURE DÉCLARÉE PAR M6 : toutes les mesures « accueil » de prod d'aujourd'hui visaient josan-app.pages.dev, une page VIDE, et non la prod josan-cockpit.de. Les points « vitesse prod +5 » de UR (0,21 s), 1129i (0,20 / 0,36 s), SK-01 (0,23 s) et LM-01 (0,266 / 0,320 / 0,154 s) ne sont donc PAS PROUVÉS. CTRL a clos ces 4 lots sur ces chiffres : écart CTRL aussi, je n'ai pas vérifié l'adresse.
+   DÉCISION CTRL :
+   - les clés restent AN, car la vitesse propre à chaque clé est prouvée au staging ou au harnais (LM 0 / +16 % ; SK 0 % ; UR : cmp et comptage seulement) ;
+   - mais M6 refait MAINTENANT, sur josan-cockpit.de, une mesure de prod des écrans touchés (MA Zeiterfassung côté Sakra, Lohn Stammdaten, Urlaub), avec des médianes sur ≥ 5 mesures, à comparer aux valeurs AUS du staging ou du harnais pour le même écran ;
+   - au-delà de +20 % sur un écran, la clé de cet écran passe AUS et je rejuge ;
+   - à partir de maintenant, chaque mesure de prod porte l'URL et l'empreinte de l'index servi.
