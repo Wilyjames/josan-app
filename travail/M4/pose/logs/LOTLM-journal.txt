@@ -1,0 +1,5 @@
+LOTLM 18.11 M6
+LM-01 lohn:ln_versionen_marke_1117 an, 13:24:00Z. Carte 957 6cc347a925a8, cmp IDENTIQUE contre prod-attendu-lotLM-1257-01-CTRL.json.
+COMPTAGE avant/après e705d813fa4e (inchangé). err24 0,1 h : 0 ligne.
+app:stammdaten après pose : md5 e8746d09dffb, sans marque (attendu : la marque n'arrive qu'au 1er vrai clic Lohn).
+Vitesse avant (accueil, 5 mesures) : 0.23 0.27 0.25 0.34 0.35 s.
