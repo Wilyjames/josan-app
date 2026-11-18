@@ -177,24 +177,34 @@ describe("mois clos · absences (state:antraege) fermées au serveur (lohn:monat
       } finally { await neu.exec("rollback"); }
     } finally { await schalter(neu, false); }
   });
-  it("AN : une valeur illisible n'est pas jugée ici (les autres gardes en jugent) ; une date illisible ou impossible (2026-02-30) ne bloque pas", async () => {
+  it("AN : dates illisibles ou impossibles — jamais 22008 ; R-x4/R-x5 : l'autre borne décide ; les DEUX illisibles sur une absence en vigueur → 42501", async () => {
     await schalter(neu, true);
     try {
-      expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "irgendwann", "")])).toBe(await schreibe(alt, "master", [], [ant("x", "urlaub", "genehmigt", "irgendwann", "")]));
-      // CTRL ewma (18.11 19:43Z) : une date au BON FORMAT mais IMPOSSIBLE ne bloque pas non plus (avant : 22008 sous AN)
-      for (const [von, bis] of [["2026-02-30", ""], ["2026-13-01", ""], ["2026-11-31", "2026-12-02"]]) {
+      // CTRL ewma : jamais 22008. R-x5 complet (M3.paie/M3 9x68 ttai) : les DEUX bornes illisibles ou impossibles sur une
+      // absence EN VIGUEUR → 42501 ; une borne lisible dans un mois ouvert → passe (comme AUS)
+      for (const [von, bis, erwartet] of [["irgendwann", "", "42501"], ["2026-02-30", "", "42501"], ["2026-13-01", "", "42501"], ["2026-02-30", "2026-13-45", "42501"], ["2026-11-31", "2026-12-02", "AUS"]]) {
         for (const [start, wert] of [[[], [ant("x", "urlaub", "genehmigt", von, bis)]], [[ant("x", "krank", "genehmigt", von, bis)], [ant("x", "krank", "storniert", von, bis)]]]) {
           const an = await schreibe(neu, "master", start, wert), aus = await schreibe(alt, "master", start, wert);
-          expect(an, `${von}..${bis}`).toBe(aus);
+          expect(aus, `constat AUS ${von}..${bis}`).toBe("ok");
+          expect(an, `${von}..${bis}`).toBe(erwartet === "AUS" ? aus : erwartet);
           expect(an, `${von}..${bis}`).not.toBe("22008");
         }
       }
+      // une DEMANDE (eingereicht) ou une absence déjà à la corbeille aux dates illisibles n'est pas en vigueur : passe
+      expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "eingereicht", "2026-02-30", "")])).toBe("ok");
+      expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "2026-02-30", "", { deletedAt: DEL })])).toBe("ok");
       // R-x4 (M3.paie) : bis impossible, von dans le mois clos → bis := von, le mois est jugé (comme un bis vide)
       for (const [start, wert] of [[[], [ant("x", "urlaub", "genehmigt", "2026-10-12", "2026-02-30")]], [[ant("x", "krank", "genehmigt", "2026-10-12", "2026-13-45")], [ant("x", "krank", "storniert", "2026-10-12", "2026-13-45")]]]) {
         const aus = await schreibe(alt, "master", start, wert);
         if (aus === "ok") expect(await schreibe(neu, "master", start, wert)).toBe("42501");
       }
       expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "2026-11-16", "2026-02-30")])).toBe(await schreibe(alt, "master", [], [ant("x", "urlaub", "genehmigt", "2026-11-16", "2026-02-30")]));   // von en novembre (ouvert) : passe
+      // R-x5 (CTRL f2gq, M6) : miroir — von impossible, bis dans le mois clos → von := bis, le mois est jugé
+      for (const [start, wert] of [[[], [ant("x", "urlaub", "genehmigt", "2026-09-31", "2026-10-13")]], [[ant("x", "krank", "genehmigt", "2026-09-31", "2026-10-13")], [ant("x", "krank", "storniert", "2026-09-31", "2026-10-13")]]]) {
+        expect(await schreibe(alt, "master", start, wert), "constat AUS").toBe("ok");
+        expect(await schreibe(neu, "master", start, wert)).toBe("42501");
+      }
+      expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "2026-09-31", "2026-11-17")])).toBe("ok");   // bis en novembre (ouvert) : passe
     } finally { await schalter(neu, false); }
   });
   it("la migration est additive et rejouable : jouée deux fois, même résultat ; aucun DELETE ; sonde réalignée", async () => {
