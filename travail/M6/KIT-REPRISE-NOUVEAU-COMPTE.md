@@ -13,3 +13,5 @@ Présent et vérifié dans la session M6 :
 - carte-md5.mjs et err24.mjs marchent (lecture).
 
 BLOQUÉ : à 23:18:55Z, le garde-fou de permission de cette session a refusé sql-mondes.mjs, même pour un SELECT en lecture seule (pg_proc staging + prod). Non contourné. Il faut une règle de permission du propriétaire. Tant qu'elle manque : aucune pose SQL (ZB, MZ, 150300), pas de relecture des functiondef, pas de comptages SQL.
+
+PAGE DU PLAN (nouveau compte), publiée 23:31:28Z : https://claude.ai/artifact/D2rbhza5iyzSzJ58p53KKA — générée par page.py depuis ETAPES.json ; republiée à chaque changement et à chaque synchro horaire. L’ancienne page (K7h6Zwbe2QXU9bM78mn8nr) est sur l’ancien compte et n’est plus tenue.
