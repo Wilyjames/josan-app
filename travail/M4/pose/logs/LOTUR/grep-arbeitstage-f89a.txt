@@ -1,0 +1,12 @@
+f89a34820a:src/legacy/App.jsx:22023:          <div><label className="lbl">{tt("Bis")}</label><DatumFeld className="inp" value={bis} min={von||undefined} onChange={e=>setBis(e.target.value)}/>{antragWo
+f89a34820a:src/legacy/App.jsx:22033:          <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><DatumFeld className="inp" value={bis} min={von||undefined} onChange={e=>setBis(e.target.
+f89a34820a:src/lib/arbeitstage.js:76:const verlaufVon = (ma) => (Array.isArray(ma && ma.arbeitstageVerlauf) ? ma.arbeitstageVerlauf : [])
+f89a34820a:src/lib/arbeitstage.js:129:  const patch = { arbeitstage: nach };
+f89a34820a:src/lib/arbeitstage.js:144:  return { ...patch, arbeitstageVerlauf: [...garde, schon || { bis, arbeitstage: alt || ARBEITSTAGE_STANDARD }] };
+f89a34820a:src/modules/antraege/logic.js:961:  let tage = 0, arbeitstage = 0; const frei = antragFeiertage(feiertage, a, b);
+f89a34820a:src/modules/lohn/azkEinstellungenRegel.js:75:  arbeitstage: { label: "Arbeitstage je Woche", art: "ganz", min: 1, max: 7 },
+f89a34820a:src/modules/lohn/azkEinstellungenRegel.js:187:  return { tagesreferenz: t.stunden, arbeitstage: ARBEITSTAGE_STANDARD, wochenstunden: R2(t.stunden * ARBEITSTAGE_STANDARD),
+f89a34820a:src/modules/lohn/azkEinstellungenRegel.js:188:    sollMonat: sollMonatAus({ arbeitstage: ARBEITSTAGE_STANDARD }, t.stunden) };
+f89a34820a:src/modules/lohn/buero.js:1307:  zeile.fixAbzug = { tage: [...tage].sort(), arbeitstage: at, betrag };
+f89a34820a:src/modules/lohn/components/BueroPersonal.jsx:47:  datevPersonalnr: "", urlaubTage: "", nichtAbrechnen: false, arbeitstage: null,
+f89a34820a:src/modules/lohn/components/BueroPersonal.jsx:264:            onChange={(v) => setForm({ ...form, arbeitstage: v })} />}

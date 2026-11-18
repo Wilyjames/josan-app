@@ -1,0 +1,4 @@
+Conditions : OUI M3 (relayé CTRL 11:58Z) après témoin staging Vollzeit (aa84ba4e…) + Teilzeit (393f7efa…, bloc Monat+AZK cce16c20…) IDENTIQUES A/B/C ; vitesse +2,0 % / −3,3 %.
+12:10:38Z COMPTAGE prod AVANT (read only) : md5 e705d813fa4e ; einheit=personne 0 ; arbeitstage posés 0 ; comptes Urlaub 17 ; fiches 94.
+git grep écritures arbeitstage (prod f89a) : seulement lib/arbeitstage.js (patch du formulaire BueroPersonal) — aucun écrivain automatique (grep-arbeitstage-f89a.txt).
+12:12:00Z UR-01 lohn:urlaub_regel + lohn:urlaub_regel_tage an (une écriture). Carte 954 9af1ece0e57f, cmp IDENTIQUE. COMPTAGE APRÈS md5 e705d813fa4e IDENTIQUE. err24 0,1 h : 0.
