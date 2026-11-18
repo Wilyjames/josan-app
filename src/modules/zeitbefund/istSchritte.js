@@ -13,22 +13,22 @@
 // ============================================================
 import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
 import { clean } from "../../lib/format.js";
-import { verlaufAkteur } from "../../lib/verlauf.js";
+import { verlaufAkteur } from "../../lib/verlauf.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 
 export const IST_SCHRITTE_SCHALTER = "lohn:ist_schritte_schreiben_1117";
 export const IST_SCHRITTE_GRUND = "durch Lohnbuchhaltung (Istzeit)";
 export function istSchritteAn() { return lohnEntscheidAn(IST_SCHRITTE_SCHALTER); }
-export const IST_SCHRITTE_KEIN_LOHN = "fehler: kein_lohn";
+export const IST_SCHRITTE_KEIN_LOHN = "fehler: kein_lohn"; export const IST_SCHRITTE_RECHT = "lohn.ist_schritte_nachholen";   // 18.11.2026 (Rechte-Regel ③) : un DROIT nommé, standard ["lohn"] — hors catalogue, donc le standard répond : même comportement
 /** Nur die Lohnbuchhaltung holt Schritte nach : die Rolle der SITZUNG ist « lohn » (und die des Aufrufs widerspricht nicht). */
 export function istSchrittAkteurLohn(rolle) {
   const r = clean(rolle).toLowerCase();
-  return clean((verlaufAkteur() || {}).drole).toLowerCase() === "lohn" && (!r || r === "lohn");
+  return rechtOderStandard(IST_SCHRITTE_RECHT, clean((verlaufAkteur() || {}).drole).toLowerCase(), ["lohn"]) && (!r || rechtOderStandard(IST_SCHRITTE_RECHT, r, ["lohn"]));
 }
 
 /** Die stellvertretende Bestätigung dieses Laufs : die Tür der Bestätigung lässt sie unter dem Schalter für die
  *  Rolle « lohn » durch (sonst : Schreibrecht « Bestätigungen (stellvertretend) », wie bisher). */
 export function istSchrittBestaetigung(args, drole) {
-  return !!(istSchritteAn() && args && args.durchIstzeit === true && args.status === "bestaetigt" && args.stellvertretend === true && clean(drole).toLowerCase() === "lohn");
+  return !!(istSchritteAn() && args && args.durchIstzeit === true && args.status === "bestaetigt" && args.stellvertretend === true && rechtOderStandard(IST_SCHRITTE_RECHT, clean(drole).toLowerCase(), ["lohn"]));
 }
 
 /** Holt für die Zelle `ort` nach, was noch « offen » ist. Rendert `null` (AUS, anderer Kanal, Istzeit nicht
