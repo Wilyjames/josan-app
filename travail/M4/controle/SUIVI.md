@@ -2287,3 +2287,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:31Z · Selon M6 : D6 (02:28:41Z), B4 (02:28:55Z, même minute que D6 : écart noté), nachweis_pause (02:30:43Z) allumées, cartes 902/903/904 IDENTIQUES. Fichiers pas encore sur le bus : cmp CTRL en attente. Pose de 1129b 1b38 en cours (OK CTRL 02:26Z), carte attendue 904.
 
 - 02:32Z · 1129b posé en prod (02:31:43Z, index-D3cCiwzC.js). Carte 904 identique selon M6. Écart : les migrations sont jouées après le deploy → ECARTS.
+
+- 02:33Z · cmp CTRL : PAIE4-02 D6, 03 B4, 04 pause = IDENTIQUES ; HF1129B-prod-apres = 904 IDENTIQUE. Migrations 1129a jouées en prod à 02:32:44–47Z, 0 DELETE, err24 0. **Réf. prod = 904 9d6266cdbf3f. hf/1129b en prod.**
