@@ -2698,3 +2698,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    LM-01 : remesure à 13:55Z, accueil médiane 0,154 s sur 7 mesures. Sous 0,35 s, donc pas de ticket DIAG. LM-01 CLOS.
    140500 au staging à 14:05:33Z : md5 5decdaa9439d = fichier de 76b6 (vérifié par CTRL). R9-C relancé.
    Correction pour M6 : son message estampillé « 14:09Z » est arrivé à 14:07:06Z.
+- 14:12Z · R9-C sur 76b6 au staging (M6, POSE-STAGING-140500.txt) : PASS en SQL, transaction annulée.
+   - Cas 1 à 5 PASS.
+   - R-a : AN = 42501, le statut reste bestaetigt ; AUS = pendeln comme aujourd'hui.
+   - R-c PASS.
+   - Wechselwoche : le 31.10 est refusé (Monat 2026-10), le 01.11 passe.
+   - md5 avant = après sur les 4 clés.
+   - VITESSE : RPC +19,7 % puis +12,6 % ; Durchführung +6,2 % puis +8,9 %. ≤ 20 %, mais +19,7 % touche la limite. CTRL demande que la mesure de la prod +5 porte sur les RPC, avec des médianes sur ≥ 5 mesures.
+   Reste avant la prod (inchangé) : le refus vu à l'écran (harnais LOHN), le OUI de M3 et de M3.paie sur 76b6, des voisins verts, puis une carte neuve (clé lohn:monat_zu_conf2_durchfuehrung_1118).
+   Écarts d'heure de M6 (14:09Z et 14:10Z) : corrigés par M6. Le mien : le message de 14:11:32Z portait « 14:12Z ».
