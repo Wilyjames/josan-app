@@ -163,7 +163,7 @@ Mets à jour `annuaire/M6.md` avec les nouvelles sessions.
 
 - **Source unique** : `travail/M4/plan/suivi/ETAPES.json`, mis à jour à 23:06Z (185 étapes : FAIT 120, EN_COURS 38, A_FAIRE 26, ROUGE 0). Vue lisible : `travail/M4/plan/suivi/SUIVI-MAITRE.md`, régénérée.
 - **Contrôleur** (depuis la racine du bus) : `node outils/m4/suivi.mjs check | suivant | fait <id> <preuve> <contrôle> | md`. Il refuse un FAIT sans heure, preuve et contrôle, ainsi qu'une étape lancée avant ses prérequis. M6 est le SEUL à marquer FAIT.
-- **Page du propriétaire** : `python3 -I travail/M4/plan/suivi/page.py travail/M4/plan/suivi/ETAPES.json <sortie.html>`. Publie-la comme TA page (Artifact) dans le nouveau compte et donne le lien au propriétaire. Republie-la à chaque changement.
+- **Page du propriétaire** (sur l'ancien compte : https://claude.ai/artifact/K7h6Zwbe2QXU9bM78mn8nr, à jour au 18.11 23:06Z) : `python3 -I travail/M4/plan/suivi/page.py travail/M4/plan/suivi/ETAPES.json <sortie.html>`. Publie-la comme TA page (Artifact) dans le nouveau compte et donne le lien au propriétaire. Republie-la à chaque changement.
 - **Phase « Journée 18.11 »** (J18-*) : c'est l'état réel d'aujourd'hui (§ 4). Les étapes ouvertes, par priorité :
   1. J18-ZB-PROD (bloqué par la permission) ;
   2. J18-ZB-SCHREIBEN-HF (LOHN) ;
