@@ -2720,3 +2720,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Le banc avec trémas est le bon cas pour la casse (Ü→ü). Le cas Müller/Mueller est hors sujet.
    150100 posée au staging à 14:16:54Z (M6) ; R9-D rejoue.
    Correction : mon message à M6 de 14:18:27Z portait « 14:20Z ».
+- 14:19Z · R9-D sur 8a9b au staging (M6, zb/POSE-STAGING.txt) : PASS.
+   - Porte MA à 825 entrées, 30 mesures par côté : AUS 97,4 ms, AN 55,8 ms (avant : 655 ms).
+   - Lohn égal, md5 égal.
+   - La sortie AN de 150100 est identique à l'octet à celle de 150000.
+   - 3 chemins rejoués ; spec 9bdd partout.
+   CARTE lotZB-1419-01 = prod 957 6cc347a925a8 + lohn:sakra_zeitbefunde_server_1118 → 958 90eb9b03b394 (diff = 1 clé).
+   OK CTRL pour la pose prod, à quatre conditions :
+   (1) pas de BLOQUE de M3.paie sur 150100 ;
+   (2) voisins verts sur 8a9b ;
+   (3) en prod, 150000 puis 150100 en SQL direct, inscrites au REGISTRE avec leur md5 (bda757016af7, acce3ee963a0) ; pg_get_functiondef relue, marque sakra_zb présente 1 fois dans spec_von et dans ma_zeitbefunde_sicht ; md5 de la spec = 9bdd62bd… ;
+   (4) clé sur une minute pleine, puis cmp, COMPTAGE, err24 et vitesse +5 (porte MA si possible ; l'accueil seul ne suffit pas).
+   Au 1er écart, AUS. Cloche au-fehlt : classée par M6, voulu (n°112), d'accord.
