@@ -1,0 +1,5 @@
+R9-UR, vitesse AN/AUS au staging (code 4f6ef93bc3), compte Lohn inventé, ouverture depuis le menu, 15:09–15:29Z ; clés remises à an/an/an à 15:29:15Z (état de départ).
+Abwesenheiten 390 : 326 / 351 ms (−7,1 %) ; 1280 : 275 / 284,5 ms (−3,3 %).
+Lohn-Monat 1280 : 800 / 801 ms (−0,1 %).
+Lohn-Monat 390 : série 1 925,5 / 750,5 ms = +23,3 % (AU-DESSUS du seuil) ; série 2 (20/côté) 501 / 551 ms = −9,1 % ; réunies : à froid 1226 / 1151 ms (+6,5 %), à chaud 501 / 501 ms (0 %). Cause du +23,3 % : médiane de 10 valeurs tombant entre deux paquets (froid / chaud).
+rpc≥400 0 ; débordement 0 ; seule écriture = glocke au-fehlt bloquée. Limite : staging presque vide, aucun effet visible AN/AUS.
