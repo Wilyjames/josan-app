@@ -11,7 +11,10 @@ import { bestaetigungRepository } from "../../modules/bestaetigung/repository.js
 import { durchfuehrungRepository } from "../../modules/durchfuehrung/repository.js";
 import { wochenStatus } from "../../modules/bestaetigung/logic.js";
 import { statusVon, dsKey } from "../../modules/durchfuehrung/logic.js";
-import { IST_SCHRITTE_SCHALTER, IST_SCHRITTE_GRUND, IST_SCHRITTE_KEIN_LOHN, istSchrittAkteurLohn, istSchrittBestaetigung } from "../../modules/zeitbefund/istSchritte.js";
+import { IST_SCHRITTE_SCHALTER, IST_SCHRITTE_GRUND, IST_SCHRITTE_KEIN_LOHN, IST_SCHRITTE_RECHT, istSchrittAkteurLohn, istSchrittBestaetigung } from "../../modules/zeitbefund/istSchritte.js";
+import { setRechteZeilen } from "../../lib/rechteSpeicher.js";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
 import { lohnEntscheidSetzen } from "../../lib/lohnEntscheide1111.js";
 
 const TAG = "02.11-08.11.26", MONTAG = "2026-11-02", NAME = "Testperson Alpha", ID = "ma-schritt-a";
@@ -67,5 +70,46 @@ describe("garde de rôle · le kanal « lohn » vient du client, seul le rôle d
     lohnEntscheidSetzen(IST_SCHRITTE_SCHALTER, true);
     const a = { status: "bestaetigt", stellvertretend: true, durchIstzeit: true };   // la porte de la Bestätigung juge la casse comme le juge des étapes
     expect([istSchrittBestaetigung(a, "Lohn"), istSchrittBestaetigung(a, "LOHN "), istSchrittBestaetigung(a, "einsatzleiter")]).toEqual([true, true, false]);
+  });
+});
+
+// ============================================================
+//  18.11.2026 · M5 (89mk), condition (a) : LE DROIT NOMMÉ « lohn.ist_schritte_nachholen » PEUT UN JOUR AVOIR UNE LIGNE.
+//  Ce bloc dit, sans rien cacher, ce qui se passe alors. Condition (b), registre DECISIONS : aucune ligne app_rechte ni
+//  rechte_katalog pour ce droit sans le OUI écrit de M5 et de paiea39-r — le dernier cas la tient.
+// ============================================================
+describe("droit nommé lohn.ist_schritte_nachholen · ce que fait une ligne de la table des droits", () => {
+  afterEach(() => { setRechteZeilen(null); });
+  const ZEILE = (rolle) => ({ rolle, permission: IST_SCHRITTE_RECHT });
+  const STRAMM = { rolle: "lohn", permission: "lohn.zuschlaege_bearbeiten" };   // une table lue qui ne nomme PAS ce droit
+
+  it("sans ligne pour ce droit (table lue ou non) : le standard [« lohn »] répond — le comportement d'avant", async () => {
+    setRechteZeilen([STRAMM]);
+    als("chefin"); expect(istSchrittAkteurLohn("")).toBe(false);
+    als("lohn"); expect(istSchrittAkteurLohn("")).toBe(true);
+  });
+  it("ligne (geschaeftsfuehrung → chefin) : la session chefin rattrape les deux étapes, par les mêmes portes", async () => {
+    setRechteZeilen([STRAMM, ZEILE("geschaeftsfuehrung"), ZEILE("lohn")]);
+    als("chefin", "Chefin (erfunden)");
+    const r = await setzen({ akteur: "Chefin (erfunden)", rolle: "chefin" });
+    expect(r.schritte).toEqual({ bestaetigung: "gesetzt", durchfuehrung: "gesetzt" });
+    expect([await bestaetigung(), await durchfuehrung()]).toEqual(["bestaetigt", "durchgefuehrt"]);
+  });
+  it("ce que la ligne NE change PAS : la porte serveur de la Bestätigung est la même (state:conf2, torWache « durchfuehrung »)", () => {
+    const tor = readFileSync("src/modules/bestaetigung/istzeitTor.js", "utf8");
+    expect(tor).toMatch(/seriellesRepository\(CONF2_KEY, _istzeitBestaetigungRepositoryRoh, \{\s*wache: torWache\("durchfuehrung"\),/);
+    expect((tor.match(/async \w+\(/g) || [])).toEqual(["async antwortDurchIstzeit("]);
+  });
+  it("CE QU'ELLE RETIRE, à savoir avant de la poser : une table qui nomme le droit SANS « lohn » le retire à la Lohnbuchhaltung", () => {
+    setRechteZeilen([STRAMM, ZEILE("geschaeftsfuehrung")]);
+    als("lohn"); expect(istSchrittAkteurLohn("")).toBe(false);
+    const a = { status: "bestaetigt", stellvertretend: true, durchIstzeit: true };
+    expect([istSchrittBestaetigung(a, "lohn"), istSchrittBestaetigung(a, "chefin")]).toEqual([false, true]);
+  });
+  it("condition (b) : aujourd'hui, aucune ligne ni entrée de catalogue pour ce droit (SQL du dépôt, rechteKatalog.js)", () => {
+    const sql = (dir) => readdirSync(dir).flatMap((n) => { const p = path.join(dir, n); return statSync(p).isDirectory() ? sql(p) : n.endsWith(".sql") ? [p] : []; });
+    const funde = sql("supabase").filter((d) => readFileSync(d, "utf8").includes(IST_SCHRITTE_RECHT));
+    expect(funde).toEqual([]);
+    expect(readFileSync("src/lib/rechteKatalog.js", "utf8")).not.toContain(IST_SCHRITTE_RECHT);
   });
 });
