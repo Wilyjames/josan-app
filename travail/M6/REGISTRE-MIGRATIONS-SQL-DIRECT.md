@@ -17,3 +17,5 @@ Relevé 13:35:29Z le 18.11. schema_migrations max = 20261116140100 en prod (1046
 | 20261118150000 (staging seul, b4efe44abd) | bda757016af7 | à relire |
 
 Les « create trigger » sont rejouables seulement s'ils sont précédés d'un drop trigger if exists : à vérifier ligne par ligne. Les 7 de prod (100000 à 130000) : balayage automatique sans suspect restant (les deux lignes de c15 sont rejouables, relu à la main). Une relecture humaine complète de chaque fichier reste un ticket ASM avant le prochain db push. 140000 et 150000 : écrites rejouables d'après leur en-tête (create or replace, drop trigger if exists, motif compté avec marque pour les greffes) ; à vérifier par ASM au même ticket.
+
+- 20261118150200_lohn_sakra_zb_korrektur (md5 89e5da22ac0e) : STAGING 20:54:34Z (functiondef sicht db302a813b04). PROD : non posée (attend autorisation propriétaire ; ordre 150000 → 150100 → 150200).

@@ -1,0 +1,2 @@
+POSE STAGING 20261118150200_lohn_sakra_zb_korrektur.sql (LOHN 798a9813ec, branche m6/lohn-sakra-zb-korrektur-1118 tête 6b77af3f24), md5 fichier 89e5da22ac0e, CTRL CONFORME 20:44Z.
+SQL direct staging à 20:54:34–20:54:37Z (date -u). lohn_sakra_zb_sicht(jsonb,text) functiondef md5 avant 455beae87cbd… → après db302a813b04… ; nullif(btrim(p_name) présent. Aucun DELETE. Clé lohn:sakra_zeitbefunde_server_1118 inchangée (absente au staging).
