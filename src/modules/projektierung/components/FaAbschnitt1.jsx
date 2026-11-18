@@ -25,11 +25,14 @@ import SignaturPad from "../../../components/SignaturPad.jsx";
 import { FA1_TEXT_MAX, FA1_UNTERSCHRIFT_MAX, faAbschnitt1, faAbschnitt1Setzen, faAbschnitt1Text, faAbschnitt1UnterschriftSetzen } from "../faAbschnitt1.js";
 import { signaturKlein } from "../unterschrift.js";
 import { kontoEmailLesen } from "../kontoEmail.js";
+import { telefonGemerkt, telefonMerken } from "../faTelefon.js";
+import { faTelefonMerkenAn } from "../schalter.js";
 import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { dateiSpeichern } from "../ergebnis.js";
 
 const HERKUNFT_WORT = Object.freeze({
   sipla: "aus dem Sicherungsplan", vorgabe: "Vorgabe des Hauses", eingabe: "bitte eintragen", konto: "aus Ihrem Konto", eigen: "von Hand geändert",
+  gemerkt: "zuletzt von Ihnen eingetragen",
 });
 /** Ce que le plan ne dit pas et que le formulaire n'exige pas : le système ne le remplit pas, personne n'y est obligé. */
 const FREIWILLIG = "freiwillig · steht nicht im Sicherungsplan";
@@ -147,7 +150,11 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
     return () => { lebt = false; };
   }, []);
   const email = akteurEmail || kontoEmail;
-  const a1 = useMemo(() => faAbschnitt1(modell || null, plan || null, eingaben, { gleis, akteurName, akteurEmail: email }), [modell, plan, eingaben, gleis, akteurName, email]);
+  // Le téléphone tapé une fois, retenu sur l'appareil pour ce compte (clé projektierung:fa_telefon_merken) ; `gemerktStand` relit après une saisie.
+  const merken = faTelefonMerkenAn();
+  const [gemerktStand, setGemerktStand] = useState(0);
+  const telefon = useMemo(() => (merken && gemerktStand >= 0 ? telefonGemerkt(email) : ""), [merken, email, gemerktStand]);
+  const a1 = useMemo(() => faAbschnitt1(modell || null, plan || null, eingaben, { gleis, akteurName, akteurEmail: email, akteurTelefon: telefon }), [modell, plan, eingaben, gleis, akteurName, email, telefon]);
   const fest = Boolean(nurLesen) || typeof setzen !== "function";
 
   if (!a1.noetig) {
@@ -163,7 +170,10 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
     if (fest) return false;
     const r = faAbschnitt1Setzen(eingaben, a1.gleis, f.id, text, f.vorschlag);
     if (r.fehler) { if (toast) toast(tt("Diese Angabe ist zu lang und wurde nicht übernommen.")); return false; }
-    return setzen("faAbschnitt1", r.eingaben || undefined);
+    const ok = setzen("faAbschnitt1", r.eingaben || undefined);
+    // Le téléphone se retient au moment où il est saisi ; la ligne vidée l'oublie.
+    if (ok !== false && merken && f.id === "telefon" && telefonMerken(email, text)) setGemerktStand((n) => n + 1);
+    return ok;
   };
   const zurueck = () => {
     if (fest) return;
