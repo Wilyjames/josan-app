@@ -2335,3 +2335,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  RETOUR (sans les 2 clés) → 921 7dfdb81fbbd5
  + team:alle_testkonto_hinweis → 922 d05f77de0c53
  + projektierung:fa_telefon_merken → 923 d8905f59f08d (si R9 FA PASS)
+
+- 03:56Z · cmp CTRL : RETOUR posé par M6 03:54:23Z = 923 (2 clés « aus », règle maison : on n'efface pas). Ma carte refaite prod-attendu-RETOUR-aus-923-CTRL.json : IDENTIQUE (sha 18aaf9072957→ b061686042c5, md5 2268c97b653b). Mes cartes RETOUR « sans clé » retirées. **Réf. prod = 923 b061686042c5 (md5 2268c97b653b).** Cartes b3 :
+ team:alle_testkonto_hinweis → 924 6ed7e7560b26 (md5 e9cbb0e18b62)
+ + projektierung:fa_telefon_merken → 925 959849999c8c (md5 44ac0f2ef00c), si R9 FA PASS
