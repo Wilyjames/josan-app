@@ -1,0 +1,112 @@
+/* ============================================================
+   18.11.2026 · M3.css — ui:ze_team_desktop (zeTeamDesktop.js). « Zeiterfassung — mein Team » en DESKTOP.
+   Ne s'applique QUE sous [data-zed] (clé AN) ET en desktop (≥ 1024 px, la barre latérale .mx-side présente) :
+   le téléphone ne voit aucune de ces règles, la clé AUS non plus.
+   ① le Plan donne à la colonne de la fiche une largeur lisible (≤ 880 px), la liste de la semaine garde ≥ 380 px ;
+   ② la carte est un conteneur : à partir de 520 px, deux colonnes — à gauche le titre, les actions et l'aide,
+      à droite les compteurs et les filtres (Baustelle…) ; à partir de 760 px, les compteurs en grille 2 × 2 ;
+   ③ chaque personne du tableau tient sur deux colonnes (Plan | Ist, Abweichung | Präsenz…) au lieu d'une pile ;
+   ④ des boutons au rythme du design Team : 44 px de cible, texte 13 px, rayon 12 ; survol et focus visibles.
+   Pas de px brut hors conditions @media / @container : les jetons de la maison.
+   ============================================================ */
+@media (min-width: 1024px) {
+  .maapp:has(.mx-side) .mx-page.mx-q-plan:has([data-anker="ma-sakra-zeit"][data-zed]) {
+    grid-template-columns: minmax(calc(var(--sp-7) * 7 + var(--sp-6) + var(--sp-3)), 1fr) minmax(0, calc(var(--sp-7) * 18 + var(--sp-4)));
+  }
+  .maapp:has(.mx-side) .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] {
+    container: zed / inline-size;
+  }
+}
+
+@container zed (min-width: 520px) {
+  .maapp [data-anker="ma-sakra-zeit"][data-zed] .ze {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: var(--sp-5);
+    row-gap: var(--sp-4);
+    align-items: start;
+  }
+  .maapp [data-anker="ma-sakra-zeit"][data-zed] .ze > * { grid-column: 1 / -1; min-width: 0; }
+  .maapp [data-anker="ma-sakra-zeit"][data-zed] .ze > .ze-kopf { grid-column: 1; margin: 0; }
+  .maapp [data-anker="ma-sakra-zeit"][data-zed] .ze > .ze-filter { grid-column: 2; margin: 0; }
+
+  /* ① actions : boutons compacts, le principal en dernier, toute la largeur du bloc */
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] button:is(.btn-ghost, .btn-prim, .btn-danger) {
+    min-height: var(--mx-ziel);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--sp-3);
+    font-size: var(--mx-fs-sm);
+    transition: background-color .12s ease, box-shadow .12s ease;
+  }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-akt { gap: var(--sp-2); }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-wo { padding: var(--sp-2) var(--sp-3); }
+
+  /* ② compteurs : rangées compactes, la pastille à droite */
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-filter > .ze-f {
+    min-height: var(--mx-ziel);
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--mx-fs-sm);
+  }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-filter > .ze-f-feld { margin: 0 0 var(--sp-2); }
+
+  /* ③ le jour : les gestes du Kasten sur une ligne ; chaque personne sur deux colonnes */
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-kasten-akt { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-tbl tr.ze-zeile {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-4);
+    row-gap: var(--sp-2);
+    align-items: start;
+  }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-tbl tr.ze-zeile > td { min-width: 0; }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-tbl tr.ze-zeile > td:first-child,
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-tbl tr.ze-zeile > td.ze-abr { grid-column: 1 / -1; }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-tbl tr.ze-zeile > td.ze-mehr {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-tbl tr.ze-zeile > td.ze-mehr > :not(button),
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-tbl tr.ze-zeile > td.ze-mehr::before { grid-column: 1 / -1; }
+  /* Ist (la colonne haute : heures, Speichern, Freigeben) prend deux rangées : Abweichung remonte sous Plan */
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-tbl tr.ze-zeile > td:has(+ td.ze-abw) { grid-column: 2; grid-row: span 2; }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-tbl tr.ze-zeile > td.ze-abw { grid-column: 1; }
+}
+
+@container zed (min-width: 760px) {
+  /* compteurs en grille 2 × 2 : des tuiles, la pastille en haut à droite */
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-filter > :not(.ze-f) { grid-column: 1 / -1; }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-filter > .ze-f,
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-filter > .ze-f:first-child,
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-filter > .ze-f:not(:has(+ .ze-f)) {
+    align-items: flex-start;
+    min-height: calc(var(--sp-7) + var(--sp-4));
+    margin: 0;
+    border-radius: var(--sp-3);
+    box-shadow: none;
+  }
+  .maapp .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-filter > .ze-f:nth-last-child(1 of .ze-f) { margin: 0 0 var(--sp-2); }
+}
+
+/* ④ survol et focus (desktop seul, clé AN seule) */
+@media (min-width: 1024px) and (hover: hover) {
+  .maapp:has(.mx-side) .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] button.btn-ghost:not(:disabled):hover,
+  .maapp:has(.mx-side) .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .jw-knopf:hover {
+    background: var(--mx-hover);
+  }
+  .maapp:has(.mx-side) .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] button.btn-prim:not(:disabled):hover {
+    background: color-mix(in srgb, var(--mx-nacht) 86%, var(--tinte));
+  }
+  .maapp:has(.mx-side) .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] .ze-filter > .ze-f:hover:not(:disabled) {
+    background: var(--mx-hover);
+  }
+}
+@media (min-width: 1024px) {
+  .maapp:has(.mx-side) .mx-sh-b > [data-anker="ma-sakra-zeit"][data-zed] :is(button, select, input, .jw-knopf):focus-visible {
+    outline: calc(var(--sp-1) / 2) solid var(--mx-gold-tief);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+}
