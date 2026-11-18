@@ -2360,3 +2360,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  2) lohn:uez_editor_sperre_1118 → prod-attendu-b3-alle-FA-uezW-uezE-CTRL.json 926 md5 174125a9a3d4
  A3 déjà an (925) : pas de carte. monat_liste_lueckenlos reste aus.
 - 1129c cand2 ef291bcb9f (ASM, base ce35) : pas jugé, il manque 8d8f. J'attends le cand sur 8d8f.
+
+- 04:29Z · cmp CTRL : uezW (04:27:38Z) = 925 8fd37d3e89cc IDENTIQUE ; uezE (04:28:42Z) = 926 174125a9a3d4 IDENTIQUE ; err24 0 (M6). **Réf. prod = 926 174125a9a3d4.** Écart A3 : M6 avait posé la question « aus maintenant » à M5 à 03:56Z ; sans réponse avant le correctif, A3 est restée an. 1129c : cand3 sur 8d8f demandé par M6 à ASM (+ eslint v4f, WORTLAUT-ABDECKUNG).
