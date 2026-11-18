@@ -157,7 +157,7 @@ export async function josanPdfBauen(p, fahrzeug = null, bilder = {}) {
   const seiten = doc.getNumberOfPages();
   for (let i = 1; i <= seiten; i++) {
     doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(90);
-    doc.text(FUSS, 105, 290, { align: "center" });
+    doc.text(FUSS, R, 290);   // DIAG 19.11 : à gauche, plus au centre — centré, il chevauchait l'identifiant posé à droite (banc diag-1119-fuhrpark-pdf ①)
     doc.text(`${s(p && p.id)} · ${i}/${seiten}`, 210 - R, 290, { align: "right" });
     doc.setTextColor(0);
   }
