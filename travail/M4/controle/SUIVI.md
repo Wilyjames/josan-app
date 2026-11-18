@@ -2240,3 +2240,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 00:36Z · Annonce M6 : ln:pflicht_liste_typ = an, seule (R9 k2 PASS sur staging 1b38). Vérifié : PflichtListe.jsx, pflichtListe.js, LnManagementView.jsx (hôte) identiques entre 1a67 (prod) et 1b38. La seule différence d'echtzeitKarte.js est une ligne lohn:klaerung_monat_real, sans lien. Carte attendue prod-attendu-pflicht-typ-899-CTRL.json : 899 clés, sha256 dc4ec4702537. OK CTRL. n124 PASS accepté (seule la boîte de dialogue change).
 
 - 00:36Z · ln:pflicht_liste_typ allumée en prod à 00:35:31Z (M6). cmp PFLICHTTYP-prod-apres.json vs attendu 899 = IDENTIQUE (dc4ec4702537). **Réf. prod = 899.** Carte attendue pour la pose de 1129b = 899.
+
+- 00:43Z · DIAG e86829ed3f (remplace 9e78) = 1b38 + 1 : CONFORME pour 1129c. App.jsx 22520 lignes, l.3050 n'ajoute que l'appel planNachServer après la réponse du serveur. Exclus 0, trailers 0. Joué par moi sur e868 : bancs DIAG + t42-d5-restes (P90) + bancs « umbenennen » + gardes = 28 fichiers, 232/232 verts. Clé stammdaten:umbenennen_plan_nachziehen AUS ; allumage après un R9 avec la personne de test (compte plan, puis compte Verwaltung).
