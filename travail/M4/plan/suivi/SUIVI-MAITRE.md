@@ -281,7 +281,8 @@
 |---|---|---|---|---|---|---|
 | T44.P1 | Inventaire CTRL : chaque T44.x = DÉJÀ EN PROD (preuve sha/clé) / PARTIEL / PAS FAIT, contre e27d61b295 et carte 958 516c6ad99518 (demande esuz) | CTRL | M6 | EN_COURS |  |  |
 | T44.P2 | Liste des lots du 44 à embarquer : seulement des lots CONFORME CTRL (+ OUI M3 si paie), un par point restant ; les clés neuves AUS | M6 | CTRL | A_FAIRE |  |  |
-| T44.P3 | Assemblage asm/t44-cand1 depuis e27d61b295 (ou tête prod du moment) : cherry-pick, PNG 0, 0 trailer, banc 2 tranches (audit-* + design + lots) | ASM | CTRL | EN_COURS |  |  |
+| T44.P3a | Assemblage asm/t44-cand1 depuis e27d61b295 avec les lots DÉJÀ CONFORMES : chaîne mois clos cf82d43dca, c560 (c5608f7868 + 09931d76b8), M3.css b0932ff497 sans PNG ; c-eventlog 112 ; banc 2 tranches | ASM | CTRL | EN_COURS |  |  |
+| T44.P3 | Assemblage asm/t44-cand2 : cand1 + les lots de la liste T44.P2 ; PNG 0, 0 trailer, banc 2 tranches | ASM | CTRL | A_FAIRE |  |  |
 | T44.P4 | CTRL CONFORME sur la candidate + carte prod-attendu de chaque clé | CTRL | M6 | A_FAIRE |  |  |
 | T44.P5 | Staging : migrations (SQL direct, registre) + deploy:staging + R9 390/1280 + err24 ; OUI M3 pour la paie | M6 | CTRL | A_FAIRE |  |  |
 | T44.P6 | PROD du code (deploy, index noté) + migrations ; cmp carte, err24, vitesse +5 sur josan-cockpit.de | M6 | CTRL | A_FAIRE |  |  |
