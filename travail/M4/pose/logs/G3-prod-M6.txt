@@ -1,0 +1,13 @@
+G3 prod — M6 — 18.11.2026
+Ordre direct du propriétaire 02:22Z/02:29Z ; z-sa décochée par le propriétaire 02:33:57Z ; OK écrit CTRL 02:35Z (série, cartes sur base 904) ; M5 : ne bloque pas (r47v), doppelzeile en dernier
+G3-01 02:36:01Z keys=lohn:nz_ohne_pause_1117 r=[{"key":"read_from"}] | production read_from : 905 clés · md5 b156317a56b5 | sha 149451cc1cac | IDENTIQUE
+G3-02 02:37:01Z keys=lohn:fz_ganze_schicht_okt_1117 r=[{"key":"read_from"}] | production read_from : 906 clés · md5 f5b107244950 | sha 4ff7db2ed870 | IDENTIQUE
+G3-03 02:38:01Z keys=lohn:fz_beginn_plantag_1117 r=[{"key":"read_from"}] | production read_from : 907 clés · md5 bbd2ab720ac0 | sha d2b41d540d14 | IDENTIQUE
+G3-04 02:39:02Z keys=lohn:urlaub_arbeit_mit_ist_1117,lohn:buero_arbeit_vor_urlaub_1117 r=[{"key":"read_from"}] | production read_from : 909 clés · md5 5f47b1ad438a | sha 5deda56effee | IDENTIQUE
+G3-05 02:40:02Z keys=lohn:feiertag_im_urlaub_1117 r=[{"key":"read_from"}] | production read_from : 910 clés · md5 5d49ee42bcef | sha 3de317bbbc11 | IDENTIQUE
+G3-06 02:41:02Z keys=lohn:abrechnung_gilt_bestaetigt_1117 r=[{"key":"read_from"}] | production read_from : 911 clés · md5 a2a8f6826456 | sha af280bfa26e6 | IDENTIQUE
+G3-07 02:42:02Z keys=lohn:abrechnung_fenster_nur_ok_1117 r=[{"key":"read_from"}] | production read_from : 912 clés · md5 340e74c756b8 | sha f331d266aa49 | IDENTIQUE
+G3-08 02:43:02Z keys=lohn:azk_kette_befund_1117 r=[{"key":"read_from"}] | production read_from : 913 clés · md5 10c4a6aa43a7 | sha 1c67a588a6d4 | IDENTIQUE
+G3-09 02:44:00Z keys=lohn:ist_gilt_bestaetigt_1117 r=[{"key":"read_from"}] | production read_from : 914 clés · md5 de437ada9c0f | sha 5835d0f3a28c | IDENTIQUE
+G3-10 02:45:00Z keys=lohn:doppelzeile_einmal_1117 r=[{"key":"read_from"}] | production read_from : 915 clés · md5 16b48aca7614 | sha c46f615882dc | IDENTIQUE
+G3 FINI 02:45:02Z
