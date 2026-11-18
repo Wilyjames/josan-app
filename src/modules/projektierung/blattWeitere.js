@@ -10,8 +10,10 @@
 //
 //  Même règle que `blattPlan.js` / `blatt.js`, importés sans y toucher :
 //    · on MESURE avant d'écrire ; un texte qui ne tient pas est réduit, puis
-//      coupé avec « … », jamais écrit sur la case voisine, et le débordement
-//      est rendu dans `ueberlaeufe` pour que l'écran le montre ;
+//      replié sur deux lignes s'il tient ainsi dans sa case (18.11.2026 : le lieu
+//      d'un plan sur deux lignes VzG perdait sa fin, renvoi « (*) » compris), et
+//      seulement alors coupé avec « … », jamais écrit sur la case voisine ; le
+//      débordement est rendu dans `ueberlaeufe` pour que l'écran le montre ;
 //    · tant que le dossier n'est pas contrôlé, la feuille porte « ENTWURF » ;
 //    · les cases Planer et Planprüfer ne reçoivent que ce qui a été saisi ;
 //      la signature n'est jamais fabriquée ;
@@ -48,13 +50,25 @@ function zeichner(messen) {
   const ueberlaeufe = [];
   const rect = (x, y, w, h, mehr = {}) => el.push({ t: "rect", x, y, w, h, ...mehr });
   const linie = (x1, y1, x2, y2, mehr = {}) => el.push({ t: "linie", x1, y1, x2, y2, ...mehr });
-  const text = (wert, x, y, { size = 8, fett = false, anker = "l", farbe = "schwarz", max = null, feld = null } = {}) => {
+  const text = (wert, x, y, { size = 8, fett = false, anker = "l", farbe = "schwarz", max = null, feld = null, hoehe = null, mitte = null } = {}) => {
     const s = String(wert ?? "");
     if (!s) return;
     let g = size;
     if (max != null) {
       while (g > KLEINSTE_SCHRIFT && messen(s, g, fett) > max) g -= 0.5;
       if (messen(s, g, fett) > max) {
+        // Avant de couper : deux lignes, à la plus grande taille qui tient dans la largeur ET la hauteur de la case
+        // (la règle de la feuille principale, blattPlan.js). Le texte reste lu en entier.
+        const m = mitte != null ? mitte : y - size * 0.35;
+        for (let g2 = size; g2 >= KLEINSTE_SCHRIFT; g2 -= 0.5) {
+          if (hoehe != null && g2 * 2.1 > hoehe) continue;
+          const zwei = umbrechen(s, max, g2, fett, messen);
+          if (zwei.length === 2 && zwei.every((zeile) => messen(zeile, g2, fett) <= max)) {
+            el.push({ t: "text", text: zwei[0], x, y: m - g2 * 0.25, size: g2, fett, anker, farbe });
+            el.push({ t: "text", text: zwei[1], x, y: m + g2 * 0.85, size: g2, fett, anker, farbe });
+            return;
+          }
+        }
         ueberlaeufe.push({ feld: feld || s.slice(0, 24), text: s });
         let kurz = s;
         while (kurz.length > 1 && messen(`${kurz}…`, g, fett) > max) kurz = kurz.slice(0, -1);
@@ -69,7 +83,7 @@ function zeichner(messen) {
     const size = o.size ?? 8;
     const anker = o.anker || "m";
     const tx = anker === "m" ? x + w / 2 : anker === "r" ? x + w - 3 : x + 3;
-    text(wert, tx, y + h / 2 + size * 0.35, { ...o, size, anker, max: w - 5 });
+    text(wert, tx, y + h / 2 + size * 0.35, { ...o, size, anker, max: w - 5, hoehe: h - 2, mitte: y + h / 2 });
   };
   /** Une liste de phrases, chacune repliée ; rend le y suivant. Ce qui dépasse `bisY` est signalé. */
   const liste = (saetze, x, y, max, { size = 6.5, bisY = Infinity, feld = "liste" } = {}) => {

@@ -258,7 +258,16 @@ describe("⑤ les signaux d'une voie fermée (Sh 2)", () => {
 
   it("sans lieu ou sans km : une erreur", () => {
     expect(sperrsignale(gleis, {})).toEqual({ fehler: "ort_fehlt" });
-    expect(sperrsignale({}, { ort: "bahnhof" })).toEqual({ fehler: "km_fehlt" });
+    expect(sperrsignale({}, { ort: "bahnhof" })).toEqual({ fehler: "sh2_km_fehlt" });
+  });
+
+  it("une voie fermée sans km (en gare, bornée par des signaux) ne bloque pas le dossier : la Betra place les Sh 2", async () => {
+    // Vu dans un plan réel : quatre voies voisines fermées le long des quais, sans aucun km dans 2.2.
+    expect(sperrsignale({ kmVon: null, kmBis: null }, { ort: "bahnhof" }).fehler).toBe("sh2_km_fehlt");
+    const { hinweisArt, HINWEIS_ART } = await import("../dossier.js");
+    const { hinweisText } = await import("../hinweisText.js");
+    expect(hinweisArt("sh2_km_fehlt")).toBe(HINWEIS_ART.ZU_QUITTIEREN);
+    expect(hinweisText({ code: "sh2_km_fehlt" })).toMatch(/Betra/);
   });
 });
 
@@ -462,9 +471,27 @@ describe("⑨ les feuilles", () => {
     expect(texte(weiterePlan(seite, messen))).toContain(W.ENTWURF);
   });
 
+  it("un lieu trop long pour une ligne passe sur deux lignes, en entier, dans sa case — rien de coupé ni de signalé", () => {
+    // 18.11.2026, test sur les plans du propriétaire : le lieu d'un plan sur deux lignes VzG (« Freie Strecke · <ligne 1>, <ligne 2> (*) »)
+    // était coupé avec « … » sur la feuille des signaux, renvoi « (*) » compris ; la feuille principale le repliait déjà.
+    const { modell, weitere } = alles();
+    const ort = "Freie Strecke · 9999-1 / VzG-Strecke: Musterstadt-Beispielheim - Beispieldorf, 9999-2 / VzG-Strecke: Beispieldorf - Musterstadt-Beispielheim (*)";
+    const seite = seitenVon(modell, weitere)[0];
+    const plan = sperrsignalPlan(seite.daten, { ...seite.kopf, auftragsort: ort }, messen);
+    expect(plan.ueberlaeufe.map((u) => u.feld)).not.toContain("auftragsort");
+    const zeilen = plan.elemente.filter((e) => e.t === "text" && ort.includes(e.text) && e.text.length > 20);
+    expect(zeilen).toHaveLength(2);
+    expect(zeilen.map((e) => e.text).join(" ")).toBe(ort);
+    expect(zeilen.some((e) => e.text.endsWith("…"))).toBe(false);
+    // Les deux lignes restent dans la case (y 69 → 84), chacune dans sa largeur (282 − 5).
+    for (const e of zeilen) { expect(e.y).toBeGreaterThan(69); expect(e.y).toBeLessThanOrEqual(84); expect(messen(e.text, e.size)).toBeLessThanOrEqual(277); }
+    expect(zeilen[1].y).toBeGreaterThan(zeilen[0].y);
+  });
+
   it("un nom de voie trop long est coupé et signalé ; trop de postes pour le tableau aussi", () => {
     const { modell, weitere } = alles();
-    const lang = "9999-1 / VzG-Strecke: ".concat("Musterstadt - Beispielheim ".repeat(14));
+    // 18.11.2026 : assez long pour ne tenir ni sur une ligne ni sur deux (deux lignes passent désormais en entier, voir le banc précédent).
+    const lang = "9999-1 / VzG-Strecke: ".concat("Musterstadt - Beispielheim ".repeat(30));
     const seite = seitenVon(modell, weitere)[0];
     const plan = sperrsignalPlan(seite.daten, { ...seite.kopf, gleis: lang }, messen);
     expect(plan.ueberlaeufe.map((u) => u.feld)).toContain("gleis");

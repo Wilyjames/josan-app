@@ -33,7 +33,27 @@ export function vonNach(text) {
   if (m) return [m[1].trim(), m[2].trim()];
   m = t.match(/zwischen den Signalen\s+(\S+)\s+und\s+(\S+)/);
   if (m) return [m[1], m[2]];
+  // « Richtungsgleis NU-NHH » : deux abréviations de Betriebsstellen.
+  m = t.match(/\bRichtungsgleis\s+([A-ZÄÖÜ]{2,6})\s*-\s*([A-ZÄÖÜ]{2,6})\b/);
+  if (m) return [m[1], m[2]];
+  // « Niederbrechen-Bad Camberg (inkl. …) » : deux noms de lieux en tête, sans chiffre.
+  const ORT = "[A-ZÄÖÜ][a-zäöüß]+(?:\\s[A-ZÄÖÜ][a-zäöüß]+)*";
+  m = t.match(new RegExp(`^\\s*(${ORT})\\s*-\\s*(${ORT})\\s*(?:\\(|,|$)`));
+  if (m) return [m[1], m[2]];
   return null;
+}
+
+/**
+ * Chaque nom de « Von und Nach » va du côté de SON kilomètre : le premier nom est
+ * écrit au km « von » de 1.3, le second au km « bis ». Sans km lus, l'ordre lu reste.
+ */
+function vonNachDerSeiten(bornes, abschnitt, blatt) {
+  if (!bornes) return bornes;
+  const von = abschnitt && abschnitt.kmVon;
+  const bis = abschnitt && abschnitt.kmBis;
+  const links = blatt && blatt.links && blatt.links.km;
+  if (typeof von !== "number" || typeof bis !== "number" || von === bis || typeof links !== "number") return bornes;
+  return Math.abs(links - von) <= Math.abs(links - bis) ? bornes : [bornes[1], bornes[0]];
 }
 
 /** Ce que les Abschnitt 1 disent du chantier, ramené à une phrase par champ. */
@@ -294,7 +314,7 @@ export function planen(modellGelesen, optionen = {}) {
         auftragsort: erstes.ort === "freie_strecke" ? W.AUFTRAGSORT_FREIE_STRECKE : erstes.betriebsstelle || null,
         strecke: erstes.strecke || null,
         arbeitsgleisbereich: (agl && agl.name) || erstes.strecke || null,
-        vonNach: bornes,
+        vonNach: vonNachDerSeiten(bornes, erstes, b),
         bemerkung: ort.bemerkung, roteZeile: ort.rot, wanderndeBaustelle: ort.wandernd,
         // Un plan de postes n'a ni centrale ni Warngeber : ces cases restent vides.
         // Règle du propriétaire (défaut) : ⌈Annäherungsstrecke ÷ Abstand⌉, sur la plus longue des deux.

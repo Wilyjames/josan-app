@@ -424,3 +424,20 @@ describe("⑧ les km écrits autrement, proposés, ou absents du plan", () => {
     expect(modellMitKorrekturen(k.modell, k.korrekturen).hinweise).toEqual([]);
   });
 });
+
+describe("⑦ une virgule de liste en fin de nom ne passe pas sur la feuille", () => {
+  // Vu dans deux plans réels : « Betriebsstelle: …, …(Ültg), » et « Arbeitsgleis …: … nach … Bf …, ».
+  const mitKomma = () => schulfall({ abschnitt1: { bahnhof: true } }).map((s) => ({
+    ...s,
+    zeilen: s.zeilen.map((x) => (x.text === "Betriebsstelle: Musterstadt Hbf" ? { ...x, text: "Betriebsstelle: Musterstadt Hbf, Beispielheim Ost (Ültg)," }
+      : /^Arbeitsgleis \(Freie Strecke/.test(x.text) ? { ...x, text: `${x.text},` } : x)),
+  }));
+
+  it("Betriebsstelle et nom de voie : la virgule finale tombe, le reste est gardé tel quel", () => {
+    const m = siplaModell(mitKomma());
+    expect(m.abschnitte1[0].betriebsstelle).toBe("Musterstadt Hbf, Beispielheim Ost (Ültg)");
+    const agl = m.gleise.find((g) => g.art === "agl");
+    expect(agl.name.endsWith(",")).toBe(false);
+    expect(agl.name).toBe(siplaModell(schulfall({ abschnitt1: { bahnhof: true } })).gleise.find((g) => g.art === "agl").name);
+  });
+});

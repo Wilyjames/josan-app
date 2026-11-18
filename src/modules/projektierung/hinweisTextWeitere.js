@@ -45,6 +45,7 @@ export const WEITERE_TEXT = Object.freeze({
   postenkette_bei_dunkelheit_pruefen: "Bei Dunkelheit ist eine Postenkette mit Sicht- und Hörverbindung in der Regel nicht möglich, bitte prüfen.",
   schaltabschnitt_fehlt: "Die Kilometerangabe des ausgeschalteten Abschnitts der Oberleitung fehlt.",
   seitlicher_gleisbereich_zu_klein: "Der seitliche Gleisbereich aus Tabelle 2.9 ist kleiner als der Gefahrenbereich für diese Geschwindigkeit.",
+  sh2_km_fehlt: "Der Plan nennt für dieses gesperrte Gleis keine Kilometer: Die Standorte der Wärterhaltscheiben legt die Betra fest.",
   sh2_aufstellung_nach_betra: "Ob Wärterhaltscheiben aufgestellt werden, ordnet die Betra an, die Standorte sind berechnet.",
   sh2_ausserhalb_tunnel: "Die Wärterhaltscheibe wird außerhalb des Tunnels aufgestellt.",
   sh2_bahnhof_grenze_festlegen: "Im Bahnhof legt die Betra die Grenzen der Sperrung fest, das Signal steht an der Grenze.",

@@ -29,7 +29,7 @@
 //  libellés d'écran.
 // ============================================================
 import { SEITE } from "./blattPlan.js";
-import { kmText } from "./schema.js";
+import { kmSpanne, kmText } from "./schema.js";
 import { PARAMETER } from "./regelwerk.js";
 import { PARAMETER_WEITERE } from "./weitereProjektierungen.js";
 import { GRENZEN_FELDER, QUELLEN, STANDARD_PROFIL, profilVon } from "./systeme.js";
@@ -180,12 +180,33 @@ export function seitenBauer(messen, kopf) {
   const platz = (h) => { if (!z || y + h > INNEN.unten) neueSeite(); };
   const zh = (size) => size + 2.4;
 
+  // Le dernier titre posé : un tableau qui ne tient plus sous lui l'emmène sur la page suivante.
+  let letzterTitel = null;
   function ueberschrift(text) {
     platz(40);
     if (y > INNEN.oben) y += 6;
+    const start = z.el.length;
     z.text(text, INNEN.x, y + 9, { size: 9.5, fett: true, max: INNEN.w, feld: "ueberschrift" });
     z.linie(INNEN.x, y + 12.5, INNEN.x + INNEN.w, y + 12.5, { breite: 0.6, farbe: "dunkelgrau" });
     y += 19;
+    letzterTitel = { neu: () => ueberschrift(text), z, start, ende: z.el.length, y };
+  }
+  /** Un sous-titre (gras, 8,5 pt) qui reste, lui aussi, avec le tableau qu'il annonce. */
+  function zwischentitel(text) {
+    const size = 8.5;
+    platz(zh(size) + 3);
+    const start = z.el.length;
+    z.text(text, INNEN.x, y + size, { size, fett: true, max: INNEN.w, feld: "zwischentitel" });
+    y += zh(size) + 3;
+    letzterTitel = { neu: () => zwischentitel(text), z, start, ende: z.el.length, y };
+  }
+  /** Un titre suivi directement de `h` points qui ne tiennent plus : le titre passe à la page suivante. */
+  function titelMitnehmen(h) {
+    const t = letzterTitel;
+    if (!t || t.z !== z || t.y !== y || y + h <= INNEN.unten || t.ende !== z.el.length) return;
+    z.el.splice(t.start, t.ende - t.start);
+    neueSeite();
+    t.neu();
   }
 
   function absatz(text, { size = 8, fett = false, farbe = "schwarz", einzug = 0, nach = 3 } = {}) {
@@ -232,12 +253,16 @@ export function seitenBauer(messen, kopf) {
       y += kopfH;
     };
     const voll = INNEN.unten - INNEN.oben - kopfH;
-    platz(kopfH + 24);
+    const zellenVon = (zeile) => spalten.map((c, i) => stuecke(zeile[i], size).map((s) => ({ ...s, zeilen: umbruch(s.text, breiten[i] - 6, s.size, Boolean(s.fett), messen) })));
+    const hoeheVon = (zellen) => Math.max(zh(size), ...zellen.map((zelle) => zelle.reduce((h, s) => h + s.zeilen.length * zh(s.size), 0))) + 4;
+    // Le titre, l'en-tête et la première ligne restent ensemble.
+    const erste = zeilen.length ? Math.min(hoeheVon(zellenVon(zeilen[0])), voll) : 0;
+    titelMitnehmen(kopfH + erste);
+    platz(kopfH + Math.max(24, erste));
     kopfReihe();
     for (const zeile of zeilen) {
-      const zellen = spalten.map((c, i) => stuecke(zeile[i], size).map((s) => ({ ...s, zeilen: umbruch(s.text, breiten[i] - 6, s.size, Boolean(s.fett), messen) })));
-      const hoehen = zellen.map((zelle) => zelle.reduce((h, s) => h + s.zeilen.length * zh(s.size), 0));
-      let h = Math.max(zh(size), ...hoehen) + 4;
+      const zellen = zellenVon(zeile);
+      let h = hoeheVon(zellen);
       if (h > voll) { ueberlaeufe.push({ feld, text: String(zeile[0] ?? "") }); h = voll; }
       if (y + h > INNEN.unten) { neueSeite(); kopfReihe(); }
       zellen.forEach((zelle, i) => {
@@ -257,7 +282,7 @@ export function seitenBauer(messen, kopf) {
   }
 
   return {
-    ueberschrift, absatz, paare, tabelle, platz,
+    ueberschrift, zwischentitel, absatz, paare, tabelle, platz,
     abstand: (h) => { y += h; },
     /** Pour une mise en page à la main (signatures) : les outils de la page courante et la place du fil. */
     hand: (h) => { platz(h); const oben = y; y += h; return { z, y: oben }; },
@@ -285,7 +310,7 @@ export const W = Object.freeze({
   D_VOM: "Gültig vom", D_BIS: "Gültig bis", D_ZUSTAND: "Zustand", D_VERSION: "Version", D_PLANER: "Planer", D_PRUEFER: "Planprüfer",
   D_FIRMA: "Sicherungsunternehmen", D_DATEI: "Datei des Sicherungsplans", D_GEAENDERT: "Dossier zuletzt geändert", D_ERZEUGT: "PDF erzeugt am",
   D_FREIE_STRECKE: "Freie Strecke",
-  D_ZUR_PRUEFUNG: "zur Planprüfung gegeben am", D_GEPRUEFT_AM: "geprüft am", D_NICHT_GEPRUEFT: "noch nicht geprüft", D_PRUEFER_OFFEN: "bestätigt mit Unterschrift (siehe Unterschriften)",
+  D_ZUR_PRUEFUNG: "zur Planprüfung gegeben am", D_GEPRUEFT_AM: "geprüft am", D_NICHT_GEPRUEFT: "noch nicht geprüft", D_PRUEFER_OFFEN: "Bestätigung durch Unterschrift (siehe Unterschriften)",
   D_INHALT: "Inhalt", D_SEITE: "Seite", D_SEITEN: "Seiten", D_NICHT_ENTHALTEN: "Nicht enthalten",
   D_FESTGESCHRIEBEN: "Die Berechnung ist seit der Planprüfung festgeschrieben: Ausgegeben wird, was geprüft wurde.",
   D_ENTWURF: "Dieses Dossier ist nicht geprüft. Die Berechnung kann sich bis zur Planprüfung noch ändern.",
@@ -578,7 +603,7 @@ export function tabelle31Seiten(ctx, messen) {
     b.tabelle(
       [{ titel: "", w: 190 }, ...teil.map((s) => ({ titel: [gleisWort(s.gleis), s.name].filter(Boolean).join("\n"), w, anker: "m" }))],
       [
-        [W.T_KM, ...teil.map((s) => { const g = gleisVon(s); return `${kmText(g.kmVon) || STRICH} – ${kmText(g.kmBis) || STRICH}`; })],
+        [W.T_KM, ...teil.map((s) => { const g = gleisVon(s); return kmSpanne(g.kmVon, g.kmBis, STRICH); })],
         [W.T_V, ...teil.map((s) => zelle(gleisVon(s).vArbeitKmh))],
         ...W.T_REIHEN.map(([feld, wort]) => [wort, ...teil.map((s) => (feld === "annaeherungsstrecke" ? { text: zelle(s[feld]), fett: true } : zelle(s[feld])))]),
       ],
@@ -1050,7 +1075,7 @@ export function bedarfSeiten(ctx, messen) {
   b.ueberschrift("Materialbedarf");
   if (!material.length) b.absatz("Der Plan verlangt kein Material.");
   for (const titel of [...new Set(material.map((x) => x.titel))]) {
-    b.absatz(titel, { fett: true, size: 8.5 });
+    b.zwischentitel(titel);
     b.tabelle([{ titel: "Position", w: 200 }, { titel: "Menge", w: 55, anker: "r" }, { titel: "Reserve", w: 50, anker: "r" }, { titel: "Gesamt", w: 70, anker: "r" }, { titel: "Herkunft", w: 150 }, { titel: "Quelle", w: null }],
       material.filter((x) => x.titel === titel).map((x) => [x.bezeichnung, x.menge == null ? { text: "Angabe fehlt", farbe: "rot" } : zahl(x.menge),
         x.reserve ? zahl(x.reserve) : STRICH, x.gesamt == null ? STRICH : { text: `${zahl(x.gesamt)} ${x.einheit}`.trim(), fett: true }, x.herkunft || STRICH, x.quelle]), { size: 7, feld: "material" });

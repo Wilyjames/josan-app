@@ -237,6 +237,24 @@ html[data-theme="dark"] .maapp .mx-q-plan .mx-q-verf{color:var(--auf-akzent)}
 .maapp [data-testid="mc-ln-ist"]>.mx-sd-r{flex-wrap:wrap}
 .maapp:not(:has(.mx-side)) .mx-sd-r[data-testid="mc-ln-nachweis"]>span:not(.mx-pc):not(.mx-av){flex:1 1 100%}
 .maapp:not(:has(.mx-side)) .mx-sd-r[data-testid="mc-ln-nachweis"]>button{flex:1 1 0;justify-content:center;min-height:var(--mx-ziel);height:auto}
+/* 18.11.2026 · HOTFIX (captures du propriétaire, téléphone ~390, Plan › fiche de la Schicht du jour, Sakra) :
+   ① « Zeiterfassung — mein Team » (sakraTeil, [data-anker="ma-sakra-zeit"]) : sa règle de la page (styles.js : max-height
+      clamp(240px,44vh,480px) + overflow-y:auto) la faisait, dans la colonne flex de la fiche (.mx-sh-b), RÉTRÉCIR à ~28 px :
+      titre rogné, contenu invisible, « Problem auf dieser Baustelle melden » posé dessus. Dans la fiche, la carte garde
+      toute sa hauteur (flex:none, sans plafond) et c'est la fiche qui défile — un seul défilement, pas deux ;
+   ② « Team melden (Sakra) » : .mx-pres est une grille de TROIS colonnes ; pour deux boutons, chacun tombait à ~49 px
+      (« anwese|abwesend », pastille au-dessus du mot). Ici : deux colonnes, pastille + mot sur une ligne, et la rangée
+      passe sous le nom quand la place manque (390, 360). */
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"]{flex:none;max-height:none;overflow:visible;margin-bottom:0}
+/* 18.11.2026 (suite R9 de 3bdc, M6) : dans la fiche, la table de la Zeiterfassung (.tbl-wrap, plafond de la page
+   min(64vh,600px) + overflow:auto) gardait SON défilement dans la fiche qui défile déjà : deux défilements imbriqués.
+   Dans la fiche seulement, la table prend sa hauteur ; la fiche fait le seul défilement (la largeur de la fiche reste
+   sous la requête de conteneur ze-tbl ≤ 1279 : la table y est en cartes, rien ne déborde en largeur). */
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .tbl-wrap.ze-tbl-wrap{max-height:none;overflow:visible}
+.maapp [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r{flex-wrap:wrap;row-gap:var(--sp-2)}
+.maapp .mx-sh-b [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r>span:not(.mx-pres){flex:1 1 auto;min-width:0}
+.maapp .mx-sh-b [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r>span.mx-pres{flex:1 1 calc(var(--sp-7) * 5);grid-template-columns:repeat(2,minmax(0,1fr))}
+.maapp [data-anker="mitarbeiter-sakra-team"] .mx-pres button{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);min-width:0;min-height:var(--mx-ziel);height:auto;padding:0 var(--sp-2);white-space:nowrap}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,
