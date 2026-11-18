@@ -182,13 +182,19 @@ describe("mois clos · absences (state:antraege) fermées au serveur (lohn:monat
     try {
       expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "irgendwann", "")])).toBe(await schreibe(alt, "master", [], [ant("x", "urlaub", "genehmigt", "irgendwann", "")]));
       // CTRL ewma (18.11 19:43Z) : une date au BON FORMAT mais IMPOSSIBLE ne bloque pas non plus (avant : 22008 sous AN)
-      for (const [von, bis] of [["2026-02-30", ""], ["2026-13-01", ""], ["2026-11-31", "2026-12-02"], ["2026-10-12", "2026-02-30"]]) {
+      for (const [von, bis] of [["2026-02-30", ""], ["2026-13-01", ""], ["2026-11-31", "2026-12-02"]]) {
         for (const [start, wert] of [[[], [ant("x", "urlaub", "genehmigt", von, bis)]], [[ant("x", "krank", "genehmigt", von, bis)], [ant("x", "krank", "storniert", von, bis)]]]) {
           const an = await schreibe(neu, "master", start, wert), aus = await schreibe(alt, "master", start, wert);
           expect(an, `${von}..${bis}`).toBe(aus);
           expect(an, `${von}..${bis}`).not.toBe("22008");
         }
       }
+      // R-x4 (M3.paie) : bis impossible, von dans le mois clos → bis := von, le mois est jugé (comme un bis vide)
+      for (const [start, wert] of [[[], [ant("x", "urlaub", "genehmigt", "2026-10-12", "2026-02-30")]], [[ant("x", "krank", "genehmigt", "2026-10-12", "2026-13-45")], [ant("x", "krank", "storniert", "2026-10-12", "2026-13-45")]]]) {
+        const aus = await schreibe(alt, "master", start, wert);
+        if (aus === "ok") expect(await schreibe(neu, "master", start, wert)).toBe("42501");
+      }
+      expect(await schreibe(neu, "master", [], [ant("x", "urlaub", "genehmigt", "2026-11-16", "2026-02-30")])).toBe(await schreibe(alt, "master", [], [ant("x", "urlaub", "genehmigt", "2026-11-16", "2026-02-30")]));   // von en novembre (ouvert) : passe
     } finally { await schalter(neu, false); }
   });
   it("la migration est additive et rejouable : jouée deux fois, même résultat ; aucun DELETE ; sonde réalignée", async () => {

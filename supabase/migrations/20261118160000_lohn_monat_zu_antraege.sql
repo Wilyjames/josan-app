@@ -20,6 +20,7 @@
 --  PAS jugés : une demande déposée ou refusée sans avoir été genehmigt, un commentaire (champ hors tuple), une demande déjà à la corbeille, une réécriture
 --  identique, un autre type (gespraech, sonstige, tausch…), une date illisible ou impossible (2026-02-30 : conversion
 --  sûre lohn_monat_zu_antraege_tag, null au lieu de 22008 — CTRL ewma, 18.11 19:43Z).
+--  R-x4 (M3.paie) : un bis vide OU impossible vaut von — le mois de von est jugé (un von impossible : pas jugé).
 -- INTERRUPTEUR NEUF : app_config.read_from["lohn:monat_zu_antraege_1118"] = "an" ; absent / autre = AUS = aujourd'hui,
 --  au caractère près (la fonction rend `new` avant toute lecture).
 -- AUCUN DELETE, aucune donnée touchée, aucun droit retiré par la seule pose. REJOUABLE. Sonde réalignée (jumeau probe_*).
@@ -107,7 +108,8 @@ begin
       select distinct to_char(m, 'YYYY-MM')
         from (values (a.ae), (a.ne)) p(e)
         cross join lateral (select public.lohn_monat_zu_antraege_tag(left(p.e ->> 'von', 10)) v,
-                                   public.lohn_monat_zu_antraege_tag(left(coalesce(nullif(p.e ->> 'bis', ''), p.e ->> 'von'), 10)) b) d0
+                                   coalesce(public.lohn_monat_zu_antraege_tag(left(p.e ->> 'bis', 10)),   -- R-x4 : bis vide OU impossible → von
+                                            public.lohn_monat_zu_antraege_tag(left(p.e ->> 'von', 10))) b) d0
         cross join lateral (select d0.v, greatest(d0.b, d0.v) b where d0.v is not null and d0.b is not null) d
         cross join lateral generate_series(date_trunc('month', d.v), date_trunc('month', d.b), interval '1 month') m
        where p.e is not null
