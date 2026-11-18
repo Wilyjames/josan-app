@@ -19,6 +19,11 @@ export const DESIGN_STAMM_5_TEXT = [
   // T44-I1 (16.11.2026, M6.DIAG) : fehler:klartext_breit enveloppe le motif d'échec de loadKonten ; l'enveloppe, et seulement elle, ramenée ici.
   { neu: 'setKontenFehler(klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden.")))', alt: 'setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."))', anzahl: 1 },
   { neu: 'const [maSuche,setMaSuche]=useState(startSuche||"");   /* F1 VT2609 #26 (stammdaten:start_suche) : l\'hôte ouvre les Stammdaten sur la personne du Zahlen-Cockpit ; sans elle, "" comme avant */ const', alt: 'const [maSuche,setMaSuche]=useState(""); const', anzahl: 1 },
+  // lenteur-1118 (18.11.2026, M3.lent) : perf:stamm_ma_zeilen (AUS) enveloppe chaque ligne du tableau Mitarbeiter dans StammMaZeile
+  // (éteinte : les enfants tels quels, même DOM — E2 le juge) et annonce la fiche neuve ; les trois endroits, et seulement eux, ramenés ici.
+  { neu: '!maPasst(m,maSuche)?null:(<StammMaZeile key={m.id||i} rang={i} id={m.id}>{[<tr key={m.id||i} data-ma=', alt: '!maPasst(m,maSuche)?null:([<tr key={m.id||i} data-ma=', anzahl: 1 },
+  { neu: '</td></tr>):null]}</StammMaZeile>))}</tbody></table></div>', alt: '</td></tr>):null]))}</tbody></table></div>', anzahl: 1 },
+  { neu: 'const neueFicheZeigen=(id)=>{stammMaZeileSofort(id);if(typeof document==="undefined")return;', alt: 'const neueFicheZeigen=(id)=>{if(typeof document==="undefined")return;', anzahl: 1 },
 ];
 
 /** E2 : le DOM. Les trois champs Kraftstoff, dans leur ordre d'écran ; `alt(wert)` = la balise d'avant pour la
