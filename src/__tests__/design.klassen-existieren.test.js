@@ -43,13 +43,17 @@ const KME_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftst
 // H-CSS-POSTFACH (12.11) : la densité téléphone du Baustellen-Postfach, posée en <style> par
 // stilEinsetzen() (modules/dateien/postfachTelefon.js ; BaustellenPostfach.jsx l'appelle au montage).
 import { POSTFACH_TELEFON_CSS } from "../modules/dateien/postfachTelefon.js";
+// HF-FUHRPARK-ÜBERGABE (18.11, M6.FUHRPARK) : deux feuilles posées en <style> à l'exécution, donc absentes de `css` —
+// FAHRZEUG_AKTE_CSS par fahrzeugAkteStil() (FahrzeugAkte.jsx, protokollAnsicht.jsx), JOSAN_CSS par josanStil() (josanSheet.jsx).
+import { FAHRZEUG_AKTE_CSS } from "../modules/fuhrpark/components/fahrzeugAkteStil.js";
+import { JOSAN_CSS } from "../modules/fuhrpark/josanStil.js";
 // HF9 (17.11, M6.DIAG) : la feuille de l'écran LN-Zentrale premium, importée par son composant (LnZentrale.jsx:28 `import "../lnZentralePremium.css"`,
 // LnZentrale importé en statique par LnManagementView.jsx:82, qui rend LnSec) — Vite la pose au chargement du module, donc absente
 // de `css`. Lue ici comme les feuilles Team. Elle définit .lnp-mehr (le « Mehr » de LnSec.jsx:18), sous [data-lnp] seulement.
 const LNP_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/lnZentralePremium.css"), "utf8");
 // 17.11 (M6.DIAG, ui:kaskade_leiste_kompakt) : la feuille du repli de la bannière Kaskade, importée par son composant (KaskadeListe.jsx `import "./kaskadeListe.css"`) comme les feuilles Team — absente de `css`, lue ici. Elle définit .off-kaskaden et .off-kaskaden-liste ; une classe qu'elle ne définit pas reste rouge.
 const KASKADE_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/components/kaskadeListe.css"), "utf8");
-const STYLE = css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+const STYLE = css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
@@ -134,6 +138,14 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
     expect(re.test(STYLE), "la règle .kme-ordnung est dans la feuille lue").toBe(true);
     expect(re.test(STYLE.replace(KME_CSS, "")), "sans ma-eingang.css, la classe est introuvable (banc rouge)").toBe(false);
     expect(re.test(STYLE.replace(/\.kme-ordnung/g, ".kme-xxx")), "règle retirée → rouge").toBe(false);
+  });
+
+  it("TÉMOIN · le banc lit les feuilles Fuhrpark injectées : sans elles, .fz-akte-formular et .jf-kopf sont signalées", () => {
+    for (const [k, feuille] of [["fz-akte-formular", FAHRZEUG_AKTE_CSS], ["jf-kopf", JOSAN_CSS]]) {
+      const re = new RegExp(`\\.${k}(?![a-z0-9-])`);
+      expect(re.test(STYLE), `la règle .${k} est dans la feuille lue`).toBe(true);
+      expect(re.test(STYLE.replace(feuille, "")), `sans sa feuille, .${k} est introuvable (banc rouge)`).toBe(false);
+    }
   });
 
   // MA-13 : le témoin porte sur .mx-team-huelle et non plus sur .mx-team-fab. La raison n'est pas un
