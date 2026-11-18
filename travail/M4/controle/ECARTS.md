@@ -731,3 +731,5 @@ Précision 2026-11-17T22:38:40Z : PROJ n'a aucun accès prod (lecture value refu
 - Remède R9 : avant chaque clic qui écrit, contrôle mois = août + ligne « R9 », capture avant, essai à blanc. CTRL : l'écriture R9 ne vise QUE des personnes de test ; un geste qui ne trouve pas son mois s'arrête, il ne clique pas.
 
 - 10:41Z · C01/C02 allumées par M6 (10:39/10:40Z) avant le classement des lignes err24 de 1129g demandé par CTRL à 10:36Z. Messages croisés probables. Les cmp sont IDENTIQUES et la décision vient du propriétaire, donc pas de retour arrière ; le classement reste exigé.
+
+- 11:57Z · M6.FUHRPARK 295510a3fa : author et committer « Claude <noreply@anthropic.com> » (nom de modèle dans le commit). Pas d amend : on refait le même patch sur une nouvelle branche avec une identité @bus.
