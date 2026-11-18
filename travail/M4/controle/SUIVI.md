@@ -2326,3 +2326,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  02sansFA lohn:monat_liste_lueckenlos_1118 → 921 a1ee021928c4 
  03sansFA lohn:uez_wochentag_sperre_1118 → 922 522598a4bd2e 
  04sansFA ui:kaskade_leiste_kompakt → 923 18aaf9072957 
+
+- 03:46Z · cmp CTRL : pose 1129b2 = 920 IDENTIQUE ; B2-02 monat_liste (921), B2-03 uez_wochentag_sperre (922), B2-04 kaskade_leiste_kompakt (923) IDENTIQUES. **Réf. prod = 923 18aaf9072957.** Carte FA : prod-attendu-b2-FA-924-CTRL.json, 924 4f76f30870b2 (= même jeu de clés que l ancienne b2-04).
