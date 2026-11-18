@@ -66,7 +66,7 @@ La première posée fixe la base ; l'autre doit être refaite sous un nom nouvea
    - Règle : sur une entrée d'équipe, un MA ne change ni person.name, ni person.maId, ni ort, ni la clé ; seulement les champs de la Meldung.
    - Bancs : renommer → 42501 ; poser maId → 42501 ; Meldung → passe ; sa propre entrée inchangée ; Einsatz sans sid → 42501 et décompte inchangé.
    - À juger en priorité, avec des sondes CTRL champ par champ.
-3. **Mois clos conf2/durchfuehrung** (chaîne LOHN tête cf82dca43d ; 140000 2410fc1ec276, 140500 5decdaa9439d, 140600 6788a09fb7f3 au staging) : CONFORME ; OUI de M3 et M3.paie. Pose prod en SQL direct ; attend la même autorisation de la propriétaire. Carte lotMZ-1954-01. **M3 veut cette garde AN AVANT la garde antraege.**
+3. **Mois clos conf2/durchfuehrung** (chaîne LOHN tête cf82d43dca ; 140000 2410fc1ec276, 140500 5decdaa9439d, 140600 6788a09fb7f3 au staging) : CONFORME ; OUI de M3 et M3.paie. Pose prod en SQL direct ; attend la même autorisation de la propriétaire. Carte lotMZ-1954-01. **M3 veut cette garde AN AVANT la garde antraege.**
 4. **Garde antraege** (branche m6/lohn-zug-naechster-1118, migration 20261118160000 NON posée, clé lohn:monat_zu_antraege_1118) :
    - historique : 1daf17a2cb À REPRENDRE (22008 + T1–T5) → 276244bb58 → a38406e8c1, 50550ff693, 34310292c6 (R-x1..R-x4, CONFORMES staging) → 6e56646971 (R-x5, md5 2d85a3ed1da1).
    - **6e56 : À REPRENDRE** (impasse CTRL + BLOQUE M3.paie shjg).
