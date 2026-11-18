@@ -36,3 +36,23 @@ select count(*) filter (where (e->>'offen')::boolean and e->>'art' = 'baustelle_
 
 ## Retour arrière
 Retirer la clé de `read_from` : effet à la relecture de la carte (5 minutes).
+
+## 18.11.2026 — Un dialogue ouvert n'est plus jamais couvert
+
+Constat du R9 au staging 1b38 (M6) :
+- à 390 : PASS ;
+- à 1280 : FAIL. La liste ouverte monte à 184 px. La barre (`.off-leiste`, sticky, z-index 9800) couvre « Speichern » et le haut de LN drehen (voile `.datei-vorschau-bg`, z-index 120).
+
+Ce qui change, sous la même clé :
+- Tant qu'un dialogue modal est ouvert (`[aria-modal="true"]` ou `<dialog open>`), la liste se replie, à toute largeur.
+- La barre passe alors sous tout voile de la maison : `z-index: 1` par `data-unter-dialog` dans kaskadeListe.css.
+- Quand le dialogue se ferme, la barre revient comme avant (ouverte au bureau, repliée au téléphone).
+- Sous AUS, ou avec une seule entrée, rien n'est observé et rien ne change.
+
+Comment c'est fait :
+- L'observation passe par un MutationObserver sur `body` (`useKaskadeDialogOffen`, dans kaskadeLeiste.js).
+- Il n'est posé que si la liste est repliable.
+
+Banc : `src/__tests__/kaskade-leiste-1117/kaskade-dialog-chromium.test.js`, dans un vrai Chromium, avec les vraies règles CSS, à 1280 et à 390.
+- Rouge sur 1b38179e1e : à 1280, et aussi à 390 (la barre repliée, 39 px, couvre un bouton posé à 18 px du haut).
+- Vert avec le correctif.
