@@ -2556,6 +2556,21 @@
    "quoi": "Banc seiten-abdeckung rouge depuis hf/1127 (en prod) : registre de l écran couverture Master non dérivé ; aucune donnée touchée ; remède ERZEUGEN=1 dans la chaîne de hf/1129c",
    "qui": "ASM",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "DETTE-P90-RPC",
+   "phase": "Nuit 17.11",
+   "quoi": "R9 P90 échec : renommage MA en équipe (RPC mitarbeiter_umbenennen, md5 f554d280 identique staging/prod) ne renomme pas la cellule plan:week, wa_ohne ne suit pas, state:wa copié non déplacé ; défaut déjà en prod, pas une régression hf/1129 ; DIAG diagnostique et corrige en 1129c/d avec banc",
+   "qui": "DIAG",
+   "controle": "CTRL"
   }
  ]
 }
