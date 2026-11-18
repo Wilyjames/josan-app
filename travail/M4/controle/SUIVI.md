@@ -2269,3 +2269,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 - 02:10Z · La machine a redémarré (~02:04Z). Passe App.jsx 6de3 (hf/1128) FINIE : 14 paquets, 1984 bancs, 6 fichiers rouges, tous connus : audit-gesten (hérité, déjà rouge sur 6dec), josan-v2-001 (réglé en 1129b), tl-antraege (environnement), seiten-abdeckung (dette), n124 (hérité, réglé en 1129b), perf-stamm stamm-oeffnen-browser (rouge aussi, joué seul, sur 3cb9 → hérité). **Réserve App.jsx de hf/1128 LEVÉE.**
 - Global 1b38, moitié 1 (ASM) : 1 seul rouge neuf, okt-pruefen-pglite, né dans 1129a (c3f0, NOMS-A). Il ne touche que les outils d'import, pas l'app → dette nommée (ECARTS), non bloquante. J'attends la moitié 2 (~03:35Z).
+
+- 02:12Z · DIAG fcf5728e7f (v5f-client, banc seul, c108 + 1) : CONFORME pour 1129c. Acte de registre ② ③ : l état voulu après P60 a et cb13. 3 expect retirés, 28 ajoutés ; les preuves de l ancien défaut sont gardées. 0 trailer. Joué avec V5F_KARTEN=bus/travail/M6.nav37/t43-v5-ecrans-visuel : 6/6 verts.
