@@ -2557,3 +2557,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    Preuves ROLLBACK au staging : md5 avant = après, rien de sortant. ln-marke PASS. ist-schritte ① : la Bestätigung est refusée faute du droit stellvertretend ; c'est l'attente qui était fausse, pas un défaut. ② La Durchführung est acceptée dans un mois clos : le trou est confirmé. 69043e5814 le ferme ; c'est donc une raison de plus de le mettre au prochain train.
 - 12:15Z · FUHRPARK v2, commit 1 a237047810 (m6/hf-fuhrpark-uebergabe-1118-v2) : CONFORME. Author et committer M6.FUHRPARK <m6.fuhrpark@bus>, 0 trailer. Parent f89a. Patch-id 12b5c05a4f78, le même que 295510a3fa. Tree c055b13c81, identique bit pour bit. Le contenu a déjà été jugé (91 fichiers, 1334 verts), donc pas de nouveau banc. 295510a3fa reste hors de tout train ; l'écart d'identité est clos (ECARTS).
 - 12:18Z · LOT UR CLOS : vitesse à +5 min, accueil médiane 0,21 s sur 5 essais ; err24 0 ; COMPTAGE à +5 e705d813fa4e, identique à l'avant. CARTE PROD = 955 10ea2f7d1e97. Réserve Teilzeit maintenue (1er décompte réel comparé par M3).
+- 12:25Z · Lu M3 : vzqm (OUI paie staging 69043e5814, conditions R9 1 à 6), 3f8m (M3.paie remplace paiea39-r), f365 (OUI carte ln_versionen_marke ; ist_schritte NON maintenu ; réserve Teilzeit et D5). Les trois sont acquittés.
+   CARTE lotLM-1224-01 = prod 955 + lohn:ln_versionen_marke_1117 → 956 f86672dd0062 (diff = 1 ligne). Lecteur client : lnVersionenMarke.js et App.jsx:16009. Serveur : migration 20261117100000. PRÊTE, mais allumage permis seulement si la règle 05:33Z est remplie :
+   - M6 confirme que la migration 20261117100000 est bien en prod ;
+   - R9 écran Stammdaten à 390/1280 : supprimer une version en AN écrit la marque, et AUS ne change rien ;
+   - VITESSE AN/AUS, ≥ 5 mesures par côté, écart ≤ 20 % ;
+   - pas de BLOQUE de M3.paie ;
+   - après la pose : cmp, COMPTAGE, err24, vitesse +5.
+   La preuve ROLLBACK seule ne suffit pas.
