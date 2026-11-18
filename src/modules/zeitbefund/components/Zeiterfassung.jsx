@@ -1575,7 +1575,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
             return (
               <span key={r} className={`wchip ${g ? "green" : "slate"} ze-chip`}
                 data-anker={`ze-abr-blick-${r}`}
-                title={g ? `${g.von || tt("unbekannt")}${g.kommentar ? " · " + g.kommentar : ""}`
+                title={g ? (details ? `${g.von || tt("unbekannt")}${g.kommentar ? " · " + g.kommentar : ""}` : tt("gesehen"))   /* 18.11 (M6) : vue Sakra, clé AN — ni nom ni commentaire */
                   : tt("Noch nicht angesehen")}>
                 {tt(ROLLE_WORT[r])}
               </span>
