@@ -1417,3 +1417,7 @@ Checklist obligatoire avant CHAQUE clé (aucune exception, même sur un « now �
 4. comportement inchangé hors de ce que dit la fiche ;
 5. carte CTRL + cmp, err24 avant/après, et en prod un contrôle de vitesse 5 min après (journaux : 4xx/5xx, volume rpc).
 Si un point n'est pas prouvable (pas de compte MA, pas de données), la clé N'EST PAS allumée : elle est signalée au propriétaire.
+
+## 2026-11-18 08:30Z — Hotfix design fiche Sakra « Zeiterfassung — mein Team »
+Propriétaire (capture téléphone, MA Plan, fiche Sakra) : « Hotfix. Ceci est très mal designé. Tu dois bien designer ça. Ça doit être à la hauteur. Un peu comme le design de Team. Ça doit être très beau. »
+Décision M6 : hotfix confié à DIAG (CSS scopé à la fiche, langage maDesign2/Team, aucun comportement changé, aucune clé), sur base e7399cbf58 ; captures avant/après montrées au propriétaire avant pose ; chaîne normale CTRL → ASM → staging → R9 réel 390/360 → OK CTRL → prod.
