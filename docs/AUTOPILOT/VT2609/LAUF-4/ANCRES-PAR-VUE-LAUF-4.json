@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-18T03:21:17.925Z",
+ "erzeugtAm": "2026-11-18T03:36:24.928Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4770,
+  "ancresDansLeCode": 4771,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -7983,62 +7983,67 @@
    {
     "anker": "ln-suivi-v2",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 59
+    "zeile": 88
    },
    {
     "anker": "ln-suivi.erledigt",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 75
+    "zeile": 107
+   },
+   {
+    "anker": "ln-suivi.hero",
+    "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
+    "zeile": 91
    },
    {
     "anker": "ln-suivi.hochladen",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 49
-   },
-   {
-    "anker": "ln-suivi.kanal",
-    "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 88
+    "zeile": 77
    },
    {
     "anker": "ln-suivi.karte",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 41
+    "zeile": 65
+   },
+   {
+    "anker": "ln-suivi.leer",
+    "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
+    "zeile": 99
    },
    {
     "anker": "ln-suivi.pruefung",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 73
+    "zeile": 105
    },
    {
     "anker": "ln-suivi.regel",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 63
+    "zeile": 121
    },
    {
     "anker": "ln-suivi.zahl.",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 56
+    "zeile": 84
    },
    {
     "anker": "ln-suivi.zahlen",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 65
+    "zeile": 95
    },
    {
     "anker": "ln-suivi.zeile",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 78
+    "zeile": 110
    },
    {
     "anker": "ln-suivi.zeitraum",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 26
+    "zeile": 46
    },
    {
     "anker": "ln-suivi.zutun",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 70
+    "zeile": 101
    },
    {
     "anker": "ln-unterwegs",
@@ -31719,62 +31724,67 @@
    {
     "anker": "ln-suivi-v2",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 59
+    "zeile": 88
    },
    {
     "anker": "ln-suivi.erledigt",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 75
+    "zeile": 107
+   },
+   {
+    "anker": "ln-suivi.hero",
+    "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
+    "zeile": 91
    },
    {
     "anker": "ln-suivi.hochladen",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 49
-   },
-   {
-    "anker": "ln-suivi.kanal",
-    "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 88
+    "zeile": 77
    },
    {
     "anker": "ln-suivi.karte",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 41
+    "zeile": 65
+   },
+   {
+    "anker": "ln-suivi.leer",
+    "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
+    "zeile": 99
    },
    {
     "anker": "ln-suivi.pruefung",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 73
+    "zeile": 105
    },
    {
     "anker": "ln-suivi.regel",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 63
+    "zeile": 121
    },
    {
     "anker": "ln-suivi.zahl.",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 56
+    "zeile": 84
    },
    {
     "anker": "ln-suivi.zahlen",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 65
+    "zeile": 95
    },
    {
     "anker": "ln-suivi.zeile",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 78
+    "zeile": 110
    },
    {
     "anker": "ln-suivi.zeitraum",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 26
+    "zeile": 46
    },
    {
     "anker": "ln-suivi.zutun",
     "datei": "src/modules/ln/components/SakraLnSuivi.jsx",
-    "zeile": 70
+    "zeile": 101
    },
    {
     "anker": "ln.kanal.zuruecknehmen",
@@ -55479,7 +55489,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 264,
+    "ancresDeLaVue": 265,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -55550,7 +55560,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 264,
+    "ancresDeLaVue": 265,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
