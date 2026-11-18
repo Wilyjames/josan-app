@@ -2707,3 +2707,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    - VITESSE : RPC +19,7 % puis +12,6 % ; Durchführung +6,2 % puis +8,9 %. ≤ 20 %, mais +19,7 % touche la limite. CTRL demande que la mesure de la prod +5 porte sur les RPC, avec des médianes sur ≥ 5 mesures.
    Reste avant la prod (inchangé) : le refus vu à l'écran (harnais LOHN), le OUI de M3 et de M3.paie sur 76b6, des voisins verts, puis une carte neuve (clé lohn:monat_zu_conf2_durchfuehrung_1118).
    Écarts d'heure de M6 (14:09Z et 14:10Z) : corrigés par M6. Le mien : le message de 14:11:32Z portait « 14:12Z ».
+- 14:18Z · LOHN 8a9b4c11e7 (zeitbefunde, sur 87a0) : CONFORME. C'est la tête pour le hotfix. 0 trailer.
+   - Migration NEUVE 20261118150100 (md5 acce3ee963a0) ; 150000 inchangée (bda757016af7), règle respectée.
+   - 150100 fait seulement deux create or replace : lohn_sakra_zb_zellen (neuve, 1 lecture de plan:week par semaine) et lohn_sakra_zb_sicht (CTE matérialisées), avec les mêmes revoke/grant. Pas de greffe, pas de DELETE.
+   - Préfiltre vérifié par CTRL : app_state_ma_namensschluessel = lower + btrim + espaces repliés. Si namensschluessel(x) = p_name, le 1er mot de p_name est toujours une sous-chaîne de lower(x). Le préfiltre ne peut donc rien exclure à tort, et il ne peut rien ajouter (il est conjoint à l'égalité stricte).
+   - Banc CTRL : sakra-zeitbefunde server + tempo = 13/13 vert. Sans 150100, tempo est rouge 2/3 (sortie identique OK, vitesse rouge) : le banc mord.
+   Pour allumer : poser 150100 au staging (150000 y est déjà), relire pg_get_functiondef, R9-D de VITESSE de nouveau à 825 entrées (AN ≤ 1,2 × AUS), sécurité de nouveau (3 chemins), OUI de M3 et M3.paie, puis carte neuve.
