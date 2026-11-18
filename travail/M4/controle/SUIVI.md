@@ -2277,3 +2277,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:22Z · Paie 4 : 4 cartes prêtes (PAIE4-INDEX-CTRL.md). Conditions envoyées à M6.
 
 - 02:24Z · Ordre direct du propriétaire 02:22Z (e67dacdd55) : tout allumer après contrôle, sauf les refus. LISTE-VAGUES-0218-CTRL.md écrite (V1 affichage → V5 paie). Cartes paie4 refaites dans l ordre de M6 (D5 901 160c4b0ab597, D6 902, B4 903, nachweis 904). OK D5 donné.
+
+- 02:25Z · Précision du propriétaire (02:29Z, à M6) : « le contrôle = écran/CSS ou erreur ; l erreur se corrige, mais ça part en prod allumé ». CTRL : OK écrit pour les 4 clés de paie (901→904, une à la fois, cmp chaque fois). OK pour poser 1129b sans la moitié 2 (correction en avant). 1129b2 et hf/lohn-1118 : OK une fois les branches vérifiées.
