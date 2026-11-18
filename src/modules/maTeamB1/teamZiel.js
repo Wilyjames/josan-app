@@ -21,5 +21,6 @@ export function teamStartUnter(start, { nurLesen = false } = {}) {
   if (!start || typeof start !== "object") return null;
   if (start.gruppe) return nurLesen ? null : { art: "gruppe", id: String(start.gruppe) };
   if (start.brett) return { art: "brett", id: null };
+  if (start.alle) return { art: "alle", id: null };   // 18.11 HF-GLOCKE-ZIEL : la cloche d'Alle ouvre le fil Alle
   return null;
 }

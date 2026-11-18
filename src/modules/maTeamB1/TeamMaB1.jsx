@@ -139,8 +139,8 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const startDirekt = useRef(startAbteilung && startAbteilung.direkt ? startAbteilung.direkt : null);
   useEffect(() => { const d = startDirekt.current; if (!d) return; startDirekt.current = null; oeffneDirekt(d.schicht, d.partner); }, [oeffneDirekt]);
   // V-18 : venu de Heute pour un groupe / le Brett, le sous-écran s'ouvre une fois au montage (même chemin que le tap sur sa ligne)
-  const startUnterRef = useRef(startUnter);
-  useEffect(() => { const u = startUnterRef.current; if (!u) return; startUnterRef.current = null; standardOffen.current = true; setUnter(u); setAnsicht("unter"); }, []);   // pas le chantier d'office non plus
+  const startUnterRef = useRef(startUnter); useEffect(() => { if (startUnter) startUnterRef.current = startUnter; }, [startAbteilung]);   // eslint-disable-line react-hooks/exhaustive-deps -- 18.11 HF-GLOCKE-ZIEL : une cible venue de la cloche alors que Team est déjà ouvert s'applique aussi
+  useEffect(() => { const u = startUnterRef.current; if (!u) return; if (u.art === "alle") { startUnterRef.current = null; standardOffen.current = true; setAnsicht("alle"); return; } startUnterRef.current = null; standardOffen.current = true; setUnter(u); setAnsicht("unter"); }, [startAbteilung]);   // pas le chantier d'office non plus
   useEffect(() => {
     const z = standardFaden(held, breit, zeilen);
     if (!z || standardOffen.current || ansicht !== "list" || aktiv) return;

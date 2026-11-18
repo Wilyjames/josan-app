@@ -22,5 +22,16 @@ export function maZielTab(z) {
   if (z.tab && MA_TABS.includes(z.tab)) return z.tab;
   if (z.weekTag || (z.block != null && z.tag != null)) return "plan";
   if (z.bereich || z.modal) return "antr";
+  if (z.team && typeof z.team === "object") return "chat";   // 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe Team / d'Alle (sans « tab » avant 130000) → Team
   return "heute";
+}
+
+// 18.11 HF-GLOCKE-ZIEL : la cible de départ de Team (teamZiel.js, teamStartUnter) pour une cloche de groupe ou d'Alle —
+// { gruppe: <id> } ouvre LE groupe, { alle: true } le fil Alle ; toute autre cloche : null (Team s'ouvre sur sa liste). Pur.
+export function maTeamStart(z) {
+  const t = z && typeof z === "object" ? z.team : null;
+  if (!t || typeof t !== "object") return null;
+  if (t.art === "gruppe" && t.gruppeId) return { gruppe: String(t.gruppeId) };
+  if (t.art === "alle") return { alle: true };
+  return null;
 }

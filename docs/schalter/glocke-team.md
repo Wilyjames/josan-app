@@ -8,6 +8,7 @@ Mit dem Schalter AN legt ein Trigger (AFTER INSERT) für jedes **andere** aktive
 - **Gebündelt**: eine Meldung je (Gespräch, Empfänger) — `tgn:<gruppe>:konto:<p>` / `tan:alle:konto:<p>`. Jede neue Nachricht aktualisiert sie (wieder ungelesen, oben, Push nach den bestehenden Einstellungen).
 - Nie an den Autor, nie an Nicht-Mitglieder, ausgetretene Mitglieder, inaktive Konten, Testkonten, und nicht an wer das Gespräch archiviert hat (`team_chat_archiv`). Stummschaltung gibt es für Team-Gruppen und Alle nicht (nur Dispo-Gruppe und DM, unverändert).
 - Adresse `an = konto:<Empfänger>` (HF-GLOCKE-AN, `20261118120000`): ohne Adresse liefert keine Glocke die Zeile aus (`passtZuWho`). Alte Zeilen ohne Adresse wurden gezielt nachgetragen (kein DELETE).
+- Ziel trägt `tab: "chat"` (HF-GLOCKE-ZIEL, `20261118130000`): der Mitarbeiter landet in Team, die App öffnet die Gruppe bzw. „Alle“ (`maTeamStart`). Alte Zeilen gezielt nachgetragen.
 - Ziel `{ dispoTeam: "g:<gruppe>" | "alle", team: { art, gruppeId }, nachricht }` → öffnet den richtigen Faden (KommTeam `dtZielFaden`, MA „Für dich“).
 
 ## Schalter
