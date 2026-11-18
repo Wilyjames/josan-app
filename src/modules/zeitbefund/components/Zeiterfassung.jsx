@@ -898,7 +898,7 @@ export default function Zeiterfassung({
             title={zahlen == null ? tt("Noch nicht gemessen — der Filter hat nichts zu zählen.") : ""}
             onClick={() => markeUm(f.id)}>
             {tt(f.label)}
-            <span className="ze-f-z">{zahlen == null ? tt("nicht gemessen") : zahlen[f.id]}</span>
+            <span className="ze-f-z" data-voll={zahlen != null && zahlen[f.id] > 0 ? "" : undefined}>{zahlen == null ? tt("nicht gemessen") : zahlen[f.id]}</span>
           </button>
         ))}
         <label className="ze-f-feld">

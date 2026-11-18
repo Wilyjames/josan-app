@@ -251,6 +251,44 @@ html[data-theme="dark"] .maapp .mx-q-plan .mx-q-verf{color:var(--auf-akzent)}
    Dans la fiche seulement, la table prend sa hauteur ; la fiche fait le seul défilement (la largeur de la fiche reste
    sous la requête de conteneur ze-tbl ≤ 1279 : la table y est en cartes, rien ne déborde en largeur). */
 .maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .tbl-wrap.ze-tbl-wrap{max-height:none;overflow:visible}
+/* 18.11.2026 · HOTFIX DESIGN (ordre du propriétaire, 08:30Z : « très mal designé… à la hauteur, comme le design de Team »).
+   La Zeiterfassung de la Sakra, DANS LA FICHE seulement, parle le langage des fiches et de Team MA :
+   ① actions = de vrais boutons (deux secondaires en contour, « Monat abschließen » principal sur toute la largeur), ≥ 44 ;
+   ② les « → … » deviennent une note discrète sur fond de fiche ;
+   ③ les quatre compteurs = une liste en carte (rangées séparées, libellé à gauche, compteur en pastille à droite,
+      pastille or quand il y a quelque chose à faire : [data-voll]) ; les choix Baustelle / Person / Erfasst von = des champs ;
+   ④ partout dans la carte (en-tête, Kasten, fiche de chaque personne, pied) : .btn-ghost = bouton contour, .btn-prim = bouton
+      principal, .btn-danger = contour rouge, .jw-knopf = champ ; la fiche d'une personne = UNE carte de fiche (fond --grund), plus de carte dans la carte. Aucun texte ni geste ne change. */
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-kopf{display:grid;gap:var(--sp-3)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:var(--sp-2)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-akt>:not(button){grid-column:1 / -1}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button:is(.btn-ghost,.btn-prim,.btn-danger){display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:var(--mx-ziel);margin:0;padding:var(--sp-2) var(--sp-3);border:0;border-radius:calc(var(--sp-3) + var(--sp-1) / 2);font-size:var(--mx-fs-md);font-weight:var(--fw-text);line-height:1.25;white-space:normal;text-align:center;text-decoration:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-ghost{background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-akt>button.btn-prim{grid-column:1 / -1}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-danger{background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--st-gefahr) 45%,transparent);color:var(--st-gefahr)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button.btn-prim{background:var(--mx-nacht);box-shadow:none;color:var(--mx-auf-nacht)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button:is(.btn-ghost,.btn-prim,.btn-danger):disabled{opacity:.5;cursor:not-allowed}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] button:is(.btn-ghost,.btn-prim,.btn-danger):not(:disabled):active{transform:scale(.98)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-wo{display:grid;gap:var(--sp-1);margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-3);background:var(--grund);color:var(--tx-muted);font-size:var(--mx-fs-xs);line-height:1.4}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-wo span::before{color:var(--mx-gold-tief)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter{display:grid;gap:0;padding:0}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);width:100%;min-height:calc(var(--mx-ziel) + var(--sp-1));margin:0;padding:var(--sp-2) var(--sp-4);border:0;border-radius:0;background:var(--grund);box-shadow:none;color:var(--tinte);font-size:var(--mx-fs-md);font-weight:var(--fw-text);text-align:left;transform:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f:first-child{border-top-left-radius:var(--sp-4);border-top-right-radius:var(--sp-4)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f:not(:has(+ .ze-f)){border-bottom-left-radius:var(--sp-4);border-bottom-right-radius:var(--sp-4);margin-bottom:var(--sp-3)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f+.ze-f{box-shadow:inset 0 calc(var(--sp-1) / 4) 0 var(--linie)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f:hover:not(:disabled){background:var(--mx-hover);transform:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f.ze-f-an{background:var(--akzent-weich);color:var(--tinte)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter .ze-f-z{flex:none;display:inline-grid;place-items:center;min-width:calc(var(--sp-5) + var(--sp-1));height:calc(var(--sp-5) + var(--sp-1) / 2);padding:0 var(--sp-2);border-radius:var(--sp-5);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tx-muted);font-size:var(--mx-fs-sm);font-weight:var(--mx-fw-stark);font-variant-numeric:tabular-nums}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter .ze-f-z[data-voll]{background:var(--mx-gold);box-shadow:none;color:var(--mx-nacht)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-filter>.ze-f-feld{display:grid;gap:var(--sp-1);margin:0 0 var(--sp-2)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .jw-knopf{min-height:var(--mx-ziel);padding:0 var(--sp-3);border-radius:var(--sp-3);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-kasten-akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:var(--sp-2)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-gruppe{padding:0;border:0;background:none;box-shadow:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-tbl tr.ze-zeile{margin:0 0 var(--sp-3);padding:var(--sp-3);border-radius:var(--sp-4);background:var(--grund);box-shadow:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-tbl tr.ze-zeile>td{background:none}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-tbl tr.ze-zeile button.btn-ghost{width:100%}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-tbl tr.ze-zeile td.ze-mehr{display:grid;gap:var(--sp-2)}
+.maapp .mx-sh-b>[data-anker="ma-sakra-zeit"] .ze-unten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);padding:var(--sp-3) 0 0}
 .maapp [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r{flex-wrap:wrap;row-gap:var(--sp-2)}
 .maapp .mx-sh-b [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r>span:not(.mx-pres){flex:1 1 auto;min-width:0}
 .maapp .mx-sh-b [data-anker="mitarbeiter-sakra-team"]>.mx-sd-r>span.mx-pres{flex:1 1 calc(var(--sp-7) * 5);grid-template-columns:repeat(2,minmax(0,1fr))}

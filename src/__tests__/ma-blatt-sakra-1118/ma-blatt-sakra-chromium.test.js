@@ -16,6 +16,13 @@
 //  Rouge sur f42bf423ec (28 px ; boutons de 49 px), vert avec. Rien ne sort de 127.0.0.1.
 //  ③ (18.11 suite R9, M6 06:02Z) : dans la carte, AUCUN défilement vertical imbriqué — la table (.ze-tbl-wrap, plafond
 //     .tbl-wrap min(64vh,600px)) défilait dans la fiche qui défile. Rouge sur 22589ef242 (hf/1129d), vert avec.
+//  ④ (18.11 HOTFIX DESIGN, ordre du propriétaire 08:30Z) : la carte parle le langage des fiches / Team MA —
+//     a) tout élément cliquable de la carte (bouton, champ) fait ≥ 44 px de haut ET a l'air d'un bouton : un fond
+//        ou un contour (box-shadow / bordure), jamais du texte nu sur la carte ;
+//     b) aucun texte « gris » sur un élément cliquable ACTIF : contraste texte / fond effectif ≥ 4,5:1 ;
+//     c) les quatre compteurs sont des rangées (≥ 44 px, toute la largeur) avec une pastille, or quand > 0 ;
+//     d) « Monat abschließen » est le bouton principal (fond sombre, toute la largeur du bloc d'actions).
+//     Rouge sur e7399cbf58 (asm/hf-1129f-cand1), vert avec.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -64,12 +71,25 @@ const messe = (p) => p.evaluate(() => {
   });
   const verschachtelt = [...k.querySelectorAll("*")].filter((e) => { const o = getComputedStyle(e).overflowY; return (o === "auto" || o === "scroll") && e.scrollHeight > e.clientHeight + 1; })
     .map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(/\s+/).filter(Boolean).join(".")} ${e.clientHeight}/${e.scrollHeight}`);
-  return { verschachtelt, karte: { hoehe: Math.round(kr.height), inhalt: k.scrollHeight, client: k.clientHeight, titelDrin: !!tr && tr.top >= kr.top - 1 && tr.bottom <= kr.bottom + 1, ueberdeckt: !!lr && lr.top < kr.bottom - 1 }, knoepfe };
+  const lum = (c) => { const m = String(c).match(/[\d.]+/g); if (!m) return 1; const [r, g, b] = m.slice(0, 3).map((x) => { const v = +x / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const alpha = (c) => { const m = String(c).match(/rgba\([^)]*,\s*([\d.]+)\)/); return m ? +m[1] : 1; };
+  const grundVon = (e) => { let x = e; while (x) { const c = getComputedStyle(x).backgroundColor; if (alpha(c) > 0.5) return c; x = x.parentElement; } return "rgb(255, 255, 255)"; };
+  const kontrast = (a, b) => { const [h, d] = [lum(a), lum(b)].sort((x, y) => y - x); return (h + 0.05) / (d + 0.05); };
+  const klickbar = [...k.querySelectorAll("button, select, .jw-knopf")].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden").map((e) => {
+    const c = getComputedStyle(e), r = e.getBoundingClientRect(), eigen = alpha(c.backgroundColor) > 0.05 && c.backgroundColor !== grundVon(e.parentElement);
+    const rand = c.boxShadow !== "none" || parseFloat(c.borderTopWidth) > 0;
+    return { was: `${(e.getAttribute("data-anker") || e.className || e.tagName)} « ${(e.textContent || "").trim().slice(0, 30)} »`, hoehe: Math.round(r.height), sichtbarAlsKnopf: eigen || rand, aktiv: !e.disabled, kontrast: Math.round(kontrast(c.color, grundVon(e)) * 10) / 10 };
+  });
+  const zaehler = [...k.querySelectorAll('[data-anker^="ze-filter-"].ze-f')].map((e) => { const z = e.querySelector(".ze-f-z"), zc = z && getComputedStyle(z); const n = Number((z && z.textContent) || "0");
+    return { was: e.getAttribute("data-anker"), hoehe: Math.round(e.getBoundingClientRect().height), breit: Math.round(e.getBoundingClientRect().width) >= Math.round(e.parentElement.getBoundingClientRect().width) - 2, pille: !!z && parseFloat(zc.borderTopLeftRadius) >= 8, gold: !!z && n > 0 ? z.hasAttribute("data-voll") && lum(zc.backgroundColor) < 0.6 && lum(zc.backgroundColor) > 0.15 : true }; });
+  const ab = k.querySelector('[data-anker="ze-abschluss"]'), abc = ab && getComputedStyle(ab), akt = k.querySelector(".ze-akt");
+  const abschluss = ab ? { dunkel: lum(abc.backgroundColor) < 0.1 && alpha(abc.backgroundColor) > 0.5, breit: Math.round(ab.getBoundingClientRect().width) >= Math.round(akt.getBoundingClientRect().width) - 2 } : null;
+  return { klickbar, zaehler, abschluss, verschachtelt, karte: { hoehe: Math.round(kr.height), inhalt: k.scrollHeight, client: k.clientHeight, titelDrin: !!tr && tr.top >= kr.top - 1 && tr.bottom <= kr.bottom + 1, ueberdeckt: !!lr && lr.top < kr.bottom - 1 }, knoepfe };
 });
 
 describe("MA › Plan › fiche du Sakra : la Zeiterfassung de l'équipe se lit en entier, anwesend / abwesend aussi", () => {
   for (const breite of [390, 360, 1280]) {
-    it(`${breite} px : ① carte entière, titre dedans, rien dessus ; ③ pas de défilement imbriqué ; ② boutons lisibles, pastille et mot sur une ligne`, async () => {
+    it(`${breite} px : ① carte entière, titre dedans, rien dessus ; ③ pas de défilement imbriqué ; ④ design (≥ 44, boutons, contraste, compteurs) ; ② boutons lisibles, pastille et mot sur une ligne`, async () => {
       const { ctx, p } = await blattOeffnen(breite);
       try {
         const m = await messe(p);
@@ -78,6 +98,13 @@ describe("MA › Plan › fiche du Sakra : la Zeiterfassung de l'équipe se lit 
         expect(m.karte.titelDrin, "① le titre est dans la carte").toBe(true);
         expect(m.karte.ueberdeckt, "① « Problem auf dieser Baustelle melden » ne se pose pas sur la carte").toBe(false);
         expect(m.verschachtelt, "③ aucun défilement vertical imbriqué dans la carte (la fiche défile seule)").toEqual([]);
+        expect(m.klickbar.length, "④ la carte a des éléments cliquables").toBeGreaterThan(10);
+        expect(m.klickbar.filter((x) => x.hoehe < 44).map((x) => `${x.was} : ${x.hoehe} px`), "④a aucun cliquable < 44 px").toEqual([]);
+        expect(m.klickbar.filter((x) => !x.sichtbarAlsKnopf).map((x) => x.was), "④a chaque cliquable a l'air d'un bouton (fond ou contour)").toEqual([]);
+        expect(m.klickbar.filter((x) => x.aktiv && x.kontrast < 4.5).map((x) => `${x.was} : ${x.kontrast}:1`), "④b aucun texte gris sur un cliquable actif").toEqual([]);
+        expect(m.zaehler.length, "④c les quatre compteurs").toBe(4);
+        expect(m.zaehler.filter((z) => !(z.hoehe >= 44 && z.breit && z.pille && z.gold)).map((z) => JSON.stringify(z)), "④c rangées pleine largeur ≥ 44, pastille, or si > 0").toEqual([]);
+        expect(m.abschluss, "④d « Monat abschließen » : principal, sombre, toute la largeur").toEqual({ dunkel: true, breit: true });
         expect(m.knoepfe.length, "② au moins une personne à annoncer").toBeGreaterThanOrEqual(2);
         for (const b of m.knoepfe) {
           expect(b.voll, `② « ${b.text} » (${b.breite} px) montre tout son texte`).toBe(true);
