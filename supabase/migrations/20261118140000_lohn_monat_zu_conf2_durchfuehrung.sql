@@ -18,11 +18,22 @@
 --     du plan) → 42501 « Monat … ist abgeschlossen ». Les entrées inchangées d'un mois clos passent ;
 --     un jour illisible n'est pas jugé ici (les autres gardes en jugent).
 --   · Réouverture officielle (Abschluss « wieder öffnen ») : le mois n'est plus clos → l'écriture passe.
--- INTERRUPTEUR : app_config.read_from["lohn:monat_zu_conf2_ds_1118"] = "an" ; absent / autre = AUS
+-- 5a (ticket M6) — LE CHEMIN DES RPC : schicht_bestaetigen / schicht_ablehnen / woche_bestaetigen
+-- (rpc_schicht_antwort, 20261106150600) écrivent la TABLE public.zuweisungen, pas state:conf2. Même
+-- garde, même interrupteur : déclencheur BEFORE INSERT OR UPDATE trg_17_lohn_monat_zuweisung.
+--   · sessions de COMPTE seulement (claims, rôle ≠ service_role) ; écriture induite
+--     (pg_trigger_depth() > 1 : version de la Schicht, cascade) : passe ;
+--   · seule la DIFFÉRENCE d'une colonne de Bestätigung est jugée (status, bestaetigte_version,
+--     antwort_am, ablehnungsgrund, quelle, whatsapp_validiert_von) ; aktuelle_schicht_version,
+--     verbucht_*, fahrzeug_id… ne le sont pas ; un INSERT « offen » sans réponse n'est pas jugé ;
+--   · le jour = schichten.datum (de la nouvelle ET, si elle change, de l'ancienne Schicht) ; mois
+--     clos → 42501, même message.
+-- INTERRUPTEUR : app_config.read_from["lohn:monat_zu_conf2_durchfuehrung_1118"] = "an" ; absent / autre = AUS
 -- = aujourd'hui, au caractère près (la fonction rend `new` avant toute lecture).
 -- AUCUN DELETE, aucune donnée touchée, aucun droit retiré par la seule pose. REJOUABLE.
 -- ROLLBACK : drop trigger trg_17_lohn_monat_conf2_ds on public.app_state ;
---            drop function public.lohn_monat_conf2_ds_garde(), public.lohn_schicht_tag(text, text, text),
+--            drop trigger trg_17_lohn_monat_zuweisung on public.zuweisungen ;
+--            drop function public.lohn_monat_zuweisung_garde(), public.lohn_monat_conf2_ds_garde(), public.lohn_schicht_tag(text, text, text),
 --                          public.lohn_monat_zu_conf2_ds_an();
 -- =============================================================================
 
@@ -33,13 +44,13 @@ stable
 security definer
 set search_path = public, pg_temp
 as $$
-  select coalesce((select c.value ->> 'lohn:monat_zu_conf2_ds_1118' = 'an'
+  select coalesce((select c.value ->> 'lohn:monat_zu_conf2_durchfuehrung_1118' = 'an'
                      from public.app_config c where c.key = 'read_from'), false);
 $$;
 revoke all on function public.lohn_monat_zu_conf2_ds_an() from public, anon;
 grant execute on function public.lohn_monat_zu_conf2_ds_an() to authenticated, service_role;
 comment on function public.lohn_monat_zu_conf2_ds_an() is
-  'LOHN 20261118140000 : interrupteur read_from["lohn:monat_zu_conf2_ds_1118"] = "an" (AUS par défaut) de la garde de mois clos sur state:conf2 et state:durchfuehrung.';
+  'LOHN 20261118140000 : interrupteur read_from["lohn:monat_zu_conf2_durchfuehrung_1118"] = "an" (AUS par défaut) de la garde de mois clos sur state:conf2 et state:durchfuehrung.';
 
 -- Le jour d'une Schicht : lundi de la semaine (plan:week:<tag>.monday, sinon le tag) + t<d>. null si illisible.
 create or replace function public.lohn_schicht_tag(p_wk text, p_sk text, p_vor text default '')
@@ -149,3 +160,49 @@ create trigger trg_17_lohn_monat_conf2_ds
   before insert or update on public.app_state
   for each row when (new.key in ('state:conf2', 'demo:state:conf2', 'state:durchfuehrung', 'demo:state:durchfuehrung'))
   execute function public.lohn_monat_conf2_ds_garde();
+
+-- 5a : la même garde sur le chemin des RPC de Bestätigung (table zuweisungen).
+create or replace function public.lohn_monat_zuweisung_garde()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_claims text;
+  v_datum  date;
+  v_monat  text;
+begin
+  if not public.lohn_monat_zu_conf2_ds_an() then return new; end if;
+  if pg_trigger_depth() > 1 then return new; end if;   -- écriture induite (autre déclencheur, cascade)
+  v_claims := coalesce(current_setting('request.jwt.claims', true), '');
+  if v_claims = '' or coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' then return new; end if;
+  if tg_op = 'UPDATE' then
+    if (new.status, new.bestaetigte_version, new.antwort_am, new.ablehnungsgrund, new.quelle, new.whatsapp_validiert_von, new.schicht_id)
+       is not distinct from
+       (old.status, old.bestaetigte_version, old.antwort_am, old.ablehnungsgrund, old.quelle, old.whatsapp_validiert_von, old.schicht_id) then
+      return new;                                           -- aucune Bestätigung ne change : pas jugé
+    end if;
+  elsif new.status = 'offen' and new.bestaetigte_version is null and new.antwort_am is null then
+    return new;                                             -- INSERT sans réponse : affaire du plan, pas de la paie
+  end if;
+  for v_datum in
+    select s.datum from public.schichten s
+     where s.id = new.schicht_id or (tg_op = 'UPDATE' and s.id = old.schicht_id)
+  loop
+    continue when v_datum is null;
+    v_monat := to_char(v_datum, 'YYYY-MM');
+    if public.lohnmonat_geschlossen(v_monat, '') then
+      raise exception 'Monat % ist abgeschlossen — zuerst den Monat wieder öffnen', v_monat
+        using errcode = '42501';
+    end if;
+  end loop;
+  return new;
+end;
+$$;
+revoke all on function public.lohn_monat_zuweisung_garde() from public, anon, authenticated;
+
+drop trigger if exists trg_17_lohn_monat_zuweisung on public.zuweisungen;
+create trigger trg_17_lohn_monat_zuweisung
+  before insert or update on public.zuweisungen
+  for each row execute function public.lohn_monat_zuweisung_garde();

@@ -1,0 +1,151 @@
+// ============================================================
+//  LOHN 18.11.2026 — ticket M6, point 5a : le chemin des RPC de Bestätigung (schicht_bestaetigen /
+//  schicht_ablehnen / woche_bestaetigen écrivent la TABLE zuweisungen) reçoit la même garde de mois clos
+//  que state:conf2 et state:durchfuehrung (migration 20261118140000, déclencheur trg_17_lohn_monat_zuweisung,
+//  clé lohn:monat_zu_conf2_durchfuehrung_1118, AUS). Deux mondes : SANS la migration (= aujourd'hui) et AVEC.
+//  Octobre 2026 clos, novembre ouvert. Une Schicht le lundi de chaque semaine, envoyée. DONNÉES INVENTÉES.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { wKey } from "../../modules/bestaetigung/logic.js";
+import { packWeek } from "../../lib/woche.js";
+
+const DATEI = "20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql";
+const SCHALTER = "lohn:monat_zu_conf2_durchfuehrung_1118";
+const MA = "00000000-0000-4000-8000-00000000a001";
+const KONTO = "00000000-0000-4000-8000-00000000a0a1";
+const NAME = "Bert Beispiel";
+const BAU = "00000000-0000-4000-8000-00000000b001";
+//  Lundis portés par la base (UTC) : 12.10.2026 (octobre, clos) et 09.11.2026 (novembre, ouvert).
+const WOCHEN = {
+  okt: { tag: "12.10-18.10.26", monday: "2026-10-11T22:00:00.000Z", datum: "2026-10-12" },
+  nov: { tag: "09.11-15.11.26", monday: "2026-11-08T23:00:00.000Z", datum: "2026-11-09" },
+};
+const ENVOI = "2026-10-09T18:00:00.000Z";
+
+const woche = (w) => ({ tag: w.tag, monday: w.monday, blocks: [{ titles: Array(7).fill("Baustelle Muster"), addr: "", rechnr: "",
+  days: Array(7).fill(null).map((_, d) => ({ uhrzeit: "07:00-15:00", sid: `s${d}` })),
+  pers: [{ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { funktion: "SAS", gemeldet: NAME, abgerechnet: "", auto: "" } : null)) }],
+  mat: [] }] });
+
+async function welt(mitFix) {
+  const db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await supabaseTischrechte(db);
+  await db.query("insert into public.mitarbeiter (id, name) values ($1, $2)", [MA, NAME]);
+  await db.query("insert into auth.users (id, email) values ($1, 'bert@lohn.test')", [KONTO]);
+  await db.query("insert into public.profiles (id, email, role) values ($1, 'bert@lohn.test', 'mitarbeiter')", [KONTO]);
+  await db.query("update public.profiles set mitarbeiter_uuid = $2 where id = $1", [KONTO, MA]);
+  await db.query("insert into public.baustellen (id, name) values ($1, 'Baustelle Muster')", [BAU]);
+  const wa = {};
+  for (const w of Object.values(WOCHEN)) {
+    await db.query("insert into public.app_state (key, value) values ($1, $2)", ["plan:week:" + w.tag, JSON.stringify(packWeek(woche(w)))]);
+    const s = await db.query(`insert into public.schichten (baustelle_id, datum, von, bis, source_key)
+      values ($1, $2, '07:00', '15:00', $3) returning id`, [BAU, w.datum, `plan:${w.tag}:b0:t0`]);
+    await db.query("insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2)", [s.rows[0].id, MA]);
+    wa[wKey(w.tag, NAME)] = ENVOI;
+  }
+  await db.query("insert into public.app_state (key, value) values ('state:wa', $1) on conflict (key) do update set value = excluded.value", [JSON.stringify(wa)]);
+  await db.query("insert into public.app_state (key, value) values ('state:monatsabschluss', $1) on conflict (key) do update set value = excluded.value",
+    [JSON.stringify({ "2026-10": { status: "geschlossen", geschlossenAm: "2026-11-03T08:00:00.000Z", von: "Erfunden" } })]);
+  return db;
+}
+async function alsMa(db, fn) {
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: KONTO, role: "authenticated" })]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+}
+const zid = async (db, w) => (await db.query(`select z.id from public.zuweisungen z join public.schichten s on s.id = z.schicht_id
+  where s.source_key = $1`, [`plan:${WOCHEN[w].tag}:b0:t0`])).rows[0].id;
+const zeile = async (db, w) => (await db.query(`select z.status::text, z.bestaetigte_version, z.ablehnungsgrund from public.zuweisungen z
+  where z.id = $1`, [await zid(db, w)])).rows[0];
+//  Un geste du MA dans une transaction annulée : « ok » + la ligne, ou le code d'erreur.
+async function geste(db, sql, args) {
+  await db.exec("begin");
+  try {
+    const r = await alsMa(db, async () => {
+      await db.exec("savepoint s");
+      try { await db.query(sql, await args(db)); return "ok"; } catch (e) { await db.exec("rollback to savepoint s"); return e.code || String(e.message); }
+    });
+    return r === "ok" ? { r, okt: await zeile(db, "okt"), nov: await zeile(db, "nov") } : { r };
+  } finally { await db.exec("rollback"); }
+}
+const GESTEN = {
+  "schicht_bestaetigen Okt": ["select public.schicht_bestaetigen($1)", async (db) => [await zid(db, "okt")]],
+  "schicht_bestaetigen Nov": ["select public.schicht_bestaetigen($1)", async (db) => [await zid(db, "nov")]],
+  "schicht_ablehnen Okt": ["select public.schicht_ablehnen($1, 'krank')", async (db) => [await zid(db, "okt")]],
+  "schicht_ablehnen Nov": ["select public.schicht_ablehnen($1, 'krank')", async (db) => [await zid(db, "nov")]],
+  "woche_bestaetigen KW 42 (Okt)": ["select public.woche_bestaetigen(2026, 42)", async () => []],
+  "woche_bestaetigen KW 46 (Nov)": ["select public.woche_bestaetigen(2026, 46)", async () => []],
+};
+const ZU = new Set(["schicht_bestaetigen Okt", "schicht_ablehnen Okt", "woche_bestaetigen KW 42 (Okt)"]);
+async function matrix(db) { const o = {}; for (const [k, [sql, a]] of Object.entries(GESTEN)) o[k] = await geste(db, sql, a); return o; }
+const schalter = (db, an) => db.exec(an
+  ? `insert into public.app_config (key, value) values ('read_from', '{"${SCHALTER}": "an"}'::jsonb) on conflict (key) do update set value = public.app_config.value || '{"${SCHALTER}": "an"}'::jsonb`
+  : `update public.app_config set value = value - '${SCHALTER}' where key = 'read_from'`);
+
+let alt, neu;
+beforeAll(async () => { alt = await welt(false); neu = await welt(true); }, 300000);
+afterAll(async () => { await alt?.close(); await neu?.close(); });
+
+describe("5a · mois clos sur le chemin des RPC de Bestätigung (table zuweisungen)", () => {
+  it("AVANT (monde SANS) : constat — le MA confirme ou refuse une Schicht d'octobre (clos) par la RPC", async () => {
+    const m = await matrix(alt);
+    expect(m["schicht_bestaetigen Okt"].r).toBe("ok");
+    expect(m["schicht_bestaetigen Okt"].okt.status).toBe("bestaetigt");
+    expect(m["schicht_ablehnen Okt"].okt.status).toBe("abgelehnt");
+    expect(m["woche_bestaetigen KW 42 (Okt)"].okt.status).toBe("bestaetigt");
+    expect(m["woche_bestaetigen KW 46 (Nov)"].nov.status).toBe("bestaetigt");
+  }, 120000);
+  it("AUS (défaut) : identique à aujourd'hui, geste par geste, ligne par ligne", async () => {
+    expect(await matrix(neu)).toEqual(await matrix(alt));
+  }, 120000);
+  it("AN : octobre (clos) → 42501 et rien d'écrit ; novembre (ouvert) → comme aujourd'hui", async () => {
+    const aus = await matrix(alt);
+    await schalter(neu, true);
+    try {
+      const an = await matrix(neu);
+      for (const k of Object.keys(GESTEN)) {
+        if (ZU.has(k)) expect(an[k], k).toEqual({ r: "42501" });
+        else expect(an[k], k).toEqual(aus[k]);
+      }
+    } finally { await schalter(neu, false); }
+  }, 120000);
+  it("AN : une Bestätigung d'octobre DÉJÀ présente, réécrite à l'identique, et la version de Schicht induite passent ; le mois rouvert passe", async () => {
+    const z = await zid(neu, "okt");
+    await neu.query("update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = 1, antwort_am = '2026-10-12T06:00:00Z' where id = $1", [z]);
+    await schalter(neu, true);
+    try {
+      const gleich = await geste(neu, "update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = 1, antwort_am = '2026-10-12T06:00:00Z' where id = $1", async () => [z]);
+      expect(gleich.r).toBe("ok");
+      const anders = await geste(neu, "update public.zuweisungen set status = 'abgelehnt', ablehnungsgrund = 'krank' where id = $1", async () => [z]);
+      expect(anders.r).toBe("42501");
+      await neu.exec("begin");
+      try {   // une modification matérielle de la Schicht (sans claims : SQL de la dispo) incrémente aktuelle_schicht_version par déclencheur
+        await neu.query("update public.schichten set bis = '16:00' where datum = '2026-10-12'");
+      } finally { await neu.exec("rollback"); }
+      await neu.exec("begin");
+      try {
+        await neu.query("update public.app_state set value = $1 where key = 'state:monatsabschluss'", [JSON.stringify({ "2026-10": { status: "offen" } })]);
+        await alsMa(neu, async () => { await neu.query("select public.schicht_ablehnen($1, 'krank')", [z]); });
+        expect((await zeile(neu, "okt")).status).toBe("abgelehnt");
+      } finally { await neu.exec("rollback"); }
+    } finally {
+      await schalter(neu, false);
+      await neu.query("update public.zuweisungen set status = 'offen', bestaetigte_version = null, antwort_am = null where id = $1", [z]);
+    }
+  }, 120000);
+  it("rejouable : la migration jouée deux fois de plus, même refus ; aucun DELETE", async () => {
+    const sql = fs.readFileSync(path.join(MIG, DATEI), "utf8");
+    expect(sql.replace(/--[^\n]*/g, "")).not.toMatch(/\bdelete\s+from\b|\btruncate\b|\bdrop\s+table\b/i);
+    await neu.exec(sql); await neu.exec(sql);
+    await schalter(neu, true);
+    try { expect((await geste(neu, ...GESTEN["schicht_bestaetigen Okt"])).r).toBe("42501"); } finally { await schalter(neu, false); }
+  }, 120000);
+});
