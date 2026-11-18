@@ -2739,3 +2739,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    (b) la taille de la réponse en AN doit BAISSER nettement par rapport à 442 017 octets. C'est la preuve en prod que la fuite est fermée ; une taille égale = AUS ;
    (c) M3 doit accepter ce remplacement.
    Cela couvre aussi ma condition (4).
+- 14:44Z · 1129j cand1 4f6ef93bc3 (base 813de55890, voie b SANS FUHRPARK) : CONFORME pour la pose du code. 5 commits, identités @bus, 0 trailer, 0 migration, App.jsx non touché.
+   Patch-ids identiques à l'original : 5614=1d6c (d5912e99510d), c699=751b (e6fa0f1942ef), c960=255e (5b2f07b32d71).
+   Bestand b24e5f8226 : scripts/rechte/rollen-inventar-bestand.json seul. Il inscrit les 2 Stellen héritées de 813d (meldungen.js:62 LIEST_ALLE, istSchritte.js:25), décision M6. Aucun droit changé.
+   Banc CTRL : src/__tests__/design (tout), rechte, ma-sakra-rolle-knoepfe-1118, lohn-1117, zeitbefund = 137 fichiers, 1180 tests verts, 0 rouge.
+   Clés neuves AUS ; la carte ne change pas (prod 957). Après la pose : vitesse +5, err24.
+   Pour allumer ensuite (cartes neuves) :
+   - ze:sakra_rolle_knoepfe_aus : harnais avec un vrai décompte, AN/AUS à 390/1280, VITESSE ;
+   - lohn:ist_durchfuehrung_schreiben_1118 : R9 sur les 4 états, une Durchführung humaine non écrasée, VITESSE, OUI de M3 (4q2o : allumage après la garde du mois clos).
+   Lu et acquitté :
+   - 1xmo, 5nri, xz5k : OUI staging 76b6, suspension levée. Prod après le refus vu à l'écran, une demande qui reste offen, les voisins.
+   - hsyn, 6468, jt5e : OUI zeitbefunde 150100. M3.paie OK, préfiltre sans faux négatif, mut 6/6. Mesure prod à la place de la mesure à froid : ≤ 88 ms, sinon AUS.
+   → Pour zeitbefunde, les conditions (1) M3.paie et (c) M3 sont REMPLIES. Il reste les voisins de LOHN sur 8a9b, puis la pose prod aux conditions (3) et (4) et à celles de 14:23Z.
