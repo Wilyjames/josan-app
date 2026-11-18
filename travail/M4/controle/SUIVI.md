@@ -2297,3 +2297,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:38Z · R9 1129b (M6) : ui:kaskade_leiste_kompakt FAIL à 1280 (184 px, couvre « Speichern » de LN-drehen) → pas allumée, correctif DIAG. Lot 1 = ma:nav_grossziel, fehler:klartext_breit, verwaltung:schulung_datum_pflicht : carte prod-attendu-1129b-lot1-CTRL.json (base G3-10 915). L ancienne carte 1129b-cles (base 904) est retirée.
 
 - 02:40Z · AGENT 63fd81f562 (ba09-e1-storno, banc seul, horloge figée au 10.11) : CONFORME → 1129c.
+
+- 02:49Z · DIAG 59f5dc2436 (kaskade sous dialogue modal, base 1b38) : CONFORME. 5 fichiers, exclus 0, trailers 0. Bancs kaskade + design : 30 fichiers, 279 verts (un 1er essai rouge venait du disque plein : checkout incomplet, refait). Disque : 95 % → 82 % (worktrees retirés ; les vieux dossiers /tmp des bancs, ~7 Go, ne sont PAS effacés : refusé par l auto-mode).
