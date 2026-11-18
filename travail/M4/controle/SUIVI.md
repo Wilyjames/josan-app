@@ -2252,3 +2252,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 00:54Z · Réveil. Uptime 29 min. La passe App.jsx 6de3 était morte (sans doute la mémoire, pendant mes bancs en parallèle) : relancée, 8/14, paquet 7 vert 1449/1449. M5 36c0770e79 (liens-format ⑤, 1 ligne NOMMENT) : CONFORME. Sur 1b38 + 36c0 : liens-format + noms-3g 12 verts, 1 skip → pour 1129c. Lu : DECISIONS 7992b2478c (propriétaire via LOHN : groupe 3 « tout de suite, sans chiffrage », ÜZ z-sa désactivée par l'app). L'UPDATE de prod attend la phrase du propriétaire dite à M6. Cadre CTRL envoyé à M6.
 
 - 00:56Z · Groupe 3 : 10 cartes attendues prêtes (G3-INDEX-CTRL.md, base 900). Aucun OK donné pour l allumage : on attend la phrase du propriétaire et z-sa.
+
+- 01:32Z · Réveil. La machine a redémarré (~01:25Z) : prune, passe App.jsx 6de3 relancée (12/14 ; paquets 8–11 verts, sauf n124, hérité, réglé par 263c).
+- 1129c : asm/hf-1129c-cand c108776b9f = 1b38 + 10 commits (docs AGENT + bancs DIAG V2f–V6f, zq02, T44.16). Il n'a NI 36c0, NI e868, NI e7ee, NI la repose ma-b. Mon essai d'assemblage c108 + 36c0 + e868 + e7ee + ma-b (3cb9..e5d767aee9, 21 commits) : 24 commits sans conflit, App.jsx 22520, exclus 0. Bancs (16 changés + lohn-1117 + lohn/__tests__ + registres + liens-format), en Berlin : 439 fichiers, 4025/4025 verts. Clés neuves de ma-b, toutes absentes de la carte 900 (donc AUS) : lohn:urlaub_regel, lohn:urlaub_regel_tage, lohn:gutschrift_personentage. Repose ma-b CONFORME (T45 crédit AZK inclus).
+- signal-verbunden 23058bdfdb : déjà en prod (c6b1478db5 dans 1a67). Réponse à M5.
+- 33c3e09314 (doc SQL HF13) : le document est accepté, mais le geste SQL n'est toujours PAS autorisé (staging à part, DELETE dans le retour arrière → OK du propriétaire).
