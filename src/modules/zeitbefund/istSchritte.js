@@ -13,7 +13,7 @@
 // ============================================================
 import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
 import { clean } from "../../lib/format.js";
-import { verlaufAkteur } from "../../lib/verlauf.js";
+import { verlaufAkteur } from "../../lib/verlauf.js"; import { istDurchfuehrungAn, IST_BESTAETIGUNG_FEHLT } from "./istDurchfuehrung.js";   // 18.11 : nur Durchführung
 
 export const IST_SCHRITTE_SCHALTER = "lohn:ist_schritte_schreiben_1117";
 export const IST_SCHRITTE_GRUND = "durch Lohnbuchhaltung (Istzeit)";
@@ -28,13 +28,13 @@ export function istSchrittAkteurLohn(rolle) {
 /** Die stellvertretende Bestätigung dieses Laufs : die Tür der Bestätigung lässt sie unter dem Schalter für die
  *  Rolle « lohn » durch (sonst : Schreibrecht « Bestätigungen (stellvertretend) », wie bisher). */
 export function istSchrittBestaetigung(args, drole) {
-  return !!(istSchritteAn() && args && args.durchIstzeit === true && args.status === "bestaetigt" && args.stellvertretend === true && clean(drole).toLowerCase() === "lohn");
+  return !!(!istDurchfuehrungAn() && istSchritteAn() && args && args.durchIstzeit === true && args.status === "bestaetigt" && args.stellvertretend === true && clean(drole).toLowerCase() === "lohn");
 }
 
 /** Holt für die Zelle `ort` nach, was noch « offen » ist. Rendert `null` (AUS, anderer Kanal, Istzeit nicht
  *  freigegeben) oder `{ bestaetigung, durchfuehrung }` mit « gesetzt » | « schon » | « fehler: … ». */
 export async function istSchritteNachholen({ ort, wert, kanal, akteur, rolle } = {}) {
-  if (!istSchritteAn() || kanal !== "lohn" || !ort || !wert || clean(wert.st) !== "ok" || !wert.von || !wert.bis) return null;
+  const nurDs = istDurchfuehrungAn(); if (!(nurDs || istSchritteAn()) || kanal !== "lohn" || !ort || !wert || clean(wert.st) !== "ok" || !wert.von || !wert.bis) return null;
   // 17.11.2026 (M6/CTRL) : der Kanal kommt vom Client — er beweist nichts. Es zählt die ROLLE DES AKTEURS der Sitzung
   // (dieselbe Quelle wie die Tür der Bestätigung) ; `rolle` des Aufrufs muss dazu passen. Sonst : kein Schritt.
   if (!istSchrittAkteurLohn(rolle)) return { bestaetigung: IST_SCHRITTE_KEIN_LOHN, durchfuehrung: IST_SCHRITTE_KEIN_LOHN };
@@ -48,7 +48,7 @@ export async function istSchritteNachholen({ ort, wert, kanal, akteur, rolle } =
   try {
     const d = await bestaetigungRepository.list(week.tag);
     const st = wochenStatus(week, d.conf, d.conf2).get(e.id);
-    if (st && st.st !== "offen") out.bestaetigung = "schon";
+    if (st && st.st !== "offen") out.bestaetigung = "schon"; else if (nurDs) out.bestaetigung = IST_BESTAETIGUNG_FEHLT;   // 18.11 : die Bestätigung bleibt beim Disponenten
     else {
       await (await import("../bestaetigung/istzeitTor.js")).istzeitBestaetigungRepository.antwortDurchIstzeit({ tag: week.tag, name: e.name, monday: week.monday, schichtKey: sKey(e), status: "bestaetigt", grund: IST_SCHRITTE_GRUND,
         quelle: "manuell", gesteTs: new Date().toISOString(), erfasstVon: clean(akteur), snap: schnappschuss(e, week.monday), alleSchichten: alleSchichtenVon(week, e.name),
@@ -56,7 +56,7 @@ export async function istSchritteNachholen({ ort, wert, kanal, akteur, rolle } =
       out.bestaetigung = "gesetzt";
     }
   } catch (x) { out.bestaetigung = "fehler: " + clean(x && x.message); }
-  try {
+  if (out.bestaetigung === IST_BESTAETIGUNG_FEHLT) out.durchfuehrung = IST_BESTAETIGUNG_FEHLT; else try {   // fehlt die Bestätigung : nichts versuchen
     const S = await durchfuehrungRepository.list();
     if (statusVon(S, week.tag, e.name, dsKey(e)) !== "offen") out.durchfuehrung = "schon";
     else {

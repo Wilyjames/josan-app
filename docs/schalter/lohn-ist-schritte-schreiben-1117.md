@@ -16,3 +16,5 @@ Ne concerne que la saisie FUTURE. Aucun rattrapage d'octobre par écriture : c'e
 Retour en arrière : supprimer l'entrée. Les Bestätigungen et constats déjà posés restent (ils se reprennent par les gestes habituels : « zurücknehmen », constat remis à « offen »).
 
 **Garde de rôle (17.11.2026, mesure CTRL)** : le `kanal` « lohn » vient du client et ne prouve rien. `istSchritteNachholen` ne pose une étape — Bestätigung ET Durchführung — que si le rôle de la SESSION (`verlaufAkteur().drole`, la même source que la porte de la Bestätigung) est « lohn », et que le rôle de l'appel ne le contredit pas. Sinon : aucune écriture, le rapport dit `fehler: kein_lohn` pour les deux étapes ; l'Istzeit elle-même s'écrit comme avant. Banc par rôle : `src/__tests__/lohn-1117/ist-schritte-rolle.test.js`.
+
+**18.11.2026 (ticket M6)** : remplacée, pour l'allumage, par `lohn:ist_durchfuehrung_schreiben_1118` (Durchführung seulement, la Bestätigung reste au Disponent). Sous cette nouvelle clé, la procuration du rôle lohn est fermée même si celle-ci est AN.

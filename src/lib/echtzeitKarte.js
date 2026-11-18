@@ -291,6 +291,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:buero_satz_ein_ort",
   "lohn:feiertag_alteditor_kalender_1117",
   "lohn:gutschrift_personentage",
+  "lohn:ist_durchfuehrung_schreiben_1118",
   "lohn:krank_kette_feiertag_1117",
   "lohn:ln_versionen_marke_1117",
   "lohn:monat_export_geldspalten_1117",
