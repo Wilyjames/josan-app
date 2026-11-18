@@ -2295,3 +2295,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:35Z · z-sa décochée par le propriétaire (02:33:57Z). Cartes G3 refaites sur 904. OK écrit pour la série.
 
 - 02:38Z · R9 1129b (M6) : ui:kaskade_leiste_kompakt FAIL à 1280 (184 px, couvre « Speichern » de LN-drehen) → pas allumée, correctif DIAG. Lot 1 = ma:nav_grossziel, fehler:klartext_breit, verwaltung:schulung_datum_pflicht : carte prod-attendu-1129b-lot1-CTRL.json (base G3-10 915). L ancienne carte 1129b-cles (base 904) est retirée.
+
+- 02:40Z · AGENT 63fd81f562 (ba09-e1-storno, banc seul, horloge figée au 10.11) : CONFORME → 1129c.
