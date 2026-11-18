@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": "1 · 18.11 23:05Z M6",
  "regles": [
   "R1 Une seule source : ce fichier. Tout le reste (page, SUIVI) en est tiré.",
   "R2 FAIT exige : heure (date -u), preuve qui existe, contrôle (2e méthode par un autre que celui qui fait).",
@@ -2341,7 +2341,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "18.11 : 18 clés projektierung:* AN en prod ; session active, ne pas archiver sans ordre ; 2 cas limites non vus sur un vrai plan."
   },
   {
    "id": "PJ2",
@@ -2745,7 +2745,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "",
+   "note": "18.11 : lohn:ln_versionen_marke_1117 AN 13:24:00Z (J18-LM01) ; lohn:ist_schritte_schreiben_1117 reste AUS.",
    "id": "PAIE-ECRITURE",
    "phase": "Nuit 17.11",
    "quoi": "lohn:ist_schritte_schreiben_1117 + lohn:ln_versionen_marke_1117 : runbook LOHN au staging puis an",
@@ -2796,6 +2796,243 @@
    "quoi": "D6 02:28:41Z, B4 02:28:55Z, pause 02:30:43Z en prod, cartes 902-904 IDENTIQUE ; err24 +15 à faire",
    "qui": "M6",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "FAIT",
+   "heure": "13:24:00Z",
+   "preuve": "carte 957 cmp IDENTIQUE, COMPTAGE inchangé; travail/M4/pose/logs/LOTLM-journal.txt",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "surveillance : au 1er vrai clic « supprimer une version », marque lnAbgleichRegeln dans app:stammdaten, sinon AUS (voir J18-LNMARKE-SURV)",
+   "id": "J18-LM01",
+   "phase": "Journée 18.11",
+   "quoi": "lohn:ln_versionen_marke_1117 = an en prod",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "FAIT",
+   "heure": "15:00:30Z",
+   "preuve": "travail/M4/pose/logs/HF1129J/",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "J18-1129J",
+   "phase": "Journée 18.11",
+   "quoi": "hf/1129j 4f6ef93bc3 en prod (DIAG 1d6c, LOHN 751b/255e, bestand b24e), index-Bog-EKi6.js",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "FAIT",
+   "heure": "16:04:43Z",
+   "preuve": "travail/M4/pose/logs/HF1129K/ ; carte 957 6cc347a925a8 ; +5 0,203 s",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "J18-1129K",
+   "phase": "Journée 18.11",
+   "quoi": "hf/1129k fa3a655cc0 en prod (FUHRPARK a237/db49/09db/e5f1/1051 ; clés fuhrpark:* AUS), index-Dqi0v-Xy.js",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "J18-1129K"
+   ],
+   "etat": "FAIT",
+   "heure": "18:38:02Z",
+   "preuve": "travail/M4/pose/logs/HF1129L/ (journal + prod-apres.json) ; cmp 957 IDENTIQUE ; +5 0,269/0,297 s ; ASM tranche 2 : 1 rouge de chrono hors lot ; CTRL CLOS 18:51:52Z",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "J18-1129L",
+   "phase": "Journée 18.11",
+   "quoi": "hf/1129l e27d61b295 en prod (fa3a + FUHRPARK 4f27, motif du bouton de signature), index-BolgA_75.js",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "J18-1129L"
+   ],
+   "etat": "FAIT",
+   "heure": "19:54:00Z",
+   "preuve": "carte 958 516c6ad99518 cmp IDENTIQUE ; err24 0 ; +5 0,194/0,269 s ; travail/M4/pose/logs/LOTFA/ ; R9 travail/M6/R9-1118/R9-FUHRPARK-CLES-1118.txt",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "J18-LOTFA",
+   "phase": "Journée 18.11",
+   "quoi": "fuhrpark:fahrzeug_akte = an en prod (R9 staging + état mixte, carte CTRL lotFA-1936-01)",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "FAIT",
+   "heure": "20:54:34Z",
+   "preuve": "150000 13:33:59Z ; 150100 14:16:54Z ; 150200 20:54:34Z ; travail/M6/R9-1118/zb/ ; REGISTRE-MIGRATIONS-SQL-DIRECT.md",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "J18-ZB-STAGING",
+   "phase": "Journée 18.11",
+   "quoi": "Zeitbefunde lecture : 150000 (bda757016af7), 150100 (acce3ee963a0), 150200 (89e5da22ac0e) posées au STAGING",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "J18-ZB-STAGING"
+   ],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "959 e6096ae1f2c8",
+   "type": "etape",
+   "note": "BLOQUÉ : garde-fou de permission (refus 15:06Z) ; ne pas contourner ; attend l'autorisation du propriétaire. Carte CTRL lotZB-1954-01 (959, e6096ae1f2c8), à refaire si la base change.",
+   "id": "J18-ZB-PROD",
+   "phase": "Journée 18.11",
+   "quoi": "FUITE ZEITBEFUNDE OUVERTE : poser 150000 → 150100 → 150200 en prod (SQL direct, registre, functiondef), puis clé lohn:sakra_zeitbefunde_server_1118 sur minute pleine, porte MA ≤ 88 ms ET octets ≪ 442 017, +5",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "FAIT",
+   "heure": "15:33:18Z",
+   "preuve": "140500 14:05:33Z ; 140600 15:33:18Z ; travail/M6/R9-1118/R9-C-1118.txt, POSE-STAGING-140500.txt",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "J18-MZ-STAGING",
+   "phase": "Journée 18.11",
+   "quoi": "Garde mois clos LOHN (cf82d43dca / 7d8db9f44d) : 140000, 140500, 140600 posées au STAGING ; R9-C SQL PASS ; harnais écran PASS",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "J18-MZ-STAGING"
+   ],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "OUI M3 + M3.paie + CTRL. BLOQUÉ : même garde-fou de permission. Carte CTRL lotMZ-1954-01 (959, 010d8637276a).",
+   "id": "J18-MZ-PROD",
+   "phase": "Journée 18.11",
+   "quoi": "Garde mois clos en prod : 140000, 140500, 140600, functiondef sans pg_trigger_depth, 4 triggers, puis clé lohn:monat_zu_conf2_durchfuehrung_1118",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "Relayé à LOHN 22:55Z (branche m6/lohn-zb-schreiben-hotfix-1118 depuis 6b77af3f24, migration après 150300). Lecture prod 22:54Z : abrechnung_ohne_sid=an ; t: 0/826 ; écarts nom/clé 0 ; maId 2. Ensuite CTRL, M3.paie, OUI M3, staging + R9, carte. | 23:06Z : LOHN 7021d7f176 (150400 md5 ffaa87ad84ea, clé lohn:zb_fremd_schreiben_1118 AUS), banc 7/7 ; voisins à jouer, RENDU à envoyer.",
+   "id": "J18-ZB-SCHREIBEN-HF",
+   "phase": "Journée 18.11",
+   "quoi": "HOTFIX écriture d'équipe zeitbefunde (M3 dfga, risque paie réel par le repli sans sid) : un MA ne change ni person.name, ni maId, ni ort, ni la clé d'une entrée qui n'est pas la sienne ; clé neuve AUS + bancs",
+   "qui": "LOHN",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "OUI M3 SUSPENDU (k434) : R-x5 à refaire selon M3.paie shjg point 3 (conversion comme la paie, deux côtés, plus d'exception « deux illisibles »), APRÈS J18-ZB-SCHREIBEN-HF. Prod lue 22:39Z : 9 en vigueur, 0 illisible. Avant allumage : R9 (brut/versé, AZK, krankKetten, avertissement), carte, garde cf82 AN d'abord. La POSE prod vient après J18-MZ-PROD (le développement non). | 23:06Z : shjg en 92d9be5c43 (160000 md5 cf0c6220049a, banc 9/9) ; voisins + p015 à rejouer, RENDU à envoyer. c560 : OUI M3 (8knc, myx7).",
+   "id": "J18-ANTRAEGE",
+   "phase": "Journée 18.11",
+   "quoi": "LOHN train suivant (m6/lohn-zug-naechster-1118, tête 6e56646971) : garde serveur state:antraege (160000, clé lohn:monat_zu_antraege_1118) + ordre Bestätigung (clé bestaetigung:erfassen_nach_conf2_1118)",
+   "qui": "LOHN",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "J18-ZB-STAGING"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "CONFORME CTRL ; OUI staging M3.paie.",
+   "id": "J18-MAID",
+   "phase": "Journée 18.11",
+   "quoi": "Ticket 4 ma_id : LOHN 8ccc0fea61 (m6/lohn-sakra-zb-ma-id-1118), migration 150300 (0a3ea6632b86), clé lohn:zb_ma_id_1118 AUS : poser au staging, R9, carte",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "Ticket M6.diag (9ibi, tirq).",
+   "id": "J18-JOSAN-PDF",
+   "phase": "Journée 18.11",
+   "quoi": "fuhrpark:protokoll_josan_formular reste AUS : corriger le pied de page de josanPdf.js (chevauchement) + protokollAnsicht lit la clé Josan avant josanPdfLaden ; puis R9 + carte",
+   "qui": "DIAG",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [
+    "J18-LM01"
+   ],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "Pas encore de vrai clic à 23:00Z.",
+   "id": "J18-LNMARKE-SURV",
+   "phase": "Journée 18.11",
+   "quoi": "Surveillance lohn:ln_versionen_marke_1117 : au 1er vrai clic Lohn « supprimer une version », la marque lnAbgleichRegeln doit apparaître dans app:stammdaten, sinon AUS",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "travail/M6/UEBERGABE-M6-NOUVEAU-COMPTE.md ; chaque fenêtre (CTRL, LOHN, ASM, DIAG, Projektierung) écrit son UEBERGABE-NOUVEAU-COMPTE.md et répond « PRÊT POUR TRANSFERT ». Dès « REPRIS » du nouveau M6 : l'ancien M6 désactive sa synchro et arrête tout geste.",
+   "id": "J18-UEBERGABE",
+   "phase": "Journée 18.11",
+   "quoi": "Transfert de M6 et de toutes ses fenêtres vers un autre compte (ordre du propriétaire 18.11 ≈23:00Z)",
+   "qui": "M6",
+   "controle": "propriétaire"
   }
  ]
 }

@@ -89,7 +89,7 @@ Parle au propriétaire en français simple, en phrases courtes, avec l'heure de 
 1. **FUITE ZEITBEFUNDE en prod (OUVERTE).** Le hotfix de lecture est prêt et approuvé (CTRL, M3, M3.paie).
    - Pose prod : 150000 (md5 bda757016af7, gelée), puis 150100 (acce3ee963a0), puis 150200 (89e5da22ac0e, LOHN 798a9813ec, branche m6/lohn-sakra-zb-korrektur-1118).
    - Chaque fois : SQL direct, registre, pg_get_functiondef relu. La marque sakra_zb doit apparaître 1× dans spec_von et 1× dans ma_zeitbefunde_sicht ; spec 9bdd62bd1b5a3538c797622d9cce3088 ; COMPTAGE.
-   - Puis clé `lohn:sakra_zeitbefunde_server_1118` sur une minute pleine. Carte CTRL lotZB-1954-01 = 959, e6096ae1f2c8. À refaire si la base a changé.
+   - Puis clé `lohn:sakra_zeitbefunde_server_1118` sur une minute pleine. Carte CTRL lotZB-1954-01 = 959 clés, md5 e6096ae1f2c8 (base 958 516c). Le premier lot posé (ZB ou MZ) change la base : CTRL refait alors la carte de l'autre.
    - Puis cmp, err24, et la porte MA : mesure lecture seule sous les claims d'un vrai compte MA, transaction annulée, AN ≤ 88 ms ET octets nettement < 442 017. Sinon AUS tout de suite. Puis +5.
    - Staging : 150000 (13:33:59Z), 150100 (14:16:54Z) et 150200 (20:54:34Z) sont posées.
    - **BLOQUÉ** par le garde-fou de permission de l'ancienne session. Attendre que le propriétaire autorise le SQL direct prod dans le nouvel environnement.
@@ -102,12 +102,12 @@ Parle au propriétaire en français simple, en phrases courtes, avec l'heure de 
    - Ensuite : RENDU LOHN, CTRL, M3.paie, OUI M3, staging + R9, carte.
 3. **GARDE MOIS CLOS LOHN** (LOHN cf82d43dca, branche m6/lohn-monat-zu-conf2-ds-1118 tête 7d8db9f44d).
    - Migrations 20261118140000 (2410fc1ec276, gelée), 140500 (5decdaa9439d), 140600 (6788a09fb7f3) : posées au staging.
-   - OUI M3 + M3.paie + CTRL. Ancienne carte lotMZ-1731-01 : à REFAIRE par CTRL sur 958 516c.
+   - OUI M3 + M3.paie + CTRL. Carte CTRL DÉJÀ refaite sur 958 : lotMZ-1954-01 (959 clés, md5 010d8637276a).
    - Ordre : 140000, 140500, 140600, puis functiondef sans pg_trigger_depth, puis 4 triggers, puis clé `lohn:monat_zu_conf2_durchfuehrung_1118`.
    - Même garde-fou de permission que (1).
 4. **LOHN, train suivant** (m6/lohn-zug-naechster-1118, tête 6e56646971, base fa3a655cc0).
    - Garde serveur `state:antraege` (migration 20261118160000, clé `lohn:monat_zu_antraege_1118` AUS) et ordre de la Bestätigung (clé `bestaetigung:erfassen_nach_conf2_1118` AUS, sans migration, avertissement beforeunload).
-   - Le OUI de M3 est SUSPENDU (k434) : R-x5 est à refaire selon M3.paie shjg point 3, après le hotfix (2). Une date de forme AAAA-MM-JJ impossible est convertie vers la date valide qui se trie au même endroit : jour 00 → 01 ; jour > fin → dernier jour ; mois 00 → 01-01 ; mois > 12 → 12-31. Une valeur sans forme de date vaut null. Ensuite v := coalesce(von, bis) et b := coalesce(bis, v), avec les deux côtés jugés. Plus d'exception « deux illisibles ». Les bancs de shjg sont à reprendre.
+   - c560 (ordre Bestätigung) a le OUI de M3 (8knc, myx7). Le OUI de M3 sur 160000 est SUSPENDU (k434, BLOQUE shjg) : R-x5 est à refaire selon M3.paie shjg point 3, après le hotfix (2). Une date de forme AAAA-MM-JJ impossible est convertie vers la date valide qui se trie au même endroit : jour 00 → 01 ; jour > fin → dernier jour ; mois 00 → 01-01 ; mois > 12 → 12-31. Une valeur sans forme de date vaut null. Ensuite v := coalesce(von, bis) et b := coalesce(bis, v), avec les deux côtés jugés. Plus d'exception « deux illisibles ». Les bancs de shjg sont à reprendre.
    - Lecture prod 22:39Z : 9 absences en vigueur, 0 date illisible.
    - Avant l'allumage : R9 staging avec les empreintes brut/versé, catégories AZK et krankKetten ; l'avertissement au rechargement ; la carte CTRL. La garde cf82 doit être AN d'abord.
    - Le train part de e27d61b295 ou plus récent. c-eventlog = 112 à la fusion avec 140000.
@@ -143,8 +143,8 @@ Chaque fenêtre est créée avec `create_session`, avec le dépôt et un prompt 
 
 | adresse | rôle | reprise |
 |---|---|---|
-| M6.ctrl | contrôleur, 2e méthode : cartes prod-attendu, CONFORME/À REPRENDRE, banc audit-* + design, `travail/M4/controle/SUIVI.md` | lire SUIVI.md (fin) + `journal-allumage/` ; refaire les cartes lotZB et lotMZ sur 958 516c |
-| M6.lohn | développeur LOHN (paie/Lohn, SQL + app), sans accès au bus | branches m6/lohn-zug-naechster-1118 (6e56646971), m6/lohn-sakra-zb-korrektur-1118 (6b77af3f24), m6/lohn-sakra-zb-ma-id-1118 (8ccc0fea61) ; à faire : hotfix (2), puis R-x5 shjg (4) |
+| M6.ctrl | contrôleur, 2e méthode : cartes prod-attendu, CONFORME/À REPRENDRE, banc audit-* + design, `travail/M4/controle/SUIVI.md` | lire SUIVI.md (fin) + `journal-allumage/` ; cartes lotZB-1954-01 (e6096ae1f2c8) et lotMZ-1954-01 (010d8637276a) déjà faites sur 958 ; Übergabe CTRL : travail/M6.ctrl/UEBERGABE-NOUVEAU-COMPTE.md (b97f694180), script carte travail/M6.ctrl/outils/carte.sh |
+| M6.lohn | développeur LOHN (paie/Lohn, SQL + app), sans accès au bus | Übergabe LOHN : docs/UEBERGABE-LOHN-NOUVEAU-COMPTE.md sur m6/lohn-zug-naechster-1118 (644dc2c895). Branches : zug-naechster (shjg en 92d9be5c43, 160000 md5 cf0c6220049a, banc 9/9, voisins + p015 À REJOUER, RENDU pas envoyé) ; zb-schreiben-hotfix 7021d7f176 (150400 md5 ffaa87ad84ea, clé lohn:zb_fremd_schreiben_1118 AUS, banc 7/7, voisins À JOUER, RENDU pas envoyé) ; sakra-zb-korrektur 6b77af3f24 ; sakra-zb-ma-id 8ccc0fea61. c-eventlog 111 sur chaque branche → 112 à l'union |
 | M6.asm-41-42 | assembleur des hotfix (hf/…) : cherry-pick, banc en 2 tranches, poussée asm/hf-…-candN | dernière : asm/hf-1129l-cand1 = e27d61b295 |
 | M6.diag | diagnostic et tickets d'écran | ticket fuhrpark-pdf (pied de PDF + protokollAnsicht) |
 | Projektierung | module Projektierung (fenêtre conception/code) | ne pas archiver sans ordre ; 2 cas limites non vus sur un vrai plan (voie sans km, ordre Richtungsgleis) |
@@ -158,3 +158,23 @@ Mets à jour `annuaire/M6.md` avec les nouvelles sessions.
 - Le prod-apres.json oublié a bloqué la cmp de CTRL : toujours pousser prod-apres.json + journal.txt.
 - Un rouge de chrono sous charge (team-chat-geste) se tranche en le rejouant seul sur l'ancienne ET la nouvelle tête, puis en informant CTRL.
 - Un message de bus raté (dfga) : lire toute la boîte à chaque passe.
+
+## 8. PLAN DE TRAVAIL (à reprendre tel quel)
+
+- **Source unique** : `travail/M4/plan/suivi/ETAPES.json`, mis à jour à 23:06Z (185 étapes : FAIT 120, EN_COURS 38, A_FAIRE 26, ROUGE 0). Vue lisible : `travail/M4/plan/suivi/SUIVI-MAITRE.md`, régénérée.
+- **Contrôleur** (depuis la racine du bus) : `node outils/m4/suivi.mjs check | suivant | fait <id> <preuve> <contrôle> | md`. Il refuse un FAIT sans heure, preuve et contrôle, ainsi qu'une étape lancée avant ses prérequis. M6 est le SEUL à marquer FAIT.
+- **Page du propriétaire** (sur l'ancien compte : https://claude.ai/artifact/K7h6Zwbe2QXU9bM78mn8nr, à jour au 18.11 23:06Z) : `python3 -I travail/M4/plan/suivi/page.py travail/M4/plan/suivi/ETAPES.json <sortie.html>`. Publie-la comme TA page (Artifact) dans le nouveau compte et donne le lien au propriétaire. Republie-la à chaque changement.
+- **Phase « Journée 18.11 »** (J18-*) : c'est l'état réel d'aujourd'hui (§ 4). Les étapes ouvertes, par priorité :
+  1. J18-ZB-PROD (bloqué par la permission) ;
+  2. J18-ZB-SCHREIBEN-HF (LOHN) ;
+  3. J18-MZ-PROD (bloqué par la permission) ;
+  4. J18-ANTRAEGE (LOHN, R-x5 shjg) ;
+  5. J18-MAID ;
+  6. J18-JOSAN-PDF ;
+  7. J18-LNMARKE-SURV ;
+  8. J18-UEBERGABE.
+- **À REVÉRIFIER en premier** : les anciennes étapes EN_COURS des phases HF3, HF, Train 44 et Nuit 17.11. Ce sont HF3.b, HF4, HF5, HF6*, HF8, HF9, HF13b, HF22, HF-CMD, HF-LAGE, T44.*, PJ1, SURV-*, POSE-1129B, PAIE4-RESTE, PAIE4-B4-PAUSE-D6 et MA-CLES. Elles n'ont pas été remises à jour depuis le 18.11 à 03:53Z. Une bonne partie est probablement déjà dans 1129g–1129l en prod.
+  - Contrôle chacune contre le code en prod (e27d61b295) et la carte (958 516c).
+  - Marque FAIT, avec la preuve, celles qui le sont.
+  - Laisse les autres EN_COURS.
+  - Ne marque jamais FAIT sans preuve.
