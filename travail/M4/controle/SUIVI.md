@@ -2412,3 +2412,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
  B05 chat:teamchat_id_drossel → 953 md5 9af1d87d8a4c
  B06 zeitbefund:zf06_restrisiken → 954 md5 7b6ae74b50ff
 - 05:36Z · feiertag_arbeitsort : 0 chantier Land ≠ HE en prod (M6, lecture SQL). Carte C07 après B06 : prod-attendu-lotC-0537-07-feiertag-CTRL.json 955 md5 a89f566f98cb. Attend OUI écrit M5.
+- 05:41Z · DIAG 3bdc2c5c8b (fiche MA Sakra : Zeiterfassung écrasée à 28 px, pastilles anwesend/abwesend 49 px) : CONFORME. Sur f42b, 1 commit DIAG, 0 trailer, 0 clé, CSS seul (stil.js +13). Banc Chromium : rouge 3/3 sans le CSS, vert avec ; maDesign2 70 fichiers 259 verts. Remarque : 2 sélecteurs (.mx-sd-r wrap, boutons .mx-pres) ne sont pas sous .mx-sh-b, mais le bloc mitarbeiter-sakra-team n'existe en .maapp que dans Plan.jsx : effet limité à ce bloc. OK pour hf/1129d = f42b + a3ba + 3bdc, deploy si R9 PASS (390 Sakra + vitesse).
