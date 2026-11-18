@@ -2262,3 +2262,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - PROJ eslint central c31357e671 (5 commits, 219 fichiers, 44 sources dont App.jsx et lohn) : PAS dans 1129c. Ce n'est pas un correctif, c'est de l'hygiène sur toute l'app. Sur une ligne hotfix, le risque est trop grand pour aucun gain en prod. Il ira dans un train à part, après la pose de 1129c, avec un global complet + une passe App.jsx.
 
 - 01:36Z · M6 a ordonné l'eslint PROJ dans 1129c. Je ne bloque pas, à 2 conditions : (1) l'eslint passe en DERNIER dans cand2 (après ma-b), pour pouvoir le retirer seul ; (2) verdict sur le global complet + une passe App.jsx, et tout rouge neuf lié à un fichier eslint → retiré. DIAG hf2b e62c9597af + d014aa14b8 : un banc seul, 0 trailer, je le joue sur cand2. Global 1b38 : moitié 1 finit vers 02:00Z, moitié 2 vers 03:35Z.
+
+- 01:36Z · Décision M6 : l eslint PROJ sort de 1129c (ASM l a retiré). Il aura son propre train juste après 1129c, avec un global complet + une passe App.jsx. cand2 1129c = 6008, 36c0, e868, hf2b e62c+d014, e7ee, ma-b (21), puis la chaîne.
