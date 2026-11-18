@@ -2724,9 +2724,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-18T02:46:15Z",
+   "preuve": "10 étapes 02:36-02:45Z, cartes 905-915 IDENTIQUE CTRL ; z-sa false tout du long",
    "prevu": "",
    "attendu": "",
    "type": "etape",

@@ -1,0 +1,7 @@
+HF1129B-LOT1 prod — M6 — 18.11.2026
+Clés : ma:nav_grossziel, fehler:klartext_breit, verwaltung:schulung_datum_pflicht = an
+R9 staging 1b38 : nav PASS 1280/390 ; klartext pas d effet visuel, banc i1 vert ; schulung écrans PASS 1280/390 (règle non jouée faute de fiche sans date → relevé après)
+OK écrit CTRL 02:39Z
+Allumage : 2026-11-18T02:46:00Z
+Carte : 918 · md5 1c5522699225 · sha256 38053a6300a5 = attendu CTRL IDENTIQUE
+err24 +15 : à venir
