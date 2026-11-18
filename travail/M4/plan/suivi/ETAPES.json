@@ -2056,7 +2056,7 @@
    "id": "T44.7",
    "phase": "Train 44",
    "quoi": "APPCONFIG-SANS-SESSION : plus de GET app_config sans session (401)",
-   "qui": "ASM",
+   "qui": "M6.socle-reseau",
    "controle": "CTRL",
    "apres": [],
    "etat": "EN_COURS",
@@ -2065,7 +2065,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Cueilli sur asm/train-44 @fd99c35398 (ASM ahkg)"
+   "note": "Cueilli sur asm/train-44 @fd99c35398 (ASM ahkg) | 23:45Z parallèle : réattribué à M6.socle-reseau"
   },
   {
    "id": "T44.8",
@@ -2086,7 +2086,7 @@
    "id": "T44.9",
    "phase": "Train 44",
    "quoi": "Écran mort MQ_PROFIL : chercher toutes les zones jamais affichées ; refaire P60, P64, FZ-08, FZ-09, P57 A, I5 dans le vrai écran",
-   "qui": "DIAG",
+   "qui": "M6.nav37",
    "controle": "CTRL",
    "apres": [],
    "etat": "EN_COURS",
@@ -2095,7 +2095,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Liste DIAG MQ-PROFIL-PORTAGE.md ; 3 points DÉCIDÉS ; portage par M3.ma-a (ordre P57 A → P60a → P64/FZ-08 → FZ-09 → P60b après R9)"
+   "note": "Liste DIAG MQ-PROFIL-PORTAGE.md ; 3 points DÉCIDÉS ; portage par M3.ma-a (ordre P57 A → P60a → P64/FZ-08 → FZ-09 → P60b après R9) | 23:45Z parallèle : réattribué à M6.nav37 (libère DIAG)"
   },
   {
    "id": "T44.10",
@@ -2116,7 +2116,7 @@
    "id": "T44.11",
    "phase": "Train 44",
    "quoi": "~30 clés livrées encore éteintes après V6 (liste A.3) + kv.spiegel_fehler_alarm, planung:archivierte_woche_gesperrt, ln:sakra_aendern (+ écran P94)",
-   "qui": "CTRL",
+   "qui": "M6.datencenter (1re passe) + CTRL",
    "controle": "CTRL",
    "apres": [
     "V6.i"
@@ -2127,37 +2127,37 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Prod 17.11 : V1 15:21Z, VA 15:45Z, VB 15:49Z, C1+C2+V2a 16:09Z (884). Coupées : ui:responsive_gesamt 15:52Z (propriétaire), fuhrpark:bedarf_glocke 16:42Z (ping-pong, correctif cdad). En attente : HF13/HF14/HF16 (R9), paie (R9 LOHN + M5), notify.ohne_recht_nur_eigene, teamchat_id_drossel."
+   "note": "Prod 17.11 : V1 15:21Z, VA 15:45Z, VB 15:49Z, C1+C2+V2a 16:09Z (884). Coupées : ui:responsive_gesamt 15:52Z (propriétaire), fuhrpark:bedarf_glocke 16:42Z (ping-pong, correctif cdad). En attente : HF13/HF14/HF16 (R9), paie (R9 LOHN + M5), notify.ohne_recht_nur_eigene, teamchat_id_drossel. | 23:45Z parallèle : 1re passe M6.datencenter (CLES-ETEINTES-T44-1119.md)"
   },
   {
    "id": "T44.12",
    "phase": "Train 44",
    "quoi": "L3 waechter, part ménage P74, P12 lohnabrechnungen",
-   "qui": "lot 44",
+   "qui": "M6.a11y-tuto",
    "controle": "CTRL",
    "apres": [],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
    "preuve": "",
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": " | 23:45Z parallèle : M6.a11y-tuto, branche m6/t44-l3-p74-p12-1119"
   },
   {
    "id": "T44.13",
    "phase": "Train 44",
    "quoi": "Liste des 21 gestes pour le propriétaire (qui, quoi, comment, retour)",
-   "qui": "M6",
+   "qui": "M6.rappels",
    "controle": "CTRL",
    "apres": [],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
    "preuve": "",
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": " | 23:45Z parallèle : M6.rappels écrit GESTES-PROPRIETAIRE-1119.md"
   },
   {
    "id": "T44.14",
@@ -2178,7 +2178,7 @@
    "id": "T44.15",
    "phase": "Train 44",
    "quoi": "Banc qcm-f8 ③ ROUGE sur le gel 43 (« aucun script n'écrit de sauvegarde de prod dans l'arbre ») : DIAG trouve le script visé et répare ; même chose pour v10.loi ③c (rouge sur le gel)",
-   "qui": "DIAG",
+   "qui": "M6.asm-40",
    "controle": "CTRL",
    "apres": [],
    "etat": "EN_COURS",
@@ -2187,7 +2187,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "DIAG @a8de1be78c CTRL CONFORME (fqlc) ; cueillette ASM demandée ; eventlog-direkt-garde en cours (DIAG)"
+   "note": "DIAG @a8de1be78c CTRL CONFORME (fqlc) ; cueillette ASM demandée ; eventlog-direkt-garde en cours (DIAG) | 23:45Z parallèle : réattribué à M6.asm-40, avec DETTE-SEITENABD et DETTE-LIENS5"
   },
   {
    "id": "T44.16",
@@ -2539,7 +2539,7 @@
    "id": "DETTE-LIENS5",
    "phase": "Nuit 17.11",
    "quoi": "Banc liens-format ⑤ rouge (NOMS-3g 165057080d) : dette nommée, sans code d app ; ligne de classement M5/DIAG à poser dans hf/1129c",
-   "qui": "ASM",
+   "qui": "M6.asm-40",
    "controle": "CTRL"
   },
   {
@@ -2554,7 +2554,7 @@
    "id": "DETTE-SEITENABD",
    "phase": "Nuit 17.11",
    "quoi": "Banc seiten-abdeckung rouge depuis hf/1127 (en prod) : registre de l écran couverture Master non dérivé ; aucune donnée touchée ; remède ERZEUGEN=1 dans la chaîne de hf/1129c",
-   "qui": "ASM",
+   "qui": "M6.asm-40",
    "controle": "CTRL"
   },
   {
@@ -2565,11 +2565,11 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "",
+   "note": " | 23:45Z parallèle : réattribué à M6.hors-ligne",
    "id": "DETTE-P90-RPC",
    "phase": "Nuit 17.11",
    "quoi": "R9 P90 échec : renommage MA en équipe (RPC mitarbeiter_umbenennen, md5 f554d280 identique staging/prod) ne renomme pas la cellule plan:week, wa_ohne ne suit pas, state:wa copié non déplacé ; défaut déjà en prod, pas une régression hf/1129 ; DIAG diagnostique et corrige en 1129c/d avec banc",
-   "qui": "DIAG",
+   "qui": "M6.hors-ligne",
    "controle": "CTRL"
   },
   {
@@ -3042,7 +3042,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Demandé à CTRL 23:32Z (esuz). Ordre du propriétaire 19.11 00:42 Berlin : 44 et 45 en production, après le hotfix Zeitbefunde.",
+   "note": "Demandé à CTRL 23:32Z (esuz). Ordre du propriétaire 19.11 00:42 Berlin : 44 et 45 en production, après le hotfix Zeitbefunde. | 23:45Z parallèle : 1re méthode M6.verlauf (INVENTAIRE-T44-T45-1119.md), 2e méthode CTRL",
    "id": "T44.P1",
    "phase": "Train 44",
    "quoi": "Inventaire CTRL : chaque T44.x = DÉJÀ EN PROD (preuve sha/clé) / PARTIEL / PAS FAIT, contre e27d61b295 et carte 958 516c6ad99518 (demande esuz)",
@@ -3070,13 +3070,13 @@
    "apres": [
     "T44.P2"
    ],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
    "preuve": "",
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "",
+   "note": " | 23:45Z parallèle : ASM commence asm/t44-cand1 SANS attendre l'inventaire : cf82 (mois clos) + c560 (c5608f7868, 09931d76b8) + M3.css b0932ff497 sans PNG ; c-eventlog 112 ; le reste en cand2",
    "id": "T44.P3",
    "phase": "Train 44",
    "quoi": "Assemblage asm/t44-cand1 depuis e27d61b295 (ou tête prod du moment) : cherry-pick, PNG 0, 0 trailer, banc 2 tranches (audit-* + design + lots)",
