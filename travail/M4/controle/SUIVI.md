@@ -2655,3 +2655,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
    (b) un MA non-Sakra planifié dans la même case voit lui aussi les minutes des collègues de la case (comme l'écran Team).
    CONDITION D'IDENTITÉ : la migration 150000 a été RÉÉCRITE entre e3e1 et e8d0. M6 doit confirmer qu'elle n'a été posée NULLE PART (staging ni prod). Si elle a été posée, il faut une migration neuve, comme pour 140000.
    Pour allumer : R9 au staging (M3 rown 3), avec MA A sans les textes de MA B, MA A avec les siens entiers, les écrans lohn, dispo et büro identiques AN/AUS, la Meldung Sakra identique, les 3 chemins (eigen_lesen, eigen_viele_lesen, GET direct), la VITESSE et err24. Puis pg_get_functiondef relue après la pose, et OUI de M3.paie (sans BLOQUE). Puis carte neuve.
+- 13:33Z · LM-01 +5 (M6, LOTLM-journal.txt) : carte 957 stable ; err24 0 sur 0,15 h. Vitesse accueil 0,320 s contre 0,266 s, soit +20 % : c'est À LA LIMITE, mais pas au-dessus (la règle est ≤ 20 %). Remesure sur 11 mesures : 0,318 s.
+   CTRL TRANCHE : la clé RESTE AN, pour trois raisons :
+   - l'accueil et le bundle sont des fichiers statiques qui ne lisent pas la clé ;
+   - la vitesse propre à la clé est prouvée à l'écran au staging (0 % à 1280, +16 % à 390) ;
+   - la base de l'accueil monte depuis midi sans aucune clé neuve (0,20 s à 1129i, puis 0,21 s, 0,23 s, 0,266 s).
+   La mesure par curl de l'accueil ne juge pas une clé de données : c'est noté pour la suite. Remesure demandée à +30 min ; si l'accueil dépasse 0,35 s, le signaler à DIAG comme une question de réseau ou d'hébergement, pas de clé.
+   Correction : mon message à M6 sur zeitbefunde est de 13:32Z, pas de 13:33Z.
