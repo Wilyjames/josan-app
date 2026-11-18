@@ -146,6 +146,10 @@ export const ERLAUBTE_PREFIXE = [
   "josan:zwillingBlase", "josan.push.handy.spaeter", // train 23 (06.11.2026) : localStorage de CET appareil — la bulle du Zwilling (hotfix-schicht, modules/einsatzsteuerung/zwillingBlase.js) et le « plus tard » de l'invitation push (rappels-push, modules/notifications/pushAbdeckung.js)
   // 11.11.2026 · zéro rouge (banc praefixliste) — deux clés écrites par l'app que la liste ne connaissait pas ; vérifiées avant d'être admises :
   "kf-ordnung:",   // localStorage de CET appareil : le dernier choix Tag / KW / Monat d'une liste Kraftstoff (modules/kraftstoff/ordnungMerken.js), valeur normalisée par zeitEinheit, aucune donnée de personne
+  // 18.11.2026 (FA Telefon, hf/1129b2) : localStorage de CET appareil — le téléphone de l'Abschnitt 1 tapé une fois, une clé
+  //  par compte (« pj:fa1:telefon:<adresse> », modules/projektierung/faTelefon.js), jamais sans compte ; sans ce préfixe la
+  //  Diagnose le dénonçait « außerhalb des Schemas » et proposait de le renommer, c'est-à-dire de le perdre.
+  "pj:fa1:telefon:",
   "team:entwurf:", // sessionStorage : le brouillon d'un fil de Team (modules/maTeamB1/teamEntwurf.js ENTWURF_PRAEFIX), vit le temps de l'onglet, effacé à l'envoi, rien en Nur-Ansicht — même nature que « josan:entwurf: »
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */

@@ -275,6 +275,12 @@ const DYNAMISCHE_STELLEN = [
   //  reçoivent SEULEMENT les quatre constantes du même fichier (SPAETER_KEY, SPAETER_N_KEY,
   //  TAG_KEY, VERWEIGERT_KEY), toutes sous « josan.push.einladung. », admis (sammler.js) — lu, sain.
   "modules/notifications/einladungRhythmus.js  k",
+  // 18.11.2026 (FA Telefon, hf/1129b2) : `telefonGemerkt` / `telefonMerken` lisent, posent et retirent
+  //  `k = schluessel(email)`, qui vaut « pj:fa1:telefon:<adresse du compte en minuscules> » — le téléphone de
+  //  l'Abschnitt 1 que la personne a tapé une fois, sur CET appareil. Sans adresse de compte valide `k` est
+  //  null et rien n'est lu ni écrit (pas de clé d'appareil). Préfixe « pj:fa1:telefon: » admis le même jour
+  //  (sammler.js). Valeur : un numéro de téléphone, contrôlé par telefonOk — lu, sain.
+  "modules/projektierung/faTelefon.js  k",
   // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
   //  transmettent la clé de leur appelant (auftraege.js / aufschub.js : « josan:assistent:auftraege »,
   //  AUFSCHUB_KEY) ; `kontoSchluessel(key, id)` et `lk` valent « <cette clé>@konto:<id> », SEULEMENT pour
