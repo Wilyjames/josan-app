@@ -80,6 +80,10 @@ describe("hotfix 15.11 · A1 — les fragments d'un fil se lisent en un aller", 
 
   it("④ correction et retrait : seul le fragment qui porte la bulle est relu", async () => {
     const jetzt = new Date("2026-11-15T08:05:00.000Z");
+    // 18.11.2026 : la porte juge « archiviert » le fil de la semaine à l'horloge RÉELLE (konvArchiviert(konvId, undefined)) ;
+    // depuis la fin de la semaine du 15.11 la correction était refusée (« archiviert »). L'horloge est figée à `jetzt`.
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(jetzt);
+    try {
     st.daten.set(K(fil(15)), { messages: [bulle("meine", [], ICH)] });
     const b = await repo.nachrichtBearbeiten(konv, "meine", { text: "korrigiert", michId: ICH, jetzt });
     expect(b && b.msg && b.msg.text).toBe("korrigiert");
@@ -92,6 +96,7 @@ describe("hotfix 15.11 · A1 — les fragments d'un fil se lisent en un aller", 
     // une bulle inconnue : aucune relecture unitaire, le refus d'avant
     await repo.nachrichtBearbeiten(konv, "gibt-es-nicht", { text: "x", michId: ICH, jetzt }).catch(() => null);
     expect(konvGets()).toEqual([]);
+    } finally { vi.useRealTimers(); }
   });
 
   it("⑤ la lecture groupée tombe : repli clé par clé, même résultat", async () => {

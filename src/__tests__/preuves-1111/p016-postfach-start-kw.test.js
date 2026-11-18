@@ -29,12 +29,16 @@
 //    useState(props.baustelleKey || postfachStartKey(baustellen, new Date()) || "")
 //  (+ l'import à côté de postfachGeordnet). Une ligne remplacée, aucune insérée.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import * as ordnung from "../../modules/dateien/postfachOrdnung.js";
 import { postfachBaustellen } from "../../modules/dateien/logic.js";
 import { demoData } from "../../lib/demoData.js";
 
+// 18.11.2026 : demoData() bâtit ses semaines autour d'AUJOURD'HUI ; l'horloge est figée au 11.11.2026 (le jour du
+// parcours) le temps de la bâtir, sinon les semaines glissent (rouge depuis le 16.11 : 23.11 au lieu de 16.11).
+vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-11T09:00:00.000Z"));
 const D = demoData();   // trois semaines inventées : 02.11, 09.11, 16.11.2026
+vi.useRealTimers();
 const ALT = JSON.parse(JSON.stringify(D.weeks[0]));   // + une semaine de juillet, la plus ancienne
 ALT.tag = "13.07-19.07.26"; ALT.monday = "2026-07-12T22:00:00.000Z";
 const WEEKS = [ALT, ...D.weeks];

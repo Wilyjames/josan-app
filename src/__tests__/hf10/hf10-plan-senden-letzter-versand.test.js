@@ -51,8 +51,9 @@ describe("HF10 · la ligne « Plan senden » dit quand le dernier envoi est part
   it("la ligne le montre, bouton ou non — et rien d'autre ne bouge", () => {
     expect(KNOPF).toContain('{letzter && <span className="fns" data-testid="plan-senden-letzter">{tt("Zuletzt gesendet")}: {versandWort(letzter)}</span>}');
     expect(KNOPF).toMatch(/const letzter = letzterVersand\(week, waState\);/);
-    expect(KNOPF).toContain('{n > 0 && <button className="linkbtn" onClick={() => {');
+    // 17.11 (t44a P38/P39, ÉTEINT) : le bouton porte un title conditionnel (sendenHinweisAn) avant onClick ; le reste est le même.
+    expect(KNOPF).toContain('{n > 0 && <button className="linkbtn" {...(sendenHinweisAn() ? { title: tt("Planen ist still — senden ist dein Klick") } : {})} onClick={() => {');
     expect(KNOPF).toContain(': tt("Alle Eingeplanten haben den Plan erhalten")}</span>');
-    expect(KNOPF.split("\n").length - 1).toBe(117);
+    expect(KNOPF.split("\n").length - 1).toBe(157);   // 117 → 157 : t44a P38/P39 (17.11), en-tête et hint ÉTEINT
   });
 });
