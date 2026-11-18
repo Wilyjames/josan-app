@@ -42,6 +42,8 @@ const FAELLE = {
   "T5 Urlaub Okt ohne id : genehmigt neu": [[], [{ ...U_OKT("genehmigt"), id: undefined }]],
   "T5 Urlaub Okt ohne id : genehmigt entfernt": [[{ ...U_OKT("genehmigt"), id: undefined }], []],
   "T1 Urlaub Okt : schon im Papierkorb, Kommentar": [[U_OKT("genehmigt", { deletedAt: DEL })], [U_OKT("genehmigt", { deletedAt: DEL, kommentar: "erfunden" })]],
+  // M3.paie (R-x3) : déjà à la corbeille, ses dates déplacées dans le mois clos — il ne compte pas pour la paie : passe
+  "R-x3 Urlaub Nov im Papierkorb : Daten nach Oktober verschoben": [[U_NOV("genehmigt", { deletedAt: DEL })], [{ ...U_NOV("genehmigt", { deletedAt: DEL }), von: "2026-10-19", bis: "2026-10-20" }]],
   "T3 Urlaub Okt eingereicht : Datei angehängt": [[U_OKT("eingereicht")], [U_OKT("eingereicht", { fileId: "f-erfunden-2" })]],
   "T5 Urlaub Okt ohne id : identisch neu geschrieben": [[{ ...U_OKT("genehmigt"), id: undefined }], [{ ...U_OKT("genehmigt"), id: undefined }]],
   "Urlaub Okt : genehmigt, null statt fehlend (art: null)": [[U_OKT("genehmigt")], [U_OKT("genehmigt", { art: null })]],
