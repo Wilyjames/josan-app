@@ -2775,7 +2775,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "00:30Z : Smart vérifié : 19/20 clés allumées en prod, seule smart.kein_modell éteinte (arrêt d urgence de l IA, doit rester éteinte). Banc R9 staging prêt (r9/tour.cjs, welle.sh, vergleich.cjs) : essai admin 1280 = 91 écrans, 390 = 136 écrans, MA 390 = 11 écrans, 0 débordement, 0 erreur. Portes C15 prod = staging (e19_01, e21_02, e23 fermées). | 00:53Z : inventaire travail/M6/INVENTAIRE-CLES-1119.md (973 lues, 56 éteintes, 34 candidates). PROD : vague A 9 clés 00:41Z (968 f009), B 8 clés 00:47Z (976 364e), C1 5 clés 00:53Z (981 370e), chacune après R9 staging PASS, cmp IDENTIQUE, err24 0, +5 accueil 0,205/0,164 s. En cours : D2 abwesenheit:kollision_zukunft_abgelehnt. Restent éteintes (décision) : ui:responsive_gesamt (retour urgent propriétaire 17.11), verlauf:ganz, refusées, smart.kein_modell, perf:datei_ansicht_merken (défaut pièce de groupe), geld_sicht.material/vorschuss/doku (retirent des droits), paie (ordre M3), schreib_zeile.eventlog. Préparés : fuhrpark:bedarf_glocke (rappels 718h), plan:schreiben_eine_lesung (perf 7jqd), notify.ohne_recht_nur_eigene (Edge à vérifier). | 01:03Z : D2 abwesenheit:kollision_zukunft_abgelehnt 00:57Z (982 21e2) ; notify.ohne_recht_nur_eigene=ein 00:58Z (983 bec1 ; Edge servie porte le code ; 0 compte Dispo actif sans droit). TOTAL 24 clés allumées cette nuit, chacune R9 staging PASS, cmp IDENTIQUE, err24 0, +5 OK. Restent : plan:schreiben_eine_lesung (perf), fuhrpark:bedarf_glocke (rappels), clés en livraison (hf/1129m, ZB, T45), paie (après ZB).",
+   "note": "00:30Z : Smart vérifié : 19/20 clés allumées en prod, seule smart.kein_modell éteinte (arrêt d urgence de l IA, doit rester éteinte). Banc R9 staging prêt (r9/tour.cjs, welle.sh, vergleich.cjs) : essai admin 1280 = 91 écrans, 390 = 136 écrans, MA 390 = 11 écrans, 0 débordement, 0 erreur. Portes C15 prod = staging (e19_01, e21_02, e23 fermées). | 00:53Z : inventaire travail/M6/INVENTAIRE-CLES-1119.md (973 lues, 56 éteintes, 34 candidates). PROD : vague A 9 clés 00:41Z (968 f009), B 8 clés 00:47Z (976 364e), C1 5 clés 00:53Z (981 370e), chacune après R9 staging PASS, cmp IDENTIQUE, err24 0, +5 accueil 0,205/0,164 s. En cours : D2 abwesenheit:kollision_zukunft_abgelehnt. Restent éteintes (décision) : ui:responsive_gesamt (retour urgent propriétaire 17.11), verlauf:ganz, refusées, smart.kein_modell, perf:datei_ansicht_merken (défaut pièce de groupe), geld_sicht.material/vorschuss/doku (retirent des droits), paie (ordre M3), schreib_zeile.eventlog. Préparés : fuhrpark:bedarf_glocke (rappels 718h), plan:schreiben_eine_lesung (perf 7jqd), notify.ohne_recht_nur_eigene (Edge à vérifier). | 01:03Z : D2 abwesenheit:kollision_zukunft_abgelehnt 00:57Z (982 21e2) ; notify.ohne_recht_nur_eigene=ein 00:58Z (983 bec1 ; Edge servie porte le code ; 0 compte Dispo actif sans droit). TOTAL 24 clés allumées cette nuit, chacune R9 staging PASS, cmp IDENTIQUE, err24 0, +5 OK. Restent : plan:schreiben_eine_lesung (perf), fuhrpark:bedarf_glocke (rappels), clés en livraison (hf/1129m, ZB, T45), paie (après ZB). | 01:22Z : fuhrpark:bedarf_glocke an 01:09Z (comptage prod : 99 cloches ouvertes sur 22 ids KW47, 11–12 besoins vus, 0 émetteur non autorisé ; suivi +12 min : 0 neuve, 0 retirée) ; hotfix : 3 clés neuves + protokoll_josan_formular. Carte 987 a1a93d9d4a46. Réserves CTRL kxb3 : C1 390 admin rejoué (en cours) ; D2 : les 2 écrans « en plus » côté AN sont 2 fils de chat apparus au menu, pas un manque. plan:schreiben_eine_lesung : RESTE ÉTEINTE (risque de perte KV-seul, perf msjd écrit le correctif).",
    "id": "ALLUMER-TOUT-1119",
    "phase": "Nuit 19.11",
    "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
@@ -2963,7 +2963,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Relayé à LOHN 22:55Z (branche m6/lohn-zb-schreiben-hotfix-1118 depuis 6b77af3f24, migration après 150300). Lecture prod 22:54Z : abrechnung_ohne_sid=an ; t: 0/826 ; écarts nom/clé 0 ; maId 2. Ensuite CTRL, M3.paie, OUI M3, staging + R9, carte. | 23:06Z : LOHN 7021d7f176 (150400 md5 ffaa87ad84ea, clé lohn:zb_fremd_schreiben_1118 AUS), banc 7/7 ; voisins à jouer, RENDU à envoyer. | 23:12Z : LOHN recréé dans le nouveau compte (session_01CJuqporb5AHzcWKuKTKuUK), priorité 1 = voisins puis RENDU. | 23:32Z RENDU LOHN 7021d7f176 (150400 ffaa87ad84ea vérifié M6, 0 trailer) : banc 7/7, voisins 1153/1153. 23:34:00Z transmis à CTRL, M3.paie, M3 pour jugement. | 23:49:09Z : CTRL 8aah À REPRENDRE (la Meldung réelle d'un Sakra est refusée : person/ort de la ligne du plan) ; OUI M3 vles et M3.paie k4wh pour 7021 seulement ; relayé à LOHN, commit neuf attendu. Pose : 150000→150100→150200→150400, puis les 2 clés AN dans la même minute ; abrechnung_nur_lohn = an. | 23:52:22Z : DÉCISION M6 quellen.ist ∈ Meldung (évite une écriture à moitié du Sakra) ; CTRL et M3.paie prévenus | 00:16Z : 150400 @299121b27e BLOQUE M3.paie x30i (ort stocké → istGilt confirme la case d'un collègue) ; M3 duez : remède 1 OBLIGATOIRE (case par le plan, clé AUS lohn:gilt_case_nach_plan_1119, même minute que les 2 clés ZB) + remède 2 ; relayé à LOHN 00:16Z ; lecture prod demandée (M6.hors-ligne g4ii).",
+   "note": "Relayé à LOHN 22:55Z (branche m6/lohn-zb-schreiben-hotfix-1118 depuis 6b77af3f24, migration après 150300). Lecture prod 22:54Z : abrechnung_ohne_sid=an ; t: 0/826 ; écarts nom/clé 0 ; maId 2. Ensuite CTRL, M3.paie, OUI M3, staging + R9, carte. | 23:06Z : LOHN 7021d7f176 (150400 md5 ffaa87ad84ea, clé lohn:zb_fremd_schreiben_1118 AUS), banc 7/7 ; voisins à jouer, RENDU à envoyer. | 23:12Z : LOHN recréé dans le nouveau compte (session_01CJuqporb5AHzcWKuKTKuUK), priorité 1 = voisins puis RENDU. | 23:32Z RENDU LOHN 7021d7f176 (150400 ffaa87ad84ea vérifié M6, 0 trailer) : banc 7/7, voisins 1153/1153. 23:34:00Z transmis à CTRL, M3.paie, M3 pour jugement. | 23:49:09Z : CTRL 8aah À REPRENDRE (la Meldung réelle d'un Sakra est refusée : person/ort de la ligne du plan) ; OUI M3 vles et M3.paie k4wh pour 7021 seulement ; relayé à LOHN, commit neuf attendu. Pose : 150000→150100→150200→150400, puis les 2 clés AN dans la même minute ; abrechnung_nur_lohn = an. | 23:52:22Z : DÉCISION M6 quellen.ist ∈ Meldung (évite une écriture à moitié du Sakra) ; CTRL et M3.paie prévenus | 00:16Z : 150400 @299121b27e BLOQUE M3.paie x30i (ort stocké → istGilt confirme la case d'un collègue) ; M3 duez : remède 1 OBLIGATOIRE (case par le plan, clé AUS lohn:gilt_case_nach_plan_1119, même minute que les 2 clés ZB) + remède 2 ; relayé à LOHN 00:16Z ; lecture prod demandée (M6.hors-ligne g4ii). | 01:18Z : LOHN f17fb99984 (remède 1 lohn:gilt_case_nach_plan_1119 + remède 2 zbFremd ; 150400 inchangée d9a5303d161a ; bancs 6/6 + 10/10, voisins 0 rouge) → CTRL, M3, M3.paie (zqu2). Allumage des 3 clés après déploiement du bundle (train).",
    "id": "J18-ZB-SCHREIBEN-HF",
    "phase": "Journée 18.11",
    "quoi": "HOTFIX écriture d'équipe zeitbefunde (M3 dfga, risque paie réel par le repli sans sid) : un MA ne change ni person.name, ni maId, ni ort, ni la clé d'une entrée qui n'est pas la sienne ; clé neuve AUS + bancs",
@@ -2978,7 +2978,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "OUI M3 SUSPENDU (k434) : R-x5 à refaire selon M3.paie shjg point 3 (conversion comme la paie, deux côtés, plus d'exception « deux illisibles »), APRÈS J18-ZB-SCHREIBEN-HF. Prod lue 22:39Z : 9 en vigueur, 0 illisible. Avant allumage : R9 (brut/versé, AZK, krankKetten, avertissement), carte, garde cf82 AN d'abord. La POSE prod vient après J18-MZ-PROD (le développement non). | 23:06Z : shjg en 92d9be5c43 (160000 md5 cf0c6220049a, banc 9/9) ; voisins + p015 à rejouer, RENDU à envoyer. c560 : OUI M3 (8knc, myx7). | 23:49:09Z : RENDU LOHN 644dc2c895 (160000 cf0c6220049a, bancs 17/17, voisins 4036/4039, seul rouge audit-knopf hérité) → CTRL, M3.paie, M3. | 00:14Z : 160000 @644dc2c895 BLOQUE M3.paie 7gno (valeur non vide sans forme = texte trié par la paie, 5 cas), M3 nki6 d'accord ; règle texte collate C relayée à LOHN (après 150400). | 00:16Z : CTRL 0jbx À REPRENDRE (3 formes de plus : espace en tête, 0000-01-01, 2026-1-05) ; relayé à LOHN, après 150400.",
+   "note": "OUI M3 SUSPENDU (k434) : R-x5 à refaire selon M3.paie shjg point 3 (conversion comme la paie, deux côtés, plus d'exception « deux illisibles »), APRÈS J18-ZB-SCHREIBEN-HF. Prod lue 22:39Z : 9 en vigueur, 0 illisible. Avant allumage : R9 (brut/versé, AZK, krankKetten, avertissement), carte, garde cf82 AN d'abord. La POSE prod vient après J18-MZ-PROD (le développement non). | 23:06Z : shjg en 92d9be5c43 (160000 md5 cf0c6220049a, banc 9/9) ; voisins + p015 à rejouer, RENDU à envoyer. c560 : OUI M3 (8knc, myx7). | 23:49:09Z : RENDU LOHN 644dc2c895 (160000 cf0c6220049a, bancs 17/17, voisins 4036/4039, seul rouge audit-knopf hérité) → CTRL, M3.paie, M3. | 00:14Z : 160000 @644dc2c895 BLOQUE M3.paie 7gno (valeur non vide sans forme = texte trié par la paie, 5 cas), M3 nki6 d'accord ; règle texte collate C relayée à LOHN (après 150400). | 00:16Z : CTRL 0jbx À REPRENDRE (3 formes de plus : espace en tête, 0000-01-01, 2026-1-05) ; relayé à LOHN, après 150400. | 01:18Z : LOHN 8387322110 (160000 md5 beef9a1de4b8, règle texte + bancs 7gno/0jbx, 18/18) → CTRL, M3, M3.paie (zqu2). Lecture prod 01:19Z : 10 absences genehmigt, 0 date sans forme AAAA-MM-JJ.",
    "id": "J18-ANTRAEGE",
    "phase": "Journée 18.11",
    "quoi": "LOHN train suivant (m6/lohn-zug-naechster-1118, tête 6e56646971) : garde serveur state:antraege (160000, clé lohn:monat_zu_antraege_1118) + ordre Bestätigung (clé bestaetigung:erfassen_nach_conf2_1118)",
@@ -3268,9 +3268,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T01:22:49Z",
+   "preuve": "asm/hf-1129m-cand2 46fca6d284 en prod 01:14Z (index-DIyW0i82.js) ; clés projektierung:lf_abschnitt1 + abschnitt1_unterschrift 01:15Z, chat:glueckwunsch_selbst_1119 01:16Z, fuhrpark:protokoll_josan_formular 01:22Z — travail/M4/pose/logs/HF1129M/",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3279,13 +3279,13 @@
    "phase": "Journée 18.11",
    "quoi": "hf/1129m : Lf Abschnitt 1 (21a22ba7e3, clé projektierung:lf_abschnitt1) + fuhrpark-pdf a1bae575c4 si CONFORME ; staging + R9 390/1280 Betra inventée ; prod ; puis clé sur minute pleine",
    "qui": "ASM puis M6",
-   "controle": "CTRL"
+   "controle": "CTRL xgn3/kxb3 CONFORME ; R9 staging PASS ; cartes cmp IDENTIQUES (987 a1a93d9d4a46) ; err24 0 ; +5 accueil 0,130 s"
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T01:22:49Z",
+   "preuve": "30f62cf9d3 dans hf/1129m, en prod 01:14Z ; clé chat:glueckwunsch_selbst_1119 an 01:16Z : le clic pré-remplit un vœu modifiable parmi 100, n'envoie plus rien",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3294,7 +3294,7 @@
    "phase": "Journée 18.11",
    "quoi": "Hotfix vœu d anniversaire : plus d envoi direct d un texte fixe ; saisie préremplie d un vœu court varié (≥ 12 variantes, 3 propositions), modifiable ; clé chat:glueckwunsch_selbst_1119 ; dans hf/1129m",
    "qui": "M6.a11y-tuto",
-   "controle": "CTRL"
+   "controle": "CTRL xgn3 CONFORME ; R9 staging PASS ; carte 986 6659 cmp IDENTIQUE ; err24 0"
   }
  ]
 }

@@ -1,0 +1,13 @@
+01:16:31Z vague F : {"fuhrpark:protokoll_josan_formular":"an"}
+avant: [{"v":{"fuhrpark:protokoll_josan_formular":null}}]
+F-AUS  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 1 p90 1
+F-AUS Administrator 1280: écrans 90, débordement 0, erreur-page 0, clic-raté 15, http>=400 0, console 0, ms méd 25 p90 80
+F-AUS-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 32 p90 102
+01:17:54Z AN posé au staging
+F-AN  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 1
+F-AN Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 24 p90 87
+F-AN-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 33 p90 116
+Administrator 1280: AUS n75 ü0 f0 h0 c0 25ms | AN n77 ü0 f0 h0 c0 24ms → PASS
+Administrator 390: AUS n107 ü0 f0 h0 c0 32ms | AN n107 ü0 f0 h0 c0 33ms → PASS
+MA 390: AUS n8 ü0 f0 h0 c0 1ms | AN n8 ü0 f0 h0 c0 0ms → PASS
+01:19:13Z vague F : PASS
