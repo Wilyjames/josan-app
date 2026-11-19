@@ -3175,7 +3175,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": " | 03:10Z : R9 staging ui:ze_team_desktop lancé (vague T44K1) ; bestaetigung:erfassen_nach_conf2_1118 = OUI M3 requis",
+   "note": " | 03:10Z : R9 staging ui:ze_team_desktop lancé (vague T44K1) ; bestaetigung:erfassen_nach_conf2_1118 = OUI M3 requis | 03:21Z ui:ze_team_desktop AN prod (991 ab9c, cmp IDENTIQUE, +5 OK 03:26Z) ; reste bestaetigung:erfassen_nach_conf2_1118 (OUI M3 demandé oczv, R9 scripts diag)",
    "id": "T44.P7",
    "phase": "Train 44",
    "quoi": "Allumage des clés du 44 : une par minute pleine, règle 05:33Z (lecteurs, R9, écriture 2×, vitesse AN/AUS, carte CTRL, err24, +5)",

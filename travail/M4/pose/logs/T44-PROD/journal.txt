@@ -8,3 +8,4 @@ Contrôle navigateur prod (accueil) 1280 et 390 : 0 erreur JS, 0 console, 0 http
 Clés neuves du 44 (AUS en prod) : ui:ze_team_desktop (R9 staging T44K1 PASS ×3 03:11Z) ; bestaetigung:erfassen_nach_conf2_1118 (OUI M3 + R9 requis).
 +5 03:20:02Z : index-CHjzlCE-.js ; accueil méd 0,176 s ; bundle méd 0,239 s ; err24 0,15 h : 0 ; porte MA ZB 58 411 o, méd ≈ 70 ms.
 CLÉ ui:ze_team_desktop = "an" : UPDATE 03:21:00.079Z ; carte 990 d0a9 → 991 ab9c33cb02ed = attendu, CMP IDENTIQUE ; err24 0,1 h : 0. R9 staging T44K1 PASS ×3 (03:11Z).
++5 clé 03:26:05Z : accueil méd 0,120 s, bundle 0,193 s, err24 0, carte 991 ab9c tenue. ui:ze_team_desktop CLOSE.
