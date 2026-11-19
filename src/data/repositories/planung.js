@@ -899,10 +899,10 @@ const _planungRepositoryRoh = {
     const tabellenLesen = tabellenLesenOderGeraet;   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
     const kvProbieren = ohneKv && planSchreibenEineLesungAn() && !_kvOffen.has(tag);   // P122 (lenteur 3.2) : AUS par defaut ; voir planSchreibenEineLesungAn
     let w, ausKv, kvUebergehen = false;   /* a2-droits ① : on ne saute la copie KV QUE si les tables ont vraiment rendu la semaine ; sinon elle est lue comme avant (sans elle, une semaine absente des tables rendrait null et la sauvegarde pourrait l'ecraser) */
-    if (kvProbieren) { w = await tabellenLesen(tag); if (w) { ausKv = null; kvUebergehen = true; } else { ausKv = await kv.readWeek(tag); } }
+    if (kvProbieren) { const [tw, kvKopf] = await Promise.all([tabellenLesen(tag), _elKopf(tag)]); w = tw; if (w && _elRapprochiert(tag, kvKopf)) { ausKv = null; kvUebergehen = true; } else { ausKv = await kv.readWeek(tag); } }   /* P122 v2 (19.11, M6.perf) : la copie KV n'est sautée que si SA tête (sKopf) porte la version déjà rapprochée ; sinon relue et rapprochée comme AUS (fin du fichier) */
     else { [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]); }
     const kvPanne = (ausKv || kvUebergehen) ? null : kvPanneFuer(tag);   /* P122 : une copie KV NON RELUE n'est pas une copie tombee */  if (kvPanne && !w) throw kvPanne; if (kvPanne && !w[GERAETE_KOPIE]) { planAusGeraetVorbei(tag); if (basis) basisMerken(tag, w, { vomServer: !_kvOffen.has(tag) }); return w; } if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).   // F23 : copie KV illisible — les tables seules répondent, sans rapprochement ; ni tables ni KV → jamais « absente »
-    const raus = (w && kvUebergehen) ? w : (w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv);   // P122 : sans copie KV relue, il n'y a rien a rapprocher   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
+    if (w && !kvUebergehen) _elGleichMerken(tag, w, ausKv); const raus = (w && kvUebergehen) ? w : (w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv);   // P122 : sans copie KV relue, il n'y a rien a rapprocher   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
     if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
   },
@@ -1570,7 +1570,7 @@ async function _d9PlanRpc(supabase, args) { const _k0311 = _k0311OhneAenderung(a
 }
 function kvVomServerMerken(tag, data) {
   if (data && data.ok === true && data.kv === "server") {
-    _d9KvServer.add(tag); _kvOffen.delete(tag);
+    _d9KvServer.add(tag); _kvOffen.delete(tag); _elServerMerken(tag, data);   // P122 v2 : la copie que le serveur vient de poser EST la semaine des tables (fin du fichier)
     try { _d9Absicht("plan:week:" + tag); _d9VersionVergessen("plan:week:" + tag); } catch { /* témoin : la relecture suivante prend la version du serveur */ }
   } else if (data && data.ok === true && data.kv === K0311_UNVERAENDERT) _d9KvServer.add(tag); else _d9KvServer.delete(tag);   // KOLLISION 0311 : rien n'est parti, la copie KV n'a rien à suivre
 }
@@ -1895,7 +1895,7 @@ function _d1SchonDeponiert(tag, week) {
 //  allemand) ; relu → l'index du serveur est gardé, les tags neufs à la fin.
 //  Banc : src/data/__tests__/f23b-index-panne-nicht-ueberschreiben.test.js
 // ============================================================
-import { sGetStand } from "../../lib/storage.js";
+import { sGetStand, sKopf as _elSKopf, gelesenVersion as _elGelesenVersion } from "../../lib/storage.js";   // P122 v2 (19.11) : fin du fichier
 function indexPanne(gefallen) {
   const e = new Error(gefallen === "sitzung"
     ? "Das Wochenverzeichnis konnte nicht gelesen werden (Sitzung abgelaufen) — bitte neu anmelden."
@@ -2098,3 +2098,54 @@ export function _hfIndexFlugFuerBank() { _hfIndexFlug = null; } export { _hfInde
 // ------------------------------------------------------------
 export const PLAN_SCHREIBEN_EINE_LESUNG = "plan:schreiben_eine_lesung";
 export function planSchreibenEineLesungAn() { try { return !DEMO && istTeamModus() && _schalterAn(PLAN_SCHREIBEN_EINE_LESUNG) === true; } catch { return false; } }   /* valeur d'allumage « an », comme toute clé read_from (backendFlag.schalterAn) */
+
+// ============================================================
+//  P122 v2 (19.11.2026, M6.perf) — plan:schreiben_eine_lesung NE SAUTE PLUS
+//  UNE COPIE KV QUE PERSONNE N'A RAPPROCHÉE.
+//
+//  LE DÉFAUT (relevé M6.perf 7jqd/rsqq, décision M6 msjd) : sous AN, la
+//  sauvegarde sautait la copie KV dès que les tables rendaient la semaine. Une
+//  écriture partie au KV SEUL (rejeu d'une file hors ligne, poste resté sur un
+//  vieux read_from, outil) et pas encore rapprochée n'était donc pas vue : la
+//  fusion partait des tables sans elle, et le serveur réécrivait ensuite la
+//  copie KV par-dessus — la saisie était perdue. Sous AUS, la relecture de la
+//  copie la rapproche (le KV gagne, tabellenAbgleichen) : rien ne se perd.
+//
+//  LE REMÈDE : la tête de la copie (`sKopf`, quelques octets : sa version) part
+//  AVEC la lecture des tables. La valeur (jusqu'à 81 Ko) n'est sautée que si
+//  cette version est CELLE que l'on sait égale aux tables :
+//   · rendue par le serveur à NOTRE écriture (`kv: "server"`, `kv_version`) :
+//     il vient de copier la semaine des tables dans la même transaction ;
+//   · ou relue lors d'une lecture ordinaire où tables et copie étaient égales.
+//  Toute autre version (quelqu'un a écrit le KV depuis), une tête inconnue
+//  (démo, hors ligne, saisie locale en file, lecture tombée) ou une panne KV
+//  connue → la copie est relue et rapprochée, exactement comme sous AUS.
+//  AUS : rien ne change (aucune tête n'est demandée ; les marques posées ici ne
+//  sont lues que sous AN).
+// ============================================================
+const _elBekannt = new Map();   // tag → { da, v } : la version de la copie KV connue égale aux tables
+function _elKopf(tag) { try { return Promise.resolve(_elSKopf("plan:week:" + tag)).catch(() => null); } catch { return Promise.resolve(null); } }
+function _elRapprochiert(tag, kopf) {
+  if (!kopf || _kvOffen.has(tag)) return false;
+  const m = _elBekannt.get(tag);
+  if (!m) return false;
+  if (kopf.da === false) return m.da === false;
+  return m.da === true && kopf.v != null && m.v === kopf.v;
+}
+function _elServerMerken(tag, data) {
+  if (!planSchreibenEineLesungAn()) { _elBekannt.delete(tag); return; }   // AUS : aucune marque, aucun calcul de plus
+  const v = data && data.kv_version;
+  if (v != null && Number.isFinite(Number(v))) _elBekannt.set(tag, { da: true, v: Number(v) }); else _elBekannt.delete(tag);
+}
+function _elGleichMerken(tag, ausTabellen, ausKv) {
+  try {
+    if (!planSchreibenEineLesungAn() || _kvOffen.has(tag)) { _elBekannt.delete(tag); return; }   // AUS : aucune marque, aucune comparaison de plus
+    if (!ausKv) { _elBekannt.set(tag, { da: false, v: null }); return; }   // pas de copie : les tables seules répondent, comme AUS
+    if (!gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) { _elBekannt.delete(tag); return; }
+    const g = _elGelesenVersion("plan:week:" + tag);
+    if (g && g.da && g.v != null) _elBekannt.set(tag, { da: true, v: Number(g.v) }); else _elBekannt.delete(tag);
+  } catch { _elBekannt.delete(tag); }
+}
+/** Banc : l'état des marques (lecture seule) et leur remise à zéro. */
+export function _elBekanntFuerBank(tag) { const m = _elBekannt.get(tag); return m ? { ...m } : null; }
+export function _elFuerBank() { _elBekannt.clear(); }
