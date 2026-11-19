@@ -160,6 +160,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-q-uw .sm-akt{display:flex;justify-content:flex-end;margin:0}
 /* 09.11 MA-DESIGN-2c (A 00:17Z) — Stunden, MA sans aucune heure : une carte vide compacte (tuile, phrase), pas de zéros. */
 .maapp .mx-q-std-leer{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4)}
+.maapp .mx-q-buero{margin-top:var(--sp-3);min-width:0}
 .maapp .mx-q-std-leer-i{flex:none;display:grid;place-items:center;width:calc(var(--sp-7) + var(--sp-1));height:calc(var(--sp-7) + var(--sp-1));border-radius:var(--sp-3);background:var(--mx-hover);color:var(--mx-gold-tief)}
 .maapp .mx-q-std-leer-i svg{width:var(--sp-5);height:var(--sp-5)}
 .maapp .mx-q-std-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
