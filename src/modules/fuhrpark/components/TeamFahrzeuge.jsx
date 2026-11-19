@@ -7,13 +7,11 @@
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { teamFahrzeugLage, teamFahrzeugZaehler } from "../teamFahrzeuge.js";
-import { fzteamLeerKlartextAn, fzteamLeerMotiv, FZTEAM_HILFE, FZTEAM_LEER } from "../../../lib/fzteamLeerKlartext.js";   // hotfix 19.11 (ui:fzteam_leer_klartext_1119, AUS = mot pour mot)
 
 const tuevWort = (r) => !r.fahrzeug ? "—" : !r.tuev ? tt("TÜV unbekannt")
   : r.tuev.stufe === "abgelaufen" ? tt("TÜV abgelaufen") : `${tt("TÜV bis")} ${dateLabel(r.tuevBis)}`;
 
-export default function TeamFahrzeuge({ fp, team = [], now = new Date(), grund = null, woche = null }) {
-  const klar = fzteamLeerKlartextAn();
+export default function TeamFahrzeuge({ fp, team = [], now = new Date() }) {
   const zeilen = teamFahrzeugLage({ fahrzeuge: fp?.fahrzeuge || [], protokolle: fp?.protokolle || [], fuehrerscheine: fp?.fuehrerscheine || {}, team, now });
   const z = teamFahrzeugZaehler(zeilen);
   return (
@@ -21,8 +19,7 @@ export default function TeamFahrzeuge({ fp, team = [], now = new Date(), grund =
       <div className="sec-h"><span className="sec-t">{tt("FAHRZEUGE MEINES TEAMS")} ({zeilen.length})</span>
         {z.rot > 0 && <span className="kf-chip rot" data-anker="team-fahrzeuge-rot">{z.rot} {tt("dringend")}</span>}
         {z.orange > 0 && <span className="kf-chip orange">{z.orange} {tt("bald fällig")}</span>}</div>
-      <div className="sec-b">{klar && <div className="hint" data-anker="team-fahrzeuge-hilfe">{tt(FZTEAM_HILFE)}</div>}
-        {!zeilen.length ? (klar ? <div className="hint" data-anker="team-fahrzeuge-leer" data-motiv={fzteamLeerMotiv({ grund, woche })}>{tt(FZTEAM_LEER[fzteamLeerMotiv({ grund, woche })])}</div> : <div className="hint">{tt("Kein Mitarbeiter im Team.")}</div>)
+      <div className="sec-b">{!zeilen.length ? <div className="hint">{tt("Kein Mitarbeiter im Team.")}</div>
         : <div className="table-scroll tbl-karten"><table className="tbl">
           <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Fahrzeug")}</th><th>{tt("TÜV")}</th><th>{tt("Führerschein")}</th><th>{tt("Kontrolle")}</th></tr></thead>
           <tbody>{zeilen.map((r) => (<tr key={r.maId || r.name} data-id={r.maId || ""} data-farbe={r.farbe}>

@@ -99,7 +99,6 @@ export function betraNormal(roh) {
   if (roh.ohneLa === true) b.ohneLa = true;
   if (roh.keineWarnung === true) b.keineWarnung = true;
   if (istZahl(roh.gleisabstandM) && roh.gleisabstandM > 0) b.gleisabstandM = roh.gleisabstandM;
-  if (typeof roh.ril100 === "string" && /^[A-Z]{2,5}$/.test(roh.ril100)) b.ril100 = roh.ril100;
   // Le Formbogen Lf 819.1305 (lecture élargie, clé projektierung:lf_abschnitt1) : gardé quand il est là.
   if (roh.formbogen && typeof roh.formbogen === "object") {
     const fb = {};

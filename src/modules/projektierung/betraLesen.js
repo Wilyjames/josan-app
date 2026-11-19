@@ -29,7 +29,6 @@ const KM = "(\\d{1,3}[,.]\\d{1,3})";
 // « F 622047-26 », « F 515570 26 » (DB InfraGO : une lettre, le numéro, l'année) ou un numéro d'un seul tenant.
 const RE_NUMMER = /\bBetra(?:\s*-?\s*Nr\.?|\s+Nummer)\s*:?\s*([A-Z]{1,2}\s?\d{5,7}(?:[-\s]\d{2})?(?![.:\d])|[A-Za-z0-9][A-Za-z0-9/.-]*)/gi;
 const RE_NUMMER_REGIONAL = /\bBetra(?:\s*-?\s*Nr\.?|\s+Nummer)\s*:?\s*([A-Z]\d{1,2}\s\d{4}\s\d{2})(?![\d.:])/g;
-const RE_FUSS_RIL100 = /\b[A-Z]?\d{0,2}\s?\d{4,6}\s\d{2}_([A-Z]{2,5})_\d{2}\.\d{2}\.\d{2}-\d{2}\.\d{2}\.\d{2}_/g;
 const RE_NUMMER_ZEILE = /\bBetra(?:\s*-?\s*Nr\.?|\s+Nummer)/i;
 const RE_GELTUNG = new RegExp(`(?:g[üu]ltig|Geltungsdauer|Geltungszeitraum)\\D{0,25}${DATUM}${ZEIT}\\s*(?:bis|–|-)\\s*(?:zum\\s*)?${DATUM}${ZEIT}`, "i");
 const RE_SPERRUNG = new RegExp(`\\bGleis\\s+(.+?)\\s*:?\\s+(?:ist\\s+|wird\\s+)?(durchgehend\\s+|täglich\\s+|jeweils\\s+)?gesperrt\\s+(durchgehend\\s+|täglich\\s+|jeweils\\s+)?(?:vom|von|ab)\\s+${DATUM}${ZEIT}\\s*(?:bis|–|-)\\s*(?:zum\\s*)?${DATUM}${ZEIT}`, "i");
@@ -82,9 +81,6 @@ export function betraAusText(eingabe, { gestrichen = null, lfErweitert = false }
   const nummern = alleNummern.filter((n, i) => alleNummern.findIndex((x) => x.replace(/[^A-Za-z0-9]/g, "") === n.replace(/[^A-Za-z0-9]/g, "")) === i);
   // Lecture élargie (clé projektierung:lf_abschnitt1) : « Betra Nr. F63 2204 26 » (lettre et chiffres du réseau, numéro, année) se lit en entier.
   const regional = lfErweitert ? [...new Set([...ganz.matchAll(RE_NUMMER_REGIONAL)].map((m) => m[1].replace(/\s+/g, " ")))] : [];
-  // Le pied de page DB « F63 2204 26_SEF_12.07.26-20.08.26_PR_515151 » porte le code Ril 100 de la Betriebsstelle (« SEF »).
-  const ril = lfErweitert ? [...new Set([...ganz.matchAll(RE_FUSS_RIL100)].map((m) => m[1]))] : [];
-  if (ril.length === 1) betra.ril100 = ril[0];
   if (regional.length === 1) { betra.nummer = regional[0]; erkannt += 1; } else if (nummern.length === 1) { betra.nummer = nummern[0]; erkannt += 1; } else if (nummern.length > 1) hinweise.push({ code: "betra_nummer_mehrdeutig", werte: nummern });
 
   // La Betra de DB InfraGO se lit par rubriques (betraLesenDb.js) : ses lignes

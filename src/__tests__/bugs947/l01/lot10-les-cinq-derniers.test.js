@@ -7,9 +7,10 @@ import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenet
 import fs from "node:fs";
 import { vorMonatSchluessel } from "../../../lib/bugs947/periode.js";
 import { wochenEinnahmen } from "../../../lib/bugs947/wochenGeld.js";
+import { quelle } from "../../_quelle.js";
 
-const APP = fs.readFileSync(
-  new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+// T36 W2 (train 37) : MonatView est sorti d'App.jsx vers modules/statistik/MonatView.jsx (octet pour octet, E1) : APP = quelle().
+const APP = quelle();
 const ligneAvec = (motif) => (APP.match(motif) || [""])[0];
 
 describe("S027-2 — copier une semaine ne peut plus la copier deux fois", () => {

@@ -15,8 +15,6 @@
 //    ⑤ ce à quoi le module est relié dans l'app, avec le chemin pour y aller.
 //  L'écran ne calcule rien : planKontrolle.js (`sollvorgaben`), dossierPdf.js.
 // ============================================================
-import { kmDreistellig } from "../schema.js";
-import { kmDreistelligAn } from "../schalter.js";
 import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { TEIL, dossierPdfBericht, teileVon } from "../dossierPdf.js";
@@ -107,7 +105,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
         {m.kopf.inKraft && m.kopf.ausserKraft && <div><dt>{tt("Gültig")}</dt><dd className="tnum">{m.kopf.inKraft.datum} {m.kopf.inKraft.uhrzeit} – {m.kopf.ausserKraft.datum} {m.kopf.ausserKraft.uhrzeit}</dd></div>}
         {kennzahlen && <div><dt>{tt("Längste Annäherungsstrecke")}</dt><dd className="tnum">{kennzahlen.asMax == null ? "–" : `${kennzahlen.asMax} m`}</dd></div>}
         {kennzahlen && <div><dt>{tt("Warngeber")}</dt><dd className="tnum">{kennzahlen.warngeber || "–"}</dd></div>}
-        {soll && <div className="breit"><dt>{tt("Ort, Gleis, Kilometer")}</dt><dd>{(kmDreistelligAn() ? kmDreistellig(soll.ort.adresse) : soll.ort.adresse) || "–"}</dd></div>}
+        {soll && <div className="breit"><dt>{tt("Ort, Gleis, Kilometer")}</dt><dd>{soll.ort.adresse || "–"}</dd></div>}
       </dl>
       <HinweiseKlaeren dossier={dossier} akteur={planung.akteur} haus={planung.haus} onDossier={onDossier} onZiel={onZiel} zielVon={zielVon} onHinweisZiel={onHinweisZiel} toast={toast} nurLesen={beispiel} />
       {fuss}

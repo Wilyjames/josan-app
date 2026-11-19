@@ -159,8 +159,7 @@ export function LfAbschnitt1Formular({ betra, eingaben, onEingaben, nurLesen, he
   const offen = a1.felder.filter((f) => a1.offen.includes(f.id));
   // Le nom, le téléphone, l'e-mail et la date de la personne qui signe : toujours à taper dans l'app.
   const zuSchreiben = (f) => !fest && (aendern || FA1_UNTERSCHRIFT_ZEILEN.includes(f.id) || !f.wert || f.herkunft === "eingabe" || (f.frei && f.herkunft === "eigen"));
-  // Les points lus dans la Betra se lisent ; ceux qu'on saisit soi-même (Formbogen, rien lu) restent ouverts à la saisie (parcours réel du 19.11.2026).
-  const punkteOffen = !fest && (aendern || a1.punkteHerkunft !== "betra");
+  const punkteOffen = !fest && (aendern || a1.punkte.length === 0);
 
   return (
     <section className="sec" data-anker="projektierung-lf1" data-offen={a1.offen.length} data-geaendert={a1.geaendert} data-punkte={a1.punkte.length}>

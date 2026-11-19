@@ -16,7 +16,6 @@ export const LU_SCHALTER = Object.freeze({
   OP_ID_EINMAL: "urlaub:op_id_einmal",                  // P1 P43 · d3-19 l'opération du formulaire Urlaubskonto rejouée en retard ne s'applique pas deux fois
   GESPRAECH_GLOCKE: "antraege:gespraech_glocke",        // P1 P39 · 02-M5 la cloche du « Gespräch » va à qui décide (Teamleiter, Chefin) ; AUS = repli Verwaltung (App.jsx l.19746, par les lignes)
   ZURUECK_EHRLICH: "abwesenheit:zurueck_ehrlich",     // P1 P58 · fn-retours : refus non nommé de zurueckziehen → antrag = la ligne lue, pas `neu`
-  ZURUECK_FRISCH: "abwesenheit:zurueck_frisch",       // P3 P102 · refus non nommé de zurueckziehen → la porte RELIT après le refus : antrag/antraege = le magasin d'après, fehlt si la ligne a disparu
 });
 
 const forciert = new Map();

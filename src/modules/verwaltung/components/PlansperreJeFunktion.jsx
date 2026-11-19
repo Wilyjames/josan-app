@@ -22,7 +22,7 @@ import { dokumentRegel } from "../logic.js";
 import { lageFuerFunktion } from "../plansperreLage.js";
 import { useSchreibWache } from "./schreibWache.js";
 import {
-  STUFE, STUFE_LABEL, stufeVon, waehlbareStufen, typMitStufe, plansperreJeFunktionAn, PLANSPERRE_SCHALTER, zelleAufStandAn,
+  STUFE, STUFE_LABEL, stufeVon, waehlbareStufen, typMitStufe, plansperreJeFunktionAn, PLANSPERRE_SCHALTER,
 } from "../plansperreFunktion.js";
 
 const CHIP = { aus: "grau", hinweis: "blau", sperrt: "orange", streng: "rot", pflicht: "rot", ausgenommen: "grau" };
@@ -65,7 +65,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
     }
     laeuft.current = true;
     try {
-      await vw.dokumentTypSpeichern({ ...neu, akteur: akteur || tt("Verwaltung"), plansperreZelle: { funktion: code, stufe, ...(zelleAufStandAn() ? { nurZelle: true } : {}) } });   // F-PLAN-01 (clé AUS) : sous AN, le magasin pose CETTE case sur son type
+      await vw.dokumentTypSpeichern({ ...neu, akteur: akteur || tt("Verwaltung"), plansperreZelle: { funktion: code, stufe } });
       toast && toast("✓ " + tt("Plansperre gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); } finally { laeuft.current = false; }
   };

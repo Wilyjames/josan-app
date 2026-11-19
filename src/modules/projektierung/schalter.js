@@ -277,13 +277,3 @@ export const SCHALTER_ABSCHNITT1_UNTERSCHRIFT = "projektierung:abschnitt1_unters
 export function abschnitt1UnterschriftAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_ABSCHNITT1_UNTERSCHRIFT) === true; } catch { return false; }
 }
-
-/**
- * À l'écran « Ergebnis » et dans « Planung aus dem Sicherungsplan », un kilomètre s'écrit avec trois décimales
- * (« km 71,020 », pas « km 71,02 » — parcours réel du 19.11.2026). Affichage seul : le texte rangé au Wochenplan ne
- * change pas. Une clé à part, ÉTEINTE par défaut : éteinte, l'affichage est celui d'avant.
- */
-export const SCHALTER_KM_DREISTELLIG = "projektierung:km_dreistellig";
-export function kmDreistelligAn() {
-  try { return projektierungModulAn() && schalterAn(SCHALTER_KM_DREISTELLIG) === true; } catch { return false; }
-}

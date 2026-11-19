@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-19T10:52:22.656Z",
+ "erzeugtAm": "2026-11-19T05:40:36.774Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4835,
+  "ancresDansLeCode": 4833,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -19303,7 +19303,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -19311,19 +19311,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -19990,7 +19980,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -19998,19 +19988,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -20677,7 +20657,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -20685,19 +20665,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -21364,7 +21334,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -21372,19 +21342,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -22051,7 +22011,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -22059,19 +22019,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -22738,7 +22688,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -22746,19 +22696,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -23425,7 +23365,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -23433,19 +23373,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -24112,7 +24042,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -24120,19 +24050,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -24799,7 +24719,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -24807,19 +24727,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -25486,7 +25396,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -25494,19 +25404,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -26173,7 +26073,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -26181,19 +26081,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -26860,7 +26750,7 @@
    {
     "anker": "team-fahrzeuge",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 20
+    "zeile": 18
    },
    {
     "anker": "team-fahrzeuge-fehler",
@@ -26868,19 +26758,9 @@
     "zeile": 21
    },
    {
-    "anker": "team-fahrzeuge-hilfe",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 24
-   },
-   {
-    "anker": "team-fahrzeuge-leer",
-    "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 25
-   },
-   {
     "anker": "team-fahrzeuge-rot",
     "datei": "src/modules/fuhrpark/components/TeamFahrzeuge.jsx",
-    "zeile": 22
+    "zeile": 20
    },
    {
     "anker": "verbunden",
@@ -44922,7 +44802,7 @@
    {
     "anker": "projektierung-bedarf-oeffnen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 168
+    "zeile": 166
    },
    {
     "anker": "projektierung-bedarf-pdf",
@@ -45042,52 +44922,52 @@
    {
     "anker": "projektierung-bezug-von",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 95
+    "zeile": 93
    },
    {
     "anker": "projektierung-bezug-von-oeffnen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 96
+    "zeile": 94
    },
    {
     "anker": "projektierung-bezug-zu",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 91
+    "zeile": 89
    },
    {
     "anker": "projektierung-bezug-zu-oeffnen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 92
+    "zeile": 90
    },
    {
     "anker": "projektierung-blatt",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 118
+    "zeile": 116
    },
    {
     "anker": "projektierung-blatt-bearbeiten",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 120
+    "zeile": 118
    },
    {
     "anker": "projektierung-blatt-herunterladen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 102
+    "zeile": 100
    },
    {
     "anker": "projektierung-blatt-ohne-lageplan",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 142
+    "zeile": 140
    },
    {
     "anker": "projektierung-blatt-plan-datei",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 145
+    "zeile": 143
    },
    {
     "anker": "projektierung-blatt-plan-waehlen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 144
+    "zeile": 142
    },
    {
     "anker": "projektierung-blatt-vorschau",
@@ -45097,7 +44977,7 @@
    {
     "anker": "projektierung-blatt-zeile",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 124
+    "zeile": 122
    },
    {
     "anker": "projektierung-blatteingaben",
@@ -45347,22 +45227,22 @@
    {
     "anker": "projektierung-ergebnis-material",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 166
+    "zeile": 164
    },
    {
     "anker": "projektierung-ergebnis-personal",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 153
+    "zeile": 151
    },
    {
     "anker": "projektierung-ergebnis-position",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 172
+    "zeile": 170
    },
    {
     "anker": "projektierung-ergebnis-rolle",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 159
+    "zeile": 157
    },
    {
     "anker": "projektierung-fa",
@@ -45587,7 +45467,7 @@
    {
     "anker": "projektierung-herunterladen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 99
+    "zeile": 97
    },
    {
     "anker": "projektierung-hinweis-offen",
@@ -45717,7 +45597,7 @@
    {
     "anker": "projektierung-kennzahlen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 82
+    "zeile": 80
    },
    {
     "anker": "projektierung-ketten",
@@ -45742,7 +45622,7 @@
    {
     "anker": "projektierung-kopf",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 84
+    "zeile": 82
    },
    {
     "anker": "projektierung-lageplan",
@@ -45917,57 +45797,57 @@
    {
     "anker": "projektierung-lf-ohne",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 260
+    "zeile": 259
    },
    {
     "anker": "projektierung-lf-ohne-satz",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 263
+    "zeile": 262
    },
    {
     "anker": "projektierung-lf1",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 166
+    "zeile": 165
    },
    {
     "anker": "projektierung-lf1-aendern",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 179
+    "zeile": 178
    },
    {
     "anker": "projektierung-lf1-alles-kopieren",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 178
+    "zeile": 177
    },
    {
     "anker": "projektierung-lf1-betra",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 245
+    "zeile": 244
    },
    {
     "anker": "projektierung-lf1-betra-datei",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 247
+    "zeile": 246
    },
    {
     "anker": "projektierung-lf1-gruppe",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 191
+    "zeile": 190
    },
    {
     "anker": "projektierung-lf1-lesung",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 251
+    "zeile": 250
    },
    {
     "anker": "projektierung-lf1-ohne-betra",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 219
+    "zeile": 218
    },
    {
     "anker": "projektierung-lf1-pdf",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 177
+    "zeile": 176
    },
    {
     "anker": "projektierung-lf1-punkt-neu",
@@ -45992,12 +45872,12 @@
    {
     "anker": "projektierung-lf1-stand",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 183
+    "zeile": 182
    },
    {
     "anker": "projektierung-lf1-zurueck",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 181
+    "zeile": 180
    },
    {
     "anker": "projektierung-lfabschnitt",
@@ -46242,7 +46122,7 @@
    {
     "anker": "projektierung-ohne-blatt",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 122
+    "zeile": 120
    },
    {
     "anker": "projektierung-parameter",
@@ -46262,7 +46142,7 @@
    {
     "anker": "projektierung-personal-oeffnen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 155
+    "zeile": 153
    },
    {
     "anker": "projektierung-personalbedarf",
@@ -46287,72 +46167,72 @@
    {
     "anker": "projektierung-planung-anlegen",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 118
+    "zeile": 116
    },
    {
     "anker": "projektierung-planung-anlegen-knopf",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 122
+    "zeile": 120
    },
    {
     "anker": "projektierung-planung-anlegen-meldung",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 127
+    "zeile": 125
    },
    {
     "anker": "projektierung-planung-aus-sipla",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 91
+    "zeile": 89
    },
    {
     "anker": "projektierung-planung-kontrolle-liste",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 107
+    "zeile": 105
    },
    {
     "anker": "projektierung-planung-kontrolle-schicht",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 109
+    "zeile": 107
    },
    {
     "anker": "projektierung-planung-kontrolle-zaehler",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 99
+    "zeile": 97
    },
    {
     "anker": "projektierung-planung-material",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 151
+    "zeile": 149
    },
    {
     "anker": "projektierung-planung-mehr",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 158
+    "zeile": 156
    },
    {
     "anker": "projektierung-planung-personal",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 145
+    "zeile": 143
    },
    {
     "anker": "projektierung-planung-schicht-oeffnen",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 113
+    "zeile": 111
    },
    {
     "anker": "projektierung-planung-soll",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 137
+    "zeile": 135
    },
    {
     "anker": "projektierung-planung-urteil",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 94
+    "zeile": 92
    },
    {
     "anker": "projektierung-planung-vorgaben",
     "datei": "src/modules/projektierung/components/PlanungAusSipla.jsx",
-    "zeile": 133
+    "zeile": 131
    },
    {
     "anker": "projektierung-pm-bearbeiten",
@@ -46832,7 +46712,7 @@
    {
     "anker": "projektierung-stand",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 106
+    "zeile": 104
    },
    {
     "anker": "projektierung-start",
@@ -47012,7 +46892,7 @@
    {
     "anker": "projektierung-verbindungen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 185
+    "zeile": 183
    },
    {
     "anker": "projektierung-vergleich",
@@ -47227,7 +47107,7 @@
    {
     "anker": "projektierung-wochenplan-oeffnen",
     "datei": "src/modules/projektierung/components/ErgebnisSeite.jsx",
-    "zeile": 182
+    "zeile": 180
    },
    {
     "anker": "projektierung-wochenplan-ohne-daten",
@@ -56376,7 +56256,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 137,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",

@@ -109,15 +109,6 @@ describe("lecture élargie des signaux Lf (betraLfLesen.js)", () => {
       expect(aus.betra.nummer).toBe("Q12");
     }
   });
-  it("clé allumée : le code Ril 100 du pied de page DB (« Q12 3456 27_XMS_22.02.27-01.03.27_PR_123456 ») précède la gare", () => {
-    const fuss = ["Q12 3456 27_XMS_22.02.27-01.03.27_PR_123456 - Seite 1 von 9 -"];
-    const an = betraNormal(betraAusText([...KOPF, ...fuss, ...SAETZE, ...ENDE], { lfErweitert: true }).betra);
-    expect(an.ril100).toBe("XMS");
-    expect(lfAbschnitt1(an).felder.find((f) => f.id === "betriebsstelle").wert).toBe("XMS / Bf Musterstadt");
-    expect(betraAusText([...KOPF, ...fuss, ...SAETZE, ...ENDE]).betra.ril100).toBeUndefined();
-    // Deux codes différents : aucun.
-    expect(betraAusText([...KOPF, ...fuss, "Q12 3456 27_XBH_22.02.27-01.03.27_PR_123456", ...SAETZE, ...ENDE], { lfErweitert: true }).betra.ril100).toBeUndefined();
-  });
   it("clé allumée : le numéro « Q12 3456 27 » se lit en entier", () => {
     expect(lesen(SAETZE, { lfErweitert: true }).betra.nummer).toBe("Q12 3456 27");
   });
@@ -171,9 +162,6 @@ describe("l'Abschnitt 1 Lf (lfAbschnitt1.js)", () => {
     expect([wert(a1, "betra"), wert(a1, "weitere")]).toEqual(["Q12 3456 27", "Q12 3456 27"]);
     expect(a1.felder.find((f) => f.id === "weitere").titel).toMatch(/Lf-Signale/);
     expect([wert(a1, "unternehmen"), wert(a1, "email"), wert(a1, "name")]).toEqual(["Banc GmbH, Musterweg 1, 12345 Musterstadt", "banc@example.org", "Planerin Banc"]);
-    // Parcours réel : l'app ne tient que le nom de la maison → la ligne complète des plans Lf de la maison.
-    expect(wert(lfAbschnitt1(betra, {}, { firma: "Josan GmbH" }), "unternehmen")).toBe("Josan GmbH, Werner-von-Siemens-Straße 2, 64319 Pfungstadt");
-    expect(wert(lfAbschnitt1(betra, {}), "unternehmen")).toBe("Josan GmbH, Werner-von-Siemens-Straße 2, 64319 Pfungstadt");
     expect([herkunft(a1, "gleis"), herkunft(a1, "dauer"), herkunft(a1, "email")]).toEqual(["betra", "vorgabe", "konto"]);
   });
   it("moins de trois points : 10 min partout ; une seule voie : elle est l'Arbeitsgleis, la Feldseite à droite, la gauche à remplir", () => {
@@ -303,13 +291,6 @@ describe("l'écran (rendu statique)", () => {
     expect(h).toContain('data-anker="projektierung-lf1-punkt-neu"');
     expect(h).toMatch(/Angaben fehlen noch/);
     expect(h).toContain("die einzelnen Punkte");
-  });
-  it("parcours réel : un point ajouté à la main reste ouvert à la saisie (son km se tape tout de suite)", () => {
-    const eingaben = lfPunkteSetzen({}, [{ km: "", laengeM: "10", dauerMin: "10", weg: "außerhalb Gleisbereich gesperrtes Gleis" }]).eingaben;
-    const h = html({ betra: null, eingaben });
-    expect(h).toMatch(/<input[^>]*data-anker="projektierung-lf1-punkt-0-km"/);
-    // Les points lus dans la Betra se lisent sans saisie.
-    expect(html()).not.toMatch(/<input[^>]*data-anker="projektierung-lf1-punkt-0-km"/);
   });
   it("dans un dossier archivé : rien ne s'ouvre, chaque bouton fermé dit pourquoi", () => {
     const h = renderToStaticMarkup(createElement(LfAbschnitt1, { optionen: { betra }, setzen: () => true, nurLesen: true }));

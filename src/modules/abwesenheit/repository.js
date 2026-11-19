@@ -250,8 +250,8 @@ const kv = {
     // refuser une ligne que Dispo a tranchée entre-temps.
     const ok = await durchSchreiber(schreibe, liste, { gelesen: a });
     if (!ok) {
-      const frischNach = await frischeListe(); const jetztDa = frischNach.find((x) => x && x.id === id) || null;   // P3 P102 : la relecture d'après le refus est gardée
-      if (jetztDa && !abwesenheitUnentschieden(jetztDa.status)) return nein({ entschieden: true }); if (luAn(LU_SCHALTER.ZURUECK_FRISCH)) { const da = jetztDa && !jetztDa.deletedAt ? jetztDa : null; return { ok: false, aus: false, fehlt: !da, fremd: false, entschieden: false, antrag: da, antraege: frischNach }; }   // P3 P102 (clé abwesenheit:zurueck_frisch, AUS) : refus non nommé → ce que la porte a RELU
+      const jetztDa = (await frischeListe()).find((x) => x && x.id === id) || null;
+      if (jetztDa && !abwesenheitUnentschieden(jetztDa.status)) return nein({ entschieden: true });
     }
     if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: neu.zurueckgezogenVon,
       vorher: a.status, nachher: "storniert", grund: neu.zurueckGrund,
