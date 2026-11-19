@@ -2,7 +2,7 @@
 //  EXT-04 · DIE GESCHLOSSENE GLOCKE BLIEB IM FREMDEN POSTFACH (28.10.2026).
 //
 //  Weg (Nutzersicht, Administrator): Glocke öffnen → Postfach „👷
-//  dorian-hellmann" wählen (Nur Ansicht) → Glocke schließen. Die Wahl lebte
+//  enno-sandmark" wählen (Nur Ansicht) → Glocke schließen. Die Wahl lebte
 //  im Zustand von `usePostfach` weiter, also blieb die Glocke „fremd" auch
 //  GESCHLOSSEN — `quittiert` stand auf false:
 //    · eigene neue Meldungen läuteten nicht mehr (Wortlaut 531, Karte unter
@@ -19,7 +19,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 
 const ADMIN = { art: "dispo", drole: "master" };
-const FREMD = "ma:dorian-hellmann";
+const FREMD = "ma:enno-sandmark";
 
 async function postfach({ gewaehlt, offen }) {
   vi.resetModules();

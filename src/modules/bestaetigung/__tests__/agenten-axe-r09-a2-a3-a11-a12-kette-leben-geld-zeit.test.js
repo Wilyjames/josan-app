@@ -36,7 +36,7 @@ import {
 import { unbestaetigteZeilen, stufeFuer } from "../rueck.js";
 import { relanceStufe, RELANCE_REGELN_STANDARD } from "../versionierung.js";
 
-const MA = "Bertil Bornemann";
+const MA = "Joris Fernbach";
 // ============================================================
 //  07.10.2026 — LA SEMAINE DU BANC ETAIT FIGEE, ET ELLE A POURRI.
 //

@@ -50,7 +50,7 @@ beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k])
 // Le dossier tel que le PLAN le pose : qui, quelles nuits, quel chantier,
 // qui a decide — et AUCUNE offre, puisque personne ne l'a cherchee encore.
 const vomPlan = (p = {}) => ({
-  baustelle: "Speyer Bf", mitarbeiterName: "Milan Alder", mitarbeiterId: "milan-alder",
+  baustelle: "Speyer Bf", mitarbeiterName: "Sverre Morgental", mitarbeiterId: "sverre-morgental",
   wahl: "unterkunft", von: "2026-11-02", bis: "2026-11-06",
   schritt: PLAN_FREIGABE_SCHRITT, entschiedenVon: "Einsatzplanung", ...p });
 
@@ -112,7 +112,7 @@ describe("A15 ③ — la tache NOMMEE du Unterkunft-Manager", () => {
     const a = sucheAufgabe(vomPlan({ id: "e1" }));
     expect(a.typ).toBe(UK_SUCHE_TYP);
     expect(UK_SUCHE_LESER).toContain("unterkunft");
-    expect(a.text).toContain("Milan Alder");
+    expect(a.text).toContain("Sverre Morgental");
     expect(a.text).toContain("Speyer Bf");
     expect(a.text).toContain("2026-11-02");
     expect(a.text).toContain("2026-11-06");
@@ -146,7 +146,7 @@ describe("A15 ④ — l'avis « freigegeben » a la personne concernee", () => {
   it("⑬ il dit que c'est pour ELLE, et il porte les nuits", () => {
     const h = freigabeHinweis(vomPlan({ id: "e1" }));
     expect(h.typ).toBe(UK_FREIGABE_TYP);
-    expect(h.an).toBe("ma:milan-alder");
+    expect(h.an).toBe("ma:sverre-morgental");
     expect(h.naechte).toBe(4);
     expect(h.text).toContain("2026-11-02");
     expect(h.text).toContain("2026-11-06");
@@ -165,7 +165,7 @@ describe("A15 ④ — l'avis « freigegeben » a la personne concernee", () => {
 
   it("⑮ UNE SEULE SOURCE : la tache et l'avis sortent du MEME dossier", () => {
     const dossiers = [vomPlan({ id: "e1" }),
-      vomPlan({ id: "e2", mitarbeiterId: "timon-neuber", mitarbeiterName: "Timon Neuber", gebucht: true }),
+      vomPlan({ id: "e2", mitarbeiterId: "linus-tannreich", mitarbeiterName: "Linus Tannreich", gebucht: true }),
       vomPlan({ id: "e3", mitarbeiterId: "lea-horn", mitarbeiterName: "Lea Horn", zurueckgenommen: true })];
     const r = planFreigaben({ entscheidungen: dossiers });
     // e1 cherche encore ; e2 est reserve (plus de tache, l'avis reste) ; e3 est repris.

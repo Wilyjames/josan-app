@@ -1,11 +1,11 @@
-// P030-2 · CORRIGÉ le 11.11.2026 dans src/lib/globalSuche.js. Constat d'origine (rouge voulu avant) : la loupe écrit l'Antrag « Timon Neuber — urlaub » (clé interne en minuscules) et sa ligne
+// P030-2 · CORRIGÉ le 11.11.2026 dans src/lib/globalSuche.js. Constat d'origine (rouge voulu avant) : la loupe écrit l'Antrag « Linus Tannreich — urlaub » (clé interne en minuscules) et sa ligne
 // « Krank 2026-11-11 » (date ISO) — à verdir par la correction dans src/lib/globalSuche.js (l. 212-213 :
 // le titre prend le libellé du type, `ANTRAG_TYP[a.typ].l` de src/modules/dispoteam/komm/kommRubriken.js ;
 // le sous-titre écrit ses dates TT.MM.JJJJ).
 //
 // PARCOURS 030 (Einsatzleitung, bureau et téléphone, 11.11.2026), monde de banc local : loupe « Urlaub » →
-// « 📩 Timon Neuber — urlaub · Antrag · Urlaub – Demo » ; « Krank » → « Milan Alder — krank · Antrag · Krank
-// 2026-11-11 » ; « Vorschuss » → « Bertil Bornemann — vorschuss ». Le détail ISO n'est pas qu'un artefact du
+// « 📩 Linus Tannreich — urlaub · Antrag · Urlaub – Demo » ; « Krank » → « Sverre Morgental — krank · Antrag · Krank
+// 2026-11-11 » ; « Vorschuss » → « Joris Fernbach — vorschuss ». Le détail ISO n'est pas qu'un artefact du
 // monde démo : le Mitarbeiter l'écrit tel quel (src/modules/ma-einreichen/MaC2Antrag.jsx:58,
 // `Krank ${von}` avec `von` = « 2026-11-11 »). Même faute côté Mitarbeiter, autre fichier : P010-5 (MaSearch.jsx).
 import { describe, it, expect } from "vitest";

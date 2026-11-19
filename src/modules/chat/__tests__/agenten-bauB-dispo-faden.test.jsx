@@ -32,7 +32,7 @@ function wochenTag(montag) {
   return `${p2(montag.getDate())}.${p2(montag.getMonth() + 1)}`
     + `-${p2(so.getDate())}.${p2(so.getMonth() + 1)}.${String(so.getFullYear()).slice(2)}`;
 }
-function baueWoche(montag, namen = ["Dorian Hellmann", "Erika Bauer"]) {
+function baueWoche(montag, namen = ["Enno Sandmark", "Erika Bauer"]) {
   const tage = [0, 1, 2];
   const days = [];
   for (let d = 0; d < 7; d++) days.push(tage.includes(d) ? { uhrzeit: "07:00-16:00", kunde: "Kunde A" } : {});
@@ -52,7 +52,7 @@ const WOCHE = baueWoche(inTagen(2));       // le dernier jour est demain+ → fi
 const ALT = baueWoche(inTagen(-30));       // toutes les journées sont passées → archivé
 const DATA = { weeks: [WOCHE, ALT],
   stammdaten: { mitarbeiter: [
-    { id: "dorian-hellmann", name: "Dorian Hellmann" },
+    { id: "enno-sandmark", name: "Enno Sandmark" },
     { id: "erika-bauer", name: "Erika Bauer" },
   ] } };
 
@@ -71,7 +71,7 @@ const nachrichten = async (konvId) => ((await sGet(CHAT_KONV_KEY(konvId), { mess
 describe("CHAT · ABC ① — le fil Dispo est le fil du Mitarbeiter", () => {
   it("wochenFaeden rend EXACTEMENT la clé que maBaustellen ouvre", () => {
     const [f] = wochenFaeden(WOCHE);
-    const [b] = maBaustellen(DATA, "Dorian Hellmann");
+    const [b] = maBaustellen(DATA, "Enno Sandmark");
     expect(f.id).toBe(b.id);
     // 12.10.2026 · n°485 (constat VT2609 n°27) — UN FIL PAR (SEMAINE,
     // CHANTIER). La règle n'est plus « par block » : deux Kästen du même nom
@@ -87,9 +87,9 @@ describe("CHAT · ABC ① — le fil Dispo est le fil du Mitarbeiter", () => {
 
   it("elle rend TOUTE l'équipe — personne n'y est « moi »", () => {
     const [f] = wochenFaeden(WOCHE);
-    expect(f.team.map((m) => m.name)).toEqual(["Dorian Hellmann", "Erika Bauer"]);
+    expect(f.team.map((m) => m.name)).toEqual(["Enno Sandmark", "Erika Bauer"]);
     // …là où la vue du salarié retire le lecteur de sa propre liste.
-    expect(maBaustellen(DATA, "Dorian Hellmann")[0].teamOhneMich.map((m) => m.name))
+    expect(maBaustellen(DATA, "Enno Sandmark")[0].teamOhneMich.map((m) => m.name))
       .toEqual(["Erika Bauer"]);
     expect(f.anzahlTage).toBe(3);
     expect(f.wochentage.length).toBe(3);
@@ -170,7 +170,7 @@ describe("CHAT · ABC ③ — la Disposition écrit sur le fil", () => {
     { text: "Schranke ist ab morgen zu — bitte Ostseite nehmen.", vonId: "sabine",
       vonName: "Sabine Einsatz", baustelle: "Musterstraße 1" },
     { drole: "einsatzleiter",
-      empfaenger: [{ id: "dorian-hellmann" }, { id: "erika-bauer" }], ...opt });
+      empfaenger: [{ id: "enno-sandmark" }, { id: "erika-bauer" }], ...opt });
 
   it("LE MESSAGE ARRIVE DANS LE FIL QUE LE SALARIÉ OUVRE", async () => {
     const konvId = wochenFaeden(WOCHE)[0].id;
@@ -181,7 +181,7 @@ describe("CHAT · ABC ③ — la Disposition écrit sur le fil", () => {
     expect(m.vonName).toBe("Sabine Einsatz");
     expect(m.vonRolle, "on sait que c'est le bureau qui parle").toBe("einsatzleiter");
     // …et c'est bien le fil du Mitarbeiter, pas un second.
-    expect(konvId).toBe(maBaustellen(DATA, "Dorian Hellmann")[0].id);
+    expect(konvId).toBe(maBaustellen(DATA, "Enno Sandmark")[0].id);
   });
 
   it("LA TRACE (n°158) nomme qui a parlé, dans quel fil, et à quel titre", async () => {
@@ -217,7 +217,7 @@ describe("CHAT · ABC ③ — la Disposition écrit sur le fil", () => {
   it("LA CLOCHE part à l'équipe ET au bureau, une fois par personne", async () => {
     const konvId = wochenFaeden(WOCHE)[0].id;
     await schreibe(konvId);
-    const boite = (await notificationsRepository.list({ art: "ma", id: "dorian-hellmann" }))
+    const boite = (await notificationsRepository.list({ art: "ma", id: "enno-sandmark" }))
       .filter((n) => n.typ === "chat_nachricht");
     expect(boite).toHaveLength(1);
     expect(boite[0].titel).toBe("Neue Nachricht: Musterstraße 1");
@@ -322,7 +322,7 @@ describe("CHAT · ABC — le rendu de l'écran Dispo", () => {
   it("AVEC LE DROIT : la liste des fils de la semaine, avec l'équipe", () => {
     const html = renderToStaticMarkup(<DispoChatFaeden {...props} drole="einsatzleiter" />);
     expect(html).toContain("Musterstraße 1");
-    expect(html).toContain("Dorian");
+    expect(html).toContain("Enno");
     expect(html).toContain("Erika");
     expect(html).not.toContain("fehlt dir das Recht");
   });
@@ -339,16 +339,16 @@ describe("CHAT · ABC — `useMaSchichten` a désormais un appelant (liste B)", 
   it("MaChatSchichten l'APPELLE, et l'écran nomme les JOURS du fil", () => {
     maSchichtenSpion.mockClear();
     const html = renderToStaticMarkup(
-      <MaChatSchichten data={DATA} name="Dorian Hellmann" me={{ id: "dorian-hellmann" }} />);
+      <MaChatSchichten data={DATA} name="Enno Sandmark" me={{ id: "enno-sandmark" }} />);
     expect(maSchichtenSpion, "le hook n'est plus une porte sans appelant").toHaveBeenCalled();
-    expect(maSchichtenSpion.mock.calls[0][1]).toBe("Dorian Hellmann");
+    expect(maSchichtenSpion.mock.calls[0][1]).toBe("Enno Sandmark");
     expect(html).toContain("Musterstraße 1");
     // Deux semaines au plan → DEUX cartes de fil (une par Baustelle-semaine),
     // et six journées au total : trois par carte, nommées.
-    expect(maBaustellen(DATA, "Dorian Hellmann")).toHaveLength(2);
-    expect(maSchichten(DATA, "Dorian Hellmann")).toHaveLength(6);
+    expect(maBaustellen(DATA, "Enno Sandmark")).toHaveLength(2);
+    expect(maSchichten(DATA, "Enno Sandmark")).toHaveLength(6);
     expect(html).toContain("chat-tage-liste");
-    for (const t of maSchichten(DATA, "Dorian Hellmann"))
+    for (const t of maSchichten(DATA, "Enno Sandmark"))
       expect(html, "chaque journée du fil est nommée").toContain(t.wochentag);
   });
 });

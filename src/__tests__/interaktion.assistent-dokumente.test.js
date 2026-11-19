@@ -29,9 +29,9 @@ import { freieKandidaten } from "../lib/planungsAssistent.js";
 
 const SD = {
   mitarbeiter: [
-    { id: "ma-dan", name: "Dorian Hellmann" },
-    { id: "ma-mes", name: "Milan Alder" },
-    { id: "ma-ted", name: "Timon Neuber" },
+    { id: "ma-dan", name: "Enno Sandmark" },
+    { id: "ma-mes", name: "Sverre Morgental" },
+    { id: "ma-ted", name: "Linus Tannreich" },
   ],
 };
 
@@ -58,10 +58,10 @@ describe("le verrou des documents s'applique aussi à l'Assistent", () => {
   });
 
   it("celui dont les documents sont expirés N'EST PAS proposé", () => {
-    const gesperrt = (n) => n === "Milan Alder";
+    const gesperrt = (n) => n === "Sverre Morgental";
     const noms = freieKandidaten(SEMAINE, 0, { ...CTX, gesperrt }, {});
     expect(noms, "l'app allait refuser son affectation — le proposer est un piège")
-      .not.toContain("Milan Alder");
+      .not.toContain("Sverre Morgental");
     expect(noms).toHaveLength(2);
   });
 
@@ -69,8 +69,8 @@ describe("le verrou des documents s'applique aussi à l'Assistent", () => {
     // Le défaut ne se voyait pas : Milan sortait souvent en tête (peu d'heures
     // au compteur, donc bon score). L'Einsatzleiter cliquait la meilleure
     // proposition et se faisait refuser.
-    const noms = freieKandidaten(SEMAINE, 0, { ...CTX, gesperrt: (n) => n === "Milan Alder" }, {});
-    expect(noms[0]).not.toBe("Milan Alder");
+    const noms = freieKandidaten(SEMAINE, 0, { ...CTX, gesperrt: (n) => n === "Sverre Morgental" }, {});
+    expect(noms[0]).not.toBe("Sverre Morgental");
   });
 
   it("le prédicat reçoit la FONCTION visée — un blocage peut en dépendre", () => {
@@ -91,22 +91,22 @@ describe("le verrou des documents s'applique aussi à l'Assistent", () => {
     // verrous ecrits a deux endroits — ils entrent par la porte unique.
     const noms = freieKandidaten(SEMAINE, 0,
       { ...CTX,
-        gesperrt: (n) => n === "Milan Alder",
+        gesperrt: (n) => n === "Sverre Morgental",
         tuerKontext: null,
-        verfuegbar: (n) => (n === "Timon Neuber" ? "nein" : "") }, {});
+        verfuegbar: (n) => (n === "Linus Tannreich" ? "nein" : "") }, {});
     // sans contexte de porte, seul le predicat injecte s'applique
-    expect(noms).toContain("Dorian Hellmann");
-    expect(noms, "le predicat injecte tient").not.toContain("Milan Alder");
+    expect(noms).toContain("Enno Sandmark");
+    expect(noms, "le predicat injecte tient").not.toContain("Sverre Morgental");
 
     const parLaPorte = freieKandidaten(SEMAINE, 0,
       { ...CTX,
         tuerKontext: {
           stammdaten: CTX.sd, maDokumente: [], dokumentTypen: [], maFunktionen: [],
           antraege: [], schulungen: [],
-          verfuegbarkeit: { [maIdVon("Timon Neuber")]: { [ISO_TAG0]: "nein" } },
+          verfuegbarkeit: { [maIdVon("Linus Tannreich")]: { [ISO_TAG0]: "nein" } },
         } }, {});
     expect(parLaPorte, "un homme qui s'est declare indisponible n'est pas propose")
-      .not.toContain("Timon Neuber");
+      .not.toContain("Linus Tannreich");
   });
 });
 

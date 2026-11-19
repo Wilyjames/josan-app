@@ -5,11 +5,11 @@ import { modulSuchen } from "../../gemeinsam/modulSuche.js";
 
 const mgmt = {
   boxen: [
-    { key: "KW45|0", title: "Bahnhof Bruchsal", kunde: "DB InfraGO", anr: "A-4711", sakra: "Timon Neuber", team: ["Dorian Hellmann"], zaehlt: true, lnStatus: "fehlt", von: new Date(2026, 10, 2), bis: new Date(2026, 10, 4), vonD: 0, bisD: 2, tage: [{ anr: "A-4712" }] },
+    { key: "KW45|0", title: "Bahnhof Bruchsal", kunde: "DB InfraGO", anr: "A-4711", sakra: "Linus Tannreich", team: ["Enno Sandmark"], zaehlt: true, lnStatus: "fehlt", von: new Date(2026, 10, 2), bis: new Date(2026, 10, 4), vonD: 0, bisD: 2, tage: [{ anr: "A-4712" }] },
     { key: "KW45|1", title: "Karlsruhe Hbf", anr: "A-5000", zaehlt: false, lnStatus: "fehlt" },
     { key: "KW45|2", title: "Graben-Neudorf", anr: "A-6000", zaehlt: true, lnStatus: "akzeptiert" },
   ],
-  arbeit: [{ key: "KW45|0|1", title: "Bahnhof Bruchsal", anr: "A-4711", kunde: "DB InfraGO", sakra: "Timon Neuber", lnStatus: "fehlt", dd: new Date(2026, 10, 3) }],
+  arbeit: [{ key: "KW45|0|1", title: "Bahnhof Bruchsal", anr: "A-4711", kunde: "DB InfraGO", sakra: "Linus Tannreich", lnStatus: "fehlt", dd: new Date(2026, 10, 3) }],
 };
 const geoeffnet = [];
 const q = lnSuchQuellen({ mgmt, statusLabel: (x) => ({ fehlt: "fehlt", akzeptiert: "akzeptiert" }[x] || x), oeffnen: (seg, k) => geoeffnet.push([seg, k]) });
@@ -24,7 +24,7 @@ describe("SUCHE-MODULE L2 · sources LN", () => {
     expect(modulSuchen(q, "A-4712").map((g) => g.id)).toEqual(["box"]);
     expect(modulSuchen(q, "a4711").map((g) => g.id)).toEqual(["box", "tag"]);
     expect(modulSuchen(q, "infrago").map((g) => g.gesamt)).toEqual([1, 1]);
-    expect(modulSuchen(q, "hellmann")[0].treffer[0].schluessel).toBe("box:KW45|0");
+    expect(modulSuchen(q, "sandmark")[0].treffer[0].schluessel).toBe("box:KW45|0");
     expect(modulSuchen(q, "karlsruhe")).toEqual([]);
   });
   it("ligne : statut en pastille, A-Nr et période en rapport", () => {

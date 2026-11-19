@@ -1091,7 +1091,7 @@ export function seedeDemoLohn(jetztD = new Date()) {
   const vor = (h) => new Date(jetztD.getTime() - h * 3600000).toISOString();
   const monat = monthKey(new Date(jetztD));
   sSet(LOHN_KLAERUNG_KEY, [
-    { id: "lk-frage", name: "Milan Alder", monat, schicht: "Speyer Bf · Di",
+    { id: "lk-frage", name: "Sverre Morgental", monat, schicht: "Speyer Bf · Di",
       grund: "Ausfallschicht — Entscheidung bezahlt/unbezahlt offen",
       status: "Frage gesendet",
       frage: "Ausfall am Dienstag: bezahlt oder unbezahlt? Kunde hat erst vor Ort abgesagt.",
@@ -1099,7 +1099,7 @@ export function seedeDemoLohn(jetztD = new Date()) {
       entscheidung: null, geklaertVon: null, geklaertTs: null,
       freigegebenVon: null, freigabeTs: null,
       von: "Lohnbüro (Demo)", createdAt: vor(4) },
-    { id: "lk-antwort", name: "Fabian Nack", monat, schicht: "Karlsruhe Gbf · Mo",
+    { id: "lk-antwort", name: "Arvid Brachfeld", monat, schicht: "Karlsruhe Gbf · Mo",
       grund: "Schicht nicht bestätigt — zählt noch nicht",
       status: "Antwort erhalten",
       frage: "Fabian war laut Sakra vor Ort — Bestätigung nachtragen?",
@@ -1109,7 +1109,7 @@ export function seedeDemoLohn(jetztD = new Date()) {
       entscheidung: null, geklaertVon: null, geklaertTs: null,
       freigegebenVon: null, freigabeTs: null,
       von: "Lohnbüro (Demo)", createdAt: vor(31) },
-    { id: "lk-frei", name: "Timon Neuber", monat, schicht: "Homburg · Fr",
+    { id: "lk-frei", name: "Linus Tannreich", monat, schicht: "Homburg · Fr",
       grund: "Nachtzuschlag strittig (Schichtende 06:10)",
       status: "für Lohn freigegeben",
       frage: "Zählt der Freitag als Nachtschicht?",

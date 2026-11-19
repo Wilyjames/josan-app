@@ -99,12 +99,12 @@ describe("DATEIEN · le dépôt d'une photo de chantier laisse un témoin", () =
   it("déposer une photo se journalise, avec le Kasten, le binaire et le déposant", async () => {
     await dateienRepository.fotoHinzufuegen(KASTEN, {
       fileId: "f-1", name: "Gleisbereich (vorher)", note: "Zustand bei Ankunft",
-      von: "Dorian Hellmann",
+      von: "Enno Sandmark",
     });
     const v = await spuren();
     expect(v, "un dépôt sans témoin").toHaveLength(1);
     expect(v[0].aktion).toBe("foto_hinzugefuegt");
-    expect(v[0].akteur).toBe("Dorian Hellmann");
+    expect(v[0].akteur).toBe("Enno Sandmark");
     expect(v[0].ref).toBe("foto-f-1");
     expect(v[0].vorher).toBe(null);
     expect(v[0].nachher).toBe("Gleisbereich (vorher) · Zustand bei Ankunft");
@@ -115,11 +115,11 @@ describe("DATEIEN · le dépôt d'une photo de chantier laisse un témoin", () =
 
   it("R21 A6 · la SECONDE version porte son nom et dit ce qu'elle remplace", async () => {
     await dateienRepository.fotoHinzufuegen(KASTEN, {
-      fileId: "f-1", name: "Gleisbereich (vorher)", von: "Dorian Hellmann",
+      fileId: "f-1", name: "Gleisbereich (vorher)", von: "Enno Sandmark",
     });
     await dateienRepository.fotoHinzufuegen(KASTEN, {
       fileId: "f-1", name: "Gleisbereich (vorher) — korrigiert", note: "unscharf ersetzt",
-      von: "Timon Neuber",
+      von: "Linus Tannreich",
     });
     const v = await spuren();
     expect(v).toHaveLength(2);
@@ -127,11 +127,11 @@ describe("DATEIEN · le dépôt d'une photo de chantier laisse un témoin", () =
     expect(v[0].vorher).toBe("Gleisbereich (vorher)");
     expect(v[0].nachher).toBe("Gleisbereich (vorher) — korrigiert · unscharf ersetzt");
     // Le dépôt d'origine garde son auteur : c'est LUI que le journal nomme.
-    expect(v[0].akteur).toBe("Dorian Hellmann");
+    expect(v[0].akteur).toBe("Enno Sandmark");
   });
 
   it("Q20 · SAIN — le double-clic de l'A6 dépose UNE photo et écrit UNE ligne", async () => {
-    const foto = { fileId: "f-1", name: "Absperrung montiert", von: "Timon Neuber" };
+    const foto = { fileId: "f-1", name: "Absperrung montiert", von: "Linus Tannreich" };
     await dateienRepository.fotoHinzufuegen(KASTEN, foto);
     await dateienRepository.fotoHinzufuegen(KASTEN, foto);
     expect((await dateienRepository.fotosList())[KASTEN]).toHaveLength(1);
@@ -147,12 +147,12 @@ describe("DATEIEN · le dépôt d'une photo de chantier laisse un témoin", () =
 
   it("KETTE · déposer puis retirer : les deux moitiés parlent, dans l'ordre", async () => {
     await dateienRepository.fotoHinzufuegen(KASTEN, {
-      fileId: "f-1", name: "Materiallieferung", von: "Dorian Hellmann",
+      fileId: "f-1", name: "Materiallieferung", von: "Enno Sandmark",
     });
     await dateienRepository.fotoLoeschen(KASTEN, "foto-f-1", "Anna Weber", "", "Falsches Foto");
     const v = await spuren();
     expect(v.map((e) => e.aktion)).toEqual(["foto_geloescht", "foto_hinzugefuegt"]);
     expect(v[0].akteur).toBe("Anna Weber");
-    expect(v[1].akteur).toBe("Dorian Hellmann");
+    expect(v[1].akteur).toBe("Enno Sandmark");
   });
 });

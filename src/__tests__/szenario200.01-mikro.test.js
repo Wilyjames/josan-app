@@ -24,7 +24,7 @@ import { zusatzFuer } from "../lib/lohn.js";
 describe("① l'infiniment petit — un geste, un champ, une valeur limite", () => {
   // ---------- La saisie brute : ce que l'utilisateur tape ----------
   it("001 · un nom tapé avec des espaces en trop est nettoyé, jamais rejeté", () => {
-    expect(clean("  Dorian   Hellmann  ")).toBe("Dorian Hellmann");
+    expect(clean("  Enno   Sandmark  ")).toBe("Enno Sandmark");
   });
 
   it("002 · un champ vide, null ou undefined donne la même chaîne vide", () => {
@@ -69,7 +69,7 @@ describe("① l'infiniment petit — un geste, un champ, une valeur limite", () 
   });
 
   it("010 · les initiales d'un nom composé prennent deux lettres", () => {
-    expect(initials("Dorian Hellmann")).toBe("DH");
+    expect(initials("Enno Sandmark")).toBe("ES");
     expect(initials("")).toBe("");
   });
 

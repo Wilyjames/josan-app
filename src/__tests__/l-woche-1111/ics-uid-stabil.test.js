@@ -4,7 +4,7 @@
 // correction dans src/lib/woche.js (buildICS, l.1323, l.1340 et l.1351 : UID stable par Schicht).
 //
 // PARCOURS 001 (Mitarbeiter, Plan) — geste joué à l'écran (build local, monde de banc) : Plan →
-// « Wecker laden (.ics) » → 38 VEVENT, UID josan-dorian-hellmann-0 … -37, dans l'ordre des dates.
+// « Wecker laden (.ics) » → 38 VEVENT, UID josan-enno-sandmark-0 … -37, dans l'ordre des dates.
 // Le commentaire n°270 de buildICS le dit lui-même : « un calendrier déjà importé ne se corrige que
 // par le MÊME UID ». Ce banc joue le cas : le MA importe, la Dispo storniert une Schicht, le MA
 // réimporte (le bouton est fait pour ça : « 3 Tage · 1 Tag · 2 Std vorher »).

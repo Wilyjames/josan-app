@@ -170,9 +170,9 @@ describe("Q21 · ce que la porte refuse, et avec quel mot", () => {
 // ------------------------------------------------------------
 describe("Q21 · les quatre formes existantes ne bougent pas d'un caractère", () => {
   it("`ma:<idKV>` → mitarbeiter_id", () => {
-    const r = route("ma:dorian-hellmann");
+    const r = route("ma:enno-sandmark");
     expect(r.geroutet).toBe(true);
-    expect(eqs(r)).toEqual(["aktiv=true", "mitarbeiter_id=dorian-hellmann"]);
+    expect(eqs(r)).toEqual(["aktiv=true", "mitarbeiter_id=enno-sandmark"]);
   });
 
   it("`ma:*` → role=mitarbeiter", () => {
@@ -230,7 +230,7 @@ describe("Q21 KETTE — « Recht geändert » traverse maintenant les deux côt�
   });
 
   it("les cinq formes que le client sait fabriquer sont les cinq que la porte sait lire", () => {
-    const formes = ["dispo", "dispo:lohn", "ma:*", "ma:dorian-hellmann", kontoAdresse(KONTO)];
+    const formes = ["dispo", "dispo:lohn", "ma:*", "ma:enno-sandmark", kontoAdresse(KONTO)];
     for (const an of formes) expect(route(an).geroutet, "an: " + an).toBe(true);
     // et `istKontoZiel` s'accorde avec la branche prise par le serveur.
     for (const an of formes)

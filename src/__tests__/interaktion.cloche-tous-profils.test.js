@@ -241,7 +241,7 @@ describe("n°59 · l'Administrator voit tout le Dispo — et rien de plus", () =
 
   it("③ les avis des Mitarbeiter restent chez les personnes", () => {
     expect(passtZuWho({ an: "ma:*" }, admin)).toBe(false);
-    expect(passtZuWho({ an: "ma:dorian-hellmann" }, admin)).toBe(false);
+    expect(passtZuWho({ an: "ma:enno-sandmark" }, admin)).toBe(false);
   });
 
   it("④ une adresse FAUTIVE n'atterrit chez personne — pas même chez lui", () => {
@@ -251,7 +251,7 @@ describe("n°59 · l'Administrator voit tout le Dispo — et rien de plus", () =
     expect(passtZuWho({ an: "dispo:GibtEsNicht", typ: "t" }, admin)).toBe(false);
     expect(istDispoZiel("dispo:")).toBe(false);
     expect(istDispoZiel("")).toBe(false);
-    expect(istDispoZiel("ma:dorian-hellmann")).toBe(false);
+    expect(istDispoZiel("ma:enno-sandmark")).toBe(false);
   });
 
   it("⑤ l'exception s'arrête à lui : aucun AUTRE profil ne voit le domaine d'autrui", () => {

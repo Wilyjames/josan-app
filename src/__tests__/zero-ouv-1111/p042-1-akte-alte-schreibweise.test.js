@@ -5,7 +5,7 @@
 //  VU À L'ÉCRAN (build local, monde de banc, profil Verwaltung, 1366×768 et
 //  390×844) : Personal › Bestätigungen › Mitarbeiter « Dorian … » (monde de
 //  démo). `state:conf2` porte une confirmation PAR PROCURATION (WhatsApp,
-//  « Disponent Bank ») sous la clé `09.11-15.11.26_Dorian Hellmann`. L'onglet
+//  « Disponent Bank ») sous la clé `09.11-15.11.26_Enno Sandmark`. L'onglet
 //  dit « Stellvertretend bestätigt 0 » et « Keine erfasste Bestätigung für
 //  diesen Mitarbeiter » — alors que le Wochenboard et la paie (App.jsx
 //  conf2Geladen → schluesselKarteNormalisieren) la connaissent. Même clé en

@@ -10,8 +10,8 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import BestaetigungenTab from "../../modules/verwaltung/components/BestaetigungenTab.jsx";
 
-const MA = [{ id: "ma-1", name: "Dorian Hellmann" }];
-const tagZelle = { gemeldet: "Dorian Hellmann" };
+const MA = [{ id: "ma-1", name: "Enno Sandmark" }];
+const tagZelle = { gemeldet: "Enno Sandmark" };
 const WOCHE = { tag: "09.11-15.11.26", monday: "2026-11-08T23:00:00.000Z",
   blocks: [{ addr: "Gleis 4", titles: Array(7).fill("Karlsruhe Gbf"),
     days: [{ uhrzeit: "07:00-15:00" }, { uhrzeit: "07:00-15:00" }, {}, {}, {}, {}, {}],
@@ -19,7 +19,7 @@ const WOCHE = { tag: "09.11-15.11.26", monday: "2026-11-08T23:00:00.000Z",
 const eintrag = (quelle) => ({ st: "bestaetigt", ts: "2026-11-09T07:00:00Z", quelle, stellvertretend: quelle !== "app",
   erfasst_von: "Erika Testfrau", snap: { b: "Karlsruhe Gbf" } });
 const zeige = (schichten) => renderToStaticMarkup(h(BestaetigungenTab, { mitarbeiter: MA, maId: "ma-1", weeks: [WOCHE],
-  conf2: { "09.11-15.11.26_dorian hellmann": { ts: "2026-11-09T07:00:00Z", schichten } }, rueck: [] }));
+  conf2: { "09.11-15.11.26_enno sandmark": { ts: "2026-11-09T07:00:00Z", schichten } }, rueck: [] }));
 const zellen = (html, lbl) => [...html.matchAll(new RegExp(`data-lbl="${lbl}">(.*?)</td>`, "g"))].map((m) => m[1].replace(/<[^>]+>/g, ""));
 
 describe("P041-V4 · Personal › Bestätigungen : « Tag » nomme le jour de la Schicht", () => {

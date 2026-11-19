@@ -20,7 +20,7 @@ describe("P067-6 · un seul Tausch, un seul Vorschuss, au bon magasin", () => {
     const S = demoData().demoStates;
     expect((S.antraege || []).map((a) => a.typ).filter((t) => t !== "urlaub" && t !== "krank")).toEqual([]);
     expect(S.sonstige_antraege.antraege.map((a) => [a.typ, a.name, a.status])).toEqual([
-      ["tausch", "Fabian Nack", "beantragt"], ["vorschuss", "Bertil Bornemann", "beantragt"]]);
+      ["tausch", "Arvid Brachfeld", "beantragt"], ["vorschuss", "Joris Fernbach", "beantragt"]]);
   });
 
   it("navigateur : seedeDemoSonstigeAntraege écrit EXACTEMENT la saat de demoStates (mêmes personnes, même semaine)", async () => {
@@ -37,7 +37,7 @@ describe("P067-6 · un seul Tausch, un seul Vorschuss, au bon magasin", () => {
     const alt = await lies("state:antraege");
     const neu = await lies("state:sonstige_antraege");
     expect(alt.filter((a) => a && (a.typ === "tausch" || a.typ === "vorschuss"))).toEqual([]);
-    expect(neu.antraege.filter((a) => a.typ === "tausch").map((a) => a.name)).toEqual(["Fabian Nack"]);
-    expect(neu.antraege.filter((a) => a.typ === "vorschuss").map((a) => a.name)).toEqual(["Bertil Bornemann"]);
+    expect(neu.antraege.filter((a) => a.typ === "tausch").map((a) => a.name)).toEqual(["Arvid Brachfeld"]);
+    expect(neu.antraege.filter((a) => a.typ === "vorschuss").map((a) => a.name)).toEqual(["Joris Fernbach"]);
   }, 240000);
 });

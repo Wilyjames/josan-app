@@ -184,7 +184,7 @@ export function postfaecherFuer(who, { adressen = [] } = {}) {
 //  « il sait tout » : quand l'Administrator ouvre la boîte de Dorian, il doit
 //  voir ce que DORIAN a lu — sinon la consultation raconte une boîte neuve et
 //  ne sert à rien. Le sidecar de statut est rangé PAR DESTINATAIRE depuis le
-//  n°54 (`state:notifstatus` → `{ "ma:dorian-hellmann": { id: {g,b} } }`), et
+//  n°54 (`state:notifstatus` → `{ "ma:enno-sandmark": { id: {g,b} } }`), et
 //  le nom du carnet est celui de la boîte : il suffit de lire le bon.
 //
 //  Trois adresses n'ont pas de carnet unique — le tronc commun `dispo`, la

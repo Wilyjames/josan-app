@@ -80,7 +80,7 @@ describe("u-app1-d · 056-1 / P098-3 — le groupe porte le nom, la recherche le
   const zl = zeile("{abrGruppen.length?abrGruppen.map(");
   const kopf = zeile("const kopfName=(k,list)=>");
   const lohn = [{ maId: "id-aa1", name: "Zora Zimmer" }, { maId: "id-zz9", name: "Bertil B. (alt)" }, { name: "Ohne Akte" }];
-  const mas = [{ id: "id-zz9", name: "Bertil Bornemann" }, { id: "id-aa1", name: "Zora Zimmer" }];
+  const mas = [{ id: "id-zz9", name: "Joris Fernbach" }, { id: "id-aa1", name: "Zora Zimmer" }];
   const liste = (q) => ausfuehren(`return lohnabrechnungenGruppen(lohn,mas,q).map((g)=>g.titel);`, { lohnabrechnungenGruppen, lohn, mas, q });
   it("l'écran appelle la fonction, et l'en-tête garde kopfName (même règle de titre)", () => {
     expect(zl).toContain("{abrGruppen.length?abrGruppen.map(([name,list])=>(");
@@ -88,10 +88,10 @@ describe("u-app1-d · 056-1 / P098-3 — le groupe porte le nom, la recherche le
     expect(kopf).toContain("const kopfName=(k,list)=>(mas.find(m=>m.id===k)||{}).name||(list[0]&&list[0].name)||k;");
   });
   it("titres = noms des Stammdaten (repli : le nom du bulletin), triés par nom", () => {
-    expect(liste("")).toEqual(["Bertil Bornemann", "Ohne Akte", "Zora Zimmer"]);
+    expect(liste("")).toEqual(["Joris Fernbach", "Ohne Akte", "Zora Zimmer"]);
   });
-  it("« Bertil Bornemann » retrouve ses bulletins (la liste se vidait)", () => {
-    expect(liste("Bertil Bornemann")).toEqual(["Bertil Bornemann"]);
+  it("« Joris Fernbach » retrouve ses bulletins (la liste se vidait)", () => {
+    expect(liste("Joris Fernbach")).toEqual(["Joris Fernbach"]);
     expect(liste("zimm")).toEqual(["Zora Zimmer"]);
   });
   it("l'en-tête affiche le nom, pas la clé", () => {

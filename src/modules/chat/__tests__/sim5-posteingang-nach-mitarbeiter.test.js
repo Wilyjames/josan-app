@@ -47,14 +47,14 @@ const faden = (o) => ({
 describe("SIM5 · la boîte de la Dispo se classe AUSSI par Mitarbeiter", () => {
   it("① un homme = une entrée, et ses non-lus s'additionnent sur ses Abteilungen", () => {
     const grp = posteingangNachMitarbeiter([
-      faden({ abteilungId: "lohn", wer: "M01 Dorian Hellmann", maId: "m01", ungelesen: 2,
+      faden({ abteilungId: "lohn", wer: "M01 Enno Sandmark", maId: "m01", ungelesen: 2,
         letzteTs: "2026-10-24T09:00:00.000Z" }),
-      faden({ abteilungId: "fuhrpark", wer: "M01 Dorian Hellmann", maId: "m01", ungelesen: 1,
+      faden({ abteilungId: "fuhrpark", wer: "M01 Enno Sandmark", maId: "m01", ungelesen: 1,
         letzteTs: "2026-10-24T11:00:00.000Z" }),
       faden({ abteilungId: "lohn", wer: "M02 Emre Kaya", maId: "m02", ungelesen: 0,
         letzteTs: "2026-10-23T08:00:00.000Z" }),
     ]);
-    expect(grp.map((g) => g.wer)).toEqual(["M01 Dorian Hellmann", "M02 Emre Kaya"]);
+    expect(grp.map((g) => g.wer)).toEqual(["M01 Enno Sandmark", "M02 Emre Kaya"]);
     expect(grp[0].ungelesen, "les non-lus de ses deux Abteilungen").toBe(3);
     expect(grp[0].faeden.length, "ses deux fils tiennent sous son nom").toBe(2);
     expect(grp[0].letzteTs, "sa ligne porte son dernier mot, pas le premier")
@@ -74,9 +74,9 @@ describe("SIM5 · la boîte de la Dispo se classe AUSSI par Mitarbeiter", () => 
 
   it("③ une affaire classée ne compte pas comme un non-lu qui attend", () => {
     const grp = posteingangNachMitarbeiter([
-      faden({ abteilungId: "lohn", wer: "M01 Dorian Hellmann", maId: "m01", ungelesen: 4,
+      faden({ abteilungId: "lohn", wer: "M01 Enno Sandmark", maId: "m01", ungelesen: 4,
         archiviert: true, letzteTs: "2026-10-24T09:00:00.000Z" }),
-      faden({ abteilungId: "fuhrpark", wer: "M01 Dorian Hellmann", maId: "m01", ungelesen: 1,
+      faden({ abteilungId: "fuhrpark", wer: "M01 Enno Sandmark", maId: "m01", ungelesen: 1,
         letzteTs: "2026-10-24T10:00:00.000Z" }),
     ]);
     expect(grp.length).toBe(1);
@@ -86,9 +86,9 @@ describe("SIM5 · la boîte de la Dispo se classe AUSSI par Mitarbeiter", () => 
 
   it("④ deux hommes que le registre distingue ne sont pas fondus par leur nom", () => {
     const grp = posteingangNachMitarbeiter([
-      faden({ konvId: "a_lohn_dorian", abteilungId: "lohn", wer: "Dorian Hellmann", maId: "m01",
+      faden({ konvId: "a_lohn_dorian", abteilungId: "lohn", wer: "Enno Sandmark", maId: "m01",
         ungelesen: 1, letzteTs: "2026-10-24T09:00:00.000Z" }),
-      faden({ konvId: "a_fuhrpark_dorian", abteilungId: "fuhrpark", wer: "Dorian Hellmann",
+      faden({ konvId: "a_fuhrpark_dorian", abteilungId: "fuhrpark", wer: "Enno Sandmark",
         maId: "m77", ungelesen: 1, letzteTs: "2026-10-24T10:00:00.000Z" }),
     ]);
     expect(grp.length, "deux ids, deux hommes").toBe(2);
@@ -111,7 +111,7 @@ describe("SIM5 · la boîte de la Dispo se classe AUSSI par Mitarbeiter", () => 
 
   it("⑤ la vue n'écrit rien : la liste reçue sort intacte", () => {
     const liste = [
-      faden({ abteilungId: "lohn", wer: "M01 Dorian Hellmann", maId: "m01", ungelesen: 2,
+      faden({ abteilungId: "lohn", wer: "M01 Enno Sandmark", maId: "m01", ungelesen: 2,
         letzteTs: "2026-10-24T09:00:00.000Z" }),
     ];
     const avant = JSON.stringify(liste);

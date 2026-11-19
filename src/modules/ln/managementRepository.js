@@ -1444,7 +1444,7 @@ async function seedTankbelegDemoEinmal(week) {
     const belege = Array.isArray(S.belege) ? S.belege : [];
     if (!belege.some((b) => b.id === "kfb-demo-ln7")) {
       await sSet("file:kfd-demo-ln7", { name: "tankbeleg_material.png", type: "image/png", data: DEMO_TB_PNG });
-      const a7 = { id: "kfa-demo-ln7", maId: "fabian-nack", name: "Fabian Nack",
+      const a7 = { id: "kfa-demo-ln7", maId: "arvid-brachfeld", name: "Arvid Brachfeld",
         schichtId: null, schichtInfo: null, besonderheit: true,
         besonderheitGrund: "Diesel für Materialtransport zur Baustelle",
         fahrzeugId: "fz-corsa", fahrzeugTyp: "auto",
@@ -1495,9 +1495,9 @@ async function seedVerlaufEinmal() {
     const t = (minAgo) => new Date(Date.now() - minAgo * 60000).toISOString();
     const demoEvents = [
       { aktion: "ln_akzeptiert", ref: "demo", akteur: "LN-Management",
-        details: { baustelle: "Wörth Hafen", wer: "Dorian Hellmann" }, ts: t(180) },
+        details: { baustelle: "Wörth Hafen", wer: "Enno Sandmark" }, ts: t(180) },
       { aktion: "ln_abgelehnt", ref: "demo", akteur: "LN-Management",
-        details: { baustelle: "Kaiserslautern Hbf", wer: "Fabian Nack", grundId: "unleserlich", anzahl: 1 }, ts: t(95) },
+        details: { baustelle: "Kaiserslautern Hbf", wer: "Arvid Brachfeld", grundId: "unleserlich", anzahl: 1 }, ts: t(95) },
       { aktion: "ln_neu_zugeordnet", ref: "demo", akteur: "LN-Management",
         details: { vonBaustelle: "Speyer Bf", zielBaustelle: "Mannheim Rbf" }, ts: t(40) },
       { aktion: "rechnung_zugeordnet", ref: "demo", akteur: "LN-Management",

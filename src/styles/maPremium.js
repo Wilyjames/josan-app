@@ -4,7 +4,7 @@
 //  Inhaber (französisch) : « que l application soit addictive, très belle,
 //  agréable, qu on ait envie d y rester … au niveau des collaborateurs qui
 //  vont au chantier ». Gemessen : Fotos 390×844 und 430×932, hell und dunkel,
-//  jeder Reiter des Mitarbeiters (`?dev=ma&mid=fabian-nack`).
+//  jeder Reiter des Mitarbeiters (`?dev=ma&mid=arvid-brachfeld`).
 //
 //  ABGRENZUNG (Koordination 03.11.) : die Startseite « Heute », der Plan
 //  « Deine Woche », die Erinnerungen und die Schichtkarten gehören einem

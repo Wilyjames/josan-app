@@ -10,7 +10,7 @@
 //  compte), le compte « p-rolle-einsatzleiter ». Aucune requête ne quitte
 //  127.0.0.1 (le banc le vérifie).
 //
-//  P028-1 · MAJEUR — Josan-Assistent : « Was verdient Dorian Hellmann? » →
+//  P028-1 · MAJEUR — Josan-Assistent : « Was verdient Enno Sandmark? » →
 //       « Öffnen und zeigen » → « Ja, ausführen » → « Ausgeführt. Was
 //       geschehen ist: Den Schirm öffnen, der das zeigt — durchgeführt »,
 //       MAIS l'écran reste sur /assistent (l'ordre visait le plan). Même chose
@@ -149,7 +149,7 @@ describe("Parcours 028 · Einsatzleitung au navigateur — Assistent et Dokument
   }, 60000);
 
   it("P028-1 · « Ja, ausführen » sur « Öffnen und zeigen » : « durchgeführt » veut dire que l'écran s'est ouvert", async () => {
-    const r = await fragenUndJa("Was verdient Dorian Hellmann?");   // l'ordre le plus faible : ouvrir le plan (vue permise à l'EL)
+    const r = await fragenUndJa("Was verdient Enno Sandmark?");   // l'ordre le plus faible : ouvrir le plan (vue permise à l'EL)
     expect(r.ja, "l'ordre « Öffnen und zeigen » est proposé (précondition)").toBe(true);
     // RÉÉCRITURE DÉCLARÉE 12.11 (M2 08:43Z, PRÉCONDITION seulement) : un ordre GEH_ZU ouvre l'écran voulu, et l'écran EST
     // le compte rendu — AuftragKarte.jsx:80 n'écrit « Ausgeführt » que pour un lauf qui reste sur la carte.

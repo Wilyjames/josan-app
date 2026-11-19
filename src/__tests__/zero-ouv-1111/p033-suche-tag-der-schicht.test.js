@@ -1,5 +1,5 @@
 // PREUVE (banc du parcours, sans « .rouge » : vert sur la prod 32b @59df7dbdb8) — était : Kraftstoff › recherche du Leitstand (« Mannheim ») — la ligne d'une Anfrage AVEC Schicht
-// porte le jour du DÉPÔT (« Milan Alder · Mannheim Rbf · 09.11.2026 ») alors que sa carte, la Navigation
+// porte le jour du DÉPÔT (« Sverre Morgental · Mannheim Rbf · 09.11.2026 ») alors que sa carte, la Navigation
 // et la Zuordnung disent la Schicht du mardi 10.11 — à verdir par la correction dans
 // src/modules/kraftstoff/sucheQuellen.js:30 (`tagDe(anfrageZeitpunkt(a))`, import l.11).
 // Règle de la maison : R3.4 · K2, logic.js:1254 « le jour d'une demande est celui de sa Schicht ».

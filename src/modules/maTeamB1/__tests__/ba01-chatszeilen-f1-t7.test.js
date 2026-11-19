@@ -8,7 +8,7 @@ import { chatsZeilen, hinweisZiel, hinweisStelle } from "../chatsZeilen.js";
 
 describe("BA09-F1 · deux fils de la même Baustelle se distinguent", () => {
   it("la période entre dans le titre", () => {
-    const team = [{ name: "Fabian Nack" }];
+    const team = [{ name: "Arvid Brachfeld" }];
     const z = chatsZeilen({ baustellen: [{ id: "b_09-11-15-11-26_b1", baustelle: "Karlsruhe Gbf", zeitraumLabel: "09.11. – 10.11.", teamOhneMich: team },
       { id: "b_16-11-22-11-26_b1", baustelle: "Karlsruhe Gbf", zeitraumLabel: "16.11.", teamOhneMich: team }], jetzt: new Date("2026-11-11T20:00:00") }).filter((r) => r.art === "bau");
     expect(z).toHaveLength(2);

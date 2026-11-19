@@ -25,16 +25,16 @@ const TUER = readFileSync(
   new URL("../../../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
 
 describe("① die korrigierte Adresse hat wieder einen Weg", () => {
-  const m = { id: "ma1", name: "Fabian Nack", email: "fabian.nack@example.org" };
+  const m = { id: "ma1", name: "Arvid Brachfeld", email: "arvid.brachfeld@example.org" };
   const alt = { id: "u1", mitarbeiter_id: "ma1", role: "mitarbeiter", email: "fabian.nak@exmple.org", confirmed: false };
-  const neu = { id: "u2", mitarbeiter_id: "ma1", role: "mitarbeiter", email: "fabian.nack@example.org", confirmed: false };
+  const neu = { id: "u2", mitarbeiter_id: "ma1", role: "mitarbeiter", email: "arvid.brachfeld@example.org", confirmed: false };
 
   it("ein unbestätigtes Konto mit anderer Adresse wird neu eingeladen, nicht erneut gesendet", () => {
     expect(einladungAnAlteAdresse(alt, m)).toBe(true);
     expect(einladungAnAlteAdresse(neu, m)).toBe(false);
     expect(einladungAnAlteAdresse({ ...alt, confirmed: true }, m), "ein aktives Konto behält seine Login-Adresse").toBe(false);
     expect(einladungAnAlteAdresse({ ...alt, aktiv: false }, m), "ein gesperrtes bleibt gesperrt").toBe(false);
-    expect(einladungAnAlteAdresse({ ...neu, email: " Fabian.Nack@Example.org " }, m), "Groß/Klein und Leerraum zählen nicht").toBe(false);
+    expect(einladungAnAlteAdresse({ ...neu, email: " Arvid.Brachfeld@Example.org " }, m), "Groß/Klein und Leerraum zählen nicht").toBe(false);
   });
 
   it("zwei Konten auf derselben Akte: das der AKTUELLEN Adresse zählt", () => {
@@ -55,9 +55,9 @@ describe("① die korrigierte Adresse hat wieder einen Weg", () => {
 });
 
 describe("② dieselbe E-Mail auf zwei Akten", () => {
-  const a = { id: "ma1", name: "Fabian Nack", email: "fabian.nack@example.org" };
-  const b = { id: "ma2", name: "Milan Alder", email: " FABIAN.nack@example.org" };
-  const c = { id: "ma3", name: "Timon Neuber", email: "" };
+  const a = { id: "ma1", name: "Arvid Brachfeld", email: "arvid.brachfeld@example.org" };
+  const b = { id: "ma2", name: "Sverre Morgental", email: " ARVID.brachfeld@example.org" };
+  const c = { id: "ma3", name: "Linus Tannreich", email: "" };
 
   it("die andere Akte wird genannt", () => {
     expect(mailAndererTraeger(b, [a, b, c])).toBe(a);

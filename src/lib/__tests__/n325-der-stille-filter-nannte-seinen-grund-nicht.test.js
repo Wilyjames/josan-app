@@ -55,9 +55,9 @@ import { sperrText, SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 
 const SD = {
   mitarbeiter: [
-    { id: "ma-dan", name: "Dorian Hellmann" },
-    { id: "ma-mes", name: "Milan Alder" },
-    { id: "ma-ted", name: "Timon Neuber" },
+    { id: "ma-dan", name: "Enno Sandmark" },
+    { id: "ma-mes", name: "Sverre Morgental" },
+    { id: "ma-ted", name: "Linus Tannreich" },
   ],
 };
 /** Une semaine vide : personne n'est encore planifie — la situation exacte du
@@ -110,7 +110,7 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     expect(b.gesperrt.anzahl, "trois hommes ecartes, et l'ecran doit pouvoir le dire").toBe(3);
     expect(b.gesperrt.nachCode[SPERRE.DOKUMENT], "et dire POURQUOI").toBe(3);
     expect(b.gesperrt.personen.map((p) => p.name), "et dire LESQUELS")
-      .toEqual(["Dorian Hellmann", "Milan Alder", "Timon Neuber"]);
+      .toEqual(["Enno Sandmark", "Sverre Morgental", "Linus Tannreich"]);
   });
 
   it("un homme a DEUX motifs compte une fois par motif — et la somme peut depasser le total", () => {
@@ -118,7 +118,7 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     // une arithmetique fausse. La regle est dite, pas subie.
     const ktx = porte({
       antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: "ma-dan",
-        von: "2026-08-01", bis: "2026-08-05", name: "Dorian Hellmann" }],
+        von: "2026-08-01", bis: "2026-08-05", name: "Enno Sandmark" }],
     });
     const b = kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: ktx }, { funktion: "100 SI" });
     expect(b.gesperrt.anzahl, "trois PERSONNES").toBe(3);
@@ -127,9 +127,9 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     const somme = Object.values(b.gesperrt.nachCode).reduce((s, n) => s + n, 0);
     expect(somme, "4 motifs pour 3 personnes : c'est normal, et l'ecran le dit")
       .toBeGreaterThan(b.gesperrt.anzahl);
-    const dorian = b.gesperrt.personen.find((p) => p.name === "Dorian Hellmann");
-    expect(dorian.gruende.map((g) => g.code)).toContain(SPERRE.ABWESEND);
-    expect(dorian.gruende.map((g) => g.code)).toContain(SPERRE.DOKUMENT);
+    const enno = b.gesperrt.personen.find((p) => p.name === "Enno Sandmark");
+    expect(enno.gruende.map((g) => g.code)).toContain(SPERRE.ABWESEND);
+    expect(enno.gruende.map((g) => g.code)).toContain(SPERRE.DOKUMENT);
   });
 
   it("le cas RARE passe en tete — l'ecran ne montre qu'une dizaine de noms", () => {
@@ -146,20 +146,20 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     // Helfer (Meldung 10), et le Bahnarzt ne les ferme plus. « Les mêmes documents » qui bloquent le grand groupe
     // sont donc ici un Pflicht que la décision ne touche pas (l'Arbeitserlaubnis) ; le Bahnarzt est mesuré en dessous.
     const krank = [{ typ: "krank", status: "genehmigt", mitarbeiterId: "ma-ted",
-      von: "2026-08-03", bis: "2026-08-03", name: "Timon Neuber" }];
+      von: "2026-08-03", bis: "2026-08-03", name: "Linus Tannreich" }];
     const ktx = porte({ typen: [TYP_ERLAUBNIS], antraege: krank });
     const b = kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: ktx }, {});
     expect(b.gesperrt.personen[0].name,
       "le seul malade passe devant les deux bloques par les memes documents")
-      .toBe("Timon Neuber");
+      .toBe("Linus Tannreich");
     // et le grand groupe garde l'ordre des Stammdaten a l'interieur de lui-meme
     expect(b.gesperrt.personen.slice(1).map((p) => p.name))
-      .toEqual(["Dorian Hellmann", "Milan Alder"]);
+      .toEqual(["Enno Sandmark", "Sverre Morgental"]);
     // 10.11.2026 — le Bahnarzt manquant : sans fonction demandée (Helfer), seul le malade reste écarté ; demandés
     // comme Sipo, les trois sont de nouveau fermés par le document.
     const arzt = porte({ typen: [TYP_BAHNARZT], antraege: krank });
     const alsHelfer = kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: arzt }, {});
-    expect(alsHelfer.gesperrt.personen.map((p) => p.name)).toEqual(["Timon Neuber"]);
+    expect(alsHelfer.gesperrt.personen.map((p) => p.name)).toEqual(["Linus Tannreich"]);
     expect(alsHelfer.gesperrt.nachCode[SPERRE.DOKUMENT] || 0, "aucun refus pour document").toBe(0);
     for (const fn of ["200 HELFER", "250 BAE", "300 SAS"])
       expect(kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: arzt }, { funktion: fn }).gesperrt.nachCode[SPERRE.DOKUMENT] || 0, fn).toBe(0);
@@ -169,7 +169,7 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
 
   it("un predicat d'appelant qui ne dit rien est compte AINSI — on ne lui invente pas de motif", () => {
     const b = kandidatenBefund(semaine(), 0,
-      { ...CTX, gesperrt: (n) => n === "Milan Alder" }, {});
+      { ...CTX, gesperrt: (n) => n === "Sverre Morgental" }, {});
     expect(b.gesperrt.anzahl).toBe(1);
     expect(b.gesperrt.ohneGrund, "le refus est reel, le motif est absent : les deux se disent").toBe(1);
     expect(b.gesperrt.nachCode, "aucun code fabrique").toEqual({});
@@ -180,9 +180,9 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     // de proposition, pas un interdit. Le compter comme bloque ferait dire a
     // l'ecran une chose que la porte n'a pas dite.
     const pers = [{ perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "" })) }];
-    pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Milan Alder", abgerechnet: "" };
+    pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Sverre Morgental", abgerechnet: "" };
     const b = kandidatenBefund(semaine(pers), 0, { ...CTX }, {});
-    expect(b.kandidaten, "il travaille deja ce jour-la").not.toContain("Milan Alder");
+    expect(b.kandidaten, "il travaille deja ce jour-la").not.toContain("Sverre Morgental");
     expect(b.gesperrt.anzahl, "mais rien ne le BLOQUE").toBe(0);
   });
 
@@ -192,9 +192,9 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     const b = kandidatenBefund(semaine(), 0, ctx, { funktion: "100 SI" });
     // n°409 : le titulaire sort en tete, les autres RECULENT, ils ne disparaissent plus.
     expect(b.kandidaten, "le titulaire du Schein sort en tete, les deux autres suivent")
-      .toEqual(["Dorian Hellmann", "Milan Alder", "Timon Neuber"]);
+      .toEqual(["Enno Sandmark", "Sverre Morgental", "Linus Tannreich"]);
     expect(b.nachgereiht.anzahl, "deux reculent faute de titre").toBe(2);
-    expect(b.nachgereiht.namen.sort()).toEqual(["Milan Alder", "Timon Neuber"]);
+    expect(b.nachgereiht.namen.sort()).toEqual(["Linus Tannreich", "Sverre Morgental"]);
     expect(b.keinScheinHinterlegt).toBe(false);
     expect(b.abgelaufen).toEqual([]);
     expect(b.gesperrt.anzahl, "et personne n'est bloque : la porte n'a pas ete saisie").toBe(0);
@@ -205,10 +205,10 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     // pas avoir change de resultat. Le tri se fait desormais sur une COPIE,
     // parce que la liste des libres est partagee par les deux classements du
     // Befund — sans la copie, le premier tri reordonnerait le second.
-    const ctx = { ...CTX, monatsMinuten: { [namensSchluessel("Milan Alder")]: 4000 }, wochenMinuten: {} }; // n°345
+    const ctx = { ...CTX, monatsMinuten: { [namensSchluessel("Sverre Morgental")]: 4000 }, wochenMinuten: {} }; // n°345
     const noms = freieKandidaten(semaine(), 0, ctx, {});
     expect(noms).toHaveLength(3);
-    expect(noms[noms.length - 1], "celui qui a le plus d'heures passe dernier").toBe("Milan Alder");
+    expect(noms[noms.length - 1], "celui qui a le plus d'heures passe dernier").toBe("Sverre Morgental");
     const b = kandidatenBefund(semaine(), 0, ctx, {});
     expect(b.kandidaten).toEqual(noms);
   });
@@ -254,16 +254,16 @@ describe("KETTE · amont : la porte reelle (documents + Verwaltung) parle a l'as
     const ktx = porte({
       typen: [],   // aucun document exige : le conge est seul en cause
       antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: "ma-ted",
-        von: "2026-08-01", bis: "2026-08-07", name: "Timon Neuber" }],
+        von: "2026-08-01", bis: "2026-08-07", name: "Linus Tannreich" }],
     });
     const b = kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: ktx }, {});
     expect(b.gesperrt.anzahl).toBe(1);
-    const timon = b.gesperrt.personen[0];
-    expect(timon.name).toBe("Timon Neuber");
-    expect(timon.gruende[0].code).toBe(SPERRE.ABWESEND);
-    expect(timon.gruende[0].von, "les dates voyagent — sans elles il faut aller les chercher ailleurs")
+    const linus = b.gesperrt.personen[0];
+    expect(linus.name).toBe("Linus Tannreich");
+    expect(linus.gruende[0].code).toBe(SPERRE.ABWESEND);
+    expect(linus.gruende[0].von, "les dates voyagent — sans elles il faut aller les chercher ailleurs")
       .toBe("2026-08-01");
-    expect(timon.gruende[0].bis).toBe("2026-08-07");
+    expect(linus.gruende[0].bis).toBe("2026-08-07");
   });
 });
 
@@ -275,11 +275,11 @@ describe("KETTE · aval : ce que l'assistant tend est consommable par l'ecran", 
     // l'autre. Si l'assistant tendait une autre forme, ceci casserait.
     const ktx = porte({
       antraege: [{ typ: "krank", status: "genehmigt", mitarbeiterId: "ma-mes",
-        von: "2026-08-03", bis: "2026-08-03", name: "Milan Alder" }],
+        von: "2026-08-03", bis: "2026-08-03", name: "Sverre Morgental" }],
     });
     const b = kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: ktx }, { funktion: "100 SI" });
-    const milan = b.gesperrt.personen.find((p) => p.name === "Milan Alder");
-    const txt = sperrText(milan.gruende, (x) => x);
+    const sverre = b.gesperrt.personen.find((p) => p.name === "Sverre Morgental");
+    const txt = sperrText(sverre.gruende, (x) => x);
     expect(txt, "l'arret maladie est nomme").toContain("Krank");
     expect(txt, "et le document manquant aussi, dans le meme texte")
       .toContain("Bahnarzt-Untersuchung (fehlt)");

@@ -4,7 +4,7 @@
 // src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:162 et src/modules/kraftstoff/logic.js:1698.
 //
 // PARCOURS 033 (Disposition · Kraftstoff, compte drole « kraftstoff »), vu au build local :
-// la carte de Milan Alder (Schicht Mannheim Rbf, Dienstag 10.11, retiré du plan) montrait
+// la carte de Sverre Morgental (Schicht Mannheim Rbf, Dienstag 10.11, retiré du plan) montrait
 // « 📅 09.11.26 » — le jour où il a déposé l'Anfrage —, alors que Anfragen, Zuordnung et
 // Navigation datent la même Fahrt du 10.11 (règle R3.4 · K2, logic.js:1254 : « le jour d'une
 // demande est celui de sa Schicht », `anfrageZeitpunkt`). Le gestionnaire qui va vérifier le

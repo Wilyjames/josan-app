@@ -103,7 +103,7 @@ describe("UNITÉ · la fonction pure prépare la cellule sans rien écrire", () 
 
   it("clause 436 : une ligne déjà décomptée n'est jamais écrasée", () => {
     const { w } = welt();
-    w.blocks[0].pers[0].perDay[1].abgerechnet = "Fabian Nack";
+    w.blocks[0].pers[0].perDay[1].abgerechnet = "Arvid Brachfeld";
     const r = planSchichtVorbereiten({ weeks: [w], args: ARGS, stammdaten: STAMM, darf: ja, jetzt: JETZT });
     expect(r.ok).toBe(false);
     expect(r.refus.code).toBe("keine_zeile");

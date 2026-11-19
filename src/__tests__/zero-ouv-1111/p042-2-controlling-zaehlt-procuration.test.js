@@ -5,7 +5,7 @@
 //  VU À L'ÉCRAN (monde de banc, profil Verwaltung, 1366×768) : novembre 2026,
 //  « Mitarbeiter (2) — Stunden » : Bertil 30:00, Fabian 7:30 — Dorian absent
 //  alors que sa Schicht du lundi 09.11 est confirmée (conf v1 ET conf2 par
-//  procuration, clés `09.11-15.11.26_Dorian Hellmann`). Seule différence
+//  procuration, clés `09.11-15.11.26_Enno Sandmark`). Seule différence
 //  avec Fabian (compté) : la casse de la clé. Clé mise en minuscules :
 //  « Mitarbeiter (3) », Dorian 7:30. La Wochenbilanz (rapport de
 //  planification, n°190) le compte, elle — l'écart entre les deux écrans

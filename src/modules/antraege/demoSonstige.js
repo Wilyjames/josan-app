@@ -24,16 +24,16 @@ export function demoSonstigeAntraege(mitarbeiter = [], week = null, jetztIso = n
   const vor = (t) => new Date(basis - t * 86400000).toISOString();
   const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
   const nm = (n) => (mitarbeiter[n] && mitarbeiter[n].name) || null;
-  const fabian = id(2) || "fabian-nack";
-  const bertil = id(4) || "bertil-bornemann";
-  const timon = id(1) || "timon-neuber";
+  const fabian = id(2) || "arvid-brachfeld";
+  const bertil = id(4) || "joris-fernbach";
+  const timon = id(1) || "linus-tannreich";
 
   const antraege = [
-    { id: "sa-tausch-demo", mitarbeiterId: fabian, name: nm(2) || "Fabian Nack",
+    { id: "sa-tausch-demo", mitarbeiterId: fabian, name: nm(2) || "Arvid Brachfeld",
       typ: "tausch", betrag: null, schichtRef: null, zielMitarbeiterId: bertil,
       grund: "Familientermin — Tausch mit Bertil gewünscht", status: "beantragt",
       bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(1), updatedAt: vor(1) },
-    { id: "sa-vorschuss-demo", mitarbeiterId: bertil, name: nm(4) || "Bertil Bornemann",
+    { id: "sa-vorschuss-demo", mitarbeiterId: bertil, name: nm(4) || "Joris Fernbach",
       typ: "vorschuss", betrag: 300, schichtRef: null, zielMitarbeiterId: null,
       grund: "Vorschuss auf den nächsten Lohn", status: "beantragt",
       bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(2), updatedAt: vor(2) },
@@ -48,7 +48,7 @@ export function demoSonstigeAntraege(mitarbeiter = [], week = null, jetztIso = n
   const titel = (week && Array.isArray(week.blocks) ? week.blocks : [])
     .map((b) => clean((b && b.titles && b.titles.find((t) => clean(t))) || "")).filter(Boolean);
   const checkins = [
-    { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "dorian-hellmann",
+    { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "enno-sandmark",
       am: j, startIso: j, baustelle: titel[0] || null, minuten: -4, stufe: "puenktlich" },
     { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: timon,
       am: j, startIso: j, baustelle: titel[1] || titel[0] || null, minuten: 18, stufe: "spaet" },

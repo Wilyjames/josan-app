@@ -1099,11 +1099,11 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
     }
     conf2[wKey(week.tag, name)] = { ts, schichten };
   };
-  setz("Dorian Hellmann", "bestaetigt", {}, vor(26));
-  setz("Timon Neuber", "pendeln", {}, vor(3));
-  setz("Milan Alder", "abgelehnt", { grund: "Bin krank — AU kommt" }, vor(2));
+  setz("Enno Sandmark", "bestaetigt", {}, vor(26));
+  setz("Linus Tannreich", "pendeln", {}, vor(3));
+  setz("Sverre Morgental", "abgelehnt", { grund: "Bin krank — AU kommt" }, vor(2));
   // Mitarbeiter 114 : confirmé AVANT la modification du plan → geändert.
-  const fn = E.filter((e) => e.name === "Fabian Nack");
+  const fn = E.filter((e) => e.name === "Arvid Brachfeld");
   if (fn.length) {
     const schichten = {};
     fn.forEach((e, i) => {
@@ -1113,7 +1113,7 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
       schichten[sKey(e)] = { st: "bestaetigt", ts: vor(30), quelle: "app",
         v: fingerprint(alt), snap: alt };
     });
-    conf2[wKey(week.tag, "Fabian Nack")] = { ts: vor(30), schichten };
+    conf2[wKey(week.tag, "Arvid Brachfeld")] = { ts: vor(30), schichten };
   }
   // Mitarbeiter 71 : volontairement absent → offen.
   sSet(CONF2_KEY, conf2);
@@ -1124,14 +1124,14 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
   const rueck = [];
   // §3.4 : motif + source renseignés — la semaine de démo contient des
   // Schichten déjà passées, et sur celles-là la validation les exige.
-  if (E.some((e) => e.name === "Timon Neuber"))
-    rueck.push({ id: "wr-demo-timon", tag: week.tag, name: "Timon Neuber",
+  if (E.some((e) => e.name === "Linus Tannreich"))
+    rueck.push({ id: "wr-demo-timon", tag: week.tag, name: "Linus Tannreich",
       umfang: "woche", schichtKey: null, antwort: "bestaetigt",
       grund: "Antwort kam per Sprachnachricht, App-Zugang gesperrt", quelle: "whatsapp",
       empfangen_am: vor(1), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(1), st: "offen" });
-  const milan = E.find((e) => e.name === "Milan Alder");
+  const milan = E.find((e) => e.name === "Sverre Morgental");
   if (milan)
-    rueck.push({ id: "wr-demo-milan", tag: week.tag, name: "Milan Alder",
+    rueck.push({ id: "wr-demo-milan", tag: week.tag, name: "Sverre Morgental",
       umfang: "schicht", schichtKey: sKey(milan), antwort: "bestaetigt",
       grund: "telefonisch zugesagt, danach in der App abgelehnt", quelle: "telefon",
       empfangen_am: vor(4), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(4), st: "offen" });

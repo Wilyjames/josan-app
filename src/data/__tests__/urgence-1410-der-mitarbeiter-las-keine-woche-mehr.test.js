@@ -31,7 +31,7 @@ import { packWeek, emptyBlock, weekEinsaetze } from "../../lib/woche.js";
 
 const TAG = "12.10-18.10.26";
 const REFUS = { code: "42501", message: "Keine Berechtigung, den Wochenplan zu lesen" };
-function woche(name = "Dorian Hellmann") {
+function woche(name = "Enno Sandmark") {
   const b = emptyBlock();
   b.titles[0] = "Musterstrecke";
   b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz" };
@@ -58,7 +58,7 @@ describe("urgence 14.10 · le Mitarbeiter lit sa semaine malgré le refus des ta
     const w = await planungRepository.readWeek(TAG, { basis: false });
     expect(w, "la semaine est rendue").toBeTruthy();
     expect(w.tag).toBe(TAG);
-    expect(weekEinsaetze(w).map((e) => e.name)).toContain("Dorian Hellmann");
+    expect(weekEinsaetze(w).map((e) => e.name)).toContain("Enno Sandmark");
     // et rien n'a été réécrit aux tables : un homme sans droit ne « nachzieht » pas
     expect(faux.aufrufe.filter((x) => x.nom === "plan_woche_schreiben")).toHaveLength(0);
   });

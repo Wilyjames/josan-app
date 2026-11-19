@@ -46,10 +46,10 @@ function schichtVon(week, baustelle, tag, name) {
 async function kette(l) {
   const { kettenRepository } = await import("../ketten/repository.js");
   const w = l.w1;
-  const s = schichtVon(w, "Mannheim Rbf", 2, "Milan Alder");
+  const s = schichtVon(w, "Mannheim Rbf", 2, "Sverre Morgental");
   if (!s) return "keine Kette: Schicht in Mannheim Rbf fehlt im Plan";
-  const kontext = { weekTag: w.tag, block: s.bi, tag: 2, pi: s.pi, abwesender: "Milan Alder",
-    baustelle: "Mannheim Rbf", datum: isoDay(dayDate(w.monday, 2)), funktion: s.funktion, ersatz: "Bertil Bornemann" };
+  const kontext = { weekTag: w.tag, block: s.bi, tag: 2, pi: s.pi, abwesender: "Sverre Morgental",
+    baustelle: "Mannheim Rbf", datum: isoDay(dayDate(w.monday, 2)), funktion: s.funktion, ersatz: "Joris Fernbach" };
   const r = await kettenRepository.vorbereiten({ kontext, von: WER, drole: "einsatzleiter" });
   if (!r || r.refus) return `Kette abgelehnt: ${(r && r.refus && r.refus.code) || "?"}`;
   return r.neu === false ? "1 Kette schon da" : "1 Kette vorbereitet";

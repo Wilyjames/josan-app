@@ -4,7 +4,7 @@
 //
 //  GESTE JOUÉ AU NAVIGATEUR (build local, monde PGlite, compte chefin) :
 //  Lohn & Gehalt › Lohn-Monat › 🕐 Zeiterfassung › Karlsruhe Gbf ›
-//  « FABIAN NACK 07:00–15:00 » : Ist von 07:00, Ist bis 07:00 → « Speichern »
+//  « ARVID BRACHFELD 07:00–15:00 » : Ist von 07:00, Ist bis 07:00 → « Speichern »
 //  → toast « Gespeichert. », la ligne dit « ✓ geprüft −8:00 ». Une faute de
 //  frappe (la fin oubliée) devient une Ist-Zeit de zéro heure, marquée
 //  « geprüft », que « Freigeben » enverrait au Leistungsnachweis et au Lohn.

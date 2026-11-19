@@ -1159,9 +1159,9 @@ export const notationRepository = seriellesRepository(NOTATION_KEY, _notationRep
 export function seedeDemoNotation(mitarbeiter = []) {
   const jetztIso = jetzt();
   const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
-  const timon = id(1) || "timon-neuber";
-  const milan = id(3) || "milan-alder";
-  const dorian = id(0) || "dorian-hellmann";
+  const timon = id(1) || "linus-tannreich";
+  const milan = id(3) || "sverre-morgental";
+  const dorian = id(0) || "enno-sandmark";
 
   const ev = (mitarbeiterId, quelle, delta, notiz, ref) => ({
     id: "bw-" + quelle + "-" + mitarbeiterId, mitarbeiterId, quelle, delta,

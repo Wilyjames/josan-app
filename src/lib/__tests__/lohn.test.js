@@ -236,7 +236,7 @@ describe("normSd — valeurs par défaut des Stammdaten", () => {
   });
 
   // AUDIT 08.08 — ce test exigeait l'inverse : « plus de 50 Mitarbeiter, dont
-  // Dorian Hellmann », à partir de RIEN. C'était la constante
+  // Enno Sandmark », à partir de RIEN. C'était la constante
   // `MITARBEITER_STANDARD` qui les fabriquait — 64 personnes, 24 numéros de
   // portable et 22 adresses privées, livrés dans le bundle public. Elle est
   // partie ; la base est désormais la seule source. Le test encode donc la
@@ -247,7 +247,7 @@ describe("normSd — valeurs par défaut des Stammdaten", () => {
   });
 
   it("et rend intacts ceux de la base — sans réécrire tél. ni adresse", () => {
-    const nd = normSd({ mitarbeiter: [{ id: "m1", name: "Dorian Hellmann", tel: "0000 111", start: "Neue Adresse 1" }] });
+    const nd = normSd({ mitarbeiter: [{ id: "m1", name: "Enno Sandmark", tel: "0000 111", start: "Neue Adresse 1" }] });
     expect(nd.mitarbeiter).toHaveLength(1);
     expect(nd.mitarbeiter[0]).toMatchObject({ tel: "0000 111", start: "Neue Adresse 1" });
   });

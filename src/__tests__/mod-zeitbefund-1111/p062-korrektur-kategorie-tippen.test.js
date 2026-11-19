@@ -4,7 +4,7 @@
 //
 //  GESTE JOUÉ AU NAVIGATEUR (build local, monde PGlite, compte chefin,
 //  1366×768) : Lohn & Gehalt › Lohn-Monat › 🕐 Zeiterfassung › ligne
-//  « BERTIL BORNEMANN » › « Korrektur ». La boîte demande « Welche
+//  « JORIS FERNBACH » › « Korrektur ». La boîte demande « Welche
 //  Kategorie? » et montre comme libellé du champ la liste BRUTE des
 //  identifiants : « tippfehler · falsche_person · zeit_falsch · … ». La
 //  Geschäftsführung tape « Zeit falsch » → « Weiter » passe → elle écrit la

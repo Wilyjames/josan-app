@@ -3,8 +3,8 @@
 // src/modules/lohn/stundenlohnTabelle.js (stundenlohnSetzen, l.95-104).
 //
 // Parcours 098 (Administrator · Lohn), joué au navigateur sur le monde de banc local :
-// Stundenlöhne › ligne « Timon Neuber » › Std. = « -3 » › Tab → aucun dialogue ; après
-// rechargement, Lohn-Monat : « Timon Neuber … -24,00 € », Summe 126,00 € au lieu de 290,00 €.
+// Stundenlöhne › ligne « Linus Tannreich » › Std. = « -3 » › Tab → aucun dialogue ; après
+// rechargement, Lohn-Monat : « Linus Tannreich … -24,00 € », Summe 126,00 € au lieu de 290,00 €.
 // La porte des Konditionen refuse pourtant ce montant (konditionen.js l.162 :
 // « Ein Stundensatz ist nie negativ ») — la voie `basis` (Grundbestand) la contourne.
 import { describe, it, expect, vi } from "vitest";

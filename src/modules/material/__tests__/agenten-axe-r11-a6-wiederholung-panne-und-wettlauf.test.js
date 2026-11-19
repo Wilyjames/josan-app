@@ -108,7 +108,7 @@ describe("R11 · A6 + T-repetition — un geste repete reste UN fait", () => {
     });
     await expect(materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: "P-R11-BAU-2", einheitNr: 4,
-      wer: "Lager", empfaenger: "Dorian Hellmann",
+      wer: "Lager", empfaenger: "Enno Sandmark",
     })).rejects.toThrow("Diese QR-Einheit ist bereits ausgegeben");
     expect(einheitSaldo(ID, 4, bew())).toBe(1);
   });
@@ -120,7 +120,7 @@ describe("R11 · T-concurrence — deux comptoirs sur la meme position", () => {
       artikelId: ID, typ: "ausgabe", baustelle: BAU, menge: 6,
       wer: "Lager", empfaenger, empfaengerId: empfaenger.toLowerCase(),
     });
-    const ergebnis = await Promise.allSettled([geste(MA), geste("Dorian Hellmann")]);
+    const ergebnis = await Promise.allSettled([geste(MA), geste("Enno Sandmark")]);
     const durch = ergebnis.filter((r) => r.status === "fulfilled");
     const abgelehnt = ergebnis.filter((r) => r.status === "rejected");
     expect(durch, "un seul comptoir passe").toHaveLength(1);
@@ -160,7 +160,7 @@ describe("R11 · A7 + T-panne — rien ne se solde a moitie", () => {
     const vorher = JSON.stringify(bew());
     await expect(materialRepository.transferBuchen({
       artikelId: ID, vonBaustelle: BAU, nachBaustelle: "P-VERSCHWUNDEN", menge: 4,
-      wer: "Lager", grund: "Kolonne umgesetzt", empfaenger: "Dorian Hellmann",
+      wer: "Lager", grund: "Kolonne umgesetzt", empfaenger: "Enno Sandmark",
       gueltigeBaustellen: [BAU, "P-R11-BAU-2"],
     })).rejects.toThrow("Ziel-Baustelle existiert nicht mehr in der Einsatzplanung");
     expect(JSON.stringify(bew()), "le transfert est TOUT ou RIEN").toBe(vorher);
@@ -186,7 +186,7 @@ describe("R11 · A7 + T-panne — rien ne se solde a moitie", () => {
     MEM[MATERIAL_KEY] = heil;
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: BAU, menge: 1,
-      wer: "Lager", empfaenger: "Dorian Hellmann", empfaengerId: "dorian-hellmann",
+      wer: "Lager", empfaenger: "Enno Sandmark", empfaengerId: "enno-sandmark",
     });
     expect(artikelStand(artikel(), bew()).draussen).toBe(3);
   });
@@ -246,8 +246,8 @@ describe("R11 · T-integrite — le comptoir, le journal et l'inventaire disent 
     await pruefe("apres la sortie");
     await materialRepository.transferBuchen({
       artikelId: ID, vonBaustelle: BAU, nachBaustelle: "P-R11-BAU-2", menge: 2,
-      wer: "Lager", grund: "Kolonne umgesetzt", empfaenger: "Dorian Hellmann",
-      empfaengerId: "dorian-hellmann",
+      wer: "Lager", grund: "Kolonne umgesetzt", empfaenger: "Enno Sandmark",
+      empfaengerId: "enno-sandmark",
     });
     await pruefe("apres le transfert");
     await materialRepository.bewegungBuchen({

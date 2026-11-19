@@ -8,7 +8,7 @@ import { weltFuerMa } from "../../modules/einsatzsteuerung/planSenden.js";
 import { wKey } from "../../modules/bestaetigung/logic.js";
 import { heuteIso } from "../dates.js";
 
-const MA = "Dorian Hellmann";
+const MA = "Enno Sandmark";
 afterEach(() => vi.useRealTimers());
 
 

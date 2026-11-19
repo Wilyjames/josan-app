@@ -57,13 +57,13 @@ const MONTAG = inTagen(2);
 const WOCHE = {
   tag: wochenTag(MONTAG), monday: MONTAG,
   blocks: [
-    kasten({ titel: "Musterstraße 1", tage: [0, 1], uhrzeit: "07:00-17:52", namen: ["Dorian Hellmann"] }),
+    kasten({ titel: "Musterstraße 1", tage: [0, 1], uhrzeit: "07:00-17:52", namen: ["Enno Sandmark"] }),
     kasten({ titel: "Nebenweg 9", tage: [0], uhrzeit: "06:00-14:00", namen: ["Pawel Lis"] }),
     kasten({ titel: "Musterstraße 1", tage: [1, 2], uhrzeit: "07:00-18:12", namen: ["Erika Bauer"] }),
   ],
 };
 const DATA = { weeks: [WOCHE], stammdaten: { mitarbeiter: [
-  { id: "dorian-hellmann", name: "Dorian Hellmann" },
+  { id: "enno-sandmark", name: "Enno Sandmark" },
   { id: "erika-bauer", name: "Erika Bauer" },
   { id: "pawel-lis", name: "Pawel Lis" },
 ] } };
@@ -95,7 +95,7 @@ describe("n°485 ① le regroupement : un fil par (semaine, chantier)", () => {
     expect(baustelleFadenName("")).toBe("");
     expect(baustelleFadenName("—")).toBe("");
     const ohne = { tag: WOCHE.tag, monday: MONTAG, blocks: [
-      kasten({ titel: "", tage: [0], uhrzeit: "07:00-16:00", namen: ["Dorian Hellmann"] }),
+      kasten({ titel: "", tage: [0], uhrzeit: "07:00-16:00", namen: ["Enno Sandmark"] }),
       kasten({ titel: "", tage: [0], uhrzeit: "08:00-16:00", namen: ["Erika Bauer"] }),
     ] };
     const { kanon } = baustelleFadenGruppen(ohne);
@@ -124,22 +124,22 @@ describe("n°485 ② les deux écrans : UNE ligne, et l'équipe entière", () =>
     expect(m.blocks, "et il dit quels Kästen il réunit").toEqual([0, 2]);
     expect(m.fragmente).toEqual([FRAGMENT()]);
     expect(m.team.map((x) => x.name), "l'équipe est l'UNION des deux Kästen")
-      .toEqual(["Dorian Hellmann", "Erika Bauer"]);
+      .toEqual(["Enno Sandmark", "Erika Bauer"]);
     expect(m.anzahlTage, "lundi, mardi, mercredi — le mardi ne compte pas deux fois").toBe(3);
     expect(m.uhrzeit, "deux heures de fin : le fil les DIT, il n'en choisit pas une")
       .toBe("07:00-17:52 / 07:00-18:12");
   });
 
   it("LE CŒUR DU CONSTAT : les deux coéquipiers se voient, et sur le MÊME fil", () => {
-    const [dorian] = maBaustellen(DATA, "Dorian Hellmann");
+    const [dorian] = maBaustellen(DATA, "Enno Sandmark");
     const [erika] = maBaustellen(DATA, "Erika Bauer");
     expect(dorian.id, "un seul fil pour les deux").toBe(erika.id);
     expect(dorian.id).toBe(KANON());
     expect(dorian.teamOhneMich.map((x) => x.name), "Dorian voit Erika").toEqual(["Erika Bauer"]);
-    expect(erika.teamOhneMich.map((x) => x.name), "et Erika voit Dorian").toEqual(["Dorian Hellmann"]);
+    expect(erika.teamOhneMich.map((x) => x.name), "et Erika voit Dorian").toEqual(["Enno Sandmark"]);
     // …et l'homme de l'autre chantier n'est entré dans aucun des deux.
     expect(dorian.team.some((x) => x.name === "Pawel Lis"), "Nebenweg n'est pas Musterstraße").toBe(false);
-    expect(maBaustellen(DATA, "Dorian Hellmann").length, "une ligne, pas deux").toBe(1);
+    expect(maBaustellen(DATA, "Enno Sandmark").length, "une ligne, pas deux").toBe(1);
   });
 
   it("la clé que la Dispo ouvre est EXACTEMENT celle du Mitarbeiter (la règle du 04.09 tient)", () => {
@@ -155,7 +155,7 @@ describe("n°485 ③ les messages déjà écrits : lus, jamais déplacés", () =
   const posieren = (konvId, msgs) => sSet(CHAT_KONV_KEY(konvId), { messages: msgs });
 
   it("le fil canonique rend AUSSI ce qui dort sous l'ancien index, dans l'ordre du temps", async () => {
-    await posieren(KANON(), [{ id: "m-neu", ts: "2026-10-12T10:00:00.000Z", text: "vom neuen Faden", vonId: "dorian-hellmann", vonName: "Dorian Hellmann" }]);
+    await posieren(KANON(), [{ id: "m-neu", ts: "2026-10-12T10:00:00.000Z", text: "vom neuen Faden", vonId: "enno-sandmark", vonName: "Enno Sandmark" }]);
     await posieren(FRAGMENT(), [{ id: "m-alt", ts: "2026-10-11T09:00:00.000Z", text: "vom alten Faden", vonId: "erika-bauer", vonName: "Erika Bauer" }]);
     const liste = await chatRepository.nachrichten(KANON());
     expect(liste.map((m) => m.id), "les deux, du plus ancien au plus récent").toEqual(["m-alt", "m-neu"]);
@@ -178,8 +178,8 @@ describe("n°485 ③ les messages déjà écrits : lus, jamais déplacés", () =
   });
 
   it("le badge compte la conversation entière, et la quittance la fait TOUTE redescendre", async () => {
-    await posieren(KANON(), [{ id: "m-neu", ts: "2026-10-12T10:00:00.000Z", text: "a", vonId: "dorian-hellmann" }]);
-    await posieren(FRAGMENT(), [{ id: "m-alt", ts: "2026-10-11T09:00:00.000Z", text: "b", vonId: "dorian-hellmann" }]);
+    await posieren(KANON(), [{ id: "m-neu", ts: "2026-10-12T10:00:00.000Z", text: "a", vonId: "enno-sandmark" }]);
+    await posieren(FRAGMENT(), [{ id: "m-alt", ts: "2026-10-11T09:00:00.000Z", text: "b", vonId: "enno-sandmark" }]);
     expect((await chatRepository.bilanz(KANON(), "erika-bauer")).ungelesen,
       "deux messages non lus, dont un sous l'ancien index").toBe(2);
     await chatRepository.alsGelesen(KANON(), "erika-bauer");

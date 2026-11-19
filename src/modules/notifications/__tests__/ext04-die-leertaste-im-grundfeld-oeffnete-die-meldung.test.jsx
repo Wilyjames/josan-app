@@ -20,7 +20,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 
 const ZUKUNFT = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10);
-const MELDUNG = { id: "sz-1", an: "ma:dorian-hellmann", typ: "schicht_zuweisung", prioritaet: "wichtig",
+const MELDUNG = { id: "sz-1", an: "ma:enno-sandmark", typ: "schicht_zuweisung", prioritaet: "wichtig",
   titel: "Schicht zugewiesen", text: "", created_at: new Date().toISOString(),
   gelesen_am: null, bestaetigt_am: null, ziel: { tab: "schichten", datum: ZUKUNFT } };
 

@@ -36,9 +36,9 @@ const { queryClient } = await import("../../../data/queryClient.js");
 const { aktionenFuer, zaehleUngelesen } = await import("../logic.js");
 const { default: NotificationBell } = await import("../components/NotificationBell.jsx");
 
-const WHO = { art: "ma", id: "dorian-hellmann" };
+const WHO = { art: "ma", id: "enno-sandmark" };
 // Montag 05.10.2026, Tag 0 → längst vorbei am 27.10.
-const MELDUNG = { id: "schicht-aend:1", an: "ma:dorian-hellmann", typ: "schicht_aenderung",
+const MELDUNG = { id: "schicht-aend:1", an: "ma:enno-sandmark", typ: "schicht_aenderung",
   prioritaet: "kritisch", titel: "Schicht geändert", text: "",
   ziel: { tab: "plan", weekTag: "05.10-11.10.26", block: 0, tag: 0 },
   created_at: "2026-10-01T08:00:00.000Z", gelesen_am: "2026-10-01T09:00:00.000Z", bestaetigt_am: null };

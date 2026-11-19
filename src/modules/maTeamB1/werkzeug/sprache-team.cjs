@@ -27,7 +27,7 @@ const FAUX_MICRO = () => {
     const p = await b.newPage({ viewport: { width: w, height: h }, timezoneId: "Europe/Berlin" });
     const pf = []; p.on("pageerror", (e) => pf.push(String(e && e.message)));
     await p.addInitScript(FAUX_MICRO);
-    await p.goto(`http://localhost:${port}/?dev=ma&mid=dorian-hellmann`);
+    await p.goto(`http://localhost:${port}/?dev=ma&mid=enno-sandmark`);
     await p.waitForSelector(".maapp", { timeout: 90000 }); await p.waitForTimeout(2500);
     await p.locator(".maapp nav button").filter({ hasText: "Team" }).first().click(); await p.waitForTimeout(2000);
     await p.locator(".mx-trow[data-a=w-open]").first().click(); await p.waitForTimeout(2000);

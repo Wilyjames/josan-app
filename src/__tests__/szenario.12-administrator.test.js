@@ -33,7 +33,7 @@ const TAG = "20.07-26.07";
 const MONTAG = new Date("2026-07-20T00:00:00.000Z").toISOString();
 const ADMIN = "Administrator";
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
-const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
+const FABIAN = { id: "ma-fabian", name: "Arvid Brachfeld" };
 
 function macheWoche() {
   const b = emptyBlock();

@@ -30,11 +30,11 @@ const glocken = async () => (await notificationsRepository.list(VERW))
 // l. 1446-1452) — sans cette liste, `dokumentAblaufMelden` ne retrouverait même
 // pas les noms, mais la boîte du magasin (`maDokumente`) resterait la même.
 const MA = [
-  { id: "dorian-hellmann", name: "Dorian Hellmann" },
-  { id: "fabian-nack", name: "Fabian Nack" },
-  { id: "timon-neuber", name: "Timon Neuber" },
-  { id: "milan-alder", name: "Milan Alder" },
-  { id: "bertil-bornemann", name: "Bertil Bornemann" },
+  { id: "enno-sandmark", name: "Enno Sandmark" },
+  { id: "arvid-brachfeld", name: "Arvid Brachfeld" },
+  { id: "linus-tannreich", name: "Linus Tannreich" },
+  { id: "sverre-morgental", name: "Sverre Morgental" },
+  { id: "joris-fernbach", name: "Joris Fernbach" },
 ];
 
 beforeEach(() => {

@@ -15,7 +15,7 @@ async function zeilen(einsaetze, r = { st: "offen", von: "06:00", bis: "14:00", 
   const zeile = el[0];
   return { zeile, spans: elemente(zeile, (x) => x.typ === "span"), knoepfe: elemente(zeile, (x) => x.typ === "button"), fragen, gesetzt };
 }
-const E = { id: ID, name: "Dorian Hellmann", baustelle: "Karlsruhe Gbf", tag: 1, monday: "2026-11-09", net: 450 };
+const E = { id: ID, name: "Enno Sandmark", baustelle: "Karlsruhe Gbf", tag: 1, monday: "2026-11-09", net: 450 };
 
 describe("A.u-prep1 · P021-F4 ①② — l'orphelin se lit", () => {
   it("le nom : « Schicht nicht mehr im Plan », jamais la clé", async () => {
@@ -42,7 +42,7 @@ describe("A.u-prep1 · P021-F4 ③ — on ne confirme pas ce qui n'a plus de Sch
 describe("A.u-prep1 · P021-F4 — témoins : une Schicht du plan ne change pas", () => {
   it("nom, chantier et jour ; « bestätigen ✓ » ouvert, il écrit st=ok", async () => {
     const r = await zeilen([E]);
-    expect(texte(r.spans[0])).toBe("Dorian Hellmann");
+    expect(texte(r.spans[0])).toBe("Enno Sandmark");
     expect(texte(r.spans[1])).toBe("Karlsruhe Gbf · Di 10.11.");
     const b = r.knoepfe[0];
     expect(b.props.disabled).toBe(false);

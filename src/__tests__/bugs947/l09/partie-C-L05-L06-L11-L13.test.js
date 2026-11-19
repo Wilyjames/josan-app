@@ -44,8 +44,8 @@ function korpus(src, deklaration) {
 }
 
 const DATA = { stammdaten: { mitarbeiter: [
-  { id: "m1", name: "Dorian Hellmann", funktion: "150 SA" },
-  { id: "m2", name: "Timon Neuber", funktion: "150 SA" },
+  { id: "m1", name: "Enno Sandmark", funktion: "150 SA" },
+  { id: "m2", name: "Linus Tannreich", funktion: "150 SA" },
 ] } };
 
 beforeEach(() => {
@@ -59,7 +59,7 @@ describe("JOSAN-V2-L05 — le seed de démonstration n'efface plus le canal", ()
 
   it("LE CAS MESURÉ : une parole déjà postée SURVIT au seed", async () => {
     await kanalRepository.senden({ text: "LN von Wörth kommt heute Abend",
-      vonName: "Dorian Hellmann", vonRolle: "sakra", vonId: "m1" });
+      vonName: "Enno Sandmark", vonRolle: "sakra", vonId: "m1" });
     expect(await fil()).toHaveLength(1);
 
     await seedeDemoSakraKanal(DATA);

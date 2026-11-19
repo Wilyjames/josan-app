@@ -20,7 +20,7 @@ export default async ({ page, db }) => {
   await page.getByRole("button", { name: "Nachweis", exact: true }).first().click();
   await page.waitForTimeout(2000);
   await page.getByText("— Mitarbeiter wählen —").first().click(); await page.waitForTimeout(500);
-  await page.getByRole("option", { name: /Bertil/ }).first().click();
+  await page.getByRole("option", { name: /Joris/ }).first().click();
   await page.waitForTimeout(2500);
   const panel = page.locator(".ln-panel", { hasText: "AZK-Korrektur (Hand)" });
   const knopf = page.locator('[data-anker="lohn-nachweis-azk-korrektur"]');

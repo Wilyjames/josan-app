@@ -153,7 +153,7 @@ describe("Parcours 047 · Verwaltung · Team (bureau 1366×768)", () => {
     if (ohne()) return;
     const roh = (await db.query("select value from public.app_state where key = 'state:msgs'")).rows[0].value;
     const msgs = typeof roh === "string" ? JSON.parse(roh) : roh;
-    msgs.push({ id: "p047-m1", maId: "bertil-bornemann", name: "Bertil Bornemann", from: "ma", topic: "allgemein",
+    msgs.push({ id: "p047-m1", maId: "joris-fernbach", name: "Joris Fernbach", from: "ma", topic: "allgemein",
       text: "Adresse geändert p047 (erfunden)", ts: new Date().toISOString(), rd: false, rm: true });
     await kvSetzen("state:msgs", msgs);
     const { page, ctx } = await sitzung("verwaltung");

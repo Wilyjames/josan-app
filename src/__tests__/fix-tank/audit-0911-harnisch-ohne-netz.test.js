@@ -32,7 +32,7 @@ afterEach(() => { globalThis.location = vorher; globalThis.fetch = echtFetch; })
 
 describe("⑤ · le harnais DEV ne joint aucun hôte", () => {
   it("① fetch du client : refus local DEMO_WELT, rien n'est envoyé — dispo, ma, palette", async () => {
-    for (const s of ["?dev=dispo&welt=komm", "?dev=ma&mid=dorian-hellmann", "?dev=ma&welt=palette"]) {
+    for (const s of ["?dev=dispo&welt=komm", "?dev=ma&mid=enno-sandmark", "?dev=ma&welt=palette"]) {
       suche(s);
       expect(netzGesperrt(), s).toBe(true);
       const r = await demoWeltFetch(spion)("https://audit-erfunden.supabase.co/rest/v1/papierkorb?select=id");
