@@ -220,7 +220,7 @@ async function zusatzSchreiben(id, mutation) {
   if (!id) return null;
   const S = await sGet(ZEITBEFUND_KEY, {});
   const alt = S[id] || null;
-  const neu = await zbMaIdFuellen(mutation(alt ? { ...alt } : null));   // ticket ma_id (lohn:zb_ma_id_1118, AUS) : le maId de la cellule s'il manque
+  const neu = await zbMaIdFuellen(mutation(alt ? { ...alt } : null), { fremd: zbFremd(alt, { id, wer: akteurPerson(verlaufAkteur()), rolle: (verlaufAkteur() || {}).drole }) });   // ticket ma_id (lohn:zb_ma_id_1118, AUS) : le maId de la cellule s'il manque
   if (!neu) return alt;
   neu.ts = jetztIso();
   await sSet(ZEITBEFUND_KEY, { ...S, [id]: neu });

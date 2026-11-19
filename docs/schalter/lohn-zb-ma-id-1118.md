@@ -20,3 +20,9 @@ Ticket ma_id (M6, 18.11.2026) : 823/825 entrées de `state:zeitbefunde` n'ont pa
 update public.app_config set value = value || '{"lohn:zb_ma_id_1118": "an"}'::jsonb where key = 'read_from';
 ```
 Retour en arrière : supprimer l'entrée (la greffe rend alors l'appel de 150200, à l'octet).
+
+## Sur la prod 90063f1ab4 — compatibilité avec 150400 (19.11.2026)
+`lohn:zb_fremd_schreiben_1118` est AN en prod : le serveur refuse (42501) qu'une session MA change `person.maId` sur l'entrée d'un COLLÈGUE.
+Sous `lohn:zb_ma_id_1118` AN, `zbMaIdFuellen` ne pose donc RIEN sur l'entrée existante d'un autre écrite par une session MA (le Sakra). L'identité se décide par `zbFremd`, comme au serveur : nom replié, sinon la part `|p:` de la clé. Sans cela, la Meldung du Sakra tomberait.
+Sa propre entrée, le bureau et une entrée nouvelle : remplies comme avant. Banc : `zb-ma-id-1118.test.js` (rouge sans le correctif).
+Côté serveur, la greffe de 150300 dans `app_state_ma_zeitbefunde_sicht` ne croise pas 150400 : 150400 ne touche pas cette fonction (0 occurrence). Le md5 de 150300 est inchangé : `0a3ea6632b86`.
