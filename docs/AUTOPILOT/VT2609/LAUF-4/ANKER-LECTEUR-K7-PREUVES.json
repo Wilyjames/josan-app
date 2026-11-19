@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-19T03:35:39.731Z",
+ "erzeugtAm": "2026-11-19T04:16:39.894Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 8080,
- "releve": 5560,
+ "releve": 5561,
  "noms": 5,
  "citations": 9,
  "dossier": [
@@ -3871,6 +3871,7 @@
       "konto-start-plan@src/legacy/App.jsx:17999",
       "konto-zugaenge-nur-lesen@src/legacy/App.jsx:18125",
       "konto.benachrichtigungen@src/legacy/App.jsx:18035[prop]",
+      "konto.name-leer@src/legacy/App.jsx:18005",
       "konto.schirm@src/legacy/App.jsx:17975",
       "konto.zugang-suche@src/legacy/App.jsx:18089",
       "kontrolle-vorbereiten@src/modules/projekte/components/KontrolleVorbereiten.jsx:317",
