@@ -238,6 +238,7 @@ const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];
 //  tait aussi la ligne lue du serveur sous AUS (rechtImSchirm).
 export const SONDERRECHTE_HINTER_SCHALTER = Object.freeze([
   ["sonder.vertrag_kontingent_freigabe", "Planung", "Wochenkontingent überschreiten freigeben", "Gibt einen Mitarbeiter für eine Woche frei, wenn seine geplanten Stunden mehr als 15 % über dem Wochenkontingent seines Vertrags liegen und die Sperre an ist. Die Freigabe wird im Verlauf festgehalten (wer, wann, Woche, Mitarbeiter). Wirkt nur im Bildschirm.", ["master", "chefin", "einsatzleiter"], "planung:vertrag_kontingent_1119"],   // lecteur lib/planung/vertragsKontingent.js ; saat 20261119142000
+  ["sonder.gf_abteilung_steuerung", "Rechte", "Steuerung je Abteilung (Geschäftsführung)", "Sieht oben in jedem Menü einer Abteilung (außer Disposition und Kommunikation) deren Lage, Aufgaben, Ziele und Berichte. Nur lesen. Wirkt erst mit dem Schalter gf:abteilung_steuerung_1119.", ["chefin"], "gf:abteilung_steuerung_1119"],   // T45.5 (19.11.2026) : lecteur modules/koordination/gfAbteilungSteuerung.js (darfGfSteuerung, rechtOderStandard) ; saat 20261119191000 ; AUS = écran des droits d'hier
 ].map(([recht, gruppe, label, erklaerung, standard, schalter]) => Object.freeze({ recht, gruppe, label, erklaerung, standard, schalter })));
 export const RECHT_HINTER_SCHALTER = Object.freeze(Object.fromEntries(SONDERRECHTE_HINTER_SCHALTER.map((s) => [s.recht, s.schalter])));
 export function rechtImSchirm(recht) {
