@@ -163,7 +163,7 @@ export function useLohnStatusMap(data, kfg) {
   }); const istGiltQ = useQuery({ queryKey: LOHN_IST_GILT_QK, queryFn: () => sGet("state:ist", {}), enabled: !!(kfg && kfg.nurBestaetigt) && istGiltAn() }); const abrGiltQ = useQuery({ queryKey: LOHN_ABR_GILT_QK, queryFn: () => sGet("state:zeitbefunde", {}), enabled: !!(kfg && kfg.nurBestaetigt) && abrechnungGiltAn() });   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117 / lohn:abrechnung_gilt_bestaetigt_1117 ; AUS = keine Lesung
   const statusMap = useMemo(
     () => (kfg && kfg.nurBestaetigt
-      ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), istGiltQ.data), abrGiltQ.data)
+      ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), istGiltQ.data), abrGiltQ.data, data)
       : null),
     [kfg, confQ.data, data, istGiltQ.data, abrGiltQ.data]);
   return { statusMap, confQ };

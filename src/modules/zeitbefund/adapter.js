@@ -458,8 +458,13 @@ export function antragFuerTag(antraege, name, tag) {
  *  Aucun FAIT ne vient d'ici : si le sidecar prétendait qu'un homme est
  *  présent alors que `state:anwesen` se tait, ce serait deux vérités pour une
  *  journée, exactement ce que l'update 17 supprime. */
+/** L'entrée du sidecar d'UN Zeitbefund (identité exacte, sinon le repli sans sid AB-ZB1) — la recherche de `mitZusatz`,
+ *  exportée pour la paie (istGilt.js, clé lohn:gilt_case_nach_plan_1119 : la case par le PLAN, pas par l'ort stocké). */
+export function zusatzFuerZeitbefund(zb, Z) {
+  return zb && zb.id && Z && typeof Z === "object" ? (Z[zb.id] || (ohneSidAn() ? zusatzOhneSid(zb, Z) : null)) : null;
+}
 function mitZusatz(zb, Z) {
-  const z = zb.id ? (Z[zb.id] || (ohneSidAn() ? zusatzOhneSid(zb, Z) : null)) : null;   // AB-ZB1 (AUS) : l'Einsatz de la paie n'a pas de sid
+  const z = zusatzFuerZeitbefund(zb, Z);   // AB-ZB1 (AUS) : l'Einsatz de la paie n'a pas de sid
   if (!z || typeof z !== "object") return zb;
   const q = z.quellen && typeof z.quellen === "object" ? z.quellen : null;
   if (q) {

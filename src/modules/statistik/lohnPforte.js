@@ -47,7 +47,7 @@ export async function lohnQuellenLesen(lesen, data, { heute = undefined } = {}) 
   try {
     const konfig = lohnMonatKonfig(await lohnRepository.konfig(), heute);
     if (!konfig.nurBestaetigt) lohnZaehlt = lohnPforte(konfig, null);
-    else if (conf !== undefined && conf2 !== undefined) lohnZaehlt = lohnPforte(konfig, statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, conf || {}, conf2 || {}), ist), zeitbefunde));   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
+    else if (conf !== undefined && conf2 !== undefined) lohnZaehlt = lohnPforte(konfig, statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, conf || {}, conf2 || {}), ist), zeitbefunde, data));   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
   } catch { lohnZaehlt = null; }
   return { befund, lohnZaehlt };
 }
