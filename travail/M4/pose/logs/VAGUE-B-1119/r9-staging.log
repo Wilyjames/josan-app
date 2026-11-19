@@ -1,0 +1,13 @@
+00:39:53Z vague B : {"abschluss.laufender_monat_zu":"an","lesen:spiegel_konto_marke":"an","mae:fiche_mehrdeutig_streng":"an","plan:kopie_nur_eigene":"an","chat:abteilung_gesten_eigene":"an","chat:archiv_verrou":"an","antraege:motiv_nur_entscheider":"an","geld_sicht.potenzial":"ein"}
+avant: [{"v":{"chat:archiv_verrou":null,"geld_sicht.potenzial":null,"plan:kopie_nur_eigene":null,"lesen:spiegel_konto_marke":null,"mae:fiche_mehrdeutig_streng":null,"abschluss.laufender_monat_zu":null,"chat:abteilung_gesten_eigene":"an","antraege:motiv_nur_entscheider":"an"}}]
+B-AUS  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 1
+B-AUS Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 21 p90 68
+B-AUS-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 29 p90 135
+00:41:19Z AN posé au staging
+B-AN  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 0
+B-AN Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 23 p90 74
+B-AN-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 28 p90 95
+Administrator 1280: AUS n77 ü0 f0 h0 c0 21ms | AN n77 ü0 f0 h0 c0 23ms → PASS
+Administrator 390: AUS n107 ü0 f0 h0 c0 29ms | AN n107 ü0 f0 h0 c0 28ms → PASS
+MA 390: AUS n8 ü0 f0 h0 c0 0ms | AN n8 ü0 f0 h0 c0 0ms → PASS
+00:42:36Z vague B : PASS

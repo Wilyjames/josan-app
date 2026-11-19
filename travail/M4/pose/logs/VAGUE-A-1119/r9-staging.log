@@ -1,0 +1,13 @@
+00:36:52Z vague A : {"fehler:leere_liste_erneut_laden":"an","fehler:lesefehler_kanal":"an","diagnose:nicht_gelesen_magazine":"an","planung:fahrer_kandidaten":"an","ma:heute_karte_lesung":"an","ma:meine_meldungen_profil":"an","fahrgemeinschaft:handfahrten_ma_profil":"an","ze:sakra_rolle_knoepfe_aus":"an","ma:startpunkt_meldung_lesung":"an"}
+avant: [{"v":{"ma:heute_karte_lesung":"an","fehler:lesefehler_kanal":null,"ma:meine_meldungen_profil":"an","planung:fahrer_kandidaten":null,"ze:sakra_rolle_knoepfe_aus":null,"ma:startpunkt_meldung_lesung":"an","diagnose:nicht_gelesen_magazine":null,"fehler:leere_liste_erneut_laden":null,"fahrgemeinschaft:handfahrten_ma_profil":null}}]
+A-AUS  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 0
+A-AUS Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 22 p90 81
+A-AUS-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 34 p90 116
+00:38:22Z AN posé au staging
+A-AN  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 1
+A-AN Administrator 1280: écrans 90, débordement 0, erreur-page 0, clic-raté 15, http>=400 0, console 0, ms méd 20 p90 77
+A-AN-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 33 p90 127
+Administrator 1280: AUS n77 ü0 f0 h0 c0 22ms | AN n75 ü0 f0 h0 c0 20ms → PASS
+Administrator 390: AUS n107 ü0 f0 h0 c0 34ms | AN n107 ü0 f0 h0 c0 33ms → PASS
+MA 390: AUS n8 ü0 f0 h0 c0 0ms | AN n8 ü0 f0 h0 c0 0ms → PASS
+00:39:40Z vague A : PASS
