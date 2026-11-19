@@ -3340,6 +3340,21 @@
    "quoi": "Candidat 2 des hotfix du 19.11 (ASM) : assemblage, staging, R9, prod",
    "qui": "M6.asm-41-42",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "13:17Z",
+   "preuve": "journal T45-PROD 13:17:00Z ; carte 74640d126915 CMP IDENTIQUE",
+   "prevu": "",
+   "attendu": "un Mitarbeiter peut répondre à sa semaine même sans entrée existante ; puis protection des homonymes rétablie",
+   "type": "etape",
+   "note": "19.11 13:14Z capture propriétaire : 42501 sur state:conf2 en répondant. Cause : sous ma:homonym_kein_namensrueckfall=an le client écrit <tag>_<maId>, la règle d écriture endet:_{name} refuse. 13:17:00Z : interrupteur AUS en prod (staging 13:16:30Z), réparé. Vrai correctif en cours : migration 20261119141500 (greffe schluessel_eigen sous AN), banc PGlite, puis CTRL, staging, prod, AN.",
+   "id": "HF-CONF2-MAID-1119",
+   "phase": "Nuit 19.11",
+   "quoi": "HOTFIX : réponse d un Mitarbeiter refusée par le serveur (state:conf2, clé par maId)",
+   "qui": "M6",
+   "controle": "CTRL"
   }
  ]
 }
