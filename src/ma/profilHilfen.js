@@ -24,6 +24,13 @@ import { schalterAn } from "../data/backendFlag.js";
 export const MA_PROFIL_P57A_SCHALTER = "ma:profil_p57a";
 export function p57aAn() { try { return schalterAn(MA_PROFIL_P57A_SCHALTER) === true; } catch { return false; } }
 
+//  T44.9 (19.11) — l'aide de « PASSWORT ÄNDERN » disait 6 alors que l'écran refuse
+//  moins de 10 (savePassword, AuthGate, rechte/neuesPasswort.js). Clé livrée AUS :
+//  AUS = l'aide d'aujourd'hui au mot près. Fiche : docs/schalter/ma-profil-pw-hinweis-1119.md
+export const MA_PROFIL_PW_HINWEIS_SCHALTER = "ma:profil_pw_hinweis_1119";
+export function pwHinweisAn() { try { return schalterAn(MA_PROFIL_PW_HINWEIS_SCHALTER) === true; } catch { return false; } }
+export function pwHinweisText(an) { return an ? "Mindestens 10 Zeichen. Ändert dein Login-Passwort." : "Mindestens 6 Zeichen. Ändert dein Login-Passwort."; }
+
 /** 04-6 — jamais le texte brut (anglais) du serveur d'authentification. */
 export function passwortFehlerText(error) {
   const m = String((error && (error.message || error.msg || error.error_description)) || error || "").toLowerCase();
