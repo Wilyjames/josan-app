@@ -15,3 +15,4 @@ UPDATE 00:58:00.111Z {"notify.ohne_recht_nur_eigene":"ein"}
 production read_from : 983 clés · md5 bec1cec8feaf
 CMP IDENTIQUE
 production 0.1 h : 0 lignes d'erreur (plafond 1000)
++5 01:03:00Z : accueil 0,217 s, bundle 0,337 s (pic réseau) ; remesuré 01:03:18Z ×2 : accueil 0,148/0,150 s, bundle 0,263/0,245 s. err24 0,2 h : 0. Carte 983 bec1 tenue.
