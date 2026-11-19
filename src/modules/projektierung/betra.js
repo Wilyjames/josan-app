@@ -99,6 +99,13 @@ export function betraNormal(roh) {
   if (roh.ohneLa === true) b.ohneLa = true;
   if (roh.keineWarnung === true) b.keineWarnung = true;
   if (istZahl(roh.gleisabstandM) && roh.gleisabstandM > 0) b.gleisabstandM = roh.gleisabstandM;
+  // Le Formbogen Lf 819.1305 (lecture élargie, clé projektierung:lf_abschnitt1) : gardé quand il est là.
+  if (roh.formbogen && typeof roh.formbogen === "object") {
+    const fb = {};
+    for (const k of ["antrag", "strecke", "verortung"]) if (text(roh.formbogen[k])) fb[k] = text(roh.formbogen[k]).slice(0, 120);
+    for (const k of ["vKmh", "kennziffer"]) if (istZahl(roh.formbogen[k])) fb[k] = roh.formbogen[k];
+    if (Object.keys(fb).length) b.formbogen = fb;
+  }
   b.sperrungen = liste(roh.sperrungen).map((s) => ({
     gleis: text(s.gleis), planGleis: text(s.planGleis), art: SPERR_ART.includes(s.art) ? s.art : null,
     vonDatum: isoDatum(s.vonDatum), vonZeit: uhrzeit(s.vonZeit), bisDatum: isoDatum(s.bisDatum), bisZeit: uhrzeit(s.bisZeit),

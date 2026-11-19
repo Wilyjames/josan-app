@@ -6,8 +6,11 @@ import * as pdfLib from "pdf-lib";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
 import { betraAusText } from "../betraLesen.js";
 import { betraNormal } from "../betra.js";
-import { lfSignalPunkte, lfStellenLesen } from "../betraLfLesen.js";
-import { LF1_ARBEITEN, istLfAufAbbau, lfAbschnitt1, lfAbschnitt1Setzen, lfAbschnitt1Text, lfPunkteSetzen, lfZeitraum } from "../lfAbschnitt1.js";
+import { lfFormbogenAusFeldern, lfSignalPunkte, lfStellenLesen } from "../betraLfLesen.js";
+import { siplaModell } from "../siplaModell.js";
+import { hinweisText } from "../hinweisText.js";
+import { seite, z } from "./siplaFixture.js";
+import { LF1_ARBEITEN, istLfAufAbbau, lfAbschnitt1, lfAbschnitt1Setzen, lfAbschnitt1Text, lfLeseMeldung, lfPunkteSetzen, lfZeitraum } from "../lfAbschnitt1.js";
 import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { DOSSIER_ANGABEN_FREI } from "../dossier.js";
 import { createElement } from "react";
@@ -167,6 +170,10 @@ describe("l'Abschnitt 1 Lf (lfAbschnitt1.js)", () => {
     expect(a1.punkte.map((p) => p.dauerMin)).toEqual(["10", "10"]);
     expect([wert(a1, "arbeitsgleis"), wert(a1, "breiteRechtsGleis"), wert(a1, "breiteLinksGleis")]).toEqual(["Gleis 3", "Feldseite", ""]);
     expect(a1.offen).toEqual(expect.arrayContaining(["breiteLinksGleis", "ort", "betriebsstelle"]));
+    // Dans une gare, une seule voie : les deux voisins se saisissent, rien n'est deviné (plan NW5 de la maison : 9402 et 9404).
+    const imBf = lfAbschnitt1({ ...eine, langsamfahrstellen: [{ ...eine.langsamfahrstellen[0], bahnhof: "Bf Musterstadt" }] });
+    expect([wert(imBf, "ort"), wert(imBf, "breiteLinksGleis"), wert(imBf, "breiteRechtsGleis")]).toEqual(["Bahnhof", "", ""]);
+    expect(imBf.offen).toEqual(expect.arrayContaining(["breiteLinksGleis", "breiteRechtsGleis"]));
   });
   it("sans Betra : tout ce que la Betra donne reste à remplir, et les points aussi", () => {
     const a1 = lfAbschnitt1(null);
@@ -296,5 +303,67 @@ describe("l'écran (rendu statique)", () => {
   it("l'outil sans dossier : le champ pour lire la Betra ; le plan Lf lui-même : pas de Projektierung", () => {
     expect(renderToStaticMarkup(createElement(LfAbschnitt1Frei, {}))).toContain('data-anker="projektierung-lf1-betra-datei"');
     expect(renderToStaticMarkup(createElement(LfOhneProjektierung, { nummer: "XX1-27-00001" }))).toContain("keine Projektierung nötig");
+  });
+});
+
+describe("tous les documents d'un Lf (19.11.2026, campagne sur les documents du propriétaire)", () => {
+  // Les noms de champs sont ceux du Formbogen 819.1305 de DB InfraGO ; les valeurs sont inventées.
+  const FELDER = {
+    "VzG-Strecke": "9999", "Verortung der vorübergehenden Lfst": "XMS-XBH", "Geschwindigkeit der Lfst": "120", "Signal-Lf-1-Kennziffer": "12",
+    "Lfst-Bestehenszeitraum_Datum_Beginn": "10.08.2027", "Lfst-Bestehenszeitraum_Uhrzeit_Beginn": "00:00",
+    "Lfst-Bestehenszeitraum_Datum_Ende": "04.09.2027", "Lfst-Bestehenszeitraum_Uhrzeit_Ende": "23:59",
+    "-[Antrags-]Nr._Auswahl": "Betra-Antrags-Nr.:", "Betra-[Antrags-]Nummer": "123456", "Lfst-Gültigkeitszeitraum": "MO 10.08.207, 00:00 Uhr- FR, 04.09.2027",
+  };
+  it("le Formbogen 819.1305 : période, Strecke, lieu, vitesse, Kennziffer, demande de Betra ; les points restent à saisir", () => {
+    const fb = lfFormbogenAusFeldern(FELDER);
+    expect(fb.betra).toMatchObject({ nummer: null, gueltigVon: "2027-08-10", gueltigVonZeit: "00:00", gueltigBis: "2027-09-04", gueltigBisZeit: "23:59",
+      formbogen: { antrag: "123456", strecke: "9999", verortung: "XMS-XBH", vKmh: 120, kennziffer: 12 }, langsamfahrstellen: [] });
+    expect(fb.hinweise.map((h) => h.code)).toEqual(["lf_formbogen_ohne_standorte"]);
+    const a1 = lfAbschnitt1(betraNormal(fb.betra));
+    const w = (id) => a1.felder.find((f) => f.id === id).wert;
+    // Les plans de la maison faits sur un tel Formbogen disent exactement : 09.08. 00:00 – 05.09. 00:00.
+    expect([w("inKraft"), w("ausserKraft"), w("betriebsstelle"), w("weitere"), w("betra")]).toEqual(["09.08.2027 um 00:00", "05.09.2027 um 00:00", "9999 XMS-XBH", "Formbogen 819.1305, Betra-Antrags-Nr. 123456", ""]);
+    expect(a1.punkte).toEqual([]);
+    expect(a1.offen).toContain("punkte");
+    expect(lfLeseMeldung({ art: "lf_formbogen", betra: fb.betra, hinweise: fb.hinweise }).satz).toMatch(/Lageplanskizze/);
+  });
+  it("un autre PDF, ou un Formbogen sans période lisible, n'est pas pris pour ce qu'il n'est pas", () => {
+    expect(lfFormbogenAusFeldern({})).toBe(null);
+    expect(lfFormbogenAusFeldern({ Name: "x" })).toBe(null);
+    const ohne = lfFormbogenAusFeldern({ ...FELDER, "Lfst-Bestehenszeitraum_Datum_Ende": "31.02.2027" });
+    expect(ohne.betra.gueltigVon).toBeUndefined();
+    expect(ohne.hinweise.map((h) => h.code)).toContain("lf_formbogen_zeitraum_offen");
+    for (const h of ohne.hinweise) expect(hinweisText(h)).not.toBe(h.code);
+  });
+  it("« In Kraft ab So., 19.07.2027, 20:00 Uhr » : le jour de semaine devant la date ne cache plus la validité (clé allumée seulement)", () => {
+    const kopf = ["Betra Nr. F 765432 27", "In Kraft ab So., 18.07.2027, 20:00 Uhr", "Außer Kraft ab Fr., 13.08.2027, 18:00 Uhr", "Betriebs- und Bauanweisung", ...KOPF.slice(4)];
+    const an = betraAusText([...kopf, ...TABELLE, ...ENDE], { lfErweitert: true }).betra;
+    expect([an.gueltigVon, an.gueltigVonZeit, an.gueltigBis, an.gueltigBisZeit]).toEqual(["2027-07-18", "20:00", "2027-08-13", "18:00"]);
+    expect(betraAusText([...kopf, ...TABELLE, ...ENDE]).betra.gueltigVon).toBeFalsy();
+  });
+  it("un Sicherungsplan déposé à la place de la Betra : la phrase le dit, la Betra lue reste", () => {
+    const m = lfLeseMeldung({ art: null, betra: {}, hinweise: [{ code: "betra_ist_sicherungsplan" }] });
+    expect(m).toEqual({ satz: expect.stringMatching(/ist ein Sicherungsplan, keine Betra/), uebernehmen: false });
+    expect(lfLeseMeldung({ art: "betra", betra: { langsamfahrstellen: [{ signale: [{}, {}] }] }, hinweise: [] }).satz).toMatch(/gelesen: 2/);
+    expect(lfLeseMeldung({ art: "betra", betra: { langsamfahrstellen: [] }, hinweise: [] }).satz).toMatch(/keine Standorte/);
+  });
+  it("le document de prolongation (132.0118V18) n'est pas lu comme un plan « | » : il dit quel plan il prolonge et jusqu'à quand", () => {
+    const seiten = [seite(1, [
+      z("Eingangsdatum: 24.09.2027  |  Abschnitt 1 Nr.: AAAAAAAAAAA"), z("Sicherungsplan Nr.  |  zu Betra Nr."), z("XX1-27-00077(1)"),
+      z("Dokument zur Verlängerung der Gültigkeitsdauer des Sicherungsplans"), z("In Kraft ab 25.09.2027  |  um  |  18:00  |  Uhr,"),
+      z("Neu Außer Kraft ab 12.12.2027  |  um  |  23:59  |  Uhr"), z("Verlängern bis: 12.12.2027"),
+    ])];
+    const m = siplaModell(seiten, { mitLesung: true, erweitert: true });
+    expect(m.kopf.nummer).toBe(null);
+    expect(m.kopf.verlaengerung).toEqual({ plan: "XX1-27-00077", dokument: "XX1-27-00077(1)", ausserKraft: { datum: "12.12.2027", uhrzeit: "23:59" } });
+    const h = m.hinweise.find((x) => x.code === "sipla_verlaengerung");
+    expect(hinweisText(h)).toBe("Diese Datei verlängert den Sicherungsplan XX1-27-00077 bis 12.12.2027 (Vordruck 132.0118V18). Sie ist kein eigener Sicherungsplan: bitte den Sicherungsplan selbst lesen lassen; die neue Gültigkeit steht in diesem Dokument.");
+    // Sans la lecture élargie : comme avant (le séparateur était pris pour le numéro).
+    expect(siplaModell(seiten, { mitLesung: true }).kopf.nummer).toBe("|");
+  });
+  it("les plans Lf de la maison, quelle que soit leur 1.2, ne demandent aucune Projektierung", () => {
+    for (const arbeiten of ["Auf -Abbau& wartung LF Signale", "Auf-Abbau-Wartung LF Signale", "Auf Abbau und Wartung LF Signale", "Auf-Abbau & Wartung Lf Signale", "Auf- und Abbau Lf-Signale", "Auf-Abbau & Wartung LF Signale"]) {
+      expect(istLfAufAbbau({ abschnitte1: [{ arbeiten }] }), arbeiten).toBe(true);
+    }
   });
 });

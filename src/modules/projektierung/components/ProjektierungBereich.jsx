@@ -403,6 +403,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       const frueher = modell.kopf && modell.kopf.nummer ? liste.find((e) => e.nummer === modell.kopf.nummer) : null;
       const altes = frueher ? await projektierungRepository.laden(frueher.id) : null;
       const r = altes && !altes.fehler && altes.dossier ? neueLesungUebernehmen(altes.dossier, neu, { haus }) : vorlage ? alsVorlageUebernehmen(vorlage, neu) : dossierAnlegen(neu);
+      // Le document de prolongation (132.0118V18) n'est pas un plan : il le dit, et la saisie à la main ne s'ouvre pas.
+      const verlaengerung = r.fehler && (modell.hinweise || []).find((h) => h.code === "sipla_verlaengerung");
+      if (verlaengerung) { if (toast) toast(tt(hinweisText(verlaengerung))); return; }
       if (r.fehler) {
         if (toast) toast(tt(r.fehler === "akteur_fehlt" ? REFUS_SATZ.akteur_fehlt : DOSSIER_FEHLER_SATZ[r.fehler] || "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10."));
         setManuell({ start: modell });   // la lecture n'a pas suffi : la saisie à la main s'ouvre, pré-remplie

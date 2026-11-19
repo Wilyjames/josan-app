@@ -12,6 +12,7 @@ import { LF_TEXT } from "./hinweisTextLf.js"; import { LESUNG_TEXT } from "./hin
 
 export const HINWEIS_TEXT = Object.freeze({ ...KONTROLLE_TEXT, ...LESUNG_TEXT, ...AKUSTIK_TEXT, ...AUFBAU_TEXT, ...AUSTAUSCH_TEXT, ...BEDARF_TEXT, ...BETRA_TEXT, ...DOSSIER_TEXT, ...EINWEISUNG_TEXT, ...FA_TEXT, ...HANDSCHALTER_TEXT, ...KALKULATION_TEXT, ...MANUELL_TEXT, ...PRUEFLISTE_TEXT, ...SONDER_TEXT, ...VERBINDUNG_TEXT, ...WOCHENPLAN_TEXT, ...RECHENWEG_TEXT, ...STRECKENBAND_TEXT,
   kein_sicherungsplan: "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10.",
+  sipla_verlaengerung: (h) => `Diese Datei verlängert den Sicherungsplan ${h.plan || "—"}${h.bis ? ` bis ${h.bis}` : ""} (Vordruck 132.0118V18). Sie ist kein eigener Sicherungsplan: bitte den Sicherungsplan selbst lesen lassen; die neue Gültigkeit steht in diesem Dokument.`,
   ausgabe_unbekannt: "Die Ausgabe des Vordrucks wurde nicht erkannt.",
   mehrere_massnahmen_angekreuzt: "Für dieses Gleis sind mehrere Sicherungsmaßnahmen angekreuzt.",
   keine_massnahme_angekreuzt: "Für dieses Gleis ist keine Sicherungsmaßnahme angekreuzt.",

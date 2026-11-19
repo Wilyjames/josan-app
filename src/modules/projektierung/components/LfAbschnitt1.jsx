@@ -26,7 +26,7 @@ import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { faAbschnitt1UnterschriftSetzen } from "../faAbschnitt1.js";
-import { LF1_PUNKTE_MAX, LF1_PUNKT_DAUER_MIN, LF1_PUNKT_LAENGE_M, LF1_WEG, lfAbschnitt1, lfAbschnitt1Setzen, lfAbschnitt1Text, lfPunkteSetzen } from "../lfAbschnitt1.js";
+import { LF1_PUNKTE_MAX, LF1_PUNKT_DAUER_MIN, LF1_PUNKT_LAENGE_M, LF1_WEG, lfAbschnitt1, lfAbschnitt1Setzen, lfAbschnitt1Text, lfLeseMeldung, lfPunkteSetzen } from "../lfAbschnitt1.js";
 import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { betraPdfLesen } from "../betraLesen.js";
 import { betraNormal } from "../betra.js";
@@ -223,6 +223,7 @@ export default function LfAbschnitt1Frei({ toast, firma, akteurName }) {
   const [datei, setDatei] = useState("");
   const [eingaben, setEingaben] = useState({});
   const [liest, setLiest] = useState(false);
+  const [satz, setSatz] = useState("");
   const lesen = async (file) => {
     if (!file || liest) return;
     setLiest(true);
@@ -230,10 +231,11 @@ export default function LfAbschnitt1Frei({ toast, firma, akteurName }) {
       const pdfjs = await pdfjsLaden();
       const bytes = await file.arrayBuffer();
       const r = await mitPdfWorker(pdfjs, (worker) => betraPdfLesen(pdfjs, bytes, { worker, lfErweitert: true }));
-      const b = betraNormal(r.betra);
-      setBetra(b); setDatei(file.name || ""); setEingaben({});
-      const n = (b.langsamfahrstellen || []).reduce((s, l) => s + (l.signale || []).length, 0);
-      if (toast) toast(n ? `${tt("Lf-Signale aus der Betra gelesen")}: ${n}. ${tt("Bitte jede Angabe prüfen.")}` : tt("In diesem Dokument wurden keine Standorte von Lf-Signalen erkannt. Die Punkte sind von Hand einzutragen."));
+      const meldung = lfLeseMeldung(r);
+      // Un Sicherungsplan déposé par erreur ne remplace pas la Betra déjà lue.
+      if (meldung.uebernehmen) { setBetra(betraNormal(r.betra)); setDatei(file.name || ""); setEingaben({}); }
+      setSatz(meldung.satz);
+      if (toast) toast(tt(meldung.satz));
     } catch { if (toast) toast(tt("Das Dokument konnte nicht gelesen werden.")); } finally { setLiest(false); }
   };
   const kopf = (
@@ -242,7 +244,8 @@ export default function LfAbschnitt1Frei({ toast, firma, akteurName }) {
         <input className="inp" type="file" accept="application/pdf" data-anker="projektierung-lf1-betra-datei" disabled={liest}
           onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; lesen(f); }} />
       </label>
-      <span className="pj-fa1-leise">{betra ? `${tt("Gelesen")}: ${datei || "—"}` : tt("Die Betra mit den Standorten der Lf-Signale (Abschnitt 3.1.1). Nichts wird gespeichert.")}</span>
+      <span className="pj-fa1-leise">{betra ? `${tt("Gelesen")}: ${datei || "—"}` : tt("Die Betra mit den Standorten der Lf-Signale (Abschnitt 3.1.1) oder der Formbogen der Langsamfahrstellen. Nichts wird gespeichert.")}</span>
+      {satz && <span className="pj-fa1-leise" data-anker="projektierung-lf1-lesung" role="status">{tt(satz)}</span>}
     </div>
   );
   return <LfAbschnitt1Formular betra={betra} eingaben={eingaben} onEingaben={(neu) => { setEingaben(neu || {}); return true; }} akteurName={akteurName} firma={firma} toast={toast} kopf={kopf} />;
