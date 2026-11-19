@@ -3310,6 +3310,21 @@
    "quoi": "HOTFIX CSS du chat (ordre propriétaire) : la barre du bas recouvre le dernier message",
    "qui": "M6",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "planification selon le contrat : quota hebdo, tolérance +15 % avec message, au-delà avertissement ; réglage de blocage, déblocage par l Einsatzleitung pour un Mitarbeiter ; sans contrat : alerte Einsatzplaner et quota saisi par lui",
+   "type": "etape",
+   "note": "19.11 12:40Z : ordre propriétaire, hotfix urgent. Rôle qui débloque = Einsatzleitung (confirmé). Défauts M6 : semaine lun-dim, déblocage pour la semaine, réglage de blocage éteint au départ, aucun effet paie. Lecture du code en cours.",
+   "id": "HF-VERTRAG-PLANUNG-1119",
+   "phase": "Nuit 19.11",
+   "quoi": "HOTFIX : planifier chaque Mitarbeiter selon son contrat (Minijob…), tolérance 15 %",
+   "qui": "M6",
+   "controle": "CTRL"
   }
  ]
 }
