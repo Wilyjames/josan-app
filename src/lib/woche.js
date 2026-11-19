@@ -8,7 +8,7 @@ import { psaFor, safeFor } from "./psa.js";
 // premier champ ajouté — c'est le motif exact de `leererTag` plus bas.
 import { neueSid, sidFuer } from "./schichtId.js";
 import { istAtws, boxenZahl } from "./atws.js";
-import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag } from "./tagMarken.js";
+import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag, tagMitPersonenSichtbarAn, tagNurMitPersonen } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
 import { standNormalisieren } from "./schichtStand.js"; import { kopieNormalisieren } from "./planKopieForm.js";
 import { sollNormalisieren } from "./sollBesetzung.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "./dokument/abgeleitet.js";
@@ -736,11 +736,16 @@ export function tagHatDaten(block,tag){
  *  rendu que pour le Kasten ouvert, App.jsx l.4645). */
 export function tagAmBoard(block,tag){
   if(tagHatDaten(block,tag))return true;
+  // HOTFIX 1119 (clé `planung:tag_mit_personen_sichtbar_1119`, AUS par défaut) :
+  // sous AN, un jour qui porte des personnes est une carte, même sans heure.
+  // AFFICHAGE seulement — `tagHatDaten`, les gestes et la paie ne bougent pas.
+  const an=tagMitPersonenSichtbarAn();
+  if(an&&tagNurMitPersonen(block,Number(tag)))return true;
   const d=Number(tag);
   const titles=(block&&block.titles)||[];
   if(!Number.isInteger(d)||!clean(titles[d]))return false;
   const days=(block&&block.days)||[];
-  for(let i=0;i<days.length;i++)if(tagHatDaten(block,i))return false;
+  for(let i=0;i<days.length;i++)if(tagHatDaten(block,i)||(an&&tagNurMitPersonen(block,i)))return false;
   return true;
 }
 export function istLetzteSchicht(block,tag){
@@ -900,6 +905,30 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       else e.wirk=basis;
       out.push(e);});}});
   return out;}
+// ============================================================
+//  HOTFIX 19.11.2026 · « planung:tag_mit_personen_sichtbar_1119 » — LES
+//  EINSÄTZE QUE L'ÉCRAN MONTRE (Lage « Heute im Einsatz », Cockpit).
+//  AUS : `basis` tel quel (la même liste, le même objet). AN : `basis` PLUS
+//  les personnes d'un jour qui n'en a pas d'autre trace (ni heure, ni Kunde,
+//  ni A-Nr., ni marque, ni titre du jour). Chacune porte `nurPersonen: true`
+//  (« ohne Uhrzeit » à l'écran). Elles sont calculées par `weekEinsaetze`
+//  lui-même, sur une COPIE où ce jour porte la marque : la même règle pour le
+//  nom, la Durchführung et la Bestätigung. La semaine n'est pas touchée et
+//  `weekEinsaetze` (la paie, le Zeitbefund, le LN) ne change pas.
+// ============================================================
+export function weekEinsaetzeSichtbar(week,basis){
+  const E=basis||weekEinsaetze(week);
+  if(!week||!tagMitPersonenSichtbarAn())return E;
+  const extra=new Set();
+  const blocks=(week.blocks||[]).map((b,bi)=>{if(!b)return null;let hat=false;
+    const days=Array.from({length:7},(_,d)=>{const D=(b.days&&b.days[d])||{};
+      if(tagNurMitPersonen(b,d)&&!(b.titles&&b.titles[d])){hat=true;extra.add(bi+":"+d);
+        return{...D,marken:{...(markenNormalisieren(D.marken)||{}),geplant:true}};}
+      return D;});
+    return hat?{...b,days}:null;});
+  if(!extra.size)return E;
+  const dazu=weekEinsaetze({...week,blocks}).filter(e=>extra.has(e.block+":"+e.tag)).map(e=>({...e,nurPersonen:true}));
+  return dazu.length?[...E,...dazu]:E;}
 // 05.09.2026 · S60 — LA CEINTURE, à côté de la bretelle (`unpackWeek`).
 // C'est CE lecteur que le Cockpit du shell appelle à chaque rendu, hors de la
 // barrière de `faul()` : il n'a pas le droit de tomber, quelle que soit la

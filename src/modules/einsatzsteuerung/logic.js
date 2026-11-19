@@ -22,7 +22,7 @@
 //     incertain qui se présente comme certain est pire que pas de
 //     rapprochement du tout.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant, tagNurMitPersonen } from "../../lib/tagMarken.js";
 // n°482 : `rund2` est l'arrondi de la maison, écrit une seule fois.
 import { clean, rund2 } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 // U0.2 : la regle des documents vit dans verwaltung et y RESTE. La porte
@@ -856,7 +856,7 @@ export function doppelteAmTag(sd, woche, tag) {
     if (!b) continue;
     const D = (b.days && b.days[d]) || {};
     const titel = (b.titles && (b.titles[d] || b.titles.find(Boolean))) || "";
-    if (!(tagGeplant(D) || titel)) continue;
+    if (!(tagGeplant(D) || titel || tagNurMitPersonen(b, d))) continue;   // HOTFIX 1119 : sous AN, le jour qui ne porte que des personnes compte aussi (AUS : inchangé)
     for (const p of (b.pers || [])) {
       const z = p && p.perDay && p.perDay[d];
       if (!z || !(clean(z.gemeldet) || clean(z.abgerechnet))) continue;
@@ -1162,7 +1162,7 @@ export function wochenBefund(kontext, week) {
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
       const titel = (b.titles && (b.titles[d] || b.titles.find(Boolean))) || "";
-      if (!(tagGeplant(D) || titel)) continue;
+      if (!(tagGeplant(D) || titel || tagNurMitPersonen(b, d))) continue;   // HOTFIX 1119 : idem (AUS : inchangé)
       const posten = (b.pers || [])
         .map((p) => (p && p.perDay && p.perDay[d]) || null)
         .filter((z) => z && (clean(z.gemeldet) || clean(z.abgerechnet)))

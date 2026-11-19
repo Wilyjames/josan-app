@@ -19,7 +19,7 @@
 //  NICHT GELESEN ⇒ KEINE ZAHL (null), nie eine erfundene « 0 ». Ohne React,
 //  ohne DOM : eine Bank liest es ohne Browser.
 // ============================================================
-import { weekEinsaetze, geplanteSchicht } from "../woche.js";
+import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht } from "../woche.js";
 import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { splitUhrzeit } from "../format.js";
 import { istKeinName } from "../dispo/wocheErsetzenPlan.js";
@@ -65,7 +65,7 @@ export function dispoHeute({ weeks, jetzt = new Date() } = {}) {
     const [v, b] = splitUhrzeit(e.uhrzeit);
     const k = e.nacht ? `gestern:${e.block}` : `${e.block}`;
     const g = je.get(k) || { id: k, name: txt(e.baustelle) || "—", kunde: txt(e.kunde) || null, ...(e.nacht ? { nacht: true } : {}),
-      von: hm(v) || null, bis: hm(b) || null, leute: 0, unbestaetigt: 0, namen: [] };
+      von: hm(v) || null, bis: hm(b) || null, leute: 0, unbestaetigt: 0, namen: [], ...(e.nurPersonen ? { ohneUhrzeit: true } : {}) };   // HOTFIX 1119 : posé seulement sous AN
     g.leute += 1;
     if (e.unbestaetigt) g.unbestaetigt += 1;
     g.namen.push(txt(e.name));
@@ -88,7 +88,8 @@ const tagIndex = (w, tagIso) => { for (let d = 0; d < 7; d++) { const dd = dayDa
  *  Tages `tagIndex` der Woche, die stattfinden (nicht storniert, kein Ausfall) und eine Person tragen. */
 export function heuteEinsaetze(week, tagIndex) {
   if (!week) return [];
-  return weekEinsaetze(week).filter((e) => e && e.tag === tagIndex && geplanteSchicht(e) && !istKeinName(e.name));
+  // HOTFIX 1119 : `weekEinsaetzeSichtbar` = `weekEinsaetze` sous AUS ; sous AN, aussi les personnes d'un jour sans heure (`nurPersonen`).
+  return weekEinsaetzeSichtbar(week).filter((e) => e && e.tag === tagIndex && geplanteSchicht(e) && !istKeinName(e.name));
 }
 /** P071-2 — die Nachtschichten von GESTERN (Ende nach Mitternacht), die um `now` noch laufen, mit `nacht: true`. */
 function nachtVonGestern(weeks, now) {

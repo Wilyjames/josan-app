@@ -25,6 +25,8 @@
 //  gagner. Même doctrine que le Zusatz (`z`), le Nachweis (`n`) et l'Eigentum.
 // ============================================================
 
+import { schalterAn } from "./schalterKarte.js";   // HOTFIX 1119 : la clé d'affichage (fin de fichier)
+
 const oui = (v) => v === true || v === 1 || v === "1" || v === "x" || v === "X";
 
 /** La forme normalisée des marques, ou `null` quand il n'en reste aucune. */
@@ -107,4 +109,41 @@ export function tagZaehltAlsBaustellentag(b, d) {
   const D = (b && b.days && b.days[d]) || null;
   if (!tagGeplant(D)) return false;
   return tagBesetzt(b, d) || !!(String(D.ln || "").trim() || String(D.re || "").trim());
+}
+
+// ============================================================
+//  HOTFIX 19.11.2026 · « planung:tag_mit_personen_sichtbar_1119 » (fiche
+//  docs/schalter/planung-tag-mit-personen-sichtbar-1119.md). Règle du
+//  propriétaire : aucune Schicht planifiée ne doit disparaître de
+//  l'Einsatzplanung / Einsatzleitung.
+//
+//  Mesuré en prod (KW46 b9:t6, trois personnes ; KW45 b14:t6, deux) : un jour
+//  qui porte des PERSONNES mais ni heure, ni Kunde, ni A-Nr., ni marque
+//  « geplant » n'avait pas de carte. Le plan leur avait été envoyé.
+//
+//  AUS (absente, autre valeur, carte illisible) : rien ne change.
+//  AN : pour l'AFFICHAGE seulement, un tel jour est une Schicht visible
+//  (« ohne Uhrzeit », incomplète). `tagGeplant` ne change pas : la paie,
+//  le Zeitbefund, le LN et toutes les écritures gardent leur chemin.
+// ============================================================
+
+export const TAG_MIT_PERSONEN_SICHTBAR = "planung:tag_mit_personen_sichtbar_1119";
+let sichtbarForciert = null;
+/** Vrai seulement si la clé vaut « an » (ou si un banc l'a forcée). */
+export function tagMitPersonenSichtbarAn() {
+  if (sichtbarForciert !== null) return sichtbarForciert;
+  try { return schalterAn(TAG_MIT_PERSONEN_SICHTBAR) === true; } catch { return false; }
+}
+/** Banc seulement : `true`/`false` force la clé, `null` rend la main à la carte. */
+export function tagMitPersonenSichtbarSetzen(an) { sichtbarForciert = an == null ? null : !!an; }
+/** AFFICHAGE : le jour `d` du bloc `b` n'est montré QUE par la clé — pas
+ *  planifié (`tagGeplant` faux) mais au moins une personne posée. Faux sous AUS. */
+export function tagNurMitPersonen(b, d) {
+  const D = (b && b.days && b.days[d]) || null;
+  if (!D || tagGeplant(D)) return false;
+  return tagMitPersonenSichtbarAn() && tagBesetzt(b, d);
+}
+/** AFFICHAGE : ce jour est-il une Schicht à montrer ? `tagGeplant` sous AUS. */
+export function tagSichtbar(b, d) {
+  return tagGeplant((b && b.days && b.days[d]) || null) || tagNurMitPersonen(b, d);
 }

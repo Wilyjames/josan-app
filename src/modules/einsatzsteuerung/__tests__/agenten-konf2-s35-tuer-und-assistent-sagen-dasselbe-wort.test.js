@@ -244,7 +244,8 @@ describe("S35 · KONF2 ② — « abgelaufen · bis 06.08.26 » ne sort PAS de l
     // la mesure exige de poser d'abord une Baustelle P-KETTE avec un jour actif.
     expect(src, "la journée ne se rend que si elle est renseignée")
       // 07.10.2026 (Wortlaut 374) : la condition vit dans le prédicat unique tagGeplant.
-      .toContain("const on=tagGeplant(D);if(!on)return null;");
+      // HOTFIX 1119 : … ou, sous la clé `planung:tag_mit_personen_sichtbar_1119` (AUS par défaut), qu'elle porte des personnes.
+      .toContain("const on=tagGeplant(D)||tagNurMitPersonen(b,d);if(!on)return null;");
   });
 });
 
