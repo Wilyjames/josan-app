@@ -3304,10 +3304,10 @@
    "prevu": "",
    "attendu": "le dernier message du chat visible au-dessus de la barre du bas, 390 et 1280",
    "type": "etape",
-   "note": "19.11 12:26Z : capture du propriétaire ; agent M6 : reproduire au staging, correctif derrière clé AUS, bancs, CTRL, R9, prod.",
+   "note": "19.11 : correction du propriétaire, le défaut est la photo de profil déformée (pas la barre du bas). Agent recentré, clé ui:chat_avatar_proportion_1119 AUS. 12:56Z : derniers bancs en cours, puis CTRL.",
    "id": "HF-CHAT-CSS-1119",
    "phase": "Nuit 19.11",
-   "quoi": "HOTFIX CSS du chat (ordre propriétaire) : la barre du bas recouvre le dernier message",
+   "quoi": "HOTFIX CSS du chat (ordre propriétaire) : photos de profil déformées dans les bulles",
    "qui": "M6",
    "controle": "CTRL"
   },
@@ -3319,11 +3319,26 @@
    "prevu": "",
    "attendu": "planification selon le contrat : quota hebdo, tolérance +15 % avec message, au-delà avertissement ; réglage de blocage, déblocage par l Einsatzleitung pour un Mitarbeiter ; sans contrat : alerte Einsatzplaner et quota saisi par lui",
    "type": "etape",
-   "note": "19.11 12:40Z : ordre propriétaire, hotfix urgent. Rôle qui débloque = Einsatzleitung (confirmé). Défauts M6 : semaine lun-dim, déblocage pour la semaine, réglage de blocage éteint au départ, aucun effet paie. Lecture du code en cours.",
+   "note": "19.11 12:40Z : ordre propriétaire, hotfix urgent. Einsatzleitung débloque. Choix M6 : quota = heures du contrat (sans défaut 40 h) ; sans contrat, l Einsatzplaner saisit planKontingentH ; 2 clés AUS (planung:vertrag_kontingent_1119, ..._sperre_1119) ; blocage à l écran seulement, aucun effet paie. 12:56Z : code fait, derniers bancs, puis CTRL, staging, R9 (Minijob, sans contrat, +15 % pile, au-delà), prod.",
    "id": "HF-VERTRAG-PLANUNG-1119",
    "phase": "Nuit 19.11",
    "quoi": "HOTFIX : planifier chaque Mitarbeiter selon son contrat (Minijob…), tolérance 15 %",
    "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "7 lots hotfix assemblés sur la tête prod 1dedacd2e7, staging, R9, prod, puis clés une par minute",
+   "type": "etape",
+   "note": "19.11 12:52Z : ASM, tête 07c8fa6353, 6 lots (oublis-41-42-2, ob01-appjsx-2, p12, komma, lenteur-2-7-b, zb-sakra-3), lot 1 tourne. istH sorti car 2 commentaires nommaient une clé refusée : reprise istH-2 @2b4bf08a9d sans le nom, à CTRL. ob01-lib-2 attend le OUI M3.",
+   "id": "HF-CAND2-1119",
+   "phase": "Nuit 19.11",
+   "quoi": "Candidat 2 des hotfix du 19.11 (ASM) : assemblage, staging, R9, prod",
+   "qui": "M6.asm-41-42",
    "controle": "CTRL"
   }
  ]
