@@ -2202,7 +2202,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "ASM 2aqd : 9 fiches prêtes (8 avec R9), 9 bancs verts ; gestes M6 après le 43 (staging + essai de geste chacun)"
+   "note": "19.11 08:36Z : reprise CTRL hmbq → m6/hf-build-schalter-3-1119 @70b2bd6f3c (3 lignes : RT_SITZUNG, MA_EIGENE, DUPLIKAT) ; VERTRAG_KOMMA et DATUM_STRENG attendent OUI M3 ; DEMANDE CTRL swpy."
   },
   {
    "id": "T44.17",
@@ -2700,7 +2700,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "06:54Z : confié à M6.projektierung (branche neuve sur 90f504f2bb, eslint rejoué) → CTRL → pose M6.",
+   "note": "19.11 08:22Z : eslint central 0/0 rendu par Projektierung (m6/eslint-central-1119 @951b07c84f) → CTRL puis candidat hf-1119.",
    "id": "POSE-1129D-ESLINT",
    "phase": "Nuit 17.11",
    "quoi": "train eslint PROJ c313 après 1129c, global + passe App.jsx",
@@ -2775,7 +2775,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "07:40Z : carte 1003 75d7 (14 clés AN cette nuit, dont zb_ma_id 07:20 et buerotage 07:21) ; fuite Zeitbefunde résiduelle (vue équipe ouverte à tout MA) FERMÉE 07:35Z (migration 20261119120000, Sakra seul). Audit livraisons : oubliés lenteur-1118 lots 2-7 (reprise hf-lenteur-2-7), P102 (M3), ROLLEN p1 (a2-droits), P97 (M4) ; clés jamais allumées UK10 / perf:datei_ansicht_merken (vagues relancées, bruit 409 SMART) / netz:app_config_wache (PASS, en dernier et seule).",
+   "note": "19.11 08:37Z : C15 e23 armée prod 08:06Z (+5 vert) — 13/15 portes. Vagues staging : e19_01, e21_02, geld_sicht ×3 en cours ; QUI à rejouer seule (409 = vague e23 parallèle). lenteur 2-7 CONFORME → ASM. Reprises CTRL : zb-sakra-2 (bancs), fzteam-2 (texte), build-schalter-3. #1/2/7/8 paie déjà AN (vérifié).",
    "id": "ALLUMER-TOUT-1119",
    "phase": "Nuit 19.11",
    "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
