@@ -1861,6 +1861,16 @@
     "20261119100100": [
       "funktion:app_state_ma_buero_sicht(p_wert jsonb, p_ids text[])",
       "koerper:app_state_ma_buero_sicht(p_wert jsonb, p_ids text[])"
+    ],
+    "20261118160000": [
+      "funktion:lohn_monat_antraege_garde()",
+      "funktion:lohn_monat_zu_antraege_an()",
+      "funktion:lohn_monat_zu_antraege_tag(p text)",
+      "koerper:lohn_monat_antraege_garde()",
+      "koerper:lohn_monat_zu_antraege_an()",
+      "koerper:lohn_monat_zu_antraege_tag(p text)",
+      "trigger:app_state.trg_19z_lohn_monat_antraege",
+      "trigger:dokumente_wache_probe.probe_trg_19z_lohn_monat_antraege"
     ]
   },
   "jamais": {
