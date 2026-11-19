@@ -2975,3 +2975,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 13:42Z · hf-vertrag-planung-2-1119 @cf0a19367e — CONFORME (code) ; migration 140000 sous condition ordre écrit propriétaire (M3 pqhr)
 - renommage pur vs 7cdc112cda ; AUS -> FREI/null lu dans le code ; eslint 0 neuf (App.jsx 4 hérités) ; rechte-saat = Code
 - rechte/w4/m2-t12/planung 2145 verts ; lauf4/einsatz/stamm 3 rouges hérités ; audit-* 1151/1151 ; design 70/70
+
+## 14:05Z · istH-monatview-4 @15b21c5674 — À REPRENDRE : lauf4 ⑧ (DEF:n188 monateMitDaten hors App.jsx) + ⑬ (artefact ancres non régénéré), neufs vs base 33/33 ; tree/patch-id OK, 0 clé refusée
+- cmp K23 74640d126915 (homonym aus 13:17Z) IDENTIQUE ; K24 d66094598e4b (schreiben_eine_lesung aus 13:41Z) IDENTIQUE
+- vertrag-planung-2 : condition droit levée (M3 q1s5, ordre propriétaire 13:25Z)
