@@ -9,3 +9,4 @@ CODE lohn-cand2 cb5e2b95bd (sur prod e040a4c9f2) — CTRL CONFORME 8p9t 04:02Z ;
 Staging 03:53:50Z index-CJBKuuZ3.js ; R9 contre K45C-AN : admin 1280 PASS 77/77, admin 390 PASS 107/107, MA 390 PASS.
 PROD : npm run deploy 04:11:28Z → 04:12:14Z rc=0, version f6e8ac99. Index servi index-CJBKuuZ3.js ×3. Carte 995 cad3 IDENTIQUE. Accueil 390/1280 : 0 erreur, 0 http>=400, 0 débordement.
 Clés neuves AUS : lohn:monat_zu_antraege_1118 (R9 brut/versé, AZK, krankKetten avant), lohn:zb_ma_id_1118 (après 150300 prod + OUI M3.paie).
++5 lohn-cand2 04:17:04Z : accueil méd 0,106 s, bundle 0,151 s, err24 0, porte MA 58 411 o / ≈ 69 ms, carte 995 cad3 tenue.

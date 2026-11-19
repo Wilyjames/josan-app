@@ -10,3 +10,4 @@ conf2 — contrôles M3 (6)(7), staging 03:55–03:56Z :
 (7) md5 avant/après l'essai Lohn : conf2 6d687124e86f, warueck e7102a112b02 (sans R9 : d75171398898), state:conf sans R9 99914b932bd3 — IDENTIQUES. LIMITE : pas de md5 pris avant les essais de 03:33–03:36 ; le nettoyage (value::jsonb - clé) a réécrit le texte en forme jsonb : contenu des autres personnes identique sur le fond, pas forcément à l'octet. La clé n'est lue que par bestaetigung/repository.js et UnbestaetigtBoard.jsx (aucun module de paie).
 ist_durchfuehrung : NON TESTÉE. Staging planung = tables ; monter 3 Schichten passées fictives demande l'éditeur Wochenplan (KW46) ou un SQL sur les tables P1. Reportée.
 +5 VW-15 03:57:03Z : accueil 0,117 s, bundle 0,155 s, err24 0, carte 995 cad3 tenue. VW-15 CLOSE.
+POSE PROD bestaetigung:erfassen_nach_conf2_1118 = "an" (OUI M3 wtpi) : UPDATE 04:18:00.088Z ; 995 cad3 → 996 34b7fa80a8a3 = attendu (CTRL av3w), CMP IDENTIQUE ; err24 0.
