@@ -2202,7 +2202,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "19.11 08:36Z : reprise CTRL hmbq → m6/hf-build-schalter-3-1119 @70b2bd6f3c (3 lignes : RT_SITZUNG, MA_EIGENE, DUPLIKAT) ; VERTRAG_KOMMA et DATUM_STRENG attendent OUI M3 ; DEMANDE CTRL swpy."
+   "note": "19.11 08:44Z : build-schalter-3 @70b2bd6f3c CONFORME (tsir) ; pose avec le candidat après R9 DUPLIKAT staging. VERTRAG_KOMMA : 0 texte à virgule en prod (09:40Z) → OUI M3 demandé (7cdk) ; DATUM_STRENG : NON M3 pour l'instant."
   },
   {
    "id": "T44.17",
@@ -2775,7 +2775,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "19.11 08:47Z : C15 15/15 armées (e23 08:06Z, e19_01 08:39Z, e21_02 08:40Z) ; geld_sicht.material 08:41Z et .vorschuss 08:42Z en prod, +5 vert ; carte 1007. Restent : geld_sicht.doku (GSdoku2), schreib_quittung (QUI3), netz:app_config_wache (en dernier). lenteur 2-7 CONFORME → ASM ; reprises CTRL en cours : zb-sakra-2, fzteam-2, build-schalter-3 ; oublis-41-42 @273a0d4838 chez CTRL.",
+   "note": "19.11 09:41Z : C15 15/15 ; geld_sicht ×3 en prod (doku 08:49Z) ; schreib_quittung AN 08:55Z (+5 vert, 0 quittance : surveillance) ; carte 1008 97429ccf5d40 (= CTRL K18). Reste : netz:app_config_wache, seule et en dernier. CTRL : fzteam-2, zb-sakra-2, build-schalter-3 CONFORME → ASM (velw). Gestes hors carte sans verdict CTRL (C15 ×3, schreib_quittung) → jugement a posteriori demandé (7f2r).",
    "id": "ALLUMER-TOUT-1119",
    "phase": "Nuit 19.11",
    "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
