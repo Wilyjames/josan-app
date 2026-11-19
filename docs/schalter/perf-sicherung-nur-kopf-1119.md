@@ -1,6 +1,6 @@
 # Interrupteur `read_from["perf:sicherung_nur_kopf_1119"]` — SAUVEGARDE-PERF (train 45, M6.perf, 19.11.2026)
 
-Code : `src/lib/perf/sicherungKopf.js` (fichier neuf : `SICHERUNG_NUR_KOPF_SCHALTER`, `fotoKopf`, `letztesResetBackupKopf`, `vorMonatOeffnenBackupKopf`, `vorMonatOeffnenBackupVoll`) ; `src/modules/diagnose/components/DiagnoseView.jsx` (5 lignes remplacées EN PLACE : l.62, 69, 339, 346, 350, 887 ; aucun décalage). `src/lib/backup.js` (fichier à jeton), `src/lib/storage.js` et `src/supabase.js` ne sont PAS touchés.
+Code : `src/lib/perf/sicherungKopf.js` (fichier neuf : `SICHERUNG_NUR_KOPF_SCHALTER`, `fotoKopf`, `letztesResetBackupKopf`, `vorMonatOeffnenBackupKopf`, `vorMonatOeffnenBackupVoll`) ; `src/modules/diagnose/components/DiagnoseView.jsx` (5 lignes remplacées EN PLACE : l.69, 339, 346, 350, 887 ; aucun décalage). `src/lib/backup.js` (fichier à jeton), `src/lib/storage.js` et `src/supabase.js` ne sont PAS touchés.
 Banc : `src/__tests__/t45-sauvegarde-perf-1119/t45-sicherung-nur-kopf.test.js` (EIN, AUS, le clic, « je ne sais pas », aucune photo, l'écran).
 Aucune migration. Côté client seulement. Lecteur : `perfSchalterAn` (la ligne de `src/data/backendFlag.js` déjà posée pour tous les `perf:*`).
 
