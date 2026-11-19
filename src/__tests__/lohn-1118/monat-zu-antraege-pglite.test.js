@@ -249,6 +249,20 @@ describe("mois clos · absences (state:antraege) fermées au serveur (lohn:monat
       await fall("von irgendwann, bis irgendwann → Papierkorb", [vage2], [{ ...vage2, deletedAt: DEL }], "ok");
       //  novembre seul (texte) : pas d'octobre
       await fall("neu 2026-11-02..2026-11-20", [], [ant("t8", "urlaub", "genehmigt", "2026-11-02", "2026-11-20")], "ok");
+      //  CTRL 0jbx : trois formes qui se trient AVANT les chiffres — la paie compte octobre ET les mois d'avant → 42501
+      //  (genehmigt neu, storno, correction)
+      for (const [i, von] of [[1, " 2026-10-15"], [2, "0000-01-01"], [3, "2026-1-05"]]) {
+        const x = ant(`c${i}`, "urlaub", "genehmigt", von, "2026-11-20");
+        await fall(`CTRL 0jbx neu genehmigt von «${von}»`, [], [x], "42501");
+        await fall(`CTRL 0jbx storno von «${von}»`, [x], [{ ...x, status: "storniert" }], "42501");
+        const y = ant(`d${i}`, "urlaub", "genehmigt", "2026-11-16", "2026-11-20");
+        await fall(`CTRL 0jbx correction → von «${von}»`, [y], [{ ...y, von }], "42501");
+      }
+      //  témoins : la paie ne compte rien → pas de 42501
+      for (const [i, von] of [[1, "irgendwann"], [2, ""], [3, "26-10-15"], [4, "2026/10/15"], [5, "2026-10-5"]])
+        await fall(`témoin von «${von}», bis vide`, [], [ant(`w${i}`, "urlaub", "genehmigt", von, "")], "ok");
+      //  « 2026-10-15T08:00:00 » : 42501 accepté (plus strict)
+      await fall("von 2026-10-15T08:00:00", [], [ant("w6", "urlaub", "genehmigt", "2026-10-15T08:00:00", "")], "42501");
     } finally { await schalter(neu, false); }
   });
 
