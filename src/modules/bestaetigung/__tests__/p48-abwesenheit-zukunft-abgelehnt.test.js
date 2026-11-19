@@ -25,7 +25,7 @@ import { _resetDemo } from "../../notifications/repository.js";
 const B = await import("../../../data/backendFlag.js");
 const { P48_SCHALTER } = await import("../absenz.js");
 
-const MA = "Dorian Hellmann (fiktiv)";
+const MA = "Enno Sandmark (fiktiv)";
 const MA_ID = "ma-p48";
 const maId = (n) => (n === MA ? MA_ID : null);
 //  Mercredi 04.11 : le lundi 02.11 est PASSÉ, le vendredi 06.11 est À VENIR.
