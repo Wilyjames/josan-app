@@ -37,18 +37,22 @@ async function seite(breite, an) {
   return { ctx, p };
 }
 const tage = (p) => p.locator(".mx-pl-days button, .mx-pl-days article");
-const telefon = (p) => p.viewportSize().width < 820;
-async function sakraTag(p) {   // l'index du jour qui montre la carte, et (desktop) un jour qui ne la montre pas
-  let mit = -1, ohne = -1; const n = Math.min(await tage(p).count(), 7);
+const blattOffen = (p) => p.evaluate(() => !!document.querySelector(".mx-sheet.on"));
+const zu = async (p) => { if (await blattOffen(p)) { await p.keyboard.press("Escape").catch(() => {}); await p.waitForTimeout(700); } };
+/** Le jour du Sakra (mit), un jour sans la carte (ohne), et le mode : la carte s'ouvre-t-elle dans une FEUILLE (blatt)
+ *  ou dans la colonne du Plan ? Le mode est lu, pas déduit de la largeur (à 1024 la feuille s'ouvre encore). */
+async function sakraTag(p) {
+  let mit = -1, ohne = -1, blatt = false; const n = Math.min(await tage(p).count(), 7);
   for (let i = 0; i < n; i++) {
-    await tage(p).nth(i).click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(700);
+    await zu(p);
+    await tage(p).nth(i).click({ timeout: 5000 }).catch(() => {}); await p.waitForTimeout(700);
     const da = (await p.locator(KARTE).count()) > 0;
-    if (da && mit < 0) mit = i;
+    if (da && mit < 0) { mit = i; blatt = await p.evaluate((sel) => !!document.querySelector(sel).closest(".mx-sheet"), KARTE); }
     if (!da && ohne < 0) ohne = i;
-    if (telefon(p)) { if (da) break; await p.keyboard.press("Escape").catch(() => {}); await p.waitForTimeout(500); }
-    if (mit >= 0 && ohne >= 0) break;
+    if (mit >= 0 && (blatt || ohne >= 0)) break;
   }
-  return { mit, ohne };
+  if (mit < 0) throw new Error("aucun jour ne montre la carte « Zeiterfassung — mein Team »");
+  return { mit, ohne, blatt };
 }
 const md5 = (f) => createHash("md5").update(readFileSync(f)).digest("hex");
 const ergebnis = { captures: {}, beweis390: null, tempo: {} };
@@ -58,13 +62,13 @@ for (const breite of [390, 1024, 1280, 1440, 1920]) {
   for (const an of [false, true]) {
     const { ctx, p } = await seite(breite, an);
     try {
-      const { mit } = await sakraTag(p);
-      if (!telefon(p)) { await tage(p).nth(mit).click(); await p.waitForTimeout(800); }
+      const { mit, blatt } = await sakraTag(p);
+      if (!blatt) { await tage(p).nth(mit).click(); await p.waitForTimeout(800); }
       const k = p.locator(KARTE).last(); await k.scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(800);
       const name = `${an ? "an" : "aus"}-${breite}`;
       await p.screenshot({ path: path.join(OUT, name + ".png") });
       await k.screenshot({ path: path.join(OUT, name + "-karte.png") });
-      ergebnis.captures[name] = await p.evaluate((sel) => { const k = [...document.querySelectorAll(sel)].pop(); const r = k.getBoundingClientRect(); return { zed: k.hasAttribute("data-zed"), breite: Math.round(r.width), hoehe: Math.round(r.height), querScroll: document.documentElement.scrollWidth > innerWidth }; }, KARTE);
+      ergebnis.captures[name] = await p.evaluate((sel) => { const k = [...document.querySelectorAll(sel)].pop(); const r = k.getBoundingClientRect(); return { blatt: !!k.closest(".mx-sheet"), seitenleiste: !!document.querySelector(".mx-side"), zed: k.hasAttribute("data-zed"), breite: Math.round(r.width), hoehe: Math.round(r.height), querScroll: document.documentElement.scrollWidth > innerWidth }; }, KARTE);
       if (breite === 390 && !an) {   // preuve 390 : même page, attribut posé, nouvelle capture
         const f = (n) => path.join(OUT, `beweis-390-${n}.png`);
         await p.screenshot({ path: f("aus") }); await k.screenshot({ path: f("aus-karte") });
@@ -82,7 +86,7 @@ for (const breite of [390, 1024, 1280, 1440, 1920]) {
   }
 }
 
-// ② vitesse (1280 = desktop où AN agit ; 390 = téléphone, contrôle)
+// ② vitesse (1280 = desktop où AN agit ; 390 = téléphone, contrôle ; le mode feuille/colonne est lu)
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 for (const breite of [1280, 390]) {
   for (const an of [false, true]) {
@@ -90,9 +94,9 @@ for (const breite of [1280, 390]) {
     for (let i = 0; i < 5; i++) {
       const { ctx, p } = await seite(breite, an);
       try {
-        const { mit, ohne } = await sakraTag(p);
-        if (!telefon(p)) { await tage(p).nth(ohne).click(); await p.waitForTimeout(600); }
-        else { await p.keyboard.press("Escape").catch(() => {}); await p.waitForTimeout(900); }
+        const { mit, ohne, blatt } = await sakraTag(p);
+        if (blatt) await zu(p);
+        else { await tage(p).nth(ohne).click(); await p.waitForTimeout(600); }
         const h = await tage(p).nth(mit).elementHandle();
         const ms = await p.evaluate(([el, sel]) => new Promise((fertig) => {
           const t0 = performance.now(); el.click();
