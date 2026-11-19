@@ -2775,7 +2775,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "19.11 08:37Z : C15 e23 armée prod 08:06Z (+5 vert) — 13/15 portes. Vagues staging : e19_01, e21_02, geld_sicht ×3 en cours ; QUI à rejouer seule (409 = vague e23 parallèle). lenteur 2-7 CONFORME → ASM. Reprises CTRL : zb-sakra-2 (bancs), fzteam-2 (texte), build-schalter-3. #1/2/7/8 paie déjà AN (vérifié).",
+   "note": "19.11 08:47Z : C15 15/15 armées (e23 08:06Z, e19_01 08:39Z, e21_02 08:40Z) ; geld_sicht.material 08:41Z et .vorschuss 08:42Z en prod, +5 vert ; carte 1007. Restent : geld_sicht.doku (GSdoku2), schreib_quittung (QUI3), netz:app_config_wache (en dernier). lenteur 2-7 CONFORME → ASM ; reprises CTRL en cours : zb-sakra-2, fzteam-2, build-schalter-3 ; oublis-41-42 @273a0d4838 chez CTRL.",
    "id": "ALLUMER-TOUT-1119",
    "phase": "Nuit 19.11",
    "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
