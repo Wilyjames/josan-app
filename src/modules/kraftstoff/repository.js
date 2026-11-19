@@ -21,7 +21,7 @@
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
 import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { tagAbsageAn, tagAbsageFehler, abgesagtSchreiben, fahrtenAbgesagtDer, absageText } from "./tagAbsage.js";   // T45.2 : le refus d'un jour, avec son motif (AUS kraftstoff:tag_absage_grund_1119)
 import { logEreignis } from "../../lib/verlauf.js"; import { schichtNeuFehler, schichtBelegtDurch, korrekturAn, korrigierbar, korrekturAnwenden, KORREKTUR_AUS_TEXT, KORREKTUR_ZU_SPAET_TEXT, SCHICHT_BELEGT_TEXT } from "./anfrageKorrektur.js"; // HOTFIX TANK 13.11 (B)(C), interrupteur kraftstoff:anfrage_korrektur, AUS = aujourd'hui
 import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
 import { queryClient } from "../../data/queryClient.js";
@@ -1279,7 +1279,7 @@ const kv = {
   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
    *  le gestionnaire (les DEUX montants restent stockés), transaction +
    *  Beleg 'fehlt', Aufrechnung du saldo négatif si freigeschaltet. */
-  async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null, fahrtenFreigegeben = null,
+  async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null, fahrtenFreigegeben = null, fahrtenAbgesagt = null,
                    rolle = null, schreibRechte = null, geschrieben: geschriebenArg = null, doppelGrund = null }, { geschrieben = geschriebenArg } = {}) {
     // S71 (05.09.2026) — le droit AVANT le magasin : un rôle à qui la maison
     // vient de retirer `kraftstoff` ne libère plus rien, sur sa session vivante.
@@ -1292,7 +1292,7 @@ const kv = {
     if (!clean(notiz)) throw new Error("Bearbeitungs-Notiz ist Pflicht (Dokumentation der Annahme)");
     // AUD-D11-401 (04.11.2026) : une Schicht déjà payée ne se paie pas une seconde fois
     // en silence — la seconde Freigabe exige un motif, qui entre dans la Notiz (Verlauf).
-    const fahrtFehler = fahrtenFreigabeFehler(a, fahrtenFreigegeben); if (fahrtFehler) throw new Error(fahrtFehler); const fahrtenFrei = Array.isArray(a.fahrten) && a.fahrten.length ? (Array.isArray(fahrtenFreigegeben) ? fahrtenFreigegeben.map((f) => ({ schichtId: clean(f.schichtId), wege: +f.wege })) : fahrtenDerAnfrage(a).map((f) => ({ schichtId: f.schichtId, wege: f.wege }))) : undefined; const schonFrei = schichtBereitsFreigegeben(S.anfragen, fahrtenFrei ? { ...a, fahrten: fahrtenFrei } : a); // cs4n : l'accord est TOUJOURS écrit par le Manager (défaut = tout ce qui est demandé)
+    const fahrtFehler = fahrtenFreigabeFehler(a, fahrtenFreigegeben); if (fahrtFehler) throw new Error(fahrtFehler); const fahrtenFrei = Array.isArray(a.fahrten) && a.fahrten.length ? (Array.isArray(fahrtenFreigegeben) ? fahrtenFreigegeben.map((f) => ({ schichtId: clean(f.schichtId), wege: +f.wege })) : fahrtenDerAnfrage(a).map((f) => ({ schichtId: f.schichtId, wege: f.wege }))) : undefined; const schonFrei = schichtBereitsFreigegeben(S.anfragen, fahrtenFrei ? { ...a, fahrten: fahrtenFrei } : a); const absageAn = !!fahrtenFrei && tagAbsageAn(); const absageFehler = absageAn ? tagAbsageFehler(a, fahrtenFrei, fahrtenAbgesagt) : null; if (absageFehler) throw new Error(absageFehler); const abgesagt = absageAn ? abgesagtSchreiben(a, fahrtenAbgesagt) : [];   /* T45.2 (AN) : chaque jour non accordé a son motif — même règle que le serveur */ // cs4n : l'accord est TOUJOURS écrit par le Manager (défaut = tout ce qui est demandé)
     if (schonFrei && !clean(doppelGrund))
       throw new Error(`${DOPPEL_FREIGABE_FEHLER} (${euro(rund2(schonFrei.betragFreigegeben ?? 0))})`);
     if (schonFrei) notiz = `${clean(notiz)} · Zweite Freigabe für dieselbe Schicht: ${clean(doppelGrund)}`;
@@ -1342,7 +1342,7 @@ const kv = {
       ...S,
       anfragen: S.anfragen.map((x) => x.id === anfrageId
         ? { ...x, status: "angenommen", betragFreigegeben: betrag, bearbeitungNotiz: clean(notiz), bearbeiter: bearbeiter || null,
-            freigegebenFuer: (Array.isArray(freigegebenFuer) && freigegebenFuer.length) ? freigegebenFuer : null, fahrtenFreigegeben: fahrtenFrei }
+            freigegebenFuer: (Array.isArray(freigegebenFuer) && freigegebenFuer.length) ? freigegebenFuer : null, fahrtenFreigegeben: fahrtenFrei, ...(abgesagt.length ? { fahrtenAbgesagt: abgesagt } : {}) }
         : x),
       transaktionen: [...S.transaktionen, tx],
       belege: [...S.belege, beleg],
@@ -1381,7 +1381,7 @@ const kv = {
         + (weicht ? ` Abweichung zum Vorschlag (${euro(a.betragVorschlag)}): `
           + `${abw > 0 ? "+" : ""}${euro(abw)} — Grund: ${clean(notiz)}` : "")
         + (aufrechnung > 0 ? ` Aufrechnung offener Differenzen: ${euro(aufrechnung)}.` : "")
-        + (fahrtenFrei ? ` Freigegeben für: ${fahrtenText(fahrtenFreigegebenDer({ ...a, status: "angenommen", fahrtenFreigegeben: fahrtenFrei }), { immer: true })}.` : "") + (vollVerrechnet({ auszahlung, aufrechnung }) ? " " + VOLL_VERRECHNET_HINWEIS : " Bitte Tankbeleg einreichen."),   // KS-08 · 10-K4 : la Freigabe toute mangée par l'Aufrechnung le dit
+        + (fahrtenFrei ? ` Freigegeben für: ${fahrtenText(fahrtenFreigegebenDer({ ...a, status: "angenommen", fahrtenFreigegeben: fahrtenFrei }), { immer: true })}.` : "") + (abgesagt.length ? ` Abgesagt: ${absageText(fahrtenAbgesagtDer({ ...a, status: "angenommen", fahrtenAbgesagt: abgesagt }))}.` : "") + (vollVerrechnet({ auszahlung, aufrechnung }) ? " " + VOLL_VERRECHNET_HINWEIS : " Bitte Tankbeleg einreichen."),   // KS-08 · 10-K4 : la Freigabe toute mangée par l'Aufrechnung le dit
       ziel: { tab: "antr" } });
     await meldeAlle([anMa, ...ueberwachungAvise(a, betrag)]);
     // JOSAN-P1-021 — l'ACCEPTATION non plus n'entrait pas au Verlauf. C'est
@@ -1396,7 +1396,7 @@ const kv = {
         // Verlauf de l acceptation portait donc TOUJOURS null, et l ecart
         // entre demande et accord etait illisible dans la trace.
         betragBeantragt: a.betragVorschlag ?? null, betragFreigegeben: betrag,
-        auszahlung, aufrechnung, notiz: clean(notiz) } });
+        auszahlung, aufrechnung, notiz: clean(notiz), ...(abgesagt.length ? { fahrtenAbgesagt: abgesagt } : {}) } });
     return { anfrageId, transaktionId: tx.id, tankbelegId: beleg.id,
       betragFreigegeben: betrag, auszahlung, aufrechnung };
   },

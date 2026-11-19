@@ -3042,7 +3042,7 @@ td.red,td.red b{color:${C.red}}
 .kf-lt-b.frei{background:${C.primPale};border-color:${C.primSoft}}
 .kf-lt-b.frei .inp.kf-betrag{width:130px}
 .kf-lt-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kf-lt-akt>label.fns{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.kf-lt-form{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;border-top:1px dashed ${C.line};padding-top:9px}
+.kf-lt-form{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;border-top:1px dashed ${C.line};padding-top:9px}/* T45.2 : un motif par jour non accordé, libellé au-dessus du champ */.kf-absage-zeile{display:flex;flex-direction:column;gap:2px;min-width:0}.kf-absage-zeile .inp{width:100%;min-width:0}
 .kf-datei{display:inline-flex;flex-direction:column;gap:6px}
 .kf-datei-bild{max-width:min(340px,100%);border:1px solid ${C.line};border-radius:11px;box-shadow:var(--sh)}
 .kf-pruef{border:1.5px dashed ${C.blue};background:#F3F7FC;border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}

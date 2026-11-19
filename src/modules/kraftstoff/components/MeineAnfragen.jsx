@@ -17,7 +17,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js";
+import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js"; import { tagAbsageAn, fahrtenAbgesagtDer, absageText } from "../tagAbsage.js";   // T45.2 (AUS kraftstoff:tag_absage_grund_1119)
 import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
@@ -518,7 +518,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                 <span className="kf-frei">✓ {tt("Freigegeben")}: <b>{euro(a.betragFreigegeben)}</b>{fahrtenText(fahrtenDerAnfrage(a)) ? <> — {tt("für")} {fahrtenText(fahrtenFreigegebenDer(a), { immer: true }) || "—"}</> : null}</span>}
               {a.transaktion && <span>{tt("Gesendet")}: <b>{euro(a.transaktion.betrag)}</b></span>}
             </div>
-            {a.status === "abgelehnt" && a.ablehnungsgrund &&
+            {tagAbsageAn() && fahrtenAbgesagtDer(a).length > 0 && <div className="kf-abl" data-testid="kf-tag-absage">✕ {tt("Abgesagt")}: {absageText(fahrtenAbgesagtDer(a))}</div>}{a.status === "abgelehnt" && a.ablehnungsgrund &&
               <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
             {tuer && !nurLesen && <BelegUpload anfrage={a} faellig={fehlt} onEinreichen={belegEinreichen} toast={toast} />}
             {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt(MA_ANSICHT_SPERRWORT)}</div>}
