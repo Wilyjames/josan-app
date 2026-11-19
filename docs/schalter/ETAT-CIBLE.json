@@ -1685,6 +1685,16 @@
    "fiche": "docs/schalter/ln-sakra-aendern-server.md",
    "migration": "20261113433490_p94_sakra_ln_aendern.sql",
    "bemerkung": "P3 P94 (train 42) — clé partagée client + serveur. Serveur : l'enveloppe app_state_ma_dokumente accepte la Fassung neuve du Sakra (droit ln.sakra_aendern). AUS = la basis seule, comme aujourd'hui. Allumer APRÈS ma:schutz_kontoart et le droit donné à la rôle mitarbeiter."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:zb_team_nur_sakra_1119",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "aus",
+   "fiche": "docs/schalter/lohn-zb-team-nur-sakra-1119.md",
+   "migration": "20261119130000_zb_team_nur_sakra_schalter.sql",
+   "bemerkung": "19.11 (M6, hotfix confidentialité) : interrupteur de RETOUR. Absente (null) = filtre Sakra actif (vue équipe réservée aux Sakra 150/175), état voulu en prod et staging. La valeur exacte « aus » rouvre l'ancienne vue d'équipe ; toute autre valeur = fermé."
   }
  ]
 }
