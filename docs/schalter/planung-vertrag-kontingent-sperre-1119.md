@@ -17,7 +17,7 @@ Au-delà de +15 % : avertissement seulement (si la clé principale est allumée)
 ## LIMITES ASSUMÉES (hotfix)
 1. Le blocage est jugé à l'ÉCRAN seulement. La porte d'écriture de la semaine (`src/data/repositories/planung.js`, `wocheAblage.ablegen`) et le serveur ne le jugent pas : une écriture qui ne passe pas par `setP` (import, copie de semaine, assistant en lot) n'est pas arrêtée.
 2. Le déblocage vit dans la page (modèle `arbzgAusnahmeVormerken`) : après un rechargement, il faut le redonner pour une NOUVELLE affectation de la même personne dans la même semaine. Les affectations déjà écrites restent. La trace au Verlauf, elle, reste.
-3. Le droit : la migration `supabase/migrations/20261119120000_hf_vertrag_kontingent_freigabe_recht.sql` est ÉCRITE, NON POSÉE. Sans elle, l'écran juge avec le standard du code ; avec elle, le droit devient réglable dans l'éditeur des droits.
+3. Le droit : la migration `supabase/migrations/20261119140000_hf_vertrag_kontingent_freigabe_recht.sql` est ÉCRITE, NON POSÉE. Sans elle, l'écran juge avec le standard du code ; avec elle, le droit devient réglable dans l'éditeur des droits.
 
 ## Allumer (staging d'abord, avec la clé principale)
 ```sql
