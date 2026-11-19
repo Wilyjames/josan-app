@@ -704,7 +704,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .k2-team td.k2-auto{white-space:nowrap}
 .wchip.fg{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;overflow-wrap:normal;padding:3px 6px;vertical-align:middle}
 .k2-in.cell{width:100%}
-.k2-team td .wchip{margin-left:6px}
+.k2-team td .wchip{margin-left:6px} /* R9 19.11 planung:vertrag_kontingent_1119 : la pastille longue du quota se replie dans sa cellule (plus sur « Gemeldet als ») ; texte entier en title/aria-label */ .k2-team .wchip.kontingent-marke,.dispo-plan .k2-team .wchip.kontingent-marke{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;vertical-align:middle;text-align:left}
 .k2-subh{display:flex;align-items:center;gap:7px;margin:15px 0 8px;font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:var(--tx-muted);font-weight:800}
 .k2-mat{min-width:460px}
 /* Meme capture : dans cette colonne du Material, la pastille rouge partageait
@@ -15055,7 +15055,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .wm-linien .wm-card.wm-storniert .wm-zeit{text-decoration:line-through}
 .wm-k1{display:flex;align-items:center;gap:6px;padding:6px 8px 3px;min-width:0}
 .wm-linien .wm-k1 .wm-spur{flex:0 0 auto;width:18px;height:18px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;font-size:var(--fs-3xs);font-weight:800}
-.wm-zeit{flex:0 0 auto;font-size:var(--fs-sm);font-weight:700;color:${C.ink};white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wm-zeit{flex:0 0 auto;font-size:var(--fs-sm);font-weight:700;color:${C.ink};white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;min-width:0} /* R9 19.11 planung:tag_mit_personen_sichtbar_1119 : « ohne Uhrzeit » au ton de .sx-ohne-uhrzeit, sous AN */ .wm-zeit .wm-ohne-uhrzeit{font-weight:var(--fw-text);color:var(--tx-muted);font-style:italic}
 .wm-marke{margin-left:auto;flex:0 1 auto;overflow:hidden;white-space:nowrap;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:${C.red};color:${C.card};font-size:var(--fs-3xs);font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .wm-k1 .wm-dup{margin-left:auto}
 .wm-linien .wm-k1 .wm-dup,.wm-linien .wm-k1 .wm-del{display:none}

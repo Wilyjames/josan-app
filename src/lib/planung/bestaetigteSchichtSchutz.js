@@ -49,7 +49,20 @@ export const SCHUTZ_TEXT = Object.freeze({
   meldung: "Deine bestätigte Schicht wurde dir abgenommen / geändert. Du bist dafür nicht mehr eingeplant.",
   zeileVor: "Schicht am",
   zeileNach: "geändert – nicht mehr für dich eingeplant",
+  // R9 (19.11) : le motif quand la case est VIDÉE (personne d'autre n'est inscrit).
+  ausgetragen: "Du bist aus dieser Schicht ausgetragen worden.",
 });
+
+/** R9 (19.11) — le motif du retrait quand la case est VIDÉE. `wechsel` : le rendu de
+ *  `empfaengerWechsel` (personen.js). Sous AN, si quelqu'un quitte la case et que PERSONNE
+ *  ne la reçoit (`neu` vide), le motif dit « ausgetragen » : « Jemand anderes ist … eingetragen »
+ *  serait faux. Rend `null` dans tous les autres cas (AUS, quelqu'un d'autre inscrit, `wechsel`
+ *  sans listes) : l'appelant garde alors son motif d'hier. */
+export function austragGrund(wechsel) {
+  if (!wechsel || !Array.isArray(wechsel.neu) || !Array.isArray(wechsel.entfallen)) return null;
+  if (wechsel.neu.length || !wechsel.entfallen.length || !schichtSchutzAn()) return null;
+  return SCHUTZ_TEXT.ausgetragen;
+}
 
 const id = (x) => String(x);
 

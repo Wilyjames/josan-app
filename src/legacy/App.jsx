@@ -3,7 +3,7 @@
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
-import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
+import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
@@ -6689,7 +6689,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
               onClick={()=>{setGewaehlt({tag:week.tag,bi:c.bi,d});onOpen(c.bi,d);}} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi,d);}}>
               <div className="wm-k1">
                 {c.spur&&<span className={"wm-spur s-"+c.spur} title={tt(SPUREN[c.spur].name)}>{c.spur}</span>}
-                <b className="wm-zeit">{c.uhrzeit||tt("ohne Uhrzeit")}</b>
+                <b className="wm-zeit">{c.uhrzeit||(tagMitPersonenSichtbarAn()?<span className="wm-ohne-uhrzeit">{tt("ohne Uhrzeit")}</span>:tt("ohne Uhrzeit"))}</b>{/* R9 19.11 · planung:tag_mit_personen_sichtbar_1119 (AUS) : AN, « ohne Uhrzeit » gris et italique (.wm-ohne-uhrzeit, styles.js) ; AUS, le texte nu d hier */}
                 {/* Wortlaut 412 : le statut est une pastille, son mot en infobulle —
                     l'heure garde sa ligne au lieu de céder sa place au libellé. */}
                 {statusLabel(c.status)&&<span className={"wm-state st-"+c.cls} title={tt(statusLabel(c.status))} aria-label={tt(statusLabel(c.status))}><span className="wm-sd"/></span>}
