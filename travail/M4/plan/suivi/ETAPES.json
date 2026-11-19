@@ -2769,6 +2769,21 @@
   },
   {
    "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "00:30Z : Smart vérifié : 19/20 clés allumées en prod, seule smart.kein_modell éteinte (arrêt d urgence de l IA, doit rester éteinte). Banc R9 staging prêt (r9/tour.cjs, welle.sh, vergleich.cjs) : essai admin 1280 = 91 écrans, 390 = 136 écrans, MA 390 = 11 écrans, 0 débordement, 0 erreur. Portes C15 prod = staging (e19_01, e21_02, e23 fermées).",
+   "id": "ALLUMER-TOUT-1119",
+   "phase": "Nuit 19.11",
+   "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
+   "apres": [],
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
