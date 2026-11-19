@@ -54,9 +54,10 @@ describe("Stammdaten · interrupteur read_from[\"stamm:faul\"]", () => {
     expect(zahl(p.oeffnen, /lohnkonditionen/), p.oeffnen.join(" | ")).toBe(0);
     expect(zahl(p.unten.req, /lohnkonditionen/), p.unten.req.join(" | ")).toBe(1);
   });
-  it("EIN · requêtes à l'ouverture : Büro ≤ 4 (avant 7), GF ≤ 3 (avant 5)", () => {
-    expect(ein.profile.verwaltung.oeffnen.length, ein.profile.verwaltung.oeffnen.join(" | ")).toBeLessThanOrEqual(4);
-    expect(ein.profile.chefin.oeffnen.length, ein.profile.chefin.oeffnen.join(" | ")).toBeLessThanOrEqual(3);
+  it("EIN · requêtes à l'ouverture : Büro ≤ 4 (avant 7), GF ≤ 3 (avant 5) — hors la lecture fraîche de l'écran ArbZG (hotfix 13.11, GF seule), comptée à part", () => {   // 19.11.2026 (M6.perf, ticket qepo) : l'écran « Arbeitszeitregelung » (ArbzgRegelungSchalter.jsx, ordre du propriétaire du 13.11, un jour APRÈS ce banc) lit read_from à frais au montage, en tête de page, pour qui porte sonder.arbzg_regelung (GF, Master) : voulu (« l'état affiché est celui LU »). Le seuil de 3 reste pour tout le reste ; la lecture ArbZG est exigée 1 fois pour GF, 0 pour Büro.
+    const arbzg = (p) => zahl(p.oeffnen, /^GET app_config\(read_from\)$/); const rest = (p) => p.oeffnen.filter((k) => !/^GET app_config\(read_from\)$/.test(k));
+    expect({ verwaltung: arbzg(ein.profile.verwaltung), chefin: arbzg(ein.profile.chefin) }, "la lecture fraîche de l'écran ArbZG : GF seule").toEqual({ verwaltung: 0, chefin: 1 });
+    expect(ein.profile.verwaltung.oeffnen.length, ein.profile.verwaltung.oeffnen.join(" | ")).toBeLessThanOrEqual(4); expect(rest(ein.profile.chefin).length, ein.profile.chefin.oeffnen.join(" | ")).toBeLessThanOrEqual(3);
   });
 });
 
