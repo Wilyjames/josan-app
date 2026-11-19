@@ -21,6 +21,10 @@ Raisons :
 - le serveur ne rouvre aucun vecteur (nom, maId, ort hors Meldung → 42501, contrôle inchangé) ;
 - le maId de la Durchführung est relu par l'adaptateur à chaque lecture (`zb.person.maId ← durchfuehrung.maId`) : le garder hors du sidecar ne perd rien ;
 - le repli sans sid (`zusatzOhneSid`) apparie par jour + nom + `weekTag/bi/d`, jamais par `pi` : une ligne déplacée dans sa case retrouve toujours l'entrée (banc).
+**Remède M3 duez (M3.paie x30i, 19.11)** :
+- `zusatzBasis` ne garde l'identité stockée QUE pour l'entrée d'un AUTRE. Cela vaut pour une session MA (`istMaRolle`), et l'identité se décide comme au serveur : `person.name` replié, sinon la part `|p:` de la clé, comparés au nom de l'auteur (`melder` / `akteur`). Sa propre entrée, le bureau, une entrée nouvelle et AUS : l'ort de la ligne, comme aujourd'hui.
+- L'ort stocké d'une entrée d'autrui peut donc rester ancien. La paie ne le lit plus pour confirmer une case sous `lohn:gilt_case_nach_plan_1119` (fiche `lohn-gilt-case-nach-plan-1119.md`), qui s'allume dans la MÊME minute que cette clé et `lohn:sakra_zeitbefunde_server_1118`.
+
 Un client d'AVANT (onglet resté ouvert sur l'ancien bundle) verrait sa Meldung refusée sur l'entrée d'un collègue sous AN : c'est pourquoi on allume seulement après le déploiement.
 
 ## Avant de basculer (lecture seule)

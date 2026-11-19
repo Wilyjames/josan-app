@@ -70,7 +70,7 @@ const ZEILE = {
 };
 const echteMeldung = (fall, an, quelle = "praesenz") => (w) => {
   const { k, args } = ZEILE[fall](w);
-  const z = zusatzBasis(w[k] || null, args, an);
+  const z = zusatzBasis(w[k] || null, args, an, { id: k, wer: ICH, rolle: "mitarbeiter" });   // le Sakra (session MA) sur l'entrée d'un collègue
   z.quellen = { ...z.quellen, [quelle]: { kanal: "sakra", wer: ICH, wann: "2026-11-16T09:00:00Z" } }; z.ts = "2026-11-16T09:00:00Z"; w[k] = z;
 };
 
@@ -222,17 +222,21 @@ describe("state:zeitbefunde · le MA n'écrit que la Meldung sur l'entrée d'un 
 
   it("CTRL 8aah · zusatzBasis : AUS = la ligne réécrit comme aujourd'hui ; AN sur une entrée NOUVELLE = la ligne ; AN sur une entrée existante = la sienne", () => {
     const zeile = { sid: "s2", tag: "2026-11-16", person: { name: TEAM, maId: DURCH_MAID }, ort: ORT(0, 2) };
-    const aus = zusatzBasis(WERT[S2], zeile, false);
+    const ctx = { id: S2, wer: ICH, rolle: "mitarbeiter" };
+    const aus = zusatzBasis(WERT[S2], zeile, false, ctx);
     expect(aus.person).toEqual({ name: TEAM, maId: DURCH_MAID }); expect(aus.ort).toEqual(ORT(0, 2));
-    const neuEintrag = zusatzBasis(null, zeile, true);
+    const neuEintrag = zusatzBasis(null, zeile, true, ctx);
     expect(neuEintrag.person).toEqual({ name: TEAM, maId: DURCH_MAID }); expect(neuEintrag.ort).toEqual(ORT(0, 2)); expect(neuEintrag.sid).toBe("s2");
-    const an = zusatzBasis(WERT[S2], zeile, true);
+    const an = zusatzBasis(WERT[S2], zeile, true, ctx);
     expect(an.person).toEqual(WERT[S2].person); expect(an.ort).toEqual(WERT[S2].ort);
     expect(an.quellen).toEqual(WERT[S2].quellen); expect(an.korrekturen).toEqual(WERT[S2].korrekturen);
     //  les deux portes du Sakra passent par zusatzBasis ; aucune autre ne change (repository.js : 1567 lignes)
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/zeitbefund/repository.js"), "utf8");
     expect(src.split("\n").length - 1).toBe(1567);
-    expect((src.match(/zusatzBasis\(alt, \{ sid, tag, person, ort \}\)/g) || []).length).toBe(2);
+    expect((src.match(/zusatzBasis\(alt, \{ sid, tag, person, ort \}, undefined, \{ id, wer: (melder|akteur), rolle \}\)/g) || []).length).toBe(2);
+    //  M3 duez (remède 2) : sa propre entrée et le bureau prennent la ligne
+    expect(zusatzBasis(WERT[S1], { ...zeile, sid: "s1", person: { name: ICH, maId: DURCH_MAID } }, true, { id: S1, wer: ICH, rolle: "mitarbeiter" }).ort).toEqual(ORT(0, 2));
+    expect(zusatzBasis(WERT[S2], zeile, true, { id: S2, wer: "Leitung", rolle: "einsatzleiter" }).ort).toEqual(ORT(0, 2));
     expect(src).toMatch(/z\.quellen = \{ \.\.\.z\.quellen, praesenz: quelle \};/);
   });
 
