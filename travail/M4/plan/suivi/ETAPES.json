@@ -3505,6 +3505,36 @@
    "qui": "M6",
    "quoi": "Clés paie éteintes : ist_durchfuehrung (R9 staging en cours → OUI M3 carte) ; ist_schritte (lot LOHN revu requis, ordre propriétaire 18.11) ; teamleiter_lesen (3 droits lecture paie → ordre écrit propriétaire) ; urlaub_kuerzung NON M3 ; auth:ma_sitzung_id INTERDITE par le propriétaire ; P17 festsatz AUS → captures refaites (agent)",
    "controle": "M3 b9w4"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "somme des lignes = total ; AUS identique",
+   "type": "etape",
+   "note": "",
+   "id": "P17-FESTSATZ-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "P17 lohn_nachweis_festsatz_zeile : sous AN la ligne Grundlohn reste en plus de la ligne taux fixe (somme des lignes > total) → m6/hf-p17-festsatz-1119 (agent)",
+   "controle": "CTRL + OUI M3"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "R9 6/6 puis OUI M3 carte",
+   "type": "etape",
+   "note": "",
+   "id": "ISTDURCH-R9-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "R9 lohn:ist_durchfuehrung_schreiben_1118 : 3 défauts (panne lecture muette, 500/coupure affichés comme faits, texte faux nicht durchgeführt) → m6/hf-istdurch-r9-1119 (agent)",
+   "controle": "CTRL + OUI M3"
   }
  ]
 }
