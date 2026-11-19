@@ -53,4 +53,11 @@ export default defineConfig([
       globals: globals.node,
     },
   },
+  // 19.11.2026 : `istMaId.js` est la copie IDENTIQUE, tenue par empreinte, de la règle R7 (bancs r7-ist-maid-pglite ⑤
+  // et reparatur-r7-ist-maid-pglite ⑥) : il ne se retouche pas. Sa seule variable inutilisée est le frère écarté d'un
+  // reste (`{ zugeordnet: _marke, ...ohneMarke }`), que cette option admet pour CE fichier seul.
+  {
+    files: ['src/modules/zeitbefund/istMaId.js'],
+    rules: { 'no-unused-vars': ['error', { ignoreRestSiblings: true }] },
+  },
 ])

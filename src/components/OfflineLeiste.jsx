@@ -50,8 +50,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [offen, setOffen] = useState(0);
   // T-10 : la file est-elle restée en mémoire (quota plein) ? Relu à chaque nouveau compte, jamais au rendu.
   const [nurSpeicher, setNurSpeicher] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- voulu (T-10) : la file se relit à chaque nouveau compte, jamais au rendu
-  useEffect(() => { try { setNurSpeicher(offen > 0 && ausstehendeSchreibungen().some((x) => x && x.nurImSpeicher)); } catch { setNurSpeicher(false); } }, [offen]);
+  useEffect(() => { try { setNurSpeicher(offen > 0 && ausstehendeSchreibungen().some((x) => x && x.nurImSpeicher)); } catch { setNurSpeicher(false); } }, [offen]);   // eslint-disable-line react-hooks/set-state-in-effect -- voulu (T-10) : la file se relit à chaque nouveau compte, jamais au rendu
   // n°404-suite : ce qu'une session morte a refusé attend un OK explicite —
   // le bandeau le compte à part et le dit (K-0169 : la saisie repartait seule).
   const [wartend, setWartend] = useState(0); const [gruende, setGruende] = useState([]);
