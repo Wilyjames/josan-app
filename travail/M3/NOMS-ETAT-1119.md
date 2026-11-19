@@ -21,3 +21,8 @@ Bancs sur e27d61b295 : src/__tests__/datenschutz/ → EXIT=0, 12 verts, 2 sauté
 13 protégés (D) : lecteurs dans src/ et scripts/ — KONSTATE.jsonl 2 (dont 1 banc) + greffier ; BEWEIS-2026-11-2x 9 (5 bancs) ; BEWEIS-BANC-2026-11-26 12 (10 bancs) ; BEWEIS-U-* 3 (1 banc) ; 28 fichiers composent un chemin BEWEIS- à la volée (kontrollen.mjs, course.mjs…). Les sortir casse ces lecteurs. Contenu non lu.
 
 droits : aucun
+
+## Mise à jour 19.11 (après décision M3 m5f8)
+- 3g D : les 13 protégés RESTENT ; liste d'autorisation + banc → m3/t44-noms-3gd-1119 @ace2f0276c.
+- NOMS-démo rejoué → m3/t44-noms-demo-1119 @0627c7a7c0 ; NOMS-4 rejoué → m3/t44-noms4-1119 @ccb63afcd8. RENDU à M6.ctrl.
+- 3b′ : attend la POSE de NOMS-démo (cand2) + la liste privat/ ; non forcé. NOMS-5 : attend la base M6.
