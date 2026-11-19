@@ -1314,7 +1314,7 @@ export async function ausstandVerwerfen(key,grund,akteur){
  *
  *  Sans compte connu (mode local, banc sans auth, page d'avant ce jour),
  *  rien n'est marqué et rien n'est filtré — même doctrine que la file active. */
-/** K3-FIX-BEISEITE · 29.10.2026 — ce que la file a mis de côté SEULE (refus de droit, `verweigertBeiseitelegen`) et que personne n'a encore vu : la Leiste le dit, avec la saisie (`json`) pour la copier. `beiseiteGesehen` éteint le mot, jamais l'entrée (elle reste au Papierkorb). */ const BEISEITE_GRUND="Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt"; export function beiseiteGelegteSchreibungen(){const id=kontoAngleichen();return Object.entries(korbLesen()).filter(([,v])=>v&&v.verworfenGrund===BEISEITE_GRUND&&v.gesehen!==true&&(!v.konto||!id||v.konto===id)).map(([key,v])=>({key,json:typeof v.json==="string"?v.json:null,ts:v.ts||null,verworfenAm:v.verworfenAm||null}));} export function beiseiteGesehen(key){const k={...korbLesen()};if(!k[key])return false;k[key]={...k[key],gesehen:true};const ok=korbSchreiben(k);if(ok)meldeSchreiben(key);return ok;} export function verworfeneSchreibungen(){
+/** K3-FIX-BEISEITE · 29.10.2026 — ce que la file a mis de côté SEULE (refus de droit, `verweigertBeiseitelegen`) et que personne n'a encore vu : la Leiste le dit, avec la saisie (`json`) pour la copier. `beiseiteGesehen` éteint le mot, jamais l'entrée (elle reste au Papierkorb). */ const BEISEITE_GRUND="Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt"; export function beiseiteGelegteSchreibungen(){const id=kontoAngleichen();return Object.entries(korbLesen()).filter(([,v])=>v&&v.verworfenGrund===BEISEITE_GRUND&&v.gesehen!==true&&(!v.konto||!id||v.konto===id)).map(([key,v])=>({key,json:typeof v.json==="string"?v.json:null,ts:v.ts||null,verworfenAm:v.verworfenAm||null,...(v.serverGrund?{serverGrund:v.serverGrund}:{})}));} export function beiseiteGesehen(key){const k={...korbLesen()};if(!k[key])return false;k[key]={...k[key],gesehen:true};const ok=korbSchreiben(k);if(ok)meldeSchreiben(key);return ok;} export function verworfeneSchreibungen(){
   const id=kontoAngleichen();
   return Object.entries(korbLesen())
     .filter(([,v])=>{const kt=v&&v.konto;return !kt||!id||kt===id;})
@@ -1607,7 +1607,7 @@ async function ausstandSendenIntern(){
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
         if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
-      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key,e);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
+      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key,e);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true,fehler:e});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
       // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
       // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
       if(!netzFehler)netzFehler=key;
@@ -2378,8 +2378,8 @@ export function ueberschriebeneWerte(){
   try{const v=localStorage.getItem(AUSSTAND_UEBERSCHRIEBEN_KEY);const o=v?JSON.parse(v):{};
     for(const k of Object.keys(o))if(!Array.isArray(o[k]))o[k]=[o[k]];return o;}catch{return{};}
 }
-async function verweigertBeiseitelegen(key,eintrag){
-  const neu={...eintrag,verworfenAm:Date.now(),
+async function verweigertBeiseitelegen(key,eintrag,fehler=null){
+  const sg=fehler&&abgelehntGrundAn()?serverGrundAus(fehler):null; const neu={...eintrag,...(sg?{serverGrund:sg}:{}),verworfenAm:Date.now(),   /* UI-TEXTE 1119 (a50h) : AN = la cause du refus serveur, pour le bandeau */
     verworfenGrund:BEISEITE_GRUND,verworfenVon:null,gesehen:false};   /* K3-FIX-BEISEITE 29.10 : `gesehen:false` — chaque mise de côté se dit (OfflineLeiste), même la deuxième après « Wiederherstellen » */
   if(!korbAnhaengen(key,neu))return"offen";   // K1-BAU-MAT3 (M1) : la 2e et la 3e mise de côté s'ajoutent, la 1re reste
   const n={...ausstandLesen()};fileJournal("beiseitegelegt",key,n[key]);delete n[key];ausstandSchreiben(n);basisVergessen(key);
@@ -2400,12 +2400,12 @@ export function ausstandSelbstErledigen(key,eintrag,optionen={}){
   // d'un second règlement qui croiserait le premier encore en route.
   return mitFrist(ausstandSelbstErledigenRoh(key,eintrag,optionen),SCHRITT_FRIST_MS,"offen");
 }
-async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serverStand=null}={}){
+async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serverStand=null,fehler=null}={}){
   if(!eintrag)return"offen";
-  if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
+  if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag,fehler);
   if(h2Geparkt(eintrag))return"offen";   // H2 · fusion : garée pour une décision explicite (ausstandBestaetigen / ausstandVerwerfen)
   if(schleifeErreicht(key,eintrag)){fileJournal("schleife",key,eintrag,"schleife: "+SCHLEIFE_MAX+"×");schleifeSpur(key,eintrag);return zurEntscheidungParken(key,eintrag,"schleife");}try{const r=await zusammenfuehrenUndSenden(key,eintrag,serverStand);if(r==="gesendet")schleifeZaehlen(key,eintrag);return r;}
-  catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag);throw e;}
+  catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag,e);throw e;}
 }
 const lies=(t)=>{try{return typeof t==="string"?JSON.parse(t):t;}catch{return t;}};
 /** L'état du serveur, avec son heure quand on peut l'avoir : la collision la
@@ -3084,7 +3084,7 @@ function zurEntscheidungParken(key,eintrag,ursache,sv,mehr){
 //  seul un geste la relâche : `ausstandBestaetigen`, `teilErneutSenden`,
 //  `ausstandWiederherstellen` (`rfFrei`). Empreinte inconnue = doute = garée.
 // ============================================================
-import { rechteGeladen, rechteStand, rechteRoh } from "./rechteSpeicher.js"; import { letzteRolleLesen } from "./letzteRolle.js";
+import { rechteGeladen, rechteStand, rechteRoh } from "./rechteSpeicher.js"; import { abgelehntGrundAn, serverGrundAus } from "./abgelehntGrund.js";   /* UI-TEXTE 1119 (a50h) */ import { letzteRolleLesen } from "./letzteRolle.js";
 let rfCache=null;
 function rechteFp(){
   try{
