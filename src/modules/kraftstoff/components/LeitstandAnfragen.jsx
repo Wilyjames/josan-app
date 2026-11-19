@@ -6,7 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import { tageVorAnnehmenAn } from "../tageVorAnnehmenSchalter.js";   /* T44 HF3.b : le choix des jours AVANT « Annehmen », ÉTEINT */ import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit, chronoAn } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import { tageVorAnnehmenAn } from "../tageVorAnnehmenSchalter.js";   /* T44 HF3.b : le choix des jours AVANT « Annehmen », ÉTEINT */ import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit, chronoAn } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import TagAbsageGruende from "./TagAbsageGruende.jsx"; import { tagAbsageAn, abgesagteTage } from "../tagAbsage.js";   /* T45.2 : le motif de chaque jour non accordé (AUS kraftstoff:tag_absage_grund_1119) */
 import { useQuery } from "@tanstack/react-query";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -113,7 +113,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const dateiGeprueft = alleDateien.every((id) => geoeffnet.has(id));
   // Wortlaut 19.07 : le Kraftstoff-Manager peut LIMITER le carburant à certaines
   // Baustellen de la demande (multi-Baustelle). Défaut = toutes.
-  const [nurFuer, setNurFuer] = useState(() => new Set((a.baustellen || []).map((b) => b.schichtId))); const [fahrtWahl, setFahrtWahl] = useState(() => Object.fromEntries(fahrtenDerAnfrage(a).map((f) => [f.schichtId, f.wege]))); // cs4n : défaut = tout ce qui est demandé
+  const [nurFuer, setNurFuer] = useState(() => new Set((a.baustellen || []).map((b) => b.schichtId))); const [fahrtWahl, setFahrtWahl] = useState(() => Object.fromEntries(fahrtenDerAnfrage(a).map((f) => [f.schichtId, f.wege]))); const [absageGrund, setAbsageGrund] = useState({}); // T45.2 · cs4n : défaut = tout ce qui est demandé
   // WORTLAUT 269 — la réponse au contrôle Tankgeld ou Unterkunft. Vide tant
   // que personne n'a regardé ; la Freigabe attend qu'on ait regardé.
   const [ukErgebnis, setUkErgebnis] = useState("");
@@ -190,7 +190,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     };
     try {
       fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung, doppelGrund,
-        freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, fahrtenFreigegeben: a.fahrten && a.fahrten.length ? Object.entries(fahrtWahl).filter(([, w]) => +w > 0).map(([schichtId, wege]) => ({ schichtId, wege: +wege })) : null, geschrieben: fertig }));
+        freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, fahrtenFreigegeben: a.fahrten && a.fahrten.length ? Object.entries(fahrtWahl).filter(([, w]) => +w > 0).map(([schichtId, wege]) => ({ schichtId, wege: +wege })) : null, fahrtenAbgesagt: tagAbsageAn() && a.fahrten && a.fahrten.length ? abgesagteTage(a, Object.entries(fahrtWahl).filter(([, w]) => +w > 0).map(([schichtId]) => ({ schichtId }))).map((f) => ({ schichtId: f.schichtId, grund: absageGrund[f.schichtId] || "" })) : null, geschrieben: fertig }));
     } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Freigabe", e); else toast && toast(e.message, "err"); }
     if (quittiert) setModus(null); setBusy(false); } finally { laeuftRef.current = false; }
   };
@@ -546,7 +546,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
           </>}
           {modus === "annehmen" && <div className="kf-lt-form">
             {ohneFahrzeug && <div className="kf-abl" role="note" data-anker="kraftstoff.anfrage.kein-fahrzeug.hinweis" style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>⚠ {ohneFahrzeugText}</div>}
-            <FreigabeFahrten anfrage={a} wahl={fahrtWahl} onChange={(w, nb) => { setFahrtWahl(w); if (nb != null) setBetrag(String(nb)); }} />{(a.baustellen && a.baustellen.length > 1) && <>
+            <FreigabeFahrten anfrage={a} wahl={fahrtWahl} onChange={(w, nb) => { setFahrtWahl(w); if (nb != null) setBetrag(String(nb)); }} />{tagAbsageAn() && <TagAbsageGruende anfrage={a} wahl={fahrtWahl} gruende={absageGrund} onChange={setAbsageGrund} />}{(a.baustellen && a.baustellen.length > 1) && <>
               <label className="lbl">{tt("Kraftstoff freigeben für (Baustellen einschränken):")}</label>
               {a.baustellen.map((bb) => (
                 <label key={bb.schichtId} className="chk" style={{ display: "flex", gap: 6, alignItems: "center" }}>
