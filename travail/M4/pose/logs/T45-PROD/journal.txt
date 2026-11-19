@@ -16,3 +16,6 @@ Staging 05:03:22Z index-odwsyBGR.js, R9 contre LC2K2-AN : PASS ×3 (05:05Z) ; re
 PROD : npm run deploy 05:52:34Z → 05:53:10Z rc=0, version 7e555d03. Index servi index-odwsyBGR.js ×3. Carte 997 66a7 IDENTIQUE. Accueil 390/1280 : 0 erreur.
 Clés neuves AUS : ui:monat_zu_klartext_1119, konto:name_leer_hinweis, plan:schreiben_eine_lesung (v2 maintenant dans le code) → R9 une par une.
 +5 cand5 05:58:08Z : accueil 0,107 s, bundle 0,131 s, err24 0, porte MA 58 411 o / ≈ 69 ms, carte 997 66a7 tenue.
+CLÉ konto:name_leer_hinweis = "an" (ordre écrit M3 i1ij) : UPDATE 06:07:00.206Z ; 997 66a7 → 998 a255c56f68ff = attendu, CMP IDENTIQUE ; err24 0. R9 staging C5K2 PASS ×3 (06:03Z).
+R9 C5K1 ui:monat_zu_klartext_1119 : 1er passage ÉCHEC admin 1280 = 2 erreurs console d'un géocodage externe (nominatim, CORS, adresse de test du staging), 390 et MA PASS ; rejoué (C5K1b) pour séparer le bruit de la clé.
+R9 C5K3 plan:schreiben_eine_lesung : vague écrans PASS ×3 (06:06Z) ; R9 deux postes (script perf) AUS/AN en cours.
