@@ -3,9 +3,13 @@
 //  disait seulement « Kein Mitarbeiter im Team. », sans dire à quoi il sert ni pourquoi il est vide.
 //  Clé NEUVE, ÉTEINTE : `ui:fzteam_leer_klartext_1119`.
 //   AUS (absente, autre valeur, carte illisible) : l'écran d'aujourd'hui, mot pour mot.
-//   AN : une ligne d'aide sous le titre, et à vide le motif en clair (compte sans akte, pas de bloc à soi
-//        cette semaine, seul dans son bloc, vue éteinte). Lecture seule, aucune donnée de plus : le motif
-//        vient de ce que la RPC team_fahrzeuge_lesen rend déjà (`grund`, `woche`).
+//   AN : une ligne d'aide sous le titre, et à vide le motif en clair (compte sans akte, personne d'autre
+//        avec soi cette semaine, vue éteinte). Lecture seule, aucune donnée de plus : le motif vient de ce
+//        que la RPC team_fahrzeuge_lesen rend déjà (`grund`, `woche`).
+//  Correctif 2 (verdict CTRL 19.11) : quand l'équipe est vide, la RPC rend `woche = null` AUSSI pour un
+//  Teamleiter planifié mais seul dans son bloc (min(z2.tag) sur « aufgeloest cross join z2 » vide). Le
+//  client ne peut donc PAS séparer « seul » de « hors plan » : un seul texte, vrai dans les deux cas
+//  (`kein_kollege`). `allein` ne sert que si `woche` arrive un jour avec une équipe vide.
 //  Fiche : docs/schalter/ui-fzteam-leer-klartext-1119.md
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
@@ -25,13 +29,14 @@ export const FZTEAM_HILFE = "Welches Fahrzeug die Kollegen aus Ihrem Einsatz die
 export const FZTEAM_LEER = {
   aus: "Diese Ansicht ist ausgeschaltet.",
   keine_akte: "Ihr Konto ist mit keiner Mitarbeiter-Akte verbunden. Diese Ansicht braucht Ihren Eintrag im Wochenplan.",
-  kein_einsatz: "Sie sind diese Woche in keinem Einsatz des Wochenplans eingeteilt.",
+  kein_kollege: "Diese Woche ist mit Ihnen kein weiterer Mitarbeiter in einem Einsatz eingeteilt.",
   allein: "In Ihrem Einsatz dieser Woche ist kein weiterer Mitarbeiter eingeteilt.",
 };
 
-/** Le motif d'un écran vide : `grund` ('aus' | 'keine_akte' | absent) puis `woche` (null = pas de bloc à soi). */
+/** Le motif d'un écran vide : `grund` ('aus' | 'keine_akte' | absent) puis `woche`.
+ *  `woche` null ne dit PAS « pas de bloc à soi » (la RPC rend null aussi quand on est seul) : `kein_kollege`. */
 export function fzteamLeerMotiv({ grund = null, woche = null } = {}) {
   if (grund === "aus") return "aus";
   if (grund === "keine_akte") return "keine_akte";
-  return woche ? "allein" : "kein_einsatz";
+  return woche ? "allein" : "kein_kollege";
 }

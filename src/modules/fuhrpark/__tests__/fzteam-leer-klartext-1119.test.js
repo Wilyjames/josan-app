@@ -36,7 +36,7 @@ describe("ui:fzteam_leer_klartext_1119", () => {
 
   it("AN : chacun des 4 motifs en clair, avec la ligne d'aide", () => {
     fzteamLeerKlartextSetzen(true);
-    const faelle = [[{ grund: "aus" }, "aus"], [{ grund: "keine_akte" }, "keine_akte"], [{}, "kein_einsatz"], [{ woche: "16.11-22.11.26" }, "allein"]];
+    const faelle = [[{ grund: "aus" }, "aus"], [{ grund: "keine_akte" }, "keine_akte"], [{}, "kein_kollege"], [{ woche: "16.11-22.11.26" }, "allein"]];
     for (const [p, motiv] of faelle) {
       expect(fzteamLeerMotiv(p)).toBe(motiv);
       const h = html(p);

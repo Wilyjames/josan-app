@@ -27,7 +27,7 @@ function VorOrt({ data, account, now }) {
   const fp = useFuhrpark();
   const ich = eigeneAkte({ mitarbeiterId: account?.mitarbeiter_id ?? null, email: account?.email || "", mitarbeiter: data?.stammdaten?.mitarbeiter || [] });
   const team = teamDerWoche({ weeks: data?.weeks || [], ich, jetzt: now });
-  return <TeamFahrzeuge fp={fp} team={team} now={now} grund={ich ? null : "keine_akte"} />;   // hotfix 19.11 : sans akte, le dire ; sinon le texte de la semaine
+  return <TeamFahrzeuge fp={fp} team={team} now={now} grund={ich ? null : "keine_akte"} />;   // hotfix 19.11 : sans akte, le dire ; sinon « kein weiterer Mitarbeiter mit Ihnen » (woche jamais passé ici)
 }
 
 export default function TeamFahrzeugeAnsicht({ data, account = null, now = new Date() }) {
