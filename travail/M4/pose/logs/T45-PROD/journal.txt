@@ -15,3 +15,4 @@ T45-CAND5 : asm/t45-cand5 30582f1bcd (base prod cb5e2b95bd = cand4 b641 + perf P
 Staging 05:03:22Z index-odwsyBGR.js, R9 contre LC2K2-AN : PASS ×3 (05:05Z) ; redéployé 05:52:32Z (témoin neuf, même build).
 PROD : npm run deploy 05:52:34Z → 05:53:10Z rc=0, version 7e555d03. Index servi index-odwsyBGR.js ×3. Carte 997 66a7 IDENTIQUE. Accueil 390/1280 : 0 erreur.
 Clés neuves AUS : ui:monat_zu_klartext_1119, konto:name_leer_hinweis, plan:schreiben_eine_lesung (v2 maintenant dans le code) → R9 une par une.
++5 cand5 05:58:08Z : accueil 0,107 s, bundle 0,131 s, err24 0, porte MA 58 411 o / ≈ 69 ms, carte 997 66a7 tenue.
