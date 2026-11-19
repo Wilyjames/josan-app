@@ -109,7 +109,7 @@ import { bedarfsprognose } from "../lib/bedarfsprognose.js";
   VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js"; /* eslint-enable no-unused-vars */
 import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; import SichtAnker from "../components/SichtAnker.jsx"; import { zahlAnzeige } from "../lib/zahlEingabe.js"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
 import FrageHost from "../components/FrageHost.jsx"; import { arbzgZelle, arbzgAusnahmeOffen, arbzgRefusText } from "../modules/assistent/arbzgZelle.js"; import { arbzgAusnahmeVormerken } from "../lib/arbzgSchreiben.js";   // JA4 (12.11) : l écran demande à la porte ArbZG de T37 avant le geste (josan.arbzg_tor ET planung:arbzg_streng ; AUS = comme avant)
-import { frage } from "../lib/frage.js"; import { passwortFehlerText, dateiLaden, antragVorlageNehmen } from "../ma/profilHilfen.js"; import { verfSchreiber } from "../lib/entprellen.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js";
+import { frage } from "../lib/frage.js"; import { passwortFehlerText, dateiLaden, antragVorlageNehmen } from "../ma/profilHilfen.js"; import { verfSchreiber } from "../lib/entprellen.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js"; import { schutzTor, schichtSchutzAn, eintragDerSchicht, entzugMeldung, schichtOrt, schutzMengeTor, schutzZusatz, zieleImKasten, zieleAusAktionen, zellPerson } from "../lib/planung/bestaetigteSchichtSchutz.js";   /* HF 19.11 planung:bestaetigte_schicht_schutz_1119 */
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
 import { echtzeitSammler, relesenAuftrag, relesenVereinen, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js"; import { einzelLauf, leseBuendel, wochenBehalten, wochenGleich } from "../lib/refreshLauf.js"; import { versionsTout } from "../lib/versionsTout.js";   // EGRESS-TOUT 29.10.2026   // W2 P03
 import { kanalZustand } from "../lib/kanalstatus.js"; import { vorwarnZeilen } from "../modules/assistent/components/JosanVorwarnung.jsx";   // JA7 (12.11) : Josan warnt vor, dans la Lage du profil qui doit agir (interrupteur josan.vorwarnen lu par la carte ; AUS = rien)
@@ -7234,7 +7234,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // P2 : tri-état lecture seule pour le Wochenboard (règle verte —
   // vert = bestätigt à la version courante ; les heures « bestätigt »
   // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
-  const best=useBestaetigung(week);const mae=maeClientAn();const planAusser=useMemo(()=>mae?planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}):null,[mae,best.statusMap,antraege,vw.urlaubFreigaben,week]);const waOhneStandJetzt=useWaOhne();const nichtGesendet=useMemo(()=>!mae||vw.urlaubFreigabenStand==="laedt"?new Map():nichtGesendeteSchichten({week,waState,stammdaten:data&&data.stammdaten,ausser:planAusser}),[mae,week,waState,data,planAusser,vw.urlaubFreigabenStand,waOhneStandJetzt]);   /* P3 P90 mi-2 (14.11) : les marques croisent la LISTE DES ORPHELINES (sicht → ohneStand, planSenden.js:618), qui arrive APRÈS le premier rendu. Sans abonnement ni dépendance, la grille gardait les marques calculées sans elle — une cellule orpheline passait pour envoyée. */   // LAUF 4 · D1 : nicht gesendet, Schicht par Schicht ; D5 (39) : sous mae:client
+  const best=useBestaetigung(week);const mae=maeClientAn();const planAusser=useMemo(()=>mae?planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}):null,[mae,best.statusMap,antraege,vw.urlaubFreigaben,week]);const waOhneStandJetzt=useWaOhne();const nichtGesendet=useMemo(()=>!mae||vw.urlaubFreigabenStand==="laedt"?new Map():nichtGesendeteSchichten({week,waState,stammdaten:data&&data.stammdaten,ausser:planAusser}),[mae,week,waState,data,planAusser,vw.urlaubFreigabenStand,waOhneStandJetzt]);const schutzDurch=useRef(false);const schutzTorP=(bi,pi,d,entfallen,weiter)=>schutzTor({durch:schutzDurch,conf2:best.conf2,week,bi,pi,d,entfallen,frage,tt,weiter});const schutzMengeP=(ziele,weiter)=>schutzMengeTor({durch:schutzDurch,conf2:best.conf2,week,ziele,frage,tt,weiter});const schutzZusatzP=(ziele,vor)=>schutzZusatz({conf2:best.conf2,week,ziele,tt,vor});   /* HF 19.11 · planung:bestaetigte_schicht_schutz_1119 (AUS) : AN, retirer/remplacer qui a CONFIRMÉ (conf2) demande d abord ; « Abbrechen » = rien n est écrit (lib/planung/bestaetigteSchichtSchutz.js) */   /* P3 P90 mi-2 (14.11) : les marques croisent la LISTE DES ORPHELINES (sicht → ohneStand, planSenden.js:618), qui arrive APRÈS le premier rendu. Sans abonnement ni dépendance, la grille gardait les marques calculées sans elle — une cellule orpheline passait pour envoyée. */   // LAUF 4 · D1 : nicht gesendet, Schicht par Schicht ; D5 (39) : sous mae:client
   // Wortlaut 23.07 (11) : le planner voit le FUHRPARK en planifiant —
   // Führerschein, voiture privée/de firme, véhicules encore verfügbar.
   const fpk=useFuhrpark();
@@ -8238,7 +8238,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const alleZiele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen");
     const ziele=alleZiele.filter(d=>d<7&&!monatSperrt(d));
     const inNaechste=alleZiele.includes(7)&&!monatSperrt(7);
-    if(!ziele.length&&!inNaechste){setDupBogen(null);return;}
+    if(!ziele.length&&!inNaechste){setDupBogen(null);return;}if(schutzMengeP(()=>{let b=JSON.parse(JSON.stringify(week.blocks[bi]));const z=[];for(const d of ziele){const r=tagDuplizieren(b,von,d,{modus:bogen.modi[d],teile});if(r.refus)continue;b=r.block;for(const e of (r.entfernt||[]))z.push({bi,pi:e.pi,d,person:zellPerson(e)});}return z;},()=>dupAusfuehren(bogen)))return;   /* HF 19.11 (AUS : rien n est calculé) : « Überschreiben » sur des Schichten CONFIRMÉES demande d abord */
     const vorher=JSON.parse(JSON.stringify(week.blocks[bi]));
     let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();const dupEntfernt=[];/* FAUTE-A2-plan-06 : les retirés par l'écrasement */
     mut(w=>{let b=w.blocks[bi];if(!b)return;const r0=[];const rep={personen:0,material:0};const ids=new Map();dupEntfernt.length=0;
@@ -8459,7 +8459,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         // 28.10.2026 (EXT-21, 3.5.5) : le jour vidé va au Papierkorb
         // (20261030340000) ; la boîte le dit (F5), au lieu de l'irréversible.
         tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden."),
-      ].join(" · ")});};
+      ].join(" · ")+schutzZusatzP(()=>zieleImKasten({week,bi,tage:[d]}))});};   /* HF 19.11 (AUS = "") : le nombre de Schichten CONFIRMÉES que le jour emporte */
   // ============================================================
   //  03.09.2026, agents R08 — LA DUPLICATION D'UN KASTEN PASSE ELLE AUSSI
   //  PAR LA PORTE.
@@ -8644,10 +8644,10 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // Cascade : toute l'app ; Kästen → Papierkorb.
     if(nurZeile){
       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
-        details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden.")}`,
+        details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden.")}`+schutzZusatzP(()=>zeileBis.flatMap(x=>zieleImKasten({week,bi:x})),"\n\n"),   /* HF 19.11 (AUS = "") */
         wort:tt("LÖSCHEN"),okLabel:tt("OK, Zeile löschen")}))return;
     }else if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
-      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen${plan.zaehlung||""}\n\n${tt("Diese Löschung betrifft die ganze Anwendung.")}\n${tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
+      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen${plan.zaehlung||""}\n\n${tt("Diese Löschung betrifft die ganze Anwendung.")}\n${tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`+schutzZusatzP(()=>zieleImKasten({week,bi}),"\n\n"),   /* HF 19.11 (AUS = "") : semaine affichée seulement */
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     // Le mot est écrit, la maison part : le verrou s'arme AVANT le premier
     // `await`, et l'écran le dit (bord (1) du récit : après un « Abbrechen »,
@@ -9461,7 +9461,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     let zeileGrund="leere Zeile";
     if(namen.length){
       const a=await frage({titel:tt("Diese Personenzeile löschen?"),gefahr:true,text:namen.join(", "),
-        details:tt("Betroffene Tage")+": "+tageMitName.map(d=>tt(DAYS_S[d])).join(", "),
+        details:tt("Betroffene Tage")+": "+tageMitName.map(d=>tt(DAYS_S[d])).join(", ")+schutzZusatzP(()=>zieleImKasten({week,bi,zeilen:[pi]})),   /* HF 19.11 (AUS = "") */
         okLabel:tt("Zeile löschen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
       if(!(a&&a.ok))return;
       zeileGrund=String(a.text||"").trim();
@@ -9522,15 +9522,15 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // ou non ; l'avis « Aus Schicht entfernt » reste réservé à qui avait dit oui.
     const altMaId=clean(altId)||maByName(data.stammdaten,clean(altName))?.id;
     if(altMaId)schichtGlockenErledigen(altMaId,{weekTag:week.tag,block:bi,tag:d});
-    const bs=best.statusMap&&best.statusMap.get(`${week.tag}_${bi}_${d}_${pi}`);
-    if(!bs||(bs.st!=="bestaetigt"&&bs.st!=="geaendert"))return; // jamais confirmé → rien à annuler
+    const bs=best.statusMap&&best.statusMap.get(`${week.tag}_${bi}_${d}_${pi}`);const sgB=schichtSchutzAn()?[eintragDerSchicht(best.conf2,week.tag,{name:clean(altName),maId:altMaId},bi,d,pi)].find(x=>x&&x.st==="bestaetigt")||null:null;   /* HF 19.11 (AUS) : conf2 dit « bestaetigt » → la cloche part, avec jour, heure, Baustelle */
+    if(!sgB&&(!bs||(bs.st!=="bestaetigt"&&bs.st!=="geaendert")))return; // jamais confirmé → rien à annuler
     const id=clean(altId)||maByName(data.stammdaten,clean(altName))?.id;if(!id)return;
     const key=`${week.tag}:${bi}:${d}:${pi}:${id}`;
     if(entferntNotifiziert.current.has(key))return;
     entferntNotifiziert.current.add(key);
     const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
     const motiv=clean(grund)?` — ${tt(clean(grund))}`:"";
-    melde({an:"ma:"+id,typ:"schicht_entfernt",prioritaet:"kritisch",
+    melde(sgB?entzugMeldung({maId:id,ort:schichtOrt({week,bi,d,eintrag:sgB}),wi,weekTag:week.tag,bi,grund},tt):{an:"ma:"+id,typ:"schicht_entfernt",prioritaet:"kritisch",
       titel:"Aus Schicht entfernt",
       text:`${baustelle} · ${tt(DAYS[d])} — du bist für diesen Einsatz NICHT mehr eingeplant.${motiv}`,
       ziel:{tab:"plan",wi,weekTag:week.tag,block:bi,tag:d}});
@@ -9709,7 +9709,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
-    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;} const az=arbzgZelle({week,bi,pi,d,feld:f,wert:v,drole,wochen:(data.weeks)});if(!az.erlaubt){toast(az.grund,"err");return false;} const azOffen=arbzgAusnahmeOffen({week,bi,pi,d,feld:f,wert:v,drole,wochen:(data.weeks)});if(azOffen.length){(async()=>{/* FAUTE-A2-plan-01 : la GF pose l'exception (base légale, motif) AVANT le geste, liée à la semaine ; la porte T37 la prend et la trace */const rg=await frage({titel:tt("ArbZG-Ausnahme setzen?"),gefahr:true,text:arbzgRefusText(azOffen),details:tt("Eine Ausnahme braucht die Angabe ihrer Rechtsgrundlage."),eingabe:{label:tt("Rechtsgrundlage"),pflicht:true},okLabel:tt("Weiter")});if(!rg||!rg.ok||!clean(rg.text))return;const gr=await frage({titel:tt("ArbZG-Ausnahme setzen?"),gefahr:true,text:arbzgRefusText(azOffen),details:tt("Eine Ausnahme braucht ihre schriftliche Begründung."),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},okLabel:tt("Speichern")});if(!gr||!gr.ok||!clean(gr.text))return;for(const x of azOffen)arbzgAusnahmeVormerken({name:x.name,tag:x.tag,woche:week.tag,rechtsgrundlage:clean(rg.text),grund:clean(gr.text)});setP(bi,pi,d,f,v);})();return false;}   // JA4 (12.11) : la Schicht que T37 refuserait n est pas posée ; l exception (droit sonder.arbzg_ausnahme) va à la porte de T37
+    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;} const az=arbzgZelle({week,bi,pi,d,feld:f,wert:v,drole,wochen:(data.weeks)});if(!az.erlaubt){toast(az.grund,"err");return false;} const azOffen=arbzgAusnahmeOffen({week,bi,pi,d,feld:f,wert:v,drole,wochen:(data.weeks)});if(azOffen.length){(async()=>{/* FAUTE-A2-plan-01 : la GF pose l'exception (base légale, motif) AVANT le geste, liée à la semaine ; la porte T37 la prend et la trace */const rg=await frage({titel:tt("ArbZG-Ausnahme setzen?"),gefahr:true,text:arbzgRefusText(azOffen),details:tt("Eine Ausnahme braucht die Angabe ihrer Rechtsgrundlage."),eingabe:{label:tt("Rechtsgrundlage"),pflicht:true},okLabel:tt("Weiter")});if(!rg||!rg.ok||!clean(rg.text))return;const gr=await frage({titel:tt("ArbZG-Ausnahme setzen?"),gefahr:true,text:arbzgRefusText(azOffen),details:tt("Eine Ausnahme braucht ihre schriftliche Begründung."),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},okLabel:tt("Speichern")});if(!gr||!gr.ok||!clean(gr.text))return;for(const x of azOffen)arbzgAusnahmeVormerken({name:x.name,tag:x.tag,woche:week.tag,rechtsgrundlage:clean(rg.text),grund:clean(gr.text)});setP(bi,pi,d,f,v);})();return false;} if(schutzTorP(bi,pi,d,empfaengerWechsel(e.zelleVorher,e.zelleNachher,data.stammdaten).entfallen,()=>setP(bi,pi,d,f,v)))return false;   /* HF 19.11 (AUS) : une case CONFIRMÉE ne change de personne qu après « Trotzdem ändern » */   // JA4 (12.11) : la Schicht que T37 refuserait n est pas posée ; l exception (droit sonder.arbzg_ausnahme) va à la porte de T37
     // n°422 (K-0263, confirmé à l'écran le 29.08) : la pose d'un nom au plan
     // — et son retrait — n'écrivaient AUCUNE ligne au Verlauf. La rubrique A13
     // (la trace) l'exige : qui a mis qui, où, quel jour.
@@ -9830,7 +9830,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // n'apprenait rien et le remplacé recevait un retrait qui ne le
     // concernait pas.
     const eff=effektivePerson(zelle,data.stammdaten);
-    const altName=eff.name;
+    const altName=eff.name;if(schutzTorP(bi,pi,d,[eff],()=>delP(bi,pi,d)))return;   /* HF 19.11 (AUS) : vider une case CONFIRMÉE demande d abord */
     meldeEntfernt(bi,pi,d,eff.name,eff.maId);
     // `mut` refuse d'écrire en lecture seule : la trace suit la donnée.
     if(altName&&!nurLesen){
@@ -11875,7 +11875,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             l'un attend une modification, l'autre une nouvelle simulation. */}
         <button className="linkbtn" disabled={!plan.anwendbar.length||m.abgelaufen}
           title={m.abgelaufen?tt("Die Simulation ist abgelaufen — bitte neu starten"):(!plan.anwendbar.length?tt("Keine Änderung mehr zu übernehmen"):"")}
-          onClick={()=>{
+          onClick={()=>{const los=()=>{   /* HF 19.11 (AUS : los() tout de suite, comme avant) */
             // ON REPREND EN SORTANT DU MODE D'ABORD : sinon `setP` re-empilerait
             // chaque action dans la simulation qu'on est en train de vider, et
             // rien ne serait jamais applique. Le defaut aurait ete silencieux —
@@ -11919,7 +11919,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 {wi,weekTag:week.tag}),
                 text:`${benachrichtigungText(bd,tt)} — ${tt("bitte bestätigen.")}`});
             }
-            toast(uebernahmeBericht({...plan,anwendbar:getan,gesperrt:[...(plan.gesperrt||[]),...verweigert]},tt),getan.length===plan.gesamt?"ok":"warn");}}>
+            toast(uebernahmeBericht({...plan,anwendbar:getan,gesperrt:[...(plan.gesperrt||[]),...verweigert]},tt),getan.length===plan.gesamt?"ok":"warn");};if(!schutzMengeP(()=>zieleAusAktionen(week,(plan.anwendbar||[]).map(v=>v.aktion)),los))los();}}>
           {tt("Übernehmen")}</button>
         <button className="linkbtn" onClick={()=>setSim(null)}>{tt("Verwerfen")}</button>
       </div></DispoFalte>);
