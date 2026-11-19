@@ -22,11 +22,11 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import SignaturPad from "../../../components/SignaturPad.jsx";
-import { FA1_TEXT_MAX, FA1_UNTERSCHRIFT_MAX, faAbschnitt1, faAbschnitt1Setzen, faAbschnitt1Text, faAbschnitt1UnterschriftSetzen } from "../faAbschnitt1.js";
+import { FA1_TEXT_MAX, FA1_UNTERSCHRIFT_MAX, FA1_UNTERSCHRIFT_ZEILEN, faAbschnitt1, faAbschnitt1Setzen, faAbschnitt1Text, faAbschnitt1UnterschriftSetzen } from "../faAbschnitt1.js";
 import { signaturKlein } from "../unterschrift.js";
 import { kontoEmailLesen } from "../kontoEmail.js";
 import { telefonGemerkt, telefonMerken } from "../faTelefon.js";
-import { faTelefonMerkenAn } from "../schalter.js";
+import { abschnitt1UnterschriftAn, faTelefonMerkenAn } from "../schalter.js";
 import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { dateiSpeichern } from "../ergebnis.js";
 import { inZwischenablage } from "../zwischenablage.js";
@@ -34,6 +34,7 @@ import { inZwischenablage } from "../zwischenablage.js";
 const HERKUNFT_WORT = Object.freeze({
   sipla: "aus dem Sicherungsplan", vorgabe: "Vorgabe des Hauses", eingabe: "bitte eintragen", konto: "aus Ihrem Konto", eigen: "von Hand geändert",
   gemerkt: "zuletzt von Ihnen eingetragen",
+  heute: "heutiges Datum, änderbar", unterschrift: "Datum der Unterschrift, änderbar",
 });
 /** Ce que le plan ne dit pas et que le formulaire n'exige pas : le système ne le remplit pas, personne n'y est obligé. */
 const FREIWILLIG = "freiwillig · steht nicht im Sicherungsplan";
@@ -143,7 +144,9 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
   const merken = faTelefonMerkenAn();
   const [gemerktStand, setGemerktStand] = useState(0);
   const telefon = useMemo(() => (merken && gemerktStand >= 0 ? telefonGemerkt(email) : ""), [merken, email, gemerktStand]);
-  const a1 = useMemo(() => faAbschnitt1(modell || null, plan || null, eingaben, { gleis, akteurName, akteurEmail: email, akteurTelefon: telefon }), [modell, plan, eingaben, gleis, akteurName, email, telefon]);
+  // Clé projektierung:abschnitt1_unterschrift : nom, téléphone, e-mail et date se tapent directement ; la date va au PDF.
+  const unterschriftZeilen = abschnitt1UnterschriftAn();
+  const a1 = useMemo(() => faAbschnitt1(modell || null, plan || null, eingaben, { gleis, akteurName, akteurEmail: email, akteurTelefon: telefon, ...(unterschriftZeilen ? { mitDatum: true, heute: heute || berlinTag(new Date()) } : {}) }), [modell, plan, eingaben, gleis, akteurName, email, telefon, unterschriftZeilen, heute]);
   const fest = Boolean(nurLesen) || typeof setzen !== "function";
 
   if (!a1.noetig) {
@@ -158,7 +161,7 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
   const wertSetzen = (f, text) => {
     if (fest) return false;
     const r = faAbschnitt1Setzen(eingaben, a1.gleis, f.id, text, f.vorschlag);
-    if (r.fehler) { if (toast) toast(tt("Diese Angabe ist zu lang und wurde nicht übernommen.")); return false; }
+    if (r.fehler) { if (toast) toast(tt(r.fehler === "datum_ungueltig" ? "Das Datum ist nicht lesbar, bitte so eintragen: 19.11.2026." : "Diese Angabe ist zu lang und wurde nicht übernommen.")); return false; }
     const ok = setzen("faAbschnitt1", r.eingaben || undefined);
     // Le téléphone se retient au moment où il est saisi ; la ligne vidée l'oublie.
     if (ok !== false && merken && f.id === "telefon" && telefonMerken(email, text)) setGemerktStand((n) => n + 1);
@@ -201,7 +204,7 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
   const offen = a1.felder.filter((f) => a1.offen.includes(f.id));
   const freiwillig = a1.felder.filter((f) => f.frei && !f.wert);
   // Une ligne s'ouvre à la saisie quand le système ne peut pas la remplir ou qu'elle manque ; « Angaben ändern » ouvre les autres.
-  const zuSchreiben = (f) => !fest && (aendern || !f.wert || f.herkunft === "eingabe" || (f.frei && f.herkunft === "eigen"));
+  const zuSchreiben = (f) => !fest && (aendern || (unterschriftZeilen && FA1_UNTERSCHRIFT_ZEILEN.includes(f.id)) || !f.wert || f.herkunft === "eingabe" || (f.frei && f.herkunft === "eigen"));
   const grundFest = tt("Ein archiviertes Dossier wird nicht mehr geändert.");
   const aktuell = a1.gleise.find((g) => g.gleis === a1.gleis);
 

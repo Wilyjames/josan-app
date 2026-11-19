@@ -275,7 +275,8 @@ export async function faAbschnitt1Pdf(pdfLib, a1) {
   y += 43.3;
   const u = a1.unterschrift || null;
   text([w.name, w.telefon].filter(Boolean).join(", "), 29.9, y, { size: 9.8, farbe: blau });
-  text((u && u.datumText) || "", 338.3, y, { size: 9.8, farbe: blau });
+  // La date saisie dans l'app (ligne « Datum ») l'emporte ; sans elle, la date de la signature, comme avant.
+  text(("datum" in w ? w.datum : "") || (u && u.datumText) || "", 338.3, y, { size: 9.8, farbe: blau });
   if (u && u.bild) {
     try {
       const bild = await doc.embedPng(u.bild);
