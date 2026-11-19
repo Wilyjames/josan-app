@@ -3083,9 +3083,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:09:33Z",
+   "preuve": "asm/t44-cand1 4e936232bb",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3094,7 +3094,7 @@
    "phase": "Train 44",
    "quoi": "Assemblage asm/t44-cand1 depuis e27d61b295 avec les lots DÉJÀ CONFORMES : chaîne mois clos cf82d43dca, c560 (c5608f7868 + 09931d76b8), M3.css b0932ff497 sans PNG ; c-eventlog 112 ; banc 2 tranches",
    "qui": "ASM",
-   "controle": "CTRL"
+   "controle": "CONFORME CTRL f5zw 02:20Z"
   },
   {
    "apres": [
