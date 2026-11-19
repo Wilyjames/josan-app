@@ -4,3 +4,8 @@ LOTLC2 — migrations de lohn-cand2 posées avant le code (M6, SQL direct, autor
 Contrôles : functiondef lohn_monat_antraege_garde 3c983a2e prod = staging ; trg_19z_lohn_monat_antraege présent (WHEN state:antraege) ; lohn_monat_zu_antraege_an() = false (clé AUS → garde inerte). Carte 994 31e8 IDENTIQUE ; err24 0.
 Fichier = 8387322110 (v3 jugée CTRL snca, OUI M3 f41a/lfxw) = asm lohn-cand2 (beef9a1de4b8).
 150300 (MAID, 0a3ea6632b86) : NON posée, attend le OUI M3.paie sur c0175c4f1f (80zz).
+150300 (0a3ea6632b86) : STAGING 03:53:01Z rc=0 (clé AUS, porte MA staging 14 ms). PROD : attend OUI M3.paie (s3sd / 80zz).
+CODE lohn-cand2 cb5e2b95bd (sur prod e040a4c9f2) — CTRL CONFORME 8p9t 04:02Z ; 2e méthode M6.lohn IDENTIQUE ; ASM tranche 1 6620 verts, tranche 2 3090 verts 0 rouge du lot.
+Staging 03:53:50Z index-CJBKuuZ3.js ; R9 contre K45C-AN : admin 1280 PASS 77/77, admin 390 PASS 107/107, MA 390 PASS.
+PROD : npm run deploy 04:11:28Z → 04:12:14Z rc=0, version f6e8ac99. Index servi index-CJBKuuZ3.js ×3. Carte 995 cad3 IDENTIQUE. Accueil 390/1280 : 0 erreur, 0 http>=400, 0 débordement.
+Clés neuves AUS : lohn:monat_zu_antraege_1118 (R9 brut/versé, AZK, krankKetten avant), lohn:zb_ma_id_1118 (après 150300 prod + OUI M3.paie).
