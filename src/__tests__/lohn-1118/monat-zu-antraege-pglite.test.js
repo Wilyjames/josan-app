@@ -266,6 +266,40 @@ describe("mois clos · absences (state:antraege) fermées au serveur (lohn:monat
     } finally { await schalter(neu, false); }
   });
 
+  //  Tickets bas M3 f41a / M3.paie 763t (mutants survivants de la branche texte)
+  it("ticket B · l'ANCIENNE valeur est jugée par la règle texte : von 2026-1-5 (bis 2026-11-20) → von 2026-11-02, octobre clos → 42501", async () => {
+    await schalter(neu, true);
+    try {
+      const x = ant("tb1", "urlaub", "genehmigt", "2026-1-5", "2026-11-20");
+      expect(await schreibe(alt, "master", [x], [{ ...x, von: "2026-11-02" }]), "constat AUS").toBe("ok");
+      expect(await schreibe(neu, "master", [x], [{ ...x, von: "2026-11-02" }])).toBe("42501");
+    } finally { await schalter(neu, false); }
+  });
+  it("ticket B · un mois clos APRÈS les dates (décembre) : bis absent, von et bis absents, von et bis vides → ok (la paie ne compte rien en décembre)", async () => {
+    const ZU12 = { "2026-10": { status: "geschlossen", geschlossenAm: "2026-11-03T08:00:00.000Z", von: "Erfunden" }, "2026-12": { status: "geschlossen" }, "2026-08": { status: "offen" } };
+    const ZU10 = { "2026-10": { status: "geschlossen", geschlossenAm: "2026-11-03T08:00:00.000Z", von: "Erfunden" }, "2026-08": { status: "offen" } };
+    for (const db of [alt, neu]) await db.query("update public.app_state set value = $1 where key = 'state:monatsabschluss'", [JSON.stringify(ZU12)]);
+    await schalter(neu, true);
+    try {
+      const ohne = (o, ...k) => { const c = { ...o }; for (const f of k) delete c[f]; return c; };
+      const faelle = {
+        "von 2026-11-16, bis absent": ohne(ant("tb2", "urlaub", "genehmigt", "2026-11-16", ""), "bis"),
+        "von et bis absents": ohne(ant("tb3", "urlaub", "genehmigt", "", ""), "von", "bis"),
+        "von et bis vides": ant("tb4", "urlaub", "genehmigt", "", ""),
+        "von vide, bis 2026-11-20": ant("tb5", "krank", "genehmigt", "", "2026-11-20"),
+      };
+      for (const [name, x] of Object.entries(faelle)) {
+        expect(await schreibe(alt, "master", [], [x]), `constat AUS · ${name}`).toBe("ok");
+        expect(await schreibe(neu, "master", [], [x]), name).toBe("ok");
+      }
+      //  témoin : décembre touché pour de vrai → 42501
+      expect(await schreibe(neu, "master", [], [ant("tb6", "urlaub", "genehmigt", "2026-12-14", "2026-12-15")]), "décembre réel").toBe("42501");
+    } finally {
+      await schalter(neu, false);
+      for (const db of [alt, neu]) await db.query("update public.app_state set value = $1 where key = 'state:monatsabschluss'", [JSON.stringify(ZU10)]);
+    }
+  });
+
   it("la migration est additive et rejouable : jouée deux fois, même résultat ; aucun DELETE ; sonde réalignée", async () => {
     const fs = await import("node:fs"); const path = await import("node:path");
     const sql = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8");
