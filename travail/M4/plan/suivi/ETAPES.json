@@ -2241,11 +2241,11 @@
    "phase": "Train 45",
    "quoi": "SAUVEGARDE-PERF (plus de sauvegarde qui ralentit l'app)",
    "qui": "lot 45",
-   "controle": "CTRL",
+   "controle": "CTRL uote CONFORME",
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:35:35Z",
+   "preuve": "perf:sicherung_nur_kopf_1119 en prod (t45-cand3), AUS ; porte ② : exceptions accordées par M6",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2256,11 +2256,11 @@
    "phase": "Train 45",
    "quoi": "HF3.c Tank-Anfrage : refus d'un jour avec son motif (champ par jour dans annehmen, ce que lit le Mitarbeiter, porte serveur + migration + banc PGlite), derrière une clé AUS",
    "qui": "lot 45",
-   "controle": "CTRL",
+   "controle": "CTRL CONFORME ; R9 staging PASS",
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:35:35Z",
+   "preuve": "en prod via t45-cand3 e040a4c9f2 (03:29:51Z), clé AUS",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2271,11 +2271,11 @@
    "phase": "Train 45",
    "quoi": "P60 (b) : part « ma » de state:buero dans app_state_eigen_spec (migration), puis bloc Bürotage du profil MA derrière ma:buerotage_anzeige AUS",
    "qui": "lot 45",
-   "controle": "CTRL",
+   "controle": "CTRL CONFORME ; R9 staging PASS",
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:35:35Z",
+   "preuve": "en prod via t45-cand3 e040a4c9f2 (03:29:51Z), clé AUS",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3184,9 +3184,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:35:35Z",
+   "preuve": "5 lots attribués et rendus (perf 1b7b, diag 1fc2, a-mig c8dc, projektierung T45.4, a2-droits efc5)",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3195,15 +3195,15 @@
    "phase": "Train 45",
    "quoi": "Attribution des 5 lots du 45 : T45.1 → M6.perf ; T45.2 → M6.diag ; T45.3 → M6.a-mig + M6.diag ; T45.4 → M6.a-mig + M6.projektierung ; T45.5 → M6.a2-droits (capture au propriétaire AVANT allumage)",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "RENDU bus de chaque fenêtre"
   },
   {
    "apres": [
     "T45.P1"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:35:35Z",
+   "preuve": "P60b, 8668, perf ×3, T45.2 CONFORMES ; T45.5 à reprendre",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3212,16 +3212,16 @@
    "phase": "Train 45",
    "quoi": "Lots codés (clé AUS, banc rouge→vert, voisins) et CONFORME CTRL (+ OUI M3 si paie)",
    "qui": "lots 45",
-   "controle": "CTRL"
+   "controle": "CTRL uote, f95u, 2v6z, krxa"
   },
   {
    "apres": [
     "T45.P2",
     "T44.P6"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:35:35Z",
+   "preuve": "asm/t45-cand3 e040a4c9f2 sur prod t44 75a4d8874e",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3230,15 +3230,15 @@
    "phase": "Train 45",
    "quoi": "Assemblage asm/t45-cand1 sur la tête prod APRÈS le 44 ; banc 2 tranches",
    "qui": "ASM",
-   "controle": "CTRL"
+   "controle": "CTRL 9khk CONFORME ; ASM tranche 1 4270 verts"
   },
   {
    "apres": [
     "T45.P3"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:35:35Z",
+   "preuve": "migrations 100100/100900 prod 03:05Z ; code PROD 03:29:51Z index-BB0MMcpk.js",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3247,7 +3247,7 @@
    "phase": "Train 45",
    "quoi": "Staging + R9 + err24, puis PROD du code + migrations ; cmp, err24, +5",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "R9 staging PASS ×3 ; carte 991 ab9c IDENTIQUE ; +5 03:35Z OK"
   },
   {
    "apres": [

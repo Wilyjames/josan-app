@@ -5,3 +5,4 @@ Staging : 03:22:54Z index-BB0MMcpk.js ; R9 contre T44K1-AN : admin 1280 PASS (77
 PROD : npm run deploy 03:29:10Z → 03:29:51Z rc=0, version Cloudflare aebe903c. Index servi : index-BB0MMcpk.js ×3 (= staging).
 Carte read_from avant/après : 991 ab9c33cb02ed, cmp IDENTIQUE. Accueil prod 390/1280 : 0 erreur JS, 0 http>=400, 0 débordement.
 Clés neuves (AUS) : kraftstoff:tag_absage_grund_1119, ma:profil_pw_hinweis_1119, perf:sicherung_nur_kopf_1119 → R9 une par une.
++5 03:35:08Z : index-BB0MMcpk.js ; accueil méd 0,174 s ; bundle méd 0,218 s ; err24 0 ; porte MA 58 411 o / ≈ 72 ms ; carte 991 ab9c tenue.
