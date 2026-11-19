@@ -235,7 +235,7 @@ export const DOKU_MINEURS = Object.freeze(["state:dokumentationen"]);
 export const LOT_L_1111 = Object.freeze(["state:monatsabschluss"]);
 // M1.ba-01 (20261112418420, 12.11) : Unterkunft — le MA lit ses signalements (clé neuve, née après le Stichtag) — une part MA posée après le Stichtag, pas une projection C1.b.
 export const UK_PROBLEME_1112 = Object.freeze(["state:unterkunft_probleme"]);
-// T45.3 P60 (b) (20261119100000, 19.11) : le MA lit SES Bürotage confirmés, date seulement (W1I.3) — une part MA posée après le Stichtag, pas une projection C1.b.
+// T45.3 P60 (b) (20261119100100, 19.11) : le MA lit SES Bürotage confirmés, date seulement (W1I.3) — une part MA posée après le Stichtag, pas une projection C1.b.
 export const P60B_BUERO_1119 = Object.freeze(["state:buero"]);
 export const DROITS_FUITES_B1 = Object.freeze(["state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"]);
 /** C1.b : die Teil-Spec eines Schlüssels ohne die MA-Projektion — genau die ROLLBACK-Köpfe von

@@ -75,7 +75,7 @@ describe("P60 (b) · R9 — le profil MA a-t-il le droit de lire state:buero ?",
     expect(v).toBe(false);
   });
 
-  //  19.11.2026 · A.mig · T45.3 (20261119100000) : LE FIL A TIRÉ. La part « ma » de state:buero est posée ;
+  //  19.11.2026 · A.mig · T45.3 (20261119100100) : LE FIL A TIRÉ. La part « ma » de state:buero est posée ;
   //  la clause « ne rend rien » est REMPLACÉE (pas désarmée) par la clause qui mesure la lecture RÉUSSIE :
   //  la porte « sa propre part » rend SES jours CONFIRMÉS, date seulement (W1I.3) — rien d'un collègue,
   //  aucun jour non confirmé. Une liste vide redevient une vraie liste vide.
