@@ -2700,7 +2700,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "",
+   "note": "06:54Z : confié à M6.projektierung (branche neuve sur 90f504f2bb, eslint rejoué) → CTRL → pose M6.",
    "id": "POSE-1129D-ESLINT",
    "phase": "Nuit 17.11",
    "quoi": "train eslint PROJ c313 après 1129c, global + passe App.jsx",
