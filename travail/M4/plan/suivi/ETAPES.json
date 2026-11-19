@@ -2775,7 +2775,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "19.11 11:52Z : hf-1119-cand1 @1dedacd2e7 EN PROD 11:46Z (index-CJy_VFI5.js), +5 vert. Contient projektierung, fzteam-2, P102, NOMS-reste, build-schalter-3 (3 interrupteurs AN), fplan01-uk11. R9 staging en cours pour les 4 clés neuves (FZT, KM3, PSZ, UK11). Candidat 2 demandé à ASM (oublis 41-42-2, appjsx-2, istH, p12-zaehler, komma ; lenteur-b et zb-3 après CTRL). 9 quittances prod.",
+   "note": "19.11 12:25Z : PROD = cand1 @1dedacd2e7 (index-CJy_VFI5.js, 11:46Z) ; 4 clés neuves AN 12:11-12:14Z (fzteam, km_dreistellig, plansperre_zelle, uk11_betten), carte 1012 bc99e04c6562, +5 vert. C15 15/15, 9 quittances. Décision propriétaire 12:25Z : noms de seiten-abdeckung.json inventés, on les laisse (12nw fermé). Candidat 2 chez ASM. ob01-lib-2 : 0 empreinte touchée, OUI M3 demandé.",
    "id": "ALLUMER-TOUT-1119",
    "phase": "Nuit 19.11",
    "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
@@ -3295,6 +3295,21 @@
    "quoi": "Hotfix vœu d anniversaire : plus d envoi direct d un texte fixe ; saisie préremplie d un vœu court varié (≥ 12 variantes, 3 propositions), modifiable ; clé chat:glueckwunsch_selbst_1119 ; dans hf/1129m",
    "qui": "M6.a11y-tuto",
    "controle": "CTRL xgn3 CONFORME ; R9 staging PASS ; carte 986 6659 cmp IDENTIQUE ; err24 0"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "le dernier message du chat visible au-dessus de la barre du bas, 390 et 1280",
+   "type": "etape",
+   "note": "19.11 12:26Z : capture du propriétaire ; agent M6 : reproduire au staging, correctif derrière clé AUS, bancs, CTRL, R9, prod.",
+   "id": "HF-CHAT-CSS-1119",
+   "phase": "Nuit 19.11",
+   "quoi": "HOTFIX CSS du chat (ordre propriétaire) : la barre du bas recouvre le dernier message",
+   "qui": "M6",
+   "controle": "CTRL"
   }
  ]
 }
