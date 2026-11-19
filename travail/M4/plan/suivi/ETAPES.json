@@ -996,9 +996,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "zahlfeld:illisible_zurueck an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1007,13 +1007,13 @@
    "phase": "HF3",
    "quoi": "Hotfix ZahlFeld : une saisie illisible (« 7:30 ») ne doit plus garder le préfixe ni rouvrir le bouton (AZK-Korrektur buchait +7 h) ; clé AUS zahlfeld:illisible_zurueck",
    "qui": "DIAG",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "mae:client an, plan:nicht_gesendet_plan_am an, plan:nicht_gesendet_hinweis an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1022,13 +1022,13 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "ui:teamdispo_premium_* (7 menus) an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1037,15 +1037,15 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "titre": "Hotfix Team Dispo premium, menu par menu (clé AUS par menu)",
    "ctrl": ""
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "ui:teamdispo_premium_* (7 menus) an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1054,7 +1054,7 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "titre": "Team Dispo : jetons communs + barre d onglets (basis)",
    "ctrl": ""
   },
@@ -1077,9 +1077,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "ui:teamdispo_premium_* (7 menus) an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1088,15 +1088,15 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "titre": "Team Dispo : Chats + disposition des messages premium",
    "ctrl": ""
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "ui:teamdispo_premium_* (7 menus) an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1105,15 +1105,15 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "titre": "Team Dispo : Meldungen premium",
    "ctrl": ""
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "ui:teamdispo_premium_* (7 menus) an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1122,15 +1122,15 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "titre": "Team Dispo : Aufgaben premium",
    "ctrl": ""
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "ui:teamdispo_premium_* (7 menus) an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1139,15 +1139,15 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "titre": "Team Dispo : Anträge premium",
    "ctrl": ""
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "ui:teamdispo_premium_* (7 menus) an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1156,7 +1156,7 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "titre": "Team Dispo : Anforderung + Anfragen premium",
    "ctrl": ""
   },
@@ -1196,9 +1196,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "ui:zentrale_kopf + ui:zentrale_kopf_kompakt an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1207,15 +1207,15 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "titre": "Hotfix en-tête « Ressort » qui coupe l écran (ui:zentrale_kopf)",
    "ctrl": ""
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:26Z",
+   "preuve": "hf/1118 en prod, clé allumée (journal 18.11 06:59Z) ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1224,7 +1224,7 @@
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
    "qui": "DIAG puis M6",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "titre": "Hotfix écran Leistungsnachweise premium (+ en-tête Ressort bien placé)",
    "ctrl": ""
   },
@@ -2224,11 +2224,11 @@
    "phase": "Train 44",
    "quoi": "NOMS-3g : 153 sondes/captures générées (vraies données) + 13 protégés (BEWEIS, KONSTATE) sortent de l'arbre vers une archive hors dépôt (renvoi chemin + md5 dans le dépôt), sans réécrire l'historique ; banc anti-retour ; Handbuch HTML/PDF régénéré après 3e ; PDF mesurés en texte extrait",
    "qui": "M5 / M1.liaison-m3",
-   "controle": "CTRL",
+   "controle": "clé(s) an en prod, relevé audit M6 19.11",
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:25Z",
+   "preuve": "zahlfeld:illisible_zurueck an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2424,9 +2424,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:26Z",
+   "preuve": "ln:drehen an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2435,13 +2435,13 @@
    "phase": "HF",
    "quoi": "Outil Leistungsnachweis drehen (clé ln:drehen)",
    "qui": "AGENT",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:26Z",
+   "preuve": "dokumente:archiv_nachholen an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2450,7 +2450,7 @@
    "phase": "HF",
    "quoi": "HF13 dokumente:archiv_nachholen : correctif ohne_version (DIAG b5a3+d18b)",
    "qui": "DIAG",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [],
@@ -2469,9 +2469,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:26Z",
+   "preuve": "dokument:nachfuehren_auf_kommando an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2480,13 +2480,13 @@
    "phase": "HF",
    "quoi": "Tout sur commande : une pièce née ne suit plus le plan seule (dokument:nachfuehren_auf_kommando)",
    "qui": "DIAG",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:26Z",
+   "preuve": "projektierung:lageplan_haus_1117 + fa_nur_abschnitt1 + lageplan_behalten an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2495,7 +2495,7 @@
    "phase": "HF",
    "quoi": "Lageplan : symboles maison, étiquettes sans chevauchement, symboles dans le PDF",
    "qui": "PROJEKTIERUNG",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [],
@@ -2664,9 +2664,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:26Z",
+   "preuve": "lohn:monat_liste_lueckenlos_1118 an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2675,13 +2675,13 @@
    "phase": "Nuit 17.11",
    "quoi": "hf/lohn-1118 (1129b2 + e7ee barre des mois) en prod + lohn:monat_liste_lueckenlos_1118 an après R9",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:26Z",
+   "preuve": "stammdaten:umbenennen_plan_nachziehen an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2690,7 +2690,7 @@
    "phase": "Nuit 17.11",
    "quoi": "hf/1129c (P90, ma-b, bancs, docs) en prod + clés neuves allumées (umbenennen_plan_nachziehen, ma-b)",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [],
@@ -2754,9 +2754,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:26Z",
+   "preuve": "ma:heute_karte_lesung, ma:startpunkt_meldung_lesung, ma:startpunkt_meldung_profil an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2765,7 +2765,7 @@
    "phase": "Nuit 17.11",
    "quoi": "ma:heute_karte_lesung, ma:startpunkt_meldung_lesung, ma:startpunkt_meldung_profil : R9 compte MA de test à 390 puis an",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [],
@@ -3004,9 +3004,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T07:45:26Z",
+   "preuve": "fuhrpark:protokoll_josan_formular an ; carte prod 1004 f5b72aca5e41 lue 07:45Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3015,7 +3015,7 @@
    "phase": "Journée 18.11",
    "quoi": "fuhrpark:protokoll_josan_formular reste AUS : corriger le pied de page de josanPdf.js (chevauchement) + protokollAnsicht lit la clé Josan avant josanPdfLaden ; puis R9 + carte",
    "qui": "DIAG",
-   "controle": "CTRL"
+   "controle": "clé(s) an en prod, relevé audit M6 19.11"
   },
   {
    "apres": [

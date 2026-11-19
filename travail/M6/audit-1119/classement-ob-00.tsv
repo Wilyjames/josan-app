@@ -1,0 +1,72 @@
+branche	classe	preuve	action
+m2/noms-v3-1112	REMPLACE	remplacée par m2/noms-v3b-1112 @a6dc219df5 (bus M2 …6pbb), ancêtre de 90f504f2bb ; docs/scripts seulement	aucune
+m2/p-dispo-c-1111	REMPLACE	refaite PROPRE dans m2/p-dispo-c-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-dispo-c-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m3/css-balayage-1111	OUTIL	scripts/m3-css (sonde, porte, masqueur) — balayage CSS de M3.chef-css	aucune
+m2/p-ma-l-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m5/t42-p50-p52-1114	OUTIL	scripts/paie/e4 et r5-15 (rapport + liste lancés par M4 ; P50/P52 quatre yeux OK, bus M6.ctrl …bpfg/…xjge) ; aucun code app	aucune
+m3/audit-admin-1111	OUTIL	scripts/m3-css + audit json (voiles mesurés)	aucune
+m1/ba-20-t48-v2-1113	EN_PROD_AUTRE_FORME	src/modules/bautagebuch/components/BautagebuchEintrag.jsx l.13/135 (JosanWahl « Art der Behinderung ») ; migration posée 20261113432760_t48_bautagebuch_eintrag ; relais m3/t48-38-1113 @417d1ba4af ancêtre de la prod	aucune
+m3/audit-dispo-1111	OUTIL	scripts/m3-css + docs/audit-css-1111 (audit dispo)	aucune
+claude/ma-design-3	EN_PROD_AUTRE_FORME	Material MA refait : src/modules/maB3/MaterialMa.jsx:MaterialMa (TRI-paiea39 : lignes réécrites en prod) ; barre/Profil « pas branchés » sur la branche	aucune
+m2/p-tl-l-1111	REMPLACE	refaite PROPRE dans m2/p-tl-l-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-dispo-l-1111	REMPLACE	refaite PROPRE dans m2/p-dispo-l-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-tl-l-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-dispo-l-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-ma-l-1111	REMPLACE	refaite PROPRE dans m2/p-ma-l-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-gf-f-1111	REMPLACE	refaite PROPRE dans m2/p-gf-f-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-gf-f-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-off-l-1111	REMPLACE	refaite PROPRE dans m2/p-off-l-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-lohn-l-1111	REMPLACE	refaite PROPRE dans m2/p-lohn-l-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-off-l-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-lohn-l-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-gf-c-1111	REMPLACE	refaite PROPRE dans m2/p-gf-c-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+a/file-1111	OUTIL	rendus-a-file/* : notes de file de trains (A.file), aucun code	aucune
+m2/p-verw-l-1111	REMPLACE	refaite PROPRE dans m2/p-verw-l-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-gf-c-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/hotfix-team-css-1111	OUTIL	captures + verdicts ; le patch faute 12 @813177ecf8 est ancêtre de la prod (kommRahmen.css l.1843 #left .search min-height:var(--tap))	aucune
+m2/p-verw-l-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-tl-c-1111	REMPLACE	refaite PROPRE dans m2/p-tl-c-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+a/video-ma-1111	OUTIL	video-ma/outils (capture, montage)	aucune
+m2/p-tl-c-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-verw-f-1111	REMPLACE	refaite PROPRE dans m2/p-verw-f-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-verw-f-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/chef-profils-2-1111	REMPLACE	refaite PROPRE dans m2/chef-profils-2-1112 (M2 09:43Z) ; outils	aucune
+m2/p-off-f-1111	REMPLACE	refaite PROPRE dans m2/p-off-f-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/chef-profils-2-1112	OUTIL	outils-chef-profils + scripts/profils-1111 (lanceur, proxy-piège)	aucune
+m4/t42-sql-b14-1114	POSE_SQL	E3 posée 20261115100400/100410/100420 (e3_zeile_c_blob_aus…) ; 433315/433620/433800 dans l'arbre prod et en base ; B14 = banc seul	aucune
+m2/p-off-f-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-gf-l-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-dispo-f-1111	REMPLACE	refaite PROPRE dans m2/p-dispo-f-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-dispo-f-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-ma-f-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+a/l-perf-1111	EN_PROD_AUTRE_FORME	src/lib/imLeerlauf.js:nachDemLaden + main.jsx ; kraftstoffVorladen dans AuthGate.jsx ; reste = scripts/l-perf/mesures	aucune
+m2/p-gf-l-1111	REMPLACE	refaite PROPRE dans m2/p-gf-l-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-off-c-1111	REMPLACE	refaite PROPRE dans m2/p-off-c-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-off-c-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+a/u-app3-fzteam-1112	EN_PROD_AUTRE_FORME	src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx:TeamFahrzeugeAnsicht ; SQL posé 20261113432730/432740 (m2_fzteam_*)	aucune
+m2/s-wagons37b-1113	REVERT	branche de wagons du train 37 : REVERT DÉCLARÉ verw-c, T40 v2, T18 (ca94bc5303, c73b739f6a, 429842c723) ; contenus repassés par les trains suivants (T18 posée 432690…)	aucune
+m1/garder-rt-1111	OUTIL	preuves/garder-rt-1111 (scripts Playwright, lecture seule)	aucune
+a/t18-1112	POSE_SQL	T18 posée renumérotée 20261113432690/432700/432710 (t18_sicherung_*) en base et dans l'arbre prod ; scripts/sicherung = outil	aucune
+m2/p-tl-f-1111	REMPLACE	refaite PROPRE dans m2/p-tl-f-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m1/ba-18-t03-v2-1113	EN_PROD_AUTRE_FORME	20261113432590_m1_unterkunft_probleme_fall dans l'arbre prod et en base ; src/modules/unterkunft/components/UnterkunftBereich.jsx (probleme) en prod	aucune
+m2/p-tl-f-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m2/p-lohn-c-1111	REMPLACE	refaite PROPRE dans m2/p-lohn-c-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-lohn-c-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+a/juge-nav-1111	OUTIL	HOTFIX-NAV-JUGE (outil de mesure + verdicts) + banc HOTFIX-TANKBELEG	aucune
+m5/t41-c9-1114	OUBLIE	P40 Verwaltung F-PLAN-01 (zelleAufStand, d9a61c226b) RENDU bus M5 …6o2f, listé « RENDUS non posés » M6.ctrl …i911, absent de la prod ; UK-11 bettenGesperrt (fa6e9e4230) absent ; P57/P57-B déjà en prod (akteNoetig.js, meineDokumente.js)	reprendre d9a61c226b (plansperreFunktion.js +27, repository.js 2 l., PlansperreJeFunktion nurZelle, clé plansperre.je_funktion AUS) + les 5 l. UK-11 de fa6e9e4230 sur la tête prod ; banc f-plan-01-nur-zelle ; CTRL puis train
+m5/t41-plan-b-1114-r	EN_PROD_AUTRE_FORME	P38 → plan:nicht_gesendet_hinweis (src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx, T44) ; P39 → src/modules/einsatzsteuerung/sendenHinweisSchalter.js:sendenHinweisAn ; P48/A22/D5/P18 présents ; P37 = sondes	aucune
+m2/koepfe-schluessel-1112	POSE_SQL	repris en koepfe-p1 @fd013a7799 (ancêtre prod) ; 20261113432390/432400 en base	aucune
+m4/t42-h9-1114	OUTIL	H4/H6/H7 en prod (lignes 100 %) ; reste = scripts/perf/h9-mesure, hygiene-lecture, PERF.csv	aucune
+m2/p-ma-c-1111	REMPLACE	refaite PROPRE dans m2/p-ma-c-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-ma-c-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m5/t41-sql-1114	POSE_SQL	GF-11/UK-09/ST-12 posés 20261113433297/298/299 ; FZ-03 retiré (doublon A8 433210, commit d46d14c0c5)	aucune
+m2/josan-ja7-rp-1112	REMPLACE	DOUBLON de m2/josan-ja7-1112 @85432aea74 (bus M2 …p697/…9t01), ancêtre de la prod : App.jsx l.115 JosanVorwarnung.jsx:vorwarnZeilen	aucune
+m2/p-lohn-f-1111	REMPLACE	refaite PROPRE dans m2/p-lohn-f-1112 (ordre A …rt1k, « même contenu ») ; sondes/bancs profils-1111 seulement	aucune
+m2/p-lohn-f-1112	OUTIL	sondes navigateur + mesures docs/PROFILS-1111 (scripts/profils-1111, src/__tests__/profils-1111), aucun code app	aucune
+m5/t41-c2a-1114	OUBLIE	F2 « Ist h » (statistik.monat_ist_h, ce08cb0ad1) RENDU …uefj et 5C-R2 MonatView (5e1e0d6b71) OK 4 yeux …sju1 : absents de la prod ; GF-06 = doublon de gf:cockpit_periode (en prod) ; ST-02/06, GF-10, P35 déjà en prod	poser 5C-R2 (travail/M4/lignes/T41/5C-R2.txt) puis F2 sous clé AUS statistik.monat_ist_h ; ne pas reprendre GF-06 (doublon) ni 3e81c726cf sans décision sur la forme des clés ; CTRL puis train
+a/u-app3-archiv-1112	REMPLACE	archivage de semaine porté par T21 : 20261112402100_t21_plan_woche_archivieren + clé planung:woche_archivieren (aus exprès, M6 diag …y68o) ; puis 20261115100000_archiv_weg_plan_woche	aucune
+m1/ba-19-t38r16-1113	POSE_SQL	sceau purge posé 20261113433130_t38r16_s2_purge_siegel (via m3/r2-purge-38-1113)	aucune
+m2/a2-partiels-mineures-1113	EN_PROD_AUTRE_FORME	DOUBLON (M2.s-noms37 …0sup §1, M3 …zbzq) : réécrit par m2/a2-durch-min4-1113 au train 38, marqueurs FAUTE-A2-partiels-* dans src/modules/abschluss/logic.js et 87 fichiers	aucune
+m3/ln-ordre-umlauf-natur-1112	POSE_SQL	20261112432100_ln_ordre_umlauf_natur et 432110_ln_ordre_w6_porte_ln dans l'arbre prod et en base	aucune
+m3/audit-ma-1111	OUTIL	outils-m3-audit-ma + docs/audit-css-1111 (audit MA)	aucune
