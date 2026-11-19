@@ -116,6 +116,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:vma_regel_geschlossen": [["lohn"]],
   "lohn:wartezeit_krank_baustelle": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:zb_fremd_schreiben_1118": [["verwaltung"],["zeitbefund"]],
+  "lohn:zb_ma_id_1118": [["zeitbefund"]],
   "plan:index": [["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["ketten"],["kraftstoff"],["ln"],["lohn"],["sonstige_antraege"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"]],
   "plan:kopie_nur_eigene": [["einsatzsteuerung"]],
   "plan:material_veraltet": [["einsatzsteuerung"],["kraftstoff"]],
