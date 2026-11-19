@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Captures paie AN/AUS</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#6b675f;--line:#e2ded5;--ok:#1f7a4a;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171614;--fg:#eceae4;--mut:#a29d92;--line:#34312c;--ok:#5cc28e;--card:#201f1c}}
+:root[data-theme="dark"]{--bg:#171614;--fg:#eceae4;--mut:#a29d92;--line:#34312c;--ok:#5cc28e;--card:#201f1c}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0}h2{font-size:18px;margin:32px 0 8px;border-top:1px solid var(--line);padding-top:16px}
+.mut{color:var(--mut)}.ok{color:var(--ok);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+figcaption{font-weight:600;margin-bottom:6px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.w390 img{max-width:390px}
+ul{padding-left:20px}code{font-size:13px}
+</style></head><body><main>
+<h1>Captures paie — AUS / AN, une page par clé</h1>
+<p class="mut">M6.diag, 19.11.2026 (UTC). Demande M6 ei5c (pour M3 wv9n). LOCAL seulement : code de la prod <code>cb5e2b95bd</code>, Vite en local, mode démo. Aucune prod, aucun staging lu. Noms et montants : inventés (profils de démo ou monde de banc). Largeurs 390 et 1280. Ouvrir une image : clic droit → nouvel onglet.</p>
+<p class="mut">Deux façons de rendre : <b>appli entière</b> (P12 : <code>?dev=dispo</code>, profil Administrator, données de démo injectées) ; <b>scène</b> (P17, P54, Gutschrift : le vrai composant ou le vrai calcul, avec la vraie CSS de l'appli, monde de banc). Dans les scènes le réseau est coupé : la police retombe sur une police de secours, ce n'est pas un défaut de l'appli. Aucune erreur de page, aucun débordement horizontal sur les 16 rendus.</p>
+
+<h2>P12 · <code>lohn:abrechnungen_gruppen</code> — liste « Abgelegte Abrechnungen » groupée</h2>
+<p><span class="ok">Attendu et vu : AUS = AN.</span> Titre « Abgelegte Abrechnungen (5) », 4 groupes, 5 lignes, des deux côtés. Les PNG AUS et AN sont identiques octet pour octet (à 390 et à 1280). Une fiche sans maId fait son propre groupe, des deux côtés. La clé change le fabricant du groupement, pas le résultat.</p>
+<div class="grid">
+<figure class="w390"><figcaption>390 · AUS</figcaption><img src="p12-abrechnungen-gruppen-390-aus.png" alt="P12 390 AUS"></figure>
+<figure class="w390"><figcaption>390 · AN</figcaption><img src="p12-abrechnungen-gruppen-390-an.png" alt="P12 390 AN"></figure>
+<figure><figcaption>1280 · AUS</figcaption><img src="p12-abrechnungen-gruppen-1280-aus.png" alt="P12 1280 AUS"></figure>
+<figure><figcaption>1280 · AN</figcaption><img src="p12-abrechnungen-gruppen-1280-an.png" alt="P12 1280 AN"></figure>
+</div>
+
+<h2>P17 · <code>lohn_nachweis_festsatz_zeile</code> — Nachweis d'un mois de test</h2>
+<p>Monde de banc : 1 personne, Grundlohn 17 €/h ; BÜP 325 implicite (1 €/h), puis taux fixe explicite 20 € à partir du 16.11.</p>
+<ul>
+<li>AUS : Grundlohn 40 h = 728,00 € ; « 325 – BÜP 32 — 16,00 € ».</li>
+<li>AN : Grundlohn 24 h = 408,00 € ; « 325 – BÜP 16 × 20,00 € = 320,00 € » ; <b>« 325 – BÜP (implizit) 16 × 1,00 € = 16,00 € »</b>.</li>
+<li><span class="ok">Std.+Zulagen 744,00 € et Gesamt 784,00 € des deux côtés.</span> Seule la ligne « (implizit) » apparaît sous AN.</li>
+</ul>
+<div class="grid">
+<figure class="w390"><figcaption>390 · AUS</figcaption><img src="p17-festsatz-390-aus.png" alt="P17 390 AUS"></figure>
+<figure class="w390"><figcaption>390 · AN</figcaption><img src="p17-festsatz-390-an.png" alt="P17 390 AN"></figure>
+<figure><figcaption>1280 · AUS</figcaption><img src="p17-festsatz-1280-aus.png" alt="P17 1280 AUS"></figure>
+<figure><figcaption>1280 · AN</figcaption><img src="p17-festsatz-1280-an.png" alt="P17 1280 AN"></figure>
+</div>
+
+<h2>P54 · <code>lohn:urlaub_regel</code> + <code>lohn:urlaub_regel_tage</code> (ensemble)</h2>
+<p>En haut : l'effet, calculé par la vraie fonction (<code>urlaubstageListe</code>), pour une personne inventée à temps partiel, Mo · Mi · Fr, en congé du lundi 23.11 au vendredi 27.11.2026. En bas : le vrai écran Lohn-Einstellungen, filtré sur « Urlaub » (lignes H0–H4).</p>
+<ul>
+<li>AUS : <b>5</b> jours comptés (lundi à vendredi pour tous, comme aujourd'hui) ; la fiche Personal n'a pas de champ « Arbeitstage ».</li>
+<li>AN : <b>3</b> jours comptés (23, 25, 27.11) ; la fiche Personal (Büro) montre les cases Arbeitstage (vraie <code>ArbeitstageKaesten</code>).</li>
+<li>Les lignes H0–H4 de Lohn-Einstellungen sont les mêmes AUS et AN : ce sont des réglages, la clé décide s'ils s'appliquent.</li>
+</ul>
+<div class="grid">
+<figure class="w390"><figcaption>390 · AUS</figcaption><img src="p54-urlaub-regel-390-aus.png" alt="P54 390 AUS"></figure>
+<figure class="w390"><figcaption>390 · AN</figcaption><img src="p54-urlaub-regel-390-an.png" alt="P54 390 AN"></figure>
+<figure><figcaption>1280 · AUS</figcaption><img src="p54-urlaub-regel-1280-aus.png" alt="P54 1280 AUS"></figure>
+<figure><figcaption>1280 · AN</figcaption><img src="p54-urlaub-regel-1280-an.png" alt="P54 1280 AN"></figure>
+</div>
+
+<h2>T45 · <code>lohn:gutschrift_personentage</code> — Gutschrift du Stundenkonto, cas témoin</h2>
+<p>Valeurs calculées par la vraie <code>stundenkontoGutschrift</code> / <code>abwesenheitsTage</code> (cas du banc t45). Personne inventée, 24 h/semaine, jours Mo · Mi · Sa ; semaine du 01.06.2026 : Urlaub lundi, férié mardi et samedi, travail mercredi. AN = les trois clés (P54 + Gutschrift).</p>
+<ul>
+<li>Lundi, congé un jour travaillé : AUS 4,80 h → AN <b>8,00 h</b>.</li>
+<li>Mardi, férié un jour non travaillé : AUS 4,80 h → AN <b>0,00 h</b>.</li>
+<li>Samedi, férié un jour travaillé : AUS 0,00 h → AN <b>8,00 h</b>.</li>
+<li>Total « davon Gutschrift » : AUS 9,60 h → AN 16,00 h (24 h ÷ 3 jours = 8 h par jour de la personne).</li>
+</ul>
+<div class="grid">
+<figure class="w390"><figcaption>390 · AUS</figcaption><img src="t45-gutschrift-personentage-390-aus.png" alt="Gutschrift 390 AUS"></figure>
+<figure class="w390"><figcaption>390 · AN</figcaption><img src="t45-gutschrift-personentage-390-an.png" alt="Gutschrift 390 AN"></figure>
+<figure><figcaption>1280 · AUS</figcaption><img src="t45-gutschrift-personentage-1280-aus.png" alt="Gutschrift 1280 AUS"></figure>
+<figure><figcaption>1280 · AN</figcaption><img src="t45-gutschrift-personentage-1280-an.png" alt="Gutschrift 1280 AN"></figure>
+</div>
+<p class="mut">Mesures brutes : les fichiers .json à côté de chaque série.</p>
+</main></body></html>

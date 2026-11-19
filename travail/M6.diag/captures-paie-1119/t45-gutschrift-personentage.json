@@ -1,0 +1,70 @@
+{
+ "390-aus": {
+  "datei": "t45-gutschrift-personentage-390-aus.png",
+  "mess": {
+   "zeilen": [
+    "Mo 01.06. Urlaub Arbeitstag 4,80 h",
+    "Di 02.06. Feiertag kein Arbeitstag 4,80 h",
+    "Mi 03.06. gearbeitet Arbeitstag —",
+    "Sa 06.06. Feiertag Arbeitstag (Samstag) 0,00 h"
+   ],
+   "summe": "9,60 h"
+  },
+  "ueberlauf": [
+   390,
+   390
+  ],
+  "fehler": []
+ },
+ "390-an": {
+  "datei": "t45-gutschrift-personentage-390-an.png",
+  "mess": {
+   "zeilen": [
+    "Mo 01.06. Urlaub Arbeitstag 8,00 h",
+    "Di 02.06. Feiertag kein Arbeitstag 0,00 h",
+    "Mi 03.06. gearbeitet Arbeitstag —",
+    "Sa 06.06. Feiertag Arbeitstag (Samstag) 8,00 h"
+   ],
+   "summe": "16,00 h"
+  },
+  "ueberlauf": [
+   390,
+   390
+  ],
+  "fehler": []
+ },
+ "1280-aus": {
+  "datei": "t45-gutschrift-personentage-1280-aus.png",
+  "mess": {
+   "zeilen": [
+    "Mo 01.06. Urlaub Arbeitstag 4,80 h",
+    "Di 02.06. Feiertag kein Arbeitstag 4,80 h",
+    "Mi 03.06. gearbeitet Arbeitstag —",
+    "Sa 06.06. Feiertag Arbeitstag (Samstag) 0,00 h"
+   ],
+   "summe": "9,60 h"
+  },
+  "ueberlauf": [
+   1280,
+   1280
+  ],
+  "fehler": []
+ },
+ "1280-an": {
+  "datei": "t45-gutschrift-personentage-1280-an.png",
+  "mess": {
+   "zeilen": [
+    "Mo 01.06. Urlaub Arbeitstag 8,00 h",
+    "Di 02.06. Feiertag kein Arbeitstag 0,00 h",
+    "Mi 03.06. gearbeitet Arbeitstag —",
+    "Sa 06.06. Feiertag Arbeitstag (Samstag) 8,00 h"
+   ],
+   "summe": "16,00 h"
+  },
+  "ueberlauf": [
+   1280,
+   1280
+  ],
+  "fehler": []
+ }
+}

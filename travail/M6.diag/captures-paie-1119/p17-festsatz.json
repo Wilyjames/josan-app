@@ -1,0 +1,104 @@
+{
+ "390-aus": {
+  "datei": "p17-festsatz-390-aus.png",
+  "mess": {
+   "implizit": false,
+   "zeilen": [
+    "Grundlohn: 40 Std.",
+    "325 BÜP",
+    "325 BÜP",
+    "325 BÜP",
+    "325 BÜP",
+    "325 BÜP",
+    "Lohnkosten",
+    "Grundlohn",
+    "325 – BÜP",
+    "Lohnkosten-Std. + Zulagen",
+    "Lohnkosten-VMA",
+    "Lohnkosten-Gesamt"
+   ]
+  },
+  "ueberlauf": [
+   390,
+   390
+  ],
+  "fehler": []
+ },
+ "390-an": {
+  "datei": "p17-festsatz-390-an.png",
+  "mess": {
+   "implizit": true,
+   "zeilen": [
+    "Grundlohn: 40 Std.",
+    "325 BÜP",
+    "325 BÜP",
+    "325 BÜP",
+    "325 BÜP",
+    "325 BÜP",
+    "Lohnkosten",
+    "Grundlohn",
+    "325 – BÜP",
+    "325 – BÜP (implizit)",
+    "Lohnkosten-Std. + Zulagen",
+    "Lohnkosten-VMA",
+    "Lohnkosten-Gesamt"
+   ]
+  },
+  "ueberlauf": [
+   390,
+   390
+  ],
+  "fehler": []
+ },
+ "1280-aus": {
+  "datei": "p17-festsatz-1280-aus.png",
+  "mess": {
+   "implizit": false,
+   "zeilen": [
+    "Grundlohn: 40 Std.",
+    "100 SI\t150 SA\t175 SA W\t200 HELFER\t225 ARB W\t250 BAE\t275 MO LF\t300 SAS\t325 BÜP\t350 HBÜP\t375 HIB\t400 ATWS BED\t425 WS HFE\tUP\tKRANK\tURLAUB\tFEIERTAG\tBÜRO",
+    "Mo\t09.11.\t325 BÜP\t07:00\t15:30\t0,5\t8\t—\t—\t—\t—\tBV-FIKTIV\t8,00 €",
+    "Di\t10.11.\t325 BÜP\t07:00\t15:30\t0,5\t8\t—\t—\t—\t—\tBV-FIKTIV\t8,00 €",
+    "Mo\t16.11.\t325 BÜP\t07:00\t15:30\t0,5\t8\t—\t—\t—\t—\tBV-FIKTIV\t8,00 €",
+    "Di\t17.11.\t325 BÜP\t07:00\t15:30\t0,5\t8\t—\t—\t—\t—\tBV-FIKTIV\t8,00 €",
+    "Lohnkosten",
+    "Grundlohn\t40\t17,00 €\t728,00 €",
+    "325 – BÜP\t32\t—\t16,00 €",
+    "Lohnkosten-Std. + Zulagen\t\t\t744,00 €",
+    "Lohnkosten-VMA\t5\t8,00 €\t40,00 €",
+    "Lohnkosten-Gesamt\t\t\t784,00 €"
+   ]
+  },
+  "ueberlauf": [
+   1280,
+   1280
+  ],
+  "fehler": []
+ },
+ "1280-an": {
+  "datei": "p17-festsatz-1280-an.png",
+  "mess": {
+   "implizit": true,
+   "zeilen": [
+    "Grundlohn: 40 Std.",
+    "100 SI\t150 SA\t175 SA W\t200 HELFER\t225 ARB W\t250 BAE\t275 MO LF\t300 SAS\t325 BÜP\t350 HBÜP\t375 HIB\t400 ATWS BED\t425 WS HFE\tUP\tKRANK\tURLAUB\tFEIERTAG\tBÜRO",
+    "Mo\t09.11.\t325 BÜP\t07:00\t15:30\t0,5\t8\t—\t—\t—\t—\tBV-FIKTIV\t8,00 €",
+    "Di\t10.11.\t325 BÜP\t07:00\t15:30\t0,5\t8\t—\t—\t—\t—\tBV-FIKTIV\t8,00 €",
+    "Mo\t16.11.\t325 BÜP\t07:00\t15:30\t0,5\t8\t—\t—\t—\t—\tBV-FIKTIV\t8,00 €",
+    "Di\t17.11.\t325 BÜP\t07:00\t15:30\t0,5\t8\t—\t—\t—\t—\tBV-FIKTIV\t8,00 €",
+    "Lohnkosten",
+    "Grundlohn\t24\t17,00 €\t408,00 €",
+    "325 – BÜP\t16\t20,00 €\t320,00 €",
+    "325 – BÜP (implizit)\t16\t1,00 €\t16,00 €",
+    "Lohnkosten-Std. + Zulagen\t\t\t744,00 €",
+    "Lohnkosten-VMA\t5\t8,00 €\t40,00 €",
+    "Lohnkosten-Gesamt\t\t\t784,00 €"
+   ]
+  },
+  "ueberlauf": [
+   1280,
+   1280
+  ],
+  "fehler": []
+ }
+}

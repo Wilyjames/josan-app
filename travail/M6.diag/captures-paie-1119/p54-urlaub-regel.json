@@ -1,0 +1,100 @@
+{
+ "390-aus": {
+  "datei": "p54-urlaub-regel-390-aus.png",
+  "mess": {
+   "wirkung": "Gezählte Urlaubstage: 5 — 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27",
+   "hZeilen": [
+    "Urlaub Mo 23.11.–Fr 27.11.2026, Teilzeit, Arbeitstage Mo · Mi · Fr",
+    "Urlaubstage: 5 — 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2",
+    "Urlaubsregel",
+    "Urlaubsanspruch entsteht, wenn beim Mitarbeiter nichts Eigenes ein",
+    "Urlaub auch nach den Tagen der Person gezählt wird.",
+    "Urlaubstage Vollzeit (je Jahr)",
+    "Urlaubstage ein Vollzeit-Vertrag im Jahr bekommt, wenn beim Mitarb",
+    "Urlaubstage Teilzeit (je Jahr)",
+    "Urlaubstage ein Teilzeit-Vertrag im Jahr bekommt, wenn beim Mitarb",
+    "Urlaub heute für alle von Montag bis Freitag gezählt wird, sind da",
+    "Urlaubsregel auch für Minijobs gilt. Aus: ein Minijob bekommt kein"
+   ]
+  },
+  "ueberlauf": [
+   390,
+   390
+  ],
+  "fehler": []
+ },
+ "390-an": {
+  "datei": "p54-urlaub-regel-390-an.png",
+  "mess": {
+   "wirkung": "Gezählte Urlaubstage: 3 — 2026-11-23, 2026-11-25, 2026-11-27",
+   "hZeilen": [
+    "Urlaub Mo 23.11.–Fr 27.11.2026, Teilzeit, Arbeitstage Mo · Mi · Fr",
+    "Urlaubstage: 3 — 2026-11-23, 2026-11-25, 2026-11-27",
+    "Urlaub dieser Person. Ohne Angabe: Montag bis Freitag.",
+    "Urlaubsregel",
+    "Urlaubsanspruch entsteht, wenn beim Mitarbeiter nichts Eigenes ein",
+    "Urlaub auch nach den Tagen der Person gezählt wird.",
+    "Urlaubstage Vollzeit (je Jahr)",
+    "Urlaubstage ein Vollzeit-Vertrag im Jahr bekommt, wenn beim Mitarb",
+    "Urlaubstage Teilzeit (je Jahr)",
+    "Urlaubstage ein Teilzeit-Vertrag im Jahr bekommt, wenn beim Mitarb",
+    "Urlaub heute für alle von Montag bis Freitag gezählt wird, sind da",
+    "Urlaubsregel auch für Minijobs gilt. Aus: ein Minijob bekommt kein"
+   ]
+  },
+  "ueberlauf": [
+   390,
+   390
+  ],
+  "fehler": []
+ },
+ "1280-aus": {
+  "datei": "p54-urlaub-regel-1280-aus.png",
+  "mess": {
+   "wirkung": "Gezählte Urlaubstage: 5 — 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27",
+   "hZeilen": [
+    "Urlaub Mo 23.11.–Fr 27.11.2026, Teilzeit, Arbeitstage Mo · Mi · Fr",
+    "Urlaubstage: 5 — 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2",
+    "Urlaubsregel",
+    "Urlaubsanspruch entsteht, wenn beim Mitarbeiter nichts Eigenes ein",
+    "Urlaub auch nach den Tagen der Person gezählt wird.",
+    "Urlaubstage Vollzeit (je Jahr)",
+    "Urlaubstage ein Vollzeit-Vertrag im Jahr bekommt, wenn beim Mitarb",
+    "Urlaubstage Teilzeit (je Jahr)",
+    "Urlaubstage ein Teilzeit-Vertrag im Jahr bekommt, wenn beim Mitarb",
+    "Urlaub heute für alle von Montag bis Freitag gezählt wird, sind da",
+    "Urlaubsregel auch für Minijobs gilt. Aus: ein Minijob bekommt kein"
+   ]
+  },
+  "ueberlauf": [
+   1280,
+   1280
+  ],
+  "fehler": []
+ },
+ "1280-an": {
+  "datei": "p54-urlaub-regel-1280-an.png",
+  "mess": {
+   "wirkung": "Gezählte Urlaubstage: 3 — 2026-11-23, 2026-11-25, 2026-11-27",
+   "hZeilen": [
+    "Urlaub Mo 23.11.–Fr 27.11.2026, Teilzeit, Arbeitstage Mo · Mi · Fr",
+    "Urlaubstage: 3 — 2026-11-23, 2026-11-25, 2026-11-27",
+    "Urlaub dieser Person. Ohne Angabe: Montag bis Freitag.",
+    "Urlaubsregel",
+    "Urlaubsanspruch entsteht, wenn beim Mitarbeiter nichts Eigenes ein",
+    "Urlaub auch nach den Tagen der Person gezählt wird.",
+    "Urlaubstage Vollzeit (je Jahr)",
+    "Urlaubstage ein Vollzeit-Vertrag im Jahr bekommt, wenn beim Mitarb",
+    "Urlaubstage Teilzeit (je Jahr)",
+    "Urlaubstage ein Teilzeit-Vertrag im Jahr bekommt, wenn beim Mitarb",
+    "Urlaub heute für alle von Montag bis Freitag gezählt wird, sind da",
+    "Urlaubsregel auch für Minijobs gilt. Aus: ein Minijob bekommt kein"
+   ]
+  },
+  "ueberlauf": [
+   1280,
+   1280
+  ],
+  "fehler": []
+ }
+}
