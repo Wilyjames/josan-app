@@ -3535,6 +3535,36 @@
    "qui": "M6",
    "quoi": "R9 lohn:ist_durchfuehrung_schreiben_1118 : 3 défauts (panne lecture muette, 500/coupure affichés comme faits, texte faux nicht durchgeführt) → m6/hf-istdurch-r9-1119 (agent)",
    "controle": "CTRL + OUI M3"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF-EINWORT-1119",
+   "phase": "cand5",
+   "qui": "M6",
+   "quoi": "Rouge hérité prod v10.ein-wort : .ze-durch-lesen overflow-wrap anywhere → break-word (même ligne, styles.js 21440)",
+   "controle": "banc v10.ein-wort vert + design* + k1 ; OUI M3 (écran zeitbefund) ; CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF-ENTZOGEN-KARTE-1119",
+   "phase": "cand5",
+   "qui": "M6 (agent)",
+   "quoi": "Ligne verlassen reconstruite sans renvoi : pas de « offen » ni boutons sous bestaetigte_schicht_schutz AN",
+   "controle": "banc rouge→vert ; CTRL ; R9"
   }
  ]
 }
