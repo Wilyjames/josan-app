@@ -21,10 +21,13 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { tabZielFuer } from "../lib/navigation/kurzwege.js";
+import { quellen } from "./_quelle.js";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
+// T36 W2 (train 37) : MonatView est sorti d'App.jsx vers modules/statistik/MonatView.jsx (octet pour octet, E1) : le morceau se lit dans le fichier qui porte MonatView, jusqu'à QuartalView (App.jsx) ou la fin du module.
 const APP = lies("src/legacy/App.jsx");
-const MONAT = APP.slice(APP.indexOf("function MonatView({"), APP.indexOf("function QuartalView({"));
+const MQ = quellen().find((t) => t.includes("function MonatView({"));
+const MONAT = MQ.slice(MQ.indexOf("function MonatView({"), MQ.indexOf("function QuartalView({") < 0 ? undefined : MQ.indexOf("function QuartalView({"));
 
 describe("n°5 — Monat & Statistik rechnet keinen Lohn", () => {
   it("kein lohnVoll, kein Euro im Monat & Statistik", () => {

@@ -1,9 +1,10 @@
 // AUDIT 10.11.2026 · ÉCRANS m1 — Monat & Statistik : les flèches de mois ‹ › grisées sans motif (un seul mois de
 // données). Règle du FIX-BRIEF : un bouton disabled porte un title qui dit pourquoi. ROUGE sur 9e51b34016.
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { quellen } from "./_quelle.js";
 
-const A = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+// 5C-R2 (train 41, T36 W2) : MonatView est sorti d'App.jsx vers modules/statistik/MonatView.jsx — RÉÉCRITURE DÉCLARÉE : on lit App.jsx ET les écrans sortis (quellen()), mêmes expects, même nombre.
+const A = quellen().join("\n");
 const zahl = (n) => A.split(n).length - 1;
 
 describe("Écrans m1 · une flèche de mois grisée dit pourquoi", () => {

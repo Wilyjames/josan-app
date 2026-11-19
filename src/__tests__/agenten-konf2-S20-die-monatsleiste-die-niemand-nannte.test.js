@@ -61,6 +61,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { monthLabel, monthKey } from "../lib/dates.js";
+import { quelle } from "./_quelle.js";
 
 /** La source SANS ses commentaires : un banc de forme ne doit jamais
  *  pouvoir etre vert grace a une phrase de commentaire (piege connu de la
@@ -71,7 +72,8 @@ const ohneKommentar = (s) => s
   .replace(/^[ \t]*\/\/.*$/gm, "");
 const lire = (p) => ohneKommentar(readFileSync(new URL(p, import.meta.url), "utf8"));
 
-const APP = lire("../legacy/App.jsx");
+// T36 W2 (train 37) : MonatView est sorti d'App.jsx vers modules/statistik/MonatView.jsx (octet pour octet, E1) : APP = quelle() (App.jsx PUIS les écrans sortis) ; les barres comptées sont les mêmes.
+const APP = ohneKommentar(quelle());
 const LOHN = lire("../modules/lohn/components/LohnBereich.jsx");
 const wieOft = (heu, nadel) => heu.split(nadel).length - 1;
 

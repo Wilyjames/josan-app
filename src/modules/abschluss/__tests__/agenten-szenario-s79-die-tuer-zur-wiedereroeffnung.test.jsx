@@ -44,10 +44,13 @@ import { verlaufListe } from "../../../lib/verlauf.js";
 import { ansichtenVon, darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import { abschlussRepository } from "../repository.js";
 import MonatsAbschluss from "../components/MonatsAbschluss.jsx";
+import { quellen } from "../../../__tests__/_quelle.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const PANEL = readFileSync(join(ICI, "..", "components", "MonatsAbschluss.jsx"), "utf8");
+// T36 W2 (train 37) : MonatView est sorti d'App.jsx vers modules/statistik/MonatView.jsx (octet pour octet, E1) : APP = App.jsx (l'import de MonatsAbschluss y reste, l.570) ; MONAT_Q = le fichier qui porte MonatView.
 const APP = readFileSync(join(ICI, "..", "..", "..", "legacy", "App.jsx"), "utf8");
+const MONAT_Q = quellen().find((t) => t.includes("function MonatView({"));
 
 const MONAT = "2026-09";
 // La matrice telle que la GF la règle dans le scénario : Jörg reçoit `abschluss`.
@@ -106,10 +109,10 @@ describe("S79 · ① la matrice — `abschluss` promet un écran, et cet écran 
   it("`MonatView` porte enfin le panneau, en mode état — la déclaration `TUER.abschluss` devient vraie", () => {
     expect(APP, "le panneau doit être importé par l'écran du mois")
       .toContain('import MonatsAbschluss from "../modules/abschluss/components/MonatsAbschluss.jsx";');
-    const i = APP.indexOf("function MonatView({");
+    const i = MONAT_Q.indexOf("function MonatView({");
     expect(i, "MonatView existe").toBeGreaterThan(0);
-    const fin = APP.indexOf("function QuartalView(", i);
-    const corps = APP.slice(i, fin);
+    const fin = MONAT_Q.indexOf("function QuartalView(", i);
+    const corps = MONAT_Q.slice(i, fin < 0 ? undefined : fin);
     expect(corps, "le panneau se monte dans MonatView").toContain("<MonatsAbschluss monat={mk}");
     expect(corps, "en mode état : la clôture reste au Lohn-Monat").toContain("nurZustand");
     expect(corps, "la surcharge de la matrice entre par la porte").toContain("sd.schreibrechte");
