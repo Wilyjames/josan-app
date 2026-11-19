@@ -25,7 +25,8 @@ import { alleProfilRepository } from "../alleProfil.js";   // HOTFIX 10.11 : le 
 import { teamNamen, nameFuer } from "../../dispoteam/komm/teamNamen.js";
 import WaEmoji from "./WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import GeburtstagKarte from "./GeburtstagKarte.jsx";   // 10.11 KOMM-12 (Proprietaire) : l'anniversaire d'un collègue fêté en tête du fil
-import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag, schonGratuliert } from "../geburtstagFeier.js";   // HOTFIX 10.11 : « Vorname Nachname » (112400/112500) au lieu du nom tiré de l'e-mail
+import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag, schonGratuliert } from "../geburtstagFeier.js";
+import { glueckwunschSelbstAn, vorschlag, andereVorschlaege, fokusAmEnde, vorschlaegeZeigen } from "../geburtstagSelbst.js";   // 19.11 HOTFIX (Proprietaire) : le vœu s'écrit soi-même, proposition courte et variée (chat:glueckwunsch_selbst_1119, AUS)   // HOTFIX 10.11 : « Vorname Nachname » (112400/112500) au lieu du nom tiré de l'e-mail
 
 // 09.11.2026 (Proprietaire : « le chat doit être premium comme les autres ») : `palette` = le MÊME fil que le chat de chantier
 // de Team (.mx-chat/.mx-ch-h/.mx-msgs/.mx-bm/.mx-comp, maTeamB1/TeamFil.jsx) ; mêmes ancres, mêmes gestes, mêmes gardes.
@@ -87,13 +88,14 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     const t = alleKanalText(txt);
     if (!t || laeuft) { if (!t && String(txt || "").trim().length > 2000 && toast) toast(tt("Nachricht zu lang (höchstens 2000 Zeichen)"), "warn"); return; }   // P087-F3 : trop long se dit, le texte reste
     const z0 = zitat && zitat.id ? zitat.id : null;
-    entwurfId.current = entwurfFuer(entwurfId.current, t, z0);   // rev-chat K2 : un texte corrigé = une nouvelle rédaction = un nouvel id
+    const geb = gebAktiv();   // 19.11 HOTFIX : le vœu écrit depuis la carte porte l'id geb-… (un par personne et par jour)
+    if (!geb) entwurfId.current = entwurfFuer(entwurfId.current, t, z0);   // rev-chat K2 : un texte corrigé = une nouvelle rédaction = un nouvel id
     setLaeuft(true);
     try {
       const weg = z0 ? { ...server, alleSenden: (id, tx) => server.alleZitatSenden(id, tx, z0) } : server;
-      const r = await alleSendenSchritt({ server: weg, zustand: z, text: t, id: entwurfId.current.id });
+      const r = await alleSendenSchritt({ server: weg, zustand: z, text: t, id: geb ? geb.id : entwurfId.current.id });
       if (!r.gesendet) { if (r.grund === "zu_lang" && toast) toast(tt("Nachricht zu lang (höchstens 2000 Zeichen)"), "warn"); return; }   // P087-F3 : le texte reste, la raison se dit
-      entwurfId.current = null;
+      if (geb) setGebEntw(null); else entwurfId.current = null;
       setTxt((jetzt) => brouillonNachSenden(t, jetzt)); setZitat((jetzt) => (jetzt && jetzt.id === z0 ? null : jetzt));
       await laden();
     } catch (e) {
@@ -105,17 +107,29 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   // 10.11 KOMM-12 (Proprietaire : « un anniversaire doit être célébré dans le groupe où il y a tout le monde ») : la carte de fête
   // en tête du fil ; « Glückwunsch senden » envoie un vœu ordinaire (même porte que la saisie), un par collègue et par jour.
   const [feier, setFeier] = useState([]); const [ichK, setIchK] = useState(""); const [gebBusy, setGebBusy] = useState(null);
+  // 19.11 HOTFIX (Proprietaire 00:55 : « tout le monde écrit la même chose ») — sous chat:glueckwunsch_selbst_1119 : { ma, id, andere }
+  const [gebEntw, setGebEntw] = useState(null); const gebSelbst = glueckwunschSelbstAn();
   useEffect(() => { if (!z.mitglied) return undefined; let aus = false; geburtstageHeute().then((l) => { if (!aus) setFeier(l); }); ichSchluessel().then((k) => { if (!aus) setIchK(k); }); return () => { aus = true; }; }, [z.mitglied]);
   const gebTag = berlinTag();
   const gebGesendet = (p) => !!ichK && schonGratuliert(z.nachrichten, glueckwunschId(p, gebTag, ichK));
+  function gebAktiv() { return gebSelbst && gebEntw && String(txt || "").trim() && !schonGratuliert(z.nachrichten, gebEntw.id) ? gebEntw : null; }
+  const ins = (t) => { setTxt(t); setTimeout(() => { fokusAmEnde(eingabe); vorschlaegeZeigen(); }, 0); };   // la proposition dans le champ, curseur à la fin
+  const gebSchreiben = (p) => {   // le clic n'envoie RIEN : la saisie s'ouvre, préremplie, modifiable
+    if (!z.darfSchreiben || !ichK) return;
+    const v = vorschlag(p, gebTag, ichK);
+    setGebEntw({ ma: p.ma, id: glueckwunschId(p, gebTag, ichK), andere: andereVorschlaege(p, v.index) });
+    ins(v.text);
+  };
   const gratulieren = async (p) => {
+    if (gebSelbst) { gebSchreiben(p); return; }
     if (!z.darfSchreiben || !ichK || gebBusy) return;
     setGebBusy(p.ma);
     try { const r = await alleSendenSchritt({ server, zustand: z, text: glueckwunschText(p), id: glueckwunschId(p, gebTag, ichK) }); if (r.gesendet) await laden(); }
     catch (e) { console.warn("[alle] geburtstag", e); if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err"); }
     finally { setGebBusy(null); }
   };
-  const karteGeb = feier.length ? <GeburtstagKarte liste={feier} tt={tt} busy={gebBusy} gesendet={gebGesendet} onGratulieren={z.darfSchreiben && ichK ? gratulieren : null} /> : null;
+  const karteGeb = feier.length ? <GeburtstagKarte liste={feier} tt={tt} busy={gebBusy} gesendet={gebGesendet} onGratulieren={z.darfSchreiben && ichK ? gratulieren : null}
+    {...(gebSelbst ? { selbst: true, entwurf: gebEntw, onVorschlag: ins } : {})} /> : null;
 
   const zurueckziehen = async (id) => {
     if (!z.darfSchreiben) return;
@@ -202,7 +216,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
         {karteGeb}
       </div>
       <div className="chat-input">
-        <textarea className="inp chat-ta" rows={2} data-anker="alle-text" readOnly={!z.darfSchreiben} disabled={!z.darfSchreiben}
+        <textarea ref={eingabe} className="inp chat-ta" rows={2} data-anker="alle-text" readOnly={!z.darfSchreiben} disabled={!z.darfSchreiben}
           placeholder={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Nachricht an alle Mitarbeiter …")} value={txt}
           onChange={(e) => setTxt(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
