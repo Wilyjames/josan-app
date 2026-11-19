@@ -3274,7 +3274,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Ordre du propriétaire 19.11 00:55 Berlin (capture du fil Alle Mitarbeiter). Branche m6/hf-geburtstag-selbst-1119.",
+   "note": "Ordre du propriétaire 19.11 00:55 Berlin (capture du fil Alle Mitarbeiter). Branche m6/hf-geburtstag-selbst-1119. | 00:00Z : propriétaire « même une liste de 100 vœux » → 100 vœux distincts, ≤ 140 signes, fichier glueckwunschVorschlaege.js, banc anti-doublon",
    "id": "HF-GEBURTSTAG",
    "phase": "Journée 18.11",
    "quoi": "Hotfix vœu d anniversaire : plus d envoi direct d un texte fixe ; saisie préremplie d un vœu court varié (≥ 12 variantes, 3 propositions), modifiable ; clé chat:glueckwunsch_selbst_1119 ; dans hf/1129m",
