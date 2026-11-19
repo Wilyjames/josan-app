@@ -234,10 +234,10 @@ const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];
 //  interrupteur AUS n'entre au catalogue du code que sous l'interrupteur AN (read_from["planung:vertrag_kontingent_1119"]
 //  = "an"). Il vit HORS de SONDERRECHTE (liste mesurée par les bancs c15 et w4). AUS : rechteKatalog() est celui d'hier,
 //  l'écran de réglage aussi (Stammdaten octet pour octet, t36/e2-stammdaten-gleiches-dom) ; son seul lecteur
-//  (kontingentZelle) rend FREI sans rien lire. La saat (20261119140000) le pose en base dans tous les cas ; RechteMatrix
+//  (kontingentZelle) rend FREI sans rien lire. La saat (20261119142000) le pose en base dans tous les cas ; RechteMatrix
 //  tait aussi la ligne lue du serveur sous AUS (rechtImSchirm).
 export const SONDERRECHTE_HINTER_SCHALTER = Object.freeze([
-  ["sonder.vertrag_kontingent_freigabe", "Planung", "Wochenkontingent überschreiten freigeben", "Gibt einen Mitarbeiter für eine Woche frei, wenn seine geplanten Stunden mehr als 15 % über dem Wochenkontingent seines Vertrags liegen und die Sperre an ist. Die Freigabe wird im Verlauf festgehalten (wer, wann, Woche, Mitarbeiter). Wirkt nur im Bildschirm.", ["master", "chefin", "einsatzleiter"], "planung:vertrag_kontingent_1119"],   // lecteur lib/planung/vertragsKontingent.js ; saat 20261119140000
+  ["sonder.vertrag_kontingent_freigabe", "Planung", "Wochenkontingent überschreiten freigeben", "Gibt einen Mitarbeiter für eine Woche frei, wenn seine geplanten Stunden mehr als 15 % über dem Wochenkontingent seines Vertrags liegen und die Sperre an ist. Die Freigabe wird im Verlauf festgehalten (wer, wann, Woche, Mitarbeiter). Wirkt nur im Bildschirm.", ["master", "chefin", "einsatzleiter"], "planung:vertrag_kontingent_1119"],   // lecteur lib/planung/vertragsKontingent.js ; saat 20261119142000
 ].map(([recht, gruppe, label, erklaerung, standard, schalter]) => Object.freeze({ recht, gruppe, label, erklaerung, standard, schalter })));
 export const RECHT_HINTER_SCHALTER = Object.freeze(Object.fromEntries(SONDERRECHTE_HINTER_SCHALTER.map((s) => [s.recht, s.schalter])));
 export function rechtImSchirm(recht) {
