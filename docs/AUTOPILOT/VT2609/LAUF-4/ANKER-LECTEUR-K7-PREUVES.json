@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-19T18:16:39.205Z",
+ "erzeugtAm": "2026-11-19T22:38:15.361Z",
  "lots": [
   "woche3",
   "stoerung"
@@ -5475,7 +5475,7 @@
       "plan.nicht-gesendet@src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:68",
       "plan.schicht-detail@src/legacy/App.jsx:12237",
       "plan.schicht-verbunden@src/legacy/App.jsx:12244",
-      "plan.vertrag-kontingent@src/modules/einsatzsteuerung/components/KontingentMarke.jsx:20",
+      "plan.vertrag-kontingent@src/modules/einsatzsteuerung/components/KontingentMarke.jsx:23",
       "plan.zeitumstellung@src/modules/schale/components/ZeitumstellungHinweis.jsx:41",
       "plan@src/legacy/App.jsx:12201",
       "plansperre-fn-@src/modules/verwaltung/components/PlansperreJeFunktion.jsx:93[ausdruck]",

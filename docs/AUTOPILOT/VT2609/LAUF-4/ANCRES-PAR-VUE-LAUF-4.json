@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-19T18:16:34.959Z",
+ "erzeugtAm": "2026-11-19T22:38:11.163Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -42633,7 +42633,7 @@
    {
     "anker": "plan.vertrag-kontingent",
     "datei": "src/modules/einsatzsteuerung/components/KontingentMarke.jsx",
-    "zeile": 20
+    "zeile": 23
    },
    {
     "anker": "plan.zeitumstellung",
