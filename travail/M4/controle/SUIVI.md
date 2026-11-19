@@ -2990,3 +2990,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:59Z · POSE conf2-maid 141500 prod 14:58:06Z (md5 avant d203d921 = attendu, après 73c01dd3dd7c = staging) ; homonym AN 14:59:00Z : cmp K25 1012 d64c3c2ca01a IDENTIQUE (journal l.42). Conditions 4rbv tenues ; test staging 4 cas lus au journal.
 
 ## 15:25Z · tag-sichtbar @2c4c64256f — À REPRENDRE : b4 ⑫ neuf (2e import woche.js dans App.jsx) ; pin s35 accepté ; AUS neutre lu ; reste vert (t36/bugs947/lauf4, audit*, einsatz/smart/schalter, lib+lohn)
+
+## 15:52Z · vertrag-planung-3 @35d4965b25 — CONFORME (AUS ; 140000 autorisée ; OUI M3 bbir) ; bancs complets verts hors hérités
+## 15:52Z · ÉCART CTRL n°2 — lenteur-2-7-b @8827518c9a : CONFORME dd09 RETIRÉ (chat ma-chat-sprache-ui ⑥ rouge, reproduit) ; règle : juger contre la prod, diff entier
