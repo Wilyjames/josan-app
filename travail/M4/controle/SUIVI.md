@@ -3019,3 +3019,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 19:09Z · POSE cand3b @f406d4fdea — CONFORME (code, clés AUS) ; conditions 142000 + registre 1068, CyImPxx5 +5, K28 tenue ; clés depuis K28 : schutz 27c37fe73aff → vertrag 628f9d6b7be9 → sperre 08dc2addbb60 (réserve Verlauf à dire au propriétaire) → tag 4f234a3e5792 ; réserves non bloquantes rem.3/4/D-gris
 
 ## 19:34Z · projektierung-choix-doc @310db5d1d1 — CONFORME (docs seules ; valeurs des fiches = constantes du code prod). Notés : 3u9g (adapter.js:223 dans hf-homonym-lesen, OUI M3), aba2 toujours À REPRENDRE, T45.5 attendue en -2 (migration 20261119191000).
+
+## 19:52Z · T45.5-2 @f71cf077e0 — CONFORME code (motifs 02:41Z levés : graine W4 en migration 191000, droit caché sous AUS ; rechte/w4/t36/m02 verts) ; ⑬ à régénérer par chaîne cand4 ; DROIT NEUF : ordre écrit propriétaire requis avant pose 191000 (non trouvé au bus).
