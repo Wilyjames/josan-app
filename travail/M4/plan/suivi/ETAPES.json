@@ -3490,6 +3490,21 @@
    "qui": "M6",
    "quoi": "Fonctions SQL lisant conf2 par le nom (bestaetigung_offen, conf_v1_ma_garde, uebernahme/kvs) : migration 20261119200000 sous la clé homonym",
    "controle": "CTRL + OUI M3 (client OUI d313)"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "chaque clé AN ou refus écrit",
+   "type": "etape",
+   "note": "",
+   "id": "CLES-PAIE-ETEINTES-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "Clés paie éteintes : ist_durchfuehrung (R9 staging en cours → OUI M3 carte) ; ist_schritte (lot LOHN revu requis, ordre propriétaire 18.11) ; teamleiter_lesen (3 droits lecture paie → ordre écrit propriétaire) ; urlaub_kuerzung NON M3 ; auth:ma_sitzung_id INTERDITE par le propriétaire ; P17 festsatz AUS → captures refaites (agent)",
+   "controle": "M3 b9w4"
   }
  ]
 }
