@@ -3364,10 +3364,10 @@
    "prevu": "",
    "attendu": "aucune Schicht ne disparaît sans geste humain ; toute perte automatique détectée dans l heure",
    "type": "etape",
-   "note": "13:20Z enquête : aucune perte automatique ; 5 Schichten confirmées réattribuées à la main sans avertir. 13:27Z ordre propriétaire « Hotfix » : branche m6/hf-schicht-schutz-1119, clé planung:bestaetigte_schicht_schutz_1119 AUS. 1) l Einsatzleitung confirme avant de changer une Schicht bestätigt ; 2) la personne est prévenue (canal existant) ; 3) le MA voit « Schicht geändert » au lieu d un vide. Client seul. Puis CTRL, cand, staging R9, prod, clé.",
+   "note": "Correction propriétaire 13:40Z : les Schichten disparaissent de l EINSATZPLANUNG (pas du compte MA). Journal prod : 2 effacements en masse sans ordre ni photo, compte administrator, même seconde : 06.11 23:20:30Z KW45 (16 Schichten vidées + 7 lignes + 21 personnes) et 08.11 18:51:10Z KW46 (11 + 7 + 14). Les effacements du 06.11 12:24-14:15 étaient voulus (woche-ersetzen/leeren, photos). Outil de restauration (photo, CAS, Verlauf, retour) + recherche de la cause en cours, essai staging, puis M6 joue la prod. Ensuite : garde serveur contre les effacements en masse.",
    "id": "HF-SCHICHT-WEG-1119",
    "phase": "Nuit 19.11",
-   "quoi": "Signalement : des Schichten disparaissent — enquête et surveillance",
+   "quoi": "HOTFIX : Schichten disparues de l Einsatzplanung — restaurer et empêcher",
    "qui": "M6",
    "controle": "CTRL"
   }
