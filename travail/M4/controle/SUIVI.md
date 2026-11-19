@@ -2981,3 +2981,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - vertrag-planung-2 : condition droit levée (M3 q1s5, ordre propriétaire 13:25Z)
 
 ## 14:15Z · conf2-maid @5a39deea10 — CONFORME (migration 141500 ; contre-épreuve 4/5 rouges -> 5/5) ; AN attendu carte 1012 d64c3c2ca01a (depuis K24)
+
+## 14:27Z · ÉCART CTRL — vertrag-planung-2 @cf0a19367e : CONFORME ucdu RETIRÉ -> À REPRENDRE (t36 e2 Stammdaten +916 o sous AUS ×4, bugs947 lot5 setP, audit-schirm-rendu ⑨ ; trouvés par ASM sz6x, reproduits)
+- Règle ajoutée : lot touchant App.jsx ou un écran -> aussi t36/, bugs947/, src/__tests__/audit-*.test.js
