@@ -8,3 +8,21 @@ Après (00:12:04Z), md5 functiondef prod = staging à l'octet : app_state_eigen_
 Clé lohn:sakra_zeitbefunde_server_1118 : null (AUS) → comportement d'aujourd'hui. Carte 959 010d8637276a inchangée. err24 0,1 h : 0 erreur.
 ALLUMAGE : attend 150400 (LOHN, après 8aah) + CTRL + OUI M3/M3.paie + staging/R9, puis les DEUX clés (sakra_zeitbefunde_server_1118 et zb_fremd_schreiben_1118) dans la même minute ; abrechnung_nur_lohn lue avant/après ; porte MA ≤ 88 ms ; octets ≪ 442 017. Carte lotZB à refaire par CTRL sur la base 959 010d.
 TÉMOIN PROD AVANT clés (02:10:24Z, porte app_state_eigen_lesen('state:zeitbefunde') sous claims d'un compte mitarbeiter réel actif, id non imprimé, 10 appels, bloc terminé par EXCEPTION volontaire = rien gardé) : 442 694 octets ; ms 101.9, 73.8, 72.2, 75.0, 67.3, 74.4, 67.1, 75.5, 68.6, 74.7 (médiane ≈ 73,9). Staging (r9-sakra) : 1 829 octets. Script : scratchpad zb-porte.sh (hors dépôt).
+
+=== 19.11 — asm/lohn-cand1 @90063f1ab4 (chaîne zb f17fb99984 + 2daef095ad) — CTRL CONFORME snca/9qzq, M3 OUI effectif lfxw/ei5n, M3.paie SÛR 763t, carte CTRL lotZB3-0207-01 (990 d0a9050cf187).
+02:25:09Z–02:25:10Z staging 150400 rc=0 []
+après staging [{"proname":"lohn_zb_fremd_an","m":"fe4445be86efc15e622741315d36a299"},{"proname":"lohn_zb_fremd_garde","m":"d7dfb0a6f369ce965701f8bb1dd9dfa2"},{"proname":"lohn_zb_fremd_rest","m":"0bd4a371dba447f40421f60ebaf9eeaf"}]
+02:29:23Z–02:29:24Z PROD 150400 md5 d9a5303d161a rc=0 []
+après prod [{"proname":"lohn_zb_fremd_an","m":"fe4445be86efc15e622741315d36a299"},{"proname":"lohn_zb_fremd_garde","m":"d7dfb0a6f369ce965701f8bb1dd9dfa2"},{"proname":"lohn_zb_fremd_rest","m":"0bd4a371dba447f40421f60ebaf9eeaf"}]
+[{"tgname":"trg_15zb_lohn_zb_fremd"}]STAGING : deploy:staging 02:25–02:26Z index-Cv-68U3t.js (témoin 02:26:01Z). R9 vague ZB 02:26–02:28Z : admin 1280 77/75, admin 390 107/107, MA 8/8, 0 défaut : PASS. Porte staging AN (r9-sakra) : 30 octets (AUS 1 829).
+Condition M3 (session MA = nom de son akte) : prod 81 comptes MA actifs, 0 sans akte, 0 akte sans nom.
+PROD : deploy 02:29:45–02:30:38Z rc=0, josan-cockpit.de sert index-Cv-68U3t.js (02:30:46Z) ; carte 987 a1a9 inchangée ; err24 0. Vitesse avant : accueil 0,139 s.
+production read_from : 987 clés · md5 a1a93d9d4a46
+attendu 990 d0a9050cf187
+UPDATE 02:32:00.060Z {"lohn:sakra_zeitbefunde_server_1118":"an","lohn:zb_fremd_schreiben_1118":"an","lohn:gilt_case_nach_plan_1119":"an"}
+[{"key":"read_from"}]
+production read_from : 990 clés · md5 d0a9050cf187
+CMP IDENTIQUE
+production 0.1 h : 0 lignes d'erreur (plafond 1000)
+cmp avec prod-attendu-lotZB3-0207-01-CTRL.json : IDENTIQUE. lohn:abrechnung_nur_lohn = an (avant et après).
+PORTE PROD APRÈS (02:32Z, même compte MA, même méthode) : 58 411 octets (avant 442 694) ; ms 107.7, 71.9, 69.7, 71.3, 69.2, 76.6, 68.4, 69.1, 69.9, 68.0 (médiane ≈ 70 ≤ 88). FUITE FERMÉE.

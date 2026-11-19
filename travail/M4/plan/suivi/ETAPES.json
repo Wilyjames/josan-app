@@ -2910,9 +2910,9 @@
    "apres": [
     "J18-ZB-STAGING"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T02:32:26Z",
+   "preuve": "travail/M4/pose/logs/LOTZB/journal.txt : migrations 150000–150200 00:11Z, 150400 02:29Z, code lohn-cand1 index-Cv-68U3t.js 02:30Z, 3 clés an 02:32:00Z",
    "prevu": "",
    "attendu": "959 e6096ae1f2c8",
    "type": "etape",
@@ -2921,7 +2921,7 @@
    "phase": "Journée 18.11",
    "quoi": "FUITE ZEITBEFUNDE OUVERTE : poser 150000 → 150100 → 150200 en prod (SQL direct, registre, functiondef), puis clé lohn:sakra_zeitbefunde_server_1118 sur minute pleine, porte MA ≤ 88 ms ET octets ≪ 442 017, +5",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "carte 990 d0a9050cf187 = CTRL lotZB3 IDENTIQUE ; err24 0 ; porte MA 442 694 → 58 411 octets, médiane 70 ms"
   },
   {
    "apres": [],
@@ -2957,9 +2957,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T02:32:26Z",
+   "preuve": "150400 + remèdes 1/2 (f17fb99984) en prod 02:29–02:32Z dans lohn-cand1 90063f1ab4",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2968,7 +2968,7 @@
    "phase": "Journée 18.11",
    "quoi": "HOTFIX écriture d'équipe zeitbefunde (M3 dfga, risque paie réel par le repli sans sid) : un MA ne change ni person.name, ni maId, ni ort, ni la clé d'une entrée qui n'est pas la sienne ; clé neuve AUS + bancs",
    "qui": "LOHN",
-   "controle": "CTRL"
+   "controle": "CTRL snca CONFORME ; M3.paie SÛR ; M3 OUI lfxw ; R9 staging PASS"
   },
   {
    "apres": [],

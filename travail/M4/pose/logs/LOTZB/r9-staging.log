@@ -1,0 +1,13 @@
+02:26:08Z vague ZB : {"lohn:sakra_zeitbefunde_server_1118":"an","lohn:zb_fremd_schreiben_1118":"an","lohn:gilt_case_nach_plan_1119":"an"}
+avant: [{"v":{"lohn:zb_fremd_schreiben_1118":null,"lohn:gilt_case_nach_plan_1119":null,"lohn:sakra_zeitbefunde_server_1118":null}}]
+ZB-AUS  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 1
+ZB-AUS Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 24 p90 82
+ZB-AUS-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 28 p90 114
+02:27:34Z AN posé au staging
+ZB-AN  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 2
+ZB-AN Administrator 1280: écrans 90, débordement 0, erreur-page 0, clic-raté 15, http>=400 0, console 0, ms méd 22 p90 69
+ZB-AN-b Administrator 390: écrans 135, débordement 0, erreur-page 0, clic-raté 28, http>=400 0, console 0, ms méd 33 p90 110
+Administrator 1280: AUS n77 ü0 f0 h0 c0 24ms | AN n75 ü0 f0 h0 c0 22ms → PASS
+Administrator 390: AUS n107 ü0 f0 h0 c0 28ms | AN n107 ü0 f0 h0 c0 33ms → PASS
+MA 390: AUS n8 ü0 f0 h0 c0 0ms | AN n8 ü0 f0 h0 c0 0ms → PASS
+02:28:52Z vague ZB : PASS
