@@ -14,3 +14,9 @@ Clés neuves AUS : lohn:monat_zu_antraege_1118 (R9 brut/versé, AZK, krankKetten
 lohn:monat_zu_antraege_1118 — R9 staging : vague LC2K1 PASS ×3 (04:21Z) ; garde serveur (mza-garde.sh, bloc annulé, rien gardé), clé AN au staging, compte admin r9 : Antrag fictif urlaub genehmigt 2026-10 (clos) → 42501 « Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen » ; même geste 2026-11 (ouvert) → passe. Avec r9-lohn : refus par la garde de droits d'avant (state:antraege hors de son Schreibbereich), inchangé.
 Lecteurs de la clé : serveur seul (aucun fichier src/ hors bancs) → aucun calcul de paie client ne la lit ; elle refuse seulement des écritures dans un mois clos → brut/versé/AZK des mois existants ne peuvent pas bouger par elle.
 Carte attendue prod (base 996 34b7) : 997 66a70e5561ae.
+150300 PROD 04:35:13Z rc=0 (OUI M3 bpt4 + SÛR M3.paie qa9l) ; app_state_ma_zeitbefunde_sicht 2386b6df → 290d5202 (= staging) ; lohn_sakra_zb_sicht_id 25debc2f = staging ; lohn_zb_ma_id_an() = false. Carte 996 34b7 IDENTIQUE ; porte MA 58 411 o (inchangée à l'octet) / ≈ 70 ms ; err24 0.
+monat_zu_antraege — conditions M3 vvwn :
+(4) krankKetten (mza-garde2.sh, staging, bloc annulé) : chaîne fictive krank 28.09–31.10 + 01.11–03.11 ; correction de la partie NOVEMBRE → passe ; correction de la partie close → 42501 « Monat 2026-09 ist abgeschlossen ». Aucune chaîne coupée en silence.
+(5) storno d'un Antrag de novembre → passe ; corbeille (deletedAt) → passe ; ancienne valeur von « irgendwann » corrigée en 2026-11-10 → passe.
+(7) PROD lecture : absences en vigueur (urlaub/krank genehmigt sans deletedAt) = 9 ; von/bis non vide hors forme AAAA-MM-JJ = 0.
+(6) écran : en cours (capture 1280 du refus + rechargement).
