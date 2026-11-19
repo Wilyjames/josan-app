@@ -1136,13 +1136,10 @@ const _kettenRoh = {
       // jamais d'une recopie : `wKey` normalise le nom (`namensSchluessel`)
       // depuis le n°321, et une clé recopiée à la main vaudrait zéro pour
       // l'homme dont la casse diverge — il passerait pour non confirmé.
-      const { sKey } = await import("../../modules/bestaetigung/logic.js");
+      const { sKey } = await import("../../modules/bestaetigung/logic.js"); const { wochenEintrag } = await import("../wochenEintrag.js");
       const { conf, conf2 } = await bestaetigungRepository.list(txt(ktx.weekTag));
       const sk = sKey({ block: Number(ktx.block), tag: Number(ktx.tag), pi: Number(ktx.pi) });
-      //  HF 19.11 (homonym-lesen) : sous A22, l'entrée vit sous « <tag>_<maId> » — maId du remplaçant
-      //  quand la chaîne la connaît, le nom inscrit sinon (lib/wochenEintrag.js). AUS : conf2[wKey], conf[wKey].
-      const { wochenEintrag } = await import("../wochenEintrag.js");
-      const stand = (name) => {
+      const stand = (name) => {   // HF 19.11 (homonym-lesen) : sous A22, l'entrée vit sous « <tag>_<maId> » — maId du remplaçant quand la chaîne la connaît, le nom inscrit sinon (lib/wochenEintrag.js). AUS : conf2[wKey], conf[wKey]
         const mid = txt(name) && txt(name) === txt(ktx.ersatz) ? txt(ktx.ersatzMaId) || null : null;
         const e2 = conf2 && wochenEintrag(conf2, txt(ktx.weekTag), name, mid);
         if (e2 && e2.schichten && e2.schichten[sk]) return txt(e2.schichten[sk].st) || "offen";
