@@ -247,7 +247,7 @@ describe("R08 · dupliquer un Kasten decale les index — qui en est prevenu, et
   // clef muette. On ne la tranche pas ici.)
   it("SAIN — la Bestaetigung n'est pas indexee par la position seule : elle l'est par la PERSONNE", () => {
     const LOGIC = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "logic.js"), "utf8");
-    expect(LOGIC).toContain("const wk = conf2 && conf2[wKey(week.tag, e.name)]");
+    expect(LOGIC).toContain("const wk = conf2 && wochenEintrag(conf2, week.tag, e.name, e.maId, a22)");   // HF 19.11 (homonym-lesen) : toujours la PERSONNE — son nom, ou sa maId sous A22
     expect(LOGIC).toContain("proSchicht[sKey(e)]");
     // Et le sidecar qui, LUI, est purement positionnel (les fils de chat)
     // est bien deplace par la duplication.

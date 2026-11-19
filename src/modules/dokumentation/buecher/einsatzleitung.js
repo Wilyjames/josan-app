@@ -25,6 +25,7 @@
 //  (clé `sKey`), les heures Ist de `state:ist`, le LN de `state:ln`, le motif
 //  d'Ausfall de `AUSFALL_GRUENDE`, le statut du plan de `lib/lohn.js#statusWirkung`.
 // ============================================================
+import { wochenEintrag } from "../../../lib/wochenEintrag.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { namensSchluessel, isX, anzahlText } from "../../../lib/format.js";
@@ -104,7 +105,8 @@ export function schichtenDerPeriode(welt, spanne) {
       if (!imZeitraum(datum, spanne)) continue;
       const sk = dsKey(e);
       const wk = `${week.tag}_${namensSchluessel(e.name)}`;
-      const z = (conf2[wk] && conf2[wk].schichten && conf2[wk].schichten[sk]) || null;
+      const cw = wochenEintrag(conf2, week.tag, e.name, e.maId);   // HF 19.11 (homonym-lesen) : la clé A22 par maId ; AUS : conf2[wk]
+      const z = (cw && cw.schichten && cw.schichten[sk]) || null;
       const du = (durch[wk] && durch[wk].schichten && durch[wk].schichten[sk]) || null;
       const lnRec = lnState[`${week.tag}|${e.block}|${e.tag}`] || null;
       const storniert = /storniert/i.test(clean(e.status));
