@@ -1,0 +1,9 @@
+production read_from : 983 clés · md5 bec1cec8feaf
+attendu 983 85bc8b3a2ef1
+UPDATE 01:09:00.096Z {"fuhrpark:bedarf_glocke":"an"}
+[{"key":"read_from"}]
+production read_from : 983 clés · md5 85bc8b3a2ef1
+CMP IDENTIQUE
+production 0.1 h : 0 lignes d'erreur (plafond 1000)
+avant [{"total":99,"ouvertes":99,"neuves_10min":0,"retirees_10min":0}]
+bedarf 01:14:27Z [{"total":99,"ouvertes":99,"neuves_10min":0,"retirees_10min":0}]

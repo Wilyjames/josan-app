@@ -1,0 +1,13 @@
+01:10:21Z vague HF : {"projektierung:lf_abschnitt1":"an","projektierung:abschnitt1_unterschrift":"an","chat:glueckwunsch_selbst_1119":"an"}
+avant: [{"v":{"projektierung:lf_abschnitt1":null,"chat:glueckwunsch_selbst_1119":null,"projektierung:abschnitt1_unterschrift":null}}]
+HF-AUS  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 1
+HF-AUS Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 23 p90 79
+HF-AUS-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 30 p90 138
+01:11:46Z AN posé au staging
+HF-AN  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 1 p90 1
+HF-AN Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 26 p90 78
+HF-AN-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 31 p90 118
+Administrator 1280: AUS n77 ü0 f0 h0 c0 23ms | AN n77 ü0 f0 h0 c0 26ms → PASS
+Administrator 390: AUS n107 ü0 f0 h0 c0 30ms | AN n107 ü0 f0 h0 c0 31ms → PASS
+MA 390: AUS n8 ü0 f0 h0 c0 0ms | AN n8 ü0 f0 h0 c0 1ms → PASS
+01:13:04Z vague HF : PASS

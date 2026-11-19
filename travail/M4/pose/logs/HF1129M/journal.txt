@@ -1,0 +1,19 @@
+HF1129M — asm/hf-1129m-cand2 @46fca6d284 (21a22 + bc15 + 42ed Lf/Abschnitt 1 ; a1bae fuhrpark-pdf ; 1ffe bancs ; 30f62 vœux). CONFORME CTRL (xgn3, kxb3) ; ASM tranches 1 et 2 vertes (xufh, f5u7). Ordre du propriétaire (hotfix Lf + vœux variés).
+STAGING : deploy:staging 01:09–01:10Z, index-DIyW0i82.js, témoin 01:10:10Z.
+R9 STAGING (r9-staging.log) : code neuf clés AUS contre code prod (vague E AN) : admin 1280 77/75, admin 390 107/107, MA 8/8, 0 défaut ; clés AN contre AUS 01:10–01:13Z : 77/77, 107/107, 8/8, 0 débordement, 0 erreur, 0 http≥400, 0 console, médianes 23→26 / 30→31 ms : PASS.
+PROD : vitesse avant 01:13Z accueil 0,166 s ; deploy 01:13:25–01:14:18Z rc=0, josan-cockpit.de sert index-DIyW0i82.js ; carte inchangée 983 85bc8b3a2ef1 ; err24 0.
+production read_from : 983 clés · md5 85bc8b3a2ef1
+attendu 985 bacfe91d565c
+UPDATE 01:15:00.076Z {"projektierung:lf_abschnitt1":"an","projektierung:abschnitt1_unterschrift":"an"}
+[{"key":"read_from"}]
+production read_from : 985 clés · md5 bacfe91d565c
+CMP IDENTIQUE
+production 0.1 h : 0 lignes d'erreur (plafond 1000)
+production read_from : 985 clés · md5 bacfe91d565c
+attendu 986 6659e3a33c6d
+UPDATE 01:16:00.110Z {"chat:glueckwunsch_selbst_1119":"an"}
+[{"key":"read_from"}]
+production read_from : 986 clés · md5 6659e3a33c6d
+CMP IDENTIQUE
+production 0.1 h : 0 lignes d'erreur (plafond 1000)
+fuhrpark:protokoll_josan_formular (a1bae) reste AUS : R9 PDF à faire.
