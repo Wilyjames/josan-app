@@ -3738,7 +3738,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:269"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:270"
      },
      {
       "was": "état final",
@@ -3775,7 +3775,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:269"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:270"
      },
      "endzustand": "l'entrée conf2 de Mitarbeiter 5 porte les trois Schichten bestätigt (b5:t3, b5:t5 et b17:t4) : la seconde écriture, rejouée sur l'état frais, ajoute la sienne, rien de perdu"
     }
