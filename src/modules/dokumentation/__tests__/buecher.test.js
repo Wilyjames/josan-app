@@ -77,14 +77,14 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     // propre nom ; seul le REMPLACÉ (Enno, dont la Schicht porte Marek) ne
     // paraît nulle part.
     expect(tab.zeilen.length, "les deux Schichten du jour entrent").toBe(2);
-    const z = tab.zeilen.find((r) => r.includes("Marek Nowak")).join(" | ");
+    const z = tab.zeilen[1].join(" | ");
     expect(z).toContain("Marek Nowak");
     expect(z).toContain("bestätigt");
     expect(z).toContain("nicht durchgeführt");
     expect(z).toContain("nicht erfasst");        // Ist-Zeit : l'honnêteté du chiffre
     expect(z).toContain("fehlt");                // LN
     expect(z).toContain("Chat 3 Nachrichten (1 angepinnt)");
-    expect(tab.zeilen.find((r) => r.includes("Linus Tannreich")).join(" | "), "Linus paraît sous son nom").toContain("Linus Tannreich");
+    expect(tab.zeilen[0].join(" | "), "Linus paraît sous son nom").toContain("Linus Tannreich");
     expect(maskieren, "le remplacé, et lui seul").toEqual(["Enno Sandmark"]);
     expect(ohneAbrechnung, "plus rien n'est écarté").toBe(0);
   });
