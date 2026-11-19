@@ -60,6 +60,9 @@ WERTE["state:dokumentationen"] = { eintraege: [{ id: "DOK-FP-1", abteilungId: "f
 // NOTATION-BRETT (07.11.2026, 20261107132600) : state:anschlaege et state:anschlag_lesungen ont une part « ma » — la Welt les porte.
 WERTE["state:anschlaege"] = { items: [{ id: "a1", titel: "Alle", zielgruppe: "alle" }, { id: "a2", titel: GEHEIM_M2, zielgruppe: ["dispo"] }] };
 WERTE["state:anschlag_lesungen"] = { a1: { [MA_ID]: "2026-11-02T08:00:00Z", [MA2_ID]: "2026-11-02T09:00:00Z" }, a2: { [MA2_ID]: "2026-11-02T09:00:00Z" } };
+// T45.3 P60 (b) (19.11.2026, 20261119100000) : state:buero a une part « ma » (ses jours confirmés, date seulement) — la Welt la porte.
+WERTE["state:buero"] = [{ id: "bu1", maId: MA_ID, datum: "2026-11-10", geprueft: { von: "Lohnbüro", ts: "2026-11-11T08:00:00Z" }, stunden: 7 },
+  { id: "bu2", maId: MA2_ID, datum: "2026-11-11", geprueft: { von: "Lohnbüro", ts: "2026-11-11T08:00:00Z" }, bemerkung: GEHEIM_M2 }];
 // KV-DROITS A10 (07.11.2026, 20261108100300) : six clés ont désormais une part « ma » — la Welt les porte (une entrée de MA2, secrète).
 WERTE["state:chatindex"] = ["d_x_lotc__fremd", { id: "d_y_lotc__geheim", name: GEHEIM_M2 }];
 WERTE["state:fileindex"] = ["f-lotc-1", { id: "f-lotc-2", name: GEHEIM_M2 }];
@@ -134,12 +137,19 @@ beforeAll(async () => {
 afterAll(async () => { for (const d of Object.values(DBS)) await d.close(); });
 
 const md5 = async (wert) => (await DBS.nachher.query("select md5($1) h", [wert == null ? "<null>" : JSON.stringify(wert)])).rows[0].h;
+// 19.11.2026 (T45.3, 20261119100000) : app_state_eigen_viele_lesen prend au plus 64 clés par appel (garde serveur) ;
+// le monde en porte 65 depuis state:buero — l'appel « toutes à la fois » part en paquets de 64, fusionnés.
+async function vieleLesen(keys) {
+  const aus = {};
+  for (let i = 0; i < keys.length; i += 64) Object.assign(aus, JSON.parse((await q("select public.app_state_eigen_viele_lesen($1)::text r", [keys.slice(i, i + 64)]))[0].r || "{}"));
+  return aus;
+}
 async function parts(seite, konto) {
   db = DBS[seite];
   return als(KONTEN[konto], async () => {
     const einzeln = {};
     for (const k of SCHLUESSEL) einzeln[k] = (await q("select public.app_state_eigen_lesen($1)::text r", [k]))[0].r;
-    const viele = (await q("select public.app_state_eigen_viele_lesen($1)::text r", [SCHLUESSEL]))[0].r;
+    const viele = JSON.stringify(await vieleLesen(SCHLUESSEL));
     const tuer = (await q("select key, value, version, da, quelle, abweichung from public.kv_tabellen_lesen($1::text[]) order by key", [SCHLUESSEL.slice(0, 60)]));
     const vers = (await q("select key, value, version, da, quelle, abweichung from public.kv_tabellen_lesen_versioniert($1::text[], $2::bigint[]) order by key",
       [SCHLUESSEL.slice(0, 60), SCHLUESSEL.slice(0, 60).map((_, i) => (i % 2 ? 501 + i : null))]));
@@ -211,7 +221,7 @@ describe("LOT C · ② ③ keine fremde Part, auch nicht beim Wechsel in derselb
       await db.exec("set local role authenticated");
       for (const konto of ["mitarbeiter", "ma2", "einsatzleiter", "mitarbeiter", "ma2"]) {
         await db.query("select set_config('request.jwt.claims', $1, true)", [claimsVon(KONTEN[konto])]);
-        const viele = JSON.parse((await q("select public.app_state_eigen_viele_lesen($1)::text r", [SCHLUESSEL]))[0].r);
+        const viele = await vieleLesen(SCHLUESSEL);
         for (const k of SCHLUESSEL) {
           const e = (await q("select public.app_state_eigen_lesen($1)::text r", [k]))[0].r;
           expect(e, `${konto} ${k} (Transaktion)`).toBe(allein[konto][k]);
