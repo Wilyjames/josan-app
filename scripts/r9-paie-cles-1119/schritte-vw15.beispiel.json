@@ -1,0 +1,7 @@
+[
+  { "fuellen": "[data-anker=\"stammdaten.mitarbeiter-suche\"]", "text": "R9-Testfiche" },
+  { "ms": 800 },
+  { "fuellen": "td[data-lbl=\"Name\"] input", "text": "R9-Testfiche (geändert)" },
+  { "taste": "Tab" },
+  { "ms": 2500 }
+]
