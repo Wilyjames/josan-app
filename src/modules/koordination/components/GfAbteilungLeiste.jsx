@@ -1,0 +1,74 @@
+// ============================================================
+//  GfAbteilungLeiste — T45.5 (19.11.2026, M6.a2-droits).
+//  Les outils de pilotage d'UNE Abteilung, posés en tête de chaque écran de
+//  son groupe de menu quand la Geschäftsführung l'ouvre. Le menu ne change pas.
+//  Logique : ../gfAbteilungSteuerung.js. Clé `gf:abteilung_steuerung_1119`
+//  (AUS par défaut) : sans "an", ce composant rend null AVANT tout hook de
+//  lecture — aucune requête de plus, l'écran d'aujourd'hui au bit près.
+// ============================================================
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { tt } from "../../../i18n.js";
+import { useKoordination } from "../hooks.js";
+import { useGfZahlen } from "./GfCockpit.jsx";
+import { gfAbteilungsKontrolle, NICHT_GEMESSEN } from "../gfKontrolle.js";
+import { istUeberfaellig } from "../logic.js";
+import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
+import { gfSteuerungZiel, gfAbteilungWerkzeuge, gfAbteilungSteuerungAn, GF_STEUERUNG_NK_GRUPPE } from "../gfAbteilungSteuerung.js";
+
+const AMPEL_IC = { rot: "🔴", gelb: "🟡", gruen: "🟢", "": "⚪" };
+const AMPEL_KLASSE = { rot: "rot", gelb: "orange", gruen: "gruen", "": "" };
+const zahl = (x) => (x == null ? tt(NICHT_GEMESSEN) : x);
+
+/** La porte : null pour AUS, un autre profil, Disposition, Kommunikation, une vue hors Abteilung. */
+export default function GfAbteilungLeiste(p) {
+  const ziel = gfSteuerungZiel(p.drole, p.view, p.nav, p.an || gfAbteilungSteuerungAn);
+  if (!ziel) return null;
+  return <GfAbteilungLeisteInnen {...p} ziel={ziel} />;
+}
+
+/** Ce que la leiste dit, sans lecture (bancs, et l'écran une fois les données en main). */
+export function GfAbteilungLeisteSicht({ w, gruppe = "", oeffne = () => {}, istErreichbar = () => true }) {
+  return (
+    <section className={"sec kf-item " + AMPEL_KLASSE[w.ampel]} data-anker="t45-5.gf-abteilung-steuerung"
+      data-rolle={w.rolle} data-gruppe={gruppe} data-ampel={w.ampel || "ungemessen"}>
+      <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
+        <span className="sec-t">{tt("STEUERUNG")} — {w.ic} {tt(w.titel)} · {AMPEL_IC[w.ampel]} {tt(w.ampelText)}</span></div>
+      <div className="sec-b">
+        <div className="gf-kachel-haupt">{w.haupt}</div>
+        <div className="kf-item-z gf-kachel-metriken">
+          {w.metriken.map((m, i) => (
+            <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}>{m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>))}
+          <span className={"gf-metrik" + (w.aufgaben.ueberfaellig > 0 ? " alarm" : "")}>{w.aufgaben.ueberfaellig > 0 ? "⚠ " : "• "}{tt("Aufgaben offen")}: <b>{zahl(w.aufgaben.offen)}</b> · {tt("überfällig")}: <b>{zahl(w.aufgaben.ueberfaellig)}</b> · {tt("blockiert")}: <b>{zahl(w.aufgaben.blockiert)}</b></span>
+          <span className="gf-metrik">• {tt("Ziele offen")}: <b>{zahl(w.ziele.offen)}</b> · {tt("zu prüfen")}: <b>{zahl(w.ziele.zuPruefen)}</b></span>
+          <span className="gf-metrik">• {tt("Berichte neu")}: <b>{zahl(w.berichte.neu)}</b></span>
+        </div>
+        <div className="kf-item-z">
+          {w.gesten.filter(([v]) => istErreichbar(v)).map(([v, label]) => (
+            <button key={v} type="button" className="btn ghost" data-ziel={v} onClick={() => oeffne(v)}>{tt(label)}</button>))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function GfAbteilungLeisteInnen({ ziel, drole, data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg, ist, befund = null,
+  goto = () => {}, istErreichbar = () => true }) {
+  const ko = useKoordination({ drole, akteur: drole });
+  const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis, rechnreg, ist, befund });
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste(), enabled: ziel.gruppe === GF_STEUERUNG_NK_GRUPPE });
+  const w = useMemo(() => {
+    const nk = nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() });
+    const zusatz = {
+      qm: nk ? { wirksamkeitOffen: nk.wirksamkeitOffen.length, massnahmenUeberfaellig: nk.fristUeberschritten.length } : undefined,
+      koordination: ko.gelesen ? { aufgabenUeberfaellig: (ko.todos || []).filter((t) => istUeberfaellig(t)).length,
+        aufgabenBlockiert: (ko.todos || []).filter((t) => t && t.status === "blockiert").length } : undefined,
+    };
+    const { kacheln } = gfAbteilungsKontrolle({ ...((zahlen && zahlen.kachelDaten) || {}), ...zusatz }, null, null);
+    const kachel = kacheln.find((k) => k.rolle === ziel.rolle) || null;
+    return gfAbteilungWerkzeuge({ rolle: ziel.rolle, kachel,
+      todos: ko.gelesen ? ko.todos : null, ziele: ko.gelesen ? ko.ziele : null, berichte: ko.gelesen ? ko.berichte : null });
+  }, [zahlen, ko.gelesen, ko.todos, ko.ziele, ko.berichte, nkQ.data, ziel.rolle]);
+  return <GfAbteilungLeisteSicht w={w} gruppe={ziel.gruppe} oeffne={goto} istErreichbar={istErreichbar} />;
+}
