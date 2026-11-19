@@ -3385,6 +3385,36 @@
    "qui": "M6",
    "quoi": "Inscrire 21 migrations posées en SQL direct dans l historique (staging puis prod)",
    "controle": "CTRL dpl8 CONFORME ; carte 86513a4d83dd inchangée"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "design.klassen-existieren vert ; cand3b",
+   "type": "etape",
+   "note": "",
+   "id": "HF-TAG-SICHTBAR-3-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "tag-sichtbar-3 : classe .sx-ohne-uhrzeit définie (sortie de cand3 par ASM xjj4)",
+   "controle": "CTRL k2qa CONFORME"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "tout Projektierung en prod",
+   "type": "etape",
+   "note": "",
+   "id": "PROJEKTIERUNG-INVENTAIRE-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "Question propriétaire : tout Projektierung en prod ? Oui sauf eslint-central 951b07c84f (→ cand3b) ; 6 choix FA/Lf décidés par M6 → branche entscheid sous clé AUS",
+   "controle": "git cherry vs 53e82b8ab9 + Projektierung fadu"
   }
  ]
 }
