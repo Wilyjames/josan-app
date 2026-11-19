@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-19T04:44:33.321Z",
+ "erzeugtAm": "2026-11-19T05:40:36.774Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4832,
+  "ancresDansLeCode": 4833,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -2881,7 +2881,7 @@
    {
     "anker": "kraftstoff-freigabe-korrigieren",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 451
+    "zeile": 452
    },
    {
     "anker": "kraftstoff-lohnabzug-vorschlagen",
@@ -2926,7 +2926,7 @@
    {
     "anker": "kraftstoff-wieder-oeffnen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 448
+    "zeile": 449
    },
    {
     "anker": "kraftstoff-zuordnung-aufheben",
@@ -2946,92 +2946,92 @@
    {
     "anker": "kraftstoff.anfrage",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 283
+    "zeile": 284
    },
    {
     "anker": "kraftstoff.anfrage-geraetezeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 311
+    "zeile": 312
    },
    {
     "anker": "kraftstoff.anfrage-in-arbeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kraftstoff.anfrage-korrigiert",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 336
+    "zeile": 337
    },
    {
     "anker": "kraftstoff.anfrage-nachtraeglich",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 320
+    "zeile": 321
    },
    {
     "anker": "kraftstoff.anfrage-verlust-gemeldet",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 320
+    "zeile": 321
    },
    {
     "anker": "kraftstoff.anfrage-zurueckgezogen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 320
+    "zeile": 321
    },
    {
     "anker": "kraftstoff.anfrage.ablehnen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 545
+    "zeile": 546
    },
    {
     "anker": "kraftstoff.anfrage.annehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 542
+    "zeile": 543
    },
    {
     "anker": "kraftstoff.anfrage.fahrer-hinweis",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 520
+    "zeile": 521
    },
    {
     "anker": "kraftstoff.anfrage.fahrer-hinweis.grund",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 594
+    "zeile": 595
    },
    {
     "anker": "kraftstoff.anfrage.kein-fahrzeug",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 336
+    "zeile": 337
    },
    {
     "anker": "kraftstoff.anfrage.kein-fahrzeug.hinweis",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 548
+    "zeile": 549
    },
    {
     "anker": "kraftstoff.anfrage.mission",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 363
+    "zeile": 364
    },
    {
     "anker": "kraftstoff.anfrage.nachfassen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 502
+    "zeile": 503
    },
    {
     "anker": "kraftstoff.anfrage.nachfassen-verweigert",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 515
+    "zeile": 516
    },
    {
     "anker": "kraftstoff.anfrage.nachfassen-zone",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 498
+    "zeile": 499
    },
    {
     "anker": "kraftstoff.anfrage.nachgefasst",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 499
+    "zeile": 500
    },
    {
     "anker": "kraftstoff.anfrage.tag-absage",
@@ -3046,42 +3046,42 @@
    {
     "anker": "kraftstoff.anfrage.tage-vor-annehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 533
+    "zeile": 534
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 376
+    "zeile": 377
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 394
+    "zeile": 395
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 400
+    "zeile": 401
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.wahl",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 581
+    "zeile": 582
    },
    {
     "anker": "kraftstoff.anfragen-gruppe",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 835
+    "zeile": 836
    },
    {
     "anker": "kraftstoff.anfragen-ordnung",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 833
+    "zeile": 834
    },
    {
     "anker": "kraftstoff.anfragen.unterkunft-hinweise",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 774
+    "zeile": 775
    },
    {
     "anker": "kraftstoff.ar-ohne-datum",
@@ -3231,7 +3231,7 @@
    {
     "anker": "kraftstoff.fahrten-freigegeben",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 337
+    "zeile": 338
    },
    {
     "anker": "kraftstoff.ma-eingang",
@@ -3321,7 +3321,7 @@
    {
     "anker": "kraftstoff.prognose-vorab",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 791
+    "zeile": 792
    },
    {
     "anker": "kraftstoff.reiter-anfragen",
@@ -3376,7 +3376,7 @@
    {
     "anker": "kraftstoff.schicht-schon-freigegeben",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 336
+    "zeile": 337
    },
    {
     "anker": "kraftstoff.verbrauch",
@@ -18101,7 +18101,7 @@
    {
     "anker": "kraftstoff-freigabe-korrigieren",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 451
+    "zeile": 452
    },
    {
     "anker": "kraftstoff-lohnabzug-vorschlagen",
@@ -18156,7 +18156,7 @@
    {
     "anker": "kraftstoff-wieder-oeffnen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 448
+    "zeile": 449
    },
    {
     "anker": "kraftstoff-zuordnung-aufheben",
@@ -18176,92 +18176,92 @@
    {
     "anker": "kraftstoff.anfrage",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 283
+    "zeile": 284
    },
    {
     "anker": "kraftstoff.anfrage-geraetezeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 311
+    "zeile": 312
    },
    {
     "anker": "kraftstoff.anfrage-in-arbeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kraftstoff.anfrage-korrigiert",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 336
+    "zeile": 337
    },
    {
     "anker": "kraftstoff.anfrage-nachtraeglich",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 320
+    "zeile": 321
    },
    {
     "anker": "kraftstoff.anfrage-verlust-gemeldet",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 320
+    "zeile": 321
    },
    {
     "anker": "kraftstoff.anfrage-zurueckgezogen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 320
+    "zeile": 321
    },
    {
     "anker": "kraftstoff.anfrage.ablehnen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 545
+    "zeile": 546
    },
    {
     "anker": "kraftstoff.anfrage.annehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 542
+    "zeile": 543
    },
    {
     "anker": "kraftstoff.anfrage.fahrer-hinweis",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 520
+    "zeile": 521
    },
    {
     "anker": "kraftstoff.anfrage.fahrer-hinweis.grund",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 594
+    "zeile": 595
    },
    {
     "anker": "kraftstoff.anfrage.kein-fahrzeug",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 336
+    "zeile": 337
    },
    {
     "anker": "kraftstoff.anfrage.kein-fahrzeug.hinweis",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 548
+    "zeile": 549
    },
    {
     "anker": "kraftstoff.anfrage.mission",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 363
+    "zeile": 364
    },
    {
     "anker": "kraftstoff.anfrage.nachfassen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 502
+    "zeile": 503
    },
    {
     "anker": "kraftstoff.anfrage.nachfassen-verweigert",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 515
+    "zeile": 516
    },
    {
     "anker": "kraftstoff.anfrage.nachfassen-zone",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 498
+    "zeile": 499
    },
    {
     "anker": "kraftstoff.anfrage.nachgefasst",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 499
+    "zeile": 500
    },
    {
     "anker": "kraftstoff.anfrage.tag-absage",
@@ -18276,42 +18276,42 @@
    {
     "anker": "kraftstoff.anfrage.tage-vor-annehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 533
+    "zeile": 534
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 376
+    "zeile": 377
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 394
+    "zeile": 395
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 400
+    "zeile": 401
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.wahl",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 581
+    "zeile": 582
    },
    {
     "anker": "kraftstoff.anfragen-gruppe",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 835
+    "zeile": 836
    },
    {
     "anker": "kraftstoff.anfragen-ordnung",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 833
+    "zeile": 834
    },
    {
     "anker": "kraftstoff.anfragen.unterkunft-hinweise",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 774
+    "zeile": 775
    },
    {
     "anker": "kraftstoff.ar-ohne-datum",
@@ -18461,7 +18461,7 @@
    {
     "anker": "kraftstoff.fahrten-freigegeben",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 337
+    "zeile": 338
    },
    {
     "anker": "kraftstoff.leitstand",
@@ -18556,7 +18556,7 @@
    {
     "anker": "kraftstoff.prognose-vorab",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 791
+    "zeile": 792
    },
    {
     "anker": "kraftstoff.reiter-anfragen",
@@ -18611,7 +18611,7 @@
    {
     "anker": "kraftstoff.schicht-schon-freigegeben",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 336
+    "zeile": 337
    },
    {
     "anker": "kraftstoff.verbrauch",
@@ -37862,6 +37862,11 @@
   ],
   "ma:stunden": [
    {
+    "anker": "ma-stunden-buerotage",
+    "datei": "src/modules/maDesign2/stunden/Stunden.jsx",
+    "zeile": 309
+   },
+   {
     "anker": "ma-stunden-kopf",
     "datei": "src/legacy/App.jsx",
     "zeile": 21259
@@ -37884,7 +37889,7 @@
    {
     "anker": "ma-stunden-nachmelden-knopf",
     "datei": "src/modules/maDesign2/stunden/Stunden.jsx",
-    "zeile": 323
+    "zeile": 325
    },
    {
     "anker": "ma-stunden-reklamieren",
@@ -37894,17 +37899,17 @@
    {
     "anker": "ma-stunden-reklamieren-knopf",
     "datei": "src/modules/maDesign2/stunden/Stunden.jsx",
-    "zeile": 376
+    "zeile": 378
    },
    {
     "anker": "ma-stunden-tag-lesen",
     "datei": "src/modules/maDesign2/stunden/Stunden.jsx",
-    "zeile": 361
+    "zeile": 363
    },
    {
     "anker": "ma-stunden-urlaub",
     "datei": "src/modules/maDesign2/stunden/Stunden.jsx",
-    "zeile": 322
+    "zeile": 324
    },
    {
     "anker": "mitarbeiter-stunden",
