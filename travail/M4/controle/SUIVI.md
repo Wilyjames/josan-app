@@ -2979,3 +2979,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 14:05Z · istH-monatview-4 @15b21c5674 — À REPRENDRE : lauf4 ⑧ (DEF:n188 monateMitDaten hors App.jsx) + ⑬ (artefact ancres non régénéré), neufs vs base 33/33 ; tree/patch-id OK, 0 clé refusée
 - cmp K23 74640d126915 (homonym aus 13:17Z) IDENTIQUE ; K24 d66094598e4b (schreiben_eine_lesung aus 13:41Z) IDENTIQUE
 - vertrag-planung-2 : condition droit levée (M3 q1s5, ordre propriétaire 13:25Z)
+
+## 14:15Z · conf2-maid @5a39deea10 — CONFORME (migration 141500 ; contre-épreuve 4/5 rouges -> 5/5) ; AN attendu carte 1012 d64c3c2ca01a (depuis K24)
