@@ -58,11 +58,14 @@ export function zellen(zeile) {
 
 const KOPF_FUSS = [/^Eingangsdatum:/, /^Sicherungsplan Nr\. \S+.*zu Betra Nr\./, /^Seite \d+\b/, /^Fachautor:/, /^132\.0118V10 Sicherungsplan/, /^Gültig ab: \d\d\.\d\d\.\d{4}$/];
 
-function kopfLesen(seiten) {
+function kopfLesen(seiten, { erweitert = false } = {}) {
   const kopf = { nummer: null, betra: null, inKraft: null, ausserKraft: null, eingang: null, ausgabe: null };
   const erste = seiten[0] ? seiten[0].zeilen.map((z) => z.text) : [];
   for (const t of erste) {
     let m = t.match(/^Sicherungsplan Nr\.\s*(\S+)\s*(?:\|\s*)?zu Betra Nr\.\s*(.*)$/);
+    // Lecture élargie (19.11.2026) : un numéro de plan porte des chiffres ; « Sicherungsplan Nr.  |  zu Betra Nr. »
+    // (le document de prolongation 132.0118V18, numéro à la ligne suivante) n'en donne pas : le séparateur « | » n'est pas un numéro.
+    if (m && erweitert && !/\d/.test(m[1])) m = null;
     if (m) { kopf.nummer = m[1]; kopf.betra = m[2].trim() || null; }
     m = t.match(/^In Kraft ab\s*(\d\d\.\d\d\.\d{4}).*?(\d\d:\d\d)/);
     if (m) kopf.inKraft = { datum: m[1], uhrzeit: m[2] };
@@ -72,6 +75,13 @@ function kopfLesen(seiten) {
     if (m) kopf.eingang = m[1];
     if (/Version 2\.0/.test(t)) kopf.ausgabe = "2.0";
     else if (!kopf.ausgabe && /Gültig ab: 16\.01\.2023/.test(t)) kopf.ausgabe = "2023";
+  }
+  // Le document de prolongation (132.0118V18) : il n'est pas un Sicherungsplan ; il dit lequel il prolonge et jusqu'à quand.
+  if (erweitert && erste.some((t) => /^Dokument zur Verlängerung der Gültigkeitsdauer/i.test(t))) {
+    const nr = erste.map((t) => /^([A-Z]{2,3}\d{0,2}-\d{2}-\d{4,6})(\(\d+\))?$/.exec(t.trim())).find(Boolean);
+    const neu = erste.map((t) => /^Neu Außer Kraft ab\s*(\d\d\.\d\d\.\d{4})(?:.*?(\d\d:\d\d))?/.exec(t)).find(Boolean);
+    kopf.nummer = null;
+    kopf.verlaengerung = { plan: nr ? nr[1] : null, dokument: nr ? nr[0] : null, ausserKraft: neu ? { datum: neu[1], uhrzeit: neu[2] || null } : null };
   }
   return kopf;
 }
@@ -386,8 +396,9 @@ function texteLesen(zeilen) {
 export function siplaModell(seiten, wahl = {}) {
   const hinweise = [];
   const erweitert = Boolean(wahl && wahl.erweitert);
-  const kopf = kopfLesen(seiten);
+  const kopf = kopfLesen(seiten, { erweitert });
   if (!kopf.nummer) hinweise.push({ code: "kein_sicherungsplan" });
+  if (kopf.verlaengerung) hinweise.push({ code: "sipla_verlaengerung", plan: kopf.verlaengerung.plan, bis: kopf.verlaengerung.ausserKraft ? kopf.verlaengerung.ausserKraft.datum : null });
   if (kopf.nummer && !kopf.ausgabe) hinweise.push({ code: "ausgabe_unbekannt" });
 
   // Le formulaire s'arrête à la première page d'annexe.

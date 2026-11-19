@@ -105,6 +105,10 @@ function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, fi
   const bahnhof = bahnhofVon(betra);
   const nummer = sauber(betra && betra.nummer);
   const zwei = gleise.length === 2;
+  // Le Formbogen 819.1305 : la VzG-Strecke et le lieu (« FUR-FBUD ») ; le numéro de la demande de Betra va en 1.7.
+  const fb = (betra && betra.formbogen) || null;
+  const ortFb = fb ? sauber([fb.strecke, fb.verortung].filter(Boolean).join(" ")) : "";
+  const weitereFb = fb && fb.antrag ? `Formbogen 819.1305, Betra-Antrags-Nr. ${fb.antrag}` : "";
   return {
     inKraft: anfang ? v(`${anfang} um 00:00`) : e(), ausserKraft: ende ? v(`${ende} um 00:00`) : e(),
     betra: nummer ? b(nummer) : e(),
@@ -113,7 +117,7 @@ function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, fi
     arbeiten: v(LF1_ARBEITEN),
     ort: bahnhof ? b("Bahnhof") : e(),
     nebenDemGleis: v("Nein"),
-    betriebsstelle: bahnhof ? b(bahnhof) : e(),
+    betriebsstelle: bahnhof ? b(bahnhof) : ortFb ? b(ortFb) : e(),
     gleis: gleise.length ? b(gleise.join(", ")) : e(),
     kmVon: kms.length ? b(km3(Math.min(...kms))) : e(), kmBis: kms.length ? b(km3(Math.max(...kms))) : e(),
     artArbeitsstelle: v(LF1_ART),
@@ -122,11 +126,12 @@ function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, fi
     // Deux voies (une Langsamfahrstelle par sens) : les signaux se posent sur l'une et l'autre, tour à tour.
     breiteLinksGleis: zwei ? v("Feldseite") : e(), breiteLinksM: v("1,50"),
     arbeitsgleis: zwei ? b(`${gleise[0]} & ${gleise[1]} im Wechsel`) : gleise.length === 1 ? b(gleise[0]) : e(),
-    breiteRechtsGleis: zwei ? b(`${gleise[1]} & ${gleise[0]} im Wechsel`) : v("Feldseite"), breiteRechtsM: v("1,50"),
+    // Une seule voie : en pleine voie, la Feldseite est à droite (plans de la maison) ; dans une gare, les deux voisins se saisissent.
+    breiteRechtsGleis: zwei ? b(`${gleise[1]} & ${gleise[0]} im Wechsel`) : bahnhof ? e() : v("Feldseite"), breiteRechtsM: v("1,50"),
     raeumzeit: v("gesperrt"), ausdehnung: v("Nein"),
     mitWarnanlage: v(NZ), ohneWarnanlage: v(NZ), entfaltung: v(NZ), seitenlaeufer: v(NZ),
     zugang: v(FA1_ZUGANG),
-    weitere: nummer ? b(nummer) : v(NZ),
+    weitere: nummer ? b(nummer) : weitereFb ? b(weitereFb) : v(NZ),
     absperrposten: v("Nein"), weitereUnternehmen: v(NZ), nachunternehmen: v("Keine eingesetzten Nachunternehmen / Gewerke"),
     sperrpausen: v(NZ), atwsKetten: v("Nein"),
     anlagen: v("Skizze zu 1.3 und 1.6, Lageplan"),
@@ -211,4 +216,21 @@ export function lfAbschnitt1Text(a1) {
 export function istLfAufAbbau(modell) {
   const a1 = ((modell && modell.abschnitte1) || []).filter((a) => a && sauber(a.arbeiten) !== "");
   return a1.length > 0 && a1.every((a) => /\bauf\b[\s-]*(?:(?:und|u\.|\/|&|,)\s*)?-?\s*abbau/i.test(a.arbeiten) && /\blf\b[\s-]*signal/i.test(a.arbeiten));
+}
+
+/**
+ * Ce que l'outil Lf dit après la lecture d'un document (betraPdfLesen avec la lecture élargie).
+ * @returns {{satz:string, uebernehmen:boolean}}  `uebernehmen` : faux quand le document n'est pas une source des signaux
+ */
+export function lfLeseMeldung(r) {
+  const codes = ((r && r.hinweise) || []).map((h) => h && h.code);
+  if (codes.includes("betra_ist_sicherungsplan")) return { satz: "Dieses Dokument ist ein Sicherungsplan, keine Betra. Bitte die Betra oder den Formbogen der Langsamfahrstellen wählen.", uebernehmen: false };
+  if (r && r.art === "lf_formbogen") {
+    return { satz: codes.includes("lf_formbogen_zeitraum_offen")
+      ? "Formbogen gelesen, aber ohne lesbaren Zeitraum. Dauer, Gültigkeit und die Punkte bitte von Hand eintragen."
+      : "Formbogen gelesen: Zeitraum, Strecke und Ort sind übernommen. Die Standorte der Lf-Signale stehen nur in seiner Lageplanskizze: die Punkte bitte von Hand eintragen.", uebernehmen: true };
+  }
+  const n = ((r && r.betra && r.betra.langsamfahrstellen) || []).reduce((s, l) => s + ((l && l.signale) || []).length, 0);
+  if (n > 0) return { satz: `Lf-Signale aus der Betra gelesen: ${n}. Bitte jede Angabe prüfen.`, uebernehmen: true };
+  return { satz: "In diesem Dokument wurden keine Standorte von Lf-Signalen erkannt. Die Punkte sind von Hand einzutragen.", uebernehmen: true };
 }

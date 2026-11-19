@@ -144,3 +144,36 @@ export function lfSignalPunkte(betra) {
   }
   return [...punkte.values()].sort((a, b) => a.km - b.km);
 }
+
+/**
+ * Le Formbogen 819.1305 « Planung und Errichtung vorübergehender Langsamfahrstellen mit Lf-Signalen » (DB InfraGO).
+ * Ses valeurs sont des CHAMPS du PDF, pas du texte : betraLesen.js les lit (pdf.js, getAnnotations) et les passe ici
+ * par leur nom. Il porte la période, la VzG-Strecke, le lieu, la vitesse, la Kennziffer et le numéro de la demande de
+ * Betra ; les emplacements des signaux sont dans son Lageplan, une pièce à part : ils restent à saisir.
+ * @param {Record<string,string>} felder  nom du champ → valeur
+ * @returns {null|{betra:object, hinweise:Array<{code:string}>}}  null : ce n'est pas ce Formbogen
+ */
+export function lfFormbogenAusFeldern(felder) {
+  const f = felder && typeof felder === "object" ? felder : {};
+  const wert = (name) => String(f[name] ?? "").replace(/\s+/g, " ").trim();
+  if (!wert("Lfst-Bestehenszeitraum_Datum_Beginn") && !wert("Verortung der vorübergehenden Lfst")) return null;
+  const tag = (t) => { const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t); return m ? isoTag(m[1], m[2], m[3]) : null; };
+  const von = tag(wert("Lfst-Bestehenszeitraum_Datum_Beginn")); const bis = tag(wert("Lfst-Bestehenszeitraum_Datum_Ende"));
+  const gut = von && bis && von <= bis;
+  const zahlOder = (t) => (/^\d{1,3}$/.test(t) ? Number(t) : null);
+  const antrag = /Antrags/i.test(wert("-[Antrags-]Nr._Auswahl")) || !wert("-[Antrags-]Nr._Auswahl") ? wert("Betra-[Antrags-]Nummer") : "";
+  const nummer = antrag ? "" : wert("Betra-[Antrags-]Nummer");
+  const formbogen = {
+    ...(antrag ? { antrag } : {}), ...(wert("VzG-Strecke") ? { strecke: wert("VzG-Strecke") } : {}),
+    ...(wert("Verortung der vorübergehenden Lfst") ? { verortung: wert("Verortung der vorübergehenden Lfst") } : {}),
+    ...(zahlOder(wert("Geschwindigkeit der Lfst")) != null ? { vKmh: zahlOder(wert("Geschwindigkeit der Lfst")) } : {}),
+    ...(zahlOder(wert("Signal-Lf-1-Kennziffer")) != null ? { kennziffer: zahlOder(wert("Signal-Lf-1-Kennziffer")) } : {}),
+  };
+  const betra = {
+    nummer: nummer || null, sperrungen: [], gleise: [], langsamfahrstellen: [], formbogen,
+    ...(gut ? { gueltigVon: von, gueltigVonZeit: uhr(wert("Lfst-Bestehenszeitraum_Uhrzeit_Beginn")), gueltigBis: bis, gueltigBisZeit: uhr(wert("Lfst-Bestehenszeitraum_Uhrzeit_Ende")) } : {}),
+  };
+  const hinweise = [{ code: "lf_formbogen_ohne_standorte" }];
+  if (!gut) hinweise.push({ code: "lf_formbogen_zeitraum_offen" });
+  return { betra, hinweise };
+}

@@ -20,6 +20,7 @@ import { gestricheneMarkieren, glyphenUndStriche, teileBereinigen } from "./pdfS
 import { zeilenBilden } from "./siplaLesen.js";
 import { betraLeer, isoDatum, uhrzeit } from "./betra.js";
 import { betraDbLesen, istDbBetra } from "./betraLesenDb.js";
+import { lfFormbogenAusFeldern } from "./betraLfLesen.js";
 
 const DATUM = "(\\d{1,2}\\.\\d{1,2}\\.\\d{4})";
 const ZEIT = "(?:[,\\s]*(?:um\\s*)?(\\d{1,2}[:.]\\d\\d)\\s*Uhr)?";
@@ -169,6 +170,15 @@ export async function betraPdfLesen(pdfjs, bytes, { worker = null, lfErweitert =
 }
 
 async function betraSeitenLesen(pdfjs, doc, { lfErweitert = false } = {}) {
+  // Lecture élargie (clé projektierung:lf_abschnitt1) : le Formbogen 819.1305 porte ses valeurs dans des CHAMPS.
+  if (lfErweitert) {
+    const felder = {};
+    try {
+      for (const a of await (await doc.getPage(1)).getAnnotations()) if (a && a.fieldName && a.fieldValue != null && typeof a.fieldValue !== "object") felder[a.fieldName] = String(a.fieldValue);
+    } catch { /* pas de champs : une Betra ordinaire */ }
+    const fb = lfFormbogenAusFeldern(felder);
+    if (fb) return { art: "lf_formbogen", betra: { ...betraLeer(), ...fb.betra }, offen: ["langsamfahrstellen"], unklar: [], hinweise: fb.hinweise, erkannt: Object.keys(fb.betra.formbogen).length, seiten: doc.numPages };
+  }
   const zeilen = [];
   // Le texte barré (Berichtigung) : retiré caractère par caractère, d'après les traits dessinés (pdfStriche.js).
   const gestrichen = { entfernt: 0, stellen: 0, unsicher: 0 };

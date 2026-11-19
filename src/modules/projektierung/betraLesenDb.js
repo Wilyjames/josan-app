@@ -81,7 +81,9 @@ export function istDbBetra(zeilen) {
  *   `betra` : seulement ce qui a été lu (pas de nummer : betraLesen.js le lit pour tous les formats).
  */
 export function betraDbLesen(roh, { gestrichen = null, lfErweitert = false } = {}) {
-  const zeilen = roh.filter((z) => !RE_FUSS.test(z) && !RE_STRICH.test(z));
+  // Lecture élargie : « In Kraft ab So., 19.07.2026, 20:00 Uhr » — le jour de semaine écrit DEVANT la date se retire.
+  const ohneTag = (z) => (lfErweitert && /^(?:In|Au(?:ß|ss)er)\s+Kraft ab\b/i.test(z) ? z.replace(/\bab\s+(?:Mo|Di|Mi|Do|Fr|Sa|So)\.?,?\s+(?=\d{1,2}\.\d{1,2}\.)/i, "ab ") : z);
+  const zeilen = roh.filter((z) => !RE_FUSS.test(z) && !RE_STRICH.test(z)).map(ohneTag);
   const betra = { sperrungen: [], langsamfahrstellen: [] };
   const hinweise = []; const unklar = [];
   let erkannt = 0;

@@ -74,6 +74,8 @@ export const BETRA_TEXT = Object.freeze({
   la_kennziffer_passt_nicht: (h) => `${h.signal || "Lf-Signal"}: die Kennziffer ${m(h.kennziffer)} passt nicht zur Geschwindigkeit ${m(h.vKmh)} km/h der Langsamfahrstelle.`,
   betra_nichts_erkannt: "Im Dokument wurde nichts sicher erkannt, die Angaben sind von Hand einzutragen.",
   lf_signal_ohne_km: (h) => `Abschnitt ${h.rubrik || "—"} der Betra: ein Lf-Signal ohne lesbaren Kilometer wurde nicht übernommen${h.text ? ` („${h.text}“)` : ""}.`,
+  lf_formbogen_ohne_standorte: "Formbogen für vorübergehende Langsamfahrstellen gelesen: Zeitraum, Strecke und Ort sind übernommen. Die Standorte der Lf-Signale stehen nur in seiner Lageplanskizze: die Punkte bitte von Hand eintragen.",
+  lf_formbogen_zeitraum_offen: "Im Formbogen ist der Zeitraum der Langsamfahrstellen nicht lesbar: Dauer und Gültigkeit bitte von Hand eintragen.",
   lf_signal_ohne_la: (h) => `Abschnitt ${h.rubrik || "—"} der Betra: ein Lf-Signal steht vor jeder Langsamfahrstelle und wurde nicht übernommen${h.text ? ` („${h.text}“)` : ""}.`,
 });
 
