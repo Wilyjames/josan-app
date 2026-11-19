@@ -44,7 +44,7 @@ async function laden({ schalter = null } = {}) {
     addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; }, location: { search: "", hostname: "localhost" },
     storage: {
       kontoId() { return null; },
-      async get(key) { kvGets.push(key); return null; },
+      async get(key) { kvGets.push(key); return null; }, async kopf() { return { version: null, am: null, da: false }; },   // P122 v2 (19.11) : la tête de la copie KV (ici absente, comme sa lecture)
       async set() { return { version: 1 }; },
       subscribe() { return () => {}; },
     },
