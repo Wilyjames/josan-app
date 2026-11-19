@@ -13922,7 +13922,7 @@ function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lo
           <button className="btn-prim lohn-up" onClick={up}>{tt("Hochladen")}</button>
         </div>}
       </div></Sec>
-    <Sec n="≡" t={`Abgelegte Abrechnungen (${lohn.length})`}>
+    <Sec n="≡" t={`Abgelegte Abrechnungen (${abrechnungenGruppenAn()?lohn.filter(Boolean).length:lohn.length})`}>
       {abrGruppen.length?abrGruppen.map(([name,list])=>(
         <div key={name} className="dayblk"><div className="dayname">{kopfName(name,list)}</div>
           {list.sort((a,b)=>b.monat.localeCompare(a.monat)).map(l=>(
