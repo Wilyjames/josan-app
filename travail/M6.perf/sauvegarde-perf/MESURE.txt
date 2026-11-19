@@ -1,4 +1,4 @@
-photo 1 Mo ×3 · AUS · mesures 15311 15311 15312 15313 15312 ms · médiane 15312 ms
-photo 1 Mo ×3 · EIN · mesures 309 304 304 303 303 ms · médiane 304 ms
-photo 5 Mo ×3 · AUS · mesures 30005 30006 30004 30005 30005 ms · médiane 30005 ms
-photo 5 Mo ×3 · EIN · mesures 320 314 313 313 316 ms · médiane 314 ms
+photos 0.25 Mo ×3 · AUS · mesures 4804 4804 4803 4805 4805 ms · médiane 4804 ms
+photos 0.25 Mo ×3 · EIN · mesures 305 304 302 303 302 ms · médiane 303 ms
+photos 1 Mo ×3 · AUS · mesures 15309 15311 15313 15310 15309 ms · médiane 15310 ms
+photos 1 Mo ×3 · EIN · mesures 303 308 304 303 303 ms · médiane 303 ms

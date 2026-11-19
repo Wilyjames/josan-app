@@ -1,0 +1,96 @@
+{
+ "couloir": "PERF",
+ "item": "(non nommé)",
+ "base": "e27d61b29588b05ff50d557f04a575dd3a80d9c7",
+ "befunde": [
+  {
+   "nr": 1,
+   "name": "la base est un ancêtre de la branche",
+   "stand": "PASSE",
+   "text": "e27d61b295 → 1b7befc725"
+  },
+  {
+   "nr": 3,
+   "name": "aucun fichier à jeton, aucune migration, jamais echtzeitKarte.js",
+   "stand": "PASSE",
+   "text": "4 fichier(s) touché(s), aucun interdit"
+  },
+  {
+   "nr": 2,
+   "name": "les fichiers touchés sont dans le couloir",
+   "stand": "REFUS",
+   "text": "src/lib/perf/sicherungKopf.js (hors couloir PERF) · EXCEPTION ACCORDÉE pour src/modules/diagnose/components/DiagnoseView.jsx — raison donnée : « l'écran Datensicherung est le lieu du coût (lecture de 3 photos entières à l'ouverture) ; 5 lignes remplacées en place, AUS inchangé »"
+  },
+  {
+   "nr": 4,
+   "name": "le build passe",
+   "stand": "PASSE",
+   "text": "npm run build : 0"
+  },
+  {
+   "nr": 5,
+   "name": "les bancs de l'item et de leurs importeurs sont verts, sous le piège",
+   "stand": "PASSE",
+   "text": "26 fichier(s) sous le piège · dist préparé par la porte (SONDES_DIST) — Tests  377 passed | 1 skipped (378)",
+   "bancs": [
+    "src/__tests__/t45-sauvegarde-perf-1119",
+    "src/__tests__/t45-sauvegarde-perf-1119/t45-sicherung-nur-kopf.test.js",
+    "src/__tests__/agenten-r26-werksreset-und-ueberleben.test.js",
+    "src/__tests__/audit2-perf/p2-keine-fassaden-chunks.test.js",
+    "src/__tests__/ext-domaenen/e-notifv2-kvaus.test.js",
+    "src/__tests__/h2bis/h2bis-6-warteschlange-diagnose.test.js",
+    "src/__tests__/h3-module/h3-backup-zweite-bestaetigung.test.js",
+    "src/__tests__/h3-module/h3-werksreset-tous-les-magasins-mixtes.test.js",
+    "src/__tests__/k3-diag-backfill-tables.test.js",
+    "src/__tests__/lauf4/anc-decision-a-racines.test.js",
+    "src/__tests__/lauf4/anc-pose-diagnose.test.js",
+    "src/__tests__/lauf4/register-tafel.test.js",
+    "src/__tests__/mod-diagnose-demo-1111/lupe-und-zahlen-am-rand.test.jsx",
+    "src/__tests__/n172-der-zaehler-verschwieg-das-rote.test.js",
+    "src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx",
+    "src/__tests__/perf-0511/diagnose-tafel-gemerkt.test.js",
+    "src/__tests__/rev-diagnose-demo-1111/r5-f05-hilfen.test.js",
+    "src/__tests__/sim5-qm-nachfassen-der-knopf-der-erinnert-ohne-zu-entscheiden.test.js",
+    "src/__tests__/styles-zitate-verankert.test.js",
+    "src/__tests__/t44-k2/k2-diagnose-zeigt-nicht-gelesene.test.jsx",
+    "src/__tests__/w4/r35-q4-qm-nur-lesend-pglite.test.jsx",
+    "src/__tests__/w4/rollen-16-pglite.test.js",
+    "src/__tests__/w4/w4-diagnose-sicherung-nur-admin.test.jsx",
+    "src/__tests__/wortlaut-334-backfill-in-phasen-und-waisen.test.js",
+    "src/__tests__/wortlaut-442-scroll-ueberall.test.js",
+    "src/__tests__/zeile-b/lies-zeile-pglite.test.js"
+   ]
+  },
+  {
+   "nr": 6,
+   "name": "lint : aucune erreur neuve",
+   "stand": "PASSE",
+   "text": "erreurs sur les fichiers touchés — base 0, branche 0"
+  },
+  {
+   "nr": 7,
+   "name": "tout nouveau comportement a sa clé AUS, déclarée",
+   "stand": "PASSE",
+   "text": "clé(s) déclarée(s) : perf:sicherung_nur_kopf_1119 (client : fiche seule)"
+  },
+  {
+   "nr": 8,
+   "name": "refus du propriétaire, secrets, identifiants de modèle, paie = 0",
+   "stand": "PASSE",
+   "text": "0 trouvé sur 207 ligne(s) ajoutée(s) — aucun fichier --woerter : les NOMS DE PERSONNE ne sont pas cherchés (seules des formes le sont)"
+  },
+  {
+   "nr": 9,
+   "name": "messages de commit : ni attribution, ni nom de modèle",
+   "stand": "PASSE",
+   "text": "3 message(s) de commit lu(s), rien d'interdit"
+  },
+  {
+   "nr": 10,
+   "name": "rien hors du train : migration et item au registre",
+   "stand": "NE SAIT PAS",
+   "text": "aucun --registre <TRAIN-N.txt> donné : la porte NE PEUT PAS dire si l'item et les migrations sont du train. Donne-le."
+  }
+ ],
+ "verdikt": "REFUS"
+}

@@ -1,26 +1,8 @@
-     × ① EIN : mêmes repères à l'écran, < 1 Ko transporté au lieu de la maison 1134ms
-     × ② AUS : les lecteurs d'avant, aucune tête demandée 1ms
-     × ③ le clic relit la photo entière : le geste reçoit la même photo qu'avant 1ms
-     × ④ « je ne sais pas » : la photo entière, comme avant 1ms
-     × ④b aucune photo : null sous EIN comme sous AUS 1ms
-     × ⑤ l'écran : AUS appelle les lecteurs d'avant, EIN les têtes, et le clic relit la photo 6ms
+     × ① EIN : mêmes repères à l'écran, < 1 Ko transporté au lieu de la maison 1561ms
+     × ② AUS : les lecteurs d'avant, aucune tête demandée 4ms
+     × ③ le clic relit la photo entière : le geste reçoit la même photo qu'avant 3ms
+     × ④ « je ne sais pas » (lecture de tête tombée, ou autre magasin) : la photo entière, comme avant 2ms
+     × ④b aucune photo : null sous EIN comme sous AUS 2ms
+     × ⑤ l'écran : AUS appelle les lecteurs d'avant, EIN les têtes, et le clic relit la photo 2ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
-+         ? `✓ ${n} ${tt("zurückgezogen")}`
-+       // l'écran ne dit « ✓ » que pour « fertig ».
-+       toast && toast("✓ " + tt("Backfill abgeschlossen"));
-+         if (!r.geaendert) toast && toast("✓ " + tt("Alle Konten haben bereits eine v2-Rolle"));
-+         toast && toast("✓ " + r.geaendert + " " + tt("Konten aktualisiert — neu anmelden oder ~1 h bis Token-Refresh"));
-+       toast && toast("✓ " + tt("Gespeichert — gilt beim nächsten Laden"));
-+       toast && toast("✓ " + tt("Abgleich ausgeführt"));
-+     try { const bk = await backupHerunterladen({ wer: adminName() }); toast && toast("✓ " + tt("Backup erstellt") + " (" + bk.schluessel + " " + tt("Einträge") + ")");
-+       // du périmètre — sous un « ✓ Wiederhergestellt ». Les chemins de retour
-+         toast && toast("✓ " + tt("Wiederhergestellt") + " (" + r.geschrieben + " " + tt("Einträge") + ", " + r.wochen + " " + tt("Wochen") + ") — " + tt("App wird neu geladen …"));
-+       toast && toast("✓ " + tt("Wiederherstellung rückgängig gemacht") + " (" + r.geschrieben + " " + tt("Einträge") + ") — " + tt("App wird neu geladen …"));
-+       toast && toast("✓ " + tt("Stand vor der Zurücksetzung wiederhergestellt — App wird neu geladen …"));
-+       toast && toast("✓ " + tt("Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …")
-+       toast && toast(`✓ ${r.namen.length} ${tt("verwaiste Baustellen vollständig bereinigt")} · ${r.kaesten} ${tt("Planungskästen")}`);
       Tests  6 failed (6)
-+       text: tt("Alle Bewegungsdaten werden gelöscht — echte Eingaben genauso wie Tests (Plan, Bestätigungen, LN, Belege, Chats, Protokolle)."),   // M1.ba-08 (Audit K4 30 #7) : « Test-Eingaben » taisait que les données RÉELLES partent aussi
-+             {bfErgebnis.status === "fertig" ? "✓" : "⚠ " + bfErgebnis.status} {tt(bfErgebnis.meldung || "")}{bfErgebnis.stats ? " · " + Object.entries(bfErgebnis.stats).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ") : ""}</div>}
-+                 onClick={() => rfSetzen(d, "kv")}>{wirksameLesequelle(rfMap, d) === "kv" ? "✓ " : ""}{tt("KV")}</button>
-+                 onClick={() => rfSetzen(d, "tables")}>{wirksameLesequelle(rfMap, d) === "tables" ? "✓ " : ""}{tt("Tables")}</button><span className="dg-mono-z leise" data-testid={"dg-lesequelle-" + d}>{wirksameLesequelle(rfMap, d) === "dual" ? "✓ dual · " : ""}{tt(lesequelleHinweis(rfMap, d))}</span>{/* M1.ba-08 (30 #2) : ce qui VAUT, même sans valeur posée */}
