@@ -3415,6 +3415,21 @@
    "qui": "M6",
    "quoi": "Question propriétaire : tout Projektierung en prod ? Oui sauf eslint-central 951b07c84f (→ cand3b) ; 6 choix FA/Lf décidés par M6 → branche entscheid sous clé AUS",
    "controle": "git cherry vs 53e82b8ab9 + Projektierung fadu"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "prod index cand3b, 4 clés AN après R9",
+   "type": "etape",
+   "note": "",
+   "id": "HF-CAND3B-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "cand3b @f406d4fdea (schicht-schutz, conf2-maid, vertrag-planung-3 + 142000, tag-sichtbar-3) : staging 18:50Z, R9 en cours, puis prod + migration 142000 + 4 clés",
+   "controle": "CTRL 8yf8 cand3 CONFORME TÊTE ; cand3b uso7 attendu"
   }
  ]
 }
