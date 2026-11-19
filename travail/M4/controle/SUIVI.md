@@ -3000,3 +3000,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 16:18Z · tag-sichtbar-2 @1a6ef04a5f — CONFORME (delta = import fusionné ; b4 ⑫ vert) ; cmp K26 bc99e04c6562 (eine_lesung an 15:30Z, ordre propriétaire) IDENTIQUE ; cartes AN depuis K26 : chat 86513a4d83dd, schutz d3a4cc6f7c7f, tag f99f2dc872c9, vertrag 199f5c5343da
 
 ## 16:19Z · POSE cand2 @53e82b8ab9 — CONFORME aux conditions : R9 komma au journal, staging = index-CDOlRe1V.js, prod idem + 5, chat AN -> 86513a4d83dd
+- 16:27Z · cand2 @53e82b8ab9 EN PROD 16:20:53Z (CDOlRe1V = build CTRL), conditions 1jrm tenues (R9 komma au journal, staging re-servi 16:20:46Z, +5 16:26Z propre, carte K26 tenue) ; ui:chat_avatar_proportion_1119 AN 16:27:00Z : cmp K27 1013 86513a4d83dd IDENTIQUE. 140000 : inscription historique promise à la pose cand3.
