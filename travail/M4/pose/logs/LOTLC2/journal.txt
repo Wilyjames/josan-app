@@ -1,0 +1,6 @@
+LOTLC2 — migrations de lohn-cand2 posées avant le code (M6, SQL direct, autorisation propriétaire).
+03:47:12Z staging 20261118160000_lohn_monat_zu_antraege.sql md5 beef9a1de4b8 rc=0 []
+03:47:16Z production 20261118160000_lohn_monat_zu_antraege.sql md5 beef9a1de4b8 rc=0 []
+Contrôles : functiondef lohn_monat_antraege_garde 3c983a2e prod = staging ; trg_19z_lohn_monat_antraege présent (WHEN state:antraege) ; lohn_monat_zu_antraege_an() = false (clé AUS → garde inerte). Carte 994 31e8 IDENTIQUE ; err24 0.
+Fichier = 8387322110 (v3 jugée CTRL snca, OUI M3 f41a/lfxw) = asm lohn-cand2 (beef9a1de4b8).
+150300 (MAID, 0a3ea6632b86) : NON posée, attend le OUI M3.paie sur c0175c4f1f (80zz).
