@@ -22,6 +22,8 @@ async function anmelden(p) {
   } else {
     if (!process.env.R9_EMAIL || !process.env.R9_PW) throw new Error("R9_EMAIL und R9_PW fehlen");
     await p.goto(BASIS + "/", { waitUntil: "domcontentloaded" });
+    // L'écran de connexion a deux onglets (« Mitarbeiter », « Disposition ») : un compte de la Disposition choisit le sien d'abord (relevé par M6 au staging, 19.11.2026).
+    await p.getByText("Disposition", { exact: true }).first().click({ timeout: 60000 }).catch(() => {}); await p.waitForTimeout(500);
     await p.locator('input[type="email"]').first().fill(process.env.R9_EMAIL, { timeout: 60000 });
     await p.locator('input[type="password"]').first().fill(process.env.R9_PW);
     await p.locator('button[type="submit"]').first().click();
