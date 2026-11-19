@@ -3012,3 +3012,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - ÉCART CTRL n°4 : 4i3y (-2) faux, design.*.test.js non lancés ; vérif design.* 109/109 sur prod 53e8, 8f54, 35d4, 5a39. RÈGLE : design = src/__tests__/design* (dirs + fichiers) + p0.design-*.
 
 ## 18:54Z · cand3 @6a22866406 — CONFORME TÊTE (union = insertions pures, reconstruite à l'identique ; renum pur ; m02 1 ligne ; refusion tree a9920d85e1 ; kontrollen 0 ; build DZIhRAk3, base CDOlRe1V ; bancs verts hors hérités). Cartes depuis K27 : schutz 3bb1ec13b1dc, +vertrag 4defdb71efb3 (vertrag seul 7992b548fe1a)
+
+## 19:03Z · cand3b @f406d4fdea — CONFORME TÊTE (merge tag-sichtbar-3 = merge-tree ; kontrollen 0 ; build CyImPxx5 = staging ; bancs verts hors hérités) ; carte chaîne schutz→vertrag→tag : 3bb1ec13b1dc → 4defdb71efb3 → 14fa73a20f15
