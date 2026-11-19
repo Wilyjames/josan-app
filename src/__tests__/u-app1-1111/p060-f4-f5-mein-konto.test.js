@@ -12,6 +12,7 @@ import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 ·
 // clé est injectée ÉTEINTE, donc le corps mesuré est exactement celui d'avant
 // (`kNeu` vaut `kBasis`). `startWahlSetzen` est la VRAIE fonction du module :
 // si le code se mettait à écrire la coche sans sa clé, ce banc tomberait.
+import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : harnais complété — les trois noms neufs de saveInfo, clé ÉTEINTE (nameLeerUrteil lit la carte, AUS au banc). Aucune assertion touchée.
 // `stableJson` d'App.jsx, lu dans le fichier (l'importer monterait toute l'app).
 const sj = APP.findIndex((l) => l.startsWith("export const stableJson=(v)=>{"));
 const sjEnde = APP.findIndex((l, k) => k > sj && l === "};");
@@ -22,6 +23,7 @@ function saveInfo({ name = "Erfunden Eins", tel = "+49 170 000000", geb = "1990-
   const quelle = APP.slice(i, i + 3).join("\n");
   const toasts = [], schreib = [];
   const f = ausfuehren(`${quelle}\nreturn saveInfo;`, {
+    nameLeerUrteil, setKNameHinweis: () => {}, nameRef: { current: null }, 
     em: "x@example.invalid", normTel, toast: (t, k) => toasts.push([t, k || "ok"]), tt: (s) => s, pName: name, pTel: tel, pGeb: geb,
     dispoProfiles: profile, account: { email: "x@example.invalid" }, drole: "einsatzleiter", stableJson,
     setDispoProfiles: (v) => { schreib.push(v); return antwort; },

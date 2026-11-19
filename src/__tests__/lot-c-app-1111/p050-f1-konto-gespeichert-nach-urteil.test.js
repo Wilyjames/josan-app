@@ -14,6 +14,7 @@ import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 ·
 // donc le corps mesuré est exactement celui d'avant (`kNeu` vaut `kBasis`).
 // `startWahlSetzen` est la VRAIE fonction du module : si le code se mettait à
 // écrire la coche sans sa clé, ce banc tomberait.
+import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : harnais complété — les trois noms neufs de saveInfo, clé ÉTEINTE (nameLeerUrteil lit la carte, AUS au banc). Aucune assertion touchée.
 
 const code = block("const saveInfo=()=>{if(!em){", 'toast&&toast(tt("Gespeichert"));');
 const STABLE = block("export const stableJson=(v)=>{", "try{return JSON.stringify(norm(v));}").replace("export const ", "const ") + "\n};";
@@ -21,7 +22,7 @@ const stableJson = ausfuehren(`${STABLE}\nreturn stableJson;`, {});
 const sauber = code.slice(0, code.lastIndexOf("};") + 2);
 async function saveInfo({ urteil, pTel = "0171 1234567", ohneSetter = false, profile = null }) {
   const toasts = []; const geschrieben = [];
-  const fn = ausfuehren(`${sauber}\nreturn saveInfo;`, { em: "konto@beispiel.invalid", toast: (t, k) => toasts.push([t, k]), tt: (x) => x, normTel, stableJson, pTel, pName: " Test Konto ", pGeb: "", drole: "qm",
+  const fn = ausfuehren(`${sauber}\nreturn saveInfo;`, { nameLeerUrteil, setKNameHinweis: () => {}, nameRef: { current: null }, em: "konto@beispiel.invalid", toast: (t, k) => toasts.push([t, k]), tt: (x) => x, normTel, stableJson, pTel, pName: " Test Konto ", pGeb: "", drole: "qm",
     account: { email: "konto@beispiel.invalid" }, dispoProfiles: profile || { "konto@beispiel.invalid": { tel: "0171 1234567", alt: 1 } },
     setDispoProfiles: ohneSetter ? null : (v) => { geschrieben.push(v); return urteil; },
     qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false });   // T44 · 41 P47b : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
