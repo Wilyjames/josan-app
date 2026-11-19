@@ -1472,3 +1472,8 @@ Suite obligatoire : lot SERVEUR Sakra (projection/RLS) au train suivant ; 1re vu
 
 ## 2026-11-18 13:08:26Z — ALERTE confidentialité : state:zeitbefunde lisible en entier par tout compte MA
 Constat LOHN (banc + lecture prod) : app_state_eigen_lesen sert la spec entière de state:zeitbefunde à une session MA (part « ma » absente) → textes, motifs, noms, commentaires de tous les collègues lisibles (cents seuls retirés). M6 : hotfix haute priorité (entrée « ohne » zeitbefund.select, clé neuve lohn:sakra_zeitbefunde_server_1118 AUS), après la garde mois clos. Option L 8 « ma » (MA ne lit que ses entrées) écartée pour l'instant : couperait la vue d'équipe du Sakra.
+
+## 2026-11-19 21:45Z — ORDRE ÉCRIT : droit neuf sonder.gf_abteilung_steuerung (T45.5)
+Question de M6 (20:00Z) : donner à la Geschäftsführung le droit neuf sonder.gf_abteilung_steuerung (en haut de chaque menu d'Abteilung sauf Disposition et Kommunikation : Lage, Aufgaben, Ziele, Berichte ; lecture seule).
+Réponse du propriétaire, mot pour mot, dans la fenêtre M6 : « Oui je donne ce droit à la Geschäftsführung ».
+Effet : la migration 20261119191000 (T45.5-3 @f327a46af3, CONFORME CTRL i35a) peut aller en prod avec cand4. La clé gf:abteilung_steuerung_1119 reste AUS jusqu'à la capture vue par le propriétaire, puis R9 et carte CTRL.
