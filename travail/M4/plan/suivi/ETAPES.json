@@ -3259,7 +3259,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "06:46Z : t45-cand6 EN PROD 06:37Z ; ui:abgelehnt_grund_server_1119 AN 06:41Z (R9 C6K1 PASS, CMP IDENTIQUE 1001 c26b, +5 OK). Reste ma:buerotage_anzeige : OUI M3 (b97j).",
+   "note": "07:26Z : TOUTES les clés du 45 AN : abgelehnt_grund 06:41Z, zb_ma_id 07:20Z, buerotage_anzeige 07:21Z ; carte 1003 75d7 = CTRL ; +5 OK. Surveillances M3 ouvertes (1re écriture Sakra ; solde MA = bureau).",
    "id": "T45.P5",
    "phase": "Train 45",
    "quoi": "Allumage des clés du 45, une par minute pleine (règle 05:33Z) ; T45.5 seulement après la capture vue par le propriétaire",
