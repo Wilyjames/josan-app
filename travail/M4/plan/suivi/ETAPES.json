@@ -3349,7 +3349,7 @@
    "prevu": "",
    "attendu": "un Mitarbeiter peut répondre à sa semaine même sans entrée existante ; puis protection des homonymes rétablie",
    "type": "etape",
-   "note": "19.11 13:14Z capture propriétaire : 42501 sur state:conf2 en répondant. Cause : sous ma:homonym_kein_namensrueckfall=an le client écrit <tag>_<maId>, la règle d écriture endet:_{name} refuse. 13:17:00Z : interrupteur AUS en prod (staging 13:16:30Z), réparé. Vrai correctif en cours : migration 20261119141500 (greffe schluessel_eigen sous AN), banc PGlite, puis CTRL, staging, prod, AN.",
+   "note": "13:17Z interrupteur AUS (réparé). 13:46Z vrai correctif : m6/hf-conf2-maid-schreiben-1119 @5a39deea10, migration 20261119141500 (greffe schluessel_eigen sous AN), banc 5/5 (4 rouges sur base). Posée en staging 13:46:32Z (greffe vérifiée). À CTRL (b7ho). Ensuite : prod (migration seule), puis interrupteur an.",
    "id": "HF-CONF2-MAID-1119",
    "phase": "Nuit 19.11",
    "quoi": "HOTFIX : réponse d un Mitarbeiter refusée par le serveur (state:conf2, clé par maId)",
