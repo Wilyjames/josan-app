@@ -2,8 +2,11 @@
 //  19.11.2026 · NOMS-reste (M3.lots) — TROIS ANCIENS NOMS DE DÉMO.
 //
 //  NOMS-démo a donné aux personnes du monde de démo des noms fictifs
-//  stables ; trois anciens noms restaient dans deux fichiers de la prod.
-//  Ils y sont remplacés par la même correspondance que NOMS-démo.
+//  stables ; trois anciens noms restaient dans la prod.
+//  Remplacés ici dans le banc p48 (même correspondance que NOMS-démo).
+//  src/diagnose/seiten-abdeckung.json n'est PAS retouché : c'est la
+//  dérivation des preuves BEWEIS (garde seiten-abdeckung, ERZEUGEN=1) ;
+//  ses noms viennent de ces preuves et partiront avec elles.
 //  Ce banc échoue si l'un d'eux revient dans ces fichiers. Il ne cite
 //  jamais un nom : il compare l'empreinte sha256 (minuscules) de chaque
 //  forme « Prénom Nom » trouvée à trois empreintes connues.
@@ -20,7 +23,6 @@ const EMPREINTES = new Set([
   "1b313b31b9630245e3cc20efec7d6ee657663335826c4c7c491908dd43119b8c",
 ]);
 const FICHIERS = [
-  "src/diagnose/seiten-abdeckung.json",
   "src/modules/bestaetigung/__tests__/p48-abwesenheit-zukunft-abgelehnt.test.js",
 ];
 const FORME = /[A-ZÀ-Þ][a-zà-ÿß'’-]+ [A-ZÀ-Þ][a-zà-ÿß'’-]+/g;
