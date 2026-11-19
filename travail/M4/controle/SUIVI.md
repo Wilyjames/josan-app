@@ -2987,3 +2987,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 14:44Z · schicht-schutz @8f5491bb67 — CONFORME (AUS) ; t36/bugs947/lauf4 6178 verts (2 hérités), audit-*.test.js+dirs+design 2124/2124, schalter/gate-sweep/einsatz 1516/1516 ; carte AN attendue 6253447461a0
 - 14:57Z · exception : 141500 (conf2-maid) posée en staging 13:46Z avant le verdict 4rbv (14:15Z) ; M6 n'avait pas vu 4rbv, renvoyé par send_message
+- 14:59Z · POSE conf2-maid 141500 prod 14:58:06Z (md5 avant d203d921 = attendu, après 73c01dd3dd7c = staging) ; homonym AN 14:59:00Z : cmp K25 1012 d64c3c2ca01a IDENTIQUE (journal l.42). Conditions 4rbv tenues ; test staging 4 cas lus au journal.
