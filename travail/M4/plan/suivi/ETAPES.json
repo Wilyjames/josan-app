@@ -3298,9 +3298,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T16:27:16Z",
+   "preuve": "journal T45-PROD 16:27:00Z ; carte 1013 86513a4d83dd ; paquet index-CDOlRe1V.js",
    "prevu": "",
    "attendu": "le dernier message du chat visible au-dessus de la barre du bas, 390 et 1280",
    "type": "etape",
@@ -3309,7 +3309,7 @@
    "phase": "Nuit 19.11",
    "quoi": "HOTFIX CSS du chat (ordre propriétaire) : photos de profil déformées dans les bulles",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "CTRL t5lu/q9ru + wlus/1jrm + cmp"
   },
   {
    "apres": [],
