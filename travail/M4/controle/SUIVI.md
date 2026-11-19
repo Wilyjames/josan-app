@@ -2984,3 +2984,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 14:27Z · ÉCART CTRL — vertrag-planung-2 @cf0a19367e : CONFORME ucdu RETIRÉ -> À REPRENDRE (t36 e2 Stammdaten +916 o sous AUS ×4, bugs947 lot5 setP, audit-schirm-rendu ⑨ ; trouvés par ASM sz6x, reproduits)
 - Règle ajoutée : lot touchant App.jsx ou un écran -> aussi t36/, bugs947/, src/__tests__/audit-*.test.js
+
+## 14:44Z · schicht-schutz @8f5491bb67 — CONFORME (AUS) ; t36/bugs947/lauf4 6178 verts (2 hérités), audit-*.test.js+dirs+design 2124/2124, schalter/gate-sweep/einsatz 1516/1516 ; carte AN attendue 6253447461a0
