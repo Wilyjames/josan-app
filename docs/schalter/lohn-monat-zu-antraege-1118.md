@@ -19,6 +19,8 @@ En plus de la conversion shjg (union, plus strict), pour chaque mois clos M (cl�
 - ancienne ET nouvelle valeur.
 « irgendwann » en von ne touche aucun mois : il se corrige, se storne et va à la corbeille sans impasse.
 Bancs : les 5 cas de 7gno → 42501 (rouges sur 644dc2c895) ; contrôles irgendwann → ok ; cas shjg inchangés.
+CTRL 0jbx : trois formes qui se trient AVANT les chiffres, que la paie compte (octobre et les mois d'avant) : von « ␠2026-10-15 » (espace en tête), « 0000-01-01 », « 2026-1-05 » (bis 2026-11-20). Nouvelle absence genehmigt, storno et correction → 42501.
+Témoins (bis vide, la paie ne compte rien) → ok : « irgendwann », vide, « 26-10-15 », « 2026/10/15 », « 2026-10-5 ». « 2026-10-15T08:00:00 » → 42501, accepté (plus strict).
 
 ## L'AU apportée en retard
 Une AU (`fileId`, `auVorhanden`) apportée après la clôture du mois sur une Krankmeldung genehmigt de ce mois change le tuple de paie : elle exige la RÉOUVERTURE du mois (« wieder öffnen »), puis la clôture à nouveau.
