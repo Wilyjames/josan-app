@@ -1,0 +1,37 @@
+commit	classe	preuve courte	action requise
+601d306546	OUTIL	travail/M6.diag/V5f-juge-serveur.sql : juges SQL de lecture (staging), pas du code app	aucune
+f6b26bdec5	EN_PROD_AUTRE_FORME	même livraison P39 (8b64b26a17, f6b26bdec5) ; en prod einsatzsteuerung/sendenHinweisSchalter.js:sendenHinweisAn + PlanSendenKnopf.jsx l.149/154, clé plan:senden_hinweis (renommée, cueille 908662f371 @9c6b8ad3af)	aucune (clé AUS)
+f6b26bdec5f1988a625caabe95e33b332a0c5c0c	EN_PROD_AUTRE_FORME	doublon de f6b26bdec5 (P39) ; prod = sendenHinweisSchalter.js:sendenHinweisAn	aucune
+38c112904d7396f6f8eeeb3bcdd2d04ea654c132	EN_PROD_AUTRE_FORME	livraison P44 (f015759f3c, 38c112904d, 7eb1c21383) ; retrait maId décidé M6 ly7c (M3.ma-a/20261116T173143Z-M6-M3_ma-a-ly7c) ; statusVon en prod App.jsx:11322 + sollZuTun.js:abgelehnteDerWoche (clé planung:zutun_abgelehnt), cueille 299bc2293c @fd1a7c0aa5	aucune
+f015759f3ca92b693a37e1b6fd188d26520f3de2	EN_PROD_AUTRE_FORME	P44 : statusVon = App.jsx:11322 + sollZuTun.js:abgelehnteDerWoche (299bc2293c) ; part maId (verlauf:buero_maid) REMPLACÉE par C8 App.jsx:1351 akteurMaIdAn (verlauf:akteur_ma_id, ceca3acde6), décision ly7c	aucune
+afeec87191ada0f55e05fe9ad7c9a8345e92cd71	EN_PROD_AUTRE_FORME	P78 : import anschreibenGesperrt en App.jsx:427 (fin de ligne de code), cueille 712771fd54 @0e418aa762 (CTRL 5qvw)	aucune
+0dc2851a18	EN_PROD_AUTRE_FORME	C11 : AuthGate.jsx:spiegelKontoPruefen l.36 avec kopfBasisVergessen() dans vergessen (cueille 83ff14abfb @e8e7f73945)	aucune
+0dc2851a18d2513207e19b0ee95e2bc598b9c1b1	EN_PROD_AUTRE_FORME	doublon de 0dc2851a18 ; AuthGate.jsx:spiegelKontoPruefen	aucune
+5d9a910bde	ABANDONNE	P54b « hors de toute cueillette » : M5 jwn1 (M6/20261117T001030Z-M5-M6-jwn1), rappelé M3 ls4e/v78b, DECISIONS-PROPRIETAIRE ; remplacé par P54 d1 (src/lib/urlaubRegel.js)	aucune — ne jamais cueillir
+5d9a910bde9ae0447fecafd085ec52b849525c29	ABANDONNE	doublon de 5d9a910bde (P54b), M5 jwn1	aucune — ne jamais cueillir
+703a4fac29	EN_PROD_AUTRE_FORME	P38 : signal monté App.jsx:12201 après le bandeau lesefehler, derrière nichtGesendetSchalter.js:nichtGesendetHinweisAn (cueille b768e5fc08 @8233cf97cc)	aucune
+703a4fac299b8cdad139da966f2612bc6b5d7576	EN_PROD_AUTRE_FORME	doublon de 703a4fac29 ; App.jsx:12201	aucune
+7eb1c21383292f18f494b1310ef08ad12b01eae9	REMPLACE	part maId de P44 retirée (M6 ly7c) ; prod = C8 App.jsx:1351 akteurMaIdAn (verlauf:akteur_ma_id)	aucune
+8b64b26a17	REMPLACE	P39 1er geste sans clé, remplacé par f6b26bdec5 puis 9c6b8ad3af (verdict M6 cfhu, M3.ma-b/20261116T163138Z-M6-M3_ma-b-cfhu) ; prod sendenHinweisSchalter.js	aucune
+8b64b26a1793c646c40e5ef6fe20aa81759d5a82	REMPLACE	doublon de 8b64b26a17 (M6 cfhu)	aucune
+4caaee7528	EN_PROD_AUTRE_FORME	P12 : App.jsx:281 import + l.13883 lohnabrechnungenGruppen derrière abrechnungenGruppenAn (lohn:abrechnungen_gruppen, 858e02afe6)	aucune
+b3217ba1d1	REMPLACE	P60(a) : prod garde 0ef4057a85 (cueille bfe23843d0, ProfilMaquette.jsx:startpunktMelden → startpunktMeldungSenden, 2 clés) ; décision M3 xgmo (M6/20261117T195535Z-M3-M6-xgmo) : b3217 casse le banc DIAG e65c, 94ec = lot neuf	aucune pour la prod ; 94ec = lot neuf si M6 le veut
+b3217ba1d13b6742049295b87597252347aeee31	REMPLACE	doublon de b3217ba1d1 (M3 xgmo)	idem
+a5455fb4aa	EN_PROD_AUTRE_FORME	S2 client maId (M2 t1lt) : prod App.jsx:1351 maId:account?.mitarbeiter_id derrière akteurMaIdAn (C8, ceca3acde6 @8dad3c6e64, CTRL 21nn)	aucune (clé verlauf:akteur_ma_id AUS)
+a5455fb4aab97e30b2d10d36cdb691352cb997b4	EN_PROD_AUTRE_FORME	doublon de a5455fb4aa ; App.jsx:1351	aucune
+63c6d09de838de35aa2d45a841f0e83739700207	EN_PROD_AUTRE_FORME	retrait anti-doublon ; prod LohnView App.jsx:13894 sous-titre ~2,5/~4 MB par dateiDataUrlMax (HF20 d1c4e70165) ; LnDateiVorschau présent	aucune
+302448d9997046f168b9215e87f0c1dfa72c4f0f	EN_PROD_AUTRE_FORME	HF7 : kraftstoff/maNachtraeglich.js:notfallEinreichen l.98 (motiv liste sinon « sonstiges » sous motivPflichtAn), forme HF7v2 e1b15f3947 (ASM i10p)	aucune
+cab1855c21	EN_PROD_AUTRE_FORME	reporté à la main par 30396753d5 (hf/1120) : styles/wochenplan.js:127 min(12ch,60%) ; styles.js:15076 HF8 fe3cf3f5a9 ; cab1855c21 sur liste des exclus (ASM i10p)	aucune
+cab1855c21f3e836673b7f6ba964920cbff94be9	EN_PROD_AUTRE_FORME	doublon de cab1855c21	aucune
+b687e68eee	EN_PROD_AUTRE_FORME	cloche glocke:panel_v2 : prod 59044936d9 + 73dd4eb32d, NotificationCenter.jsx l.231 + notifications/glockeLinien.jsx, glockePanel.css, components/glockePanelLage.js	aucune (clé AUS)
+ff938176ae	EN_PROD_AUTRE_FORME	même livraison que b687e68eee (cloche panel_v2)	aucune
+ff938176ae2d623c0e2a89323e355bf5a5635cc9	EN_PROD_AUTRE_FORME	doublon de ff938176ae (cloche panel_v2)	aucune
+14a1ef65391089f4fc19e074020f9fc8ad4fe068	EN_PROD_AUTRE_FORME	Lohn A3 : lib/lohn.js:lnZuschlagVersionen l.1043/1047 (schutz + uezWochentagRegel), 4d0429ac32 puis 8d8f64c354 ; carte echtzeitKarte.js:84	aucune (clé AUS)
+33b052f84cff0f7c16810da68ff1ccd501ccb125	REMPLACE	P54(c) remplacé par P54d « Urlaubsregel » : M6 0m0r (M3/20261116T232644Z-M6-M3-0m0r) ; prod lib/urlaubRegel.js (lohn:urlaub_regel), banc p1-p54d1	aucune
+bedcdae922d99538e3798144e42e421b712b0299	REMPLACE	même livraison P54(c), M6 0m0r	aucune
+dc06435bdb32dbf5e523c609c4e4ea09901c4fc9	REMPLACE	même livraison P54(c), M6 0m0r	aucune
+35abf93394	ABANDONNE	P54b recueilli (patch-id = 5d9a910bde), retiré des candidats : M3 v78b (M6/20261117T185148Z-M3-M6-v78b), M5 jwn1	aucune — ne jamais cueillir
+35abf9339475b2d933d657d12b63f427a58a3030	ABANDONNE	doublon de 35abf93394 (P54b)	aucune
+52c2191e906592e68c55cb42aa867f09efa6093f	REMPLACE	P56 libellé : « PERIME, ne pas cueillir (DIAG 788bb2dd00 fait foi) » M3.ma-a vphh (M6.asm-41-42/20261117T211308Z-…-vphh) ; prod verlauf/aktionen.js:1343 « Zeitspiegel-Lücke erkannt »	aucune
+339e1cf220	EN_PROD_AUTRE_FORME	VW-04 : VerwaltungBereich.jsx:MaDokumente l.1394 (werMaskiert && !wer → « verdeckt ») ; banc vw04-medizin-dokument-maske présent	aucune
+339e1cf2209a58b5a2da8f93d98a0261ee9d0d9e	EN_PROD_AUTRE_FORME	doublon de 339e1cf220	aucune

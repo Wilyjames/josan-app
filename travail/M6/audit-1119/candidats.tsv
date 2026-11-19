@@ -1,0 +1,106 @@
+88f6c955cc	0.14	207	2026-11-12 JA7 josan.vorwarnen : Vorwarnungen (anomalies, veilles, auditKennzahlen, ArbZG) dans la Lage et la bande du p
+53cb8e8e40	0.00	1	2026-11-12 u-app3-f : S2 client (M2 t1lt) — le verlaufAkteur d'un compte de bureau porte maId:account?.mitarbeiter_id 
+a64953ab2c	0.17	6	2026-11-14 FAKTEN rechnungRepository.* : l'acteur par la table, pas par le mot de role
+7fc325f2bf	0.17	6	2026-11-14 FAKTEN rechnungRepository.* : les ROLES a la place des NOMS (verdict M4, train 41)
+4a6fe76925	0.00	6	2026-11-14 FAKTEN · fiche de rechnungRepository.zuruecksetzen (P40ln, train 41) + recalage des citations voisines
+e37822eac1	0.00	100	2026-11-14 P106 — cartes Rueckgabe / Nachweise et la phrase du Sakra-Kanal, sous UNE cle AUS
+03cefabfb7	0.00	130	2026-11-14 P3 P37 — les deux outils de mesure du Wochenplan dispo-saldo (recales train 34)
+c2d2a90da3	0.20	15	2026-11-14 Relecture a2-droits : P122 ne perd plus la semaine, P97 passe derriere une cle AUS
+f645e6fab7	0.50	4	2026-11-14 Revert "T42 C-MA-b : P3 P104 (b) — en Nur-Ansicht, la porte d ecriture est ABSENTE"
+dc8c1f9770	0.00	3	2026-11-14 Revert GF-25 : il part du 41 pour le 42 (ordre M5 …lbs2)
+c02f3faa81	0.00	76	2026-11-14 T41 UK-09 : cloches des gardiens écrites seulement avec le droit du domaine, sous AUS waechter:glocke_nur_mi
+68074b7cb8	0.29	7	2026-11-14 T42 C-MA-b : P3 P104 (b) — en Nur-Ansicht, la porte d ecriture est ABSENTE
+3a098f9bf2	0.00	10	2026-11-14 T42 P3 P102 · Anträge : sur un refus non nommé, la porte ne rend plus l'état qu'elle n'a pas écrit
+2bd99f9f2a	0.00	1	2026-11-14 VW-04 volet 1 (suite, ordre M5 …y74n) : ProfilMaquette.jsx remis au gel — un seul écrivain, a2-ma ; le r
+95d627bde6	0.00	1	2026-11-14 m5/t41-c6a-1114 : fusion de FZ-02 (m5/t41-fz02-1114@2fe11adfe9) — FuhrparkWaechter.jsx porte FZ-02 et FZ-04
+281d5bad7f	0.56	41	2026-11-14 t41 C2b ST-08 : rouvrir le Cockpit ou Kosten & Erlöse ne refait ni buildGeld ni le Gewinn des 12 semaines �
+036ff6bf2b654a12868fb6aafba3be6ac5d563db	0.00	474	2026-11-14 t42 E3 (433660, 433670) : ZEILE-C Blob aus inerte (marque kv_blob_aus vide, propriétaire seul) — greffes s
+dc12c12542a72ebf6c4b688a5cf028f84f6d900f	0.00	24	2026-11-14 t42 E3 v2 (433660) SANS DELETE (décision M4 13:18Z) : kv_blob_aus garde l'historique (id, aufgehoben_am, auf
+4f2c7bfc86	0.50	2	2026-11-14 train42 P3 P99 (c) (A11Y-TUTO) : l'en-tete du fil a 320 — la place de l'image part quand il n'y a pas d'ima
+423c6c9d50	0.00	1	2026-11-15 42 · bestaetigung/repository.js l.836 : le nom de personne du commentaire « Vérifié en production : » de
+c60b43ca59	0.00	75	2026-11-15 Hotfix 433840 : archivage des semaines retiré côté serveur — garde woche_archiviert sortie à l'octet de
+c60b43ca5927dc906d5a5e589c328125a773e093	0.00	75	2026-11-15 Hotfix 433840 : archivage des semaines retiré côté serveur — garde woche_archiviert sortie à l'octet de
+56accc892f	0.00	3	2026-11-15 Revert GF-25 : il part du 41 pour le 42 (ordre M5 …lbs2)
+0ba29f945bb0f643e155b4a775bf09d5c978d529	0.00	5	2026-11-15 T44 : la garde ecrite !!drole / !!akteur, et le tamis par la vue « fuel »
+56837895db0ce7d6731017e7e91b5753dd035517	0.00	2	2026-11-15 T44 ROLLEN, reserve de CTRL : le tamis par la vue « fuel » est retire (option b)
+3af6417dd1a5ad2c32eed9feca9184bd5ffc50ae	0.00	5	2026-11-15 T44 groupe 1 : le poste de pilotage de la direction passe par un droit nomme
+7f6ce3222df160bf86127e3d12994a7996a9b6d4	0.00	4	2026-11-15 T44 groupe 2 : les temoins de l'exception Tank viennent d'un droit, plus de trois noms
+c752f68065	0.00	27	2026-11-15 TRAIN 42 : kv_blob_aus_trg, le commentaire ne cite plus le code de rejeu (20261113433860)
+c46feaf0f4	0.10	39	2026-11-15 hotfix 15.11 Plan-Woche : une écriture en vol par semaine ; refus de sa propre écriture renvoyé une fois (
+c46feaf0f4397865c5562167b69a70d51280aa8d	0.10	39	2026-11-15 hotfix 15.11 Plan-Woche : une écriture en vol par semaine ; refus de sa propre écriture renvoyé une fois (
+2afc6828d9	0.00	4	2026-11-15 hotfix lecture-serie : chat/repository.js garde son nombre de lignes (1769) — lauf4/kontrollen ① cite le 
+6dda33c6c0	0.14	14	2026-11-15 hotfix lecture-serie : nachrichten et bilanz du chat lisent les fragments d'un fil de Baustelle ensemble (sGe
+6dda33c6c0accbbb1b546004edd2675c3b05dee2	0.14	14	2026-11-15 hotfix lecture-serie : nachrichten et bilanz du chat lisent les fragments d'un fil de Baustelle ensemble (sGe
+a6c96a80cc	0.08	25	2026-11-15 hotfix plan-doppel : une écriture en vol par semaine (Plan-Woche nicht übernommen)
+a6c96a80cc28a64c6ea22d7bed1c75d555ea2660	0.08	25	2026-11-15 hotfix plan-doppel : une écriture en vol par semaine (Plan-Woche nicht übernommen)
+0ab2e7c1c6	0.00	1	2026-11-15 kontrollen : RUECKWEG R2 d'antragBearbeiten declare defaut connu de la fiche (choix (c) de M4 75yd, timeline.
+fdcb6cca28	0.00	1	2026-11-15 rouge levé : css-planung-1111/planung-lesbar — le monde de démonstration retrouve une carte avec ⚠
+601d306546	0.00	5	2026-11-16 M6.diag : juges V5.f alignés sur V5.b révisé (164 clés, sans ln:postfach_tafel)
+f6b26bdec5	0.00	29	2026-11-16 T44 41 P39, second geste : la phrase d'aide passe derriere plan:senden_satz (AUS)
+f6b26bdec5f1988a625caabe95e33b332a0c5c0c	0.00	29	2026-11-16 T44 41 P39, second geste : la phrase d'aide passe derriere plan:senden_satz (AUS)
+38c112904d7396f6f8eeeb3bcdd2d04ea654c132	0.50	2	2026-11-16 T44 41 P44 : la part maId est RETIREE (decision M6 ly7c) — il reste statusVon
+f015759f3ca92b693a37e1b6fd188d26520f3de2	0.47	36	2026-11-16 T44 41 P44 : statusVon et la maId du compte de bureau, posees et ETEINTES
+afeec87191ada0f55e05fe9ad7c9a8345e92cd71	0.50	2	2026-11-16 T44 41 P78 : l'import etait tombe DANS un commentaire — la garde n'existait pas
+0dc2851a18	0.00	1	2026-11-16 T44 C11 : la base du delta des tetes part AVEC le miroir ; s17 passe de 3 a 4
+0dc2851a18d2513207e19b0ee95e2bc598b9c1b1	0.00	1	2026-11-16 T44 C11 : la base du delta des tetes part AVEC le miroir ; s17 passe de 3 a 4
+5d9a910bde	0.04	46	2026-11-16 T44 P1 P54 (b) : le plancher de conges, derriere lohn:urlaub_mindest_teilzeit (AUS)
+5d9a910bde9ae0447fecafd085ec52b849525c29	0.04	46	2026-11-16 T44 P1 P54 (b) : le plancher de conges, derriere lohn:urlaub_mindest_teilzeit (AUS)
+703a4fac29	0.50	2	2026-11-16 T44 P3 P38, second geste : le signal du haut est MONTE, derriere sa cle
+703a4fac299b8cdad139da966f2612bc6b5d7576	0.50	2	2026-11-16 T44 P3 P38, second geste : le signal du haut est MONTE, derriere sa cle
+7eb1c21383292f18f494b1310ef08ad12b01eae9	0.00	1	2026-11-16 T44 P44 : le champ maId se place AVANT droles — le banc r33 d'un autre couloir reste vert
+8b64b26a17	0.33	3	2026-11-16 T44 · 41 P3 P39 : phrase d aide « Planen ist still — senden ist dein Klick » a cote du bouton d envoi
+8b64b26a1793c646c40e5ef6fe20aa81759d5a82	0.33	3	2026-11-16 T44 · 41 P3 P39 : phrase d aide « Planen ist still — senden ist dein Klick » a cote du bouton d envoi
+4caaee7528	0.33	3	2026-11-16 T44 · P1 P12 : l ecran appelle enfin lohnabrechnungenGruppen (jeton M4 pose, aucune cle)
+b3217ba1d1	0.00	17	2026-11-16 T44.9 P60 (a) : les deux cles se lisent par schalterAn, l'ecran ne passe plus de carte (M6 94ec)
+b3217ba1d13b6742049295b87597252347aeee31	0.00	17	2026-11-16 T44.9 P60 (a) : les deux cles se lisent par schalterAn, l'ecran ne passe plus de carte (M6 94ec)
+a5455fb4aa	0.00	1	2026-11-16 u-app3-f : S2 client (M2 t1lt) — le verlaufAkteur d'un compte de bureau porte maId:account?.mitarbeiter_id 
+a5455fb4aab97e30b2d10d36cdb691352cb997b4	0.00	1	2026-11-16 u-app3-f : S2 client (M2 t1lt) — le verlaufAkteur d'un compte de bureau porte maId:account?.mitarbeiter_id 
+63c6d09de838de35aa2d45a841f0e83739700207	0.00	2	2026-11-17 App.jsx : retrait du sous-titre « ~4 MB » de cette branche (déjà livré par PROJEKTIERUNG, 8052ad62db)
+302448d9997046f168b9215e87f0c1dfa72c4f0f	0.00	2	2026-11-17 HOTFIX Notfall-Tankung : elle n'est plus refusée « ohne Grund » quand le motif est obligatoire
+cab1855c21	0.00	2	2026-11-17 HOTFIX Wochenplan, à la racine : le nom ne se casse plus à côté de « nicht gesendet », styles.js neutre
+cab1855c21f3e836673b7f6ba964920cbff94be9	0.00	2	2026-11-17 HOTFIX Wochenplan, à la racine : le nom ne se casse plus à côté de « nicht gesendet », styles.js neutre
+b687e68eee	0.27	176	2026-11-17 Hotfix cloche : panneau au-dessus de tout, une famille de boutons (clé glocke:panel_v2, AUS)
+ff938176ae	0.27	176	2026-11-17 Hotfix cloche : panneau au-dessus de tout, une famille de boutons (clé glocke:panel_v2, AUS)
+ff938176ae2d623c0e2a89323e355bf5a5635cc9	0.27	176	2026-11-17 Hotfix cloche : panneau au-dessus de tout, une famille de boutons (clé glocke:panel_v2, AUS)
+14a1ef65391089f4fc19e074020f9fc8ad4fe068	0.25	4	2026-11-17 Lohn A3: Schutz — eine ÜZ-Regel « Wochentag Mo–So » wird nicht zur Sonntags-Version und zieht kein zwe
+33b052f84cff0f7c16810da68ff1ccd501ccb125	0.06	88	2026-11-17 P1 P54 (c) : le droit à congés par défaut devient un réglage Lohn daté, éteint
+bedcdae922d99538e3798144e42e421b712b0299	0.06	88	2026-11-17 P1 P54 (c) : le droit à congés par défaut devient un réglage Lohn daté, éteint
+dc06435bdb32dbf5e523c609c4e4ea09901c4fc9	0.06	88	2026-11-17 P1 P54 (c) : le droit à congés par défaut devient un réglage Lohn daté, éteint
+35abf93394	0.04	46	2026-11-17 T44 P1 P54 (b) : le plancher de conges, derriere lohn:urlaub_mindest_teilzeit (AUS)
+35abf9339475b2d933d657d12b63f427a58a3030	0.04	46	2026-11-17 T44 P1 P54 (b) : le plancher de conges, derriere lohn:urlaub_mindest_teilzeit (AUS)
+52c2191e906592e68c55cb42aa867f09efa6093f	0.09	22	2026-11-17 T44 P1 P56 : le Verlauf nomme « Ist ohne Spiegelzeile », et le balayage ne reclame plus un code qui n'exist
+339e1cf220	0.00	1	2026-11-17 VW-04 : la garde de source n471 ④ EVITEE, et l ecran gagne son banc
+339e1cf2209a58b5a2da8f93d98a0261ee9d0d9e	0.00	1	2026-11-17 VW-04 : la garde de source n471 ④ EVITEE, et l ecran gagne son banc
+eab6cb3639	0.00	2	2026-11-17 garde eventlog : woche-ersetzen-tabellen fermé (écrivait state:eventlog en direct)
+eab6cb363924309337194383db623b6a666ed762	0.00	2	2026-11-17 garde eventlog : woche-ersetzen-tabellen fermé (écrivait state:eventlog en direct)
+0fb412b1959d990d75466637d2a5ea429a38dd21	0.00	3	2026-11-17 kontrollen: Faktenblätter projektierungRepository – konflikt und nicht_gefunden an Zeile 110 zitiert
+20ff3e615bb6335a346db6baf9f2c13ad981f5f9	0.44	9	2026-11-17 kontrollen: fünf Faktenblätter für projektierungRepository (Gate Sweep, hf/1126)
+8974c1baeb6f53158fdaf7e5a606ef153e9f4781	0.00	35	2026-11-17 lohn ist-schritte : migration additive — trois couples de la matrice serveur (domaine durchfuehrung)
+9c56804e62	0.00	2	2026-11-17 ma:heute_karte et ma:startpunkt_meldung peuvent enfin s'allumer (défaut de lecture)
+9c56804e6209edd195c5f42e0202b239c417a097	0.00	2	2026-11-17 ma:heute_karte et ma:startpunkt_meldung peuvent enfin s'allumer (défaut de lecture)
+b58b2d1d39	0.00	99	2026-11-17 serveur 17.11 : le motif d'un Antrag reste à son auteur et à son décideur (antraege:motiv_nur_entscheider,
+dda8cd5aef	0.00	3	2026-11-17 woche-ersetzen-tabellen : ses deux sauvegardes prod passent par sicherungZiel (hors du dépôt)
+dda8cd5aefb016272e9f26c108ccb8d78cca920f	0.00	3	2026-11-17 woche-ersetzen-tabellen : ses deux sauvegardes prod passent par sicherungZiel (hors du dépôt)
+e3e1ba1e39	0.16	76	2026-11-18 Lohn (hotfix) : les détails de décompte de state:zeitbefunde fermés au serveur pour qui n'a pas zeitbefund
+6e56646971	0.18	17	2026-11-18 Lohn : 160000 R-x5 (CTRL f2gq, M3.paie/M3) — un von vide ou impossible vaut bis ; les deux bornes illisible
+08d40ade24	0.00	5	2026-11-18 Lohn : garde mois clos — écriture induite jugée aussi sur zuweisungen (R-a) ; Wechselwoche réelle et moi
+7d8db9f44d	0.00	433	2026-11-18 Lohn : harnais d'écran de la garde mois clos — 4 écrans (Bestätigung stellvertretend, Durchführung, Bes
+7d8db9f44deefca245c5f4bf2a26320e6f22ebe7	0.00	433	2026-11-18 Lohn : harnais d'écran de la garde mois clos — 4 écrans (Bestätigung stellvertretend, Durchführung, Bes
+607878b234	0.00	4	2026-11-18 Lohn Ist-Schritte : la garde de rôle passe par un droit nommé, plus par le nom du rôle (Rechte-Regel ③)
+607878b234b201828f1e60db28d5db810ac1285f	0.00	4	2026-11-18 Lohn Ist-Schritte : la garde de rôle passe par un droit nommé, plus par le nom du rôle (Rechte-Regel ③)
+58d105469d	0.00	12	2026-11-18 lenteur 18.11 lot 2 : audio, photos matériel, vignettes Mangel et Baustellen-Postfach lisent par la mémoire
+58d105469d38553c752f7c1f529d66c42d4bf3ea	0.00	12	2026-11-18 lenteur 18.11 lot 2 : audio, photos matériel, vignettes Mangel et Baustellen-Postfach lisent par la mémoire
+cdf6208a13	0.10	31	2026-11-18 lenteur 18.11 lot 3 : la marque dès la première lecture du catalogue MA — les chaînes de documents ne se
+cdf6208a13885662a0ec8e7a55182b81f6ca8ef2	0.10	31	2026-11-18 lenteur 18.11 lot 3 : la marque dès la première lecture du catalogue MA — les chaînes de documents ne se
+e4a066fc5d	0.00	15	2026-11-18 lenteur 18.11 lot 4 : le retour au premier plan ne relance plus la salve des tables s'il y en a eu une depuis
+e4a066fc5d4173d2eb0abad45fb0d453a9ec51bb	0.00	15	2026-11-18 lenteur 18.11 lot 4 : le retour au premier plan ne relance plus la salve des tables s'il y en a eu une depuis
+0ceab890f8	0.00	6	2026-11-18 lenteur 18.11 lot 5 : au repos le compte SMART se lit au lieu de se réécrire toutes les 60 s (banc rouge→
+0ceab890f889843ae4a216a9587eda02fb33f604	0.00	6	2026-11-18 lenteur 18.11 lot 5 : au repos le compte SMART se lit au lieu de se réécrire toutes les 60 s (banc rouge→
+85bc9fd6e0	0.00	4	2026-11-18 lenteur-1118 lot 6 : la copie entière des têtes ne sert que sous perf:koepfe_ganz_geraet (AUS) — sujet de
+85bc9fd6e04addaa8ede3abd407f8ef832f583fe	0.00	4	2026-11-18 lenteur-1118 lot 6 : la copie entière des têtes ne sert que sous perf:koepfe_ganz_geraet (AUS) — sujet de
+db029591a2	0.17	71	2026-11-18 lenteur-1118 lot 6 : la liste entière des têtes gardée sur l'appareil, validée par la tête de ligne (0 a
+db029591a288d12610b73e00874b0453c210fcc0	0.17	71	2026-11-18 lenteur-1118 lot 6 : la liste entière des têtes gardée sur l'appareil, validée par la tête de ligne (0 a
+5f39a3cda6	0.00	46	2026-11-18 lenteur-1118 lot 7 : Stammdaten › Mitarbeiter, les lignes loin de l'écran attendent (perf:stamm_ma_zeilen,
+5f39a3cda62acebef03e5932a4a0b76928fb248a	0.00	46	2026-11-18 lenteur-1118 lot 7 : Stammdaten › Mitarbeiter, les lignes loin de l'écran attendent (perf:stamm_ma_zeilen,
+76b03098f3	0.00	3	2026-11-19 Lohn : 150400 À REPRENDRE (CTRL 8aah) — la vraie Meldung du Sakra passe : sous la clé AN, zusatzBasis gar
+a82fc2ef59	0.00	5	2026-11-19 Lohn : garde mois clos — écriture induite jugée aussi sur zuweisungen (R-a) ; Wechselwoche réelle et moi

@@ -1,0 +1,38 @@
+commit	classe	preuve courte	action requise
+88f6c955cc	ABANDONNE	doublon de JA7 : 20261112T085723Z-M2-A_chef-train-ntrl (« ja7-rp : doublon, NE PAS prendre ») ; JA7 en prod = 85432aea74 (src/modules/assistent/vorwarnen.js) + hotfix 5e92b454df	aucune
+53cb8e8e40	EN_PROD_AUTRE_FORME	src/legacy/App.jsx:1351 porte maId derrière akteurMaIdAn() (clé verlauf:akteur_ma_id, C8 cueilli fe9162bda3/ceca3acde6, CTRL 90l9/w12t)	aucune
+a64953ab2c	OUTIL	scripts/v10/lauf4/kontrollen.mjs seul (fiches FAKTEN rechnungRepository) ; même livraison que 7fc325f2bf	aucune
+7fc325f2bf	OUTIL	scripts/v10/lauf4/kontrollen.mjs seul ; même sujet que a64953ab2c	aucune
+4a6fe76925	OUTIL	scripts/v10/lauf4/kontrollen.mjs seul (fiche zuruecksetzen)	aucune
+e37822eac1	REFUSE	20261115T215400Z-M4-M6_asm-41-42-ls6k : « e37822eac1 reste dans TROUS P106-KARTEN : on ne le pose pas » (TROUS.md : après 43, porte pure material) ; part 1 en prod via 32848c024f	aucune (TROUS P106-KARTEN)
+03cefabfb7	OUTIL	scripts/css-mobil/*-mess.mjs, outils de mesure	aucune
+c2d2a90da3	DOUTE	part P122 EN PROD (planung.js:900-905, reprise T44 ma-a 20261116T154644Z-M3_ma-a-M6-2kna) ; part P97 (clé plan:duplikat_lesung_streng) jamais posée, exclue de la reprise (jfoh) ; prod a le durcissement P97 SANS clé (duplikationSchreiben.js:48, depuis f820bc97a4) alors que CTRL 20261114T120556Z-M4-M3-43sq exigeait clé AUS ou exception M4	M4 tranche : poser la part P97 seule (clé AUS = rend l'écriture d'avant, nouveau verdict CTRL) OU écrire l'exception ; aucune migration
+f645e6fab7	REVERT	revert de 68074b7cb8 ; équivalent de6125d4c1 en prod	aucune
+dc8c1f9770	REVERT	revert GF-25 du 41 seulement (ordre M5 20261114T203147Z-M5-M2_s-maplan37-lbs2) ; GF-25 reste au 42 et est en prod (antraege/logic.js:333, docs/schalter/antraege-gespraech-teamleiter.md)	aucune
+c02f3faa81	POSE_SQL	migration posée sous 20261113433298_t41_uk09_waechter_glocke_nur_mit_recht (schema_migrations prod, corps identique) ; pg_proc waechter_glocke_recht ; fiche + banc en prod	aucune
+68074b7cb8	REMPLACE	revert (de6125d4c1) puis refait derrière clé AUS : bf485f7eda (ancêtre de 90f504f2bb)	aucune
+3a098f9bf2	OUBLIE	RENDU 20261114T115305Z-M3_ma-a-M3-s4g6 (banc rouge puis vert) ; aucun verdict CTRL trouvé ; prod abwesenheit/repository.js:253 sans le retour P102 ; listé « livrés non posés » 20261114T180205Z-M6_ctrl-M6-9075	verdict CTRL à obtenir ; règle 44 : sans doute clé AUS (changement de forme du retour) ; pas de migration, pas de paie
+2bd99f9f2a	EN_PROD_AUTRE_FORME	cherry-pick de 4fff014a89 (en prod) ; le remplacement VW-04 reposé par a2-ma 2d5d6d13f8 : ProfilMaquette.jsx:65 et :692 NOTFALL_SICHT_TEXT	aucune
+95d627bde6	EN_PROD_AUTRE_FORME	fusion FZ-02 : FuhrparkWaechter.jsx l.15 identique en prod, fz02Schalter.js, fuehrerscheinWaechter.js présents	aucune
+281d5bad7f	EN_PROD_AUTRE_FORME	recalé par bc61137f8c (useFirmenErgebnisse.js, cascade 7626da8b2a) ; fiche + banc st08 en prod	aucune
+036ff6bf2b654a12868fb6aafba3be6ac5d563db	POSE_SQL	renumérotée (décision M4 20261115T180438Z-M4-M6_a-mig-20nz) : 20261115100400_e3_zeile_c_blob_aus + 20261115100410_e3_blob_aus_freigabe dans schema_migrations prod ; pg_proc kv_blob_aus_*	aucune
+dc12c12542a72ebf6c4b688a5cf028f84f6d900f	POSE_SQL	v2 SANS DELETE contenue dans 20261115100400 (prod) ; trigger renommé trg_99y (M4 20261116T004201Z-M4-M6-4jox)	aucune
+4f2c7bfc86	REMPLACE	part hyphens en prod (baustellenChat.js:69) ; part 72 px retirée par 951e0e35b0 (posé c9a2a68d23)	aucune
+423c6c9d50	EN_PROD_AUTRE_FORME	d180f7c11a puis 2198abf0ba en prod : bestaetigung/repository.js:870 sans nom	aucune
+c60b43ca59	REMPLACE	hotfix propriétaire 44972ad970 : migration 20261115100000_archiv_weg_plan_woche (prod) sort la garde et supprime plan_woche_archivieren (absent de pg_proc)	aucune
+c60b43ca5927dc906d5a5e589c328125a773e093	REMPLACE	même commit que c60b43ca59	aucune
+56accc892f	REVERT	même revert GF-25 que dc8c1f9770 (ordre M5 lbs2) ; GF-25 en prod	aucune
+0ba29f945bb0f643e155b4a775bf09d5c978d529	OUBLIE	T44 ROLLEN (avec 3af6417dd1, 7f6ce3222d, 56837895db) CONFORME CTRL 20261115T215903Z-M6_ctrl-M6_verlauf-pwtc ; part Tank remplacée (931112cd1c) ; part gfKontrolle (!!drole/!!akteur) absente : gfKontrolle.js:199/206/214 compare encore à "chefin"	avec 3af6417dd1 : point 1 à refaire sur la tête prod
+56837895db0ce7d6731017e7e91b5753dd035517	EN_PROD_AUTRE_FORME	témoins Tank par droit : 931112cd1c (rueckzahlungAusnahme.js:92-93, droit kraftstoff.ausnahme_zeuge) ; tamis fuel retiré aussi en prod	aucune
+3af6417dd1a5ad2c32eed9feca9184bd5ffc50ae	OUBLIE	ROLLEN groupe 1 (droit sonder.gf_cockpit_profil, roles.js + gfKontrolle.js) CONFORME (pwtc) ; M5 20261117T072318Z-M5-M1_liaison-m3-pgpl : « point 1 APRÈS t44a, lot séparé » ; t44a en prod (00d8828b84) ; toujours en attente 20261118T113056Z-M1_liaison-m3-M5-sudf ; absent de 90f504f2bb	refaire point 1 sur la tête prod (roles.js:670 remplacée en place + gfKontrolle.js), nouveau verdict CTRL ; pas de migration ; standard chefin = même comportement
+7f6ce3222df160bf86127e3d12994a7996a9b6d4	EN_PROD_AUTRE_FORME	931112cd1c : kraftstoff/repository.js:3799 ausnahmeZeugen() + rueckzahlungAusnahme.js:93 (droit kraftstoff.ausnahme_zeuge)	aucune
+c752f68065	POSE_SQL	renumérotée 20261115100420_kv_blob_aus_trg_kommentar dans schema_migrations prod	aucune
+c46feaf0f4	ABANDONNE	hotfix Plan-Woche RETIRÉ par le propriétaire : 20261115T062027Z-M4-M6_ctrl-av3s, 20261115T063022Z-M6_ctrl-M6_perf-udq5 (« ni c46feaf0f4 ni a6c96a80cc ») ; prod planung.js sans _hfEinFlug	aucune
+c46feaf0f4397865c5562167b69a70d51280aa8d	ABANDONNE	même commit que c46feaf0f4	aucune
+2afc6828d9	EN_PROD_AUTRE_FORME	cherry-pick équivalent 54525d0998 (ancêtre de prod)	aucune
+6dda33c6c0	EN_PROD_AUTRE_FORME	équivalent 78f2c8af86 + 0f510e96fe en prod : chat/repository.js:333 fadenLesen (sGetViele)	aucune
+6dda33c6c0accbbb1b546004edd2675c3b05dee2	EN_PROD_AUTRE_FORME	même commit que 6dda33c6c0	aucune
+a6c96a80cc	ABANDONNE	version PERF du même hotfix plan-doppel, retirée (udq5)	aucune
+a6c96a80cc28a64c6ea22d7bed1c75d555ea2660	ABANDONNE	même commit que a6c96a80cc	aucune
+0ab2e7c1c6	OUTIL	scripts/v10/lauf4/kontrollen.mjs seul	aucune
+fdcb6cca28	EN_PROD_AUTRE_FORME	équivalent 17ba56db26 en prod (demoData.js:271, certificat échu de démo)	aucune
