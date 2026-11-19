@@ -8,3 +8,6 @@ Clés neuves (AUS) : kraftstoff:tag_absage_grund_1119, ma:profil_pw_hinweis_1119
 +5 03:35:08Z : index-BB0MMcpk.js ; accueil méd 0,174 s ; bundle méd 0,218 s ; err24 0 ; porte MA 58 411 o / ≈ 72 ms ; carte 991 ab9c tenue.
 CLÉ ma:profil_pw_hinweis_1119 = "an" : UPDATE 03:38:00.092Z ; 991 ab9c → 992 fe674f8b6426 = attendu, CMP IDENTIQUE ; err24 0. R9 staging K45A PASS ×3 (03:34Z).
 CLÉ kraftstoff:tag_absage_grund_1119 = "an" : UPDATE 03:39:00.092Z ; 992 fe67 → 993 d78956af9e46 = attendu, CMP IDENTIQUE ; err24 0 ; app_state_schalter_an côté serveur = true. R9 staging K45B PASS ×3 (03:37Z).
++5 clés A/B 03:44:08Z : accueil méd 0,129 s, bundle 0,215 s, err24 0, carte 993 d789 tenue ; 0 écriture state:fuelreq en 6 min (pas de trafic à juger).
+Mesure Datensicherung (condition CTRL uote), staging admin 1280 : écran affiché AUS 630 ms / AN 623 ms ; AN lit 4 têtes backup:* = 353 octets. Prod : aucune photo backup:*:latest n'existe (effet nul aujourd'hui). Porte ② (zones PERF) : exceptions sicherungKopf.js + DiagnoseView accordées par M6.
+CLÉ perf:sicherung_nur_kopf_1119 = "an" : UPDATE 03:46:00.081Z ; 993 d789 → 994 31e8699deea2 = attendu, CMP IDENTIQUE ; err24 0. R9 staging K45C PASS ×3 (03:39Z).
