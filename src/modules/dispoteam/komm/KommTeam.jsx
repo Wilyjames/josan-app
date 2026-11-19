@@ -36,7 +36,7 @@ import { useSichtbar, useMinute, feldHoehe } from "../hooks.js";
 import { dispoGruppeRepository, gruppeInfo, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
 import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden } from "../gruppeSpeicher.js"; import { josanVomKopf } from "./josanKopf.js"; import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { teamServer } from "../../chat/teamRechte.js";
-import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../../chat/alleKanal.js"; import { alleTestkontoAn, alleTestkontoSperre, alleSendeFehler } from "../../chat/alleTestkonto.js";   /* 18.11 HOTFIX Alle/Testkonto (team:alle_testkonto_hinweis, AUS) */ import GeburtstagKarte from "../../chat/components/GeburtstagKarte.jsx"; import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag, schonGratuliert, feierTexte } from "../../chat/geburtstagFeier.js";
+import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../../chat/alleKanal.js"; import { alleTestkontoAn, alleTestkontoSperre, alleSendeFehler } from "../../chat/alleTestkonto.js";   /* 18.11 HOTFIX Alle/Testkonto (team:alle_testkonto_hinweis, AUS) */ import GeburtstagKarte from "../../chat/components/GeburtstagKarte.jsx"; import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag, schonGratuliert, feierTexte } from "../../chat/geburtstagFeier.js"; import { glueckwunschSelbstAn, vorschlag as gebVorschlag, andereVorschlaege, fokusAmEnde, vorschlaegeZeigen } from "../../chat/geburtstagSelbst.js";   /* 19.11 HOTFIX (Proprietaire) : le vœu s'écrit soi-même (chat:glueckwunsch_selbst_1119, AUS) */
 import { gruppenServer, gruppenText, neueGruppenNachrichtId, bestaetigungZustand, darfBestaetigungVerlangen } from "../../chat/gruppen.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../../notifications/push.js";
 import { useNotifications } from "../../notifications/hooks.js";
@@ -70,7 +70,7 @@ const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypt
 const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));
 
 /** La conversation : en-tête (chead), épinglé, messages, saisie (comp) — le gabarit de renderChat. */
-const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur im Speicher ; geleert, wenn Team sich schließt */ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten = null, bearbeitenMax = 4000, zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, fuerMichOk = false, kopfMehr = [], onLoeschen = null, onEntfernen = null, onKopieren = null, onWeiterleiten = null, onInfo = null }) {
+const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur im Speicher ; geleert, wenn Team sich schließt */ function Gespraech({ vorlage = null, oben = null, onProfil = null, fotoVon = null, onBearbeiten = null, bearbeitenMax = 4000, zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, fuerMichOk = false, kopfMehr = [], onLoeschen = null, onEntfernen = null, onKopieren = null, onWeiterleiten = null, onInfo = null }) {
   const [kopfMenue, setKopfMenue] = useState(null);
   const [attMenue, setAttMenue] = useState(null);   // E8 : le ＋ de la saisie (attachMenu de la palette) — Dokument · Anforderung an Mitarbeiter   // B7 : l'ancre du ⋮ de l'en-tête (headMenu de la palette)
   const [typ, setTyp] = useState("msg");
@@ -147,7 +147,7 @@ const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur 
   if (!neuStand && stand) setNeuStand(stand);   // l'état figé au premier rendu du fil chargé (motif « état d'un rendu précédent »)
   const erstNeu = stand && stand.id ? eintraege.findIndex((e) => !e.tag && e.m && e.m.id === stand.id) : -1;
   const nNeu = stand ? stand.n : 0;
-  const grow = () => feldHoehe(taRef.current, 120);   // rev : die Höhe nur, wenn sie sich ändert (kein Layout des Fadens je Taste)
+  const grow = () => feldHoehe(taRef.current, 120);  const [vorlageN, setVorlageN] = useState(() => (vorlage ? vorlage.n : 0)), [fokusN, setFokusN] = useState(0); if (vorlage && vorlage.n !== vorlageN) { setVorlageN(vorlage.n); setFokusN(vorlage.n); setBearb(null); setText(vorlage.text); } useEffect(() => { if (!fokusN || typeof document === "undefined") return; const el = document.getElementById("text"); fokusAmEnde({ current: el }); if (el) feldHoehe(el, 120); vorschlaegeZeigen(); }, [fokusN]);   /* 19.11 HOTFIX (chat:glueckwunsch_selbst_1119) : la proposition du vœu remplit la saisie (modifiable), le curseur à la fin */ /* rev : die Höhe nur, wenn sie sich ändert (kein Layout des Fadens je Taste) */
   const kandidaten = useMemo(() => (typ === "ver" ? baustellenKandidaten(quellen || {}) : []), [typ, quellen]);
   const hat = !!(text.trim() || datei || (typ === "ver" && ref));
   const bearbMax = bearb ? text.trim().length > bearbeitenMax : false;
@@ -594,7 +594,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // 10.11 KOMM-12 (Proprietaire : « un anniversaire doit être célébré dans le groupe où il y a tout le monde, avec un très beau
   // message en allemand ») : la carte de fête en tête du fil Alle et dans l'aperçu de sa ligne ; le vœu est un message
   // ordinaire au nom de qui clique (geburtstagFeier.js), un par collègue et par jour.
-  const [feier, setFeier] = useState([]), [ichK, setIchK] = useState(""), [gebBusy, setGebBusy] = useState(null);
+  const [feier, setFeier] = useState([]), [ichK, setIchK] = useState(""), [gebBusy, setGebBusy] = useState(null); const [gebEntw, setGebEntw] = useState(null), gebSelbst = glueckwunschSelbstAn();   /* 19.11 HOTFIX : { ma, id, andere, vorlage } */
   useEffect(() => { let aus = false; geburtstageHeute().then((l) => { if (!aus) setFeier(l); }); ichSchluessel().then((k) => { if (!aus) setIchK(k); }); return () => { aus = true; }; }, [profilTakt]);
   // KOMM-DESIGN-7 · API b/c : réactions d'Alle et serveur typé. Sous nurLesen, rien n'est lu (kommServer) et rien ne s'affiche.
   const [alleReakt, setAlleReakt] = useState(null);
@@ -815,15 +815,15 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     finally { setBusy(false); }
   };  // 10.11 KOMM-12 : le vœu d'anniversaire — la même porte que la saisie du fil Alle (team_alle_senden), id stable.
   const gebTag = berlinTag();
-  const gebGesendet = (p) => !!ichK && schonGratuliert(alleZ.nachrichten, glueckwunschId(p, gebTag, ichK));
+  const gebGesendet = (p) => !!ichK && schonGratuliert(alleZ.nachrichten, glueckwunschId(p, gebTag, ichK)); const gebAktiv = () => (gebSelbst && gebEntw && !schonGratuliert(alleZ.nachrichten, gebEntw.id) ? gebEntw : null); const gebSchreiben = (p) => { const v = gebVorschlag(p, gebTag, ichK); setGebEntw((x) => ({ ma: p.ma, id: glueckwunschId(p, gebTag, ichK), andere: andereVorschlaege(p, v.index), vorlage: { text: v.text, n: ((x && x.vorlage && x.vorlage.n) || 0) + 1 } })); }; const gebVorschlagNehmen = (t) => setGebEntw((x) => (x ? { ...x, vorlage: { text: t, n: x.vorlage.n + 1 } } : x));   /* 19.11 HOTFIX : le clic n'envoie RIEN, il remplit la saisie */
   const gratulieren = nurLesen || !alleZ.darfSchreiben || !ichK || alleTk ? null : (p) => {
-    if (gebBusy) return;
+    if (gebSelbst) { gebSchreiben(p); return; } if (gebBusy) return;
     setGebBusy(p.ma);
     const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, alleInhalt(tx), { nurLesen }).catch((e) => { throw alleSendeFehler(e, { an: alleTkAn, email: ich.email }); }) };
     mit(async () => { const r = await alleSendenSchritt({ server, zustand: alleZ, text: glueckwunschText(p), id: glueckwunschId(p, gebTag, ichK) }); if (r.gesendet) await alleLaden(); }, "Die Nachricht konnte nicht gesendet werden.")
       .finally(() => setGebBusy(null));
   };
-  const gebKarte = feier.length ? <GeburtstagKarte liste={feier} tt={tt} busy={gebBusy} gesendet={gebGesendet} onGratulieren={gratulieren} /> : null;
+  const gebKarte = feier.length ? <GeburtstagKarte liste={feier} tt={tt} busy={gebBusy} gesendet={gebGesendet} onGratulieren={gratulieren} {...(gebSelbst ? { selbst: true, entwurf: gebEntw, onVorschlag: gebVorschlagNehmen } : {})} /> : null;
   const gebVorschau = feier.length ? (feierTexte(feier) || {}).vorschau || "" : "";
 
   const gruppeId = useRef({ id: null, schluessel: null });
@@ -844,10 +844,10 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (cur === FIX.alle) {
       const t = alleKanalText(text);
       if (!t) { if (toast) toast(tt("Nachricht zu lang"), "warn"); return false; }
-      const aId = stabileId(alleId.current, [t, art, due, !!dringend, zitat && zitat.id], neueAlleId);   // 11.11 (Audit K9) : die Id hängt am Inhalt — ein GEÄNDERTER Text nach einem Fehlversuch ist eine neue Nachricht
+      const geb = gebAktiv(), aId = geb ? geb.id : stabileId(alleId.current, [t, art, due, !!dringend, zitat && zitat.id], neueAlleId);   /* 19.11 HOTFIX : le vœu écrit depuis la carte porte l'id geb-… */   // 11.11 (Audit K9) : die Id hängt am Inhalt — ein GEÄNDERTER Text nach einem Fehlversuch ist eine neue Nachricht
       const wie = alleTyp ? { art: art === "erinnerung" ? "erinnerung" : "nachricht", frist: art === "erinnerung" ? faelligAus(due, jetzt) : "", dringend: !!dringend } : {};
       const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, { ...alleInhalt(tx, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, { nurLesen }).catch((e) => { throw alleSendeFehler(e, { an: alleTkAn, email: ich.email }); }) };
-      return mit(async () => { const r = await alleSendenSchritt({ server, zustand: alleZ, text: t, id: aId }); if (r.gesendet) { alleId.current.id = null; await alleLaden(); } }, "Die Nachricht konnte nicht gesendet werden.");
+      return mit(async () => { const r = await alleSendenSchritt({ server, zustand: alleZ, text: t, id: aId }); if (r.gesendet) { if (geb) setGebEntw(null); else alleId.current.id = null; await alleLaden(); } }, "Die Nachricht konnte nicht gesendet werden.");
     }
     if (gId) {
       const t = gruppenText(text);
@@ -1233,7 +1233,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
                 return <TeamFadenKopf anker="team.baustelle.kopf" av={<span className="av sm soft km-fk-bs"><Ic n="site" /></span>} titel={f.baustelle} unter={[tt("Baustellen-Chat"), n ? n + " " + tt("Mitarbeiter") : ""].filter(Boolean).join(" · ")} archiviert={!!f.archiviert} onZurueck={() => { setCur(""); setAnsicht("list"); }} />; })()}<Suspense fallback={null}><DispoFaden key={cur} faden={bsFaeden.find((f) => "bs:" + f.id === cur)} data={data} me={{ id: (postIch && postIch.id) || ich.kontoId || null, name: (postIch && postIch.name) || ich.name || "" }} tt={tt} toast={toast} drole={ich.drole} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} nurLesen={!!nurLesen} onZurueck={() => { setCur(""); setAnsicht("list"); }} /></Suspense></section>
               : cur === FIX.sakra && sakraHier ? <section className="km-postfach-voll" data-anker="team.sakra"><div className="maapp km-sakra-ma" ref={sakraRahmen}><MaTeamUnterSchirm art="sakra" buero={sakraMichBuero(ich)} onZurueck={() => { setCur(""); setAnsicht("list"); }} /></div></section>               : cur === FIX.brett && brettProps ? <section className="km-postfach-voll" data-anker="team.brett"><TeamFadenKopf anker="team.brett.kopf" titel={tt("Schwarzes Brett")} onZurueck={() => { setCur(""); setAnsicht("list"); }} /><Suspense fallback={null}><SchwarzesBrettFaul {...brettProps} /></Suspense></section> : maOffen && maAkte && maAkte.id === maOffen.id ? <section className="km-postfach-voll" data-anker="team.ma.akte"><PostfachAktionen maId={maOffen.id} wer={maOffen.name || maOffen.id} funktion={maOffen.funktion ? String(maOffen.funktion) : ""} nurLesen={!!nurLesen} toast={toast} onZurueck={() => setMaAkte(null)} onSchreiben={() => setMaAkte(null)} tel={maOffen.tel ? anrufHref(maOffen.tel) : ""} go={go} ansichten={ansichten} /></section>
               : maOffen ? <Suspense fallback={null}><MaFaden key={cur} onAktionen={nurLesen ? null : () => setMaAkte(maOffen)} ma={maOffen} msgs={msgs} setMsgs={setMsgs} themen={themen} von={(dgNamen && ich.kontoId && dgNamen.mitglieder[String(ich.kontoId).toLowerCase()]) || ich.name || tt(DROLE_LABEL[ich.drole] || "Disposition")} nurLesen={!!nurLesen} toast={toast} onZurueck={() => setAnsicht("list")} /></Suspense>
-              : zeile ? <Gespraech key={zeile.id} oben={cur === FIX.alle ? gebKarte : null} onProfil={profilVon} fotoVon={fotoVonBlase} onBearbeiten={onBearbeiten} bearbeitenMax={MAX_ZEICHEN[bearbQuelle] || 4000} zeile={zeile} eintraege={ansichtE} untertitel={untertitel} sys={sys} istGruppe={istGruppe} kannSchreiben={kannSchreiben} sperre={sperre}
+              : zeile ? <Gespraech key={zeile.id} vorlage={cur === FIX.alle && gebSelbst && gebEntw ? gebEntw.vorlage : null} oben={cur === FIX.alle ? gebKarte : null} onProfil={profilVon} fotoVon={fotoVonBlase} onBearbeiten={onBearbeiten} bearbeitenMax={MAX_ZEICHEN[bearbQuelle] || 4000} zeile={zeile} eintraege={ansichtE} untertitel={untertitel} sys={sys} istGruppe={istGruppe} kannSchreiben={kannSchreiben} sperre={sperre}
                 onAudio={onAudio} arten={arten} onSenden={onSenden} onAntwort={onAntwort} onErledigt={onErledigt} onZurueck={() => setAnsicht("list")} quellen={quellen} busy={busy}
                 pin={pin} onAnheften={onAnheften} onZusagen={onZusagen} toast={toast}
                 dringendOk={cur === FIX.alle ? alleTyp : gId ? gruppeDringendOk(gOffen && gOffen.id === gId ? gOffen : null) : true} zitatOk={!nurLesen && (cur === FIX.team || !!kollege || (cur === FIX.alle && alleZ.darfSchreiben) || !!gId)} zitatVon={cur === FIX.alle || gId ? teamZitatVon : zitatBauen} fuerMichOk={!!kollege} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} bestOk={!!gId && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null)} onReagieren={gId || cur === FIX.archiv ? null : cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
