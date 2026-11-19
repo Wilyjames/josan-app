@@ -3343,8 +3343,8 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "13:17Z",
+   "etat": "FAIT",
+   "heure": "2026-11-19T14:59:21Z",
    "preuve": "journal T45-PROD 14:59:00Z ; carte d64c3c2ca01a",
    "prevu": "",
    "attendu": "un Mitarbeiter peut répondre à sa semaine même sans entrée existante ; puis protection des homonymes rétablie",
@@ -3354,7 +3354,7 @@
    "phase": "Nuit 19.11",
    "quoi": "HOTFIX : réponse d un Mitarbeiter refusée par le serveur (state:conf2, clé par maId)",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "CTRL 4rbv + cmp"
   },
   {
    "apres": [],
