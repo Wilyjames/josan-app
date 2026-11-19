@@ -33,3 +33,4 @@ CLÉ plan:schreiben_eine_lesung = "an" : UPDATE 06:14:00.099Z ; 999 50cc → 100
 08:47:46Z +5 08:47:05Z : err 0 (info Hook = bruit), rauch 390/1280 0 erreur 0 débordement, vitesse méd 0.141 s, C15 15/15. QUI2 non concluante (visites AUS tuées par manque de mémoire 08:38Z) → QUI3 en file.
 08:54:18Z geld_sicht.doku ein 08:49:00Z (R9 GSdoku2 PASS 08:48:33Z ; GSdoku = ÉCHEC realtime/visite ratée, bruit) ; 1008 97429ccf5d40 CMP IDENTIQUE ; +5 vert (ligne de contrôle ci-dessus).
 09:00:30Z app_config schreib_quittung "an" 08:55:00Z (ligne absente avant ; retour = "aus") ; R9 QUI3 PASS 08:53:55Z + essai serveur annulé (trigger crée la quittance) ; +5 09:00Z : err 0, rauch propre, vitesse 0.137 s ; 0 écriture app_state depuis → 0 quittance (SURVEILLANCE 1re écriture).
+10:44:15Z synchro : carte 1008 = K18 ; C15 15/15 ; 8 quittances prod (1re 10:03:16Z) ; err = info Hook ; vitesse 0.13 s ; zb-porte 17 049 o.

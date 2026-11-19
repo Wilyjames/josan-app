@@ -2775,7 +2775,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "19.11 09:41Z : C15 15/15 ; geld_sicht ×3 en prod (doku 08:49Z) ; schreib_quittung AN 08:55Z (+5 vert, 0 quittance : surveillance) ; carte 1008 97429ccf5d40 (= CTRL K18). Reste : netz:app_config_wache, seule et en dernier. CTRL : fzteam-2, zb-sakra-2, build-schalter-3 CONFORME → ASM (velw). Gestes hors carte sans verdict CTRL (C15 ×3, schreib_quittung) → jugement a posteriori demandé (7f2r).",
+   "note": "19.11 10:44Z : quittances prod vues (8, 1re 10:03Z) ; CTRL accepte a posteriori C15 ×3, schreib_quittung, unterkunft (sdpg). Oublis : 3 branches reconstruites sans auteur interdit (41-42-2 02e3d0ecbd, ob01-lib-2 25a8a7072e, ob01-appjsx-2 6d339772c2, même arbre) → CTRL ; fplan01-uk11 et build-schalter-3 CONFORME → ASM ; istH CONFORME (OUI M3 avant AN). VERTRAG_KOMMA : OUI M3 → branche komma d81b6a9d45, R9 au staging. P12 : OUI de principe M3, correctif du compteur chez M6.diag.",
    "id": "ALLUMER-TOUT-1119",
    "phase": "Nuit 19.11",
    "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
