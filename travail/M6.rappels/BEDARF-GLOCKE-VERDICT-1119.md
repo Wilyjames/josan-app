@@ -29,7 +29,7 @@ M6.rappels, le 2026-11-19T00:53Z (heure prise par date -u). Code lu : e27d61b295
 - Banc : `travail/M6/SQL-1119/banc-bedarf-glocke-zaehlen.mjs` (PGlite 0.5.4, données inventées). Résultat : **14/14 vert**. Il montre aussi qu'une écriture est refusée dans la même forme de transaction.
   - Lancement : `node banc-bedarf-glocke-zaehlen.mjs bedarf-glocke-zaehlen.sql`, avec @electric-sql/pglite installé.
 - SQL de contrôle après allumage (lecture seule). Une ligne réécrite reprend created_at = now(), donc après la fin du premier passage plus rien ne doit naître :
-  \`select count(*) from public.notifications where typ='fz_bedarf' and created_at >= '<heure d'allumage + 10 min>';\` doit rester à **0** une heure après, sauf si le plan a vraiment changé entre-temps. Un chiffre qui monte à chaque ouverture, c'est un ping-pong : remettre la clé à "aus".
+  `select count(*) from public.notifications where typ='fz_bedarf' and created_at >= '<heure d'allumage + 10 min>';` doit rester à **0** une heure après, sauf si le plan a vraiment changé entre-temps. Un chiffre qui monte à chaque ouverture, c'est un ping-pong : remettre la clé à "aus".
 
 ## 3. Verdict
 
