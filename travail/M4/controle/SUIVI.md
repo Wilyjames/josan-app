@@ -3032,3 +3032,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 21:46Z · cmp sperre AN 20:58Z 1017 4f234a3e5792 IDENTIQUE (4 clés cand3b AN)
 ## 21:46Z · hf-homonym-server @30a43f7346 — CONFORME (7 fonctions lues : AUS identique ; m02 = 9 ids attendus ; contre-épreuve 10/16 rouges) ; exception : 200000 en staging 21:08Z avant verdict ; rallumage NON
 ## 21:46Z · hf-r9-reserven @2b9ec08347 — CONFORME (5639/5639)
+
+## 22:32Z · ÉCART CTRL n°6 : CONFORME retirés — homonym-lesen 36f5 (lauf4 anc-decision + kontrollen ⑦ non joués), homonym-server 30a4 (base), r9-reserven 2b9e (lohn/k1 styles.js +4). RÈGLES : lauf4 entier ; App.jsx/styles.js/roles.js → modules/lohn. Pose prod 200000 NON avant -server-2.
+## 22:32Z · r9-reserven-2 @7bab6ec820 — CONFORME (21440 lignes ; lauf4 entier + lohn verts hors hérités ; 5477/5477)
+## 22:32Z · T45.5-3 : ordre propriétaire 21:45Z (z9e6, M3 dcb1) — condition droit levée, clé AUS jusqu'à capture
