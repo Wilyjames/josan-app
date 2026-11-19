@@ -15,7 +15,7 @@ import { ansichtenVon } from "../../lib/roles.js"; import { istStundenJeMitarbei
 import { allEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { C } from "../../styles.js";
 import MonatsAbschluss from "../abschluss/components/MonatsAbschluss.jsx";
-import { gfCockpitPeriodeAn } from "../koordination/gfPeriode.js";   // reprise 19.11 : la ligne « Gesamt » porte GF-06 en prod (clé gf:cockpit_periode, interdite, éteinte) — même source qu'App.jsx
+import { gfCockpitPeriodeAn } from "../koordination/gfPeriode.js";   // reprise 19.11 : la ligne « Gesamt » porte GF-06 en prod (clé GF-06 refusée, éteinte) — même source qu'App.jsx
 import { Empty, I, Kpi, Sec } from "../../legacy/App.jsx";
 const {useEffect,useMemo,useState}=React;
 

@@ -11,7 +11,7 @@ const MODUL = "src/modules/statistik/MonatView.jsx";
 const FIX = new URL("./fixtures/monat-e1.json", import.meta.url);
 // Train 41 (décision M4 …b1ju) : corrections DÉCLARÉES APRÈS le déplacement, ramenées au texte d'avant (nombre exact
 // exigé par analyse) — exactement F2 (5 lignes, statistik:monat_ist_h). Rien d'autre n'est permis.
-// Décision M4 …6nak : le libellé GF-06 est celui de C1a (gf:cockpit_periode), DÉJÀ dans App.jsx du candidat 41 : il voyage
+// Décision M4 …6nak : le libellé GF-06 est celui de C1a, DÉJÀ dans App.jsx du candidat 41 : il voyage
 // avec le texte, il n'est plus une correction. Fixture régénérée UNE fois sur le candidat 41 @202fb77b83 AVANT le
 // déplacement (sha 59f69ac1… → 3f4f182a… ; + gfCockpitPeriodeAn, quartalLabel dans les noms libres).
 const RUECK = [
