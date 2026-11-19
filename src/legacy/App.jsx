@@ -1469,7 +1469,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoStatistik(); // P7 : décisions de Zuordnung (1 Vorschlag ouvert, 1 bestätigt, 1 manuell) + 1 Kosten propre (Statistiker)
     seedeDemoLohn(); // P7 : Lohn-Konfig einstellbar (Ausfall bezahlt ohne Zuschläge, Rundung, Ziel h)
-    seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
+    seedeDemoMaterial().catch(e=>console.warn("[demo] Material",e)); // C7 (audit material) : la promesse ne se perd plus — Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
@@ -3005,7 +3005,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoStatistik(); // P7 : décisions de Zuordnung (1 Vorschlag ouvert, 1 bestätigt, 1 manuell) + 1 Kosten propre (Statistiker)
     seedeDemoLohn(); // P7 : Lohn-Konfig einstellbar (Ausfall bezahlt ohne Zuschläge, Rundung, Ziel h)
-    seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
+    await seedeDemoMaterial(); // C7 (audit material) : attendue avant la suite de la démo — Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
@@ -15406,7 +15406,7 @@ function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeep
   return <MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}
     wer={werName} toast={toast} openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
     drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
-    onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
+    onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}   /* E1 (audit material) : déjà en prod sous une autre forme — MaterialAktionSheet envoie le TOTAL (planMengeNachAusgabe) ; rien à ajouter ici (reprise 19.11) *//>;
 }
 function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
@@ -15505,7 +15505,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
   const radarW=radarWertDraussen(radar,inventar);   // 11-M1 : menge × preis par ligne, pas un preis par article
   const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
   const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
-  const stornoMat=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);
+  const stornoMatAlle=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);const stornoMat=useMemo(()=>week&&((kastenKarte()||{})["ui:material_woche_verbrauch_1119"]==="an")?stornoMatAlle.filter(v=>v.tag===week.tag):stornoMatAlle,[stornoMatAlle,week]);   /* VT2609 material-4 (audit) : le bandeau de l onglet Woche ne compte que la semaine affichée ; la cascade du Verlauf garde tout (stornoMatAlle) */
   // §6.1 — LA PRÉVISION DU BESOIN. Elle ne s'appuie que sur ce qui s'est
   // VRAIMENT passé sur cette même Baustelle : les fois précédentes, combien
   // de matériel pour combien de gens et combien de jours. Ramené à
@@ -15763,7 +15763,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
         Le prix et l'ancienneté viennent de l'inventaire : sans eux,
         l'analyse rendrait des quantités sans valeur. */}
     {seg==="lage"&&<MaterialLage
-      positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)==="defekt")
+      positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)==="defekt").filter(((s)=>v=>{if(!((kastenKarte()||{})["ui:material_woche_verbrauch_1119"]==="an"))return true;const k=(v.artikelId||clean(v.artikel||v.name||""))+"\u0001"+clean(v.baustelle||"");if(s.has(k))return false;s.add(k);return true;})(new Set()))   /* D7 (audit material) : une ligne par Material et Baustelle (la plus récente, planVerlauf est trié du plus neuf) — plus une par jour planifié */
         .map(v=>{const a=artikelZuName(v.artikel||v.name,mat.inventar,v.artikelId).artikel;
           return{artikelId:a&&a.id,name:v.artikel||v.name,menge:v.menge,status:v.status,
             baustelle:v.baustelle,preisCt:a?Math.round((+a.preis||0)*100):0,
@@ -15773,7 +15773,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             // tôt. `v.date` est le jour de la position elle-même.
             seitTagen:(v.date||v.monday)?Math.round((Date.now()-new Date(v.date||v.monday).getTime())/86400000):null};})}
       bestand={(inventar||[]).map(a=>({artikelId:a.id,name:a.name,menge:a.verfuegbar??a.bestand,
-        minMenge:+a.mindest||0,verbrauch30:a.verbrauch30}))}/>}
+        minMenge:+a.mindest||0,verbrauch30:!((kastenKarte()||{})["ui:material_woche_verbrauch_1119"]==="an")?a.verbrauch30:Array.isArray(mat.bewegungen)?mat.bewegungen.filter(b=>b&&b.typ==="verbrauch"&&!b.storniert&&b.artikelId===a.id&&Date.parse(b.ts)>=Date.now()-30*86400000).reduce((s,b)=>s+(+b.menge||0),0):undefined}))}/>}   /* VT2609 material-6 (audit) : la consommation des 30 derniers jours se PRODUIT (mouvements « verbrauch » de l article) ; mouvements pas encore lus = inconnue */
     {/* F1 · update 12 — LE PLAN CONTRE LE GESTE, par Schicht. */}
     {seg==="verbrauch"&&<>
       <div className="plan-toolbar no-print" data-anker="mlv-schicht-wahl">
@@ -15923,11 +15923,11 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           est annulée ne suffit pas : chaque position reçoit une SUITE, et
           celles qui demandent un geste humain se distinguent des autres.
           Rien n'est effacé — le Verlauf reste. */}
-      {stornoMat.length>0&&(()=>{const k=stornoKaskade(stornoMat.map(v=>({...v,
+      {stornoMatAlle.length>0&&(()=>{const k=stornoKaskade(stornoMatAlle.map(v=>({...v,
           kostenCt:Math.round((+(artikelZuName(v.name,mat.inventar,v.artikelId).artikel||{}).preis||0)
             *(mengeZahl(v.menge)||0)*100)})));
         return(<div className="warn-gross mat-storno-warn" data-anker="material-kaskade-storno" data-wert="bestand" role="alert">
-        <div className="mat-storno-warn-kopf"><LinienIcon name="alert" size={16} className="warn-ic" /> <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
+        <div className="mat-storno-warn-kopf"><LinienIcon name="alert" size={16} className="warn-ic" /> <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMatAlle.length})</b> — {tt(k.text)}</div>
         {k.kostenHinweis&&<div className="warn-gross-sub">
           {euro(k.wertBetroffenCt/100)} — {tt(k.kostenHinweis)}</div>}
         {k.positionen.slice(0,12).map((v,i)=>(
@@ -16448,7 +16448,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   // de « rien mesuré » ; la barre lit les mêmes cinq champs qu'avant.
   const tot=einheit.tot;
   const abM=lohnAb[mk]||{};
-  const toggleAb=async(name)=>{const id=maByName(sd,name)?.id||name;if(!abM[id]&&!darfLohn("lohn_freigabe",drole||"",(sd&&sd.schreibrechte)||null))return toast(tt("Für diesen Bereich hast du kein Schreibrecht."),"warn");
+  const toggleAb=async(name)=>{if(((kastenKarte()||{})["lohn:toggleab_garde_1119"]==="an")&&((lohnAb[mk]||{}).zu||lohnMonatZentralZu))return toast((lohnAb[mk]||{}).zu?tt("Monat abgeschlossen — keine Änderung möglich"):lohnMonatSperrMotiv,"warn");/* L26 (audit Lohn, BUGS-947 S018-7) : « abgerechnet » ne bouge plus dans un mois clos — même garde que « LO setzen ✓ » */const lohnUuid=((kastenKarte()||{})["lohn:toggleab_garde_1119"]==="an")&&(kastenKarte()||{})["lohn.ma_uuid_eindeutig"]==="ein";const lohnStufe=f=>((sd&&sd.mitarbeiter)||[]).filter(x=>x&&f(x)&&gleicherName(x.name,name));const lohnTreffer=lohnUuid?([lohnStufe(x=>x.aktiv!==false&&!x.deletedAt),lohnStufe(x=>x.aktiv===false&&!x.deletedAt),lohnStufe(x=>!!x.deletedAt)].find(l=>l.length)||[]):null;if(lohnUuid&&lohnTreffer.length!==1)return toast(lohnTreffer.length>1?tt("Name nicht eindeutig — Lohn nicht freigebbar"):tt("Kein Stammdatensatz — Lohn nicht freigebbar"),"err");const id=lohnUuid?lohnTreffer[0].id:(maByName(sd,name)?.id||name);/* L28 : derrière read_from["lohn.ma_uuid_eindeutig"]="ein" (le même que le serveur ; AUS = comme avant) — l'id de LA fiche, jamais un nom ni un homonyme au hasard */if(!abM[id]&&!darfLohn("lohn_freigabe",drole||"",(sd&&sd.schreibrechte)||null))return toast(tt("Für diesen Bereich hast du kein Schreibrecht."),"warn");
     // AUDIT 06.08 (JOSAN-P1-047) — la case « abgerechnet » EST la libération du
     // salaire, par Mitarbeiter et par mois. Le §10 exige : « Son salaire ne
     // doit pas non plus pouvoir être libéré ou payé tant que la Verwaltung n'a
@@ -16743,7 +16743,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <td className="r">{v.count}</td><td className="r pet">{fmtH(v.net)}</td>
             <td className="r">{euro(v.grund)}</td><td className="r">{v.zu?euro(v.zu):"–"}</td>
             <td className="r b">{euro(v.brutto)}</td>
-            <td onClick={e=>e.stopPropagation()}><label className="chk"><input type="checkbox" checked={!!abM[id]} onChange={()=>toggleAb(n)}/>{abM[id]?"✓":""}</label></td>
+            <td onClick={e=>e.stopPropagation()}><label className="chk"><input type="checkbox" checked={!!abM[id]} disabled={((kastenKarte()||{})["lohn:toggleab_garde_1119"]==="an")&&(!!(lohnAb[mk]||{}).zu||lohnMonatZentralZu)} title={!((kastenKarte()||{})["lohn:toggleab_garde_1119"]==="an")?undefined:(lohnAb[mk]||{}).zu?tt("Monat abgeschlossen — keine Änderung möglich"):(lohnMonatZentralZu?lohnMonatSperrMotiv:"")} onChange={()=>toggleAb(n)}/>{abM[id]?"✓":""}</label></td>
             <td className="r">{open[n]?"▴":"▾"}</td></tr>
           {open[n]&&v.rows.sort((a,b)=>a.date-b.date).map((r,i)=>(<tr key={i} className="lm-det">
             <td className="fns" style={{paddingLeft:22}}>{tt(DAYS_S[r.tag])} {dateLabel(r.date)} · {r.baustelle}{r.wirk.label?` · ${tt(r.wirk.label)}`:""}</td>
@@ -19752,7 +19752,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
         sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"};
-      const glocken=[];for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"])]))   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
+      const glocken=[];for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]),...(((kastenKarte()||{})["zeit:ist_bestreiten_1119"]==="an")&&typ==="reklamation"&&Array.isArray(payload.glockeAuch)?payload.glockeAuch.filter(x=>/^(ma:[\w-]{1,64}|dispo:einsatzleiter)$/.test(String(x))).slice(0,2):[])]))   /* T05 « Zeiten bestreiten » (reprise 19.11, clé zeit:ist_bestreiten_1119 AUS) : la cloche va AUSSI à qui a saisi l Ist (Sakra ou Einsatzleitung) */   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
         glocken.push({
           an,
           typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
