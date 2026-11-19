@@ -161,7 +161,7 @@ describe("③ Les réponses qui SONT des nouvelles gardent leur ligne", () => {
 
   it("DEUX HOMMES, même Schicht : deux lignes", async () => {
     await bestaetigungRepository.antwort({ ...ANTWORT, name: "Hasan Yildiz" });
-    await bestaetigungRepository.antwort({ ...ANTWORT, name: "Milan Alder" });
+    await bestaetigungRepository.antwort({ ...ANTWORT, name: "Sverre Morgental" });
     expect((await glocke()).filter((n) => n.typ === "zuweisung_status")).toHaveLength(2);
   });
 

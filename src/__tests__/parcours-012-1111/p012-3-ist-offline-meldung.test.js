@@ -6,7 +6,7 @@
 // Monatsabschluss gelesen werden kann », qu'il ne met aujourd'hui que dans `hinweis`).
 //
 // PARCOURS 012 (Teamleiter · heures) — 11.11.2026. Mesuré au navigateur, monde de banc local : réseau coupé,
-// Durchführung › 🕐 Zeiterfassung › Fabian Nack 07:00–18:00 › Speichern → champs gelés, puis le toast ci-dessus ;
+// Durchführung › 🕐 Zeiterfassung › Arvid Brachfeld 07:00–18:00 › Speichern → champs gelés, puis le toast ci-dessus ;
 // au retour du réseau rien n'est parti (la saisie n'est pas en file — c'est la décision (b) du 06.11 : un mois
 // illisible se traite comme clos, ce banc NE la remet PAS en cause). Il exige seulement que le refus dise la vérité
 // utile : la lecture a échoué, réessayer. Harnais repris de src/__tests__/h3-module/h3-mois-illisible-traite-comme-clos.test.js.
@@ -61,7 +61,7 @@ afterEach(() => {
 
 const TAG = "09.11-15.11.26";
 const speichern = () => zeitbefundRepository.istSetzen({ sid: `${TAG}|0|0|1`, tag: "2026-11-09",
-  person: { name: "Fabian Nack (erfunden)" }, ort: { weekTag: TAG, bi: 0, d: 0, pi: 1 },
+  person: { name: "Arvid Brachfeld (erfunden)" }, ort: { weekTag: TAG, bi: 0, d: 0, pi: 1 },
   von: "07:00", bis: "18:00", abgleich: "offen", planNetto: 450,
   akteur: AKTEUR, rolle: "teamleiter", kanal: "einsatzleiter" });
 

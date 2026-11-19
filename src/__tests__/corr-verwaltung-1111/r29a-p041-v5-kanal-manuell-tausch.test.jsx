@@ -2,7 +2,7 @@
 // ============================================================
 //  PARCOURS 041 (Verwaltung · Plan, Einsätze, Schichten), 11.11.2026.
 //  Joué dans l'app construite (monde de banc + une confirmation « in Vertretung »
-//  inventée) : Personal › Bestätigungen › « Dorian Hellmann » →
+//  inventée) : Personal › Bestätigungen › « Enno Sandmark » →
 //    TAG « 09.11-15.11.26 » · Karlsruhe Gbf · bestätigt · 💬 WhatsApp · 🖊 … in Vertretung
 //  Le dossier sert à trancher une Schicht contestée « six mois plus tard »
 //  (en-tête de BestaetigungenTab.jsx) : avec la semaine seule, on ne sait pas
@@ -20,15 +20,15 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import BestaetigungenTab from "../../modules/verwaltung/components/BestaetigungenTab.jsx";
 
-const MA = [{ id: "ma-1", name: "Dorian Hellmann" }];
+const MA = [{ id: "ma-1", name: "Enno Sandmark" }];
 const WOCHE = { tag: "09.11-15.11.26", monday: "2026-11-08T23:00:00.000Z",
   blocks: [{ addr: "Gleis 4", titles: Array(7).fill("Karlsruhe Gbf"),
-    days: [{ uhrzeit: "07:00-15:00", pers: ["Dorian Hellmann"] }, { uhrzeit: "07:00-15:00", pers: ["Dorian Hellmann"] }, {}, {}, {}, {}, {}],
-    pers: [{ perDay: [{ gemeldet: "Dorian Hellmann" }, { gemeldet: "Dorian Hellmann" }] }], mat: [] }] };   // r29a : forme réelle du plan (`perDay`, lib/woche.js:810) — l'ancienne forme inventée ne donnait aucune Schicht
+    days: [{ uhrzeit: "07:00-15:00", pers: ["Enno Sandmark"] }, { uhrzeit: "07:00-15:00", pers: ["Enno Sandmark"] }, {}, {}, {}, {}, {}],
+    pers: [{ perDay: [{ gemeldet: "Enno Sandmark" }, { gemeldet: "Enno Sandmark" }] }], mat: [] }] };   // r29a : forme réelle du plan (`perDay`, lib/woche.js:810) — l'ancienne forme inventée ne donnait aucune Schicht
 const eintrag = (quelle, t = 1) => ({ st: "bestaetigt", ts: "2026-11-09T07:00:00Z", quelle, stellvertretend: quelle !== "app",
   erfasst_von: "Erika Testfrau", snap: { b: "Karlsruhe Gbf" }, _t: t });
 const zeige = (schichten, rueck = []) => renderToStaticMarkup(h(BestaetigungenTab, { mitarbeiter: MA, maId: "ma-1", weeks: [WOCHE],
-  conf2: { "09.11-15.11.26_dorian hellmann": { ts: "2026-11-09T07:00:00Z", schichten } }, rueck }));
+  conf2: { "09.11-15.11.26_enno sandmark": { ts: "2026-11-09T07:00:00Z", schichten } }, rueck }));
 const zellen = (html, lbl) => [...html.matchAll(new RegExp(`data-lbl="${lbl}">(.*?)</td>`, "g"))].map((m) => m[1].replace(/<[^>]+>/g, ""));
 
 describe("Parcours 041 · Personal › Bestätigungen (Verwaltung)", () => {
@@ -48,7 +48,7 @@ describe("Parcours 041 · Personal › Bestätigungen (Verwaltung)", () => {
     expect(kanal.sort()).toEqual(["☎ Telefon", "📱 App"].sort());
   });
   it("③ la puce d'une Rückmeldung dit « Telefon » comme la table, pas la valeur brute « telefon »", () => {
-    const html = zeige({}, [{ id: "r1", tag: "09.11-15.11.26", name: "Dorian Hellmann", antwort: "bestaetigt", quelle: "telefon",
+    const html = zeige({}, [{ id: "r1", tag: "09.11-15.11.26", name: "Enno Sandmark", antwort: "bestaetigt", quelle: "telefon",
       erfasst_von: "Erika Testfrau", empfangen_am: "2026-11-09T06:55:00Z" }]);
     const chips = [...html.matchAll(/class="kf-chip grau">(.*?)<\/span>/g)].map((m) => m[1]);
     expect(chips).not.toContain("telefon");

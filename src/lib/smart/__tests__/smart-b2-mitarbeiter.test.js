@@ -24,12 +24,12 @@ const WEEKS = [{
       { uhrzeit: "07:00-15:00", kunde: "Infrago", anr: "A-1" }, {}, {}, {}, {}, {}],
     pers: [
       { perDay: [{ gemeldet: "Alain Nguemnang", funktion: "SA" }, { gemeldet: "Alain Nguemnang", funktion: "SA" }, {}, {}, {}, {}, {}] },
-      { perDay: [{ gemeldet: "Timon Neuber", funktion: "SI" }, {}, {}, {}, {}, {}, {}] },
+      { perDay: [{ gemeldet: "Linus Tannreich", funktion: "SI" }, {}, {}, {}, {}, {}, {}] },
     ],
     mat: [],
   }],
 }];
-const SD = { mitarbeiter: [{ id: "m1", name: "Alain Nguemnang" }, { id: "m2", name: "Timon Neuber" }] };
+const SD = { mitarbeiter: [{ id: "m1", name: "Alain Nguemnang" }, { id: "m2", name: "Linus Tannreich" }] };
 const DOK_TYPEN = [{ id: "t1", name: "Führerschein", befristet: true }];
 const MA_DOK = [
   { id: "d1", mitarbeiterId: "m1", typId: "t1", gueltigBis: "2026-10-20" },
@@ -104,7 +104,7 @@ describe("UNITÉ · ② le Beifahrer prend ses phrases chez la maison", () => {
     const data = { antraege: [
       { name: "Alain Nguemnang", typ: "Urlaub", status: "offen" },
       { name: "Alain Nguemnang", typ: "Vorschuss", status: "abgezogen" },
-      { name: "Timon Neuber", typ: "Urlaub", status: "offen" },
+      { name: "Linus Tannreich", typ: "Urlaub", status: "offen" },
     ] };
     expect(offeneAntraege(data.antraege, "Alain Nguemnang")).toHaveLength(1);
     //  Et un statut que la maison ne tient pas pour clos reste ouvert ici.

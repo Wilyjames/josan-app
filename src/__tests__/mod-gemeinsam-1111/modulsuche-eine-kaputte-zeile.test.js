@@ -11,7 +11,7 @@ import { describe, it, expect } from "vitest";
 import { modulSuchen } from "../../modules/gemeinsam/modulSuche.js";
 
 const FAHRZEUGE = [
-  { id: "f1", kz: "GG-JS 214", fahrer: { name: "Bertil Bornemann" } },
+  { id: "f1", kz: "GG-JS 214", fahrer: { name: "Joris Fernbach" } },
   { id: "f2", kz: "GG-JS 215" },                                   // fiche ancienne : pas de fahrer
   { id: "f3", kz: "GG-JS 216", fahrer: { name: "Carla Christ" } },
 ];
@@ -42,6 +42,6 @@ describe("modulSuchen · une ligne qui casse", () => {
     const q = { ...quelleFahrzeuge, zeile: (o) => ({ titel: o.kz, art: "Fahrzeug", bezug: (o.fahrer || {}).name }) };
     const g = modulSuchen([q], "gg js", { jeGruppe: 2 });
     expect(g[0].gesamt).toBe(3);
-    expect(g[0].treffer.map((t) => [t.schluessel, t.titel, t.art, t.bezug])).toEqual([["f1", "GG-JS 214", "Fahrzeug", "Bertil Bornemann"], ["f2", "GG-JS 215", "Fahrzeug", ""]]);
+    expect(g[0].treffer.map((t) => [t.schluessel, t.titel, t.art, t.bezug])).toEqual([["f1", "GG-JS 214", "Fahrzeug", "Joris Fernbach"], ["f2", "GG-JS 215", "Fahrzeug", ""]]);
   });
 });

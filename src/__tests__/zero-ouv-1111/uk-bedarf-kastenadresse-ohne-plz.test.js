@@ -3,7 +3,7 @@
 //  Parcours 039 (Disposition · profil Unterkunft, téléphone 390×844), monde de banc :
 //  Unterkunft › 📍 Baustellen-Adressen : « Karlsruhe Gbf · Beispielweg 2 · 76137 ·
 //  Karlsruhe » (et « 4/5 Adressen vollständig »). Unterkunft › 🛏 Bedarf, KW 46 :
-//  « 📍 Güterbahnhof Karlsruhe … Dorian Hellmann … ? Adresse fehlt — prüfen · fehlt:
+//  « 📍 Güterbahnhof Karlsruhe … Enno Sandmark … ? Adresse fehlt — prüfen · fehlt:
 //  PLZ/Ort der Baustelle », pour les trois personnes du chantier.
 //  Cause : l'adresse libre du Kasten (« Güterbahnhof Karlsruhe », sans PLZ) passe
 //  DEVANT l'adresse du registre dès qu'elle n'est pas vide, même incomplète :

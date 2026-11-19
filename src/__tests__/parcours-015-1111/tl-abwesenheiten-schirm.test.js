@@ -91,8 +91,8 @@ beforeAll(async () => {
   // Un Mitarbeitergespräch déposé par un Mitarbeiter (comme le fait la MA-App, typ gespraech).
   const liste = await antraegeLesen();
   // F7 : un Urlaub accordé pour le SEUL 19.11.2026 (erfunden).
-  liste.push({ id: "p015-u1", typ: "urlaub", status: "genehmigt", name: "Fabian Nack", von: "2026-11-19", bis: "2026-11-19", erstellt: "2026-11-01T08:00:00.000Z", entschieden: "2026-11-02T08:00:00.000Z" });
-  liste.push({ id: "p015-g1", typ: "gespraech", status: "eingereicht", name: "Dorian Hellmann", von: "2026-11-12", bis: "2026-11-12", erstellt: new Date().toISOString() });
+  liste.push({ id: "p015-u1", typ: "urlaub", status: "genehmigt", name: "Arvid Brachfeld", von: "2026-11-19", bis: "2026-11-19", erstellt: "2026-11-01T08:00:00.000Z", entschieden: "2026-11-02T08:00:00.000Z" });
+  liste.push({ id: "p015-g1", typ: "gespraech", status: "eingereicht", name: "Enno Sandmark", von: "2026-11-12", bis: "2026-11-12", erstellt: new Date().toISOString() });
   await db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:antraege'", [JSON.stringify(liste)]);
   const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".wasm": "application/wasm", ".webmanifest": "application/manifest+json" };
   server = http.createServer((req, res) => {
@@ -135,8 +135,8 @@ describe("Parcours 015 · Teamleiter · Abwesenheiten (téléphone)", () => {
     await page.waitForTimeout(1000);
     const nach = await page.locator(".abw-heute").innerText();
     await ctx.close();
-    expect(vor, "témoin : le 19.11 à 23:58, Fabian Nack est absent").toContain("Fabian Nack");
-    expect(nach, "le 20.11 à 00:02, son congé du 19.11 est fini").not.toContain("Fabian Nack");
+    expect(vor, "témoin : le 19.11 à 23:58, Arvid Brachfeld est absent").toContain("Arvid Brachfeld");
+    expect(nach, "le 20.11 à 00:02, son congé du 19.11 est fini").not.toContain("Arvid Brachfeld");
   }, 180000);
 
   async function abwesenheiten(page) {
@@ -153,7 +153,7 @@ describe("Parcours 015 · Teamleiter · Abwesenheiten (téléphone)", () => {
     await page.waitForTimeout(800);
     const t = await page.locator("body").innerText();
     await ctx.close();
-    expect(t, "témoin : l'absence d'un jour (19.11) est listée").toContain("Fabian Nack");
+    expect(t, "témoin : l'absence d'un jour (19.11) est listée").toContain("Arvid Brachfeld");
     expect(t).not.toMatch(/(^|[^\d])1 Tage\b/);
   }, 180000);
 });

@@ -1,11 +1,11 @@
-// Démo MA · trois Schichten pour le compte démo (Dorian Hellmann) : à venir, en cours, finie.
+// Démo MA · trois Schichten pour le compte démo (Enno Sandmark) : à venir, en cours, finie.
 // Calées sur l'instant courant ; placées sur le jour Berlin de leur DÉBUT (jour −1 / +1 = semaine voisine) ;
 // noms fictifs ; ajoutées EN DERNIER de leur semaine (aucun index de bloc ne bouge).
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { demoData } from "../demoData.js";
 import { demoSchichtenDev, DEMO_SCHICHT_ZUSTAND } from "../demoSchichtenDev.js";
 
-const MA = "Dorian Hellmann";
+const MA = "Enno Sandmark";
 const MIN = 60000;
 const berlin = (ms) => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms)).map((x) => [x.type, x.value])); return { tag: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}` }; };
 const tageZwischen = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000);

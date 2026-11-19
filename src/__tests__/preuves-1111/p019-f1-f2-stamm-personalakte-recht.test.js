@@ -3,7 +3,7 @@
 //  PARCOURS 019 (11.11.2026) · Teamleiter · Stammdaten › Mitarbeiter.
 //
 //  JOUÉ (monde de banc, build de prod) :
-//  ① Nom « Dorian Hellmann » → « Dorian Hellmann Jr », sortie du champ :
+//  ① Nom « Enno Sandmark » → « Enno Sandmark Jr », sortie du champ :
 //     app:stammdaten ENREGISTRE le nouveau nom ; toast « Name geändert —
 //     Planung und Einträge wurden mitgeführt (155) » (faux) ; puis
 //     rpc/mitarbeiter_umbenennen 403 « Keine Berechtigung — Namen ändert, wer

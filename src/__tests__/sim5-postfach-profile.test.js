@@ -48,7 +48,7 @@ import {
 
 const ADMIN = { art: "dispo", drole: "master" };
 const LOHN = { art: "dispo", drole: "lohn" };
-const MA = { art: "ma", id: "dorian-hellmann" };
+const MA = { art: "ma", id: "enno-sandmark" };
 
 const PF_SRC = readFileSync(new URL("../modules/notifications/postfach.js", import.meta.url), "utf8");
 const GLOCKE_SRC = readFileSync(
@@ -65,7 +65,7 @@ const POST = [
     titel: "Tankbeleg fehlt", created_at: "2026-10-21T09:00:00.000Z" },
   { id: "p-alle-ma", an: "ma:*", typ: "anschlag", prioritaet: "info",
     titel: "Anschlag", created_at: "2026-10-22T08:00:00.000Z" },
-  { id: "p-dorian", an: "ma:dorian-hellmann", typ: "schicht_zuweisung", prioritaet: "kritisch",
+  { id: "p-dorian", an: "ma:enno-sandmark", typ: "schicht_zuweisung", prioritaet: "kritisch",
     titel: "Schicht zugewiesen", created_at: "2026-10-22T09:00:00.000Z" },
   { id: "p-samir", an: "ma:samir-khaled", typ: "schicht_aenderung", prioritaet: "kritisch",
     titel: "Schicht geändert", created_at: "2026-10-22T10:00:00.000Z" },
@@ -75,7 +75,7 @@ const POST = [
 
 /** L'état lu de CHACUN, rangé sous son propre carnet (n°54 : la lecture est
  *  personnelle). Dorian a lu sa Schicht ; personne d'autre n'a rien lu. */
-const STATUS = { "ma:dorian-hellmann": { "p-dorian": { g: "2026-10-22T11:00:00.000Z" } } };
+const STATUS = { "ma:enno-sandmark": { "p-dorian": { g: "2026-10-22T11:00:00.000Z" } } };
 
 async function postKleben() {
   await sSet(KV_NOTIF_V2_KEY, POST);
@@ -104,7 +104,7 @@ describe("SIM5 · Postfach — l'Administrator voit tout", () => {
       .toBe("dispo:master");
     for (const drole of Object.keys(DISPO_ALLOW))
       expect(ids, `la boîte du profil ${drole} manque`).toContain("dispo:" + drole);
-    expect(ids, "« même les Mitarbeiter doivent avoir leur Postfach »").toContain("ma:dorian-hellmann");
+    expect(ids, "« même les Mitarbeiter doivent avoir leur Postfach »").toContain("ma:enno-sandmark");
     expect(ids, "le Mitarbeiter d'à côté aussi").toContain("ma:samir-khaled");
     expect(ids, "la cinquième forme d'adresse a sa boîte").toContain("konto:k-7731");
     expect(new Set(ids).size, "aucune boîte en double").toBe(ids.length);
@@ -118,7 +118,7 @@ describe("SIM5 · Postfach — l'Administrator voit tout", () => {
 
   it("il SAIT tout : l'état lu qu'il consulte est celui du PROPRIÉTAIRE, pas le sien", async () => {
     const union = await postfachUnion();
-    const dorian = postfachFilter(union, "ma:dorian-hellmann").find((n) => n.id === "p-dorian");
+    const dorian = postfachFilter(union, "ma:enno-sandmark").find((n) => n.id === "p-dorian");
     expect(dorian.gelesen_am, "Dorian a lu sa Schicht : l'Administrator doit le voir")
       .toBe("2026-10-22T11:00:00.000Z");
     const samir = postfachFilter(union, "ma:samir-khaled").find((n) => n.id === "p-samir");
@@ -133,15 +133,15 @@ describe("SIM5 · Postfach — l'Administrator voit tout", () => {
 describe("SIM5 · Postfach — un Mitarbeiter ne voit que le sien", () => {
   it("une seule boîte, la sienne — ni le général, ni celle du voisin", () => {
     const boxen = postfaecherFuer(MA, { adressen: POST.map((n) => n.an) });
-    expect(boxen.map((b) => b.id)).toEqual(["ma:dorian-hellmann"]);
+    expect(boxen.map((b) => b.id)).toEqual(["ma:enno-sandmark"]);
     expect(boxen[0].eigen, "sa boîte est la SIENNE : tous les gestes y restent armés").toBe(true);
-    expect(postfachId(MA)).toBe("ma:dorian-hellmann");
+    expect(postfachId(MA)).toBe("ma:enno-sandmark");
     expect(istAllesSeher(MA)).toBe(false);
   });
 
   it("sa boîte porte ce qui lui est adressé ET la diffusion `ma:*` — rien du voisin", async () => {
     const union = await postfachUnion();
-    expect(postfachFilter(union, "ma:dorian-hellmann").map((n) => n.id).sort())
+    expect(postfachFilter(union, "ma:enno-sandmark").map((n) => n.id).sort())
       .toEqual(["p-alle-ma", "p-dorian"]);
     expect(postfachFilter(union, "ma:samir-khaled").map((n) => n.id).sort())
       .toEqual(["p-alle-ma", "p-samir"]);
@@ -163,7 +163,7 @@ describe("SIM5 · Postfach — un profil ne voit que sa boîte", () => {
     expect(ids).toEqual(["dispo:lohn"]);
     expect(ids, "le Postfach général est la vue de l'Administrator SEUL").not.toContain(ALLGEMEIN);
     expect(ids).not.toContain("dispo:kraftstoff");
-    expect(ids).not.toContain("ma:dorian-hellmann");
+    expect(ids).not.toContain("ma:enno-sandmark");
   });
 
   it("sa boîte = son domaine + le tronc commun, et rien d'autre", async () => {
@@ -191,7 +191,7 @@ describe("SIM5 · Postfach — un profil ne voit que sa boîte", () => {
 
   it("chaque boîte porte son nom d'écran, jamais un identifiant nu", () => {
     expect(postfachLabel({ id: "dispo:lohn", art: "dispo" })).toContain(DROLE_LABEL.lohn);
-    expect(postfachLabel({ id: "ma:dorian-hellmann", art: "ma" })).toContain("dorian-hellmann");
+    expect(postfachLabel({ id: "ma:enno-sandmark", art: "ma" })).toContain("enno-sandmark");
     expect(postfachLabel({ id: ALLGEMEIN, art: "allgemein" })).toBe("Allgemeines Postfach");
   });
 });
@@ -210,7 +210,7 @@ describe("SIM5 · Postfach — consulter la boîte d'un autre n'écrit RIEN", ()
     // la lecture complète du Postfach général, puis trois boîtes étrangères
     const union = await postfachUnion();
     postfachFilter(union, ALLGEMEIN);
-    postfachFilter(union, "ma:dorian-hellmann");
+    postfachFilter(union, "ma:enno-sandmark");
     postfachFilter(union, "ma:samir-khaled");
     postfachFilter(union, "dispo:lohn");
     postfachFilter(union, "konto:k-7731");
@@ -239,9 +239,9 @@ describe("SIM5 · Postfach — consulter la boîte d'un autre n'écrit RIEN", ()
       "sa propre boîte n'est pas étrangère : l'écran d'hier garde tous ses gestes").toBe(false);
     expect(istFremdesPostfach(ADMIN, ALLGEMEIN),
       "le général porte le courrier des autres : consultation pure").toBe(true);
-    expect(istFremdesPostfach(ADMIN, "ma:dorian-hellmann")).toBe(true);
+    expect(istFremdesPostfach(ADMIN, "ma:enno-sandmark")).toBe(true);
     expect(istFremdesPostfach(ADMIN, "dispo:lohn")).toBe(true);
-    expect(istFremdesPostfach(MA, "ma:dorian-hellmann")).toBe(false);
+    expect(istFremdesPostfach(MA, "ma:enno-sandmark")).toBe(false);
   });
 });
 
@@ -433,10 +433,10 @@ describe("SIM5 · Postfach ⑥ — les gestes de mutation ne sont pas OFFERTS", 
   it("l'estampille vit sur la COPIE de lecture, jamais dans le magasin", async () => {
     const vorher = JSON.stringify(MEM["state:notifv2"]);
     const union = await postfachUnion();
-    const fremd = postfachFilter(union, "ma:dorian-hellmann", { fremd: true });
+    const fremd = postfachFilter(union, "ma:enno-sandmark", { fremd: true });
     expect(fremd.length).toBeGreaterThan(0);
     expect(fremd.every((n) => n.nurAnsicht === true), "chaque avis d'une boîte étrangère").toBe(true);
-    expect(postfachFilter(union, "ma:dorian-hellmann").some((n) => n.nurAnsicht),
+    expect(postfachFilter(union, "ma:enno-sandmark").some((n) => n.nurAnsicht),
       "la boîte PROPRE n'est pas estampillée — tous ses gestes restent armés").toBe(false);
     expect(JSON.stringify(MEM["state:notifv2"]), "l'estampille a fui dans le magasin").toBe(vorher);
     expect((await sGetTest(KV_NOTIF_V2_KEY)).some((n) => n.nurAnsicht)).toBe(false);
@@ -458,7 +458,7 @@ describe("SIM5 · Postfach ⑥ — pourquoi la barrière est le seul rempart", (
   it("`erinnern` appelé pour l'avis d'un AUTRE écrit : par id seul, sans destinataire", async () => {
     // semé par la VRAIE porte d'émission, comme le banc SPUR de la maison
     const frist = new Date(Date.now() + 3600000).toISOString();
-    await _kvBackend.sende({ id: "ctrl-dorian", an: "ma:dorian-hellmann", typ: "schicht_kritisch",
+    await _kvBackend.sende({ id: "ctrl-dorian", an: "ma:enno-sandmark", typ: "schicht_kritisch",
       prioritaet: "kritisch", titel: "Kritische Schicht", deadline: frist });
     const vorher = JSON.stringify(MEM["state:notifv2"]);
     await _kvBackend.erinnern(ADMIN, "ctrl-dorian", 3); // l'avis de Dorian, par l'Administrator
@@ -502,9 +502,9 @@ describe("SIM5 · Postfach ⑥ — la barrière d'écriture du panneau", () => {
     vi.doMock("../modules/notifications/hooks.js", () => ({ useNotifications: () => gesten }));
     vi.doMock("../modules/notifications/postfach.js", async (orig) => ({
       ...(await orig()),
-      usePostfach: () => ({ box: fremd ? "ma:dorian-hellmann" : "dispo:master", setBox: () => {},
+      usePostfach: () => ({ box: fremd ? "ma:enno-sandmark" : "dispo:master", setBox: () => {},
         boxen: [{ id: "dispo:master", art: "dispo", eigen: true },
-          { id: "ma:dorian-hellmann", art: "ma", eigen: false }],
+          { id: "ma:enno-sandmark", art: "ma", eigen: false }],
         eigen: "dispo:master", fremd, liste: fremd ? [] : null, laedt: false }),
     }));
     const panel = vi.fn(() => null);
@@ -537,7 +537,7 @@ describe("SIM5 · Postfach ⑥ — la barrière d'écriture du panneau", () => {
   it("dans une boîte étrangère, `onAktion` refuse bestaetigen, ablehnen et snooze", async () => {
     const { props, gesten } = await panelProps({ fremd: true });
     expect(typeof props.onAktion, "le panneau doit garder un handler : `nav` reste").toBe("function");
-    const n = { id: "p-dorian", an: "ma:dorian-hellmann", typ: "schicht_zuweisung",
+    const n = { id: "p-dorian", an: "ma:enno-sandmark", typ: "schicht_zuweisung",
       prioritaet: "kritisch", titel: "Schicht zugewiesen" };
     await props.onAktion(n, { kind: "bestaetigen" });
     await props.onAktion(n, { kind: "ablehnen" }, { grund: "nein" });

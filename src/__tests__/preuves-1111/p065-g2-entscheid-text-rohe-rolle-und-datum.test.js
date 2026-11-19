@@ -5,7 +5,7 @@
 //
 // PARCOURS 065 (Geschäftsführung · Anträge), 11.11.2026, lu dans state:notifv2 du monde de banc après le clic
 // « Genehmigen » de la GF sur un Vorschuss de 250,75 € :
-//   ma:dorian-hellmann  « Vorschuss-Antrag genehmigt » | « (chefin)»
+//   ma:enno-sandmark  « Vorschuss-Antrag genehmigt » | « (chefin)»
 //   dispo:lohn          « Vorschuss genehmigt — vom Lohn abziehen » | « … — 250,75 € · fällig 2026-11-15 »
 // Attendu : le nom du profil tel que l'écran le montre (DROLE_LABEL : « Geschäftsführung ») et la date
 // au format de l'écran (« 15.11.2026 », berlinDatum).

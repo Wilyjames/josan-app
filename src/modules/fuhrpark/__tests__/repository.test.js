@@ -215,7 +215,7 @@ describe("seed démo — le banc de recette", () => {
     const u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen.filter((z) => !z.bis)).toHaveLength(3);
     const alt = u.zuordnungen.find((z) => z.bis);
-    expect(alt).toMatchObject({ fahrzeugId: "fz-corsa", mitarbeiterId: "milan-alder" });
+    expect(alt).toMatchObject({ fahrzeugId: "fz-corsa", mitarbeiterId: "sverre-morgental" });
   });
 
   it("le Crafter (Bus SANS Verbrauch propre) lit l'Einstellung 12,5 l/100 km", async () => {
@@ -233,7 +233,7 @@ describe("seed démo — le banc de recette", () => {
     for (const id of ["fz-caddy", "fz-corsa", "fz-crafter"])
       expect(l.some((f) => f.id === id)).toBe(true);
     // le véhicule zugeordnet du MA démo est proposé d'office au Stepper
-    expect(l.find((f) => f.id === "fz-caddy").mitarbeiterId).toBe("dorian-hellmann");
+    expect(l.find((f) => f.id === "fz-caddy").mitarbeiterId).toBe("enno-sandmark");
     // la liste est identique à celle du repository fuhrpark
     expect(l).toEqual(await fuhrparkRepository.liste());
   });

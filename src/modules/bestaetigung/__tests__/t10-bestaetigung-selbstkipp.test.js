@@ -77,13 +77,13 @@ function mkWeek() {
   b.titles[0] = "Kaiserslautern Hbf";
   b.days[0] = { ...b.days[0], uhrzeit: "07:00-19:00", kunde: "InfraGo" };
   const row = mkPers();
-  row.perDay[0] = { funktion: "100 SI", gemeldet: "Dorian Hellmann", abgerechnet: "", auto: "" };
+  row.perDay[0] = { funktion: "100 SI", gemeldet: "Enno Sandmark", abgerechnet: "", auto: "" };
   b.pers.push(row);
   return { tag: "02.11-08.11.26", monday: new Date(2026, 10, 2).toISOString(), blocks: [b] };
 }
 
-const MA = "Dorian Hellmann";
-const MA_ID = "dorian-hellmann";
+const MA = "Enno Sandmark";
+const MA_ID = "enno-sandmark";
 const maId = (name) => (name === MA ? MA_ID : null);
 
 /** Le MÊME `istAbwesend` que l'effet A2 (App.jsx:7656-7662) : une Abwesenheit

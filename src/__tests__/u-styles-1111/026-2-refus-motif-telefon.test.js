@@ -5,7 +5,7 @@
 //  JOUÉ DANS L'APP (monde de banc, compte einsatzleiter) : Wochenplan ›
 //  Woche › carte du jeudi › « Gemeldet als » : une personne au Pflicht-
 //  Nachweis échu › Entrée. Le refus s'écrit sous le champ :
-//  « ⛔ Dorian Hellmann kann nicht eingeplant werden — Testschein Pflicht
+//  « ⛔ Enno Sandmark kann nicht eingeplant werden — Testschein Pflicht
 //  (abgelaufen · 01.11.26) ». Au bureau il passe sur deux lignes ; au
 //  téléphone l'écran montre « … kann nicht eingeplant werden — T » : le
 //  motif (QUELLE pièce, depuis QUAND) est hors du cadre, il faut faire

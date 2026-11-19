@@ -23,7 +23,7 @@
 //    person-<empreinte>          la Personalakte d'un Mitarbeiter (lot N3), par
 //                                l'EMPREINTE de son id : mesuré au navigateur,
 //                                un id peut être le nom lui-même
-//                                (« dorian-hellmann »)
+//                                (« enno-sandmark »)
 //
 //  RÈGLE 2 DU CONCEPT : une adresse porte des identifiants, JAMAIS un nom. La
 //  clé d'une décision peut contenir le nom d'un homme (`entscheidungen.js`,

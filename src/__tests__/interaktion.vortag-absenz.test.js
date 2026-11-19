@@ -44,14 +44,14 @@ function block(noms) {
   };
 }
 
-const EQUIPE = ["Dorian Hellmann", "Timon Neuber", "Bertil Bornemann"];
+const EQUIPE = ["Enno Sandmark", "Linus Tannreich", "Joris Fernbach"];
 
 describe("le verrou des ABSENCES compte autant que celui des documents", () => {
   it("sans aucun verrou, toute l'équipe est reprise", () => {
     const b = block(EQUIPE);
     const { namen: noms } = teamVomVortagAnwenden(b, 0, 1, {});
     expect(noms).toEqual(EQUIPE);
-    expect(b.pers[0].perDay[1].gemeldet).toBe("Dorian Hellmann");
+    expect(b.pers[0].perDay[1].gemeldet).toBe("Enno Sandmark");
   });
 
   it("celui qui est en congé approuvé N'EST PAS repris", () => {
@@ -59,11 +59,11 @@ describe("le verrou des ABSENCES compte autant que celui des documents", () => {
     // et les documents de Dorian sont parfaitement valides.
     const b = block(EQUIPE);
     const documents = () => null;                       // rien à redire côté papiers
-    const absence = (n) => (n === "Dorian Hellmann" ? "Urlaub genehmigt · 04.08 – 08.08" : null);
+    const absence = (n) => (n === "Enno Sandmark" ? "Urlaub genehmigt · 04.08 – 08.08" : null);
     const { namen: noms } = teamVomVortagAnwenden(b, 0, 1,
       { darfName: (n, fn) => !documents(n, fn) && !absence(n) });
     expect(noms, "Dorian est en congé — il ne doit pas revenir sur le plan")
-      .toEqual(["Timon Neuber", "Bertil Bornemann"]);
+      .toEqual(["Linus Tannreich", "Joris Fernbach"]);
     expect(b.pers[0].perDay[1].gemeldet, "sa case reste VIDE").toBe("");
   });
 
@@ -72,36 +72,36 @@ describe("le verrou des ABSENCES compte autant que celui des documents", () => {
     // Absent de la liste = pas de notification par-dessus son congé.
     const b = block(EQUIPE);
     const { namen: noms, abgelehnt } = teamVomVortagAnwenden(b, 0, 1,
-      { darfName: (n) => n !== "Dorian Hellmann" });
-    expect(noms).not.toContain("Dorian Hellmann");
+      { darfName: (n) => n !== "Enno Sandmark" });
+    expect(noms).not.toContain("Enno Sandmark");
     // n°189 : absent de la liste notifiée, mais PLUS absent de tout. Écarter
     // sans notifier était juste ; écarter sans le dire ne l'était pas.
-    expect(abgelehnt.map((a) => a.name)).toEqual(["Dorian Hellmann"]);
+    expect(abgelehnt.map((a) => a.name)).toEqual(["Enno Sandmark"]);
   });
 
   it("les deux verrous se cumulent : documents OU absence suffit à écarter", () => {
     const b = block(EQUIPE);
-    const documents = (n) => (n === "Timon Neuber" ? "ATWS-Schein (abgelaufen)" : null);
-    const absence = (n) => (n === "Dorian Hellmann" ? "Krank genehmigt" : null);
+    const documents = (n) => (n === "Linus Tannreich" ? "ATWS-Schein (abgelaufen)" : null);
+    const absence = (n) => (n === "Enno Sandmark" ? "Krank genehmigt" : null);
     const { namen: noms } = teamVomVortagAnwenden(b, 0, 1,
       { darfName: (n, fn) => !documents(n, fn) && !absence(n) });
-    expect(noms).toEqual(["Bertil Bornemann"]);
+    expect(noms).toEqual(["Joris Fernbach"]);
   });
 
   it("la FONCTION est reprise même quand la personne est écartée", () => {
     // Le Kasten garde sa structure : l'Einsatzleiter voit la ligne prévue et
     // sait qu'il lui manque quelqu'un. Écarter n'est pas effacer.
     const b = block(EQUIPE);
-    teamVomVortagAnwenden(b, 0, 1, { darfName: (n) => n !== "Dorian Hellmann" });
+    teamVomVortagAnwenden(b, 0, 1, { darfName: (n) => n !== "Enno Sandmark" });
     expect(b.pers[0].perDay[1].funktion, "la fonction reste, le nom pas").toBe("100 SI");
     expect(b.pers[0].perDay[1].gemeldet).toBe("");
   });
 
   it("une case déjà occupée n'est jamais écrasée", () => {
     const b = block(EQUIPE);
-    b.pers[0].perDay[1] = { gemeldet: "Fabian Nack", abgerechnet: "", funktion: "100 SI" };
+    b.pers[0].perDay[1] = { gemeldet: "Arvid Brachfeld", abgerechnet: "", funktion: "100 SI" };
     teamVomVortagAnwenden(b, 0, 1, {});
-    expect(b.pers[0].perDay[1].gemeldet, "le Vorschlag ne remplit que le vide").toBe("Fabian Nack");
+    expect(b.pers[0].perDay[1].gemeldet, "le Vorschlag ne remplit que le vide").toBe("Arvid Brachfeld");
   });
 });
 

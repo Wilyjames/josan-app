@@ -21,7 +21,7 @@ import { artikelStand, mengeGanzFehler, rueckgabeFehler } from "../../modules/ma
 
 const BAU = "P034-Baustelle Nord";
 const BAU2 = "P034-Baustelle Süd";
-const MA = "Dorian Hellmann";
+const MA = "Enno Sandmark";
 const lampe = { id: "p034-lampe", name: "P034 Handlampe LED", kategorie: "signalmittel", einheit: "Stk", bestand: 20, mindest: 1, preis: 10, qrAnzahl: 0 };
 const kabel = { id: "p034-kabel", name: "P034 Erdungskabel", kategorie: "werkzeug", einheit: "Meter", bestand: 100, mindest: 1, preis: 2, qrAnzahl: 0 };
 
@@ -33,7 +33,7 @@ beforeEach(() => {
 });
 const S = () => MEM[MATERIAL_KEY];
 const ausgabe = (artikelId, menge, baustelle = BAU) => materialRepository.bewegungBuchen({ artikelId, typ: "ausgabe", baustelle, menge,
-  wer: "Einsatzleitung", empfaenger: MA, empfaengerId: "dorian-hellmann", gueltigeBaustellen: [BAU, BAU2] });
+  wer: "Einsatzleitung", empfaenger: MA, empfaengerId: "enno-sandmark", gueltigeBaustellen: [BAU, BAU2] });
 
 describe("P034-02 · une unité comptée à la pièce ne se coupe pas", () => {
   it("Ausgabe de 5,5 Stück : refusée, rien n'est écrit", async () => {
@@ -52,7 +52,7 @@ describe("P034-02 · une unité comptée à la pièce ne se coupe pas", () => {
   it("Transfer de 1,5 Stück : refusé", async () => {
     await ausgabe(lampe.id, 2);
     await expect(materialRepository.transferBuchen({ artikelId: lampe.id, vonBaustelle: BAU, nachBaustelle: BAU2, menge: "1,5",
-      wer: "Einsatzleitung", grund: "Bedarf Süd", empfaenger: MA, empfaengerId: "dorian-hellmann", zustand: "einsatzbereit",
+      wer: "Einsatzleitung", grund: "Bedarf Süd", empfaenger: MA, empfaengerId: "enno-sandmark", zustand: "einsatzbereit",
       gueltigeBaustellen: [BAU, BAU2] })).rejects.toThrow(/ganz/i);
   });
 
@@ -79,13 +79,13 @@ describe("P034-02 · le juge pur, et le reste d'une ancienne demi-pièce", () =>
   });
 
   it("une demi-pièce sortie AVANT la règle se rend et se transfère encore, mais seulement en entier (tout le reste)", async () => {
-    const alt = (baustelle, id) => ({ id, artikelId: lampe.id, typ: "ausgabe", baustelle, menge: 2.5, ts: "2026-11-01T08:00:00.000Z", wer: "Einsatzleitung", empfaenger: MA, empfaengerId: "dorian-hellmann" });
+    const alt = (baustelle, id) => ({ id, artikelId: lampe.id, typ: "ausgabe", baustelle, menge: 2.5, ts: "2026-11-01T08:00:00.000Z", wer: "Einsatzleitung", empfaenger: MA, empfaengerId: "enno-sandmark" });
     S().bewegungen.push(alt(BAU, "p034-alt-1"), alt(BAU2, "p034-alt-2"));
     await expect(materialRepository.bewegungBuchen({ artikelId: lampe.id, typ: "rueckgabe", baustelle: BAU, menge: "1,5", wer: "Einsatzleitung" })).rejects.toThrow(/ganze Zahl/);
     await materialRepository.bewegungBuchen({ artikelId: lampe.id, typ: "rueckgabe", baustelle: BAU, menge: "2,5", wer: "Einsatzleitung" });
     expect(S().bewegungen.filter((b) => b.typ === "rueckgabe").map((b) => b.menge)).toEqual([2.5]);
     const transfer = (menge) => materialRepository.transferBuchen({ artikelId: lampe.id, vonBaustelle: BAU2, nachBaustelle: BAU, menge,
-      wer: "Einsatzleitung", grund: "Bedarf Nord", empfaenger: MA, empfaengerId: "dorian-hellmann", zustand: "einsatzbereit", gueltigeBaustellen: [BAU, BAU2] });
+      wer: "Einsatzleitung", grund: "Bedarf Nord", empfaenger: MA, empfaengerId: "enno-sandmark", zustand: "einsatzbereit", gueltigeBaustellen: [BAU, BAU2] });
     await expect(transfer("0,5")).rejects.toThrow(/ganze Zahl/);
     await transfer("2,5");
   });

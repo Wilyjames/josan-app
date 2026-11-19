@@ -4,7 +4,7 @@ import { unterkunftSuchQuellen } from "../sucheQuellen.js";
 import { modulSuchen } from "../../gemeinsam/modulSuche.js";
 
 const unterkuenfte = [
-  { id: "uk-1", name: "Pension Rheinblick", typ: "Pension", adresse: "Rheinstr. 4, Speyer", baustelle: "Bahnhof Bruchsal", eigentuemer: "Frau Albers", belegungen: [{ name: "Milan Alder" }] },
+  { id: "uk-1", name: "Pension Rheinblick", typ: "Pension", adresse: "Rheinstr. 4, Speyer", baustelle: "Bahnhof Bruchsal", eigentuemer: "Frau Albers", belegungen: [{ name: "Sverre Morgental" }] },
   { id: "uk-2", name: "Monteurhaus Süd", adresse: "Am Ring 9, Landau" },
   { id: "uk-3", name: "Alte Mühle", deletedAt: "2026-10-01" },
 ];
@@ -25,7 +25,7 @@ describe("SUCHE-MODULE L3 · sources Unterkunft", () => {
     expect(modulSuchen(q, "karlsruhe")[0]).toMatchObject({ id: "zuordnung" });
     expect(modulSuchen(q, "karlsruhe")[0].treffer[0]).toMatchObject({ art: "Monteurhaus Süd", bezug: "02.11.2026 – 20.11.2026" });
     expect(modulSuchen(q, "pauschal")[0].id).toBe("vertrag");
-    expect(modulSuchen(q, "milan")[0].treffer[0].schluessel).toBe("haus:uk-1");
+    expect(modulSuchen(q, "sverre")[0].treffer[0].schluessel).toBe("haus:uk-1");
     expect(modulSuchen(q, "geisterbaustelle")).toEqual([]);
     expect(modulSuchen(q, "mühle")).toEqual([]);
   });

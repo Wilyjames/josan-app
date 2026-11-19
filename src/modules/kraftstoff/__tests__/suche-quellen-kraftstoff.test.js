@@ -4,8 +4,8 @@ import { kraftstoffSuchQuellen } from "../sucheQuellen.js";
 import { modulSuchen } from "../../gemeinsam/modulSuche.js";
 
 const anfragen = [
-  { id: "kfa-1", name: "Dorian Hellmann", status: "eingereicht", schichtInfo: { baustelle: "Kaiserslautern Hbf" }, fahrzeugId: "fz-caddy", betragVorschlag: 24.87, createdAt: "2026-11-03T08:00:00Z" },
-  { id: "kfa-2", name: "Fabian Nack", status: "abgelehnt", besonderheitGrund: "Materialfahrt", baustellen: [{ baustelle: "Bahnhof Bruchsal" }] },
+  { id: "kfa-1", name: "Enno Sandmark", status: "eingereicht", schichtInfo: { baustelle: "Kaiserslautern Hbf" }, fahrzeugId: "fz-caddy", betragVorschlag: 24.87, createdAt: "2026-11-03T08:00:00Z" },
+  { id: "kfa-2", name: "Arvid Brachfeld", status: "abgelehnt", besonderheitGrund: "Materialfahrt", baustellen: [{ baustelle: "Bahnhof Bruchsal" }] },
   { id: "kfa-3", name: "Weg Gelöscht", status: "eingereicht", deletedAt: "2026-11-01" },
 ];
 const fahrzeuge = [{ id: "fz-caddy", kennzeichen: "GG-JS 214", name: "VW Caddy" }];
@@ -25,8 +25,8 @@ describe("SUCHE-MODULE L3 · sources Kraftstoff", () => {
     expect(modulSuchen(q, "gelöscht")).toEqual([]);
   });
   it("ligne et ouverture : statut en pastille, Baustelle · date · montant ; onglet Anfragen", () => {
-    const t = modulSuchen(q, "hellmann")[0].treffer[0];
-    expect(t).toMatchObject({ titel: "Dorian Hellmann", art: "eingereicht", bezug: "Kaiserslautern Hbf · 03.11.2026 · 24,87 €" });
+    const t = modulSuchen(q, "sandmark")[0].treffer[0];
+    expect(t).toMatchObject({ titel: "Enno Sandmark", art: "eingereicht", bezug: "Kaiserslautern Hbf · 03.11.2026 · 24,87 €" });
     t.quelle.oeffnen(t.objekt);
     expect(geoeffnet).toEqual([["anfragen", "anfrage:kfa-1"]]);
   });

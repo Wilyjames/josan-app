@@ -17,8 +17,8 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { notificationsRepository, _resetDemo } from "../repository.js";
 
-const WHO = { art: "ma", id: "dorian-hellmann" };
-const AN = "ma:dorian-hellmann";
+const WHO = { art: "ma", id: "enno-sandmark" };
+const AN = "ma:enno-sandmark";
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

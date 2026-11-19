@@ -47,7 +47,7 @@ import { vi as viHorloge, afterAll as apresTout } from "vitest";
 viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
 apresTout(() => { viHorloge.useRealTimers(); });
 
-const MA = "Bertil Bornemann";
+const MA = "Joris Fernbach";
 // ============================================================
 //  07.10.2026 — LA SEMAINE DU BANC ETAIT FIGEE, ET ELLE A POURRI.
 //

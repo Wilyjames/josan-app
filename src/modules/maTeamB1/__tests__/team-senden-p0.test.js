@@ -20,7 +20,7 @@ import { vi as viHorloge, afterAll as apresTout } from "vitest";
 viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
 apresTout(() => { viHorloge.useRealTimers(); });
 
-const MA = { id: "dorian-hellmann", name: "Dorian Hellmann" };
+const MA = { id: "enno-sandmark", name: "Enno Sandmark" };
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
 const sendeWieTeamFil = (konvId, text, baustelle) => chatRepository.senden(konvId, { vonId: MA.id, vonName: MA.name, text, baustelle, sendeSchluessel: "p0-" + text });
 

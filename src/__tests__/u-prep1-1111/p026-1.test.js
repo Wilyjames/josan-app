@@ -19,12 +19,12 @@ function zellenTuer(nr, d) {
   const treffer = APP.map((x, i) => (x.includes("tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion") ? i : -1)).filter((i) => i >= 0);
   if (treffer.length !== 2) throw new Error(`« tuer: » des cellules : ${treffer.length} lignes (attendu : 2)`);
   const o = ausfuehren("return {" + APP[treffer[nr]] + "};", { tuer: w.tuer, nachtEnde: w.nachtEnde, dayDate, week: WEEK, bi: 0, d });
-  o.tuer({ id: "m1" }, "SIPO", "Milan Alder", "");
+  o.tuer({ id: "m1" }, "SIPO", "Sverre Morgental", "");
   return w.gesehen[0];
 }
 describe("A.u-prep1 · 026-1 — la fin de la Nachtschicht arrive à la porte", () => {
   it("zellePruefen, vendredi 22:00-06:00 : `bis` = le samedi", () => {
-    expect(zellenTuer(0, 4)).toEqual({ datum: "2026-11-09+4", funktion: "SIPO", name: "Milan Alder", zweitfunktion: "", bis: "2026-11-09+5" });
+    expect(zellenTuer(0, 4)).toEqual({ datum: "2026-11-09+4", funktion: "SIPO", name: "Sverre Morgental", zweitfunktion: "", bis: "2026-11-09+5" });
   });
   it("setP (l'écriture), vendredi 22:00-06:00 : `bis` = le samedi", () => {
     expect(zellenTuer(1, 4).bis).toBe("2026-11-09+5");
@@ -41,7 +41,7 @@ describe("A.u-prep1 · 026-1 — témoins", () => {
   });
   it("les autres appelants de `tuer` (5 arguments) ne passent pas de fin", () => {
     const w = welt();
-    w.tuer({ id: "m1" }, "2026-11-13", "SIPO", "Milan Alder");
+    w.tuer({ id: "m1" }, "2026-11-13", "SIPO", "Sverre Morgental");
     expect(w.gesehen[0].datum).toBe("2026-11-13");
     expect(w.gesehen[0].bis == null).toBe(true);
   });

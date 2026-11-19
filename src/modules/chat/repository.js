@@ -1615,7 +1615,7 @@ export const chatRepository = seriellesRepository("chat:schreiben", _chatReposit
 //  (messages de l'équipe) + 1 conversation PRIVÉE avec un collègue de son
 //  Schicht. Idempotent (flag `demo` sur le 1er message d'un fil).
 // ============================================================
-export async function seedeDemoChat(data, michName = "Dorian Hellmann") {
+export async function seedeDemoChat(data, michName = "Enno Sandmark") {
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
   // Un fil par Baustelle (Wortlaut 19.07) — le seed suit la même unité de chat.
   const schichten = maBaustellen(data, michName, heute);
@@ -1624,7 +1624,7 @@ export async function seedeDemoChat(data, michName = "Dorian Hellmann") {
   const ziele = mitTeam.slice(0, 2); // 2 chats de groupe seedés
   const mk = (o) => ({ ...baueChatNachricht(o), demo: true });
   const t = (min) => new Date(Date.now() - min * 60000).toISOString();
-  const michId = (maByNameSafe(data, michName) || {}).id || "dorian-hellmann";
+  const michId = (maByNameSafe(data, michName) || {}).id || "enno-sandmark";
 
   for (const [idx, s] of ziele.entries()) {
     const key = CHAT_KONV_KEY(s.id);

@@ -31,7 +31,7 @@ import {
   ABRECHNUNG_ROLLEN, istFreigabeRolleFehler,
 } from "../abrechnung.js";
 
-const EINSATZ = { id: "e1", name: "Fabian Nack", datum: "2026-10-01", von: "07:00", bis: "19:00" };
+const EINSATZ = { id: "e1", name: "Arvid Brachfeld", datum: "2026-10-01", von: "07:00", bis: "19:00" };
 
 describe("Z5 · la Ist-Zeit se libère, et « geplant » tombe", () => {
   it("① sans marque, la Ist-Zeit saisie ne vaut pas encore", () => {

@@ -2,7 +2,7 @@
 // ============================================================
 //  PARCOURS 068 (11.11.2026) — Geschäftsführung, zone Lohn.
 //  Geste joué à l'écran (build local, monde de banc) : Lohn (automatisch) ›
-//  Nachweis › Bertil Bornemann › « AZK-Korrektur (Hand) » › Korrektur buchen.
+//  Nachweis › Joris Fernbach › « AZK-Korrektur (Hand) » › Korrektur buchen.
 //  Obtenu : la ligne dit « Autor: Lohnbüro », le Verlauf « akteur: Lohnbüro,
 //  rolle: chefin ». Attendu : le nom de la session (« P-Rolle-Chefin »).
 //  Cause : `akteurVon` lit `verlaufAkteur().person` ; or `setVerlaufAkteur`

@@ -19,7 +19,7 @@ const LUNDI = new Date("2026-08-03T00:00:00").toISOString();
 /** Le dossier de la maison : deux Mitarbeiter, deux régimes. */
 const SD = normSd({
   mitarbeiter: [
-    { id: "ma-dorian", name: "Dorian Hellmann", vertrag: "vollzeit_168", steuerklasse: 1 },
+    { id: "ma-dorian", name: "Enno Sandmark", vertrag: "vollzeit_168", steuerklasse: 1 },
     { id: "ma-lili", name: "Lili Muster", vertrag: "teilzeit_80", steuerklasse: 4 },
   ],
   loehne: {
@@ -129,12 +129,12 @@ describe("⑤ les majorations — nuit, dimanche, férié", () => {
 
 // ============================================================
 describe("⑤ le Stundenzettel de Dorian — août 2026", () => {
-  const n = () => nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
-    einsaetze: eins(semaine({ name: "Dorian Hellmann" })) });
+  const n = () => nachweisMonat({ monat: "2026-08", name: "Enno Sandmark", sd: SD,
+    einsaetze: eins(semaine({ name: "Enno Sandmark" })) });
 
   it("150 · l'en-tête porte son nom, son mois et son contrat", () => {
     const r = n();
-    expect(r.kopf.mitarbeiter).toBe("Dorian Hellmann");
+    expect(r.kopf.mitarbeiter).toBe("Enno Sandmark");
     expect(r.kopf.monat).toBe("2026-08");
     expect(r.kopf.standArbeitsvertrag).toMatch(/Vollzeit/);
   });
@@ -164,28 +164,28 @@ describe("⑤ le Stundenzettel de Dorian — août 2026", () => {
   it("155 · une journée de 8 h ouvre un VMA, une courte n'en ouvre pas", () => {
     const vma = vmaRegel(SD);
     expect(vma.abStunden).toBe(8);
-    const court = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
-      einsaetze: eins(semaine({ name: "Dorian Hellmann", tage: [0], uhrzeit: "08:00-12:00" })) });
+    const court = nachweisMonat({ monat: "2026-08", name: "Enno Sandmark", sd: SD,
+      einsaetze: eins(semaine({ name: "Enno Sandmark", tage: [0], uhrzeit: "08:00-12:00" })) });
     expect(court.lohnkosten.vma).toBe(0);
   });
 
   it("156 · une Schicht STORNIERT n'apparaît pas du tout au Stundenzettel", () => {
-    const r = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
-      einsaetze: eins(semaine({ name: "Dorian Hellmann", status: "Storniert" })) });
+    const r = nachweisMonat({ monat: "2026-08", name: "Enno Sandmark", sd: SD,
+      einsaetze: eins(semaine({ name: "Enno Sandmark", status: "Storniert" })) });
     expect(r.zeilen).toHaveLength(0);
     expect(r.lohnkosten.grundlohn.summe).toBe(0);
   });
 
   it("157 · une Ausfallschicht BEZAHLT est payée mais marquée comme telle", () => {
-    const r = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
-      einsaetze: eins(semaine({ name: "Dorian Hellmann", tage: [0], status: "Ausfallschicht bezahlt" })) });
+    const r = nachweisMonat({ monat: "2026-08", name: "Enno Sandmark", sd: SD,
+      einsaetze: eins(semaine({ name: "Enno Sandmark", tage: [0], status: "Ausfallschicht bezahlt" })) });
     expect(r.zeilen[0].ausfall, "jamais présentée comme une prestation exécutée").toBe(true);
     expect(r.lohnkosten.grundlohn.summe).toBeGreaterThan(0);
   });
 
   it("158 · une Ausfallschicht UNBEZAHLT ne paie rien", () => {
-    const r = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
-      einsaetze: eins(semaine({ name: "Dorian Hellmann", tage: [0], status: "Ausfallschicht unbezahlt" })) });
+    const r = nachweisMonat({ monat: "2026-08", name: "Enno Sandmark", sd: SD,
+      einsaetze: eins(semaine({ name: "Enno Sandmark", tage: [0], status: "Ausfallschicht unbezahlt" })) });
     expect(r.lohnkosten.grundlohn.summe).toBe(0);
   });
 
@@ -224,8 +224,8 @@ describe("⑤ le Stundenzettel de Dorian — août 2026", () => {
     // ④ l'autre régime, mesuré et non supposé : versé, le VMA entre dans le
     //    total — la même feuille passe de 720,00 € à 790,00 €.
     const sdGezahlt = normSd({ ...SD, vma: { ...(SD.vma || {}), modus: "auszahlung" } });
-    const gezahlt = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: sdGezahlt,
-      einsaetze: eins(semaine({ name: "Dorian Hellmann" })) });
+    const gezahlt = nachweisMonat({ monat: "2026-08", name: "Enno Sandmark", sd: sdGezahlt,
+      einsaetze: eins(semaine({ name: "Enno Sandmark" })) });
     expect(gezahlt.lohnkosten.vmaAusgezahlt).toBe(70);
     expect(gezahlt.lohnkosten.gesamt).toBe(
       Math.round((gezahlt.lohnkosten.stdUndZulagen + gezahlt.lohnkosten.vma) * 100) / 100);

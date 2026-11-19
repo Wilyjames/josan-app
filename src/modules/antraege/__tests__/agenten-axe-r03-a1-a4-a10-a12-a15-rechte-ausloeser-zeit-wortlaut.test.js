@@ -53,8 +53,8 @@ import { notificationsRepository, _resetDemo } from "../../notifications/reposit
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 
-const BERTIL = { id: "ma-bertil", name: "Bertil Bornemann" };
-const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
+const BERTIL = { id: "ma-bertil", name: "Joris Fernbach" };
+const FABIAN = { id: "ma-fabian", name: "Arvid Brachfeld" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

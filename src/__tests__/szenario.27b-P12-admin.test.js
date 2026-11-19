@@ -32,7 +32,7 @@ import { emptyBlock } from "../lib/woche.js";
 const TAG = "03.08-09.08";
 const MONTAG = new Date("2026-08-03T00:00:00.000Z").toISOString();
 const ADMIN = "Administrator";
-const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
+const FABIAN = { id: "ma-fabian", name: "Arvid Brachfeld" };
 
 function macheWoche() {
   const b = emptyBlock();

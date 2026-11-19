@@ -26,7 +26,7 @@ function woche() {
   const b = emptyBlock();
   b.titles[1] = "Mannheim Rbf";
   b.days[1] = { ...b.days[1], uhrzeit: "06:00-16:00", kunde: "InfraGo", status: "", tp: "" };
-  for (const who of ["Timon Neuber", "Milan Alder"]) {
+  for (const who of ["Linus Tannreich", "Sverre Morgental"]) {
     const row = mkPers();
     row.perDay[1] = { funktion: "200 ARB", gemeldet: who, abgerechnet: "", auto: "" };
     b.pers.push(row);
@@ -57,19 +57,19 @@ beforeEach(() => {
 describe("la liste à traiter ne garde pas ce que l'Einsatzleitung a décidé", () => {
   it("un refus inscrit par l'Einsatzleitung quitte « Wer hat nicht bestätigt »", async () => {
     const w = woche();
-    expect(await namen(w)).toContain("Timon Neuber");
-    await entscheide(w, "Timon Neuber", "abgelehnt");
-    expect(await namen(w)).not.toContain("Timon Neuber");
+    expect(await namen(w)).toContain("Linus Tannreich");
+    await entscheide(w, "Linus Tannreich", "abgelehnt");
+    expect(await namen(w)).not.toContain("Linus Tannreich");
     // …mais il reste un refus : le plan le montre rouge.
-    expect((await karte(w)).get(einsatzVon(w, "Timon Neuber").id).st).toBe("abgelehnt");
+    expect((await karte(w)).get(einsatzVon(w, "Linus Tannreich").id).st).toBe("abgelehnt");
   });
 
   it("le refus donné par le Mitarbeiter lui-même reste à traiter (S-002)", async () => {
     const w = woche();
-    const e = einsatzVon(w, "Milan Alder");
-    await bestaetigungRepository.antwort({ tag: w.tag, name: "Milan Alder", schichtKey: sKey(e),
+    const e = einsatzVon(w, "Sverre Morgental");
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Sverre Morgental", schichtKey: sKey(e),
       status: "abgelehnt", grund: "krank", snap: schnappschuss(e, w.monday) });
-    const z = unbestaetigteZeilen(w, await karte(w), {}).find((x) => x.name === "Milan Alder");
+    const z = unbestaetigteZeilen(w, await karte(w), {}).find((x) => x.name === "Sverre Morgental");
     expect(z && z.abgelehnt).toHaveLength(1);
   });
 });
@@ -77,10 +77,10 @@ describe("la liste à traiter ne garde pas ce que l'Einsatzleitung a décidé", 
 describe("le chemin retour d'une décision", () => {
   it("reprendre un accord remet le refus que le Mitarbeiter avait donné, à l'identique", async () => {
     const w = woche();
-    const e = einsatzVon(w, "Milan Alder");
-    await bestaetigungRepository.antwort({ tag: w.tag, name: "Milan Alder", schichtKey: sKey(e),
+    const e = einsatzVon(w, "Sverre Morgental");
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Sverre Morgental", schichtKey: sKey(e),
       status: "abgelehnt", grund: "krank", snap: schnappschuss(e, w.monday) });
-    const id = await entscheide(w, "Milan Alder", "bestaetigt");
+    const id = await entscheide(w, "Sverre Morgental", "bestaetigt");
     expect((await karte(w)).get(e.id).st).toBe("bestaetigt");
     const rueck = (await sGet(RUECK_KEY, [])).find((r) => r.id === id);
     expect(zuruecknehmbar(rueck)).toBe(true);
@@ -90,7 +90,7 @@ describe("le chemin retour d'une décision", () => {
     const st = (await karte(w)).get(e.id);
     expect(st).toMatchObject({ st: "abgelehnt", grund: "krank" });
     expect(st.stellvertretend).toBeFalsy();
-    expect(await namen(w), "son refus redevient à traiter").toContain("Milan Alder");
+    expect(await namen(w), "son refus redevient à traiter").toContain("Sverre Morgental");
     const danach = (await sGet(RUECK_KEY, [])).find((r) => r.id === id);
     expect(danach.st).toBe("zurueckgenommen");
     expect(zuruecknehmbar(danach), "une décision reprise ne se reprend pas deux fois").toBe(false);
@@ -98,10 +98,10 @@ describe("le chemin retour d'une décision", () => {
 
   it("reprendre une décision sans réponse d'avant remet la Schicht à « offen »", async () => {
     const w = woche();
-    const id = await entscheide(w, "Timon Neuber", "abgelehnt");
+    const id = await entscheide(w, "Linus Tannreich", "abgelehnt");
     await rueckRepository.zuruecknehmen({ id, week: w, entschiedenVon: "Nadine Roth", grund: "TRAIN 4, essai : Entscheidung zu frueh festgehalten" });
-    expect((await karte(w)).get(einsatzVon(w, "Timon Neuber").id).st).toBe("offen");
-    expect(await namen(w)).toContain("Timon Neuber");
+    expect((await karte(w)).get(einsatzVon(w, "Linus Tannreich").id).st).toBe("offen");
+    expect(await namen(w)).toContain("Linus Tannreich");
   });
 
   it("une réponse donnée APRÈS la décision n'est pas écrasée par le retour", () => {
@@ -116,12 +116,12 @@ describe("le chemin retour d'une décision", () => {
 
   it("la marque v1 « semaine verte » posée par la décision ne garde pas l'homme vert après le retour", async () => {
     const w = woche();
-    const e = einsatzVon(w, "Milan Alder");
-    await bestaetigungRepository.antwort({ tag: w.tag, name: "Milan Alder", schichtKey: sKey(e),
+    const e = einsatzVon(w, "Sverre Morgental");
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Sverre Morgental", schichtKey: sKey(e),
       status: "abgelehnt", grund: "krank", snap: schnappschuss(e, w.monday) });
-    const id = await entscheide(w, "Milan Alder", "bestaetigt");
+    const id = await entscheide(w, "Sverre Morgental", "bestaetigt");
     // ce que l'écran fait après une validation (`projiziere`, écrivain v1)
-    MEM[CONF_KEY] = { [wKey(w.tag, "Milan Alder")]: new Date(Date.now() + 1000).toISOString() + "|whatsapp" };
+    MEM[CONF_KEY] = { [wKey(w.tag, "Sverre Morgental")]: new Date(Date.now() + 1000).toISOString() + "|whatsapp" };
     const { auswirkungen } = await rueckmeldungZuruecknehmen({ week: w, drole: "einsatzleiter",
       id, entschiedenVon: "Nadine Roth", grund: "TRAIN 4, essai : Marke v1 muss fallen" });
     expect(projektionAus(auswirkungen), "l'écran doit retirer la marque v1").toBe(false);
@@ -129,7 +129,7 @@ describe("le chemin retour d'une décision", () => {
 
   it("le retour laisse sa ligne au Verlauf", async () => {
     const w = woche();
-    const id = await entscheide(w, "Timon Neuber", "bestaetigt");
+    const id = await entscheide(w, "Linus Tannreich", "bestaetigt");
     await rueckRepository.zuruecknehmen({ id, week: w, entschiedenVon: "Nadine Roth", grund: "TRAIN 4, essai : Entscheidung zu frueh festgehalten" });
     const spur = JSON.stringify(MEM);
     expect(spur).toContain("whatsapp_rueckmeldung_zurueckgenommen");

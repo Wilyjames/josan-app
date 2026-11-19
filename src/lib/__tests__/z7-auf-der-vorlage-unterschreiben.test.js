@@ -183,7 +183,7 @@ const DOK = {
   zuErgaenzen: [{ feld: "sakra_30_09", label: "Sakra — 30.09.2026", pflicht: true, grund: "keine Sakra benannt" }],
 };
 const ZONE = { id: "sakra", label: "Sachlich richtig durch SAKRA", recht: { art: "funktion", codes: ["150"] } };
-const PERSON = { name: "Fabian Nack", maId: "" };
+const PERSON = { name: "Arvid Brachfeld", maId: "" };
 const frei = (d, art = D_FREIGABE) => ({ ...d, entscheidungen: [...d.entscheidungen,
   { art, am: JETZT, von: "LN-Manager", version: d.version, grund: "geprueft" }] });
 

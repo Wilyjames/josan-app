@@ -121,15 +121,15 @@ describe("le canal parle aussi à UNE personne — et se souvient de tout", () =
   const store = { messages: [
     bN({ text: "An alle: Unterlagen bitte bis Freitag.", vonName: "LN-Management", vonRolle: "lnb" }),
     bN({ text: "Dorian, dein LN von Dienstag fehlt.", vonName: "LN-Management", vonRolle: "lnb",
-      an: { id: "ma-dorian", name: "Dorian Hellmann" } }),
-    bN({ text: "Bericht: 5 Mann vor Ort, Emil krank, Bogdan als Ersatz.", vonName: "Dorian Hellmann",
+      an: { id: "ma-dorian", name: "Enno Sandmark" } }),
+    bN({ text: "Bericht: 5 Mann vor Ort, Emil krank, Bogdan als Ersatz.", vonName: "Enno Sandmark",
       vonRolle: "sakra", vonId: "ma-dorian", schichtRef: REF, dateien: ["f-praesenz-1"] }),
   ] };
 
   it("un message adressé n'atteint QUE son destinataire (et son expéditeur)", () => {
     const dorian = nachrichtenFuerLeser(store, { michId: "ma-dorian" });
     expect(dorian, "① Dorian voit les trois").toHaveLength(3);
-    const fabian = nachrichtenFuerLeser(store, { michId: "ma-fabian", michName: "Fabian Nack" });
+    const fabian = nachrichtenFuerLeser(store, { michId: "ma-fabian", michName: "Arvid Brachfeld" });
     expect(fabian, "② Fabian ne voit pas le message pour Dorian").toHaveLength(2);
     expect(fabian.some((m) => m.an), "③ …aucun message adressé à un autre").toBe(false);
   });

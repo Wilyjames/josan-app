@@ -92,8 +92,8 @@ describe("Check-in → Pünktlichkeit (proposition, puis décision)", () => {
 
 describe("seed démo", () => {
   const MA = [
-    { id: "dorian-hellmann", name: "Dorian" }, { id: "timon-neuber", name: "Timon" },
-    { id: "fabian-nack", name: "Fabian" }, { id: "milan-alder", name: "Milan" }, { id: "bertil-bornemann", name: "Bertil" },
+    { id: "enno-sandmark", name: "Dorian" }, { id: "linus-tannreich", name: "Timon" },
+    { id: "arvid-brachfeld", name: "Fabian" }, { id: "sverre-morgental", name: "Milan" }, { id: "joris-fernbach", name: "Bertil" },
   ];
   beforeEach(() => seedeDemoSonstigeAntraege(MA));
   it("contient 1 Tausch + 1 Vorschuss, tous beantragt — visibles des Abteilungen (n°96)", async () => {
@@ -117,7 +117,7 @@ describe("seed démo", () => {
 describe("Bloc 2 — les Anträge écrivent le Verlauf central", () => {
   it("création → décision → suppression : trois traces, ancien→nouveau exacts", async () => {
     const a = await sonstigeAntraegeRepository.antragStellen({
-      mitarbeiterId: "m1", name: "Fabian Nack", typ: "vorschuss", betrag: 200,
+      mitarbeiterId: "m1", name: "Arvid Brachfeld", typ: "vorschuss", betrag: 200,
       grund: "Vorschuss nächster Lohn" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", notiz: "OK", bearbeitetVon: "Verwaltung Anna" });
@@ -127,7 +127,7 @@ describe("Bloc 2 — les Anträge écrivent le Verlauf central", () => {
     const decide = v.find((x) => x.aktion === "antrag_genehmigt");
     const weg = v.find((x) => x.aktion === "antrag_geloescht");
     expect(stellen, "① création tracée").toBeTruthy();
-    expect(stellen.akteur).toBe("Fabian Nack");
+    expect(stellen.akteur).toBe("Arvid Brachfeld");
     expect(stellen.rolle).toBe("mitarbeiter");
     expect(decide, "② décision tracée").toBeTruthy();
     expect(decide.akteur).toBe("Verwaltung Anna");

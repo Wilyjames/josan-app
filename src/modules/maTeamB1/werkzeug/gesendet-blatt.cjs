@@ -10,7 +10,7 @@ const { chromium } = require("playwright");
   for (const [w, h] of [[390, 844], [820, 1180], [1440, 900]]) {
     const p = await b.newPage({ viewport: { width: w, height: h }, timezoneId: "Europe/Berlin" });
     const pf = []; p.on("pageerror", (e) => pf.push(String(e && e.message)));
-    await p.goto(`http://localhost:${port}/?dev=ma&mid=dorian-hellmann`);
+    await p.goto(`http://localhost:${port}/?dev=ma&mid=enno-sandmark`);
     await p.waitForSelector(".maapp", { timeout: 90000 }); await p.waitForTimeout(2500);
     await p.locator(".maapp nav button").filter({ hasText: "Team" }).first().click(); await p.waitForTimeout(2000);
     await p.locator('[data-a="w-tab"][data-v="todo"]').first().click(); await p.waitForTimeout(1500);

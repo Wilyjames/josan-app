@@ -16,7 +16,7 @@ describe("KOMM-12 · répondre à un message précis (fil MA ↔ Dispo)", () => 
   it("① la citation d'un message", () => {
     expect(msgZitat({ id: "m1", from: "dispo", von: "Proprietaire", text: "Bitte bis morgen 12:00" })).toEqual({ id: "m1", name: "Proprietaire", text: "Bitte bis morgen 12:00" });
     expect(msgZitat({ id: "m2", from: "dispo", text: "x" }).name).toBe("Disposition");
-    expect(msgZitat({ id: "m3", from: "ma", name: "Timon", text: "Alles  bereit\n für morgen" }, "Timon Neuber")).toEqual({ id: "m3", name: "Timon Neuber", text: "Alles bereit für morgen" });
+    expect(msgZitat({ id: "m3", from: "ma", name: "Timon", text: "Alles  bereit\n für morgen" }, "Linus Tannreich")).toEqual({ id: "m3", name: "Linus Tannreich", text: "Alles bereit für morgen" });
     expect(msgZitat({ id: "m4", from: "ma", text: "" })).toBeNull();
     expect(msgZitat({ from: "ma", text: "ohne id" })).toBeNull();
     const lang = msgZitat({ id: "m5", from: "ma", text: "a".repeat(400) });
@@ -31,13 +31,13 @@ describe("KOMM-12 · répondre à un message précis (fil MA ↔ Dispo)", () => 
     expect(zitatLesen({ id: "m1", name: "X", text: "b".repeat(300) }).text.length).toBe(ZITAT_MAX);
   });
   it("③ le message envoyé porte la citation ; sans citation, il est celui d'avant", () => {
-    const ma = { id: "ma-13", name: "Timon Neuber" }; const z = { id: "m1", name: "Timon Neuber", text: "Alles bereit" };
+    const ma = { id: "ma-13", name: "Linus Tannreich" }; const z = { id: "m1", name: "Linus Tannreich", text: "Alles bereit" };
     const jetzt = new Date("2026-11-09T18:00:00Z");
     expect(maNachricht({ ma, text: "Danke", topic: "allgemein", von: "Proprietaire", id: "n1", jetzt, zitat: z }).zitat).toEqual(z);
-    expect(maNachricht({ ma, text: "Danke", topic: "allgemein", von: "Proprietaire", id: "n1", jetzt })).toEqual({ id: "n1", maId: "ma-13", name: "Timon Neuber", from: "dispo", von: "Proprietaire", topic: "allgemein", text: "Danke", ts: "2026-11-09T18:00:00.000Z", rd: true, rm: false });
-    const n = dispoNachricht({ me: { id: "ma-13" }, name: "Timon Neuber", text: "Mache ich", zitat: { id: "d1", name: "Disposition", text: "Bitte" } });
+    expect(maNachricht({ ma, text: "Danke", topic: "allgemein", von: "Proprietaire", id: "n1", jetzt })).toEqual({ id: "n1", maId: "ma-13", name: "Linus Tannreich", from: "dispo", von: "Proprietaire", topic: "allgemein", text: "Danke", ts: "2026-11-09T18:00:00.000Z", rd: true, rm: false });
+    const n = dispoNachricht({ me: { id: "ma-13" }, name: "Linus Tannreich", text: "Mache ich", zitat: { id: "d1", name: "Disposition", text: "Bitte" } });
     expect(n.zitat).toEqual({ id: "d1", name: "Disposition", text: "Bitte" });
-    expect("zitat" in dispoNachricht({ me: { id: "ma-13" }, name: "Timon Neuber", text: "Mache ich" })).toBe(false);
+    expect("zitat" in dispoNachricht({ me: { id: "ma-13" }, name: "Linus Tannreich", text: "Mache ich" })).toBe(false);
   });
   it("④ les deux fils : « Antworten », bandeau « Antwort an … », citation dans la bulle (qui ramène au message cité)", () => {
     const d = readFileSync("src/modules/dispoteam/komm/MaFaden.jsx", "utf8");

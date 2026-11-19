@@ -5,7 +5,7 @@
 //  CE QUE CE BANC TIENT :
 //   ① un Kennzeichen tapé n'importe comment (GG-JS 214, gg js214, ggjs-214)
 //      trouve le véhicule EN TÊTE des Fahrzeuge ; un modèle (Crafter), un type
-//      (Bus), un nom (Dorian), un numéro (B0714, KH-DEMO-0214), un mot
+//      (Bus), un nom (Enno), un numéro (B0714, KH-DEMO-0214), un mot
 //      d'Ereignis (Getriebe) trouvent la bonne catégorie ;
 //   ② chaque ligne dit ce qu'elle est et à quoi elle se rattache ;
 //   ③ un clic ouvre le BON écran, posé sur le bon objet ;
@@ -25,13 +25,13 @@ import { zuSchirm, zielSetzen, zielNehmen, zielAnwenden, ZIEL_EREIGNIS, ZIEL_FRI
 
 const fp = {
   fahrzeuge: [
-    { id: "fz-caddy", kennzeichen: "GG-JS 214", name: "VW Caddy", typ: "auto", status: "verfuegbar", tuevBis: "2027-12-01", mitarbeiterId: "dorian-hellmann" },
-    { id: "fz-corsa", kennzeichen: "GG-JS 2140", name: "Opel Corsa", typ: "auto", status: "verfuegbar", tuevBis: "2026-11-30", mitarbeiterId: "fabian-nack" },
+    { id: "fz-caddy", kennzeichen: "GG-JS 214", name: "VW Caddy", typ: "auto", status: "verfuegbar", tuevBis: "2027-12-01", mitarbeiterId: "enno-sandmark" },
+    { id: "fz-corsa", kennzeichen: "GG-JS 2140", name: "Opel Corsa", typ: "auto", status: "verfuegbar", tuevBis: "2026-11-30", mitarbeiterId: "arvid-brachfeld" },
     { id: "fz-crafter", kennzeichen: "GG-JS 88", name: "VW Crafter (Bus)", typ: "bus", status: "verfuegbar", tuevBis: "2027-07-07", mitarbeiterId: null },
     { id: "fz-sprinter", kennzeichen: "GG-JS 152", name: "MB Sprinter (Bus)", typ: "bus", status: "werkstatt", tuevBis: null, mitarbeiterId: null },
   ],
-  fuehrerscheine: { "dorian-hellmann": { nummer: "DEMO-B0714-DH", klasse: "B" } },
-  protokolle: [{ id: "p1", fahrzeugId: "fz-caddy", kennzeichen: "GG-JS 214", maName: "Dorian Hellmann", art: "uebernahme", ts: "2026-11-02T08:00:00Z" }],
+  fuehrerscheine: { "enno-sandmark": { nummer: "DEMO-B0714-DH", klasse: "B" } },
+  protokolle: [{ id: "p1", fahrzeugId: "fz-caddy", kennzeichen: "GG-JS 214", maName: "Enno Sandmark", art: "uebernahme", ts: "2026-11-02T08:00:00Z" }],
   dokumente: [{ id: "d1", fahrzeugId: "fz-crafter", titel: "Fahrzeugschein Crafter", art: "fahrzeugschein", ts: "2026-10-01T08:00:00Z" }],
   ereignisse: [
     { id: "e1", fahrzeugId: "fz-sprinter", typ: "panne", datum: "2026-11-05", beschreibung: "Getriebeschaden — Werkstatt Rodgau" },
@@ -40,7 +40,7 @@ const fp = {
   versicherungen: [{ id: "v1", fahrzeugId: "fz-caddy", kennzeichen: "GG-JS 214", versicherungsnummer: "KH-DEMO-0214", von: "2026-11-01", bis: "2027-10-31" }],
   kfzKosten: [{ id: "k1", fahrzeugId: "fz-sprinter", art: "leasing", bezeichnung: "Leasingrate MB Sprinter (Monat)", betrag: 460, datum: "2026-10-28" }],
 };
-const mitarbeiter = [{ id: "dorian-hellmann", name: "Dorian Hellmann" }, { id: "fabian-nack", name: "Fabian Nack" }];
+const mitarbeiter = [{ id: "enno-sandmark", name: "Enno Sandmark" }, { id: "arvid-brachfeld", name: "Arvid Brachfeld" }];
 const DOK = { fahrzeugschein: "Fahrzeugschein" };
 
 function suche(q) {
@@ -61,8 +61,8 @@ describe("① ce qu'on tape trouve ce qu'on cherche", () => {
   it("le modèle, le type, le nom, le numéro, le mot d'un Ereignis ou d'une police", () => {
     expect(ids(suche("Crafter").g, "fahrzeuge")).toEqual(["fz-crafter"]);
     expect(ids(suche("bus").g, "fahrzeuge")).toEqual(["fz-crafter", "fz-sprinter"]);
-    expect(ids(suche("dorian").g, "mitarbeiter")).toEqual(["dorian-hellmann"]);
-    expect(ids(suche("b0714").g, "mitarbeiter")).toEqual(["dorian-hellmann"]);
+    expect(ids(suche("enno").g, "mitarbeiter")).toEqual(["enno-sandmark"]);
+    expect(ids(suche("b0714").g, "mitarbeiter")).toEqual(["enno-sandmark"]);
     expect(ids(suche("getriebe").g, "ereignisse")).toEqual(["e1"]);
     expect(ids(suche("KH-DEMO-0214").g, "versicherung")).toEqual(["v1"]);
     expect(ids(suche("leasing").g, "kosten")).toEqual(["k1"]);
@@ -82,9 +82,9 @@ describe("② chaque ligne dit ce qu'elle est et à quoi elle se rattache", () =
   it("véhicule, permis, police", () => {
     const f = suche("ggjs214").g[0].treffer[0];
     expect(f).toMatchObject({ art: "Auto", titel: "GG-JS 214 · VW Caddy" });
-    expect(f.bezug).toMatch(/Dorian Hellmann/);
-    const m = suche("dorian").g.find((x) => x.id === "mitarbeiter").treffer[0];
-    expect(m).toMatchObject({ art: "Führerschein", titel: "Dorian Hellmann" });
+    expect(f.bezug).toMatch(/Enno Sandmark/);
+    const m = suche("enno").g.find((x) => x.id === "mitarbeiter").treffer[0];
+    expect(m).toMatchObject({ art: "Führerschein", titel: "Enno Sandmark" });
     expect(m.bezug).toMatch(/DEMO-B0714-DH/);
     expect(m.bezug).toMatch(/GG-JS 214/);
     const v = suche("KH-DEMO").g.find((x) => x.id === "versicherung").treffer[0];
@@ -96,7 +96,7 @@ describe("③ un clic ouvre le bon écran, sur le bon objet", () => {
   const ouvre = (q, kat, i = 0) => { const { g, offen } = suche(q); const t = g.find((x) => x.id === kat).treffer[i]; t.quelle.oeffnen(t.objekt); return offen.mock.calls[0]; };
   it.each([
     ["ggjs214", "fahrzeuge", ["fzliste", "fz-caddy"]],
-    ["dorian", "mitarbeiter", ["fzfuehrerschein", "dorian-hellmann"]],
+    ["enno", "mitarbeiter", ["fzfuehrerschein", "enno-sandmark"]],
     ["übernahme", "protokolle", ["fzprotokoll", "p1"]],
     ["fahrzeugschein", "dokumente", ["fzpostfach", "fz-crafter"]],
     ["tüv", "wartung", ["fzwartung", "fz-caddy"]],

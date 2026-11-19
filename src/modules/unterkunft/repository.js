@@ -978,8 +978,8 @@ export async function seedeDemoUnterkunft(jetztD = new Date()) {
       kontakt: "Frau Berger · 06232 99881", eigentuemer: "H. Berger", notiz: "Frühstück ab 05:30 möglich.",
       dateien: [],
       belegungen: [
-        { id: "ub-1", maId: "milan-alder", name: "Milan Alder", von: iso(-14), bis: "" },
-        { id: "ub-2", maId: "timon-neuber", name: "Timon Neuber", von: iso(-60), bis: iso(-30) },
+        { id: "ub-1", maId: "sverre-morgental", name: "Sverre Morgental", von: iso(-14), bis: "" },
+        { id: "ub-2", maId: "linus-tannreich", name: "Linus Tannreich", von: iso(-60), bis: iso(-30) },
       ],
       zahlungen: [
         { id: "uz-1", monat, betrag: 1350, bezahltAm: iso(-3), notiz: "Überweisung" },

@@ -4,7 +4,7 @@
 //  factice https://bank.supabase.co), le monde de banc PGlite de la boot-bank
 //  (scripts/r33/boot-bank/welt.mjs : toutes les migrations, RLS par compte),
 //  Chromium. Tout appel hors 127.0.0.1 est coupé et compté. Le compte est
-//  `p-rolle-mitarbeiter@bank.test` (Mitarbeiter « Dorian Hellmann » de
+//  `p-rolle-mitarbeiter@bank.test` (Mitarbeiter « Enno Sandmark » de
 //  demoData — personne inventée). Le magasin `state:material` est semé ici :
 //  quatre articles, trois sorties chez le MA, une remise déposée (depot).
 //  Sans Chromium dans le conteneur, `starten()` rend null et les bancs se taisent.
@@ -21,8 +21,8 @@ const HOST = "bank.staging.localhost";
 const DIST = path.join(os.tmpdir(), "josan-parcours-004-dist");
 const MIME = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm" };
 export const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
-export const MA = "Dorian Hellmann";
-export const MA_ID = "dorian-hellmann";
+export const MA = "Enno Sandmark";
+export const MA_ID = "enno-sandmark";
 export const warten = (ms) => new Promise((r) => { setTimeout(r, ms); });
 export const PNG = path.join(os.tmpdir(), "josan-parcours-004-foto.png");
 

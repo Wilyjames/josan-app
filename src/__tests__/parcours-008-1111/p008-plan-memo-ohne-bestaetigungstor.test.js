@@ -21,7 +21,7 @@ import { demoData } from "../../lib/demoData.js";
 import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const APP = quelle().split("\n");
-const NAME = "Dorian Hellmann";   // personne INVENTÉE de demoData.js
+const NAME = "Enno Sandmark";   // personne INVENTÉE de demoData.js
 
 /** useMemo comme React : recalcule si une dépendance change (Object.is), sinon rend l'ancienne valeur. */
 function memoFabrik() {

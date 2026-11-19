@@ -2,7 +2,7 @@
 //  R33 · UNTERKUNFT — « RUHEZEIT … NUR -8 H ».
 //
 //  Rolle Unterkunft (und jede lesende Rolle), Ansicht Entscheidung. Zwei
-//  Schichten desselben Mannes überschneiden sich (Demo : Milan Alder zweimal
+//  Schichten desselben Mannes überschneiden sich (Demo : Sverre Morgental zweimal
 //  06:00–16:00 am selben Tag) ; `ruheVerstoesse` liefert dann einen negativen
 //  Abstand (gewollt, BUGS-947 A.2), und `erholungGrund` schrieb ihn als
 //  « Ruhezeit zwischen zwei Schichten nur -10 h (ArbZG: 11 h) ».

@@ -31,6 +31,6 @@ describe("R33 — die Demo hat Führerscheine", () => {
   it("die Bus-Fahrer haben eine Klasse für den Bus", async () => {
     seedeDemoFuhrpark(JETZT);
     const fs = (await fuhrparkRepository.uebersicht()).fuehrerscheine || {};
-    expect(["BE", "C1", "C1E", "C", "CE"]).toContain(fs["timon-neuber"].klasse);   // fährt den Crafter
+    expect(["BE", "C1", "C1E", "C", "CE"]).toContain(fs["linus-tannreich"].klasse);   // fährt den Crafter
   });
 });

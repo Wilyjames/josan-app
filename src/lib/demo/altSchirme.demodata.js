@@ -37,13 +37,13 @@ const TAG_MS = 24 * 3600 * 1000;
 /** Les fils : l'Abteilung, l'homme (par son id de la démo), sa question, et
  *  la réponse du bureau quand il y en a une. */
 const FAEDEN = Object.freeze([
-  { abteilung: "lohn", maId: "dorian-hellmann", text: "Auf meiner letzten Abrechnung fehlt der Nachtzuschlag für die Schicht in Karlsruhe.",
+  { abteilung: "lohn", maId: "enno-sandmark", text: "Auf meiner letzten Abrechnung fehlt der Nachtzuschlag für die Schicht in Karlsruhe.",
     antwort: { drole: "lohn", text: "Danke, ist notiert: der Zuschlag kommt mit der nächsten Abrechnung." } },
-  { abteilung: "kraftstoff", maId: "milan-alder", text: "Die Tankkarte 2 wird an der Tankstelle abgelehnt. Ich habe privat vorgestreckt." },
-  { abteilung: "fuhrpark", maId: "timon-neuber", text: "Der Crafter quietscht beim Bremsen. Bitte vor der Nachtschicht in Bruchsal ansehen." },
-  { abteilung: "unterkunft", maId: "bertil-bornemann", text: "Behalte ich mein Zimmer für die Schichten am Bahnübergang Wiesloch?" },
-  { abteilung: "verwaltung", maId: "fabian-nack", text: "Mein Nachweis läuft bald ab. Welche Unterlagen braucht ihr von mir?" },
-  { abteilung: "fahrgemeinschaft", maId: "dorian-hellmann", text: "Kann ich Milan am Montag nach Kaiserslautern mitnehmen?" },
+  { abteilung: "kraftstoff", maId: "sverre-morgental", text: "Die Tankkarte 2 wird an der Tankstelle abgelehnt. Ich habe privat vorgestreckt." },
+  { abteilung: "fuhrpark", maId: "linus-tannreich", text: "Der Crafter quietscht beim Bremsen. Bitte vor der Nachtschicht in Bruchsal ansehen." },
+  { abteilung: "unterkunft", maId: "joris-fernbach", text: "Behalte ich mein Zimmer für die Schichten am Bahnübergang Wiesloch?" },
+  { abteilung: "verwaltung", maId: "arvid-brachfeld", text: "Mein Nachweis läuft bald ab. Welche Unterlagen braucht ihr von mir?" },
+  { abteilung: "fahrgemeinschaft", maId: "enno-sandmark", text: "Kann ich Milan am Montag nach Kaiserslautern mitnehmen?" },
 ]);
 
 async function chats(l) {

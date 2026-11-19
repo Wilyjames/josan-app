@@ -203,7 +203,7 @@ describe("④ `lnRepository.einreichen` — la porte relit les octets rangés", 
   it("le socle : un vrai PDF rangé est accepté, et le rec s'écrit", async () => {
     await saveFile("f-gut", { name: "LN.pdf", type: PDF_MIME, data: datenUrl(PDF_OCTETS, PDF_MIME) });
     await lnRepository.einreichen({
-      key: KEY, fileId: "f-gut", fname: "LN.pdf", wer: "Milan Alder",
+      key: KEY, fileId: "f-gut", fname: "LN.pdf", wer: "Sverre Morgental",
       dateien: [{ fileId: "f-gut", fname: "LN.pdf" }],
     });
     const ln = await sGet(LN_KEY, {});
@@ -213,7 +213,7 @@ describe("④ `lnRepository.einreichen` — la porte relit les octets rangés", 
   it("UN JPEG RANGÉ SOUS UN NOM `.pdf` EST REFUSÉ PAR LA PORTE, et nommé", async () => {
     await saveFile("f-luege", { name: "LN.pdf", type: PDF_MIME, data: datenUrl(JPEG_OCTETS, PDF_MIME) });
     const fehler = await lnRepository.einreichen({
-      key: KEY, fileId: "f-luege", fname: "LN.pdf", wer: "Milan Alder",
+      key: KEY, fileId: "f-luege", fname: "LN.pdf", wer: "Sverre Morgental",
       dateien: [{ fileId: "f-luege", fname: "LN.pdf" }],
     }).then(() => null, (e) => e);
     expect(fehler, "l'appel direct devait être refusé").toBeTruthy();
@@ -224,7 +224,7 @@ describe("④ `lnRepository.einreichen` — la porte relit les octets rangés", 
   it("… et le refus N'ÉCRASE RIEN : aucun rec n'est écrit", async () => {
     await saveFile("f-luege2", { name: "x.pdf", type: PDF_MIME, data: datenUrl(PNG_OCTETS, PDF_MIME) });
     await lnRepository.einreichen({
-      key: KEY, fileId: "f-luege2", fname: "x.pdf", wer: "Milan Alder",
+      key: KEY, fileId: "f-luege2", fname: "x.pdf", wer: "Sverre Morgental",
       dateien: [{ fileId: "f-luege2", fname: "x.pdf" }],
     }).catch(() => {});
     const ln = await sGet(LN_KEY, {});
@@ -236,7 +236,7 @@ describe("④ `lnRepository.einreichen` — la porte relit les octets rangés", 
     // son compte. 64 bancs du dépôt déposent un `fileId` sans binaire :
     // leur refuser le format serait accuser à tort (mémoire du 15.10).
     await expect(lnRepository.einreichen({
-      key: KEY, fileId: "f-nie-gespeichert", fname: "LN.pdf", wer: "Milan Alder",
+      key: KEY, fileId: "f-nie-gespeichert", fname: "LN.pdf", wer: "Sverre Morgental",
     })).resolves.toBeTruthy();
   });
 

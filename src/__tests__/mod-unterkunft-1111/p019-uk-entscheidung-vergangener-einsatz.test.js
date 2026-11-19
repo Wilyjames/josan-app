@@ -3,7 +3,7 @@
 //  PARCOURS 019 (11.11.2026) · Teamleiter · Unterkunft › Entscheidung.
 //
 //  VU À L'ÉCRAN (monde de banc, 25 semaines de plan, aujourd'hui 11.11.2026) :
-//  « Timon Neuber · BÜ Wiesloch » est planifié le samedi 14.11 (KW 46, onglet
+//  « Linus Tannreich · BÜ Wiesloch » est planifié le samedi 14.11 (KW 46, onglet
 //  Bedarf). Sa fiche « Fakten und Entscheidung » dit pourtant
 //      Tage in Folge: 1 (18.07.2026 → 18.07.2026)
 //      Einsatz läuft seit 116 Tag(en) · Entscheiden bis: 15.07.2026

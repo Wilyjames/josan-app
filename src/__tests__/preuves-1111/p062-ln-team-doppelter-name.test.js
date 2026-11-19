@@ -1,10 +1,10 @@
-// ROUGE VOULU : une personne posée sur deux fonctions le même jour s'affiche deux fois — « Kein Sakra — ganzes Team: Timon Neuber, Timon Neuber » — à verdir par la correction dans src/modules/ln/management.js:202 (`team: [...new Set(team.map((e) => e.name))]` ; `teamFns` garde les deux fonctions)
+// ROUGE VOULU : une personne posée sur deux fonctions le même jour s'affiche deux fois — « Kein Sakra — ganzes Team: Linus Tannreich, Linus Tannreich » — à verdir par la correction dans src/modules/ln/management.js:202 (`team: [...new Set(team.map((e) => e.name))]` ; `teamFns` garde les deux fonctions)
 // ============================================================
 //  PARCOURS 062 · Geschäftsführung · Leistungsnachweise (11.11.2026).
 //
 //  GESTE JOUÉ AU NAVIGATEUR : LN › Eingang & Prüfung › Details › carte
 //  « Sa 07.11.26 · BÜ Wiesloch » : la ligne d'équipe dit « Kein Sakra —
-//  ganzes Team: Timon Neuber, Timon Neuber » (la même personne en 300 SAS et
+//  ganzes Team: Linus Tannreich, Linus Tannreich » (la même personne en 300 SAS et
 //  en 100 SI ce jour-là — la Zeiterfassung, elle, l'écrit proprement :
 //  « 300 SAS · auch als 100 SI »). L'écran (LnManagementView.jsx:573) joint
 //  `e.team` tel que `lnManagementListe` le rend : un nom par CASE, pas par

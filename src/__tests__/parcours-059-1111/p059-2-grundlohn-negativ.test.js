@@ -3,9 +3,9 @@
 //  PARCOURS 059 (11.11.2026) — Lohnbuchhaltung · Stammdaten (Stundenlöhne).
 //
 //  Mesuré au navigateur (build de prod, monde de banc PGlite, compte
-//  p-rolle-lohn, 1366×768) : Stundenlöhne › ligne « Timon Neuber » ›
+//  p-rolle-lohn, 1366×768) : Stundenlöhne › ligne « Linus Tannreich » ›
 //  colonne Std. → « -5 » puis Tab : aucun message, state:lohnsaetze porte
-//  `std: -5` ; Lohn-Monat › Timon Neuber « Brutto -40,00 € » (8 h Urlaub ×
+//  `std: -5` ; Lohn-Monat › Linus Tannreich « Brutto -40,00 € » (8 h Urlaub ×
 //  -5 €/h), « Summe 110,00 € » au lieu de 290,00 €. Même chose pour « 0 »
 //  et « 99999 » (aucune borne), et pour un Zusatz par Mitarbeiter.
 //

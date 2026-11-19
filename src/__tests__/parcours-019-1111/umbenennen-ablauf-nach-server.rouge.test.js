@@ -1,7 +1,7 @@
 // ROUGE VOULU : le renommage d'un Mitarbeiter joue la cascade du plan (updateWeek) et dit « Name geändert » AVANT la réponse du serveur — 25 refus « Einsatztabelle » même quand le serveur accepte (Verwaltung) — à verdir par la correction dans src/lib/bugs947/umbenennenServer.js + src/legacy/App.jsx:3050 et :18535
 // ============================================================
 //  PARCOURS 019 (11.11.2026) · F1b. Joué en Verwaltung (droit de renommer) :
-//  « Fabian Nack » → « Fabian Nack Zwei » : le serveur accepte
+//  « Arvid Brachfeld » → « Arvid Brachfeld Zwei » : le serveur accepte
 //  (mitarbeiter_umbenennen, une transaction), mais l'écran montre
 //  « Name geändert — … (101) » puis 25 × « Keine Berechtigung: Rolle
 //  „verwaltung“ hat kein Schreibrecht „Einsatztabelle“ ». En Teamleiter,

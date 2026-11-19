@@ -3,7 +3,7 @@
 //  ② Team appelle chatRepository.direktOeffnen avec les MÊMES arguments que l'ancien MaChatSchichten.oeffneDirekt, et ouvre un fil « direkt » ;
 //     TeamFil ET ChatFil (« Alle Funktionen ») reçoivent oeffneDirekt — plus de onDirekt vide ;
 //  ③ la ligne Baustelle porte l'équipe (chatsZeilen team) que le fil reçoit.
-//  Sonde réelle (dev local, dorian) : src/modules/maTeamB1/werkzeug/privat-schreiben.cjs → pills ["Fabian"], en-tête « Fabian Nack · Privat · Kaiserslautern Hbf », envoi visible.
+//  Sonde réelle (dev local, enno) : src/modules/maTeamB1/werkzeug/privat-schreiben.cjs → pills ["Arvid"], en-tête « Arvid Brachfeld · Privat · Kaiserslautern Hbf », envoi visible.
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
@@ -14,20 +14,20 @@ const { default: TeamFil } = await import("../TeamFil.jsx");
 const { chatsZeilen } = await import("../chatsZeilen.js");
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
-const AKTIV = { art: "gruppe", konvId: "k1", schicht: { id: "k-bs014", baustelle: "BS-014 Nordring", team: ["Fabian Nack", "Kai Roth"] } };
+const AKTIV = { art: "gruppe", konvId: "k1", schicht: { id: "k-bs014", baustelle: "BS-014 Nordring", team: ["Arvid Brachfeld", "Kai Roth"] } };
 
 describe("Team · Privat schreiben (B1)", () => {
   it("① pastilles des collègues dans le fil Baustelle, seulement quand on peut écrire", () => {
     const h = renderToStaticMarkup(<TeamFil aktiv={AKTIV} name="Ich" michId="ma-13" onDirekt={() => {}} />);
     expect(h).toContain('data-anker="ma-team-b1.kollegen"');
-    expect(h).toMatch(/data-a="w-direkt" data-v="Fabian Nack"[^>]*>.*Fabian<\/button>/);
+    expect(h).toMatch(/data-a="w-direkt" data-v="Arvid Brachfeld"[^>]*>.*Arvid<\/button>/);
     expect(h).toMatch(/data-v="Kai Roth"/);
     for (const p of [{ nurLesen: true }, { aktiv: { ...AKTIV, archiviert: true } }, { aktiv: { ...AKTIV, schicht: { ...AKTIV.schicht, team: [] } } }, { onDirekt: null }])
       expect(renderToStaticMarkup(<TeamFil aktiv={AKTIV} name="Ich" michId="ma-13" onDirekt={() => {}} {...p} />)).not.toContain("ma-team-b1.kollegen");
   });
   it("① un fil direkt porte le nom du collègue et « Privat · Baustelle »", () => {
-    const h = renderToStaticMarkup(<TeamFil aktiv={{ art: "direkt", konvId: "d1", schicht: AKTIV.schicht, partner: { name: "Fabian Nack" } }} name="Ich" michId="ma-13" />);
-    expect(h).toContain("<b>Fabian Nack</b><small>Privat · BS-014 Nordring</small>");
+    const h = renderToStaticMarkup(<TeamFil aktiv={{ art: "direkt", konvId: "d1", schicht: AKTIV.schicht, partner: { name: "Arvid Brachfeld" } }} name="Ich" michId="ma-13" />);
+    expect(h).toContain("<b>Arvid Brachfeld</b><small>Privat · BS-014 Nordring</small>");
     expect(h).not.toContain("ma-team-b1.kollegen");
   });
   it("② même appel serveur que l'ancien écran ; plus de onDirekt vide", () => {
@@ -40,7 +40,7 @@ describe("Team · Privat schreiben (B1)", () => {
     expect((team.match(/onDirekt=\{oeffneDirekt\}/g) || []).length).toBe(2);   // TeamFil et ChatFil
   });
   it("③ la ligne Baustelle porte l'équipe", () => {
-    const z = chatsZeilen({ baustellen: [{ id: "k-bs014", baustelle: "BS-014", teamOhneMich: [{ name: "Fabian Nack" }, null, { name: "" }] }] });
-    expect(z[0].team).toEqual(["Fabian Nack"]);
+    const z = chatsZeilen({ baustellen: [{ id: "k-bs014", baustelle: "BS-014", teamOhneMich: [{ name: "Arvid Brachfeld" }, null, { name: "" }] }] });
+    expect(z[0].team).toEqual(["Arvid Brachfeld"]);
   });
 });

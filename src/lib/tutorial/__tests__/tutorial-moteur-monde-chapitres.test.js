@@ -156,8 +156,8 @@ describe("UNIT · le monde d'exercice : l'ordre de mission", () => {
   });
   it("le rôle d'exercice : un bureau garde son profil, un Mitarbeiter joue celui de la démonstration", () => {
     expect(demoRolle("lohn", [])).toBe("d:lohn");
-    const ma = [{ name: "A B" }, { name: "Dorian Hellmann", setupOk: true }];
-    expect(demoRolle(PROFIL_MITARBEITER, ma)).toBe("m:Dorian Hellmann");
+    const ma = [{ name: "A B" }, { name: "Enno Sandmark", setupOk: true }];
+    expect(demoRolle(PROFIL_MITARBEITER, ma)).toBe("m:Enno Sandmark");
     expect(demoRolle(PROFIL_MITARBEITER, [{ name: "A B" }, { name: "C D", setupOk: true }])).toBe("m:C D");
     expect(demoRolle(PROFIL_MITARBEITER, [])).toBeNull();
     expect(demoRolle("", ma)).toBeNull();
@@ -272,7 +272,7 @@ describe("KETTE · la démonstration que le Tutorial ouvre", () => {
   const STYLES = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
   it("Wortlaut 350 : aucun des cinq anciens noms ne revient dans la source", async () => {
     const { ersetze } = await import("../../../../scripts/demo/namen-ersetzen.mjs");
-    expect(ersetze("Dorian Hellmann, dorian-hellmann").n, "témoin : un texte propre ne bouge pas").toBe(0);
+    expect(ersetze("Enno Sandmark, enno-sandmark").n, "témoin : un texte propre ne bouge pas").toBe(0);
     expect(ersetze(["Dan", "iel Heb", "inger"].join("")).n, "témoin : l'ancien nom est bien reconnu").toBe(2);
     expect(ersetze(DEMO).n).toBe(0);
     for (const k of alleKapitel()) expect(ersetze(JSON.stringify(k)).n, k.id).toBe(0);

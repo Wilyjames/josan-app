@@ -3868,44 +3868,44 @@ export function seedeDemoVerwaltung(jetzt = new Date()) {
   ];
 
   const maFunktionen = {
-    "dorian-hellmann": ["100 SiPO", "325 BÜP"],
-    "fabian-nack":     ["150 SA", "100 SiPO"],
-    "timon-neuber":    ["300 SAS", "100 SiPO"],
-    "milan-alder":     ["200 ARB", "100 SiPO"],
-    "bertil-bornemann": ["325 BÜP"],
+    "enno-sandmark": ["100 SiPO", "325 BÜP"],
+    "arvid-brachfeld":     ["150 SA", "100 SiPO"],
+    "linus-tannreich":    ["300 SAS", "100 SiPO"],
+    "sverre-morgental":     ["200 ARB", "100 SiPO"],
+    "joris-fernbach": ["325 BÜP"],
   };
 
   const maDokumente = [
     // Dorian : SiPO à J-15 (läuft ab, orange) — reste planbar ; BÜP gültig ; Vertrag unbefristet.
-    { id: "md-d-sipo", mitarbeiterId: "dorian-hellmann", typId: "dt-sipo", ausgestelltAm: inTagen(-1080), ablaufAm: inTagen(15), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
-    { id: "md-d-buep", mitarbeiterId: "dorian-hellmann", typId: "dt-buep", ausgestelltAm: inTagen(-400), ablaufAm: inTagen(300), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
-    { id: "md-d-vertr", mitarbeiterId: "dorian-hellmann", typId: "dt-vertrag", ausgestelltAm: inTagen(-1200), ablaufAm: null, notiz: "Unbefristeter Vertrag", deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-d-sipo", mitarbeiterId: "enno-sandmark", typId: "dt-sipo", ausgestelltAm: inTagen(-1080), ablaufAm: inTagen(15), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-d-buep", mitarbeiterId: "enno-sandmark", typId: "dt-buep", ausgestelltAm: inTagen(-400), ablaufAm: inTagen(300), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-d-vertr", mitarbeiterId: "enno-sandmark", typId: "dt-vertrag", ausgestelltAm: inTagen(-1200), ablaufAm: null, notiz: "Unbefristeter Vertrag", deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
     // Bertil : BÜP EXPIRÉ (−10 j) → Voraussetzung {325 BÜP} → NON planbar.
-    { id: "md-b-buep", mitarbeiterId: "bertil-bornemann", typId: "dt-buep", ausgestelltAm: inTagen(-1110), ablaufAm: inTagen(-10), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-b-buep", mitarbeiterId: "joris-fernbach", typId: "dt-buep", ausgestelltAm: inTagen(-1110), ablaufAm: inTagen(-10), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
     // Fabian : SiPO gültig (+220 j) ; G25 medizinisch (cadenas).
-    { id: "md-f-sipo", mitarbeiterId: "fabian-nack", typId: "dt-sipo", ausgestelltAm: inTagen(-500), ablaufAm: inTagen(220), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
-    { id: "md-f-g25", mitarbeiterId: "fabian-nack", typId: "dt-g25", ausgestelltAm: inTagen(-360), ablaufAm: inTagen(370), notiz: "Betriebsärztliche Untersuchung", dateiId: null, fname: "G25_Fabian.pdf", deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-f-sipo", mitarbeiterId: "arvid-brachfeld", typId: "dt-sipo", ausgestelltAm: inTagen(-500), ablaufAm: inTagen(220), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-f-g25", mitarbeiterId: "arvid-brachfeld", typId: "dt-g25", ausgestelltAm: inTagen(-360), ablaufAm: inTagen(370), notiz: "Betriebsärztliche Untersuchung", dateiId: null, fname: "G25_Fabian.pdf", deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
     // Timon : SAS gültig ; Erste-Hilfe à J-25 (läuft ab).
-    { id: "md-t-sas", mitarbeiterId: "timon-neuber", typId: "dt-sas", ausgestelltAm: inTagen(-300), ablaufAm: inTagen(400), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
-    { id: "md-t-eh", mitarbeiterId: "timon-neuber", typId: "dt-eh", ausgestelltAm: inTagen(-700), ablaufAm: inTagen(25), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-t-sas", mitarbeiterId: "linus-tannreich", typId: "dt-sas", ausgestelltAm: inTagen(-300), ablaufAm: inTagen(400), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-t-eh", mitarbeiterId: "linus-tannreich", typId: "dt-eh", ausgestelltAm: inTagen(-700), ablaufAm: inTagen(25), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
     // Milan : SiPO gültig ; G25 medizinisch.
-    { id: "md-m-sipo", mitarbeiterId: "milan-alder", typId: "dt-sipo", ausgestelltAm: inTagen(-200), ablaufAm: inTagen(500), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
-    { id: "md-m-g25", mitarbeiterId: "milan-alder", typId: "dt-g25", ausgestelltAm: inTagen(-90), ablaufAm: inTagen(640), notiz: null, dateiId: null, fname: "G25_Milan.pdf", deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-m-sipo", mitarbeiterId: "sverre-morgental", typId: "dt-sipo", ausgestelltAm: inTagen(-200), ablaufAm: inTagen(500), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-m-g25", mitarbeiterId: "sverre-morgental", typId: "dt-g25", ausgestelltAm: inTagen(-90), ablaufAm: inTagen(640), notiz: null, dateiId: null, fname: "G25_Milan.pdf", deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
   ];
 
   const schulungen = [
-    { id: "sch-1", mitarbeiterId: "dorian-hellmann", thema: "SiPO-Auffrischung (Sicherungsposten)", datum: inTagen(-40), ablaufAm: inTagen(690), kosten: 320, notiz: null, createdAt: jetzt.toISOString() },
-    { id: "sch-2", mitarbeiterId: "timon-neuber", thema: "Erste-Hilfe-Kurs", datum: inTagen(-700), ablaufAm: inTagen(25), kosten: 90, notiz: "Auffrischung fällig", createdAt: jetzt.toISOString() },
+    { id: "sch-1", mitarbeiterId: "enno-sandmark", thema: "SiPO-Auffrischung (Sicherungsposten)", datum: inTagen(-40), ablaufAm: inTagen(690), kosten: 320, notiz: null, createdAt: jetzt.toISOString() },
+    { id: "sch-2", mitarbeiterId: "linus-tannreich", thema: "Erste-Hilfe-Kurs", datum: inTagen(-700), ablaufAm: inTagen(25), kosten: 90, notiz: "Auffrischung fällig", createdAt: jetzt.toISOString() },
     { id: "sch-3", mitarbeiterId: null, thema: "Jährliche Sicherheitsunterweisung (alle)", datum: inTagen(-15), ablaufAm: inTagen(350), kosten: 0, notiz: "Gruppenschulung", createdAt: jetzt.toISOString() },
-    { id: "sch-4", mitarbeiterId: "bertil-bornemann", thema: "BÜP-Wiederholung", datum: inTagen(-5), ablaufAm: inTagen(1085), kosten: 280, notiz: "Nach Ablauf des BÜP-Scheins", createdAt: jetzt.toISOString() },
+    { id: "sch-4", mitarbeiterId: "joris-fernbach", thema: "BÜP-Wiederholung", datum: inTagen(-5), ablaufAm: inTagen(1085), kosten: 280, notiz: "Nach Ablauf des BÜP-Scheins", createdAt: jetzt.toISOString() },
   ];
 
   const urlaubKonto = {
-    "dorian-hellmann":  { anspruch: 30, genommen: 12, uebertrag: 3, jahr },
-    "timon-neuber":     { anspruch: 28, genommen: 20, uebertrag: 0, jahr },
-    "fabian-nack":      { anspruch: 25, genommen: 5,  uebertrag: 5, jahr },
-    "milan-alder":      { anspruch: 25, genommen: 25, uebertrag: 2, jahr },
-    "bertil-bornemann": { anspruch: 25, genommen: 8,  uebertrag: 0, jahr },
+    "enno-sandmark":  { anspruch: 30, genommen: 12, uebertrag: 3, jahr },
+    "linus-tannreich":     { anspruch: 28, genommen: 20, uebertrag: 0, jahr },
+    "arvid-brachfeld":      { anspruch: 25, genommen: 5,  uebertrag: 5, jahr },
+    "sverre-morgental":      { anspruch: 25, genommen: 25, uebertrag: 2, jahr },
+    "joris-fernbach": { anspruch: 25, genommen: 8,  uebertrag: 0, jahr },
   };
 
   const kostenPositionen = [
@@ -3914,7 +3914,7 @@ export function seedeDemoVerwaltung(jetzt = new Date()) {
     { id: "kp-3", kategorie: "leasing", kategorieFrei: null, bezeichnung: "Leasingrate VW Crafter (Monat)", betrag: 420, datum: inTagen(-10), baustelle: null, fahrzeugId: "fz-crafter", verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
     { id: "kp-4", kategorie: "psa_kleidung", kategorieFrei: null, bezeichnung: "Warnkleidung & Sicherheitsschuhe", betrag: 340, datum: inTagen(-18), baustelle: null, fahrzeugId: null, mitarbeiterId: null, verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
     { id: "kp-5", kategorie: "verpflegung", kategorieFrei: null, bezeichnung: "Verpflegung Nachtschicht", betrag: 96, datum: inTagen(-3), baustelle: "Bahnhof Bruchsal", fahrzeugId: null, verteilungsregel: "direkt", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
-    { id: "kp-6", kategorie: "ausbildung", kategorieFrei: null, bezeichnung: "SiPO-Auffrischung Dorian", betrag: 320, datum: inTagen(-40), baustelle: null, fahrzeugId: null, mitarbeiterId: "dorian-hellmann", verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
+    { id: "kp-6", kategorie: "ausbildung", kategorieFrei: null, bezeichnung: "SiPO-Auffrischung Dorian", betrag: 320, datum: inTagen(-40), baustelle: null, fahrzeugId: null, mitarbeiterId: "enno-sandmark", verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
     { id: "kp-7", kategorie: "frei", kategorieFrei: "Büromaterial", bezeichnung: "Drucker & Papier", betrag: 145, datum: inTagen(-8), baustelle: null, fahrzeugId: null, verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
     // Coût issu d'une Bestellung PSA déjà livrée (lié à psb-1 ci-dessous).
     { id: "kp-psa-1", kategorie: "psa_kleidung", kategorieFrei: null, bezeichnung: "PSA-Bestellung: Sicherheitsschuhe S3 ×10", betrag: 450, datum: inTagen(-14), baustelle: null, fahrzeugId: null, mitarbeiterId: null, verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", quelle: "psa_bestellung", quelleId: "psb-1", createdAt: jetzt.toISOString() },

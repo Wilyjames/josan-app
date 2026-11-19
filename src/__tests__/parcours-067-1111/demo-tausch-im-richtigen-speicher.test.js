@@ -3,7 +3,7 @@
 // ============================================================
 //  PARCOURS 067 (11.11.2026) · Geschäftsführung · Kommunikation.
 //  Vu à l'écran (monde de banc = demoData) : menu « Anträge 2 », rail Team « Anträge 3 », Team › Anträge « Zu entscheiden · 3 »
-//  avec « Fabian Nack · Schicht-Tausch offen », mais l'écran Anträge dit « SCHICHT-TAUSCH (0 offen) — Keine offenen Tauschanträge ».
+//  avec « Arvid Brachfeld · Schicht-Tausch offen », mais l'écran Anträge dit « SCHICHT-TAUSCH (0 offen) — Keine offenen Tauschanträge ».
 //  L'app crée les Tausch et Vorschüsse dans `state:sonstige_antraege` (antraege/repository.js:120, MaSonstigeAntraege) ;
 //  `state:antraege` ne porte que Urlaub / Krank. La démo doit suivre la même règle, sinon trois chiffres pour une seule file.
 // ============================================================

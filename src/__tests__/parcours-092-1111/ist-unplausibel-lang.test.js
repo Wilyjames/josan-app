@@ -5,7 +5,7 @@
 //
 //  GESTES JOUÉS (build de prod local, monde de banc PGlite, Playwright,
 //  1366×768, compte master), Schicht Karlsruhe Gbf, lundi 09.11.2026,
-//  Fabian Nack, Plan 07:00–15:00 :
+//  Arvid Brachfeld, Plan 07:00–15:00 :
 //   ① Durchführung › Präsenz-Kontrolle : Ist von 07:00, puis Ist bis 03:00
 //     (au lieu de 15:00), Tab → aucune question, la case est écrite
 //     `st: "ok"` (`istMarkeNachKorrektur` : le master libère d'office), la
