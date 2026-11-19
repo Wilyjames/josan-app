@@ -5,3 +5,7 @@ R9 STAGING clés paie (M6, harnais M6.diag 9c36183d33 corrigé : onglet Disposit
 Cartes attendues prod (base 994 31e8699deea2) : + erfassen_nach_conf2 → 995 e3209a1728b7 ; + loehne_nicht_purgen ensuite → 996 34b7fa80a8a3.
 POSE PROD verwaltung:loehne_nicht_purgen = "an" (OUI M3 cj9x) : UPDATE 03:52:00.083Z ; 994 31e8 → 995 cad3570572b7 = attendu, CMP IDENTIQUE ; err24 0. Lohnlauf : aucun ouvert (M3).
 +5 K45C 03:51:03Z : accueil 0,127 s, bundle 0,172 s, err24 0, carte 994 31e8 tenue (avant VW-15).
+conf2 — contrôles M3 (6)(7), staging 03:55–03:56Z :
+(6) r9-lohn (rôle Lohn), 1280 et 390 : bouton de la ligne R9 Testperson GRISÉ, motif « Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen » ; aucun « validieren » ; 0 écriture conf2/warueck/conf (seul POST = lecture rpc/kv_tabellen_lesen_versioniert). PASS.
+(7) md5 avant/après l'essai Lohn : conf2 6d687124e86f, warueck e7102a112b02 (sans R9 : d75171398898), state:conf sans R9 99914b932bd3 — IDENTIQUES. LIMITE : pas de md5 pris avant les essais de 03:33–03:36 ; le nettoyage (value::jsonb - clé) a réécrit le texte en forme jsonb : contenu des autres personnes identique sur le fond, pas forcément à l'octet. La clé n'est lue que par bestaetigung/repository.js et UnbestaetigtBoard.jsx (aucun module de paie).
+ist_durchfuehrung : NON TESTÉE. Staging planung = tables ; monter 3 Schichten passées fictives demande l'éditeur Wochenplan (KW46) ou un SQL sur les tables P1. Reportée.
