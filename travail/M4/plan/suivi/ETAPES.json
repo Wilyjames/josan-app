@@ -2202,7 +2202,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "19.11 08:44Z : build-schalter-3 @70b2bd6f3c CONFORME (tsir) ; pose avec le candidat après R9 DUPLIKAT staging. VERTRAG_KOMMA : 0 texte à virgule en prod (09:40Z) → OUI M3 demandé (7cdk) ; DATUM_STRENG : NON M3 pour l'instant."
+   "note": "19.11 11:46Z : build-schalter-3 en prod (RT_SITZUNG, MA_EIGENE, DUPLIKAT AN) ; komma CONFORME (hkxf) → candidat 2 + R9."
   },
   {
    "id": "T44.17",
@@ -2775,7 +2775,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "19.11 10:44Z : quittances prod vues (8, 1re 10:03Z) ; CTRL accepte a posteriori C15 ×3, schreib_quittung, unterkunft (sdpg). Oublis : 3 branches reconstruites sans auteur interdit (41-42-2 02e3d0ecbd, ob01-lib-2 25a8a7072e, ob01-appjsx-2 6d339772c2, même arbre) → CTRL ; fplan01-uk11 et build-schalter-3 CONFORME → ASM ; istH CONFORME (OUI M3 avant AN). VERTRAG_KOMMA : OUI M3 → branche komma d81b6a9d45, R9 au staging. P12 : OUI de principe M3, correctif du compteur chez M6.diag.",
+   "note": "19.11 11:52Z : hf-1119-cand1 @1dedacd2e7 EN PROD 11:46Z (index-CJy_VFI5.js), +5 vert. Contient projektierung, fzteam-2, P102, NOMS-reste, build-schalter-3 (3 interrupteurs AN), fplan01-uk11. R9 staging en cours pour les 4 clés neuves (FZT, KM3, PSZ, UK11). Candidat 2 demandé à ASM (oublis 41-42-2, appjsx-2, istH, p12-zaehler, komma ; lenteur-b et zb-3 après CTRL). 9 quittances prod.",
    "id": "ALLUMER-TOUT-1119",
    "phase": "Nuit 19.11",
    "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
