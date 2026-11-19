@@ -3015,3 +3015,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 19:03Z · cand3b @f406d4fdea — CONFORME TÊTE (merge tag-sichtbar-3 = merge-tree ; kontrollen 0 ; build CyImPxx5 = staging ; bancs verts hors hérités) ; carte chaîne schutz→vertrag→tag : 3bb1ec13b1dc → 4defdb71efb3 → 14fa73a20f15
 - 19:08Z · cmp K28 1013 a9c39bd868a1 (homonym an->aus 19:07Z, précaution R9 cand3b) IDENTIQUE ; cartes cand3b depuis K28 : schutz 27c37fe73aff → vertrag 628f9d6b7be9 → tag 1404f0f21e1c (annule celles de rttp).
+
+## 19:09Z · POSE cand3b @f406d4fdea — CONFORME (code, clés AUS) ; conditions 142000 + registre 1068, CyImPxx5 +5, K28 tenue ; clés depuis K28 : schutz 27c37fe73aff → vertrag 628f9d6b7be9 → sperre 08dc2addbb60 (réserve Verlauf à dire au propriétaire) → tag 4f234a3e5792 ; réserves non bloquantes rem.3/4/D-gris
