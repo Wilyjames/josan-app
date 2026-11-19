@@ -31,8 +31,21 @@ export function istNichtBestaetigt(st) {
 }
 const TEXTE = { [IST_BESTAETIGUNG_FEHLT]: IST_BESTAETIGUNG_FEHLT_TEXT, [IST_SCHICHT_ABGELEHNT]: IST_SCHICHT_ABGELEHNT_TEXT, [IST_SCHICHT_PENDELN]: IST_SCHICHT_PENDELN_TEXT };
 
-/** Der Hinweis für die Maske nach dem Freigeben : der Text, wenn nichts gesetzt wurde, weil die Schicht nicht bestätigt ist, sonst null. */
+// 19.11.2026 · Bedingung M3 Nr. 3 (M3.paie sdii) — DER STUMME « fehler: ». Unter dem Schalter : fällt das Lesen der
+// Bestätigung (oder findet sich die Schicht nicht), wird nichts versucht — aber die Maske sagte grün « Ist-Zeit
+// freigegeben — … ». Ebenso, wenn die Durchführung nicht geschrieben werden konnte. Jetzt : eine Warnung. « fehler:
+// kein_lohn » ist die Rollen-Garde (kein Versuch, kein Fehler) und bleibt, wie sie ist. AUS : wie heute.
+export const IST_BESTAETIGUNG_UNLESBAR_TEXT = "Ist-Zeit freigegeben. Die Bestätigung konnte nicht gelesen werden — keine Durchführung gesetzt. Bitte neu laden und erneut prüfen.";
+export const IST_DURCHFUEHRUNG_FEHLER_TEXT = "Ist-Zeit freigegeben. Die Durchführung konnte nicht gesetzt werden — bitte erneut versuchen.";
+const istFehler = (x) => typeof x === "string" && x.startsWith("fehler: ") && x !== "fehler: kein_lohn";
+
+/** Der Hinweis für die Maske nach dem Freigeben : der Text, wenn nichts gesetzt wurde, weil die Schicht nicht bestätigt ist
+ *  oder (unter dem Schalter) ein Schritt fehlgeschlagen ist, sonst null. */
 export function istDurchfuehrungHinweis(ergebnis) {
   const s = ergebnis && ergebnis.schritte;
-  return (s && TEXTE[s.bestaetigung]) || null;
+  if (s && TEXTE[s.bestaetigung]) return TEXTE[s.bestaetigung];
+  if (!s || !istDurchfuehrungAn()) return null;
+  if (istFehler(s.bestaetigung)) return IST_BESTAETIGUNG_UNLESBAR_TEXT;
+  if (istFehler(s.durchfuehrung)) return IST_DURCHFUEHRUNG_FEHLER_TEXT;
+  return null;
 }
