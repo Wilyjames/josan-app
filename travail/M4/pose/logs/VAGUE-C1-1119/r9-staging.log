@@ -1,0 +1,13 @@
+00:47:37Z vague C1 : {"ln:menage_panel":"an","fuhrpark:aktueller_ma_schreiben":"an","verlauf:akteur_ma_id":"an","arbeitsunfall:foto":"an","ma:startpunkt_meldung_profil":"an"}
+avant: [{"v":{"ln:menage_panel":null,"arbeitsunfall:foto":"an","verlauf:akteur_ma_id":"an","ma:startpunkt_meldung_profil":"an","fuhrpark:aktueller_ma_schreiben":"an"}}]
+C1-AUS-b Administrator 390: écrans 0, débordement 0, erreur-page 0, clic-raté 0, http>=400 0, console 0, ms méd undefined p90 undefined
+C1-AUS  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 1
+C1-AUS Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 22 p90 70
+00:48:54Z AN posé au staging
+C1-AN  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 5
+C1-AN Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 24 p90 85
+C1-AN-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 37 p90 111
+Administrator 1280: AUS n77 ü0 f0 h0 c0 22ms | AN n77 ü0 f0 h0 c0 24ms → PASS
+Administrator 390: AUS n0 ü0 f0 h0 c0 0ms | AN n107 ü0 f0 h0 c0 37ms → PASS
+MA 390: AUS n8 ü0 f0 h0 c0 0ms | AN n8 ü0 f0 h0 c0 0ms → PASS
+00:50:12Z vague C1 : PASS

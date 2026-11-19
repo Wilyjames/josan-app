@@ -1,0 +1,4 @@
+VAGUE C1 (geste de l'utilisateur seulement : ni envoi automatique, ni écriture de fond ; 5 clés "an").
+Clés : ln:menage_panel (archiver après confirmation), fuhrpark:aktueller_ma_schreiben (n'agit qu'avec le double écrivain), verlauf:akteur_ma_id (sans effet tant que verlauf:ganz = aus), arbeitsunfall:foto (photo jointe à la déclaration), ma:startpunkt_meldung_profil (2 avis sur changement de Startpunkt par le MA).
+R9 STAGING 00:48–00:50Z : admin 1280 77/77, MA 390 8/8 : 0 défaut ; admin 390 : la visite AUS a raté la connexion (0 écran, référence vide), la visite AN = 107 écrans, 0 débordement, 0 erreur, 0 http≥400, 0 console. Comparateur corrigé ensuite (une référence vide = ÉCHEC).
+PROD : 00:53:00.057Z, une UPDATE. Carte 976 364e6769579a → 981 370e819e61ac = prod-attendu-M6.json : cmp IDENTIQUE. err24 0,1 h : 0.

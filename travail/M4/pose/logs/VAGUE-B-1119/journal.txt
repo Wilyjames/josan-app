@@ -3,3 +3,4 @@ Clés : abschluss.laufender_monat_zu, lesen:spiegel_konto_marke, mae:fiche_mehrd
 Serveur : antraege_motiv_recht 3fb98f65, chat_archiv_verrou_pruefen 425666b5, geld_sicht_* : md5 prod = staging (00:37Z).
 R9 STAGING 00:40–00:42Z (r9-staging.log) : admin 1280 77/77, admin 390 107/107, MA 390 8/8 écrans ; 0 débordement, 0 erreur, 0 http≥400, 0 console ; médiane 21→23 ms, 29→28 ms : PASS. Clés AN au staging.
 PROD : 00:47:00.091Z, une UPDATE read_from. Carte 968 f00945412f2d → 976 364e6769579a = prod-attendu-M6.json : cmp IDENTIQUE. err24 0,1 h : 0.
++5 00:52:00Z : accueil méd 0,164 s ; bundle 0,212 s ; err24 0,15 h : 0 ; carte 976 364e tenue.
