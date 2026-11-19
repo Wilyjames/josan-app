@@ -29,8 +29,7 @@
 import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
-import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
-import { a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : clé A22, lue sans backendFlag
+import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js"; import { a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : clé A22, lue sans backendFlag
 import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
