@@ -3304,7 +3304,7 @@
    "prevu": "",
    "attendu": "le dernier message du chat visible au-dessus de la barre du bas, 390 et 1280",
    "type": "etape",
-   "note": "19.11 : correction du propriétaire, le défaut est la photo de profil déformée (pas la barre du bas). Agent recentré, clé ui:chat_avatar_proportion_1119 AUS. 12:56Z : derniers bancs en cours, puis CTRL.",
+   "note": "Cause : le rond de l'expéditeur est un bouton, la règle 44 px des boutons en faisait un ovale (28×44). Correctif CSS sous clé ui:chat_avatar_proportion_1119 AUS : m6/hf-chat-avatar-1119 @105e6bd5d3, bancs neufs 7/7. 13:08Z : à CTRL (t5lu). Ensuite : candidat, staging, R9 à 390/835/1280, prod, clé.",
    "id": "HF-CHAT-CSS-1119",
    "phase": "Nuit 19.11",
    "quoi": "HOTFIX CSS du chat (ordre propriétaire) : photos de profil déformées dans les bulles",
