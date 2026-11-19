@@ -11,3 +11,7 @@ CLÉ kraftstoff:tag_absage_grund_1119 = "an" : UPDATE 03:39:00.092Z ; 992 fe67 �
 +5 clés A/B 03:44:08Z : accueil méd 0,129 s, bundle 0,215 s, err24 0, carte 993 d789 tenue ; 0 écriture state:fuelreq en 6 min (pas de trafic à juger).
 Mesure Datensicherung (condition CTRL uote), staging admin 1280 : écran affiché AUS 630 ms / AN 623 ms ; AN lit 4 têtes backup:* = 353 octets. Prod : aucune photo backup:*:latest n'existe (effet nul aujourd'hui). Porte ② (zones PERF) : exceptions sicherungKopf.js + DiagnoseView accordées par M6.
 CLÉ perf:sicherung_nur_kopf_1119 = "an" : UPDATE 03:46:00.081Z ; 993 d789 → 994 31e8699deea2 = attendu, CMP IDENTIQUE ; err24 0. R9 staging K45C PASS ×3 (03:39Z).
+T45-CAND5 : asm/t45-cand5 30582f1bcd (base prod cb5e2b95bd = cand4 b641 + perf P122 v2 dccff83822) — CTRL CONFORME 899j 05:38Z ; OUI M3 kgkw (règle bpt4) ; ASM tranche 1 9198 verts / tranche 2 12344 verts, 1 rouge hérité (s4-chat-fragments ④, rouge aussi sur cb5e et e27d).
+Staging 05:03:22Z index-odwsyBGR.js, R9 contre LC2K2-AN : PASS ×3 (05:05Z) ; redéployé 05:52:32Z (témoin neuf, même build).
+PROD : npm run deploy 05:52:34Z → 05:53:10Z rc=0, version 7e555d03. Index servi index-odwsyBGR.js ×3. Carte 997 66a7 IDENTIQUE. Accueil 390/1280 : 0 erreur.
+Clés neuves AUS : ui:monat_zu_klartext_1119, konto:name_leer_hinweis, plan:schreiben_eine_lesung (v2 maintenant dans le code) → R9 une par une.
