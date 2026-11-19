@@ -3259,7 +3259,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": " | 04:36Z : 3 clés t45 AN (profil_pw_hinweis 03:38, tag_absage_grund 03:39, sicherung_nur_kopf 03:46) ; R9 K45A/B/C PASS ; +5 OK",
+   "note": "06:37Z : t45-cand6 90f504f2bb EN PROD (CTRL q8u5 CONFORME, staging 06:36Z, fumée 390/1280 propre, +0 err24 0, carte 1000 17a1). Clés cand6 : ui:abgelehnt_grund_server_1119 vague R9 C6K1 ; ma:buerotage_anzeige attend OUI M3 (b97j).",
    "id": "T45.P5",
    "phase": "Train 45",
    "quoi": "Allumage des clés du 45, une par minute pleine (règle 05:33Z) ; T45.5 seulement après la capture vue par le propriétaire",
