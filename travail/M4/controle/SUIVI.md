@@ -3002,3 +3002,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 16:19Z · POSE cand2 @53e82b8ab9 — CONFORME aux conditions : R9 komma au journal, staging = index-CDOlRe1V.js, prod idem + 5, chat AN -> 86513a4d83dd
 - 16:27Z · cand2 @53e82b8ab9 EN PROD 16:20:53Z (CDOlRe1V = build CTRL), conditions 1jrm tenues (R9 komma au journal, staging re-servi 16:20:46Z, +5 16:26Z propre, carte K26 tenue) ; ui:chat_avatar_proportion_1119 AN 16:27:00Z : cmp K27 1013 86513a4d83dd IDENTIQUE. 140000 : inscription historique promise à la pose cand3.
 - 16:37Z · M6 : 140000 renumérotée 20261119142000 (> 141500), commit en tête de cand3 par ASM ; à vérifier au rendu cand3 (renommage pur, SQL identique, renvois) + inscription historique à la pose.
+
+## 16:45Z · registre migrations prod (b56161ec) — CONFORME : 21 inscriptions INSERT ON CONFLICT DO NOTHING, liste = fichiers réels (141500 via 5a39deea10), 0 omission ; contrôle attendu 1067 / 141500
