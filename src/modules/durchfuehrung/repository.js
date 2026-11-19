@@ -31,7 +31,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
 import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js"; import { fgKaskadeRefusMelden } from "../fahrgemeinschaft/kaskadeRefus.js";   // H3 · tour 3 : le refus de la cascade se dit à l'écran
 import { logEreignis } from "../../lib/verlauf.js"; import { glockeFuerMaGesendet } from "../einsatzsteuerung/planSenden.js";   //  hotfix 06.11 c)
-import { korrekturPruefen } from "./abschluss.js"; import { krankZurueckMelden } from "./krankZurueck.js";
+import { korrekturPruefen } from "./abschluss.js"; import { krankZurueckMelden } from "./krankZurueck.js"; import { monatZuVorab } from "../abschluss/monatZuKlartext.js";
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
 // avait nomme la dette : le texte etait ASSEMBLE en allemand hors `tt()` — la
 // date et la Baustelle tombaient au MILIEU de la phrase, donc aucune de ses
@@ -287,7 +287,7 @@ const _durchfuehrungRepositoryRoh = {
     // la porte de service motivée, même pour une répétition ; le no-op ne
     // vaut que là où écrire serait permis.
     const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId: grund });
-    if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
+    { const mzv = korrektur && !korrektur.monatUnlesbar ? monatZuVorab(tagIso(schichtDatum)) : ""; if (mzv) throw new Error(mzv); }   /* T44 (c) w4il : sous ui:monat_zu_klartext_1119 (AUS) et la garde serveur AN, le refus du serveur, mot pour mot, AVANT tout motif */ if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
 
     const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen";
     const unveraendert = vorherSt === status && (status === "offen"
