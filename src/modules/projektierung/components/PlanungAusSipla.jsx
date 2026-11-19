@@ -16,6 +16,8 @@
 //       (dépliable), les compteurs, et le lien qui l'ouvre dans le Wochenplan.
 //  L'écran ne calcule rien : planKontrolle.js.
 // ============================================================
+import { kmDreistellig } from "../schema.js";
+import { kmDreistelligAn } from "../schalter.js";
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -137,7 +139,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
                   <tr><td className="b">{tt("Zustand der Projektierung")}</td><td><span className={`kf-chip ${soll.geprueft ? "gruen" : "orange"}`}>{tt(ZUSTAND_WORT[soll.zustand] || "Entwurf")}</span></td></tr>
                   <tr><td className="b">{tt("Gültigkeit")}</td><td>{g ? `${datumDe(g.von)}${g.vonZeit ? ` ${g.vonZeit}` : ""} – ${datumDe(g.bis)}${g.bisZeit ? ` ${g.bisZeit}` : ""}` : tt("nicht lesbar")}</td></tr>
                   <tr><td className="b">{tt("Arbeitszeit (Abschnitt 1.4)")}</td><td>{soll.arbeitszeit.fenster.length ? soll.arbeitszeit.fenster.join(" · ") : soll.arbeitszeit.unlesbar.length ? `${tt("nicht lesbar")}: ${soll.arbeitszeit.unlesbar.join(" · ")}` : tt("nicht angegeben")}</td></tr>
-                  <tr><td className="b">{tt("Ort, Gleis, Kilometer")}</td><td>{soll.ort.adresse || tt("nicht angegeben")}</td></tr>
+                  <tr><td className="b">{tt("Ort, Gleis, Kilometer")}</td><td>{(kmDreistelligAn() ? kmDreistellig(soll.ort.adresse) : soll.ort.adresse) || tt("nicht angegeben")}</td></tr>
                   <tr><td className="b">{tt("Betra")}</td><td>{soll.betra || tt("im Sicherungsplan nicht genannt")}</td></tr>
                 </tbody></table></div>
               <div className="table-scroll" data-anker="projektierung-planung-personal"><table className="tbl"><thead><tr><th>{tt("Personal je Schicht")}</th><th className="r">{tt("Anzahl")}</th><th>{tt("Geforderte Qualifikation")}</th></tr></thead>
