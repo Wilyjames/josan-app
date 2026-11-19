@@ -47,5 +47,18 @@ export function istDurchfuehrungHinweis(ergebnis) {
   if (!s || !istDurchfuehrungAn()) return null;
   if (istFehler(s.bestaetigung)) return IST_BESTAETIGUNG_UNLESBAR_TEXT;
   if (istFehler(s.durchfuehrung)) return IST_DURCHFUEHRUNG_FEHLER_TEXT;
+  if (s.durchfuehrung === IST_DURCHFUEHRUNG_WARTET) return IST_DURCHFUEHRUNG_WARTET_TEXT;
+  if (s.bestaetigung === IST_DURCHFUEHRUNG_VON_HAND) return IST_DURCHFUEHRUNG_VON_HAND_TEXT;
   return null;
 }
+
+// 19.11.2026 · HF ist-durch R9 (Probe auf Staging, M6) — zwei Fälle sagten unter dem Schalter das Falsche :
+//  · die Durchführung ging in die Warteschlange (500, Netz weg) : die Maske sagte grün, als wäre sie gesetzt.
+//    Jetzt : « wartet » — sie ist noch nicht gesendet ; die Warteschlange sendet sie selbst nach (wie bisher).
+//  · eine Durchführung « nicht durchgeführt » war schon von Hand gesetzt : sie bleibt (richtig), aber der Text sagte
+//    « Schicht offen ». Jetzt : sie ist schon von Hand gesetzt und bleibt, wie sie ist.
+//  Die Lesepanne der Woche (readWeek) gibt jetzt « fehler: … » → IST_BESTAETIGUNG_UNLESBAR_TEXT (oben). AUS : wie heute.
+export const IST_DURCHFUEHRUNG_WARTET = "wartet: noch nicht gesendet";
+export const IST_DURCHFUEHRUNG_WARTET_TEXT = "Ist-Zeit freigegeben. Die Durchführung ist noch nicht gesendet — sie wartet auf diesem Gerät und wird automatisch nachgesendet.";
+export const IST_DURCHFUEHRUNG_VON_HAND = "schon: Durchführung von Hand gesetzt";
+export const IST_DURCHFUEHRUNG_VON_HAND_TEXT = "Ist-Zeit freigegeben. Die Durchführung wurde schon von Hand gesetzt und bleibt, wie sie ist.";
