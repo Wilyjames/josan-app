@@ -1,0 +1,17 @@
+VAGUE D2 + NOTIFY — ordre du propriétaire 19.11 00:20Z.
+abwesenheit:kollision_zukunft_abgelehnt = an : une absence accordée sur une Zuweisung bestätigt d'un jour À VENIR la passe « abgelehnt » (au lieu de « pendeln »). Événementiel, pas de salve. R9 staging 00:53–00:55Z : admin 1280 75/77, admin 390 107/107, MA 8/8 ; 0 défaut : PASS.
+production read_from : 981 clés · md5 370e819e61ac
+attendu 982 21e27c620181
+UPDATE 00:57:00.101Z {"abwesenheit:kollision_zukunft_abgelehnt":"an"}
+[{"key":"read_from"}]
+production read_from : 982 clés · md5 21e27c620181
+CMP IDENTIQUE
+production 0.1 h : 0 lignes d'erreur (plafond 1000)
+notify.ohne_recht_nur_eigene = ein : Edge notify servie en prod porte le code (rz-fonction-lire : TROUVE NOTIFY_OHNE_RECHT_SCHALTER). Comptes Dispo actifs : 16 en prod, 0 sans droit (rollen_von + role_permissions, lecture 00:56Z) → aucun compte réel touché. Staging aligné (ein).
+production read_from : 982 clés · md5 21e27c620181
+attendu 983 bec1cec8feaf
+UPDATE 00:58:00.111Z {"notify.ohne_recht_nur_eigene":"ein"}
+[{"key":"read_from"}]
+production read_from : 983 clés · md5 bec1cec8feaf
+CMP IDENTIQUE
+production 0.1 h : 0 lignes d'erreur (plafond 1000)

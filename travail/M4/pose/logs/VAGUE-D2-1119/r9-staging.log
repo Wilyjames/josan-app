@@ -1,0 +1,13 @@
+00:53:12Z vague D2 : {"abwesenheit:kollision_zukunft_abgelehnt":"an"}
+avant: [{"v":{"abwesenheit:kollision_zukunft_abgelehnt":null}}]
+D2-AUS  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 0
+D2-AUS Administrator 1280: écrans 90, débordement 0, erreur-page 0, clic-raté 15, http>=400 0, console 0, ms méd 21 p90 77
+D2-AUS-b Administrator 390: écrans 135, débordement 0, erreur-page 0, clic-raté 28, http>=400 0, console 0, ms méd 32 p90 114
+00:54:35Z AN posé au staging
+D2-AN  390: écrans 11, débordement 0, erreur-page 0, clic-raté 3, http>=400 0, console 0, ms méd 0 p90 1
+D2-AN Administrator 1280: écrans 91, débordement 0, erreur-page 0, clic-raté 14, http>=400 0, console 0, ms méd 23 p90 88
+D2-AN-b Administrator 390: écrans 136, débordement 0, erreur-page 0, clic-raté 29, http>=400 0, console 0, ms méd 36 p90 135
+Administrator 1280: AUS n75 ü0 f0 h0 c0 21ms | AN n77 ü0 f0 h0 c0 23ms → PASS
+Administrator 390: AUS n107 ü0 f0 h0 c0 32ms | AN n107 ü0 f0 h0 c0 36ms → PASS
+MA 390: AUS n8 ü0 f0 h0 c0 0ms | AN n8 ü0 f0 h0 c0 0ms → PASS
+00:55:55Z vague D2 : PASS
