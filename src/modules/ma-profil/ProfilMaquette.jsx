@@ -50,7 +50,7 @@ import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import { handfahrtenProfilAn, handfahrtenRepo } from "../fahrgemeinschaft/handfahrtenProfil.js";
 import { meineHandFahrten } from "../fahrgemeinschaft/meineFahrten.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
-import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen } from "../../ma/profilHilfen.js";
+import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen, pwHinweisAn, pwHinweisText } from "../../ma/profilHilfen.js";
 export { p57aAn, MA_PROFIL_P57A_SCHALTER }; // eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source
 import { readFromKarte as kastenKarte } from "../../data/backendFlag.js";
 import { startpunktMeldungSenden } from "../notifications/startpunktMeldung.js";
@@ -748,7 +748,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </label>
         <div className="mx-prof-row">
           <button className="mx-lnk" onClick={() => setShowP((s) => !s)}>{showP ? tt("verbergen") : tt("Passwort anzeigen")}</button>
-          <small className="mx-hint2">{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</small>
+          <small className="mx-hint2">{tt(pwHinweisText(pwHinweisAn()))}</small>
         </div>
         <button className="mx-btn pri full" disabled={busyPw} onClick={savePassword}>{busyPw ? "…" : tt("Passwort speichern")}</button>
       </div>
