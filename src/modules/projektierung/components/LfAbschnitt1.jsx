@@ -25,7 +25,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
-import { faAbschnitt1UnterschriftSetzen } from "../faAbschnitt1.js";
+import { FA1_UNTERSCHRIFT_ZEILEN, faAbschnitt1UnterschriftSetzen } from "../faAbschnitt1.js";
 import { LF1_PUNKTE_MAX, LF1_PUNKT_DAUER_MIN, LF1_PUNKT_LAENGE_M, LF1_WEG, lfAbschnitt1, lfAbschnitt1Setzen, lfAbschnitt1Text, lfLeseMeldung, lfPunkteSetzen } from "../lfAbschnitt1.js";
 import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { betraPdfLesen } from "../betraLesen.js";
@@ -41,6 +41,7 @@ import { Feld, Signatur, Wert } from "./FaAbschnitt1.jsx";
 const HERKUNFT_WORT = Object.freeze({
   betra: "aus der Betra", vorgabe: "Vorgabe des Hauses", eingabe: "bitte eintragen", konto: "aus Ihrem Konto", eigen: "von Hand geändert",
   gemerkt: "zuletzt von Ihnen eingetragen",
+  heute: "heutiges Datum, änderbar", unterschrift: "Datum der Unterschrift, änderbar",
 });
 const FREIWILLIG = "freiwillig · steht nicht in der Betra";
 const herkunftWort = (f) => (f.frei && f.herkunft === "eingabe" ? FREIWILLIG : HERKUNFT_WORT[f.herkunft] || "");
@@ -108,14 +109,14 @@ export function LfAbschnitt1Formular({ betra, eingaben, onEingaben, nurLesen, he
   const merken = faTelefonMerkenAn();
   const [gemerktStand, setGemerktStand] = useState(0);
   const telefon = useMemo(() => (merken && gemerktStand >= 0 ? telefonGemerkt(email) : ""), [merken, email, gemerktStand]);
-  const a1 = useMemo(() => lfAbschnitt1(betra || null, eingaben || {}, { akteurName, akteurEmail: email, akteurTelefon: telefon, firma }), [betra, eingaben, akteurName, email, telefon, firma]);
+  const a1 = useMemo(() => lfAbschnitt1(betra || null, eingaben || {}, { akteurName, akteurEmail: email, akteurTelefon: telefon, firma, heute: heute || berlinTag(new Date()) }), [betra, eingaben, akteurName, email, telefon, firma, heute]);
   const fest = Boolean(nurLesen) || typeof onEingaben !== "function";
   const grundFest = tt("Ein archiviertes Dossier wird nicht mehr geändert.");
 
   const wertSetzen = (f, text) => {
     if (fest) return false;
     const r = lfAbschnitt1Setzen(eingaben, f.id, text, f.vorschlag);
-    if (r.fehler) { if (toast) toast(tt("Diese Angabe ist zu lang und wurde nicht übernommen.")); return false; }
+    if (r.fehler) { if (toast) toast(tt(r.fehler === "datum_ungueltig" ? "Das Datum ist nicht lesbar, bitte so eintragen: 19.11.2026." : "Diese Angabe ist zu lang und wurde nicht übernommen.")); return false; }
     const ok = onEingaben(r.eingaben);
     if (ok !== false && merken && f.id === "telefon" && telefonMerken(email, text)) setGemerktStand((n) => n + 1);
     return ok;
@@ -156,7 +157,8 @@ export function LfAbschnitt1Formular({ betra, eingaben, onEingaben, nurLesen, he
     if (letzte && letzte.titel === f.gruppe) letzte.felder.push(f); else gruppen.push({ titel: f.gruppe, felder: [f] });
   }
   const offen = a1.felder.filter((f) => a1.offen.includes(f.id));
-  const zuSchreiben = (f) => !fest && (aendern || !f.wert || f.herkunft === "eingabe" || (f.frei && f.herkunft === "eigen"));
+  // Le nom, le téléphone, l'e-mail et la date de la personne qui signe : toujours à taper dans l'app.
+  const zuSchreiben = (f) => !fest && (aendern || FA1_UNTERSCHRIFT_ZEILEN.includes(f.id) || !f.wert || f.herkunft === "eingabe" || (f.frei && f.herkunft === "eigen"));
   const punkteOffen = !fest && (aendern || a1.punkte.length === 0);
 
   return (

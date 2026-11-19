@@ -26,7 +26,7 @@
 //  { werte: { [champ]: texte }, punkte?: [...], _unterschrift?: {...} }.
 // ============================================================
 import { FIRMA_VORGABE } from "./blattWortlaut.js";
-import { FA1_FELDER, FA1_TEXT_MAX, FA1_UNTERSCHRIFT_KEY, FA1_ZUGANG, datumPlusTage, faAbschnitt1Unterschrift } from "./faAbschnitt1.js";
+import { FA1_FELDER_MIT_DATUM, FA1_TEXT_MAX, FA1_UNTERSCHRIFT_KEY, FA1_ZUGANG, datumGueltig, datumPlusTage, datumZeile, faAbschnitt1Unterschrift } from "./faAbschnitt1.js";
 import { lfSignalPunkte } from "./betraLfLesen.js";
 
 export const LF1_ARBEITEN = "Auf-, Abbau und Wartung Lf-Signale";
@@ -144,16 +144,17 @@ function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, fi
  * L'Abschnitt 1 « Auf- und Abbau Lf-Signale » à partir d'une Betra lue.
  * @param {object|null} betra     la Betra lue (betraLesen.js, avec la lecture élargie des signaux Lf)
  * @param {object} [eingaben]     { werte, punkte, _unterschrift }
- * @param {{akteurName?:string, akteurEmail?:string, akteurTelefon?:string, firma?:string}} [wahl]  `firma` : le nom de la maison tel que l'app le tient
+ * @param {{akteurName?:string, akteurEmail?:string, akteurTelefon?:string, firma?:string, heute?:string}} [wahl]  `firma` : le nom de la maison tel que l'app le tient ; `heute` (AAAA-MM-JJ) : la date proposée
  * @returns {{noetig:boolean, art:"lf", nummer:string, felder:Array, punkte:Array, punkteHerkunft:string, signale:number, offen:string[], geaendert:number, unterschrift:object|null}}
  */
-export function lfAbschnitt1(betra, eingaben = {}, { akteurName, akteurEmail, akteurTelefon, firma } = {}) {
+export function lfAbschnitt1(betra, eingaben = {}, { akteurName, akteurEmail, akteurTelefon, firma, heute = null } = {}) {
   const vorschlag = lfPunkteVorschlag(betra);
   const gespeichert = punkteGespeichert(eingaben);
   const punkte = gespeichert || vorschlag.map((p) => ({ km: p.km, laengeM: p.laengeM, dauerMin: p.dauerMin, weg: p.weg }));
   const vor = vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, firma });
   const werte = eingaben && eingaben.werte && typeof eingaben.werte === "object" ? eingaben.werte : {};
-  const felder = FA1_FELDER.map((f) => {
+  vor.datum = datumZeile(faAbschnitt1Unterschrift(eingaben), heute);
+  const felder = FA1_FELDER_MIT_DATUM.map((f) => {
     const v = vor[f.id] || { wert: "", herkunft: "eingabe" };
     const hat = typeof werte[f.id] === "string";
     const wert = hat ? werte[f.id] : v.wert;
@@ -173,9 +174,10 @@ export function lfAbschnitt1(betra, eingaben = {}, { akteurName, akteurEmail, ak
 
 /** Une saisie de champ ; rendre la valeur proposée efface la saisie. */
 export function lfAbschnitt1Setzen(eingaben, id, text, vorschlag) {
-  if (!FA1_FELDER.some((f) => f.id === id)) return { fehler: "feld_unbekannt" };
+  if (!FA1_FELDER_MIT_DATUM.some((f) => f.id === id)) return { fehler: "feld_unbekannt" };
   const wert = sauber(text);
   if (wert.length > FA1_TEXT_MAX) return { fehler: "wert_zu_gross" };
+  if (id === "datum" && wert !== "" && !datumGueltig(wert)) return { fehler: "datum_ungueltig" };
   const alle = { ...(eingaben && typeof eingaben === "object" ? eingaben : {}) };
   const w = { ...(alle.werte && typeof alle.werte === "object" ? alle.werte : {}) };
   if (wert === String(vorschlag ?? "")) delete w[id]; else w[id] = wert;

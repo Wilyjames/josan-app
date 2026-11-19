@@ -43,6 +43,7 @@ export const DOSSIER_TEXT = Object.freeze({
   unterschrift_bild_ungueltig: "Die Unterschrift konnte nicht übernommen werden. Bitte noch einmal unterschreiben.",
   punkte_ungueltig: "Diese Punkte wurden nicht übernommen: höchstens 40 Punkte in einem Abschnitt 1.",
   km_ungueltig: "Ein Kilometer ist nicht lesbar, zum Beispiel 35,300.",
+  datum_ungueltig: "Das Datum ist nicht lesbar, bitte so eintragen: 19.11.2026.",
 });
 
 /** Les champs d'une feuille saisis à la main (dossier.js, BLATT_FELDER). */

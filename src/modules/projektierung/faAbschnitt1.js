@@ -68,6 +68,31 @@ export const FA1_FELDER = Object.freeze([
   { id: "telefon", nr: "", gruppe: "Anlagen und Unterschrift", titel: "Telefon-Nr.", frei: true },
 ]);
 export const FA1_TEXT_MAX = 600;
+/** La date à côté du nom (« (Datum) » du formulaire), saisie dans l'app (19.11.2026, le propriétaire : « on doit pouvoir
+ *  écrire le nom et tout ça dans l'application »). Proposée : la date de la signature, sinon le jour même. */
+export const FA1_DATUM_FELD = Object.freeze({ id: "datum", nr: "", gruppe: "Anlagen und Unterschrift", titel: "Datum", frei: true });
+export const FA1_FELDER_MIT_DATUM = Object.freeze([...FA1_FELDER.filter((f) => f.id !== "telefon"), FA1_FELDER.find((f) => f.id === "telefon"), FA1_DATUM_FELD]);
+/** Les lignes de la personne qui signe : toujours ouvertes à la saisie, sans passer par « Angaben ändern ». */
+export const FA1_UNTERSCHRIFT_ZEILEN = Object.freeze(["email", "name", "telefon", "datum"]);
+const DATUM_FORM = /^(\d{2})\.(\d{2})\.(\d{4})$/;
+/** « 19.11.2026 » existe-t-il au calendrier ? */
+export function datumGueltig(text) {
+  const m = DATUM_FORM.exec(String(text || "").trim());
+  if (!m) return false;
+  const d = new Date(Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])));
+  return d.getUTCDate() === Number(m[1]) && d.getUTCMonth() === Number(m[2]) - 1;
+}
+/** La ligne « Datum » proposée, avec d'où elle vient : la signature (« unterschrift »), le jour (« heute »), sinon à saisir. */
+export function datumZeile(unterschrift, heute) {
+  const wert = datumVorschlag(unterschrift, heute);
+  return { wert, herkunft: !wert ? "eingabe" : unterschrift && unterschrift.datumText ? "unterschrift" : "heute" };
+}
+/** La date proposée : celle de la signature, sinon `heute` (AAAA-MM-JJ). */
+export function datumVorschlag(unterschrift, heute) {
+  if (unterschrift && unterschrift.datumText) return unterschrift.datumText;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(heute || ""));
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : "";
+}
 /** La signature de l'Abschnitt 1, tracée dans l'app : une pour le dossier, gardée à côté des saisies par voie. */
 export const FA1_UNTERSCHRIFT_KEY = "_unterschrift";
 /** Le dossier borne un champ libre à 20 000 caractères : la signature en prend au plus 12 000, le reste va aux saisies. */
@@ -169,14 +194,16 @@ function vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon } = {}
  * @param {{gleis?:string, akteurName?:string, akteurEmail?:string, akteurTelefon?:string}} [wahl]  le nom et l'adresse du compte connecté, le téléphone retenu
  * @returns {{noetig:boolean, gleise:Array, gleis:string|null, nummer:string, felder:Array, offen:string[], geaendert:number}}
  */
-export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName, akteurEmail, akteurTelefon } = {}) {
+export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName, akteurEmail, akteurTelefon, mitDatum = false, heute = null } = {}) {
   const gleise = faGleise(modell, plan);
   const nummer = sauber(modell && modell.kopf && modell.kopf.nummer);
   if (!gleise.length) return { noetig: false, gleise, gleis: null, nummer, felder: [], offen: [], geaendert: 0, unterschrift: null };
   const fa = gleise.find((g) => g.gleis === gleis) || gleise[0];
   const eigen = (eingaben && typeof eingaben === "object" && eingaben[fa.gleis] && typeof eingaben[fa.gleis] === "object") ? eingaben[fa.gleis] : {};
   const vor = vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon });
-  const felder = FA1_FELDER.map((f) => {
+  // Clé projektierung:abschnitt1_unterschrift : la ligne « Datum » se saisit (sinon : la date de la signature, comme avant).
+  if (mitDatum) vor.datum = datumZeile(faAbschnitt1Unterschrift(eingaben), heute);
+  const felder = (mitDatum ? FA1_FELDER_MIT_DATUM : FA1_FELDER).map((f) => {
     const v = vor[f.id] || { wert: "", herkunft: "eingabe" };
     const hat = typeof eigen[f.id] === "string";
     const wert = hat ? eigen[f.id] : v.wert;
@@ -192,9 +219,10 @@ export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName, a
 
 /** Une saisie posée dans optionen.faAbschnitt1 ; rendre la valeur proposée efface la saisie. */
 export function faAbschnitt1Setzen(eingaben, gleis, id, text, vorschlag) {
-  if (!FA1_FELDER.some((f) => f.id === id) || !gleis || gleis === FA1_UNTERSCHRIFT_KEY) return { fehler: "feld_unbekannt" };
+  if (!FA1_FELDER_MIT_DATUM.some((f) => f.id === id) || !gleis || gleis === FA1_UNTERSCHRIFT_KEY) return { fehler: "feld_unbekannt" };
   const wert = String(text ?? "").replace(/\s+/g, " ").trim();
   if (wert.length > FA1_TEXT_MAX) return { fehler: "wert_zu_gross" };
+  if (id === "datum" && wert !== "" && !datumGueltig(wert)) return { fehler: "datum_ungueltig" };
   const alle = { ...(eingaben && typeof eingaben === "object" ? eingaben : {}) };
   const zeile = { ...(alle[gleis] || {}) };
   if (wert === String(vorschlag ?? "")) delete zeile[id]; else zeile[id] = wert;

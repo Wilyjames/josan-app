@@ -265,3 +265,15 @@ export const SCHALTER_LF_ABSCHNITT1 = "projektierung:lf_abschnitt1";
 export function lfAbschnitt1An() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_LF_ABSCHNITT1) === true; } catch { return false; }
 }
+
+/**
+ * Abschnitt 1 de la Feste Absperrung : le nom, le téléphone, l'e-mail et la DATE de la personne qui signe se tapent
+ * directement dans l'app, juste au-dessus de la signature (19.11.2026, le propriétaire : « au niveau du nom et de la
+ * signature, on doit pouvoir écrire le nom et tout ça dans l'application »). La date saisie va sur le PDF. Une clé à
+ * part, ÉTEINTE par défaut : éteinte, l'Abschnitt 1 FA reste comme avant (nom par « Angaben ändern », date = signature).
+ * L'Abschnitt 1 des signaux Lf (clé lf_abschnitt1) a ces lignes d'emblée.
+ */
+export const SCHALTER_ABSCHNITT1_UNTERSCHRIFT = "projektierung:abschnitt1_unterschrift";
+export function abschnitt1UnterschriftAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_ABSCHNITT1_UNTERSCHRIFT) === true; } catch { return false; }
+}
