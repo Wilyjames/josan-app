@@ -90,6 +90,33 @@ describe(`lohn:gilt_case_nach_plan_1119 · la case confirmée par un décompte e
     expect(statusMapMitAbrechnung(refus, eintrag("s1"), data)).toBe(refus);
   });
 
+  //  Tickets bas M3 f41a / M3.paie 763t (mutants survivants) : décompte de 0 minute ; repli sans sid par le PLAN.
+  it("ticket A · un décompte de 0 minute (entier ≥ 0) confirme aussi par le plan ; un négatif, non", () => {
+    lohnEntscheidSetzen(GILT_CASE_NACH_PLAN_SCHALTER, true);
+    const data = { weeks: [woche(APRES)] };
+    const mit = (minuten) => ({ [idVon("s1")]: { ...eintrag("s1")[idVon("s1")], korrekturen: [{ ...ABR, minuten }] } });
+    const null0 = karte(data, mit(0));
+    expect([st(null0, 0), st(null0, 1)], "0 minute").toEqual(["offen", "bestaetigt"]);
+    expect(null0.get(zelle(1))).toMatchObject({ durchAbrechnung: true });
+    expect([st(karte(data, mit(-1)), 1), st(karte(data, mit(1.5)), 1)], "−1 et 1,5").toEqual(["offen", "offen"]);
+  });
+
+  it("ticket A · REPLI SANS SID par le plan : la cellule n'a pas de sid (Einsatz t:…), l'entrée est rangée sous s:… — trouvée seulement sous zeitbefund:abrechnung_ohne_sid", () => {
+    lohnEntscheidSetzen(GILT_CASE_NACH_PLAN_SCHALTER, true);
+    const data = { weeks: [woche(APRES, { sid: "" })] };
+    //  l'entrée de ER sous sa clé s:… (écrite par la Zeiterfassung), sa case (weekTag/bi/d) = celle de l'Einsatz
+    const Z = { [idVon("s-alt")]: { ...eintrag("s-alt")[idVon("s-alt")], ort: ORT(0) } };
+    expect(idVon("")).toMatch(/^t:/); expect(Object.keys(Z)[0]).toMatch(/^s:/);
+    schalter.an = {};   // repli AUS : rien n'est trouvé, rien n'est confirmé
+    expect([st(karte(data, Z), 0), st(karte(data, Z), 1)], "repli AUS").toEqual(["offen", "offen"]);
+    schalter.an = { [ABRECHNUNG_OHNE_SID_SCHALTER]: true };   // repli AN : la case de ER (pi 1), pas celle du collègue (pi 0)
+    const m = karte(data, Z);
+    expect([st(m, 0), st(m, 1)], "repli AN").toEqual(["offen", "bestaetigt"]);
+    //  deux entrées candidates dans la même case → le repli exige l'unicité : rien
+    const zwei = { ...Z, [idVon("s-b")]: { ...eintrag("s-b")[idVon("s-b")], ort: ORT(2) } };
+    expect(st(karte(data, zwei), 1), "deux candidates").toBe("offen");
+  });
+
   it("brut/versé IDENTIQUE sur un mois sans déplacement : clé AN = clé AUS, au centime", () => {
     const data = { weeks: [woche(AVANT)] }, Z = eintrag("s1");
     const rechne = () => {
