@@ -2995,3 +2995,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 15:52Z · ÉCART CTRL n°2 — lenteur-2-7-b @8827518c9a : CONFORME dd09 RETIRÉ (chat ma-chat-sprache-ui ⑥ rouge, reproduit) ; règle : juger contre la prod, diff entier
 
 ## 16:08Z · cand2 @53e82b8ab9 — CONFORME TÊTE (refusion tree c355139a335b = ASM ; chaîne kontrollen 0 ; build index-CDOlRe1V.js, base = CJy_VFI5 = prod) ; pose prod après R9 staging komma + chat-avatar
+- 16:08Z · re 3rfe : trou rf9b (140000 < 141500 déjà en prod) -> renuméroter > 141500 recommandé ; union App.jsx vertrag-3 × schicht-schutz à vérifier
