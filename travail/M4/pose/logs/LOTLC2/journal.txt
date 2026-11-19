@@ -20,3 +20,8 @@ monat_zu_antraege — conditions M3 vvwn :
 (5) storno d'un Antrag de novembre → passe ; corbeille (deletedAt) → passe ; ancienne valeur von « irgendwann » corrigée en 2026-11-10 → passe.
 (7) PROD lecture : absences en vigueur (urlaub/krank genehmigt sans deletedAt) = 9 ; von/bis non vide hors forme AAAA-MM-JJ = 0.
 (6) écran : en cours (capture 1280 du refus + rechargement).
+lohn:zb_ma_id_1118 — R9 :
+- écrans (vague LC2K2, staging, clé AN) : admin 1280 PASS, admin 390 PASS, MA 390 PASS (04:39Z).
+- lecteur SERVEUR (porte app_state_eigen_lesen state:zeitbefunde) : staging r9-sakra AUS méd ≈ 13 ms / AN ≈ 24 ms (30 octets, 2 entrées, identiques) ; PROD, clé AN SEULEMENT dans une transaction annulée (zb-porte-maid-an.sh), 1er MA actif avec akte, ×2 : AUS méd ≈ 70 ms / AN ≈ 75,5 ms, octets 58 411 = 58 411 (même contenu) ; seuil M3 ≤ 88 ms tenu. Carte prod relue après : 996 34b7 (rien gardé).
+- lecteur CLIENT (zbMaIdFuellen, écriture du maId) : couvert par les bancs zb-ma-id-1118 + zb-fremd-schreiben 17/17 Berlin+UTC (M3.paie qa9l), mutation « fremd ignoré » tuée ; pas de geste navigateur Sakra au staging (pas de Schicht fictive Sakra).
+Carte attendue prod : 996 34b7 + zb_ma_id = 997 e744623f65c1.
