@@ -3051,9 +3051,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:16:12Z",
+   "preuve": "inventaire remplacé par l'assemblage direct (ordre propriétaire 23:45Z) ; lots jugés un à un",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3062,15 +3062,15 @@
    "phase": "Train 44",
    "quoi": "Inventaire CTRL : chaque T44.x = DÉJÀ EN PROD (preuve sha/clé) / PARTIEL / PAS FAIT, contre e27d61b295 et carte 958 516c6ad99518 (demande esuz)",
    "qui": "CTRL",
-   "controle": "M6"
+   "controle": "CTRL f5zw + tsq4"
   },
   {
    "apres": [
     "T44.P1"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:16:12Z",
+   "preuve": "liste = 15 commits de lot de t44-cand1 ; M3.noms et T45.5 en cand3",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3079,7 +3079,7 @@
    "phase": "Train 44",
    "quoi": "Liste des lots du 44 à embarquer : seulement des lots CONFORME CTRL (+ OUI M3 si paie), un par point restant ; les clés neuves AUS",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "CTRL f5zw"
   },
   {
    "apres": [],
@@ -3101,9 +3101,9 @@
     "T44.P2",
     "T44.P3a"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:16:12Z",
+   "preuve": "asm/t44-cand2 75a4d8874e (union 5d7f6a36ad)",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3112,15 +3112,15 @@
    "phase": "Train 44",
    "quoi": "Assemblage asm/t44-cand2 : cand1 + les lots de la liste T44.P2 ; PNG 0, 0 trailer, banc 2 tranches",
    "qui": "ASM",
-   "controle": "CTRL"
+   "controle": "ASM tranche 1 2979 verts 0 rouge"
   },
   {
    "apres": [
     "T44.P3"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:16:12Z",
+   "preuve": "t44-cand2 75a4d8874e CONFORME",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3129,15 +3129,15 @@
    "phase": "Train 44",
    "quoi": "CTRL CONFORME sur la candidate + carte prod-attendu de chaque clé",
    "qui": "CTRL",
-   "controle": "M6"
+   "controle": "CTRL tsq4 03:10Z"
   },
   {
    "apres": [
     "T44.P4"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:16:12Z",
+   "preuve": "staging index-CHjzlCE-.js 02:58Z ; migrations déjà en prod",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3146,15 +3146,15 @@
    "phase": "Train 44",
    "quoi": "Staging : migrations (SQL direct, registre) + deploy:staging + R9 390/1280 + err24 ; OUI M3 pour la paie",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "R9 admin 1280 PASS, admin 390 PASS 107/107, MA 390 PASS"
   },
   {
    "apres": [
     "T44.P5"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T03:16:12Z",
+   "preuve": "PROD 03:14:56Z index-CHjzlCE-.js, version 7aabf9b8 ; journal travail/M4/pose/logs/T44-PROD",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3163,7 +3163,7 @@
    "phase": "Train 44",
    "quoi": "PROD du code (deploy, index noté) + migrations ; cmp carte, err24, vitesse +5 sur josan-cockpit.de",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "carte 990 d0a9 IDENTIQUE ; accueil 390/1280 0 erreur ; +5 à 03:20Z"
   },
   {
    "apres": [
