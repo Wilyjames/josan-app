@@ -3355,6 +3355,21 @@
    "quoi": "HOTFIX : réponse d un Mitarbeiter refusée par le serveur (state:conf2, clé par maId)",
    "qui": "M6",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "13:35Z",
+   "preuve": "scratchpad/schicht-weg.sh ; analyse conf2 vs plan KW47",
+   "prevu": "",
+   "attendu": "aucune Schicht ne disparaît sans geste humain ; toute perte automatique détectée dans l heure",
+   "type": "etape",
+   "note": "19.11 13:20Z signalement propriétaire : des Schichten disparaissent. Lecture prod : KW47 plan JSON = tables (63/63). Depuis le 09.11, chaque personne retirée d une case l a été par un compte Einsatzleitung, à la main (KW46 4, KW47 7, 1 suppression de ligne le 09.11). 5 Schichten DÉJÀ CONFIRMÉES (2 personnes) ont été réattribuées ensuite par l Einsatzleitung : pour la personne, la Schicht disparaît. KW48 pas encore planifiée (vide depuis le 02.10). Aucune perte automatique trouvée. Surveillance horaire schicht-weg.sh ajoutée.",
+   "id": "HF-SCHICHT-WEG-1119",
+   "phase": "Nuit 19.11",
+   "quoi": "Signalement : des Schichten disparaissent — enquête et surveillance",
+   "qui": "M6",
+   "controle": "CTRL"
   }
  ]
 }
