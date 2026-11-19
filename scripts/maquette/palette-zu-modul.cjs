@@ -840,6 +840,14 @@ const ZWEI_B = [[".maapp .mx-week{display:grid;grid-template-columns:repeat(7,1f
   [".maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none}", ".maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none;position:relative}.maapp .mx-ib0::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles de Heute et du menu (.mx-ib0, 38) en zone --mx-ziel (M20) */"],
   [".maapp .mx-day.today{background:var(--mx-nacht);color:var(--nacht-dunst)}", ".maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}"]];
 for (const [alt, neu] of ZWEI_B) { if (css.split(alt).length !== 2) throw new Error("2b · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
+// W3-ma (M3.css-ma, 11.11, balayage CSS du wagon Mitarbeiter) : le sous-titre du bouton or « QR-Code scannen »
+// (.mx-mt-scan small, Material) portait un voile opacity:.75 — l'encre --auf-akzent (#221A08) à 75 % sur l'or de
+// JOUR (--mx-gold #B0893C) donne 3,62:1, sous le seuil 4,5 (mesuré dans l'app : scripts du balayage et
+// src/__tests__/css-ma-1111/faute-ma-gold.rouge.mjs). Sans le voile : 5,32:1 de jour, 9,29:1 de nuit. La hiérarchie
+// tient sans lui : le sous-titre garde --mx-fs-sm contre --mx-fs-lg et la graisse 500 contre 800 du titre.
+// Même garde que ZWEI_B : si la palette change cette règle, le générateur s'arrête.
+const W3_MA = [[".maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500;opacity:.75}", ".maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500}"]];
+for (const [alt, neu] of W3_MA) { if (css.split(alt).length !== 2) throw new Error("W3-ma · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
 // FIX-TEAM (refus de C, inventaire 19) : la barre d'écriture de la palette. Le placeholder coupé finit en « … » ; le bouton
 // d'envoi prend la cible --mx-ziel (42 → 44) et, en sombre, s'inverse (Nachtblau sur fond nuit : 1,02:1).
 // Banc : src/modules/maTeamB1/werkzeug/komponist-team.cjs (390, clair + sombre, mutants rouges).

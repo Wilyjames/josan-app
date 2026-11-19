@@ -735,7 +735,7 @@ export const MA_APP_CSS = `
 .maapp .mx-mt-scan{display:flex;align-items:center;gap:12px;justify-content:flex-start;height:auto;padding:12px 16px;margin-top:14px;width:100%;text-align:left}
 .maapp .mx-mt-scan svg{width:26px;height:26px}
 .maapp .mx-mt-scan b{display:block;font-size:var(--mx-fs-lg)}
-.maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500;opacity:.75}
+.maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500}
 .maapp .mx-mt-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .maapp .mx-mt-st div{background:color-mix(in srgb,var(--mx-auf-nacht) 7%,transparent);border-radius:12px;padding:8px 8px 7px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 8%,transparent)}
 .maapp .mx-mt-st b{display:block;font-size:var(--mx-fs-2xl);font-weight:var(--mx-fw-stark);font-variant-numeric:tabular-nums}
