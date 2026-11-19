@@ -230,10 +230,26 @@ const DROLES_MIT_MA = [...ALLE_PROFILE, "mitarbeiter"];
 // La liste de menus ÉCRITE dans le code — jamais `ansichtenVon`, qui lit la table vivante.
 const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];
 
+// HOTFIX 19.11.2026 · Planung nach Vertrag (hf-vertrag-planung-3) : un droit dont la fonction dort derrière un
+//  interrupteur AUS n'entre au catalogue du code que sous l'interrupteur AN (read_from["planung:vertrag_kontingent_1119"]
+//  = "an"). Il vit HORS de SONDERRECHTE (liste mesurée par les bancs c15 et w4). AUS : rechteKatalog() est celui d'hier,
+//  l'écran de réglage aussi (Stammdaten octet pour octet, t36/e2-stammdaten-gleiches-dom) ; son seul lecteur
+//  (kontingentZelle) rend FREI sans rien lire. La saat (20261119140000) le pose en base dans tous les cas ; RechteMatrix
+//  tait aussi la ligne lue du serveur sous AUS (rechtImSchirm).
+export const SONDERRECHTE_HINTER_SCHALTER = Object.freeze([
+  ["sonder.vertrag_kontingent_freigabe", "Planung", "Wochenkontingent überschreiten freigeben", "Gibt einen Mitarbeiter für eine Woche frei, wenn seine geplanten Stunden mehr als 15 % über dem Wochenkontingent seines Vertrags liegen und die Sperre an ist. Die Freigabe wird im Verlauf festgehalten (wer, wann, Woche, Mitarbeiter). Wirkt nur im Bildschirm.", ["master", "chefin", "einsatzleiter"], "planung:vertrag_kontingent_1119"],   // lecteur lib/planung/vertragsKontingent.js ; saat 20261119140000
+].map(([recht, gruppe, label, erklaerung, standard, schalter]) => Object.freeze({ recht, gruppe, label, erklaerung, standard, schalter })));
+export const RECHT_HINTER_SCHALTER = Object.freeze(Object.fromEntries(SONDERRECHTE_HINTER_SCHALTER.map((s) => [s.recht, s.schalter])));
+export function rechtImSchirm(recht) {
+  const k = RECHT_HINTER_SCHALTER[recht];
+  if (!k) return true;
+  try { return schalterAn(k) === true; } catch { return false; }
+}
 /** Le catalogue complet, dans l'ordre de l'écran : sonder, schreiben, ansicht, lesen. */
 export function rechteKatalog() {
   const k = [];
   for (const s of SONDERRECHTE) k.push({ ...s, art: "sonder", standard: sonderStandard(s), unentziehbar: ["master"] });   // sonderStandard : fin de fichier (FAUTE-A2-droits-03)
+  for (const s of SONDERRECHTE_HINTER_SCHALTER) if (rechtImSchirm(s.recht)) k.push({ recht: s.recht, gruppe: s.gruppe, label: s.label, erklaerung: s.erklaerung, art: "sonder", standard: [...s.standard], unentziehbar: ["master"] });   // HOTFIX 19.11 (Planung nach Vertrag) : AUS = le catalogue d'hier
   for (const [b, def] of Object.entries(SCHREIB_BEREICHE)) {
     k.push({ recht: "schreiben." + b, art: "schreiben", gruppe: BEREICH_GRUPPE[b] || "Allgemein", label: def.label,
       erklaerung: `Darf im Bereich „${def.label}“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.`,
