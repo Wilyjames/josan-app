@@ -35,7 +35,7 @@ const NACH_32 = ["20261030130", "20261103120000", "20261103120200", "20261103177
 const istNach = (f) => NACH_32.some((p) => f.startsWith(p));
 NACH_32.push("20261113432590");   // oubli du 38 réintégré au 40 (décision M4 13:08Z) : t03 v2 (ex-432200/418420) greffe app_state_ma_projektion / _verborgen sur la tête posée par 20261108100* — posée après elle, hors ordre déclarée
 NACH_32.push("20261111429930");   // 429930 greffe app_state_lesbar (corps de S1 180000, apres la 3.2) — apres, comme en Production ; ligne a part pour ne pas toucher la ligne NACH_32 que G10 429910 modifie
-NACH_32.push("20261119100000");   // T45.3 P60 (b) (A.mig, 19.11) : greffe app_state_ma_projektion (art « buero ») sur la tête posée après la 3.2 — après, comme en Production
+NACH_32.push("20261119100100");   // T45.3 P60 (b) (A.mig, 19.11) : greffe app_state_ma_projektion (art « buero ») sur la tête posée après la 3.2 — après, comme en Production
 NACH_32.push("20261111429900");   // zéro Plansperre serveur (M2, 12.11) : 429900 greffe ma_voraussetzung_offen (corps de 112000) et ma_gesperrte_funktionen — après la 3.2, comme en Production (ligne à part : la ligne NACH_32 bouge dans le train)
 NACH_32.push("20261111429942");   // M2 zero-abschluss-oeffnen (12.11) : greffe app_state_journal_nur_anhaengen, posée par G41 110100 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261112418520");   // komm-propre ba-09 (M1.ba-12, 12.11) : 418520 (mitarbeiter_umbenennen, warueck_verwaltung) redéfinit des fonctions posées après la 3.2 — après, comme en Production

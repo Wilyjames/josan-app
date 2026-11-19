@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261119100000 · T45.3 · P60 (b) (A.mig, 19.11.2026, train 45) — LA PART « ma » DE state:buero :
+-- 20261119100100 · T45.3 · P60 (b) (A.mig, 19.11.2026, train 45) — LA PART « ma » DE state:buero :
 -- la session Mitarbeiter lit SES Bürotage CONFIRMÉS, et seulement eux (W1I.3, décision du propriétaire
 -- 30.10.2026 : « seulement ses propres jours, date seulement »).
 -- =============================================================================
@@ -67,15 +67,15 @@ declare
   v_oid regprocedure := to_regprocedure('public.app_state_ma_projektion(text, text, jsonb)');
   v_def text := case when v_oid is not null then pg_get_functiondef(v_oid) end;
   v_alt text := E'    else null end;\n';
-  v_neu text := E'    -- 20261119100000 P60b (19.11.2026) : ses Bürotage confirmés, date seulement\n'
+  v_neu text := E'    -- 20261119100100 P60b (19.11.2026) : ses Bürotage confirmés, date seulement\n'
              || E'    when ''buero''       then public.app_state_ma_buero_sicht(p_wert, array_remove(array[v_akte.ma_id], null) || coalesce(public.app_state_eigene_ids(), ''{}''::text[]))\n';
   v_n int;
 begin
-  if v_def is null then raise exception '20261119100000 : app_state_ma_projektion absente' using errcode = 'P0001'; end if;
-  if position('20261119100000 P60b' in v_def) > 0 then return; end if;   -- déjà posée (rejouable)
+  if v_def is null then raise exception '20261119100100 : app_state_ma_projektion absente' using errcode = 'P0001'; end if;
+  if position('20261119100100 P60b' in v_def) > 0 then return; end if;   -- déjà posée (rejouable)
   v_n := (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt);
   if v_n <> 1 then
-    raise exception '20261119100000 : app_state_ma_projektion — motif « else null end » trouvé % fois (attendu : 1)', v_n using errcode = 'P0001';
+    raise exception '20261119100100 : app_state_ma_projektion — motif « else null end » trouvé % fois (attendu : 1)', v_n using errcode = 'P0001';
   end if;
   execute replace(v_def, v_alt, v_neu || v_alt);
 end
@@ -85,6 +85,6 @@ revoke all on function public.app_state_ma_projektion(text, text, jsonb) from pu
 -- ③ ---------------------------------------------------------------------------
 insert into public.app_state_eigen_spec (grundschluessel, spec, notiz) values
   ('state:buero', '{"ma": {"projektor": "buero"}}',
-   'T45.3 P60 (b) 19.11.2026 (20261119100000) : MA = ses Bürotage confirmés, { id, maId, datum } seulement (W1I.3).')
+   'T45.3 P60 (b) 19.11.2026 (20261119100100) : MA = ses Bürotage confirmés, { id, maId, datum } seulement (W1I.3).')
 on conflict (grundschluessel) do update
   set spec = (public.app_state_eigen_spec.spec - 'ma') || excluded.spec, notiz = excluded.notiz;
