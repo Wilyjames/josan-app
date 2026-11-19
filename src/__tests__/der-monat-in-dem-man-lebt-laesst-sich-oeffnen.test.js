@@ -34,9 +34,11 @@ import { join } from "node:path";
 // il tourne sous Node et le dit — sans cet import la Porte est ROUGE dès P1.
 import process from "node:process";
 import { monateVerfuegbar } from "../modules/lohn/logic.js";
+import { quelle } from "./_quelle.js";
 
 const lies = (...p) => readFileSync(join(process.cwd(), ...p), "utf8");
-const APP = lies("src", "legacy", "App.jsx");
+// T36 W2 (train 37) : MonatView est sorti d'App.jsx vers modules/statistik/MonatView.jsx (octet pour octet, E1) : APP = quelle().
+const APP = quelle();
 const LOHN = lies("src", "modules", "lohn", "components", "LohnBereich.jsx");
 
 /** Le bloc de la fonction nommée, jusqu'à la fonction suivante. */
