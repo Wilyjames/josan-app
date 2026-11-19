@@ -3043,15 +3043,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - CONFORME i35a sur f327a46af3 RETIRÉ. T45.5-3 hors cand4 (ASM).
 - Règle n°7 : tout lot touchant src/ → SUITE VITEST ENTIÈRE (8 tranches --shard), rouges comparés à la base. Les listes de répertoires ne suffisent plus.
 
-## 23:36Z · cand4 @6303709c3d — contrôles statiques VERTS, suite entière en cours (règle n°7)
+## 23:33Z · cand4 @6303709c3d — contrôles statiques VERTS, suite entière en cours (règle n°7)
 - Refusion --no-ff f406d4fdea + 310db5d1d1 + 7bab6ec820 : tree 0a0985587c = ae8b0b5ec4 ; chaîne 6303709c3d = docs/ seuls (14 fichiers).
 - kontrollen --pruefen exit 0 ; build CTRL = index-CGjM04AZ.js (= staging 23:14Z) ; App 22520, styles 21440, roles 1901 ; 0 migration ; 0 clé refusée (lignes + messages) ; 0 trailer.
 - Suite vitest entière (8 tranches, wt-c4) lancée 23:31Z ; ~25 min/tranche → verdict POSE vers 02:50Z au plus tôt. Pose en attente.
 - R9 staging cand4 23:30Z : 3 PASS (journal).
-## 23:36Z · homonym-lesen-2 @24aa0e2c25 / -server-2 @108ed0915a — revue faite, suite entière suspendue après tranche 1/8
+## 23:33Z · homonym-lesen-2 @24aa0e2c25 / -server-2 @108ed0915a — revue faite, suite entière suspendue après tranche 1/8
 - Reprise = replis de lignes (4 fichiers) ; v1(conf,k,{tag,name}) ≡ legacyV1(conf,k,tag,name) ; migration blob identique à 30a43f7346 ; eslint 0/17 ; kontrollen exit 0 ; rechte-saat = Code ; 0 clé refusée.
 - Tranche 1/8 : 1 rouge v10.ein-wort-bricht-nicht-in-der-mitte (« .ze-durch-lesen » en overflow-wrap:anywhere) — ROUGE AUSSI SUR LA PROD f406d4fdea (styles.js:12068, venu par e0a37ebc08). Hérité, pas du lot.
-## 23:36Z · hf-istdurch-r9 @e0e5a5cf2b, hf-p17-festsatz @4aa3ff5e16 — code lu, bancs à venir
+## 23:33Z · hf-istdurch-r9 @e0e5a5cf2b, hf-p17-festsatz @4aa3ff5e16 — code lu, bancs à venir
 - istdurch : AUS (1118 off) → rethrow comme hier ; 1117 seul : ohneStatus=false, chemin inchangé ; stempel/nichtGesendet/DURCH_KEY existent sur la base. Unique écriture setzen inchangée.
 - p17 : versionenOhneFest seulement en fin de festsatzAufteilen (AN) ; jeSatz interne. Aucun montant.
 - Débit : 1 suite entière ≈ 3 h sur 4 cœurs. Plan : après cand4, UNE suite entière sur un essai local cand4 + homonym-2/server-2 + T45.5-4 + istdurch + p17 ; tout rouge absent de la base est attribué au lot par banc seul sur sa tête.
