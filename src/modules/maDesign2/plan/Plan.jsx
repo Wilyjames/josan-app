@@ -32,7 +32,7 @@ import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, z
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
-import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js";   // AUDIT2-1113 A2-ma-19
+import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
@@ -192,7 +192,7 @@ export function Plan({ k }) {
     return (
       <div data-anker="ma-plan"><div className="mx-page mx-q-plan mx-q-leerwoche">
         <div className="mx-col">
-          {kopf}
+          {kopf}<EntzogeneSchichten week={week} conf2={best.conf2} name={name} maId={me && me.id} />
           {!breit && kurz}
           <div className="mx-pl-days" data-anker="ma-plan-leerwoche">
             {DAYS.map((_, d) => {
@@ -225,7 +225,7 @@ export function Plan({ k }) {
     <div data-anker="ma-plan">
       <div className="mx-page mx-q-plan">
         <div className="mx-col">
-        {kopf}
+        {kopf}<EntzogeneSchichten week={week} conf2={best.conf2} name={name} maId={me && me.id} />
         {faellig > 0 && (
           <div className="mx-wk-b">
             {INFO}
