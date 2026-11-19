@@ -841,8 +841,8 @@ const ZWEI_B = [[".maapp .mx-week{display:grid;grid-template-columns:repeat(7,1f
   [".maapp .mx-day.today{background:var(--mx-nacht);color:var(--nacht-dunst)}", ".maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}"]];
 for (const [alt, neu] of ZWEI_B) { if (css.split(alt).length !== 2) throw new Error("2b · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
 // W3-ma (M3.css-ma, 11.11, balayage CSS du wagon Mitarbeiter) : le sous-titre du bouton or « QR-Code scannen »
-// (.mx-mt-scan small, Material) portait un voile opacity:.75 — l'encre --auf-akzent (#221A08) à 75 % sur l'or de
-// JOUR (--mx-gold #B0893C) donne 3,62:1, sous le seuil 4,5 (mesuré dans l'app : scripts du balayage et
+// (.mx-mt-scan small, Material) portait un voile opacity:.75 — l'encre --auf-akzent à 75 % sur l'or de
+// JOUR (--mx-gold) donne 3,62:1, sous le seuil 4,5 (mesuré dans l'app : scripts du balayage et
 // src/__tests__/css-ma-1111/faute-ma-gold.rouge.mjs). Sans le voile : 5,32:1 de jour, 9,29:1 de nuit. La hiérarchie
 // tient sans lui : le sous-titre garde --mx-fs-sm contre --mx-fs-lg et la graisse 500 contre 800 du titre.
 // Même garde que ZWEI_B : si la palette change cette règle, le générateur s'arrête.
