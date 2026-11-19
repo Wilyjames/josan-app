@@ -3028,3 +3028,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 20:58Z · ÉCART CTRL n°5 : fumc (T45.5-2) laissait 3 lignes nommant les clés GF refusées (ASM pewd). RÈGLE : grep clés refusées sur lignes ajoutées + messages, sans exception.
 ## 20:58Z · T45.5-3 @f327a46af3 — CONFORME code (0 nom refusé ; 4172 verts) ; 191000 hors prod sans ordre propriétaire
 ## 20:58Z · hf-homonym-lesen @36f5b3216a — CONFORME code (AUS identique lu lecteur par lecteur ; 7163+5594+5320 verts, 1 hérité ; contre-épreuve 8 rouges) ; rallumage après lot serveur + cache namensIndex + OUI M3
+
+## 21:46Z · cmp sperre AN 20:58Z 1017 4f234a3e5792 IDENTIQUE (4 clés cand3b AN)
+## 21:46Z · hf-homonym-server @30a43f7346 — CONFORME (7 fonctions lues : AUS identique ; m02 = 9 ids attendus ; contre-épreuve 10/16 rouges) ; exception : 200000 en staging 21:08Z avant verdict ; rallumage NON
+## 21:46Z · hf-r9-reserven @2b9ec08347 — CONFORME (5639/5639)
