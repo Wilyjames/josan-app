@@ -3448,9 +3448,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T20:58:18Z",
+   "preuve": "20:58:00Z AN, 1017 4f234a3e5792",
    "prevu": "",
    "attendu": "carte CTRL depuis 1404f0f21e1c",
    "type": "etape",
@@ -3459,7 +3459,37 @@
    "phase": "Nuit 19.11",
    "qui": "M6",
    "quoi": "planung:vertrag_kontingent_sperre_1119 AN après info propriétaire (Verlauf non écrit, verlauf:ganz aus)",
-   "controle": "CTRL e3cf"
+   "controle": "CTRL e3cf carte finale identique"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "cand4",
+   "type": "etape",
+   "note": "",
+   "id": "HF-R9-RESERVEN-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "3 réserves R9 cand3b : motif cloche case vidée, pastille quota sur Gemeldet als, grille ohne Uhrzeit gris italique — m6/hf-r9-reserven-1119 @2b9ec08347",
+   "controle": "CTRL vfq7 demandé"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "rallumage homonym après client+serveur en prod",
+   "type": "etape",
+   "note": "",
+   "id": "HF-HOMONYM-SERVER-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "Fonctions SQL lisant conf2 par le nom (bestaetigung_offen, conf_v1_ma_garde, uebernahme/kvs) : migration 20261119200000 sous la clé homonym",
+   "controle": "CTRL + OUI M3 (client OUI d313)"
   }
  ]
 }
