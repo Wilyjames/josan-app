@@ -3474,7 +3474,7 @@
     "anker": [
      "kraftstoff-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-wieder-oeffnen"
@@ -4766,7 +4766,7 @@
     "anker": [
      "kraftstoff-freigabe-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:451 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-freigabe-korrigieren"
@@ -18573,7 +18573,7 @@
     "anker": [
      "kraftstoff-freigabe-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:451 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-freigabe-korrigieren"
@@ -23190,7 +23190,7 @@
     "anker": [
      "kraftstoff-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-wieder-oeffnen"
