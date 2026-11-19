@@ -55,7 +55,7 @@ describe("G4 · AUS — les comptes des pastilles de Material ne bougent pas", (
 
 describe("G4 · AUS — le clic ouvre toujours le premier onglet du Bereich", () => {
   it("la porte d'aujourd'hui ouvre `ersterReiterIn`, sans regarder la pastille", () => {
-    expect(BEREICHE).toContain("onWahl(ersterReiterIn(bereiche, b.id, da))");
+    expect(BEREICHE).toContain("onWahl(bereichZiel(bereiche, b.id, da, zahlReiter))");   // reprise 19.11 : en prod la porte passe par bereichZiel (sans zahlReiter = ersterReiterIn)
   });
   it("Material : planung → woche, lager → bestand, miete → miete", () => {
     expect(ersterReiterIn(MAT_BEREICHE, "planung", () => true)).toBe("woche");
