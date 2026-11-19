@@ -7,6 +7,7 @@
 //  n'exporte que des composants (règle de la maison, `react-refresh`), et
 //  ces deux fonctions se jouent au banc sans monter quoi que ce soit.
 // ============================================================
+import { schluesselGehoertZu, a22LesenAn } from "../../lib/wochenEintrag.js";
 import { gleicherName, namensSchluessel, schluesselKarteNormalisieren } from "../../lib/format.js"; import { dayDate, isoDay } from "../../lib/dates.js";
 // 22.10.2026 · A16 — LE JUGE DE L'ETAT, ET LUI SEUL. Cette lecture prenait
 // l'etat BRUT du magasin (`e.st`), donc SANS la verification de version : une
@@ -36,7 +37,7 @@ function karteDerWoche(week, conf2) {
  *  (`${tag}_${namensSchluessel(name)}`, bestaetigung/logic.js `wKey`) — on ne
  *  devine pas le nom, on le compare par la clé de nom de la maison (n°321 :
  *  deux orthographes d'un même homme sont le même homme). */
-export function bestaetigungenVon(conf2, name, { weeks = null } = {}) {
+export function bestaetigungenVon(conf2, name, { weeks = null, maId = null } = {}) {
   const schluessel = namensSchluessel(name || ""); conf2 = schluesselKarteNormalisieren(conf2 || {}) || {};   // P042-1 : les clés d'ancienne graphie (« <tag>_Nom Brut ») se lisent comme à l'App (R3.4)
   if (!schluessel) return [];
   // Une carte par semaine, calculee a la demande : un dossier porte des mois
@@ -49,11 +50,11 @@ export function bestaetigungenVon(conf2, name, { weeks = null } = {}) {
     karten.set(tag, k);
     return k;
   };
-  const zeilen = [];
+  const zeilen = []; const a22 = a22LesenAn();
   for (const [k, eintrag] of Object.entries(conf2 || {})) {
     const trenner = String(k).indexOf("_");
     if (trenner < 0) continue;
-    if (String(k).slice(trenner + 1) !== schluessel) continue;
+    if (!schluesselGehoertZu(k, eintrag, name, maId, a22)) continue;   // HF 19.11 (homonym-lesen) : AUS, la partie nom de la clé seule (comme hier) ; A22 AN, aussi « <tag>_<maId> »
     const tag = String(k).slice(0, trenner);
     for (const [schichtKey, e] of Object.entries((eintrag && eintrag.schichten) || {})) {
       if (!e || typeof e !== "object") continue;

@@ -249,7 +249,8 @@ describe("R08 · dupliquer un Kasten decale les index — qui en est prevenu, et
   it("SAIN — la Bestaetigung n'est pas indexee par la position seule : elle l'est par la PERSONNE", () => {
     const LOGIC = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "logic.js"), "utf8");
     // CONF2-2 n°138 (21.11) : la lecture passe par zellEintrag(conf2, tag, NOM de la cellule, maId) — AUS = conf2[wKey(tag, cellule)], octet pour octet.
-    expect(LOGIC).toContain("const wk = conf2 && zellEintrag(conf2, week.tag, e.name, e.maId)");
+    // HF 19.11 (homonym-lesen, recalé n°452) : sous A22 (ma:homonym_kein_namensrueckfall), wochenEintrag d'abord — toujours la PERSONNE, son nom ou sa maId.
+    expect(LOGIC).toContain("const wk = conf2 && (a22 ? wochenEintrag(conf2, week.tag, e.name, e.maId, a22) : zellEintrag(conf2, week.tag, e.name, e.maId))");
     const ZF = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "zellnameFiche.js"), "utf8");
     expect(ZF).toContain("const k = `${tag}_${namensSchluessel(zellName)}`;");   // la clé = jour + NOM, comme wKey
     expect(ZF).not.toMatch(/sKey\(|\.block\b|\bbi\b/);                       // aucun index de position
