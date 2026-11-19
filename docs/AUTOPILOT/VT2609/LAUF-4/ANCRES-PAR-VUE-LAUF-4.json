@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-19T15:35:15.028Z",
+ "erzeugtAm": "2026-11-19T17:24:21.646Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4836,
+  "ancresDansLeCode": 4840,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -42631,6 +42631,11 @@
     "zeile": 12244
    },
    {
+    "anker": "plan.vertrag-kontingent",
+    "datei": "src/modules/einsatzsteuerung/components/KontingentMarke.jsx",
+    "zeile": 20
+   },
+   {
     "anker": "plan.zeitumstellung",
     "datei": "src/modules/schale/components/ZeitumstellungHinweis.jsx",
     "zeile": 41
@@ -49926,6 +49931,16 @@
     "zeile": 1138
    },
    {
+    "anker": "stamm.ma-wochenkontingent",
+    "datei": "src/modules/stammdaten/WochenkontingentListe.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "stamm.wochenkontingent",
+    "datei": "src/modules/stammdaten/WochenkontingentListe.jsx",
+    "zeile": 39
+   },
+   {
     "anker": "stammdaten.alle_rechte",
     "datei": "src/modules/stammdaten/StammdatenSchirm.jsx",
     "zeile": 1086
@@ -50059,6 +50074,11 @@
     "anker": "stammdaten.verbunden-tiroir",
     "datei": "src/modules/stammdaten/StammdatenSchirm.jsx",
     "zeile": 1178
+   },
+   {
+    "anker": "stammdaten.wochenkontingent",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 6019
    },
    {
     "anker": "teamleiter-verlauf-richtigstellen",
@@ -56328,7 +56348,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 555,
+    "ancresDeLaVue": 556,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-nommer",
@@ -57445,7 +57465,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 555,
+    "ancresDeLaVue": 556,
     "candidates": [
      {
       "anker": "kette.kandidaten",
