@@ -3543,10 +3543,3 @@ export function ausstandVeraltet(e,jetzt=Date.now(),grenze=AUSSTAND_VERFALL_MS){
   return (Number(jetzt)-ts)>Number(grenze);}
 /** HOTFIX 15.11 (lenteur) : combien de lots de sGetViele (60 clés chacun) sont en vol à la fois. */
 export const GRUPPEN_PARALLEL=6;
-/** SAUVEGARDE-PERF, train 45 (19.11.2026, M6.perf) — quelques champs TEXTE d'une clef, sans sa valeur
- *  (`window.storage.felder`, src/supabase.js). Rend `null` si la clef n'a pas de valeur au serveur,
- *  un objet { champ: texte|null } sinon, et `undefined` = « je ne sais pas » (démo, poste seul, hôte
- *  sans `felder`, saisie en file, lecture tombée) : l'appelant relit alors la valeur par `sGet`.
- *  Ne touche ni `versionen` ni le miroir — rien n'a été lu. Lecteur : lib/backup.js (fin du fichier). */
-export async function sFelder(rohKey,namen){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.felder!=="function"||ausstandWert(key)!=null)return undefined;
-  try{const r=await mitLeseFrist(window.storage.felder(key,namen),key);return r==null?null:(typeof r==="object"?r:undefined);}catch{return undefined;}}

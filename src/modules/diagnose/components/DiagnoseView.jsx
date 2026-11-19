@@ -59,14 +59,14 @@ import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZ
   verlorenerRueckweg,
   // 05.09.2026, S13 — le point de restauration posé avant la réouverture d'un
   // mois de paie clos : le geste avait un filet neuf, il lui fallait un lecteur.
-  vorMonatOeffnenBackup, vorMonatOeffnenBackupKopf, vorMonatOeffnenBackupVoll, letztesResetBackupKopf, sicherungNurKopfAn,   // SAUVEGARDE-PERF (19.11.2026) : perf:sicherung_nur_kopf_1119 (AUS)
+  vorMonatOeffnenBackup,
   // 05.09.2026, S93 — un refus de restauration laisse sa ligne, comme les gestes
   // qui aboutissent : « aucune trace des refus dans le Verlauf » est une des
   // signatures d'échec nommées par le scénario.
   backupAbgelehnt,
   // 05.09.2026, S100 — la DATE de la dernière photo volontaire, lue au Verlauf.
   letzteBackupSpur } from "../../../lib/backup.js";
-import { verwaisteBaustellendatenBereinigen, verwaisteBaustellenFinden } from "../../../lib/baustelleCascade.js";
+import { verwaisteBaustellendatenBereinigen, verwaisteBaustellenFinden } from "../../../lib/baustelleCascade.js"; import { vorMonatOeffnenBackupKopf, vorMonatOeffnenBackupVoll, letztesResetBackupKopf, sicherungNurKopfAn } from "../../../lib/perf/sicherungKopf.js";   // SAUVEGARDE-PERF (19.11.2026) : perf:sicherung_nur_kopf_1119 (AUS)
 import {
   STUFE, schlimmsteStufe, supabaseSpeicherStatistik, fmtBytes,
   anomalienKarten, anomalienGesamt, anomalienNachStufe, fehlerZusammenfassung, synchroStatus,
