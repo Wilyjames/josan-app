@@ -104,7 +104,7 @@ async function holenSeit(rpc, konto) {
     const ids = liste.map((k) => (k && typeof k === "object" ? String(k.id) : null));
     basis = data.zug != null && ids.every((x) => x != null) ? { konto, zug: data.zug, ids, liste } : null; if (basis && !(b && b.zug === basis.zug) && kontoAktuell() === konto) kopfBasisMerken(basis, { generation });   // 15.11 : gardée sur l'appareil quand le zug a bougé — jamais pour un compte qui n'est plus connecté (réponse arrivée après la sortie)
     const out = { liste, n: data.n, version: data.version, am: data.am };
-    letzter = { version: out.version, data: out, am: Date.now(), konto }; if (!basis && data.ganz && kontoAktuell() === konto) kopfGanzMerken(konto, out, { generation });   // 18.11 lenteur : réponse entière SANS zug → gardée sur l'appareil (voir ganzVomGeraet, au pied)
+    letzter = { version: out.version, data: out, am: Date.now(), konto }; if (!basis && data.ganz && kontoAktuell() === konto && ganzGeraetAn()) kopfGanzMerken(konto, out, { generation });   /* 19.11 hf-lenteur-2-7 (CTRL 0epc, M3 xzqt) : clé AUS = rien n'est écrit sur l'appareil */   // 18.11 lenteur : réponse entière SANS zug → gardée sur l'appareil (voir ganzVomGeraet, au pied)
     return out;
   }
   basis = null;
@@ -148,7 +148,7 @@ async function holen(rpc, konto) {
       return null;
     }
     if (!gueltig(data)) { letzteStoerung = "anders"; return null; }
-    letzter = { version: data.version, data, am: Date.now(), konto }; if (kontoAktuell() === konto) kopfGanzMerken(konto, data);
+    letzter = { version: data.version, data, am: Date.now(), konto }; if (kontoAktuell() === konto && ganzGeraetAn()) kopfGanzMerken(konto, data);   // 19.11 hf-lenteur-2-7 : clé AUS = aucune copie entière sur l'appareil
     return data;
   } catch { letzteStoerung = "netz"; return null; }
 }

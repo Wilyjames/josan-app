@@ -29,3 +29,6 @@ Retirer la valeur : la carte se relit toutes les 5 minutes, sans redéploiement.
 
 ## Banc
 `src/__tests__/lenteur-1118/koepfe-ganz-geraet.test.js` (11 cas).
+
+## Correction hf-lenteur-2-7 (19.11.2026, remarque CTRL 0epc / M3 xzqt)
+Clé AUS : `kopfStand.js` n'ecrit PLUS la copie entière des têtes sur l'appareil (les deux appels `kopfGanzMerken`, chemin delta sans zug et porte EXT-17, passent par `ganzGeraetAn()`). AUS = exactement la prod d'avant le lot 6 : ni lecture ni écriture de la copie. Bancs ⑫ et ⑬.

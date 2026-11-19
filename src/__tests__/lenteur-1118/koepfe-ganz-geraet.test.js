@@ -94,6 +94,19 @@ describe("lenteur-1118 · la réponse entière des têtes gardée sur l'appareil
     await lesen();
     expect(w.nimm()).toEqual([KOPF_SEIT_RPC]); expect(S.koepfe).toBe(0);
   });
+  it("⑫ clé éteinte DÈS le premier démarrage (hf-lenteur-2-7, remarque CTRL 0epc) : AUCUNE copie entière écrite sur l'appareil", async () => {
+    S.an = false;
+    const a = await ersterStart();
+    expect(w.nimm()).toEqual([KOPF_SEIT_RPC]); expect(a.liste.length).toBe(50);
+    expect(w.lager.ganz).toBeUndefined();
+  });
+  it("⑬ clé éteinte, serveur d'avant (porte EXT-17) : AUCUNE copie entière écrite non plus", async () => {
+    S.an = false;
+    w.rpc = async (name) => { w.rufe.push(name); return name === KOPF_SEIT_RPC ? { data: null, error: { code: "PGRST202" }, status: 404 } : { data: { liste: LISTE, n: 3, version: S.kopf.v, am: S.kopf.am }, error: null }; };
+    const a = await ersterStart();
+    expect(a.liste.length).toBe(50);
+    expect(w.lager.ganz).toBeUndefined();
+  });
   it("⑩ sans magasin sur l'appareil (navigation privée) : rien ne tombe, la porte comme avant", async () => {
     _kopfBasisBackend(null);
     await ersterStart(); neuLaden(); w.nimm();
