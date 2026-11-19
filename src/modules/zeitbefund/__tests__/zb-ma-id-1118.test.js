@@ -74,6 +74,26 @@ describe("ticket ma_id · l'app remplit person.maId (lohn:zb_ma_id_1118)", () =>
     await el({ name: NAME, maId: "ma-schon-da" });
     expect((await eintrag({ name: NAME, maId: "ma-schon-da" })).person.maId).toBe("ma-schon-da");
   });
+  //  19.11.2026 · sur la prod 90063f1ab4 : lohn:zb_fremd_schreiben_1118 est AN (150400). Le serveur refuse (42501) qu'une
+  //  session MA change person.maId sur l'entrée d'un COLLÈGUE. Sous ma_id AN, l'app ne pose donc pas le maId sur l'entrée
+  //  d'un autre écrite par une session MA (le Sakra) : sinon sa Meldung tomberait. Sa propre entrée et le bureau : remplis.
+  it("EIN + 150400 : session MA (le Sakra) sur l'entrée d'un COLLÈGUE → maId laissé vide ; sa propre entrée et le bureau → rempli", async () => {
+    MEM["plan:week:" + TAG] = woche({ gemeldet: NAME, maId: "ma-erfunden-1" });
+    zbMaIdSetzen(false); await el();                                     // l'entrée existe, sans maId (écrite avant)
+    zbMaIdSetzen(true);
+    setVerlaufAkteur({ name: "Sakra Fiktiv", drole: "mitarbeiter" });     // un AUTRE, session MA
+    await zeitbefundRepository.qualifizieren({ ...FALL(), status: "anwesend", grund: "", akteur: "Sakra Fiktiv", rolle: "einsatzleiter" });
+    expect((await eintrag()).person, "collègue : rien posé").toEqual({ name: NAME, maId: null });
+    setVerlaufAkteur({ name: "  testperson   FIKTIV ", drole: "mitarbeiter" });   // lui-même (nom replié), session MA
+    await zeitbefundRepository.qualifizieren({ ...FALL(), status: "abwesend", grund: "krank", akteur: NAME, rolle: "einsatzleiter" });
+    expect((await eintrag()).person.maId, "sa propre entrée").toBe("ma-erfunden-1");
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    MEM["plan:week:" + TAG] = woche({ gemeldet: NAME, maId: "ma-erfunden-1" });
+    zbMaIdSetzen(false); await el(); zbMaIdSetzen(true);
+    setVerlaufAkteur({ name: "Einsatzleitung (erfunden)", drole: "einsatzleiter" });   // bureau
+    await zeitbefundRepository.qualifizieren({ ...FALL(), status: "anwesend", grund: "", akteur: "Einsatzleitung (erfunden)", rolle: "einsatzleiter" });
+    expect((await eintrag()).person.maId, "bureau").toBe("ma-erfunden-1");
+  });
   it("règle pure : sans ort, sans personne, ou déjà porteur → rien", () => {
     expect(zbMaIdAusZelle({ person: { name: NAME } }, null)).toBe("");
     expect(zbMaIdAusZelle({ ort: ORT }, null)).toBe("");
