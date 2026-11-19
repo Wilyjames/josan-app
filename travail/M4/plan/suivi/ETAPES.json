@@ -3418,9 +3418,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T20:07:36Z",
+   "preuve": "prod 19:58Z index-CyImPxx5.js ; migration 142000 + registre 1068 ; clés schutz 20:05, vertrag 20:06, tag-sichtbar 20:07 AN (1016 1404f0f21e1c)",
    "prevu": "",
    "attendu": "prod index cand3b, 4 clés AN après R9",
    "type": "etape",
@@ -3429,7 +3429,37 @@
    "phase": "Nuit 19.11",
    "qui": "M6",
    "quoi": "cand3b @f406d4fdea (schicht-schutz, conf2-maid, vertrag-planung-3 + 142000, tag-sichtbar-3) : staging 18:50Z, R9 en cours, puis prod + migration 142000 + 4 clés",
-   "controle": "CTRL 8yf8 cand3 CONFORME TÊTE ; cand3b uso7 attendu"
+   "controle": "CTRL e3cf POSE CONFORME + cartes 4jhg identiques"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "carte MA bestätigt sous AN ; paie identique AN/AUS",
+   "type": "etape",
+   "note": "",
+   "id": "HF-HOMONYM-LESEN-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "Confirmation écrite sous maId mais lue par nom (logic.js:261/429, zeitbefund/adapter.js:223) ; homonym AUS 19:07Z ; correctif profond de tous les lecteurs",
+   "controle": "CTRL + OUI M3 (adapter.js) avant rallumage"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "carte CTRL depuis 1404f0f21e1c",
+   "type": "etape",
+   "note": "",
+   "id": "SPERRE-AN-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "planung:vertrag_kontingent_sperre_1119 AN après info propriétaire (Verlauf non écrit, verlauf:ganz aus)",
+   "controle": "CTRL e3cf"
   }
  ]
 }
