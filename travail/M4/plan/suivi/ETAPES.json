@@ -3259,7 +3259,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "06:37Z : t45-cand6 90f504f2bb EN PROD (CTRL q8u5 CONFORME, staging 06:36Z, fumée 390/1280 propre, +0 err24 0, carte 1000 17a1). Clés cand6 : ui:abgelehnt_grund_server_1119 vague R9 C6K1 ; ma:buerotage_anzeige attend OUI M3 (b97j).",
+   "note": "06:46Z : t45-cand6 EN PROD 06:37Z ; ui:abgelehnt_grund_server_1119 AN 06:41Z (R9 C6K1 PASS, CMP IDENTIQUE 1001 c26b, +5 OK). Reste ma:buerotage_anzeige : OUI M3 (b97j).",
    "id": "T45.P5",
    "phase": "Train 45",
    "quoi": "Allumage des clés du 45, une par minute pleine (règle 05:33Z) ; T45.5 seulement après la capture vue par le propriétaire",
