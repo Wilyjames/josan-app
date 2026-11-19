@@ -36,9 +36,11 @@ export function zbMaIdAusZelle(eintrag, week) {
   return id;
 }
 
-/** L'entrée telle qu'elle s'écrit : sous EIN, avec le maId de sa cellule s'il manque. Rend `eintrag` tel quel sinon. */
-export async function zbMaIdFuellen(eintrag) {
-  if (!eintrag || !zbMaIdAn()) return eintrag;
+/** L'entrée telle qu'elle s'écrit : sous EIN, avec le maId de sa cellule s'il manque. Rend `eintrag` tel quel sinon.
+ *  `fremd` (19.11.2026, compatibilité 150400) : l'entrée EXISTANTE d'un AUTRE écrite par une session MA (le Sakra) —
+ *  le serveur y refuse tout changement de person.maId (lohn:zb_fremd_schreiben_1118) : on n'y pose rien. */
+export async function zbMaIdFuellen(eintrag, { fremd = false } = {}) {
+  if (!eintrag || !zbMaIdAn() || fremd) return eintrag;
   const tag = clean(eintrag.ort && eintrag.ort.weekTag);
   if (!tag || !eintrag.person || clean(eintrag.person.maId)) return eintrag;
   let week = null;
