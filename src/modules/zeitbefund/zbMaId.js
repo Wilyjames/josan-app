@@ -43,7 +43,7 @@ export async function zbMaIdFuellen(eintrag, { fremd = false } = {}) {
   if (!eintrag || !zbMaIdAn() || fremd) return eintrag;
   const tag = clean(eintrag.ort && eintrag.ort.weekTag);
   if (!tag || !eintrag.person || clean(eintrag.person.maId)) return eintrag;
-  let week = null;
+  let week;
   try { week = wocheEntpackt(await sGet("plan:week:" + tag, null)); } catch { week = null; }
   const id = zbMaIdAusZelle(eintrag, week);
   return id ? { ...eintrag, person: { ...eintrag.person, maId: id } } : eintrag;

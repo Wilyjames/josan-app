@@ -64,9 +64,9 @@ const meldung = (k) => (w) => { const z = leeresZusatz(w[k]); z.quellen = { ...z
 //  d'avant 150400 (la ligne réécrit nom/maId/ort), `nachher` = le client corrigé (AN : l'entrée garde les siens).
 const DURCH_MAID = "ma-erfunden-durchfuehrung";
 const ZEILE = {
-  M2: (w) => ({ k: S2, args: { sid: "s2", tag: "2026-11-16", person: { name: TEAM, maId: DURCH_MAID }, ort: ORT(0, 1) } }),
-  M3: (w) => ({ k: S2, args: { sid: "s2", tag: "2026-11-16", person: { name: TEAM, maId: null }, ort: ORT(0, 2) } }),
-  M4: (w) => ({ k: T2, args: { sid: null, tag: "2026-11-16", person: { name: TEAM, maId: DURCH_MAID }, ort: ORT(0, 2) } }),
+  M2: () => ({ k: S2, args: { sid: "s2", tag: "2026-11-16", person: { name: TEAM, maId: DURCH_MAID }, ort: ORT(0, 1) } }),
+  M3: () => ({ k: S2, args: { sid: "s2", tag: "2026-11-16", person: { name: TEAM, maId: null }, ort: ORT(0, 2) } }),
+  M4: () => ({ k: T2, args: { sid: null, tag: "2026-11-16", person: { name: TEAM, maId: DURCH_MAID }, ort: ORT(0, 2) } }),
 };
 const echteMeldung = (fall, an, quelle = "praesenz") => (w) => {
   const { k, args } = ZEILE[fall](w);
