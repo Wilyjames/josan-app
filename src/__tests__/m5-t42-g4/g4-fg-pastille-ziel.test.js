@@ -7,7 +7,7 @@ import { FG_BEREICHE } from "../../modules/fahrgemeinschaft/fgBereiche.js";
 import { _readFromFuerBank, schalterAn } from "../../data/backendFlag.js";
 
 const SRC = readFileSync("src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx", "utf8");
-const { fgZahlReiter } = await import("../../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx");
+const { fgZahlReiter } = await import("../../modules/fahrgemeinschaft/fgZahlReiter.js");
 afterEach(() => _readFromFuerBank(null));
 const summe = (l) => l.reduce((a, x) => a + x.n, 0);
 const erster = (l) => (l.find((x) => x.n > 0) || {}).seg || null;
