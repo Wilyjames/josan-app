@@ -63,6 +63,12 @@ export function gleisStatus(spalte) {
 }
 
 export const kmText = (km) => (typeof km === "number" && Number.isFinite(km) ? km.toFixed(3).replace(".", ",") : "");
+/** Dans un texte d'écran, « km 71,02 » s'écrit « km 71,020 » : un kilomètre a trois décimales (parcours réel du 19.11.2026). */
+export const kmDreistellig = (text) => String(text ?? "").replace(/\bkm (\d{1,3})(?:,(\d{1,2}))?(?![\d,])((?: – \d{1,3}(?:,\d{1,3})?)?)/g, (_, g, d = "", rest) => {
+  const drei = (ganz, dez) => `${ganz},${(dez || "").padEnd(3, "0")}`;
+  const r = / – (\d{1,3})(?:,(\d{1,3}))?/.exec(rest);
+  return `km ${drei(g, d)}${r ? ` – ${drei(r[1], r[2])}` : ""}`;
+});
 /** « von – bis » ; un bout absent s'écrit `leer`, et sans aucun des deux on écrit `leer` seul (jamais « — – — »). */
 export const kmSpanne = (von, bis, leer = "\u2014") => {
   const a = kmText(von); const b = kmText(bis);

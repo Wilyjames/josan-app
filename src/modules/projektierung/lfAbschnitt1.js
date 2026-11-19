@@ -30,6 +30,8 @@ import { FA1_FELDER_MIT_DATUM, FA1_TEXT_MAX, FA1_UNTERSCHRIFT_KEY, FA1_ZUGANG, d
 import { lfSignalPunkte } from "./betraLfLesen.js";
 
 export const LF1_ARBEITEN = "Auf-, Abbau und Wartung Lf-Signale";
+/** 1.1 telle que les six plans Lf de la maison l'écrivent (parcours réel du 19.11.2026 : « Josan GmbH » seul ne suffit pas). */
+export const LF1_UNTERNEHMEN = `${FIRMA_VORGABE}, Werner-von-Siemens-Straße 2, 64319 Pfungstadt`;
 export const LF1_ART = "punktuelle Arbeitsstelle";
 /** Les signaux se posent avant la Langsamfahrstelle et se retirent après : un jour de chaque côté. */
 export const LF1_RAND_TAGE = 1;
@@ -112,12 +114,14 @@ function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, fi
   return {
     inKraft: anfang ? v(`${anfang} um 00:00`) : e(), ausserKraft: ende ? v(`${ende} um 00:00`) : e(),
     betra: nummer ? b(nummer) : e(),
-    unternehmen: v(sauber(firma) || FIRMA_VORGABE),
+    // Le nom seul de la maison (ce que l'app tient) devient la ligne complète de ses plans ; une autre firme reste telle quelle.
+    unternehmen: v(!sauber(firma) || sauber(firma) === FIRMA_VORGABE ? LF1_UNTERNEHMEN : sauber(firma)),
     email: sauber(akteurEmail) ? { wert: sauber(akteurEmail), herkunft: "konto" } : e(),
     arbeiten: v(LF1_ARBEITEN),
     ort: bahnhof ? b("Bahnhof") : e(),
     nebenDemGleis: v("Nein"),
-    betriebsstelle: bahnhof ? b(bahnhof) : ortFb ? b(ortFb) : e(),
+    // « SEF / Bf Einsiedlerhof » : comme les plans de la maison, avec le code Ril 100 quand la Betra le porte.
+    betriebsstelle: bahnhof ? b(betra && betra.ril100 ? `${betra.ril100} / ${bahnhof}` : bahnhof) : ortFb ? b(ortFb) : e(),
     gleis: gleise.length ? b(gleise.join(", ")) : e(),
     kmVon: kms.length ? b(km3(Math.min(...kms))) : e(), kmBis: kms.length ? b(km3(Math.max(...kms))) : e(),
     artArbeitsstelle: v(LF1_ART),
