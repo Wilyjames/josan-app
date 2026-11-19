@@ -16,8 +16,9 @@
 --  par maId). Ses entrées : la règle d'aujourd'hui, rien de plus. Une entrée NOUVELLE : la règle d'aujourd'hui.
 --  Une entrée EXISTANTE qui n'est pas la sienne :
 --   · retirée (sa clé disparaît, donc aussi une clé renommée) → 42501 ;
---   · modifiée : seuls les champs de la MELDUNG (melden, zeitbefund/repository.js) peuvent changer —
---       ts, quellen.praesenz ;
+--   · modifiée : seuls les champs de la MELDUNG du Sakra (melden et istSetzen, zeitbefund/repository.js) peuvent
+--       changer — ts, quellen.praesenz, quellen.ist (décision M6 19.11 00:52 Berlin : le Sakra de la Schicht saisit
+--       l'Ist d'un collègue ; quellen n'est lu par aucun calcul de paie, c'est la provenance) ;
 --     tout le reste (person.name, person.maId, ort, sid, tag, korrekturen, klaerungRef, les autres quellen…) doit
 --     rester tel quel → sinon 42501. Comparaison : null JSON = absent ; à la racine, "" / [] / {} = absent
 --     (le squelette leeresZusatz pose klaerungRef: null, korrekturen: [], person.maId: null) ; person.name
@@ -46,7 +47,7 @@ grant execute on function public.lohn_zb_fremd_an() to authenticated, service_ro
 comment on function public.lohn_zb_fremd_an() is
   'LOHN 20261118150400 : interrupteur read_from["lohn:zb_fremd_schreiben_1118"] = "an" (AUS par défaut) — sur le Zeitbefund d''un collègue, le MA n''écrit que la Meldung.';
 
--- Ce qui doit rester tel quel sur l'entrée d'un collègue : l'entrée moins les champs de la Meldung (ts, quellen.praesenz).
+-- Ce qui doit rester tel quel sur l'entrée d'un collègue : l'entrée moins les champs de la Meldung (ts, quellen.praesenz, quellen.ist).
 create or replace function public.lohn_zb_fremd_rest(p jsonb)
 returns jsonb
 language sql
@@ -56,7 +57,7 @@ as $$
   select coalesce((
     select jsonb_object_agg(x.k, x.v)
       from (select e.key k,
-                   case when e.key = 'quellen' and jsonb_typeof(e.value) = 'object' then e.value - 'praesenz'
+                   case when e.key = 'quellen' and jsonb_typeof(e.value) = 'object' then e.value - 'praesenz' - 'ist'
                         when e.key = 'person' and jsonb_typeof(e.value) = 'object' and jsonb_typeof(e.value -> 'name') = 'string'
                           then e.value || jsonb_build_object('name', regexp_replace(btrim(e.value ->> 'name'), '\s+', ' ', 'g'))
                         else e.value end v
