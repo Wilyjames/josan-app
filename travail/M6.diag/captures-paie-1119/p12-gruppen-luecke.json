@@ -1,0 +1,68 @@
+{
+ "390-aus": {
+  "datei": "p12-gruppen-luecke-390-aus.png",
+  "mess": {
+   "titel": null,
+   "gruppen": [],
+   "zeilen": 0,
+   "ausschnitt": "Dieser Bereich konnte nicht geladen werden.\nEin interner Fehler ist aufgetreten — bitte die Seite neu laden. Bleibt er, bitte den Admin informieren.\nNeu laden"
+  },
+  "ueberlauf": [
+   390,
+   390
+  ],
+  "fehler": []
+ },
+ "390-an": {
+  "datei": "p12-gruppen-luecke-390-an.png",
+  "mess": {
+   "titel": "Abgelegte Abrechnungen (6)",
+   "gruppen": [
+    "Testperson Alpha",
+    "Testperson Beta",
+    "Testperson Gamma",
+    "Testperson Gamma"
+   ],
+   "zeilen": 5,
+   "ausschnitt": "Abgelegte Abrechnungen (6)\nTESTPERSON ALPHA\nOktober 2026\nLohn_2026-10_T1.pdf\n👁 ansehen\nHerunterladen\n×\nSeptember 2026\nLohn_2026-09_T1.pdf\n👁 ansehen\nHerunterladen\n×\nTESTPERSON BETA\nOktober 2026\nLohn_2026-10_T2.pdf\n👁 ansehen\nHerunterladen\n×\nTESTPERSON GAMMA\nOktober 2026\nLohn_2026-10_T3.pdf\n👁 anseh"
+  },
+  "ueberlauf": [
+   390,
+   390
+  ],
+  "fehler": []
+ },
+ "1280-aus": {
+  "datei": "p12-gruppen-luecke-1280-aus.png",
+  "mess": {
+   "titel": null,
+   "gruppen": [],
+   "zeilen": 0,
+   "ausschnitt": "Dieser Bereich konnte nicht geladen werden.\nEin interner Fehler ist aufgetreten — bitte die Seite neu laden. Bleibt er, bitte den Admin informieren.\nNeu laden"
+  },
+  "ueberlauf": [
+   1280,
+   1280
+  ],
+  "fehler": []
+ },
+ "1280-an": {
+  "datei": "p12-gruppen-luecke-1280-an.png",
+  "mess": {
+   "titel": "Abgelegte Abrechnungen (6)",
+   "gruppen": [
+    "Testperson Alpha",
+    "Testperson Beta",
+    "Testperson Gamma",
+    "Testperson Gamma"
+   ],
+   "zeilen": 5,
+   "ausschnitt": "Abgelegte Abrechnungen (6)\nTESTPERSON ALPHA\nOktober 2026\nLohn_2026-10_T1.pdf\n👁 ansehen\nHerunterladen\n×\nSeptember 2026\nLohn_2026-09_T1.pdf\n👁 ansehen\nHerunterladen\n×\nTESTPERSON BETA\nOktober 2026\nLohn_2026-10_T2.pdf\n👁 ansehen\nHerunterladen\n×\nTESTPERSON GAMMA\nOktober 2026\nLohn_2026-10_T3.pdf\n👁 anseh"
+  },
+  "ueberlauf": [
+   1280,
+   1280
+  ],
+  "fehler": []
+ }
+}

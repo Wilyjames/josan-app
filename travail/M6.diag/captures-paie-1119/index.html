@@ -19,15 +19,22 @@ ul{padding-left:20px}code{font-size:13px}
 </style></head><body><main>
 <h1>Captures paie — AUS / AN, une page par clé</h1>
 <p class="mut">M6.diag, 19.11.2026 (UTC). Demande M6 ei5c (pour M3 wv9n). LOCAL seulement : code de la prod actuelle <code>90f504f2bb</code> (t45-cand6, déployée 06:37Z ; vérifié par <code>git merge-base --is-ancestor</code>), Vite en local, mode démo. Aucune prod, aucun staging lu. Noms et montants : inventés (profils de démo ou monde de banc). Largeurs 390 et 1280. Ouvrir une image : clic droit → nouvel onglet.</p>
-<p class="mut">Deux façons de rendre : <b>appli entière</b> (P12 : <code>?dev=dispo</code>, profil Administrator, données de démo injectées) ; <b>scène</b> (P17, P54, Gutschrift : le vrai composant ou le vrai calcul, avec la vraie CSS de l'appli, monde de banc). Dans les scènes le réseau est coupé : la police retombe sur une police de secours, ce n'est pas un défaut de l'appli. Aucune erreur de page, aucun débordement horizontal sur les 16 rendus.</p>
+<p class="mut">Deux façons de rendre : <b>appli entière</b> (P12 : <code>?dev=dispo</code>, profil Administrator, bulletins inventés injectés dans la mémoire démo ; capture recadrée sur la seule section) ; <b>scène</b> (P17, P54, Gutschrift : le vrai composant ou le vrai calcul, avec la vraie CSS de l'appli, monde de banc). Dans les scènes le réseau est coupé : la police retombe sur une police de secours, ce n'est pas un défaut de l'appli. Aucune erreur de page, aucun débordement horizontal sur les 16 rendus. Le message d'erreur P12 AUS est voulu : c'est le cas témoin.</p>
 
 <h2>P12 · <code>lohn:abrechnungen_gruppen</code> — liste « Abgelegte Abrechnungen » groupée</h2>
-<p><span class="ok">Attendu et vu : AUS = AN.</span> Titre « Abgelegte Abrechnungen (5) », 4 groupes, 5 lignes, des deux côtés. Les PNG AUS et AN sont identiques octet pour octet (à 390 et à 1280). Une fiche sans maId fait son propre groupe, des deux côtés. La clé change le fabricant du groupement, pas le résultat.</p>
+<p><b>Pourquoi un cas « avec un trou ».</b> Sur des données saines, la clé ne peut rien changer à l'écran : sa règle est « AUS = le groupement d'avant, octet pour octet ». Le rendu trie aussi chaque groupe par mois dans les deux cas. Le seul écart du code entre AUS et AN est une entrée vide (<code>null</code>) dans la liste des Lohnabrechnungen : le chemin AUS lit <code>l.maId</code> sans garde, le fabricant AN saute l'entrée.</p>
+<p>Cas témoin monté dans la mémoire démo : 5 bulletins inventés (Testperson Alpha ×2, Beta, Gamma, et Gamma sans maId) plus une entrée vide.</p>
+<ul>
+<li>AUS : <b>la zone ne se charge pas</b> — « Dieser Bereich konnte nicht geladen werden. Ein interner Fehler ist aufgetreten … Neu laden ». Aucun bulletin visible.</li>
+<li>AN : la liste s'affiche — 4 groupes (Alpha, Beta, Gamma, Gamma), 5 lignes, la plus récente d'abord dans chaque groupe.</li>
+<li>À noter sous AN : le titre dit « (6) », car il compte aussi l'entrée vide. Les lignes sont 5.</li>
+<li>Gamma sans maId fait son propre groupe, comme avant.</li>
+</ul>
 <div class="grid">
-<figure class="w390"><figcaption>390 · AUS</figcaption><img src="p12-abrechnungen-gruppen-390-aus.png" alt="P12 390 AUS"></figure>
-<figure class="w390"><figcaption>390 · AN</figcaption><img src="p12-abrechnungen-gruppen-390-an.png" alt="P12 390 AN"></figure>
-<figure><figcaption>1280 · AUS</figcaption><img src="p12-abrechnungen-gruppen-1280-aus.png" alt="P12 1280 AUS"></figure>
-<figure><figcaption>1280 · AN</figcaption><img src="p12-abrechnungen-gruppen-1280-an.png" alt="P12 1280 AN"></figure>
+<figure class="w390"><figcaption>390 · AUS</figcaption><img src="p12-gruppen-luecke-390-aus.png" alt="P12 390 AUS"></figure>
+<figure class="w390"><figcaption>390 · AN</figcaption><img src="p12-gruppen-luecke-390-an.png" alt="P12 390 AN"></figure>
+<figure><figcaption>1280 · AUS</figcaption><img src="p12-gruppen-luecke-1280-aus.png" alt="P12 1280 AUS"></figure>
+<figure><figcaption>1280 · AN</figcaption><img src="p12-gruppen-luecke-1280-an.png" alt="P12 1280 AN"></figure>
 </div>
 
 <h2>P17 · <code>lohn_nachweis_festsatz_zeile</code> — Nachweis d'un mois de test</h2>
