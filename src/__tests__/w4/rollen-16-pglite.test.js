@@ -147,7 +147,7 @@ const ERWARTET = {
   "€ je Person (Monatsabschluss, Zeitbefunde)": "LS– LS– e–– e–– e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– e–– e–·",
   // 27.10.2026 A12 (coordination) : qm lit l'agrégat state:lohnkosten (personalkosten.select rendu).
   "Lohnkosten (aggregiert)": "LSM LSM ––– ––– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",   // G40 (Proprietaire 09.11) : einsatzleiter L–– → ––– — des euros de salaire, même agrégés
-  "Büro-Stunden": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–·",   // 19.11.2026 (T45.3 P60 b, 20261119100000) : le Mitarbeiter lit SA part (ses jours confirmés, date seulement)   // G40 (Proprietaire 09.11) : einsatzleiter L–– → ––– — state:buero est une clé de paie (serrure 13.08) ; l EL ne la lisait que par Q23
+  "Büro-Stunden": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–·",   // 19.11.2026 (T45.3 P60 b, 20261119100100) : le Mitarbeiter lit SA part (ses jours confirmés, date seulement)   // G40 (Proprietaire 09.11) : einsatzleiter L–– → ––– — state:buero est une clé de paie (serrure 13.08) ; l EL ne la lisait que par Q23
   "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
   "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM e–– LSM e–– L–M e–– L–M LSM LSM L–– e–– e–– e–– L–M es·",
   "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– L–M es·",
@@ -285,7 +285,7 @@ beforeAll(async () => {
   for (const r of rp) (M.rechte[r.rolle] ??= new Set()).add(r.permission);
   setRechteZeilen(rp);
   for (const r of await q("select grundschluessel g from public.app_state_eigen_spec")) M.eigen.add(r.g);
-  // 19.11.2026 (A.mig, T45.3 / 20261119100000) : une spec qui ne porte QUE la part « ma » ne donne rien à une session Dispo
+  // 19.11.2026 (A.mig, T45.3 / 20261119100100) : une spec qui ne porte QUE la part « ma » ne donne rien à une session Dispo
   // (app_state_eigen_spec_fuer : spec - dispo - ma - ma_schalter = {} → null) ; pour un profil Dispo, ce n'est pas une part.
   for (const r of await q("select grundschluessel g from public.app_state_eigen_spec where spec ? 'ma' and not (spec ? 'dispo') and (spec - 'ma' - 'ma_schalter') = '{}'::jsonb")) M.nurMa.add(r.g);
   // 27.10.2026 (R3.2) — une clé projetée sans ligne rend null à tous : on pose une ligne vide pour mesurer la part.

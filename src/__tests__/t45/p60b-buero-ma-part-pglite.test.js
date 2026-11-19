@@ -1,5 +1,5 @@
 // ============================================================
-//  A.mig · 19.11.2026 · train 45 · T45.3 P60 (b) — 20261119100000 : la part « ma » de state:buero.
+//  A.mig · 19.11.2026 · train 45 · T45.3 P60 (b) — 20261119100100 : la part « ma » de state:buero.
 //  Monde complet (droits de PRODUCTION, carte read_from complète comme le fil tendu de M3.ma-a).
 //   ① MA : app_state_eigen_lesen rend SES jours CONFIRMÉS, { id, maId, datum, geprueft: true } seulement
 //      (ni heures, ni projet, ni remarque, ni Prüfer ; ni jour non confirmé ; rien d'un collègue) ;
@@ -9,7 +9,7 @@
 //   ⑤ un MA sans maId sur sa fiche ne reçoit rien ;
 //   ⑥ écriture MA inchangée : 42501 ;
 //   ⑦ rejeu : une seule greffe, fonctions fermées (ni anon ni authenticated).
-//  ROUGE sans la migration : P60B_ROT=1 (monde sans 20261119100000) → ① échoue.
+//  ROUGE sans la migration : P60B_ROT=1 (monde sans 20261119100100) → ① échoue.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -18,7 +18,7 @@ import process from "node:process";
 import { describe, it, expect, beforeAll } from "vitest";
 import { basisAufbauen, als, KONTEN } from "../droits-fuites/_basis.js";
 
-const F = "20261119100000_p60b_buero_ma_eigene_tage.sql";
+const F = "20261119100100_p60b_buero_ma_eigene_tage.sql";
 const MIG = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", F), "utf8");
 const ROT = process.env.P60B_ROT === "1";
 
@@ -48,7 +48,7 @@ beforeAll(async () => {
     [JSON.stringify({ ...cles, "app_state.lesbar_ohne_else": "ein", "ma:buerotage_anzeige": "an" })]);
 }, 600000);
 
-describe("T45.3 · P60 (b) · 20261119100000 · la part « ma » de state:buero", () => {
+describe("T45.3 · P60 (b) · 20261119100100 · la part « ma » de state:buero", () => {
   it("① MA : ses jours confirmés, date seulement — rien d'autre", async () => {
     expect(await teil("ma")).toEqual([
       { id: "b1", maId: "anna-a", datum: "2026-11-10", geprueft: true },
@@ -118,7 +118,7 @@ describe("T45.3 · P60 (b) · 20261119100000 · la part « ma » de state:buero"
   it("⑦ rejeu : une seule greffe ; fonctions fermées ; spec d'une seule part « ma »", async () => {
     await db.exec(MIG);
     const d = (await db.query("select pg_get_functiondef('public.app_state_ma_projektion(text, text, jsonb)'::regprocedure) d")).rows[0].d;
-    expect(d.split("20261119100000 P60b").length - 1).toBe(1);
+    expect(d.split("20261119100100 P60b").length - 1).toBe(1);
     const x = (await db.query(`select f, r, has_function_privilege(r, f, 'EXECUTE') e
       from unnest(array['public.app_state_ma_buero_sicht(jsonb, text[])', 'public.app_state_ma_projektion(text, text, jsonb)']) f,
            unnest(array['anon', 'authenticated']) r order by 1, 2`)).rows.map((z) => z.e);
