@@ -40,7 +40,7 @@ export function NachmeldenForm({ heuteIso, vorschlag = null, monatZu = () => fal
 }
 
 /** La feuille « Reklamieren » sur une ligne (`r`, une ligne du Verlauf de Stunden). */
-export function ReklamierenForm({ r, datumIso, monatZu = false, onMeldung, onFertig }) {
+export function ReklamierenForm({ r, datumIso, monatZu = false, fremd = null, sakraMaId = null, onMeldung, onFertig }) {
   const [motiv, setMotiv] = useState(""); const [fehler, setFehler] = useState(""); const [busy, setBusy] = useState(false);
   const datei = useRef(null); const entwurf = useRef(neueId()); const sendet = useRef(false);
   const senden = async () => {
@@ -49,17 +49,18 @@ export function ReklamierenForm({ r, datumIso, monatZu = false, onMeldung, onFer
     if (e || sendet.current || !onMeldung) return;
     sendet.current = true; setBusy(true);
     const fileAtt = datei.current && datei.current.files && datei.current.files[0] ? datei.current.files[0] : null;
-    try { await onMeldung(REKLAMATION, reklamationPayload(f, { bezug: r, monatZu, fileAtt, entwurfId: entwurf.current, jetzt: new Date().toISOString() })); onFertig && onFertig(); }
+    try { await onMeldung(REKLAMATION, reklamationPayload(f, { bezug: r, monatZu, fileAtt, fremd, sakraMaId, entwurfId: entwurf.current, jetzt: new Date().toISOString() })); onFertig && onFertig(); }
     catch (err) { setFehler(klartextBreit(tt((err && err.message) || "Nicht gespeichert"))); }
     finally { sendet.current = false; setBusy(false); }
   };
   return (
     <div className="mx-sh-b" data-anker="ma-stunden-reklamieren">
+      {fremd && <div className="mx-info mx-q-klein" data-testid="reklamieren-fremd">{tt("Diese Zeiten hat jemand anderes erfasst")}: {fremd.wer}. {tt("Bestreitest du sie, geht deine Begründung an die Lohnbuchhaltung und an die Person, die sie erfasst hat.")}</div>}
       <div className="mx-info mx-q-klein">{tt("Die Reklamation geht an die Lohnbuchhaltung. Sie prüft und korrigiert in der App; bis dahin bleiben die Stunden, wie sie sind.")}{r ? ` · ${r.site || ""} · ${fmtH(r.net || 0)} h` : ""}</div>
-      <label className="mx-fld">{tt("Was stimmt nicht?")}<textarea rows={3} value={motiv} onChange={(ev) => setMotiv(ev.target.value)} data-testid="reklamieren-motiv" /></label>
+      <label className="mx-fld">{tt(fremd ? "Was stimmt an diesen Zeiten nicht?" : "Was stimmt nicht?")}<textarea rows={3} value={motiv} onChange={(ev) => setMotiv(ev.target.value)} data-testid="reklamieren-motiv" /></label>
       <label className="mx-fld">{tt("Beleg (optional: Foto, PDF)")}<input type="file" accept="image/*,application/pdf" ref={datei} data-testid="reklamieren-datei" /></label>
       {fehler && <div className="mx-sd-warn sm" role="alert" data-testid="reklamieren-fehler"><span>{fehler}</span></div>}
-      <button className="mx-btn pri full" onClick={senden} disabled={busy} data-testid="reklamieren-senden">{tt("Reklamation senden")}</button>
+      <button className="mx-btn pri full" onClick={senden} disabled={busy} data-testid="reklamieren-senden">{tt(fremd ? "Zeiten bestreiten" : "Reklamation senden")}</button>
     </div>
   );
 }
@@ -75,7 +76,7 @@ export function MeineMeldungen({ antraege, name }) {
         const st = zeitMeldungStatus(a); const tag = String(a.von || "");
         return (
           <div key={a.id} className="mx-srow st" data-testid="ma-meldung-zeile">
-            <span className="mx-tx"><b>{tt(ZEIT_MELDUNG_META[a.typ].label)} · {tag.slice(8, 10)}.{tag.slice(5, 7)}.</b>
+            <span className="mx-tx"><b>{tt(a.art === "ist_bestreiten" ? "Zeiten bestritten" : ZEIT_MELDUNG_META[a.typ].label)} · {tag.slice(8, 10)}.{tag.slice(5, 7)}.</b>
               <small>{[a.baustelle || (a.bezug && a.bezug.baustelle) || "", a.gemeldetMin ? fmtH(a.gemeldetMin) + " h" : "", st.grund ? tt("Grund") + ": " + st.grund : ""].filter(Boolean).join(" · ")}</small></span>
             <span className={"mx-mst " + st.c} data-testid="ma-meldung-status">{tt(st.text)}</span>
           </div>
