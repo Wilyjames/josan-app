@@ -87,6 +87,14 @@ export function wochenSoll(sd, ma, montag = null) {
   return p != null ? { sollMin: Math.round(p * 60), quelle: "plan" } : null;
 }
 
+/** Les Mitarbeiter actifs sans contrat lisible, triés par nom (la section des Stammdaten, sous AN).
+ *  Un quota déjà saisi au plan ne fait pas un contrat : la personne reste dans la liste. */
+export function maOhneVertrag(sd) {
+  return ((sd && sd.mitarbeiter) || [])
+    .filter((m) => m && m.id && m.aktiv !== false && !wochenSoll(sd, { ...m, planKontingentH: null }))
+    .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "de"));
+}
+
 /** LE JUGEMENT PUR. `wochenMin` = les minutes planifiées de la semaine (lundi → dimanche).
  *  Rend `{ stufe, sollMin, istMin, prozent, quelle }` ; `prozent` = dépassement en % (négatif = sous le quota). */
 export function kontingentUrteil(sd, ma, wochenMin, montag = null) {

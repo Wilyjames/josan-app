@@ -5,7 +5,7 @@ Ordre du propriétaire : planifier chaque Mitarbeiter selon son CONTRAT. Cette c
 - Où : `app_config.read_from["planung:vertrag_kontingent_1119"]`. `"an"` = allumé ; absente ou toute autre valeur (« ein », « true ») : AUS.
 - Lecture : `schalterAn` de `src/lib/schalterKarte.js` (la carte posée par `backendFlag.js`, relue toutes les 5 min), à chaque appel.
 - Client seul. Aucune migration pour cette clé. Aucune écriture de paie.
-- Code : `src/lib/planung/vertragsKontingent.js` (règle pure + porte de cellule), `src/modules/einsatzsteuerung/components/KontingentMarke.jsx` (pastille), branchement dans `src/legacy/App.jsx` (`auslChip`, `zellePruefen`, `setP`, juste après la porte ArbZG) et `src/modules/stammdaten/StammdatenSchirm.jsx` (colonne « Wochenkontingent »).
+- Code : `src/lib/planung/vertragsKontingent.js` (règle pure + porte de cellule), `src/modules/einsatzsteuerung/components/KontingentMarke.jsx` (pastille), branchement dans `src/legacy/App.jsx` (`auslChip`, `zellePruefen`, `setP`, juste après la porte ArbZG) et la section « Wochenkontingent ohne Vertrag » de la vue Stammdaten (`src/modules/stammdaten/WochenkontingentListe.jsx`, montée par `App.jsx` à côté de l'écran `Stammdaten`, comme la section ArbZG-Regelung ; la fonction `Stammdaten` n'est pas touchée).
 
 ## La règle
 - Quota de la semaine (lundi → dimanche), lecture seule, dans cet ordre :
@@ -21,12 +21,13 @@ Ordre du propriétaire : planifier chaque Mitarbeiter selon son CONTRAT. Cette c
   - « Kein Vertrag hinterlegt — Wochenkontingent in den Stammdaten festlegen »
 
 ## AUS (défaut, livré ainsi)
-`kontingentZelle` rend `FREI` sans rien lire (banc : Stammdaten piégées), `kontingentFuerName` rend `null` : aucune pastille neuve, aucun toast, `auslChip` rend la même pastille « Σ h/W » qu'hier, la colonne « Wochenkontingent » des Stammdaten n'existe pas. L'écran et l'écriture sont ceux de la prod.
+`kontingentZelle` rend `FREI` sans rien lire (banc : Stammdaten piégées), `kontingentFuerName` rend `null` : aucune pastille neuve, aucun toast, `auslChip` rend la même pastille « Σ h/W » qu'hier, la section « Wochenkontingent ohne Vertrag » n'est pas montée, le droit de déblocage n'est ni au catalogue du code ni à l'écran de réglage. L'écran (Stammdaten octet pour octet : t36/e1, t36/e2) et l'écriture sont ceux de la prod.
 
 ## AN
 - Pastille à côté de « Σ h/W » : forme courte dans la liste des noms, message entier dans la cellule « abgerechnet als ».
 - Après une affectation : toast du message (tolérance : info ; au-delà, sans contrat : avertissement).
-- Stammdaten : colonne « Wochenkontingent » (h/semaine), éditable seulement pour une personne SANS contrat, par qui a l'écriture du plan. Le champ `ma.planKontingentH` voyage dans la colonne `weitere` de la fiche : il n'entre dans aucun calcul de paie (AZK, Nachweis, Stundenkonto, DATEV).
+- Stammdaten : section « Wochenkontingent ohne Vertrag » au-dessus de l'écran (liste des Mitarbeiter actifs SANS contrat, champ h/semaine), éditable par qui a l'écriture des fiches ET du plan ; trace au Verlauf (`mitarbeiter_geaendert`, feld `planKontingentH`). Le champ `ma.planKontingentH` voyage dans la colonne `weitere` de la fiche : il n'entre dans aucun calcul de paie (AZK, Nachweis, Stundenkonto, DATEV).
+- Droits : `sonder.vertrag_kontingent_freigabe` n'entre au catalogue du code (et à l'écran de réglage) que sous cette clé AN (`SONDERRECHTE_HINTER_SCHALTER`, `rechteKatalog.js`).
 
 ## Allumer (staging d'abord)
 ```sql

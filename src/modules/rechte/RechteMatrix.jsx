@@ -14,7 +14,7 @@ import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de l
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht, katalogZusammen } from "../../lib/rechte.js";
 import { FESTE_ANSICHTEN } from "../../lib/rechteModule.js";
-import { ohneServerpruefung, c15ScharfeTuerenLesen } from "../../lib/rechteKatalog.js";
+import { ohneServerpruefung, c15ScharfeTuerenLesen, rechtImSchirm } from "../../lib/rechteKatalog.js";   // rechtImSchirm : HOTFIX 19.11 (Planung nach Vertrag), un droit derrière un interrupteur AUS ne se montre pas
 
 // Les 16 rôles du serveur (enum `rolle`) : master = administrator, + mitarbeiter.
 // eslint-disable-next-line react-refresh/only-export-components -- la liste des 16 rôles, lue par le banc w4-rechte-matrix-16-rollen
@@ -51,7 +51,7 @@ export function RechteMatrixRollen({ supabase, toast = () => {}, tt = (s) => s, 
   }, [supabase, c15Scharf]);
   const scharf = c15Scharf || scharfGelesen;
 
-  const katalog = useMemo(() => katalogZusammen(serverKatalog), [serverKatalog]);
+  const katalog = useMemo(() => katalogZusammen(serverKatalog), [serverKatalog]).filter((e) => rechtImSchirm(e.recht));
   const live = !!rechteTabelle();
   const hat = (recht, r) => rollenMitRecht(recht).includes(r);
 

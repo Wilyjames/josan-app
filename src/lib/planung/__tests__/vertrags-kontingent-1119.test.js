@@ -7,8 +7,9 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { kontingentUrteil, kontingentText, wochenSoll, planKontingentH, STUFE,
   kontingentFreigabeVormerken, kontingentFreigabe, _kontingentFreigabenLeeren, kontingentFreigabeEreignis,
-  KONTINGENT_FREIGABE_RECHT } from "../vertragsKontingent.js";
-import { rechteKatalog } from "../../rechteKatalog.js";
+  KONTINGENT_FREIGABE_RECHT, KONTINGENT_SCHALTER } from "../vertragsKontingent.js";
+import { rechteKatalog, SONDERRECHTE } from "../../rechteKatalog.js";
+import { schalterLeserSetzen } from "../../schalterKarte.js";
 
 const MONTAG = "2026-11-16";
 const ma = (x = {}) => ({ id: "ma-test-1", name: "Testperson Eins", ...x });
@@ -111,10 +112,16 @@ describe("le déblocage : par Mitarbeiter et par semaine", () => {
     expect(kontingentFreigabeVormerken({ maRef: "", woche: "KW47" })).toBeNull();
     expect(kontingentFreigabeVormerken({ maRef: "x", woche: "" })).toBeNull();
   });
-  it("le droit de débloquer est au catalogue : master, chefin, einsatzleiter", () => {
-    const e = rechteKatalog().find((x) => x.recht === KONTINGENT_FREIGABE_RECHT);
-    expect(e).toBeTruthy();
-    expect(e.art).toBe("sonder");
-    expect([...e.standard].sort()).toEqual(["chefin", "einsatzleiter", "master"]);
+  it("le droit de débloquer est au catalogue sous l'interrupteur AN : master, chefin, einsatzleiter", () => {
+    // hf-vertrag-planung-3 : AUS, le catalogue du code (et l'écran de réglage) est celui d'hier — le droit n'y est pas.
+    expect(rechteKatalog().find((x) => x.recht === KONTINGENT_FREIGABE_RECHT)).toBeUndefined();
+    expect(SONDERRECHTE.some((x) => x.recht === KONTINGENT_FREIGABE_RECHT)).toBe(false);
+    schalterLeserSetzen(() => ({ [KONTINGENT_SCHALTER]: "an" }));
+    try {
+      const e = rechteKatalog().find((x) => x.recht === KONTINGENT_FREIGABE_RECHT);
+      expect(e).toBeTruthy();
+      expect(e.art).toBe("sonder");
+      expect([...e.standard].sort()).toEqual(["chefin", "einsatzleiter", "master"]);
+    } finally { schalterLeserSetzen(null); }
   });
 });
