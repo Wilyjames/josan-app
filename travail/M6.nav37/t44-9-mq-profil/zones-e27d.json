@@ -1,0 +1,71 @@
+{
+ "Z1 MaProfil": {
+  "lignes": "21562-21865",
+  "jetons": 91,
+  "absentsDuVivant": [
+   "texte:Stunden unbekannt",
+   "texte:Stunden gesamt",
+   "texte:Auf hell umschalten",
+   "texte:Auf dunkel umschalten",
+   "texte:Dein Konto hat auch ein Dispositions-Profil.",
+   "texte:Die erste Anmeldung Schritt für Schritt, im Tutorial."
+  ]
+ },
+ "Z3 MaUnterkunftPanel": {
+  "lignes": "20087-20178",
+  "jetons": 12,
+  "absentsDuVivant": [
+   "texte:Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung."
+  ]
+ },
+ "Z4 MaFahrgemeinschaftPanel": {
+  "lignes": "20184-20337",
+  "jetons": 38,
+  "absentsDuVivant": []
+ },
+ "Z6 MaStunden": {
+  "lignes": "21221-21379",
+  "jetons": 43,
+  "absentsDuVivant": [
+   "testid:ma-buerotage",
+   "titre:BESTÄTIGTE BÜROTAGE",
+   "titre:URLAUB & STUNDENKONTO",
+   "texte:NETTO-ARBEITSSTUNDEN",
+   "texte:Noch keine bestätigten Bürotage.",
+   "texte:Wochen mit Einsatz ×",
+   "texte:h/Woche ×",
+   "texte:Wochen mit Einsatz",
+   "texte:Stundenkonto —",
+   "texte:Resturlaub aus dem Vorjahr gilt bis 31.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet."
+  ]
+ },
+ "Z2 MaFahrzeugPanel (sichtbar)": {
+  "lignes": "20428-20489",
+  "jetons": 26,
+  "absentsDuVivant": [
+   "anker:ma-fz-tuev",
+   "texte:Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.",
+   "texte:Nur nötig, wenn die Anfrage genau dieses Auto betrifft — z. B. Ersatz dafür.",
+   "texte:Wofür brauchst du ein Fahrzeug? (Zeitraum, Baustelle, Grund — Pflicht)"
+  ]
+ },
+ "Z8 AntragModal (branches krank/gespraech/sonstige/vorschuss)": {
+  "lignes": "22031-22064",
+  "jetons": 23,
+  "absentsDuVivant": [
+   "testid:sonstige-text",
+   "texte:AU-Bescheinigung (Foto oder PDF)",
+   "texte:Pflicht · auch später nachreichbar",
+   "texte:✕ Datei entfernen",
+   "texte:z. B. Arzttermin Montag",
+   "texte:Geht direkt an",
+   "texte:Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.",
+   "texte:Thema / Wunschtermin",
+   "texte:z. B. Gespräch über Einsatzgebiet, gern Di/Mi",
+   "texte:z. B. Arbeitshose Größe 52 fehlt seit zwei Wochen",
+   "texte:Foto / Dokument (optional)",
+   "texte:Geht an deinen Teamleiter. Die Antwort — auch eine Ablehnung mit Begründung — liest du hier unter „Anträge“.",
+   "texte:Optional …"
+  ]
+ }
+}

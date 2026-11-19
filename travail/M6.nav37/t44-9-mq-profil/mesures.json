@@ -1,0 +1,306 @@
+{
+ "base_e27d": [
+  {
+   "tag": "aus-390",
+   "cles": 958,
+   "p60_avis": 0,
+   "p60_ecritures": [
+    "POST rpc/app_state_eigen_schreiben 200",
+    "POST rpc/app_state_eigen_lesen 200"
+   ],
+   "p57a6_texte": "Änderung meiner Stammdaten (Name, Bankverbindung, Steuerklasse, Meldeadresse oder Führerschein): ",
+   "i5": {
+    "unlesbar": [
+     "Foto konnte nicht verarbeitet werden",
+     "Foto konnte nicht verarbeitet werden"
+    ],
+    "refus": [
+     "Foto konnte nicht verarbeitet werden\nDafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen.",
+     "Foto konnte nicht verarbeitet werden",
+     "Dafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen."
+    ]
+   },
+   "p57a4": {
+    "da": true,
+    "toast": [
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen.",
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen."
+    ]
+   },
+   "fz_meldungen": false,
+   "fg_meldungen": false,
+   "fg_text": "MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. Aktuell bist du in keiner bestätigten Fahrgemeinschaft.",
+   "debordement": false,
+   "http4xx": [
+    "GET notifications 400 ?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+    "POST SIMULE-403 foto 403 undefined"
+   ]
+  },
+  {
+   "tag": "aus-1280",
+   "cles": 958,
+   "p60_avis": 0,
+   "p60_ecritures": [
+    "POST rpc/app_state_eigen_schreiben 200",
+    "POST rpc/app_state_eigen_lesen 200"
+   ],
+   "p57a6_texte": "Änderung meiner Stammdaten (Name, Bankverbindung, Steuerklasse, Meldeadresse oder Führerschein): ",
+   "i5": {
+    "unlesbar": [
+     "Foto konnte nicht verarbeitet werden",
+     "Foto konnte nicht verarbeitet werden"
+    ],
+    "refus": [
+     "Foto konnte nicht verarbeitet werden\nDafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen.",
+     "Foto konnte nicht verarbeitet werden",
+     "Dafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen."
+    ]
+   },
+   "p57a4": {
+    "da": true,
+    "toast": [
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen.",
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen."
+    ]
+   },
+   "fz_meldungen": false,
+   "fg_meldungen": false,
+   "fg_text": "MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. Aktuell bist du in keiner bestätigten Fahrgemeinschaft.",
+   "debordement": false,
+   "http4xx": [
+    "GET notifications 400 ?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+    "POST SIMULE-403 foto 403 undefined"
+   ]
+  },
+  {
+   "tag": "an-390",
+   "cles": 961,
+   "p60_avis": 2,
+   "p60_ecritures": [
+    "POST rpc/app_state_eigen_schreiben 200",
+    "POST rpc/app_state_eigen_lesen 200",
+    "POST rpc/glocke_unveraendert_lesen 200",
+    "POST rpc/glocke_senden 200"
+   ],
+   "p57a6_texte": "Änderung meiner Stammdaten (Name, Bankverbindung, Steuerklasse, Meldeadresse oder Führerschein): ",
+   "i5": {
+    "unlesbar": [
+     "Foto konnte nicht verarbeitet werden",
+     "Foto konnte nicht verarbeitet werden"
+    ],
+    "refus": [
+     "Foto konnte nicht verarbeitet werden\nDafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen.",
+     "Foto konnte nicht verarbeitet werden",
+     "Dafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen."
+    ]
+   },
+   "p57a4": {
+    "da": true,
+    "toast": [
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen.",
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen."
+    ]
+   },
+   "fz_meldungen": true,
+   "fg_meldungen": true,
+   "fg_text": "MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. 🚗 Bank-Baustelle (ERFUNDEN) · 20.11.2026 du fährst Abfahrt 05:30 · Treffpunkt Bank-Treffpunkt MEINE MELDUNGEN ⚠ Sonstiges · ",
+   "debordement": false,
+   "http4xx": [
+    "GET notifications 400 ?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+    "POST SIMULE-403 foto 403 undefined"
+   ]
+  },
+  {
+   "tag": "an-1280",
+   "cles": 961,
+   "p60_avis": 2,
+   "p60_ecritures": [
+    "POST rpc/app_state_eigen_schreiben 200",
+    "POST rpc/app_state_eigen_lesen 200",
+    "POST rpc/glocke_unveraendert_lesen 200",
+    "POST rpc/glocke_senden 200"
+   ],
+   "p57a6_texte": "Änderung meiner Stammdaten (Name, Bankverbindung, Steuerklasse, Meldeadresse oder Führerschein): ",
+   "i5": {
+    "unlesbar": [
+     "Foto konnte nicht verarbeitet werden",
+     "Foto konnte nicht verarbeitet werden"
+    ],
+    "refus": [
+     "Foto konnte nicht verarbeitet werden\nDafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen.",
+     "Foto konnte nicht verarbeitet werden",
+     "Dafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen."
+    ]
+   },
+   "p57a4": {
+    "da": true,
+    "toast": [
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen.",
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen."
+    ]
+   },
+   "fz_meldungen": true,
+   "fg_meldungen": true,
+   "fg_text": "MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. 🚗 Bank-Baustelle (ERFUNDEN) · 20.11.2026 du fährst Abfahrt 05:30 · Treffpunkt Bank-Treffpunkt MEINE MELDUNGEN ⚠ Sonstiges · ",
+   "debordement": false,
+   "http4xx": [
+    "GET notifications 400 ?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+    "POST SIMULE-403 foto 403 undefined"
+   ]
+  }
+ ],
+ "branche_8668": [
+  {
+   "tag": "aus-390",
+   "cles": 958,
+   "p60_avis": 0,
+   "p60_ecritures": [
+    "POST rpc/app_state_eigen_schreiben 200",
+    "POST rpc/app_state_eigen_lesen 200"
+   ],
+   "p57a6_texte": "Änderung meiner Stammdaten (Name, Bankverbindung, Steuerklasse, Meldeadresse oder Führerschein): ",
+   "i5": {
+    "unlesbar": [
+     "Foto konnte nicht verarbeitet werden",
+     "Foto konnte nicht verarbeitet werden"
+    ],
+    "refus": [
+     "Foto konnte nicht verarbeitet werden\nDafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen.",
+     "Foto konnte nicht verarbeitet werden",
+     "Dafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen."
+    ]
+   },
+   "p57a4": {
+    "da": true,
+    "toast": [
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen.",
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen."
+    ]
+   },
+   "fz_meldungen": false,
+   "fg_meldungen": false,
+   "fg_text": "MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. Aktuell bist du in keiner bestätigten Fahrgemeinschaft.",
+   "debordement": false,
+   "http4xx": [
+    "GET notifications 400 ?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+    "POST SIMULE-403 foto 403 undefined"
+   ],
+   "aide_pw": "Mindestens 6 Zeichen. Ändert dein Login-Passwort."
+  },
+  {
+   "tag": "aus-1280",
+   "cles": 958,
+   "p60_avis": 0,
+   "p60_ecritures": [
+    "POST rpc/app_state_eigen_schreiben 200",
+    "POST rpc/app_state_eigen_lesen 200"
+   ],
+   "p57a6_texte": "Änderung meiner Stammdaten (Name, Bankverbindung, Steuerklasse, Meldeadresse oder Führerschein): ",
+   "i5": {
+    "unlesbar": [
+     "Foto konnte nicht verarbeitet werden",
+     "Foto konnte nicht verarbeitet werden"
+    ],
+    "refus": [
+     "Foto konnte nicht verarbeitet werden\nDafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen.",
+     "Foto konnte nicht verarbeitet werden",
+     "Dafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen."
+    ]
+   },
+   "p57a4": {
+    "da": true,
+    "toast": [
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen.",
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen."
+    ]
+   },
+   "fz_meldungen": false,
+   "fg_meldungen": false,
+   "fg_text": "MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. Aktuell bist du in keiner bestätigten Fahrgemeinschaft.",
+   "debordement": false,
+   "http4xx": [
+    "GET notifications 400 ?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+    "POST SIMULE-403 foto 403 undefined"
+   ],
+   "aide_pw": "Mindestens 6 Zeichen. Ändert dein Login-Passwort."
+  },
+  {
+   "tag": "an-390",
+   "cles": 962,
+   "p60_avis": 2,
+   "p60_ecritures": [
+    "POST rpc/app_state_eigen_schreiben 200",
+    "POST rpc/app_state_eigen_lesen 200",
+    "POST rpc/glocke_unveraendert_lesen 200",
+    "POST rpc/glocke_senden 200"
+   ],
+   "p57a6_texte": "Änderung meiner Stammdaten (Name, Bankverbindung, Steuerklasse, Meldeadresse oder Führerschein): ",
+   "i5": {
+    "unlesbar": [
+     "Foto konnte nicht verarbeitet werden",
+     "Foto konnte nicht verarbeitet werden"
+    ],
+    "refus": [
+     "Foto konnte nicht verarbeitet werden\nDafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen.",
+     "Foto konnte nicht verarbeitet werden",
+     "Dafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen."
+    ]
+   },
+   "p57a4": {
+    "da": true,
+    "toast": [
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen.",
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen."
+    ]
+   },
+   "fz_meldungen": true,
+   "fg_meldungen": true,
+   "fg_text": "MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. 🚗 Bank-Baustelle (ERFUNDEN) · 21.11.2026 du fährst Abfahrt 05:30 · Treffpunkt Bank-Treffpunkt MEINE MELDUNGEN ⚠ Sonstiges · ",
+   "debordement": false,
+   "http4xx": [
+    "GET notifications 400 ?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+    "POST SIMULE-403 foto 403 undefined"
+   ],
+   "aide_pw": "Mindestens 10 Zeichen. Ändert dein Login-Passwort."
+  },
+  {
+   "tag": "an-1280",
+   "cles": 962,
+   "p60_avis": 2,
+   "p60_ecritures": [
+    "POST rpc/app_state_eigen_schreiben 200",
+    "POST rpc/app_state_eigen_lesen 200",
+    "POST rpc/glocke_unveraendert_lesen 200",
+    "POST rpc/glocke_senden 200"
+   ],
+   "p57a6_texte": "Änderung meiner Stammdaten (Name, Bankverbindung, Steuerklasse, Meldeadresse oder Führerschein): ",
+   "i5": {
+    "unlesbar": [
+     "Foto konnte nicht verarbeitet werden",
+     "Foto konnte nicht verarbeitet werden"
+    ],
+    "refus": [
+     "Foto konnte nicht verarbeitet werden\nDafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen.",
+     "Foto konnte nicht verarbeitet werden",
+     "Dafür fehlt deinem Profil das nötige Recht — bitte Admin oder Geschäftsführung fragen."
+    ]
+   },
+   "p57a4": {
+    "da": true,
+    "toast": [
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen.",
+     "Das Passwort ist zu schwach — bitte länger und mit Zahlen oder Sonderzeichen wählen."
+    ]
+   },
+   "fz_meldungen": true,
+   "fg_meldungen": true,
+   "fg_text": "MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. 🚗 Bank-Baustelle (ERFUNDEN) · 21.11.2026 du fährst Abfahrt 05:30 · Treffpunkt Bank-Treffpunkt MEINE MELDUNGEN ⚠ Sonstiges · ",
+   "debordement": false,
+   "http4xx": [
+    "GET notifications 400 ?select=id%2Cquelle_id%2Can%2Ctyp%2Cprioritaet%2Ctitel%2Ctext%2Cziel%2Cdeadline%2Cdaten%2Ccreated_at%2Cgelesen_am%2Cbestaetigt_am%2Cabgelehnt_am%2Cablehnung_gru",
+    "POST SIMULE-403 foto 403 undefined"
+   ],
+   "aide_pw": "Mindestens 10 Zeichen. Ändert dein Login-Passwort."
+  }
+ ]
+}
