@@ -1,5 +1,5 @@
 // ============================================================
-//  24.10.2026 · ORDRE DE WILFRID — LA KW 44 DEPUIS LE CLASSEUR DISPO (9),
+//  24.10.2026 · ORDRE DE PROPRIETAIRE — LA KW 44 DEPUIS LE CLASSEUR DISPO (9),
 //  À L'ÈRE DES TABLES, SANS UNE FICHE DE PLUS ET SANS UNE CLOCHE.
 //
 //  « tres urgent... plannen le kw44... fait attention aux fautes

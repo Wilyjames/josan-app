@@ -3,7 +3,7 @@
 //
 //  Taux changé le 15.10 (20 → 22 €) : la paie est juste (326,00 €), mais le Stundenzettel imprimait
 //  « Grundlohn 15,5 h · Satz 22,00 € · 326,00 € » — 15,5 × 22 = 341. L'homme ne pouvait pas refaire le calcul.
-//  Décision 39 de Wilfrid (06.09, pour les Zuschläge) : « Le papier dit ce que la paie a fait » — les DEUX lignes
+//  Décision 39 de Proprietaire (06.09, pour les Zuschläge) : « Le papier dit ce que la paie a fait » — les DEUX lignes
 //  s'impriment. Même esprit ici : `versionen` (taux, heures, euro), une ligne par taux, SEULEMENT quand le mois
 //  porte vraiment plus d'un Grundlohn (jours payés : Einsätze + absences payées, au taux de LEUR date). Un mois à un
 //  seul taux garde sa ligne, son gabarit, ses chiffres. La somme des versions EST la ligne (décomposition d'un seul
