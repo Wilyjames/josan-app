@@ -3370,6 +3370,21 @@
    "quoi": "HOTFIX : Schichten disparues de l Einsatzplanung — restaurer et empêcher",
    "qui": "M6",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "FAIT",
+   "heure": "2026-11-19T16:57:37Z",
+   "preuve": "prod 16:57Z 1067/141500/21 neuves ; staging 16:44Z 1072",
+   "prevu": "",
+   "attendu": "prod 1067 lignes, max 20261119141500",
+   "type": "etape",
+   "note": "",
+   "id": "MIGR-REGISTRE-1119",
+   "phase": "Nuit 19.11",
+   "qui": "M6",
+   "quoi": "Inscrire 21 migrations posées en SQL direct dans l historique (staging puis prod)",
+   "controle": "CTRL dpl8 CONFORME ; carte 86513a4d83dd inchangée"
   }
  ]
 }
