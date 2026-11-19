@@ -15,6 +15,7 @@ import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 ·
 // clé est injectée ÉTEINTE, donc le corps mesuré est exactement celui d'avant
 // (`kNeu` vaut `kBasis`). `startWahlSetzen` est la VRAIE fonction du module :
 // si le code se mettait à écrire la coche sans sa clé, ce banc tomberait.
+import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : harnais complété — les trois noms neufs de saveInfo, clé ÉTEINTE (nameLeerUrteil lit la carte, AUS au banc). Aucune assertion touchée.
 
 const ROH = block("const saveInfo=()=>{if(!em)", 'toast&&toast(tt("Gespeichert"));');
 const CODE = ROH.slice(0, ROH.lastIndexOf("};") + 2) + "\nreturn saveInfo;";   // 11.11 : vise la ligne de la prod (P060-F4/F5, u-app1)
@@ -25,6 +26,7 @@ function spielen(antwort) {
   const toasts = [];
   const schreibe = [];
   const saveInfo = ausfuehren(CODE, {
+    nameLeerUrteil, setKNameHinweis: () => {}, nameRef: { current: null }, 
     em: "ma@example.org", account: { email: "ma@example.org" }, drole: "dispo",
     dispoProfiles: {}, pName: "Name", pTel: "0171 1234567", pGeb: "",
     tt: (s) => s, normTel: (s) => String(s || ""), stableJson,
