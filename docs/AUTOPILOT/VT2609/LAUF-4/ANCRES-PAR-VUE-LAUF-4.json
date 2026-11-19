@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-18T16:23:52.841Z",
+ "erzeugtAm": "2026-11-19T00:22:12.121Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4810,
+  "ancresDansLeCode": 4826,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -44577,7 +44577,7 @@
    {
     "anker": "projektierung",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 620
+    "zeile": 626
    },
    {
     "anker": "projektierung-abgleich",
@@ -44772,92 +44772,92 @@
    {
     "anker": "projektierung-betra",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 101
+    "zeile": 102
    },
    {
     "anker": "projektierung-betra-abweichungen",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 164
+    "zeile": 165
    },
    {
     "anker": "projektierung-betra-annaeherung",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 176
+    "zeile": 177
    },
    {
     "anker": "projektierung-betra-besonderheiten",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 114
+    "zeile": 115
    },
    {
     "anker": "projektierung-betra-bis",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 112
+    "zeile": 113
    },
    {
     "anker": "projektierung-betra-bis-zeit",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 113
+    "zeile": 114
    },
    {
     "anker": "projektierung-betra-datei",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 115
+    "zeile": 116
    },
    {
     "anker": "projektierung-betra-gelesen",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 119
+    "zeile": 120
    },
    {
     "anker": "projektierung-betra-gleise",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 140
+    "zeile": 141
    },
    {
     "anker": "projektierung-betra-gleisvergleich",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 170
+    "zeile": 171
    },
    {
     "anker": "projektierung-betra-kopf",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 108
+    "zeile": 109
    },
    {
     "anker": "projektierung-betra-la",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 150
+    "zeile": 151
    },
    {
     "anker": "projektierung-betra-nummer",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 109
+    "zeile": 110
    },
    {
     "anker": "projektierung-betra-sperrungen",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 124
+    "zeile": 125
    },
    {
     "anker": "projektierung-betra-unklar",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 121
+    "zeile": 122
    },
    {
     "anker": "projektierung-betra-von",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 110
+    "zeile": 111
    },
    {
     "anker": "projektierung-betra-von-zeit",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 111
+    "zeile": 112
    },
    {
     "anker": "projektierung-betra-zusatz",
     "datei": "src/modules/projektierung/components/BetraAbschnitt.jsx",
-    "zeile": 118
+    "zeile": 119
    },
    {
     "anker": "projektierung-bezug-von",
@@ -44927,7 +44927,7 @@
    {
     "anker": "projektierung-datei",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 629
+    "zeile": 635
    },
    {
     "anker": "projektierung-dossier",
@@ -45272,82 +45272,82 @@
    {
     "anker": "projektierung-fa1",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 162
+    "zeile": 151
    },
    {
     "anker": "projektierung-fa1-aendern",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 237
+    "zeile": 226
    },
    {
     "anker": "projektierung-fa1-alles-kopieren",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 236
+    "zeile": 225
    },
    {
     "anker": "projektierung-fa1-freiwillig",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 246
+    "zeile": 235
    },
    {
     "anker": "projektierung-fa1-gruppe",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 251
+    "zeile": 240
    },
    {
     "anker": "projektierung-fa1-pdf",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 235
+    "zeile": 224
    },
    {
     "anker": "projektierung-fa1-stand",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 241
+    "zeile": 230
    },
    {
     "anker": "projektierung-fa1-unterschrift",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 114
+    "zeile": 103
    },
    {
     "anker": "projektierung-fa1-unterschrift-abbrechen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 132
+    "zeile": 121
    },
    {
     "anker": "projektierung-fa1-unterschrift-bild",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 120
+    "zeile": 109
    },
    {
     "anker": "projektierung-fa1-unterschrift-entfernen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 129
+    "zeile": 118
    },
    {
     "anker": "projektierung-fa1-unterschrift-oeffnen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 127
+    "zeile": 116
    },
    {
     "anker": "projektierung-fa1-unterschrift-pad",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 122
+    "zeile": 111
    },
    {
     "anker": "projektierung-fa1-unterschrift-uebernehmen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 130
+    "zeile": 119
    },
    {
     "anker": "projektierung-fa1-zur-fa",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 270
+    "zeile": 259
    },
    {
     "anker": "projektierung-fa1-zurueck",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 239
+    "zeile": 228
    },
    {
     "anker": "projektierung-funktionen",
@@ -45377,7 +45377,7 @@
    {
     "anker": "projektierung-gespeichert",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 665
+    "zeile": 671
    },
    {
     "anker": "projektierung-handschalter",
@@ -45557,7 +45557,7 @@
    {
     "anker": "projektierung-km-absteigend",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 532
+    "zeile": 534
    },
    {
     "anker": "projektierung-kopf",
@@ -45735,6 +45735,86 @@
     "zeile": 122
    },
    {
+    "anker": "projektierung-lf-ohne",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 254
+   },
+   {
+    "anker": "projektierung-lf-ohne-satz",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 257
+   },
+   {
+    "anker": "projektierung-lf1",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 163
+   },
+   {
+    "anker": "projektierung-lf1-aendern",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "projektierung-lf1-alles-kopieren",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "projektierung-lf1-betra",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 240
+   },
+   {
+    "anker": "projektierung-lf1-betra-datei",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 242
+   },
+   {
+    "anker": "projektierung-lf1-gruppe",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "projektierung-lf1-ohne-betra",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 216
+   },
+   {
+    "anker": "projektierung-lf1-pdf",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "projektierung-lf1-punkt-neu",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "projektierung-lf1-punkte",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "projektierung-lf1-punkte-betra",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "projektierung-lf1-punkte-tabelle",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 63
+   },
+   {
+    "anker": "projektierung-lf1-stand",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 180
+   },
+   {
+    "anker": "projektierung-lf1-zurueck",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 178
+   },
+   {
     "anker": "projektierung-lfabschnitt",
     "datei": "src/modules/projektierung/components/LfAbschnitt.jsx",
     "zeile": 62
@@ -45867,7 +45947,7 @@
    {
     "anker": "projektierung-manuell-oeffnen",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 682
+    "zeile": 688
    },
    {
     "anker": "projektierung-manuell-offen",
@@ -45962,7 +46042,7 @@
    {
     "anker": "projektierung-nicht-gespeichert",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 667
+    "zeile": 673
    },
    {
     "anker": "projektierung-oeffnen",
@@ -45972,7 +46052,7 @@
    {
     "anker": "projektierung-ohne-akteur",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 671
+    "zeile": 677
    },
    {
     "anker": "projektierung-ohne-blatt",
@@ -46007,17 +46087,17 @@
    {
     "anker": "projektierung-pfad",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 638
+    "zeile": 644
    },
    {
     "anker": "projektierung-pfad-ergebnis",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 641
+    "zeile": 647
    },
    {
     "anker": "projektierung-pfad-funktionen",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 639
+    "zeile": 645
    },
    {
     "anker": "projektierung-planung-anlegen",
@@ -46202,7 +46282,7 @@
    {
     "anker": "projektierung-regeln",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 754
+    "zeile": 760
    },
    {
     "anker": "projektierung-regelwerk",
@@ -46572,12 +46652,12 @@
    {
     "anker": "projektierung-start",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 675
+    "zeile": 681
    },
    {
     "anker": "projektierung-start-lesen",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 681
+    "zeile": 687
    },
    {
     "anker": "projektierung-streckenband",
@@ -46667,7 +46747,7 @@
    {
     "anker": "projektierung-tabelle",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 735
+    "zeile": 741
    },
    {
     "anker": "projektierung-tafel",
@@ -46727,12 +46807,12 @@
    {
     "anker": "projektierung-telefon-kopf",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 633
+    "zeile": 639
    },
    {
     "anker": "projektierung-telefon-zur-liste",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 634
+    "zeile": 640
    },
    {
     "anker": "projektierung-unterschriften",
@@ -46772,7 +46852,7 @@
    {
     "anker": "projektierung-vorlage",
     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
-    "zeile": 689
+    "zeile": 695
    },
    {
     "anker": "projektierung-vorschlag",
@@ -56721,7 +56801,7 @@
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
      "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3"
     ],
-    "ancresDeLaVue": 565,
+    "ancresDeLaVue": 581,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -57424,7 +57504,7 @@
      "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
      "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle"
     ],
-    "ancresDeLaVue": 565,
+    "ancresDeLaVue": 581,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -57477,7 +57557,7 @@
      "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
      "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle"
     ],
-    "ancresDeLaVue": 565,
+    "ancresDeLaVue": 581,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -57977,7 +58057,7 @@
      "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragStatus#kontrolle",
      "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle"
     ],
-    "ancresDeLaVue": 565,
+    "ancresDeLaVue": 581,
     "candidates": [
      {
       "anker": "chefin-nachtrag",
