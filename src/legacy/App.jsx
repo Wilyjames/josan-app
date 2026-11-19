@@ -3,7 +3,7 @@
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
-import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
+import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen } from "../lib/tagMarken.js"; import { weekEinsaetzeSichtbar } from "../lib/woche.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
@@ -6229,7 +6229,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   // l'écart du poste se RETRANCHE et `Math.floor` désignait la colonne de la
   // veille toute la semaine, pas seulement le lundi.
   const tag=week?berlinTageDiff(week.monday,now):null;
-  const E=week?weekEinsaetze(week):[];
+  const E=week?weekEinsaetzeSichtbar(week,weekEinsaetze(week)):[];   // HOTFIX 1119 : AUS = weekEinsaetze(week) lui-même ; AN = + les personnes d'un jour sans heure (affichage : Heute im Einsatz, avertissements)
   const heute=E.filter(e=>e.tag===tag&&geplanteSchicht(e)&&!istKeinName(e.name)).sort((a,b)=>(a.von||"").localeCompare(b.von||""));
   const S=week?computeWeek(week):null;
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
@@ -6372,7 +6372,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
             // aucun pendant sombre : crème sur charbon. `.wchip green` est le
             // jeton vert de la maison, et il a ses deux thèmes.
             return<span className="wchip green">{tt(l)}</span>;})()}
-          {e.auto&&<span className="hm-auto" title={tt("Fahrzeug")}>🚗</span>}{e.kritisch&&<span className="wchip red">{tt("kritisch")}</span>}</span></span>
+          {e.auto&&<span className="hm-auto" title={tt("Fahrzeug")}>🚗</span>}{e.kritisch&&<span className="wchip red">{tt("kritisch")}</span>}{e.nurPersonen&&<span className="wchip red">{tt("ohne Uhrzeit")}</span>}</span></span>
         </div>)):<Empty><span className="empty-ic" aria-hidden="true">☀</span>
           {week?tt("Heute keine Einsätze."):tt("Für heute ist keine Woche angelegt.")}</Empty>}
       </Sec>
@@ -10042,7 +10042,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       {kastenTag!=null&&openBi===bi&&act.includes(kastenTag)&&<div className="k2-nurtag no-print" data-anker="kasten.nur-tag">
         <span>{tt("Nur dieser Tag")}: <b>{tt(DAYS[kastenTag])}</b></span>
         <button type="button" className="linkbtn" onClick={()=>setKastenTag(null)}>{tt("Ganze Woche zeigen")}</button></div>}
-      {b.days.map((D,d)=>{const on=tagGeplant(D);if(!on)return null;
+      {b.days.map((D,d)=>{const on=tagGeplant(D)||tagNurMitPersonen(b,d);if(!on)return null;   // HOTFIX 1119 : sous AN, le jour qui ne porte que des personnes s'ouvre aussi (pour y taper l'Uhrzeit)
         if(kastenTag!=null&&openBi===bi&&act.includes(kastenTag)&&d!==kastenTag)return null;
         const kr=clean(D.kritisch).toUpperCase()==="JA";
         const stC=kr?C.red:D.status==="Erfolgreich"?C.green:D.status==="Ausfallschicht bezahlt"?C.amber:String(D.status||"").startsWith("Ausfallschicht")?C.red:D.status==="Problem"?C.amber:D.status==="Storniert"?C.slate:C.line;
