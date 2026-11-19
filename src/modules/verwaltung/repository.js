@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js"; import { kontoFolgtPerson, einheitBeiErsterBuchung } from "./urlaubEinheit.js"; import { urlaubRegelTageAn } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : le decompte d un compte suit SON unite, pas la cle seule — cle allumee sans conversion = ce compte reste lun-ven, et le cas « ne rien faire », defavorable a la personne, devient impossible par construction (M5, gsb5 point 4). Import pose sur une ligne EXISTANTE : ce fichier est cite par numero de ligne (4122) */
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js"; import { av02BestandsschutzErneuerungAn, ERNEUERT_FELD } from "./bestandsschutzErneuerung.js"; import { uebertragJahrFeld } from "./uebertragJahr.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // AD-2 : le report garde son année · AV-02 : la marque du renouvellement sans contrôle (interrupteur AUS) · AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
+import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { zelleAufStand, zelleAufStandAn } from "./plansperreFunktion.js"; import { bettenGesperrtZaehlenAn } from "./uk11BettenGesperrt.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js"; import { av02BestandsschutzErneuerungAn, ERNEUERT_FELD } from "./bestandsschutzErneuerung.js"; import { uebertragJahrFeld } from "./uebertragJahr.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // AD-2 : le report garde son année · AV-02 : la marque du renouvellement sans contrôle (interrupteur AUS) · AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -561,7 +561,7 @@ const kv = {
 
   // ---------- Dokumenttypen (catalogue) ----------
   async dokumentTypSpeichern(typ) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();   if (zelleAufStandAn()) typ = zelleAufStand(typ, S.dokumentTypen);   // F-PLAN-01 (clé AUS) : la case Plansperre se pose sur le type ÉCRIT, pas sur celui que l'écran a rendu
     // DÉFAUT 21.08, deuxième moitié. Une catégorie déjà ENREGISTRÉE et
     // inconnue du catalogue condamnait sa fiche : toute réécriture repassait
     // par la validation, qui la refusait, et l'écran n'offre aucun moyen de
@@ -1090,7 +1090,7 @@ const kv = {
     // 04.09.2026, ronde 7 — le compte rendu porte une branche de plus (Fuhrpark) ;
     // le rendu « rien à faire » la nomme aussi, sinon il mentirait par omission.
     if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
-      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 };
+      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, ...(bettenGesperrtZaehlenAn() ? { bettenGesperrt: 0 } : {}), material: 0, glocken: 0 };   // UK-11 (clé AUS) : le compte rendu dit ses chiffres, y compris à zéro
     // 17.09.2026 (Gate Sweep ⑤) — CE RETRAIT EMPORTE UN DOSSIER ENTIER :
     // documents archivés, Nachweise, véhicules rendus, lits libérés. Sa cause
     // est un fait de la maison (un départ) et elle s'écrit : l'appelant la
@@ -1212,12 +1212,12 @@ const kv = {
         fahrgemeinschaften += (r && r.fahrten) || 0;
       } await austrittZweig(kaskade, "fahrgemeinschaft", fahrgemeinschaften);
     } catch (err) { console.warn("[verwaltung] Fahrgemeinschaft des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "fahrgemeinschaft", err); }
-    let betten = 0;
+    let betten = 0, bettenGesperrt = 0;   // UK-11 : lits gardés (mois clos)
     try {
       const { unterkunftRepository } = await import("../unterkunft/repository.js");
       if (unterkunftRepository && unterkunftRepository.mitarbeiterEntfernt) {
         const r = await unterkunftRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
-        betten = (r && r.belegungen) || 0;
+        betten = (r && r.belegungen) || 0; bettenGesperrt = (r && r.gesperrt) || 0;   // UK-11 : lits gardés (mois clos)
       } await austrittZweig(kaskade, "unterkunft", betten);
     } catch (err) { console.warn("[verwaltung] Unterkunft des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "unterkunft", err); }
     let material = 0;
@@ -1265,9 +1265,9 @@ const kv = {
       vorher: clean(mitarbeiterName) || mitarbeiterId, nachher: null,
       details: { mitarbeiterId, name: clean(mitarbeiterName) || null, ...(h3DokumenteAus ? { dokumenteNichtLesbar: true } : {}),
         archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige,
-        fahrzeuge, fahrgemeinschaften, betten, material, glocken } });
+        fahrzeuge, fahrgemeinschaften, betten, ...(bettenGesperrtZaehlenAn() ? { bettenGesperrt } : {}), material, glocken } });   // UK-11 (clé AUS)
     await austrittSchliessen(kaskade); return { ...(h3DokumenteAus ? { dokumenteNichtLesbar: true } : {}), archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge,
-      fahrgemeinschaften, betten, material, glocken };
+      fahrgemeinschaften, betten, ...(bettenGesperrtZaehlenAn() ? { bettenGesperrt } : {}), material, glocken };   // UK-11 (clé AUS)
   },
 
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant

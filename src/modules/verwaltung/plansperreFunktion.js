@@ -108,6 +108,42 @@ export function typMitStufe(typ, fn, stufe) {
   return neu;
 }
 
+/** F-PLAN-01 (reprise 19.11, audit M6 : livré au train 41, jamais posé) — interrupteur NEUF, ÉTEINT.
+ *  `read_from["verwaltung:plansperre_zelle_auf_stand_1119"] = "an"` : le magasin pose la case sur le type
+ *  ÉCRIT (zelleAufStand). AUS (absent, autre valeur, carte illisible) : exactement comme aujourd'hui.
+ *  Fiche : docs/schalter/verwaltung-plansperre-zelle-auf-stand-1119.md */
+export const ZELLE_AUF_STAND_SCHALTER = "verwaltung:plansperre_zelle_auf_stand_1119";
+export function zelleAufStandAn() {
+  try { return readFromKarte()[ZELLE_AUF_STAND_SCHALTER] === "an"; } catch { return false; }
+}
+
+/** F-PLAN-01 (audit plan 11.11) — une case se pose sur le type ÉCRIT, pas sur
+ *  celui que l'écran a rendu. Deux postes ouverts sur le même type : le second
+ *  geste rejouait les listes de son écran périmé et effaçait la case du
+ *  premier (faute n°402 refaite). Le magasin relit donc son propre type et y
+ *  pose la case nommée par `plansperreZelle`.
+ *  - `nurZelle` (l'écran PLANSPERRE — JE FUNKTION) : la case seule, rien d'autre.
+ *  - sans lui (un appelant qui envoie le type entier) : les cases du magasin
+ *    restent ; une case que l'envoi pose et que le magasin n'a pas s'ajoute.
+ *  Sans case, ou type neuf : le type tel quel. */
+export function zelleAufStand(typ, dokumentTypen) {
+  const z = typ && typ.plansperreZelle;
+  if (!z || !typ.id) return typ;
+  const alt = (Array.isArray(dokumentTypen) ? dokumentTypen : []).find((t) => t && t.id === typ.id);
+  if (!alt) return typ;
+  const zc = code(z.funktion);
+  let basis = alt;
+  if (!z.nurZelle) {
+    const codes = new Set(["voraussetzungFuerFunktionen", "fehltSperrtFuerFunktionen", "hinweisFuerFunktionen"].flatMap((f) => liste(typ, f).map(code)));
+    for (const c of codes) {
+      const s = stufeVon(typ, c);
+      if (c && c !== zc && s !== STUFE.AUS && stufeVon(basis, c) === STUFE.AUS && waehlbareStufen(basis).includes(s)) basis = typMitStufe(basis, c, s);
+    }
+  }
+  return { ...typMitStufe(basis, z.funktion, z.stufe), ...(typ.akteur !== undefined ? { akteur: typ.akteur } : {}),
+    plansperreZelle: { funktion: z.funktion, stufe: z.stufe } };
+}
+
 /** Pour la porte (`maPlanbar`) : les fonctions de `schluessel` (clés déjà
  *  normalisées) pour lesquelles l'ABSENCE de ce type bloque. AUS : []. */
 export function strengFuer(typ, schluessel) {
