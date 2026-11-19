@@ -3319,7 +3319,7 @@
    "prevu": "",
    "attendu": "planification selon le contrat : quota hebdo, tolérance +15 % avec message, au-delà avertissement ; réglage de blocage, déblocage par l Einsatzleitung pour un Mitarbeiter ; sans contrat : alerte Einsatzplaner et quota saisi par lui",
    "type": "etape",
-   "note": "13:12Z : code fait, m6/hf-vertrag-planung-1119 @7cdc112cda, 2 clés AUS, bancs 21/21 + 20/20, voisins verts. À CTRL et OUI M3 demandé (lecture vertragsWochenstunden). Limites : blocage à l écran seulement, déblocage perdu au rechargement (trace au Verlauf). Ensuite : cand, staging + migration du droit, R9 4 cas, prod, clés.",
+   "note": "13:17Z : version de migration en conflit (120000 prise par zb_team_nur_sakra) → branche -2 @cf0a19367e, migration 20261119140000. À CTRL (drro + complément), OUI M3 demandé (kjov). ASM : lot 8 de cand2 au CONFORME ; chat-avatar en lot 7.",
    "id": "HF-VERTRAG-PLANUNG-1119",
    "phase": "Nuit 19.11",
    "quoi": "HOTFIX : planifier chaque Mitarbeiter selon son contrat (Minijob…), tolérance 15 %",
