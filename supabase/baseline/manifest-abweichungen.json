@@ -1857,6 +1857,10 @@
       "koerper:lohn_zb_fremd_rest(p jsonb)",
       "trigger:app_state.trg_15zb_lohn_zb_fremd",
       "trigger:dokumente_wache_probe.probe_trg_15zb_lohn_zb_fremd"
+    ],
+    "20261119100100": [
+      "funktion:app_state_ma_buero_sicht(p_wert jsonb, p_ids text[])",
+      "koerper:app_state_ma_buero_sicht(p_wert jsonb, p_ids text[])"
     ]
   },
   "jamais": {
