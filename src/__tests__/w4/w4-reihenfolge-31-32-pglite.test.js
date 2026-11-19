@@ -54,6 +54,8 @@ NACH_32.push("20261113433300");   // P07 = D6 (ex-428600, A.mig 14.11) : greffe 
 NACH_32.push("20261113432950");   // D5 (M1.ba-22, 13.11) : 432950 redéfinit mitarbeiter_umbenennen de 418520 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261113432951");   // D5 jumeau (A.mig 14.11) : redéfinit wa_ohne_umbenennen_karte de 432950 — après, comme en Production
 NACH_32.push("20261118150");   // LOHN 18.11 (hotfix zeitbefunde) : 150000 greffe app_state_eigen_spec_von et app_state_ma_zeitbefunde_sicht (111700) — après, comme en Production ; 150100 la suit
+NACH_32.push("20261119120000");   // LOHN 19.11 (hotfix fuite Zeitbefunde) : 120000 redéfinit lohn_sakra_zb_zellen_id / lohn_sakra_zb_zellen (corps de 20261118150*, dans NACH_32) — après, comme en Production
+NACH_32.push("20261119130000");   // LOHN 19.11 (retour lohn:zb_team_nur_sakra_1119) : 130000 redéfinit les deux mêmes fonctions sur le corps de 120000 — après, comme en Production
 NACH_32.push("20261113432980");   // A7 au 41 (E7, M1.a3-sql 13.11) : trg_19 sur app_state, posé après les sondes (dans NACH_32), comme en Production ; réaligne dokumente_wache_probe
 NACH_32.push("20261113433010");   // A5 au 41 (E7 K1, M1.a3-sql 13.11) : 433010 reprend app_state_ma_sitzung de 20261103120000 (dans NACH_32) : elle la suit, comme en Production
 NACH_32.push("20261113433270");   // A14 (A.mig, train 41) : greffe le message de rechte_setzen de 433010 (dans NACH_32) — après, comme en Production
