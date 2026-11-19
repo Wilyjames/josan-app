@@ -1975,7 +1975,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "14:45Z ordre propriétaire : rattrapage complet → ASM construit hf/1125e sur 4ed30914fe (train 44, t44/t45, HF6, DIAG r311-fein bdb4 + ln-postfach 4b19), migrations en fin de chaîne, staging d'abord | 23:50Z : demandé à M3 (y8l0) la liste des 56 lots → travail/M3/T44-1-LOTS-1119.md ; les CONFORMES entrent en cand2"
+   "note": "14:45Z ordre propriétaire : rattrapage complet → ASM construit hf/1125e sur 4ed30914fe (train 44, t44/t45, HF6, DIAG r311-fein bdb4 + ln-postfach 4b19), migrations en fin de chaîne, staging d'abord | 23:50Z : demandé à M3 (y8l0) la liste des 56 lots → travail/M3/T44-1-LOTS-1119.md ; les CONFORMES entrent en cand2 | 00:14Z : RENDU M3 8bod — 51/56 déjà en prod, 3 fermés, 2 manquent (L3, KS-16), 0 prêt hors prod ; à juger par CTRL : H5, P58, VW-06, P90 mi-2, I2, passe App.jsx (C8, P38/P39, SM-04, P78), VW-04 (0yk3)."
   },
   {
    "id": "T44.2",
@@ -1990,7 +1990,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "festsatz + zf_mineurs CTRL CONFORME (qnrn) @eb5ae0c339 ; cueillette ASM ; allumage : vague paie 44 + capture Nachweis au propriétaire | 23:50Z : M3 réaffecte à M5.paiea39-r (M5 muet depuis 18.11 13:17Z)"
+   "note": "festsatz + zf_mineurs CTRL CONFORME (qnrn) @eb5ae0c339 ; cueillette ASM ; allumage : vague paie 44 + capture Nachweis au propriétaire | 23:50Z : M3 réaffecte à M5.paiea39-r (M5 muet depuis 18.11 13:17Z) | 00:14Z : M3 5tmp juge lui-même — code déjà en prod ; OUI carte lohn_nachweis_festsatz_zeile (capture AN/AUS au propriétaire avant, total identique) ; zf_mineurs NON maintenu."
   },
   {
    "id": "T44.3",
@@ -2065,7 +2065,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Cueilli sur asm/train-44 @fd99c35398 (ASM ahkg) | 23:45Z parallèle : réattribué à M6.socle-reseau"
+   "note": "Cueilli sur asm/train-44 @fd99c35398 (ASM ahkg) | 23:45Z parallèle : réattribué à M6.socle-reseau | 00:14Z : socle-reseau wv1m — déjà dans e27d61b295 (netz:app_config_wache AUS), pas de code neuf ; reste l'allumage par M6 en V3, seul et en dernier, après vérification staging (R9-APPCONFIG-WACHE.md demandé)."
   },
   {
    "id": "T44.8",
@@ -2309,7 +2309,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "retour gf:profil_v2 17:44Z sur phrase du propriétaire ; l ancienne fiche reposait sur une phrase mal comprise"
+   "note": "retour gf:profil_v2 17:44Z sur phrase du propriétaire ; l ancienne fiche reposait sur une phrase mal comprise | 00:14Z : RENDU a2-droits bujz m6/t45-gf-abteilung-1119 @aba2130b7a (clé gf:abteilung_steuerung_1119 AUS, lecture seule, menu inchangé) → CTRL 0yk3 ; voisins à relancer ; captures au propriétaire dans la fenêtre a2-droits."
   },
   {
    "id": "T45.6",
@@ -2565,7 +2565,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": " | 23:45Z parallèle : réattribué à M6.hors-ligne | 23:52:22Z : RENDU hors-ligne zkyh (f56571ef22, banc défaut figé). DÉCISION M6 : pas d'élargissement de droit sans ordre du propriétaire ; pas de migration au 44 ; banc au 44. Proposition bloc ④ (stammdaten:umbenennen_plan_server_1119) présentée au propriétaire.",
+   "note": " | 23:45Z parallèle : réattribué à M6.hors-ligne | 23:52:22Z : RENDU hors-ligne zkyh (f56571ef22, banc défaut figé). DÉCISION M6 : pas d'élargissement de droit sans ordre du propriétaire ; pas de migration au 44 ; banc au 44. Proposition bloc ④ (stammdaten:umbenennen_plan_server_1119) présentée au propriétaire. | 00:14Z : RENDU M6.hors-ligne zkyh (f56571ef22, défaut figé it.fails). Décision M6 4jrj : NON au droit élargi sans ordre écrit ; f56571ef22 au train 44 ; piste = clé client stammdaten:umbenennen_plan_nachziehen après R9 (R9-UMBENENNEN-PLAN.md demandé).",
    "id": "DETTE-P90-RPC",
    "phase": "Nuit 17.11",
    "quoi": "R9 P90 échec : renommage MA en équipe (RPC mitarbeiter_umbenennen, md5 f554d280 identique staging/prod) ne renomme pas la cellule plan:week, wa_ohne ne suit pas, state:wa copié non déplacé ; défaut déjà en prod, pas une régression hf/1129 ; DIAG diagnostique et corrige en 1129c/d avec banc",
@@ -2963,7 +2963,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "OUI M3 SUSPENDU (k434) : R-x5 à refaire selon M3.paie shjg point 3 (conversion comme la paie, deux côtés, plus d'exception « deux illisibles »), APRÈS J18-ZB-SCHREIBEN-HF. Prod lue 22:39Z : 9 en vigueur, 0 illisible. Avant allumage : R9 (brut/versé, AZK, krankKetten, avertissement), carte, garde cf82 AN d'abord. La POSE prod vient après J18-MZ-PROD (le développement non). | 23:06Z : shjg en 92d9be5c43 (160000 md5 cf0c6220049a, banc 9/9) ; voisins + p015 à rejouer, RENDU à envoyer. c560 : OUI M3 (8knc, myx7). | 23:49:09Z : RENDU LOHN 644dc2c895 (160000 cf0c6220049a, bancs 17/17, voisins 4036/4039, seul rouge audit-knopf hérité) → CTRL, M3.paie, M3.",
+   "note": "OUI M3 SUSPENDU (k434) : R-x5 à refaire selon M3.paie shjg point 3 (conversion comme la paie, deux côtés, plus d'exception « deux illisibles »), APRÈS J18-ZB-SCHREIBEN-HF. Prod lue 22:39Z : 9 en vigueur, 0 illisible. Avant allumage : R9 (brut/versé, AZK, krankKetten, avertissement), carte, garde cf82 AN d'abord. La POSE prod vient après J18-MZ-PROD (le développement non). | 23:06Z : shjg en 92d9be5c43 (160000 md5 cf0c6220049a, banc 9/9) ; voisins + p015 à rejouer, RENDU à envoyer. c560 : OUI M3 (8knc, myx7). | 23:49:09Z : RENDU LOHN 644dc2c895 (160000 cf0c6220049a, bancs 17/17, voisins 4036/4039, seul rouge audit-knopf hérité) → CTRL, M3.paie, M3. | 00:14Z : 160000 @644dc2c895 BLOQUE M3.paie 7gno (valeur non vide sans forme = texte trié par la paie, 5 cas), M3 nki6 d'accord ; règle texte collate C relayée à LOHN (après 150400).",
    "id": "J18-ANTRAEGE",
    "phase": "Journée 18.11",
    "quoi": "LOHN train suivant (m6/lohn-zug-naechster-1118, tête 6e56646971) : garde serveur state:antraege (160000, clé lohn:monat_zu_antraege_1118) + ordre Bestätigung (clé bestaetigung:erfassen_nach_conf2_1118)",
