@@ -313,9 +313,9 @@ export const rueckmeldungErfassen = befehlDefinieren("rueckmeldungErfassen", {
   // `rueckwirkendFehler` — « nach Schichtende kann nur der Einsatzleiter
   // nachtragen » —, un refus qui ne parlait plus du droit qu'il avait. Une
   // règle recopiée est une règle qui se contredira : on lit la matrice.
-  schreiben: ({ week, rueckmeldung, drole, schreibRechte = null }) =>
+  schreiben: ({ week, rueckmeldung, drole, schreibRechte = null, nachConf2 = false }) =>
     rueckRepository.erfassen(rueckmeldung, {
-      week, istEinsatzleiter: darfSchreiben("bestaetigung", drole, schreibRechte) }),
+      week, istEinsatzleiter: darfSchreiben("bestaetigung", drole, schreibRechte), ...(nachConf2 ? { nachConf2: true } : {}) }),   // LOHN 18.11 ticket M3 (b) : `nachConf2` vient de la saisie de l'écran (UnbestaetigtBoard.erfasse)
 
   auswirkungen: OHNE("rien n'est appliqué à l'erfassen — c'est tout le sens de la file de validation"),
   // 03.09 (midi) : le repository ecrit desormais la ligne whatsapp_rueckmeldung_erfasst.
