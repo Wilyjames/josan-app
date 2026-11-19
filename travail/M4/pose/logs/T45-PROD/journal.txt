@@ -6,3 +6,5 @@ PROD : npm run deploy 03:29:10Z → 03:29:51Z rc=0, version Cloudflare aebe903c.
 Carte read_from avant/après : 991 ab9c33cb02ed, cmp IDENTIQUE. Accueil prod 390/1280 : 0 erreur JS, 0 http>=400, 0 débordement.
 Clés neuves (AUS) : kraftstoff:tag_absage_grund_1119, ma:profil_pw_hinweis_1119, perf:sicherung_nur_kopf_1119 → R9 une par une.
 +5 03:35:08Z : index-BB0MMcpk.js ; accueil méd 0,174 s ; bundle méd 0,218 s ; err24 0 ; porte MA 58 411 o / ≈ 72 ms ; carte 991 ab9c tenue.
+CLÉ ma:profil_pw_hinweis_1119 = "an" : UPDATE 03:38:00.092Z ; 991 ab9c → 992 fe674f8b6426 = attendu, CMP IDENTIQUE ; err24 0. R9 staging K45A PASS ×3 (03:34Z).
+CLÉ kraftstoff:tag_absage_grund_1119 = "an" : UPDATE 03:39:00.092Z ; 992 fe67 → 993 d78956af9e46 = attendu, CMP IDENTIQUE ; err24 0 ; app_state_schalter_an côté serveur = true. R9 staging K45B PASS ×3 (03:37Z).
