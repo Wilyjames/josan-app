@@ -48,10 +48,10 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   "state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung",
   // doku-mineurs D-3 07.11.2026 — l'archive de la Dokumentation sans les entrées avec montants (20261107115200)
   "state:dokumentationen"]);
-import { basisMerken, basisNehmen, basisGeschrieben, eigenZeileNachfassen } from "./kvEigenZeile.js"; import { eigenEintragRuf, eigenEintragRefus } from "./kvEigenEintrag.js";   // SANS COLLISION 1 (10.11.2026) · LOT B (11.11.2026)
+import { basisMerken, basisNehmen, basisGeschrieben, eigenZeileNachfassen } from "./kvEigenZeile.js"; import { buerotageAnzeigeAn, BUERO_KEY } from "./buerotageAnzeige.js"; import { eigenEintragRuf, eigenEintragRefus } from "./kvEigenEintrag.js";   // SANS COLLISION 1 (10.11.2026) · LOT B (11.11.2026)
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 export const eigenSchluessel = (key) => { const g = grund(key);
-  return EIGEN_SCHLUESSEL.some((k) => (k.endsWith("*") ? g.startsWith(k.slice(0, -1)) : g === k)); };
+  return EIGEN_SCHLUESSEL.some((k) => (k.endsWith("*") ? g.startsWith(k.slice(0, -1)) : g === k)) || (g === BUERO_KEY && buerotageAnzeigeAn()); };   // T45.3 P60 (b) : state:buero (part « ma », 20261119100100) lu en part SEULEMENT sous ma:buerotage_anzeige AN ; AUS = la lecture d'aujourd'hui
 
 const OHNE_RPC = (error, status) => !!error && (error.code === "PGRST202" || error.code === "42883" || status === 404);
 /** Das Bündel war dem Server zu schwer (statement timeout, 5xx) : stückeln statt aufgeben. */

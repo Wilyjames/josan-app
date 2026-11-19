@@ -34,7 +34,7 @@ import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung
 import { stundenkontoSoll } from "../../lohn/vertragsWochen.js";
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
 import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
-import { zeitMeldungAn } from "../../zeitMeldung/logic.js"; import { NachmeldenForm, ReklamierenForm, MeineMeldungen } from "../../zeitMeldung/ZeitMeldung.jsx";   // T05 (12.11, M1.ba-13) : Tag nachmelden / Reklamieren, derrière read_from["zeit:nachmeldung_reklamation"]
+import { buerotageAnzeigeAn } from "../../../lib/buerotageAnzeige.js"; import { eigeneBueroTage } from "../../verwaltung/bueroTageEigene.js";   /* T45.3 P60 (b) : ses Bürotage confirmés, sous ma:buerotage_anzeige AUS */ import { zeitMeldungAn } from "../../zeitMeldung/logic.js"; import { NachmeldenForm, ReklamierenForm, MeineMeldungen } from "../../zeitMeldung/ZeitMeldung.jsx";   // T05 (12.11, M1.ba-13) : Tag nachmelden / Reklamieren, derrière read_from["zeit:nachmeldung_reklamation"]
 import "../urlaubBlatt.css";   // 2c (n°7) : la feuille palette de « Urlaub beantragen » (AntragModal typ=urlaub, App.jsx)
 
 /** Was die Maquette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
@@ -305,6 +305,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
             <small>{tt("Sobald du eingeplant bist, stehen hier deine Stunden je Woche und jeder Einsatz — so, wie die Lohnabrechnung sie zählt.")}</small></span>
         </section>
   );
+  const bueroAn = buerotageAnzeigeAn(); const bueroTage = bueroAn ? eigeneBueroTage({ buero: bueroU, maId: ma && ma.id }) : [];   /* T45.3 P60 (b) : AN seulement — date seule, ses jours confirmés (QCM W1I.3) */
+  const buerotage = bueroAn ? <div className="mx-q-buero" data-anker="ma-stunden-buerotage"><div className="mx-sec-h"><h3>{tt("Bestätigte Bürotage")}</h3></div><div className="mx-ul">{bueroTage.length ? bueroTage.map((t) => <div key={t} className="mx-ur"><span>{t.slice(8, 10)}.{t.slice(5, 7)}.{t.slice(0, 4)}</span><b>{tt("Büro")}</b></div>) : <p className="mx-hint2">{tt("Noch keine bestätigten Bürotage.")}</p>}<p className="mx-hint2">{tt("Nur deine eigenen, nur das Datum. Ein bestätigter Bürotag zählt im Urlaubskonto wie bei der Verwaltung.")}</p></div></div> : null;
   const urlaub = (
         <section className="mx-card">
           <div className="mx-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
@@ -322,7 +324,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
             {onUrlaub && <button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick={onUrlaub}>{SONNE}{tt("Urlaub beantragen")}</button>}
             {meldungAn && <button className="mx-btn line full" data-anker="ma-stunden-nachmelden-knopf" onClick={() => setMeldung({ typ: "nachmelden" })}>{KAL}{tt("Tag nachmelden")}</button>}
           </div>
-          {meldungAn && <MeineMeldungen antraege={meineA} name={name} />}
+          {meldungAn && <MeineMeldungen antraege={meineA} name={name} />}{buerotage}
         </section>
   );
   return (
