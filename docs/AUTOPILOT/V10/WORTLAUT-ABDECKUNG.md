@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-19 01:35.
+Compile le 2026-11-19 03:05.
 
 ## Le compte
 
@@ -463,7 +463,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 308 | CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA | code+dossier | — | 6 | REPRISE-ET-FENETRES-2026-10-01 |
 | 309 | LE QUALITÄTSMANAGER LIT LE LOHN, SANS L'ÉCRIRE, POUR POUVOIR | code+dossier | — | 3 | REPRISE-ET-FENETRES-2026-10-01 |
 | 310 | LA SEITEN-ABDECKUNG REND 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG | code+dossier | — | 21 | REPRISE-ET-FENETRES-2026-10-01 |
-| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | code+dossier | — | 49 | REPRISE-ET-FENETRES-2026-10-01 |
+| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | code+dossier | — | 50 | REPRISE-ET-FENETRES-2026-10-01 |
 | 312 | SEUL CELUI QUI A REÇU OU SIGNÉ LE DOCUMENT LE REND AU MANAGER. La | code+dossier | — | 3 | REPRISE-ET-FENETRES-2026-10-01 |
 | 313 | CE QUE L'ÉCRAN DIT D'UN CHAMP SUIT LA VORLAGE DU CHANTIER, ET UN | code+dossier | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
 | 314 | LES TROIS VORLAGEN SONT LA LOI DU LEISTUNGSNACHWEIS, ET LE SYSTÈME | code+dossier | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
