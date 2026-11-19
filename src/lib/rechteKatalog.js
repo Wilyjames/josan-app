@@ -85,6 +85,9 @@ export const SONDERRECHTE = Object.freeze([
   { recht: "sonder.vollzugriff", gruppe: "Rechte", label: "Voller Zugriff (Administrator-Ebene)",
     erklaerung: "Sieht und bedient die Administrator-Funktionen der Oberfläche (Zugänge, Hausstandard, Sicherungen).",
     standard: ["master", "chefin"] },
+  { recht: "sonder.gf_abteilung_steuerung", gruppe: "Rechte", label: "Steuerung je Abteilung (Geschäftsführung)",
+    erklaerung: "Sieht oben in jedem Menü einer Abteilung (außer Disposition und Kommunikation) deren Lage, Aufgaben, Ziele und Berichte. Nur lesen. Wirkt erst mit dem Schalter gf:abteilung_steuerung_1119.",
+    standard: ["chefin"] },   // T45.5 (19.11.2026) : droit NEUF, sans migration — tant que le serveur ne le connaît pas, rechtOderStandard retombe sur ce standard
   { recht: "sonder.verdienst_je_person", gruppe: "Lohn", label: "Verdienst € je Person sehen",
     erklaerung: "Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.",
     standard: LOHN_JE_PERSON },

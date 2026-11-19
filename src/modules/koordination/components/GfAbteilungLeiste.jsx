@@ -15,7 +15,7 @@ import { useGfZahlen } from "./GfCockpit.jsx";
 import { gfAbteilungsKontrolle, NICHT_GEMESSEN } from "../gfKontrolle.js";
 import { istUeberfaellig } from "../logic.js";
 import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
-import { gfSteuerungZiel, gfAbteilungWerkzeuge, gfAbteilungSteuerungAn } from "../gfAbteilungSteuerung.js";
+import { gfSteuerungZiel, gfAbteilungWerkzeuge, gfAbteilungSteuerungAn, GF_STEUERUNG_NK_GRUPPE } from "../gfAbteilungSteuerung.js";
 
 const AMPEL_IC = { rot: "🔴", gelb: "🟡", gruen: "🟢", "": "⚪" };
 const AMPEL_KLASSE = { rot: "rot", gelb: "orange", gruen: "gruen", "": "" };
@@ -53,11 +53,11 @@ export function GfAbteilungLeisteSicht({ w, gruppe = "", oeffne = () => {}, istE
   );
 }
 
-function GfAbteilungLeisteInnen({ ziel, data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg, ist, befund = null,
+function GfAbteilungLeisteInnen({ ziel, drole, data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg, ist, befund = null,
   goto = () => {}, istErreichbar = () => true }) {
-  const ko = useKoordination({ drole: "chefin", akteur: "chefin" });
+  const ko = useKoordination({ drole, akteur: drole });
   const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis, rechnreg, ist, befund });
-  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste(), enabled: ziel.rolle === "qm" });
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste(), enabled: ziel.gruppe === GF_STEUERUNG_NK_GRUPPE });
   const w = useMemo(() => {
     const nk = nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() });
     const zusatz = {

@@ -28,13 +28,18 @@
 import { schalterAn } from "../../data/backendFlag.js";
 import { abteilungsAmpel, AMPEL_TEXT, NICHT_GEMESSEN } from "./gfKontrolle.js";
 import { istUeberfaellig, berichtStatus } from "./logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 
 export const GF_ABTEILUNG_SCHALTER = "gf:abteilung_steuerung_1119";
 /** "an" seul allume ; absent ou autre valeur : AUS. */
 export const gfAbteilungSteuerungAn = () => { try { return schalterAn(GF_ABTEILUNG_SCHALTER) === true; } catch { return false; } };
 
-/** Le profil qui reçoit les outils : la Geschäftsführung. */
-export const GF_STEUERUNG_PROFIL = "chefin";
+/** Qui reçoit les outils : un DROIT de role_permissions (catalogue : sonder.gf_abteilung_steuerung,
+ *  standard la Geschäftsführung), pas un nom de rôle (Rechte-Regel ③, banc rollen-inventar-wache). */
+export const GF_STEUERUNG_RECHT = "sonder.gf_abteilung_steuerung";
+export const darfGfSteuerung = (drole) => rechtOderStandard("sonder.gf_abteilung_steuerung", String(drole == null ? "" : drole), ["chefin"]);
+/** Le groupe dont l écran lit en plus les Nichtkonformitäten (tuile QM). */
+export const GF_STEUERUNG_NK_GRUPPE = "QUALITÄT";
 
 /** Groupe de menu (NAVG) → Abteilung (rolle des tuiles du Zahlen-Cockpit). */
 export const GF_STEUERUNG_GRUPPEN = Object.freeze({
@@ -68,7 +73,7 @@ export function gruppeVon(view, nav) {
 /** L'Abteilung à piloter pour (profil, vue) — null quand rien ne doit se monter :
  *  AUS, autre profil que la GF, vue hors menu, groupe sans Abteilung, Disposition, Kommunikation. */
 export function gfSteuerungZiel(drole, view, nav, an = gfAbteilungSteuerungAn) {
-  if (drole !== GF_STEUERUNG_PROFIL) return null;
+  if (!darfGfSteuerung(drole)) return null;
   if (an() !== true) return null;
   const gruppe = gruppeVon(view, nav);
   if (!gruppe || GF_STEUERUNG_OHNE.includes(gruppe)) return null;

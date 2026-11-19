@@ -2,14 +2,14 @@
 
 19.11.2026, M6.a2-droits. Branche m6/t45-gf-abteilung-1119, base e27d61b295.
 Besoin (propriétaire, 16.11 ~17:44Z, DECISIONS-PROPRIETAIRE l.1290) : chaque menu de la Geschäftsführung donne des outils de pilotage **par Abteilung**, pour toutes les Abteilungen sauf **Disposition** et **Kommunikation** — **sans retirer les menus**.
-Aucune migration, aucune écriture, aucun droit touché, aucune entrée de menu ajoutée ou retirée. Lecteur : `gfAbteilungSteuerungAn()` (src/modules/koordination/gfAbteilungSteuerung.js, via `schalterAn`), valeur **"an"** ; absent ou toute autre valeur = AUS.
+Aucune migration, aucune écriture, un seul droit NEUF au catalogue (`sonder.gf_abteilung_steuerung`, standard chefin, aucun droit existant touché), aucune entrée de menu ajoutée ou retirée. Lecteur : `gfAbteilungSteuerungAn()` (src/modules/koordination/gfAbteilungSteuerung.js, via `schalterAn`), valeur **"an"** ; absent ou toute autre valeur = AUS.
 Les clés gf:profil_v2, gf:kachel_nicht_gemessen, gf:cockpit_periode (interdites le 16.11 17:46Z) ne sont ni lues ni réutilisées.
 État : **AUS partout** (aucune entrée). Banc : `src/modules/koordination/__tests__/t45-5-gf-abteilung-steuerung.test.jsx`.
 
 ## AUS (défaut)
 `<GfAbteilungLeiste>` (App.jsx, même ligne que `<DispoTeamLeiste>`) rend `null` avant tout hook de lecture : aucun écran, aucune requête de plus. Le menu est celui d'aujourd'hui (empreinte du bloc NAVG épinglée dans le banc).
 
-## EIN (`"an"`), profil chefin seulement
+## EIN (`"an"`), pour qui porte le droit `sonder.gf_abteilung_steuerung` (catalogue, standard chefin ; droit NEUF sans migration : tant que le serveur ne le connaît pas, `rechtOderStandard` retombe sur ce standard)
 En tête de chaque écran d'un groupe de menu d'Abteilung, une « Steuerung — <Abteilung> » :
 - **Lage** : Ampel, chiffre principal, métriques et alarmes ⚠ — la tuile du Zahlen-Cockpit (`gfAbteilungsKontrolle`, mêmes calculs) ;
 - **Aufgaben** de l'Abteilung : offen / überfällig / blockiert ;

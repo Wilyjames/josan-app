@@ -10,8 +10,9 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   GF_ABTEILUNG_SCHALTER, GF_STEUERUNG_GRUPPEN, GF_STEUERUNG_OHNE, gfSteuerungZiel, gruppeVon,
-  gfAbteilungWerkzeuge, gfAbteilungSteuerungAn,
+  gfAbteilungWerkzeuge, gfAbteilungSteuerungAn, GF_STEUERUNG_RECHT, darfGfSteuerung,
 } from "../gfAbteilungSteuerung.js";
+import { rechteKatalog } from "../../../lib/rechteKatalog.js";
 import GfAbteilungLeiste, { GfAbteilungLeisteSicht } from "../components/GfAbteilungLeiste.jsx";
 import { gfAbteilungsKontrolle, NICHT_GEMESSEN } from "../gfKontrolle.js";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
@@ -145,6 +146,23 @@ describe("T45.5 · les outils d'une Abteilung (pur)", () => {
     expect(html).toContain("Lohnbuchhaltung");
     expect(html).toContain('data-ziel="todosall"');
     expect(html).not.toContain('data-ziel="berichte"');
+  });
+});
+
+describe("T45.5 · qui reçoit les outils : un DROIT, pas un nom de rôle", () => {
+  it("sonder.gf_abteilung_steuerung est au catalogue, standard la Geschäftsführung", () => {
+    const e = rechteKatalog().find((x) => x.recht === GF_STEUERUNG_RECHT);
+    expect(e && e.standard).toEqual(["chefin"]);
+  });
+  it("sans table lue : le standard du catalogue (comportement du premier rendu inchangé)", () => {
+    expect(darfGfSteuerung("chefin")).toBe(true);
+    for (const p of PROFILE.filter((x) => x !== "chefin")) expect(darfGfSteuerung(p), p).toBe(false);
+  });
+  it("le code ne compare plus de nom de rôle (rollen-inventar-wache)", () => {
+    for (const f of ["../gfAbteilungSteuerung.js", "../components/GfAbteilungLeiste.jsx"]) {
+      const src = readFileSync(new URL(f, import.meta.url), "utf8");
+      expect(src).not.toMatch(/GF_STEUERUNG_PROFIL|\.rolle === "qm"|drole: "chefin"/);
+    }
   });
 });
 
