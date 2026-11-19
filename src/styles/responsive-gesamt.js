@@ -1,7 +1,7 @@
 // ============================================================
 //  27.10.2026 · R3.1.1 — DIE CSS-/RESPONSIVE-KORREKTUR DER GANZEN APP.
 //
-//  Auftrag des Inhabers (Wilfrid), wörtlich : « il faut d'urgence une
+//  Auftrag des Inhabers (Proprietaire), wörtlich : « il faut d'urgence une
 //  correction css de toute l'application … que tout soit responsive, adapté
 //  à tout écran, et même mobile ». Dazu zwei Screenshots bei 2000 px Breite :
 //  Kosten-Inventar (Spalten nicht in der Flucht) und das Cockpit (« alles
