@@ -1,0 +1,8 @@
+Preuve lohn:gilt_case_nach_plan_1119 AN = AUS (condition M3 f41a / sdi6) — M6, 03:13:46Z (date -u), lecture seule prod, calcul en mémoire, aucun nom ni montant.
+Méthode : code t44-cand2 75a4d8874e (istGilt.js = prod) ; carte read_from prod chargée ; statusMapMitAbrechnung (SEUL lecteur de la clé) calculée AN et AUS sur state:zeitbefunde (826 entrées) et les 19 plan:week:* (unpackWeek).
+1. Entrées avec décompte (korrekturen non vides / abrechnung minuten entier) : 0 sur 826.
+2. Cases confirmées par décompte : AUS 0, AN 0 ; seulement AN 0, seulement AUS 0 → empreinte identique sur TOUS les mois → brut/versé AN = AUS à l'identique (la clé n'a aucun autre lecteur).
+3. Chiffre « ort déplacé » (duez) : ort pointe sur la personne 724 ; sur une AUTRE personne 29 ; sur une case vide 73 ; semaine absente 0. Personnes dont l'ort pointe ailleurs : 14.
+   Sous AN ces 29 entrées seront trouvées par le plan ; sous AUS, un futur décompte sur l'une d'elles confirmerait la case d'un collègue. Aujourd'hui, personnes dont la confirmation bouge : 0 (aucun décompte).
+Décision M6 : la clé RESTE AN (aucune différence aujourd'hui ; AN protège les 29 entrées au premier décompte).
+Scripts (scratchpad M6, hors dépôt) : gilt-case-diff.mjs, gilt-ort.mjs.
