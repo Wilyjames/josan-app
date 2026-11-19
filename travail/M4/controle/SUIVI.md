@@ -3023,3 +3023,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 19:52Z · T45.5-2 @f71cf077e0 — CONFORME code (motifs 02:41Z levés : graine W4 en migration 191000, droit caché sous AUS ; rechte/w4/t36/m02 verts) ; ⑬ à régénérer par chaîne cand4 ; DROIT NEUF : ordre écrit propriétaire requis avant pose 191000 (non trouvé au bus).
 
 ## 20:03Z · cand3b @f406d4fdea EN PROD ~19:58Z : CyImPxx5 = build CTRL rttp ; 142000 posée 19:58:33Z + registre 1068/max 142000 ; carte K28 a9c39bd868a1 tenue ; vitesse 0.153/0.213 s. Conditions e3cf 1-2 tenues (err24 +5 : non écrit au journal à 20:03Z, à confirmer). Clés AN attendues : 27c37fe73aff → 628f9d6b7be9 → 08dc2addbb60 → 4f234a3e5792. M3 h9vm : 191000 hors prod sans ordre écrit propriétaire.
+
+## 20:58Z · cmp cand3b clés : schutz 27c37fe73aff, vertrag 628f9d6b7be9, tag 1404f0f21e1c IDENTIQUES ; sperre attendue 1017 4f234a3e5792
+## 20:58Z · ÉCART CTRL n°5 : fumc (T45.5-2) laissait 3 lignes nommant les clés GF refusées (ASM pewd). RÈGLE : grep clés refusées sur lignes ajoutées + messages, sans exception.
+## 20:58Z · T45.5-3 @f327a46af3 — CONFORME code (0 nom refusé ; 4172 verts) ; 191000 hors prod sans ordre propriétaire
+## 20:58Z · hf-homonym-lesen @36f5b3216a — CONFORME code (AUS identique lu lecteur par lecteur ; 7163+5594+5320 verts, 1 hérité ; contre-épreuve 8 rouges) ; rallumage après lot serveur + cache namensIndex + OUI M3
