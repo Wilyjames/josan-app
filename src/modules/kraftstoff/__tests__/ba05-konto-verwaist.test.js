@@ -26,7 +26,8 @@ describe("saldenListe · compte orphelin", () => {
   it("l'écran passe mitarbeiter et montre la puce", () => {
     const v = fs.readFileSync(new URL("../components/LeitstandBelege.jsx", import.meta.url), "utf8");
     const k = fs.readFileSync(new URL("../components/KraftstoffLeitstand.jsx", import.meta.url), "utf8");
-    expect(v).toMatch(/saldenListe\(\{ \.\.\.lt, mitarbeiter \}\)/);
+    expect(v).toMatch(/\{ \.\.\.lt, mitarbeiter \}/);   // reprise 19.11 : derrière la clé AUS…
+    expect(v).toContain("kraftstoff:konto_verwaist_1119");   // …kraftstoff:konto_verwaist_1119 (AUS = saldenListe(lt), comme avant)
     expect(v).toMatch(/s\.verwaist && /);
     expect(k).toMatch(/<LeitstandBelege lt=\{lt\}[^>]*mitarbeiter=\{mitarbeiter\}/);
   });

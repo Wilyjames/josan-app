@@ -13,6 +13,8 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 
 let SCHALTER = {};
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => SCHALTER[k] === "an" }));
+// reprise 19.11 : en prod, unterkunft/logic.js lit la clé par lib/schalterKarte.js — on la sert aussi par là
+vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => SCHALTER[k] === "an" }));
 
 import fs from "node:fs";
 import { leerstandStatistikAbweichung, leerstandEineRegelAn,
