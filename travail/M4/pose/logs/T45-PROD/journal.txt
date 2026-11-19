@@ -1,0 +1,7 @@
+T45-PROD — code du train 45 en production (M6, autorisation propriétaire).
+Candidate : asm/t45-cand3 e040a4c9f2 (sur prod t44-cand2 75a4d8874e) — CTRL CONFORME 9khk 03:28Z.
+Migrations 20261119100100 (303558e2ccc3) et 20261119100900 (c85b3384aa79) posées avant (LOT45M, 03:05Z).
+Staging : 03:22:54Z index-BB0MMcpk.js ; R9 contre T44K1-AN : admin 1280 PASS (77/77), admin 390 PASS (107/107), MA 390 PASS.
+PROD : npm run deploy 03:29:10Z → 03:29:51Z rc=0, version Cloudflare aebe903c. Index servi : index-BB0MMcpk.js ×3 (= staging).
+Carte read_from avant/après : 991 ab9c33cb02ed, cmp IDENTIQUE. Accueil prod 390/1280 : 0 erreur JS, 0 http>=400, 0 débordement.
+Clés neuves (AUS) : kraftstoff:tag_absage_grund_1119, ma:profil_pw_hinweis_1119, perf:sicherung_nur_kopf_1119 → R9 une par une.
