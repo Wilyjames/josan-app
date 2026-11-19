@@ -1,0 +1,209 @@
+m2/noms-v3-1112	2	3289	2026-11-12 noms v3 : gate-sweep.json et lauf4/kontrollen.mjs gardent leur texte (sources des fichier
+m2/p-dispo-c-1111	9	2452	2026-11-11 p-dispo-c 1 : pilote commun des sondes de collision (plusieurs contextes, relais temps r�
+m2/p-dispo-c-1112	1	2433	2026-11-12 dispo-c : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que
+m3/css-balayage-1111	29	1555	2026-11-12 m3-css: porte/masquer, le motif téléphone ne prend plus les décimales d'une couleur co
+m2/p-ma-l-1112	1	1266	2026-11-12 ma-l : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m2
+m5/t42-p50-p52-1114	8	1116	2026-11-14 P50 E4 : maKleeSicher = forme exacte de uid() — vert 16/16
+m3/audit-admin-1111	12	843	2026-11-12 m3-audit-admin: WIP 12 voiles — 5 ouverts, 7 en echec (ancre hors DOM au chargement), c
+m1/ba-20-t48-v2-1113	2	827	2026-11-13 T48 v2 : revert du revert 933279faf5 — le wagon T48 (Bautagebuch, migration 20261112418
+m3/audit-dispo-1111	4	774	2026-11-12 audit-dispo : cible<44 relue au plancher de la souris (outils @ff64088383)
+claude/ma-design-3	2	728	2026-11-08 MA-DESIGN-3 · Material (Mitarbeiter) à l'identique de la maquette
+m2/p-tl-l-1111	7	719	2026-11-11 p-tl-l 2 : sonde écran par écran (volets, en-tête, repères, préchargement à part) e
+m2/p-dispo-l-1111	6	689	2026-11-12 dispo-l : sondes navigateur lancées par VITEST seulement (règle A …dvpj §1) — chaq
+m2/p-tl-l-1112	1	680	2026-11-12 tl-l : branche refaite PROPRE (ordre A …rt1k) — même contenu que m2/p-tl-l-1111 @49c
+m2/p-dispo-l-1112	1	675	2026-11-12 dispo-l : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que
+m2/p-ma-l-1111	4	675	2026-11-11 p-ma-l 3 : jeu gonflé local (86 MA, 2 ans, inventé) pour les sondes — avenant 2 de la
+m2/p-gf-f-1111	9	662	2026-11-11 gf-f : bancs rouges PR-gf-f-01 (champs < 16 px au téléphone), 02 (boutons de période b
+m2/p-gf-f-1112	1	640	2026-11-12 gf-f : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m2
+m2/p-off-l-1111	9	622	2026-11-12 off-l : sondes navigateur lancées par VITEST seulement (règle A …dvpj §1) — chaque
+m2/p-lohn-l-1111	6	621	2026-11-11 profils lohn-l : sonde de l'écran Lohn geste par geste (mois plein inventé), sonde serv
+m2/p-off-l-1112	1	607	2026-11-12 off-l : branche refaite PROPRE (ordre A …rt1k) — même contenu que m2/p-off-l-1111 @4
+m2/p-lohn-l-1112	1	605	2026-11-12 lohn-l : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que 
+m2/p-gf-c-1111	7	590	2026-11-11 gf-c 6 : passage 2 — C1 à C6 tranchés (3 fautes, 3 écartés), dédoublonnage des rev
+a/file-1111	13	584	2026-11-11 A.file : tete 31 d99c9d312f — huit sorties de plus relevees (s-komm, s-index, rev-notif
+m2/p-verw-l-1111	7	581	2026-11-11 verw-l : PR-verw-l-05 (Material : mouvements reparcourus pour chaque position ouverte) ba
+m2/p-gf-c-1112	1	572	2026-11-12 gf-c : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m2
+m2/hotfix-team-css-1111	15	569	2026-11-11 HOTFIX-TEAM-CSS-6 : au téléphone, des cibles de Team sous la règle du doigt — patch 
+m2/p-verw-l-1112	1	566	2026-11-12 verw-l : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que 
+m2/p-tl-c-1111	9	542	2026-11-11 p-tl-c : sonde Durchführung (double tap, deux utilisateurs, réponse lente/perdue, hors 
+a/video-ma-1111	1	541	2026-11-11 Vidéo MA : scripts de capture et de montage, légendes, défauts vus
+m2/p-tl-c-1112	1	536	2026-11-12 tl-c : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m2
+m2/p-verw-f-1111	5	518	2026-11-11 p-verw-f 1 : outils locaux (monde de banc, sonde CSS) et tour d'ouverture 3 rôles × 3 t
+m2/p-verw-f-1112	1	517	2026-11-12 verw-f : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que 
+m2/chef-profils-2-1111	14	503	2026-11-11 chef-profils : script de rejeu par branche et liste des adresses (sortis du scratchpad)
+m2/p-off-f-1111	6	501	2026-11-11 off-f 2 : bancs rouges PR-off-f-02 (bandeau Kein Netz sans réserve d'encoche), 03 (Neu l
+m2/chef-profils-2-1112	1	500	2026-11-12 chef-profils-2 : branche d'outils refaite PROPRE (ordre A …rt1k, M2 09:43Z) — même c
+m4/t42-sql-b14-1114	2	498	2026-11-14 t42 E3 (433660, 433670) : ZEILE-C Blob aus inerte (marque kv_blob_aus vide, propriétaire
+m2/p-off-f-1112	1	496	2026-11-12 off-f : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m
+m2/p-gf-l-1112	1	484	2026-11-12 gf-l : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m2
+m2/p-dispo-f-1111	3	429	2026-11-12 dispo-f : harnais navigateur sans executablePath (headless-shell), services de fond coup�
+m2/p-dispo-f-1112	1	417	2026-11-12 dispo-f : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que
+m2/p-ma-f-1112	1	373	2026-11-12 ma-f : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m2
+a/l-perf-1111	7	368	2026-11-11 WIP l-perf : script de mesure du démarrage (scripts/l-perf, neuf) et mesures « avant »
+m2/p-gf-l-1111	7	365	2026-11-11 profils-1111 gf-l : RAPPORT partiel, générateur de tableau
+m2/p-off-c-1111	5	361	2026-11-11 off-c : sonde des collisions de rejeu (double clic, réponse coupée, deux onglets, onlin
+m2/p-off-c-1112	1	357	2026-11-12 off-c : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m
+a/u-app3-fzteam-1112	4	327	2026-11-12 fzteam voie (b) (M2 14:36Z) : RPC team_fahrzeuge_lesen dans 20261112431250 (SECURITY DEFI
+m2/s-wagons37b-1113	8	326	2026-11-13 train37 : REVERT DÉCLARÉ du patch T40 v2 (584d72310f) — 2 rouges neufs, verts sur ee1
+m1/garder-rt-1111	1	312	2026-11-13 preuves (M2 …dtdd, ordre M1 00:41Z) : garder-rt de l'incident navigateur du 11.11 (M1.b
+a/t18-1112	2	306	2026-11-12 T18 : sauvegarde quotidienne (cron), copie chiffrée hors base, restauration prouvée sur
+m2/p-tl-f-1111	4	305	2026-11-11 profil Teamleiter axe F 1 : harnais local, tour des 36 écrans aux 3 tailles, 3 fautes CS
+m1/ba-18-t03-v2-1113	2	304	2026-11-13 Revert "train37 : revert -m 1 2cf9812d79 (wagon T03 v2 m1/ba-18-t03-v2-1113 : lauf4/banc-
+m2/p-tl-f-1112	1	303	2026-11-12 tl-f : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m2
+m2/p-lohn-c-1111	6	302	2026-11-11 profil lohn axe C : PR-lohn-c-01 (refus trompeur, Vorschuss déjà coupé) et PR-lohn-c-0
+m2/p-lohn-c-1112	1	294	2026-11-12 lohn-c : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que 
+a/juge-nav-1111	4	288	2026-11-11 HOTFIX-TANKBELEG : banc du geste du Mitarbeiter (Anfrage payée → Beleg → fichier →
+m5/t41-c9-1114	3	265	2026-11-14 P3 P40 part Verwaltung (F-PLAN-01) : la case Plansperre se pose sur le type ÉCRIT — ze
+m5/t41-plan-b-1114-r	5	263	2026-11-14 P3 P37 — les deux outils de mesure du Wochenplan dispo-saldo (recales train 34)
+m2/koepfe-schluessel-1112	1	260	2026-11-12 m2/koepfe-schluessel : P1 koepfe — clés beteiligt pré-calculées (colonne générée)
+m4/t42-h9-1114	2	254	2026-11-14 H9 : le chiffre demandé — maSteht doit rester sur la COQUE, mesuré
+m2/p-ma-c-1111	3	214	2026-11-12 ma-c : harnais navigateur sans executablePath (headless-shell), services de fond coupés,
+m2/p-ma-c-1112	1	213	2026-11-12 ma-c : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que m2
+m5/t41-sql-1114	4	211	2026-11-14 T41 FZ-03 : chefin au standard de sonder.fuehrerschein_pflegen (SQL sans numéro + banc P
+m2/josan-ja7-rp-1112	1	207	2026-11-12 JA7 josan.vorwarnen : Vorwarnungen (anomalies, veilles, auditKennzahlen, ArbZG) dans la L
+m2/p-lohn-f-1111	3	199	2026-11-11 p-lohn-f 1 : sonde locale du profil Lohn/Büro (3 tailles, mode veille), contrôleur CSS,
+m2/p-lohn-f-1112	1	196	2026-11-12 lohn-f : branche refaite PROPRE (ordre A …rt1k, choix (a) de M2) — même contenu que 
+m5/t41-c2a-1114	5	188	2026-11-14 GF-06 (train 41) : le libelle Gesamt de MonatView lit gf:cockpit_periode (decision M4 6na
+a/u-app3-archiv-1112	2	185	2026-11-12 M2 · plan.woche_archivieren : un vrai geste d'archivage de semaine (option B, rendu 2vip
+m1/ba-19-t38r16-1113	1	172	2026-11-13 T38/R16 · R2 : la rétention S2 ne casse plus la chaîne — sceau « purge » (migratio
+m2/a2-partiels-mineures-1113	19	171	2026-11-13 fix A2-partiels 26 (mineure) : la commande durchfuehrungAbschliessen juge le droit avec l
+m3/ln-ordre-umlauf-natur-1112	3	161	2026-11-12 ln-ordre: migration umlauf-natur (numero provisoire 990100) - parts de circulation de sta
+m3/audit-ma-1111	1	157	2026-11-12 m3-audit-ma : outils @f6df498425 (porteur hors fixtures, couleurs intactes) ; 0 onglet in
+m3/t36-w2-37-1113-wip	1	157	2026-11-13 T36 W2 (train 37, jeton M1 07:21Z) : MonatView sort d'App.jsx vers src/modules/statistik/
+m3/t36-w2-38-1113-wip	1	157	2026-11-13 T36 W2 (train 38, jeton attendu) : MonatView sort d'App.jsx vers src/modules/statistik/Mo
+a/l-audit-mix-1111	10	153	2026-11-11 F-PLAN-11 zuweisungAvise : l'avis nomme le premier JOUR travaillé, pas le premier bloc s
+a/prod-controle-1111	2	153	2026-11-11 A.prod : script de fumée locale des écrans principaux (outils/fumee-prod.mjs)
+m3/css-var-1112	1	152	2026-11-12 w12-var : 5 remplacements dans styles.js (21440 lignes inchangees), aucun ajout de variab
+m2/zero-g42-spiegel-alarm-1111	1	149	2026-11-12 K4 G42 : alarme agregee de kv_spiegel_fehler (cloche dispo:chefin, pg_cron horaire) derri
+m2/zero-g10-verlauf-maske-1111	1	146	2026-11-12 G10 : masque du Fixgehalt du Verlauf cote serveur par tous les chemins (20261111429910, r
+m1/ba-05-a7w03r01-abandon-1111	4	142	2026-11-11 ba-05 : retrait d'E-03 (revert de deb1f06353 côté code) — Kraftstoff › Adressen exi
+m2/zero-ein-fix-stunden-1111	2	142	2026-11-11 428600 : à EIN stunden_ohne_plan_write, le Disponent (material/kraftstoff/fuhrpark) qui 
+a/kontrollen-wer-purge-1111	4	140	2026-11-12 train 34 · décision A (uts1) : le nom de la vraie personne sort de la table FAKTEN par 
+m1/ba-13-t05-1112	3	140	2026-11-12 T05 + ajout M1 : le Mitarbeiter conteste une Ist saisie par un autre (Sakra, Dispo) — �
+m5/t42-material-1114	2	128	2026-11-14 train 42 : fin de Baustelle = cloture du projet, derriere un interrupteur AUS
+m2/p-ma-f-1111	4	121	2026-11-11 p-ma-f : Team au téléphone 360/390 (sonde ma-f-team), PR-ma-f-04 et 05, banc rouge
+m2/zero-g38-pdf-1111	1	121	2026-11-12 zero-g38 : une fiche, un compte — garde profiles + paie au compte lié, derrière read_
+m2/css-inventaire-sombre-1112	1	119	2026-11-12 css-inventaire-sombre : RAPPORT — 194 fonds et traits figés en clair sans règle sombr
+m1/ba-02-dispo-1111	4	114	2026-11-12 ba-02 dispo : Plan senden hors ligne → reconnexion joué (MARCHE, remarque O2) ; rundga
+m2/koepfe-direkt-1112	1	111	2026-11-12 P2 koepfe (431370, NON PROPOSÉ au montage) : têtes lues dans dokumente_kopf_zeile — �
+m3/css-ma-1111	1	106	2026-11-12 FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, 
+m5/t41-c5-1114	1	103	2026-11-14 M2.chef-serveur-2 C5 t41 après gel 39 : forme neutre en lignes (LAUF 4 kontrollen ①⑦
+m4/t42-p106-1114	1	100	2026-11-14 P106 — cartes Rueckgabe / Nachweise et la phrase du Sakra-Kanal, sous UNE cle AUS
+m2/verwaltung-ad4-prorata-1111	1	99	2026-11-11 AD-4 : congé au prorata de l'Eintritt et de l'Austritt, derrière verwaltung:ad4_urlaub_
+m2/hotfix-ln-zeitraum-1111	1	93	2026-11-11 hotfix ln-zeitraum : rapport, sonde Playwright locale (bureau + téléphone) et captures
+m5/t41-vw06-1114	1	92	2026-11-14 VW-06 (train 41, C9) : la Schulung — le succes avant l'avertissement, et la date des qu
+m2/s-lib37-waise-brouillon-1113	1	86	2026-11-13 BROUILLON train37 — NE PAS PRENDRE : orphelins file:* sous AUS app_state.datei_waise_en
+m5/t42-c9-1114	3	84	2026-11-14 VW-05 part 3 retiré de la branche du 42 (ordre M5 …9nuj) : il repart sur m5/t41-vw05-1
+m2/ketten-einmal-1112	1	78	2026-11-12 57014 de rpc/dokumente_ketten_der_ids : dokumente_ma_wurzeln calculé UNE fois (correctif
+m2/fuehrerschein-maske-1112	1	75	2026-11-12 Permis étage 1 : 20261112431500 (numéro PROVISOIRE, non posée) — la projection dispo
+m5/t42-pn-20-1114	1	68	2026-11-14 PN-20 (42, C3b) : l'onglet Projekte dit « der Monat hat sich seit dem Abschluss geänder
+m5/t42-sql-1114	1	68	2026-11-14 T42 KS-02 (S6) : SQL de M2.chef-serveur-2 relu (corps = 432930 + la clause S6, rien d'aut
+a/l-revue-a-1111	1	67	2026-11-11 l-revue-a 8 : R24-01 prête, non montée (attend a/l-f12 en prod) — patch + banc
+m2/fix-verw-2-1111	6	66	2026-11-11 AV-16 (côté module) : la porte reste fermée au Teamleiter ; prédicat darfMitarbeiterE
+a/u-prep1-1111	1	59	2026-11-11 A.u-prep1 : lot 1 — 7 patchs App.jsx préparés (P041-V1, P041-V2, P040-04, P037-F3, P0
+m4/t42-socle-1114	1	55	2026-11-14 E3 (42, INERTE) : « blob aus » par domaine — part client, rien d allume
+m3/t42-lm-1114	1	54	2026-11-14 P1 P54 (b) · plancher légal des congés Teilzeit (décision M4 11:46Z) : champ optionne
+m4/t42-rappels-1114	1	52	2026-11-14 P3 P100 part G4 : la pastille d'un Bereich ouvre l'onglet qui PORTE le compte
+m2/t25-monat-zu-1112	1	50	2026-11-12 T25 v3 · écran : la restauration demande un OUI quand elle changerait les verrous de pa
+m3/t50-38-voie-i-1113	1	49	2026-11-13 T50 (38) voie (i), commit separe : kraftstoffRepository.chatZuruecknehmen sous interrupte
+a/u-app3-t34t45-1112	2	44	2026-11-12 T34 WIP : patch App.jsx de la FAUTE et son banc (texte, pour A.chef-uniques ; non appliqu
+m5/t41-LE-a-1114-r	3	44	2026-11-14 t41 C2b ST-08 : rouvrir le Cockpit ou Kosten & Erlöse ne refait ni buildGeld ni le Gewin
+m3/gf-profil-38-l6-1113-wip	1	43	2026-11-13 gf38 L6 (LOCAL, pas poussé avant le jeton App.jsx) : menu GF sous gf:profil_v2 — gfNav
+a/rev-mateam-1111	1	42	2026-11-11 t-mateam 15 : sonde alle-faeden-breiten (15 fils × 390/820/1440, aucun débordement) ; r
+m3/css-cibles-modules-1111	4	41	2026-11-12 css-cibles W5b · assistent (tactile) : puces/gestes/Ja-Nein 34 → 44 px, onglet « Heut
+m2/fix-plan-1111	4	38	2026-11-11 T-04 : kiFluss envoie à l'IA le jour de Berlin, pas le jour UTC
+m1/sans-npx-2-1113	1	37	2026-11-13 sans-npx 2 : 54 fichiers (59 lignes) appellent vite/vitest par node node_modules/… au l
+m5/t42-pn18-1114	2	36	2026-11-14 cles Schalter : statistik.<x> devient statistik:<x> (forme decidee, comme ST-12)
+m2/t14-union-archiv-1112	1	34	2026-11-12 réécriture de 429970, non posée : juge = droit plan.archivieren (au lieu du nom de rô
+m1/ba-01-ma-1111	1	32	2026-11-11 ba-01 1 : PR-ma-c-03 un Notfall-Standort par geste (verrou, GPS muet borné) ; PR-ma-c-04
+a/w1-verlauf-lib-1112	1	31	2026-11-12 W1 perf : une seule lecture du Verlauf à l'ouverture du Wochenplan — porte verlauf_sei
+m1/a3-lib-fix-1113	3	30	2026-11-13 A3-lib-13 : Machbarkeit juge toutes les nuits de l'Auftrag jusqu'à la borne nommée MAX_
+m1/ba-23-T51-37-1113	1	30	2026-11-13 T51-37 (URGENT chef-37 …ddr1) : feuilles du Tracker posées dans <head> par ?inline (tr
+a/l-f47-f94-1111	1	26	2026-11-11 F94 (revue fuhrpark H3) : « Führerscheine pflegen » — la Geschäftsführung dans le 
+m3/t41-LE-a-1114	1	26	2026-11-14 P28 (T41, LE-a), part Monat/Nachweis/Klärung : un mois pour les onglets du Lohn derrièr
+m5/t42-leerstand-1114	1	26	2026-11-14 ST-14 (train 42) : la moitie Uebersicht d'« une seule regle pour la maison vide »
+m1/ba-05-material-1111	3	25	2026-11-12 BA-05 · INVARIANTS l.173 : compte carburant orphelin nommé par les Stammdaten, marqué 
+m2/zero-p098-3-lohn-gruppe-1111	1	25	2026-11-11 P098-3 Lohn : lohnabrechnungenGruppen (module lohn, fonction pure neuve) — groupe par m
+m3/css-glocke-1112	1	25	2026-11-12 W10-glocke : second defaut nomme (nc-item.erledigt a 0,55 estompe un bouton ACTIF a 2,54:
+m3/fix-verw-2-reste-39-1113	5	25	2026-11-13 AV-20 : une seconde livraison PSA se signale (schonGeliefert), pas de second upsert, l'é
+a/rev-ma-profil-1111	3	24	2026-11-11 rev-ma-profil 3 : une saisie refusée reste dans le champ, une lecture tombée ne dit plu
+a/u-app3-c-1111	5	24	2026-11-11 u-app3-c : material-4 (bandeau ANNULLIERT de l'onglet Woche = semaine affichée ; la casc
+m3/t42-plan-a-1114	3	24	2026-11-14 F3 · ZERO-ERREUR : une seule cle pour l'archivage, celle du gel (doublon retire)
+m5/t41-c8-unterkunft-1114	1	24	2026-11-14 UK-08 correctif : le cockpit ne depend plus de `select` (rouge M4 …dkol)
+a/l-audit-lohn-1111	2	22	2026-11-11 audit-1111 L02 : netMinutes 00:00–24:00 = 0 derrière l'interrupteur AUS lohn:netminute
+m2/zero-p078-1111	3	22	2026-11-11 zéro rouge P078-F1 : recalage compatible avec a/u-app1-d-1111 (train 32d)
+m5/t41-p57b-1114	2	22	2026-11-14 T41 P57-B : câblage de MaProfilDokumente dans ProfilMaquette, sous ma:meine_dokumente (A
+m2/rechte-rt-session-1112	1	21	2026-11-12 rechte_rt seulement avec une session (interrupteur rechte_rt_sitzung, VITE_RECHTE_RT_SITZ
+a/corr-g3-divers-1111	2	20	2026-11-11 P034-02 : Material — une unité comptée à la pièce (Stück, Paar, Satz, Set) ne se c
+m4/hotfix-1114-uk-abgerechnet	2	19	2026-11-14 hotfix uk-abgerechnet : voiture (planBedarf, FahrtenTab, Fahrgemeinschaft) et Tankgeld (t
+m5/t41-ln-a-1114-r	3	18	2026-11-14 FAKTEN · fiche de rechnungRepository.zuruecksetzen (P40ln, train 41) + recalage des cita
+m5/t42-c2b-statistik-1114	1	18	2026-11-14 t42 C2b ST-18 : le bandeau « Lohn ≈ » estime l'ÜZ par jour comme la paie — schaetz
+m1/ba-01-edge-version-1112	1	17	2026-11-12 ba-01 edge 1: FUNKTION_VERSION montée (admin-accounts v17, notify v13, backfill v2 — a
+m5/t41-fakten-uk-1114	2	17	2026-11-14 T41 · P36 N1 : urlaubKuerzungRepository.entscheiden sonne au Mitarbeiter (ma:<maId>, url
+a/chef-uniques-t38-klassen-1112	1	16	2026-11-12 T38 : 20261112431340 trägt die Klassen von audit_kette (system) und pruefer_zugang (betr
+a/perf-plan-2-verlauf-1111	1	15	2026-11-12 perf-plan-2 · verlaufTabelle.js : une lecture de domaine se sert de la lecture entière 
+a/l-audit-lohn-2-1111	1	14	2026-11-12 audit-1111 lot 2 ⑦ : minutenSeitBasisRoh à l'heure de Berlin quel que soit le fuseau, 
+a/mod-lib-1111	1	14	2026-11-11 mod-lib 7 : plus de message français à l'écran, recherche par « 0171 » et par Yıld�
+m4/t41-diag-1114	1	14	2026-11-14 K1/gel : les 18 citations de motif perimees recalees ; kontrollen (c) ① ③ ⑦ verts
+m4/t42-f8-1114	1	14	2026-11-14 F8 (A) : le stand depose dit qu'il a ete juge, et le refus nomme ses cles
+a/u-prep2-1111	1	13	2026-11-11 WIP u-prep2 : lot 2 (P049-F2, P036-F1 part App, P028-1 reste), outils, fautes reçues non
+m3/b5-entscheidung-39-1113	1	13	2026-11-13 B5 : 433060 v2 — droit au rôle lohn + administrator seulement (M4 n3qj) ; garde : l'up
+m4/t41-vw04-maske-v2-1114	1	13	2026-11-14 t41 VW-04 : personal.gesundheit_lesen au catalogue du client, sous personal:medizin_dokum
+m4/t42-p101-klartext-1114	1	13	2026-11-14 t42 P101 klartext : le 42501 de débit A21 (433740) dit le débit, sous chat:teamchat_id_
+a/rev-lib-1111	6	12	2026-11-11 P031-F2 : la règle « une minute impossible (07:60, 15:75) ne se paie pas » passe derri
+a/u-app1-f-1111	2	12	2026-11-11 L-PERF-C2 ② : Plan, Stunden (maDesign2) et SchichtDetail passent par faul() comme leurs
+m3/css-cibles-1111	2	12	2026-11-12 css-cibles W5 ③ · audit : ⓘ du registre NK, zone de toucher 44 px (12×13 rate 8/8 �
+a/mod-ma-profil-1111	4	10	2026-11-10 mod-ma-profil 3 : mot de passe : une panne réseau se dit et le bouton redevient actif ; 
+m1/ba-07-gf-1111	1	10	2026-11-11 ba-07 F2 : Josan-Assistent — l'exemple du champ n'est plus « Was fehlt für meine Schi
+m3/t42-ma-a-1114	1	10	2026-11-14 T42 P3 P102 · Anträge : sur un refus non nommé, la porte ne rend plus l'état qu'elle 
+a/chef-uniques-magold-1111	1	9	2026-11-12 ma-gold (M3.chef-css) : src/styles/ma-app.js:738 sous-titre du bouton or « QR-Code scann
+m3/t41-plan-a-1114	1	9	2026-11-14 REGLE DURE : aucun nom de personne dans mon diff (correction en avant)
+m5/t41-plan-a-1114-r	2	9	2026-11-14 eventlog-direkt-garde : woche-ersetzen-tabellen.mjs classé FERMÉ, pas lecteur — il é
+a/hotfix-ecrans-bureau-1111	1	8	2026-11-11 HOTFIX-ECRANS bureau lot 3 : champs et petits gestes de modules à 44 px au doigt ; instr
+a/u-app3-d-1111	3	8	2026-11-11 u-app3-d : Plan RETEST-216 (la Bereitschaft reçoit les conducteurs du jour), A#41-bis (V
+m3/t41b-ln-a-1114	1	8	2026-11-14 F6 · une semaine archivée ne revient ni par plan:index ni par la copie KV
+m3/t42d-app37-1114	1	8	2026-11-14 T42 P4 FZ-05 : le nouveau TÜV porte la clef de son envoi (clientRequestId) sous fuhrpark
+m5/t42-c6a-1114	1	8	2026-11-14 T42 P4 FZ-05 : le nouveau TÜV porte la clef de son envoi (clientRequestId) sous fuhrpark
+m5/t42-sm14-1114	1	8	2026-11-14 SM-14 (train 42) · un seul « Fuer dich » dans Heute, sous smart.fuer_dich_einmal (AUS)
+a/u-app3-h-1111	2	7	2026-11-12 wagon h · AB-11/AB2-0 part App : « Meine Meldungen » en lecture seule dans MEIN FAHRZE
+m3/t41-le-b-1114	1	7	2026-11-13 hotfix B5 (préparé, non posé) : lohn:urlaub_kuerzung_ausblenden (AUS) — sous AN, le 
+a/u-app1-ba02-26-1111	2	6	2026-11-12 VT2609 #26 (patch M1.ba-02) : la ligne du Zahlen-Cockpit ouvre les Stammdaten sur la pers
+a/u-app1-ba07-f9-1111	1	6	2026-11-12 BA07-F9 (patch M1.ba-07) : Monat & Statistik montre l'Ist à côté du plan (heures seule
+m3/t41-ma-b-1114	1	6	2026-11-14 Revert "T41 C-MA-b : P3 P66 — colonne Resturlaub (droit urlaubverw) et Krank en Kalende
+m1/ba-14-aides-garde-1112	1	5	2026-11-12 Aides navigateur : plus de Chrome complet à la source (headless-shell, WebSocket coupés
+m3/css-navfaden-1112	1	5	2026-11-12 W8-navfaden : garde anti-vert-vide (marqueur --w8-navfaden) + infraction declaree
+m4/t42-a11y-1114	2	5	2026-11-14 train42 P3 P99 (c) (A11Y-TUTO) : l'en-tete du fil a 320 — la place de l'image part quan
+a/l-p083-1111	1	4	2026-11-11 P083-F1, P083-F2 : GEH_ZU porte view à côté de ziel ; refus nicht_gemessen pour l'anom
+a/rev-dispoteam-1111	1	4	2026-11-11 P097-1 · P097-5 · rev-dispoteam 14 : la saisie d'un chat survit à l'ouverture d'un aut
+m3/t31-37-1113	1	4	2026-11-13 T31 : MaPlan (fenêtres LN-Upload et Problem melden, 2 ×) remis à l'état prod — le w
+m3/t41-ma-a-1114	1	4	2026-11-14 T41 · CORRECTION : src/legacy/App.jsx retiré de la branche (fichier à jeton)
+m5/t41-fz02-1114	2	4	2026-11-14 T41 VERLAUF n°4 (part à part) : lib/dokument/lnL1Schalter.js (C-LN-a, P75) lit schalter
+m5/t42-c6b-1114	2	4	2026-11-14 G4 (T42) : appelant FG à la forme (b) décidée par M4 — zahlReiter = { [bereichId]: [
+m5/t42-lz-1114-r	2	4	2026-11-14 T42 VW-04 (K09.19) : ProfilMaquette lit le texte du contact d'urgence dans la règle du s
+a/l-refus-10-1111	1	3	2026-11-12 L-REFUS-10 · H3 : sonder.fuehrerschein_pflegen, la GF dans le standard client
+a/u-app1-i-1111	1	3	2026-11-11 u-app1-i : Kraftstoff › Adressen (FAUTE M2.chef-serveur-2) — le champ d'adresse d'une
+m3/t41-p75-cma-1114	1	3	2026-11-14 T41 zone C-MA-b pour P3 P75 D9 (M3.lnp3) : MaPlan.upLn passe par lnPapier
+m4/t41-socle-1114	1	3	2026-11-14 I3 (suite) : le banc-garde n339 compte six chemins, pas cinq
+m4/t42-auth-1114	1	3	2026-11-14 t42 C11 : marque spiegel-konto (interrupteur lesen:spiegel_konto_marke, AUS par défaut) 
+m4/t42-h7-1114	1	3	2026-11-14 H7 : la porte du rendu sort du lot (décision M4)
+m5/t41-qm-1114	1	3	2026-11-14 P84 (T41) : nk_bewertung_offen dans SCHALTER_REGEL_DIMENSION (table des règles à interr
+a/rev-fahrgemeinschaft-1111	1	2	2026-11-11 rev-fahrgemeinschaft 13 : « bestätigen » juge le véhicule sur sa fiche RELUE dans sta
+a/rev-matabbar-1111	1	2	2026-11-11 rev-matabbar 2 : sur tablette tactile au bureau, le menu de gauche reste à l'écran dans
+a/u-app3-e-1111	1	2	2026-11-12 wagon e ④ : nachweis_entfernt a son libellé dans le journal (k1676 ② rouge → vert)
+b/oracle-durchfuehrung-0911	1	2	2026-11-09 tlca 3 : fiches nachtragErfassen/nachtragStatus — bereich « nachtrag » (PJ-01), nacht
+m2/audit-parcours-1111	1	2	2026-11-11 audit : T-14 — l'Audit-Mappe ne promet plus de remettre Umfang et Lücken au Datencente
+m2/audit-parcours-2-1111	1	2	2026-11-11 audit : T-14 — l'Audit-Mappe ne promet plus de remettre Umfang et Lücken au Datencente
+m2/zero-authgate-1111	1	2	2026-11-11 L-REFUS-2 : AuthGate ne lit plus profiles sans session dans le client (42501 anon en prod
+m2/zero-pr-ma-f-05-1111	1	2	2026-11-11 zero PR-ma-f-05 : Team MA, « stellen » du bouton Antrag se retire jusqu'a 389 px (date 
+m3/t40-p25-cma-1114	1	2	2026-11-14 T40 zone C-MA-b pour P3 P25 (M3.plan-b) : Plan.jsx juge comme le serveur
+m3/t42-le-b-1114	1	2	2026-11-14 P1 P49 (T42, LE-b) : A8 (Nachtzuschlag-Deckel = Q4, refus du propriétaire) en lecture se
+m4/t42-droits-1114	1	2	2026-11-14 A18 (42) : demande de correction feld sous le droit dateien derriere read_from dokumente:
+m5/t42-st17-1114	1	2	2026-11-14 ST-17 : l'import du lecteur sur la l.12 (la l.19 touchait la l.18 de ST-02 en 41)
+a/u-app3-f-1111	1	1	2026-11-12 u-app3-f : S2 client (M2 t1lt) — le verlaufAkteur d'un compte de bureau porte maId:acco
+m1/ba-05-suite-1111	1	1	2026-11-12 ba-05-suite · w2 P04 : carte echtzeit régénérée par node scripts/echtzeit-karte.mjs 
+m3/t36-w1-37-1113	1	1	2026-11-13 T36 W1 : variante B (décision M3 06:19Z) — App.jsx l.14840 réexporte aussi lnFreigabe
+m3/t41-lu-1114	1	1	2026-11-14 P1 P38 (train 41, LU) : import luAn sur la ligne 70 (le fichier est fixé à 3113 lignes 
+m3/t42-f3-plan-a-1114	1	1	2026-11-14 F3 pose PAR-DESSUS F6, sur train41-cand-v2 : une seule cle d'archivage, celle du gel
+m3/t45-37-1113	1	1	2026-11-13 T45 (train 37) : import STATIQUE de KennzahlenSchirm à la l.699 (remplacement, jeton …
+m4/t40-vollzugriff-1114	1	1	2026-11-14 t40 vollzugriff : rechteSpeicher.js:124, la liste de repli = le standard du catalogue (co
+m5/t41-ba04-1114	1	1	2026-11-14 T41 ba04-8 : ancre K7 durchfuehrung.krank-df-zuruecknehmen posée (décision M4)

@@ -2775,7 +2775,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "06:55Z : t45-cand6 en prod 06:37Z ; 11 clés AN cette nuit ; carte 1001 c26bae69f993 ; restent : ma:buerotage_anzeige (R9 (1)-(4) au staging puis OUI M3), lohn:zb_ma_id_1118 (OUI M3.paie).",
+   "note": "07:40Z : carte 1003 75d7 (14 clés AN cette nuit, dont zb_ma_id 07:20 et buerotage 07:21) ; fuite Zeitbefunde résiduelle (vue équipe ouverte à tout MA) FERMÉE 07:35Z (migration 20261119120000, Sakra seul). Audit livraisons : oubliés lenteur-1118 lots 2-7 (reprise hf-lenteur-2-7), P102 (M3), ROLLEN p1 (a2-droits), P97 (M4) ; clés jamais allumées UK10 / perf:datei_ansicht_merken (vagues relancées, bruit 409 SMART) / netz:app_config_wache (PASS, en dernier et seule).",
    "id": "ALLUMER-TOUT-1119",
    "phase": "Nuit 19.11",
    "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
