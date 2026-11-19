@@ -1,0 +1,8 @@
+T44-PROD — code du train 44 en production (M6, autorisation propriétaire).
+Candidate : asm/t44-cand2 75a4d8874e (base prod 90063f1ab4, union de registre 5d7f6a36ad) — CTRL CONFORME tsq4 03:10Z.
+Staging : 02:58:06Z index-CHjzlCE-.js ; R9 admin 1280 PASS (rejoué ; 404 passager liesZeile au 1er passage), admin 390 PASS 107/107, MA 390 PASS.
+Migrations : 20261118140000/140500/140600 déjà en prod (LOTMZ 00:02Z). Aucune neuve.
+PROD : npm run deploy 03:14:12Z → 03:14:56Z rc=0, version Cloudflare 7aabf9b8. Index servi 03:15Z : index-CHjzlCE-.js (= staging, même build) ×3.
+Carte read_from avant/après : 990 d0a9050cf187, cmp IDENTIQUE.
+Contrôle navigateur prod (accueil) 1280 et 390 : 0 erreur JS, 0 console, 0 http>=400, 0 débordement.
+Clés neuves du 44 (AUS en prod) : ui:ze_team_desktop (R9 staging T44K1 PASS ×3 03:11Z) ; bestaetigung:erfassen_nach_conf2_1118 (OUI M3 + R9 requis).
