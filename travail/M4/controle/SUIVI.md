@@ -3014,3 +3014,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 18:54Z · cand3 @6a22866406 — CONFORME TÊTE (union = insertions pures, reconstruite à l'identique ; renum pur ; m02 1 ligne ; refusion tree a9920d85e1 ; kontrollen 0 ; build DZIhRAk3, base CDOlRe1V ; bancs verts hors hérités). Cartes depuis K27 : schutz 3bb1ec13b1dc, +vertrag 4defdb71efb3 (vertrag seul 7992b548fe1a)
 
 ## 19:03Z · cand3b @f406d4fdea — CONFORME TÊTE (merge tag-sichtbar-3 = merge-tree ; kontrollen 0 ; build CyImPxx5 = staging ; bancs verts hors hérités) ; carte chaîne schutz→vertrag→tag : 3bb1ec13b1dc → 4defdb71efb3 → 14fa73a20f15
+- 19:08Z · cmp K28 1013 a9c39bd868a1 (homonym an->aus 19:07Z, précaution R9 cand3b) IDENTIQUE ; cartes cand3b depuis K28 : schutz 27c37fe73aff → vertrag 628f9d6b7be9 → tag 1404f0f21e1c (annule celles de rttp).
