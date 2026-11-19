@@ -68,7 +68,7 @@
 //  son audit nomme la PERSONNE — plus jamais « Administrator » par défaut,
 //  qui est un rôle et non quelqu'un (n°159). Voir `adminProtokolleLoeschen`.
 // ============================================================
-import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision } from "./storage.js"; import { neueElementSid, neueTechnischeId } from "./elementSid.js"; import { ersetzenMitLoeschGeste } from "./dokument/loeschGeste.js"; import { frischGelesen, sGetPraefix } from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js";   // H3 · tours 3-5 : le filet creux (fin du fichier)
+import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision, sFelder } from "./storage.js"; import { neueElementSid, neueTechnischeId } from "./elementSid.js"; import { ersetzenMitLoeschGeste } from "./dokument/loeschGeste.js"; import { frischGelesen, sGetPraefix } from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js";   // H3 · tours 3-5 : le filet creux (fin du fichier)
 // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
@@ -88,7 +88,7 @@ import { FIN_DEF } from "./geld.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "./roles.js"; import { fileindexIds } from "./fileindex.js"; import { lesungenGefallenSeitLaden } from "./lesungGefallen.js";   // F12a : l'index a porté des chaînes ET des objets { id, name }
-import { rechtOderStandard } from "./rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { rechtOderStandard } from "./rechteSpeicher.js"; import { perfSchalterAn } from "./imLeerlauf.js";   // SAUVEGARDE-PERF (19.11.2026) : fin du fichier · W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // Sidecars state:* connus (miroir des *_KEY des modules). Un state:* inconnu
 // (nouveau module) n'est pas perdu : sammleBackup complète avec plan:* + app:*.
@@ -2305,3 +2305,56 @@ const t25Tor = {   // train 35 (gate-sweep GARDE) : la vérification T25 est une
     { monateWiederOffen: data, sicherungId: id });
   },
 };
+
+// ============================================================
+//  SAUVEGARDE-PERF, train 45 (19.11.2026, M6.perf) — L'ÉCRAN DATENSICHERUNG NE
+//  TÉLÉCHARGE PLUS LES PHOTOS POUR EN AFFICHER LA DATE.
+//
+//  Ordre du propriétaire (16.11, 04:18Z) : « plus de sauvegarde, ça rend
+//  l'app lente ». À l'ouverture de la Diagnose, trois photos ENTIÈRES de la
+//  maison étaient relues (`backup:admin_reset:latest`, `backup:werksreset:latest`,
+//  `backup:vor_monat_oeffnen:latest`) : chacune porte TOUTES les clés de
+//  BACKUP_KEYS, les semaines, les fils, les pièces et les vignettes. L'écran
+//  n'en montre que la date, le mois, le motif et la personne. Même remède que
+//  `vorWiederherstellungBackup` (25.09.2026) : l'index, pas la maison.
+//
+//  AUS (défaut) : rien ne change, les lecteurs d'avant sont appelés.
+//  EIN : les têtes seules (`sFelder`) ; la photo entière n'est lue qu'au clic
+//  « wiederherstellen ». Aucune photo n'est prise, retirée ni modifiée.
+//  Une tête inconnue (démo, poste seul, lecture tombée) relit la photo entière,
+//  comme avant : jamais un écran qui dit « aucune photo » alors qu'il y en a une.
+// ============================================================
+export const SICHERUNG_NUR_KOPF_SCHALTER = "perf:sicherung_nur_kopf_1119";
+export function sicherungNurKopfAn() { return perfSchalterAn(SICHERUNG_NUR_KOPF_SCHALTER); }
+const FOTO_KOPF_FELDER = ["typ", "erstelltAm", "monat", "grund", "wer", "anlass"];
+/** La tête d'une photo : `null` (pas de photo), `undefined` (on ne sait pas), ou { …champs, kopf: true }. */
+async function fotoKopf(key) {
+  const f = await sFelder(key, FOTO_KOPF_FELDER);
+  if (f === undefined || f === null) return f;
+  return { ...f, kopf: true };
+}
+
+/** EIN : comme `letztesResetBackup`, la tête seule (date, source). */
+export async function letztesResetBackupKopf() {
+  const [a, w] = await Promise.all([fotoKopf(AUTO_RESET_BACKUP_KEY), fotoKopf(WERKSRESET_BACKUP_KEY)]);
+  if (a === undefined || w === undefined) return letztesResetBackup();
+  const kandidaten = [[a, AUTO_RESET_BACKUP_KEY], [w, WERKSRESET_BACKUP_KEY]]
+    .filter(([b]) => b && typeof b === "object")
+    .sort((x, y) => String(y[0].erstelltAm || "").localeCompare(String(x[0].erstelltAm || "")));
+  if (!kandidaten.length) return null;
+  const [kopf, quelle] = kandidaten[0];
+  return { ...kopf, quelle };
+}
+
+/** EIN : comme `vorMonatOeffnenBackup`, la tête seule (date, mois, motif, personne).
+ *  Une photo de `sammleBackup` porte `typ: "backup"` et ses `keys` : la tête juge par `typ`. */
+export async function vorMonatOeffnenBackupKopf() {
+  const k = await fotoKopf(VOR_MONAT_OEFFNEN_KEY);
+  if (k === undefined) return vorMonatOeffnenBackup();
+  return (k && k.typ === "backup") ? k : null;
+}
+
+/** La photo ENTIÈRE pour le geste : une tête se relit au clic, une photo entière passe telle quelle. */
+export async function vorMonatOeffnenBackupVoll(gesehen) {
+  return (gesehen && gesehen.kopf === true) ? vorMonatOeffnenBackup() : gesehen;
+}
