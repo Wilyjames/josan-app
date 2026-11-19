@@ -20,14 +20,14 @@ function AusDemServer({ data, account, now }) {
   if (q.isSuccess && q.data === null) return <VorOrt data={data} account={account} now={now} />;   // équipe sans serveur (démo, autre magasin)
   if (q.isError) return <div className="hint" data-anker="team-fahrzeuge-fehler">{String(q.error && q.error.message || q.error)}</div>;
   const d = q.data || { team: [], fp: { fahrzeuge: [], protokolle: [], fuehrerscheine: {} } };
-  return <TeamFahrzeuge fp={d.fp} team={d.team} now={now} />;
+  return <TeamFahrzeuge fp={d.fp} team={d.team} now={now} grund={d.grund || null} woche={d.woche || null} />;   // hotfix 19.11 : le motif d'un écran vide (lu seulement sous ui:fzteam_leer_klartext_1119)
 }
 
 function VorOrt({ data, account, now }) {
   const fp = useFuhrpark();
   const ich = eigeneAkte({ mitarbeiterId: account?.mitarbeiter_id ?? null, email: account?.email || "", mitarbeiter: data?.stammdaten?.mitarbeiter || [] });
   const team = teamDerWoche({ weeks: data?.weeks || [], ich, jetzt: now });
-  return <TeamFahrzeuge fp={fp} team={team} now={now} />;
+  return <TeamFahrzeuge fp={fp} team={team} now={now} grund={ich ? null : "keine_akte"} />;   // hotfix 19.11 : sans akte, le dire ; sinon le texte de la semaine
 }
 
 export default function TeamFahrzeugeAnsicht({ data, account = null, now = new Date() }) {

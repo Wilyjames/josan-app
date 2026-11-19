@@ -15,7 +15,8 @@ export async function serverLeser() {
   return window.storage === sb.supabaseSpeicher ? sb.supabase : null;
 }
 
-/** `{ woche, team:[{id,name}], fp:{fahrzeuge, protokolle:[], fuehrerscheine} }`, ou `null` hors serveur. */
+/** `{ woche, grund, team:[{id,name}], fp:{fahrzeuge, protokolle:[], fuehrerscheine} }`, ou `null` hors serveur.
+ *  `grund` (hotfix 19.11, ui:fzteam_leer_klartext_1119) : 'aus' | 'keine_akte' tel que la RPC le rend, sinon null. */
 export async function teamFahrzeugeLesen(leser = serverLeser) {
   const sb = await leser();
   if (!sb) return null;
@@ -24,6 +25,7 @@ export async function teamFahrzeugeLesen(leser = serverLeser) {
   const d = data && typeof data === "object" ? data : {};
   return {
     woche: d.woche || null,
+    grund: typeof d.grund === "string" && d.grund ? d.grund : null,
     team: Array.isArray(d.team) ? d.team : [],
     fp: { fahrzeuge: Array.isArray(d.fahrzeuge) ? d.fahrzeuge : [], protokolle: [], fuehrerscheine: d.fuehrerscheine && typeof d.fuehrerscheine === "object" ? d.fuehrerscheine : {} },
   };
