@@ -737,3 +737,19 @@ function minutenSeitBasisBerlin(b, t, m) {
   if (!null0 || !ziel) return null;
   return Math.round((ziel.getTime() - null0.getTime()) / 60000);
 } export const MINUTEN_BERLIN = "lohn:minuten_seit_basis_berlin"; var DATES_SCHALTER = null; export function datesSchalterLeserSetzen(fn) { DATES_SCHALTER = typeof fn === "function" ? fn : null; } export function datesSchalterAn(name) { try { return !!DATES_SCHALTER && DATES_SCHALTER(name) === true; } catch { return false; } }   // audit-1111 lot 2 ⑦ : fiche docs/schalter/lohn-minuten-seit-basis-berlin.md
+
+// ------------------------------------------------------------
+//  T-07 (audit transverse 11.11) — COMBIEN DE SEMAINES PORTE UNE ANNÉE, ET
+//  CETTE KW EXISTE-T-ELLE ? La règle vivait dans `assistent/faktenraum.js`
+//  (S034-5) et `assistent/fachfragen.js` ne pouvait pas la lui demander :
+//  faktenraum importe fachfragen, l'inverse referme le cercle et le module
+//  casse au chargement. La règle descend donc ici, à côté d'`isoWeek` dont
+//  elle n'est qu'une lecture ; faktenraum la redonne sous ses propres noms,
+//  ses lecteurs ne changent pas. Écrite EN FIN DE MODULE : aucune ligne de
+//  `dates.js` ne se décale.
+// ------------------------------------------------------------
+/** 52 ou 53 : le numéro ISO du 28 décembre, qui est toujours dans la dernière
+ *  semaine de son année. */
+export const wochenImJahr=(jahr)=>isoWeek(new Date(jahr,11,28,12));
+/** La KW existe-t-elle dans cette année ? Sans année, on ne tranche pas. */
+export const kwGibtEs=(kw,jahr)=>!(kw==null||jahr==null)&&kw>=1&&kw<=wochenImJahr(jahr);
