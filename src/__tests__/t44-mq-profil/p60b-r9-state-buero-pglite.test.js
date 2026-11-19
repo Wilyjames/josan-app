@@ -75,9 +75,14 @@ describe("P60 (b) · R9 — le profil MA a-t-il le droit de lire state:buero ?",
     expect(v).toBe(false);
   });
 
-  it("compte Mitarbeiter : la porte « sa propre part » ne rend rien non plus", async () => {
+  //  19.11.2026 · A.mig · T45.3 (20261119100000) : LE FIL A TIRÉ. La part « ma » de state:buero est posée ;
+  //  la clause « ne rend rien » est REMPLACÉE (pas désarmée) par la clause qui mesure la lecture RÉUSSIE :
+  //  la porte « sa propre part » rend SES jours CONFIRMÉS, date seulement (W1I.3) — rien d'un collègue,
+  //  aucun jour non confirmé. Une liste vide redevient une vraie liste vide.
+  it("compte Mitarbeiter : la porte « sa propre part » rend SES jours confirmés, date seulement", async () => {
     const v = await als(db, "ma", async () => (await db.query("select public.app_state_eigen_lesen('state:buero') v")).rows[0].v);
-    expect(v).toBeNull();
+    expect(v).not.toBeNull();
+    expect(JSON.parse(v.value)).toEqual([{ id: "b1", maId: "anna-a", datum: "2026-11-10", geprueft: true }]);
   });
 
   it("compte Mitarbeiter : la porte des lignes ne rend aucune valeur", async () => {
@@ -91,12 +96,12 @@ describe("P60 (b) · R9 — le profil MA a-t-il le droit de lire state:buero ?",
     expect(r.rows[0].n).toBe(0);
   });
 
-  it("VERDICT R9 : la lecture ne passe par AUCUNE porte — le bloc ne se pose pas tel quel", async () => {
+  it("VERDICT R9 (19.11.2026) : la ligne entière reste fermée ; la lecture passe par SA part, et par elle seule", async () => {
     const portes = await als(db, "ma", async () => ({
       tabelle: (await db.query("select value from public.app_state where key = 'state:buero'")).rows.length,
       lesbar: (await db.query("select public.app_state_lesbar('state:buero') v")).rows[0].v,
-      eigen: (await db.query("select public.app_state_eigen_lesen('state:buero') v")).rows[0].v,
+      eigen: JSON.parse((await db.query("select public.app_state_eigen_lesen('state:buero') v")).rows[0].v.value).map((b) => b.datum),
     }));
-    expect(portes).toEqual({ tabelle: 0, lesbar: false, eigen: null });
+    expect(portes).toEqual({ tabelle: 0, lesbar: false, eigen: ["2026-11-10"] });
   });
 });
