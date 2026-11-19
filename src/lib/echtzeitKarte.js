@@ -265,6 +265,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "app:uk-bedarf:geo-extern",
   "backup:excel-import:latest",
   "chat:alle_entfernen_leitung",
+  "chat:glueckwunsch_selbst_1119",
   "demo:dispo-dm-stumm",
   "demo:dispogruppe",
   "demo:push",
