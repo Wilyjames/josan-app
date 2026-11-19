@@ -2986,3 +2986,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Règle ajoutée : lot touchant App.jsx ou un écran -> aussi t36/, bugs947/, src/__tests__/audit-*.test.js
 
 ## 14:44Z · schicht-schutz @8f5491bb67 — CONFORME (AUS) ; t36/bugs947/lauf4 6178 verts (2 hérités), audit-*.test.js+dirs+design 2124/2124, schalter/gate-sweep/einsatz 1516/1516 ; carte AN attendue 6253447461a0
+- 14:57Z · exception : 141500 (conf2-maid) posée en staging 13:46Z avant le verdict 4rbv (14:15Z) ; M6 n'avait pas vu 4rbv, renvoyé par send_message
