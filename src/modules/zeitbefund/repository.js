@@ -238,7 +238,7 @@ const leeresZusatz = (alt, { sid, tag, person, ort }) => ({
   quellen: (alt && alt.quellen) || {},
   korrekturen: (alt && Array.isArray(alt.korrekturen)) ? alt.korrekturen : [],
   klaerungRef: (alt && alt.klaerungRef) || null,
-});
+}); export const ZB_FREMD_SCHREIBEN_SCHALTER = "lohn:zb_fremd_schreiben_1118"; export const zusatzBasis = (alt, { sid, tag, person, ort }, an = (() => { try { return schalterAn(ZB_FREMD_SCHREIBEN_SCHALTER); } catch { return false; } })()) => leeresZusatz(alt, an && alt ? { sid, tag } : { sid, tag, person, ort });   // 150400 (CTRL 8aah) : AN, une entrée EXISTANTE garde SON nom, SON maId, SON ort — la ligne du plan ne les réécrit plus (Meldung, Ist) ; nouvelle entrée et AUS = aujourd'hui
 
 // ------------------------------------------------------------
 //  LES MIROIRS. Chaque écriture repose UNE case, jamais l'objet entier :
@@ -386,7 +386,7 @@ const _roh = {
           name: clean(person && person.name) });
     }
     await zusatzSchreiben(id, (alt) => {
-      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      const z = zusatzBasis(alt, { sid, tag, person, ort });   // 150400 (CTRL 8aah)
       z.quellen = { ...z.quellen, praesenz: quelle };
       return z;
     });
@@ -516,7 +516,7 @@ const _roh = {
     let schonAbgerechnet = false;   // ZF-03 : la case porte-t-elle déjà un décompte du Lohn-Manager ?
     await zusatzSchreiben(id, (alt) => {
       schonAbgerechnet = !!letzteAbrechnung(alt && alt.korrekturen);
-      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      const z = zusatzBasis(alt, { sid, tag, person, ort });   // 150400 (CTRL 8aah)
       z.quellen = { ...z.quellen, ist: quelle };
       return z;
     });

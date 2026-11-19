@@ -1,7 +1,9 @@
 # Interrupteur `lohn:zb_fremd_schreiben_1118` — state:zeitbefunde : sur l'entrée d'un collègue, le Mitarbeiter n'écrit que la Meldung (18.11.2026, HOTFIX)
 
 Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée `"lohn:zb_fremd_schreiben_1118"`. Seule la valeur `"an"` allume ; absente ou autre = AUS.
-Lu par `public.lohn_zb_fremd_an()` (migration `20261118150400_lohn_zb_fremd_schreiben.sql`). Interrupteur SERVEUR. **Seul M6 allume.** Staging d'abord.
+Lu par `public.lohn_zb_fremd_an()` (migration `20261118150400_lohn_zb_fremd_schreiben.sql`), côté SERVEUR, et par `zusatzBasis` (`src/modules/zeitbefund/repository.js`, `schalterAn`), côté CLIENT (CTRL 8aah). **Seul M6 allume**, et seulement APRÈS le déploiement du client corrigé. Staging d'abord.
+
+**Dépendance (M3.paie k4wh) : `lohn:abrechnung_nur_lohn` = `an`** (le décompte d'une entrée NOUVELLE est fermé par `trg_19z_zb_abrechnung_nur_lohn`). Ne pas allumer cette clé si elle est AUS.
 
 ## Pourquoi (constat M3.paie dfga)
 La règle MA de `state:zeitbefunde` (`{"form":"karte","eigen":"ort_team"}`) laisse un compte Mitarbeiter changer TOUTE entrée de son Block-Tag. L'attribution de la paie passe par la clé, sauf le repli sans sid (`zeitbefund:abrechnung_ohne_sid` = an en prod) qui apparie par nom + jour + case : un MA qui renomme l'entrée d'un collègue à son nom fait perdre son décompte au collègue, et dans la même case le décompte (minutes décidées par le Lohn) peut aller sur SA paie. Un maId posé à la main voyage aussi dans le Zeitbefund.
@@ -11,6 +13,15 @@ La règle MA de `state:zeitbefunde` (`{"form":"karte","eigen":"ort_team"}`) lais
 | Rien ne change : codes et valeurs identiques, MA et bureau, vue Sakra AUS et AN. | Session MITARBEITER seulement (`app_state_ma_sitzung`), déclencheur `trg_15zb_lohn_zb_fremd` (après `trg_15_app_state_ma_eigene`, avant la Listen-Wache). Entrée EXISTANTE qui n'est pas la sienne (identité par `person.name` replié ; sans nom, la part `\|p:` de la clé — jamais par maId) : retirée ou clé renommée → 42501 ; modifiée → seuls `ts` et `quellen.praesenz` (la Meldung, `zeitbefundRepository.melden`) peuvent changer, sinon 42501 (person.name, person.maId, ort, sid, tag, korrekturen, klaerungRef, autres quellen). Ses entrées et les entrées nouvelles : la règle d'aujourd'hui. Bureau : non jugé. | écriture fermée (serveur) — aucun calcul ne change | `src/__tests__/lohn-1118/zb-fremd-schreiben-pglite.test.js` |
 
 Comparaison : null JSON = absent ; à la racine `""`, `[]`, `{}` = absent (le squelette `leeresZusatz` pose `klaerungRef: null`, `korrekturen: []`, `person.maId: null`) ; `person.name` comparé après repli des espaces (comme `clean`), casse gardée.
+
+## Client (CTRL 8aah, À REPRENDRE sur 7021d7f176)
+La vraie Meldung du Sakra (`Zeiterfassung.jsx` → `repository.melden`) passait `person` et `ort` de la LIGNE DU PLAN à `leeresZusatz`. Or la ligne porte `person.maId` venu de la Durchführung (`adapter.js`), et la ligne peut avoir bougé dans le plan (`pi`). Le serveur refusait donc la Meldung (42501) sous AN.
+Choix LOHN : **corriger le client, le serveur reste strict**. Sous la clé AN, `zusatzBasis(alt, …)` garde, pour une entrée EXISTANTE, SON `person` (nom, maId) et SON `ort`. Une entrée nouvelle, ou la clé AUS, suit la règle d'aujourd'hui. Deux portes passent par là : `melden` (Meldung) et `istSetzen` (Ist).
+Raisons :
+- le serveur ne rouvre aucun vecteur (nom, maId, ort hors Meldung → 42501, contrôle inchangé) ;
+- le maId de la Durchführung est relu par l'adaptateur à chaque lecture (`zb.person.maId ← durchfuehrung.maId`) : le garder hors du sidecar ne perd rien ;
+- le repli sans sid (`zusatzOhneSid`) apparie par jour + nom + `weekTag/bi/d`, jamais par `pi` : une ligne déplacée dans sa case retrouve toujours l'entrée (banc).
+Un client d'AVANT (onglet resté ouvert sur l'ancien bundle) verrait sa Meldung refusée sur l'entrée d'un collègue sous AN : c'est pourquoi on allume seulement après le déploiement.
 
 ## Avant de basculer (lecture seule)
 ```sql
@@ -26,3 +37,4 @@ Retour en arrière : supprimer l'entrée. Retrait complet : ROLLBACK écrit dans
 ## Réserves
 - Une entrée NOUVELLE (collègue sans Zeitbefund) reste jugée par la règle d'aujourd'hui (ort_team) : son contenu n'est pas borné ici (le décompte y est fermé par `trg_19z_zb_abrechnung_nur_lohn` quand `lohn:abrechnung_nur_lohn` est AN).
 - Train : `c-eventlog-stand-ohne-transition` compte 111 sur cette branche ; avec 160000 (`trg_19z_lohn_monat_antraege`, aussi 110 → 111) l'union fait 112.
+- `quellen.ist` (l'Ist qu'écrit le Sakra de la Schicht sur un collègue, `istSetzen`) reste HORS de la liste : sous AN, ce geste est refusé (42501), après l'écriture de `state:ist`. Question posée à CTRL et M3.paie (inclure `quellen.ist` dans la liste ou non). Le banc fixe l'état actuel.

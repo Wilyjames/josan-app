@@ -10,6 +10,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { basisAufbauen, als, code, KONTEN } from "../droits-fuites/_basis.js";
 import { emptyBlock, packWeek } from "../../lib/woche.js";
+import { zusatzBasis } from "../../modules/zeitbefund/repository.js";
+import { zusatzOhneSid } from "../../modules/zeitbefund/adapter.js";
 
 const MIG = "20261118150400_lohn_zb_fremd_schreiben.sql";
 const SCHALTER = "lohn:zb_fremd_schreiben_1118";
@@ -56,8 +58,31 @@ const leeresZusatz = (alt) => ({ sid: alt.sid || null, tag: alt.tag || null,
   ort: alt.ort || null, quellen: alt.quellen || {}, korrekturen: Array.isArray(alt.korrekturen) ? alt.korrekturen : [], klaerungRef: alt.klaerungRef || null });
 const meldung = (k) => (w) => { const z = leeresZusatz(w[k]); z.quellen = { ...z.quellen, praesenz: { kanal: "sakra", wer: ICH, wann: "2026-11-16T09:00:00Z" } }; z.ts = "2026-11-16T09:00:00Z"; w[k] = z; };
 
+//  CTRL 8aah — LA VRAIE MELDUNG : Zeiterfassung.jsx → repository.melden({ sid, tag, person: z.person, ort: z.ort })
+//  → zusatzBasis(alt, …) ; z.person / z.ort sont ceux de la LIGNE DU PLAN (adapter.js) : person.maId vient de la
+//  Durchführung (M2), la ligne peut avoir bougé dans le plan (M3, pi 1 → 2), sans sid (M4). `vorher` = le client
+//  d'avant 150400 (la ligne réécrit nom/maId/ort), `nachher` = le client corrigé (AN : l'entrée garde les siens).
+const DURCH_MAID = "ma-erfunden-durchfuehrung";
+const ZEILE = {
+  M2: (w) => ({ k: S2, args: { sid: "s2", tag: "2026-11-16", person: { name: TEAM, maId: DURCH_MAID }, ort: ORT(0, 1) } }),
+  M3: (w) => ({ k: S2, args: { sid: "s2", tag: "2026-11-16", person: { name: TEAM, maId: null }, ort: ORT(0, 2) } }),
+  M4: (w) => ({ k: T2, args: { sid: null, tag: "2026-11-16", person: { name: TEAM, maId: DURCH_MAID }, ort: ORT(0, 2) } }),
+};
+const echteMeldung = (fall, an, quelle = "praesenz") => (w) => {
+  const { k, args } = ZEILE[fall](w);
+  const z = zusatzBasis(w[k] || null, args, an);
+  z.quellen = { ...z.quellen, [quelle]: { kanal: "sakra", wer: ICH, wann: "2026-11-16T09:00:00Z" } }; z.ts = "2026-11-16T09:00:00Z"; w[k] = z;
+};
+
 //  Les gestes jugés : (valeur lue par la session) → valeur écrite
 const GESTEN = {
+  "Meldung M2 maId der Durchführung (Client vorher)": echteMeldung("M2", false),
+  "Meldung M3 Zeile verschoben (Client vorher)": echteMeldung("M3", false),
+  "Meldung M4 ohne sid (Client vorher)": echteMeldung("M4", false),
+  "Meldung M2 maId der Durchführung": echteMeldung("M2", true),
+  "Meldung M3 Zeile verschoben": echteMeldung("M3", true),
+  "Meldung M4 ohne sid": echteMeldung("M4", true),
+  "Ist M3 (Sakra, fremd) — quellen.ist": echteMeldung("M3", true, "ist"),
   "umbenennen (fremd, mit sid)": (w) => { w[S2] = { ...w[S2], person: { ...w[S2].person, name: ICH } }; },
   "maId setzen (fremd)": (w) => { w[S2] = { ...w[S2], person: { ...w[S2].person, maId: KONTEN.ma.maId } }; },
   "ort ändern (fremd, im Team)": (w) => { w[S2] = { ...w[S2], ort: { ...w[S2].ort, pi: 0 } }; },
@@ -98,6 +123,14 @@ const ERWARTET = {
   "Meldung (fremd, mit sid)": "ok", "Meldung (fremd, ohne sid)": "ok",
   "umbenennen (fremd, ohne sid)": "42501", "Schlüssel umbenennen (fremd, ohne sid)": "42501",
   "eigene: umbenennen": "ok", "eigene: maId setzen": "ok", "eigene: Meldung": "ok",
+  //  CTRL 8aah : le client d'avant (la ligne réécrit nom/maId/ort) reste refusé — le serveur ne rouvre rien ;
+  //  le client corrigé passe sous les trois formes réelles
+  "Meldung M2 maId der Durchführung (Client vorher)": "42501", "Meldung M3 Zeile verschoben (Client vorher)": "42501",
+  "Meldung M4 ohne sid (Client vorher)": "42501",
+  "Meldung M2 maId der Durchführung": "ok", "Meldung M3 Zeile verschoben": "ok", "Meldung M4 ohne sid": "ok",
+  //  liste stricte (ts, quellen.praesenz) : l'Ist du Sakra sur un collègue reste refusé — EN ATTENTE de la décision
+  //  CTRL / M3.paie (quellen.ist dans la liste ou non) ; ce cas fixe l'état d'aujourd'hui de la branche
+  "Ist M3 (Sakra, fremd) — quellen.ist": "42501",
 };
 
 describe("state:zeitbefunde · le MA n'écrit que la Meldung sur l'entrée d'un collègue (150400)", () => {
@@ -142,6 +175,39 @@ describe("state:zeitbefunde · le MA n'écrit que la Meldung sur l'entrée d'un 
       } finally { await setzen(neu, SCHALTER, false); await setzen(neu, SAKRA, false); await setzen(alt, SAKRA, false); }
     });
   }
+
+  it("CTRL 8aah · la vraie Meldung (M2/M3/M4) : sous AN elle passe, n'écrit que la Meldung, et l'entrée garde nom/maId/ort ; le repli sans sid la retrouve", async () => {
+    await setzen(neu, SCHALTER, true);
+    try {
+      for (const [g, k] of [["Meldung M2 maId der Durchführung", S2], ["Meldung M3 Zeile verschoben", S2], ["Meldung M4 ohne sid", T2]]) {
+        const r = await spielen(neu, "ma", g);
+        expect(r.code, g).toBe("ok");
+        expect(r.nachher[k].quellen.praesenz, g).toMatchObject({ kanal: "sakra" });
+        expect(r.nachher[k].person, g + " : nom/maId de l'entrée").toEqual(WERT[k].person);
+        expect(r.nachher[k].ort, g + " : ort de l'entrée").toEqual(WERT[k].ort);
+        expect(r.nachher[k].korrekturen, g).toEqual(WERT[k].korrekturen);
+        //  le repli sans sid (zusatzOhneSid : jour + nom + weekTag/bi/d) retrouve l'entrée, la ligne ayant bougé (pi 1 → 2)
+        //  (S2, même personne même case, est retiré : le repli n'apparie qu'une entrée UNIQUE)
+        if (k === T2) { const Z = { ...r.nachher }; delete Z[S2]; expect(zusatzOhneSid({ id: T2, tag: "2026-11-16", person: { name: TEAM }, ort: ORT(0, 2) }, Z), g).toEqual(r.nachher[T2]); }
+      }
+    } finally { await setzen(neu, SCHALTER, false); }
+  });
+
+  it("CTRL 8aah · zusatzBasis : AUS = la ligne réécrit comme aujourd'hui ; AN sur une entrée NOUVELLE = la ligne ; AN sur une entrée existante = la sienne", () => {
+    const zeile = { sid: "s2", tag: "2026-11-16", person: { name: TEAM, maId: DURCH_MAID }, ort: ORT(0, 2) };
+    const aus = zusatzBasis(WERT[S2], zeile, false);
+    expect(aus.person).toEqual({ name: TEAM, maId: DURCH_MAID }); expect(aus.ort).toEqual(ORT(0, 2));
+    const neuEintrag = zusatzBasis(null, zeile, true);
+    expect(neuEintrag.person).toEqual({ name: TEAM, maId: DURCH_MAID }); expect(neuEintrag.ort).toEqual(ORT(0, 2)); expect(neuEintrag.sid).toBe("s2");
+    const an = zusatzBasis(WERT[S2], zeile, true);
+    expect(an.person).toEqual(WERT[S2].person); expect(an.ort).toEqual(WERT[S2].ort);
+    expect(an.quellen).toEqual(WERT[S2].quellen); expect(an.korrekturen).toEqual(WERT[S2].korrekturen);
+    //  les deux portes du Sakra passent par zusatzBasis ; aucune autre ne change (repository.js : 1567 lignes)
+    const src = fs.readFileSync(path.join(process.cwd(), "src/modules/zeitbefund/repository.js"), "utf8");
+    expect(src.split("\n").length - 1).toBe(1567);
+    expect((src.match(/zusatzBasis\(alt, \{ sid, tag, person, ort \}\)/g) || []).length).toBe(2);
+    expect(src).toMatch(/z\.quellen = \{ \.\.\.z\.quellen, praesenz: quelle \};/);
+  });
 
   it("AN : le bureau (Einsatzleitung, Lohn) n'est pas jugé par cette garde", async () => {
     await setzen(neu, SCHALTER, true);
