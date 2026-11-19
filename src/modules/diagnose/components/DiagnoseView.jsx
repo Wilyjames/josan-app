@@ -59,7 +59,7 @@ import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZ
   verlorenerRueckweg,
   // 05.09.2026, S13 — le point de restauration posé avant la réouverture d'un
   // mois de paie clos : le geste avait un filet neuf, il lui fallait un lecteur.
-  vorMonatOeffnenBackup,
+  vorMonatOeffnenBackup, vorMonatOeffnenBackupKopf, vorMonatOeffnenBackupVoll, letztesResetBackupKopf, sicherungNurKopfAn,   // SAUVEGARDE-PERF (19.11.2026) : perf:sicherung_nur_kopf_1119 (AUS)
   // 05.09.2026, S93 — un refus de restauration laisse sa ligne, comme les gestes
   // qui aboutissent : « aucune trace des refus dans le Verlauf » est une des
   // signatures d'échec nommées par le scénario.
@@ -336,18 +336,18 @@ export default function DiagnoseView(props) {
   // (abschluss/repository.js → `monatOeffnenSicherung`) ; sans cette ligne, le
   // point de restauration existerait sans que personne puisse le dater ni y
   // revenir — exactement le défaut que le scénario nomme.
-  const [vorMonat,setVorMonat]=useState(null);
+  const [vorMonat,setVorMonat]=useState(null); const vorMonatVoll = () => vorMonatOeffnenBackupVoll(vorMonat);   // SAUVEGARDE-PERF : sous perf:sicherung_nur_kopf_1119, la photo entière ne se lit qu'au clic
   // S108-3 (BUGS-947) : quatre de ces lectures n avaient pas de `.catch`, la ou
   //  leurs voisines en ont un. Une panne de magasin devenait une promesse
   //  rejetee sans preneur (bruit dans la console, et rien d autre), et la carte
   //  gardait son etat par defaut sans le dire. Le filet est le meme que celui
   //  des voisines : la carte reste a son etat, et elle n emporte pas l ecran.
   useEffect(()=>{dashboardResetAudit().then(setResetAudit).catch(()=>{});
-    letztesResetBackup().then(setResetBackup).catch(()=>{});
+    if (sicherungNurKopfAn()) letztesResetBackupKopf().then(setResetBackup).catch(()=>{}); else letztesResetBackup().then(setResetBackup).catch(()=>{});   // SAUVEGARDE-PERF (19.11.2026) : EIN = la tête seule
     vorWiederherstellungBackup().then(setVorWh).catch(()=>{});
     abgebrocheneWiederherstellung().then(setWhAbbruch).catch(()=>{});
     verlorenerRueckweg().then(setVrWeg).catch(()=>{});
-    vorMonatOeffnenBackup().then(setVorMonat).catch(()=>{});
+    if (sicherungNurKopfAn()) vorMonatOeffnenBackupKopf().then(setVorMonat).catch(()=>{}); else vorMonatOeffnenBackup().then(setVorMonat).catch(()=>{});   // SAUVEGARDE-PERF (19.11.2026) : EIN = la tête seule
     letzteBackupSpur().then(setLetztesBk).catch(()=>{});},[]);
   const { week, lnState, mitarbeiter, antraege, toast } = props;
   const [bump, setBump] = useState(0);
@@ -884,7 +884,7 @@ export default function DiagnoseView(props) {
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
     setBkBusy(true);
     try {
-      const r = await wiederherstellenMitRueckfrage(() => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole }), { tt, ohne: () => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole, ohneRueckweg: true }) }); if (!r) { toast && toast(tt(OHNE_RUECKWEG_NICHTS), "warn"); return; } if (r.rueckwegVerloren) toast && toast("⚠ " + tt("Kein Rückweg zur letzten Wiederherstellung") + ": " + r.rueckwegVerloren, "err");   // H3 : idem, et la perte se dit
+      const vorMonat = await vorMonatVoll(); if (!vorMonat) return;   /* SAUVEGARDE-PERF : sous EIN, la photo entière se lit ici ; AUS, c'est la même */ const r = await wiederherstellenMitRueckfrage(() => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole }), { tt, ohne: () => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole, ohneRueckweg: true }) }); if (!r) { toast && toast(tt(OHNE_RUECKWEG_NICHTS), "warn"); return; } if (r.rueckwegVerloren) toast && toast("⚠ " + tt("Kein Rückweg zur letzten Wiederherstellung") + ": " + r.rueckwegVerloren, "err");   // H3 : idem, et la perte se dit
       toast && toast("✓ " + tt("Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …")
         + " (" + r.geschrieben + " " + tt("Einträge") + ")");
       if (r.uebersprungen && r.uebersprungen.length) {   // r35 : la part n'écrase pas la valeur entière

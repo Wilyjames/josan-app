@@ -1220,3 +1220,24 @@ async function direktUeberPart(key, erwartung) {
     return !error && data === false;
   } catch { return false; }
 }
+
+// ----------------------------------------------------------
+//  SAUVEGARDE-PERF, train 45 (19.11.2026, M6.perf) — QUELQUES CHAMPS D'UNE
+//  CLEF, SANS SA VALEUR. Une photo `backup:*` est la maison entière ; l'écran
+//  Datensicherung n'en montre que la date, le mois, le motif et la personne.
+//  `felder` rend ces champs (texte, `value->>champ`), lus par le serveur, au
+//  lieu de transporter la valeur. `null` = aucune ligne (ou valeur nulle).
+//  Lecteur : `sFelder` (lib/storage.js), derrière perf:sicherung_nur_kopf_1119.
+// ----------------------------------------------------------
+const FELD_NAME = /^[A-Za-z_][A-Za-z0-9_]{0,40}$/;
+SUPABASE_SPEICHER.felder = async function felder(key, namen) {
+  const n = (Array.isArray(namen) ? namen : []).filter((x) => FELD_NAME.test(String(x)));
+  const sel = ["key", ...n.map((x) => x + ":value->>" + x)].join(",");
+  const { data, error, status } = await supabase
+    .from("app_state").select(sel).eq("key", key).not("value", "is", null).maybeSingle();
+  if (error) throw mitStatus(error, status);
+  if (!data) return null;
+  const aus = {};
+  for (const x of n) aus[x] = data[x] == null ? null : data[x];
+  return aus;
+};
