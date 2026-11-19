@@ -3017,3 +3017,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 19:08Z · cmp K28 1013 a9c39bd868a1 (homonym an->aus 19:07Z, précaution R9 cand3b) IDENTIQUE ; cartes cand3b depuis K28 : schutz 27c37fe73aff → vertrag 628f9d6b7be9 → tag 1404f0f21e1c (annule celles de rttp).
 
 ## 19:09Z · POSE cand3b @f406d4fdea — CONFORME (code, clés AUS) ; conditions 142000 + registre 1068, CyImPxx5 +5, K28 tenue ; clés depuis K28 : schutz 27c37fe73aff → vertrag 628f9d6b7be9 → sperre 08dc2addbb60 (réserve Verlauf à dire au propriétaire) → tag 4f234a3e5792 ; réserves non bloquantes rem.3/4/D-gris
+
+## 19:34Z · projektierung-choix-doc @310db5d1d1 — CONFORME (docs seules ; valeurs des fiches = constantes du code prod). Notés : 3u9g (adapter.js:223 dans hf-homonym-lesen, OUI M3), aba2 toujours À REPRENDRE, T45.5 attendue en -2 (migration 20261119191000).
