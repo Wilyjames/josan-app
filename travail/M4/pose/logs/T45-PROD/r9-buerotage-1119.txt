@@ -1,0 +1,29 @@
+R9 STAGING ma:buerotage_anzeige (t45-cand6 90f504f2bb, staging index-BeOH0_le.js) — demande M3 b97j / tqbh — écrit 06:56:54Z
+Comptes R9 fictifs : MA r9-ma-1118 (maId fictif de test), admin r9-m6-1117. Aucun nom, aucun montant. Staging seulement ; prod non touchée.
+
+Données fictives posées 06:53:42Z (UPDATE avec garde de version, état d'avant sauvé) :
+  state:buero      +2 entrées : Bürotag confirmé 2026-11-12 du MA ; Bürotag confirmé 2026-11-12 d'un AUTRE maId fictif
+  state:antraege   +1 Urlaub genehmigt 2026-11-12 du MA
+  state:verwaltung urlaubKonto du MA : 1 jour réservé le 2026-11-12
+
+(1) Solde MA = bureau sous AN — PASS
+  calcul en mémoire (code wt-c6, données staging) : bureau verdrängt 1 / effektiv = MA AN (égal) ; MA AUS diffère du bureau de 1 jour fictif
+  navigateur MA, écran Stunden, 390 et 1280 :
+    AN  : « Genommen » = réservé 1 · −1 verdrängt → égal au bureau ; bloc « Bestätigte Bürotage » présent, 1 date (la sienne)
+    AUS : « Genommen » = réservé 1, sans verdrängt (comme aujourd'hui, ≠ bureau de 1 jour fictif) ; bloc absent
+(2) Le MA ne voit que ses jours — PASS
+  serveur : app_state_ma_buero_sicht pour les ids du MA = 1 entrée, 0 d'un autre maId
+  réseau MA AN (390 et 1280) : réponses state:buero = 3, maId reçus = {celui du MA} seulement ; le maId fictif étranger absent
+  réseau MA AUS : 0 maId reçu (lecture RLS vide, comme aujourd'hui)
+(3) Dispo et Lohn inchangés, aucune écriture depuis le profil MA — PASS
+  admin 1280 (Disposition, Wochenbilanz, Lohn & Gehalt, Lohn-Monat) : state:buero lu en ligne entière via kv_zeilen_lesen,
+    AUS 38 entrées md5(ids) f66212ca25c1 = AN 38 entrées md5(ids) f66212ca25c1 ; 0 écriture ; 0 erreur console/page/http
+  profil MA (AN et AUS, 390 et 1280) : 0 requête d'écriture vers state:buero ; state:buero version 94 / updated_at 06:53:43Z inchangés de 06:53:59Z à 06:55:52Z
+(4) 390/1280 et vitesse — PASS
+  vague welle.sh C6K2 06:50:24Z–06:53:04Z : admin 1280 AUS n75 27 ms | AN n75 24 ms → PASS ; admin 390 AUS n107 34 ms | AN n107 33 ms → PASS ; MA 390 AUS n8 0 ms | AN n8 1 ms → PASS ; 0 débordement, 0 erreur, 0 http>=400, 0 console
+  écran Stunden du MA (clic → prêt) : AN 40 ms (390) / 33 ms (1280) ; AUS 37 ms (390) / 34 ms (1280) ; débordement 0
+
+Restauration 06:56:29Z : valeurs d'avant remises mot pour mot (garde de version), md5 = avant :
+  state:antraege cdc6ca11608f3e9eb8787db8639fcdbe · state:buero c78091bc07ad4c3f83cae414cf1da8ef · state:verwaltung 170fde7d9bcfeb35c618db345c80edd3
+  (versions +2 : pose puis restauration). Clé ma:buerotage_anzeige RETIRÉE du read_from du staging (comme avant).
+Outils : scratchpad r9/buero-mess.cjs, r9/buero-admin.cjs, r9/buero-rechnung.mjs, r9/welle.sh.
