@@ -1,0 +1,9 @@
+LOT45M (train 45, migrations seules, clés AUS) — M6, SQL direct, autorisation propriétaire. Fichiers de asm/t45-cand2 22aedc1c5d.
+03:05:03Z–03:05:04Z staging 20261119100100_p60b_buero_ma_eigene_tage.sql md5 303558e2ccc3 rc=0 []
+03:05:04Z–03:05:05Z staging 20261119100900_kraftstoff_tag_absage_grund.sql md5 c85b3384aa79 rc=0 []
+03:05:31Z–03:05:33Z PROD 20261119100100_p60b_buero_ma_eigene_tage.sql md5 303558e2ccc3 rc=0 []
+03:05:33Z–03:05:34Z PROD 20261119100900_kraftstoff_tag_absage_grund.sql md5 c85b3384aa79 rc=0 []
+Contrôles : functiondef app_state_ma_buero_sicht 966e899a = staging ; kraftstoff_tag_absage_pruefen d305d716 = staging ; trg_12_fuelreq_tag_absage présent (WHEN state:fuelreq seulement) ; spec state:buero = {ma:{projektor:buero}} ; greffe buero dans app_state_ma_projektion présente.
+Carte read_from avant/après : 990 d0a9050cf187, cmp IDENTIQUE. err24 0,15 h : 0 (2 lignes Hook = bruit). Porte MA ZB prod 58 411 octets, médiane ≈ 70 ms (inchangée) ; staging 13 ms.
+Relevé manifeste après pose : travail/M4/pose/logs/MANIFEST-1118/manifest-produktion-1119-0305.json (6 mentions des objets neufs ; schéma seul).
+Clés NON allumées : ma:buerotage_anzeige, kraftstoff:tag_absage_grund_1119 (après le code t45 en prod + R9).
