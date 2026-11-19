@@ -23,6 +23,24 @@ Règle pour chaque ligne : staging → R9 390/1280 + vitesse → prod → une cl
 10. À vérifier puis fermer ou faire : HF3.b (jours visibles Tank-Anfrage), J18-ANTRAEGE, POSE-1129B (clés neuves), DETTE-P90-RPC, PAIE4-RESTE / PAIE4-B4-PAUSE-D6 (+15 manquant).
 11. Eslint (M6.projektierung, branche neuve sur la tête prod) → CTRL → prod.
 
+## P1 bis — Oublis trouvés dans les branches du 08.11 au 15.11 (classement-ob-0x.tsv), 22 livraisons
+- Reprise A (m6/hf-fplan01-uk11-1119, m6/hf-istH-monatview-1119) : F-PLAN-01 + UK-11 Verwaltung ; colonne « Ist h » + MonatView 5C-R2.
+- Reprise B (m6/hf-oublis-41-42-1119) : P36 N1 cloche MA ; P101 klartext débit ; G4 appelant FG ; P75 photo→PDF MaPlan ; ancre K7 ; contraste bouton or ma-gold ; semeurs de démo à la demande ; prénom retiré d'un commentaire de prod.
+- Reprise C (m6/hf-oublis-ob01-lib-1119, m6/hf-oublis-ob01-appjsx-1119) : correctifs src/lib (F-PLAN-04/05/10/12, T-01/07/12) ; VW-17 ; blobAus client (inerte) ; Leerstand ST-14 ; compte carburant orphelin ; fin de Baustelle ; chatZuruecknehmen ; App.jsx E1 quantité Material (vrai bug) + ANNULLIERT par semaine + toggleAb ; « Zeiten bestreiten » ; cartes Rückgabe/Nachweise P106.
+- P102 Anträge : chez M3.
+Chaque reprise : CTRL → staging R9 → prod → clés une par une.
+
+## P2 bis — Portes et lignes hors read_from (relevé 07:55Z)
+- C15 : 12/15 armées ; e23 (renommage emporte les retours WhatsApp), e19_01 (chat d'Abteilung écrit par l'Abteilung), e21_02 (masque Verlauf ; sans effet tant que le journal est coupé) → vagues staging puis armement prod.
+- schreib_quittung (ligne app_config, valeur "an") → vague QUI staging puis prod.
+- rechte_nur_aktives_profil : 14 comptes à plusieurs profils perdraient l'union des droits → R9 avec un compte multi-profils au staging avant ; AUS au premier refus.
+- 6 variables de build VITE_* (RECHTE_RT_SITZUNG, RECHTE_MA_EIGENE, DATUM_STRENG, VERTRAG_KOMMA, DUPLIKAT_NACH_SPEICHERN ; LOHN_REVUE_LIB = paie, OUI M3) : à poser dans .env.production (branche + CTRL), staging, prod.
+- geld_sicht.material / vorschuss / doku (+ lesematrix state:material) : vagues GS* staging puis prod (ordre « tout allumer » du propriétaire).
+- C12 « un compte par fiche MA » : 2 fiches ont 2 comptes actifs → le bureau choisit le compte à garder (geste propriétaire), puis armement.
+- schreib_zeile.eventlog et planung:woche_archivieren : restent éteintes (journal coupé par le propriétaire ; archivage = le propriétaire doit la nommer).
+- Fait 07:50Z : clé de retour lohn:zb_team_nur_sakra_1119 (défaut fermé) ; cas Sakra (a)=4, (b)=0 envoyés à M3.
+- Fait 07:45Z : perf:datei_ansicht_merken AN.
+
 ## P2 — Interrupteurs livrés jamais allumés
 1. perf:datei_ansicht_merken : AN 07:45Z (R9 DAMb PASS), +5 en cours.
 2. unterkunft:zahlung_monat_fallback (UK-10) : vague UK10c (banc corrigé, visites admin l'une après l'autre) → prod.

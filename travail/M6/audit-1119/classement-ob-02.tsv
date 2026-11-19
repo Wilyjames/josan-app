@@ -1,0 +1,71 @@
+branche	classe	preuve courte	action
+m5/t42-c2b-statistik-1114	REVERT	ST-18 a8a6971cf9 retiré par e70261ff15 (doublon de P1 P54(a), src/lib/lohnWocheSchaetzung.js en prod) ; bus 20261114T142232Z-M2_s-wagons37b-M5-9nzm	aucune
+m1/ba-01-edge-version-1112	EN_PROD_AUTRE_FORME	FUNKTION_VERSION en prod sous T23/T24 : supabase/functions/admin-accounts/index.ts:168 (v17), notify/index.ts:85 (v13), backfill/index.ts:65	aucune
+m5/t41-fakten-uk-1114	OUBLIE	P36 N1 cloche au MA : RENDU + 4 yeux paie OK 74/74 (20261114T183605Z-M5_paiea39-r-M5-pmnx) ; M6 iwmy « poser @5c26ef7e87 » ; prod src/modules/lohn/urlaubKuerzungRepository.js sans cloche	CTRL puis cueillir 25fce04514+5c26ef7e87 (urlaubKuerzungRepository.js, fiches kontrollen sans refaire le bloc grund — M4 3kjd) ; clé lohn:urlaub_kuerzung_entscheidung ; banc b5-glocke-ma
+a/chef-uniques-t38-klassen-1112	REMPLACE	REFUSÉE au 35 (20261112T191841Z-A_chef-train-A_chef-uniques-sp1z) ; classes posées par supabase/migrations/20261113432340_t38r16_klassen_system_und_reprise.sql	aucune
+a/perf-plan-2-verlauf-1111	EN_PROD_AUTRE_FORME	posé au 40 par f820bc97a4 (F6+F10+H2) ; src/lib/verlaufTabelle.js:tabelleLesen → tabelleLesenW1 (lecture large partagée, verlauf.ein_lesen)	aucune
+a/l-audit-lohn-2-1111	EN_PROD_AUTRE_FORME	src/lib/dates.js:minutenSeitBasisRoh l.679 + MINUTEN_BERLIN/datesSchalterAn l.739 (même code, lignes jointes)	aucune
+a/mod-lib-1111	EN_PROD_AUTRE_FORME	src/lib/maSuche.js l.19 (ı ł ø đ), src/lib/baustellen-adresse.js l.91 (+plzDrin), src/lib/treffpunkt.js l.37	aucune
+m4/t41-diag-1114	OUTIL	18f1ec5a80 = citations de scripts/v10/lauf4/kontrollen.mjs (posées au 41 par dff8750d38, recalées depuis)	aucune
+m4/t42-f8-1114	REMPLACE	v1 24663adea6 NON DIAG (20261114T182602Z-DIAG-M6_ctrl-d4ag) ; v2 ec04a9b764 en prod (src/lib/kaskadeFotoH3.js)	aucune
+a/u-prep2-1111	OUTIL	WIP de relève, PATCHS-APPJSX/outils/appliquer.py	aucune
+m3/b5-entscheidung-39-1113	REMPLACE	433060 v2 jamais posée ; B5 posé sous supabase/migrations/20261113433310_b5_urlaubkuerzung_entscheidung.sql (887a3d89d2, t41 P36)	aucune
+m4/t41-vw04-maske-v2-1114	REFUSE	« NE PAS prendre m4/t41-vw04-maske-v2-1114 (catalogue refusé) » 20261114T182229Z-M4-M6-e3q2 ; masque en prod src/modules/verwaltung/medizinSicht.js	aucune
+m4/t42-p101-klartext-1114	OUBLIE	RENDU 20261114T194926Z-M6_a2-droits-M6_ctrl-9w19, aucun verdict ; prod src/lib/fehlerKlartext.js sans drosselSatz (le 42501 de débit A21 dit « pas le droit »)	CTRL puis cueillir 963a75e242 (fehlerKlartext.js, clé chat:teamchat_id_drossel déjà connue en prod, banc p101 9/9)
+a/rev-lib-1111	EN_PROD_AUTRE_FORME	src/lib/lohn.js:1073 echteUhrzeit (lohn_revue_lib) ; src/lib/export/datev.js:csvFeld l.155 formelSchutz ; src/lib/format.js:initials l.243	aucune
+a/u-app1-f-1111	OUBLIE	② posé au 44 (H5, cueilli 3634482de5, 20261117T071256Z-M3_ma-a-M6_ctrl-6voi) ; ① 76948cd779 (8 semeurs de démo à la demande) RENDU 20261112T001309Z-A_u-app1-A_l-perf-r5cj, jamais posé ni refusé	trancher ① (perf démarrage) ; si oui cueillir 76948cd779 (App.jsx, jeton App.jsx)
+m3/css-cibles-1111	REMPLACE	W5c-cibles-2 remplace W5 (20261112T051746Z-M3_chef-css-A-2ggr) ; nkInfoZiel/entscheidungsfeldZiel en prod	aucune
+a/mod-ma-profil-1111	EN_PROD_AUTRE_FORME	via a/rev-ma-profil-1111 : src/modules/ma-profil/ProfilMaquette.jsx l.689 formatTel(notfallTel), l.583 « läuft heute ab », l.159 refs d'envoi (nwSendetRef retiré R4 7cdb6bb6ec)	aucune
+m1/ba-07-gf-1111	EN_PROD_AUTRE_FORME	F2 REPRIS (20261113T080220Z-M1_a2-outils-M1-4c1d) ; src/modules/assistent/components/AssistentFrage.jsx l.394 (exemple selon darf/maModus)	aucune
+m3/t42-ma-a-1114	OUBLIE	P102 RENDU (s4g6), jamais de verdict CTRL ; déjà signalé 20261119T071825Z-M6-M3-uidl ; prod src/modules/abwesenheit/repository.js:253 sans le retour P102	CTRL puis cueillir 3a098f9bf2 (repository.js, banc rouge→vert)
+a/chef-uniques-magold-1111	OUBLIE	« posé sans verdict train » au 33 puis R1 du 40 → C-CSS → A11Y-TUTO (20261114T100212Z), jamais codé ; prod src/styles/ma-app.js:738 garde opacity:.75	1 ligne ma-app.js:738 + scripts/maquette/palette-zu-modul.cjs (7bbb5a99e1), jeton styles
+m3/t41-plan-a-1114	OUTIL	330b20e6ee = commentaires seuls (retrait de noms) dans scripts/dispo/woche-ersetzen-tabellen.mjs et src/lib/dispo/wocheErsetzenPlan.js ; aucun comportement	optionnel : un prénom reste en commentaire wocheErsetzenPlan.js:331
+m5/t41-plan-a-1114-r	EN_PROD_AUTRE_FORME	même sujet que lot-02 dda8cd5aef : outil réparé T44.15, scripts/dispo/woche-ersetzen-tabellen.mjs sicherungZiel l.252/395	aucune
+a/hotfix-ecrans-bureau-1111	EN_PROD_AUTRE_FORME	lot 3 dans src/styles/bueroEcrans.js l.54-56 (.sx-link retiré le 14.11) ; reste = outil HOTFIX-ECRANS/outils	aucune
+a/u-app3-d-1111	EN_PROD_AUTRE_FORME	src/legacy/App.jsx:3602 PASSWORT_MIN ; App.jsx:10174 fahrerKandidaten sous planung:fahrer_kandidaten ; AV-18 retrouvé	aucune
+m3/t41b-ln-a-1114	ABANDONNE	part absente = F6 64b1871220 (base fusionnée) ; archivage des semaines RETIRÉ le 15.11 sur ordre du propriétaire (src/data/repositories/planung.js:643) ; P76 de la branche est en prod	aucune
+m3/t42d-app37-1114	REMPLACE	FZ-05 refait au 44 : src/modules/fuhrpark/tuevNeu.js:45 + ereignisIdempotentSchalter.js (CONFORME file 44, 20261116T223950Z-M6_ctrl-M6-38qs)	aucune
+m5/t42-c6a-1114	REMPLACE	doublon FZ-05 (même commit que t42d-app37) ; refait au 44 tuevNeu.js:45	aucune
+m5/t42-sm14-1114	REMPLACE	même défaut corrigé par f2963fec48 (T42 C-MA-b P3 P104 (e) « un seul Fuer dich ») dans src/modules/smart/components/LageMitarbeiter.jsx	aucune
+a/u-app3-h-1111	EN_PROD_AUTRE_FORME	src/legacy/App.jsx:20340 « Meine Meldungen » sous ma:meine_meldungen ; src/lib/echtzeitKarte.js régénérée	aucune
+m3/t41-le-b-1114	EN_PROD_AUTRE_FORME	src/modules/lohn/abwesenheitHinweise.js:29 urlaubKuerzungAusgeblendet (lohn:urlaub_kuerzung_ausblenden)	aucune
+a/u-app1-ba02-26-1111	EN_PROD_AUTRE_FORME	src/modules/stammdaten/StammdatenSchirm.jsx:Stammdaten startSuche l.74 + src/modules/koordination/stammZiel.js (stammdaten:start_suche)	aucune
+a/u-app1-ba07-f9-1111	OUBLIE	F2 « Ist h » : src/modules/statistik/istStunden.js en prod mais App.jsx:MonatView (l.12527) sans la colonne ; F2 portée dans lignes T41/5C-R2 (paie OK 20261114T165223Z-M5_paiea39-r-M5-sju1), 5C-R2 jamais posé	poser F2 dans MonatView (bcd5b4a6d1 ou travail/M4/lignes/T41/5C-R2) avec le lecteur w3-pm-lohn resserré ; jeton App.jsx
+m3/t41-ma-b-1114	REVERT	792084bef9 revert de P66 (doublon de P1 P40 posé via m3/t41-lu 6cc84ef773)	aucune
+m1/ba-14-aides-garde-1112	OUTIL	scripts/v10/gemeinsam.mjs (aides navigateur des bancs)	aucune
+m3/css-navfaden-1112	EN_PROD_AUTRE_FORME	src/modules/navigation/navFadenCibles.css posé par T40 J3 (16f79f256e) SANS le marqueur --w8-navfaden	optionnel : 1 ligne `.nav-faden{--w8-navfaden:1}` sinon banc navfaden-cibles-browser rouge s'il est joué
+m4/t42-a11y-1114	REMPLACE	J4 remplacé par P104 sheetOeffnen (src/modules/maHeute/components/HeuteKarten.jsx:109) ; part 72 px retirée 951e0e35b0	aucune
+a/l-p083-1111	EN_PROD_AUTRE_FORME	src/lib/assistent/fachfragen.js:anomalieFrage l.300 (fremdesThema) → NICHT_GEMESSEN.kraftstoff_anomalie l.213 ; GEH_ZU dans auftragKatalog.js:84	aucune
+a/rev-dispoteam-1111	EN_PROD_AUTRE_FORME	src/modules/dispoteam/komm/KommTeam.jsx l.73 ENTWURF (P097-1), l.437	aucune
+m3/t31-37-1113	EN_PROD_AUTRE_FORME	MaPlan sorti d'App.jsx : src/modules/ma/MaPlan.jsx:762 (fenêtre LN-Upload, dialogA11y)	aucune
+m3/t41-ma-a-1114	REVERT	61ab6653f7 retire App.jsx de la branche (fichier à jeton), rien à poser	aucune
+m5/t41-fz02-1114	EN_PROD_AUTRE_FORME	78e8302d8a pris par allumage sur ln-a (décision M5 20261114T180515Z-M5-M1_allumage-26gj) ; src/lib/dokument/lnL1Schalter.js:12 lit schalterKarte	aucune
+m5/t42-c6b-1114	OUBLIE	G4 : porte src/modules/gemeinsam/ModulBereiche.jsx (zahlReiter, forme b) en prod, appelant FG absent ; RENDU fc756f7ea1 (20261114T153533Z-M2_s-droits37-M5-bup1), aucun verdict	CTRL puis cueillir 42cd0435f7 (+9e669dc79e) dans FahrgemeinschaftBereich.jsx
+m5/t42-lz-1114-r	REVERT	eea996b019 retour de aeaa2b907d (VW-04 reste au 41, posée sur m5/t41-p57b-1114)	aucune
+a/l-refus-10-1111	EN_PROD_AUTRE_FORME	src/lib/rechteKatalog.js l.109 standard + chefin (A8 14.11)	aucune
+a/u-app1-i-1111	EN_PROD_AUTRE_FORME	src/legacy/App.jsx:15324 champ d'adresse fermé (darfBaustellenAdresseBearbeiten + baustelle_adresse_nur_param)	aucune
+m3/t41-p75-cma-1114	OUBLIE	P75 D9 en prod pour Postfach/Sakra (LnPostfach.jsx:938, SakraLnBereich.jsx:82) mais pas MaPlan (src/modules/ma/MaPlan.jsx:96/760 PDF seul) ; RENDU 20261114T122651Z-M3_ma-b-M3-5uvy	cueillir ab135aa19d (3 lignes MaPlan.jsx, sous ln:foto_pdf AUS)
+m4/t41-socle-1114	EN_PROD_AUTRE_FORME	src/lib/storage.js:sGetPraefix l.609-620 (I3 sous une autre forme)	aucune
+m4/t42-auth-1114	EN_PROD_AUTRE_FORME	code retrouvé : src/AuthGate.jsx (lesen:spiegel_konto_marke)	aucune
+m4/t42-h7-1114	OUTIL	scripts/porte-rendu.mjs (outil de porte)	aucune
+m5/t41-qm-1114	EN_PROD_AUTRE_FORME	P84 posé par e6728f94a6 (kompass SCHALTER_REGELN) ; src/lib/smart/dimensionen.js:105 garde nk_bewertung_offen en RADAR ; rouges smart-a-die-sieben épinglés par DIAG (20261115T174807Z)	aucune
+a/rev-fahrgemeinschaft-1111	EN_PROD_AUTRE_FORME	src/modules/fahrgemeinschaft/repository.js:parcFrisch l.73 et l.789	aucune
+a/rev-matabbar-1111	EN_PROD_AUTRE_FORME	src/modules/maTabbar/maquette-tabbar.css l.46 (tactile garde la colonne, souris hover:hover garde le retrait)	aucune
+a/u-app3-e-1111	EN_PROD_AUTRE_FORME	src/modules/verlauf/aktionen.js:117 nachweis_entfernt (source 84d6e82f12 citée)	aucune
+b/oracle-durchfuehrung-0911	OUTIL	fiches scripts/v10/lauf4/kontrollen.mjs	aucune
+m2/audit-parcours-1111	EN_PROD_AUTRE_FORME	src/modules/audit/components/AuditMappe.jsx:520 phrase Nachweis-Paket réécrite (plus de promesse au Datencenter)	aucune
+m2/audit-parcours-2-1111	EN_PROD_AUTRE_FORME	doublon de m2/audit-parcours-1111 (même sujet) ; AuditMappe.jsx:520	aucune
+m2/zero-authgate-1111	EN_PROD_AUTRE_FORME	C1 train 40 (cc8d8fb85f) : src/AuthGate.jsx:604 getSession avant profiles	aucune
+m2/zero-pr-ma-f-05-1111	EN_PROD_AUTRE_FORME	code retrouvé dans src/styles/ma-app.js (= P63 bfd5ef24db)	aucune
+m3/t40-p25-cma-1114	EN_PROD_AUTRE_FORME	src/modules/maDesign2/plan/Plan.jsx:163 selbstAntwortErlaubt	aucune
+m3/t42-le-b-1114	EN_PROD_AUTRE_FORME	src/modules/lohn/einstellungen/katalog.js l.84-85 A8 en art « code »	aucune
+m4/t42-droits-1114	EN_PROD_AUTRE_FORME	src/lib/dokument/korrekturFeldRecht.js + ablage.js:2642 feldRechtAktiv	aucune
+m5/t42-st17-1114	EN_PROD_AUTRE_FORME	lignes retrouvées dans src/modules/statistik/wirtschaft.js	aucune
+a/u-app3-f-1111	EN_PROD_AUTRE_FORME	src/legacy/App.jsx:1351 akteurMaIdAn (classement-lot-00)	aucune
+m1/ba-05-suite-1111	EN_PROD_AUTRE_FORME	carte src/lib/echtzeitKarte.js régénérée en prod ; Meine Meldungen en prod (App.jsx:20340)	aucune
+m3/t36-w1-37-1113	EN_PROD_AUTRE_FORME	src/legacy/App.jsx:14840 réexport (5C-R1 posé, sans Empty)	aucune
+m3/t41-lu-1114	EN_PROD_AUTRE_FORME	src/modules/verwaltung/components/VerwaltungBereich.jsx:70 import luAn	aucune
+m3/t42-f3-plan-a-1114	ABANDONNE	remplacée par m5/t42-f3-plan-a-1114-r@d8d4e464c1 (20261114T131529Z-M5-M4-j02k), puis archivage retiré le 15.11 (planung.js:643)	aucune
+m3/t45-37-1113	ABANDONNE	ABANDON DÉCLARÉ 20261113T182934Z-M1_ba-24-M4-0kr9 (« NE PAS LIVRER ») ; KennzahlenSchirm reste en faul() App.jsx:699	aucune
+m4/t40-vollzugriff-1114	EN_PROD_AUTRE_FORME	src/lib/rechteSpeicher.js:124 (repli = standard du catalogue)	aucune
+m5/t41-ba04-1114	OUBLIE	ancre K7 RENDU 20261114T174535Z-M1_a2-ma-M5-mc7w, transmise CTRL ; prod DurchfuehrungBoard.jsx sans data-anker durchfuehrung.krank-df-zuruecknehmen	cueillir df9b374a42 (1 ligne, banc ⑪)
