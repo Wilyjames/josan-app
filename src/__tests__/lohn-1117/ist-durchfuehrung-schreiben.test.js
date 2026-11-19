@@ -1,7 +1,7 @@
 // 18.11.2026 · ticket M6 : sous lohn:ist_durchfuehrung_schreiben_1118, l'Istzeit libérée par la Lohnbuchhaltung ne pose
 // QUE la Durchführung. La Bestätigung reste au Disponent : si elle manque, rien n'est tenté et l'écran le dit.
 // AUS = aujourd'hui. MONDE INVENTÉ.
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import { MEM, setDemo, setGlobalDemo, sGet, sSet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
@@ -13,7 +13,7 @@ import { durchfuehrungRepository } from "../../modules/durchfuehrung/repository.
 import { wochenStatus, sKey, alleSchichtenVon } from "../../modules/bestaetigung/logic.js";
 import { statusVon, dsKey } from "../../modules/durchfuehrung/logic.js";
 import { IST_SCHRITTE_SCHALTER, istSchrittBestaetigung } from "../../modules/zeitbefund/istSchritte.js";
-import { IST_DURCHFUEHRUNG_SCHALTER, IST_BESTAETIGUNG_FEHLT, IST_BESTAETIGUNG_FEHLT_TEXT, IST_SCHICHT_ABGELEHNT, IST_SCHICHT_ABGELEHNT_TEXT, IST_SCHICHT_PENDELN, IST_SCHICHT_PENDELN_TEXT, istDurchfuehrungHinweis } from "../../modules/zeitbefund/istDurchfuehrung.js";
+import { IST_DURCHFUEHRUNG_SCHALTER, IST_BESTAETIGUNG_FEHLT, IST_BESTAETIGUNG_FEHLT_TEXT, IST_SCHICHT_ABGELEHNT, IST_SCHICHT_ABGELEHNT_TEXT, IST_SCHICHT_PENDELN, IST_SCHICHT_PENDELN_TEXT, IST_BESTAETIGUNG_UNLESBAR_TEXT, IST_DURCHFUEHRUNG_FEHLER_TEXT, istDurchfuehrungHinweis } from "../../modules/zeitbefund/istDurchfuehrung.js";
 import { lohnEntscheidSetzen } from "../../lib/lohnEntscheide1111.js";
 
 const TAG = "02.11-08.11.26", MONTAG = "2026-11-02", NAME = "Testperson Beta", ID = "ma-ds-b";
@@ -109,6 +109,50 @@ describe("lohn:ist_durchfuehrung_schreiben_1118 — l'Istzeit du Lohn ne pose qu
     const r = await setzen();
     expect(r.schritte).toEqual({ bestaetigung: "fehler: kein_lohn", durchfuehrung: "fehler: kein_lohn" });
     expect(await durchfuehrung()).toBe("offen");
+  });
+  //  19.11.2026 · condition M3 n° 3 (M3.paie sdii, CTRL 12:36Z) : le « fehler: » MUET. Sous AN, si la lecture de la
+  //  Bestätigung tombe, ou si la Durchführung ne s'écrit pas, l'écran disait « Ist-Zeit freigegeben — … » en VERT.
+  it("AN, la lecture de la Bestätigung tombe : rien n'est tenté ET l'écran AVERTIT (plus de message vert)", async () => {
+    await dispoBestaetigt();
+    lohnEntscheidSetzen(IST_DURCHFUEHRUNG_SCHALTER, true);
+    const spy = vi.spyOn(bestaetigungRepository, "list").mockRejectedValueOnce(new Error("Netz weg (erfunden)"));
+    try {
+      const vor = await spur();
+      const r = await setzen();
+      expect(r.ist).toBeTruthy();
+      expect(r.schritte.bestaetigung).toMatch(/^fehler: /);
+      expect(r.schritte.durchfuehrung).toBe(r.schritte.bestaetigung);   // rien tenté
+      expect(await spur()).toEqual(vor);
+      expect(istDurchfuehrungHinweis(r)).toBe(IST_BESTAETIGUNG_UNLESBAR_TEXT);
+    } finally { spy.mockRestore(); }
+  });
+  it("AN, la Schicht est confirmée mais la Durchführung ne s'écrit pas : l'écran AVERTIT", async () => {
+    await dispoBestaetigt();
+    lohnEntscheidSetzen(IST_DURCHFUEHRUNG_SCHALTER, true);
+    const spy = vi.spyOn(durchfuehrungRepository, "setzen").mockRejectedValueOnce(new Error("Kollision (erfunden)"));
+    try {
+      const r = await setzen();
+      expect(r.schritte).toMatchObject({ bestaetigung: "schon" });
+      expect(r.schritte.durchfuehrung).toMatch(/^fehler: /);
+      expect(await durchfuehrung()).toBe("offen");
+      expect(istDurchfuehrungHinweis(r)).toBe(IST_DURCHFUEHRUNG_FEHLER_TEXT);
+    } finally { spy.mockRestore(); }
+  });
+  it("le texte d'avertissement, cas par cas : « fehler: » → avertissement ; kein_lohn (garde de rôle) et AUS → comme aujourd'hui", () => {
+    const h = (bestaetigung, durchfuehrung) => istDurchfuehrungHinweis({ schritte: { bestaetigung, durchfuehrung } });
+    lohnEntscheidSetzen(IST_DURCHFUEHRUNG_SCHALTER, true);
+    expect(h("fehler: Schicht nicht gefunden", "fehler: Schicht nicht gefunden")).toBe(IST_BESTAETIGUNG_UNLESBAR_TEXT);
+    expect(h("fehler: x", "fehler: x")).toBe(IST_BESTAETIGUNG_UNLESBAR_TEXT);
+    expect(h("schon", "fehler: y")).toBe(IST_DURCHFUEHRUNG_FEHLER_TEXT);
+    expect(h("schon", "gesetzt")).toBeNull();
+    expect(h("schon", "schon")).toBeNull();
+    expect(h(IST_BESTAETIGUNG_FEHLT, IST_BESTAETIGUNG_FEHLT)).toBe(IST_BESTAETIGUNG_FEHLT_TEXT);
+    expect(h("fehler: kein_lohn", "fehler: kein_lohn")).toBeNull();
+    expect(istDurchfuehrungHinweis(null)).toBeNull();
+    lohnEntscheidSetzen(IST_DURCHFUEHRUNG_SCHALTER, false);   // AUS : aujourd'hui, à l'identique
+    expect(h("fehler: x", "fehler: x")).toBeNull();
+    expect(h("schon", "fehler: y")).toBeNull();
+    expect(h(IST_BESTAETIGUNG_FEHLT, IST_BESTAETIGUNG_FEHLT)).toBe(IST_BESTAETIGUNG_FEHLT_TEXT);
   });
   it("l'écran (Zeiterfassung, « freigeben ») montre le texte en avertissement", () => {
     const src = fs.readFileSync("src/modules/zeitbefund/components/Zeiterfassung.jsx", "utf8");

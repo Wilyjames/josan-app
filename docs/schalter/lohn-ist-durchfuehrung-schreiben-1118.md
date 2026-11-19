@@ -20,3 +20,13 @@ update public.app_config set value = value || '{"lohn:ist_durchfuehrung_schreibe
 ```
 Contrôle (staging, compte Lohn) : une Schicht confirmée par le Disponent, Istzeit libérée → Durchführung « durchgeführt » ; une Schicht « offen », refusée ou « pendeln » → l'avertissement s'affiche, ni Bestätigung ni Durchführung n'est écrite.
 Retour en arrière : supprimer l'entrée. Les Durchführungen déjà posées restent (constat remis à « offen » par le geste habituel).
+
+## Le « fehler: » muet — corrigé (19.11.2026, condition M3 n° 3, M3.paie sdii)
+Sous AN, deux pannes affichaient le message vert « Ist-Zeit freigegeben — … » :
+- la lecture de la Bestätigung tombe, ou la Schicht est introuvable (`schritte.bestaetigung = "fehler: …"`) ;
+- la Schicht est confirmée mais la Durchführung ne s'écrit pas (`schritte.durchfuehrung = "fehler: …"`).
+Dans les deux cas rien n'était faux en base, mais l'écran se taisait. Maintenant `istDurchfuehrungHinweis` rend un avertissement (`warn`) :
+- `IST_BESTAETIGUNG_UNLESBAR_TEXT` : « Ist-Zeit freigegeben. Die Bestätigung konnte nicht gelesen werden — keine Durchführung gesetzt. Bitte neu laden und erneut prüfen. »
+- `IST_DURCHFUEHRUNG_FEHLER_TEXT` : « Ist-Zeit freigegeben. Die Durchführung konnte nicht gesetzt werden — bitte erneut versuchen. »
+`fehler: kein_lohn` (la garde de rôle : aucune étape tentée) reste comme aujourd'hui. AUS : identique à aujourd'hui. Aucune écriture ne change.
+Banc : `src/__tests__/lohn-1117/ist-durchfuehrung-schreiben.test.js`, vraies pannes (lecture et écriture) simulées sur le vrai chemin `istSetzen`, Berlin et UTC.
