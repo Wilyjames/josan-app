@@ -1,0 +1,10 @@
+LOTMZ (J18-MZ-PROD, garde mois clos) — pose prod par M6 (nouveau compte), autorisation SQL direct + allumage du propriétaire (19.11, ~00:00Z).
+Migrations (chacune dans begin; … commit;, sql-mondes production, rc=0) :
+  00:02:36Z 20261118140000_lohn_monat_zu_conf2_durchfuehrung  md5 2410fc1ec276
+  00:02:37Z 20261118140500_lohn_monat_zuweisung_garde_induit  md5 5decdaa9439d
+  00:02:38Z 20261118140600_lohn_monat_zu_sonde_angleichen     md5 6788a09fb7f3
+Contrôle 00:02:50Z : pg_get_functiondef md5 prod = staging pour lohn_monat_conf2_ds_garde 53ed111b, lohn_monat_zu_conf2_ds_an 58176fda, lohn_monat_zuweisung_garde df59c2be (sans pg_trigger_depth), lohn_schicht_tag ee0ab677, dokumente_probe_wachen_angleichen 6b7d6fcf (inchangée). Déclencheurs trg_17_lohn_monat_{conf2_ds,listen,nachweis,zuweisung} présents (4/4). Clé null. err24 0,1 h : 0 erreur (2 lignes info).
+Carte avant clé : 958 516c6ad99518.
+Clé lohn:monat_zu_conf2_durchfuehrung_1118 = an : 00:06:00.103Z (minute pleine), retour 00:06:01Z.
+Carte après : 959 010d8637276a = prod-attendu-lotMZ-1954-01-CTRL.json : cmp IDENTIQUE. err24 0,1 h : 0.
++5 00:11:00Z (15 échantillons, index-BolgA_75.js) : accueil méd 0,187 s (min 0,131 max 0,676) ; bundle méd 0,236 s (min 0,172 max 0,366). err24 0,2 h = 0 erreur (1 ligne info). Carte 959 010d8637276a tenue. Repère avant clé (ancien M6, 23:54Z) : accueil 0,264.

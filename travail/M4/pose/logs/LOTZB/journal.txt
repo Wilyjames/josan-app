@@ -1,0 +1,9 @@
+LOTZB (J18-ZB-PROD, fuite Zeitbefunde) — MIGRATIONS posées en prod par M6 (nouveau compte), autorisation propriétaire SQL direct (19.11 ~00:00Z). CLÉS NON ALLUMÉES.
+Migrations (chacune begin; … commit;, sql-mondes production, rc=0), après LOTMZ :
+  00:11:53Z 20261118150000_lohn_sakra_zeitbefunde_server  md5 bda757016af7
+  00:11:54Z 20261118150100_lohn_sakra_zeitbefunde_tempo   md5 acce3ee963a0
+  00:11:55Z 20261118150200_lohn_sakra_zb_korrektur        md5 89e5da22ac0e
+Avant (00:11:39Z) : app_state_eigen_spec_von c4b86cfe8dad, app_state_ma_zeitbefunde_sicht 5650c5bdbacc, 0 marque ; max schema_migrations 20261116140100 (SQL direct hors registre supabase, comme LOTMZ).
+Après (00:12:04Z), md5 functiondef prod = staging à l'octet : app_state_eigen_spec_von 3c2f50d985e2 (1 marque sakra_zb), app_state_ma_zeitbefunde_sicht 2386b6df6a59 (1 marque), lohn_sakra_zb_an c7cb0b5ff600, lohn_sakra_zb_spec ebc1ffdd4aec, lohn_sakra_zb_sicht db302a813b04, lohn_sakra_zb_zellen d2368218ea6f. Spec state:zeitbefunde 9bdd62bd1b5a3538c797622d9cce3088 inchangée (staging idem).
+Clé lohn:sakra_zeitbefunde_server_1118 : null (AUS) → comportement d'aujourd'hui. Carte 959 010d8637276a inchangée. err24 0,1 h : 0 erreur.
+ALLUMAGE : attend 150400 (LOHN, après 8aah) + CTRL + OUI M3/M3.paie + staging/R9, puis les DEUX clés (sakra_zeitbefunde_server_1118 et zb_fremd_schreiben_1118) dans la même minute ; abrechnung_nur_lohn lue avant/après ; porte MA ≤ 88 ms ; octets ≪ 442 017. Carte lotZB à refaire par CTRL sur la base 959 010d.

@@ -2901,7 +2901,7 @@
    "prevu": "",
    "attendu": "959 e6096ae1f2c8",
    "type": "etape",
-   "note": "BLOQUÉ : garde-fou de permission (refus 15:06Z) ; ne pas contourner ; attend l'autorisation du propriétaire. Carte CTRL lotZB-1954-01 (959, e6096ae1f2c8), à refaire si la base change. | 23:18Z nouveau compte : sql-mondes.mjs refusé par le garde-fou même en SELECT ; 23:29Z écriture d'une règle d'autorisation refusée aussi. Kit prêt (/home/user/kit-pose, md5 conformes). Attend que le propriétaire passe le mode en « Accept edits » ou commite les règles d'autorisation.",
+   "note": "19.11 00:11:53–55Z : 150000/150100/150200 POSÉES en prod (begin/commit, functiondef = staging, marques 1/1, spec 9bdd inchangée, clé AUS, err24 0) — travail/M4/pose/logs/LOTZB/journal.txt. RESTE : clés lohn:sakra_zeitbefunde_server_1118 + lohn:zb_fremd_schreiben_1118 même minute, après 150400 (J18-ZB-SCHREIBEN-HF) + CTRL + OUI M3/M3.paie + staging/R9 ; carte lotZB à refaire par CTRL sur base 959 010d.",
    "id": "J18-ZB-PROD",
    "phase": "Journée 18.11",
    "quoi": "FUITE ZEITBEFUNDE OUVERTE : poser 150000 → 150100 → 150200 en prod (SQL direct, registre, functiondef), puis clé lohn:sakra_zeitbefunde_server_1118 sur minute pleine, porte MA ≤ 88 ms ET octets ≪ 442 017, +5",
@@ -2927,9 +2927,9 @@
    "apres": [
     "J18-MZ-STAGING"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T00:11:17Z",
+   "preuve": "travail/M4/pose/logs/LOTMZ/journal.txt : 3 migrations prod 00:02:36–38Z, functiondef = staging, clé an 00:06:00Z",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2938,7 +2938,7 @@
    "phase": "Journée 18.11",
    "quoi": "Garde mois clos en prod : 140000, 140500, 140600, functiondef sans pg_trigger_depth, 4 triggers, puis clé lohn:monat_zu_conf2_durchfuehrung_1118",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "carte 959 010d8637276a cmp IDENTIQUE prod-attendu-lotMZ-1954-01-CTRL ; err24 0 ; +5 accueil 0,187 s"
   },
   {
    "apres": [],
