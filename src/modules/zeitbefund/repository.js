@@ -46,7 +46,7 @@
 import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
-import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
+import { clean, namensSchluessel } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle, istMaIdWahl } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit, dwKey } from "../durchfuehrung/logic.js";
@@ -238,7 +238,7 @@ const leeresZusatz = (alt, { sid, tag, person, ort }) => ({
   quellen: (alt && alt.quellen) || {},
   korrekturen: (alt && Array.isArray(alt.korrekturen)) ? alt.korrekturen : [],
   klaerungRef: (alt && alt.klaerungRef) || null,
-});
+}); export const ZB_FREMD_SCHREIBEN_SCHALTER = "lohn:zb_fremd_schreiben_1118"; export const zbFremd = (alt, { id = "", wer = "", rolle = "" } = {}) => !!alt && istMaRolle(rolle) && !!namensSchluessel(wer) && namensSchluessel(wer) !== namensSchluessel((alt.person && clean(alt.person.name)) || String(id).split("|p:")[1] || ""); export const zusatzBasis = (alt, { sid, tag, person, ort }, an = (() => { try { return schalterAn(ZB_FREMD_SCHREIBEN_SCHALTER); } catch { return false; } })(), kontext = {}) => leeresZusatz(alt, an && zbFremd(alt, kontext) ? { sid, tag } : { sid, tag, person, ort });   // 150400 (CTRL 8aah, M3 duez) : AN, l'entrée EXISTANTE d'un AUTRE (session MA, identité comme le serveur : nom replié, sinon la part |p: de la clé) garde SON nom, SON maId, SON ort ; sa propre entrée, le bureau, une entrée nouvelle et AUS = la ligne du plan, comme aujourd'hui
 
 // ------------------------------------------------------------
 //  LES MIROIRS. Chaque écriture repose UNE case, jamais l'objet entier :
@@ -386,7 +386,7 @@ const _roh = {
           name: clean(person && person.name) });
     }
     await zusatzSchreiben(id, (alt) => {
-      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      const z = zusatzBasis(alt, { sid, tag, person, ort }, undefined, { id, wer: melder, rolle });   // 150400 (CTRL 8aah, M3 duez)
       z.quellen = { ...z.quellen, praesenz: quelle };
       return z;
     });
@@ -516,7 +516,7 @@ const _roh = {
     let schonAbgerechnet = false;   // ZF-03 : la case porte-t-elle déjà un décompte du Lohn-Manager ?
     await zusatzSchreiben(id, (alt) => {
       schonAbgerechnet = !!letzteAbrechnung(alt && alt.korrekturen);
-      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      const z = zusatzBasis(alt, { sid, tag, person, ort }, undefined, { id, wer: akteur, rolle });   // 150400 (CTRL 8aah, M3 duez)
       z.quellen = { ...z.quellen, ist: quelle };
       return z;
     });
