@@ -668,6 +668,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "lohn:monat_zu_antraege_1118",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-monat-zu-antraege-1118.md",
+   "migration": "20261118160000_lohn_monat_zu_antraege.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "ma:arbeitsunfall",
    "prod": null,
    "staging": null,
