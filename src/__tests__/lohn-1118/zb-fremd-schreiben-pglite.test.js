@@ -11,7 +11,7 @@ import path from "node:path";
 import { basisAufbauen, als, code, KONTEN } from "../droits-fuites/_basis.js";
 import { emptyBlock, packWeek } from "../../lib/woche.js";
 import { zusatzBasis } from "../../modules/zeitbefund/repository.js";
-import { zusatzOhneSid } from "../../modules/zeitbefund/adapter.js";
+import { zusatzOhneSid, eKey } from "../../modules/zeitbefund/adapter.js";
 
 const MIG = "20261118150400_lohn_zb_fremd_schreiben.sql";
 const SCHALTER = "lohn:zb_fremd_schreiben_1118";
@@ -34,8 +34,8 @@ function woche() {
   const b0 = emptyBlock(), b1 = emptyBlock();
   b0.titles[0] = "BANK-TEAM"; b1.titles[0] = "BANK-ANDERE";
   b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-15:00" }; b1.days[0] = { ...b1.days[0], uhrzeit: "07:00-15:00" };
-  const zeile = (n) => ({ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { funktion: "100 SI", gemeldet: n, abgerechnet: "", auto: "" } : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
-  b0.pers = [zeile(ICH), zeile(TEAM)];
+  const zeile = (n, f = "100 SI") => ({ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { funktion: f, gemeldet: n, abgerechnet: "", auto: "" } : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+  b0.pers = [zeile(ICH, "150 SAKRA"), zeile(TEAM)];   // le MA est le Sakra de la Schicht (il saisit l'Ist de son équipe)
   b1.pers = [zeile(FREMD)];
   return { tag: TAG, monday: new Date(2026, 10, 16).toISOString(), blocks: [b0, b1] };
 }
@@ -83,6 +83,7 @@ const GESTEN = {
   "Meldung M3 Zeile verschoben": echteMeldung("M3", true),
   "Meldung M4 ohne sid": echteMeldung("M4", true),
   "Ist M3 (Sakra, fremd) — quellen.ist": echteMeldung("M3", true, "ist"),
+  "Ist + umbenennen (fremd)": (w) => { echteMeldung("M3", true, "ist")(w); w[S2] = { ...w[S2], person: { ...w[S2].person, name: ICH } }; },
   "umbenennen (fremd, mit sid)": (w) => { w[S2] = { ...w[S2], person: { ...w[S2].person, name: ICH } }; },
   "maId setzen (fremd)": (w) => { w[S2] = { ...w[S2], person: { ...w[S2].person, maId: KONTEN.ma.maId } }; },
   "ort ändern (fremd, im Team)": (w) => { w[S2] = { ...w[S2], ort: { ...w[S2].ort, pi: 0 } }; },
@@ -128,9 +129,9 @@ const ERWARTET = {
   "Meldung M2 maId der Durchführung (Client vorher)": "42501", "Meldung M3 Zeile verschoben (Client vorher)": "42501",
   "Meldung M4 ohne sid (Client vorher)": "42501",
   "Meldung M2 maId der Durchführung": "ok", "Meldung M3 Zeile verschoben": "ok", "Meldung M4 ohne sid": "ok",
-  //  liste stricte (ts, quellen.praesenz) : l'Ist du Sakra sur un collègue reste refusé — EN ATTENTE de la décision
-  //  CTRL / M3.paie (quellen.ist dans la liste ou non) ; ce cas fixe l'état d'aujourd'hui de la branche
-  "Ist M3 (Sakra, fremd) — quellen.ist": "42501",
+  //  décision M6 19.11 00:52 Berlin : la liste = ts, quellen.praesenz, quellen.ist — l'Ist du Sakra sur un collègue passe ;
+  //  quellen.ist + nom changé reste refusé
+  "Ist M3 (Sakra, fremd) — quellen.ist": "ok", "Ist + umbenennen (fremd)": "42501",
 };
 
 describe("state:zeitbefunde · le MA n'écrit que la Meldung sur l'entrée d'un collègue (150400)", () => {
@@ -191,6 +192,32 @@ describe("state:zeitbefunde · le MA n'écrit que la Meldung sur l'entrée d'un 
         if (k === T2) { const Z = { ...r.nachher }; delete Z[S2]; expect(zusatzOhneSid({ id: T2, tag: "2026-11-16", person: { name: TEAM }, ort: ORT(0, 2) }, Z), g).toEqual(r.nachher[T2]); }
       }
     } finally { await setzen(neu, SCHALTER, false); }
+  });
+
+  it("décision M6 19.11 · l'Ist d'un collègue saisi par le Sakra sous AN : state:ist ET le sidecar sont écrits tous les deux (pas d'écriture à moitié)", async () => {
+    await setzen(neu, SCHALTER, true);
+    const IST_KEY = "state:ist", zelle = eKey(TAG, 0, 0, 1);
+    await neu.exec("begin");
+    try {
+      const r = await als(neu, "ma", async () => {
+        const lesen = async (k) => (await neu.query("select public.app_state_eigen_lesen($1) v", [k])).rows[0].v;
+        const schreiben = async (k, w, v) => { await neu.exec("savepoint w"); const c = await code(neu.query("select public.app_state_eigen_schreiben($1, $2, $3)", [k, JSON.stringify(w), v])); if (c !== "ok") await neu.exec("rollback to savepoint w"); return c; };
+        //  ① la case Ist du collègue (repository.istSetzen → spiegelEintrag), ② le sidecar (zusatzSchreiben)
+        const ist = await lesen(IST_KEY); const I = ist && ist.value ? JSON.parse(ist.value) : {};
+        I[zelle] = { von: "07:00", bis: "15:30", st: "offen", ts: "2026-11-16T16:00:00Z", meldung: { von: "07:00", bis: "15:30", wer: ICH, ts: "2026-11-16T16:00:00Z" } };
+        const c1 = await schreiben(IST_KEY, I, ist ? ist.version : 0);
+        const t = await lesen(KEY); const w = JSON.parse(t.value);
+        echteMeldung("M3", true, "ist")(w);
+        const c2 = await schreiben(KEY, w, t.version);
+        return { c1, c2 };
+      });
+      expect(r, "state:ist puis sidecar").toEqual({ c1: "ok", c2: "ok" });
+      const I = JSON.parse((await neu.query("select value from public.app_state where key = 'state:ist'")).rows[0].value);
+      expect(I[zelle]).toMatchObject({ von: "07:00", bis: "15:30" });
+      const Z = await gespeichert(neu);
+      expect(Z[S2].quellen.ist).toMatchObject({ kanal: "sakra" });
+      expect({ ...Z[S2], quellen: null, ts: null }).toEqual({ ...WERT[S2], quellen: null, ts: null });
+    } finally { await neu.exec("rollback"); await setzen(neu, SCHALTER, false); }
   });
 
   it("CTRL 8aah · zusatzBasis : AUS = la ligne réécrit comme aujourd'hui ; AN sur une entrée NOUVELLE = la ligne ; AN sur une entrée existante = la sienne", () => {

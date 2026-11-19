@@ -10,7 +10,7 @@ La règle MA de `state:zeitbefunde` (`{"form":"karte","eigen":"ort_team"}`) lais
 
 | AUS (aujourd'hui) | `"an"` | Type | Banc |
 |---|---|---|---|
-| Rien ne change : codes et valeurs identiques, MA et bureau, vue Sakra AUS et AN. | Session MITARBEITER seulement (`app_state_ma_sitzung`), déclencheur `trg_15zb_lohn_zb_fremd` (après `trg_15_app_state_ma_eigene`, avant la Listen-Wache). Entrée EXISTANTE qui n'est pas la sienne (identité par `person.name` replié ; sans nom, la part `\|p:` de la clé — jamais par maId) : retirée ou clé renommée → 42501 ; modifiée → seuls `ts` et `quellen.praesenz` (la Meldung, `zeitbefundRepository.melden`) peuvent changer, sinon 42501 (person.name, person.maId, ort, sid, tag, korrekturen, klaerungRef, autres quellen). Ses entrées et les entrées nouvelles : la règle d'aujourd'hui. Bureau : non jugé. | écriture fermée (serveur) — aucun calcul ne change | `src/__tests__/lohn-1118/zb-fremd-schreiben-pglite.test.js` |
+| Rien ne change : codes et valeurs identiques, MA et bureau, vue Sakra AUS et AN. | Session MITARBEITER seulement (`app_state_ma_sitzung`), déclencheur `trg_15zb_lohn_zb_fremd` (après `trg_15_app_state_ma_eigene`, avant la Listen-Wache). Entrée EXISTANTE qui n'est pas la sienne (identité par `person.name` replié ; sans nom, la part `\|p:` de la clé — jamais par maId) : retirée ou clé renommée → 42501 ; modifiée → seuls `ts`, `quellen.praesenz` (la Meldung, `zeitbefundRepository.melden`) et `quellen.ist` (l'Ist du Sakra, `istSetzen`) peuvent changer, sinon 42501 (person.name, person.maId, ort, sid, tag, korrekturen, klaerungRef, autres quellen). Ses entrées et les entrées nouvelles : la règle d'aujourd'hui. Bureau : non jugé. | écriture fermée (serveur) — aucun calcul ne change | `src/__tests__/lohn-1118/zb-fremd-schreiben-pglite.test.js` |
 
 Comparaison : null JSON = absent ; à la racine `""`, `[]`, `{}` = absent (le squelette `leeresZusatz` pose `klaerungRef: null`, `korrekturen: []`, `person.maId: null`) ; `person.name` comparé après repli des espaces (comme `clean`), casse gardée.
 
@@ -37,4 +37,11 @@ Retour en arrière : supprimer l'entrée. Retrait complet : ROLLBACK écrit dans
 ## Réserves
 - Une entrée NOUVELLE (collègue sans Zeitbefund) reste jugée par la règle d'aujourd'hui (ort_team) : son contenu n'est pas borné ici (le décompte y est fermé par `trg_19z_zb_abrechnung_nur_lohn` quand `lohn:abrechnung_nur_lohn` est AN).
 - Train : `c-eventlog-stand-ohne-transition` compte 111 sur cette branche ; avec 160000 (`trg_19z_lohn_monat_antraege`, aussi 110 → 111) l'union fait 112.
-- `quellen.ist` (l'Ist qu'écrit le Sakra de la Schicht sur un collègue, `istSetzen`) reste HORS de la liste : sous AN, ce geste est refusé (42501), après l'écriture de `state:ist`. Question posée à CTRL et M3.paie (inclure `quellen.ist` dans la liste ou non). Le banc fixe l'état actuel.
+
+## Décision M6 19.11 00:52 Berlin — `quellen.ist` dans la liste
+Le Sakra de la Schicht (compte MA) saisit l'Ist d'un collègue (`maRecht.js` `sakraDerSchicht` → `istSetzen`). `istSetzen` écrit d'abord `state:ist`, puis le sidecar avec `quellen.ist`. Avec la liste stricte (ts, quellen.praesenz), le sidecar était refusé APRÈS l'écriture de `state:ist` : une écriture à moitié faite, et un refus affiché pour un geste permis. `quellen` n'est lu par aucun calcul de paie : c'est la provenance.
+Liste retenue : `ts`, `quellen.praesenz`, `quellen.ist`. Tout le reste → 42501. La sonde CTRL « quellen.ist ajouté → 42501 » devient « → ok ». Bancs :
+- Ist d'un collègue sous AN : `state:ist` ET le sidecar sont écrits tous les deux ;
+- `quellen.ist` seul → ok ;
+- `quellen.ist` avec un nom changé → 42501.
+Contre-preuve : avec l'ancienne liste, `state:ist` passe et le sidecar est refusé (42501).
