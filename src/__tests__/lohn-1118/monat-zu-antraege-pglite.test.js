@@ -226,6 +226,32 @@ describe("mois clos · absences (state:antraege) fermées au serveur (lohn:monat
       for (const db of [alt, neu]) await db.query("update public.app_state set value = $1 where key = 'state:monatsabschluss'", [JSON.stringify(ZU10)]);
     }
   });
+  it("AN : M3.paie 7gno — une valeur NON VIDE sans forme de date est comptée par la paie (tri de TEXTE) : jugée comme la paie la compte", async () => {
+    await schalter(neu, true);
+    try {
+      const fall = async (name, start, wert, soll) => {
+        expect(await schreibe(alt, "master", start, wert), `constat AUS · ${name}`).toBe("ok");
+        expect(await schreibe(neu, "master", start, wert), name).toBe(soll);
+      };
+      //  les 5 trous (octobre clos) : la paie compte octobre entier → 42501
+      await fall("neu von 2026-1-5, bis 2026-11-20", [], [ant("t1", "urlaub", "genehmigt", "2026-1-5", "2026-11-20")], "42501");
+      await fall("neu von 2026-10, bis 2026-11-20", [], [ant("t2", "urlaub", "genehmigt", "2026-10", "2026-11-20")], "42501");
+      await fall("neu von 2026-09-28, bis irgendwann", [], [ant("t3", "krank", "genehmigt", "2026-09-28", "irgendwann")], "42501");
+      const b = ant("t4", "urlaub", "genehmigt", "2026-09-28", "2026-09-29");
+      await fall("bis 2026-09-29 → irgendwann", [b], [{ ...b, bis: "irgendwann" }], "42501");
+      const v = ant("t5", "urlaub", "genehmigt", "2026-11-02", "2026-11-20");
+      await fall("von 2026-11-02 → 2026-1-5 (bis 2026-11-20)", [v], [{ ...v, von: "2026-1-5" }], "42501");
+      //  contrôle : « irgendwann » seul, ou von « irgendwann », ne touche aucun mois (la paie ne compte rien) → se corrige sans impasse
+      const vage = ant("t6", "urlaub", "genehmigt", "irgendwann", "");
+      await fall("irgendwann seul → November", [vage], [{ ...vage, von: "2026-11-16", bis: "2026-11-17" }], "ok");
+      await fall("irgendwann seul storniert", [vage], [{ ...vage, status: "storniert" }], "ok");
+      const vage2 = ant("t7", "urlaub", "genehmigt", "irgendwann", "irgendwann");
+      await fall("von irgendwann, bis irgendwann → Papierkorb", [vage2], [{ ...vage2, deletedAt: DEL }], "ok");
+      //  novembre seul (texte) : pas d'octobre
+      await fall("neu 2026-11-02..2026-11-20", [], [ant("t8", "urlaub", "genehmigt", "2026-11-02", "2026-11-20")], "ok");
+    } finally { await schalter(neu, false); }
+  });
+
   it("la migration est additive et rejouable : jouée deux fois, même résultat ; aucun DELETE ; sonde réalignée", async () => {
     const fs = await import("node:fs"); const path = await import("node:path");
     const sql = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8");
