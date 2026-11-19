@@ -10,3 +10,7 @@ Staging 03:53:50Z index-CJBKuuZ3.js ; R9 contre K45C-AN : admin 1280 PASS 77/77,
 PROD : npm run deploy 04:11:28Z → 04:12:14Z rc=0, version f6e8ac99. Index servi index-CJBKuuZ3.js ×3. Carte 995 cad3 IDENTIQUE. Accueil 390/1280 : 0 erreur, 0 http>=400, 0 débordement.
 Clés neuves AUS : lohn:monat_zu_antraege_1118 (R9 brut/versé, AZK, krankKetten avant), lohn:zb_ma_id_1118 (après 150300 prod + OUI M3.paie).
 +5 lohn-cand2 04:17:04Z : accueil méd 0,106 s, bundle 0,151 s, err24 0, porte MA 58 411 o / ≈ 69 ms, carte 995 cad3 tenue.
++5 conf2 04:23:00Z : err24 0, carte 996 34b7 tenue ; vitesse 1re série 0,464/0,559 s (pic réseau) remesurée 04:23:34Z et 04:23:39Z : accueil 0,105/0,097 s, bundle 0,135/0,136 s → normal.
+lohn:monat_zu_antraege_1118 — R9 staging : vague LC2K1 PASS ×3 (04:21Z) ; garde serveur (mza-garde.sh, bloc annulé, rien gardé), clé AN au staging, compte admin r9 : Antrag fictif urlaub genehmigt 2026-10 (clos) → 42501 « Monat 2026-10 ist abgeschlossen — zuerst den Monat wieder öffnen » ; même geste 2026-11 (ouvert) → passe. Avec r9-lohn : refus par la garde de droits d'avant (state:antraege hors de son Schreibbereich), inchangé.
+Lecteurs de la clé : serveur seul (aucun fichier src/ hors bancs) → aucun calcul de paie client ne la lit ; elle refuse seulement des écritures dans un mois clos → brut/versé/AZK des mois existants ne peuvent pas bouger par elle.
+Carte attendue prod (base 996 34b7) : 997 66a70e5561ae.
