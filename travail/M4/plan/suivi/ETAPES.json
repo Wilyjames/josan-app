@@ -2775,7 +2775,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "00:30Z : Smart vérifié : 19/20 clés allumées en prod, seule smart.kein_modell éteinte (arrêt d urgence de l IA, doit rester éteinte). Banc R9 staging prêt (r9/tour.cjs, welle.sh, vergleich.cjs) : essai admin 1280 = 91 écrans, 390 = 136 écrans, MA 390 = 11 écrans, 0 débordement, 0 erreur. Portes C15 prod = staging (e19_01, e21_02, e23 fermées). | 00:53Z : inventaire travail/M6/INVENTAIRE-CLES-1119.md (973 lues, 56 éteintes, 34 candidates). PROD : vague A 9 clés 00:41Z (968 f009), B 8 clés 00:47Z (976 364e), C1 5 clés 00:53Z (981 370e), chacune après R9 staging PASS, cmp IDENTIQUE, err24 0, +5 accueil 0,205/0,164 s. En cours : D2 abwesenheit:kollision_zukunft_abgelehnt. Restent éteintes (décision) : ui:responsive_gesamt (retour urgent propriétaire 17.11), verlauf:ganz, refusées, smart.kein_modell, perf:datei_ansicht_merken (défaut pièce de groupe), geld_sicht.material/vorschuss/doku (retirent des droits), paie (ordre M3), schreib_zeile.eventlog. Préparés : fuhrpark:bedarf_glocke (rappels 718h), plan:schreiben_eine_lesung (perf 7jqd), notify.ohne_recht_nur_eigene (Edge à vérifier). | 01:03Z : D2 abwesenheit:kollision_zukunft_abgelehnt 00:57Z (982 21e2) ; notify.ohne_recht_nur_eigene=ein 00:58Z (983 bec1 ; Edge servie porte le code ; 0 compte Dispo actif sans droit). TOTAL 24 clés allumées cette nuit, chacune R9 staging PASS, cmp IDENTIQUE, err24 0, +5 OK. Restent : plan:schreiben_eine_lesung (perf), fuhrpark:bedarf_glocke (rappels), clés en livraison (hf/1129m, ZB, T45), paie (après ZB). | 01:22Z : fuhrpark:bedarf_glocke an 01:09Z (comptage prod : 99 cloches ouvertes sur 22 ids KW47, 11–12 besoins vus, 0 émetteur non autorisé ; suivi +12 min : 0 neuve, 0 retirée) ; hotfix : 3 clés neuves + protokoll_josan_formular. Carte 987 a1a93d9d4a46. Réserves CTRL kxb3 : C1 390 admin rejoué (en cours) ; D2 : les 2 écrans « en plus » côté AN sont 2 fils de chat apparus au menu, pas un manque. plan:schreiben_eine_lesung : RESTE ÉTEINTE (risque de perte KV-seul, perf msjd écrit le correctif). | 03:10Z : paie n°1,2,7,8 déjà AN ; VW-15 + ist_durchfuehrung en R9 staging (M6.diag bsx8), OUI M3 demandé (ew6d) ; reste éteint EXPRÈS : responsive_gesamt(+fein), datei_ansicht_merken, geld_sicht.material/vorschuss/doku, plan:schreiben_eine_lesung, schreib_zeile.eventlog, woche_archivieren, smart.kein_modell",
+   "note": "00:30Z : Smart vérifié : 19/20 clés allumées en prod, seule smart.kein_modell éteinte (arrêt d urgence de l IA, doit rester éteinte). Banc R9 staging prêt (r9/tour.cjs, welle.sh, vergleich.cjs) : essai admin 1280 = 91 écrans, 390 = 136 écrans, MA 390 = 11 écrans, 0 débordement, 0 erreur. Portes C15 prod = staging (e19_01, e21_02, e23 fermées). | 00:53Z : inventaire travail/M6/INVENTAIRE-CLES-1119.md (973 lues, 56 éteintes, 34 candidates). PROD : vague A 9 clés 00:41Z (968 f009), B 8 clés 00:47Z (976 364e), C1 5 clés 00:53Z (981 370e), chacune après R9 staging PASS, cmp IDENTIQUE, err24 0, +5 accueil 0,205/0,164 s. En cours : D2 abwesenheit:kollision_zukunft_abgelehnt. Restent éteintes (décision) : ui:responsive_gesamt (retour urgent propriétaire 17.11), verlauf:ganz, refusées, smart.kein_modell, perf:datei_ansicht_merken (défaut pièce de groupe), geld_sicht.material/vorschuss/doku (retirent des droits), paie (ordre M3), schreib_zeile.eventlog. Préparés : fuhrpark:bedarf_glocke (rappels 718h), plan:schreiben_eine_lesung (perf 7jqd), notify.ohne_recht_nur_eigene (Edge à vérifier). | 01:03Z : D2 abwesenheit:kollision_zukunft_abgelehnt 00:57Z (982 21e2) ; notify.ohne_recht_nur_eigene=ein 00:58Z (983 bec1 ; Edge servie porte le code ; 0 compte Dispo actif sans droit). TOTAL 24 clés allumées cette nuit, chacune R9 staging PASS, cmp IDENTIQUE, err24 0, +5 OK. Restent : plan:schreiben_eine_lesung (perf), fuhrpark:bedarf_glocke (rappels), clés en livraison (hf/1129m, ZB, T45), paie (après ZB). | 01:22Z : fuhrpark:bedarf_glocke an 01:09Z (comptage prod : 99 cloches ouvertes sur 22 ids KW47, 11–12 besoins vus, 0 émetteur non autorisé ; suivi +12 min : 0 neuve, 0 retirée) ; hotfix : 3 clés neuves + protokoll_josan_formular. Carte 987 a1a93d9d4a46. Réserves CTRL kxb3 : C1 390 admin rejoué (en cours) ; D2 : les 2 écrans « en plus » côté AN sont 2 fils de chat apparus au menu, pas un manque. plan:schreiben_eine_lesung : RESTE ÉTEINTE (risque de perte KV-seul, perf msjd écrit le correctif). | 03:10Z : paie n°1,2,7,8 déjà AN ; VW-15 + ist_durchfuehrung en R9 staging (M6.diag bsx8), OUI M3 demandé (ew6d) ; reste éteint EXPRÈS : responsive_gesamt(+fein), datei_ansicht_merken, geld_sicht.material/vorschuss/doku, plan:schreiben_eine_lesung, schreib_zeile.eventlog, woche_archivieren, smart.kein_modell | 04:36Z : t44+t45+lohn-cand2 en prod ; AN en plus : ze_team_desktop, profil_pw_hinweis, tag_absage_grund, sicherung_nur_kopf, loehne_nicht_purgen, erfassen_nach_conf2 ; carte 996 34b7 ; restent à tester : monat_zu_antraege (OUI M3 attendu), zb_ma_id (R9 en cours), ist_durchfuehrung (données staging)",
    "id": "ALLUMER-TOUT-1119",
    "phase": "Nuit 19.11",
    "quoi": "ORDRE PROPRIÉTAIRE (00:20Z) : allumer TOUS les interrupteurs de ce qui est en prod, testés avant (écrans OK, pas de lenteur, rien de cassé). Inventaire complet des clés éteintes ; R9 staging par vague (visite de tous les écrans admin 1280/390 + MA 390, AN contre AUS) ; carte CTRL ; une clé ou une vague par minute pleine ; err24 ; +5 vitesse. Restent éteintes : clés refusées par le propriétaire, kill-switch (smart.kein_modell), clés en cours de livraison ; paie selon CLES-PAIE-ORDRE-1119 après les 3 clés ZB.",
@@ -2989,9 +2989,9 @@
    "apres": [
     "J18-ZB-STAGING"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-19T04:37:10Z",
+   "preuve": "lohn-cand2 cb5e2b95bd en prod 04:12Z + 150300 prod 04:35Z (clé zb_ma_id AUS)",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3000,7 +3000,7 @@
    "phase": "Journée 18.11",
    "quoi": "Ticket 4 ma_id : LOHN 8ccc0fea61 (m6/lohn-sakra-zb-ma-id-1118), migration 150300 (0a3ea6632b86), clé lohn:zb_ma_id_1118 AUS : poser au staging, R9, carte",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "CTRL xkhu + 8p9t ; SÛR M3.paie qa9l ; OUI M3 bpt4"
   },
   {
    "apres": [],
@@ -3259,7 +3259,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "",
+   "note": " | 04:36Z : 3 clés t45 AN (profil_pw_hinweis 03:38, tag_absage_grund 03:39, sicherung_nur_kopf 03:46) ; R9 K45A/B/C PASS ; +5 OK",
    "id": "T45.P5",
    "phase": "Train 45",
    "quoi": "Allumage des clés du 45, une par minute pleine (règle 05:33Z) ; T45.5 seulement après la capture vue par le propriétaire",
