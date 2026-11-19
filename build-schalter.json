@@ -1,6 +1,7 @@
 {
-  "_doc": "Interrupteurs de BUILD (T44.16) posés à chaque `npm run build` (jamais sous vitest). Une variable déjà présente dans l'environnement garde la main. Retour : retirer la ligne. Paie hors fichier (OUI M3 requis) : VITE_LOHN_REVUE_LIB, VITE_VERTRAG_KOMMA, VITE_DATUM_STRENG.",
+  "_doc": "Interrupteurs de BUILD (T44.16) posés à chaque `npm run build` (jamais sous vitest). Une variable déjà présente dans l'environnement garde la main. Retour : retirer la ligne. VITE_VERTRAG_KOMMA : OUI M3 crsu (0 texte à virgule en prod le 19.11). Paie hors fichier (OUI M3 requis) : VITE_LOHN_REVUE_LIB, VITE_DATUM_STRENG.",
   "VITE_RECHTE_RT_SITZUNG": "an",
   "VITE_RECHTE_MA_EIGENE": "an",
-  "VITE_DUPLIKAT_NACH_SPEICHERN": "1"
+  "VITE_DUPLIKAT_NACH_SPEICHERN": "1",
+  "VITE_VERTRAG_KOMMA": "an"
 }
