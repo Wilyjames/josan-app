@@ -111,7 +111,11 @@ if (cmd === "init") {
   if (!TYPES.includes(type)) fail(`--type parmi ${TYPES.join(", ")}`);
   if (!(prio in PRIOS)) fail(`--prio parmi ${Object.keys(PRIOS).join(", ")}`);
   const sujet = opt("sujet") || fail("--sujet"), lot = opt("lot", "-");
+  // 19.11 (M6) : une option inconnue (ex. --fichier) était ignorée en silence et le message partait VIDE (10 messages M6.diag).
+  const permises = ["de", "a", "type", "prio", "sujet", "lot", "refs", "reponse-a", "corps"];
+  for (const x of args.slice(1)) if (x.startsWith("--") && !permises.includes(x.slice(2))) fail(`option inconnue ${x} (permises : --${permises.join(", --")})`);
   const corps = opt("corps") ? readFileSync(opt("corps"), "utf8") : "";
+  if (!corps.trim() && type !== "ACK") fail("corps vide : --corps <fichier non vide> est requis (sauf ACK)");
   if (/(sbp_|eyJhbGci|service_role\s*=|password\s*=)/i.test(corps + sujet)) fail("le message semble contenir un secret : refusé");
   sync();
   const ts = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
