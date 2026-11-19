@@ -40,12 +40,13 @@ const WERT = {
   //  maId identique à celui du compte, nom différent, autre bloc : ne doit PAS passer (l'identité n'est jamais maId)
   [k("s5", MAID_FALLE)]: eintrag("s5", MAID_FALLE, 1, { person: { name: MAID_FALLE, maId: KONTEN.ma.maId } }),
 };
-function woche() {
+function woche(ich = {}) {
   const b0 = emptyBlock(), b1 = emptyBlock();
   b0.titles[0] = "BANK-TEAM"; b1.titles[0] = "BANK-ANDERE";
   b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-15:00" }; b1.days[0] = { ...b1.days[0], uhrzeit: "07:00-15:00" };
-  const zeile = (n) => ({ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { funktion: "100 SI", gemeldet: n, abgerechnet: "", auto: "" } : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
-  b0.pers = [zeile(ICH), zeile(TEAM)];
+  const zeile = (n, funktion = "100 SI", extra = {}) => ({ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { funktion, gemeldet: n, abgerechnet: "", auto: "", ...extra } : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+  //  19.11 (hotfix 20261119120000) : la vue équipe n'est ouverte qu'au Sakra de la cellule — le lecteur est « 150 SA »
+  b0.pers = [zeile(ICH, ich.funktion ?? "150 SA", ich.extra ?? {}), zeile(TEAM)];
   b1.pers = [zeile(PRAEFIX), zeile(FREMD), zeile(MAID_FALLE)];
   return { tag: TAG, monday: new Date(2026, 10, 16).toISOString(), blocks: [b0, b1] };
 }
@@ -192,6 +193,41 @@ describe("state:zeitbefunde · MA sans détails des collègues, Sakra = minutes 
       await neu.exec(`update public.app_config set value = value || '{"${SCHALTER}": "an"}'::jsonb where key = 'read_from'`);
       expect(Object.keys(await lesen(neu, "ma"))).toEqual([k("s1", ICH)]);
     } finally { await neu.exec("rollback"); }
+  });
+  //  19.11 — hotfix 20261119120000 et son interrupteur de retour 20261119130000 (lohn:zb_team_nur_sakra_1119)
+  const RUECK = "lohn:zb_team_nur_sakra_1119";
+  async function mitPlan(ich, rueck, fn) {   // plan et clés changés le temps de fn, dans une transaction annulée
+    await neu.exec("begin");
+    try {
+      await neu.query("update public.app_state set value = $1 where key = $2", [JSON.stringify(packWeek(woche(ich))), "plan:week:" + TAG]);
+      await neu.exec(`update public.app_config set value = value || '{"${SCHALTER}": "an"}'::jsonb where key = 'read_from'`);
+      if (rueck !== undefined) await neu.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify({ [RUECK]: rueck })]);
+      return await fn();
+    } finally { await neu.exec("rollback"); }
+  }
+  it("(hotfix 1119) AN : un MA NON-Sakra (« 100 SI », sans Zweitfunktion 150/175) ne voit que SES entrées, aucune ligne d'équipe", async () => {
+    await mitPlan({ funktion: "100 SI" }, undefined, async () => {
+      const v = await lesen(neu, "ma");
+      expect(Object.keys(v)).toEqual([k("s1", ICH)]);
+      expect(v[k("s1", ICH)].korrekturen[0].text).toBe(GEHEIM + "text");   // la sienne, entière
+    });
+  });
+  it("(hotfix 1119) AN : Sakra par la Zweitfunktion (col. 6, « 175 SA W ») — il voit son équipe réduite", async () => {
+    await mitPlan({ funktion: "100 SI", extra: { zweitfunktion: "175 SA W" } }, undefined, async () => {
+      const v = await lesen(neu, "ma");
+      expect(Object.keys(v).sort()).toEqual([k("s1", ICH), k("s2", TEAM)].sort());
+      expect(JSON.stringify(v[k("s2", TEAM)])).not.toContain(GEHEIM);
+    });
+  });
+  it("(retour 1119) lohn:zb_team_nur_sakra_1119 = « aus » : l'ancienne vue d'équipe revient pour le MA non-Sakra ; « an » ou autre : fermée", async () => {
+    await mitPlan({ funktion: "100 SI" }, "aus", async () => {
+      const v = await lesen(neu, "ma");
+      expect(Object.keys(v).sort()).toEqual([k("s1", ICH), k("s2", TEAM)].sort());
+      expect(JSON.stringify(v[k("s2", TEAM)])).not.toContain(GEHEIM);   // l'équipe reste réduite
+    });
+    for (const w of ["an", "AUS", "", "off"]) {
+      await mitPlan({ funktion: "100 SI" }, w, async () => expect(Object.keys(await lesen(neu, "ma")), `« ${w} »`).toEqual([k("s1", ICH)]));
+    }
   });
   it("(7) additive, rejouable, rollback écrit : jouée deux fois, une greffe par fonction ; aucun DELETE", async () => {
     const sql = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8");

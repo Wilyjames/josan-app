@@ -30,8 +30,9 @@ function woche() {
   const b0 = emptyBlock(), b1 = emptyBlock();
   b0.titles[0] = "BANK-TEAM"; b1.titles[0] = "BANK-ANDERE";
   b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-15:00" }; b1.days[0] = { ...b1.days[0], uhrzeit: "07:00-15:00" };
-  const zeile = (n, maId = "") => ({ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { funktion: "100 SI", gemeldet: n, abgerechnet: "", auto: "", maId } : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
-  b0.pers = [zeile(ICH, KONTEN.ma.maId), zeile(TEAM)];
+  const zeile = (n, maId = "", funktion = "100 SI") => ({ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { funktion, gemeldet: n, abgerechnet: "", auto: "", maId } : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+  //  19.11 (hotfix 20261119120000) : la vue équipe n'est ouverte qu'au Sakra de la cellule — le lecteur est « 150 SA »
+  b0.pers = [zeile(ICH, KONTEN.ma.maId, "150 SA"), zeile(TEAM)];
   b1.pers = [zeile(FREMD)];
   return { tag: TAG, monday: new Date(2026, 10, 16).toISOString(), blocks: [b0, b1] };
 }

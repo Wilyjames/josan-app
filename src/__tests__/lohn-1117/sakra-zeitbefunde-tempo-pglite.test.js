@@ -34,7 +34,9 @@ function woche(tag, monday) {
     const x = emptyBlock();
     x.titles[0] = `BAU-${b}`;
     x.days = x.days.map((d) => ({ ...d, uhrzeit: "07:00-15:00" }));
-    const zeile = (n, n2 = "") => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "100 SI", gemeldet: n, abgerechnet: n2, auto: "" })) });
+    //  19.11 (hotfix 20261119120000) : la vue équipe n'est ouverte qu'au Sakra de la cellule. Le corps de 150000 rejoué
+    //  ici ne connaît pas ce filtre : pour comparer à l'octet, toutes les cellules sont Sakra (« 150 SA »).
+    const zeile = (n, n2 = "") => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "150 SA", gemeldet: n, abgerechnet: n2, auto: "" })) });
     x.pers = Array.from({ length: PRO_BLOCK }, (_, i) => zeile(name(b, i)));
     if (b === 0) x.pers[0] = zeile(ICH);                       // son équipe : bloc 0
     if (b === 4) x.pers[1] = zeile("Quelqu'un Autre", ICH);    // colonne 2 remplie : c'est elle qui compte (bloc 4)
@@ -94,7 +96,7 @@ async function decor() {
   //  TAG2 : une semaine où il n'est planifié que le dimanche du bloc 1
   const w2 = woche(TAG2, new Date(2026, 10, 23).toISOString());
   w2.blocks.forEach((b) => { b.pers = b.pers.map((z) => ({ perDay: z.perDay.map((c) => (c.gemeldet === ICH || c.abgerechnet === ICH ? { ...c, gemeldet: "Erfunden X", abgerechnet: "" } : c)) })); });
-  w2.blocks[1].pers[0].perDay[6] = { funktion: "100 SI", gemeldet: ICH, abgerechnet: "", auto: "" };
+  w2.blocks[1].pers[0].perDay[6] = { funktion: "150 SA", gemeldet: ICH, abgerechnet: "", auto: "" };
   await db.query("insert into public.app_state (key, value, version) values ($1, $2, 1)", ["plan:week:" + TAG2, JSON.stringify(packWeek(w2))]);
   await db.query("insert into public.app_state (key, value, version) values ('state:zeitbefunde', $1, 1)", [JSON.stringify(gross())]);
   const sd = (await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0];
