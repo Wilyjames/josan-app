@@ -8,6 +8,15 @@ import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.m
 import { bancOhneProd } from './scripts/lib/banc-ohne-prod.mjs'; import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'; import { bootWacheInline } from './scripts/lib/boot-wache-inline.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
 import { registerProjektionPlugin } from './scripts/lib/register-projektion.mjs'   // PERF 05.11.2026 : les registres de la Diagnose servis sans les champs que l'app ne lit jamais (build seulement)
 
+// 19.11.2026 (T44.16, M6) : les interrupteurs de BUILD vivent dans build-schalter.json (suivi), posés au seul
+// `vite build` (jamais sous vitest : les bancs gardent le défaut AUS). Une variable déjà dans l'environnement garde la main.
+if (!process.env.VITEST && process.argv.includes('build')) {
+  try {
+    const bs = JSON.parse(fs.readFileSync(new URL('./build-schalter.json', import.meta.url), 'utf8'))
+    for (const [k, v] of Object.entries(bs)) if (k.startsWith('VITE_') && process.env[k] === undefined) process.env[k] = String(v)
+  } catch { /* fichier absent ou illisible : aucun interrupteur de build, comme avant */ }
+}
+
 // La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
 const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
 

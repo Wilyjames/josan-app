@@ -1,0 +1,8 @@
+{
+  "_doc": "Interrupteurs de BUILD (T44.16) posés à chaque `npm run build` (jamais sous vitest). Une variable déjà présente dans l'environnement garde la main. Retour : retirer la ligne. VITE_LOHN_REVUE_LIB (paie) n'est PAS ici : OUI M3 requis.",
+  "VITE_RECHTE_RT_SITZUNG": "an",
+  "VITE_RECHTE_MA_EIGENE": "an",
+  "VITE_DATUM_STRENG": "an",
+  "VITE_VERTRAG_KOMMA": "an",
+  "VITE_DUPLIKAT_NACH_SPEICHERN": "1"
+}
