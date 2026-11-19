@@ -24,6 +24,11 @@
 --  01-01 ; mois > 12 → 12-31), des deux côtés ; une valeur sans forme de date (« irgendwann », vide) → null (rien compté).
 --  Puis von := coalesce(von, bis) (R-x5), bis := coalesce(bis, von) (R-x4) ; les mois de von..bis, ancienne ET nouvelle
 --  valeur, sont jugés. Les deux bornes nulles : aucun mois, rien jugé (la paie ne compte rien).
+--  EN PLUS (M3.paie 7gno, M3 nki6 — la règle exacte de la paie, nachweis.js jeTag, tri de TEXTE) : pour chaque mois clos M,
+--  une absence en vigueur touche M si von est non vide ET greatest(von, M-01) <= least(coalesce(nullif(bis,''), von), M-31)
+--  (collate "C"), ancienne ET nouvelle valeur. Une valeur non vide sans forme de date que la paie compte (« 2026-1-5 »,
+--  « 2026-10 », bis « irgendwann ») est donc jugée ; von « irgendwann » ne touche aucun mois (sans impasse). Union des deux
+--  règles = plus strict, jamais d'impasse (on rouvre le mois).
 -- INTERRUPTEUR NEUF : app_config.read_from["lohn:monat_zu_antraege_1118"] = "an" ; absent / autre = AUS = aujourd'hui,
 --  au caractère près (la fonction rend `new` avant toute lecture).
 -- AUCUN DELETE, aucune donnée touchée, aucun droit retiré par la seule pose. REJOUABLE. Sonde réalignée (jumeau probe_*).
@@ -127,6 +132,24 @@ begin
         cross join lateral generate_series(date_trunc('month', d.v), date_trunc('month', d.b), interval '1 month') m
        where p.e is not null
          and d.v > date '2000-01-01' and d.b - d.v < 3700
+      union
+      -- M3.paie 7gno (M3 nki6) : la RÈGLE EXACTE DE LA PAIE (nachweis.js jeTag compare des TEXTES) — un mois clos M est
+      -- touché si von est non vide ET greatest(von, M-01) <= least(bis || von, M-31), tri "C", ancienne ET nouvelle valeur.
+      -- Une valeur non vide sans forme de date (« 2026-1-5 », « 2026-10 », « irgendwann » en bis) est comptée par la paie :
+      -- elle est jugée ici. « irgendwann » en von se trie après tout mois : rien compté, rien jugé.
+      select m.monat
+        from (select k.key monat
+                from public.app_state s
+                     cross join lateral jsonb_object_keys(case when s.value ~ '^\s*\{' then s.value::jsonb else '{}'::jsonb end) k(key)
+               where s.key = v_vor || 'state:monatsabschluss'
+              union
+              select ma.monat from public.monatsabschluesse ma where v_vor = '' and ma.kanal = 'baustelle') m
+        cross join (values (a.ae), (a.ne)) p(e)
+       where m.monat ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
+         and p.e is not null and jsonb_typeof(p.e) = 'object'
+         and coalesce(p.e ->> 'von', '') <> ''
+         and greatest((p.e ->> 'von') collate "C", (m.monat || '-01') collate "C")
+             <= least(coalesce(nullif(p.e ->> 'bis', ''), p.e ->> 'von') collate "C", (m.monat || '-31') collate "C")
        order by 1
     loop
       if public.lohnmonat_geschlossen(v_monat, v_vor) then
