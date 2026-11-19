@@ -3319,7 +3319,7 @@
    "prevu": "",
    "attendu": "planification selon le contrat : quota hebdo, tolérance +15 % avec message, au-delà avertissement ; réglage de blocage, déblocage par l Einsatzleitung pour un Mitarbeiter ; sans contrat : alerte Einsatzplaner et quota saisi par lui",
    "type": "etape",
-   "note": "19.11 12:40Z : ordre propriétaire, hotfix urgent. Einsatzleitung débloque. Choix M6 : quota = heures du contrat (sans défaut 40 h) ; sans contrat, l Einsatzplaner saisit planKontingentH ; 2 clés AUS (planung:vertrag_kontingent_1119, ..._sperre_1119) ; blocage à l écran seulement, aucun effet paie. 12:56Z : code fait, derniers bancs, puis CTRL, staging, R9 (Minijob, sans contrat, +15 % pile, au-delà), prod.",
+   "note": "13:12Z : code fait, m6/hf-vertrag-planung-1119 @7cdc112cda, 2 clés AUS, bancs 21/21 + 20/20, voisins verts. À CTRL et OUI M3 demandé (lecture vertragsWochenstunden). Limites : blocage à l écran seulement, déblocage perdu au rechargement (trace au Verlauf). Ensuite : cand, staging + migration du droit, R9 4 cas, prod, clés.",
    "id": "HF-VERTRAG-PLANUNG-1119",
    "phase": "Nuit 19.11",
    "quoi": "HOTFIX : planifier chaque Mitarbeiter selon son contrat (Minijob…), tolérance 15 %",
