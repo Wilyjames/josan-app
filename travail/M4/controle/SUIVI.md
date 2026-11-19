@@ -3004,3 +3004,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:37Z · M6 : 140000 renumérotée 20261119142000 (> 141500), commit en tête de cand3 par ASM ; à vérifier au rendu cand3 (renommage pur, SQL identique, renvois) + inscription historique à la pose.
 
 ## 16:45Z · registre migrations prod (b56161ec) — CONFORME : 21 inscriptions INSERT ON CONFLICT DO NOTHING, liste = fichiers réels (141500 via 5a39deea10), 0 omission ; contrôle attendu 1067 / 141500
+- 17:21Z · registre migrations prod posé 16:57Z : 1067 / max 20261119141500 / 21 neuves = attendu dpl8 ; carte K27 86513a4d83dd tenue.
+- 17:21Z · ÉCART CTRL n°3 (mineur) : conf2-maid @5a39deea10 (4rbv) jugé sans w2/m02-manifest-rekonstruktion : rouge sur tête seule (corps app_state_ma_schluessel_eigen ≠ manifeste dépôt). Trouvé par ASM 0dlq. Relevé prod 17:07Z (manifest-produktion-1119-1707.json) porte le marqueur 141500. RÈGLE : migration qui touche une fonction/objet → aussi src/__tests__/w2/m02-*.
