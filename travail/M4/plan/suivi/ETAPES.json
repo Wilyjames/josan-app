@@ -3565,6 +3565,21 @@
    "qui": "M6 (agent)",
    "quoi": "Ligne verlassen reconstruite sans renvoi : pas de « offen » ni boutons sous bestaetigte_schicht_schutz AN",
    "controle": "banc rouge→vert ; CTRL ; R9"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF-ABGERECHNET-BANC-1119",
+   "phase": "cand5",
+   "qui": "M6",
+   "quoi": "Rouge hérité abgerechnet-traegt : banc accepte auslChip(nmC,true) (HF Vertrag 1119)",
+   "controle": "banc 6/6 + lauf4 ; CTRL"
   }
  ]
 }
