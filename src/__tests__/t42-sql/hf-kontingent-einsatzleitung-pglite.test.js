@@ -92,7 +92,7 @@ describe("HF3 · 20261120130000 — l'Einsatzleitung pilote Planung nach Vertrag
       .toEqual([{ bereiche: [], rechte: [RECHT], oeffnet: true }]);
     const f = await form();
     expect(f.teile.mitarbeiter.element.andernfalls.teile.planKontingentH).toEqual({ g: ["mitarbeiter", "plan_kontingent"] });
-    expect(f.teile.mitarbeiter.element.dann.teile.planKontingentH).toEqual({ g: ["mitarbeiter", "lohn", "plan_kontingent"] });
+    expect(f.teile.mitarbeiter.element.dann.teile.planKontingentH).toEqual({ g: ["mitarbeiter", "plan_kontingent"] });   // HF3b 150000 : même règle que le chantier (invariant ext15)
     expect(JSON.stringify(f).match(/plan_kontingent/g)).toHaveLength(2);
   });
 
