@@ -1477,3 +1477,17 @@ Constat LOHN (banc + lecture prod) : app_state_eigen_lesen sert la spec entière
 Question de M6 (20:00Z) : donner à la Geschäftsführung le droit neuf sonder.gf_abteilung_steuerung (en haut de chaque menu d'Abteilung sauf Disposition et Kommunikation : Lage, Aufgaben, Ziele, Berichte ; lecture seule).
 Réponse du propriétaire, mot pour mot, dans la fenêtre M6 : « Oui je donne ce droit à la Geschäftsführung ».
 Effet : la migration 20261119191000 (T45.5-3 @f327a46af3, CONFORME CTRL i35a) peut aller en prod avec cand4. La clé gf:abteilung_steuerung_1119 reste AUS jusqu'à la capture vue par le propriétaire, puis R9 et carte CTRL.
+
+## 2026-11-20 06:47:57Z — ordre écrit du propriétaire
+« Allume tout dès que cand5 est en prod sauf ce que j'ai refusé »
+Lecture M6 :
+- Dès la pose prod de cand5, M6 allume toutes les clés livrées, après le contrôle prévu (ordre du 19.11 15:29Z : CTRL + R9 ; OUI M3 pour la paie) :
+  * ma:homonym_kein_namensrueckfall ;
+  * gf:abteilung_steuerung_1119 (droit accordé le 19.11 21:45Z) ;
+  * ist_durchfuehrung ;
+  * lohn_nachweis_festsatz_zeile (P17).
+- Restent AUS, refusées par le propriétaire : clés ArbZG, les 3 clés gf de profil, ui:responsive_gesamt (+fein), verlauf:ganz=aus, smart.kein_modell, zeit:zf_mineurs, planung:woche_archivieren, schreib_zeile.eventlog, josan.vorwarnen, auth:ma_sitzung_id, VITE_LOHN_REVUE_LIB, VITE_DATUM_STRENG.
+- Restent AUS pour une autre raison que le refus :
+  * lohn:urlaub_kuerzung (NON M3, paie) ;
+  * ist_schritte (lot LOHN à refaire ; il sera allumé quand il sera prêt et contrôlé) ;
+  * teamleiter_lesen : il ajoute 3 droits de lecture ; un changement de droit exige un ordre écrit qui NOMME le droit.
