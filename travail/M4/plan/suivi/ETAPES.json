@@ -3598,9 +3598,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-20T06:09:00Z",
+   "preuve": "clé AN depuis 18.11 ~08:03Z (carte CTRL prod-attendu-zf06-0803) ; lecture 20.11 06:06Z : an, 3 clés 150400 AN",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3609,7 +3609,7 @@
    "phase": "après cand4",
    "qui": "M6 + M3",
    "quoi": "zeitbefund:zf06_restrisiken AN (délai 24 h atteint 20.11 02:35Z)",
-   "controle": "lecture prod erreurs ZB 24 h = 0 et 3 clés 150400 AN ; R9 staging 390/1280 AN, AUS identique ; carte ; OUI M3"
+   "controle": "err24 24 h : bruit seul, 0 erreur ZB ; carte 1017 4f234a3e5792"
   },
   {
    "apres": [],
