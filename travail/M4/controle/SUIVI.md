@@ -3093,3 +3093,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Lot hf-rouge-sim5x04 @d57fea81db (banc seul) : la garde ⑦ lit le corps de delB comme le voisin (korpusVon) et épingle que le voisin n'a plus de fenêtre fixe. Aucune assertion retirée. Lu ; ajouté à l'essai cand5 (wt-c5).
 - verw-c-sondes.rouge : la thèse M6 (4mp6 : « clone complet, la garde 6dfaaf9adb passe ici ») est FAUSSE pour nos têtes : git merge-base --is-ancestor 6dfaaf9adb f406d4fdea = 1 ; idem 6303709c3d. Le commit existe, mais il n'est pas dans la lignée de la prod. À M6.
 - stamm GF ≤ 3 : M3 v1yz voie A (borne gardée ; relecture fraîche au clic). Reste hérité jusqu'au lot.
+
+## 03:49Z · cand4 — 3e redémarrage (~03:45Z), tranche 4 perdue encore. Tranches 4 et 8 rejouées en MORCEAUX de 140 fichiers (scratchpad/morceaux.sh, reprise par morceau ; listes des tranches recalculées par le hachage sha1 de vitest, vérifiées : tranche 1 = 1111 fichiers avec ses 2 rouges connus).
