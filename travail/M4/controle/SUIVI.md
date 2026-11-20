@@ -3368,3 +3368,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   3. témoin staging même arbre = index-C0d8gvyu.js ; paquet prod = index-C0d8gvyu.js, sinon STOP ;
   4. +5 : carte 1018 ad314840d976 INCHANGÉE (4 clés neuves restent absentes = AUS) ; err24 bruit.
 - T-12 revient en lot séparé (classement : l'unterweisung propre au profil en premier ; BODEN ne baisse pas).
+- 21:53Z · ob01-lib-2-3 @5e218490a6 POSÉ 21:51:44Z (M6 ohix, journal) : paquet prod index-C0d8gvyu.js = staging 21:50:39Z = build CTRL (cond. 3 ✔) ; recompte 21:50:45Z N1 = N2 = T-01 = 0 (cond. 1 ✔) ; cond. 2 ✔ : déclaration au propriétaire ~20:15Z, sans objection à 21:51Z (M3 bzwh, M6). 0 migration, 0 clé. Cond. 4 (+5 carte 1018 ad314840d976) : attendue ~21:57Z, cmp CTRL ensuite.
