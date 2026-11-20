@@ -3655,6 +3655,21 @@
    "qui": "M6 (agent)",
    "quoi": "Ligne verlassen : masquer PSA/Problem/Kann nicht/Unterwegs/Vor Ort et ne pas compter en en-tête (AN ; affichage seul)",
    "controle": "banc rouge→vert ; AUS identique ; CTRL ; R9"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF-KONTINGENT-DURCHGEHEND-1120",
+   "phase": "cand6",
+   "qui": "M6 (agent)",
+   "quoi": "Vertrag +15 % : blocage sur tous les chemins d écriture (import, copie, lot, serveur) + Freigabe durable ; clé planung:vertrag_kontingent_durchgehend_1120",
+   "controle": "bancs rouge→vert ; t42-sql ; lauf4 ; CTRL ; staging + R9 ; AN après contrôle"
   }
  ]
 }

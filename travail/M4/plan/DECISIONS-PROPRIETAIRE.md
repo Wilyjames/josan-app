@@ -1491,3 +1491,6 @@ Lecture M6 :
   * lohn:urlaub_kuerzung (NON M3, paie) ;
   * ist_schritte (lot LOHN à refaire ; il sera allumé quand il sera prêt et contrôlé) ;
   * teamleiter_lesen : il ajoute 3 droits de lecture ; un changement de droit exige un ordre écrit qui NOMME le droit.
+
+## 2026-11-20 07:15:08Z — demande du propriétaire
+Lever les 2 limites du hotfix Vertrag : (1) blocage +15 % sur tous les chemins d écriture de la semaine (import, copie, lot, serveur) ; (2) Freigabe durable (gardée après rechargement). Lot m6/hf-kontingent-durchgehend-1120, clé neuve planung:vertrag_kontingent_durchgehend_1120, AUS puis allumée après contrôle (ordre du 20.11 06:47Z).
