@@ -1502,3 +1502,7 @@ Le droit annuel affiché par lohn:urlaub_regel (Vollzeit 24 j ; Teilzeit au pror
 ## 2026-11-20 07:20:25Z — demande du propriétaire
 « Je veux pouvoir régler la tolérance moi-même »
 La tolérance +15 % devient un réglage d entreprise (défaut 15, de 0 à 100), modifiable à l écran par Administrator et Geschäftsführung (droit existant, aucun droit neuf), tracé au Verlauf. Ajouté au lot m6/hf-kontingent-durchgehend-1120.
+
+## 2026-11-20 07:21:42Z — demande du propriétaire
+« Non il doit avoir un écran pour ça » (allumer et éteindre le blocage au-delà de la tolérance)
+Interrupteur à l écran « Einplanung über der Toleranz sperren » (An/Aus), dans les Stammdaten, sur le modèle de l écran ArbZG-Regelung (RPC serveur qui n écrit que cette clé). Même droit existant que pour la tolérance (Administrator, Geschäftsführung), tracé au Verlauf. Ajouté au lot m6/hf-kontingent-durchgehend-1120.
