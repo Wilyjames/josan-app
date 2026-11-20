@@ -1520,3 +1520,4 @@ lohn:teamleiter_lesen (T44.4) est couvert. Séquence M3 : (a) poser la clé ; (b
 - 2026-11-20T08:59:00Z · Incident 07:58Z (3 merges locaux sur ccr-e58de0dc-igmvmf) : le propriétaire écrit « Tranche selon tes recommandations ». Fait : étiquette locale sauvegarde/incident-0758z sur 27ee71d143, puis git reset --keep 96c9acc95a. Rien poussé, aucun auteur changé.
 - 2026-11-20T09:04:31Z · Propriétaire : « Après la réparation, il va falloir refaire des tests. » → suite entière refaite sur cand2 1254c91e98 (M6 1-2, ASM 3-4, projektierung 5-6, CTRL 7-8).
 - 2026-11-20T09:11:47Z · Propriétaire : « ces rouges doivent être corrigés » → cand3 47db538732 (cand2 + 10 branches de rouges), suite sous le piège.
+- 2026-11-20T09:19:38Z · Propriétaire : « Il ne doit pas avoir de rouge en prod. Finis d'abord le test sur Hotfix 2… Quand tout est clair, tu pourras continuer avec l'autre. » → hotfix 1 en pause ; hotfix 2 cand1 9811479a36, suite sous le piège.
