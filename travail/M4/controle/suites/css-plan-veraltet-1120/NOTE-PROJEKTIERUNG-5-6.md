@@ -18,3 +18,10 @@ Remède dit par le banc : relancer `node scripts/v10/lauf4/liens.mjs` et committ
 - Résultat : voir les comptes ci-dessous ; lauf4/liens ⑦ n'est plus rouge. Tranche 6 non rejouée (aucune source changée), sa passe verte sur dee8693585 reste valable.
 - Test Files  2 failed | 1107 passed | 3 skipped (1112)
 - Tests  1 failed | 9714 passed | 1 expected fail | 14 skipped (9730)
+
+### Le rouge de la passe v2 — CHARGE, pas le lot
+src/__tests__/lot-f-lesen-1111/dokumente-seit-pglite.test.js « lot-f ① GEWINN bei AUS — « unverändert » trägt 600 Köpfe weniger und kostet einen Bruchteil » :
+mesure de durée, `expect(tStill * 2).toBeLessThan(tVoll)` — reçu 7,33 ms contre 7,25 ms (écart de 0,09 ms).
+Rejoué SEUL deux fois sur 12edc8f7e8 : vert 7 / 7 les deux fois. Le lot ne touche ni ce banc ni son code (1 fichier jsx phasec + le registre JSON). Ce banc était vert dans ma tranche 5 sur dee8693585.
+Le défaut du lot (lauf4/liens ⑦) est bien corrigé : vert dans cette passe.
+Bilan v2 : 0 défaut du lot, 0 hérité, 1 rouge de charge (vert seul), 1 garde attendue (verw-c-sondes).
