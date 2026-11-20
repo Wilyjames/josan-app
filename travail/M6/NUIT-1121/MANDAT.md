@@ -1,23 +1,24 @@
 # Mandat de nuit 20.11 → 21.11 — vérifier et corriger les circuits, et les CSS
 
-Ordre du propriétaire, 20.11 vers 23:30Z : un compte de plus, coordonné par M6. Il vérifie tous les circuits qui relient la Disposition aux travailleurs. Deux de ses agents corrigent les CSS, l'un en desktop, l'autre en mobile. Il travaille toute la nuit et corrige ce qu'il trouve.
+Ordre du propriétaire, 20.11 vers 23:30Z : un compte de plus, avec son coordinateur **F3** (adresse de bus **M8**), synchronisé avec M6. F3 lance les agents. Ils vérifient tous les circuits de TOUS les modules qui relient la Disposition aux travailleurs. Deux agents corrigent les CSS, l'un en desktop, l'autre en mobile. Ils travaillent toute la nuit et corrigent ce qu'ils trouvent.
 
 ## Adresses au bus
-- La fenêtre principale : `M6.nuit` ; les agents : `M6.nuit-<nom>`. Exemples : `M6.nuit-css-desktop`, `M6.nuit-css-mobile`, `M6.nuit-lnw`, `M6.nuit-fuhrpark`.
+- Le coordinateur F3 : `M8`. Ses agents : `M8.<nom>`. Exemples : `M8.css-desktop`, `M8.css-mobile`, `M8.lnw`, `M8.fuhrpark`, `M8.kraftstoff`, `M8.projektierung`, `M8.unterkunft`. L'outil n'accepte que `A` ou `M1`…`M9`, suivis d'un `.nom` en minuscules.
+- F3 fait le lien avec M6 : il répartit, il relit les RENDUS de ses agents, il les transmet à `M6`. M6 répond à F3.
 - Bus : `/home/user/bus`, branche `coord/bus-1111`. Outil : `BUS_DIR=/home/user/bus node outils/bus.mjs ecrire|lire|voir|ack`.
-- Travail écrit : `travail/M6/NUIT-1121/<nom>/`. Un RENDU à `M6` pour chaque lot fini.
-- Les commits du bus se font avec `git -c user.name=M6 -c user.email=m6@bus`. Jamais de `git add -A` dans le bus.
+- Travail écrit : `travail/M8/NUIT-1121/<nom>/`. Un RENDU à `M8` (F3) pour chaque lot fini ; F3 le passe à `M6`.
+- Les commits du bus se font avec `git -c user.name=M8 -c user.email=m8@bus`. Jamais de `git add -A` dans le bus.
 
 ## Base et livraison
 - Base : `5e218490a6`, ce qui tourne en prod (paquet `index-C0d8gvyu.js`). Toujours partir de là, ou de la tête que M6 annoncera.
-- Un lot = un défaut (ou un circuit), une branche `m6/nuit-<nom>-1121`, des commits petits.
+- Un lot = un défaut (ou un circuit), une branche `m8/nuit-<nom>-1121`, des commits petits.
 - Livrer = pousser la branche et écrire un RENDU à M6. Le RENDU dit : tête, arbre, fichiers, banc rouge AVANT / vert APRÈS, et ce qu'un utilisateur verra de différent.
 - M6 est la seule poseuse. Jamais de deploy (ni staging ni prod), jamais d'écriture en base, jamais de DELETE, jamais de migration posée. Une migration se livre écrite seulement.
 - Chaque lot passe ensuite par CTRL (verdict), puis par la suite entière, staging, puis prod, posée par M6.
 
 ## Règles qui ne se discutent pas
 - Aucun secret, aucun nom de personne, aucune donnée de paie dans le dépôt ou le bus.
-- Aucune ligne Co-Authored-By ou Claude-Session, aucun nom de modèle dans un commit. Auteur : `M6 <m6@bus>`.
+- Aucune ligne Co-Authored-By ou Claude-Session, aucun nom de modèle dans un commit. Auteur : `M8 <m8@bus>`.
 - Pas de PR, pas de force-push. Ne pas toucher `main`. Ne jamais pousser `ccr-e58de0dc-igmvmf`.
 - Écrire une heure seulement avec `date -u` dans la même commande.
 - Paie, Lohn, Zeitbefund, Gutschrift, Urlaub : aucun changement sans le OUI de M3, demandé au bus.
@@ -54,7 +55,9 @@ Pour chacun : le geste de la Disposition, ce que voit le travailleur (`MaHeute`,
 3. Fuhrpark : Fahrzeug, Zuweisung, Fristen, Schäden, Rückgabe.
 4. Kraftstoff : Tankbeleg, Prüfung, Chat (`chatZuruecknehmen` existe côté repository, sans bouton à l'écran).
 5. Unterkunft : Bedarf, Belegung, Leerstand, Freigabe.
-6. Fahrgemeinschaft, Material, Abwesenheit/Urlaub (avec M3), Dokumente/Verwaltung, Koordination/Chat.
+6. Projektierung : Baustellen, Aufträge, Nachträge, Einsatzbedarf vers la Disposition.
+7. Tous les autres modules : Fahrgemeinschaft, Material, PSA, QM, Abwesenheit/Urlaub (avec M3), Lohn en LECTURE seule (avec M3), Dokumente/Verwaltung, Koordination/Chat, Notifications/cloches, Statistik, GF.
+Liste de départ : `ls src/modules/`. Un agent par groupe de modules ; aucun module n'est oublié. F3 tient la liste : module, agent, état.
 
 ## Premier défaut connu, à prendre en tête
 `src/__tests__/parcours-084-1111/p084-05-offline-miete-browser` est ROUGE depuis 00:00 Europe/Berlin, sur la base comme sur la prod (CTRL ou0n, 20.11 23:27Z).
@@ -69,4 +72,4 @@ Pour chacun : le geste de la Disposition, ce que voit le travailleur (`MaHeute`,
 
 ## Rythme
 - Un RENDU par lot fini, dès qu'il est fini.
-- Un point court à M6 toutes les 2 heures : lots rendus, lots en cours, défauts trouvés non corrigés.
+- Un point court de F3 à M6 toutes les 2 heures : lots rendus, lots en cours, défauts trouvés non corrigés.
