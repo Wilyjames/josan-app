@@ -64,7 +64,7 @@ function conf2Bestaetigt(am) {
   return { [wKey(TAG, ICH)]: { ts: am, schichten: { [sKey(e)]: { st: "bestaetigt", ts: am, snap: schnappschuss(e, MONTAG) } } } };
 }
 
-function rendu(planWoche, am, heute) {
+function rendu(planWoche, am, heute, ist = {}) {
   const week = weltFuerMa({ weeks: [planWoche] }, ICH, wa(am), heute).weeks[0];
   const all = weekEinsaetze(week);
   const eins = all.filter((e) => gleicherName(e.name, ICH));
@@ -77,7 +77,7 @@ function rendu(planWoche, am, heute) {
   const k = { data: { weeks: [week], stammdaten: {} }, name: ICH, me: { id: "t-ma-1", name: ICH }, week, wi: 0, abs: new Map(), toast: () => {},
     nurLesen: false, wocheFreigegeben: true, eins, all, best, bstBusy: false, karten: eins, nurUnbest: false, setNurUnbest: () => {},
     antworte: () => {}, wocheOk: () => {}, total: 240, notif: "", askNotif: () => {}, zuWoche: () => {}, hinweise: {},
-    schichtZiel: e ? { block: e.block, tag: e.tag, t: 1 } : null, ist: {}, lnState: {}, setLnState: () => {}, setLnForm: () => {},
+    schichtZiel: e ? { block: e.block, tag: e.tag, t: 1 } : null, ist, lnState: {}, setLnState: () => {}, setLnForm: () => {},
     anwesen: {}, mutiereAnwesen: async () => {}, psaq: {}, setPsaq: () => {}, lnMonatZu: {}, setMsgs: () => {}, setProb: () => {}, setPtxt: () => {}, saveIst: () => {} };
   return { html: renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(Plan, { k }))), eins, week };
 }
@@ -144,5 +144,37 @@ describe("sous AUS : comme aujourd'hui", () => {
     expect(karteLn(html)).toBe(true);
     expect(html).toContain(">hochladen</button>");
     expect(satz(html)).toBe(0);
+  });
+});
+
+//  M3 (rv3q) · la pastille Ist de la carte, Schicht finie. La ligne « verlassen » n'existe
+//  que le jour même ou avant (weltFuerMa) ; elle survit au jour suivant quand l'app reste
+//  ouverte après minuit (App.jsx : useMemo sans `heute`). Rejoué ici : le monde calculé le
+//  23.11, l'horloge au Di 24.11 10:00 → `schichtVorbei` vrai. « Ist existe » = `k.ist[e.id]`
+//  (state:ist, la lecture qui existe déjà).
+const amFolgetag = () => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(2026, 10, 24, 10, 0)); return "2026-11-23"; };
+const pastille = (html) => (/<span class="mx-pc [gro]">(Ist-Zeit fehlt|Ist wird geprüft|✓ Ist bestätigt|Ist abgelehnt)<\/span>/.exec(html) || [])[1] || null;
+
+describe("M3 (rv3q) · pastille Ist d'une ligne retirée, Schicht finie", () => {
+  it("témoin AUS : la pastille « Ist-Zeit fehlt » est bien là (le cas est rejoué)", () => {
+    const heute = amFolgetag(); schichtSchutzSetzen(false);
+    const { html } = rendu(ohneIhn(gesendet(AM_VOR)), AM_VOR, heute);
+    expect(pastille(html)).toBe("Ist-Zeit fehlt");
+  });
+  it("AN, retirée sans Ist → pas de pastille", () => {
+    const heute = amFolgetag(); schichtSchutzSetzen(true);
+    const { html } = rendu(ohneIhn(gesendet(AM_VOR)), AM_VOR, heute);
+    expect(html).toContain('data-anker="ma-plan.entzogen-karte"');
+    expect(html).not.toContain("Ist-Zeit fehlt");
+    expect(pastille(html)).toBeNull();
+  });
+  it("AN, retirée avec Ist déjà saisi → pastille gardée telle quelle", () => {
+    const heute = amFolgetag(); schichtSchutzSetzen(true);
+    const id = rendu(ohneIhn(gesendet(AM_VOR)), AM_VOR, heute).eins[0].id;
+    for (const [st, wort] of [["offen", "Ist wird geprüft"], ["ok", "✓ Ist bestätigt"], ["abgelehnt", "Ist abgelehnt"]]) {
+      const { html } = rendu(ohneIhn(gesendet(AM_VOR)), AM_VOR, heute, { [id]: { von: "08:00", bis: "12:00", st } });
+      expect(html).toContain('data-anker="ma-plan.entzogen-karte"');
+      expect(pastille(html)).toBe(wort);
+    }
   });
 });
