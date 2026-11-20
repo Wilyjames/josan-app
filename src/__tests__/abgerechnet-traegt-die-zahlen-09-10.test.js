@@ -34,7 +34,7 @@ describe("la personne effective est « Abgerechnet als », sans alternative", ()
 describe("Kasten · tout s'affiche sous « Abgerechnet als », sauf le Doppel", () => {
   it("h/W, repos, note, absence, Scheine, ArbZG et remplacement sont sous Abgerechnet, calculés sur abgerechnet seul", () => {
     const ab = zelle("k2-abgerechnet");
-    expect(ab).toMatch(/auslChip\(nmC\)/);
+    expect(ab).toMatch(/auslChip\(nmC(,true)?\)/);   // 20.11 · HF Vertrag 1119 : la pastille Kasten passe voll=true ; ce banc garde que la personne est nmC (Abgerechnet), pas la forme de l appel
     expect(ab).toMatch(/Zert\. abgelaufen/);
     expect(ab).toMatch(/Ersatz vorbereiten/);
     expect(ab).toMatch(/Arbeitszeitgesetz/);
