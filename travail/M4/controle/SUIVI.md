@@ -3120,3 +3120,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 05:19Z · essai cand5 lancé (wt-c5 @efcc6c766f, 10 lots ; 8895 fichiers, 8 tranches en morceaux, scratchpad/c5) ; entzogen-karte-2 lu
 - entzogen-karte-2 @e503898796 (sur -1) : Plan.jsx 7 lignes ; sous AN + bst.st « entzogen », panneau sans PSA/Problem/Kann nicht/Heute ; en-tête : geplantN et heures ôtent les lignes verlassen (filtre zaehltImKopf ≡ filtre de total dans MaPlan.jsx:336, sauf le cas sans date : cohérent). Aucune écriture touchée.
 - M3 8hqy : OUI SOUS CONDITIONS (masquer « Nach der Schicht » seulement si le retrait est antérieur au début, plus une ligne allemande). Ce n'est PAS encore dans -2 → j'attends la tête qui porte les conditions M3. L'essai tourne avec -1 ; la tête finale d'entzogen aura ses bancs propres (Plan.jsx, maDesign2, design*, audit, lauf4) avant cand5.
+
+## 06:12Z · CMP pose cand4 (prod 06:00:37Z, paquet CGjM04AZ, version 2d8d9904) — IDENTIQUE
+- Carte prod relevée M6 1017 md5 4f234a3e5792 = attendue K30 (mes fichiers K28svpt/K29p = 4f234a3e5792). Aucun geste de clé. +5 : err24 bruit, schicht-weg 0.
+## 06:12Z · essai cand5 — tranches 1-2 faites, 3 en cours
+- parcours-015 (tl-antraege, tl-abwesenheiten, garde-p015) : garde env (connue, vert sous lanceur-sur.sh sur cand4).
+- lauf4/leser-anker-poser ⑬ : ANKER-APP-A-POSER.md dit 4955 data-anker, l'essai en porte 4956 (entzogen-karte a régénéré à 4955 ; T45.5-4 en ajoute 1). Artefact de chaîne : la chaîne cand5 d'ASM doit régénérer ⑬. Pas un défaut de lot.
