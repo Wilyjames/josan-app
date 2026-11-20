@@ -3225,3 +3225,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Migration 20261120094200 md5 e0a373a7c20a posée prod 12:20:28Z, registre prod 1069. Deploy 12:20:39Z. +5 12:25:41Z : err 0, carte 1017 4f234a3e5792 inchangée, zb 18611, schicht-weg 0.
 - Clé planung:vertrag_kontingent_durchgehend_1120=an 12:26:03Z, seule : carte relevée 1018 md5 ffd2882e2376 = attendue CTRL K31 (même outil md5 que 4f234a3e5792). Base vérifiée clé à clé : travail/M6/carte-prod-1120.txt (10:25Z, 1017) = ma K29p ; seule différence avec K31 = la clé durchgehend. CARTE PROD DE RÉFÉRENCE = 1018 ffd2882e2376.
 - Propriétaire informé (blocage + 15 %, réglages admin/GF au Verlauf).
+
+## 12:59Z · HOTFIX 1 (b) @ed0cd269d9 (tree e5222e566123) — en cours, rien de neuf rouge
+- Refusion vérifiée (b9d78f2dfa + 2080315680 + c853fa6fdc ; parents ^2 vérifiés ; seul écart = ANKER régénéré). 0 trailer, 0 clé refusée, 0 migration. kontrollen 0 ; App 22520 / styles 21440 / roles 1901. Build CTRL index-D3f8Pxfr.js (paquet staging à comparer).
+- Tranches : 1 et 6 vertes ; 2 et 5 = gardes de lanceur ; piège 6/6 N=0 ; 7 (CTRL) = n486 (env) + lot-d4 (charge) ; 8 en cours ; 3-4 (ASM) attendues.
