@@ -3384,3 +3384,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 22:35Z · CMP allumage kraftstoff:chat_zuruecknehmen (22:21:00Z) — IDENTIQUE
 - Ordre inscrit DECISIONS-PROPRIETAIRE l.1545, commit 6ac1801ead à 22:20:24Z, AVANT le geste (cond. 1 ✔). poser.sh, seule cette clé (cond. 2 ✔). Carte relevée 1019 dc9a961e06b7 = K34-chat-zr CTRL (cond. 3 ✔). err24 bruit. M3 kabv : hors paie, sans objet. CLOS.
 - CARTE PROD DE RÉFÉRENCE = 1019 dc9a961e06b7 (scratchpad/cartes/K34-chat-zr.json). Paquet C0d8gvyu inchangé.
+
+## 21.11 23:02Z · VERDICT candidat T45.5 m6/t45-5-gf-abteilung-1120 @be7814a9e7 (arbre 6d634f052295) — À REPRENDRE
+- Demande M6 ucyv : « 5e218490a6 + f327a46af3, jugé CONFORME (i35a) ». RECTIFICATION : i35a a été RETIRÉ (écart n°7, 19.11 23:08Z) pour ce même rouge ; règle n°9 → re-jugement.
+- Contenu : a59b19e4ce = lignes identiques à f327a46af3 (9 fichiers, droit neuf sonder.gf_abteilung_steuerung, migration 20261119191000 md5 0a872d93c97d = celle posée en staging 19.11 21:45:52Z, pas en prod) + be7814a9e7 chaîne LAUF 4. Ordre écrit propriétaire du droit : DECISIONS l.1476 (19.11 21:45Z).
+- DÉFAUT (inchangé depuis écart 7) : src/lib/__tests__/w4-rechte-listen-gleich-katalog.test.js « sonder.gf_abteilung_steuerung in modules/koordination/gfAbteilungSteuerung.js » — « le droit est au catalogue: expected undefined ». ROUGE sur be7814a9e7 (1/87, avec rechte/ + w4/ + koordination : 220/221 fichiers) ; VERT 86/86 sur la base 5e218490a6.
+- Cause : rechteKatalog() n'expose SONDERRECHTE_HINTER_SCHALTER que si rechtImSchirm (clé gf:abteilung_steuerung_1119 AUS) → KAT.get = undefined ; le droit n'est pas non plus dans SERVER du banc. Le « banc 443/443 » de M6 ne contenait pas ce fichier.
+- Remède (à l'auteur) : faire voir au banc W4 le standard des droits cachés sous AUS (ou inscrire le droit dans SERVER avec motif écrit, comme les droits semés côté serveur), SANS changer l'écran ; puis w4-rechte-listen + rechte/ + w4/ + rechte-saat + lauf4 entier, et suite entière (règle n°7 : src/ change).
+- Mes tranches 7-8 tournent quand même sur be7814a9e7 (scratchpad/t455) pour voir tout autre défaut avant la reprise.
