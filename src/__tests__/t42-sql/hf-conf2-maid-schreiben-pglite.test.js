@@ -21,7 +21,7 @@ const DATEI = "20261119141500_hf_conf2_maid_schreiben.sql";
 const MIG = () => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", DATEI), "utf8");   // lu au moment du test : sans le fichier, ② ③ ⑤ sont rouges
 const ANNA2 = { sub: "00000000-0000-4000-8000-000011110042", maId: "anna-b", name: "Anna Arndt" };   // l'homonyme de KONTEN.ma
 const ALT = { "09.11-15.11.26_Bernd Baum": { schichten: { "b0:t0:p0": "ok" } } };
-const TAG = "16.11-22.11.26";
+const TAG = (() => { const z = (n) => String(n).padStart(2, "0"), m = new Date(); m.setHours(12, 0, 0, 0); m.setDate(m.getDate() - ((m.getDay() + 6) % 7) + 7); const s = new Date(m); s.setDate(m.getDate() + 6); return `${z(m.getDate())}.${z(m.getMonth() + 1)}-${z(s.getDate())}.${z(s.getMonth() + 1)}.${String(s.getFullYear()).slice(2)}`; })();   // 20.11 · bombe de date : la semaine PROCHAINE, jamais « vorbei » (la garde PS-01 juge la Schicht passée)
 const FUNK = "public.app_state_ma_schluessel_eigen(text,text,text,text,jsonb)";
 let db;
 
