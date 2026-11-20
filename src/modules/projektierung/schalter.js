@@ -287,3 +287,15 @@ export const SCHALTER_KM_DREISTELLIG = "projektierung:km_dreistellig";
 export function kmDreistelligAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_KM_DREISTELLIG) === true; } catch { return false; }
 }
+
+/**
+ * Abschnitt 1 (Feste Absperrung et signaux Lf) : TOUTES les lignes sont ouvertes à la saisie, sans « Angaben ändern »
+ * (20.11.2026, le propriétaire : « Rien ne doit être fermé, tout doit être ouvert et réglable par l'usager » — les
+ * valeurs dépendent de la situation). Les valeurs proposées restent celles de la maison, pré-remplies ; les points d'un
+ * plan Lf se saisissent aussi directement. Une clé à part, ÉTEINTE par défaut : éteinte, l'écran est celui d'avant
+ * (lignes en lecture, ouvertes par « Angaben ändern »).
+ */
+export const SCHALTER_ABSCHNITT1_OFFEN = "projektierung:abschnitt1_offen";
+export function abschnitt1OffenAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_ABSCHNITT1_OFFEN) === true; } catch { return false; }
+}

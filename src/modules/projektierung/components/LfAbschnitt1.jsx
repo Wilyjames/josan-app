@@ -33,7 +33,7 @@ import { betraNormal } from "../betra.js";
 import { mitPdfWorker } from "../pdfWorker.js";
 import { kontoEmailLesen } from "../kontoEmail.js";
 import { telefonGemerkt, telefonMerken } from "../faTelefon.js";
-import { faTelefonMerkenAn } from "../schalter.js";
+import { abschnitt1OffenAn, faTelefonMerkenAn } from "../schalter.js";
 import { dateiSpeichern } from "../ergebnis.js";
 import { inZwischenablage } from "../zwischenablage.js";
 import { Feld, Signatur, Wert } from "./FaAbschnitt1.jsx";
@@ -83,7 +83,7 @@ function Punkte({ a1, offen, gesperrt, onPunkte }) {
         {offen && <div className="pj-fa1-gesten">
           <button type="button" className="pj-knopf wahl" data-anker="projektierung-lf1-punkt-neu" disabled={gesperrt || zeilen.length >= LF1_PUNKTE_MAX}
             title={gesperrt ? grundFestText() : zeilen.length >= LF1_PUNKTE_MAX ? tt("Mehr Punkte passen nicht in einen Abschnitt 1.") : ""}
-            onClick={() => onPunkte([...zeilen, { km: "", laengeM: LF1_PUNKT_LAENGE_M, dauerMin: LF1_PUNKT_DAUER_MIN, weg: LF1_WEG }])}>{tt("Punkt hinzufügen")}</button>
+            onClick={() => onPunkte([...zeilen, { km: "", laengeM: abschnitt1OffenAn() ? "" : LF1_PUNKT_LAENGE_M, dauerMin: LF1_PUNKT_DAUER_MIN, weg: LF1_WEG }])}>{tt("Punkt hinzufügen")}</button>
           {a1.punkteHerkunft === "eigen" && a1.signale > 0 && <button type="button" className="pj-knopf wahl" data-anker="projektierung-lf1-punkte-betra" disabled={gesperrt} title={gesperrt ? grundFestText() : ""} onClick={() => onPunkte(null)}>{tt("Punkte aus der Betra wiederherstellen")}</button>}
         </div>}
       </div>
@@ -109,7 +109,7 @@ export function LfAbschnitt1Formular({ betra, eingaben, onEingaben, nurLesen, he
   const merken = faTelefonMerkenAn();
   const [gemerktStand, setGemerktStand] = useState(0);
   const telefon = useMemo(() => (merken && gemerktStand >= 0 ? telefonGemerkt(email) : ""), [merken, email, gemerktStand]);
-  const a1 = useMemo(() => lfAbschnitt1(betra || null, eingaben || {}, { akteurName, akteurEmail: email, akteurTelefon: telefon, firma, heute: heute || berlinTag(new Date()) }), [betra, eingaben, akteurName, email, telefon, firma, heute]);
+  const a1 = useMemo(() => lfAbschnitt1(betra || null, eingaben || {}, { akteurName, akteurEmail: email, akteurTelefon: telefon, firma, heute: heute || berlinTag(new Date()), ohneVorgaben: abschnitt1OffenAn() }), [betra, eingaben, akteurName, email, telefon, firma, heute]);
   const fest = Boolean(nurLesen) || typeof onEingaben !== "function";
   const grundFest = tt("Ein archiviertes Dossier wird nicht mehr geändert.");
 
@@ -158,9 +158,11 @@ export function LfAbschnitt1Formular({ betra, eingaben, onEingaben, nurLesen, he
   }
   const offen = a1.felder.filter((f) => a1.offen.includes(f.id));
   // Le nom, le téléphone, l'e-mail et la date de la personne qui signe : toujours à taper dans l'app.
-  const zuSchreiben = (f) => !fest && (aendern || FA1_UNTERSCHRIFT_ZEILEN.includes(f.id) || !f.wert || f.herkunft === "eingabe" || (f.frei && f.herkunft === "eigen"));
+  // Clé projektierung:abschnitt1_offen : tout est ouvert, « Angaben ändern » n'a plus d'objet.
+  const allesOffen = abschnitt1OffenAn();
+  const zuSchreiben = (f) => !fest && (allesOffen || aendern || FA1_UNTERSCHRIFT_ZEILEN.includes(f.id) || !f.wert || f.herkunft === "eingabe" || (f.frei && f.herkunft === "eigen"));
   // Les points lus dans la Betra se lisent ; ceux qu'on saisit soi-même (Formbogen, rien lu) restent ouverts à la saisie (parcours réel du 19.11.2026).
-  const punkteOffen = !fest && (aendern || a1.punkteHerkunft !== "betra");
+  const punkteOffen = !fest && (allesOffen || aendern || a1.punkteHerkunft !== "betra");
 
   return (
     <section className="sec" data-anker="projektierung-lf1" data-offen={a1.offen.length} data-geaendert={a1.geaendert} data-punkte={a1.punkte.length}>
@@ -171,13 +173,14 @@ export function LfAbschnitt1Formular({ betra, eingaben, onEingaben, nurLesen, he
             {tt("Für Auf- und Abbau und Wartung der Lf-Signale stellt das Haus einen eigenen Sicherungsplan. Eine Projektierung ist nicht nötig: das System hat seinen Abschnitt 1 aus der Betra ausgefüllt")}
             {a1.nummer ? <>{" "}<b>{a1.nummer}</b></> : null}{". "}
             {tt("Prüfen, ganz unten unterschreiben, als PDF ausgeben. Jede Angabe lässt sich einzeln kopieren, zum Eintragen in den SiPla-Workflow.")}
+            {allesOffen && <>{" "}<span data-anker="projektierung-lf1-offen-satz">{tt("Jede Angabe ist ein Vorschlag: sie lässt sich direkt in ihrem Feld ändern, je nach Lage vor Ort.")}</span></>}
           </p>
           {kopf}
           <div className="pj-fa1-gesten no-print">
             <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-lf1-pdf" disabled={laeuft} title={laeuft ? tt("Das PDF wird gerade erstellt.") : ""} onClick={pdf}>{tt("Abschnitt 1 als PDF")}</button>
             <button type="button" className="pj-knopf wahl" data-anker="projektierung-lf1-alles-kopieren" onClick={() => kopieren("alles", lfAbschnitt1Text(a1))}>{kopiert === "alles" ? tt("Kopiert") : tt("Alles kopieren")}</button>
-            <button type="button" className="pj-knopf wahl" data-anker="projektierung-lf1-aendern" aria-pressed={aendern && !fest} disabled={fest} title={fest ? grundFest : ""}
-              onClick={() => setAendern((x) => !x)}>{aendern && !fest ? tt("Ändern beenden") : tt("Angaben ändern")}</button>
+            {!allesOffen && <button type="button" className="pj-knopf wahl" data-anker="projektierung-lf1-aendern" aria-pressed={aendern && !fest} disabled={fest} title={fest ? grundFest : ""}
+              onClick={() => setAendern((x) => !x)}>{aendern && !fest ? tt("Ändern beenden") : tt("Angaben ändern")}</button>}
             {a1.geaendert > 0 && <button type="button" className="pj-knopf wahl" data-anker="projektierung-lf1-zurueck" disabled={fest} title={fest ? grundFest : ""} onClick={zurueck}>{tt("Vorschlag wiederherstellen")}</button>}
           </div>
           <p className="pj-fa1-stand" data-anker="projektierung-lf1-stand">

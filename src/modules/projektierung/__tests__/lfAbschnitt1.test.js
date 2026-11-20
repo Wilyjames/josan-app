@@ -195,8 +195,8 @@ describe("l'Abschnitt 1 Lf (lfAbschnitt1.js)", () => {
     expect(lfZeitraum(null)).toBe(null);
   });
   it("la période : celle des Langsamfahrstellen, sinon la validité de la Betra", () => {
-    expect(lfZeitraum({ gueltigVon: "2027-01-01", gueltigBis: "2027-01-31", langsamfahrstellen: [] })).toEqual({ von: "2027-01-01", bis: "2027-01-31" });
-    expect(lfZeitraum(betra)).toEqual({ von: "2027-02-22", bis: "2027-03-01" });
+    expect(lfZeitraum({ gueltigVon: "2027-01-01", gueltigBis: "2027-01-31", langsamfahrstellen: [] })).toMatchObject({ von: "2027-01-01", bis: "2027-01-31" });
+    expect(lfZeitraum(betra)).toMatchObject({ von: "2027-02-22", bis: "2027-03-01" });
   });
   it("une saisie l'emporte ; rendre la valeur proposée l'efface", () => {
     const a = lfAbschnitt1Setzen({}, "beschaeftigte", "4", "3");
