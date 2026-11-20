@@ -3685,6 +3685,21 @@
    "qui": "M6.projektierung",
    "quoi": "Abschnitt 1 FA/Lf : toutes les lignes ouvertes à la saisie (clé projektierung:abschnitt1_offen) + fiches « propositions » (efb2c25136)",
    "controle": "CTRL ; staging + R9 390/1280 ; AN après contrôle"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF-VWS-ZEILE-1120",
+   "phase": "cand6",
+   "qui": "M6 (agent)",
+   "quoi": "Lohn Vertragliche Wochenstunden : saisie par ligne, message clair, ligne Nur lesen (hotfix propriétaire)",
+   "controle": "bancs ; OUI M3 (code lohn) ; CTRL ; R9 390/1280 ; captures au propriétaire"
   }
  ]
 }

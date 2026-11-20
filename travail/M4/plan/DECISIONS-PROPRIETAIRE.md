@@ -1510,3 +1510,6 @@ Interrupteur à l écran « Einplanung über der Toleranz sperren » (An/Aus), d
 ## 2026-11-20 07:23:22Z — demande du propriétaire (HOTFIX)
 « Où est-ce qu on peut cliquer sur Für diese Woche ? … ce n est même pas un peu confortable. Où est l écran où on peut régler tous les détails ? Corrige tout ça en hotfix. »
 Un écran complet « Planung nach Vertrag » : réglages (blocage, tolérance), tableau de la semaine (quota et source, heures, écart, état, Freigabe et son retrait, h/semaine pour les Mitarbeiter sans contrat), pastille cliquable dans le Wochenplan. HOTFIX, priorité. Lot m6/hf-kontingent-durchgehend-1120.
+
+## 2026-11-20 07:26:08Z — demande du propriétaire (HOTFIX)
+Capture de Lohn → Stundenlöhne, « Vertragliche Wochenstunden » : « Pk cet écran est bloqué ? Hotfix ». Diagnostic : l écran n est pas bloqué ; « 38 » est un texte d exemple ; « Übernehmen » reste grisé tant qu aucun Mitarbeiter n est choisi dans la liste du haut, sans le dire. Hotfix m6/hf-vws-zeile-1120 : saisie dans chaque ligne, message clair, ligne « Nur lesen » pour qui ne peut pas écrire. Écritures inchangées. Code paie : OUI M3 requis.
