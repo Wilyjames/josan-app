@@ -3316,3 +3316,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - +5 M6 17:48:08Z : paquet index-BhUdWq3e.js = build CTRL ; carte 1018 ad314840d976 INCHANGÉE ; err24 bruit ; 0 × 403 freigaben_lesen depuis 17:42Z. HF2b CLOS.
 - Condition 4 : base m6/base-hf2b-hf3c-1120 @fdf99aa9d8 = fusion f4a468097a + d702cf541c (parents vérifiés ; seul écart vs HF2b = fichier 160000 + banc HF3) ; ext15/ + banc HF3 sur cette base : 182/182 VERTS (le rouge hérité disparaît). Base de référence pour les prochains candidats (CSS, ob01-lib-2-3, vws-zeile-2…).
 - 18:19Z · Candidat CSS m6/hf-css-plan-veraltet-1120 @dee8693585 (tree 1143530ac5b8) = fdf99aa9d8 + 829163d61d (refusion vérifiée, 1 fichier) ; kontrollen 0 ; build CTRL index-*.js (scratchpad/css/dist) ; mes 7-8 lancées.
+- 19:10Z · CSS dee8693585 : mes 7-8 FINIES — 8 = 0 rouge ; 7 = n486 seul (env CTRL).
