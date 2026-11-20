@@ -3197,3 +3197,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10 ln_ma_digital, 12 notifications:kv, 11 VITE_MA_SCHLANK : aucune trace CTRL (ni verdict, ni carte).
 - 10:52Z · eb7r (f1 ⑥ / u3, attente 400 tours → horloge ≤ 5 s) : PAS une borne (comportement, pas vitesse), d'accord avec M3 yqo6. Conditions CTRL : mêmes expect/textes, motif écrit, et contre-épreuve (faire ouvrir 2 dossiers au double clic → le banc doit rougir). qxc2 (copie CTRL chez M6) = même liste que oapf : répondu ct0n.
 - 11:14Z · Tranches 7-8 CTRL sur 164573f894 (tree 95a938d1e1db, adresses fausses) FINIES : tranche 8 = 0 rouge ; tranche 7 = m2-t12/t12-etat-cible (DÉFAUT connu, ETAT-CIBLE), m2-verlauf-lohn-kosten-pglite et lot-d4-kosten-pglite (charge, verts seuls), n486 (env). 0 rouge neuf hors m2-t12.
+
+## 11:21Z · HOTFIX 2 tête b9d78f2dfa (tree 602e91bc75b1) — côté CTRL : VERT, verdict de pose en attente des tranches 1-6 + passe piège + staging
+- Diff 164573f894..b9d78f2dfa : ETAT-CIBLE.json (+1 entrée durchgehend_1120, forme des voisines) + f1/u3 (warteBis horloge ≤ 5 s ; mêmes expect). 0 code d'app. 0 trailer, 0 clé refusée.
+- Mes tranches 7-8 faites sur 95a938d1e1db (= b9d78f2dfa sauf ces 3 fichiers) restent valables ; relancé sur 602e91bc75b1 tout ce que touchent ces 3 fichiers : m2-t12, w2, t42-sql, 8 bancs lisant ETAT-CIBLE, bancs lisant docs/schalter, f1, u3 → 188 fichiers, 2550/2550 verts.
+- Contre-épreuve CTRL : garde « if (akteLaeuft.current) return; » retirée (PhaseCSchirme.jsx:292) → f1 ⑥ ROUGE (3 toasts au lieu de 2) ; source restaurée.
+- kontrollen --pruefen exit 0 ; App 22520 / styles 21440 / roles 1901 ; migration md5 e0a373a7c20a ; build CTRL index-BgAQBhrF.js (à comparer au paquet servi en staging).
+- Reste avant VERDICT POSE : tranches 1-6 des aides sur 602e91bc75b1 (rouges classés), passe piège N=0 (parcours-015, verw-c), migration posée en staging avec md5 e0a373a7c20a, nom du paquet staging.
