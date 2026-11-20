@@ -6,14 +6,14 @@
 //  « an » = contrôle et avertissements ArbZG ; sinon AUS (rien ne s'affiche,
 //  rien ne bloque — src/modules/assistent/arbzgRegelung.js).
 //
-//  L'état affiché est celui LU (app_config, lecture fraîche) ; l'écriture passe
-//  par la RPC `arbzg_regelung_setzen` (migration 20261113432680), qui juge le
-//  droit `sonder.arbzg_regelung`, n'écrit QUE cette clé et laisse une ligne au
-//  Verlauf. Le bouton n'est montré qu'à qui porte le droit (Geschäftsführung,
-//  Master) ; le serveur refuse les autres de toute façon.
+//  Montage : l'état affiché vient de la carte read_from DÉJÀ chargée au démarrage
+//  (backendFlag.readFromKarte), sans requête (hf-rouge-stamm 20.11, « GF ≤ 3 »). Clic : relecture
+//  FRAÎCHE d'app_config AVANT d'écrire ; état frais ≠ état affiché → on l'affiche, on N'ÉCRIT PAS.
+//  Écriture : RPC `arbzg_regelung_setzen` (migration 20261113432680) — droit `sonder.arbzg_regelung`,
+//  cette clé seule, une ligne au Verlauf. Bouton : Geschäftsführung, Master ; le serveur refuse les autres.
 // ============================================================
 import React, { useEffect, useState } from "react";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { karteLesen, umschalten } from "./arbzgRegelungQuellen.js";   // hf-rouge-stamm 20.11 : carte du démarrage au montage, relecture fraîche au clic
 
 export const ARBZG_REGELUNG_RPC = "arbzg_regelung_setzen";
 export const ARBZG_REGELUNG_TEXT = Object.freeze({
@@ -23,13 +23,13 @@ export const ARBZG_REGELUNG_TEXT = Object.freeze({
   stand: "Jetzt",
   laedt: "Wird gelesen …",
   fehler: "Der Stand konnte nicht gelesen werden.",
-  gespeichert: "Gespeichert. Jede Änderung steht im Verlauf.",
+  gespeichert: "Gespeichert. Jede Änderung steht im Verlauf.", geaendert: "Der Stand wurde inzwischen geändert. Nichts gespeichert — bitte erneut wählen.",
 });
 
 /** Le stand d'une carte read_from : « an » seulement si la clé vaut « an ». */
 export const regelungAusKarte = (karte) => !!(karte && karte["planung:arbzg_streng"] === "an");
 
-async function standardLesen() {
+async function standardLesen() {   // la lecture FRAÎCHE : seulement au clic (umschalten), jamais au montage
   const { leseReadFrom } = await import("../../data/backendFlag.js");
   return regelungAusKarte(await leseReadFrom());
 }
@@ -41,25 +41,25 @@ async function standardSetzen(an) {
 }
 
 /**
- *  @param lesen   `() => Promise<boolean>` (bancs) ; par défaut app_config.
- *  @param setzen  `(an) => Promise<boolean>` (bancs) ; par défaut la RPC.
- *  @param anfang  stand initial (bancs, captures) ; sinon lu.
+ *  @param karte   `() => Promise<boolean>` (bancs) ; par défaut la carte du démarrage, sans requête.
+ *  @param lesen   `() => Promise<boolean>` (bancs) ; par défaut app_config, lu frais AU CLIC ;
+ *  @param setzen  `(an) => Promise<boolean>` (bancs) ; par défaut la RPC. @param anfang  stand initial (bancs, captures).
  */
-export default function ArbzgRegelungSchalter({ lesen = standardLesen, setzen = standardSetzen, anfang = null, toast = null }) {
+export default function ArbzgRegelungSchalter({ karte = karteLesen, lesen = standardLesen, setzen = standardSetzen, anfang = null, toast = null }) {
   const [an, setAn] = useState(anfang);
   const [busy, setBusy] = useState(false);
   const [fehler, setFehler] = useState("");
-  const [ok, setOk] = useState(false);
+  const [ok, setOk] = useState(false); const [geaendert, setGeaendert] = useState(false);
   useEffect(() => {
     if (anfang != null) return undefined;
     let lebt = true;
-    lesen().then((v) => { if (lebt) setAn(!!v); }).catch(() => { if (lebt) setFehler(tt(ARBZG_REGELUNG_TEXT.fehler)); });
+    karte().then((v) => { if (lebt) setAn(!!v); }).catch(() => { if (lebt) setFehler(tt(ARBZG_REGELUNG_TEXT.fehler)); });
     return () => { lebt = false; };
-  }, [anfang, lesen]);
+  }, [anfang, karte]);
   const schalten = async (neu) => {
     if (busy || an === neu) return;
-    setBusy(true); setFehler(""); setOk(false);
-    try { const v = await setzen(neu); setAn(!!v); setOk(true); if (toast) toast(tt(ARBZG_REGELUNG_TEXT.gespeichert), "ok"); }
+    setBusy(true); setFehler(""); setOk(false); setGeaendert(false);
+    try { const r = await umschalten({ angezeigt: an, neu, lesen, setzen }); setAn(r.an); if (r.geaendert) setGeaendert(true); else { setOk(true); if (toast) toast(tt(ARBZG_REGELUNG_TEXT.gespeichert), "ok"); } }   // carte périmée : relue AVANT d'écrire ; changée ailleurs → affichée, rien d'écrit, nouveau clic
     catch (e) { const m = (e && e.message) || String(e); setFehler(m); if (toast) toast(m, "err"); }
     finally { setBusy(false); }
   };
@@ -78,6 +78,7 @@ export default function ArbzgRegelungSchalter({ lesen = standardLesen, setzen = 
           : (fehler ? null : tt(ARBZG_REGELUNG_TEXT.laedt))}
       </p>
       {ok && <p className="hint" role="status">{tt(ARBZG_REGELUNG_TEXT.gespeichert)}</p>}
+      {geaendert && <p className="hint" role="status" data-testid="arbzg-regelung-geaendert">{tt(ARBZG_REGELUNG_TEXT.geaendert)}</p>}
       {fehler && <p className="hint" role="alert" style={{ color: "var(--st-gefahr)" }}>{fehler}</p>}
     </div>
   );
