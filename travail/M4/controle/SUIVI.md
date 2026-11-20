@@ -3131,3 +3131,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Plan.jsx 847 lignes : lnZeile et section « Nach der Schicht » masquées sous « entzogen » (règle 3 M3 : heure du retrait inconnue côté client), phrase allemande M3 à la place (data-anker ma-plan.entzogen-nach) ; pastille « Ist-Zeit fehlt » masquée sans Ist, gardée si istRec (rv3q). istRec (l.389, l.555) et weg (l.537) bien dans leur portée. Aucune lecture ni écriture neuve. M3 mxge conforme ; limite « Ist sous l'ancienne position » aux restes de la fiche.
 - Verdict d'entzogen = sur la suite entière de la tête cand5 réelle (l'essai tourne avec -1). ANKER : entzogen-3 régénère à 4956 seul ; avec T45.5-4 il en faudra 4957 → chaîne cand5.
 - Essai : tranches 1-3 faites, 4 en cours.
+
+## 07:16Z · Écart allégué M3 rhvu (P54 + Gutschrift « AN sans OUI M3 ») — NON FONDÉ au dossier
+- UR-01 lohn:urlaub_regel + urlaub_regel_tage AN prod 18.11 12:12:00Z, carte 954 9af1ece0e57f ; UR-02 lohn:gutschrift_personentage AN 12:13:00Z, carte 955 10ea2f7d1e97 (LOTUR-prod-M6.txt). cmp CTRL IDENTIQUES (SUIVI 12:13Z). OK écrit CTRL : SUIVI l.2526-2528 (conditions M5 + témoin staging accepté 11:31Z).
+- OUI ÉCRIT M3 : inbox/M6.ctrl/20261118T115643Z-M3-M6_ctrl-hb5w (11:56Z) : « OUI ÉCRIT … À UNE CONDITION … personne TEILZEIT sans arbeitstage … Si c'est IDENTIQUE, posez sans me redemander ». Journal UR : Teilzeit 393f7efa… IDENTIQUE A/B/C avant pose ; COMPTAGE avant = après e705d813fa4e, err24 0.
+- P12 lohn:abrechnungen_gruppen : C3-05, carte 945/947, 18.11 ~07:1xZ, cmp CTRL IDENTIQUE 07:13Z ; OUI paie qgy1 (C01–C07, M5, repris par M3 hb5w).
+- Points 2 (comptes AN/AUS sur le mois ouvert) et 3 (mois clos/exporté depuis 18.11 12:12Z) : lecture prod = M6 ; CTRL n'a pas d'accès prod.
