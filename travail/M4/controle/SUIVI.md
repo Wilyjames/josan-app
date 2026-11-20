@@ -3304,3 +3304,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:42Z · HF3c condition 4 confirmée (M6 l0tu, lecture 16:32:45Z : dann = andernfalls = [mitarbeiter, lohn, plan_kontingent]) ; registre prod 1071, max 160000 ; règles de pose (git show, exécution avant registre) adoptées par M6. HF3c CLOS.
 - HF2b f4a468097a : OUI M3 bteq/59ub ; staging 16:35:54Z index-BhUdWq3e.js = build CTRL ; mes 7-8 en cours (s7-m1 vert, s7-m2 = n486 env). CSS 829163d61d (hs9v) : passera après HF2b ; verdict CTRL au candidat CSS avec suite entière (règle n°7).
 - 17:07Z · HF2b : tranche 1 M6 perdue (git add -A au bus pendant l'écriture du journal), à rejouer ; règle M6 : plus de git add -A au bus pendant une tranche. Mes 7-8 en cours.
+- 17:27Z · HF2b f4a468097a : mes tranches 7-8 FINIES — 8 = 0 rouge ; 7 = n486 seul (env CTRL, vert chez M6). Attente M6 1-2 + piège, ASM 3-4, Projektierung 5-6.
