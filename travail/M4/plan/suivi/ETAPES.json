@@ -3715,6 +3715,21 @@
    "qui": "M6 + M3",
    "quoi": "lohn:teamleiter_lesen : clé + 3 droits de lecture au Teamleiter par l écran des droits (ordre propriétaire 07:44:50Z)",
    "controle": "R9 Teamleiter fictif lit sans écrire ; oct./nov. identiques AN/AUS ; carte ; OUI M3"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF2-KONT-1120",
+   "phase": "hotfix",
+   "qui": "M6",
+   "quoi": "Hotfix Planung nach Vertrag @ff7f935a87 : écran Stammdaten, tolérance réglable, Freigabe durable, blocage sur toutes les écritures. Clé AUS.",
+   "controle": "suite 8 morceaux + verdict CTRL gexv, staging, prod, clé AN"
   }
  ]
 }
