@@ -8,12 +8,12 @@
 //  qui ne peut pas écrire la paie lit, sans champ qui promet une écriture.
 //  // W4 → hatRecht('lohn.vertragsstunden_pflegen')
 //
-//  Chaque réglage porte un « gültig ab » : un changement de contrat ne
-//  réécrit pas les semaines d'avant. Sans réglage, la ligne dit d'où vient
-//  le chiffre (Vertragsart, × 12 / 52) ou qu'il manque.
+//  Chaque réglage porte un « gültig ab » : un changement de contrat ne réécrit pas les semaines
+//  d'avant. Sans réglage, la ligne dit d'où vient le chiffre (Vertragsart, × 12 / 52) ou qu'il manque.
+//  20.11.2026 · hf-vws-zeile-1120 : saisie DANS chaque ligne (VwsZeileEingabe → le même `setzen`) ; « Nur lesen » dit si gesperrt.
 // ============================================================
 import { useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VwsZeileEingabe from "./VwsZeileEingabe.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -25,13 +25,13 @@ import DatevPnrUebernahme from "./DatevPnrUebernahme.jsx";
 
 const zahl = (x) => String(x).replace(".", ",");
 const datum = (iso) => (iso ? iso.split("-").reverse().join(".") : "");
-
+const obenFehlt = (maId, s, ab) => { const n = Number(String(s).replace(",", ".")); return !maId ? "Mitarbeiter wählen" : !(n > 0) || n > 168 ? (String(s).trim() === "" ? "Stunden pro Woche eintragen" : "Stunden pro Woche zwischen 0 und 168") : !ab ? "„gültig ab“ angeben" : ""; };   // hf-vws-zeile-1120 : ce qui manque à la saisie du haut, en clair (mêmes conditions que le bouton)
 export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = false, journal = null, standard }) {
   const mitarbeiter = (sd && sd.mitarbeiter) || [];
   const [maId, setMaId] = useState("");
   const [stunden, setStunden] = useState("");
   const [ab, setAb] = useState(heuteIso());
-  const heute = heuteIso();
+  const heute = heuteIso(); const obenMa = mitarbeiter.find((m) => m.id === maId); const fehltOben = obenFehlt(maId, stunden, ab);
   const setzen = (id, tag, h) => {
     if (gesperrt) return;
     const ma = mitarbeiter.find((m) => m.id === id);
@@ -40,13 +40,13 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
     if (journal) journal("vertragsvolumen_geaendert", { mitarbeiter: ma ? ma.name : id, einheit: "h/Woche", gueltigAb: datum(tag) }, vorher ?? "", h);
   };
   const uebernehmen = () => {
-    if (!maId || !(Number(String(stunden).replace(",", ".")) > 0) || Number(String(stunden).replace(",", ".")) > 168 || !ab) return;
+    if (fehltOben) return;
     setzen(maId, ab, stunden);
     setStunden("");
   };
   return (
     <div data-testid="vertrags-wochenstunden">
-      {!gesperrt && (
+      {gesperrt && <p className="hint" data-testid="vws-nur-lesen">{tt("Nur lesen — Lohnsätze ändern darf nur, wer das Recht dazu hat.")}</p>}{!gesperrt && (
         <div className="kf-lt-akt no-print">
           <JosanWahl className="inp w-text" value={maId} onChange={(e) => setMaId(e.target.value)} aria-label={tt("Mitarbeiter")}>
             <option value="">{tt("— Mitarbeiter wählen —")}</option>
@@ -54,15 +54,15 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
           </JosanWahl>
           <label className="fns">{tt("h/Woche")}{" "}
             <ZahlFeld className="inp w-menge" punktIstDezimal
-              value={stunden} placeholder="38" aria-label={tt("Vertragliche Wochenstunden")}
+              value={stunden} placeholder={obenMa ? zahl(vertragsWochenstunden(sd, obenMa, heute, standard).stunden) : ""} aria-label={tt("Vertragliche Wochenstunden")}
               onChange={(e) => setStunden(e.target.value)} />
           </label>
           <label className="fns">{tt("gültig ab")}{" "}
             <DatumFeld className="inp w-datum" value={ab} onChange={(e) => setAb(clean(e.target.value))} />
           </label>
-          <button className="btn sm" data-testid="vws-uebernehmen" onClick={uebernehmen}
-            title={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || Number(String(stunden).replace(",", ".")) > 168 || !ab ? tt("Mitarbeiter, Stunden pro Woche (bis 168) und „gültig ab“ angeben") : ""}
-            disabled={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || Number(String(stunden).replace(",", ".")) > 168 || !ab}>{tt("Übernehmen")}</button>
+          <button className="btn sm" data-testid="vws-uebernehmen" onClick={uebernehmen} disabled={!!fehltOben}
+            title={fehltOben ? tt("Mitarbeiter, Stunden pro Woche (bis 168) und „gültig ab“ angeben") : ""}>{tt("Übernehmen")}</button>
+          {fehltOben && <span className={fehltOben === "Stunden pro Woche zwischen 0 und 168" ? "wchip red" : "fns"} data-testid="vws-oben-fehlt">{tt(fehltOben === "Mitarbeiter wählen" ? "Erst einen Mitarbeiter wählen — oder direkt in seiner Zeile unten eintragen." : fehltOben)}</span>}
         </div>
       )}
       <div className="table-scroll"><table className="tbl tbl-karten loehne">
@@ -70,7 +70,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
           <th>{tt("Mitarbeiter")}</th>
           <th className="r">{tt("Heute (h/Woche)")}</th>
           <th>{tt("Quelle")}</th>
-          <th>{tt("Verlauf (gültig ab)")}</th>
+          <th>{tt("Verlauf (gültig ab)")}</th>{!gesperrt && <th className="no-print">{tt("Neu eintragen")}</th>}
         </tr></thead>
         <tbody>{mitarbeiter.map((m) => {
           const jetzt = vertragsWochenstunden(sd, m, heute, standard);
@@ -89,6 +89,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
                   {!gesperrt && <button className="linkbtn no-print" title={tt("Eintrag entfernen")} aria-label={tt("Eintrag entfernen")}
                     onClick={() => setzen(m.id, e.ab, "")}>×</button>}</span>
               )) : <span className="fns">—</span>}</td>
+              {!gesperrt && <td className="no-print" data-lbl={tt("Neu eintragen")}><VwsZeileEingabe maId={m.id} name={m.name} platzhalter={zahl(jetzt.stunden)} onSpeichern={setzen} /></td>}
             </tr>
           );
         })}</tbody>
