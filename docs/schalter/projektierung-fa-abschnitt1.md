@@ -22,3 +22,4 @@ clé `projektierung:abschnitt1_offen`, chaque ligne est directement un champ de 
 
 - **Banc** : `src/modules/projektierung/__tests__/faAbschnitt1.test.js`.
 - **Retour en arrière** : retirer la clé.
+- **Depuis le 20.11.2026** : avec la clé `projektierung:abschnitt1_offen` allumée, plus aucune valeur de la maison pour la durée, les Beschäftigte, la 1.2 Lf, l'Arbeitsbreite Lf et la longueur des points : la valeur vient du document chargé, sinon le champ reste vide et l'usager le remplit. Voir `projektierung-abschnitt1-offen.md`.
