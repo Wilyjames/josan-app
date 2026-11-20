@@ -14,7 +14,7 @@
 //   ⑤ la lecture groupée tombe : le repli clé par clé, même résultat.
 //  ROUGE SANS LE FIX : ① compte 18 sGet en série. DONNÉES INVENTÉES.
 // ============================================================
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 const N = 17;   // fragments en plus du fil demandé
 const st = vi.hoisted(() => ({ daten: new Map(), get: [], viele: [], set: [], inFlug: 0, max: 0, vieleFaellt: false }));
@@ -78,8 +78,15 @@ describe("hotfix 15.11 · A1 — les fragments d'un fil se lisent en un aller", 
     expect(st.daten.get(K(fil(3))).messages[0].gelesenVon).toEqual([]);
   });
 
+  //  20.11 (bombe de date) : la façade juge « archiviert » sur l'horloge RÉELLE
+  //  (konvArchiviert(konvId, undefined, { nachtGnade: true }) — `jetzt` n'y entre pas).
+  //  Le fil de la KW 09.11-15.11 est fermé depuis le 17.11 : la correction rendait
+  //  { verboten: "archiviert" }. L'horloge du banc est figée au `jetzt` du banc
+  //  (Date seulement : les setTimeout du faux stockage restent réels).
+  afterEach(() => { vi.useRealTimers(); });
   it("④ correction et retrait : seul le fragment qui porte la bulle est relu", async () => {
     const jetzt = new Date("2026-11-15T08:05:00.000Z");
+    vi.useFakeTimers({ now: jetzt, toFake: ["Date"] });
     st.daten.set(K(fil(15)), { messages: [bulle("meine", [], ICH)] });
     const b = await repo.nachrichtBearbeiten(konv, "meine", { text: "korrigiert", michId: ICH, jetzt });
     expect(b && b.msg && b.msg.text).toBe("korrigiert");
