@@ -3773,7 +3773,7 @@
    "id": "HF3B-1120",
    "phase": "hotfix",
    "qui": "M6",
-   "quoi": "HF3b : rouge ext15 rejouierbar (tranche 4) — planKontingentH même règle bureau/chantier, migration 20261120150000 ; candidat m6/hf3b-cand1-1120 @cc926873a5. OUI M3 (04vw) puis verdict CTRL (lxtc), staging, prod (migration seule).",
+   "quoi": "HF3b : rouge ext15 rejouierbar (tranche 4). Candidat cc926873a5 REFUSÉ (propriétaire 14:23Z via M3 cgrr : « Lohn garde »). Voies proposées à M3 (ibum) : A = Lohn aussi au chantier (ordre propriétaire) ; B = RPC Einsatzleitung, aucun droit ne bouge.",
    "controle": "CTRL"
   }
  ]
