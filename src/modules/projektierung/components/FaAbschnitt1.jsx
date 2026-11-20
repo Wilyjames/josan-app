@@ -26,7 +26,7 @@ import { FA1_TEXT_MAX, FA1_UNTERSCHRIFT_MAX, FA1_UNTERSCHRIFT_ZEILEN, faAbschnit
 import { signaturKlein } from "../unterschrift.js";
 import { kontoEmailLesen } from "../kontoEmail.js";
 import { telefonGemerkt, telefonMerken } from "../faTelefon.js";
-import { abschnitt1UnterschriftAn, faTelefonMerkenAn } from "../schalter.js";
+import { abschnitt1OffenAn, abschnitt1UnterschriftAn, faTelefonMerkenAn } from "../schalter.js";
 import { faAbschnitt1Pdf } from "../faAbschnitt1Pdf.js";
 import { dateiSpeichern } from "../ergebnis.js";
 import { inZwischenablage } from "../zwischenablage.js";
@@ -204,7 +204,9 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
   const offen = a1.felder.filter((f) => a1.offen.includes(f.id));
   const freiwillig = a1.felder.filter((f) => f.frei && !f.wert);
   // Une ligne s'ouvre à la saisie quand le système ne peut pas la remplir ou qu'elle manque ; « Angaben ändern » ouvre les autres.
-  const zuSchreiben = (f) => !fest && (aendern || (unterschriftZeilen && FA1_UNTERSCHRIFT_ZEILEN.includes(f.id)) || !f.wert || f.herkunft === "eingabe" || (f.frei && f.herkunft === "eigen"));
+  // Clé projektierung:abschnitt1_offen : tout est ouvert, « Angaben ändern » n'a plus d'objet.
+  const allesOffen = abschnitt1OffenAn();
+  const zuSchreiben = (f) => !fest && (allesOffen || aendern || (unterschriftZeilen && FA1_UNTERSCHRIFT_ZEILEN.includes(f.id)) || !f.wert || f.herkunft === "eingabe" || (f.frei && f.herkunft === "eigen"));
   const grundFest = tt("Ein archiviertes Dossier wird nicht mehr geändert.");
   const aktuell = a1.gleise.find((g) => g.gleis === a1.gleis);
 
@@ -216,6 +218,7 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
           <p className="pj-fa1-satz">
             {tt("Für den Auf- und Abbau der Festen Absperrung stellt das Haus einen eigenen Sicherungsplan. Seinen Abschnitt 1 hat das System ausgefüllt, aus dem Sicherungsplan")}{" "}<b>{a1.nummer || "—"}</b>{". "}
             {tt("Sie müssen nichts eintragen: prüfen, ganz unten unterschreiben, als PDF ausgeben. Jede Angabe lässt sich einzeln kopieren, zum Eintragen in den SiPla-Workflow; das PDF hat die Form des Sicherungsplans.")}
+            {allesOffen && <>{" "}<span data-anker="projektierung-fa1-offen-satz">{tt("Jede Angabe ist ein Vorschlag: sie lässt sich direkt in ihrem Feld ändern, je nach Lage vor Ort.")}</span></>}
           </p>
           {a1.gleise.length > 1 && (
             <div className="pj-fa1-gleise" role="group" aria-label={tt("Feste Absperrung am Gleis")}>
@@ -226,8 +229,8 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
           <div className="pj-fa1-gesten no-print">
             <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-fa1-pdf" disabled={laeuft} title={laeuft ? tt("Das PDF wird gerade erstellt.") : ""} onClick={pdf}>{tt("Abschnitt 1 als PDF")}</button>
             <button type="button" className="pj-knopf wahl" data-anker="projektierung-fa1-alles-kopieren" onClick={() => kopieren("alles", faAbschnitt1Text(a1))}>{kopiert === "alles" ? tt("Kopiert") : tt("Alles kopieren")}</button>
-            <button type="button" className="pj-knopf wahl" data-anker="projektierung-fa1-aendern" aria-pressed={aendern && !fest} disabled={fest} title={fest ? grundFest : ""}
-              onClick={() => setAendern((x) => !x)}>{aendern && !fest ? tt("Ändern beenden") : tt("Angaben ändern")}</button>
+            {!allesOffen && <button type="button" className="pj-knopf wahl" data-anker="projektierung-fa1-aendern" aria-pressed={aendern && !fest} disabled={fest} title={fest ? grundFest : ""}
+              onClick={() => setAendern((x) => !x)}>{aendern && !fest ? tt("Ändern beenden") : tt("Angaben ändern")}</button>}
             {a1.geaendert > 0 && <button type="button" className="pj-knopf wahl" data-anker="projektierung-fa1-zurueck" disabled={fest} title={fest ? grundFest : ""} onClick={zurueck}>{tt("Vorschlag wiederherstellen")}</button>}
           </div>
           <p className="pj-fa1-stand" data-anker="projektierung-fa1-stand">
