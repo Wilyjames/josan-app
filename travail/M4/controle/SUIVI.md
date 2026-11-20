@@ -3220,3 +3220,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - CARTE pour l'allumage planung:vertrag_kontingent_durchgehend_1120=an : 1018 clés, md5 ffd2882e2376 (K31-hf2-durchgehend.json ; seule différence avec 4f234a3e5792 = cette clé). cmp CTRL après le geste.
 - EFFET DE L'ALLUMAGE : vertrag_kontingent_1119 et sperre_1119 sont DÉJÀ AN en prod → dès durchgehend AN, toute écriture de semaine qui met un MA au-delà de son contrat + 15 % (tolérance par défaut, toleranz_1120 absente) SANS Freigabe est REFUSÉE en entier (porte wocheAblage). Le propriétaire doit le savoir au moment du geste.
 - RÉSERVE DE GOUVERNANCE : regelung_setzen (admin + GF) écrit sperre_1119 / toleranz_1120 depuis l'écran ; la carte peut changer hors pose (ligne au Verlauf). Mes cmp en tiendront compte.
+
+## 12:27Z · CMP POSE HOTFIX 2 (prod b9d78f2dfa, paquet index-BgAQBhrF.js, version 534dcf57) — IDENTIQUE
+- Migration 20261120094200 md5 e0a373a7c20a posée prod 12:20:28Z, registre prod 1069. Deploy 12:20:39Z. +5 12:25:41Z : err 0, carte 1017 4f234a3e5792 inchangée, zb 18611, schicht-weg 0.
+- Clé planung:vertrag_kontingent_durchgehend_1120=an 12:26:03Z, seule : carte relevée 1018 md5 ffd2882e2376 = attendue CTRL K31 (même outil md5 que 4f234a3e5792). Base vérifiée clé à clé : travail/M6/carte-prod-1120.txt (10:25Z, 1017) = ma K29p ; seule différence avec K31 = la clé durchgehend. CARTE PROD DE RÉFÉRENCE = 1018 ffd2882e2376.
+- Propriétaire informé (blocage + 15 %, réglages admin/GF au Verlauf).
