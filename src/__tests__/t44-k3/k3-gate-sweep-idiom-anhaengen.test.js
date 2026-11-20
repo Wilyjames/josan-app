@@ -83,8 +83,11 @@ describe("K3 ② ③ ④ témoins", () => {
 describe("K3 ⑤ le balayage réel", () => {
   const tore = balayen();
   const r = (p) => (tore.find((t) => t.porte === p) || { kontrollen: {} }).kontrollen["RÜCKWEG"] || {};
-  it("kraftstoffRepository.chatSenden : rouge R1 (le vrai rouge que l'angle mort cachait)", () => {
-    expect(r("kraftstoffRepository.chatSenden")).toMatchObject({ stand: "rot", grund: "R1" });
+  // 20.11.2026 (M6, ob01-lib-2-3) : le rouge R1 est FERMÉ par T50 voie (i), qui pose la porte de retour
+  // kraftstoffRepository.chatZuruecknehmen. chatSenden a donc une sœur et prend « ohne R2 », exactement comme
+  // le témoin ③ (avec sœur : « ohne R2 », jamais un vert). Mesuré : la sœur renommée, le balayage rend « rot R1 ».
+  it("kraftstoffRepository.chatSenden : « ohne R2 » depuis sa sœur chatZuruecknehmen (T50 voie (i)) — jamais un vert", () => {
+    expect(r("kraftstoffRepository.chatSenden")).toMatchObject({ stand: "ohne", grund: "R2" });
   });
   it("les 15 portes à sœur gardent « ohne R2 » (aucun des 7 faux verts de T50-38)", () => {
     for (const p of ["anschlaegeRepository.erstellen", "rueckRepository.erfassen", "fuhrparkRepository.fahrzeugAnfrageStellen",
