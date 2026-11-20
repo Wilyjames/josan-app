@@ -3100,3 +3100,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Mon clone est PEU PROFOND (git rev-parse --is-shallow-repository = true ; 129 greffes ; rev-list f406d4fdea = 66 commits). merge-base --is-ancestor ne pouvait pas voir 6dfaaf9adb dans la lignée. M6 (h2tz), sur un clone complet : exit 0 pour f406d4fdea et 6303709c3d. La garde navigateur EST dans la lignée de la prod.
 - verw-c-sondes.rouge = banc d'environnement (clone complet + build SONDES_DIST + lanceur), vert 1/1 chez M6 sur 6303709c3d. Classé (d), pas un défaut.
 - Leçon : toute preuve d'ascendance chez moi passe d'abord par --is-shallow-repository.
+
+## 04:36Z · relève
+- cand4 tranche 4 en morceaux : m1-m3 (420 fichiers) 0 rouge ; m4 en cours.
+- Lot hf-rouge-stamm @a96cae9952 (voie A M3) : lu. Montage = carte du démarrage (readFromKarte, konfigWarten) ; clic = umschalten (relecture fraîche, état frais ≠ affiché → rien d'écrit) ; an=null → aucune écriture. App.jsx l.6019 = même ligne, mêmes 1014 signes RÉORDONNÉS (Wochenkontingent devant ArbZG) → règle hotfix-arbzg-1113 ④. Visible GF dès la pose (kontingent AN) : au R9 cand5 (M6 l'a dit au propriétaire). Ajouté à l'essai cand5 (wt-c5, 10 lots).
