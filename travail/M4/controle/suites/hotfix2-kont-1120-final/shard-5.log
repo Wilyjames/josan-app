@@ -1,17 +1,18 @@
-95a938d1e1dbb077c052db89965c3ed4cbe9a333
+602e91bc75b1cd88723153070e94faa1d723b8b4
 
  RUN  v4.1.11 /home/user/wt-hf
 
-vite build → /tmp/rendu-srv-dist
+ ❯ |baenke| src/__tests__/profils-1111/verw-c-sondes.rouge.test.js (1 test | 1 skipped) 176ms
+vite build → /tmp/perf-stamm-1111-dist
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/lesefehlerKanal.js, src/lib/storage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/queryClient.js is dynamically imported by src/components/UnterwegsLeiste.jsx, src/lib/demoWeltOktober.js, src/lib/schrumpfRefus.js, src/modules/material/rueckgabeTuer.js but also statically imported by src/AuthGate.jsx, src/data/backendFlag.js, src/data/broadcast.js, src/legacy/App.jsx, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
 
 [plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/queryClient.js is dynamically imported by src/components/UnterwegsLeiste.jsx, src/lib/demoWeltOktober.js, src/lib/schrumpfRefus.js, src/modules/material/rueckgabeTuer.js but also statically imported by src/AuthGate.jsx, src/data/backendFlag.js, src/data/broadcast.js, src/legacy/App.jsx, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
-
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/backendFlag.js is dynamically imported by src/data/repositories/planung.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/dokument/einDokument.js, src/lib/dokument/korrekturFeldRecht.js, ... but also statically imported by src/AuthGate.jsx, src/components/MaSearch.jsx, src/components/OfflineLeiste.jsx, src/components/StartWache.jsx, src/components/ZahlFeld.jsx, ..., dynamic import will not move module into another chunk.
 
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/data/repositories/stammdatenTabellen.js, src/lib/arbzgSchreiben.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/lib/dateienAnbindung.js, src/lib/eigene-unterweisungen.js, src/main.jsx, ..., dynamic import will not move module into another chunk.
@@ -138,12 +139,12 @@ vite build → /tmp/rendu-srv-dist
 
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
 
-[welt] Migrationen + Seed: 13017 ms
+[welt] Migrationen + Seed: 11434 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 15295 ms
-[welt] Migrationen + Seed: 10733 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 14240 ms
+[welt] Migrationen + Seed: 10600 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 13194 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 14213 ms
 vite build → /tmp/lnp3-dist
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/lesefehlerKanal.js, src/lib/storage.js, ..., dynamic import will not move module into another chunk.
 
@@ -280,10 +281,10 @@ vite build → /tmp/lnp3-dist
 
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
 
-[welt] Migrationen + Seed: 13413 ms
+[welt] Migrationen + Seed: 11845 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 15871 ms
-vite build → /tmp/perf-stamm-1111-dist
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 13963 ms
+vite build → /tmp/rendu-srv-dist
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/lesefehlerKanal.js, src/lib/storage.js, ..., dynamic import will not move module into another chunk.
 
 [plugin builtin:vite-reporter] 
@@ -419,22 +420,21 @@ vite build → /tmp/perf-stamm-1111-dist
 
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
 
-[welt] Migrationen + Seed: 11969 ms
+[welt] Migrationen + Seed: 11227 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 15660 ms
-[welt] Migrationen + Seed: 9044 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 13931 ms
+[welt] Migrationen + Seed: 12835 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 12485 ms
-[welt] Migrationen + Seed: 12526 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 15846 ms
+[welt] Migrationen + Seed: 12253 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 15299 ms
-[welt] Migrationen + Seed: 9042 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 15330 ms
+[welt] Migrationen + Seed: 10801 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 11442 ms
-[welt] Migrationen + Seed: 15300 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 12857 ms
+[welt] Migrationen + Seed: 14942 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 18358 ms
- ❯ |baenke| src/__tests__/profils-1111/verw-c-sondes.rouge.test.js (1 test | 1 skipped) 224ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 19930 ms
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/lesefehlerKanal.js, src/lib/storage.js, ..., dynamic import will not move module into another chunk.
 
 [plugin builtin:vite-reporter] 
@@ -570,29 +570,29 @@ vite build → /tmp/perf-stamm-1111-dist
 
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
 
-[welt] Migrationen + Seed: 9958 ms
+[welt] Migrationen + Seed: 13016 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 12623 ms
-[ext21 plan] surcoût enveloppe CPU 1.9 ms (médiane de 17 paires), noyau seul CPU 8.0 ms · Wanduhr 1.8 ms · Schloss 0 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 16517 ms
+[ext21 plan] surcoût enveloppe CPU 2.0 ms (médiane de 17 paires), noyau seul CPU 12.0 ms · Wanduhr 2.2 ms · Schloss 0 ms
 [K4 veraltet ①] QUELLE wochen_tabellen=0 wochen_kv=3 grappen=12 auftraege=25 ketten_geprueft=25 / VERALTET n=0
 [K4 veraltet ②] QUELLE wochen_tabellen=0 wochen_kv=3 grappen=12 auftraege=25 ketten_geprueft=25 / VERALTET n=1 / WURZEL e92a7e04
 [K4 veraltet ③] QUELLE wochen_tabellen=1 wochen_kv=2 grappen=12 auftraege=25 ketten_geprueft=25 / VERALTET n=24 / WURZEL 0fddc8ed / WURZEL 127f19f5 / WURZEL 16f4d7f2 / WURZEL 180816a3 / WURZEL 2356f11d / WURZEL 3a81a600 / WURZEL 4f82c6c6 / WURZEL 5164c609 / WURZEL 545051f4 / WURZEL 61955fff / WURZEL 66449328 / WURZEL 6b99be2d / WURZEL 6f25e355 / WURZEL 85deb5c3 / WURZEL 8cc86080 / WURZEL a944cc8c / WURZEL b4894ec0 / WURZEL c47f7abc / WURZEL c6dd51b6 / WURZEL c9df2b99 / WURZEL e4fb5116 / WURZEL e7118ba7 / WURZEL e92a7e04 / WURZEL ea94e419
-[welt] Migrationen + Seed: 10626 ms
+[welt] Migrationen + Seed: 11160 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 13078 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 14572 ms
 [r3638-tempo-archiv ①] Aufrufe 3, Archiv-Lesungen 0, Bytes 0, davon Archiv 0
-[welt] Migrationen + Seed: 11498 ms
+[welt] Migrationen + Seed: 12452 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 14150 ms
-[welt] Migrationen + Seed: 9549 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 16089 ms
+[welt] Migrationen + Seed: 9542 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 12072 ms
-R332 Produktion 4.5 Mo : Auslöser 1 geändert 92 ms (vorher 184 ms, Verhältnis 0.50 ; UPDATE ganz 314 ms, ohne Spiegel 255 ms), 0 geändert 3 ms
-R332 Staging 9.8 Mo : Auslöser 1 geändert 13 ms (UPDATE ganz 224 ms)
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 12194 ms
+R332 Produktion 4.5 Mo : Auslöser 1 geändert 68 ms (vorher 164 ms, Verhältnis 0.42 ; UPDATE ganz 319 ms, ohne Spiegel 256 ms), 0 geändert 1 ms
+R332 Staging 9.8 Mo : Auslöser 1 geändert 13 ms (UPDATE ganz 221 ms)
 [PERF-0311 form] 39 Listen-Werte an der Wurzel, davon 15 sauber (o allein)
-[PERF-0311 form] notifv2 kv_zeilen_form_bauen ms {"900 (354 Ko)":{"alt":135,"neu":11},"2300 (907 Ko)":{"alt":319,"neu":22}}
+[PERF-0311 form] notifv2 kv_zeilen_form_bauen ms {"900 (354 Ko)":{"alt":122,"neu":10},"2300 (907 Ko)":{"alt":308,"neu":22}}
 [PERF-0311 domaene] {"n":707,"abw":0,"abw_zeile":0,"mit":233}
-[PERF-0311 domaene] 300 Aufrufe ms {"kv_zeilen_domaene_alt":354.1816660000004,"kv_zeilen_domaene":8.185260999998718}
+[PERF-0311 domaene] 300 Aufrufe ms {"kv_zeilen_domaene_alt":341.8603170000006,"kv_zeilen_domaene":8.045060999998896}
 
 ⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
 
@@ -611,6 +611,6 @@ Error: garde : pas de dist construit AVANT vitest (SONDES_DIST)
 
  Test Files  1 failed | 1108 passed | 3 skipped (1112)
       Tests  9716 passed | 1 expected fail | 14 skipped (9731)
-   Start at  11:12:15
-   Duration  1699.07s (transform 60.55s, setup 520.16s, import 348.44s, tests 4750.96s, environment 104ms)
+   Start at  12:00:31
+   Duration  1700.24s (transform 65.13s, setup 514.38s, import 349.41s, tests 4834.00s, environment 97ms)
 
