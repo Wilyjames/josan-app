@@ -1527,3 +1527,6 @@ lohn:teamleiter_lesen (T44.4) est couvert. Séquence M3 : (a) poser la clé ; (b
 Ordre écrit (verbatim) : « Hotfix -Plannung nach vertrag le einsatzleizer doit pouvoir steurn cette nouvelle fonction de A -Z est ce deja le cas? »
 Constat M6 (staging, profil Einsatzleitung) : voit l'écran et donne/retire les Freigaben ; NE PEUT PAS régler Sperre / Toleranz (sonder.vollzugriff) ni saisir h/Woche ohne Vertrag (écran : stammGruppeDarf mitarbeiter).
 Geste : aucun droit neuf. Le droit EXISTANT sonder.vertrag_kontingent_freigabe (administrator, einsatzleiter, geschaeftsfuehrung en prod) ouvre aussi le réglage (RPC + écran) et le seul champ planKontingentH (groupe plan_kontingent). Lot m6/hf-kontingent-el-1120 @464a464fc9, candidat m6/hf-el-cand1-1120 @3380312642 (= HF1b + HF3). Noté 13:03Z.
+
+## 20.11.2026 13:49Z — Einsatzleiter : « Voller Zugriff » = Planung nach Vertrag seulement
+Question M6 (le propriétaire avait écrit « je t'ai demandé de lui donner le voller Zugriff ») : Planung nach Vertrag de A à Z OU sonder.vollzugriff (niveau Administrator) sur toute l'app ? Réponse du propriétaire : « Planung nach Vertrag ». Aucun droit vollzugriff donné à l'einsatzleiter. HF3 en prod 13:41Z le couvre.
