@@ -3305,3 +3305,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - HF2b f4a468097a : OUI M3 bteq/59ub ; staging 16:35:54Z index-BhUdWq3e.js = build CTRL ; mes 7-8 en cours (s7-m1 vert, s7-m2 = n486 env). CSS 829163d61d (hs9v) : passera après HF2b ; verdict CTRL au candidat CSS avec suite entière (règle n°7).
 - 17:07Z · HF2b : tranche 1 M6 perdue (git add -A au bus pendant l'écriture du journal), à rejouer ; règle M6 : plus de git add -A au bus pendant une tranche. Mes 7-8 en cours.
 - 17:27Z · HF2b f4a468097a : mes tranches 7-8 FINIES — 8 = 0 rouge ; 7 = n486 seul (env CTRL, vert chez M6). Attente M6 1-2 + piège, ASM 3-4, Projektierung 5-6.
+
+## 17:41Z · VERDICT POSE PROD HF2b m6/hf2b-freigabe-nur-ueber-1120 @f4a468097a (tree 8b40cc26b7f9) — CONFORME
+- Ordre propriétaire ~16:00Z ; OUI M3 bteq/59ub. Front seul (7+2 fichiers), 0 migration, 0 clé, 0 trailer, 0 clé refusée, kontrollen 0, tailles intactes ; App.jsx 1 ligne remplacée.
+- Suite entière 8/8 + piège sur 8b40cc26b7f9 : 1, 6, 8 vertes ; 2, 3, 5 = gardes de lanceur (piège 6/6, tentatives 0) ; 7 = n486 (env CTRL) ; 4 = ext15-buero-lohn rejouierbar HÉRITÉ (la branche ne porte pas le fichier 160000, appliqué en prod depuis 16:32:44Z). 0 défaut du lot.
+- Paquet : staging BhUdWq3e = build CTRL. Conditions : témoin frais (même arbre) avant prod ; paquet prod = index-BhUdWq3e.js sinon STOP ; +5 carte 1018 ad314840d976 INCHANGÉE.
+- CONDITION D'HISTOIRE : la référence git de la prod doit contenir HF2b ET HF3c (d702cf541c n'est pas ancêtre de f4a468097a). La prochaine base de candidat = fusion des deux (le rouge ext15 doit disparaître sur cette base).
