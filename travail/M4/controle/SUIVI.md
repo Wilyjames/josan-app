@@ -3373,3 +3373,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 22:04Z · CMP POSE ob01-lib-2-3 5e218490a6 (21:51:44Z) — IDENTIQUE
 - +5 M6 21:56:50Z (journal + leme) : paquet servi index-C0d8gvyu.js = build CTRL ; carte 1018 ad314840d976 INCHANGÉE (4 clés neuves absentes = AUS) ; err24 bruit ; 4xx/5xx 0 ; recompte 0/0/0 ; vitesse méd 0.24 s (pic 19 s au 1er appel à froid, remesure max 0.41 s). Conditions 8bbm 1-4 TENUES. ob01-lib-2-3 CLOS.
 - Base de référence des candidats : 5e218490a6. Suivants : T-12 en lot séparé ; vws-zeile-2 (conditions v40p) ; teamleiter_lesen (carte depuis 1018 ad314840d976).
+
+## 22:19Z · VERDICT allumage prod kraftstoff:chat_zuruecknehmen = an — CONFORME (sous conditions)
+- Demande M6 tlyp. Ordre du propriétaire ~22:15Z (« Vas-y allume le chat Kraftstoff »), rapporté par M6 : PAS ENCORE inscrit dans DECISIONS-PROPRIETAIRE.md.
+- Code en prod depuis 21:51:44Z (5e218490a6). Callers dans src : seulement chatZuruecknehmen.js et repository.js:2570/3037 (aucun écran) → aucun effet visible ; la porte cesse de refuser. Droit : l'auteur retire SON message (30 min, motif), aucun droit nouveau. Pas de migration, rien d'effacé, retour = value - 'kraftstoff:chat_zuruecknehmen'.
+- Carte CTRL K34-chat-zr = K33 (1018 ad314840d976, reconstruite à l'identique) + cette clé = 1019 dc9a961e06b7 = attendue M6. Staging 1005 → 1006 (seule cette clé) ; banc 11/11 (M6).
+- CONDITIONS : 1. inscrire l'ordre (verbatim, heure) dans DECISIONS-PROPRIETAIRE.md AVANT le geste ; 2. geste par poser.sh, seule cette clé ; 3. cmp CTRL après : carte 1019 dc9a961e06b7, sinon retour.
+- Note : la remarque K3 ⑤ (aucun retrait de message possible en prod tant que la clé est AUS) tombe côté porte, mais reste vraie à l'écran jusqu'au lot du bouton.
