@@ -1534,3 +1534,11 @@ Question M6 (le propriétaire avait écrit « je t'ai demandé de lui donner le 
 ## 20.11.2026 14:56Z — ext15 / planKontingentH : VOIE A (ordre écrit du propriétaire, via M3 0v2k)
 Verbatim (rapporté par M3) : « A, Lohn aussi chantier ». Avant (14:23Z, via M3 cgrr) : « Non, Lohn garde » (HF3b refusé).
 Effet : planKontingentH (h/Woche ohne Vertrag) = [mitarbeiter, lohn, plan_kontingent] au bureau ET au chantier. La Lohnbuchhaltung garde le bureau et GAGNE l'écriture de ce champ pour les Mitarbeiter de chantier (droit nouveau couvert par cet ordre). role_permissions et rechte_katalog intacts. Conditions M3 0v2k et CTRL fw2u.
+
+## 20.11.2026 ~16:00Z — HF2b : la Freigabe seulement au-delà de la tolérance, tout automatique (ordre écrit du propriétaire, à M6)
+Verbatim : « Avec la nouvelle fonctionnalité du Hotfix 2, à chaque fois on demande für diese Woche freigeben. Ce n'est pas normal. Le Freigabe, c'est quand les 15% ne sont pas respectés. Mais tout doit se faire automatiquement. Les gens n'ont pas de possibilité de bien bestätigen leur Schicht parce que ce Hotfix-là, ce Hotfix 2-là pose des problèmes. Le planificateur ne doit pas bestätigen à chaque fois. Avec für diese Woche freigeben. Ça doit se faire automatiquement. Le Freigabe n'intervient que quand les conditions ne sont pas réunies et quand le pourcentage de tolérance est dépassé. Le Bechetigung des schicht ne marche plus. Il y a des problèmes. Il faut corriger ça en hotfix. »
+Effet : HF2b (m6/hf2b-freigabe-nur-ueber-1120 @f4a468097a) :
+- bouton Freigabe seulement si über ;
+- la porte d'écriture sans base juge contre la semaine affichée ;
+- le Mitarbeiter ne lit plus les Freigaben.
+La Sperre (sperre_1119) a été retirée en prod à 16:14Z par un administrateur, depuis l'écran.
