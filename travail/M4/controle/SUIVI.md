@@ -3322,3 +3322,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Suite entière 8/8 + piège : 1 = phasec/f1 ⑥ (charge, 7/7 seul ×3 M6) ; 2, 3, 5 = gardes de lanceur (piège 6/6, 0 sortant) ; 4, 6, 8 vertes ; 7 = n486 (env) ; 5 = lauf4/liens.test.js ⑦ ROUGE NEUF : « registre en retard sur le code » — fuhrparkRepository.einstellungenSpeichern>tabelle:app_config cite PlanVeraltetLeiste.jsx:26, que le lot a déplacée. CTRL : 1/11 rouge sur dee8693585, 11/11 VERT sur fdf99aa9d8 → défaut du lot.
 - Remède dit par le banc : node scripts/v10/lauf4/liens.mjs, registre régénéré committé. Docs/registre seuls → reprise ciblée (lauf4 entier + bancs lisant le registre des liens) au lieu des 8 tranches ; paquet inchangé (BOsV0KlQ).
 - Les bancs M3.css (phasec, nachfuehren) ne jouaient pas lauf4 : rappel de la règle (écran → lauf4 entier).
+
+## 19:35Z · VERDICT POSE PROD candidat CSS m6/hf-css-plan-veraltet-1120 @12edc8f7e8 — CONFORME
+- 12edc8f7e8 = dee8693585 + LIENS-LAUF-4.json régénéré (liens.mjs ; docs seul ; 0 trailer). CTRL sur 12edc8f7e8 : lauf4/ + 29 bancs lisant le registre des liens : 258/259, seul modelle-im-journal (clone CTRL peu profond, connu) ; liens ⑦ VERT. Build CTRL = index-BOsV0KlQ.js (inchangé).
+- Suite entière 8/8 + piège (sur 1143530ac5b8, valable : seul le registre diffère) : 0 autre défaut (f1 ⑥ charge, gardes, n486 env).
+- Conditions : témoin staging même arbre = index-BOsV0KlQ.js ; paquet prod = BOsV0KlQ sinon STOP ; +5 carte 1018 ad314840d976 INCHANGÉE (rendu seul, aucune clé). Ordre propriétaire 14:35Z « corrige ce css ».
