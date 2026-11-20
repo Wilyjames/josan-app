@@ -9,10 +9,12 @@
   - un plan qui EST un « Auf- und Abbau Lf-Signale » ne demande aucune Projektierung.
 - **AUS** : la Betra, les écrans Lf et le dossier restent ceux d'avant (calcul de la Lf-Signalisierung).
 
-## Valeurs proposées — choix du propriétaire, QCM 19.11.2026, confirmé à M6
+## Valeurs proposées — des propositions, pas des valeurs fixes
 
-Comparées aux six plans Lf de la maison, qui varient d'un plan à l'autre sur ces cinq points. Le propriétaire a tranché ;
-chaque valeur reste modifiable à l'écran (« Angaben ändern »).
+Ordre du propriétaire, 20.11.2026 : « Rien ne doit être fermé, tout doit être ouvert et réglable par l'usager de
+l'application » — ces valeurs dépendent de la situation. (Le QCM du 19.11 les avait d'abord retenues comme valeurs de
+départ ; le propriétaire a précisé le lendemain qu'aucune n'est figée.) L'app les pré-remplit, l'usager les change ; sous la
+clé `projektierung:abschnitt1_offen`, chaque ligne est directement un champ de saisie.
 
 | Ligne de l'Abschnitt 1 | Valeur proposée | Dans le code |
 |---|---|---|
@@ -24,3 +26,4 @@ chaque valeur reste modifiable à l'écran (« Angaben ändern »).
 
 - **Banc** : `src/modules/projektierung/__tests__/lfAbschnitt1.test.js`.
 - **Retour en arrière** : retirer la clé.
+- **Depuis le 20.11.2026** : avec la clé `projektierung:abschnitt1_offen` allumée, plus aucune valeur de la maison pour la durée, les Beschäftigte, la 1.2 Lf, l'Arbeitsbreite Lf et la longueur des points : la valeur vient du document chargé, sinon le champ reste vide et l'usager le remplit. Voir `projektierung-abschnitt1-offen.md`.
