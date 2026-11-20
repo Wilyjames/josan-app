@@ -335,3 +335,15 @@ export function entzogeneSchichten({ week, conf2, name, maId = null, heute = new
 export function entzugZeile(x, tt = id) {
   return `${tt(SCHUTZ_TEXT.zeileVor)} ${tt(x.tagWort)} ${x.datumKurz} ${tt(SCHUTZ_TEXT.zeileNach)}`.replace(/\s+/g, " ").trim();
 }
+
+/** HF 20.11 — LA LIGNE « verlassen ». Il a confirmé, la Dispo l'a retiré de la case
+ *  (« Trotzdem ändern ») SANS renvoyer le plan : `weltFuerMa` (planSenden.js) lui rend
+ *  la Schicht depuis la copie envoyée, à la FIN du Kasten (`ausKopie`), en lecture
+ *  seule (`nurLesenIds`). Sa confirmation est à l'ancienne position : la carte ne la
+ *  trouvait pas et disait « offen ». Sous AN, cette ligne se dit retirée (même texte
+ *  que la ligne grise) ; sous AUS : false, rien ne change. Lecture seule, rien n'est écrit. */
+export function verlasseneZeile(week, e) {
+  if (!e || !week || !Array.isArray(week.nurLesenIds) || !week.nurLesenIds.includes(e.id) || !schichtSchutzAn()) return false;
+  const r = week.blocks && week.blocks[e.block] && week.blocks[e.block].pers && week.blocks[e.block].pers[e.pi];
+  return !!(r && r.ausKopie);
+}
