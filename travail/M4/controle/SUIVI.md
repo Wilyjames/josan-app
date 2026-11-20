@@ -3079,3 +3079,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - profils-1111/verw-c-sondes.rouge : exige 6dfaaf9adb ancêtre de HEAD ; absent de f406d4fdea comme de cand4 → hérité (banc de branche).
 - stamm-oeffnen « GF ≤ 3 » : hérité (relevé ASM).
 - Lot hf-abgerechnet-banc @65ca9b2ab2 (1 ligne de banc, regex nmC(,true)?) : lu, garde nmC ; ajouté à l'essai cand5 (wt-c5).
+
+## 02:56Z · cand4 suite — tranche 6/8 : 0 rouge neuf (4 fichiers rouges, même compte ET même assertion sur f406d4fdea)
+- hotfix-arbzg-regelung-schirm-1113 ④ (regex {view==="stamm"&&arbzgRegelung…} dans App.jsx) ; m2-reste-1112/k436 ② (lecture « gemeldet » non listée : lib/planung/bestaetigteSchichtSchutz.js, venue de cand3b) ; parcours-016/postfach-start-kw ③ ; lohn/lohn2-nachweis-schirm N-0 (nombre de lignes de NachweisTab.jsx). Tous HÉRITÉS PROD.
+- Total hérités prod vus : 10 fichiers. Liste à M6 avec le verdict.
