@@ -584,6 +584,11 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // quand sa feuille est ouverte ; il LIT la cible du clic pour refermer la
       // feuille, aucun preventDefault, aucun stopPropagation. Fond neutre relu.
       "modules/gemeinsam/JosanWahl.jsx": ["mousedown"],
+      // 20.11.2026 · HOTFIX PLANUNG NACH VERTRAG (clé planung:vertrag_kontingent_durchgehend_1120, AUS) :
+      // le panneau du quota (KontingentPanel), même forme que JosanWahl. Posé seulement panneau ouvert
+      // (après un clic sous la clé AN), retiré à sa fermeture ; il LIT la cible du clic pour refermer
+      // le panneau, aucun preventDefault, aucun stopPropagation. Fond neutre relu.
+      "modules/einsatzsteuerung/components/KontingentPanel.jsx": ["mousedown"],
       // 28.10.2026 · R3.5.1 : la barre hors ligne posait ici un `pointerdown` (la reprise
       // des cascades attendait le premier geste). HOTFIX 06.11.2026 (incident staging) :
       // RETIRÉ — un geste ne lance plus aucune reprise (lib/kaskadeNachholen.js inerte ;

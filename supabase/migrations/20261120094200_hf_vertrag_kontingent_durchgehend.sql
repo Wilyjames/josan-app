@@ -64,17 +64,11 @@ drop policy if exists vertrag_kontingent_freigaben_lesen on public.vertrag_konti
 create policy vertrag_kontingent_freigaben_lesen on public.vertrag_kontingent_freigaben for select to authenticated
   using (public.app_state_drole() is not null);
 
-do $do$
-begin
-  if to_regclass('public.tabellen_klassen') is not null then
-    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
-    values ('vertrag_kontingent_freigaben', 'betrieb',
-            'HF 20.11.2026 : Freigaben „Wochenkontingent überschreiten“ je Mitarbeiter und Woche ; nur die RPC schreiben, nichts wird gelöscht.',
-            null)
-    on conflict (tabelle) do nothing;
-  end if;
-end
-$do$;
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
+values ('vertrag_kontingent_freigaben', 'betrieb',
+  'HF 20.11.2026 : Freigaben „Wochenkontingent überschreiten“ je Mitarbeiter und Woche ; nur die RPC schreiben, nichts wird gelöscht.',
+  null)
+on conflict (tabelle) do nothing;
 
 -- ① le réglage -------------------------------------------------------------------
 create or replace function public.vertrag_kontingent_regelung_setzen(p_schluessel text, p_wert text)

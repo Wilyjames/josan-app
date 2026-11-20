@@ -67,14 +67,15 @@ function Regelung({ drole, karte, lesen, setzen, anfang, toast }) {
   };
   const gelesen = !!stand;
   const aus = !darf || !gelesen || busy;
+  const ausGrund = !darf ? tt("Nur Administrator oder Geschäftsführung") : (!gelesen ? tt("Einstellung wird gelesen …") : "");
   return (
     <div className="card pnv-teil" data-anker="stammdaten.planung_nach_vertrag.regelung">
       <div className="pnv-zeile">
         <span className="pnv-name">{tt(PNV_TEXT.sperre)}</span>
         <div className="seg" role="group" aria-label={tt(PNV_TEXT.sperre)}>
-          <button type="button" className={stand && stand.sperre ? "on" : ""} aria-pressed={!!(stand && stand.sperre)} disabled={aus}
+          <button type="button" className={stand && stand.sperre ? "on" : ""} aria-pressed={!!(stand && stand.sperre)} disabled={aus} title={aus ? ausGrund : ""}
             onClick={() => schreiben("sperre", true)} data-testid="pnv-sperre-an">{tt("An")}</button>
-          <button type="button" className={stand && !stand.sperre ? "on" : ""} aria-pressed={!!(stand && !stand.sperre)} disabled={aus}
+          <button type="button" className={stand && !stand.sperre ? "on" : ""} aria-pressed={!!(stand && !stand.sperre)} disabled={aus} title={aus ? ausGrund : ""}
             onClick={() => schreiben("sperre", false)} data-testid="pnv-sperre-aus">{tt("Aus")}</button>
         </div>
       </div>
@@ -84,6 +85,7 @@ function Regelung({ drole, karte, lesen, setzen, anfang, toast }) {
           value={tolFeld} disabled={aus} onChange={(e) => setTolFeld(e.target.value)} data-testid="pnv-toleranz"
           onKeyDown={(e) => { if (e.key === "Enter") schreiben("toleranz", toleranzEingabe(tolFeld)); }} />
         <button type="button" className="btn-ghost" disabled={aus || String(stand && stand.toleranz) === String(tolFeld).trim()}
+          title={aus ? ausGrund : (String(stand && stand.toleranz) === String(tolFeld).trim() ? tt("Toleranz unverändert") : "")}
           onClick={() => schreiben("toleranz", toleranzEingabe(tolFeld))} data-testid="pnv-toleranz-speichern">{tt("Speichern")}</button>
       </div>
       <p className="hint" data-testid="pnv-stand">
