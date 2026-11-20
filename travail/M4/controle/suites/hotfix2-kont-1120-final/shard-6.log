@@ -1,4 +1,4 @@
-95a938d1e1dbb077c052db89965c3ed4cbe9a333
+602e91bc75b1cd88723153070e94faa1d723b8b4
 
  RUN  v4.1.11 /home/user/wt-hf
 
@@ -273,14 +273,12 @@ vite build → /tmp/rech-v5-dist
 
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
 
-[welt] Migrationen + Seed: 13876 ms
+[welt] Migrationen + Seed: 18181 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 17284 ms
-[welt] Migrationen + Seed: 10609 ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 23730 ms
+[welt] Migrationen + Seed: 12969 ms
 [welt] Wochen: 25 KV, 25 Tabellen
-[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 13685 ms
- ❯ |baenke| src/__tests__/m2-ketten-500-1112/ketten-einmal-vorher-pglite.test.js (3 tests | 1 failed) 88406ms
-     × ③ COÛT à la taille de la prod, EIN : 8 racines : têtes < moitié de 431340, blob < 431340 1779ms
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 16403 ms
 [K4-NOTIF aus] kvAus=true · Glocken je Rolle {"M":3,"L":2,"A":1} · Tabellenzeilen 6
   M sendeAlle · KV []
   M sende · KV []
@@ -320,10 +318,10 @@ vite build → /tmp/rech-v5-dist
   M baustelleSidecarsLoeschen FEHLER Löschen abgebrochen: Für diese Sitzung ist keine Rolle bekannt. Es wurde nichts  · KV []
   M dashboardsZuruecksetzen · KV ["get:state:hinweise","get:state:notifstatus","get:state:notifv2","alsTeilGelesen:state:notifv2","alsTeilGelesen:state:hinweise","alsTeilGelesen:state:notifstatus","stillSeit:state:notifv2","kopf:state:notifv2","teilSchluessel:state:hinweise","set:state:hinweise","teilSchluessel:state:notifstatus","set:state:notifstatus","set:state:notifv2"]
 [warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
-[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
 [lot-f ②] Rechte : dispo 6, ma 1, ohne Profil 0
-[lot-f ②] 24 Pièces × 600 kB : TOAST-Seiten alt 1749, neu AUS 1749, neu EIN 0 ; Zeit alt 70.8 ms, EIN 46.5 ms
-AUD-BACK-G6-020 Messung : alt 602 ms, neu 69 ms
+AUD-BACK-G6-020 Messung : alt 715 ms, neu 109 ms
+[lot-f ②] 24 Pièces × 600 kB : TOAST-Seiten alt 1749, neu AUS 1749, neu EIN 0 ; Zeit alt 116.6 ms, EIN 54.6 ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
 [warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
 
 [PR-verw-l-04] manquantes=0 naissances=0 gehalten=25 lectures=0 octets=0
@@ -331,26 +329,11 @@ AUD-BACK-G6-020 Messung : alt 602 ms, neu 69 ms
 [PR-verw-l-04] manquantes=1 naissances=1 gehalten=24 lectures=1 octets=1830214
 
 [PR-verw-l-04] manquantes=5 naissances=5 gehalten=20 lectures=1 octets=1522757
-[r3638-archiv-lazy ①] Aufrufe 5, Archiv-Volllesungen 0, Bytes 432, davon Archiv 0, JS 77.8 ms
+[r3638-archiv-lazy ①] Aufrufe 5, Archiv-Volllesungen 0, Bytes 432, davon Archiv 0, JS 168.9 ms
 [lot-h] absente x10 : avant 10 allers, après 1
 
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  |baenke| src/__tests__/m2-ketten-500-1112/ketten-einmal-vorher-pglite.test.js > dokumente_ketten_der_ids · sous ketten_filter_vorher EIN, dokumente_ma_wurzeln UNE fois (431420) > ③ COÛT à la taille de la prod, EIN : 8 racines : têtes < moitié de 431340, blob < 431340
-AssertionError: expected 221.08375999999407 to be less than 140.44703400001163
- ❯ src/__tests__/m2-ketten-500-1112/ketten-einmal-vorher-pglite.test.js:158:24
-    156|     // aux deux corps. Mesuré 199 → 104 et 178 → 130 ms (sol 52) : le …
-    157|     // moitié » de façon stable ; on n'exige que la baisse. Le « une f…
-    158|     expect(m.blob.neu).toBeLessThan(m.blob.alt);
-       |                        ^
-    159|   }, 600000);
-    160| });
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
-
-
- Test Files  1 failed | 1107 passed | 4 skipped (1112)
-      Tests  1 failed | 10117 passed | 1 expected fail | 9 skipped (10128)
-   Start at  11:40:35
-   Duration  868.17s (transform 69.06s, setup 545.13s, import 363.44s, tests 2423.00s, environment 100ms)
+ Test Files  1108 passed | 4 skipped (1112)
+      Tests  10118 passed | 1 expected fail | 9 skipped (10128)
+   Start at  12:41:09
+   Duration  1104.43s (transform 94.71s, setup 741.38s, import 455.10s, tests 3012.59s, environment 127ms)
 
