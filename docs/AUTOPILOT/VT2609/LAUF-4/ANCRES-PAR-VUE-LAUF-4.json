@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-20T21:11:48.986Z",
+ "erzeugtAm": "2026-11-20T22:38:48.108Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4849,
+  "ancresDansLeCode": 4850,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -4952,6 +4952,11 @@
     "anker": "start.push-installieren.ja",
     "datei": "src/modules/notifications/components/PushEinladung.jsx",
     "zeile": 157
+   },
+   {
+    "anker": "t45-5.gf-abteilung-steuerung",
+    "datei": "src/modules/koordination/components/GfAbteilungLeiste.jsx",
+    "zeile": 34
    },
    {
     "anker": "team.akte",
