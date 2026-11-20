@@ -40,7 +40,7 @@ import { StufeChip } from "../einsatzsteuerung/components/KontingentPanel.jsx";
 
 // ---------------------------------------------------------------- A. Réglages
 function Regelung({ drole, karte, lesen, setzen, anfang, toast }) {
-  const darf = istAdmin(drole);
+  const darf = !!drole && (istAdmin(drole) || hatRecht(KONTINGENT_FREIGABE_RECHT, drole) === true);   // HF3 20.11 (ordre propriétaire) : l Einsatzleitung pilote de A à Z, droit existant
   const [stand, setStand] = useState(anfang);
   const [tolFeld, setTolFeld] = useState(anfang ? String(anfang.toleranz) : "");
   const [busy, setBusy] = useState(false);
@@ -67,7 +67,7 @@ function Regelung({ drole, karte, lesen, setzen, anfang, toast }) {
   };
   const gelesen = !!stand;
   const aus = !darf || !gelesen || busy;
-  const ausGrund = !darf ? tt("Nur Administrator oder Geschäftsführung") : (!gelesen ? tt("Einstellung wird gelesen …") : "");
+  const ausGrund = !darf ? tt(PNV_TEXT.ohneRecht) : (!gelesen ? tt("Einstellung wird gelesen …") : "");
   return (
     <div className="card pnv-teil" data-anker="stammdaten.planung_nach_vertrag.regelung">
       <div className="pnv-zeile">
@@ -145,7 +145,7 @@ function Woche({ sd, weeks, drole, mutiere, toast, vonName, freigabenLesen, heut
   const laedt = offen && gelesen.tag !== tag;
   const fehler = gelesen.tag === tag ? gelesen.fehler : "";
   const sr = (sd && sd.schreibrechte) || null;
-  const darfKontingent = !!mutiere && stammGruppeDarf("mitarbeiter", drole, sr) && darfSchreiben("plan", drole, sr);
+  const darfKontingent = !!mutiere && ((stammGruppeDarf("mitarbeiter", drole, sr) && darfSchreiben("plan", drole, sr)) || (!!drole && hatRecht(KONTINGENT_FREIGABE_RECHT, drole) === true));   // HF3 : + le groupe serveur plan_kontingent (ce seul champ)
   const darfFreigabe = !!drole && hatRecht(KONTINGENT_FREIGABE_RECHT, drole) === true;
   const zeilen = useMemo(() => kontingentWochenZeilen({ sd, week, montag: isoTag(montag), toleranz: null,
     freigabe: (ref) => kontingentFreigabe(ref, tag) }), [sd, week, montag, tag, stand]);   // eslint-disable-line react-hooks/exhaustive-deps

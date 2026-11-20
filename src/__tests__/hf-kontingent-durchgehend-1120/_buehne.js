@@ -70,7 +70,7 @@ function Buehne() {
   return <section className="sec" data-anker="stammdaten.planung_nach_vertrag"><div className="sec-h"><span className="sec-n">⚖</span><span className="sec-t">Planung nach Vertrag</span></div>
     <div className="sec-sub">Wochenkontingent nach Vertrag: Sperre, Toleranz, Freigaben je Woche und das Wochenkontingent ohne Vertrag. Nur Planung, nie Lohn.</div>
     <div className="sec-b"><PlanungNachVertrag sd={SD} weeks={[WEEK]} drole={P.drole} toast={toast} vonName="Geschäftsführung Muster" offen={P.offen !== false}
-      mutiere={async (mu) => mu(SD)} anfang={{ sperre: !!P.sperreStand, toleranz: P.toleranzStand == null ? 15 : P.toleranzStand }}
+      mutiere={async (mu) => { const n = mu(SD); window.__mutiert = (window.__mutiert || []).concat([n]); return n; }} anfang={{ sperre: !!P.sperreStand, toleranz: P.toleranzStand == null ? 15 : P.toleranzStand }}
       lesen={async () => { window.__frisch = (window.__frisch || 0) + 1; return P.frischAnders ? { sperre: !P.sperreStand, toleranz: 15 } : { sperre: !!P.sperreStand, toleranz: P.toleranzStand == null ? 15 : P.toleranzStand }; }}
       setzen={async (feld, wert) => { window.__gesetzt = (window.__gesetzt || []).concat([[feld, wert]]); return { ok: true }; }}
       freigabenLesen={async (w) => { window.__lesen = (window.__lesen || 0) + 1; return zeilen.filter((z) => w.includes(z.woche) && !z.weg); }} /></div></section>;
