@@ -13,6 +13,9 @@
 //  ET la clé AN, la pastille devient un bouton qui ouvre KontingentPanel (quota,
 //  source, heures, écart, Freigabe, lien vers l'écran). AUS ou sans `kontext` :
 //  la pastille d'hier, octet pour octet.
+//  LE PORTAIL (n°301) : le panneau va sur document.body, un seul appel, monté seulement
+//  après un clic sous la clé AN. Rendu dans la cellule du plan (en-tête collant, cadres
+//  qui coupent), son `position: fixed` serait cadré ou recouvert : au corps, au-dessus de tout.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { STUFE, kontingentText, stundenText, prozentText } from "../../../lib/planung/vertragsKontingent.js";

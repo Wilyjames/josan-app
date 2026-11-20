@@ -22,6 +22,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import GeduldigesFeld from "../../components/GeduldigesFeld.jsx";
 import { darfSchreiben, stammGruppeDarf, istAdmin } from "../../lib/roles.js";
 import { hatRecht } from "../../lib/rechte.js";
@@ -135,7 +136,7 @@ function Woche({ sd, weeks, drole, mutiere, toast, vonName, freigabenLesen, heut
     let lebt = true;
     kontingentFreigabenLaden([tag], { lesen: freigabenLesen })
       .then(() => { if (lebt) setGelesen({ tag, fehler: "" }); })
-      .catch((e) => { if (lebt) setGelesen({ tag, fehler: tt("Freigaben nicht gelesen") + `: ${(e && e.message) || e}` }); })
+      .catch((e) => { if (lebt) setGelesen({ tag, fehler: tt("Freigaben nicht gelesen") + ": " + fehlerKlartext(e) }); })
       .finally(() => { if (lebt) setStand((x) => x + 1); });
     return () => { lebt = false; };
   }, [offen, tag, freigabenLesen]);

@@ -420,9 +420,19 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect((ld.match(/createPortal\(/g) || []).length, "LnDrehAnsicht.jsx : un seul appel").toBe(1);
       expect(ld, "LnDrehAnsicht.jsx : le portail vise le corps").toMatch(/createPortal\(voile, document\.body\)/);
     }
+    //  20.11.2026 · HOTFIX PLANUNG NACH VERTRAG (clé planung:vertrag_kontingent_durchgehend_1120, AUS ;
+    //  fiche docs/schalter/planung-vertrag-kontingent-durchgehend-1120.md). `KontingentMarke.jsx` : sous la clé AN, un
+    //  clic sur la pastille du quota ouvre KontingentPanel sur le corps, au-dessus de tout (même raison que la cloche :
+    //  la cellule du plan est sous un en-tête collant). Clé AUS : aucun bouton, aucun portail. Un seul appel.
+    {
+      const km = readFileSync(join(RACINE, "modules", "einsatzsteuerung", "components", "KontingentMarke.jsx"), "utf8");
+      expect((km.match(/createPortal\(/g) || []).length, "KontingentMarke.jsx : un seul appel").toBe(1);
+      expect(km, "KontingentMarke.jsx : le portail vise le corps, après un clic").toMatch(/\{auf && typeof document !== "undefined" && createPortal\(<KontingentPanel [^>]*\/>, document\.body\)\}/);
+      expect(km, "KontingentMarke.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301)");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
