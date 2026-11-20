@@ -3058,3 +3058,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 23:55Z · cand4 suite entière — tranche 1/8 faite (23:49Z), conteneur redémarré, reprise tranches 2-8
 - Tranche 1 : 2 fichiers rouges. v10.ein-wort-bricht-nicht-in-der-mitte = hérité prod (f406d4fdea rouge). phasec/f1-der-knopf-hing-an-keinem-draht ⑥ (warteBis, double clic) = charge : seul sur cand4 7/7 deux fois.
+
+## 00:46Z · cand4 suite entière — tranches 2-3/8 faites, 0 rouge neuf
+- abgerechnet-traegt-die-zahlen-09-10 (auslChip(nmC) attendu dans App.jsx) : 1/6 rouge sur cand4 ET sur f406d4fdea → HÉRITÉ PROD (2e rouge hérité, après v10.ein-wort).
+- parcours-015-1111 (garde-p015, tl-abwesenheiten-schirm, tl-antraege-schirm) : refus de la garde, car le conteneur a des VITE_SUPABASE_* ; relancés sous scripts/profils-1111/lanceur-sur.sh (lu avant) : 5 fichiers, 37/37, tentatives sortantes 0.
+- Restent les tranches 4-8.
