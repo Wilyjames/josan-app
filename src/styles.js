@@ -12065,7 +12065,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* La case que le clavier VISE se voit — sinon les fleches deplacent un regard
    que personne ne suit. Un lisere, jamais une couleur d etat. */
 .ze-zelle-an .ze-zeit{box-shadow:0 0 0 2px var(--fokus)}
-.ze-inp{min-height:var(--tap);min-width:0;flex:0 1 auto}.ze-durch-lesen{display:inline-flex;align-items:center;min-height:var(--tap);min-width:0;font:inherit;color:var(--tx-muted);overflow-wrap:anywhere;cursor:default}
+.ze-inp{min-height:var(--tap);min-width:0;flex:0 1 auto}.ze-durch-lesen{display:inline-flex;align-items:center;min-height:var(--tap);min-width:0;font:inherit;color:var(--tx-muted);overflow-wrap:break-word;cursor:default}
 .ze-mini{min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--t-klein);
  white-space:nowrap}
 .ze-n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;
