@@ -1533,4 +1533,4 @@ Question M6 (le propriétaire avait écrit « je t'ai demandé de lui donner le 
 
 ## 20.11.2026 14:56Z — ext15 / planKontingentH : VOIE A (ordre écrit du propriétaire, via M3 0v2k)
 Verbatim (rapporté par M3) : « A, Lohn aussi chantier ». Avant (14:23Z, via M3 cgrr) : « Non, Lohn garde » (HF3b refusé).
-Effet : planKontingentH (h/Woche ohne Vertrag) = [mitarbeiter, lohn, plan_kontingent] au bureau ET au chantier. La Lohnbuchhaltung garde le bureau et GAGNE l'\écriture de ce champ pour les Mitarbeiter de chantier (droit nouveau couvert par cet ordre). role_permissions et rechte_katalog intacts. Conditions M3 0v2k et CTRL fw2u.
+Effet : planKontingentH (h/Woche ohne Vertrag) = [mitarbeiter, lohn, plan_kontingent] au bureau ET au chantier. La Lohnbuchhaltung garde le bureau et GAGNE l'écriture de ce champ pour les Mitarbeiter de chantier (droit nouveau couvert par cet ordre). role_permissions et rechte_katalog intacts. Conditions M3 0v2k et CTRL fw2u.
