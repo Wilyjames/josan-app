@@ -32,7 +32,7 @@ import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, z
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
-import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
+import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
@@ -97,7 +97,7 @@ export const kuerzel = (n) => {
 /** Status der Karte → [Kartenklasse, Pastillenfarbe, Wort] (Palette : st-g/b/o/p/x). */
 // eslint-disable-next-line react-refresh/only-export-components
 export function kartenStatus(e, bst, { vorbei = false, heute = false, abw = null } = {}) {
-  if (!e.wirk.zaehlt && !e.unbestaetigt) return ["x", "r", e.wirk.label || "Storniert"]; if (abw) return ["p", "o", typeof abw === "string" ? abw : "abwesend"];   // audit 10.11 Urlaub M4 : un jour d'absence accordée (Urlaub, Krank — `buildAbsences`, la même table que « nächste Schicht » et la Bestätigung) se DIT sur la carte, jamais « bestätigt »
+  if (bst && bst.st === "entzogen") return ["p", "p", "nicht mehr eingeplant"]; if (!e.wirk.zaehlt && !e.unbestaetigt) return ["x", "r", e.wirk.label || "Storniert"]; if (abw) return ["p", "o", typeof abw === "string" ? abw : "abwesend"];   // audit 10.11 Urlaub M4 : un jour d'absence accordée (Urlaub, Krank — `buildAbsences`, la même table que « nächste Schicht » et la Bestätigung) se DIT sur la carte, jamais « bestätigt »
   if (vorbei) return ["p", "p", "vorbei"];
   const st = (bst && bst.st) || "offen";
   if (st === "bestaetigt") return ["g", "g", heute ? "heute · bestätigt" : "bestätigt"];
@@ -159,7 +159,7 @@ export function Plan({ k }) {
   const autoTage = eins.filter((e) => e.auto && geplanteSchicht(e)).length;
   const geplantN = eins.filter((e) => zaehltImKopf(e, week)).length;   // wie Stunden : storniert oder vergangen-unbestätigt zählt nicht (P008-1)
 
-  const bstVon = (e) => ({ ...best.statusVon(e),
+  const bstVon = (e) => (verlasseneZeile(week, e) ? { st: "entzogen", sperre: "entzogen", zeile: entzugZeile(schichtOrt({ week, bi: e.block, d: e.tag }), tt) } : { ...best.statusVon(e),   // HF 20.11 : la ligne « verlassen » (retiré sans renvoi, weltFuerMa) — sous AN, état retiré, aucune réponse
     sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : null });
   const abwesend = (e) => !!(abs && isAbsent(abs, name, dayDate(week.monday, e.tag)));
   const sm = (e) => schichtModell(e, { week, eins: all, name, sd: data.stammdaten, wi, hinweise, wochen: data.weeks });
@@ -398,7 +398,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
           <span className={`mx-stc ${pc}`}>{tt(wort)}</span>
         </span>
         {" "}
-        <span className={"mx-sc-s" + (storno ? " x" : "")}>{e.baustelle}</span>
+        <span className={"mx-sc-s" + (storno ? " x" : "")}>{e.baustelle}</span>{bst.zeile ? <span className="mx-q-ws-leer" data-anker="ma-plan.entzogen-karte">{bst.zeile}</span> : null}
         {" "}
         {storno ? (
           <span className="mx-sc-ch mx-q-leise">{tt("Kein Einsatz an diesem Tag.")} · {tt("kein Leistungsnachweis nötig")}</span>
@@ -414,7 +414,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
             {bst.st === "geaendert" && (
               <span className="mx-sc-ch">{tt("Geändert:")} {(bst.aenderungen || []).map((a) => tt(a.feld)).join(", ") || tt("Schicht")} — {tt("bitte neu bestätigen")}</span>
             )}
-            {neu && <span className="mx-sc-ch">{tt("Diese Schicht kam NACH deiner Bestätigung dazu")}</span>}
+            {neu && !bst.zeile && <span className="mx-sc-ch">{tt("Diese Schicht kam NACH deiner Bestätigung dazu")}</span>}
             {" "}
             {(fz.du || (fz.mit && fz.mit.length > 0)) && (
               <span className="mx-car">{AUTO}<span>{fz.du ? <b>{tt("Du fährst")}</b> : <>{tt("Fahrzeug:")}{" "}<b>{fz.mit.map((x) => x.name).join(", ")}</b></>}</span></span>
@@ -573,7 +573,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
           <span className="mx-fnc hero">{mitFunktionsName(e.funktion, e.zweitfunktion)}{binSakra ? ` · ${tt("du bist Sakra")}` : ""}</span>
           {bst.st === "geaendert" && <em>{tt("Geändert — bitte neu bestätigen")}</em>}
         </div>
-        {bst.st === "geaendert" && (bst.aenderungen || []).length > 0 && (
+        {bst.zeile ? <div className="mx-q-ws-leer" data-anker="ma-plan.entzogen-blatt">{bst.zeile}</div> : null}{bst.st === "geaendert" && (bst.aenderungen || []).length > 0 && (
           <div className="mx-sd-diff">
             {bst.aenderungen.map((a, i) => (
               <div key={i}><small>{tt(a.feld)}</small><span><s>{treffpunktTeile(String(a.alt || "")).text || String(a.alt || "—")}</s>{" "}→{" "}<b>{treffpunktTeile(String(a.neu || "")).text || String(a.neu || "—")}</b></span></div>
