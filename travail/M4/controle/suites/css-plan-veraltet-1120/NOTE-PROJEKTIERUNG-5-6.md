@@ -12,3 +12,9 @@ src/__tests__/lauf4/liens.test.js ⑦ « le registre écrit est complet, et ses 
 Le lot a déplacé les lignes de PlanVeraltetLeiste.jsx ; le registre des liens pointe encore la ligne 26.
 Contre-épreuve : rejoué seul, ROUGE sur dee8693585 (1 / 11), VERT sur la base fdf99aa9d8 (11 / 11). Ni hérité ni charge.
 Remède dit par le banc : relancer `node scripts/v10/lauf4/liens.mjs` et committer le registre régénéré.
+
+## Passe v2 — tranche 5 sur la tête corrigée
+- Tête : @12edc8f7e8 — tree 32e0b9df5da2e3c1f092e417a0d8c0dbe35746fd (1re ligne de shard-5-v2.log). Écart avec dee8693585 : docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json régénéré, seul.
+- Résultat : voir les comptes ci-dessous ; lauf4/liens ⑦ n'est plus rouge. Tranche 6 non rejouée (aucune source changée), sa passe verte sur dee8693585 reste valable.
+- Test Files  2 failed | 1107 passed | 3 skipped (1112)
+- Tests  1 failed | 9714 passed | 1 expected fail | 14 skipped (9730)
