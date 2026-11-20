@@ -1,0 +1,398 @@
+e2ea5e993dbb325f08536c05f2098b8e7736196f
+
+ RUN  v4.1.11 /home/user/wt-hf
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/lesefehlerKanal.js, src/lib/storage.js, ..., dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/queryClient.js is dynamically imported by src/components/UnterwegsLeiste.jsx, src/lib/demoWeltOktober.js, src/lib/schrumpfRefus.js, src/modules/material/rueckgabeTuer.js but also statically imported by src/AuthGate.jsx, src/data/backendFlag.js, src/data/broadcast.js, src/legacy/App.jsx, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/backendFlag.js is dynamically imported by src/data/repositories/planung.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/dokument/einDokument.js, src/lib/dokument/korrekturFeldRecht.js, ... but also statically imported by src/AuthGate.jsx, src/components/MaSearch.jsx, src/components/OfflineLeiste.jsx, src/components/StartWache.jsx, src/components/ZahlFeld.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/data/repositories/stammdatenTabellen.js, src/lib/arbzgSchreiben.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/lib/dateienAnbindung.js, src/lib/eigene-unterweisungen.js, src/main.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEintraege.js is dynamically imported by src/supabase.js but also statically imported by src/lib/lohnsaetze.js, src/lib/schreibZeile.js, src/lib/umzugU3Zeilen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/rechte.js is dynamically imported by src/lib/arbzgSchreiben.js, src/supabase.js but also statically imported by src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/bilanzKraftstoff.js, src/lib/datevPersonalnr.js, src/lib/dokument/planFolger.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/objekt.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/components/KundenModus.jsx, src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/demo/palette.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/dokumentKetten.js is dynamically imported by src/lib/dokument/einDokument.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/unterwegs-sync.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/arbzgSchreiben.js, src/lib/kaskadeFotoH3.js, src/lib/planung/kontingentDurchgehend.js, src/lib/storage.js, src/modules/audit/mappePaket.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/repositories/auditMappe.js, src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/files.js is dynamically imported by src/lib/dokument/nachweisPaket.js, src/modules/datencenter/textExtraktion.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/koordination/components/TeamleiterBereich.jsx, ... but also statically imported by src/components/DateiVorschau.jsx, src/components/dateiAnsicht.js, src/legacy/App.jsx, src/lib/dateiGemerkt.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/woche.js is dynamically imported by src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/schulungPose.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/components/MaSearch.jsx, src/data/repositories/planung.js, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/aenderungUebertragen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/versionenArchiv.js is dynamically imported by src/lib/dokument/ablage.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/useVersionenArchiv.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/logic.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/lib/audit/quellen.js, src/modules/dokumentation/buecher/einsatzleitung.js, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/logic.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/assistent/fachfragen.js, src/lib/assistent/faktenraum.js, src/lib/bugs947/zeitKanal.js, src/lib/smart/verbunden.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/logic.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/demoData.js, src/lib/smart/lageMitarbeiter.js, src/lib/smart/verbunden.js, src/modules/bestaetigung/absenz.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/leser.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/lnw.js, src/lib/lnwPlanEingaben.js, src/modules/durchfuehrung/abschluss.js, src/modules/ln/klaerung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/logic.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/bueroEinsaetze.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/components/BueroTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, src/modules/lohn/datevGrundlage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/arbzgSchreiben.js is dynamically imported by src/data/repositories/planung.js but also statically imported by src/legacy/App.jsx, src/modules/assistent/arbzgRegelung.js, src/modules/assistent/arbzgZelle.js, src/modules/assistent/handelnTueren.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/einsatzsteuerung/logic.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/assistent/assistCtx.js, src/lib/assistent/faktenraum.js, src/lib/assistent/formulierung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/logic.js is dynamically imported by src/modules/material/rueckgabeTuer.js but also statically imported by src/components/MaSearch.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/dokument/leser.js, src/lib/globalSuche.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/logic.js is dynamically imported by src/lib/backup.js but also statically imported by src/legacy/App.jsx, src/modules/maTeamB1/TeamMaB1.jsx, src/modules/notifications/alter.js, src/modules/notifications/components/NotificationBell.jsx, src/modules/notifications/components/NotificationCenter.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/erfahrung/repository.js, src/lib/ketten/repository.js, ... but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, src/lib/dienste.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/ablage.js is dynamically imported by src/lib/dokument/einDokument.js, src/lib/erfahrung/lesen.js, src/lib/ketten/repository.js, src/lib/lnPapier.js but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/demo/dokumente.demodata.js, src/lib/demo/erfahrung.demodata.js, src/lib/demo/kontrolle.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/repositories/planung.js is dynamically imported by src/lib/ketten/repository.js, src/modules/audit/mappeQuellen.js, src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/archivAbruf.js, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geo.js is dynamically imported by src/legacy/App.jsx, src/modules/kraftstoff/hooks.js, src/modules/stammdaten/BaustellenAdressenPanel.jsx, src/modules/unterkunft/components/UnterkunftHaeuser.jsx but also statically imported by src/legacy/App.jsx, src/lib/assistent/faktenraum.js, src/lib/geld.js, src/lib/kartenlink.js, src/modules/einsatzsteuerung/components/AdressenErfassen.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/baustellenOrt.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/lib/fuelwkTreffpunkt.js, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/wochenPrognose.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geld.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/lib/backup.js, src/lib/bugs947/wochenGeld.js, src/lib/globalSuche.js, src/lib/margeRechnungSchalter.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abschluss/repository.js is dynamically imported by src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/monatSperre.js, src/modules/dokumentation/repository.js, src/modules/lohn/stundenlohnTabelle.js, src/modules/lohn/urlaubKuerzungRepository.js but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/modules/abschluss/components/MonatsAbschluss.jsx, src/modules/antraege/repository.js, src/modules/datencenter/components/DatencenterView.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/klaerung.js is dynamically imported by src/modules/abschluss/repository.js, src/modules/dokumentation/repository.js but also statically imported by src/legacy/App.jsx, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/lohn/components/KlaerungTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnPostfach.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/repository.js is dynamically imported by src/modules/abwesenheit/repository.js, src/modules/dokumentation/repository.js, src/modules/lohn/components/NachweisTab.jsx, src/modules/lohn/stundenlohnTabelle.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/buero.js, src/modules/lohn/bueroPersonal.js, src/modules/lohn/components/KonditionenGueltigAb.jsx, src/modules/lohn/components/LohnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fuhrpark/repository.js is dynamically imported by src/lib/demo/altSchirme.demodata.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/einsatzsteuerung/components/SaatPanel.jsx, src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx, src/modules/fuhrpark/components/SchadenMelden.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, src/modules/bestaetigung/hooks.js, src/modules/bestaetigung/index.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/kraftstoff/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js, src/modules/postfachDomaenen/quellen.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/dateien/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/unterkunft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/einsatzsteuerung/components/SaatPanel.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fahrgemeinschaft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/durchfuehrung/repository.js, src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/krankDfSchalter.js is dynamically imported by src/modules/durchfuehrung/repository.js but also statically imported by src/modules/durchfuehrung/krankZurueck.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, src/modules/durchfuehrung/kontrolle.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verwaltung/repository.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/lohn/bueroUrlaubHalbtag.js, src/modules/lohn/repository.js, src/modules/lohn/sammelfreigabe.js, ... but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/lib/demo/palette.demodata.js, src/modules/abwesenheit/components/AbwesenheitenView.jsx, src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/anforderungen/anforderungen.js is dynamically imported by src/modules/kraftstoff/anforderungSchliessen.js, src/modules/ln/anforderungSchliessen.js but also statically imported by src/modules/anforderungen/dispoAnsicht.js, src/modules/anforderungen/fuerDichAnsicht.js, src/modules/anforderungen/index.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/maHeute/aufgabenQuellen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/ln/repository.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/ln/rechnungRepository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/ln/components/LnManagementView.jsx, src/modules/ln/components/LnwTab.jsx, src/modules/ln/components/SakraLnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kartenlink.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/repository.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/postfachDomaenen/quellen.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/material/baustellenQr.js, src/modules/material/components/BaustellenQr.jsx, src/modules/material/components/MaterialMaBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/planung/kontingentDurchgehend.js is dynamically imported by src/data/repositories/planung.js but also statically imported by src/legacy/App.jsx, src/modules/einsatzsteuerung/components/KontingentMarke.jsx, src/modules/einsatzsteuerung/components/KontingentPanel.jsx, src/modules/stammdaten/PlanungNachVertrag.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kaskade-journal.js is dynamically imported by src/modules/verwaltung/repository.js but also statically imported by src/lib/baustelleCascade.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/listenLeser.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/datencenter/nachweisPaketVorbereiten.js, src/modules/datencenter/repository.js but also statically imported by src/components/GlobalSearch.jsx, src/legacy/App.jsx, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/ln/components/LnPostfach.jsx, src/modules/ln/components/LnwTab.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/koordination/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js but also statically imported by src/legacy/App.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/nachrichtenRepository.js, src/modules/koordination/components/GfCockpit.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/todo/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/modules/todo/components/erinnerungenAusloesen.js, src/modules/todo/erinnerungsWaechter.js, src/modules/todo/hooks.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dispoteam/modern.js is dynamically imported by src/modules/dispoteam/gruppe.js but also statically imported by src/modules/dispoteam/components/DispoGruppe.jsx, src/modules/dispoteam/components/DispoTeamKopf.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/components/Moderne.jsx, src/modules/dispoteam/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/legacy/App.jsx, src/modules/abwesenheit/ausDurchfuehrung.js, src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx, src/modules/abwesenheit/components/MaAuNachreichen.jsx, src/modules/abwesenheit/components/MaUrlaubAenderung.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/sonderfall.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/hooks.js but also statically imported by src/modules/lohn/sonderfallNamen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/nachweisPaket.js is dynamically imported by src/lib/dokument/geraet.js but also statically imported by src/lib/dokument/katalog.js, src/lib/dokument/nachweisPaketDokument.js, src/modules/datencenter/nachweisPaketVorbereiten.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/lohnPforte.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/hooks.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/diagnose/components/DiagnoseView.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/LohnkostenAblage.jsx, src/modules/statistik/components/StatistikBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenQuellen.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenkosten.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/components/Wirtschaft.jsx, src/modules/statistik/components/WirtschaftCockpit.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bautagebuch/logic.js is dynamically imported by src/modules/bautagebuch/repository.js but also statically imported by src/modules/bautagebuch/components/BautagebuchBuero.jsx, src/modules/bautagebuch/components/BautagebuchEintrag.jsx, src/modules/bautagebuch/components/BautagebuchKnopf.jsx, src/modules/bautagebuch/repository.js, src/modules/dokumentation/buecher/einsatzleitung.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/projekte/qmFreigabe.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/demo/kontrolle.demodata.js, src/lib/demo/palette.demodata.js, src/lib/demo/qualitaet.demodata.js, src/modules/phasec/PhaseCSchirme.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/dokument.js is dynamically imported by src/modules/arbeitsunfall/verbandbuchPdf.js but also statically imported by src/lib/dokument/nachweisPaketDokument.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/buch.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/logic.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/pdf.js is dynamically imported by src/lib/dokument/geraet.js, src/modules/arbeitsunfall/verbandbuchPdf.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/repository.js, ... but also statically imported by src/modules/lohn/components/LohnBereich.jsx, src/modules/statistik/components/StatistikBereich.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dokumentation/zip.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/projektierung/components/AustauschAbschnitt.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/entscheidungen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/befehle.metier.js, src/modules/statistik/befunde.js, src/modules/statistik/components/WirtschaftCockpit.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/kontrolle.js is dynamically imported by src/modules/audit/mappeQuellen.js but also statically imported by src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verlauf/aktionen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/erfahrung/components/ErfahrungAbschnitt.jsx, src/modules/verlauf/components/VerlaufView.jsx, src/modules/verlauf/repository.js, src/modules/zeitbefund/components/Zeiterfassung.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/fuhrparkAbzug.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
+
+vite build → /tmp/rech-v5-dist
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/lesefehlerKanal.js, src/lib/storage.js, ..., dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/queryClient.js is dynamically imported by src/components/UnterwegsLeiste.jsx, src/lib/demoWeltOktober.js, src/lib/schrumpfRefus.js, src/modules/material/rueckgabeTuer.js but also statically imported by src/AuthGate.jsx, src/data/backendFlag.js, src/data/broadcast.js, src/legacy/App.jsx, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/backendFlag.js is dynamically imported by src/data/repositories/planung.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/dokument/einDokument.js, src/lib/dokument/korrekturFeldRecht.js, ... but also statically imported by src/AuthGate.jsx, src/components/MaSearch.jsx, src/components/OfflineLeiste.jsx, src/components/StartWache.jsx, src/components/ZahlFeld.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/data/repositories/stammdatenTabellen.js, src/lib/arbzgSchreiben.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/lib/dateienAnbindung.js, src/lib/eigene-unterweisungen.js, src/main.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEintraege.js is dynamically imported by src/supabase.js but also statically imported by src/lib/lohnsaetze.js, src/lib/schreibZeile.js, src/lib/umzugU3Zeilen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/rechte.js is dynamically imported by src/lib/arbzgSchreiben.js, src/supabase.js but also statically imported by src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/bilanzKraftstoff.js, src/lib/datevPersonalnr.js, src/lib/dokument/planFolger.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/objekt.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/components/KundenModus.jsx, src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/demo/palette.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/dokumentKetten.js is dynamically imported by src/lib/dokument/einDokument.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/unterwegs-sync.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/arbzgSchreiben.js, src/lib/kaskadeFotoH3.js, src/lib/planung/kontingentDurchgehend.js, src/lib/storage.js, src/modules/audit/mappePaket.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/repositories/auditMappe.js, src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/files.js is dynamically imported by src/lib/dokument/nachweisPaket.js, src/modules/datencenter/textExtraktion.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/koordination/components/TeamleiterBereich.jsx, ... but also statically imported by src/components/DateiVorschau.jsx, src/components/dateiAnsicht.js, src/legacy/App.jsx, src/lib/dateiGemerkt.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/woche.js is dynamically imported by src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/schulungPose.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/components/MaSearch.jsx, src/data/repositories/planung.js, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/aenderungUebertragen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/versionenArchiv.js is dynamically imported by src/lib/dokument/ablage.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/useVersionenArchiv.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/logic.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/lib/audit/quellen.js, src/modules/dokumentation/buecher/einsatzleitung.js, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/logic.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/assistent/fachfragen.js, src/lib/assistent/faktenraum.js, src/lib/bugs947/zeitKanal.js, src/lib/smart/verbunden.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/logic.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/demoData.js, src/lib/smart/lageMitarbeiter.js, src/lib/smart/verbunden.js, src/modules/bestaetigung/absenz.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/leser.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/lnw.js, src/lib/lnwPlanEingaben.js, src/modules/durchfuehrung/abschluss.js, src/modules/ln/klaerung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/logic.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/bueroEinsaetze.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/components/BueroTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, src/modules/lohn/datevGrundlage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/arbzgSchreiben.js is dynamically imported by src/data/repositories/planung.js but also statically imported by src/legacy/App.jsx, src/modules/assistent/arbzgRegelung.js, src/modules/assistent/arbzgZelle.js, src/modules/assistent/handelnTueren.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/einsatzsteuerung/logic.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/assistent/assistCtx.js, src/lib/assistent/faktenraum.js, src/lib/assistent/formulierung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/logic.js is dynamically imported by src/modules/material/rueckgabeTuer.js but also statically imported by src/components/MaSearch.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/dokument/leser.js, src/lib/globalSuche.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/logic.js is dynamically imported by src/lib/backup.js but also statically imported by src/legacy/App.jsx, src/modules/maTeamB1/TeamMaB1.jsx, src/modules/notifications/alter.js, src/modules/notifications/components/NotificationBell.jsx, src/modules/notifications/components/NotificationCenter.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/erfahrung/repository.js, src/lib/ketten/repository.js, ... but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, src/lib/dienste.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/ablage.js is dynamically imported by src/lib/dokument/einDokument.js, src/lib/erfahrung/lesen.js, src/lib/ketten/repository.js, src/lib/lnPapier.js but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/demo/dokumente.demodata.js, src/lib/demo/erfahrung.demodata.js, src/lib/demo/kontrolle.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/repositories/planung.js is dynamically imported by src/lib/ketten/repository.js, src/modules/audit/mappeQuellen.js, src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/archivAbruf.js, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geo.js is dynamically imported by src/legacy/App.jsx, src/modules/kraftstoff/hooks.js, src/modules/stammdaten/BaustellenAdressenPanel.jsx, src/modules/unterkunft/components/UnterkunftHaeuser.jsx but also statically imported by src/legacy/App.jsx, src/lib/assistent/faktenraum.js, src/lib/geld.js, src/lib/kartenlink.js, src/modules/einsatzsteuerung/components/AdressenErfassen.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/baustellenOrt.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/lib/fuelwkTreffpunkt.js, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/wochenPrognose.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geld.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/lib/backup.js, src/lib/bugs947/wochenGeld.js, src/lib/globalSuche.js, src/lib/margeRechnungSchalter.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abschluss/repository.js is dynamically imported by src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/monatSperre.js, src/modules/dokumentation/repository.js, src/modules/lohn/stundenlohnTabelle.js, src/modules/lohn/urlaubKuerzungRepository.js but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/modules/abschluss/components/MonatsAbschluss.jsx, src/modules/antraege/repository.js, src/modules/datencenter/components/DatencenterView.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/klaerung.js is dynamically imported by src/modules/abschluss/repository.js, src/modules/dokumentation/repository.js but also statically imported by src/legacy/App.jsx, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/lohn/components/KlaerungTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnPostfach.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/repository.js is dynamically imported by src/modules/abwesenheit/repository.js, src/modules/dokumentation/repository.js, src/modules/lohn/components/NachweisTab.jsx, src/modules/lohn/stundenlohnTabelle.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/buero.js, src/modules/lohn/bueroPersonal.js, src/modules/lohn/components/KonditionenGueltigAb.jsx, src/modules/lohn/components/LohnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fuhrpark/repository.js is dynamically imported by src/lib/demo/altSchirme.demodata.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/einsatzsteuerung/components/SaatPanel.jsx, src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx, src/modules/fuhrpark/components/SchadenMelden.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, src/modules/bestaetigung/hooks.js, src/modules/bestaetigung/index.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/kraftstoff/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js, src/modules/postfachDomaenen/quellen.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/dateien/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/unterkunft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/einsatzsteuerung/components/SaatPanel.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fahrgemeinschaft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/durchfuehrung/repository.js, src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/krankDfSchalter.js is dynamically imported by src/modules/durchfuehrung/repository.js but also statically imported by src/modules/durchfuehrung/krankZurueck.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, src/modules/durchfuehrung/kontrolle.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verwaltung/repository.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/lohn/bueroUrlaubHalbtag.js, src/modules/lohn/repository.js, src/modules/lohn/sammelfreigabe.js, ... but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/lib/demo/palette.demodata.js, src/modules/abwesenheit/components/AbwesenheitenView.jsx, src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/anforderungen/anforderungen.js is dynamically imported by src/modules/kraftstoff/anforderungSchliessen.js, src/modules/ln/anforderungSchliessen.js but also statically imported by src/modules/anforderungen/dispoAnsicht.js, src/modules/anforderungen/fuerDichAnsicht.js, src/modules/anforderungen/index.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/maHeute/aufgabenQuellen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/ln/repository.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/ln/rechnungRepository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/ln/components/LnManagementView.jsx, src/modules/ln/components/LnwTab.jsx, src/modules/ln/components/SakraLnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kartenlink.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/repository.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/postfachDomaenen/quellen.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/material/baustellenQr.js, src/modules/material/components/BaustellenQr.jsx, src/modules/material/components/MaterialMaBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/planung/kontingentDurchgehend.js is dynamically imported by src/data/repositories/planung.js but also statically imported by src/legacy/App.jsx, src/modules/einsatzsteuerung/components/KontingentMarke.jsx, src/modules/einsatzsteuerung/components/KontingentPanel.jsx, src/modules/stammdaten/PlanungNachVertrag.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kaskade-journal.js is dynamically imported by src/modules/verwaltung/repository.js but also statically imported by src/lib/baustelleCascade.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/listenLeser.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/datencenter/nachweisPaketVorbereiten.js, src/modules/datencenter/repository.js but also statically imported by src/components/GlobalSearch.jsx, src/legacy/App.jsx, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/ln/components/LnPostfach.jsx, src/modules/ln/components/LnwTab.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/koordination/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js but also statically imported by src/legacy/App.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/nachrichtenRepository.js, src/modules/koordination/components/GfCockpit.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/todo/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/modules/todo/components/erinnerungenAusloesen.js, src/modules/todo/erinnerungsWaechter.js, src/modules/todo/hooks.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dispoteam/modern.js is dynamically imported by src/modules/dispoteam/gruppe.js but also statically imported by src/modules/dispoteam/components/DispoGruppe.jsx, src/modules/dispoteam/components/DispoTeamKopf.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/components/Moderne.jsx, src/modules/dispoteam/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/legacy/App.jsx, src/modules/abwesenheit/ausDurchfuehrung.js, src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx, src/modules/abwesenheit/components/MaAuNachreichen.jsx, src/modules/abwesenheit/components/MaUrlaubAenderung.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/sonderfall.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/hooks.js but also statically imported by src/modules/lohn/sonderfallNamen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/nachweisPaket.js is dynamically imported by src/lib/dokument/geraet.js but also statically imported by src/lib/dokument/katalog.js, src/lib/dokument/nachweisPaketDokument.js, src/modules/datencenter/nachweisPaketVorbereiten.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/lohnPforte.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/hooks.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/diagnose/components/DiagnoseView.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/LohnkostenAblage.jsx, src/modules/statistik/components/StatistikBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenQuellen.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenkosten.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/components/Wirtschaft.jsx, src/modules/statistik/components/WirtschaftCockpit.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bautagebuch/logic.js is dynamically imported by src/modules/bautagebuch/repository.js but also statically imported by src/modules/bautagebuch/components/BautagebuchBuero.jsx, src/modules/bautagebuch/components/BautagebuchEintrag.jsx, src/modules/bautagebuch/components/BautagebuchKnopf.jsx, src/modules/bautagebuch/repository.js, src/modules/dokumentation/buecher/einsatzleitung.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/projekte/qmFreigabe.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/demo/kontrolle.demodata.js, src/lib/demo/palette.demodata.js, src/lib/demo/qualitaet.demodata.js, src/modules/phasec/PhaseCSchirme.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/dokument.js is dynamically imported by src/modules/arbeitsunfall/verbandbuchPdf.js but also statically imported by src/lib/dokument/nachweisPaketDokument.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/buch.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/logic.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/pdf.js is dynamically imported by src/lib/dokument/geraet.js, src/modules/arbeitsunfall/verbandbuchPdf.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/repository.js, ... but also statically imported by src/modules/lohn/components/LohnBereich.jsx, src/modules/statistik/components/StatistikBereich.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dokumentation/zip.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/projektierung/components/AustauschAbschnitt.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/entscheidungen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/befehle.metier.js, src/modules/statistik/befunde.js, src/modules/statistik/components/WirtschaftCockpit.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/kontrolle.js is dynamically imported by src/modules/audit/mappeQuellen.js but also statically imported by src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verlauf/aktionen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/erfahrung/components/ErfahrungAbschnitt.jsx, src/modules/verlauf/components/VerlaufView.jsx, src/modules/verlauf/repository.js, src/modules/zeitbefund/components/Zeiterfassung.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/fuhrparkAbzug.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
+
+[welt] Migrationen + Seed: 14186 ms
+[welt] Wochen: 25 KV, 25 Tabellen
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 18339 ms
+[welt] Migrationen + Seed: 11340 ms
+[welt] Wochen: 25 KV, 25 Tabellen
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 14481 ms
+[K4-NOTIF aus] kvAus=true · Glocken je Rolle {"M":3,"L":2,"A":1} · Tabellenzeilen 6
+  M sendeAlle · KV []
+  M sende · KV []
+  M list · KV ["get:state:hinweise","get:state:notifstatus"]
+  L list · KV ["get:state:hinweise","get:state:notifstatus"]
+  A list · KV []
+  L markGelesen · KV []
+  L bestaetigen · KV []
+  A markGelesen · KV []
+  A ablehnen · KV []
+  L markAlleGelesen · KV ["abwesendStillSeit:state:notifstatus","get:state:notifstatus","abwesendStillSeit:state:hinweise","get:state:hinweise"]
+  A markAlleGelesen · KV []
+  M markAlleGelesen · KV ["abwesendStillSeit:state:notifstatus","get:state:notifstatus","abwesendStillSeit:state:hinweise","get:state:hinweise"]
+  M meldungenVomTyp · KV []
+  M zurueckziehen · KV []
+  M zurueckziehenAlle · KV []
+  M postfachUnionRoh · KV ["abwesendStillSeit:state:notifstatus","get:state:notifstatus"]
+  M baustelleSidecarsLoeschen FEHLER Löschen abgebrochen: Für diese Sitzung ist keine Rolle bekannt. Es wurde nichts  · KV []
+  M dashboardsZuruecksetzen · KV ["get:state:hinweise","get:state:notifstatus","abwesendStillSeit:state:hinweise","teilSchluessel:state:hinweise","alsTeilGelesen:state:hinweise","set:state:hinweise","abwesendStillSeit:state:notifstatus","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+[K4-NOTIF an] kvAus=false · Glocken je Rolle {"M":3,"L":2,"A":1} · Tabellenzeilen 6
+  M sendeAlle · KV ["get:state:notifv2","set:state:notifv2","alsTeilGelesen:state:notifv2"]
+  M sende · KV ["get:state:notifv2","alsTeilGelesen:state:notifv2","set:state:notifv2"]
+  M list · KV ["get:state:hinweise","get:state:notifstatus"]
+  L list · KV ["get:state:hinweise","get:state:notifstatus"]
+  A list · KV []
+  L markGelesen · KV []
+  L bestaetigen · KV []
+  A markGelesen · KV []
+  A ablehnen · KV []
+  L markAlleGelesen · KV ["get:state:notifstatus","get:state:notifv2","alsTeilGelesen:state:notifv2","get:state:hinweise","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+  A markAlleGelesen · KV []
+  M markAlleGelesen · KV ["get:state:notifstatus","get:state:notifv2","alsTeilGelesen:state:notifv2","get:state:hinweise","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+  M meldungenVomTyp · KV ["stillSeit:state:notifv2","get:state:notifv2","alsTeilGelesen:state:notifv2"]
+  M zurueckziehen · KV ["stillSeit:state:notifv2","get:state:notifv2","alsTeilGelesen:state:notifv2","set:state:notifv2","get:state:notifstatus","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+  M zurueckziehenAlle · KV ["get:state:notifv2","alsTeilGelesen:state:notifv2","set:state:notifv2","get:state:notifstatus","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+  M postfachUnionRoh · KV ["get:state:notifstatus","get:state:notifv2","alsTeilGelesen:state:notifv2"]
+  M baustelleSidecarsLoeschen FEHLER Löschen abgebrochen: Für diese Sitzung ist keine Rolle bekannt. Es wurde nichts  · KV []
+  M dashboardsZuruecksetzen · KV ["get:state:hinweise","get:state:notifstatus","get:state:notifv2","alsTeilGelesen:state:notifv2","alsTeilGelesen:state:hinweise","alsTeilGelesen:state:notifstatus","stillSeit:state:notifv2","kopf:state:notifv2","teilSchluessel:state:hinweise","set:state:hinweise","teilSchluessel:state:notifstatus","set:state:notifstatus","set:state:notifv2"]
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+[lot-f ②] Rechte : dispo 6, ma 1, ohne Profil 0
+ ❯ |baenke| src/__tests__/v10.loi.test.js (8 tests | 1 failed) 5253ms
+     × ③c le document COMMITTE n'a pas derive de sa source 1589ms
+[lot-f ②] 24 Pièces × 600 kB : TOAST-Seiten alt 1749, neu AUS 1749, neu EIN 0 ; Zeit alt 57.3 ms, EIN 43.6 ms
+AUD-BACK-G6-020 Messung : alt 392 ms, neu 77 ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+
+[PR-verw-l-04] manquantes=0 naissances=0 gehalten=25 lectures=0 octets=0
+
+[PR-verw-l-04] manquantes=1 naissances=1 gehalten=24 lectures=1 octets=1830206
+
+[PR-verw-l-04] manquantes=5 naissances=5 gehalten=20 lectures=1 octets=1522749
+ ❯ |baenke| src/modules/assistent/__tests__/handbuch-deutsch-zuerst.test.js (12 tests | 1 failed) 1047ms
+     × seul le français répond : il est cité ET c'est dit, en allemand (« Nur auf Französisch verfügbar ») 11ms
+[r3638-archiv-lazy ①] Aufrufe 5, Archiv-Volllesungen 0, Bytes 432, davon Archiv 0, JS 129.8 ms
+[lot-h] absente x10 : avant 10 allers, après 1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/__tests__/v10.loi.test.js > v10 · C1 — la couverture est un calcul, pas un registre a la main > ③c le document COMMITTE n'a pas derive de sa source
+AssertionError: Le document calcule a DERIVE de sa source (registre, ZUTEILUNG, dossiers, src).
+Une seule commande le remet au vrai :
+  node scripts/v10/loi/wortlaut-abdeckung.mjs
+Il n'ecrit que ce document, ne touche ni reseau ni base.: expected '# WORTLAUT-ABDECKUNG — la couverture …' to be '# WORTLAUT-ABDECKUNG — la couverture …' // Object.is equality
+
+- Expected
++ Received
+
+@@ -206,11 +206,11 @@
+  | 40 | LA SUPPRESSION EST UNE CASCADE AUTOMATIQUE, DOCUMENTÉE. | code+dossier | R8 | 11 | R08 |
+  | 41 | LA SORTIE D'USINE — à la FIN du chantier, pas avant. | code+dossier | R26 | 11 | R25 |
+  | 42 | LA DÉMO PARTAGÉE, EN LIGNE, BRANCHÉE PAR LE SEUL MASTER. | code+dossier | R25 | 6 | R25 |
+  | 43 | LA GRANDE RECETTE FINALE — DES TESTS ULTRA-PUISSANTS, SANS AGENTS. | code | METHODE-v10 | 1 | — |
+  | 44 | TOUS LES MODULES : OPTIMISÉS ET RESTRUCTURÉS. | code | METHODE-v10 | 7 | — |
+- | 45 | UNTERKUNFT, VERSION COMPLÈTE. | code | R13 | 22 | — |
++ | 45 | UNTERKUNFT, VERSION COMPLÈTE. | code | R13 | 23 | — |
+  | 46 | L'ÜBERZEIT SE RÈGLE PAR MITARBEITER. | code | R4 | 6 | — |
+  | 47 | QUATRE CHANTIERS OUVERTS, COMMANDÉS : | code | METHODE-v10 | 9 | — |
+  | 48 | LA MISSION EN 28 BLOCS — LA MÉTHODE DEVIENT LOI. | Revier seul | METHODE-v10 | 0 | — |
+  | 49 | LA CLÔTURE D'UN BLOC RÉPÈTE LE WORTLAUT MOT À MOT. | Revier seul | METHODE-v10 | 0 | — |
+  | 50 | NOUVEAU BLOC 29 — LE PDF DU MITARBEITERVERLAUF UTILISE LE TEMPLATE. | code | R22 | 5 | — |
+
+ ❯ src/__tests__/v10.loi.test.js:183:19
+    181|       "  node scripts/v10/loi/wortlaut-abdeckung.mjs",
+    182|       "Il n'ecrit que ce document, ne touche ni reseau ni base.",
+    183|     ].join("\n")).toBe(sansDatum(committe));
+       |                   ^
+    184|   });
+    185|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |baenke| src/modules/assistent/__tests__/handbuch-deutsch-zuerst.test.js > SMART-JA02 · Deutsch zuerst — EIN > seul le français répond : il est cité ET c'est dit, en allemand (« Nur auf Französisch verfügbar »)
+AssertionError: la question ne doit toucher que du français: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/assistent/__tests__/handbuch-deutsch-zuerst.test.js:129:95
+    127|     const p = passend(q);
+    128|     expect(p.length, "la question doit toucher un manuel").toBeGreater…
+    129|     expect(p.every((x) => FR.has(x.handbuch)), "la question ne doit to…
+       |                                                                                               ^
+    130|     const a = handbuchAntwort(q, { erkannt: false }, "de", k("statisti…
+    131|     expect(hefte(a).length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1108 passed | 4 skipped (1114)
+      Tests  2 failed | 10141 passed | 1 expected fail | 9 skipped (10153)
+   Start at  21:41:55
+   Duration  913.39s (transform 66.03s, setup 593.55s, import 340.04s, tests 2576.32s, environment 122ms)
+
