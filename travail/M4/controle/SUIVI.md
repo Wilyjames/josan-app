@@ -3229,3 +3229,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 12:59Z · HOTFIX 1 (b) @ed0cd269d9 (tree e5222e566123) — en cours, rien de neuf rouge
 - Refusion vérifiée (b9d78f2dfa + 2080315680 + c853fa6fdc ; parents ^2 vérifiés ; seul écart = ANKER régénéré). 0 trailer, 0 clé refusée, 0 migration. kontrollen 0 ; App 22520 / styles 21440 / roles 1901. Build CTRL index-D3f8Pxfr.js (paquet staging à comparer).
 - Tranches : 1 et 6 vertes ; 2 et 5 = gardes de lanceur ; piège 6/6 N=0 ; 7 (CTRL) = n486 (env) + lot-d4 (charge) ; 8 en cours ; 3-4 (ASM) attendues.
+
+## 13:04Z · HF3 Einsatzleitung A-Z (321o) — lot @464a464fc9, candidat m6/hf-el-cand1-1120 @3380312642 (= HF1b + HF3) — revue SQL
+- Ordre écrit du propriétaire ~12:40Z (DECISIONS l.1526). Migration 20261120130000 : regelung_setzen = corps 094200 MOT POUR MOT sauf la garde (vollzugriff OU sonder.vertrag_kontingent_freigabe) et son message (diff python). Feldgruppe app:stammdaten/plan_kontingent (rechte {sonder.vertrag_kontingent_freigabe}, oeffnet) + projection planKontingentH ; aucun DROP/DELETE, aucun droit neuf, role_permissions intact.
+- EFFET : les titulaires de sonder.vertrag_kontingent_freigabe (administrator, einsatzleiter, geschaeftsfuehrung selon 142000) peuvent désormais allumer/éteindre la Sperre, régler la tolérance et saisir h/Woche ohne Vertrag — conforme à l'ordre.
+- Bancs exigés en plus de la suite entière : rechte/ + w4/ + rechte-saat --pruefen ; w2 (m02) ; t42-sql ; m2-t12 (ETAT-CIBLE : la garde durchgehend est aussi lue par 130000). Mes 7-8 sur 3380312642 après celles de HF1b.
