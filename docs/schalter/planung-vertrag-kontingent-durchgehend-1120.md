@@ -88,3 +88,15 @@ Les Freigaben restent en table (inertes). La tolérance réglée n'est plus lue 
 - `src/__tests__/hf-kontingent-durchgehend-1120/aus-identisch.test.jsx` — AUS = la prod.
 - `src/__tests__/hf-kontingent-durchgehend-1120/pastille-cliquable.test.jsx` — pastille et panneau (Chromium).
 - `src/__tests__/t42-sql/hf-kontingent-durchgehend-pglite.test.js` — RPC des réglages et de la Freigabe (PGlite).
+- `src/__tests__/t42-sql/hf-kontingent-einsatzleitung-pglite.test.js` — HF3 : l'Einsatzleitung (droit Freigabe) règle Sperre/Toleranz et écrit le seul champ h/Woche (PGlite, droits de prod).
+
+## HF3 / HF3b (20.11) — retour arrière
+
+HF3 (migration `20261120130000`) ouvre le réglage et le champ h/Woche au droit existant `sonder.vertrag_kontingent_freigabe` (ordre écrit du propriétaire). HF3b (`20261120150000`) donne à planKontingentH la même règle au bureau et au chantier (invariant ext15).
+Retour arrière (prêt, non joué ; aucun DELETE, aucun DROP) :
+1. Réglage : rejouer le bloc ① de `20261120094200` (corps de `vertrag_kontingent_regelung_setzen` avec la garde `sonder.vollzugriff` SEULE).
+2. Champ h/Woche :
+   `update public.app_state_feldprojektion set form = form #- '{teile,mitarbeiter,element,dann,teile,planKontingentH}' #- '{teile,mitarbeiter,element,andernfalls,teile,planKontingentH}' where grundschluessel = 'app:stammdaten';`
+   `update public.app_state_feldgruppe set rechte = '{}', oeffnet = false where grundschluessel = 'app:stammdaten' and gruppe = 'plan_kontingent';`
+3. Application : redéployer `b9d78f2dfa` (staging puis prod).
+Copie exécutable : bus `travail/M4/controle/suites/hotfix3-el-1120-final/RETOUR-hf3.sql`.
