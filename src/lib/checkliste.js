@@ -1047,7 +1047,11 @@ const personalAngabe = (fnMax) =>
 /** L'état du LN sur les jours de la Checkliste — un ÉTAT, pas un numéro. */
 function lnStand(ln) {
   if (!ln || !ln.tage.length) return null;
-  return ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${ln.tage.filter((t) => !t.storniert).length} Tagen)` : "vollständig";
+  // F-PLAN-05 · seuls les jours NON stornierts portent un LN. Tous stornierts,
+  // il n'y a aucun LN à attendre : l'état n'est pas « vollständig », il n'est pas.
+  const zuLiefern = ln.tage.filter((t) => !t.storniert).length;
+  if (!zuLiefern) return null;
+  return ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${zuLiefern} Tagen)` : "vollständig";
 }
 
 /** Section A. Ses huit lignes de contrôle existent TOUJOURS, son matériel est
@@ -1267,7 +1271,9 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null, sa
       `Die Vorlage hat eine SA-Zeile, der Zeitraum umfasst ${bund.wochen.length} Wochen — mehrere SA lösen einander ab.`));
   }
 
-  const jahre = new Set((personal.flatMap((p) => p.spannen)).map((x) => x.von.getFullYear()));
+  // F-PLAN-04 · une Spanne peut franchir le Nouvel An (30.12. → 02.01.) :
+  // l'année de l'annexe lit SES DEUX BORNES, sinon le 02.01.2027 se lit 2026.
+  const jahre = new Set((personal.flatMap((p) => p.spannen)).flatMap((x) => [x.von.getFullYear(), x.bis.getFullYear()]));
   return {
     vorlage: CHECKLISTE_VORLAGE,
     vorlageVersion: CHECKLISTE_VORLAGE_VERSION,

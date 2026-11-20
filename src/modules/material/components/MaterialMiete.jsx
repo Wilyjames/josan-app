@@ -32,6 +32,7 @@ import {
   mieteCsv, zeilenKosten, MIETE_PREIS_FELD,
 } from "../miete.js";
 import { mieteEndeLeser, mieteHinweiseVoll, mieteKennzahlenVoll } from "../mieteEnde.js";   // 11.11 · décision Mietmaterial (ii)/(iii)
+import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
 import { kautionStand, kautionFehler, kautionOffenListe, KAUTION_STATUS_WORT } from "../mieteKaution.js";   // 11.11 · décision Mietmaterial (i)
 import { mieteMengeSpalteAn, mieteMengeText } from "../mieteMengeSpalte.js"; import { mieteFormularZeigen } from "../mieteFormularZeigen.js"; import MaterialWochenRueckblick from "./MaterialWochenRueckblick.jsx";   // HOTFIX-FLOTTE 11.11 : récapitulatif de la semaine (complément 2, point 4)
 
@@ -50,7 +51,8 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
   const liste = useMemo(() => (Array.isArray(mat.miete) ? mat.miete : []), [mat.miete]);
   const geld = mieteGeldSicht(drole); const mengeSpalte = mieteMengeSpalteAn();   // P064-03 : la colonne « Menge » de la Buchhaltung (AUS par défaut)
   // 11.11 · décision (ii) : le plan l'emporte tant qu'il porte un jour ≥ aujourd'hui ; l'archive de la Baustelle ne vaut fin que sans jour à venir.
-  const leser = useMemo(() => mieteEndeLeser(weeks, stammdaten, heute), [weeks, stammdaten, heute]);
+  const projekte = useProjekteFuerEnde();   // 14.11 · train 42 : AUS → null, rien n'est lu
+  const leser = useMemo(() => mieteEndeLeser(weeks, stammdaten, heute, projekte), [weeks, stammdaten, heute, projekte]);
   const endeVon = leser.ende;
   const baustellen = useMemo(() => aktiveBaustellenNamen(weeks), [weeks]);
   const [ansicht, setAnsicht] = useState(startAnsicht === "buchhaltung" ? "buchhaltung" : "uebersicht");

@@ -1001,9 +1001,13 @@ export function ocrLuecken(beleg) {
 /** Saldi par Mitarbeiter (dérivés des bewegungen — jamais stockés) +
  *  Freischaltung de l'Aufrechnung. Inclut chaque MA qui a une Anfrage,
  *  une bewegung ou un konto. */
-export function saldenListe({ anfragen, bewegungen, konten } = {}) {
+export function saldenListe({ anfragen, bewegungen, konten, mitarbeiter } = {}) {
   const namen = new Map();
   for (const a of anfragen || []) if (a.maId && a.name) namen.set(a.maId, a.name);
+  // BA-05 · INVARIANTS l.173 : les Stammdaten nomment d'abord ; un id qu'elles
+  // ne connaissent pas est un compte ORPHELIN (verwaist). Sans liste : on ne marque rien.
+  const sd = Array.isArray(mitarbeiter) && mitarbeiter.length ? new Map(mitarbeiter.filter((m) => m && m.id != null).map((m) => [String(m.id), m.name || ""])) : null;
+  if (sd) for (const [id, n] of sd) if (n) namen.set(id, n);
   const ids = new Set([
     ...(anfragen || []).map((a) => a.maId),
     ...(bewegungen || []).map((b) => b.maId),
@@ -1015,6 +1019,7 @@ export function saldenListe({ anfragen, bewegungen, konten } = {}) {
     return {
       maId,
       name: namen.get(maId) || maId,
+      verwaist: !!sd && !sd.has(String(maId)),
       saldo: betragVerborgen(bew) ? null : saldoAus(bew), verborgen: betragVerborgen(bew),
       aufrechnung: !!((konten || {})[maId] || {}).aufrechnungFreigeschaltet,
       bewegungen: bew,

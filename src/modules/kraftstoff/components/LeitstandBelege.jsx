@@ -7,7 +7,7 @@
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
 import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
 import { euro, tsLabel } from "../../../lib/format.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
@@ -412,9 +412,9 @@ const PHASEN_UI = [
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
 
-export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole }) {
+export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [] }) {
   const phasen = nachPhasen(lt.anfragen);
-  const salden = saldenListe(lt);
+  const salden = saldenListe((() => { try { return schalterAn("kraftstoff:konto_verwaist_1119") === true; } catch { return false; } })() ? { ...lt, mitarbeiter } : lt);   // BA-05 (clé kraftstoff:konto_verwaist_1119, AUS = sans Stammdaten, comme avant) · INVARIANTS l.173 : le nom vient des Stammdaten, l'orphelin est dit
   const [verlaufVon, setVerlaufVon] = useState(null);
   // BUGS-947 S147-3 : les deux commandes d argent de la section des SOLDES
   // (proposer une retenue sur salaire, ouvrir l Aufrechnung) n avaient ni
@@ -568,7 +568,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       <div className="sec-b">
       {salden.length ? salden.map((s) => (
         <div key={s.maId} className="kf-saldozeile" data-anker="kraftstoff.saldo">
-          <b className="kf-saldozeile-n">{s.name}</b>
+          <b className="kf-saldozeile-n">{s.name}</b>{s.verwaist && <span className="kf-chip orange" data-anker="kraftstoff.saldo.verwaist" title={tt("Diese Kennung steht nicht in den Stammdaten — Name und Benachrichtigungen fehlen.")}>⚠ {tt("nicht in den Stammdaten")}</span>}
           <b className={"kf-bew-b " + (s.verborgen ? "" : s.saldo < 0 ? "neg" : "pos")}>{s.verborgen ? tt("verborgen") : euro(s.saldo)}</b>
           <button className="linkbtn" onClick={() => setVerlaufVon(verlaufVon === s.maId ? null : s.maId)}>
             {tt("Verlauf")} ({s.bewegungen.length}) {verlaufVon === s.maId ? "▴" : "▾"}
