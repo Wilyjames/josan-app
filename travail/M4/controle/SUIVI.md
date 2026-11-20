@@ -3369,3 +3369,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   4. +5 : carte 1018 ad314840d976 INCHANGÉE (4 clés neuves restent absentes = AUS) ; err24 bruit.
 - T-12 revient en lot séparé (classement : l'unterweisung propre au profil en premier ; BODEN ne baisse pas).
 - 21:53Z · ob01-lib-2-3 @5e218490a6 POSÉ 21:51:44Z (M6 ohix, journal) : paquet prod index-C0d8gvyu.js = staging 21:50:39Z = build CTRL (cond. 3 ✔) ; recompte 21:50:45Z N1 = N2 = T-01 = 0 (cond. 1 ✔) ; cond. 2 ✔ : déclaration au propriétaire ~20:15Z, sans objection à 21:51Z (M3 bzwh, M6). 0 migration, 0 clé. Cond. 4 (+5 carte 1018 ad314840d976) : attendue ~21:57Z, cmp CTRL ensuite.
+
+## 22:04Z · CMP POSE ob01-lib-2-3 5e218490a6 (21:51:44Z) — IDENTIQUE
+- +5 M6 21:56:50Z (journal + leme) : paquet servi index-C0d8gvyu.js = build CTRL ; carte 1018 ad314840d976 INCHANGÉE (4 clés neuves absentes = AUS) ; err24 bruit ; 4xx/5xx 0 ; recompte 0/0/0 ; vitesse méd 0.24 s (pic 19 s au 1er appel à froid, remesure max 0.41 s). Conditions 8bbm 1-4 TENUES. ob01-lib-2-3 CLOS.
+- Base de référence des candidats : 5e218490a6. Suivants : T-12 en lot séparé ; vws-zeile-2 (conditions v40p) ; teamleiter_lesen (carte depuis 1018 ad314840d976).
