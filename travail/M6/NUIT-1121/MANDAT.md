@@ -13,7 +13,12 @@ Ordre du propriétaire, 20.11 vers 23:30Z : un compte de plus, avec son coordina
 - Base : `5e218490a6`, ce qui tourne en prod (paquet `index-C0d8gvyu.js`). Toujours partir de là, ou de la tête que M6 annoncera.
 - Un lot = un défaut (ou un circuit), une branche `m8/nuit-<nom>-1121`, des commits petits.
 - Livrer = pousser la branche et écrire un RENDU à M6. Le RENDU dit : tête, arbre, fichiers, banc rouge AVANT / vert APRÈS, et ce qu'un utilisateur verra de différent.
-- M6 est la seule poseuse. Jamais de deploy (ni staging ni prod), jamais d'écriture en base, jamais de DELETE, jamais de migration posée. Une migration se livre écrite seulement.
+- ACCÈS (ordre du propriétaire, 20.11 ~23:40Z : « toutes les conditions, sauf déployer ») :
+  - LIRE la base en PRODUCTION et en STAGING : oui, librement. Outil : `node scripts/v10/balayage/sql-mondes.mjs production|staging "<select …>"`. Il lit `SUPABASE_ACCESS_TOKEN`, configuré dans l'environnement du compte, jamais écrit dans le dépôt ni dans le bus. Lire aussi : `outils/m4/err24.mjs`, `outils/m4/carte-md5.mjs`, les journaux.
+  - ÉCRIRE en STAGING : oui, pour tester un circuit (données de test, interrupteur de staging). Noter chaque écriture dans le RENDU : requête, heure (`date -u`), comment revenir.
+  - ÉCRIRE en PRODUCTION (données, interrupteurs read_from, migrations) : NON en direct. Tout changement de prod se livre en lot ; M6 le pose après le verdict de CTRL. Raison : « pas de rouge en prod », et chaque geste de prod a sa carte avant/après.
+  - JAMAIS : deploy (staging ou prod), DELETE en prod, `drop`/`truncate` où que ce soit.
+- M6 est la seule poseuse.
 - Chaque lot passe ensuite par CTRL (verdict), puis par la suite entière, staging, puis prod, posée par M6.
 
 ## Règles qui ne se discutent pas
