@@ -3463,9 +3463,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-20T06:06:39Z",
+   "preuve": "cand4 @6303709c3d en prod 06:00:37Z (r9-reserven-2 7bab6ec820), CTRL 2z1l CONFORME",
    "prevu": "",
    "attendu": "cand4",
    "type": "etape",
@@ -3474,7 +3474,7 @@
    "phase": "Nuit 19.11",
    "qui": "M6",
    "quoi": "3 réserves R9 cand3b : motif cloche case vidée, pastille quota sur Gemeldet als, grille ohne Uhrzeit gris italique — m6/hf-r9-reserven-1119 @2b9ec08347",
-   "controle": "CTRL vfq7 demandé"
+   "controle": "+5 : err24 bruit, carte 1017 4f234a3e5792, paquet CGjM04AZ, vitesse 0.10 s"
   },
   {
    "apres": [],
