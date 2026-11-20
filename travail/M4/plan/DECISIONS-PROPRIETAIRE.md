@@ -1542,3 +1542,4 @@ Effet : HF2b (m6/hf2b-freigabe-nur-ueber-1120 @f4a468097a) :
 - la porte d'écriture sans base juge contre la semaine affichée ;
 - le Mitarbeiter ne lit plus les Freigaben.
 La Sperre (sperre_1119) a été retirée en prod à 16:14Z par un administrateur, depuis l'écran.
+- 20.11 ~22:15Z · PROPRIÉTAIRE : « Vas-y allume le chat Kraftstoff » → kraftstoff:chat_zuruecknehmen = an (prod), staging allumé 22:17:50Z, verdict CTRL j4yy CONFORME. Aucun effet visible tant qu'il n'y a pas de bouton ; le bouton « Zurücknehmen » est un lot à part.
