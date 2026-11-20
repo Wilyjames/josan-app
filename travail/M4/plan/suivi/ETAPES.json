@@ -3580,6 +3580,36 @@
    "qui": "M6",
    "quoi": "Rouge hérité abgerechnet-traegt : banc accepte auslChip(nmC,true) (HF Vertrag 1119)",
    "controle": "banc 6/6 + lauf4 ; CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF-DATUM-BANC-1120",
+   "phase": "cand5",
+   "qui": "M6",
+   "quoi": "Bombe de date t42-sql/hf-conf2-maid : semaine du banc relative (semaine prochaine)",
+   "controle": "banc 5/5 + lauf4 + t42-sql ; CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "P56-ZF06-AN",
+   "phase": "après cand4",
+   "qui": "M6 + M3",
+   "quoi": "zeitbefund:zf06_restrisiken AN (délai 24 h atteint 20.11 02:35Z)",
+   "controle": "lecture prod erreurs ZB 24 h = 0 et 3 clés 150400 AN ; R9 staging 390/1280 AN, AUS identique ; carte ; OUI M3"
   }
  ]
 }
