@@ -90,6 +90,21 @@ describe("HF2b · la porte ne juge que l'ajout réel", () => {
     const meins = JSON.parse(JSON.stringify(lu)); meins.blocks[0].titles[0] = "Andere Stadt";   // mon geste : un titre
     expect(await fehler(A.repo.writeWeekZusammengefuehrt(TAG, meins))).toBe(null);
   });
+  it("page SANS base de fusion (semaine affichée, jamais relue ici) : un geste sans heure sur une semaine déjà au-delà passe", async () => {
+    w.saeen("plan:week:" + TAG, packWeek(mitMittwoch(woche(P20))));   // 12 h / 10 h : déjà au-delà, enregistré
+    const A = await sitzung(karte());
+    A.D.kontingentDurchgehendMerken({ sd: SD(), weeks: [mitMittwoch(woche(P20))], dispo: true });   // App.jsx : la semaine de l'écran
+    const meins = mitMittwoch(woche(P20)); meins.blocks[0].titles[0] = "Andere Stadt";   // mon geste : un titre
+    expect(await fehler(A.repo.writeWeekZusammengefuehrt(TAG, meins))).toBe(null);
+    expect(await fehler(A.repo.writeWeek(TAG, meins))).toBe(null);
+  });
+  it("page SANS base de fusion : une vraie pose au-delà reste refusée (jugée contre la semaine de l'écran)", async () => {
+    w.saeen("plan:week:" + TAG, packWeek(woche(P20)));   // 8 h : libre
+    const A = await sitzung(karte());
+    A.D.kontingentDurchgehendMerken({ sd: SD(), weeks: [woche(P20)], dispo: true });
+    const r = await fehler(A.repo.writeWeek(TAG, mitMittwoch(woche(P20))));
+    expect(r).toMatch(/über dem Toleranzbereich 15 %/);
+  });
   it("une vraie pose au-delà reste refusée", async () => {
     w.saeen("plan:week:" + TAG, packWeek(woche(P20)));
     const A = await sitzung(karte());

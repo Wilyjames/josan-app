@@ -73,14 +73,14 @@ async function protokollStd(e) {
 }
 
 // ---------- Les Stammdaten et les semaines de l'écran (posées par App.jsx) ----------
-let sdAktuell = null;
+let sdAktuell = null; let wochenAktuell = new Map();
 const geladen = new Set();
 let pauseBis = 0;
 
 /** App.jsx, à chaque changement de `data` : retient les Stammdaten (la porte d'écriture n'en a pas
  *  d'autres) et, sous AN, relit une fois les Freigaben durables des semaines chargées. */
 export function kontingentDurchgehendMerken({ sd = null, weeks = null, dispo = true } = {}) {
-  sdAktuell = sd || null;
+  sdAktuell = sd || null; wochenAktuell = new Map((weeks || []).filter((w) => w && clean(w.tag)).map((w) => [clean(w.tag), w]));   // HF2b 20.11 : les semaines de l'écran, base de la porte quand la page n'en a pas
   if (!dispo || !kontingentDurchgehendAn()) return null;   // HF2b 20.11 : un Mitarbeiter ne lit pas les Freigaben (la RPC les réserve à la Disposition : 403)
   if (Date.now() < pauseBis) return null;
   const tags = [...new Set((weeks || []).map((w) => clean(w && w.tag)).filter((t) => t && !geladen.has(t)))];
@@ -201,7 +201,8 @@ export async function kontingentSchreibTor({ tag = null, alt = null, neu = null,
   const stamm = sd || sdAktuell;
   if (!stamm || !neu || !Array.isArray(neu.blocks)) return null;
   const woche = clean(neu.tag) || clean(tag) || montagVon(neu) || "";
-  const offen = kontingentUeberschreitungen({ alt, neu, sd: stamm, toleranz: kontingentToleranz(schalter), tt });
+  const basis = alt && Array.isArray(alt.blocks) ? alt : (wochenAktuell.get(woche) || null);   /* HF2b 20.11 (ordre du propriétaire) : SANS base de fusion, la porte jugeait chaque heure de la semaine comme neuve et refusait tout geste ; elle juge contre la semaine de l'écran (aucune relecture : le CAS du n°428 reste intact) — semaine inconnue de l'écran (copie, import vers une autre semaine) : tout est neuf, comme avant */
+  const offen = kontingentUeberschreitungen({ alt: basis, neu, sd: stamm, toleranz: kontingentToleranz(schalter), tt });
   if (!offen.length) return null;
   if (offen.some((o) => !kontingentFreigabe(o.maRef, woche))) {
     try { await kontingentFreigabenLaden([woche], { lesen }); } catch { /* lecture tombée : seules les Freigaben déjà lues valent */ }
