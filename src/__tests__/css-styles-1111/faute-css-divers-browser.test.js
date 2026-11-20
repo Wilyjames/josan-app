@@ -64,7 +64,19 @@ describe("FAUTE css-divers · contrastes (wa, finanzen)", () => {
   for (const theme of ["hell", "dunkel"]) {
     it(`wa (${theme}) : l'état « offen » d'un jour ≥ 4,5:1 (avant 2,76 clair / 3,70 sombre)`, async () => {
       const page = await schirm("dispo", "wa", 768, theme);
-      const k = await page.evaluate(() => [...document.querySelectorAll(".wax-tagst.st-offen")].map(window.__kontrast));
+      //  20.11 : depuis f886462110 (noms fictifs du monde de démo), la liste triée par nom ouvre sur la
+      //  personne « confirmée avant le changement du plan » : 8 jours bestätigt + 1 jour st-geaendert,
+      //  aucun st-offen. On prend donc, dans l'ordre de la liste, la première personne qui porte un jour
+      //  « offen » ; la mesure et le seuil ne changent pas.
+      const k = await page.evaluate(async () => {
+        const lesen = () => [...document.querySelectorAll(".wax-tagst.st-offen")].map(window.__kontrast);
+        let k = lesen();
+        for (const row of document.querySelectorAll(".wax-list .wax-row")) {
+          if (k.length) break;
+          row.click(); await new Promise((r) => setTimeout(r, 400)); k = lesen();
+        }
+        return k;
+      });
       expect(k.length, "jours « offen »").toBeGreaterThan(0);
       expect(min(k), "pire contraste de .wax-tagst.st-offen").toBeGreaterThanOrEqual(4.5);
       await page.context().close();
