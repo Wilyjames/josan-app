@@ -3380,3 +3380,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Carte CTRL K34-chat-zr = K33 (1018 ad314840d976, reconstruite à l'identique) + cette clé = 1019 dc9a961e06b7 = attendue M6. Staging 1005 → 1006 (seule cette clé) ; banc 11/11 (M6).
 - CONDITIONS : 1. inscrire l'ordre (verbatim, heure) dans DECISIONS-PROPRIETAIRE.md AVANT le geste ; 2. geste par poser.sh, seule cette clé ; 3. cmp CTRL après : carte 1019 dc9a961e06b7, sinon retour.
 - Note : la remarque K3 ⑤ (aucun retrait de message possible en prod tant que la clé est AUS) tombe côté porte, mais reste vraie à l'écran jusqu'au lot du bouton.
+
+## 22:35Z · CMP allumage kraftstoff:chat_zuruecknehmen (22:21:00Z) — IDENTIQUE
+- Ordre inscrit DECISIONS-PROPRIETAIRE l.1545, commit 6ac1801ead à 22:20:24Z, AVANT le geste (cond. 1 ✔). poser.sh, seule cette clé (cond. 2 ✔). Carte relevée 1019 dc9a961e06b7 = K34-chat-zr CTRL (cond. 3 ✔). err24 bruit. M3 kabv : hors paie, sans objet. CLOS.
+- CARTE PROD DE RÉFÉRENCE = 1019 dc9a961e06b7 (scratchpad/cartes/K34-chat-zr.json). Paquet C0d8gvyu inchangé.
