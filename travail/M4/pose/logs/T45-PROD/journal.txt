@@ -79,3 +79,4 @@ planung:vertrag_kontingent_sperre_1119 reste AUS : réserve CTRL e3cf (Verlauf d
 2026-11-20 06:59:27Z 6 ROUGES HÉRITÉS : lots banc seul gemeldet @646afbf307, postfach @55be741195, wa @265aab1685, chat @3ba300fdff → CTRL ; N-0 (d) ; hf10 + ERLAUBT → question M3.
 2026-11-20 07:17:18Z CONTRÔLE P54/Gutschrift : allumées 18.11 12:12:01Z/12:13:01Z (event_log 180752/180753), OUI M3 xzqt sous condition ; mois oct/nov : 0 écart jours, 0 écart Gutschrift ; effet de bord : 10 personnes reçoivent un droit annuel affiché (9×24 j, 1×12 j) via urlaub_saisie_fest=ein ; aucune clôture ni export. Correction de 5au6 (« hier soir » faux). Propriétaire informé.
 2026-11-20 07:18:57Z DÉCISION propriétaire : 24 j Vollzeit correct ; droit P54 validé.
+2026-11-20 07:21:14Z PROJEKTIERUNG : changement de décision du propriétaire (« tout ouvert et réglable ») relayé par M6.projektierung ; offen @20eb5ca57c + choix-doc @efb2c25136 → cand6, DEMANDE CTRL. 310db5d1d1 (docs) déjà en prod (cand4).
