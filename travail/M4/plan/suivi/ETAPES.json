@@ -3730,6 +3730,21 @@
    "qui": "M6",
    "quoi": "Hotfix Planung nach Vertrag @ff7f935a87 : écran Stammdaten, tolérance réglable, Freigabe durable, blocage sur toutes les écritures. Clé AUS.",
    "controle": "suite 8 morceaux + verdict CTRL gexv, staging, prod, clé AN"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF1-REPRISE-1120",
+   "phase": "hotfix",
+   "qui": "M6",
+   "quoi": "Hotfix 1 en pause (ordre propriétaire : hotfix 2 d abord). Reprise : (b) projektierung-offen + choix-doc + rouges sans vws-zeile, puis (a) vws-zeile-2 avec E2 régénéré (M3 hwmb, CTRL À REPRENDRE t36/E2).",
+   "controle": "suite + CTRL"
   }
  ]
 }
