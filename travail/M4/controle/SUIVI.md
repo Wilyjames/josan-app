@@ -3065,3 +3065,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Restent les tranches 4-8.
 
 ## 01:07Z · cand4 suite entière — 2e redémarrage du conteneur (~01:05Z), tranche 4 perdue ; reprise 4-8 par scratchpad/suite.sh (saute les tranches finies)
+
+## 01:09Z · 2 lots neufs sur cand4, code lu (verdict après la suite de l'essai cand5)
+- hf-einwort @4aee3ee0b7 : 1 ligne styles.js (.ze-durch-lesen overflow-wrap anywhere → break-word), 21440 lignes ; règle le rouge hérité v10.ein-wort. OUI M3 z9ey (condition R9 390/1280).
+- hf-entzogen-karte @6345b26513 : verlasseneZeile (lecture seule) + Plan.jsx (bstVon « entzogen », kartenStatus « nicht mehr eingeplant », 2 data-anker). AUS = rendu d'hier. ATTENTION : la clé planung:bestaetigte_schicht_schutz_1119 est DÉJÀ AN en prod (20:05Z) → le changement d'affichage est actif dès la pose, sans geste de clé. Il faut le dire au propriétaire / au R9 de cand5. Reste ouvert, hors lot : chemins d'écriture (PSA, Problem melden, Kann nicht, Unterwegs/Vor Ort) toujours offerts sur la ligne retirée.
+- Essai cand5 = cand4 + 108ed0915a + 166570ec30 + e0e5a5cf2b + 4aa3ff5e16 + 4aee3ee0b7 + 6345b26513.
