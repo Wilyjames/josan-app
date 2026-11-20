@@ -45,6 +45,11 @@ const ERLAUBT = {
   "src/lib/kopieTuer.js": [1, "contrôle de la colonne gemeldet elle-même, après abgerechnet (copie d'une cellule)"],
   "src/lib/lnwPlanEingaben.js": [1, AUTRE_SENS],
   "src/lib/nachweis.js": [4, AUTRE_SENS],
+  //  Entrée du 20.11 (hotfix 19.11, 8f5491bb67, planung:bestaetigte_schicht_schutz_1119) :
+  //  zellPerson (l.178) est effektiveZelle (woche.js) écrite sur deux lignes : `ab = clean(z.abgerechnet)`
+  //  à la ligne au-dessus, puis `ab ? abgerechnet : gemeldet`. Le repli APRÈS abgerechnet, la règle
+  //  même ; le détecteur, ligne à ligne, ne voit pas `abgerechnet` sur la ligne du repli.
+  "src/lib/planung/bestaetigteSchichtSchutz.js": [1, "zellPerson : le repli sur « gemeldet » APRÈS abgerechnet (ab ? … : …), la règle d'effektiveZelle — la personne effective d'une case pour la question de protection"],
   "src/lib/planung/wochenVorschlag.js": [2, AUTRE_SENS],
   "src/lib/woche.js": [1, "effektiveZelle : le repli APRÈS abgerechnet (la règle même)"],
   "src/modules/antraege/logic.js": [2, "Tausch (écriture de la colonne : vorher) ; checkinPlanName après abMaId/abgerechnet"],
