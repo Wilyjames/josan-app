@@ -3331,3 +3331,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 19:54Z · CMP POSE CSS 12edc8f7e8 (19:36:43Z) — IDENTIQUE
 - Journal T45-PROD l.106-107 + M6 833e : arbre 32e0b9df5da2 (= fdf99aa9d8 + CSS + registre liens), témoin staging 19:22:13Z même arbre ; paquet servi index-BOsV0KlQ.js = build CTRL i0gn ; +5 19:41:54Z carte 1018 ad314840d976 INCHANGÉE ; err24 bruit ; schicht-weg 0. Conditions i0gn remplies. CSS CLOS.
 - Base de référence des candidats : m6/hf-css-plan-veraltet-1120 @12edc8f7e8. Suivants : ob01-lib-2-3 (lauf4 entier sur sa tête + suite entière sur 12edc8f7e8, OUI M3), vws-zeile-2 (conditions v40p), teamleiter_lesen (carte depuis 1018 ad314840d976).
+
+## 20:13Z · ob01-lib-2-3 m6/ob01-lib-2-3-1120 @f07e6a4517 (arbre e2ea5e993dbb) — tranches 7-8 CTRL lancées, revue en cours
+- Demande M6 mjgm (base 12edc8f7e8). Lecture : 0 migration, 0 trailer, 0 clé refusée, aucun build-schalter / package / vite.config touché. Tranches 7-8 (morceaux, wt-k3, journaux scratchpad/ob3) lancées 20:11Z.
+- Clés neuves du lot ABSENTES de la carte prod 1018 ad314840d976 (donc AUS à la pose) : kraftstoff:chat_zuruecknehmen, kraftstoff:konto_verwaist_1119, material:miete_ende_projekt_abschluss, verwaltung:lesefehler_nicht_planbar. Carte inchangée attendue.
+- EFFETS À LA POSE SANS GESTE (clés déjà AN en prod, à déclarer au propriétaire avant pose) :
+  ① ST-14 leerstand:eine_regel = AN (moitié Statistik sammler.js déjà en prod) → Unterkunft › Übersicht : les lignes « Statistik ≠ Leerstand » disparaissent (leerstandStatistikAbweichung rend []). Cohérent avec la fiche (Statistik d'abord) ; aucun montant ne bouge.
+  ② G4 ui:bereich_pastille_ziel = AN → Material (MaterialModulKopf, QR-Zentrale) : la pastille et le clic suivent zahlReiter (premier onglet avec n>0). Écran → t36/bugs947/audit/design sont dans la suite entière.
+- Non gardés (corrections) : T-01 isoJahr unique (lnw/bedarfsprognose), F-PLAN-04 (année de l'annexe sur les 2 bornes), F-PLAN-05 (lnStand null si tous storniert ; null déjà rendu), T-07 kwGibtEs, T-12 titres des manuels en allemand.
