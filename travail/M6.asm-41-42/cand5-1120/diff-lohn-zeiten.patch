@@ -1,0 +1,207 @@
+diff --git a/src/lib/bedarfsprognose.js b/src/lib/bedarfsprognose.js
+index 638af68d5b..94260a738e 100644
+--- a/src/lib/bedarfsprognose.js
++++ b/src/lib/bedarfsprognose.js
+@@ -92,7 +92,7 @@
+ //  AUCUNE ÉCRITURE. « Une simulation ne modifie pas le réel » (§8). Ce fichier
+ //  est pur : pas de React, pas d'I/O, pas de `Date.now()` implicite.
+ // ============================================================
+-import { isoDay, dayDate, isoWeek, revDate } from "./dates.js";
++import { isoDay, dayDate, isoWeek, isoJahr, revDate } from "./dates.js";   // T-01 (suite) : l'année ISO vient de la même autorité que le numéro
+ import { weekEinsaetze, geplanteSchicht, zeileUnvollstaendig } from "./woche.js"; import { tagGeplant } from "./tagMarken.js"; import { statusWirkung } from "./lohn.js";
+ import { clean, namensSchluessel } from "./format.js";
+ import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
+@@ -173,13 +173,11 @@ function verfAmTag(verf, maId, iso) {
+ //  s'accorde avec `isoWeek` (meme regle que `lib/dokument/suche.js`). Le champ
+ //  `kw` rendu a l'ecran ne change pas : il porte toujours le numero nu.
+ // ------------------------------------------------------------
+-/** L'annee ISO d'un jour : celle de son jeudi. */
+-function isoJahr(d) {
+-  const t = new Date(d);
+-  t.setHours(0, 0, 0, 0);
+-  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+-  return t.getFullYear();
+-}
++//  T-01 (suite) · la copie privee est retiree : elle lisait l annee sur les
++//  champs LOCAUX quand `isoWeek`, juste a cote, lit le calendrier de Berlin.
++//  A l ouest de UTC la clef `2025-01` nommait la semaine de `2026-01`, et deux
++//  semaines distinctes se rangeaient sous la meme clef. C est la jumelle d
++//  `isoWeek` dans `dates.js` qui repond. Une regle, un fabricant.
+ /** `2026-52` — l'ordre lexicographique y est l'ordre du calendrier. */
+ const kwSchluessel = (d) => `${isoJahr(d)}-${String(isoWeek(d)).padStart(2, "0")}`;
+ 
+diff --git a/src/lib/checkliste.js b/src/lib/checkliste.js
+index 750d7c10d6..f1c26449ff 100644
+--- a/src/lib/checkliste.js
++++ b/src/lib/checkliste.js
+@@ -1047,7 +1047,11 @@ const personalAngabe = (fnMax) =>
+ /** L'état du LN sur les jours de la Checkliste — un ÉTAT, pas un numéro. */
+ function lnStand(ln) {
+   if (!ln || !ln.tage.length) return null;
+-  return ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${ln.tage.filter((t) => !t.storniert).length} Tagen)` : "vollständig";
++  // F-PLAN-05 · seuls les jours NON stornierts portent un LN. Tous stornierts,
++  // il n'y a aucun LN à attendre : l'état n'est pas « vollständig », il n'est pas.
++  const zuLiefern = ln.tage.filter((t) => !t.storniert).length;
++  if (!zuLiefern) return null;
++  return ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${zuLiefern} Tagen)` : "vollständig";
+ }
+ 
+ /** Section A. Ses huit lignes de contrôle existent TOUJOURS, son matériel est
+@@ -1267,7 +1271,9 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null, sa
+       `Die Vorlage hat eine SA-Zeile, der Zeitraum umfasst ${bund.wochen.length} Wochen — mehrere SA lösen einander ab.`));
+   }
+ 
+-  const jahre = new Set((personal.flatMap((p) => p.spannen)).map((x) => x.von.getFullYear()));
++  // F-PLAN-04 · une Spanne peut franchir le Nouvel An (30.12. → 02.01.) :
++  // l'année de l'annexe lit SES DEUX BORNES, sinon le 02.01.2027 se lit 2026.
++  const jahre = new Set((personal.flatMap((p) => p.spannen)).flatMap((x) => [x.von.getFullYear(), x.bis.getFullYear()]));
+   return {
+     vorlage: CHECKLISTE_VORLAGE,
+     vorlageVersion: CHECKLISTE_VORLAGE_VERSION,
+diff --git a/src/lib/dates.js b/src/lib/dates.js
+index ee01e2bc30..b3fdba0681 100644
+--- a/src/lib/dates.js
++++ b/src/lib/dates.js
+@@ -737,3 +737,19 @@ function minutenSeitBasisBerlin(b, t, m) {
+   if (!null0 || !ziel) return null;
+   return Math.round((ziel.getTime() - null0.getTime()) / 60000);
+ } export const MINUTEN_BERLIN = "lohn:minuten_seit_basis_berlin"; var DATES_SCHALTER = null; export function datesSchalterLeserSetzen(fn) { DATES_SCHALTER = typeof fn === "function" ? fn : null; } export function datesSchalterAn(name) { try { return !!DATES_SCHALTER && DATES_SCHALTER(name) === true; } catch { return false; } }   // audit-1111 lot 2 ⑦ : fiche docs/schalter/lohn-minuten-seit-basis-berlin.md
++
++// ------------------------------------------------------------
++//  T-07 (audit transverse 11.11) — COMBIEN DE SEMAINES PORTE UNE ANNÉE, ET
++//  CETTE KW EXISTE-T-ELLE ? La règle vivait dans `assistent/faktenraum.js`
++//  (S034-5) et `assistent/fachfragen.js` ne pouvait pas la lui demander :
++//  faktenraum importe fachfragen, l'inverse referme le cercle et le module
++//  casse au chargement. La règle descend donc ici, à côté d'`isoWeek` dont
++//  elle n'est qu'une lecture ; faktenraum la redonne sous ses propres noms,
++//  ses lecteurs ne changent pas. Écrite EN FIN DE MODULE : aucune ligne de
++//  `dates.js` ne se décale.
++// ------------------------------------------------------------
++/** 52 ou 53 : le numéro ISO du 28 décembre, qui est toujours dans la dernière
++ *  semaine de son année. */
++export const wochenImJahr=(jahr)=>isoWeek(new Date(jahr,11,28,12));
++/** La KW existe-t-elle dans cette année ? Sans année, on ne tranche pas. */
++export const kwGibtEs=(kw,jahr)=>!(kw==null||jahr==null)&&kw>=1&&kw<=wochenImJahr(jahr);
+diff --git a/src/lib/lnw.js b/src/lib/lnw.js
+index 296f719315..cb97778668 100644
+--- a/src/lib/lnw.js
++++ b/src/lib/lnw.js
+@@ -97,7 +97,7 @@
+ //  appelle la porte `lib/dokument/ablage.js`.
+ // ============================================================
+ import { lnZeitraumPerioden } from "./lnZeitraum.js"; // HOTFIX LN-ZEITRAUM 11.11
+-import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
++import { DAYS_S, isoDay, isoWeek, isoJahr, revDate } from "./dates.js";   // T-01 (suite) : l'année ISO vient de la même autorité que le numéro
+ // 30.09.2026 · P5 — DEUX IMPORTS MORTS, RETIRÉS. `parseHM` et `pauseMinFor`
+ // venaient de la version d'avant la réécriture : depuis, la pause est la
+ // règle de `lib/lnwMaterial.js#pauseMinuten` et l'heure celle d'`istEinsatz`.
+@@ -205,13 +205,13 @@ const alsDatum = (x) => revDate(x);
+ const tagePlus = (d, n) => { const t = new Date(d); t.setDate(t.getDate() + n); t.setHours(0, 0, 0, 0); return t; };
+ const spanneTage = (a, b) => Math.round((tagePlus(b, 0) - tagePlus(a, 0)) / 86400000) + 1;
+ 
+-/** L'année ISO d'une date : celle du JEUDI de sa semaine. Sans cette règle, le
+- *  31.12 tombe dans la semaine 1 de l'année suivante et l'étiquette ment. */
+-function isoJahr(d) {
+-  const t = tagePlus(d, 0);
+-  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+-  return t.getFullYear();
+-}
++//  T-01 (suite) · L'ANNÉE ISO SE LIT SUR LE MÊME CALENDRIER QUE LE NUMÉRO.
++//  Ce module avait sa copie privée d'`isoJahr`, écrite sur les champs LOCAUX,
++//  alors que son voisin `isoWeek` lit le calendrier de Berlin : à l'ouest de
++//  UTC, le lundi 29.12.2025 — KW 1 de 2026 — s'étiquetait 2025, et la pièce
++//  contractuelle portait une année que son propre numéro de semaine dément.
++//  La copie est retirée ; c'est la jumelle d'`isoWeek` dans `dates.js` qui
++//  répond. Une règle, un fabricant.
+ 
+ /** `TT.MM.JJJJ` — l'écriture allemande d'une pièce contractuelle. Fixe, et pas
+  *  celle de la locale : un justificatif signé ne change pas de format parce que
+diff --git a/src/lib/woche.js b/src/lib/woche.js
+index 08f9363475..7d7e1c1aa0 100644
+--- a/src/lib/woche.js
++++ b/src/lib/woche.js
+@@ -80,7 +80,28 @@ export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;einsatzWel
+ // son travail, sa PSA et sa responsabilité — sans lui redemander un mot.
+ export function schnappschuss(e,monday){const dd=monday?dayDate(monday,e.tag):null;
+   return{d:dd?isoDay(dd):"",u:e.uhrzeit||"",b:e.baustelle||"",t:e.tp||"",f:e.funktion||""};}
+-export const fingerprint=(snap)=>snap?`${snap.d}|${snap.u}|${snap.b}|${snap.t}|${snap.f||""}`:"";
++// F-PLAN-12 · les cinq champs étaient collés par un « | » BRUT. Une Baustelle
++// qui en porte un (« Strecke 6340 | km 12 ») décalait tout : la fonction se
++// comparait au Treffpunkt, et changer un homme de Sicherungsposten à
++// Bahnübergangsposten ne se voyait plus — sa confirmation restait acquise.
++// Le séparateur s'échappe donc, lui et la contre-oblique qui l'échappe.
++// Une empreinte dont aucun champ ne porte « | » ni « \ » s'écrit EXACTEMENT
++// comme avant : tout le parc déjà enregistré reste lisible tel quel.
++const fpEsc=(v)=>String(v??"").replace(/\\/g,"\\\\").replace(/\|/g,"\\|");
++/** Les champs d'une empreinte, « \| » et « \\ » rendus à leur caractère. */
++const fpTeile=(v)=>{const s=String(v??"");const out=[];let cur="";
++  for(let i=0;i<s.length;i++){const c=s[i];
++    if(c==="\\"&&i+1<s.length){cur+=s[++i];continue;}
++    if(c==="|"){out.push(cur);cur="";continue;}
++    cur+=c;}
++  out.push(cur);return out;};
++/** Une empreinte ÉCRITE AVANT l'échappement, dont un champ portait « | », se
++ *  relit en ancrant les positions sûres — date et heure par le début, fonction
++ *  et Treffpunkt par la fin — et en rendant le reste à la Baustelle. La
++ *  confirmation déjà donnée reste ainsi reconnue : on ne redemande pas un mot
++ *  à un homme parce que le format a changé sous lui. */
++const fpAltAnkern=(t)=>{if(t.length<=5)return t;const r=t.slice(2),f=r.pop(),tp=r.pop();return[t[0],t[1],r.join("|"),tp,f];};
++export const fingerprint=(snap)=>snap?[snap.d,snap.u,snap.b,snap.t,snap.f||""].map(fpEsc).join("|"):"";
+ 
+ // ---------- §3.4 : ce qui change VRAIMENT une Schicht ----------
+ // « Une correction administrative sans impact n'annule pas la confirmation. »
+@@ -106,7 +127,7 @@ export function normFeld(feld,wert){
+  *  se comparent sans la fonction : ce qui n'a jamais été enregistré ne peut
+  *  pas avoir changé. */
+ export function gleicherFingerprint(a,b){
+-  const A=String(a??"").split("|"),B=String(b??"").split("|");
++  const A=fpAltAnkern(fpTeile(a)),B=fpAltAnkern(fpTeile(b));
+   const gleich=(i,feld)=>normFeld(feld,A[i])===normFeld(feld,B[i]);
+   if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Proprietaire (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
+   if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
+@@ -1362,6 +1383,16 @@ export function nextShifts(data,name,now=new Date(),mitAbgesagten=false){
+     .filter(Boolean)
+     .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}
+ const abZeit=(u)=>{const m=/^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(clean(u));return m&&+m[1]<=24&&+(m[2]||0)<=59?`${m[1]}:${m[2]||"00"}`:null;};export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
++// F-PLAN-10 · RFC 5545 §3.3.11 : dans une valeur TEXT (SUMMARY, DESCRIPTION,
++// LOCATION), la contre-oblique, le point-virgule et la virgule s'échappent, et
++// un saut de ligne s'écrit « \n ». Sans cela un Hinweis multi-ligne écrivait
++// « END:VEVENT / BEGIN:VEVENT » dans le calendrier du salarié : un faux
++// rendez-vous posé par un texte de la Dispo. Les CR/LF réels partent en « \n ».
++export const icsText=(v)=>String(v??"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r\n|[\r\n]/g,"\\n");
++// F-PLAN-10 · DTSTAMP est un UTC-DATE-TIME (RFC 5545 §3.8.7.2) : il se termine
++// par Z. DTSTART/DTEND restent en heure locale flottante — l'Einsatz a lieu à
++// 07:00 sur place, quel que soit le fuseau du téléphone.
++export function icsStampUTC(d){const p=n=>String(n).padStart(2,"0");return`${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}Z`;}
+ export function buildICS(name,data,hinweise){
+   const items=nextShifts(data,name,new Date(0),true),uidVon=(e)=>{const D=(((data.weeks[e.wi]||{}).blocks||[])[e.block]||{}).days;return sidFuer(D&&D[e.tag]&&D[e.tag].sid,e.weekTag,e.block,e.tag);};   // revue 11.11 (P001-4) : UID = sid de la Schicht (stable), les stornierte y sont, en CANCELLED sous leur UID
+   // l-woche 6 (11.11.2026) : le même homme sur deux lignes du même Kasten le même jour = deux événements, deux UID (RFC 5545 : un UID = un événement). La 1re garde l'UID de la sid ; les suivantes prennent « -p<ligne> », stable tant que la ligne reste.
+@@ -1382,7 +1413,7 @@ export function buildICS(name,data,hinweise){
+     const faellt=niemandVorOrt(e.status);
+     if(faellt){
+       const grund=(e.wirk&&e.wirk.label)||e.status||"Ausfall";
+-      ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidEins.get(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
++      ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidEins.get(e)}@josan\r\nDTSTAMP:${icsStampUTC(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${icsText(e.baustelle)}\r\nDESCRIPTION:${icsText(grund)} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
+       return;}
+     // 21.10.2026, Wortlaut 552 : le calendrier est le troisième document que
+     // le salarié reçoit de son app. Ansprechpartner, client et Hinweis de la
+@@ -1392,8 +1423,8 @@ export function buildICS(name,data,hinweise){
+     const desc=[`Funktion: ${e.funktion}`,e.tp?`Treffpunkt: ${e.tp}`:"",voll&&e.ap?`Ansprechpartner: ${e.ap}`:"",
+       voll?`Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`:"",voll&&hw?`HINWEIS: ${hw}`:"","",
+       "PSA:",...psaFor(data.stammdaten,e.funktion).map(x=>"• "+x),"","SICHERHEIT:",...safeFor(data.stammdaten,e.funktion).slice(0,4).map(x=>"• "+x)]
+-      .filter(Boolean).join("\\n");
+-    ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidEins.get(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;
++      .filter(Boolean).map(icsText).join("\\n");
++    ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidEins.get(e)}@josan\r\nDTSTAMP:${icsStampUTC(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${icsText(e.baustelle)} (${icsText(e.funktion)})\r\nLOCATION:${icsText((e.tp||e.baustelle).replace(/[,;]/g," "))}\r\nDESCRIPTION:${desc}\r\n`;
+     ics+="BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 3 Tagen\r\nTRIGGER:-P3D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht MORGEN — PSA bereitlegen\r\nTRIGGER:-P1D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 2 Stunden\r\nTRIGGER:-PT2H\r\nEND:VALARM\r\nEND:VEVENT\r\n";});
+   return ics+"END:VCALENDAR\r\n";}
+ // l-woche 2c (11.11.2026, verdict A.chef-train train 31) : le fichier « Wecker laden » porte UN événement par Schicht —
+@@ -1401,7 +1432,7 @@ export function buildICS(name,data,hinweise){
+ // entrent plus ; elles vivent ici, dans un fichier à part (« Kalender bereinigen »), qu'un écran peut offrir une fois.
+ export function buildICSAltBereinigung(name,data){
+   const items=nextShifts(data,name,new Date(0),true);let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
+-  items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});
++  items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStampUTC(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});
+   return ics+"END:VCALENDAR\r\n";}
+ 
+ // ------------------------------------------------------------
