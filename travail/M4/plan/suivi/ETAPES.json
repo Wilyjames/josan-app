@@ -3640,6 +3640,21 @@
    "qui": "M6",
    "quoi": "sim5-x04 ⑦ suit la fenêtre réelle du voisin (corps de delB)",
    "controle": "15/15 + famille + lauf4 ; CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF-ENTZOGEN-KARTE-2-1120",
+   "phase": "cand5",
+   "qui": "M6 (agent)",
+   "quoi": "Ligne verlassen : masquer PSA/Problem/Kann nicht/Unterwegs/Vor Ort et ne pas compter en en-tête (AN ; affichage seul)",
+   "controle": "banc rouge→vert ; AUS identique ; CTRL ; R9"
   }
  ]
 }
