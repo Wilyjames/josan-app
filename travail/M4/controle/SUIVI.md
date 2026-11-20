@@ -3258,3 +3258,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 13:43Z · n486 joué seul par M6 dans un clone d'app (wt-hf3d @26bb5efc74) : 9/9 verts (log hotfix3-el-1120-final/n486-seul.log). Rouge CTRL = environnement, confirmé.
 - 13:44Z · Retour arrière HF3 (RETOUR-hf3.sql, 68 l.) lu : garde vollzugriff seule rétablie, projection planKontingentH retirée, plan_kontingent rechte '{}' oeffnet false ; 0 DELETE/DROP. OK.
 - 13:44Z · CARTE d'allumage projektierung:abschnitt1_offen=an (ordre propriétaire, verdict HF1b 9pui) : depuis 1018 ffd2882e2376 → 1019 clés, md5 cdee01b39b38 (K32-hf1b-abschnitt1.json ; seule différence = cette clé ; projektierung:modul déjà an, donc la clé agit dès l'allumage).
+- 13:48Z · CMP allumage projektierung:abschnitt1_offen=an (prod 13:47:41Z, après +5 HF3 vert 13:47:12Z) : carte relevée 1019 md5 cdee01b39b38 = attendue K32 → IDENTIQUE. CARTE PROD DE RÉFÉRENCE = 1019 cdee01b39b38. +5 de la clé attendu ~13:53Z.
