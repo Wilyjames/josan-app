@@ -3104,3 +3104,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 04:36Z · relève
 - cand4 tranche 4 en morceaux : m1-m3 (420 fichiers) 0 rouge ; m4 en cours.
 - Lot hf-rouge-stamm @a96cae9952 (voie A M3) : lu. Montage = carte du démarrage (readFromKarte, konfigWarten) ; clic = umschalten (relecture fraîche, état frais ≠ affiché → rien d'écrit) ; an=null → aucune écriture. App.jsx l.6019 = même ligne, mêmes 1014 signes RÉORDONNÉS (Wochenkontingent devant ArbZG) → règle hotfix-arbzg-1113 ④. Visible GF dès la pose (kontingent AN) : au R9 cand5 (M6 l'a dit au propriétaire). Ajouté à l'essai cand5 (wt-c5, 10 lots).
+
+## 04:49Z · cand4 tranche 4 FINIE en morceaux (1111 fichiers) : 0 rouge neuf ; 4e redémarrage ~04:47Z, tranche 8 relancée en morceaux
+- Seul rouge : lauf4/modelle-im-journal (2/7 ; « le commit Wortlaut 548 doit se trouver au journal ») — lit git log ; même compte sur f406d4fdea ; mon clone est peu profond → environnement.
