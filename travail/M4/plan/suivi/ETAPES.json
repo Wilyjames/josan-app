@@ -3733,9 +3733,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-20T14:17:08Z",
+   "preuve": "HF1b ed0cd269d9 dans 26bb5efc74, prod 13:41:40Z ; clé projektierung:abschnitt1_offen AN 13:47:41Z, carte 1019 cdee01b39b38 ; +5 13:52Z vert",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3744,7 +3744,37 @@
    "phase": "hotfix",
    "qui": "M6",
    "quoi": "Hotfix 1 en pause (ordre propriétaire : hotfix 2 d abord). Reprise : (b) projektierung-offen + choix-doc + rouges sans vws-zeile, puis (a) vws-zeile-2 avec E2 régénéré (M3 hwmb, CTRL À REPRENDRE t36/E2).",
-   "controle": "suite + CTRL"
+   "controle": "CTRL 9pui CONFORME, wbmp IDENTIQUE"
+  },
+  {
+   "apres": [],
+   "etat": "FAIT",
+   "heure": "2026-11-20T14:17:08Z",
+   "preuve": "migration 130000 prod 13:40:19Z ; 26bb5efc74 index-CajCMXs7.js prod 13:41:40Z ; +5 13:47:12Z vert ; RETOUR-hf3.sql prêt",
+   "prevu": "",
+   "attendu": "prod + clé",
+   "type": "etape",
+   "note": "",
+   "id": "HF3-EL-1120",
+   "phase": "hotfix",
+   "qui": "M6",
+   "quoi": "HF3 : Einsatzleitung pilote Planung nach Vertrag de A à Z (ordre écrit propriétaire ~12:40Z ; précision 13:50Z : pas de vollzugriff). Migration 20261120130000 + écran.",
+   "controle": "CTRL 02xh POSE CONFORME (exception propriétaire)"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "OUI M3 + CTRL",
+   "type": "etape",
+   "note": "",
+   "id": "HF3B-1120",
+   "phase": "hotfix",
+   "qui": "M6",
+   "quoi": "HF3b : rouge ext15 rejouierbar (tranche 4) — planKontingentH même règle bureau/chantier, migration 20261120150000 ; candidat m6/hf3b-cand1-1120 @cc926873a5. OUI M3 (04vw) puis verdict CTRL (lxtc), staging, prod (migration seule).",
+   "controle": "CTRL"
   }
  ]
 }
