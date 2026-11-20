@@ -171,11 +171,12 @@ function vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon, ohneV
     artArbeitsstelle: v("feste Arbeitsstelle"),
     // Sans valeurs de la maison (ohneVorgaben) : la durée du plan d'origine telle quelle (aucun jour ajouté), les Beschäftigte à saisir.
     dauer: ohneVorgaben ? (ik.datum && ak.datum ? s(`${ik.datum} / ${ik.uhrzeit || "00:00"} Uhr - ${ak.datum} / ${ak.uhrzeit || "23:59"} Uhr`) : e()) : dauer ? v(dauer) : e(),
-    beschaeftigte: ohneVorgaben ? e() : v("6"),
+    // Le plan d'origine porte ses Beschäftigte (1.5.1) : pris tels quels ; absents du document, le champ reste à saisir.
+    beschaeftigte: ohneVorgaben ? (sauber(erstes.beschaeftigte) ? s(erstes.beschaeftigte) : e()) : v("6"),
     breiteLinksGleis: v("Entfällt"), breiteLinksM: v("0,00"),
     arbeitsgleis: s(fa ? fa.kurz : ""),
     breiteRechtsGleis: s(agl ? gleisKurz(agl.name) : ""), breiteRechtsM: v("2,50"),
-    raeumzeit: v("gesperrt"), ausdehnung: v("Nein"),
+    raeumzeit: ohneVorgaben && sauber(erstes.raeumzeitText) ? s(erstes.raeumzeitText) : v("gesperrt"), ausdehnung: v("Nein"),
     mitWarnanlage: v(NZ), ohneWarnanlage: v(NZ), entfaltung: v(NZ), seitenlaeufer: v(NZ),
     zugang: v(FA1_ZUGANG),
     weitere: s(kopf.nummer || ""),

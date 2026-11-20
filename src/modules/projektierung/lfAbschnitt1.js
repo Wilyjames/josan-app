@@ -127,7 +127,8 @@ function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, fi
     // Le nom seul de la maison (ce que l'app tient) devient la ligne complète de ses plans ; une autre firme reste telle quelle.
     unternehmen: v(!sauber(firma) || sauber(firma) === FIRMA_VORGABE ? LF1_UNTERNEHMEN : sauber(firma)),
     email: sauber(akteurEmail) ? { wert: sauber(akteurEmail), herkunft: "konto" } : e(),
-    arbeiten: ohneVorgaben ? e() : v(LF1_ARBEITEN),
+    // Le document chargé est une Betra de Langsamfahrstelle : le travail du plan en découle, il n'est pas à retaper.
+    arbeiten: v(LF1_ARBEITEN),
     ort: bahnhof ? b("Bahnhof") : e(),
     nebenDemGleis: v("Nein"),
     // « SEF / Bf Einsiedlerhof » : comme les plans de la maison, avec le code Ril 100 quand la Betra le porte.

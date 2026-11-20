@@ -104,31 +104,39 @@ describe("sans valeurs de la maison : le document ou l'usager (20.11.2026, « c'
     // Sans heure au document : les dates seules, aucune heure inventée.
     expect(w(lfAbschnitt1(BETRA, {}, { ohneVorgaben: true }), "dauer")).toBe("22.02.2027 - 01.03.2027");
   });
-  it("Lf : 1.2, Beschäftigte, Arbeitsbreite et la longueur de chaque point restent VIDES et sont réclamés", () => {
+  it("Lf : Beschäftigte, Arbeitsbreite et la longueur de chaque point restent VIDES et sont réclamés", () => {
     const a1 = lfAbschnitt1(MIT_ZEIT, {}, { ohneVorgaben: true });
-    for (const id of ["arbeiten", "beschaeftigte", "breiteLinksM", "breiteRechtsM"]) { expect(w(a1, id), id).toBe(""); expect(h(a1, id), id).toBe("eingabe"); }
+    expect(w(a1, "arbeiten")).toBe("Auf-, Abbau und Wartung Lf-Signale");
+    for (const id of ["beschaeftigte", "breiteLinksM", "breiteRechtsM"]) { expect(w(a1, id), id).toBe(""); expect(h(a1, id), id).toBe("eingabe"); }
     expect(a1.punkte.map((p) => p.laengeM)).toEqual(["", "", ""]);
     expect(a1.punkte.map((p) => p.km)).toEqual(["4,300", "5,300", "6,120"]);
-    expect(a1.offen).toEqual(expect.arrayContaining(["arbeiten", "beschaeftigte", "breiteLinksM", "breiteRechtsM", "punkte"]));
+    expect(a1.offen).toEqual(expect.arrayContaining(["beschaeftigte", "breiteLinksM", "breiteRechtsM", "punkte"]));
     // Ce que l'usager tape tient.
     let e = lfAbschnitt1Setzen({}, "arbeiten", "Auf- und Abbau Lf-Signale", "").eingaben;
     e = lfAbschnitt1Setzen(e, "beschaeftigte", "2", "").eingaben;
     const b = lfAbschnitt1(MIT_ZEIT, e, { ohneVorgaben: true });
     expect([w(b, "arbeiten"), w(b, "beschaeftigte")]).toEqual(["Auf- und Abbau Lf-Signale", "2"]);
-    expect(b.offen).not.toContain("arbeiten");
+    expect(b.offen).not.toContain("beschaeftigte");
   });
   it("Lf : sans l'option, les valeurs de la maison d'avant (un jour de chaque côté, 10 m, 3, 1,50)", () => {
     const a1 = lfAbschnitt1(MIT_ZEIT);
     expect(w(a1, "dauer")).toBe("21.02.2027 / 00:00 Uhr - 02.03.2027 / 00:00 Uhr, zu jeder Zeit im angegebenen Zeitraum");
     expect([w(a1, "beschaeftigte"), w(a1, "breiteLinksM"), a1.punkte[0].laengeM, w(a1, "arbeiten")]).toEqual(["3", "1,50", "10", "Auf-, Abbau und Wartung Lf-Signale"]);
   });
-  it("FA : la durée du plan d'origine telle quelle (aucun jour ajouté), Beschäftigte vide, la voie de la FA vient du plan", () => {
+  it("FA : la durée du plan d'origine telle quelle (aucun jour ajouté), Beschäftigte et Räumzeit du plan, la voie de la FA vient du plan", () => {
     const f = faFall();
     const a1 = faAbschnitt1(f.modell, f.plan, {}, { ohneVorgaben: true });
     expect(w(a1, "dauer")).toBe("19.10.2026 / 00:00 Uhr - 12.12.2026 / 23:59 Uhr");
     expect(h(a1, "dauer")).toBe("sipla");
+    // Le plan d'origine ne porte pas de Beschäftigte : le champ reste vide et réclamé.
     expect([w(a1, "beschaeftigte"), h(a1, "beschaeftigte")]).toEqual(["", "eingabe"]);
     expect(a1.offen).toContain("beschaeftigte");
+    // Il les porte (1.5.1), avec sa Räumzeit : pris du document, automatiquement.
+    const m2 = { ...f.modell, abschnitte1: [{ ...f.modell.abschnitte1[0], beschaeftigte: "4", raeumzeitText: "25 s" }] };
+    const a2 = faAbschnitt1(m2, f.plan, {}, { ohneVorgaben: true });
+    expect([w(a2, "beschaeftigte"), h(a2, "beschaeftigte"), w(a2, "raeumzeit"), h(a2, "raeumzeit")]).toEqual(["4", "sipla", "25 s", "sipla"]);
+    expect(a2.offen).not.toContain("beschaeftigte");
+    expect(w(faAbschnitt1(m2, f.plan), "raeumzeit")).toBe("gesperrt");
     expect([w(a1, "arbeitsgleis"), h(a1, "arbeitsgleis")]).toEqual(["Gleis 101", "sipla"]);
     // Sans l'option : + 5 jours et 6, comme avant.
     const alt = faAbschnitt1(f.modell, f.plan);
@@ -137,7 +145,6 @@ describe("sans valeurs de la maison : le document ou l'usager (20.11.2026, « c'
   it("à l'écran, clé allumée : les champs sans valeur sont vides et dits « bitte eintragen »", () => {
     _readFromFuerBank(AN);
     const html = lfHtml();
-    expect(html).toMatch(/data-anker="projektierung-lf1-zeile-arbeiten"[^>]*data-leer="ja"/);
     expect(html).toMatch(/data-anker="projektierung-lf1-zeile-beschaeftigte"[^>]*data-leer="ja"/);
     expect(html).toMatch(/Angaben fehlen noch/);
   });
