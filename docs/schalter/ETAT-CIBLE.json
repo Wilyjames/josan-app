@@ -1695,6 +1695,16 @@
    "fiche": "docs/schalter/lohn-zb-team-nur-sakra-1119.md",
    "migration": "20261119130000_zb_team_nur_sakra_schalter.sql",
    "bemerkung": "19.11 (M6, hotfix confidentialité) : interrupteur de RETOUR. Absente (null) = filtre Sakra actif (vue équipe réservée aux Sakra 150/175), état voulu en prod et staging. La valeur exacte « aus » rouvre l'ancienne vue d'équipe ; toute autre valeur = fermé."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:vertrag_kontingent_durchgehend_1120",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/planung-vertrag-kontingent-durchgehend-1120.md",
+   "migration": "20261120094200_hf_vertrag_kontingent_durchgehend.sql",
+   "bemerkung": "20.11 (M6, hotfix Planung nach Vertrag) : les 4 RPC (réglages, Freigabe, retrait, lecture) restent muettes tant que la clé n'est pas « an ». AUS (absente) = l'écran et la pastille d'hier. Sous AN, vertrag_kontingent_regelung_setzen écrit read_from planung:vertrag_kontingent_sperre_1119 et planung:vertrag_kontingent_toleranz_1120 depuis l'écran (admin + GF), avec trace au Verlauf (réserve de gouvernance CTRL v8dz)."
   }
  ]
 }
