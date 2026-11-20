@@ -3327,3 +3327,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 12edc8f7e8 = dee8693585 + LIENS-LAUF-4.json régénéré (liens.mjs ; docs seul ; 0 trailer). CTRL sur 12edc8f7e8 : lauf4/ + 29 bancs lisant le registre des liens : 258/259, seul modelle-im-journal (clone CTRL peu profond, connu) ; liens ⑦ VERT. Build CTRL = index-BOsV0KlQ.js (inchangé).
 - Suite entière 8/8 + piège (sur 1143530ac5b8, valable : seul le registre diffère) : 0 autre défaut (f1 ⑥ charge, gardes, n486 env).
 - Conditions : témoin staging même arbre = index-BOsV0KlQ.js ; paquet prod = BOsV0KlQ sinon STOP ; +5 carte 1018 ad314840d976 INCHANGÉE (rendu seul, aucune clé). Ordre propriétaire 14:35Z « corrige ce css ».
+
+## 19:54Z · CMP POSE CSS 12edc8f7e8 (19:36:43Z) — IDENTIQUE
+- Journal T45-PROD l.106-107 + M6 833e : arbre 32e0b9df5da2 (= fdf99aa9d8 + CSS + registre liens), témoin staging 19:22:13Z même arbre ; paquet servi index-BOsV0KlQ.js = build CTRL i0gn ; +5 19:41:54Z carte 1018 ad314840d976 INCHANGÉE ; err24 bruit ; schicht-weg 0. Conditions i0gn remplies. CSS CLOS.
+- Base de référence des candidats : m6/hf-css-plan-veraltet-1120 @12edc8f7e8. Suivants : ob01-lib-2-3 (lauf4 entier sur sa tête + suite entière sur 12edc8f7e8, OUI M3), vws-zeile-2 (conditions v40p), teamleiter_lesen (carte depuis 1018 ad314840d976).
