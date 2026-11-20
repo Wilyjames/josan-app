@@ -385,7 +385,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
   const bisMin = /^(\d{1,2}):(\d{2})$/.exec(String(e.bis || "")), vonMin = /^(\d{1,2}):(\d{2})$/.exec(String(e.von || ""));
   const jetzt = new Date(), jetztM = jetzt.getHours() * 60 + jetzt.getMinutes();
   const heuteVorbei = !bisMin || (vonMin && +bisMin[1] * 60 + +bisMin[2] <= +vonMin[1] * 60 + +vonMin[2]) ? !bisMin : +bisMin[1] * 60 + +bisMin[2] <= jetztM;
-  const lnZeile = !storno && !abw && (vorbei || (heute && heuteVorbei)) && geplanteSchicht(e) && (!sak || sakraBinIch(sak, { eins: all, block: e.block, tag: d }, name, k.me && k.me.id));
+  const lnZeile = !storno && !abw && (vorbei || (heute && heuteVorbei)) && geplanteSchicht(e) && (!sak || sakraBinIch(sak, { eins: all, block: e.block, tag: d }, name, k.me && k.me.id)) && bst.st !== "entzogen";   // HF 20.11 (M3) : ligne « verlassen » (AN) — pas de ligne LN, comme « Nach der Schicht » (heure du retrait inconnue)
   const istRec = ist[e.id];
   const fz = m.fahrzeug || {};
   return (
@@ -699,7 +699,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             )}
           </div>
         )}
-        {dd && dd <= new Date() && e.wirk.zaehlt && (
+        {weg && dd && dd <= new Date() && e.wirk.zaehlt ? <div className="mx-sd-sec mx-q-ws-leer" data-anker="ma-plan.entzogen-nach">{tt("Diese Schicht ist nicht mehr eingeplant. Wenn du trotzdem gearbeitet hast, melde deine Zeiten bitte der Disposition.")}</div> : null}{dd && dd <= new Date() && e.wirk.zaehlt && !weg && (   /* HF 20.11 (M3, règle 3) : sur la ligne « verlassen » (AN), l'heure du retrait n'est pas connue de façon sûre côté client → ni Ist ni LN, la phrase à la place */
           <div className="mx-sd-sec" data-testid="mc-ln-ist">
             <h4>{UHR}{tt("Nach der Schicht")}</h4>
             <div className="mx-sd-r">
