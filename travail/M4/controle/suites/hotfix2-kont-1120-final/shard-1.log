@@ -1,4 +1,4 @@
-95a938d1e1dbb077c052db89965c3ed4cbe9a333
+602e91bc75b1cd88723153070e94faa1d723b8b4
 
  RUN  v4.1.11 /home/user/wt-hf2
 
@@ -286,50 +286,12 @@
 R35 Tür-Parität master : 9 Zeile, 0 Part, 0 verweigert/leer
 R35 Tür-Parität lohn : 8 Zeile, 0 Part, 1 verweigert/leer
 R35 Tür-Parität mitarbeiter : 0 Zeile, 3 Part, 6 verweigert/leer
-KV state:notifv2 schreibungen=3 version=8 bytes=2 geaendert=Fri Nov 20 2026 11:19:24 GMT+0100 (Central European Standard Time)
-KV state:notifstatus schreibungen=0 version=2 bytes=2 geaendert=Fri Nov 20 2026 11:19:24 GMT+0100 (Central European Standard Time)
+KV state:notifv2 schreibungen=3 version=8 bytes=2 geaendert=Fri Nov 20 2026 12:09:42 GMT+0100 (Central European Standard Time)
+KV state:notifstatus schreibungen=0 version=2 bytes=2 geaendert=Fri Nov 20 2026 12:09:42 GMT+0100 (Central European Standard Time)
 SUMME schalter_notifications=tables schalter_kv=aus kv_schreibungen_notifv2=3 kv_schreibungen_notifstatus=0 kv_kollisionen=0 tabelle_neu=1
-stderr | src/modules/phasec/__tests__/f1-der-knopf-hing-an-keinem-draht.test.js > CHAÎNE · le geste passe la porte, et l'écran se relit > ⑥ un double clic n'ouvre qu'un dossier ; un clic de plus retrouve le dossier et le dit
-[verlauf] la porte du journal manque — l'entrée part au KV TypeError: Cannot read properties of null (reading 'rpc')
-    at tabelleAnhaengen (/home/user/wt-hf2/src/lib/verlaufTabelle.js:141:42)
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at /home/user/wt-hf2/src/lib/verlauf.js:457:7
 
-stderr | src/modules/phasec/__tests__/f1-der-knopf-hing-an-keinem-draht.test.js > CHAÎNE · le geste passe la porte, et l'écran se relit > ⑥ un double clic n'ouvre qu'un dossier ; un clic de plus retrouve le dossier et le dit
-[verlauf] la porte du journal manque — l'entrée part au KV TypeError: Cannot read properties of null (reading 'rpc')
-    at tabelleAnhaengen (/home/user/wt-hf2/src/lib/verlaufTabelle.js:141:42)
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at /home/user/wt-hf2/src/lib/verlauf.js:457:7
+ Test Files  1106 passed | 6 skipped (1112)
+      Tests  9508 passed | 3 expected fail | 72 skipped (9583)
+   Start at  12:00:10
+   Duration  1218.45s (transform 90.67s, setup 621.61s, import 474.02s, tests 2561.93s, environment 134ms)
 
- ❯ |baenke| src/modules/phasec/__tests__/f1-der-knopf-hing-an-keinem-draht.test.js (7 tests | 1 failed) 1719ms
-     × ⑥ un double clic n'ouvre qu'un dossier ; un clic de plus retrouve le dossier et le dit 686ms
-
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  |baenke| src/modules/phasec/__tests__/f1-der-knopf-hing-an-keinem-draht.test.js > CHAÎNE · le geste passe la porte, et l'écran se relit > ⑥ un double clic n'ouvre qu'un dossier ; un clic de plus retrouve le dossier et le dit
-AssertionError: expected false to be true // Object.is equality
-
-- Expected
-+ Received
-
-- true
-+ false
-
- ❯ src/modules/phasec/__tests__/f1-der-knopf-hing-an-keinem-draht.test.js:242:63
-    240|     props.onAkteAnlegen(props.gruppe);
-    241|     props.onAkteAnlegen(props.gruppe);
-    242|     expect(await warteBis(() => toast.mock.calls.length > 1)).toBe(tru…
-       |                                                               ^
-    243|     await pause(30);
-    244|     // 30.09.2026 · P5 (clause 235) — LA CHECKLISTE NAÎT AVEC LE DOSSI…
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
-
-
- Test Files  1 failed | 1105 passed | 6 skipped (1112)
-      Tests  1 failed | 9507 passed | 3 expected fail | 72 skipped (9583)
-   Start at  11:10:58
-   Duration  992.74s (transform 75.92s, setup 503.17s, import 382.85s, tests 2227.41s, environment 96ms)
-
-
-# M6 : 1 rouge = phasec f1 ⑥ (charge ; 0,2 s seul sur candidat ET prod) — question eb7r à CTRL
