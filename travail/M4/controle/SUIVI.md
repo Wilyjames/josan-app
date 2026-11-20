@@ -3108,3 +3108,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 04:49Z · cand4 tranche 4 FINIE en morceaux (1111 fichiers) : 0 rouge neuf ; 4e redémarrage ~04:47Z, tranche 8 relancée en morceaux
 - Seul rouge : lauf4/modelle-im-journal (2/7 ; « le commit Wortlaut 548 doit se trouver au journal ») — lit git log ; même compte sur f406d4fdea ; mon clone est peu profond → environnement.
 - 05:07Z · tranche 8 : m1-m5 faits ; seul rouge preuves-1111/p016-postfach-start-kw ③ (attend '16.11-22.11.26', reçoit '23.11-29.11.26' : date) — même compte sur f406d4fdea → hérité (famille de parcours-016 ③).
+
+## 05:16Z · VERDICT POSE cand4 asm/hf-1119-cand4 @6303709c3d — CONFORME
+- Contenu : f406d4fdea + projektierung-choix-doc 310db5d1d1 (docs) + hf-r9-reserven-2 7bab6ec820 (CONFORME 22:32Z) + chaîne (docs/ seuls). Aucune migration. Code seul, clés inchangées.
+- Refusion --no-ff : tree 0a0985587c = ae8b0b5ec4. kontrollen --pruefen exit 0. Build CTRL index-CGjM04AZ.js = staging 23:14Z. App 22520, styles 21440, roles 1901. 0 clé refusée (lignes + messages), 0 trailer.
+- SUITE VITEST ENTIÈRE (règle n°7), 8 tranches (4 et 8 en morceaux de 140 après 4 redémarrages) : 8886 fichiers, 0 ROUGE NEUF. Chaque rouge relancé seul sur cand4 ET sur f406d4fdea : même compte, même assertion.
+- Hérités prod (rouges sur f406d4fdea) : v10.ein-wort (lot einwort), abgerechnet-traegt (lot abgerechnet-banc), t42-sql/hf-conf2-maid date (lot datum-banc), sim5-x04 ⑦ (lot sim5x04), stamm GF≤3 + hotfix-arbzg-1113 ④ (lot stamm), m2-reste-1112/k436 ②, parcours-016/postfach-start-kw ③ + preuves-1111/p016 ③ (date), lohn2-nachweis-schirm N-0, css-styles-1111/faute-css-divers-browser (wa « offen »), hf10-plan-senden-letzter-versand, hotfix-1115/s4-chat-fragments ④ — SANS lot pour les 6 derniers.
+- Environnement : verw-c-sondes (d), n486 ⑨ (hooksPath), lauf4/modelle-im-journal (clone peu profond), parcours-015 (garde env → lanceur-sur.sh 37/37), phasec/f1 ⑥ (charge, 7/7 seul).
+- R9 staging 23:30Z : 3 PASS. Carte attendue K30 1017 4f234a3e5792 TENUE (aucun geste de clé). Après pose : cmp carte prod = 4f234a3e5792.
