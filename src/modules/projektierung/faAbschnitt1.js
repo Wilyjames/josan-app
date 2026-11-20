@@ -142,7 +142,7 @@ export function faGleise(modell, plan) {
 }
 
 /** Ce que le plan d'origine propose, champ par champ. */
-function vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon } = {}) {
+function vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon, ohneVorgaben = false } = {}) {
   const kopf = (modell && modell.kopf) || {};
   const a1 = (modell && modell.abschnitte1) || [];
   const erstes = a1[0] || {};
@@ -169,8 +169,9 @@ function vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon } = {}
     gleis: s(erstes.gleis || (agl ? gleisKurz(agl.name) : "")),
     kmVon: s(km3(von)), kmBis: s(km3(bis)),
     artArbeitsstelle: v("feste Arbeitsstelle"),
-    dauer: dauer ? v(dauer) : e(),
-    beschaeftigte: v("6"),
+    // Sans valeurs de la maison (ohneVorgaben) : la durée du plan d'origine telle quelle (aucun jour ajouté), les Beschäftigte à saisir.
+    dauer: ohneVorgaben ? (ik.datum && ak.datum ? s(`${ik.datum} / ${ik.uhrzeit || "00:00"} Uhr - ${ak.datum} / ${ak.uhrzeit || "23:59"} Uhr`) : e()) : dauer ? v(dauer) : e(),
+    beschaeftigte: ohneVorgaben ? e() : v("6"),
     breiteLinksGleis: v("Entfällt"), breiteLinksM: v("0,00"),
     arbeitsgleis: s(fa ? fa.kurz : ""),
     breiteRechtsGleis: s(agl ? gleisKurz(agl.name) : ""), breiteRechtsM: v("2,50"),
@@ -194,13 +195,13 @@ function vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon } = {}
  * @param {{gleis?:string, akteurName?:string, akteurEmail?:string, akteurTelefon?:string}} [wahl]  le nom et l'adresse du compte connecté, le téléphone retenu
  * @returns {{noetig:boolean, gleise:Array, gleis:string|null, nummer:string, felder:Array, offen:string[], geaendert:number}}
  */
-export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName, akteurEmail, akteurTelefon, mitDatum = false, heute = null } = {}) {
+export function faAbschnitt1(modell, plan, eingaben = {}, { gleis, akteurName, akteurEmail, akteurTelefon, mitDatum = false, heute = null, ohneVorgaben = false } = {}) {
   const gleise = faGleise(modell, plan);
   const nummer = sauber(modell && modell.kopf && modell.kopf.nummer);
   if (!gleise.length) return { noetig: false, gleise, gleis: null, nummer, felder: [], offen: [], geaendert: 0, unterschrift: null };
   const fa = gleise.find((g) => g.gleis === gleis) || gleise[0];
   const eigen = (eingaben && typeof eingaben === "object" && eingaben[fa.gleis] && typeof eingaben[fa.gleis] === "object") ? eingaben[fa.gleis] : {};
-  const vor = vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon });
+  const vor = vorschlaege(modell, fa, { akteurName, akteurEmail, akteurTelefon, ohneVorgaben });
   // Clé projektierung:abschnitt1_unterschrift : la ligne « Datum » se saisit (sinon : la date de la signature, comme avant).
   if (mitDatum) vor.datum = datumZeile(faAbschnitt1Unterschrift(eingaben), heute);
   const felder = (mitDatum ? FA1_FELDER_MIT_DATUM : FA1_FELDER).map((f) => {

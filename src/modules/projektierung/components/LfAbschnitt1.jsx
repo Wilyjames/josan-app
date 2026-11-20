@@ -83,7 +83,7 @@ function Punkte({ a1, offen, gesperrt, onPunkte }) {
         {offen && <div className="pj-fa1-gesten">
           <button type="button" className="pj-knopf wahl" data-anker="projektierung-lf1-punkt-neu" disabled={gesperrt || zeilen.length >= LF1_PUNKTE_MAX}
             title={gesperrt ? grundFestText() : zeilen.length >= LF1_PUNKTE_MAX ? tt("Mehr Punkte passen nicht in einen Abschnitt 1.") : ""}
-            onClick={() => onPunkte([...zeilen, { km: "", laengeM: LF1_PUNKT_LAENGE_M, dauerMin: LF1_PUNKT_DAUER_MIN, weg: LF1_WEG }])}>{tt("Punkt hinzufügen")}</button>
+            onClick={() => onPunkte([...zeilen, { km: "", laengeM: abschnitt1OffenAn() ? "" : LF1_PUNKT_LAENGE_M, dauerMin: LF1_PUNKT_DAUER_MIN, weg: LF1_WEG }])}>{tt("Punkt hinzufügen")}</button>
           {a1.punkteHerkunft === "eigen" && a1.signale > 0 && <button type="button" className="pj-knopf wahl" data-anker="projektierung-lf1-punkte-betra" disabled={gesperrt} title={gesperrt ? grundFestText() : ""} onClick={() => onPunkte(null)}>{tt("Punkte aus der Betra wiederherstellen")}</button>}
         </div>}
       </div>
@@ -109,7 +109,7 @@ export function LfAbschnitt1Formular({ betra, eingaben, onEingaben, nurLesen, he
   const merken = faTelefonMerkenAn();
   const [gemerktStand, setGemerktStand] = useState(0);
   const telefon = useMemo(() => (merken && gemerktStand >= 0 ? telefonGemerkt(email) : ""), [merken, email, gemerktStand]);
-  const a1 = useMemo(() => lfAbschnitt1(betra || null, eingaben || {}, { akteurName, akteurEmail: email, akteurTelefon: telefon, firma, heute: heute || berlinTag(new Date()) }), [betra, eingaben, akteurName, email, telefon, firma, heute]);
+  const a1 = useMemo(() => lfAbschnitt1(betra || null, eingaben || {}, { akteurName, akteurEmail: email, akteurTelefon: telefon, firma, heute: heute || berlinTag(new Date()), ohneVorgaben: abschnitt1OffenAn() }), [betra, eingaben, akteurName, email, telefon, firma, heute]);
   const fest = Boolean(nurLesen) || typeof onEingaben !== "function";
   const grundFest = tt("Ein archiviertes Dossier wird nicht mehr geändert.");
 

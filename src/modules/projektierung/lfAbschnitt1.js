@@ -56,7 +56,11 @@ export function lfZeitraum(betra) {
   const la = (betra && Array.isArray(betra.langsamfahrstellen) ? betra.langsamfahrstellen : []).filter((l) => l && l.vonDatum && l.bisDatum);
   const von = la.length ? la.map((l) => l.vonDatum).sort()[0] : (betra && betra.gueltigVon) || null;
   const bis = la.length ? la.map((l) => l.bisDatum).sort().slice(-1)[0] : (betra && betra.gueltigBis) || null;
-  return von && bis && von <= bis ? { von, bis } : null;
+  if (!(von && bis && von <= bis)) return null;
+  // Les heures du début et de la fin, quand le document les donne (la plus tôt du premier jour, la plus tard du dernier).
+  const vonZeit = la.length ? la.filter((l) => l.vonDatum === von && l.vonZeit).map((l) => l.vonZeit).sort()[0] || null : (betra && betra.gueltigVonZeit) || null;
+  const bisZeit = la.length ? la.filter((l) => l.bisDatum === bis && l.bisZeit).map((l) => l.bisZeit).sort().slice(-1)[0] || null : (betra && betra.gueltigBisZeit) || null;
+  return { von, bis, vonZeit, bisZeit };
 }
 
 /** Les voies que la Betra nomme pour ses Langsamfahrstellen (« Gleis 1 », « Gleis 2 »), sans doublon. */
@@ -75,11 +79,11 @@ function bahnhofVon(betra) {
 }
 
 /** Les points proposés : un par emplacement de signal. */
-export function lfPunkteVorschlag(betra) {
+export function lfPunkteVorschlag(betra, { ohneVorgaben = false } = {}) {
   const punkte = lfSignalPunkte(betra);
   const rand = punkte.length >= 3;
   return punkte.map((p, i) => ({
-    km: km3(p.km), laengeM: LF1_PUNKT_LAENGE_M,
+    km: km3(p.km), laengeM: ohneVorgaben ? "" : LF1_PUNKT_LAENGE_M,
     dauerMin: rand && (i === 0 || i === punkte.length - 1) ? LF1_PUNKT_DAUER_RAND_MIN : LF1_PUNKT_DAUER_MIN,
     weg: LF1_WEG, signale: p.signale.join(", "),
   }));
@@ -95,11 +99,17 @@ function punkteGespeichert(eingaben) {
 const kmZahl = (t) => { const n = Number(String(t || "").replace(",", ".")); return String(t || "").trim() !== "" && Number.isFinite(n) ? n : null; };
 
 /** Ce que la Betra propose, champ par champ. */
-function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, firma } = {}) {
+function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, firma, ohneVorgaben = false } = {}) {
   const b = (wert) => ({ wert: sauber(wert), herkunft: "betra" });
   const v = (wert) => ({ wert, herkunft: "vorgabe" });
   const e = (wert = "") => ({ wert: sauber(wert), herkunft: "eingabe" });
   const zeit = lfZeitraum(betra);
+  // Sans valeurs de la maison (ohneVorgaben) : la période EXACTE du document, avec ses heures ; rien n'est ajouté.
+  const uhr = (z) => (z ? ` um ${z}` : "");
+  const genau = !ohneVorgaben ? null : !zeit ? { von: "", bis: "", dauer: "" } : {
+    von: `${deTag(zeit.von)}${uhr(zeit.vonZeit)}`, bis: `${deTag(zeit.bis)}${uhr(zeit.bisZeit)}`,
+    dauer: `${deTag(zeit.von)}${zeit.vonZeit ? ` / ${zeit.vonZeit} Uhr` : ""} - ${deTag(zeit.bis)}${zeit.bisZeit ? ` / ${zeit.bisZeit} Uhr` : ""}`,
+  };
   const anfang = zeit ? datumPlusTage(deTag(zeit.von), -LF1_RAND_TAGE) : "";
   const ende = zeit ? datumPlusTage(deTag(zeit.bis), LF1_RAND_TAGE) : "";
   const kms = punkte.map((p) => kmZahl(p.km)).filter((x) => x != null);
@@ -112,12 +122,12 @@ function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, fi
   const ortFb = fb ? sauber([fb.strecke, fb.verortung].filter(Boolean).join(" ")) : "";
   const weitereFb = fb && fb.antrag ? `Formbogen 819.1305, Betra-Antrags-Nr. ${fb.antrag}` : "";
   return {
-    inKraft: anfang ? v(`${anfang} um 00:00`) : e(), ausserKraft: ende ? v(`${ende} um 00:00`) : e(),
+    inKraft: genau ? (genau.von ? b(genau.von) : e()) : anfang ? v(`${anfang} um 00:00`) : e(), ausserKraft: genau ? (genau.bis ? b(genau.bis) : e()) : ende ? v(`${ende} um 00:00`) : e(),
     betra: nummer ? b(nummer) : e(),
     // Le nom seul de la maison (ce que l'app tient) devient la ligne complète de ses plans ; une autre firme reste telle quelle.
     unternehmen: v(!sauber(firma) || sauber(firma) === FIRMA_VORGABE ? LF1_UNTERNEHMEN : sauber(firma)),
     email: sauber(akteurEmail) ? { wert: sauber(akteurEmail), herkunft: "konto" } : e(),
-    arbeiten: v(LF1_ARBEITEN),
+    arbeiten: ohneVorgaben ? e() : v(LF1_ARBEITEN),
     ort: bahnhof ? b("Bahnhof") : e(),
     nebenDemGleis: v("Nein"),
     // « SEF / Bf Einsiedlerhof » : comme les plans de la maison, avec le code Ril 100 quand la Betra le porte.
@@ -125,13 +135,13 @@ function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, fi
     gleis: gleise.length ? b(gleise.join(", ")) : e(),
     kmVon: kms.length ? b(km3(Math.min(...kms))) : e(), kmBis: kms.length ? b(km3(Math.max(...kms))) : e(),
     artArbeitsstelle: v(LF1_ART),
-    dauer: anfang && ende ? v(`${anfang} / 00:00 Uhr - ${ende} / 00:00 Uhr, ${LF1_ZEITRAUM}`) : e(),
-    beschaeftigte: v("3"),
+    dauer: genau ? (genau.dauer ? b(genau.dauer) : e()) : anfang && ende ? v(`${anfang} / 00:00 Uhr - ${ende} / 00:00 Uhr, ${LF1_ZEITRAUM}`) : e(),
+    beschaeftigte: ohneVorgaben ? e() : v("3"),
     // Deux voies (une Langsamfahrstelle par sens) : les signaux se posent sur l'une et l'autre, tour à tour.
-    breiteLinksGleis: zwei ? v("Feldseite") : e(), breiteLinksM: v("1,50"),
+    breiteLinksGleis: zwei ? v("Feldseite") : e(), breiteLinksM: ohneVorgaben ? e() : v("1,50"),
     arbeitsgleis: zwei ? b(`${gleise[0]} & ${gleise[1]} im Wechsel`) : gleise.length === 1 ? b(gleise[0]) : e(),
     // Une seule voie : en pleine voie, la Feldseite est à droite (plans de la maison) ; dans une gare, les deux voisins se saisissent.
-    breiteRechtsGleis: zwei ? b(`${gleise[1]} & ${gleise[0]} im Wechsel`) : bahnhof ? e() : v("Feldseite"), breiteRechtsM: v("1,50"),
+    breiteRechtsGleis: zwei ? b(`${gleise[1]} & ${gleise[0]} im Wechsel`) : bahnhof ? e() : v("Feldseite"), breiteRechtsM: ohneVorgaben ? e() : v("1,50"),
     raeumzeit: v("gesperrt"), ausdehnung: v("Nein"),
     mitWarnanlage: v(NZ), ohneWarnanlage: v(NZ), entfaltung: v(NZ), seitenlaeufer: v(NZ),
     zugang: v(FA1_ZUGANG),
@@ -151,11 +161,11 @@ function vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, fi
  * @param {{akteurName?:string, akteurEmail?:string, akteurTelefon?:string, firma?:string, heute?:string}} [wahl]  `firma` : le nom de la maison tel que l'app le tient ; `heute` (AAAA-MM-JJ) : la date proposée
  * @returns {{noetig:boolean, art:"lf", nummer:string, felder:Array, punkte:Array, punkteHerkunft:string, signale:number, offen:string[], geaendert:number, unterschrift:object|null}}
  */
-export function lfAbschnitt1(betra, eingaben = {}, { akteurName, akteurEmail, akteurTelefon, firma, heute = null } = {}) {
-  const vorschlag = lfPunkteVorschlag(betra);
+export function lfAbschnitt1(betra, eingaben = {}, { akteurName, akteurEmail, akteurTelefon, firma, heute = null, ohneVorgaben = false } = {}) {
+  const vorschlag = lfPunkteVorschlag(betra, { ohneVorgaben });
   const gespeichert = punkteGespeichert(eingaben);
   const punkte = gespeichert || vorschlag.map((p) => ({ km: p.km, laengeM: p.laengeM, dauerMin: p.dauerMin, weg: p.weg }));
-  const vor = vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, firma });
+  const vor = vorschlaege(betra, punkte, { akteurName, akteurEmail, akteurTelefon, firma, ohneVorgaben });
   const werte = eingaben && eingaben.werte && typeof eingaben.werte === "object" ? eingaben.werte : {};
   vor.datum = datumZeile(faAbschnitt1Unterschrift(eingaben), heute);
   const felder = FA1_FELDER_MIT_DATUM.map((f) => {
@@ -165,7 +175,8 @@ export function lfAbschnitt1(betra, eingaben = {}, { akteurName, akteurEmail, ak
     return { ...f, ...(LF1_TITEL[f.id] ? { titel: LF1_TITEL[f.id] } : {}), wert, vorschlag: v.wert, herkunft: hat && werte[f.id] !== v.wert ? "eigen" : v.herkunft };
   });
   const offen = felder.filter((f) => !f.frei && !sauber(f.wert)).map((f) => f.id);
-  if (!punkte.length) offen.push("punkte");
+  // Sans valeurs de la maison, la longueur de chaque point se saisit : un point sans longueur manque encore.
+  if (!punkte.length || (ohneVorgaben && punkte.some((p) => !sauber(p.laengeM)))) offen.push("punkte");
   return {
     noetig: true, art: "lf", nummer: sauber(betra && betra.nummer), felder,
     punkte: punkte.map((p, i) => ({ ...p, signale: gespeichert ? "" : (vorschlag[i] && vorschlag[i].signale) || "" })),

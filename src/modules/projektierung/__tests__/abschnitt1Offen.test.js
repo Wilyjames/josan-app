@@ -90,3 +90,55 @@ describe("FA : tout est ouvert", () => {
     expect(a1.geaendert).toBe(3);
   });
 });
+
+describe("sans valeurs de la maison : le document ou l'usager (20.11.2026, « c'est l'usager qui doit mettre ça, ou bien ça doit être pris du document »)", () => {
+  const w = (a1, id) => a1.felder.find((f) => f.id === id).wert;
+  const h = (a1, id) => a1.felder.find((f) => f.id === id).herkunft;
+  const MIT_ZEIT = { ...BETRA, langsamfahrstellen: [{ ...BETRA.langsamfahrstellen[0], vonZeit: "23:00", bisZeit: "05:00" }] };
+  it("Lf : la durée est la période EXACTE du document, avec ses heures ; 1.7 reste le numéro de la Betra", () => {
+    const a1 = lfAbschnitt1(MIT_ZEIT, {}, { ohneVorgaben: true });
+    expect([w(a1, "inKraft"), w(a1, "ausserKraft")]).toEqual(["22.02.2027 um 23:00", "01.03.2027 um 05:00"]);
+    expect(w(a1, "dauer")).toBe("22.02.2027 / 23:00 Uhr - 01.03.2027 / 05:00 Uhr");
+    expect([h(a1, "inKraft"), h(a1, "dauer"), h(a1, "weitere")]).toEqual(["betra", "betra", "betra"]);
+    expect(w(a1, "weitere")).toBe("Q12 3456 27");
+    // Sans heure au document : les dates seules, aucune heure inventée.
+    expect(w(lfAbschnitt1(BETRA, {}, { ohneVorgaben: true }), "dauer")).toBe("22.02.2027 - 01.03.2027");
+  });
+  it("Lf : 1.2, Beschäftigte, Arbeitsbreite et la longueur de chaque point restent VIDES et sont réclamés", () => {
+    const a1 = lfAbschnitt1(MIT_ZEIT, {}, { ohneVorgaben: true });
+    for (const id of ["arbeiten", "beschaeftigte", "breiteLinksM", "breiteRechtsM"]) { expect(w(a1, id), id).toBe(""); expect(h(a1, id), id).toBe("eingabe"); }
+    expect(a1.punkte.map((p) => p.laengeM)).toEqual(["", "", ""]);
+    expect(a1.punkte.map((p) => p.km)).toEqual(["4,300", "5,300", "6,120"]);
+    expect(a1.offen).toEqual(expect.arrayContaining(["arbeiten", "beschaeftigte", "breiteLinksM", "breiteRechtsM", "punkte"]));
+    // Ce que l'usager tape tient.
+    let e = lfAbschnitt1Setzen({}, "arbeiten", "Auf- und Abbau Lf-Signale", "").eingaben;
+    e = lfAbschnitt1Setzen(e, "beschaeftigte", "2", "").eingaben;
+    const b = lfAbschnitt1(MIT_ZEIT, e, { ohneVorgaben: true });
+    expect([w(b, "arbeiten"), w(b, "beschaeftigte")]).toEqual(["Auf- und Abbau Lf-Signale", "2"]);
+    expect(b.offen).not.toContain("arbeiten");
+  });
+  it("Lf : sans l'option, les valeurs de la maison d'avant (un jour de chaque côté, 10 m, 3, 1,50)", () => {
+    const a1 = lfAbschnitt1(MIT_ZEIT);
+    expect(w(a1, "dauer")).toBe("21.02.2027 / 00:00 Uhr - 02.03.2027 / 00:00 Uhr, zu jeder Zeit im angegebenen Zeitraum");
+    expect([w(a1, "beschaeftigte"), w(a1, "breiteLinksM"), a1.punkte[0].laengeM, w(a1, "arbeiten")]).toEqual(["3", "1,50", "10", "Auf-, Abbau und Wartung Lf-Signale"]);
+  });
+  it("FA : la durée du plan d'origine telle quelle (aucun jour ajouté), Beschäftigte vide, la voie de la FA vient du plan", () => {
+    const f = faFall();
+    const a1 = faAbschnitt1(f.modell, f.plan, {}, { ohneVorgaben: true });
+    expect(w(a1, "dauer")).toBe("19.10.2026 / 00:00 Uhr - 12.12.2026 / 23:59 Uhr");
+    expect(h(a1, "dauer")).toBe("sipla");
+    expect([w(a1, "beschaeftigte"), h(a1, "beschaeftigte")]).toEqual(["", "eingabe"]);
+    expect(a1.offen).toContain("beschaeftigte");
+    expect([w(a1, "arbeitsgleis"), h(a1, "arbeitsgleis")]).toEqual(["Gleis 101", "sipla"]);
+    // Sans l'option : + 5 jours et 6, comme avant.
+    const alt = faAbschnitt1(f.modell, f.plan);
+    expect([w(alt, "dauer"), w(alt, "beschaeftigte")]).toEqual(["19.10.2026 / 00:00 Uhr - 17.12.2026 / 23:59 Uhr", "6"]);
+  });
+  it("à l'écran, clé allumée : les champs sans valeur sont vides et dits « bitte eintragen »", () => {
+    _readFromFuerBank(AN);
+    const html = lfHtml();
+    expect(html).toMatch(/data-anker="projektierung-lf1-zeile-arbeiten"[^>]*data-leer="ja"/);
+    expect(html).toMatch(/data-anker="projektierung-lf1-zeile-beschaeftigte"[^>]*data-leer="ja"/);
+    expect(html).toMatch(/Angaben fehlen noch/);
+  });
+});

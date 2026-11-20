@@ -146,7 +146,7 @@ export default function FaAbschnitt1({ plan, modell, optionen, setzen, heute, ak
   const telefon = useMemo(() => (merken && gemerktStand >= 0 ? telefonGemerkt(email) : ""), [merken, email, gemerktStand]);
   // Clé projektierung:abschnitt1_unterschrift : nom, téléphone, e-mail et date se tapent directement ; la date va au PDF.
   const unterschriftZeilen = abschnitt1UnterschriftAn();
-  const a1 = useMemo(() => faAbschnitt1(modell || null, plan || null, eingaben, { gleis, akteurName, akteurEmail: email, akteurTelefon: telefon, ...(unterschriftZeilen ? { mitDatum: true, heute: heute || berlinTag(new Date()) } : {}) }), [modell, plan, eingaben, gleis, akteurName, email, telefon, unterschriftZeilen, heute]);
+  const a1 = useMemo(() => faAbschnitt1(modell || null, plan || null, eingaben, { gleis, akteurName, akteurEmail: email, akteurTelefon: telefon, ...(unterschriftZeilen ? { mitDatum: true, heute: heute || berlinTag(new Date()) } : {}), ohneVorgaben: abschnitt1OffenAn() }), [modell, plan, eingaben, gleis, akteurName, email, telefon, unterschriftZeilen, heute]);
   const fest = Boolean(nurLesen) || typeof setzen !== "function";
 
   if (!a1.noetig) {
