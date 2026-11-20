@@ -3137,3 +3137,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - OUI ÉCRIT M3 : inbox/M6.ctrl/20261118T115643Z-M3-M6_ctrl-hb5w (11:56Z) : « OUI ÉCRIT … À UNE CONDITION … personne TEILZEIT sans arbeitstage … Si c'est IDENTIQUE, posez sans me redemander ». Journal UR : Teilzeit 393f7efa… IDENTIQUE A/B/C avant pose ; COMPTAGE avant = après e705d813fa4e, err24 0.
 - P12 lohn:abrechnungen_gruppen : C3-05, carte 945/947, 18.11 ~07:1xZ, cmp CTRL IDENTIQUE 07:13Z ; OUI paie qgy1 (C01–C07, M5, repris par M3 hb5w).
 - Points 2 (comptes AN/AUS sur le mois ouvert) et 3 (mois clos/exporté depuis 18.11 12:12Z) : lecture prod = M6 ; CTRL n'a pas d'accès prod.
+
+## 07:19Z · VERDICTS lots banc seul (rouges hérités, xcr9/ba3h), chacun 1 commit sur 6303709c3d, 1 fichier de banc, 0 ligne d'app
+- hf-rouge-gemeldet @646afbf307 : CONFORME. ERLAUBT + bestaetigteSchichtSchutz.js compte EXACT 1 (deep equal : une 2e lecture rougit), motif zellPerson, commentaire l.178 (condition M3 nkhu). 2/2 sur la tête ; rouge sur 6303709c3d/f406d4fdea.
+- hf-rouge-postfach @55be741195 : CONFORME. Horloge figée (Date seule) au 11.11 09:00Z le temps de demoData() puis rendue. 6/6 ; rouges sur la base.
+- hf-rouge-wa @265aab1685 : CONFORME. Le banc clique jusqu'à la 1re personne qui a un jour « offen » ; seuil 4,5:1 et mesure inchangés ; contre-épreuve M6 #c8c8c8 → 1,46 rouge. 6/6 ; rouge sur la base.
+- hf-rouge-chat @3ba300fdff : CONFORME. Date figée au jetzt du banc, afterEach rend l'horloge. 5/5 ; rouge sur la base.
+- hf-rouge-hf10 @e8f2f65460 : CONFORME côté CTRL (toBe(157) exact, regex au seul title P39 ; 6/6, rouge sur la base). Condition (a) M3 NON remplie à la lettre : PlanSendenKnopf.jsx 3c28a937c7 → 6303709c3d = P38 b768e5fc08 + P39 908662f371 (+51/−11, 117→157) + 2 lignes Projektierung a7b0198ea8 (339c45475d, en prod) modifiées sur place (import PlanSendenSipla, <PlanSendenSipla/> collé au span). Aucune autre ligne. → À M3 de dire si ces 2 lignes passent sa condition « rien d'autre ».
+- lohn2-nachweis N-0 : classe (d) confirmée chez moi : la réf origin/coord/train-ecrans-5 est ABSENTE de mon clone.
+- Ces 5 lots entrent dans cand5 ; ils passeront la suite entière de la tête cand5.
+- Essai cand5 : tâche de fond tuée à 2 h (07:2xZ), relancée (reprise par morceau). Rouges à ce jour : parcours-015 (env), leser-anker-poser ⑬ (chaîne), modelle-im-journal (clone peu profond). 0 rouge de lot.
