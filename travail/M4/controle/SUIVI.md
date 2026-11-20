@@ -3063,3 +3063,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - abgerechnet-traegt-die-zahlen-09-10 (auslChip(nmC) attendu dans App.jsx) : 1/6 rouge sur cand4 ET sur f406d4fdea → HÉRITÉ PROD (2e rouge hérité, après v10.ein-wort).
 - parcours-015-1111 (garde-p015, tl-abwesenheiten-schirm, tl-antraege-schirm) : refus de la garde, car le conteneur a des VITE_SUPABASE_* ; relancés sous scripts/profils-1111/lanceur-sur.sh (lu avant) : 5 fichiers, 37/37, tentatives sortantes 0.
 - Restent les tranches 4-8.
+
+## 01:07Z · cand4 suite entière — 2e redémarrage du conteneur (~01:05Z), tranche 4 perdue ; reprise 4-8 par scratchpad/suite.sh (saute les tranches finies)
