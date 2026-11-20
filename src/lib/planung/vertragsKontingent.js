@@ -33,12 +33,16 @@
 //  `setP`). La porte d'écriture de la semaine (data/repositories/planung.js)
 //  et le serveur ne le jugent pas. Le déblocage vit dans la page (comme
 //  `arbzgAusnahmeVormerken`) et laisse sa trace au Verlauf.
+//  20.11 · sous read_from["planung:vertrag_kontingent_durchgehend_1120"] = "an"
+//  (AUS par défaut), ces limites tombent : tolérance réglable, porte d'écriture
+//  de la semaine et déblocage durable — src/lib/planung/kontingentDurchgehend.js,
+//  écran src/modules/stammdaten/PlanungNachVertrag.jsx.
 // ============================================================
 import { vertragsWochenstunden } from "../../modules/lohn/vertragsWochen.js";
 import { weekAuslastung, effektiveZelle } from "../woche.js";
 import { namensSchluessel, clean } from "../format.js";
 import { maByName } from "../lohn.js";
-import { schalterAn } from "../schalterKarte.js";
+import { schalterAn, readFromKarte } from "../schalterKarte.js";
 import { hatRecht } from "../rechte.js";
 
 export const KONTINGENT_SCHALTER = "planung:vertrag_kontingent_1119";
@@ -87,6 +91,16 @@ export function wochenSoll(sd, ma, montag = null) {
   return p != null ? { sollMin: Math.round(p * 60), quelle: "plan" } : null;
 }
 
+/** 20.11 (écran « Planung nach Vertrag ») : le Soll ET sa source en clair —
+ *  `{ sollMin, quelle, ab, vertrag }` ou `null` (kein Vertrag). Même ordre que `wochenSoll`. */
+export function wochenSollDetail(sd, ma, montag = null) {
+  if (!ma) return null;
+  const v = vertragsWochenstunden(sd, ma, montag || null);
+  if (v && !v.fehlt && Number(v.stunden) > 0) return { sollMin: Math.round(Number(v.stunden) * 60), quelle: v.quelle, ab: v.ab || null, vertrag: v.vertrag || null };
+  const p = planKontingentH(ma);
+  return p != null ? { sollMin: Math.round(p * 60), quelle: "plan", ab: null, vertrag: null } : null;
+}
+
 /** Les Mitarbeiter actifs sans contrat lisible, triés par nom (la section des Stammdaten, sous AN).
  *  Un quota déjà saisi au plan ne fait pas un contrat : la personne reste dans la liste. */
 export function maOhneVertrag(sd) {
@@ -97,7 +111,7 @@ export function maOhneVertrag(sd) {
 
 /** LE JUGEMENT PUR. `wochenMin` = les minutes planifiées de la semaine (lundi → dimanche).
  *  Rend `{ stufe, sollMin, istMin, prozent, quelle }` ; `prozent` = dépassement en % (négatif = sous le quota). */
-export function kontingentUrteil(sd, ma, wochenMin, montag = null) {
+export function kontingentUrteil(sd, ma, wochenMin, montag = null, toleranz = null) {   // 20.11 : `toleranz` = le réglage d'entreprise (kontingentToleranz) ; null → 15, et le jugement garde sa forme d'hier
   const istMin = Math.max(0, Math.round(Number(wochenMin) || 0));
   const s = wochenSoll(sd, ma, montag);
   if (!s) return { stufe: STUFE.OHNE_VERTRAG, sollMin: null, istMin, prozent: null, quelle: null };
@@ -105,8 +119,8 @@ export function kontingentUrteil(sd, ma, wochenMin, montag = null) {
   const prozent = ((istMin - sollMin) / sollMin) * 100;
   // comparaison entière : pile +15 % reste dans la tolérance, sans erreur de flottant
   const stufe = istMin <= sollMin ? STUFE.FREI
-    : istMin * 100 <= sollMin * (100 + KONTINGENT_TOLERANZ_PROZENT) ? STUFE.TOLERANZ : STUFE.UEBER;
-  return { stufe, sollMin, istMin, prozent, quelle };
+    : istMin * 100 <= sollMin * (100 + (toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : toleranz)) ? STUFE.TOLERANZ : STUFE.UEBER;
+  return toleranz == null ? { stufe, sollMin, istMin, prozent, quelle } : { stufe, sollMin, istMin, prozent, quelle, toleranz };
 }
 
 /** Le message d'un jugement, prêt pour l'écran. `tt` traduit les morceaux fixes. */
@@ -116,23 +130,62 @@ export function kontingentText(u, tt = (x) => x) {
   const wort = tt(u.quelle === "plan" ? KONTINGENT_TEXT.kontingent : KONTINGENT_TEXT.vertrag);
   const kopf = `${stundenText(u.istMin)} h / ${stundenText(u.sollMin)} h ${wort}`;
   if (u.stufe === STUFE.FREI) return kopf;
-  const p = `(+${prozentText(u.prozent)} %)`;
-  if (u.stufe === STUFE.TOLERANZ) return `${kopf} ${p}, ${tt(KONTINGENT_TEXT.toleranz)} ${KONTINGENT_TOLERANZ_PROZENT} %`;
-  return `${kopf} ${p} — ${tt(KONTINGENT_TEXT.ueber)} ${KONTINGENT_TOLERANZ_PROZENT} %`;
+  const p = `(+${prozentText(u.prozent)} %)`; const tol = u.toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : u.toleranz;   // 20.11 : le réglage d'entreprise (sous AN de planung:vertrag_kontingent_durchgehend_1120)
+  if (u.stufe === STUFE.TOLERANZ) return `${kopf} ${p}, ${tt(KONTINGENT_TEXT.toleranz)} ${tol} %`;
+  return `${kopf} ${p} — ${tt(KONTINGENT_TEXT.ueber)} ${tol} %`;
 }
 
 // ---------- Les interrupteurs (lus à chaque appel ; un banc peut les forcer) ----------
 export const kontingentAn = (schalter = null) => { try { return (schalter || schalterAn)(KONTINGENT_SCHALTER) === true; } catch { return false; } };
-export const kontingentSperreAn = (schalter = null) => { try { return (schalter || schalterAn)(KONTINGENT_SPERRE_SCHALTER) === true; } catch { return false; } };
+export const kontingentSperreAn = (schalter = null) => { try { const l = regelungLokal("sperre", schalter); return l !== undefined ? l : (schalter || schalterAn)(KONTINGENT_SPERRE_SCHALTER) === true; } catch { return false; } };   // 20.11 : sous AN de la clé durchgehend, la bascule faite dans CET onglet vaut tout de suite (la carte se relit toutes les 5 min)
+
+// ---------- 20.11 · LES RÉGLAGES D'ENTREPRISE (clé planung:vertrag_kontingent_durchgehend_1120, AUS) ----------
+//  La tolérance (entier 0–100, défaut 15) vit dans app_config.read_from[KONTINGENT_TOLERANZ_SCHLUESSEL],
+//  écrite par la RPC `vertrag_kontingent_toleranz_setzen` (migration 20261120080000). AUS : 15 en dur.
+export const KONTINGENT_DURCHGEHEND_SCHALTER = "planung:vertrag_kontingent_durchgehend_1120";
+export const KONTINGENT_TOLERANZ_SCHLUESSEL = "planung:vertrag_kontingent_toleranz_1120";
+export const KONTINGENT_TOLERANZ_MAX = 100;
+/** Où débloquer (le message de blocage, clé durchgehend AN). */
+export const KONTINGENT_FREIGABE_WO = "Freigabe im Bereich „Planung nach Vertrag“ (Stammdaten)";
+export const durchgehendSchalterAn = (schalter = null) => { try { return (schalter || schalterAn)(KONTINGENT_DURCHGEHEND_SCHALTER) === true; } catch { return false; } };
+/** Une valeur lue → un entier 0–100 ; absente ou invalide → 15. Ne lève jamais. */
+export function toleranzLesen(wert) {
+  const s = typeof wert === "number" ? String(wert) : (typeof wert === "string" ? wert.trim() : "");
+  if (!/^\d{1,3}$/.test(s)) return KONTINGENT_TOLERANZ_PROZENT;
+  const n = Number(s);
+  return n >= 0 && n <= KONTINGENT_TOLERANZ_MAX ? n : KONTINGENT_TOLERANZ_PROZENT;
+}
+// Ce que CET onglet vient d'enregistrer (la carte read_from se relit toutes les 5 min) : vaut 6 min.
+let lokal = { bis: 0 };
+const LOKAL_MS = 6 * 60000;
+function regelungLokal(feld, schalter) {
+  if (!(feld in lokal) || Date.now() >= lokal.bis || !durchgehendSchalterAn(schalter)) return undefined;
+  return lokal[feld];
+}
+/** Après une écriture réussie (écran des réglages) : `{ sperre?: bool, toleranz?: n }`. */
+export function kontingentRegelungGesetzt(neu = {}) { lokal = { ...(Date.now() < lokal.bis ? lokal : {}), ...neu, bis: Date.now() + LOKAL_MS }; }
+/** Bancs seulement. */
+export function _kontingentRegelungLokalLeeren() { lokal = { bis: 0 }; }
+/** La tolérance en vigueur : `null` sous AUS (le jugement d'hier, 15 en dur), sinon le réglage (15 si absent ou invalide). */
+export function kontingentToleranz(schalter = null) {
+  if (!durchgehendSchalterAn(schalter)) return null;
+  const l = regelungLokal("toleranz", schalter);
+  if (l !== undefined) return toleranzLesen(l);
+  try { return toleranzLesen(readFromKarte()[KONTINGENT_TOLERANZ_SCHLUESSEL]); } catch { return KONTINGENT_TOLERANZ_PROZENT; }
+}
 
 // ---------- Le déblocage : par Mitarbeiter et par semaine (modèle arbzgAusnahmeVormerken) ----------
 let freigaben = [];
+// 20.11 · le hörer d'un déblocage posé à l'écran (kontingentDurchgehend.js) ; `null` le retire.
+let freigabeHoerer = null;
+export function _kontingentFreigabeHoererSetzen(fn) { freigabeHoerer = typeof fn === "function" ? fn : null; }
 const freigabeSchluessel = (maRef, woche) => `${clean(woche)}|${clean(maRef)}`;
 /** Pose un déblocage `{ maRef, woche, von, am, name }` (la page le garde ; la trace va au Verlauf). */
 export function kontingentFreigabeVormerken(f) {
   if (!f || !clean(f.maRef) || !clean(f.woche)) return null;
-  const e = { maRef: clean(f.maRef), woche: clean(f.woche), name: clean(f.name), von: clean(f.von), am: f.am || new Date().toISOString() };
+  const e = { maRef: clean(f.maRef), woche: clean(f.woche), name: clean(f.name), von: clean(f.von), am: f.am || new Date().toISOString(), ...(f.dauerhaft === true ? { dauerhaft: true } : {}) };   // 20.11 : `dauerhaft` = relue du serveur (clé durchgehend AN seulement)
   freigaben = [...freigaben.filter((x) => freigabeSchluessel(x.maRef, x.woche) !== freigabeSchluessel(e.maRef, e.woche)), e];
+  if (freigabeHoerer && f.dauerhaft !== true) { try { freigabeHoerer(e, f); } catch { /* l'enregistrement durable ne retient jamais le geste */ } }   // 20.11 · planung:vertrag_kontingent_durchgehend_1120 (AUS) : kontingentDurchgehend.js l'enregistre au serveur ; AUS → le hörer ne fait rien
   return e;
 }
 export function kontingentFreigabe(maRef, woche) {
@@ -141,6 +194,21 @@ export function kontingentFreigabe(maRef, woche) {
 }
 /** Bancs seulement. */
 export function _kontingentFreigabenLeeren() { freigaben = []; }
+/** 20.11 (clé durchgehend) : retire le déblocage de la page pour (personne, semaine). Rend vrai s'il existait. */
+export function kontingentFreigabeEntfernen(maRef, woche) {
+  const k = freigabeSchluessel(maRef, woche), n = freigaben.length;
+  freigaben = freigaben.filter((x) => freigabeSchluessel(x.maRef, x.woche) !== k);
+  return freigaben.length !== n;
+}
+/** 20.11 (clé durchgehend) : les déblocages de la page pour une semaine (l'écran « Planung nach Vertrag »). */
+export function kontingentFreigabenDerWoche(woche) { const w = clean(woche); return freigaben.filter((x) => x.woche === w); }
+/** 20.11 (clé durchgehend) : la relecture du serveur remplace les déblocages DURABLES de ces semaines
+ *  (un retrait fait ailleurs disparaît) ; un déblocage de cette seule session reste. */
+export function kontingentFreigabenErsetzen(wochen, zeilen) {
+  const ws = new Set((wochen || []).map(clean).filter(Boolean));
+  freigaben = freigaben.filter((x) => !(x.dauerhaft && ws.has(x.woche)));
+  for (const z of zeilen || []) kontingentFreigabeVormerken({ ...z, dauerhaft: true });
+}
 
 /** La ligne du Verlauf d'un déblocage (domaine « plan ») : qui, quand, semaine, Mitarbeiter. */
 export function kontingentFreigabeEreignis(f, u = null) {
@@ -178,7 +246,7 @@ export function kontingentFuerName({ week, sd, name, schalter = null, auslastung
   if (!kontingentAn(schalter) || !clean(name) || !week) return null;
   const ma = maByName(sd, name); if (!ma) return null;
   const min = (auslastung || weekAuslastung(week))[namensSchluessel(name)] || 0;   // `auslastung` : la carte déjà calculée par l'écran (weekH)
-  return kontingentUrteil(sd, ma, min, montagVon(week));
+  return kontingentUrteil(sd, ma, min, montagVon(week), kontingentToleranz(schalter));
 }
 
 /**
@@ -201,7 +269,7 @@ export function kontingentZelle({ week = null, bi = 0, pi = 0, d = 0, feld = "",
   const k = namensSchluessel(eff.name);
   const vorher = weekAuslastung(week)[k] || 0, nachher = weekAuslastung(neu)[k] || 0;
   const woche = clean(week.tag) || montagVon(week) || "";
-  const u = kontingentUrteil(sd, ma, nachher, montagVon(week));
+  const u = kontingentUrteil(sd, ma, nachher, montagVon(week), kontingentToleranz(schalter));
   const basis = { stufe: u.stufe, urteil: u, maRef: clean(ma.id) || eff.maId || eff.name, name: eff.name, woche, freigabeMoeglich: false };
   const text = kontingentText(u, tt);
   if (u.stufe === STUFE.FREI) return { ...basis, erlaubt: true, text, art: null };
@@ -213,5 +281,6 @@ export function kontingentZelle({ week = null, bi = 0, pi = 0, d = 0, feld = "",
   if (!kontingentSperreAn(schalter) || !steigt) return { ...basis, erlaubt: true, text, art: "warn" };
   if (frei) return { ...basis, erlaubt: true, text: `${text} · ${tt(KONTINGENT_TEXT.freigegeben)}`, art: "warn", freigabe: frei };
   const darf = !!drole && (recht || hatRecht)(KONTINGENT_FREIGABE_RECHT, drole) === true;
-  return { ...basis, erlaubt: false, text: `${text} — ${tt(KONTINGENT_TEXT.gesperrt)}`, art: "err", freigabeMoeglich: darf };
+  const wo = durchgehendSchalterAn(schalter) ? ` — ${tt(KONTINGENT_FREIGABE_WO)}` : "";   // 20.11 (clé durchgehend AN) : le message dit où débloquer ; AUS : le texte d'hier
+  return { ...basis, erlaubt: false, text: `${text} — ${tt(KONTINGENT_TEXT.gesperrt)}${wo}`, art: "err", freigabeMoeglich: darf };
 }

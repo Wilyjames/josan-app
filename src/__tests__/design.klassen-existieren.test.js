@@ -66,7 +66,10 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
   // T51 (12.11, M1.ba-14) : les feuilles du Nachtrag-Tracker, importées par leurs composants (TrackerCockpit.jsx & co. `import "./tracker.css"`,
   // TrackerLoseVergleich.jsx `import "./trackerLoseVergleich.css"`) — Vite les pose au chargement du module, donc absentes de `css`.
   + lesen("src/modules/projekte/components/tracker.css") + lesen("src/modules/projekte/components/trackerLoseVergleich.css")
-  + lesen("src/modules/projektierung/projektierung.css");
+  + lesen("src/modules/projektierung/projektierung.css")
+  // HF 20.11 (planung:vertrag_kontingent_durchgehend_1120) : la feuille de l'écran « Planung nach Vertrag » et du panneau de la pastille,
+  // posée en <style> par stilEinsetzen() (modules/stammdaten/planungNachVertragStil.js, appelée par PlanungNachVertrag.jsx) — absente de `css`.
+  + lesen("src/modules/stammdaten/planungNachVertragStil.js");
 
 
 function jsx(dir) {
