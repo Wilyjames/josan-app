@@ -1498,3 +1498,7 @@ Lever les 2 limites du hotfix Vertrag : (1) blocage +15 % sur tous les chemins d
 ## 2026-11-20 07:18:57Z — décision du propriétaire (paie, droit à congé)
 « Oui 24 jours c est correct pour un Vollzeit »
 Le droit annuel affiché par lohn:urlaub_regel (Vollzeit 24 j ; Teilzeit au prorata, 12 j pour le cas vu) est validé. Rien à changer. Les 10 personnes passées de « nicht erfasst » à un droit restent ainsi.
+
+## 2026-11-20 07:20:25Z — demande du propriétaire
+« Je veux pouvoir régler la tolérance moi-même »
+La tolérance +15 % devient un réglage d entreprise (défaut 15, de 0 à 100), modifiable à l écran par Administrator et Geschäftsführung (droit existant, aucun droit neuf), tracé au Verlauf. Ajouté au lot m6/hf-kontingent-durchgehend-1120.
