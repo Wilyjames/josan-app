@@ -95,3 +95,4 @@ planung:vertrag_kontingent_sperre_1119 reste AUS : réserve CTRL e3cf (Verlauf d
 Clé projektierung:abschnitt1_offen (HF1b) : RESTE AUS jusqu'au verdict CTRL HF1b.
 20.11 13:47:12Z +5 HF3 : paquet CajCMXs7 servi ; err24 1 h = 6 info ; carte 1018 ffd2882e2376 inchangée ; zb 18611 ; schicht-weg 0. Verdict CTRL 02xh POSE CONFORME (exception propriétaire), conditions 1-4 remplies (RETOUR-hf3.sql prêt, non joué).
 20.11 13:47:41Z clé projektierung:abschnitt1_offen = an (HF1b, ordre du propriétaire ; verdict CTRL 9pui) ; carte 1019 clés md5 cdee01b39b38 = attendu CTRL.
+20.11 13:52:44Z +5 clé projektierung:abschnitt1_offen : CajCMXs7 servi ; err24 6 info ; carte 1019 cdee01b39b38 stable ; zb 18611 ; schicht-weg 0.
