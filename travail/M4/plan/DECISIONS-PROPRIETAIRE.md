@@ -1513,3 +1513,7 @@ Un écran complet « Planung nach Vertrag » : réglages (blocage, tolérance), 
 
 ## 2026-11-20 07:26:08Z — demande du propriétaire (HOTFIX)
 Capture de Lohn → Stundenlöhne, « Vertragliche Wochenstunden » : « Pk cet écran est bloqué ? Hotfix ». Diagnostic : l écran n est pas bloqué ; « 38 » est un texte d exemple ; « Übernehmen » reste grisé tant qu aucun Mitarbeiter n est choisi dans la liste du haut, sans le dire. Hotfix m6/hf-vws-zeile-1120 : saisie dans chaque ligne, message clair, ligne « Nur lesen » pour qui ne peut pas écrire. Écritures inchangées. Code paie : OUI M3 requis.
+
+## 2026-11-20 07:44:50Z — ordre écrit du propriétaire (droit), relayé par M3 (ox0l)
+Question : « veux-tu donner au Teamleiter le droit de VOIR les Löhne et les Lohnsätze (3 droits de lecture, par l écran des droits, aucun montant ne change) ? » Réponse : « Oui, je donne ce droit ».
+lohn:teamleiter_lesen (T44.4) est couvert. Séquence M3 : (a) poser la clé ; (b) donner au rôle Teamleiter les 3 droits lohn.select, lohnsatz.select et lohn.saetze_lesen PAR L ÉCRAN DES DROITS, jamais en rejouant 433690 ; (c) R9 : un Teamleiter fictif voit sans pouvoir écrire, mois oct. et nov. identiques AN/AUS ; (d) carte puis OUI M3. Retour arrière : retirer les 3 droits + clé AUS.

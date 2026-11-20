@@ -3700,6 +3700,21 @@
    "qui": "M6 (agent)",
    "quoi": "Lohn Vertragliche Wochenstunden : saisie par ligne, message clair, ligne Nur lesen (hotfix propriétaire)",
    "controle": "bancs ; OUI M3 (code lohn) ; CTRL ; R9 390/1280 ; captures au propriétaire"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "TL-LESEN-1120",
+   "phase": "après hotfix",
+   "qui": "M6 + M3",
+   "quoi": "lohn:teamleiter_lesen : clé + 3 droits de lecture au Teamleiter par l écran des droits (ordre propriétaire 07:44:50Z)",
+   "controle": "R9 Teamleiter fictif lit sans écrire ; oct./nov. identiques AN/AUS ; carte ; OUI M3"
   }
  ]
 }
