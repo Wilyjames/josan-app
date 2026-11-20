@@ -3126,3 +3126,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 06:12Z · essai cand5 — tranches 1-2 faites, 3 en cours
 - parcours-015 (tl-antraege, tl-abwesenheiten, garde-p015) : garde env (connue, vert sous lanceur-sur.sh sur cand4).
 - lauf4/leser-anker-poser ⑬ : ANKER-APP-A-POSER.md dit 4955 data-anker, l'essai en porte 4956 (entzogen-karte a régénéré à 4955 ; T45.5-4 en ajoute 1). Artefact de chaîne : la chaîne cand5 d'ASM doit régénérer ⑬. Pas un défaut de lot.
+
+## 06:43Z · entzogen-karte-3 @9fbb96ed11 (chaîne 6345b26513 → e503898796 → 1ff6e7bc83 → 9fbb96ed11) — code lu
+- Plan.jsx 847 lignes : lnZeile et section « Nach der Schicht » masquées sous « entzogen » (règle 3 M3 : heure du retrait inconnue côté client), phrase allemande M3 à la place (data-anker ma-plan.entzogen-nach) ; pastille « Ist-Zeit fehlt » masquée sans Ist, gardée si istRec (rv3q). istRec (l.389, l.555) et weg (l.537) bien dans leur portée. Aucune lecture ni écriture neuve. M3 mxge conforme ; limite « Ist sous l'ancienne position » aux restes de la fiche.
+- Verdict d'entzogen = sur la suite entière de la tête cand5 réelle (l'essai tourne avec -1). ANKER : entzogen-3 régénère à 4956 seul ; avec T45.5-4 il en faudra 4957 → chaîne cand5.
+- Essai : tranches 1-3 faites, 4 en cours.
