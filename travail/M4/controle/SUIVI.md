@@ -3088,3 +3088,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - css-styles-1111/faute-css-divers-browser (wa : 0 jour « offen » trouvé — probablement date) 2/6 ; n486 ⑨ (core.hooksPath absent de ce clone : environnement) 1/9. Même compte sur f406d4fdea → hérités/environnement.
 - La tâche de fond a atteint sa limite de 2 h à 03:06Z (tranche 8 tuée). suite.sh relancé détaché (setsid nohup) : tranche 4 (90 min) puis 8.
 - 03:09Z · lot hf-datum-banc @17fa5a18b5 (1 ligne de banc : TAG = semaine prochaine, calculé) : lu ; ajouté à l'essai cand5 (wt-c5 @37c082ec97) ; hf-conf2-maid 5/5 sur l'essai.
+
+## 03:30Z · relève — runner détaché mort à 03:13Z (fin de tour : setsid nohup ne survit pas) ; tranche 4 relancée en tâche de fond (2 h max), puis 8
+- Lot hf-rouge-sim5x04 @d57fea81db (banc seul) : la garde ⑦ lit le corps de delB comme le voisin (korpusVon) et épingle que le voisin n'a plus de fenêtre fixe. Aucune assertion retirée. Lu ; ajouté à l'essai cand5 (wt-c5).
+- verw-c-sondes.rouge : la thèse M6 (4mp6 : « clone complet, la garde 6dfaaf9adb passe ici ») est FAUSSE pour nos têtes : git merge-base --is-ancestor 6dfaaf9adb f406d4fdea = 1 ; idem 6303709c3d. Le commit existe, mais il n'est pas dans la lignée de la prod. À M6.
+- stamm GF ≤ 3 : M3 v1yz voie A (borne gardée ; relecture fraîche au clic). Reste hérité jusqu'au lot.
