@@ -3107,3 +3107,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 04:49Z · cand4 tranche 4 FINIE en morceaux (1111 fichiers) : 0 rouge neuf ; 4e redémarrage ~04:47Z, tranche 8 relancée en morceaux
 - Seul rouge : lauf4/modelle-im-journal (2/7 ; « le commit Wortlaut 548 doit se trouver au journal ») — lit git log ; même compte sur f406d4fdea ; mon clone est peu profond → environnement.
+- 05:07Z · tranche 8 : m1-m5 faits ; seul rouge preuves-1111/p016-postfach-start-kw ③ (attend '16.11-22.11.26', reçoit '23.11-29.11.26' : date) — même compte sur f406d4fdea → hérité (famille de parcours-016 ③).
