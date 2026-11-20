@@ -1521,3 +1521,4 @@ lohn:teamleiter_lesen (T44.4) est couvert. Séquence M3 : (a) poser la clé ; (b
 - 2026-11-20T09:04:31Z · Propriétaire : « Après la réparation, il va falloir refaire des tests. » → suite entière refaite sur cand2 1254c91e98 (M6 1-2, ASM 3-4, projektierung 5-6, CTRL 7-8).
 - 2026-11-20T09:11:47Z · Propriétaire : « ces rouges doivent être corrigés » → cand3 47db538732 (cand2 + 10 branches de rouges), suite sous le piège.
 - 2026-11-20T09:19:38Z · Propriétaire : « Il ne doit pas avoir de rouge en prod. Finis d'abord le test sur Hotfix 2… Quand tout est clair, tu pourras continuer avec l'autre. » → hotfix 1 en pause ; hotfix 2 cand1 9811479a36, suite sous le piège.
+- 2026-11-20T12:26:03Z · HF2 Planung nach Vertrag en prod (b9d78f2dfa, CTRL rn2x) et clé durchgehend_1120 AN, sur demande du propriétaire « Stp mets à la prod nous avons besoin » (12:18Z).

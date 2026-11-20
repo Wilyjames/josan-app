@@ -3718,9 +3718,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-20T12:26:24Z",
+   "preuve": "prod b9d78f2dfa 12:20Z, BgAQBhrF, clé AN 12:26Z, carte 1018 ffd2882e2376",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -3729,7 +3729,7 @@
    "phase": "hotfix",
    "qui": "M6",
    "quoi": "Hotfix Planung nach Vertrag @ff7f935a87 : écran Stammdaten, tolérance réglable, Freigabe durable, blocage sur toutes les écritures. Clé AUS.",
-   "controle": "suite 8 morceaux + verdict CTRL gexv, staging, prod, clé AN"
+   "controle": "CTRL rn2x"
   },
   {
    "apres": [],
