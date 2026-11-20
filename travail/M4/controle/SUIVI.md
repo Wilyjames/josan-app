@@ -3262,3 +3262,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 13:53Z · +5 clé abschnitt1_offen 13:52:44Z vert (carte 1019 cdee01b39b38 stable, err24 info, schicht-weg 0). Précision propriétaire 13:50Z : Einsatzleitung = Planung nach Vertrag A-Z seulement, PAS sonder.vollzugriff — conforme à la prod (lecture M6 : vollzugriff=false).
 - 13:56Z · Contre-épreuve HF3 : tranches 1 (1107 verts) et 2 (1105 + gardes p015) + piège 6/6 N=0 déposées par M6, vérifiées au bus. Restent 3-4 (ASM), 5-6 (Projektierung), 8 (CTRL, en cours).
 - 14:01Z · Contre-épreuve HF3 : tranches 5 (verw-c garde) et 6 (verte) déposées ; ma tranche 7 finie : verlauf-lohn-kosten (charge, 2/2 seul), n486 (env ; 9/9 chez M6), lot-d4-kosten (charge ; 1/1 seul sur 26bb5efc74). Restent 3-4 (ASM) et ma 8 (en cours, m1-m2 vertes). M3 js5g (à M6, sans demande CTRL) lu.
+
+## 14:16Z · HF3b (lxtc) — rouge neuf de la contre-épreuve HF3 (tranche 4 ASM : ext15-buero-lohn-pglite « rejouierbar ») — candidat m6/hf3b-cand1-1120 @cbbf57efa7 (tree eec7532c9a07)
+- Cause : 130000 a donné planKontingentH = [mitarbeiter, lohn, plan_kontingent] au bureau (dann) et [mitarbeiter, plan_kontingent] au chantier ; l'invariant d'ext15 (dann.teile = andernfalls.teile) est rompu → un rejeu d'ext15 change la forme. Prod : aucun effet d'exploitation tant qu'on ne rejoue pas ext15.
+- Migration 20261120150000 lue : dann.teile.planKontingentH := andernfalls ; rejouable, garde to_regclass, 0 fonction/table/droit/DROP/DELETE. Banc HF3 : 1 ligne (dann = [mitarbeiter, plan_kontingent]). 0 src/. 0 trailer.
+- EFFET : la Lohnbuchhaltung n'écrit plus « h/Woche ohne Vertrag » d'un MA de BUREAU (elle le pouvait par dann.rest avant HF3). RETRAIT d'un geste → OUI M3 requis (04vw).
+- Reprise ciblée lancée sur cbbf57efa7 (w2, t42-sql, m2-t12, ext15, bancs lisant supabase/migrations).
