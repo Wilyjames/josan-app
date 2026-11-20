@@ -3153,3 +3153,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Essai hotfix local wt-hf @3c4fa066e4 = 6303709c3d + vws-zeile 8b87b56c65 + projektierung-offen bf6980667a + choix-doc c853fa6fdc : 0 conflit ; tree 30564831adb7 ; 13 fichiers ; App 22520/styles 21440/roles 1901 ; 0 clé refusée ; 0 trailer. Suite entière lancée en morceaux (scratchpad/hf), 8888 fichiers.
 - vws-zeile @8b87b56c65 lu : obenFehlt ≡ ancienne condition ; VwsZeileEingabe appelle onSpeichern = setzen du parent (même écriture) ; gesperrt → « Nur lesen », aucun champ ; classes CSS toutes présentes. OUI M3 wha6. Pas de clé : actif dès la pose.
 - Essai cand5 suspendu (s5-m6 fait ; reprise par morceau plus tard).
+
+## 08:25Z · Candidat HOTFIX m6/hf-1120-hotfix-cand @a956297e0b — tree 23c6bbfd5cb7 = ma refusion (6303709c3d + 8b87b56c65 + 2080315680 + c853fa6fdc)
+- 3 fusions --no-ff, 0 clé refusée (lignes + messages), 0 trailer. Mon essai bf6980667a (tree 30564831) abandonné (tête remplacée 07:47Z).
+- projektierung-offen @2080315680 lu (diff vs bf6980667a) : FA beschaeftigte / raeumzeit pris du plan d'origine (erstes.beschaeftigte, erstes.raeumzeitText ; champs du modèle existants), Lf 1.2 rempli de nouveau. Tout sous ohneVorgaben (clé AUS).
+- Suite entière en parallèle : M6 1-2, ASM 3-4, M6.projektierung 5-6, CTRL 7-8 (morceaux, scratchpad/hfc, lancés 08:27Z).
+- hf10 @e8f2f65460 : OUI M3 5p8m (condition a levée) → CONFORME, entre dans cand5.
+- 68je (offen 20eb5ca57c + choix-doc efb2c25136) : remplacé par la voie hotfix.
