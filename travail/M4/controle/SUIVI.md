@@ -3147,3 +3147,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - lohn2-nachweis N-0 : classe (d) confirmée chez moi : la réf origin/coord/train-ecrans-5 est ABSENTE de mon clone.
 - Ces 5 lots entrent dans cand5 ; ils passeront la suite entière de la tête cand5.
 - Essai cand5 : tâche de fond tuée à 2 h (07:2xZ), relancée (reprise par morceau). Rouges à ce jour : parcours-015 (env), leser-anker-poser ⑬ (chaîne), modelle-im-journal (clone peu profond). 0 rouge de lot.
+
+## 07:53Z · VOIE HOTFIX (bx21, u4le, ugp8, 3xcx) — réponse CTRL : règle n°7 SANS exception ; suite entière en PARALLÈLE proposée
+- Pourquoi pas de suite ciblée : l'écart n°7 (T45.5-3) EST un rouge hors de la liste ciblée ; cette nuit, la suite entière a trouvé 13 rouges hérités qu'aucune liste ciblée ne voyait.
+- Essai hotfix local wt-hf @3c4fa066e4 = 6303709c3d + vws-zeile 8b87b56c65 + projektierung-offen bf6980667a + choix-doc c853fa6fdc : 0 conflit ; tree 30564831adb7 ; 13 fichiers ; App 22520/styles 21440/roles 1901 ; 0 clé refusée ; 0 trailer. Suite entière lancée en morceaux (scratchpad/hf), 8888 fichiers.
+- vws-zeile @8b87b56c65 lu : obenFehlt ≡ ancienne condition ; VwsZeileEingabe appelle onSpeichern = setzen du parent (même écriture) ; gesperrt → « Nur lesen », aucun champ ; classes CSS toutes présentes. OUI M3 wha6. Pas de clé : actif dès la pose.
+- Essai cand5 suspendu (s5-m6 fait ; reprise par morceau plus tard).
