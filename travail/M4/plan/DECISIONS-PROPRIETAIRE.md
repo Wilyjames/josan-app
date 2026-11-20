@@ -1522,3 +1522,8 @@ lohn:teamleiter_lesen (T44.4) est couvert. Séquence M3 : (a) poser la clé ; (b
 - 2026-11-20T09:11:47Z · Propriétaire : « ces rouges doivent être corrigés » → cand3 47db538732 (cand2 + 10 branches de rouges), suite sous le piège.
 - 2026-11-20T09:19:38Z · Propriétaire : « Il ne doit pas avoir de rouge en prod. Finis d'abord le test sur Hotfix 2… Quand tout est clair, tu pourras continuer avec l'autre. » → hotfix 1 en pause ; hotfix 2 cand1 9811479a36, suite sous le piège.
 - 2026-11-20T12:26:03Z · HF2 Planung nach Vertrag en prod (b9d78f2dfa, CTRL rn2x) et clé durchgehend_1120 AN, sur demande du propriétaire « Stp mets à la prod nous avons besoin » (12:18Z).
+
+## 20.11.2026 ~12:40Z — Planung nach Vertrag : l'Einsatzleitung pilote de A à Z (HF3)
+Ordre écrit (verbatim) : « Hotfix -Plannung nach vertrag le einsatzleizer doit pouvoir steurn cette nouvelle fonction de A -Z est ce deja le cas? »
+Constat M6 (staging, profil Einsatzleitung) : voit l'écran et donne/retire les Freigaben ; NE PEUT PAS régler Sperre / Toleranz (sonder.vollzugriff) ni saisir h/Woche ohne Vertrag (écran : stammGruppeDarf mitarbeiter).
+Geste : aucun droit neuf. Le droit EXISTANT sonder.vertrag_kontingent_freigabe (administrator, einsatzleiter, geschaeftsfuehrung en prod) ouvre aussi le réglage (RPC + écran) et le seul champ planKontingentH (groupe plan_kontingent). Lot m6/hf-kontingent-el-1120 @464a464fc9, candidat m6/hf-el-cand1-1120 @3380312642 (= HF1b + HF3). Noté 13:03Z.
