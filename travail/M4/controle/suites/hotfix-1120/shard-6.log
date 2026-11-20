@@ -1,0 +1,1174 @@
+23c6bbfd5cb73df466cbc5aa50003cfcbca7bcc6
+
+ RUN  v4.1.11 /home/user/wt-hf
+
+[r3638-archiv-lazy ①] Aufrufe 5, Archiv-Volllesungen 0, Bytes 432, davon Archiv 0, JS 83.8 ms
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/lesefehlerKanal.js, src/lib/storage.js, ..., dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/queryClient.js is dynamically imported by src/components/UnterwegsLeiste.jsx, src/lib/demoWeltOktober.js, src/lib/schrumpfRefus.js, src/modules/material/rueckgabeTuer.js but also statically imported by src/AuthGate.jsx, src/data/backendFlag.js, src/data/broadcast.js, src/legacy/App.jsx, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/backendFlag.js is dynamically imported by src/data/repositories/planung.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/dokument/einDokument.js, src/lib/dokument/korrekturFeldRecht.js, ... but also statically imported by src/AuthGate.jsx, src/components/MaSearch.jsx, src/components/OfflineLeiste.jsx, src/components/StartWache.jsx, src/components/ZahlFeld.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/data/repositories/stammdatenTabellen.js, src/lib/arbzgSchreiben.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/lib/dateienAnbindung.js, src/lib/eigene-unterweisungen.js, src/main.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEintraege.js is dynamically imported by src/supabase.js but also statically imported by src/lib/lohnsaetze.js, src/lib/schreibZeile.js, src/lib/umzugU3Zeilen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/rechte.js is dynamically imported by src/lib/arbzgSchreiben.js, src/supabase.js but also statically imported by src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/bilanzKraftstoff.js, src/lib/datevPersonalnr.js, src/lib/dokument/planFolger.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/objekt.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/components/KundenModus.jsx, src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/demo/palette.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/dokumentKetten.js is dynamically imported by src/lib/dokument/einDokument.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/unterwegs-sync.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/arbzgSchreiben.js, src/lib/kaskadeFotoH3.js, src/lib/storage.js, src/modules/audit/mappePaket.js, src/modules/diagnose/errorLog.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/repositories/auditMappe.js, src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/files.js is dynamically imported by src/lib/dokument/nachweisPaket.js, src/modules/datencenter/textExtraktion.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/koordination/components/TeamleiterBereich.jsx, ... but also statically imported by src/components/DateiVorschau.jsx, src/components/dateiAnsicht.js, src/legacy/App.jsx, src/lib/dateiGemerkt.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/woche.js is dynamically imported by src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/schulungPose.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/components/MaSearch.jsx, src/data/repositories/planung.js, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/aenderungUebertragen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/versionenArchiv.js is dynamically imported by src/lib/dokument/ablage.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/useVersionenArchiv.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/logic.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/lib/audit/quellen.js, src/modules/dokumentation/buecher/einsatzleitung.js, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/logic.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/assistent/fachfragen.js, src/lib/assistent/faktenraum.js, src/lib/bugs947/zeitKanal.js, src/lib/smart/verbunden.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/logic.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/demoData.js, src/lib/smart/lageMitarbeiter.js, src/lib/smart/verbunden.js, src/modules/bestaetigung/absenz.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/leser.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/lnw.js, src/lib/lnwPlanEingaben.js, src/modules/durchfuehrung/abschluss.js, src/modules/ln/klaerung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/logic.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/bueroEinsaetze.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/components/BueroTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, src/modules/lohn/datevGrundlage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/arbzgSchreiben.js is dynamically imported by src/data/repositories/planung.js but also statically imported by src/legacy/App.jsx, src/modules/assistent/arbzgRegelung.js, src/modules/assistent/arbzgZelle.js, src/modules/assistent/handelnTueren.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/einsatzsteuerung/logic.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/assistent/assistCtx.js, src/lib/assistent/faktenraum.js, src/lib/assistent/formulierung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/logic.js is dynamically imported by src/modules/material/rueckgabeTuer.js but also statically imported by src/components/MaSearch.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/dokument/leser.js, src/lib/globalSuche.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/logic.js is dynamically imported by src/lib/backup.js but also statically imported by src/legacy/App.jsx, src/modules/maTeamB1/TeamMaB1.jsx, src/modules/notifications/alter.js, src/modules/notifications/components/NotificationBell.jsx, src/modules/notifications/components/NotificationCenter.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/erfahrung/repository.js, src/lib/ketten/repository.js, ... but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, src/lib/dienste.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/ablage.js is dynamically imported by src/lib/dokument/einDokument.js, src/lib/erfahrung/lesen.js, src/lib/ketten/repository.js, src/lib/lnPapier.js but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/demo/dokumente.demodata.js, src/lib/demo/erfahrung.demodata.js, src/lib/demo/kontrolle.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/repositories/planung.js is dynamically imported by src/lib/ketten/repository.js, src/modules/audit/mappeQuellen.js, src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/archivAbruf.js, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geo.js is dynamically imported by src/legacy/App.jsx, src/modules/kraftstoff/hooks.js, src/modules/stammdaten/BaustellenAdressenPanel.jsx, src/modules/unterkunft/components/UnterkunftHaeuser.jsx but also statically imported by src/legacy/App.jsx, src/lib/assistent/faktenraum.js, src/lib/geld.js, src/lib/kartenlink.js, src/modules/einsatzsteuerung/components/AdressenErfassen.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/baustellenOrt.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/lib/fuelwkTreffpunkt.js, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/wochenPrognose.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geld.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/lib/backup.js, src/lib/bugs947/wochenGeld.js, src/lib/globalSuche.js, src/lib/margeRechnungSchalter.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abschluss/repository.js is dynamically imported by src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/monatSperre.js, src/modules/dokumentation/repository.js, src/modules/lohn/stundenlohnTabelle.js, src/modules/lohn/urlaubKuerzungRepository.js but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/modules/abschluss/components/MonatsAbschluss.jsx, src/modules/antraege/repository.js, src/modules/datencenter/components/DatencenterView.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/klaerung.js is dynamically imported by src/modules/abschluss/repository.js, src/modules/dokumentation/repository.js but also statically imported by src/legacy/App.jsx, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/lohn/components/KlaerungTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnPostfach.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/repository.js is dynamically imported by src/modules/abwesenheit/repository.js, src/modules/dokumentation/repository.js, src/modules/lohn/components/NachweisTab.jsx, src/modules/lohn/stundenlohnTabelle.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/buero.js, src/modules/lohn/bueroPersonal.js, src/modules/lohn/components/KonditionenGueltigAb.jsx, src/modules/lohn/components/LohnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fuhrpark/repository.js is dynamically imported by src/lib/demo/altSchirme.demodata.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/einsatzsteuerung/components/SaatPanel.jsx, src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx, src/modules/fuhrpark/components/SchadenMelden.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, src/modules/bestaetigung/hooks.js, src/modules/bestaetigung/index.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/kraftstoff/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js, src/modules/postfachDomaenen/quellen.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/dateien/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/unterkunft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/einsatzsteuerung/components/SaatPanel.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fahrgemeinschaft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/durchfuehrung/repository.js, src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/krankDfSchalter.js is dynamically imported by src/modules/durchfuehrung/repository.js but also statically imported by src/modules/durchfuehrung/krankZurueck.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, src/modules/durchfuehrung/kontrolle.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verwaltung/repository.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/lohn/bueroUrlaubHalbtag.js, src/modules/lohn/repository.js, src/modules/lohn/sammelfreigabe.js, ... but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/lib/demo/palette.demodata.js, src/modules/abwesenheit/components/AbwesenheitenView.jsx, src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/anforderungen/anforderungen.js is dynamically imported by src/modules/kraftstoff/anforderungSchliessen.js, src/modules/ln/anforderungSchliessen.js but also statically imported by src/modules/anforderungen/dispoAnsicht.js, src/modules/anforderungen/fuerDichAnsicht.js, src/modules/anforderungen/index.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/maHeute/aufgabenQuellen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/ln/repository.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/ln/rechnungRepository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/ln/components/LnManagementView.jsx, src/modules/ln/components/LnwTab.jsx, src/modules/ln/components/SakraLnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kartenlink.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/repository.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/postfachDomaenen/quellen.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/material/baustellenQr.js, src/modules/material/components/BaustellenQr.jsx, src/modules/material/components/MaterialMaBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kaskade-journal.js is dynamically imported by src/modules/verwaltung/repository.js but also statically imported by src/lib/baustelleCascade.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/listenLeser.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/datencenter/nachweisPaketVorbereiten.js, src/modules/datencenter/repository.js but also statically imported by src/components/GlobalSearch.jsx, src/legacy/App.jsx, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/ln/components/LnPostfach.jsx, src/modules/ln/components/LnwTab.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/koordination/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js but also statically imported by src/legacy/App.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/nachrichtenRepository.js, src/modules/koordination/components/GfCockpit.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/todo/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/modules/todo/components/erinnerungenAusloesen.js, src/modules/todo/erinnerungsWaechter.js, src/modules/todo/hooks.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dispoteam/modern.js is dynamically imported by src/modules/dispoteam/gruppe.js but also statically imported by src/modules/dispoteam/components/DispoGruppe.jsx, src/modules/dispoteam/components/DispoTeamKopf.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/components/Moderne.jsx, src/modules/dispoteam/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/legacy/App.jsx, src/modules/abwesenheit/ausDurchfuehrung.js, src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx, src/modules/abwesenheit/components/MaAuNachreichen.jsx, src/modules/abwesenheit/components/MaUrlaubAenderung.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/sonderfall.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/hooks.js but also statically imported by src/modules/lohn/sonderfallNamen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/nachweisPaket.js is dynamically imported by src/lib/dokument/geraet.js but also statically imported by src/lib/dokument/katalog.js, src/lib/dokument/nachweisPaketDokument.js, src/modules/datencenter/nachweisPaketVorbereiten.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/lohnPforte.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/hooks.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/diagnose/components/DiagnoseView.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/LohnkostenAblage.jsx, src/modules/statistik/components/StatistikBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenQuellen.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenkosten.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/components/Wirtschaft.jsx, src/modules/statistik/components/WirtschaftCockpit.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bautagebuch/logic.js is dynamically imported by src/modules/bautagebuch/repository.js but also statically imported by src/modules/bautagebuch/components/BautagebuchBuero.jsx, src/modules/bautagebuch/components/BautagebuchEintrag.jsx, src/modules/bautagebuch/components/BautagebuchKnopf.jsx, src/modules/bautagebuch/repository.js, src/modules/dokumentation/buecher/einsatzleitung.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/projekte/qmFreigabe.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/demo/kontrolle.demodata.js, src/lib/demo/palette.demodata.js, src/lib/demo/qualitaet.demodata.js, src/modules/phasec/PhaseCSchirme.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/dokument.js is dynamically imported by src/modules/arbeitsunfall/verbandbuchPdf.js but also statically imported by src/lib/dokument/nachweisPaketDokument.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/buch.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/logic.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/pdf.js is dynamically imported by src/lib/dokument/geraet.js, src/modules/arbeitsunfall/verbandbuchPdf.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/repository.js, ... but also statically imported by src/modules/lohn/components/LohnBereich.jsx, src/modules/statistik/components/StatistikBereich.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dokumentation/zip.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/projektierung/components/AustauschAbschnitt.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/entscheidungen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/befehle.metier.js, src/modules/statistik/befunde.js, src/modules/statistik/components/WirtschaftCockpit.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/kontrolle.js is dynamically imported by src/modules/audit/mappeQuellen.js but also statically imported by src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verlauf/aktionen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/erfahrung/components/ErfahrungAbschnitt.jsx, src/modules/verlauf/components/VerlaufView.jsx, src/modules/verlauf/repository.js, src/modules/zeitbefund/components/Zeiterfassung.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/fuhrparkAbzug.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
+
+[lot-f ②] Rechte : dispo 6, ma 1, ohne Profil 0
+[lot-f ②] 24 Pièces × 600 kB : TOAST-Seiten alt 1749, neu AUS 1749, neu EIN 0 ; Zeit alt 43.0 ms, EIN 35.0 ms
+
+[PR-verw-l-04] manquantes=0 naissances=0 gehalten=25 lectures=0 octets=0
+
+[PR-verw-l-04] manquantes=1 naissances=1 gehalten=24 lectures=1 octets=1830214
+
+[PR-verw-l-04] manquantes=5 naissances=5 gehalten=20 lectures=1 octets=1522757
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+ ❯ |baenke| src/__tests__/m2-reste-1112/k436-gemeldet-nur-doppelschicht.test.js (2 tests | 1 failed) 169ms
+     × ② src/ ne porte que les lectures nommées ici, au même nombre 165ms
+[lot-h] absente x10 : avant 10 allers, après 1
+[K4-NOTIF aus] kvAus=true · Glocken je Rolle {"M":3,"L":2,"A":1} · Tabellenzeilen 6
+  M sendeAlle · KV []
+  M sende · KV []
+  M list · KV ["get:state:hinweise","get:state:notifstatus"]
+  L list · KV ["get:state:hinweise","get:state:notifstatus"]
+  A list · KV []
+  L markGelesen · KV []
+  L bestaetigen · KV []
+  A markGelesen · KV []
+  A ablehnen · KV []
+  L markAlleGelesen · KV ["abwesendStillSeit:state:notifstatus","get:state:notifstatus","abwesendStillSeit:state:hinweise","get:state:hinweise"]
+  A markAlleGelesen · KV []
+  M markAlleGelesen · KV ["abwesendStillSeit:state:notifstatus","get:state:notifstatus","abwesendStillSeit:state:hinweise","get:state:hinweise"]
+  M meldungenVomTyp · KV []
+  M zurueckziehen · KV []
+  M zurueckziehenAlle · KV []
+  M postfachUnionRoh · KV ["abwesendStillSeit:state:notifstatus","get:state:notifstatus"]
+  M baustelleSidecarsLoeschen FEHLER Löschen abgebrochen: Für diese Sitzung ist keine Rolle bekannt. Es wurde nichts  · KV []
+  M dashboardsZuruecksetzen · KV ["get:state:hinweise","get:state:notifstatus","abwesendStillSeit:state:hinweise","teilSchluessel:state:hinweise","alsTeilGelesen:state:hinweise","set:state:hinweise","abwesendStillSeit:state:notifstatus","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+[K4-NOTIF an] kvAus=false · Glocken je Rolle {"M":3,"L":2,"A":1} · Tabellenzeilen 6
+  M sendeAlle · KV ["get:state:notifv2","set:state:notifv2","alsTeilGelesen:state:notifv2"]
+  M sende · KV ["get:state:notifv2","alsTeilGelesen:state:notifv2","set:state:notifv2"]
+  M list · KV ["get:state:hinweise","get:state:notifstatus"]
+  L list · KV ["get:state:hinweise","get:state:notifstatus"]
+  A list · KV []
+  L markGelesen · KV []
+  L bestaetigen · KV []
+  A markGelesen · KV []
+  A ablehnen · KV []
+  L markAlleGelesen · KV ["get:state:notifstatus","get:state:notifv2","alsTeilGelesen:state:notifv2","get:state:hinweise","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+  A markAlleGelesen · KV []
+  M markAlleGelesen · KV ["get:state:notifstatus","get:state:notifv2","alsTeilGelesen:state:notifv2","get:state:hinweise","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+  M meldungenVomTyp · KV ["stillSeit:state:notifv2","get:state:notifv2","alsTeilGelesen:state:notifv2"]
+  M zurueckziehen · KV ["stillSeit:state:notifv2","get:state:notifv2","alsTeilGelesen:state:notifv2","set:state:notifv2","get:state:notifstatus","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+  M zurueckziehenAlle · KV ["get:state:notifv2","alsTeilGelesen:state:notifv2","set:state:notifv2","get:state:notifstatus","teilSchluessel:state:notifstatus","alsTeilGelesen:state:notifstatus","set:state:notifstatus"]
+  M postfachUnionRoh · KV ["get:state:notifstatus","get:state:notifv2","alsTeilGelesen:state:notifv2"]
+  M baustelleSidecarsLoeschen FEHLER Löschen abgebrochen: Für diese Sitzung ist keine Rolle bekannt. Es wurde nichts  · KV []
+  M dashboardsZuruecksetzen · KV ["get:state:hinweise","get:state:notifstatus","get:state:notifv2","alsTeilGelesen:state:notifv2","alsTeilGelesen:state:hinweise","alsTeilGelesen:state:notifstatus","stillSeit:state:notifv2","kopf:state:notifv2","teilSchluessel:state:hinweise","set:state:hinweise","teilSchluessel:state:notifstatus","set:state:notifstatus","set:state:notifv2"]
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+AUD-BACK-G6-020 Messung : alt 558 ms, neu 70 ms
+ ❯ |baenke| src/__tests__/hotfix-arbzg-regelung-schirm-1113.test.jsx (5 tests | 1 failed) 91ms
+     × ④ Stammdaten : la section n'existe que sous le droit sonder.arbzg_regelung (App.jsx, au-dessus des Stammdaten ; StammdatenSchirm inchangé) 46ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+vite build → /tmp/rech-v5-dist
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/lesefehlerKanal.js, src/lib/storage.js, ..., dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/queryClient.js is dynamically imported by src/components/UnterwegsLeiste.jsx, src/lib/demoWeltOktober.js, src/lib/schrumpfRefus.js, src/modules/material/rueckgabeTuer.js but also statically imported by src/AuthGate.jsx, src/data/backendFlag.js, src/data/broadcast.js, src/legacy/App.jsx, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/backendFlag.js is dynamically imported by src/data/repositories/planung.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/dokument/einDokument.js, src/lib/dokument/korrekturFeldRecht.js, ... but also statically imported by src/AuthGate.jsx, src/components/MaSearch.jsx, src/components/OfflineLeiste.jsx, src/components/StartWache.jsx, src/components/ZahlFeld.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/data/repositories/stammdatenTabellen.js, src/lib/arbzgSchreiben.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/lib/dateienAnbindung.js, src/lib/eigene-unterweisungen.js, src/main.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEintraege.js is dynamically imported by src/supabase.js but also statically imported by src/lib/lohnsaetze.js, src/lib/schreibZeile.js, src/lib/umzugU3Zeilen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/rechte.js is dynamically imported by src/lib/arbzgSchreiben.js, src/supabase.js but also statically imported by src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/bilanzKraftstoff.js, src/lib/datevPersonalnr.js, src/lib/dokument/planFolger.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/objekt.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/components/KundenModus.jsx, src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/demo/palette.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/dokumentKetten.js is dynamically imported by src/lib/dokument/einDokument.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/unterwegs-sync.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/arbzgSchreiben.js, src/lib/kaskadeFotoH3.js, src/lib/storage.js, src/modules/audit/mappePaket.js, src/modules/diagnose/errorLog.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/repositories/auditMappe.js, src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/files.js is dynamically imported by src/lib/dokument/nachweisPaket.js, src/modules/datencenter/textExtraktion.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/koordination/components/TeamleiterBereich.jsx, ... but also statically imported by src/components/DateiVorschau.jsx, src/components/dateiAnsicht.js, src/legacy/App.jsx, src/lib/dateiGemerkt.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/woche.js is dynamically imported by src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/schulungPose.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/components/MaSearch.jsx, src/data/repositories/planung.js, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/aenderungUebertragen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/versionenArchiv.js is dynamically imported by src/lib/dokument/ablage.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/useVersionenArchiv.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/logic.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/lib/audit/quellen.js, src/modules/dokumentation/buecher/einsatzleitung.js, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/logic.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/assistent/fachfragen.js, src/lib/assistent/faktenraum.js, src/lib/bugs947/zeitKanal.js, src/lib/smart/verbunden.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/logic.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/demoData.js, src/lib/smart/lageMitarbeiter.js, src/lib/smart/verbunden.js, src/modules/bestaetigung/absenz.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/leser.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/lnw.js, src/lib/lnwPlanEingaben.js, src/modules/durchfuehrung/abschluss.js, src/modules/ln/klaerung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/logic.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/bueroEinsaetze.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/components/BueroTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, src/modules/lohn/datevGrundlage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/arbzgSchreiben.js is dynamically imported by src/data/repositories/planung.js but also statically imported by src/legacy/App.jsx, src/modules/assistent/arbzgRegelung.js, src/modules/assistent/arbzgZelle.js, src/modules/assistent/handelnTueren.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/einsatzsteuerung/logic.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/assistent/assistCtx.js, src/lib/assistent/faktenraum.js, src/lib/assistent/formulierung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/logic.js is dynamically imported by src/modules/material/rueckgabeTuer.js but also statically imported by src/components/MaSearch.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/dokument/leser.js, src/lib/globalSuche.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/logic.js is dynamically imported by src/lib/backup.js but also statically imported by src/legacy/App.jsx, src/modules/maTeamB1/TeamMaB1.jsx, src/modules/notifications/alter.js, src/modules/notifications/components/NotificationBell.jsx, src/modules/notifications/components/NotificationCenter.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/erfahrung/repository.js, src/lib/ketten/repository.js, ... but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, src/lib/dienste.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/ablage.js is dynamically imported by src/lib/dokument/einDokument.js, src/lib/erfahrung/lesen.js, src/lib/ketten/repository.js, src/lib/lnPapier.js but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/demo/dokumente.demodata.js, src/lib/demo/erfahrung.demodata.js, src/lib/demo/kontrolle.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/repositories/planung.js is dynamically imported by src/lib/ketten/repository.js, src/modules/audit/mappeQuellen.js, src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/archivAbruf.js, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geo.js is dynamically imported by src/legacy/App.jsx, src/modules/kraftstoff/hooks.js, src/modules/stammdaten/BaustellenAdressenPanel.jsx, src/modules/unterkunft/components/UnterkunftHaeuser.jsx but also statically imported by src/legacy/App.jsx, src/lib/assistent/faktenraum.js, src/lib/geld.js, src/lib/kartenlink.js, src/modules/einsatzsteuerung/components/AdressenErfassen.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/baustellenOrt.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/lib/fuelwkTreffpunkt.js, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/wochenPrognose.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geld.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/lib/backup.js, src/lib/bugs947/wochenGeld.js, src/lib/globalSuche.js, src/lib/margeRechnungSchalter.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abschluss/repository.js is dynamically imported by src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/monatSperre.js, src/modules/dokumentation/repository.js, src/modules/lohn/stundenlohnTabelle.js, src/modules/lohn/urlaubKuerzungRepository.js but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/modules/abschluss/components/MonatsAbschluss.jsx, src/modules/antraege/repository.js, src/modules/datencenter/components/DatencenterView.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/klaerung.js is dynamically imported by src/modules/abschluss/repository.js, src/modules/dokumentation/repository.js but also statically imported by src/legacy/App.jsx, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/lohn/components/KlaerungTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnPostfach.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/repository.js is dynamically imported by src/modules/abwesenheit/repository.js, src/modules/dokumentation/repository.js, src/modules/lohn/components/NachweisTab.jsx, src/modules/lohn/stundenlohnTabelle.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/buero.js, src/modules/lohn/bueroPersonal.js, src/modules/lohn/components/KonditionenGueltigAb.jsx, src/modules/lohn/components/LohnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fuhrpark/repository.js is dynamically imported by src/lib/demo/altSchirme.demodata.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/einsatzsteuerung/components/SaatPanel.jsx, src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx, src/modules/fuhrpark/components/SchadenMelden.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, src/modules/bestaetigung/hooks.js, src/modules/bestaetigung/index.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/kraftstoff/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js, src/modules/postfachDomaenen/quellen.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/dateien/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/unterkunft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/einsatzsteuerung/components/SaatPanel.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fahrgemeinschaft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/durchfuehrung/repository.js, src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/krankDfSchalter.js is dynamically imported by src/modules/durchfuehrung/repository.js but also statically imported by src/modules/durchfuehrung/krankZurueck.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, src/modules/durchfuehrung/kontrolle.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verwaltung/repository.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/lohn/bueroUrlaubHalbtag.js, src/modules/lohn/repository.js, src/modules/lohn/sammelfreigabe.js, ... but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/lib/demo/palette.demodata.js, src/modules/abwesenheit/components/AbwesenheitenView.jsx, src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/anforderungen/anforderungen.js is dynamically imported by src/modules/kraftstoff/anforderungSchliessen.js, src/modules/ln/anforderungSchliessen.js but also statically imported by src/modules/anforderungen/dispoAnsicht.js, src/modules/anforderungen/fuerDichAnsicht.js, src/modules/anforderungen/index.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/maHeute/aufgabenQuellen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/ln/repository.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/ln/rechnungRepository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/ln/components/LnManagementView.jsx, src/modules/ln/components/LnwTab.jsx, src/modules/ln/components/SakraLnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kartenlink.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/repository.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/postfachDomaenen/quellen.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/material/baustellenQr.js, src/modules/material/components/BaustellenQr.jsx, src/modules/material/components/MaterialMaBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kaskade-journal.js is dynamically imported by src/modules/verwaltung/repository.js but also statically imported by src/lib/baustelleCascade.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/listenLeser.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/datencenter/nachweisPaketVorbereiten.js, src/modules/datencenter/repository.js but also statically imported by src/components/GlobalSearch.jsx, src/legacy/App.jsx, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/ln/components/LnPostfach.jsx, src/modules/ln/components/LnwTab.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/koordination/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js but also statically imported by src/legacy/App.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/nachrichtenRepository.js, src/modules/koordination/components/GfCockpit.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/todo/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/modules/todo/components/erinnerungenAusloesen.js, src/modules/todo/erinnerungsWaechter.js, src/modules/todo/hooks.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dispoteam/modern.js is dynamically imported by src/modules/dispoteam/gruppe.js but also statically imported by src/modules/dispoteam/components/DispoGruppe.jsx, src/modules/dispoteam/components/DispoTeamKopf.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/components/Moderne.jsx, src/modules/dispoteam/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/legacy/App.jsx, src/modules/abwesenheit/ausDurchfuehrung.js, src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx, src/modules/abwesenheit/components/MaAuNachreichen.jsx, src/modules/abwesenheit/components/MaUrlaubAenderung.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/sonderfall.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/hooks.js but also statically imported by src/modules/lohn/sonderfallNamen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/nachweisPaket.js is dynamically imported by src/lib/dokument/geraet.js but also statically imported by src/lib/dokument/katalog.js, src/lib/dokument/nachweisPaketDokument.js, src/modules/datencenter/nachweisPaketVorbereiten.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/lohnPforte.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/hooks.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/diagnose/components/DiagnoseView.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/LohnkostenAblage.jsx, src/modules/statistik/components/StatistikBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenQuellen.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenkosten.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/components/Wirtschaft.jsx, src/modules/statistik/components/WirtschaftCockpit.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bautagebuch/logic.js is dynamically imported by src/modules/bautagebuch/repository.js but also statically imported by src/modules/bautagebuch/components/BautagebuchBuero.jsx, src/modules/bautagebuch/components/BautagebuchEintrag.jsx, src/modules/bautagebuch/components/BautagebuchKnopf.jsx, src/modules/bautagebuch/repository.js, src/modules/dokumentation/buecher/einsatzleitung.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/projekte/qmFreigabe.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/demo/kontrolle.demodata.js, src/lib/demo/palette.demodata.js, src/lib/demo/qualitaet.demodata.js, src/modules/phasec/PhaseCSchirme.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/dokument.js is dynamically imported by src/modules/arbeitsunfall/verbandbuchPdf.js but also statically imported by src/lib/dokument/nachweisPaketDokument.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/buch.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/logic.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/pdf.js is dynamically imported by src/lib/dokument/geraet.js, src/modules/arbeitsunfall/verbandbuchPdf.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/repository.js, ... but also statically imported by src/modules/lohn/components/LohnBereich.jsx, src/modules/statistik/components/StatistikBereich.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dokumentation/zip.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/projektierung/components/AustauschAbschnitt.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/entscheidungen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/befehle.metier.js, src/modules/statistik/befunde.js, src/modules/statistik/components/WirtschaftCockpit.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/kontrolle.js is dynamically imported by src/modules/audit/mappeQuellen.js but also statically imported by src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verlauf/aktionen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/erfahrung/components/ErfahrungAbschnitt.jsx, src/modules/verlauf/components/VerlaufView.jsx, src/modules/verlauf/repository.js, src/modules/zeitbefund/components/Zeiterfassung.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/fuhrparkAbzug.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
+
+[welt] Migrationen + Seed: 11331 ms
+[welt] Wochen: 25 KV, 25 Tabellen
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 13773 ms
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/lesefehlerKanal.js, src/lib/storage.js, ..., dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/queryClient.js is dynamically imported by src/components/UnterwegsLeiste.jsx, src/lib/demoWeltOktober.js, src/lib/schrumpfRefus.js, src/modules/material/rueckgabeTuer.js but also statically imported by src/AuthGate.jsx, src/data/backendFlag.js, src/data/broadcast.js, src/legacy/App.jsx, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/backendFlag.js is dynamically imported by src/data/repositories/planung.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/dokument/einDokument.js, src/lib/dokument/korrekturFeldRecht.js, ... but also statically imported by src/AuthGate.jsx, src/components/MaSearch.jsx, src/components/OfflineLeiste.jsx, src/components/StartWache.jsx, src/components/ZahlFeld.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/data/repositories/stammdatenTabellen.js, src/lib/arbzgSchreiben.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/lib/dateienAnbindung.js, src/lib/eigene-unterweisungen.js, src/main.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEintraege.js is dynamically imported by src/supabase.js but also statically imported by src/lib/lohnsaetze.js, src/lib/schreibZeile.js, src/lib/umzugU3Zeilen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/rechte.js is dynamically imported by src/lib/arbzgSchreiben.js, src/supabase.js but also statically imported by src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/bilanzKraftstoff.js, src/lib/datevPersonalnr.js, src/lib/dokument/planFolger.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/objekt.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/components/KundenModus.jsx, src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/demo/palette.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/dokumentKetten.js is dynamically imported by src/lib/dokument/einDokument.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/unterwegs-sync.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/arbzgSchreiben.js, src/lib/kaskadeFotoH3.js, src/lib/storage.js, src/modules/audit/mappePaket.js, src/modules/diagnose/errorLog.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/repositories/auditMappe.js, src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/files.js is dynamically imported by src/lib/dokument/nachweisPaket.js, src/modules/datencenter/textExtraktion.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/koordination/components/TeamleiterBereich.jsx, ... but also statically imported by src/components/DateiVorschau.jsx, src/components/dateiAnsicht.js, src/legacy/App.jsx, src/lib/dateiGemerkt.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/woche.js is dynamically imported by src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/schulungPose.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/components/MaSearch.jsx, src/data/repositories/planung.js, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/aenderungUebertragen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/versionenArchiv.js is dynamically imported by src/lib/dokument/ablage.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/useVersionenArchiv.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/logic.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/lib/audit/quellen.js, src/modules/dokumentation/buecher/einsatzleitung.js, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/logic.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/assistent/fachfragen.js, src/lib/assistent/faktenraum.js, src/lib/bugs947/zeitKanal.js, src/lib/smart/verbunden.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/logic.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/demoData.js, src/lib/smart/lageMitarbeiter.js, src/lib/smart/verbunden.js, src/modules/bestaetigung/absenz.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/leser.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/lnw.js, src/lib/lnwPlanEingaben.js, src/modules/durchfuehrung/abschluss.js, src/modules/ln/klaerung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/logic.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/bueroEinsaetze.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/components/BueroTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, src/modules/lohn/datevGrundlage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/arbzgSchreiben.js is dynamically imported by src/data/repositories/planung.js but also statically imported by src/legacy/App.jsx, src/modules/assistent/arbzgRegelung.js, src/modules/assistent/arbzgZelle.js, src/modules/assistent/handelnTueren.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/einsatzsteuerung/logic.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/assistent/assistCtx.js, src/lib/assistent/faktenraum.js, src/lib/assistent/formulierung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/logic.js is dynamically imported by src/modules/material/rueckgabeTuer.js but also statically imported by src/components/MaSearch.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/dokument/leser.js, src/lib/globalSuche.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/logic.js is dynamically imported by src/lib/backup.js but also statically imported by src/legacy/App.jsx, src/modules/maTeamB1/TeamMaB1.jsx, src/modules/notifications/alter.js, src/modules/notifications/components/NotificationBell.jsx, src/modules/notifications/components/NotificationCenter.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/erfahrung/repository.js, src/lib/ketten/repository.js, ... but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, src/lib/dienste.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/ablage.js is dynamically imported by src/lib/dokument/einDokument.js, src/lib/erfahrung/lesen.js, src/lib/ketten/repository.js, src/lib/lnPapier.js but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/demo/dokumente.demodata.js, src/lib/demo/erfahrung.demodata.js, src/lib/demo/kontrolle.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/repositories/planung.js is dynamically imported by src/lib/ketten/repository.js, src/modules/audit/mappeQuellen.js, src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/archivAbruf.js, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geo.js is dynamically imported by src/legacy/App.jsx, src/modules/kraftstoff/hooks.js, src/modules/stammdaten/BaustellenAdressenPanel.jsx, src/modules/unterkunft/components/UnterkunftHaeuser.jsx but also statically imported by src/legacy/App.jsx, src/lib/assistent/faktenraum.js, src/lib/geld.js, src/lib/kartenlink.js, src/modules/einsatzsteuerung/components/AdressenErfassen.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/baustellenOrt.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/lib/fuelwkTreffpunkt.js, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/wochenPrognose.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geld.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/lib/backup.js, src/lib/bugs947/wochenGeld.js, src/lib/globalSuche.js, src/lib/margeRechnungSchalter.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abschluss/repository.js is dynamically imported by src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/monatSperre.js, src/modules/dokumentation/repository.js, src/modules/lohn/stundenlohnTabelle.js, src/modules/lohn/urlaubKuerzungRepository.js but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/modules/abschluss/components/MonatsAbschluss.jsx, src/modules/antraege/repository.js, src/modules/datencenter/components/DatencenterView.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/klaerung.js is dynamically imported by src/modules/abschluss/repository.js, src/modules/dokumentation/repository.js but also statically imported by src/legacy/App.jsx, src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx, src/modules/lohn/components/KlaerungTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnPostfach.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/repository.js is dynamically imported by src/modules/abwesenheit/repository.js, src/modules/dokumentation/repository.js, src/modules/lohn/components/NachweisTab.jsx, src/modules/lohn/stundenlohnTabelle.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/buero.js, src/modules/lohn/bueroPersonal.js, src/modules/lohn/components/KonditionenGueltigAb.jsx, src/modules/lohn/components/LohnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fuhrpark/repository.js is dynamically imported by src/lib/demo/altSchirme.demodata.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/einsatzsteuerung/components/SaatPanel.jsx, src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx, src/modules/fuhrpark/components/SchadenMelden.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, src/modules/bestaetigung/hooks.js, src/modules/bestaetigung/index.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/kraftstoff/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js, src/modules/postfachDomaenen/quellen.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/dateien/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/unterkunft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/einsatzsteuerung/components/SaatPanel.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fahrgemeinschaft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/durchfuehrung/repository.js, src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/krankDfSchalter.js is dynamically imported by src/modules/durchfuehrung/repository.js but also statically imported by src/modules/durchfuehrung/krankZurueck.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/zeitbefund/istSchritte.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/durchfuehrung/hooks.js, src/modules/durchfuehrung/kontrolle.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verwaltung/repository.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/lohn/bueroUrlaubHalbtag.js, src/modules/lohn/repository.js, src/modules/lohn/sammelfreigabe.js, ... but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/lib/demo/palette.demodata.js, src/modules/abwesenheit/components/AbwesenheitenView.jsx, src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/anforderungen/anforderungen.js is dynamically imported by src/modules/kraftstoff/anforderungSchliessen.js, src/modules/ln/anforderungSchliessen.js but also statically imported by src/modules/anforderungen/dispoAnsicht.js, src/modules/anforderungen/fuerDichAnsicht.js, src/modules/anforderungen/index.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/maHeute/aufgabenQuellen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/ln/repository.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/ln/rechnungRepository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/ln/components/LnManagementView.jsx, src/modules/ln/components/LnwTab.jsx, src/modules/ln/components/SakraLnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kartenlink.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/repository.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/postfachDomaenen/quellen.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/material/baustellenQr.js, src/modules/material/components/BaustellenQr.jsx, src/modules/material/components/MaterialMaBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kaskade-journal.js is dynamically imported by src/modules/verwaltung/repository.js but also statically imported by src/lib/baustelleCascade.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/listenLeser.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/datencenter/nachweisPaketVorbereiten.js, src/modules/datencenter/repository.js but also statically imported by src/components/GlobalSearch.jsx, src/legacy/App.jsx, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/ln/components/LnPostfach.jsx, src/modules/ln/components/LnwTab.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/koordination/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js but also statically imported by src/legacy/App.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/nachrichtenRepository.js, src/modules/koordination/components/GfCockpit.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/todo/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/modules/todo/components/erinnerungenAusloesen.js, src/modules/todo/erinnerungsWaechter.js, src/modules/todo/hooks.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dispoteam/modern.js is dynamically imported by src/modules/dispoteam/gruppe.js but also statically imported by src/modules/dispoteam/components/DispoGruppe.jsx, src/modules/dispoteam/components/DispoTeamKopf.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/components/Moderne.jsx, src/modules/dispoteam/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/legacy/App.jsx, src/modules/abwesenheit/ausDurchfuehrung.js, src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx, src/modules/abwesenheit/components/MaAuNachreichen.jsx, src/modules/abwesenheit/components/MaUrlaubAenderung.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/sonderfall.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/hooks.js but also statically imported by src/modules/lohn/sonderfallNamen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/nachweisPaket.js is dynamically imported by src/lib/dokument/geraet.js but also statically imported by src/lib/dokument/katalog.js, src/lib/dokument/nachweisPaketDokument.js, src/modules/datencenter/nachweisPaketVorbereiten.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/lohnPforte.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/hooks.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/legacy/App.jsx, src/modules/diagnose/components/DiagnoseView.jsx, src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/LohnkostenAblage.jsx, src/modules/statistik/components/StatistikBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenQuellen.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/firmenkosten.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnkosten.js but also statically imported by src/modules/koordination/components/GfCockpit.jsx, src/modules/statistik/components/StatistikBereich.jsx, src/modules/statistik/components/Wirtschaft.jsx, src/modules/statistik/components/WirtschaftCockpit.jsx, src/modules/statistik/useFirmenErgebnisse.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bautagebuch/logic.js is dynamically imported by src/modules/bautagebuch/repository.js but also statically imported by src/modules/bautagebuch/components/BautagebuchBuero.jsx, src/modules/bautagebuch/components/BautagebuchEintrag.jsx, src/modules/bautagebuch/components/BautagebuchKnopf.jsx, src/modules/bautagebuch/repository.js, src/modules/dokumentation/buecher/einsatzleitung.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/projekte/qmFreigabe.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/demo/kontrolle.demodata.js, src/lib/demo/palette.demodata.js, src/lib/demo/qualitaet.demodata.js, src/modules/phasec/PhaseCSchirme.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/dokument.js is dynamically imported by src/modules/arbeitsunfall/verbandbuchPdf.js but also statically imported by src/lib/dokument/nachweisPaketDokument.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/buch.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/logic.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/pdf.js is dynamically imported by src/lib/dokument/geraet.js, src/modules/arbeitsunfall/verbandbuchPdf.js, src/modules/audit/mappePdf.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/repository.js, ... but also statically imported by src/modules/lohn/components/LohnBereich.jsx, src/modules/statistik/components/StatistikBereich.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dokumentation/zip.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/projektierung/components/AustauschAbschnitt.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/entscheidungen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/befehle.metier.js, src/modules/statistik/befunde.js, src/modules/statistik/components/WirtschaftCockpit.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/durchfuehrung/kontrolle.js is dynamically imported by src/modules/audit/mappeQuellen.js but also statically imported by src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verlauf/aktionen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/erfahrung/components/ErfahrungAbschnitt.jsx, src/modules/verlauf/components/VerlaufView.jsx, src/modules/verlauf/repository.js, src/modules/zeitbefund/components/Zeiterfassung.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/fuhrparkAbzug.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
+
+ ❯ |baenke| src/__tests__/parcours-016-1111/postfach-start-kw.test.js (3 tests | 1 failed) 11ms
+     × ③ sans Kasten dans la semaine en cours : le plus récent passé, jamais le plus vieux 7ms
+[welt] Migrationen + Seed: 17175 ms
+[welt] Wochen: 25 KV, 25 Tabellen
+[welt] app_state: 136 Schlüssel, 8.3 MB — Welt in 19499 ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/__tests__/hotfix-arbzg-regelung-schirm-1113.test.jsx > hotfix 13.11 · écran Arbeitszeitregelung > ④ Stammdaten : la section n'existe que sous le droit sonder.arbzg_regelung (App.jsx, au-dessus des Stammdaten ; StammdatenSchirm inchangé)
+AssertionError: expected '\ufeff/* eslint-disable react-hooks/i…' to match /\{view==="stamm"&&arbzgRegelungRec…/><\
+
+- Expected:
+/\{view==="stamm"&&arbzgRegelungRecht\("sonder\.arbzg_regelung",drole\)&&<Sec anker="stammdaten\.arbzg_regelung"[^>]*t=\{ARBZG_REGELUNG_TEXT\.titel\}[^>]*><ArbzgRegelungSchalter toast=\{props\.toast\}\/><\/Sec>\}\{view==="stamm"&&<Stammdaten /
+
++ Received:
+"﻿/* eslint-disable react-hooks/immutability, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
+// ============================================================
+//  JOSAN v15_1 — App principale (Vite)
+//  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
+// ============================================================
+import { klartextBreit } from \"../lib/klartextBreit.js\"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from \"../lib/tagMarken.js\"; import { doppelklick } from \"../lib/doppelklick.js\";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
+import { schichtLuecken, lueckeKurz } from \"../lib/schichtVollstaendig.js\"; import { persistTeile } from \"../lib/planTeilSchreiben.js\"; import { adresseNachUmbenennen } from \"../lib/adresseUmbenennen.js\"; import { indexDifferenz, indexMischen } from \"../lib/indexDifferenz.js\"; import { NUR_LESEN_PLAN } from \"../lib/kastenTexte.js\";   // W1-h 05-H1, 06-H1
+import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from \"../lib/tagDuplizieren.js\";
+import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from \"../lib/aenderungUebertragen.js\";
+import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from \"../lib/schichtSpuren.js\";
+// Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
+import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from \"../lib/wochenplanZeilen.js\";
+import { sollNormalisieren, sollText } from \"../lib/sollBesetzung.js\"; import { dialogA11y } from \"../lib/dialogFokus.js\";   // T31 (13.11) : rôle dialog, nom, focus, Tab piégé
+import React from \"react\"; import { createPortal } from \"react-dom\"; import { Stammdaten } from \"../modules/stammdaten/StammdatenSchirm.jsx\"; import { nameLeerUrteil } from \"../modules/konto/nameLeerHinweis.js\";   /* T44 konto:name_leer_hinweis (M6 wsyh) — pose AVANT le commentaire de fin de ligne, sinon le // l avale en silence */   // KOMM-11 : l'ex-écran Mitteilungen rendu dans Team › Anfragen (audit de parité A, 09.11)
+import { C, css, FONT_STACK } from \"../styles.js\"; import { AppStil } from \"../hooks/useAppStil.js\"; import { usePasstPlatzhalter } from \"../lib/feldPassung.js\";
+import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben, anzeigeAnwenderMelden } from \"../lib/ui-schrift.js\";
+// 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
+// La logique vit hors de l ecran (`lib/menue.js`) : App.jsx n appelle que des
+// fonctions nommees, et chacune est mesuree par un banc sans React.
+import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAnzeige,
+  gruppenZaehler, ohneKlammer, gruppenOrdnen, mobbarAnsichten } from \"../lib/menue.js\"; import { verlaufNutzungLesen } from \"../lib/verlaufNutzung.js\"; // r3638 TEMPO : le compteur du menu vient du serveur (même ligne)
+// La file unique (F5, D1) : un chiffre par module, une seule source.
+import { zaehlerFuerMenue, zaehlerUnvollstaendig } from \"../lib/entscheidungen.js\"; import { wmOhneGriff } from \"../modules/einsatzsteuerung/wmGriffSchalter.js\"; import { bandMitVorwarnen } from \"../modules/assistent/bandVorwarnen.js\";   // P37 (train 44) : la poignee du Wochenplan, derriere sa cle ; SM-04 (train 44) : la bande de l ecran vise porte aussi les Vorwarnungen (josan.vorwarnen, AUS)
+// Clause 407 (N1, N3) : la file du profil, pour retrouver un dossier par son empreinte et pour la loupe.
+import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from \"../lib/entscheidungen.js\";
+// La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
+// absente y reste absente, et la file la rend « nicht gemessen ».
+import { weltFuerKoordination } from \"../modules/koordination/sichten.js\"; import { gfMenuGruppe } from \"../modules/koordination/gfKontrolle.js\";import { toastRueckgaengigAn, RUECKGAENGIG_MS } from \"../modules/rueckgaengig/angebot.js\"; import { meldeWieder } from \"../modules/rueckgaengig/wiederMelden.js\"; import { rueckgaengigGesperrt } from \"../modules/rueckgaengig/monatGarde.js\";   // T29 12.11 : interrupteur read_from[\"ui:toast_rueckgaengig\"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from \"../lib/geraete-schluessel.js\";
+import { kundenModusGemerkt } from \"../lib/kundenmodus-sperre.js\";
+import { LOGO } from \"../lib/logo.js\"; import LinienLogo from \"../components/LinienLogo.jsx\"; import { PwIcon, PwTitel } from \"../components/ProfilWahlZier.jsx\"; import { PW_STIL } from \"../components/profilWahlStil.js\";   // 06.11 design : le logo au trait (barre, chargement, portail)
+// 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
+// point de passage autorise vers le carnet — il rend \"\" au lieu de deviner.
+import { baustellenAdresse, adressSchluessel } from \"../lib/baustellen-adresse.js\";
+import { LANG, tt, ttSatz, ttFor, activeLocale } from \"../i18n.js\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import { fehlerzustandAn } from \"../modules/gemeinsam/FehlerZustand.jsx\";   // 30.10 G7/G6
+import { supabase } from \"../supabase.js\"; import { rechnungSchonErfasst, rechnungDoppeltText } from \"../lib/rechnungDoppelt.js\";
+import { eigeneUnterweisungen } from \"../lib/eigene-unterweisungen.js\";
+import { DAYS, DAYS_S, isoWeek, isoJahr, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag, quartalLabel } from \"../lib/dates.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+// 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
+// un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
+// procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
+// même source que le board des Bestätigungen (UnbestaetigtBoard l.130).
+import { setVerlaufAkteur, akteurErwarten, logEreignis, verlaufAkteur, akteurPerson, verlaufListe, verlaufScheibenCache, verlaufScheibenVergessen, EVENTLOG_TAG_PRAEFIX } from \"../lib/verlauf.js\"; import { fotoLader } from \"../lib/fotoLader.js\"; import { verlaufFuerBilanz, bilanzBezuege } from \"../lib/verlaufMarke.js\"; // 26.10.2026 PERF WP3 : même ligne (App.jsx est cité par numéro de ligne)
+import { schichtStatusSpur } from \"../lib/planspur.js\";
+// 05.09.2026 (nuit) · S18 KONF2 — NOMMER une Baustelle est un acte, et il
+// n'en restait aucune trace (sa suppression en laissait une, son baptême
+// non). La DÉCISION — quel code, quel avant/après, une seule ligne par nom
+// posé et non une par frappe — vit dans son module, où un banc la joue
+// vraiment ; ici il ne reste que le branchement. Voir baustellenName.js.
+import { namensWaechter } from \"../modules/verlauf/baustellenName.js\"; import { vorStichtag } from \"../modules/notifications/stichtag.js\";   // Inhaber 04.11 : Mitteilungen-Chat neu gestaltet (T36 W3 : MaTon, ChatLeer, sortiereChatListe partent avec MsgsView dans son module)
+// 06.09.2026 (nuit) · S03 KONF2 — MÊME FAMILLE, UN CRAN PLUS BAS : l'heure du
+// jour. Le champ Uhrzeit émet AUSSI à chaque frappe, et la cloche partait donc
+// au premier caractère (« 06:00-16:00 → 1 »), une seule fois, pendant que le
+// journal, lui, se taisait complètement tant que personne n'avait confirmé.
+// Les deux décisions — quel fait, et qui de la cloche ou du journal en
+// dépend — vivent dans schichtZeit.js, avec leur banc.
+import { zeitWaechter, schichtAenderungsPlan } from \"../modules/verlauf/schichtZeit.js\";
+// 05.09.2026 · décision 25 de Proprietaire — la semaine courante manquante se
+// CRÉE et l'écran y saute. La règle est pure (elle se mesure sans DOM).
+// 24.09.2026 — L'ÉCRITURE A QUITTÉ CE FICHIER. Elle tenait en six lignes au
+// milieu de l'effet de chargement, et aucun banc ne pouvait la JOUER : ni le
+// refus de droit de `writeWeek`, ni la ligne de Verlauf qui partait quand
+// même. Elle vit dans `lib/laufendeWoche.js`, avec sa chaîne mesurée ; ici
+// il ne reste que l'écran (setData/setWi) et l'appel.
+// 06.09.2026 · S61 — `wocheNeuVerankern` : la semaine affichée se retrouve
+// par son TAG chaque fois que `data.weeks` change de longueur (voir le bloc
+// de commentaire de ladeplan.js). Sans elle, l'écran dérivait en silence.
+import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
+  wocheNeuVerankern, bootVorab, bootZustandLesen, flaggeUndIndex } from \"../lib/ladeplan.js\"; import { imLeerlauf } from \"../lib/imLeerlauf.js\"; import { kraftstoffLeitstandVorladen } from \"../lib/kraftstoffVorladen.js\"; import { archivPlanen, archivAbrufen } from \"../lib/archivAbruf.js\";   // R3.5.5 EXT-27 H7
+import { laufendeWocheAnlegen } from \"../lib/laufendeWoche.js\";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from \"../lib/vortag.js\";import \"../modules/ma-design/ma-stil.js\";import { maAppMarke } from \"../modules/ma-design/maAppMarke.js\";import { useWurzelMarke } from \"../modules/gemeinsam/wurzelMarke.js\";import MaHeuteTor from \"../modules/ma-design/MaHeuteTor.jsx\";import { grussVorname } from \"../modules/ma-design/kopfLogik.js\";import { meinMaterialNetto } from \"../modules/maB3/meinNetto.js\";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from \"../lib/bugs947/monatsgarde.js\";import { sichtbareWahl, wahlIstSichtbar } from \"../lib/bugs947/sichtbareWahl.js\";import { deMenge } from \"../lib/bugs947/deZahl.js\";import { frischerWert } from \"../lib/bugs947/frischerWert.js\";import { wocheDesTages } from \"../lib/bugs947/wochenFinden.js\";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from \"../lib/bugs947/periode.js\";import { esc, sichereUrl } from \"../lib/bugs947/htmlText.js\";import { tempPasswort } from \"../lib/bugs947/zufall.js\";import { istHM } from \"../lib/bugs947/zeit.js\";import { geburtstagHeute } from \"../lib/bugs947/geburtstag.js\";import { wochenEinnahmen } from \"../lib/bugs947/wochenGeld.js\";import { umbenennenPlan, wocheUmbenennen, karteUmhaengen } from \"../lib/bugs947/umbenennen.js\";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from \"../modules/ln/lnMonatSperre.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
+import { kopieDurchDieTuer } from \"../lib/kopieTuer.js\";
+import { gemerkt, wochenFuerMonate, wochenUm } from \"../lib/planSelektoren.js\"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from \"../lib/format.js\"; import { uhrzeitAnzeige } from \"../lib/uhrzeitAnzeige.js\"; import { meineFiche } from \"../modules/einsatzsteuerung/meineSchicht.js\"; import NichtGesendetMarke from \"../modules/einsatzsteuerung/components/NichtGesendetMarke.jsx\"; import { maeClientAn } from \"../modules/bestaetigung/maeClient.js\";   /* R35 Cockpit : l heure se lit d une seule graphie */ import { msgsErinnerungErneuern } from \"../lib/msgsErneuern.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from \"../lib/planNachricht.js\"; import MaSchichtInfo from \"../components/MaSchichtInfo.jsx\"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben, nichtGesendeteSchichten, planAusschluss, waGesendet, waPersonGesendet, zellNamenImText, personenKanon, waOhneUmhaengen } from \"../modules/einsatzsteuerung/planSenden.js\"; export { WochenboardGrid }; import PlanSendenZeile, { PlanNichtGesendetHinweis } from \"../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx\"; import { nichtGesendetHinweisAn } from \"../modules/einsatzsteuerung/nichtGesendetSchalter.js\"; import { useErinnerungenWoche } from \"../modules/bestaetigung/erinnerungenWoche.js\"; import { useWaOhne } from \"../modules/einsatzsteuerung/useWaOhne.js\"; import WaZeileHinweis from \"../modules/einsatzsteuerung/components/WaZeileHinweis.jsx\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
+import { planBildBlob } from \"../lib/planBild.js\";
+// SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
+// à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
+// monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
+import { verbundenFuer } from \"../lib/smart/verbunden.js\";
+import VerbundenPanel from \"../modules/smart/components/VerbundenPanel.jsx\";
+import { urlaubsAnspruchStandard, vertragsAnspruch } from \"../lib/vertrag.js\"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from \"../modules/verwaltung/urlaubSaisieFest.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+// S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from \"../modules/verwaltung/logic.js\"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from \"../modules/verwaltung/einladung.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from \"../modules/verwaltung/zugaengeLesen.js\"; import { urlaubMaKonto } from \"../modules/verwaltung/urlaubMaAnzeige.js\";   /* T41 VW-18 */
+// 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
+// existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
+// la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
+import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, istVerweigert, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, schreibMarkeVergessen, ausstandWiederherstellen, aufSchreiben } from \"../lib/storage.js\";
+// 05.09.2026 · S97 — les phrases du conflit et de la file d'attente (module pur).
+// 28.09.2026 · n°461 (c) — `kollisionsMeldung` entre EN TÊTE de cette liste :
+// le banc S97 (agenten-konf2-S97, l. 207) épingle la fin de cette ligne mot
+// pour mot, et c'est une règle — le miroir doit passer par le module pur.
+import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitText } from \"../lib/kollisionsText.js\";
+// 28.09.2026 · UPDATE 14, n°461 — les deux clefs qui ne portent aucune saisie.
+import { istProjektion, projektionAufFrisch } from \"../lib/projektionen.js\";
+// 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
+import { schreibFile } from \"../lib/schreibfile.js\"; import { eingabeBeginnt } from \"../modules/pwa/neue-version.js\"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from \"../lib/planAntwortUebernehmen.js\";
+import { letzteSchreibfolge } from \"../lib/letzteSchreibfolge.js\";
+import { distanceKm, naehe, adresseAusPunkt } from \"../lib/geo.js\"; import { baustellenOrt } from \"../lib/baustellenOrt.js\"; import { kurzLinkPunkt } from \"../lib/kartenlink.js\";   // HOTFIX-FLOTTE 11.11 : Adresse der Baustelle = Treffpunkt (ligne remplacée)
+import { demoData } from \"../lib/demoData.js\"; import { fehlerInSicht } from \"../lib/fehlerInSicht.js\"; import MaC2Antrag from \"../modules/ma-einreichen/MaC2Antrag.jsx\"; import { MQ_EINR } from \"../modules/ma-einreichen/mq.js\"; import { C2_ANTRAG_TYPEN } from \"../modules/ma-einreichen/ma-c2-verdrahtung.js\"; import { teamServer } from \"../modules/chat/teamRechte.js\"; import { EINGANG_ART } from \"../modules/ma-einreichen/ma-c2-verdrahtung.js\"; import MaC2SucheTor from \"../modules/ma-suche/MaC2SucheTor.jsx\"; import { teamAbteilungZiel } from \"../modules/maTeamB1/teamZiel.js\"; import { vorschussHeuteSchonText } from \"../modules/antraege/timeline.js\"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
+// S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
+// régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from \"../modules/verwaltung/repository.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from \"../modules/verwaltung/ablaufBestand.js\"; import { eigeneBueroTage } from \"../modules/verwaltung/bueroTageEigene.js\"; import { NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ, darfNotfallkontaktLesen } from \"../modules/verwaltung/notfallkontakt.js\";   // VW-04 · K09.19 (la phrase) et K26.7e (l'export Excel) : la RÈGLE du serveur, jamais recopiée
+// 01.10.2026 · G5 : la prévision du régime de blocage, par son chemin (elle est
+// pure et sans écran, donc elle n'a pas besoin d'être chargée à la demande).
+import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from \"../modules/verwaltung/regimeVorschau.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+// 01.10.2026 · S2 : la prévision du besoin par semaine et par fonction, pure.
+import { bedarfsprognose } from \"../lib/bedarfsprognose.js\";
+/* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
+  VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from \"../lib/vorschauAblauf.js\"; /* eslint-enable no-unused-vars */
+import Bestaetigen from \"../components/Bestaetigen.jsx\"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from \"../lib/kontenCache.js\"; import ZahlFeld from \"../components/ZahlFeld.jsx\"; import SichtAnker from \"../components/SichtAnker.jsx\"; import { zahlAnzeige } from \"../lib/zahlEingabe.js\"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
+import FrageHost from \"../components/FrageHost.jsx\"; import { arbzgZelle, arbzgAusnahmeOffen, arbzgRefusText } from \"../modules/assistent/arbzgZelle.js\"; import { kontingentZelle, kontingentFuerName, kontingentFreigabeVormerken, kontingentFreigabeEreignis, kontingentAn, KONTINGENT_TEXT } from \"../lib/planung/vertragsKontingent.js\"; import KontingentMarke from \"../modules/einsatzsteuerung/components/KontingentMarke.jsx\"; import WochenkontingentListe from \"../modules/stammdaten/WochenkontingentListe.jsx\";   /* HOTFIX 19.11 · Planung nach Vertrag (planung:vertrag_kontingent_1119 / _sperre_1119, AUS) */ import { arbzgAusnahmeVormerken } from \"../lib/arbzgSchreiben.js\";   // JA4 (12.11) : l écran demande à la porte ArbZG de T37 avant le geste (josan.arbzg_tor ET planung:arbzg_streng ; AUS = comme avant)
+import { frage } from \"../lib/frage.js\"; import { passwortFehlerText, dateiLaden, antragVorlageNehmen } from \"../ma/profilHilfen.js\"; import { verfSchreiber } from \"../lib/entprellen.js\"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from \"../modules/abwesenheit/arbeitStattUrlaub.js\"; import { schutzTor, schichtSchutzAn, eintragDerSchicht, entzugMeldung, schichtOrt, schutzMengeTor, schutzZusatz, zieleImKasten, zieleAusAktionen, zellPerson } from \"../lib/planung/bestaetigteSchichtSchutz.js\";   /* HF 19.11 planung:bestaetigte_schicht_schutz_1119 */
+// Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
+import { echtzeitSammler, relesenAuftrag, relesenVereinen, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from \"../lib/echtzeitAbgleich.js\"; import { einzelLauf, leseBuendel, wochenBehalten, wochenGleich } from \"../lib/refreshLauf.js\"; import { versionsTout } from \"../lib/versionsTout.js\";   // EGRESS-TOUT 29.10.2026   // W2 P03
+import { kanalZustand } from \"../lib/kanalstatus.js\"; import { vorwarnZeilen } from \"../modules/assistent/components/JosanVorwarnung.jsx\";   // JA7 (12.11) : Josan warnt vor, dans la Lage du profil qui doit agir (interrupteur josan.vorwarnen lu par la carte ; AUS = rien)
+import OfflineLeiste from \"../components/OfflineLeiste.jsx\"; import * as ausstandDatei from \"../lib/ausstandDatei.js\";   // H2-bis tour 8 · MA-1 : statique, un seul mode (hors ligne, les gestes spur_zu_gross doivent être là)
+// 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
+// un geste, un avertissement la derniere minute, puis la sortie.
+//
+// IMPORTE UNE SEULE FOIS, et il l a ete DEUX fois : deux fenetres ont pose le
+// meme garde le meme jour, chacune pour son ecran (le tiroir du bureau, et la
+// coque du Mitarbeiter qui n a pas ce tiroir). Les deux montages sont justes
+// et restent ; le second import, lui, redeclarait le meme nom, et un module
+// qui redeclare un nom NE SE PARSE PAS. App.jsx etait casse sur v2-socle, le
+// lint le disait en un mot et aucun banc ne le lisait.
+import SitzungsWache from \"../components/SitzungsWache.jsx\";
+import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from \"../lib/planungsAssistent.js\";
+import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from \"../lib/qualisStand.js\";
+import { frischGelesen, kontoAktuell } from \"../lib/storage.js\"; import { heuteKarteBauen, heuteKarteSchreiben, heuteKarteSchalterLesen } from \"../modules/einsatzsteuerung/maHeuteKarte.js\"; import { entfernenAnkuendigen } from \"../lib/schrumpfRefus.js\"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from \"../modules/abwesenheit/krankIst.js\"; import { useAbwesenheitsPruefer } from \"../modules/abwesenheit/useAbwesenheitsPruefer.js\"; const BILANZ_GEFRAGT={current:\"\"};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */ import { schalterAn, schalterAn as authSchalterAn } from \"../data/backendFlag.js\"; const PASSWORT_MIN=()=>(authSchalterAn(\"auth:passwort_zehn\")?10:6);   /* C6 · T-02 (audit transverse, 41) : plancher 10 derrière read_from[\"auth:passwort_zehn\"] (AUS = 6 comme avant ; fiche docs/schalter/auth-passwort-zehn.md) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
+import { anzeigeDokumente } from \"../lib/unterwegs-mappe.js\"; import { nachweisSicht, qualisZumSchreiben } from \"../lib/befaehigungen.js\";   // Dokumente & Befähigungen (27.10.2026)
+// ============================================================
+//  W5 · 30.09.2026 — L'INTÉGRATION DE LA PHASE W (clause 241).
+//
+//  W1 (clause 241 ①) : la personne EFFECTIVE d'une ligne du plan est
+//  « abgerechnet als » quand elle est remplie, « gemeldet als » sinon (la
+//  colonne vide est son placeholder « wie gemeldet », clause 242). La règle
+//  n'est écrite NULLE PART ici : elle vit dans `effektiveZelle` (lib/woche.js)
+//  et ce monolithe ne fait que l'appeler. `empfaengerWechsel` dit qui gagne et
+//  qui perd la Schicht entre deux états d'une cellule ; `empfaengerSpur` écrit
+//  la ligne de Verlauf ; `entzugGrund` donne au retiré son motif.
+// ============================================================
+import { effektivePerson, empfaengerWechsel, empfaengerSpur, entzugGrund, bestaetigteDerSchicht, zwillingNeuBestaetigen }
+  from \"../modules/einsatzsteuerung/personen.js\";
+//  W3 (clause 241 ③) : le champ des noms PROPOSE au lieu de refuser. Il tient
+//  la frappe lui-même (la loi d'écho de StabilesFeld), ne pose que des valeurs
+//  RÉSOLUES, et rend le refus SOUS le champ au lieu de le crier par un toast.
+//  La cellule ne reçoit donc plus jamais un préfixe : le retour muet de `setP`
+//  et `nameEntgangen` n'ont plus d'objet.
+import NamensWahl from \"../modules/einsatzsteuerung/components/NamensWahl.jsx\";
+import { namenEintraege, texteEintraege } from \"../modules/einsatzsteuerung/namen.js\";
+//  W2 (clause 241 ②) : plusieurs planificateurs sur la même semaine. La
+//  question que la fusion ne tranche pas va à l'écran, jamais au hasard ; la
+//  pastille dit qui tient un Kasten en ce moment.
+import PlanKonflikte from \"../modules/einsatzsteuerung/components/PlanKonflikte.jsx\"; import ErsatzListe from \"../modules/einsatzsteuerung/components/ErsatzListe.jsx\";   // QCM PK.1 (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
+import PlanPraesenz from \"../modules/einsatzsteuerung/components/PlanPraesenz.jsx\"; import { praesenzSchlag } from \"../modules/einsatzsteuerung/praesenzSchlag.js\";   // QCM W1K.3 : le lecteur garde « wer plant gerade » (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
+//  W4 (clause 241 ④) : l'Assistent EXPLIQUE son classement et PROPOSE selon
+//  le style de la maison. Les trois libs sont pures ; le panneau n'écrit
+//  rien — ses deux gestes sortent et repassent par la porte de la saisie
+//  (`setP` / « 1-Klick einplanen »), jamais par un chemin à lui.
+const AssistentPanel=faul(()=>import(\"../modules/einsatzsteuerung/components/AssistentPanel.jsx\"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+// 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
+import BaustelleEigentum from \"../modules/einsatzsteuerung/components/BaustelleEigentum.jsx\";
+//  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
+//  garde le texte, ne juge qu'une valeur COMPLÈTE — sortie, Entrée, choix
+//  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
+//  Les portes ne faiblissent pas : elles refusent exactement ce qu'elles
+//  refusaient, seulement plus tard et une fois.
+import GeduldigesFeld from \"../components/GeduldigesFeld.jsx\";import StammKopf from \"../modules/stammdaten/StammKopf.jsx\";import { STAMM_ORDNUNG, sprungId, zielStundenNormal } from \"../modules/stammdaten/stammSchirm.js\";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */ import KontoUmhaengen from \"../modules/stammdaten/KontoUmhaengen.jsx\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   /* D9 (04.11.2026, décision n°9) : « Konto umhängen » */
+import { zahlUrteil, zahlWert } from \"../lib/eingabeUrteil.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { treffpunktDarf } from \"../lib/treffpunktRecht.js\"; import { darfBaustellenAdresseBearbeiten } from \"../modules/stammdaten/baustellenAdressen.js\";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
+import { planungsstil, stilText } from \"../lib/planungsstil.js\";
+import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
+  from \"../lib/planungsVorschlaege.js\";
+// U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
+// décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
+/* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , schichtKosten, kostenText, kostenZeilen, LAGE, LAGE_RANG, optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, STRATEGIE_REIHENFOLGE, STRATEGIE_SATZ, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
+  // S33 (05.09.2026) — la branche Wochenplan de la cascade de l'Austritt :
+  // la règle est pure et vit dans le module, cet écran applique et trace.
+  , austrittSchichten, austrittZelleLeeren, AUSTRITT_PLAN_GRUND
+  // S34 (05.09.2026) — ce que le départ laisse SANS PROMESSE : les Schichten
+  // gardées que personne n'a confirmées, et que l'homme ne pourra plus
+  // confirmer une fois sa fiche retirée.
+  , austrittOffeneZusagen
+  // S34 · KONF2 2e passe (06.09.2026) — ce que la porte de confirmation
+  // RETIENT au mois affiché, par homme. Sans elle le Lohn-Monat n'affiche pas
+  // une ligne à 0,00 € : il n'affiche AUCUNE ligne, et le marqueur
+  // « ausgeschieden » n'a plus de support où se lire.
+  , stummeLohnzeilen
+  // S35 · KONF2 (05.09.2026) — les motifs des DEUX derniers verrous de la
+  // porte, pour que la ventilation de l'Assistent cesse de retomber sur le
+  // code brut. Les deux chaines EXISTENT et les cinq langues les portent
+  // (i18n.auto.js) : aucun libelle neuf n'entre par cette correction.
+  , UNBEKANNT_TEXT, KEIN_DATUM_TEXT
+  // S35 · KONF2 passe 2 (05.09.2026) — le CODE du verrou d'absence, pour que le
+  // bloc « 🔒 Nicht verfügbar » du MEME panneau cesse de fabriquer son motif a
+  // la main a cote de la porte. Une constante, pas une chaine recopiee : un
+  // libelle recopie divergerait au premier correctif de la porte.
+  , SPERRE } from \"../modules/einsatzsteuerung/logic.js\"; /* eslint-enable no-unused-vars */
+import GlobalSearch from \"../components/GlobalSearch.jsx\";
+import DateiVorschau from \"../components/DateiVorschau.jsx\"; import LnDateiVorschau from \"../modules/ln/components/LnDrehAnsicht.jsx\";   /* HF22 : l'aperçu LN de l'ancien écran porte l'outil « drehen » (clé ln:drehen) */
+import StabilesFeld from \"../components/StabilesFeld.jsx\";import { wocheAendern } from \"../lib/wocheEntwurf.js\";import { weekEinsaetzeGemerkt as weekEinsaetze } from \"../lib/weekEinsaetzeCache.js\";import { leerlaufNach } from \"../lib/leerlauf.js\";import { GemerkterTeil } from \"../hooks/GemerkterTeil.js\";import { useMinutenTakt } from \"../hooks/useMinutenTakt.js\";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
+import DatumFeld from \"../components/DatumFeld.jsx\"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from \"../modules/stammdaten/eintritt.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
+// 15.11 · ordre du propriétaire : le Wochenplan ne lit plus l'historique (marques « corrigé » retirées du plan) — ligne neutre
+const DurchfuehrungBoard=faul(()=>import(\"../modules/durchfuehrung/components/DurchfuehrungBoard.jsx\"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+// ============================================================
+//  29.09.2026 · Z4 DE LA PHASE C BIS — L'ÉCRAN DE LA SAISIE DES HEURES.
+//
+//  Il n'est PAS exporté par `modules/zeitbefund/index.js`, et c'est une
+//  décision de Z2, pas un oubli : ce fichier-là est importé par les LECTEURS
+//  (la paie, le Nachweis, la feuille LNW, la fabrication de PDF) qui tournent
+//  aussi hors navigateur. Y exporter un `.jsx` tirerait React dans tout ce
+//  graphe — exactement ce que [[chargement-95-morceaux-eager]] a fait payer
+//  5 405 ko au démarrage. On l'importe donc par son chemin, comme le board.
+// ============================================================
+const Zeiterfassung=faul(()=>import(\"../modules/zeitbefund/components/Zeiterfassung.jsx\"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+import MaSearch from \"../components/MaSearch.jsx\";
+// 30.09.2026 · D5 (clause 219, section 5, écran 16) — l'accueil du jour du
+// Mitarbeiter. L'écran ne calcule rien : `lib/sakra-mappe.js` lui remet une
+// Mappe où chaque section dit elle-même si elle a été mesurée.
+// 01.10.2026 · S4 (Wortlaut 268 §5, Wortlaut 274 §9)
+// 07.10.2026 · SMART v2, lot B — le Kompass vit dans la Lage (modules/smart/Lage.jsx) ;
+// la coque ne le monte plus elle-même, et ne lit plus KOMPASS_HEIMAT.
+// 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
+// « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
+// reports du Kompass gardés sur l'appareil.
+import { JosanMarke } from \"../modules/smart/components/JosanBand.jsx\"; import { JosanBandImTakt as JosanBand, MinutenTakt } from \"../hooks/MinutenTakt.js\";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from \"../modules/smart/components/JosanKnopf.jsx\"; import { maPastille } from \"../modules/smart/maPastille.js\";   /* SMART CH2 12.11 : pastille du MA, interrupteur smart.ma_pastille (AUS = zahl null comme avant) */ import LageSchirm from \"../modules/smart/components/Lage.jsx\"; import CockpitMetier from \"../modules/cockpitMetier/CockpitMetier.jsx\";   /* T34 (M3, 12.11) : le tableau de bord métier sous la Lage, derrière read_from[\"cockpit:metier\"] AUS */ import { dispoHeute, dispoBestaetigung, dispoErledigen } from \"../lib/smart/startTag.js\"; const LageMitarbeiter=faul(()=>import(\"../modules/smart/components/LageMitarbeiter.jsx\")); const KatalogSchirm=faul(()=>import(\"../modules/smart/components/KatalogSchirm.jsx\")); import WoerterbuchSchirm from \"../modules/smart/components/WoerterbuchSchirm.jsx\"; import { geraeteSpeicher as smartSpeicher } from \"../modules/smart/speicher.js\"; const WochePruefen=faul(()=>import(\"../modules/einsatzsteuerung/components/WochePruefen.jsx\"),{still:true}); import { zwillingWocheAn } from \"../modules/einsatzsteuerung/zwillingWocheSchalter.js\";   /* SMART CH9 (12.11.) : « Diese Woche prüfen » au Wochenplan, AUS smart.zwilling_woche */
+import { beifahrerFuer } from \"../lib/smart/beifahrer.js\"; import { bandSiebenAn, bandSiebenSaetze, bandSiebenMischen } from \"../modules/smart/bandSieben.js\";   /* PLAN SMART 12.11 · CH1 : la bande parle les sept dimensions (AUS smart.band_sieben) */
+import { kastenAnker } from \"../lib/smart/beifahrerPlan.js\"; import { arbzgMapGeregelt, beifahrerPlanQuelleGeregelt as beifahrerPlanQuelle, arbzgRegelungAn } from \"../modules/assistent/arbzgRegelung.js\"; import ArbzgRegelungSchalter, { ARBZG_REGELUNG_TEXT } from \"../modules/stammdaten/ArbzgRegelungSchalter.jsx\";   // HOTFIX 13.11 : Arbeitszeitregelung AUS (planung:arbzg_streng) → aucun avertissement ArbZG (puces, conflits, Einsatzsteuerung, Assistent, Beifahrer) ; l'interrupteur au-dessus des Stammdaten
+// 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
+// pour la Lage et la bande, la Vorschau RESTREINTE du Mitarbeiter et sa bande.
+import { useErfahrungLageQuellen, baustellenDerWoche } from \"../modules/erfahrung/hooks.js\";
+import { vorschauFuerPerson } from \"../lib/smart/vorschauMitarbeiter.js\";
+import { beifahrerMitarbeiterBand } from \"../lib/smart/beifahrerMitarbeiter.js\";
+// 07.10.2026 · SMART v2, lot E — les retenues Kraftstoff proposées, pour « Verbunden ».
+import VerbundenTiroir from \"../modules/stammdaten/VerbundenTiroir.jsx\"; import { stammVorladen } from \"../modules/stammdaten/stammVorladen.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import StammFaulBlock from \"../modules/stammdaten/StammFaulBlock.jsx\";   // M3.perf-stamm (11.11) : Stammdaten — state:fuelreq lu au tiroir 🔗 seulement ; Büro-Personal lu au début du rendu ; read_from[\"stamm:faul\"] (AUS) : blocs du bas posés quand la page les approche
+import { herkunftVon, HERKUNFT_ART } from \"../lib/smart/herkunft.js\";
+import Herkunft from \"../modules/smart/components/Herkunft.jsx\"; import { kiUmschreiben } from \"../modules/assistent/ki.js\";
+import { lageFuer, lageQuellenAus } from \"../lib/smart/lage.js\";
+// 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
+import { dossierFuer } from \"../lib/smart/dossier.js\";
+// Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
+import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen, MA_START_TAB, ansichtVerweigertText } from \"../lib/navigation/adresse.js\"; import { zurStartseite } from \"../lib/startAnsicht.js\";
+import { ortAbonnieren, ortMelden, ortStand } from \"../lib/navigation/ort.js\";
+// Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
+import { fadenBauen, kwText } from \"../lib/navigation/faden.js\";
+import NavFaden from \"../modules/navigation/NavFaden.jsx\";
+// Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
+// Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
+import { tasteDeuten } from \"../lib/navigation/tasten.js\";import { tabZielFuer, tabFuer } from \"../lib/navigation/kurzwege.js\";
+import Tastenblatt from \"../modules/navigation/Tastenblatt.jsx\";
+import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from \"../lib/navigation/merkliste.js\";import { merkSpeicher } from \"../lib/geraete-konto.js\";
+import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from \"../lib/phasec.js\";
+const DossierSchirm=faul(()=>import(\"../modules/smart/components/DossierSchirm.jsx\"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+import { DIMENSIONEN } from \"../lib/smart/dimensionen.js\";
+import { lageMitarbeiter } from \"../lib/smart/lageMitarbeiter.js\";
+import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from \"../lib/assistent/auftraege.js\";
+import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from \"../lib/smart/aufschub.js\";
+import { wacheNeu, wacheMerken } from \"../lib/assistent/veille.js\";
+import { planSchreibenTuer } from \"../lib/assistent/planTuer.js\"; import { mitArbzgTor, antragTuer, ANTRAG_TUER_ARTEN } from \"../modules/assistent/handelnTueren.js\";   // SMART JA5 v2 (12.11) : aperçu ArbZG avant le oui, juge de T37 (josan.arbzg_tor ET planung:arbzg_streng) ; formulaire Urlaub à oui (josan.handeln) ; AUS = rien ne change
+import { useWoerterbuch, useBilanzWochen, useDossiers } from \"../modules/smart/hooks.js\";
+// 08.10.2026 · Wortlaut 455, lot C — « Was hat Josan verhindert ? » dans la Lage
+// (avec sa photo hebdomadaire), les chaînes et les variantes de la Lage, le
+// tiroir de Josan sur l'écran courant, et le retour d'un ordre de plan
+// (Wortlaut 456 ④).
+import { BILANZ_PROFILE } from \"../modules/smart/bilanzRepository.js\";
+import BilanzWoche from \"../modules/smart/components/BilanzWoche.jsx\";
+import JosanTiroir from \"../modules/smart/components/JosanTiroir.jsx\";
+import { wochenbildFaellig, wocheVon } from \"../lib/smart/bilanzWoche.js\";
+import { josanZahlHier, tiroirKontext } from \"../lib/smart/tiroir.js\";
+import { planZuruecknehmenTuer } from \"../lib/assistent/planZurueck.js\";
+// Wortlaut 454 (08.10.2026) : le système des dossiers. Le registre (magasin,
+// états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
+import DossierListe from \"../modules/smart/components/DossierListe.jsx\";
+import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
+  dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from \"../lib/smart/dossierBestand.js\"; import { planGeschriebenAbonnieren } from \"../data/repositories/planung.js\"; import SichtbarZeilen from \"../components/SichtbarZeilen.jsx\";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
+import { traegerFuer, profilWort } from \"../lib/assistent/staffelstab.js\";
+import { kettenRepository } from \"../lib/ketten/repository.js\"; import SuchFeldSpaet from \"../components/SuchFeldSpaet.jsx\"; import { praesenzTakt } from \"../lib/planPraesenzTakt.js\";   // hotfix 15.11 A3 : la recherche du plan filtre 150 ms après la dernière touche (même ligne, App.jsx reste à lignes égales)
+import { useKoordination } from \"../modules/koordination/hooks.js\"; import { akteurMaIdAn } from \"../modules/verlauf/akteurMaIdSchalter.js\"; import { kontoOhneAkteMelden } from \"../modules/diagnose/kontoOhneAkte.js\";   /* T44 C8 : la fiche du compte de bureau dans l acteur du journal, ÉTEINTE */ /* T44 42 C10 : l avis Diagnose, ÉTEINT */
+// 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
+// la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
+import { useNotifications as useSmartMeldungen } from \"../modules/notifications/hooks.js\";
+import { berufFuer as assistentBeruf } from \"../lib/assistent/lesart.js\"; import { assistentCtx, assistentCtxFuer } from \"../lib/assistent/assistCtx.js\"; import { lohnabrechnungenGruppen } from \"../modules/lohn/lohnabrechnungen.js\"; import { abrechnungenGruppenAn } from \"../modules/lohn/abrechnungenGruppenSchalter.js\";   // P12 (train 41) : le groupement des Lohnabrechnungen, derriere lohn:abrechnungen_gruppen (AUS)
+import { zustandWort } from \"../modules/material/baustelleArtikelweise.js\"; import { materialNichtErhaltenQuelle } from \"../modules/material/nichterhalten.js\"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from \"../modules/material/radarWert.js\"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from \"../lib/bilanzKraftstoff.js\";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
+import { faul } from \"../components/FaulerBildschirm.jsx\"; import { menueZentrale, zentraleZiel, gruppeSichtbareAnsichten } from \"../modules/gemeinsam/zentralen.js\"; import { zentraleVon } from \"../modules/gemeinsam/zentralen.js\"; import { darfPapierkorbLesen } from \"../modules/papierkorb/logic.js\"; import { secIkone } from \"../modules/gemeinsam/SecIkone.jsx\"; import LinienIcon from \"../modules/gemeinsam/LinienIcon.jsx\"; import { statusWort } from \"../modules/gemeinsam/statusWort.js\";   /* T27 : LA table statut → mot allemand ; collé ici, App.jsx reste zeilenneutral */
+import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen, dateiDataUrlMax, DATEI_DATA_URL_MAX } from \"../lib/files.js\"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from \"../lib/ehrlicheRueckmeldung.js\"; import { CONF2_KEY } from \"../modules/bestaetigung/repository.js\"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from \"../lib/dokument/nurPdf.js\"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from \"../lib/files.js\";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */ /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+// n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
+// et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
+// ecrire le meme fichier pour le meme mois.
+import { lohnDateiname, csvDeutsch } from \"../lib/export/brand.js\"; import { datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from \"../lib/datevPersonalnr.js\"; import DatevPnrFeld from \"../modules/lohn/components/DatevPnrFeld.jsx\"; import FicheLueckenHinweis from \"../modules/stammdaten/FicheLueckenHinweis.jsx\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import LohnAusgleichHinweis from \"../components/LohnAusgleichHinweis.jsx\"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
+import { siehtLohnJePerson, loehneOhneRecht, schreibRechteAktuell, stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from \"../lib/roles.js\"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from \"../lib/roles.js\"; import { rechteGeladen, schreibListeSetzen, jeKontoFreigabe } from \"../lib/rechte.js\"; import { hatRecht as arbzgRegelungRecht } from \"../lib/rechte.js\";   /* kraftstoff-adressen (40) : venu de la l.227 (HOTFIX 13.11 ArbZG), même module, une seule ligne d'imports rechte.js */ import { useRechteStand } from \"../lib/rechteLive.js\"; import { rechtOderStandard } from \"../lib/rechteSpeicher.js\"; import { standardRollen } from \"../lib/rechteKatalog.js\"; import RechteMatrix from \"../modules/rechte/RechteMatrix.jsx\";import { schalterAn as stammSchalterAn } from \"../data/backendFlag.js\"; import { rechteKatalogEinmal } from \"../lib/rechteKatalogEinmal.js\"; import ModuleJeProfil from \"../modules/rechte/ModuleJeProfil.jsx\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import LohnBetragHinweis from \"../modules/lohn/components/LohnBetragHinweis.jsx\"; import UrlaubArbeitHinweis from \"../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx\";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
+import { wochenLohnSchaetzung } from \"../lib/lohnWocheSchaetzung.js\"; import { altEditorFeiertagDazu } from \"../modules/lohn/feiertagAltEditor.js\"; import { mitLnMarkeNachLoeschen } from \"../modules/lohn/lnVersionenMarke.js\"; import { uezEditorEntschaerfen, uezAktivGesperrt, UEZ_EDITOR_SPERRE_TEXT } from \"../modules/lohn/uezEditorSperre.js\"; import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from \"../lib/lohn.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from \"../modules/lohn/zuschlagSaetze.js\"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from \"../modules/lohn/components/ZuschlagRegelZusatz.jsx\";
+// n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
+// dans son module, lisible par un test sans DOM.
+import { mitarbeiterEntfernen } from \"../lib/stammdaten.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+import { mitarbeiterAlphabetisch } from \"../lib/stammdaten.js\"; import { baustellenPersonal } from \"../lib/einsatzbereich.js\"; import EinsatzbereichFeld from \"../modules/lohn/components/EinsatzbereichFeld.jsx\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ const BueroPersonal=faul(()=>import(\"../modules/lohn/components/BueroPersonal.jsx\"));   // EXT-15 : Büro-Personal fehlt in den Baustellen-Auswahlen ; Umstellen auf der Fiche ; der Schirm auch in den Stammdaten (Verwaltung)
+// 03.09.2026, agents — R22 · A10, second volet du n°168 : `verwaisteLohnsaetze`
+// (lib/stammdaten.js:80) savait déjà NOMMER les salaires sans porteur, et son
+// propre commentaire disait servir « à DIRE ce qu'un magasin traîne déjà » —
+// mais AUCUN écran ne l'appelait, seulement son banc. L'écran des Stundenlöhne
+// les montre désormais (LohnSaetze). Import SÉPARÉ à dessein : le banc n°168 ⑨
+// mesure la ligne du dessus mot pour mot ; l'allonger l'aurait fait rougir.
+import { verwaisteLohnsaetze } from \"../lib/stammdaten.js\";
+// 04.09.2026, scénario S34 — LA LIGNE ORPHELINE DIT DEPUIS QUAND ELLE L'EST.
+// Le Lohn-Monat garde le nom d'un homme parti au milieu du mois (sa ligne vient
+// des Einsätze, pas des Stammdaten) et l'affichait EXACTEMENT comme celle d'un
+// homme encore en poste. `austrittsDatum` (lib/stammdaten.js) est la seule
+// source qui puisse encore dire le jour, la fiche ayant disparu. Import SÉPARÉ
+// pour la même raison que la ligne du dessus : le banc n°168 ⑨ mesure la ligne
+// `mitarbeiterEntfernen` mot pour mot.
+import { austrittsDatum } from \"../lib/stammdaten.js\";
+// n°173 — « durchgehend » ne se dit que si les jours se suivent vraiment.
+import { tagesSpanne } from \"../lib/spanne.js\";
+// S32 (04.09.2026) — la porte des comptes refusait (401 mesuré) et l'écran
+// disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
+import { adminAntwortFehler } from \"../lib/kontenFehler.js\"; import { adminMitFrist } from \"../modules/verwaltung/einladung.js\"; import { stammNeueFiche } from \"../modules/verwaltung/neueFiche.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
+// S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
+import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from \"../lib/profil-laden.js\"; import { unterschriftPerson, kontoOhneAkte } from \"../lib/dokument/unterschriftKennung.js\"; import UnterschriftNachgesendetHinweis from \"../components/UnterschriftNachgesendetHinweis.jsx\"; import { maStartUrteil, maStartLeseFehler, maStartNeuLaden, MA_START_QUELLE } from \"../lib/maStartLesung.js\"; import PlanLeerNeuLaden from \"../components/PlanLeerNeuLaden.jsx\";   // K29.29 : un Lesefehler n'est pas « keine_akte »
+import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from \"../lib/psa.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+/* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
+  // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
+  // les Box d'un ATWS. `lib/woche.js` ré-exporte `schichtId.js` et `atws.js` en
+  // entier : l'écran n'a qu'UNE porte à connaître, et le jour où la règle bouge
+  // elle bouge dans son module, pas dans ce monolithe.
+  blockMitNeuenSids, wocheMitNeuenSids, istAtws, matNormalisieren, matAnzeige,
+  // Update 2 (29.09.2026, clause 219) — le Zusatz d'une cellule de jour. La
+  // cellule ne lit QUE le résumé : les badges se comptent dans le module, pas
+  // dans le JSX, sinon la même règle existerait en deux endroits.
+  zusatzZusammenfassen, zusatzLeer,
+  // W5 (30.09.2026, clause 241 ①) — la personne EFFECTIVE d'une cellule.
+  // Une SEULE écriture de la règle « abgerechnet prime sur gemeldet », et
+  // c'est celle-là : les lectures de ce monolithe qui portaient l'ordre
+  // inverse (`gemeldet||abgerechnet`) l'appellent désormais.
+  effektiveZelle, weekEinsaetzeSichtbar } from \"../lib/woche.js\"; /* eslint-enable no-unused-vars */ import { zeileUnvollstaendig, UNVOLLSTAENDIG_TEXT } from \"../lib/woche.js\";   // r35 B3 : la ligne sans nom
+// ============================================================
+//  UPDATE 1 · 29.09.2026 (clauses 219 et 223) — LE CODE COMBINÉ « 302 SAS/BE ».
+//
+//  `lib/woche.js` ré-exporte `funktionen.js`, mais SEULEMENT ce que l'écran
+//  lisait jusqu'ici. Ajouter les onze portes de la combinaison à cette liste
+//  reviendrait à réécrire le fichier maître d'un autre agent (B3) pour une
+//  raison purement cosmétique. On les prend à leur source.
+// ============================================================
+/* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { kombiLabel, kombiOptionen, kombiLohnHinweis, kombinationenVon, kombinationGrund,
+  kombinationAngelegtEreignis, kombinationEntferntEreignis, kombinationKollisionEreignis,
+  KOMBINATIONEN_STANDARD, standardFunktion } from \"../lib/funktionen.js\"; /* eslint-enable no-unused-vars */
+// Update 2 — les deux écrans qui n'existaient pas : le panneau plein d'une
+// cellule, et l'aperçu qui précède toute écriture d'un classeur de Dispo. Ils
+// n'écrivent rien : ils rendent ce qu'ils ont fabriqué à cet appelant-ci, et
+// c'est ICI que passe la porte du plan.
+const SchichtDetail=faul(()=>import(\"../modules/einsatzsteuerung/components/SchichtDetail.jsx\"));   /* L-PERF-C2 ② · T44 H5 : le détail d'une Schicht ne s'ouvre qu'au clic sur une cellule — il ne part plus dans le morceau d'entrée. Pur chargement différé : AUCUN interrupteur, aucun comportement ne change. `faul()` porte déjà sa barrière d'erreur et son <Suspense>, donc le point d'usage (l.12253) reste une balise nue — ⚠ ne rien envelopper autour, et ne pas « réaligner » cette ligne sur un import statique */
+// PHASE C · 29.09.2026 (clause 219) — le tourniquet des quatre écrans.
+// IMPORT DIRECT, et c'est voulu : il ne contient QUE l'abonnement à la porte,
+// et cet abonnement doit exister AVANT le premier clic — sinon le clic tombe
+// dans le vide, et c'est le défaut le plus silencieux qui soit. C'est lui qui
+// charge à la demande le gros hôte (quatre écrans, leur moteur PDF et
+// `jspdf`), et seulement lorsqu'un écran est demandé : les 95 morceaux du
+// démarrage ont déjà coûté 5,4 Mo une fois à cette maison.
+import PhaseCTor from \"../modules/phasec/PhaseCTor.jsx\";
+// SECTION 4A · 29.09.2026 (clause 219) — les deux compteurs de la phase C :
+// les documents dont une mention obligatoire reste à compléter, et les
+// clients dont le LNW-Typ n'est pas réglé.
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, DOKUMENTE_ZAEHLEN } from \"../lib/dokument/ablage.js\"; import { dokumenteListeAbfrage } from \"../lib/dokument/listenLeser.js\"; import { sidFuer } from \"../lib/schichtId.js\";   /* P032-4 (11.11) : Bilanz 07 lit le LN dérivé */
+import { offenePflicht } from \"../lib/dokument/objekt.js\";
+import { kundenStammVon, kundeEntscheidung } from \"../lib/kunden.js\";
+// PHASE S · 30.09.2026 (clause 231) — la MÊME règle que celle que `packWeek`
+// applique à la clé `n` du bloc compact : un Nachweis vidé s'efface, il ne
+// reste pas sur le Kasten comme un objet que personne n'a rempli.
+import { nachweisLeer, materialAusPlan } from \"../lib/nachweis.js\";
+const ImportVorschau=faul(()=>import(\"../modules/einsatzsteuerung/components/ImportVorschau.jsx\"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+// La copie d'une consigne sur plusieurs jours pose la MÊME règle que le
+// panneau : l'alias dit d'où elle vient, parce que `hinweisSetzen` tout court
+// se lirait ici comme une fonction de ce fichier.
+import { hinweisSetzen as zusatzHinweisSetzen,
+  EIGENTUM_LABEL, kastenEigentumNormalisieren } from \"../modules/einsatzsteuerung/zusatz.js\";
+// n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
+// lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
+// le bouton Route, pour les six écrans qui le montrent.
+import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from \"../lib/treffpunkt.js\"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaIcon } from \"../modules/ma/maPlanSchirm.jsx\"; import { cbarKlasse, ohneEmoji } from \"../modules/ma/maPlanLogik.js\"; import { lnZiel } from \"../modules/ma/lnZiel.js\";   import { MaWocheKalender } from \"../modules/ma/maWocheKalender.jsx\"; import { wochenBlickTage, naechsteAktion, startZeit } from \"../modules/ma/maPlanLogik.js\"; import { MQ2 } from \"../modules/maDesign2/mq.js\"; import { Stunden } from \"../modules/maDesign2/stunden/Stunden.jsx\"; import { Plan } from \"../modules/maDesign2/plan/Plan.jsx\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms · 03.11. : MA-Woche (Kalender + nächste Aktion)
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from \"../data/repositories/planung.js\"; import PlanSpeicherWartet from \"../components/PlanSpeicherWartet.jsx\"; import LadeWache from \"../components/LadeWache.jsx\"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
+import { maPasst } from \"../lib/maSuche.js\"; // 25.10 (Proprietaire) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
+import { queryClient } from \"../data/queryClient.js\";
+import { useQuery } from \"@tanstack/react-query\";
+import NotificationBell from \"../modules/notifications/components/NotificationBell.jsx\"; import PushOptIn from \"../modules/notifications/components/PushOptIn.jsx\"; import NotifyAbweisung from \"../modules/notifications/components/NotifyAbweisung.jsx\";   import GeraeteBerechtigungen from \"../modules/geraet/GeraeteBerechtigungen.jsx\";   /* Wortlaut 460 (12.11, M2.reste-non-fait) : AUS geraet:berechtigungen = rend null */
+// W5 (30.09.2026, clause 241 ①) : `zuweisungIstNeuAufDerZelle` n'est plus
+// importée ici. Elle répondait « le destinataire a-t-il changé ? » en balayant
+// les deux colonnes — `empfaengerWechsel` répond à la MÊME question, mais par
+// la personne EFFECTIVE et par identifiant. La garde n'est pas retirée, elle
+// est remplacée par plus fin ; la fonction reste exportée pour ses autres
+// lecteurs et pour son banc.
+import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from \"../modules/notifications/repository.js\"; import BearbeitetGerade from \"../modules/dispoteam/components/BearbeitetGerade.jsx\";   /* F4 (11.11.2026, lot E) */ import { dispoNachrichtenRepository } from \"../modules/dispoteam/repository.js\"; import { usePostfachUngelesen } from \"../modules/dispoteam/komm/postfachZahl.js\"; import { dispoTeamOeffnen } from \"../modules/dispoteam/logic.js\"; import DispoTeamKopf from \"../modules/dispoteam/components/DispoTeamKopf.jsx\"; const TeamChat=faul(()=>import(\"../modules/dispoteam/components/TeamChat.jsx\")); import \"../modules/dispoteam/komm/kommRahmen.css\"; import \"../modules/dispoteam/komm/kommAudio.css\"; import \"../modules/dispoteam/komm/kommAnhang.css\"; import \"../modules/chat/components/geburtstagKarte.css\"; import \"../modules/dispoteam/komm/kommRubriken.css\"; import \"../modules/dispoteam/komm/kommZiele.css\"; import \"../modules/dispoteam/komm/blasenMenue.css\";   // audit2 démarrage 1 (10.11.2026) : l'écran Team de la Disposition (KommTeam, ≈ 370 kB de code) se charge à la demande, préchargé au repos (lib/faulVorladen.js, FAUL_ZIELE) ; ses feuilles restent ICI, dans la feuille du démarrage et dans le même ordre : chargées avec l'écran, elles passeraient APRÈS la feuille de l'app (<style id=\"josan-app-stil\">) et la cascade changerait
+// 05.09.2026 · S23 (KONF2) — `abwesenheitDatumFehler` et son mot entrent AVANT
+// les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
+// pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
+// désarme pas pour une virgule.
+import { abwesenheitUnentschieden, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from \"../modules/abwesenheit/logic.js\"; import { kannBearbeiten, antragOffen } from \"../modules/antraege/logic.js\"; import { useSonstigeAntraege } from \"../modules/antraege/hooks.js\";   /* P055-F1 + P025-F4 (11.11) : openA compte ce que le profil DÉCIDE, Tausch/Vorschuss compris */
+// 05.09.2026 · S23 (confirmation KONF2) — le refus d'une date que la maison ne
+// sait pas lire se DIT, avec le champ et la valeur telle qu'elle a été reçue.
+// Le mot vient du module, la valeur se pose à côté : un gabarit ne se traduit pas.
+const datumFehlerWort=(f)=>f&&f.grund===\"bis_vor_von\"?tt(\"Bis-Datum liegt vor Von-Datum.\"):tt(DATUM_UNGUELTIG_TEXT)+\" — \"+tt(f&&f.feld===\"bis\"?\"Bis\":\"Von\")+\": \"+((f&&f.wert)||\"\");   /* audit 10.11 Urlaub m1 : une période à l'envers se dit comme telle (abwesenheit/logic.js BIS_VOR_VON) */
+// 05.09.2026 · S36, TROISIÈME OUVERTURE (bilan des cent, 5.4 point 7) : la
+// garde du chevauchement était une garde d'ÉCRAN — deux postes à trois
+// secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit
+// dans la porte : elle relit l'état des absences JUSTE AVANT d'écrire.
+// L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
+import { abwesenheitTor } from \"../modules/abwesenheit/repository.js\"; import { genehmigungDetailsMitImpakt } from \"../modules/abwesenheit/urlaubGenehmigung.js\"; import MaAuNachreichen from \"../modules/abwesenheit/components/MaAuNachreichen.jsx\"; import MaAntragAktionen from \"../modules/abwesenheit/components/MaAntragAktionen.jsx\"; import { formularAusgeben } from \"../modules/abwesenheit/maAntragListe.js\"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum, nachrichtEinfuegen } from \"../modules/abwesenheit/wirkung.js\"; import { UrlaubVorschauZeile } from \"../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx\"; import { useUrlaubVorschau } from \"../modules/abwesenheit/useUrlaubVorschau.js\"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from \"../modules/abwesenheit/urlaubGenehmigung.js\";
+import AbwesenheitWaechter from \"../modules/abwesenheit/components/AbwesenheitWaechter.jsx\"; import UebertragVerfallWaechter from \"../modules/verwaltung/components/UebertragVerfallWaechter.jsx\"; import { luAn, LU_SCHALTER } from \"../modules/abwesenheit/luSchalter.js\";   // Audit 18-K4 + 02-M5 (P1 P39, couloir LU) : la sentinelle et la cloche « Gespräch » sous leurs clés AUS
+import { useAbweichungenWelt } from \"../modules/audit/hooks.js\";
+import NachfassMarke from \"../modules/audit/components/NachfassMarke.jsx\"; import { useNachfassRegarde } from \"../modules/audit/nachfassRegarde.js\"; const MaNkErklaerungen=faul(()=>import(\"../modules/audit/components/MaNkErklaerungen.jsx\")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
+import { startpunktGeaendertNotif, startpunktMeldungAn } from \"../modules/notifications/startpunktMeldung.js\"; import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from \"../modules/notifications/ereignisse.js\"; import { zuweisungStill } from \"../modules/einsatzsteuerung/planStille.js\"; import { uhrzeitAenderungNotif } from \"../modules/notifications/uhrzeitGlocke.js\"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
+import { sicheresZiel, empfaengerMaAdresse } from \"../modules/notifications/logic.js\"; import { maMeldungSenden } from \"../modules/notifications/maMeldung.js\"; import { anrufHref } from \"../lib/kontakt.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
+import { useBestaetigung, useUnbestaetigt } from \"../modules/bestaetigung/hooks.js\"; import SchichtBestaetigung from \"../modules/bestaetigung/components/SchichtBestaetigung.jsx\"; import GanzeWocheLeiste from \"../modules/bestaetigung/components/GanzeWocheLeiste.jsx\"; import UnbestaetigtBoard from \"../modules/bestaetigung/components/UnbestaetigtBoard.jsx\"; import BestaetigungsStand from \"../modules/bestaetigung/components/BestaetigungsStand.jsx\"; import { seedeDemoBestaetigung, bestaetigungRepository } from \"../modules/bestaetigung/repository.js\"; import { sKey as bstKey, wKey, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon, uhrzeitMarke } from \"../modules/bestaetigung/logic.js\"; import { schnappschuss as bstSchnappschuss } from \"../lib/woche.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+// 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
+// `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
+// on lit la logique à sa source, sans en écrire une seconde.
+import { selbstAntwortErlaubtAusSnap } from \"../modules/bestaetigung/logic.js\"; import { SPERRE as BST_SPERRE } from \"../modules/bestaetigung/components/SchichtBestaetigung.jsx\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+import { rueckRepository } from \"../modules/bestaetigung/repository.js\"; import { bestaetigungNamenRepository } from \"../modules/bestaetigung/namenUmhaengen.js\"; import { zeitbefundNamenRepository } from \"../modules/zeitbefund/namenUmhaengen.js\"; import { sonderfallNamenRepository } from \"../modules/lohn/sonderfallNamen.js\"; import { umbenennenAmServer } from \"../lib/bugs947/umbenennenServer.js\"; import { planNachServer } from \"../lib/bugs947/umbenennenPlanNachziehen.js\";   /* R9 P90 18.11 : stammdaten:umbenennen_plan_nachziehen (AUS) */
+// 04.09.2026 — S03/S99 : « le mois est-il verrouillé ? » se pose AUSSI dans
+// App.jsx. Jusqu'ici la seule occurrence du fichier était un commentaire.
+import { abschlussRepository } from \"../modules/abschluss/repository.js\";
+import MitAutoRecap from \"../modules/kraftstoff/components/MitAutoRecap.jsx\"; import { useLeitstand, useLeitstandBadge } from \"../modules/kraftstoff/hooks.js\"; import { seedeDemoKraftstoff, FUELREQ_KEY } from \"../modules/kraftstoff/repository.js\"; import { wocheDynamisch, besondereFahrten, schichtTag, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, belegFehlt, schichtKoordinaten } from \"../modules/kraftstoff/logic.js\"; import KraftstoffWaechter from \"../modules/kraftstoff/components/KraftstoffWaechter.jsx\";
+// n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
+import { useMaLnOffen } from \"../modules/ln/hooks.js\"; import { lnFreigabeDateien } from \"../modules/ln/speicherFreigabe.js\"; /* doku-d123 D-1 */ import { maZielTab, maTeamStart } from \"../modules/notifications/maZiel.js\"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from \"../modules/ln/dossier.js\"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from \"../modules/ln/kastenNummern.js\"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */
+import { lnAnfrageRepository } from \"../modules/ln/anfrageRepository.js\"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from \"../modules/ln/erloesSchicht.js\"; import { erloesSchichtRepository } from \"../modules/ln/erloesSchichtRepository.js\";   // QCM A1 (K1-ERLOES) : la Nr. du Rechnungsausgang posée sur la Schicht, lue par FinanzenView
+// 30.09.2026 · E3 (update 11) — `lnKey` arrive d'ICI et n'est plus réécrit en
+// bas du fichier : « lnKey écrit une seule fois » est la phrase du concept, et
+// la maison l'exporte depuis `ln/logic.js` l.29 depuis longtemps. Avec elle,
+// `klassischNurLesen` (le motif de la lecture seule de Klassisch, décision 15)
+// et les deux portes du dossier.
+import { seedeDemoLn } from \"../modules/ln/repository.js\"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from \"../modules/ln/index.js\"; import { seedeDemoSakraKanal } from \"../modules/ln/kanalRepository.js\"; import { istSakra, istLnPflichtig, lnKey, lnRecMitInhalt } from \"../modules/ln/logic.js\"; import { tankbelegDateien } from \"../modules/ln/management.js\"; import { rechnungRepository } from \"../modules/ln/rechnungRepository.js\"; import { klassischNurLesen } from \"../modules/ln/dossier.js\"; import { lnDossierRepository } from \"../modules/ln/dossierRepository.js\"; import { anschreibenGesperrt } from \"../modules/ln/anschreibenSperre.js\";
+import { reTageDesBlocks, boxKey } from \"../modules/ln/management.js\"; import { istGutschrift, gutschriftBezug } from \"../modules/ln/rechnung.js\"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from \"../modules/ln/registerErsatz.js\"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
+// 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
+// Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
+import { radarQuellenFuerSchale } from \"../modules/verwaltung/radarSchale.js\"; import { useDokumentAuffaelligkeiten } from \"../modules/datencenter/veilleQuelle.js\"; import { useLnMenueQuellen } from \"../modules/ln/postfachLage.js\"; import { useQmQuellen } from \"../hooks/useQmQuellen.js\";/* AUD-D15-003 */ import { LN_MENUE_QUELLEN } from \"../modules/ln/menueQuellen.js\"; import { brauchtQuelle } from \"../lib/entscheidungen.js\"; import { pflichtVorEinsatzFuerSchale } from \"../modules/datencenter/deckungLage.js\"; /* AUD-D19-G1-014 */ import { maPlanSignatur } from \"../lib/dokument/maPlanSig.js\";
+import { useNkQuellen } from \"../lib/audit/nkLage.js\";
+import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from \"../modules/material/hooks.js\";
+// 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
+// que le bureau signe le fil de chantier de son NOM et pas de son rôle.
+import { seedeDemoChat, chatRepository } from \"../modules/chat/repository.js\"; import { dispoIch, wocheZuKonvId } from \"../modules/chat/logic.js\"; import { postAufbewahrungSatz } from \"../modules/chat/postAufbewahrung.js\";   /* QCM PK.2 (import posé sur une ligne existante — App.jsx est cité par numéro de ligne) */   // T36 W3 : pultAntwortZiel/Senden/FadenInhaber partent avec MsgsView (modules/mitteilungen/MsgsView.jsx)
+import { seedeDemoDateien } from \"../modules/dateien/repository.js\";
+import FuhrparkWaechter from \"../modules/fuhrpark/components/FuhrparkWaechter.jsx\"; const FahrzeugProtokollSheet=faul(()=>import(\"../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx\")); import { useFuhrpark, useFuhrparkVorschauQuellen } from \"../modules/fuhrpark/hooks.js\"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from \"../modules/fuhrpark/logic.js\"; import { fuhrparkRepository } from \"../modules/fuhrpark/repository.js\"; import { meineMeldungen } from \"../modules/fuhrpark/meineMeldungen.js\";
+// U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
+// la regle des documents a quitte le monolithe avec la porte unique.
+// 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
+// de `funktionen` dans la fiche d'un homme, et la Zuordnung de la Verwaltung
+// remise en phase avec elle. L'écran, lui, se charge par son CHEMIN (l.484) :
+// ce barrel est importé en dur ici, donc un composant qu'il réexporterait
+// entrerait dans le morceau de démarrage.
+import { seedeDemoVerwaltung } from \"../modules/verwaltung/repository.js\"; import { useVerwaltung } from \"../modules/verwaltung/hooks.js\"; import { pflegeErlaubt } from \"../modules/verwaltung/oeffnenPflege.js\"; import { ohneArchivierte } from \"../lib/baustellenArchiv.js\"; import { maPlanbarFuerEinsaetze } from \"../modules/verwaltung/logic.js\"; import { medizinVorab, medizinVerdeckt } from \"../modules/verwaltung/medizinUrteil.js\"; import { funktionenRepository } from \"../modules/verwaltung/funktionenRepository.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+// Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
+import { SchichtUnterkunft, MaUnterkunftKommend } from \"../modules/unterkunft/components/MaUnterkunftKommend.jsx\"; import { unterkunftRepository, UNTERKUNFT_QK, unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, unterkunftZuordnungRepository, unterkunftVertragRepository } from \"../modules/unterkunft/repository.js\"; import { maUnterkunftAm, maHausStatus, bettFuerBaustelle, unterkunftFuerBaustelle, unterkunftPasstZuBaustelle, REGELN_STANDARD, kapazitaetsBilanz, vertragsHinweis } from \"../modules/unterkunft/logic.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+  // 01.10.2026 : le lit se lit AVEC sa Baustelle (voir tankSignalVon).
+
+
+
+
+  // n°254 : le terme du contrat ne se lit plus dans la fiche.
+
+// Wortlaut 269 ③ et 273 ③ : le Wochenplan PRÉVIENT (⛽ à côté de la 🏠) quand
+// la route tous les jours coûte ou fatigue trop ; le même jugement que
+// l'onglet Unterkunft → Entscheidung, lu par ses fonctions, sans copie.
+import { wochenplanSignal } from \"../modules/unterkunft/tankgeld.js\";
+import { regelMitKraftstoff } from \"../modules/unterkunft/entscheidung.js\"; import { ukPlanAnzeige } from \"../modules/unterkunft/planAnzeige.js\"; // T7 23.10 : la 🏠 mise en mot et en classe pour le plan (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+import { unterkunftEntscheidungRegelnRepository, unterkunftEntscheidungRepository } from \"../modules/unterkunft/repository.js\"; import { bedarfKnopfZeigen, bedarfTageImKasten, bedarfDossierVomPlan, bedarfMelden } from \"../modules/unterkunft/planBedarf.js\"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from \"../modules/unterkunft/elMarke.js\"; import { ukPlanStufe, elBerechtigt, elMarkeSchalten } from \"../modules/unterkunft/elPrime.js\"; // T8 24.10 : le Kasten demande le logement au manager (import posé sur une ligne existante — App.jsx est cité par numéro de ligne) · SIM5 t9 24.10 : la case de l'Einsatzleiter (elMarke.js) et sa règle « le cocher prime » (elPrime.js), même appendice
+import { kraftstoffRepository } from \"../modules/kraftstoff/repository.js\";
+// 01.10.2026 · clause 305 — les producteurs des trois sources du menu de la
+// région Unterkunft et Kraftstoff (fenêtre 2), lus par `menueWelt`.
+import { kraftstoffOffenZahl, belegeFehlenZahl, adresseHinweis } from \"../modules/kraftstoff/logic.js\";
+import { unterkunftFehltListe } from \"../modules/unterkunft/menue.js\"; import UnterkunftWaechter from \"../modules/unterkunft/components/UnterkunftWaechter.jsx\"; import { unterkunftWaechterAktiv, kraftstoffWaechterAktiv, kraftstoffMenueLesen, praesenzTaktAktiv, useSeiteSichtbar } from \"../lib/waechterGate.js\";   // W1-k · 30.10.2026 (Audit 08-B2, 10-M5, 10-K1, 05-K1)
+import FgSchichtIndikator from \"../modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx\";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER, fahrgemeinschaftRepository, FAHRG_QK } from \"../modules/fahrgemeinschaft/repository.js\"; import { meineHandFahrten } from \"../modules/fahrgemeinschaft/meineFahrten.js\"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from \"../modules/fahrgemeinschaft/logic.js\"; import { fahrtNachPlanaenderungListe } from \"../modules/fahrgemeinschaft/menue.js\"; import { meineFgMeldungen } from \"../modules/fahrgemeinschaft/meineMeldungen.js\";
+import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from \"../lib/bereitschaft.js\";
+// §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
+import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from \"../modules/durchfuehrung/abschluss.js\"; import { korrekturPruefen } from \"../modules/durchfuehrung/abschluss.js\";   /* P055-F3 */
+// S04 : la différence Ist ./. geplant (« +0:40 ») — logique pure, un seul calcul.
+import { istAbweichung, istMeldung } from \"../modules/durchfuehrung/differenz.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+// 06.09.2026 — decision 38 : la Meldung du Sakra depuis le telephone laisse sa
+// ligne de Verlauf. La regle vit a la porte du depot, pas dans cet ecran.
+import { durchfuehrungRepository } from \"../modules/durchfuehrung/repository.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+// ============================================================
+//  29.09.2026 · Z4, CLAUSE 226 — LES TROIS VIEILLES PLUMES PASSENT PAR LES
+//  COMMANDES DE Z1.
+//
+//  `setAnwesen`, `mutiereAnwesen` et `setIst` écrivaient `state:anwesen` et
+//  `state:ist` DIRECTEMENT : sans garde de droit nommée, sans ligne de
+//  Verlauf, sans la serrure du mois clos, et sans que personne sache d'OÙ
+//  venait la valeur. Elles appellent désormais les portes du Zeitbefund, qui
+//  tiennent les cinq. La traduction « une clé d'hier → une identité de Z1 »
+//  vit dans un module PUR (`einbindung.js`) et y est mesurée : une règle
+//  écrite dans ce fichier-ci n'aurait pas de banc, donc pas de preuve.
+// ============================================================
+import { zeitbefundRepository, abwesenheitMonatsWache } from \"../modules/zeitbefund/repository.js\";
+import { anwesenAuftrag, istAuftrag, einzelneAenderung } from \"../modules/zeitbefund/einbindung.js\";import { zeitKanal } from \"../lib/bugs947/zeitKanal.js\";import { istSetzerWert } from \"../modules/zeitbefund/istMaId.js\";
+// ============================================================
+//  30.09.2026 · I1 (update 16, Wortlaut 222 / 222 bis) — LE POINT DE LECTURE
+//  UNIQUE DES HEURES, CÂBLÉ.
+//
+//  `befundKarte` est la porte que Z3 a ouverte et que E4 a fait porter le
+//  décompte (`istMitAbrechnung`). Les sept endroits de ce fichier qui
+//  indexaient `state:ist` à la main (`ist && ist[e.id]`) passent par elle :
+//  Lohn, Lohn-Monat, Nachweis, la feuille LNW et les exports reçoivent donc le
+//  DÉCOMPTE par construction, sans qu'aucun d'eux ait à connaître l'update 16
+//  (rapport E4, « trois choix portent le reste », choix n°2).
+//
+//  `ZEITBEFUND_KEY` est la clé du sidecar — sans lui passé en `zusatz`, la
+//  carte ne lit QUE la proposition, et l'écart d'un euro reste invisible.
+// ============================================================
+import { befundKarte, karteOder } from \"../modules/zeitbefund/leser.js\";import { useLohnPforte } from \"../modules/statistik/lohnPforte.js\";import { spiegelFuer } from \"../modules/zeitbefund/spiegel.js\";import { maStundenTeilen, wocheImZeitraum, istGeleistet } from \"../modules/zeitbefund/maStundenZeitraum.js\";import { stundenkontoGutschrift, abwesenheitsTage } from \"../modules/lohn/stundenkontoGutschrift.js\";import { MA_IST_NICHT_ERFASST } from \"../modules/zeitbefund/maIstAnzeige.js\";import { maIstHinweise } from \"../modules/zeitbefund/maIstHinweis.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 22.10, ordre de Proprietaire (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
+import { ZEITBEFUND_KEY } from \"../modules/zeitbefund/logic.js\";
+// `ungeseheneAbrechnungen` n'est PAS importée ici : la liste nommée est lue par
+// la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
+// besoin que de la FORME que la file unique sait lire.
+import { entscheidungsQuelleAbrechnung,
+  wochenMitAbrechnung, istAbweichungFuerLohn } from \"../modules/zeitbefund/abrechnung.js\";
+import { zeitbefundAus, antraegeMaTeil } from \"../modules/zeitbefund/adapter.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+import { abwesenheitsImpakt, schichtAenderungsImpakt } from \"../lib/impakt.js\";
+// n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
+// qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
+import { seedeDemoUnterkunft } from \"../modules/unterkunft/repository.js\";
+import { distanzRepository, DISTANZ_QK, baremRepository, BAREM_QK,
+  faelleRepository, FAELLE_QK } from \"../modules/einsatzsteuerung/repository.js\";
+const SaatPanel=faul(()=>import(\"../modules/einsatzsteuerung/components/SaatPanel.jsx\"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+const GeoLauf=faul(()=>import(\"../modules/einsatzsteuerung/components/GeoLauf.jsx\"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+// 08.10.2026 · Wortlaut 474 : au telephone en portrait, la grille d abord, les panneaux
+// de la Dispo apres elle, replies en une rangee de depliants.
+import { DispoFalte, DispoFalten } from \"../modules/einsatzsteuerung/components/DispoFalten.jsx\"; import { useZwillingBlase } from \"../modules/einsatzsteuerung/zwillingBlase.js\"; // 06.11 hotfix (ordre de Proprietaire) : le Zwilling ne s'arrête que sur « Zwilling fertig »
+import { useTelefonHoch } from \"../modules/einsatzsteuerung/useTelefonHoch.js\";
+import { blockReihenfolge, bandInDerReihe, bandGefaltet } from \"../lib/planung/dispoReihenfolge.js\"; import { wochenIndex } from \"../modules/schale/wochenziel.js\"; import { startadressenMutation, startadressenAnzahl } from \"../modules/schale/startadressen.js\"; import ZeitumstellungHinweis from \"../modules/schale/components/ZeitumstellungHinweis.jsx\"; import { themenSatz, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, GESPEICHERT_OHNE_NETZ } from \"../modules/schale/mitteilung-themen.js\"; import { START_PLAN_FELD, startPlanMoeglich, startPlanGewaehlt, startWahlAnsicht, startWahlSetzen, startAnsichtMitWahl } from \"../modules/schale/startWahl.js\"; import { qcmP1SchirmAn } from \"../modules/schale/qcmP1Schirm.js\";   /* QCM F15 + la clef UNIQUE de la part ecran du QCM P1, ETEINTE (T44 41 P47) — imports poses sur une ligne existante */ // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
+import BaremEditor from \"../modules/einsatzsteuerung/components/BaremEditor.jsx\";
+const AdressenErfassen=faul(()=>import(\"../modules/einsatzsteuerung/components/AdressenErfassen.jsx\"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+import { saatSichtbar } from \"../modules/einsatzsteuerung/saat.js\";
+import { seedeDemoFahrgemeinschaft } from \"../modules/fahrgemeinschaft/repository.js\";
+import { seedeDemoBuero } from \"../modules/lohn/buero.js\";
+import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from \"../modules/lohn/nachweis.js\"; const VertragsWochenstunden=faul(()=>import(\"../modules/lohn/components/VertragsWochenstunden.jsx\")); import { stundenkontoSoll } from \"../modules/lohn/vertragsWochen.js\";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
+import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from \"../modules/lohn/logic.js\"; import { datevGrundlageCsv, datevGrundlageZeilen } from \"../modules/lohn/datevGrundlage.js\"; import { datevZeilenOhnePnr, datevOhnePnrFragen } from \"../modules/lohn/datevOhnePnr.js\";   // AUDIT L-B3
+// ------------------------------------------------------------
+//  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
+//
+//  `lohnMonatEinheitlich` n'est pas un troisième agrégateur : il appelle
+//  `berechneLohnMonat` — le seul — et rend sa sortie DANS LA FORME que cette
+//  vue legacy lit déjà. `LOHN_EINGAENGE` porte les responsabilités exclusives
+//  des quatre entrées, que l'update 10 demande d'AFFICHER et pas seulement de
+//  tenir. Par leurs CHEMINS, jamais par `modules/lohn/index.js` : la l.429
+//  l'importe en dur pour `seedeDemoLohn`, et tout ce qui passe par lui entre
+//  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
+// ------------------------------------------------------------
+import { LOHN_EINGAENGE, lohnMonatEinheitlich } from \"../modules/lohn/einheit.js\"; import { useLohnMonatQuellen, lohnMonatArgumente } from \"../modules/lohn/lohnMonatQuelle.js\"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from \"../modules/lohn/grundlageAusgleich.js\"; import { istKeinName } from \"../lib/dispo/wocheErsetzenPlan.js\";   // 04.11.2026 · AUD-D16-G5-012/-013
+import { useLohnSonderfaelle } from \"../modules/lohn/hooks.js\";
+import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from \"../modules/lohn/repository.js\";
+import { konditionenAnwenden, lohnMotorNachziehen } from \"../modules/lohn/konditionen.js\"; import { StundensatzAbweichungen } from \"../modules/lohn/components/StundensatzMatrix.jsx\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
+import { saetzeCentAm } from \"../modules/zeitbefund/zeiterfassung.js\"; import { istRueckfrage } from \"../modules/zeitbefund/zeiterfassung.js\"; import { useLnDigitalAn } from \"../modules/maDesign2/plan/lnDigitalAn.js\";   /* P062, P002-4 */ /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+// 24.09.2026 — la porte ETROITE des bulletins du salarie (voir le fichier).
+import { meineLohnabrechnungen, abrechnungenAnzeigen } from \"../modules/lohn/meineAbrechnungen.js\";
+// Le domaine `lohn_export` (décision C5 du 04.09) se lit par CE fichier-là et
+// pas par la matrice nue : un domaine ABSENT n'est pas un domaine VIDE.
+import { darfLohn } from \"../modules/lohn/rechte.js\";import { NUR_SUIVI_ROLLEN } from \"../modules/lohn/rechte.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+// 05.09.2026 · S08 (KONF2) — L'ENCRE AMBRE LISIBLE DES JETONS DU LOHN. Elle
+// vit dans le module qui possede ces jetons (correcteur R01 · A9, 04.09) ;
+// l'ecran LOHN-GRUNDLAGE de CE fichier porte le jeton JUMEAU « 1× ohne Satz »
+// — celui que la sonde a nomme a 3,74:1 — et etait reste a l'encre claire.
+// Une encre, deux ecrans : c'est la meme regle que la phrase geerbt/eigen.
+import { AMBER_LESBAR } from \"../modules/lohn/farben.js\";
+// n°231 : ce menu-ci a ses propres portes d'export. Elles lisent la clôture
+// par la MEME autorite que le module et que l'ecran (« deux portes, une table »).
+import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from \"../modules/abschluss/logic.js\";
+import { ABSCHLUSS_KEY } from \"../modules/abschluss/repository.js\";
+// 05.09.2026, S79 — LE PANNEAU DE L'ABSCHLUSS ENTRE DANS « MONAT & STATISTIK ».
+// Le banc de la matrice (agenten-axe-r06-a1…, table `TUER`) declare depuis
+// toujours que l ecran d ecriture du domaine « abschluss » est la vue `monat` ;
+// le panneau, lui, ne vivait QUE dans `lohnauto`. La declaration etait donc
+// fausse, et la porte inatteignable pour tout profil que la matrice nomme sans
+// lui donner le Lohn-Monat (mesure S79 : le Teamleiter). Elle devient vraie.
+import MonatsAbschluss from \"../modules/abschluss/components/MonatsAbschluss.jsx\";
+import { kostenJeKopf } from \"../modules/unterkunft/logic.js\";
+// 12.10.2026 · LAUF 4, lot M6 (recette U-ZE-10) — LA ZEITERFASSUNG REÇOIT
+// ENFIN SES KLÄRUNGEN. Le composant déclarait la prop `klaerungen` depuis le
+// rapport Z2 ; aucun de ses cinq hôtes ne la passait. Le compteur de la case
+// (`ze-klaerung-n`) ne pouvait donc JAMAIS paraître, et l'historique d'une
+// journée disait partout « Die Klärungen konnten nicht gelesen werden » —
+// honnête, mais la fonction annoncée n'existait pas en service. On lit la
+// MÊME file que les trois autres lecteurs (`KLAERUNG_QK` : DurchfuehrungBoard,
+// BaustellenPostfach, LnManagementView), jamais une seconde copie.
+import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from \"../modules/ln/klaerung.js\";
+// 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
+// elle ouvre un cas de Klärung chez la paie (voir `saveIst`, MaPlan).
+import { lohnKlaerungRepository } from \"../modules/lohn/klaerung.js\"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+import { seedeDemoStatistik } from \"../modules/statistik/repository.js\"; import { useFirmenErgebnisse } from \"../modules/statistik/useFirmenErgebnisse.js\"; import { useStatistik } from \"../modules/statistik/hooks.js\"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from \"../modules/statistik/finanzenKraftstoff.js\"; import { periodeSchreiben } from \"../modules/statistik/logic.js\"; import { gfCockpitPeriodeAn } from \"../modules/koordination/gfPeriode.js\";   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
+import { seedeDemoLohn } from \"../modules/lohn/repository.js\";
+import { seedeDemoKoordination } from \"../modules/koordination/repository.js\"; import KoordinationWaechter from \"../modules/koordination/components/KoordinationWaechter.jsx\";
+import StellungnahmeBanner from \"../modules/notation/components/StellungnahmeBanner.jsx\"; import { seedeDemoNotation } from \"../modules/notation/repository.js\"; import { useNotation } from \"../modules/notation/hooks.js\"; import { hinweiseFuerPersonen, hatOffeneStellungnahme, verursacherFuerBaustelle } from \"../modules/notation/logic.js\";
+  // Inventaire 08.08 : ces deux-la existaient sans etre appelees.
+
+  // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
+const MaStellungnahme=faul(()=>import(\"../modules/notation/components/MaStellungnahme.jsx\")); // K3-MA-SCHRITT : nur im Reiter « antr », nicht beim Start
+import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from \"../modules/diagnose/errorLog.js\";
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from \"../modules/antraege/repository.js\"; import { antragGlockenEmpfaenger, antragGlockenId, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from \"../modules/antraege/logic.js\"; import { detailZumZeigen, antragEntscheidetWirklich } from \"../modules/antraege/logic.js\";   // audit 10.11 Urlaub m4
+// 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
+// signe l avis »). Il AVERTIT, il ne bloque pas.
+import { seedeDemoAnschlaege, anschlaegeRepository } from \"../modules/anschlaege/repository.js\"; import AushangWarnung from \"../modules/anschlaege/components/AushangWarnung.jsx\"; import { brettMigrationErlaubt, dispoLeser } from \"../modules/anschlaege/logic.js\";
+import LagerWarnung from \"../modules/material/components/LagerWarnung.jsx\"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from \"../modules/material/logic.js\"; import { useMaterial } from \"../modules/material/hooks.js\"; import { seedeDemoMaterial } from \"../modules/material/repository.js\"; import MaterialWaechter from \"../modules/material/components/MaterialWaechter.jsx\"; import { planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from \"../modules/material/bewegung.js\"; const LagerAbgleich=faul(()=>import(\"../modules/material/components/LagerAbgleich.jsx\")); import { artikelZuName, einheitlicherName } from \"../modules/material/materialName.js\"; import { engpassKurz, engpassDetail } from \"../modules/material/lagerBedarf.js\";
+// 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
+// Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
+// lisent : une seule écriture de « ce que le plan demande », jamais deux.
+import { postfachMaterial } from \"../modules/dateien/logic.js\"; import { antragEntscheiderWort } from \"../modules/antraege/logic.js\"; import { istZeitMeldung, darfZeitMeldungEntscheiden } from \"../modules/zeitMeldung/logic.js\";   /* T05 (M1.ba-13) · P3 P68 */   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from \"../modules/dateien/postfachGeld.js\"; import { readFromKarte as kastenKarte } from \"../data/backendFlag.js\";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */ import { reOhneLnGrund } from \"../modules/ln/rechnungLnPflicht.js\";   /* T38 R9-c : sur cette ligne (remplacée, aucune ligne insérée) */
+import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from \"../lib/geld.js\";
+// F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
+// enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
+// cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
+import { baustellenLoeschplan, baustellenLoeschplanAlle, loeschplanWochenText, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from \"../lib/baustelleCascade.js\"; import { duplikationSchreiben } from \"../lib/duplikationSchreiben.js\"; import { duplikatNeuZuordnen } from \"../lib/duplikatNeuZuordnen.js\"; /* FAUTE-A2-plan-14 */ import { positionsUmbau } from \"../lib/umzug/d6Ziele.js\"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen, DUPLIKAT_NEU_ZUORDNEN, DUPLIKAT_NEU_ZUORDNEN_FRAGE } from \"../lib/duplikationFrisch.js\"; import { offenerKastenSchritt } from \"../lib/offenerKasten.js\"; import { zeileEinsatzSpeicherNachziehen } from \"../lib/zeileEinsatzNachziehen.js\"; import { ZEILE_EINSATZ_SPEICHER } from \"../lib/schichtSpeicher.js\";
+import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, vertragWechsel } from \"../lib/vertrag.js\";
+// Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
+import { setGlobalDemo, istGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele, leseImFlugVergessen } from \"../lib/storage.js\";   // W2 P03 : sGetViele (relecture groupée)
+import TutorialHost, { TutorialLeiste } from \"../modules/tutorial/TutorialHost.jsx\";
+import { tutorialAuftrag, tutorialBeenden } from \"../modules/tutorial/sitzung.js\";
+import { demoRolle as tutorialRolle } from \"../lib/tutorial/welt.js\";
+// 12.10.2026 · K16, phase 1 : l'amorce du tutoriel intégré, sous drapeau
+// FERMÉ (josan:tutorial:integriert). Fermé, elle rend null partout.
+import TutorialAnstoss from \"../modules/tutorial-integriert/TutorialAnstoss.jsx\";
+// n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
+// les cinq lectures les re-fusionnent, les trois écritures les en séparent.
+import { useKonditionenVorladen } from \"../modules/lohn/konditionenVorladen.js\"; import SichtbarBlock from \"../components/SichtbarBlock.jsx\"; import TarifFeld from \"../components/TarifFeld.jsx\"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen, saetzeLesbar, darfLohnsaetzePflegen } from \"../lib/lohnsaetze.js\"; import { useSchreibWache } from \"../modules/verwaltung/components/schreibWache.js\"; import { stammdatenHeute, beimVerlassen, stundenlohnAlteTabelle } from \"../modules/lohn/stundenlohnTabelle.js\"; import StundenlohnFeld from \"../modules/lohn/stundenlohnFeld.js\";   /* P059-6 (11.11) */ // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
+import { globalDemoStatus } from \"../modules/demo/global.js\"; import EinsatzProjektChip from \"../modules/projekte/components/EinsatzProjektChip.jsx\"; import ProjektFacette from \"../modules/projekte/components/ProjektFacette.jsx\";   /* T51-W1 : ligne remplacée, App.jsx reste à 22520 */
+
+
+const {useState,useMemo,useRef,useEffect,useCallback}=React;
+
+// ============================================================
+//  Bloc 27b (Wortlaut 58/79) : OPTIMISATION FRONTEND — les écrans de
+//  module se chargent À LA DEMANDE (React.lazy). Le shell démarre léger,
+//  chaque profil ne télécharge que ses vues. Aucune fonction retirée
+//  (n°60 : menus sacrés) — seul le MOMENT du chargement change.
+// ============================================================
+//  AUDIT 08.08 — `faul` n'avait AUCUNE barrière d'erreur. Un fichier
+//  d'écran disparu (déploiement pendant que l'onglet est ouvert) faisait
+//  remonter l'échec jusqu'à la racine : React démontait toute l'app, écran
+//  blanc, sans un mot. Il vit maintenant dans FaulerBildschirm.jsx, qui
+//  recharge une fois puis explique. Rien d'autre ne change.
+const KraftstoffBereich=faul(()=>import(\"../modules/kraftstoff/components/KraftstoffBereich.jsx\"));const KraftstoffEinstieg=faul(()=>import(\"../modules/maB3/KraftstoffEinstieg.jsx\"));
+const KraftstoffLeitstand=faul(()=>import(\"../modules/kraftstoff/components/KraftstoffLeitstand.jsx\"));
+const DatencenterView=faul(()=>import(\"../modules/datencenter/components/DatencenterView.jsx\"));
+const SakraLnBereich=faul(()=>import(\"../modules/ln/components/SakraLnBereich.jsx\")); const MaTeamKanaele=faul(()=>import(\"../modules/chat/maKanaele/MaTeamKanaele.jsx\")); const MaGruppenNachweise=faul(()...
+
+ ❯ src/__tests__/hotfix-arbzg-regelung-schirm-1113.test.jsx:58:17
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |baenke| src/__tests__/m2-reste-1112/k436-gemeldet-nur-doppelschicht.test.js > 436 · « gemeldet » ne fonde aucune indication hors Doppelschicht > ② src/ ne porte que les lectures nommées ici, au même nombre
+AssertionError: expected { …(26) } to deeply equal { …(25) }
+
+- Expected
++ Received
+
+@@ -8,10 +8,11 @@
+    "src/lib/demoWeltRest.js": 2,
+    "src/lib/dokument/ablage.js": 2,
+    "src/lib/kopieTuer.js": 1,
+    "src/lib/lnwPlanEingaben.js": 1,
+    "src/lib/nachweis.js": 4,
++   "src/lib/planung/bestaetigteSchichtSchutz.js": 1,
+    "src/lib/planung/wochenVorschlag.js": 2,
+    "src/lib/woche.js": 1,
+    "src/modules/antraege/logic.js": 2,
+    "src/modules/dateien/components/DokumentAnsicht.jsx": 2,
+    "src/modules/einsatzsteuerung/components/ErsatzListe.jsx": 1,
+
+ ❯ src/__tests__/m2-reste-1112/k436-gemeldet-nur-doppelschicht.test.js:86:17
+     84|     for (const f of files) { const n = treffer(readFileSync(f, "utf8")…
+     85|     const soll = Object.fromEntries(Object.entries(ERLAUBT).map(([f, […
+     86|     expect(ist).toEqual(soll);
+       |                 ^
+     87|   });
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |baenke| src/__tests__/parcours-016-1111/postfach-start-kw.test.js > Parcours 016 · F3 — le Postfach s'ouvre sur la semaine en cours > ③ sans Kasten dans la semaine en cours : le plus récent passé, jamais le plus vieux
+AssertionError: expected '23.11-29.11.26' to be '16.11-22.11.26' // Object.is equality
+
+Expected: "16.11-22.11.26"
+Received: "23.11-29.11.26"
+
+ ❯ src/__tests__/parcours-016-1111/postfach-start-kw.test.js:53:63
+     51|   });
+     52|   it("③ sans Kasten dans la semaine en cours : le plus récent passé, j…
+     53|     expect(kwVon(startKey(new Date("2026-12-10T09:00:00Z")))).toBe("16…
+       |                                                               ^
+     54|   });
+     55| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 1104 passed | 4 skipped (1111)
+      Tests  3 failed | 10123 passed | 1 expected fail | 9 skipped (10136)
+   Start at  09:44:39
+   Duration  883.71s (transform 77.89s, setup 575.74s, import 359.63s, tests 2449.88s, environment 103ms)
+
