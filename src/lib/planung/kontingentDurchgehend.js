@@ -79,9 +79,9 @@ let pauseBis = 0;
 
 /** App.jsx, à chaque changement de `data` : retient les Stammdaten (la porte d'écriture n'en a pas
  *  d'autres) et, sous AN, relit une fois les Freigaben durables des semaines chargées. */
-export function kontingentDurchgehendMerken({ sd = null, weeks = null } = {}) {
+export function kontingentDurchgehendMerken({ sd = null, weeks = null, dispo = true } = {}) {
   sdAktuell = sd || null;
-  if (!kontingentDurchgehendAn()) return null;
+  if (!dispo || !kontingentDurchgehendAn()) return null;   // HF2b 20.11 : un Mitarbeiter ne lit pas les Freigaben (la RPC les réserve à la Disposition : 403)
   if (Date.now() < pauseBis) return null;
   const tags = [...new Set((weeks || []).map((w) => clean(w && w.tag)).filter((t) => t && !geladen.has(t)))];
   if (!tags.length) return null;

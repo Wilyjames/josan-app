@@ -8,7 +8,7 @@
 //  Freigabe vient de la page (relue au chargement des semaines).
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { STUFE, KONTINGENT_FREIGABE_RECHT, stundenText, kontingentFreigabe, wochenSollDetail } from "../../../lib/planung/vertragsKontingent.js";
+import { STUFE, KONTINGENT_FREIGABE_RECHT, KONTINGENT_TEXT, stundenText, kontingentFreigabe, wochenSollDetail } from "../../../lib/planung/vertragsKontingent.js";
 import { kontingentFreigabeGeben, kontingentFreigabeZuruecknehmen, planungNachVertragAnfordern } from "../../../lib/planung/kontingentDurchgehend.js";
 import { quelleText, abweichungText, freigabeText } from "../../../lib/planung/kontingentWoche.js";
 import { hatRecht } from "../../../lib/rechte.js";
@@ -74,7 +74,7 @@ function PanelInhalt({ urteil, kontext, tt = (x) => x, schliessen, platz = null 
       {darf && urteil.stufe !== STUFE.OHNE_VERTRAG && woche && (freigabe
         ? <button type="button" className="btn-ghost" disabled={busy} data-testid="kontingent-panel-zuruecknehmen"
             onClick={() => geste(() => kontingentFreigabeZuruecknehmen({ maRef, woche, von: vonName }), "Freigabe zurückgenommen")}>{tt("Freigabe zurücknehmen")}</button>
-        : <button type="button" className="btn-prim" disabled={busy} data-testid="kontingent-panel-freigeben"
+        : urteil.stufe !== STUFE.UEBER ? <p className="hint" data-testid="kontingent-panel-automatisch">{tt(KONTINGENT_TEXT.automatisch)}</p> /* HF2b 20.11 : frei / Toleranz → rien à débloquer */ : <button type="button" className="btn-prim" disabled={busy} data-testid="kontingent-panel-freigeben"
             onClick={() => geste(() => kontingentFreigabeGeben({ maRef, woche, name, urteil, von: vonName }), "für diese Woche freigegeben")}>{tt("Für diese Woche freigeben")}</button>)}
       {fehler && <p className="hint" role="alert" style={{ color: "var(--st-gefahr)" }}>{fehler}</p>}
       <div className="rowbtns">

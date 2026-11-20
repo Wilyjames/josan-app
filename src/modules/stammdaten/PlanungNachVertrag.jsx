@@ -30,7 +30,7 @@ import { zahlUrteil, zahlWert } from "../../lib/eingabeUrteil.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { weekTagFor, weekLabel, montagVonWeekTag } from "../../lib/dates.js";
 import { KONTINGENT_FREIGABE_RECHT, KONTINGENT_MAX_H, KONTINGENT_TOLERANZ_MAX,
-  kontingentFreigabe, stundenText } from "../../lib/planung/vertragsKontingent.js";
+  kontingentFreigabe, stundenText, STUFE, KONTINGENT_TEXT } from "../../lib/planung/vertragsKontingent.js";
 import { kontingentFreigabenLaden, kontingentFreigabeGeben, kontingentFreigabeZuruecknehmen,
   planungNachVertragAnfrageNehmen } from "../../lib/planung/kontingentDurchgehend.js";
 import { kontingentWochenZeilen, zeilenFiltern, quelleText, abweichungText, freigabeText, montagVonDatum, isoTag, FILTER } from "../../lib/planung/kontingentWoche.js";
@@ -207,9 +207,9 @@ function Woche({ sd, weeks, drole, mutiere, toast, vonName, freigabenLesen, heut
                       <span data-testid="pnv-freigegeben">{freigabeText(z.freigabe, tt)}</span>
                       {darfFreigabe && <button type="button" className="btn-ghost" disabled={busy === z.maRef} onClick={() => nehmen(z)} data-testid="pnv-zuruecknehmen">{tt(PNV_TEXT.zuruecknehmen)}</button>}
                     </span>
-                  ) : darfFreigabe ? (
+                  ) : darfFreigabe && z.stufe === STUFE.UEBER ? (
                     <button type="button" className="btn-ghost" disabled={busy === z.maRef} onClick={() => geben(z)} data-testid="pnv-freigeben">{tt(PNV_TEXT.freigeben)}</button>
-                  ) : <span className="muted">—</span>}
+                  ) : z.stufe === STUFE.FREI || z.stufe === STUFE.TOLERANZ ? <span className="muted" data-testid="pnv-automatisch">{tt(KONTINGENT_TEXT.automatisch)}</span> : <span className="muted">—</span>}
                 </td>
               </tr>))}
             </tbody>

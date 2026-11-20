@@ -63,7 +63,7 @@ export const KONTINGENT_TEXT = Object.freeze({
   vertrag: "Vertrag",
   kontingent: "Wochenkontingent",
   freigabeTitel: "Wochenkontingent überschreiten?",
-  freigabeOk: "Für diese Woche freigeben",
+  freigabeOk: "Für diese Woche freigeben", automatisch: "im Rahmen — keine Freigabe nötig, die Einplanung läuft automatisch",   /* HF2b 20.11 (ordre du propriétaire) : la Freigabe ne se propose qu'AU-DELÀ de la tolérance */
 });
 
 const PERSONEN_FELDER = Object.freeze(["gemeldet", "abgerechnet"]);
