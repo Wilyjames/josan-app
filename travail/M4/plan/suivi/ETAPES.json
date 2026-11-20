@@ -3610,6 +3610,36 @@
    "qui": "M6 + M3",
    "quoi": "zeitbefund:zf06_restrisiken AN (délai 24 h atteint 20.11 02:35Z)",
    "controle": "lecture prod erreurs ZB 24 h = 0 et 3 clés 150400 AN ; R9 staging 390/1280 AN, AUS identique ; carte ; OUI M3"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF-ROUGE-STAMM-1120",
+   "phase": "cand5",
+   "qui": "M6 (agent)",
+   "quoi": "perf-stamm GF ≤ 3 : ArbzgRegelungSchalter lit la carte read_from du démarrage, relit frais au clic (voie A M3)",
+   "controle": "banc navigateur GF ≤ 3 vert, Büro inchangé ; test carte périmée ; hotfix-arbzg-1113 vert ; CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "HF-ROUGE-SIM5X04-1120",
+   "phase": "cand5",
+   "qui": "M6",
+   "quoi": "sim5-x04 ⑦ suit la fenêtre réelle du voisin (corps de delB)",
+   "controle": "15/15 + famille + lauf4 ; CTRL"
   }
  ]
 }
