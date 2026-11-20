@@ -157,7 +157,7 @@ export function Plan({ k }) {
   const gesperrt = nurLesen ? tt(MA_ANSICHT_SPERRWORT) : !wocheFreigegeben ? tt("Diese Woche ist noch nicht freigegeben")
     : bstBusy ? tt("Wird gespeichert …") : "";
   const autoTage = eins.filter((e) => e.auto && geplanteSchicht(e)).length;
-  const geplantN = eins.filter((e) => zaehltImKopf(e, week)).length;   // wie Stunden : storniert oder vergangen-unbestätigt zählt nicht (P008-1)
+  const verlassenKopf = eins.filter((e) => zaehltImKopf(e, week) && verlasseneZeile(week, e)); const geplantN = eins.filter((e) => zaehltImKopf(e, week)).length - verlassenKopf.length; const kopfMin = verlassenKopf.length ? total - verlassenKopf.reduce((s, e) => s + (e.net || 0), 0) : total;   // wie Stunden : storniert oder vergangen-unbestätigt zählt nicht (P008-1) ; HF 20.11 : la ligne « verlassen » (AN seulement) ne compte ni en Schichten ni en heures
 
   const bstVon = (e) => (verlasseneZeile(week, e) ? { st: "entzogen", sperre: "entzogen", zeile: entzugZeile(schichtOrt({ week, bi: e.block, d: e.tag }), tt) } : { ...best.statusVon(e),   // HF 20.11 : la ligne « verlassen » (retiré sans renvoi, weltFuerMa) — sous AN, état retiré, aucune réponse
     sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : null });
@@ -174,7 +174,7 @@ export function Plan({ k }) {
       {" "}
       <span className="mx-wk-c mx-q-wk">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
-        <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(total)} h` : ""}</small>
+        <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(kopfMin)} h` : ""}</small>
       </span>
       {" "}
       <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : tt("Nächste Woche")} onClick={() => zuWoche(1)}><I d={CHEV} /><span className="mx-q-sr">{tt("Nächste Woche")}</span></button>
@@ -534,7 +534,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw });
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const binSakra = !!(sak && sakraBinIch(sak, { eins: all, block: e.block, tag: d }, name, me && me.id));
-  const geplant = geplanteSchicht(e);
+  const geplant = geplanteSchicht(e); const weg = bst.st === "entzogen";   // HF 20.11 : ligne « verlassen » (AN) — ni statut du jour, ni PSA, ni Problem, ni Kann nicht
   const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null); const lnDigitalAn = useLnDigitalAn();   // P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
   useEffect(() => { if (istZiel && istRef.current && typeof istRef.current.scrollIntoView === "function") { setIstAuf(true); istRef.current.scrollIntoView({ block: "center" }); } }, [istZiel]);
   const psaRef = useRef(null);   // V-19 : la section PSA dépliée et amenée à l'écran (avant : la feuille s'ouvrait en haut, PSA ~2000 px plus bas, repliée)
@@ -667,7 +667,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
         )}
         {slots.unterkunft && slots.unterkunft(e, iso)}
         {slots.richtigstellung && slots.richtigstellung(e)}
-        {imDienst && !abw && bst.st !== "abgelehnt" && geplant && (   /* P001-1 : la nuit en cours garde unterwegs / vor Ort / feierabend */
+        {imDienst && !abw && bst.st !== "abgelehnt" && geplant && !weg && (   /* P001-1 : la nuit en cours garde unterwegs / vor Ort / feierabend */
           <div className="mx-sd-sec">
             <h4>{PIN}{tt("Heute")}{" "}<small>{tt("nur am Tag der Schicht")}</small></h4>
             <div className="mx-pres" role="group" aria-label={tt("Dein Status")}>
@@ -738,7 +738,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             ) : null}
           </div>
         )}
-        {geplant && (
+        {geplant && !weg && (
           <details className="mx-sd-sec acc mx-q-stretch">
             <summary><h4>{WERKZEUG}{tt("PSA & Sicherheit")}{" "}<small>{psa.length} {tt("Punkte")}</small></h4></summary>
             <ul className="mx-psa-l" ref={psaRef}>{psa.map((x, i) => <li key={i}>{OK}{tt(x)}</li>)}</ul>
@@ -749,8 +749,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
         )}
         {binSakra && heute && k.sakraTeil}
         <div className="mx-sd-links mx-q-links">
-          {geplant && <button disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}<span>{tt("Problem auf dieser Baustelle melden")}</span></button>}
-          {geplant && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}<span>{tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</span></button>}
+          {geplant && !weg && <button disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}<span>{tt("Problem auf dieser Baustelle melden")}</span></button>}
+          {geplant && !weg && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}<span>{tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</span></button>}
           <button onClick={onNotfall}>{TEL}{tt("Notfall")}</button>
         </div>
       </div>
