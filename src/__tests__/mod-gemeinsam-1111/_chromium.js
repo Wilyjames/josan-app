@@ -9,7 +9,7 @@ import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
-const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
+const PFAD = [process.env.CHROME_PATH].find((p) => p && existsSync(p));
 
 /** Assemble `quelle` (un module JS/JSX, chemins d'import depuis la racine du dépôt : "src/…") en un script autonome. */
 export async function buendeln(quelle) {
