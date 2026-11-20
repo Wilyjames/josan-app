@@ -173,18 +173,43 @@ describe("SIM5 · X04/delB — une Baustelle n'emporte pas un mois clos", () => 
 
   // ---------------------------------------------------------- ⑦
   describe("⑦ et le banc VOISIN reste mesurable — la leçon, épinglée", () => {
-    it("« wird gelöscht » reste dans la fenêtre FIXE de 3500 signes d'`agenten-axe-r08-a4`", () => {
+    it("« wird gelöscht » reste dans la fenêtre d'`agenten-axe-r08-a4` : le CORPS de `delB`, plus un nombre", () => {
       // Deux fois le même jour j'ai cassé la MESURE d'un voisin sans toucher
       // son fait : `agenten-bau7` (fenêtre 2200) le matin, celui-ci (3500) le
       // soir. Un banc dont le fenêtrage est trop court ne mesure plus la règle
       // qu'il garde — il mesure la longueur de ce qu'on écrit à côté. Alors
       // la marge est désormais GARDÉE ici, du côté de celui qui écrit.
+      //
+      // 20.11.2026 — LA BORNE SUIT L'INSTRUMENT DU VOISIN. Ce test date du
+      // 22.10 à 18 h 03 (5114c36abe) : le voisin lisait alors
+      // `APP.slice(tête, tête + 3500)`. À 18 h 38 (f1477d0540) le voisin a
+      // quitté le nombre : il lit le corps de `delB` jusqu'à son accolade
+      // fermante (`korpusVon`). Le 3500 d'ici gardait donc une fenêtre qui
+      // n'existait plus. Il a rougi le 19.11 : 8f5491bb67 (hf-1119
+      // schicht-schutz, AUS) a posé deux `schutzZusatzP` dans les boîtes de
+      // `delB`, et le mot est passé de 3495 à 3705 — voisin toujours vert. On
+      // ne raccourcit pas le code et on ne déplace pas le toast pour un compte
+      // d'octets (refusé par f1477d0540). La garde lit la VRAIE fenêtre du
+      // voisin, et épingle qu'il lit bien par le corps : s'il revenait à un
+      // nombre, ce test rougirait.
+      const KOPF = "const delB=async(bi,{nurZeile=false}={})=>{";
+      const voisin = fs.readFileSync(path.resolve(process.cwd(),
+        "src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut.test.js"), "utf8");
+      expect(voisin, "le voisin lit delB par son corps").toContain(`korpusVon("${KOPF}")`);
+      expect(voisin, "le voisin ne lit plus delB par une fenêtre FIXE").not.toMatch(/indexOf\("const delB=async[^"]*"\)\s*\+\s*\d/);
       const brut = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
-      const ancre = brut.indexOf("const delB=async(bi,{nurZeile=false}={})=>{");
+      const ancre = brut.indexOf(KOPF);
       expect(ancre).toBeGreaterThan(-1);
+      // Même lecture que `korpusVon` du voisin : jusqu'à l'accolade fermante, par équilibre.
+      let prof = 0; let fin = -1;
+      for (let j = ancre + KOPF.length - 1; j < brut.length && fin < 0; j += 1) {
+        if (brut[j] === "{") prof += 1;
+        else if (brut[j] === "}") { prof -= 1; if (prof === 0) fin = j + 1; }
+      }
+      expect(fin).toBeGreaterThan(ancre);
       const ecart = brut.indexOf("wird gelöscht", ancre) - ancre;
       expect(ecart).toBeGreaterThan(0);
-      expect(ecart, "une garde de plus dans delB repousserait le mot hors de la fenêtre").toBeLessThan(3500);
+      expect(ecart, "le mot doit rester DANS le corps de delB que lit le voisin").toBeLessThan(fin - ancre);
     });
   });
 });
