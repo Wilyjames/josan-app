@@ -1530,3 +1530,7 @@ Geste : aucun droit neuf. Le droit EXISTANT sonder.vertrag_kontingent_freigabe (
 
 ## 20.11.2026 13:49Z — Einsatzleiter : « Voller Zugriff » = Planung nach Vertrag seulement
 Question M6 (le propriétaire avait écrit « je t'ai demandé de lui donner le voller Zugriff ») : Planung nach Vertrag de A à Z OU sonder.vollzugriff (niveau Administrator) sur toute l'app ? Réponse du propriétaire : « Planung nach Vertrag ». Aucun droit vollzugriff donné à l'einsatzleiter. HF3 en prod 13:41Z le couvre.
+
+## 20.11.2026 14:56Z — ext15 / planKontingentH : VOIE A (ordre écrit du propriétaire, via M3 0v2k)
+Verbatim (rapporté par M3) : « A, Lohn aussi chantier ». Avant (14:23Z, via M3 cgrr) : « Non, Lohn garde » (HF3b refusé).
+Effet : planKontingentH (h/Woche ohne Vertrag) = [mitarbeiter, lohn, plan_kontingent] au bureau ET au chantier. La Lohnbuchhaltung garde le bureau et GAGNE l'\écriture de ce champ pour les Mitarbeiter de chantier (droit nouveau couvert par cet ordre). role_permissions et rechte_katalog intacts. Conditions M3 0v2k et CTRL fw2u.
