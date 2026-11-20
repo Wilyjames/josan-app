@@ -1494,3 +1494,7 @@ Lecture M6 :
 
 ## 2026-11-20 07:15:08Z — demande du propriétaire
 Lever les 2 limites du hotfix Vertrag : (1) blocage +15 % sur tous les chemins d écriture de la semaine (import, copie, lot, serveur) ; (2) Freigabe durable (gardée après rechargement). Lot m6/hf-kontingent-durchgehend-1120, clé neuve planung:vertrag_kontingent_durchgehend_1120, AUS puis allumée après contrôle (ordre du 20.11 06:47Z).
+
+## 2026-11-20 07:18:57Z — décision du propriétaire (paie, droit à congé)
+« Oui 24 jours c est correct pour un Vollzeit »
+Le droit annuel affiché par lohn:urlaub_regel (Vollzeit 24 j ; Teilzeit au prorata, 12 j pour le cas vu) est validé. Rien à changer. Les 10 personnes passées de « nicht erfasst » à un droit restent ainsi.
