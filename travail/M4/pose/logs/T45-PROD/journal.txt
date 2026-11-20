@@ -74,3 +74,4 @@ planung:vertrag_kontingent_sperre_1119 reste AUS : réserve CTRL e3cf (Verlauf d
 2026-11-20 06:05:53Z +5 POSE cand4 : err24 1 h = 2 bruit ; carte 1017 md5 4f234a3e5792 (cmp = attendue K30) ; homonym AUS ; paquet index-CGjM04AZ.js ; vitesse méd 0.101/0.121 s ; zb 18161 o ; schicht-weg 0. POSE TENUE.
 2026-11-20 06:09:00Z P56 : zeitbefund:zf06_restrisiken DÉJÀ AN (carte CTRL zf06-0803, 18.11) ; M3 m1mz se fondait sur un état ancien → INFO M3. 3 clés 150400 AN ; err24 24 h bruit seul.
 2026-11-20 06:25:10Z LOT entzogen-3 @1ff6e7bc83 (sur e503898796) : règle M3 fq06, heure de retrait inconnue → règle 3 partout ; lauf4 244/2369 ; DEMANDE CTRL ; question M3 sy3x (pastille Ist).
+2026-11-20 06:38:10Z entzogen-3 → @9fbb96ed11 (pastille Ist rv3q) ; limite Ist ancienne position signalée à M3/CTRL.
