@@ -3311,3 +3311,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Suite entière 8/8 + piège sur 8b40cc26b7f9 : 1, 6, 8 vertes ; 2, 3, 5 = gardes de lanceur (piège 6/6, tentatives 0) ; 7 = n486 (env CTRL) ; 4 = ext15-buero-lohn rejouierbar HÉRITÉ (la branche ne porte pas le fichier 160000, appliqué en prod depuis 16:32:44Z). 0 défaut du lot.
 - Paquet : staging BhUdWq3e = build CTRL. Conditions : témoin frais (même arbre) avant prod ; paquet prod = index-BhUdWq3e.js sinon STOP ; +5 carte 1018 ad314840d976 INCHANGÉE.
 - CONDITION D'HISTOIRE : la référence git de la prod doit contenir HF2b ET HF3c (d702cf541c n'est pas ancêtre de f4a468097a). La prochaine base de candidat = fusion des deux (le rouge ext15 doit disparaître sur cette base).
+
+## 18:17Z · CMP POSE HF2b (17:43:00Z) — IDENTIQUE ; base suivante vérifiée
+- +5 M6 17:48:08Z : paquet index-BhUdWq3e.js = build CTRL ; carte 1018 ad314840d976 INCHANGÉE ; err24 bruit ; 0 × 403 freigaben_lesen depuis 17:42Z. HF2b CLOS.
+- Condition 4 : base m6/base-hf2b-hf3c-1120 @fdf99aa9d8 = fusion f4a468097a + d702cf541c (parents vérifiés ; seul écart vs HF2b = fichier 160000 + banc HF3) ; ext15/ + banc HF3 sur cette base : 182/182 VERTS (le rouge hérité disparaît). Base de référence pour les prochains candidats (CSS, ob01-lib-2-3, vws-zeile-2…).
