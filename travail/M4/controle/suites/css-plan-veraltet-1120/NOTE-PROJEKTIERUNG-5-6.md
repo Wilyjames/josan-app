@@ -1,0 +1,14 @@
+# Lot CSS PlanVeraltetLeiste — tranches 5 et 6 (M6.projektierung)
+
+- Tête : m6/hf-css-plan-veraltet-1120 @dee8693585 — tree 1143530ac5b8a730c040303b143d472be903857e (1re ligne des deux logs). Base fdf99aa9d8. Écart : 1 fichier, src/modules/phasec/PlanVeraltetLeiste.jsx (+25 / −13).
+- Script passe-finale.sh (identique), dist adresses fausses, --maxWorkers=2, une tranche à la fois, journaux écrits hors du bus puis copiés. 20.11.2026, 18:20Z → 19:07Z environ.
+- Tranche 5 : 9714 verts, 1 ROUGE ; 1107 fichiers verts ; 1 fichier refusé = verw-c-sondes.rouge (garde attendue hors piège).
+- Tranche 6 : 10118 verts, 0 rouge ; 1108 fichiers verts.
+
+## Le rouge — DÉFAUT DU LOT
+src/__tests__/lauf4/liens.test.js ⑦ « le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui » :
+« registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs » —
+`fuhrparkRepository.einstellungenSpeichern>tabelle:app_config : la ligne src/modules/phasec/PlanVeraltetLeiste.jsx:26 ne lit pas`.
+Le lot a déplacé les lignes de PlanVeraltetLeiste.jsx ; le registre des liens pointe encore la ligne 26.
+Contre-épreuve : rejoué seul, ROUGE sur dee8693585 (1 / 11), VERT sur la base fdf99aa9d8 (11 / 11). Ni hérité ni charge.
+Remède dit par le banc : relancer `node scripts/v10/lauf4/liens.mjs` et committer le registre régénéré.
