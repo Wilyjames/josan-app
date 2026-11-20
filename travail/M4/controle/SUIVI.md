@@ -3095,3 +3095,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - stamm GF ≤ 3 : M3 v1yz voie A (borne gardée ; relecture fraîche au clic). Reste hérité jusqu'au lot.
 
 ## 03:49Z · cand4 — 3e redémarrage (~03:45Z), tranche 4 perdue encore. Tranches 4 et 8 rejouées en MORCEAUX de 140 fichiers (scratchpad/morceaux.sh, reprise par morceau ; listes des tranches recalculées par le hachage sha1 de vitest, vérifiées : tranche 1 = 1111 fichiers avec ses 2 rouges connus).
+
+## 04:03Z · CORRECTION CTRL — verw-c : ma réponse mzmy était FAUSSE
+- Mon clone est PEU PROFOND (git rev-parse --is-shallow-repository = true ; 129 greffes ; rev-list f406d4fdea = 66 commits). merge-base --is-ancestor ne pouvait pas voir 6dfaaf9adb dans la lignée. M6 (h2tz), sur un clone complet : exit 0 pour f406d4fdea et 6303709c3d. La garde navigateur EST dans la lignée de la prod.
+- verw-c-sondes.rouge = banc d'environnement (clone complet + build SONDES_DIST + lanceur), vert 1/1 chez M6 sur 6303709c3d. Classé (d), pas un défaut.
+- Leçon : toute preuve d'ascendance chez moi passe d'abord par --is-shallow-repository.
