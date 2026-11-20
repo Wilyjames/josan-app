@@ -3235,3 +3235,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - EFFET : les titulaires de sonder.vertrag_kontingent_freigabe (administrator, einsatzleiter, geschaeftsfuehrung selon 142000) peuvent désormais allumer/éteindre la Sperre, régler la tolérance et saisir h/Woche ohne Vertrag — conforme à l'ordre.
 - Bancs exigés en plus de la suite entière : rechte/ + w4/ + rechte-saat --pruefen ; w2 (m02) ; t42-sql ; m2-t12 (ETAT-CIBLE : la garde durchgehend est aussi lue par 130000). Mes 7-8 sur 3380312642 après celles de HF1b.
 - 13:23Z · HF1b tranches 7-8 CTRL finies : 8 = 0 rouge ; 7 = n486 (env) + lot-d4 (charge). HF3 candidat 3380312642 : refusion = 3a23a778a96a (ed0cd269d9 + 464a464fc9), 0 trailer, 0 clé refusée ; rechte-saat --pruefen = Code ; mes 7-8 lancées.
+
+## 13:23Z · VERDICT POSE PROD HOTFIX 1 (b) m6/hf-projektierung-cand1-1120 @ed0cd269d9 (tree e5222e566123) — CONFORME, sous condition du paquet
+- = prod b9d78f2dfa + projektierung-offen 2080315680 + choix-doc c853fa6fdc + ANKER régénéré. Refusion vérifiée, 0 migration, 0 trailer, 0 clé refusée, kontrollen 0, tailles intactes.
+- Suite entière 8/8 sur e5222e566123 : 1, 4, 6, 8 vertes ; 2, 3, 5 = gardes de lanceur (piège 6/6, tentatives 0) ; 7 = n486 (env) + lot-d4 (charge). 0 défaut.
+- Condition : paquet staging puis prod = index-D3f8Pxfr.js (build CTRL, node_modules comme la pose HF2) ; sinon STOP et explication. +5 : carte 1018 ffd2882e2376 INCHANGÉE (projektierung:abschnitt1_offen reste AUS).
+- Allumage abschnitt1_offen : carte attendue à calculer depuis 1018 ffd2882e2376 à la demande.
