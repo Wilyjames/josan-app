@@ -89,8 +89,13 @@ function lesen({ akten = null, carnet = null, dokumente = [] } = {}) {
 }
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-const warteBis = async (bedingung, versuche = 400) => {
-  for (let i = 0; i < versuche && !bedingung(); i++) await pause(1);
+// 20.11.2026 · hotfix 2 (OUI M3 56t2, OK CTRL c18m) : l'attente se mesure à l'HORLOGE (≤ 5 s), plus en
+// 400 tours de pause(1) — sous une suite chargée, 400 tours ne suffisaient plus à un geste qui prend 0,2 s seul.
+// Ce n'est pas une borne : le banc vérifie un comportement (quels toasts, combien de dossiers), pas une durée ;
+// mêmes conditions, mêmes expect, mêmes textes. La condition atteinte, on n'attend pas une milliseconde de plus.
+const warteBis = async (bedingung, ms = 5000) => {
+  const bis = Date.now() + ms;
+  while (!bedingung() && Date.now() < bis) await pause(1);
   return bedingung();
 };
 const ohneKommentare = (src) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
