@@ -111,7 +111,12 @@ describe("② Kontingent : la pastille longue reste dans sa cellule", () => {
   });
   it("AUS : l'appelant ne rend pas la pastille (jugement null) — rien ne change", () => {
     expect(renderToStaticMarkup(h(KontingentMarke, { urteil: null, voll: true }))).toBe("");
-    expect(APP).toContain("const km=ku?<KontingentMarke urteil={ku} tt={tt} voll={voll}/>:null;");
+    // 20.11.2026 · hotfix « Planung nach Vertrag durchgehend » : l'appel reçoit `kontext` seulement sous la clé
+    // planung:vertrag_kontingent_durchgehend_1120 (AUS → kontext null → la pastille d'hier, octet pour octet,
+    // prouvé par src/__tests__/hf-kontingent-durchgehend-1120/aus-identisch.test.jsx). AUS de la clé du 19.11 :
+    // ku = null, l'appelant ne rend toujours rien.
+    expect(APP).toContain("const km=ku?<KontingentMarke urteil={ku} tt={tt} voll={voll} kontext={kontingentDurchgehendAn()?{");
+    expect(APP).toContain(":null}/>:null;/* 20.11 (clé durchgehend, AUS = null) : la pastille cliquable */");
   });
 });
 
