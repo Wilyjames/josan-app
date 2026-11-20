@@ -9362,9 +9362,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:3016)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:3041)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:3016",
+   "torOrt": "src/modules/kraftstoff/repository.js:3041",
    "eingabe": {
     "id": "{Lohnabzug de Mitarbeiter 3 (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
@@ -9433,7 +9433,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:3072",
+     "zeile": "src/modules/kraftstoff/repository.js:3097",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9530,9 +9530,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:3016)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:3041)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:3016",
+   "torOrt": "src/modules/kraftstoff/repository.js:3041",
    "eingabe": {
     "id": "{Lohnabzug de Mitarbeiter 3 (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Qualitätsmanagement",
@@ -9566,7 +9566,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:3072",
+     "zeile": "src/modules/kraftstoff/repository.js:3097",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -9616,9 +9616,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:3016)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:3041)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:3016",
+   "torOrt": "src/modules/kraftstoff/repository.js:3041",
    "eingabe": {
     "id": "{Lohnabzug de Mitarbeiter 3 (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Geschäftsführung",
@@ -31752,9 +31752,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:3027)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:3052)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:3027",
+   "torOrt": "src/modules/kraftstoff/repository.js:3052",
    "eingabe": {
     "id": "{Lohnabzug de Mitarbeiter 3 (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
@@ -31825,7 +31825,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:3072",
+     "zeile": "src/modules/kraftstoff/repository.js:3097",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -31915,9 +31915,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:3033)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:3058)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:3033",
+   "torOrt": "src/modules/kraftstoff/repository.js:3058",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "",
@@ -31992,9 +31992,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:3033)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:3058)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:3033",
+   "torOrt": "src/modules/kraftstoff/repository.js:3058",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "LAUF 4, essai : virement jamais arrivé",
@@ -32031,7 +32031,7 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:3072",
+     "zeile": "src/modules/kraftstoff/repository.js:3097",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -32081,9 +32081,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:3033)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:3058)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:3033",
+   "torOrt": "src/modules/kraftstoff/repository.js:3058",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "second onglet, même réouverture",
@@ -42335,9 +42335,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:3027)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:3052)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:3027",
+   "torOrt": "src/modules/kraftstoff/repository.js:3052",
    "eingabe": {
     "id": "{Lohnabzug de Mitarbeiter 3 (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
@@ -43166,9 +43166,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:3016)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:3041)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:3016",
+   "torOrt": "src/modules/kraftstoff/repository.js:3041",
    "eingabe": {
     "id": "{Lohnabzug de Mitarbeiter 3 (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-19T22:38:11.163Z",
+ "erzeugtAm": "2026-11-20T20:01:56.907Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4840,
+  "ancresDansLeCode": 4849,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
   "sansCandidate": 169,
   "lecturesConcernees": 511,
-  "lecturesTotales": 14135
+  "lecturesTotales": 14146
  },
  "parVue": {
   "*dispo": [
@@ -3372,6 +3372,11 @@
     "anker": "kraftstoff.saldo",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 570
+   },
+   {
+    "anker": "kraftstoff.saldo.verwaist",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 571
    },
    {
     "anker": "kraftstoff.schicht-schon-freigegeben",
@@ -18607,6 +18612,11 @@
     "anker": "kraftstoff.saldo",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 570
+   },
+   {
+    "anker": "kraftstoff.saldo.verwaist",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 571
    },
    {
     "anker": "kraftstoff.schicht-schon-freigegeben",
@@ -38511,157 +38521,157 @@
    {
     "anker": "material-miete",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 310
+    "zeile": 312
    },
    {
     "anker": "material-miete-alarm",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 340
+    "zeile": 342
    },
    {
     "anker": "material-miete-archiv",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 361
+    "zeile": 363
    },
    {
     "anker": "material-miete-archivieren",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 220
+    "zeile": 222
    },
    {
     "anker": "material-miete-buchhaltung",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 322
+    "zeile": 324
    },
    {
     "anker": "material-miete-buchhaltung-ansicht",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 382
+    "zeile": 384
    },
    {
     "anker": "material-miete-csv",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 406
+    "zeile": 408
    },
    {
     "anker": "material-miete-formular",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 235
+    "zeile": 237
    },
    {
     "anker": "material-miete-formular-fehler",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 298
+    "zeile": 300
    },
    {
     "anker": "material-miete-karte",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 160
+    "zeile": 162
    },
    {
     "anker": "material-miete-kaution",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 175
+    "zeile": 177
    },
    {
     "anker": "material-miete-kaution-bestaetigen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 207
+    "zeile": 209
    },
    {
     "anker": "material-miete-kaution-erstatten",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 222
+    "zeile": 224
    },
    {
     "anker": "material-miete-kaution-form",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 200
+    "zeile": 202
    },
    {
     "anker": "material-miete-kaution-offen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 224
+    "zeile": 226
    },
    {
     "anker": "material-miete-kaution-offen-liste",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 410
+    "zeile": 412
    },
    {
     "anker": "material-miete-kaution-offen-zeile",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 413
+    "zeile": 415
    },
    {
     "anker": "material-miete-nebenkosten",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 270
+    "zeile": 272
    },
    {
     "anker": "material-miete-neu",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 324
+    "zeile": 326
    },
    {
     "anker": "material-miete-nicht-im-plan",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 332
+    "zeile": 334
    },
    {
     "anker": "material-miete-notiz",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 179
+    "zeile": 181
    },
    {
     "anker": "material-miete-offen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 346
+    "zeile": 348
    },
    {
     "anker": "material-miete-ohne-betraege",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 387
+    "zeile": 389
    },
    {
     "anker": "material-miete-rueckgabe",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 216
+    "zeile": 218
    },
    {
     "anker": "material-miete-rueckgabe-bestaetigen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 194
+    "zeile": 196
    },
    {
     "anker": "material-miete-rueckgabe-form",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 183
+    "zeile": 185
    },
    {
     "anker": "material-miete-rueckgabe-kaution",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 188
+    "zeile": 190
    },
    {
     "anker": "material-miete-rueckgabe-notiz",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 180
+    "zeile": 182
    },
    {
     "anker": "material-miete-speichern",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 302
+    "zeile": 304
    },
    {
     "anker": "material-miete-uebersicht",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 320
+    "zeile": 322
    },
    {
     "anker": "material-miete-zurueck",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 355
+    "zeile": 357
    },
    {
     "anker": "material-offene-rueckgaben-zaehler",
@@ -38846,52 +38856,52 @@
    {
     "anker": "material-woche-alle",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 209
+    "zeile": 211
    },
    {
     "anker": "material-woche-anomalien",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 217
+    "zeile": 219
    },
    {
     "anker": "material-woche-csv",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 204
+    "zeile": 206
    },
    {
     "anker": "material-woche-klappe",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 123
+    "zeile": 125
    },
    {
     "anker": "material-woche-leer",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 170
+    "zeile": 172
    },
    {
     "anker": "material-woche-miete-ohne-baustelle",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 164
+    "zeile": 166
    },
    {
     "anker": "material-woche-naechste-leer",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 265
+    "zeile": 267
    },
    {
     "anker": "material-woche-naechste-tbl",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 266
+    "zeile": 268
    },
    {
     "anker": "material-woche-naechste-zeile",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 270
+    "zeile": 272
    },
    {
     "anker": "material-woche-ohne-betraege",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 128
+    "zeile": 130
    },
    {
     "anker": "material-woche-position-editer",
@@ -38901,47 +38911,47 @@
    {
     "anker": "material-woche-recap",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 117
+    "zeile": 119
    },
    {
     "anker": "material-woche-tbl",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 171
+    "zeile": 173
    },
    {
     "anker": "material-woche-transfer",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 159
+    "zeile": 161
    },
    {
     "anker": "material-woche-trend",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 241
+    "zeile": 243
    },
    {
     "anker": "material-woche-trend-zeile",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 247
+    "zeile": 249
    },
    {
     "anker": "material-woche-verlust-wert",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 150
+    "zeile": 152
    },
    {
     "anker": "material-woche-wahl",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 132
+    "zeile": 134
    },
    {
     "anker": "material-woche-zahlen",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 139
+    "zeile": 141
    },
    {
     "anker": "material-woche-zeile",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 185
+    "zeile": 187
    },
    {
     "anker": "material-wochen-rueckblick",
@@ -39051,37 +39061,37 @@
    {
     "anker": "material.postfach",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 28
+    "zeile": 30
    },
    {
     "anker": "material.postfach-abdeckung",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 52
+    "zeile": 54
    },
    {
     "anker": "material.postfach-eintrag",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 38
+    "zeile": 40
    },
    {
     "anker": "material.postfach-klappe",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 33
+    "zeile": 35
    },
    {
     "anker": "material.postfach-leer",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 51
+    "zeile": 53
    },
    {
     "anker": "material.postfach-oeffnen",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 47
+    "zeile": 49
    },
    {
     "anker": "material.postfach-zahl",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 31
+    "zeile": 33
    },
    {
     "anker": "material.qr-neu",
@@ -39843,97 +39853,97 @@
    {
     "anker": "material-woche-alle",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 209
+    "zeile": 211
    },
    {
     "anker": "material-woche-anomalien",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 217
+    "zeile": 219
    },
    {
     "anker": "material-woche-csv",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 204
+    "zeile": 206
    },
    {
     "anker": "material-woche-klappe",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 123
+    "zeile": 125
    },
    {
     "anker": "material-woche-leer",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 170
+    "zeile": 172
    },
    {
     "anker": "material-woche-miete-ohne-baustelle",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 164
+    "zeile": 166
    },
    {
     "anker": "material-woche-naechste-leer",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 265
+    "zeile": 267
    },
    {
     "anker": "material-woche-naechste-tbl",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 266
+    "zeile": 268
    },
    {
     "anker": "material-woche-naechste-zeile",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 270
+    "zeile": 272
    },
    {
     "anker": "material-woche-ohne-betraege",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 128
+    "zeile": 130
    },
    {
     "anker": "material-woche-recap",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 117
+    "zeile": 119
    },
    {
     "anker": "material-woche-tbl",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 171
+    "zeile": 173
    },
    {
     "anker": "material-woche-transfer",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 159
+    "zeile": 161
    },
    {
     "anker": "material-woche-trend",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 241
+    "zeile": 243
    },
    {
     "anker": "material-woche-trend-zeile",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 247
+    "zeile": 249
    },
    {
     "anker": "material-woche-verlust-wert",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 150
+    "zeile": 152
    },
    {
     "anker": "material-woche-wahl",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 132
+    "zeile": 134
    },
    {
     "anker": "material-woche-zahlen",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 139
+    "zeile": 141
    },
    {
     "anker": "material-woche-zeile",
     "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
-    "zeile": 185
+    "zeile": 187
    },
    {
     "anker": "material.ausgabe-buchen",
@@ -40028,37 +40038,37 @@
    {
     "anker": "material.postfach",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 28
+    "zeile": 30
    },
    {
     "anker": "material.postfach-abdeckung",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 52
+    "zeile": 54
    },
    {
     "anker": "material.postfach-eintrag",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 38
+    "zeile": 40
    },
    {
     "anker": "material.postfach-klappe",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 33
+    "zeile": 35
    },
    {
     "anker": "material.postfach-leer",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 51
+    "zeile": 53
    },
    {
     "anker": "material.postfach-oeffnen",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 47
+    "zeile": 49
    },
    {
     "anker": "material.postfach-zahl",
     "datei": "src/modules/material/components/MaterialPostfach.jsx",
-    "zeile": 31
+    "zeile": 33
    },
    {
     "anker": "material.qr-neu",
@@ -42588,22 +42598,22 @@
    {
     "anker": "plan-veraltet.aktualisieren",
     "datei": "src/modules/phasec/PlanVeraltetLeiste.jsx",
-    "zeile": 62
+    "zeile": 74
    },
    {
     "anker": "plan-veraltet.grund",
     "datei": "src/modules/phasec/PlanVeraltetLeiste.jsx",
-    "zeile": 66
+    "zeile": 78
    },
    {
     "anker": "plan-veraltet.leiste",
     "datei": "src/modules/phasec/PlanVeraltetLeiste.jsx",
-    "zeile": 45
+    "zeile": 52
    },
    {
     "anker": "plan-veraltet.stueck",
     "datei": "src/modules/phasec/PlanVeraltetLeiste.jsx",
-    "zeile": 55
+    "zeile": 62
    },
    {
     "anker": "plan.fg-indikator",
@@ -42633,7 +42643,12 @@
    {
     "anker": "plan.vertrag-kontingent",
     "datei": "src/modules/einsatzsteuerung/components/KontingentMarke.jsx",
-    "zeile": 23
+    "zeile": 43
+   },
+   {
+    "anker": "plan.vertrag-kontingent.panel",
+    "datei": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx",
+    "zeile": 64
    },
    {
     "anker": "plan.zeitumstellung",
@@ -44390,22 +44405,22 @@
    {
     "anker": "plan-veraltet.aktualisieren",
     "datei": "src/modules/phasec/PlanVeraltetLeiste.jsx",
-    "zeile": 62
+    "zeile": 74
    },
    {
     "anker": "plan-veraltet.grund",
     "datei": "src/modules/phasec/PlanVeraltetLeiste.jsx",
-    "zeile": 66
+    "zeile": 78
    },
    {
     "anker": "plan-veraltet.leiste",
     "datei": "src/modules/phasec/PlanVeraltetLeiste.jsx",
-    "zeile": 45
+    "zeile": 52
    },
    {
     "anker": "plan-veraltet.stueck",
     "datei": "src/modules/phasec/PlanVeraltetLeiste.jsx",
-    "zeile": 55
+    "zeile": 62
    },
    {
     "anker": "postfach",
@@ -45467,32 +45482,37 @@
    {
     "anker": "projektierung-fa1-aendern",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 229
+    "zeile": 232
    },
    {
     "anker": "projektierung-fa1-alles-kopieren",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 228
+    "zeile": 231
    },
    {
     "anker": "projektierung-fa1-freiwillig",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 238
+    "zeile": 241
    },
    {
     "anker": "projektierung-fa1-gruppe",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 243
+    "zeile": 246
+   },
+   {
+    "anker": "projektierung-fa1-offen-satz",
+    "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
+    "zeile": 221
    },
    {
     "anker": "projektierung-fa1-pdf",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 227
+    "zeile": 230
    },
    {
     "anker": "projektierung-fa1-stand",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 233
+    "zeile": 236
    },
    {
     "anker": "projektierung-fa1-unterschrift",
@@ -45532,12 +45552,12 @@
    {
     "anker": "projektierung-fa1-zur-fa",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 262
+    "zeile": 265
    },
    {
     "anker": "projektierung-fa1-zurueck",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 231
+    "zeile": 234
    },
    {
     "anker": "projektierung-funktionen",
@@ -45927,57 +45947,62 @@
    {
     "anker": "projektierung-lf-ohne",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 260
+    "zeile": 263
    },
    {
     "anker": "projektierung-lf-ohne-satz",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 263
+    "zeile": 266
    },
    {
     "anker": "projektierung-lf1",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 166
+    "zeile": 168
    },
    {
     "anker": "projektierung-lf1-aendern",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 179
+    "zeile": 182
    },
    {
     "anker": "projektierung-lf1-alles-kopieren",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 178
+    "zeile": 181
    },
    {
     "anker": "projektierung-lf1-betra",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 245
+    "zeile": 248
    },
    {
     "anker": "projektierung-lf1-betra-datei",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 247
+    "zeile": 250
    },
    {
     "anker": "projektierung-lf1-gruppe",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 191
+    "zeile": 194
    },
    {
     "anker": "projektierung-lf1-lesung",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 251
+    "zeile": 254
+   },
+   {
+    "anker": "projektierung-lf1-offen-satz",
+    "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
+    "zeile": 176
    },
    {
     "anker": "projektierung-lf1-ohne-betra",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 219
+    "zeile": 222
    },
    {
     "anker": "projektierung-lf1-pdf",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 177
+    "zeile": 180
    },
    {
     "anker": "projektierung-lf1-punkt-neu",
@@ -46002,12 +46027,12 @@
    {
     "anker": "projektierung-lf1-stand",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 183
+    "zeile": 186
    },
    {
     "anker": "projektierung-lf1-zurueck",
     "datei": "src/modules/projektierung/components/LfAbschnitt1.jsx",
-    "zeile": 181
+    "zeile": 184
    },
    {
     "anker": "projektierung-lfabschnitt",
@@ -49936,6 +49961,11 @@
     "zeile": 45
    },
    {
+    "anker": "stamm.pnv-zeile",
+    "datei": "src/modules/stammdaten/PlanungNachVertrag.jsx",
+    "zeile": 194
+   },
+   {
     "anker": "stamm.wochenkontingent",
     "datei": "src/modules/stammdaten/WochenkontingentListe.jsx",
     "zeile": 39
@@ -50054,6 +50084,26 @@
     "anker": "stammdaten.module_je_profil",
     "datei": "src/modules/stammdaten/StammdatenSchirm.jsx",
     "zeile": 1086
+   },
+   {
+    "anker": "stammdaten.planung_nach_vertrag",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 6019
+   },
+   {
+    "anker": "stammdaten.planung_nach_vertrag.inhalt",
+    "datei": "src/modules/stammdaten/PlanungNachVertrag.jsx",
+    "zeile": 239
+   },
+   {
+    "anker": "stammdaten.planung_nach_vertrag.regelung",
+    "datei": "src/modules/stammdaten/PlanungNachVertrag.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "stammdaten.planung_nach_vertrag.woche",
+    "datei": "src/modules/stammdaten/PlanungNachVertrag.jsx",
+    "zeile": 170
    },
    {
     "anker": "stammdaten.rechte_oeffnen",
@@ -56348,7 +56398,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 556,
+    "ancresDeLaVue": 557,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-nommer",
@@ -57011,7 +57061,7 @@
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
      "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3"
     ],
-    "ancresDeLaVue": 582,
+    "ancresDeLaVue": 584,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -57465,7 +57515,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 556,
+    "ancresDeLaVue": 557,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -57714,7 +57764,7 @@
      "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
      "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle"
     ],
-    "ancresDeLaVue": 582,
+    "ancresDeLaVue": 584,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -57767,7 +57817,7 @@
      "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
      "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle"
     ],
-    "ancresDeLaVue": 582,
+    "ancresDeLaVue": 584,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -58267,7 +58317,7 @@
      "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragStatus#kontrolle",
      "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle"
     ],
-    "ancresDeLaVue": 582,
+    "ancresDeLaVue": 584,
     "candidates": [
      {
       "anker": "chefin-nachtrag",
