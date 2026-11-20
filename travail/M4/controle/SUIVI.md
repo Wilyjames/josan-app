@@ -3160,3 +3160,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Suite entière en parallèle : M6 1-2, ASM 3-4, M6.projektierung 5-6, CTRL 7-8 (morceaux, scratchpad/hfc, lancés 08:27Z).
 - hf10 @e8f2f65460 : OUI M3 5p8m (condition a levée) → CONFORME, entre dans cand5.
 - 68je (offen 20eb5ca57c + choix-doc efb2c25136) : remplacé par la voie hotfix.
+
+## 08:59Z · VERDICT hotfix m6/hf-1120-hotfix-cand2 @1254c91e98 (tree b7c34be2c1b7 = a956297e0b + ANKER régénéré) — À REPRENDRE
+- ROUGE NEUF (tranche 7, CTRL) : src/__tests__/t36/e2-stammdaten-gleiches-dom.test.jsx 6/8 rouges sur 1254c91e98, 8/8 VERT sur 6303709c3d (prod). Attribution : rouge sur vws-zeile @8b87b56c65 seul (6/8), vert sur projektierung-offen @2080315680 (8/8). Cause : le HTML des Stammdaten grossit (master-voll 422794 → 425269, +2475 ; lohn-voll 55760 → 58235 ; qm-voll 54198 → 56673 ; master-leer +167) = la colonne « Neu eintragen » de VertragsWochenstunden. Banc E2 = même DOM que la base, fixe.
+- Le rendu M6 3xcx ne cite PAS t36 (règle : écran → t36/bugs947/audit-*/design*).
+- Autres rouges, tous hérités / env (rouges sur la prod) : v10.ein-wort (sh1), abgerechnet-traegt (sh2), parcours-015 ×3 (sh2-3, env), n486 (env), faute-css-divers ; lauf4 ⑬ (sh3, ASM) réglé par 1254c91e98 (seul fichier changé ; banc 21/21 M6 ; je relance lauf4 entier sur b7c34be2c1b7). ma-erreichbarkeit/lot-d4-kosten-pglite : rouge en tranche, VERT seul sur candidat et prod → charge.
+- Voies : (a) vws-zeile-2 qui met à jour l'épinglage E2 selon sa procédure, motif écrit ; (b) hotfix séparé sans vws-zeile (projektierung-offen + choix-doc) — ses tranches restent à vérifier sans vws-zeile.
+- Tranches restantes : 4 (ASM, en cours), 5-6 (M6.projektierung, pas de log), 8 (CTRL, en cours).
