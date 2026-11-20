@@ -423,7 +423,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
             <span className="mx-sc-f">
               <Avatare m={m} name={name} />
               {tp && <span className="mx-sc-tp">{PIN}{tp}</span>}
-              {vorbei && e.wirk.zaehlt && (
+              {vorbei && e.wirk.zaehlt && (istRec || bst.st !== "entzogen") && (   /* HF 20.11 (M3 rv3q) : ligne « verlassen » (AN) sans Ist saisi → pas de « Ist-Zeit fehlt » ; un Ist déjà saisi garde sa pastille */
                 <>
                   <span className={`mx-pc ${istRec ? (istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o") : "o"}`}>
                     {istRec ? (istRec.st === "ok" ? "✓ " + tt("Ist bestätigt") : istRec.st === "abgelehnt" ? tt("Ist abgelehnt") : tt("Ist wird geprüft")) : tt("Ist-Zeit fehlt")}
