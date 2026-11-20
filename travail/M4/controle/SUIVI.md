@@ -3087,3 +3087,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 03:08Z · cand4 suite — tranche 7/8 : 0 rouge neuf
 - css-styles-1111/faute-css-divers-browser (wa : 0 jour « offen » trouvé — probablement date) 2/6 ; n486 ⑨ (core.hooksPath absent de ce clone : environnement) 1/9. Même compte sur f406d4fdea → hérités/environnement.
 - La tâche de fond a atteint sa limite de 2 h à 03:06Z (tranche 8 tuée). suite.sh relancé détaché (setsid nohup) : tranche 4 (90 min) puis 8.
+- 03:09Z · lot hf-datum-banc @17fa5a18b5 (1 ligne de banc : TAG = semaine prochaine, calculé) : lu ; ajouté à l'essai cand5 (wt-c5 @37c082ec97) ; hf-conf2-maid 5/5 sur l'essai.
