@@ -3269,3 +3269,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - EFFET : la Lohnbuchhaltung n'écrit plus « h/Woche ohne Vertrag » d'un MA de BUREAU (elle le pouvait par dann.rest avant HF3). RETRAIT d'un geste → OUI M3 requis (04vw).
 - Reprise ciblée lancée sur cbbf57efa7 (w2, t42-sql, m2-t12, ext15, bancs lisant supabase/migrations).
 - 14:17Z · HF3b tête cc926873a5 (tree 6ed01efc80dc) = cbbf57efa7 + fiche durchgehend (+12 l., retour arrière HF3/HF3b, condition M3 js5g) ; docs seules, 0 trailer. Reprise ciblée en cours sur eec7532c9a07 valable ; + bancs lisant docs/schalter à rejouer sur 6ed01efc80dc.
+- 14:17Z · HF3 tranches 3-4 (ASM) vérifiées au bus : 3 = garde p015 (env) + lohn-1118/monat-zu-antraege-pglite (charge, vert seul selon ASM) ; 4 = ext15-buero-lohn-pglite (DÉFAUT HF3 → correctif HF3b). Contre-épreuve HF3 : 1-7 classées ; ma 8 en cours (m1-m6 vertes).
