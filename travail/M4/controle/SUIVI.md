@@ -3255,3 +3255,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Constat : la pose a précédé de ~1 min mon verdict écrit. Ordre du propriétaire = exception ; le contenu du verdict (aucun motif bloquant) couvre la pose. Noté comme exception, pas comme écart CTRL.
 - CMP : paquet index-CajCMXs7.js (= build CTRL), version 60692b97 ; migration 130000 registre prod 1070 ; carte 1018 ffd2882e2376 INCHANGÉE (relevé M6) → IDENTIQUE. Lecture seule M6 : einsatzleiter freigabe=true, vollzugriff=false, plan_kontingent tenu.
 - Restent : tranches HF3 2-6, 8, piège (contre-épreuve sur la prod) ; retour arrière à tenir prêt ; clé projektierung:abschnitt1_offen AUS (verdict HF1b déjà donné 9pui ; carte d'allumage à calculer depuis 1018 ffd2882e2376 à la demande).
+- 13:43Z · n486 joué seul par M6 dans un clone d'app (wt-hf3d @26bb5efc74) : 9/9 verts (log hotfix3-el-1120-final/n486-seul.log). Rouge CTRL = environnement, confirmé.
