@@ -3072,3 +3072,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Essai cand5 = cand4 + 108ed0915a + 166570ec30 + e0e5a5cf2b + 4aa3ff5e16 + 4aee3ee0b7 + 6345b26513.
 
 ## 01:51Z · cand4 suite — tranche 4 en TIMEOUT (40 min, sans résumé ; dernière trace : bancs navigateur ln/hotfix-1113-register-v5-rendu-browser) ; à refaire seule avec 90 min ; tranches 5-8 en cours. Essai cand5 wt-c5 @8336435c1e prêt (6 lots, 0 conflit, kontrollen 0, App 22520/styles 21440/roles 1901, 0 clé refusée).
+
+## 02:24Z · cand4 suite — tranche 5/8 : 0 rouge neuf (4 fichiers rouges, tous hérités, contrôlés seuls sur wt-c4 ET wt-b)
+- t42-sql/hf-conf2-maid-schreiben-pglite ①-④ : 4/5 rouges sur cand4 ET f406d4fdea — « 42501 Die Schicht ist vorbei » : BOMBE DE DATE (Schicht fixe du 19.11, jugée vorbei depuis le 20.11). Banc t42-sql exigé pour toute migration : à figer (horloge) — à M6.
+- sim5-x04 ⑦ (fenêtre 3500 signes d'agenten-axe-r08-a4) : 1/15 rouge sur cand4 ET base → hérité.
+- profils-1111/verw-c-sondes.rouge : exige 6dfaaf9adb ancêtre de HEAD ; absent de f406d4fdea comme de cand4 → hérité (banc de branche).
+- stamm-oeffnen « GF ≤ 3 » : hérité (relevé ASM).
+- Lot hf-abgerechnet-banc @65ca9b2ab2 (1 ligne de banc, regex nmC(,true)?) : lu, garde nmC ; ajouté à l'essai cand5 (wt-c5).
