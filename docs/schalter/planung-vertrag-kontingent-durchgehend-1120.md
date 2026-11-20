@@ -26,8 +26,9 @@ L'app de la prod : pas d'écran neuf (la section « Wochenkontingent ohne Vertra
 ## AN
 ### L'écran « Planung nach Vertrag » (Stammdaten, en haut)
 - **Réglages** : « Einplanung über der Toleranz sperren » (An / Aus) et « Toleranz über Vertrag (%) » (entier 0–100, défaut 15).
-  - Modifiables par **Administrator et Geschäftsführung** : droit EXISTANT `sonder.vollzugriff` (« Voller Zugriff (Administrator-Ebene) », standard `master`, `chefin`, déjà jugé par le serveur). Aucun droit neuf.
-  - Les autres profils voient le stand en lecture seule, avec la ligne « Nur Administrator und Geschäftsführung können das ändern … ».
+  - Modifiables par **Administrator, Geschäftsführung et Einsatzleitung** : droit EXISTANT `sonder.vollzugriff` OU `sonder.vertrag_kontingent_freigabe` (« Wochenkontingent überschreiten freigeben » : administrator, einsatzleiter, geschaeftsfuehrung), jugé par le serveur. Aucun droit neuf. (HF3 20.11, migration 20261120130000, ordre du propriétaire : « l'Einsatzleiter doit pouvoir steuern cette fonction de A à Z ».)
+  - Le même droit Freigabe ouvre aussi le seul champ « h/Woche ohne Vertrag » (`mitarbeiter[].planKontingentH`, groupe de champs `plan_kontingent`).
+  - Les autres profils voient le stand en lecture seule, avec la ligne « Ändern dürfen nur Rollen mit dem Recht „Wochenkontingent überschreiten freigeben“ … ».
   - Aucune requête au montage (carte read_from déjà chargée). Au clic : relecture fraîche AVANT d'écrire ; si l'état a changé ailleurs, l'écran montre l'état frais et n'écrit pas.
   - Écriture : RPC `vertrag_kontingent_regelung_setzen(p_schluessel, p_wert)` — n'écrit QUE la clé de blocage (`an` / retrait) et la tolérance (0–100 / retrait) ; toute autre clé : refus 22023 ; sans le droit : 42501 ; trace au Verlauf (`system`, `vertrag_kontingent_regelung`). Le nouvel état vaut tout de suite dans cet onglet, dans les autres en ≤ 5 min (relecture de la carte).
 - **Woche** (repliée par défaut : **0 requête**). Ouverte : **1 requête** par semaine affichée (`vertrag_kontingent_freigaben_lesen`) ; les heures viennent des semaines déjà chargées par l'app.
@@ -62,7 +63,7 @@ L'app de la prod : pas d'écran neuf (la section « Wochenkontingent ohne Vertra
 select value -> 'planung:vertrag_kontingent_1119', value -> 'planung:vertrag_kontingent_durchgehend_1120' from public.app_config where key = 'read_from';
 update public.app_config set value = value || '{"planung:vertrag_kontingent_1119": "an", "planung:vertrag_kontingent_durchgehend_1120": "an"}'::jsonb where key = 'read_from';
 ```
-3. Blocage et tolérance : dans l'écran (Administrator ou Geschäftsführung).
+3. Blocage et tolérance : dans l'écran (Administrator, Geschäftsführung ou Einsatzleitung).
 
 ## Revenir (immédiat, sans livraison)
 ```sql
