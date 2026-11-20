@@ -7,10 +7,12 @@
 - **Clés voisines** : `projektierung:fa_nur_abschnitt1` (FA sans Projektierung), `projektierung:fa_telefon_merken`,
   `projektierung:abschnitt1_unterschrift` (nom, téléphone, e-mail et date tapés dans l'app).
 
-## Valeurs proposées — choix du propriétaire, QCM 19.11.2026, confirmé à M6
+## Valeurs proposées — des propositions, pas des valeurs fixes
 
-Comparées aux quatre plans « Auf- und Abbau Feste Absperrung » corrigés par la maison, qui ne s'accordent pas entre eux sur ces
-trois points. Le propriétaire a tranché ; chaque valeur reste modifiable à l'écran (« Angaben ändern »).
+Ordre du propriétaire, 20.11.2026 : « Rien ne doit être fermé, tout doit être ouvert et réglable par l'usager de
+l'application » — ces valeurs dépendent de la situation. (Le QCM du 19.11 les avait d'abord retenues comme valeurs de
+départ ; le propriétaire a précisé le lendemain qu'aucune n'est figée.) L'app les pré-remplit, l'usager les change ; sous la
+clé `projektierung:abschnitt1_offen`, chaque ligne est directement un champ de saisie.
 
 | Ligne de l'Abschnitt 1 | Valeur proposée | Dans le code |
 |---|---|---|
@@ -20,3 +22,4 @@ trois points. Le propriétaire a tranché ; chaque valeur reste modifiable à l'
 
 - **Banc** : `src/modules/projektierung/__tests__/faAbschnitt1.test.js`.
 - **Retour en arrière** : retirer la clé.
+- **Depuis le 20.11.2026** : avec la clé `projektierung:abschnitt1_offen` allumée, plus aucune valeur de la maison pour la durée, les Beschäftigte, la 1.2 Lf, l'Arbeitsbreite Lf et la longueur des points : la valeur vient du document chargé, sinon le champ reste vide et l'usager le remplit. Voir `projektierung-abschnitt1-offen.md`.
