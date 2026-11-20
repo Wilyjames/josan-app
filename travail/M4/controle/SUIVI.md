@@ -3356,3 +3356,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - K3 ⑤ CONTRE-ÉPREUVE CTRL (wt-r, non committé, remis à zéro) : sœur renommée chatZurueckXX → ⑤ reste vert (l'appariement ⑪ se fait au préfixe du nom, angle T50-38 connu) ; sœur renommée nachrichtXX → ⑤ ROUGE { stand: rot, grund: R1 }. L'évolution du banc suit le témoin ③ et ne fabrique aucun vert : ACCEPTÉE. Note : la sœur est sous kraftstoff:chat_zuruecknehmen AUS, donc en prod aucun retrait de message n'est possible tant que la clé est AUS ; « ohne R2 » (jamais vert) le laisse visible.
 - Tranches : 8 relancée par CTRL sur 5e218490a6 (journaux scratchpad/ob4) ; 6 rejouée par M6. 1-3, 5, 7 et 4 hors K3 : je les tiens pour valides. Ce que la reprise change, ce sont des fichiers ramenés au contenu de la base (vert sur la suite entière du candidat CSS, même base), le WORTLAUT, les registres LAUF 4 (lauf4 entier vert chez M6, 311/311), gate-sweep.json et K3 (verts chez CTRL).
 - 21:32Z · relève : bus vide ; prod inchangée (synchro 20:32Z : carte 1018 ad314840d976, BOsV0KlQ). Tranche 8 sur 5e218490a6 : m1-m4 verts (r3638 vert cette fois), m5-m8 en cours. Attente tranche 6 M6.
+
+## 21:49Z · VERDICT POSE PROD candidat ob01-lib-2-3 m6/ob01-lib-2-3-1120 @5e218490a6 (arbre f8d713336d0f) — CONFORME
+- Base 12edc8f7e8 (prod). Ordre propriétaire (« Va y fai le toi mm »). OUI paie M3 orzd, qui tient (woche/lnw/dates/lohn inchangés depuis f07e6a4517, M3 rtq9). Droits : aucun nouveau, aucun retiré.
+- 0 migration, 0 trailer, 0 clé refusée ; build-schalter/package/vite.config non touchés.
+- Suite entière : 1-2 + piège M6 (0 défaut ; f1 ⑥ charge, gardes p015) ; 3-4 ASM (3 = garde p015 ; 4 = seul K3 ⑤, fermé par aee9c79bac) ; 5 Projektierung ; 6 rejouée par M6 sur 5e218490a6 : 1110/0 (m5ie) ; 7 CTRL (n486 env seul) ; 8 rejouée par CTRL sur 5e218490a6 : 8/8 morceaux VERTS. 1-5 et 7, tenues pour valides : motif à l'entrée de revue de reprise. lauf4 entier 311/311 (M6), josan-16 + t44-k3 24/24 (CTRL), contre-épreuve K3 ⑤ OK.
+- Build CTRL 5e218490a6 = index-C0d8gvyu.js (base 12edc8f7e8 rebâtie dans le même environnement = BOsV0KlQ = prod : environnement fidèle).
+- CONDITIONS DE POSE :
+  1. recompte prod N1 = N2 = T-01 = 0 juste avant la pose, sinon STOP (M3 orzd) ;
+  2. déclarer au propriétaire, avant pose, les 2 effets visibles sans geste : ① leerstand:eine_regel (AN) → les lignes « Statistik ≠ Leerstand » disparaissent de l'Übersicht Unterkunft ; ② ui:bereich_pastille_ziel (AN) → la pastille et le clic G4 Material suivent zahlReiter ;
+  3. témoin staging même arbre = index-C0d8gvyu.js ; paquet prod = index-C0d8gvyu.js, sinon STOP ;
+  4. +5 : carte 1018 ad314840d976 INCHANGÉE (4 clés neuves restent absentes = AUS) ; err24 bruit.
+- T-12 revient en lot séparé (classement : l'unterweisung propre au profil en premier ; BODEN ne baisse pas).
