@@ -91,7 +91,9 @@ describe("HF3 · 20261120130000 — l'Einsatzleitung pilote Planung nach Vertrag
     expect(await q("select bereiche, rechte, oeffnet from public.app_state_feldgruppe where grundschluessel = $1 and gruppe = 'plan_kontingent'", [KEY]))
       .toEqual([{ bereiche: [], rechte: [RECHT], oeffnet: true }]);
     const f = await form();
-    expect(f.teile.mitarbeiter.element.andernfalls.teile.planKontingentH).toEqual({ g: ["mitarbeiter", "plan_kontingent"] });
+    // HF3c 20261120160000, ORDRE ÉCRIT DU PROPRIÉTAIRE 14:56Z (via M3 0v2k) « A, Lohn aussi chantier » :
+    // le chantier prend la règle du bureau (ext15 rejouée = point fixe), la Lohnbuchhaltung y gagne ce seul champ.
+    expect(f.teile.mitarbeiter.element.andernfalls.teile.planKontingentH).toEqual({ g: ["mitarbeiter", "lohn", "plan_kontingent"] });
     expect(f.teile.mitarbeiter.element.dann.teile.planKontingentH).toEqual({ g: ["mitarbeiter", "lohn", "plan_kontingent"] });
     expect(JSON.stringify(f).match(/plan_kontingent/g)).toHaveLength(2);
   });
@@ -139,11 +141,21 @@ describe("HF3 · 20261120130000 — l'Einsatzleitung pilote Planung nach Vertrag
     expect((await ma("ma-emil")).planKontingentH).toBe(null);
   });
 
-  it("② sans le droit : le Lohn n'écrit pas h/Woche d'un Mitarbeiter de chantier", async () => {
+  it("② sans le droit : Kraftstoff n'écrit pas h/Woche d'un Mitarbeiter de chantier", async () => {
     await setzen(SD());
-    const r = await aendern("lohn", mitH("ma-emil", 12));
+    const r = await aendern("kraftstoff", mitH("ma-emil", 12));
     if (!r.ok) expect(["42501", "0ROWS"]).toContain(r.code);
     expect((await ma("ma-emil")).planKontingentH).toBeUndefined();
+  });
+
+  it("② HF3c (ordre propriétaire 14:56Z « A, Lohn aussi chantier ») : la Lohnbuchhaltung écrit h/Woche au chantier et au bureau", async () => {
+    await setzen(SD());
+    const r1 = await aendern("lohn", mitH("ma-emil", 12));
+    expect(r1, r1.message).toMatchObject({ ok: true });
+    expect((await ma("ma-emil")).planKontingentH).toBe(12);
+    const r2 = await aendern("lohn", mitH("ma-bea", 5));
+    expect(r2, r2.message).toMatchObject({ ok: true });
+    expect((await ma("ma-bea")).planKontingentH).toBe(5);
   });
 
   it("③ en prod l'Einsatzleitung tient aussi « mitarbeiter » (verwaltung) ; le banc le lui retire", async () => {
