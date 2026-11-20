@@ -3317,3 +3317,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Condition 4 : base m6/base-hf2b-hf3c-1120 @fdf99aa9d8 = fusion f4a468097a + d702cf541c (parents vérifiés ; seul écart vs HF2b = fichier 160000 + banc HF3) ; ext15/ + banc HF3 sur cette base : 182/182 VERTS (le rouge hérité disparaît). Base de référence pour les prochains candidats (CSS, ob01-lib-2-3, vws-zeile-2…).
 - 18:19Z · Candidat CSS m6/hf-css-plan-veraltet-1120 @dee8693585 (tree 1143530ac5b8) = fdf99aa9d8 + 829163d61d (refusion vérifiée, 1 fichier) ; kontrollen 0 ; build CTRL index-*.js (scratchpad/css/dist) ; mes 7-8 lancées.
 - 19:10Z · CSS dee8693585 : mes 7-8 FINIES — 8 = 0 rouge ; 7 = n486 seul (env CTRL).
+
+## 19:28Z · VERDICT candidat CSS m6/hf-css-plan-veraltet-1120 @dee8693585 (tree 1143530ac5b8) — À REPRENDRE
+- Suite entière 8/8 + piège : 1 = phasec/f1 ⑥ (charge, 7/7 seul ×3 M6) ; 2, 3, 5 = gardes de lanceur (piège 6/6, 0 sortant) ; 4, 6, 8 vertes ; 7 = n486 (env) ; 5 = lauf4/liens.test.js ⑦ ROUGE NEUF : « registre en retard sur le code » — fuhrparkRepository.einstellungenSpeichern>tabelle:app_config cite PlanVeraltetLeiste.jsx:26, que le lot a déplacée. CTRL : 1/11 rouge sur dee8693585, 11/11 VERT sur fdf99aa9d8 → défaut du lot.
+- Remède dit par le banc : node scripts/v10/lauf4/liens.mjs, registre régénéré committé. Docs/registre seuls → reprise ciblée (lauf4 entier + bancs lisant le registre des liens) au lieu des 8 tranches ; paquet inchangé (BOsV0KlQ).
+- Les bancs M3.css (phasec, nachfuehren) ne jouaient pas lauf4 : rappel de la règle (écran → lauf4 entier).
