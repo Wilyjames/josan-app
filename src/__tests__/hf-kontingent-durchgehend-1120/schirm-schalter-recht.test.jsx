@@ -1,12 +1,13 @@
 // ============================================================
 //  HF 20.11 · ② L'ÉCRAN « PLANUNG NACH VERTRAG » — l'interrupteur et la tolérance, AVEC et
-//  SANS le droit (sonder.vollzugriff : Administrator, Geschäftsführung) ; le tableau
+//  SANS le droit (HF3 20.11, ordre du propriétaire : sonder.vollzugriff OU
+//  sonder.vertrag_kontingent_freigabe — Administrator, Geschäftsführung, Einsatzleitung) ; le tableau
 //  « Woche » ; les requêtes. Vrai composant, vrai Chromium, monde inventé, dates relatives.
 //   · GF : « An » → relecture fraîche PUIS écriture (sperre, an) ; tolérance 20 → écrite ;
 //     tolérance 101 → refusée à l'écran, rien d'écrit ; état changé ailleurs → rien d'écrit ;
-//   · Einsatzleitung, Lohn : boutons et champ inactifs, ligne « Nur Administrator und
-//     Geschäftsführung … » ; Einsatzleitung voit « Für diese Woche freigeben » (son droit),
-//     Lohn non ;
+//   · Einsatzleitung (HF3) : pilote comme la GF — An, tolérance, Freigabe, h/Woche ;
+//   · Lohn, Teamleiter : boutons et champ inactifs, ligne « … Recht „Wochenkontingent
+//     überschreiten freigeben“ … » ; Lohn ne voit pas « Für diese Woche freigeben » ;
 //   · Woche : une ligne par Mitarbeiter actif, source en clair, état ; filtres ; Freigabe et
 //     retrait ; champ h/Woche pour « kein Vertrag » ;
 //   · requêtes : repliée → 0 ; ouverte → 1 (les Freigaben de la semaine) ; semaine suivante → +1.
@@ -30,7 +31,7 @@ const seite = async (p) => {
 };
 
 describe("② réglages : avec et sans droit (Chromium)", () => {
-  for (const drole of ["chefin", "master"]) {
+  for (const drole of ["chefin", "master", "einsatzleiter"]) {
     it(`${drole} : An → relu frais puis écrit ; tolérance 20 écrite ; 101 refusée`, async () => {
       const page = await seite({ drole, offen: false });
       expect(await page.locator("[data-testid='pnv-nur-lesen']").count()).toBe(0);
@@ -57,11 +58,11 @@ describe("② réglages : avec et sans droit (Chromium)", () => {
     expect(await page.evaluate(() => window.__gesetzt || [])).toEqual([]);
     expect(await page.locator("[data-testid='pnv-stand']").innerText()).toContain("Sperre an");
   }, 90000);
-  for (const drole of ["einsatzleiter", "lohn", "teamleiter"]) {
+  for (const drole of ["lohn", "teamleiter"]) {
     it(`${drole} : lecture seule (boutons et champ inactifs, ligne qui le dit)`, async () => {
       const page = await seite({ drole, offen: false, sperreStand: true, toleranzStand: 20 });
       for (const t of ["pnv-sperre-an", "pnv-sperre-aus", "pnv-toleranz", "pnv-toleranz-speichern"]) expect(await page.locator(`[data-testid='${t}']`).isDisabled(), t).toBe(true);
-      expect(await page.locator("[data-testid='pnv-nur-lesen']").innerText()).toContain("Nur Administrator und Geschäftsführung");
+      expect(await page.locator("[data-testid='pnv-nur-lesen']").innerText()).toContain("Recht „Wochenkontingent überschreiten freigeben“");
       expect(await page.locator("[data-testid='pnv-stand']").innerText()).toContain("Sperre an · Toleranz 20 %");
     }, 90000);
   }
@@ -94,6 +95,11 @@ describe("② tableau « Woche » et requêtes (Chromium)", () => {
     await page.click("[data-testid='pnv-filter-ohne']");
     expect(await zeilen.count()).toBe(1);
     expect(await zeilen.locator("input").count()).toBe(1);                 // le champ h/Woche « kein Vertrag »
+    expect(await zeilen.locator("input").isDisabled()).toBe(false);         // HF3 : l'Einsatzleitung le saisit
+    await zeilen.locator("input").fill("8");
+    await zeilen.locator("input").press("Enter");
+    await page.waitForFunction(() => (window.__mutiert || []).length === 1);
+    expect(await page.evaluate(() => window.__mutiert[0].mitarbeiter.find((m) => m.id === "ma-5").planKontingentH)).toBe(8);
     await page.click("[data-testid='pnv-filter-toleranz']");
     expect(await zeilen.count()).toBe(1);
     await page.click("[data-testid='pnv-filter-alle']");

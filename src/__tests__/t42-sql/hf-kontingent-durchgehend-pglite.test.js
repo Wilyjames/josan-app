@@ -26,6 +26,10 @@ import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from 
 import { weekTagFor } from "../../lib/dates.js";
 
 const DATEI = "20261120094200_hf_vertrag_kontingent_durchgehend.sql";
+// HF3 20.11 : 20261120130000 élargit la garde du réglage (+ Einsatzleitung). Ce banc mesure le
+// fichier 094200 SEUL (son rejeu ×2 suit toutes les migrations) : le HF3 en est écarté ici et
+// mesuré par hf-kontingent-einsatzleitung-pglite.test.js, chaîne complète.
+const HF3 = "20261120130000_hf_vertrag_kontingent_einsatzleitung.sql";
 const K = { GF: "00000000-0000-4000-8000-00000000c1a1", MASTER: "00000000-0000-4000-8000-00000000c1a2", EL: "00000000-0000-4000-8000-00000000c1a3",
   LOHN: "00000000-0000-4000-8000-00000000c1a4", MA: "00000000-0000-4000-8000-00000000c1a5" };
 const heute = new Date();
@@ -36,7 +40,7 @@ const DURCH = "planung:vertrag_kontingent_durchgehend_1120", SPERRE = "planung:v
 async function welt({ mitFix = true, zweimal = false } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
+  for (const f of migrationsListe()) if (f !== HF3 && (mitFix || f !== DATEI)) await spielen(db, f);
   if (mitFix && zweimal) await spielen(db, DATEI);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
