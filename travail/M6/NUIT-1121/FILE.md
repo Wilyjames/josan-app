@@ -28,7 +28,7 @@
 | 24 | css-d-lohn-kontrast | m8/nuit-css-d-lohn-kontrast-1121 @e0677115b1 (arbre 7cfbe8e5d361) | styles.js 2+/2− ; OUI M3 pnrl | SEUL ; LAUF 4 jouée |
 | 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @220c74677a (arbre 1c417a3a8b33) | app (kraftstoff/repository.js 2+/2−) | PGlite tables OK (qvs0) ; proposé pour N1 |
 | 26 | css-glocke-zeit (m + d) | m8/nuit-css-d-glocke-zeit-1121 @ca32891128 (arbre 8815ee102768 ; contient 00b0610178) | styles.js l.2482 | une tête ; SEUL sauf avis CTRL |
-| 27 | ks-chat-zuruecknehmen-knopf | m8/nuit-ks-chat-zuruecknehmen-1121 @b38d57fcde (arbre 779765387 ; sur n°25) — complément (b) à venir | app (kraftstoff JSX), clé kraftstoff:chat_zuruecknehmen_knopf_1121 AUS | LAUF 4 à 0 ; captures au propriétaire 01:59Z ; SEUL |
+| 27 | ks-chat-zuruecknehmen-knopf | m8/nuit-ks-chat-zuruecknehmen-1121 @c583e1c334 (il6x, PAS pour la pose : tête bornée 4 s à suivre) | app (kraftstoff JSX), clé kraftstoff:chat_zuruecknehmen_knopf_1121 AUS | LAUF 4 à 0 ; captures au propriétaire 01:59Z ; SEUL |
 | 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 @dcfd6412f6 (arbre 450f5ea91685 ; FINAL, poor) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
 | 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @26cd800231 (arbre 26a6ecb34d70) | app (verwaltung), clé verwaltung:anforderung_erledigt_1121 AUS | prêt (ysr4) ; kontrollen 10/10 ; train N2 |
 | 30 | css-glocke-knopf (m + d) | m8/nuit-css-d-glocke-knopf-1121 @a03f710ace (arbre dfb37e113d1d) | styles.js l.2542 | une tête ; train styles.js demandé à CTRL |
@@ -68,6 +68,7 @@
 | 63 | zuruecknehmen-glocke : « Entscheidung zurücknehmen » remet à offen sans reposer « Bitte bestätigen » (txqy constat 1) | à F3 | app bestaetigung, cloche reposée → pas de clé (règle) | banc rouge d abord ; jamais de jumeau ; train N2 ou N3 |
 | 64 | durchfuehrungRepository.setzen attend ses cloches (txqy constat 2) | à M3 | terrain M3 | décision M3 avant tout lot |
 | 65 | css-d-kunden-regeln (+ n°62/59/26) | m8/nuit-css-d-kunden-regeln-1121 @05272f5564 (arbre 20f33d234716, 4eig) | styles.js l.9097, 9102 (2+/2−) | contraste sombre 2,76 → ≥ 6:1 ; NOUVELLE TÊTE de la pile n°26 ← 59 ← 62 ← 65, train styles.js |
+| 66 | storage : saisie refusée d un Mitarbeiter sur une entrée EXISTANTE (clés en part, ex. state:fuelreq) reste dans la file du poste, resservie par le miroir (il6x constat) | à F3 : MESURER d abord (combien de cas en prod, quelles clés) | write path → clé AUS _1121 si lot | à décider avec le lot serveur |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
