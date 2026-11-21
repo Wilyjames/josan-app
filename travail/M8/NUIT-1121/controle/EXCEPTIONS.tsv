@@ -10,3 +10,5 @@ m8/nuit-mitteilung-loeschen-glocke-1121	écran MsgsView non monté, effet nul	M3
 m8/nuit-teamfil-anhang-mesure-1121	constat retiré	M3	2uck
 m8/nuit-conf2-rouges-1121	bancs rouges déjà dans conf2-3 et durch-1	M3	2uck
 m8/nuit-ks-chat-zuruecknehmen-1121	doublon du remède (b) de HN5 0d7d3389d3 (n°27 complément 3, même effet)	M3	20261121T084834Z-M3-M6-33as
+m8/nuit-ks-chat-zuruecknehmen-1121	DOUBLON du remède b de n°27 déjà dans HN5 (43fd773060) : retiré de HN6+7	M3	33as, FILE n°286
+m8/nuit-hotfix-n7-1121	REMPLACÉE par m8/nuit-hotfix-n67-1121 (refonte sur 726322de76, sans 43fd773060) ; ses 8 lots y sont tous	M8	M6 yk6b

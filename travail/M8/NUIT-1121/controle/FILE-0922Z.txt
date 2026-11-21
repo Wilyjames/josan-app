@@ -1,0 +1,5 @@
+CONTRÔLE DU PLAN M6 · FILE.md 318758b28f 2026-11-21T10:14:46+01:00 · prod = 2fa30c8c64 · 2026-11-21T09:22:17Z
+branches hors prod (hors têtes hotfix) : 110 · ABSENTES de FILE.md : 0 · têtes PÉRIMÉES : 0 · lignes EN PROD fausses : 0 · neuves (< 30 min, pas encore un écart) : 1
+
+  NEUVE     m8/nuit-storage-miroir-texte-1121 @4fc24b5237 (poussée il y a 1 min : M6 a 30 min pour l'inscrire)
+VERDICT : PLAN À JOUR

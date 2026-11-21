@@ -7,7 +7,7 @@ PILE SEULS M6 a946 · n°72+96 puis n°97+98	m8/nuit-kollision-gehalten-woche-11
 PILE SEULS M6 a946 · migration n°54 + client	m8/nuit-qr-uebernahme-glocke-1121
 PILE SEULS M6 a946 · migration n°5 + client	m8/nuit-schaden-fg-fahrer-1121
 PILE SEULS M6 a946 · n°52 antwort-glocke (après CONF2-1)	m8/nuit-antwort-glocke-1121
-HN6 (OUI M6 bvp7 § A, sur 4aa1f13b7c, assemblée F3)	m8/nuit-hotfix-n6-1121
+HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)	m8/nuit-hotfix-n67-1121
 PILE SEULS M6 bvp7 · 1 css-d-lohn-kontrast (n°24, EN TÊTE)	m8/nuit-css-d-lohn-kontrast-1121
 PILE SEULS M6 bvp7 · 3 schaden-handfahrt → schaden-monat-zu (après n°5)	m8/nuit-schaden-monat-zu-1121
 PILE SEULS M6 bvp7 · 4 fz-abzug-glocke (n°91)	m8/nuit-fz-abzug-glocke-1121
@@ -29,6 +29,11 @@ PILE SEULS M6 d7pk · gehalten-woche-glocke (clé AUS, sur CONF2-1)	m8/nuit-geha
 PILE SEULS M6 d7pk · n°38 stunden-nach-fiche (seul, hors CONF2-1)	m8/nuit-stunden-nach-fiche-1121
 PILE SEULS M6 d7pk · n°19b sakra-anwesen, migration 20261121070100	m8/nuit-sakra-anwesen-mesure-1121
 PILE SEULS · banc conf-v1-mesure (empilé sur la pile Kollision/CONF2-1, NE PEUT PAS aller en HN7 — M6 à confirmer)	m8/nuit-conf-v1-mesure-1121
-HN7 (OUI M6 d7pk ; css-d-survol + css-d-ckl-wer PROPOSÉS F3 kiu5)	m8/nuit-hotfix-n7-1121
+HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)	m8/nuit-hotfix-n67-1121
 HN7 (OUI M3 8kma) · css-d-survol	m8/nuit-css-d-survol-1121
 HN7 (OUI M3 8kma) · css-d-ckl-wer	m8/nuit-css-d-ckl-wer-1121
+HN6+7 (FILE n°282, OUI M3 8kma) · css-d-lohn-monat-survol	m8/nuit-css-d-lohn-monat-survol-1121
+HN6+7 (M3 9qkz/60pv, CTRL 01lh) · remède storage-miroir-texte	m8/nuit-storage-miroir-texte-1121
+TÊTE DE POSE n°10 (FILE n°287, M6 1gkm §5) · vw17 sur HN5	m8/nuit-pose-vw17-1121
+TÊTE DE POSE n°22 (FILE n°288) · homonym sur HN5	m8/nuit-pose-homonym-1121
+TÊTE DE POSE CONF2-1(b) (FILE n°289) · sur HN5	m8/nuit-pose-conf2-1b-1121
