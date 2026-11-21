@@ -3704,3 +3704,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:09Z · CMP G1c IDENTIQUE (tsv 1033 = G1c, 0 écart ; +5 vert). G1 complet (11/20). Carte de référence de la prod : 1033 9aa832cfd05a.
 
 - 09:14Z · HN5 staging 09:10:47Z sert index-DEtoqbm8.js (= build CTRL). R9 staging VU OK 09:14Z (journal) : accepté. Prod HN5 : en attente de c12 (noms des sautés T1/T5 vers 09:30Z).
+
+- 09:27Z · c12 partie T5 : 3 sautés nommés et rejoués seuls. av-06 1/1 et av-15 2/2 verts ; rouge-client-chat-glocke 2/5 rouges, vérifié par CTRL : pareil sur 726322de76 ET sur 2fa30c8c64 → hérité. T5 levée. Reste la partie T1 (6 fichiers).
