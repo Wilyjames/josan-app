@@ -217,7 +217,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 187 | [mesure] aucune orpheline avant le 19.10 malgré 89 réponses : non expliqué (4zpe) | — | — | à mesurer |
 | 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | — | (a) FAIT (n°192) + texte Tank ; (b)-(f) chez fuhrpark r5 ; M6 doit à M3 un constat en 3 lignes au RENDU (c) |
 | 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | — | tt() perdu CORRIGÉ @6f66198819 (eyvy) ; pile HN6 |
-| 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | — | — | DÉCIDÉ (propriétaire) : avertir du Lohnabzug ; TEXTE FIGÉ M3 (rh4a) : titre « Achtung: Abzug vom Lohn », case obligatoire, même texte ouvert et clos ; clé neuve AUS, banc rouge d'abord ; lot F3, OUI M3 sur la tête |
+| 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | m8/nuit-beleg-verlust-warnung-1121 @4416f9d09e | — | DÉCIDÉ (propriétaire) : avertir du Lohnabzug ; TEXTE FIGÉ M3 (rh4a) ; RENDU F3 (clé kraftstoff:beleg_verlust_warnung_1121 AUS) ; revue CTRL + OUI M3 (paie) puis tête après HN6+7 |
 | 191 | [lot] fuelreq-portes-mesure @0307ae6ee0 (banc seul, 56/56, reav) | m8/nuit-fuelreq-portes-mesure-1121 | bancs | CTRL CONFORME (s2ki) banc seul 46/46 ; 9 cas « ÉCART » écran≠serveur = MESURE à décider (n°189) ; HN6 |
 
 ## M3 DE RETOUR (cupy 04:44Z, 7ssi 04:46Z) — inscrit 04:48Z
