@@ -7,7 +7,7 @@
 | 3 | 2 clés ob01 (konto_verwaist, miete_ende_projekt) | — (prod read_from) | interrupteurs | EN PROD 00:49:00Z, carte 1021 abe497730558 ; lesefehler RETIRÉE (inerte) |
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @16cf0618bd (arbre 8fb50a9e95e0) | app, PAIE | CTRL klwp : RÉSERVE LEVÉE, CONFORME ; reste : OUI M3 + R4, suite entière, pose SEULE clé AUS ; allumage à part (OUI M3, R9, carte) |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | client + migration 20261121000100 | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
-| 6 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @e467cc4555 | app, App.jsx 2+/2− | rendu ; nouvelle tête (instant au jugement) attendue ; SEUL |
+| 6 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @cfdd8b6eb4 (tic minute ; revue CTRL demandée ; avant : e467cc4555) | app, App.jsx 2+/2− | rendu ; nouvelle tête (instant au jugement) attendue ; SEUL |
 | 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @871521c8b1 (arbre 910d4bc62f2f) | app (chat), clé chat:ruecknahme_glocke_1121 AUS | clé posée (wu60), témoin + kontrollen 18/18 ; train N2 ; R9 au staging |
 | 8 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | app (texte de cloches) | rendu ; train d'app |
 | 9 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | app (1 ligne, PDF) | rendu ; train d'app |
@@ -23,7 +23,7 @@
 | 19 | ANWESEN-1 garde présence = occupant | à venir | app, PAIE | APRÈS CONF2-1, SEUL, OUI M3 |
 | 20 | mitteilung-loeschen-glocke | (482128f816, mémoire) | — | RETIRÉ (lhn2) : MsgsView n'est plus monté (portail anfrZiel mort) ; jamais posé |
 | 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @90db33de18 (arbre e432be523244) | app (fuhrpark/repository.js 3+/3−) | PGlite tables OK (qvs0) ; proposé pour N1 |
-| 22 | maheute-homonym | m8/nuit-maheute-homonym-1121 @b036188f1f (arbre c2436ee88208) | app (maHeute, MaHeute.jsx, LageMitarbeiter.jsx) | clé neuve maheute:homonym_maid_1121 AUS + R9 + mesure demandés ; avis M3 |
+| 22 | maheute-homonym | m8/nuit-maheute-homonym-1121 @59776a94bc (2 commits de plus ; revue CTRL demandée ; avant : b036188f1f) (arbre c2436ee88208) | app (maHeute, MaHeute.jsx, LageMitarbeiter.jsx) | clé neuve maheute:homonym_maid_1121 AUS + R9 + mesure demandés ; avis M3 |
 | 23 | bancs à date fixe | m8/nuit-bancs-date-1121 (à venir) | bancs seuls | OUI ; train de bancs avec p084-05 |
 | 24 | css-d-lohn-kontrast | m8/nuit-css-d-lohn-kontrast-1121 @e0677115b1 (arbre 7cfbe8e5d361) | styles.js 2+/2− ; OUI M3 pnrl | SEUL ; LAUF 4 jouée |
 | 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @220c74677a (arbre 1c417a3a8b33) | app (kraftstoff/repository.js 2+/2−) | PGlite tables OK (qvs0) ; proposé pour N1 |
@@ -137,6 +137,7 @@ TRAIN N1 EN PROD 03:26Z (index-tB8iVzlw.js, +5 vert) — ASSEMBLÉ : m6/train-n1
 
 
 TRAIN N2 ASSEMBLÉ 03:50Z : m6/train-n2-1121 @7bb3913653 (arbre 16a95f5bee04), 31 lots sur N1 8986bb8c7f ; chaîne + portes 0 ; banc 63/912 + kraftstoff 1584 ; build M6 index-r_2VbG_5.js ; suite lancée (M6 1-2+piège, ASM 3-4, Proj 5-6, CTRL 7-8 + revue).
+TRAIN N2 TÊTE DE POSE 04:44Z : @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + inscription Rollen-Inventar ESK_PROFILE (n°35, défaut tranche 5, h6bq) ; verdict CTRL attendu sur cette tête
 
 ## CLÉS À ALLUMER (une ligne par clé ; rien ne s allume sans staging + R9 + carte CTRL)
 | 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | read_from, une clé à la fois | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
@@ -213,4 +214,6 @@ TRAIN N2 ASSEMBLÉ 03:50Z : m6/train-n2-1121 @7bb3913653 (arbre 16a95f5bee04), 3
 | 185 | [mesure] Treffpunkt tronqué : se lit-il en entier au téléphone (feuille de Schicht) ? (3fsc) | — | — | à mesurer |
 | 186 | [mesure] passages hebdomadaires des bancs à date (23.11, 07.12, 14.12, 21.12) ; 42 bancs du monde de banc non rejoués à l horloge 2027 (fw5p, a772, 7e3q) | — | — | à planifier |
 | 187 | [mesure] aucune orpheline avant le 19.10 malgré 89 réponses : non expliqué (4zpe) | — | — | à mesurer |
-| 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | — | à donner à F3 |
+| 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | — | à donner à F3 || 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | — | OUI M6 ; train N3 ou bancs |
+| 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | — | — | VOUS |
+| 191 | [lot] fuelreq-portes-mesure @0307ae6ee0 (banc seul, 56/56, reav) | m8/nuit-fuelreq-portes-mesure-1121 | bancs | revue CTRL puis train des bancs |
