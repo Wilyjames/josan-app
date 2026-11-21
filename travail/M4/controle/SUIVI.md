@@ -4542,3 +4542,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - mon cmp prod ;
     - un +5 ;
     - M3 (b)+(c).
+- 22:36Z · **v8f4 816b6d8e4c EN PROD (version 3dcdd6e5, posée à 22:35:09Z) : cmp PROD IDENTIQUE.** index.html (josan-cockpit.de et www), les 139 assets, datenschutz et impressum : tous égaux octet pour octet à builds/v8f4-816b.
+  - Migrations prod = staging : P1 030000 → 48c3186dee89 ; P2 120000 → ef93d3458983 et 54aeed258725, trg_18 ; P3 130000 → b07448743931, marque n76 PRÉSENTE. Registre après relecture. 070000 était déjà au registre.
+  - **Prod = 816b6d8e4c + 1049 b12aa5a2cd25.** Retour arrière : redeploy d'adf5082f8f. +5 vers 22:40Z, puis M3 (b)+(c).
+  - Les 6 écarts m02 de 120000 « ausstehend » passent à « posé ».
