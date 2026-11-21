@@ -3472,3 +3472,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   2. retour = update public.waechter_uhr set aktiv = false where id = 1 ; jamais de DELETE.
   3. +5 (et 1er tick prod) : letzte_zahlen lues ; notifications créées par le tick comptées (chiffres seuls, attendu 0 à 2) ; Erinnerungen créées comptées ; err24 bruit ; carte 1021 abe497730558 INCHANGÉE (ou 1022 23c6cf55c813 si zurueck_frisch est posé avant) ; paquet Ccg612Db.
   4. tick suivant (+10) lu une 2e fois : pas de jumeau de cloche (même quelle_id que le navigateur).
+
+## 21.11 01:52Z · CMP POSE L3 c6ea954065 (prod 01:36:12Z) — IDENTIQUE
+- Journal l. staging 01:34:28Z + prod 01:36:12Z : migration 233000 (md5 0c71687afa9e, git show c6ea954065). AVANT : recompte 0/0/0, uebernommen {}, repère Ma-2, cron */5, aktiv false. APRÈS : aktiv = true ; tick 01:40:00Z letzter_lauf_ok = true, letzte_zahlen {erinnerungen 0, alerts 0, partitions ok}. Registre ENSUITE (01:40:19Z, 1073). Cond. 1 ✔.
+- Retour noté = update aktiv = false (cond. 2 ✔). +5 : 0 notification créée, err24 0, carte 1021 abe497730558 INCHANGÉE, paquet Ccg612Db (cond. 3 ✔). +10 01:45:20Z : 2e tick ok, 0 notification, 0 jumeau (cond. 4 ✔). L3 CLOS.
+- Staging : son 1er tick a créé 1 Erinnerung (staging seul). zurueck_frisch pas encore posé en prod (carte toujours 1021).
+- Hérité noté (M6 6olx) : ln/__tests__/hotfix-1113-register-v5-rendu-browser (8 passages de pilote navigateur, ~2 h ; code 124 à 600 s sur la base 3858760959) : pas un défaut de lot ; à jouer à part avec un délai suffisant.
