@@ -243,3 +243,6 @@ CONTRÔLE HORS-V8E-1700Z : ~72 lots hors prod et hors v8e → plan v8f demandé 
 PILE v8e2 (v8e sans n°148 : 241, 70, uk-03) — M6 4any	m6/pile-v8e2-1121
 LOT n°148 À REPRENDRE (6 rouges sous AUS, OUI M3 suspendu) → ma, nouvelle branche → v8f	m8/nuit-sakra-maid-v8c-1121 (à venir)
 LOT CONF2-2 n°138 banc r08 seul (CTRL rtk3), train après v8e	m8/nuit-r08-anker-1121 @f83e91916d
+PROD = v8d 55bb533b71 EN PROD 17:20:36Z (M6 ltdk), cmp CTRL IDENTIQUE 134 assets (pfwj)	m6/pile-v8d-1121
+PILE v8f2 @32f7553eb4 = v8e2 + 57 étages (M6 hdu5, PLAN-V8F.tsv 84 lignes) ; M3 NON étage 53 n°256	m6/pile-v8f2-1121
+RECALAGES v8f confiés 17:30Z : ersatzkette→css-desktop, gehalten-woche(+199/200)→planung, qr n°54→fuhrpark, refus n°234→lohn, retrait uk212(+803f)→projektierung, fg-retraits→material	base 32f7553eb4
