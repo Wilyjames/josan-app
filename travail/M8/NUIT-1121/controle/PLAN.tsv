@@ -268,3 +268,4 @@ EXCEPTIONS : 8 branches remplacées confirmées par M3 (gtqo) → 0 oubliée	-
 LOT n°148 alignement (ma) — delta nommé étendu à 4 bancs de texte (à confirmer M3)	m8/nuit-sakra-maid-align-1121 @f47619c97d
 LOT n°148 alignement : OUI M3 (9knd), CONFORME CTRL (wv1h, 1846 ✓) → empilage après v8f4	m8/nuit-sakra-maid-align-1121 @f47619c97d
 CORRECTIFS v8f4 T1+T5 (heritage renommages, rollen-inventar, m02 + 120000 ausstehend, S029-1 n°227a) — un étage	m8/nuit-v8f4-t1t5-1121 @3beb12ec4a
+CORRECTIFS v8f4 T4+T6+T7 (c6, praefixliste, c-eventlog, ETAT-CIBLE, WORTLAUT) — même branche, 10/10 rouges réels verts	m8/nuit-v8f4-t1t5-1121 @d8e865d544
