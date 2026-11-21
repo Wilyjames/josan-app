@@ -66,6 +66,18 @@ describe("n°146 · clé AN : la cloche dit le texte corrigé", () => {
     expect(z).not.toBe("HAENGT");
     expect(z.msg.text).toBe("Treffpunkt 8 Uhr");
   });
+  it("l'auteur ne LIT pas les cloches posées chez la Disposition (Mitarbeiter) : elles sont rebâties aux mêmes ids, nouveau texte", async () => {
+    schalter("an");
+    const r = await chatRepository.senden(FADEN, { text: "Treffpunkt 7 Uhr am Tor", vonId: MICH, vonName: "Bank Eins", baustelle: "Bankstelle" });
+    const vorher = await glocken(r.msg.id);
+    vi.spyOn(notificationsRepository, "meldungenVomTyp").mockResolvedValue([]);   // ce que lit un Mitarbeiter : ses propres cloches seulement
+    const senden = vi.spyOn(notificationsRepository, "sendeAlle");
+    await chatRepository.nachrichtBearbeiten(FADEN, r.msg.id, { text: "Treffpunkt 8 Uhr am Tor", michId: MICH });
+    await vi.waitFor(() => expect(senden).toHaveBeenCalled());
+    const lot = senden.mock.calls.at(-1)[0];
+    expect(lot.map((n) => n.id).sort()).toEqual(vorher.map((n) => n.id).sort());
+    expect(lot.every((n) => n.text === "Bank Eins: Treffpunkt 8 Uhr am Tor")).toBe(true);
+  });
   it("une correction refusée ou sans changement ne relance rien", async () => {
     schalter("an");
     const r = await chatRepository.senden(FADEN, { text: "Treffpunkt 7 Uhr", vonId: MICH, vonName: "Bank Eins", baustelle: "Bankstelle" });
