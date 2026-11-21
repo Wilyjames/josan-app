@@ -43,8 +43,12 @@ async function survol(dunkel, view, sel) {
   await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
   await page.evaluate((v) => document.querySelector(`[data-anker='menue-eintrag-${v}']`).click(), view);
   await page.waitForSelector(sel, { timeout: 60000 });
-  await page.locator(sel).first().hover({ timeout: 60000 });   // survol seul : aucun clic
-  await page.waitForTimeout(400);
+  for (let versuch = 0; versuch < 6; versuch++) {   // sous charge, un nouveau rendu fait perdre le survol : on survole de nouveau jusqu'à ce que :hover tienne
+    await page.mouse.move(0, 0);
+    await page.locator(sel).first().hover({ timeout: 60000 });   // survol seul : aucun clic
+    await page.waitForTimeout(400);
+    if (await page.evaluate((s) => document.querySelector(s)?.matches(":hover"), sel)) break;
+  }
   const m = await page.evaluate((sel) => {
     const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
     const rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
