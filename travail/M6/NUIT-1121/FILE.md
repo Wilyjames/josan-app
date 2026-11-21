@@ -86,6 +86,8 @@
 | 81 | material : charge du Mitarbeiter qui augmente sans cloche (Annahme korrigieren ; reliquat de Transfer) (hbi6 B) | à F3 APRÈS les lectures de l agent, empilé sur n°80 | clé material:charge_glocke_1121 AUS, cloche existante « Material übernommen », aucun texte neuf | priorité basse (0 cloche vivante en prod) |
 | 82 | team-pastille | m8/nuit-team-pastille-1121 @4d241224b2 (zjb0) | clé team:pastille_vollstaendig_1121 AUS | train N2 ; revue CTRL |
 | 83 | css-d-uk-csv | m8/nuit-css-d-uk-csv-1121 @f5162b1fba (zjb0) | CSS, sans clé | train N2 ou styles.js selon fichier |
+| 84 | fg-glocke-wieder | m8/nuit-fg-glocke-wieder-1121 @60de6ea1c8 (arbre c50b29513ddb, t318) | fahrgemeinschaft/repository.js 4+/4− ; sans clé (cloche qui re-sonne) | rouge 7 → vert 24/24 ; train N2 |
+| 85 | fahrgemeinschaft : 4 gestes attendent leur cloche (await melde) (t318 constat) | à F3 : mesure porte muette d abord | un geste n attend pas sa cloche → sans clé (comme n°75) | empiler sur n°84 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
