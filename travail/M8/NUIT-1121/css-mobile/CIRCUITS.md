@@ -14,5 +14,5 @@ Le détail écran par écran est dans ECRANS.md (même dossier). Ici : module �
 | Unterkunft (Disposition) | bouton par bouton | défaut → lot css-m-uk-tabellen (RENDU) ; le reste sain |
 | Fuhrpark, Projekte, Abwesenheiten (Disposition) | bouton par bouton | vérifié sain |
 | Durchführung › Team & Nachrichten (Team de la Disposition) | bouton par bouton | défaut → lot css-sombre-team-kopfzahl (RENDU) ; le reste sain |
-| Aufgaben (Meine / Alle) | bouton par bouton | mise en page saine ; dialogue « Aufgabe stornieren? » : bouton « Ja, stornieren » 2,06:1 → lot css-gefahr-knopf (en cours) |
+| Aufgaben (Meine / Alle) | bouton par bouton | mise en page saine ; dialogue « Aufgabe stornieren? » : bouton « Ja, stornieren » 2,06:1 → lot css-gefahr-knopf (RENDU) |
 | Autres profils (Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Lohnbuchhaltung, Verwaltung, LN-Management, Statistiker) | état de base, clair | vérifié sain |

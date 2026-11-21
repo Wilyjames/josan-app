@@ -23,7 +23,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 | Profil du Mitarbeiter (menu du profil, 51 boutons) | Mitarbeiter | vu | vu | défaut → lot css-m-nachweis (RENDU) ; le reste sain |
 | « Meine Anträge » (ancien écran, ligne eingereicht) | Mitarbeiter | sonde | sonde | défaut → lot css-m-antrag-zeile (RENDU) |
 | Wochenplan (35 états), Material, Unterkunft, Fahrgemeinschaft, Postfach — bouton par bouton, 110 états | Administrator | vu | vu | dépouillés (relève 2) : défaut → lot css-m-uk-tabellen (RENDU) ; le reste sain (aucun défilement de page, aucun texte coupé ou écrasé, aucune cible < 44 px de haut hors tableau) |
-| Fuhrpark (Fahrzeugliste, Auto ↔ Mitarbeiter, Protokolle, Fahrzeugpostfach, TÜV & Wartung, Ereignisse), Projekte, Durchführung, Abwesenheiten, Meine / Alle Aufgaben — bouton par bouton, 132 états | Administrator | vu | vu | dépouillés (relève 2) : mise en page saine partout (aucun défilement de page, rien hors cadre, aucun texte coupé ou écrasé, aucune cible < 44 px hors tableau) ; contrastes → lot css-sombre-team-kopfzahl (RENDU) et défaut « Ja, stornieren » (lot à venir, Bestaetigen.jsx) |
+| Fuhrpark (Fahrzeugliste, Auto ↔ Mitarbeiter, Protokolle, Fahrzeugpostfach, TÜV & Wartung, Ereignisse), Projekte, Durchführung, Abwesenheiten, Meine / Alle Aufgaben — bouton par bouton, 132 états | Administrator | vu | vu | dépouillés (relève 2) : mise en page saine partout (aucun défilement de page, rien hors cadre, aucun texte coupé ou écrasé, aucune cible < 44 px hors tableau) ; contrastes → lot css-sombre-team-kopfzahl (RENDU) et css-gefahr-knopf (RENDU) |
 | Teamleiter (35 vues), Einsatzleitung (35), Unterkunft (16), Fahrgemeinschaft (18), Lohnbuchhaltung (23), Verwaltung (26), LN-Management (15), Statistiker (19) — état de base | chacun | vu | — | vérifié sain en clair (aucun défilement horizontal, aucun hors cadre, aucune cible < 44 hors tableau, aucun texte écrasé) ; sombre non rejoué par profil (mêmes vues que l'Administrator) |
 
 ## Lots rendus
@@ -40,6 +40,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 10. css-m-uk-tabellen (relève 2) — Unterkunft : trois tableaux coupés à droite sans défilement (styles.js l. 13443).
 11. css-sombre-ckl-akte (relève 2) — Baustellen-Postfach › Checkliste, sombre : « Akte anlegen und Entwurf erzeugen » 1,08:1 (styles.js l. 16365).
 12. css-sombre-team-kopfzahl (relève 2, base N1) — Team de la Disposition, sombre : total urgent des non-lus 2,78:1 (kommRahmen.css l. 274).
+13. css-gefahr-knopf (relève 2, base N1) — boîte de confirmation dangereuse (Bestaetigen.jsx) : bouton « Ja, stornieren » 2,06:1 en clair et en sombre.
 
 ## À faire (relève)
 - Lots « sombre » demandés par F3 (message …xbop) : m8/nuit-css-sombre-kraftstoff-1121 (styles.js l. 2744, 2746, 2789, 2827, 3049) puis m8/nuit-css-sombre-lnw-dokument-1121 ; PAS commencés, aucune ligne annoncée.
