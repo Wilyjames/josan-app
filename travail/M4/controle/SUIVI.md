@@ -3772,3 +3772,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:26Z · HN6+7 910f842c21 : 2 renommages purs (R100), heritage + n340 27/27 → CONFORME, sans nouvelle suite ; T4 lue (rouge = même cause, réparé) ; il manque T8. M3 v2fo/w19g/r852/q5yg/bn29/rk85 : réponse écrite ; n°181 338256d4cb à revoir.
 
 - 11:28Z · PILE B2 48c37eeb64 : structure CONFORME (v7r + 7 fusions pures, = B1 hors renommages). Lots : n°15 CONFORME (remarque : file bornée à 4 s pour n°64 → lot de suite ; ÉCART CTRL : ma phrase HN4 était trop forte), n°18/19/38/221 CONFORMES (rouge n°38 prouvé par CTRL), n°52 CONFORME (cloche re-sonne, voulu), n°97+98 À REPRENDRE (traduction perdue pour une erreur ordinaire, kollisionGehalten.js:70). Étages 1-4 posables ; 5-7 attendent le remède.
+
+## 11:42Z — n°181 338256d4cb (zuruecknehmen-refus) : revue CTRL — CODE CONFORME, pose via pile
+- Lot propre = 8d4195dea7^ (d7fd95c631) → 338256d4cb : 4 fichiers (zuruecknehmenRefus.js neuf 34 l., repository.js 3+/3−, banc 128 l., fiche). Le reste du diff depuis 726322 = pile CONF2-1(b), hors lot.
+- Clé neuve bestaetigung:zuruecknehmen_refus_bleibt_1121 : === true dans try/catch → AUS. AUS : nurAblehnungenBehalten → null → delete neu[k] et filtre cloche neutre (!(null&&…)) = octet pour octet l'ancien chemin. `behalten` dans la portée de zuruecknehmen (l.447 → l.451).
+- AN : seules les Schichten st==="abgelehnt" restent ; sans refus l'entrée part entière ; cloche re-posée seulement pour les Schichten non refusées.
+- Banc rouge sur 8d4195dea7 : 2 échecs / 10 (les 2 cas AN), 8 verts (témoins AUS). Vert sur 338256d4cb : 41 fichiers bestaetig/zurueck/conf2 + banc = 289/289.
+- Conditions : touche src → suite COMPLÈTE après entrée dans une pile (n°7). Clé G3 (Bestätigung) : allumage seul, OUI M3, R9 staging, carte.
