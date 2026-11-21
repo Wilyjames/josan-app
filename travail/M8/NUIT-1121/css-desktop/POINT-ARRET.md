@@ -19,3 +19,13 @@
   - `src/__tests__/m8-nuit-css-d-1121/_dispo-1280.js` (dans les lots uk-leerstand et uk-csv, identique) : outil commun des bancs navigateur à 1280 px.
 - Pièges mesurés cette nuit : (1) la feuille a deux plafonds EXACTS (p2.phasec-premium : 99 `!important`, 1595 couleurs en dur) : pas de `!important` ni de littéral #hex de plus — passer par un jeton (`var(--tx-muted)`, `var(--st-warn)`) ou `${C.x}` ; (2) une encre posée en ligne par un écran se bat sans !important avec `-webkit-text-fill-color` ; (3) la sonde en clic synthétique donne de fausses alertes sur les listes JosanWahl (les vérifier en vrai clic, `jw.mjs`) ; (4) couper les transitions avant de mesurer un thème (sinon couleurs à mi-fondu) ; (5) ignorer le contenu des `<details>` fermés.
 - Reste à lire : voir « Pas encore lu » et « Constats non corrigés » de ECRANS.md.
+
+## RELÈVE 2 — point d'arrêt (2026-11-21T05:12:54Z)
+9 lots rendus, tous poussés avec RENDU :
+- css-d-glocke-schliessen 90aaed4ec3 · css-d-lnw-bearbeiten f9206dc88c · css-d-kunden-regeln 05272f5564 · css-d-plan-kopie 2ddc397dee · css-d-plan-assistent 70a4775d98 (PILE styles.js, dans cet ordre, sur css-d-glocke-zeit ca32891128)
+- css-d-dc-kategorien ab1606f5b9 · css-d-plan-bereitschaft 8cd7321694 · css-d-assistent-fragen 9415a4ae5f (base 3858760959) · css-d-ma-angeheftet 6436389171 (base N1 8986bb8c7f)
+Lignes prises cette relève : styles.js 352, 2490, 2519, 9097, 9102, 11638, 11653, 14922, 14929, 14934, 14935, 14936 ; DatencenterView.jsx 608 ; lib/bereitschaft.js 155 ; durchfuehrung/abschluss.js 50 ; styles/refonte/assistenz.js 255 ; styles/ma-app.js 533.
+En attente : OUI de M3 pour Lohn-Monat › Feiertage (DEMANDE xlgk, App.jsx l. 16070, rien codé).
+Outils neufs (outils/) : pas.mjs (suite de vrais clics + mesure + capture, pas « neu », « tippe »), sel.mjs (contraste d'un sélecteur), gefahr.mjs (fenêtres derrière les boutons évités, jamais confirmé), ma-tief.mjs (états profonds de l'app Mitarbeiter), chaine-lauf4-arbre.sh <logs> <arbre> (chaîne LAUF 4 sur un second arbre de travail), k2find.mjs (ouvre les Kästen du Wochenplan).
+Méthode qui a payé : un SECOND arbre (`git worktree add /home/user/lot …`, lien node_modules, vite sur 5197) pour les lots, l'arbre principal restant à la sonde ; commiter ses fichiers du bus AVANT `ecrire` (sinon le rebase de l'outil échoue et le message n'est pas envoyé).
+Reste à lire : vues d'impression (@media print) ; 3e niveau hors Wochenplan (fenêtres ouvertes depuis une fenêtre : Bestätigung, dossier Leistungsnachweis, Unterkunft, Fuhrpark) — c'est à ce niveau que le Kasten du Wochenplan a donné 3 lots ; profondeur de Qualitätsmanagement, Statistiker, Fahrgemeinschaft (sous-ensembles d'Administrator, arrêtés).

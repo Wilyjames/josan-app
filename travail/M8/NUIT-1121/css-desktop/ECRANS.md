@@ -1,6 +1,6 @@
 # ECRANS — M8.css-desktop, nuit 1121 (1280 × 800, clair + sombre)
 
-État au 2026-11-21T04:41:03Z (relève 2 ; relève 1 arrêtée à 02:14:30Z). Méthode : vite local (`?dev=dispo`, `?dev=ma`, données de démonstration, jamais staging ni prod), sonde `outils/balayage.mjs` (largeur de défilement, contrôle hors de sa carte / de l'écran, contraste WCAG du texte, texte coupé, chevauchement), en 1er niveau (67 vues + onglets), en profondeur (`--tief` : panneaux `<details>`, chaque bouton du contenu, fenêtres) et par profil ; chaque constat vérifié en capture. Thème sombre posé comme l'app (`data-theme=dark`).
+État au 2026-11-21T05:12:54Z (relève 2 ; relève 1 arrêtée à 02:14:30Z). Méthode : vite local (`?dev=dispo`, `?dev=ma`, données de démonstration, jamais staging ni prod), sonde `outils/balayage.mjs` (largeur de défilement, contrôle hors de sa carte / de l'écran, contraste WCAG du texte, texte coupé, chevauchement), en 1er niveau (67 vues + onglets), en profondeur (`--tief` : panneaux `<details>`, chaque bouton du contenu, fenêtres) et par profil ; chaque constat vérifié en capture. Thème sombre posé comme l'app (`data-theme=dark`).
 
 Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vue, aucun profil, aucun thème. Aucun contrôle hors de sa carte. Les défauts trouvés sont des contrastes et deux boutons mal habillés.
 
@@ -58,7 +58,7 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | RELÈVE 2 — profondeur, toutes les vues | Teamleiter (35 vues), Geschäftsführung (66 vues, 923 mesures) | sain | sain | recoupements seulement (plan-ist-gold, kraftstoff-datum, lohn-kontrast, Feiertage → DEMANDE M3) |
 | App Mitarbeiter, états profonds, monde palette (87 + 78 mesures) | Mitarbeiter | constats connus | défaut | lot ma-angeheftet ; titres et légende de document (styles.js l. 8792, 8833) déjà pris par css-sombre-lnw-dokument (css-mobile) |
 | Recherche globale (« Suche in der ganzen App », résultats) ; Tutorial (« Diese Seite erklären ») | Administrator | sain | sain | sain |
-| RELÈVE 2 — profondeur 60 boutons par vue (ordre du propriétaire, ~04:35Z : « balayer en profondeur le profil Administrator ») | Administrator (67 vues) | en cours | en cours | balayage lancé ; résultats : outils + admin60 (voir POINT-ARRET.md) |
+| RELÈVE 2 — profondeur 60 boutons par vue (ordre du propriétaire : « balayer en profondeur le profil Administrator ») | Administrator (67 vues, 963 mesures) | sain hors lots | sain hors lots | TERMINÉ : aucun défaut neuf ; tout ce qui sort est déjà en lot (relèves 1 et 2) ou en constat. Deux alertes écartées : sélecteur d'émoji flottant au-dessus de la barre de mode du chat d'équipe (feuille flottante) ; Lohn › Klärung, deux boutons qui se touchent sur 4 px de haut (écran Lohn, marginal, non touché) |
 
 ## Constats non corrigés
 1. LNW, clair : pastille « Quelle » (.wchip nue) 4,40:1 — marginal ; la .wchip nue n'est sous 4,5:1 que là et dans le Lohn-Monat (3,88:1, autre couple de couleurs) : pas un défaut général.
