@@ -179,3 +179,13 @@ MESURE-E rendue (lohn 3347ef3bf2) : absorbés 9,13,18,37 (+45 avec carte) ; roug
 DÉCISION E2-a (css-mobile a84c0b1d51) : 70 RÉÉCRIRE réduit, 78/79 ABANDONNER, 81 ABANDONNER	anciens/DECISION-E2-a.md
 DÉCISION E2-b 61/64/68/85 (css-mobile)	anciens/DECISION-E2-b.md
 DÉCISION E-a 17/32/47/54/55/59 (ma)	anciens/DECISION-E-a.md
+PILE v8 m6/pile-v8-1121 @f39b5c1403 (21 étages, sur prod 910f842c21) ; OUI paie M3 (a) tqls	m6/pile-v8-1121
+PILE v8 chaîne LAUF-4 docs seul (F3, en cours)	m8/nuit-pile-v8-chaine-1121
+LOT n°189 refait sur haut v8 (planung)	m8/nuit-fuelreq-ecart-vorbehalt-v8-1121
+LOT n°237 refait sur haut v8 (material)	m8/nuit-durchfuehrung-erwartet-v8-1121
+LOT n°238 tt glockeHinweis étage au-dessus (ma)	m8/nuit-fuhrpark-abzug-tt-1121
+LOT n°17 R17 Ist MonatView (ma, OUI M3 xznl)	m8/nuit-r17-ist-monat-1121
+LOT n°70 R70 Kasten flux (css-mobile, OUI M3 xznl)	m8/nuit-r70-kasten-fluss-1121
+LOT n°55 suite : Verlauf retrait MA (fuhrpark, OUI M3 xznl)	m8/nuit-ma-entfernt-verlauf-1121
+ANCIENS clos M3 xznl+vn3j : absorbés 9,13,18,37,45,65,83 ; 59 sans objet ; 8 périmé ; 82,86 inexécutables ; abandonnés 32,47,54,55,61,64,68,78,79,81,85	—
+LOT n°164 vite bank ausschluss (planung)	m8/nuit-vite-bank-ausschluss-1121 @0e1d2aaa31
