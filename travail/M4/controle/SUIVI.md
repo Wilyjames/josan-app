@@ -4072,3 +4072,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - 8 bancs ETAT-CIBLE : complets (rendu-serveur.mjs est une aide, pas un banc).
 
 - 15:12Z · R9 qualifiziert : **OUI DE LANCEMENT.** pg_trigger au staging = les 7 triggers du dépôt (vérifié dans les migrations : aucun appel http). La chaîne push (pg_cron + net.http_post) n%envoie qu%aux push_subscriptions, et le staging en a 0 : nombre relu juste avant, sinon STOP. Ordre modifié, ou variante sans cloche sous AUS.
+
+- 15:13Z · R9 qualifiziert : la 2e voie est OK (tout sous AN sur un cas neuf ; témoin AUS par le code et le banc ; aucune cloche sous AUS, puisque la fiche ne fait pas de ménage pour un cas tranché avant l'allumage).
+- 15:13Z · **Suite v8c : toutes les tranches sont rendues.**
+  - T1, T5, T6 et T8 : OK. Le piège est vert.
+  - 3 vrais rouges, tous des ancres de banc non suivies :
+    - T7 : t12 ETAT-CIBLE, corrigé en étage 26, CONFORME ;
+    - T2 : p056, étage 27 attendu ;
+    - T3 : durchfuehrung/w3-pm-lohn-und-unbestaetigt-hinweis l.43, ligne « r pet » prolongée par R17 (d7c828a2a1, étage 23) ; vert sur 910f.
+  - **Forme admise pour w3-pm** : étage 28, banc seul, un seul parent 2b09ae12a5, pas d'affaiblissement (la colonne Ist h n'est permise que sous la clé). La tête finale = b6e2 + 3 fichiers.
+  - Rejeux sur la tête finale : t12, T2, T3, T7, les 8 bancs ETAT-CIBLE, p056 et w3-pm.
+- 15:13Z · **ÉCART CTRL (R17)** : comme pour n°221, mon CONFORME de R17 (13:2xZ) a été donné sans les bancs d'ancre d'App.jsx et de Monat (w3-pm). La règle « bancs d'ancre avant CONFORME » s'applique désormais à tout lot qui touche App.jsx.
