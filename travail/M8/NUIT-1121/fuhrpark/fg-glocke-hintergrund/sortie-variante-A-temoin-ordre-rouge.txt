@@ -1,0 +1,4 @@
+     × témoin — l'ordre des cloches est celui d'aujourd'hui : chacune part quand la précédente a fini (porte lente, puis rapide) 451ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ Array(8) ] to deeply equal [ Array(8) ]
+      Tests  1 failed | 10 passed (11)

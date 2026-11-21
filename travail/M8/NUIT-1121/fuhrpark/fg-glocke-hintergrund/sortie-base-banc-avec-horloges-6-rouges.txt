@@ -1,0 +1,12 @@
+     × porte muette — Zusage du Mitarbeiter (empfangBestaetigen) : la cloche ne répond jamais, le geste rend quand même 4332ms
+     × porte muette — Absage du Mitarbeiter (mitfahrtAbsagen) : la cloche ne répond jamais, le geste rend quand même 1544ms
+     × porte muette — cascade d'annulation de la Disposition (stornoKaskade) : la cloche ne répond jamais, le geste rend quand même 1548ms
+     × porte muette — ronde d'actualité (aktualitaetPruefen) : la cloche ne répond jamais, le geste rend quand même 1539ms
+     × porte muette — la file du module n'est pas bloquée : après une Zusage, le retrait de la Zusage passe 3045ms
+     × porte muette — toutes les cloches du geste partent (une cloche muette ne retient la suivante que 4 s) : l'Absage prévient le conducteur ET l'autre passager 1591ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: le geste ne reste pas figé derrière la cloche: expected 'FIGÉ' not to be 'FIGÉ' // Object.is equality
+AssertionError: la cloche est bien partie: expected [ 'fahrgemeinschaft_passagier_offen' ] to include 'fahrgemeinschaft_geaendert'
+AssertionError: le geste suivant ne reste pas derrière la cloche du premier: expected 'FIGÉ' not to be 'FIGÉ' // Object.is equality
+AssertionError: expected [ 'dispo:fahrgemeinschaft' ] to include 'ma:F1'
+      Tests  6 failed | 5 passed (11)

@@ -1,4 +1,4 @@
-# M8.fuhrpark — circuits (nuit 20→21.11) — mis à jour 2026-11-21T03:44Z (relève 3)
+# M8.fuhrpark — circuits (nuit 20→21.11) — mis à jour par la relève 4 (voir l'historique du bus)
 Bases : 5e218490a6 (lot 1), puis 3858760959. Interrupteurs : cartes 1121T0003Z du bus.
 
 | module | circuit | état |
@@ -17,7 +17,7 @@ Bases : 5e218490a6 (lot 1), puis 3858760959. Interrupteurs : cartes 1121T0003Z d
 | kraftstoff | chatZuruecknehmen côté Mitarbeiter | corrigé côté porte (n°27 @dbe2bae231, PGlite 8/8). Reste : lot serveur (droit du Mitarbeiter de marquer son message), pas cette nuit. Constat annexe transmis : sa saisie refusée reste dans la file du poste (sGet la lui ressert) |
 | kraftstoff | clé konto_verwaist_1119 | R9 local PASS (RENDU 4c11) |
 | kraftstoff | Tankanfrage → Freigabe → Tankbeleg → Prüfung → Rückzahlung / Lohnabzug | PAS ENCORE LU (seulement : les cloches à id fixe ci-dessous, et les dates — noon-UTC, saines) |
-| fahrgemeinschaft | Vorschlag → Bestätigung → réponse du travailleur → retour ; Handfahrten | lu en partie (relève 3) : Zusage / retrait / Absage / cascade d'annulation / ronde d'actualité. Défauts → lot n°84 fg-glocke-wieder @60de6ea1c8 (RENDU yhvz) ; n°85 MESURE : les gestes ATTENDENT leurs cloches (porte muette : geste figé + file du module bloquée) — banc rouge @b0e178bcff (m8/nuit-fg-glocke-hintergrund-1121), correctif A ou B à choisir (o35b, patch B au bus : fuhrpark/fg-glocke-hintergrund/). PAS ENCORE LU : Vorschlag → Bestätigung par la Disposition (fgVorschlagRepository), Fahrerwechsel, Handfahrten |
+| fahrgemeinschaft | Vorschlag → Bestätigung → réponse du travailleur → retour ; Handfahrten | lu en partie (relève 3) : Zusage / retrait / Absage / cascade d'annulation / ronde d'actualité. Défauts → lot n°84 fg-glocke-wieder @60de6ea1c8 (RENDU yhvz) ; n°85 les gestes ATTENDAIENT leurs cloches → lot fg-glocke-hintergrund @a229a24022 (variante B, file ordonnée bornée à 4 s ; RENDU relève 4, détail : fuhrpark/fg-glocke-hintergrund/RENDU-85-detail.md). PAS ENCORE LU : Vorschlag → Bestätigung par la Disposition (fgVorschlagRepository), Fahrerwechsel, Handfahrten |
 | geraet | Berechtigungen de l'appareil | lu : sain ; pas un circuit Disposition ↔ travailleur |
 | pwa | mise à jour | lu : sain |
 | pwa / hors ligne | gestes de terrain hors ligne (panne, Schaden, Tankbeleg) | PAS ENCORE LU |
