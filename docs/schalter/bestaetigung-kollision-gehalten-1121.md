@@ -29,3 +29,7 @@ update public.app_config set value = value || '{"bestaetigung:kollision_gehalten
 ```
 Contrôle (staging) : Mitarbeiter, deux Schichten ouvertes, mode avion, « Bestätigen » sur l'une puis sur l'autre sans recharger → deux fois la phrase d'attente, les deux cartes restent « bestätigt » ; réseau revenu → les deux réponses sont chez la Disposition.
 Retour en arrière : supprimer l'entrée.
+
+## Nachtrag n°97 (21.11.2026) — « Ganze Woche bestätigen » und die Glocke des Mitarbeiters
+
+Derselbe Schalter, kein neuer. Unter `"an"` bleibt auch die GANZE Woche als bestätigt angezeigt, wenn alle Schichten des Klicks in der gehaltenen Eingabe stehen (`wocheGehalten`, `hooks.js`). Ohne Schalter (immer): der Hinweis « Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist. » statt der Fehlermeldung — in « Ganze Woche bestätigen » (`MaPlan.jsx`, `wocheOk`) und bei der Antwort über die Glocke des Mitarbeiters (`legacy/App.jsx`, `onEntscheidung`); dort sagt auch die Erfolgsmeldung den Wartehinweis, solange die Antwort noch in der Warteschlange liegt. Bank: `src/__tests__/m8-nuit-1121/kollision-gehalten-woche.test.js`.

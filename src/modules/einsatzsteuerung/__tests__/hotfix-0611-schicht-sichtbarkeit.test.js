@@ -229,7 +229,7 @@ describe("D · UN bouton « Wochenplan bestätigen », puis SEULEMENT l'update",
     expect(APP).toContain("const n=await best.wocheBestaetigen();");
     const HOOK = lies("../../bestaetigung/hooks.js");
     expect(HOOK).toMatch(/const liste = wochenplanListe\(week, (?:name|wer), statusMap, \{ ausser(?:, conf2: daten\.conf2)? \}\);/);   // R7' : conf2 ; D5 (39) : `wer` = le nom seul sous mae:client AUS (maId sous EIN)
-    expect(HOOK).toMatch(/\bn = await wochenplanBestaetigen\(\{ liste,/); expect(HOOK).toMatch(/catch \(err\) \{ if \(vorher\) queryClient\.setQueryData\(qk, vorher\)/);
+    expect(HOOK).toMatch(/\bn = await wochenplanBestaetigen\(\{ liste,/); expect(HOOK).toMatch(/catch \(err\) \{ const gehalten = wocheGehalten\(err, week, [^;]+\);[^\n]*? if \(vorher\) queryClient\.setQueryData\(qk, vorher\)/);   // n°97 (21.11) : la semaine GARDÉE en file est jugée d'abord ; le retour d'affichage suit, comme avant
   });
 });
 
