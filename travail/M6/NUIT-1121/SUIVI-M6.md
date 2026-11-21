@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 12:09 (Berlin). 342 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -176,7 +176,7 @@ Mis à jour : 21/11 12:09 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 212 | [lot] n°158 suite : même motif (geste qui attend sa cloche) dans unterkunft/aufenthaltEntfernen.js l.44/50, elPrime.js l.152, kautionSchluessel.js l.83 (f19u) | m8/nuit-uk-glocke-hintergrund-reste-1121 (en cours F3) | RENDU @c4b129b563 (o5la) ; pile HN6 ; suite bettGlocke = n°232 |
 | 224 | [lot] fg-fahrer-abgeloest-glocke : « du fährst nicht mehr » de nouveau non lue au 2e remplacement du même conducteur (seit) | m8/nuit-fg-fahrer-abgeloest-glocke-1121 @c65b5babd3 | RENDU F3 attendu (pas de message à M6 encore) ; exception b1da8c6f27 (= c65b5babd3 + fusion vide 726322) SIGNÉE M3 (g0z6) |
 | 229 | [constat] ancienne relève planung (jamais au bus) : sur conf2-rouges « la chaîne de remplacement fusionne la semaine du serveur » ; « state:wa_ohne n'est pas renuméroté » (pkrr) | — | CONSTAT Projektierung : (a) fusion à 3 voies VOULUE et saine ; course étroite soupçonnée (ErsatzKetteHost.jsx:205) → BANC seul, lot seulement si rouge ; (b) wa_ohne relu par contenu, VOULU → CLOS |
-| 231 | [lot] « Ganze Woche bestätigen » gardée : cloche vers la Disposition jamais émise (bestaetigung/repository.js l.400, une ligne comme le n°96) (v1ev, ukqc, y7x7) | à coder F3 | banc rouge @2e62544179 ; clé AUS bestaetigung:gehalten_woche_glocke_1121 (OUI M3 5vun) ; remède à venir, OUI M3 sur la tête ; pile des seuls |
+| 231 | [lot] « Ganze Woche bestätigen » gardée : cloche vers la Disposition jamais émise (bestaetigung/repository.js l.400, une ligne comme le n°96) (v1ev, ukqc, y7x7) | à coder F3 | DOUBLON du n°278 (même clé bestaetigung:gehalten_woche_glocke_1121, même ligne repository.js:401) — fondu dans n°278 m8/nuit-gehalten-woche-glocke-1121 @a644c0640b (ASM v5jg 11:10Z) |
 | 232 | [lot] bettGlocke.js l.24 : un imHintergrund par retrait — les jumeaux « Bett doppelt » restent posés (o5la, 3a06) | à coder F3 | M6 : OUI, banc rouge d'abord, sans clé si additif |
 | 233 | [constat] la Kollision de la 2e réponse ne sort que si la session n'a rien écrit en ligne sur state:conf2 (cmhw 6, ukqc) | — | CONSTAT Projektierung : VIVANT — fausse « Kollision (veraltet) » à la 2e réponse hors ligne après lecture seule en ligne (storage.js:500/862) ; aucune perte → LOT memVersion posé sur la version garée, clé AUS neuve, banc + témoin → F3 ; storage.js = cœur : revue CTRL renforcée |
 | 234 | [constat] la cloche du Mitarbeiter (App.jsx:19882-19890) n'écrit aucune ligne de chat, même en ligne (ukqc) | — | CONSTAT Projektierung : VIVANT — refus depuis la cloche (App.jsx:19882) n'écrit pas « ✕ ABGELEHNT » au Postfach, la carte du plan oui (MaPlan.jsx:282) → LOT fonction commune, clé AUS neuve, lot seul (legacy) → F3 |
@@ -237,9 +237,9 @@ Mis à jour : 21/11 12:09 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @675615e20e (sur 0d7d3389d3) | CTRL b160 : étage 8 CONFORME sous condition (régénération LAUF-4 docs seule par F3, chaîne à 0) ; lot = têtes approuvées à 2 écarts nommés (d7fd95c631 banc compteur 2→1 ; 092c8004ef echtzeitKarte régénéré) ; build vM87Aeah |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | CTRL qo9a 11:08Z : tête fddad43023 CONFORME (banc seul, build index-pqi4xmG5.js = 3314) ; PAS de nouvelle suite ; restent T4/T5/T8 (suites B/C) puis verdict de pose CTRL |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | CTRL CONFORME fddad43023 (qo9a) ; T5 suite-C : 6 rouges, 4 verts seuls ou garde ; heritage ⑤ + liens ⑧ rouges « seuls » sur arbre sali → M6 rejoue sur arbre propre ; restent T4+T8 (suite-B) |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v7 5ac4f6afa0 : e1 CTRL CONFORME (qo9a, mêmes bundles que v6, haut index-vM87Aeah.js) ; F3 régénère LAUF-4 (commencé sur v6 50f533946b — son commit docs se rejoue sur v7, src app identique) ; puis e2 (8 tranches + piège) sur le haut régénéré |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v7 RÉGÉNÉRÉE : m6/pile-seuls-v7-chaine-1121 @da079f71bc = 5ac4f6afa0 + commit docs F3 5a9efba71d rejoué (13 artefacts LAUF-4 ; arbre = F3 v6 + banc hf7 seul) ; chaîne F3 0 partout, portes 0/0 ; e2 LANCÉE 11:2xZ : M6 T1+T2+piège, suite-A T3+T4, suite-C T5+T8, suite-D T6+T7 ; e1 CTRL CONFORME (qo9a) |
 
 ## Train styles.js (2)
 
