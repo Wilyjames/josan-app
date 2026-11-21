@@ -233,3 +233,6 @@ SUITE uk-03 CONFORME CTRL (9tl5), hors train, attend l'empilage de M6	m8/nuit-uk
 PILE v8e contrôlée F3 : 4 étages = lots (148, 241, 70, uk-03), bornes au plafond, ETAT-CIBLE 144/144 ; 3 clés client AUS à allumer après pose	m6/pile-v8e-1121 @9380a64fc0
 CLÉS v8e classées M3 (m6a4) : kasten_fluss G2, sakra_maid G2 (homonymes à vérifier), qm_freigabe_sperre R9 puis carte ; pas de cmp ; OUI d'avance	après pose v8e
 R9 qualifiziert : b1 NON ; jugée sur code + 2 bancs (M3 9y6q) ; incident 12 cloches au_fehlt staging noté, pas de contact ; règle : pas de session admin Verwaltung pendant R9	-
+POSE v8d : VERDICT CTRL CONFORME → GO S1 ≥16:52Z ; ordre S1 S2 S3 P1 P2(propriétaire) P3 ; carte de référence 1045 f8f6546dc566	m6/pile-v8d-1121 @55bb533b71
+qualifiziert_glocke EN PROD (carte 1045), +5 vert, CLOSE	-
+F3 : P2 indépendante de P3 (même fonctions, branche sous clé AUS) → P1→P3→P2 si l'accord tarde	-
