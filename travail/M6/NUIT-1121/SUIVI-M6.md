@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 12:17 (Berlin). 347 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 12:18 (Berlin). 347 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -223,7 +223,7 @@ Mis à jour : 21/11 12:17 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | REJOUÉ F3 4kls : 4/12 → 12/12 ; relecture M3 ; revue CTRL ; train |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v7 régénérée da079f71bc, e2 lancée 11:2xZ (M6 T1+T2+piège, A T3+T4, C T5+T8, D T6+T7) — T5 aura le même rouge heritage ⑤ (vient de HN6+7) ; PILE B m6/pile-b-oui-m3-1121 @06ee71f9e7 sur da079f71bc : 7 OUI M3 hors pile (ASM v5jg) n°15 durch-1, n°18 conf2-3, n°19 anwesen-1, n°52, n°97+98, n°38, n°221 — 7 étages purs, chaque diff d'étage = son lot (n°15 : octet pour octet a2a034429d..e195) ; e1 CTRL demandé ; LAUF-4 B à régénérer par F3 |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v7 régénérée da079f71bc, e2 lancée 11:2xZ (M6 T1+T2+piège, A T3+T4, C T5+T8, D T6+T7) — T5 aura le même rouge heritage ⑤ (vient de HN6+7) ; PILE B m6/pile-b-oui-m3-1121 @06ee71f9e7 sur da079f71bc : 7 OUI M3 hors pile (ASM v5jg) n°15 durch-1, n°18 conf2-3, n°19 anwesen-1, n°52, n°97+98, n°38, n°221 — 7 étages purs, chaque diff d'étage = son lot (n°15 : octet pour octet a2a034429d..e195) ; e1 STRUCTURE CTRL CONFORME 11:17Z (7 fusions pures, diff = lot, 0 migration) ; revue de contenu des 7 lots + 7 builds d étage EN COURS chez CTRL ; LAUF-4 B à régénérer par F3 |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @338256d4cb | REJOUÉ F3 ouns : 82/82 sur la tête |
 
 ## Trains en tests (HN6+7 · pile des seuls) (10)
