@@ -3694,3 +3694,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:00Z · CMP G1b IDENTIQUE (tsv prod 1029 = G1b, 0 écart) → GO G1c (1033 9aa832cfd05a). e18_01 posé à 08:58:50Z : contrôles conformes (md5 39d26b208f5a, geber sans grant, registre après, 0 × 42501), +5 complet attendu. 2e déployeur clés (DECISIONS l.1583) : mêmes règles, jamais deux gestes en même temps.
 
 - 09:02Z · RELÈVE. M3 ixey (exception 43fd773060), dro1 (F3 2e déployeur), p5me/4pn3 : réponses écrites. CONDITION : F3 en prod contredit DECISIONS l.1555 (F3 staging seul) → confirmation écrite du propriétaire requise, ou un autre déployeur. HN5 : T5 suite-A = 1 garde (piège), sautés en cours de nommage ; manquent T1 + piège + noms des sautés de T5.
+
+- 09:03Z · Ordre propriétaire l.1586 (plus de questions). TRANCHÉ CTRL : F3 ne fait pas de gestes de clé en prod (l.1555) ; M6 garde les gestes de clé (repli de M3 dans dro1). Choix réversible, qui ne bloque rien.
