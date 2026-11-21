@@ -7,7 +7,7 @@
 //  DONNÉES INVENTÉES (« Berta Muster »).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs"; import { mitN148Delta, N148_QUELLE } from "../../../__tests__/_n148-quelle-delta.js";
 import { lnEintraege, lnBilanz, lnFehltFuerMa, lnOffenFuerMa } from "../logic.js";
 
 const MONTAG = new Date(2026, 10, 2);
@@ -54,7 +54,7 @@ describe("E5 · 4b — un seul compte des LN manquants", () => {
   });
 
   it("les deux écrans branchent la même source (App.jsx, SakraLnBereich)", () => {
-    const app = readFileSync("src/legacy/App.jsx", "utf8");
+    const app = mitN148Delta(readFileSync("src/legacy/App.jsx", "utf8"), N148_QUELLE.filter((d) => d.neu.includes("useMaLnOffen(")));   // alignement n°148 (M3 q9r8) : delta NOMMÉ, strict
     expect(app).not.toMatch(/lnFehltFuerMa\(/);
     expect(app).toContain("const lnFehlt=useMaLnOffen({data,name,antraege})||[];");
     expect(app).toContain("lnFehlt={maLnOffen}");

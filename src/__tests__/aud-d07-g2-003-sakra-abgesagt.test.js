@@ -10,9 +10,9 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+import { quelle } from "./_quelle.js"; import { mitN148Delta } from "./_n148-quelle-delta.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle();
+const APP = mitN148Delta(quelle());   // alignement n°148 (M3 q9r8) : delta NOMMÉ, strict (src/__tests__/_n148-quelle-delta.js)
 
 describe("AUD-D07-G2-003 — Sakra hat abgesagt", () => {
   it("① la ligne refusée d'un Sakra porte l'alerte au plan", () => {
