@@ -4357,3 +4357,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:13Z · **Retrait au_fehlt de 18:00:12Z : auteur identifié** (M6, addendum R9-vws). C'est la session de test r9-buero-1118 (fuhrpark) du R9 n°17 lancé en parallèle : AbwesenheitWaechter.jsx:74 raeumeAuf(« au-fehlt: »), un seul POST glocke_zurueckziehen à 18:00:12.384Z.
   - Cela confirme la règle (a) : **un seul R9 à la fois.** Deux sessions Dispo de profils différents se contredisent : lohn émet, fuhrpark retire.
   - **Constat ouvert, hors train :** les soll de la sentinelle divergent selon le profil, et glocke_zurueckziehen (20261113433298) laisse un profil Dispo retirer une cloche émise par un autre. Rien n'est demandé dans v8e2 ni v8f4. Le constat est à instruire (M3 le demande aussi).
+
+- 18:15Z · **n°148 correctif m8/nuit-sakra-maid-v8c-1121 @16fa23e601 (base v8c cb8ad7cb82) : relu, bancs en cours.**
+  - 11 fichiers (276+/26−), App.jsx n'est plus touché. n°256 et lese-reprise non ancêtres. 0 trailer.
+  - ln/logic.js importe seulement lib/sakraMaIdRein.js, qui n'importe que format.js : plus d'arête vers backendFlag ni lib/lohn.js (t40), plus de cycle.
+  - Clé AUS : sakraBinIch et istIchZelle valent gleicherName ; lnZiel est inchangé ; maId est vide dans ln/logic. **Même comportement qu'avant.**
+  - MaPlan « gestes du jour » : la tête garde son texte, le juge maId est dans le corps. me et k.me sont à portée (prop de MaPlan, k.me pour Plan.jsx).
+  - Remarque (non bloquante) : sakraHeute (MaPlan l.218) ne met pas `me` dans les dépendances de son useMemo. Sans effet sous AUS ; à ajouter au passage.
+  - Écart déclaré (compteur « LN fehlt » d'App au nom sous AN) : **décision à M3.** Aucun appelant ne passe encore maId à useMaLnOffen, donc le juge maId de ln/logic reste inactif tant qu'un lot ne l'a pas branché.
+  - Recalage sur v8f4 à faire par M8 (la base est v8c).
+- 18:15Z · M3 fkwk : OUI de n°199 confirmé d'avance si le diff ne fait que nommer la borne. Je le vérifierai. Constat sentinelle : instruit maintenant, en lecture (agent F3), noté.
