@@ -1,10 +1,10 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 15:09 (Berlin). 400 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 15:17 (Berlin). 402 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 130 |
+| En prod | 132 |
 | Décidé · lot à faire | 20 |
 | Rendu · prochain train | 53 |
 | Trains en tests (pile v8) | 3 |
@@ -12,13 +12,13 @@ Mis à jour : 21/11 15:09 (Berlin). 400 sujets. Page : https://claude.ai/artifac
 | Train des bancs | 8 |
 | À poser seul | 29 |
 | Attend M3 (paie / Bestätigung) | 0 |
-| Pour vous (décision) | 1 |
-| Condition avant pose ou allumage | 8 |
+| Pour vous (décision) | 0 |
+| Condition avant pose ou allumage | 9 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
 | Fermé · retiré · info | 136 |
 
-## En prod (130)
+## En prod (132)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -152,6 +152,8 @@ Mis à jour : 21/11 15:09 (Berlin). 400 sujets. Page : https://claude.ai/artifac
 | 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | CLOS — EN PROD 12:25:44Z (HN6+7 910f842c21, index-BsUQu3s-) : cmp CTRL IDENTIQUE ; +5 12:31Z VERT ; cmp paie M3 CONFORME sur preuves (h00o : aucun fichier de calcul paie/temps touché, carte inchangée) ; controle-prod F3 (fq5n) : 130 en prod, 0 clé éteinte, 5 hors plan tous prévus en v8 |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
+| 401 | [clé] G4a : fahrgemeinschaft:vorschlag_glocke_weg_1121 + material:charge_glocke_1121 (accord propriétaire 13:5xZ, GO CTRL ot6h) | — (prod read_from) | EN PROD 13:59:05Z, carte 1041 39aa201fdfd9 → 1043 7367131fb619 ; +5 VERT 14:04Z ; cmp CTRL IDENTIQUE (2af4) |
+| 402 | [clé] qm:erklaerung_glocke_faellt_1121 (accord propriétaire, GO CTRL je2u/2af4) | — (prod read_from) | EN PROD 14:09:07Z, carte 1043 → 1044 e98cf09d45f7 ; +5 VERT 14:14:12Z ; cmp CTRL demandé |
 
 ## Décidé · lot à faire (20)
 
@@ -298,13 +300,7 @@ Mis à jour : 21/11 15:09 (Berlin). 400 sujets. Page : https://claude.ai/artifac
 | 279 | [lot] sakra-anwesen-mesure (n°19b, Sakra state:anwesen) | m8/nuit-sakra-anwesen-mesure-1121 @ba967cd769 (migration 20261121070100) | OUI M3 pose (pile des seuls) ; tête sur HN5 réparé |
 | 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | RENDU F3 : m8/nuit-r10-t05-nachmeldung-1121 @d830e072f4 → revue CTRL, train ; R10 n°6 d830e072f4 RÉÉCRIT (clé neuve zeit:ist_bestreiten_1121 AUS) — OUI M3 de POSE (g0z6) ; avant allumage : comparer par maId (pas par nom) ; R10 n°6 EMPILÉ en pile B3 étage ed32c2f814 (pur, = lot sur 726322) |
 
-## Pour vous (décision) (1)
-
-| n° | sujet | branche | état |
-|---|---|---|---|
-| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | ACCORD DU PROPRIÉTAIRE 13:5xZ. G4a PROD 13:59:05Z 1043 7367131fb619 (+5 VERT, cmp CTRL IDENTIQUE) ; qm PROD 14:09:07Z 1044 e98cf09d45f7 (+5 14:14Z). Ensuite G4b (R9 staging par M6 en cours : ersetzt_hinweis, puis entfernen_reihenfolge avec effet), G4c (R9 avec effet), puis erinnern_glocke et qualifiziert_glocke (R9 + carte, sans cmp-paie : M3 9sul, CTRL d'accord). |
-
-## Condition avant pose ou allumage (8)
+## Condition avant pose ou allumage (9)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -316,6 +312,7 @@ Mis à jour : 21/11 15:09 (Berlin). 400 sujets. Page : https://claude.ai/artifac
 | 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | avant G3 |
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
+| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | ACCORD DU PROPRIÉTAIRE 13:5xZ. G4a PROD 13:59:05Z 1043 7367131fb619 (+5 VERT, cmp CTRL IDENTIQUE) ; qm PROD 14:09:07Z 1044 e98cf09d45f7 (+5 14:14Z). Ensuite G4b (R9 staging par M6 en cours : ersetzt_hinweis, puis entfernen_reihenfolge avec effet), G4c (R9 avec effet), puis erinnern_glocke et qualifiziert_glocke (R9 + carte, sans cmp-paie : M3 9sul, CTRL d'accord). |
 
 ## Constat à faire ou à mesurer (6)
 
