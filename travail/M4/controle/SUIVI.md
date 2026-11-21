@@ -4011,3 +4011,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:37Z · **Témoin cmp-paie en PRODUCTION, lecture seule : OUI CTRL** (après OUI M3 f4cd, lu au bus).
   Conditions : v4 tel quel, 2 SELECT gardés ; sans --montants-local ; même sha 910f ; carte 1409Z relue (= 1044 e98cf09d45f7, sinon STOP) ; --apres-aus minijob_baustelle_mindest d'abord ; code 3 = NON.
   n°148 e5ae68bcbc (OUI M3) : train suivant, revue CTRL à l'empilage. Suite v8c : T1 EXIT 0 (1132 / 6 sautés, liste demandée) et T8 EXIT 0 (0 rouge).
+
+- 14:41Z · **TÉMOIN cmp-paie en PROD (lecture seule) : DIFFÉRENT → OUTIL PROUVÉ.** Rapport M6 cmp-paie-prod-temoin-1438Z.txt, relu par CTRL.
+  - Carte relue = 1044 e98cf09d45f7. Même sha 910f des deux côtés, --apres-aus minijob_baustelle_mindest.
+  - Résultat : 39 lignes de chaque côté ; md5 1ec14d2a contre 96f6f553 ; brutto −, auszahlung −, aufstockung −.
+  - C'est COHÉRENT : sans le minimum Minijob sur Baustelle, l'Aufstockung baisse. Le rapport ne contient aucune chaîne de type montant (grep CTRL : 0).
+  - Il n'y a eu aucun autre lancement en prod.
+  - **G3 est débloqué clé par clé.** Pour chaque clé : cmp sur la carte du moment avec --apres-an <clé> (et --abzuege si une retenue est touchée), puis le OUI M3, puis la carte CTRL et le GO.
+  - Point ouvert : la prod a Büro 0 ligne en novembre, contre 2 au staging. Avant tout G3 qui touche le Büro, M3 doit confirmer que c'est normal.
