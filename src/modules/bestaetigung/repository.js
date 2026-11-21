@@ -38,7 +38,7 @@ import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, s
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
-import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS)
+import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
@@ -365,7 +365,7 @@ const _bestaetigungRepositoryRoh = {
     // `.catch`), puis échouait en KV. Le serveur gardait un refus que le
     // magasin de lecture n'a jamais eu. La même question, posée d'abord.
     const gFehlerVorab = ablehnungGrundFehler(args || {});
-    if (gFehlerVorab) throw new Error(tt(gFehlerVorab));
+    if (gFehlerVorab) throw new Error(tt(gFehlerVorab)); args = await planTor(args);   // CONF2-1 (21.11) : la réponse s'écrit sous la clé DU MOMENT — introuvable ou ambiguë : refus, rien d'écrit (planTor.js)
     if (dualSchreiben())
       await (async () => {
         const zid = args.zuweisungId || await zuweisungIdFinden(args);
@@ -395,7 +395,7 @@ const _bestaetigungRepositoryRoh = {
   async wocheBestaetigen(args) {
     // VT10F-G1-004 — même garde que `antwort` : la semaine entière aussi.
     const rf = antwortRechtFehler(args && args.name, args && args.maId && (args.faellige || []).length && (args.faellige || []).every((f) => f && clean(f.maId || "") === clean(args.maId)) ? args.maId : null);   // LAUF 4 · M3 : nom de CELLULE ≠ session — le maId de session vaut s'il est celui de CHAQUE Schicht
-    if (rf) throw new Error(rf);
+    if (rf) throw new Error(rf); args = await planTorWoche(args);   // CONF2-1 (21.11) : même porte pour la semaine entière
     if (dualSchreiben())
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
     const n = await kv.wocheBestaetigen(args);
