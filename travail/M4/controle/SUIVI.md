@@ -4353,3 +4353,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:12Z · **Étage uk212 : CONFORME** (92 fichiers, 1059 ✓ ; seul rouge : banc-spielen de n°188 E). n°229a : verdict à la fin du banc de fond.
 
 - 18:12Z · **Banc de fond f5bb87ddbc fini** (voisins de n°229a et n°199+200+278, plus gate-sweep) : 1160 fichiers, 13464 ✓, 2 rouges, tous deux attribués (banc-spielen → n°188 E ; szenario.28 6.2 → n°199). **n°229a ersatzkette-course 9ba5934053 : CONFORME.**
+
+- 18:13Z · **Retrait au_fehlt de 18:00:12Z : auteur identifié** (M6, addendum R9-vws). C'est la session de test r9-buero-1118 (fuhrpark) du R9 n°17 lancé en parallèle : AbwesenheitWaechter.jsx:74 raeumeAuf(« au-fehlt: »), un seul POST glocke_zurueckziehen à 18:00:12.384Z.
+  - Cela confirme la règle (a) : **un seul R9 à la fois.** Deux sessions Dispo de profils différents se contredisent : lohn émet, fuhrpark retire.
+  - **Constat ouvert, hors train :** les soll de la sentinelle divergent selon le profil, et glocke_zurueckziehen (20261113433298) laisse un profil Dispo retirer une cloche émise par un autre. Rien n'est demandé dans v8e2 ni v8f4. Le constat est à instruire (M3 le demande aussi).
