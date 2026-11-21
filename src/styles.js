@@ -2487,7 +2487,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-head b{font-size:var(--fs-lg);font-weight:900;letter-spacing:-.2px;color:${C.ink};margin-right:auto}
 .nc-alle{background:none;border:none;color:${C.primDeep};font-weight:800;font-size:var(--fs-xs);padding:0;white-space:nowrap;transition:color .13s}
 .nc-alle:hover{color:${C.primDeep}}
-.nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}
+.nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}html:not([data-theme=dark]) .nc-close{color:${C.slate}}/* M8 21.11 : clair : le « ✕ » passait à 2,6:1 sur blanc ; sombre inchangé */
 /* le X reste a droite de SA ligne, meme quand l'en-tete passe a la ligne */
 .nc-close:hover{color:${C.ink};border-color:${C.slate2}}
 .nc-filter{display:flex;gap:5px;padding:9px 13px;border-bottom:1px solid ${C.lineSoft}}
@@ -2516,7 +2516,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
   padding:11px 10px;cursor:pointer;font-family:inherit;font-size:var(--fs-sm);color:${C.ink}}
 .nc-gruppe-h b{font-weight:800}
 .nc-gruppe-h .fns{font-size:var(--fs-xs);color:var(--tx-muted)}
-.nc-gruppe-pf{color:${C.slate2}}
+.nc-gruppe-pf{color:${C.slate2}}html:not([data-theme=dark]) .nc-gruppe-pf{color:${C.slate}}/* M8 21.11 : clair : la flèche du groupe passait à 2,6:1 sur blanc ; sombre inchangé */
 .nc-gruppe .nc-item{padding-left:26px;background:${C.paper}}
 .nc-sec i{font-style:normal;background:${C.redSoft};color:${C.red};min-width:16px;height:16px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;font-size:var(--fs-3xs)}
 .nc-item{display:flex;gap:9px;padding:10px 11px 10px 9px;border-radius:11px;border-left:3px solid transparent;cursor:pointer;transition:background .13s}
