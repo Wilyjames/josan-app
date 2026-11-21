@@ -35,6 +35,7 @@ import path from "node:path";
 import process from "node:process";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { sKey, wKey, wochenStatus } from "../../bestaetigung/logic.js";
+import { zellEintrag } from "../../bestaetigung/zellnameFiche.js";   // CONF2-2 n°138 (21.11)
 
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 
@@ -247,7 +248,14 @@ describe("R08 · dupliquer un Kasten decale les index — qui en est prevenu, et
   // clef muette. On ne la tranche pas ici.)
   it("SAIN — la Bestaetigung n'est pas indexee par la position seule : elle l'est par la PERSONNE", () => {
     const LOGIC = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "logic.js"), "utf8");
-    expect(LOGIC).toContain("const wk = conf2 && conf2[wKey(week.tag, e.name)]");
+    // CONF2-2 n°138 (21.11) : la lecture passe par zellEintrag(conf2, tag, NOM de la cellule, maId) — AUS = conf2[wKey(tag, cellule)], octet pour octet.
+    expect(LOGIC).toContain("const wk = conf2 && zellEintrag(conf2, week.tag, e.name, e.maId)");
+    const ZF = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "zellnameFiche.js"), "utf8");
+    expect(ZF).toContain("const k = `${tag}_${namensSchluessel(zellName)}`;");   // la clé = jour + NOM, comme wKey
+    expect(ZF).not.toMatch(/sKey\(|\.block\b|\bbi\b/);                       // aucun index de position
+    const T = "2026-11-16", carte = { [wKey(T, "P-R08-MA-B")]: { ok: true } };
+    expect(zellEintrag(carte, T, "P-R08-MA-B", "m-b")).toBe(carte[wKey(T, "P-R08-MA-B")]);   // la PERSONNE trouve sa carte
+    expect(zellEintrag(carte, T, "P-R08-MA-A", "m-b")).toBeUndefined();                       // un voisin, même maId : rien n'hérite
     expect(LOGIC).toContain("proSchicht[sKey(e)]");
     // Et le sidecar qui, LUI, est purement positionnel (les fils de chat)
     // est bien deplace par la duplication.
