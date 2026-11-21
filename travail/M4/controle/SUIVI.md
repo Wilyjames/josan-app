@@ -4370,3 +4370,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 - 18:18Z · **+5 n°114 VERT** (18:15:34Z ; 0 × 42501 ; carte 1048 3331e37e47d6 inchangée). G3 de v8c : n°237, n°238 et n°114 posées. Restent n°17 (correctif 390 px puis R9) et n°184 (R9).
 - 18:18Z · **cmp STAGING v8e2 (version bfa31019) : IDENTIQUE octet pour octet.** index.html et les 139 assets que j'ai tirés moi-même du staging = mon build de référence builds/v8e2-adf5 (index-SqJnvQ8_ 3560fc01d018, Dl4CqZmI 273581aa9808, BZ6XEVhl 266b7a7d02e1, jzZIa4aP 3c606c137944, DAXXjFlN 0df50dc855e8). **GO PROD v8e2.** Conditions : même arbre (wt-skript adf5082f8f, status vide) ; un +5 ; donner l'URL prod pour mon cmp après la pose ; M3 (b)+(c). R9 n°184 seulement après la prod et le +5 (un geste à la fois).
+
+- 18:18Z · **n°148 16fa23e601 : bancs CTRL verts sur sa base.** 182 fichiers (gate-sweep, appelants git grep, les 6 + zahlfeld-reste, t36 complet, t40) : 1959 ✓, 0 rouge. **CONFORME sur la base v8c.**
+  - Pour l'empilage dans v8f4 : recalage par M8, puis e1 (étage = lot, n°256 et lese-reprise non ancêtres) et ces mêmes bancs plus banc-spielen sur la tête.
+  - Nit : ajouter `me` aux dépendances du useMemo sakraHeute.
+  - L'écart du compteur reste à décider par M3. La clé ma:sakra_maid_1121 reste AUS jusqu'à son circuit (G2, homonymes à vérifier).
