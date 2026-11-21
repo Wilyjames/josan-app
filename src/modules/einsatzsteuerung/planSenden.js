@@ -38,7 +38,7 @@ import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlin
 //  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
 //  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
 import { berlinTag, heuteIso, montagVonWeekTag, isoDay } from "../../lib/dates.js";
-import { zuweisungAvise } from "./planStille.js";
+import { zuweisungAvise } from "./planStille.js"; import { entferntWiederAn, wiederNachEntzug, entferntGlockenLesen, entferntGlockenZurueckziehen } from "./entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS)
 import { notificationsRepository } from "../notifications/repository.js";
 import { sGet, sSet, frischGelesen } from "../../lib/storage.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { waOhneKarteUmhaengen } from "../../lib/bugs947/umbenennen.js"; import { urlaubFreigabenLesen, sitzungsLesung } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js"; import { nachVersandStrengAn } from "./nachVersandStreng.js"; import { kopieNurEigeneAn, tagNurEigeneKopie } from "./kopieNurEigene.js";   //  12.11 : read_from["schicht:nach_versand_streng"] (20261111430000) — P25 et D5 (P18) se suivent sur cette ligne
 
@@ -346,7 +346,7 @@ export function weltFuerMa(data, name, waState, heute) {
  *  (l'horloge des Bestätigungen, 07.10) — l'envoi in-app ET le lien wa.me
  *  la posent tous deux, une seule autorité.
  */
-export function planSendenLage({ week, waState, stammdaten, eins = null, heute = null, statusMap = null, ausser = null }) {
+export function planSendenLage({ week, waState, stammdaten, eins = null, heute = null, statusMap = null, ausser = null, entfernt = null }) {   // CONF2-3 : `entfernt` = les cloches « Aus Schicht entfernt » (entferntGlockenLesen), lues sous EIN seulement
   //  D5 (train 39) — sous l'interrupteur mae:client : le lot ma-erreichbarkeit (tours 2–8 : `ausser`,
   //  une personne par maId, « reçu » par nom de cellule, orphelines). AUS : le calcul du 38, à l'identique.
   const maeAn = maeClientAn();
@@ -397,7 +397,7 @@ export function planSendenLage({ week, waState, stammdaten, eins = null, heute =
       if (kopieRegime) {
         const kopie = kopieVon(D, k);
         if (!jetzt) return !!kopie;   //  case quittée depuis l'envoi
-        return !kopie || !inhaltGleich(kopie.i, jetzt);
+        return !kopie || !inhaltGleich(kopie.i, jetzt) || (!!entfernt && entferntWiederAn() && wiederNachEntzug(entfernt, { maId: ((maeAn ? ficheFuer(stammdaten, n, einsaetze) : maByName(stammdaten, n)) || {}).id, weekTag: week && week.tag, bi, d, gesendet }));   // CONF2-3 : remis dans une case d'où une cloche ouverte, posée après son envoi, le dit retiré
       }
       if (!jetzt) return false;
       const am = D && planAm(D.stand);   //  hotfix a) : pas la saisie du MA
@@ -863,14 +863,14 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  et le congé) : ni dans la liste, ni dans le texte, ni dans la cloche.
   const maeAn = maeClientAn();   //  D5 (39) : le lot sous mae:client ; AUS = l'envoi du 38
   const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday, ...(maeAn ? { freigabenStand, freigabenLesen } : {}) });
-  const abgelehnt = await abgelehntLeser({ week, statusMap });
+  const abgelehnt = await abgelehntLeser({ week, statusMap }); const entfernt = await entferntGlockenLesen();   // CONF2-3 : AUS → null, rien n'est lu
   const { eins: einsaetze, namenVon } = maeAn ? personenKanon(   //  Tour 3 (R2) : un message par personne (maId)
     (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e)), stammdaten)
     : { eins: (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e)), namenVon: (n) => [n] };
   const names = nurNeue
-    ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).zuSenden
+    ? planSendenLage({ week, waState, stammdaten, eins: einsaetze, entfernt }).zuSenden
     : planEmpfaenger(einsaetze);
-  if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh }).zuSenden : planEmpfaenger(roh); if (!stumm.length && maeAn) toast(tt("Niemand angesprochen"), "warn"); else if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${stumm.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet   //  D5 (39) · tour 4 (P3), sous mae:client : jamais un clic muet
+  if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh, entfernt }).zuSenden : planEmpfaenger(roh); if (!stumm.length && maeAn) toast(tt("Niemand angesprochen"), "warn"); else if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${stumm.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet   //  D5 (39) · tour 4 (P3), sous mae:client : jamais un clic muet
   if (!await bestaetigen({ titel: tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
     text: `${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
     details: names.join(", "), okLabel: tt("Senden") })) return false;
@@ -914,7 +914,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   }
   //  La copie suit l'heure d'envoi : un échec ne défait pas l'envoi (la Mitteilung
   //  est partie) ; il se DIT, et l'homme reste « veraltet » jusqu'au prochain envoi.
-  try { await kopieSchreiben(week.tag, add.map((a) => a.name), now); }
+  try { await kopieSchreiben(week.tag, add.map((a) => a.name), now); entferntGlockenZurueckziehen({ week, entfernt, empfaenger: add }); }   // CONF2-3 : l'envoi réussi retire la cloche « NICHT mehr eingeplant » de la case où il est de nouveau (tâche de fond)
   catch (e) { console.warn("[plan] kopie", e); toast(`${tt("Plan gesendet, aber die Sendekopie wurde nicht gespeichert")}: ${(e && e.message) || e}`, "err"); }
   //  Le toast dit l'envoi dès que les Mitteilungen sont ÉCRITES (W1-f, 30.10) :
   //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
