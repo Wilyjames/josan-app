@@ -4150,3 +4150,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - b4 : 1 cloche attendue ; b5 : retirée, puis 0 ouverte ; b6 : carte 1032 db837b035fdc ;
     - push_subscriptions relu avant b4.
   - Ordre : rejeux v8d, puis nettoyage, puis (b). (a) reste NON (identifiants), malgré M3 edn4.
+
+- 15:55Z · **WhatsApp R9 (demande M3 zg90) : CONFIRMÉ, aucun message n'est parti et aucun numéro n'était visé.**
+  - Code relu par CTRL sur 55bb :
+    - src/lib/format.js l.320 : waLink construit seulement un LIEN api.whatsapp.com, ouvert dans le navigateur. Sans numéro, il vaut send?text=… et ne porte aucun numéro.
+    - Côté serveur, AUCUN envoi WhatsApp : supabase/functions/notify n'appelle aucune API WhatsApp (seulement les origines josan) ; les migrations ne portent que la notification interne whatsapp_eingang (Rückmeldung saisie).
+  - Relevés M6 au staging, lus comme données : 1 ligne wochenplan_versand (trace de la Freigabe, mitarbeiter_id NULL, nom = la personne de test) ; tel de R9 Testperson vide ; appel api.whatsapp.com bloqué par le réseau de la session.
+  - Conclusion CTRL : rien n'est parti → le blocage M3 peut être levé.
