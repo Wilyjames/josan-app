@@ -175,7 +175,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 145 | [constat] écran Personal ~11 s en squelette quand la lecture de state:verwaltung tombe (hérité) (pnp7, geyv, ig69) | — | — | MESURÉ (1a7s) : reprises postgrest-js 1·2·4 s → lot n°202 |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | — | RENDU F3 : m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c → revue CTRL, train |
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | — | RENDU F3 : m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 → revue CTRL, train |
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | — | n°148 refait e5ae68bcbc sur v8c cb8ad7cb82 : OUI M3 (o722) ; DÉCIDÉ : APRÈS la pose v8c (reco CTRL), diff de lot CTRL contre 32b666695b puis train suivant |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | — | RENDU F3 : m8/nuit-sakra-maid-v8b-1121 @e5ae68bcbc → revue CTRL, train |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | — | RENDU F3 : m8/nuit-rueck-maid-1121 @67acb33b60 → revue CTRL, train |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | — | RENDU F3 : m8/nuit-tabbadges-maid-1121 @f2fa453f61 → revue CTRL, train |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | — | REJOUÉ F3 4kls : 2/12 → 12/12 ; relecture M3 ; revue CTRL ; étage de pile |
@@ -444,3 +444,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 400 | [info] branche du n°312 | m8/nuit-pile-v8c-chaine-1121 @b6e2fc130d | — | voir n°312 |
 | 401 | [clé] G4a : fahrgemeinschaft:vorschlag_glocke_weg_1121 + material:charge_glocke_1121 (accord propriétaire 13:5xZ, GO CTRL ot6h) | — (prod read_from) | clés | EN PROD 13:59:05Z, carte 1041 39aa201fdfd9 → 1043 7367131fb619 ; +5 VERT 14:04Z ; cmp CTRL IDENTIQUE (2af4) |
 | 402 | [clé] qm:erklaerung_glocke_faellt_1121 (accord propriétaire, GO CTRL je2u/2af4) | — (prod read_from) | clés | EN PROD 14:09:07Z → 1044 e98cf09d45f7 ; +5 VERT 14:14:12Z ; cmp IDENTIQUE ; CLOS (CTRL) |
+| 403 | [info] branche du n°148 | m8/nuit-sakra-maid-v8b-1121 @e5ae68bcbc | — | voir n°148 |
