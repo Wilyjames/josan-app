@@ -896,8 +896,8 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
  .no-print,.side,.mainbar,.toasts{display:none!important}
  .print-only{display:inline!important}
  .shell{display:block}.content{padding:0;max-width:none}
- .table-scroll{max-height:none!important;overflow:visible!important}
- .table-scroll thead th{position:static!important}
+ .table-scroll,.tbl-wrap,.matrix-scroll,.shell .sec-b{max-height:none!important;overflow:visible!important;max-width:none} @page quer{size:A4 landscape}.app-bg:has([data-anker=lohnauto],[data-anker=quartal]){page:quer} /* M8 21.11 (druck-tabellen, OUI M3) : tableaux larges entiers sur le papier, lohnauto et quartal en A4 paysage */
+ .table-scroll thead th,.matrix .sumcol{position:static!important} /* M8 21.11 : la colonne Σ H n'est plus collée à droite sur le papier */
  .app-bg{background:#fff}
  .print-title{display:block;font-size:var(--fs-xl);font-weight:900;margin-bottom:12px}
  .bcard{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
