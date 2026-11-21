@@ -178,3 +178,10 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - MESURES prod (lecture seule) : cloches de bulletin = 0 (B de M3 latent) · fz-protokoll-ma-vorher = 0 pour 11 reprises QR · fz-anfrage = 0.
 - VERDICTS M6 (ekrj) : Schulung zuweisen sans effet chez le travailleur → porté au propriétaire, pas cette nuit · check-in corrigé sans cloche → M3 · dispoteam interne (gestes qui attendent la cloche) → plus tard.
 - ATTEND M3 : OUI vw17 · OUI « bitte qualifizieren » · R4 de CONF2-1 · A/B bulletin (ikrj) · check-in (qihx).
+
+## Ajouts 02:17Z
+- CORRECTION des relèves : les sessions notées à 02:10Z (fuhrpark r3 …BpMHy, planung r4 …SCfKq, ma r2 …cv9A6) et css-desktop r2 (…K5Ni) n'ont PAS démarré (révision abrégée refusée). RELANCÉES 02:17Z : M8.fuhrpark r3 = session_016ocQJYstmcumazGZirCNTe · M8.planung r4 = session_016ocQJaC8typr9Yif7nX1VE · M8.ma r2 = session_016ocQJbrif5ecwrTcy633qk · M8.css-desktop r2 = session_016ocQJcV9eGYwqDJob1Ztyq.
+- M8.conf2 (session_016ocQJc9bAWXRZFq5eQ5vYA) : à l'arrêt 01:05–02:10Z, réveillé (R1–R3 + clé bestaetigung:plan_tor_1121).
+- CLOS : M8.personal (6 lots, 1 retiré). RECYCLÉ : M8.css-desktop r1 (9 lots).
+- RENDUS de plus (rejoués, transmis) : n°10 vw17 @8d0067923d (empilé sur a4b02be053 ; SEUL après N2, OUI M3) · verlust-glocke @5c6a660abb (n°56 ; M6 exige clé material:verlust_entscheid_glocke_1121 + banc PGlite → M8.material) · bancs-date @a27f221ce9 (train des bancs) · css-d-kraftstoff-datum @224c897f9a (styles.js l.2787, 3064).
+- Règle de lancement : source_revision = identifiant COMPLET (3858760959e708b3daa6d8761531cc833df0a49f), puis vérifier l'état de la session dans la minute.
