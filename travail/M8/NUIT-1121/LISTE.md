@@ -94,3 +94,12 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - ANWESEN-1 (M3) : la paie lit le miroir positionnel de la présence, sans garde « personne = occupant » → lot après CONF2-1, OUI M3. Condition de clôture de novembre : recompte anwesen hors position = 0 (aujourd'hui 0). Cas du 12.10 : détail sans nom rendu à M3.
 - netz:app_config_wache : pas cette nuit ; en dernier, seule, après 4 passes de staging (M6).
 - css-m-chatname : n°17, train CSS ; liens --plan --controle = 0 et refus-motif-leer = 0 joués par F3. Cas > 599 px : `m8/nuit-css-d-chatname-1121` sur b26c4f3315 → M8.css-desktop.
+
+## Ajouts 00:57Z
+- LOT RENDU n°13 : `m8/nuit-fz-zuordnung-glocke-1121` @57fb7dd474 (fuhrpark/repository.js 3+/3−, base 3858760959) — M8.fuhrpark, rejoué rouge/vert, transmis à M6 (8n4n). Réserve : chemin tables non prouvé par banc PGlite.
+- LOT n°2 `m8/nuit-chat-ruecknahme-glocke-1121` : NOUVELLE tête @10391eacb7 (purge des cloches en tâche de fond, banc hors ligne vitest) — rejoué, transmis à M6 (gop8), remplace 4bd82a5c31.
+- LOT n°12 mitteilung-loeschen-glocke : verdict M6 = interrupteur `mitteilungen:loeschen_glocke_1121` AUS + banc hors ligne navigateur + LAUF 4 entière → renvoyé à M8.personal (2gdh). File M6 n°20.
+- vw17 lesefehler : R9 ÉCHEC à la base confirmé en navigateur ; correctif codé en fail-closed total ≠ règle de M6 → renvoyé à M8.personal pour la règle du miroir. Passera SEUL, OUI M3.
+- Bancs à date fixe : agenten-axe-r07-a13 (30.11), r33-planfolger (30.11–20.12), uk11 (dès 01.12) → lot de bancs seuls `m8/nuit-bancs-date-1121` → M8.material, en cours. Transmis à M6 (INFO).
+- Clés ob01 (konto_verwaist, miete_ende_projekt) : allumées en prod par M6 à 00:49:00Z (carte 1021).
+- ANWESEN-1 = n°19 chez M6 (après CONF2-1, seul, OUI M3). Train App.jsx accepté par CTRL pour n°13 + n°14.
