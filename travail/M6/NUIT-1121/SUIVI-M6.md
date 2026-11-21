@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 18:55 (Berlin). 427 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 18:56 (Berlin). 427 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -214,7 +214,7 @@ Mis à jour : 21/11 18:55 (Berlin). 427 sujets. Page : https://claude.ai/artifac
 | 178 | [question] Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » pour le Schaden (dwlx) | — | EN PROD : migration 20261121051500 appliquée en prod 17:14:26Z (P2 v8d) ; clé fuhrpark:schaden_handfahrt_zaehlt_1121 AUS → allumage à décider (G2/G3). |
 | 180 | [question] Koordination « LN abgelehnt » reste ouverte après l acceptation : se fermer seule ? (rlgc) | m8/nuit-ln-abgelehnt-schliesst-1121 @a0326a2b3f | RENDU, dans HN6 ; allumage : HN6+7 en prod → R9 staging → carte CTRL → OUI M3 (CTRL 09:05Z) |
 | 183 | [question] cloche du Befund vise view « defizit » que le porteur par défaut (verwaltung) ne peut pas ouvrir : droit ou cible ? (projektierung/CIRCUITS) | m8/nuit-befund-glocke-ziel-1121 @1d146ed0ce | RENDU, dans HN6 ; tête 1d146ed0ce (complément banc seul F3, kiu5) |
-| 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | dans la PILE v4, étage 57d80bd40f (pur) ; cmp paie novembre AUS = prod à sa pose (M3) |
+| 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | Plan R9 (lecture seule) rendu 17:5xZ → travail/M6/R9-1121/R9-PLAN-n184-…txt ; envoyé à CTRL pour OUI + choix préparation A (par l'app, recommandée) ou B (SQL). |
 | 186 | [mesure] passages hebdomadaires des bancs à date (23.11, 07.12, 14.12, 21.12) ; 42 bancs du monde de banc non rejoués à l horloge 2027 (fw5p, a772, 7e3q) | — | RENDU F3 : m8/nuit-chromium-uhr-1121 @a61809d6fd → revue CTRL, train |
 | 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | RENDU F3 : m8/nuit-fg-handfahrten-glocken-1121 @abc27ed60d → revue CTRL, train ; D RENDU abc27ed60d (handfahrten-glocken sous handfahrten_ma) ; C RENDU a1cb9234f2 (fg-retraits) |
 | 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | REFAIT sur v8 35ebd82872 (conflit avec n°190 résolu sans retrait) : OUI M3 (rg80) ; dans v8b étage a3835f8b6d |
