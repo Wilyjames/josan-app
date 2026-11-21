@@ -24,3 +24,10 @@ Lots rendus (base 3858760959, aucun rebase) — relève 1 : dispofaden-glocke ad
 | ma-design (Heute, Lage, Josan, en-tête) | MaHeute.jsx (héros, check-in par la porte unique, Zur Unterschrift, Aushänge, Alles zur Schicht, Neu in Team), heuteBasis.js, DeineLage, MaLage, josanOeffnen, paletteKopf | lu : affichage et portes de l'hôte, sain |
 | maDesign2/stunden | Stunden.jsx, gemeldet.js | lu, CONSTAT seul (M3) : lecture et portes vers le Plan ; lecteurs par le nom déjà envoyés (i1tk) |
 | ma, maB3, maTeamB1, maTeamB2, maTabbar, ma-design, maDesign2 | date de Berlin | vérifié sain (relève 1) |
+
+## Relève 3 (trois lots du QCM 04:52Z, EMPILÉS sur N2 2fa30c8c64)
+| module | circuit | état |
+|---|---|---|
+| dispoteam (Postfach › Aktionen) | n°105 · « Schulung zuweisen » → Mitarbeiter | défaut → lot `m8/nuit-schulung-zuweisung-glocke-1121` @d872e1de3c, clé `schulung:zuweisung_glocke_1121` AUS ; rendu 05:39Z |
+| ln (LN-Management → Koordination) | n°180 · entrée « LN abgelehnt » après l'acceptation | en cours |
+| statistik (Befund → porteur) | n°183 · cible de la cloche du Befund | en cours |
