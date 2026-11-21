@@ -25,7 +25,7 @@ import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.j
 import { dateiEntfernen } from "../../../lib/files.js";
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
 import { logEreignis } from "../../../lib/verlauf.js";
-import { schreibFehlerText } from "../../../lib/storage.js"; import { readFromKarte } from "../../../data/backendFlag.js";
+import { schreibFehlerText } from "../../../lib/storage.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; import { WARTET_TEXT, rueckmeldung } from "../../../lib/ehrlicheRueckmeldung.js";   // nuit 1121 (n°69) : les gestes LN lisent le verdict
 import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js";
 
 const jetzt = () => new Date().toISOString();
@@ -116,8 +116,8 @@ export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwes
 export async function lnDigital({ key, dd, name, setLnState, toast }) {
   const mk = dd ? monthKey(dd) : null;
   const zu = mk && await abschlussRepository.istGeschlossen(mk).catch(() => false);
-  setLnState((p) => ({ ...(p || {}), [key]: { st: "digital", wer: name, quelle: "mitarbeiter", ts: jetzt() } }));
-  if (zu) toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mk))}`);
+  const r = await rueckmeldung(setLnState((p) => ({ ...(p || {}), [key]: { st: "digital", wer: name, quelle: "mitarbeiter", ts: jetzt() } })), "state:ln");   // W1-f : refusé → silence (le refus a déjà sa phrase) ; en file → WARTET_TEXT
+  if (r.ok && r.wartet) toast(tt(WARTET_TEXT)); else if (r.ok && zu) toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mk))}`);
 }
 
 /** LN entfernen (Wort LÖSCHEN, wie MaPlan). */
@@ -135,10 +135,10 @@ export async function lnEntfernen({ e, d, dd, key, rec, lnState, setLnState, nam
   try { if (rec.fileId && !bleibt.length) await dateiEntfernen(rec.fileId); }
   catch (err) { return toast(tt(schreibFehlerText(err)), "err"); }
   entfernenAnkuendigen("state:ln", [...mitgehen, key]);
-  setLnState((p) => { const nn = { ...(p || {}) }; mitgehen.forEach((k) => { delete nn[k]; }); delete nn[key]; return nn; });
+  const r = await rueckmeldung(setLnState((p) => { const nn = { ...(p || {}) }; mitgehen.forEach((k) => { delete nn[k]; }); delete nn[key]; return nn; }), "state:ln"); let streng = false; try { streng = schalterAn("ln:gesten_ehrlich_1121") === true; } catch { /* carte illisible → AUS */ } if (!r.ok && streng) return;   // W1-f : refusé → pas de « LN entfernt » (sans clé) ; la ligne de Verlauf ne se tait que sous la clé (AUS = comme avant)
   if (zu) logEreignis({ domaene: "ln", aktion: "ln_entfernt", akteur: name, ref: key, vorher: rec.st || null, nachher: null,
     details: { key, nachAbschluss: mk, vermerk: lnNachAbschlussText(mk) } });
-  toast(zu ? `${tt("LN entfernt")} · ${tt(lnNachAbschlussText(mk))}` : tt("LN entfernt"));
+  if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : zu ? `${tt("LN entfernt")} · ${tt(lnNachAbschlussText(mk))}` : tt("LN entfernt"));
 }
 
 // ---- Fahrgemeinschaft der Schicht : die Gesten von maHeute/components/SchichtFahrgemeinschaft.jsx,
