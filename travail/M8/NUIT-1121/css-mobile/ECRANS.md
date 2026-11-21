@@ -23,7 +23,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 | Profil du Mitarbeiter (menu du profil, 51 boutons) | Mitarbeiter | vu | vu | défaut → lot css-m-nachweis (RENDU) ; le reste sain |
 | « Meine Anträge » (ancien écran, ligne eingereicht) | Mitarbeiter | sonde | sonde | défaut → lot css-m-antrag-zeile (RENDU) |
 | Wochenplan (35 états), Material, Unterkunft, Fahrgemeinschaft, Postfach — bouton par bouton, 110 états | Administrator | vu | vu | dépouillés (relève 2) : défaut → lot css-m-uk-tabellen (RENDU) ; le reste sain (aucun défilement de page, aucun texte coupé ou écrasé, aucune cible < 44 px de haut hors tableau) |
-| Fuhrpark, Projekte, Durchführung, Abwesenheiten, Aufgaben (états, bouton par bouton) | Administrator | — | — | pas encore lu (état de base : sain) |
+| Fuhrpark (Fahrzeugliste, Auto ↔ Mitarbeiter, Protokolle, Fahrzeugpostfach, TÜV & Wartung, Ereignisse), Projekte, Durchführung, Abwesenheiten, Meine / Alle Aufgaben — bouton par bouton, 132 états | Administrator | vu | vu | dépouillés (relève 2) : mise en page saine partout (aucun défilement de page, rien hors cadre, aucun texte coupé ou écrasé, aucune cible < 44 px hors tableau) ; contrastes → lot css-sombre-team-kopfzahl (RENDU) et défaut « Ja, stornieren » (lot à venir, Bestaetigen.jsx) |
 | Teamleiter (35 vues), Einsatzleitung (35), Unterkunft (16), Fahrgemeinschaft (18), Lohnbuchhaltung (23), Verwaltung (26), LN-Management (15), Statistiker (19) — état de base | chacun | vu | — | vérifié sain en clair (aucun défilement horizontal, aucun hors cadre, aucune cible < 44 hors tableau, aucun texte écrasé) ; sombre non rejoué par profil (mêmes vues que l'Administrator) |
 
 ## Lots rendus
@@ -39,6 +39,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 
 10. css-m-uk-tabellen (relève 2) — Unterkunft : trois tableaux coupés à droite sans défilement (styles.js l. 13443).
 11. css-sombre-ckl-akte (relève 2) — Baustellen-Postfach › Checkliste, sombre : « Akte anlegen und Entwurf erzeugen » 1,08:1 (styles.js l. 16365).
+12. css-sombre-team-kopfzahl (relève 2, base N1) — Team de la Disposition, sombre : total urgent des non-lus 2,78:1 (kommRahmen.css l. 274).
 
 ## À faire (relève)
 - Lots « sombre » demandés par F3 (message …xbop) : m8/nuit-css-sombre-kraftstoff-1121 (styles.js l. 2744, 2746, 2789, 2827, 3049) puis m8/nuit-css-sombre-lnw-dokument-1121 ; PAS commencés, aucune ligne annoncée.
@@ -67,4 +68,4 @@ Thème SOMBRE, Disposition, Kraftstoff (src/styles.js, aucune règle [data-theme
 - .kf-pruef-h l. 3049 (« Prüfung — du entscheidest… ») : bleu C.blue sur sombre = 2,4:1 ;
 - .kf-vt l. 2744 = 3,1:1 ; .kf-vh l. 2746 = 2,5:1 (Zuordnung).
 Thème SOMBRE, LNW › Sakra-Qualität : pourcentage rouge (« 50 % ») = 1,8:1. Document ouvert (Checkliste / LN, aussi côté MA) : h5 et small gris #5C6470 sur #18202C = 2,7:1.
-Thème CLAIR : Team MA « Antrag stellen » blanc sur vert = 3,4:1 (14 px gras) ; Material MA, sous-titre du bouton or « Mitnehmen oder zurückbringen » = 3,7:1 ; Postfach / Fahrgemeinschaft, étiquettes .lbl = 2,6–3,9:1 (mesure au pixel, à confirmer).
+Thème CLAIR : Team MA « Antrag stellen » blanc sur vert = 3,4:1 (14 px gras) ; Material MA, sous-titre du bouton or « Mitnehmen oder zurückbringen » = 3,7:1 ; Postfach / Fahrgemeinschaft, étiquettes .lbl : INFIRMÉ (relève 2) — encre calculée #1C2027 sur fond clair, la mesure au pixel de 12 px était de l'anticrénelage. Fuhrpark › Ereignisse, dialogue de suppression : « Abbrechen » (.btn-ghost) #8A6A1F sur #EEEAE1 = 4,2:1 (14 px, mineur, non corrigé).
