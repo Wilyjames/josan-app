@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:28 (Berlin). 313 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:29 (Berlin). 315 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 11:28 (Berlin). 313 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 11 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 51 |
+| Fermé · retiré · info | 53 |
 
 ## En prod (116)
 
@@ -251,7 +251,7 @@ Mis à jour : 21/11 11:28 (Berlin). 313 sujets. Page : https://claude.ai/artifac
 | 204 | [lot] banc de mesure n°145 @0635d83a72 | m8/nuit-personal-lesefehler-mesure-1121 @16d7e40a25 | relecture F3 puis train des bancs ; tête 16d7e40a25 (correctif eslint, kiu5) |
 | 220 | [lot] bancs PGlite TABLES des clés G1 (preuve par clé, voie A ; lot accel) : m8/nuit-pruefung-glocke-tabellen-pglite-1121, m8/nuit-wiederhergestellt-tabellen-pglite-1121, puis les 8 autres | m8/nuit-*-tabellen-pglite-1121 (7 branches) | 9/10 poussés : m8/nuit-pruefung-glocke-tabellen-pglite-1121 @5f8d187f64, m8/nuit-wiederhergestellt-tabellen-pglite-1121 @c2b65525d3, m8/nuit-unterlage-erledigt-tabellen-pglite-1121 @cf363502bd (G1a) ; m8/nuit-chat-ruecknahme-tabellen-pglite-1121 @7f138af87c, m8/nuit-dispofaden-gelesen-tabellen-pglite-1121 @611a0da58d, m8/nuit-ma-ziel-unterkunft-tabellen-pglite-1121 @c8bc2662d4 (G1b) ; m8/nuit-nachtrag-glocken-tabellen-pglite-1121 @8f89202da0, m8/nuit-rueckgabe-pruefung-tabellen-pglite-1121 @18db2ca57e (G1c) ; G1a et G1b complets → je rejoue, puis UPDATE carte ; + m8/nuit-stat-alarm-tabellen-pglite-1121 @f2a2ae66d7 (G1c) → 10/10 |
 | 240 | [constat] Befunde aufgabeVerknuepfen attend koordinationRepository.todoSpeichern (non lu) (qn8p, 3a06) | — | RENDU F3 : banc seul m8/nuit-befund-eine-glocke-1121 @4385ec33b2 VERT (1 seule cloche à la 1re liaison) → pas de lot ; banc → train des bancs |
-| 303 | [lot] banc n°34 lohnkosten (paramètre inutilisé retiré, eslint 0) | m8/nuit-n34-lohnkosten-banc-1121 @9b3cc6a9bc | train des bancs |
+| 303 | [lot] banc n°34 lohnkosten (paramètre inutilisé retiré, eslint 0) | m8/nuit-n34-lohnkosten-banc-1121 @9b3cc6a9bc | controle-prod 10:2xZ : OUBLIÉE (dans aucune tête du plan F3) → F3 l'inscrit au train des bancs (n°34 ABSORBÉ, banc neuf 2/2) |
 | 304 | [lot] R5 (ancien P1 n°29) : bancs qcm-los-b2 rejoués sur la prod — ABSORBÉ derrière les clés de prod (bancs seuls) | m8/nuit-r05-qcm-los-b2-1121 @9f74fc5a75 | train des bancs |
 | 307 | [lot] R11 (ancien n°28) : banc qcm-los-a1 rejoué sur la prod — K0304.11b et A4 ABSORBÉS, A7 tranché à l'inverse (banc seul) | m8/nuit-r11-qcm-los-a1-1121 @9b68a074fb | train des bancs |
 | 309 | [lot] R4 (ancien n°33) : banc de la prod rétabli tel quel, porte déjà G1 sous lohn:nachweis_eigene_zeilen_1114, 6/6 → ABSORBÉ (banc seul) | m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac | train des bancs |
@@ -330,7 +330,7 @@ Mis à jour : 21/11 11:28 (Berlin). 313 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (51)
+## Fermé · retiré · info (53)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -385,3 +385,5 @@ Mis à jour : 21/11 11:28 (Berlin). 313 sujets. Page : https://claude.ai/artifac
 | 306 | [lot] druck-hell : imprimer depuis le thème sombre pose le thème clair le temps de l'impression (sichtbarDruck.js) | m8/nuit-druck-hell-1121 @9dde39a3ff | DOUBLON de n°299 (même branche druck-hell) — suivi en n°299 |
 | 311 | [info] lot « repartition » de F3 (qrpj 10:13Z) : les 11 lots des constats répartis entre les agents de F3 | travail/M8/NUIT-1121/LOTS-OUI-CODER.md | voir n°163/164/241/225/261/70/242/240/76/188/143 |
 | 313 | [info] lots-oui-coder (F3) : répartition de tous les lots OUI CODER | travail/M8/NUIT-1121/LOTS-OUI-CODER.md | voir k0lw |
+| 314 | [info] branche du n°140 (cause du n°227) | m8/nuit-ist-abweichung-glocke-1121 @40f4d2765c | voir n°140 |
+| 315 | [info] branche du n°184 (= e0e5a5cf2b repris) | m8/nuit-ist-durchfuehrung-schreiben-1121 @17a0fb4c35 | voir n°184 |
