@@ -8,10 +8,10 @@
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 (à venir) | app, PAIE (M3 pz6c/aqdm) | en codage chez M8.conf2 ; passe SEUL |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | client + migration 20261121000100 | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
 | 6 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @e467cc4555 | app, App.jsx 2+/2− | rendu ; nouvelle tête (instant au jugement) attendue ; SEUL |
-| 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @4bd82a5c31 | app | rendu ; banc hors ligne attendu ; train d'app |
+| 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @10391eacb7 (arbre a2cb30b5c46c) | app | rendu ; banc hors ligne vitest 7/7 (gop8) ; train d'app |
 | 8 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | app (texte de cloches) | rendu ; train d'app |
 | 9 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | app (1 ligne, PDF) | rendu ; train d'app |
-| 10 | vw17-lesefehler | m8/nuit-vw17-… (à venir) | app | règle du miroir décidée ; en codage |
+| 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 (en reprise) | app, touche Lohn (maPlanbar) | règle du miroir ; SEUL + OUI M3 |
 | 11 | css-m-treffpunkt | m8/nuit-css-m-treffpunkt-1121 @c9d58db8eb | CSS 1 ligne (maPlanFein.js) | rendu ; train d'app |
 | 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @5c52a5b983 | app 1 ligne | rendu ; banc hors ligne attendu ; train d'app |
 | 13 | css-d-plan-ist-gold (train App.jsx 13+14 ACCEPTÉ CTRL 04lj) | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | app, App.jsx 1+/1− l.11774 (couleur) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
@@ -21,6 +21,8 @@
 | 17 | css-m-chatname | m8/nuit-css-m-chatname-1121 @b26c4f3315 (arbre dbd8006ea14c) | CSS 1 ligne komm12-ma-premium.css | rendu (6j6d) ; train CSS |
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-rouges-1121 @73f2e78aa0 (banc rouge seul) | app, Bestätigung | APRÈS CONF2-1, SEUL, OUI M3 ; fréquence à mesurer |
 | 19 | ANWESEN-1 garde présence = occupant | à venir | app, PAIE | APRÈS CONF2-1, SEUL, OUI M3 |
+| 20 | mitteilung-loeschen-glocke | m8/nuit-mitteilung-loeschen-glocke-1121 @2b7f61735d | app (MsgsView) | clé mitteilungen:loeschen_glocke_1121 AUS + banc hors ligne + LAUF 4 demandés ; train d'app |
+| 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @57fb7dd474 (arbre 990b975539ca) | app (fuhrpark/repository.js 3+/3−) | banc PGlite tables demandé ; train d'app |
 | T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
