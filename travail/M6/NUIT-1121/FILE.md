@@ -3,7 +3,7 @@
 | # | lot | tête | genre | état |
 |---|---|---|---|---|
 | 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | app + migration 191000 | EN PROD 00:29:01Z (Ccg612Db) ; +5 en cours ; clé AUS |
-| 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @fc7d8170ae | migration 20261120233000 | suite entière en cours (M6 1-2, ASM 3-4, Proj 5-6, CTRL 7-8) |
+| 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) | migration 20261120233000 | suite entière en cours (M6 1-2, ASM 3-4, Proj 5-6, CTRL 7-8) |
 | 3 | 2 clés ob01 (konto_verwaist, miete_ende_projekt) | — (prod read_from) | interrupteurs | EN PROD 00:49:00Z, carte 1021 abe497730558 ; lesefehler RETIRÉE (inerte) |
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 (à venir) | app, PAIE (M3 pz6c/aqdm) | en codage chez M8.conf2 ; passe SEUL |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | client + migration 20261121000100 | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
@@ -13,7 +13,7 @@
 | 9 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | app (1 ligne, PDF) | rendu ; train d'app |
 | 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 (en reprise) | app, touche Lohn (maPlanbar) | règle du miroir ; SEUL + OUI M3 |
 | 11 | css-m-treffpunkt | m8/nuit-css-m-treffpunkt-1121 @c9d58db8eb | CSS 1 ligne (maPlanFein.js) | rendu ; train d'app |
-| 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @5c52a5b983 | app 1 ligne | rendu ; banc hors ligne attendu ; train d'app |
+| 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @ce2bd3c01a (arbre a48ea5ac7c2b) | app (projekte/repository.js 2+/2−) | rendu ; bancs hors ligne + ordre 9/9 (0svd) ; train d'app |
 | 13 | css-d-plan-ist-gold (train App.jsx 13+14 ACCEPTÉ CTRL 04lj) | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | app, App.jsx 1+/1− l.11774 (couleur) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | app, App.jsx 1+/1− l.20167 + repository.js | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
 | 15 | DURCH-1 constat sur position périmée | m8/nuit-conf2-rouges-1121 @d3ebb8649e (banc rouge seul) | app, PAIE | décidé : APRÈS CONF2-1, SEUL, OUI M3 ; mesure anwesen/ist/psaq d'abord |
@@ -23,6 +23,8 @@
 | 19 | ANWESEN-1 garde présence = occupant | à venir | app, PAIE | APRÈS CONF2-1, SEUL, OUI M3 |
 | 20 | mitteilung-loeschen-glocke | m8/nuit-mitteilung-loeschen-glocke-1121 @2b7f61735d | app (MsgsView) | clé mitteilungen:loeschen_glocke_1121 AUS + banc hors ligne + LAUF 4 demandés ; train d'app |
 | 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @57fb7dd474 (arbre 990b975539ca) | app (fuhrpark/repository.js 3+/3−) | banc PGlite tables demandé ; train d'app |
+| 22 | maheute-homonym | m8/nuit-maheute-homonym-1121 @b036188f1f (arbre c2436ee88208) | app (maHeute, MaHeute.jsx, LageMitarbeiter.jsx) | clé neuve maheute:homonym_maid_1121 AUS + R9 + mesure demandés ; avis M3 |
+| 23 | bancs à date fixe | m8/nuit-bancs-date-1121 (à venir) | bancs seuls | OUI ; train de bancs avec p084-05 |
 | T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
