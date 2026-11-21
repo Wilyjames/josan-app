@@ -1,0 +1,1 @@
+JE PRENDS src/legacy/App.jsx ligne 1988 (le setter setLnState : une ligne remplacée, 1+/1−, 22520 inchangé — il REND le verdict de spiegelSchreiben, comme setQualis l.1985-1986) pour le lot m8/nuit-ln-upload-ehrlich-1121, base 3858760959. Avec ma/MaPlan.jsx l.99-100 (upLn : le toast attend le verdict). Banc rouge poussé avec le lot. 2026-11-21T02:44Z
