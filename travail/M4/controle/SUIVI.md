@@ -4168,3 +4168,17 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   (3) pile v8e (n°148, n°241, n°70) préparée. Elle exigera une suite COMPLÈTE (deux lots touchent App.jsx) et part après la pose v8d.
 
 - 16:26Z · **PILE v8e 9380a64fc0 (sur v8d 55bb533b71) : e1 STRUCTURE CONFORME.** 4 étages PURS, chacun égal à son lot (patch-id) : n°148 522a91cdf6, n°241 30535f8f45, n°70 206675ce3c, uk-03 9380a64fc0. Deux lots touchent App.jsx (n°148, n°70) → suite COMPLÈTE et bancs d%ancre exigés ; départ seulement après la pose v8d et son +5. M3 l0rx : lu, réponse jointe au prochain point.
+
+- 16:35Z · **R9 qualifiziert (b) : ARRÊTÉ par CTRL.**
+  - b1 coûterait 30 écritures (15 documents SANS fichier + 15 « ✓ geprüft » par un compte Administrator), une validation fictive de documents (dont médicaux), et rouvrirait le dialogue quota.
+  - Le nettoyage N1 est fait : Freigabe zurücknehmen, marquée zurueckgenommen_am, sans effacement. Écart déclaré : fait par r9-m6 (Administrator), car r9-buero n'a pas l'écran.
+  - **INCIDENT déclaré** : 12 cloches in-app « au_fehlt » au staging (dispo:lohn ×5, dispo:verwaltung ×5, 2 MA de test), tirées AUTOMATIQUEMENT par la sentinelle AbwesenheitWaechter (App.jsx l.5568) pendant une lecture du menu Verwaltung par une session admin. 0 push, 0 mail. Aucun geste admis pour les retirer. Elles restent au staging ; M3 juge s'il faut prévenir les 3 profils hors domaine de test.
+- 16:35Z · **qualifiziert_glocke : décision par la VOIE A (cloches), règle CTRL du jour : CONFORME.**
+  - Le banc TABLES PGlite joue les vraies sessions de rôle : Sakra émet, l'Einsatzleitung (un autre compte) qualifie et retire.
+  - Contre-cas : correction « anwesend », absence resignalée, porte muette, porte qui lève.
+  - Témoins AUS : la cloche reste ; le témoin des cartes pour ""/aus/ein/true/AN.
+  - Vert sur 910f : 12/12.
+  - **Morsure CTRL** (clé renommée dans qualifiziertGlocke.js) : 7/12 rouges, puis restauré.
+  - **Carte G3-QG** (base prod 1044 e98cf09d45f7 + zeitbefund:qualifiziert_glocke_1121=an) : **1045 f8f6546dc566**.
+  - Avant l'UPDATE : OUI M3 sur la carte (donné d'avance pour cette cloche), base relue = 1044 e98cf09d45f7, une clé à la fois, pas pendant une pose ; puis le +5.
+  - Retour arrière : value - 'zeitbefund:qualifiziert_glocke_1121'.
