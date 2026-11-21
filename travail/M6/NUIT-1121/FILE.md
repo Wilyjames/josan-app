@@ -25,6 +25,9 @@
 | 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @57fb7dd474 (arbre 990b975539ca) | app (fuhrpark/repository.js 3+/3−) | banc PGlite tables demandé ; train d'app |
 | 22 | maheute-homonym | m8/nuit-maheute-homonym-1121 @b036188f1f (arbre c2436ee88208) | app (maHeute, MaHeute.jsx, LageMitarbeiter.jsx) | clé neuve maheute:homonym_maid_1121 AUS + R9 + mesure demandés ; avis M3 |
 | 23 | bancs à date fixe | m8/nuit-bancs-date-1121 (à venir) | bancs seuls | OUI ; train de bancs avec p084-05 |
+| 24 | css-d-lohn-kontrast | m8/nuit-css-d-lohn-kontrast-1121 @e0677115b1 (arbre 7cfbe8e5d361) | styles.js 2+/2− ; OUI M3 pnrl | SEUL ; LAUF 4 jouée |
+| 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @ed1a805f02 (arbre 5cf768b73598) | app (kraftstoff/repository.js 2+/2−) | PGlite tables demandé ; train d'app avec n°21 |
+| 26 | css-m-glocke-zeit | m8/nuit-css-m-glocke-zeit-1121 @00b0610178 (+ tête empilée css-d à venir) | styles.js l.2482 | attend la tête empilée ; SEUL sauf avis CTRL |
 | T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
