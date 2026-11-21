@@ -15,7 +15,7 @@ import { prepFile, saveFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js"; import { schalterAn } from "../../lib/schalterKarte.js";
 import { notfallEinreichen, notfallFehler, notfallMotivFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast
+import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js"; import { mitVorbehalt } from "../kraftstoff/offlineVorbehalt.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast · n°189 (AUS) : mitVorbehalt
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const CLIP = "M21 11.5 12.5 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2L9.9 17.4a1.8 1.8 0 0 1-2.6-2.6L15 7.2";
@@ -96,7 +96,7 @@ export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNacht
   const maId = me && me.id;
   const tun = async (fn, ok, verlust = false) => {
     if (busy) return; setBusy(true);
-    try { await fn(); toast && toast(tt(ok)); onFertig && onFertig(); }
+    try { await fn(); toast && toast(mitVorbehalt(tt(ok))); onFertig && onFertig(); }
     catch (err) { toast && toast(...tankFehlerMeldung(err, { gehaltenMoeglich: verlust })); }
     setBusy(false);
   };

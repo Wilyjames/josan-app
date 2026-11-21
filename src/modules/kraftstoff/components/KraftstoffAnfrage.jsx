@@ -47,7 +47,7 @@ import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../ve
 import { heuteIso } from "../../../lib/dates.js";
 import { bestaetigungsZiel, NICHT_BESTAETIGT_FEHLER } from "../bestaetigungsZiel.js";
 import { kmOffenText } from "../kmOffen.js";
-import { anfrageQuittung } from "../offlineWartend.js";
+import { anfrageQuittung } from "../offlineWartend.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 import { istOffline } from "../freigabeQuittung.js";
 import { IC } from "../../ma-design/icons.jsx";
 // Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
@@ -596,13 +596,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     let quittiert = false;
     const fertig = () => {
       if (quittiert) return;
-      quittiert = true; if (korrektur) { toast && toast(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung")); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
+      quittiert = true; if (korrektur) { toast && toast(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"))); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
       try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
       // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
       // est une AUTRE intention et reçoit la sienne.
       setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: startVorschlag(me) }));
       setDateien([]); setSchritt(1);
-      toast && toast(tt(anfrageQuittung(istOffline())));   // BA-05 : hors ligne, la demande est EN FILE, pas « gesendet »
+      toast && toast(mitVorbehalt(tt(anfrageQuittung(istOffline()))));   // BA-05 : hors ligne, la demande est EN FILE, pas « gesendet »
       setBusy(false);
       onFertig && onFertig();
     };
