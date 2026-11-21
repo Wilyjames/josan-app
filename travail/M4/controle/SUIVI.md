@@ -4157,3 +4157,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - Côté serveur, AUCUN envoi WhatsApp : supabase/functions/notify n'appelle aucune API WhatsApp (seulement les origines josan) ; les migrations ne portent que la notification interne whatsapp_eingang (Rückmeldung saisie).
   - Relevés M6 au staging, lus comme données : 1 ligne wochenplan_versand (trace de la Freigabe, mitarbeiter_id NULL, nom = la personne de test) ; tel de R9 Testperson vide ; appel api.whatsapp.com bloqué par le réseau de la session.
   - Conclusion CTRL : rien n'est parti → le blocage M3 peut être levé.
+
+- 15:58Z · Build CTRL de la tête v8d 55bb533b71 dans wt-zz : index-DPFJorSc.js, vendor-Dl7oRmOv (référence du cmp après la pose). M3 a retiré (a) (v4p0), accepté (b), puis levé le STOP R9 (wewd), suite à la confirmation WhatsApp de CTRL. F3 (bydb) recommandait (a) avec un élargissement local de neuesPasswort : NON CTRL maintenu (changement d%identifiants hors outil), et M3 est aligné.
