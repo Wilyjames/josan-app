@@ -75,7 +75,7 @@ describe("④ la cloche part avec son problème", () => {
     expect((await glocken("unterkunft_bett_doppelt")).length).toBe(1);
     expect((await glocken("unterkunft_belegung_ohne_konto")).length).toBeGreaterThan(0);
     await aufenthaltRepository.aufenthaltEntfernen(u.id, zwei.id, "Irrtum", A, { heute: "2099-01-01" });
-    await aufenthaltRepository.aufenthaltEntfernen(u.id, eins.id, "Irrtum", A, { heute: "2099-01-01" });
+    await aufenthaltRepository.aufenthaltEntfernen(u.id, eins.id, "Irrtum", A, { heute: "2099-01-01" }); await _ukGlockenRuhe();
     expect(await glocken("unterkunft_bett_doppelt")).toEqual([]);
     expect(await glocken("unterkunft_belegung_ohne_konto")).toEqual([]);
   });

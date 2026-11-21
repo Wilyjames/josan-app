@@ -40,7 +40,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { freigabeHinweis, sucheOffen } from "./planFreigabe.js";
 import { bedarfMelden, gleicherMann } from "./planBedarf.js";
 import { elMarkeFinden, elMarkeGesetzt } from "./elMarke.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { imHintergrund } from "./glockenReihe.js";   // NUIT 21.11 (n°212) : la file des cloches du module
 
 /** L'avis au manager quand un droit est retire. Il va a QUI PLACE, et a lui
  *  seul : c'est son travail qui s'arrete. L'id est DETERMINISTE et porte le
@@ -149,7 +149,7 @@ export function abwahlDossiers(dossiers, maRef, baustelle) {
 }
 
 const standardMelde = async (n) => {
-  try { await notificationsRepository.sende(n); }
+  try { imHintergrund(() => notificationsRepository.sende(n), "[unterkunft] el-marke"); }   // NUIT 21.11 (n°212) : le geste n'attend pas sa cloche
   catch (e) { console.warn("[unterkunft] el-marke", e); }
 };
 
