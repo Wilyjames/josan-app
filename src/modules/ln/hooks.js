@@ -32,7 +32,7 @@ import {
 } from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js"; import { vorabUrteil } from "./vorabUrteil.js"; import { LN_AKZEPTIERT_ST } from "./logic.js";   // REV-LN 1111 · P062
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
-import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js"; import { anfordernWache, einmalJeSchluessel } from "./anfordernEinmal.js";
+import { lnAnfrageRepository, LNANFRAGE_QK, lnAnfrageGlockeNachUpload } from "./anfrageRepository.js"; import { anfordernWache, einmalJeSchluessel } from "./anfordernEinmal.js";
 import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr, zeileZeitraum } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "./erloesSchicht.js"; import { erloesSchichtRepository } from "./erloesSchichtRepository.js";
 import { sakraKanalMitglieder, istKanalRolle,
@@ -115,6 +115,7 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
         baustelle: eintrag.baustelle || "",
         datumLabel: eintrag.dd ? dateLabel(eintrag.dd) : "",
       });
+      await lnAnfrageGlockeNachUpload({ key: sakraZielKey(eintrag), name });   // NUIT 1121 : il a livré — sa cloche « bitte hochladen » de cette box tombe (best-effort)
       if (onSyncRef.current) await onSyncRef.current();
       refresh();
       return Object.assign(dateien, { lohnMonatZu: (res && res.lohnMonatZu) || null }); // R3.5.1 L-B1 : le Lohnmonat clos voyage jusqu'à l'écran, qui le DIT

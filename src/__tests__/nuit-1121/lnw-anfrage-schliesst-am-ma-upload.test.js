@@ -112,3 +112,27 @@ describe("② la clôture éteint la cloche de la demande", () => {
     expect(await glocken()).toHaveLength(1);
   });
 });
+
+describe("③ le Mitarbeiter qui a livré éteint SA cloche (sa copie, pas celle des autres)", () => {
+  it("après son dépôt, « bitte hochladen » de cette box n'est plus dans sa cloche", async () => {
+    const { lnAnfrageGlockeNachUpload } = await import("../../modules/ln/anfrageRepository.js");
+    const ZWEI = { id: "ma-zwei", name: "Benno Feldkamp" };
+    await fordern({ empfaenger: [{ id: MA.id, name: MA.name }, { id: ZWEI.id, name: ZWEI.name }] });
+    await warte();
+    expect(await glocken()).toHaveLength(1);
+    await ablegen();
+    expect(await lnAnfrageGlockeNachUpload({ key: KEY, name: MA.name })).toBe(1);
+    expect(await glocken()).toHaveLength(0);
+    const andere = (await notificationsRepository.list({ art: "ma", id: ZWEI.id })).filter((n) => n.typ === "ln_angefordert");
+    expect(andere, "die Glocke des Kollegen gehört ihm").toHaveLength(1);
+  });
+
+  it("une clé d'une autre box, ou illisible : rien ne tombe, rien ne jette", async () => {
+    const { lnAnfrageGlockeNachUpload } = await import("../../modules/ln/anfrageRepository.js");
+    await fordern();
+    await warte();
+    expect(await lnAnfrageGlockeNachUpload({ key: ANDERE, name: MA.name })).toBe(0);
+    expect(await lnAnfrageGlockeNachUpload({ key: "", name: MA.name })).toBe(0);
+    expect(await glocken()).toHaveLength(1);
+  });
+});
