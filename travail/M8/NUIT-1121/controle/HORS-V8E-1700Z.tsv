@@ -1,0 +1,83 @@
+# branche	sha	vs v8e 9380a64fc0	n° (sujets)	sujet
+m8/nuit-antrag-zurueckziehen-1121	340ea42cd5	MANQUE(4f)	n°151 	n°151 : « ↩ Antrag zurückziehen » dans Team › Gesendet, derrière team:gesendet_zurueckziehen_1121 (AU
+m8/nuit-befund-eine-glocke-1121	4385ec33b2	MANQUE(1f)	n°240 	n°240 : banc seul — la 1re liaison Befund→Aufgabe ne pose qu'une cloche chez le porteur (vert, pas de lot
+m8/nuit-bett-glocke-jumeaux-1121	7e5c235788	MANQUE(4f)	n°232 	n°232 : « Bett doppelt belegt » — une cloche par conflit : la modification d'un séjour remplace la cloch
+m8/nuit-brett-version-signiert-1121	645ae5452d	MANQUE(6f)	n°94 	n°94 : la signature du Brett porte la version vue (clé anschlaege:version_signiert_1121, AUS)
+m8/nuit-chat-bearbeitung-glocke-1121	3dee10fd4c	MANQUE(5f)	n°146 	n°146 : ✎ d'une Nachricht relance ses cloches aux mêmes ids avec le nouveau texte (lisibles : text seul ; 
+m8/nuit-chromium-uhr-1121	a61809d6fd	MANQUE(2f)	n°186 	m8/nuit-chromium-uhr : option BANC_UHR (horloge du navigateur) dans _chromium.js + banc (n°186)
+m8/nuit-cmp-paie-outil-1121	81401788c3	MANQUE(3f)		cmp-paie v4 : commentaires — « totaux internes, jamais imprimés » au lieu de « sommes » (aucune ligne d
+m8/nuit-conf-v1-mesure-1121	cd8e197846	MANQUE(2f)	n°197 n°97 n°98 	Mesure : state:wa_ohne après renumérotation — relu par contenu, jamais renuméroté (banc seul, aucun chan
+m8/nuit-conf2-2-1121	aada5936fc	MANQUE(8f)	n°138 	CONF2-2 : porte de woche.js — sous AUS le gabarit d'aujourd'hui, mot pour mot (banc n323)
+m8/nuit-conf2-rouges-1121	73f2e78aa0	CONFLIT		CONF2-3 : banc rouge, retiré après confirmation puis remis dans la même case — bestätigt sans nouvel env
+m8/nuit-conf2-schichtkey-1121	c228b5f6e5	MANQUE(3f)	n°235 n°66 n°72 n°96 	n°235 : err.schichtKey ne vaut que pour le geste de CETTE Schicht (err.gesteSchichtKey) — témoin n°72 « 
+m8/nuit-css-d-206-nummer-1121	918f81f4ea	MANQUE(2f)	n°206 n°225 	m8/nuit-css-d-206-nummer : banc valable aussi avec n°225 (deux colonnes à 1280) — title exigé dès qu'un 
+m8/nuit-css-d-cibles-linkbtn-1121	f80ed4db10	MANQUE(2f)	n°261 	m8/nuit-css-d-cibles-linkbtn : cible 24×24 posée l. 1247 (l. 139 rendue intacte, SIM5 X16-LANG la veut sans 
+m8/nuit-css-d-druck-kopf-1121	491e937a1d	MANQUE(2f)		m8/nuit-css-d-druck-kopf : à l'impression, barre du haut, cloche, fil d'Ariane, J et onglets de vue hors papi
+m8/nuit-css-d-druck-tabellen-1121	9106b0252e	MANQUE(2f)		m8/nuit-css-d-druck-tabellen : à l'impression, tableaux larges entiers, Σ H non collée, lohnauto et quartal
+m8/nuit-css-d-lohn-kontrast-1121	e0677115b1	MANQUE(2f)		Abzüge, pastille ambre en sombre : -webkit-text-fill-color:var(--st-warn) au lieu de !important (plafonds de 
+m8/nuit-css-gefahr-knopf-1121	14ea7ccfbb	CONFLIT		css-gefahr-knopf : le bouton dangereux de la boîte de confirmation prend la paire de jetons du thème, ≥ 4,
+m8/nuit-css-mx-nums-1121	e323914b12	MANQUE(4f)	n°225 	m8/nuit-css-mx-nums : arbitrage F3 — commentaires citent n°225 et f3c4dbbee5 remplacé ; banc aussi à 390 
+m8/nuit-css-verwaist-puce-1121	7d690fc074	MANQUE(2f)		css-verwaist-puce : sélecteur sans ancre (.kf-saldozeile>.kf-chip.orange[title]) — un [data-anker] dans sty
+m8/nuit-datum-iso-211-1121	d02257f346	MANQUE(15f)	n°211 n°242 	n°211 : dates restantes en TT.MM.JJJJ (hors Lohn, hors n°242) — six écrans + plausibilité Kraftstoff san
+m8/nuit-datum-iso-211-lohn-1121	d0bc8b99cb	MANQUE(19f)	n°211 n°242 	n°211 PARTIE LOHN (OUI M3 requis, ne pas poser) : Feiertage toasts/aria et AZK « gültig ab » en TT.MM.JJJJ
+m8/nuit-datum-iso-reste-1121	0ce8b39cce	MANQUE(4f)	n°242 	n°242 : TT.MM.JJJJ aux cinq derniers sites ISO — erreurs Unterkunft sans clé, période de Rechnung au Verl
+m8/nuit-dispoteam-glocke-hintergrund-1121	8da813a193	MANQUE(4f)	n°106 	n°106 : dispoteam — senden et reagieren n'attendent plus leur cloche (tâche de fond) sous dispoteam:glocke
+m8/nuit-druck-hell-1121	d14f8873ff	MANQUE(2f)		druck-hell : si afterprint ne vient pas, le thème revient au premier focus ou visibilitychange (condition 2 d
+m8/nuit-durchfuehrung-erwartet-1121	5df9e42f68	CONFLIT	n°237 	n°237 : (a) erwartet obligatoire dans durchfuehrungSetzen sous la clé neuve zeitbefund:durchfuehrung_erwarte
+m8/nuit-e18-01-garde-geber-1121	6e89d0ae23	MANQUE(2f)	n°35 n°92 	e18_01 : migration (fichier, jamais posée) — la garde T1 prend le donneur dans l'ordre du client (gesetztVo
+m8/nuit-einsatzfreigabe-glocke-1121	ecb874bb20	MANQUE(4f)	n°155 	n°155 : la reprise de la Einsatz-Freigabe retire la cloche de décision, et inversement (clé verwaltung:eins
+m8/nuit-ersatzkette-course-1121	188fff7f30	CONFLIT	n°229a 	m8/nuit-ersatzkette-course : chaîne LAUF 4 (artefacts régénérés sur la tête ; lignes d'ErsatzKetteHost d
+m8/nuit-eslint-reste-1121	c556d5f3e3	MANQUE(4f)	n°163 n°243 	n°163 + n°243 : eslint hérités à 0 — lnzMotiv non exporté, saveFile retiré de l'import, let an;, Buff
+m8/nuit-fg-fahrer-abgeloest-glocke-1121	b1da8c6f27	CONTENU		fg-fahrer-abgeloest-glocke : tête de pose sur 726322de76 (HN5), fusion pure
+m8/nuit-fg-handfahrten-glocken-1121	a7676db9de	MANQUE(4f)	n°1 n°188 	n°188 D — décision F3 : les cloches de la Handfahrt sous la clé NEUVE AUS fahrgemeinschaft:handfahrten_gl
+m8/nuit-fg-retraits-1121	a1cb9234f2	MANQUE(4f)	n°188 	n°188 C fg-retraits : fg-ausfall, fg-empfang et « Fahrer fehlt — Mitarbeiter entfernt » tombent quand le 
+m8/nuit-fuelreq-chats-garde-1121	ee268c8a4c	MANQUE(3f)	n°143 	n°143 vert : migration de garde serveur des chats[] de state:fuelreq sous read_from eigen_eintrag.chats_autor
+m8/nuit-fuelreq-ecart-vorbehalt-1121	dbce97cd41	CONFLIT	n°189 	n°189 vert : réserve hors ligne sur les 5 textes de succès des portes du Mitarbeiter sur state:fuelreq (7 �
+m8/nuit-fz-abzug-glocke-1121	4fbd3d36d5	MANQUE(6f)	n°192 n°35 n°92 	nuit 21.11 · Fuhrpark → Lohnabzug : le retrait de la cloche « Lohnabzug prüfen » attend la fin de l'envo
+m8/nuit-gehalten-chatzeile-1121	4c6991ecae	CONFLIT	n°198 n°97 n°98 	Bestätigung n°198 : le refus gardé écrit la ligne de chat « ✕ ABGELEHNT » au Postfach de la Dispositio
+m8/nuit-gehalten-glocke-erledigt-1121	c6094b13ae	CONFLIT	n°199 n°97 n°98 	Bestätigung n°199 : la cloche « bitte bestätigen » se solde aussi pour une réponse donnée hors ligne �
+m8/nuit-gehalten-verlauf-1121	b369bca85c	CONFLIT	n°199 n°200 n°98 	Bestätigung n°200 : la réponse gardée écrit au geste sa ligne de Verlauf « schicht_<status> » (details.
+m8/nuit-gehalten-woche-glocke-1121	a644c0640b	CONFLIT	n°199 n°200 n°96 	Fusion du n°200 (b369bca85c) sur la cloche « Ganze Woche » gardée : ligne d'import de bestaetigung/reposit
+m8/nuit-glocke-eigene-zeile-1121	3bfd172390	MANQUE(4f)	n°76 	n°76 : manifest-abweichungen — corps de glocke_senden greffé par 20261121130000, pas encore posé (M02 rou
+m8/nuit-glocke-retrait-file-1121	242e805243	MANQUE(4f)	n°188 	n°188 E glocke-retrait-file : le retrait hors réseau est gardé et rejoué au retour, sous la clé neuve not
+m8/nuit-glocken-bereinigen-skript-1121	46a68c74e8	MANQUE(2f)	n°144 	n°144+227 : scripts/daten/glocken-bereinigen.mjs — retrait des cloches ist-abweichung dont la case est rég
+m8/nuit-homonym-rest-1121	76afc260d4	MANQUE(5f)	n°139 	fusion de la tête de pose CONF2-1(b) 71e6a5a9a0 (echtzeitKarte + artefacts LAUF 4) — consigne F3
+m8/nuit-hotfix-n7-1121	7798d62a84	CONFLIT		hotfix N7 : chaîne LAUF 4 + wortlaut-abdeckung (artefacts régénérés sur la tête)
+m8/nuit-ist-abweichung-ok-refus-1121	9421d77955	MANQUE(5f)	n°140 n°227a 	n°227a : Präsenz-Kontrolle — le texte épinglé « setIst && setIst(neu, …); » reste tel quel (ist-eine
+m8/nuit-krank-datum-de-1121	dfe35291c2	MANQUE(5f)	n°156b 	n°156b : la Krankmeldung écrit ses dates en DE, la recherche montre les anciennes en DE (clé einreichen:kra
+m8/nuit-ks-chat-zuruecknehmen-1121	43fd773060	MANQUE(1f)		n°27 complément 3 (remède CTRL ky9m voie a) : la ligne de « neu » lue par S149-3 reste à l'identique ; s
+m8/nuit-lese-reprise-1121	a2f1d1f1de	MANQUE(5f)	n°202 n°35 n°92 	n°202 : la fiche dit la limite mesurée — relectures de fond plus serrées pendant une panne
+m8/nuit-machat-glocke-gelesen-1121	7ff1e1d2b8	MANQUE(4f)	n°147 	n°147 : l'ancien MaChat solde « Neue Mitteilung » quand le fil Dispo est lu — clé neuve team:machat_gloc
+m8/nuit-memversion-garee-1121	b2988e615d	MANQUE(4f)	n°233 n°66 	n°233 vert : storage.js l.862 pose memVersion sur la version garée que prend l'écriture, sous read_from sto
+m8/nuit-mitteilung-loeschen-glocke-1121	482128f816	MANQUE(5f)		mitteilungen : le retrait de la cloche passe derrière mitteilungen:loeschen_glocke_1121 (AUS)
+m8/nuit-n34-lohnkosten-banc-1121	9b3cc6a9bc	MANQUE(1f)	n°34 	n°34 : banc — paramètre inutilisé retiré (eslint à 0)
+m8/nuit-nk-abschluss-glocke-1121	ab4c89f6da	MANQUE(4f)	n°154 	n°154 : la clôture d'une Nichtkonformität envoie au Mitarbeiter qui l'a signalée une cloche neutre nk-absc
+m8/nuit-pile-b4-chaine-1121	cb4c77fbca	CONFLIT	n°181 n°221 n°38 n°52 n°6 n°97 	pile B4 : chaîne LAUF 4 (artefacts régénérés sur la pile 49c8ec45e8 ; WORTLAUT inchangé hors date)
+m8/nuit-pile-b4-migrations-1121	31fc42679c	CONFLIT	n°178 n°179 n°181 n°5 n°6 n°97 	pile B4 migrations : n°179 schaden-monat-zu (clé AUS) @8c0af790ac
+m8/nuit-pile-v6-chaine-1121	5a9efba71d	CONFLIT		pile seuls v6 : chaîne LAUF 4 (artefacts régénérés sur la pile 50f533946b ; WORTLAUT inchangé hors date)
+m8/nuit-pile-v8-chaine-1121	2262cdc29b	CONFLIT	n°178 n°179 n°238 n°5 n°97 	pile v8 : chaîne LAUF 4 (artefacts régénérés sur la pile f39b5c1403 ; echtzeitKarte régénérée ; WORTL
+m8/nuit-pile-v8b-chaine-1121	54cf2e3ab4	CONFLIT	n°114 n°17 n°178 n°179 n°189 	pile v8b : chaîne LAUF 4 (artefacts régénérés sur la pile d6c22468bd ; echtzeitKarte régénérée ; WORT
+m8/nuit-plan-chat-sakra-1121	87a78e7e0b	MANQUE(3f)	n°70 	m8/nuit-plan-chat-sakra : « Chat » du Sakra absent sous nurLesen (viewAs), comme les lignes de l'équipe (n�
+m8/nuit-pose-beleg-verlust-1121	23437c7f83	CONTENU	n°10 n°190 	POSE n°190 : fusion de m8/nuit-beleg-verlust-warnung-1121 @452b95db2c (4416f9d09e + compléments classe 44 px
+m8/nuit-postfach-baustelle-name-1121	cea5c28aac	MANQUE(6f)	n°156c 	n°156c : la cloche du Postfach nomme la Baustelle (clé dateien:postfach_eingang_baustelle_name, AUS)
+m8/nuit-psa-qm-info-1121	3508aea557	MANQUE(4f)	n°153 	n°153 : les cloches PSA/QM portent la priorité « info » (16 sites, ligne pour ligne, sans clé : « normal
+m8/nuit-qm-erklaerung-tabellen-pglite-1121	8400099010	MANQUE(1f)	n°89 	n°89 : banc PGlite, voie des tables, depuis la vraie session — « Deine Erklärung ist gefragt » tombe ave
+m8/nuit-qr-uebernahme-glocke-1121	f373461435	CONFLIT	n°54 	nuit 21.11 · Fuhrpark, reprise par QR (n°54) : l'écart de corps de glocke_kollegen_sachverhalt est nommé a
+m8/nuit-r04-r34-lohn-g1-1121	64c5315eac	CONTENU	n°33 	R4 : bench de la prod rétabli tel quel (726322de76) — il porte déjà G1 sous lohn:nachweis_eigene_zeilen_1
+m8/nuit-r05-qcm-los-b2-1121	9f74fc5a75	MANQUE(2f)	n°29 	R5 (n°29) : bancs de qcm-los-b2 rejoués sur la prod — absorbés derrière les clés de prod (bancs seuls)
+m8/nuit-r11-qcm-los-a1-1121	1fd7551e11	MANQUE(1f)	n°28 	R11 : banc aligné sur la carte de prod (abschluss.laufender_monat_zu « an » : le dépôt refuse aussi le mo
+m8/nuit-refus-glocke-msgs-1121	335d70adba	CONFLIT	n°234 	n°234 : MaPlan.jsx n'est pas touché (figé : j1 nombre de lignes, t36/e1 empreinte, citations par ligne — 
+m8/nuit-retrait-attend-envoi-1121	803f8c3c3f	CONFLIT	n°15 	suite n°15 : unterkunft — le retrait d'une cloche attend l'envoi encore en route du même id (60 s au plus 
+m8/nuit-retrait-attend-envoi-df64-1121	a2e57c2880	MANQUE(4f)	n°15 n°64 	suite n°15 → DF n°64 · sous glocke:retrait_attend_envoi_1121 (AUS), le retrait de la cloche du constat at
+m8/nuit-retrait-attend-envoi-uk212-1121	0a90887a8e	MANQUE(7f)	n°15 n°212 	suite n°15 → uk n°212 · sous glocke:retrait_attend_envoi_1121 (AUS), les retraits de la file unique (repo
+m8/nuit-rueck-maid-1121	67acb33b60	MANQUE(5f)	n°149 n°66 n°96 	fusion de la tête de pose CONF2-1(b) 71e6a5a9a0 (echtzeitKarte + artefacts LAUF 4) — consigne F3
+m8/nuit-sakra-anwesen-mesure-1121	ba967cd769	MANQUE(1f)	n°19b n°35 n°92 	n°19b : banc de MESURE PGlite — sur la carte de prod, le Sakra ne lit pas la case de présence du collègue
+m8/nuit-sendealle-statusvergessen-1121	9201da8146	MANQUE(2f)	n°88 	n°88 : kv.sendeAlle efface l'accusé de lecture des cloches dont le contenu change — un statusVergessenAlle
+m8/nuit-sie-texte-n98-1121	787766da52	MANQUE(6f)	n°256 n°97 n°98 	n°256 : les quatre phrases du n°98 au vouvoiement (textes seuls, sans clé)
+m8/nuit-t12-handbuch-titel-1121	7e08abc873	MANQUE(23f)	n°112 	n°112 T-12 : manuels en allemand (textes de f988e53ff3) ; l'assistant lit l'index aux titres allemands sous l
+m8/nuit-tabbadges-maid-1121	f2fa453f61	MANQUE(5f)	n°150 n°66 n°96 	fusion de la tête de pose CONF2-1(b) 71e6a5a9a0 (echtzeitKarte + artefacts LAUF 4) — consigne F3
+m8/nuit-tausch-403-text-1121	36069b731b	MANQUE(5f)	n°301 	n°301 : un 403 de team_tausch_lesen dit « Tausch ist für dein Konto gerade nicht verfügbar … » au lieu 
+m8/nuit-teamfil-anhang-mesure-1121	7f26318c60	MANQUE(2f)		Mesure (banc seul) : TeamFil, pièce jointe et double appui sur « Senden »
+m8/nuit-unterkunft-glocke-anker-1121	6d54eb41d5	MANQUE(4f)	n°159 	n°159 : la cloche Unterkunft du Mitarbeiter mène au bloc « mitarbeiter-unterkunft » du profil et y défile
+m8/nuit-vite-bank-ausschluss-1121	0e1d2aaa31	MANQUE(2f)	n°164 	n°164 : BANK_AUSSCHLUSS (motifs séparés par des virgules) entre dans AUSSCHLUSS, donc dans les deux project
+m8/nuit-zuruecknehmen-verlauf-1121	2e37dda121	CONTENU	n°181 n°66 n°96 	Merge commit '71e6a5a9a0' into m8/nuit-zuruecknehmen-verlauf-1121

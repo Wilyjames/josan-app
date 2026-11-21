@@ -236,3 +236,5 @@ R9 qualifiziert : b1 NON ; jugée sur code + 2 bancs (M3 9y6q) ; incident 12 clo
 POSE v8d : VERDICT CTRL CONFORME → GO S1 ≥16:52Z ; ordre S1 S2 S3 P1 P2(propriétaire) P3 ; carte de référence 1045 f8f6546dc566	m6/pile-v8d-1121 @55bb533b71
 qualifiziert_glocke EN PROD (carte 1045), +5 vert, CLOSE	-
 F3 : P2 indépendante de P3 (même fonctions, branche sous clé AUS) → P1→P3→P2 si l'accord tarde	-
+PILE v8d m6/pile-v8d-1121 @55bb533b71 (v8c + n°178 + p056 + w3-pm, 28 étages) — GO CTRL x5su	m6/pile-v8d-1121
+PILE v8e m6/pile-v8e-1121 @9380a64fc0 (v8d + n°148 + n°241 + n°70 + uk-03), train suivant	m6/pile-v8e-1121
