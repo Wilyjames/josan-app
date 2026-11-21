@@ -66,9 +66,14 @@ async function hostStand(key) {
   if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
   try { const r = await window.storage.get(key, true); return r && r.value != null ? JSON.parse(r.value) : {}; } catch { return null; }
 }
-export async function chatZuruecknehmenGehalten({ id, key, lesen = hostStand }) {
-  let wert;
-  try { wert = await lesen(key); } catch { return; }
+// BORNE (relecture de F3 580a, règle de M6 pour toute lecture de vérification) : la lecture court contre 4 s. MUETTE
+// (ni réponse ni erreur) ou tombée → la porte d'avant : pas de refus, le retrait posé reste posé, le geste ne pend pas.
+export const CHAT_ZURUECKNEHMEN_LESE_FRIST_MS = 4000;
+export async function chatZuruecknehmenGehalten({ id, key, lesen = hostStand, fristMs = CHAT_ZURUECKNEHMEN_LESE_FRIST_MS }) {
+  let wert, uhr = null;
+  try {
+    wert = await Promise.race([Promise.resolve().then(() => lesen(key)), new Promise((r) => { uhr = setTimeout(() => r(null), fristMs); })]);
+  } catch { return; } finally { if (uhr) clearTimeout(uhr); }
   if (!wert) return;
   const m = (wert.chats || []).find((x) => x && x.id === id);
   if (!m || !m.zurueckgenommen) throw new Error(CHAT_ZURUECKNEHMEN_NICHT_GEHALTEN);

@@ -46,3 +46,5 @@ seul au serveur (20261027035900, 20261027040100). « Déjà retiré » se vérif
 code est celui du 13.11. Banc : `src/__tests__/m8-nuit-1121/ks-chat-zuruecknehmen-relit-pglite.test.js` (PGlite,
 toutes les migrations). Limite : la saisie refusée du Mitarbeiter reste dans la file d'attente de son poste (elle
 repart au démarrage et retombe) ; le remède est au serveur (droit de marquer son message), lot séparé.
+La relecture est bornée à 4 s (`CHAT_ZURUECKNEHMEN_LESE_FRIST_MS`) : muette ou tombée, la porte d'avant — le geste ne
+pend pas. Banc : `src/__tests__/m8-nuit-1121/ks-chat-zuruecknehmen-relit-borne.test.js`.
