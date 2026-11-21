@@ -13,7 +13,7 @@
 | 9 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | app (1 ligne, PDF) | rendu ; train d'app |
 | 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 @abcf6c72cf (arbre 77c415c071f5) | app, touche Lohn (maPlanbar) | rendu (ig69) ; revue CTRL + OUI M3 demandés ; SEUL ; clé « ein » |
 | 11 | css-m-treffpunkt | m8/nuit-css-m-treffpunkt-1121 @c9d58db8eb | CSS 1 ligne (maPlanFein.js) | rendu ; train d'app |
-| 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @ce2bd3c01a (arbre a48ea5ac7c2b) | app (projekte/repository.js 2+/2−) | clé projekte:nachtrag_glocken_1121 AUS exigée (CTRL 6soo) ; hors N1 |
+| 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @5185425134 (arbre 7d6ad936db00) | app (projekte/repository.js 2+/2−), clé projekte:nachtrag_glocken_1121 AUS | clé posée (3gjs), témoin AUS + kontrollen 21/21 ; train N2 ; R9 au staging |
 | 13 | css-d-plan-ist-gold (train App.jsx 13+14 ACCEPTÉ CTRL 04lj) | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | app, App.jsx 1+/1− l.11774 (couleur) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | app, App.jsx 1+/1− l.20167 + repository.js | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
 | 15 | DURCH-1 constat sur position périmée | m8/nuit-conf2-rouges-1121 @d3ebb8649e (banc rouge seul) | app, PAIE | décidé : APRÈS CONF2-1, SEUL, OUI M3 ; mesure anwesen/ist/psaq d'abord |
