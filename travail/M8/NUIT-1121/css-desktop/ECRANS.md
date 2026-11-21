@@ -27,7 +27,8 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | css-d-ma-angeheftet (relève 2) | app Mitarbeiter › Team › Sakra-Kanal (sombre) | barre « Angeheftet » 1,93:1 | m8/nuit-css-d-ma-angeheftet-1121 (6436389171) | 8986bb8c7f (N1) |
 | css-d-akte-probe-hover (relève 2, N2) | Baustellen-Postfach › Akte, « Audit-Probe » survolé (sombre) | libellé invisible 1,00:1 | m8/nuit-css-d-akte-probe-hover-1121 (b8e97594bd) | 2fa30c8c64 (N2) |
 | css-d-survol (relève 2, N2) | Wochenplan « Filter » survolé (sombre) ; calendrier Meine Aufgaben survolé (clair) | 1,06:1 ; 1,88:1 | m8/nuit-css-d-survol-1121 (ed7175eb3f) | b8e97594bd |
-| css-d-ckl-wer (relève 2, N2) | Checkliste, trace d'un point coché (sombre) | 2,57:1 | m8/nuit-css-d-ckl-wer-1121 (15cfbc10df) | ed7175eb3f |
+| css-d-ckl-wer (relève 2, N2) | Checkliste, trace d'un point coché (sombre) | 2,57:1 | m8/nuit-css-d-ckl-wer-1121 (9551629c70 ; bancs fiabilisés sous charge) | ed7175eb3f |
+| css-d-lohn-monat-survol (relève 2, N2, OUI M3 8kma) | Lohn-Monat › Lohnkosten für die Statistik, « ‹ › Heute » survolés (clair) | 2,36:1 → 6,7:1 | m8/nuit-css-d-lohn-monat-survol-1121 (a91c332ce5) | 2fa30c8c64 |
 
 ## Écrans
 | écran (vue) | profil | clair | sombre | état |
@@ -63,7 +64,7 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | Recherche globale (« Suche in der ganzen App », résultats) ; Tutorial (« Diese Seite erklären ») | Administrator | sain | sain | sain |
 | RELÈVE 2 — profondeur 60 boutons par vue (ordre du propriétaire : « balayer en profondeur le profil Administrator ») | Administrator (67 vues, 963 mesures) | sain hors lots | sain hors lots | TERMINÉ : aucun défaut neuf ; tout ce qui sort est déjà en lot (relèves 1 et 2) ou en constat. Deux alertes écartées : sélecteur d'émoji flottant au-dessus de la barre de mode du chat d'équipe (feuille flottante) ; Lohn › Klärung, deux boutons qui se touchent sur 4 px de haut (écran Lohn, marginal, non touché) |
 | RELÈVE 2 — 3e niveau (outils/tief3.mjs : bouton → ce qui s'ouvre → chaque bouton sûr de ce qui s'est ouvert ; jamais confirmé) : unbest, bestaetigungen, ln, postfach, durchfuehrung, unterkunft, fzliste, fzzuord, fzprotokoll, fzpostfach, fzwartung, fzereignis, fzfahrten — 262 mesures | Administrator | défauts | défauts | lots akte-probe-hover, ckl-wer ; reste sain ou déjà connu (LNW « Quelle », champs Unterkunft « ruht » estompés exprès) |
-| RELÈVE 2 — état SURVOL (outils/survol.mjs) : 67 vues, 2 863 boutons × 2 thèmes | Administrator | défauts | défauts | lot survol ; Lohn-Monat navigation → DEMANDE M3 (0x5b) ; « Zurück » Kommunikation 4,23:1 marginal |
+| RELÈVE 2 — état SURVOL (outils/survol.mjs) : 67 vues, 2 863 boutons × 2 thèmes | Administrator | défauts | défauts | lot survol ; Lohn-Monat navigation → DEMANDE M3 (0x5b) → OUI 8kma → lot css-d-lohn-monat-survol ; « Zurück » Kommunikation 4,23:1 marginal |
 | RELÈVE 2 — impression (outils/druck.mjs, média print) : 67 vues | Administrator | sain | DÉFAUT DE FAMILLE | imprimer depuis le thème sombre : textes 1,2–2,9:1 sur papier blanc (≈ 578 règles sombres à couleur fixe) — signalé (1uv2), piste beforeprint à décider, non codé |
 
 ## Constats non corrigés

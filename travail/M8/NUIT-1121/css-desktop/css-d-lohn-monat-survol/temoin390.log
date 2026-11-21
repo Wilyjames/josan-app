@@ -1,0 +1,9 @@
+hell    ruhe     sw 390 390 GEOMETRIE IDENTIQUE (6 boîtes) | couleurs rgb(28, 32, 39) rgb(28, 32, 39) rgb(28, 32, 39) → rgb(28, 32, 39) rgb(28, 32, 39) rgb(28, 32, 39)
+hell    survol0  sw 390 390 GEOMETRIE IDENTIQUE (6 boîtes) | couleurs rgb(201, 164, 76) rgb(28, 32, 39) rgb(28, 32, 39) → rgb(111, 89, 38) rgb(28, 32, 39) rgb(28, 32, 39)
+hell    survol1  sw 390 390 GEOMETRIE IDENTIQUE (6 boîtes) | couleurs rgb(28, 32, 39) rgb(201, 164, 76) rgb(28, 32, 39) → rgb(28, 32, 39) rgb(111, 89, 38) rgb(28, 32, 39)
+hell    survol2  sw 390 390 GEOMETRIE IDENTIQUE (6 boîtes) | couleurs rgb(28, 32, 39) rgb(28, 32, 39) rgb(201, 164, 76) → rgb(28, 32, 39) rgb(28, 32, 39) rgb(111, 89, 38)
+dunkel  ruhe     sw 390 390 GEOMETRIE IDENTIQUE (6 boîtes) | couleurs rgb(228, 234, 242) rgb(228, 234, 242) rgb(228, 234, 242) → rgb(228, 234, 242) rgb(228, 234, 242) rgb(228, 234, 242)
+dunkel  survol0  sw 390 390 GEOMETRIE IDENTIQUE (6 boîtes) | couleurs rgb(228, 234, 242) rgb(228, 234, 242) rgb(228, 234, 242) → rgb(228, 234, 242) rgb(228, 234, 242) rgb(228, 234, 242)
+dunkel  survol1  sw 390 390 GEOMETRIE IDENTIQUE (6 boîtes) | couleurs rgb(228, 234, 242) rgb(228, 234, 242) rgb(228, 234, 242) → rgb(228, 234, 242) rgb(228, 234, 242) rgb(228, 234, 242)
+dunkel  survol2  sw 390 390 GEOMETRIE IDENTIQUE (6 boîtes) | couleurs rgb(228, 234, 242) rgb(228, 234, 242) rgb(228, 234, 242) → rgb(228, 234, 242) rgb(228, 234, 242) rgb(228, 234, 242)
+DIFF 0
