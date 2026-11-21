@@ -3901,3 +3901,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - Les montants restent derrière une option --montants-local, réservée au terminal de M6 et jamais copiée.
   - Remarque, non bloquante : entree.json (tous les state, y compris des noms) est écrit en clair dans tmpdir. Il est retiré dans le finally, mais un kill -9 le laisse sur place. Mieux : passer les state par stdin au runner.
   - Les conditions 2 (comptage des abzug), 3 (code 3 = NON) et 4 (staging, même sha deux fois → IDENTIQUE avant tout usage en prod) de M3 sont reprises par CTRL.
+
+- 13:22Z · **f29 ecd44d08d3 (sur a90aad18b4) : CONFORME, banc seul.**
+  - La regex accepte d'autres noms dans l'accolade. Elle exige toujours antwortFehlerMeldung, le module ../bestaetigung/kollisionGehalten.js et une ligne import, donc pas d'affaiblissement.
+  - Il reste à refondre l'étage CONF2-1(b) de la v8 avec ecd44d08d3.
+- 13:22Z · **v8 LAUF-4 2262cdc29b (sur f39b5c1403) : CONFORME.**
+  - 13 artefacts LAUF-4, plus echtzeitKarte.js régénérée : 1 ligne, state:fahrgemeinschaft lu aussi par dateien, einsatzsteuerung, erloeszuordnung et fuhrpark. C'est la sortie du générateur ; la chaîne ECHTZEIT est à 0.
+  - Banc F3 577/578 : le seul rouge est f29, corrigé par ecd44d08d3.
+- n°148 32b666695b :
+  - lot propre = 71e6a5a9a0..32b666695b, soit 12 fichiers : sakraMaId.js neuf, clé ma:sakra_maid_1121 sur === true dans un try/catch ;
+  - clé AUS : gleicherName / istLnZustaendig comme hier ; App.jsx l.19537 corrige la zone morte (me avant déclaration) ;
+  - banc rouge 10/12 sur f32aefadbf ; la suite verte (207 fichiers t36/sakra/ln/maplan/e5/ma2-profil/gate-sweep) tourne encore.
