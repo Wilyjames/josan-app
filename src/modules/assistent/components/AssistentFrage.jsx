@@ -38,8 +38,7 @@ import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
 import AuftragKarte from "./AuftragKarte.jsx";
-import { frageLesbarEinsetzen } from "../frageLesbarStil.js";
-import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, antragArtenAn, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
+import { frageLesbarEinsetzen } from "../frageLesbarStil.js"; import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, antragArtenAn, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
 import HeuteReiter from "./HeuteReiter.jsx";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
@@ -371,8 +370,7 @@ export default function AssistentFrage({
   // G6 (12.11) — banc seulement : la liste brute des leçons ; absente, la requête de la Lage.
   lehren = undefined,
 }) {
-  useInsertionEffect(() => { zieleStilEinsetzen(); }, []);   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
-  useInsertionEffect(() => { frageLesbarEinsetzen(); });   // SMART-FIN-1121 lot 5 : la question se lit dans sa bulle (josan:frage_lesbar_1121, AUS = rien de posé) ; à chaque rendu, car la carte des clés peut arriver après le premier
+  useInsertionEffect(() => { zieleStilEinsetzen(); }, []); useInsertionEffect(() => { frageLesbarEinsetzen(); });   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
   const maModus = maHeuteAn() && istMaHeute({ gross, kontext });   // SMART-JA09 : AUS → false, l'écran d'hier
   const [text, setText] = useState(startText);

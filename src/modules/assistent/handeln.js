@@ -114,11 +114,7 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     } else if (arbzgRegelungAn(t.arbzgSchalter || null)) {   // HOTFIX 13.11 : Arbeitszeitregelung AUS → aucune ligne ArbZG
       pruefungen.push({ art: "arbzg", stand: PRUEFUNG.OFFEN, text: "Arbeitszeitgesetz: hier nicht geprüft (die ArbZG-Tür ist aus)." });
     }
-    if (typeof t.planVorab === "function") {   // SMART-FIN-1121 lot 3 : le refus du plan avant le oui (porte offerte sous josan:plan_vorab_1121)
-      const v = await Promise.resolve().then(() => t.planVorab(a)).catch(() => null);
-      if (v && v.ok === false && v.refus && txt(v.refus.text)) pruefungen.push({ art: "plan", stand: PRUEFUNG.VERWEIGERT, text: txt(v.refus.text) });
-    }
-    if (typeof t[ZWILLING_TUER] === "function") {
+    if (typeof t.planVorab === "function") { const v = await Promise.resolve().then(() => t.planVorab(a)).catch(() => null); if (v && v.ok === false && v.refus && txt(v.refus.text)) pruefungen.push({ art: "plan", stand: PRUEFUNG.VERWEIGERT, text: txt(v.refus.text) }); } if (typeof t[ZWILLING_TUER] === "function") {   // SMART-FIN-1121 lot 3 : le refus du plan avant le oui (porte offerte sous josan:plan_vorab_1121) — sur UNE ligne, les registres de liens comptent les lignes
       const z = await Promise.resolve().then(() => t[ZWILLING_TUER](a)).catch(() => null);
       pruefungen.push(zwillingPruefung(z));
     } else {

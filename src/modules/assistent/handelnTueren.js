@@ -141,15 +141,42 @@ export function zwillingVorschauTuer(ctx = {}) {
 export function mitArbzgTor(tueren, ctx = {}) {
   if (!tueren || typeof tueren !== "object") return tueren;
   const az = arbzgVorschauAn(ctx.schalter);
-  const zw = zwillingVorschauAn(ctx.schalter);
-  const pv = planVorabAn();   // SMART-FIN-1121 lot 3 (josan:plan_vorab_1121, AUS = rien de plus)
+  const zw = zwillingVorschauAn(ctx.schalter); const pv = planVorabAn();   // SMART-FIN-1121 lot 3 (josan:plan_vorab_1121, AUS = rien de plus)
   if (!az && !zw && !pv) return tueren;
   return {
     ...tueren,
     ...(az ? { arbzgVorschau: arbzgVorschauTuer(ctx) } : null),
-    ...(zw ? { zwillingVorschau: zwillingVorschauTuer(ctx) } : null),
-    ...(pv ? { planVorab: planVorabTuer(ctx) } : null),
+    ...(zw ? { zwillingVorschau: zwillingVorschauTuer(ctx) } : null), ...(pv ? { planVorab: planVorabTuer(ctx) } : null),
   };
+}
+
+/**
+ *  ② La porte du Mitarbeiter. AUS (`josan.handeln`) : `{}`. EIN :
+ *  `antragVorbereiten` ouvre le formulaire Urlaub (lecture seule : refus).
+ */
+export function antragTuer(ctx = {}, karte = null) {
+  if (!handelnAn(karte) || !fn(ctx.oeffne)) return {};
+  return {
+    antragVorbereiten: async (args = {}) => {
+      if (wert(ctx.nurLesen, false)) { const e = new Error("Nur lesen: hier wird kein Antrag gestellt."); e.code = "nur_lesen"; throw e; }
+      const art = antragTuerArt(args, karte); if (!art) { const e = new Error("Dieses Formular kenne ich nicht."); e.code = "antrag_art_unbekannt"; throw e; }   // G3
+      ctx.oeffne(art); return { ok: true, geoeffnet: antragArtenAn(karte) ? art : "urlaub", zeit: (args && args.zeit) || null };   // G3 : AUS josan.antrag_arten → au bit près comme avant
+    },
+  };
+}
+
+// ============================================================
+//  G3 · 12.11.2026 — la porte ouvre le formulaire NOMMÉ (liste fermée).
+//  AUS `josan.antrag_arten` : ce qu'elle faisait avant G3 (`args.art || "urlaub"`
+//  passé à l'hôte, `geoeffnet: "urlaub"` rendu).
+//  EIN : urlaub, krank, sonstige ; tout autre nom est refusé (rien n'est ouvert).
+// ============================================================
+export const ANTRAG_TUER_ARTEN = Object.freeze(["urlaub", "krank", "sonstige"]);
+
+export function antragTuerArt(args = {}, karte = null) {
+  if (!antragArtenAn(karte)) return (args && args.art) || "urlaub";
+  const a = String((args && args.art) || "urlaub").trim();
+  return ANTRAG_TUER_ARTEN.includes(a) ? a : null;
 }
 
 // ============================================================
@@ -183,33 +210,4 @@ export function planVorabTuer(ctx = {}) {
     if (!r || r.ok || !r.refus) return null;
     return { ok: false, refus: { code: r.refus.code, text: r.refus.text }, gruende: Array.isArray(r.gruende) ? r.gruende.map((g) => String(g)) : [] };
   };
-}
-
-/**
- *  ② La porte du Mitarbeiter. AUS (`josan.handeln`) : `{}`. EIN :
- *  `antragVorbereiten` ouvre le formulaire Urlaub (lecture seule : refus).
- */
-export function antragTuer(ctx = {}, karte = null) {
-  if (!handelnAn(karte) || !fn(ctx.oeffne)) return {};
-  return {
-    antragVorbereiten: async (args = {}) => {
-      if (wert(ctx.nurLesen, false)) { const e = new Error("Nur lesen: hier wird kein Antrag gestellt."); e.code = "nur_lesen"; throw e; }
-      const art = antragTuerArt(args, karte); if (!art) { const e = new Error("Dieses Formular kenne ich nicht."); e.code = "antrag_art_unbekannt"; throw e; }   // G3
-      ctx.oeffne(art); return { ok: true, geoeffnet: antragArtenAn(karte) ? art : "urlaub", zeit: (args && args.zeit) || null };   // G3 : AUS josan.antrag_arten → au bit près comme avant
-    },
-  };
-}
-
-// ============================================================
-//  G3 · 12.11.2026 — la porte ouvre le formulaire NOMMÉ (liste fermée).
-//  AUS `josan.antrag_arten` : ce qu'elle faisait avant G3 (`args.art || "urlaub"`
-//  passé à l'hôte, `geoeffnet: "urlaub"` rendu).
-//  EIN : urlaub, krank, sonstige ; tout autre nom est refusé (rien n'est ouvert).
-// ============================================================
-export const ANTRAG_TUER_ARTEN = Object.freeze(["urlaub", "krank", "sonstige"]);
-
-export function antragTuerArt(args = {}, karte = null) {
-  if (!antragArtenAn(karte)) return (args && args.art) || "urlaub";
-  const a = String((args && args.art) || "urlaub").trim();
-  return ANTRAG_TUER_ARTEN.includes(a) ? a : null;
 }
