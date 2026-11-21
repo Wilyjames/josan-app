@@ -263,3 +263,4 @@ CORRECTIF n°188 E nom (fuhrpark) — banc-spielen 165/165	m8/nuit-glocke-retrai
 CORRECTIF n°17 390 px sous AN (css-mobile) — 365→336	m8/nuit-r17-ist-monat-390-1121 @068900a8bb
 PILE v8f4 @b0e523d5f0 (+ n°148 6f50, + n°199 borne) — CTRL : n°148 CONFORME, n°199 CONFORME, v8e2 CLOSE	m6/pile-v8f4-1121
 LOT au_fehlt sentinelle pas pendant une lecture (lohn), clé AUS — train suivant	m8/nuit-au-fehlt-lesen-1121 @c6bb66e3e9
+PROD = v8e2 adf5082f8f (M3 b5hk) ; controle-prod : 171 en prod, 8 « oubliées » = branches remplacées (exception demandée à M3)	m6/pile-v8e2-1121
