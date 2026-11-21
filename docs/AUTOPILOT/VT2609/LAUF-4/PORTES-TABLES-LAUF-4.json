@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-21T06:21:23.150Z",
+ "erzeugtAm": "2026-11-21T10:30:37.938Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -16536,6 +16536,7 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:bestaetigung:antwort_ohne_netz",
     "v2:boot_auto_neu_laden",
     "v2:schalter_gemerkt",
     "verlauf:offen"
@@ -16602,6 +16603,13 @@
       "notificationsRepository.sende@src/modules/bestaetigung/repository.js:60",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:bestaetigung:antwort_ohne_netz": {
+     "ecrit": "src/modules/bestaetigung/conf2RejeuTor.js:51",
+     "par": [
+      "src/modules/bestaetigung/conf2RejeuTor.js#ohneNetzMerken@src/modules/bestaetigung/repository.js:374",
+      "src/modules/bestaetigung/conf2RejeuTor.js#schreiben@src/modules/bestaetigung/conf2RejeuTor.js:84"
      ]
     },
     "lokal:v2:boot_auto_neu_laden": {
@@ -17308,6 +17316,7 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:bestaetigung:antwort_ohne_netz",
     "v2:boot_auto_neu_laden",
     "v2:schalter_gemerkt",
     "verlauf:offen"
@@ -17374,6 +17383,13 @@
       "notificationsRepository.sende@src/modules/bestaetigung/repository.js:60",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:bestaetigung:antwort_ohne_netz": {
+     "ecrit": "src/modules/bestaetigung/conf2RejeuTor.js:51",
+     "par": [
+      "src/modules/bestaetigung/conf2RejeuTor.js#ohneNetzMerken@src/modules/bestaetigung/repository.js:401",
+      "src/modules/bestaetigung/conf2RejeuTor.js#schreiben@src/modules/bestaetigung/conf2RejeuTor.js:84"
      ]
     },
     "lokal:v2:boot_auto_neu_laden": {
