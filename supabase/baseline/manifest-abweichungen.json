@@ -1917,6 +1917,10 @@
       "koerper:lohn_monat_zu_antraege_tag(p text)",
       "trigger:app_state.trg_19z_lohn_monat_antraege",
       "trigger:dokumente_wache_probe.probe_trg_19z_lohn_monat_antraege"
+    ],
+    "20261121051500": [
+      "koerper:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
+      "koerper:fuhrpark_schaden_melden(p_ereignis jsonb)"
     ]
   },
   "jamais": {

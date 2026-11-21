@@ -28,7 +28,7 @@ export const SCHADEN_SCHALTER = "fuhrpark:schaden_jedes_fahrzeug";
 export const SCHADEN_TUER = "fuhrpark_schaden_melden";
 export const SCHADEN_ARTEN = Object.freeze(["panne", "schaden", "unfall"]);
 export const SCHADEN_ART_WORT = Object.freeze({ panne: "Panne", schaden: "Schaden", unfall: "Unfall" });
-export const SCHADEN_MAX_TAGE = 7;
+export const SCHADEN_MAX_TAGE = 7; export const SCHADEN_HANDFAHRT_SCHALTER = "fuhrpark:schaden_handfahrt_zaehlt_1121"; export function schadenHandfahrtAn() { try { return schalterAn(SCHADEN_HANDFAHRT_SCHALTER) === true; } catch { return false; } }   // NUIT 21.11 (n°178, décision 8A) : Schalter neuf, Standard AUS (= hier) — l'appelant ne passe `fahrten` (state:fahrgemeinschaft.fahrten, saisies à la main) que s'il est allumé ; fiche docs/schalter/fuhrpark-schaden-handfahrt-zaehlt-1121.md
 export const SCHADEN_TEXTE = Object.freeze({
   knopf: "Schaden / Unfall melden",
   titel: "Schaden oder Unfall melden",
@@ -46,14 +46,14 @@ export function schadenJedesFahrzeugAn({ an } = {}) {
 }
 
 /** Les ids des véhicules que ce MA a utilisés (attribué, Zuordnung, PV non révoqué, Fahrgemeinschaft). */
-export function genutzteFahrzeuge({ fp = {}, fahrgemeinschaften = [], ma = {} } = {}) {
+export function genutzteFahrzeuge({ fp = {}, fahrgemeinschaften = [], fahrten = [], ma = {} } = {}) {
   const id = clean(ma && ma.id), name = clean(ma && ma.name);
   const ich = (x, n) => (id && clean(x) === id) || (!id && name && clean(n) === name);
   const ids = new Set();
   for (const f of fp.fahrzeuge || []) if (f && ich(f.mitarbeiterId)) ids.add(f.id);
   for (const z of fp.zuordnungen || []) if (z && ich(z.mitarbeiterId, z.mitarbeiterName)) ids.add(z.fahrzeugId);
   for (const p of fp.protokolle || []) if (p && !p.widerrufen && ich(p.maId, p.maName)) ids.add(p.fahrzeugId);
-  for (const g of fahrgemeinschaften || []) {
+  for (const g of [...(fahrgemeinschaften || []), ...(fahrten || [])]) {
     if (!g || !clean(g.fahrzeugId)) continue;
     // NUIT 21.11 : une Fahrgemeinschaft CONFIRMÉE porte fahrer:{maId,name} (fahrerId est la forme d'une Fahrt saisie à la main).
     if (ich(g.fahrerId, g.fahrerName) || (g.fahrer && ich(g.fahrer.maId, g.fahrer.name)) || (g.mitfahrer || []).some((m) => m && ich(m.maId, m.name))) ids.add(g.fahrzeugId);
