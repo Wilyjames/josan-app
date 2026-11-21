@@ -3779,3 +3779,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - AN : seules les Schichten st==="abgelehnt" restent ; sans refus l'entrée part entière ; cloche re-posée seulement pour les Schichten non refusées.
 - Banc rouge sur 8d4195dea7 : 2 échecs / 10 (les 2 cas AN), 8 verts (témoins AUS). Vert sur 338256d4cb : 41 fichiers bestaetig/zurueck/conf2 + banc = 289/289.
 - Conditions : touche src → suite COMPLÈTE après entrée dans une pile (n°7). Clé G3 (Bestätigung) : allumage seul, OUI M3, R9 staging, carte.
+
+- 11:53Z · **VERDICT POSE HN6+7 910f842c21 (build pqi4xmG5) : CONFORME.** T8 (suite-B, NOTE-suiteB-t8) jouée sur b62be1f409 : 1126 verts / 5 sautés, tous dans la liste de référence (av-02/11/16 .rouge, s-paie-02 .rouge, v3f), 0 rouge. b62be → 910f : 0 fichier d'app src ; seulement docs LAUF-4 régénérés, banc hf7 (vérifié), 2 renommages R100 (vérifiés 27/27). Rerun ciblé CTRL sur 910f842c21 : 250 bancs lauf4 → 249 verts, 1 rouge = modelle-im-journal (bruit connu, clone superficiel). Bilan 8 tranches + piège : seuls vrais rouges hf7, heritage ⑤, n340 ⑮, tous corrigés. M6 peut poser ; cmp de bundle après (index attendu de pqi4xmG5).
