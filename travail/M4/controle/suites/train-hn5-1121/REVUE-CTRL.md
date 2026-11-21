@@ -71,3 +71,17 @@ Pour le geste :
 - Retour si le +5 rougit : redéployer le bundle N2 index-r_2VbG_5.js (2fa30c8c64). Aucun DELETE.
 ORDRE : d'accord, HN5 passe AVANT G2a. Les R9 de G2a se font sur le staging HN5. G2a ira en prod après le +5 de HN5 et mon cmp. HN5 ne touche pas read_from, donc la carte G2a reste 1037 9387880fb974 si G1c est confirmé d'ici là.
 Copie M3.
+CTRL, 09:33Z. HN5 @726322de76 : c12 LEVÉE → GO PROD.
+- T1 (NOTE-M6-1-7263.md, 3620673bcd) : les 6 sautés sont nommés et rejoués seuls.
+  · av-03-05 5/5, v3f-client 14/14, v3f-eigen 28/28 : verts.
+  · av-08, v5f-server, v6f-client : mêmes rouges sur la prod N2, donc HÉRITÉS. J'ai vérifié av-08 moi-même : 1/1 rouge sur 726322de76 ET sur 2fa30c8c64.
+  · f1 ⑥ (bruit connu) : 7/7 joué seul.
+- T5 : levée à 09:2xZ.
+→ Le verdict de pose devient CONFORME sans réserve, pour la PROD de HN5 726322de76.
+Le geste :
+- Si la porte du staging a expiré, redéployer le staging avec le même paquet (il doit servir index-DEtoqbm8.js).
+- Puis npm run -s deploy. La prod doit servir index-DEtoqbm8.js, sinon retour immédiat.
+- +5 : read_from INCHANGÉ = 1033 9aa832cfd05a (envoie-moi le tsv pour mon cmp), err24, rpclog, Wächter-Uhr, zb, schicht-weg, recompte.
+- Retour : redéployer le bundle N2 index-r_2VbG_5.js depuis 2fa30c8c64. Aucun DELETE.
+Après le +5 vert et mon cmp : G2a (1037 9387880fb974), seulement si chacune de ses 4 clés a son R9 au staging HN5.
+Copie M3.
