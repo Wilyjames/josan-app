@@ -4283,3 +4283,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:41Z · v8f4 LAUF-4 35bfd77c4f : CONFORME. Parent unique 5d283b09e5, auteur M6, 0 trailer, 16 fichiers, tous sous docs/AUTOPILOT/VT2609/LAUF-4/ (0 hors docs). echtzeitKarte inchangé (--check à 0). Banc lauf4 + gate-sweep + w2 + egress (F3/M6) : 219/219. La suite complète v8f4 suit celle de v8e2.
 
 - 17:44Z · Build CTRL de v8e2 adf5082f8f (wt-zz) : index-SqJnvQ8_.js, référence du cmp. Alerte M8 krxz : une branche fondée sur v8f2 ramène n°256 et lese-reprise par fusion simple. **Règle CTRL** : tout lot recalé sur v8f4 passe merge-base --is-ancestor 787766da52 et a2f1d1f1de, qui doit être FAUX, à l%e1 et à la pose (M3 s27m). G3 : OUI M3 sur les cartes n°114, n°237 et n°238 ; n°184 après R9 ; n°17 après un compte d%homonymes = 0.
+
+- 17:48Z · **v8f4 5d9c35ce5f, 2 étages recalés : CONFORMES.**
+  - **n°188 C fg-retraits b3c4adf754** (étage a2fbd8f248) : PUR, étage = lot (3ae15b483ab4) ; n°256 et lese-reprise ne sont PAS ancêtres.
+    - Clé fahrgemeinschaft:retraits_1121, sur === true dans un try/catch. Clé AUS : aucun retrait et aucun champ écrit (fgEntferntMerken, fgEmpfangWeg et fgRetraitsNachWechsel rendent sans rien faire). Les retraits passent par zieheZurueck (tâche de fond).
+  - **n°234 refus-glocke-msgs 27112c48a2** (étage 5d9c35ce5f) : PUR, = lot (4817b492d189), sans n°256 ni lese-reprise parmi ses ancêtres.
+    - Clé ma:refus_glocke_msgs_1121. Clé AUS : aucune ligne.
+    - App.jsx : 2 lignes remplacées dans le composant MA ; setMsgsSicht (l.19778) et me (l.19580) sont à portée.
+    - Le banc de n°97 (kollision-gehalten-woche) ne reçoit que 4 stubs, aucune assertion retirée.
+  - Bancs sur la tête (gate-sweep, ancres App.jsx de la ligne invalidateQueries bestaetigung, fg-*, refus-glocke, kollision-gehalten) : 119 fichiers, 874/874.
+  - LAUF-4 à refaire sur la tête finale, puis suite complète.
