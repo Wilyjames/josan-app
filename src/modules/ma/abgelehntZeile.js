@@ -7,9 +7,11 @@
 //  `onEntscheidung`) écrivait la Bestätigung mais AUCUNE ligne, même en ligne : la Disposition ne lisait le
 //  refus qu'à la carte.
 //
-//  `abgelehntZeile` est la fonction COMMUNE : la carte l'appelle (même ligne qu'hier, octet pour octet) ; la
-//  cloche l'appelle sous la clé NEUVE `ma:refus_glocke_msgs_1121` ("an" seul allume). Clé éteinte : la cloche
-//  comme hier, aucune ligne.
+//  `abgelehntZeile` est la fonction COMMUNE : elle rend la ligne de la carte, octet pour octet ; la cloche
+//  l'appelle sous la clé NEUVE `ma:refus_glocke_msgs_1121` ("an" seul allume). Clé éteinte : la cloche comme
+//  hier, aucune ligne. MaPlan.jsx garde son expression (fichier figé : j1 nombre de lignes, t36/e1 empreinte du
+//  texte, citations par ligne) ; le banc rougit si l'une des deux s'écarte de l'autre. Faire appeler cette
+//  fonction par MaPlan demande de re-signer l'empreinte t36 — à trancher par son porteur.
 //  Fiche : docs/schalter/ma-refus-glocke-msgs-1121.md. Banc : src/__tests__/m8-nuit-1121/refus-glocke-msgs.test.js.
 // ============================================================
 import { tt } from "../../i18n.js";

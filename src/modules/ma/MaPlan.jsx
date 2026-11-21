@@ -18,7 +18,7 @@ import { DAYS, DAYS_S, dateLabel, dayDate, isoDay, isoWeek, monthKey, monthLabel
 import { PDF_ACCEPT, nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { WARTET_TEXT, rueckmeldung, wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js";
 import { dateiEntfernen, downloadText, prepFile, saveFile } from "../../lib/files.js";
-import { clean, fmtCountdown, fmtH, gleicherName, normTel, slug, uid } from "../../lib/format.js"; import { abgelehntZeile } from "./abgelehntZeile.js";
+import { clean, fmtCountdown, fmtH, gleicherName, normTel, slug, uid } from "../../lib/format.js";
 import { frage } from "../../lib/frage.js";
 import { netMinutes } from "../../lib/lohn.js";
 import { schichtModell } from "../../lib/planNachricht.js";
@@ -280,8 +280,10 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     bstLaufend.current.add(schluessel);
     setBstBusy(true);
     try{await best.antworten(e2,status,grund);
-      if(status==="abgelehnt")   // n°234 (M8 nuit 21.11) : la ligne vient de la fonction commune, la même que pour la cloche — octet pour octet celle d'hier
-        setMsgs(p=>[...(p||[]),abgelehntZeile({maId:me?.id,name,baustelle:e2.baustelle,tag:e2.tag,monday:week.monday,grund})]);
+      if(status==="abgelehnt"){const dd2=dayDate(week.monday,e2.tag);
+        setMsgs(p=>[...(p||[]),{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
+          text:`✕ ABGELEHNT · ${e2.baustelle} · ${tt(DAYS[e2.tag])}${dd2?" "+dateLabel(dd2):""}${grund?": "+grund:""}`,
+          ts:new Date().toISOString(),rd:false,rm:true}]);}
       toast(wartetInSchlange(CONF2_KEY)?tt(WARTET_TEXT):status==="bestaetigt"?tt("Schicht bestätigt ✓")
         :status==="abgelehnt"?tt("Schicht abgelehnt — Einsatzleitung ist informiert")
         :tt("Als unsicher gespeichert"));return true;}   /* F29 (rev-bestaetigung H3) : l appelant sait si la réponse est enregistrée */

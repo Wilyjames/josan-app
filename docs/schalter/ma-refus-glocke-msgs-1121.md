@@ -5,7 +5,7 @@
 Befund : Die Plankarte (MaPlan.jsx, `antworte`) hängt bei einer Absage die Zeile « ✕ ABGELEHNT · <Baustelle> · <Tag> <Datum>: <Grund> » an den Dispo-Faden des Mitarbeiters. Die Absage aus der Glocke (App.jsx, Komponente MA, `onEntscheidung`) schrieb die Bestätigung, aber KEINE Zeile — auch online nicht.
 
 Code : `src/modules/ma/abgelehntZeile.js` (`REFUS_GLOCKE_MSGS_SCHALTER`, `refusGlockeMsgsAn`, `abgelehntZeile` — die GEMEINSAME Funktion).
-- MaPlan.jsx : die Karte schreibt ihre Zeile über `abgelehntZeile` (3+/5−, dieselbe Zeile wie vorher, Byte für Byte — die Bank vergleicht sie mit dem alten Ausdruck).
+- MaPlan.jsx : NICHT angefasst (eingefroren : Zeilenzahl j1, Fingerabdruck t36/e1, Zitate nach Zeilennummer). `abgelehntZeile` gibt dieselbe Zeile Byte für Byte zurück ; die Bank hält den Ausdruck der Karte und die gemeinsame Funktion zusammen. Die Karte auf die Funktion umzustellen verlangt, den Fingerabdruck t36 neu zu unterschreiben — Entscheidung beim Eigentümer.
 - App.jsx : zwei Ersetzungen bestehender Zeilen (Import l.10 ; nach `queryClient.invalidateQueries(["bestaetigung",w.tag])` im `try` von `onEntscheidung`) — 22520 Zeilen wie vorher, keine eingefügt.
 Bank : `src/__tests__/m8-nuit-1121/refus-glocke-msgs.test.js`.
 

@@ -3,8 +3,10 @@
 //  AU FIL LA MÊME LIGNE « ✕ ABGELEHNT » QUE LA CARTE DU PLAN.
 //  La carte (MaPlan.jsx `antworte`) ajoute la ligne au fil Dispo ; la cloche (App.jsx, composant MA,
 //  `onEntscheidung`) écrivait la Bestätigung et AUCUNE ligne. Fonction COMMUNE `abgelehntZeile`
-//  (src/modules/ma/abgelehntZeile.js) : la carte l'appelle (la ligne d'hier, octet pour octet) ; la cloche
-//  l'appelle sous la clé NEUVE `ma:refus_glocke_msgs_1121` ("an" seul allume).
+//  (src/modules/ma/abgelehntZeile.js) : elle reproduit la ligne de la carte octet pour octet, et la cloche
+//  l'appelle sous la clé NEUVE `ma:refus_glocke_msgs_1121` ("an" seul allume). MaPlan.jsx n'est PAS touché :
+//  il est figé (j1 : nombre de lignes ; t36/e1 : empreinte du texte ; citations par ligne dans kontrollen et
+//  mq2) — le banc tient l'expression de la carte et la fonction commune ensemble.
 //  Le composant MA d'App.jsx n'est pas rendable seul : le banc juge la fonction commune, et à la SOURCE les
 //  deux appelants (arguments, place après l'écriture de la Bestätigung, garde de la clé). MONDE INVENTÉ.
 // ============================================================
@@ -42,12 +44,11 @@ describe("NUIT 21.11 · n°234 — le refus par la cloche écrit la ligne « ✕
     expect(l.text.startsWith("✕ ABGELEHNT · B · ")).toBe(true);
   });
 
-  it("À LA SOURCE : la carte du plan (MaPlan) écrit sa ligne par la fonction commune, avec ses arguments d'hier", () => {
+  it("À LA SOURCE : la carte du plan (MaPlan, figée par j1/t36 — nombre de lignes et empreinte) garde l'expression que la fonction commune reproduit", () => {
     const s = quelle("../../modules/ma/MaPlan.jsx");
-    expect(s).toMatch(/import \{ abgelehntZeile \} from "\.\/abgelehntZeile\.js";/);
-    expect(s).toContain('if(status==="abgelehnt")');
-    expect(s).toContain("setMsgs(p=>[...(p||[]),abgelehntZeile({maId:me?.id,name,baustelle:e2.baustelle,tag:e2.tag,monday:week.monday,grund})]);");
-    expect(s, "plus d'expression recopiée dans MaPlan").not.toContain("✕ ABGELEHNT");
+    expect(s, "si l'une change, l'autre doit suivre : ce banc rougit").toContain('text:`✕ ABGELEHNT · ${e2.baustelle} · ${tt(DAYS[e2.tag])}${dd2?" "+dateLabel(dd2):""}${grund?": "+grund:""}`,');
+    expect(s).toContain('setMsgs(p=>[...(p||[]),{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",');
+    expect(s).toContain("ts:new Date().toISOString(),rd:false,rm:true}]);}");
   });
 
   it("À LA SOURCE : la cloche (App.jsx, MA › onEntscheidung) écrit la ligne APRÈS la Bestätigung, pour un refus seulement, sous la clé", () => {
