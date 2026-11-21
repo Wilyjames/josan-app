@@ -28,7 +28,7 @@
 | 24 | css-d-lohn-kontrast | m8/nuit-css-d-lohn-kontrast-1121 @e0677115b1 (arbre 7cfbe8e5d361) | styles.js 2+/2− ; OUI M3 pnrl | SEUL ; LAUF 4 jouée |
 | 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @220c74677a (arbre 1c417a3a8b33) | app (kraftstoff/repository.js 2+/2−) | PGlite tables OK (qvs0) ; proposé pour N1 |
 | 26 | css-glocke-zeit (m + d) | m8/nuit-css-d-glocke-zeit-1121 @ca32891128 (arbre 8815ee102768 ; contient 00b0610178) | styles.js l.2482 | une tête ; SEUL sauf avis CTRL |
-| 27 | ks-chat-zuruecknehmen-knopf | m8/nuit-ks-chat-zuruecknehmen-1121 @dbe2bae231 (arbre 206364aefc01, zkhr : borne 4 s, 50/50) — POSABLE SEUL derrière n°25 (dans N1) | app (kraftstoff JSX), clé kraftstoff:chat_zuruecknehmen_knopf_1121 AUS | LAUF 4 à 0 ; captures au propriétaire 01:59Z ; SEUL |
+| 27 | ks-chat-zuruecknehmen-knopf | m8/nuit-ks-chat-zuruecknehmen-1121 @dbe2bae231 (arbre 206364aefc01, zkhr : borne 4 s, 50/50) — CTRL yp7d CONFORME ; POSE SEULE après N2, clé AUS ; allumage : R9 bouton/refus/cloche + carte | app (kraftstoff JSX), clé kraftstoff:chat_zuruecknehmen_knopf_1121 AUS | LAUF 4 à 0 ; captures au propriétaire 01:59Z ; SEUL |
 | 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 @dcfd6412f6 (arbre 450f5ea91685 ; FINAL, poor) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
 | 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @26cd800231 (arbre 26a6ecb34d70) | app (verwaltung), clé verwaltung:anforderung_erledigt_1121 AUS | prêt (ysr4) ; kontrollen 10/10 ; train N2 |
 | 30 | css-glocke-knopf (m + d) | m8/nuit-css-d-glocke-knopf-1121 @a03f710ace (arbre dfb37e113d1d) | styles.js l.2542 | une tête ; train styles.js demandé à CTRL |
@@ -94,6 +94,7 @@
 | 89 | qm-erklaerung-glocke | m8/nuit-qm-erklaerung-glocke-1121 @c561807847 (arbre c4d45dc56ca0, m2m2) | lib/audit/nichtkonformitaeten.js 3+/3− ; clé qm:erklaerung_glocke_faellt_1121 AUS (retire une cloche) | rouge 2 → vert 19/19 ; DEMANDÉ : sous AUS rendre la promesse d origine telle quelle (pas de .then de plus) ; N2 ; revue CTRL |
 | 90 | css-d-plan-kopie | m8/nuit-css-d-plan-kopie-1121 @2ddc397dee (arbre 4bdac5cde033, 12kw), TÊTE de la pile 26 ← 59 ← 62 ← 65 ← 90 | styles.js 5+/5− (l.14922-14936) ; sans clé | rouge 2 → vert 80/80 ; merge-tree 0 ×10 ; train styles.js |
 | 91 | fuhrpark-abzug-glocke : cloche Lohn « Lohnabzug prüfen » morte après retrait Fuhrpark ; gestes qui attendent leurs cloches (1cdl) | attend OUI M3 (paie) | (a) clé AUS fuhrpark:abzug_glocke_zurueck_1121 ; (b) void sans clé | rien codé |
+| 92 | ks-glocke-wieder (2 cloches Kraftstoff re-sonnent, seit) | à REFAIRE sur 8986bb8c7f (branche neuve) ; @453ce5526b porte n°27 | kraftstoff/repository.js 2+/2− ; sans clé | N2 si refaite à temps, sinon N3 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
