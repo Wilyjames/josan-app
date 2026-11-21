@@ -3754,3 +3754,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:00Z · RELÈVE. n°89 qm voie A CONFORME (8400099010, 8/8, morsure CTRL rouge) ; cartes : seul 1042 eb20ba3ebdd3, ou après G4a 1044 e98cf09d45f7. n°227 : sauvegarde faite (10:56:58Z), on attend --ja. M3 bh9m/kp0n/4fb2/xbgb : réponse écrite.
 
 - 11:00Z · n°227 FAIT en prod (10:57:21Z → 10:57:33Z) : 1698 retirées, deckungsgleich true, exit 0 ; --nachher exit 0, 12 lignes / 2 cases restent (= la vue à blanc) ; sauvegardes hors bus (md5 1f01cf0b… et acc651e5…). g2-g4 CONFORMES, +5 (g5) attendu. HN6+7 : un vrai rouge en T3 (hf7-notfall-tankung-motiv-pflicht:151, banc non mis à jour par tank-kollision-text 6f66198819) → NON en l'état, remède F3 puis nouvelle tête.
+
+- 11:02Z · HN6+7 3314e4cae4 : v10.loi, w2, lauf4 ×12 et gate-sweep seuls → 225/225 (condition WORTLAUT tenue). Les rouges de charge sont verts seuls. Notes au bus : T1, T2, piège, T3, T6, T7. Reste : le remède hf7 (F3), puis T4, T5, T8.
