@@ -1,0 +1,16 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, locale: "de-DE", timezoneId: "Europe/Berlin", serviceWorkers: "block" });
+const page = await ctx.newPage(); const req = [];
+await page.route("**/*", (r) => { const q = r.request(), u = new URL(q.url()); if (q.method() !== "GET" || !/^\/(src|node_modules|@|assets)/.test(u.pathname)) req.push(q.method() + " " + u.host + u.pathname.slice(0, 60)); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); return r.abort(); });
+page.on("websocket", (w) => req.push("WS " + w.url().slice(0, 80)));
+await page.goto("http://127.0.0.1:5199/?dev=dispo&welt=komm", { waitUntil: "domcontentloaded" });
+await page.getByText("Administrator", { exact: true }).first().click({ timeout: 120000 });
+await page.waitForSelector(".side [data-view=postfach]", { state: "attached" }); await page.waitForTimeout(1500);
+console.log("stockage avant:", await page.evaluate(async () => { const dbs = indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name) : []; return JSON.stringify({ ls: Object.keys(localStorage).filter((k) => /akte|dok/i.test(k)), nls: localStorage.length, dbs }); }));
+await page.evaluate(() => document.querySelector(".side [data-view=postfach]").click()); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector("[data-anker='bau-postfach.checkliste']").click()); await page.waitForTimeout(4000);
+console.log("akte:", await page.evaluate(() => { const c = document.querySelector(".ckl"); return c ? c.innerText.replace(/\s+/g, " ").slice(78, 120) : "-"; }));
+console.log("stockage après:", await page.evaluate(() => JSON.stringify(Object.keys(localStorage).filter((k) => /akte|dok/i.test(k)).map((k) => k + "=" + localStorage.getItem(k).slice(0, 160)))));
+console.log([...new Set(req)].slice(0, 25).join("\n"));
+await b.close();
