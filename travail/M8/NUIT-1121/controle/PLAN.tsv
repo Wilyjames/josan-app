@@ -252,3 +252,6 @@ RECALAGE n°54 qr-uebernahme sur v8f4 (fuhrpark) ; migration 030000 sans clé (�
 RECALAGE n°229a ersatzkette sur v8f4 (css-desktop)	m8/nuit-ersatzkette-course-v8f4-1121 @9ba5934053
 RECALAGE n°199+200+278 gehalten sur v8f4 (planung) — paie M3	m8/nuit-gehalten-woche-glocke-v8f4-1121 @7a34d4b340
 RECALAGE retrait uk212+803f sur v8f4 (projektierung + report F3)	m8/nuit-retrait-attend-envoi-v8f4-1121 @0298197b5c
+PILE v8f4 @c402e8e0cb : 4 recalages empilés (n°54, n°229a, n°199/200/278, uk212), patch-id = lots, n°256 absent, bornes tenues	m6/pile-v8f4-1121
+CORRECTIF n°188 E nom de propriété (CTRL xswi, banc-spielen) → fuhrpark, base c402e8e0cb	m8/nuit-glocke-retrait-file-nom-1121 (à venir)
+CORRECTIF CSS n°17 monat_ist 390 px sous AN (M6 bj3n) → css-mobile, base c402e8e0cb	m8/nuit-r17-ist-monat-390-1121 (à venir)
