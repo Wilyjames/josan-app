@@ -29,9 +29,14 @@
 | 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @ed1a805f02 (arbre 5cf768b73598) | app (kraftstoff/repository.js 2+/2−) | PGlite tables demandé ; train d'app avec n°21 |
 | 26 | css-m-glocke-zeit | m8/nuit-css-m-glocke-zeit-1121 @00b0610178 (+ tête empilée css-d à venir) | styles.js l.2482 | attend la tête empilée ; SEUL sauf avis CTRL |
 | 27 | ks-chat-zuruecknehmen-knopf | à venir | app (TransaktionsChat, TankBlattFil), clé neuve kraftstoff:chat_zuruecknehmen_knopf_1121 AUS | OUI pour coder ; captures au propriétaire ; SEUL ; garde serveur = lot séparé |
+| 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 @78f3789d79 (arbre 9c5235a4277a) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
+| 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @2a4b6e9469 (arbre 9e4305dba081) | app (verwaltung) | clé verwaltung:anforderung_erledigt_1121 AUS demandée ; train d'app |
+| 30 | css-m-glocke-knopf | m8/nuit-css-m-glocke-knopf-1121 @9228c91d55 (+ tête empilée css-d à venir) | styles.js l.2542 | attend la tête empilée ; SEUL sauf avis CTRL |
 | T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
 
 APRÈS (pas cette nuit) : netz:app_config_wache — en dernier, SEULE, après 4 passes de staging (34ce).
 MESURE (egyd) : novembre anwesen/ist/psaq = 0 hors position.
+
+RÈGLE D'INTERRUPTEUR (M6, 01:13Z) : retire/cache/ferme ce que voit le travailleur, ou change une écriture → clé neuve AUS <module>:<sujet>_1121, allumée à la pose ; texte/format/contraste/re-sonner → pas de clé.
