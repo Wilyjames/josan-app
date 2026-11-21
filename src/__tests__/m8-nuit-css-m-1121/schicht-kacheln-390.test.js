@@ -76,11 +76,11 @@ describe("css-m-schicht-kacheln · SAP-Nr. und Share-ID sind im Schichtblatt gan
     }, 240000);
   }
 
-  it("témoin 1280 px : le panneau garde trois tuiles par rang (mise en page du grand écran inchangée)", async () => {
+  it("témoin 1280 px : deux colonnes comme au téléphone, aucun numéro coupé (n°225, M6 atju : la règle vaut à toutes largeurs)", async () => {
     const { ctx, page } = await blatt(1280, false);
     const m = await messe(page);
     expect(m.kacheln.length).toBe(3);
-    expect(m.spalten, "trois colonnes").toBe(3);
+    expect(m.spalten, "deux colonnes").toBe(2); expect(m.kacheln.filter((k) => k.abgeschnitten), "aucun numéro coupé").toEqual([]);
     await ctx.close();
   }, 240000);
 });
