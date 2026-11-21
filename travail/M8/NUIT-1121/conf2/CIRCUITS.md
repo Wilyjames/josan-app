@@ -1,4 +1,4 @@
-# M8.conf2 — circuits (nuit 21.11) — mis à jour 2026-11-21T06:10:41Z
+# M8.conf2 — circuits (nuit 21.11) — mis à jour 2026-11-21T06:23:02Z
 
 | module | circuit | état |
 |---|---|---|
@@ -16,6 +16,6 @@
 | durchfuehrung | Constat sur une position renumérotée (n°15 DURCH-1) | défaut → lot m8/nuit-durch-1-1121 @e195a4b21d, clé durchfuehrung:plan_tor_1121 AUS, EMPILÉ sur CONF2-1 + N2, RENDU (attend OUI M3 sur la tête) |
 | durchfuehrung | Le constat attend ses cloches (n°64) | défaut → même branche, commit e195a4b21d, sans clé |
 | durchfuehrung | Constat depuis la Zeiterfassung / istSchritte (pas d'empreinte) | non corrigé : passe comme sous AUS (réserve du lot) |
-| bestaetigung | CONF2-1 (b) : 2e réponse hors ligne gardée, non notée | défaut PROUVÉ, banc rouge m8/nuit-conf2-1b-1121 @b08faedc90 ; proposition envoyée (5lfh), attend le mot de F3 |
+| bestaetigung | CONF2-1 (b) : 2e réponse hors ligne gardée, non notée | défaut → lot m8/nuit-conf2-1b-1121 @bc94fc0be0, même clé bestaetigung:plan_tor_1121, EMPILÉ sur kollision-glocke, RENDU (attend OUI M3) |
 | bestaetigung → einsatzsteuerung | CONF2-3 : retiré puis remis, la confirmation revit sans nouvel envoi (n°18) | défaut → lot m8/nuit-conf2-3-1121 @579114fa06, clé einsatzsteuerung:entfernt_wieder_senden_1121 AUS, RENDU (attend OUI M3) |
 | anwesen | ANWESEN-1 garde présence = occupant (n°19) ; mesure Sakra n°19b | pas encore lu (relève 4, point 4 ; DEMANDE 7esy) |
