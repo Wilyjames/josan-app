@@ -1716,7 +1716,7 @@ const kv = {
     // La cloche au DEMANDEUR : c'est sa demande qui repart. Id déterministe —
     // une seconde réouverture remplace l'annonce, elle ne la double pas.
     await melde({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_revision", prioritaet: "wichtig",
-      id: "ks-anfrage-revision:" + anfrageId,
+      id: "ks-anfrage-revision:" + anfrageId, seit: jetzt,   // NUIT 21.11 : l'instant de l'acte — une seconde réouverture au même motif re-sonne
       titel: "Deine Kraftstoff-Anfrage wird erneut geprüft",
       text: `${clean(grund)}`, ziel: { tab: "antr", bereich: "kraftstoff" } });
     return neu;
