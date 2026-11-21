@@ -45,14 +45,14 @@ import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnu
 
 /** Ce qui reste à faire en LN pour CE salarié — le même compte que la
  *  bilan de son écran Anträge (lnOffenFuerMa). `null` tant que rien n'est lu. */
-export function useMaLnOffen({ data, name, antraege = null } = {}) {
+export function useMaLnOffen({ data, name, antraege = null, maId = "" } = {}) {   // n°148 : maId
   // E5 4b : LA même lecture de state:ln que useSakraLn (même clé, même cache).
   const q = useQuery({
     queryKey: ["ln", "state"],
     queryFn: () => lnRepository.list(),
   });
   return useMemo(() => (data && Array.isArray(data.weeks)
-    ? lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege }) : null), [data, name, antraege, q.data]);
+    ? lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege, maId }) : null), [data, name, antraege, q.data, maId]);
 }
 
 export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
