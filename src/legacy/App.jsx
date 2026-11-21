@@ -19636,7 +19636,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
   const maWelt=useMemo(()=>weltFuerKoordination({
     jetzt:new Date().toISOString(),
     nichtErhaltenGemeldet:materialNichtErhaltenQuelle(maMat.nichtErhalten,maMat.bewegungen,{inventar:maMat.inventar,now:new Date()}),
-  }),[maMat.nichtErhalten,maMat.bewegungen,maMat.inventar]);
+  }),[maMat.nichtErhalten,maMat.bewegungen,maMat.inventar,Math.floor(Date.now()/60000)]);   // NUIT 21.11 : le tic minute de la Mappe (comme maMinute plus bas) — une sortie « geplant für » devient due sans que les données bougent
   // 01.10.2026 · S4 (§5) — LA DEMANDE DU PLAN, RANGÉE PAR KASTEN. Source
   // UNIQUE (F1) : `postfachMaterial` puis `planBedarf`. Rien n'est recompté.
   // `null` tant que le magasin n'a pas répondu.
