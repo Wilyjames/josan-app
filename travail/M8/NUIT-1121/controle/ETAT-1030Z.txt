@@ -1,0 +1,100 @@
+CONTRÔLE M8 · prod = 726322de76 · 2026-11-21T10:31:05Z
+branches de la nuit : 179 · en prod : 96 · exceptées par écrit : 6 · HORS PROD : 77 (dont OUBLIÉES, dans aucune tête du plan : 2)
+
+  OUBLIÉ    m8/nuit-n34-lohnkosten-banc-1121 @9b3cc6a9bc (bancs / docs seuls) — dans AUCUNE tête du plan
+  OUBLIÉ    m8/nuit-pose-beleg-verlust-1121 @23437c7f83 (app, 4 fichier(s)) — dans AUCUNE tête du plan
+
+  HORS PROD m8/nuit-antrag-zurueckziehen-1121 @340ea42cd5 (app, 2 fichier(s)) · PRÉVU dans LOT n°151 (OUI M3 CODER yh6f/2hfe)
+  HORS PROD m8/nuit-antwort-glocke-1121 @9076fd5829 (app, 2 fichier(s)) · PRÉVU dans PILE SEULS M6 a946 · n°52 antwort-glocke (après CONF2-1)
+  HORS PROD m8/nuit-anwesen-1-1121 @e8ba9b34de (app, 6 fichier(s)) · PRÉVU dans PILE SEULS M6 d7pk · n°19 anwesen-1 (sur CONF2-1)
+  HORS PROD m8/nuit-befund-eine-glocke-1121 @4385ec33b2 (bancs / docs seuls) · PRÉVU dans LOT n°240 (M6 atju / OUI M3)
+  HORS PROD m8/nuit-befund-glocke-ziel-1121 @1d146ed0ce (app, 2 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-beleg-verlust-warnung-1121 @452b95db2c (app, 2 fichier(s)) · PRÉVU dans LOT n°190 · beleg-verlust-warnung (fuhrpark, clé AUS)
+  HORS PROD m8/nuit-buero-fehlertext-1121 @2aea02ab51 (app, 2 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-chat-ruecknahme-tabellen-pglite-1121 @7f138af87c (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-checkin-korrektur-glocke-1121 @47c5f81b95 (app, 2 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-conf-v1-mesure-1121 @cd8e197846 (app, 10 fichier(s)) · PRÉVU dans PILE SEULS · banc conf-v1-mesure (empilé sur la pile Kollision/CONF2-1, NE PEUT PAS aller en HN7 — M6 à confirmer)
+  HORS PROD m8/nuit-conf2-1-1121 @16cf0618bd (app, 5 fichier(s)) · PRÉVU dans PILE SEULS M6 a946 · CONF2-1
+  HORS PROD m8/nuit-conf2-1b-1121 @bc94fc0be0 (app, 9 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 7 CONF2-1 (b)
+  HORS PROD m8/nuit-conf2-3-1121 @579114fa06 (app, 8 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 7 conf2-3 (sur CONF2-1)
+  HORS PROD m8/nuit-css-d-206-nummer-1121 @4d7ca9d6d1 (app, 28 fichier(s)) · PRÉVU dans LOT n°300 css-d-206-nummer (sur n67, OUI M3 xcf4)
+  HORS PROD m8/nuit-css-d-akte-probe-hover-1121 @b8e97594bd (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-css-d-ckl-wer-1121 @9551629c70 (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-css-d-lohn-kontrast-1121 @e0677115b1 (app, 1 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 1 css-d-lohn-kontrast (n°24, EN TÊTE)
+  HORS PROD m8/nuit-css-d-lohn-monat-survol-1121 @a91c332ce5 (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-css-d-survol-1121 @ed7175eb3f (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-datum-iso-reste-1121 @0ce8b39cce (app, 2 fichier(s)) · PRÉVU dans LOT n°242 (M6 atju / OUI M3)
+  HORS PROD m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-dispofaden-gelesen-tabellen-pglite-1121 @611a0da58d (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-druck-hell-1121 @f85ab18528 (app, 28 fichier(s)) · PRÉVU dans LOT n°299 druck-hell (sur n67, OUI M3 xcf4)
+  HORS PROD m8/nuit-durch-1-1121 @e195a4b21d (app, 8 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 7 durch-1 (sur CONF2-1)
+  HORS PROD m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (app, 1 fichier(s)) · PRÉVU dans PILE SEULS M6 d7pk · e18_01 garde-geber, migration 20261121070000, PRIORITÉ (défaut vivant)
+  HORS PROD m8/nuit-eslint-reste-1121 @c556d5f3e3 (app, 3 fichier(s)) · PRÉVU dans LOT n°163 (M6 atju / OUI M3)
+  HORS PROD m8/nuit-fg-fahrer-abgeloest-glocke-1121 @c65b5babd3 (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-fuelreq-portes-mesure-1121 @0307ae6ee0 (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-fz-abzug-glocke-1121 @4fbd3d36d5 (app, 1 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 4 fz-abzug-glocke (n°91)
+  HORS PROD m8/nuit-gehalten-chatzeile-1121 @4c6991ecae (app, 10 fichier(s)) · PRÉVU dans PILE SEULS M6 d7pk · n°198 gehalten-chatzeile (sur CONF2-1)
+  HORS PROD m8/nuit-gehalten-glocke-erledigt-1121 @c6094b13ae (app, 11 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 7 gehalten-verlauf (contient gehalten-glocke-erledigt)
+  HORS PROD m8/nuit-gehalten-verlauf-1121 @b369bca85c (app, 12 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 7 gehalten-verlauf (contient gehalten-glocke-erledigt)
+  HORS PROD m8/nuit-gehalten-woche-glocke-1121 @a644c0640b (app, 12 fichier(s)) · PRÉVU dans PILE SEULS M6 d7pk · gehalten-woche-glocke (clé AUS, sur CONF2-1)
+  HORS PROD m8/nuit-homonym-rest-1121 @a6a43ffa3a (app, 12 fichier(s)) · PRÉVU dans LOT n°139 (OUI M3 CODER yh6f/2hfe)
+  HORS PROD m8/nuit-hotfix-n6-1121 @e88a0cad63 (app, 23 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-hotfix-n67-1121 @3314e4cae4 (app, 27 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-ist-abweichung-glocke-1121 @40f4d2765c (app, 2 fichier(s)) · PRÉVU dans LOT n°140 (OUI M3 CODER yh6f/2hfe)
+  HORS PROD m8/nuit-ist-durchfuehrung-schreiben-1121 @17a0fb4c35 (app, 2 fichier(s)) · PRÉVU dans LOT n°184 (OUI M3 CODER yh6f/2hfe)
+  HORS PROD m8/nuit-kollision-gehalten-1121 @b9467df000 (app, 3 fichier(s)) · PRÉVU dans PILE SEULS M6 a946 · n°72+96 puis n°97+98
+  HORS PROD m8/nuit-kollision-gehalten-woche-1121 @621393fd8e (app, 10 fichier(s)) · PRÉVU dans PILE SEULS M6 a946 · n°72+96 puis n°97+98
+  HORS PROD m8/nuit-kollision-glocke-1121 @7d9a848430 (app, 9 fichier(s)) · PRÉVU dans PILE SEULS M6 a946 · n°72+96 puis n°97+98
+  HORS PROD m8/nuit-ks-anfrage-glocke-weg-1121 @28cd6d2e07 (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-ks-anfrage-revision-glocke-1121 @949bb213a3 (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-leiste-fahrten-name-1121 @04434acf22 (app, 1 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-lese-reprise-1121 @a2f1d1f1de (app, 3 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 5 lese-reprise (n°202)
+  HORS PROD m8/nuit-ln-abgelehnt-schliesst-1121 @a0326a2b3f (app, 3 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786 (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-lohnabrechnung-neu-1121 @8c8661879a (app, 5 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 6 lohnabrechnung-neu (après feiertage)
+  HORS PROD m8/nuit-ma-ziel-unterkunft-tabellen-pglite-1121 @c8bc2662d4 (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-maheute-homonym-1121 @59776a94bc (app, 4 fichier(s)) · PRÉVU dans PILE SEULS M6 a946 · n°22 homonym
+  HORS PROD m8/nuit-nachtrag-glocken-tabellen-pglite-1121 @8f89202da0 (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-personal-lesefehler-mesure-1121 @16d7e40a25 (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-pose-conf2-1b-1121 @d7fd95c631 (app, 9 fichier(s)) · PRÉVU dans TÊTE DE POSE CONF2-1(b) (FILE n°289) · sur HN5
+  HORS PROD m8/nuit-pose-homonym-1121 @79757d4384 (app, 4 fichier(s)) · PRÉVU dans TÊTE DE POSE n°22 (FILE n°288) · homonym sur HN5
+  HORS PROD m8/nuit-pose-vw17-1121 @1653a228ba (app, 2 fichier(s)) · PRÉVU dans TÊTE DE POSE n°10 (FILE n°287, M6 1gkm §5) · vw17 sur HN5
+  HORS PROD m8/nuit-pruefung-glocke-tabellen-pglite-1121 @5f8d187f64 (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-qr-uebernahme-glocke-1121 @f373461435 (app, 2 fichier(s)) · PRÉVU dans PILE SEULS M6 a946 · migration n°54 + client
+  HORS PROD m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac (bancs / docs seuls) · PRÉVU dans ANCIENS R4 (réécriture OUI M3 ji33, pose une à une R1→R12)
+  HORS PROD m8/nuit-r05-qcm-los-b2-1121 @9f74fc5a75 (bancs / docs seuls) · PRÉVU dans ANCIENS R5 (réécriture OUI M3 ji33, pose une à une R1→R12)
+  HORS PROD m8/nuit-r11-qcm-los-a1-1121 @1fd7551e11 (bancs / docs seuls) · PRÉVU dans ANCIENS R11 (réécriture OUI M3 ji33, pose une à une R1→R12)
+  HORS PROD m8/nuit-rueckgabe-pruefung-tabellen-pglite-1121 @18db2ca57e (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-sakra-anwesen-mesure-1121 @ba967cd769 (app, 5 fichier(s)) · PRÉVU dans PILE SEULS M6 d7pk · n°19b sakra-anwesen, migration 20261121070100
+  HORS PROD m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (app, 2 fichier(s)) · PRÉVU dans PILE SEULS M6 a946 · migration n°5 + client
+  HORS PROD m8/nuit-schaden-handfahrt-1121 @6532d6f7ec (app, 7 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 3 schaden-handfahrt → schaden-monat-zu (après n°5)
+  HORS PROD m8/nuit-schaden-monat-zu-1121 @8c0af790ac (app, 7 fichier(s)) · PRÉVU dans PILE SEULS M6 bvp7 · 3 schaden-handfahrt → schaden-monat-zu (après n°5)
+  HORS PROD m8/nuit-schulung-zuweisung-glocke-1121 @d872e1de3c (app, 2 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-stat-alarm-tabellen-pglite-1121 @f2a2ae66d7 (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-storage-miroir-texte-1121 @4fc24b5237 (app, 23 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-stunden-nach-fiche-1121 @6c2cb6ce4f (app, 7 fichier(s)) · PRÉVU dans PILE SEULS M6 d7pk · n°38 stunden-nach-fiche (seul, hors CONF2-1)
+  HORS PROD m8/nuit-tank-kollision-text-1121 @6f66198819 (app, 4 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-uk-glocke-hintergrund-reste-1121 @c4b129b563 (app, 5 fichier(s)) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-unterlage-erledigt-tabellen-pglite-1121 @cf363502bd (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+  HORS PROD m8/nuit-vw17-lesefehler-inert-1121 @8d0067923d (app, 2 fichier(s)) · PRÉVU dans PILE SEULS M6 a946 · n°10 vw17
+  HORS PROD m8/nuit-wiederhergestellt-tabellen-pglite-1121 @c2b65525d3 (bancs / docs seuls) · PRÉVU dans HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060)
+
+  EXCEPTÉ   m8/nuit-conf2-rouges-1121 @73f2e78aa0 — bancs rouges déjà dans conf2-3 et durch-1 — M3 (2uck)
+  EXCEPTÉ   m8/nuit-css-gefahr-knopf-1121 @14ea7ccfbb — doublon du n°32 (dans N2) — M3 (2uck)
+  EXCEPTÉ   m8/nuit-hotfix-n7-1121 @7798d62a84 — remplacée par m8/nuit-hotfix-n67-1121 (confirmé) — M3 (lppr)
+  EXCEPTÉ   m8/nuit-ks-chat-zuruecknehmen-1121 @43fd773060 — doublon du remède (b) de HN5 0d7d3389d3 (n°27 complément 3, même effet) — M3 (20261121T084834Z-M3-M6-33as)
+DOUBLON du remède b de n°27 déjà dans HN5 (43fd773060) : retiré de HN6+7 — M3 (33as, FILE n°286)
+  EXCEPTÉ   m8/nuit-mitteilung-loeschen-glocke-1121 @482128f816 — écran MsgsView non monté, effet nul — M3 (2uck)
+  EXCEPTÉ   m8/nuit-teamfil-anhang-mesure-1121 @7f26318c60 — constat retiré — M3 (2uck)
+clés de la nuit dans le code servi : 27 · éteintes sans exception : 8
+
+  ÉTEINTE   bestaetigung:erinnern_glocke_1121 (carte : « absente »)
+  ÉTEINTE   fahrgemeinschaft:vorschlag_glocke_weg_1121 (carte : « absente »)
+  ÉTEINTE   kraftstoff:chat_zuruecknehmen_knopf_1121 (carte : « absente »)
+  ÉTEINTE   ln:entfernen_reihenfolge_1121 (carte : « absente »)
+  ÉTEINTE   material:charge_glocke_1121 (carte : « absente »)
+  ÉTEINTE   planung:ersetzt_hinweis_1121 (carte : « absente »)
+  ÉTEINTE   qm:erklaerung_glocke_faellt_1121 (carte : « absente »)
+  ÉTEINTE   zeitbefund:qualifiziert_glocke_1121 (carte : « absente »)
+VERDICT : PAS CLOS — 77 branche(s) hors prod (dont 2 OUBLIÉE(S)), 8 clé(s) éteinte(s).

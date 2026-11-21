@@ -1,0 +1,10 @@
+CONTRÔLE DU PLAN M6 · FILE.md a5e3586286 2026-11-21T11:30:20+01:00 · prod = 726322de76 · 2026-11-21T10:31:09Z
+branches hors prod (hors têtes hotfix) : 81 · ABSENTES de FILE.md : 0 · têtes PÉRIMÉES : 2 · lignes EN PROD fausses : 0 · neuves (< 30 min, pas encore un écart) : 3
+
+  PÉRIMÉE   m8/nuit-fz-abzug-glocke-1121 — tête actuelle 4fbd3d36d5 jamais citée ; la ligne de FILE.md cite : @054a4b51fd @621393fd8e @b6613f61e8 @c3bf6de0f8 
+  PÉRIMÉE   m8/nuit-lohnabrechnung-neu-1121 — tête actuelle 8c8661879a jamais citée ; la ligne de FILE.md cite : 
+
+  NEUVE     m8/nuit-css-d-206-nummer-1121 @4d7ca9d6d1 (poussée il y a 17 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-druck-hell-1121 @f85ab18528 (poussée il y a 12 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-r11-qcm-los-a1-1121 @1fd7551e11 (poussée il y a 24 min : M6 a 30 min pour l'inscrire)
+VERDICT : PLAN À REPRENDRE — 0 absente(s), 2 périmée(s), 0 faux « EN PROD »
