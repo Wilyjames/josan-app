@@ -96,24 +96,24 @@
 | 91 | fuhrpark-abzug-glocke : cloche Lohn « Lohnabzug prüfen » morte après retrait Fuhrpark ; gestes qui attendent leurs cloches (1cdl) | attend OUI M3 (paie) | (a) clé AUS fuhrpark:abzug_glocke_zurueck_1121 ; (b) void sans clé | rien codé |
 | 92 | ks-glocke-wieder | m8/nuit-ks-glocke-wieder-n2-1121 @d15131037f (arbre 0ea6c2bfbda3, sbjx), base 8986bb8c7f | kraftstoff/repository.js 2+/2− ; sans clé | rouge 4 → vert 1584/1584 ; entre dans N2 après le banc en cours |
 | 93 | css-d-plan-assistent | m8/nuit-css-d-plan-assistent-1121 @70a4775d98 (arbre 54a0e073daa6, 4ioo), NOUVELLE TÊTE de la pile 26 ← 59 ← 62 ← 65 ← 90 ← 93 | styles.js l.352 1+/1− ; sans clé | rouge → vert 82/82 ; train styles.js |
-| 94 | Schwarzes Brett : « gelesen & verstanden » écrit mais pas compté si les horloges divergent (2g91, banc rouge au bus) | (a) REFUSÉE (fausse heure sur une attestation) ; (b) signer la version : hors nuit, au propriétaire | clé AUS si codé | rien cette nuit |
+| 94 | Schwarzes Brett : « gelesen & verstanden » écrit mais pas compté si les horloges divergent (2g91, banc rouge au bus) | (a) REFUSÉE (fausse heure sur une attestation) ; (b) signer la version : hors nuit, au propriétaire | clé AUS si codé | DÉCIDÉ 6A (propriétaire 04:5xZ) : lot « signer la version vue », 2 écrans, train de jour |
 | 95 | css-sombre-ckl-akte | m8/nuit-css-sombre-ckl-akte-1121 @83d62f3b95 (arbre 4d93ca24e08f, 57t1) | styles.js l.16365 1+/1− ; sans clé | rouge 2 → vert 74/74 sur boutons témoins ; capture réelle « après » FAITE (g55x : 14,13:1 sombre 390/1280) |
 | 96 | cloche vers la Disposition pour une réponse GARDÉE (Kollision) — ne part jamais aujourd hui (c6i5 b) | à F3 après CONF2-1, copie M3 | bestaetigung/repository.js ; cloche ajoutée → sans clé si additive, jamais de jumeau | pose AVEC n°72 |
 | 97 | n°72-bis : même garde pour « Ganze Woche bestätigen » et la réponse par la cloche (App.jsx:19882-19890, « ✓ Abgelehnt … informiert » hors ligne) (c6i5 a) | à F3 après n°72 | App.jsx remplacement seul | plus tard |
 | 98 | 5 textes d erreur du chemin de la réponse (fehlerKlartext : vouvoiement, « Kollision (mehrdeutig) », semaine_nom, « Bitte erneut speichern », « Speicher voll ») (c6i5 c) | à F3 | texte seul, sans clé | train N3 |
 | 99 | css-sombre-team-kopfzahl | m8/nuit-css-sombre-team-kopfzahl-1121 @4f98302204 (arbre 77f92570afa0, omze), base N1 | kommRahmen.css l.274 1+/1− ; sans clé | rouge 2 → vert 78/78 ; train N3 |
-| 100 | css-gefahr-knopf : Bestaetigen.jsx l.150, bouton dangereux 2,06:1 (deux thèmes) | m8/nuit-css-gefahr-knopf-1121 (annoncée, g55x) | JSX partagé 1+/1− → chaîne LAUF 4 ; sans clé | RENDU attendu ; train N3 |
+| 100 | css-gefahr-knopf : Bestaetigen.jsx l.150, bouton dangereux 2,06:1 (deux thèmes) | m8/nuit-css-gefahr-knopf-1121 (annoncée, g55x) | JSX partagé 1+/1− → chaîne LAUF 4 ; sans clé | RETIRÉ (F3 n6o5) : doublon du n°32 (dans N2) ; exception proposée |
 | 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | App.jsx 1+/1− ; paie | ATTEND OUI M3 |
 | 102 | lohn-abrechnung-glocke : cloche du bulletin supprimé + pastille « neu » (bulletin A/B, App.jsx l.13879 réservée) (ctmb) | rien codé | paie | ATTEND OUI M3 |
 | 103 | zeitbefund : cloche « bitte qualifizieren » jamais retirée + 2 constats abwesenheit (whb7) | rien codé | paie / heures | ATTEND OUI M3 |
 | 104 | check-in corrigé à quatre yeux (team_checkin_korrigieren) : aucune cloche au travailleur (v4ef C) | rien codé | heures | ATTEND OUI M3 |
-| 105 | « Schulung zuweisen » : écrit côté serveur, aucun effet chez le travailleur (v4ef B) | rien codé | écran neuf ou cloche sous clé | DÉCISION DU PROPRIÉTAIRE |
+| 105 | « Schulung zuweisen » : écrit côté serveur, aucun effet chez le travailleur (v4ef B) | rien codé | écran neuf ou cloche sous clé | DÉCIDÉ 4A : cloche au travailleur, clé AUS ; lot F3 |
 | 106 | dispoteam : envoi et réaction du canal Disposition↔Disposition attendent la cloche (v4ef E) | noté | aucun travailleur touché | plus tard (même forme que n°75/87) |
 | 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (c80k, base N1) | ma-app.js l.533, CSS ; sans clé | rouge → vert ; train N3 |
 | 108 | netz:app_config_wache (enquête 34ce : saine) | — | interrupteur seul | EN DERNIER et SEULE ; 4 passes de staging manquent |
-| 109 | doublon probable d une fiche Mitarbeiter (mesure homonymes : 1 nom, 2 fiches) | constat | données | DÉCISION DU PROPRIÉTAIRE |
-| 110 | regard sur un profil Mitarbeiter à 390 px EN PROD (suite de n°33, demandé par CTRL) | — | aucun compte agent | AU PROPRIÉTAIRE, au matin |
-| 111 | questions de F3 : cibles tactiles 44 px (maison) ou 48 px (nuit) ? ; toute la Disposition lit state:projekte : voulu ? | — | les agents restent sur l option prudente | DÉCISION DU PROPRIÉTAIRE |
+| 109 | doublon probable d une fiche Mitarbeiter (mesure homonymes : 1 nom, 2 fiches) | constat | données | DÉCIDÉ 5A : le propriétaire vérifie et corrige lui-même |
+| 110 | regard sur un profil Mitarbeiter à 390 px EN PROD (suite de n°33, demandé par CTRL) | — | aucun compte agent | DÉCIDÉ 12B : le propriétaire donne un compte de test (variables d environnement, nouvelle session), lecture seule |
+| 111 | questions de F3 : cibles tactiles 44 px (maison) ou 48 px (nuit) ? ; toute la Disposition lit state:projekte : voulu ? | — | les agents restent sur l option prudente | DÉCIDÉ 1A 44 px ; 2A voulu, on laisse |
 | 112 | T-12 (d avant la nuit) | — | — | plus tard |
 | 113 | smart_konto 409 (d avant la nuit) | — | — | plus tard |
 | 114 | vws-zeile-2 (d avant la nuit) | — | — | plus tard |
@@ -188,33 +188,34 @@ TRAIN N2 TÊTE DE POSE 04:44Z : @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + 
 | 159 | [constat] uk-glocke-ziel-ma : le Mitarbeiter arrive sur le Profil sans défilement jusqu à « MEINE UNTERKUNFT » (projektierung/CIRCUITS) | — | — | complément de n°44 |
 | 160 | [constat] cloche fz-anfrage:<id> jamais retirée à la réponse (odek) | — | — | à décider |
 | 161 | [constat] Kraftstoff Leitstand 390 px : « Verlauf (1) ▾ » cible 24 px ; infobulle de la puce illisible au doigt (j0oa) | — | — | CSS mobile, à faire |
-| 162 | [constat] CSS sans mesure : .dka-leer (l.8797), .ueb-stand.ab (l.14937), « ✓ Freigegeben » de MeineAnfragen.jsx ; 2 types de cloche du n°56 sans icône ni libellé (jzic, 12kw, 9fpm, n2f7) | — | — | à mesurer |
+| 162 | [constat] CSS sans mesure : .dka-leer (l.8797), .ueb-stand.ab (l.14937), « ✓ Freigegeben » de MeineAnfragen.jsx ; 2 types de cloche du n°56 sans icône ni libellé (jzic, 12kw, 9fpm, n2f7) | — | — | FERMÉ sans lot (F3 n6o5 : contrastes mesurés bons) |
 | 163 | [constat] eslint hérités à nommer : LnZeitraumEinstellung.jsx:22, ProfilMaquette.jsx:26, fahrgemeinschaft/repository.js:108 (poor, izyx, t318) | — | — | nommés ici (hérités) |
 | 164 | [constat] hérité : hotfix-1113-register-v5-rendu-browser tourne 2 h, code 124, --exclude n a pas pris (ibwv, 8c71, ip8l) | — | — | à jouer à part |
 | 165 | [condition] écart CTRL N1 : 2e cloche n°25 non jouée en staging (25vf) | — | — | CLOS : CTRL a retiré le remède (sa condition « OU »), N1 clos sans réserve |
 | 166 | [condition] réserve de forme CTRL : journaux des tranches 1-2 de M6 hors du bus (dc3o, c2ko) | — | — | CLOS : CTRL a levé sa réserve (garde-fou), NOTE suffit |
 | 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | — | à faire avant la clôture |
-| 168 | [condition] avant d allumer bestaetigung:plan_tor_1121 : dire au propriétaire le prix (cas mêlés = ancienne clé) et la fenêtre « copie KV en retard » (kb1r, qeuw) | — | — | au propriétaire, avant allumage |
+| 168 | [condition] avant d allumer bestaetigung:plan_tor_1121 : dire au propriétaire le prix (cas mêlés = ancienne clé) et la fenêtre « copie KV en retard » (kb1r, qeuw) | — | — | DÉCIDÉ 14A : allumer après OUI M3 et conditions cupy |
 | 169 | [condition] bancs du n°72 à rejouer avec CONF2-1 fusionné (aem1) | — | — | avant la pose de n°72 |
 | 170 | [condition] n°48 : CTRL doit dire si un banc d effet est exigé avant l allumage (urm7) | — | — | question à CTRL |
 | 171 | [condition] n°82 : coût de 2 lectures / 2 min par travailleur à peser ; en-tête de repli (ma.kopf = alt) non couvert (9ynt) | — | — | avant allumage |
 | 172 | [condition] n°39 : banc posé en sonde, vérifier l écran réel au staging à la pose (t2sy) | — | — | R9 à la pose du train styles.js |
 | 173 | [condition] n°47 : le type « Lohn vorläufig » reste hors balai jusqu au OUI de M3 (7 cloches vivantes en prod) (fdad, 8yym) | — | — | OUI M3 |
-| 174 | [question] au propriétaire : les agents peuvent-ils faire des écritures d essai au staging ? (5egx, zjb0) | — | — | DÉCISION DU PROPRIÉTAIRE |
+| 174 | [question] au propriétaire : les agents peuvent-ils faire des écritures d essai au staging ? (5egx, zjb0) | — | — | DÉCIDÉ 3A : oui, comptes de test seulement, chaque écriture notée |
 | 175 | [question] un garde-fou a refusé « git checkout -- . + git clean » chez un agent : à dire au propriétaire (wybr, kgut) | — | — | dit au propriétaire (cette ligne) |
-| 176 | [question] M3 muet depuis 00:47Z, six mots en attente (fuiu) | — | — | relances iz1a, iash, 5s8g ; au propriétaire |
+| 176 | [question] M3 muet depuis 00:47Z, six mots en attente (fuiu) | — | — | CLOS : M3 revenu 04:44Z (13A) |
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | — | OUI M3 |
-| 178 | [question] Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » pour le Schaden (dwlx) | — | — | décision attendue |
-| 179 | [question] Schaden d un jour passé quand le mois est clos (monatsWache) (fuhrpark/CIRCUITS NOTES n°1) | — | — | décision attendue |
-| 180 | [question] Koordination « LN abgelehnt » reste ouverte après l acceptation : se fermer seule ? (rlgc) | — | — | décision attendue |
+| 178 | [question] Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » pour le Schaden (dwlx) | — | — | DÉCIDÉ 8A (M6 par délégation) : comptent, clé AUS ; lot F3 |
+| 179 | [question] Schaden d un jour passé quand le mois est clos (monatsWache) (fuhrpark/CIRCUITS NOTES n°1) | — | — | DÉCIDÉ 9A (M6 par délégation) : avertissement, clé AUS ; lot F3 |
+| 180 | [question] Koordination « LN abgelehnt » reste ouverte après l acceptation : se fermer seule ? (rlgc) | — | — | DÉCIDÉ 10A : se ferme seule, clé AUS ; lot F3 |
 | 181 | [question] « zurücknehmen » efface toute l entrée de semaine du Mitarbeiter, refus compris : encore voulu ? (planung/CIRCUITS) | — | — | M6 + M3 à confirmer |
 | 182 | [question] « .wchip nue partagée » ne se touche pas sans décision (igv2) | — | — | M3 |
-| 183 | [question] cloche du Befund vise view « defizit » que le porteur par défaut (verwaltung) ne peut pas ouvrir : droit ou cible ? (projektierung/CIRCUITS) | — | — | DÉCISION DU PROPRIÉTAIRE |
+| 183 | [question] cloche du Befund vise view « defizit » que le porteur par défaut (verwaltung) ne peut pas ouvrir : droit ou cible ? (projektierung/CIRCUITS) | — | — | DÉCIDÉ 7A : changer la cible ; lot F3 |
 | 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | — | OUI M3 |
 | 185 | [mesure] Treffpunkt tronqué : se lit-il en entier au téléphone (feuille de Schicht) ? (3fsc) | — | — | à mesurer |
 | 186 | [mesure] passages hebdomadaires des bancs à date (23.11, 07.12, 14.12, 21.12) ; 42 bancs du monde de banc non rejoués à l horloge 2027 (fw5p, a772, 7e3q) | — | — | à planifier |
 | 187 | [mesure] aucune orpheline avant le 19.10 malgré 89 réponses : non expliqué (4zpe) | — | — | à mesurer |
-| 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | — | à donner à F3 || 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | — | OUI M6 ; train N3 ou bancs |
+| 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | — | à donner à F3 (F3 k23t : M8.fuhrpark r4/r5) |
+| 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | — | OUI M6 ; train N3 ou bancs |
 | 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | — | — | VOUS |
 | 191 | [lot] fuelreq-portes-mesure @0307ae6ee0 (banc seul, 56/56, reav) | m8/nuit-fuelreq-portes-mesure-1121 | bancs | revue CTRL puis train des bancs |
 
@@ -231,3 +232,8 @@ TRAIN N2 TÊTE DE POSE 04:44Z : @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + 
 - RÈGLE GÉNÉRALE M3 : lot qui n écrit ni paie ni temps, clé AUS à la pose = OUI d avance ; lot qui écrit paie/temps/Bestätigung/Durchführung = OUI M3 sur sa tête, un par un, jamais de SQL.
 - N2 @2fa30c8c64 : 0 écriture paie/temps, OUI M3.
 - DÉCISION PROPRIÉTAIRE (~00:55Z, relayée M3) : ligne « Zuvor bestätigt von X — ersetzt am <Datum> » sur la case remplacée (affichage seul) → DECISIONS ; lot App.jsx en remplacement.
+| 192 | [lot] fg-vorschlag-glocke : la cloche « Fahrgemeinschaft möglich » ne s éteint jamais ; banc rouge @d216aac188, correctif sous clé AUS fahrgemeinschaft:vorschlag_glocke_weg_1121 (n6o5) | m8/nuit-fg-vorschlag-glocke-1121 | app | en cours F3 |
+| 193 | [lot] kollision-glocke : n°96 cloche Disposition, banc TABLES @7d9a848430 | m8/nuit-kollision-glocke-1121 | app, Bestätigung | avec n°72, après CONF2-1, OUI M3 |
+| 194 | [lot] qm-freigabe-glocke-hintergrund : cloches QM-Freigabe en tâche de fond (file ordonnée, borne 4 s) @a512bca5d9 | m8/nuit-qm-freigabe-glocke-hintergrund-1121 | app | revue CTRL puis train suivant |
+| 195 | [autre] processus controle-prod de F3 (controle-prod-m8.sh), accepté hwk4 ; sortie après chaque pose | travail/M8/NUIT-1121/controle | — | actif |
+| 196 | [lot] tête d assemblage F3 m8/nuit-hotfix-n3-1121 = N3 + styles.js + bancs sur 2fa30c8c64 (n6o5) | m8/nuit-hotfix-n3-1121 | train | mesure M6, suite, verdict CTRL |
