@@ -6638,8 +6638,8 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
     const k0=spuren[0];
     const namen=new Set();
     for(const z of spuren)for(const d of z.aktiv)(z.b.pers||[]).forEach(p=>{const nm=effektiveZelle(p&&p.perDay&&p.perDay[d]).name;if(nm)namen.add(nm.toLowerCase());});
-    // La couverture des 24 heures, jour par jour, quand la ligne a plusieurs Spuren.
-    const deckung=L.kaesten.length>1?[0,1,2,3,4,5,6].map(d=>({d,befund:tagesDeckung(week,L.kaesten,d)})).filter(x=>x.befund.length):[];
+    // La couverture des 24 heures, jour par jour, SEULEMENT pour une ligne « rund um die Uhr » (hotfix 1121 : même condition que l'étiquette ◷, `rund` plus bas ; deux équipes parallèles ne sont pas une Überlappung).
+    const deckung=(sc=>sc.includes("N")&&sc.length>1)(L.kaesten.map(k=>k.spur).filter(Boolean))?[0,1,2,3,4,5,6].map(d=>({d,befund:tagesDeckung(week,L.kaesten,d)})).filter(x=>x.befund.length):[];
     return{schluessel:L.schluessel,spuren,kopf:k0,
       titel:spuren.map(z=>z.titel).find(Boolean)||"",anr:spuren.map(z=>z.anr).find(Boolean)||"",kunde:spuren.map(z=>z.kunde).find(Boolean)||"",
       schichten:spuren.reduce((n,z)=>n+z.aktiv.length,0),personen:namen.size,
