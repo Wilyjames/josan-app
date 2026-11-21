@@ -3982,3 +3982,22 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   Même règle pour G4c et pour erinnern/qualifiziert (un seed F3 passe par CTRL avant usage). M6 : v8c se pose sans n°148 (FILE 148).
 
 - 14:22Z · R9 entfernen : STOP préventif de M6, CORRECT. L'envoi du plan KW 47 notifierait d'autres personnes (condition 3). J'attends le chemin ou le seed F3, à juger avant usage. Piste CTRL : une KW de test vide, avec le seul Kasten du MA test. La version 346 ne peut plus être lue (pas d'historique au staging).
+
+- 14:25Z · **OUTIL cmp-paie-nov v4 81401788c3 : CONFORME** (revue CTRL avant 1er usage).
+  - Banc PGlite 9/9, exit 0 ; cas couverts :
+    - ① même sha ×2 → IDENTIQUE ;
+    - ② écart de calcul injecté → DIFFÉRENT ;
+    - ③ ni nom ni maId ;
+    - ④ garde lecture seule ;
+    - ⑤ --abzuege sans nom ;
+    - ⑥ erreur → code 3 ;
+    - ⑦ erreur bavarde masquée ;
+    - ⑧ carte par côté (même sha, clé qui change la paie → DIFFÉRENT) ;
+    - ⑨ aucun montant hors --montants-local, entrée par stdin.
+  - Défauts 1 et 2 levés.
+  - **Règles de lancement (M3 e4pv + CTRL)** :
+    - 1er lancement au staging : même sha ×2 avec les mêmes cartes → code 0 ;
+    - contrôle DIFFÉRENT réel, avec une clé de calcul connue AN d'un seul côté ;
+    - au bus, seulement la sortie SANS montants ;
+    - code 3 = NON ; DIFFÉRENT sur une clé « affichage » = STOP et retour à M3.
+  - M6 lance l'outil ; seuls les 2 SELECT gardés touchent la base.
