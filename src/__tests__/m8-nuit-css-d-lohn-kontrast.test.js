@@ -41,9 +41,16 @@ describe("M8 nuit · ① Abzüge, thème sombre : la pastille ambre garde son en
     expect(quelle).toContain('className="kf-chip amber" style={{ color: AMBER_LESBAR }}');
     expect(ratio(hex(AMBER_LESBAR), hex(grund))).toBeLessThan(SEUIL);
   });
+  it("la feuille ne force pas la cascade pour cela (aucun !important sur cette règle)", () => {
+    expect(regel).not.toMatch(/!important/);
+  });
   it("l'encre qui gagne en sombre lit ≥ 4,5:1 sur le fond de la pastille", () => {
     expect(regel, "la règle sombre de .kf-chip.amber").toBeTruthy();
-    const gagne = /!important/.test(regel) ? regel.replace(/\s*!important/, "") : AMBER_LESBAR;   // une encre en ligne bat une règle sans !important
+    // Une encre posée en ligne bat `color` d'une règle sans !important ; le plafond de la feuille (99 !important,
+    // p2.phasec-premium) interdit d'en ajouter un. `-webkit-text-fill-color`, que l'écran ne pose pas en ligne,
+    // peint le texte à la place de `color` : c'est elle qui gagne quand la règle sombre la porte.
+    const fuell = aufloesen(wert(css, "[data-theme=dark] .kf-chip.amber", "-webkit-text-fill-color"), T.dunkel);   // un jeton de la feuille (plafond des couleurs en dur)
+    const gagne = fuell || (/!important/.test(regel) ? regel.replace(/\s*!important/, "") : AMBER_LESBAR);
     expect(ratio(hex(gagne), hex(grund))).toBeGreaterThanOrEqual(SEUIL);
   });
 });

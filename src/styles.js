@@ -7363,7 +7363,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    posent (Belege und Konten, MitAutoRecap, Lohnabzuege) ; qu aucun d eux ne
    la redeclare chez lui. */
 .kf-chip.amber{background:${C.amberSoft};color:${C.amber}}
-[data-theme=dark] .kf-chip.amber{background:#2E2213;color:#D9A05B!important}
+[data-theme=dark] .kf-chip.amber{background:#2E2213;color:#D9A05B;-webkit-text-fill-color:var(--st-warn)}
 /* .kf-hinweis modifiait .kf-abl (la boite ROUGE d un refus) pour dire un
    AVERTISSEMENT qui ne refuse rien — l atelier, le TUEV qui approche.
    Sans regle, l avertissement criait comme une interdiction. Bandeau
