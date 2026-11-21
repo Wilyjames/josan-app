@@ -89,5 +89,7 @@ describe("NUIT 21.11 · Lohnabrechnung B — le bulletin supprimé emporte sa cl
     expect(app.split("\n").length - 1).toBe(22520);
     expect(app).toContain("setLohn(alt=>(Array.isArray(alt)?alt:lohn).filter(x=>x.id!==l.id));await dateiEntfernen(l.fileId);lohnAbrechnungGlockeAus(notificationsRepository,l);};");
     expect(app.split("lohnAbrechnungGlockeAus").length - 1).toBe(2);   // l'import et l'appel
+    const imp = app.split("\n").find((z) => z.includes('import { lohnAbrechnungGlockeAus } from "../modules/lohn/abrechnungGlocke.js";'));
+    expect(imp.indexOf("//") === -1 || imp.indexOf("//") > imp.indexOf("lohnAbrechnungGlockeAus"), "l'import est du CODE, pas la fin d'un commentaire de ligne").toBe(true);
   });
 });
