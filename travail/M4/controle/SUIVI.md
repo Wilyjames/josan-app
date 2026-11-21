@@ -4579,3 +4579,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 23:43Z · **Suite v8g 71d1beb295, T5 : VERT hors charge et hors lanceur** (1142 fichiers, 10011 ✓). ckl-wer-kontrast-1280 est vert seul (2/2), même classement de charge qu'en v8e2. verw-c-sondes est la garde de lanceur réservée à la passe piège. heritage, rollen-inventar et m02 verts. J'attends T1-T4, T6-T8 et le piège.
 - 23:51Z · **Suite v8g 71d1, T3 et T4 : sans rouge réel.** T3 : 1144 fichiers, 10490 ✓ ; seul rouge garde-p015 (lanceur, jugé par le piège, comme en v8e2 et v8f4). T4 : 1146 fichiers, 10353 ✓, 0 rouge. T3, T4 et T5 verts ; restent T1, T2, piège, T6, T7, T8. Les tests sautés partiels de T3 (schalter-vergleich 1, diagnose-register-projektion-lecteurs 1, d6-ohne-person 2) sont à comparer avec les sautés de v8f4 au rendu final : un saut NOUVEAU serait un écart.
 - 23:52Z · Sautés partiels de T3 : **pas nouveaux** (vérifié par CTRL). Les 3 fichiers (lohn-1117/schalter-vergleich, perf-0511/diagnose-register-projektion-lecteurs, zeitbefund/d6-ohne-person) ont un diff de 0 entre 816b et 71d1, et rechteKatalog.js n'est pas touché. Leurs conditions de saut sont fixes (variables d'env, it.skip écrit, catalogue des droits) et étaient déjà notées en v8c. Pas d'écart.
+- 23:52Z · **Suite v8g 71d1, T1, T2 et piège : sans rouge réel.**
+  - T1 : 1141 fichiers, 9784 ✓ ; seul rouge f1-der-knopf ⑥, vert seul (charge, comme sur 91fb et 0a06).
+  - T2 : 0 test rouge ; 2 fichiers refusés hors du lanceur-piège (gardes p015), couverts par le piège.
+  - **Piège : 6/6, 38/38, 0 tentative sortante.**
+  - T1-T5 et piège verts ; restent T6, T7, T8. Les sautés de T1/T2 sont de la même famille qu'en v8c, v8e2 et v8f4 ; je les comparerai à v8f4 au bilan.
