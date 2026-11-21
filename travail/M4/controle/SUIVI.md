@@ -4443,3 +4443,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Delta NOMMÉ _n148-quelle-delta.js, strict (chaque `neu` exactement `anzahl` fois, sinon il lève). Il est lu par 4 bancs de texte (2 lignes chacun : l'import et l'appel), sans assertion retirée.
     - L'extension à 3 bancs au-delà de zahlfeld-reste attend la confirmation écrite de M3. Pour CTRL c'est acceptable : la même ligne est lue par ces bancs, et le delta est strict.
   - M3 h8oi : point commun noté. Ses remarques sur SUIVI-M6 visent le fichier de M6, pas le mien.
+- 19:27Z · **Alignement n°148 f47619c97d : CONFORME.** Bancs CTRL : 173 fichiers (gate-sweep, appelants, ancres App.jsx, les 4 bancs de texte avec le delta, t36, t40, zf-*), 1846 ✓, 0 rouge.
+  - Conditions : la confirmation écrite de M3 pour l'extension du delta ; l'empilage APRÈS la pose de v8f4, avec e1 et ces bancs plus banc-spielen sur la nouvelle tête ; un R9 d'affichage (cas homonyme + cas renommé) avant l'allumage de ma:sakra_maid_1121.
