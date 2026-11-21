@@ -185,3 +185,4 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - CLOS : M8.personal (6 lots, 1 retiré). RECYCLÉ : M8.css-desktop r1 (9 lots).
 - RENDUS de plus (rejoués, transmis) : n°10 vw17 @8d0067923d (empilé sur a4b02be053 ; SEUL après N2, OUI M3) · verlust-glocke @5c6a660abb (n°56 ; M6 exige clé material:verlust_entscheid_glocke_1121 + banc PGlite → M8.material) · bancs-date @a27f221ce9 (train des bancs) · css-d-kraftstoff-datum @224c897f9a (styles.js l.2787, 3064).
 - Règle de lancement : source_revision = identifiant COMPLET (3858760959e708b3daa6d8761531cc833df0a49f), puis vérifier l'état de la session dans la minute.
+- M8.conf2 r2 = session_016ocQJcJf7c5s1zHZZd6Wns (02:21Z, R1 PGlite sur c4988495e1). CONF2-1 @c4988495e1 : clé + R2 + R3 rejoués verts, état transmis à M6.
