@@ -3730,3 +3730,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:15Z · REVUE HN6+7 b62be1f409 : composition CONFORME (30/31 fusions pures ; 392c3d3bf8 = conflit WORTLAUT généré, accepté si v10.loi est vert). Remède matrice : textes seuls. 8 lots neufs CONFORMES. Pile des seuls (99ef24b14e → abc4161f0d → 619f624f96) : e1 CONFORME (pile tenue, pur, diff = lot approuvé). BUILDS CTRL : pqi4xmG5 / CO5duVrL / Dd7vnnwS / BTvljPbd.
 
 - 10:22Z · CMP G2b IDENTIQUE (1041 = G2b) → G1 et G2 complets, référence 1041 39aa201fdfd9. HN6+7 tête finale 3314e4cae4 = b62be1f409 + docs seuls → la revue et le build pqi4xmG5 valent. Pile v2 dcb0bcb166 → 7e11869de4 → cd7b2b8cd9 : pure, 0 src différent de v1 → e1 et les builds d'étage valent.
+
+- 10:29Z · n°227 (retrait des cloches ist-abweichung réglées, ordre propriétaire l.1590) : écriture de masse en prod → conditions d1-d8 envoyées (revue du script, vue à blanc avec chiffres, échantillon, sauvegarde et retour, --erwartet, staging d'abord, un passage puis +5, copie M3). Verdict après d1-d5.
