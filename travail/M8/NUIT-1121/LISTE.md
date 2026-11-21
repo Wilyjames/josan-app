@@ -264,3 +264,16 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - SESSIONS : M8.planung r6 RECYCLÉ → r7 = session_016ocQJabDxikokDrn2TTK4o (n°199, 200, 198, mesure 197) · M8.ma r3 = session_016ocQJcVGqp5BG8bZnAEVFR (n°105, 180, 183) · M8.material r4 réveillé pour le n°212 · M8.personal r2 : n°202, n°203 · M8.conf2 r4 : DURCH-1 + n°64, trou CONF2-1 (b), mesure Sakra / state:anwesen pour M3, CONF2-3, ANWESEN-1 · M8.lohn : check-in (texte LONG, OUI M3), bulletins · M8.fuhrpark r5 : conditions CTRL du n°192, reste du n°188 · M8.css-mobile r3 et M8.projektierung r3 : PÉRIMÈTRE CLOS · M8.css-desktop r2 : balayage Administrator fini.
 - REFUS dit à M6 : R9 sur staging par mes agents (interdit direct du propriétaire, aucun compte de test). Question posée au propriétaire.
 - LIGNES PRISES de plus : App.jsx 409, 16070, 19886, 19888, 19890 ; ma-app.js l.1388 ; qmFreigabe.js l.133, 135 ; statistik/befunde.js l.69, 71 ; unterkunft/repository.js (13 lignes, n°158) ; zeitbefund/repository.js (4 lignes) ; fuhrpark/abzugTuer.js ; RechnungAbgleich.jsx l.311 ; supabase.js l.60 réservée au n°202 ; lib/storage.js l.824 et lib/kvEigen.js l.170 réservées au n°203.
+
+## ÉTAT 08:50Z (mise à jour F3 — la liste n'avait pas bougé depuis 05:37Z : écart reconnu, désormais mise à jour à chaque étape)
+- PROD : N2 2fa30c8c64 depuis 05:04:49Z. Clés allumées en prod : 4/20 (dont verwaltung:anforderung_erledigt_1121 05:34Z, datencenter:unterlage_glocke_erledigt_1121 08:00:54Z).
+- TÊTES (toutes poussées) :
+  · HN3 69022d344d → fondue dans HN5 (voie A, M6).
+  · HN4 3720330fb7 → contenue dans HN5 ; ne pas poser seule (n°206 corrigé par f3c4dbbee5).
+  · HN5 a40ebf91e2 (F3) → tête de pose M6 m6/hn5-fix-1121 : 4aa1f13b7c puis **0d7d3389d3** (remèdes n°27) — suite 8 machines en cours chez M6.
+  · HN6 7734e516b0 → **e88a0cad63** (= + 0d7d3389d3), 21 branches (§ A bvp7).
+  · HN7 **en chaîne** sur e88a0cad63, 9 branches (d7pk + OUI M3 8kma) — RENDU dès le vert ; proposée : poser HN6+HN7 ensemble.
+- SEULS en cours : e18_01 6e89d0ae23 (STAGING posé 08:14:03Z ; PROD attend la confirmation DIRECTE du propriétaire à M6) · têtes de pose sur 0d7d3389d3 lancées : CONF2-1 (b) (M8.conf2), n°22 homonym (M8.planung), n°10 vw17 (M8.personal) · pile des seuls ordonnée par M6 (bvp7 + d7pk) : PLAN.tsv.
+- CONTRÔLES (dossier controle/) : 08:40Z → 0 OUBLIÉE ; FILE.md de M6 : 0 absente, 3 têtes périmées (signalées sbcw).
+- n°27 : compléments ece58e326d, 4af2cdf6b0, 43fd773060 (M6 a choisi la voie (b) pour S149-3 dans 0d7d ; mon (a) coexiste, 45/45).
+- DÉFAUTS ouverts : impression thème sombre (PLUS TARD, M3) ; n°206 numéro coupé à 1280 (constat) ; n°19b Sakra (lot = migration 20261121070100 à venir).
