@@ -3696,3 +3696,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:02Z · RELÈVE. M3 ixey (exception 43fd773060), dro1 (F3 2e déployeur), p5me/4pn3 : réponses écrites. CONDITION : F3 en prod contredit DECISIONS l.1555 (F3 staging seul) → confirmation écrite du propriétaire requise, ou un autre déployeur. HN5 : T5 suite-A = 1 garde (piège), sautés en cours de nommage ; manquent T1 + piège + noms des sautés de T5.
 
 - 09:03Z · Ordre propriétaire l.1586 (plus de questions). TRANCHÉ CTRL : F3 ne fait pas de gestes de clé en prod (l.1555) ; M6 garde les gestes de clé (repli de M3 dans dro1). Choix réversible, qui ne bloque rien.
+
+- 09:05Z · e18_01 CLOS CONFORME (+5 vert à 09:03:29Z). n°180 : code absent de la prod (HN6) → pas de carte avant la pose de HN6+7. G1c posé à 09:03:55Z (carte annoncée = G1c ; cmp au +5). Prochaine : G2a voie B (4 clés, code en prod), R9 par clé exigé ; carte 1037 9387880fb974.
