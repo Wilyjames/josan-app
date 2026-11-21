@@ -1,16 +1,16 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:04 (Berlin). 305 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:04 (Berlin). 308 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 112 |
 | Décidé · lot à faire | 35 |
-| Rendu · prochain train | 5 |
+| Rendu · prochain train | 6 |
 | Trains HN3 · HN4 · HN5 · en tests | 7 |
 | Train styles.js | 0 |
-| Train des bancs | 5 |
-| À poser seul | 33 |
+| Train des bancs | 6 |
+| À poser seul | 34 |
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 0 |
 | Condition avant pose ou allumage | 10 |
@@ -175,7 +175,7 @@ Mis à jour : 21/11 11:04 (Berlin). 305 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (5)
+## Rendu · prochain train (6)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -184,6 +184,7 @@ Mis à jour : 21/11 11:04 (Berlin). 305 sujets. Page : https://claude.ai/artifac
 | 183 | [question] cloche du Befund vise view « defizit » que le porteur par défaut (verwaltung) ne peut pas ouvrir : droit ou cible ? (projektierung/CIRCUITS) | m8/nuit-befund-glocke-ziel-1121 @1d146ed0ce | RENDU, dans HN6 ; tête 1d146ed0ce (complément banc seul F3, kiu5) |
 | 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | m8/nuit-buero-fehlertext-1121 @2aea02ab51 | RENDU (jq6f) ; texte seul, sans clé ; train suivant |
 | 223 | [lot] css-sombre-ln-rechnung : « Einsatzzeitraum lt. Rechnung » lisible en sombre (RechnungAbgleich.jsx l.311) | m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 | RENDU (css-mobile rvdp) ; train suivant |
+| 306 | [lot] druck-hell : imprimer depuis le thème sombre pose le thème clair le temps de l'impression (sichtbarDruck.js) | m8/nuit-druck-hell-1121 @9dde39a3ff | RENDU F3 ; relecture CTRL puis train des seuls (clé AUS ?) à vérifier par CTRL |
 
 ## Trains HN3 · HN4 · HN5 · en tests (7)
 
@@ -197,7 +198,7 @@ Mis à jour : 21/11 11:04 (Berlin). 305 sujets. Page : https://claude.ai/artifac
 | 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | à vérifier : base 726322de76, remède storage-miroir 4fc24b5237 inclus, SANS 43fd773060 ; puis suite entière 8 machines + CTRL |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans la tête HN6+7 (n°293) |
 
-## Train des bancs (5)
+## Train des bancs (6)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -206,8 +207,9 @@ Mis à jour : 21/11 11:04 (Berlin). 305 sujets. Page : https://claude.ai/artifac
 | 220 | [lot] bancs PGlite TABLES des clés G1 (preuve par clé, voie A ; lot accel) : m8/nuit-pruefung-glocke-tabellen-pglite-1121, m8/nuit-wiederhergestellt-tabellen-pglite-1121, puis les 8 autres | m8/nuit-*-tabellen-pglite-1121 (7 branches) | 9/10 poussés : m8/nuit-pruefung-glocke-tabellen-pglite-1121 @5f8d187f64, m8/nuit-wiederhergestellt-tabellen-pglite-1121 @c2b65525d3, m8/nuit-unterlage-erledigt-tabellen-pglite-1121 @cf363502bd (G1a) ; m8/nuit-chat-ruecknahme-tabellen-pglite-1121 @7f138af87c, m8/nuit-dispofaden-gelesen-tabellen-pglite-1121 @611a0da58d, m8/nuit-ma-ziel-unterkunft-tabellen-pglite-1121 @c8bc2662d4 (G1b) ; m8/nuit-nachtrag-glocken-tabellen-pglite-1121 @8f89202da0, m8/nuit-rueckgabe-pruefung-tabellen-pglite-1121 @18db2ca57e (G1c) ; G1a et G1b complets → je rejoue, puis UPDATE carte ; + m8/nuit-stat-alarm-tabellen-pglite-1121 @f2a2ae66d7 (G1c) → 10/10 |
 | 303 | [lot] banc n°34 lohnkosten (paramètre inutilisé retiré, eslint 0) | m8/nuit-n34-lohnkosten-banc-1121 @9b3cc6a9bc | train des bancs |
 | 304 | [lot] R5 (ancien P1 n°29) : bancs qcm-los-b2 rejoués sur la prod — ABSORBÉ derrière les clés de prod (bancs seuls) | m8/nuit-r05-qcm-los-b2-1121 @9f74fc5a75 | train des bancs |
+| 307 | [lot] R11 (ancien n°28) : banc qcm-los-a1 rejoué sur la prod — K0304.11b et A4 ABSORBÉS, A7 tranché à l'inverse (banc seul) | m8/nuit-r11-qcm-los-a1-1121 @9b68a074fb | train des bancs |
 
-## À poser seul (33)
+## À poser seul (34)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -244,6 +246,7 @@ Mis à jour : 21/11 11:04 (Berlin). 305 sujets. Page : https://claude.ai/artifac
 | 279 | [lot] sakra-anwesen-mesure (n°19b, Sakra state:anwesen) | m8/nuit-sakra-anwesen-mesure-1121 @ba967cd769 (migration 20261121070100) | OUI M3 pose (pile des seuls) ; tête sur HN5 réparé |
 | 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | tête 1653a228ba sur 726322 RENDUE (3eoa) ; OUI M3 ; suite entière à lancer (train des seuls empilé, proposé CTRL) |
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | tête 79757d4384 sur 726322 RENDUE (nvuf), OUI M3 (92a1) ; suite entière à lancer |
+| 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | à coder par F3 + banc 403 simulé |
 
 ## Condition avant pose ou allumage (10)
 
@@ -363,7 +366,7 @@ Mis à jour : 21/11 11:04 (Berlin). 305 sujets. Page : https://claude.ai/artifac
 | 280 | [info] lot n180 : MESURE e18_01 scharf en prod et staging → Prüfung « LN abgelehnt » refusée 42501 (d7664f1d34) | — | intégré au n°239 / n°277 |
 | 281 | [info] lot point : POINT F3 07:30Z (kiu5) : 2 oubliées CSS, 1 absente, 2 têtes périmées | — | traité 08:1xZ : n°274-276, n°183, n°204 corrigés |
 | 283 | [constat] impression depuis le thème sombre : 66 vues illisibles (css-desktop 1uv2) | — | M3 : PLUS TARD, lot à part sous clé AUS, pas cette nuit |
-| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | F3 91nx 10:01Z CORRECTION : remesure avec la carte de prod → R1 R2 R3 R8 R9 ABSORBÉS (clés déjà an) ; 21 absorbés ; 8 à remesurer avec la carte (R4 R5 R6 R7 R10 R11 R12, n°34) ; R5 = n°304 ABSORBÉ |
+| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | M3 pijy 10:03Z : ANCIENS-VERDICT-M3.tsv corrigé (n°11 19 15 31 16 ABSORBÉS) ; 7 (n°33 29 4 30 6 28 27) + n°34 : remesure AVEC carte prod avant réécriture ; R5 n°29 → n°304 ABSORBÉ, R11 n°28 → n°307 |
 | 285 | [info] lot controle-plan : contrôles F3/M3 du plan M6 (FILE.md, délais) — M3 ia19 08:12Z, utqj 08:14Z | — | FILE corrigé 08:15Z (n°274-284) ; M3 utqj : M8 ne bâtit pas de 2e HN5, seulement les têtes de pose sur 0d7d3389d3 |
 | 286 | [lot] n°27 complément 3 (remède CTRL voie a, TransaktionsChat.jsx 2+/2−) — fait en DOUBLE avec le remède (b) de M6 0d7d3389d3, que CTRL a accepté (08:13Z) | m8/nuit-ks-chat-zuruecknehmen-1121 @43fd773060 | EXCEPTION M3 (33as, 08:48Z) : doublon du remède (b) déjà dans HN5 → RETIRÉ de HN7 ; inscrit EXCEPTIONS.tsv |
 | 290 | [décision] propriétaire 08:58Z : 2e déployeur = OUI, CLÉS SEULEMENT ; le code reste à une seule personne (M6) | — | TRANCHÉ M3 (fg0y) + CTRL (wvkt) 09:03Z : PAS de 2e déployeur cette nuit (F3 = staging, DECISIONS l.1555) ; M6 garde code + clés ; F3 PRÉPARE les cartes. À revoir avec le propriétaire ce soir |
