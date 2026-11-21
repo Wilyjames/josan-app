@@ -1,0 +1,82 @@
+{
+ "ma": {
+  "lesbar": false,
+  "kv": 0,
+  "zeilen": 0
+ },
+ "material": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "projektmanager": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "statistiker": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "master": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "einsatzleiter": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "teamleiter": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "fuhrpark": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "lohn": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "verwaltung": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "qm": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "lnb": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "kraftstoff": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "unterkunft": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "fahrgemeinschaft": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ },
+ "chefin": {
+  "lesbar": true,
+  "kv": 1,
+  "zeilen": 2
+ }
+}
