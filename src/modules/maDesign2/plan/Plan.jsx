@@ -606,7 +606,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
           {sak && (
             <div className="mx-sd-r">{LEUTE}<span><small>{tt("Sakra")}</small><b>{binSakra ? tt("Du") : <>{sak.name} <Emo z="⭐" /></>}</b></span>
               {!binSakra && m.sakra && m.sakra.tel ? <a className="mx-mini" href={"tel:+" + m.sakra.tel}>{tt("Anrufen")}</a> : null}
-              {!binSakra && k.onChat ? <button className="mx-mini" data-anker="ma-plan-sakra-chat" onClick={() => k.onChat(e, planChatZiel(week, e, sak.name))}>{CHAT_I}{tt("Chat")}</button> : null}</div>
+              {!binSakra && k.onChat && !nurLesen ? <button className="mx-mini" data-anker="ma-plan-sakra-chat" onClick={() => k.onChat(e, planChatZiel(week, e, sak.name))}>{CHAT_I}{tt("Chat")}</button> : null}</div>
           )}
         </div>
         {(m.team || []).length > 0 && (

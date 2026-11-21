@@ -54,7 +54,7 @@ describe("MA-DESIGN-2b · Plan", () => {
   it("Bureau : le cadre suit la sélection (sel = la Schicht ouverte à droite) ; Chat du Sakra seulement si l'hôte le donne", () => {
     const s = lies("../plan/Plan.jsx");
     expect(s).toContain("sel={!!(rechts && rechts.id === e.id)}");
-    expect(s).toMatch(/!binSakra && k\.onChat \?/);
+    expect(s).toMatch(/!binSakra && k\.onChat && !nurLesen \?/);   // n°70 (M8 21.11) : absent aussi sous nurLesen
     const app = quelle();
     expect(app).toContain("lnZeile=null,josanZeile=null,onChat=null}){");
     // MaPlan (ancien panneau, L20005) reçoit onChat, après la ligne LN (onProfil s'intercale depuis r3637 ②, jeton A)
