@@ -77,6 +77,8 @@
 | 72 | state:conf2 : 2e écriture hors ligne dans le même onglet → « Kollision (veraltet) » (garde n°428), geste en erreur, saisie en file (qeuw constat) | à F3 : mesurer l écran du Mitarbeiter (banc seul) | — | pas de lot sans mesure |
 | 73 | material-ausgabe-glocke | m8/nuit-material-ausgabe-glocke-1121 @253207d23b (arbre 5aaf9a81300d, 3a21), EMPILÉ sur n°56 | material/repository.js 2+/2− ; sans clé (cloche qui re-sonne, seit) | rouge 2 → vert 15/15 ; train N2 à la place de n°56 (le contient) ; SCHNAPPSCHUSS à rejouer par la chaîne |
 | 74 | ln entfernen : fichier supprimé AVANT l écriture de la ligne ; sur refus la ligne pointe vers un fichier parti (0ymh constat) | à F3 | chemin d écriture → clé AUS ln:entfernen_reihenfolge_1121 | banc rouge d abord ; empiler sur n°69 |
+| 75 | material-storno-wartet | m8/nuit-material-storno-wartet-1121 @6df7c56841 (arbre e201ce6c00d9, hqn0), EMPILÉ sur n°73 | material/repository.js l.1815 1+/1− (await → void) ; sans clé (un geste n attend pas sa cloche) | rouge 2 → vert 17/17 ; train N2, nouvelle tête de la pile Material (56 ← 73 ← 75) |
+| 76 | Material übernommen du Lager bloquée après Mitnahme QR (E1 ② glocke_senden) — LATENT, 0 ligne en prod (hqn0 B) | différé | voie serveur (migration) plus tard | rien cette nuit |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
