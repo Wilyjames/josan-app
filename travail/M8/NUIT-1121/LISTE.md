@@ -75,3 +75,11 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - Écriture de test en staging pour les agents M8 : non tant qu'il ne l'a pas dit à F3.
 - « Verlust melden » : faut-il une cloche chez le Mitarbeiter quand le bureau tranche sa déclaration de perte ?
 - Lecture des projets : tout compte Disposition peut lire la liste des projets côté serveur ; est-ce voulu ?
+
+## Ajouts 00:50Z
+- LOT RENDU n°11 : `m8/nuit-css-m-chatname-1121` @b26c4f3315 (komm12-ma-premium.css 1+/1−) — M8.css-mobile, rejoué rouge/vert par F3, transmis à M6 (6j6d).
+- DÉFAUT NON CORRIGÉ — CONF2-3 : retiré après confirmation puis remis dans la même case → « bestätigt » sans nouvel envoi. Banc rouge `m8/nuit-conf2-rouges-1121` @73f2e78aa0, rejoué par F3 (EXIT=1). Remède : décision M6 + OUI M3. Transmis (e7l0, 4ff5).
+- SIGNAL MANQUANT (pas un défaut de données) : remplacement d'un confirmé X par Y — rien sur la case ne dit « X hatte bestätigt ». Lot d'affichage proposé, EN ATTENTE de l'ordre de M6 (e7l0).
+- DURCH-1 : décision M6 + M3 = lot séparé après CONF2-1, seul, OUI M3. Mesure rendue (egyd, 8iw1) : anwesen / ist / psaq = 0 hors position en novembre ; 1 cas anwesen semaine 12.10.
+- ENQUÊTE netz:app_config_wache : rendue à M6 (34ce) — saine, à poser en dernier et seule, 4 passes de staging manquent.
+- Reste pour M8.css-desktop : nom d'expéditeur 1,62:1 au-dessus de 599 px (komm12-ma-premium.css:150).
