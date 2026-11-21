@@ -26,7 +26,7 @@ import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { l
 import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
 import { nachweisPruefung, qualisDateiNachgereicht, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js"; import { angeforderteKarten } from "./anforderungKarte.js";
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
-import { frage } from "../../lib/frage.js";
+import { frage } from "../../lib/frage.js"; import { profilGlockenTypen, lohnNeuFuer } from "./lohnNeuMarke.js";   // nuit 21.11 : bulletin A, clé ma:lohn_neu_marke_1121 (AUS)
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
 import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
 import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel, dateLabel } from "../../lib/dates.js";
@@ -222,7 +222,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     let lebt = true;
     getPushStatus().then((s) => { if (lebt) setPush(s); }).catch(() => { if (lebt) setPush("unsupported"); });
     nichtStoerenLesen().then((r) => { if (lebt) setNs(r); }, () => {});
-    Promise.all([notificationsRepository.meldungenVomTyp(["dokument_angefordert", "lohn_verfuegbar"]), typeof notificationsRepository.list === "function" ? Promise.resolve().then(() => notificationsRepository.list({ art: "ma", id: meId })).catch(() => null) : null, sGet(UNTERWEISUNG_QUELLE, null).catch(() => null)])   // REV 1111 P006-F3/F4 : l'état lu vient de SA cloche (list), le type réclamé du catalogue
+    Promise.all([notificationsRepository.meldungenVomTyp(profilGlockenTypen()), typeof notificationsRepository.list === "function" ? Promise.resolve().then(() => notificationsRepository.list({ art: "ma", id: meId })).catch(() => null) : null, sGet(UNTERWEISUNG_QUELLE, null).catch(() => null)])   // REV 1111 P006-F3/F4 : l'état lu vient de SA cloche (list), le type réclamé du catalogue
       .then(([l, eigene, verw]) => { if (lebt) { setGlocken(glockenMitStand(l, eigene, verw, meId)); setVerwMa(verw && typeof verw === "object" ? { verw, eigene: Array.isArray(eigene) ? eigene : [] } : null); } }, () => {});
     return () => { lebt = false; };
   }, [viewAs, meId]);
@@ -516,7 +516,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </svg>
           </span>
           <span className="mx-tx">
-            <b>{monthLabel(l.monat)}{k === 0 && lohnNeu ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
+            <b>{monthLabel(l.monat)}{lohnNeuFuer(glocken, l, k, lohnNeu, me.id) ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
             <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>
           </span>
           {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
