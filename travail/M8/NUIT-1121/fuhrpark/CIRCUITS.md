@@ -24,7 +24,7 @@ Bases : 5e218490a6 (lot 1), puis 3858760959. Interrupteurs : cartes 1121T0003Z d
 | datencenter, diagnose | ce qui touche ces circuits | PAS ENCORE LU |
 | (hors périmètre) | netz:app_config_wache | ENQUÊTE rendue (u5m6) |
 
-Jours UTC / Berlin (relève 2) : dans fuhrpark, kraftstoff, fahrgemeinschaft, geraet, pwa, les 4 seuls  sont du calcul de calendrier ancré à midi UTC — sains ; « aujourd'hui » passe par heuteIso / berlinTag.
+Jours UTC / Berlin (relève 2) : dans fuhrpark, kraftstoff, fahrgemeinschaft, geraet, pwa, les 4 seuls « toISOString().slice(0,10) » sont du calcul de calendrier ancré à midi UTC — sains ; « aujourd'hui » passe par heuteIso / berlinTag.
 
 ## LES 5 CLOCHES À ID FIXE — JUGÉES (famille « réémission identique = reste LUE », kv.sende et glocke_senden)
 | id | où | jugement |
@@ -32,7 +32,7 @@ Jours UTC / Berlin (relève 2) : dans fuhrpark, kraftstoff, fahrgemeinschaft, ge
 | fz-tuev-anfrage:<fz> | kraftstoff/repository.js:497 (Anfrage refusée, TÜV périmé → Fuhrpark) | VOULU, sain : le texte porte le nom du demandeur et la date ; le même homme qui réessaie ne re-sonne pas (pas de spam), un autre homme sonne |
 | ks-pruefung-revision:<beleg> | kraftstoff/repository.js:2270 (« Dein Tankbeleg wird erneut geprüft », texte = le motif seul) | DÉFAUT (rare) : une 2e réouverture de la même Prüfung avec le même motif ne sonne pas chez le travailleur. Remède : un champ de plus (instant de l'acte), comme fz-zuordnung — pas de clé. NON ÉCRIT |
 | ks-tankbeleg-zurueck:<beleg> | kraftstoff/repository.js:1100 (Tankbeleg restauré → Kraftstoff ; texte = montant + motif) | DÉFAUT (très rare) : supprimé puis restauré deux fois avec le même motif. Même remède, même lot que le précédent. NON ÉCRIT |
-| fg-empfang:<fg>:<wer> | fahrgemeinschaft/repository.js:1268 (« Mitfahrer bestätigt » → conducteur) | DÉFAUT (plausible) : le passager dit « ich komme », retire sa Zusage (cloche « Zusage zurückgezogen », autre id), puis redit « ich komme » → cloche identique, reste LUE : le conducteur croit qu'il ne vient pas. Remède : champ de plus (l'heure de la Zusage). NON ÉCRIT. Attention : cloche d'un Mitarbeiter à un collègue, le serveur rédige titre et texte (glocke_kollegen_sachverhalt) ;  vient de l'envoi → le champ de plus doit suffire, à PROUVER en PGlite tables |
+| fg-empfang:<fg>:<wer> | fahrgemeinschaft/repository.js:1268 (« Mitfahrer bestätigt » → conducteur) | DÉFAUT (plausible) : le passager dit « ich komme », retire sa Zusage (cloche « Zusage zurückgezogen », autre id), puis redit « ich komme » → cloche identique, reste LUE : le conducteur croit qu'il ne vient pas. Remède : champ de plus (l'heure de la Zusage). NON ÉCRIT. Attention : cloche d'un Mitarbeiter à un collègue, le serveur rédige titre et texte (glocke_kollegen_sachverhalt) ; « daten » vient de l'envoi → le champ de plus doit suffire, à PROUVER en PGlite tables |
 | fg-ausfall:<fg>:<ma> | fahrgemeinschaft/repository.js:1478, 1769, 1777 (conducteur tombé / Schicht stornée → équipage) | DÉFAUT (plausible) : même FG, le conducteur tombe, est remplacé, retombe → même texte, reste LUE ; fgProblemGlockenIds ne retire pas cet id à la résolution. Remède : champ de plus (instant du problème) ou retrait à la résolution. NON ÉCRIT |
 Lots à écrire par la relève : « fg-glocke-wieder » (fg-empfang + fg-ausfall) et « ks-glocke-wieder » (ks-pruefung-revision + ks-tankbeleg-zurueck) : banc KV rouge, banc PGlite tables rouge (modèle : src/__tests__/m8-nuit-1121/*-tabellen-pglite.test.js des branches fz-zuordnung et ks-chat), correctif d'un champ, aucune ligne déplacée.
 
