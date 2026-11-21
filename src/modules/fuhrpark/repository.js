@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } fr
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-08 (12.11) : interrupteur fuhrpark.fiche_fassung (fin du fichier)
-import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT } from "./schadenMelden.js";   // T02 (12.11)
+import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT, schadenHandfahrtAn } from "./schadenMelden.js";   // T02 (12.11)
 import { aktuellerMaSchreibenAn, aktuellerMaFeld } from "./aktuellerMaSchalter.js";   // 42 FZ-13 (T44)
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
@@ -2085,7 +2085,7 @@ const schadenKv = {
     const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
     if (!fz) throw new Error("Fahrzeug wählen");
     const fg = await sGet("state:fahrgemeinschaften", null);
-    const genutzt = genutzteFahrzeuge({ fp: S, fahrgemeinschaften: (fg && fg.fahrgemeinschaften) || [], ma: { id: maId, name: maName } });
+    const hf = schadenHandfahrtAn() ? await sGet("state:fahrgemeinschaft", null) : null; const genutzt = genutzteFahrzeuge({ fp: S, fahrgemeinschaften: (fg && fg.fahrgemeinschaften) || [], fahrten: (hf && Array.isArray(hf.fahrten) && hf.fahrten) || [], ma: { id: maId, name: maName } });   // NUIT 21.11 (n°178) : sous clé, les Fahrten saisies à la main comptent
     const jetzt = new Date();
     const f = schadenFehler({ art, beschreibung, zeitpunkt, spaetGrund, fahrzeugId, genutzt, jetzt });
     if (f) throw new Error(f);
