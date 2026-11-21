@@ -59,3 +59,4 @@ Suite 21.11 (réécritures et cloches VIVANTES) :
 - Anciens réouverts (11:30Z) : n°113 ABSORBÉ (0924781959, PT409) ; n°115 ABSORBÉ derrière lohn:teamleiter_lesen (AUS, allumage G3) ;
   n°114 vws-zeile-2 @44ebc04d62 (lohn:vws_zeile_eingabe_1121) ; n°112 T-12 @7e08abc873 (assistent:handbuch_deutsch_titel_1121).
 - n°55 suite (12:54Z) : ABSORBÉ — mitarbeiter_entfernt déjà journalisé (verwaltung/repository.js:1263 e313aaff9d ; StammdatenSchirm.jsx:488 d03f5114bd) ; invisible tant que verlauf:ganz=aus. RENDU l11k.
+- n°54 recalé v8f (17:37Z) : @84f1657e98 sur m6/pile-v8f2-1121 @32f7553eb4, migration 20261121030000 md5 363be0ed (non posée).
