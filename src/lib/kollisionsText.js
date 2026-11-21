@@ -83,7 +83,7 @@ const FESTE_SCHLUESSEL = {
   // ligne, document, Fahrgemeinschaft…) sortaient brutes dans la Leiste. Noms
   // pris à l'écran, aucun inventé.
   "state:fuelreq": "Kraftstoff-Anfragen", "state:sonstige_antraege": "Sonstige Anträge", "state:dokumente": "Dokumente",
-  "state:fahrgemeinschaften": "Fahrgemeinschaften", "state:notation": "Bewertungen", "state:ln_postfach": "LN-Postfach",
+  "state:fahrgemeinschaften": "Fahrgemeinschaften", "state:fahrgemeinschaft": "Fahrten", "state:notation": "Bewertungen", "state:ln_postfach": "LN-Postfach",   // NUIT 21.11 : « Fahrten » (onglet de FahrgemeinschaftBereich) — les Fahrten saisies à la main
   "state:koordination": "Koordination",
   "state:msgs": "Nachrichten",
   "state:ln": "Leistungsnachweise",
