@@ -3688,3 +3688,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 08:46Z · HN5 tête 726322de76 (arbre 8be82d912c63) = 0d7d + WORTLAUT docs 2+/2− : OUI. Build DEtoqbm8 valable ; lecteurs WORTLAUT rejoués (verts ; n486 ⑨ = env CTRL) ; les tranches faites sur 0d7d valent pour 726322. G1b posé à 08:45:01Z, carte annoncée = G1b CTRL ; cmp au +5.
 
 - 08:57Z · Tranche 4 CTRL sur 0d7d3389d3 (vaut pour 726322de76) : VERTE. Rouges : modelle (bruit), sc1, t18, tutorial (verts seuls, charge), register-v5 browser (hérité). Sautés nommés par json : v3f-lohn-server (DA, référence). NOTE-CTRL-4-0d7d.md.
+
+- 08:58Z · HN5 suite : T2, T3, T4, T6 (avec 726322), T7, T8 VERTES. c12 rejoué par CTRL pour T6 : av-01 et rouge-s-komm-01 rouges pareil sur la prod N2 → hérités. Manquent : T1, T5, piège.
