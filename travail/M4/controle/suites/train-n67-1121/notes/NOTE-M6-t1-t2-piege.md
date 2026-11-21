@@ -6,3 +6,4 @@ T2 exit 1 :  Test Files 3 failed | 1123 passed | 6 skipped (1132)
 PIÈGE exit 0 : 6 fichiers, 38/38.
 REJOUÉS SEULS sur 3314e4cae4 (wt-skript, --maxWorkers=1) : oeil-sol 3/3, f1-der-knopf 7/7, papierkorb-stufe2 59/59, off-c-01 (T3 suite-A) 6/6 — tous VERTS.
 VRAI ROUGE restant : hf7-notfall-tankung-motiv-pflicht:151 (T3 suite-A), vert sur 726322 → banc à mettre à jour par F3 (xevn).
+SEULS sur 3314e4cae4 (wt-hn5fix, --maxWorkers=2) : v10.loi + w2-datenschicht + 12 bancs lauf4 + gate-sweep → exit 0, 15 fichiers, 225/225 VERTS (condition CTRL d6ee / WORTLAUT tenue).

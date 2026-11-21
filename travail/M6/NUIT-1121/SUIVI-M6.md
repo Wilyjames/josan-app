@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:58 (Berlin). 337 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 12:02 (Berlin). 337 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -237,7 +237,7 @@ Mis à jour : 21/11 11:58 (Berlin). 337 sujets. Page : https://claude.ai/artifac
 | 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @675615e20e (sur 0d7d3389d3) | CTRL b160 : étage 8 CONFORME sous condition (régénération LAUF-4 docs seule par F3, chaîne à 0) ; lot = têtes approuvées à 2 écarts nommés (d7fd95c631 banc compteur 2→1 ; 092c8004ef echtzeitKarte régénéré) ; build vM87Aeah |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | T1 M6 2 rouges sous charge (rejeu seul en cours) ; T2 M6 : papierkorb-stufe2 ⑧ coût 6,02 > 5 ms (charge, à rejouer seul) + 2 gardes p015 (attendues) ; PIÈGE 38/38 VERT ; T3 suite-A : VRAI ROUGE hf7-notfall-tankung-motiv-pflicht:151 (banc non mis à jour par b6613f61e8/6f66198819, vert sur prod) → HN6+7 BLOQUÉ, F3 corrige (xevn) ; T6 vert ; T7 vert ; T4/T5/T8 attendues |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | SEULS sur 3314e4cae4 : v10.loi + w2 + 12 lauf4 + gate-sweep 225/225 VERTS ; rouges de charge T1/T2/T3 verts seuls ; RESTE : vrai rouge hf7 (F3) + T4/T5/T8 ; CTRL : NON tel quel |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | v5 e1 CONFORME (CTRL z82o), builds CO5duVrL / Dd7vnnwS / 9jcL6n3l / CC6CD-p8 / CFRCRc9i / CFu1L_UU / 2hVAcSGt. PILE v6 m6/pile-seuls-v6-1121 @50f533946b = v5 + CONF2-1(b) 71e6a5a9a0 (DERNIER) : src+supabase 24 fichiers +2217/−18, lignes identiques au lot (md5 724d1040…) ; conflits SEULEMENT sur 13 artefacts LAUF-4 générés → --ours, À RÉGÉNÉRER (chaîne) par F3 en commit docs seul ; puis e1 CTRL étage 8, e2 suite entière |
 
