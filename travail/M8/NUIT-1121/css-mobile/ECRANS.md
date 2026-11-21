@@ -42,10 +42,14 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 12. css-sombre-team-kopfzahl (relève 2, base N1) — Team de la Disposition, sombre : total urgent des non-lus 2,78:1 (kommRahmen.css l. 274).
 13. css-gefahr-knopf (relève 2, base N1) — boîte de confirmation dangereuse (Bestaetigen.jsx) : bouton « Ja, stornieren » 2,06:1 en clair et en sombre.
 
-## À faire (relève)
-- Lots « sombre » demandés par F3 (message …xbop) : m8/nuit-css-sombre-kraftstoff-1121 (styles.js l. 2744, 2746, 2789, 2827, 3049) puis m8/nuit-css-sombre-lnw-dokument-1121 ; PAS commencés, aucune ligne annoncée.
-- Dépouiller / rejouer les états Disposition restants (outils/explo-d.mjs).
-- Mineurs vus, non corrigés : pastille « Heute » coupée avec un titre long (Team MA, liste des fils) ; « Antrag stellen » 3,4:1 ; sous-titre du bouton or du Material 3,7:1.
+## À faire (relève 3) — point d'arrêt de la relève 2, 21.11
+- n°161 (Kraftstoff Leitstand, « Verlauf (1) ▾ ») : MESURÉ sur N1, PAS de défaut de cible — le bouton fait 77×44 (règle styles.js:138, toutes largeurs) ; les 24 px sont la case à cocher, portée par un label de 144×44. Reste l'infobulle de la puce « ⚠ nicht in den Stammdaten » (attribut title, muet au doigt) : pas un défaut CSS, il faudrait écrire le texte dans le JSX (LeitstandBelege.jsx l. 571) — décision M6, non commencé.
+- n°185 (Treffpunkt) : MESURÉ, lisible en entier dans la feuille de la Schicht (bloc « Treffpunkt », 2 lignes). Pas de lot.
+- DÉFAUT VU, NON CORRIGÉ, à prendre : feuille de la Schicht du Mitarbeiter (Plan › une carte), 390 px : tuiles « SAP-NR. » et « SHARE-ID » coupées par « … » à 63 px (« 4500… » pour 4500120017, « SH-4… » pour SH-4M9D) ; seule « A-NR. » tient. Le bouton copier marche, mais le numéro ne se LIT pas. Sélecteur non cherché (b dans la tuile, 3 tuiles en ligne). Capture : mesures-161-185/n185-feuille-390.png. Lot CSS mobile probable (laisser le nombre passer à la ligne, ou 2 tuiles par rangée).
+- Candidat signalé par css-desktop, non prouvé par moi : LNW › Rechnungen › « Einsatzzeitraum lt. Rechnung », vert C.green posé en ligne (RechnungAbgleich.jsx l. 311) = 2,5:1 en sombre → même remède que LnManagementView (var(--st-ok)), écran JSX, chaîne LAUF 4.
+- Mineurs listés plus bas (non corrigés) ; sombre par profil autre qu'Administrator non rejoué.
+- Les contrastes des 242 états bouton par bouton sont dépouillés (outils/rap3.js) : rien d'autre que les lots rendus.
+- Piège appris : ESLint lancé sur un fichier sature la mémoire du conteneur et redémarre la session — ne pas le lancer. Un banc qui fait un `vite build` (parcours-084) rougit dans une grosse tranche et passe seul. L'état « Noch keine Akte » de la Checkliste est tiré au sort par le monde de démonstration (≈ 1 chargement sur 15) : outils/ckl6.mjs boucle jusqu'à l'obtenir.
 
 ## Outils (travail/M8/NUIT-1121/css-mobile/outils/)
 vite local : `TZ=Europe/Berlin npx vite --port 5199 --host 127.0.0.1 --strictPort` ; lier node_modules à côté des scripts. balai.mjs (sonde MESSE + contraste au pixel ; THEME=dunkel, PROFIL=<profil>, DSF=2) · ma1.mjs (6 onglets MA, base) · explo.mjs (MA, bouton par bouton ; onglets + « profil ») · dispo.mjs (toutes les vues d'un profil ; LEGER=1) · explo-d.mjs (Disposition, bouton par bouton) · menu.mjs · rap.js (rapport dédoublonné d'un mesures.json). Piège : ne jamais retirer un nœud du DOM de React (l'app tombe sur son écran d'erreur) ; cacher par CSS.
