@@ -232,9 +232,9 @@ TRAIN N2 TÊTE DE POSE 04:44Z : @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + 
 - RÈGLE GÉNÉRALE M3 : lot qui n écrit ni paie ni temps, clé AUS à la pose = OUI d avance ; lot qui écrit paie/temps/Bestätigung/Durchführung = OUI M3 sur sa tête, un par un, jamais de SQL.
 - N2 @2fa30c8c64 : 0 écriture paie/temps, OUI M3.
 - DÉCISION PROPRIÉTAIRE (~00:55Z, relayée M3) : ligne « Zuvor bestätigt von X — ersetzt am <Datum> » sur la case remplacée (affichage seul) → DECISIONS ; lot App.jsx en remplacement.
-| 192 | [lot] fg-vorschlag-glocke : la cloche « Fahrgemeinschaft möglich » ne s éteint jamais ; banc rouge @d216aac188, correctif sous clé AUS fahrgemeinschaft:vorschlag_glocke_weg_1121 (n6o5) | m8/nuit-fg-vorschlag-glocke-1121 | app | en cours F3 |
+| 192 | [lot] fg-vorschlag-glocke : la cloche « Fahrgemeinschaft möglich » ne s éteint jamais ; banc rouge @d216aac188, correctif sous clé AUS fahrgemeinschaft:vorschlag_glocke_weg_1121 (n6o5) | m8/nuit-fg-vorschlag-glocke-1121 | app | RENDU @5ca4fadb9b (cz5a, 537/537) ; dans hotfix-n3 |
 | 193 | [lot] kollision-glocke : n°96 cloche Disposition, banc TABLES @7d9a848430 | m8/nuit-kollision-glocke-1121 | app, Bestätigung | avec n°72, après CONF2-1, OUI M3 |
-| 194 | [lot] qm-freigabe-glocke-hintergrund : cloches QM-Freigabe en tâche de fond (file ordonnée, borne 4 s) @a512bca5d9 | m8/nuit-qm-freigabe-glocke-hintergrund-1121 | app | revue CTRL puis train suivant |
+| 194 | [lot] qm-freigabe-glocke-hintergrund : cloches QM-Freigabe en tâche de fond (file ordonnée, borne 4 s) @a512bca5d9 | m8/nuit-qm-freigabe-glocke-hintergrund-1121 | app | RENDU @a512bca5d9 (cz5a, 777/777) ; dans hotfix-n3, revue CTRL |
 | 195 | [autre] processus controle-prod de F3 (controle-prod-m8.sh), accepté hwk4 ; sortie après chaque pose | travail/M8/NUIT-1121/controle | — | actif |
 | 196 | [lot] tête d assemblage F3 m8/nuit-hotfix-n3-1121 = N3 + styles.js + bancs sur 2fa30c8c64 (n6o5) | m8/nuit-hotfix-n3-1121 | train | mesure M6, suite, verdict CTRL |
 | 197 | [lot] n°96 défaut (3) : solde de la cloche « bitte bestätigen » du Mitarbeiter quand la réponse est gardée (4w5b) | à coder F3 | app, Bestätigung, clé AUS | après CONF2-1, OUI M3 |
