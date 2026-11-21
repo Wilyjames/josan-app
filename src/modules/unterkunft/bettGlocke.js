@@ -4,7 +4,7 @@
 //  ligne (sim5-t6u-cascade-16 ⑨), il ne grandit pas.
 // ============================================================
 import { bettKonflikte } from "./logic.js";
-import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js";   // n°232
+import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; import { nachUnterwegs } from "./glockenReihe.js";   // n°232 (unterkunft:bett_glocke_ein_traeger_1121) · suite n°15 → n°212 (glocke:retrait_attend_envoi_1121) : deux clés AUS, indépendantes
 /* ============================================================
  *  « BETT DOPPELT BELEGT » SURVIVAIT À SON PROBLÈME.
  *  La cloche `uk-bett-doppelt:<haus>:<belegung>` se posait à `belegen` et à
@@ -21,7 +21,7 @@ export async function raeumeBettDoppelt(uAlt, uNeu, belegungId) {
   for (const bid of ziele) {
     const b = ((uNeu && uNeu.belegungen) || []).find((x) => x && x.id === bid);
     if (b && bettKonflikte(uNeu, b, { ausser: bid }).length) continue;
-    try { await notificationsRepository.zurueckziehen(`uk-bett-doppelt:${(uAlt || uNeu).id}:${bid}`); }
+    try { const gid = `uk-bett-doppelt:${(uAlt || uNeu).id}:${bid}`; await nachUnterwegs(gid, () => notificationsRepository.zurueckziehen(gid)); }
     catch (e) { console.warn("[unterkunft] Bett-doppelt zurückziehen", e); }
   }
 }
