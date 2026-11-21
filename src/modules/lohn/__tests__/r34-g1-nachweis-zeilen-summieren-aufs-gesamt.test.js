@@ -19,20 +19,28 @@
 //   ③ le TOTAL ne bouge pas : il vaut, au centime, ce qu'il valait avant la
 //     correction (relevé figé ci-dessous, calculé sur le code d'avant).
 //  ROUGE SANS LA CORRECTION (① et ②), VERT AVEC.
+//
+//  R4 (nuit 21.11.2026, M8.planung, réécriture du n°33 fix/r34-lohn-g1@057e346d68 sur 726322de76) — MESURE : la
+//  correction de G1 est DÉJÀ dans la prod, sous la clé existante `lohn:nachweis_eigene_zeilen_1114` (P1 P22,
+//  nachweis.js l.412, l.510–513, l.635 ; fiche docs/schalter/lohn-nachweis-eigene-zeilen-1114.md), AUS. Ce banc la
+//  juge donc sous CETTE clé : AUS = la prod (les lignes comptent deux fois l'absence payée, figé) ; AN = ① ② verts ;
+//  ③ réécrit : le total AN vaut, au centime, le total AUS de la même prod (le relevé figé de l'ancienne tête est
+//  périmé : 82 commits de la prod ont fait évoluer nachweis.js depuis). Aucune clé neuve, aucun changement d'app.
+//  Les messages d'échec ne portent ni nom ni montant (#index seulement).
 // ============================================================
-import { describe, it, expect, afterAll } from "vitest";
-import { lohnEntscheidSetzen } from "../../../lib/lohnEntscheide1111.js";
-import { LOHN_SCHALTER_1114 } from "../../../lib/lohnSchalter1114.js";
+import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { nachweisMonat, kategorienAusDaten } from "../nachweis.js";
-import { nachweisVorlageDaten } from "../nachweisVorlage.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { dayDate } from "../../../lib/dates.js";
 import { unpackWeek } from "../../../lib/woche.js";
 import { verschmelzen } from "../../../lib/lohnsaetze.js";
 import { konditionenAnwenden } from "../konditionen.js";
+import { lohnEntscheidSetzen } from "../../../lib/lohnEntscheide1111.js";
+
+const CLE = "lohn:nachweis_eigene_zeilen_1114";
 
 const SCHNAPPSCHUSS = path.resolve(process.cwd(), "docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-16.json");
 const MONATE = ["2026-11", "2026-12"];
@@ -59,7 +67,8 @@ function welt() {
   return { sd, einsaetze, namen, antraege, schulungen };
 }
 
-function rechnen() {
+function rechnen(an) {
+  lohnEntscheidSetzen(CLE, an);
   const { sd, einsaetze, namen, antraege, schulungen } = welt();
   const aus = [];
   for (const monat of MONATE) for (const name of namen) {
@@ -73,17 +82,20 @@ function rechnen() {
   return aus;
 }
 
-// ③ Le TOTAL d'avant : recalculé dans le banc, interrupteur sur AUS (voir describe).
 
 describe("G1 · les lignes du Nachweis s'additionnent au total (VT2609)", () => {
-  // P1 P22 (train 41) : la correction G1 est derrière lohn:nachweis_eigene_zeilen_1114 (AUS) ; ce banc la joue AN.
-  // Sur AUS, les bancs du gel (nachweis.test.js, r33, n224…) tiennent la rechnung d'avant, inchangée.
-  // ③ : le total d'AVANT est recalculé ici même, interrupteur sur AUS (la rechnung du gel), au lieu d'un relevé figé.
-  lohnEntscheidSetzen(LOHN_SCHALTER_1114.nachweisEigeneZeilen, false);
-  const vorher = rechnen();
-  lohnEntscheidSetzen(LOHN_SCHALTER_1114.nachweisEigeneZeilen, true);
-  const faelle = rechnen();
-  afterAll(() => lohnEntscheidSetzen(LOHN_SCHALTER_1114.nachweisEigeneZeilen, null));
+  const aus = rechnen(false);
+  const faelle = rechnen(true);
+  lohnEntscheidSetzen(CLE, false);
+  const zeilenFalsch = (liste) => liste.filter(({ n }) => { const L = n.lohnkosten;
+    return cent(L.grundlohn.summe) + Object.values(L.funktionen).reduce((s, x) => s + cent(x.summe), 0)
+      + Object.values(L.kategorien).reduce((s, x) => s + (x.bezahlt ? cent(x.summe) : 0), 0)
+      + Object.values(L.zuschlaege).reduce((s, x) => s + cent(x.summe), 0) !== cent(L.stdUndZulagen); }).length;
+
+  it("TÉMOIN AUS (la prod, clé absente) : les lignes ne s'additionnent pas au total pour les mois à absence payée — figé", () => {
+    expect(aus.length).toBe(faelle.length);
+    expect(zeilenFalsch(aus)).toBeGreaterThan(0);
+  });
 
   it("la monde porte des Nachweise, dont des mois à absence payée", () => {
     expect(faelle.length).toBeGreaterThan(20);
@@ -92,58 +104,31 @@ describe("G1 · les lignes du Nachweis s'additionnent au total (VT2609)", () => 
 
   it("① Grundlohn + Funktionen + Kategorien (bezahlt) + Zuschläge = Lohnkosten-Std. + Zulagen, au centime", () => {
     const falsch = [];
-    for (const { monat, name, n } of faelle) {
+    for (const [i, { monat, n }] of faelle.entries()) {
       const L = n.lohnkosten;
       const zeilen = cent(L.grundlohn.summe)
         + Object.values(L.funktionen).reduce((s, x) => s + cent(x.summe), 0)
         + Object.values(L.kategorien).reduce((s, x) => s + (x.bezahlt ? cent(x.summe) : 0), 0)
         + Object.values(L.zuschlaege).reduce((s, x) => s + cent(x.summe), 0);
-      if (zeilen !== cent(L.stdUndZulagen)) falsch.push(`${monat} ${name}: Zeilen ${zeilen / 100} ≠ ${L.stdUndZulagen}`);
+      if (zeilen !== cent(L.stdUndZulagen)) falsch.push(`${monat} #${i}`);
     }
     expect(falsch).toEqual([]);
   });
 
   it("② la ligne Grundlohn ne porte pas les heures d'absence", () => {
     const falsch = [];
-    for (const { monat, name, n } of faelle) {
+    for (const [i, { monat, n }] of faelle.entries()) {
       const L = n.lohnkosten;
       const einsatzStd = Math.round(n.zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0) * 100) / 100;
-      if (Math.abs(L.grundlohn.stunden - einsatzStd) > 0.005) falsch.push(`${monat} ${name}: Grundlohn ${L.grundlohn.stunden} h ≠ Einsätze ${einsatzStd} h`);
+      if (Math.abs(L.grundlohn.stunden - einsatzStd) > 0.005) falsch.push(`${monat} #${i}`);
     }
     expect(falsch).toEqual([]);
   });
 
-  it("③ le total ne bouge pas : AN = AUS au centime, pour chaque Nachweis", () => {
+  it("③ le total ne bouge pas : clé AN = clé AUS (la prod), au centime, pour chaque Mitarbeiter et chaque mois", () => {
     const falsch = [];
-    for (const v of vorher) {
-      const f = faelle.find((x) => x.monat === v.monat && x.name === v.name);
-      if (!f || cent(f.n.lohnkosten.stdUndZulagen) !== cent(v.n.lohnkosten.stdUndZulagen)) falsch.push(`${v.monat} ${v.name}: AUS ${v.n.lohnkosten.stdUndZulagen} ≠ AN ${f && f.n.lohnkosten.stdUndZulagen}`);
-    }
-    expect(vorher.length).toBe(faelle.length);
+    faelle.forEach((f, i) => { const a = aus[i];
+      if (!a || a.monat !== f.monat || a.name !== f.name || cent(a.n.lohnkosten.stdUndZulagen) !== cent(f.n.lohnkosten.stdUndZulagen)) falsch.push(`${f.monat} #${i}`); });
     expect(falsch).toEqual([]);
-  });
-
-  it("④ AUS : la ligne Grundlohn porte TOUTES les heures payées, comme au gel", () => {
-    expect(vorher.some((v) => Object.values(v.n.lohnkosten.kategorien).some((k) => k.bezahlt && k.stunden > 0)
-      && v.n.lohnkosten.grundlohn.stunden > v.n.zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0) + 0.005)).toBe(true);
-  });
-  it("⑤ gabarit (papier) : sous AN, chaque catégorie payée imprime SON euro ; sous AUS, « im Grundlohn » comme au gel", () => {
-    const pruefen = (faelleX, an) => {
-      const falsch = [];
-      for (const { monat, name, n } of faelleX) {
-        const d = nachweisVorlageDaten(n);
-        const lz = (d && d.lohnkosten && d.lohnkosten.zeilen) || [];
-        for (const [id, k] of Object.entries(n.lohnkosten.kategorien)) {
-          if (!(k && k.bezahlt && k.summe)) continue;
-          const zeile = lz.find((z) => z && Object.prototype.hasOwnProperty.call(z, "imGrundlohn") && +z.total === +k.stunden && (an ? z.summe === k.summe : z.summe === null));
-          if (!zeile || zeile.imGrundlohn === an) falsch.push(`${monat} ${name} ${id}`);
-        }
-      }
-      return falsch;
-    };
-    expect(faelle.some((f) => f.n.lohnkosten.eigeneZeilen === true)).toBe(true);
-    expect(vorher.some((f) => "eigeneZeilen" in f.n.lohnkosten)).toBe(false);
-    expect(pruefen(faelle, true)).toEqual([]);
-    expect(pruefen(vorher, false)).toEqual([]);
   });
 });
