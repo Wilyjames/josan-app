@@ -1,13 +1,13 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 12:15 (Berlin). 346 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 118 |
-| Décidé · lot à faire | 48 |
-| Rendu · prochain train | 26 |
-| Trains en tests (HN6+7 · pile des seuls) | 11 |
+| Décidé · lot à faire | 47 |
+| Rendu · prochain train | 28 |
+| Trains en tests (HN6+7 · pile des seuls) | 10 |
 | Train styles.js | 2 |
 | Train des bancs | 8 |
 | À poser seul | 31 |
@@ -16,7 +16,7 @@ Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 9 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 79 |
+| Fermé · retiré · info | 83 |
 
 ## En prod (118)
 
@@ -141,7 +141,7 @@ Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (48)
+## Décidé · lot à faire (47)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -159,7 +159,6 @@ Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 115 | teamleiter_lesen (d avant la nuit) | — | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
 | 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | branche m8/nuit-conf2-2-1121 @ebd6276d35 (en cours chez planung, sur CONF2-1(b)) → RENDU, revue CTRL, OUI M3 |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | CONSTAT ASM : VIVANT — ✎ d'un message ne met pas à jour l'aperçu de la cloche (chat/repository.js:1296) → LOT sous clé AUS chat:bearbeitung_glocke_1121 (relancer les cloches aux mêmes ids avec le nouveau texte) → F3 |
-| 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | CONSTAT ASM : VIVANT — MaChat (repli ma.team=alt, App.jsx:21401) ne solde pas « Neue Mitteilung » → LOT +2 lignes App.jsx sous team:dispofaden_glocke_gelesen_1121 (AUS), taille App.jsx déclarée → F3, lot seul (legacy) |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | CONSTAT ASM btss 10:15Z : VIVANT — relance Unbestätigte groupée par nom (rueck.js:63-66), Mitteilung au 1er homonyme (UnbestaetigtBoard.jsx:302-309, lohn.js:1099 maByName), idem telOf l.198 / maIdOf l.200 → LOT sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:maId → F3 |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | CONSTAT ASM sq2u : VIVANT — pastille Plan (A) sans maId (App.jsx:19915, TabBadges.jsx:52-53) ; (B) semaine courante seule (TabBadges.jsx:48-51), N+1 publiée ne s'allume pas → LOT sous mae-client (A) et clé AUS neuve (B) → F3 |
 | 153 | [constat] PSA (verwaltung/repository.js) : 11 cloches priorité « normal » hors vocabulaire, 12 cloches attendues par le geste ; idem QM (nachfassen.js, nichtkonformitaeten.js) (zjb0) | — | CONSTAT suite-D : écart de vocabulaire « normal » (11 PSA + 3 QM), effet visible NUL (peint p-info) ; « 12 cloches » non trouvé → M6 TRANCHE (a) : « normal » → « info » aux 14 sites + banc d'interdiction, sans clé → F3 (prio basse) |
@@ -194,7 +193,7 @@ Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (26)
+## Rendu · prochain train (28)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -205,6 +204,7 @@ Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | dans la PILE v4, étage e524ae3de1 (pur) |
 | 142 | [lot] fz-zuordnung : l ancienne cloche contraire reste dans la liste (pnp7, 8n4n) | — | CTRL cjsd CONFORME (clé fuhrpark:glocke_gegenteil_zurueck_1121 AUS) ; dans la PILE v5 étage b1002f8ad7 ; allumage G1 : banc PGlite TABLES + morsure CTRL ; rejeu F3 6/15 → 15/15 (xtmc) |
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | RENDU F3 : m8/nuit-fuelreq-chats-garde-1121 @ee268c8a4c → revue CTRL, train ; RENDU ee268c8a4c, migration jamais posée ; 1 rouge ATTENDU = acte de registre c-eventlog ⑤ 114→115, au train |
+| 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | RENDU F3 : m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 → revue CTRL, train |
 | 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | RENDU F3 : m8/nuit-sakra-maid-1121 @2381bd7723 → revue CTRL, train |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | REJOUÉ F3 4kls : 2/12 → 12/12 ; relecture M3 ; revue CTRL ; étage de pile |
 | 154 | [constat] QM : le Mitarbeiter qui signale un écart ne reçoit rien à la clôture (10a4) | — | RENDU F3 : m8/nuit-nk-abschluss-glocke-1121 @ab4c89f6da → revue CTRL, train |
@@ -223,9 +223,10 @@ Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | REJOUÉ F3 4kls : 4/12 → 12/12 ; relecture M3 ; revue CTRL ; train |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v7 régénérée da079f71bc, e2 lancée 11:2xZ (M6 T1+T2+piège, A T3+T4, C T5+T8, D T6+T7) — T5 aura le même rouge heritage ⑤ (vient de HN6+7) ; PILE B m6/pile-b-oui-m3-1121 @06ee71f9e7 sur da079f71bc : 7 OUI M3 hors pile (ASM v5jg) n°15 durch-1, n°18 conf2-3, n°19 anwesen-1, n°52, n°97+98, n°38, n°221 — 7 étages purs, chaque diff d'étage = son lot (n°15 : octet pour octet a2a034429d..e195) ; e1 CTRL demandé ; LAUF-4 B à régénérer par F3 |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @338256d4cb | REJOUÉ F3 ouns : 82/82 sur la tête |
 
-## Trains en tests (HN6+7 · pile des seuls) (11)
+## Trains en tests (HN6+7 · pile des seuls) (10)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -237,9 +238,8 @@ Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @675615e20e (sur 0d7d3389d3) | CTRL b160 : étage 8 CONFORME sous condition (régénération LAUF-4 docs seule par F3, chaîne à 0) ; lot = têtes approuvées à 2 écarts nommés (d7fd95c631 banc compteur 2→1 ; 092c8004ef echtzeitKarte régénéré) ; build vM87Aeah |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | CTRL CONFORME fddad43023 (qo9a) ; T5 suite-C : 6 rouges, 4 verts seuls ou garde ; heritage ⑤ + liens ⑧ rouges « seuls » sur arbre sali → M6 rejoue sur arbre propre ; restent T4+T8 (suite-B) |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | CTRL CONFORME fddad43023 (qo9a) ; T5 (suite-C) : 1 VRAI ROUGE heritage ⑤, rejoué par M6 sur arbre propre — bancs neufs n145-lesefehler-mesure et n203-buero-fehlertext nommés n<NNN> ≤ max_n → F3 renomme (banc seul) ; liens ⑧ VERT sur arbre propre (artefact sali) ; 4 autres verts seuls ou garde ; restent T4+T8 (suite-B) |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v7 RÉGÉNÉRÉE : m6/pile-seuls-v7-chaine-1121 @da079f71bc = 5ac4f6afa0 + commit docs F3 5a9efba71d rejoué (13 artefacts LAUF-4 ; arbre = F3 v6 + banc hf7 seul) ; chaîne F3 0 partout, portes 0/0 ; e2 LANCÉE 11:2xZ : M6 T1+T2+piège, suite-A T3+T4, suite-C T5+T8, suite-D T6+T7 ; e1 CTRL CONFORME (qo9a) |
 
 ## Train styles.js (2)
 
@@ -331,7 +331,7 @@ Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (79)
+## Fermé · retiré · info (83)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -414,3 +414,7 @@ Mis à jour : 21/11 12:13 (Berlin). 342 sujets. Page : https://claude.ai/artifac
 | 340 | [info] branche du n°156 | m8/nuit-krank-datum-de-1121 @dfe35291c2 | voir n°156 |
 | 341 | [info] branche du n°148 | m8/nuit-sakra-maid-1121 @2381bd7723 | voir n°148 |
 | 342 | [info] correctif banc hf7 de HN6+7 (banc seul, sens gardé) | m8/nuit-hf7-banc-tankfehler-1121 @fddad43023 | voir n°293 |
+| 343 | [info] branche du n°147 | m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 | voir n°147 |
+| 344 | [info] branche du n°312 | m8/nuit-pile-v6-chaine-1121 @5a9efba71d | voir n°312 |
+| 345 | [info] branche du n°312 | m6/pile-seuls-v7-chaine-1121 @da079f71bc | voir n°312 |
+| 346 | [info] branche du n°312 | m6/pile-b-oui-m3-1121 @06ee71f9e7 | voir n°312 |

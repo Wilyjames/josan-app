@@ -10,3 +10,9 @@ Rouges, chacun rejoué seul (--maxWorkers=1) :
 6. m8-nuit-css-d-1121/ckl-wer-kontrast-1280 — rouge en tranche (« point A.1.1 absent »), VERT seul (2/2).
 Les rejeux de 4 et 5 se sont faits dans le worktree que la tranche venait de réécrire (artefacts LAUF-4). M6 les rejoue sur fddad43023, sur un arbre PROPRE : le résultat est ajouté ci-dessous.
 Sautés : 14 = 13 tests dans 6 fichiers (sql3-gruppe-anlegen-einmal-pglite, noms-3g-generes-hors-depot, av-06, av-15 ×2, rouge-client-chat-glocke ×5, p58-48px.nav ×3) + 1 garde verw-c-sondes.
+
+## Rejeu M6 11:2xZ, sur fddad43023, arbre PROPRE (wt-skript, git status vide avant et après)
+- lauf4/liens : VERT 11/11 → le rouge ⑧ de la tranche venait des artefacts réécrits par la tranche. Pas un défaut.
+- lauf4/heritage ⑤ : ROUGE 1/12, VRAI ROUGE apporté par HN6+7. Reçu : src/__tests__/nuit-1121-personal/n145-lesefehler-mesure.test.js et n203-buero-fehlertext.test.js.
+  Ces deux bancs sont neufs dans HN6+7 (0635d83a72 n°145 et 597bee87be n°203, absents de 726322). Leur nom commence par n<NNN>, avec NNN ≤ max_n du relevé d'héritage, donc le banc ⑤ les compte comme des bancs hérités sans ligne d'héritage.
+  Remède (F3) : un commit de banc seul sur fddad43023 qui renomme les deux fichiers sans préfixe n<NNN> (contenu inchangé). Puis T5 rejouée sur ces deux fichiers et heritage, seuls.
