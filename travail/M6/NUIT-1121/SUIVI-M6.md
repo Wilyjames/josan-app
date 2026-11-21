@@ -1,10 +1,10 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:07 (Berlin). 310 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:09 (Berlin). 310 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 112 |
+| En prod | 116 |
 | Décidé · lot à faire | 35 |
 | Rendu · prochain train | 6 |
 | Trains HN3 · HN4 · HN5 · en tests | 7 |
@@ -13,12 +13,12 @@ Mis à jour : 21/11 11:07 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | À poser seul | 34 |
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 0 |
-| Condition avant pose ou allumage | 10 |
+| Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 45 |
-| Clé à allumer (une par une) | 8 |
-| Fermé · retiré · info | 45 |
+| Clé à allumer (une par une) | 4 |
+| Fermé · retiré · info | 47 |
 
-## En prod (112)
+## En prod (116)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -104,10 +104,14 @@ Mis à jour : 21/11 11:07 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 118 | ALLUMER chat:ruecknahme_glocke_1121 (clé du lot n°7) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
 | 119 | ALLUMER datencenter:unterlage_glocke_erledigt_1121 (clé du lot n°50) | arrive AUS avec le train N2 | EN PROD 08:00:54Z (1026 999787267aab = carte CTRL) ; +5 à 08:06Z |
+| 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | EN PROD 10:09:17Z (G2b, GO CTRL nhvk) ; carte 1041 39aa201fdfd9 conforme ; +5 à 10:14Z |
+| 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | EN PROD 10:09:17Z (G2b, GO CTRL nhvk) ; carte 1041 39aa201fdfd9 conforme ; +5 à 10:14Z |
+| 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | EN PROD 10:09:17Z (G2b, GO CTRL nhvk) ; carte 1041 39aa201fdfd9 conforme ; +5 à 10:14Z |
 | 123 | ALLUMER ln:glocken_nach_entscheidung_1121 (clé du lot n°35) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 124 | ALLUMER ma:anforderung_karte_bis_dokument_1121 (clé du lot n°40) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 125 | ALLUMER ma:wochenplan_knopf_ehrlich_1121 (clé du lot n°60) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 126 | ALLUMER material:rueckgabe_pruefung_glocke_1121 (clé du lot n°80) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
+| 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | EN PROD 10:09:17Z (G2b, GO CTRL nhvk) ; carte 1041 39aa201fdfd9 conforme ; +5 à 10:14Z |
 | 128 | ALLUMER notifications:ma_ziel_unterkunft_1121 (clé du lot n°44) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
 | 129 | ALLUMER projekte:nachtrag_glocken_1121 (clé du lot n°12) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 130 | ALLUMER statistik:alarm_glocken_raeumen_1121 (clé du lot n°47) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
@@ -255,14 +259,12 @@ Mis à jour : 21/11 11:07 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | tête 79757d4384 sur 726322 RENDUE (nvuf), OUI M3 (92a1) ; suite entière à lancer |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | F3 0lrh 10:05Z : lancé chez personal |
 
-## Condition avant pose ou allumage (10)
+## Condition avant pose ou allumage (8)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | CONDITION (M3 D) : clôture novembre = recompte empreinte différente 0 et anwesen hors position 0, puis OUI M3 |
 | 169 | [condition] bancs du n°72 à rejouer avec CONF2-1 fusionné (aem1) | — | avant la pose de n°72 |
-| 171 | [condition] n°82 : coût de 2 lectures / 2 min par travailleur à peser ; en-tête de repli (ma.kopf = alt) non couvert (9ynt) | — | R9 M6 10:1xZ : en-tête neuf « Team 16 » ; ma.kopf=alt « Team 6 » = l'ancien compte (repli non couvert, affichage seul, 0 erreur) ; 2 requêtes team_alle/gruppen en 25 s ; à CTRL |
-| 172 | [condition] n°39 : banc posé en sonde, vérifier l écran réel au staging à la pose (t2sy) | — | R9 M6 10:1xZ à 390 : 0 ligne d'Antrag sur le compte de test (C4/C9), page sans débordement ; à CTRL |
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
 | 247 | [condition] CTRL P4/P5 : CONF2-1 posé EN DERNIER, OUI M3 reconfirmé si la tête change ; migrations n°54 et n°5 en premier, seules (6ymz) | — | À LA POSE, VALABLE : migrations n°54 et n°5 seules et EN PREMIER (clients pas en prod), CONF2-1 en dernier |
@@ -320,20 +322,16 @@ Mis à jour : 21/11 11:07 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | 301 | [constat] staging : 403 sur rpc team_tausch_lesen pour le MA de test (onglet Team « Für dich ») ; code inchangé par HN5, sans lien avec G2a | — | M3 TRANCHE (rh87 10:00Z) : 403 VOULU pour compte de test (F3 5rpb, MESURE-301.md) ; droit serveur inchangé ; OUI lot ÉCRAN G2 clé AUS (texte « Tausch ist für dein Konto gerade nicht verfügbar… ») → F3 code + banc 403 simulé |
 | 305 | [constat] prod : 2 MA actifs refusés par team_tausch_ma_konto (Akte déjà occupée) — probable compte double (F3 5rpb, M3 rh87) | travail/M8/NUIT-1121/controle/MESURE-301.md | à corriger PAR LE BUREAU dans l'app (fusion ou Akte), jamais SQL ; point du soir au propriétaire ; pas de geste cette nuit |
 
-## Clé à allumer (une par une) (8)
+## Clé à allumer (une par une) (4)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 117 | ALLUMER bestaetigung:erinnern_glocke_1121 (clé du lot n°61) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | G2b : preuves F3 42/42 ; R9 lecture M6 10:1xZ (C4/C9, 0 erreur) ; carte CTRL 1041 39aa201fdfd9 ; GO attendu |
-| 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | G2b : preuves F3 42/42 ; R9 lecture M6 10:1xZ (C4/C9, 0 erreur) ; carte CTRL 1041 39aa201fdfd9 ; GO attendu |
-| 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | G2b : preuves F3 42/42 ; R9 lecture M6 10:1xZ (C4/C9, 0 erreur) ; carte CTRL 1041 39aa201fdfd9 ; GO attendu |
-| 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | G2b : preuves F3 42/42 ; R9 lecture M6 10:1xZ (C4/C9, 0 erreur) ; carte CTRL 1041 39aa201fdfd9 ; GO attendu |
 | 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | après la capture vue par le propriétaire |
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (45)
+## Fermé · retiré · info (47)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -347,6 +345,8 @@ Mis à jour : 21/11 11:07 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | 165 | [condition] écart CTRL N1 : 2e cloche n°25 non jouée en staging (25vf) | — | CLOS : CTRL a retiré le remède (sa condition « OU »), N1 clos sans réserve |
 | 166 | [condition] réserve de forme CTRL : journaux des tranches 1-2 de M6 hors du bus (dc3o, c2ko) | — | CLOS : CTRL a levé sa réserve (garde-fou), NOTE suffit |
 | 170 | [condition] n°48 : CTRL doit dire si un banc d effet est exigé avant l allumage (urm7) | — | LEVÉE (CTRL uxm1) : clé en prod G2a, preuves 25/25 + C4/C9 ; FERMÉ |
+| 171 | [condition] n°82 : coût de 2 lectures / 2 min par travailleur à peser ; en-tête de repli (ma.kopf = alt) non couvert (9ynt) | — | LEVÉE CTRL nhvk 10:06Z : en-tête de repli = ancien compte, limite connue (à noter dans la fiche), pas une erreur |
+| 172 | [condition] n°39 : banc posé en sonde, vérifier l écran réel au staging à la pose (t2sy) | — | LEVÉE CTRL nhvk 10:06Z |
 | 173 | [condition] n°47 : le type « Lohn vorläufig » reste hors balai jusqu au OUI de M3 (7 cloches vivantes en prod) (fdad, 8yym) | — | NON M3 (C) : les 7 cloches « Lohn vorläufig » restent hors balai jusqu'à la clôture de novembre ; FERMÉ |
 | 175 | [question] un garde-fou a refusé « git checkout -- . + git clean » chez un agent : à dire au propriétaire (wybr, kgut) | — | dit au propriétaire (cette ligne) |
 | 176 | [question] M3 muet depuis 00:47Z, six mots en attente (fuiu) | — | CLOS : M3 revenu 04:44Z (13A) |
