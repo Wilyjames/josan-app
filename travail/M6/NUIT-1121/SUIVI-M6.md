@@ -1,22 +1,22 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 13:27 (Berlin). 384 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 13:27 (Berlin). 385 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 131 |
 | Décidé · lot à faire | 21 |
-| Rendu · prochain train | 49 |
+| Rendu · prochain train | 50 |
 | Trains en tests (pile v8) | 3 |
 | Train styles.js | 2 |
 | Train des bancs | 8 |
-| À poser seul | 30 |
+| À poser seul | 29 |
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 1 |
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 121 |
+| Fermé · retiré · info | 122 |
 
 ## En prod (131)
 
@@ -180,10 +180,11 @@ Mis à jour : 21/11 13:27 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (49)
+## Rendu · prochain train (50)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
+| 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | RENDU F3 : m8/nuit-retrait-attend-envoi-1121 @803f8c3c3f → revue CTRL, train |
 | 70 | constats M8.ma r2 (2zs6) non corrigés : Plan.jsx l.609 Chat en Nur-Ansicht (mineur) ; TeamFil : MESURÉ b7ij, sans effet écran, retiré (banc = pièce de mesure, hors train) ; pastille Material (voulu 09.11, propriétaire Material) ; libellé l.37 sans traduction ; MaPlan repli mort | notés | RENDU F3 : m8/nuit-plan-chat-sakra-1121 @87a78e7e0b → revue CTRL, train |
 | 76 | Material übernommen du Lager bloquée après Mitnahme QR (E1 ② glocke_senden) — LATENT, 0 ligne en prod (hqn0 B) | différé | RENDU F3 : m8/nuit-glocke-eigene-zeile-1121 @5cfda8eb1d → revue CTRL (migration), staging avant prod ; F3 rejoue 3bfd172390 : 1/8 → 8/8 (xtmc), migration écrite jamais posée |
 | 88 | KV seul : sendeAlle garde gelesen sur une entrée remplacée (ofwp constat 2) | noté, hors prod | RENDU F3 : m8/nuit-sendealle-statusvergessen-1121 @9201da8146 → revue CTRL, train |
@@ -262,14 +263,13 @@ Mis à jour : 21/11 13:27 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | 307 | [lot] R11 (ancien n°28) : banc qcm-los-a1 rejoué sur la prod — K0304.11b et A4 ABSORBÉS, A7 tranché à l'inverse (banc seul) | m8/nuit-r11-qcm-los-a1-1121 @1fd7551e11 (R11 REFUSÉ) | train des bancs |
 | 309 | [lot] R4 (ancien n°33) : banc de la prod rétabli tel quel, porte déjà G1 sous lohn:nachweis_eigene_zeilen_1114, 6/6 → ABSORBÉ (banc seul) | m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac | train des bancs |
 
-## À poser seul (30)
+## À poser seul (29)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @16cf0618bd (arbre 8fb50a9e95e0) | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
 | 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 @8d0067923d (arbre 32b50a71aa2b ; sur a4b02be053) | tête de pose 1653a228ba (n°287) RENDUE ; OUI M3 ; suite + build CTRL, pose |
-| 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier ; CTRL B2 CONFORME + remarque : borne 4 s du n°64, envoi lent puis retrait peut laisser une cloche → LOT DE SUITE demandé (modèle 1dfa15db15 « attendre l'envoi en vol ») pour tous les modules à file |
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-3-1121 @579114fa06 | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 19 | ANWESEN-1 garde présence = occupant | à venir | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 22 | maheute-homonym | m8/nuit-pose-homonym-1121 @79757d4384 | OUI M3 sur la tête de pose 79757d4384 (92a1) ; F3 RENDU (nvuf) : lot seul sur 726322, chaîne 0, modules 2004 verts ; → suite + build CTRL, puis pose |
@@ -336,7 +336,7 @@ Mis à jour : 21/11 13:27 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (121)
+## Fermé · retiré · info (122)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -461,3 +461,4 @@ Mis à jour : 21/11 13:27 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | 382 | [info] lot de bus « n188 » (messages F3 78qx, rp3r) | voir n°188 | voir n°188 |
 | 383 | [info] branche du n°188 | m8/nuit-fg-handfahrten-glocken-1121 @abc27ed60d | voir n°188 |
 | 384 | [info] branche du n°289 | m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 | voir n°289 |
+| 385 | [info] branche du n°15 | m8/nuit-retrait-attend-envoi-1121 @803f8c3c3f | voir n°15 |
