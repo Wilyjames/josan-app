@@ -4199,3 +4199,16 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:39Z · M3 : (j28s) on ne contacte pas les 3 profils (incident au_fehlt) ; règle CTRL+M3 : pas de session admin en lecture Verwaltung au staging pendant un R9 ; NON à b1 ; qualifiziert jugée sur code+bancs (voie A), posée. (fxwg) Clés v8e : kasten_fluss et sakra_maid en G2 (R9 d%affichage, cas d%homonymes pour sakra_maid) ; qm_freigabe_sperre avec un R9 avec effet avant la carte. F3 : v8e contrôlée, 4 étages = lots.
 
 - 16:40Z · Migrations v8d : md5 AVANT (staging = prod) melden c99468b85fc0, genutzt 2bd1e995d22c. L%outil migration-anwenden.mjs est conservé : il applique, puis inscrit au registre seulement si rien n%a levé. En cas de STOP après l%inscription : rejouer 432330, relire le md5 (c99468b8 / 2bd1e995), laisser la ligne du registre (pas de DELETE), consigner l%écart.
+
+- 16:43Z · **+5 qualifiziert_glocke VERT** (M6, 16:42Z : carte 1045 inchangée, 0 × 42501) → **qualifiziert CLOSE.**
+- 16:43Z · **VERDICT DE POSE v8d 55bb533b71 : CONFORME → GO S1** (au plus tôt 16:52Z, selon la règle M3 des 15 min).
+  - Structure : 28 étages purs, chacun égal à son lot (e1 v8b, v8c, étages 26-28).
+  - Suite :
+    - complète v8c sur b6e2 : T1, T4, T5, T6 et T8 OK, T2/T3/T7 avec leurs 3 vrais rouges corrigés en étages 26-28 ;
+    - rejeux sur 55bb : 11 bancs ciblés 173/173, notiz 11/11, T2 0 rouge (gardes de lanceur), T3 0 rouge réel (garde p015), T7 EXIT 0 (t12 6/6), piège 38/38 ;
+    - la tête diffère de b6e2 par 3 fichiers de banc ou de référence seulement (règle n°7) ;
+    - sautés nommés, tous dans la liste de référence.
+  - Paie : M3 (a) vert ; (b) et (c) au +5, avec la carte de référence 1045 f8f6546dc566.
+  - Migrations 000100 puis 051500 : md5 avant/après contrôlés, voir plus haut.
+  - Build attendu : index-DPFJorSc.js. Le cmp des assets se fait après S3 et après P3.
+  - Accord direct du propriétaire requis pour P1 et P2 (M6).
