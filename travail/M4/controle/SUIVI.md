@@ -4409,3 +4409,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - Allumage : à trancher plus tard avec M3. Sous AN, les relances ne partent qu'à l'ouverture de l'écran des absences par un compte qui a le droit d'écrire. Il faut vérifier qu'elles partent toujours chaque jour. R9 requis.
   - Bancs ciblés CTRL sur la tête lancés (banc-spielen, szenario.28, sentinelle, warteschlange, MonatView/r17, ancres App.jsx, gate-sweep). En parallèle, M6 fait tourner le LAUF-4 final, puis la suite complète.
 - 18:43Z · M3 f5am : (c) de v8e2 clos, OUI M3, **v8e2 CLOSE des deux côtés.** M3 i4y4 : sentinelle au_fehlt, pose AUS OUI, **allumage NON** (relances retardées) ; CTRL d'accord, la clé abwesenheit:waechter_nicht_beim_lesen_1121 reste AUS. M8 4qu2 et haiz : rendus déjà jugés (étages CONFORMES à 18:41Z).
+
+- 18:44Z · **Bancs ciblés CTRL sur v8f4 635dd99dd0 : 107 fichiers, 1781 ✓, 0 rouge.** banc-spielen et szenario.28 sont VERTS : les correctifs de n°188 E et de n°199 tiennent sur la tête. Le reste : sentinelle, warteschlange, MonatView/r17, ancres App.jsx, gate-sweep.
+- 18:44Z · **Build de référence CTRL de 635dd99dd0** (wt-zz, même ordre de chemins que wt-skript) : scratchpad/builds/v8f4-635d, 139 assets, **index-CbTzp8Vb.js 329b260d502e**, index-Dl4CqZmI.css 273581aa9808, index.es-BZ6XEVhl.js. Il servira au cmp staging et prod.
+- Verdict de POSE de v8f4 : après le LAUF-4 final et la suite complète (M6).
