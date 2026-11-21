@@ -1,4 +1,4 @@
-# M8.projektierung — circuits (nuit 20→21.11) — mis à jour 2026-11-21T01:47:49Z — PÉRIMÈTRE CLOS (relève 2)
+# M8.projektierung — circuits (nuit 20→21.11) — mis à jour 2026-11-21T05:10:27Z — PÉRIMÈTRE CLOS (relève 3, n°157)
 
 Niveaux de lecture : « lu » = code lu ligne à ligne ; « lu en structure » = en-têtes, sources des chiffres, cloches, droits, formes de date, sans chaque ligne ; « joué » = banc.
 
@@ -35,7 +35,7 @@ Niveaux de lecture : « lu » = code lu ligne à ligne ; « lu en structure » =
 - 01.12.2026 00:30 Berlin (jour UTC = la veille) : projekte + projektierung + statistik + cockpitMetier + kennzahlenSchirm + demo → 360 fichiers, 3812 tests, EXIT=0 ; unterkunft → seul rouge = uk11. Aucun défaut UTC / Berlin dans ces modules.
 
 ## Défauts NON corrigés (décrits, pas de lot)
-1. Restes ISO À L'ÉCRAN (Disposition seulement, JSX → chaîne LAUF 4 entière, non prise) : UnterkunftSucheAufgaben.jsx:66 (toast « Haus zugeordnet ✓ · 2026-… → 2026-… ») ; UnterkunftEntscheidung.jsx:824-826 (« Entschieden am … · 2026-… → … ») ; statistik Wirtschaft.jsx:696 (« Frist: 2026-… ») et WirtschaftCockpit.jsx:754 (« 📅 2026-… »).
+1. Restes ISO À L'ÉCRAN — n°157, relève 3 : CORRIGÉS en deux lots sans clé, EMPILÉS sur N2 7bb3913653. Unterkunft → `m8/nuit-disposition-datum-1121` @4d7cf15cf5 (toast « Haus zugeordnet », Entscheidung : « entschieden … am », Neubewertung « Zeitraum geändert » + historique, 5 boîtes de l'échéancier des Verträge, phrases de conflit maison/lit). Statistik → `m8/nuit-disposition-datum-stat-1121` @a00f292d97 (Frist du Befund, Frist de l'Entscheidung au Cockpit, Herkunft de la Rentabilität). RESTENT ISO, décrits : `schonUntergebrachtText` (aussi écrit dans le grund du Verlauf → clé, à décider par M6) ; messages d'erreur de unterkunft/repository.js l.1326/1356/2234 ; cloches UnterkunftUebersicht.jsx l.427/455 ; statistik/wirtschaft.js l.140 ; les traces écrites (Protokoll vorher/nachher, hausWarnungText/bettWarnungText, statistik/repository.js l.479/555) restent ISO par règle.
 2. Befund (Statistik) : la cloche du porteur vise `view: "defizit"`, ouverte seulement à master / chefin / statistiker ; le porteur par défaut du formulaire est « verwaltung » : son clic retombe sur son accueil (`sicheresZiel`, pas de clic mort) et il ne voit le Befund que par la tâche liée. À trancher par le propriétaire (droit ou cible).
 3. Règle n°1 dans l'existant : `qmFreigabe.freigabeErteilen / freigabeZurueckziehen`, les portes de `unterkunft/repository.js` et de `statistik/befunde.js` font `await melde(…)` (erreurs avalées, mais le geste ATTEND la pose). Hors ligne, le geste déjà écrit ne rend la main qu'à l'échec du réseau. Motif répandu : non pris cette nuit.
 4. « Unterkunft freigegeben » sans identifiant de Mitarbeiter : le nom se résout par la liste des salariés ; si le veilleur tournait avec une liste vide, la cloche serait retirée puis reposée. Non atteint aujourd'hui (le veilleur monte avec `data` chargé) ; noté.
@@ -43,4 +43,4 @@ Niveaux de lecture : « lu » = code lu ligne à ligne ; « lu en structure » =
 6. Lot uk-glocke-ziel-ma : le Mitarbeiter arrive sur le Profil, sans défilement jusqu'à « MEINE UNTERKUNFT ».
 
 ## Lots de la nuit (M8.projektierung)
-b7d5f36118 uk-glocke-datum · 5185425134 nachtrag-glocken (+ clé) · 6ac87f8270 uk-datum-reste · 90f75688be banc-uk11 · 02499d69f9 uk-glocken-datum-dispo · 357429b272 uk-glocke-ziel-ma (clé) · 904ee4fb21 stat-alarm-glocken (clé).
+b7d5f36118 uk-glocke-datum · 5185425134 nachtrag-glocken (+ clé) · 6ac87f8270 uk-datum-reste · 90f75688be banc-uk11 · 02499d69f9 uk-glocken-datum-dispo · 357429b272 uk-glocke-ziel-ma (clé) · 904ee4fb21 stat-alarm-glocken (clé). · relève 3 : 4d7cf15cf5 disposition-datum (Unterkunft) · a00f292d97 disposition-datum-stat (Statistik).
