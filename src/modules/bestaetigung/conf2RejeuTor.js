@@ -76,9 +76,21 @@ export function ohneNetzMerken(art, args, ts, vor) {
   const { tag, name, maId = null, schichtKey, status, grund = null, snap, quelle, gesteTs = null, baustelle, ziel, faellige, alleSchichten } = args;
   const kette = { vor: vor === undefined ? "?" : vor, nach: abdruck(saisie()) };   // `vor` inconnu : maillon manquant, la porte ne jugera pas
   const bisher = vor === null ? lesen().filter((g) => !g || g.von !== von()) : lesen();   // rien n'attendait : mes notes d'une file déjà partie ne valent plus
-  schreiben([...bisher, art === "woche"
+  const note = art === "woche"
     ? { art, von: von(), ts, ...kette, args: { tag, name, maId, faellige, alleSchichten } }
-    : { art: "schicht", von: von(), ts, ...kette, args: { tag, name, maId, schichtKey, status, grund, snap, quelle, gesteTs, baustelle, ziel } }]);
+    : { art: "schicht", von: von(), ts, ...kette, args: { tag, name, maId, schichtKey, status, grund, snap, quelle, gesteTs, baustelle, ziel } };
+  const letzte = bisher[bisher.length - 1];   // le trou (21.11) : la file sérielle rejoue le MÊME geste après une Kollision — un maillon qui le prolonge remplace le précédent, la chaîne reste sans trou
+  if (letzte && letzte.art === note.art && letzte.von === note.von && letzte.nach === note.vor && JSON.stringify(letzte.args) === JSON.stringify(note.args))
+    schreiben([...bisher.slice(0, -1), { ...note, vor: letzte.vor, ts: letzte.ts || note.ts }]);
+  else schreiben([...bisher, note]);
+}
+/** CONF2-1 (b), le trou (21.11) : la réponse GARDÉE — l'écriture a levé (« Kollision (veraltet) ») MAIS la saisie en file a changé
+ *  depuis `vor` : elle partira au retour du réseau, elle est donc notée comme une réponse réussie. Rien de gardé (empreinte
+ *  inchangée : refus, ou rejeu du même geste par la file sérielle) : rien de noté. AUS, ou pas un Mitarbeiter : `vor` vaut undefined, rien. */
+export function ohneNetzGehaltenMerken(art, args, ts, vor) {
+  if (vor === undefined || !planTorAn() || !istMa() || !wartet()) return;
+  if (abdruck(saisie()) === vor) return;
+  ohneNetzMerken(art, args, ts, vor);
 }
 export function _ohneNetzFuerBank() { return lesen(); }
 export function _ohneNetzLeeren() { schreiben([]); }
