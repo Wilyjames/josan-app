@@ -18,7 +18,7 @@ import { tt } from "../../../i18n.js";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
-import { clean, tsLabel } from "../../../lib/format.js"; import { chatZuruecknehmenKnopfAn, darfChatZuruecknehmen } from "../chatZuruecknehmen.js"; import ChatZuruecknehmenKnopf from "./ChatZuruecknehmenKnopf.jsx";   // NUIT 21.11 : le bouton « Zurücknehmen », sous clé neuve AUS — aucune ligne ne bouge
+import { clean, tsLabel } from "../../../lib/format.js"; import { chatZuruecknehmenKnopfAn, darfChatZuruecknehmen } from "../chatZuruecknehmen.js"; import ChatZuruecknehmenKnopf from "./ChatZuruecknehmenKnopf.jsx";   // NUIT 21.11 : le bouton « Zurücknehmen », sous clé neuve AUS — aucune ligne ne bouge. Monté par le Leitstand SEUL : les écrans du Mitarbeiter ne passent pas `chatZuruecknehmen` (le serveur ne lui laisse qu'AJOUTER au fil, sa marque ne serait pas gardée) ; ils montrent « Nachricht zurückgenommen »
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le fil se LIT entièrement ; seule la
 //  plume s'abstient quand ce sont des yeux étrangers qui regardent la vue du

@@ -13,11 +13,13 @@ Das Tor `kraftstoffRepository.chatZuruecknehmen` (T50, 13.11., Fiche `kraftstoff
 | Zustand | Bildschirm (TransaktionsChat : Leitstand › Belege, Anträge › Kraftstoff, Tank-Blatt) | Tor |
 |---|---|---|
 | fehlt / anderer Wert (**Standard, AUS**) | wie heute, Byte für Byte : kein Knopf, eine markierte Nachricht zeigt ihren Text, zählt im roten Punkt | wie heute (keine Glocke wird berührt) |
-| `"an"` (und Tor offen) | Knopf « Zurücknehmen » nur an den EIGENEN Nachrichten der letzten 30 Minuten (nie in der Nur-Lesen-Ansicht) ; Frage « Nachricht zurücknehmen — Grund ist Pflicht » ; danach steht bei beiden Seiten « Nachricht zurückgenommen » statt des Textes ; die zurückgenommene Nachricht zählt nicht mehr im roten Punkt | nach dem Zurücknehmen der LETZTEN Nachricht einer Seite wird die Glocke des Fadens (`ks-chat:<tx>` bzw. `ks-chat-ma:<tx>`) im Hintergrund zurückgezogen ; das Tor wartet nicht darauf und bekommt keinen Fehler |
+| `"an"` (und Tor offen) | **Leitstand › Belege (Kraftstoff-Manager)** : Knopf « Zurücknehmen » nur an den EIGENEN Nachrichten der letzten 30 Minuten (nie in der Nur-Lesen-Ansicht) ; Frage « Nachricht zurücknehmen — Grund ist Pflicht » ; danach steht bei beiden Seiten « Nachricht zurückgenommen » statt des Textes ; die zurückgenommene Nachricht zählt nicht mehr im roten Punkt | nach dem Zurücknehmen der LETZTEN Nachricht einer Seite wird die Glocke des Fadens (`ks-chat:<tx>` bzw. `ks-chat-ma:<tx>`) im Hintergrund zurückgezogen ; das Tor wartet nicht darauf und bekommt keinen Fehler |
 
 Gelöscht wird nichts : die Nachricht bleibt in `chats` mit `zurueckgenommen` {am, von, grund}, der Verlauf behält den Anfang des Textes und den Grund.
 
 ## Grenzen (offen)
+
+- **Der Mitarbeiter hat KEINEN Knopf** (Anträge › Kraftstoff, Tank-Blatt) : er SIEHT « Nachricht zurückgenommen », wenn der Manager zurücknimmt. Gemessen am 21.11. in der Bankwelt (PGlite, alle Migrationen, Chromium) : der Server lässt ihn im Faden nur ANHÄNGEN (`chats` : « nur_neu » / « anhaengen ») ; seine Marke würde nicht gespeichert, obwohl das Tor « ok » meldet. Sein Knopf kommt mit dem Server-Los (eigene Migration, eigene Nummer).
 
 - **Kein Server-Auslöser** : die Autorprüfung steht nur im Client-Tor (wie in der Fiche des Tors). Eigenes Los, eigene Nummer — vor dem Einschalten in Produktion zu entscheiden.
 - Die Seite `"kraftstoff"` ist eine Rolle, kein Konto : jeder Kraftstoff-Manager sieht den Knopf an den Nachrichten seiner Seite. Die Glocke an den Mitarbeiter zieht nur das Konto zurück, das sie gesendet hat ; scheitert das, bleibt die Glocke stehen (still, das Zurücknehmen selbst gilt).

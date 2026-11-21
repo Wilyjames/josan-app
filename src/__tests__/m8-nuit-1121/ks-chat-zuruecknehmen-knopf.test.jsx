@@ -17,9 +17,15 @@
 //   ④ la cloche du fil est retirée EN TÂCHE DE FOND quand elle porte le message
 //     retiré (le dernier de son camp) : porte muette et porte qui lève, le geste
 //     n'attend pas (règle du train n°1).
+//   ⑤ le bouton n'est monté que chez le Kraftstoff-Manager (Leitstand › Belege). Mesuré le 21.11 au monde de banc
+//     (PGlite, toutes les migrations, Chromium) : pour un Mitarbeiter le serveur ne laisse qu'AJOUTER au fil
+//     (chats : « nur_neu » / « anhaengen ») ; sa marque de retrait n'est pas gardée alors que la porte répond
+//     « ok ». Tant que le serveur ne la garde pas (lot à part), ses écrans ne passent pas la porte au composant :
+//     ils MONTRENT le retrait du Manager, ils n'offrent pas de bouton qui mentirait.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 const karte = {};
 vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => karte[d] === "an" }));
@@ -192,5 +198,22 @@ describe("④ la porte — la cloche du fil suit, en tâche de fond", () => {
     const r = await nehmen(m, "kraftstoff"); await ruhe();
     expect(r.zurueckgenommen).toBeTruthy();
     expect(MEM[FUELREQ_KEY].chats.find((c) => c.id === m.id).zurueckgenommen).toBeTruthy();
+  });
+});
+
+describe("⑤ le bouton n'est monté que chez le Kraftstoff-Manager", () => {
+  const lire = (rel) => readFileSync(new URL("../../modules/" + rel, import.meta.url), "utf8");
+  it("Leitstand › Belege passe la porte au fil", () => {
+    expect(lire("kraftstoff/components/LeitstandBelege.jsx")).toMatch(/chatZuruecknehmen=\{lt\.chatZuruecknehmen\}/);
+    expect(lire("kraftstoff/hooks.js")).toMatch(/chatZuruecknehmen: aktion\(\(a\) => kraftstoffRepository\.chatZuruecknehmen\(a\)\)/);
+  });
+  it("les écrans du Mitarbeiter ne la passent pas : aucun bouton chez lui, même clé AN", () => {
+    for (const rel of ["kraftstoff/components/MeineAnfragen.jsx", "maB3/TankBlattFil.jsx", "maB3/TankMa.jsx"]) expect(lire(rel)).not.toContain("chatZuruecknehmen");
+    an();
+    const html = renderToStaticMarkup(<TransaktionsChat transaktionId={TX} chats={[msg("c1", "ma", "Mein Text", 5), msg("c2", "kraftstoff", "Falsch gesendet", 3, WEG)]}
+      chatSenden={async () => {}} von="ma" name="Max Probe" toast={() => {}} aufgeklappt />);
+    expect(knoepfe(html)).toBe(0);
+    expect(html).toContain("Nachricht zurückgenommen");   // le retrait du Manager se LIT chez le Mitarbeiter
+    expect(html).not.toContain("Falsch gesendet");
   });
 });

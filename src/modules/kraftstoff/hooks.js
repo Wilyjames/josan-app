@@ -60,7 +60,7 @@ export function useKraftstoff(me) {
         const r = await kraftstoffRepository.chatSenden({ ...args, von: "ma" });
         refresh();
         return r;
-      }, chatZuruecknehmen: async (args) => { const r = await kraftstoffRepository.chatZuruecknehmen({ ...args, von: "ma", maId }); refresh(); return r; },   // NUIT 21.11 : le Mitarbeiter retire SON message — le relais pose son côté et SA fiche, jamais l'écran
+      },
       einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
         const offline = istOffline();
         const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
