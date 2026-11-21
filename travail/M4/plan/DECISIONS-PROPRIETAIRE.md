@@ -1607,3 +1607,7 @@ Ordre : G4a (posé 13:59:05Z, 1043 7367131fb619) → qm → G4b (après R9) → 
 ## 16:55:22Z — MIGRATIONS : autorisation générale (verbatim, propriétaire à M6)
 « Ne me demande plus aucune question. Toutes les migrations, je les autorise déjà. Tu as toutes les autorisations possibles pour tout genre de problème. Ne me demande plus rien. Si tu vois que c'est nécessaire de poser la migration, tu poses. Ne me demande plus rien. Ne bloque plus ton travail à cause de moi. »
 Portée appliquée par M6 : vaut accord direct du propriétaire pour toute migration (dont P1 20261121000100 et P2 20261121051500 de v8d). Restent : verdict CTRL et contrôles md5/+5 (procédure), OUI M3 pour paie/temps, staging avant prod, jamais DELETE, jamais force-push. Un refus du garde-fou de permission n'est jamais contourné : il est rapporté, sans question en attente.
+
+## ~21:00Z (22:00 Berlin) — HOTFIX Sakra-Kanal → Team
+Propriétaire, verbatim (avec une capture de l'onglet Sakra-Kanal de Leistungsnachweise) : « Hotfix :  le sakra canal doit faire allusion a team..sakra canal est now dans team »
+Application M6 : n°437, lot m6/hotfix-sakra-team-1121 (base prod adf5082f8f). Dans LN-Management, l'onglet « Sakra-Kanal » ne monte plus l'ancien canal : il renvoie au Team du bureau, où le fil Sakra vit depuis le hotfix du 13.11. CTRL 21:05Z : empilé en dernier étage de v8f4, après les rejeux en cours, puis e1, bancs LnManagementView, ancres, gate-sweep, rejeu de la tranche concernée et nouveau build de référence. Pas de pose seule.
