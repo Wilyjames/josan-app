@@ -1,0 +1,6 @@
+TRAIN N2 — m6/train-n2-1121 @2fa30c8c64 (arbre d3790d7d3fef), base N1 8986bb8c7f
+- 04:45Z verdict CTRL xyt2 CONFORME (C1-C10), build CTRL = index-r_2VbG_5.js
+- 04:48:12Z staging (wt-hf2b @2fa30c8c64) = index-r_2VbG_5.js (C1 staging OK)
+- 04:49Z avant pose : carte prod 1022 clés md5 23c6cf55c813 ; paquet prod index-tB8iVzlw.js
+- 05:03Z R9 staging : C3 C5 C6 C7 C8 VU OK ; C4 sans données, accepté comme C9 par CTRL (05:04Z)
+- 05:04:09Z → 05:04:49Z npm run deploy, EXIT 0 ; paquet servi index-r_2VbG_5.js (C1 prod OK)
