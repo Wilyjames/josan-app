@@ -1,6 +1,6 @@
-# M8.planung — circuits (état au 2026-11-21T00:17:01Z, première fenêtre, avant RECYCLE)
+# M8.planung — circuits (état au 2026-11-21T00:41:24Z, deuxième fenêtre)
 
-Branche des bancs rouges : m8/nuit-conf2-rouges-1121, tête dbc9b203c31dd73c4c611b499faecfcd009947af (base 5e218490a6). Aucun correctif livré : les deux défauts prouvés touchent la clé de state:conf2 (attend M6).
+Branche des bancs rouges : m8/nuit-conf2-rouges-1121, tête 73f2e78aa0 (base 5e218490a6) : CONF2-1, CONF2-2, DURCH-1, CONF2-3. Aucun correctif livré (clé conf2 / paie : M6, M3). CONF2-1 est confié à M8.conf2.
 
 | module | circuit | état |
 |---|---|---|
@@ -13,9 +13,12 @@ Branche des bancs rouges : m8/nuit-conf2-rouges-1121, tête dbc9b203c31dd73c4c61
 | bestaetigung | statusFuer : v1/conf2, règle verte, heure changée, refus périmé (PS-02) | lu, vérifié sain |
 | bestaetigung (hooks, SchichtBestaetigung) | affichage optimiste, retour en arrière au refus, textes allemands de la carte | lu, sain ; un refus serveur 42501 est « beiseitegelegt » (OfflineLeiste) |
 | einsatzsteuerung (planSenden.weltFuerMa) | le monde du MA garde les positions (map, rangée « verlassen » ajoutée à la FIN) | lu, sain. Remarque : weltFuerMa ne reconnaît la cellule que par le NOM — une cellule au nom ≠ fiche échappe au juge « envoyé / pas envoyé » (même famille que CONF2-2, non prouvé par banc) |
-| einsatzsteuerung (state:wa_ohne) | liste positionnelle « b:t:p@maId » : aucune renumérotation côté client (dupB, delB, rangée effacée) | soupçon, non prouvé ; le serveur (433810) rattrape les rangées par maId, pas les Kästen |
-| bestaetigung | rueck (WhatsApp) erfassen / validieren / Rückgängig, relances (erinnern), absences | pas encore lu |
+| einsatzsteuerung (state:wa_ohne) | liste positionnelle « b:t:p@maId » après renumérotation | vérifié sain : listeAufloesen (planSenden.js:713) retrouve l'orpheline par contenu (clé + maId, même Kasten, même jour) ; sinon la liste est « veraltet » → renvoi bénin |
+| bestaetigung | rueck (WhatsApp) validieren / Rückgängig | vérifié sain : nimmRueckZurueck (rueck.js:239) ne remet « vorher » que si l'entrée porte encore le rueck_id de CE retour ; une réponse plus récente du MA est sautée (uebersprungen). erfassen / erinnern : pas encore lu |
 | bestaetigung | UnbestaetigtBoard (Dispo) : pastilles, listes, cloche de retour | pas encore lu |
-| einsatzsteuerung | Plan senden → cloche → MaHeute ; republication ; deux Disponenten | pas encore lu (seul weltFuerMa) |
-| dispoteam, ketten (ErsatzKetteHost.onWoche remplace tous les blocks de la semaine par ceux de SON écran : à vérifier face à une écriture concurrente), durchfuehrung, phasec | gestes Dispo → travailleur | pas encore lu |
+| einsatzsteuerung | Plan senden → Mitteilung + cloche → MaHeute ; republication (copie par personne, « case quittée ») ; second clic tenu (LAUFEND) | lu, sain. Défaut voisin → CONF2-3 |
+| ketten | ErsatzKetteHost.onWoche (App.jsx:12232) face à un second Disponent | vérifié sain : la semaine rendue est celle de planungRepository.writeWeekZusammengefuehrt (fusion à trois voies sur planBasis, lib/ketten/repository.js:350 et :999), pas la copie de l'écran ; cloche du remplaçant posée et retirée par la chaîne |
+| durchfuehrung | constat « durchgeführt » posé après une renumérotation (second Disponent) | défaut DURCH-1 → banc rouge, non corrigé (paie M3, clé M6) ; aucune empreinte dans l'entrée. Même clé : state:ist / anwesen / psaq, non prouvé |
+| Wochenplan + bestaetigung | remplacer une personne confirmée : boîte (depuis 19.11), cloche de X, case de Y « offen » | circuit décrit (54i7) ; signal manquant côté Dispo (« zuvor bestätigt von X ») ; défaut CONF2-3 (retiré puis remis à la main : bestätigt sans nouvel envoi) → banc rouge, non corrigé |
+| dispoteam, phasec | gestes Dispo → travailleur | pas encore lu |
 | maHeute, ma, maB3, maTeamB1, maTeamB2, maTabbar, maTabbarB2 | écrans du travailleur, droits, textes | pas encore lu |
