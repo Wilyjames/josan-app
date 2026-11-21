@@ -18,7 +18,7 @@ import { dispoLeser } from "../anschlaege/logic.js";
 import { chatRepository } from "../chat/repository.js";
 import { pultAntwortSenden, pultAntwortZiel, pultFadenInhaber } from "../chat/pultAntwort.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import { mitteilungNotif } from "../notifications/ereignisse.js";
+import { mitteilungNotif } from "../notifications/ereignisse.js"; import { mitteilungGlockeZurueck } from "./loeschenGlocke.js";   // nuit 21.11 : 🗑 retire aussi la cloche du Mitarbeiter
 import { notificationsRepository } from "../notifications/repository.js";
 import { INVITE_AN_MITARBEITER, themenSatz } from "../schale/mitteilung-themen.js";
 import { sortiereChatListe } from "./chatListe.js";
@@ -203,7 +203,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
           <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{tt(TOPICS[msgTopic(m)])}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
-              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
+              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)})){const ok=await setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));if(ok!==false)mitteilungGlockeZurueck(m,notificationsRepository);}}}>🗑 {tt("löschen")}</button></span>}</div>
           </div></React.Fragment>);}):<Empty quelle="state:msgs">{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}
         <div ref={endRef}/>
       </div>

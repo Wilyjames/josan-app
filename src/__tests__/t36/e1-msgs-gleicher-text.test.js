@@ -13,12 +13,16 @@ const FIX = new URL("./fixtures/msgs-e1.json", import.meta.url);
 // CORRECTIFS DÉCLARÉS après le déplacement (chacun sous son interrupteur AUS, chacun nommé ici mot pour mot) : E1 les
 // défait avant l'empreinte. Tout le reste du corps doit rester octet pour octet celui de la base.
 //   · A3-app-T5-03 (komm:nur_eigene_nachrichten) : `frisch` exige en plus eigeneNachricht({from:m.from,von:m.von},drole) — AUS : toujours vrai.
+//   · nuit 21.11 (M8.personal, mitteilung-loeschen-glocke) : la suppression d'une Mitteilung retire sa cloche — pas d'interrupteur, déclaré ici.
 const RUECKBAU = [
   ['const frisch=mine&&eigeneNachricht({from:m.from,von:m.von},drole)&&(new Date()-new Date(m.ts))<30*60000;   /* A3-app-T5-03 : sous komm:nur_eigene_nachrichten="an", seul l\'auteur ; AUS = comme avant */',
    "const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;", "eigeneNachricht"],
   // ST-24 (train 41, C2b) : l'ancre de banc `statistiker-mitteilungen` sur l'écran « aucun sujet » (attributs seuls, aucun comportement).
   ['      ? <div className="sec" data-anker="statistiker-mitteilungen" data-wert={drole}><div className="sec-b"><div className="hint">',
    '      ? <div className="sec"><div className="sec-b"><div className="hint">', null],
+  // Nuit 21.11 (M8.personal) : 🗑 « löschen » retire aussi la cloche du Mitarbeiter (loeschenGlocke.js), après une suppression acceptée — sans interrupteur (une cloche de moins, aucun écran changé).
+  ['if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)})){const ok=await setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));if(ok!==false)mitteilungGlockeZurueck(m,notificationsRepository);}}}',
+   'if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}', "mitteilungGlockeZurueck"],
 ];
 const roh = analyse("MsgsView", MODUL);
 const a = (() => {
