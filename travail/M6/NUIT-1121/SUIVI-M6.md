@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 15:08 (Berlin). 400 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 15:09 (Berlin). 400 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -234,7 +234,7 @@ Mis à jour : 21/11 15:08 (Berlin). 400 sujets. Page : https://claude.ai/artifac
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
 | 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 ; LAUF-4 F3 b6e2fc130d (14 docs LAUF-4 + echtzeitKarte générée, 0 trailer) ; suite COMPLÈTE lancée 14:08Z : M6 T1/T2/piège (wt-pile), suite-A T3/T4, suite-C T5, suite-D T6/T7, suite-B T8 → verdict de pose CTRL |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
-| 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | v3 84ef6f2c32 incomplète (code 3 seul) ; v4 lohn ~14:10Z avec les 4 remèdes (aucun montant, carte par côté, stdin) → revue CTRL → staging même sha ×2 |
+| 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | v4 81401788c3 (remèdes af5213c75a) : OUI M3 tx3x ; revue CTRL en cours → 1er lancement staging même sha ×2 (IDENTIQUE, code 0) ; au bus seulement la sortie sans --montants-local |
 
 ## Trains en tests (pile v8) (3)
 
@@ -302,7 +302,7 @@ Mis à jour : 21/11 15:08 (Berlin). 400 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | ACCORD DU PROPRIÉTAIRE 13:5xZ (DECISIONS-PROPRIETAIRE, verbatim). G4a PROD 13:59:05Z → 1043 7367131fb619 = carte CTRL ; +5 VERT 14:04Z ; cmp CTRL demandé (carte-prod-1401Z.tsv). qm : GO CTRL 56sr sous conditions (cmp G4a IDENTIQUE, base 1043, → 1044 e98cf09d45f7). G4b/G4c : R9 au staging par M6 (protocole CTRL), rapports travail/M6/R9-1121/. erinnern_glocke + qualifiziert_glocke : M3 (1213) lève le cmp-paie (cloches), OUI d'avance → R9 + carte CTRL, après qm/G4b/G4c (sauf avis contraire CTRL). |
+| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | ACCORD DU PROPRIÉTAIRE 13:5xZ. G4a PROD 13:59:05Z 1043 7367131fb619 (+5 VERT, cmp CTRL IDENTIQUE) ; qm PROD 14:09:07Z 1044 e98cf09d45f7 (+5 14:14Z). Ensuite G4b (R9 staging par M6 en cours : ersetzt_hinweis, puis entfernen_reihenfolge avec effet), G4c (R9 avec effet), puis erinnern_glocke et qualifiziert_glocke (R9 + carte, sans cmp-paie : M3 9sul, CTRL d'accord). |
 
 ## Condition avant pose ou allumage (8)
 
