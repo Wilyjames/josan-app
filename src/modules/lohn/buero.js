@@ -64,7 +64,7 @@ import { verschmelzen, STAMMDATEN_KEY, LOHNSAETZE_KEY } from "../../lib/lohnsaet
 // phrase doit donc être traduite AU MOMENT DU THROW, comme le fait déjà
 // `verwaltung/repository.js` pour ses cloches. Chaque partie FIXE est une clef,
 // le mois et la liste de profils restent des DONNÉES à côté.
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 Lohn (clé AUS)
 
 export const BUERO_KEY = "state:buero"; // [{id, maId, datum, von, bis, stunden, notiz, akteur, ts, geprueft?}]
 export const BUERO_QK = ["lohn", "buero"];
@@ -449,7 +449,7 @@ const _roh = {
         an: "ma:" + e.maId, typ: "buero_pruefung", prioritaet: "wichtig",
         id: `buero-bearbeitet:${e.id}:${jetzt}`,
         titel: tt("Büro-Stunden korrigiert"),
-        text: `${e.datum} · ${fh(e.stunden)} h → ${neu.datum} · ${fh(net)} h — ${neu.korrigiert.grund}`,
+        text: `${textTag(e.datum)} · ${fh(e.stunden)} h → ${textTag(neu.datum)} · ${fh(net)} h — ${neu.korrigiert.grund}`,
         // BUGS-947 · R1-4 — `view: "lohn"` N'EXISTE PAS POUR UN SALARIÉ. Cette
         // cloche part à `ma:<id>` : l'application du Mitarbeiter n'a pas de vue
         // Lohn, et le lien ne menait nulle part. Les deux cloches voisines de
@@ -512,7 +512,7 @@ const _roh = {
         an: "ma:" + e.maId, typ: "buero_geprueft", prioritaet: "normal",
         id: `buero-geprueft:${e.id}`,
         titel: tt("Bürostunden geprüft"),
-        text: `${e.datum} · ${fh(e.stunden)} h`,
+        text: `${textTag(e.datum)} · ${fh(e.stunden)} h`,
         ziel: { tab: "stunden" } });
     } catch (err) { console.warn("[buero]", err); }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
@@ -612,7 +612,7 @@ const _roh = {
         an: "ma:" + e.maId, typ: "buero_pruefung", prioritaet: "wichtig",
         id: `buero-pruefung-aufgehoben:${e.id}`,
         titel: tt("Entscheidung zurückgenommen") + " — " + tt("Büro-Stunden"),
-        text: `${e.datum} · ${fh(e.stunden)} h — ${neu.gepruefetZurueck.grund}`,
+        text: `${textTag(e.datum)} · ${fh(e.stunden)} h — ${neu.gepruefetZurueck.grund}`,
         ziel: { tab: "stunden" } });   // R1-4 : même correction, mêmes heures
     } catch (err) { console.warn("[buero]", err); }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
