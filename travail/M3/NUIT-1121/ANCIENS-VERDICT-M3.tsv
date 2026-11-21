@@ -2,22 +2,22 @@ n	branche@tete	verdict	priorite	mesure(present/applicable/conflit)	raison
 1	m1/ba-05-material-1111@371e5ebea4	ABSORBÉ	-	22/0/20	train lauf4 : la plupart des fichiers déjà en prod, le reste a été réécrit depuis
 2	m1/ba-04-chantier-1111@0e9e7fe4dd	ABSORBÉ	-	9/0/6	train lauf4 : la plupart des fichiers déjà en prod, le reste a été réécrit depuis
 3	a/u-app3-c-1111@3fe94aee66	ABSORBÉ	-	10/1/6	train lauf4 : la plupart des fichiers déjà en prod, le reste a été réécrit depuis
-4	m2/fautes-app-nw-1112@f8b8e63c4b	LOT NEUF	R6	4/0/7	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
+4	m2/fautes-app-nw-1112@f8b8e63c4b	LOT NEUF	R6	4/0/7	à REMESURER avec la carte de prod (F3 pvqs) avant toute réécriture
 5	m2/fix-verw-2-1111@bfbfabd15b	ABSORBÉ	-	5/3/10	mesure F3 up9h : banc vert sur la prod (ou version prod du banc verte)
-6	m1/ba-13-t05-1112@edf999fc08	LOT NEUF	R10	0/0/3	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
+6	m1/ba-13-t05-1112@edf999fc08	LOT NEUF	R10	0/0/3	à REMESURER avec la carte de prod (F3 pvqs) avant toute réécriture
 7	m1/ba-22-d5-39-1113@a25007278a	ABSORBÉ	-	16/0/10	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
 8	a/u-app1-f-1111@806a725da7	PLUS TARD	P2	0/0/1	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 9	a/u-app3-e-1111@8e6e0f5c5e	PLUS TARD	P2	0/0/2	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 10	coord/lohn-mineurs@14af4c53ce	ABSORBÉ	-	77/1/64	migrations déjà en prod (même fichier) (41/42) ; migration 20261107155100 absorbée (ligne 87)
-11	m1/lohn-algo-okt-1111@d549498862	LOT NEUF	R1	1/0/3	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
+11	m1/lohn-algo-okt-1111@d549498862	ABSORBÉ	-	1/0/3	remesure F3 pvqs avec la carte de prod : clé déjà « an » en prod, banc vert → actif
 12	m2/zero-pr-dispo-l-04-1111@fb45682837	ABSORBÉ	-	43/0/40	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
 13	m2/audit-parcours-1111@76f59c4e63	PLUS TARD	P2	2/1/4	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 14	m2/zero-pr-tl-c-04-1111@9e0a2100ac	ABSORBÉ	-	43/0/40	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
-15	a/l-audit-lohn-2-1111@22c04da55e	LOT NEUF	R3	0/0/6	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
-16	a/l-audit-lohn-3-1111@1128782475	LOT NEUF	R9	0/0/2	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
+15	a/l-audit-lohn-2-1111@22c04da55e	ABSORBÉ	-	0/0/6	remesure F3 pvqs avec la carte de prod : clé déjà « an » en prod, banc vert → actif
+16	a/l-audit-lohn-3-1111@1128782475	ABSORBÉ	-	0/0/2	remesure F3 pvqs avec la carte de prod : clé déjà « an » en prod, banc vert → actif
 17	a/u-app1-ba07-f9-1111@3634b62af1	PLUS TARD	P2	0/0/1	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 18	a/hotfix-ecrans-bureau-1111@d478431b3a	PLUS TARD	P2	0/0/1	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-19	a/l-audit-lohn-1111@bdba06a317	LOT NEUF	R2	0/0/5	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
+19	a/l-audit-lohn-1111@bdba06a317	ABSORBÉ	-	0/0/5	remesure F3 pvqs avec la carte de prod : clé déjà « an » en prod, banc vert → actif
 20	a/w1-verlauf-lib-1112@3600fbe41b	REFUSÉ	-	0/1/1	clé refusée verlauf:ganz (migration verlauf_seite_brut)
 21	audit/vorschlag-d16-zuschlag-basis@8811bcbee9	ABSORBÉ	-	1/0/4	mesure F3 up9h : banc vert sur la prod (ou version prod du banc verte)
 22	coord/lohn-ouverts@cfc21c8bb1	ABSORBÉ	-	17/2/32	migrations déjà en prod (même fichier) (8/9) ; migration 20261107190100 absorbée (ligne 88)
@@ -25,13 +25,13 @@ n	branche@tete	verdict	priorite	mesure(present/applicable/conflit)	raison
 24	coord/preuves-paie-reelle-a@e8230dbc22	ABSORBÉ	-	3/0/7	mesure F3 up9h : banc vert sur la prod (ou version prod du banc verte)
 25	coord/stat-mineurs@fabec25743	ABSORBÉ	-	0/0/2	mesure F3 up9h : banc vert sur la prod (ou version prod du banc verte)
 26	coord/zf01-suite@de80c9e587	ABSORBÉ	-	0/0/8	mesure F3 up9h : banc vert sur la prod (ou version prod du banc verte)
-27	feat/lohn-einstellungen-panel@ebf2bd5bd9	LOT NEUF	R12	5/2/16	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
-28	feat/qcm-los-a1@3074351c06	LOT NEUF	R11	0/0/7	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
-29	feat/qcm-los-b2@ae41f1e894	LOT NEUF	R5	0/1/6	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
-30	feat/qcm-los-u1@b426bc02b4	LOT NEUF	R7	0/0/3	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
-31	fix/k1-urlaub-jahreswechsel@b621430c68	LOT NEUF	R8	0/1/6	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
+27	feat/lohn-einstellungen-panel@ebf2bd5bd9	LOT NEUF	R12	5/2/16	à REMESURER avec la carte de prod (F3 pvqs) avant toute réécriture
+28	feat/qcm-los-a1@3074351c06	LOT NEUF	R11	0/0/7	à REMESURER avec la carte de prod (F3 pvqs) avant toute réécriture
+29	feat/qcm-los-b2@ae41f1e894	LOT NEUF	R5	0/1/6	à REMESURER avec la carte de prod (F3 pvqs) avant toute réécriture
+30	feat/qcm-los-u1@b426bc02b4	LOT NEUF	R7	0/0/3	à REMESURER avec la carte de prod (F3 pvqs) avant toute réécriture
+31	fix/k1-urlaub-jahreswechsel@b621430c68	ABSORBÉ	-	0/1/6	remesure F3 pvqs avec la carte de prod : clé déjà « an » en prod, banc vert → actif
 32	fix/luecken-dokumente@92ba0aa9e5	PLUS TARD	P2	2/1/5	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-33	fix/r34-lohn-g1@057e346d68	LOT NEUF	R4	0/0/1	mesure F3 up9h : banc ROUGE sur la prod → réécrire, clé AUS, R9, cmp paie AN/AUS, OUI M3 tête par tête
+33	fix/r34-lohn-g1@057e346d68	LOT NEUF	R4	0/0/1	à REMESURER avec la carte de prod (F3 pvqs) avant toute réécriture
 34	fix/r3636-lohnkosten@77bbe3f0c2	PLUS TARD	P1	0/0/1	sans banc : écrire d’abord un banc sur la prod (rouge ?) puis reclasser
 35	hotfix-lohn-pruefen@61bf52041b	PLUS TARD	P2	1/0/5	bancs inexécutables sur la prod : après la nuit
 36	m1/a3-app-fix-1113@19d35428ca	ABSORBÉ	-	0/0/2	mesure F3 up9h : banc vert sur la prod (ou version prod du banc verte)
