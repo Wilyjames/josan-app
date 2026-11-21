@@ -308,7 +308,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
           {zrModus === "zeitraum" && <>
             {zrNr && (zrInfo.hat
               ? (zrMapped
-                  ? <div className="fns" style={{ color: C.green, margin: "6px 0" }}>
+                  ? <div className="fns" style={{ color: lesbar(C.green), margin: "6px 0" }}>
                       🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("Von/Bis vorbelegt")}
                     </div>
                   : <div className="fns" style={{ color: lesbar(C.amber), margin: "6px 0" }}>
