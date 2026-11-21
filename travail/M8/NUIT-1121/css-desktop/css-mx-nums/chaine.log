@@ -1,0 +1,22 @@
+tête fbb3aa1f83941984a9b9963bdc96ea8acf1b3883 branche m8/nuit-css-mx-nums-1121
+kontrollen.mjs passage 1 : 0
+kontrollen.mjs passage 2 : 0
+kontrollen : point fixe après 2 passage(s)
+scripts/v10/lauf4/liens.mjs : 0
+scripts/v10/lauf4/liens.mjs --plan : 0
+scripts/v10/lauf4/liens.mjs --tabellen : 0
+scripts/v10/lauf4/liens.mjs --ancres : 0
+scripts/v10/lauf4/profil-tage.mjs : 0
+scripts/v10/lauf4/joubar.mjs : 0
+scripts/v10/lauf4/ecran/leseplan.mjs : 0
+scripts/v10/lauf4/leser-anker.mjs --tabelle : 0
+scripts/v10/lauf4/leser-anker.mjs --lots v3 --tabelle : 0
+scripts/v10/lauf4/leser-anker.mjs --lots kontrolle --tabelle : 0
+scripts/v10/lauf4/leser-anker-poser.mjs : 0
+scripts/v10/lauf4/liens.mjs --plan --controle : 0
+scripts/v10/lauf4/refus-motif-leer.mjs : 0
+artefacts modifiés : 13 fichier(s)
+lignes changées hors horodatage / kopf : 0
+après revert : 0 fichier(s) modifié(s)
+étape 6 (12 bancs lauf4 + gate-sweep) : 0
+ Test Files 13 passed (13)  Tests 196 passed (196) 
