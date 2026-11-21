@@ -3951,3 +3951,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Le cmp de G4a attend la carte prod TSV de M6.
   - qm : GO maintenu, sous ces conditions : +5 G4a vert, cmp G4a IDENTIQUE, base 1043 7367131fb619, résultat 1044 e98cf09d45f7, retour par value - qm.
   - G4b/G4c : protocole R9 envoyé à M6 (staging, une clé à la fois, avec contre-cas et témoin AUS, données de test nettoyées par l'app).
+
+- 14:06Z · **cmp G4a PROD : IDENTIQUE.** carte-prod-1401Z.tsv (M6), comparée clé par clé à ma carte G4a.json : 1043 = 1043, 0 clé en plus ou en moins, 0 valeur différente. Prod = 910f842c21 + 1043 7367131fb619.
+  - qm reste à GO, avec un seul préalable : le +5 de G4a (14:04Z) vert.
+- 14:06Z · M3 9sul : erinnern_glocke et qualifiziert_glocke ne sont PAS des G3 de calcul (cmp-paie levé par M3, OUI carte d'avance) ; il leur faut seulement le R9 staging et la carte. Mon R9 reste requis.
+  - n°114 : M3 se range à G3 à l'allumage (kw4j).
+  - LAUF-4 v8c b6e2fc130d (14 artefacts + echtzeitKarte), annoncé avec une chaîne à 0 ; le banc LAUF-4 tourne chez F3. Je le contrôle (docs + echtzeitKarte seuls) dès son rendu.
