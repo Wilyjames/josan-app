@@ -4038,3 +4038,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:56Z · v8c, correctif ETAT-CIBLE (docs/schalter, hors src) : la voie (b) est ADMISE. Étage 26 = fusion pure, sur b6e2fc130d, d%un commit enfant de 6532d6f7ec ne touchant que ETAT-CIBLE.json (+1 entrée). La tête diffère de b6e2 par ce fichier seul. À rejouer : t12, la tranche 7 et les 9 bancs lecteurs (liste M6), plus une morsure CTRL de t12.
 
 - 14:58Z · Notes T6/T7 v8c lues. T6 : 1 rouge de durée, vert seul ; 4 sautés de la liste de référence. T7 : vrai rouge t12 → étage 26 ; lot-d4 = durée ; 2 sautés de la liste de référence. Témoin cmp par sha : plus nécessaire. Le push refusé par le garde-fou de lohn n%a pas été contourné.
+
+- 15:00Z · Suite v8c, part M6 : T1 EXIT 0 ; PIÈGE 6/6, 38/38.
+  - T2 a 4 rouges :
+    - 2 gardes p015, que le piège juge (vert) ;
+    - papierkorb ⑧ : durée, vert seul ;
+    - **un 2e VRAI ROUGE**, u-app1-d-1111/p056-lohnabrechnungen « 056-3 » : l'ancre texte d'App.jsx l.13879 (del) ne suit pas 9b07c78f48, entré par l'étage 14 n°221.
+  - **Forme ADMISE** : étage 27, banc seul, enfant de 8c8661879a, fichier p056 seul, rouge sans / vert avec. Le cas 056-3 doit rester exigé (lecture fraîche) : je lis le diff avant l'e1.
+  - La tête doit différer de b6e2 par ETAT-CIBLE.json et p056 seuls.
+  - On rejoue sur la tête : t12, T7, les 9 bancs ETAT-CIBLE, p056 et T2.
+- 15:00Z · **ÉCART CTRL (n°221)** : à la revue de n°221 (pile B), je n'ai pas rejoué les bancs d'ancre texte d'App.jsx (p056).
+  - Nouvelle règle CTRL : tout lot qui change une ligne d'App.jsx doit passer, avant mon CONFORME, les bancs qui citent ce fichier par ancre (git grep -l "legacy/App.jsx" src/__tests__ croisé avec le texte de la ligne changée).
