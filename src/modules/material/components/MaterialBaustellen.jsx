@@ -106,7 +106,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   const lager = useMemo(() => (inventar || []).map((a) => ({ a, frei: artikelStand(a, bewegungen, { verbrauch }).imLager }))
     .filter((x) => x.frei > 0).sort((x, y) => String(x.a.name).localeCompare(String(y.a.name), "de")), [inventar, bewegungen, verbrauch]);
   const freiJe = useMemo(() => new Map(lager.map(({ a, frei }) => [a.id, frei])), [lager]);
-  const meldungen = useMemo(() => offeneMeldungen(mat && mat.nichtErhalten, bewegungen, { inventar }) || [], [mat, bewegungen, inventar]);
+  const meldungen = useMemo(() => offeneMeldungen(mat && mat.nichtErhalten, bewegungen, { inventar, now: jetzt }) || [], [mat, bewegungen, inventar, jetzt]);
   const bilanzVon = (bs) => baustelleBilanz({ baustelle: bs, ausgabe: ausgabeVon(bs), gruppe: gruppeVon(bs), bewegungen, meldungen, inventar });
   const gruppeVon = (bs) => gruppenAlle.find((g) => normName(g.baustelle) === normName(bs)) || null;
   const ausgabeVon = (bs) => ausgabeListe({ planZeilen: planListeFuer(planListe, bs), gruppe: gruppeVon(bs), frei: freiJe,

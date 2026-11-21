@@ -357,8 +357,10 @@ export const STAND_JE_EIGENTUM = Object.freeze({
  *
  * @returns {Array|null} `null` quand le magasin n'a pas été lu.
  */
-export function materialNichtErhaltenQuelle(meldungen, bewegungen) {
-  const offen = offeneMeldungen(meldungen, bewegungen);
+export function materialNichtErhaltenQuelle(meldungen, bewegungen, { inventar = null, now = null } = {}) {
+  // NUIT 21.11 · le catalogue et l'instant voyagent jusqu'au juge (S176-5, BA-05 · A6) : sans eux, la remise
+  // enregistrée ne fermait le manque ni dans la Mappe ni dans la file de la Materialverwaltung.
+  const offen = offeneMeldungen(meldungen, bewegungen, { inventar, now });
   if (offen === null) return null;
   return offen.map((m) => ({
     // LE NOM QUE L'ÉCRAN MONTRE EST L'ÉQUIPEMENT, ET IL VA DANS `title`.
@@ -428,7 +430,7 @@ export function materialNichtErhaltenQuelle(meldungen, bewegungen) {
 export function materialNichtBereitQuelle({ inventar, bewegungen, nichtErhalten, weeks, now } = {}) {
   if (!Array.isArray(inventar) || !Array.isArray(bewegungen) || !Array.isArray(weeks)) return null;
   if (!(now instanceof Date) || Number.isNaN(now.getTime())) return null;
-  const gemeldet = materialNichtErhaltenQuelle(nichtErhalten, bewegungen);
+  const gemeldet = materialNichtErhaltenQuelle(nichtErhalten, bewegungen, { inventar, now });
   if (gemeldet === null) return null;
   const engpass = materialEngpass(inventar, bewegungen, weeks, { now }).map((e) => ({
     // L'équipement est le nom que l'écran montre (`title` d'abord, voir
