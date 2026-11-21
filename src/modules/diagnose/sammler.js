@@ -107,6 +107,7 @@ export const ERLAUBTE_PREFIXE = [
   // est rejouée) : la file locale des cloches de CET appareil, en attente de réseau
   // (modules/notifications/warteschlange.js, WS_KEY). La clé s'ajoute à la liste, jamais l'inverse.
   "josan.glocke.warteschlange", // file locale des cloches hors réseau (A5)
+  "josan.glocke.rueckzug", "josan.schichtGlockeSoldeOffen", // v8f4 (CTRL bz6o) : file des retraits hors réseau (n°188 E, notifications/warteschlange.js) ; mémo local du solde des cloches de Schicht (n°199, notifications/repository.js SOLDE_MERKER)
   // ============================================================
   //  QUATRIÈME RÉCIDIVE, 08.10.2026, VUE PAR PROPRIETAIRE SUR SON ÉCRAN :
   //  « 🟠 2 Schlüssel außerhalb des Schemas — josan:navigation,
