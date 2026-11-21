@@ -15121,7 +15121,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .wm-schicht-tuer .wm-tuer-kopf,.wm-schicht-tuer .wm-lang{display:none}
  .wm-schicht-tuer .wm-kurz{display:inline}
  .wm-navi{margin-left:0}
- .wm-navi-knopf,.wm-inhalt summary{min-height:44px}
+ .wm-navi-knopf,.wm-inhalt summary{min-height:44px}.wm-inhalt-liste{right:auto;left:0;max-width:calc(100vw - 24px)}/* M8 21.11 : au téléphone le bouton est à gauche ; ancrée à droite, la liste sortait de 145 px */
  .wm-linien .wm-zelle{height:auto;min-height:var(--wm-karte-h)}
  .wm-linien .wm-zelle.wm-leer{min-height:44px}
  .wm-linien .wm-leer .wm-tag-plus{opacity:1}
