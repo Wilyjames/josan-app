@@ -50,6 +50,8 @@
 | 45 | css-d-uk-leerstand | m8/nuit-css-d-uk-leerstand-1121 @31ae5bda96 | JSX UnterkunftUebersicht.jsx 2+/2− (couleur) | LAUF 4 entière à 0 ; train N2 |
 | 46 | gruppe-senden-relecture | m8/nuit-gruppe-senden-relecture-1121 @da5d53c67f (arbre f7da2b2ca098) | app (maTeamB2), sans clé | LAUF 4 à 0 ; train N2 |
 | 47 | stat-alarm-glocken | m8/nuit-stat-alarm-glocken-1121 @904ee4fb21 (arbre 557d72dff5b0) | app (statistik), clé statistik:alarm_glocken_raeumen_1121 AUS | kontrollen 0 ; train N2 |
+| 48 | bautagebuch-entwurf | m8/nuit-bautagebuch-entwurf-1121 @e1605ad49d (arbre 604a2e324c07) | app (bautagebuch JSX 4+/4−), clé bautagebuch:abgelehnt_entwurf_1121 AUS | kontrollen 0 ; train N2 |
+| 49 | dok-wiederhergestellt-glocke (+ n°43 + n°29) | m8/nuit-dok-wiederhergestellt-glocke-1121 @a4b02be053 (arbre 3d5bd3bec8b5) | app (verwaltung), clé verwaltung:wiederhergestellt_glocke_1121 AUS | TÊTE de la pile verwaltung dans N2 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
@@ -63,4 +65,4 @@ TRAIN N1 proposé à CTRL (22u6, 01:19Z) : n°8, 9, 13, 14, 34, 11, 17, 33, 7, 1
 
 CTRL 6soo (01:31Z) : N1 sans n°7/12 ; n°21/25 admis ; train styles.js ACCEPTÉ (n°24, 26, 30).
 
-ORDRE verwaltung/repository.js (ligne d'import commune) : n°29 → dok-pruefung-glocke (empilé) → vw17 n°10 (empilé sur n°29, SEUL).
+ORDRE verwaltung/repository.js (ligne d'import commune) : n°29 → n°43 dok-pruefung → n°49 dok-wiederhergestellt (tête a4b02be053, N2) → vw17 n°10 (empilé sur a4b02be053, SEUL).
