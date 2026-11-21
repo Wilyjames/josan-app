@@ -34,10 +34,10 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
     setBusy(true); setFehler("");
     try {
       const fa = foto ? await fotosAblegen([foto], `Schaden-${fzId}`) : { ids: [], ohneNetz: false };
-      await fuhrparkRepository.schadenMelden({ fahrzeugId: fzId, maId: me.id, maName: me.name, art, beschreibung: text,
+      const r = await fuhrparkRepository.schadenMelden({ fahrzeugId: fzId, maId: me.id, maName: me.name, art, beschreibung: text,
         zeitpunkt: zp.toISOString(), ort, spaetGrund: alt ? spaet : null, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}) });
       queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
-      toast && toast("✓ " + tt(`${SCHADEN_ART_WORT[art]} gemeldet — der Fuhrpark wurde benachrichtigt`) + (fa.ohneNetz ? " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT) : ""), fa.ohneNetz ? "warn" : undefined);
+      toast && toast("✓ " + tt(`${SCHADEN_ART_WORT[art]} gemeldet — der Fuhrpark wurde benachrichtigt`) + (fa.ohneNetz ? " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT) : "") + (r && r.monatGeschlossen ? " · " + tt(SCHADEN_TEXTE.monatZu) : ""), (fa.ohneNetz || (r && r.monatGeschlossen)) ? "warn" : undefined);   // NUIT 21.11 (n°179) : sous clé, le mois clos se dit
       setOffen(false); setText(""); setSpaet(""); setOrt(""); setFoto(null);
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { setBusy(false); }
