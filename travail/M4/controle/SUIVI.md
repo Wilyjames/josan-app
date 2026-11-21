@@ -4554,3 +4554,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - n°256 et lese-reprise non ancêtres ; 0 trailer ; 0 migration ; 16 fichiers, 205+/27−.
   - Bancs ciblés CTRL et build de référence lancés. Règle n°7 : src change (App.jsx, MaPlan, Stammdaten), donc **suite complète requise** avant la pose (T1-T8 + piège, M6).
   - Il faut le OUI M3 sur e1798eee0d.
+
+- 22:43Z · **Vérification « rien d'oublié » (question du propriétaire).** Contrôle par git merge-base --is-ancestor contre la prod servie 816b6d8e4c (index vérifié par curl) :
+  - **EN PROD (22 lots)** : clés G3 v8c, v8e2, n°188 C, n°234, n°54, n°229a, n°199/200/278 et sa borne nommée, uk212, n°148 corrigé, n°188 E, n°17 (code), constat au_fehlt, correctif des 10 rouges, **hotfix n°437 Sakra-Kanal**, n°211 ×2, n°112, n°188 D, n°149, migrations e18_01 et n°143 (et 030000 n°54, 130000 n°76).
+  - **PAS ENCORE EN PROD (v8g 50f0e2833b)** : **hotfix n°439 Schreibrechte** (e1798eee0d) et l'alignement n°148 (f47619c97d). e1 CONFORME ; bancs CTRL en cours ; suite complète à faire ; OUI M3 à redonner pour n°439.
+  - **Exclus par écrit** : n°256 (NON M3) et lese-reprise. Ni en prod, ni dans v8g.
+  - **Clés encore éteintes, avec un circuit prévu** : n°17 (R9 390 px à refaire), ma:sakra_maid_1121 (R9 homonyme + renommé après v8g), abwesenheit:waechter_nicht_beim_lesen_1121 (allumage NON M3), eigen_eintrag.chats_autor (n°143), plus les 54 clés AUS suivies par M8.
+  - **À faire en v8g** : repointer la sonde lnb-2 S169 ; m02 « posé » pour 120000 ; M3.smart n°438 à son RENDU.
+  - Compte de M8 (controle-prod) : 0 OUBLIÉE, le reste hors prod est planifié. DECISIONS du jour : 2 hotfix (Sakra-Kanal : en prod ; Schreibrechte : v8g).
+  - Build de référence v8g 50f0 : index-B7WvZzwb.js 114b47e2b543, 139 assets.
