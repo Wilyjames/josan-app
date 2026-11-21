@@ -729,7 +729,7 @@ const _projekteRepositoryRoh = {
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
           text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
-    if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {});
+    if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {}); const vorher = ((n.verlauf || []).slice(-1)[0] || {}).von, erledigt = [...(vorher === "eingereicht" ? NACHTRAG_EINGEREICHT_EMPFAENGER.map((d) => "nt-ein:" + d + ":" + id) : []), ...(status === "abgerechnet" || status === "storniert" ? NACHTRAG_ABRECHENBAR_EMPFAENGER.map((d) => "nt-abr:" + d + ":" + id) : []), ...(status === "storniert" ? ["nt-ent:" + id] : [])]; if (erledigt.length) await notificationsRepository.zurueckziehenAlle(erledigt).catch(() => {});   // NUIT-1121 (§11.1) : la cloche meurt avec son fait — tranché ou repris : plus de « eingereicht » ; facturé ou storniert : plus de « abrechenbar » ; storniert : plus de « genehmigt ». ATTENDU : un « eingereicht » rejoué juste après ne doit pas être emporté par ce retrait
     await invalidiere();
     return n;
   },
