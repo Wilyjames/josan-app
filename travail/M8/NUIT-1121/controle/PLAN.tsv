@@ -281,3 +281,5 @@ VERDICT M8 v8f4b 750bef5eae : pas d'objection (étage = lot, 100/100)	m6/pile-v8
 n°439 Schreibrechte e1798eee0d : cellule domaine à l'octet (bauB 23/23), 254 fichiers verts sur fusion 816b ; v8g 1er étage	m8/nuit-schreibrechte-karten-1121
 v8f4 EN PROD 816b6d8e4c 22:35Z (q18v, cmp CTRL 3ytl)	m6/pile-v8f4-1121
 n°439 Schreibrechte (v8g 1er étage)	m8/nuit-schreibrechte-karten-1121
+n°148 alignement (v8g, OUBLIÉE au contrôle prod 816b)	m8/nuit-sakra-maid-align-1121
+CONTRÔLE PROD 816b6d8e4c 22:40Z : n256 absent ; 242 en prod / 19 hors ; 1 OUBLIÉE (align n°148) → v8g	m6/pile-v8f4-1121
