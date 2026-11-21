@@ -255,7 +255,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       // Recht gelockert — nur das bestehende kommt jetzt immer an.
       aufrechnungFreischalten: entscheidung((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
-      chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
+      chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)), chatZuruecknehmen: aktion((a) => kraftstoffRepository.chatZuruecknehmen(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
       rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)),   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
       rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),

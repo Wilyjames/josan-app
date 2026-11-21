@@ -23,7 +23,7 @@
 import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
 import { torWache } from "../../lib/torwache.js"; import { tagAbsageAn, tagAbsageFehler, abgesagtSchreiben, fahrtenAbgesagtDer, absageText } from "./tagAbsage.js";   // T45.2 : le refus d'un jour, avec son motif (AUS kraftstoff:tag_absage_grund_1119)
 import { logEreignis } from "../../lib/verlauf.js"; import { schichtNeuFehler, schichtBelegtDurch, korrekturAn, korrigierbar, korrekturAnwenden, KORREKTUR_AUS_TEXT, KORREKTUR_ZU_SPAET_TEXT, SCHICHT_BELEGT_TEXT } from "./anfrageKorrektur.js"; // HOTFIX TANK 13.11 (B)(C), interrupteur kraftstoff:anfrage_korrektur, AUS = aujourd'hui
-import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; import { chatZuruecknehmenAn, darfChatZuruecknehmen } from "./chatZuruecknehmen.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
+import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; import { chatZuruecknehmenAn, darfChatZuruecknehmen, chatZuruecknehmenKnopfAn, chatGlockeNachZuruecknehmen, chatZuruecknehmenGehalten } from "./chatZuruecknehmen.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
@@ -2574,7 +2574,7 @@ const kv = {
     const chats = S.chats || [];
     const alt = chats.find((m) => m && m.id === id);
     if (!alt) throw new Error("Nachricht nicht gefunden");
-    if (alt.zurueckgenommen) return alt;
+    if (alt.zurueckgenommen) { if (chatZuruecknehmenKnopfAn()) await chatZuruecknehmenGehalten({ id, key: FUELREQ_KEY }); return alt; }   // NUIT 21.11 : « déjà retiré » se vérifie aussi au serveur (la file locale d'un Mitarbeiter garde sa marque refusée)
     const tx = S.transaktionen.find((t) => t.id === alt.transaktionId);
     const anfrage = tx ? S.anfragen.find((a) => a.id === tx.anfrageId) : null;
     const anfrageMaId = anfrage ? anfrage.maId : null;
@@ -2582,11 +2582,11 @@ const kv = {
       throw new Error("Nur wer die Nachricht geschrieben hat, kann sie zurücknehmen");
     if (!darfChatZuruecknehmen(alt, { von, maId, anfrageMaId })) throw new Error("Zurücknehmen geht nur in den ersten 30 Minuten");
     const msg = { ...alt, zurueckgenommen: { am: new Date().toISOString(), von: clean(name) || alt.name || null, grund: clean(grund) } };
-    await sSet(FUELREQ_KEY, { ...S, chats: chats.map((m) => (m && m.id === id ? msg : m)) });
+    await sSet(FUELREQ_KEY, { ...S, chats: chats.map((m) => (m && m.id === id ? msg : m)) }); if (chatZuruecknehmenKnopfAn()) await chatZuruecknehmenGehalten({ id, key: FUELREQ_KEY });   // NUIT 21.11 (ordre M6 4rfb) : la porte RELIT et refuse si le serveur n'a pas gardé la marque — sous la clé du bouton
     await logEreignis({ domaene: "kraftstoff", aktion: "nachricht_zurueckgenommen", ref: alt.transaktionId,
       vorher: "gesendet", nachher: "zurueckgenommen", grund: clean(grund),
       details: { nachricht: id, von: alt.von, name: msg.zurueckgenommen.von, auszug: String(alt.text || "").slice(0, 120) || null } });
-    return msg;
+    if (chatZuruecknehmenKnopfAn()) chatGlockeNachZuruecknehmen({ chats, msg, zurueckziehen: (gid) => notificationsRepository.zurueckziehen(gid) }); return msg;   // NUIT 21.11 : la cloche du fil suit, en tâche de fond, sous la clé neuve du bouton
   },
 };
 
