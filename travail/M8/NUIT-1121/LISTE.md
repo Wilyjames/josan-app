@@ -39,7 +39,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 | demande | agent | état |
 |---|---|---|
 | R9 local kraftstoff:konto_verwaist_1119 | M8.fuhrpark | demandé |
-| R9 local material:miete_ende_projekt_abschluss | M8.material | demandé |
+| R9 local material:miete_ende_projekt_abschluss | M8.material | PASS (réserve de droits à lever), transmis à M6 |
 | R9 local verwaltung:lesefehler_nicht_planbar | M8.personal | ÉCHEC provisoire : clé inerte, valeur « ein » ; transmis à M6 |
 | enquête abwesenheit:zurueck_frisch | M8.personal | demandé |
 | enquête netz:app_config_wache | M8.fuhrpark | demandé |
