@@ -103,7 +103,7 @@
 | 98 | 5 textes d erreur du chemin de la réponse (fehlerKlartext : vouvoiement, « Kollision (mehrdeutig) », semaine_nom, « Bitte erneut speichern », « Speicher voll ») (c6i5 c) | à F3 | texte seul, sans clé | train N3 |
 | 99 | css-sombre-team-kopfzahl | m8/nuit-css-sombre-team-kopfzahl-1121 @4f98302204 (arbre 77f92570afa0, omze), base N1 | kommRahmen.css l.274 1+/1− ; sans clé | rouge 2 → vert 78/78 ; train N3 |
 | 100 | css-gefahr-knopf : Bestaetigen.jsx l.150, bouton dangereux 2,06:1 (deux thèmes) | m8/nuit-css-gefahr-knopf-1121 (annoncée, g55x) | JSX partagé 1+/1− → chaîne LAUF 4 ; sans clé | RETIRÉ (F3 n6o5) : doublon du n°32 (dans N2) ; exception proposée |
-| 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | App.jsx 1+/1− ; paie | ATTEND OUI M3 |
+| 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | App.jsx 1+/1− ; paie | RENDU @c3bf6de0f8 (hzqz, 17/17, OUI M3 607w) ; SEUL (App.jsx l.16070) ; pile des seuls |
 | 102 | lohn-abrechnung-glocke : cloche du bulletin supprimé + pastille « neu » (bulletin A/B, App.jsx l.13879 réservée) (ctmb) | rien codé | paie | ATTEND OUI M3 |
 | 103 | zeitbefund : cloche « bitte qualifizieren » jamais retirée + 2 constats abwesenheit (whb7) | rien codé | paie / heures | ATTEND OUI M3 |
 | 104 | check-in corrigé à quatre yeux (team_checkin_korrigieren) : aucune cloche au travailleur (v4ef C) | rien codé | heures | ATTEND OUI M3 |
@@ -247,7 +247,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | à coder F3 | app, texte seul, sans clé | train suivant |
 | 204 | [lot] banc de mesure n°145 @0635d83a72 | m8/nuit-personal-lesefehler-mesure-1121 | bancs | relecture F3 puis train des bancs |
 | 205 | [condition] avant d allumer fahrgemeinschaft:vorschlag_glocke_weg_1121 (n°192) : (1) glocken.js:100 liste de rôles en paramètre par défaut (= FG_VORSCHLAG_EMPFAENGER), invisible au Rollen-Inventar → la rendre requise ou l inscrire ; (2) banc « envoi lent puis retrait → aucune cloche restante » (CTRL, revue HN3 05:19Z) | à coder F3 | — | ne bloque pas la pose HN3 |
-| 206 | [lot] css-m-schicht-kacheln @836f37729d (rejoué vert F3, pas encore transmis, 4y83) | m8/nuit-css-m-schicht-kacheln-1121 | CSS | tête HN4 après RENDU |
+| 206 | [lot] css-m-schicht-kacheln @836f37729d (rejoué vert F3, pas encore transmis, 4y83) | m8/nuit-css-m-schicht-kacheln-1121 | CSS | RENDU (hzqz, 17/17) ; tête HN4 |
 | 207 | [lot] banc PGlite TABLES du n°29 (preuve de la clé 1/20 verwaltung:anforderung_erledigt_1121, lot cle-133) | m8/nuit-dok-angefordert-tabellen-pglite-1121 | bancs | RENDU attendu ; débloque la prod de la clé 1 |
 | 208 | [lot] zeitbefund-qualifiziert-glocke @21f28acdf6, clé zeitbefund:qualifiziert_glocke_1121 AUS (OUI M3 cupy) | m8/nuit-zeitbefund-qualifiziert-glocke-1121 | app, temps | relecture F3, puis OUI M3 sur la tête |
 | 209 | [lot] n°158 (2/3) uk-glocke-hintergrund @29bb76fe23 et (3/3) stat-befunde-glocke-hintergrund @a25047cd2a | m8/nuit-uk-glocke-hintergrund-1121 ; m8/nuit-stat-befunde-glocke-hintergrund-1121 | app, sans clé | relecture F3, tête HN4 |
