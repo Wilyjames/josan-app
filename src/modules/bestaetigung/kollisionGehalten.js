@@ -53,8 +53,36 @@ export function antwortGehalten(err, week, e, status) {
   try { return !!gehalteneSchicht(err, week.tag, e.name, e.maId || null, sKey(e), status); } catch { return false; }
 }
 
+// n°98 (21.11, voie 2) — LES TEXTES DE LA PORTE, DITS AU TRAVAILLEUR. Aux points d'appel du travailleur seulement
+// (carte du plan, « Ganze Woche bestätigen », cloche) : tutoiement, aucune clé technique, une consigne utile.
+// lib/fehlerKlartext.js (règles communes au bureau) n'est pas touché. Toute autre erreur garde son texte.
+export const ANTWORT_PLAN_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";
+export const ANTWORT_EINTRAG_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil dein Eintrag gerade von jemand anderem geändert wurde — bitte neu ansehen.";
+export const ANTWORT_FREMDE_SCHICHT = "Keine Berechtigung — diese Schicht gehört nicht zu dir. Bitte die Einsatzplanung fragen.";
+export const ANTWORT_NICHT_GESPEICHERT = "Deine Antwort wurde nicht gespeichert — bitte neu ansehen und noch einmal antworten.";
+/** Le texte d'une erreur de la porte de la réponse, pour le travailleur. */
+export function antwortFehlerText(err) {
+  const t = String((err && err.message) || "");
+  if (/^Kollision \(mehrdeutig\): /.test(t)) return tt(ANTWORT_EINTRAG_GEAENDERT);
+  if (/^Kollision(?: \(veraltet\))?: \S+$/.test(t)) return tt(ANTWORT_PLAN_GEAENDERT);
+  if (/^Keine Berechtigung — .*fremder Eintrag\b/.test(t)) return tt(ANTWORT_FREMDE_SCHICHT);
+  if (/^Nicht gespeichert: \S+ — der Server hat die Änderung nicht übernommen\./.test(t)) return tt(ANTWORT_NICHT_GESPEICHERT);
+  return err.message;
+}
+
+/** n°97 — « Ganze Woche bestätigen » : TOUTES les Schichten du clic (`liste`) sont-elles portées « bestaetigt » par la
+ *  saisie gardée ? Une seule qui manque, une liste vide : faux. */
+export function wocheGehalten(err, week, liste) {
+  return Array.isArray(liste) && liste.length > 0 && liste.every((e) => antwortGehalten(err, week, e, "bestaetigt"));
+}
+/** n°97 — les arguments du toast de la semaine : le crochet (hooks.js) a marqué l'erreur `wocheGehalten` quand la
+ *  semaine est gardée ; sinon le texte de l'erreur, en toast d'erreur — exactement l'appel d'avant. */
+export function wocheFehlerMeldung(err) {
+  return err && err.wocheGehalten === true ? [tt(WARTET_TEXT)] : [antwortFehlerText(err), "err"];
+}
+
 /** Les arguments du toast après un refus de la porte : la phrase d'attente (toast neutre) si la réponse est
  *  gardée ; sinon le texte de l'erreur, en toast d'erreur — exactement l'appel d'avant. */
 export function antwortFehlerMeldung(err, week, e, status) {
-  return antwortGehalten(err, week, e, status) ? [tt(WARTET_TEXT)] : [err.message, "err"];
+  return antwortGehalten(err, week, e, status) ? [tt(WARTET_TEXT)] : [antwortFehlerText(err), "err"];
 }
