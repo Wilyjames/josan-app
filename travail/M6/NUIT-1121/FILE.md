@@ -8,7 +8,7 @@
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @1b19f6b458 (pas prête) | app, PAIE (M3 pz6c/aqdm) | R1-R3 + clé bestaetigung:plan_tor_1121 AUS demandés ; R4 à M3 ; SEUL |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | client + migration 20261121000100 | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
 | 6 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @e467cc4555 | app, App.jsx 2+/2− | rendu ; nouvelle tête (instant au jugement) attendue ; SEUL |
-| 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @10391eacb7 (arbre a2cb30b5c46c) | app | clé chat:ruecknahme_glocke_1121 AUS exigée (CTRL 6soo) ; hors N1 |
+| 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @871521c8b1 (arbre 910d4bc62f2f) | app (chat), clé chat:ruecknahme_glocke_1121 AUS | clé posée (wu60), témoin + kontrollen 18/18 ; train N2 ; R9 au staging |
 | 8 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | app (texte de cloches) | rendu ; train d'app |
 | 9 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | app (1 ligne, PDF) | rendu ; train d'app |
 | 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 @abcf6c72cf (arbre 77c415c071f5) | app, touche Lohn (maPlanbar) | rendu (ig69) ; revue CTRL + OUI M3 demandés ; SEUL ; clé « ein » |
@@ -33,10 +33,10 @@
 | 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @26cd800231 (arbre 26a6ecb34d70) | app (verwaltung), clé verwaltung:anforderung_erledigt_1121 AUS | prêt (ysr4) ; kontrollen 10/10 ; train N2 |
 | 30 | css-glocke-knopf (m + d) | m8/nuit-css-d-glocke-knopf-1121 @a03f710ace (arbre dfb37e113d1d) | styles.js l.2542 | une tête ; train styles.js demandé à CTRL |
 | 31 | clé abwesenheit:zurueck_frisch = an | — (prod read_from) | interrupteur | R9 PASS (7ub6) ; OUI M3 ke8j ; staging an 01:16:24Z ; verdict CTRL demandé (1022 23c6cf55c813) |
-| 32 | css-d-frage-gefahr | m8/nuit-css-d-frage-gefahr-1121 @8d22a7709a (arbre cefa369de733) | JSX partagé Bestaetigen.jsx 1+/1− (couleur) | LAUF 4 entière exigée ; train d'app |
+| 32 | css-d-frage-gefahr | m8/nuit-css-d-frage-gefahr-1121 @8d22a7709a (arbre cefa369de733) | JSX partagé Bestaetigen.jsx 1+/1− (couleur) | LAUF 4 entière à 0 (sprs) ; train N2 |
 | 33 | css-m-nachweis | m8/nuit-css-m-nachweis-1121 @5f63b8bb95 (arbre d5119990c948) | CSS profilStil.js 1+/1− | portes 0 ; train CSS |
 | 34 | lnw-datum | m8/nuit-lnw-datum-1121 @e32ac5ae90 (arbre e14b088d9515) | app (ln, format de date) | LAUF 4 jouée ; sans clé ; train d'app |
-| 35 | lnw-glocken | m8/nuit-lnw-glocken-1121 @ec0f681f69 (complément clé à venir) | app (ln) | clé ln:glocken_nach_entscheidung_1121 AUS en cours ; train d'app |
+| 35 | lnw-glocken | m8/nuit-lnw-glocken-1121 @2e9d13e3ec (arbre c686e99c8da4) | app (ln), clé ln:glocken_nach_entscheidung_1121 AUS | clé posée (q03s) ; train N2 |
 | 36 | dispofaden-glocke | m8/nuit-dispofaden-glocke-1121 @adf9f4015e (arbre e9c9bbdad90e) | app (maTeamB1), clé team:dispofaden_glocke_gelesen_1121 AUS | LAUF 4 jouée, kontrollen 10/10 ; train N2 |
 | 37 | css-m-plan-inhalt | m8/nuit-css-m-plan-inhalt-1121 @fb52df66d0 (arbre d3ca68bfa00f) | styles.js l.15124 | portes 0 ; train styles.js |
 | 38 | stunden-nach-fiche | (à froid) | app, App.jsx l.20011, clé ma:stunden_nach_fiche_1121 AUS | défaut LATENT (saqc) : PAS cette nuit ; après CONF2-1 ; SEUL, OUI M3 |
@@ -46,6 +46,8 @@
 | 41 | team-direkt-klartext | m8/nuit-team-direkt-klartext-1121 @580d0bae9c (arbre 1c0d296ec99e) | app (TeamMaB1.jsx 1+/1−), derrière fehler:klartext_breit | LAUF 4 à 0 ; train N2 |
 | 42 | uk-glocken-datum-dispo | m8/nuit-uk-glocken-datum-dispo-1121 @02499d69f9 (arbre 904d3c146895) | app (unterkunft, statistik : dates de cloches) | sans clé ; 0 uk-nachfass en prod ; train N2 |
 | 43 | dok-pruefung-glocke | (empilé sur n°29, à venir) | app (verwaltung) | N2 juste après n°29 |
+| 44 | uk-glocke-ziel-ma | m8/nuit-uk-glocke-ziel-ma-1121 @357429b272 (arbre 5671b4d53a5d) | app (maZiel.js 2+/2−), clé notifications:ma_ziel_unterkunft_1121 AUS | kontrollen 10/10 ; train N2 |
+| 45 | css-d-uk-leerstand | m8/nuit-css-d-uk-leerstand-1121 @31ae5bda96 | JSX UnterkunftUebersicht.jsx 2+/2− (couleur) | LAUF 4 entière à 0 ; train N2 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
