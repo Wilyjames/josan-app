@@ -11,7 +11,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import { selbstAntwortErlaubt } from "../../bestaetigung/logic.js";
 
 export const WOCHENKNOPF_SCHALTER = "ma:wochenplan_knopf_ehrlich_1121";
-const an = () => { try { return schalterAn(WOCHENKNOPF_SCHALTER); } catch { return false; } };
+const an = () => { try { return schalterAn(WOCHENKNOPF_SCHALTER) === true; } catch { return false; } };   // « an » seul allume (banc des cartes)
 
 /** Ce que le clic confirmerait : les fällige du hook (le juge du clic, absences écartées) et les « geändert » encore
  *  confirmables par le travailleur lui-même, hors jour d'absence — les deux listes de wochenplanListe. */
