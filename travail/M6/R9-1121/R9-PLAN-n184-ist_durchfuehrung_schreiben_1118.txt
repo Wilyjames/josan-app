@@ -1,0 +1,45 @@
+R9 n°184 lohn:ist_durchfuehrung_schreiben_1118 — PLAN (phase 1, lecture seule, 21.11 vers 17:5xZ). STAGING SEULEMENT.
+
+1. CE QUE FAIT LA CLÉ
+- Geste : session de rôle lohn, Lohn-Monat > Zeiterfassung, clic « Freigeben » sur une ligne (Zeiterfassung.jsx:391-399) : écrit l'Ist « ok » (state:ist kv_zeilen + state:zeitbefunde).
+- Sous la clé : si Schicht bestaetigt et Durchführung offen → Durchführung « durchgefuehrt », motif « durch Lohnbuchhaltung (Istzeit) » (istSchritte.js:64, PATCH app_state state:durchfuehrung). Jamais de conf2. Schicht offen/abgelehnt/pendeln : rien écrit, avertissement.
+- « wartet » : écriture partie en file hors ligne ; écran orange « Ist-Zeit freigegeben. Die Durchführung ist noch nicht gesendet — sie wartet auf diesem Gerät und wird automatisch nachgesendet. » (istDurchfuehrung.js:62) ; renvoi automatique.
+
+2. COMPTE ET DONNÉES
+- Compte : r9-lohn-1118 (drole lohn). Seul compte valable : istSchrittAkteurLohn exige le rôle lohn (r9-m6 master → fehler kein_lohn). Serveur staging : lohn a schreiben.zeitbefund/durchfuehrung/lohn/abschluss + sonder.ist_freigabe.
+- Connexion r9/login.cjs (L.lohn) ; mot de passe posé en SQL sous le motif ^r9-…@example.invalid (seul ce compte).
+- AUCUN Ist non validé sur personne de test en novembre (02.11-08.11 : 2 ok, 0 test ; 16.11-22.11 : 14 ok, 14 test).
+- Seules lignes bestaetigt + Durchführung offen : personne de test R9 (maId de r9-buero-1118), KW47 :
+  « R9-ID Istzeit B » 17.11 ist 16.11-22.11.26_12_1_1, b12:t1:p1, 08:00–09:00, Ist déjà ok (Freigeben grisé) ;
+  « R9-ID Istzeit C » 17.11 ist 16.11-22.11.26_13_1_1, b13:t1:p1, 10:00–11:00, Ist déjà ok.
+- Novembre ouvert (seul 2026-10 geschlossen). Pas de correction zeitbefunde. Une cloche schicht_erfasst vers ma:(test) possible → compte de test.
+- PRÉPARATION à trancher (CTRL) :
+  Option A (recommandée) : par l'app, vider l'Ist + Speichern (retrait kv fait par l'app, pas un DELETE de notre part), puis ressaisir exactement l'heure du plan + Speichern → Ist sans marque, aucune cloche.
+  Option B (déconseillée) : UPDATE SQL daten - 'st' - 'geprueft' (contourne versionnage et journal).
+- Référence staging relevée : state:durchfuehrung v224 ae666fad28bf ; state:conf2 v249 3d76b09f8a57 ; state:conf v83 99914b932bd3 ; ist 12_1_1 v2 54a6a1474fad ; ist 13_1_1 v2 dd5e235dc81c ; conf2 test v4 95cc077bb6be. Carte staging alors 1033 · 856c31746398 (aujourd'hui 1034 · 36b1a38ff060 : à relire en P0).
+
+3. GESTES (1280 px, une seule session)
+P0 relevés : carte staging (N, md5) ; clé absente ; versions/md5 app_state durchfuehrung/conf2/conf, kv ist 12_1_1 et 13_1_1, conf2 et durchfuehrung de la personne de test, zeitbefunde des deux Schichten ; cloches depuis T0 = vide (relever les 12 au_fehlt de 16:25Z) ; paquet staging = build 55bb.
+P1 allumage AVANT connexion : update app_config set value = value || '{"lohn:ist_durchfuehrung_schreiben_1118":"an"}' where key='read_from' ; carte N+1.
+P2 connexion r9-lohn-1118 : onglet « Disposition », e-mail, mot de passe, Entrée. Tout dialogue (« Profil wählen »…) : STOP.
+P3 navigation (lectures) : « Lohn-Monat » → « 🕐 Zeiterfassung » (novembre 2026) → défiler (molette) jusqu'à « R9-ID Istzeit B » / 17.11.2026, ligne de test.
+Cas 1 « gesetzt » (B, b12:t1:p1) :
+ 1 vider ze-ist-von/ze-ist-bis ; 2 Speichern → « Gespeichert. », ligne ist 12_1_1 absente ;
+ 3 saisir 08:00 / 09:00 (valeurs contrôlées) → Speichern → ist 12_1_1 sans st, aucune cloche ;
+ 4 Freigeben → message vert « Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit. » (même texte clé AUS : PASS jugé en SQL) ; réseau state:ist, zeitbefunde, PATCH state:durchfuehrung 200, aucune écriture conf2 ; SQL : ist ok ; b12:t1:p1 st durchgefuehrt, notiz « durch Lohnbuchhaltung (Istzeit) » ; durchfuehrung v+1 ; conf2 md5 identiques.
+Cas 2 « wartet » (C, b13:t1:p1) :
+ 1-2 comme cas 1 étapes 1-3 (10:00/11:00) ;
+ 3 coupure ciblée : page.route abort seulement des écritures /rest/v1/ contenant state:durchfuehrung (script r9-istdurch/route-schreiben.cjs ART=abort) — pas de setOffline ;
+ 4 Freigeben → message orange « wartet » ; ist/zeitbefunde 200, PATCH durchfuehrung ERR_FAILED ; SQL : ist ok, b13 absente, version durchfuehrung inchangée (affichage local « Durchgeführt » possible : défaut connu mt5j) ;
+ 5 unrouteAll, attendre 60–120 s sans cliquer → renvoi PATCH 200 ; SQL b13 = durchgefuehrt. Pas de renvoi en 2 min : STOP, rapport.
+P4 fin : fermer le navigateur ; remise value - 'lohn:ist_durchfuehrung_schreiben_1118' ; carte = P0.
+P5 relevés après : conf2/conf identiques ; durchfuehrung +2 ; 2 ist ok ; cloches depuis T0 : au plus schicht_erfasst vers le ma de test ; toute cloche vers dispo:* ou autre ma:, ou au_fehlt modifiée = incident. Aucun DELETE.
+
+4. RISQUES ET PARADES
+- Sentinelles de toute session Dispo (Material/Fuhrpark/Kraftstoff/Abwesenheit/UebertragVerfall, App.jsx:5551-5568) ; 12 au_fehlt existantes dont 5 vers dispo:lohn ; sendeAlle saute les id déjà présents ; parade : relevés avant/après, ne pas ouvrir le panneau des cloches, STOP sur toute cloche neuve.
+- Ist ≠ plan → marque offen + cloche ist_abweichung vers dispo:einsatzleiter (profils réels) : saisir exactement le plan, contrôler les champs avant Speichern.
+- Dialogues « Ist-Zeit prüfen », motif mois clos, « Inzwischen geändert »… : STOP, fermer.
+- Ne jamais toucher : « Alle anwesend », « Planzeiten übernehmen », « Kasten durchgeführt », boutons Präsenz/Durchführung de ligne, clôture, Klärung, quotas.
+- Écritures de fond : smart_konto_schreiben (compte r9), journal zf06 éventuel.
+- n°237 (posée en prod 17:53Z, staging allumée 17:53Z) : ne garde que la Durchführung saisie à l'écran, pas l'appel istSchritte.
+- Seul le mot de passe de r9-lohn change.
