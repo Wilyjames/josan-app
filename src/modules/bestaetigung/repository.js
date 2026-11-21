@@ -38,7 +38,7 @@ import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, s
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
-import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden, gehalteneGlockeErledigen } from "./gehalteneGlocke.js"; import { ohneNetzMerken, ohneNetzVorher, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
+import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden, gehalteneGlockeErledigen, gehalteneWocheMelden } from "./gehalteneGlocke.js"; import { ohneNetzMerken, ohneNetzVorher, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
@@ -398,7 +398,7 @@ const _bestaetigungRepositoryRoh = {
     if (rf) throw new Error(rf); args = await planTorWoche(args);   // CONF2-1 (21.11) : même porte pour la semaine entière
     if (dualSchreiben())
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
-    const vorTor = ohneNetzVorher(); const n = await kv.wocheBestaetigen(args); if (n > 0) ohneNetzMerken("woche", args, null, vorTor);   // CONF2-1 (b)
+    const vorTor = ohneNetzVorher(); const n = await kv.wocheBestaetigen(args).catch((e) => { gehalteneWocheMelden(e, args, melde); throw e; }); if (n > 0) ohneNetzMerken("woche", args, null, vorTor);   // CONF2-1 (b) · bestaetigung:gehalten_woche_glocke_1121 (AUS) : la semaine GARDÉE sonne chez l'Einsatzplanung (gehalteneGlocke.js)
     // 16.10.2026 · BUGS-947 S180-6 (etape 3) — LA CLEF DE SEMAINE, ET LE CHAMP
     // QU'IL FAUT ALLER CHERCHER. La maison a tranche
     // `zuweisung-status-woche:<maId>:<tag>` (porte de L11). Mais cette porte-ci
