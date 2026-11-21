@@ -4142,3 +4142,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Bancs d'ancre (règle CTRL)** : les 43 fichiers qui citent scrollDetail, k2-detail, chef-uniques, sim5-kasten ou styles passent à 347/347.
   - Pas de repository, pas de paie, pas de [condition] FILE.
   - Pour l'empiler : fusion pure dans le train suivant.
+
+- 15:53Z · **R9 qualifiziert, voie (c) IMPOSSIBLE** (lecture M6, juste) : seul zeitbefundRepository.melden émet la cloche, seulement depuis Zeiterfassung sicht="sakra" de l'app MA. Les vues Büro appellent qualifizieren, qui retire la cloche.
+  - **Liste (b) b0 à b6 : OUI CTRL**, sous conditions :
+    - b1 : 15 documents de test fictifs « R9 TEST » (les 15 types pflicht, dont 2 « medizinisch » fictifs), par r9-buero-1118 en priorité (moindre droit) ; les cloches de dépôt sont relevées ;
+    - b2 : le seul remplacement de la ligne Sakra du Kasten R9-QG ; aucun Plan senden, aucune Freigabe WA, aucun quota ; STOP sur tout dialogue non listé ;
+    - b4 : 1 cloche attendue ; b5 : retirée, puis 0 ouverte ; b6 : carte 1032 db837b035fdc ;
+    - push_subscriptions relu avant b4.
+  - Ordre : rejeux v8d, puis nettoyage, puis (b). (a) reste NON (identifiants), malgré M3 edn4.
