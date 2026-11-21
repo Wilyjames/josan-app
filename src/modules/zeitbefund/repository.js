@@ -70,7 +70,7 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   belegNorm, letzteAbrechnung } from "./abrechnung.js";
 import { istSchritteNachholen } from "./istSchritte.js"; import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 import { zf06An, zf06Nachpruefen, spiegelKeyTeile } from "./zf06Spiegel.js";   // T44 P1 P56 (ZF-06) : une case sans ligne miroir se voit — cle zeitbefund:zf06_restrisiken, AUS
-import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js"; import { qualifiziertGlockeAus } from "./qualifiziertGlocke.js"; import { istAbweichungGlockeAus } from "./istAbweichungGlocke.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
+import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js"; import { qualifiziertGlockeAus } from "./qualifiziertGlocke.js"; import { istAbweichungGlockeAus } from "./istAbweichungGlocke.js"; import { durchfuehrungErwartetFehler } from "./durchfuehrungErwartet.js";   /* n°237 (a) : `erwartet` obligatoire sous clé AUS */   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -660,7 +660,7 @@ const _roh = {
       person: { name }, ort,
       durchfuehrung: { status: "durchgefuehrt" },   // seulement pour la CLÉ
     });
-    if (erwartet != null) { const e = (((await durchfuehrungRepository.list())[dwKey(ort.weekTag, name)] || {}).schichten || {})[zurueck.durchfuehrung.schichtSchluessel]; const da = (e && e.st) || "offen"; if (da !== status && da !== (clean(erwartet) || "offen")) throw new Error(tt(DURCHFUEHRUNG_INZWISCHEN)); } const ergebnis = await durchfuehrungRepository.setzen({   // REV-ZB-19 : un autre a constaté depuis l'écran — rien n'est écrit
+    { const ef = durchfuehrungErwartetFehler(erwartet); if (ef) throw new Error(tt(ef)); }   /* n°237 (a) : sous zeitbefund:durchfuehrung_erwartet_pflicht_1121, pas de constat sans le stand vu */ if (erwartet != null) { const e = (((await durchfuehrungRepository.list())[dwKey(ort.weekTag, name)] || {}).schichten || {})[zurueck.durchfuehrung.schichtSchluessel]; const da = (e && e.st) || "offen"; if (da !== status && da !== (clean(erwartet) || "offen")) throw new Error(tt(DURCHFUEHRUNG_INZWISCHEN)); } const ergebnis = await durchfuehrungRepository.setzen({   // REV-ZB-19 : un autre a constaté depuis l'écran — rien n'est écrit
       tag: ort.weekTag, name, maId: maId || null,
       schichtKey: zurueck.durchfuehrung.schichtSchluessel,
       status, grundId, notiz, akteur, rolle, baustelle, datumLabel,
