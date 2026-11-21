@@ -1,10 +1,10 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 19:55 (Berlin). 434 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 19:56 (Berlin). 434 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 167 |
+| En prod | 168 |
 | Décidé · lot à faire | 16 |
 | Rendu · prochain train | 6 |
 | Dans la pile v8f4 (en tests) | 44 |
@@ -16,9 +16,9 @@ Mis à jour : 21/11 19:55 (Berlin). 434 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 5 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 166 |
+| Fermé · retiré · info | 165 |
 
-## En prod (167)
+## En prod (168)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -163,6 +163,7 @@ Mis à jour : 21/11 19:55 (Berlin). 434 sujets. Page : https://claude.ai/artifac
 | 223 | [lot] css-sombre-ln-rechnung : « Einsatzzeitraum lt. Rechnung » lisible en sombre (RechnungAbgleich.jsx l.311) | m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 | RENDU (css-mobile rvdp) ; train suivant |
 | 224 | [lot] fg-fahrer-abgeloest-glocke : « du fährst nicht mehr » de nouveau non lue au 2e remplacement du même conducteur (seit) | m8/nuit-fg-fahrer-abgeloest-glocke-1121 @c65b5babd3 | RENDU F3 attendu (pas de message à M6 encore) ; exception b1da8c6f27 (= c65b5babd3 + fusion vide 726322) SIGNÉE M3 (g0z6) |
 | 228 | [lot] n°19 ANWESEN-1 PAS COMMENCÉ ; mesure n°19b (Sakra, state:anwesen) acquittée PAS COMMENCÉE — pour la relève 5 de M8.conf2 (zfiz) | m8/nuit-anwesen-1-1121 @e8ba9b34de | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
+| 230 | [lot] HN6 annoncé par F3 : pile de rejeu n°91, 178, 179, tank, conditions n°192, ln-rechnung, checkin, DURCH-1+64, 202, 203, 105, 183, 212, mesure n°145 (7vv9) | m8/nuit-hotfix-n6-1121 @e88a0cad63 | REMPLACÉE par la tête unique HN6+7 n67 (n°293) |
 | 237 | [constat] DURCH-1 : Zeiterfassung (zeitbefund/repository.js l.663) et istSchritte n'envoient pas d'empreinte (6qtd) | — | POSÉE EN PROD 17:53:21Z (1046 363223c41c37 = carte CTRL) ; +5 17:58:53Z VERT (0 erreur après pose, carte inchangée). TSV carte-prod-1753Z. |
 | 238 | [constat] lohn/fuhrparkAbzug.js l.37-38 attend encore ses cloches (dx1p) | — | POSÉE EN PROD 18:03:52Z (GO CTRL ; +5 n°237 vert cité) : base relue 1046 363223c41c37 → 1047 2dbd9af4561e = carte CTRL ; staging 18:03:42Z. TSV carte-prod-1803Z. +5 à 18:08:53Z. |
 | 239 | [constat] koord_t1_urteil prend gesetztVon comme donneur sans vérifier que c'est un profil ; sous e18_01 scharf, le LN-Management ne peut plus prüfen (c4aq, c659) | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (migration 20261121070000) | CORRIGÉ EN PROD 08:58:50Z par n°277 (migration e18_01) ; +5 à 09:04Z |
@@ -331,7 +332,7 @@ Mis à jour : 21/11 19:55 (Berlin). 434 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (166)
+## Fermé · retiré · info (165)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -358,7 +359,6 @@ Mis à jour : 21/11 19:55 (Berlin). 434 sujets. Page : https://claude.ai/artifac
 | 215 | [lot] branches neuves de lots déjà numérotés : n°202 lese-reprise (une reprise, clé AUS) ; n°179 schaden-monat-zu (Schaden mois clos, avertissement, clé AUS) ; n°105 schulung-zuweisung-glocke (cloche au travailleur, clé AUS) | m8/nuit-lese-reprise-1121 ; m8/nuit-schaden-monat-zu-1121 ; m8/nuit-schulung-zuweisung-glocke-1121 | les trois rendus (ocn5, xbvm, duqc) ; rejeu F3 dans HN6 (7vv9) |
 | 219 | [autre] ACCÉLÉRATION (ordre propriétaire 06:01Z) : trains fondus ; 4 machines de suite de plus (M6.suite-A..D) ; clés par groupes de ≤ 4 (cartes CTRL G1a 1026, G1b 1029, G1c 1033, G2a 1037, G2b 1041, G3a 1042) ; recouvrement pendant les +5 | — | actif |
 | 226 | [question] n°202 : (1) backendFlag.js l.413 touché (lecteur de la clé, cycle d'import) accepté ? (2) OUI M3 requis ? (kyrj) | — | M6 : (1) OUI si revue CTRL ; (2) copie M3 par prudence (lectures Lohn) |
-| 230 | [lot] HN6 annoncé par F3 : pile de rejeu n°91, 178, 179, tank, conditions n°192, ln-rechnung, checkin, DURCH-1+64, 202, 203, 105, 183, 212, mesure n°145 (7vv9) | m8/nuit-hotfix-n6-1121 @e88a0cad63 | REMPLACÉE par la tête unique HN6+7 n67 (n°293) |
 | 245 | [condition] CTRL c11/c12 : chaque note de tranche liste les bancs sautés (référence p3e5 : 11 fichiers) et dit si la palette était là ; mq2 vert NON sauté (qm9c, mqae, p3e5) | — | RÈGLE PERMANENTE (levée pour HN5) : sautés nommés à chaque suite |
 | 246 | [condition] CTRL accel c7-c10 : preuve propre à chaque clé avant son groupe ; 1 UPDATE = 1 carte ; retour du groupe par value − clés ; après un retour, rallumage un par un (dr1a) | — | RÈGLE PERMANENTE : preuve par clé, 1 UPDATE = 1 carte, retour par value − clés ; CTRL relit les [condition] avant chaque carte |
 | 250 | [condition] n°173 contre G1c : « Lohn vorläufig » doit rester hors du balai statistik:alarm_glocken_raeumen_1121 (dr1a, 0r1n) | — | ÉCART CTRL (G1c avant relecture) ; vérifié après coup dans statistik/alarmGlocken.js (ALARM_RAEUM_TYPEN) ; NON M3 n°173 respecté |
