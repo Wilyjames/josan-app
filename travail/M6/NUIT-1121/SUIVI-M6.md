@@ -1,13 +1,13 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 09:14 (Berlin). 285 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 09:45 (Berlin). 285 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 55 |
-| Décidé · lot à faire | 23 |
+| En prod | 58 |
+| Décidé · lot à faire | 22 |
 | Rendu · prochain train | 5 |
-| Trains HN3 · HN4 · HN5 · en tests | 22 |
+| Trains HN3 · HN4 · HN5 · en tests | 23 |
 | Train styles.js | 14 |
 | Train des bancs | 5 |
 | À poser seul | 13 |
@@ -15,10 +15,10 @@ Mis à jour : 21/11 09:14 (Berlin). 285 sujets. Page : https://claude.ai/artifac
 | Pour vous (décision) | 8 |
 | Condition avant pose ou allumage | 13 |
 | Constat à faire ou à mesurer | 35 |
-| Clé à allumer (une par une) | 19 |
+| Clé à allumer (une par une) | 16 |
 | Noté · plus tard · retiré | 37 |
 
-## En prod (55)
+## En prod (58)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -73,12 +73,15 @@ Mis à jour : 21/11 09:14 (Berlin). 285 sujets. Page : https://claude.ai/artifac
 | 84 | fg-glocke-wieder | m8/nuit-fg-glocke-wieder-1121 @60de6ea1c8 (arbre c50b29513ddb, t318) | rouge 7 → vert 24/24 ; train N2 |
 | 86 | anschlag-glocken | m8/nuit-anschlag-glocken-1121 @e438785234 (arbre 23917a5ea824, ofwp) | rouge → vert 15/15 ; train N2 |
 | 92 | ks-glocke-wieder | m8/nuit-ks-glocke-wieder-n2-1121 @d15131037f (arbre 0ea6c2bfbda3, sbjx), base 8986bb8c7f | rouge 4 → vert 1584/1584 ; entre dans N2 après le banc en cours |
+| 118 | ALLUMER chat:ruecknahme_glocke_1121 (clé du lot n°7) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209 = carte CTRL) ; +5 à 08:50Z |
 | 119 | ALLUMER datencenter:unterlage_glocke_erledigt_1121 (clé du lot n°50) | arrive AUS avec le train N2 | EN PROD 08:00:54Z (1026 999787267aab = carte CTRL) ; +5 à 08:06Z |
+| 128 | ALLUMER notifications:ma_ziel_unterkunft_1121 (clé du lot n°44) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209 = carte CTRL) ; +5 à 08:50Z |
+| 131 | ALLUMER team:dispofaden_glocke_gelesen_1121 (clé du lot n°36) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209 = carte CTRL) ; +5 à 08:50Z |
 | 133 | ALLUMER verwaltung:anforderung_erledigt_1121 (clé du lot n°29) | arrive AUS avec le train N2 | EN PROD 05:34:42Z (banc PGlite fffd933392, CTRL CONFORME) ; +5 vert 05:40Z ; carte 1023 7f8ff03b0d0f |
 | 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 | 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 
-## Décidé · lot à faire (23)
+## Décidé · lot à faire (22)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -104,7 +107,6 @@ Mis à jour : 21/11 09:14 (Berlin). 285 sujets. Page : https://claude.ai/artifac
 | 269 | [lot] dc-protokoll-widerrufen : un Übergabe-Protokoll révoqué porte « · widerrufen » dans son nom (texte seul) | m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 | RENDU F3 attendu ; HN6 |
 | 270 | [lot] leiste-fahrten-name : une saisie retenue des Fahrten se nomme « Fahrten » au lieu de state:fahrge… (Leiste / Diagnose) | m8/nuit-leiste-fahrten-name-1121 @04434acf22 | RENDU F3 attendu ; HN6 |
 | 272 | [lot] css-d-akte-probe-hover : css-d-akte-probe-hover : « Audit-Probe » survolé garde son encre foncée sur l'or (styles.js l. 16293, 1+/1−, 21440 lignes) | m8/nuit-css-d-akte-probe-hover-1121 @b8e97594bd | RENDU F3 attendu ; HN6 |
-| 282 | [lot] Lohn-Monat « ‹ › Heute » survol 2,36:1 (LohnkostenAblage.jsx l.42), DEMANDE 0x5b | — (à coder, M8.css-desktop) | OUI M3 (0euj) : lot contraste seul 1+/1−, dans HN7 |
 
 ## Rendu · prochain train (5)
 
@@ -116,7 +118,7 @@ Mis à jour : 21/11 09:14 (Berlin). 285 sujets. Page : https://claude.ai/artifac
 | 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | m8/nuit-buero-fehlertext-1121 @2aea02ab51 | RENDU (jq6f) ; texte seul, sans clé ; train suivant |
 | 223 | [lot] css-sombre-ln-rechnung : « Einsatzzeitraum lt. Rechnung » lisible en sombre (RechnungAbgleich.jsx l.311) | m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 | RENDU (css-mobile rvdp) ; train suivant |
 
-## Trains HN3 · HN4 · HN5 · en tests (22)
+## Trains HN3 · HN4 · HN5 · en tests (23)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -135,13 +137,14 @@ Mis à jour : 21/11 09:14 (Berlin). 285 sujets. Page : https://claude.ai/artifac
 | 206 | [lot] css-m-schicht-kacheln @836f37729d (rejoué vert F3, pas encore transmis, 4y83) | m8/nuit-css-m-schicht-kacheln-1121 @f3c4dbbee5 | RENDU complément (b756) : 2 tuiles au téléphone seulement, 1280 inchangé ; constat 1280 → n°225 ; tête HN4 à remonter à f3c4dbbee5 |
 | 216 | [lot] tête HN4 m8/nuit-hotfix-n4-1121 @3720330fb7 sur HN3 : n°152, 157 ×2, 206, 158 (2/3, 3/3), 208, 207 ; chaîne/portes/build/banc 0 (c0z1) | m8/nuit-hotfix-n4-1121 | revue CTRL CONFORME 8/8 (g2e9) ; OUI M3 n°152 (t978) ; NE PAS poser seule (5lo1) ; fondue dans HN5 |
 | 217 | [lot] HN3 : 2 défauts trouvés par la suite et corrigés par M6 — n°107 générateur de la coque MA (ce457965d8, CTRL CONFORME) ; n°81 chargeGlocke hors motif n142 ⑨ (bf72681b35) ; tête de pose HN3 = bf72681b35 | m6/hn3-fix-1121 | CTRL CONFORME sur bf72681b35 (hqg2) ; NON posé seul : fondu dans HN5 (voie A, règle n°7 tenue par la tête HN5) |
-| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @0d7d3389d3 | NOUVELLE TÊTE 08:05Z @0d7d3389d3 (arbre 83d1bd5f34ca) = 4aa1f13b7c + complément 2 n°27 4af2cdf6b0 + S149-3 remède (b) ; rouge sans / vert avec ; suite 8 machines RELANCÉE 08:1xZ (rule n°7) ; puis CTRL build, staging, prod (heure visée ~09:15Z) |
+| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | tête @726322de76 (arbre 8be82d912c63) = 0d7d3389d3 + WORTLAUT recompilé (doc seul, v10.loi ③c rouge chez suite-B → vert). Suite sur 0d7d : Proj 3 vert, ASM 2 vert, C 7 vert, D 8 vert, B 6 : 1 défaut (WORTLAUT, réparé) + 1 bruit ; A 5, CTRL 4 et M6 1+piège en cours ; CTRL build index-DEtoqbm8.js (sur 0d7d) ; pose visée ~09:30Z |
 | 230 | [lot] HN6 annoncé par F3 : pile de rejeu n°91, 178, 179, tank, conditions n°192, ln-rechnung, checkin, DURCH-1+64, 202, 203, 105, 183, 212, mesure n°145 (7vv9) | m8/nuit-hotfix-n6-1121 (à venir) | composition HN6 fixée (bvp7) : 183, 203, 105, css-sombre-ln-rechnung, tank-kollision-text, 212, checkin (OUI M3 tête), 180, 224, 266, + bancs pruefung, wiederhergestellt, fuelreq-portes-mesure, personal-lesefehler (après eslint) ; CTRL par tête |
 | 271 | [lot] tête HN5 de F3 (avant remède M6), lot « hotfix-n5 » | m8/nuit-hotfix-n5-1121 @a40ebf91e2 | remplacée par m6/hn5-fix-1121 @4aa1f13b7c (n°218) |
 | 273 | [lot] HN7 sur HN6 (F3 31qp, OUI M3 5vun, OUI M6) : css-d-akte-probe-hover b8e97594bd, dc-protokoll-widerrufen 7227a6be43, leiste-fahrten-name 04434acf22, ks-anfrage-glocke-weg 28cd6d2e07 (clé AUS), bancs conf-v1-mesure cd8e197846 + personal-lesefehler-mesure (après eslint) | m8/nuit-hotfix-n7-1121 (à venir) | après HN6 ; CTRL par tête |
 | 274 | [lot] css-d-survol : contraste au survol, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-survol-1121 @ed7175eb3f | dans HN7 (rejouée 3/6→6/6) ; OUI M6 08:1xZ |
 | 275 | [lot] css-d-ckl-wer : contraste, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-ckl-wer-1121 @55315784a7 (avant 15cfbc10df) | dans HN7 ; 1 rouge de survol sous charge, vert seul 4/4 ; OUI M6 08:1xZ |
 | 276 | [lot] banc ln-glocken-tabellen-pglite (absente de FILE, signalée F3 kiu5) | m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786 | dans HN6 |
+| 282 | [lot] Lohn-Monat « ‹ › Heute » survol 2,36:1 (LohnkostenAblage.jsx l.42), DEMANDE 0x5b | m8/nuit-css-d-lohn-monat-survol-1121 @a91c332ce5 | RENDU par M8.css-desktop ; OUI M3 (0euj) ; dans HN7 |
 
 ## Train styles.js (14)
 
@@ -302,13 +305,12 @@ Mis à jour : 21/11 09:14 (Berlin). 285 sujets. Page : https://claude.ai/artifac
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | F3 |
 | 264 | [promesse] M6 non tenues (audit) : controle-prod après la clé 1 (05:34Z) non envoyé ; heures des « an » staging 05:36Z/06:06Z/06:17Z non écrites aux n°116-137 ; eslint l.108 sur N2 non vérifié ; revue CTRL du n°96 non demandée ; revue CTRL fuelreq-portes-mesure non demandée ; C10 (fiche nachtrag_glocken avant allumage) à vérifier pour la clé 1 | — | controle-prod après clé 1 FAIT (6h38) ; C10 ne visait PAS la clé 1 (s2ki : fiche nachtrag_glocken n°12, dans HN5) ; revue n°96 et fuelreq FAITES (s2ki) ; d2pe = 20 ; reste : eslint l.108 sur N2 |
 
-## Clé à allumer (une par une) (19)
+## Clé à allumer (une par une) (16)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 117 | ALLUMER bestaetigung:erinnern_glocke_1121 (clé du lot n°61) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 118 | ALLUMER chat:ruecknahme_glocke_1121 (clé du lot n°7) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
@@ -317,10 +319,8 @@ Mis à jour : 21/11 09:14 (Berlin). 285 sujets. Page : https://claude.ai/artifac
 | 125 | ALLUMER ma:wochenplan_knopf_ehrlich_1121 (clé du lot n°60) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 126 | ALLUMER material:rueckgabe_pruefung_glocke_1121 (clé du lot n°80) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 128 | ALLUMER notifications:ma_ziel_unterkunft_1121 (clé du lot n°44) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 129 | ALLUMER projekte:nachtrag_glocken_1121 (clé du lot n°12) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois ; fiche n°12 d abord |
 | 130 | ALLUMER statistik:alarm_glocken_raeumen_1121 (clé du lot n°47) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 131 | ALLUMER team:dispofaden_glocke_gelesen_1121 (clé du lot n°36) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 132 | ALLUMER team:pastille_vollstaendig_1121 (clé du lot n°82) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | après la capture vue par le propriétaire |
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
