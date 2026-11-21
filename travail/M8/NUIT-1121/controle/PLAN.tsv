@@ -225,3 +225,5 @@ SUITE uk-03 borne 120000 banc seul (tjw3) — attend GO CTRL, puis projektierung
 LOT w3-pm banc seul, étage 28 (F3, M6 witv) ; fusion pure v8d 08be 25/25	m8/nuit-w3pm-anker-1121 @5a02398a1e
 ÉTAGE 27 p056 posé sur la pile par M6	m6/pile-v8d-1121 @08be4352e2
 SUITE uk-03 (FILE n°408) : GO CTRL 8o18, 421100 en prod (lius) → brief projektierung 15:36Z	m8/nuit-uk03-borne-1121 (en cours)
+ÉTAGE 28 w3-pm posé sur la pile (patch-id = lot) ; OUI M3 qq2d ; pose v8c cible 17:15Z (M6 vl15)	m6/pile-v8d-1121 @55bb533b71
+R9 qualifiziert STOP : F3 recommande (a), repli (c)	bus 10b333b636
