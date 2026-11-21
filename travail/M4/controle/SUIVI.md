@@ -3758,3 +3758,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:02Z · HN6+7 3314e4cae4 : v10.loi, w2, lauf4 ×12 et gate-sweep seuls → 225/225 (condition WORTLAUT tenue). Les rouges de charge sont verts seuls. Notes au bus : T1, T2, piège, T3, T6, T7. Reste : le remède hf7 (F3), puis T4, T5, T8.
 
 - 11:04Z · n°227 CLOS CONFORME (+5 vert, 12 restent = la vue à blanc, carte inchangée). GO qm seul, carte 1042 eb20ba3ebdd3.
+
+- 11:04Z · qm : staging allumé à 11:04:05Z ; l'UPDATE prod est REFUSÉ par le garde-fou de la session M6 (2e refus). Toutes les clés prod attendent l'accord du propriétaire. Prod 1041 39aa201fdfd9. Mes GO restent valables tant que la carte prod ne bouge pas (G4a 1043 7367131fb619 ; qm 1042 eb20ba3ebdd3, ou 1044 e98cf09d45f7 après G4a).
