@@ -237,3 +237,8 @@ TRAIN N2 TÊTE DE POSE 04:44Z : @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + 
 | 194 | [lot] qm-freigabe-glocke-hintergrund : cloches QM-Freigabe en tâche de fond (file ordonnée, borne 4 s) @a512bca5d9 | m8/nuit-qm-freigabe-glocke-hintergrund-1121 | app | revue CTRL puis train suivant |
 | 195 | [autre] processus controle-prod de F3 (controle-prod-m8.sh), accepté hwk4 ; sortie après chaque pose | travail/M8/NUIT-1121/controle | — | actif |
 | 196 | [lot] tête d assemblage F3 m8/nuit-hotfix-n3-1121 = N3 + styles.js + bancs sur 2fa30c8c64 (n6o5) | m8/nuit-hotfix-n3-1121 | train | mesure M6, suite, verdict CTRL |
+| 197 | [lot] n°96 défaut (3) : solde de la cloche « bitte bestätigen » du Mitarbeiter quand la réponse est gardée (4w5b) | à coder F3 | app, Bestätigung, clé AUS | après CONF2-1, OUI M3 |
+| 198 | [lot] n°96 défaut (4) : Verlauf « schreiben_fehlgeschlagen » sans ligne de succès (4w5b) | à coder F3 | app, Bestätigung, clé AUS | après CONF2-1, OUI M3 |
+| 199 | [lot] n°96 défaut (2) : ligne de chat « ✕ ABGELEHNT » absente au Postfach de la Disposition (4w5b) | à coder F3 | app, Bestätigung, clé AUS | après CONF2-1, OUI M3 |
+| 200 | [mesure] n°96 défaut (1) : projection v1 state:conf non écrite — qui lit encore state:conf ? (4w5b) | à mesurer F3 | — | lot seulement si lecteur vivant |
+| 201 | [lot] n°96 défaut (5) : réponse gardée non notée par ohneNetzMerken → deux réponses hors ligne sortent de la protection CONF2-1 (4w5b) | session conf2 F3 | app, PAIE | banc rouge d abord, OUI M3 |
