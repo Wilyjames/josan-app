@@ -3748,3 +3748,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:53Z · Pile v5 b1002f8ad7 : e1 CONFORME (étages 6 n°160 bb139c929d et 7 n°142 b1002f8ad7 : purs, diff = lots). Builds d'étage 6 CFu1L_UU et 7 2hVAcSGt. La suite e2 se joue sur b1002f8ad7.
 
 - 10:54Z · n°227 : vue à blanc relue (1710 = 1698 à retirer + 12 qui restent ; 0 ambiguë, 0 introuvable ; clés propres, sans nom). d6 accepté (staging à 0, chemin prouvé par le banc PGlite). GO PROD un passage, conditions g1-g5 (sauvegarde, --erwartet 1698, deckungsgleich true, --nachher 0 → 12 restent, +5).
+
+- 10:57Z · Pile v6, étage 8 CONF2-1(b) 50f533946b : lot identique aux têtes approuvées, avec 2 écarts nommés (banc de mesure gesendet 2→1 ; echtzeitKarte régénérée). Diff de l'étage = lot (0 ligne différente). 13 conflits LAUF-4 générés pris en --ours (accepté, régénération F3 attendue). Build d'étage 8 index-vM87Aeah.js.
