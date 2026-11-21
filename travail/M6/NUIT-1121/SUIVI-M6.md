@@ -5,8 +5,8 @@ Mis à jour : 21/11 11:20 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | état | nombre |
 |---|---|
 | En prod | 116 |
-| Décidé · lot à faire | 51 |
-| Rendu · prochain train | 7 |
+| Décidé · lot à faire | 50 |
+| Rendu · prochain train | 8 |
 | Trains en tests (HN6+7 · pile des seuls) | 10 |
 | Train styles.js | 1 |
 | Train des bancs | 7 |
@@ -139,7 +139,7 @@ Mis à jour : 21/11 11:20 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (51)
+## Décidé · lot à faire (50)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -169,7 +169,6 @@ Mis à jour : 21/11 11:20 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 178 | [question] Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » pour le Schaden (dwlx) | — | RENDU @6532d6f7ec, migration 20261121051500 (7cm0) ; ordre : migration n°5 → 20261121051500 → paquet → clé ; mesure schaden-md5 d'abord (n°258) |
 | 179 | [question] Schaden d un jour passé quand le mois est clos (monatsWache) (fuhrpark/CIRCUITS NOTES n°1) | — | RENDU @8c0af790ac (xbvm), empilé sur n°178 ; question : avertissement aussi pour le mois courant clos, ou « jour passé » seul ? |
 | 181 | [question] « zurücknehmen » efface toute l entrée de semaine du Mitarbeiter, refus compris : encore voulu ? (planung/CIRCUITS) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez material (138/139/148/181 sur tête CONF2-1b d7fd95c631) |
-| 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez lohn |
 | 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | CONSTAT Projektierung : 11 défauts FG (cloches manquantes / non retirées, retrait hors ligne non mis en file notifications/repository.js:1621) → LOTS A (allumer fahrgemeinschaft:vorschlag_glocke_weg_1121 + n°10), B (c65b5babd3 fg-fahrer-abgeloest existant), C fg-retraits clé AUS, D handfahrten-glocken sous handfahrten_ma, E glocke-retrait-file clé AUS → F3 ; différés n°5/6/11 |
 | 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | tt() perdu CORRIGÉ @6f66198819 (eyvy) ; pile HN6 |
 | 211 | [constat] dates ISO restantes : Lohn-Monat › Feiertage « 2026-01-01 » (Lohn → M3) ; Statistik wirtschaft.js l.140 ; cloches UnterkunftUebersicht l.427/455 (4y83) | — | lots texte sans clé ; Lohn avec OUI M3 |
@@ -195,7 +194,7 @@ Mis à jour : 21/11 11:20 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (7)
+## Rendu · prochain train (8)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -204,6 +203,7 @@ Mis à jour : 21/11 11:20 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | RENDU F3 : m8/nuit-ist-abweichung-glocke-1121 @40f4d2765c (cloche Abweichung Ist/Soll retirée quand l'Ist est validé/effacé, clé zeitbefund:ist_abweichung_glocke_1121 AUS) ; TEMPS → OUI M3 sur la tête ; revue CTRL |
 | 180 | [question] Koordination « LN abgelehnt » reste ouverte après l acceptation : se fermer seule ? (rlgc) | m8/nuit-ln-abgelehnt-schliesst-1121 @a0326a2b3f | RENDU, dans HN6 ; allumage : HN6+7 en prod → R9 staging → carte CTRL → OUI M3 (CTRL 09:05Z) |
 | 183 | [question] cloche du Befund vise view « defizit » que le porteur par défaut (verwaltung) ne peut pas ouvrir : droit ou cible ? (projektierung/CIRCUITS) | m8/nuit-befund-glocke-ziel-1121 @1d146ed0ce | RENDU, dans HN6 ; tête 1d146ed0ce (complément banc seul F3, kiu5) |
+| 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | RENDU F3 : m8/nuit-ist-durchfuehrung-schreiben-1121 @17a0fb4c35 (3 défauts R9 sous lohn:ist_durchfuehrung_schreiben_1118 AUS, repris à l'identique de e0e5a5cf2b) ; TEMPS → OUI M3 sur la tête ; revue CTRL ; train des seuls |
 | 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | m8/nuit-buero-fehlertext-1121 @2aea02ab51 | RENDU (jq6f) ; texte seul, sans clé ; train suivant |
 | 223 | [lot] css-sombre-ln-rechnung : « Einsatzzeitraum lt. Rechnung » lisible en sombre (RechnungAbgleich.jsx l.311) | m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 | RENDU (css-mobile rvdp) ; train suivant |
 
