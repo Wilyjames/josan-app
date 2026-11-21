@@ -3740,3 +3740,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:40Z · G4a : l'UPDATE prod a été refusé par le garde-fou de la session M6 (pas de contournement : correct). G4a allumé au staging à 10:39:33Z (1029 → 1031). Prod inchangée, 1041 39aa201fdfd9. Mon GO G4a reste valable tant que la carte prod est 1041 39aa201fdfd9.
 
 - 10:43Z · RELÈVE. 12 messages lus, ack. M3 navg/936b/ot91 : réponse écrite. HN6+7 : F3 rapporte 3314e4cae4 tout vert chez lui (banc 514/514, register-v5 vert seul) ; notes de suite au bus : T6 seule pour l'instant (verte, sautés nommés). Prod : 1041 39aa201fdfd9 inchangée (G4a bloqué par le garde-fou M6).
+
+- 10:49Z · Revue n°237 5df9e42f68 : code CONFORME (clé neuve AUS ; (b) dormant sous lohn:ist_schritte_schreiben_1117) ; OUI M3 POSE requis sur la tête. n°160 a5aa994860 + n°142 3c9c73d0ee : CONFORMES (cloches, clés AUS) ; pour l'allumage, banc PGlite manquant. Pose : dans un train ou une pile, puis suite entière.
