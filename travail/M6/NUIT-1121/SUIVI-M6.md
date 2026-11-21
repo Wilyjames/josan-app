@@ -1,12 +1,12 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:17 (Berlin). 310 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:18 (Berlin). 311 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 116 |
-| Décidé · lot à faire | 51 |
-| Rendu · prochain train | 5 |
+| Décidé · lot à faire | 49 |
+| Rendu · prochain train | 7 |
 | Trains en tests (HN6+7 · pile des seuls) | 10 |
 | Train styles.js | 1 |
 | Train des bancs | 7 |
@@ -16,7 +16,7 @@ Mis à jour : 21/11 11:17 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 29 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 48 |
+| Fermé · retiré · info | 49 |
 
 ## En prod (116)
 
@@ -139,7 +139,7 @@ Mis à jour : 21/11 11:17 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (51)
+## Décidé · lot à faire (49)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -155,8 +155,6 @@ Mis à jour : 21/11 11:17 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | 114 | vws-zeile-2 (d avant la nuit) | — | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
 | 115 | teamleiter_lesen (d avant la nuit) | — | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
 | 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | CONF2-2 — M6 TRANCHE 10:2xZ (demande F3 qrpj, M3 e3xp) : OUI keying ÉTROIT, issue 1, sous clé neuve AUS bestaetigung:zellname_fiche_1121 (cellule au maId avec nom ≠ fiche seulement, wKey(tag, nom de fiche), lecteurs cellule puis fiche, aucune entrée déplacée, AUS = prod, aucun droit serveur) → planung code ; ET issue 2 tout de suite pour le BUREAU (namenUmhaengen, aucun code). Raison : seul remède qui tient les 2 règles, et AUS ne change rien |
-| 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez ma (sur tête CONF2-1b d7fd95c631) |
-| 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez material (138/139/148/181 sur tête CONF2-1b d7fd95c631) |
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | CONSTAT suite-D : VIVANT serveur — chatSenden prend von du client, aucune garde serveur sur chats[] de state:fuelreq → LOT MIGRATION garde app_state (auteur, marque ≤30 min, pas de retrait) sous read_from eigen_eintrag.chats_autor AUS + banc PGlite → F3 ; migration : CTRL + staging avant prod |
 | 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez ma (sur tête CONF2-1b d7fd95c631) |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | CONSTAT ASM btss 10:15Z : VIVANT — relance Unbestätigte groupée par nom (rueck.js:63-66), Mitteilung au 1er homonyme (UnbestaetigtBoard.jsx:302-309, lohn.js:1099 maByName), idem telOf l.198 / maIdOf l.200 → LOT sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:maId → F3 |
@@ -195,11 +193,13 @@ Mis à jour : 21/11 11:17 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (5)
+## Rendu · prochain train (7)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 104 | check-in corrigé à quatre yeux (team_checkin_korrigieren) : aucune cloche au travailleur (v4ef C) | m8/nuit-checkin-korrektur-glocke-1121 @47c5f81b95 | RENDU (M8.lohn hcqr+5b6v ; texte figé M3 egv8) ; clé zeit:checkin_korrektur_glocke_1121 AUS ; train suivant |
+| 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | RENDU F3 : m8/nuit-homonym-rest-1121 @a6a43ffa3a (Smart « Deine Lage » + Sakra-Mappe par maId, clé ma:homonym_rest_maid_1121 AUS) → revue CTRL puis train des seuls |
+| 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | RENDU F3 : m8/nuit-ist-abweichung-glocke-1121 @40f4d2765c (cloche Abweichung Ist/Soll retirée quand l'Ist est validé/effacé, clé zeitbefund:ist_abweichung_glocke_1121 AUS) ; TEMPS → OUI M3 sur la tête ; revue CTRL |
 | 180 | [question] Koordination « LN abgelehnt » reste ouverte après l acceptation : se fermer seule ? (rlgc) | m8/nuit-ln-abgelehnt-schliesst-1121 @a0326a2b3f | RENDU, dans HN6 ; allumage : HN6+7 en prod → R9 staging → carte CTRL → OUI M3 (CTRL 09:05Z) |
 | 183 | [question] cloche du Befund vise view « defizit » que le porteur par défaut (verwaltung) ne peut pas ouvrir : droit ou cible ? (projektierung/CIRCUITS) | m8/nuit-befund-glocke-ziel-1121 @1d146ed0ce | RENDU, dans HN6 ; tête 1d146ed0ce (complément banc seul F3, kiu5) |
 | 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | m8/nuit-buero-fehlertext-1121 @2aea02ab51 | RENDU (jq6f) ; texte seul, sans clé ; train suivant |
@@ -330,7 +330,7 @@ Mis à jour : 21/11 11:17 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (48)
+## Fermé · retiré · info (49)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -382,3 +382,4 @@ Mis à jour : 21/11 11:17 (Berlin). 310 sujets. Page : https://claude.ai/artifac
 | 298 | [info] lot point-2h : POINT 2 h F3 09:29Z (0vxc) : 0 OUBLIÉE ; HN6+7 n67 en banc ; 31 P1 en mesure ; 87/88 absorbées | — | lu |
 | 302 | [info] lot poses : RENDUs relus par F3 (3eoa) — têtes de pose n°10 vw17 1653a228ba, n°22 homonym 79757d4384, n°190 4416f9d09e, toutes sur 726322 | — | voir n°287/288/190 |
 | 306 | [lot] druck-hell : imprimer depuis le thème sombre pose le thème clair le temps de l'impression (sichtbarDruck.js) | m8/nuit-druck-hell-1121 @9dde39a3ff | DOUBLON de n°299 (même branche druck-hell) — suivi en n°299 |
+| 311 | [info] lot « repartition » de F3 (qrpj 10:13Z) : les 11 lots des constats répartis entre les agents de F3 | travail/M8/NUIT-1121/LOTS-OUI-CODER.md | voir n°163/164/241/225/261/70/242/240/76/188/143 |
