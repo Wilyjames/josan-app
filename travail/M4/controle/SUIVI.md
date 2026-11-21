@@ -4584,3 +4584,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - T2 : 0 test rouge ; 2 fichiers refusés hors du lanceur-piège (gardes p015), couverts par le piège.
   - **Piège : 6/6, 38/38, 0 tentative sortante.**
   - T1-T5 et piège verts ; restent T6, T7, T8. Les sautés de T1/T2 sont de la même famille qu'en v8c, v8e2 et v8f4 ; je les comparerai à v8f4 au bilan.
+- 23:54Z · **Suite v8g 71d1, T7 et T8 : sans rouge réel.** T7 : 1144 fichiers, 9766 ✓ ; seul rouge lot-d4-kosten (banc de durée, vert seul, déjà classé charge en v8c, v8e et v8f4). T8 : 1141 fichiers, 10428 ✓ ; seul rouge p029 (waitForSelector, vert seul, charge déjà vue en v8f4). Mêmes sautés qu'avant. t12-etat-cible et c-eventlog verts. **Il ne reste que T6.**
