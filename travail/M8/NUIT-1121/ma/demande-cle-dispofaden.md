@@ -1,0 +1,6 @@
+M8.ma, 01:14Z. CONSTAT M8.personal CONFIRMÉ à la lecture du code (base 3858760959) ; banc rouge en cours d'écriture.
+- maTeamB1/DispoFaden.jsx:39-41 : à l'ouverture du fil, `setMsgs(alsGelesen)` pose `rm:true` (si quittiert) ; aucun appel à la cloche. TeamMaB1.jsx:71 tient `glocke` (useNotifications ma:<id>) mais ne la passe pas au fil ; seul `hinweisOeffnen` (TeamMaB1.jsx:169) appelle `markGelesen`, au toucher d'un Hinweis.
+- La cloche `mitteilung:<msgId>:ma:<maId>` (ereignisse.js:1829, posée par MsgsView et dispoteam/komm/MaFaden) reste donc non lue : ligne « Neue Mitteilung » en gras dans Für dich, comptée par zaehleUngelesen.
+- Le fil de chantier solde à la lecture : chat/repository.js:1028 raeumeFadenGlocken.
+CORRECTIF PRÉVU (lot m8/nuit-dispofaden-glocke-1121) : fil Disposition ouvert + quittiert + pas Nur-Ansicht → markGelesen des cloches non lues `mitteilung:<id d'un message Dispo AFFICHÉ dans le fil>:ma:<maId>`, en tâche de fond (void, erreurs avalées, une tentative par cloche et par montage). Fichiers : dispoFaden.js (pur), TeamMaB1.jsx (un effet). Rien d'autre.
+DEMANDE : NOM DE CLÉ (interrupteur neuf, AUS) pour ce lot. Proposition : `team:dispofaden_glocke_gelesen_1121`.
