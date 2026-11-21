@@ -16290,7 +16290,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .akt-sek>[data-anker="akte.audit-aktionen"]{margin-top:0;padding-top:0;border-top:0}
 [data-anker="akte.audit-probe-starten"]{background:var(--akzent);border-color:var(--akzent);
  color:var(--akzent-tinte);font-weight:var(--fw-stark)}
-[data-anker="akte.audit-probe-starten"]:hover{background:var(--akzent);border-color:var(--akzent);filter:brightness(1.05)}
+[data-anker="akte.audit-probe-starten"]:hover{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte);filter:brightness(1.05)} /* M8 21.11 : l encre suit le fond or — en sombre le libelle restait or sur or au survol (1,0:1) */
 /* Le pied : les deux portes, a droite, comme le pied d un ecran. */
 .akt>.akt-akt{justify-content:flex-end}
 .akt>.akt-hinweis.akt-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn)}
