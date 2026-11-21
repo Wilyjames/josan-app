@@ -33,7 +33,7 @@ import { clean, gleicherName, schluesselKarteNormalisieren } from "../../lib/for
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
-import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
+import { zuweisungStatusNotif } from "../notifications/ereignisse.js"; import { mitInstant } from "./glockeInstant.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, schichtEnde } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2)
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
@@ -380,9 +380,9 @@ const _bestaetigungRepositoryRoh = {
       // deux homonymes qui repondent la meme chose sur la meme Schicht
       // ecrasaient le meme avis. Le `maId` est DEJA la — il sert quatre lignes
       // plus bas pour solder la cloche — il ne manquait qu'au keyage.
-      melde(zuweisungStatusNotif({ name: args.name, maId: args.maId || null,
+      melde(mitInstant(zuweisungStatusNotif({ name: args.name, maId: args.maId || null,
         status: args.status, baustelle: args.baustelle,
-        tag: args.tag, datum: schichtDatumText(args.tag, args.ziel && args.ziel.tag), schichtKey: args.schichtKey, grund: args.grund, ziel: args.ziel || {} }));
+        tag: args.tag, datum: schichtDatumText(args.tag, args.ziel && args.ziel.tag), schichtKey: args.schichtKey, grund: args.grund, ziel: args.ziel || {} }), (res && res.ts) || new Date().toISOString()));   // NUIT 21.11 : l'instant de la RÉPONSE dans la cloche — sans lui, le même refus redonné après correction gardait la cloche LUE (id fixe, texte identique)
     // 477 : la réponse donnée solde la cloche qui la demandait, quel que soit
     // le chemin (carte du plan, cloche, procuration). Best-effort.
     if (args && args.status && args.maId && args.ziel)
@@ -417,10 +417,10 @@ const _bestaetigungRepositoryRoh = {
     // clef doit separer).
     if (n > 0) {
       const mitId = (args.faellige || []).find((f) => f && f.maId);
-      melde(zuweisungStatusNotif({ name: args.name, maId: (mitId && mitId.maId) || null,
+      melde(mitInstant(zuweisungStatusNotif({ name: args.name, maId: (mitId && mitId.maId) || null,
         woche: true, status: "bestaetigt",
         baustelle: `Ganze Woche · ${args.tag}`, tag: args.tag,
-        ziel: { weekTag: args.tag } }));
+        ziel: { weekTag: args.tag } }), new Date().toISOString()));   // NUIT 21.11 : idem — la semaine reconfirmée après un plan changé sonne de nouveau
     }
     // 477 : chaque Schicht confirmée solde sa cloche « bitte bestätigen ».
     if (n > 0) await schichtenGlockenErledigen((args.faellige || []).map((f) => {
