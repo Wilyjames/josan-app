@@ -56,3 +56,5 @@ Suite 21.11 (réécritures et cloches VIVANTES) :
 - n°160 : cloche fz-anfrage retirée à la réponse, clé fuhrpark:anfrage_glocke_weg_1121 — @a5aa994860 (pp5b).
 - n°142 : cloche contraire de la paire Fahrzeug/MA, clé fuhrpark:glocke_gegenteil_zurueck_1121 — @3c9c73d0ee, EMPILÉ sur n°160 (pp5b).
 - n°88 : kv.sendeAlle efface l'accusé d'une cloche changée, sans clé — @9201da8146 (kek1).
+- Anciens réouverts (11:30Z) : n°113 ABSORBÉ (0924781959, PT409) ; n°115 ABSORBÉ derrière lohn:teamleiter_lesen (AUS, allumage G3) ;
+  n°114 vws-zeile-2 @44ebc04d62 (lohn:vws_zeile_eingabe_1121) ; n°112 T-12 @7e08abc873 (assistent:handbuch_deutsch_titel_1121).
