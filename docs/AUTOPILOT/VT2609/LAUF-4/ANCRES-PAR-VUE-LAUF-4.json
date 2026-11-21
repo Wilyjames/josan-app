@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-21T13:56:54.624Z",
+ "erzeugtAm": "2026-11-21T17:32:33.432Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -4321,37 +4321,37 @@
    {
     "anker": "phasec.anr-waehlen",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 936
+    "zeile": 937
    },
    {
     "anker": "phasec.anr-wahl",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 928
+    "zeile": 929
    },
    {
     "anker": "phasec.leer",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 844
+    "zeile": 845
    },
    {
     "anker": "phasec.leer-schliessen",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 848
+    "zeile": 849
    },
    {
     "anker": "phasec.panel",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 843
+    "zeile": 844
    },
    {
     "anker": "phasec.schliessen",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 851
+    "zeile": 852
    },
    {
     "anker": "phasec.voile",
     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
-    "zeile": 841
+    "zeile": 842
    },
    {
     "anker": "plan-leer.erneut",
@@ -34212,6 +34212,16 @@
     "zeile": 21517
    },
    {
+    "anker": "ma-antrag-zurueckgezogen",
+    "datei": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "ma-antrag-zurueckziehen",
+    "datei": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx",
+    "zeile": 59
+   },
+   {
     "anker": "ma-chat-oeffnen-fehler",
     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
     "zeile": 240
@@ -58064,7 +58074,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 267,
+    "ancresDeLaVue": 269,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -58135,7 +58145,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 267,
+    "ancresDeLaVue": 269,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
