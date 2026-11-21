@@ -104,6 +104,8 @@
 /* MOD-MAB3 11.11 : le même lien « Kraftstoff » au pied de la feuille Konto (.mx-nk-h) mesurait 63 × 16 — même zone invisible --mx-ziel que dans .mx-lead (M20), règle à part pour ne pas toucher celle-là */
 .maapp .mx-nk-h b[role=button]{position:relative;cursor:pointer;white-space:nowrap}
 .maapp .mx-nk-h b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+/* NUIT 21.11 n°190 (kraftstoff:beleg_verlust_warnung_1121) : la case « Ich habe verstanden … » — cible du pouce --mx-ziel (44 px) portée par une classe, pas de px dans le JSX (banc responsive) */
+.maapp .mx-tk-verlust-haken{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--mx-ziel);cursor:pointer}
 /* 18.11.2026 · HOTFIX DESIGN (propriétaire, capture de l'écran Tank au téléphone) — « Ohne Anfrage getankt? »
    (TankMa.jsx, `mx-btn line mx-hcta`, data-a="tkNotfall") n'est plus un 2e bloc BLANC dans le héros sombre .mx-tkh :
    un bouton « ghost » du langage des tuiles .mx-hst (fond à peine clair, bord fin clair, texte clair) et une pompe
