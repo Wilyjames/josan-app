@@ -156,7 +156,7 @@ export function BelegVerlustWarnung({ busy, verstanden = false, onVerstanden, on
     <div role="alertdialog" aria-labelledby="tkVerlustWarnungTitel" data-t04="verlust-warnung" style={{ flexBasis: "100%" }}>
       <p className="mx-nk-h" id="tkVerlustWarnungTitel"><strong>{tt(T.titel)}</strong></p>
       <p>{tt(T.text)}</p>
-      <label data-t04="verlust-haken" style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, cursor: "pointer" }}>
+      <label data-t04="verlust-haken" className="mx-tk-verlust-haken">
         <input type="checkbox" data-a="tkVerlustVerstanden" checked={!!verstanden} onChange={(e) => onVerstanden && onVerstanden(!!(e && e.target && e.target.checked))} />
         <span>{tt(T.haken)}</span>
       </label>

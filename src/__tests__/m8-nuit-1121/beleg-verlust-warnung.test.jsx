@@ -9,6 +9,7 @@
 //  Moteur de hooks du dépôt (miniHooks.js : ni jsdom ni testing-library). DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { miniReact, rendern, finden, text, zuruecksetzen } from "../../modules/anforderungen/__tests__/miniHooks.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 
@@ -68,11 +69,14 @@ describe("NUIT 21.11 · Tank n°190 — l'avertissement « Achtung: Abzug vom Lo
     knopf(b, "tkBelegVerloren").props.onClick({}); b = await rendern(el(), R);
     expect(knopf(b, "tkVerlustMelden").props.disabled).toBe(true);
   });
-  it("cibles : la case est dans un libellé d'au moins 44 px de haut", async () => {
+  it("cibles : la case est dans un libellé d'au moins 44 px de haut, par une classe nommée (pas de px dans le JSX)", async () => {
     let b = await rendern(el(), R);
     knopf(b, "tkBelegVerloren").props.onClick({}); b = await rendern(el(), R);
     const lab = finden(b, "data-t04", "verlust-haken")[0];
-    expect(lab.type).toBe("label"); expect(lab.props.style.minHeight).toBeGreaterThanOrEqual(44);
+    expect(lab.type).toBe("label"); expect(lab.props.className).toBe("mx-tk-verlust-haken"); expect(lab.props.style).toBeUndefined();
+    const css = readFileSync(new URL("../../modules/maB3/ma-b3.css", import.meta.url), "utf8");
+    expect(css).toMatch(/\.mx-tk-verlust-haken\{[^}]*min-height:44px/);
+    expect(readFileSync(new URL("../../modules/maB3/TankMa.jsx", import.meta.url), "utf8")).toContain('import "./ma-b3.css"');
   });
   for (const [nom, karte] of [["carte absente", null], ["clé absente", {}], ['"ein"', { [CLE]: "ein" }], ['"AN"', { [CLE]: "AN" }]])
     it(`témoin — clé éteinte (${nom}) : l'écran d'aujourd'hui, le tap ouvre tout de suite « Beleg verloren? »`, async () => {
