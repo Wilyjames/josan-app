@@ -5,7 +5,7 @@
 | 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | app + migration 191000 | EN PROD 00:29:01Z (Ccg612Db) ; +5 en cours ; clé AUS |
 | 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) — EN PROD 01:36:12Z, registre 01:40:19Z, CTRL CLOS (p67a) | migration 20261120233000 | suite entière en cours (M6 1-2, ASM 3-4, Proj 5-6, CTRL 7-8) |
 | 3 | 2 clés ob01 (konto_verwaist, miete_ende_projekt) | — (prod read_from) | interrupteurs | EN PROD 00:49:00Z, carte 1021 abe497730558 ; lesefehler RETIRÉE (inerte) |
-| 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @c4988495e1 (pas prête : R1 en cours) | app, PAIE (M3 pz6c/aqdm) | R1-R3 + clé bestaetigung:plan_tor_1121 AUS demandés ; R4 à M3 ; SEUL |
+| 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @803156843f (arbre 3a5bd2c14a24) PRÊTE (kb1r) | app, PAIE (M3 pz6c/aqdm) | R1 11/11 + R2/R3 verts, clé bestaetigung:plan_tor_1121 AUS ; revue CTRL demandée ; OUI + R4 à M3 ; SEUL |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | client + migration 20261121000100 | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
 | 6 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @e467cc4555 | app, App.jsx 2+/2− | rendu ; nouvelle tête (instant au jugement) attendue ; SEUL |
 | 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @871521c8b1 (arbre 910d4bc62f2f) | app (chat), clé chat:ruecknahme_glocke_1121 AUS | clé posée (wu60), témoin + kontrollen 18/18 ; train N2 ; R9 au staging |
@@ -58,13 +58,15 @@
 | 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN faites (9fpm) |
 | 54 | fz-qr-uebernahme-glocke | (à venir) | MIGRATION 20261121030000 + client | coder (a) ; SEUL ; pose après revue CTRL |
 | 55 | lnw-erinnern | m8/nuit-lnw-erinnern-1121 @2e45077f1d (arbre 18770bd61719 ; sur n°28) | app (ln, JSX 2+/2−), clé ln:erinnern_nur_offen_1121 AUS | LAUF 4 à 0 ; train N2 après n°28 |
-| 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @7cec971d0f (arbre 0db899b05ad7) | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS (tout sous clé) | PGlite OK, témoin AUS étendu ; train N2 |
+| 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @7cec971d0f (arbre 0db899b05ad7, izxo) | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS (tout sous clé) | PGlite OK, témoin AUS étendu ; train N2 |
 | 57 | css-d-kraftstoff-datum | m8/nuit-css-d-kraftstoff-datum-1121 @224c897f9a (arbre 327b59f84694) | styles.js 2+/2− (l.2787, 3064) | portes 0 ; train styles.js |
 | 58 | css-sombre-lnw-dokument | m8/nuit-css-sombre-lnw-dokument-1121 @ca29cf7f4f (arbre 3be8d71b8ee2) | styles.js 2+/2− + LnManagementView.jsx 1+/1− | LAUF 4 à 0 ; train styles.js (chaîne au train) |
 | 59 | css-d-glocke-schliessen (+ n°26) | m8/nuit-css-d-glocke-schliessen-1121 @90aaed4ec3 (arbre 132be30466b9 ; contient ca32891128) | styles.js l.2490, 2519 (+ 2482) | REMPLACE n°26 dans le train styles.js |
 | 60 | wochenplan-knopf | m8/nuit-wochenplan-knopf-1121 @4fdce1a049 (arbre fd1f8165bd01) | app (maDesign2/plan JSX), clé ma:wochenplan_knopf_ehrlich_1121 AUS (=== true) | LAUF 4 à 0 ; train N2 |
-| 61 | erinnern-glocke | m8/nuit-erinnern-glocke-1121 @68efd28e83 (arbre 371d0a1ffd53) | app (bestaetigung JSX 3+/3−), clé bestaetigung:erinnern_glocke_1121 AUS | LAUF 4 à 0 ; aligner clé + PGlite ; train N2 |
+| 61 | erinnern-glocke | m8/nuit-erinnern-glocke-1121 @ef58b0798e (arbre 1d6651fa37fc, txqy) | app (bestaetigung JSX 3+/3−), clé bestaetigung:erinnern_glocke_1121 AUS, lue === true | PGlite TABLES 26/26 ; train N2 |
 | 62 | css-d-lnw-bearbeiten (+ n°59 + n°26) | m8/nuit-css-d-lnw-bearbeiten-1121 @f9206dc88c (arbre 2ef06421c56f) | styles.js l.11638, 11653 | TÊTE de la pile n°26/59 dans le train styles.js |
+| 63 | zuruecknehmen-glocke : « Entscheidung zurücknehmen » remet à offen sans reposer « Bitte bestätigen » (txqy constat 1) | à F3 | app bestaetigung, cloche reposée → pas de clé (règle) | banc rouge d abord ; jamais de jumeau ; train N2 ou N3 |
+| 64 | durchfuehrungRepository.setzen attend ses cloches (txqy constat 2) | à M3 | terrain M3 | décision M3 avant tout lot |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
