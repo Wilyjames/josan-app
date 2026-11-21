@@ -511,7 +511,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       // R21 ④ (03.09.2026) : l'écran DIT son profil — la porte du magasin
       // consulte alors la matrice, et pas seulement le mode d'affichage.
       await dateienRepository.fotoHinzufuegen(kasten.key, {
-        fileId, name: pf.name || tt("Foto"), note: clean(note), von: akteur,
+        fileId, name: pf.name || tt("Foto"), note: clean(note), von: akteur, baustelle: kasten.title,
       }, drole);
       qc.invalidateQueries({ queryKey: FOTOS_QK });
       setNote("");
@@ -999,7 +999,7 @@ export default function BaustellenPostfach(props) {
     if (!a || !a.ok) return;
     try {
       await dateienRepository.fotoWiederherstellen(kasten.key, f.id,
-        { wer: akteur, drole, grund: (a.text || "").trim() });
+        { wer: akteur, drole, grund: (a.text || "").trim(), baustelle: kasten.title });
       qc.invalidateQueries({ queryKey: FOTOS_QK });
       await ladeFotoKorb();
       toast && toast(tt("Foto wiederhergestellt — im Verlauf dokumentiert"));
@@ -1039,7 +1039,7 @@ export default function BaustellenPostfach(props) {
     if (!a || !a.ok) return;
     try {
       await dateienRepository.fotoVerschieben(kasten.key, zielKey, f.id,
-        { wer: akteur, drole, grund: (a.text || "").trim() });
+        { wer: akteur, drole, grund: (a.text || "").trim(), baustelle: ziel.title });
       qc.invalidateQueries({ queryKey: FOTOS_QK });
       setUmzugFoto(null);
       toast && toast(tt("Foto verschoben") + " — " + ziel.title);

@@ -438,7 +438,7 @@ const _dateienRepositoryRoh = {
     if (!alt) {
       try {
         const meldung = postfachEingangNotif({ baustelleKey, fileId: eintrag.fileId,
-          name: eintrag.name, von: eintrag.von || DROLE_LABEL[clean(drole)] || "" });
+          name: eintrag.name, von: eintrag.von || DROLE_LABEL[clean(drole)] || "", baustelle: foto.baustelle });
         if (meldung) await notificationsRepository.sende(meldung);
       } catch (e) { console.warn("[dateien] Postfach-Eingang Benachrichtigung", e); }
     }
@@ -569,7 +569,7 @@ const _dateienRepositoryRoh = {
   //    plus honnête que de le mimer.
   //  IDEMPOTENTE : une photo déjà revenue ne se duplique pas dans le Kasten.
   // ------------------------------------------------------------
-  async fotoWiederherstellen(baustelleKey, fotoId, { wer = "", drole = "", grund = "" } = {}) {
+  async fotoWiederherstellen(baustelleKey, fotoId, { wer = "", drole = "", grund = "", baustelle = "" } = {}) {
     if (!baustelleKey || !fotoId) return null;
     if (!darfDateien(drole)) return null;
     const g = clean(grund);
@@ -618,7 +618,7 @@ const _dateienRepositoryRoh = {
     } catch (err) { console.warn("[dateien] Verlauf des zurueckgeholten Fotos", err); }
     try {
       const meldung = postfachEingangNotif({ baustelleKey, fileId: zurueck.fileId,
-        name: zurueck.name, von: clean(wer) || DROLE_LABEL[clean(drole)] || "" });
+        name: zurueck.name, von: clean(wer) || DROLE_LABEL[clean(drole)] || "", baustelle });
       if (meldung) await notificationsRepository.sende({ ...meldung,
         id: "foto-zurueck-" + baustelleKey + "-" + fotoId,
         titel: "Foto wieder im Dossier" });
@@ -662,7 +662,7 @@ const _dateienRepositoryRoh = {
   //  IDEMPOTENTE : rejouée sur une photo DÉJÀ arrivée (F5, double clic), elle
   //  ne dédouble rien et n'écrit aucune seconde ligne.
   // ------------------------------------------------------------
-  async fotoVerschieben(vonKey, nachKey, fotoId, { wer = "", drole = "", grund = "" } = {}) {
+  async fotoVerschieben(vonKey, nachKey, fotoId, { wer = "", drole = "", grund = "", baustelle = "" } = {}) {
     if (!vonKey || !nachKey || !fotoId) return null;
     if (!darfDateien(drole)) return null;   // R21 ④ — la matrice, pas un mode d'affichage
     if (vonKey === nachKey) throw new Error("Quelle und Ziel sind derselbe Kasten");
@@ -700,7 +700,7 @@ const _dateienRepositoryRoh = {
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     try {
       const meldung = postfachEingangNotif({ baustelleKey: nachKey, fileId: foto.fileId,
-        name: foto.name, von: clean(wer) || DROLE_LABEL[clean(drole)] || "" });
+        name: foto.name, von: clean(wer) || DROLE_LABEL[clean(drole)] || "", baustelle });
       if (meldung) await notificationsRepository.sende({ ...meldung,
         id: "foto-umzug-" + nachKey + "-" + fotoId,
         titel: "Foto aus einem anderen Postfach" });
