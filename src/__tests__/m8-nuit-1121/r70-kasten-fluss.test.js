@@ -50,7 +50,7 @@ async function oeffnen(width, height, karte) {
       const r = (e) => e && (({ top, bottom, height }) => ({ top: Math.round(top), bottom: Math.round(bottom), height: Math.round(height) }))(e.getBoundingClientRect());
       const d = document.getElementById("k2-detail");
       return { vh: innerHeight, vorY, nachY: Math.round(scrollY), karte: r(document.querySelector(".wm-card.wm-gewaehlt")), kasten: r(d),
-        attr: d ? d.hasAttribute("data-klebt") : null, position: d ? getComputedStyle(d).position : null, griffe: document.querySelectorAll(".wm-resize").length };
+        attr: document.documentElement.hasAttribute("data-kasten-fluss"), position: d ? getComputedStyle(d).position : null, griffe: document.querySelectorAll(".wm-resize").length };
     }, vorY);
   } finally { await ctx.close(); }
 }

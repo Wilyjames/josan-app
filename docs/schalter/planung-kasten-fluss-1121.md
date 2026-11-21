@@ -1,11 +1,11 @@
 # planung:kasten_fluss_1121
 
 - **Clé** : `app_config.read_from["planung:kasten_fluss_1121"]` — allumée : `"an"` (`schalterAn(K) === true`, dans un try). Absente ou toute autre valeur : AUS.
-- **Lecteur** : `src/modules/einsatzsteuerung/kastenFluss1121.js` (`kastenFlussAn`, `kastenFlussStattSprung`), appelé par `src/legacy/App.jsx` (`scrollDetail`, le `div.k2-detail`) ; règles `src/styles.js` (`.k2-detail[data-klebt]`).
+- **Lecteur** : `src/modules/einsatzsteuerung/kastenFluss1121.js` (`kastenFlussAn`, `kastenFlussStattSprung`), appelé par `src/legacy/App.jsx` (`scrollDetail`) ; à l'ouverture, `<html data-kasten-fluss>` ; règles `src/styles.js` (`[data-kasten-fluss] .k2-detail`). Le `div.k2-detail` d'App.jsx n'est pas touché.
 - **État à la livraison** : AUS (clé neuve, nuit du 21.11.2026, lot `m8/nuit-r70-kasten-fluss-1121`, n°70 RÉÉCRIRE réduit, DECISION-E2-a). Aucune migration, aucune écriture.
 
 ## AUS (défaut)
-Aujourd'hui, octet pour octet : à l'ouverture d'un Kasten du Wochenplan, la page saute dessus (scrollIntoView) ; aucun attribut posé.
+Aujourd'hui, octet pour octet : à l'ouverture d'un Kasten du Wochenplan, la page saute dessus (scrollIntoView) ; aucun attribut posé (un attribut resté d'une session AN est retiré à la prochaine ouverture).
 
 ## AN
 - Fenêtre ≥ 621 px de large et ≥ 600 px de haut : le Kasten ouvert reste **collé en bas** de la fenêtre (sticky), défile dedans, hauteur `--wm-kasten-hoch` (48vh), coin du J libre (`--wm-j-raum`).
