@@ -67,12 +67,17 @@ describe("NUIT 21.11 · Zeitbefund — « bitte qualifizieren » tombe quand le 
     expect(await glocken()).toEqual([]);
   });
 
-  it("clé AN : le Sakra corrige en « anwesend » → la cloche est retirée ; une présence sur une case vierge n'appelle rien", async () => {
+  it("clé AN : le Sakra corrige en « anwesend » → la cloche est retirée ; une case connue sans absence n'appelle rien", async () => {
     _readFromFuerBank({ [KLE]: "an" });
+    await Z.qualifizieren({ ...FALL, ...LEITUNG, status: "anwesend" });
+    await ruhig();
+    expect(rueck, "Einsatzleitung, case vierge : aucun appel").not.toHaveBeenCalled();
     await Z.melden({ ...FALL, ...SAKRA, status: "anwesend" });
     await ruhig();
-    expect(rueck, "case vierge : aucune cloche à retirer, aucun appel").not.toHaveBeenCalled();
+    expect(rueck, "case lue « anwesend » : aucun appel").not.toHaveBeenCalled();
     await Z.melden({ ...FALL, ...SAKRA, status: "offen" });
+    await ruhig();
+    rueck.mockClear();
     const m = await absentMelden();
     expect(await glocken()).toEqual(["zeitbefund:" + m.id]);
     await Z.melden({ ...FALL, ...SAKRA, status: "anwesend" });

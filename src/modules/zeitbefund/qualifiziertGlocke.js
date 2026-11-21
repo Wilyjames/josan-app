@@ -8,8 +8,13 @@
 //
 //  Sous la clé : dès que la case qui portait « abwesend » est qualifiée (ou corrigée), la cloche est
 //  retirée — EN TÂCHE DE FOND, le geste n'attend jamais la porte des cloches et n'en reçoit aucune
-//  erreur (règle du train n°1). Une case qui ne portait pas d'absence n'appelle rien (pas d'aller-retour
-//  réseau pour chaque présence pointée).
+//  erreur (règle du train n°1). Une case dont on SAIT qu'elle ne portait pas d'absence n'appelle rien.
+//
+//  CE QUE LE SAKRA NE VOIT PAS (mesuré au monde PGlite, toutes les migrations) : le serveur ne rend à un
+//  compte Mitarbeiter que SES lignes de state:anwesen — la case du collègue qu'il vient de signaler
+//  absent lui revient vide. `melden` passe donc « case inconnue » quand il n'a rien lu, et la cloche est
+//  alors retirée par prudence (un appel de fond par présence pointée ; retirer une cloche qui n'existe
+//  pas ne change rien). L'Einsatzleitung, elle, lit la case entière : une case vierge n'appelle rien.
 //
 //  Ce fichier n'écrit AUCUN Zeitbefund et ne touche aucun calcul. repository.js est cité par numéro
 //  de ligne : ses trois appels sont posés en fin de ligne existante, il garde ses 1567 lignes.

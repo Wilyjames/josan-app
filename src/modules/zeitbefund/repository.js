@@ -410,7 +410,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
-    invalidiere(); if (st !== "abwesend") qualifiziertGlockeAus(notificationsRepository, id, vorher, k);   // nuit 21.11 : le Sakra corrige — la cloche de l'absence tombe (clé AUS, tâche de fond)
+    invalidiere(); if (st !== "abwesend") qualifiziertGlockeAus(notificationsRepository, id, vorher, vorher ? k : "");   // nuit 21.11 : le Sakra corrige — la cloche de l'absence tombe (clé AUS, tâche de fond)
     return { id, status: st, grund: behaltenerGrund || null, quelle };
   },
 
