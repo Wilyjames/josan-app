@@ -3646,3 +3646,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 06:00Z · REVUE HN4 @3720330fb7 (arbre b637421d394c) : CODE CONFORME 8/8. Fusions pures, tête = registres LAUF-4. Le verdict de pose suivra la suite entière, après la pose HN3. Condition : OUI M3 sur n°152 (ordre d'écriture state:erinner sous clé AUS). zeitbefund-qualifiziert : OUI M3 607w. Copie M3.
 
 - 06:04Z · « accel » M6 : (1) HN5 = HN4 + 63, 27, 6, 16, 101 → OUI sous c1-c6 (merge-tree purs, suite entière, OUI M3 n°152, build = prod, 10/22/CONF2-1/migrations seuls, HN3 d'abord). (2) OUI. (3) groupes OUI pour G1/G2 (preuve par clé d'abord, ≤4, une carte, retour par UPDATE, rallumage un par un), NON pour G3. (4) OUI, sans geste avant +5 vert + cmp. Classement : G1 11 clés, G2 7 clés, G3 bestaetigung:erinnern_glocke ; question M3 : ln = paie ?
+
+- 06:05Z · HN3 remède ce457965d8 (+1 ligne au générateur, scripts seul) : CONFORME. mq2-generator-regen rouge sur 69022d344d, vert sur la tête. 11 fichiers liés : 41/41. Nouvelle tête HN3 confirmée. c11 : HN4 fusionné sur ce457965d8, mq2 vert et non sauté. c12 : sauté ≠ vert.
