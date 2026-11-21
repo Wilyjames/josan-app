@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:31 (Berlin). 315 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:33 (Berlin). 315 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -194,7 +194,7 @@ Mis à jour : 21/11 11:31 (Berlin). 315 sujets. Page : https://claude.ai/artifac
 | 238 | [constat] lohn/fuhrparkAbzug.js l.37-38 attend encore ses cloches (dx1p) | — | OUI M3 ulyq 10:14Z : aucun montant changé, aucun Abzug en double (banc 2 appels → 1 Abzug), écran sous clé AUS → F3 à material/ma |
 | 241 | [constat] n°194 qm-freigabe : limite « un retrait double un envoi lent » à vérifier (remède 60 s posé pour fg et n°91 seulement) (xi7s C) | — | CONSTAT suite-D : NON MESURABLE tel quel (aucun remède 60 s côté QM ; données sans effet) ; VIVANT UI : freigabeGeste sans verrou → LOT useRef « en cours » PhaseCSchirme.jsx + banc, clé AUS ui:qm_freigabe_sperre → F3 |
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | TRANCHÉ M6 10:00Z : les 4 phrases passent au VOUVOIEMENT (« Sie »), comme le reste de l'app ; lot demandé à F3 (textes seuls, sans clé) ; M3 relit |
-| 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | TERMINÉ Projektierung 10:30Z : 3e niveau Unterkunft/Fuhrpark 0 contraste neuf, 0 débordement ; impression : tableaux coupés FAUX (vrai PDF Lohn-Monat entier) ; VRAI : habillage écran imprimé (barre, bandeau, onglets ; styles.js:896) → LOT css-d-druck-kopf sans clé (écran Lohn → OUI M3) ; mesure vrai PDF lohnauto/quartal/bilanz → Projektierung ; css-d-cibles-linkbtn inchangé |
+| 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | MESURE vrai PDF A4 (Projektierung 10:45Z) : bilanz SAIN ; COUPÉ vu : lohnauto Mitarbeiter-Verlauf (Brutto/Auszahlung absents), Abzüge (Status), quartal (6 semaines sur 18) ; Lohn-Monat bas INCERTAIN ; habillage écran imprimé sur TOUTES les vues → M6 TRANCHE : (1) css-d-druck-kopf ÉLARGI à toute l'app, sans clé, maintenant ; (2) css-d-druck-tabellen AUSSI maintenant (pur CSS d'impression, Ctrl+P y mène), OUI M3 (Lohn), banc vrai PDF ; raison : coût faible, aucune donnée, l'ordre est de tout traiter |
 | 266 | [lot] ks-anfrage-revision-glocke : « Deine Kraftstoff-Anfrage wird erneut geprüft » re-sonne à la 2e réouverture au même motif (seit), repository.js 1+/1−, sans clé | m8/nuit-ks-anfrage-revision-glocke-1121 @949bb213a3 | RENDU F3 attendu |
 | 267 | [lot] ks-anfrage-glocke-weg : nuit 21.11 · Kraftstoff : la demande tranchée (annehmen / ablehnen) quitte la cloche « Neue Kraftstoff-Anfrage » du Manager — derrière le Schal | m8/nuit-ks-anfrage-glocke-weg-1121 @28cd6d2e07 | RENDU F3 attendu ; HN6 si sans clé ou clé AUS, revue CTRL |
 | 269 | [lot] dc-protokoll-widerrufen : un Übergabe-Protokoll révoqué porte « · widerrufen » dans son nom (texte seul) | m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 | RENDU F3 attendu ; HN6 |
