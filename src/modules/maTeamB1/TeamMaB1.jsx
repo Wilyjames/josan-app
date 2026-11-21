@@ -128,7 +128,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     let konvId;
     try {
       konvId = await chatRepository.direktOeffnen({ schichtId: schicht.id, michName: name, partnerName, partnerProfilId: partner.id });
-    } catch (e) { console.warn("[team] direktOeffnen", e); sagFehler((e && e.message) || "direktOeffnen"); return; }
+    } catch (e) { console.warn("[team] direktOeffnen", e); sagFehler(klartextBreit((e && e.message) || "direktOeffnen")); return; }
     if (!konvId) { sagFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
     setVoll(false); setAktiv({ art: "direkt", konvId, schicht, partner, archiviert: !!(aktiv && aktiv.archiviert) }); setAnsicht("fil");
   }, [data, name, nurLesen, tt, aktiv, sagFehler]);
