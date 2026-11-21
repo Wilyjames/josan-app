@@ -22,20 +22,21 @@
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-rouges-1121 @73f2e78aa0 (banc rouge seul) | app, Bestätigung | APRÈS CONF2-1, SEUL, OUI M3 ; fréquence à mesurer |
 | 19 | ANWESEN-1 garde présence = occupant | à venir | app, PAIE | APRÈS CONF2-1, SEUL, OUI M3 |
 | 20 | mitteilung-loeschen-glocke | (482128f816, mémoire) | — | RETIRÉ (lhn2) : MsgsView n'est plus monté (portail anfrZiel mort) ; jamais posé |
-| 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @57fb7dd474 (arbre 990b975539ca) | app (fuhrpark/repository.js 3+/3−) | banc PGlite tables demandé ; train d'app |
+| 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @90db33de18 (arbre e432be523244) | app (fuhrpark/repository.js 3+/3−) | PGlite tables OK (qvs0) ; proposé pour N1 |
 | 22 | maheute-homonym | m8/nuit-maheute-homonym-1121 @b036188f1f (arbre c2436ee88208) | app (maHeute, MaHeute.jsx, LageMitarbeiter.jsx) | clé neuve maheute:homonym_maid_1121 AUS + R9 + mesure demandés ; avis M3 |
 | 23 | bancs à date fixe | m8/nuit-bancs-date-1121 (à venir) | bancs seuls | OUI ; train de bancs avec p084-05 |
 | 24 | css-d-lohn-kontrast | m8/nuit-css-d-lohn-kontrast-1121 @e0677115b1 (arbre 7cfbe8e5d361) | styles.js 2+/2− ; OUI M3 pnrl | SEUL ; LAUF 4 jouée |
-| 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @ed1a805f02 (arbre 5cf768b73598) | app (kraftstoff/repository.js 2+/2−) | PGlite tables demandé ; train d'app avec n°21 |
+| 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @220c74677a (arbre 1c417a3a8b33) | app (kraftstoff/repository.js 2+/2−) | PGlite tables OK (qvs0) ; proposé pour N1 |
 | 26 | css-glocke-zeit (m + d) | m8/nuit-css-d-glocke-zeit-1121 @ca32891128 (arbre 8815ee102768 ; contient 00b0610178) | styles.js l.2482 | une tête ; SEUL sauf avis CTRL |
 | 27 | ks-chat-zuruecknehmen-knopf | à venir | app (TransaktionsChat, TankBlattFil), clé neuve kraftstoff:chat_zuruecknehmen_knopf_1121 AUS | OUI pour coder ; captures au propriétaire ; SEUL ; garde serveur = lot séparé |
 | 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 @78f3789d79 (arbre 9c5235a4277a) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
 | 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @2a4b6e9469 (arbre 9e4305dba081) | app (verwaltung) | clé verwaltung:anforderung_erledigt_1121 AUS demandée ; train d'app |
-| 30 | css-m-glocke-knopf | m8/nuit-css-m-glocke-knopf-1121 @9228c91d55 (+ tête empilée css-d à venir) | styles.js l.2542 | attend la tête empilée ; SEUL sauf avis CTRL |
+| 30 | css-glocke-knopf (m + d) | m8/nuit-css-d-glocke-knopf-1121 @a03f710ace (arbre dfb37e113d1d) | styles.js l.2542 | une tête ; train styles.js demandé à CTRL |
 | 31 | clé abwesenheit:zurueck_frisch = an | — (prod read_from) | interrupteur | R9 PASS (7ub6) ; OUI M3 ke8j ; staging an 01:16:24Z ; verdict CTRL demandé (1022 23c6cf55c813) |
 | 32 | css-d-frage-gefahr | m8/nuit-css-d-frage-gefahr-1121 @8d22a7709a (arbre cefa369de733) | JSX partagé Bestaetigen.jsx 1+/1− (couleur) | LAUF 4 entière exigée ; train d'app |
 | 33 | css-m-nachweis | m8/nuit-css-m-nachweis-1121 @5f63b8bb95 (arbre d5119990c948) | CSS profilStil.js 1+/1− | portes 0 ; train CSS |
 | 34 | lnw-datum | m8/nuit-lnw-datum-1121 @e32ac5ae90 (arbre e14b088d9515) | app (ln, format de date) | LAUF 4 jouée ; sans clé ; train d'app |
+| 35 | lnw-glocken | m8/nuit-lnw-glocken-1121 @ec0f681f69 (complément clé à venir) | app (ln) | clé ln:glocken_nach_entscheidung_1121 AUS en cours ; train d'app |
 | T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
@@ -44,3 +45,5 @@ APRÈS (pas cette nuit) : netz:app_config_wache — en dernier, SEULE, après 4 
 MESURE (egyd) : novembre anwesen/ist/psaq = 0 hors position.
 
 RÈGLE D'INTERRUPTEUR (M6, 01:13Z) : retire/cache/ferme ce que voit le travailleur, ou change une écriture → clé neuve AUS <module>:<sujet>_1121, allumée à la pose ; texte/format/contraste/re-sonner → pas de clé.
+
+TRAIN N1 proposé à CTRL (22u6, 01:19Z) : n°8, 9, 13, 14, 34, 11, 17, 33, 7, 12 (+ 21, 25 proposés 01:24Z) sur L3 c6ea954065 ; fusion d'essai propre.
