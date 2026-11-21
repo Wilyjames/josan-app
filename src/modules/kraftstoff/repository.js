@@ -59,7 +59,7 @@ import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.
 // Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
 import { schichtLage, SCHICHT_FINDET_NICHT_STATT } from "../../data/schichtTor.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
-import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
+import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 
 /** Les dernières clefs d'envoi d'une relance retenues sur le Beleg (rejeux tardifs). */
 const ERINNERUNG_RUF_MAX = 20;
@@ -497,7 +497,7 @@ async function tuevAbweisungSchreiben(anfrage, f, sperre) {
   await melde({ an: "dispo:fuhrpark", typ: "fahrzeug_tuev", prioritaet: "hoch",
     id: "fz-tuev-anfrage:" + f.id,
     titel: "Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen",
-    text: `${sperre.kennzeichen || "Fahrzeug"} — ${sperre.wort} ${sperre.datum}.`
+    text: `${sperre.kennzeichen || "Fahrzeug"} — ${sperre.wort} ${textTag(sperre.datum)}.`
       + ` ${clean(a.name) || "Ein Mitarbeiter"} wollte damit fahren.`,
     ziel: { view: "fzliste" } });
   return tuevAnfrageSperrText(sperre);

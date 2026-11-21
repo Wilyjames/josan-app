@@ -60,7 +60,7 @@ import { meineMeldungenProfilAn } from "./meineMeldungenSchalter.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
-import { BUERO_SPALTEN } from "./spalten.js";
+import { BUERO_SPALTEN } from "./spalten.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 import { PROFIL_STIL } from "./profilStil.js"; import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
 
@@ -431,7 +431,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
     if (!a.ok) return;
     try {
-      await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text: `${nm} (${f.baustelle} ${f.datum}): ${a.text}` }, nm);
+      await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text: `${nm} (${f.baustelle} ${textTag(f.datum)}): ${a.text}` }, nm);
       if (meldAnMa && fgMeldQ && typeof fgMeldQ.refetch === "function") { try { fgMeldQ.refetch(); } catch { /* T44.9 FZ-08 (b) : le rafraîchissement n'est pas la livraison du signalement — et on n'ajoute pas un hook de plus à cet écran */ } }
       toast("✓ " + tt("Gemeldet — informiert:") + " " + FG_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
     } catch (e) { toast(tt(e.message), "err"); }

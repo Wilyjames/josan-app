@@ -22,7 +22,7 @@ import { frage } from "../../../lib/frage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { ausgangNummern } from "../rechnung.js";
-import { ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js";
+import { ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import { erloesSchichtRepository } from "../erloesSchichtRepository.js"; import { registerV5An } from "../registerV5.js"; import ErloesMehrfach from "./ErloesMehrfach.jsx";   // HOTFIX 13.11 (propriétaire) : plusieurs factures par Schicht / Baustelle, numéro tapé + fiche (interrupteur rechnung.register_v5)
 
 const eur = euroOderStrich;
@@ -67,7 +67,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
         melde(`${tt("Rechnung der Schicht zugeordnet")}: ${clean(nr)} · ${s.baustelle}`); return true;
       } else {
         const a = await frage({ titel: tt("Rechnung von der Schicht entfernen"),
-          text: `${wegNr ? "Nr. " + wegNr + " · " : ""}${s.baustelle} · ${s.datum}`, okLabel: tt("Entfernen"), gefahr: true,
+          text: `${wegNr ? "Nr. " + wegNr + " · " : ""}${s.baustelle} · ${anzeigeTag(s.datum)}`, okLabel: tt("Entfernen"), gefahr: true,
           eingabe: { label: tt("Begründung"), pflicht: true } });
         if (!a || !a.ok) return false;
         await erloesSchichtRepository.entfernen({ keys: [s.key], akteur: akteur(), baustelle: s.baustelle, grund: a.text, nr: wegNr });

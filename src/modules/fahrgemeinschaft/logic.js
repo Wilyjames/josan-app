@@ -11,7 +11,7 @@
 //      mitfahrer: [{ maId, name }] }
 // ============================================================
 import { wohnadresseAm } from "./adresseGiltAb.js";   // 42 FZ-14 (T44)
-import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 
 const norm = (s) => clean(s).toLowerCase();
 
@@ -1222,7 +1222,7 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
   const nennung = (p) => clean(p && p.name) || clean(p && p.maId) || "—";
   if (fg.fahrer && !istDa(fg.fahrer))
     probleme.push({ typ: "fahrer_ausgefallen",
-      text: `Fahrer ${nennung(fg.fahrer)} ist nicht mehr für ${fg.baustelle} am ${fg.datum} eingeplant` });
+      text: `Fahrer ${nennung(fg.fahrer)} ist nicht mehr für ${fg.baustelle} am ${textTag(fg.datum)} eingeplant` });
   for (const m of fg.mitfahrer || [])
     if (!istDa(m))
       probleme.push({ typ: "passagier_offen",
@@ -1245,7 +1245,7 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
     // conduire le 11, et l'app doit le dire dès aujourd'hui.
     const st = fahrbereitAm(fuehrerscheine[fg.fahrer.maId] || null, fg.datum);
     if (!st.fahrbereit) probleme.push({ typ: "fahrer_ausgefallen",
-      text: `Fahrer ${fg.fahrer.name}: ${st.label} (Stand ${fg.datum}) — darf nicht fahren` });
+      text: `Fahrer ${fg.fahrer.name}: ${st.label} (Stand ${textTag(fg.datum)}) — darf nicht fahren` });
   }
   // Règle 8 : la capacité ne se dépasse jamais — même après une modification.
   if (fg.plaetze != null && (fg.mitfahrer || []).length > (+fg.plaetze || 0))

@@ -26,7 +26,7 @@ import { dateiEntfernen } from "../../../lib/files.js";
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { schreibFehlerText } from "../../../lib/storage.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; import { WARTET_TEXT, rueckmeldung } from "../../../lib/ehrlicheRueckmeldung.js";   // nuit 1121 (n°69) : les gestes LN lisent le verdict
-import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js"; import { textTag } from "../../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 
 const jetzt = () => new Date().toISOString();
 
@@ -159,7 +159,7 @@ export async function fgProblem({ f, name, toast }) {
   const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
     eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
   if (!a || !a.ok || !String(a.text || "").trim()) return;
-  try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${f.fg.baustelle} ${f.fg.datum}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }
+  try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${f.fg.baustelle} ${textTag(f.fg.datum)}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }
   catch (e) { toast && toast(tt(e.message), "err"); }
 }
 

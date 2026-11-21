@@ -59,7 +59,7 @@ import { clean } from "../../../lib/format.js";
 import { berlinDatum, DAYS_S } from "../../../lib/dates.js";
 import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx"; import { gabaritFuerDokument } from "../../../lib/dokument/gabarite.js"; import KontrolleErfassung from "./KontrolleErfassung.jsx"; import { erfassungUebernehmen } from "../../../lib/kontrolleErfassung.js";
 import { frage } from "../../../lib/frage.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import {
   kontrolleVorbereiten, kontrollierbareTage, schonVorbereitet, versionsKonflikt,
   KONTROLLE_UMFANG, UMFANG_SCHICHT, UMFANG_BESUCH, UMFANG_WORT,
@@ -443,7 +443,7 @@ export default function KontrolleVorbereiten({
                 data-testid={"kvb-tag-" + t.tag}
                 onClick={() => tagUmschalten(t.tag)}>
                 <b>{tt(DAYS_S[t.tag])}</b>
-                <span>{t.datum}</span>
+                <span>{anzeigeTag(t.datum)}</span>
                 {t.uhrzeit && <small>{t.uhrzeit}</small>}
               </button>
             ))}
