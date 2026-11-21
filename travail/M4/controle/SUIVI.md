@@ -3612,3 +3612,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Journal T46-PROD : paquet servi index-r_2VbG_5.js = build CTRL (C1 ✔). +5 05:10:16Z : carte 1022 23c6cf55c813 INCHANGÉE (C2 ✔, les 21 clés neuves restent AUS) ; err24 8 lignes « Hook ran successfully » (bruit) ; rpclog 0 ; schicht-weg 0 ; recompte 0. C3 et C5-C8 vus ; C4 et C9 acceptés sur chunk + banc. N2 CLOS. C10 (fiche nachtrag_glocken, 3 clés verwaltung une par une) reste due AVANT tout allumage.
 - Note : controle-prod-m8.sh compte « 20 clés éteintes » quand N2 en porte 21 neuves. À éclaircir avant les allumages (une clé mal nommée, ou un comptage autre ?).
 - Base des candidats = 2fa30c8c64 ; paquet prod de référence = r_2VbG_5 ; journal de pose = T46-PROD.
+- 21.11 05:17Z · CORRECTION CTRL (N2 « 20 ou 21 clés ») : M6 a raison, 20. Liste CTRL, tirée du diff src 8986bb8c7f..2fa30c8c64 (suffixe _1121) : 20 noms, ceux de M6. Mon « 21 » venait d'un compte de revue, pas d'une clé réelle. Aucune clé neuve manquante.
+- 21.11 05:17Z · C10 en cours : la fiche projekte:nachtrag_glocken_1121 (n°12 @e9b67ac693) entre dans HN3 ; la clé verwaltung 1/3 (anforderung_erledigt) est AN en staging depuis 05:12:37Z, R9 chez F3. J'attends la demande de verdict prod de M6, puis la carte CTRL.
+
+## 21.11 05:17Z · Train HN3 m8/nuit-hotfix-n3-1121 @69022d344d (arbre 3d3f2d7976d4) — tranches 7-8 CTRL lancées, revue en cours
+- Base N2 2fa30c8c64 (prod). Composition vérifiée : 24 fusions, TOUTES automatiques pures ; 2 commits de chaîne (79db9088b7, 69022d344d) = registres LAUF 4 seuls. 0 migration, 0 trailer.
+- Revue : 1re lecture par 2 lecteurs (lots de code ; lots CSS et bancs), grille complétée (+ listes de rôles neuves → Rollen-Inventar ; styles.js en remplacement pur). CTRL vérifie lui-même tout point signalé. Mes 7-8 tournent (scratchpad/hn3, wt-r).
