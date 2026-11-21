@@ -100,3 +100,4 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - P4 22:34:41.385Z → 22:35:09.877Z PROD code npm run deploy 816b6d8e4c (wt-skript propre) : version 3dcdd6e5 ; josan-cockpit.de sert index-CU_arTs6.js dd66b5a7b57c (= réf CTRL). Aucune clé posée. +5 à suivre.
 - 22:37Z cmp CTRL PROD v8f4 : IDENTIQUE (index.html apex+www, 139 assets, datenschutz, impressum à l'octet) ; migrations prod CONFORMES. Prod = 816b6d8e4c + 1049 b12aa5a2cd25.
 - +5 v8f4 22:40:09Z → 22:40:28Z : err 1 h = 5 lignes (info Hook ran successfully), 0 × 42501 ; carte 1049 b12aa5a2cd25 INCHANGÉE ; rpclog 0 erreur après 22:34Z ; index-CU_arTs6.js servi ; zb 18611 ; schicht-weg 0 ; T-01 0 ; VERT. CLOSE côté M6 ; attend M3 (b)+(c), M8 controle-prod.
+- 22:45Z M3 : v8f4 FERMÉE côté paie (b) 586 f 5191 ✓, (c) +5 vert ; M8 controle-prod 22:40Z : n°256 absent. POSE v8f4 CLOSE.
