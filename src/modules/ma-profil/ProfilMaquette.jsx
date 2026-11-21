@@ -785,7 +785,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </> : <>
             <div className="mx-none">— kein Fahrzeug —</div>
             {meineFahrzeugProtokolle(fp, { id: me.id, name: me.name }).length ? <p className="mx-hint2">{tt("Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.")}</p> : null}
-          </>}{!fp.laedt && !fp.fehler && <MeineProtokolle fp={fp} me={me} toast={toast} />}{!fp.laedt && !fp.fehler && <SchadenMelden fp={fp} fahrgemeinschaften={fgQ.data || []} me={{ id: me.id, name: me.name }} toast={toast} nurLesen={nurLesen} />}{/* T02 (12.11) : tout véhicule utilisé, rien sans l'interrupteur */}
+          </>}{!fp.laedt && !fp.fehler && <MeineProtokolle fp={fp} me={me} toast={toast} />}{!fp.laedt && !fp.fehler && <SchadenMelden fp={fp} fahrgemeinschaften={fgQ.data || []} fahrten={handQ.data || []} me={{ id: me.id, name: me.name }} toast={toast} nurLesen={nurLesen} />}{/* T02 (12.11) : tout véhicule utilisé, rien sans l'interrupteur */}
         {anfrage ? <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Welches Fahrzeug? (optional)")}
