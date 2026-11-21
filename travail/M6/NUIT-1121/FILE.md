@@ -58,11 +58,11 @@
 | 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN faites (9fpm) |
 | 54 | fz-qr-uebernahme-glocke | (à venir) | MIGRATION 20261121030000 + client | coder (a) ; SEUL ; pose après revue CTRL |
 | 55 | lnw-erinnern | m8/nuit-lnw-erinnern-1121 @2e45077f1d (arbre 18770bd61719 ; sur n°28) | app (ln, JSX 2+/2−), clé ln:erinnern_nur_offen_1121 AUS | LAUF 4 à 0 ; train N2 après n°28 |
-| 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @3a246836e6 (arbre 526f313046db) — « hoch→wichtig » à passer sous la clé | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS | PGlite OK ; train N2 après correction |
+| 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @7cec971d0f (arbre 0db899b05ad7) | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS (tout sous clé) | PGlite OK, témoin AUS étendu ; train N2 |
 | 57 | css-d-kraftstoff-datum | m8/nuit-css-d-kraftstoff-datum-1121 @224c897f9a (arbre 327b59f84694) | styles.js 2+/2− (l.2787, 3064) | portes 0 ; train styles.js |
 | 58 | css-sombre-lnw-dokument | m8/nuit-css-sombre-lnw-dokument-1121 @ca29cf7f4f (arbre 3be8d71b8ee2) | styles.js 2+/2− + LnManagementView.jsx 1+/1− | LAUF 4 à 0 ; train styles.js (chaîne au train) |
 | 59 | css-d-glocke-schliessen (+ n°26) | m8/nuit-css-d-glocke-schliessen-1121 @90aaed4ec3 (arbre 132be30466b9 ; contient ca32891128) | styles.js l.2490, 2519 (+ 2482) | REMPLACE n°26 dans le train styles.js |
-| 60 | wochenplan-knopf | m8/nuit-wochenplan-knopf-1121 @120f20f988 (arbre a61bda1bbe68) | app (maDesign2/plan JSX), clé ma:wochenplan_knopf_ehrlich_1121 AUS | LAUF 4 à 0 ; aligner lecture de clé ; train N2 |
+| 60 | wochenplan-knopf | m8/nuit-wochenplan-knopf-1121 @4fdce1a049 (arbre fd1f8165bd01) | app (maDesign2/plan JSX), clé ma:wochenplan_knopf_ehrlich_1121 AUS (=== true) | LAUF 4 à 0 ; train N2 |
 | 61 | erinnern-glocke | m8/nuit-erinnern-glocke-1121 @68efd28e83 (arbre 371d0a1ffd53) | app (bestaetigung JSX 3+/3−), clé bestaetigung:erinnern_glocke_1121 AUS | LAUF 4 à 0 ; aligner clé + PGlite ; train N2 |
 | 62 | css-d-lnw-bearbeiten (+ n°59 + n°26) | m8/nuit-css-d-lnw-bearbeiten-1121 @f9206dc88c (arbre 2ef06421c56f) | styles.js l.11638, 11653 | TÊTE de la pile n°26/59 dans le train styles.js |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
