@@ -4346,3 +4346,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Incident au_fehlt (12 cloches, dont 5 vers des profils non test ; 0 lue, 0 push ; retirées à 18:00:12Z, auteur à identifier) : déclaré, sans lien avec la clé.
   - Nouvelles règles : un seul R9 à la fois au staging ; pour une session Dispo, abort de glocke_senden « au-fehlt » pendant le R9 (n°184 compris).
 - 18:07Z · **R9 n°17 : ÉCHEC** (390 px, colonne Ist coupée). Correctif CSS M8 (remplacement), puis nouveau R9.
+
+- 18:12Z · **cmp n°114 PROD : IDENTIQUE** (carte-prod-1810Z = G3-114b, 1048, 0 écart). Prod = 55bb + 1048 3331e37e47d6. +5 de n°238 vert (18:09:23Z). +5 de n°114 à 18:15Z.
+- 18:12Z · **À REPRENDRE n°199+200+278 (étage f5bb87ddbc, lot 7a34d4b340)** : le témoin szenario.28 6.2 (n°100) est rouge à cause de « .slice(-200)) » dans le mémo local SOLDE_MERKER (l.2633).
+  - Bisection : vert jusqu'à 7392f2e81d7, rouge à f5bb. Correctif demandé : une constante nommée (remplacement), le témoin intact. Copie à M3 (OUI 7n6t à confirmer sur le nouveau sha).
+- 18:12Z · **Étage uk212 : CONFORME** (92 fichiers, 1059 ✓ ; seul rouge : banc-spielen de n°188 E). n°229a : verdict à la fin du banc de fond.
