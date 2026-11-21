@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 17:43 (Berlin). 409 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 17:45 (Berlin). 409 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -199,7 +199,7 @@ Mis à jour : 21/11 17:43 (Berlin). 409 sujets. Page : https://claude.ai/artifac
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | RENDU F3 : m8/nuit-fuelreq-chats-garde-1121 @ee268c8a4c → revue CTRL, train ; RENDU ee268c8a4c, migration jamais posée ; 1 rouge ATTENDU = acte de registre c-eventlog ⑤ 114→115, au train |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | RENDU F3 : m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c → revue CTRL, train |
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | RENDU F3 : m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 → revue CTRL, train |
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | TRAIN SUIVANT = PILE v8e @9380a64fc0 : e1 STRUCTURE CONFORME CTRL (rhwi) + F3 (rgge, 4 étages = lots ; bornes App.jsx 22520 / styles.js 21440 AU plafond). Suite COMPLÈTE + bancs d'ancre exigés ; suite-B T1-T2, suite-C T5-T6 en cours. Clés neuves AUS à allumer après pose (M3 px3z) : planung:kasten_fluss_1121 G2, ma:sakra_maid_1121 G2 (homonymes), ui:qm_freigabe_sperre R9 avec effet avant carte. Part après pose v8d + +5. |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | TRAIN SUIVANT = PILE v8e @9380a64fc0 : e1 STRUCTURE CONFORME CTRL (rhwi) + F3 (rgge, 4 étages = lots ; bornes App.jsx 22520 / styles.js 21440 AU plafond). Suite COMPLÈTE + bancs d'ancre exigés ; suite-B T1-T2, suite-C T5-T6 en cours. Clés neuves AUS à allumer après pose (M3 px3z) : planung:kasten_fluss_1121 G2, ma:sakra_maid_1121 G2 (homonymes), ui:qm_freigabe_sperre R9 avec effet avant carte. Part après pose v8d + +5. · 16:45Z : piège v8e 38/38 VERT (local, build index-CYGzX3SY.js) ; T2+T6 local, T1 suite-B, T5 suite-C, T3-T4 suite-A, T7-T8 suite-D. |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | RENDU F3 : m8/nuit-rueck-maid-1121 @67acb33b60 → revue CTRL, train |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | RENDU F3 : m8/nuit-tabbadges-maid-1121 @f2fa453f61 → revue CTRL, train |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | REJOUÉ F3 4kls : 2/12 → 12/12 ; relecture M3 ; revue CTRL ; étage de pile |
