@@ -576,7 +576,7 @@ const _nkRoh = {
         ref: zwilling.id, vorher: null, nachher: text, details: { herkunft: h },
       });
       await melde({
-        id: `nk-ergaenzt:${zwilling.id}:${ergaenzungen.length + 1}`, typ: "nichtkonformitaet", prioritaet: "normal",
+        id: `nk-ergaenzt:${zwilling.id}:${ergaenzungen.length + 1}`, typ: "nichtkonformitaet", prioritaet: "info",
         titel: "Meldung ergänzt", text: `${zwilling.titel}${text ? " · " + text : ""}`,
         ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: zwilling.id },
       }, rolle);
@@ -678,7 +678,7 @@ const _nkRoh = {
       // avance. Le mot « unvollständig » voyage dans la cloche, sinon elle
       // annoncerait une analyse finie là où il manque des pourquoi.
       meldung: {
-        id: `nk-ursache:${n.id}`, typ: "nichtkonformitaet", prioritaet: "normal",
+        id: `nk-ursache:${n.id}`, typ: "nichtkonformitaet", prioritaet: "info",
         titel: "Ursache festgehalten",
         text: `${n.titel} · ${w.length} Warum${w.length < 5 ? " (unvollständig)" : ""}`,
         ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
@@ -999,7 +999,7 @@ const _nkRoh = {
           details: { erklaerung: txt(erklaerungId) } },
         art: "erklaerung_abgegeben", rolleDesAktes: rolle,
         meldung: {
-          id: `nk-erklaerung-antwort:${txt(erklaerungId)}`, typ: "nichtkonformitaet", prioritaet: "normal",
+          id: `nk-erklaerung-antwort:${txt(erklaerungId)}`, typ: "nichtkonformitaet", prioritaet: "info",
           titel: "Erklärung eingegangen",
           text: `${n.titel} · ${txt(antwort)}`,
           ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },

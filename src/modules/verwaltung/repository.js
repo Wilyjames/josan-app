@@ -736,7 +736,7 @@ const kv = {
         entferntAm: deletedAt || null, rolle: clean(drole) } });
     try {
       await notificationsRepository.sende({ an: "dispo:verwaltung",
-        typ: "dokumenttyp_wiederhergestellt", prioritaet: "normal",
+        typ: "dokumenttyp_wiederhergestellt", prioritaet: "info",
         id: "dokumenttyp-zurueck-" + id,
         titel: "Dokumenttyp wiederhergestellt",
         text: (neu.name || "") + " · " + g, ziel: { view: "dokumente" } });
@@ -1013,7 +1013,7 @@ const kv = {
         text: [(typ && typ.name) || tt("Dokument"), g].filter(Boolean).join(" · "),
         ziel: { tab: "profil" } });
     await melde({ an: "dispo:verwaltung", typ: "dokument_geloescht",
-      prioritaet: "normal", id: "dokument-endgueltig-vw:" + id,
+      prioritaet: "info", id: "dokument-endgueltig-vw:" + id,
       titel: tt("Dokument endgültig gelöscht"), text: g,
       ziel: { view: "dokumente" } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
@@ -1065,7 +1065,7 @@ const kv = {
         entferntAm: alt.deletedAt, rolle: clean(drole) } });
     try {
       await notificationsRepository.sende({ an: "dispo:verwaltung",
-        typ: "dokument_wiederhergestellt", prioritaet: "normal",
+        typ: "dokument_wiederhergestellt", prioritaet: "info",
         id: "dokument-zurueck-" + id,
         titel: "Dokument wiederhergestellt",
         text: g, ziel: { view: "dokumente" } });
@@ -1987,7 +1987,7 @@ const kv = {
         rolle: clean(drole) } });
     try {
       await notificationsRepository.sende({ an: "dispo:verwaltung",
-        typ: "schulung_wiederhergestellt", prioritaet: "normal",
+        typ: "schulung_wiederhergestellt", prioritaet: "info",
         id: "schulung-zurueck-" + id,
         titel: "Schulung wiederhergestellt",
         text: (neu.thema || "") + " · " + g, ziel: { view: "schulungen" } });
@@ -2430,13 +2430,13 @@ const kv = {
       if (alt.maId) {
         // `ma:<mitarbeiterId>` — l'adresse de la maison (antraege/repository.js).
         await notificationsRepository.sende({ an: "ma:" + alt.maId,
-          typ: "einsatz_freigabe_neu_offen", prioritaet: "normal",
+          typ: "einsatz_freigabe_neu_offen", prioritaet: "info",
           id: "einsatzfreigabe-zurueck-" + antragId,
           titel: "Einsatz-Freigabe wird erneut geprüft",
           text: clean(grund), ziel: { view: "abwesenheiten" } });
       }
       await notificationsRepository.sende({ an: "dispo:verwaltung",
-        typ: "einsatz_freigabe_neu_offen", prioritaet: "normal",
+        typ: "einsatz_freigabe_neu_offen", prioritaet: "info",
         id: "einsatzfreigabe-zurueck-vw-" + antragId,
         titel: "Einsatz-Freigabe wieder offen",
         text: (alt.maName || "") + " · " + clean(grund), ziel: { view: "abwesenheiten" } });
@@ -2550,7 +2550,7 @@ const kv = {
       details: { jahr: j, gebuchtAm: vorher, rolle: clean(drole) } });
     try {
       await notificationsRepository.sende({ an: "dispo:verwaltung",
-        typ: "urlaub_uebertrag_verfall_aufgehoben", prioritaet: "normal",
+        typ: "urlaub_uebertrag_verfall_aufgehoben", prioritaet: "info",
         id: "uebertrag-verfall-zurueck-" + j,
         titel: "Verfall des Übertrags aufgehoben",
         text: String(j) + " · " + g, ziel: { view: "urlaubverw" } });
@@ -3014,7 +3014,7 @@ const kv = {
         zuordnung: zuordnungVorher != null, rolle: clean(drole) } });
     try {
       await notificationsRepository.sende({ an: "dispo:verwaltung",
-        typ: "kosten_wiederhergestellt", prioritaet: "normal",
+        typ: "kosten_wiederhergestellt", prioritaet: "info",
         id: "kosten-zurueck-" + id,
         titel: "Kostenposition wiederhergestellt",
         text: (neu.bezeichnung || "") + " · " + g, ziel: { view: "kosten" } });
@@ -3167,7 +3167,7 @@ const kv = {
         entferntAm: deletedAt || null, rolle: clean(drole) } });
     try {
       await notificationsRepository.sende({ an: "dispo:verwaltung",
-        typ: "psa_artikel_wiederhergestellt", prioritaet: "normal",
+        typ: "psa_artikel_wiederhergestellt", prioritaet: "info",
         id: "psa-artikel-zurueck-" + id,
         titel: "PSA-Artikel wiederhergestellt",
         text: (neu.name || "") + " · " + g, ziel: { view: "psakleidung" } });
@@ -3287,7 +3287,7 @@ const kv = {
         rolle: clean(drole) } });
     try {
       await notificationsRepository.sende({ an: "dispo:verwaltung",
-        typ: "psa_lieferung_storniert", prioritaet: "normal",
+        typ: "psa_lieferung_storniert", prioritaet: "info",
         id: "psa-lieferung-zurueck-" + id,
         titel: "PSA-Lieferung zurückgenommen",
         text: (b.artikelName || "") + " · " + g, ziel: { view: "psakleidung" } });
@@ -3390,7 +3390,7 @@ const kv = {
         entferntAm: deletedAt || null, rolle: clean(drole) } });
     try {
       await notificationsRepository.sende({ an: "dispo:verwaltung",
-        typ: "psa_bestellung_wiederhergestellt", prioritaet: "normal",
+        typ: "psa_bestellung_wiederhergestellt", prioritaet: "info",
         id: "psa-bestellung-zurueck-" + id,
         titel: "PSA-Bestellung wiederhergestellt",
         text: (neu.artikelName || "") + " · " + g, ziel: { view: "psakleidung" } });
