@@ -296,6 +296,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "ln:pflicht_liste_typ",
   "ln:sakra_aendern",
   "ln:zeitraum_baustelle",
+  "lohn:abrechnung_loeschen_glocke_1121",
   "lohn:abrechnungen_gruppen",
   "lohn:azk_vormonat_grund_folgemonat",
   "lohn:azk_vormonat_monat_zu",
