@@ -1611,3 +1611,9 @@ Portée appliquée par M6 : vaut accord direct du propriétaire pour toute migra
 ## ~21:00Z (22:00 Berlin) — HOTFIX Sakra-Kanal → Team
 Propriétaire, verbatim (avec une capture de l'onglet Sakra-Kanal de Leistungsnachweise) : « Hotfix :  le sakra canal doit faire allusion a team..sakra canal est now dans team »
 Application M6 : n°437, lot m6/hotfix-sakra-team-1121 (base prod adf5082f8f). Dans LN-Management, l'onglet « Sakra-Kanal » ne monte plus l'ancien canal : il renvoie au Team du bureau, où le fil Sakra vit depuis le hotfix du 13.11. CTRL 21:05Z : empilé en dernier étage de v8f4, après les rejeux en cours, puis e1, bancs LnManagementView, ancres, gate-sweep, rejeu de la tranche concernée et nouveau build de référence. Pas de pose seule.
+
+## ~21:22Z (22:22 Berlin, heure des captures) — HOTFIX Schreibrechte téléphone
+Propriétaire, verbatim, message à F3/M8, avec deux captures téléphone de Stammdaten : « Alle Rechte — Lesen, Schreiben, Menüs, Sonderrechte » (Rolle Teamleiter, 206 / 339 Rechte, s'affiche) et « SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN » (sous l'en-tête « BEREICH », un cadre vide) : « Hotfix ..xa ne fonctionne vraiment pas.. »
+Lecture F3/M8 (la mienne, pas ses mots) : « ..xa » se lit « ça ». Ce qui « ne fonctionne vraiment pas » est le tableau Schreibrechte vide de la seconde capture. Il est reproduit à 384 px sur la prod adf5082f8f : la colonne Rollen fait 1912 px, la rangée 795 px.
+Application : lot m8/nuit-schreibrechte-karten-1121 @0ebe0671c9 (base prod), affichage seul, OUI M3 (9b4n). Ordre standing du propriétaire : tout en prod en hotfix.
+Note : dans mes RENDU 26ub et vxc1, « 22:22 » est l'heure Berlin des captures, pas une heure Z.
