@@ -3485,3 +3485,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - CTRL : banc du lot + vw17-lesefehler-nicht-planbar = 14/14 sur abcf6c72cf ; ROUGE 1/12 sur e709bcbfe0 (banc seul). Contre-épreuve OK.
 - Portée sous « ein » (allumage À PART) : drapeau global de module, lu par TOUT appelant de maPlanbar, dont lohn/repository.js:544 et lohn/sammelfreigabe.js:69. Une lecture tombée sans miroir, ou une session expirée, ferme la planbarkeit pour tous les MA vus dans cet onglet jusqu'à la prochaine lecture réussie → sammelfreigabe / Lohnsperre. C'est voulu (fail-closed). Il faut le OUI M3 SUR L'ALLUMAGE, et le R9 sous « ein » avec et sans miroir (captures F3 déjà faites).
 - Conditions de pose du lot : seul ; suite entière (src/ change) ; clé AUS à la pose (carte inchangée) ; allumage = geste séparé : OUI M3 + R9 + carte CTRL (1022 + "verwaltung:lesefehler_nicht_planbar": "ein").
+
+## 21.11 02:05Z · REVUES CODE train N1 (10 lots) — CODE CONFORME pour les 10 (entrée au train autorisée)
+- 0 trailer, 0 migration, 0 clé, 0 droit dans les 10. Diffs d'app lus ligne à ligne :
+  · n°8 uk-glocke-datum b7d5f36118 : textes de cloches Unterkunft en TT.MM.JJJJ (datumDe) ; planFreigabe l.91-93 = affichage seul (les calculs l.70-87 gardent l'ISO) ; aucune clé de cloche ne lit le texte.
+  · n°9 verbandbuch-tag b4a4e47f60 : Stand du PDF = berlinTag(jetzt) au lieu du jour UTC.
+  · n°13 css-d-plan-ist-gold 33c3c5467d : App.jsx 1 ligne, "#B0893C" → kvFarbe(C.amber) (couleur seule).
+  · n°14 uk-datum-reste 6ac87f8270 : App.jsx 1 ligne (anzeigeTag) + repository.js zeitraum (datumDe). Il partage avec n°8 la MÊME ligne d'import de unterkunft/repository.js, changée à l'identique (fusion propre, vu par M6) : à revérifier dans la fusion réelle.
+  · n°34 lnw-datum e32ac5ae90 : suiviZeitraum() pur (« Mi 04.11. → Do 05.11. ») sur 4 affichages, aucun calcul.
+  · n°11 / n°17 / n°33 : CSS seul (maPlanFein, komm12 clair seul #00695a, profilStil) ; chaque lot porte son banc 390/1280.
+  · n°21 fz-zuordnung-glocke 90db33de18 et n°25 ks-chat-glocke 220c74677a : la cloche porte l'instant de l'acte (seit) ou l'id du message (nachricht), donc un 2e acte réel re-sonne. CTRL : banc PGlite TABLES 4/4 sur chaque tête, 2/4 ROUGE sur la base 3858760959 (fichier copié, retiré). Sans clé : ACCEPTÉ, l'effet est additif (au pire une cloche de plus, jamais une cloche perdue), à l'inverse des n°7/12 qui retirent des cloches.
+- Conditions du train N1 (rappel f-j) : fusion réelle revue (surtout l'import n°8/n°14) ; chaîne LAUF 4 et deux portes ; UNE suite entière sur la tête du train ; bissection si rouge ; build CTRL ; staging + R9 de chaque lot visible ; puis UNE pose.
