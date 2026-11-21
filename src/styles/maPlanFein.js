@@ -230,7 +230,7 @@ export const MA_PLAN_FEIN_CSS = `
 .maapp .mpl-haupt .notfall .btn-wa{min-width:72px;font-size:var(--t-text);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .maapp .mpl-haupt .notfall .btn-ghost{border:1px solid var(--mpl-rand);background:var(--flaeche);color:var(--tinte)}
 .maapp .mpl-haupt .notfall .btn-ghost .ma-ic{vertical-align:0}
-@media (max-width:520px){.maapp .mpl-haupt .notfall>b{flex:1 1 100%}}
+@media (max-width:520px){.maapp .mpl-haupt .notfall>b{flex:1 1 100%}.maapp .mx-sc-f .mx-sc-tp{display:block}.maapp .mx-sc-f .mx-sc-tp svg{vertical-align:-2px;margin-right:4px}}/* M8 21.11 : au téléphone, un Treffpunkt trop long finit par « … » (la boîte flex de la coque coupait net) */
 
 /* eingeklappt (« Details ») bleibt eingeklappt : Kopf, Funktion, offene Antwort — sonst nichts
    (die Anzeige-Regeln oben sind spezifischer als die Klapp-Regel von ma-start.js) */
