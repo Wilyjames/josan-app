@@ -4236,3 +4236,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Pile v8e : NON posable avec cet étage. Il faut un correctif M8 de n°148, puis la refonte de l'étage, puis la suite complète.
 
 - 17:09Z · n°148 : 4 vrais rouges bissectés au lot (zf-m5 ×2, aud-d07-g2-003 ③, audit-g2/g2-app-quelle, t40-regel-graph-rein) ; M3 suspend son OUI ; M6 le retire du train. **PILE v8e2 adf5082f8f (sur 55bb) : e1 CONFORME** : 3 étages PURS = lots (n°241, n°70, uk-03). La suite complète tourne (n°70 touche App.jsx).
+
+- 17:09Z · **P1 FAIT (prod, 000100, 17:08:34-40Z)** : md5 c99468b8/2bd1e995 → da3180238c5a/a5d4df64e3d5 = attendu ; droits inchangés ; registre relu ; carte 1045 inchangée. Le +5 est à 17:13:40Z, puis P2, puis P3. Les 2 rouges zf-mineurs vus sur la v8e ancienne (avec n°148) sont à vérifier sur v8e2.
