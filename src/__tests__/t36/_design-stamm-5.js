@@ -20,9 +20,9 @@ export const DESIGN_STAMM_5_TEXT = [
   { neu: 'setKontenFehler(klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden.")))', alt: 'setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."))', anzahl: 1 },
   { neu: 'const [maSuche,setMaSuche]=useState(startSuche||"");   /* F1 VT2609 #26 (stammdaten:start_suche) : l\'hôte ouvre les Stammdaten sur la personne du Zahlen-Cockpit ; sans elle, "" comme avant */ const', alt: 'const [maSuche,setMaSuche]=useState(""); const', anzahl: 1 },
   // HOTFIX 21.11 (M8, m8/nuit-schreibrechte-karten-1121) : « Schreibrechte » était VIDE au téléphone — le tableau passe en
-  // cartes (ts-karten / tbl-karten, data-lbl) comme les trois tableaux a2-stamm ; ces quatre endroits, et seulement eux, ramenés ici.
+  // cartes (ts-karten / tbl-karten, data-lbl) comme les trois tableaux a2-stamm ; ces trois endroits, et seulement eux, ramenés ici
+  // (la cellule du domaine reste à l'octet : banc agenten-bauB ⑥).
   { neu: '{rechteOffen?<div className="table-scroll ts-karten"><table className="tbl tbl-karten tbl-schreibrechte">{/* HOTFIX 21.11 (M8) : vide au téléphone (min-width:max-content) → cartes sous 620 px */}', alt: '{rechteOffen?<div className="table-scroll"><table className="tbl">', anzahl: 1 },
-  { neu: '<td data-lbl={tt("Bereich")}><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>', alt: "<td><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>", anzahl: 1 },
   { neu: '<td data-lbl={tt("Rollen")}><div style={{display:"flex",flexWrap:"wrap",gap:8}}>', alt: '<td><div style={{display:"flex",flexWrap:"wrap",gap:8}}>', anzahl: 1 },
   { neu: '<td data-lbl="">{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>', alt: '<td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>', anzahl: 1 },
 ];

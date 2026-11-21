@@ -30,8 +30,10 @@ describe("Stammdaten · Schreibrechte au téléphone (n°M8 schreibrechte-karten
     expect(m).not.toBeNull();
     expect(block).not.toMatch(/minWidth/);
   });
-  it("chaque cellule porte son étiquette de carte (Bereich, Rollen, vide)", () => {
-    expect(block).toContain('<td data-lbl={tt("Bereich")}><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>');
+  it("la cellule du domaine reste À L'OCTET (banc agenten-bauB ⑥) : sans étiquette, le nom en gras est le titre de la carte", () => {
+    expect(block).toContain("<td><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>");
+  });
+  it("les autres cellules portent leur étiquette de carte (Rollen, vide)", () => {
     expect(block).toContain('<td data-lbl={tt("Rollen")}><div style={{display:"flex",flexWrap:"wrap",gap:8}}>');
     expect(block).toMatch(/<td data-lbl="">\{eigen&&<button className="linkbtn" onClick=\{\(\)=>rechteStandard\(b\)\}>/);
   });

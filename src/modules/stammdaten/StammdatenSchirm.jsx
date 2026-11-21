@@ -1074,7 +1074,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
                 seul écran qui distribue les droits d'écriture. Celui qui règle
                 les droits est aussi celui qui peut ne pas lire l'allemand :
                 sans tt(), il cochait des cases dont il ne savait pas le nom. */}
-            <td data-lbl={tt("Bereich")}><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>
+            <td><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>
             <td data-lbl={tt("Rollen")}><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["master",...DROLE_ORDER].map(r=>(
               <label key={r} className="lbl" style={{display:"flex",gap:4,alignItems:"center",margin:0}}>
                 {/* Q9 (03.09, Proprietaire) : les profils qui changent les droits gardent
