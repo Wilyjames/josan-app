@@ -4060,3 +4060,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - C'est un constat de policy SQL (app_state_lesbar par ligne) dans PGlite. Aucun fichier unterkunft ni aucune policy de ce miroir ne change entre 910f et b6e2. L'écart du rapport (×2621 contre ×3124) est un bruit de mesure de durée.
     - Je l'ajoute à la liste du bruit connu, avec un lot de suite à demander (borne de temps du banc, ou correction de la policy proposée par le banc lui-même).
   - Les 6 fichiers sautés sont nommés.
+
+- 15:11Z · **R9 qualifiziert_glocke (staging) : OUI CTRL, sous conditions.**
+  - Ma condition 3 est remplie :
+    - 0 push_subscription ;
+    - aucun envoi de mail dans le code des notifications ;
+    - les triggers de public.notifications du dépôt n'appellent ni pg_net ni http ;
+    - seule une cloche in-app au staging arrive chez des comptes jamais connectés.
+  - À vérifier en lecture au staging : la liste pg_trigger de notifications est égale à celle du dépôt.
+  - **Ordre modifié** : sous AUS, la cloche du témoin reste ouverte (fiche §4). Elle doit être retirée par l'app sous AN, avec 0 cloche de test ouverte à la fin. Sinon, le témoin AUS se fait sans cloche (prouvé par le banc).
+  - 8 bancs ETAT-CIBLE : complets (rendu-serveur.mjs est une aide, pas un banc).
