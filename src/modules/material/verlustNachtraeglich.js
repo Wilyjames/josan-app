@@ -169,6 +169,22 @@ export function verlustMaStand(meldung, entscheide = []) {
   const e = (entscheide || []).filter((x) => x && x.meldungId === (meldung && meldung.id));
   return e.length ? e[e.length - 1] : null;
 }
+/** La cloche de retour au Mitarbeiter après la décision du bureau (modèle : materialRueckgabeEntschiedenNotif).
+ *  `null` sans maId (déclarations d'avant) : pas de cloche. Aucun montant dans le texte. */
+export function verlustMaEntschiedenNotif(meldung, entscheid) {
+  const maId = clean(meldung && meldung.maId);
+  const e = entscheid && entscheid.entscheid;
+  if (!maId || (e !== "uebernommen" && e !== "abgelehnt")) return null;
+  const ok = e === "uebernommen";
+  const was = `${meldung.artikel || "Material"}${meldung.menge ? " · " + meldung.menge : ""}${meldung.baustelle ? " · " + meldung.baustelle : ""}`;
+  return {
+    id: "mat-verlust-ma-entscheid:" + meldung.id, an: "ma:" + maId,
+    typ: ok ? "material_verlust_ma_uebernommen" : "material_verlust_ma_abgelehnt", prioritaet: ok ? "info" : "wichtig",
+    titel: ok ? "Verlustmeldung übernommen" : "Verlustmeldung abgelehnt",
+    text: `${was} — ${ok ? "das Büro hat deine Verlustmeldung übernommen." : "das Büro hat deine Verlustmeldung abgelehnt"}${!ok && clean(entscheid.grund) ? " (" + clean(entscheid.grund) + ")" : ""}`,
+    ziel: { tab: "material" },
+  };
+}
 export function offeneVerlustMaMeldungen(meldungen = [], entscheide = []) {
   return (meldungen || []).filter((m) => m && m.id && !verlustMaStand(m, entscheide));
 }
