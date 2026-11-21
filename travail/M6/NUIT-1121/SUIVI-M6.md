@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 19:39 (Berlin). 434 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 19:40 (Berlin). 434 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -503,6 +503,6 @@ Mis à jour : 21/11 19:39 (Berlin). 434 sujets. Page : https://claude.ai/artifac
 | 429 | [info] branche du n°148 | m8/nuit-sakra-maid-v8c-1121 @16fa23e601 | voir n°148 |
 | 430 | [info] branche du n°148 | m8/nuit-sakra-maid-v8f4-1121 @6f50b4482b | voir n°148 |
 | 431 | [info] branche du n°199 | m8/nuit-gehalten-solde-max-1121 @1ba623624d | voir n°199 |
-| 432 | [info] branche du n°114 | m8/nuit-au-fehlt-lesen-1121 @c6bb66e3e9 | voir n°114 |
+| 432 | [info] branche du constat sentinelle au_fehlt (R9 n°114, voir n°248) | m8/nuit-au-fehlt-lesen-1121 @c6bb66e3e9 | empilée v8f4 635dd99dd0 |
 | 433 | [info] branche du n°188 | m8/nuit-glocke-retrait-file-nom-1121 @4c9b499aca | voir n°188 |
 | 434 | [info] branche du n°17 | m8/nuit-r17-ist-monat-390-1121 @068900a8bb | voir n°17 |
