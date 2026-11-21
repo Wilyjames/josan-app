@@ -4019,3 +4019,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Il n'y a eu aucun autre lancement en prod.
   - **G3 est débloqué clé par clé.** Pour chaque clé : cmp sur la carte du moment avec --apres-an <clé> (et --abzuege si une retenue est touchée), puis le OUI M3, puis la carte CTRL et le GO.
   - Point ouvert : la prod a Büro 0 ligne en novembre, contre 2 au staging. Avant tout G3 qui touche le Büro, M3 doit confirmer que c'est normal.
+
+- 14:46Z · **n°148 refait e5ae68bcbc (sur v8c cb8ad7cb82, OUI M3 figx)** :
+  - Fusion à 2 parents : cb8ad7cb82 et 32b666695b. Hors t36, le diff de lot est IDENTIQUE à 71e6..32b666695b (0 ligne d'écart).
+  - t36 : les deltas N97 et N148 sont additionnés ; la fixture n'est pas régénérée ; pas d'affaiblissement.
+  - Bancs en cours (t36, sakra-maid, e5, ma2-profil, kollision-tt, r10, gate-sweep).
+  - Il ira au train suivant, après la pose de v8c.
+- 14:46Z · M3 js5a / 0t4j / 3dtw :
+  - outil cmp VALIDE ; m8/cmp-temoin-1121 n'est plus à créer ;
+  - ordre G3 : erinnern et qualifiziert (R9 avec effet, sans cmp), puis les clés dont le code est en prod ; n°17, n°114, n°237, n°238 et n°184 après la pose de v8c ;
+  - Büro : 3 comptes prod en lecture seule avant tout G3 Büro ;
+  - données de test FICTIVES au staging admises pour les R9, sans nom réel ; c'est à CTRL de juger le chemin. Condition CTRL maintenue : aucune notification vers une vraie personne.
