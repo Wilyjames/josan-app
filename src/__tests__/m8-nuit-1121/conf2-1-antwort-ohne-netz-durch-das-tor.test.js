@@ -30,6 +30,7 @@ async function lade() {
   const { bestaetigungRepository } = await import("../../modules/bestaetigung/repository.js");
   const logic = await import("../../modules/bestaetigung/logic.js");
   const tor = await import("../../modules/bestaetigung/conf2RejeuTor.js");
+  (await import("../../modules/bestaetigung/planTorSchalter.js")).planTorSetzen(true);   // interrupteur EIN
   const { notificationsRepository } = await import("../../modules/notifications/repository.js");
   const glocke = vi.spyOn(notificationsRepository, "sende").mockImplementation(async () => null);
   return { S, woche, repo: bestaetigungRepository, logic, tor, glocke };

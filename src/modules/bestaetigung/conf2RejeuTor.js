@@ -24,6 +24,7 @@
 import { ausstehendeSchreibungen, aufRejeuTor, ausstandFuerTorNehmen } from "../../lib/storage.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
 import { einsatzAmPlan, planWocheLesen, PLAN_GEAENDERT_TEXT } from "./planTor.js";
+import { planTorAn } from "./planTorSchalter.js";
 
 const CONF2 = "state:conf2";
 export const OHNE_NETZ_KEY = "v2:bestaetigung:antwort_ohne_netz";
@@ -42,7 +43,7 @@ const von = () => { const a = verlaufAkteur() || {}; return String(a.maId || a.n
 
 /** Après une écriture réussie : si elle attend dans la file, le geste est noté. */
 export function ohneNetzMerken(art, args, ts) {
-  if (!args || !istMa() || !wartet()) return;
+  if (!planTorAn() || !args || !istMa() || !wartet()) return;   // AUS : rien n'est noté
   const { tag, name, maId = null, schichtKey, status, grund = null, snap, quelle, gesteTs = null, baustelle, ziel, faellige, alleSchichten } = args;
   schreiben([...lesen(), art === "woche"
     ? { art, von: von(), ts, args: { tag, name, maId, faellige, alleSchichten } }
@@ -60,6 +61,7 @@ export function conf2RejeuTorEinrichten(repo, melde) {
   return aufRejeuTor(CONF2, async () => {
     const alle = lesen();
     if (!alle.length) return false;
+    if (!planTorAn()) return false;                           // éteint entre-temps : la file part comme hier
     if (!wartet()) { schreiben([]); return false; }           // la file est partie : plus rien à juger
     if (!istMa()) return false;
     const meine = alle.filter((g) => g && g.von === von());
@@ -90,5 +92,5 @@ export function conf2RejeuTorEinrichten(repo, melde) {
       }
     }
     return true;
-  });
+  }, { an: () => planTorAn() && lesen().length > 0 });   // AUS, ou aucun geste noté : storage ne passe même pas par la porte
 }

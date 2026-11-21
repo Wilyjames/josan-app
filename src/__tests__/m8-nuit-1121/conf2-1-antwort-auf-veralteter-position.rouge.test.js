@@ -20,6 +20,7 @@ import { MEM, setDemo, sSet, sGet } from "../../lib/storage.js";
 import { emptyBlock, weekEinsaetze, setBestaetigungsTor, packWeek } from "../../lib/woche.js";
 import { bestaetigungRepository } from "../../modules/bestaetigung/repository.js";
 import { sKey, schnappschuss, alleSchichtenVon, wochenStatus } from "../../modules/bestaetigung/logic.js";
+import { planTorSetzen } from "../../modules/bestaetigung/planTorSchalter.js";
 
 const A = "Erfunden, Anton", B = "Erfunden, Berta";
 const leer = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" });
@@ -44,7 +45,7 @@ const statusVon = async (w, name, bi) => {
   return (wochenStatus(w, conf, conf2).get(e.id) || {}).st;
 };
 
-beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; setBestaetigungsTor(null); });
+beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; setBestaetigungsTor(null);  planTorSetzen(true); });   // interrupteur bestaetigung:plan_tor_1121 EIN
 
 describe("CONF2-1 — la réponse arrive après la renumérotation", () => {
   it("rangée effacée au-dessus : la confirmation de Berta doit rester sur SA Schicht", async () => {

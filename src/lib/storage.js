@@ -1531,7 +1531,7 @@ async function ausstandSendenIntern(){
     // `kontoAngleichen` a normalement déjà garé ces entrées ; ce garde tient le
     // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
     // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
-    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}if(REJEU_TORE.has(key)&&await rejeuTorHaelt(key)){if(ausstandLesen()[key])zurueckgehalten++;continue;}   // CONF2-1 (21.11) : la porte du module avant le renvoi (fin du fichier)
+    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}if(rejeuTorAn(key)&&await rejeuTorHaelt(key)){if(ausstandLesen()[key])zurueckgehalten++;continue;}   // CONF2-1 (21.11) : la porte du module avant le renvoi (fin du fichier)
     // K1-UMZUG-U1 KERN v2c (Review ③) : la porte de la ligne est PLUS BAS — derrière teilWartet, HALTEGRUENDE et quittungErledigt
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
@@ -3555,7 +3555,9 @@ export const GRUPPEN_PARALLEL=6;
 //  change, pas même un tour de boucle d'attente (banc urgence-2210 ⑪ a).
 // ============================================================
 const REJEU_TORE=new Map();
-export function aufRejeuTor(rohKey,f){const key=echteKey(rohKey);if(typeof f!=="function")return()=>{};REJEU_TORE.set(key,f);return()=>{if(REJEU_TORE.get(key)===f)REJEU_TORE.delete(key);};}
+export function aufRejeuTor(rohKey,f,{an=null}={}){const key=echteKey(rohKey);if(typeof f!=="function")return()=>{};f.an=typeof an==="function"?an:null;REJEU_TORE.set(key,f);return()=>{if(REJEU_TORE.get(key)===f)REJEU_TORE.delete(key);};}
+/** La porte est-elle à interroger ? Synchrone : porte absente ou éteinte (`an` du module), le renvoi est celui d'hier, sans un tour d'attente. */
+function rejeuTorAn(key){const f=REJEU_TORE.get(key);if(!f)return false;try{return f.an?f.an()===true:true;}catch{return false;}}
 async function rejeuTorHaelt(key){const f=REJEU_TORE.get(key);if(!f)return false;try{return(await f(key))===true;}catch(e){console.warn("[storage] Rejeu-Tor",key,String(e&&e.message||e));return false;}}
 /** Le module retire SA saisie de la file pour la rejouer geste par geste : elle
  *  va au Papierkorb de la file (jamais perdue en silence), comme une saisie

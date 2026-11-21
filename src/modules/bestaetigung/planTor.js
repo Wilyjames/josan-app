@@ -20,8 +20,10 @@
 //  notfallSakra) : la base de la fusion du plan ne bouge pas (leçon KW 42),
 //  et rien n'est relu dans `wocheAblage.ablegen` (précédent du 20.11, n°428).
 //  Aucune entrée existante de conf2 n'est réécrite : seul le geste qui arrive
-//  est jugé. Sans semaine lisible (hors ligne, lecture tombée, semaine
-//  absente) ou sans empreinte, la porte ne juge pas : le geste passe comme
+//  est jugé. Sous l'interrupteur `bestaetigung:plan_tor_1121` (AUS : l'app
+//  d'hier). Sans lecture FRAÎCHE de la semaine (hors ligne, lecture tombée ou
+//  servie par le miroir, muette 4 s, semaine absente) ou sans empreinte, la
+//  porte ne juge pas : le geste passe comme
 //  hier, et la file hors ligne le représente à la porte au retour du réseau
 //  (`conf2RejeuTor`, repository.js).
 // ============================================================
@@ -29,6 +31,8 @@ import { weekEinsaetze, schnappschuss, normFeld } from "../../lib/woche.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { sKey, alleSchichtenVon } from "./logic.js";
 import { tt } from "../../i18n.js";
+import { sGetStand } from "../../lib/storage.js";
+import { planTorAn } from "./planTorSchalter.js";
 
 export const PLAN_GEAENDERT_TEXT = "Der Plan wurde geändert — bitte neu ansehen";
 
@@ -55,11 +59,28 @@ export function einsatzAmPlan(week, { name, maId = null, schichtKey, snap } = {}
 }
 
 /** La semaine du magasin, relue en lecteur de fond. `undefined` : illisible. */
+//  R2 (M6, 21.11) : la porte ne juge QUE sur une lecture FRAÎCHE. `sGetStand`
+//  dit si la lecture est tombée (`gefallen` : le miroir a servi) : alors la
+//  porte ne juge pas — un miroir plus vieux que l'écran ferait changer une clé
+//  juste. La lecture fraîche rafraîchit le miroir ; `readWeek` rend ensuite la
+//  semaine (tables rapprochées pour la Disposition, copie KV pour le compte
+//  Mitarbeiter, qui n'a pas le droit de lire les tables).
+//  R3 : la lecture est bornée — muette PLAN_TOR_FRIST_MS, le geste passe comme hier.
+export const PLAN_TOR_FRIST_MS = 4000;
+async function planWocheFrisch(tag) {
+  const { gefallen } = await sGetStand("plan:week:" + tag, null);
+  if (gefallen) return undefined;
+  const { planungRepository } = await import("../../data/repositories/planung.js");
+  return await planungRepository.readWeek(tag, { basis: false });
+}
 export async function planWocheLesen(tag) {
+  let uhr = null;
   try {
-    const { planungRepository } = await import("../../data/repositories/planung.js");
-    return await planungRepository.readWeek(tag, { basis: false });
-  } catch { return undefined; }
+    return await Promise.race([
+      planWocheFrisch(tag).catch(() => undefined),
+      new Promise((r) => { uhr = setTimeout(() => r(undefined), PLAN_TOR_FRIST_MS); }),
+    ]);
+  } catch { return undefined; } finally { if (uhr) clearTimeout(uhr); }
 }
 
 // La procuration (Einsatzleitung, Tausch) écrit parfois AVANT le plan : une
@@ -70,7 +91,7 @@ const refusGilt = (r, stellvertretend) => !!(r && r.refus) && !(stellvertretend 
 /** La porte de la réponse unitaire : rend les arguments, clé du moment
  *  comprise, ou lève « Der Plan wurde geändert — bitte neu ansehen ». */
 export async function planTor(args) {
-  if (!args || !args.tag || !args.schichtKey || !args.snap) return args;
+  if (!planTorAn() || !args || !args.tag || !args.schichtKey || !args.snap) return args;   // AUS : l'app d'hier
   const week = await planWocheLesen(args.tag);
   const r = einsatzAmPlan(week, args);
   if (!r) return args;
@@ -85,7 +106,7 @@ export async function planTor(args) {
  *  retrouvée ; une seule introuvable ou ambiguë refuse la semaine entière. */
 export async function planTorWoche(args) {
   const faellige = (args && args.faellige) || [];
-  if (!args || !args.tag || !faellige.some((f) => f && f.snap)) return args;
+  if (!planTorAn() || !args || !args.tag || !faellige.some((f) => f && f.snap)) return args;
   const week = await planWocheLesen(args.tag);
   let bewegt = false;
   const neu = faellige.map((f) => {
