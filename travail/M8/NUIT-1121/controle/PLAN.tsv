@@ -266,3 +266,4 @@ LOT au_fehlt sentinelle pas pendant une lecture (lohn), clé AUS — train suiva
 PROD = v8e2 adf5082f8f (M3 b5hk) ; controle-prod : 171 en prod, 8 « oubliées » = branches remplacées (exception demandée à M3)	m6/pile-v8e2-1121
 EXCEPTIONS : 8 branches remplacées confirmées par M3 (gtqo) → 0 oubliée	-
 LOT n°148 alignement (ma) — delta nommé étendu à 4 bancs de texte (à confirmer M3)	m8/nuit-sakra-maid-align-1121 @f47619c97d
+LOT n°148 alignement : OUI M3 (9knd), CONFORME CTRL (wv1h, 1846 ✓) → empilage après v8f4	m8/nuit-sakra-maid-align-1121 @f47619c97d
