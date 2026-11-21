@@ -1,4 +1,4 @@
-# M8.conf2 — circuits (nuit 21.11) — mis à jour 2026-11-21T06:23:02Z
+# M8.conf2 — circuits (nuit 21.11) — mis à jour 2026-11-21T06:26:28Z
 
 | module | circuit | état |
 |---|---|---|
@@ -18,4 +18,5 @@
 | durchfuehrung | Constat depuis la Zeiterfassung / istSchritte (pas d'empreinte) | non corrigé : passe comme sous AUS (réserve du lot) |
 | bestaetigung | CONF2-1 (b) : 2e réponse hors ligne gardée, non notée | défaut → lot m8/nuit-conf2-1b-1121 @bc94fc0be0, même clé bestaetigung:plan_tor_1121, EMPILÉ sur kollision-glocke, RENDU (attend OUI M3) |
 | bestaetigung → einsatzsteuerung | CONF2-3 : retiré puis remis, la confirmation revit sans nouvel envoi (n°18) | défaut → lot m8/nuit-conf2-3-1121 @579114fa06, clé einsatzsteuerung:entfernt_wieder_senden_1121 AUS, RENDU (attend OUI M3) |
-| anwesen | ANWESEN-1 garde présence = occupant (n°19) ; mesure Sakra n°19b | pas encore lu (relève 4, point 4 ; DEMANDE 7esy) |
+| anwesen | ANWESEN-1 garde présence = occupant (n°19) | pas encore lu (en cours) |
+| anwesen / serveur | Sakra lit la case du collègue signalé (n°19b) | MESURÉ (banc PGlite @ba967cd769) : case vide pour le Sakra, motif qualifié perdu à la ré-signalisation, garde n°27 muette ; lot = migration, attend numéro + mot de M6 et OUI M3 |
