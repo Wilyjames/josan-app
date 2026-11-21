@@ -24,3 +24,16 @@ CTRL, 06:47Z. HN5, nouvelle tête de pose 4aa1f13b7c (m6/hn5-fix-1121, arbre 865
 - Règle n°7 : la tête touche src/, donc la suite entière se joue sur 4aa1f13b7c. Ma tranche 4 est RELANCÉE sur 4aa1f13b7c (la passe sur a40ebf91e2 a été arrêtée, elle ne compte pas). Note pour toutes les machines : une note dont la 1re ligne n'imprime pas l'arbre 8656d8d9d4a3 ne compte pas.
 - BUILD CTRL (c4) sur 4aa1f13b7c : index-Do4sM6Lj.js (md5 71a16ea05da1). Il REMPLACE index-C5C7go4l.js, qui valait pour a40ebf91e2. Le staging et la prod doivent servir index-Do4sM6Lj.js.
 - La revue de composition de 06:44Z reste valable : 4aa1f13b7c = a40ebf91e2 + ce seul commit.
+CTRL, 08:13Z.
+(1) CMP de datencenter:unterlage_glocke_erledigt_1121 (pose 08:00:54.050Z, +5 à 08:06:42Z) : IDENTIQUE.
+- J'ai lu la carte tsv de la prod (travail/M8/NUIT-1121/controle/carte-prod-0807Z.tsv) clé par clé. Elle a 1026 clés, comme ma carte G1a.json, et 0 écart de clé ou de valeur. Le md5 annoncé est 999787267aab, celui de G1a.
+- Le +5 est vert, et le bundle servi est inchangé (r_2VbG_5).
+→ GO G1b : carte 1029 0bedd8344209. Retour → 1026 999787267aab.
+(2) HN5, nouvelle tête 0d7d3389d3 (arbre 83d1bd5f34ca) = 4aa1f13b7c + e1cc5fdaa9 + 0d7d3389d3. CONFORME pour la revue :
+- e1cc5fdaa9 : fusion pure (merge-tree) de 4af2cdf6b0. Le minHeight est retiré, et la classe .linkbtn porte les 44 px (.shell .main .linkbtn).
+- 0d7d3389d3 : S149-3, remède (b). La regex n'admet que la garde exacte `&& !(knopf && c.zurueckgenommen)` (groupe optionnel), et la règle gelesenBis reste mot pour mot. Aucune ligne de l'app n'est touchée. J'accepte (b) : ta raison tient (faden sert aussi à l'affichage), et le banc garde son sens.
+- 0 trailer. Diff contre 4aa1f13b7c : 2 fichiers, 4+/3−.
+- Rejoués seuls sur 0d7d3389d3 : S145-S150, agenten-responsive-planung et src/modules/kraftstoff entier → 173 fichiers, 1609/1609 verts.
+- BUILD CTRL (c4) : index-DEtoqbm8.js (md5 6922378e888a). Il remplace Do4sM6Lj, qui valait pour 4aa1f13b7c. Le staging et la prod de HN5 doivent servir index-DEtoqbm8.js.
+- Ma tranche 4 tourne sur 0d7d3389d3, avec le rapporteur json pour nommer les sautés (c12).
+(3) e18_01 : noté, aucun geste avant la réponse écrite du propriétaire.
