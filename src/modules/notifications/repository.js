@@ -35,7 +35,7 @@ import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, ist
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
 import { wKey } from "../bestaetigung/logic.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2
-import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
@@ -44,12 +44,12 @@ export function glockenNachholen() {
   if (DEMO) return Promise.resolve(null);
   if (nachholenLaeuft) return nachholenLaeuft;
   nachholenLaeuft = (async () => {
-    if (!warteschlangeAnzahl()) return null;
+    if (!warteschlangeAnzahl() && !rueckzugAnzahl()) return null;
     const uid = await eigeneId();
     if (!uid) return null;
     const supabase = await sb();
-    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) });
-    if (r.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
+    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) }); const rz = await rueckzugAbspielen({ uid, zurueckziehen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) });
+    if (r.gesendet || rz.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
     return r;
   })().finally(() => { nachholenLaeuft = null; });
   return nachholenLaeuft;
@@ -1548,7 +1548,7 @@ const tables = {
    *  les lecteurs directs de `state:notifv2`. Un échec JETTE (doctrine B). */
   async tabelleSenden(liste) {
     const lot = (Array.isArray(liste) ? liste : []).filter((n) => n && n.an);
-    if (!lot.length) return { geschrieben: 0, empfaenger: 0 };
+    if (!lot.length) return { geschrieben: 0, empfaenger: 0 }; rueckzugVergessen(lot.map((n) => n && n.id));   // n°188 E : renvoyée, la cloche est plus neuve que son retrait gardé
     const supabase = await sb();
     const { data, error } = await supabase.rpc("glocke_senden", { p_liste: lot });
     tabelleGeaendert();
@@ -1618,7 +1618,7 @@ const tables = {
     warteschlangeVergessen(liste);   // m-A5 : une cloche retirée ne renaît pas au rejeu
     const { data, error } = await supabase.rpc("glocke_zurueckziehen", { p_ids: liste });
     tabelleGeaendert();
-    if (error) throw new Error("glocke_zurueckziehen: " + error.message);
+    if (error) { if (rueckzugAn() && istVorlaeufig(error)) { try { rueckzugMerken(await eigeneId(), liste); } catch { /* sans session : rien à garder */ } } throw new Error("glocke_zurueckziehen: " + error.message); }   // n°188 E : hors réseau, le retrait est gardé (glockenNachholen le rejoue)
     return data || 0;
   },
   // ------------------------------------------------------------

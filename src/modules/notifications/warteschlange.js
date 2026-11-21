@@ -139,3 +139,66 @@ export function nachgespielt(n, jetzt = Date.now()) {
 }
 /** Pour les bancs. */
 export function _nachgespieltVergessen() { nachgespieltMerk.clear(); }
+
+// ------------------------------------------------------------
+//  21.11.2026 · n°188 E (M8, nuit) — LE RETRAIT HORS RÉSEAU SE PERDAIT.
+//  `tabelleZurueckziehen` (repository.js) appelle glocke_zurueckziehen ; sans réseau l'appel échoue, l'erreur
+//  est levée et l'appelant (tâche de fond, erreurs avalées) perd le retrait : la cloche reste allumée chez le
+//  destinataire alors que le fait est réglé. L'envoi, lui, est gardé ci-dessus. Le retrait l'est désormais
+//  aussi, sous la clé neuve AUS `notifications:rueckzug_warteschlange_1121` (fiche docs/schalter) :
+//   · un échec PROVISOIRE (istVorlaeufig) garde les ids, pour SON compte ; un refus du serveur, jamais ;
+//   · `glockenNachholen` rejoue au retour du réseau (glocke_zurueckziehen est idempotent : déjà retirée → 0) ;
+//   · une cloche RENVOYÉE ensuite avec le même id (le fait revient) sort de la file : on ne retire pas le plus neuf ;
+//   · 24 h passées, le retrait est oublié (même délai que l'envoi).
+//  AUS : rien n'est gardé, rien n'est rejoué — aujourd'hui, octet pour octet.
+// ------------------------------------------------------------
+import { schalterAn } from "../../lib/schalterKarte.js";
+export const RUECKZUG_SCHALTER = "notifications:rueckzug_warteschlange_1121";
+export const RZ_KEY = "josan.glocke.rueckzug";
+export function rueckzugAn() { try { return schalterAn(RUECKZUG_SCHALTER) === true; } catch { return false; } }
+const rzLesen = () => {
+  try { const roh = window.localStorage.getItem(RZ_KEY); const l = roh ? JSON.parse(roh) : []; return Array.isArray(l) ? l.filter((e) => e && e.uid && Array.isArray(e.ids) && e.ids.length) : []; } catch { return []; }
+};
+const rzSchreiben = (l) => {
+  try { if (l.length) window.localStorage.setItem(RZ_KEY, JSON.stringify(l.slice(-WS_MAX))); else window.localStorage.removeItem(RZ_KEY); } catch { /* privates Fenster */ }
+};
+/** Combien de retraits attendent (0 sous AUS). */
+export function rueckzugAnzahl() { return rueckzugAn() ? rzLesen().length : 0; }
+/** Garde les ids d'un retrait qui n'a pas pu partir (sous la clé seulement). */
+export function rueckzugMerken(uid, ids, jetzt = Date.now()) {
+  if (!rueckzugAn()) return;
+  const liste = [...new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String))];
+  if (!uid || !liste.length) return;
+  const sig = JSON.stringify(liste);
+  rzSchreiben([...rzLesen().filter((e) => !(e.uid === uid && JSON.stringify(e.ids) === sig)), { uid, am: jetzt, ids: liste }]);
+}
+/** Une cloche (re)envoyée avec ces ids est plus neuve que leur retrait : les ids sortent de la file. */
+export function rueckzugVergessen(ids) {
+  if (!rueckzugAn()) return;
+  const weg = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
+  if (!weg.size) return;
+  const alle = rzLesen(); if (!alle.length) return;
+  const neu = alle.map((e) => ({ ...e, ids: e.ids.filter((i) => !weg.has(i)) })).filter((e) => e.ids.length);
+  if (neu.length !== alle.length || neu.some((e, i) => e.ids.length !== alle[i].ids.length)) rzSchreiben(neu);
+}
+/** Rejoue les retraits de CE compte. `zurueckziehen(ids)` → { data, error } (la porte reste dans repository.js). */
+export async function rueckzugAbspielen({ uid, zurueckziehen, jetzt = Date.now() } = {}) {
+  const aus = { gesendet: 0, offen: 0, verworfen: 0 };
+  if (!rueckzugAn()) return aus;
+  const alle = rzLesen();
+  if (!uid || !alle.length) return aus;
+  const bleibt = [];
+  for (const e of alle) {
+    if (e.uid !== uid) { bleibt.push(e); continue; }
+    if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
+    let r;
+    try { r = await zurueckziehen(e.ids); } catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
+    if (!r || !r.error) { aus.gesendet++; continue; }
+    if (istVorlaeufig(r.error)) { aus.offen++; bleibt.push(e); continue; }
+    aus.verworfen++;
+    console.warn("[notifications] nachgeholter Rückzug abgewiesen", r.error.message || r.error);
+  }
+  const neu = rzLesen().filter((e) => !alle.some((a) => a.uid === e.uid && a.am === e.am && JSON.stringify(a.ids) === JSON.stringify(e.ids)));
+  rzSchreiben([...bleibt, ...neu]);
+  return aus;
+}
