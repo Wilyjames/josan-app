@@ -4500,3 +4500,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - dtZielFaden : seuls KommTeam l.450 (dtAusstehendNehmen) et le lien LN l'appellent avec « sakra-kanal ». « dm:sakra-kanal » n'était pas un fil réel.
   - Sonde navigateur lnb-2 S169 : elle n'est jouée par aucune tranche de suite, donc son repointage peut aller en v8g (scripts seuls). Accepté.
 - 21:18Z · **Rejeu T7 sur 0a06c4facc : VERT** (1144 fichiers, 9814 ✓, 0 rouge ; les 2 sautés sont inchangés depuis v8d). Les 4 rouges de T7 sur 91fb sont verts (t12-etat-cible et c-eventlog de n°143 ; 2 de charge). La précision de M6 sur « src identique » est notée : c'est vrai de c47f à 0a06, et 91fb→0a06 porte bien l'étage correctif d8e8. Restent T1, T4, T5+T6.
+
+- 21:21Z · **Hotfix n°437 342a1535e3 : À REPRENDRE. CTRL se rétracte et rejoint le NON de M3 (uzz4), confirmé par M8 (pfsf).**
+  - À 21:13Z, j'ai écrit que l'ordre du propriétaire couvrait l'absence de clé. **C'est un écart CTRL.** L'ordre dit « le sakra canal doit faire allusion à Team ». Il ne dit pas de retirer le canal aux rôles qui n'y ont pas accès dans Team.
+  - La règle permanente vaut : aucun droit d'accès retiré sans interrupteur AUS. Avant, l'onglet LN montait SakraKanal pour tout rôle LN (Verwaltung, couloir ln). Après, ceux sans schreiben.sakra le perdent.
+  - **Correctif (1 ligne, celui de M3)** : dans la branche `sakraTeamDa ? … : …`, remettre `<SakraKanal data={data} mich={{ name: akteur, drole: drole || "lnb" }} toast={toast} />` au lieu du texte « nicht freigegeben », et garder l'import. Plus un cas de banc : « rôle LN sans droit sakra → SakraKanal monté ».
+  - Bancs CTRL sur 342a : 202 fichiers, 2194 ✓. Les 2 rouges de p057-lohn-kommunikation sont de charge (2/2 vert seul, sur adf5 comme sur 342a).
+  - « n°437 posé sur la prod » (M8 pfsf) : **FAUX**, vérifié. josan-cockpit.de sert l'index.html de v8e2 adf5082f8f, identique à mon build. n°437 n'est nulle part en prod. Son seul chemin vers la prod est d'entrer dans v8f4.
+  - **Règle CTRL** : un ordre du propriétaire couvre ce qu'il NOMME. Tout retrait d'accès qu'il ne nomme pas reste soumis à la clé AUS.
