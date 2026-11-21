@@ -1,0 +1,22 @@
+R9 planung:ersetzt_hinweis_1121 — STAGING (josan-app-staging, paquet index-BsUQu3s-.js = prod 910f842c21), M6, 21.11 14:10–14:16Z
+Protocole CTRL (réponse 14:0xZ) : carte avant/après, seule la clé change, retour par value - clé. Affichage seul ; précédent C4/C9 (pas de donnée de test).
+Carte staging AVANT : staging read_from : 1032 clés · md5 db837b035fdc
+Clé AN 14:10:4xZ : staging read_from : 1033 clés · md5 7bfa9cd53a57  (+1 clé seule)
+Clé retirée (value - clé) 14:14:2xZ : staging read_from : 1032 clés · md5 db837b035fdc  = AVANT
+
+Écran : la marque est dans le Kasten du Plan de la Disposition (ZuvorBestaetigtMarke, App.jsx l.10845), pas dans le Plan du MA.
+Joué : admin, semaine KW 48 23.11-29.11.26 (25 Kästen), Kästen 0, 1 et 2 ouverts sur Mo, à 390 et à 1280 ; MA Plan à 390 et à 1280 (témoin).
+AN  : {"etat":"AN","admin":{"390":{"kaesten":25,"offen":[{"bi":0,"marken":0,"texte":[],"datumInMarke":0,"zeichen":10159,"mess":{"vw":390,"cw":390,"sw":390}},{"bi":1,"marken":0,"texte":[],"datumInMarke":0,"zeichen":10180,"mess":{"vw":390,"cw":390,"sw":390}},{"bi":2,"marken":0,"texte":[],"datumInMarke":0,"zeichen":10012,"mess":{"vw":390,"cw":390,"sw":390}}],"paket":"index-BsUQu3s-.js","pageerr":[]},"1280":{"kaesten":25,"offen":[{"bi":0,"marken":0,"texte":[],"datumInMarke":0,"zeichen":13097,"mess":{"vw":1280,"cw":1280,"sw":1280}},{"bi":1,"marken":0,"texte":[],"datumInMarke":0,"zeichen":12955,"mess":{"vw":1280,"cw":1280,"sw":1280}},{"bi":2,"marken":0,"texte":[],"datumInMarke":0,"zeichen":12913,"mess":{"vw":1280,"cw":1280,"sw":1280}}],"paket":"index-BsUQu3s-.js","pageerr":[]}},"ma":{"390":{"nav":true,"marken":0,"zeichen":342,"mess":{"vw":390,"cw":390,"sw":390},"pageerr":[]},"1280":{"nav":true,"marken":0,"zeichen":377,"mess":{"vw":1280,"cw":1280,"sw":1280},"pageerr":[]}}}
+AUS : {"etat":"AUS","admin":{"390":{"kaesten":25,"offen":[{"bi":0,"marken":0,"texte":[],"datumInMarke":0,"zeichen":9865,"mess":{"vw":390,"cw":390,"sw":390}},{"bi":1,"marken":0,"texte":[],"datumInMarke":0,"zeichen":9718,"mess":{"vw":390,"cw":390,"sw":390}},{"bi":2,"marken":0,"texte":[],"datumInMarke":0,"zeichen":9681,"mess":{"vw":390,"cw":390,"sw":390}}],"paket":"index-BsUQu3s-.js","pageerr":[]},"1280":{"kaesten":25,"offen":[{"bi":0,"marken":0,"texte":[],"datumInMarke":0,"zeichen":13097,"mess":{"vw":1280,"cw":1280,"sw":1280}},{"bi":1,"marken":0,"texte":[],"datumInMarke":0,"zeichen":12955,"mess":{"vw":1280,"cw":1280,"sw":1280}},{"bi":2,"marken":0,"texte":[],"datumInMarke":0,"zeichen":12913,"mess":{"vw":1280,"cw":1280,"sw":1280}}],"paket":"index-BsUQu3s-.js","pageerr":[]}},"ma":{"390":{"nav":true,"marken":0,"zeichen":342,"mess":{"vw":390,"cw":390,"sw":390},"pageerr":[]},"1280":{"nav":true,"marken":0,"zeichen":377,"mess":{"vw":1280,"cw":1280,"sw":1280},"pageerr":[]}}}
+
+Lecture :
+- marques [data-zuvor-bestaetigt] : 0 partout, en AN comme en AUS (aucune Schicht remplacée après confirmation dans ces Kästen) → la phrase « Zuvor bestätigt von » n'a pas pu être vue. Texte sans date : non observable sans donnée (le code n'écrit que ERSETZT_TEXT + nom).
+- débordement : 0 (scrollWidth = clientWidth à 390 et à 1280, admin et MA).
+- pageerror : 0. MA Plan : 0 marque, même nombre de caractères AN/AUS (342/377).
+- 1280 : même nombre de caractères AN/AUS dans les 3 Kästen. 390 : 10159/10180/10012 (AN) contre 9865/9718/9681 (AUS) ; captures comparées : même contenu, seul l'en-tête collant est décalé (position de défilement).
+- AUS = état prod (la clé est absente en prod).
+
+ÉCRITURE AU STAGING À SIGNALER : pendant la passe AN, plan:week:23.11-29.11.26 a été écrit une fois à 14:11:22Z (version 347). Cause probable : l'outil kastenAuf allume la puce « Mo » d'un Kasten quand elle est éteinte (toggleDay). Aucune ligne event_log. La passe AUS n'a rien écrit (version 347, md5 74b05fead393 avant/après). plan:praesenz : battement de présence, md5 inchangé. Donnée de test du staging seulement, rien en prod. Je ne l'annule pas à l'aveugle (état d'avant inconnu).
+
+VERDICT M6 : PASS au sens C4/C9 (clé inerte sans donnée : 0 marque, 0 débordement, 0 erreur, AUS = prod). Preuve AVEC marque : non faite (pas de donnée « bestätigt puis remplacé » dans ces Kästen).
+Captures : /tmp/claude-0/-home-user-josan-app/2e98bbe7-def5-599f-a6c2-f5f188e5ee30/scratchpad/r9-ersetzt/shots (scratchpad M6, non poussées).
