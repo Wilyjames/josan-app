@@ -4546,3 +4546,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Migrations prod = staging : P1 030000 → 48c3186dee89 ; P2 120000 → ef93d3458983 et 54aeed258725, trg_18 ; P3 130000 → b07448743931, marque n76 PRÉSENTE. Registre après relecture. 070000 était déjà au registre.
   - **Prod = 816b6d8e4c + 1049 b12aa5a2cd25.** Retour arrière : redeploy d'adf5082f8f. +5 vers 22:40Z, puis M3 (b)+(c).
   - Les 6 écarts m02 de 120000 « ausstehend » passent à « posé ».
+- 22:39Z · **n°439 Schreibrechte e1798eee0d (sur 0ebe, 0 trailer) : relecture CONFORME, bancs en cours.** La cellule du domaine revient à l'octet : `<td><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>`, présente 1 fois. Le reste (cartes, data-lbl des autres cellules, règle CSS) ne bouge pas. L'ordre du propriétaire est dans DECISIONS (l.1617-1618, inscrit par F3/M8). 1er étage de v8g, après le +5 de v8f4. M3 wz8k : OUI retiré sur 0ebe, à redonner sur e179.
