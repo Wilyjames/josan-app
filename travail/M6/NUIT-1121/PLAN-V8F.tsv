@@ -1,4 +1,4 @@
-# MAJ 18:26Z : pile active m6/pile-v8f4-1121 = b0e523d5f0 (n°188C, n°234, n°54, n°229a, n°199+200+278 + borne, uk212, n°148 empilés sur 5d283b09e5) — lese-reprise sorti (CTRL), n°256 787766da52 retiré (NON M3 uzuc) ; v8f2 32f7553eb4 et v8f3 0aee198fb3 périmées, non forcées. Comptes : étage 55 / remplacé 11 / absorbé 4 / exception 14
+# MAJ 18:39Z : pile active m6/pile-v8f4-1121 = 635dd99dd0 TÊTE FINALE (n°188C, n°234, n°54, n°229a, n°199+200+278 + borne, uk212, n°148, n°188E nom, n°17 390, au_fehlt ; LAUF-4 final en cours empilés sur 5d283b09e5) — lese-reprise sorti (CTRL), n°256 787766da52 retiré (NON M3 uzuc) ; v8f2 32f7553eb4 et v8f3 0aee198fb3 périmées, non forcées. Comptes : étage 55 / remplacé 11 / absorbé 4 / exception 14
 # tête finale m6/pile-v8f2-1121 = 32f7553eb4 (base v8e2 adf5082f8f, sans n°148) ; m6/pile-v8f-1121 = 273cfd0248 = 1re poussée sans CONF2-2, périmée, non forcée ; écrit 2026-11-21T17:18Z
 # étages : 57 (App.jsx 22520 / styles.js 21440 à chaque étage, bornes tenues)
 # comptes : étage 57 / remplacé 11 / absorbé 4 / exception écrite 12 (dont à recaler par M8 : 9) = 84 lignes
