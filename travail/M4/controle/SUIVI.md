@@ -4246,3 +4246,17 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:19Z · n°138 banc r08 f83e91916d : CONFORME. Un seul parent aada, auteur M8, 0 trailer, 1 fichier (+9/−1). L%ancre suit zellEintrag et le banc est RENFORCÉ : la clé = jour + NOM, aucun index de position (pas de sKey, block ni bi), et un voisin de même maId n%hérite de rien. Morsure CTRL : 1/17 rouge sur aada, 17/17 sur f83e. Règle des appelants appliquée à n°138 : 324 fichiers (wochenStatus, wocheBestaetigen, torBestaetigt, weekEinsaetze, zellEintrag…), run en cours.
 
 - 17:21Z · **v8d EN PROD (P3, 17:20:36Z, Cloudflare a26e00a7). cmp PROD CTRL : IDENTIQUE.** josan-cockpit.de sert index-DPFJorSc ; les 134 assets js/css sont identiques à l%octet au build wt-zz de 55bb, et les références de index.html aussi. +5 P2 vert. Prod = 55bb533b71 + 1045 f8f6546dc566, migrations 000100 et 051500 posées. Le +5 de P3 est à 17:25:36Z, puis M3 (b)+(c) et controle-prod F3. Retour : redeploy de 910f842c21.
+
+- 17:25Z · **PILE v8f2 32f7553eb4 (sur v8e2 adf5082f8f, 57 étages) : e1 STRUCTURE CONFORME.**
+  - Les 57 fusions sont PURES et sans trailer. 51 étages ont un patch-id égal au lot.
+  - 6 étages ont un patch-id différent mais **0 ligne d'écart en lignes triées** (contexte seul) : n°138 r08 f83e, 9106b0252e, n°235/66/72/96 c228b5f6, n°163/243 c556d5f3, n°159 6d54eb41, n°146 3dee10fd.
+  - gate-sweep sur la tête : 41/41.
+  - **Migrations ajoutées :**
+    - **20261121070000 e18_01** : 0 ligne d'écart avec 6e89d0ae23, déjà appliquée en prod à 08:58:50Z, à NE PAS rejouer. Vérifier seulement sa présence au registre prod et staging.
+    - **20261121120000 n°143 fuelreq-chats-garde** : trigger trg_18 sur app_state 'state:fuelreq', sous read_from["eigen_eintrag.chats_autor"] (seul « an » allume) ; security definer avec search_path public, pg_temp ; revoke public/anon/authenticated.
+    - **20261121130000 n°76 glocke-eigene-zeile** : greffe de glocke_senden par replace(pg_get_functiondef), sous glocke:eigene_zeile_ersetzbar_1121 ; NUMÉRO PROVISOIRE à confirmer.
+      - **Risque** : si le motif est absent, la migration ne fait qu'un RAISE NOTICE et passe, puis l'outil inscrit le registre sans que rien ne change.
+      - **Condition CTRL** : après staging et après prod, relire pg_get_functiondef(glocke_senden) et vérifier que la marque « /* 20261121130000 n76 */ » est présente (et noter le md5 avant/après). Si elle est absente : STOP, migration considérée comme NON posée.
+  - lese-reprise (étage 52, « seule ») : CHOIX CTRL = un train séparé après v8f. Ne pas le poser dans v8f.
+  - echtzeitKarte change (chat-bearbeitung) : LAUF-4 à régénérer sur la tête, puis suite COMPLÈTE (App.jsx, styles.js et 13 repositories touchés).
+  - Ordre des poses : migrations n°143, puis n°76 au staging (md5/marque), puis client staging et cmp ; ensuite prod dans le même ordre, un +5 chacun.
