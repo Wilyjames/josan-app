@@ -1,9 +1,9 @@
 TRAIN HN5 (HN3 fondu, voie A CTRL hqg2) — SUITE ENTIÈRE sur 8 machines.
-Tête : m8/nuit-hotfix-n5-1121 @a40ebf91e2617d95c1eb8df745fa147796a1e1ce (arbre f4fa8b60b0998a7491285e6eec89ef24281d445c), sur N2 2fa30c8c64 (en prod).
+Tête : m6/hn5-fix-1121 @4aa1f13b7c92631a9d4861f17db8c1b6c47d5a57 (arbre 8656d8d9d4a3dd2837999d982ebb513ee9e48d63) = HN5 m8/nuit-hotfix-n5-1121 @a40ebf91e2 + 1 commit M6 (2 artefacts régénérés : echtzeitKarte.js +1 ligne, WORTLAUT-ABDECKUNG 4+/4−). La tête a40ebf91e2 seule NE VAUT PLUS : w2-datenschicht et v10.loi ③c y sont rouges.
 Vérifs M6 : devant 151 / derrière 0 ; bf72681b35 et ce457965d8 ancêtres (is-ancestor 0) ; styles.js 21440, App.jsx 22520 (5+/5−, remplacement pur), roles.js 1901 ; auteurs 149 M8 + 2 M6 ; 0 ligne interdite.
 Codes F3 (c7qz) : chaîne 0 (kontrollen 2 passages), portes 0/0, build 0, banc 768/768.
 
-Geste, chaque machine : worktree PROPRE sur a40ebf91e2 (git worktree add --detach <dir> a40ebf91e2 ; node_modules en lien vers le dépôt), `npm run -s build` aux adresses FAUSSES (les variables du script), puis à la racine : `bash <bus>/travail/M4/controle/suites/train-hn5-1121/passe-finale.sh <N>`. --maxWorkers=2, une tranche à la fois. Journaux HORS du bus ; seule la NOTE va dans ce dossier (NOTE-<machine>-<N>.md).
+Geste, chaque machine : worktree PROPRE sur 4aa1f13b7c (git fetch origin m6/hn5-fix-1121 ; git worktree add --detach <dir> 4aa1f13b7c ; node_modules en lien vers le dépôt), `npm run -s build` aux adresses FAUSSES (les variables du script), puis à la racine : `bash <bus>/travail/M4/controle/suites/train-hn5-1121/passe-finale.sh <N>`. --maxWorkers=2, une tranche à la fois. Journaux HORS du bus ; seule la NOTE va dans ce dossier (NOTE-<machine>-<N>.md).
 
 Répartition (une tranche par machine) :
 - M6 : 1 + piège
