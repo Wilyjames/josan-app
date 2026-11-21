@@ -165,7 +165,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | read_from | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 
 ## AUDIT 04:35Z (relecture des 258 messages de la nuit) — sujets qui n avaient pas de ligne
-| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | — | branche m8/nuit-conf2-2-1121 @0079c85fe4 (en cours chez planung, sur CONF2-1(b)) → RENDU, revue CTRL, OUI M3 |
+| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | — | CONF2-2 n°138 aada5936fc : CODE CONFORME CTRL (4wf2), À REPRENDRE : 1 vrai rouge agenten-r08-wochenkopie-und-kasten l.250 (ancre de la ligne wKey remplacée par zellEintrag) → banc corrigé par F3 sur aada, puis e1 CTRL → v8f, puis G3. |
 | 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | — | REJOUÉ F3 4kls : 83/83 ; OUI M3 à relire ; revue CTRL ; étage de pile |
 | 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | — | dans la PILE v4, étage e524ae3de1 (pur) |
 | 141 | [lot] marque « Zuvor bestätigt von X » absente du raster de la semaine (HF8) (8yym, 80l2) | — | — | à vérifier : sans doute = n°16 (OUI propriétaire « ersetzt am », cupy) |
