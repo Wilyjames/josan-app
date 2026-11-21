@@ -42,6 +42,8 @@
 | 38 | stunden-nach-fiche | (à froid) | app, App.jsx l.20011, clé ma:stunden_nach_fiche_1121 AUS | défaut LATENT (saqc) : PAS cette nuit ; après CONF2-1 ; SEUL, OUI M3 |
 | 39 | css-m-antrag-zeile | m8/nuit-css-m-antrag-zeile-1121 @94bf1a8362 (arbre ea60fed6912a) | styles.js l.21054 | portes 0 ; train styles.js |
 | 22b | maheute-homonym (tête finale) | m8/nuit-maheute-homonym-1121 @59776a94bc (arbre f545d11ff150) | voir n°22 | R9 PASS, LAUF 4 à 0 ; SEUL |
+| 40 | anforderung-karte-bleibt | m8/nuit-anforderung-karte-bleibt-1121 @9768f54608 (arbre 55461d96899e) | app (ma-profil), clé ma:anforderung_karte_bis_dokument_1121 AUS (après n°29) | LAUF 4 à 0 ; train N2 |
+| 41 | team-direkt-klartext | m8/nuit-team-direkt-klartext-1121 @580d0bae9c (arbre 1c0d296ec99e) | app (TeamMaB1.jsx 1+/1−), derrière fehler:klartext_breit | LAUF 4 à 0 ; train N2 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
