@@ -175,7 +175,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 145 | [constat] écran Personal ~11 s en squelette quand la lecture de state:verwaltung tombe (hérité) (pnp7, geyv, ig69) | — | — | MESURÉ (1a7s) : reprises postgrest-js 1·2·4 s → lot n°202 |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | — | RENDU F3 : m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c → revue CTRL, train |
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | — | RENDU F3 : m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 → revue CTRL, train |
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | — | RENDU F3 : m6/pile-v8f2-1121 @32f7553eb4 → revue CTRL, train |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | — | RENDU F3 : m6/pile-v8f4-1121 @5d283b09e5 → revue CTRL, train |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | — | RENDU F3 : m8/nuit-rueck-maid-1121 @67acb33b60 → revue CTRL, train |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | — | RENDU F3 : m8/nuit-tabbadges-maid-1121 @f2fa453f61 → revue CTRL, train |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | — | REJOUÉ F3 4kls : 2/12 → 12/12 ; relecture M3 ; revue CTRL ; étage de pile |
@@ -456,3 +456,5 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 412 | [info] branche du n°138 | m8/nuit-r08-anker-1121 @f83e91916d | — | voir n°138 |
 | 413 | [info] branche du n°148 | m6/pile-v8f-1121 @273cfd0248 | — | voir n°148 |
 | 414 | [info] branche du n°148 | m6/pile-v8f2-1121 @32f7553eb4 | — | voir n°148 |
+| 415 | [info] branche du n°148 | m6/pile-v8f3-1121 @0aee198fb3 | — | voir n°148 |
+| 416 | [info] branche du n°148 | m6/pile-v8f4-1121 @5d283b09e5 | — | voir n°148 |
