@@ -196,3 +196,6 @@ LOT n°17 R17 (ma, clé statistik:monat_ist_1121 AUS)	m8/nuit-r17-ist-monat-1121
 n°55 suite ABSORBÉ (fuhrpark l11k, ligne mitarbeiter_entfernt existe)	—
 n°68 CLOS (M6 3p65)	—
 OUTIL cmp-paie OUI M3 f42p ; conditions 2/3 ajoutées par lohn	m8/nuit-cmp-paie-outil-1121
+PILE v8 chaîne LAUF-4 + echtzeitKarte (F3)	m8/nuit-pile-v8-chaine-1121 @2262cdc29b
+OUI M3 zgrd : n°238 tt, n°189 v8, n°17 R17	—
+LOT n°114 vws-zeile-2 (fuhrpark, rendu 11:41Z y6uq, manqué par F3 ; OUI M3 requis)	m8/nuit-vws-zeile-2-1121 @44ebc04d62
