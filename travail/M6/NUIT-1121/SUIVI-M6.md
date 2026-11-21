@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 07:43 (Berlin). 271 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 07:45 (Berlin). 271 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -130,7 +130,7 @@ Mis à jour : 21/11 07:43 (Berlin). 271 sujets. Page : https://claude.ai/artifac
 | 206 | [lot] css-m-schicht-kacheln @836f37729d (rejoué vert F3, pas encore transmis, 4y83) | m8/nuit-css-m-schicht-kacheln-1121 @f3c4dbbee5 | RENDU complément (b756) : 2 tuiles au téléphone seulement, 1280 inchangé ; constat 1280 → n°225 ; tête HN4 à remonter à f3c4dbbee5 |
 | 216 | [lot] tête HN4 m8/nuit-hotfix-n4-1121 @3720330fb7 sur HN3 : n°152, 157 ×2, 206, 158 (2/3, 3/3), 208, 207 ; chaîne/portes/build/banc 0 (c0z1) | m8/nuit-hotfix-n4-1121 | revue CTRL CONFORME 8/8 (g2e9) ; OUI M3 n°152 (t978) ; NE PAS poser seule (5lo1) ; fondue dans HN5 |
 | 217 | [lot] HN3 : 2 défauts trouvés par la suite et corrigés par M6 — n°107 générateur de la coque MA (ce457965d8, CTRL CONFORME) ; n°81 chargeGlocke hors motif n142 ⑨ (bf72681b35) ; tête de pose HN3 = bf72681b35 | m6/hn3-fix-1121 | CTRL CONFORME sur bf72681b35 (hqg2) ; NON posé seul : fondu dans HN5 (voie A, règle n°7 tenue par la tête HN5) |
-| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @4aa1f13b7c | tête de POSE = m6/hn5-fix-1121 @4aa1f13b7c (a40ebf91e2 + 2 artefacts régénérés : w2-datenschicht et v10.loi ③c étaient rouges) ; SUITE 8 machines relancée 06:32Z sur 4aa1f13b7c ; puis verdict CTRL, staging, R9, prod, +5 |
+| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @4aa1f13b7c | tête de POSE = 4aa1f13b7c (a40ebf91e2 + 2 artefacts régénérés) ; CTRL : composition a40ebf91e2 CONFORME (n°206, n°192 conditions levées, ece58e326d ; mq2/n142/lot-d4 20/20, 0 sauté) ; build à recalculer sur 4aa1f13b7c ; SUITE 8 machines en cours (fin ~07:10Z) ; puis verdict, staging, R9, prod, +5 |
 | 230 | [lot] HN6 annoncé par F3 : pile de rejeu n°91, 178, 179, tank, conditions n°192, ln-rechnung, checkin, DURCH-1+64, 202, 203, 105, 183, 212, mesure n°145 (7vv9) | m8/nuit-hotfix-n6-1121 (à venir) | composition HN6 fixée (bvp7) : 183, 203, 105, css-sombre-ln-rechnung, tank-kollision-text, 212, checkin (OUI M3 tête), 180, 224, 266, + bancs pruefung, wiederhergestellt, fuelreq-portes-mesure, personal-lesefehler (après eslint) ; CTRL par tête |
 | 271 | [lot] tête HN5 de F3 (avant remède M6), lot « hotfix-n5 » | m8/nuit-hotfix-n5-1121 @a40ebf91e2 | remplacée par m6/hn5-fix-1121 @4aa1f13b7c (n°218) |
 
@@ -238,7 +238,7 @@ Mis à jour : 21/11 07:43 (Berlin). 271 sujets. Page : https://claude.ai/artifac
 | 170 | [condition] n°48 : CTRL doit dire si un banc d effet est exigé avant l allumage (urm7) | — | clé du n°48 classée G2 (R9 au staging) (dr1a) |
 | 171 | [condition] n°82 : coût de 2 lectures / 2 min par travailleur à peser ; en-tête de repli (ma.kopf = alt) non couvert (9ynt) | — | avant allumage |
 | 172 | [condition] n°39 : banc posé en sonde, vérifier l écran réel au staging à la pose (t2sy) | — | R9 à la pose du train styles.js |
-| 205 | [condition] avant d allumer fahrgemeinschaft:vorschlag_glocke_weg_1121 (n°192) : (1) glocken.js:100 liste de rôles en paramètre par défaut (= FG_VORSCHLAG_EMPFAENGER), invisible au Rollen-Inventar → la rendre requise ou l inscrire ; (2) banc « envoi lent puis retrait → aucune cloche restante » (CTRL, revue HN3 05:19Z) | m8/nuit-fg-vorschlag-glocke-bedingungen-1121 (en cours F3) | conditions CTRL codées @1dfa15db15 (19/19), dans HN5 (5lo1) |
+| 205 | [condition] avant d allumer fahrgemeinschaft:vorschlag_glocke_weg_1121 (n°192) : (1) glocken.js:100 liste de rôles en paramètre par défaut (= FG_VORSCHLAG_EMPFAENGER), invisible au Rollen-Inventar → la rendre requise ou l inscrire ; (2) banc « envoi lent puis retrait → aucune cloche restante » (CTRL, revue HN3 05:19Z) | m8/nuit-fg-vorschlag-glocke-bedingungen-1121 (en cours F3) | conditions CTRL codées @1dfa15db15, CONFORME (rouge 1/19 → 22/22), dans HN5 ; LEVÉES |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | chaîne LAUF 4 complète à la pose CONF2-1 |
 | 245 | [condition] CTRL c11/c12 : chaque note de tranche liste les bancs sautés (référence p3e5 : 11 fichiers) et dit si la palette était là ; mq2 vert NON sauté (qm9c, mqae, p3e5) | — | à chaque suite |
 | 246 | [condition] CTRL accel c7-c10 : preuve propre à chaque clé avant son groupe ; 1 UPDATE = 1 carte ; retour du groupe par value − clés ; après un retour, rallumage un par un (dr1a) | — | à chaque groupe |
