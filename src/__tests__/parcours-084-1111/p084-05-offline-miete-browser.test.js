@@ -19,6 +19,14 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { starten, materialWelt, warten, CHROME } from "./harnisch.mjs";
+import { MIETE_FEHLER } from "../../modules/material/miete.js";
+import { berlinTagPlus } from "../../lib/dates.js";
+// 21.11.2026 · DATE DU BANC, PAS DE L'APP. Ce banc saisissait « Rückgabe geplant » = 2026-11-20 en dur. Le
+// formulaire ouvre « Beginn der Nutzung » sur aujourd'hui, jour de Berlin (leererEntwurf(mieteHeute())) : depuis
+// le 21.11 00:00 Berlin la date en dur est AVANT le Beginn, l'app refuse à juste titre (geplantVorBeginn),
+// « Speichern » reste désactivé et le banc rougit pour sa propre date, chaque jour à venir. Le retour prévu se
+// calcule donc à partir du Beginn que le formulaire montre (+ 3 jours) ; le refus d'un retour antérieur au Beginn
+// est gardé, avec une date vraiment antérieure (Beginn − 1 jour).
 
 let h = null;
 beforeAll(async () => { h = await starten(); }, 600000);
@@ -33,7 +41,16 @@ describe("PARCOURS 084 · Material / Lager · Mietmaterial hors ligne (1366 × 7
     await page.click("[data-anker=material-miete-neu]");
     const feld = (lbl) => page.locator("[data-anker=material-miete-formular] label", { hasText: lbl }).locator("input").first();
     await feld("Bezeichnung").fill("Lichtmast"); await feld("Vermieter").fill("Verleih Erfunden"); await feld("Baustelle").fill("Baustelle Nord");
-    await feld(/Rückgabe geplant/).fill("2026-11-20"); await feld(/Preis je Stück/).fill("30");
+    await feld(/Preis je Stück/).fill("30");
+    const beginn = await feld("Beginn der Nutzung").inputValue();
+    expect(beginn, "le formulaire s'ouvre avec un Beginn (aujourd'hui, jour de Berlin)").toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const knopfSpeichern = page.locator("[data-anker=material-miete-speichern]");
+    // refus gardé : un retour prévu la veille du Beginn laisse « Speichern » désactivé, avec le motif allemand
+    await feld(/Rückgabe geplant/).fill(berlinTagPlus(beginn, -1));
+    await expect.poll(() => knopfSpeichern.getAttribute("title")).toBe(MIETE_FEHLER.geplantVorBeginn);
+    expect(await knopfSpeichern.isDisabled()).toBe(true);
+    await feld(/Rückgabe geplant/).fill(berlinTagPlus(beginn, 3));
+    await expect.poll(() => knopfSpeichern.isDisabled()).toBe(false);
     let aus = true;
     await h.ctx.route(/bank\.supabase\.co/, (r) => (aus ? r.abort("internetdisconnected") : r.fallback()));
     await page.evaluate(() => window.dispatchEvent(new Event("offline")));
