@@ -17,7 +17,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
-import { maByName } from "../../../lib/lohn.js";
+import { maVon } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
 // dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js";
@@ -195,9 +195,9 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         && !abgelehnt.has(namensSchluessel(n)))
       .slice(0, 6);
   };
-  const telOf = (n) => { const m = maByName(sd, n); return (m && m.tel) || ""; };
+  const telOf = (n, id) => { const m = maVon(sd, n, id); return (m && m.tel) || ""; };
   // 12.10.2026 — pour solder sa cloche « Bitte bestätigen » (Wortlaut 477).
-  const maIdOf = (n) => { const m = maByName(sd, n); return (m && m.id) || null; };
+  const maIdOf = (n, id) => { const m = maVon(sd, n, id); return (m && m.id) || null; };
 
   if (!week) return null;
   const alleVon = (name) => weekEinsaetze(week)
@@ -299,7 +299,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       //  qu'elle a relancé tout le monde.
       // ------------------------------------------------------------
       const erreichbar = []; const ohneStamm = [];
-      zuErinnern.forEach((z) => { const m = maByName(sd, z.name);
+      zuErinnern.forEach((z) => { const m = maVon(sd, z.name, z.maId);
         if (m) erreichbar.push({ z, m }); else ohneStamm.push(z.name); });
       // 07.10.2026 — LA MITTEILUNG PORTE LE MÊME DOCUMENT QUE LE WHATSAPP.
       // Elle tenait en « ⏰ Wochenplan bestätigen · KW 41 · 5 offen » : six
@@ -334,7 +334,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       //  ③ Il n'y avait qu'un `finally`, pas de `catch` : un refus de la porte
       //  ne disait rien et repartait en rejet de promesse non capté.
       // ------------------------------------------------------------
-      erreichbar.forEach(({ z }) => { const tel = telOf(z.name);
+      erreichbar.forEach(({ z }) => { const tel = telOf(z.name, z.maId);
         if (tel) window.open(waLink(tel, erinnerText(z)), "_blank", "noopener"); });
       const mitGlocke = erinnernGlockeAn(); if (!mitGlocke) await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));   // n°152 (21.11) : sous la clé, l'échelon monte APRÈS l'écriture acceptée des Mitteilungen (`danach`) ; clé éteinte : d'abord, comme avant
       const abgelegt = mitGlocke ? await erinnerungenAblegenMitGlocke({ add, msgs, setMsgs, danach: () => rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name)) }) : (setMsgs([...(msgs || []), ...add]), true);   // M8 nuit 21.11 : sous la clé bestaetigung:erinnern_glocke_1121 (AUS), liste fraîche + verdict + cloche en tâche de fond (erinnernGlocke.js)
@@ -597,7 +597,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           réception emploient déjà) au lieu d'allonger la page sans fin. */}
       {ub.zeilen.length ? <div className="feed-scroll">{ub.zeilen.map((z) => {
         const offenPanel = erfassenFuer === z.name;
-        const tel = telOf(z.name);
+        const tel = telOf(z.name, z.maId);
         return (<div key={z.name} data-such-key={ubSchluessel(z)} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
           <div className="ub-main">
             <div className="ub-name"><b>{z.name}</b>

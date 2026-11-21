@@ -19,9 +19,9 @@
 //      planungs_fall décisionnel.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
+import { gleicherName } from "../../lib/format.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sKey, wKey, fingerprint, schichtEnde } from "./logic.js";
-import { BESTAETIGUNG_QUELLEN } from "./versionierung.js";
+import { BESTAETIGUNG_QUELLEN } from "./versionierung.js"; import { gruppenSchluessel } from "./rueckMaId.js";   // n°149 : la ligne est l'homme (A22, AUS)
 
 /** Deadline Bestätigung (PLAN-V2 : 24 h, app_config côté serveur). */
 export const BESTAETIGUNG_FRIST_H = 24;
@@ -60,9 +60,9 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
     // indexe par la clé du n°345 ; le nom AFFICHÉ reste celui de la première
     // cellule vue — on normalise ce qui sert à retrouver, jamais ce qui se
     // montre.
-    const nk = namensSchluessel(e.name);
+    const nk = gruppenSchluessel(e);   // n°149 : AUS = namensSchluessel(e.name), mot pour mot
     if (!proName.has(nk))
-      proName.set(nk, { name: e.name, offen: [], pendeln: [], geaendert: [], abgelehnt: [],
+      proName.set(nk, { name: e.name, ...(nk.startsWith("id:") ? { maId: e.maId } : {}), offen: [], pendeln: [], geaendert: [], abgelehnt: [],
         abgelehntEntschieden: [], gesamt: 0 });
     const z = proName.get(nk);
     z.gesamt++;
