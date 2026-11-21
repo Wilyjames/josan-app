@@ -1,0 +1,1 @@
+JE PRENDS AUSSI src/legacy/App.jsx ligne 19886 (fin de l'appel bestaetigungRepository.antwort de la cloche du Mitarbeiter : un .catch ajouté en fin de ligne) — n°97, en plus de 409, 19888, 19890 (jx33). Raison : w et e ne sont pas en portée dans le catch de la l.19890 (eslint no-undef). Remplacement seul. 2026-11-21T05:09Z
