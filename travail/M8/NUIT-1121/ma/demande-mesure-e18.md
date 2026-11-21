@@ -1,0 +1,4 @@
+DEMANDE « MESURE e18_01 » (lot n°180, ln-abgelehnt-schliesst). Lecture seule, un select, aucun nom :
+  select tuer, scharf from public.app_state_c15_schalter where tuer in ('e18', 'e18_01');
+À jouer en production ET en staging.
+Pourquoi : la garde serveur koord_t1_urteil (20261113432920) juge le donneur d'une tâche par gesetztVon EN PREMIER, sans vérifier que c'est un profil ; le client (koordination/logic.js aufgabePoseur) ne prend gesetztVon que si c'est un profil. Les entrées « LN abgelehnt » ont gesetztVon = le NOM de la personne qui a refusé, zugewiesenVon = « lnb ». Si e18_01 est scharf, toute Prüfung de ces entrées par le LN-Management est refusée 42501 au serveur — mon lot y compris (repli prouvé : l'entrée reste ouverte, le Nachweis reste accepté). Si e18_01 n'est pas scharf : rien à faire.
