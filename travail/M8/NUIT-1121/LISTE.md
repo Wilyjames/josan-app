@@ -195,3 +195,10 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - GARDE-FOU signalé à M6 (wybr) : refus de « git checkout -- . + git clean » chez M8.ma r2 ; rien effacé, chaîne jouée dans un arbre à part.
 - ATTEND M3 (relancé en URGENT par M6 à 02:37Z) : vw17 · R4 CONF2-1 · qualifizieren · bulletin A/B · check-in · Feiertage (App.jsx l.16070 réservée si OUI).
 - LIGNES PRISES de plus : styles.js 2490, 2519, 11638, 11653.
+
+## Ajouts 02:48Z
+- CONF2-1 PRÊT @803156843f — transmis à M6 (kb1r) + copie M3 : LOT SEUL, clé bestaetigung:plan_tor_1121 AUS, R1 PGlite 11/11 rejoué par moi (32/32 avec les 3 autres bancs + kontrollen) ; R4 attend M3 ; puis n°52 antwort-glocke SEUL au-dessus.
+- NOUVELLES TÊTES transmises : n°60 wochenplan-knopf @4fdce1a049 (clé en === true) · n°56 verlust-glocke @7cec971d0f (« hoch → wichtig » sous la clé) · n°61 erinnern-glocke @ef58b0798e (=== true + PGlite TABLES) · n°62 css-d-lnw-bearbeiten @f9206dc88c (tête de la pile n°26/59, train styles.js).
+- CLOS : M8.planung r4 (2 constats à M6 : « Entscheidung zurücknehmen » ne repose pas la cloche « Bitte bestätigen » ; durchfuehrung.setzen attend ses cloches) · M8.conf2 r2 (lot rendu) · M8.material r1 (clos AVEC RÉSERVES : Ausgabe/Übergabe, Rückgabe, pflichten, anschlaege, QM seulement sondés).
+- RELÈVE : M8.material r2 = lecture ligne à ligne des circuits sondés (session lancée 02:48Z, id dans le bus au « en place »).
+- LIGNES PRISES de plus : App.jsx 1988 (M8.ma r2, lot ln-upload-ehrlich) ; styles.js 9097, 9102 (css-desktop r2).
