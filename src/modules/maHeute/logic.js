@@ -53,6 +53,21 @@ function meineSchicht(e, name, maId) {
   return gleicherName(e && e.name, name);
 }
 
+/** 21.11.2026 (M8, R9 local) : la Mappe (lib/sakra-mappe.js) lit ses Schichten par le NOM. Pour « Heute », la liste sans
+ *  celles de l'autre fiche du même nom (même règle que `meineSchicht`). Clé AUS, mae:client AUS, session sans fiche,
+ *  liste vide : la liste telle quelle, même référence. Pur. */
+export function ohneHomonymSchichten(liste, data, name, maId) {
+  const fiche = clean(maId || "");
+  if (!Array.isArray(liste) || !liste.length || !fiche || !heuteHomonymAn() || !maeClientAn() || !data || !Array.isArray(data.weeks)) return liste;
+  const tags = new Set(liste.map((s) => s && s.einsatz && s.einsatz.weekTag).filter(Boolean));
+  const fremd = new Set();
+  for (const w of data.weeks) {
+    if (!w || !tags.has(w.tag)) continue;
+    for (const e of weekEinsaetze(w)) if (gleicherName(e.name, name) && !meineSchicht(e, name, maId)) fremd.add(w.tag + "|" + e.id);
+  }
+  return fremd.size ? liste.filter((s) => !(s && s.einsatz && fremd.has(s.einsatz.weekTag + "|" + s.einsatz.id))) : liste;
+}
+
 /** Ses Schichten du jour de `jetzt` (celles qui y COMMENCENT). */
 function tagesSchichten(data, name, maId, jetzt) {
   const week = aktuelleWoche(data, jetzt);
