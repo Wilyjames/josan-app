@@ -50,7 +50,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
       idsRef.current = null;
       onFertig && onFertig();
       onClose && onClose();
-    } catch (err) { toast && toast(...tankFehlerMeldung(err)); }
+    } catch (err) { toast && toast(...tankFehlerMeldung(err, { uebersetzt: true })); }
     setBusy(false);
   };
   return (

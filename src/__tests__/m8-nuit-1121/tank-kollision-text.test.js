@@ -47,6 +47,12 @@ describe("NUIT 21.11 · Tank — le toast d'une Kollision ne montre plus la clé
       expect(M.tankFehlerMeldung(new Error(m), { gehaltenMoeglich: true }, () => zeile())).toEqual([m, "err"]);
     expect(M.tankFehlerMeldung(null, {}, () => [])).toEqual([undefined, "err"]);
   });
+  it("« Ohne Anfrage getankt » (uebersetzt) : une erreur qui n'est pas une Kollision passe par tt(), comme hier ; les autres portes non", () => {
+    const tt = (s) => "tt<" + s + ">";
+    expect(M.tankFehlerMeldung(new Error("Betrag angeben"), { uebersetzt: true }, () => [], tt)).toEqual(["tt<Betrag angeben>", "err"]);
+    expect(M.tankFehlerMeldung(new Error("Betrag angeben"), {}, () => [], tt)).toEqual(["Betrag angeben", "err"]);
+    expect(M.tankFehlerMeldung(kollision(), { uebersetzt: true }, () => [], tt)).toEqual([M.TANK_GEAENDERT_TEXT, "err"]);
+  });
 });
 
 describe("NUIT 21.11 · Tank — les cinq portes d'écriture du Mitarbeiter passent par la phrase", () => {
@@ -54,7 +60,7 @@ describe("NUIT 21.11 · Tank — les cinq portes d'écriture du Mitarbeiter pass
   const nach = (q, anker) => q.slice(q.indexOf(anker));
   const faenger = (q, anker) => /catch \(err\) \{[^\n]*/.exec(nach(q, anker))[0];
   it("TankNachtraeglich : « Ohne Anfrage getankt » (einreichen) et les trois gestes (korrigieren, zurückziehen, Beleg verloren)", () => {
-    expect(faenger(NACH, "await einreichen(")).toMatch(/tankFehlerMeldung\(err\)/);
+    expect(faenger(NACH, "await einreichen(")).toMatch(/tankFehlerMeldung\(err, \{ uebersetzt: true \}\)/);
     expect(faenger(NACH, "const tun = async")).toMatch(/tankFehlerMeldung\(err, \{ gehaltenMoeglich: verlust \}\)/);
     expect(NACH).toMatch(/repo\.belegVerlustMelden\([^\n]*, true\);/);
     expect(NACH).not.toMatch(/repo\.anfrage(Korrigieren|Zurueckziehen)\([^\n]*, true\);/);

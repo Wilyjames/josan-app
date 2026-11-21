@@ -9,7 +9,7 @@
 //     (grund « kollision », pas garée) → la phrase d'attente de la maison (WARTET_TEXT, toast neutre), comme le
 //     n°72 : le serveur la garde au retour du réseau. Les autres portes ne le promettent pas — au retour, le
 //     serveur peut refuser une saisie que la Disposition a déjà tranchée ;
-//   · toute autre erreur garde sa phrase, en toast d'erreur — exactement l'appel d'avant.
+//   · toute autre erreur garde sa phrase, en toast d'erreur — exactement l'appel d'avant (`uebersetzt` : la porte qui passait son message par tt() le fait toujours).
 //  LECTURE SEULE de la file (ausstehendeSchreibungen) : aucun chemin d'écriture ne change. Sans clé (texte seul).
 // ============================================================
 import { tt } from "../../i18n.js";
@@ -29,8 +29,8 @@ function gehalten(schlange) {
 }
 
 /** Les arguments du toast après un refus d'une porte Tank du Mitarbeiter. */
-export function tankFehlerMeldung(err, { gehaltenMoeglich = false } = {}, schlange = ausstehendeSchreibungen) {
-  if (!istKollision(err)) return [err ? err.message : undefined, "err"];
+export function tankFehlerMeldung(err, { gehaltenMoeglich = false, uebersetzt = false } = {}, schlange = ausstehendeSchreibungen, uebersetzen = tt) {
+  if (!istKollision(err)) return [uebersetzt ? uebersetzen(err ? err.message : undefined) : (err ? err.message : undefined), "err"];
   if (gehaltenMoeglich && gehalten(schlange)) return [tt(WARTET_TEXT)];
   return [tt(TANK_GEAENDERT_TEXT), "err"];
 }
