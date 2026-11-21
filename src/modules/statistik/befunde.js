@@ -47,7 +47,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js"; import { schalterAn } from "../../data/backendFlag.js";   // P35 (train 41) : interrupteur statistik.befund_nach_abschluss
 import { koordinationRepository } from "../koordination/repository.js";
 import { befundFehler, aufgabeAusBefund, ursacheArt, abschlussBild } from "./wirtschaft.js";
-import { STATISTIK_ALARM_EMPFAENGER } from "./entscheidungen.js";
+import { STATISTIK_ALARM_EMPFAENGER } from "./entscheidungen.js"; import { befundGlockeZiel } from "./befundGlockeZiel.js";   // M8 nuit 21.11 · n°183 : la cible suit le menu du porteur (aucun droit changé)
 
 export const BEFUND_KEY = "state:statistik_befunde";
 
@@ -159,7 +159,7 @@ const _befunde = {
       text: `${b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese"} — `
         + (b.betrag == null ? "Betrag unbekannt" : glockeOhneBetrag() ? "Betrag im Befund" : euro(b.betrag))
         + ` · Frist ${fristDe(b.frist)} · Nachweis: ${b.nachweis}`,
-      ziel: { view: "defizit", baustelle: b.baustelle } });
+      ziel: befundGlockeZiel(b.besitzerRolle, b.baustelle) });
     return b;
   },
 
@@ -183,7 +183,7 @@ const _befunde = {
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",
       titel: `Befund zurückgenommen: ${b.titel}`,
       text: `${b.baustelle} — ${clean(grund)}`,
-      ziel: { view: "defizit", baustelle: b.baustelle } });
+      ziel: befundGlockeZiel(b.besitzerRolle, b.baustelle) });
     return neu;
   },
 
@@ -223,7 +223,7 @@ const _befunde = {
       await melde({ an: "dispo:" + an, typ: "statistik_befund", prioritaet: "info",
         titel: `Befund abgeschlossen: ${b.titel}`,
         text: `${b.baustelle} — ${bild.satz}`,
-        ziel: { view: "defizit", baustelle: b.baustelle } });
+        ziel: befundGlockeZiel(an, b.baustelle) });
     }
     return neu;
   },
@@ -250,7 +250,7 @@ const _befunde = {
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",
       titel: `Befund wieder offen: ${b.titel}`,
       text: `${b.baustelle} — ${clean(grund)}`,
-      ziel: { view: "defizit", baustelle: b.baustelle } });
+      ziel: befundGlockeZiel(b.besitzerRolle, b.baustelle) });
     return neu;
   },
 
@@ -297,7 +297,7 @@ const _befunde = {
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "wichtig",
       titel: `Aufgabe: ${b.titel}`,
       text: `${b.baustelle} — Frist ${fristDe(b.frist)} · Nachweis: ${b.nachweis}`,
-      ziel: { view: "defizit", baustelle: b.baustelle } });
+      ziel: befundGlockeZiel(b.besitzerRolle, b.baustelle) });
     return neu;
   },
 
@@ -324,7 +324,7 @@ const _befunde = {
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",
       titel: `Aufgabe getrennt: ${b.titel}`,
       text: `${b.baustelle} — ${clean(grund)}`,
-      ziel: { view: "defizit", baustelle: b.baustelle } });
+      ziel: befundGlockeZiel(b.besitzerRolle, b.baustelle) });
     return neu;
   },
 };
