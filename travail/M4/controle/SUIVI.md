@@ -4564,3 +4564,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Compte de M8 (controle-prod) : 0 OUBLIÉE, le reste hors prod est planifié. DECISIONS du jour : 2 hotfix (Sakra-Kanal : en prod ; Schreibrechte : v8g).
   - Build de référence v8g 50f0 : index-B7WvZzwb.js 114b47e2b543, 139 assets.
 - 22:48Z · **v8f4 CLOSE des trois côtés.** M3 uxw6 et k0g2 : (b) VERT sur 816b, n°256 absent, v8f4 fermée côté paie, **OUI M3 n°439 e1798eee0d**. M8 500i (controle-prod 816b) : 242 en prod, 19 hors prod ; 1 « OUBLIÉE » = l'alignement n°148 f47619c97d, déjà dans v8g (étage 2) ; 6 branches originales remplacées par leur variante v8f4 en prod, à excepter (OUI M3). Rien n'est oublié : tout ce qui est hors prod est dans v8g ou planifié.
+- 22:57Z · **Bancs CTRL v8g : verts.**
+  - n°439 e1798eee0d : 259 fichiers, 4794 ✓. 1 rouge, kollision-0311/lies-zeile (charge : 14/14 vert seul, sur adf5 comme sur e179).
+  - Pile 50f0e2833b : 296 fichiers, 5109 ✓. 1 fichier en échec de chargement, schreibmatrix-dispomsgs (ENOENT sur une migration) : 5/5 vert seul sur 816b et sur 50f0.
+  - **Écart CTRL (procédure)** : ce dernier échec vient de moi. J'ai changé le checkout de wt-h5 (pour rejouer kollision) pendant que le banc de 50f0 tournait dans ce même worktree. Règle : **un worktree par run, jamais de checkout dans un worktree occupé.**
+  - **n°439 et l'étage n°148 : CONFORMES pour v8g.** J'attends LAUF-4 et la suite complète (M6) pour le verdict de pose.
