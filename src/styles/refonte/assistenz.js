@@ -252,7 +252,7 @@ ${ASSI} .ja-btn{${GHOST};min-height:34px}
 ${ASSI} .ja-btn:hover:not(:disabled){background:var(--rfa-papier)}
 ${ASSI} .ja-btn-stark{${PRIM}}
 ${ASSI} .ja-btn-stark:hover:not(:disabled){background:var(--rfa-gold-hoch)}
-${ASSI} .ja-eingabe{gap:10px;margin:0 -24px;padding:14px 20px;border-top:1px solid var(--rfa-weich);background:var(--rfa-karte)}
+${ASSI} .ja-eingabe{gap:10px;margin:0 -24px;padding:14px calc(56px + var(--sp-4)) 14px 20px;border-top:1px solid var(--rfa-weich);background:var(--rfa-karte)} /* M8 21.11 : la réserve du bouton flottant Josan (GF-15, styles.js l. 19229) était annulée ici — « Fragen » passait dessous ; sous 620 px la règle du bas reprend la main */
 ${ASSI} .ja-inp{min-height:44px;padding:0 16px;border:1px solid var(--rfa-feld);border-radius:12px;background:var(--rfa-papier);color:var(--rfa-tinte);font-size:14px}
 ${ASSI} .ja-inp:hover:not(:disabled):not(:focus){border-color:var(--rfa-leise)}
 ${ASSI} .ja-eingabe .ja-btn{min-height:44px;font-size:14px}
