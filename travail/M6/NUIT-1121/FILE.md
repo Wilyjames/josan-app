@@ -3,7 +3,7 @@
 | # | lot | tête | genre | état |
 |---|---|---|---|---|
 | 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | app + migration 191000 | EN PROD 00:29:01Z (Ccg612Db) ; +5 en cours ; clé AUS |
-| 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) | migration 20261120233000 | suite entière en cours (M6 1-2, ASM 3-4, Proj 5-6, CTRL 7-8) |
+| 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) — EN PROD 01:36:12Z, registre 01:40:19Z | migration 20261120233000 | suite entière en cours (M6 1-2, ASM 3-4, Proj 5-6, CTRL 7-8) |
 | 3 | 2 clés ob01 (konto_verwaist, miete_ende_projekt) | — (prod read_from) | interrupteurs | EN PROD 00:49:00Z, carte 1021 abe497730558 ; lesefehler RETIRÉE (inerte) |
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @1b19f6b458 (pas prête) | app, PAIE (M3 pz6c/aqdm) | R1-R3 + clé bestaetigung:plan_tor_1121 AUS demandés ; R4 à M3 ; SEUL |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | client + migration 20261121000100 | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
@@ -44,6 +44,7 @@
 | 22b | maheute-homonym (tête finale) | m8/nuit-maheute-homonym-1121 @59776a94bc (arbre f545d11ff150) | voir n°22 | R9 PASS, LAUF 4 à 0 ; SEUL |
 | 40 | anforderung-karte-bleibt | m8/nuit-anforderung-karte-bleibt-1121 @9768f54608 (arbre 55461d96899e) | app (ma-profil), clé ma:anforderung_karte_bis_dokument_1121 AUS (après n°29) | LAUF 4 à 0 ; train N2 |
 | 41 | team-direkt-klartext | m8/nuit-team-direkt-klartext-1121 @580d0bae9c (arbre 1c0d296ec99e) | app (TeamMaB1.jsx 1+/1−), derrière fehler:klartext_breit | LAUF 4 à 0 ; train N2 |
+| 42 | uk-glocken-datum-dispo | m8/nuit-uk-glocken-datum-dispo-1121 @02499d69f9 (arbre 904d3c146895) | app (unterkunft, statistik : dates de cloches) | sans clé ; 0 uk-nachfass en prod ; train N2 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
