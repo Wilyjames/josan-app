@@ -3686,3 +3686,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 08:43Z · REVUE HN6 7734e516b0 (1re passe sous-agent, défaut vérifié par CTRL) : 21 fusions pures, tête = générés, 10 lots de code CONFORMES. DÉFAUT DU TRAIN : storage-miroir-mesure-matrice (venu de HN3) rouge 6/29 après buero-fehlertext 2aea02ab51 (texte « Nicht gespeichert » figé, l.312-320) → remède : mettre à jour les textes de la matrice. Remarques : checkin rouge = module absent ; uk raeumeBettDoppelt avalé (accepté). HN6 NON en l'état ; refonte sur 0d7d3389d3.
 
 - 08:46Z · HN5 tête 726322de76 (arbre 8be82d912c63) = 0d7d + WORTLAUT docs 2+/2− : OUI. Build DEtoqbm8 valable ; lecteurs WORTLAUT rejoués (verts ; n486 ⑨ = env CTRL) ; les tranches faites sur 0d7d valent pour 726322. G1b posé à 08:45:01Z, carte annoncée = G1b CTRL ; cmp au +5.
+
+- 08:57Z · Tranche 4 CTRL sur 0d7d3389d3 (vaut pour 726322de76) : VERTE. Rouges : modelle (bruit), sc1, t18, tutorial (verts seuls, charge), register-v5 browser (hérité). Sautés nommés par json : v3f-lohn-server (DA, référence). NOTE-CTRL-4-0d7d.md.
