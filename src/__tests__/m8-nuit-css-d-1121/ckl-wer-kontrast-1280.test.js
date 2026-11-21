@@ -42,10 +42,14 @@ async function trace(dunkel) {
   await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
   await page.evaluate(() => document.querySelector("[data-anker='menue-eintrag-postfach']").click());
   const punkt = page.locator("[aria-label='Nicht geprüft · A.1.1']").first();
-  for (let i = 0; i < 3 && !(await punkt.isVisible().catch(() => false)); i++) {   // la fenêtre se monte parfois après le 1er clic
-    await page.locator("button").filter({ hasText: /^\s*Checkliste\s*$/ }).first().click({ timeout: 60000 });
-    await punkt.waitFor({ state: "visible", timeout: 20000 }).catch(() => {});
+  const knopf = page.locator("[data-anker='bau-postfach.checkliste']").first();
+  await knopf.waitFor({ state: "visible", timeout: 120000 });
+  for (let versuch = 0; versuch < 8; versuch++) {   // sous charge, la vue ou la liste se montent tard : on reclique seulement si aucune fenêtre n'est ouverte
+    if (!(await page.locator(".phc-voile").count())) await knopf.click({ timeout: 30000 }).catch(() => {});
+    if (await punkt.waitFor({ state: "attached", timeout: 20000 }).then(() => true, () => false)) break;
   }
+  await punkt.waitFor({ state: "attached", timeout: 30000 });
+  await punkt.scrollIntoViewIfNeeded({ timeout: 60000 });
   await punkt.click({ timeout: 60000 });   // monde local du banc, jeté à la fin
   await page.waitForSelector(".ckl-ok-wer", { timeout: 60000 });
   await page.waitForTimeout(400);
