@@ -20,3 +20,7 @@ Lecture :
 
 VERDICT M6 : PASS au sens C4/C9 (clé inerte sans donnée : 0 marque, 0 débordement, 0 erreur, AUS = prod). Preuve AVEC marque : non faite (pas de donnée « bestätigt puis remplacé » dans ces Kästen).
 Captures : /tmp/claude-0/-home-user-josan-app/2e98bbe7-def5-599f-a6c2-f5f188e5ee30/scratchpad/r9-ersetzt/shots (scratchpad M6, non poussées).
+
+ADDENDUM 14:22Z (demande CTRL) : version 346 de plan:week:23.11-29.11.26 — l'historique de app_state n'est PAS gardé au staging (pas de table d'historique ou de versions pour app_state ; seules des tables d'audit ponctuelles). L'écart exact de l'écriture de 14:11:22Z (v347) n'est donc pas mesurable après coup. Hypothèse CTRL retenue : la puce « Mo » allumée par kastenAuf, ce qui explique aussi l'écart de caractères AN/AUS à 390 (pas la clé).
+Verdict CTRL 14:2xZ : PASS accepté au sens C4/C9 (clé d'affichage seul).
+Règle pour les R9 suivants : aucun outil qui clique un contrôle d'écriture hors protocole ; écriture non voulue → STOP et CTRL.
