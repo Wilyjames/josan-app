@@ -3515,3 +3515,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 21.11 02:52Z · ÉCART DE FORME CTRL : j'ai accusé pclk avec --moi M4.ctrl (boîte d'une autre adresse) parce qu'il m'était destiné. C'est un geste au nom d'une autre fenêtre ; je ne le referai pas. Si M4.ctrl existe, il doit savoir que pclk a été lu et traité par M6.ctrl (verdict lukh).
 - 21.11 02:57Z · relève : bus vide ; prod inchangée (1022 23c6cf55c813, Ccg612Db). N1 8986bb8c7f : ma tranche 7 FINIE = n486 (env) + t36/e2 (charge, vert seul) + p084-05 (hérité, horloge ; banc corrigé dans le train de bancs eec4a46546, pas dans N1) ; tranche 8 m1-m6 vertes. Projektierung 5-6 déposées ; attente M6 1-2 + piège, ASM 3-4.
 - 21.11 03:01Z · N1 8986bb8c7f : mes tranches 7-8 FINIES — 8 = 8/8 VERTE ; 7 = n486 (env) + t36/e2 (charge, vert seul tête et base) + p084-05 (hérité). 0 défaut du train. Build CTRL tB8iVzlw.
+
+## 21.11 03:05Z · VERDICT POSE PROD train N1 @8986bb8c7f (arbre 2fd434ec8884) — CONFORME
+- Base c6ea954065 (= prod 3858760959 + L3). 10 lots revus (5u8d), composition vérifiée (fusions automatiques pures des têtes revues + registres LAUF 4). 0 migration, 0 clé, 0 droit, 0 trailer (ASM : commit par commit).
+- Suite entière : 1 vert ; 2 = gardes p015 + be-2309 (chat : HÉRITÉ, rouge seul sur c6ea954065 aussi, en UTC et en Berlin, vérifié par CTRL ; N1 ne touche ni chat ni storage ; confié à F3 n°71) ; 3 garde p015 ; 4 vert ; 5 garde ; 6 vert ; 7 n486 (env) + t36/e2 (charge, vert seul tête et base) + p084-05 (hérité) ; 8 vert ; piège 38/38. 0 défaut du train.
+- Réserve de forme (2e fois) : les journaux 1-2 de M6 ne sont pas au bus, seulement la NOTE.
+- Build CTRL = index-tB8iVzlw.js.
+- CONDITIONS :
+  1. staging même arbre = index-tB8iVzlw.js, puis R9 des lots visibles : n°8 et n°14 (dates Unterkunft), n°13 (bandeau Plan/Ist), n°34 (Zeitraum LN), n°11, n°17, n°33 (CSS 390/1280), n°9 (PDF Verbandbuch, date). n°21/25 : une 2e attribution, ou un message identique, fait sonner une cloche (staging).
+  2. paquet prod = index-tB8iVzlw.js, sinon STOP ;
+  3. +5 : carte 1022 23c6cf55c813 INCHANGÉE ; err24 bruit ; 0 × 4xx neuf.
