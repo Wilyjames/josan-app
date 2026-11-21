@@ -335,3 +335,81 @@ export function entzogeneSchichten({ week, conf2, name, maId = null, heute = new
 export function entzugZeile(x, tt = id) {
   return `${tt(SCHUTZ_TEXT.zeileVor)} ${tt(x.tagWort)} ${x.datumKurz} ${tt(SCHUTZ_TEXT.zeileNach)}`.replace(/\s+/g, " ").trim();
 }
+
+// ------------------------------------------------------------
+//  21.11.2026 (M8, décision M6 56dn) · planung:ersetzt_hinweis_1121, STANDARD AUS —
+//  « Zuvor bestätigt von <Name> » sur la case où Y a remplacé X, qui avait confirmé.
+//  Source : conf2 SEUL (déjà chez PlanEdit). Affichage seul : aucune écriture, aucune requête,
+//  aucune clé conf2 changée. Fiche : docs/schalter/planung-ersetzt-hinweis-1121.md
+// ------------------------------------------------------------
+export const ERSETZT_HINWEIS_SCHALTER = "planung:ersetzt_hinweis_1121";
+export const ERSETZT_TEXT = "Zuvor bestätigt von";
+
+let ersetztForciert = null;
+/** Vrai seulement si la clé vaut « an » (ou si un banc l'a forcée). */
+export function ersetztHinweisAn() {
+  if (ersetztForciert !== null) return ersetztForciert;
+  try { return schalterAn(ERSETZT_HINWEIS_SCHALTER) === true; } catch { return false; }
+}
+/** Banc seulement : `true`/`false` force la clé, `null` rend la main à la carte. */
+export function ersetztHinweisSetzen(an) { ersetztForciert = an == null ? null : !!an; }
+
+// conf2 est remplacé, jamais modifié sur place (useBestaetigung) : un index par objet lu, par semaine.
+const bestaetigtIndex = new WeakMap();
+/** sKey → [{ wer (suffixe de la clé de semaine : maId ou nom en minuscules), snap }] des « bestaetigt » à empreinte. */
+function bestaetigteJeSchicht(conf2, weekTag) {
+  let jeWoche = bestaetigtIndex.get(conf2);
+  if (!jeWoche) { jeWoche = new Map(); bestaetigtIndex.set(conf2, jeWoche); }
+  let idx = jeWoche.get(weekTag);
+  if (idx) return idx;
+  idx = new Map();
+  const praefix = `${weekTag}_`;
+  for (const wk of Object.keys(conf2)) {
+    if (!wk.startsWith(praefix)) continue;
+    const sch = conf2[wk] && conf2[wk].schichten;
+    if (!sch || typeof sch !== "object") continue;
+    for (const sk of Object.keys(sch)) {
+      const e = sch[sk];
+      if (!e || e.st !== "bestaetigt" || !e.snap) continue;
+      if (!idx.has(sk)) idx.set(sk, []);
+      idx.get(sk).push({ wer: wk.slice(praefix.length), snap: e.snap });
+    }
+  }
+  jeWoche.set(weekTag, idx);
+  return idx;
+}
+
+/** La case (bi, d, pi) est tenue par Y ; une AUTRE personne X a une entrée « bestaetigt » sous la même sKey de la
+ *  semaine, dont l'empreinte (jour + Baustelle) est celle de la case. Rend { name, maId } de X, ou null :
+ *  case vide, Y a confirmé, X tient encore ce jour dans le Kasten (revenu), X introuvable dans les Stammdaten,
+ *  ou plusieurs X (ambigu). Pur. */
+export function zuvorBestaetigtVon({ conf2, week, bi, d, pi, mitarbeiter = [] }) {
+  if (!conf2 || typeof conf2 !== "object" || !week || !week.tag) return null;
+  const b = week.blocks && week.blocks[bi];
+  const Y = zellPerson(b && b.pers && b.pers[pi] && b.pers[pi].perDay && b.pers[pi].perDay[d]);
+  if (!Y.name) return null;
+  const sk = `b${bi}:t${d}:p${pi}`;
+  const funde = bestaetigteJeSchicht(conf2, week.tag).get(sk);
+  if (!funde || !funde.length) return null;
+  const eY = eintragDerSchicht(conf2, week.tag, Y, bi, d, pi);
+  if (eY && eY.st === "bestaetigt") return null;
+  const dd = dayDate(week.monday, d);
+  const datum = dd ? isoDay(dd) : "";
+  const baustelle = clean(b.titles && b.titles[d]);
+  if (!datum || !baustelle) return null;
+  const eigene = new Set(personSchluessel(conf2, week.tag, Y.name, Y.maId));
+  const liste = Array.isArray(mitarbeiter) ? mitarbeiter : [];
+  const wer = new Map();
+  for (const f of funde) {
+    if (eigene.has(`${week.tag}_${f.wer}`)) continue;
+    if (clean(f.snap.d) !== datum || !gleicherName(f.snap.b, baustelle)) continue;
+    const m = liste.find((x) => x && clean(x.id) === f.wer) || liste.find((x) => x && namensSchluessel(x.name) === namensSchluessel(f.wer));
+    if (!m || !clean(m.name)) return null;                       // un ancien confirmé qu'on ne sait pas nommer : rien
+    wer.set(clean(m.id) || namensSchluessel(m.name), { name: clean(m.name), maId: clean(m.id) });
+  }
+  if (wer.size !== 1) return null;
+  const X = [...wer.values()][0];
+  if (istPerson({ gemeldet: Y.name, maId: Y.maId }, X.name, X.maId)) return null;
+  if (((b && b.pers) || []).some((r) => istPerson(r && r.perDay && r.perDay[d], X.name, X.maId))) return null;
+  return X;
+}
