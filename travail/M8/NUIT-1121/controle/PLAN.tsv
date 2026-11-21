@@ -168,3 +168,9 @@ LOT report remède n°15 sur uk n°212 c4b129b563 (material)	m8/nuit-retrait-att
 LOT n°146 chat bearbeitung glocke (ma, RENDU 3dee10fd4c)	m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c
 LOT n°106 dispoteam glocke hintergrund (ma, RENDU 8da813a193)	m8/nuit-dispoteam-glocke-hintergrund-1121 @8da813a193
 MESURE anciens PLUS TARD 2e moitié (ma)	anciens/MESURE-E2.tsv
+HN6+7 910f842c21 EN PROD 12:25:44Z (M6 zlgw), +5 vert 12:31Z ; cmp paie M3 CONFORME (v5xx)	m8/nuit-hotfix-n67-1121
+OUTIL cmp-paie-nov.mjs lecture seule (lohn, M6 v71p, OUI M3 ol5c)	m8/nuit-cmp-paie-outil-1121
+LOT n°188 D bis clé neuve AUS (css-mobile)	m8/nuit-fg-handfahrten-glocken-1121 @a7676db9de
+LOT n°241 qm-freigabe-sperre (planung, clé AUS)	m8/nuit-qm-freigabe-sperre-1121 @c0b9c5d51b
+MESURE-E2 rendue (ma) : 2 absorbés, 8 rouges, 2 inexécutables	anciens/MESURE-E2.tsv @00a7ea5335
+DÉCISION E2 rouges 70, 78/79, 81 (css-mobile, préparation)	anciens/DECISION-E2-a.md
