@@ -1,0 +1,32 @@
+# M8.lnw — circuits Disposition ↔ travailleurs (nuit 1121)
+
+Base lue : `5e218490a6`. Preuves par lecture du code et bancs locaux (la lecture SQL prod/staging a été refusée par le garde-fou, voir BLOQUE au bus).
+
+## Tableau
+
+| Module | Circuit | État |
+|---|---|---|
+| ln | Réclamation « 📨 LN anfordern » (Disposition → Sakra/équipe → dépôt → clôture) | **défaut → lot `m8/nuit-lnw-anfrage-1121`** |
+| ln | Dépôt du Mitarbeiter (`SakraLnBereich` → `lnRepository.einreichen`) → cloche LN-Management | vérifié sain (double dépôt, pièce déjà acceptée, motif au retrait) ; 2 remarques d'écran → voir « écran LN du Mitarbeiter » |
+| ln | Écran LN du Mitarbeiter : dates ISO affichées, toast hors ligne | défaut d'écran → lot à venir |
+| ln | Prüfung : akzeptieren / ablehnen / zurücknehmen / entkoppeln (droits `ln`, mois clos, deux onglets) | vérifié sain pour l'état ; cloches du refus jamais éteintes → lot à venir |
+| ln | Unterschrift (zur Unterschrift, Fehlende Unterschrift anfordern, retour signé) | vérifié sain (lecture ; rappels et retrait côté serveur, E6) |
+| ln | « Erledigen » de la bande sur `ln_korrektur_angefordert` | non corrigé (connu depuis rev-ln-1111 : table `ENTSCHEIDUNG_REITER` de lib, câblage App.jsx) |
+| anforderungen | Anforderung Dispo → « Für dich » → réponse → panneau Dispo | lu ; texte « Checkliste : mindestens ein Punkt » (espace avant le deux-points) → lot texte à venir |
+| bautagebuch | Saisie du Sakra (hors ligne, rejeu, refus) → Einsatzleitung → Freigabe client | lu ; brouillon refusé non rendu au formulaire → à prouver |
+| ma-einreichen | Feuille « Anträge & Belege » → formulaires → Disposition | lu (Krank/Urlaub : constat seulement, M3) |
+| dokumentation | LN-Buch (demandes, Klärungen, Quoten) | touché par le lot anfrage (demande servie dite « ohne Antwort ») |
+| abschluss | Monatsabschluss ↔ LN | pas encore lu |
+| dateien | Baustellen-Postfach, Ablage | pas encore lu |
+| verlauf | Journal des gestes LN | lu : libellés tenus complets par le banc `aktionen-balayage` |
+| papierkorb | Corbeille (LN, LN-Anfragen) | lu côté client ; règles au serveur, non rejouées |
+| rueckgaengig | « Rückgängig » sur le toast | pas encore lu |
+
+## LNW en 4 temps (réclamation)
+
+1. **Disposition** — `LnManagementView.jsx:949` et `:972`, bouton « 📨 LN anfordern » / « Erneut erinnern » → `hooks.js` `lnAnfordern` → `lnAnfrageRepository.anfordern` (`anfrageRepository.js`). Droit `ln_anforderung` (`roles.js:1213` : master, chefin, lnb, teamleiter). Double tap : garde `anfordernEinmal.js` + clef du geste.
+2. **Travailleur** — cloche `ln-anfrage:<id>:<ma>` « Leistungsnachweis angefordert » / « Leistungsnachweis — Erinnerung » (kritisch dès la 1re relance), texte « … — bitte den Leistungsnachweis hochladen. » ; carte « Leistungsnachweis angefordert · offen » dans Anträge (`App.jsx:21531`, lue par `fuerMitarbeiter`).
+3. **Réponse** — `SakraLnBereich.jsx` « 📤 Leistungsnachweis hochladen » → `useSakraLn.einreichen` → `lnRepository.einreichen` (PDF seulement, pièce dédoublonnée, refus si déjà accepté).
+4. **Retour** — cloche `ln-eingereicht:<key>` à `dispo:lnb` (« Leistungsnachweis eingereicht » / « … korrigiert — n. Prüfung »), ligne « zu prüfen » dans le LN-Management.
+
+**Rupture trouvée** : au temps 3 rien ne referme la réclamation (seuls les deux dépôts faits PAR la Disposition appellent `erledigen`), et `erledigen` ne retirait pas la cloche.
