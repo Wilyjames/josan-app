@@ -18,3 +18,5 @@ Le détail écran par écran est dans ECRANS.md (même dossier). Ici : module �
 | Autres profils (Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Lohnbuchhaltung, Verwaltung, LN-Management, Statistiker) | état de base, clair | vérifié sain |
 | Feuille de la Schicht (Mitarbeiter, Plan) | 390 px | Treffpunkt lisible en entier (n°185) ; tuiles SAP-NR. / SHARE-ID coupées → lot css-m-schicht-kacheln 836f37729d (RENDU, relève 3) |
 | Kraftstoff Leitstand, soldes (n°161) | 390 px | cibles à 44 px, vérifié sain ; infobulle de la puce : décision M6 |
+| LNW › Rechnungen, « Einsatzzeitraum lt. Rechnung » (candidat css-desktop) | 390 px, sombre | MESURÉ sur N2 : 2,5:1 en sombre → lot css-sombre-ln-rechnung 9c4c7bee03 (RENDU, relève 3) |
+| Kraftstoff Leitstand, infobulle de la puce (LeitstandBelege.jsx l. 571) | 390 px | NON TOUCHÉ : décision de M6 attendue (pas du CSS) |
