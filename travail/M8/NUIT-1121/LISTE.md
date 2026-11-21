@@ -21,7 +21,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 |---|---|---|---|
 | p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | M8 | RENDU à M6 00:02Z (banc seul) |
 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @4bd82a5c31 | M8.personal | RENDU à M6 00:16Z (lot d'app ; complément hors ligne demandé) |
-| material-nichterhalten | m8/nuit-material-nichterhalten-1121 @e467cc4555 | M8.material | RENDU à M6 00:18Z (lot d'app, App.jsx 2+/2−) |
+| material-nichterhalten | m8/nuit-material-nichterhalten-1121 @cfdd8b6eb4 (2e tête) | M8.material | RENDU à M6 00:18Z, 2e tête 00:29Z (lot d'app, App.jsx 2+/2−) |
 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | M8.projektierung | RENDU à M6 00:18Z (lot d'app) |
 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @946fa8cfe2 | M8.fuhrpark | RENDU à M6 00:24Z (client + migration 20261121000100 en fichier) |
 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | M8.material | RENDU à M6 00:24Z (lot d'app, jour UTC → Berlin) |
@@ -36,6 +36,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 |---|---|---|---|
 | src/legacy/App.jsx | 19638–19639 (2+/2−) | M8.material | m8/nuit-material-nichterhalten-1121 |
 | src/legacy/App.jsx | 20169 (1+/1−) | M8.projektierung | m8/nuit-uk-datum-reste-1121 |
+| src/legacy/App.jsx | 11774 (1+/1−) | M8.css-desktop | m8/nuit-css-d-plan-ist-gold-1121 |
 
 ## Demandes de M6 en cours (00:11Z)
 | demande | agent | état |
