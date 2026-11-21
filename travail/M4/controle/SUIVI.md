@@ -3825,3 +3825,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Banc : 14/28 rouges sur 37dc98cada, vert sur la tête.
   - 341 fichiers fuelreq/kraftstoff/tank/gate-sweep/echtzeit : 2807/2807.
   - Empilage : n°189 et n°190 touchent tous deux TankNachtraeglich.jsx. À la pile, il faudra un merge-tree pur et étage = lot ; sinon, rebase de l'un sur l'autre.
+
+- 12:19Z · **HN6+7 staging : NON PROD (écart de bundle).**
+  - Le staging (déployé par M6 à 11:57Z depuis wt-skript @910f842c21) sert index-BsUQu3s- avec vendor-Dl7oRmOv.
+  - Le build CTRL de 910f842c21 donne index-pqi4xmG5 avec vendor-CVNVJgeO. Le même outillage sur 726322 redonne exactement DEtoqbm8, le bundle HN5 servi : l'environnement CTRL est donc stable (node_modules → wt-zbf).
+  - Comparaison chunk par chunk : index, App et geteilt ont la même taille et ne diffèrent que par les noms de chunks cités. vendor diffère réellement (973705 contre 973654 octets, modules pdf contre xlsx répartis autrement).
+  - Ce n'est ni une affaire d'adresses ni de VITE_* : les dépendances de wt-skript ont dérivé.
+  - Demande à M6 : comparer node_modules avec wt-zbf, rebuild → pqi4xmG5, refaire le staging, puis cmp et R9 CTRL avant le GO.
+- 12:19Z · PILE B5 5a0c40f5c7 (migrations 31fc42679c + n°97+98 9cb2c1337e) : fusion PURE, étage = lot (f6ebd923e4d1). Elle reste suspendue au refonte v8 (gate-sweep n°160/142, n°190, vw17, CONF2-1(b) f29).
