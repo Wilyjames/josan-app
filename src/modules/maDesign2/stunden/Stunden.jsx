@@ -11,18 +11,18 @@
 //  Was die Maquette zeigt und der Server nicht liefert, oder was einen neuen
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
 import { useBreit } from "../breit.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
 import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
-import { gleicherName, fmtH } from "../../../lib/format.js";
+import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { gemeldeteZeit } from "./gemeldet.js";
 import { sGet } from "../../../lib/storage.js";
-import { maByName, PAUSENREGEL, konstatOffen } from "../../../lib/lohn.js";
+import { PAUSENREGEL, konstatOffen } from "../../../lib/lohn.js";   // n°38 : maByName passe par stundenFiche (aide locale du composant)
 import { funktionKurz } from "../../../lib/funktionen.js";
 import { urlaubAnspruchStandardFest, urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11, verwaltung:urlaub_saisie_fest) : AUS = urlaubsAnspruchStandard (prod)
 import { spiegelFuer } from "../../zeitbefund/spiegel.js";
@@ -151,7 +151,7 @@ function WeekChart({ ws, sollMin }) {
 export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false, onMeldung = null }) {
   mq2StilEinsetzen();
   const breit = useBreit();
-  const sd = data.stammdaten || {};
+  const sd = data.stammdaten || {}; const maId = useMemo(() => stundenSitzungMaId(name), [name]); const maByName = (s, n) => stundenFiche(s, n, maId);   // n°38 : la fiche de l'identifiant sous ma:stunden_nach_fiche_1121 ; AUS = maByName de lib/lohn.js, mot pour mot
   const vwMa = useVerwaltung();
   const [antraegeU, setAntraegeU] = useState([]);
   const [bueroU, setBueroU] = useState([]);
@@ -176,10 +176,10 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const [jetztMin] = useState(() => Math.floor(Date.now() / 60000));
   // Geleistet / Konto : nur was zählt (BestaetigungsTor). Geplant : die geplante Schicht der Prod (`geplanteSchicht` :
   // zählt ODER wartet auf Antwort) — wie der Plan (« 5 Einsätze · 40:00 h ») ; eine vergangene unbestätigte zählt nie.
-  const all = useMemo(() => allEinsaetze(data).filter((e) => gleicherName(e.name, name))
+  const all = useMemo(() => allEinsaetze(data).filter((e) => stundenSchichtGehoert(e, name, maId))   /* n°38 : AUS = gleicherName(e.name, name), mot pour mot */
     .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
     .filter((e) => e.date && (e.wirk.zaehlt || (geplanteSchicht(e) && !istGeleistet(e, new Date(jetztMin * 60000)))))
-    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e), konstat: konstatWartet(befund, e) } })), [data, name, befund, jetztMin]);
+    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e), konstat: konstatWartet(befund, e) } })), [data, name, befund, jetztMin, maId]);
   const teil = useMemo(() => maStundenTeilen(all, new Date(jetztMin * 60000)), [all, jetztMin]);
   const zr = teil.zeitraum;
   const heute = isoDay(new Date(jetztMin * 60000));
