@@ -29,21 +29,28 @@ export function kollisionGehaltenAn() {
   try { return schalterAn(KOLLISION_GEHALTEN_SCHALTER) === true; } catch { return false; }
 }
 
-/** La réponse `status` à la Schicht `e` de la semaine `week`, que la porte vient de refuser par `err`,
- *  est-elle GARDÉE dans la file ? Vrai seulement si : l'erreur est une Kollision ; la saisie de state:conf2
- *  est en file avec le grund « kollision », sans attendre une décision (pas garée) ; et elle PORTE cette
- *  réponse (la ligne de la personne, la Schicht, le statut). Tout doute vaut faux. */
-export function antwortGehalten(err, week, e, status) {
-  if (!err || err.kollision !== true || !week || !week.tag || !e || !status) return false;
+/** La Schicht GARDÉE dans la file pour la réponse `status` de la personne (`name`, `maId`) à `schichtKey`, semaine
+ *  `tag`, que la porte vient de refuser par `err` — ou null. Rendue seulement si : l'erreur est une Kollision ; la
+ *  saisie de state:conf2 est en file avec le grund « kollision », sans attendre une décision (pas garée) ; et elle
+ *  PORTE cette réponse (la ligne de la personne, la Schicht, le statut). Tout doute vaut null. */
+export function gehalteneSchicht(err, tag, name, maId, schichtKey, status) {
+  if (!err || err.kollision !== true || !tag || !schichtKey || !status) return null;
   try {
     const zeile = ausstehendeSchreibungen().find((x) => x && x.key === CONF2);
-    if (!zeile || zeile.grund !== "kollision" || zeile.wartetAufBestaetigung) return false;
+    if (!zeile || zeile.grund !== "kollision" || zeile.wartetAufBestaetigung) return null;
     const eintrag = ausstandEintrag(CONF2);
-    if (!eintrag || eintrag.grund !== "kollision" || typeof eintrag.json !== "string") return false;
-    const woche = eintragLesen(JSON.parse(eintrag.json), week.tag, e.name, e.maId || null);
-    const schicht = woche && woche.schichten && woche.schichten[sKey(e)];
-    return !!schicht && schicht.st === status;
-  } catch { return false; }
+    if (!eintrag || eintrag.grund !== "kollision" || typeof eintrag.json !== "string") return null;
+    const woche = eintragLesen(JSON.parse(eintrag.json), tag, name, maId || null);
+    const schicht = woche && woche.schichten && woche.schichten[schichtKey];
+    return schicht && schicht.st === status ? schicht : null;
+  } catch { return null; }
+}
+
+/** La réponse `status` à la Schicht `e` de la semaine `week`, que la porte vient de refuser par `err`,
+ *  est-elle GARDÉE dans la file ? Le juge est `gehalteneSchicht` (le même pour la cloche du n°96). */
+export function antwortGehalten(err, week, e, status) {
+  if (!week || !week.tag || !e) return false;
+  try { return !!gehalteneSchicht(err, week.tag, e.name, e.maId || null, sKey(e), status); } catch { return false; }
 }
 
 /** Les arguments du toast après un refus de la porte : la phrase d'attente (toast neutre) si la réponse est

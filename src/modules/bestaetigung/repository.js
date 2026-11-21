@@ -38,7 +38,7 @@ import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, s
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
-import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { ohneNetzMerken, ohneNetzVorher, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
+import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden } from "./gehalteneGlocke.js"; import { ohneNetzMerken, ohneNetzVorher, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
@@ -371,7 +371,7 @@ const _bestaetigungRepositoryRoh = {
         const zid = args.zuweisungId || await zuweisungIdFinden(args);
         return rpcAntwort({ ...args, zuweisungId: zid });
       })().catch((e) => console.error("[bestaetigung] RPC", e));
-    const vorTor = ohneNetzVorher(); const res = await kv.antwort(args); ohneNetzMerken("schicht", args, res && res.ts, vorTor);   // CONF2-1 (b) : partie en file hors ligne, la réponse est notée — elle repassera par la porte (conf2RejeuTor.js)
+    const vorTor = ohneNetzVorher(); const res = await kv.antwort(args).catch((e) => { gehalteneAntwortMelden(e, args, melde, schichtDatumText); throw e; }); ohneNetzMerken("schicht", args, res && res.ts, vorTor);   // CONF2-1 (b) : partie en file hors ligne, la réponse est notée — elle repassera par la porte (conf2RejeuTor.js)
     // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
     // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
     if (args && args.status)
