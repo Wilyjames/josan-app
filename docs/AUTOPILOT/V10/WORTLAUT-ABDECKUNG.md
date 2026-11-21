@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-21 09:44.
+Compile le 2026-11-21 21:41.
 
 ## Le compte
 
@@ -181,7 +181,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 14 | BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box : | Revier seul | R2 | 0 | — |
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | Revier seul | R2 | 0 | — |
 | 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | code | R2 | 24 | — |
-| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | code+dossier | R19 | 46 | R06 |
+| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | code+dossier | R19 | 48 | R06 |
 | 19 | CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant | code | R19 | 36 | — |
 | 20 | Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app : | code | R22 | 1 | — |
 | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | Revier seul | R22 | 0 | — |
