@@ -1,0 +1,2009 @@
+branche	date	etat	app	migrations	bancs	docs	fichiers_app
+m3/t44-konto-name-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m3/t44-mois-clos-message-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m3/t44-noms-3gd-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m3/t44-noms-demo-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/diag-fuhrpark-pdf-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/hf-geburtstag-selbst-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/lohn-ist-fehler-hinweis-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/lohn-tickets-a-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/lohn-tickets-a-sur-75a4-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/plan-eine-lesung-kopf-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/projektierung-grenzfaelle-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/t44-mq-profil-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/t45-gf-abteilung-3-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/t45-p60b-client-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/t45-sauvegarde-perf-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/t45-zone-import-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m6/ui-abgelehnt-grund-1119	2026-11-19	ABSORBEE	0	0	0	0	
+m5/t44-noms-3g-1116	2026-11-18	ABSORBEE	0	0	0	0	
+m6/ba09-e1-storno-1118	2026-11-18	ABSORBEE	0	0	0	0	
+m6/diag-hf2b-1116	2026-11-18	ABSORBEE	0	0	0	0	
+m6/kaskade-dialog-1b38	2026-11-18	ABSORBEE	0	0	0	0	
+m6/lohn-fakten-sammel-1129	2026-11-18	ABSORBEE	0	0	0	0	
+m6/lohn-klaerung-verworfen-garde-1118	2026-11-18	ABSORBEE	0	0	0	0	
+m6/lohn-m5-reserven-1117	2026-11-18	ABSORBEE	0	0	0	0	
+m6/lohn-monat-picker-1118	2026-11-18	ABSORBEE	0	0	0	0	
+m6/lohn-sakra-abrechnung-knapp-1118	2026-11-18	ABSORBEE	0	0	0	0	
+m6/lohn-schalter-vergleich-1117	2026-11-18	ABSORBEE	0	0	0	0	
+m6/ma-sakra-zeit-design-1129f	2026-11-18	ABSORBEE	0	0	0	0	
+m6/projektierung-fa-telefon-garde	2026-11-18	ABSORBEE	0	0	0	0	
+m6/rouge-audit-gardes-1118	2026-11-18	ABSORBEE	0	0	0	0	
+m6/rouge-p099-css-1118	2026-11-18	ABSORBEE	0	0	0	0	
+m6/sakra-abr-knoepfe-1129j	2026-11-18	ABSORBEE	0	0	0	0	
+m6/tank-notfall-ghost-1b38	2026-11-18	ABSORBEE	0	0	0	0	
+m6/team-gruppe-anhang-1129g	2026-11-18	ABSORBEE	0	0	0	0	
+m6/umbenennen-plan-1129c	2026-11-18	ABSORBEE	0	0	0	0	
+m3/t44-h5-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m3/t44-p58-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m3/t44-p64-sur1125e-1117b	2026-11-17	ABSORBEE	0	0	0	0	
+m3/t44-vw06-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m3/t45-minimum-sur1125e-1117b	2026-11-17	ABSORBEE	0	0	0	0	
+m6/app-4mb-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/archiv-nachholen-tables-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/diag-deploiement-an-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/diag-t44-i2-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/diagnose-praefix-projektierung	2026-11-17	ABSORBEE	0	0	0	0	
+m6/docs-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/dok-kommentar-sichtbar	2026-11-17	ABSORBEE	0	0	0	0	
+m6/fein-ln-sur-1125d-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/fz-bedarf-sender-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/gate-sweep-import-nackt-1129	2026-11-17	ABSORBEE	0	0	0	0	
+m6/hf5-banc-4ed3-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/hotfix-appjsx-ln-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/lage-status-labels	2026-11-17	ABSORBEE	0	0	0	0	
+m6/ln-nur-auf-wunsch	2026-11-17	ABSORBEE	0	0	0	0	
+m6/lohn-a2-migration-gruppe-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/p068-azk-temoin-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/plan-material-veraltet	2026-11-17	ABSORBEE	0	0	0	0	
+m6/postfach-grob-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/sceaux-1127	2026-11-17	ABSORBEE	0	0	0	0	
+m6/sonstiges-kunde-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m6/tank-circuit	2026-11-17	ABSORBEE	0	0	0	0	
+m6/zeitbefund-keine-native-liste	2026-11-17	ABSORBEE	0	0	0	0	
+m6/zf06-label-1117	2026-11-17	ABSORBEE	0	0	0	0	
+m3/t44-41-p44b-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-41-p53-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-41-p74-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-42-b14-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-42-fz05-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-42-fz13-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-42-fz14-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-42-ks03-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-42-pn18-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-42-vw15-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-a24-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-b9-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-p103-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-p44-mqprofil-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-p78-mqprofil-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-p92-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t44-p94-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m5/t44-noms-2a-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m5/t44-noms-3b-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m5/t44-noms-3c-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m5/t44-noms-3d-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m5/t44-noms-3ef-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/a-mig-t42-l9-greffen-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/asm-hotfix-lv-643d	2026-11-16	ABSORBEE	0	0	0	0	
+m6/asm-lv-imports-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/asm-t42-e1-paritaet-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/asm-t42-gruppen-import-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/asm-t42-heutekarten-esc-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/asm-t42-p100-preuve-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/asm-t42-p100-recalage-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/asm-t42-p104-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/asm-t44-appconfig-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/diag-t44-ferie-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/diag-v2f2-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/diag-v3f-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/diag-v6f-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/diag-zq02-tafel-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m6/hf2-wa-ohne-1116	2026-11-16	ABSORBEE	0	0	0	0	
+m3/t41e-plan-b-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m4/hotfix-1114-uk-abgerechnet	2026-11-15	ABSORBEE	0	0	0	0	
+m4/t41-heritage-clearcache-1114	2026-11-15	ABSORBEE	0	0	0	0	
+m4/t42-acte-433720-1114	2026-11-15	ABSORBEE	0	0	0	0	
+m4/t42-b9-kv-paritaet-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m4/t42-k1676-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m4/t42-p26-acte-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m4/t42-praefixliste-1114	2026-11-15	ABSORBEE	0	0	0	0	
+m4/t42-regel-graph-1114	2026-11-15	ABSORBEE	0	0	0	0	
+m4/t42-s01-quellen-1114	2026-11-15	ABSORBEE	0	0	0	0	
+m5/t41-gf20-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m5/t41-pn07-08-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m5/t41-s4-kompass-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m5/t41-st03-08-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m5/t41-vw18-anzj-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m5/t42-commentaire-nom-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m5/t42-krank-df-anker-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m5/t42-mois-clos-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m6/diag-t42-backup-1115	2026-11-15	ABSORBEE	0	0	0	0	
+m1/a2-ma-fix-1113	2026-11-14	ABSORBEE	0	0	0	0	
+m1/a3-lib-38-1113	2026-11-14	ABSORBEE	0	0	0	0	
+m3/sicht-pa-prod-dcbc-1113	2026-11-14	ABSORBEE	0	0	0	0	
+m3/t40-LE-a-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m3/t40-ma-a-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m3/t40-ma-b-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m3/t40-p19-cma-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m3/t40-plan-a-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m3/t40b-ma-b-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/hotfix-1114-dispo-fein	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t40-a11y-ziele44-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t40-acte-433000-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t40-auth-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t40-droits-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t40-j5-garde-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t40-p31-sonde-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t40-rappels-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-a5-idempotenz-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-befunde46-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-epingles-app-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-fileindex-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-gs0d2-role-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-ladewache-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-p52-kunde-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-p67-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-p71-faecher-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-p72-d1-20-refus	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-porte7-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-r355-octets-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-socle-demo-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-spielen-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t41-urgence1410-epingle-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t42-f4-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t42-f8-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t42-h10-grant-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m4/t42-h7-base42-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t39-ba048-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t40-fz06-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t40-ks-09-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t40-notiz-eng-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t40-p24-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t40-pn-14-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t41-c4-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t41-r3-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t42-a9-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t42-gf-26-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t42-ks-03-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t42-leerstand-c2a-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t42-pn-19-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t42-st17-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m5/t42-st21-1114	2026-11-14	ABSORBEE	0	0	0	0	
+m2/a2-droits-min37-1113	2026-11-13	ABSORBEE	0	0	0	0	
+m2/s-wagons37b-1113	2026-11-13	ABSORBEE	0	0	0	0	
+m2/s-wagons37b-gemeldet390-38-1113	2026-11-13	ABSORBEE	0	0	0	0	
+m4/hotfix-quelle-dokumente-avant-1113	2026-11-13	ABSORBEE	0	0	0	0	
+a/heritage-n15-n26-1112	2026-11-12	ABSORBEE	0	0	0	0	
+a/rest-ohne-sitzung-lib-1112	2026-11-12	ABSORBEE	0	0	0	0	
+a/sipo425-lib-1112	2026-11-12	ABSORBEE	0	0	0	0	
+a/t35-outils-union-1112	2026-11-12	ABSORBEE	0	0	0	0	
+a/t36-35-1112	2026-11-12	ABSORBEE	0	0	0	0	
+a/tl-l-02-lib-1112	2026-11-12	ABSORBEE	0	0	0	0	
+a/u-app3-b-1111	2026-11-12	ABSORBEE	0	0	0	0	
+a/u-app3-t51w1-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-01-ma-express2-1111	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-01-sceau-mort-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-01-zeit-offline-1111	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-02-ersatz2-1111	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-02-rot-p047-1111	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-02-t06-train35-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-04-t01-train35-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-04-terrain-dokumente-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-12-nach32-train35-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-13-t08-c502-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-14-r1-nachzug-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m1/ba-14-supabase-repli-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m1/t10-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m2/decor-colonnes-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m2/josan-ja4-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m2/ma-l-03-35-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m2/rest-ohne-sitzung-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m2/t15-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m2/zero-lohn-l-01-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m3/css-cibles-2-1111	2026-11-12	ABSORBEE	0	0	0	0	
+m3/css-divers-2-1111	2026-11-12	ABSORBEE	0	0	0	0	
+m3/css-fuhrpark-kw-1111	2026-11-12	ABSORBEE	0	0	0	0	
+m3/ln-ordre-w5b-1112	2026-11-12	ABSORBEE	0	0	0	0	
+m3/perf-rendu-1111	2026-11-12	ABSORBEE	0	0	0	0	
+a/corr-lib-sous-dossiers-1111	2026-11-11	ABSORBEE	0	0	0	0	
+a/l-f19-quellen-1111	2026-11-11	ABSORBEE	0	0	0	0	
+a/l-p098-1111	2026-11-11	ABSORBEE	0	0	0	0	
+a/u-app1b-1111	2026-11-11	ABSORBEE	0	0	0	0	
+a/wagon-4-3-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m1/ba-02-avis-tag-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m1/ba-10-ma-vorrat-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m1/c-lohn2-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m1/zero-responsive-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m2/s-flotte-33-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m2/zero-p082-2-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m2/zero-pr-ma-l-03-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m2/zero-pr-off-f-01-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m2/zero-pr-off-f-04-1111	2026-11-11	ABSORBEE	0	0	0	0	
+m2/zero-sceaux-morts-1111	2026-11-11	ABSORBEE	0	0	0	0	
+coord/fix-heute	2026-11-08	ABSORBEE	0	0	0	0	
+coord/paie-reelle-prod	2026-11-07	ABSORBEE	0	0	0	0	
+coord/faul-hors-ligne-n2	2026-11-06	ABSORBEE	0	0	0	0	
+coord/fuhrpark-f1	2026-11-06	ABSORBEE	0	0	0	0	
+coord/h3-appjsx-dup	2026-11-06	ABSORBEE	0	0	0	0	
+fix/lotg2-fixtures	2026-11-05	ABSORBEE	0	0	0	0	
+ccr-17c34811-8j9m3k	2026-11-02	ABSORBEE	0	0	0	0	
+ext/k4-kanal	2026-10-29	ABSORBEE	0	0	0	0	
+fix/egress-koepfe-gesten	2026-10-29	ABSORBEE	0	0	0	0	
+fix/r355-k3-dok	2026-10-29	ABSORBEE	0	0	0	0	
+ext/train-r354-vor	2026-10-28	ABSORBEE	0	0	0	0	
+fix/r355-k3-luecke	2026-10-28	ABSORBEE	0	0	0	0	
+fix/r32-lesen-baenke	2026-10-27	ABSORBEE	0	0	0	0	
+perf/supabase	2026-10-26	ABSORBEE	0	0	0	0	
+d2-w477-rueckfall	2026-10-24	ABSORBEE	0	0	0	0	
+n486-hameçons-du-depot-reel	2026-10-24	ABSORBEE	0	0	0	0	
+sim5/korrektur-kraftstoff-a8	2026-10-23	ABSORBEE	0	0	0	0	
+sim5/train-2-istzeiten	2026-10-22	ABSORBEE	0	0	0	0	
+sim5/plan-de-jeu	2026-10-21	ABSORBEE	0	0	0	0	
+m8/nuit-css-gefahr-knopf-1121	2026-11-21	CONFLIT	1	0	0	0	 components/Bestaetigen.jsx
+m6/hf-1120-hotfix-cand2	2026-11-20	CONFLIT	0	0	0	1	
+m6/hf-1120-hotfix-cand3	2026-11-20	CONFLIT	0	0	0	1	
+m6/hf-entzogen-karte-1119	2026-11-20	CONFLIT	1	0	0	1	 modules/maDesign2/plan/Plan.jsx
+m6/hf-entzogen-karte-2-1120	2026-11-20	CONFLIT	1	0	0	1	 modules/maDesign2/plan/Plan.jsx
+m6/hf-entzogen-karte-3-1120	2026-11-20	CONFLIT	1	0	0	1	 modules/maDesign2/plan/Plan.jsx
+m6/hf-kontingent-el-1120	2026-11-20	CONFLIT	0	0	1	0	
+m6/hf3b-cand1-1120	2026-11-20	CONFLIT	0	0	1	0	
+asm/t44-cand1	2026-11-19	CONFLIT	1	0	2	16	 diagnose/gate-sweep.json
+asm/t45-cand1	2026-11-19	CONFLIT	0	0	0	15	
+asm/t45-cand2	2026-11-19	CONFLIT	1	0	2	16	 modules/kraftstoff/components/LeitstandAnfragen.jsx
+m3/css-ze-team-r9-1119	2026-11-19	CONFLIT	0	0	1	0	
+m3/t44-noms4-1119	2026-11-19	CONFLIT	0	0	1	0	
+m6/eslint-central-1119	2026-11-19	CONFLIT	2	0	0	0	 modules/ma-profil/ProfilMaquette.jsx modules/stammdaten/ArbzgRegelungSchalter.jsx
+m6/hf-istH-monatview-3-1119	2026-11-19	CONFLIT	3	0	0	15	 diagnose/gate-sweep.json modules/projektierung/components/LfAbschnitt1.jsx modules/projektierung/schalter.js
+m6/hf-r9-reserven-1119	2026-11-19	CONFLIT	1	0	1	0	 styles.js
+m6/lohn-160000-sur-75a4-1119	2026-11-19	CONFLIT	0	0	1	4	
+m6/lohn-tickets-b-1119	2026-11-19	CONFLIT	2	0	7	4	 lib/echtzeitKarte.js modules/zeitbefund/repository.js
+m6/lohn-union-1119	2026-11-19	CONFLIT	2	0	8	4	 lib/echtzeitKarte.js modules/zeitbefund/repository.js
+m6/lohn-zb-ma-id-sur-75a4-1119	2026-11-19	CONFLIT	0	0	1	1	
+m6/lohn-zb-ma-id-sur-prod-1119	2026-11-19	CONFLIT	0	0	1	1	
+m6/lohn-zb-schreiben-hotfix-1118	2026-11-19	CONFLIT	2	0	7	2	 lib/echtzeitKarte.js modules/zeitbefund/repository.js
+m6/lohn-zug-naechster-1118	2026-11-19	CONFLIT	0	0	2	2	
+m6/projektierung-lf-abschnitt1-1119	2026-11-19	CONFLIT	7	0	1	0	 modules/projektierung/betra.js modules/projektierung/betraLesen.js modules/projektierung/components/FaAbschnitt1.jsx modules/projektierung/components/LfAbschnitt1.jsx
+m6/t45-gf-abteilung-1119	2026-11-19	CONFLIT	1	0	2	1	 modules/koordination/gfAbteilungSteuerung.js
+m6/t45-gf-abteilung-2-1119	2026-11-19	CONFLIT	1	0	1	1	 modules/koordination/gfAbteilungSteuerung.js
+m6/t45-gf-abteilung-4-1119	2026-11-19	CONFLIT	0	0	1	0	
+m6/t45-p60b-buero-1119	2026-11-19	CONFLIT	0	0	0	1	
+m6/t45-tank-tagesabsage-1119	2026-11-19	CONFLIT	0	0	2	0	
+asm/hf-1129c-cand	2026-11-18	CONFLIT	0	0	2	0	
+asm/hf-1129c-cand2	2026-11-18	CONFLIT	2	0	1	14	 diagnose/seiten-abdeckung.json lib/echtzeitKarte.js
+m3/css-ze-team-desktop-1118	2026-11-18	CONFLIT	0	0	1	1	
+m3/lenteur-1118	2026-11-18	CONFLIT	1	0	1	2	 modules/stammdaten/StammdatenSchirm.jsx
+m5/hf1129b-okt-app-config-1118	2026-11-18	CONFLIT	0	0	2	0	
+m5/hf1129c-e1-maplan-1118	2026-11-18	CONFLIT	2	0	2	14	 diagnose/seiten-abdeckung.json lib/echtzeitKarte.js
+m6/alle-testkonto-1b38	2026-11-18	CONFLIT	1	0	0	0	 modules/dispoteam/komm/KommTeam.jsx
+m6/antraege-motiv-nur-entscheider-1117	2026-11-18	CONFLIT	0	0	0	1	
+m6/eslint-central-1129c	2026-11-18	CONFLIT	2	0	2	0	 modules/ma-profil/ProfilMaquette.jsx modules/stammdaten/ArbzgRegelungSchalter.jsx
+m6/hf-fuhrpark-uebergabe-1118	2026-11-18	CONFLIT	5	0	2	1	 modules/fuhrpark/components/FahrzeugAkte.jsx modules/fuhrpark/components/FuhrparkBereich.jsx modules/fuhrpark/components/fahrzeugAkteStil.js
+m6/hf-fuhrpark-uebergabe-1118-v2	2026-11-18	CONFLIT	2	0	1	0	 modules/fuhrpark/josanPdf.js modules/fuhrpark/protokollAnsicht.jsx
+m6/hotfix-direct-1128	2026-11-18	CONFLIT	3	0	1	1	 components/KaskadeListe.jsx components/kaskadeLeiste.js components/kaskadeListe.css
+m6/hotfix-ma-ansicht-tempo-1118	2026-11-18	CONFLIT	0	0	0	1	
+m6/komm-1129i	2026-11-18	CONFLIT	0	0	1	0	
+m6/komm-chev-gruppe-1129g	2026-11-18	CONFLIT	2	0	1	0	 modules/dispoteam/komm/kommRahmen.css modules/dispoteam/komm/teamPremium.css
+m6/komm-toast-chev-1129g	2026-11-18	CONFLIT	1	0	1	0	 modules/dispoteam/komm/kommRahmen.css
+m6/lohn-ist-durchfuehrung-1118	2026-11-18	CONFLIT	1	0	1	1	 modules/zeitbefund/istDurchfuehrung.js
+m6/lohn-ist-schritte-recht-1118	2026-11-18	CONFLIT	1	0	0	0	 modules/zeitbefund/istSchritte.js
+m6/lohn-monat-zu-conf2-ds-1118	2026-11-18	CONFLIT	0	0	1	1	
+m6/lohn-sakra-zb-korrektur-1118	2026-11-18	CONFLIT	0	0	5	2	
+m6/lohn-sakra-zb-ma-id-1118	2026-11-18	CONFLIT	2	0	6	3	 modules/zeitbefund/repository.js modules/zeitbefund/zbMaId.js
+m6/lohn-sakra-zeitbefunde-server-1118	2026-11-18	CONFLIT	0	0	4	1	
+m6/lohn-uez-editor-sperre-1118	2026-11-18	CONFLIT	1	0	1	0	 modules/lohn/uezEditorSperre.js
+m6/lohn-uez-editor-sperre-1118-1b38	2026-11-18	CONFLIT	2	0	1	1	 legacy/App.jsx modules/lohn/uezEditorSperre.js
+m6/lohn-uez-wochentag-sperre-1118	2026-11-18	CONFLIT	2	0	1	1	 lib/echtzeitKarte.js lib/lohn.js
+m6/ma-blatt-sakra-f42b	2026-11-18	CONFLIT	1	0	1	0	 modules/maDesign2/stil.js
+m6/ma-blatt-ze-scroll-1129d	2026-11-18	CONFLIT	1	0	1	0	 modules/maDesign2/stil.js
+m6/ma-ln-premium-1118	2026-11-18	CONFLIT	2	0	0	0	 modules/ln/components/SakraLnBereich.jsx modules/ln/components/SakraLnSuivi.jsx
+m6/ma-sakra-rolle-knoepfe-1129h	2026-11-18	CONFLIT	1	0	1	0	 styles.js
+m6/projektierung-fa-telefon-1118	2026-11-18	CONFLIT	2	0	2	0	 modules/projektierung/components/FaAbschnitt1.jsx modules/projektierung/faAbschnitt1.js
+m6/projektierung-fa-telefon-1129b	2026-11-18	CONFLIT	2	0	0	0	 modules/projektierung/components/FaAbschnitt1.jsx modules/projektierung/faAbschnitt1.js
+m6/projektierung-tests-1118	2026-11-18	CONFLIT	1	0	0	0	 modules/projektierung/schema.js
+m6/rollen-inventar-proj-1118	2026-11-18	CONFLIT	1	0	0	1	 modules/zeitbefund/istSchritte.js
+m6/rouge-derniere-tranche-1118	2026-11-18	CONFLIT	0	0	3	0	
+m6/rouge-postfach-kw-1118	2026-11-18	CONFLIT	0	0	1	0	
+m6/rouge-team-glocke-constat-1118	2026-11-18	CONFLIT	0	0	1	0	
+m6/rouge-team-gruppe-glocke-1118	2026-11-18	CONFLIT	0	0	1	0	
+m6/rouge-team-gruppe-glocke-v2-1118	2026-11-18	CONFLIT	0	0	2	1	
+m6/rouge-tl-c-uhr-1118	2026-11-18	CONFLIT	0	0	2	0	
+m6/t44-reste-1129	2026-11-18	CONFLIT	6	0	1	3	 components/KaskadeListe.jsx components/OfflineLeiste.jsx components/kaskadeLeiste.js components/kaskadeListe.css legacy/App.jsx modules/fuhrpark/components/FahrzeugProtokollSheet.jsx
+m6/team-chev-meta-1b38	2026-11-18	CONFLIT	1	0	0	0	 modules/dispoteam/komm/blasenMenue.css
+m6/team-glocke-an-1129f	2026-11-18	CONFLIT	0	0	2	1	
+m6/team-glocke-ziel-1129g	2026-11-18	CONFLIT	2	0	0	0	 legacy/App.jsx modules/notifications/maZiel.js
+m6/v5f-client-1129c	2026-11-18	CONFLIT	0	0	1	0	
+asm/hf-1125e-cand	2026-11-17	CONFLIT	11	0	13	12	 data/repositories/planung.js legacy/App.jsx lib/echtzeitKarte.js lib/vertrag.js ma/profilHilfen.js modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx
+asm/hf-1125e-cand2	2026-11-17	CONFLIT	4	0	1	11	 lib/echtzeitKarte.js modules/kraftstoff/components/LeitstandAnfragen.jsx modules/ma-profil/ProfilMaquette.jsx modules/projekte/repository.js
+asm/hf-1126-cand	2026-11-17	CONFLIT	35	0	22	16	 data/repositories/planung.js legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js lib/vertrag.js ma/profilHilfen.js modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx
+asm/hf-1126-gs-cand	2026-11-17	CONFLIT	36	0	22	28	 data/repositories/planung.js diagnose/gate-sweep.json legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js lib/vertrag.js ma/profilHilfen.js modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx
+asm/hf-1126b-cand	2026-11-17	CONFLIT	36	0	22	16	 data/repositories/planung.js legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js lib/vertrag.js ma/profilHilfen.js modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx
+asm/hf-1126b-cand2	2026-11-17	CONFLIT	31	0	10	15	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/dokumentation/repository.js modules/kraftstoff/components/LeitstandAnfragen.jsx modules/ln/components/LnDrehAnsicht.jsx
+asm/hf-1126b-cand3	2026-11-17	CONFLIT	28	0	9	7	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/dokumentation/repository.js modules/ln/components/LnDrehAnsicht.jsx modules/ln/components/LnPostfach.jsx
+asm/hf-1126b-cand4	2026-11-17	CONFLIT	28	0	9	7	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/dokumentation/repository.js modules/ln/components/LnDrehAnsicht.jsx modules/ln/components/LnPostfach.jsx
+asm/hf-1126b-cand5	2026-11-17	CONFLIT	28	0	9	7	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/dokumentation/repository.js modules/ln/components/LnDrehAnsicht.jsx modules/ln/components/LnPostfach.jsx
+asm/t44a	2026-11-17	CONFLIT	5	0	7	3	 legacy/App.jsx lib/echtzeitKarte.js modules/assistent/bandVorwarnen.js modules/einsatzsteuerung/components/PlanSendenKnopf.jsx modules/gemeinsam/LeereListeOderFehler.jsx
+hf/1125	2026-11-17	CONFLIT	12	0	3	3	 legacy/App.jsx lib/dokument/planFolger.js lib/echtzeitKarte.js lib/lnOptimierung.js modules/abwesenheit/useUrlaubVorschau.js modules/chat/repository.js
+m3/n450-ancrage-c10-1117	2026-11-17	CONFLIT	12	0	14	1	 AuthGate.jsx data/repositories/planung.js legacy/App.jsx lib/echtzeitKarte.js lib/vertrag.js ma/profilHilfen.js modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx
+m3/t44-41-p47b-1116	2026-11-17	CONFLIT	1	0	5	0	 legacy/App.jsx
+m3/t44-konto-name-1117	2026-11-17	CONFLIT	1	0	6	0	 legacy/App.jsx
+m3/t44-p1-p54c-1116	2026-11-17	CONFLIT	3	0	1	0	 lib/vertrag.js modules/lohn/einstellungen/katalog.js modules/verwaltung/urlaubSaisieFest.js
+m3/t44-p1-p54d1-1116	2026-11-17	CONFLIT	4	0	1	0	 legacy/App.jsx modules/abwesenheit/useUrlaubVorschau.js modules/maDesign2/stunden/Stunden.jsx modules/verwaltung/components/VerwaltungBereich.jsx
+m3/t44-p1-p54d2-1116	2026-11-17	CONFLIT	5	0	1	0	 legacy/App.jsx modules/abwesenheit/useUrlaubVorschau.js modules/lohn/stundenkontoGutschrift.js modules/maDesign2/stunden/Stunden.jsx modules/verwaltung/components/VerwaltungBereich.jsx
+m3/t44-p54d2-sur1125e-1117b	2026-11-17	CONFLIT	2	0	0	0	 modules/lohn/stundenkontoGutschrift.js modules/verwaltung/components/VerwaltungBereich.jsx
+m3/t44-p56-libelle-1117	2026-11-17	CONFLIT	1	0	0	0	 modules/verlauf/aktionen.js
+m3/t44-p60a-sur1125e-1117	2026-11-17	CONFLIT	2	0	1	1	 modules/ma-profil/ProfilMaquette.jsx modules/notifications/startpunktMeldung.js
+m3/t44-p64-sur1125e-1117	2026-11-17	CONFLIT	1	0	0	0	 modules/ma-profil/ProfilMaquette.jsx
+m3/t44-vw04-1117	2026-11-17	CONFLIT	1	0	1	0	 modules/verwaltung/components/VerwaltungBereich.jsx
+m3/t45-gutschrift-1117	2026-11-17	CONFLIT	6	0	4	2	 legacy/App.jsx lib/arbeitstage.js modules/abwesenheit/resturlaub.js modules/abwesenheit/useUrlaubVorschau.js modules/maDesign2/stunden/Stunden.jsx
+m3/t45-gutschrift-sur1125e-1117b	2026-11-17	CONFLIT	1	0	0	0	 modules/verwaltung/components/VerwaltungBereich.jsx
+m3/t45-urlaub-minimum-1117	2026-11-17	CONFLIT	5	0	1	0	 legacy/App.jsx modules/abwesenheit/useUrlaubVorschau.js modules/lohn/stundenkontoGutschrift.js modules/maDesign2/stunden/Stunden.jsx modules/verwaltung/components/VerwaltungBereich.jsx
+m5/t44-feiertag-arbeitsort	2026-11-17	CONFLIT	1	0	0	0	 lib/echtzeitKarte.js
+m5/t44-rollen-vrais-droits-1117	2026-11-17	CONFLIT	0	0	0	1	
+m6/akte-mit-checkliste	2026-11-17	CONFLIT	1	0	0	0	 lib/dokument/planFolger.js
+m6/datei-groesse-4mb	2026-11-17	CONFLIT	0	0	1	0	
+m6/diag-deploiement-sans-coupure-1117	2026-11-17	CONFLIT	0	0	1	3	
+m6/diag-r9-hf4-1118	2026-11-17	CONFLIT	0	0	2	0	
+m6/diag-r9-hf5-1117	2026-11-17	CONFLIT	0	0	1	0	
+m6/diag-t44-i1-1116	2026-11-17	CONFLIT	5	0	0	0	 components/OfflineLeiste.jsx legacy/App.jsx lib/klartextBreit.js modules/fuhrpark/components/FahrzeugProtokollSheet.jsx modules/ln/components/LnPostfach.jsx
+m6/diag-t44-i4-1117	2026-11-17	CONFLIT	1	0	0	0	 modules/gemeinsam/LeereListeOderFehler.jsx
+m6/diag-t44-k2-1117	2026-11-17	CONFLIT	0	0	0	1	
+m6/diag-t44-k3-1117	2026-11-17	CONFLIT	0	0	1	0	
+m6/dok-archiv-nachholen	2026-11-17	CONFLIT	0	0	0	1	
+m6/e19b-client-1117	2026-11-17	CONFLIT	1	0	0	0	 modules/chat/repository.js
+m6/e19b-serveur-1117	2026-11-17	CONFLIT	0	0	1	1	
+m6/eslint-central-1117	2026-11-17	CONFLIT	2	0	1	0	 modules/ma-profil/ProfilMaquette.jsx modules/stammdaten/ArbzgRegelungSchalter.jsx
+m6/eventlog-direkt-garde-1117	2026-11-17	CONFLIT	0	0	0	1	
+m6/glocke-n301-1117	2026-11-17	CONFLIT	0	0	1	0	
+m6/glocke-panel-1117	2026-11-17	CONFLIT	3	0	2	8	 modules/notifications/components/NotificationBell.jsx modules/notifications/components/NotificationCenter.jsx modules/notifications/components/glockePanelLage.js
+m6/glocke-panel-v2-1117	2026-11-17	CONFLIT	0	0	0	1	
+m6/hf7v2-notfall-grund	2026-11-17	CONFLIT	1	0	0	0	 modules/kraftstoff/maNachtraeglich.js
+m6/hotfix-1117-wochenplan-name-nicht-gesendet	2026-11-17	CONFLIT	1	0	0	0	 modules/kraftstoff/maNachtraeglich.js
+m6/komm-alle-sehen-1117	2026-11-17	CONFLIT	2	0	0	1	 modules/chat/repository.js modules/dispoteam/komm/KommTeam.jsx
+m6/kraftstoff-chrono-1117	2026-11-17	CONFLIT	1	0	0	0	 modules/kraftstoff/components/LeitstandAnfragen.jsx
+m6/ln-bestellung-gebiert	2026-11-17	CONFLIT	1	0	0	0	 lib/dokument/planFolger.js
+m6/ln-drehen-1117	2026-11-17	CONFLIT	3	0	3	0	 lib/echtzeitKarte.js modules/ln/components/LnDrehAnsicht.jsx modules/ln/components/LnPostfach.jsx
+m6/ln-gedreht-label-1117	2026-11-17	CONFLIT	28	0	9	7	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/dokumentation/repository.js modules/ln/components/LnDrehAnsicht.jsx modules/ln/components/LnPostfach.jsx
+m6/ln-postfach-breite-1117	2026-11-17	CONFLIT	12	0	3	3	 legacy/App.jsx lib/dokument/planFolger.js lib/echtzeitKarte.js lib/lnOptimierung.js modules/abwesenheit/useUrlaubVorschau.js modules/chat/repository.js
+m6/lohn-a1-alteditor-1117	2026-11-17	CONFLIT	4	0	1	0	 legacy/App.jsx lib/echtzeitKarte.js modules/ma-profil/ProfilMaquette.jsx modules/stammdaten/ArbzgRegelungSchalter.jsx
+m6/lohn-a1-feiertag-lesen-1117	2026-11-17	CONFLIT	19	0	4	5	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-a2-appjsx-1117	2026-11-17	CONFLIT	4	0	1	0	 legacy/App.jsx lib/echtzeitKarte.js modules/ma-profil/ProfilMaquette.jsx modules/stammdaten/ArbzgRegelungSchalter.jsx
+m6/lohn-a3-uez-wochentag-1117	2026-11-17	CONFLIT	19	0	4	3	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-a4-fz-plantag-1117	2026-11-17	CONFLIT	2	0	0	0	 lib/echtzeitKarte.js lib/lnOptimierung.js
+m6/lohn-b1-1117	2026-11-17	CONFLIT	4	0	0	0	 lib/echtzeitKarte.js modules/lohn/azkAuszahlungMonat.js modules/lohn/components/NachweisTab.jsx modules/lohn/nachweis.js
+m6/lohn-b1-v2-1117	2026-11-17	CONFLIT	2	0	0	0	 legacy/App.jsx lib/echtzeitKarte.js
+m6/lohn-b1b-1117	2026-11-17	CONFLIT	5	0	0	0	 legacy/App.jsx lib/echtzeitKarte.js modules/lohn/azkAuszahlungMonat.js modules/lohn/components/NachweisTab.jsx modules/lohn/nachweis.js
+m6/lohn-b1c-1117	2026-11-17	CONFLIT	5	0	0	0	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/maDesign2/stunden/Stunden.jsx modules/verwaltung/components/VerwaltungBereich.jsx
+m6/lohn-b1d-1117	2026-11-17	CONFLIT	5	0	0	0	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/maDesign2/stunden/Stunden.jsx modules/verwaltung/components/VerwaltungBereich.jsx
+m6/lohn-b1e-1117	2026-11-17	CONFLIT	7	0	0	0	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/lohn/bueroEinsaetze.js modules/maDesign2/stunden/Stunden.jsx
+m6/lohn-b3-feiertag-im-urlaub-1117	2026-11-17	CONFLIT	11	0	1	2	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/lohn/bueroEinsaetze.js modules/lohn/doppelzeile.js modules/lohn/logic.js
+m6/lohn-b4-krank-kette-1117	2026-11-17	CONFLIT	18	0	4	3	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-c1-abrechnung-fenster-1117	2026-11-17	CONFLIT	18	0	3	4	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-c1-abrechnung-gilt-1117	2026-11-17	CONFLIT	18	0	4	5	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-c2-bulletin-1117	2026-11-17	CONFLIT	4	0	1	0	 legacy/App.jsx lib/echtzeitKarte.js modules/ma-profil/ProfilMaquette.jsx modules/stammdaten/ArbzgRegelungSchalter.jsx
+m6/lohn-c2-doppelzeile-1117	2026-11-17	CONFLIT	10	0	0	1	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/lohn/bueroEinsaetze.js modules/lohn/doppelzeile.js modules/lohn/logic.js
+m6/lohn-c3-pause-abrechnung-1117	2026-11-17	CONFLIT	18	0	4	3	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-c5-nacht-gestern-1117	2026-11-17	CONFLIT	18	0	4	3	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-d1-1117	2026-11-17	CONFLIT	3	0	0	0	 lib/echtzeitKarte.js modules/lohn/azkAuszahlungMonat.js modules/lohn/nachweis.js
+m6/lohn-d2-abzug-verfuegbar-1117	2026-11-17	CONFLIT	18	0	4	4	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-d5-monat-pdf-spalten-1117	2026-11-17	CONFLIT	19	0	4	4	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-d6-verlauf-jahr-1117	2026-11-17	CONFLIT	18	0	4	3	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-d7-azk-journal-tag-1117	2026-11-17	CONFLIT	18	0	4	3	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-fakten-antwort-istzeit-1117	2026-11-17	CONFLIT	0	0	0	1	
+m6/lohn-fiche-a1-casse-1117	2026-11-17	CONFLIT	19	0	2	4	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-fz-ab-okt-1117	2026-11-17	CONFLIT	2	0	0	0	 lib/echtzeitKarte.js lib/lnOptimierung.js
+m6/lohn-ist-gilt-1117	2026-11-17	CONFLIT	15	0	2	3	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/dokumentation/repository.js modules/lohn/bueroEinsaetze.js
+m6/lohn-ist-schritte-1117	2026-11-17	CONFLIT	18	0	3	4	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-ist-schritte-rolle-1117	2026-11-17	CONFLIT	19	0	4	5	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-ist-tor-eigen-1128	2026-11-17	CONFLIT	1	0	0	0	 modules/zeitbefund/istSchritte.js
+m6/lohn-nz-ohne-pause-1117	2026-11-17	CONFLIT	2	0	0	0	 lib/echtzeitKarte.js lib/lnOptimierung.js
+m6/lohn-q3-ist-freigabe-banc-1117	2026-11-17	CONFLIT	19	0	4	5	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-r9-runbook-1117	2026-11-17	CONFLIT	7	0	0	0	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/lohn/bueroEinsaetze.js modules/maDesign2/stunden/Stunden.jsx
+m6/lohn-refus-gewinnt-1117	2026-11-17	CONFLIT	19	0	3	3	 legacy/App.jsx lib/echtzeitKarte.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-signal-verbunden-tor-1117	2026-11-17	CONFLIT	19	0	3	5	 legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/abwesenheit/useUrlaubVorschau.js modules/bestaetigung/repository.js modules/dokumentation/repository.js
+m6/lohn-up-teilzeit-1117	2026-11-17	CONFLIT	1	0	1	0	 modules/lohn/nachweis.js
+m6/ma-karte-lesefehler-1117	2026-11-17	CONFLIT	1	0	1	0	 legacy/App.jsx
+m6/ma-ln-suivi-v2	2026-11-17	CONFLIT	3	0	2	0	 modules/ln/components/SakraLnBereich.jsx modules/ln/components/SakraLnSuivi.jsx modules/ln/sakraLnSuivi.js
+m6/ma-status-heute-1117	2026-11-17	CONFLIT	1	0	0	0	 modules/maDesign2/plan/planGesten.js
+m6/nachfuehren-auf-kommando-1117	2026-11-17	CONFLIT	1	0	0	0	 modules/phasec/PlanVeraltetLeiste.jsx
+m6/pflicht-liste	2026-11-17	CONFLIT	3	0	1	1	 modules/ln/components/LnManagementView.jsx modules/ln/components/PflichtListe.jsx modules/ln/pflichtListe.js
+m6/pflicht-liste-typ	2026-11-17	CONFLIT	0	0	2	0	
+m6/plan-senden-tief	2026-11-17	CONFLIT	0	0	1	0	
+m6/projektierung-fakten-1117	2026-11-17	CONFLIT	0	0	1	1	
+m6/projektierung-lageplan-1117	2026-11-17	CONFLIT	10	0	3	0	 modules/projektierung/components/ErgebnisSeite.jsx modules/projektierung/components/FaAbschnitt1.jsx modules/projektierung/components/ProjektierungBereich.jsx
+m6/projektierung-optimierung	2026-11-17	CONFLIT	10	0	3	0	 modules/projektierung/components/ErgebnisSeite.jsx modules/projektierung/components/FaAbschnitt1.jsx modules/projektierung/components/ProjektierungBereich.jsx
+m6/projektierung-sipla-lesen-1117	2026-11-17	CONFLIT	5	0	0	0	 modules/projektierung/components/ProjektierungBereich.jsx modules/projektierung/hinweisTextLesung.js modules/projektierung/lesebericht.js modules/projektierung/schalter.js
+m6/r311-fein-1117	2026-11-17	CONFLIT	12	0	4	3	 legacy/App.jsx lib/dokument/planFolger.js lib/echtzeitKarte.js lib/lnOptimierung.js modules/abwesenheit/useUrlaubVorschau.js modules/chat/repository.js
+asm/train-44	2026-11-16	CONFLIT	8	0	6	12	 AuthGate.jsx data/repositories/planung.js legacy/App.jsx lib/echtzeitKarte.js ma/profilHilfen.js modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx
+m3/t44-41-c8-1116	2026-11-16	CONFLIT	1	0	1	0	 legacy/App.jsx
+m3/t44-41-c8-1116b	2026-11-16	CONFLIT	1	0	0	0	 legacy/App.jsx
+m3/t44-41-p37-1116	2026-11-16	CONFLIT	1	0	0	0	 legacy/App.jsx
+m3/t44-41-p38-1116	2026-11-16	CONFLIT	1	0	0	0	 modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m3/t44-41-p38-1116b	2026-11-16	CONFLIT	1	0	1	0	 modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m3/t44-41-p39-1116	2026-11-16	CONFLIT	1	0	0	0	 modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m3/t44-41-p39-1116b	2026-11-16	CONFLIT	2	0	1	0	 legacy/App.jsx modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m3/t44-41-p39-1116c	2026-11-16	CONFLIT	1	0	1	0	 modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m3/t44-41-p44-1116	2026-11-16	CONFLIT	1	0	2	1	 legacy/App.jsx
+m3/t44-41-p47-1116	2026-11-16	CONFLIT	2	0	3	0	 legacy/App.jsx modules/schale/startWahl.js
+m3/t44-41-p48-p44-1116	2026-11-16	CONFLIT	1	0	1	0	 modules/bestaetigung/repository.js
+m3/t44-41-p65-1116	2026-11-16	CONFLIT	1	0	0	0	 modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx
+m3/t44-41-sm04-1116	2026-11-16	CONFLIT	2	0	0	0	 legacy/App.jsx modules/assistent/bandVorwarnen.js
+m3/t44-42-c10-1116	2026-11-16	CONFLIT	2	0	0	0	 legacy/App.jsx modules/ma-profil/ProfilMaquette.jsx
+m3/t44-42-pn20-1116	2026-11-16	CONFLIT	2	0	0	0	 modules/projekte/repository.js modules/zeitbefund/repository.js
+m3/t44-42-st16-1116	2026-11-16	CONFLIT	1	0	0	0	 modules/statistik/firmenkosten.js
+m3/t44-a23-1116	2026-11-16	CONFLIT	0	0	1	0	
+m3/t44-c11-1116	2026-11-16	CONFLIT	1	0	0	0	 AuthGate.jsx
+m3/t44-fz09-mqprofil-1116	2026-11-16	CONFLIT	1	0	0	0	 modules/ma-profil/ProfilMaquette.jsx
+m3/t44-p1-p12-1116	2026-11-16	CONFLIT	1	0	1	0	 legacy/App.jsx
+m3/t44-p1-p54b-1116	2026-11-16	CONFLIT	1	0	0	0	 lib/vertrag.js
+m3/t44-p1-p56-1116	2026-11-16	CONFLIT	1	0	0	0	 modules/zeitbefund/repository.js
+m3/t44-p122-1116	2026-11-16	CONFLIT	2	0	1	0	 data/repositories/planung.js lib/echtzeitKarte.js
+m3/t44-p57a-mqprofil-1116	2026-11-16	CONFLIT	2	0	0	0	 ma/profilHilfen.js modules/ma-profil/ProfilMaquette.jsx
+m3/t44-p60a-mqprofil-1116	2026-11-16	CONFLIT	2	0	1	1	 modules/ma-profil/ProfilMaquette.jsx modules/notifications/startpunktMeldung.js
+m3/t44-p60b-mqprofil-1116	2026-11-16	CONFLIT	0	0	1	0	
+m3/t44-p64fz08-mqprofil-1116	2026-11-16	CONFLIT	1	0	0	0	 modules/ma-profil/ProfilMaquette.jsx
+m3/t44-p90-1116	2026-11-16	CONFLIT	1	0	0	0	 legacy/App.jsx
+m5/t44-noms-1-1115	2026-11-16	CONFLIT	4	0	0	2	 lib/demoData.js modules/bestaetigung/repository.js modules/kraftstoff/hooks.js modules/verwaltung/antragZuordnung.js
+m5/t44-noms-4-1116	2026-11-16	CONFLIT	0	0	4	3	
+m5/t44-noms-demo-1115	2026-11-16	CONFLIT	4	0	7	0	 lib/demoData.js lib/fitElba/bereinigen.js lib/format.js modules/einsatzsteuerung/logic.js
+m5/t44-p17-festsatz-1116	2026-11-16	CONFLIT	0	0	1	0	
+m6/asm-t42-n91-p49-1116	2026-11-16	CONFLIT	1	0	0	0	 modules/lohn/einstellungen/katalog.js
+m6/diag-t43-1116	2026-11-16	CONFLIT	0	0	0	4	
+m6/diag-t44-15-1116	2026-11-16	CONFLIT	0	0	0	1	
+m6/diag-t44-kastenkarte-1116	2026-11-16	CONFLIT	1	0	0	0	 modules/notifications/startpunktMeldung.js
+m6/diag-v4f-1116	2026-11-16	CONFLIT	0	0	1	0	
+m6/diag-v5f-1116	2026-11-16	CONFLIT	0	0	1	0	
+m3/hotfix-1115-chat-ouverture	2026-11-15	CONFLIT	7	0	3	1	 components/StabilesFeld.jsx data/backendFlag.js data/repositories/planung.js legacy/App.jsx lib/verlaufTabelle.js modules/chat/repository.js
+m3/hotfix-1115-praesenz	2026-11-15	CONFLIT	10	0	5	8	 AuthGate.jsx data/backendFlag.js data/repositories/planung.js legacy/App.jsx lib/demoData.js lib/storage.js lib/verlaufTabelle.js modules/chat/repository.js
+m4/hotfix-1114-lecture-serie	2026-11-15	CONFLIT	1	0	0	0	 modules/chat/repository.js
+m4/hotfix-1115-archiv-weg	2026-11-15	CONFLIT	2	0	0	1	 data/repositories/planung.js modules/chat/repository.js
+m4/hotfix-1115-archiv-weg-sql	2026-11-15	CONFLIT	1	0	5	0	 modules/chat/repository.js
+m4/hotfix-1115-fehlt-absent	2026-11-15	CONFLIT	3	0	0	1	 data/repositories/planung.js lib/liesZeile.js modules/chat/repository.js
+m4/hotfix-1115-lies-zeile-rest	2026-11-15	CONFLIT	2	0	0	2	 data/repositories/planung.js modules/chat/repository.js
+m4/hotfix-1115-plan-doppel	2026-11-15	CONFLIT	2	0	0	0	 data/repositories/planung.js modules/chat/repository.js
+m4/hotfix-1115-plan-doppel-perf	2026-11-15	CONFLIT	2	0	0	0	 data/repositories/planung.js modules/chat/repository.js
+m4/hotfix-1115-plan-ohne-verlauf	2026-11-15	CONFLIT	4	0	1	1	 data/repositories/planung.js lib/liesZeile.js modules/chat/repository.js modules/ma/MaPlan.jsx
+m4/hotfix-1115-verlauf-aus	2026-11-15	CONFLIT	5	0	1	1	 data/repositories/planung.js lib/liesZeile.js lib/verlaufTabelle.js modules/chat/repository.js modules/ma/MaPlan.jsx
+m4/hotfix-1115-wochenplan-schnell	2026-11-15	CONFLIT	3	0	0	1	 data/repositories/planung.js lib/liesZeile.js modules/chat/repository.js
+m4/hotfix-sicherung-gel40-1115	2026-11-15	CONFLIT	0	0	0	1	
+m4/hotfix-sicherung-teile-1115	2026-11-15	CONFLIT	0	0	0	1	
+m4/t41-27b-c1-1115	2026-11-15	CONFLIT	0	0	1	0	
+m4/t42-c11-c12-b10-1114	2026-11-15	CONFLIT	3	0	0	0	 modules/audit/components/AuditParcours.jsx modules/ln/components/LnZeitraumEinstellung.jsx modules/lohn/einstellungen/LohnEinstellungen.jsx
+m4/t42-ist-person-pt409-1115	2026-11-15	CONFLIT	0	1	1	0	
+m4/t42-nav37-korrektur-1115	2026-11-15	CONFLIT	1	0	0	0	 modules/lohn/einstellungen/LohnEinstellungen.jsx
+m4/t42-sql-p89-1114	2026-11-15	CONFLIT	0	0	4	5	
+m4/t44-rollen-rechte-1115	2026-11-15	CONFLIT	2	0	0	1	 modules/kraftstoff/repository.js modules/kraftstoff/rueckzahlungAusnahme.js
+m5/t41-kaskaden-art-1115	2026-11-15	CONFLIT	1	0	0	0	 modules/verwaltung/repository.js
+m5/t41-ks04-12-1115	2026-11-15	CONFLIT	2	0	2	0	 modules/kraftstoff/repository.js modules/kraftstoff/rueckzahlungAusnahme.js
+m5/t41-ks04-fix-1115	2026-11-15	CONFLIT	1	0	1	0	 modules/kraftstoff/repository.js
+m5/t41-ln-a-fakten-1115	2026-11-15	CONFLIT	0	0	1	1	
+m5/t41-uk05-07-10-1115	2026-11-15	CONFLIT	2	0	2	0	 modules/unterkunft/logic.js modules/unterkunft/repository.js
+m5/t41-uk05-07-10-1115b	2026-11-15	CONFLIT	2	0	1	0	 modules/unterkunft/logic.js modules/unterkunft/repository.js
+m5/t41-vw02-1114	2026-11-15	CONFLIT	1	0	1	0	 modules/verwaltung/medizinOriginal.js
+m5/t41-vw05-1115	2026-11-15	CONFLIT	1	0	1	0	 modules/verwaltung/repository.js
+m6/diag-gel41-gatesweep-1115	2026-11-15	CONFLIT	1	0	0	0	 diagnose/gate-sweep.json
+m6/diag-gel41-gatesweep-f6-1115	2026-11-15	CONFLIT	2	0	2	19	 diagnose/gate-sweep.json diagnose/seiten-abdeckung.json
+m6/diag-gel41-prenoms-1115	2026-11-15	CONFLIT	0	0	0	1	
+m6/diag-gel41-registres-1115	2026-11-15	CONFLIT	2	0	2	18	 diagnose/gate-sweep.json diagnose/seiten-abdeckung.json
+m6/diag-t42-instrument-1115	2026-11-15	CONFLIT	2	0	2	17	 diagnose/gate-sweep.json diagnose/seiten-abdeckung.json
+m6/diag-t42-w3-1115	2026-11-15	CONFLIT	0	0	0	1	
+a/d8-1114	2026-11-14	CONFLIT	0	0	0	2	
+a/mig-1111	2026-11-14	CONFLIT	0	0	4	0	
+a/train38-1113	2026-11-14	CONFLIT	0	0	2	1	
+m1/ba-18-t03-v2-1113	2026-11-14	CONFLIT	7	0	3	1	 lib/backup.js lib/kvEigen.js modules/ma-profil/ProfilMaquette.jsx modules/unterkunft/components/UkProbleme.jsx modules/unterkunft/components/UnterkunftBereich.jsx
+m1/ba-22-d5-39-1113	2026-11-14	CONFLIT	9	0	7	1	 legacy/App.jsx lib/backup.js modules/bestaetigung/repository.js modules/einsatzsteuerung/components/NichtGesendetMarke.jsx modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m1/e7-qcm-1113	2026-11-14	CONFLIT	0	1	3	2	
+m2/a2-droits-a8-1114	2026-11-14	CONFLIT	0	0	1	0	
+m2/a2-droits-d6-1113	2026-11-14	CONFLIT	0	0	1	0	
+m2/a2-droits-d6app-1114	2026-11-14	CONFLIT	3	0	2	1	 modules/zeitbefund/components/IstOhnePerson.jsx modules/zeitbefund/components/Zeiterfassung.jsx modules/zeitbefund/repository.js
+m2/chef-serveur-2-regel38-1113	2026-11-14	CONFLIT	0	0	2	1	
+m3/b5-entscheidung-39-1113	2026-11-14	CONFLIT	3	0	1	2	 modules/lohn/components/AbwesenheitHinweise.jsx modules/lohn/urlaubKuerzung.js modules/verlauf/aktionen.js
+m3/fix-verw-2-reste-39-1113	2026-11-14	CONFLIT	7	0	0	0	 modules/verwaltung/ablaufPrioritaet.js modules/verwaltung/components/VerwaltungBereich.jsx modules/verwaltung/freigabeMelden.js modules/verwaltung/medizinOriginal.js
+m3/gf-profil-38-l6-1113-wip	2026-11-14	CONFLIT	3	0	1	1	 legacy/App.jsx lib/roles.js modules/koordination/gfKontrolle.js
+m3/lohnein-t1-40-1114	2026-11-14	CONFLIT	5	0	1	0	 modules/lohn/components/LohnBereich.jsx modules/lohn/einstellungen/LohnEinstellungen.jsx modules/lohn/einstellungen/katalog.js modules/lohn/einstellungen/regel.js
+m3/r2-purge-38-1113	2026-11-14	CONFLIT	0	0	0	1	
+m3/t31-39-1113	2026-11-14	CONFLIT	7	0	2	0	 legacy/App.jsx lib/dialogFokus.js modules/datencenter/components/DatencenterView.jsx modules/fuhrpark/components/FuhrparkBereich.jsx modules/ma/MaPlan.jsx
+m3/t40-lm-1114	2026-11-14	CONFLIT	0	0	0	3	
+m3/t40-lz-1114	2026-11-14	CONFLIT	2	0	0	0	 modules/maDesign2/stunden/Stunden.jsx modules/zeitMeldung/ZeitMeldung.jsx
+m3/t40-p15-cma-1114	2026-11-14	CONFLIT	1	0	0	0	 modules/maDesign2/stunden/Stunden.jsx
+m3/t40-p18-cma-1114	2026-11-14	CONFLIT	7	0	7	0	 modules/bestaetigung/repository.js modules/einsatzsteuerung/components/NichtGesendetMarke.jsx modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m3/t40-p25-cma-1114	2026-11-14	CONFLIT	1	0	0	0	 modules/einsatzsteuerung/planSenden.js
+m3/t40-plan-b-1114	2026-11-14	CONFLIT	6	0	6	0	 modules/bestaetigung/repository.js modules/einsatzsteuerung/components/NichtGesendetMarke.jsx modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m3/t41-LE-a-1114	2026-11-14	CONFLIT	3	0	1	2	 modules/lohn/components/BueroTab.jsx modules/lohn/components/LohnBereich.jsx modules/lohn/nachweis.js
+m3/t41-le-b-1114	2026-11-14	CONFLIT	3	0	0	2	 modules/lohn/abwesenheitHinweise.js modules/lohn/components/AbwesenheitHinweise.jsx modules/lohn/urlaubKuerzung.js
+m3/t41-lm-1114	2026-11-14	CONFLIT	0	0	0	2	
+m3/t41-lm2-1114	2026-11-14	CONFLIT	2	0	1	2	 modules/lohn/components/BueroTab.jsx modules/lohn/nachweis.js
+m3/t41-ln-a-1114	2026-11-14	CONFLIT	8	0	1	2	 lib/dokument/ablage.js lib/dokument/lnL1Schalter.js lib/dokument/planFolger.js lib/lnw.js modules/ln/components/LnPostfach.jsx modules/ln/components/LnZeitraumEinstellung.jsx
+m3/t41-lu-1114	2026-11-14	CONFLIT	6	0	1	1	 modules/abwesenheit/components/AbwesenheitenView.jsx modules/abwesenheit/logic.js modules/abwesenheit/luSchalter.js modules/abwesenheit/resturlaub.js
+m3/t41-lz-1114	2026-11-14	CONFLIT	10	0	6	2	 modules/abwesenheit/logic.js modules/durchfuehrung/krankZurueck.js modules/durchfuehrung/repository.js modules/maDesign2/stunden/Stunden.jsx
+m3/t41-ma-a-1114	2026-11-14	CONFLIT	8	0	6	1	 lib/maStartPlan.js lib/maStartVorladen.js ma/profilHilfen.js modules/abwesenheit/components/MaAntragAktionen.jsx modules/abwesenheit/repository.js
+m3/t41-ma-b-1114	2026-11-14	CONFLIT	0	0	1	0	
+m3/t41-p47-cma-1114	2026-11-14	CONFLIT	1	0	1	0	 modules/schale/startWahl.js
+m3/t41-p75-cma-1114	2026-11-14	CONFLIT	8	0	1	2	 lib/dokument/ablage.js lib/dokument/lnL1Schalter.js lib/dokument/planFolger.js lib/lnw.js modules/ln/components/LnPostfach.jsx modules/ln/components/LnZeitraumEinstellung.jsx
+m3/t41-plan-a-1114	2026-11-14	CONFLIT	3	0	2	1	 data/repositories/planung.js lib/dispo/wocheErsetzenPlan.js modules/assistent/kiFluss.js
+m3/t41-plan-b-1114	2026-11-14	CONFLIT	6	0	7	0	 modules/bestaetigung/repository.js modules/einsatzsteuerung/components/NichtGesendetMarke.jsx modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m3/t41b-ln-a-1114	2026-11-14	CONFLIT	18	0	1	13	 public/_headers data/backendFlag.js data/repositories/planung.js legacy/App.jsx lib/dokument/ablage.js lib/dokument/lnL2Schalter.js lib/dokument/unterschrift.js
+m3/t41c-ln-a-1114	2026-11-14	CONFLIT	1	0	0	0	 lib/dokument/ablage.js
+m3/t42-f3-plan-a-1114	2026-11-14	CONFLIT	1	0	0	0	 data/repositories/planung.js
+m3/t42-le-b-1114	2026-11-14	CONFLIT	8	0	1	2	 lib/lnOptimierung.js modules/lohn/abwesenheitHinweise.js modules/lohn/components/AbwesenheitHinweise.jsx modules/lohn/components/LohnBereich.jsx
+m3/t42-lm-1114	2026-11-14	CONFLIT	13	0	3	4	 lib/lnOptimierung.js lib/lohn.js lib/vertrag.js modules/lohn/abwesenheitHinweise.js modules/lohn/components/AbwesenheitHinweise.jsx modules/lohn/components/BueroTab.jsx
+m3/t42-ln-a-1114	2026-11-14	CONFLIT	8	0	1	2	 lib/dokument/ablage.js lib/dokument/lnL1Schalter.js lib/dokument/planFolger.js lib/lnw.js modules/ln/components/LnPostfach.jsx modules/ln/components/LnZeitraumEinstellung.jsx
+m3/t42-lu-1114	2026-11-14	CONFLIT	7	0	1	1	 modules/abwesenheit/components/AbwesenheitenView.jsx modules/abwesenheit/logic.js modules/abwesenheit/luSchalter.js modules/abwesenheit/repository.js
+m3/t42-lz-1114	2026-11-14	CONFLIT	10	0	6	2	 modules/abwesenheit/logic.js modules/durchfuehrung/krankZurueck.js modules/durchfuehrung/repository.js modules/maDesign2/stunden/Stunden.jsx
+m3/t42-ma-a-1114	2026-11-14	CONFLIT	9	0	9	1	 lib/maStartPlan.js lib/maStartVorladen.js ma/profilHilfen.js modules/abwesenheit/components/MaAntragAktionen.jsx modules/abwesenheit/repository.js
+m3/t42-ma-b-1114	2026-11-14	CONFLIT	0	0	1	0	
+m3/t42-plan-a-1114	2026-11-14	CONFLIT	4	0	4	1	 data/repositories/planung.js lib/dispo/wocheErsetzenPlan.js lib/duplikationSchreiben.js modules/assistent/kiFluss.js
+m3/t42-plan-b-1114	2026-11-14	CONFLIT	6	0	7	0	 modules/bestaetigung/repository.js modules/einsatzsteuerung/components/NichtGesendetMarke.jsx modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m3/t42b-ln-a-1114	2026-11-14	CONFLIT	15	0	1	12	 public/_headers data/backendFlag.js data/repositories/planung.js legacy/App.jsx lib/dokument/sakraAendern.js lib/imLeerlauf.js lib/storage.js
+m3/t42b-plan-b-1114	2026-11-14	CONFLIT	0	0	4	0	
+m3/t42c-ln-a-1114	2026-11-14	CONFLIT	0	0	1	0	
+m3/t42d-app37-1114	2026-11-14	CONFLIT	1	0	0	0	 modules/fuhrpark/tuevNeu.js
+m3/t42d-plan-b-1114	2026-11-14	CONFLIT	1	0	1	0	 modules/diagnose/errorLog.js
+m3/t42e-lnp3-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/r-paie-ld7-39-1113	2026-11-14	CONFLIT	0	0	1	0	
+m4/t39-liens-1114	2026-11-14	CONFLIT	1	0	0	2	 diagnose/gate-sweep.json
+m4/t39-liens-1114-v2	2026-11-14	CONFLIT	0	0	0	2	
+m4/t40-a11y-1114	2026-11-14	CONFLIT	1	0	0	0	 styles/bueroEcrans.js
+m4/t40-acte-433300-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t40-aktionen-1114	2026-11-14	CONFLIT	1	0	0	0	 modules/verlauf/aktionen.js
+m4/t40-d5-sql-jumeau-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t40-f6-schluessel-1114	2026-11-14	CONFLIT	1	0	1	0	 data/repositories/planung.js
+m4/t40-h10-1114	2026-11-14	CONFLIT	0	0	1	3	
+m4/t40-horsligne-1114	2026-11-14	CONFLIT	2	0	0	0	 public/_headers vite.config.js
+m4/t40-ld-P04-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t40-ld-P06-1114	2026-11-14	CONFLIT	0	0	1	1	
+m4/t40-ld-P06v2-1114	2026-11-14	CONFLIT	0	0	0	1	
+m4/t40-ld-P07-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t40-socle-1114	2026-11-14	CONFLIT	3	0	0	0	 data/backendFlag.js lib/storage.js supabase.js
+m4/t40-sql-1114	2026-11-14	CONFLIT	0	2	3	3	
+m4/t40-sql-v2-1114	2026-11-14	CONFLIT	0	0	3	4	
+m4/t40-verlauf-1114	2026-11-14	CONFLIT	3	0	0	0	 data/repositories/planung.js lib/baustelleCascade.js lib/verlaufTabelle.js
+m4/t40-vollzugriff-1114	2026-11-14	CONFLIT	1	0	0	0	 lib/rechteSpeicher.js
+m4/t41-a11y-1114	2026-11-14	CONFLIT	5	0	1	0	 modules/fuhrpark/components/FuhrparkBereich.jsx modules/material/components/MaterialAktionSheet.jsx modules/material/components/MaterialMaBereich.jsx
+m4/t41-a11y-p87-schalter-1114	2026-11-14	CONFLIT	2	0	0	0	 diagnose/gate-sweep.json styles/responsiveGesamtSchalter.js
+m4/t41-datencenter-1114	2026-11-14	CONFLIT	5	0	1	0	 modules/audit/components/AuditMappe.jsx modules/audit/components/AuditParcours.jsx modules/dateien/components/DokumentAnsicht.jsx modules/datencenter/components/DatencenterNachweisPaket.jsx
+m4/t41-diag-1114	2026-11-14	CONFLIT	3	0	1	11	 public/_headers diagnose/seiten-abdeckung.json vite.config.js
+m4/t41-droits-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t41-e2-a8-recapture-1114	2026-11-14	CONFLIT	0	0	2	0	
+m4/t41-etat-client-1114	2026-11-14	CONFLIT	0	0	0	1	
+m4/t41-fakten-bc-1114	2026-11-14	CONFLIT	0	0	0	1	
+m4/t41-horsligne-1114	2026-11-14	CONFLIT	2	0	0	0	 public/_headers vite.config.js
+m4/t41-iife-banc-1114	2026-11-14	CONFLIT	0	0	7	0	
+m4/t41-p52-akteur-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t41-p52-feld-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t41-perf-1114	2026-11-14	CONFLIT	1	0	2	4	 lib/imLeerlauf.js
+m4/t41-rappels-1114	2026-11-14	CONFLIT	5	0	2	0	 modules/chat/components/AlleMitarbeiterKanal.jsx modules/chat/repository.js modules/notifications/components/NotificationBell.jsx modules/notifications/logic.js
+m4/t41-registre-1114	2026-11-14	CONFLIT	1	0	0	0	 diagnose/gate-sweep.json
+m4/t41-reparatur-katalog-1114	2026-11-14	CONFLIT	0	0	2	1	
+m4/t41-sandkasten-1114	2026-11-14	CONFLIT	1	0	0	0	 modules/notifications/logic.js
+m4/t41-sim5-ancre-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t41-socle-1114	2026-11-14	CONFLIT	3	0	2	0	 data/backendFlag.js lib/storage.js supabase.js
+m4/t41-sql-1114	2026-11-14	CONFLIT	0	2	3	3	
+m4/t41-sql-v2-1114	2026-11-14	CONFLIT	0	0	3	5	
+m4/t41-uk-suite-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t41-verlauf-1114	2026-11-14	CONFLIT	3	1	4	3	 data/repositories/planung.js lib/baustelleCascade.js lib/verlaufTabelle.js
+m4/t41-vw02-medizinsicht-1114	2026-11-14	CONFLIT	2	0	1	0	 modules/verwaltung/medizinOriginal.js modules/verwaltung/medizinSicht.js
+m4/t41-vw04-maske-1114	2026-11-14	CONFLIT	2	0	0	0	 modules/verwaltung/components/VerwaltungBereich.jsx modules/verwaltung/medizinSicht.js
+m4/t41-vw04-maske-v2-1114	2026-11-14	CONFLIT	3	0	1	2	 lib/rechteKatalog.js modules/verwaltung/components/VerwaltungBereich.jsx modules/verwaltung/medizinSicht.js
+m4/t42-a11y-1114	2026-11-14	CONFLIT	6	0	1	0	 modules/fuhrpark/components/FuhrparkBereich.jsx modules/maHeute/components/HeuteKarten.jsx modules/material/components/MaterialAktionSheet.jsx
+m4/t42-auth-1114	2026-11-14	CONFLIT	1	0	1	0	 AuthGate.jsx
+m4/t42-b4-1114	2026-11-14	CONFLIT	5	0	1	0	 modules/audit/components/AuditMappe.jsx modules/audit/components/AuditParcours.jsx modules/dateien/components/DokumentAnsicht.jsx modules/datencenter/components/DatencenterNachweisPaket.jsx
+m4/t42-b5-1114	2026-11-14	CONFLIT	5	0	1	0	 modules/audit/components/AuditMappe.jsx modules/audit/components/AuditParcours.jsx modules/dateien/components/DokumentAnsicht.jsx modules/datencenter/components/DatencenterNachweisPaket.jsx
+m4/t42-droits-1114	2026-11-14	CONFLIT	0	0	0	1	
+m4/t42-droits-p48-1114	2026-11-14	CONFLIT	0	0	0	1	
+m4/t42-h10-1114	2026-11-14	CONFLIT	0	0	1	0	
+m4/t42-h7-1114	2026-11-14	CONFLIT	0	0	1	3	
+m4/t42-h9-1114	2026-11-14	CONFLIT	0	0	3	3	
+m4/t42-horsligne-1114	2026-11-14	CONFLIT	2	0	0	0	 public/_headers vite.config.js
+m4/t42-porte-escalier-1114	2026-11-14	CONFLIT	1	0	2	3	 lib/imLeerlauf.js
+m4/t42-rappels-1114	2026-11-14	CONFLIT	7	0	2	0	 modules/chat/components/AlleMitarbeiterKanal.jsx modules/chat/gruppen.js modules/chat/repository.js modules/dispoteam/komm/KommTeam.jsx modules/notifications/components/NotificationBell.jsx
+m4/t42-socle-1114	2026-11-14	CONFLIT	5	4	8	3	 data/backendFlag.js data/kvSpiegelKv4.js lib/liesZeile.js lib/storage.js supabase.js
+m4/t42-sql-1114	2026-11-14	CONFLIT	0	2	3	3	
+m4/t42-sql-b14-1114	2026-11-14	CONFLIT	0	0	4	5	
+m4/t42-sql-h10-1114	2026-11-14	CONFLIT	0	1	5	5	
+m4/t42-sql-p94-1114	2026-11-14	CONFLIT	0	0	4	5	
+m4/t42-sql-v2-1114	2026-11-14	CONFLIT	0	0	4	5	
+m4/train40-cand-1114	2026-11-14	CONFLIT	8	0	0	1	 public/_headers data/backendFlag.js data/repositories/planung.js legacy/App.jsx lib/storage.js styles/bueroEcrans.js supabase.js vite.config.js
+m4/train41-cand-1114	2026-11-14	CONFLIT	14	0	1	12	 public/_headers data/backendFlag.js data/repositories/planung.js legacy/App.jsx lib/imLeerlauf.js lib/storage.js modules/abwesenheit/components/AbwesenheitenView.jsx
+m4/train42-cand-1114	2026-11-14	CONFLIT	14	0	1	12	 public/_headers data/backendFlag.js data/repositories/planung.js legacy/App.jsx lib/imLeerlauf.js lib/storage.js modules/abwesenheit/components/AbwesenheitenView.jsx
+m5/t39-rouges-optA-1114	2026-11-14	CONFLIT	1	0	0	0	 diagnose/gate-sweep.json
+m5/t40-aenderung-geste-1114	2026-11-14	CONFLIT	4	0	4	18	 diagnose/gate-sweep.json lib/echtzeitKarte.js lib/rechteSpeicher.js modules/durchfuehrung/repository.js
+m5/t40-e1-1114	2026-11-14	CONFLIT	0	0	1	0	
+m5/t40-lm-setpaket-1114	2026-11-14	CONFLIT	0	0	1	0	
+m5/t40-p18-verw-1114	2026-11-14	CONFLIT	5	0	2	16	 lib/echtzeitKarte.js lib/rechteSpeicher.js modules/durchfuehrung/repository.js modules/verwaltung/hooks.js modules/verwaltung/waOhneUmhaengen.js
+m5/t40-r2-1114	2026-11-14	CONFLIT	1	0	0	0	 data/repositories/planung.js
+m5/t40-uk-01-1114	2026-11-14	CONFLIT	3	0	1	0	 modules/unterkunft/components/UkProbleme.jsx modules/unterkunft/components/UnterkunftBereich.jsx modules/unterkunft/repository.js
+m5/t41-LE-a-1114-r	2026-11-14	CONFLIT	6	0	2	3	 modules/lohn/components/BueroTab.jsx modules/lohn/components/LohnBereich.jsx modules/lohn/nachweis.js modules/lohn/stundenzettelRegel.js modules/statistik/lohnkosten.js
+m5/t41-ba04-1114	2026-11-14	CONFLIT	0	0	0	1	
+m5/t41-c1a-1114	2026-11-14	CONFLIT	3	0	1	1	 modules/koordination/components/GfCockpit.jsx modules/koordination/gfKontrolle.js modules/koordination/logic.js
+m5/t41-c1a-2-1114	2026-11-14	CONFLIT	2	0	1	0	 modules/koordination/components/GfCockpit.jsx modules/koordination/logic.js
+m5/t41-c1a-gf04-1114	2026-11-14	CONFLIT	1	0	0	0	 modules/koordination/components/GfReiter.jsx
+m5/t41-c1b-1114	2026-11-14	CONFLIT	3	0	1	1	 modules/koordination/components/GfCockpit.jsx modules/koordination/gfKontrolle.js modules/koordination/logic.js
+m5/t41-c2a-1114	2026-11-14	CONFLIT	3	0	4	5	 modules/statistik/befunde.js modules/statistik/logic.js modules/statistik/wirtschaft.js
+m5/t41-c2b-statistik-1114	2026-11-14	CONFLIT	1	0	0	3	 modules/statistik/lohnkosten.js
+m5/t41-c3b-1114	2026-11-14	CONFLIT	2	0	0	0	 modules/projekte/components/NachtragZahlung.jsx modules/projekte/repository.js
+m5/t41-c5-1114	2026-11-14	CONFLIT	6	0	3	0	 modules/kraftstoff/components/KraftstoffAnfrage.jsx modules/kraftstoff/components/MeineAnfragen.jsx modules/kraftstoff/components/RueckzahlungAusnahmen.jsx
+m5/t41-c6a-1114	2026-11-14	CONFLIT	5	0	2	0	 modules/fuhrpark/bedarfGlocke.js modules/fuhrpark/components/AnfrageZuordnen.jsx modules/fuhrpark/fz02Schalter.js modules/fuhrpark/reparaturFreigabe.js
+m5/t41-c6b-1114	2026-11-14	CONFLIT	0	0	2	2	
+m5/t41-c8-unterkunft-1114	2026-11-14	CONFLIT	5	0	2	1	 modules/unterkunft/components/UkProbleme.jsx modules/unterkunft/components/UnterkunftBereich.jsx modules/unterkunft/entscheidungRoh.js modules/unterkunft/logic.js
+m5/t41-c9-1114	2026-11-14	CONFLIT	5	0	0	0	 ma/profilHilfen.js modules/ma-profil/meineDokumente.js modules/verwaltung/components/PlansperreJeFunktion.jsx modules/verwaltung/plansperreFunktion.js
+m5/t41-fakten-uk-1114	2026-11-14	CONFLIT	0	0	0	1	
+m5/t41-fz02-1114	2026-11-14	CONFLIT	4	0	4	0	 lib/dokument/lnL1Schalter.js modules/fuhrpark/fz02Schalter.js modules/zeitbefund/schichtFahrtNachtrag.js modules/zeitbefund/zfMineurs.js
+m5/t41-j1-maplan-1114	2026-11-14	CONFLIT	1	0	1	0	 modules/ma/MaPlan.jsx
+m5/t41-ln-a-1114-r	2026-11-14	CONFLIT	6	0	0	2	 lib/dokument/ablage.js lib/dokument/planFolger.js lib/lnw.js modules/ln/components/LnPostfach.jsx modules/ln/components/LnZeitraumEinstellung.jsx
+m5/t41-lz-1114-r	2026-11-14	CONFLIT	14	0	6	3	 modules/abwesenheit/components/AbwesenheitenView.jsx modules/abwesenheit/luSchalter.js modules/abwesenheit/resturlaub.js modules/durchfuehrung/krankZurueck.js
+m5/t41-material-1114	2026-11-14	CONFLIT	7	0	2	16	 lib/echtzeitKarte.js lib/rechteSpeicher.js modules/durchfuehrung/repository.js modules/material/components/MaterialAktionSheet.jsx modules/material/components/MaterialMaBereich.jsx
+m5/t41-p57b-1114	2026-11-14	CONFLIT	4	0	1	0	 ma/profilHilfen.js modules/ma-profil/ProfilMaquette.jsx modules/ma-profil/meineDokumente.js modules/verwaltung/repository.js
+m5/t41-plan-a-1114-r	2026-11-14	CONFLIT	3	0	3	1	 data/repositories/planung.js lib/dispo/wocheErsetzenPlan.js modules/assistent/kiFluss.js
+m5/t41-plan-b-1114-r	2026-11-14	CONFLIT	6	0	8	1	 modules/bestaetigung/repository.js modules/einsatzsteuerung/components/NichtGesendetMarke.jsx modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m5/t41-pn-01-05-1114	2026-11-14	CONFLIT	2	0	0	0	 modules/projekte/components/LvLosePanel.jsx modules/projekte/components/LvWaechter.jsx
+m5/t41-rech-schirm-1114	2026-11-14	CONFLIT	14	0	6	3	 modules/abwesenheit/components/AbwesenheitenView.jsx modules/abwesenheit/luSchalter.js modules/abwesenheit/resturlaub.js modules/durchfuehrung/krankZurueck.js
+m5/t41-rollen-r33-1114	2026-11-14	CONFLIT	0	0	1	0	
+m5/t41-sql-1114	2026-11-14	CONFLIT	0	0	3	1	
+m5/t41-vw03-04-1114	2026-11-14	CONFLIT	0	0	3	0	
+m5/t41-vw05-1114	2026-11-14	CONFLIT	1	0	0	0	 modules/verwaltung/repository.js
+m5/t41-vw06-1114	2026-11-14	CONFLIT	1	0	0	0	 modules/verwaltung/logic.js
+m5/t41-vw18-1114	2026-11-14	CONFLIT	14	0	7	2	 modules/abwesenheit/components/AbwesenheitenView.jsx modules/abwesenheit/luSchalter.js modules/abwesenheit/resturlaub.js modules/durchfuehrung/krankZurueck.js
+m5/t42-c2b-statistik-1114	2026-11-14	CONFLIT	1	0	0	3	 modules/statistik/lohnkosten.js
+m5/t42-c6a-1114	2026-11-14	CONFLIT	5	0	2	0	 modules/fuhrpark/bedarfGlocke.js modules/fuhrpark/components/AnfrageZuordnen.jsx modules/fuhrpark/fz02Schalter.js modules/fuhrpark/reparaturFreigabe.js
+m5/t42-c9-1114	2026-11-14	CONFLIT	1	0	0	0	 modules/verwaltung/hooks.js
+m5/t42-etat-cible-1114	2026-11-14	CONFLIT	0	0	0	2	
+m5/t42-f3-plan-a-1114-r	2026-11-14	CONFLIT	2	0	0	4	 data/repositories/planung.js modules/durchfuehrung/repository.js
+m5/t42-leerstand-1114	2026-11-14	CONFLIT	5	0	3	1	 modules/unterkunft/components/UkProbleme.jsx modules/unterkunft/components/UnterkunftBereich.jsx modules/unterkunft/entscheidungRoh.js modules/unterkunft/logic.js
+m5/t42-lm-1114-r	2026-11-14	CONFLIT	13	0	3	4	 lib/lnOptimierung.js lib/lohn.js lib/vertrag.js modules/lohn/abwesenheitHinweise.js modules/lohn/components/AbwesenheitHinweise.jsx modules/lohn/components/BueroTab.jsx
+m5/t42-lz-1114-r	2026-11-14	CONFLIT	16	0	7	3	 modules/abwesenheit/components/AbwesenheitenView.jsx modules/abwesenheit/luSchalter.js modules/abwesenheit/repository.js modules/abwesenheit/resturlaub.js
+m5/t42-material-1114	2026-11-14	CONFLIT	3	0	3	15	 lib/echtzeitKarte.js modules/durchfuehrung/repository.js modules/material/components/MaterialVerfolgung.jsx
+m5/t42-pn-20-1114	2026-11-14	CONFLIT	3	0	1	0	 modules/projekte/components/NachtragZahlung.jsx modules/projekte/components/ProjekteBereich.jsx modules/projekte/repository.js
+m5/t42-pn18-1114	2026-11-14	CONFLIT	2	0	0	1	 modules/statistik/components/StatistikBereich.jsx modules/statistik/nachtragPeriode.js
+m5/t42-sm14-1114	2026-11-14	CONFLIT	2	0	0	0	 modules/smart/components/LageMitarbeiter.jsx modules/smart/schalter.js
+m5/t42-w2-datenschicht-1114	2026-11-14	CONFLIT	1	0	0	0	 lib/echtzeitKarte.js
+a/train39-1113	2026-11-13	CONFLIT	4	0	3	2	 modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx modules/fuhrpark/repository.js modules/material/components/MaterialPostfach.jsx modules/material/repository.js
+m1/a2-outils-premier-tour-1113	2026-11-13	CONFLIT	5	0	0	0	 AuthGate.jsx modules/assistent/components/AssistentFrage.jsx modules/diagnose/components/DiagnoseView.jsx modules/statistik/components/KostenInventar.jsx
+m1/a3-app-fix-1113	2026-11-13	CONFLIT	1	0	0	1	 legacy/App.jsx
+m1/a3-lib-1113	2026-11-13	CONFLIT	0	0	4	1	
+m1/a3-lib-fix-1113	2026-11-13	CONFLIT	5	0	0	1	 legacy/App.jsx lib/bedarfsprognose.js lib/eigene-unterweisungen.js modules/ln/logic.js modules/ln/management.js
+m1/a3-lib-wagon37-1113	2026-11-13	CONFLIT	3	0	0	1	 legacy/App.jsx modules/ln/logic.js modules/ln/management.js
+m1/a3-sql-fix-1113	2026-11-13	CONFLIT	0	0	0	2	
+m1/ba-04-arbeitsunfall-36-1112	2026-11-13	CONFLIT	0	0	0	1	
+m1/ba-13-36-2-1112	2026-11-13	CONFLIT	1	0	0	0	 modules/unterkunft/repository.js
+m1/ba-13-t06-37-1113	2026-11-13	CONFLIT	1	0	0	1	 modules/abwesenheit/components/MaUrlaubAenderung.jsx
+m1/ba-15-g20-1112	2026-11-13	CONFLIT	0	0	1	1	
+m1/ba-18-d5-mig-39-1113	2026-11-13	CONFLIT	0	0	2	0	
+m1/ba-19-t38r16-1113	2026-11-13	CONFLIT	0	0	1	1	
+m1/ba-20-t48-v2-1113	2026-11-13	CONFLIT	5	0	2	2	 modules/bautagebuch/components/BautagebuchBuero.jsx modules/bautagebuch/components/BautagebuchEintrag.jsx modules/bautagebuch/logic.js modules/bautagebuch/repository.js
+m1/ba-21-T05-37-1113	2026-11-13	CONFLIT	2	0	0	3	 modules/maDesign2/stunden/Stunden.jsx modules/zeitMeldung/ZeitMeldung.jsx
+m1/ba-22-T10-37-1113	2026-11-13	CONFLIT	0	0	0	2	
+m1/ba-23-T51-37-1113	2026-11-13	CONFLIT	5	0	0	0	 modules/projekte/components/TrackerCockpit.jsx modules/projekte/components/TrackerKurve.jsx modules/projekte/components/TrackerLos.jsx modules/projekte/components/TrackerLoseVergleich.jsx
+m1/rendu-38-austritt-1113	2026-11-13	CONFLIT	0	0	2	1	
+m1/rendu-38-maregel-1113	2026-11-13	CONFLIT	0	0	1	0	
+m1/sans-npx-2-1113	2026-11-13	CONFLIT	0	0	2	8	
+m2/a2-droits-verlauf-1113	2026-11-13	CONFLIT	0	0	1	1	
+m2/a2-partiels-1113	2026-11-13	CONFLIT	0	0	1	0	
+m2/a2-partiels-mineures-1113	2026-11-13	CONFLIT	21	0	1	2	 lib/befehle.metier.js lib/ketten/repository.js modules/abschluss/components/MonatsAbschluss.jsx modules/abschluss/logic.js modules/abschluss/repository.js
+m2/a2-plan-09-nacht-1113	2026-11-13	CONFLIT	4	0	0	3	 lib/arbzgSchreiben.js modules/assistent/arbzgZelle.js modules/assistent/vorwarnen.js modules/verlauf/aktionen.js
+m2/a2-plan-1113	2026-11-13	CONFLIT	0	0	2	0	
+m2/a2-plan-14-1113	2026-11-13	CONFLIT	1	0	0	0	 modules/verlauf/aktionen.js
+m2/q6-je-konto-1112	2026-11-13	CONFLIT	0	0	1	3	
+m2/s-lib37-waise-brouillon-1113	2026-11-13	CONFLIT	0	0	0	2	
+m2/train39-v1-propre-1113	2026-11-13	CONFLIT	7	0	3	2	 modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx modules/bautagebuch/components/BautagebuchBuero.jsx modules/bautagebuch/components/BautagebuchEintrag.jsx
+m2/verw-c-38-1113	2026-11-13	CONFLIT	2	0	1	1	 modules/fuhrpark/repository.js modules/material/repository.js
+m3/av02-38-1113	2026-11-13	CONFLIT	4	0	0	0	 modules/verwaltung/bestandsschutzErneuerung.js modules/verwaltung/components/VerwaltungBereich.jsx modules/verwaltung/logic.js modules/verwaltung/repository.js
+m3/ba05-w2-38-1113	2026-11-13	CONFLIT	2	0	0	0	 modules/fuhrpark/repository.js modules/material/components/MaterialPostfach.jsx
+m3/ba06-b3-38-1113	2026-11-13	CONFLIT	0	0	2	3	
+m3/sicht-pa-prod-46b5-1113	2026-11-13	CONFLIT	0	0	1	0	
+m3/t01-warteschlange-38-1113	2026-11-13	CONFLIT	1	0	0	1	 modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx
+m3/t31-37-1113	2026-11-13	CONFLIT	7	0	1	0	 legacy/App.jsx lib/dialogFokus.js modules/datencenter/components/DatencenterView.jsx modules/fuhrpark/components/FahrzeugProtokollSheet.jsx
+m3/t36-w1-37-1113	2026-11-13	CONFLIT	0	0	5	2	
+m3/t36-w2-37-1113-wip	2026-11-13	CONFLIT	1	0	5	1	 legacy/App.jsx
+m3/t36-w2-38-1113-wip	2026-11-13	CONFLIT	1	0	5	2	 legacy/App.jsx
+m3/t48-38-1113	2026-11-13	CONFLIT	3	0	0	1	 modules/bautagebuch/components/BautagebuchBuero.jsx modules/bautagebuch/components/BautagebuchEintrag.jsx modules/diagnose/sammler.js
+m3/t50-38-voie-i-1113	2026-11-13	CONFLIT	1	0	0	0	 modules/kraftstoff/repository.js
+m3/wip-b5-kuerzung-1113	2026-11-13	CONFLIT	2	0	1	1	 modules/lohn/abwesenheitHinweise.js modules/lohn/components/AbwesenheitHinweise.jsx
+a/chef-uniques-fonte33-1111	2026-11-12	CONFLIT	1	0	0	0	 legacy/App.jsx
+a/chef-uniques-smart-1112	2026-11-12	CONFLIT	1	0	0	0	 legacy/App.jsx
+a/g13-demo-1112	2026-11-12	CONFLIT	2	0	1	1	 data/repositories/planung.js modules/demo/global.js
+a/kontrollen-wer-purge-1111	2026-11-12	CONFLIT	1	0	0	13	 diagnose/gate-sweep.json
+a/l-audit-lohn-1111	2026-11-12	CONFLIT	5	0	2	3	 data/backendFlag.js lib/lnw.js lib/lnwMaterial.js lib/lohn.js lib/vertrag.js
+a/l-audit-lohn-2-1111	2026-11-12	CONFLIT	6	0	3	3	 data/backendFlag.js lib/dates.js lib/lnw.js lib/lnwMaterial.js lib/lohn.js lib/vertrag.js
+a/l-audit-lohn-3-1111	2026-11-12	CONFLIT	2	0	1	0	 modules/statistik/components/StatistikBereich.jsx modules/statistik/logic.js
+a/l-audit-mix-1111	2026-11-12	CONFLIT	11	0	0	1	 lib/adresseUmbenennen.js lib/assistent/dauerauftraege.js lib/assistent/lesehilfe.js lib/baustellen-adresse.js lib/bedarfsprognose.js lib/dates.js
+a/l-refus-10-1111	2026-11-12	CONFLIT	1	0	0	1	 lib/rechteKatalog.js
+a/l-refus-7-1111	2026-11-12	CONFLIT	1	0	0	0	 supabase.js
+a/l-refus-9-1111	2026-11-12	CONFLIT	1	0	0	0	 supabase.js
+a/l-refus-9b-1111	2026-11-12	CONFLIT	1	0	1	1	 lib/vertrag.js
+a/l-refus-g13-1111	2026-11-12	CONFLIT	1	0	0	1	 lib/rechteKatalog.js
+a/off-l-03-lib-1112	2026-11-12	CONFLIT	2	0	0	0	 lib/storage.js supabase.js
+a/perf-plan-2-verlauf-1111	2026-11-12	CONFLIT	1	0	0	0	 lib/verlaufTabelle.js
+a/rest-ohne-sitzung-c502-1112	2026-11-12	CONFLIT	0	0	1	0	
+a/t18-1112	2026-11-12	CONFLIT	0	0	1	5	
+a/u-app1-adrfelder-1111	2026-11-12	CONFLIT	1	0	1	0	 legacy/App.jsx
+a/u-app1-ba02-26-1111	2026-11-12	CONFLIT	1	0	0	0	 legacy/App.jsx
+a/u-app1-ba07-f9-1111	2026-11-12	CONFLIT	1	0	0	0	 legacy/App.jsx
+a/u-app1-f-1111	2026-11-12	CONFLIT	1	0	0	0	 legacy/App.jsx
+a/u-app1-lotc-fusion-1111	2026-11-12	CONFLIT	9	0	20	3	 data/repositories/auditMappe.js legacy/App.jsx lib/backup.js lib/storage.js modules/dispoteam/komm/KommTeam.jsx modules/einsatzsteuerung/components/SchichtDetail.jsx
+a/u-app1-wochejahr-1111	2026-11-12	CONFLIT	1	0	1	1	 legacy/App.jsx
+a/u-app3-archiv-1112	2026-11-12	CONFLIT	3	0	0	1	 data/repositories/planung.js legacy/App.jsx lib/echtzeitKarte.js
+a/u-app3-c-1111	2026-11-12	CONFLIT	5	0	1	0	 modules/fahrgemeinschaft/components/FgProbleme.jsx modules/fahrgemeinschaft/repository.js modules/material/components/MaterialMaBereich.jsx
+a/u-app3-d-1111	2026-11-12	CONFLIT	1	0	6	1	 legacy/App.jsx
+a/u-app3-e-1111	2026-11-12	CONFLIT	2	0	0	0	 legacy/App.jsx modules/verlauf/aktionen.js
+a/u-app3-f-1111	2026-11-12	CONFLIT	1	0	3	0	 legacy/App.jsx
+a/u-app3-fzteam-1112	2026-11-12	CONFLIT	7	0	4	4	 legacy/App.jsx lib/echtzeitKarte.js lib/roles.js modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx modules/fuhrpark/repository.js modules/fuhrpark/teamFahrzeugeLesen.js
+a/u-app3-g-1111	2026-11-12	CONFLIT	1	0	3	0	 legacy/App.jsx
+a/u-app3-h-1111	2026-11-12	CONFLIT	7	0	5	0	 legacy/App.jsx lib/echtzeitKarte.js modules/fahrgemeinschaft/components/FgProbleme.jsx modules/fahrgemeinschaft/repository.js modules/material/components/MaterialMaBereich.jsx
+a/u-app3-t34t45-1112	2026-11-12	CONFLIT	1	0	1	3	 legacy/App.jsx
+a/w1-verlauf-lib-1112	2026-11-12	CONFLIT	1	0	1	2	 lib/verlaufTabelle.js
+a/zero35-1112	2026-11-12	CONFLIT	0	0	1	0	
+m1/audit-ba01-1112	2026-11-12	CONFLIT	0	0	1	0	
+m1/audit-ba13-1112	2026-11-12	CONFLIT	0	0	2	0	
+m1/audit-ba16-1112	2026-11-12	CONFLIT	0	0	4	0	
+m1/audit-ba17-1112	2026-11-12	CONFLIT	0	0	1	0	
+m1/ba-01-edge-version-1112	2026-11-12	CONFLIT	0	0	0	2	
+m1/ba-01-eslint-profil-1112	2026-11-12	CONFLIT	1	0	0	0	 modules/ma-profil/ProfilMaquette.jsx
+m1/ba-01-ma-1111	2026-11-12	CONFLIT	4	0	1	0	 modules/maB3/MaterialMa.jsx modules/maDesign2/plan/Plan.jsx modules/maTeamB1/TeamMaB1.jsx modules/maTeamB1/teamZiel.js
+m1/ba-01-ma-propre-1112	2026-11-12	CONFLIT	4	0	1	0	 modules/maB3/MaterialMa.jsx modules/maDesign2/plan/Plan.jsx modules/maTeamB1/TeamMaB1.jsx modules/maTeamB1/teamZiel.js
+m1/ba-02-dispo-1111	2026-11-12	CONFLIT	7	0	5	0	 modules/einsatzsteuerung/components/PlanSendenKnopf.jsx modules/einsatzsteuerung/components/PlanungsPanel.jsx modules/einsatzsteuerung/sollZuTun.js
+m1/ba-02-f6-quelle-1111	2026-11-12	CONFLIT	2	0	1	0	 modules/koordination/components/Entscheidungsfeld.jsx modules/koordination/quelleLabel.js
+m1/ba-02-plan-gesendet-1111	2026-11-12	CONFLIT	1	0	1	0	 modules/einsatzsteuerung/components/PlanSendenKnopf.jsx
+m1/ba-02-rot-0611-1111	2026-11-12	CONFLIT	0	0	1	0	
+m1/ba-04-chantier-1111	2026-11-12	CONFLIT	5	0	1	0	 modules/durchfuehrung/krankZurueck.js modules/durchfuehrung/repository.js modules/projekte/components/LvLosePanel.jsx modules/projekte/components/LvWaechter.jsx
+m1/ba-04-t01-ohne-netz-1112	2026-11-12	CONFLIT	1	0	0	0	 modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx
+m1/ba-05-material-1111	2026-11-12	CONFLIT	19	0	10	1	 modules/fuhrpark/bedarfGlocke.js modules/fuhrpark/components/FuhrparkWaechter.jsx modules/fuhrpark/repository.js modules/fuhrpark/tuevNeu.js
+m1/ba-05-suite-1111	2026-11-12	CONFLIT	5	0	1	1	 lib/echtzeitKarte.js modules/fahrgemeinschaft/repository.js modules/material/components/MaterialMaBereich.jsx modules/material/components/MaterialVerfolgung.jsx
+m1/ba-06-buero-1111	2026-11-12	CONFLIT	0	0	1	1	
+m1/ba-06-verwaltung-1111	2026-11-12	CONFLIT	3	0	2	2	 modules/dateien/components/BaustellenPostfach.jsx modules/dateien/logic.js modules/unterkunft/repository.js
+m1/ba-07-gf-1111	2026-11-12	CONFLIT	3	0	0	0	 modules/assistent/components/AssistentFrage.jsx modules/statistik/components/KostenInventar.jsx modules/todo/components/AufgabePanel.jsx
+m1/ba-07-terrain-1111	2026-11-12	CONFLIT	0	0	1	0	
+m1/ba-09-komm-1111	2026-11-12	CONFLIT	1	0	3	4	 modules/mitteilungen/warteschlange.js
+m1/ba-12-komm-c502-1112	2026-11-12	CONFLIT	0	0	0	1	
+m1/ba-13-t05-1112	2026-11-12	CONFLIT	3	0	1	2	 modules/maDesign2/stunden/Stunden.jsx modules/zeitMeldung/ZeitMeldung.jsx modules/zeitMeldung/logic.js
+m1/ba-14-aides-garde-1112	2026-11-12	CONFLIT	0	0	8	0	
+m1/ba-14-t07-1112	2026-11-12	CONFLIT	1	0	1	0	 modules/fuhrpark/bussgeld.js
+m1/ba-15-t48-train35-1112	2026-11-12	CONFLIT	2	0	0	0	 modules/bautagebuch/repository.js modules/diagnose/sammler.js
+m2/banc-403-405-1112	2026-11-12	CONFLIT	0	0	1	0	
+m2/chef-profils-2-1111	2026-11-12	CONFLIT	0	0	0	2	
+m2/chef-profils-2-1112	2026-11-12	CONFLIT	0	0	0	2	
+m2/decor-privileges-1112	2026-11-12	CONFLIT	0	0	1	0	
+m2/etat-cible-35-komm-seul-1112	2026-11-12	CONFLIT	0	0	0	1	
+m2/fautes-app-1112	2026-11-12	CONFLIT	1	0	0	0	 data/backendFlag.js
+m2/fautes-app-nw-1112	2026-11-12	CONFLIT	2	0	0	0	 data/backendFlag.js modules/lohn/nachweis.js
+m2/fix-lohnexport-typ-1111	2026-11-12	CONFLIT	1	0	1	0	 modules/dateien/lohnexport.js
+m2/fix-nach-versand-client-1111	2026-11-12	CONFLIT	1	0	1	0	 modules/einsatzsteuerung/planSenden.js
+m2/fix-plan-1111	2026-11-12	CONFLIT	7	0	1	0	 modules/assistent/kiFluss.js modules/ln/rechnungInsPlan.js modules/ln/rechnungRepository.js modules/verwaltung/components/PlansperreJeFunktion.jsx
+m2/fix-plansperre-client-1111	2026-11-12	CONFLIT	1	0	1	0	 data/repositories/planung.js
+m2/fix-plansperre-client-2-1111	2026-11-12	CONFLIT	1	0	1	0	 data/repositories/planung.js
+m2/fix-verw-2-1111	2026-11-12	CONFLIT	10	0	0	0	 modules/diagnose/components/DiagnoseView.jsx modules/verwaltung/ablaufPrioritaet.js modules/verwaltung/bestandsschutzErneuerung.js modules/verwaltung/components/VerwaltungBereich.jsx
+m2/fuehrerschein-maske-1112	2026-11-12	CONFLIT	0	0	0	1	
+m2/glocke-geld-1112	2026-11-12	CONFLIT	0	0	1	1	
+m2/josan-ja7-rp-1112	2026-11-12	CONFLIT	2	0	1	2	 modules/assistent/josanSchalter.js modules/smart/components/Lage.jsx
+m2/josan-sur34-preuve-1112	2026-11-12	CONFLIT	2	0	1	1	 modules/einsatzsteuerung/components/PlanungsPanel.jsx modules/fuhrpark/components/FuhrparkBereich.jsx
+m2/ketten-einmal-1112	2026-11-12	CONFLIT	0	0	1	1	
+m2/koepfe-schluessel-1112	2026-11-12	CONFLIT	0	0	4	2	
+m2/manifeste-35-sans-418510-1112	2026-11-12	CONFLIT	0	0	0	1	
+m2/motiv-pflicht-1112	2026-11-12	CONFLIT	0	0	1	1	
+m2/noms-v3-1112	2026-11-12	CONFLIT	654	0	1439	2354	 index.html public/_headers public/download/index.html public/impressum.html public/sw.js AuthGate.jsx components/DatumFeld.jsx components/DokumentLeser.jsx
+m2/notif-anon-1112	2026-11-12	CONFLIT	0	0	1	0	
+m2/off-l-04-35-1112	2026-11-12	CONFLIT	2	0	0	0	 public/_headers vite.config.js
+m2/outil-nz0r-1112	2026-11-12	CONFLIT	0	0	1	0	
+m2/p-gf-l-1111	2026-11-12	CONFLIT	0	0	0	1	
+m2/p-gf-l-1112	2026-11-12	CONFLIT	0	0	0	1	
+m2/p-ma-f-1111	2026-11-12	CONFLIT	0	0	0	1	
+m2/p-ma-f-1112	2026-11-12	CONFLIT	0	0	0	1	
+m2/p-ma-l-1111	2026-11-12	CONFLIT	0	0	1	0	
+m2/p-ma-l-1112	2026-11-12	CONFLIT	0	0	1	0	
+m2/p-verw-c-1111	2026-11-12	CONFLIT	0	0	1	0	
+m2/p-verw-c-1112	2026-11-12	CONFLIT	0	0	1	0	
+m2/preuve-34-ensemble-1112	2026-11-12	CONFLIT	1	0	1	0	 data/backendFlag.js
+m2/rechte-rt-session-1112	2026-11-12	CONFLIT	1	0	0	1	 lib/rechte.js
+m2/t14-union-archiv-1112	2026-11-12	CONFLIT	1	0	0	1	 data/repositories/planung.js
+m2/t18-sicherung-1112	2026-11-12	CONFLIT	0	0	2	8	
+m2/t18-worker-1112	2026-11-12	CONFLIT	0	0	3	10	
+m2/t25-monat-zu-1112	2026-11-12	CONFLIT	1	0	0	0	 modules/diagnose/components/DiagnoseView.jsx
+m2/verw-c-konflikt-1112	2026-11-12	CONFLIT	2	0	4	0	 modules/fuhrpark/repository.js modules/material/repository.js
+m2/zero-abschluss-journal-1111	2026-11-12	CONFLIT	0	1	1	1	
+m2/zero-ad5-stellvertretend-1111	2026-11-12	CONFLIT	0	0	0	1	
+m2/zero-g10-verlauf-maske-1111	2026-11-12	CONFLIT	0	0	1	1	
+m2/zero-g38-pdf-1111	2026-11-12	CONFLIT	0	0	3	1	
+m2/zero-g42-spiegel-alarm-1111	2026-11-12	CONFLIT	0	0	1	1	
+m2/zero-material-ma-t04banc-1112	2026-11-12	CONFLIT	0	0	1	0	
+m2/zero-plan-woche-archiv-1112	2026-11-12	CONFLIT	1	0	0	1	 data/repositories/planung.js
+m2/zero-plansperre-reste-1111	2026-11-12	CONFLIT	0	0	1	1	
+m2/zero-plansperre-srv-1111	2026-11-12	CONFLIT	0	0	1	2	
+m2/zero-vorschuss-monat-1111	2026-11-12	CONFLIT	0	0	0	1	
+m3/css-cibles-1111	2026-11-12	CONFLIT	1	0	0	0	 modules/audit/components/NkRegister.jsx
+m3/css-cibles-modules-1111	2026-11-12	CONFLIT	4	0	0	0	 modules/assistent/components/HeuteReiter.jsx modules/fuhrpark/components/FuhrparkBereich.jsx modules/smart/components/Lage.jsx modules/statistik/components/DatevEinstellungen.jsx
+m3/css-glocke-1112	2026-11-12	CONFLIT	1	0	0	0	 modules/notifications/components/NotificationCenter.jsx
+m3/css-var-1112	2026-11-12	CONFLIT	1	0	0	0	 styles.js
+m3/ln-ordre-umlauf-natur-1112	2026-11-12	CONFLIT	0	0	1	0	
+m3/ln-ordre-w1-1112	2026-11-12	CONFLIT	2	0	0	0	 modules/ln/components/LnManagementView.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w1-2-1112	2026-11-12	CONFLIT	2	0	0	0	 modules/ln/components/LnManagementView.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w2-1112	2026-11-12	CONFLIT	2	0	0	0	 modules/ln/components/LnManagementView.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w2-2-1112	2026-11-12	CONFLIT	2	0	0	0	 modules/ln/components/LnManagementView.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w3-1112	2026-11-12	CONFLIT	3	0	0	0	 modules/ln/components/LnManagementView.jsx modules/ln/components/LnPostfach.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w3-2-1112	2026-11-12	CONFLIT	3	0	0	0	 modules/ln/components/LnManagementView.jsx modules/ln/components/LnPostfach.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w4-1112	2026-11-12	CONFLIT	2	0	0	1	 modules/ln/components/LnManagementView.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w5-1112	2026-11-12	CONFLIT	2	0	0	1	 modules/ln/components/LnManagementView.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w6-1112	2026-11-12	CONFLIT	3	0	1	1	 modules/ln/components/LnManagementView.jsx modules/ln/components/LnPostfach.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w6-2-1112	2026-11-12	CONFLIT	3	0	0	0	 modules/ln/components/LnManagementView.jsx modules/ln/components/LnPostfach.jsx modules/ln/lnOrdre.js
+m3/ln-ordre-w7-1112	2026-11-12	CONFLIT	1	0	0	1	 modules/ln/lnOrdre.js
+m3/perf-plan-1111	2026-11-12	CONFLIT	0	0	1	0	
+m3/perf-team-rendu-1112	2026-11-12	CONFLIT	1	0	0	0	 modules/dispoteam/komm/KommVollbild.jsx
+m3/perf-w1-verlauf-1112	2026-11-12	CONFLIT	0	0	1	2	
+m3/t33-1112	2026-11-12	CONFLIT	3	0	1	1	 modules/tutorial-integriert/TutorialAnstoss.jsx modules/tutorial/TutorialHost.jsx modules/tutorial/kapitel/domaenen.js
+m3/t34-1112	2026-11-12	CONFLIT	0	0	0	1	
+m3/t45-1112	2026-11-12	CONFLIT	0	0	0	2	
+m3/t46-1112	2026-11-12	CONFLIT	2	0	0	1	 modules/tutorial-integriert/TutorialAnstoss.jsx modules/tutorial/TutorialHost.jsx
+a/corr-g3-divers-1111	2026-11-11	CONFLIT	5	0	2	1	 modules/material/components/MaterialAktionSheet.jsx modules/material/components/MaterialMiete.jsx modules/material/components/MaterialVerfolgung.jsx
+a/hotfix-ecrans-bureau-1111	2026-11-11	CONFLIT	1	0	0	0	 styles/bueroEcrans.js
+a/inter-1111	2026-11-11	CONFLIT	0	0	0	2	
+a/l-f47-f94-1111	2026-11-11	CONFLIT	1	0	0	1	 lib/rechteKatalog.js
+a/l-p083-1111	2026-11-11	CONFLIT	1	0	0	0	 lib/assistent/auftragKatalog.js
+a/l-perf-1111	2026-11-11	CONFLIT	3	0	1	1	 lib/imLeerlauf.js lib/kraftstoffVorladen.js main.jsx
+a/l-refus-5-33-1111	2026-11-11	CONFLIT	1	0	0	0	 lib/assistent/auftragKatalog.js
+a/l-revue-b-1111	2026-11-11	CONFLIT	10	0	0	0	 lib/dokument/ablage.js lib/dokument/kontrolleErfassenTuer.js lib/dokument/korrektur.js lib/dokument/register.js lib/dokument/suche.js lib/dokument/vertrauen.js
+a/lot-c-sid-1111	2026-11-11	CONFLIT	11	0	34	4	 data/backendFlag.js data/repositories/auditMappe.js legacy/App.jsx lib/backup.js lib/files.js lib/storage.js modules/dispoteam/komm/KommTeam.jsx
+a/lot-g-offline-nummern-1111	2026-11-11	CONFLIT	6	0	1	1	 data/backendFlag.js data/repositories/auditMappe.js lib/files.js lib/storage.js modules/projekte/repository.js supabase.js
+a/lot-h-banc-rapide-1111	2026-11-11	CONFLIT	0	0	0	1	
+a/mod-lib-1111	2026-11-11	CONFLIT	13	0	2	0	 lib/baustellen-adresse.js lib/befehle.metier.js lib/entscheidungen.js lib/excel.js lib/fehlerKlartext.js lib/format.js lib/globalSuche.js lib/konsequenzen.js
+a/parcours-019-1111	2026-11-11	CONFLIT	0	0	1	0	
+a/parcours-028-1111	2026-11-11	CONFLIT	0	0	1	0	
+a/parcours-068-1111	2026-11-11	CONFLIT	0	0	2	0	
+a/parcours-075-1111	2026-11-11	CONFLIT	0	0	1	0	
+a/parcours-082-1111	2026-11-11	CONFLIT	0	0	1	0	
+a/parcours-084-1111	2026-11-11	CONFLIT	0	0	1	0	
+a/parcours-088-1111	2026-11-11	CONFLIT	0	0	1	0	
+a/parcours-094-1111	2026-11-11	CONFLIT	0	0	1	0	
+a/rev-anforderungen-1111	2026-11-11	CONFLIT	1	0	0	0	 modules/anforderungen/components/MaFuerDich.jsx
+a/rev-chat-1111	2026-11-11	CONFLIT	3	0	1	1	 modules/chat/components/AlleMitarbeiterKanal.jsx modules/chat/components/MaChatSchichten.jsx modules/chat/repository.js
+a/rev-dateien-1111	2026-11-11	CONFLIT	2	0	1	0	 modules/dateien/components/BaustellenPostfach.jsx modules/dateien/logic.js
+a/rev-dispoteam-1111	2026-11-11	CONFLIT	1	0	4	2	 modules/dispoteam/komm/KommTeam.jsx
+a/rev-fahrgemeinschaft-1111	2026-11-11	CONFLIT	3	0	0	0	 modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx modules/fahrgemeinschaft/logic.js modules/fahrgemeinschaft/repository.js
+a/rev-lib-1111	2026-11-11	CONFLIT	18	0	7	0	 data/repositories/auditMappe.js lib/baustellen-adresse.js lib/befehle.metier.js lib/dates.js lib/eigene-unterweisungen.js lib/entscheidungen.js
+a/rev-ma-design-1111	2026-11-11	CONFLIT	0	0	0	1	
+a/rev-ma-profil-1111	2026-11-11	CONFLIT	1	0	1	0	 modules/ma-profil/ProfilMaquette.jsx
+a/rev-matabbar-1111	2026-11-11	CONFLIT	1	0	1	0	 modules/maTabbar/maquette-tabbar.css
+a/rev-statistik-1111	2026-11-11	CONFLIT	4	0	1	0	 modules/statistik/components/StatistikBereich.jsx modules/statistik/components/WirtschaftCockpit.jsx modules/statistik/useFirmenErgebnisse.js
+a/rev-unterkunft-1111	2026-11-11	CONFLIT	1	0	0	1	 modules/unterkunft/repository.js
+a/train-32-chaine-31d-1111	2026-11-11	CONFLIT	0	0	0	13	
+a/u-app1-1111	2026-11-11	CONFLIT	12	1	34	5	 data/backendFlag.js data/repositories/auditMappe.js legacy/App.jsx lib/backup.js lib/echtzeitKarte.js lib/rechnungDoppelt.js lib/storage.js
+a/u-app1-i-1111	2026-11-11	CONFLIT	1	0	0	0	 legacy/App.jsx
+a/u-prep1-1111	2026-11-11	CONFLIT	0	0	1	0	
+a/u-prep2-1111	2026-11-11	CONFLIT	0	0	1	0	
+a/wagon-3-1-1111	2026-11-11	CONFLIT	1	0	2	0	 modules/ma-profil/ProfilMaquette.jsx
+a/wagon-4-1-1111	2026-11-11	CONFLIT	0	0	1	0	
+m1/ba-05-a7w03r01-abandon-1111	2026-11-11	CONFLIT	8	0	1	1	 modules/fuhrpark/bedarfGlocke.js modules/fuhrpark/components/FuhrparkWaechter.jsx modules/fuhrpark/repository.js modules/fuhrpark/tuevNeu.js
+m1/ba-08-admin-1111	2026-11-11	CONFLIT	2	0	0	0	 AuthGate.jsx modules/diagnose/components/DiagnoseView.jsx
+m1/c-antraege-1111	2026-11-11	CONFLIT	0	0	1	0	
+m1/lohn-algo-okt-1111	2026-11-11	CONFLIT	3	0	1	0	 modules/lohn/buero.js modules/lohn/bueroPlausi.js modules/lohn/nachweis.js
+m1/lot-l-f-l2-2-1111	2026-11-11	CONFLIT	0	0	0	1	
+m2/audit-lohn-1111	2026-11-11	CONFLIT	0	0	4	0	
+m2/audit-parcours-1111	2026-11-11	CONFLIT	4	0	0	0	 data/repositories/auditMappe.js modules/audit/components/AuditMappe.jsx modules/audit/components/AuditParcours.jsx modules/audit/components/QmUebersicht.jsx
+m2/audit-parcours-2-1111	2026-11-11	CONFLIT	4	0	0	0	 data/repositories/auditMappe.js modules/audit/components/AuditMappe.jsx modules/audit/components/AuditParcours.jsx modules/audit/components/QmUebersicht.jsx
+m2/hotfix-ln-zeitraum-1111	2026-11-11	CONFLIT	7	0	2	1	 lib/dokument/ablage.js lib/dokument/planFolger.js lib/lnw.js lib/lnwPlanEingaben.js modules/ln/components/LnZeitraumEinstellung.jsx modules/ln/components/LnwTab.jsx
+m2/hotfix-marge-1111	2026-11-11	CONFLIT	3	0	0	0	 modules/statistik/components/StatistikBereich.jsx modules/statistik/firmenkosten.js modules/statistik/wirtschaft.js
+m2/hotfix-team-css-1111	2026-11-11	CONFLIT	1	0	1	0	 modules/dispoteam/komm/kommRahmen.css
+m2/mig32-pret-1111	2026-11-11	CONFLIT	0	0	3	1	
+m2/ouv-p026-050-1111	2026-11-11	CONFLIT	0	0	1	0	
+m2/s-chantier-1111	2026-11-11	CONFLIT	0	0	1	1	
+m2/s-chantier-2-1111	2026-11-11	CONFLIT	0	0	3	1	
+m2/s-flotte-1111	2026-11-11	CONFLIT	0	0	0	2	
+m2/s-flotte-2-1111	2026-11-11	CONFLIT	0	0	1	2	
+m2/s-lohn-freigabe-1111	2026-11-11	CONFLIT	0	0	0	1	
+m2/synthese-audits-1111	2026-11-11	CONFLIT	0	0	4	0	
+m2/train33-candidat-1111	2026-11-11	CONFLIT	26	0	31	4	 data/backendFlag.js data/repositories/auditMappe.js legacy/App.jsx lib/backup.js lib/dokument/ablage.js lib/dokument/kontrolleErfassenTuer.js
+m2/v12-1111	2026-11-11	CONFLIT	0	0	1	0	
+m2/v14-1111	2026-11-11	CONFLIT	0	0	3	0	
+m2/v15-1111	2026-11-11	CONFLIT	0	0	2	0	
+m2/verwaltung-ad4-prorata-1111	2026-11-11	CONFLIT	6	0	0	0	 modules/abwesenheit/useUrlaubVorschau.js modules/maDesign2/stunden/Stunden.jsx modules/verwaltung/bestandsschutzErneuerung.js modules/verwaltung/components/VerwaltungBereich.jsx
+m2/zero-authgate-1111	2026-11-11	CONFLIT	1	0	0	0	 AuthGate.jsx
+m2/zero-chat-ungelesen-1111	2026-11-11	CONFLIT	0	0	0	1	
+m2/zero-ein-fix-stunden-1111	2026-11-11	CONFLIT	0	0	4	1	
+m2/zero-p077-2-team-retour-1111	2026-11-11	CONFLIT	0	0	1	0	
+m2/zero-p078-1111	2026-11-11	CONFLIT	1	0	0	0	 legacy/App.jsx
+m2/zero-p098-3-lohn-gruppe-1111	2026-11-11	CONFLIT	1	0	0	0	 modules/lohn/lohnabrechnungen.js
+m2/zero-pr-dispo-l-04-1111	2026-11-11	CONFLIT	22	0	2	2	 data/backendFlag.js data/repositories/auditMappe.js lib/dokument/ablage.js lib/dokument/kontrolleErfassenTuer.js lib/dokument/korrektur.js lib/feldPassung.js
+m2/zero-pr-ma-f-03-1111	2026-11-11	CONFLIT	2	0	0	0	 modules/ma-einreichen/MaC2EinreichenBlatt.jsx modules/notifications/components/NotificationBell.jsx
+m2/zero-pr-ma-f-05-1111	2026-11-11	CONFLIT	1	0	0	1	 styles/ma-app.js
+m2/zero-pr-tl-c-04-1111	2026-11-11	CONFLIT	22	0	2	3	 data/backendFlag.js data/repositories/auditMappe.js lib/dokument/ablage.js lib/dokument/kontrolleErfassenTuer.js lib/dokument/korrektur.js lib/feldPassung.js
+m2/zero-preuve-ein-antraege-1111	2026-11-11	CONFLIT	0	0	1	0	
+m2/zero-preuve-ein-stunden-1111	2026-11-11	CONFLIT	0	0	1	0	
+m2/zero-pult-antwort-send-1111	2026-11-11	CONFLIT	0	0	1	0	
+m2/zero-verwaltung-av-1111	2026-11-11	CONFLIT	4	0	0	0	 modules/verwaltung/bestandsschutzErneuerung.js modules/verwaltung/components/VerwaltungBereich.jsx modules/verwaltung/logic.js modules/verwaltung/repository.js
+a/mod-ma-profil-1111	2026-11-10	CONFLIT	1	0	1	0	 modules/ma-profil/ProfilMaquette.jsx
+b/oracle-durchfuehrung-0911	2026-11-09	CONFLIT	0	0	0	1	
+claude/ma-design-3	2026-11-08	CONFLIT	3	0	0	0	 modules/maTabbar/MaTabIcon.jsx modules/maTabbar/maquette-tabbar.css modules/material/components/MaterialMaBereich.jsx
+coord/b-droits-chat-gruppen	2026-11-08	CONFLIT	0	0	4	0	
+coord/b-rouges-sondes	2026-11-08	CONFLIT	0	0	2	0	
+coord/dispo-saldo-wochenplan	2026-11-08	CONFLIT	2	0	2	15	 legacy/App.jsx styles.js
+coord/essai-train-ma	2026-11-08	CONFLIT	5	0	2	19	 legacy/App.jsx modules/anschlaege/components/MaAnschlaege.jsx modules/chat/gruppen.js modules/chat/maKanaele/MaTeamKanaele.jsx styles/tokens.js
+coord/essai-train-ma-4	2026-11-08	CONFLIT	5	0	2	19	 legacy/App.jsx modules/anschlaege/components/MaAnschlaege.jsx modules/chat/gruppen.js modules/chat/maKanaele/MaTeamKanaele.jsx styles/tokens.js
+coord/essai-train-ma-5	2026-11-08	CONFLIT	4	0	1	24	 legacy/App.jsx lib/echtzeitKarte.js modules/chat/gruppen.js styles/tokens.js
+coord/ma-chat-plus-tableau	2026-11-08	CONFLIT	0	0	0	1	
+coord/ma-chat-termin	2026-11-08	CONFLIT	1	0	0	4	 styles/baustellenChat.js
+coord/ma-heute-srv-k5	2026-11-08	CONFLIT	0	0	0	1	
+coord/ma-v22-dispo	2026-11-08	CONFLIT	1	0	1	16	 legacy/App.jsx
+coord/preuves-ma-design-c1	2026-11-08	CONFLIT	0	0	1	0	
+coord/rouges-t4	2026-11-08	CONFLIT	1	0	1	6	 styles/baustellenChat.js
+coord/team-dispo-server-k5	2026-11-08	CONFLIT	0	0	0	13	
+coord/team-ma-dispo-k7	2026-11-08	CONFLIT	0	0	0	1	
+coord/css-mobile-a929	2026-11-07	CONFLIT	2	0	0	2	 styles/mobilFein.js styles/qualitaet.js
+coord/css-mobile-hf	2026-11-07	CONFLIT	2	0	0	2	 styles/mobilFein.js styles/qualitaet.js
+coord/dispoteam-mineurs-kl	2026-11-07	CONFLIT	1	0	0	0	 modules/dispoteam/components/DispoTeamPanel.jsx
+coord/gf-projekte-t25b	2026-11-07	CONFLIT	0	2	1	0	
+coord/hotfix-logo-statique	2026-11-07	CONFLIT	1	0	1	0	 index.html
+coord/hotfix-plansenden-copie-r2	2026-11-07	CONFLIT	4	0	2	0	 lib/planKopie.js lib/planKopieForm.js lib/woche.js modules/einsatzsteuerung/planSenden.js
+coord/hotfix-schicht-mi5-t25	2026-11-07	CONFLIT	14	0	27	0	 legacy/App.jsx lib/backup.js lib/befehle.js lib/bugs947/umbenennen.js lib/echtzeitKarte.js lib/sitzung-tot.js modules/bestaetigung/befehle.js
+coord/hotfix-schicht-mi5-t25b	2026-11-07	CONFLIT	14	0	27	0	 legacy/App.jsx lib/backup.js lib/befehle.js lib/bugs947/umbenennen.js lib/echtzeitKarte.js lib/sitzung-tot.js modules/bestaetigung/befehle.js
+coord/koord-garde-t1	2026-11-07	CONFLIT	0	0	2	1	
+coord/l4-anc1-t24	2026-11-07	CONFLIT	1	0	0	2	 modules/statistik/components/StatistikBereich.jsx
+coord/l4-k12-t24	2026-11-07	CONFLIT	1	0	0	0	 diagnose/seiten-abdeckung.json
+coord/l4-k2-rejeu	2026-11-07	CONFLIT	2	0	0	47	 diagnose/seiten-abdeckung.json modules/statistik/components/StatistikBereich.jsx
+coord/l4-k4-t24	2026-11-07	CONFLIT	0	0	0	1	
+coord/l4-m4-t24	2026-11-07	CONFLIT	2	0	0	47	 diagnose/seiten-abdeckung.json modules/statistik/components/StatistikBereich.jsx
+coord/l4-m4-tri-pose-t24	2026-11-07	CONFLIT	0	0	0	1	
+coord/ln-ml1	2026-11-07	CONFLIT	2	0	1	20	 modules/ln/logic.js modules/ln/management.js
+coord/lohn-mineurs	2026-11-07	CONFLIT	16	0	15	1	 legacy/App.jsx lib/geld.js lib/kvEigen.js lib/vertrag.js modules/abschluss/components/MonatsAbschluss.jsx modules/abschluss/repository.js modules/lohn/buero.js
+coord/lohn-ouverts	2026-11-07	CONFLIT	16	0	3	3	 legacy/App.jsx lib/kvEigen.js lib/lohn.js lib/vertrag.js modules/abschluss/components/MonatsAbschluss.jsx modules/abschluss/repository.js modules/lohn/buero.js
+coord/ma-chat-plus-t2	2026-11-07	CONFLIT	1	0	0	1	 modules/chat/components/MaChatSchichten.jsx
+coord/ma-erreichbarkeit-t25	2026-11-07	CONFLIT	14	0	27	0	 legacy/App.jsx lib/backup.js lib/befehle.js lib/bugs947/umbenennen.js lib/echtzeitKarte.js lib/sitzung-tot.js modules/bestaetigung/befehle.js
+coord/ma-erreichbarkeit-t25b	2026-11-07	CONFLIT	14	0	27	0	 legacy/App.jsx lib/backup.js lib/befehle.js lib/bugs947/umbenennen.js lib/echtzeitKarte.js lib/sitzung-tot.js modules/bestaetigung/befehle.js
+coord/ma-v19-angleich-t27	2026-11-07	CONFLIT	0	0	0	1	
+coord/notif-a12-mineurs	2026-11-07	CONFLIT	0	0	1	1	
+coord/preuves-paie-reelle-a	2026-11-07	CONFLIT	5	0	0	2	 legacy/App.jsx modules/lohn/logic.js modules/lohn/nachweis.js modules/lohn/pruefassistent.js modules/lohn/repository.js
+coord/rueckzahlung-garde	2026-11-07	CONFLIT	1	0	2	0	 modules/kraftstoff/repository.js
+coord/stat-mineurs	2026-11-07	CONFLIT	2	0	0	0	 modules/statistik/components/WirtschaftCockpit.jsx modules/statistik/wirtschaft.js
+coord/team-chat	2026-11-07	CONFLIT	0	0	1	1	
+coord/zf-mineurs	2026-11-07	CONFLIT	4	0	4	0	 modules/abwesenheit/logic.js modules/abwesenheit/wirkung.js modules/lohn/nachweis.js modules/zeitbefund/components/Zeiterfassung.jsx
+k3/deploy-t24-sansdroits	2026-11-07	CONFLIT	2	0	0	27	 diagnose/gate-sweep.json lib/echtzeitKarte.js
+k3/deploy-t24c	2026-11-07	CONFLIT	2	0	0	26	 diagnose/gate-sweep.json lib/echtzeitKarte.js
+k3/deploy-t27	2026-11-07	CONFLIT	0	0	0	13	
+audit/train21	2026-11-06	CONFLIT	0	0	0	13	
+claude/serene-cray-0ys45e	2026-11-06	CONFLIT	12	0	3	0	 AuthGate.jsx legacy/App.jsx lib/ui-schrift.js modules/dokumentation/repository.js modules/ln/components/LnZentrale.jsx modules/tutorial/TutorialStart.jsx
+coord/admin-a1	2026-11-06	CONFLIT	0	0	1	1	
+coord/admin-a5	2026-11-06	CONFLIT	0	0	1	2	
+coord/css-mobile	2026-11-06	CONFLIT	2	0	0	1	 styles/mobilFein.js styles/qualitaet.js
+coord/css-mobile-t23	2026-11-06	CONFLIT	2	0	0	2	 styles/mobilFein.js styles/qualitaet.js
+coord/dispomsgs-garde	2026-11-06	CONFLIT	2	1	3	0	 modules/dispoteam/components/DispoTeamPanel.jsx modules/dispoteam/nachrichtenRepository.js
+coord/dispoteam-modern-posenote	2026-11-06	CONFLIT	0	0	0	1	
+coord/doku-d123	2026-11-06	CONFLIT	2	0	3	1	 legacy/App.jsx modules/ln/speicherFreigabe.js
+coord/dokumente-tetes	2026-11-06	CONFLIT	1	0	1	1	 modules/phasec/PhaseCSchirme.jsx
+coord/faul-hors-ligne-t23	2026-11-06	CONFLIT	2	0	1	3	 public/sw.js vite.config.js
+coord/h2-bis-t8m	2026-11-06	CONFLIT	1	0	1	0	 lib/ausstandDatei.js
+coord/h2-mineurs-reprise	2026-11-06	CONFLIT	0	0	0	1	
+coord/h2-ter	2026-11-06	CONFLIT	4	0	2	1	 legacy/App.jsx lib/ausstandDatei.js lib/kollisionsText.js lib/storage.js
+coord/h3	2026-11-06	CONFLIT	4	0	3	0	 lib/backup.js modules/chat/repository.js modules/fahrgemeinschaft/repository.js modules/verwaltung/repository.js
+coord/h3-backup	2026-11-06	CONFLIT	1	0	1	0	 lib/backup.js
+coord/h3-chat	2026-11-06	CONFLIT	1	0	0	0	 modules/chat/repository.js
+coord/h3-fahrgemeinschaft	2026-11-06	CONFLIT	1	0	0	0	 modules/fahrgemeinschaft/repository.js
+coord/h3-gate-gf1	2026-11-06	CONFLIT	5	0	5	1	 lib/backup.js modules/chat/repository.js modules/fahrgemeinschaft/repository.js modules/verwaltung/repository.js vite.config.js
+coord/h3-gate-gf2	2026-11-06	CONFLIT	5	0	5	1	 lib/backup.js modules/chat/repository.js modules/fahrgemeinschaft/repository.js modules/verwaltung/repository.js vite.config.js
+coord/h3-verwaltung	2026-11-06	CONFLIT	1	0	2	0	 modules/verwaltung/repository.js
+coord/hotfix-kaskade-ca85	2026-11-06	CONFLIT	2	0	4	0	 components/OfflineLeiste.jsx lib/baustelleCascade.js
+coord/hotfix-kaskade-ca85-t3	2026-11-06	CONFLIT	2	0	2	0	 components/OfflineLeiste.jsx lib/baustelleCascade.js
+coord/hotfix-kaskade-ca85-t6	2026-11-06	CONFLIT	2	0	2	0	 components/OfflineLeiste.jsx lib/baustelleCascade.js
+coord/hotfix-kaskade-prod	2026-11-06	CONFLIT	2	0	4	0	 components/OfflineLeiste.jsx lib/baustelleCascade.js
+coord/hotfix-schicht-mi5	2026-11-06	CONFLIT	13	1	26	0	 legacy/App.jsx lib/befehle.js lib/echtzeitKarte.js lib/sitzung-tot.js modules/bestaetigung/befehle.js modules/bestaetigung/hooks.js modules/bestaetigung/repository.js
+coord/hotfix-schicht-mi5-t23	2026-11-06	CONFLIT	14	1	26	0	 legacy/App.jsx lib/backup.js lib/befehle.js lib/echtzeitKarte.js lib/sitzung-tot.js modules/bestaetigung/befehle.js modules/bestaetigung/hooks.js
+coord/hotfix-schicht-x-mae	2026-11-06	CONFLIT	12	1	25	0	 legacy/App.jsx lib/befehle.js lib/sitzung-tot.js modules/bestaetigung/befehle.js modules/bestaetigung/hooks.js modules/bestaetigung/repository.js
+coord/kv-droits	2026-11-06	CONFLIT	2	0	7	2	 lib/kvEigen.js lib/rechteKatalog.js
+coord/ln-l123	2026-11-06	CONFLIT	1	0	1	1	 lib/kvEigen.js
+coord/ma-erreichbarkeit	2026-11-06	CONFLIT	15	0	25	0	 legacy/App.jsx lib/backup.js lib/befehle.js lib/bugs947/umbenennen.js lib/echtzeitKarte.js lib/sitzung-tot.js modules/bestaetigung/befehle.js
+coord/mae-pose	2026-11-06	CONFLIT	13	0	21	0	 legacy/App.jsx lib/befehle.js lib/sitzung-tot.js modules/bestaetigung/befehle.js modules/bestaetigung/components/ErinnerungVermerk.jsx modules/bestaetigung/hooks.js
+coord/mae-posenote	2026-11-06	CONFLIT	13	1	24	0	 legacy/App.jsx lib/befehle.js lib/echtzeitKarte.js lib/sitzung-tot.js modules/bestaetigung/befehle.js modules/bestaetigung/hooks.js modules/bestaetigung/repository.js
+coord/notation-brett-t23	2026-11-06	CONFLIT	1	0	1	1	 modules/anschlaege/hooks.js
+coord/notif-a3	2026-11-06	CONFLIT	15	0	25	0	 legacy/App.jsx lib/backup.js lib/befehle.js lib/bugs947/umbenennen.js lib/echtzeitKarte.js lib/sitzung-tot.js modules/bestaetigung/befehle.js
+coord/notif-a3-t23	2026-11-06	CONFLIT	1	0	0	0	 modules/einsatzsteuerung/planSenden.js
+coord/notif-a3-t24	2026-11-06	CONFLIT	6	0	6	27	 diagnose/gate-sweep.json legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/einsatzsteuerung/planSenden.js modules/ln/speicherFreigabe.js
+coord/paie-reelle	2026-11-06	CONFLIT	5	0	0	2	 legacy/App.jsx modules/lohn/logic.js modules/lohn/nachweis.js modules/lohn/pruefassistent.js modules/lohn/repository.js
+coord/preuves-h2-mineurs-a	2026-11-06	CONFLIT	0	0	0	1	
+coord/preuves-mae	2026-11-06	CONFLIT	9	1	12	0	 legacy/App.jsx lib/befehle.js modules/bestaetigung/befehle.js modules/bestaetigung/hooks.js modules/bestaetigung/repository.js modules/einsatzsteuerung/components/NichtGesendetMarke.jsx
+coord/preuves-ps03-a	2026-11-06	CONFLIT	1	0	1	1	 modules/bestaetigung/repository.js
+coord/preuves-unterkunft-f2-a	2026-11-06	CONFLIT	1	0	4	1	 modules/unterkunft/repository.js
+coord/ps01-conf2	2026-11-06	CONFLIT	0	0	1	1	
+coord/ps01-conf2-t23	2026-11-06	CONFLIT	1	0	1	1	 modules/bestaetigung/repository.js
+coord/r355	2026-11-06	CONFLIT	0	0	0	1	
+coord/refonte-fix-a	2026-11-06	CONFLIT	3	0	0	13	 styles/refonte/basis.js styles/refonte/dispo.js styles/refonte/kopf.js
+coord/refonte-fix-a3	2026-11-06	CONFLIT	8	0	5	1	 lib/backup.js modules/chat/repository.js modules/fahrgemeinschaft/repository.js modules/verwaltung/repository.js styles/refonte/assistenz.js
+coord/refonte-fix-b	2026-11-06	CONFLIT	1	0	1	13	 styles/refonte/szene.js
+coord/refonte-fix-b3	2026-11-06	CONFLIT	6	0	6	1	 lib/backup.js modules/chat/repository.js modules/fahrgemeinschaft/repository.js modules/verwaltung/repository.js styles/refonte/assistenz.js
+coord/refonte-fix-c	2026-11-06	CONFLIT	1	0	0	13	 styles/refonte/assistenz.js
+coord/train-A	2026-11-06	CONFLIT	4	0	4	0	 lib/backup.js modules/chat/repository.js modules/fahrgemeinschaft/repository.js modules/verwaltung/repository.js
+coord/train-notfall	2026-11-06	CONFLIT	2	0	3	17	 diagnose/gate-sweep.json modules/notifications/repository.js
+coord/train21-wip	2026-11-06	CONFLIT	6	0	5	1	 lib/backup.js modules/chat/repository.js modules/fahrgemeinschaft/repository.js modules/verwaltung/repository.js styles/refonte/assistenz.js
+coord/unterkunft-f2	2026-11-06	CONFLIT	1	0	4	0	 modules/unterkunft/repository.js
+coord/unterkunft-f2-fiche	2026-11-06	CONFLIT	1	0	4	1	 modules/unterkunft/repository.js
+coord/zf01	2026-11-06	CONFLIT	1	0	1	1	 lib/lohn.js
+coord/zf01-suite	2026-11-06	CONFLIT	8	0	2	1	 lib/lohn.js modules/abwesenheit/wirkung.js modules/durchfuehrung/components/PraesenzKontrolle.jsx modules/lohn/components/LohnBereich.jsx modules/zeitbefund/abrechnung.js
+k3/deploy-t24	2026-11-06	CONFLIT	5	0	6	27	 diagnose/gate-sweep.json legacy/App.jsx lib/echtzeitKarte.js lib/lohn.js modules/ln/speicherFreigabe.js
+k3/deploy-t24b	2026-11-06	CONFLIT	7	0	8	29	 diagnose/gate-sweep.json legacy/App.jsx lib/echtzeitKarte.js lib/kvEigen.js lib/lohn.js modules/ln/speicherFreigabe.js modules/phasec/PhaseCSchirme.jsx
+audit/train17	2026-11-05	CONFLIT	4	0	1	0	 AuthGate.jsx legacy/App.jsx lib/ui-schrift.js modules/dokumentation/repository.js
+audit/vorschlag-d16-zuschlag-basis	2026-11-04	CONFLIT	4	0	1	0	 legacy/App.jsx lib/lohn.js modules/lohn/components/ZuschlagSaetze.jsx modules/lohn/logic.js
+audit/vorschlag-g4a-leerstand	2026-11-04	CONFLIT	2	0	1	0	 modules/statistik/sammler.js modules/unterkunft/logic.js
+audit/vorschlag-g4a-tote-tabellen	2026-11-04	CONFLIT	0	0	1	0	
+hotfix/safari-update	2026-11-03	CONFLIT	5	0	0	2	 public/boot-wache.js public/sw.js components/FaulerBildschirm.jsx lib/hartNeuLaden.js lib/neuladung.js
+fix/rouges-base-fb11ad9	2026-11-02	CONFLIT	1	0	1	0	 legacy/App.jsx
+feat/r3638-zeile-c	2026-11-01	CONFLIT	2	0	0	1	 data/backendFlag.js lib/liesZeile.js
+feat/r3638-zeile-d	2026-11-01	CONFLIT	4	0	0	1	 data/backendFlag.js data/kvLeseQuellen.js data/kvSpiegelKv4.js lib/liesZeile.js
+ext/train-r363.6	2026-10-31	CONFLIT	1	0	0	14	 lib/storage.js
+feat/umzug-u9-rest-r3636	2026-10-31	CONFLIT	2	0	0	1	 data/repositories/planung.js main.jsx
+fix/fehler101-zeile-raeumen	2026-10-31	CONFLIT	0	0	1	0	
+fix/fehler82-m16-zusagen	2026-10-31	CONFLIT	0	0	4	0	
+fix/r3636-g	2026-10-31	CONFLIT	1	0	0	0	 lib/storage.js
+fix/r3636-lohnkosten	2026-10-31	CONFLIT	1	0	0	0	 lib/storage.js
+wip/k1-train-10	2026-10-31	CONFLIT	1	0	0	14	 lib/storage.js
+wip/k1-train-3	2026-10-31	CONFLIT	0	0	0	1	
+wip/k1-train-4	2026-10-31	CONFLIT	1	0	0	6	 diagnose/gate-sweep.json
+wip/k1-u3-prototyp	2026-10-31	CONFLIT	2	0	0	0	 data/backendFlag.js supabase.js
+audit/business-gesamt	2026-10-30	CONFLIT	0	0	0	1	
+ext/train-r363.2	2026-10-30	CONFLIT	0	0	0	3	
+ext/train-r363.2b	2026-10-30	CONFLIT	0	0	0	3	
+ext/train-r363.2bn	2026-10-30	CONFLIT	0	0	0	3	
+ext/train-r363.3	2026-10-30	CONFLIT	0	0	0	4	
+ext/train-r363.3n	2026-10-30	CONFLIT	0	0	0	4	
+ext/train-r363.4k	2026-10-30	CONFLIT	0	0	0	4	
+ext/train-r363.4n	2026-10-30	CONFLIT	0	0	0	4	
+feat/lohn-einstellungen-panel	2026-10-30	CONFLIT	5	0	0	0	 lib/lohn.js modules/lohn/components/LohnBereich.jsx modules/lohn/components/NachweisTab.jsx modules/lohn/nachweis.js modules/lohn/nachweisVorlage.js
+feat/qcm-g1	2026-10-30	CONFLIT	14	0	4	0	 lib/befehle.metier.js modules/koordination/components/BerichtLeser.jsx modules/koordination/components/GfCockpit.jsx modules/koordination/components/TeamleiterBereich.jsx
+feat/qcm-los-a1	2026-10-30	CONFLIT	7	0	4	0	 modules/abschluss/components/MonatsAbschluss.jsx modules/abschluss/logic.js modules/lohn/components/LohnBereich.jsx modules/projekte/components/ProjekteBereich.jsx
+feat/qcm-los-a2	2026-10-30	CONFLIT	8	0	4	1	 lib/schrumpfRefus.js modules/dokumentation/buecher/unterkunft.js modules/projekte/components/ProjekteBereich.jsx modules/projekte/logic.js modules/projekte/nachtrag.js
+feat/qcm-los-b2	2026-10-30	CONFLIT	6	0	0	1	 modules/lohn/bruttoHinweis.js modules/lohn/buero.js modules/lohn/bueroPlausi.js modules/lohn/components/BueroTab.jsx modules/lohn/components/LohnBereich.jsx
+feat/qcm-los-d2	2026-10-30	CONFLIT	0	0	0	1	
+feat/qcm-los-l1	2026-10-30	CONFLIT	8	0	3	0	 legacy/App.jsx lib/dokument/ablage.js lib/dokument/objekt.js modules/ln/components/LnManagementView.jsx modules/ln/components/LnPostfach.jsx
+feat/qcm-los-l2	2026-10-30	CONFLIT	6	0	0	1	 lib/dokument/ablage.js lib/dokument/objekt.js lib/dokument/unterschrift.js modules/ln/components/LnPostfach.jsx modules/ln/postfach.js modules/ln/postfachFile.js
+feat/qcm-los-q1	2026-10-30	CONFLIT	3	0	1	0	 lib/audit/nichtkonformitaeten.js lib/kontrolle.js modules/phasec/PhaseCSchirme.jsx
+feat/qcm-los-u1	2026-10-30	CONFLIT	3	0	1	0	 modules/abwesenheit/components/AbwesenheitenView.jsx modules/abwesenheit/logic.js modules/abwesenheit/resturlaub.js
+feat/qcm-m1	2026-10-30	CONFLIT	4	0	3	0	 legacy/App.jsx modules/bestaetigung/absenz.js modules/bestaetigung/repository.js modules/notifications/startpunktMeldung.js
+feat/qcm-m2	2026-10-30	CONFLIT	5	0	3	0	 legacy/App.jsx lib/storage.js ma/MaSchlank.jsx modules/diagnose/sammler.js modules/einsatzsteuerung/maHeuteKarte.js
+feat/qcm-nb1	2026-10-30	CONFLIT	2	0	3	1	 modules/durchfuehrung/repository.js modules/notation/components/StellungnahmeBereich.jsx
+feat/qcm-p1	2026-10-30	CONFLIT	2	0	4	0	 legacy/App.jsx modules/schale/startWahl.js
+feat/qcm-pa1	2026-10-30	CONFLIT	5	0	1	0	 legacy/App.jsx lib/excel.js modules/verlauf/aktionen.js modules/verwaltung/components/VerwaltungBereich.jsx modules/verwaltung/medizinSicht.js
+feat/sakra-ln-aendern	2026-10-30	CONFLIT	4	0	0	2	 components/MaDokument.jsx lib/dokument/sakraAendern.js lib/rechteKatalog.js modules/dateien/components/DokumentAnsicht.jsx
+fix/cockpit-k10-kompass-name	2026-10-30	CONFLIT	1	0	0	0	 modules/ln/postfach.js
+fix/cockpit-k10-kompass-name-lnf	2026-10-30	CONFLIT	1	0	0	0	 modules/ln/postfach.js
+fix/cockpit-k10-korrektur-grund-lnf	2026-10-30	CONFLIT	2	0	1	0	 modules/ln/components/LnPruefDialog.jsx modules/ln/korrekturGrund.js
+fix/cockpit-k11-schichtglocke	2026-10-30	CONFLIT	1	0	1	0	 modules/notifications/logic.js
+fix/cockpit-k23-kachel-luecke	2026-10-30	CONFLIT	9	0	2	0	 modules/dokumentation/buecher/projekte.js modules/koordination/components/GfCockpit.jsx modules/koordination/logic.js modules/projekte/components/ProjekteBereich.jsx
+fix/cockpit-k4-k05-plan-schreiben	2026-10-30	CONFLIT	0	0	4	1	
+fix/cockpit-k4-k26-notation-projektion	2026-10-30	CONFLIT	0	0	0	1	
+fix/fehler-32-liens-mehrere-importe	2026-10-30	CONFLIT	0	0	0	3	
+fix/k1-urlaub-jahreswechsel	2026-10-30	CONFLIT	6	0	3	0	 legacy/App.jsx modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx modules/verwaltung/components/VerwaltungBereich.jsx modules/verwaltung/jahreswechsel.js
+fix/k3-abwesenheit-rest	2026-10-30	CONFLIT	5	0	2	0	 legacy/App.jsx modules/verwaltung/components/UebertragVerfallWaechter.jsx modules/verwaltung/components/VerwaltungBereich.jsx modules/verwaltung/repository.js
+fix/k3-fg-ma	2026-10-30	CONFLIT	3	0	2	0	 legacy/App.jsx modules/fahrgemeinschaft/logic.js modules/fahrgemeinschaft/repository.js
+fix/k3-ma-antraege	2026-10-30	CONFLIT	6	0	5	0	 legacy/App.jsx modules/abwesenheit/components/MaAntragAktionen.jsx modules/abwesenheit/maAntragListe.js modules/abwesenheit/maAu.js modules/abwesenheit/repository.js
+fix/k3-ma-dokumente	2026-10-30	CONFLIT	8	0	3	2	 legacy/App.jsx lib/eigene-unterweisungen.js lib/rechte.js ma/MaSchlank.jsx ma/profilHilfen.js modules/lohn/meineAbrechnungen.js modules/verwaltung/akteNoetig.js
+fix/k3-reparatur-freigabe	2026-10-30	CONFLIT	9	0	3	0	 lib/rechteKatalog.js modules/fuhrpark/components/AnfrageZuordnen.jsx modules/fuhrpark/components/FuehrerscheinWaechter.jsx modules/fuhrpark/components/FuhrparkBereich.jsx
+fix/k3-sperre-failclosed	2026-10-30	CONFLIT	11	0	0	0	 lib/sperrLesung.js modules/abschluss/repository.js modules/lohn/buero.js modules/lohn/bueroExportVermerk.js modules/lohn/components/BueroKalender.jsx
+fix/k3-waechter-server	2026-10-30	CONFLIT	13	0	2	2	 legacy/App.jsx modules/kraftstoff/components/LeitstandBelege.jsx modules/kraftstoff/components/MeineAnfragen.jsx modules/kraftstoff/hooks.js
+fix/koll-rest	2026-10-30	CONFLIT	0	0	0	1	
+fix/luecken-aufgaben	2026-10-30	CONFLIT	8	0	4	11	 diagnose/gate-sweep.json lib/befehle.metier.js modules/koordination/components/KoordinationWaechter.jsx modules/projekte/components/ProjekteBereich.jsx
+fix/luecken-datencenter	2026-10-30	CONFLIT	4	0	0	2	 modules/datencenter/components/DatencenterView.jsx modules/datencenter/hooks.js modules/datencenter/loeschProtokoll.js modules/datencenter/quellenTeil.js
+fix/luecken-dokumente	2026-10-30	CONFLIT	5	0	6	1	 modules/audit/components/AuditMappe.jsx modules/audit/components/NkRegister.jsx modules/audit/mappeQuellen.js modules/dateien/components/DokumentAnsicht.jsx
+fix/luecken-fehlertexte-k1	2026-10-30	CONFLIT	40	0	5	4	 components/FaulerBildschirm.jsx components/KundenModus.jsx components/UnterwegsLeiste.jsx legacy/App.jsx lib/leseFehler.js lib/storage.js modules/audit/components/AuditMappe.jsx
+fix/luecken-fehlertexte-k1b	2026-10-30	CONFLIT	78	0	5	4	 components/FaulerBildschirm.jsx components/KundenModus.jsx components/UnterwegsLeiste.jsx data/queryClient.js legacy/App.jsx lib/audit/nkLage.js
+fix/luecken-statistik	2026-10-30	CONFLIT	12	0	3	2	 legacy/App.jsx lib/smart/bilanzWoche.js modules/dokumentation/buecher/projekte.js modules/koordination/components/GfCockpit.jsx modules/koordination/logic.js
+fix/ma-au	2026-10-30	CONFLIT	3	0	2	0	 legacy/App.jsx modules/abwesenheit/maAu.js modules/abwesenheit/repository.js
+fix/ma-schutz-mitarbeiter	2026-10-30	CONFLIT	7	0	0	2	 components/MaDokument.jsx lib/dokument/sakraAendern.js lib/rechteKatalog.js lib/rechteMaSpalte.js modules/dateien/components/DokumentAnsicht.jsx
+fix/w1b-ma-projektion	2026-10-30	CONFLIT	4	0	5	1	 AuthGate.jsx lib/echtzeitKarte.js lib/kvEigen.js modules/diagnose/sammler.js
+perf/boot-ladewelle	2026-10-30	CONFLIT	2	0	0	3	 data/backendFlag.js lib/dokument/kopfStand.js
+perf/k3-ma-schale	2026-10-30	CONFLIT	4	0	0	0	 lib/maStartPlan.js lib/maStartVorladen.js ma/MaSchlank.jsx supabase.js
+rettung/k3-ma-schale-merge	2026-10-30	CONFLIT	4	0	0	0	 lib/maStartPlan.js lib/maStartVorladen.js ma/MaSchlank.jsx supabase.js
+test/cockpit-k3-k11	2026-10-30	CONFLIT	0	0	1	0	
+test/cockpit-k3-k29	2026-10-30	CONFLIT	0	0	1	0	
+fix/k4-alt-ext34	2026-10-29	CONFLIT	0	0	1	0	
+fix/perf-boot-5s	2026-10-29	CONFLIT	0	0	0	2	
+fix/r355-k3-ext32	2026-10-29	CONFLIT	3	0	1	1	 data/backendFlag.js lib/storage.js supabase.js
+fix/r355-k3-ext34	2026-10-29	CONFLIT	0	0	1	0	
+fix/r355-k3-warm	2026-10-29	CONFLIT	0	0	0	1	
+prep/schalter-f	2026-10-29	CONFLIT	0	0	1	2	
+ext/kasten-hinweise	2026-10-28	CONFLIT	1	0	1	0	 legacy/App.jsx
+ext/kasten-hinweise-2	2026-10-28	CONFLIT	2	0	1	0	 components/GeduldigesFeld.jsx lib/geduldigesFeld.js
+ext/retest354b-scroll	2026-10-28	CONFLIT	0	0	0	1	
+ext/retest355-handy	2026-10-28	CONFLIT	0	0	0	1	
+ext/retest355-handy-k3	2026-10-28	CONFLIT	0	0	0	1	
+ext/train-r355-gehilfe	2026-10-28	CONFLIT	2	0	0	2	 data/backendFlag.js lib/echtzeitKarte.js
+fix/r34-lohn-g1	2026-10-28	CONFLIT	1	0	3	0	 modules/lohn/nachweis.js
+fix/r355-apk-overscroll	2026-10-28	CONFLIT	1	0	0	1	 index.html
+fix/abwesenheit-wirkung	2026-10-27	CONFLIT	4	0	4	0	 legacy/App.jsx modules/abwesenheit/wirkung.js modules/ln/components/LnManagementView.jsx modules/zeitbefund/components/Zeiterfassung.jsx
+fix/r31-css-responsive-gesamt	2026-10-27	CONFLIT	3	0	1	0	 legacy/App.jsx styles.js styles/responsive-gesamt.js
+fix/r31-kosten-inventar-backticks	2026-10-27	CONFLIT	1	0	0	0	 styles.js
+fix/r32-basis-gruen	2026-10-27	CONFLIT	0	0	9	2	
+fix/r32-rls-felder	2026-10-27	CONFLIT	1	1	7	4	 lib/baustelleCascade.js
+fix/r33-modul-unterkunft-fuhrpark	2026-10-27	CONFLIT	1	0	0	0	 modules/material/components/MaterialVerfolgung.jsx
+fix/r34-material-knopf	2026-10-27	CONFLIT	1	0	0	0	 modules/material/components/MaterialVerfolgung.jsx
+fix/stundenkonto-vertrag	2026-10-27	CONFLIT	3	0	3	2	 legacy/App.jsx modules/lohn/components/VertragsWochenstunden.jsx modules/lohn/vertragsWochen.js
+fix/w2-kv3	2026-10-27	CONFLIT	1	1	2	4	 data/quellenRegister.js
+fix/w2-rls-tbz-2	2026-10-27	CONFLIT	0	0	0	1	
+fix/w3-menues-taux	2026-10-27	CONFLIT	2	0	1	2	 modules/lohn/components/LohnBereich.jsx styles.js
+fix/w4-lesen	2026-10-27	CONFLIT	1	0	1	1	 data/kvLeseQuellen.js
+fix/w4-rls-gesundheit	2026-10-27	CONFLIT	0	2	2	4	
+release/2.1	2026-10-27	CONFLIT	0	0	1	2	
+claude/autopilot-prompt-cloud-errors-t8yaq0	2026-10-25	CONFLIT	0	0	0	1555	
+fonte-train15	2026-10-25	CONFLIT	0	0	0	1	
+lot-corbeille-1424	2026-10-25	CONFLIT	1	0	2	1	 lib/storage.js
+lot-n484-paquet	2026-10-25	CONFLIT	2	0	1	2	 diagnose/flex-zeilen.json lib/verlauf.js
+sim5-ab-train24-s2	2026-10-25	CONFLIT	0	0	0	1	
+sim5-remesure-s1b	2026-10-25	CONFLIT	0	0	0	69	
+sim5-remesure-s1c	2026-10-25	CONFLIT	0	0	0	83	
+artefacts-chaine-4b412bff1	2026-10-24	CONFLIT	0	0	0	11	
+corrige-extracteur-porte-serielle	2026-10-24	CONFLIT	0	0	1	0	
+d2-uk-typ	2026-10-24	CONFLIT	1	0	0	0	 modules/unterkunft/components/UnterkunftHaeuser.jsx
+garde-extracteur-declarations-exactes	2026-10-24	CONFLIT	0	0	1	0	
+greffe-planstille	2026-10-24	CONFLIT	0	0	4	0	
+hotfix-bestaetigung-selbstkipp	2026-10-24	CONFLIT	0	0	2	0	
+hotfix-bestaetigung-selbstkipp-tete-reelle	2026-10-24	CONFLIT	0	0	2	0	
+hotfix-plan-senden-ux	2026-10-24	CONFLIT	7	0	2	1	 diagnose/flex-zeilen.json i18n.auto.js legacy/App.jsx modules/einsatzsteuerung/components/PlanSendenKnopf.jsx modules/einsatzsteuerung/planSenden.js
+m4-presomption-perimee	2026-10-24	CONFLIT	0	0	0	1	
+recalage-registres-antraege	2026-10-24	CONFLIT	0	0	1	0	
+revert-material-teamleiter	2026-10-24	CONFLIT	1	0	6	0	 lib/roles.js
+revise-agenten-rollen-seule	2026-10-24	CONFLIT	0	0	1	0	
+revise-n462-seule	2026-10-24	CONFLIT	0	0	1	0	
+sim5-remesure-s4	2026-10-24	CONFLIT	0	0	0	80	
+sim5-remesure-s4b	2026-10-24	CONFLIT	0	0	0	82	
+t10-bestaetigung-selbstkipp	2026-10-24	CONFLIT	0	0	0	1	
+t10-divergenz-orphelines	2026-10-24	CONFLIT	1	3	4	3	 lib/baustelleCascade.js
+t10-fakt-citations	2026-10-24	CONFLIT	0	0	0	1	
+t10-gs-audit	2026-10-24	CONFLIT	3	0	0	3	 lib/dokument/ablage.js modules/fuhrpark/repository.js modules/ln/kanalRepository.js
+t10-lnw-grid-banc	2026-10-24	CONFLIT	0	0	0	1	
+t10-lohn-miroir-migrationsordnung	2026-10-24	CONFLIT	1	0	2	1	 modules/lohn/repository.js
+t10-tank-rueckzahlung	2026-10-24	CONFLIT	5	0	1	1	 i18n.auto.js lib/roles.js modules/kraftstoff/components/LeitstandRueckzahlungen.jsx modules/kraftstoff/repository.js modules/kraftstoff/rueckzahlungAusnahme.js
+t10-teamleiter-nur-lesen	2026-10-24	CONFLIT	0	0	0	1	
+t10-verlauf-spanne	2026-10-24	CONFLIT	0	0	0	1	
+t11-decisions	2026-10-24	CONFLIT	1	0	12	1	 lib/roles.js
+t11-tank-rueckzahlung	2026-10-24	CONFLIT	5	0	0	1	 i18n.auto.js lib/roles.js modules/kraftstoff/components/LeitstandRueckzahlungen.jsx modules/kraftstoff/repository.js modules/kraftstoff/rueckzahlungAusnahme.js
+t9-postfach-profile	2026-10-24	CONFLIT	3	0	1	1	 modules/notifications/components/NotificationBell.jsx modules/notifications/logic.js modules/notifications/postfach.js
+t9-unterkunft-el-prime	2026-10-24	CONFLIT	4	0	1	2	 i18n.auto.js legacy/App.jsx modules/unterkunft/elMarke.js modules/unterkunft/elPrime.js
+verif-anforderungen-2410	2026-10-24	CONFLIT	0	0	0	1	
+w-kw44-dispo	2026-10-24	CONFLIT	1	0	0	2	 lib/dispo/wocheErsetzenPlan.js
+hotfix-lohn-pruefen	2026-10-23	CONFLIT	6	0	4	14	 components/OfflineLeiste.jsx diagnose/flex-zeilen.json i18n.auto.js legacy/App.jsx lib/lohnsaetze.js lib/storage.js
+hotfix/anmeldung-speicher-voll	2026-10-23	CONFLIT	3	0	1	0	 i18n.auto.js lib/sitzungsmagazin.js supabase.js
+sim5-koord	2026-10-23	CONFLIT	0	0	0	80	
+sim5/kampagne	2026-10-23	CONFLIT	0	0	0	80	
+sim5/kap-06-planung	2026-10-23	CONFLIT	0	0	0	16	
+sim5/kap-11-fuhrpark	2026-10-23	CONFLIT	0	0	0	74	
+sim5/kap-12-unterkunft	2026-10-23	CONFLIT	0	0	0	76	
+sim5/kap-13-fahrgemeinschaft	2026-10-23	CONFLIT	0	0	0	77	
+sim5/kap-14-material	2026-10-23	CONFLIT	0	0	0	82	
+sim5/kap-15-kraftstoff	2026-10-23	CONFLIT	0	0	0	74	
+sim5/kap-21-qm	2026-10-23	CONFLIT	0	0	0	83	
+sim5/kap-ln	2026-10-23	CONFLIT	0	0	0	81	
+sim5/kap-lohn	2026-10-23	CONFLIT	0	0	0	76	
+sim5/kap-ma	2026-10-23	CONFLIT	0	0	0	78	
+sim5/korrektur-kosten	2026-10-23	CONFLIT	0	0	2	4	
+sim5/provenance-1a1	2026-10-23	CONFLIT	2	0	0	2	 modules/verwaltung/components/VerwaltungBereich.jsx modules/verwaltung/logic.js
+t4-corrections	2026-10-23	CONFLIT	1	0	0	4	 diagnose/flex-zeilen.json
+t6-gruppenschulung-sprache	2026-10-23	CONFLIT	3	0	0	3	 diagnose/gate-sweep.json modules/verwaltung/repository.js modules/verwaltung/schulungPose.js
+bugs947/integration	2026-10-22	CONFLIT	2	0	1	3	 diagnose/flex-zeilen.json diagnose/seiten-abdeckung.json
+cpu/plan-woche-schreiben-schneller	2026-10-22	CONFLIT	2	0	1	3	 diagnose/flex-zeilen.json diagnose/seiten-abdeckung.json
+sim5-koordinateur	2026-10-22	CONFLIT	1	0	2	7	 i18n.auto.js
+sim5-s2-reprise-21-10	2026-10-22	CONFLIT	0	0	0	2	
+sim5/couverture-wortlaut	2026-10-22	CONFLIT	0	0	0	4	
+sim5/integration	2026-10-22	CONFLIT	1	0	0	1	 i18n.auto.js
+sim5/korrektur-harnais-navigieren	2026-10-22	CONFLIT	0	0	0	20	
+sim5/korrektur-o5	2026-10-22	CONFLIT	4	0	0	0	 modules/ln/hooks.js modules/notation/hooks.js modules/projekte/repository.js modules/statistik/hooks.js
+sim5/mesure-s2	2026-10-21	CONFLIT	0	0	0	1	
+sim5/mesure-s4	2026-10-21	CONFLIT	0	0	0	1	
+sim5/mesure-s5	2026-10-21	CONFLIT	0	0	0	9	
+app-coord	2026-10-15	CONFLIT	2	0	0	0	 modules/anschlaege/repository.js modules/verlauf/aktionen.js
+claude/lauf4-banc-fini-105	2026-10-15	CONFLIT	0	0	0	1	
+l4c-a2	2026-10-15	CONFLIT	0	0	3	0	
+l4c-anc1	2026-10-15	CONFLIT	5	0	0	1	 legacy/App.jsx modules/dateien/components/BaustellenPostfach.jsx modules/fuhrpark/components/FahrzeugProtokollSheet.jsx modules/koordination/components/GfCockpit.jsx
+l4c-anc1-b	2026-10-15	CONFLIT	2	0	0	0	 modules/fuhrpark/components/FuhrparkBereich.jsx modules/notation/components/StellungnahmeBereich.jsx
+l4c-anc2	2026-10-15	CONFLIT	1	0	0	1	 legacy/App.jsx
+l4c-anc3	2026-10-15	CONFLIT	1	0	0	0	 modules/verwaltung/components/VerwaltungBereich.jsx
+l4c-cet	2026-10-15	CONFLIT	0	0	0	15	
+l4c-cets1	2026-10-15	CONFLIT	0	0	0	5	
+l4c-cets2	2026-10-15	CONFLIT	0	0	0	1	
+l4c-coord	2026-10-15	CONFLIT	0	0	0	1	
+l4c-d1	2026-10-15	CONFLIT	14	0	8	3	 legacy/App.jsx lib/audit/nichtkonformitaeten.js lib/backup.js modules/fahrgemeinschaft/repository.js modules/kraftstoff/repository.js modules/ln/hooks.js
+l4c-d1-b	2026-10-15	CONFLIT	3	0	1	1	 legacy/App.jsx lib/backup.js modules/zeitbefund/adapter.js
+l4c-d2	2026-10-15	CONFLIT	2	0	0	2	 legacy/App.jsx modules/ln/managementRepository.js
+l4c-d2-b	2026-10-15	CONFLIT	1	0	0	1	 modules/ln/managementRepository.js
+l4c-d3	2026-10-15	CONFLIT	12	0	4	1	 i18n.auto.js i18n.js legacy/App.jsx modules/anschlaege/repository.js modules/fahrgemeinschaft/components/FgProbleme.jsx modules/fuhrpark/repository.js
+l4c-didem	2026-10-15	CONFLIT	0	0	0	1	
+l4c-env	2026-10-15	CONFLIT	1	0	0	0	 vite.config.js
+l4c-k1	2026-10-15	CONFLIT	1	0	0	1	 modules/chat/repository.js
+l4c-k12	2026-10-15	CONFLIT	1	0	1	2	 diagnose/gate-sweep.json
+l4c-k3	2026-10-15	CONFLIT	0	0	1	1	
+l4c-k4	2026-10-15	CONFLIT	0	0	0	13	
+l4c-k4-r22	2026-10-15	CONFLIT	0	0	0	15	
+l4c-k7	2026-10-15	CONFLIT	0	0	0	4	
+l4c-k9	2026-10-15	CONFLIT	0	0	0	1	
+l4c-m4	2026-10-15	CONFLIT	0	0	0	3	
+l4c-m4-b	2026-10-15	CONFLIT	1	0	0	4	 package.json
+mises-a-jour-374-379	2026-10-15	CONFLIT	7	0	4	0	 i18n.auto.js legacy/App.jsx lib/planung/zuTunGruppen.js lib/schichtSpuren.js lib/schichtVollstaendig.js lib/tagDuplizieren.js lib/tagMarken.js
+lauf4-ancres-app	2026-10-14	CONFLIT	0	0	0	1	
+lauf4-cet-reprise	2026-10-14	CONFLIT	0	0	0	1	
+lauf4-k2-reprise	2026-10-14	CONFLIT	0	0	0	1	
+w477-kontoid-wert	2026-10-14	CONFLIT	2	0	6	0	 legacy/App.jsx styles.js
+lot10-prod	2026-10-13	CONFLIT	16	0	11	1	 i18n.auto.js legacy/App.jsx lib/dates.js lib/format.js lib/planBild.js lib/planNachricht.js lib/storage.js lib/woche.js modules/bestaetigung/befehle.js
+claude/project-thread-90qnsx	2026-10-12	CONFLIT	0	0	0	1	
+hotfix-prod-bestaetigung	2026-10-12	CONFLIT	2	0	1	0	 modules/bestaetigung/components/UnbestaetigtBoard.jsx styles.js
+hotfix-prod-bestaetigung-2	2026-10-12	CONFLIT	6	0	2	0	 i18n.auto.js modules/bestaetigung/befehle.js modules/bestaetigung/components/UnbestaetigtBoard.jsx modules/bestaetigung/repository.js modules/bestaetigung/rueck.js
+hotfix-prod-bestaetigung-3	2026-10-12	CONFLIT	6	0	2	0	 i18n.auto.js modules/bestaetigung/befehle.js modules/bestaetigung/components/UnbestaetigtBoard.jsx modules/bestaetigung/repository.js modules/bestaetigung/rueck.js
+hotfix-prod-bestaetigung-4	2026-10-12	CONFLIT	6	0	3	0	 i18n.auto.js modules/bestaetigung/befehle.js modules/bestaetigung/components/UnbestaetigtBoard.jsx modules/bestaetigung/repository.js modules/bestaetigung/rueck.js
+hotfix-prod-bestaetigung-5	2026-10-12	CONFLIT	6	0	3	0	 i18n.auto.js modules/bestaetigung/befehle.js modules/bestaetigung/components/UnbestaetigtBoard.jsx modules/bestaetigung/repository.js modules/bestaetigung/rueck.js
+wa-emoji-link	2026-10-12	CONFLIT	10	0	5	0	 i18n.auto.js legacy/App.jsx lib/format.js lib/planBild.js lib/planNachricht.js modules/bestaetigung/befehle.js modules/bestaetigung/components/UnbestaetigtBoard.jsx
+wa-plan-als-bild	2026-10-12	CONFLIT	9	0	4	0	 i18n.auto.js legacy/App.jsx lib/planBild.js lib/planNachricht.js modules/bestaetigung/befehle.js modules/bestaetigung/components/UnbestaetigtBoard.jsx
+wa-premium	2026-10-12	CONFLIT	10	0	7	0	 i18n.auto.js legacy/App.jsx lib/format.js lib/planBild.js lib/planNachricht.js modules/bestaetigung/befehle.js modules/bestaetigung/components/UnbestaetigtBoard.jsx
+wa-teilen	2026-10-12	CONFLIT	9	0	4	0	 i18n.auto.js legacy/App.jsx lib/planBild.js lib/planNachricht.js modules/bestaetigung/befehle.js modules/bestaetigung/components/UnbestaetigtBoard.jsx
+l3-audit-9	2026-10-09	CONFLIT	0	0	0	2	
+l3-tag-2026-11-26	2026-10-09	CONFLIT	0	0	1	10	
+l3-statistiker	2026-10-08	CONFLIT	3	0	0	0	 diagnose/gate-sweep.json modules/statistik/components/StatistikBereich.jsx modules/statistik/lohnkosten.js
+dispo-dieses-blatt	2026-10-07	CONFLIT	0	0	0	1	
+josan-band-chic	2026-10-07	CONFLIT	1	0	0	0	 styles.js
+kundenmodus-deutsch	2026-10-07	CONFLIT	3	0	1	0	 components/KundenModus.jsx components/SignaturPad.jsx components/VorlageUnterschrift.jsx
+lohn-vorschau-file	2026-10-07	CONFLIT	1	0	1	0	 modules/lohn/components/LohnBereich.jsx
+signatur-unterkunft-0710	2026-10-07	CONFLIT	1	0	1	0	 lib/demo/kontrolle.demodata.js
+smart-bilanz	2026-10-07	CONFLIT	3	0	1	0	 i18n.auto.js lib/smart/bilanz.js modules/smart/components/BilanzSchirm.jsx
+smart-ketten	2026-10-07	CONFLIT	5	0	1	0	 i18n.auto.js lib/ketten/aufnahme.js lib/ketten/neuerAuftrag.js lib/ketten/repository.js modules/ketten/wortlaut.js
+smart-ketten-hosts	2026-10-07	CONFLIT	7	0	1	0	 i18n.auto.js modules/ketten/components/AufgabenKetteBlock.jsx modules/ketten/components/ErsatzKetteHost.jsx modules/ketten/components/ErsatzVorbereiten.jsx
+smart-lage-ma	2026-10-07	CONFLIT	4	0	1	0	 i18n.auto.js lib/smart/lageMitarbeiter.js modules/smart/components/LageMitarbeiter.jsx modules/smart/lage-ma.css.txt
+smart-pruefassistent	2026-10-07	CONFLIT	5	0	1	0	 i18n.auto.js modules/lohn/components/LohnBereich.jsx modules/lohn/components/PruefassistentPanel.jsx modules/lohn/hooks.js modules/lohn/pruefassistent.js
+smart-vorschau	2026-10-07	CONFLIT	2	0	0	0	 i18n.auto.js lib/vorschau/material.js
+smart-woerterbuch	2026-10-07	CONFLIT	3	0	1	0	 i18n.auto.js lib/smart/woerterbuch.js modules/smart/components/WoerterbuchSchirm.jsx
+claude/relaxed-ramanujan-7nt4yr	2026-09-24	CONFLIT	0	0	0	2	
+p4-korrektur-ln-leistungszeitraum	2026-07-17	CONFLIT	4	0	1	1	 i18n.js legacy/App.jsx modules/ln/components/LnManagementView.jsx modules/ln/management.js
+coord/bus-1111	2026-11-21	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+m6/hn3-fix-1121	2026-11-21	RESTE	12	0	60	21	 lib/audit/nichtkonformitaeten.js modules/anschlaege/glockeHintergrund.js modules/anschlaege/hooks.js modules/dispoteam/komm/kommRahmen.css modules/fahrgemeinschaft/glocken.js
+m6/hn5-fix-1121	2026-11-21	RESTE	42	0	97	26	 legacy/App.jsx lib/audit/nichtkonformitaeten.js lib/echtzeitKarte.js lib/planung/bestaetigteSchichtSchutz.js modules/anschlaege/glockeHintergrund.js
+m8/nuit-anschlag-glocken-hintergrund-1121	2026-11-21	RESTE	2	0	1	0	 modules/anschlaege/glockeHintergrund.js modules/anschlaege/hooks.js
+m8/nuit-antwort-glocke-1121	2026-11-21	RESTE	2	0	2	0	 modules/bestaetigung/glockeInstant.js modules/bestaetigung/repository.js
+m8/nuit-anwesen-1-1121	2026-11-21	RESTE	6	0	6	2	 lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/planTor.js modules/bestaetigung/planTorSchalter.js modules/bestaetigung/repository.js
+m8/nuit-banc-uk11-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-bancs-date-1121	2026-11-21	RESTE	0	0	2	0	
+m8/nuit-bankwelt-woche-1121	2026-11-21	RESTE	0	0	3	1	
+m8/nuit-befund-glocke-ziel-1121	2026-11-21	RESTE	2	0	1	0	 modules/statistik/befundGlockeZiel.js modules/statistik/befunde.js
+m8/nuit-buero-fehlertext-1121	2026-11-21	RESTE	2	0	2	0	 lib/kvEigen.js lib/storage.js
+m8/nuit-chat-ruecknahme-tabellen-pglite-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-checkin-korrektur-glocke-1121	2026-11-21	RESTE	2	0	2	1	 modules/dispoteam/komm/PostfachAktionen.jsx modules/dispoteam/komm/checkinKorrekturGlocke.js
+m8/nuit-conf-v1-mesure-1121	2026-11-21	RESTE	10	0	19	2	 legacy/App.jsx lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/gehalteneGlocke.js modules/bestaetigung/hooks.js modules/bestaetigung/kollisionGehalten.js
+m8/nuit-conf2-1-1121	2026-11-21	RESTE	5	0	5	1	 lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/planTor.js modules/bestaetigung/planTorSchalter.js modules/bestaetigung/repository.js
+m8/nuit-conf2-1b-1121	2026-11-21	RESTE	9	0	13	2	 lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/gehalteneGlocke.js modules/bestaetigung/hooks.js modules/bestaetigung/kollisionGehalten.js
+m8/nuit-conf2-3-1121	2026-11-21	RESTE	8	0	6	2	 lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/planTor.js modules/bestaetigung/planTorSchalter.js modules/bestaetigung/repository.js
+m8/nuit-conf2-rouges-1121	2026-11-21	RESTE	0	0	4	0	
+m8/nuit-css-d-glocke-knopf-1121	2026-11-21	RESTE	1	0	2	0	 styles.js
+m8/nuit-css-d-glocke-schliessen-1121	2026-11-21	RESTE	1	0	3	0	 styles.js
+m8/nuit-css-d-glocke-zeit-1121	2026-11-21	RESTE	1	0	2	0	 styles.js
+m8/nuit-css-d-kraftstoff-datum-1121	2026-11-21	RESTE	1	0	1	0	 styles.js
+m8/nuit-css-d-kunden-regeln-1121	2026-11-21	RESTE	1	0	5	0	 styles.js
+m8/nuit-css-d-lnw-bearbeiten-1121	2026-11-21	RESTE	1	0	4	0	 styles.js
+m8/nuit-css-d-lohn-kontrast-1121	2026-11-21	RESTE	1	0	1	0	 styles.js
+m8/nuit-css-d-ma-angeheftet-1121	2026-11-21	RESTE	1	0	1	0	 styles/ma-app.js
+m8/nuit-css-d-plan-assistent-1121	2026-11-21	RESTE	1	0	7	0	 styles.js
+m8/nuit-css-d-plan-kopie-1121	2026-11-21	RESTE	1	0	6	0	 styles.js
+m8/nuit-css-lohn-feiertage-1121	2026-11-21	RESTE	1	0	2	0	 legacy/App.jsx
+m8/nuit-css-m-antrag-zeile-1121	2026-11-21	RESTE	1	0	1	0	 styles.js
+m8/nuit-css-m-glocke-knopf-1121	2026-11-21	RESTE	1	0	1	0	 styles.js
+m8/nuit-css-m-glocke-zeit-1121	2026-11-21	RESTE	1	0	1	0	 styles.js
+m8/nuit-css-m-plan-inhalt-1121	2026-11-21	RESTE	1	0	1	0	 styles.js
+m8/nuit-css-m-schicht-kacheln-1121	2026-11-21	RESTE	1	0	1	1	 styles/ma-app.js
+m8/nuit-css-m-uk-tabellen-1121	2026-11-21	RESTE	1	0	1	0	 styles.js
+m8/nuit-css-sombre-ckl-akte-1121	2026-11-21	RESTE	1	0	1	0	 styles.js
+m8/nuit-css-sombre-kraftstoff-1121	2026-11-21	RESTE	1	0	1	0	 styles.js
+m8/nuit-css-sombre-ln-rechnung-1121	2026-11-21	RESTE	1	0	1	0	 modules/ln/components/RechnungAbgleich.jsx
+m8/nuit-css-sombre-lnw-dokument-1121	2026-11-21	RESTE	2	0	1	0	 modules/ln/components/LnManagementView.jsx styles.js
+m8/nuit-css-sombre-team-kopfzahl-1121	2026-11-21	RESTE	1	0	1	0	 modules/dispoteam/komm/kommRahmen.css
+m8/nuit-dc-protokoll-widerrufen-1121	2026-11-21	RESTE	1	0	1	0	 modules/datencenter/logic.js
+m8/nuit-dispofaden-gelesen-tabellen-pglite-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-disposition-datum-1121	2026-11-21	RESTE	5	0	4	0	 modules/unterkunft/components/UnterkunftEntscheidung.jsx modules/unterkunft/components/UnterkunftSucheAufgaben.jsx modules/unterkunft/components/UnterkunftVertraege.jsx
+m8/nuit-disposition-datum-stat-1121	2026-11-21	RESTE	3	0	1	0	 modules/statistik/components/StatistikBereich.jsx modules/statistik/components/Wirtschaft.jsx modules/statistik/components/WirtschaftCockpit.jsx
+m8/nuit-dok-angefordert-tabellen-pglite-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-durch-1-1121	2026-11-21	RESTE	8	0	7	2	 lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/planTor.js modules/bestaetigung/planTorSchalter.js modules/bestaetigung/repository.js
+m8/nuit-erinnern-eskalation-1121	2026-11-21	RESTE	2	0	2	1	 modules/bestaetigung/components/UnbestaetigtBoard.jsx modules/bestaetigung/erinnernGlocke.js
+m8/nuit-ersetzt-hinweis-1121	2026-11-21	RESTE	3	0	2	1	 legacy/App.jsx lib/planung/bestaetigteSchichtSchutz.js modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx
+m8/nuit-fg-fahrer-abgeloest-glocke-1121	2026-11-21	RESTE	2	0	26	1	 modules/fahrgemeinschaft/glocken.js modules/fahrgemeinschaft/repository.js
+m8/nuit-fg-glocke-hintergrund-1121	2026-11-21	RESTE	1	0	23	0	 modules/fahrgemeinschaft/repository.js
+m8/nuit-fg-vorschlag-glocke-1121	2026-11-21	RESTE	2	0	25	1	 modules/fahrgemeinschaft/glocken.js modules/fahrgemeinschaft/repository.js
+m8/nuit-fg-vorschlag-glocke-bedingungen-1121	2026-11-21	RESTE	2	0	25	1	 modules/fahrgemeinschaft/glocken.js modules/fahrgemeinschaft/repository.js
+m8/nuit-fuelreq-portes-mesure-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-fz-abzug-glocke-1121	2026-11-21	RESTE	1	0	4	1	 modules/fuhrpark/abzugTuer.js
+m8/nuit-gehalten-chatzeile-1121	2026-11-21	RESTE	10	0	19	3	 legacy/App.jsx lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/gehalteneGlocke.js modules/bestaetigung/hooks.js modules/bestaetigung/kollisionGehalten.js
+m8/nuit-gehalten-glocke-erledigt-1121	2026-11-21	RESTE	11	0	19	3	 legacy/App.jsx lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/gehalteneGlocke.js modules/bestaetigung/hooks.js modules/bestaetigung/kollisionGehalten.js
+m8/nuit-gehalten-verlauf-1121	2026-11-21	RESTE	12	0	20	4	 legacy/App.jsx lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/gehalteneGlocke.js modules/bestaetigung/gehaltenerVerlauf.js
+m8/nuit-gehalten-woche-glocke-1121	2026-11-21	RESTE	11	0	20	3	 legacy/App.jsx lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/gehalteneGlocke.js modules/bestaetigung/hooks.js modules/bestaetigung/kollisionGehalten.js
+m8/nuit-hotfix-n3-1121	2026-11-21	RESTE	12	0	60	20	 lib/audit/nichtkonformitaeten.js modules/anschlaege/glockeHintergrund.js modules/anschlaege/hooks.js modules/dispoteam/komm/kommRahmen.css modules/fahrgemeinschaft/glocken.js
+m8/nuit-hotfix-n4-1121	2026-11-21	RESTE	26	0	86	23	 lib/audit/nichtkonformitaeten.js modules/anschlaege/glockeHintergrund.js modules/anschlaege/hooks.js modules/bestaetigung/components/UnbestaetigtBoard.jsx
+m8/nuit-hotfix-n5-1121	2026-11-21	RESTE	41	0	97	25	 legacy/App.jsx lib/audit/nichtkonformitaeten.js lib/planung/bestaetigteSchichtSchutz.js modules/anschlaege/glockeHintergrund.js modules/anschlaege/hooks.js
+m8/nuit-kollision-gehalten-1121	2026-11-21	RESTE	3	0	5	1	 modules/bestaetigung/hooks.js modules/bestaetigung/kollisionGehalten.js modules/ma/MaPlan.jsx
+m8/nuit-kollision-gehalten-woche-1121	2026-11-21	RESTE	10	0	17	2	 legacy/App.jsx lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/gehalteneGlocke.js modules/bestaetigung/hooks.js modules/bestaetigung/kollisionGehalten.js
+m8/nuit-kollision-glocke-1121	2026-11-21	RESTE	9	0	12	2	 lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/gehalteneGlocke.js modules/bestaetigung/hooks.js modules/bestaetigung/kollisionGehalten.js
+m8/nuit-ks-anfrage-glocke-weg-1121	2026-11-21	RESTE	7	0	6	2	 modules/kraftstoff/chatZuruecknehmen.js modules/kraftstoff/chatZuruecknehmenKlick.js modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx
+m8/nuit-ks-anfrage-revision-glocke-1121	2026-11-21	RESTE	7	0	4	1	 modules/kraftstoff/chatZuruecknehmen.js modules/kraftstoff/chatZuruecknehmenKlick.js modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx
+m8/nuit-ks-chat-zuruecknehmen-1121	2026-11-21	RESTE	7	0	4	1	 modules/kraftstoff/chatZuruecknehmen.js modules/kraftstoff/chatZuruecknehmenKlick.js modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx
+m8/nuit-ks-glocke-wieder-1121	2026-11-21	RESTE	7	0	3	1	 modules/kraftstoff/chatZuruecknehmen.js modules/kraftstoff/chatZuruecknehmenKlick.js modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx
+m8/nuit-leiste-fahrten-name-1121	2026-11-21	RESTE	1	0	1	0	 lib/kollisionsText.js
+m8/nuit-lese-reprise-1121	2026-11-21	RESTE	3	0	1	1	 data/backendFlag.js data/leseReprise.js supabase.js
+m8/nuit-ln-abgelehnt-schliesst-1121	2026-11-21	RESTE	3	0	1	1	 lib/echtzeitKarte.js modules/ln/abgelehntSchliesst.js modules/ln/managementRepository.js
+m8/nuit-ln-entfernen-reihenfolge-1121	2026-11-21	RESTE	1	0	1	1	 modules/maDesign2/plan/planGesten.js
+m8/nuit-lohnabrechnung-neu-1121	2026-11-21	RESTE	5	0	5	2	 legacy/App.jsx lib/echtzeitKarte.js modules/lohn/abrechnungGlocke.js modules/ma-profil/ProfilMaquette.jsx modules/ma-profil/lohnNeuMarke.js
+m8/nuit-ma-ziel-unterkunft-tabellen-pglite-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-maheute-homonym-1121	2026-11-21	RESTE	4	0	3	1	 modules/ma-design/MaHeute.jsx modules/maHeute/homonymSchalter.js modules/maHeute/logic.js modules/smart/components/LageMitarbeiter.jsx
+m8/nuit-material-charge-glocke-1121	2026-11-21	RESTE	1	0	2	1	 modules/material/repository.js
+m8/nuit-material-nichterhalten-1121	2026-11-21	RESTE	4	0	2	0	 legacy/App.jsx modules/material/components/MaterialBaustellen.jsx modules/material/hooks.js modules/material/nichterhalten.js
+m8/nuit-mitteilung-loeschen-glocke-1121	2026-11-21	RESTE	2	0	2	1	 modules/mitteilungen/MsgsView.jsx modules/mitteilungen/loeschenGlocke.js
+m8/nuit-nachtrag-glocken-fiche-1121	2026-11-21	RESTE	0	0	0	1	
+m8/nuit-nachtrag-glocken-tabellen-pglite-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-p084-05-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-personal-lesefehler-mesure-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-pruefung-glocke-tabellen-pglite-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-qm-erklaerung-glocke-1121	2026-11-21	RESTE	1	0	2	1	 lib/audit/nichtkonformitaeten.js
+m8/nuit-qm-freigabe-glocke-hintergrund-1121	2026-11-21	RESTE	1	0	2	0	 modules/projekte/qmFreigabe.js
+m8/nuit-qr-uebernahme-glocke-1121	2026-11-21	RESTE	0	1	1	1	
+m8/nuit-rueckgabe-pruefung-tabellen-pglite-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-sakra-anwesen-mesure-1121	2026-11-21	RESTE	5	0	6	1	 lib/storage.js modules/bestaetigung/conf2RejeuTor.js modules/bestaetigung/planTor.js modules/bestaetigung/planTorSchalter.js modules/bestaetigung/repository.js
+m8/nuit-schaden-fg-fahrer-1121	2026-11-21	RESTE	1	1	2	0	 modules/fuhrpark/schadenMelden.js
+m8/nuit-schaden-handfahrt-1121	2026-11-21	RESTE	4	2	4	2	 modules/fuhrpark/components/SchadenMelden.jsx modules/fuhrpark/repository.js modules/fuhrpark/schadenMelden.js modules/ma-profil/ProfilMaquette.jsx
+m8/nuit-schaden-monat-zu-1121	2026-11-21	RESTE	4	2	6	3	 modules/fuhrpark/components/SchadenMelden.jsx modules/fuhrpark/repository.js modules/fuhrpark/schadenMelden.js modules/ma-profil/ProfilMaquette.jsx
+m8/nuit-schulung-zuweisung-glocke-1121	2026-11-21	RESTE	2	0	2	1	 modules/dispoteam/komm/postfachAktionen.js modules/dispoteam/komm/schulungZuweisungGlocke.js
+m8/nuit-stat-befunde-glocke-hintergrund-1121	2026-11-21	RESTE	1	0	1	0	 modules/statistik/befunde.js
+m8/nuit-storage-miroir-mesure-1121	2026-11-21	RESTE	0	0	2	0	
+m8/nuit-tank-kollision-text-1121	2026-11-21	RESTE	4	0	1	0	 modules/kraftstoff/components/MeineAnfragen.jsx modules/kraftstoff/tankFehlerText.js modules/maB3/TankBlattBeleg.jsx modules/maB3/TankNachtraeglich.jsx
+m8/nuit-teamfil-anhang-mesure-1121	2026-11-21	RESTE	0	0	2	0	
+m8/nuit-uk-glocke-hintergrund-1121	2026-11-21	RESTE	1	0	17	0	 modules/unterkunft/repository.js
+m8/nuit-uk-glocke-hintergrund-reste-1121	2026-11-21	RESTE	5	0	18	0	 modules/unterkunft/aufenthaltEntfernen.js modules/unterkunft/elPrime.js modules/unterkunft/glockenReihe.js modules/unterkunft/kautionSchluessel.js
+m8/nuit-unterlage-erledigt-tabellen-pglite-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-vw17-lesefehler-inert-1121	2026-11-21	RESTE	2	0	1	1	 modules/verwaltung/leseFehlerUrteil.js modules/verwaltung/repository.js
+m8/nuit-wiederhergestellt-tabellen-pglite-1121	2026-11-21	RESTE	0	0	1	0	
+m8/nuit-zeitbefund-qualifiziert-glocke-1121	2026-11-21	RESTE	2	0	2	1	 modules/zeitbefund/qualifiziertGlocke.js modules/zeitbefund/repository.js
+m8/nuit-zuruecknehmen-glocke-1121	2026-11-21	RESTE	2	0	2	0	 modules/bestaetigung/repository.js modules/bestaetigung/zurueckGlocke.js
+m6/hf-1120-hotfix-cand	2026-11-20	RESTE	2	0	1	0	 modules/lohn/components/VertragsWochenstunden.jsx modules/lohn/components/VwsZeileEingabe.jsx
+m6/hf-istdurch-r9-1119	2026-11-20	RESTE	2	0	2	1	 modules/zeitbefund/istDurchfuehrung.js modules/zeitbefund/istSchritte.js
+m6/hf-p17-festsatz-1119	2026-11-20	RESTE	1	0	1	1	 modules/lohn/nachweisFestsatz.js
+m6/hf-vws-zeile-1120	2026-11-20	RESTE	2	0	1	0	 modules/lohn/components/VertragsWochenstunden.jsx modules/lohn/components/VwsZeileEingabe.jsx
+m6/hf-homonym-lesen-1119	2026-11-19	RESTE	13	0	3	0	 lib/ketten/repository.js lib/planung/bestaetigteSchichtSchutz.js lib/woche.js lib/wochenEintrag.js modules/bestaetigung/logic.js modules/bestaetigung/repository.js
+m6/hf-homonym-lesen-2-1119	2026-11-19	RESTE	13	0	3	0	 lib/ketten/repository.js lib/planung/bestaetigteSchichtSchutz.js lib/woche.js lib/wochenEintrag.js modules/bestaetigung/logic.js modules/bestaetigung/repository.js
+m6/hf-homonym-server-1119	2026-11-19	RESTE	13	1	4	0	 lib/ketten/repository.js lib/planung/bestaetigteSchichtSchutz.js lib/woche.js lib/wochenEintrag.js modules/bestaetigung/logic.js modules/bestaetigung/repository.js
+m6/hf-homonym-server-2-1119	2026-11-19	RESTE	13	1	4	0	 lib/ketten/repository.js lib/planung/bestaetigteSchichtSchutz.js lib/woche.js lib/wochenEintrag.js modules/bestaetigung/logic.js modules/bestaetigung/repository.js
+m6/hf-istH-monatview-1119	2026-11-19	RESTE	3	0	13	1	 legacy/App.jsx modules/statistik/MonatView.jsx modules/statistik/monatSchalter.js
+m6/hf-istH-monatview-2-1119	2026-11-19	RESTE	3	0	13	1	 legacy/App.jsx modules/statistik/MonatView.jsx modules/statistik/monatSchalter.js
+m6/hf-istH-monatview-4-1119	2026-11-19	RESTE	3	0	13	1	 legacy/App.jsx modules/statistik/MonatView.jsx modules/statistik/monatSchalter.js
+m6/hf-lenteur-2-7-1119	2026-11-19	RESTE	14	0	7	7	 lib/dokument/kopfBasisGeraet.js lib/dokument/kopfStand.js lib/dokument/maKatalogSeit.js lib/versionsTout.js modules/dateien/components/BaustellenPostfach.jsx
+m6/hf-lenteur-2-7-b-1119	2026-11-19	RESTE	14	0	7	8	 lib/dokument/kopfBasisGeraet.js lib/dokument/kopfStand.js lib/dokument/maKatalogSeit.js lib/versionsTout.js modules/dateien/components/BaustellenPostfach.jsx
+m6/hf-oublis-41-42-1119	2026-11-19	RESTE	7	0	4	3	 lib/fehlerKlartext.js modules/durchfuehrung/components/DurchfuehrungBoard.jsx modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx
+m6/hf-oublis-41-42-2-1119	2026-11-19	RESTE	7	0	4	3	 lib/fehlerKlartext.js modules/durchfuehrung/components/DurchfuehrungBoard.jsx modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx
+m6/hf-oublis-ob01-appjsx-1119	2026-11-19	RESTE	4	0	3	3	 legacy/App.jsx modules/maDesign2/stunden/Stunden.jsx modules/zeitMeldung/ZeitMeldung.jsx modules/zeitMeldung/logic.js
+m6/hf-oublis-ob01-appjsx-2-1119	2026-11-19	RESTE	4	0	3	3	 legacy/App.jsx modules/maDesign2/stunden/Stunden.jsx modules/zeitMeldung/ZeitMeldung.jsx modules/zeitMeldung/logic.js
+m6/hf-oublis-ob01-lib-1119	2026-11-19	RESTE	1	0	1	17	 lib/assistent/handbuchIndex.js
+m6/projektierung-r9-docs-1119	2026-11-19	RESTE	0	0	0	6	
+m6/r9-paie-cles-1119	2026-11-19	RESTE	0	0	1	3	
+m6/stamm-oeffnen-seuil-1119	2026-11-19	RESTE	0	0	1	0	
+m6/t44-p90-umbenennen-1119	2026-11-19	RESTE	0	0	1	0	
+m6/t45-projektierung-rechte-1119	2026-11-19	RESTE	0	0	1	0	
+m6/rouge-t36-maplan-1118	2026-11-18	RESTE	0	0	1	0	
+m6/lohn-schreibmatrix-ist-schritte-1117	2026-11-17	RESTE	0	1	1	0	
+m5/t41-gf21-1115	2026-11-15	RESTE	1	0	1	1	 modules/antraege/logic.js
+m1/rendu-37-1113	2026-11-14	RESTE	0	0	7	0	
+m3/ln-papier-mehrfach-37-1113	2026-11-14	RESTE	0	0	2	0	
+m3/t32-ressort-39-1113	2026-11-14	RESTE	0	0	2	0	
+m4/t40-ld-P05-1114	2026-11-14	RESTE	0	0	0	1	
+m4/t41-transfert-reprise-diag-1114	2026-11-14	RESTE	0	0	0	2	
+m4/t42-p101-klartext-1114	2026-11-14	RESTE	1	0	1	0	 lib/fehlerKlartext.js
+m4/t42-p106-1114	2026-11-14	RESTE	5	0	1	1	 modules/chat/maKanaele/MaTeamKanaele.jsx modules/chat/maKanaele/MaTodoKarten.jsx modules/chat/maKanaele/kanaele.js modules/chat/maKanaele/p106Schalter.js
+m5/t40-mae-client-1114	2026-11-14	RESTE	0	0	0	1	
+m5/t41-qm-1114	2026-11-14	RESTE	1	0	0	0	 lib/smart/dimensionen.js
+m5/t42-c6b-1114	2026-11-14	RESTE	1	0	1	1	 modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx
+m5/t42-gf05-preuve-1114	2026-11-14	RESTE	0	0	1	0	
+m5/t42-ks-02-1114	2026-11-14	RESTE	0	0	1	0	
+m5/t42-ks-16-1114	2026-11-14	RESTE	0	0	0	29	
+m5/t42-p50-p52-1114	2026-11-14	RESTE	0	0	3	7	
+m5/t42-sql-1114	2026-11-14	RESTE	0	0	1	1	
+m5/t42-st16-1114	2026-11-14	RESTE	0	0	1	0	
+m5/t42-st25-1114	2026-11-14	RESTE	0	0	1	1	
+m5/t43-p64-baenke-1114	2026-11-14	RESTE	0	0	1	0	
+m1/a3-app-1113	2026-11-13	RESTE	0	0	6	0	
+m1/allumage-1113	2026-11-13	RESTE	0	0	2	10	
+m1/garder-rt-1111	2026-11-13	RESTE	0	0	0	14	
+m1/rendu-vorwarnung-1113	2026-11-13	RESTE	0	0	8	0	
+m1/sicht-334-css-1113	2026-11-13	RESTE	0	0	6	0	
+m2/a2-sql-1113	2026-11-13	RESTE	0	0	2	1	
+m2/piege-proxys-1112	2026-11-13	RESTE	0	0	1	1	
+m2/preuves-36-1112	2026-11-13	RESTE	0	0	0	1	
+m3/allumage-37-1113	2026-11-13	RESTE	0	0	0	2	
+m3/sicht-38-gel-1113	2026-11-13	RESTE	0	0	2	0	
+m3/sicht-38-ui-1113	2026-11-13	RESTE	0	0	2	0	
+m3/t36-37-1113	2026-11-13	RESTE	0	0	0	1	
+m3/t45-37-1113	2026-11-13	RESTE	1	0	1	2	 legacy/App.jsx
+m3/t50-mesure-37-1113	2026-11-13	RESTE	0	0	0	1	
+m3/vitesse-w2-37-1112	2026-11-13	RESTE	0	0	2	1	
+m4/hotfix-tank-1113	2026-11-13	RESTE	0	0	1	0	
+a/chef-uniques-magold-1111	2026-11-12	RESTE	1	0	1	1	 styles/ma-app.js
+a/chef-uniques-t38-klassen-1112	2026-11-12	RESTE	0	1	0	0	
+a/chef-uniques-t38r16-36-1112	2026-11-12	RESTE	0	0	0	1	
+a/releve-chef-lib-1111	2026-11-12	RESTE	0	0	0	12	
+a/u-app1-j-1111	2026-11-12	RESTE	0	0	1	0	
+a/zero-rouge-1112	2026-11-12	RESTE	0	0	0	1	
+m1/audit-ba04-1112	2026-11-12	RESTE	0	0	2	0	
+m1/audit-ba14-1112	2026-11-12	RESTE	0	0	4	0	
+m1/audit-ba15-1112	2026-11-12	RESTE	0	0	1	0	
+m1/audit-ba15-t48-1112	2026-11-12	RESTE	0	0	1	0	
+m1/ba-01-ma-browser-1112	2026-11-12	RESTE	0	0	1	0	
+m1/ba-04-terrain-tl-tag-1112	2026-11-12	RESTE	0	0	0	2	
+m1/ba-05-mat-verlust-1112	2026-11-12	RESTE	0	0	0	2	
+m1/ba-11-fz-1112	2026-11-12	RESTE	0	0	1	0	
+m1/ba-12-t11-1112	2026-11-12	RESTE	0	0	0	2	
+m1/ba-12-t11-c502-attente-1112	2026-11-12	RESTE	0	0	0	2	
+m1/ba-14-p099-garde-1112	2026-11-12	RESTE	0	0	4	1	
+m1/ba-14-p099b-garde-1112	2026-11-12	RESTE	0	0	3	1	
+m1/t51-nachtrag-1112	2026-11-12	RESTE	0	0	0	1	
+m2/antraege-eigene-1112	2026-11-12	RESTE	0	0	1	1	
+m2/banc-403-405-ma-profil-1112	2026-11-12	RESTE	0	0	1	1	
+m2/baseline-bancs-1112	2026-11-12	RESTE	0	0	5	1	
+m2/baseline-rechte-1112	2026-11-12	RESTE	0	0	0	1	
+m2/chef-preuves-1111	2026-11-12	RESTE	0	0	2	27	
+m2/css-inventaire-sombre-1112	2026-11-12	RESTE	0	0	2	3	
+m2/css-team-kopfzahl-1112	2026-11-12	RESTE	0	0	0	1	
+m2/css-wm-tage-leiste-1112	2026-11-12	RESTE	0	0	0	2	
+m2/etat-cible-35-sans-t38-1112	2026-11-12	RESTE	0	0	0	1	
+m2/filtre-nav-1112	2026-11-12	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+m2/fix-bancs-m2-p050-1111	2026-11-12	RESTE	0	0	2	0	
+m2/fix-ein-tage-date-1111	2026-11-12	RESTE	0	0	2	0	
+m2/fix-harnais-p011-p081-1111	2026-11-12	RESTE	0	0	4	0	
+m2/fix-link-kopieren-garde-1111	2026-11-12	RESTE	0	0	1	0	
+m2/fix-p021-build-env-1111	2026-11-12	RESTE	0	0	2	0	
+m2/fix-p085-push-premisse-1111	2026-11-12	RESTE	0	0	1	0	
+m2/fuites-kv-1112	2026-11-12	RESTE	0	0	3	1	
+m2/hotfix-sipo-425-1112	2026-11-12	RESTE	0	0	0	2	
+m2/josan-suite-1112	2026-11-12	RESTE	0	0	0	1	
+m2/ketten-500-banc-1112	2026-11-12	RESTE	0	0	4	0	
+m2/kf-wochenplan-maske-1112	2026-11-12	RESTE	0	0	3	4	
+m2/koepfe-direkt-1112	2026-11-12	RESTE	0	1	1	0	
+m2/koepfe-mesure-1112	2026-11-12	RESTE	0	0	1	0	
+m2/lanceur-piege-ref-1112	2026-11-12	RESTE	0	0	0	1	
+m2/ln-corps-prod-1112	2026-11-12	RESTE	0	0	0	13	
+m2/ma-l-04-mesure-1112	2026-11-12	RESTE	0	0	1	0	
+m2/p-dispo-c-1111	2026-11-12	RESTE	0	0	5	37	
+m2/p-dispo-c-1112	2026-11-12	RESTE	0	0	5	37	
+m2/p-dispo-f-1111	2026-11-12	RESTE	0	0	2	8	
+m2/p-dispo-f-1112	2026-11-12	RESTE	0	0	2	8	
+m2/p-dispo-l-1111	2026-11-12	RESTE	0	0	3	23	
+m2/p-dispo-l-1112	2026-11-12	RESTE	0	0	3	23	
+m2/p-gf-c-1111	2026-11-12	RESTE	0	0	11	14	
+m2/p-gf-c-1112	2026-11-12	RESTE	0	0	11	14	
+m2/p-gf-f-1111	2026-11-12	RESTE	0	0	1	19	
+m2/p-gf-f-1112	2026-11-12	RESTE	0	0	1	19	
+m2/p-lohn-c-1111	2026-11-12	RESTE	0	0	1	9	
+m2/p-lohn-c-1112	2026-11-12	RESTE	0	0	1	9	
+m2/p-lohn-f-1111	2026-11-12	RESTE	0	0	2	9	
+m2/p-lohn-f-1112	2026-11-12	RESTE	0	0	2	9	
+m2/p-lohn-l-1111	2026-11-12	RESTE	0	0	1	12	
+m2/p-lohn-l-1112	2026-11-12	RESTE	0	0	1	12	
+m2/p-ma-c-1111	2026-11-12	RESTE	0	0	7	7	
+m2/p-ma-c-1112	2026-11-12	RESTE	0	0	7	7	
+m2/p-off-c-1111	2026-11-12	RESTE	0	0	2	11	
+m2/p-off-c-1112	2026-11-12	RESTE	0	0	2	11	
+m2/p-off-f-1111	2026-11-12	RESTE	0	0	2	10	
+m2/p-off-f-1112	2026-11-12	RESTE	0	0	2	10	
+m2/p-off-l-1111	2026-11-12	RESTE	0	0	3	17	
+m2/p-off-l-1112	2026-11-12	RESTE	0	0	3	17	
+m2/p-tl-c-1111	2026-11-12	RESTE	0	0	3	17	
+m2/p-tl-c-1112	2026-11-12	RESTE	0	0	3	17	
+m2/p-tl-f-1111	2026-11-12	RESTE	0	0	1	15	
+m2/p-tl-f-1112	2026-11-12	RESTE	0	0	1	15	
+m2/p-tl-l-1111	2026-11-12	RESTE	0	0	2	10	
+m2/p-tl-l-1112	2026-11-12	RESTE	0	0	2	10	
+m2/p-verw-f-1111	2026-11-12	RESTE	0	0	1	34	
+m2/p-verw-f-1112	2026-11-12	RESTE	0	0	1	34	
+m2/p-verw-l-1111	2026-11-12	RESTE	0	0	3	9	
+m2/p-verw-l-1112	2026-11-12	RESTE	0	0	3	9	
+m2/preuve-outbox-idb-1112	2026-11-12	RESTE	0	0	1	0	
+m2/realtime-anon-1112	2026-11-12	RESTE	0	0	0	1	
+m2/reste-partiel-1112	2026-11-12	RESTE	0	0	8	0	
+m2/schalter-fiches-1112	2026-11-12	RESTE	0	0	2	42	
+m2/schalter-recap-1112	2026-11-12	RESTE	0	0	0	3	
+m2/smart-entscheide-1112	2026-11-12	RESTE	0	0	1	3	
+m2/smart-kein-modell-fiche-1112	2026-11-12	RESTE	0	0	0	1	
+m2/t18-etude-1112	2026-11-12	RESTE	0	0	0	2	
+m2/tl-l-02-frische-1112	2026-11-12	RESTE	0	0	0	2	
+m2/tri-boite-a-1112	2026-11-12	RESTE	0	0	0	6	
+m2/tri-boite-m2-1112	2026-11-12	RESTE	0	0	0	1	
+m2/wagon-p050-konto-1111	2026-11-12	RESTE	0	0	1	0	
+m2/zero-a7-leer-1111	2026-11-12	RESTE	0	0	1	0	
+m2/zero-lohn-exporte-check-1111	2026-11-12	RESTE	0	0	1	0	
+m3/audit-admin-1111	2026-11-12	RESTE	0	0	0	16	
+m3/audit-buero-1111	2026-11-12	RESTE	0	0	0	3	
+m3/audit-dispo-1111	2026-11-12	RESTE	0	0	0	13	
+m3/audit-gf-1111	2026-11-12	RESTE	0	0	0	3	
+m3/audit-ma-1111	2026-11-12	RESTE	0	0	0	10	
+m3/css-balayage-1111	2026-11-12	RESTE	0	0	2	27	
+m3/css-ma-1111	2026-11-12	RESTE	0	0	1	2	
+m3/css-navfaden-1112	2026-11-12	RESTE	0	0	0	1	
+m3/ln-ordre-1112	2026-11-12	RESTE	0	0	0	6	
+m3/ln-ordre-preuve-empfang-1112	2026-11-12	RESTE	0	0	1	0	
+m3/perf-double-1111	2026-11-12	RESTE	0	0	0	4	
+m3/perf-mesure-1111	2026-11-12	RESTE	0	0	0	71	
+m3/t28-1112	2026-11-12	RESTE	0	0	0	4	
+m3/uebergabe-1112	2026-11-12	RESTE	0	0	0	3	
+m3/vitesse-w1-1112	2026-11-12	RESTE	0	0	3	4	
+a/edge-1111	2026-11-11	RESTE	0	0	0	3	
+a/file-1111	2026-11-11	RESTE	0	0	0	101	
+a/fix-lib-3-1111	2026-11-11	RESTE	0	0	0	1	
+a/hotfix-ecrans-ma-1111	2026-11-11	RESTE	0	0	0	1	
+a/inventaire-zero-32b-1111	2026-11-11	RESTE	0	0	0	1	
+a/juge-nav-1111	2026-11-11	RESTE	0	0	0	22	
+a/l-f47-1111	2026-11-11	RESTE	0	0	0	1	
+a/l-horsligne-1111	2026-11-11	RESTE	0	0	0	1	
+a/l-revue-a-1111	2026-11-11	RESTE	0	0	0	2	
+a/parcours-001-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-002-1111	2026-11-11	RESTE	0	0	10	1	
+a/parcours-003-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-004-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-005-1111	2026-11-11	RESTE	0	0	7	1	
+a/parcours-006-1111	2026-11-11	RESTE	0	0	2	1	
+a/parcours-007-1111	2026-11-11	RESTE	0	0	1	1	
+a/parcours-008-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-009-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-010-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-011-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-012-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-013-1111	2026-11-11	RESTE	0	0	7	1	
+a/parcours-014-1111	2026-11-11	RESTE	0	0	2	1	
+a/parcours-015-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-016-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-017-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-018-1111	2026-11-11	RESTE	0	0	1	1	
+a/parcours-020-1111	2026-11-11	RESTE	0	0	9	1	
+a/parcours-021-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-022-1111	2026-11-11	RESTE	0	0	3	2	
+a/parcours-023-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-024-1111	2026-11-11	RESTE	0	0	5	2	
+a/parcours-025-1111	2026-11-11	RESTE	0	0	7	2	
+a/parcours-026-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-027-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-029-1111	2026-11-11	RESTE	0	0	8	1	
+a/parcours-030-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-031-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-032-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-033-1111	2026-11-11	RESTE	0	0	7	1	
+a/parcours-034-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-035-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-036-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-037-1111	2026-11-11	RESTE	0	0	2	2	
+a/parcours-038-1111	2026-11-11	RESTE	0	0	2	1	
+a/parcours-039-1111	2026-11-11	RESTE	0	0	6	2	
+a/parcours-040-1111	2026-11-11	RESTE	0	0	4	2	
+a/parcours-041-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-042-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-043-1111	2026-11-11	RESTE	0	0	2	1	
+a/parcours-044-1111	2026-11-11	RESTE	0	0	2	1	
+a/parcours-045-1111	2026-11-11	RESTE	0	0	1	2	
+a/parcours-046-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-047-1111	2026-11-11	RESTE	0	0	2	2	
+a/parcours-048-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-049-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-050-1111	2026-11-11	RESTE	0	0	9	1	
+a/parcours-051-1111	2026-11-11	RESTE	0	0	2	2	
+a/parcours-052-1111	2026-11-11	RESTE	0	0	3	2	
+a/parcours-053-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-054-1111	2026-11-11	RESTE	0	0	1	1	
+a/parcours-055-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-056-1111	2026-11-11	RESTE	0	0	2	1	
+a/parcours-057-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-058-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-059-1111	2026-11-11	RESTE	0	0	2	1	
+a/parcours-060-1111	2026-11-11	RESTE	0	0	0	2	
+a/parcours-061-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-062-1111	2026-11-11	RESTE	0	0	7	1	
+a/parcours-063-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-064-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-065-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-066-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-067-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-069-1111	2026-11-11	RESTE	0	0	11	1	
+a/parcours-070-1111	2026-11-11	RESTE	0	0	9	1	
+a/parcours-071-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-072-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-073-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-074-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-076-1111	2026-11-11	RESTE	0	0	2	1	
+a/parcours-077-1111	2026-11-11	RESTE	0	0	1	1	
+a/parcours-078-1111	2026-11-11	RESTE	0	0	1	1	
+a/parcours-079-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-080-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-081-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-083-1111	2026-11-11	RESTE	0	0	7	1	
+a/parcours-085-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-086-1111	2026-11-11	RESTE	0	0	2	1	
+a/parcours-087-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-089-1111	2026-11-11	RESTE	0	0	1	1	
+a/parcours-090-1111	2026-11-11	RESTE	0	0	1	2	
+a/parcours-091-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-092-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-093-1111	2026-11-11	RESTE	0	0	4	1	
+a/parcours-095-1111	2026-11-11	RESTE	0	0	6	1	
+a/parcours-096-1111	2026-11-11	RESTE	0	0	5	1	
+a/parcours-097-1111	2026-11-11	RESTE	0	0	3	1	
+a/parcours-098-1111	2026-11-11	RESTE	0	0	8	1	
+a/parcours-099-1111	2026-11-11	RESTE	0	0	7	1	
+a/parcours-100-1111	2026-11-11	RESTE	0	0	10	1	
+a/prod-controle-1111	2026-11-11	RESTE	0	0	0	2	
+a/q-dette-1111	2026-11-11	RESTE	0	0	1	6	
+a/q-p029-1111	2026-11-11	RESTE	0	0	2	1	
+a/q-r4-1111	2026-11-11	RESTE	0	0	0	1	
+a/releve-chef-qualite-1111	2026-11-11	RESTE	0	0	0	1	
+a/releve-chef-train-1111	2026-11-11	RESTE	0	0	0	1	
+a/releve-chef-uniques-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-einsatzsteuerung-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-ma-einreichen-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-mab3-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-maheute-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-mateam-1111	2026-11-11	RESTE	1	0	0	1	 modules/maTeamB1/werkzeug/alle-faeden-breiten.cjs
+a/rev-mitteilungen-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-notifications-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-papierkorb-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-pflichten-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-projekte-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-pwa-1111	2026-11-11	RESTE	0	0	0	1	
+a/rev-todo-1111	2026-11-11	RESTE	0	0	0	1	
+a/schalter-dossier-1111	2026-11-11	RESTE	0	0	0	3	
+a/u-roles-1111	2026-11-11	RESTE	0	0	0	1	
+a/u-styles-prep-1111	2026-11-11	RESTE	0	0	8	3	
+a/video-ma-1111	2026-11-11	RESTE	0	0	0	41	
+claude/komm-12-b	2026-11-11	RESTE	0	0	0	1	
+coord/uebergabe	2026-11-11	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+m1/ba-ordres-1111	2026-11-11	RESTE	0	0	0	11	
+m1/c-divers2-bootwache-1111	2026-11-11	RESTE	0	0	0	1	
+m1/c-ma1-1111	2026-11-11	RESTE	0	0	0	1	
+m1/chef-lots-1111	2026-11-11	RESTE	0	0	0	1	
+m1/chef-modules-1111	2026-11-11	RESTE	0	0	0	1	
+m1/chef-revues-1111	2026-11-11	RESTE	0	0	0	1	
+m1/chef-routeurs-1111	2026-11-11	RESTE	0	0	0	1	
+m1/r15a-1111	2026-11-11	RESTE	0	0	0	1	
+m1/r15b-1111	2026-11-11	RESTE	0	0	0	1	
+m1/r16a-1111	2026-11-11	RESTE	0	0	0	1	
+m1/r16b-1111	2026-11-11	RESTE	0	0	0	1	
+m1/r16c-1111	2026-11-11	RESTE	0	0	0	1	
+m1/r17a-1111	2026-11-11	RESTE	0	0	0	1	
+m1/r17b-1111	2026-11-11	RESTE	0	0	0	1	
+m1/r24-1111	2026-11-11	RESTE	0	0	26	1	
+m1/releve-m1-1111	2026-11-11	RESTE	0	0	0	4	
+m1/t-dispoteam-hotfix-1111	2026-11-11	RESTE	0	0	0	1	
+m2/audit-flotte-1111	2026-11-11	RESTE	0	0	15	1	
+m2/audit-komm-1111	2026-11-11	RESTE	0	0	8	1	
+m2/audit-material-1111	2026-11-11	RESTE	0	0	6	1	
+m2/audit-plan-1111	2026-11-11	RESTE	0	0	3	4	
+m2/audit-serveur-1111	2026-11-11	RESTE	0	0	2	1	
+m2/audit-transverse-1111	2026-11-11	RESTE	0	0	4	1	
+m2/audit-unterkunft-projekte-1111	2026-11-11	RESTE	0	0	8	1	
+m2/audit-verwaltung-1111	2026-11-11	RESTE	0	0	7	1	
+m2/chef-profils-a-1111	2026-11-11	RESTE	0	0	0	3	
+m2/chef-profils-b-1111	2026-11-11	RESTE	0	0	0	13	
+m2/chef-serveur-1111	2026-11-11	RESTE	0	0	0	18	
+m2/inv-zero-s10-1111	2026-11-11	RESTE	0	0	0	1	
+m2/inv-zero-s11-1111	2026-11-11	RESTE	0	0	0	1	
+m2/inv-zero-s12-1111	2026-11-11	RESTE	0	0	0	1	
+m2/inv-zero-s13-1111	2026-11-11	RESTE	0	0	0	1	
+m2/inv-zero-s14-1111	2026-11-11	RESTE	0	0	0	1	
+m2/inv-zero-s15-1111	2026-11-11	RESTE	0	0	0	1	
+m2/inv-zero-s16-1111	2026-11-11	RESTE	0	0	0	1	
+m2/inv-zero-s9-1111	2026-11-11	RESTE	0	0	0	1	
+m2/inv-zero-total-1111	2026-11-11	RESTE	0	0	0	1	
+m2/rapport-1111	2026-11-11	RESTE	0	0	0	3	
+m2/rouges-p001-025-1111	2026-11-11	RESTE	0	0	8	0	
+m2/schalter-an-1111	2026-11-11	RESTE	0	0	0	1	
+m2/v01-1111	2026-11-11	RESTE	0	0	0	7	
+m2/v02-1111	2026-11-11	RESTE	0	0	19	6	
+m2/v03-1111	2026-11-11	RESTE	0	0	16	6	
+m2/v04-1111	2026-11-11	RESTE	0	0	22	6	
+m2/v05-1111	2026-11-11	RESTE	0	0	12	6	
+m2/v06-1111	2026-11-11	RESTE	0	0	21	6	
+m2/v07-1111	2026-11-11	RESTE	0	0	12	6	
+m2/v08-1111	2026-11-11	RESTE	0	0	2	6	
+m2/v09-1111	2026-11-11	RESTE	0	0	10	6	
+m2/v10-1111	2026-11-11	RESTE	0	0	23	6	
+m2/v11-1111	2026-11-11	RESTE	0	0	22	6	
+m2/v13-1111	2026-11-11	RESTE	0	0	18	6	
+m2/v16-1111	2026-11-11	RESTE	0	0	16	6	
+m2/v17-1111	2026-11-11	RESTE	0	0	24	6	
+m2/v18-1111	2026-11-11	RESTE	0	0	2	20	
+m2/zero-n2-push-1111	2026-11-11	RESTE	0	0	1	0	
+m2/zero-p060-f3-rouge-1111	2026-11-11	RESTE	0	0	1	0	
+m2/zero-p081-1-banc-1111	2026-11-11	RESTE	0	0	2	0	
+m2/zero-pr-table-1111	2026-11-11	RESTE	0	0	0	1	
+m2/zero-preuve-gf-c-12-profils-1111	2026-11-11	RESTE	0	0	1	1	
+coord/bus	2026-11-10	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-droits	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/b-rouges-tableau	2026-11-08	RESTE	0	0	0	1	
+coord/captures-komm-masquage	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/dispoteam-browser-stabil	2026-11-08	RESTE	0	0	1	1	
+coord/hotfix-rouges-prod	2026-11-08	RESTE	0	0	0	12	
+coord/inventaire-komm	2026-11-08	RESTE	0	0	0	27	
+coord/inventaire-ma	2026-11-08	RESTE	0	0	0	8	
+coord/preuves-250700-trig	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-250900	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-cets	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-cets2	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-css2	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-design-css	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-dispo-saldo-wochenplan	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-dt-final	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-hotfix-postfach	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k4	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k4-gesendet	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k5-250500	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k5-250800	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-komm	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-komm-design	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-komm-e8-trig	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-komm-serveur-2-trig	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-ma-c1	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-ma-c2	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-ma-design	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-ma-design-2	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-ma-design-b1	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-ma-design-b2	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-ma-design-b3	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-ma-v22-k5	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-mein-konto-ein-band	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-perf-b1-kosten	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-tank-relances	2026-11-08	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-dokumente	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-einsatzsteuerung	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-gfcockpit	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-kosten	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-lohn	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-notifications	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-plan-schicht	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-remontee	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-statistik	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/audit-zeiterfassung	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/hotfix-plansenden-copie	2026-11-07	RESTE	0	0	0	1	
+coord/k3-ct25	2026-11-07	RESTE	0	0	0	5	
+coord/k3-ct26	2026-11-07	RESTE	0	0	0	6	
+coord/k3-ctd	2026-11-07	RESTE	0	0	0	7	
+coord/l4-anc3-t24	2026-11-07	RESTE	0	0	0	1	
+coord/l4-cet-t24	2026-11-07	RESTE	0	0	0	29	
+coord/l4-k2-t24	2026-11-07	RESTE	0	0	0	1	
+coord/ma-checkin-ns-t27	2026-11-07	RESTE	2	0	2	4	 modules/notifications/components/PushOptIn.jsx modules/notifications/nichtStoeren.js
+coord/maquette-ma-v22	2026-11-07	RESTE	0	0	0	1	
+coord/preuve-wochenplan-bestaetigen	2026-11-07	RESTE	0	0	1	0	
+coord/preuves-anc1	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-cet	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-css-mobile	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-didem	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-dispoteam-modern-a	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-droits-fuites-t23-a	2026-11-07	RESTE	0	0	0	6	
+coord/preuves-droits-fuites-wilfrid	2026-11-07	RESTE	0	0	0	1	
+coord/preuves-faul-hors-ligne	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-h2-mineurs-reprise	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-hotfix-logo	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k12	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k2	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-kv-paritaet	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-lohn-buero-a	2026-11-07	RESTE	0	0	0	1	
+coord/preuves-lohn-droits-a	2026-11-07	RESTE	0	0	0	1	
+coord/preuves-lohn-ouverts	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-m4	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-refonte-reste	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-sante-prod	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-schreibmatrix-t24	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-semis-dispomsgs-a	2026-11-07	RESTE	0	0	0	1	
+coord/preuves-t25	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-t2droits	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/ps01-conf2-t23f	2026-11-07	RESTE	0	0	0	1	
+coord/rappels-rallumage	2026-11-07	RESTE	0	0	0	8	
+coord/sante-prod	2026-11-07	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/team-chat-phase2	2026-11-07	RESTE	0	0	0	1	
+coord/team-push-hinweis-stumm	2026-11-07	RESTE	0	0	1	0	
+coord/verlauf-libelles-banc	2026-11-07	RESTE	0	0	1	0	
+coord/audit-fonctions	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/dispoteam-pose	2026-11-06	RESTE	0	0	0	1	
+coord/droits-fuites-pose	2026-11-06	RESTE	0	0	1	4	
+coord/glocke-pose	2026-11-06	RESTE	0	0	1	4	
+coord/glocke-suivi	2026-11-06	RESTE	0	0	1	2	
+coord/hygiene-controle	2026-11-06	RESTE	0	0	1	2	
+coord/hygiene-pose	2026-11-06	RESTE	0	0	1	2	
+coord/juge-harmonie	2026-11-06	RESTE	0	0	3	1	
+coord/kanal	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/lenteur-suite	2026-11-06	RESTE	0	0	0	1	
+coord/preuves-anrufen	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-audio	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-deltas-t23-a	2026-11-06	RESTE	0	0	0	1	
+coord/preuves-design	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-df-t2	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-df-t3	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-dokumente-tetes	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-dt-p1	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-dt-p4	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-fuhrpark-f1-a	2026-11-06	RESTE	0	0	0	1	
+coord/preuves-h2b	2026-11-06	RESTE	0	0	5	2	
+coord/preuves-h2b-t3	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-hotfix-schicht	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-hygiene	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-ist-maid	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k3-fn	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k3-mineurs	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k3-t2	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k3-t3	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-k3-t4	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-kosten-k02-a	2026-11-06	RESTE	0	0	0	1	
+coord/preuves-lenteur	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-mae-t4	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-notif-bout-en-bout-a	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-okt-r2r4	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-r1-r4-r6-a	2026-11-06	RESTE	0	0	0	1	
+coord/preuves-r1-reindex-a	2026-11-06	RESTE	0	0	0	1	
+coord/preuves-r6	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-r8	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-rappels	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-rouges-toleres	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-rouges-toleres-a	2026-11-06	RESTE	0	0	0	1	
+coord/preuves-serene-h3	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-serene-h3-c	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-srv-declencheurs	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+coord/preuves-stat-kosten-a	2026-11-06	RESTE	0	0	0	1	
+coord/preuves-zf01-a	2026-11-06	RESTE	0	0	0	1	
+coord/rouges-charge	2026-11-06	RESTE	0	0	0	1	
+coord/sync-fenetres	2026-11-06	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+k3/passation-t23	2026-11-06	RESTE	0	0	0	1	
+claude/konzept-frontend-refonte-2026-11	2026-11-05	RESTE	0	0	0	760	
+claude/refonte-frontend-2026	2026-11-05	RESTE	1	0	0	0	 styles/breiteFein.js
+docs/business-audit-20261104	2026-11-05	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+refonte/canvas-v32	2026-11-05	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+docs/simulation-schulung-kw46	2026-11-04	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+docs/k1-uebergabe	2026-11-01	RESTE	2483	599	7129	5355	 index.html package.json public/_headers public/badge-96.png public/boot-wache.js public/datenschutz.html public/download/index.html public/favicon.png
+docs/montage	2026-11-01	RESTE	0	0	0	3	
+docs/domaenen	2026-10-31	RESTE	0	0	0	4	
+docs/inhaber-entscheide	2026-10-31	RESTE	0	0	0	3	
+docs/k4-leitstand	2026-10-31	RESTE	0	0	0	24	
+wip/k1-m16-kette	2026-10-31	RESTE	0	0	1	0	
+wip/k4-fehler84-bau	2026-10-31	RESTE	0	0	0	5	
+audit/business-01	2026-10-30	RESTE	0	0	0	1	
+audit/business-02	2026-10-30	RESTE	0	0	0	1	
+audit/business-03	2026-10-30	RESTE	0	0	0	1	
+audit/business-04	2026-10-30	RESTE	0	0	0	1	
+audit/business-05	2026-10-30	RESTE	0	0	0	1	
+audit/business-06	2026-10-30	RESTE	0	0	0	1	
+audit/business-07	2026-10-30	RESTE	0	0	0	1	
+audit/business-08	2026-10-30	RESTE	0	0	0	1	
+audit/business-09	2026-10-30	RESTE	0	0	0	1	
+audit/business-10	2026-10-30	RESTE	0	0	0	1	
+audit/business-11	2026-10-30	RESTE	0	0	0	1	
+audit/business-12	2026-10-30	RESTE	0	0	0	1	
+audit/business-13	2026-10-30	RESTE	0	0	0	1	
+audit/business-14	2026-10-30	RESTE	0	0	0	1	
+audit/business-15	2026-10-30	RESTE	0	0	0	1	
+audit/business-16	2026-10-30	RESTE	0	0	0	1	
+audit/business-17	2026-10-30	RESTE	0	0	0	1	
+audit/business-18	2026-10-30	RESTE	0	0	0	1	
+audit/business-19	2026-10-30	RESTE	0	0	0	1	
+audit/business-20	2026-10-30	RESTE	0	0	0	1	
+audit/business-21	2026-10-30	RESTE	0	0	0	1	
+audit/business-22	2026-10-30	RESTE	0	0	0	1	
+audit/business-23	2026-10-30	RESTE	0	0	0	1	
+audit/business-24	2026-10-30	RESTE	0	0	0	1	
+audit/business-25	2026-10-30	RESTE	0	0	0	1	
+audit/business-26	2026-10-30	RESTE	0	0	0	1	
+audit/business-27	2026-10-30	RESTE	0	0	0	1	
+audit/business-28	2026-10-30	RESTE	0	0	0	1	
+audit/business-29	2026-10-30	RESTE	0	0	0	1	
+audit/business-30	2026-10-30	RESTE	0	0	0	1	
+audit/business-31	2026-10-30	RESTE	0	0	0	1	
+audit/business-32	2026-10-30	RESTE	0	0	0	1	
+audit/business-33	2026-10-30	RESTE	0	0	0	1	
+audit/business-34	2026-10-30	RESTE	0	0	0	1	
+audit/business-35	2026-10-30	RESTE	0	0	0	1	
+audit/business-36	2026-10-30	RESTE	0	0	0	1	
+audit/business-37	2026-10-30	RESTE	0	0	0	1	
+audit/business-38	2026-10-30	RESTE	0	0	0	1	
+audit/business-39	2026-10-30	RESTE	0	0	0	1	
+audit/business-40	2026-10-30	RESTE	0	0	0	1	
+audit/rechte-matrix	2026-10-30	RESTE	0	0	0	1	
+docs/inhaber-anforderungen	2026-10-30	RESTE	0	0	0	1	
+docs/k3-runbook-lohnsaetze	2026-10-30	RESTE	0	0	0	1	
+docs/k3-s03-staging	2026-10-30	RESTE	0	0	0	1	
+docs/ma-stufe-entscheid	2026-10-30	RESTE	0	0	0	1	
+docs/montage-logout	2026-10-30	RESTE	0	0	0	1	
+docs/rettung	2026-10-30	RESTE	0	0	0	4	
+ext/koordinator-uebergabe	2026-10-30	RESTE	0	0	0	3	
+feat/qcm-los-s2	2026-10-30	RESTE	0	0	0	1	
+fix/staging-schichten-aus-eventlog	2026-10-30	RESTE	0	0	1	1	
+test/cockpit-k1-k01	2026-10-30	RESTE	0	0	1	1	
+test/cockpit-k1-k02	2026-10-30	RESTE	0	0	1	1	
+test/cockpit-k1-k12	2026-10-30	RESTE	0	0	2	3	
+test/cockpit-k1-k13	2026-10-30	RESTE	0	0	1	3	
+test/cockpit-k1-k14	2026-10-30	RESTE	0	0	1	3	
+test/cockpit-k1-k16	2026-10-30	RESTE	0	0	2	3	
+test/cockpit-k1-k17	2026-10-30	RESTE	0	0	1	3	
+test/cockpit-k1-k19	2026-10-30	RESTE	0	0	4	3	
+test/cockpit-k1-k21	2026-10-30	RESTE	0	0	1	3	
+test/cockpit-k1-k24	2026-10-30	RESTE	0	0	1	1	
+test/cockpit-k1-k25	2026-10-30	RESTE	0	0	3	1	
+test/cockpit-k1-k26	2026-10-30	RESTE	0	0	2	1	
+test/cockpit-k1-k27	2026-10-30	RESTE	0	0	2	1	
+test/cockpit-k1-k30	2026-10-30	RESTE	0	0	1	1	
+test/cockpit-k3-k0304	2026-10-30	RESTE	0	0	1	3	
+test/cockpit-k3-k07	2026-10-30	RESTE	0	0	1	1	
+test/cockpit-k3-k08	2026-10-30	RESTE	0	0	1	1	
+test/cockpit-k3-k09	2026-10-30	RESTE	0	0	2	1	
+test/cockpit-k3-k10	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k3-k12	2026-10-30	RESTE	0	0	2	2	
+test/cockpit-k3-k18	2026-10-30	RESTE	0	0	1	1	
+test/cockpit-k3-k22	2026-10-30	RESTE	0	0	1	1	
+test/cockpit-k3-k23	2026-10-30	RESTE	0	0	1	3	
+test/cockpit-k4-k05	2026-10-30	RESTE	0	0	2	2	
+test/cockpit-k4-k06	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k13	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k14	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k15	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k16	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k17	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k19	2026-10-30	RESTE	0	0	4	2	
+test/cockpit-k4-k20	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k21	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k24	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k25	2026-10-30	RESTE	0	0	3	2	
+test/cockpit-k4-k26	2026-10-30	RESTE	0	0	2	2	
+test/cockpit-k4-k27	2026-10-30	RESTE	0	0	2	2	
+test/cockpit-k4-k28	2026-10-30	RESTE	0	0	1	2	
+test/cockpit-k4-k30	2026-10-30	RESTE	0	0	1	2	
+abzug/prod-role-permissions	2026-10-29	RESTE	0	0	0	1	
+analyse/glocke-zurueckziehen	2026-10-29	RESTE	0	0	1	0	
+ext/retest355-chefin-k3	2026-10-29	RESTE	0	0	0	16	
+ext/retest355-dispo-k3	2026-10-29	RESTE	0	0	0	18	
+ext/retest355-lohn-k3	2026-10-29	RESTE	0	0	0	18	
+ext/retest355-ma-k3	2026-10-29	RESTE	0	0	0	18	
+ext/retest355-master-k3	2026-10-29	RESTE	0	0	0	17	
+ext/retest355-schalter-k3	2026-10-29	RESTE	0	0	0	18	
+ext/retest355-verwaltung-k3	2026-10-29	RESTE	0	0	0	16	
+feat/ma-oberflaeche	2026-10-29	RESTE	0	0	0	1	
+fix/egress-messung-einzelliste	2026-10-29	RESTE	0	0	3	1	
+fix/k4-alt-s03	2026-10-29	RESTE	0	1	0	0	
+fix/k4-egress-messung	2026-10-29	RESTE	0	0	2	1	
+fix/r355-k3-s03	2026-10-29	RESTE	0	1	0	0	
+fix/schalter-skripte-execute	2026-10-29	RESTE	0	0	4	6	
+fix/verlauf-trocken-distinct	2026-10-29	RESTE	0	0	5	7	
+prep/duplikate-suche	2026-10-29	RESTE	0	0	1	1	
+prep/schalter-f1e	2026-10-29	RESTE	0	0	1	2	
+prep/schalter-notif	2026-10-29	RESTE	0	0	1	2	
+prep/schalter-verlauf	2026-10-29	RESTE	0	0	1	2	
+ext/audit-abgleich	2026-10-28	RESTE	0	0	0	1	
+ext/audit-status-355	2026-10-28	RESTE	0	0	0	1	
+ext/retest35-bestaetigung	2026-10-28	RESTE	0	0	0	47	
+ext/retest35-cockpit	2026-10-28	RESTE	0	0	0	33	
+ext/retest35-db-pruefung	2026-10-28	RESTE	0	0	0	8	
+ext/retest35-kraftstoff	2026-10-28	RESTE	0	0	0	18	
+ext/retest35-ln	2026-10-28	RESTE	0	0	0	22	
+ext/retest35-lohn	2026-10-28	RESTE	0	0	0	46	
+ext/retest35-material	2026-10-28	RESTE	0	0	0	13	
+ext/retest35-unterkunft	2026-10-28	RESTE	0	0	0	22	
+ext/retest352-sakra	2026-10-28	RESTE	0	0	1	15	
+ext/retest354-sweep	2026-10-28	RESTE	0	0	0	14	
+ext/retest354c-ln	2026-10-28	RESTE	0	0	0	19	
+ext/retest354d-papierkorb	2026-10-28	RESTE	0	0	0	25	
+ext/retest355-chefin	2026-10-28	RESTE	0	0	0	15	
+ext/retest355-master	2026-10-28	RESTE	0	0	0	16	
+ext/retest355-schalter	2026-10-28	RESTE	0	0	0	15	
+ext/retest355-verwaltung	2026-10-28	RESTE	0	0	0	15	
+claude/faisons-ca-ensemble-6726dc	2026-10-27	RESTE	0	0	0	1	
+deploy/inventar-kv-tabellen	2026-10-27	RESTE	0	0	0	1	
+fix/r32-personalakte-qm-r32	2026-10-27	RESTE	0	0	0	1	
+coordination-cloud	2026-10-25	RESTE	0	0	0	4	
+lot-mesures-qm-train3	2026-10-25	RESTE	0	0	0	27	
+pose-train24	2026-10-25	RESTE	0	0	0	3	
+pose-train25	2026-10-25	RESTE	0	0	0	1	
+sim5-kw45-deblocage	2026-10-25	RESTE	0	0	0	6	
+sim5-s1-semis-kw45	2026-10-25	RESTE	0	0	0	33	
+t15-mesure-etapes	2026-10-25	RESTE	0	0	0	11	
+claude/coord-migrations-train5-d793a8	2026-10-24	RESTE	0	0	0	1	
+correctif-rejouabilite-migrations	2026-10-24	RESTE	0	1	0	0	
+rendu-divergenzmarken	2026-10-24	RESTE	0	0	0	1	
+rendu-ecrans-lohn	2026-10-24	RESTE	0	0	0	1	
+rendu-gate-sweep	2026-10-24	RESTE	0	0	0	1	
+rendu-jumelle2	2026-10-24	RESTE	0	0	0	9	
+rendu-plainte-ma	2026-10-24	RESTE	0	0	0	1	
+rendu-tank-rueckzahlung	2026-10-24	RESTE	0	0	0	1	
+rendu-verif	2026-10-24	RESTE	0	0	0	1	
+sim5/korrektur-checkliste-a14	2026-10-23	RESTE	0	0	0	2	
+sim5/korrektur-dokumentregel	2026-10-23	RESTE	0	0	2	2	
+sim5/essai-cloud-sonnet5	2026-10-22	RESTE	0	0	0	8	
+sim5/integration-batch-c	2026-10-22	RESTE	0	0	0	1	
+sim5/statique-x16	2026-10-22	RESTE	0	0	0	2	
+sim5/train-2-lauf4	2026-10-22	RESTE	0	0	0	1	
+l4c-a1	2026-10-15	RESTE	0	0	0	2	
+l4c-cets3	2026-10-15	RESTE	0	0	0	12	
+l4c-d3-b	2026-10-15	RESTE	0	0	3	1	
+l4c-e1	2026-10-15	RESTE	0	0	0	1	
+l4c-e1-sauvegarde-avant-push-force	2026-10-15	RESTE	0	0	0	1	
+l3-audit-10	2026-10-09	RESTE	0	0	3	20	
+l3-audit-5	2026-10-09	RESTE	0	0	3	20	
+l3-anker2	2026-10-08	RESTE	0	0	0	1	
+l3-anker3	2026-10-08	RESTE	0	0	6	5	
