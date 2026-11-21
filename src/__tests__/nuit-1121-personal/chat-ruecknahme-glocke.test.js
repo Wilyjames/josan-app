@@ -1,0 +1,68 @@
+// ============================================================
+//  Nuit 21.11 · M8.personal — UNE NACHRICHT ZURÜCKGENOMMEN NE RESTE PAS DANS LA CLOCHE.
+//
+//  Circuit : le Mitarbeiter écrit sur le fil du chantier → la cloche « Neue
+//  Nachricht: … » sonne chez les profils de la Disposition, avec l'APERÇU du
+//  texte. Il retire son message dans la fenêtre des 30 minutes (motif exigé) :
+//  la bulle est vidée « pour TOUS ceux qui lisent le fil » (repository.js,
+//  `zuruecknehmenEntscheid`). La cloche, elle, gardait le texte retiré, ouverte,
+//  au niveau « wichtig » — et son clic menait à une bulle vide.
+//
+//  Ce banc joue les portes réelles sur le magasin en mémoire (DEMO) et relit
+//  les cloches par `meldungenVomTyp`, le lecteur que le fil emploie lui-même.
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { MEM, setDemo } from "../../lib/storage.js";
+import { setVerlaufAkteur } from "../../lib/verlauf.js";
+import { chatRepository } from "../../modules/chat/repository.js";
+import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
+import { CHAT_NACHRICHT_TYP } from "../../modules/notifications/ereignisse.js";
+
+const FADEN = "s_bank-n1121_b1_t2";
+const MICH = "ma-bank-1";
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);
+  _resetDemo();
+  setVerlaufAkteur({ name: "Bank", rolle: "Mitarbeiter" });
+});
+
+const glocken = async () => (await notificationsRepository.meldungenVomTyp([CHAT_NACHRICHT_TYP]))
+  .filter((n) => String(n.id).startsWith(`chat:${FADEN}:`));
+
+describe("chat · une Nachricht retirée retire ses cloches", () => {
+  it("fil de chantier : après « zurücknehmen », plus aucune cloche ne porte le texte retiré", async () => {
+    const r = await chatRepository.senden(FADEN, { text: "Falsche Angabe, bitte nicht beachten", vonId: MICH, vonName: "Bank Eins", baustelle: "Bankstelle" });
+    expect(r.msg && r.msg.id).toBeTruthy();
+    const vorher = await glocken();
+    expect(vorher.length).toBeGreaterThan(0);                       // la Disposition a été prévenue
+    expect(vorher.every((n) => n.text.includes("Falsche Angabe"))).toBe(true);
+
+    const z = await chatRepository.nachrichtZuruecknehmen(FADEN, r.msg.id, { michId: MICH, grund: "Tippfehler" });
+    expect(z.msg && z.msg.zurueckgezogen).toBe(true);
+    expect(z.msg.text).toBe("");                                    // la bulle est vidée…
+
+    const nachher = await glocken();
+    expect(nachher.filter((n) => n.text.includes("Falsche Angabe"))).toEqual([]);   // …et la cloche ne la raconte plus
+    expect(nachher).toEqual([]);
+  });
+
+  it("le retrait ne touche QUE les cloches de CE message : un autre message du même fil garde les siennes", async () => {
+    const a = await chatRepository.senden(FADEN, { text: "Erste Nachricht bleibt", vonId: MICH, vonName: "Bank Eins" });
+    const b = await chatRepository.senden(FADEN, { text: "Zweite wird entfernt", vonId: MICH, vonName: "Bank Eins" });
+    const z = await chatRepository.nachrichtZuruecknehmen(FADEN, b.msg.id, { michId: MICH, grund: "doppelt" });
+    expect(z.msg.zurueckgezogen).toBe(true);
+    const rest = await glocken();
+    expect(rest.length).toBeGreaterThan(0);
+    expect(rest.every((n) => n.id.startsWith(`chat:${FADEN}:${a.msg.id}:`))).toBe(true);
+  });
+
+  it("un retrait REFUSÉ (sans motif) ne retire aucune cloche", async () => {
+    const r = await chatRepository.senden(FADEN, { text: "Bleibt stehen", vonId: MICH, vonName: "Bank Eins" });
+    const avant = (await glocken()).length;
+    const z = await chatRepository.nachrichtZuruecknehmen(FADEN, r.msg.id, { michId: MICH, grund: "" });
+    expect(z.verboten).toBe("grund");
+    expect((await glocken()).length).toBe(avant);
+  });
+});
