@@ -25,7 +25,7 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { imHintergrund } from "./glockenReihe.js";   // NUIT 21.11 (n°212) : la file des cloches du module
 
 export const UK_KS_SCHALTER = "unterkunft:kaution_schluessel";
 export const UK_VERTRAG_KEY = "state:unterkunft_vertraege";
@@ -80,7 +80,7 @@ async function schreibeVertrag(id, aendere, { drole, schreibRechte } = {}) {
 }
 
 async function melde(n) {
-  try { await notificationsRepository.sende(n); } catch (e) { console.warn("[unterkunft] notification", e); }
+  try { imHintergrund(() => notificationsRepository.sende(n), "[unterkunft] notification"); } catch (e) { console.warn("[unterkunft] notification", e); }   // NUIT 21.11 (n°212) : le geste n'attend pas sa cloche
 }
 
 /**

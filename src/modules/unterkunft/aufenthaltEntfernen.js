@@ -18,7 +18,7 @@ import { heuteIso } from "../../lib/dates.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { UNTERKUNFT_KEY, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "./repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js"; import { datumDe } from "./logic.js";
+import { UNTERKUNFT_KEY, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "./repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js"; import { datumDe } from "./logic.js"; import { imHintergrund } from "./glockenReihe.js";   // NUIT 21.11 (n°212) : la file des cloches du module
 
 /** Ce séjour peut-il être retiré (et non clôturé) ? */
 export const aufenthaltKuenftig = (b, heute = heuteIso()) =>
@@ -41,14 +41,14 @@ const _roh = {
       details: { wer: b.name || b.maId || "", haus: u.name } });
     if (b.maId) {
       try {
-        await notificationsRepository.sende({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
+        imHintergrund(() => notificationsRepository.sende({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
           typ: "unterkunft_zugewiesen", prioritaet: "wichtig", titel: "Aufenthalt entfernt",
-          text: `${u.name} — ${datumDe(b.von)} → ${b.bis ? datumDe(b.bis) : "offen"} entfällt.`, ziel: { view: "unterkunft" } });
+          text: `${u.name} — ${datumDe(b.von)} → ${b.bis ? datumDe(b.bis) : "offen"} entfällt.`, ziel: { view: "unterkunft" } }), "[unterkunft] aufenthalt entfernt");   // NUIT 21.11 (n°212) : le geste n'attend pas sa cloche
       } catch (e) { console.warn("[unterkunft] aufenthalt entfernt", e); }
     }
     // MOD-1111 (n°359, n°315) : le geste qui RETIRE l'occupation retire ses cloches — « ohne Konto », « Bett doppelt », « zwei Häuser ».
-    try { for (const d of UNTERKUNFT_BELEGUNG_EMPFAENGER) await notificationsRepository.zurueckziehen(`uk-belegt-namenlos:${d}:${b.id}`); await notificationsRepository.zurueckziehen(`uk-haus-doppelt:${id}:${b.id}`); } catch (e) { console.warn("[unterkunft] aufenthalt entfernt", e); }
-    await raeumeBettDoppelt(u, neu, b.id);
+    try { for (const d of UNTERKUNFT_BELEGUNG_EMPFAENGER) imHintergrund(() => notificationsRepository.zurueckziehen(`uk-belegt-namenlos:${d}:${b.id}`), "[unterkunft] aufenthalt entfernt"); imHintergrund(() => notificationsRepository.zurueckziehen(`uk-haus-doppelt:${id}:${b.id}`), "[unterkunft] aufenthalt entfernt"); } catch (e) { console.warn("[unterkunft] aufenthalt entfernt", e); }
+    imHintergrund(() => raeumeBettDoppelt(u, neu, b.id), "[unterkunft] Bett-doppelt zurückziehen");
     try { queryClient.invalidateQueries({ queryKey: ["unterkunft"] }); } catch { /* hors app */ }
     return b;
   },
