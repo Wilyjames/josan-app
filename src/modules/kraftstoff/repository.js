@@ -1098,7 +1098,7 @@ const kv = {
         geloeschtVon: alt.geloeschtVon || null, geloeschtAm: alt.deletedAt || null } });
     // La cloche à celui dont la file regagne une pièce à contrôler.
     await melde({ an: "dispo:kraftstoff", typ: "tankbeleg_wiederhergestellt", prioritaet: "wichtig",
-      id: "ks-tankbeleg-zurueck:" + belegId,
+      id: "ks-tankbeleg-zurueck:" + belegId, seit: jetzt,   // NUIT 21.11 : l'instant de l'acte dans la cloche — une seconde restauration au même motif re-sonne
       titel: "Tankbeleg wiederhergestellt",
       text: `${neu.belegBetrag == null ? "—" : euro(neu.belegBetrag)} — ${clean(grund)}`,
       ziel: { view: "fuel" } });
@@ -2268,7 +2268,7 @@ const kv = {
     // C'est SON justificatif et SON compte : il apprend que le contrôle repart.
     if (a && a.maId)
       await melde({ an: "ma:" + a.maId, typ: "tankbeleg_korrektur", prioritaet: "wichtig",
-        id: "ks-pruefung-revision:" + belegId,
+        id: "ks-pruefung-revision:" + belegId, seit: jetzt,   // NUIT 21.11 : l'instant de l'acte dans la cloche — une seconde réouverture au même motif re-sonne
         titel: "Dein Tankbeleg wird erneut geprüft",
         text: `${clean(grund)}`, ziel: { tab: "antr", bereich: "kraftstoff" } });
     return { belegId, beleg: neuBeleg, anfrageId: a ? a.id : null, zuordnungAufgehoben };

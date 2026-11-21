@@ -101,7 +101,7 @@ export function anforderungEntwurf({ typ, fristLokal, maIds, text = "", punkte =
   if (String(text || "").trim()) details.text = String(text).trim();
   if (typ === "checkliste") {
     const p = String(punkte || "").split("\n").map((s) => s.trim()).filter(Boolean);
-    if (!p.length) fehler.push("Checkliste : mindestens ein Punkt");
+    if (!p.length) fehler.push("Checkliste: mindestens ein Punkt");
     details.punkte = p;
   }
   // E8 (KOMM-10, serveur 270500) : la source d'une Anforderung posée depuis un fil — bezug.konv (alle | brett | dispo_gruppe | gruppe:<uuid>),

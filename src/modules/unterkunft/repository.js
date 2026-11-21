@@ -948,7 +948,7 @@ const _roh = {
       typ: "unterkunft_belegung_beendet", prioritaet: "wichtig",
       titel: "Bett frei — Mitarbeiter entfernt",
       text: offen.map(({ u, b }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`
-        + (kuenftig(b) ? ` künftiger Aufenthalt ${tagVon(b)}→${b.bis || "offen"} gestrichen` : ` frei ab ${bisFuer(b)}`)).join(" · ")
+        + (kuenftig(b) ? ` künftiger Aufenthalt ${datumDe(tagVon(b))}→${b.bis ? datumDe(b.bis) : "offen"} gestrichen` : ` frei ab ${datumDe(bisFuer(b))}`)).join(" · ")
         + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
       ziel: { view: "unterkunft" } });
     await ukAustrittGesperrtMelden(maId, gesperrt);   // UK-11 : et la cloche des lits gardés, à côté
@@ -1137,7 +1137,7 @@ async function meldeHausDoppelt({ unterkunftId, haus, belegung, konflikte, akteu
   await melde({ id: `uk-haus-doppelt:${unterkunftId}:${belegung.id}`, an: "dispo:unterkunft",
     typ: "unterkunft_haus_doppelt", prioritaet: "wichtig",
     titel: `Zweimal Miete für denselben Kopf: ${wer}`,
-    text: `${wer} ist ${belegung.von} → ${belegung.bis || "offen"} in ${haus} eingetragen `
+    text: `${wer} ist ${datumDe(belegung.von)} → ${belegung.bis ? datumDe(belegung.bis) : "offen"} in ${haus} eingetragen `
       + `und schläft dieselben Nächte auch hier: ${warnung} — `
       + "der Eintrag bleibt (Regel 15: melden, nicht sperren).",
     ziel: { view: "unterkunft" } });
@@ -1222,8 +1222,8 @@ export function nachfassGlocken(unterkuenfte = [], datum = new Date()) {
         lot.push({ id, an: "dispo:" + drole, typ: UK_NACHFASS_TYP, prioritaet: "info",
           // Titre en allemand, traduit chez le lecteur par `tt()` (n°23).
           titel: `Noch aktuell? ${z.bett || "ohne Bett"} · ${u.name}`,
-          text: `${z.wer} · ${z.von} → ${z.bis || "offen"} — ${wo}. `
-            + `Seit ${NACHFASS_STUNDEN} h nicht mehr nachgefragt (fällig seit ${z.faelligAm}).`,
+          text: `${z.wer} · ${datumDe(z.von)} → ${z.bis ? datumDe(z.bis) : "offen"} — ${wo}. `
+            + `Seit ${NACHFASS_STUNDEN} h nicht mehr nachgefragt (fällig seit ${datumDe(z.faelligAm)}).`,
           ziel: { view: "unterkunft" } });
       }
     }
@@ -1429,7 +1429,7 @@ const _zuordnungen = {
       await melde({ id: `uk-zuordnung-beendet:${drole}:${nz.id}`, an: "dispo:" + drole,
         typ: "unterkunft_zuordnung_beendet", prioritaet: "wichtig",
         titel: `Unterkunft-Zuordnung beendet: ${nz.baustelle}`,
-        text: `${nz.von} → ${ende}${clean(grund) ? " — " + clean(grund) : ""}.`,
+        text: `${datumDe(nz.von)} → ${datumDe(ende)}${clean(grund) ? " — " + clean(grund) : ""}.`,
         ziel: { view: "unterkunft" } });
     return nz;
   },
@@ -1488,7 +1488,7 @@ const _zuordnungen = {
     for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_wieder_geoeffnet",
         prioritaet: "wichtig", titel: `Unterkunft-Zuordnung wieder offen: ${nz.baustelle}`,
-        text: `${nz.von} → ${nz.bis || "offen"} — ${clean(grund)}.`,
+        text: `${datumDe(nz.von)} → ${nz.bis ? datumDe(nz.bis) : "offen"} — ${clean(grund)}.`,
         ziel: { view: "unterkunft" } });
     return nz;
   },
@@ -1673,7 +1673,7 @@ const _vertraege = {
     for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_beendet", prioritaet: "info",
         titel: "Unterkunft-Vertrag beendet",
-        text: `${vertragBezeichnung(v, haus)}: beendet zum ${ende}.`, ziel: { view: "unterkunft" } });
+        text: `${vertragBezeichnung(v, haus)}: beendet zum ${datumDe(ende)}.`, ziel: { view: "unterkunft" } });
     return nv;
   },
 
@@ -1699,7 +1699,7 @@ const _vertraege = {
     for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_storniert", prioritaet: "info",
         titel: "Unterkunft-Vertrag storniert",
-        text: `${vertragBezeichnung(v, haus)}: vor Beginn (${v.von}) storniert — ${clean(grund)}.`,
+        text: `${vertragBezeichnung(v, haus)}: vor Beginn (${datumDe(v.von)}) storniert — ${clean(grund)}.`,
         ziel: { view: "unterkunft" } });
     return nv;
   },

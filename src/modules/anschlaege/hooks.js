@@ -73,9 +73,9 @@ export function erinnerungNotifs(anschlag, offen = []) {
     id: "anschlag_erinnerung:" + id + ":" + p.an,
     prioritaet: "wichtig",
     titel: "Lesebestätigung fehlt",
-    text: (anschlag && anschlag.titel) || "",
+    text: (anschlag && anschlag.titel) || "", seit: new Date().toISOString(),   // NUIT 21.11 : l'instant de l'ACTE — sans lui, un 2e rappel réémet la même cloche (id et texte fixes), que `sende` et glocke_senden gardent LUE
   }));
-}
+} /** NUIT 21.11 — « Anschlag geändert » : UN fabricant, avec l'instant de l'acte (même raison que le rappel). */ export const geaendertNotif = (an, anschlag) => ({ ...anschlagNotif(an, anschlag), id: "anschlag_geaendert:" + anschlag.id + ":" + an, prioritaet: "wichtig", titel: "Anschlag geändert", text: anschlag.titel || "", seit: new Date().toISOString() });
 
 /**
  * @param leser   { istDispo, drole, istSakra, id, name } — descripteur du lecteur.
@@ -232,7 +232,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
           const adressen = visiert;
           if (adressen.length) {
             await notificationsRepository.sendeAlle(adressen.map((an) => ({
-              ...anschlagNotif(an, r.anschlag),
+              ...geaendertNotif(an, r.anschlag),   // NUIT 21.11 : porte `seit` ; les quatre champs ci-dessous restent écrits ici (mêmes valeurs, lignes citées par numéro)
               id: "anschlag_geaendert:" + r.anschlag.id + ":" + an,
               prioritaet: "wichtig",
               titel: "Anschlag geändert",

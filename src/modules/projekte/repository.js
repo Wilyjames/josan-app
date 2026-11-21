@@ -286,7 +286,7 @@ export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 // par useQuery — une constante ici la rendait invisible à la garde (29.09).
 const invalidiere = () => { abschlussWecken(queryClient);   /* T44 · 42 PN-20 : un Nachtrag réveille l'onglet Abschluss, derrière `abschluss:monat_veraendert_hinweis` ; AUS : aucune relecture de plus */
   try { return Promise.resolve(queryClient.invalidateQueries({ queryKey: ["projekte"] })).then(() => {}, (e) => { console.warn("[projekte] Auffrischung", e); }); } catch { return Promise.resolve(); /* hors app */ } };   // PN-11 (sim5 O5) : l'écran attend la relecture
-const melde = (n) => notificationsRepository.sende(n).catch(() => {});
+const melde = (n) => notificationsRepository.sende(n).catch(() => {}); let nachtragRetrait = null; const mitFrist = (p) => Promise.race([p, new Promise((r) => setTimeout(r, 15000))]);   // NUIT-1121 : le retrait de cloches d'un Nachtrag encore en vol (tâche de fond), ou null
 
 /* ============================================================
  *  BUGS-947 · S185-7 / S186-6 / S186-7 — LE DOUBLE CLIC ÉTAIT DEVENU UN
@@ -729,7 +729,7 @@ const _projekteRepositoryRoh = {
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
           text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
-    if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {});
+    if (!schalterAn("projekte:nachtrag_glocken_1121")) { if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {}); } else { const vorher = ((n.verlauf || []).slice(-1)[0] || {}).von, erledigt = [...(vorher === "eingereicht" ? NACHTRAG_EINGEREICHT_EMPFAENGER.map((d) => "nt-ein:" + d + ":" + id) : []), ...(status === "abgerechnet" || status === "storniert" ? NACHTRAG_ABRECHENBAR_EMPFAENGER.map((d) => "nt-abr:" + d + ":" + id) : []), ...(status === "storniert" ? ["nt-ent:" + id] : [])]; if (glocken.length) { const senden = () => notificationsRepository.sendeAlle(glocken).catch(() => {}); if (nachtragRetrait) nachtragRetrait.then(senden); else senden(); } if (erledigt.length) { const lauf = Promise.all([nachtragRetrait, mitFrist(notificationsRepository.zurueckziehenAlle(erledigt)).catch(() => {})]).then(() => { if (nachtragRetrait === lauf) nachtragRetrait = null; }); nachtragRetrait = lauf; } }   // NUIT-1121 (§11.1), derrière `projekte:nachtrag_glocken_1121` — AUS : la pose d'avant le lot, mot pour mot, aucun retrait, `nachtragRetrait` jamais lu ; AN : la cloche meurt avec son fait — tranché ou repris : plus de « eingereicht » ; facturé ou storniert : plus de « abrechenbar » ; storniert : plus de « genehmigt ». Le retrait part SANS ATTENDRE (hors ligne, le pas rend la main) ; la pose part aussitôt comme avant, sauf si un retrait est encore en vol : elle passe alors après lui (un « eingereicht » rejoué n'est pas emporté) ; un retrait qui ne répond pas se libère après 15 s
     await invalidiere();
     return n;
   },

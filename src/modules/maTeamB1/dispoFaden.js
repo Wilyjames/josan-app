@@ -1,5 +1,7 @@
 // B1-r2 · M4 — le pur du fil Disposition (forme de sendDispo, App.jsx MaChat ; quittance n°303).
 import { uid, clean } from "../../lib/format.js";
+import { schalterAn } from "../../data/backendFlag.js";
+import { MITTEILUNG_PRAEFIX } from "../notifications/ereignisse.js";
 
 /** Le message que le MA envoie (forme de sendDispo, App.jsx). null si rien à envoyer. */
 export function dispoNachricht({ me, name, topic = "allgemein", text, jetzt = new Date(), zitat = null }) {
@@ -72,4 +74,34 @@ export async function dispoSenden({ n, setMsgs, sperre, nachher }) {
     nachher();
     return true;
   } finally { if (sperre) sperre.current = false; }
+}
+
+// 21.11.2026 · nuit 1121 (M8.ma) — LIRE le fil solde aussi la cloche « Neue Mitteilung » de chaque message lu.
+// Avant : la quittance posait `rm:true`, la cloche `mitteilung:<msgId>:ma:<maId>` (ereignisse.js mitteilungNotif) restait
+// non lue dans « Für dich » jusqu'à ce que le Mitarbeiter la touche ; le fil de chantier, lui, solde les siennes à la
+// lecture (chat/repository.js raeumeFadenGlocken). Interrupteur read_from[DISPO_GLOCKE_SCHALTER] = "an" ; AUS (Standard) :
+// l'app d'avant, la cloche n'est pas touchée. Fiche : docs/schalter/team-dispofaden-glocke-gelesen-1121.md.
+export const DISPO_GLOCKE_SCHALTER = "team:dispofaden_glocke_gelesen_1121";
+export const dispoGlockeAn = () => { try { return schalterAn(DISPO_GLOCKE_SCHALTER); } catch { return false; } };
+/** Les cloches NON LUES des messages Dispo affichés dans le fil de ce MA. Mêmes conditions que la quittance (quittiert,
+ *  jamais en Nur-Ansicht) ; la cloche d'un message absent du fil, d'un autre type ou d'un autre MA n'est jamais rendue. */
+export function fadenGlockenOffen({ an = dispoGlockeAn(), quittiert, nurLesen = false, maId, msgs, liste }) {
+  const ich = clean(maId);
+  if (!an || !quittiert || nurLesen || !ich || !(liste || []).length) return [];
+  const ids = new Set((msgs || []).filter((m) => m && m.maId === maId && m.from === "dispo" && clean(m.id))
+    .map((m) => `${MITTEILUNG_PRAEFIX}${clean(m.id)}:ma:${ich}`));
+  return (liste || []).filter((n) => n && !n.gelesen_am && ids.has(n.id)).map((n) => n.id);
+}
+/** RÈGLE DU TRAIN n°1 : le fil n'ATTEND pas la cloche. Chaque markGelesen part en tâche de fond, une fois par cloche et
+ *  par montage (`versucht`, un Set) : un refus du serveur ne relance pas l'appel à chaque relecture de la liste. */
+export function glockenLesen(ids, markGelesen, versucht = null) {
+  if (typeof markGelesen !== "function") return 0;
+  let n = 0;
+  for (const id of ids || []) {
+    if (versucht && versucht.has(id)) continue;
+    if (versucht) versucht.add(id);
+    n++;
+    try { void Promise.resolve(markGelesen(id)).catch(() => {}); } catch { /* la cloche ne retient pas le fil */ }
+  }
+  return n;
 }

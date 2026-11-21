@@ -18,6 +18,7 @@ import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
 import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
 import { kopfMenuSetzen } from "./kopfMenu.js";
+import { teamPastilleAn } from "../maHeute/teamRest.js"; import TeamRestZaehler from "../maHeute/components/TeamRestZaehler.jsx";   // nuit 1121 : le reste de Team, sous interrupteur
 import { useGlockeSaatBereit } from "./paletteSaat.js";
 import DeineLageKarte from "./DeineLage.jsx";
 import { deineLageQuelle } from "./deineLageQuelle.js";
@@ -126,6 +127,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   // Hors Heute : le titre de l'écran (date sans KW) ; Team aussi, avec son geste à droite (ordre de Proprietaire 09.11).
   const titel = kopfTitel(tab);
   return (<>
+    {teamPastilleAn() && <TeamRestZaehler data={daten} name={name} meId={meId} nurLesen={nurLesen} />}
     <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined} aria-label={kopfWort}>
       <span className="mx-hi">
         <small data-anker="ma-kopf-datum">{titel ? kopfOhneKw(kopfDatum(jetzt)) : kopfDatum(jetzt)}{!nurLesen && ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>

@@ -19,7 +19,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, uid, gleicherName } from "../../lib/format.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { lnAnfrageErfuellt, lnAnfrageMaErfuelltAn } from "./anfrageErfuellt.js"; import { lnAnfrageGlockenAus } from "./anfrageGlocke.js"; export { lnAnfrageErfuellt }; export { lnAnfrageGlockeNachUpload } from "./anfrageGlocke.js"; import { lnAnfragenVorAnfordern } from "./anfrageErinnern.js";   // NUIT 1121 (M8.lnw) : la demande servie et sa cloche — règles dans ces deux fichiers, aucune ligne déplacée ici
 
 export const LNANFRAGE_KEY = "state:lnanfragen";
 export const LNANFRAGE_QK = ["ln", "anfragen"];
@@ -56,7 +56,7 @@ const _lnAnfrageRepositoryRoh = {
   /** @rueckweg erledigen — une réclamation se clôt quand le Nachweis arrive. */
   async anfordern({ key, tag, bi, titel, anr, von, bis, empfaenger = [], wer, ganzesTeam = false, clientRequestId = null }) {
     if (!key) throw new Error("Baustellenbox fehlt");
-    const liste = await this.list();
+    const liste = await lnAnfragenVorAnfordern(await this.list(), key);   // NUIT 1121 : la demande déjà SERVIE est soldée d'abord (anfrageErinnern.js, sous sa clé)
     const jetzt = new Date().toISOString();
     const offen = liste.find((a) => a.key === key && a.status === "offen");
     // 17.09.2026 (Gate Sweep ⑦) — DEUX CLICS NE FONT PAS DEUX RELANCES. Le
@@ -132,7 +132,7 @@ const _lnAnfrageRepositoryRoh = {
       return { ...a, status: "erledigt", erledigtAm: jetzt, erledigtGrund: grund };
     });
     if (!geaendert) return { geaendert: 0 };
-    await sSet(LNANFRAGE_KEY, neu);
+    await sSet(LNANFRAGE_KEY, neu); lnAnfrageGlockenAus(liste, key);   // NUIT 1121 : close — la cloche de chaque destinataire tombe (tâche de fond)
     invalidate();
     await spure({
       aktion: "ln_anfrage_erledigt", ref: key,
@@ -144,8 +144,8 @@ const _lnAnfrageRepositoryRoh = {
 
   /** Réclamations ouvertes qui concernent CE Mitarbeiter (côté Anträge). */
   async fuerMitarbeiter(maId, name) {
-    const liste = await this.list();
-    return liste.filter((a) => a.status === "offen"
+    const liste = await this.list(); let ln = null; if (lnAnfrageMaErfuelltAn()) { try { ln = await sGet("state:ln", {}); } catch { ln = null; } }   // NUIT 1121, sous ln:anfrage_ma_erfuellt_1121 (AUS : aucune lecture de plus) : state:ln (= LN_KEY, toujours écrit au dépôt) ; sans lecture, rien n'est caché
+    return liste.filter((a) => a.status === "offen" && !lnAnfrageErfuellt(a, ln)   // NUIT 1121 : il a livré APRÈS la demande — sa carte n'est plus « offen » (anfrageErfuellt.js)
       // n°321 : une réclamation qu'on ne rattache pas est une réclamation que
       // son destinataire ne voit jamais.
       && (a.empfaenger || []).some((e) => (e.id && e.id === maId) || (e.name && gleicherName(e.name, name))));

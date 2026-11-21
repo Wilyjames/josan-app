@@ -217,7 +217,7 @@ import {
   funktionenVon, funktionsSchluessel,
   jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
 // recopie pas sa règle : `state:sonstige_antraege` est le magasin de R18.
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
@@ -871,7 +871,7 @@ const kv = {
       vorher: heikel ? null : (alt ? (alt.ablaufAm || "—") : null), nachher: heikel ? "Nachweis erfasst" : (neu.ablaufAm || "—"),   // DROITS-FUITES B2 tour 2 : une pièce médicale ne dit au journal ni son échéance ni son type
       details: { mitarbeiterId: neu.mitarbeiterId, ...(heikel ? { medizinisch: true } : { typId: neu.typId }),
         fname: heikel ? null : sensibel.fname,
-        ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } });
+        ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } }); if (anforderungErledigtAn()) void anforderungErledigen(neu, alt, notificationsRepository); anforderungErledigen.unterlage(neu, alt, S.maDokumente, notificationsRepository);   // nuit 21.11 : la pièce enregistrée solde « Dokument angefordert » chez le Mitarbeiter (anforderungGlocke.js), en tâche de fond
     return gesteFertig(dok, { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) });
   },
 
@@ -1069,7 +1069,7 @@ const kv = {
         id: "dokument-zurueck-" + id,
         titel: "Dokument wiederhergestellt",
         text: g, ziel: { view: "dokumente" } });
-    } catch (err) { console.warn("[verwaltung] Glocke Dokument-Rückweg", err); }
+    } catch (err) { console.warn("[verwaltung] Glocke Dokument-Rückweg", err); } if (wiederhergestelltGlockeAn()) void entferntGlockeErledigen(id, notificationsRepository);   // nuit 21.11 : la pièce restaurée solde la cloche « entfernt » du Mitarbeiter (wiederhergestelltGlocke.js, clé AUS)
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return neu;
   },
@@ -1308,7 +1308,7 @@ const kv = {
         id: `dok-pruefung:${id}`, prioritaet: "wichtig",
         titel: status === "ungueltig" ? "Dokument ungültig" : "Dokument unklar",
         text: `${pruefungNotiz || "Bitte bei der Verwaltung melden."}`,
-        ziel: { view: "konto" } });
+        ziel: { view: "konto" } }); if (pruefungGlockeErledigtAn()) void pruefungGlockeErledigen(alt, status, notificationsRepository);   // nuit 21.11 : le verdict repris solde la cloche du refus (pruefungGlocke.js, clé AUS)
     await spure({ aktion: "dokument_" + status, akteur: akteur || null,
       vorher: (alt.pruefung && alt.pruefung.status) || "ungeprueft", nachher: status,
       grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },

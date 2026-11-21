@@ -47,7 +47,7 @@ import {
 import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anhangAusDatencenter } from "../klaerung.js";
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
 import { lnEntscheider, lnArtSetzen } from "../managementRepository.js";
-import { useLnManagement } from "../hooks.js";
+import { useLnManagement } from "../hooks.js"; import { lnAnfrageNochOffen } from "../anfrageErinnern.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx"; import ErloesSchirm from "./ErloesSchirm.jsx"; import NachtraegeAbrechenbar from "./NachtraegeAbrechenbar.jsx";   // audit 10.11 (ln M4)   // G1 · QCM A1 (K1-ERLOES) : Rechnungsausgang-Nr. → Schicht, Geldeingang → Baustelle
 import { verlaufVermerk } from "../rechnung.js";
 import SakraKanal from "./SakraKanal.jsx";
@@ -286,7 +286,7 @@ export default function LnManagementView(props) {
   // Sélecteur « Aus Datencenter zuordnen » (Wortlaut 24.07, 14b) — la box visée.
   const [dcBox, setDcBox] = useState(null);
   const offeneAnfrage = (box) =>
-    (mgmt.anfragen || []).find((a) => a.key === box.key && a.status === "offen") || null;
+    (mgmt.anfragen || []).find((a) => a.key === box.key && lnAnfrageNochOffen(a, lnState)) || null;
   const [anrVon, setAnrVon] = useState(null);
   const [anrBis, setAnrBis] = useState(null);
   // P4 : réassignation d'une Baustellenbox à une autre box.

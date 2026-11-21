@@ -17,8 +17,8 @@ describe("K14 · séjours d'un homme retiré", () => {
     const b = (await U.liste()).find((x) => x.id === u.id).belegungen.map((x) => `${x.von}→${x.bis}`);
     expect(b).toEqual(["2026-10-01→2026-10-10", "2026-11-01→2026-11-06"]);
     const g = (await notificationsRepository.list({ art: "dispo", drole: "unterkunft" })).find((n) => n.id === "uk-austritt:ma-k14");
-    expect(g && g.text).toContain("frei ab 2026-11-06");
-    expect(g && g.text).toContain("künftiger Aufenthalt 2026-12-07→2026-12-11 gestrichen");
+    expect(g && g.text).toContain("frei ab 06.11.2026");
+    expect(g && g.text).toContain("künftiger Aufenthalt 07.12.2026→11.12.2026 gestrichen");
   });
   it("un séjour qui COMMENCE au stichtag garde ce jour (même borne que le chevauchant)", async () => {
     const u = await U.anlegen({ name: "Haus K14b", ort: "Speyer", plaetze: 4 }, "Dispo");

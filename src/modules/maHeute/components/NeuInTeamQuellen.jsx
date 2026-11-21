@@ -13,7 +13,7 @@ import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js";
 import { chatRepository, chatQK } from "../../chat/repository.js";
-import { neuInTeamGemischt, teamUngelesenSumme } from "../logic.js";
+import { neuInTeamGemischt, teamUngelesenSumme } from "../logic.js"; import { useTeamRest } from "../teamRest.js";
 import { NeuInTeam } from "./HeuteKarten.jsx";
 
 const MAX_FAEDEN = 6;
@@ -24,8 +24,8 @@ export default function NeuInTeamQuellen({ data, name, me, msgs = [], dispoUngel
   const offen = useMemo(() => (baustellen || []).filter((b) => !b.archiviert).slice(0, MAX_FAEDEN), [baustellen]);
   const qs = useQueries({ queries: offen.map((b) => ({ queryKey: chatQK(b.id), queryFn: () => chatRepository.nachrichten(b.id) })) });
   const unread = useSchichtUnread((baustellen || []).map((b) => b.id), michId);   // H5 : TOUS ses fils, la clé même de la pastille Team (un cache, un compte)
-  const abt = useMeineAbteilungsFaeden(name, michId, 0);
+  const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest();   // nuit 1121 : 0 sous AUS
   const liste = neuInTeamGemischt({ dispoMsgs: msgs, maId: michId || "", michId, name, abteilungen: abt,
     baustellen: offen.map((b, i) => ({ konvId: b.id, baustelle: b.baustelle, messages: (qs[i] && qs[i].data) || [] })) });
-  return <NeuInTeam eintraege={liste} ungelesen={teamUngelesenSumme({ dispo: dispoUngelesen, schichten: unread, abteilungen: abt })} onTeam={onTeam} />;
+  return <NeuInTeam eintraege={liste} ungelesen={teamUngelesenSumme({ dispo: dispoUngelesen, schichten: unread, abteilungen: abt, rest })} onTeam={onTeam} />;
 }
