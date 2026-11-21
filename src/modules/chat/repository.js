@@ -1299,7 +1299,7 @@ const _chatRepositoryRoh = {
   },
   async nachrichtZuruecknehmen(konvId, nachrichtId, opt) {
     const r = await backends[chatBackend()].nachrichtZuruecknehmen(konvId, nachrichtId,
-      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true }); await raeumeNachrichtGlocken(konvId, r && r.msg, { rechte: schreibRechteAusStammdaten, stammdaten: stammdatenRoh }); return r;   // nuit 21.11 : la bulle retirée retire ses cloches (ruecknahmeGlocken.js)
+      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true }); void raeumeNachrichtGlocken(konvId, r && r.msg, { rechte: schreibRechteAusStammdaten, stammdaten: stammdatenRoh }); return r;   // nuit 21.11 : la bulle retirée retire ses cloches (ruecknahmeGlocken.js) — en tâche de fond : le retrait n'attend pas la porte des cloches (hors ligne, réseau mort)
   },
   async lesungZuruecknehmen(konvId, michId) { return kv.lesungZuruecknehmen(konvId, michId); },
   async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },

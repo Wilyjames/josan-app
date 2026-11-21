@@ -17,7 +17,9 @@
 //  Le serveur tient la porte : `glocke_zurueckziehen` ne laisse retirer une
 //  cloche de fil qu'à son émetteur ou à son lecteur.
 //  Best-effort, comme l'émission : un retrait écrit ne se dé-écrit pas parce
-//  qu'une cloche est restée.
+//  qu'une cloche est restée. Et EN TÂCHE DE FOND : la porte de retrait ne
+//  l'attend pas (`void`), elle rend la main même si la porte des cloches ne
+//  répond jamais (hors ligne, réseau mort) — cette fonction ne lève jamais.
 //
 //  Module propre et non pas un bloc de plus dans repository.js : le registre
 //  des portes (src/diagnose/gate-sweep.json) cite ses lignes.

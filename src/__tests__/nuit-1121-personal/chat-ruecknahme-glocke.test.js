@@ -11,7 +11,7 @@
 //  Ce banc joue les portes réelles sur le magasin en mémoire (DEMO) et relit
 //  les cloches par `meldungenVomTyp`, le lecteur que le fil emploie lui-même.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { chatRepository } from "../../modules/chat/repository.js";
@@ -33,6 +33,38 @@ beforeEach(() => {
 const glocken = async () => (await notificationsRepository.meldungenVomTyp([CHAT_NACHRICHT_TYP]))
   .filter((n) => String(n.id).startsWith(`chat:${FADEN}:`));
 
+afterEach(() => { vi.restoreAllMocks(); });
+
+describe("chat · le retrait n'attend pas la porte des cloches (hors ligne, réseau mort)", () => {
+  it("la porte des cloches ne répond JAMAIS : le retrait rend la main tout de suite, bulle vidée, sans message interne", async () => {
+    const r = await chatRepository.senden(FADEN, { text: "Im Tunnel geschrieben", vonId: MICH, vonName: "Bank Eins" });
+    const nie = new Promise(() => {});
+    const lesen = vi.spyOn(notificationsRepository, "meldungenVomTyp").mockReturnValue(nie);
+    const weg = vi.spyOn(notificationsRepository, "zurueckziehenAlle").mockReturnValue(nie);
+    const t0 = Date.now();
+    const z = await Promise.race([
+      chatRepository.nachrichtZuruecknehmen(FADEN, r.msg.id, { michId: MICH, grund: "Tippfehler" }),
+      new Promise((ok) => setTimeout(() => ok("HAENGT"), 1500)),
+    ]);
+    expect(z, "le geste ne dépend pas d'un appel annexe").not.toBe("HAENGT");
+    expect(Date.now() - t0).toBeLessThan(1000);
+    expect(z.msg.zurueckgezogen).toBe(true);
+    expect(z.verboten).toBeUndefined();
+    await vi.waitFor(() => expect(lesen).toHaveBeenCalled());        // la purge est bien partie, derrière
+    expect(weg).not.toHaveBeenCalled();                             // …et attend toujours sa lecture
+  });
+
+  it("la porte des cloches LÈVE (hors ligne) : le retrait réussit quand même, rien ne remonte", async () => {
+    const r = await chatRepository.senden(FADEN, { text: "Ohne Netz", vonId: MICH, vonName: "Bank Eins" });
+    vi.spyOn(notificationsRepository, "meldungenVomTyp").mockRejectedValue(new TypeError("Failed to fetch"));
+    vi.spyOn(notificationsRepository, "zurueckziehenAlle").mockRejectedValue(new TypeError("Failed to fetch"));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const z = await chatRepository.nachrichtZuruecknehmen(FADEN, r.msg.id, { michId: MICH, grund: "Tippfehler" });
+    expect(z.msg.zurueckgezogen).toBe(true);
+    await vi.waitFor(() => expect(warn).toHaveBeenCalled());        // dit au journal du navigateur, pas à l'écran
+  });
+});
+
 describe("chat · une Nachricht retirée retire ses cloches", () => {
   it("fil de chantier : après « zurücknehmen », plus aucune cloche ne porte le texte retiré", async () => {
     const r = await chatRepository.senden(FADEN, { text: "Falsche Angabe, bitte nicht beachten", vonId: MICH, vonName: "Bank Eins", baustelle: "Bankstelle" });
@@ -45,9 +77,11 @@ describe("chat · une Nachricht retirée retire ses cloches", () => {
     expect(z.msg && z.msg.zurueckgezogen).toBe(true);
     expect(z.msg.text).toBe("");                                    // la bulle est vidée…
 
-    const nachher = await glocken();
-    expect(nachher.filter((n) => n.text.includes("Falsche Angabe"))).toEqual([]);   // …et la cloche ne la raconte plus
-    expect(nachher).toEqual([]);
+    await vi.waitFor(async () => {                                 // la purge part en tâche de fond
+      const nachher = await glocken();
+      expect(nachher.filter((n) => n.text.includes("Falsche Angabe"))).toEqual([]);   // …et la cloche ne la raconte plus
+      expect(nachher).toEqual([]);
+    });
   });
 
   it("le retrait ne touche QUE les cloches de CE message : un autre message du même fil garde les siennes", async () => {
@@ -55,9 +89,11 @@ describe("chat · une Nachricht retirée retire ses cloches", () => {
     const b = await chatRepository.senden(FADEN, { text: "Zweite wird entfernt", vonId: MICH, vonName: "Bank Eins" });
     const z = await chatRepository.nachrichtZuruecknehmen(FADEN, b.msg.id, { michId: MICH, grund: "doppelt" });
     expect(z.msg.zurueckgezogen).toBe(true);
-    const rest = await glocken();
-    expect(rest.length).toBeGreaterThan(0);
-    expect(rest.every((n) => n.id.startsWith(`chat:${FADEN}:${a.msg.id}:`))).toBe(true);
+    await vi.waitFor(async () => {
+      const rest = await glocken();
+      expect(rest.length).toBeGreaterThan(0);
+      expect(rest.every((n) => n.id.startsWith(`chat:${FADEN}:${a.msg.id}:`))).toBe(true);
+    });
   });
 
   it("un retrait REFUSÉ (sans motif) ne retire aucune cloche", async () => {
@@ -65,6 +101,7 @@ describe("chat · une Nachricht retirée retire ses cloches", () => {
     const avant = (await glocken()).length;
     const z = await chatRepository.nachrichtZuruecknehmen(FADEN, r.msg.id, { michId: MICH, grund: "" });
     expect(z.verboten).toBe("grund");
+    await new Promise((r) => setTimeout(r, 50));
     expect((await glocken()).length).toBe(avant);
   });
 
