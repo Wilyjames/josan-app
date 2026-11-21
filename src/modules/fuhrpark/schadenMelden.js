@@ -55,7 +55,8 @@ export function genutzteFahrzeuge({ fp = {}, fahrgemeinschaften = [], ma = {} } 
   for (const p of fp.protokolle || []) if (p && !p.widerrufen && ich(p.maId, p.maName)) ids.add(p.fahrzeugId);
   for (const g of fahrgemeinschaften || []) {
     if (!g || !clean(g.fahrzeugId)) continue;
-    if (ich(g.fahrerId, g.fahrerName) || (g.mitfahrer || []).some((m) => m && ich(m.maId, m.name))) ids.add(g.fahrzeugId);
+    // NUIT 21.11 : une Fahrgemeinschaft CONFIRMÉE porte fahrer:{maId,name} (fahrerId est la forme d'une Fahrt saisie à la main).
+    if (ich(g.fahrerId, g.fahrerName) || (g.fahrer && ich(g.fahrer.maId, g.fahrer.name)) || (g.mitfahrer || []).some((m) => m && ich(m.maId, m.name))) ids.add(g.fahrzeugId);
   }
   const bekannt = new Set((fp.fahrzeuge || []).map((f) => f && f.id));
   return [...ids].filter((x) => x && bekannt.has(x));
