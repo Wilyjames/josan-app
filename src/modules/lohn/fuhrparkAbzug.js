@@ -28,13 +28,13 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { lohnabzugZielMonat } from "../kraftstoff/repository.js";
 import { darfLohn } from "./rechte.js";
-import { bussgeldAbzugAn, offeneFuhrparkAbzuege, bestaetigteFuhrparkAbzuege, ABZUG_ARTEN } from "../fuhrpark/bussgeld.js";
+import { bussgeldAbzugAn, offeneFuhrparkAbzuege, bestaetigteFuhrparkAbzuege, ABZUG_ARTEN } from "../fuhrpark/bussgeld.js"; import { mitGlocke, glockeDetails } from "./abzugGlocke.js";   // n°238 : la cloche dite (clé AUS)
 
 export const LOHNABZUG_FUHRPARK_KEY = "state:lohnabzug_fuhrpark";
 const FUHRPARK_KEY_LESEN = "state:fuhrpark";   // = fuhrpark/repository.js#FUHRPARK_KEY (lecture seule ici)
 
 const norm = (x) => ({ entscheidungen: Array.isArray(x && x.entscheidungen) ? x.entscheidungen : [] });
-async function melde(n) { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[lohn] fuhrpark-abzug notification", e); } }
+async function melde(n) { try { await notificationsRepository.sende(n); return true; } catch (e) { console.warn("[lohn] fuhrpark-abzug notification", e); return false; } }   // n°238 : rend le succès
 async function zurueckziehen(id) { try { await notificationsRepository.zurueckziehen(id); } catch (e) { console.warn("[lohn] fuhrpark-abzug zurückziehen", e); } }
 
 function rechtFehler(rolle, schreibRechte) {
@@ -89,14 +89,14 @@ const _roh = {
       vorgeschlagenVon: v.vorgeschlagenVon || null, vorgeschlagenAm: v.vorgeschlagenAm || null };
     await sSet(LOHNABZUG_FUHRPARK_KEY, { ...S, entscheidungen: [...S.entscheidungen, d] });
     await zurueckziehen("fp-lohnabzug:" + v.id);
-    await melde({ an: "ma:" + v.maId, typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug-ma:" + v.id,
+    const g1 = await melde({ an: "ma:" + v.maId, typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug-ma:" + v.id,
       titel: `${ABZUG_ARTEN[v.art] || "Abzug"}: vom Lohn abgezogen`,
       text: `${euro(d.betrag)} — ${d.grund}, Lohn ${d.monat}.`, dateiId: d.dateiId, ziel: { tab: "antr" } });
-    await melde({ an: "dispo:fuhrpark", typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
+    const g2 = await melde({ an: "dispo:fuhrpark", typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
       titel: "Lohnabzug bestätigt", text: `${d.maName || d.maId}: ${euro(d.betrag)} — Lohn ${d.monat}.`, ziel: { view: "fzereignis" } });
     await logEreignis({ domaene: "lohn", aktion: "fuhrpark_lohnabzug_bestaetigt", ref: v.id, vorher: "vorgeschlagen", nachher: "bestaetigt",
-      details: { art: v.art, mitarbeiter: d.maName || d.maId, betrag: euro(d.betrag), monat: d.monat, verschobenVon: d.verschobenVon || null, grund: d.grund, wer: bearbeiter || null } });
-    return d;
+      details: glockeDetails({ art: v.art, mitarbeiter: d.maName || d.maId, betrag: euro(d.betrag), monat: d.monat, verschobenVon: d.verschobenVon || null, grund: d.grund, wer: bearbeiter || null }, [g1, g2]) });
+    return mitGlocke(d, [g1, g2]);
   },
 
   /** LE LOHN REFUSE : rien n'est retenu ; le motif est exigé, le salarié et le
@@ -113,13 +113,13 @@ const _roh = {
       entschiedenVon: bearbeiter || null, entschiedenAm: jetzt };
     await sSet(LOHNABZUG_FUHRPARK_KEY, { ...S, entscheidungen: [...S.entscheidungen, d] });
     await zurueckziehen("fp-lohnabzug:" + v.id);
-    await melde({ an: "ma:" + v.maId, typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-ma:" + v.id,
+    const g1 = await melde({ an: "ma:" + v.maId, typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-ma:" + v.id,
       titel: "Kein Abzug vom Lohn", text: `${euro(d.betrag)} — ${d.grund}: wird nicht abgezogen (${d.abgelehntGrund}).`, ziel: { tab: "antr" } });
-    await melde({ an: "dispo:fuhrpark", typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
+    const g2 = await melde({ an: "dispo:fuhrpark", typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
       titel: "Lohnabzug abgelehnt", text: `${d.maName || d.maId}: ${euro(d.betrag)} — ${d.abgelehntGrund}.`, ziel: { view: "fzereignis" } });
     await logEreignis({ domaene: "lohn", aktion: "fuhrpark_lohnabzug_abgelehnt", ref: v.id, vorher: "vorgeschlagen", nachher: "abgelehnt", grund: d.abgelehntGrund,
-      details: { art: v.art, mitarbeiter: d.maName || d.maId, betrag: euro(d.betrag), wer: bearbeiter || null } });
-    return d;
+      details: glockeDetails({ art: v.art, mitarbeiter: d.maName || d.maId, betrag: euro(d.betrag), wer: bearbeiter || null }, [g1, g2]) });
+    return mitGlocke(d, [g1, g2]);
   },
 };
 

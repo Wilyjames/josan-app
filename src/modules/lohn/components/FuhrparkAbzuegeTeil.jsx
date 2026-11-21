@@ -20,7 +20,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { bussgeldAbzugAn, ABZUG_ARTEN } from "../../fuhrpark/bussgeld.js";
-import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";
+import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js"; import { glockeHinweis } from "../abzugGlocke.js";   // n°238 : la cloche perdue se dit (clé AUS)
 
 const Q = ["lohn", "fuhrpark_abzug"];
 
@@ -40,7 +40,7 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
     if (!ja) return;
     setBusy(true);
     try { const r = await fuhrparkAbzugRepository.bestaetigen({ id: v.id, monat: monat || v.monat, ...recht });
-      toast && toast("✓ " + tt("Abgezogen") + ` · ${euro(r.betrag)} · ${r.monat}`); await neu();
+      toast && toast("✓ " + tt("Abgezogen") + ` · ${euro(r.betrag)} · ${r.monat}` + glockeHinweis(r)); await neu();
     } catch (e) { toast && toast(tt(e && e.message ? e.message : "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
@@ -49,8 +49,8 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Ablehnen") });
     if (!r || !r.ok || !clean(r.text)) return;
     setBusy(true);
-    try { await fuhrparkAbzugRepository.ablehnen({ id: v.id, grund: clean(r.text), ...recht });
-      toast && toast(tt("Abgelehnt — es wird nichts abgezogen")); await neu();
+    try { const g = await fuhrparkAbzugRepository.ablehnen({ id: v.id, grund: clean(r.text), ...recht });
+      toast && toast(tt("Abgelehnt — es wird nichts abgezogen") + glockeHinweis(g)); await neu();
     } catch (e) { toast && toast(tt(e && e.message ? e.message : "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
