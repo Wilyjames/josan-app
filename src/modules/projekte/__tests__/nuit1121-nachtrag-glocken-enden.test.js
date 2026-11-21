@@ -6,7 +6,7 @@
 // (« Nachtrag … genehmigt ») et n'en retirait AUCUNE : la GF gardait « eingereicht » après
 // avoir tranché, le LN-Management gardait « abrechenbar » après la facture — et après un
 // Storno, il lisait encore qu'un Nachtrag annulé était à facturer. DONNÉES INVENTÉES.
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { NACHTRAG_STORNO_SCHALTER } from "../nachtrag.js";
@@ -14,7 +14,7 @@ import { projekteRepository, NACHTRAG_EINGEREICHT_EMPFAENGER, NACHTRAG_ABRECHENB
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
 beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; _resetDemo(); _readFromFuerBank({}); });
-afterEach(() => { _readFromFuerBank({}); setDemo(false); });
+afterEach(() => { vi.restoreAllMocks(); _readFromFuerBank({}); setDemo(false); });
 const ruhe = () => new Promise((r) => setTimeout(r, 20));
 const glocken = async (drole) => { await ruhe(); return (await notificationsRepository.list({ art: "dispo", drole })).map((n) => String(n.id)).filter((id) => id.startsWith("nt-")); };
 const eingereicht = async () => {
@@ -66,5 +66,28 @@ describe("NUIT-1121 · les cloches d'un Nachtrag s'éteignent avec leur fait", (
     const b = await eingereicht();
     await projekteRepository.nachtragStatus(a, "genehmigt", "GF Banc", "ok", { istGf: true });
     for (const d of NACHTRAG_EINGEREICHT_EMPFAENGER) expect(await glocken(d)).toContain(`nt-ein:${d}:${b}`);
+  });
+  it("⑧ HORS LIGNE : le pas rend la main sans attendre ni le retrait ni la pose des cloches", async () => {
+    const id = await eingereicht(); await ruhe();
+    let frei = null; const haengt = () => new Promise((r) => { frei = r; });   // le réseau ne répond pas (libéré en fin de cas : la file est commune au module)
+    const weg = vi.spyOn(notificationsRepository, "zurueckziehenAlle").mockImplementation(haengt);
+    const los = vi.spyOn(notificationsRepository, "sendeAlle").mockImplementation(async () => null);
+    const fertig = await Promise.race([
+      projekteRepository.nachtragStatus(id, "genehmigt", "GF Banc", "ok", { istGf: true }).then((n) => n.status),
+      new Promise((r) => setTimeout(() => r("ATTEND"), 300)),
+    ]);
+    expect(fertig).toBe("genehmigt");
+    expect(weg).toHaveBeenCalledTimes(1);
+    expect(los).toHaveBeenCalledTimes(1);   // la pose part aussitôt, comme avant : aucun retrait n'était en vol
+    frei(); await ruhe();
+  });
+  it("⑨ ORDRE : un « eingereicht » rejoué pendant un retrait LENT n'est pas emporté", async () => {
+    const id = await eingereicht(); await ruhe();
+    const echt = notificationsRepository.zurueckziehenAlle.bind(notificationsRepository);
+    vi.spyOn(notificationsRepository, "zurueckziehenAlle").mockImplementation(async (ids) => { await new Promise((r) => setTimeout(r, 60)); return echt(ids); });
+    await projekteRepository.nachtragStatus(id, "pruefung", "Planerin Banc", "Betrag falsch");      // retrait lent, en fond
+    await projekteRepository.nachtragStatus(id, "eingereicht", "Planerin Banc", "");                // rejoué aussitôt
+    await new Promise((r) => setTimeout(r, 150));
+    for (const d of NACHTRAG_EINGEREICHT_EMPFAENGER) expect(await glocken(d)).toContain(`nt-ein:${d}:${id}`);
   });
 });
