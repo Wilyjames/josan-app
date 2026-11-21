@@ -21290,7 +21290,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  font-family:inherit;text-align:center;line-height:44px}
 /* QUI A CONTROLE, QUAND, A QUEL TITRE. Et sur un point repris, la trace de la
    reprise : decocher n'efface pas le passage, il le dit. */
-.ckl-ok-wer{display:block;font-size:var(--fs-xxs);color:${C.slate};overflow-wrap:break-word}
+.ckl-ok-wer{display:block;font-size:var(--fs-xxs);color:var(--tx-muted);overflow-wrap:break-word} /* M8 21.11 : jeton — en sombre l encre claire tombait à 2,6:1 ; clair identique */
 .ckl-ok-zurueck{color:${C.amber};font-style:italic}
 [data-theme=dark] .ckl-box-ok{background:${C.green};border-color:${C.green};color:${C.greenSoft}}
 /* ---- fin ANKER-A14 ---- */
