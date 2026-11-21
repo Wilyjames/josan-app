@@ -20,7 +20,7 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); });
 
 const quelle = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
-const ISO_IM_TEXT = /\$\{(belegung|z|nz|v)\.(von|bis|faelligAm)\b[^}]*\}/;   // une date brute interpolée (les avis du Mitarbeiter ont leur lot : uk-glocke-datum)
+const ISO_IM_TEXT = /\$\{(belegung|z|nz|v)\.(von|bis|faelligAm)( \|\| "offen")?\}/;   // une date brute interpolée (les avis du Mitarbeiter ont leur lot : uk-glocke-datum)
 
 describe("NUIT-1121 · restes de dates ISO, cloches de la Disposition", () => {
   it("① « Bett frei — Mitarbeiter entfernt » : « frei ab 20.11.2026 », séjour à venir « 07.12.2026→11.12.2026 »", async () => {
