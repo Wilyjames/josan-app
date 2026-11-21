@@ -114,7 +114,7 @@
 | 109 | doublon probable d une fiche Mitarbeiter (mesure homonymes : 1 nom, 2 fiches) | constat | données | DÉCIDÉ 5A : le propriétaire vérifie et corrige lui-même |
 | 110 | regard sur un profil Mitarbeiter à 390 px EN PROD (suite de n°33, demandé par CTRL) | — | aucun compte agent | DÉCIDÉ 12B : le propriétaire donne un compte de test (variables d environnement, nouvelle session), lecture seule |
 | 111 | questions de F3 : cibles tactiles 44 px (maison) ou 48 px (nuit) ? ; toute la Disposition lit state:projekte : voulu ? | — | les agents restent sur l option prudente | DÉCIDÉ 1A 44 px ; 2A voulu, on laisse |
-| 112 | T-12 (d avant la nuit) | — | — | → fuhrpark : banc rouge sur prod (carte prod) puis tête ou ABSORBÉ @sha ; rendu 12:30Z (g720) |
+| 112 | T-12 (d avant la nuit) | — | — | RENDU F3 : m8/nuit-t12-handbuch-titel-1121 @7e08abc873 → revue CTRL, train |
 | 113 | smart_konto 409 (d avant la nuit) | — | — | → fuhrpark : banc rouge sur prod (carte prod) puis tête ou ABSORBÉ @sha ; rendu 12:30Z (g720) |
 | 114 | vws-zeile-2 (d avant la nuit) | — | — | RENDU F3 : m8/nuit-vws-zeile-2-1121 @44ebc04d62 → revue CTRL, train |
 | 115 | teamleiter_lesen (d avant la nuit) | — | — | → fuhrpark : banc rouge sur prod (carte prod) puis tête ou ABSORBÉ @sha ; rendu 12:30Z (g720) |
@@ -411,3 +411,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 367 | [info] branche du n°97 | m8/nuit-kollision-tt-1121 @9cb2c1337e | — | voir n°97 |
 | 368 | [info] branche du n°149 | m8/nuit-rueck-maid-1121 @67acb33b60 | — | voir n°149 |
 | 369 | [info] branche du n°312 | m6/pile-b5-1121 @5a0c40f5c7 | — | voir n°312 |
+| 370 | [info] branche du n°112 | m8/nuit-t12-handbuch-titel-1121 @7e08abc873 | — | voir n°112 |
