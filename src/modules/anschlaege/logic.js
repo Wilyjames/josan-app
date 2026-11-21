@@ -11,7 +11,7 @@
 //  Testable sans React ni base.
 // ============================================================
 import { clean, slug, emLow } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay } from "../../lib/dates.js"; import { gesehenGueltig } from "./versionSigniert.js";   // n°94 : la signature-objet se juge par la version vue
 // S62 (05.09) — le libellé allemand d'un profil de bureau, et le prénom dont
 // l'écran fabrique sa clé de signature. Deux constantes pures : `roles.js` ne
 // tire que `format.js`, il n'entre donc aucune base ni aucun React ici.
@@ -233,7 +233,7 @@ export function inhaltStandVon(anschlag) {
 /** Cette signature porte-t-elle sur le texte ACTUEL ?
  *  Deux ISO se comparent comme deux chaînes (même règle que MaAnschlaege). */
 export function lesungGueltig(anschlag, wann) {
-  const stand = inhaltStandVon(anschlag);
+  const stand = inhaltStandVon(anschlag); if (wann && typeof wann === "object") return gesehenGueltig(stand, wann);   // n°94 (21.11) : signature { wann, stand } → la version, pas deux horloges
   if (!stand) return !!wann;
   if (!wann) return false;
   return String(wann) > String(stand);

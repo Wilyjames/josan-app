@@ -14,7 +14,7 @@ import {
   offeneLeser, dispoGelesenAnzahl, istGueltig, lesungGueltig, maGelesenAnzahl,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { anschlagNotif } from "../notifications/ereignisse.js"; import { glockeImHintergrund } from "./glockeHintergrund.js";   // NUIT 21.11 (n°87) : un geste n'attend pas sa cloche
+import { anschlagNotif } from "../notifications/ereignisse.js"; import { glockeImHintergrund } from "./glockeHintergrund.js"; import { gesehenerStand } from "./versionSigniert.js";   // NUIT 21.11 (n°87) : un geste n'attend pas sa cloche
 
 // ------------------------------------------------------------
 //  05.09.2026 — S62 · LA RELANCE PART À L'ADRESSE DU PORTEUR, PAS À UNE
@@ -124,7 +124,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
   // CHAQUE rendu. Une liste partielle rouvrirait le même trou au premier
   // champ ajouté — le lint le dit, et il avait raison.
   useEffect(() => {
-    ref.current = { leser, mId, mKeys, empfaengerQuellen };
+    ref.current = { leser, mId, mKeys, empfaengerQuellen, liste };   // n°94 : la liste AFFICHÉE, dont la signature porte la version
   });
 
   // BA09-G7c (11.11) : le `ref` n'est posé qu'APRÈS le premier rendu (effet) — un écran ouvert sur des données déjà en
@@ -196,7 +196,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       alsGelesen: async (id) => {
         const { mId: id2, leser: L } = ref.current;
         if (!id2) return;
-        await anschlaegeRepository.alsGelesen({ id, leserId: id2 });
+        await anschlaegeRepository.alsGelesen({ id, leserId: id2, stand: gesehenerStand(ref.current.liste, id) });
         // B-1 : signé — « Neuer Aushang » et « Lesebestätigung fehlt » de SA
         // propre adresse tombent. HYPOTHÈSE notée : chez la Dispo, la cloche
         // vise un RÔLE (dispo:<drole>) que d'autres porteurs n'ont peut-être
