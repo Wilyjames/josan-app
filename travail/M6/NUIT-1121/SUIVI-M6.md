@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 16:16 (Berlin). 407 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 16:34 (Berlin). 408 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -9,7 +9,7 @@ Mis à jour : 21/11 16:16 (Berlin). 407 sujets. Page : https://claude.ai/artifac
 | Rendu · prochain train | 54 |
 | Trains en tests (pile v8) | 3 |
 | Train styles.js | 2 |
-| Train des bancs | 8 |
+| Train des bancs | 9 |
 | À poser seul | 29 |
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 0 |
@@ -234,7 +234,7 @@ Mis à jour : 21/11 16:16 (Berlin). 407 sujets. Page : https://claude.ai/artifac
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @71e6a5a9a0 (sur 0d7d3389d3) | RENDU F3 : m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 → revue CTRL, train |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 + chaîne b6e2fc130d (banc LAUF-4 320/320). Suite COMPLÈTE : T1 M6 EXIT 0 (1132 ok / RENDU F3 : m8/nuit-p056-anker-1121 @1a6c0e4872 → revue CTRL, train / Étage 27 p056 1a6c0e4872 → tête m6/pile-v8d-1121 @08be4352e2 (b6e2 + ETAT-CIBLE.json + p056) ; e1 CTRL demandé. Étage 28 w3-pm : forme ADMISE CTRL, F3 attendu. / p056 : OUI M3 (hn6w) ; F3 : LAUF-4 ne lit pas ETAT-CIBLE (pas de régénération pour 26) ; point fixe chaîne sur v8d+27 en cours chez F3. / e1 CTRL étage 27 CONFORME (morsure p056 1/18 → 18/18). |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 + chaîne b6e2fc130d (banc LAUF-4 320/320). Suite COMPLÈTE : T1 M6 EXIT 0 (1132 ok / RENDU F3 : m8/nuit-p056-anker-1121 @1a6c0e4872 → revue CTRL, train / Étage 27 p056 1a6c0e4872 → tête m6/pile-v8d-1121 @08be4352e2 (b6e2 + ETAT-CIBLE.json + p056) ; e1 CTRL demandé. Étage 28 w3-pm : forme ADMISE CTRL, F3 attendu. / p056 : OUI M3 (hn6w) ; F3 : LAUF-4 ne lit pas ETAT-CIBLE (pas de régénération pour 26) ; point fixe chaîne sur v8d+27 en cours chez F3. / e1 CTRL étage 27 CONFORME (morsure p056 1/18 → 18/18). / Point fixe LAUF-4 sur v8d+27 : horodatages seuls (F3 fag8) → pas de régénération. Passe json T1 : 6 sautés nommés (av-03-05.rouge, av-08.rouge, v3f-client, v3f-eigen, v5f-server, v6f-client) ; seul rouge = phasec f1 ⑥ double clic (connu, vert seul en v7). |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | OUTIL PROUVÉ (CTRL 14:4xZ) : témoin prod DIFFÉRENT. Protocole G3 par clé : 1. cmp prod lecture seule carte du moment --apres-an <clé> (+ --abzuege si retenue) ; 2. OUI M3 ; 3. carte + GO CTRL ; 4. UPDATE + +5. Aucun G3 Büro avant réponse M3 (Büro 0 prod / 2 staging). NOTE M6 : les clés G3 de n°17, n°114, n°237 n'ont leur code qu'APRÈS la pose v8c → leurs G3 suivent la pose v8c. CTRL : cmp de chaque G3 APRÈS la pose v8c, sur le sha v8c posé, carte du moment ; ni sur 910f ni avant le +5. |
 
@@ -253,7 +253,7 @@ Mis à jour : 21/11 16:16 (Berlin). 407 sujets. Page : https://claude.ai/artifac
 | 225 | [constat] css-m-schicht-kacheln à 1280 px : SAP-Nr. coupé (75 px pour 101,5 px), pas de remède propre à 3 tuiles (b756) | — | RENDU F3 : m8/nuit-css-mx-nums-1121 @fbb3aa1f83 (remplace le complément f3c4dbbee5 en prod) → revue CTRL, train styles ; rejeu F3 e323914b12 3/9 → 9/9 (xtmc) |
 | 310 | [lot] css-d-206-nummer : numéro de tuile coupé (SAP-Nr., Share-ID à 1280) lisible par son title ; mise en page inchangée (OUI M3 xcf4) | m8/nuit-css-d-206-nummer-1121 @1df28241ea | RENDU F3 ; train styles (après HN6+7) |
 
-## Train des bancs (8)
+## Train des bancs (9)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -265,6 +265,7 @@ Mis à jour : 21/11 16:16 (Berlin). 407 sujets. Page : https://claude.ai/artifac
 | 304 | [lot] R5 (ancien P1 n°29) : bancs qcm-los-b2 rejoués sur la prod — ABSORBÉ derrière les clés de prod (bancs seuls) | m8/nuit-r05-qcm-los-b2-1121 @9f74fc5a75 | train des bancs |
 | 307 | [lot] R11 (ancien n°28) : banc qcm-los-a1 rejoué sur la prod — K0304.11b et A4 ABSORBÉS, A7 tranché à l'inverse (banc seul) | m8/nuit-r11-qcm-los-a1-1121 @1fd7551e11 (R11 REFUSÉ) | train des bancs |
 | 309 | [lot] R4 (ancien n°33) : banc de la prod rétabli tel quel, porte déjà G1 sous lohn:nachweis_eigene_zeilen_1114, 6/6 → ABSORBÉ (banc seul) | m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac | train des bancs |
+| 408 | [lot] uk-03 : borne 120000 sur le test « constat » de uk-miroir-glocken-perf (banc seul, hors train ; policy déjà corrigée par 20261111421100, APPLIQUÉE en prod — lu 15:33:57Z) | m8/nuit-uk03-borne-1121 (à venir, projektierung) | GO CTRL 9x2u ; lot de suite hors train |
 
 ## À poser seul (29)
 
@@ -475,7 +476,7 @@ Mis à jour : 21/11 16:16 (Berlin). 407 sujets. Page : https://claude.ai/artifac
 | 399 | [info] branche du n°70 | m8/nuit-r70-kasten-fluss-1121 @0d918acb67 | voir n°70 |
 | 400 | [info] branche du n°312 | m8/nuit-pile-v8c-chaine-1121 @b6e2fc130d | voir n°312 |
 | 403 | [info] branche du n°148 | m8/nuit-sakra-maid-v8b-1121 @e5ae68bcbc | voir n°148 |
-| 404 | [info] lot du bus « cles-g4 » (R9 avec effet des clés G4, chemins F3 R9-CHEMINS-G4.md) | — | voir n°316 |
+| 407 | [info] lot du bus « cles-g4 » (R9 avec effet des clés G4, chemins F3 R9-CHEMINS-G4.md) | — | voir n°316 |
 | 404 | [info] branche du n°312 | m6/pile-v8d-1121 @be270b2439 | voir n°312 |
 | 405 | [info] branche du n°178 | m8/nuit-schaden-handfahrt-1121 @1e7853286e | voir n°178 |
 | 406 | [info] branche du n°312 | m8/nuit-p056-anker-1121 @1a6c0e4872 | voir n°312 |
