@@ -5,8 +5,8 @@ Mis à jour : 21/11 11:23 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | état | nombre |
 |---|---|
 | En prod | 116 |
-| Décidé · lot à faire | 64 |
-| Rendu · prochain train | 9 |
+| Décidé · lot à faire | 63 |
+| Rendu · prochain train | 10 |
 | Trains en tests (HN6+7 · pile des seuls) | 10 |
 | Train styles.js | 1 |
 | Train des bancs | 7 |
@@ -139,7 +139,7 @@ Mis à jour : 21/11 11:23 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (64)
+## Décidé · lot à faire (63)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -195,7 +195,6 @@ Mis à jour : 21/11 11:23 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 238 | [constat] lohn/fuhrparkAbzug.js l.37-38 attend encore ses cloches (dx1p) | — | OUI M3 ulyq 10:14Z : aucun montant changé, aucun Abzug en double (banc 2 appels → 1 Abzug), écran sous clé AUS → F3 à material/ma |
 | 240 | [constat] Befunde aufgabeVerknuepfen attend koordinationRepository.todoSpeichern (non lu) (qn8p, 3a06) | — | CONSTAT suite-D : SANS OBJET (aufgabeVerknuepfen → todoSpeichern existe, idempotent) ; à mesurer par banc : double cloche à la 1re liaison → F3 banc ; lot seulement si rouge (clé AUS statistik:befund_eine_glocke) |
 | 241 | [constat] n°194 qm-freigabe : limite « un retrait double un envoi lent » à vérifier (remède 60 s posé pour fg et n°91 seulement) (xi7s C) | — | CONSTAT suite-D : NON MESURABLE tel quel (aucun remède 60 s côté QM ; données sans effet) ; VIVANT UI : freigabeGeste sans verrou → LOT useRef « en cours » PhaseCSchirme.jsx + banc, clé AUS ui:qm_freigabe_sperre → F3 |
-| 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | CONSTAT suite-D : VIVANT 5 sites ISO à l'écran (unterkunft/repository.js:1326/1356/2234, statistik/repository.js:479/555) → LOT anzeigeTag, banc nuit1121-datum-reste étendu ; erreurs sans clé, Verlauf stocké sous clé AUS statistik:datum_klartext → F3 |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | CONSTAT ASM 09:55Z : CORRIGÉ sur 16d7e40a25 (eslint 0) ; reste en prod 046-7-hors-ligne…test.js:2 (/* global Buffer */) → LOT 1 ligne (import node:buffer), joint au lot eslint n°163 → F3 |
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | TRANCHÉ M6 10:00Z : les 4 phrases passent au VOUVOIEMENT (« Sie »), comme le reste de l'app ; lot demandé à F3 (textes seuls, sans clé) ; M3 relit |
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | CONSTAT Projektierung : FAIT pour QM/Statistiker/FG — 0 contraste neuf <4,5 ; LOT css-d-cibles-linkbtn (zone ~24×24 des .linkbtn icône) → F3 ; facultatif « Quelle » 4,40 ; À FINIR : 3e niveau Unterkunft/Fuhrpark + impression → Projektierung continue |
@@ -208,7 +207,7 @@ Mis à jour : 21/11 11:23 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (9)
+## Rendu · prochain train (10)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -221,6 +220,7 @@ Mis à jour : 21/11 11:23 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | RENDU F3 : m8/nuit-ist-durchfuehrung-schreiben-1121 @17a0fb4c35 (3 défauts R9 sous lohn:ist_durchfuehrung_schreiben_1118 AUS, repris à l'identique de e0e5a5cf2b) ; TEMPS → OUI M3 sur la tête ; revue CTRL ; train des seuls |
 | 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | m8/nuit-buero-fehlertext-1121 @2aea02ab51 | RENDU (jq6f) ; texte seul, sans clé ; train suivant |
 | 223 | [lot] css-sombre-ln-rechnung : « Einsatzzeitraum lt. Rechnung » lisible en sombre (RechnungAbgleich.jsx l.311) | m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 | RENDU (css-mobile rvdp) ; train suivant |
+| 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | RENDU F3 : m8/nuit-datum-iso-reste-1121 @0ce8b39cce → revue CTRL, train |
 
 ## Trains en tests (HN6+7 · pile des seuls) (10)
 
