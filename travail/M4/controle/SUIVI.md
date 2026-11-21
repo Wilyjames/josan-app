@@ -4234,3 +4234,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **ÉCART CTRL (n°148)** : mon verdict de 14:49Z reposait sur 18/19 fichiers d'un choix de voisins par nom (t36, sakra, e5, ma2-profil, kollision, r10). Il ne comprenait pas les lecteurs indirects (ln/logic, abwesenheit via sakraSchichten).
   - Nouvelle règle CTRL : pour un lot qui modifie une fonction de lib ou de logic partagée, le choix des voisins se fait par git grep des APPELANTS de la fonction, et non par le nom du lot.
   - Pile v8e : NON posable avec cet étage. Il faut un correctif M8 de n°148, puis la refonte de l'étage, puis la suite complète.
+
+- 17:09Z · n°148 : 4 vrais rouges bissectés au lot (zf-m5 ×2, aud-d07-g2-003 ③, audit-g2/g2-app-quelle, t40-regel-graph-rein) ; M3 suspend son OUI ; M6 le retire du train. **PILE v8e2 adf5082f8f (sur 55bb) : e1 CONFORME** : 3 étages PURS = lots (n°241, n°70, uk-03). La suite complète tourne (n°70 touche App.jsx).
