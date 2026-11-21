@@ -4089,3 +4089,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Diff lu : seule l'ancre de fin du bloc del change (suffixe lohnAbrechnungGlockeAus(…), celui de 9b07c78f48), plus 2 stubs pour exécuter le bloc. Aucune assertion n'est touchée ; 056-3 (lecture fraîche) reste exigé.
   - Fusion PURE, étage = lot (57885c48). git diff --stat b6e2..08be : ETAT-CIBLE.json et p056 seuls.
   - **Morsure CTRL p056** : 1/18 rouge sur 8c8661879a, 18/18 sur 1a6c et sur 08be.
+
+- 15:23Z · **uk-03 (F3 pz49), choix de la BORNE : GO CTRL**, lot de suite hors train, banc seul.
+  - Le diagnostic tient : 6 lectures × ≈3,2 s ≈ 19 s, contre une borne par défaut de 20 s. Les 2 voisins portent déjà 120000 avec la même justification.
+  - Le banc construit exprès le monde SANS 421100, la correction de policy déjà livrée, dont le vert est spiegel-lesen-einmal-perf.
+  - Conditions :
+    - parent 910f, le fichier uk-miroir-glocken-perf seul ; seule change la borne 120000 du test l.53 ; aucune assertion touchée ;
+    - avant tout, M6 confirme EN LECTURE que 20261111421100 est appliquée en prod ; sinon, c'est un autre lot.
+- 15:23Z · Décisions M3 sur les R9 G4 (bmxy) notées. Ordre : qualifiziert → erinnern → entfernen → chat_zuruecknehmen.
+  - erinnern : « Alle » seulement si la liste staging ne contient que des personnes de test ; sinon, une seule personne.
+  - entfernen hors ligne : OUI au staging, le fichier orphelin noté par son chemin, pas de DELETE.
+  - chat_zuruecknehmen : une demande Kraftstoff de test au montant minimal, « TEST R9 ».
+  - Point fixe LAUF-4 sur v8d+27 : 0 porte, horodatages seuls, pas de régénération.
