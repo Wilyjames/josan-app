@@ -62,16 +62,24 @@ describe("NUIT 21.11 · n°148 — deux homonymes = deux personnes (clé an)", (
     expect(sakraBinIch(sak, { eins: all, block: 1, tag: 1 }, NAME, "m2")).toBe(true);
     expect(sakraBinIch(null, { eins: all, block: 0, tag: 0 }, NAME, "m1")).toBe(false);
   });
+  it("l'équipe du Sakra m2 (Anwesenheit) garde son collègue homonyme m1", async () => {
+    _readFromFuerBank({ [KLE]: "an" });
+    const { istIchZelle } = await lade();
+    const all = weekEinsaetze(welt().weeks[0]);
+    const team = all.filter((x) => x.block === 1 && x.tag === 1 && !istIchZelle(x, NAME, "m2"));
+    expect(team.map((x) => x.maId)).toEqual(["m1"]);
+  });
   it("lnZiel mène au Kasten de l'entrée (déjà celle de la personne), pas au premier homonyme du jour", () => {
     _readFromFuerBank({ [KLE]: "an" });
     const w = welt();
     const f = lnOffenFuerMa({ data: w, name: NAME, maId: "m1", heute: HEUTE })[0];
     expect(lnZiel(w.weeks, f, NAME, "m1")).toEqual({ wi: 0, block: 0, tag: 0 });
   });
-  it("les écrans passent par le juge maId : MaPlan (2), Plan (2), et App passe maId au compteur « LN fehlt »", () => {
+  it("les écrans passent par le juge maId : MaPlan (4 : sakraHeute, « Du bist Sakra », gestes du jour, darfLn), Plan (3) + l'équipe du Sakra dans les deux, et App passe maId au compteur « LN fehlt »", () => {
     const ma = lies("src/modules/ma/MaPlan.jsx"), pl = lies("src/modules/maDesign2/plan/Plan.jsx"), app = lies("src/legacy/App.jsx");
-    expect((ma.match(/sakraBinIch\(sak,/g) || []).length).toBe(2);
-    expect((pl.match(/sakraBinIch\(sak,/g) || []).length).toBe(2);
+    expect((ma.match(/sakraBinIch\(sak,/g) || []).length).toBe(4);
+    expect((pl.match(/sakraBinIch\(sak,/g) || []).length).toBe(3);   // lnZeile, « Sakra: <Name> », binSakra
+    expect((ma.match(/istIchZelle\(x,/g) || []).length).toBe(1); expect((pl.match(/istIchZelle\(x,/g) || []).length).toBe(1);   // l'équipe du Sakra (Anwesenheit)
     expect(ma).not.toMatch(/gleicherName\(sak\.name,\s*name\)/);
     expect(pl).not.toMatch(/gleicherName\(sak\.name,\s*name\)/);
     expect((app.match(/useMaLnOffen\(\{data,name,antraege,maId:me&&me\.id\}\)/g) || []).length).toBe(2);
