@@ -14919,21 +14919,21 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .dup-tag.an.belegt{border-color:${C.bordeaux}}
 .dup-tag-wahl{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;cursor:pointer}
 .dup-tag-wahl>input{width:20px;height:20px;accent-color:${C.prim}}
-.dup-tag-stand{font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
+.dup-tag-stand{font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word} /* M8 21.11 : jeton — en sombre l'encre claire restait à 2,4–2,8:1 ; clair identique */
 .dup-modus{display:flex;flex-wrap:wrap;gap:6px}
 .dup-frage{margin:0;color:${C.bordeaux};font-weight:800;font-size:var(--fs-sm)}
 .dup-tag.aus{opacity:.55}
 .ueb-gruppe{border:1px solid ${C.line};border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;gap:2px}
 .ueb-gruppe-kopf{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
 .ueb-gruppe-kopf>input,.ueb-posten>input{width:20px;height:20px;flex:none;accent-color:${C.prim}}
-.ueb-zahl{margin-left:auto;font-size:var(--fs-sm);color:${C.slate}}
+.ueb-zahl{margin-left:auto;font-size:var(--fs-sm);color:var(--tx-muted)} /* M8 21.11 : jeton, comme l. 14922 */
 .ueb-posten{display:flex;align-items:center;gap:8px;min-height:44px;padding:2px 4px;border-radius:8px;cursor:pointer}
 .ueb-posten.an{background:${C.skyPale}}
 .ueb-text{display:flex;flex-direction:column;min-width:0;flex:1}
 .ueb-label{font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.ueb-wert{font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
-.ueb-frisch{font-size:var(--fs-xs,11px);font-weight:800;color:${C.prim};border:1px solid ${C.primSoft};border-radius:999px;padding:0 6px}
-.ueb-stand{flex:none;font-size:var(--fs-sm);color:${C.green};white-space:nowrap}
+.ueb-wert{font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word} /* M8 21.11 : jeton, comme l. 14922 */
+.ueb-frisch{font-size:var(--fs-xs,11px);font-weight:800;color:${C.prim};border:1px solid ${C.primSoft};border-radius:999px;padding:0 6px}html:not([data-theme=dark]) .ueb-frisch{color:var(--tx-gold)}/* M8 21.11 : clair : l'or passait à 2,4:1 sur blanc ; sombre inchangé */
+.ueb-stand{flex:none;font-size:var(--fs-sm);color:var(--st-ok);white-space:nowrap} /* M8 21.11 : jeton — le vert du clair restait à 2,5:1 en sombre ; clair identique */
 .ueb-stand.ab{color:${C.bordeaux};font-weight:700}
 .k2-tag-ueb.frisch{border-color:${C.prim};color:${C.prim};font-weight:800}
 .k2-tag-ueb:disabled{opacity:.5;cursor:not-allowed}
