@@ -36,3 +36,7 @@ export async function _ukGlockenRuhe() {
   let p;
   do { p = glockenReihe; await p; } while (p !== glockenReihe);
 }
+
+// suite n°15 → n°212 (M8 nuit 21.11) : sous glocke:retrait_attend_envoi_1121 (AUS), le retrait d'un id attend l'envoi encore en route du même id (src/lib/glockeUnterwegs.js) — une seule mémoire pour la file unique du module.
+import { glockenUnterwegs } from "../../lib/glockeUnterwegs.js";
+export const { unterwegsMerken, nachUnterwegs, nachlaufZurueckziehen } = glockenUnterwegs("[unterkunft]");
