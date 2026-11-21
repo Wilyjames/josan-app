@@ -59,6 +59,7 @@
 | 54 | fz-qr-uebernahme-glocke | (à venir) | MIGRATION 20261121030000 + client | coder (a) ; SEUL ; pose après revue CTRL |
 | 55 | lnw-erinnern | m8/nuit-lnw-erinnern-1121 @2e45077f1d (arbre 18770bd61719 ; sur n°28) | app (ln, JSX 2+/2−), clé ln:erinnern_nur_offen_1121 AUS | LAUF 4 à 0 ; train N2 après n°28 |
 | 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @5c6a660abb (complément clé + PGlite à venir) | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS | train N2 |
+| 57 | css-d-kraftstoff-datum | m8/nuit-css-d-kraftstoff-datum-1121 @224c897f9a (arbre 327b59f84694) | styles.js 2+/2− (l.2787, 3064) | portes 0 ; train styles.js |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
