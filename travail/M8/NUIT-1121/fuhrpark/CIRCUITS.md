@@ -46,3 +46,5 @@ Jours UTC / Berlin (relève 2) : dans fuhrpark, kraftstoff, fahrgemeinschaft, ge
 Lots ÉCRITS par la relève 3 : n°84 fg-glocke-wieder @60de6ea1c8 (fg-empfang + fg-ausfall) et ks-glocke-wieder @453ce5526b (ks-pruefung-revision + ks-tankbeleg-zurueck, EMPILÉ sur dbe2bae231) — bancs KV + PGlite tables rouges → verts, un champ de plus, aucune ligne déplacée.
 
 Balayage de nuit de la 1re session (horloge figée 23:30Z) : fuhrpark, geraet, pwa, kraftstoff, fahrgemeinschaft : verts.
+
+n°190 (TEXTE FIGÉ M3 rh4a point 2) — Tank « Beleg verloren » → avertissement « Achtung: Abzug vom Lohn » (case obligatoire, bouton actif case cochée, Abbrechen) sous clé neuve AUS kraftstoff:beleg_verlust_warnung_1121 : ÉCRIT, m8/nuit-beleg-verlust-warnung-1121 @4416f9d09e sur N2 2fa30c8c64 (rouge 0abceefdfd). Aucune écriture lohn nouvelle.
