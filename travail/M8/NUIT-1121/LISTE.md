@@ -265,6 +265,14 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - REFUS dit à M6 : R9 sur staging par mes agents (interdit direct du propriétaire, aucun compte de test). Question posée au propriétaire.
 - LIGNES PRISES de plus : App.jsx 409, 16070, 19886, 19888, 19890 ; ma-app.js l.1388 ; qmFreigabe.js l.133, 135 ; statistik/befunde.js l.69, 71 ; unterkunft/repository.js (13 lignes, n°158) ; zeitbefund/repository.js (4 lignes) ; fuhrpark/abzugTuer.js ; RechnungAbgleich.jsx l.311 ; supabase.js l.60 réservée au n°202 ; lib/storage.js l.824 et lib/kvEigen.js l.170 réservées au n°203.
 
+## ÉTAT 10:34Z (F3)
+- PROD : 726322de76 (HN5) ; clés G1, G2a, G2b posées. HN6+7 m8/nuit-hotfix-n67-1121 @3314e4cae4 : tout vert chez F3 (chaîne 0, BANC 514/514, MODULES 876/876) ; suite M6 + CTRL CONFORME (composition) ; pose à venir.
+- Pile des seuls v2 (M6) cd7b2b8cd9 : homonym → vw17 → n°190 ; demander 452b95db2c (vrai rouge « kein px »).
+- Anciens P1 : 27/31 absorbés (R1 R2 R3 R4 R5 R6 R8 R9 R12 n°34 + 16 de la 1re mesure ; R11 refusé A7), restent R7 (lnw) et R10 (fuhrpark).
+- G4 proposé : 8 clés de la nuit en prod mais éteintes (G4-PREUVES 632/632).
+- ~35 lots en cours chez 10 agents (PLAN.tsv, LOTS-OUI-CODER.md) ; rejoués conformes : 139, 140, 151, 184, 190, 242.
+- Synchro toutes les 10 min (ordre propriétaire onsc).
+
 ## ÉTAT 09:40Z (F3)
 - **HN5 726322de76 EN PROD** 09:34:32Z → 09:37:52Z (prod sert index-DEtoqbm8.js, SUIVI CTRL). Référence de mes contrôles : prod = 726322de76.
 - controle-prod (carte 0910Z) : 164 branches · **96 en prod** · 6 exceptées · 62 hors prod · **0 OUBLIÉE**. controle-file FILE.md : PLAN À JOUR.
@@ -297,13 +305,18 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 
 <!-- TABLE-BRANCHES-DEBUT (générée par controle/liste-table-m8.sh, ne pas éditer à la main) -->
 
-### Table des branches hors prod — prod = 726322de76 · 2026-11-21T09:40:04Z
+### Table des branches hors prod — prod = 726322de76 · 2026-11-21T10:31:05Z
 
 | branche | tête | genre | place |
 |---|---|---|---|
+| `m8/nuit-n34-lohnkosten-banc-1121` | @9b3cc6a9bc | bancs / docs seuls | **OUBLIÉE — dans aucune tête** |
+| `m8/nuit-pose-beleg-verlust-1121` | @23437c7f83 | app, 4 fichiers | **OUBLIÉE — dans aucune tête** |
+| `m8/nuit-antrag-zurueckziehen-1121` | @340ea42cd5 | app, 2 fichiers | LOT n |
 | `m8/nuit-antwort-glocke-1121` | @9076fd5829 | app, 2 fichiers | PILE SEULS M6 a946  |
 | `m8/nuit-anwesen-1-1121` | @e8ba9b34de | app, 6 fichiers | PILE SEULS M6 d7pk  |
+| `m8/nuit-befund-eine-glocke-1121` | @4385ec33b2 | bancs / docs seuls | LOT n |
 | `m8/nuit-befund-glocke-ziel-1121` | @1d146ed0ce | app, 2 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
+| `m8/nuit-beleg-verlust-warnung-1121` | @452b95db2c | app, 2 fichiers | LOT n |
 | `m8/nuit-buero-fehlertext-1121` | @2aea02ab51 | app, 2 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-chat-ruecknahme-tabellen-pglite-1121` | @7f138af87c | bancs / docs seuls | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-checkin-korrektur-glocke-1121` | @47c5f81b95 | app, 2 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
@@ -311,16 +324,20 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 | `m8/nuit-conf2-1-1121` | @16cf0618bd | app, 5 fichiers | PILE SEULS M6 a946  |
 | `m8/nuit-conf2-1b-1121` | @bc94fc0be0 | app, 9 fichiers | PILE SEULS M6 bvp7  |
 | `m8/nuit-conf2-3-1121` | @579114fa06 | app, 8 fichiers | PILE SEULS M6 bvp7  |
+| `m8/nuit-css-d-206-nummer-1121` | @4d7ca9d6d1 | app, 28 fichiers | LOT n |
 | `m8/nuit-css-d-akte-probe-hover-1121` | @b8e97594bd | app, 1 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-css-d-ckl-wer-1121` | @9551629c70 | app, 1 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-css-d-lohn-kontrast-1121` | @e0677115b1 | app, 1 fichiers | PILE SEULS M6 bvp7  |
 | `m8/nuit-css-d-lohn-monat-survol-1121` | @a91c332ce5 | app, 1 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-css-d-survol-1121` | @ed7175eb3f | app, 1 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-css-sombre-ln-rechnung-1121` | @9c4c7bee03 | app, 1 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
+| `m8/nuit-datum-iso-reste-1121` | @0ce8b39cce | app, 2 fichiers | LOT n |
 | `m8/nuit-dc-protokoll-widerrufen-1121` | @7227a6be43 | app, 1 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-dispofaden-gelesen-tabellen-pglite-1121` | @611a0da58d | bancs / docs seuls | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
+| `m8/nuit-druck-hell-1121` | @f85ab18528 | app, 28 fichiers | LOT n |
 | `m8/nuit-durch-1-1121` | @e195a4b21d | app, 8 fichiers | PILE SEULS M6 bvp7  |
 | `m8/nuit-e18-01-garde-geber-1121` | @6e89d0ae23 | app, 1 fichiers | PILE SEULS M6 d7pk  |
+| `m8/nuit-eslint-reste-1121` | @c556d5f3e3 | app, 3 fichiers | LOT n |
 | `m8/nuit-fg-fahrer-abgeloest-glocke-1121` | @c65b5babd3 | app, 1 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-fuelreq-portes-mesure-1121` | @0307ae6ee0 | bancs / docs seuls | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-fz-abzug-glocke-1121` | @4fbd3d36d5 | app, 1 fichiers | PILE SEULS M6 bvp7  |
@@ -328,8 +345,11 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 | `m8/nuit-gehalten-glocke-erledigt-1121` | @c6094b13ae | app, 11 fichiers | PILE SEULS M6 bvp7  |
 | `m8/nuit-gehalten-verlauf-1121` | @b369bca85c | app, 12 fichiers | PILE SEULS M6 bvp7  |
 | `m8/nuit-gehalten-woche-glocke-1121` | @a644c0640b | app, 12 fichiers | PILE SEULS M6 d7pk  |
+| `m8/nuit-homonym-rest-1121` | @a6a43ffa3a | app, 12 fichiers | LOT n |
 | `m8/nuit-hotfix-n6-1121` | @e88a0cad63 | app, 23 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
-| `m8/nuit-hotfix-n67-1121` | @b62be1f409 | app, 27 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
+| `m8/nuit-hotfix-n67-1121` | @3314e4cae4 | app, 27 fichiers | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
+| `m8/nuit-ist-abweichung-glocke-1121` | @40f4d2765c | app, 2 fichiers | LOT n |
+| `m8/nuit-ist-durchfuehrung-schreiben-1121` | @17a0fb4c35 | app, 2 fichiers | LOT n |
 | `m8/nuit-kollision-gehalten-1121` | @b9467df000 | app, 3 fichiers | PILE SEULS M6 a946  |
 | `m8/nuit-kollision-gehalten-woche-1121` | @621393fd8e | app, 10 fichiers | PILE SEULS M6 a946  |
 | `m8/nuit-kollision-glocke-1121` | @7d9a848430 | app, 9 fichiers | PILE SEULS M6 a946  |
@@ -346,9 +366,12 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 | `m8/nuit-personal-lesefehler-mesure-1121` | @16d7e40a25 | bancs / docs seuls | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-pose-conf2-1b-1121` | @d7fd95c631 | app, 9 fichiers | TÊTE DE POSE CONF2-1(b) (FILE n |
 | `m8/nuit-pose-homonym-1121` | @79757d4384 | app, 4 fichiers | TÊTE DE POSE n |
-| `m8/nuit-pose-vw17-1121` | @2f73e4667a | app, 2 fichiers | TÊTE DE POSE n |
+| `m8/nuit-pose-vw17-1121` | @1653a228ba | app, 2 fichiers | TÊTE DE POSE n |
 | `m8/nuit-pruefung-glocke-tabellen-pglite-1121` | @5f8d187f64 | bancs / docs seuls | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-qr-uebernahme-glocke-1121` | @f373461435 | app, 2 fichiers | PILE SEULS M6 a946  |
+| `m8/nuit-r04-r34-lohn-g1-1121` | @64c5315eac | bancs / docs seuls | ANCIENS R4 (réécriture OUI M3 ji33, pose une à une R1→R12) |
+| `m8/nuit-r05-qcm-los-b2-1121` | @9f74fc5a75 | bancs / docs seuls | ANCIENS R5 (réécriture OUI M3 ji33, pose une à une R1→R12) |
+| `m8/nuit-r11-qcm-los-a1-1121` | @1fd7551e11 | bancs / docs seuls | ANCIENS R11 (réécriture OUI M3 ji33, pose une à une R1→R12) |
 | `m8/nuit-rueckgabe-pruefung-tabellen-pglite-1121` | @18db2ca57e | bancs / docs seuls | HN6+7 (UNE tête, OUI M3 p7eb + M6 yk6b, sur HN5 726322de76, sans 43fd773060) |
 | `m8/nuit-sakra-anwesen-mesure-1121` | @ba967cd769 | app, 5 fichiers | PILE SEULS M6 d7pk  |
 | `m8/nuit-schaden-fg-fahrer-1121` | @0cc6512497 | app, 2 fichiers | PILE SEULS M6 a946  |
