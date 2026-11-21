@@ -68,9 +68,9 @@ export default function TransaktionsChat({
 
   // Le point rouge : un message de l'autre camp PLUS RECENT que la derniere
   // lecture. Sans marque de lecture, le fil se comporte comme avant.
-  const neu = faden.filter((c) => c.von !== von && !(knopf && c.zurueckgenommen)
+  const neu = faden.filter((c) => c.von !== von
     && String(c.createdAt || "") > String(gelesenBis || ""));
-  const vomAnderen = neu.length;
+  const vomAnderen = (knopf ? neu.filter((c) => !c.zurueckgenommen) : neu).length;   // NUIT 21.11 (n°27, remède CTRL ky9m (a)) : sous la clé, un message retiré ne compte pas ; la ligne lue par S149-3 reste à l'identique
   // `offenStandard` ne vaut plus « le gestionnaire a ecrit un jour », mais
   // « il reste quelque chose de neuf a lire » : un fil deja lu ne se rouvre
   // pas tout seul a chaque montage.
