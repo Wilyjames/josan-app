@@ -8,12 +8,12 @@
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @1b19f6b458 (pas prête) | app, PAIE (M3 pz6c/aqdm) | R1-R3 + clé bestaetigung:plan_tor_1121 AUS demandés ; R4 à M3 ; SEUL |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | client + migration 20261121000100 | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
 | 6 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @e467cc4555 | app, App.jsx 2+/2− | rendu ; nouvelle tête (instant au jugement) attendue ; SEUL |
-| 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @10391eacb7 (arbre a2cb30b5c46c) | app | rendu ; banc hors ligne vitest 7/7 (gop8) ; train d'app |
+| 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @10391eacb7 (arbre a2cb30b5c46c) | app | clé chat:ruecknahme_glocke_1121 AUS exigée (CTRL 6soo) ; hors N1 |
 | 8 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | app (texte de cloches) | rendu ; train d'app |
 | 9 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | app (1 ligne, PDF) | rendu ; train d'app |
 | 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 @abcf6c72cf (arbre 77c415c071f5) | app, touche Lohn (maPlanbar) | rendu (ig69) ; revue CTRL + OUI M3 demandés ; SEUL ; clé « ein » |
 | 11 | css-m-treffpunkt | m8/nuit-css-m-treffpunkt-1121 @c9d58db8eb | CSS 1 ligne (maPlanFein.js) | rendu ; train d'app |
-| 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @ce2bd3c01a (arbre a48ea5ac7c2b) | app (projekte/repository.js 2+/2−) | rendu ; bancs hors ligne + ordre 9/9 (0svd) ; train d'app |
+| 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @ce2bd3c01a (arbre a48ea5ac7c2b) | app (projekte/repository.js 2+/2−) | clé projekte:nachtrag_glocken_1121 AUS exigée (CTRL 6soo) ; hors N1 |
 | 13 | css-d-plan-ist-gold (train App.jsx 13+14 ACCEPTÉ CTRL 04lj) | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | app, App.jsx 1+/1− l.11774 (couleur) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | app, App.jsx 1+/1− l.20167 + repository.js | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
 | 15 | DURCH-1 constat sur position périmée | m8/nuit-conf2-rouges-1121 @d3ebb8649e (banc rouge seul) | app, PAIE | décidé : APRÈS CONF2-1, SEUL, OUI M3 ; mesure anwesen/ist/psaq d'abord |
@@ -50,3 +50,5 @@ MESURE (egyd) : novembre anwesen/ist/psaq = 0 hors position.
 RÈGLE D'INTERRUPTEUR (M6, 01:13Z) : retire/cache/ferme ce que voit le travailleur, ou change une écriture → clé neuve AUS <module>:<sujet>_1121, allumée à la pose ; texte/format/contraste/re-sonner → pas de clé.
 
 TRAIN N1 proposé à CTRL (22u6, 01:19Z) : n°8, 9, 13, 14, 34, 11, 17, 33, 7, 12 (+ 21, 25 proposés 01:24Z) sur L3 c6ea954065 ; fusion d'essai propre.
+
+CTRL 6soo (01:31Z) : N1 sans n°7/12 ; n°21/25 admis ; train styles.js ACCEPTÉ (n°24, 26, 30).
