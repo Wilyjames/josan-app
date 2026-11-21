@@ -14,6 +14,8 @@ Propriétaire absent jusqu'au soir : aucune question ; je tranche et j'écris ma
 | 08:45Z | défaut matrice storage-miroir | remède dans HN7 | textes attendus seulement |
 | 08:50Z | ks-chat-zuruecknehmen 43fd773060 | EXCEPTION, retiré de HN7 | doublon du remède (b) dans HN5 |
 | 09:03Z | anciens hors prod | paie d'abord (53 puis 33 temps, P54c en tête) | ordre propriétaire 08:58Z |
+| 09:46Z | P54c | ABSORBÉ puis remplacé par d1/d2 ; q1m6 retiré | commits ancêtres de la prod |
+| 09:41Z | anciens P1 mesurés | 16 ABSORBÉ ; 12 lots neufs R1-R12 (OUI réécriture, pose une à une) | mesure F3 up9h |
 | 09:40Z | anciens 86 têtes (liste M6) | 20 ABSORBÉ, 11 REFUSÉ, 55 PLUS TARD (31 P1 à mesurer d'abord) — ANCIENS-VERDICT-M3.tsv | aucune fusion pure possible contre 2fa30c8c64 ; migrations des trains déjà en prod |
 | 09:05Z | 2e déployeur clés | aucun jusqu'au soir ; M6 garde tout ; F3 prépare les cartes | l.1555 interdit prod à F3 |
 

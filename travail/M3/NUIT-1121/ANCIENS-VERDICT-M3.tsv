@@ -87,3 +87,4 @@ n	branche@tete	verdict	priorite	mesure(present/applicable/conflit)	raison
 86	p4-korrektur-ln-leistungszeitraum@84cceb4a6f	PLUS TARD	P2	0/0/4	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 87	coord/lohn-mineurs: migration 20261107155100	ABSORBÉ	-	-	mesure F3 ym13 : effet déjà en prod via 20261113433000_ld7_lohnfreigabe_brutto_recht ; NE JAMAIS POSER (déferait la v2)
 88	coord/lohn-ouverts: migration 20261107190100	ABSORBÉ	-	-	mesure F3 ym13 : effet déjà en prod via 20261113433000_ld7_lohnfreigabe_brutto_recht ; NE JAMAIS POSER (déferait la v2)
+89	m3/t44-p1-p54c-1116@9e449f6a4c	ABSORBÉ	-	-	P54c ancêtre de la prod puis remplacé par P54 d1/d2 (58859d4b6f) : ne jamais rebâtir (F3 hliq, vérifié M3)
