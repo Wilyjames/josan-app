@@ -13,7 +13,7 @@
 //  le chiffre (Vertragsart, × 12 / 52) ou qu'il manque.
 // ============================================================
 import { useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VwsZeileEingabe from "./VwsZeileEingabe.jsx"; import { schalterAn as vwsSchalterAn } from "../../../lib/schalterKarte.js";   // n°114 vws-zeile-2 (nuit 21.11) : la saisie dans la ligne, sous lohn:vws_zeile_eingabe_1121
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -25,13 +25,13 @@ import DatevPnrUebernahme from "./DatevPnrUebernahme.jsx";
 
 const zahl = (x) => String(x).replace(".", ",");
 const datum = (iso) => (iso ? iso.split("-").reverse().join(".") : "");
-
+const obenFehlt = (maId, s, ab) => { const n = Number(String(s).replace(",", ".")); return !maId ? "Mitarbeiter wählen" : !(n > 0) || n > 168 ? (String(s).trim() === "" ? "Stunden pro Woche eintragen" : "Stunden pro Woche zwischen 0 und 168") : !ab ? "„gültig ab“ angeben" : ""; };   // hf-vws-zeile-1120 : ce qui manque à la saisie du haut (mêmes conditions que le bouton)
 export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = false, journal = null, standard }) {
   const mitarbeiter = (sd && sd.mitarbeiter) || [];
   const [maId, setMaId] = useState("");
   const [stunden, setStunden] = useState("");
   const [ab, setAb] = useState(heuteIso());
-  const heute = heuteIso();
+  const heute = heuteIso(); const vwsAn = vwsZeileAn(); const obenMa = mitarbeiter.find((m) => m.id === maId); const fehltOben = obenFehlt(maId, stunden, ab);   // n°114 : aucune lecture de plus sous AUS ne change le rendu
   const setzen = (id, tag, h) => {
     if (gesperrt) return;
     const ma = mitarbeiter.find((m) => m.id === id);
@@ -40,13 +40,13 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
     if (journal) journal("vertragsvolumen_geaendert", { mitarbeiter: ma ? ma.name : id, einheit: "h/Woche", gueltigAb: datum(tag) }, vorher ?? "", h);
   };
   const uebernehmen = () => {
-    if (!maId || !(Number(String(stunden).replace(",", ".")) > 0) || Number(String(stunden).replace(",", ".")) > 168 || !ab) return;
+    if (fehltOben) return;   // mêmes conditions qu'avant (obenFehlt)
     setzen(maId, ab, stunden);
     setStunden("");
   };
   return (
     <div data-testid="vertrags-wochenstunden">
-      {!gesperrt && (
+      {vwsAn && gesperrt && <p className="hint" data-testid="vws-nur-lesen">{tt("Nur lesen — Lohnsätze ändern darf nur, wer das Recht dazu hat.")}</p>}{!gesperrt && (
         <div className="kf-lt-akt no-print">
           <JosanWahl className="inp w-text" value={maId} onChange={(e) => setMaId(e.target.value)} aria-label={tt("Mitarbeiter")}>
             <option value="">{tt("— Mitarbeiter wählen —")}</option>
@@ -54,15 +54,15 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
           </JosanWahl>
           <label className="fns">{tt("h/Woche")}{" "}
             <ZahlFeld className="inp w-menge" punktIstDezimal
-              value={stunden} placeholder="38" aria-label={tt("Vertragliche Wochenstunden")}
+              value={stunden} placeholder={vwsAn ? (obenMa ? zahl(vertragsWochenstunden(sd, obenMa, heute, standard).stunden) : "") : "38"} aria-label={tt("Vertragliche Wochenstunden")}
               onChange={(e) => setStunden(e.target.value)} />
           </label>
           <label className="fns">{tt("gültig ab")}{" "}
             <DatumFeld className="inp w-datum" value={ab} onChange={(e) => setAb(clean(e.target.value))} />
           </label>
           <button className="btn sm" data-testid="vws-uebernehmen" onClick={uebernehmen}
-            title={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || Number(String(stunden).replace(",", ".")) > 168 || !ab ? tt("Mitarbeiter, Stunden pro Woche (bis 168) und „gültig ab“ angeben") : ""}
-            disabled={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || Number(String(stunden).replace(",", ".")) > 168 || !ab}>{tt("Übernehmen")}</button>
+            title={fehltOben ? tt("Mitarbeiter, Stunden pro Woche (bis 168) und „gültig ab“ angeben") : ""}
+            disabled={!!fehltOben}>{tt("Übernehmen")}</button>{vwsAn && fehltOben && <span className={fehltOben === "Stunden pro Woche zwischen 0 und 168" ? "wchip red" : "fns"} data-testid="vws-oben-fehlt">{tt(fehltOben === "Mitarbeiter wählen" ? "Erst einen Mitarbeiter wählen — oder direkt in seiner Zeile unten eintragen." : fehltOben)}</span>}
         </div>
       )}
       <div className="table-scroll"><table className="tbl tbl-karten loehne">
@@ -70,7 +70,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
           <th>{tt("Mitarbeiter")}</th>
           <th className="r">{tt("Heute (h/Woche)")}</th>
           <th>{tt("Quelle")}</th>
-          <th>{tt("Verlauf (gültig ab)")}</th>
+          <th>{tt("Verlauf (gültig ab)")}</th>{vwsAn && !gesperrt && <th className="no-print">{tt("Neu eintragen")}</th>}
         </tr></thead>
         <tbody>{mitarbeiter.map((m) => {
           const jetzt = vertragsWochenstunden(sd, m, heute, standard);
@@ -88,7 +88,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
                 <span key={e.ab} className="wchip">{zahl(e.stunden)} h {tt("ab")} {datum(e.ab)}
                   {!gesperrt && <button className="linkbtn no-print" title={tt("Eintrag entfernen")} aria-label={tt("Eintrag entfernen")}
                     onClick={() => setzen(m.id, e.ab, "")}>×</button>}</span>
-              )) : <span className="fns">—</span>}</td>
+              )) : <span className="fns">—</span>}</td>{vwsAn && !gesperrt && <td className="no-print" data-lbl={tt("Neu eintragen")}><VwsZeileEingabe maId={m.id} name={m.name} platzhalter={zahl(jetzt.stunden)} onSpeichern={setzen} /></td>}
             </tr>
           );
         })}</tbody>
@@ -96,4 +96,14 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
       <DatevPnrUebernahme sd={sd} setStammdaten={setStammdaten} gesperrt={gesperrt} journal={journal} />
     </div>
   );
+}
+
+// NUIT 21.11.2026 · M8.fuhrpark · n°114 vws-zeile-2 (réécriture de m6/hf-vws-zeile-1120@8b87b56c65 sur 726322de76) — la saisie
+// h/Woche + « gültig ab » + « Speichern » DANS chaque ligne (VwsZeileEingabe → le même `setzen`, aucune écriture propre),
+// le placeholder vrai, « Nur lesen » en tête quand gesperrt, ce qui manque à la saisie du haut dit en clair.
+// Clé NEUVE AUS : read_from["lohn:vws_zeile_eingabe_1121"] === "an" (fiche docs/schalter/lohn-vws-zeile-eingabe-1121.md) ;
+// AUS = le markup de la prod à l'octet (banc témoin vws-zeile-2-aus.test.jsx).
+export const VWS_ZEILE_SCHALTER = "lohn:vws_zeile_eingabe_1121";
+export function vwsZeileAn() {
+  try { return vwsSchalterAn(VWS_ZEILE_SCHALTER) === true; } catch { return false; }
 }
