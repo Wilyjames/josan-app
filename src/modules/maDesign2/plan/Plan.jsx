@@ -15,7 +15,7 @@ import { Blatt } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
 import { DAYS, DAYS_S, dayDate, dateLabel, isoDay, isoWeek, monthKey, revDate } from "../../../lib/dates.js";
-import { sakraOf, geplanteSchicht, isAbsent, buildICS } from "../../../lib/woche.js";
+import { sakraOf, geplanteSchicht, isAbsent, buildICS } from "../../../lib/woche.js"; import { sakraBinIch, istIchZelle } from "../../../lib/sakraMaId.js";   // n°148 (clé AUS)
 import { downloadText } from "../../../lib/files.js";
 import { funktionAnzeige, funktionsName, funktionsCode } from "../../../lib/funktionen.js";
 import { psaFuer, safeFuer } from "../../../lib/psa.js";
@@ -385,7 +385,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
   const bisMin = /^(\d{1,2}):(\d{2})$/.exec(String(e.bis || "")), vonMin = /^(\d{1,2}):(\d{2})$/.exec(String(e.von || ""));
   const jetzt = new Date(), jetztM = jetzt.getHours() * 60 + jetzt.getMinutes();
   const heuteVorbei = !bisMin || (vonMin && +bisMin[1] * 60 + +bisMin[2] <= +vonMin[1] * 60 + +vonMin[2]) ? !bisMin : +bisMin[1] * 60 + +bisMin[2] <= jetztM;
-  const lnZeile = !storno && !abw && (vorbei || (heute && heuteVorbei)) && geplanteSchicht(e) && (!sak || gleicherName(sak.name, name));
+  const lnZeile = !storno && !abw && (vorbei || (heute && heuteVorbei)) && geplanteSchicht(e) && (!sak || sakraBinIch(sak, { eins: all, block: e.block, tag: d }, name, k.me && k.me.id));
   const istRec = ist[e.id];
   const fz = m.fahrzeug || {};
   return (
@@ -406,7 +406,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
           <>
             <span className="mx-sc-k mx-q-kunde">
               <span className={"mx-fnc" + (m.voll ? " v" : "")}>{e.funktion}</span>
-              <span>{m.voll && m.kunde ? <>{m.kunde}{m.anr ? <>{" · "}<span className="mx-q-anr">{m.anr}</span></> : null}</> : sak && !gleicherName(sak.name, name) ? <>{tt("Sakra:")} {sak.name} <Emo z="⭐" /></> : sak ? <>{tt("du bist Sakra")} <Emo z="⭐" /></> : ""}</span>
+              <span>{m.voll && m.kunde ? <>{m.kunde}{m.anr ? <>{" · "}<span className="mx-q-anr">{m.anr}</span></> : null}</> : sak && !sakraBinIch(sak, { eins: all, block: e.block, tag: d }, name, k.me && k.me.id) ? <>{tt("Sakra:")} {sak.name} <Emo z="⭐" /></> : sak ? <>{tt("du bist Sakra")} <Emo z="⭐" /></> : ""}</span>
             </span>
             {marke && !uhrzeitMarkeGesehen(marke) && (
               <span className="mx-sc-ch uhr"><Emo z="🕒" /> {tt("Uhrzeit geändert:")}{" "}<s>{zeit(marke.alt)}</s>{" "}→ {zeit(marke.neu) || "—"} · {tt("Bestätigung bleibt gültig")}</span>
@@ -533,7 +533,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const vorbei = schichtVorbei(e, week); const imDienst = heute || (!!iso && iso < heuteIso && !vorbei);   // P008-4/P001-1 : Nachtschicht après minuit = encore en service
   const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw });
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
-  const binSakra = !!(sak && gleicherName(sak.name, name));
+  const binSakra = !!(sak && sakraBinIch(sak, { eins: all, block: e.block, tag: d }, name, me && me.id));
   const geplant = geplanteSchicht(e);
   const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null); const lnDigitalAn = useLnDigitalAn();   // P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
   useEffect(() => { if (istZiel && istRef.current && typeof istRef.current.scrollIntoView === "function") { setIstAuf(true); istRef.current.scrollIntoView({ block: "center" }); } }, [istZiel]);
@@ -551,7 +551,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const darfLn = !sak || binSakra;
   const lnZu = dd && lnMonatZu && lnMonatZu[monthKey(dd)] === true;
   const anw = anwesen[e.id];
-  const team = binSakra ? all.filter((x) => x.block === e.block && x.tag === d && !gleicherName(x.name, name)) : [];
+  const team = binSakra ? all.filter((x) => x.block === e.block && x.tag === d && !istIchZelle(x, name, me && me.id)) : [];
   const istRec = ist[e.id];
   const antwortBar = !abw && !vorbei && geplant && !bst.sperre && ["offen", "geaendert", "pendeln"].includes(bst.st);
   const tageS = dd ? `${tt(WT[dd.getDay()])}, ${p2(dd.getDate())}. ${tt(MON[dd.getMonth()])} ${dd.getFullYear()}` : "";

@@ -29,7 +29,7 @@ import { schreibFehlerText } from "../../lib/storage.js";
 import { treffpunktLinkLabel, treffpunktRoute, treffpunktTeile } from "../../lib/treffpunkt.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
-import { buildICS, funktionAnzeige, geplanteSchicht, isAbsent, nextShifts, sakraOf } from "../../lib/woche.js";
+import { buildICS, funktionAnzeige, geplanteSchicht, isAbsent, nextShifts, sakraOf } from "../../lib/woche.js"; import { sakraBinIch, istIchZelle } from "../../lib/sakraMaId.js";   // n°148 (clé AUS)
 import { abschlussRepository } from "../abschluss/repository.js";
 import GanzeWocheLeiste from "../bestaetigung/components/GanzeWocheLeiste.jsx";
 import SchichtBestaetigung, { SPERRE as BST_SPERRE } from "../bestaetigung/components/SchichtBestaetigung.jsx";
@@ -222,7 +222,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
       const dd=dayDate(week.monday,e.tag);
       if(!dd)continue;const hm=(s)=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||"");return m?+m[1]*60+ +m[2]:null;},vo=hm(e.von),bi=hm(e.bis),nacht=vo!=null&&bi!=null&&bi<=vo&&dd.toDateString()===new Date(jetzt.getTime()-864e5).toDateString()&&jetzt.getHours()*60+jetzt.getMinutes()<bi;if(dd.toDateString()!==jetzt.toDateString()&&!nacht)continue;   /* C6 : la nuit commencée hier court encore — sa carte reste */
       const sak=sakraOf(week,e.block,e.tag,data.stammdaten,all);
-      if(!sak||!gleicherName(sak.name,name))continue;
+      if(!sak||!sakraBinIch(sak,{eins:all,block:e.block,tag:e.tag},name,me&&me.id))continue;
       return{tag:isoDay(dd),baustelle:clean(e.baustelle)||""};
     }
     return null;
@@ -479,7 +479,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
               {sm.ap&&<div className="mc-line"><MaIcon n="person"/>{ohneEmoji(tt("👤 Ansprechpartner:"))} <b>{sm.ap}</b></div>}
               {/* n°322 : sur un nom divergent, le Sakra se voyait annoncé comme
                   le Sakra de quelqu'un d'autre — avec son propre téléphone. */}
-              {sak&&(gleicherName(sak.name,name)
+              {sak&&(sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id)
                 ?<div className="mc-sakra self"><MaIcon n="stern"/>{ohneEmoji(tt("⭐ Du bist Sakra dieser Schicht ("))}{sak.funktion})</div>
                 :<div className="mc-sakra"><MaIcon n="stern"/>{ohneEmoji(tt("⭐ Sakra:"))} <b>{sak.name}</b>{sm.sakra&&sm.sakra.tel?<a className="mc-sakra-tel" href={"tel:+"+sm.sakra.tel}><MaIcon n="tel"/>+{sm.sakra.tel}</a>:""}</div>)}
               <MaSchichtInfo m={sm} tt={tt}/><SchichtUnterkunft maId={me?.id||""} name={name} datum={(()=>{const dU=dayDate(week.monday,e.tag);return dU?isoDay(dU):"";})()}/>{/* R34 · U5 : la maison de cette nuit */}<MaCab.SchichtFahrgemeinschaft me={me} name={name} toast={toast} nurLesen={nurLesen} baustelle={e.baustelle} datum={(()=>{const dF=dayDate(week.monday,e.tag);return dF?isoDay(dF):"";})()}/>
@@ -536,8 +536,8 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
                   panneau de contrôle de l'Einsatzleitung. */}
               {/* n°322 : la ligne SUIVANTE posait déjà la question par
                   `gleicherName`. Celle-ci, sur la même paire, à l'octet. */}
-              {isToday&&sak&&gleicherName(sak.name,name)&&!abwT&&bst.st!=="abgelehnt"&&(()=>{
-                const team=all.filter(x=>x.block===e.block&&x.tag===d&&!gleicherName(x.name,name));
+              {isToday&&sak&&gleicherName(sak.name,name)&&!abwT&&bst.st!=="abgelehnt"&&(()=>{ if(!sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id))return null;
+                const team=all.filter(x=>x.block===e.block&&x.tag===d&&!istIchZelle(x,name,me&&me.id));
                 if(!team.length)return null;
                 return(<div data-anker="mitarbeiter-sakra-team" className="mc-team-meldung no-print">
                   <div className="fns"><b>⭐ {tt("Team melden (Sakra):")}</b> {tt("wer war wirklich da?")}</div>
@@ -592,7 +592,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
               {(()=>{const sak=sakraOf(week,e.block,d,data.stammdaten,all);
                 // n°322 : le Sakra PERDAIT son droit de déposer le LN sur une
                 // espace. Le droit est RENDU à celui qui l'a, pas élargi.
-                const darfLn=!sak||gleicherName(sak.name,name);
+                const darfLn=!sak||sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id);
                 const key=lnKey(week.tag,e.block,d);const rec=lnRecMitInhalt(lnState[key]);const lnZuGrund=dd&&lnMonatZu[monthKey(dd)]===true?lnLohnWirkungText(monthKey(dd)):"";   // R3.5.1 L-B1 : le mot, jamais une sperre
                 // ============================================================
                 //  TEST 17 · DEFAUT n°184 — UNE SCHICHT ANNULEE GARDAIT SES

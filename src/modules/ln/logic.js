@@ -24,7 +24,7 @@ import { weekEinsaetze, buildAbsences, isAbsent } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName, splitUhrzeit } from "../../lib/format.js";
-import { istStorniert } from "../../lib/istStorniert.js"; import { lnDigitalHinweisAn } from "../../lib/dokument/lnL1Schalter.js";   /* P75 · QCM D6 */   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
+import { istStorniert } from "../../lib/istStorniert.js"; import { lnDigitalHinweisAn } from "../../lib/dokument/lnL1Schalter.js"; import { meineZelleImTeam, lnZustaendigPerson } from "../../lib/sakraMaIdRein.js";   /* P75 · QCM D6 */   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
@@ -353,7 +353,7 @@ export function istLnPflichtig(data, name, { jetzt = new Date() } = {}) {
  *  et dans la fenêtre de temps (lnGrund). `mitGrund: true` garde AUSSI les
  *  refusées, chacune avec son `grund` (sauf Storniert) — pour la liste
  *  « nicht möglich » et pour une pièce déjà déposée. Trié par date. */
-export function sakraSchichten(data, name, { jetzt = new Date(), mitGrund = false } = {}) {
+export function sakraSchichten(data, name, { jetzt = new Date(), mitGrund = false, maId = "" } = {}) {   // n°148 : maId — non vide seulement clé « an » (l'appelant, ln/hooks.js, en décide)
   const out = [];
   (data && data.weeks || []).forEach((week, wi) => {
     const eins = weekEinsaetze(week);
@@ -367,8 +367,8 @@ export function sakraSchichten(data, name, { jetzt = new Date(), mitGrund = fals
       // Wortlaut 24.07 : les Sakras (TOUS) sinon TOUTE l'équipe — avant, seul
       // le PREMIER Sakra était retenu et une équipe sans Sakra était ignorée
       // (le LN n'apparaissait alors chez personne).
-      if (!istLnZustaendig(team, name)) continue;
-      const sak = team.find((e) => gleicherName(e.name, name));   // n°320
+      if (!(clean(maId) ? lnZustaendigPerson(team, name, maId, sakrasDesTeams) : istLnZustaendig(team, name))) continue;   // n°148 : AUS = au nom
+      const sak = clean(maId) ? meineZelleImTeam(team, name, maId) : team.find((e) => gleicherName(e.name, name));   // n°320 ; n°148 : maId sous la clé
       if (!sak) continue;
       const grund = lnGrund(sak, { datum: dayDate(week.monday, sak.tag), jetzt });
       if (grund && (!mitGrund || grund === "storniert")) continue;
@@ -545,14 +545,14 @@ const lnSchichtFaellig = (s, rec, heuteIso, abs, name) => {
  *  Periodizität du client (lib/kunden.js, PERIODIZITAET_LABEL). Source : sim
  *  s-t0t1 (Stammdaten › Periodizität), KORREKTUREN « Leistungsnachweise ». */
 export const LN_EINHEIT_REGEL = "Ein Leistungsnachweis je Baustelle und Leistungszeitraum — der Zeitraum folgt der Periodizität des Kunden (Standardregel des Hauses: 1 bis 7 Tage genau, danach je ISO-Woche).";
-export function lnEintraege(data, name, lnState = {}, { heute = new Date(), antraege = null } = {}) {
+export function lnEintraege(data, name, lnState = {}, { heute = new Date(), antraege = null, maId = "" } = {}) {   // n°148 : maId
   const heuteIso = heute ? isoDay(heute) : "";
   // E5 4b : le portail du salarié tient ses Anträge À CÔTÉ du monde (`data` = weltFuerMa, sans `antraege`) — l'appelant les passe.
   const antr = Array.isArray(antraege) ? antraege : (data && Array.isArray(data.antraege) ? data.antraege : null);
   const abs = antr ? buildAbsences(antr) : null;
   // 07.11 « ln-nur-bestaetigt » : une Schicht refusée (grund) n'est pas demandée — sauf si une pièce y est déjà (elle reste visible et ouvrable).
   const jetzt = heute || new Date();
-  const eintraege = sakraSchichten(data, name, { jetzt, mitGrund: true }).filter((s) => { const rec = lnRecMitInhalt(lnState[s.key]) || deckenderLn(lnState, s); return (!s.grund || !!rec) && lnSchichtFaellig(s, rec, heuteIso, abs, name); }).map((s) => {
+  const eintraege = sakraSchichten(data, name, { jetzt, mitGrund: true, maId }).filter((s) => { const rec = lnRecMitInhalt(lnState[s.key]) || deckenderLn(lnState, s); return (!s.grund || !!rec) && lnSchichtFaellig(s, rec, heuteIso, abs, name); }).map((s) => {
     const eigen = lnRecMitInhalt(lnState[s.key]);
     // Sa propre ligne d'abord ; à défaut, celle qui le couvre déjà.
     const deckung = eigen ? null : deckenderLn(lnState, s);
@@ -643,8 +643,8 @@ export function lnBilanz(eintraege) {
 //  la bannière et `lnZiel` lisent (weekTag, tag, datum, baustelle).
 // ============================================================
 export const LN_OFFEN_STATUS = Object.freeze(["angefordert", "abgelehnt"]);
-export function lnOffenFuerMa({ data, name, lnState = {}, antraege = null, heute = new Date() } = {}) {
-  return lnEintraege(data, name, lnState || {}, { heute, antraege })
+export function lnOffenFuerMa({ data, name, lnState = {}, antraege = null, heute = new Date(), maId = "" } = {}) {   // n°148 : maId
+  return lnEintraege(data, name, lnState || {}, { heute, antraege, maId })
     .filter((e) => LN_OFFEN_STATUS.includes(e.status))
     .map((e) => ({ weekTag: e.tag, tag: e.d, block: e.bi, key: e.key, datum: e.dd ? isoDay(e.dd) : "",
       baustelle: e.baustelle, funktion: e.funktion, status: e.status, motiv: e.motiv || "" }))
