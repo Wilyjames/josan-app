@@ -136,3 +136,11 @@ LOT n°234 refus glocke msgs (material, RENDU 335d70adba)	m8/nuit-refus-glocke-m
 LOT n°238 fuhrpark-abzug-melde (ma, RENDU 7fbbb27314)	m8/nuit-fuhrpark-abzug-melde-1121
 n°188 A = pose de clé vorschlag_glocke_weg (avec G4a, propriétaire) ; C/D bloqués liste FG (M6 rp3r)	—
 LOT n°189 fuelreq-ecart-vorbehalt (lohn, 7 cas en 1 lot, clé kraftstoff:offline_vorbehalt_1121 AUS, RENDU dbce97cd41)	m8/nuit-fuelreq-ecart-vorbehalt-1121
+LOT n°190 complément 3 (F3, M6 8z9v : règle avant repère HOTFIX)	m8/nuit-beleg-verlust-warnung-1121 @63a3fff0ad
+LOT n°97+98 tt (ma, OUI M3 saej)	m8/nuit-kollision-tt-1121 @9cb2c1337e
+LOT gate-sweep fuhrpark (n°160/n°142, fuhrpark, vrai rouge v6/v7/B4)	m8/nuit-gate-sweep-fuhrpark-1121 (à venir)
+LOT n°256 Sie (personal, sur 621393fd8e, sans clé)	m8/nuit-sie-texte-n98-1121 @787766da52
+LOT n°149 rueck-maid (ma)	m8/nuit-rueck-maid-1121 @67acb33b60
+LOT n°112 T-12 handbuch titel (fuhrpark, clé AUS)	m8/nuit-t12-handbuch-titel-1121 @7e08abc873
+n°113 ABSORBÉ (0924781959, fuhrpark ig2c)	—
+LOT n°186 + n°229a bancs (lohn, repris de css-desktop)	(à venir)
