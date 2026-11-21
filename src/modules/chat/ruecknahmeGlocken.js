@@ -23,11 +23,23 @@
 //
 //  Module propre et non pas un bloc de plus dans repository.js : le registre
 //  des portes (src/diagnose/gate-sweep.json) cite ses lignes.
+//
+//  INTERRUPTEUR `chat:ruecknahme_glocke_1121`, AUS (demande M6 / CTRL arce : le
+//  lot RETIRE quelque chose que le travailleur voit → clé neuve éteinte).
+//   · AUS (défaut, pas d'entrée) : aujourd'hui, octet pour octet — la porte de
+//     retrait n'appelle pas `raeumeNachrichtGlocken`, aucune cloche touchée ;
+//   · « an » : le retrait d'une Nachricht retire ses cloches, en tâche de fond.
+//  Fiche : docs/schalter/chat-ruecknahme-glocke-1121.md.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { schalterAn } from "../../data/backendFlag.js";
 import { chatNachrichtNotifs, CHAT_NACHRICHT_TYP, CHAT_NACHRICHT_PRAEFIX } from "../notifications/ereignisse.js";
 import { istAbteilungFaden, abteilungEmpfaenger, istBaustellenFaden, dispoChatRollen } from "./logic.js";
 import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js";
+
+export const RUECKNAHME_GLOCKE = "chat:ruecknahme_glocke_1121";
+/** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
+export function ruecknahmeGlockeAn() { try { return schalterAn(RUECKNAHME_GLOCKE) === true; } catch { return false; } }
 
 /** Les ids des cloches de `msg` chez les destinataires que `senden` a visés. Pur. */
 export function nachrichtGlockenIds(konvId, msg, { schreibRechte = null, mitarbeiter = [] } = {}) {

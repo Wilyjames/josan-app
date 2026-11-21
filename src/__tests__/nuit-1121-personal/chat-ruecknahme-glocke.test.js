@@ -18,12 +18,16 @@ import { chatRepository } from "../../modules/chat/repository.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
 import { CHAT_NACHRICHT_TYP } from "../../modules/notifications/ereignisse.js";
 import { direktKonvId } from "../../modules/chat/logic.js";
-import { nachrichtGlockenIds } from "../../modules/chat/ruecknahmeGlocken.js";
+import { nachrichtGlockenIds, RUECKNAHME_GLOCKE, ruecknahmeGlockeAn } from "../../modules/chat/ruecknahmeGlocken.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
+
+const schalter = (wert) => _readFromFuerBank(wert == null ? {} : { [RUECKNAHME_GLOCKE]: wert });
 
 const FADEN = "s_bank-n1121_b1_t2";
 const MICH = "ma-bank-1";
 
 beforeEach(() => {
+  schalter("an");
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
@@ -33,7 +37,7 @@ beforeEach(() => {
 const glocken = async () => (await notificationsRepository.meldungenVomTyp([CHAT_NACHRICHT_TYP]))
   .filter((n) => String(n.id).startsWith(`chat:${FADEN}:`));
 
-afterEach(() => { vi.restoreAllMocks(); });
+afterEach(() => { vi.restoreAllMocks(); _readFromFuerBank(null); });
 
 describe("chat · le retrait n'attend pas la porte des cloches (hors ligne, réseau mort)", () => {
   it("la porte des cloches ne répond JAMAIS : le retrait rend la main tout de suite, bulle vidée, sans message interne", async () => {
@@ -121,5 +125,25 @@ describe("chat · une Nachricht retirée retire ses cloches", () => {
   it("sans message retiré (ou sans id), rien n'est calculé", () => {
     expect(nachrichtGlockenIds(FADEN, null)).toEqual([]);
     expect(nachrichtGlockenIds("", { id: "c-1" })).toEqual([]);
+  });
+});
+
+describe("chat · TÉMOIN de la clé chat:ruecknahme_glocke_1121", () => {
+  it("clé AUS (absente, « aus », « ein ») : aujourd'hui — le retrait vide la bulle, la porte des cloches n'est pas touchée, la cloche reste", async () => {
+    for (const wert of [null, "aus", "ein"]) {
+      schalter(wert);
+      expect(ruecknahmeGlockeAn(), String(wert)).toBe(false);
+      const r = await chatRepository.senden(FADEN, { text: "Zeuge " + String(wert), vonId: MICH, vonName: "Bank Eins", baustelle: "Bankstelle" });
+      const vorher = (await glocken()).filter((n) => String(n.id).includes(`:${r.msg.id}:`)).map((n) => n.id).sort();
+      expect(vorher.length).toBeGreaterThan(0);
+      const lesen = vi.spyOn(notificationsRepository, "meldungenVomTyp"), weg = vi.spyOn(notificationsRepository, "zurueckziehenAlle");
+      const z = await chatRepository.nachrichtZuruecknehmen(FADEN, r.msg.id, { michId: MICH, grund: "Tippfehler" });
+      expect(z.msg && z.msg.zurueckgezogen).toBe(true);
+      await new Promise((ok) => setTimeout(ok, 80));
+      expect(lesen, String(wert)).not.toHaveBeenCalled();
+      expect(weg, String(wert)).not.toHaveBeenCalled();
+      lesen.mockRestore(); weg.mockRestore();
+      expect((await glocken()).filter((n) => String(n.id).includes(`:${r.msg.id}:`)).map((n) => n.id).sort()).toEqual(vorher);
+    }
   });
 });
