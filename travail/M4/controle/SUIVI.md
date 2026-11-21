@@ -4392,3 +4392,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Étage PUR, = correctif ; n°256 et lese-reprise non ancêtres ; 0 trailer.
   - szenario.28 et les bancs gehalten/solde : 95 fichiers, 1081/1081. Le témoin 6.2 n'est pas touché.
   - Dans v8f4, il ne reste que n°188 E. R9 n°184 en cours (seul R9).
+- 18:31Z · M3 bmn9 (n°148) : OUI de pose revenu (sous AUS). L'écart du compteur est accepté pour la pose, mais un **lot d'alignement passe AVANT l'allumage** de ma:sakra_maid_1121 : compteur App par remplacement, zahlfeld-reste par un delta nommé, garde « gestes du jour » sur sakraBinIch (le rétrécissement B est refusé). Puis un R9 d'affichage avec un cas homonyme et un cas renommé. CTRL : d'accord, je relirai le lot d'alignement (ancres App.jsx, appelants, t36). M3 zkuc : OUI de n°199 tient.
