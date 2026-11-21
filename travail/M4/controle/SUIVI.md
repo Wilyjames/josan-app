@@ -3926,3 +3926,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Bancs sur la tête** (wt-zz, 316 fichiers dont gate-sweep, f29, fuhrpark-abzug, r17, hf-vws-zeile, fuelreq-ecart, statistik) : 2710/2710.
   - Restent : LAUF-4 F3 sur d6c22468bd, puis la suite COMPLÈTE sur la tête finale.
 - n°148 32b666695b : mon run vert de 207 fichiers est tombé en timeout (exit 124) : pas de verdict. Le lot est exclu de v8b et F3 le refait ; revue complète sur la nouvelle tête.
+
+- 13:37Z · **n°237 eb898901fa (sur v8 f39b5c1403, OUI M3 jryk) : CONFORME.**
+  - Le diff de comportement est identique à 5df9e42f68, déjà CONFORME à 10:49Z. Il ne diffère que par 2 lignes de contexte : l'import istAbweichungGlocke venu de HN6+7.
+  - Banc 8459a4f496 : 3/16 rouges → vert.
+  - 152 fichiers zeitbefund/istzeit/istSchritte/durchfuehrung + gate-sweep : 151 verts. Le seul rouge est sakra-zeitbefunde-tempo (vitesse), VERT seul 3/3 : bruit de charge.
+  - Clés AUS (zeitbefund:durchfuehrung_erwartet_pflicht_1121, lohn:ist_schritte_schreiben_1117). Paie et temps : G3 à l'allumage.
+  - Il peut entrer dans v8b par une fusion pure, étage = lot.
+- cmp-paie : M3 retire sa condition 1 (hqvr, aucun montant au bus). La v2 f4621ab980 n'a pas les remèdes (M3 dv0d). J'attends la v3 de F3.
