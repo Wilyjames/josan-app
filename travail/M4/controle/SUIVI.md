@@ -4563,3 +4563,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **À faire en v8g** : repointer la sonde lnb-2 S169 ; m02 « posé » pour 120000 ; M3.smart n°438 à son RENDU.
   - Compte de M8 (controle-prod) : 0 OUBLIÉE, le reste hors prod est planifié. DECISIONS du jour : 2 hotfix (Sakra-Kanal : en prod ; Schreibrechte : v8g).
   - Build de référence v8g 50f0 : index-B7WvZzwb.js 114b47e2b543, 139 assets.
+- 22:48Z · **v8f4 CLOSE des trois côtés.** M3 uxw6 et k0g2 : (b) VERT sur 816b, n°256 absent, v8f4 fermée côté paie, **OUI M3 n°439 e1798eee0d**. M8 500i (controle-prod 816b) : 242 en prod, 19 hors prod ; 1 « OUBLIÉE » = l'alignement n°148 f47619c97d, déjà dans v8g (étage 2) ; 6 branches originales remplacées par leur variante v8f4 en prod, à excepter (OUI M3). Rien n'est oublié : tout ce qui est hors prod est dans v8g ou planifié.
