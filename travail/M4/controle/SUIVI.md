@@ -4293,3 +4293,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - Le banc de n°97 (kollision-gehalten-woche) ne reçoit que 4 stubs, aucune assertion retirée.
   - Bancs sur la tête (gate-sweep, ancres App.jsx de la ligne invalidateQueries bestaetigung, fg-*, refus-glocke, kollision-gehalten) : 119 fichiers, 874/874.
   - LAUF-4 à refaire sur la tête finale, puis suite complète.
+
+- 17:49Z · **G3 v8c, ordre révisé (R9 de n°114 en cours) :**
+  - **n°237 zeitbefund:durchfuehrung_erwartet_pflicht_1121** : sans R9 (garde ; appelants vérifiés). Morsure CTRL sur 55bb : 15/16. **CARTE 1046 363223c41c37** (base 1045 f8f6546dc566). GO.
+  - **n°238 lohn:fuhrpark_abzug_glocke_1121** : voie A, sans R9. Morsure CTRL : 18/23. Carte à calculer après n°237, sur la base réelle.
+  - **n°17 statistik:monat_ist_1121** : écran → **R9 d'affichage requis** (C4/C9 : 390/1280 AN/AUS, heures seulement, AUS = prod), puis la carte.
+  - n°184 : R9 d'abord (liste des gestes à approuver).
+  - **n°114** : la carte 1046 e2105450e273 est ANNULÉE (l'ordre a changé). Elle sera recalculée sur la base réelle après son R9 PASS.
