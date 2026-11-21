@@ -56,7 +56,7 @@
 | 51 | anforderungen-text | m8/nuit-anforderungen-text-1121 @aa3f44388f (arbre 0d98a43cc5f6) | app (texte 1 ligne) | sans clé ; train N2 |
 | 52 | antwort-glocke | m8/nuit-antwort-glocke-1121 @9076fd5829 (arbre bd59d3d80b14) | app (bestaetigung/repository.js 5+/5−, cloche seule) | sans clé ; PGlite OK ; SEUL après CONF2-1 |
 | 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN faites (9fpm) |
-| 54 | fz-qr-uebernahme-glocke | (à venir) | MIGRATION 20261121030000 + client | coder (a) ; SEUL ; pose après revue CTRL |
+| 54 | fz-qr-uebernahme-glocke | m8/nuit-qr-uebernahme-glocke-1121 @695de66a77 (arbre 516105111438, hx0a) | MIGRATION 20261121030000 (fonction glocke_kollegen_sachverhalt, garde md5 ff5cdf19 = prod = staging), aucun fichier d app, sans clé | rouge 3/16 → vert 31/31 ; revue CTRL demandée (limite : une zuordnung ANCIENNE suffit) ; SEUL ; staging puis prod |
 | 55 | lnw-erinnern | m8/nuit-lnw-erinnern-1121 @2e45077f1d (arbre 18770bd61719 ; sur n°28) | app (ln, JSX 2+/2−), clé ln:erinnern_nur_offen_1121 AUS | LAUF 4 à 0 ; train N2 après n°28 |
 | 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @7cec971d0f (arbre 0db899b05ad7, izxo) | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS (tout sous clé) | PGlite OK, témoin AUS étendu ; train N2 |
 | 57 | css-d-kraftstoff-datum | m8/nuit-css-d-kraftstoff-datum-1121 @224c897f9a (arbre 327b59f84694) | styles.js 2+/2− (l.2787, 3064) | portes 0 ; train styles.js |
@@ -65,7 +65,7 @@
 | 60 | wochenplan-knopf | m8/nuit-wochenplan-knopf-1121 @4fdce1a049 (arbre fd1f8165bd01) | app (maDesign2/plan JSX), clé ma:wochenplan_knopf_ehrlich_1121 AUS (=== true) | LAUF 4 à 0 ; train N2 |
 | 61 | erinnern-glocke | m8/nuit-erinnern-glocke-1121 @ef58b0798e (arbre 1d6651fa37fc, txqy) | app (bestaetigung JSX 3+/3−), clé bestaetigung:erinnern_glocke_1121 AUS, lue === true | PGlite TABLES 26/26 ; train N2 |
 | 62 | css-d-lnw-bearbeiten (+ n°59 + n°26) | m8/nuit-css-d-lnw-bearbeiten-1121 @f9206dc88c (arbre 2ef06421c56f) | styles.js l.11638, 11653 | TÊTE de la pile n°26/59 dans le train styles.js |
-| 63 | zuruecknehmen-glocke : « Entscheidung zurücknehmen » remet à offen sans reposer « Bitte bestätigen » (txqy constat 1) | à F3 | app bestaetigung, cloche reposée → pas de clé (règle) | banc rouge d abord ; jamais de jumeau ; train N2 ou N3 |
+| 63 | zuruecknehmen-glocke | m8/nuit-zuruecknehmen-glocke-1121 @d8a4686bdc (arbre 575d70487113, uvsd) | bestaetigung/repository.js 2+/2− + zurueckGlocke.js neuf ; sans clé (cloche reposée, même id) | rouge 5 → vert 23/23 ; merge-tree 0 avec CONF2-1 @16cf0618bd ; revue CTRL ; SEUL ou derrière CONF2-1 |
 | 64 | durchfuehrungRepository.setzen attend ses cloches (txqy constat 2) | à M3 | terrain M3 | décision M3 avant tout lot |
 | 65 | css-d-kunden-regeln (+ n°62/59/26) | m8/nuit-css-d-kunden-regeln-1121 @05272f5564 (arbre 20f33d234716, 4eig) | styles.js l.9097, 9102 (2+/2−) | contraste sombre 2,76 → ≥ 6:1 ; NOUVELLE TÊTE de la pile n°26 ← 59 ← 62 ← 65, train styles.js |
 | 66 | storage : saisie refusée d un Mitarbeiter sur une entrée EXISTANTE (clés en part, ex. state:fuelreq) reste dans la file du poste, resservie par le miroir (il6x constat) | à F3 : MESURER d abord (combien de cas en prod, quelles clés) | write path → clé AUS _1121 si lot | à décider avec le lot serveur |
@@ -75,6 +75,7 @@
 | 70 | constats M8.ma r2 (2zs6) non corrigés : Plan.jsx l.609 Chat en Nur-Ansicht (mineur) ; TeamFil senden busy non synchrone (non prouvé → F3 mesure si temps) ; pastille Material (voulu 09.11, propriétaire Material) ; libellé l.37 sans traduction ; MaPlan repli mort | notés | — | aucun lot sans nouvelle preuve |
 | 71 | be-2309 chat : rouge DEV seul (import à froid de paletteTeam via mitPaletteFaden, 1er rouge 233dc702bc t41) — AUCUN effet en prod (flmw) | m8/nuit-be2309-palette-1121 (à venir, M8.personal) | chat/repository.js, branche DEV seule, sans clé | banc be-2309 inchangé rouge → vert ; remplacer sans insérer ; train N2 |
 | 72 | state:conf2 : 2e écriture hors ligne dans le même onglet → « Kollision (veraltet) » (garde n°428), geste en erreur, saisie en file (qeuw constat) | à F3 : mesurer l écran du Mitarbeiter (banc seul) | — | pas de lot sans mesure |
+| 73 | material-ausgabe-glocke | m8/nuit-material-ausgabe-glocke-1121 @253207d23b (arbre 5aaf9a81300d, 3a21), EMPILÉ sur n°56 | material/repository.js 2+/2− ; sans clé (cloche qui re-sonne, seit) | rouge 2 → vert 15/15 ; train N2 à la place de n°56 (le contient) ; SCHNAPPSCHUSS à rejouer par la chaîne |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
