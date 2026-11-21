@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { LN_STATUS_META, sakraZeitraum } from "../logic.js";
-import { suiviTeile, suiviWann, SUIVI_STIL } from "../sakraLnSuivi.js";
+import { suiviTeile, suiviWann, suiviZeitraum, SUIVI_STIL } from "../sakraLnSuivi.js";
 
 const worte = (e) => [e.funktion, e.kunde].filter(Boolean).join(" · ");
 /** La pastille d'état : les couleurs des écrans MA (mx-mst). */
@@ -72,7 +72,7 @@ export default function SakraLnSuivi({ laedt = false, eintraege = [], nichtMoegl
         {e.status === "abgelehnt" && <div className="ln-suivi-abl"><b>{tt("Abgelehnt")}{e.motiv ? `: ${e.motiv}` : ""}</b>{e.note && <span>„{e.note}“</span>}</div>}
         {dateien(e)}
         {["angefordert", "abgelehnt", "eingereicht"].includes(e.status) && zeitraum(e)}
-        {e.gedecktVon && e.rec && e.rec.zeitraum && <div className="ln-suivi-leise">✓ {tt("Durch den Nachweis dieser Baustelle abgedeckt")} ({e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</div>}
+        {e.gedecktVon && e.rec && e.rec.zeitraum && <div className="ln-suivi-leise">✓ {tt("Durch den Nachweis dieser Baustelle abgedeckt")} ({suiviZeitraum(e.rec.zeitraum)})</div>}
         {(e.status === "angefordert" || e.status === "abgelehnt") &&
           <button type="button" className="mx-btn gold full no-print" data-anker="ln-suivi.hochladen" disabled={laeuft || nurLesen} title={sperre} onClick={() => hochladen(e)}>
             <Icon d={I.up} />{laeuft ? tt("Wird hochgeladen …") : e.status === "abgelehnt" ? tt("Korrigieren & neu hochladen") : tt("Leistungsnachweis hochladen")}</button>}

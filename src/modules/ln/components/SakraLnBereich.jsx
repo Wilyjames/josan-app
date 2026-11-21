@@ -27,7 +27,7 @@ import { frage } from "../../../lib/frage.js";
 import { eingabeBeginnt } from "../../pwa/neue-version.js";
 import { LN_STATUS_META, sakraZeitraum, LN_EINHEIT_REGEL } from "../logic.js";
 import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
-import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js"; import SakraLnSuivi from "./SakraLnSuivi.jsx"; import { lnSuiviV2An } from "../sakraLnSuivi.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
+import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js"; import SakraLnSuivi from "./SakraLnSuivi.jsx"; import { lnSuiviV2An, suiviZeitraum } from "../sakraLnSuivi.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
 import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
@@ -127,7 +127,7 @@ export default function SakraLnBereich({ data, name, toast, onSync, onZurueck, n
         eintrag.baustelle || tt("Schicht"),
         namen.length ? namen.join(" · ") : (eintrag.fname || tt("Datei")),
         zeit && zeit.von
-          ? `${tt("Zeitraum")}: ${zeit.von} → ${zeit.bis || zeit.von}`
+          ? `${tt("Zeitraum")}: ${suiviZeitraum(zeit)}`
           : (eintrag.dd ? `${tt(DAYS_S[eintrag.d])} ${dateLabel(eintrag.dd)}` : ""),
       ].filter(Boolean).join(" · "),
       details: tt("Dieser Schritt ist unwiderruflich."),
@@ -212,13 +212,13 @@ export default function SakraLnBereich({ data, name, toast, onSync, onZurueck, n
                   <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                     value={(zr[e.key] && zr[e.key].bis) || (zeitraumVon(e) || {}).bis || ""}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: sakraZeitraum(e, { ...(s2[e.key] || {}), bis: ev.target.value }) || {} }))}/>
-                  {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}
+                  {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {suiviZeitraum(e.rec.zeitraum)})</span>}
                 </div>}
 
               {/* n°207 : une journée éteinte SANS qu'il y ait touché doit dire
                   par quoi. Sinon il croit à un oubli de l'app — ou redépose. */}
               {e.gedecktVon && e.rec && e.rec.zeitraum &&
-                <div className="fns">✓ {tt("Durch den Nachweis dieser Baustelle abgedeckt")} ({e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</div>}
+                <div className="fns">✓ {tt("Durch den Nachweis dieser Baustelle abgedeckt")} ({suiviZeitraum(e.rec.zeitraum)})</div>}
 
               {/* Actions selon statut */}
               <div className="kf-item-z no-print">
