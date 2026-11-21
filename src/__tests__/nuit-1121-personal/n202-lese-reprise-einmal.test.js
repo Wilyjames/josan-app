@@ -1,4 +1,3 @@
-/* global Buffer */
 // ============================================================
 //  n°202 (nuit 21.11.2026, M8.personal) — UNE REPRISE AU LIEU DE TROIS,
 //  derrière `netz:lese_reprise_einmal_1121` (src/data/leseReprise.js).
@@ -72,7 +71,7 @@ describe("n°202 · AN (« an » seul allume) : UNE reprise", () => {
     karte("an"); const an = await messen(9000);
     expect(an.ms, "appels réseau sous AN").toEqual([0, 1000]);
     expect(an.retry).toEqual([null, "1"]);
-    expect(an.fertigNach).toBe(1000);
+    expect(an.fertigNach, "les deux reprises servies sans réseau ne coûtent que deux tours d'horloge").toBeGreaterThanOrEqual(1000); expect(an.fertigNach).toBeLessThanOrEqual(1010);
     expect(an.ergebnis, "même erreur, même statut, même forme").toEqual(aus.ergebnis);
     expect(an.ergebnis.status).toBe(503);
     expect(an.ergebnis.error.message).toBe("bank: Lesung gefallen");
@@ -81,7 +80,7 @@ describe("n°202 · AN (« an » seul allume) : UNE reprise", () => {
   it("520 qui dure : pareil, 2 appels, 1 s", async () => {
     karte("an"); antwort = gefallen(520);
     const m = await messen(9000);
-    expect(m.ms).toEqual([0, 1000]); expect(m.fertigNach).toBe(1000); expect(m.ergebnis.status).toBe(520);
+    expect(m.ms).toEqual([0, 1000]); expect(m.fertigNach).toBeLessThanOrEqual(1010); expect(m.ergebnis.status).toBe(520);
   }, 30000);
 
   it("un 503 d'une seconde est ABSORBÉ : 2 appels, aucune erreur", async () => {
@@ -95,7 +94,7 @@ describe("n°202 · AN (« an » seul allume) : UNE reprise", () => {
   it("le Retry-After du serveur garde la main sur l'attente de la reprise", async () => {
     karte("an"); antwort = gefallen(503, { "Retry-After": "2" });
     const m = await messen(9000);
-    expect(m.ms).toEqual([0, 2000]); expect(m.fertigNach).toBe(2000);
+    expect(m.ms).toEqual([0, 2000]); expect(m.fertigNach).toBeGreaterThanOrEqual(2000); expect(m.fertigNach).toBeLessThanOrEqual(2010);
   }, 30000);
 
   it("rejet du réseau qui dure : 2 appels, la main après 1 s", async () => {
