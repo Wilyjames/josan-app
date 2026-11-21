@@ -1597,3 +1597,9 @@ Application M6 (règles dures tenues) :
 ## 10:29Z — rythme de synchronisation
 Propriétaire, verbatim : « Tu dois te synchroniser avec tous les coordonnateurs chaque 10 minutes pour être plus rapide. La synchronisation doit être chaque 10 minutes. »
 Application M6 : synchro automatique toutes les 10 min (minutes 3, 13, 23…). Elle lit le bus, applique au FILE, fait l'ack, avance le geste prêt, met le plan à jour, republie la page, puis envoie un « POINT M6 HH:MMZ » à M3, F3 et CTRL. Le rappel horaire reste en secours.
+
+## 13:5xZ — G4 : allumage des 8 réglages en prod
+Propriétaire, verbatim : « m'autorisez-vous à allumer ces 8 réglages en prod ? Oui »
+(Réponse à la question M6 sur les 8 clés G4 : bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121.)
+Application M6 : l'accord lève le refus du garde-fou de session pour ces poses. Les règles dures ne changent pas : verdict CTRL avant chaque geste, un geste à la fois, +5 après chaque geste, staging (R9) avant prod pour G4b et G4c, OUI M3 sur la carte + cmp-paie pour G3 (erinnern_glocke, qualifiziert_glocke).
+Ordre : G4a (posé 13:59:05Z, 1043 7367131fb619) → qm → G4b (après R9) → G4c (après R9 avec effet) → G3.
