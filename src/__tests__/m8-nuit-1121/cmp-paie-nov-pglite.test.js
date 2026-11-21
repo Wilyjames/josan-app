@@ -6,16 +6,19 @@
 //   ② un sha avec un écart de calcul injecté (clone jetable, commit local jamais poussé : +1 centime de Brutto par
 //      ligne dans la tafel) → DIFFÉRENT, écart agrégé Brutto +0,03 €, Auszahlung idem ;
 //   ③ aucune sortie (texte, agrégats) ne contient un nom ni un maId ;
-//   ④ la garde lecture seule refuse toute requête qui écrit ; la carte TSV et sa variante AN/AUS.
+//   ④ la garde lecture seule refuse toute requête qui écrit ; la carte TSV et sa variante AN/AUS ;
+//   ⑤ --abzuege (condition 2 de M3) : Abzüge par sorte, AN contre AUS (Fuhrpark derrière fuhrpark:bussgeld_abzug) ;
+//   ⑥ une erreur (condition 3) : la fonction rejette, la ligne de commande sort 3 « NON / ERREUR », jamais IDENTIQUE ;
+//      --help porte les conditions 1 et 4.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, readFileSync, writeFileSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { baseAufbauen, setzen } from "../w4/_ma-schreiben.js";
-import { cmpPaie, nurLesen, karteAusTsv, karteVariante, staateLesen } from "../../../scripts/daten/cmp-paie-nov.mjs";
+import { cmpPaie, nurLesen, karteAusTsv, karteVariante, staateLesen, argumente, vergleich } from "../../../scripts/daten/cmp-paie-nov.mjs";
 
 const REPO = resolve(__dirname, "../../..");
 const BASIS = "726322de76";
@@ -46,6 +49,11 @@ function welt() {
     const d = new Date(t); const wd = d.getUTCDay(); if (wd === 0 || wd === 6) continue;
     K["state:buero"].push({ id: "b-" + t, maId: C.id, datum: d.toISOString().slice(0, 10), von: "08:00", bis: "16:30", stunden: 8, geprueft: true });
   }
+  // les Abzüge de novembre (inventés) : un Vorschuss, une retenue Kraftstoff, une décision Fuhrpark confirmée
+  K["state:sonstige_antraege"] = { antraege: [{ id: "v1", typ: "vorschuss", name: A.name, mitarbeiterId: A.id, status: "abgezogen", abzugMonat: "2026-11", abzugBetrag: 100, betrag: 100 }] };
+  K["state:fuelreq"] = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [],
+    lohnabzuege: [{ id: "l1", maId: B.id, maName: B.name, monat: "2026-11", betrag: 12.34, status: "bestaetigt", grund: "Differenz" }] };
+  K["state:lohnabzug_fuhrpark"] = { entscheidungen: [{ id: "f1", maId: A.id, maName: A.name, monat: "2026-11", betrag: 20, status: "bestaetigt", grund: "Bußgeld" }] };
   return K;
 }
 
@@ -104,4 +112,33 @@ describe("cmp-paie-nov — l'outil de comparaison de paie, lecture seule", () =>
     expect(st.karte).toEqual({ "lohn:algo_okt_1114": "an" });
     expect(Object.keys(st.keys).filter((x) => x.startsWith("plan:week:")).length).toBeGreaterThan(0);
   });
+  it("⑤ --abzuege : par sorte, AN contre AUS, sans nom ; dans le verdict", async () => {
+    const r = await cmpPaie({ avant: BASIS, apres: BASIS, monde: "pglite", db, repo: REPO, abzuege: true, an: ["fuhrpark:bussgeld_abzug"] });
+    expect(r.v.verdict).toBe("IDENTIQUE");
+    expect(r.a.abzuege.an).toEqual({ Vorschuss: { n: 1, centimes: 10000 }, Kraftstoff: { n: 1, centimes: 1234 }, Fuhrpark: { n: 1, centimes: 2000 }, andere: { n: 0, centimes: 0 } });
+    expect(r.a.abzuege.aus).toEqual({ Vorschuss: { n: 1, centimes: 10000 }, Kraftstoff: { n: 1, centimes: 1234 }, Fuhrpark: { n: 0, centimes: 0 }, andere: { n: 0, centimes: 0 } });
+    expect(r.text).toMatch(/Abzüge avant — AN−AUS : Vorschuss \+0 \/ \+0,00 € · Kraftstoff \+0 \/ \+0,00 € · Fuhrpark \+1 \/ \+20,00 €/);
+    // dans le verdict : des Abzüge qui changent d'un sha à l'autre (ici : Fuhrpark AN chez « après », AUS chez « avant ») → DIFFÉRENT
+    const d = await cmpPaie({ avant: BASIS, apres: BASIS, monde: "pglite", db, repo: REPO, abzuege: true, an: [] });
+    expect(d.a.abzuege.an.Fuhrpark).toEqual({ n: 0, centimes: 0 });
+    expect(vergleich(d.a, r.a)).toEqual({ verdict: "DIFFÉRENT", ecarts: { "abzug.Fuhrpark.n": 1, "abzug.Fuhrpark.centimes": 2000 }, md5Gleich: true });
+    const tout = [r.text, JSON.stringify(r), d.text].join("\n");
+    for (const n of NAMEN) expect(tout.includes(n), n).toBe(false);
+  }, 600000);
+  it("⑥ erreur : la fonction rejette ; la ligne de commande sort 3 « NON / ERREUR », jamais IDENTIQUE ; --help porte les conditions", async () => {
+    await expect(cmpPaie({ avant: "0000000000", apres: BASIS, monde: "pglite", db, repo: REPO })).rejects.toThrow();
+    const vide = mkdtempSync(join(tmpdir(), "cmp-paie-vide-"));
+    try {
+      const p = spawnSync(process.execPath, [join(REPO, "scripts/daten/cmp-paie-nov.mjs"), BASIS, BASIS, "--monde", "pglite", "--pglite-dir", vide], { encoding: "utf8" });
+      expect(p.status).toBe(3);
+      expect(p.stdout).toMatch(/VERDICT : NON \/ ERREUR/);
+      expect(p.stdout).not.toMatch(/IDENTIQUE/);
+    } finally { rmSync(vide, { recursive: true, force: true }); }
+    const h = spawnSync(process.execPath, [join(REPO, "scripts/daten/cmp-paie-nov.mjs"), "--help"], { encoding: "utf8" });
+    expect(h.status).toBe(0);
+    expect(h.stdout).toMatch(/1\. les sorties vont sur le BUS, jamais dans le dépôt/);
+    expect(h.stdout).toMatch(/4\. le 1er lancement se fait sur STAGING, même sha deux fois/);
+    expect(h.stdout).toMatch(/3 NON \/ ERREUR/);
+    expect(argumente(["a", "--abzuege", "b", "--monde", "staging"])).toMatchObject({ pos: ["a", "b"], "--monde": "staging" });
+  }, 600000);
 });

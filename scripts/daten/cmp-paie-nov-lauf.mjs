@@ -13,11 +13,38 @@ import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 
 const [racine, entree] = process.argv.slice(2);
-const { keys, karte, monat } = JSON.parse(readFileSync(entree, "utf8"));
+const { keys, karte, monat, abzuege = false, karteAus = null } = JSON.parse(readFileSync(entree, "utf8"));
 for (const m of ["log", "info", "warn", "error", "debug"]) console[m] = () => {};
 const imp = (p) => import(pathToFileURL(join(racine, p)).href);
 const md5 = (s) => createHash("md5").update(s).digest("hex");
 const C = (x) => Math.round((+x || 0) * 100);   // au centime, en entier
+
+/** Condition 2 de M3 (f42p) — LES ABZÜGE DU MOIS, par sorte (Vorschuss, Kraftstoff, Fuhrpark), sous une carte : la porte du
+ *  Lohn-Monat de CE sha (lohn/logic.js#abzuegeJeMitarbeiter, ses trois sources ; Fuhrpark seulement si la clé du sha
+ *  bussgeldAbzugAn() l'ouvre, comme LohnBereich.jsx). Rend { sorte: { n, centimes } } — aucun nom. */
+async function abzugAgg(k) {
+  try {
+    const B = await imp("src/data/backendFlag.js").catch(() => null);
+    if (B && typeof B._readFromFuerBank === "function") B._readFromFuerBank({ ...k });
+    const SK = await imp("src/lib/schalterKarte.js").catch(() => null);
+    if (SK && typeof SK.schalterLeserSetzen === "function") SK.schalterLeserSetzen(() => ({ ...k }));
+    const { abzuegeJeMitarbeiter } = await imp("src/modules/lohn/logic.js");
+    const so = keys["state:sonstige_antraege"]; const antraege = Array.isArray(so) ? so : (so && so.antraege) || [];
+    const fr = keys["state:fuelreq"]; const kraftstoff = (fr && fr.lohnabzuege) || [];
+    let fuhrpark = [];
+    const BG = await imp("src/modules/fuhrpark/bussgeld.js").catch(() => null);
+    if (BG && typeof BG.bussgeldAbzugAn === "function" && BG.bussgeldAbzugAn() && typeof BG.bestaetigteFuhrparkAbzuege === "function") {
+      const fp = keys["state:lohnabzug_fuhrpark"]; fuhrpark = BG.bestaetigteFuhrparkAbzuege((fp && fp.entscheidungen) || []) || [];
+    }
+    const out = abzuegeJeMitarbeiter({ antraege, kraftstoff, monat, fuhrpark });
+    const je = { Vorschuss: { n: 0, centimes: 0 }, Kraftstoff: { n: 0, centimes: 0 }, Fuhrpark: { n: 0, centimes: 0 }, andere: { n: 0, centimes: 0 } };
+    for (const liste of (out.positionen ? out.positionen.values() : [])) for (const p of liste) {
+      const sorte = ["Vorschuss", "Kraftstoff", "Fuhrpark"].find((x) => String(p.bezeichnung || "").startsWith(x)) || "andere";
+      je[sorte].n++; je[sorte].centimes += C(p.betrag);
+    }
+    return je;
+  } catch (e) { return { fehler: String((e && e.message) || e).replace(/[^\x20-\x7e]/g, "?").slice(0, 160) }; }
+}
 
 try {
   const B = await imp("src/data/backendFlag.js").catch(() => null);
@@ -36,6 +63,7 @@ try {
   const summe = Object.fromEntries([...FELDER, "auszahlung"].map((f) => [f, zeilen.reduce((s, z) => s + z[f], 0)]));
   const agg = { monat, lignes: zeilen.length, lignesBaustelle: zeilen.filter((z) => z.bereich === "baustelle").length,
     lignesBuero: zeilen.filter((z) => z.bereich === "buero").length, centimes: summe, md5Lignes: md5(JSON.stringify(zeilen)) };
+  if (abzuege) agg.abzuege = { an: await abzugAgg(karte), aus: await abzugAgg(karteAus || karte) };
   process.stdout.write("\n@@CMP-PAIE@@" + JSON.stringify(agg) + "\n");
   process.exit(0);
 } catch (e) {
