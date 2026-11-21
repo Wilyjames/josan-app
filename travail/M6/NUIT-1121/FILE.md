@@ -21,13 +21,13 @@
 | 17 | css-chatname (m + d) | m8/nuit-css-d-chatname-1121 @f21e2a5ec5 (arbre fa730f0a0f07 ; contient b26c4f3315) | CSS 2 lignes komm12-ma-premium.css (l.150, l.215) | rendu (6j6d, a8qv) ; portes 0 ; train CSS |
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-rouges-1121 @73f2e78aa0 (banc rouge seul) | app, Bestätigung | APRÈS CONF2-1, SEUL, OUI M3 ; fréquence à mesurer |
 | 19 | ANWESEN-1 garde présence = occupant | à venir | app, PAIE | APRÈS CONF2-1, SEUL, OUI M3 |
-| 20 | mitteilung-loeschen-glocke | m8/nuit-mitteilung-loeschen-glocke-1121 @2b7f61735d | app (MsgsView) | clé mitteilungen:loeschen_glocke_1121 AUS + banc hors ligne + LAUF 4 demandés ; train d'app |
+| 20 | mitteilung-loeschen-glocke | (482128f816, mémoire) | — | RETIRÉ (lhn2) : MsgsView n'est plus monté (portail anfrZiel mort) ; jamais posé |
 | 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @57fb7dd474 (arbre 990b975539ca) | app (fuhrpark/repository.js 3+/3−) | banc PGlite tables demandé ; train d'app |
 | 22 | maheute-homonym | m8/nuit-maheute-homonym-1121 @b036188f1f (arbre c2436ee88208) | app (maHeute, MaHeute.jsx, LageMitarbeiter.jsx) | clé neuve maheute:homonym_maid_1121 AUS + R9 + mesure demandés ; avis M3 |
 | 23 | bancs à date fixe | m8/nuit-bancs-date-1121 (à venir) | bancs seuls | OUI ; train de bancs avec p084-05 |
 | 24 | css-d-lohn-kontrast | m8/nuit-css-d-lohn-kontrast-1121 @e0677115b1 (arbre 7cfbe8e5d361) | styles.js 2+/2− ; OUI M3 pnrl | SEUL ; LAUF 4 jouée |
 | 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @ed1a805f02 (arbre 5cf768b73598) | app (kraftstoff/repository.js 2+/2−) | PGlite tables demandé ; train d'app avec n°21 |
-| 26 | css-m-glocke-zeit | m8/nuit-css-m-glocke-zeit-1121 @00b0610178 (+ tête empilée css-d à venir) | styles.js l.2482 | attend la tête empilée ; SEUL sauf avis CTRL |
+| 26 | css-glocke-zeit (m + d) | m8/nuit-css-d-glocke-zeit-1121 @ca32891128 (arbre 8815ee102768 ; contient 00b0610178) | styles.js l.2482 | une tête ; SEUL sauf avis CTRL |
 | 27 | ks-chat-zuruecknehmen-knopf | à venir | app (TransaktionsChat, TankBlattFil), clé neuve kraftstoff:chat_zuruecknehmen_knopf_1121 AUS | OUI pour coder ; captures au propriétaire ; SEUL ; garde serveur = lot séparé |
 | 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 @78f3789d79 (arbre 9c5235a4277a) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
 | 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @2a4b6e9469 (arbre 9e4305dba081) | app (verwaltung) | clé verwaltung:anforderung_erledigt_1121 AUS demandée ; train d'app |
