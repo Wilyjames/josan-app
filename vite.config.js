@@ -32,7 +32,7 @@ const ZEITBAENKE = [
   'src/__tests__/perf-0511/*-zeit.test.{js,jsx}',   // PERF 05.11 (revue train 16) : les gains chronométrés de perf-0511
   'src/modules/dispoteam/__tests__/dispoteam-modern-browser.test.js',   // KOMM-9 08.11 (règle C) : « Commit < 16 ms » au navigateur — seul, après le reste
 ]
-const AUSSCHLUSS = [
+const AUSSCHLUSS = [...String(process.env.BANK_AUSSCHLUSS || '').split(',').map((m) => m.trim()).filter(Boolean),   // n°164 (21.11) : les projects remplacent l'exclude de la CLI — BANK_AUSSCHLUSS="motif,motif" exclut des deux projects ; absente : la liste d'hier
       '**/node_modules/**', '**/dist/**', '**/cypress/**',
       '**/.{idea,git,cache,output,temp}/**',
       '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
