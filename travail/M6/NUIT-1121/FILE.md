@@ -30,7 +30,7 @@
 | 26 | css-glocke-zeit (m + d) | m8/nuit-css-d-glocke-zeit-1121 @ca32891128 (arbre 8815ee102768 ; contient 00b0610178) | styles.js l.2482 | une tête ; SEUL sauf avis CTRL |
 | 27 | ks-chat-zuruecknehmen-knopf | à venir | app (TransaktionsChat, TankBlattFil), clé neuve kraftstoff:chat_zuruecknehmen_knopf_1121 AUS | OUI pour coder ; captures au propriétaire ; SEUL ; garde serveur = lot séparé |
 | 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 (NE PAS prendre 78f3789d79 : kontrollen ① ; tête finale à venir) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
-| 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @2a4b6e9469 (arbre 9e4305dba081) | app (verwaltung) | clé verwaltung:anforderung_erledigt_1121 AUS demandée ; train d'app |
+| 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @26cd800231 (arbre 26a6ecb34d70) | app (verwaltung), clé verwaltung:anforderung_erledigt_1121 AUS | prêt (ysr4) ; kontrollen 10/10 ; train N2 |
 | 30 | css-glocke-knopf (m + d) | m8/nuit-css-d-glocke-knopf-1121 @a03f710ace (arbre dfb37e113d1d) | styles.js l.2542 | une tête ; train styles.js demandé à CTRL |
 | 31 | clé abwesenheit:zurueck_frisch = an | — (prod read_from) | interrupteur | R9 PASS (7ub6) ; OUI M3 ke8j ; staging an 01:16:24Z ; verdict CTRL demandé (1022 23c6cf55c813) |
 | 32 | css-d-frage-gefahr | m8/nuit-css-d-frage-gefahr-1121 @8d22a7709a (arbre cefa369de733) | JSX partagé Bestaetigen.jsx 1+/1− (couleur) | LAUF 4 entière exigée ; train d'app |
@@ -39,7 +39,8 @@
 | 35 | lnw-glocken | m8/nuit-lnw-glocken-1121 @ec0f681f69 (complément clé à venir) | app (ln) | clé ln:glocken_nach_entscheidung_1121 AUS en cours ; train d'app |
 | 36 | dispofaden-glocke | m8/nuit-dispofaden-glocke-1121 @adf9f4015e (arbre e9c9bbdad90e) | app (maTeamB1), clé team:dispofaden_glocke_gelesen_1121 AUS | LAUF 4 jouée, kontrollen 10/10 ; train N2 |
 | 37 | css-m-plan-inhalt | m8/nuit-css-m-plan-inhalt-1121 @fb52df66d0 (arbre d3ca68bfa00f) | styles.js l.15124 | portes 0 ; train styles.js |
-| T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
+| 38 | stunden-nach-fiche | à venir | app, App.jsx l.20011, clé ma:stunden_nach_fiche_1121 AUS | OUI M6 après mesure ; OUI M3 demandé ; SEUL |
+| T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
 
