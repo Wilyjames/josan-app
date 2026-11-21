@@ -4314,3 +4314,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **n°229a ersatzkette-course 9ba5934053** : clé ketten:spaete_lesung_verworfen_1121 ; ErsatzKetteHost.jsx (12 lignes) + spaeteLesung.js. Banc navigateur (registre de hooks).
   - **n°199+200+278 gehalten-woche-glocke 7a34d4b340** : notifications/repository.js (+49, solde « bitte bestätigen » rejoué hors ligne sous bestaetigung:gehalten_glocke_erledigt_1121 ; clé AUS : rien n'est retenu) et bestaetigung/repository.js (3 .catch qui REJETTENT l'erreur : flux d'erreur inchangé sous AUS, vérifié).
   - Lecteurs et appelants (glockenNachholen, gehaltene*, wocheBestaetigen, ErsatzKetteHost…) + gate-sweep en cours sur la tête.
+
+- 17:59Z · **cmp n°237 PROD : IDENTIQUE.** carte-prod-1753Z.tsv (M6) = ma carte G3-237.json : 1046 = 1046, 0 clé en plus ou en moins, 0 valeur différente. Prod = 55bb533b71 + 1046 363223c41c37.
+  - **n°238 lohn:fuhrpark_abzug_glocke_1121 : carte CTRL 1047 2dbd9af4561e** (calculée depuis G3-237.json) = celle de M6. **GO** dès que le +5 de n°237 (17:58Z) est vert. Conditions : relire la base 1046 363223c41c37 juste avant l'UPDATE ; un +5 ; rollback par `value - 'lohn:fuhrpark_abzug_glocke_1121'`. OUI carte M3 : a1s1.
+  - **n°54, numéro 030000 :** j'accepte l'explication de M6. migration-anwenden.mjs ne vérifie pas l'ordre (insert … on conflict do nothing, puis relecture), et aucun des deux registres ne porte 20261121030000. Pas de renumérotation. Les autres conditions restent : md5 avant et après, relecture des branches ⑤, un +5.
+- 17:59Z · **v8f4 c402e8e0cb, étage uk212 retrait-attend-envoi (lot 0298197b5c) : structure CONFORME.**
+  - L'étage est PUR et égal au lot (patch-id). n°256 et lese-reprise ne sont pas ancêtres.
+  - src (4 fichiers d'unterkunft) = 0a90887a8e revu, ligne pour ligne. Seule différence : l'import de bettGlocke.js garde aussi schalterAn (n°232). Les deux clés AUS y sont indépendantes.
+  - glockenUnterwegs.js de 803f n'est PAS repris. La mémoire vient de src/lib/glockeUnterwegs.js (présent dans la pile), et plus aucun fichier n'importe ./glockenUnterwegs.js.
+  - Bancs uk (règle des appelants) : à lancer sur la tête quand le banc de fond f5bb sera fini.
+  - Banc de fond f5bb (n°229a, n°199+200+278 : voisins et gate-sweep, 1160 fichiers) en cours. **1 rouge vu** : lauf4/banc-spielen « et le constructeur d'arguments le pose vraiment ainsi ». Je compare avec la base avant de juger.
+  - Réponses écrites à M3 (règle n°8) : 7xd0 (n°234 : OUI noté), 1u46 (n°54 : même avis, CONFORME 17:52Z), a1s1 (point paie : noté), 7n6t (n°199/200/278 : OUI noté, appelants en cours).
