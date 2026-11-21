@@ -69,7 +69,7 @@ describe("NUIT 21.11 · Fahrgemeinschaft — la clé du retrait : AUS = l'app d'
     await fgVorschlagRepository.speichern({ datum: TAG, baustelle: BS, vorschlaege: [VORSCHLAG()] }, "EL"); await _fgGlockenRuhe();
     const ids = [...(await moeglich("fahrgemeinschaft")), ...(await moeglich("einsatzleiter"))].map((n) => n.id).sort();
     expect(ids).toEqual(fgVorschlagGlockenIds(TAG, BS, FG_VORSCHLAG_EMPFAENGER).sort());
-    expect(fgVorschlagGlockenIds("", BS)).toEqual([]); expect(fgVorschlagGlockenIds(TAG, " ")).toEqual([]);
+    expect(fgVorschlagGlockenIds("", BS, FG_VORSCHLAG_EMPFAENGER)).toEqual([]); expect(fgVorschlagGlockenIds(TAG, " ", FG_VORSCHLAG_EMPFAENGER)).toEqual([]); expect(fgVorschlagGlockenIds(TAG, BS), "sans liste de rôles : rien, pas de liste par défaut").toEqual([]);
   });
   it("fgVorschlagNochOffen : seule une AUTRE proposition OUVERTE du même jour × Baustelle retient la cloche", () => {
     const L = [{ id: "a", datum: TAG, baustelle: BS, status: "Vorschlag" }, { id: "b", datum: TAG, baustelle: "bs-nord", status: "Bestätigt" }, { id: "c", datum: "2026-12-11", baustelle: BS, status: "Vorschlag" }, { id: "d", datum: TAG, baustelle: "BS-Süd" }];
