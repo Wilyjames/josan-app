@@ -448,7 +448,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     if (!p) continue;
     out.push(dok({
       id: "pr:" + p.id, dateiId: p.unterschriftId,
-      name: `${p.art === "rueckgabe" ? "Rückgabe" : "Übernahme"} · ${p.kennzeichen || ""} · ${p.km || 0} km`,
+      name: `${p.art === "rueckgabe" ? "Rückgabe" : "Übernahme"} · ${p.kennzeichen || ""} · ${p.km || 0} km` + (p.widerrufen ? " · widerrufen" : ""),   // NUIT 21.11 (n°188 e) : un PV révoqué le DIT (texte seul)
       kategorie: "protokoll", bezug: p.maName,
       datum: p.ts, wer: p.wer, herkunft: { view: "fzprotokoll", id: p.id },
     }));
