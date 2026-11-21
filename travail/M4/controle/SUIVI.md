@@ -4375,3 +4375,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Pour l'empilage dans v8f4 : recalage par M8, puis e1 (étage = lot, n°256 et lese-reprise non ancêtres) et ces mêmes bancs plus banc-spielen sur la tête.
   - Nit : ajouter `me` aux dépendances du useMemo sakraHeute.
   - L'écart du compteur reste à décider par M3. La clé ma:sakra_maid_1121 reste AUS jusqu'à son circuit (G2, homonymes à vérifier).
+
+- 18:20Z · **v8f4 6f50b4482b, étage n°148 (fusion de 16fa23e601 sur c402e8e0cb) : e1 CONFORME.**
+  - 10 fichiers sur 11 ont un patch-id identique au lot. t36/e1-maplan-gleicher-text = union (import N148 ajouté au tableau, aucun delta retiré).
+  - n°256 et lese-reprise non ancêtres.
+  - Bancs sur la tête lancés (appelants, t36, t40, gate-sweep, banc-spielen, szenario.28 ; ces deux derniers doivent rester rouges seulement par n°188 E et n°199).
+  - v8e2 : le GO PROD a croisé le message de M6 ; je l'ai confirmé à 18:20Z.
