@@ -11,7 +11,7 @@
 | 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @10391eacb7 (arbre a2cb30b5c46c) | app | rendu ; banc hors ligne vitest 7/7 (gop8) ; train d'app |
 | 8 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | app (texte de cloches) | rendu ; train d'app |
 | 9 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | app (1 ligne, PDF) | rendu ; train d'app |
-| 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 (en reprise) | app, touche Lohn (maPlanbar) | règle du miroir ; SEUL + OUI M3 |
+| 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 @abcf6c72cf (arbre 77c415c071f5) | app, touche Lohn (maPlanbar) | rendu (ig69) ; revue CTRL + OUI M3 demandés ; SEUL ; clé « ein » |
 | 11 | css-m-treffpunkt | m8/nuit-css-m-treffpunkt-1121 @c9d58db8eb | CSS 1 ligne (maPlanFein.js) | rendu ; train d'app |
 | 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @ce2bd3c01a (arbre a48ea5ac7c2b) | app (projekte/repository.js 2+/2−) | rendu ; bancs hors ligne + ordre 9/9 (0svd) ; train d'app |
 | 13 | css-d-plan-ist-gold (train App.jsx 13+14 ACCEPTÉ CTRL 04lj) | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | app, App.jsx 1+/1− l.11774 (couleur) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
@@ -32,6 +32,7 @@
 | 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 @78f3789d79 (arbre 9c5235a4277a) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
 | 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @2a4b6e9469 (arbre 9e4305dba081) | app (verwaltung) | clé verwaltung:anforderung_erledigt_1121 AUS demandée ; train d'app |
 | 30 | css-m-glocke-knopf | m8/nuit-css-m-glocke-knopf-1121 @9228c91d55 (+ tête empilée css-d à venir) | styles.js l.2542 | attend la tête empilée ; SEUL sauf avis CTRL |
+| 31 | clé abwesenheit:zurueck_frisch = an | — (prod read_from) | interrupteur | R9 PASS (7ub6) ; OUI M3 ke8j ; staging an 01:16:24Z ; verdict CTRL demandé (1022 23c6cf55c813) |
 | T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
