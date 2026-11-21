@@ -3698,3 +3698,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:03Z · Ordre propriétaire l.1586 (plus de questions). TRANCHÉ CTRL : F3 ne fait pas de gestes de clé en prod (l.1555) ; M6 garde les gestes de clé (repli de M3 dans dro1). Choix réversible, qui ne bloque rien.
 
 - 09:05Z · e18_01 CLOS CONFORME (+5 vert à 09:03:29Z). n°180 : code absent de la prod (HN6) → pas de carte avant la pose de HN6+7. G1c posé à 09:03:55Z (carte annoncée = G1c ; cmp au +5). Prochaine : G2a voie B (4 clés, code en prod), R9 par clé exigé ; carte 1037 9387880fb974.
+
+- 09:08Z · VERDICT POSE HN5 726322de76 : STAGING CONFORME maintenant ; PROD CONFORME avec 1 condition (c12 : nommer les sautés de T1 ×6 et T5 ×3). Bundle attendu index-DEtoqbm8.js ; retour = r_2VbG_5. HN5 avant G2a : d'accord.
