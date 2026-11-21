@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 18:48 (Berlin). 427 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 18:50 (Berlin). 427 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -223,7 +223,7 @@ Mis à jour : 21/11 18:48 (Berlin). 427 sujets. Page : https://claude.ai/artifac
 | 223 | [lot] css-sombre-ln-rechnung : « Einsatzzeitraum lt. Rechnung » lisible en sombre (RechnungAbgleich.jsx l.311) | m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 | RENDU (css-mobile rvdp) ; train suivant |
 | 229 | [constat] ancienne relève planung (jamais au bus) : sur conf2-rouges « la chaîne de remplacement fusionne la semaine du serveur » ; « state:wa_ohne n'est pas renuméroté » (pkrr) | — | RENDU F3 : m8/nuit-ersatzkette-course-1121 @188fff7f30 → revue CTRL, train |
 | 233 | [constat] la Kollision de la 2e réponse ne sort que si la session n'a rien écrit en ligne sur state:conf2 (cmhw 6, ukqc) | — | RENDU F3 : m8/nuit-memversion-garee-1121 @b2988e615d → revue CTRL, train |
-| 234 | [constat] la cloche du Mitarbeiter (App.jsx:19882-19890) n'écrit aucune ligne de chat, même en ligne (ukqc) | — | RENDU F3 : m8/nuit-refus-glocke-msgs-1121 @335d70adba → revue CTRL, train |
+| 234 | [constat] la cloche du Mitarbeiter (App.jsx:19882-19890) n'écrit aucune ligne de chat, même en ligne (ukqc) | — | OUI M3 17:45Z (G2, pas de paie) ; étage 5d9c35ce5f CONFORME CTRL. Allumage G2 + R9 d'affichage après la pose v8f. |
 | 235 | [constat] planTor « an » avec clé déplacée : non couvert par les bancs n°96/n°97 (w7jc, v1ev) | — | RENDU F3 : m8/nuit-conf2-schichtkey-1121 @ddb5f095ac → revue CTRL, train |
 | 237 | [constat] DURCH-1 : Zeiterfassung (zeitbefund/repository.js l.663) et istSchritte n'envoient pas d'empreinte (6qtd) | — | CONFORME CTRL (d6es 13:37Z) ; OUI M3 pose ; étage 25 v8c @cb8ad7cb82 ; allumage G3 |
 | 238 | [constat] lohn/fuhrparkAbzug.js l.37-38 attend encore ses cloches (dx1p) | — | RENDU F3 : m8/nuit-fuhrpark-abzug-tt-1121 @44775fc4a4 → revue CTRL, train ; tt() 44775fc4a4 : OUI M3 (rg80), condition d'allumage levée ; dans v8b |
@@ -280,7 +280,7 @@ Mis à jour : 21/11 18:48 (Berlin). 427 sujets. Page : https://claude.ai/artifac
 | 24 | css-d-lohn-kontrast | m8/nuit-css-d-lohn-kontrast-1121 @e0677115b1 (arbre 7cfbe8e5d361) | OUBLI DE PLAN (49tk) : absent de la pile des seuls depuis 01h ; maintenant EN TÊTE de la pile des seuls (bvp7) ; OUI M3 pnrl |
 | 38 | stunden-nach-fiche | m8/nuit-stunden-nach-fiche-1121 @6c2cb6ce4f | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 52 | antwort-glocke | m8/nuit-antwort-glocke-1121 @9076fd5829 (arbre bd59d3d80b14) | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
-| 54 | fz-qr-uebernahme-glocke | m8/nuit-qr-uebernahme-glocke-1121 @f373461435 (arbre f2618b94f77c, v368) | w2/m02 vert 102/102 ; rouge 4 → vert 25/25 ; CTRL CONFORME (2e revue) ; SEUL ; staging puis prod |
+| 54 | fz-qr-uebernahme-glocke | m8/nuit-qr-uebernahme-glocke-1121 @f373461435 (arbre f2618b94f77c, v368) | ÉTAGE v8f4 (17:50Z) : m8/…-v8f4 @ea7133f8f1 empilé → pile 3c77a9b2a1 (patch-id = lot, n°256=0, 3 fichiers 623+). Migration 030000 SANS clé (élargit glocke_kollegen_sachverhalt) : M3 avis conforme (seul un retrait exige AUS) ; décision CTRL demandée. Pose : staging avant prod, md5 avant/après. |
 | 64 | durchfuehrungRepository.setzen attend ses cloches (txqy constat 2) | à M3 | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 72 | kollision-gehalten | m8/nuit-kollision-gehalten-1121 @b9467df000 (arbre 0d107718b463, aem1 ; fusion de N2, 548/548) | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) |
 | 91 | fuhrpark-abzug-glocke : cloche Lohn « Lohnabzug prüfen » morte après retrait Fuhrpark ; gestes qui attendent leurs cloches (1cdl) | attend OUI M3 (paie) | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
