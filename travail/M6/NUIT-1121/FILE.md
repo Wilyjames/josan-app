@@ -106,4 +106,4 @@ CTRL 6soo (01:31Z) : N1 sans n°7/12 ; n°21/25 admis ; train styles.js ACCEPTÉ
 
 ORDRE verwaltung/repository.js (ligne d'import commune) : n°29 → n°43 dok-pruefung → n°49 dok-wiederhergestellt (tête a4b02be053, N2) → vw17 n°10 (empilé sur a4b02be053, SEUL).
 
-TRAIN N1 ASSEMBLÉ : m6/train-n1-1121 @8986bb8c7f (arbre 2fd434ec8884), revues CTRL 5u8d CONFORMES ; chaîne + portes 0 ; banc 279/279 ; suite entière lancée 02:07Z (M6 1-2+piège, ASM 3-4, Proj 5-6, CTRL 7-8).
+TRAIN N1 EN PROD 03:26Z (index-tB8iVzlw.js, +5 vert) — ASSEMBLÉ : m6/train-n1-1121 @8986bb8c7f (arbre 2fd434ec8884), revues CTRL 5u8d CONFORMES ; chaîne + portes 0 ; banc 279/279 ; suite entière lancée 02:07Z (M6 1-2+piège, ASM 3-4, Proj 5-6, CTRL 7-8).
