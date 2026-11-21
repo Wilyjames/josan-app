@@ -16,6 +16,8 @@ import { MEM, setDemo, sGet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { verwaltungRepository as V, VERWALTUNG_KEY } from "../../modules/verwaltung/repository.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
+import { ANFORDERUNG_ERLEDIGT, anforderungErledigtAn } from "../../modules/verwaltung/anforderungGlocke.js";
 
 const MA = "m01";
 const typLegen = async (name) => {
@@ -25,8 +27,9 @@ const typLegen = async (name) => {
 };
 const offen = async () => ((await notificationsRepository.meldungenVomTyp(["dokument_angefordert"])) || []).map((m) => m.id).sort();
 
-beforeEach(() => { setDemo(false); for (const k of Object.keys(MEM)) delete MEM[k]; setVerlaufAkteur({ name: "Bank", rolle: "verwaltung" }); });
-afterEach(() => { vi.restoreAllMocks(); });
+const schalter = (wert) => _readFromFuerBank(wert == null ? {} : { [ANFORDERUNG_ERLEDIGT]: wert });
+beforeEach(() => { schalter("an"); setDemo(false); for (const k of Object.keys(MEM)) delete MEM[k]; setVerlaufAkteur({ name: "Bank", rolle: "verwaltung" }); });
+afterEach(() => { vi.restoreAllMocks(); _readFromFuerBank(null); });
 
 describe("verwaltung · la pièce enregistrée solde sa réclamation", () => {
   it("la pièce NEUVE du type réclamé retire la cloche ; la réclamation d'un AUTRE type reste", async () => {
@@ -69,5 +72,20 @@ describe("verwaltung · la pièce enregistrée solde sa réclamation", () => {
     expect(r && r.id).toBeTruthy();
     const S = await sGet(VERWALTUNG_KEY, {});
     expect((S.maDokumente || []).some((d) => d.id === r.id)).toBe(true);
+  });
+
+  it("TÉMOIN — clé AUS (absente, ou toute valeur autre que « an ») : aujourd'hui, la porte des cloches n'est pas appelée, la réclamation reste", async () => {
+    for (const wert of [null, "aus", "ein", true]) {
+      schalter(wert);
+      expect(anforderungErledigtAn(), String(wert)).toBe(false);
+      const t = await typLegen("Bank-Nachweis F n1121 " + String(wert));
+      await V.dokumentAnfordern({ mitarbeiterId: MA, typId: t, akteur: "Bank" });
+      const tuer = vi.spyOn(notificationsRepository, "zurueckziehenAlle");
+      await V.dokumentSpeichern({ mitarbeiterId: MA, typId: t, ausgestelltAm: "2026-11-20", ablaufAm: "2027-11-20" });
+      await new Promise((r) => setTimeout(r, 60));
+      expect(tuer, String(wert)).not.toHaveBeenCalled();
+      expect(await offen()).toContain(`dokument-angefordert:${MA}:${t}`);
+      tuer.mockRestore();
+    }
   });
 });

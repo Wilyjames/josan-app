@@ -16,9 +16,21 @@
 //  En tâche de fond et sans jamais lever : l'enregistrement d'une pièce
 //  n'attend pas la porte des cloches (hors ligne, réseau mort).
 //  Module propre : repository.js est cité par numéro de ligne.
+//
+//  INTERRUPTEUR `verwaltung:anforderung_erledigt_1121`, AUS (verdict M6 x54z :
+//  le lot RETIRE quelque chose que le travailleur voit → clé neuve éteinte).
+//   · AUS (défaut, pas d'entrée) : aujourd'hui, octet pour octet —
+//     `dokumentSpeichern` n'appelle pas `anforderungErledigen`, aucune cloche touchée ;
+//   · « an » : la pièce enregistrée retire sa réclamation, en tâche de fond.
+//  Fiche : docs/schalter/verwaltung-anforderung-erledigt-1121.md.
 //  Banc : src/__tests__/nuit-1121-personal/dokument-angefordert-erledigt.test.js
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { schalterAn } from "../../data/backendFlag.js";
+
+export const ANFORDERUNG_ERLEDIGT = "verwaltung:anforderung_erledigt_1121";
+/** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
+export function anforderungErledigtAn() { try { return schalterAn(ANFORDERUNG_ERLEDIGT) === true; } catch { return false; } }
 
 /** L'id de la cloche de réclamation — la forme que `dokumentAnfordern` écrit. */
 export const anforderungGlockeId = (maId, typId) => {

@@ -217,7 +217,7 @@ import {
   funktionenVon, funktionsSchluessel,
   jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen } from "./anforderungGlocke.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
 // recopie pas sa règle : `state:sonstige_antraege` est le magasin de R18.
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
@@ -871,7 +871,7 @@ const kv = {
       vorher: heikel ? null : (alt ? (alt.ablaufAm || "—") : null), nachher: heikel ? "Nachweis erfasst" : (neu.ablaufAm || "—"),   // DROITS-FUITES B2 tour 2 : une pièce médicale ne dit au journal ni son échéance ni son type
       details: { mitarbeiterId: neu.mitarbeiterId, ...(heikel ? { medizinisch: true } : { typId: neu.typId }),
         fname: heikel ? null : sensibel.fname,
-        ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } }); void anforderungErledigen(neu, alt, notificationsRepository);   // nuit 21.11 : la pièce enregistrée solde « Dokument angefordert » chez le Mitarbeiter (anforderungGlocke.js), en tâche de fond
+        ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } }); if (anforderungErledigtAn()) void anforderungErledigen(neu, alt, notificationsRepository);   // nuit 21.11 : la pièce enregistrée solde « Dokument angefordert » chez le Mitarbeiter (anforderungGlocke.js), en tâche de fond
     return gesteFertig(dok, { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) });
   },
 
