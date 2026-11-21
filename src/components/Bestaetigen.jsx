@@ -23,7 +23,7 @@
 //  à saisir rend le geste volontaire, et il est le SEUL à débloquer le bouton.
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
-import { C } from "../styles.js";
+// M8 21.11 : l import de C (styles.js) est parti avec la derniere couleur en dur de ce fichier — les jetons du theme suffisent.
 import { wortStimmt } from "../lib/frage.js";
 // La règle du libellé vit dans son fichier (Fast Refresh + testabilité).
 import { labelZusatz } from "./bestaetigenLabel.js";
@@ -147,7 +147,7 @@ export default function Bestaetigen({
               absurde, et la vraie cause — le champ obligatoire vide — n'était
               dite nulle part. Le titre nomme désormais CE QUI MANQUE. */}
           <button ref={geheimnis ? okRef : undefined}
-            className="btn-prim" style={gefahr && !geheimnis ? { background: C.red } : undefined}
+            className="btn-prim" style={gefahr && !geheimnis ? { background: "var(--st-gefahr)", color: "var(--st-voll-tx)" } : undefined /* M8 21.11 : la paire de jetons de la pastille (l. 80) — l encre de l or sur le rouge tombait a 2,06:1 */}
             disabled={!frei} aria-disabled={!frei}
             title={frei ? undefined
               : (wort && !wortStimmt(wort, wortEingabe)
