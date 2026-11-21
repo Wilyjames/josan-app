@@ -8,7 +8,7 @@ n	branche@tete	verdict	priorite	mesure(present/applicable/conflit)	raison
 7	m1/ba-22-d5-39-1113@a25007278a	ABSORBÉ	-	16/0/10	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
 8	a/u-app1-f-1111@806a725da7	PLUS TARD	P2	0/0/1	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 9	a/u-app3-e-1111@8e6e0f5c5e	PLUS TARD	P2	0/0/2	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-10	coord/lohn-mineurs@14af4c53ce	ABSORBÉ	-	77/1/64	migrations déjà en prod (même fichier) (41/42) ; SAUF 20261107155100 lohn_mineurs_lohnfreigabe_ohne_brutto → ligne à part PLUS TARD P1
+10	coord/lohn-mineurs@14af4c53ce	ABSORBÉ	-	77/1/64	migrations déjà en prod (même fichier) (41/42) ; migration 20261107155100 absorbée (ligne 87)
 11	m1/lohn-algo-okt-1111@d549498862	PLUS TARD	P1	1/0/3	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 12	m2/zero-pr-dispo-l-04-1111@fb45682837	ABSORBÉ	-	43/0/40	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
 13	m2/audit-parcours-1111@76f59c4e63	PLUS TARD	P2	2/1/4	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
@@ -20,7 +20,7 @@ n	branche@tete	verdict	priorite	mesure(present/applicable/conflit)	raison
 19	a/l-audit-lohn-1111@bdba06a317	PLUS TARD	P1	0/0/5	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 20	a/w1-verlauf-lib-1112@3600fbe41b	REFUSÉ	-	0/1/1	clé refusée verlauf:ganz (migration verlauf_seite_brut)
 21	audit/vorschlag-d16-zuschlag-basis@8811bcbee9	PLUS TARD	P1	1/0/4	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-22	coord/lohn-ouverts@cfc21c8bb1	ABSORBÉ	-	17/2/32	migrations déjà en prod (même fichier) (8/9) ; SAUF 20261107190100 lohn_ouverts_ld7_freigabe_ohne_betrag → ligne à part PLUS TARD P1
+22	coord/lohn-ouverts@cfc21c8bb1	ABSORBÉ	-	17/2/32	migrations déjà en prod (même fichier) (8/9) ; migration 20261107190100 absorbée (ligne 88)
 23	coord/paie-reelle@473e11bdc6	PLUS TARD	P1	3/0/7	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 24	coord/preuves-paie-reelle-a@e8230dbc22	PLUS TARD	P1	3/0/7	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 25	coord/stat-mineurs@fabec25743	PLUS TARD	P1	0/0/2	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
@@ -85,5 +85,5 @@ n	branche@tete	verdict	priorite	mesure(present/applicable/conflit)	raison
 84	m2/zero-plan-woche-archiv-1112@a3d89a4320	REFUSÉ	-	0/1/1	clé planung:woche_archivieren refusée
 85	mises-a-jour-374-379@b4b2c130ba	PLUS TARD	P2	0/0/7	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 86	p4-korrektur-ln-leistungszeitraum@84cceb4a6f	PLUS TARD	P2	0/0/4	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-87	coord/lohn-mineurs: migration 20261107155100	PLUS TARD	P1	-	migration paie mineurs absente de la prod : mesurer si son effet existe ailleurs
-88	coord/lohn-ouverts: migration 20261107190100	PLUS TARD	P1	-	migration paie ld7 absente de la prod : mesurer
+87	coord/lohn-mineurs: migration 20261107155100	ABSORBÉ	-	-	mesure F3 ym13 : effet déjà en prod via 20261113433000_ld7_lohnfreigabe_brutto_recht ; NE JAMAIS POSER (déferait la v2)
+88	coord/lohn-ouverts: migration 20261107190100	ABSORBÉ	-	-	mesure F3 ym13 : effet déjà en prod via 20261113433000_ld7_lohnfreigabe_brutto_recht ; NE JAMAIS POSER (déferait la v2)
