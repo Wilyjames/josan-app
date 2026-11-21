@@ -18,7 +18,7 @@ import { darfSchreiben } from "../../lib/roles.js";
 import { heuteIso, berlinDatum } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js";
 import { bussgeldAbzugAn, abzugArtFuerEreignis, abzugVorschlagFehler, abzugVorschlagSatz, ABZUG_ARTEN } from "./bussgeld.js";
 
 const FUHRPARK_KEY = "state:fuhrpark";   // = repository.js#FUHRPARK_KEY
@@ -26,7 +26,7 @@ const LEER = { fahrzeuge: [], ereignisse: [] };
 const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
 const uid = () => (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID()
   : Date.now() + "-" + Math.random().toString(36).slice(2, 10);
-const fpMelden = (n) => notificationsRepository.sende(n).catch((e) => console.warn("[fuhrpark] notification", e));
+const fpMelden = (n) => { imHintergrund(() => unterwegsMerken(n && n.id, notificationsRepository.sende(n)), "[fuhrpark] notification"); };   /* NUIT 21.11 (n°91, OUI de M3) — les cloches de cette porte partent EN TÂCHE DE FOND, l'une après l'autre dans l'ordre demandé (comme hier, quand le geste les attendait), sans qu'aucun geste ne les attende ; une cloche MUETTE ne retient la suivante que FP_ABZUG_GLOCKE_FRIST_MS ; un refus est avalé (console.warn), comme hier. `_fpAbzugGlockenRuhe` : pour les bancs, rend la main quand la file est vide. Schalter neuf, Standard AUS (= hier) : fuhrpark:abzug_glocke_zurueck_1121 — la proposition retirée emporte la cloche du Lohn ; fiche docs/schalter/fuhrpark-abzug-glocke-zurueck-1121.md */ export const FP_ABZUG_GLOCKE_FRIST_MS = 4000; export const FP_ABZUG_GLOCKE_ZURUECK_SCHALTER = "fuhrpark:abzug_glocke_zurueck_1121"; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, FP_ABZUG_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _fpAbzugGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); } /* Le RETRAIT attend la fin de l'ENVOI encore en route du même id (FP_ABZUG_GLOCKE_NACHLAUF_MS au plus) : la file ne retient une cloche lente que sa borne, son envoi continue derrière, et un retrait passé devant lui laissait la cloche arriver après. L'ordre et le délai des autres cloches ne changent pas. */ export const FP_ABZUG_GLOCKE_NACHLAUF_MS = 60000; const glockenUnterwegs = new Map(); function unterwegsMerken(id, p) { if (!id || !p || typeof p.then !== "function") return p; const fertig = p.then(() => {}, () => {}); glockenUnterwegs.set(id, fertig); fertig.then(() => { if (glockenUnterwegs.get(id) === fertig) glockenUnterwegs.delete(id); }); return p; } function nachUnterwegs(id) { const offen = glockenUnterwegs.get(id); if (!offen) return Promise.resolve(); let uhr = null; return Promise.race([offen, new Promise((r) => { uhr = setTimeout(r, FP_ABZUG_GLOCKE_NACHLAUF_MS); })]).finally(() => { if (uhr) clearTimeout(uhr); }); } function glockeZurueckAn() { try { return schalterAn(FP_ABZUG_GLOCKE_ZURUECK_SCHALTER) === true; } catch { return false; } }
 async function spure(e) {
   try {
     const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
@@ -96,7 +96,7 @@ const _roh = {
     if (!e || !e.abzug || e.abzug.status !== "vorgeschlagen") return e || null;
     const neu = { ...e, abzug: { ...e.abzug, status: "zurueckgezogen", zurueckgezogenVon: bearbeiter || null,
       zurueckgezogenAm: new Date().toISOString(), zurueckGrund: clean(grund) } };
-    await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((x) => (x.id === e.id ? neu : x)) });
+    await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((x) => (x.id === e.id ? neu : x)) }); if (glockeZurueckAn()) imHintergrund(() => nachUnterwegs("fp-lohnabzug:" + e.abzug.id).then(() => notificationsRepository.zurueckziehen("fp-lohnabzug:" + e.abzug.id)), "[fuhrpark] notification zurückziehen");   // NUIT 21.11 (n°91) : la cloche « Lohnabzug prüfen » du Lohn part avec la proposition retirée
     await fpMelden({ an: "ma:" + e.abzug.maId, typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-ma:" + e.abzug.id,
       titel: "Lohnabzug zurückgezogen", text: `${euro(e.abzug.betrag)} — ${e.abzug.grund}: es wird nichts abgezogen (${clean(grund)}).`, ziel: { tab: "antr" } });
     await spure({ aktion: "fuhrpark_lohnabzug_zurueckgezogen", ref: e.id, grund: clean(grund), vorher: "vorgeschlagen", nachher: "zurueckgezogen",
