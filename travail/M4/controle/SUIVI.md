@@ -3714,3 +3714,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:39Z · HN5 726322de76 EN PROD (09:34:32Z → 09:37:52Z), prod sert index-DEtoqbm8.js (= build CTRL). Cmp read_from au +5 de 09:43Z (attendu 1033 9aa832cfd05a).
 
 - 09:45Z · CMP HN5 IDENTIQUE (tsv 1033 = G1c ; DEtoqbm8 servi) → HN5 CLOS. G2a TRANCHÉ : pastille VU OK ; les 3 autres acceptées sur le précédent C4/C9 (affichage seul, bancs AUS/AN 25/25 sur le code prod, écrans AN sans erreur, retour par UPDATE). GO G2a, carte 1037 9387880fb974.
+
+- 09:46Z · G2a posé à 09:45:44Z (carte annoncée = G2a ; cmp au +5). G2b : conditions par clé envoyées. ln:gesten_ehrlich écrit au Verlauf → pas de précédent C4/C9 : R9 avec effet, ou la clé sort. Staging : clés G2b à mettre « an » d'abord. Carte 1041 39aa201fdfd9, ou sous-groupe.
