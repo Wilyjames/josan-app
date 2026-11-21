@@ -4113,3 +4113,23 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Pour l'empiler : fusion pure dans le train suivant.
 
 - 15:38Z · uk-03 : la migration 20261111421100 est APPLIQUÉE en prod (M6, lecture seule de schema_migrations, 15:33:57Z). Le préalable du lot borne est rempli. T1 v8c, sautés (passe json) : 6 fichiers (av-03-05 .rouge, av-08 .rouge, v3f-client, v3f-eigen, v5f-server, v6f-client), tous dans la liste de référence ; le seul rouge est phasec f1 ⑥, du bruit connu. La passe json de T2 tourne.
+
+- 15:45Z · **Étage 28 v8d 55bb533b71 : e1 CONFORME.**
+  - 5a02398a1e : un seul parent 2b09ae12a5 (R17), auteur M8, 0 trailer, le fichier w3-pm seul (+1/−1).
+  - L'ancre accepte la colonne {istH&&…}, nulle sous AUS. Les 5 not.toContain sur les montants sont intacts.
+  - Fusion PURE, étage = lot (bf002aad70). La tête = b6e2 + 3 fichiers (ETAT-CIBLE, p056, w3-pm).
+  - **Morsure CTRL w3-pm** : 1/7 rouge sur 2b09, 7/7 sur 5a02 et sur 55bb.
+  - Les rejeux sur 55bb décident du verdict de pose.
+- 15:45Z · **R9 qualifiziert_glocke : NON CONCLUANT** (0 cloche).
+  - Cause : la session Dispo de R9 Testperson n'a pas de part « ma » ; l'écriture Zeitbefund est refusée (403), alors que state:anwesen est écrit (écriture partielle constatée).
+  - La carte staging revient à l'identique.
+  - **ÉCART R9 (M6)** : deux écritures non prévues, déclarées, sur données de test.
+    - « Für diese Woche freigeben » : vertrag_kontingent_freigaben +1.
+    - Freigabe WhatsApp : state:wa et wochenplan_versand ; l'appel WhatsApp a été bloqué.
+    - Aucune personne réelle n'a été atteinte.
+  - Nettoyage demandé par l'app : Freigabe zurücknehmen ; le Kasten si un chemin existe ; state:wa noté.
+  - Déblocage :
+    - **NON à (a)** (comptes p-vt2609 : il faudrait changer leur mot de passe hors de l'outil r9) ;
+    - **(c) d'abord** (compte Büro de test, vue Zeiterfassung Sakra, chemin vérifié dans le code) ;
+    - (b) seulement après OUI CTRL sur la liste des gestes.
+  - Les mots de passe r9-* changés par l'outil r9 à chaque connexion : comptes de test, admis ; valeurs jamais au bus.
