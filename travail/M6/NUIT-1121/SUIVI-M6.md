@@ -4,9 +4,9 @@ Mis à jour : 21/11 23:45 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 
 | état | nombre |
 |---|---|
-| En prod | 211 |
+| En prod | 212 |
 | Décidé · lot à faire | 17 |
-| Rendu · prochain train | 7 |
+| Rendu · prochain train | 6 |
 | Dans la pile v8g (en tests) | 3 |
 | Train styles.js | 0 |
 | Train des bancs | 5 |
@@ -18,7 +18,7 @@ Mis à jour : 21/11 23:45 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | Clé à allumer (une par une) | 4 |
 | Fermé · retiré · info | 167 |
 
-## En prod (211)
+## En prod (212)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -229,6 +229,7 @@ Mis à jour : 21/11 23:45 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | 307 | [lot] R11 (ancien n°28) : banc qcm-los-a1 rejoué sur la prod — K0304.11b et A4 ABSORBÉS, A7 tranché à l'inverse (banc seul) | m8/nuit-r11-qcm-los-a1-1121 @1fd7551e11 (R11 REFUSÉ) | train des bancs |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
 | 310 | [lot] css-d-206-nummer : numéro de tuile coupé (SAP-Nr., Share-ID à 1280) lisible par son title ; mise en page inchangée (OUI M3 xcf4) | m8/nuit-css-d-206-nummer-1121 @1df28241ea | RENDU F3 ; train styles (après HN6+7) |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 + chaîne b6e2fc130d (banc LAUF-4 320/320). Suite COMPLÈTE : T1 M6 EXIT 0 (1132 ok / RENDU F3 : m8/nuit-p056-anker-1121 @1a6c0e4872 → revue CTRL, train / Étage 27 p056 1a6c0e4872 → tête m6/pile-v8d-1121 @08be4352e2 (b6e2 + ETAT-CIBLE.json + p056) ; e1 CTRL demandé. Étage 28 w3-pm : forme ADMISE CTRL, F3 attendu. / p056 : OUI M3 (hn6w) ; F3 : LAUF-4 ne lit pas ETAT-CIBLE (pas de régénération pour 26) ; point fixe chaîne sur v8d+27 en cours chez F3. / e1 CTRL étage 27 CONFORME (morsure p056 1/18 → 18/18). / CLOSE : v8f4 816b6d8e4c EN PROD 22:35:09Z ; cmp CTRL IDENTIQUE ; +5 VERT 22:40Z ; M3 FERMÉE côté paie 22:45Z (586 f, 5191 ✓) ; M8 controle-prod : n°256 absent, 242 branches en prod, 1 OUBLIÉE = n°148 (déjà dans v8g) |
 | 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | ACCORD DU PROPRIÉTAIRE 13:5xZ. G4a EN PROD (n°401) ; qm EN PROD CLOS (n°402). G4b : R9 ersetzt_hinweis PASS C4/C9 (CTRL) ; R9 entfernen_reihenfolge AVEC EFFET au staging par l'app (OUI CTRL voie a, conditions : R9 Testperson + PDF test seuls, relevés md5/version avant/après, aucune notification vers une vraie personne sinon STOP, nettoyage par l'app) — fixtures demandées à F3 (f2ux) → carte G4b 1045 dbb8cd9cf19f recalculée par CTRL. G4c et erinnern/qualifiziert : R9 avec effet, même règle. / R9-CHEMINS-G4 (F3 eyb7) reçu ; ordre M3 91p4 : qualifiziert → erinnern → entfernen (hors ligne OUI staging, orphelin noté) → chat_zuruecknehmen (demande Tank TEST minimale, reste au staging). Pré-contrôle notifications staging (lecture, sans nom) : push_subscriptions 0 ; 56 comptes dont 15 sur domaines réels ; les 3 comptes Dispo actifs (chefin, einsatzleiter, master) ont des adresses réelles → OUI CTRL demandé avant tout R9. / OUI CTRL R9 qualifiziert sous 5 conditions (triggers notifications = dépôt ✓ 15:11Z ; test seulement ; retrait A pour les 3 Dispo, 0 cloche ouverte ; nettoyage app + md5/version ; carte staging aller-retour). Lancement après relecture CTRL de la section. / qualifiziert_glocke EN PROD 16:37:22Z (VOIE A CTRL 0prk : banc TABLES PGlite 12/12, morsure 7/12 ; R9 (b) arrêté, NON b1 CTRL+M3) : staging 1033 856c31746398 ; prod 1044 → 1045 f8f6546dc566 = carte CTRL ; OUI M3 wsuy. +5 16:42Z. Incident au_fehlt : noté, pas de contact (M3 j28s) ; règle neuve : pas de lecture Verwaltung admin au staging pendant un R9. Reste G4 : erinnern (voie A possible, CTRL), entfernen, chat_zuruecknehmen. |
 | 401 | [clé] G4a : fahrgemeinschaft:vorschlag_glocke_weg_1121 + material:charge_glocke_1121 (accord propriétaire 13:5xZ, GO CTRL ot6h) | — (prod read_from) | EN PROD 13:59:05Z, carte 1041 39aa201fdfd9 → 1043 7367131fb619 ; +5 VERT 14:04Z ; cmp CTRL IDENTIQUE (2af4) |
 | 402 | [clé] qm:erklaerung_glocke_faellt_1121 (accord propriétaire, GO CTRL je2u/2af4) | — (prod read_from) | EN PROD 14:09:07Z → 1044 e98cf09d45f7 ; +5 VERT 14:14:12Z ; cmp IDENTIQUE ; CLOS (CTRL) |
@@ -256,7 +257,7 @@ Mis à jour : 21/11 23:45 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | en cours chez M3 ; au RENDU : revue CTRL puis train v8g ou après |
 
-## Rendu · prochain train (7)
+## Rendu · prochain train (6)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -264,7 +265,6 @@ Mis à jour : 21/11 23:45 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | 163 | [constat] eslint hérités à nommer : LnZeitraumEinstellung.jsx:22, ProfilMaquette.jsx:26, fahrgemeinschaft/repository.js:108 (poor, izyx, t318) | — | RENDU F3 : m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163 + n°243, eslint hérités à 0, aucun comportement) → revue CTRL, train |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | NON M3 (fny2 12:08Z, uzuc 17:27Z : l'app MA tutoie, 29 du / 0 Sie) → EXCEPTION ÉCRITE, retiré de v8f (v8f4 5d283b09e5). Ne part pas. |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 + chaîne b6e2fc130d (banc LAUF-4 320/320). Suite COMPLÈTE : T1 M6 EXIT 0 (1132 ok / RENDU F3 : m8/nuit-p056-anker-1121 @1a6c0e4872 → revue CTRL, train / Étage 27 p056 1a6c0e4872 → tête m6/pile-v8d-1121 @08be4352e2 (b6e2 + ETAT-CIBLE.json + p056) ; e1 CTRL demandé. Étage 28 w3-pm : forme ADMISE CTRL, F3 attendu. / p056 : OUI M3 (hn6w) ; F3 : LAUF-4 ne lit pas ETAT-CIBLE (pas de régénération pour 26) ; point fixe chaîne sur v8d+27 en cours chez F3. / e1 CTRL étage 27 CONFORME (morsure p056 1/18 → 18/18). / CLOSE : v8f4 816b6d8e4c EN PROD 22:35:09Z ; cmp CTRL IDENTIQUE ; +5 VERT 22:40Z ; M3 FERMÉE côté paie 22:45Z (586 f, 5191 ✓) ; M8 controle-prod : n°256 absent, 242 branches en prod, 1 OUBLIÉE = n°148 (déjà dans v8g) |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | OUTIL PROUVÉ (CTRL 14:4xZ) : témoin prod DIFFÉRENT. Protocole G3 par clé : 1. cmp prod lecture seule carte du moment --apres-an <clé> (+ --abzuege si retenue) ; 2. OUI M3 ; 3. carte + GO CTRL ; 4. UPDATE + +5. Aucun G3 Büro avant réponse M3 (Büro 0 prod / 2 staging). NOTE M6 : les clés G3 de n°17, n°114, n°237 n'ont leur code qu'APRÈS la pose v8c → leurs G3 suivent la pose v8c. CTRL : cmp de chaque G3 APRÈS la pose v8c, sur le sha v8c posé, carte du moment ; ni sur 910f ni avant le +5. |
 
