@@ -3692,3 +3692,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 08:58Z · HN5 suite : T2, T3, T4, T6 (avec 726322), T7, T8 VERTES. c12 rejoué par CTRL pour T6 : av-01 et rouge-s-komm-01 rouges pareil sur la prod N2 → hérités. Manquent : T1, T5, piège.
 
 - 09:00Z · CMP G1b IDENTIQUE (tsv prod 1029 = G1b, 0 écart) → GO G1c (1033 9aa832cfd05a). e18_01 posé à 08:58:50Z : contrôles conformes (md5 39d26b208f5a, geber sans grant, registre après, 0 × 42501), +5 complet attendu. 2e déployeur clés (DECISIONS l.1583) : mêmes règles, jamais deux gestes en même temps.
+
+- 09:02Z · RELÈVE. M3 ixey (exception 43fd773060), dro1 (F3 2e déployeur), p5me/4pn3 : réponses écrites. CONDITION : F3 en prod contredit DECISIONS l.1555 (F3 staging seul) → confirmation écrite du propriétaire requise, ou un autre déployeur. HN5 : T5 suite-A = 1 garde (piège), sautés en cours de nommage ; manquent T1 + piège + noms des sautés de T5.
