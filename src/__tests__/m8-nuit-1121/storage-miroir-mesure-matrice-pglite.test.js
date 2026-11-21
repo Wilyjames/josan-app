@@ -29,13 +29,18 @@
 //   · state:fuelreq (l'entrée d'un autre, un champ interdit, « chats » en ajout
 //     seul — par sSet ET par la porte chatZuruecknehmen) et state:sonstige_antraege
 //     (l'entrée d'un autre, « checkins » en ajout seul) : la porte « par entrée »
-//     répond 200, rien n'est gardé ; lib/kvEigen.js le voit (« unveraendert ») et
-//     lève « Nicht gespeichert: … der Server hat die Änderung nicht übernommen » ;
-//     lib/storage.js prend cette erreur pour un tunnel : sSet RÉSOUT, la saisie
-//     reste en file « netz », sGet la ressert (aussi après rechargement), et
-//     chaque retour de réseau la rejoue (200, rien gardé) — sans fin. ÉCART.
-//   · l'écart se referme à la prochaine écriture RÉUSSIE de la clé par ce poste
-//     (cas « puis un geste permis »).
+//     répond 200 « unveraendert », rien n'est gardé. Ensuite, DEUX postes :
+//       – LE POSTE RÉEL (rôle « mitarbeiter » retenu sur l'appareil par
+//         AuthGate.jsx → lib/eigenVorab.js eigenVorabAn → kvEigen « streng »
+//         coupé) : la porte du magasin REND un succès (version inchangée), sSet
+//         RÉSOUT, rien en file, sGet ressert le serveur. ÉCART : le geste est
+//         annoncé réussi, rien n'est gardé ; pas de saisie fantôme.
+//       – un poste SANS rôle retenu (les bancs d'avant) : kvEigen lève « Nicht
+//         gespeichert: … », lib/storage.js le prend pour un tunnel : sSet résout,
+//         file « netz », sGet ressert la saisie (aussi rechargé), chaque retour
+//         de réseau la rejoue (200, rien gardé) — sans fin.
+//   · sur le poste sans rôle, l'écart se referme à la prochaine écriture RÉUSSIE
+//     de la clé (cas « puis un geste permis »).
 //
 //  Relevé par cas :
 //    serveur   : les réponses des portes d'écriture pour la clé, et si la
@@ -80,10 +85,12 @@ let lfd = 0;
 const HOTE = [];   // ce que la porte du magasin (window.storage.set) a rendu ou levé, dans l'ordre
 
 /** Une session (graphe de modules neuf) sur le stockage local `name` : « m… » = le Mitarbeiter, « d… » = la Disposition. */
-async function sitzung(name) {
+async function sitzung(name, rolle = true) {
   vi.resetModules();
   return ALS.run(name, async () => {
     delete SPEICHER[name];
+    // Le poste d'un Mitarbeiter CONNECTÉ : AuthGate.jsx (maSchlankNachProfil) retient son rôle sur l'appareil — lib/eigenVorab.js en dépend.
+    if (rolle && name.startsWith("m")) (await import("../../lib/letzteRolle.js")).letzteRolleMerken("mitarbeiter");
     await import("../../supabase.js");
     const S = await import("../../lib/storage.js"); S.setDemo(false);
     const B = await import("../../data/backendFlag.js");
@@ -113,12 +120,12 @@ const RELEVE = {}; const DETAIL = {};
  * UN CAS. `geste(M, gelesen)` : ce que fait le poste (écrit) ; `da(wert)` : la modification est-elle dans cette valeur ?
  * Rend le relevé { sichtbar, fehler, server, file, miroir, retour }.
  */
-async function messen(id, { key, saat, vorher, geste, da, auch }) {
+async function messen(id, { key, saat, vorher, geste, da, auch }, rolle = true) {
   await saen(key, saat());
   if (vorher) await vorher();
   const davor = JSON.stringify(await server(key));
   const name = "m" + (++lfd);
-  let M = await sitzung(name);
+  let M = await sitzung(name, rolle);
   const von = G.protokoll.length; const hv = HOTE.length;
   const aus = await im(M, async () => {
     const gelesen = await M.S.sGet(key, null);
@@ -132,7 +139,7 @@ async function messen(id, { key, saat, vorher, geste, da, auch }) {
     return { fehler, rufe, auchSofort: auch ? auch(await M.S.sGet(key, null)) : null, hote: HOTE.slice(hv).filter((x) => x.key === key).map((x) => (x.leve ? "lève « " + x.leve.slice(0, 120) + " »" : "rend " + JSON.stringify(x.rend))), behalten: da(s), serverUnveraendert: JSON.stringify(s) === davor, file, sofort };
   });
   // rechargement : session neuve, MÊME stockage local
-  M = await sitzung(name);
+  M = await sitzung(name, rolle);
   const nach = await im(M, async () => {
     const geladen = da(await M.S.sGet(key, null));
     const fileGeladen = M.S.ausstehendeSchreibungen().filter((x) => x.key === key).map((x) => x.grund);
@@ -159,7 +166,7 @@ async function messen(id, { key, saat, vorher, geste, da, auch }) {
     serveurNachRetour: da(await server(key)),
   };
   if (auch) r.auch = { serveur: auch(await server(key)), miroir: aus.auchSofort };
-  RELEVE[id] = r;
+  RELEVE[(rolle ? "" : "OHNE ") + id] = r;
   return r;
 }
 
@@ -277,17 +284,18 @@ for (const f of Object.values(FAELLE)) if (f.k) { const voll = f.saat(); f.geste
 // LE RELEVÉ, FIGÉ (21.11.2026, base 3858760959) — le banc l'affirme mot pour mot. « rufe » : les portes d'écriture appelées pour la clé et leur statut ;
 // « hote » : ce que window.storage.set rend ou lève ; « behalten » : la modification est au magasin ; « file » : les grund restés ; « miroir » : sGet la montre
 // (tout de suite / rechargé / après les retours de réseau) ; « retour » : par retour de réseau « appels d'écriture → file » ; « korb » : entrées au Papierkorb.
+// — LE POSTE RÉEL : le rôle « mitarbeiter » est retenu sur l'appareil (AuthGate.jsx) —
 const ERWARTET = {
-  "fuelreq/fremd": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
-  "fuelreq/feld": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
-  "fuelreq/nur_neu (sSet)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
-  "fuelreq/nur_neu (porte chatZuruecknehmen)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
+  "fuelreq/fremd": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["rend {\"version\":7}"], "behalten": false, "unveraendert": true}, "file": [], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": false},
+  "fuelreq/feld": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["rend {\"version\":7}"], "behalten": false, "unveraendert": true}, "file": [], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": false},
+  "fuelreq/nur_neu (sSet)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["rend {\"version\":7}"], "behalten": false, "unveraendert": true}, "file": [], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": false},
+  "fuelreq/nur_neu (porte chatZuruecknehmen)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["rend {\"version\":7}"], "behalten": false, "unveraendert": true}, "file": [], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": false},
   "antraege/fremd": {"fehler": "Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:antraege: fremder Eintrag wird nicht verändert)", "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 403 « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:antraege: frem »"], "hote": ["lève « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:antraege: fremder Eintrag wird nicht verände »"], "behalten": false, "unveraendert": true}, "file": ["verweigert"], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": ["verweigert"], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 1, "serveurNachRetour": false},
   "antraege/feld": {"fehler": "Keine Berechtigung — ein eingereichter Antrag ändert sich für das Mitarbeiterkonto nur durch AU nachreichen, Antwort auf eine Rückfrage, Zur", "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 403 « Keine Berechtigung — ein eingereichter Antrag ändert sich für das Mitarbeiterkonto nur dur »"], "hote": ["lève « Keine Berechtigung — ein eingereichter Antrag ändert sich für das Mitarbeiterkonto nur durch AU nachreichen, Antwort auf »"], "behalten": false, "unveraendert": true}, "file": ["verweigert"], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": ["verweigert"], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 1, "serveurNachRetour": false},
-  "sonstige/fremd": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:sonstige_antraege — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
+  "sonstige/fremd": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["rend {\"version\":7}"], "behalten": false, "unveraendert": true}, "file": [], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": false},
   "sonstige/feld": {"fehler": "Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:sonstige_antraege: antraege: eigener Eintrag s1: status: dieser ", "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 403 « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:sonstige_antra »"], "hote": ["lève « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:sonstige_antraege: antraege: eigener Eintrag »"], "behalten": false, "unveraendert": true}, "file": ["verweigert"], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": ["verweigert"], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 1, "serveurNachRetour": false},
-  "sonstige/nur_neu": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:sonstige_antraege — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
-  "fuelreq/feld puis un geste permis (porte chatSenden)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200", "app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »", "rend {\"version\":8}"], "behalten": false, "unveraendert": false}, "file": [], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": false, "auch": {"serveur": true, "miroir": true}},
+  "sonstige/nur_neu": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["rend {\"version\":7}"], "behalten": false, "unveraendert": true}, "file": [], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": false},
+  "fuelreq/feld puis un geste permis (porte chatSenden)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200", "app_state_eigen_schreiben_eintrag 200"], "hote": ["rend {\"version\":7}", "rend {\"version\":8}"], "behalten": false, "unveraendert": false}, "file": [], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": false, "auch": {"serveur": true, "miroir": true}},
   "témoin fuelreq (porte chatSenden : son message de plus)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["rend {\"version\":8}"], "behalten": true, "unveraendert": false}, "file": [], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": true},
   "témoin conf2 (sa ligne)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben 200"], "hote": ["rend {\"version\":8}"], "behalten": true, "unveraendert": false}, "file": [], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": true},
   "conf2/fremd": {"fehler": "Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:conf2: fremder Eintrag 07.12-13.12.26_bernd baum wird nicht verä", "serveur": {"rufe": ["app_state_eigen_schreiben 403 « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:conf2: fremder »"], "hote": ["lève « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:conf2: fremder Eintrag 07.12-13.12.26_bernd  »"], "behalten": false, "unveraendert": true}, "file": ["verweigert"], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": ["verweigert"], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 1, "serveurNachRetour": false},
@@ -301,26 +309,50 @@ const ERWARTET = {
   "msgs/fremd": {"fehler": "Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:msgs: fremder Eintrag wird nicht verändert)", "serveur": {"rufe": ["app_state_eigen_schreiben 403 « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:msgs: fremder  »"], "hote": ["lève « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:msgs: fremder Eintrag wird nicht verändert) »"], "behalten": false, "unveraendert": true}, "file": ["verweigert"], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": ["verweigert"], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 1, "serveurNachRetour": false},
   "msgs/feld (message de la Dispo dans SON fil)": {"fehler": "Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:msgs: Eintrag n1: text: dieser Teil wird hier nicht verändert)", "serveur": {"rufe": ["app_state_eigen_schreiben 403 « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:msgs: Eintrag  »"], "hote": ["lève « Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:msgs: Eintrag n1: text: dieser Teil wird hie »"], "behalten": false, "unveraendert": true}, "file": ["verweigert"], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": ["verweigert"], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 1, "serveurNachRetour": false},
 };
-/** ÉCART : l'écran (sGet) montre la modification, le magasin ne l'a pas. */
-const ecart = (r) => !!r && r.miroir.sofort && !r.serveur.behalten;
+// — un poste SANS rôle retenu (le harnais des bancs d'avant ; lib/kvEigen.js y est « streng ») : les 6 mêmes cas —
+const ERWARTET_OHNE = {
+  "fuelreq/fremd": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
+  "fuelreq/feld": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
+  "fuelreq/nur_neu (sSet)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
+  "fuelreq/nur_neu (porte chatZuruecknehmen)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
+  "sonstige/fremd": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:sonstige_antraege — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
+  "sonstige/nur_neu": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:sonstige_antraege — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »"], "behalten": false, "unveraendert": true}, "file": ["netz"], "miroir": {"sofort": true, "geladen": true, "nachRetour": true}, "fileGeladen": ["netz"], "retour": ["1 → [netz]", "1 → [netz]", "1 → [netz]"], "korb": 0, "serveurNachRetour": false},
+  "fuelreq/feld puis un geste permis (porte chatSenden)": {"fehler": null, "serveur": {"rufe": ["app_state_eigen_schreiben_eintrag 200", "app_state_eigen_schreiben_eintrag 200"], "hote": ["lève « Nicht gespeichert: state:fuelreq — der Server hat die Änderung nicht übernommen. Bitte erneut speichern. »", "rend {\"version\":8}"], "behalten": false, "unveraendert": false}, "file": [], "miroir": {"sofort": false, "geladen": false, "nachRetour": false}, "fileGeladen": [], "retour": ["0 → []", "0 → []", "0 → []"], "korb": 0, "serveurNachRetour": false, "auch": {"serveur": true, "miroir": true}},
+};
+/** Chute silencieuse : aucun refus, et la modification n'est pas au magasin. */
+const still = (r) => !!r && !r.fehler && !r.serveur.behalten;
+const STILLE = ["fuelreq/fremd", "fuelreq/feld", "fuelreq/nur_neu (sSet)", "fuelreq/nur_neu (porte chatZuruecknehmen)", "sonstige/fremd", "sonstige/nur_neu"];
 
-describe("MESURE n°66 — un Mitarbeiter modifie un existant qu'il n'a pas le droit de changer (3 clés par entrée, 9 par ligne)", () => {
+describe("MESURE n°66 — un Mitarbeiter modifie un existant qu'il n'a pas le droit de changer (3 clés par entrée, 9 par ligne) · poste réel, rôle retenu", () => {
   for (const [id, f] of Object.entries(FAELLE)) {
     const e = ERWARTET[id];
     const refus = e && e.serveur.rufe.some((x) => / 40\d /.test(x));
-    const titre = `${id} — serveur : ${refus ? "REFUS NOMMÉ" : e && e.serveur.behalten ? "200 + gardé" : "200 + CHUTE SILENCIEUSE"} · file : [${e ? e.file.join(",") : "?"}]${ecart(e) ? " — ÉCART : l'écran montre ce que le serveur n'a pas" + (e.retour.every((x) => !x.startsWith("0")) ? ", la file rejoue sans fin" : "") : ""}`;
+    const titre = `${id} — serveur : ${refus ? "REFUS NOMMÉ" : e && e.serveur.behalten ? "200 + gardé" : "200 + CHUTE SILENCIEUSE"} · file : [${e ? e.file.join(",") : "?"}]${STILLE.includes(id) ? " — ÉCART : sSet RÉSOUT (l'écran annonce le succès), le serveur n'a rien gardé ; file vide, sGet ressert le serveur" : ""}`;
     it(titre, async () => {
       const r = await messen(id, f);
+      if (process.env.M66_RELEVE) return;
       expect(e, "cas sans relevé figé").toBeTruthy();
       expect(r).toEqual(e);
     });
   }
-  it("le compte des cas : 6 ÉCARTS (state:fuelreq ×4, state:sonstige_antraege ×2), tous « 200 + chute silencieuse » ; aucune clé par ligne", () => {
-    const ecarts = Object.entries(ERWARTET).filter(([, r]) => ecart(r) && r.retour.every((x) => !x.startsWith("0"))).map(([k]) => k);
-    expect(ecarts).toEqual(["fuelreq/fremd", "fuelreq/feld", "fuelreq/nur_neu (sSet)", "fuelreq/nur_neu (porte chatZuruecknehmen)", "sonstige/fremd", "sonstige/nur_neu"]);
-    // chaque refus nommé laisse la file « verweigert », le miroir intact, et sort au premier retour de réseau (Papierkorb), sans rien envoyer
+  it("le compte : 6 chutes silencieuses (state:fuelreq ×4, state:sonstige_antraege ×2), toutes par la porte « par entrée » ; 13 refus nommés ; aucune clé par ligne ne laisse tomber", () => {
+    expect(Object.entries(ERWARTET).filter(([, r]) => still(r)).map(([k]) => k).filter((k) => !k.includes("puis"))).toEqual(STILLE);
+    // la chute silencieuse sur le poste réel : la porte du magasin REND un succès à la version inchangée, sSet résout, rien en file, sGet ressert le serveur
+    for (const k of STILLE) expect([ERWARTET[k].serveur.hote, ERWARTET[k].fehler, ERWARTET[k].file, ERWARTET[k].miroir.sofort, ERWARTET[k].retour]).toEqual([["rend {\"version\":7}"], null, [], false, ["0 → []", "0 → []", "0 → []"]]);
+    // chaque refus nommé : sSet LÈVE, la file garde « verweigert », le miroir intact ; la saisie sort au premier retour de réseau (Papierkorb), sans rien envoyer
     const refus = Object.values(ERWARTET).filter((r) => r.fehler);
     expect(refus).toHaveLength(13);
     for (const r of refus) expect([r.file, r.miroir.sofort, r.miroir.geladen, r.retour[0], r.korb]).toEqual([["verweigert"], false, false, "0 → []", 1]);
   });
+});
+
+describe("MESURE n°66 — les 6 chutes silencieuses sur un poste SANS rôle retenu (ce que les bancs d'avant ont vu : file « netz »)", () => {
+  for (const id of STILLE) {
+    it(`${id} — ÉCART : la porte du magasin LÈVE « Nicht gespeichert … », storage.js le prend pour un tunnel : sSet résout, file [netz], sGet ressert la saisie (aussi rechargé), chaque retour de réseau la rejoue — sans fin`, async () => {
+      const r = await messen(id, FAELLE[id], false);
+      if (process.env.M66_RELEVE) return;
+      expect(r).toEqual(ERWARTET_OHNE[id]);
+      expect([r.file, r.miroir, r.retour]).toEqual([["netz"], { sofort: true, geladen: true, nachRetour: true }, ["1 → [netz]", "1 → [netz]", "1 → [netz]"]]);
+    });
+  }
 });

@@ -51,6 +51,8 @@ async function sitzung(name) {
   vi.resetModules();
   return ALS.run(name, async () => {
     delete SPEICHER[name];
+    // Le poste d'un Mitarbeiter CONNECTÉ : AuthGate.jsx (maSchlankNachProfil) retient son rôle sur l'appareil.
+    if (name.startsWith("m")) (await import("../../lib/letzteRolle.js")).letzteRolleMerken("mitarbeiter");
     await import("../../supabase.js");
     const S = await import("../../lib/storage.js"); S.setDemo(false);
     const B = await import("../../data/backendFlag.js");
