@@ -1,0 +1,17 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce", locale: "de-DE", timezoneId: "Europe/Berlin", serviceWorkers: "block" });
+const page = await ctx.newPage();
+await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); return r.abort(); });
+await page.goto("http://127.0.0.1:5199/?dev=dispo"); const p = page.getByRole("button").filter({ hasText: /^Administrator/ }).first(); await p.waitFor({ timeout: 180000 }); await p.click();
+await page.waitForSelector("[data-anker^='menue-eintrag-']", { state: "attached" }); await page.waitForTimeout(1500);
+await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}.toast,.toasts,.wtoast{display:none!important}" });
+await page.evaluate(() => document.querySelector("[data-anker='menue-eintrag-fuel']").click()); await page.waitForTimeout(1500);
+await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
+await page.emulateMedia({ media: "print" }); await page.waitForTimeout(300);
+await page.screenshot({ path: "cap/druck-avant-sombre-kraftstoff.png" });
+await page.emulateMedia({ media: "screen" }); await page.evaluate(() => window.dispatchEvent(new Event("beforeprint"))); await page.emulateMedia({ media: "print" }); await page.waitForTimeout(300);
+await page.screenshot({ path: "cap/druck-apres-sombre-kraftstoff.png" });
+await page.evaluate(() => window.dispatchEvent(new Event("afterprint"))); await page.emulateMedia({ media: "screen" }); await page.waitForTimeout(200);
+console.log("thème après:", await page.evaluate(() => document.documentElement.dataset.theme)); await page.screenshot({ path: "cap/druck-ecran-apres.png" });
+await b.close();
