@@ -6,7 +6,7 @@ Base lue : `5e218490a6` (lot anfrage), puis `3858760959` (lots suivants). Preuve
 
 | Module | Circuit | État |
 |---|---|---|
-| ln | Réclamation « 📨 LN anfordern » (Disposition → Sakra/équipe → dépôt → clôture) | **défaut → lot `m8/nuit-lnw-anfrage-1121` @dcfd6412f6, sous la clé `ln:anfrage_ma_erfuellt_1121` (AUS)** ; « Erneut erinnern » sur une box servie → lot séparé à venir |
+| ln | Réclamation « 📨 LN anfordern » (Disposition → Sakra/équipe → dépôt → clôture) | **défaut → lot `m8/nuit-lnw-anfrage-1121` @dcfd6412f6, sous la clé `ln:anfrage_ma_erfuellt_1121` (AUS)** ; « Erneut erinnern » sur une box servie → **lot `m8/nuit-lnw-erinnern-1121` @2e45077f1d** (empilé sur n°28, clé `ln:erinnern_nur_offen_1121` AUS) |
 | ln | Dépôt du Mitarbeiter (`SakraLnBereich` → `lnRepository.einreichen`) → cloche LN-Management | vérifié sain (double dépôt, pièce déjà acceptée, motif au retrait) ; 2 remarques d'écran → voir « écran LN du Mitarbeiter » |
 | ln | Écran LN du Mitarbeiter : dates ISO affichées, toast hors ligne | dates ISO → **lot `m8/nuit-lnw-datum-1121` @e32ac5ae90** (transmis) ; toast hors ligne : constat, bandeau global |
 | ln | Prüfung : akzeptieren / ablehnen / zurücknehmen / entkoppeln (droits `ln`, mois clos, deux onglets) | état sain ; cloches jamais éteintes après décision → **lot `m8/nuit-lnw-glocken-1121`** @2e9d13e3ec, clé `ln:glocken_nach_entscheidung_1121` (AUS), « als erhalten » couvert ; portes de box : confirment une période, rien à retirer |
@@ -18,8 +18,8 @@ Base lue : `5e218490a6` (lot anfrage), puis `3858760959` (lots suivants). Preuve
 | dokumentation | LN-Buch (demandes, Klärungen, Quoten) | touché par le lot anfrage (demande servie dite « ohne Antwort ») |
 | abschluss | Monatsabschluss ↔ LN | lu : paie → constat seulement ; cloches `lohn-monat-geschlossen:<mois>:<profil>` internes au bureau, remplacées par leur issue (même id) ; aucun circuit vers un travailleur |
 | dateien | Baustellen-Postfach, Ablage | lu : cloches d'arrivée (information, bureau), une par pièce, id dérivé de la pièce ; rien à solder ; aucun circuit vers un travailleur |
-| verlauf | Journal des gestes LN | lu : libellés tenus complets par le banc `aktionen-balayage` |
-| papierkorb | Corbeille (LN, LN-Anfragen) | lu côté client ; règles au serveur, non rejouées |
+| verlauf | Journal des gestes LN | lu, sain : libellés tenus complets par le banc `aktionen-balayage` ; chaque geste de mes lots garde sa trace |
+| papierkorb | Corbeille (LN, LN-Anfragen) | lu côté client, sain ; règles au serveur lues, non rejouées (aucune écriture en base cette nuit) |
 | rueckgaengig | « Rückgängig » sur le toast | lu (logique) ; rien à corriger à ce stade |
 | datencenter | Cloche `unterlage-angefordert:<dokId>` jamais retirée à l'arrivée de la pièce | **défaut prouvé → lot `m8/nuit-unterlage-angefordert-glocke-1121` @853c71d0e5** (contient n°29 @26cd800231 ; clé `datencenter:unterlage_glocke_erledigt_1121` AUS) |
 
@@ -31,3 +31,12 @@ Base lue : `5e218490a6` (lot anfrage), puis `3858760959` (lots suivants). Preuve
 4. **Retour** — cloche `ln-eingereicht:<key>` à `dispo:lnb` (« Leistungsnachweis eingereicht » / « … korrigiert — n. Prüfung »), ligne « zu prüfen » dans le LN-Management.
 
 **Rupture trouvée** : au temps 3 rien ne referme la réclamation (seuls les deux dépôts faits PAR la Disposition appellent `erledigen`), et `erledigen` ne retirait pas la cloche.
+
+## Constats laissés (non corrigés, dits à F3)
+
+- Toast « hochgeladen — danke! » du Mitarbeiter quand le dépôt est seulement mis en file hors ligne (le bandeau global le dit ; pas de `wartetInSchlange` dans ln).
+- `ENTSCHEIDUNG_REITER` sans `ln_korrektur_angefordert`, `reiterFuer` non câblé dans App.jsx (connu depuis rev-ln-1111, fichier unique).
+- Entrée de Koordination `ln-abgelehnt:<key>` qui reste ouverte après l'acceptation (voulu : des humains la ferment).
+- Détail Krank en dates ISO (paie/absence : M3, constat seulement).
+- `postfachEingangNotif` nomme la Baustelle par semaine/index (cloche interne au bureau).
+- `hotfix-1113-register-v5-rendu-browser.test.js` : code 124 à 600 s sur la base seule (hérité).
