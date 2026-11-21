@@ -147,7 +147,20 @@ describe("HF7 v2 · le Mitarbeiter choisit son Grund", () => {
     expect(FORM).not.toMatch(/<select/);
     expect(FORM).toMatch(/await einreichen\(\{[^}]*\bmotiv\b/);
   });
-  it("un refus de la porte ou du serveur se dit toujours : le toast d'erreur est là", () => {
-    expect(FORM).toMatch(/await einreichen\([\s\S]*?\} catch \(err\) \{ toast && toast\(tt\(err\.message\), "err"\); \}/);
+  it("un refus de la porte ou du serveur se dit toujours : le toast d'erreur est là", async () => {
+    // NUIT 21.11 (F3, HN6+7) : depuis b6613f61e8 / 6f66198819 (tankFehlerText.js), le catch de l'envoi passe par
+    // tankFehlerMeldung(err, { uebersetzt: true }) au lieu de toast(tt(err.message), "err"). Le SENS du banc est gardé :
+    // (1) le catch de l'envoi appelle toujours le toast avec tankFehlerMeldung, traduit ; (2) sans « gardé possible »,
+    // tankFehlerMeldung rend TOUJOURS un toast d'ERREUR traduit : refus ordinaire (texte de la porte, par tt) ET Kollision.
+    expect(FORM).toMatch(/await einreichen\([\s\S]*?\} catch \(err\) \{ toast && toast\(\.\.\.tankFehlerMeldung\(err, \{ uebersetzt: true \}\)\); \}/);
+    const { tankFehlerMeldung, TANK_GEAENDERT_TEXT } = await import("../../modules/kraftstoff/tankFehlerText.js");
+    const tt = (x) => "«" + x + "»";
+    const schlangeVoll = () => [{ key: "state:fuelreq", grund: "kollision" }];
+    expect(tankFehlerMeldung(new Error("Motiv fehlt"), { uebersetzt: true }, schlangeVoll, tt)).toEqual(["«Motiv fehlt»", "err"]);
+    const k = Object.assign(new Error("Kollision (veraltet): state:fuelreq"), { kollision: true });
+    const r = tankFehlerMeldung(k, { uebersetzt: true }, schlangeVoll, tt);
+    expect(r[1]).toBe("err");
+    expect(String(r[0])).not.toMatch(/state:fuelreq/);
+    expect(String(r[0])).toContain(TANK_GEAENDERT_TEXT.slice(0, 20));
   });
 });
