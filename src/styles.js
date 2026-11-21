@@ -16362,7 +16362,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* L or plein est reserve au geste du pied ; creer l Akte reste en creux. */
 [data-anker="checkliste.akte-anlegen"]{align-self:flex-start;background:var(--flaeche);color:var(--tinte);
  border:1px solid var(--linie-stark);font-weight:var(--fw-stark)}
-[data-anker="checkliste.akte-anlegen"]:hover{background:var(--flaeche-tief)}
+[data-anker="checkliste.akte-anlegen"]:hover{background:var(--flaeche-tief)}[data-theme=dark] .ckl-akt-btn[data-anker="checkliste.akte-anlegen"]{color:var(--tinte)}/* M8 21.11 : en sombre l encre du bouton or (.ckl-akt-btn) retombait sur ce bouton en creux : fonce sur fonce */
 /* La i : un rond de 24 px dans une cible de 44. Le texte de l aide reste dans
    l element (taille nulle), l infobulle le relit dans data-info. */
 .ckl-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
