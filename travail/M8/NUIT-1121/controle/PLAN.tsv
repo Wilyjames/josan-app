@@ -240,3 +240,6 @@ PILE v8d m6/pile-v8d-1121 @55bb533b71 (v8c + n°178 + p056 + w3-pm, 28 étages) 
 PILE v8e m6/pile-v8e-1121 @9380a64fc0 (v8d + n°148 + n°241 + n°70 + uk-03), train suivant	m6/pile-v8e-1121
 PROPRIÉTAIRE 16:55Z : toutes les migrations autorisées → pose v8d P1→P2→P3 (M6 aeu8) ; ma variante P1→P3→P2 sans objet	-
 CONTRÔLE HORS-V8E-1700Z : ~72 lots hors prod et hors v8e → plan v8f demandé à M6 (9hqo)	HORS-V8E-1700Z.tsv
+PILE v8e2 (v8e sans n°148 : 241, 70, uk-03) — M6 4any	m6/pile-v8e2-1121
+LOT n°148 À REPRENDRE (6 rouges sous AUS, OUI M3 suspendu) → ma, nouvelle branche → v8f	m8/nuit-sakra-maid-v8c-1121 (à venir)
+LOT CONF2-2 n°138 banc r08 seul (CTRL rtk3), train après v8e	m8/nuit-r08-anker-1121 @f83e91916d
