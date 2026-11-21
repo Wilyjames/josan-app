@@ -17,7 +17,7 @@
 | 13 | css-d-plan-ist-gold (train App.jsx 13+14 ACCEPTÉ CTRL 04lj) | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | app, App.jsx 1+/1− l.11774 (couleur) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | app, App.jsx 1+/1− l.20167 + repository.js | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
 | 15 | DURCH-1 constat sur position périmée | m8/nuit-conf2-rouges-1121 @d3ebb8649e (banc rouge seul) | app, PAIE | décidé : APRÈS CONF2-1, SEUL, OUI M3 ; mesure anwesen/ist/psaq d'abord |
-| 16 | ersetzt-hinweis | m8/nuit-ersetzt-hinweis-1121 @6fb7a1d582 (arbre 38d7d7ff53eb) | app, App.jsx 2+/2− (l.73, 10845), clé planung:ersetzt_hinweis_1121 AUS | LAUF 4 à 0 ; captures montrées au propriétaire 01:53Z ; SEUL |
+| 16 | ersetzt-hinweis | m8/nuit-ersetzt-hinweis-1121 @6fb7a1d582 (arbre 38d7d7ff53eb) | app, App.jsx 2+/2− (l.73, 10845), clé planung:ersetzt_hinweis_1121 AUS | CTRL 1b23e75b3c CONFORME (pose clé AUS) ; pile des seuls ; allumage : voir n°214 |
 | 17 | css-chatname (m + d) | m8/nuit-css-d-chatname-1121 @f21e2a5ec5 (arbre fa730f0a0f07 ; contient b26c4f3315) | CSS 2 lignes komm12-ma-premium.css (l.150, l.215) | rendu (6j6d, a8qv) ; portes 0 ; train CSS |
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-rouges-1121 @73f2e78aa0 (banc rouge seul) | app, Bestätigung | APRÈS CONF2-1, SEUL, OUI M3 ; fréquence à mesurer |
 | 19 | ANWESEN-1 garde présence = occupant | à venir | app, PAIE | APRÈS CONF2-1, SEUL, OUI M3 |
@@ -255,3 +255,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 211 | [constat] dates ISO restantes : Lohn-Monat › Feiertage « 2026-01-01 » (Lohn → M3) ; Statistik wirtschaft.js l.140 ; cloches UnterkunftUebersicht l.427/455 (4y83) | — | texte | lots texte sans clé ; Lohn avec OUI M3 |
 | 212 | [lot] n°158 suite : même motif (geste qui attend sa cloche) dans unterkunft/aufenthaltEntfernen.js l.44/50, elPrime.js l.152, kautionSchluessel.js l.83 (f19u) | à coder F3 | app, sans clé | tête après HN4 |
 | 213 | [constat] M3 : le serveur ne rend au Sakra que SES lignes de state:anwesen ; le motif reconduit et la garde « Sakra hebt Qualifizierung nicht auf » de melden lisent une case vide (f19u, envoyé à M3 par F3) | — | temps | décision M3 |
+| 214 | [question] n°16 ersetzt-hinweis : le OUI du propriétaire (~00:55Z) vise « Zuvor bestätigt von X — ersetzt am <Datum> » ; le lot montre la ligne SANS date (56dn). Avant l allumage de planung:ersetzt_hinweis_1121 : accord écrit du propriétaire sur la forme sans date, ou lot qui ajoute la date (CTRL 1b23e75b3c) | — | — | VOUS |
