@@ -24,12 +24,18 @@
 --    sur le véhicule que l'id de la cloche nomme (id du Protokoll, ou id du
 --    véhicule pour fz-entzug), `ts` de moins de 15 minutes (et pas plus de 5
 --    minutes dans le futur), non `widerrufen`, dont `mitarbeiterIdVorher` est le
---    DESTINATAIRE — et le destinataire a bien tenu ce véhicule (il est encore
---    `fahrzeuge[].mitarbeiterId`, ou l'une des `zuordnungen` du véhicule le nomme).
+--    DESTINATAIRE — et le destinataire est le DERNIER conducteur, celui que CE
+--    Protokoll relève (verdict CTRL n°54 ; une zuordnung ancienne ne compte pas) :
+--    (a) il est encore `fahrzeuge[].mitarbeiterId` (l'attribution qui suit le
+--    Protokoll n'est pas encore écrite), ou (b) le véhicule est déjà à l'émetteur
+--    et la période du destinataire a été close À PARTIR de l'heure du Protokoll,
+--    à l'instant même où s'ouvre la période de l'émetteur (bis = von, ce
+--    qu'écrit fuhrpark/logic.js#zuordnungenAktualisiert).
 --  Titre, texte, priorité (info) et cible sont écrits par le SERVEUR ; ce que
 --  le client envoie dans ces champs est ignoré (comme pour les quatre autres faits).
 --  Tout le reste reste refusé 42501 : pas de PV, PV ancien, PV d'un autre compte,
---  PV révoqué, Rückgabe, autre véhicule, autre destinataire, autre type, id libre.
+--  PV révoqué, Rückgabe, autre véhicule, autre destinataire, autre type, id libre,
+--  conducteur d'autrefois (zuordnung ancienne), période close avant ce Protokoll.
 --
 --  CE QUI NE CHANGE PAS : glocke_senden (pas touché), les quatre faits
 --  existants (corps identique), les droits de la fonction (interne, aucun
@@ -40,7 +46,7 @@
 --  glocke_kollegen_sachverhalt(text, text, text, text[], text) n'existe pas, si
 --  glocke_senden ne l'appelle pas, ou si son corps n'est NI celui de
 --  20261107170000 (md5 ff5cdf1928c20c1724cbf6bde5a18570) NI celui de cette migration
---  (md5 aa499940e1f0ab4b5ad1b18aa8732b34) : un corps inconnu serait écrasé sans avoir été lu.
+--  (md5 4262733281895459d13b72e375c9be13) : un corps inconnu serait écrasé sans avoir été lu.
 --  Mesure avant la pose (lecture seule) :
 --    select md5(p.prosrc) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 --     where n.nspname = 'public' and p.proname = 'glocke_kollegen_sachverhalt';
@@ -69,7 +75,7 @@ begin
   end if;
   select md5(p.prosrc) into v_md5 from pg_catalog.pg_proc p
    where p.oid = to_regprocedure('public.glocke_kollegen_sachverhalt(text, text, text, text[], text)');
-  if v_md5 not in ('ff5cdf1928c20c1724cbf6bde5a18570', 'aa499940e1f0ab4b5ad1b18aa8732b34') then
+  if v_md5 not in ('ff5cdf1928c20c1724cbf6bde5a18570', '4262733281895459d13b72e375c9be13') then
     raise exception 'm8_fz_qr_uebernahme_glocke : glocke_kollegen_sachverhalt hat einen unbekannten Stand (md5 %) — nichts wurde geändert', v_md5
       using errcode = 'P0001';
   end if;
@@ -288,12 +294,32 @@ begin
        where jsonb_typeof(f) = 'object' and f ->> 'id' = v_pv ->> 'fahrzeugId'
        limit 1;
       if v_fz is null then continue; end if;
+      -- Entscheid CTRL (n°54) : NUR DER LETZTE FAHRER. Der Empfänger ist der
+      -- Fahrer, den DIESES Protokoll ablöst — eine frühere Zuordnung zählt nicht :
+      --   (a) er steht NOCH am Fahrzeug (die Zuordnung nach dem Protokoll ist
+      --       noch nicht geschrieben), oder
+      --   (b) das Fahrzeug steht schon beim Absender, und die Zuordnung des
+      --       Empfängers wurde ZU ODER NACH der Stunde des Protokolls geschlossen,
+      --       im selben Augenblick, in dem die offene Zuordnung des Absenders
+      --       beginnt (fuhrpark/logic.js#zuordnungenAktualisiert : bis = von) —
+      --       also die Zuordnung, die dieses Protokoll geschlossen hat, und nur sie.
       if not (coalesce(v_fz ->> 'mitarbeiterId', '') = p_x
-              or exists (select 1 from jsonb_array_elements(
-                           case when jsonb_typeof(v_fp -> 'zuordnungen') = 'array' then v_fp -> 'zuordnungen' else '[]'::jsonb end) z
-                          where jsonb_typeof(z) = 'object'
-                            and z ->> 'fahrzeugId' = v_pv ->> 'fahrzeugId'
-                            and z ->> 'mitarbeiterId' = p_x)) then
+              or (coalesce(v_fz ->> 'mitarbeiterId', '') = any (p_eigene)
+                  and exists (
+                    select 1
+                      from jsonb_array_elements(
+                             case when jsonb_typeof(v_fp -> 'zuordnungen') = 'array' then v_fp -> 'zuordnungen' else '[]'::jsonb end) z,
+                           jsonb_array_elements(
+                             case when jsonb_typeof(v_fp -> 'zuordnungen') = 'array' then v_fp -> 'zuordnungen' else '[]'::jsonb end) n
+                     where jsonb_typeof(z) = 'object' and jsonb_typeof(n) = 'object'
+                       and z ->> 'fahrzeugId' = v_pv ->> 'fahrzeugId'
+                       and z ->> 'mitarbeiterId' = p_x
+                       and z ->> 'bis' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?Z$'
+                       and z ->> 'bis' >= to_char(v_ts at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+                       and n ->> 'fahrzeugId' = v_pv ->> 'fahrzeugId'
+                       and n ->> 'mitarbeiterId' = any (p_eigene)
+                       and coalesce(n ->> 'bis', '') = ''
+                       and n ->> 'von' = z ->> 'bis'))) then
         continue;
       end if;
       if p_typ = 'fz_protokoll' then
