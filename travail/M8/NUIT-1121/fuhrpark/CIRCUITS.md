@@ -1,4 +1,4 @@
-# M8.fuhrpark — circuits (nuit 20→21.11) — mis à jour 2026-11-21T03:00Z (relève 3)
+# M8.fuhrpark — circuits (nuit 20→21.11) — mis à jour 2026-11-21T03:04Z (relève 3)
 Bases : 5e218490a6 (lot 1), puis 3858760959. Interrupteurs : cartes 1121T0003Z du bus.
 
 | module | circuit | état |
@@ -7,7 +7,7 @@ Bases : 5e218490a6 (lot 1), puis 3858760959. Interrupteurs : cartes 1121T0003Z d
 | fuhrpark | Zuweisung / retrait d'un véhicule → cloche du travailleur | défaut → lot fz-zuordnung-glocke @90db33de18 (RENDU sqfm + banc PGlite tables pz5y) |
 | fuhrpark | Schaden d'un jour passé, mois clos (monatsWache) | non corrigé — décision (NOTES.md n°1) |
 | fuhrpark | cibles des cloches contre les vues des profils (roles.js) | vérifié sain |
-| fuhrpark | Übernahme / Rückgabe (Protokoll, QR) | lu. DÉFAUT NON CORRIGÉ (gz8t) : reprise par QR d'un véhicule attribué à un collègue — le serveur refuse 42501 les deux cloches au conducteur précédent (fz-protokoll-ma-vorher, fz-entzug) ; banc PGlite rouge : defauts/qr-uebernahme-vorheriger-fahrer-ROUGE.test.js ; remède = lot serveur (migration), proposé. Le reste (PV, Widerruf, Zweitwagen, cloches par PV à id unique, envois en tâche de fond) : sain |
+| fuhrpark | Übernahme / Rückgabe (Protokoll, QR) | défaut (gz8t : 42501 sur les deux cloches au conducteur précédent) → LOT SEUL qr-uebernahme-glocke @695de66a77 (RENDU qf0r) : migration 20261121030000 LIVRÉE, non posée (fait « fuhrpark » dans glocke_kollegen_sachverhalt), PGlite 3 rouges → 21/21. Le reste (PV, Widerruf, Zweitwagen, cloches par PV à id unique, envois en tâche de fond) : sain |
 | fuhrpark | Fahrzeug-Anfrage (demande du travailleur → réponse du Fuhrpark → cloche au travailleur) | lu : le circuit tient. Constat (gz8t) : la cloche fz-anfrage:<id> du Fuhrpark n'est jamais retirée à la réponse (aucun zurueckziehen dans le module hors sentinelles) — non corrigé, à décider |
 | fuhrpark | Fristen : TÜV (FuhrparkWaechter), Führerschein-Wächter, besoin véhicule (bedarfGlocke) | lu : sentinelles à soll + raeumeAuf, elles sortent ; sain |
 | fuhrpark | Bußgeld → Lohnabzug (abzugTuer.js ↔ lohn/fuhrparkAbzug.js) | lu, CONSTAT seul (paie, M3) : proposer → cloches Lohn + travailleur → le Lohn tranche (retire sa cloche, prévient travailleur et Fuhrpark) : tient. Constat : quand le FUHRPARK retire sa proposition (abzugZurueckziehen), la cloche « Lohnabzug prüfen » du Lohn (fp-lohnabzug:<id>) n'est pas retirée ; et ces cloches sont attendues (await) par le geste (règle du train n°1). Pas encore envoyé à M8 en DEMANDE M3 |
