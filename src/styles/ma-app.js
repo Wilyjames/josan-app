@@ -530,7 +530,7 @@ export const MA_APP_CSS = `
 .maapp .mx-ch-h small{display:block;font-size:var(--mx-fs-sm);color:var(--tx-muted)}
 .maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none;position:relative}.maapp .mx-ib0::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles de Heute et du menu (.mx-ib0, 38) en zone --mx-ziel (M20) */
 .maapp .mx-ib0:hover{background:color-mix(in srgb,var(--tinte) 6%,transparent)}
-.maapp .mx-cbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--mx-nacht);color:var(--mx-linie-stark);font-size:var(--mx-fs-sm);flex:none}
+.maapp .mx-cbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--mx-nacht);color:var(--mx-linie-stark);font-size:var(--mx-fs-sm);flex:none}[data-theme=dark] .maapp .mx-cbar{color:var(--mx-auf-nacht)}/* M8 21.11 : le bleu nuit ne bascule pas avec le thème, l'encre si — en sombre le texte épinglé tombait à 1,9:1 ; clair inchangé */
 .maapp .mx-cbar svg{width:15px;height:15px;color:var(--ma-gold-hell)}
 .maapp .mx-cbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .maapp .mx-cbar button{height:28px;padding:0 12px;border-radius:9px;background:var(--mx-gold);color:var(--auf-akzent);font-weight:var(--mx-fw-stark);font-size:var(--mx-fs-sm)}
