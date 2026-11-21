@@ -11,7 +11,7 @@
 //   · ce que `bestaetigungRepository.list` ressert dans le tunnel : les deux Schichten répondues (l'affichage
 //     gardé sous « an » dit donc ce que le magasin ressert) ;
 //   · au retour du réseau : UNE écriture, les DEUX réponses au serveur, la file vide ;
-//   · ÉCART NON CORRIGÉ, figé : la Disposition ne reçoit qu'UNE cloche « hat bestätigt » (celle de la 1re réponse) ;
+//   · lot n°96 : la Disposition reçoit DEUX cloches « hat bestätigt », une par réponse (avant : celle de la 1re seule) ;
 //   · témoins : un refus 403 du serveur (en ligne, la ligne d'un autre), une Kollision sans saisie gardée,
 //     une erreur inconnue gardent leur phrase.
 //  DONNÉES INVENTÉES.
@@ -194,13 +194,13 @@ describe("lot n°72 — la 2e réponse hors ligne (Kollision veraltet) est gard�
       expect(r.toast).toEqual([WARTET]);                                          // la phrase de la maison, toast neutre
       expect([r.andererStatus, r.andereSchicht]).toEqual([false, false]);         // la file ne porte pas CETTE réponse → pas « gardée »
       expect(r.unbekannt).toEqual([false, ["Failed to fetch", "err"]]);           // erreur inconnue : sa phrase d'aujourd'hui
-      expect(r.fileAlle).toEqual(["state:conf2=kollision", "state:notifv2=netz"]);   // toute la file du tunnel : les réponses, et la cloche de la 1re
+      expect(r.fileAlle).toEqual(["state:conf2=kollision", "state:notifv2=kollision"]);   // toute la file du tunnel : les réponses, et les cloches des DEUX (lot n°96 : avant, « state:notifv2=netz », la cloche de la 1re seule)
       expect(r.liste).toEqual(BEIDE);                                             // l'écran relit les deux réponses dans le tunnel
       expect(r.serveurImTunnel).toEqual({ "b0:t2:p1": "offen", "b0:t3:p1": "offen" });
       expect(r.retour[0]).toEqual({ gesendet: 2, offen: 0, rufe: ["app_state_eigen_schreiben 200"], file: [] });   // UNE écriture, la file se vide seule
       expect(r.fileNachRetour).toBe(0);
       expect(r.serveur).toEqual(BEIDE);                                           // rien n'est perdu
-      expect(r.glocken).toBe(1);                                                  // ÉCART NON CORRIGÉ (hors lot, repository.js) : la cloche « hat bestätigt » de la 2e réponse ne part jamais (melde vient après kv.antwort, qui a levé)
+      expect(r.glocken).toBe(2);                                                  // lot n°96 (avant : 1) : la cloche « hat bestätigt » de la 2e réponse, GARDÉE, part aussi — une par réponse
       expect(r.ohneEintrag).toEqual([false, [KOLLISION, "err"]]);                 // Kollision sans saisie gardée : sa phrase d'aujourd'hui
     });
   }
