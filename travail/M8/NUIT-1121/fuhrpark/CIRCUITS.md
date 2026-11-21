@@ -1,4 +1,4 @@
-# M8.fuhrpark — circuits (nuit 20→21.11) — mis à jour 2026-11-21T01:58Z (relève 2)
+# M8.fuhrpark — circuits (nuit 20→21.11) — mis à jour 2026-11-21T03:00Z (relève 3)
 Bases : 5e218490a6 (lot 1), puis 3858760959. Interrupteurs : cartes 1121T0003Z du bus.
 
 | module | circuit | état |
@@ -14,7 +14,7 @@ Bases : 5e218490a6 (lot 1), puis 3858760959. Interrupteurs : cartes 1121T0003Z d
 | fuhrpark | Team-Sicht (fzteam) | lu : lecture seule par la RPC team_fahrzeuge_lesen (son équipe de la semaine, sans numéro de permis) ; sain |
 | kraftstoff | Chat du Tankbeleg (Manager ↔ Mitarbeiter) | défaut → lot ks-chat-glocke @220c74677a (RENDU i70m + banc PGlite tables pz5y) |
 | kraftstoff | bouton « Zurücknehmen » du fil (décision M6 56dn) | lot ks-chat-zuruecknehmen @b38d57fcde (RENDU adup), clé neuve AUS, chaîne LAUF 4 à 0, 18 captures. ÉCART : pas de bouton chez le Mitarbeiter |
-| kraftstoff | chatZuruecknehmen côté Mitarbeiter | DÉFAUT NON CORRIGÉ (kdyl) : la porte répond « zurückgenommen », le serveur ne garde rien (chats en ajout seul) ; lot serveur proposé, 1 question en attente |
+| kraftstoff | chatZuruecknehmen côté Mitarbeiter | défaut → complément du lot ks-chat-zuruecknehmen @c583e1c334 (relève 3) : la porte relit le serveur et refuse (PGlite 3 rouges → 8/8), sous la clé du bouton. Reste : lot serveur (droit du Mitarbeiter de marquer son message), pas cette nuit. Constat annexe : sa saisie refusée reste dans la file du poste (sGet la lui ressert) |
 | kraftstoff | clé konto_verwaist_1119 | R9 local PASS (RENDU 4c11) |
 | kraftstoff | Tankanfrage → Freigabe → Tankbeleg → Prüfung → Rückzahlung / Lohnabzug | PAS ENCORE LU (seulement : les cloches à id fixe ci-dessous, et les dates — noon-UTC, saines) |
 | fahrgemeinschaft | Vorschlag → Bestätigung → réponse du travailleur → retour ; Handfahrten | PAS ENCORE LU en entier (lu : empfangBestaetigen / empfangZurueckziehen, les retraits de cloches zieheZurueck, les 2 ids ci-dessous) |
