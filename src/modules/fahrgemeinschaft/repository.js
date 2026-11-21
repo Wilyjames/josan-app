@@ -1265,7 +1265,7 @@ const _fahrgemeinschaften = {
     // (une cloche par personne et par Fahrt) : elle se remplace, elle ne
     // s'empile pas.
     if (fg.fahrer && fg.fahrer.maId && fg.fahrer.maId !== maId)
-      await melde({ id: `fg-empfang:${id}:${wer}`, an: "ma:" + fg.fahrer.maId,
+      await melde({ id: `fg-empfang:${id}:${wer}`, an: "ma:" + fg.fahrer.maId, zusage: neu.empfangen[wer],   // NUIT 21.11 : l'instant de la Zusage dans la cloche — une Zusage redonnée après un retrait est un second fait, elle re-sonne
         typ: "fahrgemeinschaft_empfang", prioritaet: "info",
         titel: "Mitfahrer bestätigt", ziel: { view: "fahrgemeinschaft" },
         text: `${name || maId} kommt mit — ${fg.baustelle || ""} am ${tagDe(fg.datum)}.` });
@@ -1475,7 +1475,7 @@ const _fahrgemeinschaften = {
       // §14 : les passagers d'un conducteur tombé l'apprennent tout de suite.
       if (probleme.some((p) => p.typ === "fahrer_ausgefallen"))
         for (const m of fg.mitfahrer || [])
-          if (m.maId) await melde({ id: `fg-ausfall:${fg.id}:${m.maId}`, an: "ma:" + m.maId,
+          if (m.maId) await melde({ id: `fg-ausfall:${fg.id}:${m.maId}`, an: "ma:" + m.maId, seit: new Date().toISOString(),   // NUIT 21.11 : l'instant du fait — le conducteur qui retombe re-sonne
             typ: "fahrgemeinschaft_fahrer_ausgefallen", prioritaet: "wichtig",
             titel: "Deine Fahrgemeinschaft hat ein Problem",
             text: `${fg.baustelle} am ${tagDe(fg.datum)}: der Fahrer ist ausgefallen — die Einsatzleitung organisiert neu.`,
@@ -1766,7 +1766,7 @@ async function stornoBesatzungMelden(b) {
   if (fahrerWeg) {
     for (const m of fg.mitfahrer || [])
       if (m && m.maId && (b.bleiben || []).some((p) => p === m || gleichePerson(p, m)))
-        await melde({ id: `fg-ausfall:${fg.id}:${m.maId}`, an: "ma:" + m.maId,
+        await melde({ id: `fg-ausfall:${fg.id}:${m.maId}`, an: "ma:" + m.maId, seit: new Date().toISOString(),   // NUIT 21.11 : l'instant du fait — le conducteur qui retombe re-sonne
           typ: "fahrgemeinschaft_fahrer_ausgefallen", prioritaet: "wichtig",
           titel: "Deine Fahrgemeinschaft hat ein Problem",
           text: `${fg.baustelle} am ${tagDe(fg.datum)}: die Schicht des Fahrers ist storniert — die Einsatzleitung organisiert neu.`,
@@ -1774,7 +1774,7 @@ async function stornoBesatzungMelden(b) {
     return;
   }
   if (fahrer && fahrer.maId)
-    await melde({ id: `fg-ausfall:${fg.id}:${fahrer.maId}`, an: "ma:" + fahrer.maId,
+    await melde({ id: `fg-ausfall:${fg.id}:${fahrer.maId}`, an: "ma:" + fahrer.maId, seit: new Date().toISOString(),   // NUIT 21.11 : idem, vers le conducteur
       typ: "fahrgemeinschaft_geaendert", prioritaet: "wichtig",
       titel: "Fahrgemeinschaft: Mitfahrer fällt weg",
       text: `${fg.baustelle} am ${tagDe(fg.datum)}: ${(b.weg || []).map((p) => p.name).join(", ")} fährt nicht mit — Schicht storniert.`,
