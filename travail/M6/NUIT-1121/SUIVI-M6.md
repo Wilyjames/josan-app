@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 10:38 (Berlin). 300 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 10:44 (Berlin). 301 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -14,7 +14,7 @@ Mis à jour : 21/11 10:38 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | Attend M3 (paie / Bestätigung) | 36 |
 | Pour vous (décision) | 7 |
 | Condition avant pose ou allumage | 12 |
-| Constat à faire ou à mesurer | 35 |
+| Constat à faire ou à mesurer | 36 |
 | Clé à allumer (une par une) | 12 |
 | Noté · plus tard · retiré | 43 |
 
@@ -124,7 +124,7 @@ Mis à jour : 21/11 10:38 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 210 | [lot] branches de lots déjà numérotés : n°152 erinnern-eskalation (lot erinnern-eskalation) ; n°157 disposition-datum + disposition-datum-stat ; n°101 css-lohn-feiertage @c3bf6de0f8 (seul, OUI M3) ; n°91 fz-abzug-glocke @054a4b51fd ; n°97+98 kollision-gehalten-woche @621393fd8e ; n°178 schaden-handfahrt (migration 20261121051500) ; n°189 tank-kollision-text @b6613f61e8 (en retour : tt() perdu) | m8/nuit-erinnern-eskalation-1121 ; m8/nuit-disposition-datum-1121 ; m8/nuit-disposition-datum-stat-1121 ; m8/nuit-css-lohn-feiertage-1121 ; m8/nuit-fz-abzug-glocke-1121 ; m8/nuit-kollision-gehalten-woche-1121 ; m8/nuit-schaden-handfahrt-1121 ; m8/nuit-tank-kollision-text-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 216 | [lot] tête HN4 m8/nuit-hotfix-n4-1121 @3720330fb7 sur HN3 : n°152, 157 ×2, 206, 158 (2/3, 3/3), 208, 207 ; chaîne/portes/build/banc 0 (c0z1) | m8/nuit-hotfix-n4-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 217 | [lot] HN3 : 2 défauts trouvés par la suite et corrigés par M6 — n°107 générateur de la coque MA (ce457965d8, CTRL CONFORME) ; n°81 chargeGlocke hors motif n142 ⑨ (bf72681b35) ; tête de pose HN3 = bf72681b35 | m6/hn3-fix-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
-| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | EN PROD 09:37:52Z : index-DEtoqbm8.js servi (= build CTRL), GO CTRL 09:33Z ; +5 à 09:43Z ; carte attendue 1033 9aa832cfd05a inchangée |
+| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | EN PROD 09:37:52Z (index-DEtoqbm8.js) ; +5 VERT 09:43:12Z (carte 1033 9aa832cfd05a inchangée, 0 × 42501) ; cmp CTRL demandé |
 | 239 | [constat] koord_t1_urteil prend gesetztVon comme donneur sans vérifier que c'est un profil ; sous e18_01 scharf, le LN-Management ne peut plus prüfen (c4aq, c659) | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (migration 20261121070000) | CORRIGÉ EN PROD 08:58:50Z par n°277 (migration e18_01) ; +5 à 09:04Z |
 | 271 | [lot] tête HN5 de F3 (avant remède M6), lot « hotfix-n5 » | m8/nuit-hotfix-n5-1121 @a40ebf91e2 | remplacée par m6/hn5-fix-1121 (n°218) — son contenu EN PROD 09:37:52Z |
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
@@ -273,7 +273,7 @@ Mis à jour : 21/11 10:38 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 250 | [condition] n°173 contre G1c : « Lohn vorläufig » doit rester hors du balai statistik:alarm_glocken_raeumen_1121 (dr1a, 0r1n) | — | avant G1c |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | avant allumage |
 
-## Constat à faire ou à mesurer (35)
+## Constat à faire ou à mesurer (36)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -312,6 +312,7 @@ Mis à jour : 21/11 10:38 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 260 | [mesure] semaine gardée non rejouée au PGlite (v1ev, y7x7) | — | F3 |
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | F3 |
 | 264 | [promesse] M6 non tenues (audit) : controle-prod après la clé 1 (05:34Z) non envoyé ; heures des « an » staging 05:36Z/06:06Z/06:17Z non écrites aux n°116-137 ; eslint l.108 sur N2 non vérifié ; revue CTRL du n°96 non demandée ; revue CTRL fuelreq-portes-mesure non demandée ; C10 (fiche nachtrag_glocken avant allumage) à vérifier pour la clé 1 | — | controle-prod après clé 1 FAIT (6h38) ; C10 ne visait PAS la clé 1 (s2ki : fiche nachtrag_glocken n°12, dans HN5) ; revue n°96 et fuelreq FAITES (s2ki) ; d2pe = 20 ; reste : eslint l.108 sur N2 |
+| 301 | [constat] staging : 403 sur rpc team_tausch_lesen pour le MA de test (onglet Team « Für dich ») ; code inchangé par HN5, sans lien avec G2a | — | à mesurer en prod par F3 (lecture des logs) ; pas de geste |
 
 ## Clé à allumer (une par une) (12)
 
@@ -373,7 +374,7 @@ Mis à jour : 21/11 10:38 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 286 | [lot] n°27 complément 3 (remède CTRL voie a, TransaktionsChat.jsx 2+/2−) — fait en DOUBLE avec le remède (b) de M6 0d7d3389d3, que CTRL a accepté (08:13Z) | m8/nuit-ks-chat-zuruecknehmen-1121 @43fd773060 | EXCEPTION M3 (33as, 08:48Z) : doublon du remède (b) déjà dans HN5 → RETIRÉ de HN7 ; inscrit EXCEPTIONS.tsv |
 | 290 | [décision] propriétaire 08:58Z : 2e déployeur = OUI, CLÉS SEULEMENT ; le code reste à une seule personne (M6) | — | TRANCHÉ M3 (fg0y) + CTRL (wvkt) 09:03Z : PAS de 2e déployeur cette nuit (F3 = staging, DECISIONS l.1555) ; M6 garde code + clés ; F3 PRÉPARE les cartes. À revoir avec le propriétaire ce soir |
 | 292 | [décision] ORDRE propriétaire 09:0xZ : absent jusqu'au soir ; plus AUCUNE question ; chacun tranche selon la recommandation et l'écrit ; rien ne bloque ; plan mis à jour à chaque étape, par tous les coordinateurs | DECISIONS-PROPRIETAIRE.md | transmis 09:0xZ à M3, F3, CTRL, ASM, Projektierung, suites A-D |
-| 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | STAGING an 09:06:27Z ; F3 l29m : pas de R9 écran chez F3 (aucun compte de test, aucune écriture) ; G2A-PREUVES : bancs AUS/AN sur le code prod 25/25 verts (d54h) ; R9 écran = M6 en LECTURE sur staging, après la pose HN5 ; puis carte CTRL 1037 9387880fb974 |
+| 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | R9 écran M6 09:42Z (staging HN5, lecture) : pastille Team VU OK ; 3 autres : écran chargé sans erreur, effet sans données d'essai (preuves F3 25/25) ; carte CTRL / sous-groupe demandés |
 | 296 | [info] lot point-commun : point commun M3 à :15 chaque heure (nu6m) | — | lu ; M6 y répond par SUIVI-M6.md |
 | 297 | [info] lot anciens-paie : mesure des 31 P1 (banc rouge rejoué sur la prod 2fa30c8c64), 4 paquets d'agents F3 (nj31) | travail/M3/NUIT-1121/ANCIENS-VERDICT-M3.tsv | ~10:30Z ; banc vert → ABSORBÉ ; rouge → lot NEUF réécrit (clé AUS, R9, cmp paie, OUI M3 tête par tête) |
 | 298 | [info] lot point-2h : POINT 2 h F3 09:29Z (0vxc) : 0 OUBLIÉE ; HN6+7 n67 en banc ; 31 P1 en mesure ; 87/88 absorbées | — | lu |
