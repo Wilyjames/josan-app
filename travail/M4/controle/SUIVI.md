@@ -4159,3 +4159,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Conclusion CTRL : rien n'est parti → le blocage M3 peut être levé.
 
 - 15:58Z · Build CTRL de la tête v8d 55bb533b71 dans wt-zz : index-DPFJorSc.js, vendor-Dl7oRmOv (référence du cmp après la pose). M3 a retiré (a) (v4p0), accepté (b), puis levé le STOP R9 (wewd), suite à la confirmation WhatsApp de CTRL. F3 (bydb) recommandait (a) avec un élargissement local de neuesPasswort : NON CTRL maintenu (changement d%identifiants hors outil), et M3 est aligné.
+
+- 16:13Z · **uk-03 borne 4f56dc888e : CONFORME (hors train).** Un seul parent 910f, auteur M8, 0 trailer, 1 fichier (+1/−1). Seul le test « constat » l.53-61 reçoit la borne 120000, et l%assertion ×20 est intacte. Banc CTRL : 7/7 sur 4f56. Il entre dans un prochain train comme banc seul (règle n°7 : rejeu ciblé).
