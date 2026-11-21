@@ -39,7 +39,7 @@
 //     dans le même brouillon, d'ouvrir la Ersatz-Kette (`ketteStarten`),
 //     quand l'hôte offre cette porte. Rien ne part sans le oui.
 // ============================================================
-import { readFromKarte } from "../../data/backendFlag.js";
+import { readFromKarte, schalterAn } from "../../data/backendFlag.js";
 import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../lib/assistent/auftraege.js";
 import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : la Arbeitszeitregelung
 
@@ -80,7 +80,7 @@ export const PRUEFUNG = Object.freeze({ OK: "ok", VERWEIGERT: "verweigert", OFFE
 function artVon(befehl) {
   const id = txt(befehl && befehl.auftrag && befehl.auftrag.id) || txt(befehl && befehl.id);
   if (id === "plan-schreiben") return HANDELN_ART.SCHICHT;
-  if (id === "erinnern" || id === "verfuegbarkeit-fragen") return HANDELN_ART.NACHFASSEN;
+  if (id === "erinnern" || id === "verfuegbarkeit-fragen" || (id === "nachricht-senden" && nachrichtVorabAn())) return HANDELN_ART.NACHFASSEN;   // SMART-FIN-1121 lot 7
   if (id === "urlaub-beantragen" || ANTRAG_ARTEN_IDS.includes(id)) return HANDELN_ART.ANTRAG;   // G3 : krank-melden, material-anfragen (josan.antrag_arten)
   return null;
 }
@@ -131,7 +131,7 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     pruefungen.push(adresse
       ? { art: "empfaenger", stand: PRUEFUNG.OK, text: "Empfänger gefunden." }
       : { art: "empfaenger", stand: PRUEFUNG.VERWEIGERT, text: "Empfänger unbekannt: niemand bekäme die Nachricht." });
-    const k = ketteVorschlag(befehl, l, t, txt(a.an) || txt(l.person));
+    const k = txt(auftrag.id) === "nachricht-senden" ? null : ketteVorschlag(befehl, l, t, txt(a.an) || txt(l.person));   // lot 7 : un message ne gagne aucune étape
     if (k) {
       auftrag = { ...auftrag, schritte: [...auftrag.schritte, k.schritt],
         ...(Array.isArray(auftrag.vorschau) ? { vorschau: [...auftrag.vorschau, k.schritt.text] } : null) };
@@ -279,4 +279,19 @@ export function entwurfNachLauf(speicher, id, lauf, jetzt = null) {
   const r = lauf && lauf.refus;
   const grund = (r && typeof r === "object" ? (r.text || r.grund) : r) || "Nicht ausgeführt.";
   return auftragSetzen(speicher, id, STAND.GESCHEITERT, String(grund), jetzt);
+}
+
+// ============================================================
+//  SMART-FIN-1121 · LOT 7 — « Nachricht senden » A SON BROUILLON.
+//  « Schick eine Nachricht » sans destinataire (ou à un nom inconnu) offrait
+//  « Ja, ausführen », puis échouait : « Ohne Personalkennung … ». Sous la clé
+//  NEUVE AUS read_from["josan:nachricht_vorab_1121"] === "an" (fiche
+//  docs/schalter/josan-nachricht-vorab-1121.md ; demande `josan.handeln`),
+//  l'ordre reçoit le brouillon de « Erinnere … » : le destinataire est cherché
+//  avant le oui par la même porte `empfaengerFuer` que le lot joue après.
+//  Posé en FIN de fichier : les registres de liens comptent les lignes.
+// ============================================================
+export const NACHRICHT_VORAB_SCHALTER = "josan:nachricht_vorab_1121";
+export function nachrichtVorabAn() {
+  try { return schalterAn(NACHRICHT_VORAB_SCHALTER) === true; } catch { return false; }
 }
