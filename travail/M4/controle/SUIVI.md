@@ -4300,3 +4300,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **n°17 statistik:monat_ist_1121** : écran → **R9 d'affichage requis** (C4/C9 : 390/1280 AN/AUS, heures seulement, AUS = prod), puis la carte.
   - n°184 : R9 d'abord (liste des gestes à approuver).
   - **n°114** : la carte 1046 e2105450e273 est ANNULÉE (l'ordre a changé). Elle sera recalculée sur la base réelle après son R9 PASS.
+
+- 17:52Z · **v8f4 étage n°54 qr-uebernahme-glocke (3c77a9b2a1), migration 20261121030000 SANS clé : CONFORME (règle ⑦).**
+  - Corps de glocke_kollegen_sachverhalt contre 20261107170000 : AJOUTS seuls, 0 ligne retirée (5 variables + branche ⑤ FUHRPARK avant return null). security definer, search_path '' et revoke inchangés.
+  - Élargissement étroit : 2 types de cloche, avec un fait lu par le serveur (Protokoll uebernahme de l'émetteur, moins de 15 min, non widerrufen, destinataire = conducteur précédent). Il répare un défaut vivant.
+  - Droit nouveau couvert par la décision propriétaire du 16:55Z (DECISIONS l.1608).
+  - Conditions :
+    - staging avant prod ; md5 avant/après ; relecture des 2 branches ;
+    - **numéro 030000 antérieur à 000100 et 051500 déjà posées** : vérifier que l'outil et le registre l'acceptent, sinon renuméroter par un commit sur le lot ;
+    - un +5 après chaque geste.
