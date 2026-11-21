@@ -21,7 +21,9 @@ Aujourd'hui, octet pour octet : 4 appels (0 s, +1 s, +3 s, +7 s), l'erreur rendu
   après ~1 s au lieu de ~7 s ; rien n'est écrit dans les deux cas.
 - Seules les lectures GET sont concernées (ce que la bibliothèque rejoue). Écritures, RPC, 500, 401, 408 : jamais rejoués, ni avant ni après.
 - TOUTES les lectures GET de l'app passent par ce client, pas seulement `state:verwaltung` (Lohn compris, en lecture).
-- Les relectures de fond de l'app (bandeau, invalidations) ne changent pas ; chacune fait désormais 2 appels au lieu de 4.
+- PENDANT une panne qui dure, les relectures de fond de l'app (inchangées) repartent dès que la précédente est tombée, sans attente propre : chacune tombe
+  maintenant en ~1 s au lieu de ~7 s. Mesuré au navigateur (Personal, 503 continu) : ≈ 2 requêtes/s sur `state:verwaltung` sous AN, contre ≈ 0,6/s sous AUS.
+  À peser avant d'allumer : un serveur qui répond 503 reçoit environ 3,5 fois plus de lectures de chaque appareil ouvert.
 
 ## Ce qui ne change pas
 Ce qui est lu, ce qui est écrit, les textes d'écran, les droits. `start_wache_netz_tot` et le hors-ligne gardent leur règle.
