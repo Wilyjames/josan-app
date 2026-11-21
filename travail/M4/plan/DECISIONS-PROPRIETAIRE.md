@@ -1586,3 +1586,10 @@ Exécution : staging 08:14:03Z. Prod : refusée par le garde-fou de permission d
 ## 21.11 09:0xZ — ORDRE DU PROPRIÉTAIRE (absent jusqu'au soir), mot pour mot
 « Je ne suis plus là. Ne me pose plus de questions. Je ne veux pas que tu bloques à cause d'une question. Si tu as une question, tranche selon ton forge-là. […] Je reviens le soir. Vous devez travailler automatiquement et de façon responsable. Qu'aucune question, qu'aucune demande ne bloque qui que ce soit. Transmets cela à tes collaborateurs, aux autres coordonnateurs. […] À chaque fois que tu fais une étape, update le plan. N'oublie jamais d'update le plan. Et tous doivent avoir le plan update, tous les coordonnateurs. »
 Application (M6) : aucune question au propriétaire jusqu'au soir ; chaque coordinateur TRANCHE lui-même, selon la recommandation, et l'écrit (FILE.md / SUIVI) avec sa raison. Les règles dures restent : verdict CTRL avant un geste prod, OUI M3 sur la paie, staging avant prod, jamais DELETE, garde-fou de permission jamais contourné (le geste refusé est noté et on passe au suivant, sans attendre). Un désaccord se tranche entre M3, F3 et M6 à la majorité, sans attendre le propriétaire. Chaque étape met le plan à jour (FILE.md + SUIVI-M6.md + page) ; chaque coordinateur tient son plan à jour au bus.
+
+## 10:27Z — n°227 / n°144 : cloches ist-abweichung (1 710 ouvertes en prod)
+Propriétaire, verbatim : « u peux effacer ».
+Application M6 (règles dures tenues) :
+- « effacer » = RETIRER les cloches par le chemin de l'app (zurueckziehenAlle → marque retirée), jamais de DELETE SQL.
+- Périmètre : les cloches ist-abweichung:<case> dont la case est déjà réglée (« ok » ou refusée). Celles d'une case encore ouverte restent : elles disent un travail réel à faire.
+- Ordre : script F3 glocken-bereinigen.mjs → vue à blanc au staging puis en prod (lecture) → nombre attendu → verdict CTRL → sauvegarde → retrait avec --erwartet → contrôle --nachher → retour arrière prêt. Un geste à la fois : pas pendant une pose de code.
