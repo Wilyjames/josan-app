@@ -42,7 +42,8 @@ const BEFUND = (rolle) => ({ baustelle: "BAU-NORD", titel: "Hotel Rheinblick dop
   nachweis: "Eine der beiden Positionen ist storniert.", betrag: 960, vorherWert: -2400, monat: "2026-11",
   belege: [{ art: "kostenposition", id: "KP-1" }, { art: "kostenposition", id: "KP-2" }] });
 const WER = (drole) => ({ art: "dispo", drole });
-const glocken = async (drole) => (await notificationsRepository.list(WER(drole))).filter((n) => n.typ === "statistik_befund" && /Rheinblick doppelt erfasst/.test(n.titel));   // seules les cloches de CE Befund (la démo en sème d'autres)
+const ruhe = async () => { const m = await import("../../modules/statistik/befunde.js"); if (typeof m._befundGlockenRuhe === "function") await m._befundGlockenRuhe(); };   // complément 21.11 : avec la file des cloches du n°158 (HN4), on attend qu'elle soit vide ; sans elle, rien
+const glocken = async (drole) => (await ruhe(), await notificationsRepository.list(WER(drole))).filter((n) => n.typ === "statistik_befund" && /Rheinblick doppelt erfasst/.test(n.titel));   // seules les cloches de CE Befund (la démo en sème d'autres)
 /** Le clic ouvre-t-il la vue que la cloche nomme ? (sans repli) */
 const oeffnet = (n, drole) => { const z = sicheresZiel(n, WER(drole)); return !!z && !!n.ziel && z.view === n.ziel.view && ansichtenVon(drole).includes(z.view); };
 
