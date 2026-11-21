@@ -68,10 +68,12 @@ describe("css-d-206-nummer · ein abgeschnittener Kachelnummer trägt seinen gan
         await ctx.close();
         expect(m.thema).toBe(dunkel ? "dark" : "light");
         expect(m.kacheln.map((k) => k.label), "le monde palette porte les trois tuiles").toEqual(["SAP-Nr.", "Share-ID", "A-Nr."]);
-        if (breite === 1280) {
-          expect(m.kacheln.some((k) => k.abgeschnitten), "prémisse : à 1280 px au moins un numéro est coupé").toBe(true);
-          expect(m.spalten, "trois colonnes").toBe(3);
-          expect(m.kacheln.map((k) => k.breite), "tuiles inchangées").toEqual([125, 125, 125]);
+        if (breite === 1280) {   // trois tuiles (tête de ce lot) ou deux colonnes (avec n°225, m8/nuit-css-mx-nums-1121) : le title vaut dans les deux cas
+          expect([2, 3], "deux ou trois colonnes").toContain(m.spalten);
+          if (m.spalten === 3) {
+            expect(m.kacheln.some((k) => k.abgeschnitten), "prémisse : à trois tuiles, au moins un numéro est coupé").toBe(true);
+            expect(m.kacheln.map((k) => k.breite), "tuiles inchangées").toEqual([125, 125, 125]);
+          }
         } else {
           expect(m.spalten, "deux colonnes au téléphone").toBe(2);
         }
