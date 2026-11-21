@@ -16,7 +16,7 @@ const S = await import("../../lib/storage.js");
 S.setDemo(true);
 const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { notificationsRepository, _resetDemo } = await import("../../modules/notifications/repository.js");
-const { nichtkonformitaetenRepository } = await import("../../lib/audit/nichtkonformitaeten.js");
+const { nichtkonformitaetenRepository, nkErklaerungGlockeWeg } = await import("../../lib/audit/nichtkonformitaeten.js");
 const { _readFromFuerBank } = await import("../../data/backendFlag.js");
 
 const KLE = "qm:erklaerung_glocke_faellt_1121";
@@ -89,5 +89,26 @@ describe("NUIT 21.11 · QM — la demande d'explication tombe quand le Mitarbeit
     expect(r).not.toBe("FIGÉ");
     expect(await antwortAm(a)).toBeTruthy();
     expect(weg.mock.calls[0][0]).toBe(`nk-erklaerung:${a.erklaerungId}`);
+  });
+  // CONDITION DE M6 (n°89) : sous AUS, la porte rend la promesse d'ORIGINE elle-même (celle de `aendern`),
+  // pas une promesse dérivée — aucun `.then` de plus, aucun tour de microtâche de plus qu'hier.
+  it.each([["absente", null], ["vide", { [KLE]: "" }], ["« aus »", { [KLE]: "aus" }], ["« ein »", { [KLE]: "ein" }], ["true (booléen)", { [KLE]: true }], ["« AN »", { [KLE]: "AN" }]])(
+    "témoin d'identité — clé %s : la valeur rendue EST la promesse de la porte existante", (_n, karte) => {
+      _readFromFuerBank(karte);
+      const lauf = Promise.resolve({ ok: true });
+      const dann = vi.spyOn(lauf, "then");
+      expect(nkErklaerungGlockeWeg("e1", lauf)).toBe(lauf);
+      expect(dann).not.toHaveBeenCalled();
+    });
+  it("témoin d'identité — clé « an » : le retrait se branche derrière la porte, la réponse rendue est la même", async () => {
+    _readFromFuerBank({ [KLE]: "an" });
+    const weg = vi.spyOn(notificationsRepository, "zurueckziehen").mockResolvedValue(undefined);
+    const r = { ok: true };
+    const lauf = Promise.resolve(r);
+    const aus = nkErklaerungGlockeWeg("e1", lauf);
+    expect(aus).not.toBe(lauf);
+    expect(await aus).toBe(r);
+    await still();
+    expect(weg).toHaveBeenCalledWith("nk-erklaerung:e1");
   });
 });
