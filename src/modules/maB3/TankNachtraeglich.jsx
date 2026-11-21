@@ -149,6 +149,7 @@ export const BELEG_VERLUST_WARNUNG_TEXT = Object.freeze({
   haken: "Ich habe verstanden, dass der Betrag von meinem Lohn abgezogen wird.",
   melden: "Beleg als verloren melden",
   abbrechen: "Abbrechen",
+  gesperrt: "Bitte zuerst ankreuzen, dass du die Regel verstanden hast.",
 });
 export function BelegVerlustWarnung({ busy, verstanden = false, onVerstanden, onMelden, onAbbrechen }) {
   const T = BELEG_VERLUST_WARNUNG_TEXT;
@@ -161,7 +162,7 @@ export function BelegVerlustWarnung({ busy, verstanden = false, onVerstanden, on
         <span>{tt(T.haken)}</span>
       </label>
       <button type="button" className="mx-btn line" data-a="tkVerlustAbbrechen" onClick={() => onAbbrechen && onAbbrechen()}>{tt(T.abbrechen)}</button>
-      <button type="button" className="mx-btn" data-a="tkVerlustMelden" disabled={!verstanden || !!busy} onClick={() => { if (verstanden && onMelden) onMelden(); }}>{tt(T.melden)}</button>
+      <button type="button" className="mx-btn" data-a="tkVerlustMelden" disabled={!verstanden || !!busy} title={!verstanden && !busy ? tt(T.gesperrt) : ""} onClick={() => { if (verstanden && onMelden) onMelden(); }}>{tt(T.melden)}</button>
     </div>
   );
 }
