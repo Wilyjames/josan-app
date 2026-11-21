@@ -158,3 +158,12 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - RELÈVE : M8.css-mobile relève 2 = session_016ocQJXttm7DEJd3UptX496 (contrastes sombres, fin du balayage 390 px).
 - MESURE : « Stunden » par le nom = LATENT (les 2 fiches homonymes : 0 cellule sur tout le plan, 0 Ist ; doublon de fiche probable) → n°38 à froid.
 - HÉRITÉ nommé : hotfix-1113-register-v5-rendu-browser (2 h de pilote navigateur, timeout 600 → 124 sur la base).
+
+## Ajouts 01:55Z
+- PRIS PAR M6 pour le train N2 : n°7 @871521c8b1 (clé chat:ruecknahme_glocke_1121) · n°28 @dcfd6412f6 · n°32 @8d22a7709a (chaîne LAUF 4 à 0) · n°35 @2e9d13e3ec (clé ln:glocken_nach_entscheidung_1121) · n°43 dok-pruefung-glocke @06feb43f83 (contient n°29) · n°44 uk-glocke-ziel-ma @357429b272 · n°45 css-d-uk-leerstand @31ae5bda96 · n°46 gruppe-senden-relecture @da5d53c67f (SANS clé, verdict M6) · n°47 stat-alarm-glocken @904ee4fb21.
+- SEUL : n°16 ersetzt-hinweis @6fb7a1d582 (App.jsx 2+/2−, clé planung:ersetzt_hinweis_1121 ; captures au propriétaire par M6 ; raster de la semaine : pas cette nuit).
+- RENDUS de plus (rejoués, transmis, en attente du numéro M6) : bautagebuch-entwurf @e1605ad49d (clé bautagebuch:abgelehnt_entwurf_1121) · dok-wiederhergestellt-glocke @a4b02be053 (empilé sur 06feb43f83, clé verwaltung:wiederhergestellt_glocke_1121) · unterlage-angefordert-glocke @853c71d0e5 (empilé sur n°29, clé datencenter:unterlage_glocke_erledigt_1121).
+- ORDRE sur verwaltung/repository.js : n°29 → n°43 → dok-wiederhergestellt → vw17 SEUL (M8.personal fusionne la tête empilée dans vw17 ; question posée à M6 : 06feb43f83 ou a4b02be053).
+- DEMANDE À M3 (ikrj) : bulletin supprimé → la cloche reste (B, clé lohn:abrechnung_loeschen_glocke_1121) ; pastille « neu » jamais allumée (A, clé ma:lohn_neu_marke_1121). M6 favorable à B cette nuit. Rien codé.
+- AGENTS : M8.projektierung relève 2 = PÉRIMÈTRE CLOS (5 lots ; défauts non corrigés dans projektierung/CIRCUITS.md). M8.lnw : texte anforderungen, puis « Erneut erinnern » en branche neuve m8/nuit-lnw-erinnern-1121 empilée sur dcfd6412f6 (clé ln:erinnern_nur_offen_1121). M8.css-mobile relève 2 en place (styles.js 2744, 2746, 2789, 2827, 3049). M8.css-desktop : chaîne LAUF 4 sur n°13, puis css-d-uk-csv.
+- CLÉS NEUVES de plus (toutes AUS) : bautagebuch:abgelehnt_entwurf_1121 · verwaltung:wiederhergestellt_glocke_1121 · ln:erinnern_nur_offen_1121 (à venir) · (attend M3) lohn:abrechnung_loeschen_glocke_1121, ma:lohn_neu_marke_1121.
