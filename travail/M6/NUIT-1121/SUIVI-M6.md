@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 19:17 (Berlin). 428 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 19:18 (Berlin). 430 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 19:17 (Berlin). 428 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 9 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 161 |
+| Fermé · retiré · info | 163 |
 
 ## En prod (131)
 
@@ -198,7 +198,7 @@ Mis à jour : 21/11 19:17 (Berlin). 428 sujets. Page : https://claude.ai/artifac
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | RENDU F3 : m8/nuit-fuelreq-chats-garde-1121 @ee268c8a4c → revue CTRL, train ; RENDU ee268c8a4c, migration jamais posée ; 1 rouge ATTENDU = acte de registre c-eventlog ⑤ 114→115, au train |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | RENDU F3 : m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c → revue CTRL, train |
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | RENDU F3 : m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 → revue CTRL, train |
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | RENDU F3 : m8/nuit-qr-uebernahme-glocke-v8f4-1121 @ea7133f8f1 → revue CTRL, train · 17:44Z : v8f4 @5d9c35ce5f = +n°188 C (a2fbd8f248) +n°234 (5d9c35ce5f), étages = lots, n°256 absent ; recalages fondés v8f4 seulement (règle F3 l51y) ; LAUF-4 à refaire sur la tête finale. · étages n°188 C et n°234 CONFORMES CTRL (874/874). · SUITE v8e2 adf5082f8f (17:57Z) : T1 0 ; T2 2 gardes lanceur ; T3 1 garde lanceur ; T4 0 ; T5 2 charge (verts seuls) + 1 lanceur ; T8 0 (10348) ; piège 38/38, 0 sortante ; T6 0 (10338) ; T7 0 (9708). Aucun rouge réel. → SUITE v8e2 COMPLÈTE 17:58Z, aucun rouge réel, 0 migration (55bb..adf5) ; verdict de pose demandé à CTRL. · POSE v8e2 (18:17Z) : CONFORME CTRL 2aqv ; STAGING déployé 18:16:52Z (index-SqJnvQ8_.js, assets servis = dist) ; STOP cmp CTRL, porte prod jusqu'à 18:46:52Z. |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | RENDU F3 : m8/nuit-sakra-maid-v8f4-1121 @6f50b4482b → revue CTRL, train |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | RENDU F3 : m8/nuit-rueck-maid-1121 @67acb33b60 → revue CTRL, train |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | RENDU F3 : m8/nuit-tabbadges-maid-1121 @f2fa453f61 → revue CTRL, train |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | REJOUÉ F3 4kls : 2/12 → 12/12 ; relecture M3 ; revue CTRL ; étage de pile |
@@ -210,7 +210,7 @@ Mis à jour : 21/11 19:17 (Berlin). 428 sujets. Page : https://claude.ai/artifac
 | 160 | [constat] cloche fz-anfrage:<id> jamais retirée à la réponse (odek) | — | CTRL cjsd CONFORME (clé fuhrpark:anfrage_glocke_weg_1121 AUS ; 920/920) ; dans la PILE v5 étage bb139c929d ; allumage G1 : banc PGlite TABLES + morsure CTRL ; ; VRAI ROUGE gate-sweep ×3 (fahrzeugAnfrageErledigen / loeschen NOTIFICATION gruen → ohne) avec n°142 → F3 fuhrpark, têtes ~12:25Z |
 | 163 | [constat] eslint hérités à nommer : LnZeitraumEinstellung.jsx:22, ProfilMaquette.jsx:26, fahrgemeinschaft/repository.js:108 (poor, izyx, t318) | — | RENDU F3 : m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163 + n°243, eslint hérités à 0, aucun comportement) → revue CTRL, train |
 | 164 | [constat] hérité : hotfix-1113-register-v5-rendu-browser tourne 2 h, code 124, --exclude n a pas pris (ibwv, 8c71, ip8l) | — | RENDU F3 : m8/nuit-vite-bank-ausschluss-1121 @0e1d2aaa31 → revue CTRL, train |
-| 178 | [question] Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » pour le Schaden (dwlx) | — | EN PROD : migration 20261121051500 appliquée en prod 17:14:26Z (P2 v8d) ; clé fuhrpark:schaden_handfahrt_zaehlt_1121 AUS → allumage à décider (G2/G3). · 18:18Z M3 nzsa : n°148 corrigé 16fa23e601 (sur e5ae68bcbc) — OUI pose revient (sous AUS), verdict CTRL attendu ; lot d'alignement (compteur App + renommé) à ouvrir MAINTENANT avant allumage. |
+| 178 | [question] Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » pour le Schaden (dwlx) | — | EN PROD : migration 20261121051500 appliquée en prod 17:14:26Z (P2 v8d) ; clé fuhrpark:schaden_handfahrt_zaehlt_1121 AUS → allumage à décider (G2/G3). · 18:18Z M3 nzsa : n°148 corrigé 16fa23e601 (sur e5ae68bcbc) — OUI pose revient (sous AUS), verdict CTRL attendu ; lot d'alignement (compteur App + renommé) à ouvrir MAINTENANT avant allumage. · ÉTAGE v8f4 (18:18Z) : m8/nuit-sakra-maid-v8f4-1121 @6f50b4482b (fusion F3 de 16fa23e601 sur c402e8e0cb) → pile en avance rapide = 6f50b4482b. 11 fichiers 276+/26−, patch-id par fichier = lot sauf t36/e1-maplan (union N198+N148, aucun delta retiré), n°256=0, App.jsx 22520 non touché. Verdict CTRL en cours. |
 | 180 | [question] Koordination « LN abgelehnt » reste ouverte après l acceptation : se fermer seule ? (rlgc) | m8/nuit-ln-abgelehnt-schliesst-1121 @a0326a2b3f | RENDU, dans HN6 ; allumage : HN6+7 en prod → R9 staging → carte CTRL → OUI M3 (CTRL 09:05Z) |
 | 183 | [question] cloche du Befund vise view « defizit » que le porteur par défaut (verwaltung) ne peut pas ouvrir : droit ou cible ? (projektierung/CIRCUITS) | m8/nuit-befund-glocke-ziel-1121 @1d146ed0ce | RENDU, dans HN6 ; tête 1d146ed0ce (complément banc seul F3, kiu5) |
 | 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | Plan R9 (lecture seule) rendu 17:5xZ → travail/M6/R9-1121/R9-PLAN-n184-…txt ; envoyé à CTRL pour OUI + choix préparation A (par l'app, recommandée) ou B (SQL). |
@@ -335,7 +335,7 @@ Mis à jour : 21/11 19:17 (Berlin). 428 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (161)
+## Fermé · retiré · info (163)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -500,3 +500,5 @@ Mis à jour : 21/11 19:17 (Berlin). 428 sujets. Page : https://claude.ai/artifac
 | 426 | [info] branche du n°148 | m8/nuit-retrait-attend-envoi-v8f-1121 @0574e66b86 | voir n°148 |
 | 427 | [info] branche du n°148 | m8/nuit-qr-uebernahme-glocke-v8f4-1121 @ea7133f8f1 | voir n°148 |
 | 428 | [info] branche du n°212 | m8/nuit-retrait-attend-envoi-v8f4-1121 @0298197b5c | voir n°212 |
+| 429 | [info] branche du n°148 | m8/nuit-sakra-maid-v8c-1121 @16fa23e601 | voir n°148 |
+| 430 | [info] branche du n°148 | m8/nuit-sakra-maid-v8f4-1121 @6f50b4482b | voir n°148 |
