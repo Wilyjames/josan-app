@@ -23,16 +23,16 @@ import { verlustMaAn, verlustMaBaustellen, verlustMaFehler, verlustMaStand, VERL
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "vm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 /** Le bouton seul : rien si le volet est éteint, en lecture seule, ou sans nom. */
-export default function VerlustMaMelden({ maName = "", weeks = [], toast, nurLesen = false, an, daten }) {
+export default function VerlustMaMelden({ maName = "", maId = null, weeks = [], toast, nurLesen = false, an, daten }) {
   const [offen, setOffen] = useState(false);
   if (nurLesen || !clean(maName) || !verlustMaAn({ an })) return null;
   return (<>
     <button type="button" className="btn-ghost sm no-print" data-anker="ma-material-verlust-melden" onClick={() => setOffen(true)}>⚠ {tt(VERLUST_MA_TEXTE.knopf)}</button>
-    {offen && <VerlustMaBlatt maName={maName} weeks={weeks} toast={toast} daten={daten} onClose={() => setOffen(false)} />}
+    {offen && <VerlustMaBlatt maName={maName} maId={maId} weeks={weeks} toast={toast} daten={daten} onClose={() => setOffen(false)} />}
   </>);
 }
 
-export function VerlustMaBlatt({ maName, weeks = [], toast, onClose, daten: datenVorgabe = null }) {
+export function VerlustMaBlatt({ maName, maId = null, weeks = [], toast, onClose, daten: datenVorgabe = null }) {
   const q = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: !datenVorgabe });
   const d = datenVorgabe || q.data || {};
   const inventar = d.inventar || [], bewegungen = d.bewegungen || [];
@@ -55,7 +55,7 @@ export function VerlustMaBlatt({ maName, weeks = [], toast, onClose, daten: date
       let fotoId = null, ohneNetz = false;
       if (foto) { const id = neueId(); const r = await anhangOderOhneNetz(id, foto); if (r.gespeichert) fotoId = id; else ohneNetz = true; }
       await materialRepository.verlustMaMelden({ artikelId, baustelle: bs, menge, grund, feststellungsDatum: feststellung || heute,
-        fotoId, fotoName: foto ? foto.name : null, wer: maName, clientRequestId: ruf });
+        fotoId, fotoName: foto ? foto.name : null, wer: maName, maId, clientRequestId: ruf });
       queryClient.invalidateQueries({ queryKey: ["material"] });
       const wort = "✓ " + tt(VERLUST_MA_TEXTE.gesendet) + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
       setErfolg(wort);
