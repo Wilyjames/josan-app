@@ -3712,3 +3712,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:35Z · RELÈVE. 10 messages lus, ack, réponses écrites. G2a : les bancs F3 25/25 sont acceptés comme preuve de code ; le R9 d'écran par clé (M6, en lecture, sur le staging HN5) reste EXIGÉ. Une clé sans R9 reste AUS, et la carte du sous-groupe se recalcule. HN6+7 (n67) et P54c : revue quand RENDUS. Prod : HN5 GO donné à 09:3xZ, pas encore posé au journal.
 
 - 09:39Z · HN5 726322de76 EN PROD (09:34:32Z → 09:37:52Z), prod sert index-DEtoqbm8.js (= build CTRL). Cmp read_from au +5 de 09:43Z (attendu 1033 9aa832cfd05a).
+
+- 09:45Z · CMP HN5 IDENTIQUE (tsv 1033 = G1c ; DEtoqbm8 servi) → HN5 CLOS. G2a TRANCHÉ : pastille VU OK ; les 3 autres acceptées sur le précédent C4/C9 (affichage seul, bancs AUS/AN 25/25 sur le code prod, écrans AN sans erreur, retour par UPDATE). GO G2a, carte 1037 9387880fb974.
