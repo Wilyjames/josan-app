@@ -112,3 +112,20 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - LOT RENDU n°17 : `m8/nuit-css-m-glocke-zeit-1121` @00b0610178 (styles.js l. 2482 1+/1−) — M8.css-mobile, rejoué, transmis (cfil) ; liens --plan --controle = 0, refus-motif-leer = 0 (F3).
 - EN COURS : `m8/nuit-css-d-chatname-1121` (sur b26c4f3315) et `m8/nuit-css-d-glocke-zeit-1121` (sur 00b0610178, styles.js l. 2482) → M8.css-desktop ; `m8/nuit-css-m-glocke-knopf-1121` (styles.js l. 2542) → M8.css-mobile.
 - FICHIERS PRIS styles.js : 2482 (css-m puis css-d glocke-zeit), 2542 (css-m-glocke-knopf), 4483 et 7366 (css-d-lohn-kontrast, rendu).
+
+## Agents à 01:05Z
+| groupe | agent | état |
+|---|---|---|
+| Planung / Bestätigung (Disposition) | M8.planung relève 3 (session_016ocQJa5NNBzJzoaKq2zWvx) | lancée : homonym sous clé `maheute:homonym_maid_1121` + R9, puis lot « ersetzt » (attend M6), puis dispoteam / phasec / erinnern |
+| Écrans du travailleur (ma*) | M8.ma (session_016ocQJYVEVatnutZ1Rgs4bH) | lancé : DispoFaden, lecteurs par le nom seul, MaPlan / Team / onglets |
+| CONF2-1 hotfix | M8.conf2 | en cours |
+| Leistungsnachweis | M8.lnw | en cours (lnw-anfrage) |
+| Fuhrpark / Kraftstoff | M8.fuhrpark relève 2 (session_016ocQJbSkkxNgXTPRY977PB) | lancée : banc PGlite tables (condition M6 n°21), puis circuits non lus |
+| Projektierung / Unterkunft | M8.projektierung | en cours (uk11) |
+| Material / PSA / QM | M8.material | en cours (verlust-glocke, bancs-date) |
+| Personal / Chat / Notifications | M8.personal | en cours (vw17 règle du miroir, mitteilung-loeschen sous clé, R9 zurueck_frisch) |
+| CSS 1280 | M8.css-desktop | en cours (css-d-glocke-zeit) ; rendus : plan-ist-gold, lohn-kontrast, chatname |
+| CSS 390 | M8.css-mobile | en cours (css-m-glocke-knopf) ; rendus : treffpunkt, chatname, glocke-zeit |
+- LOT RENDU n°18 : `m8/nuit-css-d-chatname-1121` @f21e2a5ec5 (contient css-m-chatname) — transmis à M6 (a8qv).
+- Décisions demandées à M6 (ui8d) : source du lot « ersetzt » ; bouton Zurücknehmen du Kraftstoff-Chat.
+- M6 : fz-zuordnung-glocke n°21 (banc PGlite demandé) ; maheute-homonym n°22 (clé neuve + R9) ; bancs-date OUI ; mitteilung-loeschen n°20.
