@@ -43,7 +43,7 @@
 | 39 | css-m-antrag-zeile | m8/nuit-css-m-antrag-zeile-1121 @94bf1a8362 (arbre ea60fed6912a) | styles.js l.21054 | portes 0 ; train styles.js |
 | 22b | maheute-homonym (tête finale) | m8/nuit-maheute-homonym-1121 @59776a94bc (arbre f545d11ff150) | voir n°22 | R9 PASS, LAUF 4 à 0 ; SEUL |
 | 40 | anforderung-karte-bleibt | m8/nuit-anforderung-karte-bleibt-1121 @9768f54608 (arbre 55461d96899e) | app (ma-profil), clé ma:anforderung_karte_bis_dokument_1121 AUS (après n°29) | LAUF 4 à 0 ; train N2 |
-| 41 | team-direkt-klartext | m8/nuit-team-direkt-klartext-1121 @580d0bae9c (arbre 1c0d296ec99e) | app (TeamMaB1.jsx 1+/1−), derrière fehler:klartext_breit | LAUF 4 à 0 ; train N2 |
+| 41 | team-direkt-klartext | m8/nuit-team-direkt-klartext-1121 @a8acf79e8f (arbre 6e47630465bb) | app (TeamMaB1.jsx 1+/1−), derrière fehler:klartext_breit | LAUF 4 à 0 ; train N2 |
 | 42 | uk-glocken-datum-dispo | m8/nuit-uk-glocken-datum-dispo-1121 @02499d69f9 (arbre 904d3c146895) | app (unterkunft, statistik : dates de cloches) | sans clé ; 0 uk-nachfass en prod ; train N2 |
 | 43 | dok-pruefung-glocke (+ n°29) | m8/nuit-dok-pruefung-glocke-1121 @06feb43f83 (arbre b87f1100d3a8 ; contient 26cd800231) | app (verwaltung), clés verwaltung:anforderung_erledigt_1121 + verwaltung:pruefung_glocke_erledigt_1121 AUS | train N2 (remplace n°29 seul) |
 | 44 | uk-glocke-ziel-ma | m8/nuit-uk-glocke-ziel-ma-1121 @357429b272 (arbre 5671b4d53a5d) | app (maZiel.js 2+/2−), clé notifications:ma_ziel_unterkunft_1121 AUS | kontrollen 10/10 ; train N2 |
@@ -57,6 +57,7 @@
 | 52 | antwort-glocke | m8/nuit-antwort-glocke-1121 @9076fd5829 (arbre bd59d3d80b14) | app (bestaetigung/repository.js 5+/5−, cloche seule) | sans clé ; PGlite OK ; SEUL après CONF2-1 |
 | 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN demandées |
 | 54 | fz-qr-uebernahme-glocke | (à venir) | MIGRATION 20261121030000 + client | coder (a) ; SEUL ; pose après revue CTRL |
+| 55 | lnw-erinnern | m8/nuit-lnw-erinnern-1121 @2e45077f1d (arbre 18770bd61719 ; sur n°28) | app (ln, JSX 2+/2−), clé ln:erinnern_nur_offen_1121 AUS | LAUF 4 à 0 ; train N2 après n°28 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
