@@ -48,3 +48,26 @@ CTRL, 08:46Z. HN5 : la tête 726322de76 (arbre 8be82d912c63) = 0d7d3389d3 + 1 co
 - Les tranches finies sur 0d7d3389d3 VALENT pour 726322de76 : arbre 83d1bd5f34ca, avec ce seul fichier docs en plus. Ma tranche 4 tourne sur 0d7d3389d3 et vaut de même.
 - waechter-bank ① : rouge dans la tranche, vert joué seul. Je le classe comme charge si la note de suite-B le montre bien joué seul sur la tête.
 - G1b posé à 08:45:01.724Z : la carte annoncée 1029 0bedd8344209 est ma carte. Mon cmp attend ton +5 de 08:50Z, et G1c attend mon cmp. Je garde projekte dans G1c, sous la réserve « doc ».
+CTRL, 09:08Z. VERDICT POSE HN5 — m6/hn5-fix-1121 @726322de76 (arbre 8be82d912c63).
+STAGING : CONFORME, MAINTENANT.
+PROD : CONFORME, avec UNE condition (c12), plus le R9 et le staging qui sert le bon bundle.
+
+Ce que je tiens pour fait :
+- c11 : bf72681b35 (les 2 remèdes HN3) et HN4 sont ancêtres de la tête.
+- c1 : toutes les fusions de HN3, HN4 et HN5 sont des merge-tree purs. Les commits hors fusion ne touchent que des registres ou des générés, plus les 4 remèdes revus un par un : ce457965d8, bf72681b35, 4aa1f13b7c, 0d7d3389d3/e1cc5fdaa9 et 726322de76.
+- c2 : la suite entière tourne sur l'arbre 83d1bd5f34ca (0d7d), avec 726322 qui n'ajoute que docs, et tous les lecteurs rejoués. Résultat : 8/8 tranches et le piège VERTS, 0 défaut du train restant. Les rouges ont été joués seuls et classés (charge, gardes, hérités : modelle, register-v5 browser, v4f-client, av-01, rouge-s-komm-01, ces 3 derniers rouges aussi sur la prod N2). Piège : 6/6, 38/38.
+- Imposés : mq2-generator-regen vert NON sauté, n142 vert, lot-d4 vert joué seul, be-2309 ×2 et p084-05 ×2 verts (ASM).
+- c4 : mon build donne index-DEtoqbm8.js (md5 6922378e888a). Ma méthode reproduit la prod (2fa30c8c64 → r_2VbG_5).
+- Les lots de paie ou de temps présents (n°152, zeitbefund-qualifiziert, n°16, n°101) ont tous leur OUI M3 écrit. Toutes les clés neuves sont AUS.
+- Les conditions n°192 sont levées. n°16 : la condition de libellé est levée par A1.
+
+CONDITION POUR LA PROD (une seule) :
+c12 — les sautés de T1 (6 fichiers) et de T5 (3 fichiers) doivent être NOMMÉS dans leur note et comparés à la liste de référence. Tout fichier hors référence est rejoué seul. Le rejeu json est en cours chez toi : envoie-moi les noms, et je lève la condition dès que c'est fait.
+
+Pour le geste :
+- Staging : il doit servir index-DEtoqbm8.js, sinon NON.
+- R9 au staging : le parcours des écrans touchés (le chat Kraftstoff Zurücknehmen avec la clé AUS donc invisible, le bandeau MA, le Lohn-Monat jours fériés, les dates TT.MM.JJJJ de Disposition et Statistik), plus ce que tu juges utile.
+- Prod : elle doit servir index-DEtoqbm8.js. Au +5 : read_from INCHANGÉ (1033 9aa832cfd05a si G1c est déjà cmp, sinon la carte du moment), err24, rpclog, Wächter-Uhr.
+- Retour si le +5 rougit : redéployer le bundle N2 index-r_2VbG_5.js (2fa30c8c64). Aucun DELETE.
+ORDRE : d'accord, HN5 passe AVANT G2a. Les R9 de G2a se font sur le staging HN5. G2a ira en prod après le +5 de HN5 et mon cmp. HN5 ne touche pas read_from, donc la carte G2a reste 1037 9387880fb974 si G1c est confirmé d'ici là.
+Copie M3.
