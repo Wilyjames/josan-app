@@ -34,3 +34,14 @@ Reste à lire : vues d'impression (@media print) ; 3e niveau hors Wochenplan (fe
 3 lots de plus, pile styles.js NEUVE sur N2 : css-d-akte-probe-hover b8e97594bd → css-d-survol ed7175eb3f → css-d-ckl-wer 15cfbc10df. Lignes prises : styles.js 2087, 3221, 16293, 21293.
 Outils neufs : tief3.mjs (3e niveau), survol.mjs (état survol, 2 thèmes), druck.mjs (média print). pas.mjs : pas « survol ».
 En attente : DEMANDE M3 xlgk (Feiertage) et 0x5b (navigation Lohn-Monat) ; décision sur l'impression depuis le sombre (1uv2).
+
+## Relève 2 — point 2026-11-21T10:58Z (lots demandés par F3 10:13Z et 10:26Z)
+| lot | branche | tête | état |
+|---|---|---|---|
+| n°206 | m8/nuit-css-d-206-nummer-1121 | 918f81f4ea | POUSSÉ, RENDU 6k9i ; fusion 3314e4cae4 faite ; banc valable avec n°225 |
+| n°225 | m8/nuit-css-mx-nums-1121 | e323914b12 | POUSSÉ, RENDU vro0 (tête fbb3aa1f83) + complément arbitrage F3 (f3c4dbbee5 cité, banc à 390) à signaler |
+| n°261 | m8/nuit-css-d-cibles-linkbtn-1121 | aa7a1a8188 | committé (arbre /home/user/lot2), chaîne 0, série RENDU en cours ; NON POUSSÉ |
+| n°70 | m8/nuit-plan-chat-sakra-1121 | 87a78e7e0b | committé (arbre /home/user/lot), sans clé (même règle que l. 619) ; chaîne en file ; NON POUSSÉ |
+| n°186 | m8/nuit-chromium-uhr-1121 | a61809d6fd | committé (arbre /home/user/lot) : BANC_UHR ; 23 bancs _chromium.js verts réel ET 2027 ; chaîne en file ; NON POUSSÉ |
+| n°229a | m8/nuit-ersatzkette-course-1121 | 5a3032cf69 | banc ROUGE sur 726322 (course réelle, toast stable App l.1197) → lot clé AUS ketten:spaete_lesung_verworfen_1121 (arbre /home/user/lot3) ; chaîne en file ; NON POUSSÉ |
+File d'attente des chaînes : scratchpad file3.sh (70 → 186 → 229). Pousser chaque branche quand sa chaîne et sa série sont vertes, puis RENDU.
