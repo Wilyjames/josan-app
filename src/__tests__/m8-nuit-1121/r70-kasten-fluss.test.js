@@ -62,6 +62,7 @@ describe("n°70 · le Kasten reste près de la carte tapée (clé « an »)", ()
       const m = await oeffnen(w, h, { [K]: AN });
       expect(m.kasten, "le Kasten est ouvert").toBeTruthy();
       expect(sichtbar(m), `carte ${JSON.stringify(m.karte)} · Kasten ${JSON.stringify(m.kasten)} · fenêtre ${m.vh}`).toBe(true);
+      expect(m.karte.bottom, "la carte n'est pas cachée sous le Kasten").toBeLessThanOrEqual(m.kasten.top);
       expect(m.position).toBe(pos);
       expect(m.kasten.height, "le Kasten défile dedans : pas plus haut que la fenêtre").toBeLessThanOrEqual(m.vh);
     }, 400000);

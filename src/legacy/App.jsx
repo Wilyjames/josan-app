@@ -20,7 +20,7 @@ import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, l
 import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAnzeige,
   gruppenZaehler, ohneKlammer, gruppenOrdnen, mobbarAnsichten } from "../lib/menue.js"; import { verlaufNutzungLesen } from "../lib/verlaufNutzung.js"; // r3638 TEMPO : le compteur du menu vient du serveur (même ligne)
 // La file unique (F5, D1) : un chiffre par module, une seule source.
-import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js"; import { wmOhneGriff } from "../modules/einsatzsteuerung/wmGriffSchalter.js"; import { bandMitVorwarnen } from "../modules/assistent/bandVorwarnen.js";   // P37 (train 44) : la poignee du Wochenplan, derriere sa cle ; SM-04 (train 44) : la bande de l ecran vise porte aussi les Vorwarnungen (josan.vorwarnen, AUS)
+import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js"; import { wmOhneGriff } from "../modules/einsatzsteuerung/wmGriffSchalter.js"; import { bandMitVorwarnen } from "../modules/assistent/bandVorwarnen.js"; import { kastenFlussAn, kastenFlussStattSprung } from "../modules/einsatzsteuerung/kastenFluss1121.js";   /* n°70 (planung:kasten_fluss_1121, AUS) */   // P37 (train 44) : la poignee du Wochenplan, derriere sa cle ; SM-04 (train 44) : la bande de l ecran vise porte aussi les Vorwarnungen (josan.vorwarnen, AUS)
 // Clause 407 (N1, N3) : la file du profil, pour retrouver un dossier par son empreinte et pour la loupe.
 import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
@@ -8109,7 +8109,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const mutMat=(fn,tagWert)=>{if(!kannMaterial)return;
     if(tagWert!==undefined&&matSperrt(tagWert))return;
     updateWeek(weekTag,fn);};
-  const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
+  const scrollDetail=()=>setTimeout(()=>{if(kastenFlussStattSprung())return;const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
   const openKasten=(bi,d)=>{setOpenBi(bi);setKastenTag(Number.isInteger(d)?d:null);scrollDetail();};
   // Une carte existante n'est jamais supprimee implicitement en fermant le
   // detail : la suppression doit passer par delB et sa cascade documentee.
@@ -12180,7 +12180,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
       onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}/></div>}{/* QCM PK.1 : « seulement la liste des remplaçants » — une LECTURE, au plan, qui ne rend rien si personne n'a remplace personne */}{qcmP1SchirmAn()&&<ErsatzListe woche={week}/>}
-    {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
+    {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail" data-klebt={kastenFlussAn()?"":undefined}>{renderKasten(week.blocks[openBi],openBi)}</div>}
     {/* 01.10.2026 · LE GARDE-FOU QUI CACHAIT LE MANQUE (mesuré par l'agent L3).
         `lnState||{}` transformait « le flux classique n'a pas été lu » en « lu,
         aucune entrée », et plus aucun code de module ne pouvait retrouver la
