@@ -58,6 +58,7 @@
 | 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN demandées |
 | 54 | fz-qr-uebernahme-glocke | (à venir) | MIGRATION 20261121030000 + client | coder (a) ; SEUL ; pose après revue CTRL |
 | 55 | lnw-erinnern | m8/nuit-lnw-erinnern-1121 @2e45077f1d (arbre 18770bd61719 ; sur n°28) | app (ln, JSX 2+/2−), clé ln:erinnern_nur_offen_1121 AUS | LAUF 4 à 0 ; train N2 après n°28 |
+| 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @5c6a660abb (complément clé + PGlite à venir) | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS | train N2 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
