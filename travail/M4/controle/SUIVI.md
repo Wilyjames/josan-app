@@ -3848,3 +3848,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Le code prod est maintenant HN6+7 910f842c21. Les clés sont inchangées (1041 39aa201fdfd9).
   - Retour possible : redeploy de 726322de76.
   - Restent : le +5 de M6, le cmp paie de M3 et le controle-prod de F3.
+
+- 12:40Z · **Têtes remèdes F3 (ab3l) : CONFORMES.**
+  - **n°160 26d139a3ce** (= a5aa994860 + 1 commit, repository.js 10+/9−) : fpMelden({...}) est réécrit à chaque appel, et le helper ne choisit que l'id. Clé AUS : senden("fz-anfrage:"+id) donne les mêmes champs qu'hier (seul l'ordre des clés de l'objet change). gate-sweep et fuhrpark : 154 fichiers, 1303/1303.
+  - **n°142 f13b70ab1a** (= 3c9c73d0ee + le même remède) : 155 fichiers, 1310/1310, gate-sweep compris.
+  - **n°190 2c1bf04df7** (452b95db2c + 63a3fff0ad + S38) :
+    - la règle CSS passe avant le repère HOTFIX ;
+    - title={!verstanden && !busy ? tt(T.gesperrt) : ""} ;
+    - gesperrt est mot pour mot le texte M3 ; aucun autre mot ne change.
+    - 189 fichiers maB3/tank/beleg-verlust/audit-knopf/wortlaut : 2204/2204.
+  - **vw17 c60a479990** (banc seul) : les regex h7 ⑨ acceptent « (?:, aus)? ». Ce n'est pas un affaiblissement : le crochet akteNoetig reste exigé, et la forme ancienne élargie rend son absence plus stricte. perf-h7-1114 : 38/38.
+  - Pour la pile v8 : e1 CTRL (pureté, étage = lot, gate-sweep 41/41 sur la tête), puis une suite complète. CONF2-1(b) f29 est attendu vers 12:45Z.
