@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-21T09:23:24.800Z",
+ "erzeugtAm": "2026-11-21T13:30:44.044Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4850,
+  "ancresDansLeCode": 4851,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -40908,6 +40908,11 @@
     "anker": "monat.gesamt-zeitraum",
     "datei": "src/legacy/App.jsx",
     "zeile": 12613
+   },
+   {
+    "anker": "monat.ist-h",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 12631
    }
   ],
   "msgs": [
@@ -56175,7 +56180,7 @@
      "2026-11-29|lohn|funktion|lohn-klaerung-anlegen#v3",
      "2026-11-29|lohn|funktion|lohn-klaerung-freigeben#v3"
     ],
-    "ancresDeLaVue": 11,
+    "ancresDeLaVue": 12,
     "candidates": [
      {
       "anker": "lohn-abschluss-monatsende",
@@ -56191,6 +56196,11 @@
       "anker": "monat.gesamt-zeitraum",
       "datei": "src/legacy/App.jsx",
       "zeile": 12613
+     },
+     {
+      "anker": "monat.ist-h",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 12631
      }
     ]
    }

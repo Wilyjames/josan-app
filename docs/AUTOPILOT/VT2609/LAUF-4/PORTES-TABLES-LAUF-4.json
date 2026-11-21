@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-21T09:23:20.094Z",
+ "erzeugtAm": "2026-11-21T13:30:38.930Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -16536,6 +16536,7 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:bestaetigung:antwort_ohne_netz",
     "v2:boot_auto_neu_laden",
     "v2:schalter_gemerkt",
     "verlauf:offen"
@@ -16602,6 +16603,13 @@
       "notificationsRepository.sende@src/modules/bestaetigung/repository.js:60",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:bestaetigung:antwort_ohne_netz": {
+     "ecrit": "src/modules/bestaetigung/conf2RejeuTor.js:51",
+     "par": [
+      "src/modules/bestaetigung/conf2RejeuTor.js#ohneNetzMerken@src/modules/bestaetigung/repository.js:374",
+      "src/modules/bestaetigung/conf2RejeuTor.js#schreiben@src/modules/bestaetigung/conf2RejeuTor.js:84"
      ]
     },
     "lokal:v2:boot_auto_neu_laden": {
@@ -17308,6 +17316,7 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:bestaetigung:antwort_ohne_netz",
     "v2:boot_auto_neu_laden",
     "v2:schalter_gemerkt",
     "verlauf:offen"
@@ -17374,6 +17383,13 @@
       "notificationsRepository.sende@src/modules/bestaetigung/repository.js:60",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:bestaetigung:antwort_ohne_netz": {
+     "ecrit": "src/modules/bestaetigung/conf2RejeuTor.js:51",
+     "par": [
+      "src/modules/bestaetigung/conf2RejeuTor.js#ohneNetzMerken@src/modules/bestaetigung/repository.js:401",
+      "src/modules/bestaetigung/conf2RejeuTor.js#schreiben@src/modules/bestaetigung/conf2RejeuTor.js:84"
      ]
     },
     "lokal:v2:boot_auto_neu_laden": {
@@ -53805,20 +53821,20 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352",
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:938"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:917",
      "par": [
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352"
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352",
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -54066,7 +54082,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1553",
      "par": [
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352"
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -54074,7 +54090,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1553",
      "par": [
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352"
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -72747,7 +72763,7 @@
    "zeile": 1796,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ]
    },
@@ -72775,46 +72791,46 @@
      "ecrit": "src/modules/fuhrpark/repository.js:1275"
     },
     "kv:state:notifstatus": {
-     "ecrit": "src/modules/notifications/repository.js:437",
+     "ecrit": "src/modules/notifications/repository.js:463",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1283",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:938"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1283",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1048"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:917",
+     "ecrit": "src/modules/notifications/repository.js:1043",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1283",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1283",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1283",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1283",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1553",
+     "ecrit": "src/modules/notifications/repository.js:1619",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1283",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1283",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1553",
+     "ecrit": "src/modules/notifications/repository.js:1619",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1283",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1283",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     }
    }
   },
@@ -73370,7 +73386,7 @@
    "zeile": 1738,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ]
    },
@@ -73398,46 +73414,46 @@
      "ecrit": "src/modules/fuhrpark/repository.js:989"
     },
     "kv:state:notifstatus": {
-     "ecrit": "src/modules/notifications/repository.js:437",
+     "ecrit": "src/modules/notifications/repository.js:463",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1016",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:938"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1016",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1048"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:917",
+     "ecrit": "src/modules/notifications/repository.js:1043",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1016",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1016",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1016",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1016",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1553",
+     "ecrit": "src/modules/notifications/repository.js:1619",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1016",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1016",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1553",
+     "ecrit": "src/modules/notifications/repository.js:1619",
      "par": [
-      "src/modules/fuhrpark/repository.js#fpMelden@src/modules/fuhrpark/repository.js:1016",
-      "notificationsRepository.sende@src/modules/fuhrpark/repository.js:56"
+      "src/modules/fuhrpark/repository.js#fzAnfrageAntworten@src/modules/fuhrpark/repository.js:1016",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fuhrpark/repository.js:2164"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     }
    }
   },
@@ -73576,196 +73592,196 @@
      ]
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:app_state_datei_kopf": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:app_state_datei_segment": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:app_state_datei_segmente": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:app_state_datei_waise": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:app_state_ma_zellen": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:app_state_ma_zellen_stand": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:audit_kette": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1553",
@@ -73786,44 +73802,44 @@
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/fuhrpark/schadenMelden.js:82",
+     "ecrit": "src/modules/fuhrpark/schadenMelden.js:83",
      "par": [
       "src/modules/fuhrpark/schadenMelden.js#schadenTuerSenden@src/modules/fuhrpark/repository.js:2102"
      ],
      "fonctionServeur": "fuhrpark_schaden_melden",
-     "definieEn": "supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql:31"
+     "definieEn": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54"
     }
    }
   },
@@ -228897,7 +228913,7 @@
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
       "durchfuehrungRepository.setzen@src/modules/zeitbefund/repository.js:663",
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352",
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:938"
      ]
     },
@@ -228905,7 +228921,7 @@
      "ecrit": "src/modules/notifications/repository.js:917",
      "par": [
       "durchfuehrungRepository.setzen@src/modules/zeitbefund/repository.js:663",
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352"
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53"
      ]
     },
     "kv:state:zeitbefunde": {
@@ -228915,7 +228931,7 @@
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
       "durchfuehrungRepository.setzen@src/modules/zeitbefund/repository.js:663",
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352",
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -229164,7 +229180,7 @@
      "ecrit": "src/modules/notifications/repository.js:1553",
      "par": [
       "durchfuehrungRepository.setzen@src/modules/zeitbefund/repository.js:663",
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352"
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -229173,7 +229189,7 @@
      "ecrit": "src/modules/notifications/repository.js:1553",
      "par": [
       "durchfuehrungRepository.setzen@src/modules/zeitbefund/repository.js:663",
-      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:352"
+      "notificationsRepository.sende@src/modules/durchfuehrung/repository.js:53"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -229423,9 +229439,9 @@
     "lokal:v2:boot_auto_neu_laden": {
      "ecrit": "src/data/backendFlag.js:403",
      "par": [
-      "src/modules/zeitbefund/istSchritte.js#istSchritteNachholen@src/modules/zeitbefund/repository.js:557",
-      "durchfuehrungRepository.setzen@src/modules/zeitbefund/istSchritte.js:64",
-      "src/data/backendFlag.js#schalterAn@src/modules/durchfuehrung/repository.js:644",
+      "src/modules/zeitbefund/istAbweichungGlocke.js#istAbweichungGlockeAus@src/modules/zeitbefund/repository.js:514",
+      "src/modules/zeitbefund/istAbweichungGlocke.js#istAbweichungGlockeAn@src/modules/zeitbefund/istAbweichungGlocke.js:42",
+      "src/data/backendFlag.js#schalterAn@src/modules/zeitbefund/istAbweichungGlocke.js:29",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
      ]
@@ -229433,9 +229449,9 @@
     "lokal:v2:schalter_gemerkt": {
      "ecrit": "src/data/backendFlag.js:393",
      "par": [
-      "src/modules/zeitbefund/istSchritte.js#istSchritteNachholen@src/modules/zeitbefund/repository.js:557",
-      "durchfuehrungRepository.setzen@src/modules/zeitbefund/istSchritte.js:64",
-      "src/data/backendFlag.js#schalterAn@src/modules/durchfuehrung/repository.js:644",
+      "src/modules/zeitbefund/istAbweichungGlocke.js#istAbweichungGlockeAus@src/modules/zeitbefund/repository.js:514",
+      "src/modules/zeitbefund/istAbweichungGlocke.js#istAbweichungGlockeAn@src/modules/zeitbefund/istAbweichungGlocke.js:42",
+      "src/data/backendFlag.js#schalterAn@src/modules/zeitbefund/istAbweichungGlocke.js:29",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
