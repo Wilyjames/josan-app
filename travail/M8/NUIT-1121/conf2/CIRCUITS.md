@@ -1,4 +1,4 @@
-# M8.conf2 — circuits (nuit 21.11) — mis à jour 2026-11-21T06:30:32Z
+# M8.conf2 — circuits (nuit 21.11) — mis à jour 2026-11-21T06:43:53Z
 
 | module | circuit | état |
 |---|---|---|
@@ -20,3 +20,4 @@
 | bestaetigung → einsatzsteuerung | CONF2-3 : retiré puis remis, la confirmation revit sans nouvel envoi (n°18) | défaut → lot m8/nuit-conf2-3-1121 @579114fa06, clé einsatzsteuerung:entfernt_wieder_senden_1121 AUS, RENDU (attend OUI M3) |
 | anwesen → lohn | ANWESEN-1 : la présence suit la case, le nouvel occupant hérite (n°19) | défaut → lot m8/nuit-anwesen-1-1121 @e8ba9b34de, clé zeitbefund:anwesen_folgt_person_1121 AUS, RENDU (attend OUI M3) |
 | anwesen / serveur | Sakra lit la case du collègue signalé (n°19b) | MESURÉ (banc PGlite @ba967cd769) : case vide pour le Sakra, motif qualifié perdu à la ré-signalisation, garde n°27 muette ; lot = migration, attend numéro + mot de M6 et OUI M3 |
+| maDesign2 / Stunden | n°38 : l'écran Stunden juge au nom (homonymes, latent) | défaut → lot m8/nuit-stunden-nach-fiche-1121 @6c2cb6ce4f, clé ma:stunden_nach_fiche_1121 AUS, RENDU (App.jsx l.20011 libérée) |
