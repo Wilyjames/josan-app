@@ -21,6 +21,11 @@
 //  en fin de ligne existante, aucune ligne n'y bouge.
 // ============================================================
 import { notificationsRepository } from "../notifications/repository.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
+
+/** Verdict de M6 (nuit 1121) : retirer une cloche est un comportement neuf — clé AUS par défaut.
+ *  AUS = aujourd'hui, octet pour octet : aucun retrait n'est demandé. Fiche : docs/schalter/ln-glocken-nach-entscheidung-1121.md */
+export const LN_GLOCKEN_NACH_ENTSCHEIDUNG_SCHALTER = "ln:glocken_nach_entscheidung_1121";
 
 /** Les profils que `lnAblehnungEskalieren` fait sonner (les mêmes que LN_ABLEHNUNG_EMPFAENGER). */
 const ESK_PROFILE = ["einsatzleiter", "projektmanager"];
@@ -35,7 +40,7 @@ export const lnGlockenNachAblehnung = (key) => [`ln-eingereicht:${key}`];
 /** Retire sans attendre. Ne jette jamais. */
 export function lnGlockenAus(ids) {
   const liste = (Array.isArray(ids) ? ids : []).filter(Boolean);
-  if (!liste.length) return;
+  if (!liste.length || !schalterAn(LN_GLOCKEN_NACH_ENTSCHEIDUNG_SCHALTER)) return;
   Promise.resolve().then(() => notificationsRepository.zurueckziehenAlle(liste))
     .catch((e) => console.warn("[ln-mgmt] Glocken zurückziehen", e));
 }

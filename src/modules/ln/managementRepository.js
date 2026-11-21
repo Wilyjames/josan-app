@@ -932,7 +932,7 @@ const _lnManagementRepositoryRoh = {
       pruefer: akteur || "LN-Management", ts: new Date().toISOString(),
     };
     const ln = await setRec(key, neuRec);
-    await logEreignis({ aktion: "ln_erhalten", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } });
+    await logEreignis({ aktion: "ln_erhalten", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } }); lnGlockenAus(lnGlockenNachAkzeptanz(key));   // NUIT 1121 : « erhalten » vaut jugé — mêmes cloches (sous la clé de glockenNachEntscheidung.js)
     return { ln, rec: neuRec, lohnMonatZu: lz || null };
   },
 

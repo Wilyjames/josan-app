@@ -20,7 +20,8 @@ import { MEM, setDemo } from "../../lib/storage.js";
 import { notificationsRepository, _resetDemo, _kvBackend as kv } from "../../modules/notifications/repository.js";
 import { lnRepository } from "../../modules/ln/repository.js";
 import { lnManagementRepository, LN_ABLEHNUNG_EMPFAENGER } from "../../modules/ln/managementRepository.js";
-import { lnGlockenNachAkzeptanz } from "../../modules/ln/glockenNachEntscheidung.js";
+import { lnGlockenNachAkzeptanz, LN_GLOCKEN_NACH_ENTSCHEIDUNG_SCHALTER } from "../../modules/ln/glockenNachEntscheidung.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 
 const LNB = { art: "dispo", drole: "lnb" };
 const TL = { art: "dispo", drole: "teamleiter" };
@@ -40,6 +41,7 @@ const akzeptieren = async (key) => lnManagementRepository.akzeptieren({ key, rec
 beforeEach(() => {
   setDemo(true); _resetDemo(); Object.keys(MEM).forEach((k) => delete MEM[k]);
   vi.restoreAllMocks();
+  _readFromFuerBank({ [LN_GLOCKEN_NACH_ENTSCHEIDUNG_SCHALTER]: "an" });
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(notificationsRepository, "sende").mockImplementation((x) => kv.sende(x));
   vi.spyOn(notificationsRepository, "zurueckziehen").mockImplementation((id) => kv.zurueckziehen(id));
@@ -93,6 +95,25 @@ describe("LN · la cloche suit la décision", () => {
     const r = await Promise.race([akzeptieren(key), new Promise((res) => setTimeout(() => res("haengt"), 500))]);
     expect(r).not.toBe("haengt");
     expect((await rec(key)).st).toBe("geprueft");
+  });
+
+  it("« als erhalten » sur un dépôt : jugé aussi — « eingereicht » tombe", async () => {
+    const key = neueKey();
+    await dep(key, "g-f1");
+    await lnManagementRepository.alsErhalten({ key, rec: await rec(key), akteur: "LNB", baustelle: "NUIT-BAU", wer: "Sakra Test" }); await warte();
+    expect((await rec(key)).st).toBe("whatsapp");
+    expect(await hat(LNB, `ln-eingereicht:${key}`)).toBe(false);
+  });
+
+  it("témoin, clé AUS : aujourd'hui — aucun retrait n'est demandé, les cloches restent", async () => {
+    _readFromFuerBank({});
+    const a = neueKey(), b = neueKey(), c = neueKey();
+    await dep(a, "g-g1"); await akzeptieren(a);
+    await dep(b, "g-g2"); await ablehnen(b);
+    await dep(c, "g-g3"); await lnManagementRepository.alsErhalten({ key: c, rec: await rec(c), akteur: "LNB", baustelle: "NUIT-BAU", wer: "Sakra Test" });
+    await warte();
+    expect(notificationsRepository.zurueckziehenAlle).not.toHaveBeenCalled();
+    for (const k of [a, b, c]) expect(await hat(LNB, `ln-eingereicht:${k}`)).toBe(true);
   });
 
   it("la liste du retrait suit les profils que le refus fait sonner (LN_ABLEHNUNG_EMPFAENGER)", () => {
