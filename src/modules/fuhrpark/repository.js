@@ -1013,10 +1013,10 @@ const kv = {
         details: { maId: a.maId || null, maName: a.maName || null, grund: a.grund || null,
           antwort: FZ_ANFRAGE_FAHRZEUG_ENTFERNT, kennzeichen: fz.kennzeichen || null,
           erledigtAm: jetztIso } });
-      if (a.maId) fzAnfrageAntworten(a.id, { an: "ma:" + a.maId, typ: "fz_anfrage", prioritaet: "normal",
-        titel: "Fahrzeug-Anfrage beantwortet",
+      if (a.maId) fzAnfrageAntworten(a.id, (antwortId) => fpMelden({ an: "ma:" + a.maId, typ: "fz_anfrage", prioritaet: "normal",
+        id: antwortId, titel: "Fahrzeug-Anfrage beantwortet",
         text: `${fz.kennzeichen || "Das Fahrzeug"} — ${FZ_ANFRAGE_FAHRZEUG_ENTFERNT}`,
-        ziel: { tab: "profil" } });
+        ziel: { tab: "profil" } }));
     }
     try {
       const { logEreignis } = await import("../../lib/verlauf.js");
@@ -1280,9 +1280,9 @@ const kv = {
       vorher: alt.status || null, nachher: neu.status,
       details: { maId: neu.maId, maName: neu.maName, grund: neu.grund || null,
         antwort: neu.antwort, erledigtAm: neu.erledigtAm } });
-    if (neu.maId) fzAnfrageAntworten(id, { an: "ma:" + neu.maId, typ: "fz_anfrage", prioritaet: "normal",
-      titel: "Fahrzeug-Anfrage beantwortet",
-      text: neu.antwort || "Deine Fahrzeug-Anfrage wurde bearbeitet.", ziel: { tab: "profil" } });
+    if (neu.maId) fzAnfrageAntworten(id, (antwortId) => fpMelden({ an: "ma:" + neu.maId, typ: "fz_anfrage", prioritaet: "normal",
+      id: antwortId, titel: "Fahrzeug-Anfrage beantwortet",
+      text: neu.antwort || "Deine Fahrzeug-Anfrage wurde bearbeitet.", ziel: { tab: "profil" } }));
     return neu;
   },
 
@@ -2157,14 +2157,15 @@ export const FZ_ANFRAGE_GLOCKE_FRIST_MS = 4000;
 export function fzAnfrageGlockeWegAn() {
   try { return fpSchalterAn(FZ_ANFRAGE_GLOCKE_WEG_SCHALTER) === true; } catch { return false; }
 }
-function fzAnfrageAntworten(anfrageId, n) {
-  if (!fzAnfrageGlockeWegAn()) { fpMelden({ ...n, id: "fz-anfrage:" + anfrageId }); return; }
+// L'envoi lui-même reste écrit à l'appel (`fpMelden({...})`, lu par le balayage gate-sweep) ; ce helper ne choisit que l'id et l'ordre.
+function fzAnfrageAntworten(anfrageId, senden) {
+  if (!fzAnfrageGlockeWegAn()) { senden("fz-anfrage:" + anfrageId); return; }
   let weg;
   try { weg = Promise.resolve(notificationsRepository.zurueckziehenAlle(["fz-anfrage:" + anfrageId])); }
   catch (e) { weg = Promise.reject(e); }
   const frist = new Promise((r) => { const t = setTimeout(r, FZ_ANFRAGE_GLOCKE_FRIST_MS); if (t && t.unref) t.unref(); });
   Promise.race([weg.catch((e) => console.warn("[fuhrpark] fz-anfrage zurückziehen", e)), frist])
-    .then(() => fpMelden({ ...n, id: "fz-anfrage-antwort:" + anfrageId }));
+    .then(() => senden("fz-anfrage-antwort:" + anfrageId));
 }
 
 // ============================================================
