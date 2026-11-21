@@ -103,3 +103,12 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - Bancs à date fixe : agenten-axe-r07-a13 (30.11), r33-planfolger (30.11–20.12), uk11 (dès 01.12) → lot de bancs seuls `m8/nuit-bancs-date-1121` → M8.material, en cours. Transmis à M6 (INFO).
 - Clés ob01 (konto_verwaist, miete_ende_projekt) : allumées en prod par M6 à 00:49:00Z (carte 1021).
 - ANWESEN-1 = n°19 chez M6 (après CONF2-1, seul, OUI M3). Train App.jsx accepté par CTRL pour n°13 + n°14.
+
+## Ajouts 01:02Z
+- LOT RENDU n°14 : `m8/nuit-maheute-homonym-1121` @b036188f1f (maHeute/logic.js, MaHeute.jsx, LageMitarbeiter.jsx ; base 3858760959) — M8.planung, rejoué, transmis à M6 (c9gy) ; interrupteur à trancher.
+- LOT n°8 `m8/nuit-nachtrag-glocken-1121` : NOUVELLE tête @ce2bd3c01a (retrait en tâche de fond) — rejoué, transmis (0svd), remplace 5c52a5b983.
+- LOT RENDU n°15 : `m8/nuit-css-d-lohn-kontrast-1121` @e0677115b1 (styles.js l. 4483, 7366 ; OUI M3 ; passe SEUL) — M8.css-desktop, rejoué, transmis à M6 (yr48), copie M3 (vm8u).
+- LOT RENDU n°16 : `m8/nuit-ks-chat-glocke-1121` @ed1a805f02 (kraftstoff/repository.js 2+/2−) — M8.fuhrpark, rejoué, transmis (a4tv).
+- LOT RENDU n°17 : `m8/nuit-css-m-glocke-zeit-1121` @00b0610178 (styles.js l. 2482 1+/1−) — M8.css-mobile, rejoué, transmis (cfil) ; liens --plan --controle = 0, refus-motif-leer = 0 (F3).
+- EN COURS : `m8/nuit-css-d-chatname-1121` (sur b26c4f3315) et `m8/nuit-css-d-glocke-zeit-1121` (sur 00b0610178, styles.js l. 2482) → M8.css-desktop ; `m8/nuit-css-m-glocke-knopf-1121` (styles.js l. 2542) → M8.css-mobile.
+- FICHIERS PRIS styles.js : 2482 (css-m puis css-d glocke-zeit), 2542 (css-m-glocke-knopf), 4483 et 7366 (css-d-lohn-kontrast, rendu).
