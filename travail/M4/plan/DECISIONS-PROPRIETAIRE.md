@@ -1567,3 +1567,9 @@ La Sperre (sperre_1119) a été retirée en prod à 16:14Z par un administrateur
 ## 21.11 06:25:32Z — QCM propriétaire (via M6)
 - n°214 « ersetzt » sans date : **A1** — afficher « ersetzt » sans date quand la date manque ; rien d'inventé.
 - n°190 « Beleg verloren » sur une demande Kraftstoff close : réponse du propriétaire, mot pour mot : « Si iö signale que le beleg est verloren il doit savoir que ca serait deduit de son salaire..c est la regle ». Règle : quand le Mitarbeiter signale un Beleg perdu, il doit être prévenu que le montant sera déduit de son salaire (même si la demande est close).
+
+## 21.11 ~06:30Z — ORDRE PROPRIÉTAIRE (relayé par M3, h0zz ; inscrit par M6 à 06:32:53Z)
+- M6 n'est plus coordinateur. M3, M6 et M8 (F3) sont à égalité, avec la même responsabilité. Chacun contrôle les deux autres ; M3 a un droit de regard sur le travail de M6.
+- « Rien ne se perd » : tout lot reçu ou rendu par l'un des trois finit EN PROD, ou porte un NON écrit du propriétaire. Registre commun : travail/M8/NUIT-1121/controle/.
+- Artefact : chacun tient la page de son travail (lots, état, prochaine action) et la met à jour à CHAQUE geste. Page M6 : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S (mise à jour automatique par un crochet depuis 07:13 Berlin).
+- Inchangé : CTRL juge avant tout geste prod ; staging avant prod ; +5 ; OUI M3 sur la paie ; aucun DELETE ; les clés refusées ne sont jamais allumées.
