@@ -13,7 +13,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
-import { fahrgemeinschaftenRepository } from "../repository.js";
+import { fahrgemeinschaftenRepository, _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
 const FG = () => ({
@@ -32,9 +32,9 @@ beforeEach(() => {
 
 describe("27.10.2026 · n°2 — l'équipage apprend la fin et le retour de sa FG", () => {
   it("« Beendet » prévient conducteur et passager, avec le motif", async () => {
-    const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL");
+    const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL"); await _fgGlockenRuhe();
     _resetDemo();
-    await fahrgemeinschaftenRepository.statusSetzen(fg.id, "Beendet", "EL", "Baustelle früher fertig");
+    await fahrgemeinschaftenRepository.statusSetzen(fg.id, "Beendet", "EL", "Baustelle früher fertig"); await _fgGlockenRuhe();
     for (const id of ["ma-a", "ma-b"]) {
       const n = await anMa(id);
       expect(n.length, id).toBe(1);
@@ -44,9 +44,9 @@ describe("27.10.2026 · n°2 — l'équipage apprend la fin et le retour de sa F
 
   it("« wieder aktivieren » prévient aussi", async () => {
     const fg = await fahrgemeinschaftenRepository.bestaetigen(FG(), "EL");
-    await fahrgemeinschaftenRepository.statusSetzen(fg.id, "Beendet", "EL", "Irrtum");
+    await fahrgemeinschaftenRepository.statusSetzen(fg.id, "Beendet", "EL", "Irrtum"); await _fgGlockenRuhe();
     _resetDemo();
-    await fahrgemeinschaftenRepository.statusSetzen(fg.id, "Bestätigt", "EL", "doch gefahren");
+    await fahrgemeinschaftenRepository.statusSetzen(fg.id, "Bestätigt", "EL", "doch gefahren"); await _fgGlockenRuhe();
     expect((await anMa("ma-a")).length).toBe(1);
     expect((await anMa("ma-b")).length).toBe(1);
   });

@@ -36,7 +36,7 @@ import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository } from "../repository.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository,
-  FAHRG_KEY, FAHRGN_KEY } from "../../fahrgemeinschaft/repository.js";
+  FAHRG_KEY, FAHRGN_KEY, _fgGlockenRuhe } from "../../fahrgemeinschaft/repository.js";
 import { unterkunftRepository, UNTERKUNFT_KEY } from "../../unterkunft/repository.js";
 import { materialRepository, MATERIAL_KEY } from "../../material/repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
@@ -204,7 +204,7 @@ describe("S33 · KETTE — un seul clic, toute la cascade", () => {
   });
 
   it("⑧ Notifications : une cloche par domaine concerné, AUCUN doublon au rejeu", async () => {
-    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Proprietaire", null, "Banc: Austritt");
+    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Proprietaire", null, "Banc: Austritt"); await _fgGlockenRuhe();
     const fg = await notificationsRepository.list({ art: "dispo", drole: "fahrgemeinschaft" });
     const uk = await notificationsRepository.list({ art: "dispo", drole: "unterkunft" });
     const mat = await notificationsRepository.list({ art: "dispo", drole: "material" });

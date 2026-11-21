@@ -37,7 +37,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository,
-  FG_PROBLEM_EMPFAENGER } from "../repository.js";
+  FG_PROBLEM_EMPFAENGER, _fgGlockenRuhe } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import FgProbleme from "../components/FgProbleme.jsx";
@@ -183,11 +183,11 @@ describe("R6 · ④ un PROBLEM clarifié se rouvre — l'écran tient sa promess
   it("motif Pflicht, retour à `offen`, Verlauf avant/après, cloche aux deux profils", async () => {
     const p = await fgProblemRepository.melden(
       { typ: "sonstiges", text: "Treffpunkt unklar" }, AKTEUR);
-    await fgProblemRepository.geklaert(p.id, AKTEUR, "mit dem Fahrer geklärt");
+    await fgProblemRepository.geklaert(p.id, AKTEUR, "mit dem Fahrer geklärt"); await _fgGlockenRuhe();
     await expect(fgProblemRepository.wiederOeffnen(p.id, "", AKTEUR)).rejects.toThrow(/Grund/i);
     _resetDemo(); // on ne compte que les cloches du retour
     const neu = await fgProblemRepository.wiederOeffnen(p.id,
-      "der Fahrer sagt, es war nie geklärt", AKTEUR);
+      "der Fahrer sagt, es war nie geklärt", AKTEUR); await _fgGlockenRuhe();
     expect(neu.status).toBe("offen");
     const e = (await verlaufListe("fahrgemeinschaft"))
       .find((x) => x.aktion === "problem_wieder_geoeffnet");

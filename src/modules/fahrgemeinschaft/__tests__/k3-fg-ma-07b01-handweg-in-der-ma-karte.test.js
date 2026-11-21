@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, setGlobalDemo, sSet } from "../../../lib/storage.js";
-import { fahrgemeinschaftRepository, FAHRG_KEY } from "../repository.js";
+import { fahrgemeinschaftRepository, FAHRG_KEY, _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";   // FZ-09 (T41) : ce banc joue le Schalter EIN ; le cas AUS est dans fz09-schalter-aus.test.js
 
@@ -28,7 +28,7 @@ beforeEach(async () => {
 
 describe("07-B-01 ① · der Handweg läutet die Glocke", () => {
   it("Einsteigen: der Mitfahrer und der Fahrer erfahren es", async () => {
-    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: "ma-m", name: "Mia Muster" }, "EL");
+    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: "ma-m", name: "Mia Muster" }, "EL"); await _fgGlockenRuhe();
     const m = await glocken("ma-m"), f = await glocken("ma-f");
     expect(m.length, "Mitfahrer").toBe(1);
     expect(m[0].text).toMatch(/Muster Süd/);
@@ -37,9 +37,9 @@ describe("07-B-01 ① · der Handweg läutet die Glocke", () => {
   });
 
   it("Aussteigen: ebenso, und eine Glocke je Geste", async () => {
-    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: "ma-m", name: "Mia Muster" }, "EL");
+    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: "ma-m", name: "Mia Muster" }, "EL"); await _fgGlockenRuhe();
     _resetDemo();
-    await fahrgemeinschaftRepository.aussteigen("F-1", "ma-m", "EL");
+    await fahrgemeinschaftRepository.aussteigen("F-1", "ma-m", "EL"); await _fgGlockenRuhe();
     expect((await glocken("ma-m")).length).toBe(1);
     expect((await glocken("ma-f")).length).toBe(1);
   });
@@ -47,13 +47,13 @@ describe("07-B-01 ① · der Handweg läutet die Glocke", () => {
   it("ein, aus, WIEDER ein: das zweite « ein » läutet neu (K3-PRÜFER-H, Hinweis 3)", async () => {
     await fahrgemeinschaftRepository.einsteigen("F-1", { maId: "ma-m", name: "Mia Muster" }, "EL");
     await fahrgemeinschaftRepository.aussteigen("F-1", "ma-m", "EL");
-    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: "ma-m", name: "Mia Muster" }, "EL");
+    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: "ma-m", name: "Mia Muster" }, "EL"); await _fgGlockenRuhe();
     const ein = (await glocken("ma-m")).filter((n) => /du fährst mit$/.test(n.titel));
     expect(ein.length, "zwei « ein »-Glocken, nicht eine wiederverwendete").toBe(2);
   });
 
   it("ohne maId (nur Name) keine Glocke an niemanden erfunden — der Fahrer erfährt es trotzdem", async () => {
-    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: null, name: "Gast Muster" }, "EL");
+    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: null, name: "Gast Muster" }, "EL"); await _fgGlockenRuhe();
     expect((await glocken("ma-f")).length).toBe(1);
   });
 });

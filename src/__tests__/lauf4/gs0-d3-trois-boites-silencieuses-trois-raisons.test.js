@@ -107,10 +107,10 @@ describe("LAUF 4 · GS-0 · D3 ⑧ trois boîtes silencieuses, trois raisons", (
       empfangen: {}, status: "offen" };
     await S.sSet(FAHRGN_KEY, { fahrgemeinschaften: [FGN] });
     // le conducteur pour lui-même : rien, par la garde `fahrer.maId !== maId`
-    await fahrgemeinschaftenRepository.empfangBestaetigen("gs0-fg-1", { maId: "m14", name: "Nina Weber" }, "Nina Weber");
+    await fahrgemeinschaftenRepository.empfangBestaetigen("gs0-fg-1", { maId: "m14", name: "Nina Weber" }, "Nina Weber"); await F._fgGlockenRuhe();
     expect((await boite()).filter((n) => n.typ === "fahrgemeinschaft_empfang")).toEqual([]);
     // un passager : la cloche part chez le conducteur
-    await fahrgemeinschaftenRepository.empfangBestaetigen("gs0-fg-1", { maId: "m12", name: "Tom Keller" }, "Tom Keller");
+    await fahrgemeinschaftenRepository.empfangBestaetigen("gs0-fg-1", { maId: "m12", name: "Tom Keller" }, "Tom Keller"); await F._fgGlockenRuhe();
     const avis = (await boite()).filter((n) => n.typ === "fahrgemeinschaft_empfang");
     expect(avis.length).toBe(1);
     expect(avis[0].an).toBe("ma:m14");

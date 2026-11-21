@@ -67,22 +67,22 @@ describe("train 4 · lot D — les rejeux restants, reconnus", () => {
   });
 
   it("③ la même Absage ne sonne pas deux fois, et la pièce garde sa première main", async () => {
-    const { fahrgemeinschaftenRepository } = await import("../../modules/fahrgemeinschaft/repository.js");
+    const { fahrgemeinschaftenRepository, _fgGlockenRuhe } = await import("../../modules/fahrgemeinschaft/repository.js");
     const fg = await fahrgemeinschaftenRepository.bestaetigen({
       datum: "2026-09-03", baustelle: "B01 Essai", fahrer: { maId: "m01", name: "Fahrer Eins" },
       mitfahrer: [{ maId: "m02", name: "Mitfahrer Zwei" }], fahrzeugId: "privat",
     }, "Témoin Lot D");
     const r1 = await fahrgemeinschaftenRepository.mitfahrtAbsagen(
-      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Treffpunkt introuvable", "Témoin Lot D");
+      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Treffpunkt introuvable", "Témoin Lot D"); await _fgGlockenRuhe();
     expect(r1.status).toBe("Problem");
     const avant = GESENDET.length;
     const r2 = await fahrgemeinschaftenRepository.mitfahrtAbsagen(
-      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Treffpunkt introuvable", "Seconde Main");
+      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Treffpunkt introuvable", "Seconde Main"); await _fgGlockenRuhe();
     expect(GESENDET.length, "le rejeu ne sonne personne").toBe(avant);
     expect(r2.absagen.m02.von, "la pièce garde la main qui a décidé").toBe("Témoin Lot D");
     // et un motif DIFFÉRENT reste un acte neuf : il écrit et il sonne
     await fahrgemeinschaftenRepository.mitfahrtAbsagen(
-      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Je suis malade", "Mitfahrer Zwei");
+      fg.id, { maId: "m02", name: "Mitfahrer Zwei" }, "Je suis malade", "Mitfahrer Zwei"); await _fgGlockenRuhe();
     expect(GESENDET.length).toBeGreaterThan(avant);
   });
 

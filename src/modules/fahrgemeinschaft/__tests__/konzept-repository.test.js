@@ -13,7 +13,7 @@ import {
   fgVorschlagRepository, fahrgemeinschaftenRepository, fgRegelnRepository,
   fgProblemRepository, FAHRG_VORSCHLAG_KEY, FAHRGN_KEY, FAHRG_REGELN_KEY,
   FAHRG_PROBLEM_KEY,
-} from "../repository.js";
+ _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { BACKUP_KEYS } from "../../../lib/backup.js";
@@ -38,7 +38,7 @@ const anDispo = (drole) => notificationsRepository.list({ art: "dispo", drole })
 describe("les Vorschläge — calculés, remplacés, jamais empilés (§14)", () => {
   it("speichern écrit avec un id déterministe et prévient l'Einsatzleitung", async () => {
     const [v] = await fgVorschlagRepository.speichern({ datum: "2026-08-10",
-      baustelle: "Frankfurt West", vorschlaege: [VORSCHLAG()] }, "EL");
+      baustelle: "Frankfurt West", vorschlaege: [VORSCHLAG()] }, "EL"); await _fgGlockenRuhe();
     expect(v.id).toBe("fgv:2026-08-10:frankfurt-west:ma-a");
     expect(v.status).toBe("Vorschlag");
     const notifs = await anDispo("einsatzleiter");
@@ -75,7 +75,7 @@ describe("le cycle §11 — Bestätigen", () => {
     const [v] = await fgVorschlagRepository.speichern({ datum: "2026-08-10",
       baustelle: "Frankfurt West", vorschlaege: [VORSCHLAG()] }, "EL");
     const fg = await fahrgemeinschaftenRepository.bestaetigen(
-      { ...v, treffpunkt: "Parkplatz Lager Groß-Gerau", abfahrtZeit: "05:45" }, "Einsatzleitung");
+      { ...v, treffpunkt: "Parkplatz Lager Groß-Gerau", abfahrtZeit: "05:45" }, "Einsatzleitung"); await _fgGlockenRuhe();
     expect(fg.status).toBe("Bestätigt");
     expect(fg.quelleVorschlagId).toBe(v.id);
     // le Vorschlag est TRAITÉ — il quitte la file.
@@ -125,9 +125,9 @@ describe("le cycle §11 — Ablehnen : le motif est Pflicht (règle 18)", () => 
 
 describe("§13/§14 — Ändern, Status, Durchführung", () => {
   it("aendern trace l'ancien → nouveau et prévient les participants", async () => {
-    const fg = await fahrgemeinschaftenRepository.bestaetigen(VORSCHLAG(), "EL");
+    const fg = await fahrgemeinschaftenRepository.bestaetigen(VORSCHLAG(), "EL"); await _fgGlockenRuhe();
     _resetDemo();
-    await fahrgemeinschaftenRepository.aendern(fg.id, { abfahrtZeit: "05:30", treffpunkt: "Bahnhof DA" }, "EL");
+    await fahrgemeinschaftenRepository.aendern(fg.id, { abfahrtZeit: "05:30", treffpunkt: "Bahnhof DA" }, "EL"); await _fgGlockenRuhe();
     expect((await anMa("ma-b")).some((n) => n.typ === "fahrgemeinschaft_geaendert"
       && n.text.includes("05:30"))).toBe(true);
     const verlauf = await verlaufListe();
@@ -156,7 +156,7 @@ describe("§14 — aktualitaetPruefen : le plan a changé", () => {
     // cloches se remplacent (id déterministe), elles ne s'empilent pas.
     for (let i = 0; i < 2; i++)
       await fahrgemeinschaftenRepository.aktualitaetPruefen({ datum: "2026-08-10",
-        eintraege: [{ name: "Bruno" }, { name: "Carlo" }], fahrzeuge: [] }, "System");
+        eintraege: [{ name: "Bruno" }, { name: "Carlo" }], fahrzeuge: [] }, "System"); await _fgGlockenRuhe();
     const s = await sGet(FAHRGN_KEY, {});
     expect(s.fahrgemeinschaften[0].status).toBe("Problem");
     const probleme = await fgProblemRepository.liste();
@@ -239,9 +239,9 @@ describe("les Regeln et les Probleme", () => {
 
   it("un Problem se signale (EL prévenu) et se clarifie — tracé", async () => {
     const p = await fgProblemRepository.melden({ typ: "passagier_offen",
-      text: "Bruno hat keinen Platz mehr" }, "Milan");
+      text: "Bruno hat keinen Platz mehr" }, "Milan"); await _fgGlockenRuhe();
     expect((await anDispo("einsatzleiter")).some((n) => n.typ === "fahrgemeinschaft_passagier_offen")).toBe(true);
-    await fgProblemRepository.geklaert(p.id, "EL", "zweites Auto eingeteilt");
+    await fgProblemRepository.geklaert(p.id, "EL", "zweites Auto eingeteilt"); await _fgGlockenRuhe();
     const liste = await fgProblemRepository.liste();
     expect(liste[0].status).toBe("geklaert");
     await expect(fgProblemRepository.melden({ text: "" }, "X")).rejects.toThrow(/Pflicht/);
