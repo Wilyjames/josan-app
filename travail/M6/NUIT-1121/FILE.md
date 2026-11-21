@@ -91,6 +91,7 @@
 | 86 | anschlag-glocken | m8/nuit-anschlag-glocken-1121 @e438785234 (arbre 23917a5ea824, ofwp) | anschlaege/hooks.js 3+/3− ; sans clé (cloche qui re-sonne) | rouge → vert 15/15 ; train N2 |
 | 87 | anschlaege : useAnschlaege attend ses cloches (ofwp constat 1) | OUI : lot void empilé sur n°86, sans clé, preuve par porte muette sur fonction extraite | — | N2 après n°86 |
 | 88 | KV seul : sendeAlle garde gelesen sur une entrée remplacée (ofwp constat 2) | noté, hors prod | — | rien |
+| 89 | qm-erklaerung-glocke | m8/nuit-qm-erklaerung-glocke-1121 @c561807847 (arbre c4d45dc56ca0, m2m2) | lib/audit/nichtkonformitaeten.js 3+/3− ; clé qm:erklaerung_glocke_faellt_1121 AUS (retire une cloche) | rouge 2 → vert 19/19 ; DEMANDÉ : sous AUS rendre la promesse d origine telle quelle (pas de .then de plus) ; N2 ; revue CTRL |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
