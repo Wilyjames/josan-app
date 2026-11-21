@@ -83,3 +83,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - DURCH-1 : décision M6 + M3 = lot séparé après CONF2-1, seul, OUI M3. Mesure rendue (egyd, 8iw1) : anwesen / ist / psaq = 0 hors position en novembre ; 1 cas anwesen semaine 12.10.
 - ENQUÊTE netz:app_config_wache : rendue à M6 (34ce) — saine, à poser en dernier et seule, 4 passes de staging manquent.
 - Reste pour M8.css-desktop : nom d'expéditeur 1,62:1 au-dessus de 599 px (komm12-ma-premium.css:150).
+- LOT RENDU n°12 : `m8/nuit-mitteilung-loeschen-glocke-1121` @2b7f61735d (MsgsView.jsx 2+/2−, loeschenGlocke.js) — M8.personal, rejoué rouge/vert par F3, transmis à M6 ; interrupteur à trancher par M6.
+- FICHIER PRIS : src/styles.js ligne 2482 (1+/1−) — M8.css-mobile, lot `m8/nuit-css-m-glocke-zeit-1121`, base 3858760959, en cours.
+- NON CORRIGÉS (Mitteilungen) : ✎ « bearbeiten » laisse l'ancien aperçu dans la cloche ; lire le fil Disposition ne solde pas la cloche « Neue Mitteilung » (demandé à M8.planung).
+- Mesuré sain : Treffpunkt lisible en entier dans la feuille de la Schicht ; « Verlauf (1) ▾ » Kraftstoff = 77 × 44 px (liste des 44–47).
