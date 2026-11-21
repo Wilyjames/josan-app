@@ -48,7 +48,7 @@ export function glockenNachholen() {
     const uid = await eigeneId();
     if (!uid) return null;
     const supabase = await sb();
-    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) }); const rz = await rueckzugAbspielen({ uid, zurueckziehen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) });
+    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) });
     if (r.gesendet || rz.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
     return r;
   })().finally(() => { nachholenLaeuft = null; });

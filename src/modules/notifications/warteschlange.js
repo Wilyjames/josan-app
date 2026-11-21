@@ -181,8 +181,8 @@ export function rueckzugVergessen(ids) {
   const neu = alle.map((e) => ({ ...e, ids: e.ids.filter((i) => !weg.has(i)) })).filter((e) => e.ids.length);
   if (neu.length !== alle.length || neu.some((e, i) => e.ids.length !== alle[i].ids.length)) rzSchreiben(neu);
 }
-/** Rejoue les retraits de CE compte. `zurueckziehen(ids)` → { data, error } (la porte reste dans repository.js). */
-export async function rueckzugAbspielen({ uid, zurueckziehen, jetzt = Date.now() } = {}) {
+/** Rejoue les retraits de CE compte. `ruecknehmen(ids)` → { data, error } (la porte reste dans repository.js). */
+export async function rueckzugAbspielen({ uid, ruecknehmen, jetzt = Date.now() } = {}) {
   const aus = { gesendet: 0, offen: 0, verworfen: 0 };
   if (!rueckzugAn()) return aus;
   const alle = rzLesen();
@@ -192,7 +192,7 @@ export async function rueckzugAbspielen({ uid, zurueckziehen, jetzt = Date.now()
     if (e.uid !== uid) { bleibt.push(e); continue; }
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
     let r;
-    try { r = await zurueckziehen(e.ids); } catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
+    try { r = await ruecknehmen(e.ids); } catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
     if (!r || !r.error) { aus.gesendet++; continue; }
     if (istVorlaeufig(r.error)) { aus.offen++; bleibt.push(e); continue; }
     aus.verworfen++;
