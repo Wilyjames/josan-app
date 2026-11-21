@@ -16,9 +16,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { welt, platte, ladeStorage } from "../h2/_fusion-welt.js";
 
-let W, P, S;
+let W, P;
 beforeEach(async () => {
-  W = welt(); P = platte(); S = await ladeStorage(W, P);
+  W = welt(); P = platte(); await ladeStorage(W, P);
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "info").mockImplementation(() => {});
 });

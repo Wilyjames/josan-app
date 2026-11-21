@@ -4,6 +4,14 @@ M2.s-noms37, 14.11.2026. Keine Migration. Nur Frontend.
 Code : `src/modules/verwaltung/leseFehlerUrteil.js` (neu, 74 Z.), plus je eine ersetzte Zeile in `logic.js` (Z. 22 und 271) und drei in `hooks.js`.
 Bank : `src/modules/verwaltung/__tests__/vw17-lesefehler-nicht-planbar.test.js` (ohne die Verdrahtung rot, mit ihr grün — 8 Fälle).
 
+## Nachtrag 21.11.2026 (M8.personal, R9 vor dem Umlegen) — der Schalter war wirkungslos
+
+Gemessen : `q.isError` wird bei einer gefallenen Lesung NIE wahr. `verwaltungRepository.uebersicht()` liest über `sGet`, und `sGet` wirft nie (lib/leseFehler.js) : es gibt den Spiegel oder den Standardwert zurück und meldet den Ausfall nur im Register `leseFehlerFuer`. Die Fahne des Hooks blieb also falsch, der Schalter tat unter `"ein"` nichts.
+Seitdem liest `verwaltungLesefehlerVerdeckt()` beim Urteilen AUCH dieses Register (`leseFehlerFuer("state:verwaltung")`), nur unter `"ein"`. `hooks.js` und `logic.js` sind unverändert ; `leseFehlerUrteil.js` hat jetzt 78 Zeilen.
+Bank : `src/__tests__/nuit-1121-personal/vw17-lesung-gefallen-erreicht-den-hook-nicht.test.js`.
+**Der Wert heißt `"ein"`, nicht `"an"`** — `"an"` schaltet nichts.
+**Vor dem Umlegen** : das Urteil erreicht auch die Lohn-Aufrufer von `maPlanbar` (`lohn/sammelfreigabe.js`, `lohn/repository.js`, `lohn/lohnSperrenBaustelle.js`) — eine gefallene Lesung sperrt dann auch dort. Das braucht das JA von M3. Und : auch eine aus dem SPIEGEL bediente Lesung (offline, letzter bekannter Stand) gilt als gefallen.
+
 ## Der Befund (TRAIN-42 l.112)
 
 « État "Prüfung nicht möglich" quand la lecture de `state:verwaltung` tombe » — PLAN-4 : « jamais écrit (preuves-mae-t4 ; verwaltung/hooks.js sans état fehler) ».

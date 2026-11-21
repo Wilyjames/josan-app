@@ -29,7 +29,7 @@
 //  à l'identique. Fiche : docs/schalter/verwaltung-lesefehler-nicht-planbar.md.
 // ============================================================
 import { PRUEFUNG_NICHT_MOEGLICH } from "./medizinUrteil.js";
-import { readFromKarte } from "../../lib/schalterKarte.js";
+import { readFromKarte } from "../../lib/schalterKarte.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // nuit 21.11 : le registre des lectures tombées
 
 export const LESEFEHLER_SCHALTER = "verwaltung:lesefehler_nicht_planbar";
 
@@ -53,9 +53,13 @@ export function lesefehlerDa() { return LESEFEHLER; }
 export function lesefehlerVergessen() { LESEFEHLER = false; }
 
 /** Faut-il juger « Prüfung nicht möglich » ? La lecture est tombée ET
- *  l'interrupteur est allumé. C'est la SEULE question que `maPlanbar` pose. */
+ *  l'interrupteur est allumé. C'est la SEULE question que `maPlanbar` pose.
+ *  Nuit 21.11 (M8.personal, R9) : `q.isError` ne voit JAMAIS une lecture tombée —
+ *  `sGet` ne lève pas, il rend le miroir ou le repli et le dit au registre
+ *  (lib/leseFehler.js). Allumée, la clé était donc inerte. Le verdict lit aussi
+ *  ce registre, au moment de juger ; l'interrupteur d'abord : éteinte, rien n'est lu. */
 export function verwaltungLesefehlerVerdeckt() {
-  return LESEFEHLER && lesefehlerNichtPlanbarAn();
+  return lesefehlerNichtPlanbarAn() && (LESEFEHLER || !!leseFehlerFuer("state:verwaltung"));
 }
 
 /** Le verdict d'une lecture tombée : fermé, nommé, sans découpe par fonction.
