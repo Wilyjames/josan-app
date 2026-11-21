@@ -21,6 +21,7 @@ import { tt } from "../../../i18n.js";
 import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
 import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
 import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
+import { spaeteLesungVerworfenAn } from "../spaeteLesung.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
 import { sidVon } from "../../../lib/ketten/planErsatz.js";
@@ -71,7 +72,7 @@ export default function ErsatzKetteHost({
   const [vorschau, setVorschau] = useState(null);
   const [ketteRoh, setKette] = useState(null);
   const [dossierRoh, setDossier] = useState(null);
-  const [fehler, setFehler] = useState("");
+  const [fehler, setFehler] = useState(""); const [verrou] = useState(() => ({ an: false, gesten: 0 }));   // verrou des gestes (rev-ketten, plus bas) ; n°229a : déclaré ici pour l effet d ouverture
   // Les candidats sont ceux du Planungsassistent (`kandidatenBefund`), mis en
   // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
   // La disponibilité déclarée vient de l hôte (AUD-D06-G2-006) ; sans elle, elle se dit non évaluée.
@@ -160,13 +161,14 @@ export default function ErsatzKetteHost({
   // À l ouverture : la prévisualisation (le §10 en fait la condition du oui),
   // et le dossier déjà ouvert pour CETTE Schicht et CETTE personne absente.
   useEffect(() => {
-    let lebt = true;
+    let lebt = true; const gesteVorher = verrou.gesten;   // n°229a : les gestes partis avant cette lecture
     (async () => {
       const v = await kettenRepository.vorschau({ kette: ketteCode, drole, kontext: JSON.parse(kontextSchluessel) });   // PLAN SMART 12.11 · CH10 : l'aperçu montre aussi l'étape qu'une leçon exige (lue dans le contexte)
       if (lebt) setVorschau(v && !v.refus ? (v.vorschau || v) : null);   // la porte rend { vorschau, sammelJaErlaubt } : l'écran lit .schritte
       const id = ketteId(ketteCode, JSON.parse(kontextSchluessel));
       const da = await kettenRepository.holen(id);
       if (!lebt) return;
+      if (spaeteLesungVerworfenAn() && verrou.gesten !== gesteVorher) return;   // n°229a (clé AUS) : un geste est parti pendant la lecture — sa chaîne est la plus neuve
       if (da && !da.refus) { setKette(da); await dossierLesen(da.id); }
       // ET SURTOUT : RIEN DANS LE CAS CONTRAIRE. J avais ajoute ici un oubli
       //  d etat PAR SYMETRIE avec la branche du dessus, et c etait la ligne
@@ -181,17 +183,17 @@ export default function ErsatzKetteHost({
       //  autrement depuis que la chaine l a modifiee.
     })().catch((e) => { console.warn("[kette] Hôte", e); if (lebt) setFehler("Die Kette konnte nicht gelesen werden — die Bewertung fehlt. Bitte neu laden."); });   // FAUTE-A2-partiels-19 : une lecture ratée ne s'affiche plus « Nicht bewertet » sans un mot
     return () => { lebt = false; };
-  }, [kontextSchluessel, ketteCode, drole, dossierLesen]);
+  }, [kontextSchluessel, ketteCode, drole, dossierLesen, verrou]);
 
   // S139-3 (BUGS-947) : les gestes n avaient aucun verrou. Un double clic
   //  envoyait DEUX appels a la porte — le magasin en refuse ou en ignore le
   //  second (les clefs d execution sont idempotentes), mais l ecran ne le
   //  retenait pas, et l utilisateur voyait passer un refus pour un geste qu il
   //  croyait unique. Un seul geste a la fois, et le bouton le dit par `busy`.
-  const [laeuft, setLaeuft] = useState(false); const [verrou] = useState(() => ({ an: false })); // rev-ketten : `laeuft` ne change qu'au rendu SUIVANT ; deux taps du même rendu passaient tous deux
+  const [laeuft, setLaeuft] = useState(false); // rev-ketten : `laeuft` ne change qu'au rendu SUIVANT ; deux taps du même rendu passaient tous deux
   const mitVerrou = (fn) => (fn ? async (...a) => {
     if (laeuft || verrou.an) return false;
-    verrou.an = true; setLaeuft(true);
+    verrou.an = true; verrou.gesten += 1; setLaeuft(true);   // n°229a : compteur lu seulement sous la clé ketten:spaete_lesung_verworfen_1121
     // Une exception de la porte se DIT (refus nommé) : jamais un `finally` muet.
     try { return await fn(...a); }
     catch (e) { return sag({ refus: { code: "tor_fehler", text: String((e && e.message) || e) } }); }
