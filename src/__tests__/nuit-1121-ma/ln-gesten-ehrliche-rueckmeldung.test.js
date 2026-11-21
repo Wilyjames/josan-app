@@ -19,11 +19,13 @@ vi.mock("../../modules/abschluss/repository.js", () => ({ abschlussRepository: {
 
 const { lnDigital, lnEntfernen } = await import("../../modules/maDesign2/plan/planGesten.js");
 const { WARTET_TEXT } = await import("../../lib/ehrlicheRueckmeldung.js");
+const { _readFromFuerBank } = await import("../../data/backendFlag.js");
+const SCHALTER = "ln:gesten_ehrlich_1121";   // condition de M6 (n°69) : la part VERLAUF sous clé, AUS par défaut ; les toasts restent sans clé
 const { lnLohnWirkungText, lnNachAbschlussText } = await import("../../modules/ln/lnMonatSperre.js");
 
 const KEY = "09.11-15.11.26|0|2", DD = new Date(2026, 10, 11, 12), MK = "2026-11";
 const REC = { st: "digital", wer: "MA-13", quelle: "mitarbeiter" };
-beforeEach(() => { WARTET = false; ZU = false; verlauf.length = 0; });
+beforeEach(() => { WARTET = false; ZU = false; verlauf.length = 0; _readFromFuerBank(null); });
 
 async function digital(urteil) {
   const avis = []; let geschrieben = null;
@@ -52,11 +54,27 @@ describe("nuit 1121 · LN digital / LN entfernen — le geste attend le verdict"
     expect((await entfernen(Promise.resolve(true))).avis).toEqual([[`LN entfernt · ${lnNachAbschlussText(MK)}`, ""]]);
     expect(verlauf.map((v) => v.aktion)).toEqual(["ln_entfernt"]);
   });
-  it("ROUGE sur la base : « entfernen » REFUSÉ (false) → ni « LN entfernt », ni ligne de Verlauf", async () => {
-    ZU = true;
+  it("ROUGE sur la base : « entfernen » REFUSÉ (false) → pas de « LN entfernt » (sans clé) ; sous la clé « an », pas de ligne de Verlauf non plus", async () => {
+    ZU = true; _readFromFuerBank({ [SCHALTER]: "an" });
     const r = await entfernen(Promise.resolve(false));
     expect(r.avis).toEqual([]);
     expect(verlauf).toEqual([]);
+  });
+  it.each([["carte absente", null], ["carte vide", {}], ["« aus »", { [SCHALTER]: "aus" }], ["« ein »", { [SCHALTER]: "ein" }], ["true", { [SCHALTER]: true }]])(
+    "témoin AUS (%s) : « entfernen » REFUSÉ, mois clos → la ligne ln_entfernt part comme sur f1f589cd4e, octet pour octet ; le toast, lui, se tait", async (_n, karte) => {
+      ZU = true; _readFromFuerBank(karte);
+      const r = await entfernen(Promise.resolve(false));
+      expect(r.avis).toEqual([]);
+      expect(verlauf).toEqual([{ domaene: "ln", aktion: "ln_entfernt", akteur: "MA-13", ref: KEY, vorher: "digital", nachher: null,
+        details: { key: KEY, nachAbschluss: MK, vermerk: lnNachAbschlussText(MK) } }]);
+    });
+  it("la clé ne change rien quand l'écriture est acceptée : la ligne de Verlauf part, AUS comme « an »", async () => {
+    ZU = true;
+    for (const karte of [null, { [SCHALTER]: "an" }]) {
+      verlauf.length = 0; _readFromFuerBank(karte);
+      expect((await entfernen(Promise.resolve(true))).avis).toEqual([[`LN entfernt · ${lnNachAbschlussText(MK)}`, ""]]);
+      expect(verlauf.map((v) => v.aktion)).toEqual(["ln_entfernt"]);
+    }
   });
   it("ROUGE sur la base : « digital » REFUSÉ (false), mois clos → pas de « digital erfasst ✓ »", async () => {
     ZU = true;
