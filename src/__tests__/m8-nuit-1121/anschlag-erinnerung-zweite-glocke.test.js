@@ -8,7 +8,9 @@
 //  LUE (meldungUnveraendert ; glocke_senden fait de même). Rien ne sonne. Idem pour une 2e modification
 //  d'un Aushang dont le titre ne change pas.
 //  Même famille que fz-zuordnung, ks-chat et « Material übernommen » (cette nuit) : l'instant de l'ACTE
-//  voyage dans la cloche (`seit`). Backend KV réel. DONNÉES INVENTÉES.
+//  voyage dans la cloche (`seit`). Backend KV réel, envoi UNITAIRE (`sende`) : sur ce backend, `sendeAlle` ne remet
+//  pas à « non lu » une entrée remplacée (constat signalé, hors prod : la prod écrit la table par glocke_senden —
+//  le chemin `sendeAlle` du geste est joué au banc PGlite voisin). DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import fs from "node:fs";
@@ -22,6 +24,7 @@ const OFFEN = [{ an: "ma:M1", name: "P-Bank-Ali" }];
 const QUELLE = fs.readFileSync("src/modules/anschlaege/hooks.js", "utf8");
 const vomTyp = async (typ) => (await _kvBackend.list(ALI)).filter((n) => n.typ === typ);
 const allesLesen = async () => { for (const n of await _kvBackend.list(ALI)) await _kvBackend.markGelesen(ALI, n.id); };
+const erinnern = async () => { for (const n of H.erinnerungNotifs(AUSHANG, OFFEN)) await notificationsRepository.sende(n); };
 const spaeter = (min) => vi.setSystemTime(new Date(Date.now() + min * 60000));
 
 beforeEach(() => {
@@ -33,17 +36,17 @@ afterEach(() => { vi.useRealTimers(); });
 
 describe("NUIT 21.11 · Schwarzes Brett — un rappel répété sonne de nouveau", () => {
   it("témoin : le premier rappel sonne, avec son texte", async () => {
-    await notificationsRepository.sendeAlle(H.erinnerungNotifs(AUSHANG, OFFEN));
+    await erinnern();
     const g = await vomTyp("anschlag_erinnerung");
     expect(g).toHaveLength(1);
     expect(g[0]).toMatchObject({ id: "anschlag_erinnerung:a-1:ma:M1", titel: "Lesebestätigung fehlt", text: AUSHANG.titel, prioritaet: "wichtig" });
     expect(g[0].gelesen_am).toBeFalsy();
   });
   it("2e « Erinnern » trois jours plus tard, cloche lue entre-temps : UNE cloche, de nouveau NON LUE", async () => {
-    await notificationsRepository.sendeAlle(H.erinnerungNotifs(AUSHANG, OFFEN));
+    await erinnern();
     await allesLesen();
     spaeter(3 * 24 * 60);
-    await notificationsRepository.sendeAlle(H.erinnerungNotifs(AUSHANG, OFFEN));
+    await erinnern();
     const g = await vomTyp("anschlag_erinnerung");
     expect(g).toHaveLength(1);
     expect(g[0].gelesen_am, "le 2e rappel re-sonne").toBeFalsy();
