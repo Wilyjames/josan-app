@@ -2619,7 +2619,7 @@ export const _kuerzenFuerBank = (liste) => kuerzen(liste);
 //  LIMITE : le solde part au retour du réseau, pas après l'écriture de la réponse ; si la saisie est garée au
 //  rejeu, la cloche aura été soldée pour une réponse que le magasin ne porte pas encore (comme la cloche du n°96).
 // ============================================================
-const SOLDE_MERKER = "josan.schichtGlockeSoldeOffen";
+const SOLDE_MERKER = "josan.schichtGlockeSoldeOffen"; const SOLDE_MERKER_MAX = 200;   // mémo local du solde (n°199) — borne nommée, pas le plafond des notifications
 const SOLDE_SCHALTER = "bestaetigung:gehalten_glocke_erledigt_1121";
 const soldeAn = () => { try { return schalterKarteAn(SOLDE_SCHALTER) === true; } catch { return false; } };
 function soldeOhneNetz(e) {
@@ -2630,7 +2630,7 @@ function soldeLesen() {
   try { const l = JSON.parse(globalThis.localStorage.getItem(SOLDE_MERKER) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; }
 }
 function soldeSchreiben(liste) {
-  try { if (liste.length) globalThis.localStorage.setItem(SOLDE_MERKER, JSON.stringify(liste.slice(-200))); else globalThis.localStorage.removeItem(SOLDE_MERKER); } catch { /* stockage plein ou absent : le solde attend la réponse suivante, comme hier */ }
+  try { if (liste.length) globalThis.localStorage.setItem(SOLDE_MERKER, JSON.stringify(liste.slice(-SOLDE_MERKER_MAX))); else globalThis.localStorage.removeItem(SOLDE_MERKER); } catch { /* stockage plein ou absent : le solde attend la réponse suivante, comme hier */ }
 }
 function soldeMerken(gueltig) {
   if (!soldeAn()) return;
