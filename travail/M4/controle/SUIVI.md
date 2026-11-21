@@ -3912,3 +3912,17 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - lot propre = 71e6a5a9a0..32b666695b, soit 12 fichiers : sakraMaId.js neuf, clé ma:sakra_maid_1121 sur === true dans un try/catch ;
   - clé AUS : gleicherName / istLnZustaendig comme hier ; App.jsx l.19537 corrige la zone morte (me avant déclaration) ;
   - banc rouge 10/12 sur f32aefadbf ; la suite verte (207 fichiers t36/sakra/ln/maplan/e5/ma2-profil/gate-sweep) tourne encore.
+
+- 13:32Z · **PILE v8b d6c22468bd (sur la prod 910f842c21, 24 étages) : e1 CONFORME.**
+  - **Pureté :** 23 fusions PURES. CONF2-1(b) f29b n'est impure que par LAUF-4 (0 fichier hors docs).
+  - **Étage = lot :** patch-id identique pour 19 étages. n°190 (d95c…), n°142 (4ac2…) et n°15 (83ea…) gardent les patch-id déjà vérifiés dans la v8. En lignes triées : CONF2-1(b) hors docs = 726322..ecd44d08d3 (0 écart), et n°189 v8 = f39b5c1403..35ebd82872 (0 écart). n°148 est exclu.
+  - **Contenu des étages neufs :**
+    - **n°238+tt 44775fc4a4** : glockeHinweis par tt(), texte M3 mot pour mot ; banc 2/9 rouge avant → vert. CONFORME, condition levée.
+    - **n°189 v8 35ebd82872** : même contenu que dbce97cd41 déjà CONFORME. La seule différence est une ligne de contexte (import tankFehlerMeldung de HN6+7). CONFORME.
+    - **n°17 R17 2b09ae12a5** (sur 910f) : clé statistik:monat_ist_1121, sur === true dans un try/catch. Clé AUS : istH null, aucune colonne, rien ne se lit. HEURES seulement, aucun montant, donc n°5 tient. App.jsx 5 remplacements. CONFORME.
+      - L'allumage est G3 (temps) : OUI M3 et cmp-paie-nov une fois l'outil corrigé ; l'affichage seul suffit à justifier une mesure AN/AUS des heures.
+    - **n°114 44ebc04d62** : clé lohn:vws_zeile_eingabe_1121, sur === true dans un try/catch. Clé AUS : le markup est celui de la prod à l'octet (banc md5). obenFehlt reprend les mêmes conditions qu'avant. La saisie par ligne passe par le même setzen (wochenstundenSetzen, journal). CONFORME.
+      - L'allumage écrit les Vertragsstunden (paie) : G3, avec OUI M3 (déjà donné d'avance), R9 et la carte.
+  - **Bancs sur la tête** (wt-zz, 316 fichiers dont gate-sweep, f29, fuhrpark-abzug, r17, hf-vws-zeile, fuelreq-ecart, statistik) : 2710/2710.
+  - Restent : LAUF-4 F3 sur d6c22468bd, puis la suite COMPLÈTE sur la tête finale.
+- n°148 32b666695b : mon run vert de 207 fichiers est tombé en timeout (exit 124) : pas de verdict. Le lot est exclu de v8b et F3 le refait ; revue complète sur la nouvelle tête.
