@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:35 (Berlin). 322 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:36 (Berlin). 322 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -194,7 +194,7 @@ Mis à jour : 21/11 11:35 (Berlin). 322 sujets. Page : https://claude.ai/artifac
 | 238 | [constat] lohn/fuhrparkAbzug.js l.37-38 attend encore ses cloches (dx1p) | — | OUI M3 ulyq 10:14Z : aucun montant changé, aucun Abzug en double (banc 2 appels → 1 Abzug), écran sous clé AUS → F3 à material/ma |
 | 241 | [constat] n°194 qm-freigabe : limite « un retrait double un envoi lent » à vérifier (remède 60 s posé pour fg et n°91 seulement) (xi7s C) | — | CONSTAT suite-D : NON MESURABLE tel quel (aucun remède 60 s côté QM ; données sans effet) ; VIVANT UI : freigabeGeste sans verrou → LOT useRef « en cours » PhaseCSchirme.jsx + banc, clé AUS ui:qm_freigabe_sperre → F3 |
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | TRANCHÉ M6 10:00Z : les 4 phrases passent au VOUVOIEMENT (« Sie »), comme le reste de l'app ; lot demandé à F3 (textes seuls, sans clé) ; M3 relit |
-| 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | OUI M3 srnf css-d-druck-kopf sans clé, à condition qu'aucun chiffre, total, nom de mois ni en-tête de tableau Lohn ne soit masqué ; druck-tabellen : OUI M3 demandé (b04i) |
+| 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | OUI M3 qadt : druck-tabellen ET druck-kopf élargi, sans clé (titres, en-têtes, chiffres jamais masqués) → F3 code |
 | 266 | [lot] ks-anfrage-revision-glocke : « Deine Kraftstoff-Anfrage wird erneut geprüft » re-sonne à la 2e réouverture au même motif (seit), repository.js 1+/1−, sans clé | m8/nuit-ks-anfrage-revision-glocke-1121 @949bb213a3 | RENDU F3 attendu |
 | 267 | [lot] ks-anfrage-glocke-weg : nuit 21.11 · Kraftstoff : la demande tranchée (annehmen / ablehnen) quitte la cloche « Neue Kraftstoff-Anfrage » du Manager — derrière le Schal | m8/nuit-ks-anfrage-glocke-weg-1121 @28cd6d2e07 | RENDU F3 attendu ; HN6 si sans clé ou clé AUS, revue CTRL |
 | 269 | [lot] dc-protokoll-widerrufen : un Übergabe-Protokoll révoqué porte « · widerrufen » dans son nom (texte seul) | m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 | RENDU F3 attendu ; HN6 |
@@ -226,7 +226,7 @@ Mis à jour : 21/11 11:35 (Berlin). 322 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | m8/nuit-beleg-verlust-warnung-1121 @4416f9d09e | étage complété dans la pile v3 @f50975a5ea (452b95db2c : 25e6f506b6 + jetons) ; tête F3 23437c7f83 REMPLACÉE |
+| 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | m8/nuit-beleg-verlust-warnung-1121 @4416f9d09e | OUI M3 qadt sur l'étage complété 452b95db2c (style seul) + exception 23437c7f83 SIGNÉE ; e1 CTRL du dernier étage v3 attendu |
 | 274 | [lot] css-d-survol : contraste au survol, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-survol-1121 @ed7175eb3f | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 275 | [lot] css-d-ckl-wer : contraste, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-ckl-wer-1121 @9551629c70 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 276 | [lot] banc ln-glocken-tabellen-pglite (absente de FILE, signalée F3 kiu5) | m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
@@ -234,7 +234,7 @@ Mis à jour : 21/11 11:35 (Berlin). 322 sujets. Page : https://claude.ai/artifac
 | 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @675615e20e (sur 0d7d3389d3) | F3 0lrh : rouge « gesendet 2→1 » expliqué = commit n°96 efe2391b78 (cloche sans clé voulue par M3), seul le compteur change ; dans le RENDU de la tête |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | suite b62be1f409 : T6 suite-D VERTE (1127 fichiers, 0 rouge, 4 sautés nommés) ; attendus T1/T2/piège M6, T3/T7 A, T4/T8 B, T5 C ; puis v10.loi/w2/chaîne seuls sur 3314e4cae4 |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | suite b62be1f409 : T6 suite-D VERTE ; T1 M6 = 1124 fichiers verts, 2 ROUGES (v10.oeil-sol-propre-port-libre 3 tests port 4173 ; phasec f1-der-knopf ⑥ à délai 5 s) sous charge → rejeu SEUL après T2/piège (tâche apres.sh), puis v10.loi/w2/chaîne seuls sur 3314e4cae4 ; T2 + piège en cours ; A/B/C attendues |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v3 m6/pile-seuls-v3-1121 @f50975a5ea = v2 cd7b2b8cd9 + fusion 452b95db2c (n°190 : classe .mx-tk-verlust-haken, jetons, aucun px ; VRAI rouge « kein px » vu par fuhrpark sur 4416) ; merge-tree pur, 3 fichiers +9/−3 → e1 CTRL sur le dernier étage + OUI M3 sur n°190 complété ; e2 sur f50975a5ea |
 
@@ -305,7 +305,7 @@ Mis à jour : 21/11 11:35 (Berlin). 322 sujets. Page : https://claude.ai/artifac
 | 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | avant G3 |
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
-| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | preuves F3 632/632 sur 726322 ; M3 regarde zeitbefund + bestaetigung (temps) ; M6 : staging « an » + R9 lecture une ligne par clé ; CTRL : carte ; puis 1 UPDATE prod |
+| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | OUI M3 qadt sur les 8 (zeitbefund:qualifiziert_glocke et bestaetigung:erinnern_glocke relues : cloches seules) ; conditions CTRL habituelles : carte CTRL → staging an → R9 lecture une ligne par clé → GO → 1 UPDATE → +5 → cmp |
 
 ## Constat à faire ou à mesurer (11)
 
