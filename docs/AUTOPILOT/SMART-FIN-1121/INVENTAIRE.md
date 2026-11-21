@@ -89,3 +89,9 @@ Les **ordres**, eux, cassent — reproduit :
    de droits. Et relever la mesure JA1 (woher, handeln, lernen) jusqu'aux portes du module.
 
 Chaque lot qui change l'écran est derrière une clé AUS avec sa fiche ; l'état final est dans `RENDU.md`.
+
+## 5. État au 22.11.2026
+
+Lots 1 à 6 faits (P1, P2, P3, la bulle illisible, le jour de la semaine). Puis, du reste ci-dessus : « Schick eine Nachricht » (lot 7),
+le nom partiel de Baustelle (lot 8), quatre ordres de bureau qui ouvrent leur écran (lot 9, une part de P5). P4 est couvert par `josan.handeln`.
+Reste ouvert : les écritures par l'assistant et la mesure JA1 — voir `RENDU.md` §5.

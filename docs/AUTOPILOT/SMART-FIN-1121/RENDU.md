@@ -1,6 +1,6 @@
 # SMART-FIN-1121 — RENDU
 
-Branche : `m3/smart-fin-1121` · base : `m6/pile-v8f4-1121` @ `0a06c4facc` · date : 21.11.2026.
+Branche : `m3/smart-fin-1121` · base : `m6/pile-v8f4-1121` @ `0a06c4facc` · dates : 21.11.2026 (lots 0–6), nuit du 21 au 22.11 (lots 7–9, sur « continue » du propriétaire).
 Rien n'a été posé : ni staging, ni prod, aucune requête, aucune migration, aucune clé allumée. Local seulement (vite, `?demo=dispo`, vitest).
 
 ## 1. Inventaire (détail : `INVENTAIRE.md`)
@@ -9,7 +9,7 @@ Rien n'a été posé : ni staging, ni prod, aucune requête, aucune migration, a
   2 portaient du contenu absent (`m2/smart-entscheide-1112`, `m2/smart-kein-modell-fiche-1112`) → lot 1.
 - Plan SMART : CH1–CH14 et JA1–JA9 sont dans la base, chacun avec son banc et sa clé ; tout vert (115 fichiers, 1460 tests).
 - Le reste est venu de l'écran. Signalement du propriétaire (21.11) : « l'assistant Josan ne marche pas, les Aufträge ne
-  fonctionnent pas ». Reproduit en local : cinq défauts → lots 2 à 6.
+  fonctionnent pas ». Reproduit en local : cinq défauts → lots 2 à 6 ; puis trois restes du premier rendu → lots 7 à 9.
 
 ## 2. Lots
 
@@ -22,12 +22,15 @@ Rien n'a été posé : ni staging, ni prod, aucune requête, aucune migration, a
 | 4 | « Zeig mir die offenen Anträge » ouvrait le Wochenplan → ouvre l'écran des Anträge | `josan:ziel_antrag_1121` | `5433c202b4` → `022b94d6d2` | `lib/assistent/__tests__/ziel-antrag-1121.test.js` 11/11 |
 | 5 | La question tapée était illisible dans sa bulle (texte foncé sur fond foncé, écran Josan-Assistent) — **défaut présent en prod** | `josan:frage_lesbar_1121` | `be973ab7e8` → `f4fe10885c` (+ `8f23280430`) | `modules/assistent/__tests__/frage-lesbar-1121.test.js` 10/10 |
 | 6 | « Wer arbeitet am Freitag? » recevait « An welchem Tag? » → répond pour le prochain vendredi | `josan:wochentag_frage_1121` | `f677ee4528` → `26c538c10e` | `lib/assistent/__tests__/wochentag-frage-1121.test.js` 24/24 |
+| 7 | « Schick eine Nachricht » sans destinataire n'échouait qu'après le « Ja » : l'ordre reçoit le brouillon de « Erinnern », bloqué si le destinataire manque | `josan:nachricht_vorab_1121` (demande `josan.handeln` = `"ein"`) | `c074210399` → `12fa2ddb50` | `modules/assistent/__tests__/nachricht-vorab-1121.test.js` 10/10 |
+| 8 | « in Germersheim » est lu comme la Baustelle « Germersheim Bf » quand UNE SEULE Baustelle porte ce mot ; sinon rien n'est deviné | `josan:ort_teilname_1121` | `65a539f54f` → `cfcb26038c` | `lib/assistent/__tests__/ort-teilname-1121.test.js` 15/15 |
+| 9 | Quatre ordres de bureau ouvrent l'écran du geste (Nachtrag/Projekt anlegen, Aufgabe zuweisen, Fahrzeug zuweisen, Fahrgemeinschaft zusammenstellen) ; Josan n'écrit rien | `josan:buero_auftraege_1121` | `846b7d07c2` → `c6c4780bc7` | `lib/assistent/__tests__/buero-auftraege-1121.test.js` 22/22 |
 
 Chaque clé : lecture `schalterAn(K) === true` dans un try/catch, éteinte par défaut, fiche dans `docs/schalter/josan-*-1121.md`.
 Sous AUS, chaque banc tient « l'écran d'hier » (témoin des cartes : absente, `""`, `"aus"`, `"ein"`, `true`, `"AN"` = AUS).
 
 Fichiers d'app touchés : `src/lib/assistent/grammatik.js`, `auftragKatalog.js`, `faktenraum.js` ;
-`src/modules/assistent/handeln.js`, `handelnTueren.js`, `components/AssistentFrage.jsx` ; nouveau `src/modules/assistent/frageLesbarStil.js`.
+`src/modules/assistent/handeln.js`, `handelnTueren.js`, `components/AssistentFrage.jsx` ; nouveau `src/modules/assistent/frageLesbarStil.js`. Les lots 7–9 touchent les mêmes fichiers (`handeln.js`, `grammatik.js`, `auftragKatalog.js`, `AssistentFrage.jsx` : 951 lignes, inchangé).
 **Non touchés** : `src/legacy/App.jsx` (22520 lignes), `styles.js`, `roles.js`, toute la paie, toute migration, ORAKEL, WELT-DUMP.
 
 ## 3. Preuves
@@ -57,15 +60,24 @@ Fichiers d'app touchés : `src/lib/assistent/grammatik.js`, `auftragKatalog.js`,
 7. Mon banc du lot 6 comparait la réponse entière à celle de la date écrite ; la provenance de la date diffère à juste titre (« relativ » / « frage ») :
    l'assertion nomme cette différence et compare tout le reste (corrigé dans le commit vert, dit ici).
 
+## 4 bis. Décisions des lots 7–9 (à relire)
+
+8. **Lot 7** : « Nachricht senden » reçoit le brouillon « nachfassen » tel quel, SAUF la proposition de Ersatz-Kette, qui reste à « Erinnere … ».
+9. **Lot 8** : mot porteur = premier mot d'au moins cinq lettres, hors mots de service ; une seule Baustelle doit le porter. C'est une décision de métier
+   (Josan complète un nom) : à confirmer par le propriétaire avant d'allumer.
+10. **Lot 9** : les quatre ordres OUVRENT l'écran (niveau « zeigen »), ils n'écrivent rien — une vraie écriture demande une porte dans `App.jsx` et des droits.
+    Mon banc rouge supposait trois verbes neufs ; la grammaire les lisait déjà (`bereite_vor`, `ordne_zu`) : l'ajout n'apporte que deux objets, le banc le dit dans son en-tête.
+    Effet voisin voulu : « zeig … Aufgaben / Fahrgemeinschaft » ouvre le bon écran. Un banc existant (G3) épingle `ZUSATZ_ORDNUNG` : je ne l'ai pas touché,
+    mes ordres sont dans `BUERO_ORDNUNG`.
+
 ## 5. Reste, et pourquoi
 
-- **État des clés en prod inconnu de moi** (je ne lis pas la prod). Si `josan.handeln` y est AUS, « Erinnere mich … » et « Plane … ein » échouent encore après le « Ja » :
-  sous `josan.handeln` EIN, « Erinnere mich … » sans destinataire est déjà bloqué avant le oui (« Empfänger unbekannt »).
-- **« Schick eine Nachricht »** sans destinataire échoue encore après le « Ja » (« Ohne Personalkennung … ») : l'ordre `nachricht-senden` n'a pas de brouillon. Petit, non fait.
-- **Nom partiel de Baustelle** (« in Germersheim » pour le Kasten « Germersheim Bf ») : non reconnu ; le lot 3 le DIT avant le oui, il ne le devine pas. Deviner un Kasten est une décision de métier.
-- **Nouveaux ordres** (« Lade … ein », « Lege den Nachtrag an », « Erfasse eine Abweichung », « Weise … die Aufgabe zu », « Weise … ein Fahrzeug zu ») : pas lus comme des ordres
-  (mesure JA1 : handeln 3/16). Chacun demande une porte d'écriture chez l'hôte (`App.jsx`) et une décision de droits : gros, non pris.
-- **Mesure JA1** (`josan-16`) : woher 0/16, lernen 0/16 — elle mesure au niveau `lib`, alors que JA3/JA8 sont livrés au niveau module. Relever la mesure = un lot de banc.
+- **État des clés en prod inconnu de moi** (je ne lis pas la prod). Les lots 3 et 7 demandent `josan.handeln` allumée.
+- **Écritures par l'assistant** (créer la tâche, affecter le véhicule, inviter un compte, créer le Nachtrag) : chacune demande une porte d'écriture chez l'hôte
+  (`App.jsx`) et une décision de droits. Non pris. « Lade … ein » n'est pas lu du tout (« lade » est le verbe de l'envoi de document).
+- **Mesure JA1** (`josan-16`) : woher 0/16, lernen 0/16, handeln 3/16 — elle mesure au niveau `lib` et ne compte que les ordres préparés avec oui.
+  JA3/JA8 sont livrés au niveau module ; relever la mesure = un lot de banc.
+- « Wer arbeitet heute in <Ort>? » lit le lieu mais la réponse liste encore toute la journée (comportement d'avant, non touché).
 - Lint : 2 erreurs anciennes dans `JosanVorwarnung.jsx` (non touché).
 
 ## 6. Série large des appelants
@@ -77,6 +89,10 @@ le registre des liens (`LIENS-LAUF-4.json`, artefact de la coordinatrice, non to
 `AssistentFrage.jsx` (951 lignes) gardent leur nombre de lignes, le bloc `planVorab` passe en fin de `handelnTueren.js`. Comportement inchangé.
 Rejoué ensuite : `lauf4/liens` 11/11 ; modules smart + assistent + les 35 bancs d'`AssistentFrage.jsx` : 79 fichiers, 952 tests, verts ; build : passe.
 Aucun artefact fabriqué (LAUF-4/*.json, gate-sweep.json) n'a été régénéré ni modifié.
+
+## 6 bis. Série large après les lots 7–9
+
+Série large (tous les bancs qui lisent les modules changés) et build : en cours au moment de ce commit ; le résultat est inscrit ici au commit suivant.
 
 ## 7. Migrations
 
