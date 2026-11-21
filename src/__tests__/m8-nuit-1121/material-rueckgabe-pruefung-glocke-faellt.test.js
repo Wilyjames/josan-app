@@ -51,6 +51,19 @@ describe("NUIT 21.11 · Material — la demande « Rückgabe prüfen » tombe à
     await entscheiden(r.id, "akzeptiert"); await still();
     expect(await pruefen()).toHaveLength(1);
   });
+  it.each([["absente", null], ["vide", { [KLE]: "" }], ["« aus »", { [KLE]: "aus" }], ["« ein »", { [KLE]: "ein" }], ["true (booléen)", { [KLE]: true }], ["« AN » en majuscules", { [KLE]: "AN" }]])(
+    "témoin des cartes — clé %s : AUS (pas d'id, rien n'est retiré)", async (_nom, karte) => {
+      _readFromFuerBank(karte);
+      const r = await einreichen(); await still();
+      expect(String((await pruefen())[0].id)).toMatch(/^nx-/);
+      await entscheiden(r.id, "akzeptiert"); await still();
+      expect(await pruefen()).toHaveLength(1);
+    });
+  it("témoin des cartes — seule la valeur « an » allume", async () => {
+    _readFromFuerBank({ [KLE]: "an" });
+    const r = await einreichen(); await still();
+    expect((await pruefen())[0].id).toBe(`mat-rg-pruefung:${r.id}`);
+  });
   it("clé AN : la cloche porte l'id de sa Rückgabe ; la Freigabe la retire, l'autre demande reste", async () => {
     _readFromFuerBank({ [KLE]: "an" });
     const a = await einreichen(1); await still();
