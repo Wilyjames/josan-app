@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 13:18 (Berlin). 381 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 13:20 (Berlin). 381 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -223,7 +223,7 @@ Mis à jour : 21/11 13:18 (Berlin). 381 sujets. Page : https://claude.ai/artifac
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | RENDU F3 : m8/nuit-sie-texte-n98-1121 @787766da52 → revue CTRL, train |
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | VERDICT POSE CTRL CONFORME 910f842c21 (otu4 11:53Z) ; STAGING POSÉ 11:57:42Z (EXIT 0) → sert index-BsUQu3s-.js ≠ build CTRL pqi4xmG5 → PROD EN ATTENTE de l'explication CTRL (porte témoin jusqu'à 12:27Z) ; puis prod, +5, cmp bundle, cmp paie M3, contro ; 12:17Z : build fausses adresses = CEnu4TaT, build réel = BsUQu3s- ; CTRL interrogé (environnement de pqi4xmG5 ? GO/NON explicite) — sans réponse avant 12:27Z : PAS de prod, staging à refaire au GO |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | PROD NON (CTRL 12:19Z) : le staging (BsUQu3s-, vendor Dl7oRmOv) ≠ bundle validé pqi4xmG5 (vendor CVNVJgeO) ; build M6 non reproductible ici (npm ci lockfile idem ; 726322 → Vrkq4shf ≠ DEtoqbm8 du matin) ; porte fermée 12:27Z sans pose ; PROPOSÉ : CTRL fait staging + prod depuis son environnement ; M6 fait +5 et cmp |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
 | 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | v7r cfd4523eb1 et B4/B5 : À REPRENDRE (CTRL j6mj, gate-sweep 41/41 → 38/41 dès l'étage n°160) — AUCUNE POSE de v7r/B4 ; refonte v8 dès les têtes : vw17 (h7 ⑨), n°160 + n°142 (gate-sweep), n°190 (63a3fff0ad + title M3), CONF2-1(b) (f29), + n°238 et n°189 (OUI M3, CTRL CONFORME), n°97+98 9cb2c1337e en haut ; puis e1 CTRL (gate-sweep 41/41) et suite complète ; nouvelle règle CTRL : tout lot repository passe gate-sweep |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
