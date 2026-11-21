@@ -56,7 +56,7 @@ describe("E5 · 4b — un seul compte des LN manquants", () => {
   it("les deux écrans branchent la même source (App.jsx, SakraLnBereich)", () => {
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).not.toMatch(/lnFehltFuerMa\(/);
-    expect(app).toContain("const lnFehlt=useMaLnOffen({data,name,antraege})||[];");
+    expect(app).toContain("const lnFehlt=useMaLnOffen({data,name,antraege,maId:me&&me.id})||[];");   // n°148 (M8 21.11) : le compteur reçoit le maId (clé ma:sakra_maid_1121, AUS = le nom)
     expect(app).toContain("lnFehlt={maLnOffen}");
     expect(app).toContain("onSync={lnSync} nurLesen={nurLesen} antraege={antraege}");
     const hooks = readFileSync("src/modules/ln/hooks.js", "utf8");
