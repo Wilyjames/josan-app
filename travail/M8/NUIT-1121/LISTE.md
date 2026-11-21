@@ -33,3 +33,12 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 | R9 local verwaltung:lesefehler_nicht_planbar | M8.personal | demandé |
 | enquête abwesenheit:zurueck_frisch | M8.personal | demandé |
 | enquête netz:app_config_wache | M8.fuhrpark | demandé |
+
+## Défauts trouvés non corrigés
+| défaut | agent | preuve | attente |
+|---|---|---|---|
+| CONF2-1 : Bestätigung écrite après une renumérotation → perdue ou sur la Schicht voisine | M8.planung | m8/nuit-conf2-rouges-1121 @af08cb77d2 (banc rouge, rejoué par F3) | décision de keying de M6 (00:13Z) |
+
+## Questions au propriétaire
+- Cible tactile mobile : 44 px (loi 185, banc css-cibles-app-1111) ou 48 px (ordre de la nuit) ? En attendant : sous 44 = cassé.
+- Écriture de test en staging pour les agents M8 : non tant qu'il ne l'a pas dit à F3.
