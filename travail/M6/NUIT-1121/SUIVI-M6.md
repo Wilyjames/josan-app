@@ -1,11 +1,11 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:18 (Berlin). 311 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:19 (Berlin). 311 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 116 |
-| Décidé · lot à faire | 49 |
+| Décidé · lot à faire | 51 |
 | Rendu · prochain train | 7 |
 | Trains en tests (HN6+7 · pile des seuls) | 10 |
 | Train styles.js | 1 |
@@ -14,7 +14,7 @@ Mis à jour : 21/11 11:18 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 0 |
 | Condition avant pose ou allumage | 8 |
-| Constat à faire ou à mesurer | 29 |
+| Constat à faire ou à mesurer | 27 |
 | Clé à allumer (une par une) | 4 |
 | Fermé · retiré · info | 49 |
 
@@ -139,7 +139,7 @@ Mis à jour : 21/11 11:18 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (49)
+## Décidé · lot à faire (51)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -160,6 +160,8 @@ Mis à jour : 21/11 11:18 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | CONSTAT ASM btss 10:15Z : VIVANT — relance Unbestätigte groupée par nom (rueck.js:63-66), Mitteilung au 1er homonyme (UnbestaetigtBoard.jsx:302-309, lohn.js:1099 maByName), idem telOf l.198 / maIdOf l.200 → LOT sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:maId → F3 |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | CONSTAT ASM sq2u : VIVANT — pastille Plan (A) sans maId (App.jsx:19915, TabBadges.jsx:52-53) ; (B) semaine courante seule (TabBadges.jsx:48-51), N+1 publiée ne s'allume pas → LOT sous mae-client (A) et clé AUS neuve (B) → F3 |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez personal |
+| 155 | [constat] Einsatz-Freigabe reprise : l ancienne cloche « genehmigt » reste à côté de « wird erneut geprüft » (personal/CIRCUITS) | — | CONSTAT ASM t0v0 : VIVANT et symétrique — einsatzFreigabeZurueckziehen (verwaltung/repository.js:2396-2446) ne retire jamais einsatzfreigabe-ma:<antragId> (l.2361) → LOT retrait sous clé AUS neuve → F3 |
+| 160 | [constat] cloche fz-anfrage:<id> jamais retirée à la réponse (odek) | — | CONSTAT ASM 3h1o : VIVANT en mode tables — fz-anfrage:<id> (fuhrpark/repository.js:1252) jamais retiré chez dispo:fuhrpark à la réponse (l.1283, l.1016) ; la PROD est en notifications=tables (lu par Projektierung, n°76) → VIVANT en prod → LOT zurueckziehen à la réponse sous clé AUS neuve → F3 |
 | 163 | [constat] eslint hérités à nommer : LnZeitraumEinstellung.jsx:22, ProfilMaquette.jsx:26, fahrgemeinschaft/repository.js:108 (poor, izyx, t318) | — | CONSTAT ASM 09:56Z : 3 erreurs eslint confirmées (LnZeitraumEinstellung.jsx:22 export inutile, ProfilMaquette.jsx:26 saveFile, fahrgemeinschaft/repository.js:108 let an) → LOT 1 commit 3 lignes + n°243, eslint 287→283, 0 comportement → F3 |
 | 164 | [constat] hérité : hotfix-1113-register-v5-rendu-browser tourne 2 h, code 124, --exclude n a pas pris (ibwv, 8c71, ip8l) | — | CONSTAT ASM 09:56Z : --exclude ne prend pas (projects vitest remplacent l'exclude) + execFileSync bloque 8×28 min → LOT 1 ligne vite.config.js:35 BANK_AUSSCHLUSS, banc pilote joué à part → F3 |
 | 168 | [condition] avant d allumer bestaetigung:plan_tor_1121 : dire au propriétaire le prix (cas mêlés = ancienne clé) et la fenêtre « copie KV en retard » (kb1r, qeuw) | — | DÉCIDÉ 14A : allumer après OUI M3 et conditions cupy |
@@ -287,7 +289,7 @@ Mis à jour : 21/11 11:18 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
 
-## Constat à faire ou à mesurer (29)
+## Constat à faire ou à mesurer (27)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -300,10 +302,8 @@ Mis à jour : 21/11 11:18 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | suite-A a REFUSÉ (hors mandat tranches) → réassigné à ASM 10:1xZ |
 | 153 | [constat] PSA (verwaltung/repository.js) : 11 cloches priorité « normal » hors vocabulaire, 12 cloches attendues par le geste ; idem QM (nachfassen.js, nichtkonformitaeten.js) (zjb0) | — | suite-B a REFUSÉ (hors mandat tranches) → réassigné à suite-D (après sa tranche 6) 10:1xZ |
 | 154 | [constat] QM : le Mitarbeiter qui signale un écart ne reçoit rien à la clôture (10a4) | — | suite-B a REFUSÉ (hors mandat tranches) → réassigné à suite-D (après sa tranche 6) 10:1xZ |
-| 155 | [constat] Einsatz-Freigabe reprise : l ancienne cloche « genehmigt » reste à côté de « wird erneut geprüft » (personal/CIRCUITS) | — | suite-A a REFUSÉ (hors mandat tranches) → réassigné à ASM 10:1xZ |
 | 156 | [constat] LN : « Erledigen » sur ln_korrektur_angefordert non câblé ; détail Krank en ISO (M3) ; postfachEingangNotif nomme la Baustelle par semaine/index (lnw/CIRCUITS) | — | suite-B a REFUSÉ (hors mandat tranches) → réassigné à suite-D (après sa tranche 6) 10:1xZ |
 | 159 | [constat] uk-glocke-ziel-ma : le Mitarbeiter arrive sur le Profil sans défilement jusqu à « MEINE UNTERKUNFT » (projektierung/CIRCUITS) | — | suite-B a REFUSÉ (hors mandat tranches) → réassigné à suite-D (après sa tranche 6) 10:1xZ |
-| 160 | [constat] cloche fz-anfrage:<id> jamais retirée à la réponse (odek) | — | suite-A a REFUSÉ (hors mandat tranches) → réassigné à ASM 10:1xZ |
 | 161 | [constat] Kraftstoff Leitstand 390 px : « Verlauf (1) ▾ » cible 24 px ; infobulle de la puce illisible au doigt (j0oa) | — | MESURÉ : pas de défaut de cible (77×44) ; reste l'infobulle de la puce LeitstandBelege.jsx l.571 (q0bf, rvdp) ; lot CSS mineur plus tard |
 | 186 | [mesure] passages hebdomadaires des bancs à date (23.11, 07.12, 14.12, 21.12) ; 42 bancs du monde de banc non rejoués à l horloge 2027 (fw5p, a772, 7e3q) | — | à planifier |
 | 187 | [mesure] aucune orpheline avant le 19.10 malgré 89 réponses : non expliqué (4zpe) | — | CONSTAT ASM : non tranché par le code ; cause probable = régime du 06.11 (confirmation de toutes les Schichten d'un geste) ; preuve = 1 lecture prod chiffres seuls (date réponse conf2 vs dernière écriture plan:week ≤19.10) → M6 la fait ; aucun lot (CONF2-1 corrige) |
