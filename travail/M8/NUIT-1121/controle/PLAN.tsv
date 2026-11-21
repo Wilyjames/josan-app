@@ -206,3 +206,5 @@ LOT n°237 v8 (material, OUI M3 attendu)	m8/nuit-durchfuehrung-erwartet-v8-1121 
 LOT suite n°15 DF64 (material)	m8/nuit-retrait-attend-envoi-df64-1121 @a2e57c2880
 LOT suite n°15 uk212 (material)	m8/nuit-retrait-attend-envoi-uk212-1121 @0a90887a8e
 OUTIL cmp-paie v3 sans montants (lohn, CTRL legj + M3 njga)	m8/nuit-cmp-paie-outil-1121
+PILE v8b chaîne LAUF-4 + echtzeitKarte (F3) ; banc/modules en cours	m8/nuit-pile-v8b-chaine-1121 @54cf2e3ab4
+OUTIL cmp-paie code 3 sans donnée (lohn) ; v4 attendue (sans montants, carte par côté, stdin)	m8/nuit-cmp-paie-outil-1121 @84ef6f2c32
