@@ -1,0 +1,28 @@
+tête 1df28241ea817526f156d375b4afffcda01b9d0b branche m8/nuit-css-d-206-nummer-1121
+kontrollen.mjs passage 1 : 0
+kontrollen.mjs passage 2 : 0
+kontrollen : point fixe après 2 passage(s)
+scripts/v10/lauf4/liens.mjs : 0
+scripts/v10/lauf4/liens.mjs --plan : 0
+scripts/v10/lauf4/liens.mjs --tabellen : 0
+scripts/v10/lauf4/liens.mjs --ancres : 0
+scripts/v10/lauf4/profil-tage.mjs : 0
+scripts/v10/lauf4/joubar.mjs : 0
+scripts/v10/lauf4/ecran/leseplan.mjs : 0
+scripts/v10/lauf4/leser-anker.mjs --tabelle : 0
+scripts/v10/lauf4/leser-anker.mjs --lots v3 --tabelle : 0
+scripts/v10/lauf4/leser-anker.mjs --lots kontrolle --tabelle : 0
+scripts/v10/lauf4/leser-anker-poser.mjs : 0
+scripts/v10/lauf4/liens.mjs --plan --controle : 0
+scripts/v10/lauf4/refus-motif-leer.mjs : 0
+artefacts modifiés : 13 fichier(s)
+lignes changées hors horodatage / kopf : 1893
+-   "liens": 5656,
++   "liens": 5654,
+-    "metier": 4537,
++    "metier": 4535,
+-   "lecteurs": 178160,
++   "lecteurs": 178119,
+après revert : 0 fichier(s) modifié(s)
+étape 6 (12 bancs lauf4 + gate-sweep) : 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯  Test Files 1 failed | 12 passed (13)  Tests 1 failed | 195 passed (196) 

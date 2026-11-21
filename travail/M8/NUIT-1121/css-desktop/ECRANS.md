@@ -29,6 +29,7 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | css-d-survol (relève 2, N2) | Wochenplan « Filter » survolé (sombre) ; calendrier Meine Aufgaben survolé (clair) | 1,06:1 ; 1,88:1 | m8/nuit-css-d-survol-1121 (ed7175eb3f) | b8e97594bd |
 | css-d-ckl-wer (relève 2, N2) | Checkliste, trace d'un point coché (sombre) | 2,57:1 | m8/nuit-css-d-ckl-wer-1121 (9551629c70 ; bancs fiabilisés sous charge) | ed7175eb3f |
 | css-d-lohn-monat-survol (relève 2, N2, OUI M3 8kma) | Lohn-Monat › Lohnkosten für die Statistik, « ‹ › Heute » survolés (clair) | 2,36:1 → 6,7:1 | m8/nuit-css-d-lohn-monat-survol-1121 (a91c332ce5) | 2fa30c8c64 |
+| css-d-206-nummer (relève 2, n°206 / FILE n°300, OUI M3 xcf4) | MA-App › Plan › Schicht, tuiles SAP-Nr. / Share-ID à 1280 | numéro coupé sans title (99 px pour 75, 76 pour 75) → title complet, mise en page inchangée | m8/nuit-css-d-206-nummer-1121 (1df28241ea) | HN6+7 b62be1f409 |
 
 ## Écrans
 | écran (vue) | profil | clair | sombre | état |
