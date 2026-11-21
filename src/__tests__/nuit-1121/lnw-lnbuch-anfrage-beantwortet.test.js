@@ -9,7 +9,8 @@
 //  Antwort » — alors que le Nachweis est là, déposé après elle.
 //  Données inventées.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { lnbuch } from "../../modules/dokumentation/buecher/ln.js";
 import { periodeSpanne } from "../../modules/dokumentation/logic.js";
 import { KW37, kz } from "../mod-dokumentation-1111/_welt.js";
@@ -23,6 +24,21 @@ const welt = (lnState) => ({
   anfragen: [{ id: "q1", key: BOX, titel: "Alpha Hbf", status: "offen", createdAt: "2026-09-11T10:00:00.000Z", mahnungen: 0 }],
 });
 const statusSpalte = (buch) => JSON.stringify(buch.objekte);
+
+const SCHALTER = "ln:anfrage_ma_erfuellt_1121";
+beforeEach(() => _readFromFuerBank({ [SCHALTER]: "an" }));
+afterEach(() => _readFromFuerBank(null));
+
+describe("TÉMOIN — clé AUS (défaut) : le livre d'aujourd'hui", () => {
+  it("la demande servie reste comptée ouverte et « ohne Antwort », son statut reste « offen »", () => {
+    _readFromFuerBank({});
+    const ln = { [`${BOX}|4`]: { st: "hochgeladen", fileId: "f1", fname: "LN.pdf", wer: "Mia Muster", ts: "2026-09-11T16:00:00.000Z" } };
+    const { buch } = lnbuch(welt(ln), { spanne: TAG, jetzt: JETZT });
+    expect(kz(buch)["Anforderungen offen"]).toBe(1);
+    expect(buch.offen.filter((o) => o.was === "Anforderung ohne Antwort")).toHaveLength(1);
+    expect(statusSpalte(buch)).not.toContain("eingereicht");
+  });
+});
 
 describe("LN-Buch — une demande servie n'est plus « ohne Antwort »", () => {
   it("sans dépôt : la demande est ouverte (comme avant)", () => {

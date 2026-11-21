@@ -18,8 +18,9 @@
 //      close continue de sonner « bitte hochladen » chez l'homme (§11.1 : la
 //      notification disparaît quand le problème est RÉSOLU).
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo } from "../../lib/storage.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
 import { lnRepository } from "../../modules/ln/repository.js";
 import { lnManagementRepository } from "../../modules/ln/managementRepository.js";
@@ -43,11 +44,14 @@ const fordern = (mehr = {}) => lnAnfrageRepository.anfordern({
 });
 const ablegen = (key = KEY) => lnRepository.einreichen({ key, fileId: "f-" + key, fname: "LN.pdf", wer: MA.name, quelle: "ma" });
 
+const SCHALTER = "ln:anfrage_ma_erfuellt_1121";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
+  _readFromFuerBank({ [SCHALTER]: "an" });   // le comportement neuf vit sous la clé ; les témoins AUS sont en fin de fichier
 });
+afterEach(() => { _readFromFuerBank(null); vi.restoreAllMocks(); });
 
 describe("① le dépôt du Mitarbeiter referme SA réclamation", () => {
   it("demandé, puis déposé par le Sakra : la carte « offen » n'est plus dans ses Anträge", async () => {
@@ -139,7 +143,6 @@ describe("③ le Mitarbeiter qui a livré éteint SA cloche (sa copie, pas celle
 
 describe("④ hors ligne : la clôture n'attend pas le retrait de la cloche", () => {
   it("`erledigen` rend la main alors que le retrait ne répond jamais", async () => {
-    const { vi } = await import("vitest");
     await fordern();
     await warte();
     const haengt = vi.spyOn(notificationsRepository, "zurueckziehenAlle").mockImplementation(() => new Promise(() => {}));
@@ -159,4 +162,24 @@ describe("④ hors ligne : la clôture n'attend pas le retrait de la cloche", ()
     expect(quelle).toMatch(/void lnAnfrageGlockeNachUpload\(/);
     expect(quelle).not.toMatch(/await lnAnfrageGlockeNachUpload\(/);
   });
+});
+
+describe("⑤ TÉMOIN — clé AUS (défaut) : aujourd'hui, rien de plus", () => {
+  for (const karte of [{}, { [SCHALTER]: "aus" }, { [SCHALTER]: "ein" }, null]) {
+    it(`carte ${JSON.stringify(karte)} : la carte reste « offen » après le dépôt, aucune cloche n'est retirée`, async () => {
+      _readFromFuerBank(karte);
+      const { lnAnfrageGlockeNachUpload, LN_ANFRAGE_MA_ERFUELLT_SCHALTER } = await import("../../modules/ln/anfrageRepository.js").then(async (m) => ({ ...m, ...(await import("../../modules/ln/anfrageErfuellt.js")) }));
+      expect(LN_ANFRAGE_MA_ERFUELLT_SCHALTER).toBe(SCHALTER);
+      const retrait = vi.spyOn(notificationsRepository, "zurueckziehenAlle");
+      await fordern();
+      await warte();
+      await ablegen();
+      expect(await meine(), "AUS : comme sur la base").toHaveLength(1);
+      expect(await lnAnfrageGlockeNachUpload({ key: KEY, name: MA.name })).toBe(0);
+      await lnAnfrageRepository.erledigen({ key: BOX, grund: "hochgeladen" });
+      await warte();
+      expect(retrait).not.toHaveBeenCalled();
+      expect(await glocken(), "AUS : la cloche reste, comme sur la base").toHaveLength(1);
+    });
+  }
 });

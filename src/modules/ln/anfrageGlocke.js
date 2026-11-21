@@ -19,6 +19,7 @@
 import { sGet } from "../../lib/storage.js";
 import { gleicherName } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { lnAnfrageMaErfuelltAn } from "./anfrageErfuellt.js";   // AUS (défaut) : aucun retrait, comme aujourd'hui
 
 const LNANFRAGE_KEY = "state:lnanfragen";   // = LNANFRAGE_KEY d'anfrageRepository.js (pas d'import croisé)
 const glockenId = (a, e) => "ln-anfrage:" + a.id + ":" + e.id;
@@ -29,6 +30,7 @@ const imHintergrund = (ids) => {
 
 /** Clôture d'une box : `liste` est le magasin lu AVANT l'écriture ; les demandes ouvertes de `key` perdent leurs cloches. */
 export function lnAnfrageGlockenAus(liste, key) {
+  if (!lnAnfrageMaErfuelltAn()) return 0;
   const ids = [];
   for (const a of Array.isArray(liste) ? liste : []) {
     if (!a || a.key !== key || a.status !== "offen") continue;
@@ -41,6 +43,7 @@ export function lnAnfrageGlockenAus(liste, key) {
 /** Après un dépôt réussi du Mitarbeiter. `key` = la clé du Nachweis (`<semaine>|<bloc>|<jour>`).
  *  Rend le nombre de cloches retirées. Ne jette jamais. */
 export async function lnAnfrageGlockeNachUpload({ key, maId, name } = {}) {
+  if (!lnAnfrageMaErfuelltAn()) return 0;
   try {
     const teile = String(key || "").split("|");
     if (teile.length < 3) return 0;

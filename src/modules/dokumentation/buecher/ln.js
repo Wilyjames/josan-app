@@ -14,7 +14,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, jaNein,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, schwelle,
- tagen } from "./_gemeinsam.js"; import { anzahlText } from "../../../lib/format.js"; import { lnAnfrageErfuellt } from "../../ln/anfrageErfuellt.js";
+ tagen } from "./_gemeinsam.js"; import { anzahlText } from "../../../lib/format.js"; import { lnAnfrageErfuellt, lnAnfrageMaErfuelltAn } from "../../ln/anfrageErfuellt.js";
 
 export const LN_DOMAENEN = ["ln", "lnanfrage", "lnklaerung", "sakra", "rechnung"];
 
@@ -30,7 +30,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
   const anfragen = (welt.anfragen || []).filter(Boolean);
   const klaerung = (welt.klaerung || []).filter(Boolean);
   const zuordnung = welt.rechnungZuordnung || {};
-  const lnTage = schwelle(schwellen.lnTage, 7); const anfOffen = (a) => /offen|angefordert/i.test(String(a.status)) && !lnAnfrageErfuellt(a, lnState);   // NUIT 1121 (M8.lnw) : « offen » au magasin mais Nachweis arrivé APRÈS la demande = elle a sa réponse (le dépôt du Mitarbeiter ne referme pas le magasin)
+  const lnTage = schwelle(schwellen.lnTage, 7); const anfOffen = (a) => /offen|angefordert/i.test(String(a.status)) && !(lnAnfrageMaErfuelltAn() && lnAnfrageErfuellt(a, lnState));   // NUIT 1121 (M8.lnw), sous ln:anfrage_ma_erfuellt_1121 (AUS : le statut du magasin seul, comme avant) : « offen » au magasin mais Nachweis arrivé APRÈS la demande = elle a sa réponse (le dépôt du Mitarbeiter ne referme pas le magasin)
   const problemTage = schwelle(schwellen.problemTage, 7);
 
   // ---- par chantier : les jours de la période, LN et RE ----

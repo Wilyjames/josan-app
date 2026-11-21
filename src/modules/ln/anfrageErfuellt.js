@@ -13,8 +13,19 @@
 //  après sa dernière relance : une pièce d'avant est celle que la Disposition
 //  avait sous les yeux en réclamant, et un refus rouvre la carte.
 //
-//  PUR, sans import : le LN-Buch de la Dokumentation (buecher/ln.js) lit la même règle.
+//  PUR (aucun magasin) : le LN-Buch de la Dokumentation (buecher/ln.js) lit la même règle.
+//
+//  INTERRUPTEUR (verdict de M6, 21.11) : read_from["ln:anfrage_ma_erfuellt_1121"] = "an".
+//  AUS par défaut = aujourd'hui, octet pour octet : ni la lecture qui cache la demande
+//  servie, ni le retrait des cloches (anfrageGlocke.js), ni le changement du LN-Buch.
+//  Fiche : docs/schalter/ln-anfrage-ma-erfuellt-1121.md.
 // ============================================================
+import { schalterAn } from "../../lib/schalterKarte.js";
+
+export const LN_ANFRAGE_MA_ERFUELLT_SCHALTER = "ln:anfrage_ma_erfuellt_1121";
+/** Le seul lecteur de l'interrupteur (standard AUS ; illisible = AUS). */
+export function lnAnfrageMaErfuelltAn() { try { return schalterAn(LN_ANFRAGE_MA_ERFUELLT_SCHALTER) === true; } catch { return false; } }
+
 export function lnAnfrageErfuellt(anfrage, lnState) {
   const a = anfrage, ln = lnState;
   if (!a || !a.key || !ln || typeof ln !== "object") return false;
