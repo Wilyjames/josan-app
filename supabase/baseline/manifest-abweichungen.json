@@ -1922,6 +1922,9 @@
     "20261121051500": [
       "koerper:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
       "koerper:fuhrpark_schaden_melden(p_ereignis jsonb)"
+    ],
+    "20261121030000": [
+      "koerper:glocke_kollegen_sachverhalt(p_typ text, p_quelle text, p_text text, p_eigene text[], p_x text)"
     ]
   },
   "jamais": {
