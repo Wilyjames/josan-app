@@ -3437,3 +3437,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 21.11 00:36Z · L3 m6/l3-waechter-uhr-1120 @fc7d8170ae (arbre 492e2a883e1c) — tranches 7-8 CTRL lancées
 - Demande M6 lz1a. fc7d8170ae = 0b61f2e240 (diff identique, migration md5 0c71687afa9e inchangée) fusionné sur 3858760959 + chaîne LAUF 4. 0 trailer. Journaux scratchpad/l3 (wt-r).
 - 21.11 00:41Z · L3 fc7d8170ae (wt-v) : banc L3 4/4 ; L3_OHNE=1 → 3 rouges / 4 (contre-banc CTRL OK) ; w2/ (dont m02-manifest) + t42-sql : 51/51 fichiers, 544 tests verts. Tranches 7-8 en cours.
+
+## 21.11 00:47Z · VERDICT allumage prod kraftstoff:konto_verwaist_1119 + material:miete_ende_projekt_abschluss = an — CONFORME
+- Demande M6 hwvj. Règle de maison « clé livrée = clé allumée » (propriétaire 18.11 02:22Z). Code en prod depuis 21:51:44Z (5e218490a6, lu à la revue 992s). R9 local PASS (F3 j0oa, 4cg7 : réserve de droits levée). Staging an depuis 00:09:08Z.
+- Carte CTRL K36 = 1019 dc9a961e06b7 + 2 clés = 1021 abe497730558 = attendue M6.
+- Effets : konto_verwaist, mesure prod 15 comptes / 0 hors Stammdaten → aucune puce visible ; miete_ende_projekt, la clôture d'un projet (archiviert) devient une 3e date de fin de Baustelle (lecture) → « Baustelle beendet » et Mietmaterial dehors peuvent apparaître pour des projets clos dont la Baustelle n'était pas archivée.
+- CONDITIONS : 1. poser.sh, ces 2 clés seules ; 2. cmp CTRL : 1021 abe497730558 ; 3. au +5, compter (lecture seule, chiffres seuls) les projets clos qui ont du Mietmaterial dehors (= nouvelles alertes de fin) et le dire au compte rendu.
+- lesefehler_nicht_planbar RETIRÉE de la demande (inerte même sous « ein », correctif F3) : K35 caduque ; un nouveau calcul viendra avec le correctif.
+- 21.11 00:47Z · M3 f1v8 : CONF2-1, empreinte ≠ 0 partout = 0 → aucune confirmation portée par une mauvaise Schicht ; pas de redemande pour les orphelines ; condition de clôture = recompte 0. M3 4p9w : DURCH-1 lot séparé APRÈS CONF2-1 (OUI M3 sur la tête), mesure anwesen/ist/psaq d'abord ; banc rouge d3ebb8649e gardé comme preuve, pas fusionné seul. Notés, réponse écrite.
+- 21.11 00:47Z · Train App.jsx n°13 + n°14 (M6 anv8) : ACCEPTÉ, par exception à ma condition « App.jsx seul ». Conditions : chacun est un remplacement pur d'1 ligne (n+ = n−), aux lignes disjointes ; ma revue de code de chaque lot ; Drehbuch et ANKER-APP-A-POSER immobiles (nombre de data-anker inchangé) ; t36/bugs947/audit/design dans la suite entière de la tête du train ; bissection si rouge ; build CTRL. Le n°6 (logique, 2 lignes) passe SEUL.
