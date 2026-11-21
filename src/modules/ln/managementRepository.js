@@ -27,7 +27,7 @@ import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
 import { lnRecAkzeptiert, lnMonatAusKey, monateImZeitraum } from "./logic.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { clean as sauber } from "../../lib/format.js"; import { freigabeZielFehler, zuordnungMitStatus } from "../kraftstoff/logic.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { lnGlockenAus, lnGlockenNachAkzeptanz, lnGlockenNachAblehnung } from "./glockenNachEntscheidung.js";
 import { ttFor } from "../../i18n.js";
 // 04.09.2026 — reprendre une décision LN : le profil qui l'a le droit, et le
 // mois qui refuse. `abschluss/repository.js` n'importe rien de `ln/` : pas de
@@ -341,7 +341,7 @@ const _lnManagementRepositoryRoh = {
     };
     delete neuRec.verdachtFalschZugeordnet;
     const ln = await setRec(key, neuRec);
-    await logEreignis({ aktion: "ln_akzeptiert", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } });
+    await logEreignis({ aktion: "ln_akzeptiert", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } }); lnGlockenAus(lnGlockenNachAkzeptanz(key));   // NUIT 1121 : jugé — ses cloches tombent (tâche de fond, glockenNachEntscheidung.js)
     return { ln, rec: neuRec, lohnMonatZu: lz || null };
   },
 
@@ -543,7 +543,7 @@ const _lnManagementRepositoryRoh = {
     delete neuRec.verdachtFalschZugeordnet;
     const ln = await setRec(key, neuRec);
     const eskalation = anzahl >= LN_ESKALATION_SCHWELLE;
-    await logEreignis({ aktion: "ln_abgelehnt", akteur, ref: key, details: { baustelle, wer, grundId, note, anzahl, eskalation, ...lohnVermerk(lz) } });
+    await logEreignis({ aktion: "ln_abgelehnt", akteur, ref: key, details: { baustelle, wer, grundId, note, anzahl, eskalation, ...lohnVermerk(lz) } }); lnGlockenAus(lnGlockenNachAblehnung(key));   // NUIT 1121 : jugé — « eingereicht » tombe, le refus sonne juste après sous d'autres ids
     // AUDIT 24.07 : le refus était seulement JOURNALISÉ. Celui qui a déposé le
     // LN n'en savait rien — il ne pouvait donc jamais en fournir un corrigé, et
     // le chantier restait non facturable sans que personne ne s'en aperçoive.

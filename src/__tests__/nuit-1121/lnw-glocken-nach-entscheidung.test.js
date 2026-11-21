@@ -19,7 +19,8 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { MEM, setDemo } from "../../lib/storage.js";
 import { notificationsRepository, _resetDemo, _kvBackend as kv } from "../../modules/notifications/repository.js";
 import { lnRepository } from "../../modules/ln/repository.js";
-import { lnManagementRepository } from "../../modules/ln/managementRepository.js";
+import { lnManagementRepository, LN_ABLEHNUNG_EMPFAENGER } from "../../modules/ln/managementRepository.js";
+import { lnGlockenNachAkzeptanz } from "../../modules/ln/glockenNachEntscheidung.js";
 
 const LNB = { art: "dispo", drole: "lnb" };
 const TL = { art: "dispo", drole: "teamleiter" };
@@ -92,5 +93,12 @@ describe("LN · la cloche suit la décision", () => {
     const r = await Promise.race([akzeptieren(key), new Promise((res) => setTimeout(() => res("haengt"), 500))]);
     expect(r).not.toBe("haengt");
     expect((await rec(key)).st).toBe("geprueft");
+  });
+
+  it("la liste du retrait suit les profils que le refus fait sonner (LN_ABLEHNUNG_EMPFAENGER)", () => {
+    const ids = lnGlockenNachAkzeptanz("K");
+    for (const drole of LN_ABLEHNUNG_EMPFAENGER) expect(ids).toContain(`ln-abgelehnt-esk:${drole}:K`);
+    expect(ids).toEqual(expect.arrayContaining(["ln-eingereicht:K", "ln-abgelehnt:K", "ln-eskalation:K"]));
+    expect(ids).toHaveLength(3 + LN_ABLEHNUNG_EMPFAENGER.length);
   });
 });
