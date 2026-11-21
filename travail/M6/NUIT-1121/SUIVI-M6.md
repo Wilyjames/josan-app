@@ -1,11 +1,11 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 10:32 (Berlin). 296 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 64 |
-| Décidé · lot à faire | 22 |
+| Décidé · lot à faire | 24 |
 | Rendu · prochain train | 5 |
 | Trains HN3 · HN4 · HN5 · en tests | 28 |
 | Train styles.js | 14 |
@@ -16,7 +16,7 @@ Mis à jour : 21/11 10:32 (Berlin). 296 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 13 |
 | Constat à faire ou à mesurer | 35 |
 | Clé à allumer (une par une) | 12 |
-| Noté · plus tard · retiré | 42 |
+| Noté · plus tard · retiré | 44 |
 
 ## En prod (64)
 
@@ -87,7 +87,7 @@ Mis à jour : 21/11 10:32 (Berlin). 296 sujets. Page : https://claude.ai/artifac
 | 239 | [constat] koord_t1_urteil prend gesetztVon comme donneur sans vérifier que c'est un profil ; sous e18_01 scharf, le LN-Management ne peut plus prüfen (c4aq, c659) | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (migration 20261121070000) | CORRIGÉ EN PROD 08:58:50Z par n°277 (migration e18_01) ; +5 à 09:04Z |
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 
-## Décidé · lot à faire (22)
+## Décidé · lot à faire (24)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -113,6 +113,8 @@ Mis à jour : 21/11 10:32 (Berlin). 296 sujets. Page : https://claude.ai/artifac
 | 269 | [lot] dc-protokoll-widerrufen : un Übergabe-Protokoll révoqué porte « · widerrufen » dans son nom (texte seul) | m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 | RENDU F3 attendu ; HN6 |
 | 270 | [lot] leiste-fahrten-name : une saisie retenue des Fahrten se nomme « Fahrten » au lieu de state:fahrge… (Leiste / Diagnose) | m8/nuit-leiste-fahrten-name-1121 @04434acf22 | RENDU F3 attendu ; HN6 |
 | 272 | [lot] css-d-akte-probe-hover : css-d-akte-probe-hover : « Audit-Probe » survolé garde son encre foncée sur l'or (styles.js l. 16293, 1+/1−, 21440 lignes) | m8/nuit-css-d-akte-probe-hover-1121 @b8e97594bd | RENDU F3 attendu ; HN6 |
+| 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
+| 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
 ## Rendu · prochain train (5)
 
@@ -146,7 +148,7 @@ Mis à jour : 21/11 10:32 (Berlin). 296 sujets. Page : https://claude.ai/artifac
 | 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | STAGING index-DEtoqbm8.js 09:10:47Z, R9 VU OK ; c12 : T5 LEVÉE par CTRL 09:27Z ; T1 envoyée 09:32Z (6 sautés rejoués : 3 verts, 3 hérités identiques à N2 ; f1 ⑥ bruit) ; GO prod attendu |
 | 230 | [lot] HN6 annoncé par F3 : pile de rejeu n°91, 178, 179, tank, conditions n°192, ln-rechnung, checkin, DURCH-1+64, 202, 203, 105, 183, 212, mesure n°145 (7vv9) | m8/nuit-hotfix-n6-1121 @e88a0cad63 | HN6 = e88a0cad63 (7734e516b0 + 0d7d3389d3) ; CTRL NON (storage-miroir vs buero-fehlertext) ; M3 60pv/p7eb : HN6+HN7 en UNE tête après HN5, remède storage-miroir dedans, refondue sur 726322de76 ; puis suite entière |
 | 271 | [lot] tête HN5 de F3 (avant remède M6), lot « hotfix-n5 » | m8/nuit-hotfix-n5-1121 @a40ebf91e2 | remplacée par m6/hn5-fix-1121 @4aa1f13b7c (n°218) |
-| 273 | [lot] HN7 sur HN6 (F3 31qp, OUI M3 5vun, OUI M6) : css-d-akte-probe-hover b8e97594bd, dc-protokoll-widerrufen 7227a6be43, leiste-fahrten-name 04434acf22, ks-anfrage-glocke-weg 28cd6d2e07 (clé AUS), bancs conf-v1-mesure cd8e197846 + personal-lesefehler-mesure (après eslint) | m8/nuit-hotfix-n7-1121 | HN7 rebâtie sur e88a0cad63 (9 branches, F3 sbcw) ; à refondre sur 726322de76 + remède storage-miroir, SANS 43fd773060 (exception M3) ; une tête HN6+7 → suite entière → CTRL |
+| 273 | [lot] HN7 sur HN6 (F3 31qp, OUI M3 5vun, OUI M6) : css-d-akte-probe-hover b8e97594bd, dc-protokoll-widerrufen 7227a6be43, leiste-fahrten-name 04434acf22, ks-anfrage-glocke-weg 28cd6d2e07 (clé AUS), bancs conf-v1-mesure cd8e197846 + personal-lesefehler-mesure (après eslint) | m8/nuit-hotfix-n7-1121 @7798d62a84 | ancienne HN7 7798d62a84 (sur 0d7d) REMPLACÉE par la tête HN6+7 n67 (n°293) — M3 dqt5 |
 | 274 | [lot] css-d-survol : contraste au survol, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-survol-1121 @ed7175eb3f | dans HN7 (rejouée 3/6→6/6) ; OUI M6 08:1xZ |
 | 275 | [lot] css-d-ckl-wer : contraste, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-ckl-wer-1121 @9551629c70 | dans HN7 (tête 9551629c70 : bancs fiables sous charge, F3 sbcw) ; OUI M6 08:1xZ |
 | 276 | [lot] banc ln-glocken-tabellen-pglite (absente de FILE, signalée F3 kiu5) | m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786 | dans HN6 |
@@ -242,7 +244,7 @@ Mis à jour : 21/11 10:32 (Berlin). 296 sujets. Page : https://claude.ai/artifac
 | 221 | [lot] bulletins A : pastille « neu » sur la Lohnabrechnung, sous clé AUS (OUI M3 cupy pour coder) | m8/nuit-lohnabrechnung-neu-1121 | RENDU @8c8661879a (40aq) ; clés lohn:abrechnung_loeschen_glocke_1121 + ma:lohn_neu_marke_1121 AUS ; SEUL (App.jsx), empilé sur css-lohn-feiertage ; OUI M3 |
 | 222 | [lot] CONF2-1 (b) : trou PROUVÉ — deux réponses hors ligne dans le même onglet, la 2e (gardée) n'est pas notée ; rangée effacée → les deux confirmations sous l'ancienne position (5lfh) | m8/nuit-conf2-1b-1121 @bc94fc0be0 | REMÈDE CODÉ @bc94fc0be0 (sur le banc rouge b08faedc90) ; RENDU F3 attendu ; revue CTRL + OUI M3 sur la tête ; posé avec CONF2-1 (dernier des seuls) |
 | 228 | [lot] n°19 ANWESEN-1 PAS COMMENCÉ ; mesure n°19b (Sakra, state:anwesen) acquittée PAS COMMENCÉE — pour la relève 5 de M8.conf2 (zfiz) | m8/nuit-anwesen-1-1121 @e8ba9b34de | OUI M3 POSE (5vun), pile des seuls ; tête de pose à bâtir sur HN5 réparé (M3 1mxf) ; allumage G3 |
-| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | à trier avec M3 (paie d'abord), puis F3 pour les têtes ; P54c en tête |
+| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | VERDICTS M3 (qcpd 09:42Z, travail/M3/NUIT-1121/ANCIENS-VERDICT-M3.tsv) : 20 ABSORBÉ, 11 REFUSÉ (hors compte), 55 PLUS TARD dont 31 P1 paie/Bestätigung à MESURER (banc rouge rejoué sur la prod) ; aucune tête ne se fond pure ; lignes 87/88 (migrations lohn_mineurs / lohn_ouverts) ABSORBÉES par L-D7 v2 20261113433000, ne jamais poser (F3 nj31) |
 | 291 | [décision] propriétaire 08:58Z : anciens (314 têtes hors prod) = PAIE D'ABORD avec M3 (53 paie/Bestätigung, puis 33 temps ; P54c en tête), le reste après la nuit | travail/M6/RECENSEMENT/README.md | OUI M3 (hefn 09:01Z) : paie d'abord ; liste des 53 envoyée à M3 09:1xZ (hors bus, extrait sans noms) |
 
 ## Pour vous (décision) (7)
@@ -332,7 +334,7 @@ Mis à jour : 21/11 10:32 (Berlin). 296 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Noté · plus tard · retiré (42)
+## Noté · plus tard · retiré (44)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -376,5 +378,7 @@ Mis à jour : 21/11 10:32 (Berlin). 296 sujets. Page : https://claude.ai/artifac
 | 286 | [lot] n°27 complément 3 (remède CTRL voie a, TransaktionsChat.jsx 2+/2−) — fait en DOUBLE avec le remède (b) de M6 0d7d3389d3, que CTRL a accepté (08:13Z) | m8/nuit-ks-chat-zuruecknehmen-1121 @43fd773060 | EXCEPTION M3 (33as, 08:48Z) : doublon du remède (b) déjà dans HN5 → RETIRÉ de HN7 ; inscrit EXCEPTIONS.tsv |
 | 290 | [décision] propriétaire 08:58Z : 2e déployeur = OUI, CLÉS SEULEMENT ; le code reste à une seule personne (M6) | — | TRANCHÉ M3 (fg0y) + CTRL (wvkt) 09:03Z : PAS de 2e déployeur cette nuit (F3 = staging, DECISIONS l.1555) ; M6 garde code + clés ; F3 PRÉPARE les cartes. À revoir avec le propriétaire ce soir |
 | 292 | [décision] ORDRE propriétaire 09:0xZ : absent jusqu'au soir ; plus AUCUNE question ; chacun tranche selon la recommandation et l'écrit ; rien ne bloque ; plan mis à jour à chaque étape, par tous les coordinateurs | DECISIONS-PROPRIETAIRE.md | transmis 09:0xZ à M3, F3, CTRL, ASM, Projektierung, suites A-D |
-| 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | prod après HN5 + son +5 |
+| 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | STAGING an 09:06:27Z ; F3 l29m : pas de R9 écran chez F3 (aucun compte de test, aucune écriture) ; G2A-PREUVES : bancs AUS/AN sur le code prod 25/25 verts (d54h) ; R9 écran = M6 en LECTURE sur staging, après la pose HN5 ; puis carte CTRL 1037 9387880fb974 |
 | 296 | [info] lot point-commun : point commun M3 à :15 chaque heure (nu6m) | — | lu ; M6 y répond par SUIVI-M6.md |
+| 297 | [info] lot anciens-paie : mesure des 31 P1 (banc rouge rejoué sur la prod 2fa30c8c64), 4 paquets d'agents F3 (nj31) | travail/M3/NUIT-1121/ANCIENS-VERDICT-M3.tsv | ~10:30Z ; banc vert → ABSORBÉ ; rouge → lot NEUF réécrit (clé AUS, R9, cmp paie, OUI M3 tête par tête) |
+| 298 | [info] lot point-2h : POINT 2 h F3 09:29Z (0vxc) : 0 OUBLIÉE ; HN6+7 n67 en banc ; 31 P1 en mesure ; 87/88 absorbées | — | lu |
