@@ -15,7 +15,7 @@ import { MEM, setDemo, sSet, sGet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { _resetDemo, notificationsRepository } from "../../modules/notifications/repository.js";
 import { fuhrparkRepository } from "../../modules/fuhrpark/repository.js";
-import { fuhrparkAbzugTuer } from "../../modules/fuhrpark/abzugTuer.js";
+import { fuhrparkAbzugTuer, _fpAbzugGlockenRuhe } from "../../modules/fuhrpark/abzugTuer.js";   // NUIT 21.11 (n°91) : les cloches de la porte partent en tâche de fond
 import { fahrerZurTatzeit, BUSSGELD_ABZUG_SCHALTER } from "../../modules/fuhrpark/bussgeld.js";
 import { ereignisTypLabel, ereignisFehler, EREIGNIS_TYPEN } from "../../modules/fuhrpark/logic.js";
 import { fuhrparkAbzugRepository, LOHNABZUG_FUHRPARK_KEY } from "../../modules/lohn/fuhrparkAbzug.js";
@@ -93,7 +93,7 @@ describe("T07 ② aucune retenue sans décision du Lohn", () => {
     const gesendet = vi.spyOn(notificationsRepository, "sende");
     const e = await bussgeldMitFahrer();
     expect(e).toMatchObject({ typ: "bussgeld", uhrzeit: "10:00", fahrerMaId: A.id });
-    await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11", bearbeiter: "Büro" });
+    await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11", bearbeiter: "Büro" }); await _fpAbzugGlockenRuhe();
     // proposé : rien dans la paie
     const vorher = abzuegeJeMitarbeiter({ monat: "2026-11", fuhrpark: await fuhrparkAbzugRepository.bestaetigte() });
     expect(vorher.size).toBe(0);
