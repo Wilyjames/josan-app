@@ -1244,7 +1244,7 @@ html{scroll-behavior:smooth}
 .btn-dark:hover{transform:translateY(-1px);box-shadow:0 9px 24px rgba(16,23,34,.36)}
 .btn-ghost{border-radius:13px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.85)}
 .btn-ghost:hover{border-color:${C.prim};color:${C.primDeep};transform:translateY(-1px)}
-.linkbtn{font-weight:800;text-underline-offset:3px}
+.linkbtn{font-weight:800;text-underline-offset:3px;min-width:24px;min-height:24px} /* M8 21.11 (n°261) : cible 24×24 mini — les .linkbtn icône (🗑 ✎) faisaient 10–12 px de large, 17 px de haut en tableau ; hors tableau la règle 44 px (l. 138) garde le dessus ; posé ici et non l. 139, que SIM5 X16-LANG veut sans largeur */
 .linkbtn:hover{text-decoration:underline}
 /* — Inputs — */
 .inp{border-radius:12px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.95);transition:border-color .15s,box-shadow .15s,background .15s}
