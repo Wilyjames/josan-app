@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-21T06:57:02.644Z",
+ "erzeugtAm": "2026-11-21T09:23:20.094Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -103007,8 +103007,6 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
-    "v2:boot_auto_neu_laden",
-    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -103072,24 +103070,6 @@
       "notificationsRepository.sende@src/modules/kraftstoff/repository.js:211",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
-     ]
-    },
-    "lokal:v2:boot_auto_neu_laden": {
-     "ecrit": "src/data/backendFlag.js:403",
-     "par": [
-      "src/modules/kraftstoff/repository.js#lohnabzugRechtStrengAn@src/modules/kraftstoff/repository.js:1948",
-      "src/data/backendFlag.js#readFromKarte@src/modules/kraftstoff/repository.js:3719",
-      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:307",
-      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
-     ]
-    },
-    "lokal:v2:schalter_gemerkt": {
-     "ecrit": "src/data/backendFlag.js:393",
-     "par": [
-      "src/modules/kraftstoff/repository.js#lohnabzugRechtStrengAn@src/modules/kraftstoff/repository.js:1948",
-      "src/data/backendFlag.js#readFromKarte@src/modules/kraftstoff/repository.js:3719",
-      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:307",
-      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
