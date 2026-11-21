@@ -207,7 +207,7 @@ const schuldVon = (bewegungen, maId) => {
 
 /** Notification best-effort (miroir des benachrichtige_* serveur) — un échec de cloche ne doit jamais faire échouer l'action métier. */
 function quittiert(geschrieben, wert) { if (typeof geschrieben === "function") { try { geschrieben(wert); } catch (e) { console.warn("[kraftstoff] Quittung", e); } } return wert; } async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[kraftstoff] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort ·R3.4 (Kraftstoff zu langsam) : L'ÉCRITURE a passé — l'écran confirme ici ; cloche et Verlauf suivent sans retenir le bouton
-async function melde(n) {
+async function melde(n) {   /* NUIT 21.11 (n°188 c) : Schalter neuf KS_ANFRAGE_GLOCKE_WEG_SCHALTER, Standard AUS (= hier) — la cloche « Neue Kraftstoff-Anfrage » (ks-anfrage:<id>) part quand le Manager tranche (annehmen / ablehnen), en tâche de fond ; fiche docs/schalter/kraftstoff-anfrage-glocke-weg-1121.md */
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[kraftstoff] notification", e); }
 }
@@ -1350,7 +1350,7 @@ const kv = {
         ? [...S.bewegungen, { id: uid(), maId: a.maId, betrag: aufrechnung, grund: "aufrechnung",
             refId: tx.id, notiz: null, createdAt: jetzt }]
         : S.bewegungen,
-    });
+    }); ksAnfrageGlockeWeg(anfrageId);   // NUIT 21.11 (n°188 c) : sous clé, la demande tranchée quitte la cloche du Manager (tâche de fond)
     // ============================================================
     //  12.08 · DÉFAUT n°108 — LE REFUS TOTAL S'EXPLIQUE, LE REFUS PARTIEL NON.
     //
@@ -1639,7 +1639,7 @@ const kv = {
       anfragen: S.anfragen.map((x) => x.id === anfrageId
         ? { ...x, status: "abgelehnt", ablehnungsgrund: clean(grund), bearbeiter: bearbeiter || null }
         : x),
-    }); quittiert(geschrieben, { anfrageId, status: "abgelehnt" });
+    }); quittiert(geschrieben, { anfrageId, status: "abgelehnt" }); ksAnfrageGlockeWeg(anfrageId);   // NUIT 21.11 (n°188 c) : idem au refus
     await melde({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_abgelehnt", prioritaet: "wichtig",
       titel: "Kraftstoff-Anfrage abgelehnt", text: `Grund: ${clean(grund)}`, ziel: { tab: "antr" } });
     // AUDIT 06.08 (JOSAN-P1-021) — le REFUS n'était daté nulle part. Le §1
@@ -3716,7 +3716,7 @@ export const PRUEF_GLOCKE_SCHALTER = "kraftstoff:pruefung_glocke_immer";
 export function pruefGlockeImmerAn(karte = null) { try { return (karte || readFromKarte())[PRUEF_GLOCKE_SCHALTER] === "ein"; } catch { return false; } }
 /** KS-10 (C5, verdict M5) : lohnabzugVorschlagen exige le droit de décision Kraftstoff seulement si read_from["kraftstoff:lohnabzug_recht_streng"] = "ein" (STANDARD AUS = le contrôle d'aujourd'hui). */
 export const LOHNABZUG_RECHT_SCHALTER = "kraftstoff:lohnabzug_recht_streng";
-export function lohnabzugRechtStrengAn(karte = null) { try { return (karte || readFromKarte())[LOHNABZUG_RECHT_SCHALTER] === "ein"; } catch { return false; } }
+export const KS_ANFRAGE_GLOCKE_WEG_SCHALTER = "kraftstoff:anfrage_glocke_weg_1121"; export function ksAnfrageGlockeWegAn() { try { return readFromKarte()[KS_ANFRAGE_GLOCKE_WEG_SCHALTER] === "an"; } catch { return false; } } function ksAnfrageGlockeWeg(anfrageId) { if (anfrageId && ksAnfrageGlockeWegAn()) void glockeZurueckziehen("ks-anfrage:" + anfrageId); } export function lohnabzugRechtStrengAn(karte = null) { try { return (karte || readFromKarte())[LOHNABZUG_RECHT_SCHALTER] === "ein"; } catch { return false; } }
 import "./schreibZeile.js";   // K1-UMZUG-U5 (31.10.2026) : fuelreq / tankbelegzuordnung / fuelwk schreiben je Zeile (Schalter schreib_zeile.<d>, Standard AUS) — en fin de fichier : les lignes citées restent
 
 /** KA-<n> : le numéro lisible d'une demande, servi par le serveur (migration 250900, RPC kraftstoff_anfrage_nummern_lesen).
