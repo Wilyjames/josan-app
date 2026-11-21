@@ -14,7 +14,7 @@ import { MEM, setDemo, sSet, sGet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { _resetDemo, notificationsRepository } from "../../modules/notifications/repository.js";
 import { fuhrparkRepository } from "../../modules/fuhrpark/repository.js";
-import { fuhrparkAbzugTuer } from "../../modules/fuhrpark/abzugTuer.js";
+import { fuhrparkAbzugTuer, _fpAbzugGlockenRuhe } from "../../modules/fuhrpark/abzugTuer.js";
 import { bussgeldAbzugAn, BUSSGELD_ABZUG_SCHALTER } from "../../modules/fuhrpark/bussgeld.js";
 import { fuhrparkAbzugRepository, LOHNABZUG_FUHRPARK_KEY } from "../../modules/lohn/fuhrparkAbzug.js";
 import { abzuegeJeMitarbeiter } from "../../modules/lohn/logic.js";
@@ -92,7 +92,7 @@ describe.skipIf(!DA)("V6.f ③ fuhrpark:bussgeld_abzug — le Fuhrpark PROPOSE, 
     const e = await bussgeld();
     expect(e).toMatchObject({ typ: "bussgeld", fahrerMaId: A.id });
     await expect(fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11", rolle: "lohn" })).rejects.toThrow(/Fuhrpark/);
-    await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11", bearbeiter: "Büro", rolle: "fuhrpark" });
+    await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11", bearbeiter: "Büro", rolle: "fuhrpark" }); await _fpAbzugGlockenRuhe();
     const ev = (await sGet("state:fuhrpark", null)).ereignisse.find((x) => x.id === e.id);
     expect(ev.abzug).toMatchObject({ status: "vorgeschlagen", betrag: 115 });
     const an = gesendet.mock.calls.map((c) => c[0]).filter((n) => n.typ === "fuhrpark_lohnabzug").map((n) => n.an).sort();
