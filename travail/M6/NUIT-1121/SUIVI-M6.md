@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 18:30 (Berlin). 416 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 18:31 (Berlin). 416 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -192,7 +192,7 @@ Mis à jour : 21/11 18:30 (Berlin). 416 sujets. Page : https://claude.ai/artifac
 | 106 | dispoteam : envoi et réaction du canal Disposition↔Disposition attendent la cloche (v4ef E) | noté | RENDU F3 : m8/nuit-dispoteam-glocke-hintergrund-1121 @8da813a193 → revue CTRL, train |
 | 112 | T-12 (d avant la nuit) | — | RENDU F3 : m8/nuit-t12-handbuch-titel-1121 @7e08abc873 → revue CTRL, train ; RENDU T-12 7e08abc873 (clé assistent:handbuch_deutsch_titel_1121 AUS) → revue CTRL |
 | 114 | vws-zeile-2 (d avant la nuit) | — | RENDU F3 : m8/nuit-vws-zeile-2-1121 @44ebc04d62 → revue CTRL, train ; RENDU 44ebc04d62 (clé lohn:vws_zeile_eingabe_1121 AUS) : OUI M3 POSE (38oj), allumage OUI d'avance (pas de calcul) ; dans v8b |
-| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | RENDU F3 : m8/nuit-r08-anker-1121 @f83e91916d → revue CTRL, train (lot bus n138 ; banc r08 F3 : m8/nuit-r08-anker-1121 @f83e91916d) |
+| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | RENDU F3 : m8/nuit-r08-anker-1121 @f83e91916d → revue CTRL, train (lot bus n138 ; banc r08 F3 : m8/nuit-r08-anker-1121 @f83e91916d) · CONFORME pour l'empilage CTRL 17:3xZ (règle des appelants : 323/324 verts, kollision-gehalten vert seul 8/8) ; étage 4 de v8f4. |
 | 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | REJOUÉ F3 4kls : 83/83 ; OUI M3 à relire ; revue CTRL ; étage de pile |
 | 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | dans la PILE v4, étage e524ae3de1 (pur) |
 | 142 | [lot] fz-zuordnung : l ancienne cloche contraire reste dans la liste (pnp7, 8n4n) | — | CTRL cjsd CONFORME (clé fuhrpark:glocke_gegenteil_zurueck_1121 AUS) ; dans la PILE v5 étage b1002f8ad7 ; allumage G1 : banc PGlite TABLES + morsure CTRL ; rej ; VRAI ROUGE gate-sweep (avec n°160) → F3 fuhrpark, têtes ~12:25Z |
@@ -230,7 +230,7 @@ Mis à jour : 21/11 18:30 (Berlin). 416 sujets. Page : https://claude.ai/artifac
 | 241 | [constat] n°194 qm-freigabe : limite « un retrait double un envoi lent » à vérifier (remède 60 s posé pour fg et n°91 seulement) (xi7s C) | — | RENDU F3 : m8/nuit-qm-freigabe-sperre-1121 @c0b9c5d51b → revue CTRL, train |
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | REJOUÉ F3 4kls : 4/12 → 12/12 ; relecture M3 ; revue CTRL ; train |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
-| 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | RENDU F3 : m8/nuit-sie-texte-n98-1121 @787766da52 → revue CTRL, train |
+| 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | NON M3 (fny2 12:08Z, uzuc 17:27Z : l'app MA tutoie, 29 du / 0 Sie) → EXCEPTION ÉCRITE, retiré de v8f (v8f4 5d283b09e5). Ne part pas. |
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @71e6a5a9a0 (sur 0d7d3389d3) | RENDU F3 : m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 → revue CTRL, train |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
