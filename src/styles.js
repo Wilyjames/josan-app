@@ -349,7 +349,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .wfakt{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;
   border-radius:9px;background:${C.lineSoft};border:1px solid ${C.line};
   font-size:var(--fs-xxs);line-height:1.5;max-width:100%}
-.wfakt .k{color:${C.slate2};font-weight:600}
+.wfakt .k{color:${C.slate2};font-weight:600}html:not([data-theme=dark]) .wfakt :is(.k,.r){color:${C.slate}}/* M8 21.11 : clair : libellé et complément passaient à 2,2:1 sur le jeton ; sombre inchangé */
 /* Chiffres a chasse fixe : deux montants l'un sous l'autre doivent s'aligner,
    sinon on les compare a l'oeil et on se trompe. */
 .wfakt .v{color:var(--tx-muted);font-weight:700;font-variant-numeric:tabular-nums}
