@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 10:47 (Berlin). 301 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 10:52 (Berlin). 301 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -100,18 +100,18 @@ Mis à jour : 21/11 10:47 (Berlin). 301 sujets. Page : https://claude.ai/artifac
 | 99 | css-sombre-team-kopfzahl | m8/nuit-css-sombre-team-kopfzahl-1121 @4f98302204 (arbre 77f92570afa0, omze), base N1 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (c80k, base N1) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
-| 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974 = carte CTRL) ; +5 à 09:51Z |
+| 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 118 | ALLUMER chat:ruecknahme_glocke_1121 (clé du lot n°7) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
 | 119 | ALLUMER datencenter:unterlage_glocke_erledigt_1121 (clé du lot n°50) | arrive AUS avec le train N2 | EN PROD 08:00:54Z (1026 999787267aab = carte CTRL) ; +5 à 08:06Z |
 | 123 | ALLUMER ln:glocken_nach_entscheidung_1121 (clé du lot n°35) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
-| 124 | ALLUMER ma:anforderung_karte_bis_dokument_1121 (clé du lot n°40) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974 = carte CTRL) ; +5 à 09:51Z |
-| 125 | ALLUMER ma:wochenplan_knopf_ehrlich_1121 (clé du lot n°60) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974 = carte CTRL) ; +5 à 09:51Z |
+| 124 | ALLUMER ma:anforderung_karte_bis_dokument_1121 (clé du lot n°40) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
+| 125 | ALLUMER ma:wochenplan_knopf_ehrlich_1121 (clé du lot n°60) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 126 | ALLUMER material:rueckgabe_pruefung_glocke_1121 (clé du lot n°80) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 128 | ALLUMER notifications:ma_ziel_unterkunft_1121 (clé du lot n°44) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
 | 129 | ALLUMER projekte:nachtrag_glocken_1121 (clé du lot n°12) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 130 | ALLUMER statistik:alarm_glocken_raeumen_1121 (clé du lot n°47) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 131 | ALLUMER team:dispofaden_glocke_gelesen_1121 (clé du lot n°36) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
-| 132 | ALLUMER team:pastille_vollstaendig_1121 (clé du lot n°82) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974 = carte CTRL) ; +5 à 09:51Z |
+| 132 | ALLUMER team:pastille_vollstaendig_1121 (clé du lot n°82) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 133 | ALLUMER verwaltung:anforderung_erledigt_1121 (clé du lot n°29) | arrive AUS avec le train N2 | EN PROD 05:34:42Z (banc PGlite fffd933392, CTRL CONFORME) ; +5 vert 05:40Z ; carte 1023 7f8ff03b0d0f |
 | 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 | 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
