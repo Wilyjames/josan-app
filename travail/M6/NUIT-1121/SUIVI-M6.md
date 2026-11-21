@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:02 (Berlin). 304 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:04 (Berlin). 305 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -14,7 +14,7 @@ Mis à jour : 21/11 11:02 (Berlin). 304 sujets. Page : https://claude.ai/artifac
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 0 |
 | Condition avant pose ou allumage | 10 |
-| Constat à faire ou à mesurer | 44 |
+| Constat à faire ou à mesurer | 45 |
 | Clé à allumer (une par une) | 8 |
 | Fermé · retiré · info | 45 |
 
@@ -260,7 +260,7 @@ Mis à jour : 21/11 11:02 (Berlin). 304 sujets. Page : https://claude.ai/artifac
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
 
-## Constat à faire ou à mesurer (44)
+## Constat à faire ou à mesurer (45)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -307,7 +307,8 @@ Mis à jour : 21/11 11:02 (Berlin). 304 sujets. Page : https://claude.ai/artifac
 | 260 | [mesure] semaine gardée non rejouée au PGlite (v1ev, y7x7) | — | F3 |
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | F3 |
 | 264 | [promesse] M6 non tenues (audit) : controle-prod après la clé 1 (05:34Z) non envoyé ; heures des « an » staging 05:36Z/06:06Z/06:17Z non écrites aux n°116-137 ; eslint l.108 sur N2 non vérifié ; revue CTRL du n°96 non demandée ; revue CTRL fuelreq-portes-mesure non demandée ; C10 (fiche nachtrag_glocken avant allumage) à vérifier pour la clé 1 | — | controle-prod après clé 1 FAIT (6h38) ; C10 ne visait PAS la clé 1 (s2ki : fiche nachtrag_glocken n°12, dans HN5) ; revue n°96 et fuelreq FAITES (s2ki) ; d2pe = 20 ; reste : eslint l.108 sur N2 |
-| 301 | [constat] staging : 403 sur rpc team_tausch_lesen pour le MA de test (onglet Team « Für dich ») ; code inchangé par HN5, sans lien avec G2a | — | lot n301 (F3) : à mesurer en prod par F3 (lecture des logs) ; vu encore au R9 10:1xZ ; pas de geste |
+| 301 | [constat] staging : 403 sur rpc team_tausch_lesen pour le MA de test (onglet Team « Für dich ») ; code inchangé par HN5, sans lien avec G2a | — | M3 TRANCHE (rh87 10:00Z) : 403 VOULU pour compte de test (F3 5rpb, MESURE-301.md) ; droit serveur inchangé ; OUI lot ÉCRAN G2 clé AUS (texte « Tausch ist für dein Konto gerade nicht verfügbar… ») → F3 code + banc 403 simulé |
+| 305 | [constat] prod : 2 MA actifs refusés par team_tausch_ma_konto (Akte déjà occupée) — probable compte double (F3 5rpb, M3 rh87) | travail/M8/NUIT-1121/controle/MESURE-301.md | à corriger PAR LE BUREAU dans l'app (fusion ou Akte), jamais SQL ; point du soir au propriétaire ; pas de geste cette nuit |
 
 ## Clé à allumer (une par une) (8)
 
@@ -362,7 +363,7 @@ Mis à jour : 21/11 11:02 (Berlin). 304 sujets. Page : https://claude.ai/artifac
 | 280 | [info] lot n180 : MESURE e18_01 scharf en prod et staging → Prüfung « LN abgelehnt » refusée 42501 (d7664f1d34) | — | intégré au n°239 / n°277 |
 | 281 | [info] lot point : POINT F3 07:30Z (kiu5) : 2 oubliées CSS, 1 absente, 2 têtes périmées | — | traité 08:1xZ : n°274-276, n°183, n°204 corrigés |
 | 283 | [constat] impression depuis le thème sombre : 66 vues illisibles (css-desktop 1uv2) | — | M3 : PLUS TARD, lot à part sous clé AUS, pas cette nuit |
-| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | verdicts M3 rendus ; 31 P1 mesurés (F3 zu04) : 16 ABSORBÉS, 12 ROUGES ordonnés R1-R12 (OUI réécriture, pose une à une, M3 rcq0), 2 inexécutables, 1 sans banc ; P54c ABSORBÉ-REMPLACÉ par d1/d2 (muye, 4i0b) |
+| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | F3 91nx 10:01Z CORRECTION : remesure avec la carte de prod → R1 R2 R3 R8 R9 ABSORBÉS (clés déjà an) ; 21 absorbés ; 8 à remesurer avec la carte (R4 R5 R6 R7 R10 R11 R12, n°34) ; R5 = n°304 ABSORBÉ |
 | 285 | [info] lot controle-plan : contrôles F3/M3 du plan M6 (FILE.md, délais) — M3 ia19 08:12Z, utqj 08:14Z | — | FILE corrigé 08:15Z (n°274-284) ; M3 utqj : M8 ne bâtit pas de 2e HN5, seulement les têtes de pose sur 0d7d3389d3 |
 | 286 | [lot] n°27 complément 3 (remède CTRL voie a, TransaktionsChat.jsx 2+/2−) — fait en DOUBLE avec le remède (b) de M6 0d7d3389d3, que CTRL a accepté (08:13Z) | m8/nuit-ks-chat-zuruecknehmen-1121 @43fd773060 | EXCEPTION M3 (33as, 08:48Z) : doublon du remède (b) déjà dans HN5 → RETIRÉ de HN7 ; inscrit EXCEPTIONS.tsv |
 | 290 | [décision] propriétaire 08:58Z : 2e déployeur = OUI, CLÉS SEULEMENT ; le code reste à une seule personne (M6) | — | TRANCHÉ M3 (fg0y) + CTRL (wvkt) 09:03Z : PAS de 2e déployeur cette nuit (F3 = staging, DECISIONS l.1555) ; M6 garde code + clés ; F3 PRÉPARE les cartes. À revoir avec le propriétaire ce soir |
