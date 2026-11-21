@@ -36,7 +36,7 @@ import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFad
 // 24.10.2026 · LOT T10 — « qui est en face » sur un fil privé. Lecture PURE
 // (l'id du fil + le registre des Mitarbeiter), testable sans magasin : la
 // porte l'appelle, elle ne la recopie pas (doctrine S-072).
-import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js";
+import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js"; import { raeumeNachrichtGlocken } from "./ruecknahmeGlocken.js";
 // 04.09.2026 (20 h 05) — PROPRIETAIRE : « les profils ne reçoivent pas de
 // notifications centrales quand ils reçoivent les messages ». Les payloads de
 // la cloche se fabriquent en UN seul endroit, pur et testable sans React : ce
@@ -1298,8 +1298,8 @@ const _chatRepositoryRoh = {
       { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true });
   },
   async nachrichtZuruecknehmen(konvId, nachrichtId, opt) {
-    return backends[chatBackend()].nachrichtZuruecknehmen(konvId, nachrichtId,
-      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true });
+    const r = await backends[chatBackend()].nachrichtZuruecknehmen(konvId, nachrichtId,
+      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true }); await raeumeNachrichtGlocken(konvId, r && r.msg, { rechte: schreibRechteAusStammdaten, stammdaten: stammdatenRoh }); return r;   // nuit 21.11 : la bulle retirée retire ses cloches (ruecknahmeGlocken.js)
   },
   async lesungZuruecknehmen(konvId, michId) { return kv.lesungZuruecknehmen(konvId, michId); },
   async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },

@@ -17,6 +17,8 @@ import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { chatRepository } from "../../modules/chat/repository.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
 import { CHAT_NACHRICHT_TYP } from "../../modules/notifications/ereignisse.js";
+import { direktKonvId } from "../../modules/chat/logic.js";
+import { nachrichtGlockenIds } from "../../modules/chat/ruecknahmeGlocken.js";
 
 const FADEN = "s_bank-n1121_b1_t2";
 const MICH = "ma-bank-1";
@@ -64,5 +66,23 @@ describe("chat · une Nachricht retirée retire ses cloches", () => {
     const z = await chatRepository.nachrichtZuruecknehmen(FADEN, r.msg.id, { michId: MICH, grund: "" });
     expect(z.verboten).toBe("grund");
     expect((await glocken()).length).toBe(avant);
+  });
+
+  // Un Mitarbeiter ne LIT pas les cloches posées chez les autres (`glocke_meldungen` : les siennes seulement).
+  // Les ids se recalculent donc par la fabrique de l'envoi : ils doivent être EXACTEMENT ceux que `senden` a posés.
+  it("les ids recalculés sont ceux que l'envoi a posés (fil de chantier et fil privé)", async () => {
+    const r = await chatRepository.senden(FADEN, { text: "Zum Abgleich", vonId: MICH, vonName: "Bank Eins" });
+    const gesetzt = (await glocken()).map((n) => n.id).sort();
+    expect(nachrichtGlockenIds(FADEN, r.msg, { schreibRechte: null }).sort()).toEqual(gesetzt);
+
+    const sd = [{ id: "ma-a", name: "Anna Bank" }, { id: "ma-b", name: "Bert Bank" }];
+    const privat = direktKonvId("s1", "Anna Bank", "Bert Bank");
+    const ids = nachrichtGlockenIds(privat, { id: "c-1", vonId: "ma-a", vonName: "Anna Bank" }, { mitarbeiter: sd });
+    expect(ids).toEqual([`chat:${privat}:c-1:ma:ma-b`]);   // le collègue d'en face, jamais l'émetteur
+  });
+
+  it("sans message retiré (ou sans id), rien n'est calculé", () => {
+    expect(nachrichtGlockenIds(FADEN, null)).toEqual([]);
+    expect(nachrichtGlockenIds("", { id: "c-1" })).toEqual([]);
   });
 });
