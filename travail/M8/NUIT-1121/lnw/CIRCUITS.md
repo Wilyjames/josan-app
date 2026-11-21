@@ -12,7 +12,7 @@ Base lue : `5e218490a6` (lot anfrage), puis `3858760959` (lots suivants). Preuve
 | ln | Prüfung : akzeptieren / ablehnen / zurücknehmen / entkoppeln (droits `ln`, mois clos, deux onglets) | état sain ; cloches jamais éteintes après décision → **lot `m8/nuit-lnw-glocken-1121`** @2e9d13e3ec, clé `ln:glocken_nach_entscheidung_1121` (AUS), « als erhalten » couvert ; portes de box : confirment une période, rien à retirer |
 | ln | Unterschrift (zur Unterschrift, Fehlende Unterschrift anfordern, retour signé) | vérifié sain (lecture ; rappels et retrait côté serveur, E6) |
 | ln | « Erledigen » de la bande sur `ln_korrektur_angefordert` | non corrigé (connu depuis rev-ln-1111 : table `ENTSCHEIDUNG_REITER` de lib, câblage App.jsx) |
-| anforderungen | Anforderung Dispo → « Für dich » → réponse → panneau Dispo | lu ; texte « Checkliste : mindestens ein Punkt » (espace avant le deux-points) → lot texte à venir |
+| anforderungen | Anforderung Dispo → « Für dich » → réponse → panneau Dispo | lu ; texte « Checkliste : mindestens ein Punkt » (espace avant le deux-points) → **lot `m8/nuit-anforderungen-text-1121` @aa3f44388f** ; reste du circuit lu sain |
 | bautagebuch | Saisie du Sakra (hors ligne, rejeu, refus) → Einsatzleitung → Freigabe client | **défaut prouvé → lot `m8/nuit-bautagebuch-entwurf-1121` @e1605ad49d** (clé `bautagebuch:abgelehnt_entwurf_1121` AUS) ; reste du circuit lu sain |
 | ma-einreichen | Feuille « Anträge & Belege » → formulaires → Disposition | lu (Krank/Urlaub : constat seulement, M3) |
 | dokumentation | LN-Buch (demandes, Klärungen, Quoten) | touché par le lot anfrage (demande servie dite « ohne Antwort ») |
