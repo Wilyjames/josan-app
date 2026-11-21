@@ -23,7 +23,7 @@ beforeAll(async () => {
   vi.stubGlobal("localStorage", { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; } });
   vi.stubGlobal("window", { storage: {
     async get(key) { return werte.has(key) ? { value: JSON.stringify(werte.get(key)), version: versionen.get(key), updated_at: "2026-11-21T00:00:00Z" } : null; },
-    async set(key, value, erwartung) { const v = (versionen.get(key) || 0) + 1; werte.set(key, JSON.parse(value)); versionen.set(key, v); return { version: v }; },
+    async set(key, value) { const v = (versionen.get(key) || 0) + 1; werte.set(key, JSON.parse(value)); versionen.set(key, v); return { version: v }; },
     alsTeilGelesen(key) { gefragt.push(key); return false; },
   } });
   for (const m of ["warn", "log", "info"]) vi.spyOn(console, m).mockImplementation(() => {});
