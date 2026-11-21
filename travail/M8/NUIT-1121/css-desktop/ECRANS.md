@@ -1,6 +1,6 @@
 # ECRANS — M8.css-desktop, nuit 1121 (1280 × 800, clair + sombre)
 
-État au 2026-11-21T03:39:21Z (relève 2 ; relève 1 arrêtée à 02:14:30Z). Méthode : vite local (`?dev=dispo`, `?dev=ma`, données de démonstration, jamais staging ni prod), sonde `outils/balayage.mjs` (largeur de défilement, contrôle hors de sa carte / de l'écran, contraste WCAG du texte, texte coupé, chevauchement), en 1er niveau (67 vues + onglets), en profondeur (`--tief` : panneaux `<details>`, chaque bouton du contenu, fenêtres) et par profil ; chaque constat vérifié en capture. Thème sombre posé comme l'app (`data-theme=dark`).
+État au 2026-11-21T04:41:03Z (relève 2 ; relève 1 arrêtée à 02:14:30Z). Méthode : vite local (`?dev=dispo`, `?dev=ma`, données de démonstration, jamais staging ni prod), sonde `outils/balayage.mjs` (largeur de défilement, contrôle hors de sa carte / de l'écran, contraste WCAG du texte, texte coupé, chevauchement), en 1er niveau (67 vues + onglets), en profondeur (`--tief` : panneaux `<details>`, chaque bouton du contenu, fenêtres) et par profil ; chaque constat vérifié en capture. Thème sombre posé comme l'app (`data-theme=dark`).
 
 Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vue, aucun profil, aucun thème. Aucun contrôle hors de sa carte. Les défauts trouvés sont des contrastes et deux boutons mal habillés.
 
@@ -24,6 +24,7 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | css-d-assistent-fragen (relève 2) | Assistenz › Josan-Assistent (2 thèmes) | bouton flottant « J » sur 25 px du bouton « Fragen » | m8/nuit-css-d-assistent-fragen-1121 (9415a4ae5f) | 3858760959 |
 | css-d-plan-kopie (relève 2) | Wochenplan › Kasten › « Tag duplizieren », « Übertragen » | sombre 2,43–2,76:1 ; « gelöscht » 2,36:1 en clair | m8/nuit-css-d-plan-kopie-1121 (2ddc397dee) | 05272f5564 (kunden-regeln) |
 | css-d-plan-assistent (relève 2) | Wochenplan › Kasten › « 🧠 Assistent » (clair) | libellés et compléments des faits 2,20:1 | m8/nuit-css-d-plan-assistent-1121 (70a4775d98) | 2ddc397dee (plan-kopie) |
+| css-d-ma-angeheftet (relève 2) | app Mitarbeiter › Team › Sakra-Kanal (sombre) | barre « Angeheftet » 1,93:1 | m8/nuit-css-d-ma-angeheftet-1121 (6436389171) | 8986bb8c7f (N1) |
 
 ## Écrans
 | écran (vue) | profil | clair | sombre | état |
@@ -54,6 +55,10 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | Cloche de la Disposition | Administrator | défaut | sain | lot glocke-schliessen |
 | Assistenz › Josan-Assistent (barre de saisie) | tous | défaut | défaut | lot assistent-fragen |
 | App Mitarbeiter à 1280, états profonds (outils/ma-tief.mjs : chaque bouton de chaque onglet, 64 mesures par thème, monde par défaut) | Mitarbeiter | constats marginaux | 1 constat | voir constats 7 à 9 ; rien de neuf à corriger en desktop |
+| RELÈVE 2 — profondeur, toutes les vues | Teamleiter (35 vues), Geschäftsführung (66 vues, 923 mesures) | sain | sain | recoupements seulement (plan-ist-gold, kraftstoff-datum, lohn-kontrast, Feiertage → DEMANDE M3) |
+| App Mitarbeiter, états profonds, monde palette (87 + 78 mesures) | Mitarbeiter | constats connus | défaut | lot ma-angeheftet ; titres et légende de document (styles.js l. 8792, 8833) déjà pris par css-sombre-lnw-dokument (css-mobile) |
+| Recherche globale (« Suche in der ganzen App », résultats) ; Tutorial (« Diese Seite erklären ») | Administrator | sain | sain | sain |
+| RELÈVE 2 — profondeur 60 boutons par vue (ordre du propriétaire, ~04:35Z : « balayer en profondeur le profil Administrator ») | Administrator (67 vues) | en cours | en cours | balayage lancé ; résultats : outils + admin60 (voir POINT-ARRET.md) |
 
 ## Constats non corrigés
 1. LNW, clair : pastille « Quelle » (.wchip nue) 4,40:1 — marginal ; la .wchip nue n'est sous 4,5:1 que là et dans le Lohn-Monat (3,88:1, autre couple de couleurs) : pas un défaut général.
@@ -70,7 +75,12 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 12. (relève 2) Règles `color:${C.slate2}` mesurées dans leur état : .vlf-zeit, .td-cal-wd, .antrag-tl-schritt, .lnp-nr SAINES (recouvertes plus bas) ; .nc-close, .nc-gruppe-pf, .lnwb-leer, .lnwb-grund, .wfakt .k/.r CORRIGÉES (lots) ; le « › » décoratif entre deux étapes d'un Antrag (.antrag-tl-schritt::before) reste pâle (séparateur, pas un texte) ; .lg-foot non rendu dans le monde local.
 13. (relève 2) Fausses alertes écartées en vrai clic : liste JosanWahl « Alle Vorlagen » du Postfach, sommaire « Baustellen ▾ » du Wochenplan (feuille flottante), émoji / trombone posés dans le champ du chat de la MA-App, cloche ouverte au-dessus du contenu.
 
-## Pas encore lu
+## Pas encore lu (relève 2)
+- Profondeur des profils Qualitätsmanagement, Statistiker, Fahrgemeinschaft : balayage arrêté pour laisser la machine au profil Administrator (leurs vues sont un sous-ensemble des siennes ; 1er niveau sain en relève 1).
+- Vues d'impression (@media print).
+- 3e niveau hors Wochenplan : les fenêtres ouvertes DEPUIS une fenêtre (le Kasten du Wochenplan a donné 3 lots à ce niveau ; à refaire pour Bestätigung, Leistungsnachweis-Dossier, Unterkunft, Fuhrpark).
+
+## Pas encore lu (relève 1, pour mémoire — traité ci-dessus)
 - Profondeur (boutons, fenêtres) pour les profils autres qu'Administrator.
 - Fenêtres derrière les boutons que la sonde évite (löschen, senden, freigeben, export, PDF, hochladen…), tutoriel, résultats de recherche, vues d'impression.
 - États profonds de la MA-App à 1280 (feuilles, Antrag, signature).
