@@ -508,7 +508,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             const neu = { ...jetzt, [pk]: { ...ohneSt, ...(st ? { st } : {}), von: nv, bis: nb } };
             istRef.current = neu;
             if (el) el.value = wert;
-            setIst && istEntscheidGlockeNach(setIst(neu, typeof frei === "string" ? { grund: frei } : undefined), notificationsRepository, pk, neu[pk]);   // 27.10.2026 : la phrase du mois clos part avec l'heure
+            const istZusage = setIst && setIst(neu, typeof frei === "string" ? { grund: frei } : undefined); istEntscheidGlockeNach(setIst ? istZusage : false, notificationsRepository, pk, neu[pk]);   // 27.10.2026 : la phrase du mois clos part avec l'heure
           };
           // ============================================================
           //  05.09.2026 · S05 — L'APPEL DU MATIN : 🔴 SANS UN MOT.

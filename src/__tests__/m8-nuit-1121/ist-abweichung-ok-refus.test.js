@@ -90,7 +90,7 @@ describe("NUIT 21.11 · n°227a — la décision du Cockpit / de la Präsenz-Kon
     expect(app).toContain('istEntscheidGlockeNach(setIst(p=>({...(p||{}),[id]:{...r,st:"ok"}})),notificationsRepository,id,{st:"ok"})');
     expect(app).toContain('istEntscheidGlockeNach(setIst(p=>({...(p||{}),[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}})),notificationsRepository,id,{st:"abgelehnt"})');
     const pk = fs.readFileSync("src/modules/durchfuehrung/components/PraesenzKontrolle.jsx", "utf8");
-    expect(pk).toContain('istEntscheidGlockeNach(setIst(neu, typeof frei === "string" ? { grund: frei } : undefined), notificationsRepository, pk, neu[pk])');
+    expect(pk).toContain('const istZusage = setIst && setIst(neu, typeof frei === "string" ? { grund: frei } : undefined); istEntscheidGlockeNach(setIst ? istZusage : false, notificationsRepository, pk, neu[pk]);');
     expect(fs.readFileSync("src/modules/zeitbefund/repository.js", "utf8")).not.toContain("istEntscheidGlocke");
   });
 });
