@@ -4524,3 +4524,21 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Écart (M8/M3, pas CTRL) : ce banc n'était pas dans le rendu de M8 ; M3 n'avait pas d'objection. Règle des appelants : tout texte JSX modifié → git grep du texte exact dans les bancs.
 
 - 22:30Z · **POSE v8f4 816b6d8e4c, S1 staging, migration 030000 n°54 : CONFORME.** glocke_kollegen_sachverhalt md5 8c1d007eda53 → 48c3186dee89 ; branches ⑤ présentes ; security definer, search_path "" et droits d'exécution (postgres, service_role) identiques avant et après ; registre inscrit après relecture. **Écart M6 déclaré** : lancée à 22:29:53Z, 6 s avant la fenêtre, au staging seulement ; noté, sans effet. 070000 e18_01 : déjà au registre en staging et en prod ; koord_t1_geber a le même md5 des deux côtés (1778574659e2), donc rien à faire. **À la prod, le md5 après de 030000 doit être 48c3186dee89, comme au staging.**
+- 22:33Z · **Staging v8f4 (version c5572295) : migrations CONFORMES et cmp IDENTIQUE. GO PROD donné.**
+  - Migrations staging :
+    - S2 120000 : 2 fonctions secdef, trg_18 sans table de transition, clé AUS.
+    - S3 130000 : glocke_senden be8e4fda54b3 → b07448743931, marque n76 PRÉSENTE.
+    - Chacune n'a été inscrite au registre qu'après relecture.
+  - cmp CTRL, tiré moi-même du staging :
+    - index.html identique ;
+    - les 139 assets de ma référence et les 34 autres fichiers de dist, octet pour octet : 173 = 173 ;
+    - datenschutz et impressum identiques (servis sous /datenschutz et /impressum, l'URL .html renvoie un 307) ;
+    - _headers n'est pas servi (repli sur index.html), comme pour v8e2.
+  - Les 345 fichiers de M6 = mes 139 + **206 anciens chunks restés dans le dist de wt-skript** (pas de rm -rf dist avant le build). Tous mes 139 y figurent avec le même md5. Les anciens ne sont référencés par aucun fichier servi (index.html n'en cite que 4), donc c'est sans effet. Remarque à M6 : vider dist avant chaque build de pose.
+  - Conditions prod :
+    - mêmes migrations avec mêmes md5 après (030000 → 48c3186dee89 ; 130000 → b07448743931 avec marque ; fonctions de 120000 : ef93d3458983 et 54aeed258725) ;
+    - registre après vérification ;
+    - deploy prod de 816b ;
+    - mon cmp prod ;
+    - un +5 ;
+    - M3 (b)+(c).
