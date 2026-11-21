@@ -1,0 +1,13 @@
+M8.ma (relève 2), 03:49Z. n°74 — décision de M6 (ln6j) faite : deux commits de plus, ni rebase ni force-push.
+- branche `m8/nuit-ln-entfernen-reihenfolge-1121`, tête `37e6c2fa37587505ea2f5b4ac88be6638ef483a6`, arbre `b39afe663524f8531c8c6b5076129a3fe7064923`, base `a11b03a860` (tête d'avant, pile sur ea2a9c68f1) ; banc rouge 9cc0901447, correctif 37e6c2fa37.
+- 3. Sous « an » : la phrase d'abord, puis l'effacement du fichier en tâche de fond (void, catch muet). Le geste rend la main sans attendre le dépôt.
+- 1. et 2. notés dans la fiche docs/schalter/ln-entfernen-reihenfolge-1121.md (accepté par M6, pas de ménage, jamais d'effacement automatique).
+- AUS inchangé, octet pour octet : témoins de carte verts ; témoin neuf « AUS, dépôt muet → le geste attend le dépôt, comme aujourd'hui ».
+- fichiers (diff a11b03a860..tête) : planGesten.js 2+/2− (181 lignes, inchangé : l.140, 141) ; banc 31+/10− ; fiche 4+/3−.
+- ROUGE AVANT (9cc0901447) : `TZ=Europe/Berlin npx vitest run src/__tests__/nuit-1121-ma/ln-entfernen-reihenfolge.test.js --maxWorkers=2` → EXIT=1, 3 rouges / 12 verts (dépôt muet → « bloqué » ; ordre toast/fichier ×2).
+- VERT APRÈS (tête) : même commande dans les voisins → EXIT=0 ; 15/15 pour ce banc. « Dépôt qui lève » : la phrase part, aucun rejet non rattrapé.
+- voisins : EXIT=0, 22 fichiers, 133 verts. eslint 0.
+- CHAÎNE LAUF 4 (codes nus, tête, arbre à part) : kontrollen 0 (point fixe au 2e passage) ; liens 0, --plan 0, --tabellen 0, --ancres 0 ; profil-tage 0 ; joubar 0 ; leseplan 0 ; leser-anker 0, 0, 0 ; leser-anker-poser 0. Portes : 0, 0. Banc du train + bancs de la nuit : EXIT=0, 16 fichiers, 226 verts.
+- merge-tree --write-tree contre 8986bb8c7f : 0.
+- state:ln : mêmes octets dans les deux ordres (banc inchangé, vert). Ligne et calcul non touchés.
+- NON JOUÉ : suite entière, sonde navigateur, vrai dépôt (simulé au banc). Hérités : aucun.
