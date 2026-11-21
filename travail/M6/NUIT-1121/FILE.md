@@ -11,7 +11,7 @@
 | 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @871521c8b1 (arbre 910d4bc62f2f) | app (chat), clé chat:ruecknahme_glocke_1121 AUS | clé posée (wu60), témoin + kontrollen 18/18 ; train N2 ; R9 au staging |
 | 8 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | app (texte de cloches) | rendu ; train d'app |
 | 9 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | app (1 ligne, PDF) | rendu ; train d'app |
-| 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 @abcf6c72cf (arbre 77c415c071f5) | app, touche Lohn (maPlanbar) | rendu (ig69) ; revue CTRL + OUI M3 demandés ; SEUL ; clé « ein » |
+| 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 @8d0067923d (arbre 32b50a71aa2b ; sur a4b02be053) | app, touche Lohn (maPlanbar) | revue CTRL g1xm CONFORME (code inchangé depuis abcf6c72cf) ; SEUL après N2 ; clé AUS à la pose ; « ein » = geste séparé (OUI M3 + R9 + carte) |
 | 11 | css-m-treffpunkt | m8/nuit-css-m-treffpunkt-1121 @c9d58db8eb | CSS 1 ligne (maPlanFein.js) | rendu ; train d'app |
 | 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @5185425134 (arbre 7d6ad936db00) | app (projekte/repository.js 2+/2−), clé projekte:nachtrag_glocken_1121 AUS | clé posée (3gjs), témoin AUS + kontrollen 21/21 ; train N2 ; R9 au staging |
 | 13 | css-d-plan-ist-gold (train App.jsx 13+14 ACCEPTÉ CTRL 04lj) | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | app, App.jsx 1+/1− l.11774 (couleur) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
