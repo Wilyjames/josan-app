@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 13:21 (Berlin). 382 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 13:22 (Berlin). 383 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 13:21 (Berlin). 382 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 119 |
+| Fermé · retiré · info | 120 |
 
 ## En prod (118)
 
@@ -207,7 +207,7 @@ Mis à jour : 21/11 13:21 (Berlin). 382 sujets. Page : https://claude.ai/artifac
 | 183 | [question] cloche du Befund vise view « defizit » que le porteur par défaut (verwaltung) ne peut pas ouvrir : droit ou cible ? (projektierung/CIRCUITS) | m8/nuit-befund-glocke-ziel-1121 @1d146ed0ce | RENDU, dans HN6 ; tête 1d146ed0ce (complément banc seul F3, kiu5) |
 | 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | dans la PILE v4, étage 57d80bd40f (pur) ; cmp paie novembre AUS = prod à sa pose (M3) |
 | 186 | [mesure] passages hebdomadaires des bancs à date (23.11, 07.12, 14.12, 21.12) ; 42 bancs du monde de banc non rejoués à l horloge 2027 (fw5p, a772, 7e3q) | — | RENDU F3 : m8/nuit-chromium-uhr-1121 @a61809d6fd → revue CTRL, train |
-| 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | RENDU F3 : m8/nuit-fg-retraits-1121 @a1cb9234f2 → revue CTRL, train |
+| 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | RENDU F3 : m8/nuit-fg-handfahrten-glocken-1121 @abc27ed60d → revue CTRL, train ; D RENDU abc27ed60d (handfahrten-glocken sous handfahrten_ma) ; C RENDU a1cb9234f2 (fg-retraits) |
 | 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | RENDU dbce97cd41 (7 cas, clé kraftstoff:offline_vorbehalt_1121 AUS) ; OUI M3 de POSE (rg48) ; touche TankNachtraeglich.jsx comme n°190 → merge-tree à l'empilage → à empiler ; CTRL CODE CONFORME (g3zb) |
 | 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | m8/nuit-buero-fehlertext-1121 @2aea02ab51 | RENDU (jq6f) ; texte seul, sans clé ; train suivant |
 | 211 | [constat] dates ISO restantes : Lohn-Monat › Feiertage « 2026-01-01 » (Lohn → M3) ; Statistik wirtschaft.js l.140 ; cloches UnterkunftUebersicht l.427/455 (4y83) | — | RENDU F3 : m8/nuit-datum-iso-211-1121 @d02257f346 → revue CTRL, train |
@@ -223,7 +223,7 @@ Mis à jour : 21/11 13:21 (Berlin). 382 sujets. Page : https://claude.ai/artifac
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | RENDU F3 : m8/nuit-sie-texte-n98-1121 @787766da52 → revue CTRL, train |
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | PROD NON (CTRL 12:19Z) : le staging (BsUQu3s-, vendor Dl7oRmOv) ≠ bundle validé pqi4xmG5 (vendor CVNVJgeO) ; build M6 non reproductible ici (npm ci lockfile idem ; 726322 → Vrkq4shf ≠ DEtoqbm8 du matin) ; porte fermée 12:27Z sans pose ; PROPOSÉ : CTRL fait staging + prod depuis son environnement ; M6 fait +5 et cmp |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | PROD NON (CTRL 12:19Z) : le staging (BsUQu3s-, vendor Dl7oRmOv) ≠ bundle validé pqi4xmG5 (vendor CVNVJgeO) ; build M6 non reproductible ici (npm ci lockfile idem ; 726322 → Vrkq4shf ≠ DEtoqbm8 du matin) ; porte fermée 12:27Z sans pose ; PROPOSÉ : CTRL fait staging + prod depuis son environnement ; M6 fait +5 et cmp ; 12:25Z : npm ci (lockfile, .package-lock 092eae26ceb1 = wt-pose du matin), vite build seul : toujours BsUQu3s- (stable ×3) → dérive hors node_modules ; demandé à CTRL : md5 de son arbre, et pose staging/prod depuis SON environnement |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
 | 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | v7r cfd4523eb1 et B4/B5 : À REPRENDRE (CTRL j6mj, gate-sweep 41/41 → 38/41 dès l'étage n°160) — AUCUNE POSE de v7r/B4 ; refonte v8 dès les têtes : vw17 (h7 ⑨), n°160 + n°142 (gate-sweep), n°190 (63a3fff0ad + title M3), CONF2-1(b) (f29), + n°238 et n°189 (OUI M3, CTRL CONFORME), n°97+98 9cb2c1337e en haut ; puis e1 CTRL (gate-sweep 41/41) et suite complète ; nouvelle règle CTRL : tout lot repository passe gate-sweep |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
@@ -336,7 +336,7 @@ Mis à jour : 21/11 13:21 (Berlin). 382 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (119)
+## Fermé · retiré · info (120)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -459,3 +459,4 @@ Mis à jour : 21/11 13:21 (Berlin). 382 sujets. Page : https://claude.ai/artifac
 | 380 | [info] branche du n°188 | m8/nuit-fg-retraits-1121 @a1cb9234f2 | voir n°188 |
 | 381 | [info] branche du n°241 | m8/nuit-qm-freigabe-sperre-1121 @c0b9c5d51b | voir n°241 |
 | 382 | [info] lot de bus « n188 » (messages F3 78qx, rp3r) | voir n°188 | voir n°188 |
+| 383 | [info] branche du n°188 | m8/nuit-fg-handfahrten-glocken-1121 @abc27ed60d | voir n°188 |
