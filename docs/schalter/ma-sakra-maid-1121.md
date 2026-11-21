@@ -22,3 +22,8 @@ update public.app_config set value = value || '{"ma:sakra_maid_1121":"an"}'::jso
 ```sql
 update public.app_config set value = value - 'ma:sakra_maid_1121' where key = 'read_from';
 ```
+
+## Ergänzung 21.11 abends (Bus pvbk / le05 / t3ps) — unter AUS keine Nebenwirkung mehr
+- `ln/logic.js` importiert nicht mehr `lib/sakraMaId.js` (über `data/backendFlag.js` und `lib/lohn.js` war der Regelgraph T40 verschmutzt, und ein Ringimport schaltete unter AUS `zeit:zf_mineurs`, den maId-Homonym-Fall von zf-mineurs-raender und die Glocke « Krank zurück » ab). Der maId-Richter für `ln/logic.js` ist `lib/sakraMaIdRein.js` (nur `format.js`); der Schalter wird in `ln/hooks.js` (`useMaLnOffen`) gelesen, `ln/logic.js` bekommt eine maId nur bei « an ».
+- `MaPlan.jsx`, « Gesten des Tages »: der Zeilenkopf behält seinen alten Text (`gleicherName(sak.name,name)`), der maId-Richter steht im Körper.
+- **Eingeschränkt:** `App.jsx` wird NICHT mehr berührt. Der Zähler « LN fehlt » in App (MaGrosseWarnung, MA-Portal) bleibt auch bei « an » beim NAMEN — `src/__tests__/audit-perf-20261104/zahlfeld-reste.test.js` friert beide Aufrufe ein. Plan- und LN-Bildschirme richten bei « an » nach maId; der Zähler kann bei Homonymen einen Kasten mehr zählen. Entscheidung M3.

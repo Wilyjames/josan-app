@@ -77,7 +77,7 @@ describe("NUIT 21.11 · n°148 — deux homonymes = deux personnes (clé an)", (
     const f = lnOffenFuerMa({ data: w, name: NAME, maId: "m1", heute: HEUTE })[0];
     expect(lnZiel(w.weeks, f, NAME, "m1")).toEqual({ wi: 0, block: 0, tag: 0 });
   });
-  it("les écrans passent par le juge maId : MaPlan (4 : sakraHeute, « Du bist Sakra », gestes du jour, darfLn), Plan (3) + l'équipe du Sakra dans les deux, et App passe maId au compteur « LN fehlt »", () => {
+  it("les écrans passent par le juge maId : MaPlan (4 : sakraHeute, « Du bist Sakra », gestes du jour, darfLn), Plan (3) + l'équipe du Sakra dans les deux, — App.jsx N'EST PAS touché (complément : zahlfeld-reste fige ses deux appels useMaLnOffen)", () => {
     const ma = lies("src/modules/ma/MaPlan.jsx"), pl = lies("src/modules/maDesign2/plan/Plan.jsx"), app = lies("src/legacy/App.jsx");
     expect((ma.match(/sakraBinIch\(sak,/g) || []).length).toBe(4);
     expect((pl.match(/sakraBinIch\(sak,/g) || []).length).toBe(3);   // lnZeile, « Sakra: <Name> », binSakra
@@ -87,9 +87,10 @@ describe("NUIT 21.11 · n°148 — deux homonymes = deux personnes (clé an)", (
     expect((ma.match(/gleicherName\(sak\.name,\s*name\)/g) || []).length).toBe(1);
     expect(ma).toContain('{isToday&&sak&&gleicherName(sak.name,name)&&!abwT&&bst.st!=="abgelehnt"&&(()=>{ if(!sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id))return null;');
     expect(pl).not.toMatch(/gleicherName\(sak\.name,\s*name\)/);
-    // MaGrosseWarnung reçoit `me` en prop ; MA déclare `me` plus bas (l.19580) : il lit l'identité de ses props (jamais sous vue empruntée).
-    expect((app.match(/useMaLnOffen\(\{data,name,antraege,maId:me&&me\.id\}\)/g) || []).length).toBe(1);
-    expect(app.includes('useMaLnOffen({data,name,antraege,maId:(!viewAs&&(maId||(konto&&konto.mitarbeiter_id)))||""})')).toBe(true);
+    // Complément (pvbk) : le compteur « LN fehlt » d'App (MaGrosseWarnung, portail MA) reste AU NOM, même clé « an » — le banc
+    // src/__tests__/audit-perf-20261104/zahlfeld-reste.test.js fige ces deux appels, et les bancs ne se touchent pas. Écart déclaré à M3.
+    expect(app).toContain("const lnFehlt=useMaLnOffen({data,name,antraege})||[];");
+    expect(app).toContain("const maLnOffen=useMaLnOffen({data,name,antraege});");
   });
 });
 
