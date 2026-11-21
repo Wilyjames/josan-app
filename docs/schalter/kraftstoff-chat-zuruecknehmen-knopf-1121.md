@@ -34,3 +34,15 @@ Zurück : `update public.app_config set value = value - 'kraftstoff:chat_zurueck
 ## Bank
 
 `src/__tests__/m8-nuit-1121/ks-chat-zuruecknehmen-knopf.test.jsx` (17) : ① AUS = heute (Byte für Byte) ; ② AN : Knopf, Anzeige, roter Punkt ; ③ Geste (Grund Pflicht, Tor, Ablehnung wörtlich) ; ④ Glocke im Hintergrund (stumme Tür, werfende Tür).
+
+## Complément du 21.11 (ordre de M6 4rfb) — la porte relit
+
+Sous cette même clé, `kraftstoffRepository.chatZuruecknehmen` relit le serveur après son écriture (lecture de l'hôte,
+pas `sGet` : le poste se ressert sa propre saisie tant qu'elle attend en file). La marque `zurueckgenommen` n'y est
+pas → la porte lève « Zurücknehmen wurde nicht gespeichert – die Nachricht steht weiter im Faden », n'écrit rien au
+Verlauf et ne retire aucune cloche. Cas visé : le Mitarbeiter, dont la part « chats » de `state:fuelreq` est en ajout
+seul au serveur (20261027035900, 20261027040100). « Déjà retiré » se vérifie de la même façon. Relecture tombée
+(hors ligne, réseau), démo, poste seul : la porte d'avant. Clé AUS : la porte n'a aucun appelant à l'écran et son
+code est celui du 13.11. Banc : `src/__tests__/m8-nuit-1121/ks-chat-zuruecknehmen-relit-pglite.test.js` (PGlite,
+toutes les migrations). Limite : la saisie refusée du Mitarbeiter reste dans la file d'attente de son poste (elle
+repart au démarrage et retombe) ; le remède est au serveur (droit de marquer son message), lot séparé.

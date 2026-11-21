@@ -11,8 +11,7 @@
 //  Idempotent : un message déjà retiré est rendu tel quel. La PORTE vit dans `kv.chatZuruecknehmen`
 //  (repository.js : le Gate Sweep lit son corps) ; ce fichier porte l'interrupteur et la règle partagée écran/porte.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
-import { DEMO, istTeamModus } from "../../lib/storage.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { DEMO, istTeamModus } from "../../lib/storage.js";   // NUIT 21.11 : la relecture de la porte (fin de fichier) — aucune ligne ne bouge
 import { BEARBEITEN_FENSTER_MIN } from "../chat/logic.js";
 
 export const CHAT_ZURUECKNEHMEN_SCHALTER = "kraftstoff:chat_zuruecknehmen";
