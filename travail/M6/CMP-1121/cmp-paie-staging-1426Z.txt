@@ -18,3 +18,7 @@ après 910f842c21 : lignes 14 (Baustelle 12, Büro 2) · md5 176708c83b7d8edfbb1
 VERDICT : IDENTIQUE
 rc=0
 LECTURE M6 : étape 1 PASS (IDENTIQUE, code 0). Étape 2 : AUCUN DIFFÉRENT avec deux clés lohn (nz_ohne_pause_1117 AN d'un côté ; grundlohn_je_satz AUS d'un côté). Les cartes sont bien lues (après +1/−0, puis +0/−1), mais le md5 ne bouge pas. Soit ces clés ne touchent pas les 14 lignes de novembre au staging, soit le calcul ne voit pas la carte. Règle M3 wmwx : sans DIFFÉRENT, aucun IDENTIQUE ne vaut OUI → G3 BLOQUÉ. Je n'essaie pas d'autres clés au hasard : F3 (lohn) nomme une clé qui change à coup sûr le calcul de novembre au staging, puis CTRL la valide.
+
+## 3. témoin minijob (14:31:39Z → 14:32:47Z), proposition CTRL (1)
+--apres-aus lohn:minijob_baustelle_mindest : carte après +0/−1 ; avant = après = 14 lignes, md5 176708c8… ; VERDICT IDENTIQUE, rc 0.
+LECTURE : les données de novembre au staging ne déclenchent pas ces clés (CTRL et M3). DÉCISION M3 (od9w) : témoin PAR SHA — F3/lohn crée m8/cmp-temoin-1121 (910f842c21 + 1 calcul changé, jamais posé) ; M6 au staging : avant 910f842c21, après temoin → DIFFÉRENT attendu (grundlohn +, brutto +).
