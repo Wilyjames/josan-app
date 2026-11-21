@@ -1,11 +1,11 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:42 (Berlin). 328 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:43 (Berlin). 328 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 116 |
-| Décidé · lot à faire | 56 |
+| Décidé · lot à faire | 57 |
 | Rendu · prochain train | 17 |
 | Trains en tests (HN6+7 · pile des seuls) | 11 |
 | Train styles.js | 2 |
@@ -14,7 +14,7 @@ Mis à jour : 21/11 11:42 (Berlin). 328 sujets. Page : https://claude.ai/artifac
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 0 |
 | Condition avant pose ou allumage | 9 |
-| Constat à faire ou à mesurer | 9 |
+| Constat à faire ou à mesurer | 8 |
 | Clé à allumer (une par une) | 4 |
 | Fermé · retiré · info | 66 |
 
@@ -139,7 +139,7 @@ Mis à jour : 21/11 11:42 (Berlin). 328 sujets. Page : https://claude.ai/artifac
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (56)
+## Décidé · lot à faire (57)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -167,6 +167,7 @@ Mis à jour : 21/11 11:42 (Berlin). 328 sujets. Page : https://claude.ai/artifac
 | 155 | [constat] Einsatz-Freigabe reprise : l ancienne cloche « genehmigt » reste à côté de « wird erneut geprüft » (personal/CIRCUITS) | — | CONSTAT ASM t0v0 : VIVANT et symétrique — einsatzFreigabeZurueckziehen (verwaltung/repository.js:2396-2446) ne retire jamais einsatzfreigabe-ma:<antragId> (l.2361) → LOT retrait sous clé AUS neuve → F3 |
 | 156 | [constat] LN : « Erledigen » sur ln_korrektur_angefordert non câblé ; détail Krank en ISO (M3) ; postfachEingangNotif nomme la Baustelle par semaine/index (lnw/CIRCUITS) | — | (b) M3 07fy : MaC2Antrag.jsx:78 écrit « Krank <ISO> – <ISO> » → OUI M3 lot date DE à la création + affichage des anciennes (clé AUS si l'affichage change) → F3 personal ; (c) → personal ; (a) sans lot |
 | 159 | [constat] uk-glocke-ziel-ma : le Mitarbeiter arrive sur le Profil sans défilement jusqu à « MEINE UNTERKUNFT » (projektierung/CIRCUITS) | — | CONSTAT suite-D : VIVANT — cloche Unterkunft ouvre le Profil en haut, pas à « MEINE UNTERKUNFT » → LOT anker dans ziel + scrollIntoView sous notifications:ma_ziel_unterkunft_1121 existante → F3 |
+| 161 | [constat] Kraftstoff Leitstand 390 px : « Verlauf (1) ▾ » cible 24 px ; infobulle de la puce illisible au doigt (j0oa) | — | CONSTAT Projektierung 10:43Z : VIVANT sans effet aujourd'hui (0 compte hors Stammdaten) — explication de la puce seulement en title (LeitstandBelege.jsx:571) → LOT CSS @media(hover:none) ::after attr(title), sans clé, banc 390 tactile avec cas fabriqué → F3 (prio basse) |
 | 164 | [constat] hérité : hotfix-1113-register-v5-rendu-browser tourne 2 h, code 124, --exclude n a pas pris (ibwv, 8c71, ip8l) | — | CONSTAT ASM 09:56Z : --exclude ne prend pas (projects vitest remplacent l'exclude) + execFileSync bloque 8×28 min → LOT 1 ligne vite.config.js:35 BANK_AUSSCHLUSS, banc pilote joué à part → F3 |
 | 168 | [condition] avant d allumer bestaetigung:plan_tor_1121 : dire au propriétaire le prix (cas mêlés = ancienne clé) et la fenêtre « copie KV en retard » (kb1r, qeuw) | — | DÉCIDÉ 14A : allumer après OUI M3 et conditions cupy |
 | 174 | [question] au propriétaire : les agents peuvent-ils faire des écritures d essai au staging ? (5egx, zjb0) | — | F3 refuse sans ordre direct du propriétaire, pas de compte de test (xsiq) ; R9 M6 bloqué (login = UPDATE auth.users, interdit) → voie A ; 12B : compte de test par variables d'environnement, à fournir par le propriétaire |
@@ -307,13 +308,12 @@ Mis à jour : 21/11 11:42 (Berlin). 328 sujets. Page : https://claude.ai/artifac
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
 | 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | M3 ve2q : erinnern_glocke + qualifiziert_glocke : cmp paie NON exigé (n'écrivent ni Ist, ni Zeitbefund, ni Bestätigung, ni Lohn), OUI carte d'avance une par une après R9 ; G4a prod en attente de l'accord propriétaire (garde-fou) ; GO CTRL G4a valable tant que prod = 1041 39aa201fdfd9 |
 
-## Constat à faire ou à mesurer (9)
+## Constat à faire ou à mesurer (8)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 66 | storage miroir — MESURÉ @665fdf929d (2brv, 41/41) : 13 refus nommés sains ; 6 chutes silencieuses (fuelreq, sonstige_antraege, porte par entrée) ; pas de file fantôme sur un poste MA connecté | (ii) mesure des 3 portes fuelreq sur écran périmé → relève Fuhrpark ; (iii) carte large plus tard | → Projektierung 10:4xZ (libre après n°261) : mesure en lecture seule + lot minimal |
 | 88 | KV seul : sendeAlle garde gelesen sur une entrée remplacée (ofwp constat 2) | noté, hors prod | → Projektierung 10:4xZ (libre après n°261) : mesure en lecture seule + lot minimal |
-| 161 | [constat] Kraftstoff Leitstand 390 px : « Verlauf (1) ▾ » cible 24 px ; infobulle de la puce illisible au doigt (j0oa) | — | → Projektierung 10:4xZ (libre après n°261) : mesure en lecture seule + lot minimal |
 | 200 | [mesure] n°96 défaut (1) : projection v1 state:conf non écrite — qui lit encore state:conf ? (4w5b) | m8/nuit-conf-v1-mesure-1121 @cd8e197846 | pile des seuls avec la tête Kollision/CONF2-1, PAS en HN7 (F3 eit5 ; confirmé M6 08:1xZ) |
 | 244 | [constat] clés neuves (n°192, zeitbefund, lohnabrechnung, checkin) ne ramassent pas les cloches posées avant l'allumage (jma5, yr6k, 40aq, hcqr) | — | dit dans chaque carte d'allumage |
 | 258 | [mesure] schaden-md5 (prod et staging, lecture seule) avant la pose n°5/n°178 (7cm0) | — | M6 avant n°5 |
