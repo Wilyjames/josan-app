@@ -2084,7 +2084,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* — Feedback d'interaction (survol/pression) — */
 .btn-ghost{transition:border-color .13s,color .13s,transform .13s}
 .btn-dark:active{transform:translateY(0);box-shadow:var(--sh)}
-.fsearch-fbtn:not(.on):hover{border-color:${C.slate2};color:${C.ink}}
+.fsearch-fbtn:not(.on):hover{border-color:${C.slate2};color:var(--tinte)} /* M8 21.11 : jeton — en sombre l encre noire fixe tombait sur le fond nuit au survol (1,1:1) ; clair identique */
 .msgs-item:not(.on):hover{background:${C.lineSoft}}
 .chip-pick{transition:border-color .12s,background .12s,color .12s}
 .k2-chk:not(.on):hover{border-color:${C.slate2}}
@@ -3218,7 +3218,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .td-cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
 .td-cal-wd{text-align:center;font-size:var(--fs-xxs);font-weight:800;letter-spacing:.4px;color:${C.slate2};padding:6px 0;background:${C.shell};text-transform:uppercase}
 .td-cal-d{position:relative;min-height:52px;border:1px solid ${C.lineSoft};background:#fff;cursor:pointer;padding:4px 5px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.td-cal-d:hover{background:${C.shell}}
+.td-cal-d:hover{background:${C.lineSoft}} /* M8 21.11 : le fond nuit du survol rendait le chiffre du jour illisible en clair (1,9:1) ; sombre réglé l. 3275 */
 .td-cal-d.aus{background:#FAFAF8;color:var(--tx-muted)}
 /* 12.10.2026 · LAUF 4, phase D · LE JOUR HORS DU MOIS : C ETAIT L OPACITE,
    PAS LA TEINTE. M3 relevait 2,52, et c est le contraste de la teinte SEULE ;
