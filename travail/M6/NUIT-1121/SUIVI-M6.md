@@ -1,12 +1,12 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 18:14 (Berlin). 411 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 18:15 (Berlin). 412 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 132 |
-| Décidé · lot à faire | 18 |
-| Rendu · prochain train | 55 |
+| Décidé · lot à faire | 17 |
+| Rendu · prochain train | 56 |
 | Trains en tests (pile v8) | 3 |
 | Train styles.js | 2 |
 | Train des bancs | 9 |
@@ -16,7 +16,7 @@ Mis à jour : 21/11 18:14 (Berlin). 411 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 9 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 144 |
+| Fermé · retiré · info | 145 |
 
 ## En prod (132)
 
@@ -155,7 +155,7 @@ Mis à jour : 21/11 18:14 (Berlin). 411 sujets. Page : https://claude.ai/artifac
 | 401 | [clé] G4a : fahrgemeinschaft:vorschlag_glocke_weg_1121 + material:charge_glocke_1121 (accord propriétaire 13:5xZ, GO CTRL ot6h) | — (prod read_from) | EN PROD 13:59:05Z, carte 1041 39aa201fdfd9 → 1043 7367131fb619 ; +5 VERT 14:04Z ; cmp CTRL IDENTIQUE (2af4) |
 | 402 | [clé] qm:erklaerung_glocke_faellt_1121 (accord propriétaire, GO CTRL je2u/2af4) | — (prod read_from) | EN PROD 14:09:07Z → 1044 e98cf09d45f7 ; +5 VERT 14:14:12Z ; cmp IDENTIQUE ; CLOS (CTRL) |
 
-## Décidé · lot à faire (18)
+## Décidé · lot à faire (17)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -165,7 +165,6 @@ Mis à jour : 21/11 18:14 (Berlin). 411 sujets. Page : https://claude.ai/artifac
 | 111 | questions de F3 : cibles tactiles 44 px (maison) ou 48 px (nuit) ? ; toute la Disposition lit state:projekte : voulu ? | — | DÉCIDÉ 1A 44 px ; 2A voulu, on laisse |
 | 113 | smart_konto 409 (d avant la nuit) | — | ABSORBÉ : migration 432560 par 0924781959 (F3 h84u, 76/76 verts) |
 | 115 | teamleiter_lesen (d avant la nuit) | — | ABSORBÉ (fuhrpark 1j58, F3 9hqo). |
-| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | CONF2-2 n°138 aada5936fc : CODE CONFORME CTRL (4wf2), À REPRENDRE : 1 vrai rouge agenten-r08-wochenkopie-und-kasten l.250 (ancre de la ligne wKey remplacée par zellEintrag) → banc corrigé par F3 sur aada, puis e1 CTRL → v8f, puis G3. |
 | 161 | [constat] Kraftstoff Leitstand 390 px : « Verlauf (1) ▾ » cible 24 px ; infobulle de la puce illisible au doigt (j0oa) | — | RENDU css-mobile 7d690fc074 (F3 9hqo) → plan v8f. |
 | 168 | [condition] avant d allumer bestaetigung:plan_tor_1121 : dire au propriétaire le prix (cas mêlés = ancienne clé) et la fenêtre « copie KV en retard » (kb1r, qeuw) | — | DÉCIDÉ 14A : allumer après OUI M3 et conditions cupy |
 | 174 | [question] au propriétaire : les agents peuvent-ils faire des écritures d essai au staging ? (5egx, zjb0) | — | F3 refuse sans ordre direct du propriétaire, pas de compte de test (xsiq) ; R9 M6 bloqué (login = UPDATE auth.users, interdit) → voie A ; 12B : compte de test par variables d'environnement, à fournir par le propriétaire |
@@ -178,7 +177,7 @@ Mis à jour : 21/11 18:14 (Berlin). 411 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (55)
+## Rendu · prochain train (56)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -193,6 +192,7 @@ Mis à jour : 21/11 18:14 (Berlin). 411 sujets. Page : https://claude.ai/artifac
 | 106 | dispoteam : envoi et réaction du canal Disposition↔Disposition attendent la cloche (v4ef E) | noté | RENDU F3 : m8/nuit-dispoteam-glocke-hintergrund-1121 @8da813a193 → revue CTRL, train |
 | 112 | T-12 (d avant la nuit) | — | RENDU F3 : m8/nuit-t12-handbuch-titel-1121 @7e08abc873 → revue CTRL, train ; RENDU T-12 7e08abc873 (clé assistent:handbuch_deutsch_titel_1121 AUS) → revue CTRL |
 | 114 | vws-zeile-2 (d avant la nuit) | — | RENDU F3 : m8/nuit-vws-zeile-2-1121 @44ebc04d62 → revue CTRL, train ; RENDU 44ebc04d62 (clé lohn:vws_zeile_eingabe_1121 AUS) : OUI M3 POSE (38oj), allumage OUI d'avance (pas de calcul) ; dans v8b |
+| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | RENDU F3 : m8/nuit-r08-anker-1121 @f83e91916d → revue CTRL, train (lot bus n138 ; banc r08 F3 : m8/nuit-r08-anker-1121 @f83e91916d) |
 | 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | REJOUÉ F3 4kls : 83/83 ; OUI M3 à relire ; revue CTRL ; étage de pile |
 | 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | dans la PILE v4, étage e524ae3de1 (pur) |
 | 142 | [lot] fz-zuordnung : l ancienne cloche contraire reste dans la liste (pnp7, 8n4n) | — | CTRL cjsd CONFORME (clé fuhrpark:glocke_gegenteil_zurueck_1121 AUS) ; dans la PILE v5 étage b1002f8ad7 ; allumage G1 : banc PGlite TABLES + morsure CTRL ; rej ; VRAI ROUGE gate-sweep (avec n°160) → F3 fuhrpark, têtes ~12:25Z |
@@ -335,7 +335,7 @@ Mis à jour : 21/11 18:14 (Berlin). 411 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (144)
+## Fermé · retiré · info (145)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -483,3 +483,4 @@ Mis à jour : 21/11 18:14 (Berlin). 411 sujets. Page : https://claude.ai/artifac
 | 409 | [info] branche du n°312 | m8/nuit-w3pm-anker-1121 @5a02398a1e | voir n°312 |
 | 410 | [info] branche du n°148 | m6/pile-v8e2-1121 @adf5082f8f | voir n°148 |
 | 411 | [info] branche du n°94 | m8/nuit-brett-version-signiert-1121 @645ae5452d | voir n°94 |
+| 412 | [info] branche du n°138 | m8/nuit-r08-anker-1121 @f83e91916d | voir n°138 |

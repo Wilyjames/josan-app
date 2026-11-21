@@ -165,7 +165,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | read_from | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 
 ## AUDIT 04:35Z (relecture des 258 messages de la nuit) — sujets qui n avaient pas de ligne
-| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | — | CONF2-2 n°138 aada5936fc : CODE CONFORME CTRL (4wf2), À REPRENDRE : 1 vrai rouge agenten-r08-wochenkopie-und-kasten l.250 (ancre de la ligne wKey remplacée par zellEintrag) → banc corrigé par F3 sur aada, puis e1 CTRL → v8f, puis G3. |
+| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | — | RENDU F3 : m8/nuit-r08-anker-1121 @f83e91916d → revue CTRL, train (lot bus n138 ; banc r08 F3 : m8/nuit-r08-anker-1121 @f83e91916d) |
 | 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | — | REJOUÉ F3 4kls : 83/83 ; OUI M3 à relire ; revue CTRL ; étage de pile |
 | 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | — | dans la PILE v4, étage e524ae3de1 (pur) |
 | 141 | [lot] marque « Zuvor bestätigt von X » absente du raster de la semaine (HF8) (8yym, 80l2) | — | — | à vérifier : sans doute = n°16 (OUI propriétaire « ersetzt am », cupy) |
@@ -453,3 +453,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 409 | [info] branche du n°312 | m8/nuit-w3pm-anker-1121 @5a02398a1e | — | voir n°312 |
 | 410 | [info] branche du n°148 | m6/pile-v8e2-1121 @adf5082f8f | — | voir n°148 |
 | 411 | [info] branche du n°94 | m8/nuit-brett-version-signiert-1121 @645ae5452d | — | voir n°94 |
+| 412 | [info] branche du n°138 | m8/nuit-r08-anker-1121 @f83e91916d | — | voir n°138 |
