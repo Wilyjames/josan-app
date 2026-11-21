@@ -3968,3 +3968,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - erreur = étape, classe et code, sans message ; code 3 = NON ;
   - --abzuege donne des comptes et un md5 par sorte, sans montant.
   Les défauts 1 et 2 sont remédiés. Le banc tourne encore (il a dépassé 400 s).
+
+- 14:18Z · **+5 qm VERT** (M6, 14:14:12Z), avec un cmp IDENTIQUE : **qm CLOS.** Prod = 910f842c21 + 1044 e98cf09d45f7.
+- 14:18Z · **R9 planung:ersetzt_hinweis_1121 (staging, M6) : PASS accepté au sens C4/C9** (clé d'affichage seul : ce précédent est permis, et seuls entfernen_reihenfolge et chat_zuruecknehmen_knopf exigent un R9 avec effet).
+  - La carte staging 1032 → 1033 → 1032 revient à l'identique.
+  - 0 débordement, 0 pageerror ; AUS = prod. La phrase n'a pas été vue (aucune donnée « bestätigt puis remplacé »).
+  - Écart de 390 caractères AN/AUS (10159 contre 9865) : je l'attribue plutôt à l'ÉCRITURE STAGING de 14:11:22Z (plan:week:23.11-29.11.26 v347, puce Mo allumée par l'outil kastenAuf) qu'à la clé, puisque la clé ne pose aucune marque.
+  - Écriture au staging seulement, sans event_log, et prod intacte. Je ne demande PAS d'annulation à l'aveugle. Je demande à M6 de lire (lecture seule) la version 346 si l'historique la garde, et de noter l'écart au journal R9.
+  - Règle pour les R9 suivants : aucun clic d'outil qui écrit ; si une écriture survient, l'arrêt est immédiat.
