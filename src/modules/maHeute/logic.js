@@ -3,7 +3,8 @@
 // ============================================================
 import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { gleicherName } from "../../lib/format.js";
+import { gleicherName, clean } from "../../lib/format.js";
+import { maeClientAn } from "../bestaetigung/maeClient.js";
 import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
  export function abZeit(u) { const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim()); return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : ""; }  /** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul. *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
 /** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
@@ -41,6 +42,15 @@ function schichtEndeMin(s) {
   return ende <= v ? ende + 24 * 60 : ende;
 }
 
+/** 21.11.2026 (M8, homonymes) : « ma » Schicht — la règle du Plan (einsatzsteuerung/meineSchicht.js `istMeineSchicht`,
+ *  ma/MaPlan.jsx:206). Sous mae:client, quand la case ET la session portent un maId, lui seul décide ; sinon le nom.
+ *  AUS : le nom seul, comme avant. */
+function meineSchicht(e, name, maId) {
+  const zelle = clean((e && e.maId) || ""), fiche = clean(maId || "");
+  if (maeClientAn() && zelle && fiche) return zelle === fiche;
+  return gleicherName(e && e.name, name);
+}
+
 /** Ses Schichten du jour de `jetzt` (celles qui y COMMENCENT). */
 function tagesSchichten(data, name, maId, jetzt) {
   const week = aktuelleWoche(data, jetzt);
@@ -48,11 +58,11 @@ function tagesSchichten(data, name, maId, jetzt) {
   const heute = isoDay(jetzt);
   const alle = weekEinsaetze(week);
   return alle
-    .filter((e) => gleicherName(e.name, name) && schichtFindetStatt(e))
+    .filter((e) => meineSchicht(e, name, maId) && schichtFindetStatt(e))
     .filter((e) => { const d = dayDate(week.monday, e.tag); return d && isoDay(d) === heute; })
     .map((e) => {
       const dd = dayDate(week.monday, e.tag);
-      const team = alle.filter((x) => x.block === e.block && x.tag === e.tag && !gleicherName(x.name, name) && schichtFindetStatt(x))
+      const team = alle.filter((x) => x.block === e.block && x.tag === e.tag && !meineSchicht(x, name, maId) && schichtFindetStatt(x))
         .map((x) => ({ id: x.id, name: x.name, funktion: x.funktion || "" }));
       let sak; try { sak = sakraOf(week, e.block, e.tag, (data && data.stammdaten) || {}, alle); } catch { sak = null; }
       const von = e.von || abZeit(e.uhrzeit);   /* AUDIT2-1113 A2-ma-04 : « ab 09:00 » commence à 09:00 (comme lib/woche.js abZeit) */ return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von, bis: e.bis || "",
@@ -78,11 +88,11 @@ export function schichtPhase(s, jetzt = new Date()) {
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 /** La semaine du LUNDI AU DIMANCHE (maquette v22), ses Schichten jour par jour. */
-export function wocheMoSo(data, name, jetzt = new Date()) {
+export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
   const week = aktuelleWoche(data, jetzt);
   const heute = isoDay(jetzt);
   const montag = (() => { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return d; })();
-  const eins = week && name ? weekEinsaetze(week).filter((e) => gleicherName(e.name, name) && schichtFindetStatt(e)) : [];
+  const eins = week && name ? weekEinsaetze(week).filter((e) => meineSchicht(e, name, maId) && schichtFindetStatt(e)) : [];
   return WT.map((kurz, i) => {
     const d = new Date(montag); d.setDate(montag.getDate() + i);
     const iso = isoDay(d);

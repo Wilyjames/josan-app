@@ -216,7 +216,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
         </div>
       ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}
       {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}
-      {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit)} onPlan={onPlan}
+      {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit, (q.me && q.me.id) || "")} onPlan={onPlan}
           onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
       {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && q.mappe.schichten[0]
         ? <AllesZurSchicht ms={q.mappe.schichten[0]} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={q.onDokument || null} /> : null}
