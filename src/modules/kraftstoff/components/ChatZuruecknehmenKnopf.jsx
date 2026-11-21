@@ -20,6 +20,7 @@ export default function ChatZuruecknehmenKnopf({ nachricht, von, name, chatZurue
     await chatZuruecknehmenKlick({ nachricht, von, name, chatZuruecknehmen, toast });
     setBusy(false);
   };
+  if (!nachricht || nachricht.id == null) return null;   // complément 21.11 (banc audit-schirm-rendu) : sans message, pas de bouton — le rendu ne tombe pas
   return (
     <button type="button" className="linkbtn no-print" data-a="kfChatZuruecknehmen" data-id={nachricht.id}
       disabled={busy} title={tt("Grund ist Pflicht")} style={{ minHeight: 48, alignSelf: "flex-end" }} onClick={klick}>
