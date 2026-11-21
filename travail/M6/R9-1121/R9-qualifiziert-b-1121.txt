@@ -1,0 +1,84 @@
+R9 STAGING — reprise voie (b), clé zeitbefund:qualifiziert_glocke_1121 (clé AUS pendant toute la reprise)
+21.11.2026, 16:21Z → 16:33Z. Staging seul. Aucun nom de personne réelle. Aucun mot de passe. Aucun montant.
+
+VERDICT : STOP après N1–N3, AVANT b1. Écriture non voulue constatée (cloches automatiques au_fehlt). b1 et b2 NON joués.
+
+0. DÉBUT (16:21:32Z)
+- Fichier PAUSE : absent.
+- Carte staging : 1032 clés · md5 db837b035fdc.
+- Clé zeitbefund:qualifiziert_glocke_1121 : absente de read_from (AUS). Vérifié.
+- Relevés : scratchpad r9-qg/b-avant.txt (16:22:22Z).
+
+N1. Freigabe Kontingent KW47 de « R9 Testperson » retirée (FAIT)
+- Compte : r9-m6-1117 (Administrator), celui qui l'avait donnée. r9-buero n'a pas le menu Stammdaten.
+- Chemin : Verwaltung & System › Stammdaten › « Planung nach Vertrag » › bloc semaine KW 47 · 16.11-22.11.26 ›
+  ligne R9 Testperson › « Freigabe zurücknehmen ». Aucun dialogue.
+- Clic : 16:24:30Z.
+- vertrag_kontingent_freigaben : avant 1 ligne active (angelegt 15:29:23Z, zurueckgenommen_am vide)
+  → après la même ligne, zurueckgenommen_am = 16:24:31Z, auteur du retrait renseigné. Aucune ligne effacée.
+- event_log depuis 16:00Z : avant 0 → après 1 (plan / vertrag_kontingent_freigabe_zurueck, 16:24:31Z).
+- L'écran dit ensuite « über · Für diese Woche freigeben » (non cliqué).
+
+N2. Kasten « R9-QG Glocke » : laissé en place (sert à b2). Inchangé :
+- ligne 0 = 150 SA R9 Testperson ; ligne 1 = 200 HELFER personne test VT2609 (m06).
+- plan:week KW47 v108, plan_wochen v106.
+
+N3. state:wa : laissé en l'état. v27, wochenplan_versand KW47 = 1 (R9 Testperson).
+
+ÉCRITURE NON VOULUE (cause du STOP)
+- 16:25:42Z : 12 notifications in-app de type au_fehlt (« AU fehlt »), avec comme expéditeur le compte test r9-m6-1117.
+  Destinataires :
+    dispo:lohn ×5, dispo:verwaltung ×5, ma:1qht95a ×1 (compte test p-sim5-m04), ma:m02 ×1 (compte test p-vt2609-m02).
+  Toutes non lues.
+- Cause : ce n'est pas un clic d'écriture. C'est la sentinelle automatique AbwesenheitWaechter
+  (modules/abwesenheit/components/AbwesenheitWaechter.jsx, montée dans legacy/App.jsx l.5568).
+  Elle émet seule quand une session bureau charge l'app. Ici, pendant mes sondes en lecture (menu « Verwaltung & System », 16:25Z).
+  Avant 15:39Z, aucune session n'avait émis : le seuil de l'AU a dû être franchi entre-temps.
+- Portée : les rôles bureau lohn/verwaltung comptent 5 profils actifs, dont 3 hors domaines de test. Ils reçoivent une cloche in-app au staging.
+  push_subscriptions = 0 : aucun Push. Aucun mail.
+- Rien n'a été retiré : il n'existe aucun geste autorisé pour ça. Ces cloches restent au staging.
+- Risque pour la suite : toute connexion d'un compte bureau (r9-m6 comme r9-buero) peut ré-émettre ce genre de cloche automatique.
+  Pour b1/b2, il faut l'accord de CTRL sur ce bruit de fond. Les ids sont fixes : au_fehlt:a1793758143395-59m6hi et au-fehlt:llzkmh1:7.
+  Depuis 16:25:42Z, aucune nouvelle cloche, malgré trois autres sessions admin (16:28Z–16:31Z).
+
+b1. NON JOUÉ. Lectures faites, aucune écriture :
+- r9-buero-1118 : refusé. Son menu n'a ni Personal ni Verwaltung (Disposition « fuhrpark »).
+  Le compte de repli sera r9-m6-1117 (Administrator).
+- Écran trouvé : Personal (PERSONAL & KOSTEN) › Mitarbeiter wählen « VT-R9-Sakra » (4ht0zoz) › « ＋ Dokument hinzufügen ».
+- Les 15 types demandés existent, chacun une fois, dans la liste « Dokumenttyp ».
+  Psychologische et Bahnarzt-Untersuchung y sont marqués 🔒 (médical).
+- ÉCART 1 : le formulaire n'a AUCUN champ de fichier. Champs : type, « Ausgestellt am », « Ablaufdatum », Notiz.
+  Le PDF « R9 TEST » ne peut pas être joint par cet écran. Je ne l'ai pas fabriqué.
+  Proposé : Ausgestellt 2026-11-21, Ablauf 2027-12-31, Notiz « R9 TEST — Testdokument (staging) ».
+- ÉCART 2 : un document enregistré reste « noch nicht kontrolliert ». Il BLOQUE la planification
+  (verwaltung/repository.js, commentaire « Bloc 9 »).
+  Il faut ensuite « ✓ geprüft » sur chaque document (15 clics, ancre verwaltung.dokument-geprueft).
+  Ce clic n'est PAS dans la liste autorisée. Sans lui, b2 restera refusé par la Plansperre.
+- Le même écran Personal porte aussi des boutons dangereux. Je ne les ai pas touchés et le script ne les vise pas :
+  « Pflicht umschalten », « Dokumenttyp löschen », « Plansperre je Funktion ».
+- Relevés b1 (avant, inchangés à la fin) :
+  maDokumente 4ht0zoz : 0 (kv_zeilen state:verwaltung, teil maDokumente) ; total 601 ; state:verwaltung v662.
+  ma_voraussetzung_offen(VT-R9-Sakra) = true ; plan_sperre_ma_gesperrt(VT-R9-Sakra, 150 SA) = false.
+  Remarque : pour R9 Testperson en 200 HELFER, le serveur dit gesperrt = true, alors que le client la planifie.
+  notifications depuis 16:20Z : 12 (les au_fehlt ci-dessus) ; push_subscriptions 0.
+
+b2. NON JOUÉ. Point à prévoir : avec la Freigabe retirée en N1, poser R9 Testperson sur la ligne collègue
+  fera presque sûrement rouvrir « Wochenkontingent überschreiten? ».
+  Elle reste au-dessus de son contrat même sans la ligne Sakra : 13 h contre 9,2 h.
+  La règle actuelle me fera alors arrêter sans cliquer.
+
+FIN (16:32:21Z)
+- Carte staging : 1032 clés · md5 db837b035fdc. Clé absente.
+- Écritures de cette reprise :
+  (1) vertrag_kontingent_freigaben : retrait 16:24:31Z, et event_log +1 ;
+  (2) 12 notifications au_fehlt automatiques, 16:25:42Z (non voulues) ;
+  (3) auth.users : mot de passe neuf des comptes test r9-m6-1117 et r9-buero-1118 à chaque connexion (outil neuesPasswort) ;
+  (4) présence d'édition éventuelle posée par l'app.
+- Aucun DELETE. Aucun SQL d'écriture. Clé jamais allumée. Production non touchée.
+- Relevés : scratchpad r9-qg/b-avant.txt, b-apres-n1.txt, b-avant-b1.txt, b-fin.txt. Scripts : n1-kontingent.cjs, b1-dok.cjs.
+
+À DÉCIDER (M6 / CTRL / M3)
+- Accepter ou non les cloches au_fehlt automatiques de toute session bureau, et dire si elles doivent être signalées ailleurs.
+- Autoriser « ✓ geprüft » sur les 15 documents de VT-R9-Sakra. Sans ça, b1 ne lève pas la Plansperre.
+- Confirmer des documents sans fichier : l'écran n'en prend pas.
+- Pour b2 : autoriser la Freigabe Kontingent de R9 Testperson, ou choisir un autre collègue de test.
