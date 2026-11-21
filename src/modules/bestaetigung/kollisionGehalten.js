@@ -86,3 +86,11 @@ export function wocheFehlerMeldung(err) {
 export function antwortFehlerMeldung(err, week, e, status) {
   return antwortGehalten(err, week, e, status) ? [tt(WARTET_TEXT)] : [antwortFehlerText(err), "err"];
 }
+
+// n°198 (21.11.2026) — LA LIGNE DE CHAT « ✕ ABGELEHNT » DU REFUS GARDÉ. MaPlan.jsx (`antworte`) l'ajoute dans le
+// `try`, après l'écriture réussie ; pour un refus GARDÉ en file (Kollision veraltet), le `catch` l'ajoute aussi sous
+// cette clé (AUS = aujourd'hui) : la Disposition a le message « à traiter » au Postfach. Seule « an » allume.
+export const GEHALTEN_CHATZEILE_SCHALTER = "bestaetigung:gehalten_chatzeile_1121";
+export function gehaltenChatzeileAn() {
+  try { return schalterAn(GEHALTEN_CHATZEILE_SCHALTER) === true; } catch { return false; }
+}

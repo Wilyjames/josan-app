@@ -147,7 +147,7 @@ describe("lot n°72 · A — le toast (sans clé) : antwortFehlerMeldung, et son
   });
   it("MaPlan.jsx : le geste de la Schicht passe par antwortFehlerMeldung ; le texte d'attente n'a pas de 2e copie", () => {
     const maplan = fs.readFileSync(path.join(SRC, "modules/ma/MaPlan.jsx"), "utf8");
-    expect(maplan.includes("catch(err){toast(...antwortFehlerMeldung(err,week,e2,status));return false;}")).toBe(true);
+    expect(/catch\(err\)\{(if\(status==="abgelehnt"&&gehaltenChatzeileAn\(\)&&antwortGehalten\(err,week,e2,status\)\)\{[^\n]*?\}\]\);\})?toast\(\.\.\.antwortFehlerMeldung\(err,week,e2,status\)\);return false;\}/.test(maplan)).toBe(true);   // n°198 : la ligne de chat du refus gardé (sous clé) peut précéder le toast
     expect(maplan.includes('catch(err){toast(err.message,"err");return false;}')).toBe(false);
     const modul = fs.readFileSync(path.join(SRC, "modules/bestaetigung/kollisionGehalten.js"), "utf8");
     expect(modul).toContain('import { WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js"');
