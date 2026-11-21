@@ -1985,7 +1985,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     frisch.current.qualis=n;setQualisS(n);const z=spiegelSchreiben("state:qualis",n);   // W1-f : le verdict remonte (addQuali)
     try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}return z;};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
-  const setLnState=(v)=>{const n=frischerWert(frisch,"lnState",v);setLnStateS(n);spiegelSchreiben("state:ln",n);};
+  const setLnState=(v)=>{const n=frischerWert(frisch,"lnState",v);setLnStateS(n);return spiegelSchreiben("state:ln",n);};   // nuit 1121 · W1-f : le verdict remonte (dépôt du LN, MaPlan upLn)
   // ============================================================
   //  29.09.2026 · Z4, CLAUSE 226 — LES DEUX CARTES PASSENT PAR LES PORTES.
   //

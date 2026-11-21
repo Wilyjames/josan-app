@@ -19,7 +19,7 @@ vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()), useQuery:
 vi.mock("../../lib/files.js", async (orig) => ({ ...(await orig()), prepFile: async (f) => ({ name: f.name, type: "application/pdf", data: "data:application/pdf;base64,AA==" }), saveFile: async (id) => id }));
 vi.mock("../../lib/dokument/nurPdf.js", async (orig) => ({ ...(await orig()), nurPdfPruefen: async () => true }));
 vi.mock("../../lib/bugs947/monatsgarde.js", async (orig) => ({ ...(await orig()), ersterGesperrterMonat: async () => "" }));
-vi.mock("../../lib/ehrlicheRueckmeldung.js", async (orig) => ({ ...(await orig()), wartetInSchlange: (k) => WARTET && [].concat(k).includes("state:ln") }));
+vi.mock("../../lib/storage.js", async (orig) => ({ ...(await orig()), ausstehendeSchreibungen: () => (WARTET ? [{ key: "state:ln", grund: "netz" }] : []) }));   // la file hors ligne, telle que lib/ehrlicheRueckmeldung.js la lit
 
 // App.jsx (importé par MaPlan) attend un navigateur : le même faux `window` que t36/e2-maplan-gleiches-dom.test.jsx.
 const leer = () => {}; const ls = new Map();
