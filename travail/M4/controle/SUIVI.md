@@ -3555,3 +3555,22 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 21.11 03:52Z · Train N2 @7bb3913653 (arbre 16a95f5bee04) — tranches 7-8 CTRL lancées, revue en cours
 - Demande M6 (suites/train-n2-1121/DEMANDE-M6.md). Composition vérifiée : 30 fusions sur N1 8986bb8c7f, TOUTES automatiques pures (git merge-tree) ; 1 commit de chaîne 8bda8a6e33 = registres LAUF 4 + gate-sweep.json + src/lib/echtzeitKarte.js (GÉNÉRÉ par scripts/echtzeit-karte.mjs, gardé par son banc). 0 migration, 0 trailer. Mes 7-8 tournent (scratchpad/n2, wt-r).
 - Revue de code des 30 lots (dont 20 que CTRL n'a pas encore lus) : 1re lecture confiée à 3 lecteurs, en parallèle et en lecture seule, avec une grille fixe : clé et chemin AUS, cloche retirée sans clé, écriture paie/temps, droits, migrations, clés refusées. CTRL vérifie lui-même tout point signalé avant le verdict.
+
+## 21.11 03:59Z · REVUE CODE train N2 (30 lots) — CODE CONFORME pour les 30, 2 conditions
+- Lecture des diffs d'app, lot par lot (3 lecteurs en lecture seule, même grille), points signalés vérifiés par CTRL :
+  · 0 migration, 0 droit (rechteKatalog/roles/role_permissions/rechte-saat), 0 clé refusée, 0 écriture paie/temps (lohn, zeitbefund, conf2, anwesen, ist), styles.js intact, App.jsx 1 ligne (ea2a9c68f1 l.1988).
+  · Clés neuves (21) : toutes lues par schalterAn (=== "an"), avec la fiche qui dit « an » ; chemin AUS identique dans chaque lot. Tous les RETRAITS de cloches sont SOUS CLÉ : vérifié par CTRL sur material 6966f5fd80 (rgPruefungGlockeAn() avant zurueckziehen) ; lots 7, 12, 29/43/49/50, 36, 46, 55… lus par les lecteurs.
+  · Sans clé, ADDITIF seulement : « seit » ajouté aux cloches (6966f5fd80, 60de6ea1c8, e438785234, d15131037f) → un vrai 2e acte re-sonne (règle 21/25) ; « Ausgabe storniert » en tâche de fond (void) ; textes/couleurs/CSS (8d22, 31ae, ab16, 8cd7, 9415, f516, aa3f, 02499 dates) ; a8acf79e8f texte d'erreur allemand.
+  · Comportement sans clé, ACCEPTÉ : da5d53c67f (message parti puis relecture tombée → « Gesendet — Ansicht nicht aktualisiert », brouillon vidé au lieu de « Senden fehlgeschlagen ») : c'est le vrai état, et il évite un double envoi. ea2a9c68f1 : toasts LN muets sur refus et « wartet » hors ligne (documenté dans la fiche) ; aucune écriture changée.
+  · Signalement des lecteurs « conflit a4b02be053 / 853c71d0e5 » : VÉRIFIÉ, il n'y en a PAS. Les deux partagent 26cd800231 ; a4b ne retouche pas anforderungGlocke.js après lui ; la fusion prend la version 102 l. de 853 (= arbre du train), qui garde tous les exports de la version 55 l.
+- CONDITIONS :
+  (1) projekte:nachtrag_glocken_1121 (lot 5185425134) n'a PAS de fiche docs/schalter : à écrire AVANT tout allumage de cette clé (n'empêche pas la pose, la clé reste AUS) ;
+  (2) a4b02be053 porte 3 clés sous un sujet qui n'en nomme qu'une (verwaltung:anforderung_erledigt / pruefung_glocke_erledigt / wiederhergestellt_glocke) : les trois sont à nommer au compte rendu de pose et à allumer une par une.
+- Mes tranches N2 : s7-m1 = verlauf-lohn-kosten ② (bruit de charge connu) ; suite en cours.
+
+## 21.11 03:59Z · 2e REVUE n°54 QR-Übernahme @f373461435 — CONFORME
+- 3 commits sur 695de66a77 : banc ROUGE fc8b7a327b (CTRL : 4/25 rouges), « dernier conducteur » 8abbc76d82, écart m02 nommé f373461435.
+- Branche ⑤ : le destinataire doit être le DERNIER conducteur, (a) encore fahrzeuge[].mitarbeiterId, ou (b) le véhicule est à l'émetteur ET la zuordnung du destinataire est close à partir de l'heure du Protokoll, au même instant que s'ouvre celle de l'émetteur (bis = von). Une zuordnung ancienne ne compte plus. La garde md5 accepte le corps prod ou le nouveau (rejouable).
+- manifest-abweichungen.json : l'écart « koerper:glocke_kollegen_sachverhalt(...) » est nommé sous 20261121030000 (en attente du relevé prod).
+- CTRL sur f373461435 : banc du lot 25/25 ; w2 (dont m02) + t42-sql 51/51.
+- Pose : SEUL ; staging d'abord ; migration lue par git show f373461435:<chemin>, garde md5 vérifiée AVANT, exécutée avant le registre ; manifeste prod relevé après la pose (pour retirer l'écart) ; jamais de DELETE.
