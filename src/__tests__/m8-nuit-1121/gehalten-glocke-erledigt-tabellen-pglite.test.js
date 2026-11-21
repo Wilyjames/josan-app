@@ -31,7 +31,6 @@ vi.setConfig({ testTimeout: 180000, hookTimeout: 900000 });
 
 const ALS = new AsyncLocalStorage();
 const DISPO = KONTEN.einsatzleiter, ANNA = KONTEN.ma, BERND = KONTEN.ma2;
-const WER_D = { art: "dispo", drole: "einsatzleiter", kontoId: DISPO.sub };
 const ZEILE_SCHLUESSEL = ["state:conf", "state:conf2", "state:anwesen", "state:durchfuehrung", "state:ist", "state:psaq", "state:msgs", "state:verf", "state:wa"];
 const EINTRAG_SCHLUESSEL = ["state:fuelreq", "state:antraege", "state:sonstige_antraege"];
 const KARTE = { "mae:client": "an", eigen_zeile: "ein", eigen_eintrag: "ein", eigen_lesen_viele: "ein", antraege_eigen_strikt: "ein",
@@ -139,11 +138,6 @@ const karteSetzen = (wert) => su(wert == null
 // « une ligne par (réponse, compte) », jamais deux ; `zeilen()` rend les réponses sonnées, ou « JUMEAU » et le détail.
 const zeilenRoh = () => su("select quelle_id, empfaenger_id, count(*)::int as n from public.notifications where quelle_id like 'zuweisung-status%' group by quelle_id, empfaenger_id order by quelle_id, empfaenger_id");
 const zeilen = async () => { const z = await zeilenRoh(); if (z.some((x) => x.n !== 1)) return ["JUMEAU", ...z.map((x) => `${x.quelle_id}|${x.n}`)]; return [...new Set(z.map((x) => x.quelle_id))]; };
-const zeilenBeiLeitung = async () => (await zeilenRoh()).filter((x) => x.empfaenger_id === DISPO.sub).map((x) => `${x.quelle_id}×${x.n}`);
-/** L'Einsatzleitung, dans SA session neuve : sa cloche comme l'écran la lit. */
-const beiDispo = async () => { const D = await sitzung("d" + (++lfd)); return (await im(D, () => D.R.list(WER_D))).filter((n) => /^zuweisung-status:/.test(String(n.id))); };
-const allesLesen = async () => { const D = await sitzung("d" + (++lfd)); await im(D, async () => { for (const n of await D.R.list(WER_D)) if (/^zuweisung-status:/.test(String(n.id)) && !n.gelesen_am) await D.R.markGelesen(WER_D, n.id); }); };
-const kurz = (l) => l.map((n) => [n.id, n.gelesen_am ? "gelesen" : "NEU"]).sort();
 const wsAnzahl = async () => (await import("../../modules/notifications/warteschlange.js")).anzahl();
 /** Le retour du réseau, comme l'app : la file du magasin, puis les cloches gardées sur l'appareil. */
 const retour = async (M) => { TUNNEL.an = false; const aus = {};
@@ -155,8 +149,6 @@ const retour = async (M) => { TUNNEL.an = false; const aus = {};
   });
   return aus; };
 
-// LIMITE mesurée : la saisie gardée est GARÉE au rejeu (la ligne a changé au serveur), le serveur garde l'inscription de l'Einsatzleitung.
-const LIMITE = { file: ["state:conf2=kollision(geparkt)"], serveurT2: "offen", serveurT3: "bestaetigt" };
 /** Un monde propre (réponses et cloches remises à zéro), puis le poste du Mitarbeiter ; `frisch: false` = même monde, poste rouvert. */
 async function welt(schalter, { frisch = true } = {}) {
   TUNNEL.an = false; TUNNEL.rpc.length = 0;

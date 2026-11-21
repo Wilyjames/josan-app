@@ -26,7 +26,7 @@ import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./not
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
-import { clean } from "../../lib/format.js"; import { zielFehler } from "./absender.js"; import { kommWelt } from "../../lib/demo/kommWelt.js";   /* 08.11 KOMM-DESIGN-3 : monde « komm » (DEV) */   /* QCM 30.10.2026 · E1 — wer darf wem eine Glocke schicken */
+import { clean } from "../../lib/format.js"; import { schalterAn as schalterKarteAn } from "../../lib/schalterKarte.js"; import { zielFehler } from "./absender.js"; import { kommWelt } from "../../lib/demo/kommWelt.js";   /* 08.11 KOMM-DESIGN-3 : monde « komm » (DEV) */   /* QCM 30.10.2026 · E1 — wer darf wem eine Glocke schicken */
 // 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
 // quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
 import { maByName } from "../../lib/lohn.js"; import { postfachBaustelleName } from "./postfachBaustelleName.js";   // n°156c : la cloche du Postfach nomme la Baustelle (clé AUS) — même ligne, fichier cité par numéro
@@ -44,7 +44,7 @@ export function glockenNachholen() {
   if (DEMO) return Promise.resolve(null);
   if (nachholenLaeuft) return nachholenLaeuft;
   nachholenLaeuft = (async () => {
-    if (!warteschlangeAnzahl() && !rueckzugAnzahl()) return null;
+    await schichtSoldeNachholen().catch(() => {}); if (!warteschlangeAnzahl() && !rueckzugAnzahl()) return null;   // n°199 (bestaetigung:gehalten_glocke_erledigt_1121, AUS : rien) : d'abord les soldes « bitte bestätigen » tombés faute de réseau (fin du fichier)
     const uid = await eigeneId();
     if (!uid) return null;
     const supabase = await sb();
@@ -2314,7 +2314,7 @@ export async function schichtenGlockenErledigen(paare) {
   const gueltig = (Array.isArray(paare) ? paare : [])
     .map((p) => ({ id: clean(p && p.maId), z: (p && p.ziel) || {} }))
     .filter((p) => p.id && p.z.weekTag != null && p.z.block != null && p.z.tag != null);
-  if (!gueltig.length) return 0; { const gemerkt = [...zuletztGesendet.values()].map((e) => e && e.r).filter(Boolean); vergiss([...new Set(gueltig.flatMap(({ id, z }) => beantworteteSchichtNotifs(gemerkt.filter((n) => n.an === "ma:" + id), z)))]); }   // AUDIT-2 S6 (07.11) : retirée AILLEURS, la cloche restait dans le mémo d'envoi de CE client et la replanification identique était avalée (schonGesendet) ; la Schicht soldée, ce que le mémo retient pour elle s'oublie
+  if (!gueltig.length) return 0; const ohneNetz = soldeOhneNetz(); if (ohneNetz) soldeMerken(gueltig); { const gemerkt = [...zuletztGesendet.values()].map((e) => e && e.r).filter(Boolean); vergiss([...new Set(gueltig.flatMap(({ id, z }) => beantworteteSchichtNotifs(gemerkt.filter((n) => n.an === "ma:" + id), z)))]); }   // AUDIT-2 S6 (07.11) : retirée AILLEURS, la cloche restait dans le mémo d'envoi de CE client et la replanification identique était avalée (schonGesendet) ; la Schicht soldée, ce que le mémo retient pour elle s'oublie
   try {
     const posee = await notificationsRepository.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN);
     const direkt = new Set(gueltig.flatMap(({ id, z }) =>
@@ -2326,7 +2326,7 @@ export async function schichtenGlockenErledigen(paare) {
     const r = await notificationsRepository.zurueckziehenAlle(ids);
     return (r && r.entfernt) || 0;
   } catch (e) {
-    console.warn("[notifications] Schicht-Glocke blieb stehen", e);
+    console.warn("[notifications] Schicht-Glocke blieb stehen", e); if (!ohneNetz && soldeOhneNetz(e)) soldeMerken(gueltig);   // n°199 : tombé faute de réseau → rejoué au retour (sous la clé, fin du fichier)
     return 0;
   }
 }
@@ -2607,3 +2607,44 @@ function nachAlter(liste) {
   return liste.map((x, i) => [x, i]).sort((a, b) => (t(a[0]) - t(b[0])) || (a[1] - b[1])).map(([x]) => x);
 }
 export const _kuerzenFuerBank = (liste) => kuerzen(liste);
+
+// ============================================================
+//  21.11.2026 · M8.planung · lot n°199 — LE SOLDE « bitte bestätigen » TOMBÉ FAUTE DE RÉSEAU EST REJOUÉ.
+//  Mesure (monde PGlite, chemin TABLES) : une réponse donnée hors ligne (en file, ou gardée après une Kollision)
+//  ne soldait jamais la cloche qui la demandait — la lecture `glocke_meldungen` tombe dans le tunnel, et rien
+//  ne la rejouait au retour du réseau : la cloche restait ouverte chez le Mitarbeiter, boutons actifs, après
+//  une réponse déjà partie. Sous `bestaetigung:gehalten_glocke_erledigt_1121` (AUS = aujourd'hui, rien n'est
+//  retenu ni rejoué), le solde demandé hors ligne est retenu sur l'appareil (Schicht ciblée : maId, semaine,
+//  bloc, jour — aucun nom) et rejoué par `glockenNachholen` (montage de la cloche, événement « online »).
+//  LIMITE : le solde part au retour du réseau, pas après l'écriture de la réponse ; si la saisie est garée au
+//  rejeu, la cloche aura été soldée pour une réponse que le magasin ne porte pas encore (comme la cloche du n°96).
+// ============================================================
+const SOLDE_MERKER = "josan.schichtGlockeSoldeOffen";
+const SOLDE_SCHALTER = "bestaetigung:gehalten_glocke_erledigt_1121";
+const soldeAn = () => { try { return schalterKarteAn(SOLDE_SCHALTER) === true; } catch { return false; } };
+function soldeOhneNetz(e) {
+  try { if (typeof navigator !== "undefined" && navigator && navigator.onLine === false) return true; } catch { /* pas de navigateur */ }
+  return !!e && /Failed to fetch|NetworkError|Load failed|Network request failed/i.test(String((e && e.message) || e));
+}
+function soldeLesen() {
+  try { const l = JSON.parse(globalThis.localStorage.getItem(SOLDE_MERKER) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; }
+}
+function soldeSchreiben(liste) {
+  try { if (liste.length) globalThis.localStorage.setItem(SOLDE_MERKER, JSON.stringify(liste.slice(-200))); else globalThis.localStorage.removeItem(SOLDE_MERKER); } catch { /* stockage plein ou absent : le solde attend la réponse suivante, comme hier */ }
+}
+function soldeMerken(gueltig) {
+  if (!soldeAn()) return;
+  const liste = soldeLesen();
+  const schluessel = (p) => [p.maId, p.ziel && p.ziel.weekTag, p.ziel && p.ziel.block, p.ziel && p.ziel.tag].join("|");
+  const da = new Set(liste.map(schluessel));
+  for (const { id, z } of gueltig) { const p = { maId: id, ziel: { weekTag: z.weekTag, block: Number(z.block), tag: Number(z.tag) } }; if (!da.has(schluessel(p))) { da.add(schluessel(p)); liste.push(p); } }
+  soldeSchreiben(liste);
+}
+/** n°199 — rejoue les soldes retenus (en ligne seulement). Un solde qui retombe faute de réseau est retenu de nouveau. */
+export async function schichtSoldeNachholen() {
+  if (!soldeAn() || soldeOhneNetz()) return 0;
+  const paare = soldeLesen();
+  if (!paare.length) return 0;
+  soldeSchreiben([]);
+  return schichtenGlockenErledigen(paare);
+}
