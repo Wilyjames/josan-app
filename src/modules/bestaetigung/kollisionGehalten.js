@@ -67,7 +67,7 @@ export function antwortFehlerText(err) {
   if (/^Kollision(?: \(veraltet\))?: \S+$/.test(t)) return tt(ANTWORT_PLAN_GEAENDERT);
   if (/^Keine Berechtigung — .*fremder Eintrag\b/.test(t)) return tt(ANTWORT_FREMDE_SCHICHT);
   if (/^Nicht gespeichert: \S+ — der Server hat die Änderung nicht übernommen\./.test(t)) return tt(ANTWORT_NICHT_GESPEICHERT);
-  return err.message;
+  return tt(err.message);
 }
 
 /** n°97 — « Ganze Woche bestätigen » : TOUTES les Schichten du clic (`liste`) sont-elles portées « bestaetigt » par la
