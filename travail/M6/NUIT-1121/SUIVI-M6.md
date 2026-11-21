@@ -12,8 +12,8 @@ Mis à jour : 21/11 12:17 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | Train des bancs | 8 |
 | À poser seul | 31 |
 | Attend M3 (paie / Bestätigung) | 0 |
-| Pour vous (décision) | 0 |
-| Condition avant pose ou allumage | 9 |
+| Pour vous (décision) | 1 |
+| Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
 | Fermé · retiré · info | 84 |
@@ -297,7 +297,13 @@ Mis à jour : 21/11 12:17 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | 279 | [lot] sakra-anwesen-mesure (n°19b, Sakra state:anwesen) | m8/nuit-sakra-anwesen-mesure-1121 @ba967cd769 (migration 20261121070100) | OUI M3 pose (pile des seuls) ; tête sur HN5 réparé |
 | 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | RENDU F3 : m8/nuit-r10-t05-nachmeldung-1121 @d830e072f4 → revue CTRL, train ; R10 n°6 d830e072f4 RÉÉCRIT (clé neuve zeit:ist_bestreiten_1121 AUS) — OUI M3 de POSE (g0z6) ; avant allumage : comparer par maId (pas par nom) |
 
-## Condition avant pose ou allumage (9)
+## Pour vous (décision) (1)
+
+| n° | sujet | branche | état |
+|---|---|---|---|
+| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | POUR VOUS : poses de clés en prod REFUSÉES par le garde-fou de permission de la session M6 (G4a 10:39Z, qm 11:04Z) — non contourné. Staging posé. Il faut votre accord pour : G4a (carte 1043 7367131fb619), qm (1044 e98cf09d45f7), puis G4b (1045, R9 staging à faire), G4c (1046, R9 avec effet), G3 (2 clés, OUI M3 d'avance) |
+
+## Condition avant pose ou allumage (8)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -309,7 +315,6 @@ Mis à jour : 21/11 12:17 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | avant G3 |
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
-| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | RENDU F3 : m8/nuit-qm-erklaerung-tabellen-pglite-1121 @8400099010 → revue CTRL, train |
 
 ## Constat à faire ou à mesurer (6)
 
