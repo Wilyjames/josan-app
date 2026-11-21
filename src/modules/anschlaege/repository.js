@@ -16,7 +16,7 @@ import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "../..
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
-import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt, anschlagText, kurzTitel } from "./logic.js";
+import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt, anschlagText, kurzTitel } from "./logic.js"; import { signaturWert, lesungZeit } from "./versionSigniert.js";   // n°94 : la signature porte la version vue (clé AUS)
 import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
@@ -300,7 +300,7 @@ const _anschlaegeRepositoryRoh = {
     if (!clean(grund)) throw new Error("Ohne Begründung ist keine Änderung möglich");
     const les = await sGet(LESUNGEN_KEY, {});
     const fuer = (les && les[id]) || {};
-    const wann = fuer[leserId] || null;
+    const wann = lesungZeit(fuer[leserId]);   // n°94 : l'heure, aussi pour une signature-objet
     if (!wann) throw new Error("Für diesen Leser ist keine Lesebestätigung vorhanden");
     const rest = { ...fuer };
     delete rest[leserId];
@@ -417,7 +417,7 @@ const _anschlaegeRepositoryRoh = {
   // le journal deviendrait illisible, donc inutile, exactement ce que le
   // n°158 cherche à protéger. Reste dans la liste BEKANNT du banc n°158.
   /** @rueckweg lesungZuruecknehmen — une signature posée par erreur se retire (R7, 04.09). */
-  async alsGelesen({ id, leserId, wann }) {
+  async alsGelesen({ id, leserId, wann, stand }) {
     if (!id || !leserId) return;
     const les = await sGet(LESUNGEN_KEY, {});
     const fuer = (les && les[id]) || {};
@@ -430,7 +430,7 @@ const _anschlaegeRepositoryRoh = {
       const anschlag = ((st && st.items) || []).find((a) => a && a.id === id);
       if (!anschlag || lesungGueltig(anschlag, fuer[leserId])) return { store: les };
     }
-    const neu = { ...(les || {}), [id]: { ...fuer, [leserId]: wann || new Date().toISOString() } };
+    const neu = { ...(les || {}), [id]: { ...fuer, [leserId]: signaturWert(wann || new Date().toISOString(), stand) } };
     await sSet(LESUNGEN_KEY, neu);
     invalidate();
     return { store: neu };
