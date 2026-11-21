@@ -73,12 +73,13 @@ describe("R07 · A13 — chaque decision laisse SA ligne", () => {
     expect(nachher, "JOSAN-P1-025 : une date de controle ne bouge pas sans controle").toBe(vorher);
 
     const tm = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A13-Bahnarzt", kategorie: "medizinisch", pflicht: true });
-    await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-A13-ma", typId: tm.id, ablaufAm: "2026-11-30" });
+    const medAblauf = new Date(Date.now() + 400 * 86400000).toISOString().slice(0, 10);   // M8 nuit 1121 : jamais le jour de l'horodatage de la trace (une date en dur rougissait ce jour-là)
+    await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-A13-ma", typId: tm.id, ablaufAm: medAblauf });
     const med = await letzte("dokument_erfasst");
     expect(med.nachher, "une pièce médicale : « Nachweis erfasst », ni échéance ni type").toBe("Nachweis erfasst");
     expect(med.vorher).toBeNull();
     expect(med.details.mitarbeiterId).toBe("P-A13-ma");
-    expect(JSON.stringify(med)).not.toContain("2026-11-30");
+    expect(JSON.stringify(med)).not.toContain(medAblauf);
     expect(JSON.stringify(med)).not.toContain(tm.id);
   });
 
