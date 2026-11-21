@@ -56,7 +56,7 @@
 | 51 | anforderungen-text | m8/nuit-anforderungen-text-1121 @aa3f44388f (arbre 0d98a43cc5f6) | app (texte 1 ligne) | sans clé ; train N2 |
 | 52 | antwort-glocke | m8/nuit-antwort-glocke-1121 @9076fd5829 (arbre bd59d3d80b14) | app (bestaetigung/repository.js 5+/5−, cloche seule) | sans clé ; PGlite OK ; SEUL après CONF2-1 |
 | 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN faites (9fpm) |
-| 54 | fz-qr-uebernahme-glocke | m8/nuit-qr-uebernahme-glocke-1121 @695de66a77 (arbre 516105111438, hx0a) | MIGRATION 20261121030000 (fonction glocke_kollegen_sachverhalt, garde md5 ff5cdf19 = prod = staging), aucun fichier d app, sans clé | rouge 3/16 → vert 31/31 ; CTRL : À REPRENDRE (w2/m02-manifest rouge : koerper:glocke_kollegen_sachverhalt absent de manifest-abweichungen.json ; titulaire au moment du Protokoll) → tête neuve demandée à F3 ; SEUL ; staging puis prod |
+| 54 | fz-qr-uebernahme-glocke | m8/nuit-qr-uebernahme-glocke-1121 @f373461435 (arbre f2618b94f77c, v368) | MIGRATION 20261121030000 + entrée ausstehend manifest-abweichungen.json ; dernier conducteur seulement ; sans clé | w2/m02 vert 102/102 ; rouge 4 → vert 25/25 ; 2e revue CTRL demandée ; SEUL ; staging puis prod |
 | 55 | lnw-erinnern | m8/nuit-lnw-erinnern-1121 @2e45077f1d (arbre 18770bd61719 ; sur n°28) | app (ln, JSX 2+/2−), clé ln:erinnern_nur_offen_1121 AUS | LAUF 4 à 0 ; train N2 après n°28 |
 | 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @7cec971d0f (arbre 0db899b05ad7, izxo) | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS (tout sous clé) | PGlite OK, témoin AUS étendu ; train N2 |
 | 57 | css-d-kraftstoff-datum | m8/nuit-css-d-kraftstoff-datum-1121 @224c897f9a (arbre 327b59f84694) | styles.js 2+/2− (l.2787, 3064) | portes 0 ; train styles.js |
@@ -112,3 +112,6 @@ CTRL 6soo (01:31Z) : N1 sans n°7/12 ; n°21/25 admis ; train styles.js ACCEPTÉ
 ORDRE verwaltung/repository.js (ligne d'import commune) : n°29 → n°43 dok-pruefung → n°49 dok-wiederhergestellt (tête a4b02be053, N2) → vw17 n°10 (empilé sur a4b02be053, SEUL).
 
 TRAIN N1 EN PROD 03:26Z (index-tB8iVzlw.js, +5 vert) — ASSEMBLÉ : m6/train-n1-1121 @8986bb8c7f (arbre 2fd434ec8884), revues CTRL 5u8d CONFORMES ; chaîne + portes 0 ; banc 279/279 ; suite entière lancée 02:07Z (M6 1-2+piège, ASM 3-4, Proj 5-6, CTRL 7-8).
+
+
+TRAIN N2 ASSEMBLÉ 03:50Z : m6/train-n2-1121 @7bb3913653 (arbre 16a95f5bee04), 31 lots sur N1 8986bb8c7f ; chaîne + portes 0 ; banc 63/912 + kraftstoff 1584 ; build M6 index-r_2VbG_5.js ; suite lancée (M6 1-2+piège, ASM 3-4, Proj 5-6, CTRL 7-8 + revue).
