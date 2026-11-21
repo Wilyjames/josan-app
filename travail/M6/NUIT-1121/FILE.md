@@ -39,7 +39,9 @@
 | 35 | lnw-glocken | m8/nuit-lnw-glocken-1121 @ec0f681f69 (complément clé à venir) | app (ln) | clé ln:glocken_nach_entscheidung_1121 AUS en cours ; train d'app |
 | 36 | dispofaden-glocke | m8/nuit-dispofaden-glocke-1121 @adf9f4015e (arbre e9c9bbdad90e) | app (maTeamB1), clé team:dispofaden_glocke_gelesen_1121 AUS | LAUF 4 jouée, kontrollen 10/10 ; train N2 |
 | 37 | css-m-plan-inhalt | m8/nuit-css-m-plan-inhalt-1121 @fb52df66d0 (arbre d3ca68bfa00f) | styles.js l.15124 | portes 0 ; train styles.js |
-| 38 | stunden-nach-fiche | à venir | app, App.jsx l.20011, clé ma:stunden_nach_fiche_1121 AUS | OUI M6 après mesure ; OUI M3 demandé ; SEUL |
+| 38 | stunden-nach-fiche | (à froid) | app, App.jsx l.20011, clé ma:stunden_nach_fiche_1121 AUS | défaut LATENT (saqc) : PAS cette nuit ; après CONF2-1 ; SEUL, OUI M3 |
+| 39 | css-m-antrag-zeile | m8/nuit-css-m-antrag-zeile-1121 @94bf1a8362 (arbre ea60fed6912a) | styles.js l.21054 | portes 0 ; train styles.js |
+| 22b | maheute-homonym (tête finale) | m8/nuit-maheute-homonym-1121 @59776a94bc (arbre f545d11ff150) | voir n°22 | R9 PASS, LAUF 4 à 0 ; SEUL |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
