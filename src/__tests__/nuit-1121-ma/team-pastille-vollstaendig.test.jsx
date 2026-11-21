@@ -20,7 +20,7 @@ vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()),
 vi.mock("../../modules/chat/hooks.js", () => ({ useMaBaustellen: () => [{ id: "k1", baustelle: "BS-01" }], useSchichtUnread: () => ({ k1: 2 }), useMeineAbteilungsFaeden: () => [{ ungelesen: 1 }] }));
 vi.mock("../../modules/ln/hooks.js", () => ({ useSakraKanal: () => ({ nachrichten: [], bilanz: BILANZ }) }));
 vi.mock("../../modules/anschlaege/hooks.js", () => ({ useAnschlaege: () => ({ liste: [], ungelesen: BRETT }) }));
-vi.mock("../../lib/woche.js", async (orig) => ({ ...(await orig()), istSakra: () => SAKRA }));
+vi.mock("../../modules/ln/logic.js", async (orig) => ({ ...(await orig()), istSakra: () => SAKRA }));
 
 const { renderToStaticMarkup } = await import("react-dom/server");
 const { teamUngelesenSumme } = await import("../../modules/maHeute/logic.js");

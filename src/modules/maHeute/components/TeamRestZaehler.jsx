@@ -5,7 +5,7 @@
 // Lire un compte ne marque rien comme lu.
 import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { istSakra } from "../../../lib/woche.js";
+import { istSakra } from "../../ln/logic.js";
 import { useSakraKanal } from "../../ln/hooks.js";
 import { useAnschlaege } from "../../anschlaege/hooks.js";
 import { teamLeser } from "../../maTeamB1/teamLeser.js";
