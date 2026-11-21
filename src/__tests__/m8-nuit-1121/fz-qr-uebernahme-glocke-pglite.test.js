@@ -20,7 +20,8 @@ import fs from "node:fs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import path from "node:path";
 
 vi.mock("@supabase/supabase-js", async () => {
   const m = globalThis.__k4Rest || (globalThis.__k4Rest = await import("../w4/_pglite-rest.js"));
@@ -164,7 +165,7 @@ describe("NUIT 21.11 · Fuhrpark — reprise par QR : le conducteur précédent 
     const g = await beimVorherigen(`fz-entzug:${FZ}:${KONTEN.C.maKv}`);
     expect(g).toHaveLength(1);
     expect(g[0].titel).toBe("Fahrzeug nicht mehr zugeordnet");
-    expect(g[0].text).toBe("B-PL 1 ist dir nicht mehr zugeordnet.");
+    expect(g[0].text).toBe("B-PL 1 · Pool-Bus ist dir nicht mehr zugeordnet.");
     // après l'attribution qui suit le PV : le véhicule est au repreneur, la période du précédent est close
     const W = WELT(); W.fahrzeuge[0].mitarbeiterId = KONTEN.A.maKv; W.zuordnungen[0].bis = "2026-11-21";
     await fuhrparkSetzen(W);
@@ -179,7 +180,8 @@ describe("NUIT 21.11 · Fuhrpark — reprise par QR : le conducteur précédent 
     const g = await beimVorherigen("fz-protokoll-ma-vorher:" + PV);
     expect(g[0].titel).toBe("Fahrzeug weitergegeben");
     expect(g[0].text).not.toMatch(/erfunden/);
-    expect(g[0].prioritaet).not.toBe("kritisch");
+    expect(g[0].prioritaet).toBe("info");
+    expect(g[0].ziel).toEqual({ tab: "profil", fzProtokoll: PV });
   }, 120000);
 
   describe("témoins : tout le reste reste refusé (42501)", () => {
@@ -196,5 +198,52 @@ describe("NUIT 21.11 · Fuhrpark — reprise par QR : le conducteur précédent 
     it("autre destinataire : « nicht mehr zugeordnet » à un tiers", () => refuse(ENTZUG(FZ, KZ, "m8n-ma-dritt")), 120000);
     it("l'id du bon PV sous un autre type de cloche", () => refuse((D) => ({ ...WEITER()(D), typ: "mitteilung" })), 120000);
     it("le bon type sans id de fait (cloche libre à un collègue)", () => refuse((D) => ({ ...WEITER()(D), id: "frei-1" })), 120000);
+  });
+  // ---- la migration elle-même (ces cas changent la fonction : ils passent en dernier et la remettent) ----
+  describe("la migration 20261121030000 : rejouable, garde d'arrêt, retour", () => {
+    const DATEI = "20261121030000_m8_fz_qr_uebernahme_glocke.sql", VON_0711 = "20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql";
+    const sql = (f) => fs.readFileSync(path.join(MIG, f), "utf8");
+    const md5 = async () => (await alsDienst(`select md5(p.prosrc) as m from pg_proc p where p.oid = to_regprocedure('public.glocke_kollegen_sachverhalt(text, text, text, text[], text)')`)).rows[0].m;
+    const spiele = (text) => G.reihe(async () => { await G.db.query("select set_config('request.jwt.claims', '', false)"); try { await G.db.exec(text); return "ok"; } catch (e) { return String((e && e.message) || e); } });
+    const rechte = async () => (await alsDienst(`select has_function_privilege('authenticated', 'public.glocke_kollegen_sachverhalt(text, text, text, text[], text)', 'execute') as a,
+      has_function_privilege('anon', 'public.glocke_kollegen_sachverhalt(text, text, text, text[], text)', 'execute') as b`)).rows[0];
+    // le seul bloc de la fonction dans la migration du 07.11 — c'est le RETOUR écrit en tête du fichier
+    const block0711 = () => { const t = sql(VON_0711); const a = t.indexOf("create or replace function public.glocke_kollegen_sachverhalt("); return t.slice(a, t.indexOf("end $$;", a) + "end $$;".length); };
+
+    it("le fichier ne porte ni DELETE, ni DROP, ni TRUNCATE, ni table, ni glocke_senden redéfinie", () => {
+      const code = sql(DATEI).split("\n").filter((l) => !/^\s*--/.test(l)).join("\n");
+      expect(code).not.toMatch(/\b(delete\s+from|drop\s|truncate|alter\s+table|create\s+table|insert\s+into|update\s+public)/i);
+      expect(code).not.toMatch(/function\s+public\.glocke_senden/i);
+      expect(code.match(/create or replace function/gi)).toHaveLength(1);
+    });
+    it("la fonction reste interne : ni authenticated ni anon ne l'exécutent", async () => {
+      expect(await rechte()).toEqual({ a: false, b: false });
+    }, 120000);
+    it("rejouable : jouée une 2e puis une 3e fois, même corps, même comportement", async () => {
+      const vorher = await md5();
+      expect(await spiele(sql(DATEI))).toBe("ok");
+      expect(await spiele(sql(DATEI))).toBe("ok");
+      expect(await md5()).toBe(vorher);
+      expect(await rechte()).toEqual({ a: false, b: false });
+      await weltSetzen();
+      expect(await vomNeuen(WEITER())).toBe("ok");
+    }, 120000);
+    it("garde d'arrêt : un corps inconnu arrête la migration, rien n'est écrasé", async () => {
+      const unbekannt = block0711().replace("v_ich := coalesce(nullif(btrim(v_ich), ''), 'Ein Kollege');", "v_ich := coalesce(nullif(btrim(v_ich), ''), 'Jemand');");
+      expect(unbekannt).not.toBe(block0711());
+      expect(await spiele(unbekannt)).toBe("ok");
+      const fremd = await md5();
+      expect(await spiele(sql(DATEI))).toMatch(/unbekannten Stand/);
+      expect(await md5()).toBe(fremd);
+    }, 120000);
+    it("retour : le bloc du 07.11 rejoué, les deux cloches sont de nouveau refusées ; la migration rejouée les rouvre", async () => {
+      expect(await spiele(block0711())).toBe("ok");
+      await weltSetzen();
+      expect(await vomNeuen(WEITER())).toMatch(REFUS);
+      expect(await vomNeuen(ENTZUG())).toMatch(REFUS);
+      expect(await spiele(sql(DATEI))).toBe("ok");
+      expect(await vomNeuen(WEITER())).toBe("ok");
+      expect(await vomNeuen(ENTZUG())).toBe("ok");
+    }, 120000);
   });
 });
