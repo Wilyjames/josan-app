@@ -1,11 +1,11 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 07:52 (Berlin). 271 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 07:52 (Berlin). 272 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 54 |
-| Décidé · lot à faire | 21 |
+| Décidé · lot à faire | 22 |
 | Rendu · prochain train | 5 |
 | Trains HN3 · HN4 · HN5 · en tests | 18 |
 | Train styles.js | 14 |
@@ -77,7 +77,7 @@ Mis à jour : 21/11 07:52 (Berlin). 271 sujets. Page : https://claude.ai/artifac
 | 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 | 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 
-## Décidé · lot à faire (21)
+## Décidé · lot à faire (22)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -102,6 +102,7 @@ Mis à jour : 21/11 07:52 (Berlin). 271 sujets. Page : https://claude.ai/artifac
 | 267 | [lot] ks-anfrage-glocke-weg : nuit 21.11 · Kraftstoff : la demande tranchée (annehmen / ablehnen) quitte la cloche « Neue Kraftstoff-Anfrage » du Manager — derrière le Schal | m8/nuit-ks-anfrage-glocke-weg-1121 @28cd6d2e07 | RENDU F3 attendu ; HN6 si sans clé ou clé AUS, revue CTRL |
 | 269 | [lot] dc-protokoll-widerrufen : un Übergabe-Protokoll révoqué porte « · widerrufen » dans son nom (texte seul) | m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 | RENDU F3 attendu ; HN6 |
 | 270 | [lot] leiste-fahrten-name : une saisie retenue des Fahrten se nomme « Fahrten » au lieu de state:fahrge… (Leiste / Diagnose) | m8/nuit-leiste-fahrten-name-1121 @04434acf22 | RENDU F3 attendu ; HN6 |
+| 272 | [lot] css-d-akte-probe-hover : css-d-akte-probe-hover : « Audit-Probe » survolé garde son encre foncée sur l'or (styles.js l. 16293, 1+/1−, 21440 lignes) | m8/nuit-css-d-akte-probe-hover-1121 @b8e97594bd | RENDU F3 attendu ; HN6 |
 
 ## Rendu · prochain train (5)
 
