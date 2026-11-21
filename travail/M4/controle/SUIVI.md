@@ -3650,3 +3650,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 06:05Z · HN3 remède ce457965d8 (+1 ligne au générateur, scripts seul) : CONFORME. mq2-generator-regen rouge sur 69022d344d, vert sur la tête. 11 fichiers liés : 41/41. Nouvelle tête HN3 confirmée. c11 : HN4 fusionné sur ce457965d8, mq2 vert et non sauté. c12 : sauté ≠ vert.
 
 - 06:08Z · M3 agiv (OUI n°152 → c3 levée), vz1u (ln:* hors paie → ln:glocken en G1c, 3 ln en G2), dbze (OUI vitesse) : lus, réponse écrite. Cartes de groupe calculées depuis K38 (repro K39 OK) : G1a 1026 999787267aab, G1b 1029 0bedd8344209, G1c 1033 9aa832cfd05a, G2a 1037 9387880fb974, G2b 1041 39aa201fdfd9, G3a 1042 8e29a29f9f77 (ordre fixé ; recalcul si l'ordre change).
+
+- 06:12Z · HN3 2e remède bf72681b35 (material l.144, 1+/1−, même comportement, conforme au sens de n142 ⑨) : CODE CONFORME, material + n146 + ereignisse 187 fichiers 2039/2039. Règle n°7 : suite entière requise sur une tête qui contient bf72681b35. Recommandé : A, fondre HN3 dans HN5 (une suite, une pose). Sinon B, suite entière sur bf72681b35 puis pose.
