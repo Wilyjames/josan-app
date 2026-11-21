@@ -4338,3 +4338,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Suite : T1, T4, T6, T7, T8 à 0 rouge. T2, T3 et T5 rouges par les gardes du lanceur ou la charge (verts seuls) ; piège 38/38, 0 sortie. Pas de paie.
   - Conditions : staging, puis STOP pour mon cmp des assets contre builds/v8e2-adf5 (SqJnvQ8_, Dl4CqZmI, BZ6XEVhl), puis prod, un +5, M3 (b)+(c). Les clés n°70, n°148, n°241 restent AUS.
 - 18:05Z · **R9 n°184 : OUI au plan, option A** (préparation par l'app : vider l'Ist, puis ressaisir exactement l'heure du plan). Option B (UPDATE SQL) refusée. Mot de passe par l'outil r9 seul (option (a)). Carte staging relue en P0 et remise en P4. STOP sur toute cloche hors compte de test, sur un Ist différent du plan, sur un dialogue, ou sans renvoi en 2 min.
+
+- 18:07Z · **cmp n°238 PROD : IDENTIQUE** (carte-prod-1803Z = G3-238 : 1047, 0 écart). Prod = 55bb + 1047 2dbd9af4561e. +5 à 18:08:53Z.
+- 18:07Z · **R9 n°114 lohn:vws_zeile_eingabe_1121 : PASS QUALIFIÉ ; carte 1048 3331e37e47d6 ; GO après le +5 de n°238.**
+  - Écran PASS ; écriture PASS (2209 → 2210) ; 200 refusé ; AUS = prod. « Nur lesen » par le banc (C4/C9).
+  - Journal +0 accepté : verlauf:ganz = aus en prod aussi (G3-238), donc même comportement en prod.
+  - Incident au_fehlt (12 cloches, dont 5 vers des profils non test ; 0 lue, 0 push ; retirées à 18:00:12Z, auteur à identifier) : déclaré, sans lien avec la clé.
+  - Nouvelles règles : un seul R9 à la fois au staging ; pour une session Dispo, abort de glocke_senden « au-fehlt » pendant le R9 (n°184 compris).
+- 18:07Z · **R9 n°17 : ÉCHEC** (390 px, colonne Ist coupée). Correctif CSS M8 (remplacement), puis nouveau R9.
