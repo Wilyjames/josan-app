@@ -40,8 +40,8 @@ const bild = (chats, p = {}) => renderToStaticMarkup(
     von="ma" maId="m1" name="Max Probe" toast={() => {}} aufgeklappt {...p} />);
 const knoepfe = (html) => (html.match(/data-a="kfChatZuruecknehmen"/g) || []).length;
 const an = () => { karte[TUER] = "an"; karte[KNOPF] = "an"; };
-//  le geste vit dans le composant du bouton ; import tardif : sans le fichier, seuls les cas ③ rougissent
-const KNOPF_DATEI = "../../modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx";
+//  le geste vit à côté du composant du bouton ; import tardif : sans le fichier, seuls les cas ③ rougissent
+const KNOPF_DATEI = "../../modules/kraftstoff/chatZuruecknehmenKlick.js";
 const CZ = { chatZuruecknehmenKlick: async (a) => (await import(/* @vite-ignore */ KNOPF_DATEI)).chatZuruecknehmenKlick(a) };
 
 beforeEach(() => { for (const k of Object.keys(karte)) delete karte[k]; });

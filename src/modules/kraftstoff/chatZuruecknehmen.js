@@ -26,3 +26,26 @@ export function darfChatZuruecknehmen(msg, { von, maId = null, anfrageMaId = nul
   const ts = Date.parse(msg.createdAt || "");
   return Number.isFinite(ts) && jetzt - ts <= CHAT_ZURUECKNEHMEN_FENSTER_MS;
 }
+
+// ------------------------------------------------------------
+//  NUIT 21.11.2026 (décision de M6 56dn) — LE BOUTON, sous une clé NEUVE, AUS par défaut :
+//  read_from["kraftstoff:chat_zuruecknehmen_knopf_1121"]. La clé du 13.11 reste la PORTE ; la neuve MONTRE le
+//  bouton, « Nachricht zurückgenommen » à la place du texte, et sort le message retiré de la pastille. Elle ne
+//  vaut que porte ouverte : un bouton que la porte refuserait ne s'affiche pas. AUS : l'écran d'aujourd'hui.
+// ------------------------------------------------------------
+export const CHAT_ZURUECKNEHMEN_KNOPF_SCHALTER = "kraftstoff:chat_zuruecknehmen_knopf_1121";
+export function chatZuruecknehmenKnopfAn() { try { return schalterAn(CHAT_ZURUECKNEHMEN_KNOPF_SCHALTER) && chatZuruecknehmenAn(); } catch { return false; } }
+
+/** La cloche du fil (`ks-chat:<tx>` vers le Mitarbeiter, `ks-chat-ma:<tx>` vers le bureau) porte l'extrait du DERNIER
+ *  message de son camp. Si c'est lui qu'on retire, elle part aussi — EN TÂCHE DE FOND : le geste n'attend pas le
+ *  retrait et n'en reçoit aucune erreur (règle du train n°1). Un message plus ancien : la cloche porte le suivant, elle reste. */
+export function chatGlockeNachZuruecknehmen({ chats, msg, zurueckziehen }) {
+  try {
+    if (!msg || typeof zurueckziehen !== "function") return;
+    const letzter = (chats || []).filter((m) => m && m.transaktionId === msg.transaktionId && m.von === msg.von)
+      .reduce((a, m) => (!a || String(m.createdAt || "") >= String(a.createdAt || "") ? m : a), null);
+    if (!letzter || letzter.id !== msg.id) return;
+    const id = (msg.von === "ma" ? "ks-chat-ma:" : "ks-chat:") + msg.transaktionId;
+    void Promise.resolve().then(() => zurueckziehen(id)).catch(() => {});
+  } catch { /* la cloche ne défait jamais le geste */ }
+}

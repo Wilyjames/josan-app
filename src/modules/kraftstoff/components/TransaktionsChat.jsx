@@ -18,7 +18,7 @@ import { tt } from "../../../i18n.js";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
-import { clean, tsLabel } from "../../../lib/format.js";
+import { clean, tsLabel } from "../../../lib/format.js"; import { chatZuruecknehmenKnopfAn, darfChatZuruecknehmen } from "../chatZuruecknehmen.js"; import ChatZuruecknehmenKnopf from "./ChatZuruecknehmenKnopf.jsx";   // NUIT 21.11 : le bouton « Zurücknehmen », sous clé neuve AUS — aucune ligne ne bouge
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le fil se LIT entièrement ; seule la
 //  plume s'abstient quand ce sont des yeux étrangers qui regardent la vue du
@@ -53,12 +53,12 @@ function gelesenSchreiben(von, transaktionId, ts) {
 
 export default function TransaktionsChat({
   transaktionId, chats, chatSenden, von = "kraftstoff", name, toast,
-  offenStandard = false, titel = null, nurLesen = false,
+  offenStandard = false, titel = null, nurLesen = false, chatZuruecknehmen = null, maId = null,
   // 09.11 APRÈS-A : la feuille Tank du MA (maB3/TankBlattFil) montre le fil déjà ouvert ; l'ouvrir, c'est le lire.
   aufgeklappt = false,
 }) {
   const [text, setText] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const knopf = chatZuruecknehmenKnopfAn();   // clé neuve AUS : l'écran d'aujourd'hui
   // La marque de lecture de CE visiteur sur CE fil. Elle est lue une fois, au
   // montage, et avance quand il ouvre le fil.
   const [gelesenBis, setGelesenBis] = useState(() => gelesenLesen(von, transaktionId));
@@ -68,7 +68,7 @@ export default function TransaktionsChat({
 
   // Le point rouge : un message de l'autre camp PLUS RECENT que la derniere
   // lecture. Sans marque de lecture, le fil se comporte comme avant.
-  const neu = faden.filter((c) => c.von !== von
+  const neu = faden.filter((c) => c.von !== von && !(knopf && c.zurueckgenommen)
     && String(c.createdAt || "") > String(gelesenBis || ""));
   const vomAnderen = neu.length;
   // `offenStandard` ne vaut plus « le gestionnaire a ecrit un jour », mais
@@ -114,8 +114,8 @@ export default function TransaktionsChat({
             <span className="kf-txmsg-w">
               {c.name || (c.von === "ma" ? tt("Mitarbeiter") : tt("Kraftstoff"))}
             </span>
-            <span className="kf-txmsg-t">{c.text}</span>
-            <span className="kf-txmsg-d">{tsLabel(c.createdAt)}</span>
+            {knopf && c.zurueckgenommen ? <span className="kf-txmsg-t" data-zurueckgenommen="1"><i>{tt("Nachricht zurückgenommen")}</i></span> : <span className="kf-txmsg-t">{c.text}</span>}
+            <span className="kf-txmsg-d">{tsLabel(c.createdAt)}</span>{knopf && !nurLesen && chatZuruecknehmen && darfChatZuruecknehmen(c, { von, maId, anfrageMaId: maId }) && <ChatZuruecknehmenKnopf nachricht={c} von={von} name={name} chatZuruecknehmen={chatZuruecknehmen} toast={toast} />}
           </div>
         ))}
         {!faden.length && <div className="hint">{tt("Noch keine Nachrichten zu dieser Transaktion.")}</div>}

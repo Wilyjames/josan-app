@@ -5,7 +5,7 @@
 import TransaktionsChat from "../kraftstoff/components/TransaktionsChat.jsx";
 import "./tank-fil.css";
 
-export default function TankBlattFil({ anfrage: a, chats = [], chatSenden, name = "", toast, nurLesen = false, onClose, onZurueck }) {
+export default function TankBlattFil({ anfrage: a, chats = [], chatSenden, chatZuruecknehmen = null, name = "", toast, nurLesen = false, onClose, onZurueck }) {
   const tx = a && a.transaktion;
   return (
     <>
@@ -22,7 +22,7 @@ export default function TankBlattFil({ anfrage: a, chats = [], chatSenden, name 
         </button>
       </div>
       <div className="mx-sh-b mxb3-fil" data-anker="tank-fil">
-        {tx ? <TransaktionsChat transaktionId={tx.id} chats={chats} chatSenden={chatSenden} von="ma" name={name} toast={toast}
+        {tx ? <TransaktionsChat transaktionId={tx.id} chats={chats} chatSenden={chatSenden} von="ma" name={name} toast={toast} chatZuruecknehmen={chatZuruecknehmen} maId={a.maId}
           nurLesen={nurLesen} titel="Nachrichten zum Tankbeleg" aufgeklappt />
           : <p className="mx-lead">{"Der Nachrichtenfaden öffnet sich, sobald Kraftstoff das Geld gesendet hat."}</p>}
       </div>

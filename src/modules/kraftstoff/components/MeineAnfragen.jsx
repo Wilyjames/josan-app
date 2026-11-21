@@ -409,7 +409,7 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
 //  Verlauf restent lus ; déposer ou compléter un justificatif au nom du
 //  salarié — de l'argent — ne se monte pas dans la vue empruntée.
 export default function MeineAnfragen({ me, toast, nurLesen = false }) {
-  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
+  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden, chatZuruecknehmen } = useKraftstoff(me);
   //  23.10.2026 · Wortlaut de Proprietaire — le Beleg que l homme a envoye, il doit
   //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
   //  telechargement muet.
@@ -526,7 +526,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                 Il s'ouvre tout seul quand il y a un message non lu de sa part. */}
             {a.transaktion && (
               <TransaktionsChat transaktionId={a.transaktion.id} chats={chats} nurLesen={nurLesen}
-                chatSenden={chatSenden} von="ma" name={(me && me.name) || ""} toast={toast}
+                chatSenden={chatSenden} chatZuruecknehmen={chatZuruecknehmen} maId={a.maId} von="ma" name={(me && me.name) || ""} toast={toast}
                 titel={tt("Nachrichten zum Tankbeleg")}
                 offenStandard={(chats || []).some((c) => c.transaktionId === a.transaktion.id && c.von !== "ma")} />
             )}

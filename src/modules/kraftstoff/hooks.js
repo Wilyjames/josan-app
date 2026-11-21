@@ -60,7 +60,7 @@ export function useKraftstoff(me) {
         const r = await kraftstoffRepository.chatSenden({ ...args, von: "ma" });
         refresh();
         return r;
-      },
+      }, chatZuruecknehmen: async (args) => { const r = await kraftstoffRepository.chatZuruecknehmen({ ...args, von: "ma", maId }); refresh(); return r; },   // NUIT 21.11 : le Mitarbeiter retire SON message — le relais pose son côté et SA fiche, jamais l'écran
       einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
         const offline = istOffline();
         const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
@@ -255,7 +255,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       // Recht gelockert — nur das bestehende kommt jetzt immer an.
       aufrechnungFreischalten: entscheidung((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
-      chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
+      chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)), chatZuruecknehmen: aktion((a) => kraftstoffRepository.chatZuruecknehmen(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
       rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)),   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
       rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),

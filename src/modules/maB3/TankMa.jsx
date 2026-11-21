@@ -362,7 +362,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           {blatt.art === "det" && t04 && anfragen.find((x) => x.id === blatt.id) && <TankMaAktionen anfrage={anfragen.find((x) => x.id === blatt.id)} me={me} toast={toast}
             onFertig={() => { setBlatt(null); kf.refresh && kf.refresh(); }} />} {blatt.art === "det" && korr && korrigierbar(anfragen.find((x) => x.id === blatt.id)) && ( <div className="mx-sh-f" data-hotfix-tank="korrektur"> <button type="button" className="mx-btn gold" data-a="tkAnfrageKorrigieren" onClick={() => setBlatt({ art: "korr", id: blatt.id })}>{"Anfrage korrigieren"}</button> </div>)} {blatt.art === "korr" && korr && korrigierbar(anfragen.find((x) => x.id === blatt.id)) && <TankBlattNeu me={me} name={name} sd={sd} toast={toast} korrektur={anfragen.find((x) => x.id === blatt.id)} onClose={() => setBlatt({ art: "det", id: blatt.id })} />}
           {blatt.art === "fil" && anfragen.find((x) => x.id === blatt.id) && <TankBlattFil anfrage={anfragen.find((x) => x.id === blatt.id)}
-            chats={kf.chats || []} chatSenden={kf.chatSenden} name={(me && me.name) || name || ""} toast={toast} nurLesen={nurLesen}
+            chats={kf.chats || []} chatSenden={kf.chatSenden} chatZuruecknehmen={kf.chatZuruecknehmen} name={(me && me.name) || name || ""} toast={toast} nurLesen={nurLesen}
             onClose={() => setBlatt(null)} onZurueck={() => setBlatt({ art: "det", id: blatt.id })} />}
           {blatt.art === "beleg" && anfragen.find((x) => x.id === blatt.id) && <TankBlattBeleg anfrage={anfragen.find((x) => x.id === blatt.id)}
             onEinreichen={kf.belegEinreichen} onErgaenzen={kf.belegErgaenzen} toast={toast} onClose={() => setBlatt(null)} />}
