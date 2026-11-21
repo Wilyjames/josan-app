@@ -150,7 +150,8 @@ describe("lot n°97 · le câblage des écrans (lu dans la source : pas de DOM a
       const deps = { nurLesen: false, sperrHinweis: () => {}, data: { weeks: [w] }, weekEinsaetze: () => [E2], gleicherName: (x, y) => x === y, selbstAntwortErlaubt: () => true,
         queryClient: { invalidateQueries: () => {} }, bestaetigungRepository: { antwort }, bstKey: sKey, bstSchnappschuss: () => ({}), bstAlleSchichten: () => [], name: NAME,
         tt: (x) => x, toast: (...t) => toasts.push(t), frage: async () => ({ ok: true, text: "krank" }),
-        wartetInSchlange: () => wartet, WARTET_TEXT: WARTET, antwortFehlerMeldung };
+        wartetInSchlange: () => wartet, WARTET_TEXT: WARTET, antwortFehlerMeldung,
+        refusGlockeMsgsAn: () => false, abgelehntZeile: () => null, setMsgsSicht: () => {}, me: null };   // n°234 (v8f) : la ligne du refus au fil, clé AUS ici — les noms du bloc, inertes
       const fn = new Function(...Object.keys(deps), `"use strict"; return (${src});`)(...Object.values(deps));
       const r = await fn({ ziel: { weekTag: w.tag, block: E2.block, tag: E2.tag } }, "ablehnen", {});
       return { r, toasts }; };
