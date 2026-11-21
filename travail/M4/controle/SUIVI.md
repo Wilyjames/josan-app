@@ -4133,3 +4133,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - **(c) d'abord** (compte Büro de test, vue Zeiterfassung Sakra, chemin vérifié dans le code) ;
     - (b) seulement après OUI CTRL sur la liste des gestes.
   - Les mots de passe r9-* changés par l'outil r9 à chaque connexion : comptes de test, admis ; valeurs jamais au bus.
+
+- 15:52Z · **n°70 kasten-fluss 0d918acb67 (sur 910f) : CODE CONFORME.**
+  - Clé planung:kasten_fluss_1121, sur === true dans un try/catch. Clé AUS : kastenFlussStattSprung() rend false et retire l'attribut s'il est présent ; scrollDetail est le saut d'hier.
+  - Le CSS ne s'applique que sous [data-kasten-fluss], posé seulement sous AN et en fenêtre ≥ 621 px. Téléphone : inchangé.
+  - App.jsx : 2 lignes remplacées (l'import, et un garde en tête de scrollDetail) ; le div.k2-detail est intact.
+  - Banc navigateur : 3/11 rouges sur 07cf07f254 → vert.
+  - **Bancs d'ancre (règle CTRL)** : les 43 fichiers qui citent scrollDetail, k2-detail, chef-uniques, sim5-kasten ou styles passent à 347/347.
+  - Pas de repository, pas de paie, pas de [condition] FILE.
+  - Pour l'empiler : fusion pure dans le train suivant.
