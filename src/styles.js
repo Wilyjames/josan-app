@@ -3509,7 +3509,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    nette + indice visuel sur mobile (le conteneur .tbl-wrap/.table-scroll scrolle). */
 @media(max-width:760px){
   .tbl-wrap,.table-scroll{-webkit-overflow-scrolling:touch;overflow-x:auto;position:relative}
-  .tbl-wrap table,.table-scroll table{min-width:max-content}
+  .tbl-wrap table,.table-scroll table{min-width:max-content} .table-scroll .tbl.tbl-schreibrechte{min-width:0}/* HOTFIX 21.11 (M8) : Schreibrechte — les rôles se replient au lieu d'étirer la table à 1912 px */
 }
 
 /* ============================================================

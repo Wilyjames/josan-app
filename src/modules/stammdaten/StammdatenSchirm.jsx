@@ -1063,7 +1063,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         efface la surcharge et rend la règle du Wortlaut. */}
     {darfRechteRegeln&&<Sec anker="stammdaten.schreibrechte" sprung="rechte" n="🔑" t="SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN"
       sub={'Standard = Regel des Wortlauts. Ein Haken ersetzt die Standard-Liste dieses Bereichs; der Administrator bleibt immer dabei. Die letzte Rolle lässt sich nicht abwählen — eine leere Liste würde nichts ändern, der Standard bliebe stehen.'}>
-      {rechteOffen?<div className="table-scroll"><table className="tbl">
+      {rechteOffen?<div className="table-scroll ts-karten"><table className="tbl tbl-karten tbl-schreibrechte">{/* HOTFIX 21.11 (M8) : vide au téléphone (min-width:max-content) → cartes sous 620 px */}
         <thead><tr><th>{tt("Bereich")}</th><th>{tt("Rollen")}</th><th/></tr></thead>
         <tbody>{Object.keys(SCHREIB_BEREICHE).map(b=>{
           const eigen=rechteGeladen()?[...schreibRollen(b,null)].sort().join()!==[...(standardRollen("schreiben."+b)||[])].sort().join():Array.isArray((sd.schreibrechte||{})[b])&&(sd.schreibrechte||{})[b].length>0;   // W4 : « eigen » = la table diffère du standard du code
@@ -1074,15 +1074,15 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
                 seul écran qui distribue les droits d'écriture. Celui qui règle
                 les droits est aussi celui qui peut ne pas lire l'allemand :
                 sans tt(), il cochait des cases dont il ne savait pas le nom. */}
-            <td><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>
-            <td><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["master",...DROLE_ORDER].map(r=>(
+            <td data-lbl={tt("Bereich")}><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>
+            <td data-lbl={tt("Rollen")}><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["master",...DROLE_ORDER].map(r=>(
               <label key={r} className="lbl" style={{display:"flex",gap:4,alignItems:"center",margin:0}}>
                 {/* Q9 (03.09, Proprietaire) : les profils qui changent les droits gardent
                     le leur la ou le standard les porte — plus seulement l Administrator. */}
                 <input type="checkbox" data-anker={"schreibrecht."+b+"."+r} disabled={unentziehbar(b).includes(r)} checked={aktiv.includes(r)}
                   onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
-            <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
+            <td data-lbl="">{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
         </tbody></table></div>:rechteKnopf}</Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.alle_rechte" n="🛡" t="Alle Rechte — Lesen, Schreiben, Menüs, Sonderrechte" sub="Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die letzte Rolle eines Rechts und das eigene Recht „Rechte ändern“ lassen sich nicht entfernen.">{rechteOffen?<RechteMatrix supabase={rechteSb} toast={toast} tt={tt}/>:rechteKnopf}</Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.module_je_profil" n="🧩" t="Module je Profil — kein · Lesen · Schreiben · Lesen + Schreiben" sub="Je Profil jedes Modul (Menüeintrag) einstellen: Lesen gibt Menü und Leserechte, Schreiben die Schreib-Bereiche. Beträge, Sätze und Gesundheit kommen nie über „Lesen“ — eigener Schalter oben. Vorschau, dann Speichern.">{rechteOffen?<ModuleJeProfil supabase={rechteSb} toast={toast} tt={tt}/>:rechteKnopf}</Sec>}
     <Sec anker="stammdaten.mitarbeiter" sprung="mitarbeiter" ordnung={STAMM_ORDNUNG.mitarbeiter} n="MA" t={`Mitarbeiter (${sd.mitarbeiter.length})`}>
       {/* ============================================================
