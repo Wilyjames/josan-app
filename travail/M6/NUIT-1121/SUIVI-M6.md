@@ -1,14 +1,14 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:40 (Berlin). 324 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:40 (Berlin). 325 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 116 |
-| Décidé · lot à faire | 59 |
+| Décidé · lot à faire | 58 |
 | Rendu · prochain train | 15 |
 | Trains en tests (HN6+7 · pile des seuls) | 11 |
-| Train styles.js | 1 |
+| Train styles.js | 2 |
 | Train des bancs | 8 |
 | À poser seul | 30 |
 | Attend M3 (paie / Bestätigung) | 0 |
@@ -16,7 +16,7 @@ Mis à jour : 21/11 11:40 (Berlin). 324 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 9 |
 | Constat à faire ou à mesurer | 11 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 60 |
+| Fermé · retiré · info | 61 |
 
 ## En prod (116)
 
@@ -139,7 +139,7 @@ Mis à jour : 21/11 11:40 (Berlin). 324 sujets. Page : https://claude.ai/artifac
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (59)
+## Décidé · lot à faire (58)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -181,7 +181,6 @@ Mis à jour : 21/11 11:40 (Berlin). 324 sujets. Page : https://claude.ai/artifac
 | 211 | [constat] dates ISO restantes : Lohn-Monat › Feiertage « 2026-01-01 » (Lohn → M3) ; Statistik wirtschaft.js l.140 ; cloches UnterkunftUebersicht l.427/455 (4y83) | — | lots texte sans clé ; Lohn avec OUI M3 |
 | 212 | [lot] n°158 suite : même motif (geste qui attend sa cloche) dans unterkunft/aufenthaltEntfernen.js l.44/50, elPrime.js l.152, kautionSchluessel.js l.83 (f19u) | m8/nuit-uk-glocke-hintergrund-reste-1121 (en cours F3) | RENDU @c4b129b563 (o5la) ; pile HN6 ; suite bettGlocke = n°232 |
 | 224 | [lot] fg-fahrer-abgeloest-glocke : « du fährst nicht mehr » de nouveau non lue au 2e remplacement du même conducteur (seit) | m8/nuit-fg-fahrer-abgeloest-glocke-1121 @c65b5babd3 | RENDU F3 attendu (pas de message à M6 encore) |
-| 225 | [constat] css-m-schicht-kacheln à 1280 px : SAP-Nr. coupé (75 px pour 101,5 px), pas de remède propre à 3 tuiles (b756) | — | CONSTAT Projektierung : VIVANT — tuiles coupées à 1280 (4500120017 veut 102 px, a 75) → LOT css-d-schicht-kacheln 1 ligne ma-app.js:1388 (règle téléphone à toutes largeurs), sans clé, banc à 1280 → F3 |
 | 227 | [constat] M8.lohn hors lot : ist-abweichung:<case> jamais retirée ; checkin_korrigiert absent de la liste de push de notify (4rn5) | — | cause = lot n°140 (OUI POSE M3) ; 227a empilé dessus chez projektierung ; nettoyage AUTORISÉ propriétaire 10:27Z (retrait app, jamais DELETE) via script n°144 |
 | 229 | [constat] ancienne relève planung (jamais au bus) : sur conf2-rouges « la chaîne de remplacement fusionne la semaine du serveur » ; « state:wa_ohne n'est pas renuméroté » (pkrr) | — | CONSTAT Projektierung : (a) fusion à 3 voies VOULUE et saine ; course étroite soupçonnée (ErsatzKetteHost.jsx:205) → BANC seul, lot seulement si rouge ; (b) wa_ohne relu par contenu, VOULU → CLOS |
 | 231 | [lot] « Ganze Woche bestätigen » gardée : cloche vers la Disposition jamais émise (bestaetigung/repository.js l.400, une ligne comme le n°96) (v1ev, ukqc, y7x7) | à coder F3 | banc rouge @2e62544179 ; clé AUS bestaetigung:gehalten_woche_glocke_1121 (OUI M3 5vun) ; remède à venir, OUI M3 sur la tête ; pile des seuls |
@@ -239,10 +238,11 @@ Mis à jour : 21/11 11:40 (Berlin). 324 sujets. Page : https://claude.ai/artifac
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | étage 3 v3 CONFORME (CTRL ot6h), build index-9jcL6n3l.js remplace BTvljPbd ; e2 sur f50975a5ea |
 
-## Train styles.js (1)
+## Train styles.js (2)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
+| 225 | [constat] css-m-schicht-kacheln à 1280 px : SAP-Nr. coupé (75 px pour 101,5 px), pas de remède propre à 3 tuiles (b756) | — | RENDU F3 : m8/nuit-css-mx-nums-1121 @fbb3aa1f83 (remplace le complément f3c4dbbee5 en prod) → revue CTRL, train styles |
 | 310 | [lot] css-d-206-nummer : numéro de tuile coupé (SAP-Nr., Share-ID à 1280) lisible par son title ; mise en page inchangée (OUI M3 xcf4) | m8/nuit-css-d-206-nummer-1121 @1df28241ea | RENDU F3 ; train styles (après HN6+7) |
 
 ## Train des bancs (8)
@@ -332,7 +332,7 @@ Mis à jour : 21/11 11:40 (Berlin). 324 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (60)
+## Fermé · retiré · info (61)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -396,3 +396,4 @@ Mis à jour : 21/11 11:40 (Berlin). 324 sujets. Page : https://claude.ai/artifac
 | 321 | [info] tête F3 n°190 REMPLACÉE par la pile v3 | m8/nuit-pose-beleg-verlust-1121 @23437c7f83 | ne pas poser ; exception F3 |
 | 323 | [info] branche du n°76 (migration glocke_senden E1②, clé AUS) | m8/nuit-glocke-eigene-zeile-1121 @5cfda8eb1d | voir n°76 ; migration : git show, staging, CTRL |
 | 324 | [info] branche du n°308 (écran Tausch 403 → texte, clé AUS) | m8/nuit-tausch-403-text-1121 @36069b731b | voir n°308 |
+| 325 | [info] branche du n°225 (.mx-nums, tuiles à toutes largeurs) | m8/nuit-css-mx-nums-1121 @fbb3aa1f83 | voir n°225 |
