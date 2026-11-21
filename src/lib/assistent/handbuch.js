@@ -23,7 +23,7 @@
 //  cible. Il n'y a pas de traduction automatique ici : rien ne sort de la
 //  maison, et un mot deviné vaut moins qu'un mot déclaré.
 // ============================================================
-import { ABSCHNITTE, HANDBUECHER } from "./handbuchIndex.js";
+import { ABSCHNITTE as ABSCHNITTE_PROD, HANDBUECHER as HANDBUECHER_PROD } from "./handbuchIndex.js"; import { ABSCHNITTE as ABSCHNITTE_DE, HANDBUECHER as HANDBUECHER_DE } from "./handbuchIndexDeutsch.js"; import { schalterAn as hbSchalterAn } from "../schalterKarte.js";   // n°112 T-12 (nuit 21.11) : l'index aux titres allemands sous assistent:handbuch_deutsch_titel_1121
 import { woerterVon, wortNormal } from "./worte.js";
 
 /**
@@ -43,7 +43,7 @@ import { woerterVon, wortNormal } from "./worte.js";
 export function handbuchName(stamm) {
   const s = String(stamm == null ? "" : stamm).trim();
   if (!s) return "";
-  const h = HANDBUECHER.find((x) => x.h === s);
+  const h = handbuecher().find((x) => x.h === s);
   return (h && h.name) || s;
 }
 
@@ -70,7 +70,7 @@ export const tagDeutsch = (tag) => {
 };
 
 export function handbuchStand(stamm) {
-  const h = HANDBUECHER.find((x) => x.h === stamm);
+  const h = handbuecher().find((x) => x.h === stamm);
   return (h && h.stand) || null;
 }
 
@@ -204,7 +204,7 @@ export function handbuchSuche(frage, { max = 3, handbuch = null } = {}) {
   if (!q.length) return [];
   const nur = handbuch ? String(handbuch).trim() : null;
   const scores = [];
-  for (const a of ABSCHNITTE) {
+  for (const a of abschnitte()) {
     if (nur && a.h !== nur) continue;
     const titelWoerter = woerterVon(a.t, 12);
     // Le manuel LUI-MÊME est un mot : « Lohn » demandé, le manuel « lohn »
@@ -248,7 +248,7 @@ export function handbuchSaetze(treffer, frage) {
   if (!t.length) {
     return [{
       grenze: true,
-      text: `In den ${HANDBUECHER.length} Handbüchern des Hauses steht nichts, was zu dieser Frage passt`
+      text: `In den ${handbuecher().length} Handbüchern des Hauses steht nichts, was zu dieser Frage passt`
         + (f ? ` („${f}“).` : ".")
         + " Ich schreibe keine Anleitung, die dort nicht steht.",
     }];
@@ -306,3 +306,17 @@ export function handbuchGeste(treffer) {
     anker: x.anker,
   };
 }
+
+// ============================================================
+//  NUIT 21.11.2026 · M8.fuhrpark · n°112 T-12 — LES TITRES DES MANUELS EN ALLEMAND. Les manuels (docs/handbuch) passent
+//  en allemand (textes de f988e53ff3) ; l'assistant ne lit l'index aux titres allemands (handbuchIndexDeutsch.js = l'index
+//  de f988e53ff3 : mêmes 35 manuels, 784 sections, ancres ; titres et mots allemands) que sous la clé NEUVE AUS
+//  read_from["assistent:handbuch_deutsch_titel_1121"] === "an" (fiche docs/schalter/assistent-handbuch-deutsch-titel-1121.md).
+//  AUS = l'index de la prod (handbuchIndex.js, inchangé) : réponses à l'octet, josan-16 et handbuch-deutsch-zuerst tenus.
+// ============================================================
+export const HANDBUCH_DEUTSCH_TITEL_SCHALTER = "assistent:handbuch_deutsch_titel_1121";
+export function handbuchDeutschTitelAn() {
+  try { return hbSchalterAn(HANDBUCH_DEUTSCH_TITEL_SCHALTER) === true; } catch { return false; }
+}
+export function handbuecher() { return handbuchDeutschTitelAn() ? HANDBUECHER_DE : HANDBUECHER_PROD; }
+export function abschnitte() { return handbuchDeutschTitelAn() ? ABSCHNITTE_DE : ABSCHNITTE_PROD; }

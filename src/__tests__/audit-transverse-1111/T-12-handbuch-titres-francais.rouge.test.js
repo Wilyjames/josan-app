@@ -6,6 +6,10 @@
 // À verdir : indexer les manuels allemands, ou écarter les « Notice ».
 import { describe, it, expect } from "vitest";
 import { handbuchSuche } from "../../lib/assistent/handbuch.js";
+// NUIT 21.11.2026 · M8.fuhrpark · n°112 : banc de f988e53ff3 repris MOT POUR MOT ; seul ajout, la clé neuve
+// assistent:handbuch_deutsch_titel_1121 est armée « an » (AUS = l'index de la prod : banc témoin T-12-handbuch-titel-aus.test.js).
+import { _readFromFuerBank } from "../../data/backendFlag.js";
+_readFromFuerBank({ "assistent:handbuch_deutsch_titel_1121": "an" });
 
 describe("T-12 · l'assistant ne cite pas de section en français", () => {
   it("Wie finde ich eine Rechnung? → aucun titre français", () => {

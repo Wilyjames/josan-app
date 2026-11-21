@@ -17,7 +17,7 @@ import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js";
 import { kiBereit } from "./ki.js";
 import { berlinTag } from "../../lib/dates.js";   // SM-11 / T-04
-import { HANDBUECHER } from "../../lib/assistent/handbuchIndex.js";
+import { handbuecher } from "../../lib/assistent/handbuch.js";   // n°112 T-12 (nuit 21.11) : l'index servi (prod, ou titres allemands sous assistent:handbuch_deutsch_titel_1121)
 import { spracheRaten } from "../../lib/assistent/grammatik.js";
 import { readFromKarte } from "../../data/backendFlag.js";
 
@@ -152,8 +152,8 @@ export function deutschZuerstAn(karte) {
 /** La phrase qui prévient, en allemand (l'écran la traduit comme les autres). */
 export const NUR_FRANZOESISCH = "Nur auf Französisch verfügbar: zu dieser Frage hat kein deutsches Handbuch einen Abschnitt.";
 /** Un manuel est français quand son titre l'est (« Notice … ») — lu dans l'index, jamais deviné. */
-const FRANZOESISCHE_HEFTE = new Set(HANDBUECHER.filter((h) => /^Notice\b/i.test(String(h.titel || ""))).map((h) => h.h));
-export const handbuchFranzoesisch = (stamm) => FRANZOESISCHE_HEFTE.has(String(stamm || ""));
+const franzoesischeHefte = () => new Set(handbuecher().filter((h) => /^Notice\b/i.test(String(h.titel || ""))).map((h) => h.h));
+export const handbuchFranzoesisch = (stamm) => franzoesischeHefte().has(String(stamm || ""));
 /** Question allemande, ou profil réglé en allemand. */
 export const deutschGefragt = (q, sprache) => sprache === "de" || spracheRaten(String(q || ""), sprache || null) === "de";
 /** L'Unterweisung du profil (`unterweisung-<drole>`, le Mitarbeiter sans drole), si l'index la connaît. */
@@ -161,13 +161,13 @@ export function eigeneUnterweisung(kontext) {
   const k = kontext && typeof kontext === "object" ? kontext : null;
   if (!k) return null;
   const s = "unterweisung-" + (k.drole ? String(k.drole) : "mitarbeiter");
-  return HANDBUECHER.some((h) => h.h === s) ? s : null;
+  return handbuecher().some((h) => h.h === s) ? s : null;
 }
 const traegt = (x) => (x.woerter || []).some((w) => String(w).length >= 6 && !LEERE_WOERTER.has(w));
 
 function handbuchAntwortDeutsch(q, sprache, kontext) {
   const gesehen = new Set();
-  const alle = handbuchSuche(q, { max: HANDBUECHER.length * 1000 })
+  const alle = handbuchSuche(q, { max: handbuecher().length * 1000 })
     .filter(traegt)
     .filter((x) => { const k = x.handbuch + "|" + x.titel; if (gesehen.has(k)) return false; gesehen.add(k); return true; });
   if (!alle.length) return null;
