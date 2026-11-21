@@ -208,3 +208,4 @@ LOT suite n°15 uk212 (material)	m8/nuit-retrait-attend-envoi-uk212-1121 @0a9088
 OUTIL cmp-paie v3 sans montants (lohn, CTRL legj + M3 njga)	m8/nuit-cmp-paie-outil-1121
 PILE v8b chaîne LAUF-4 + echtzeitKarte (F3) ; banc/modules en cours	m8/nuit-pile-v8b-chaine-1121 @54cf2e3ab4
 OUTIL cmp-paie code 3 sans donnée (lohn) ; v4 attendue (sans montants, carte par côté, stdin)	m8/nuit-cmp-paie-outil-1121 @84ef6f2c32
+LOT n°70 R70 Kasten flux (css-mobile, clé planung:kasten_fluss_1121 AUS)	m8/nuit-r70-kasten-fluss-1121 @0d918acb67
