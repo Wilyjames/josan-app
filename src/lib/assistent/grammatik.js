@@ -23,6 +23,7 @@
 //  paramètres, et c'est le Faktenraum qui lit les faits, avec les droits.
 // ============================================================
 import { clean } from "../format.js";
+import { schalterAn as zeitWortSchalterAn } from "../schalterKarte.js";   // SMART-FIN-1121 lot 2 (josan:zeit_wort_1121)
 import {
   normalisieren, datumAus, relativesDatum, uhrzeitAus, kwAus, jahrAus,
 } from "./lesehilfe.js";
@@ -459,6 +460,42 @@ export function zeitAus(text, jetzt = null) {
   };
 }
 
+// ============================================================
+//  SMART-FIN-1121 · LOT 2 — LE MORCEAU DE PHRASE D'UN TEMPS SANS DATE.
+//  Un temps dit par un jour de la semaine, « nächste Woche », une trace
+//  (Nacht, Früh, Spät) ou une plage horaire n'a ni `roh` ni `kw` : la pastille
+//  « Verstanden » affichait « ZEIT : [object Object] » (`String(objet)`).
+//  Sous la clé NEUVE AUS read_from["josan:zeit_wort_1121"] === "an" (fiche
+//  docs/schalter/josan-zeit-wort-1121.md), la pastille porte le mot tel que
+//  la personne l'a écrit (la correction par clic le retrouve dans la phrase).
+//  AUS = le texte d'hier, au caractère près. Les cases lues ne changent pas.
+// ============================================================
+export const ZEIT_WORT_SCHALTER = "josan:zeit_wort_1121";
+export function zeitWortAn() {
+  try { return zeitWortSchalterAn(ZEIT_WORT_SCHALTER) === true; } catch { return false; }
+}
+function zeitStueck(roh, zeit) {
+  const worte = String(roh || "").split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+  const norm = worte.map((w) => mots(normalisieren(w)).join("-"));
+  const teile = [];
+  if (zeit.wochentag != null) {
+    const liste = WOCHENTAGE[zeit.wochentag] || [];
+    const i = norm.findIndex((t) => liste.some((w) => t === w || (w.length >= TAG_STAMM_MIN && t.startsWith(w))));
+    if (i >= 0) teile.push(worte[i]);
+  }
+  if (zeit.naechsteWoche) {
+    const i = norm.findIndex((t, k) => k + 1 < norm.length && NAECHSTE_WOCHE.test(t + " " + norm[k + 1]));
+    if (i >= 0) teile.push(worte[i] + " " + worte[i + 1]);
+  }
+  if (zeit.spur) {
+    const re = (SPUR_WORT.find(([k]) => k === zeit.spur) || [null, null])[1];
+    const i = re ? norm.findIndex((t) => re.test(t)) : -1;
+    if (i >= 0) teile.push(worte[i]);
+  }
+  if (zeit.uhrzeit && zeit.uhrzeit.von && zeit.uhrzeit.bis) teile.push(zeit.uhrzeit.von + "–" + zeit.uhrzeit.bis);
+  return teile.join(" ");
+}
+
 /** LES CASES D'UNE PHRASE.
  *
  *  `woerter` porte les mots de la maison : `{ baustellen, kunden, personen,
@@ -501,7 +538,7 @@ export function lesen(text, optionen = {}) {
   const objekte = o.alle.map((x) => x.id);
 
   const zeit = roh ? zeitAus(roh, optionen.jetzt || null) : null;
-  if (zeit) merken("zeit", zeit, zeit.roh || (zeit.kw != null ? `KW ${zeit.kw}` : ""));
+  if (zeit) merken("zeit", zeit, zeit.roh || (zeit.kw != null ? `KW ${zeit.kw}` : "") || (zeitWortAn() ? zeitStueck(roh, zeit) : ""));
 
   const ortTreffer = nameAus(roh, woerter.baustellen);
   const kundeTreffer = nameAus(roh, woerter.kunden);
