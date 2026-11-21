@@ -97,8 +97,8 @@ export const istStornoProblem = (p) => !!p && String(p.typ || "sonstiges") === "
  *  (`fgVorschlagRepository.speichern`) et le retrait (`entfernen`, quand la DERNIERE proposition ouverte du jour
  *  est tranchee) composent l id ICI. */
 export const fgVorschlagGlockenId = (drole, datum, baustelle) => `fg-vorschlag:${drole}:${datum}:${slugig(baustelle)}`;
-export function fgVorschlagGlockenIds(datum, baustelle, rollen = ["fahrgemeinschaft", "einsatzleiter"]) {
-  if (!datum || !String(baustelle || "").trim()) return [];
+export function fgVorschlagGlockenIds(datum, baustelle, rollen) {   // `rollen` est REQUIS (condition CTRL du n°192) : l'appelant passe FG_VORSCHLAG_EMPFAENGER, la seule liste que le Rollen-Inventar connaît
+  if (!datum || !String(baustelle || "").trim() || !Array.isArray(rollen)) return [];
   return rollen.map((r) => fgVorschlagGlockenId(r, datum, baustelle));
 }
 /** Reste-t-il une proposition OUVERTE (statut « Vorschlag » ou sans statut) ce jour-la sur cette Baustelle, hors `ohneId` ? */
