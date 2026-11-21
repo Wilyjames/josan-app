@@ -34,7 +34,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 import GanzeWocheLeiste from "../bestaetigung/components/GanzeWocheLeiste.jsx";
 import SchichtBestaetigung, { SPERRE as BST_SPERRE } from "../bestaetigung/components/SchichtBestaetigung.jsx";
 import { useBestaetigung } from "../bestaetigung/hooks.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { istMeineSchicht } from "../einsatzsteuerung/meineSchicht.js";
-import { selbstAntwortErlaubt, wKey } from "../bestaetigung/logic.js"; import { antwortFehlerMeldung } from "../bestaetigung/kollisionGehalten.js";
+import { selbstAntwortErlaubt, wKey } from "../bestaetigung/logic.js"; import { antwortFehlerMeldung, wocheFehlerMeldung } from "../bestaetigung/kollisionGehalten.js";
 import { CONF2_KEY } from "../bestaetigung/repository.js";
 import { istAbweichung, istMeldung } from "../durchfuehrung/differenz.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
@@ -302,7 +302,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     setBstBusy(true);
     try{const n=await best.wocheBestaetigen();
       if(n)toast(wartetInSchlange(CONF2_KEY)?tt(WARTET_TEXT):tt("Alle offenen Schichten bestätigt ✓"));}
-    catch(err){toast(err.message,"err");}
+    catch(err){toast(...wocheFehlerMeldung(err));}   /* n°97 (21.11) : semaine GARDÉE en file (Kollision veraltet) → la phrase d attente ; toute autre erreur : toast(err.message,"err") comme avant */
     finally{bstLaufend.current.delete("woche");setBstBusy(false);}};
   const[open,setOpen]=useState({});
   const[prob,setProb]=useState(null);const[ptxt,setPtxt]=useState("");

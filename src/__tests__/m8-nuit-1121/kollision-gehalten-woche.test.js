@@ -134,8 +134,31 @@ describe("lot n°97 · le câblage des écrans (lu dans la source : pas de DOM a
     const i = app.indexOf("await bestaetigungRepository.antwort({tag:w.tag,name:e.name,maId:e.maId||null,monday:w.monday,"); const k = app.slice(i, i + 1400);
     expect(i).toBeGreaterThan(-1);
     expect(k).toContain('toast(wartetInSchlange("state:conf2")?tt(WARTET_TEXT):"✓ "+(kind==="ablehnen"?tt("Abgelehnt — die Einsatzplanung wurde informiert"):tt("Schicht bestätigt")));');
-    expect(k).toContain('}catch(err){toast(...antwortFehlerMeldung(err,w,e,kind==="ablehnen"?"abgelehnt":"bestaetigt"));return false;}');
+    expect(k).toContain('.catch((err)=>{try{err.gehalteneMeldung=antwortFehlerMeldung(err,w,e,kind==="ablehnen"?"abgelehnt":"bestaetigt");}catch{');
+    expect(k).toContain('}catch(err){toast(...((err&&err.gehalteneMeldung)||[tt(err.message),"err"]));return false;}');
     expect(app).toContain('import { antwortFehlerMeldung } from "../modules/bestaetigung/kollisionGehalten.js";');
+  });
+  it("la cloche EXÉCUTÉE depuis App.jsx (onEntscheidung, idiome du banc R09 PORTE ⑤) : refus gardé → phrase d'attente ; Kollision non gardée → sa phrase en toast d'erreur ; 1re réponse en file → phrase d'attente, pas « informiert »", async () => {
+    const app = fs.readFileSync(path.join(SRC, "legacy/App.jsx"), "utf8");
+    const a = app.indexOf("onEntscheidung={"); const b = app.indexOf("onOpen={(n)=>{", a);
+    const src = app.slice(a + "onEntscheidung={".length, b).trim().replace(/\}\}$/, "}");
+    const { antwortFehlerMeldung } = await laden();
+    const w = { tag: WEEK.tag, monday: WEEK.monday };
+    const lauf = async ({ antwort, wartet = false }) => { const toasts = [];
+      const deps = { nurLesen: false, sperrHinweis: () => {}, data: { weeks: [w] }, weekEinsaetze: () => [E2], gleicherName: (x, y) => x === y, selbstAntwortErlaubt: () => true,
+        queryClient: { invalidateQueries: () => {} }, bestaetigungRepository: { antwort }, bstKey: sKey, bstSchnappschuss: () => ({}), bstAlleSchichten: () => [], name: NAME,
+        tt: (x) => x, toast: (...t) => toasts.push(t), frage: async () => ({ ok: true, text: "krank" }),
+        wartetInSchlange: () => wartet, WARTET_TEXT: WARTET, antwortFehlerMeldung };
+      const fn = new Function(...Object.keys(deps), `"use strict"; return (${src});`)(...Object.values(deps));
+      const r = await fn({ ziel: { weekTag: w.tag, block: E2.block, tag: E2.tag } }, "ablehnen", {});
+      return { r, toasts }; };
+    gehalten("bestaetigt", "abgelehnt"); const k = kollision();
+    expect(await lauf({ antwort: async () => { throw k; } })).toEqual({ r: false, toasts: [[WARTET]] });
+    FILE.liste = []; FILE.eintrag = null;
+    expect(await lauf({ antwort: async () => { throw k; } })).toEqual({ r: false, toasts: [[k.message, "err"]] });
+    expect(await lauf({ antwort: async () => { throw new Error("Die Schicht ist vorbei"); } })).toEqual({ r: false, toasts: [["Die Schicht ist vorbei", "err"]] });
+    expect(await lauf({ antwort: async () => ({}), wartet: true })).toEqual({ r: true, toasts: [[WARTET]] });
+    expect(await lauf({ antwort: async () => ({}) })).toEqual({ r: true, toasts: [["✓ Abgelehnt — die Einsatzplanung wurde informiert"]] });
   });
   it("la cloche juge par la même fonction que la carte (n°72) : réponse gardée → phrase d'attente ; sinon [err.message, \"err\"]", async () => {
     const { antwortFehlerMeldung } = await laden();

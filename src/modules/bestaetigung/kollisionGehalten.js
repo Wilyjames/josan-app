@@ -53,6 +53,17 @@ export function antwortGehalten(err, week, e, status) {
   try { return !!gehalteneSchicht(err, week.tag, e.name, e.maId || null, sKey(e), status); } catch { return false; }
 }
 
+/** n°97 — « Ganze Woche bestätigen » : TOUTES les Schichten du clic (`liste`) sont-elles portées « bestaetigt » par la
+ *  saisie gardée ? Une seule qui manque, une liste vide : faux. */
+export function wocheGehalten(err, week, liste) {
+  return Array.isArray(liste) && liste.length > 0 && liste.every((e) => antwortGehalten(err, week, e, "bestaetigt"));
+}
+/** n°97 — les arguments du toast de la semaine : le crochet (hooks.js) a marqué l'erreur `wocheGehalten` quand la
+ *  semaine est gardée ; sinon le texte de l'erreur, en toast d'erreur — exactement l'appel d'avant. */
+export function wocheFehlerMeldung(err) {
+  return err && err.wocheGehalten === true ? [tt(WARTET_TEXT)] : [err.message, "err"];
+}
+
 /** Les arguments du toast après un refus de la porte : la phrase d'attente (toast neutre) si la réponse est
  *  gardée ; sinon le texte de l'erreur, en toast d'erreur — exactement l'appel d'avant. */
 export function antwortFehlerMeldung(err, week, e, status) {
