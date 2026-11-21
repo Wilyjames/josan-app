@@ -89,9 +89,6 @@ async function saen(key, wert) {
   });
 }
 const server = async (key) => { const r = await su("select value from public.app_state where key = $1", [key]); return r[0] ? JSON.parse(r[0].value) : null; };
-const schreibRufe = (von, key) => G.protokoll.slice(von)
-  .filter((x) => x.key === key && (x.rpc ? /schreiben/.test(x.rpc) : x.tabelle === "app_state" && x.op !== "select"))
-  .map((x) => `${x.rpc || "app_state." + x.op} ${x.status}${x.status >= 400 ? " « " + String(x.fehler || "").slice(0, 90) + " »" : ""}`);
 
 beforeAll(async () => {
   G = (globalThis.__m66kRest = globalThis.__m66kRest || await import("../w4/_pglite-rest.js")).G;
@@ -211,6 +208,7 @@ describe("lot n°96 · chemin TABLES — la réponse GARDÉE sonne chez l'Einsat
       expect([z.file, z.warteschlange]).toEqual([[], 0]);
       expect(status(await server("state:conf2"))).toEqual({ "b0:t2:p1": "bestaetigt", "b0:t3:p1": "abgelehnt" });
       expect(await zeilen()).toEqual([ID_OK, ID_NEIN]);                           // AVANT le lot : [ID_OK] seul — le refus gardé n'était sonné à personne
+      expect(await zeilenBeiLeitung()).toEqual([`${ID_OK}×1`, `${ID_NEIN}×1`]);   // au compte de l'Einsatzleitung : une ligne par réponse
       const g = await beiDispo();
       expect(kurz(g)).toEqual([[ID_OK, "NEU"], [ID_NEIN, "NEU"]]);
       const nein = g.find((n) => n.id === ID_NEIN);
