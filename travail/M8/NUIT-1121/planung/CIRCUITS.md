@@ -1,4 +1,4 @@
-# M8.planung — circuits (état au 2026-11-21T00:41:24Z, deuxième fenêtre)
+# M8.planung — circuits (relève 3, troisième fenêtre)
 
 Branche des bancs rouges : m8/nuit-conf2-rouges-1121, tête 73f2e78aa0 (base 5e218490a6) : CONF2-1, CONF2-2, DURCH-1, CONF2-3. Aucun correctif livré (clé conf2 / paie : M6, M3). CONF2-1 est confié à M8.conf2. Lot rendu : m8/nuit-maheute-homonym-1121, tête b036188f1f (base 3858760959).
 
@@ -21,7 +21,7 @@ Branche des bancs rouges : m8/nuit-conf2-rouges-1121, tête 73f2e78aa0 (base 5e2
 | durchfuehrung | constat « durchgeführt » posé après une renumérotation (second Disponent) | défaut DURCH-1 → banc rouge, non corrigé (paie M3, clé M6) ; aucune empreinte dans l'entrée. Même clé : state:ist / anwesen / psaq, non prouvé |
 | Wochenplan + bestaetigung | remplacer une personne confirmée : boîte (depuis 19.11), cloche de X, case de Y « offen » | circuit décrit (54i7) ; signal manquant côté Dispo (« zuvor bestätigt von X ») ; défaut CONF2-3 (retiré puis remis à la main : bestätigt sans nouvel envoi) → banc rouge, non corrigé |
 | dispoteam (canal interne de la Disposition, state:dispomsgs), phasec | gestes Dispo → travailleur | en-têtes lus seulement ; pas encore lu |
-| maHeute | « Heute » : Schichten du jour, bande de la semaine, équipe — deux fiches du même nom | défaut → lot m8/nuit-maheute-homonym-1121 (RENDU 8vxx), rouge→vert. Dates du jour (isoDay local, Schicht de nuit après minuit) : lu, sain |
+| maHeute | « Heute » : Schichten du jour, bande de la semaine, équipe, carte « weitere Schichten » — deux fiches du même nom | défaut → lot m8/nuit-maheute-homonym-1121, tête 59776a94bc, sous la clé neuve maheute:homonym_maid_1121 (AUS par défaut) ; R9 local PASS (r9-homonym/BEFUND.md). Reste nommé : « Deine Lage — Heute: n Schichten » et la Mappe (lib/sakra-mappe.js) lisent encore par le nom. Dates du jour : lu, sain |
 | durchfuehrung / zeitbefund | state:anwesen (présence : travailleur, Sakra, Dispo) | clé de position SANS personne ; l'ordre d'écriture porte sid + personne (sain) ; le lecteur du miroir ne compare pas « name » à l'occupant — décrit (c0q8), mesuré 0 en novembre, non corrigé (M3). state:ist : garde L25 « an » en prod |
 | ma, maB3, maTeamB1 (dont DispoFaden : cloche « Neue Mitteilung » non soldée à la lecture, à vérifier), maTeamB2, maTabbar, maTabbarB2 | écrans du travailleur, droits, textes | pas encore lu |
 | Wochenplan | signal « Zuvor bestätigt von X — ersetzt am … » sur la case remplacée | lot d'affichage ordonné par M6 (yn06), ARRÊTÉ avant code : le Verlauf n'est pas chargé dans PlanEdit ; proposition conf2 + stand.am envoyée |
