@@ -1,10 +1,10 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 07:48 (Berlin). 271 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 07:52 (Berlin). 271 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 52 |
+| En prod | 54 |
 | Décidé · lot à faire | 21 |
 | Rendu · prochain train | 5 |
 | Trains HN3 · HN4 · HN5 · en tests | 18 |
@@ -15,10 +15,10 @@ Mis à jour : 21/11 07:48 (Berlin). 271 sujets. Page : https://claude.ai/artifac
 | Pour vous (décision) | 7 |
 | Condition avant pose ou allumage | 13 |
 | Constat à faire ou à mesurer | 37 |
-| Clé à allumer (une par une) | 22 |
+| Clé à allumer (une par une) | 20 |
 | Noté · plus tard · retiré | 32 |
 
-## En prod (52)
+## En prod (54)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -74,6 +74,8 @@ Mis à jour : 21/11 07:48 (Berlin). 271 sujets. Page : https://claude.ai/artifac
 | 86 | anschlag-glocken | m8/nuit-anschlag-glocken-1121 @e438785234 (arbre 23917a5ea824, ofwp) | rouge → vert 15/15 ; train N2 |
 | 92 | ks-glocke-wieder | m8/nuit-ks-glocke-wieder-n2-1121 @d15131037f (arbre 0ea6c2bfbda3, sbjx), base 8986bb8c7f | rouge 4 → vert 1584/1584 ; entre dans N2 après le banc en cours |
 | 133 | ALLUMER verwaltung:anforderung_erledigt_1121 (clé du lot n°29) | arrive AUS avec le train N2 | EN PROD 05:34:42Z (banc PGlite fffd933392, CTRL CONFORME) ; +5 vert 05:40Z ; carte 1023 7f8ff03b0d0f |
+| 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
+| 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 
 ## Décidé · lot à faire (21)
 
@@ -290,7 +292,7 @@ Mis à jour : 21/11 07:48 (Berlin). 271 sujets. Page : https://claude.ai/artifac
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | F3 |
 | 264 | [promesse] M6 non tenues (audit) : controle-prod après la clé 1 (05:34Z) non envoyé ; heures des « an » staging 05:36Z/06:06Z/06:17Z non écrites aux n°116-137 ; eslint l.108 sur N2 non vérifié ; revue CTRL du n°96 non demandée ; revue CTRL fuelreq-portes-mesure non demandée ; C10 (fiche nachtrag_glocken avant allumage) à vérifier pour la clé 1 | — | controle-prod après clé 1 FAIT (6h38) ; C10 ne visait PAS la clé 1 (s2ki : fiche nachtrag_glocken n°12, dans HN5) ; revue n°96 et fuelreq FAITES (s2ki) ; d2pe = 20 ; reste : eslint l.108 sur N2 |
 
-## Clé à allumer (une par une) (22)
+## Clé à allumer (une par une) (20)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -311,8 +313,6 @@ Mis à jour : 21/11 07:48 (Berlin). 271 sujets. Page : https://claude.ai/artifac
 | 130 | ALLUMER statistik:alarm_glocken_raeumen_1121 (clé du lot n°47) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 131 | ALLUMER team:dispofaden_glocke_gelesen_1121 (clé du lot n°36) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 132 | ALLUMER team:pastille_vollstaendig_1121 (clé du lot n°82) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois (condition CTRL) |
-| 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois (condition CTRL) |
 | 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | après la capture vue par le propriétaire |
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |

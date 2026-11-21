@@ -159,8 +159,8 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 131 | ALLUMER team:dispofaden_glocke_gelesen_1121 (clé du lot n°36) | arrive AUS avec le train N2 | read_from, une clé à la fois | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 132 | ALLUMER team:pastille_vollstaendig_1121 (clé du lot n°82) | arrive AUS avec le train N2 | read_from, une clé à la fois | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 133 | ALLUMER verwaltung:anforderung_erledigt_1121 (clé du lot n°29) | arrive AUS avec le train N2 | read_from, une clé à la fois | EN PROD 05:34:42Z (banc PGlite fffd933392, CTRL CONFORME) ; +5 vert 05:40Z ; carte 1023 7f8ff03b0d0f |
-| 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | read_from, une clé à la fois | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois (condition CTRL) |
-| 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | read_from, une clé à la fois | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois (condition CTRL) |
+| 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | read_from, une clé à la fois | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
+| 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | read_from, une clé à la fois | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 | 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | read_from | après la capture vue par le propriétaire |
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | read_from | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 
