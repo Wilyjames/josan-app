@@ -396,3 +396,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 352 | [info] branche du n°233 | m8/nuit-memversion-garee-1121 @b2988e615d | — | voir n°233 |
 | 353 | [info] branche du n°156 | m8/nuit-postfach-baustelle-name-1121 @cea5c28aac | — | voir n°156 |
 | 354 | [info] branche du n°234 | m8/nuit-refus-glocke-msgs-1121 @335d70adba | — | voir n°234 |
+| 355 | [info] lot « oublies » : relevé ASM v5jg des lots décidés sans agent (256, 211, 232, 94, 112-115, 188 A-E) → relancé chez F3 (17bu 11:16Z) ; 188 E rendu (glocke-retrait-file 242e805243) | — | — | réponse F3 par n° attendue |

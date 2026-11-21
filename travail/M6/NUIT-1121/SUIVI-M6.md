@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 12:25 (Berlin). 354 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 12:26 (Berlin). 355 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 12:25 (Berlin). 354 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 91 |
+| Fermé · retiré · info | 92 |
 
 ## En prod (118)
 
@@ -336,7 +336,7 @@ Mis à jour : 21/11 12:25 (Berlin). 354 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (91)
+## Fermé · retiré · info (92)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -431,3 +431,4 @@ Mis à jour : 21/11 12:25 (Berlin). 354 sujets. Page : https://claude.ai/artifac
 | 352 | [info] branche du n°233 | m8/nuit-memversion-garee-1121 @b2988e615d | voir n°233 |
 | 353 | [info] branche du n°156 | m8/nuit-postfach-baustelle-name-1121 @cea5c28aac | voir n°156 |
 | 354 | [info] branche du n°234 | m8/nuit-refus-glocke-msgs-1121 @335d70adba | voir n°234 |
+| 355 | [info] lot « oublies » : relevé ASM v5jg des lots décidés sans agent (256, 211, 232, 94, 112-115, 188 A-E) → relancé chez F3 (17bu 11:16Z) ; 188 E rendu (glocke-retrait-file 242e805243) | — | réponse F3 par n° attendue |
