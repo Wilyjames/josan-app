@@ -5,7 +5,8 @@
 //  Il importe LA fonction de la racine donnée (src/modules/lohn/lnAbgleichVergleich.js : les mêmes portes que le
 //  Lohn-Schirm — berechneLohnMonat, azkAuszahlungJeMa, bueroLohnMonat — dont la clôture photographie les chiffres),
 //  pose la carte de clés, calcule le mois, et n'écrit sur stdout QUE l'agrégat (une ligne JSON après la marque) :
-//  nombre de lignes, sommes au centime, md5 de la liste triée des résultats par ligne. Aucun nom, aucun maId.
+//  nombre de lignes, totaux internes au centime (jamais imprimés hors --montants-local), md5 de la liste triée des
+//  résultats par ligne. Aucun nom, aucun maId.
 //  La console de l'app est muette (elle pourrait nommer quelqu'un) ; stderr n'est pas relayé par l'appelant.
 // ============================================================
 import { readFileSync } from "node:fs";

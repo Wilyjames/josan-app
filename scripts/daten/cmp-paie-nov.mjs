@@ -128,7 +128,8 @@ export function fehlerZeile(e) {
 }
 const etappe = async (name, fn) => { try { return await fn(); } catch (e) { throw e instanceof CmpFehler ? e : new CmpFehler(name, e); } };
 
-/** Le verdict de deux agrégats : IDENTIQUE si lignes, sommes et md5 sont égaux ; sinon DIFFÉRENT et les écarts. */
+/** Le verdict de deux agrégats : IDENTIQUE si lignes, totaux internes et md5 sont égaux ; sinon DIFFÉRENT et les écarts
+ *  (internes : seuls les NOMS des champs et leur signe s'impriment). */
 export function vergleich(a, b) {
   const ecarts = {};
   if (a.lignes !== b.lignes) ecarts.lignes = b.lignes - a.lignes;
@@ -144,7 +145,7 @@ export function vergleich(a, b) {
 const eur = (c) => (c < 0 ? "-" : "") + Math.floor(Math.abs(c) / 100) + "," + String(Math.abs(c) % 100).padStart(2, "0") + " €";
 const zeichen = (d) => (d > 0 ? "+" : "−");
 /** Le rapport, texte : AUCUN MONTANT (v3) — lignes, md5, nombres d'Abzüge, noms des champs qui diffèrent et leur signe.
- *  `montants` (--montants-local) : les sommes s'ajoutent, pour le terminal de M6 seulement. */
+ *  `montants` (--montants-local) : les montants s'ajoutent, pour le terminal de M6 seulement. */
 export function bericht({ avant, apres, a, b, v, monde, monat, karteQuelle, montants = false }) {
   const L = [];
   L.push(`cmp-paie ${monat} · monde ${monde} · carte ${karteQuelle}`);
