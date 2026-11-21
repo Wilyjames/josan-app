@@ -32,7 +32,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   platzBelegung, platzWarnungText, selbeKopf, zeitraumUeberlappt,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
-  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat } from "./logic.js";   // UK-05 : planSollImMonat
+  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
 import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
 import { schalterAn } from "../../data/backendFlag.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
@@ -1096,7 +1096,7 @@ async function zieheBelegungOhneKontoZurueck(belegungIds = []) {
  *  par destinataire ET par Belegung : rejouer remplace, ne s'empile pas. */
 async function meldeBelegungOhneKonto(u, b) {
   const wo = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
-  const zeitraum = `${b.von} → ${b.bis || "offen"}`;
+  const zeitraum = `${datumDe(b.von)} → ${b.bis ? datumDe(b.bis) : "offen"}`;   // NUIT-1121 : comme les autres avis (P027-2)
   for (const drole of UNTERKUNFT_BELEGUNG_EMPFAENGER)
     await melde({ id: `uk-belegt-namenlos:${drole}:${b.id}`, an: "dispo:" + drole,
       typ: "unterkunft_belegung_ohne_konto", prioritaet: "info",
