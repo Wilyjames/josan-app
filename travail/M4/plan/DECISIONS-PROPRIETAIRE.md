@@ -1593,3 +1593,7 @@ Application M6 (règles dures tenues) :
 - « effacer » = RETIRER les cloches par le chemin de l'app (zurueckziehenAlle → marque retirée), jamais de DELETE SQL.
 - Périmètre : les cloches ist-abweichung:<case> dont la case est déjà réglée (« ok » ou refusée). Celles d'une case encore ouverte restent : elles disent un travail réel à faire.
 - Ordre : script F3 glocken-bereinigen.mjs → vue à blanc au staging puis en prod (lecture) → nombre attendu → verdict CTRL → sauvegarde → retrait avec --erwartet → contrôle --nachher → retour arrière prêt. Un geste à la fois : pas pendant une pose de code.
+
+## 10:29Z — rythme de synchronisation
+Propriétaire, verbatim : « Tu dois te synchroniser avec tous les coordonnateurs chaque 10 minutes pour être plus rapide. La synchronisation doit être chaque 10 minutes. »
+Application M6 : synchro automatique toutes les 10 min (minutes 3, 13, 23…). Elle lit le bus, applique au FILE, fait l'ack, avance le geste prêt, met le plan à jour, republie la page, puis envoie un « POINT M6 HH:MMZ » à M3, F3 et CTRL. Le rappel horaire reste en secours.
