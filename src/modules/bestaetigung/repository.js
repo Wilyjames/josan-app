@@ -448,7 +448,7 @@ const _bestaetigungRepositoryRoh = {
     await sSet(CONF2_KEY, neu);
     // Annulation tracée (Bloc 2) — l'acteur/rôle Dispo viennent de la session.
     await spure({ aktion: "bestaetigung_zurueckgenommen", vorher: "bestaetigt",
-      nachher: "offen", grund: clean(grund), ref: { tag, name } });
+      nachher: "offen", grund: clean(grund), ref: { tag, name } });   void import("./zurueckGlocke.js").then((m) => m.bitteBestaetigenWiederSetzen({ tag, name, schichtKeys: m.wiederOffenNachWoche(conf2[k]) })).catch(() => {});   // M8 nuit 21.11 (n°63) : la semaine redevient « offen », la cloche « bitte bestätigen » revient — en tâche de fond
   },
 
   // ============================================================
@@ -800,7 +800,7 @@ const _rueckRepositoryRoh = {
       vorher: "validiert", nachher: "zurueckgenommen", grund: clean(grund),
       ref: { tag: rueck.tag, name: rueck.name, rueckId: id },
       details: { antwort: rueck.antwort, wiederhergestellt: wiederhergestellt.length,
-        uebersprungen: uebersprungen.length } });
+        uebersprungen: uebersprungen.length } });   void import("./zurueckGlocke.js").then((m) => m.bitteBestaetigenWiederSetzen({ tag: rueck.tag, name: rueck.name, week, schichtKeys: m.wiederOffenNachRueck(schichten, wiederhergestellt) })).catch(() => {});   // M8 nuit 21.11 (n°63) : idem, pour les Schichten rendues « offen »
     return { rueck: { ...rueck, st: "zurueckgenommen", zurueckgenommen_am: ts },
       wiederhergestellt, uebersprungen };
   },

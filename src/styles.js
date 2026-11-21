@@ -349,7 +349,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .wfakt{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;
   border-radius:9px;background:${C.lineSoft};border:1px solid ${C.line};
   font-size:var(--fs-xxs);line-height:1.5;max-width:100%}
-.wfakt .k{color:${C.slate2};font-weight:600}
+.wfakt .k{color:${C.slate2};font-weight:600}html:not([data-theme=dark]) .wfakt :is(.k,.r){color:${C.slate}}/* M8 21.11 : clair : libellé et complément passaient à 2,2:1 sur le jeton ; sombre inchangé */
 /* Chiffres a chasse fixe : deux montants l'un sous l'autre doivent s'aligner,
    sinon on les compare a l'oeil et on se trompe. */
 .wfakt .v{color:var(--tx-muted);font-weight:700;font-variant-numeric:tabular-nums}
@@ -2479,7 +2479,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* n°93/94 : le CONTENEUR du centre de notifications + l'horodatage — ils
    n'avaient AUCUN style (audit classes orphelines). */
 .ncenter{display:flex;flex-direction:column;min-width:0}
-.nc-zeit{color:${C.slate2};font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nc-zeit{color:${C.slate2};font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}html:not([data-theme=dark]) .nc-zeit{color:${C.slate}}/* M8 21.11 : clair, à toutes les largeurs : l'heure passait à 2,6:1 sur blanc ; sombre inchangé */
 /* Deux actions coexistent maintenant dans cet en-tete (« tout marquer lu »
    et « nettoyer les reglees ») : sans retour a la ligne, la seconde sortait
    du panneau, coupee au milieu d'un mot. */
@@ -2487,7 +2487,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-head b{font-size:var(--fs-lg);font-weight:900;letter-spacing:-.2px;color:${C.ink};margin-right:auto}
 .nc-alle{background:none;border:none;color:${C.primDeep};font-weight:800;font-size:var(--fs-xs);padding:0;white-space:nowrap;transition:color .13s}
 .nc-alle:hover{color:${C.primDeep}}
-.nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}
+.nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}html:not([data-theme=dark]) .nc-close{color:${C.slate}}/* M8 21.11 : clair : le « ✕ » passait à 2,6:1 sur blanc ; sombre inchangé */
 /* le X reste a droite de SA ligne, meme quand l'en-tete passe a la ligne */
 .nc-close:hover{color:${C.ink};border-color:${C.slate2}}
 .nc-filter{display:flex;gap:5px;padding:9px 13px;border-bottom:1px solid ${C.lineSoft}}
@@ -2516,7 +2516,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
   padding:11px 10px;cursor:pointer;font-family:inherit;font-size:var(--fs-sm);color:${C.ink}}
 .nc-gruppe-h b{font-weight:800}
 .nc-gruppe-h .fns{font-size:var(--fs-xs);color:var(--tx-muted)}
-.nc-gruppe-pf{color:${C.slate2}}
+.nc-gruppe-pf{color:${C.slate2}}html:not([data-theme=dark]) .nc-gruppe-pf{color:${C.slate}}/* M8 21.11 : clair : la flèche du groupe passait à 2,6:1 sur blanc ; sombre inchangé */
 .nc-gruppe .nc-item{padding-left:26px;background:${C.paper}}
 .nc-sec i{font-style:normal;background:${C.redSoft};color:${C.red};min-width:16px;height:16px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;font-size:var(--fs-3xs)}
 .nc-item{display:flex;gap:9px;padding:10px 11px 10px 9px;border-radius:11px;border-left:3px solid transparent;cursor:pointer;transition:background .13s}
@@ -2539,7 +2539,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-ack:hover{transform:translateY(-1px)}
 /* REFINEMENT #11 — Handlungen contextuelles au clic (registre typ→actions) */
 .nc-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-.nc-akt{border:1px solid ${C.line};background:${C.card};color:var(--tx-body);padding:6px 11px;border-radius:9px;font-weight:800;font-size:var(--fs-xs);line-height:1.1;cursor:pointer;transition:transform .12s,background .12s,border-color .12s;white-space:nowrap}
+.nc-akt{border:1px solid ${C.line};background:${C.card};color:var(--tx-body);padding:6px 11px;border-radius:9px;font-weight:800;font-size:var(--fs-xs);line-height:1.1;cursor:pointer;transition:transform .12s,background .12s,border-color .12s;white-space:nowrap}.maapp .nc-akt{padding:6px 11px}/* M8 21.11 : à toutes les largeurs — la coque MA (.maapp :where(… button){padding:0}, même poids, posée après) effaçait le retrait */
 .nc-akt:hover{transform:translateY(-1px)}
 .nc-akt.prim{border-color:transparent}
 .nc-akt-bestaetigen{color:${C.primDeep};border-color:${C.primSoft}}
@@ -2741,9 +2741,9 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-pt.rueck i,.kf-pt.rueck span{color:var(--tx-muted)}
 .kf-pt em{font-style:italic;color:var(--tx-muted);font-size:var(--fs-xs)}
 .kf-vorschlag{background:linear-gradient(135deg,${C.primPale},${C.skyPale});border:1px solid ${C.primSoft};border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:3px}
-.kf-vt{font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:${C.primDeep}}
+.kf-vt{font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:${C.primDeep}}[data-theme=dark] .kf-vt{color:var(--akzent)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-vv{font-size:var(--fs-5xl);font-weight:900;color:${C.ink}}
-.kf-vh{font-size:var(--fs-xs);font-weight:700;color:${C.amber}}
+.kf-vh{font-size:var(--fs-xs);font-weight:700;color:${C.amber}}[data-theme=dark] .kf-vh{color:var(--st-warn)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-liste{display:flex;flex-direction:column;gap:9px}
 /* 02.10.2026 · Wortlaut 368 : l hote de la chaine (ErsatzKetteHost), meme pas que la liste. */
 .kf-host{display:flex;flex-direction:column;gap:9px}
@@ -2784,9 +2784,9 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-bew{display:flex;align-items:baseline;gap:8px;font-size:var(--fs-sm);background:#fff;border:1px solid ${C.lineSoft};border-radius:11px;padding:8px 12px;flex-wrap:wrap}
 .kf-bew-g{font-weight:800;color:${C.ink}}
 .kf-bew-n{flex:1;color:var(--tx-muted);font-size:var(--fs-xs);min-width:120px}
-.kf-bew-d{color:${C.slate2};font-size:var(--fs-xxs)}
+.kf-bew-d{color:var(--tx-muted);font-size:var(--fs-xxs)}
 .kf-bew-b.neg{color:${C.red}}
-.kf-bew-b.pos{color:${C.green}}
+.kf-bew-b.pos{color:${C.green}}[data-theme=dark] .kf-bew-b.pos{color:var(--st-ok)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-item{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
 .kf-item.orange{border-left-color:${C.amber}}
 .kf-item.gruen{border-left-color:${C.green}}
@@ -2824,7 +2824,7 @@ button.kf-item-z-klick:focus-visible{outline:2px solid var(--c-gold,#C29A4B);out
    chiffre, juste par la nature. */
 .kf-spring{opacity:.45;font-size:1.1em;line-height:1}
 button.kf-item-z-klick:hover .kf-spring{opacity:.9}
-.kf-frei{color:${C.green};font-weight:700}
+.kf-frei{color:${C.green};font-weight:700}[data-theme=dark] .kf-frei{color:var(--st-ok)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-chip{font-size:var(--fs-xxs);font-weight:var(--fw-text);padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 /* F1 (04.09) : .wchip a recu ce filet apres « Ausfallschicht unbezahlt » ; ses cinq soeurs gardaient le nowrap qui les fait deborder — un jeton de deux lignes reste un jeton. */
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
@@ -3046,7 +3046,7 @@ td.red,td.red b{color:${C.red}}
 .kf-datei{display:inline-flex;flex-direction:column;gap:6px}
 .kf-datei-bild{max-width:min(340px,100%);border:1px solid ${C.line};border-radius:11px;box-shadow:var(--sh)}
 .kf-pruef{border:1.5px dashed ${C.blue};background:#F3F7FC;border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}
-.kf-pruef-h{font-size:var(--fs-sm);color:${C.blue}}
+.kf-pruef-h{font-size:var(--fs-sm);color:${C.blue}}[data-theme=dark] .kf-pruef-h{color:var(--st-info)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-pruef-vs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .kf-pruef-box{display:flex;flex-direction:column;gap:2px;border:1px solid ${C.line};border-radius:11px;padding:8px 14px;background:#fff}
 .kf-pruef-box b{font-size:var(--fs-2xl);color:${C.ink}}
@@ -3061,7 +3061,7 @@ td.red,td.red b{color:${C.red}}
 .kf-txmsg.ma{align-self:flex-end;background:${C.primPale};border-color:${C.primSoft}}
 .kf-txmsg-w{font-size:var(--fs-xxs);font-weight:900;color:var(--tx-muted);text-transform:uppercase;letter-spacing:.3px}
 .kf-txmsg-t{font-size:var(--fs-sm);color:${C.ink}}
-.kf-txmsg-d{font-size:var(--fs-xxs);color:${C.slate2}}
+.kf-txmsg-d{font-size:var(--fs-xxs);color:var(--tx-muted)}
 .kf-saldozeile{display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 13px;margin-bottom:7px;box-shadow:var(--sh)}
 /* Inventaire des coûts (Wortlaut 25.07, 26-27) : une ligne = une catégorie,
    sa règle réglable, ce que ça donne et ce que ça coûte. Cinq colonnes sur
@@ -8789,7 +8789,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .dka-warn{border-left:3px solid ${C.amber};padding-left:10px;color:${C.amber};font-size:var(--fs-sm);margin:6px 0 0}
 .dka-block{border-top:1px solid ${C.line};padding-top:12px}
 .dka-block h4{margin:0 0 8px;font-size:var(--fs-lg);color:${C.ink}}
-.dka-block h5{margin:10px 0 6px;font-size:var(--fs-md);color:${C.slate}}
+.dka-block h5{margin:10px 0 6px;font-size:var(--fs-md);color:${C.slate}}:where([data-theme=dark]) .dka-block h5{color:var(--tx-muted)}/* M8 21.11 : sombre, 2,8:1 → lisible ; :where() laisse passer la règle sombre de .dka-sammel>h5 */
 /* Une section du gabarit (« A. Leistung », « B. Prüfpunkte ») : elle groupe et
    respire, elle ne redessine rien. Sans cette regle, la classe etait posee a
    l'ecran sans exister dans la feuille — le banc de la livraison l'a vu. */
@@ -8830,7 +8830,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .dka-sign{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .dka-sign-f{flex:1 1 180px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .dka-sign-linie{display:block;height:28px;border-bottom:1px solid ${C.slate2}}
-.dka-sign-f small{color:${C.slate};font-size:var(--fs-xs)}
+.dka-sign-f small{color:${C.slate};font-size:var(--fs-xs)}[data-theme=dark] .dka-sign-f small{color:var(--tx-muted)}/* M8 21.11 : sombre, 2,8:1 → lisible */
 .dka-rueck{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
 .dka-upload{min-height:44px;margin-top:8px}
 .dka-datei{display:none}
@@ -9094,12 +9094,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kst-breit{grid-column:1 / -1}
 .kst-quelle,.lnwv-quelle{margin:0;color:${C.slate};font-size:var(--fs-sm)}
 .kst-codes{border-top:1px solid ${C.lineSoft};padding-top:10px}
-.kst-codes h5{margin:0 0 6px;font-size:var(--fs-md);color:${C.slate}}
+.kst-codes h5{margin:0 0 6px;font-size:var(--fs-md);color:var(--tx-muted)} /* M8 21.11 : jeton — en sombre l'encre claire restait à 2,8:1 ; clair identique */
 .kst-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
 .kst-tab th{text-align:left;color:${C.slate};font-size:var(--fs-xs);padding:4px 6px;
  border-bottom:1px solid ${C.line};font-weight:700}
 .kst-tab td{padding:6px;border-bottom:1px solid ${C.lineSoft};vertical-align:top;color:${C.ink}}
-.kst-fn-name,.kst-kandidat,.kst-grund{display:block;color:${C.slate};font-size:var(--fs-xs);margin-top:2px}
+.kst-fn-name,.kst-kandidat,.kst-grund{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px} /* M8 21.11 : jeton, comme l. 9097 */
 .kst-verboten{color:${C.red};font-weight:700;font-size:var(--fs-xs)}
 .kst-code-feld{width:64px;min-height:44px;text-align:center;text-transform:uppercase;
  background:${C.paper};color:${C.ink};border:1px solid ${C.line};border-radius:10px;
@@ -11635,7 +11635,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
 .lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
-.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}
+.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}html:not([data-theme=dark]) .lnwb-leer{color:${C.slate}}/* M8 21.11 : clair : l'explication passait à 2,2:1 sur crème ; sombre inchangé (dunkel.js) */
 .lnwb-warn{margin:0;color:${C.amber};font-size:var(--fs-sm);overflow-wrap:break-word}
 .lnwb-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
  color:${C.red};font-size:var(--fs-sm);overflow-wrap:break-word}
@@ -11650,7 +11650,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnwb-eingabe .inp{flex:1 1 auto;min-width:0;min-height:var(--tap)}
 .lnwb-zurueck{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-2)}
 .lnwb-gesperrt{gap:var(--sp-1)}
-.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}html:not([data-theme=dark]) .lnwb-grund{color:${C.slate}}/* M8 21.11 : clair : le motif passait à 2,6:1 sur blanc ; sombre inchangé (dunkel.js) */
 .lnwb-tab{border:1px solid ${C.line};border-radius:10px;background:${C.card};min-width:0}
 .lnwb-tab>summary{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
  min-height:var(--tap);padding:var(--sp-2);cursor:pointer;color:${C.ink};
@@ -13440,7 +13440,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .lnd-entscheidung-akt{margin-left:0;width:100%}
  .lnd-entscheidung-akt>button{flex:1 1 100%;min-height:var(--tap)}
  .lnd-tabelle .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-}
+}@media(max-width:700px){[data-anker="unterkunft.wochenbedarf"] .tbl,[data-anker="unterkunft.buchhaltung"] .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}/* M8 21.11 : au téléphone ces trois tableaux (561–617 px) étaient coupés à droite sans défilement — même remède que .lnd-tabelle */
 /* ---- fin ANKER-E3-LNDOSSIER ---- */
 /* ============================================================   == ANKER-F1-MATERIALLAGE == MATERIAL-LAGE MIT VERBRAUCH (.mlv-*)
    30.09.2026 — update 12 du concept, Wortlaut 219 ; clause 228 pour
@@ -14919,21 +14919,21 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .dup-tag.an.belegt{border-color:${C.bordeaux}}
 .dup-tag-wahl{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;cursor:pointer}
 .dup-tag-wahl>input{width:20px;height:20px;accent-color:${C.prim}}
-.dup-tag-stand{font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
+.dup-tag-stand{font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word} /* M8 21.11 : jeton — en sombre l'encre claire restait à 2,4–2,8:1 ; clair identique */
 .dup-modus{display:flex;flex-wrap:wrap;gap:6px}
 .dup-frage{margin:0;color:${C.bordeaux};font-weight:800;font-size:var(--fs-sm)}
 .dup-tag.aus{opacity:.55}
 .ueb-gruppe{border:1px solid ${C.line};border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;gap:2px}
 .ueb-gruppe-kopf{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
 .ueb-gruppe-kopf>input,.ueb-posten>input{width:20px;height:20px;flex:none;accent-color:${C.prim}}
-.ueb-zahl{margin-left:auto;font-size:var(--fs-sm);color:${C.slate}}
+.ueb-zahl{margin-left:auto;font-size:var(--fs-sm);color:var(--tx-muted)} /* M8 21.11 : jeton, comme l. 14922 */
 .ueb-posten{display:flex;align-items:center;gap:8px;min-height:44px;padding:2px 4px;border-radius:8px;cursor:pointer}
 .ueb-posten.an{background:${C.skyPale}}
 .ueb-text{display:flex;flex-direction:column;min-width:0;flex:1}
 .ueb-label{font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.ueb-wert{font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
-.ueb-frisch{font-size:var(--fs-xs,11px);font-weight:800;color:${C.prim};border:1px solid ${C.primSoft};border-radius:999px;padding:0 6px}
-.ueb-stand{flex:none;font-size:var(--fs-sm);color:${C.green};white-space:nowrap}
+.ueb-wert{font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word} /* M8 21.11 : jeton, comme l. 14922 */
+.ueb-frisch{font-size:var(--fs-xs,11px);font-weight:800;color:${C.prim};border:1px solid ${C.primSoft};border-radius:999px;padding:0 6px}html:not([data-theme=dark]) .ueb-frisch{color:var(--tx-gold)}/* M8 21.11 : clair : l'or passait à 2,4:1 sur blanc ; sombre inchangé */
+.ueb-stand{flex:none;font-size:var(--fs-sm);color:var(--st-ok);white-space:nowrap} /* M8 21.11 : jeton — le vert du clair restait à 2,5:1 en sombre ; clair identique */
 .ueb-stand.ab{color:${C.bordeaux};font-weight:700}
 .k2-tag-ueb.frisch{border-color:${C.prim};color:${C.prim};font-weight:800}
 .k2-tag-ueb:disabled{opacity:.5;cursor:not-allowed}
@@ -15121,7 +15121,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .wm-schicht-tuer .wm-tuer-kopf,.wm-schicht-tuer .wm-lang{display:none}
  .wm-schicht-tuer .wm-kurz{display:inline}
  .wm-navi{margin-left:0}
- .wm-navi-knopf,.wm-inhalt summary{min-height:44px}
+ .wm-navi-knopf,.wm-inhalt summary{min-height:44px}.wm-inhalt-liste{right:auto;left:0;max-width:calc(100vw - 24px)}/* M8 21.11 : au téléphone le bouton est à gauche ; ancrée à droite, la liste sortait de 145 px */
  .wm-linien .wm-zelle{height:auto;min-height:var(--wm-karte-h)}
  .wm-linien .wm-zelle.wm-leer{min-height:44px}
  .wm-linien .wm-leer .wm-tag-plus{opacity:1}
@@ -16362,7 +16362,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* L or plein est reserve au geste du pied ; creer l Akte reste en creux. */
 [data-anker="checkliste.akte-anlegen"]{align-self:flex-start;background:var(--flaeche);color:var(--tinte);
  border:1px solid var(--linie-stark);font-weight:var(--fw-stark)}
-[data-anker="checkliste.akte-anlegen"]:hover{background:var(--flaeche-tief)}
+[data-anker="checkliste.akte-anlegen"]:hover{background:var(--flaeche-tief)}[data-theme=dark] .ckl-akt-btn[data-anker="checkliste.akte-anlegen"]{color:var(--tinte)}/* M8 21.11 : en sombre l encre du bouton or (.ckl-akt-btn) retombait sur ce bouton en creux : fonce sur fonce */
 /* La i : un rond de 24 px dans une cible de 44. Le texte de l aide reste dans
    l element (taille nulle), l infobulle le relit dans data-info. */
 .ckl-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
@@ -21051,7 +21051,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     gauche, le compte ou l etat a droite, un filet entre deux. */
  .maapp .macontent :is(.prof-row,.antr-item,.ze-zeile,.ma-mat-history-row){min-height:48px;padding:var(--sp-3) 0;align-items:center;font-size:var(--t-text)}
  .maapp .macontent .prof-row>*:last-child{text-align:right;font-variant-numeric:tabular-nums}
- .maapp .macontent :is(.prof-row,.antr-item):last-child{border-bottom:0}
+ .maapp .macontent :is(.prof-row,.antr-item):last-child{border-bottom:0}.maapp .macontent .antr-item{flex-wrap:wrap}.maapp .macontent .antr-item>.grow{flex:1 1 150px}/* M8 21.11 : avec « ↩ Antrag zurückziehen », le texte tombait à une colonne d'un caractère */
 
  /* 8 · LE CHOIX A DEUX (Schichten / Disposition) : une ligne de deux
     cases de la hauteur du pouce, un filet, pas d ombre. */

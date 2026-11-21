@@ -99,7 +99,8 @@ export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null
   const vorlage = packWeek(d.weeks[0]);
   const tags = [];
   const start = new Date(2026, 8, 7);
-  for (let i = -8; i < 17; i++) {
+  const jetzt = new Date(); const bisHeute = Math.floor((new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate() + 12) - start) / (7 * 86400000)) + 1;   // M8 nuit 1121 : fenêtre glissante — après le 03.01.2027 le monde garde la semaine courante et la suivante ; avant, les 25 semaines d'origine, à l'identique
+  for (let i = -8; i < Math.max(17, bisHeute); i++) {
     const montag = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i * 7);   // P013-F6 (11.11.2026) : un lundi LOCAL à 00:00, été comme hiver (des tranches de 24 h tombaient le dimanche 23:00 après le 25.10)
     const tag = wochenTag(montag);
     tags.push(tag);

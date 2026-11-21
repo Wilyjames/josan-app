@@ -1,4 +1,4 @@
-// ============================================================
+import { schalterAn } from "../../data/backendFlag.js";   // NUIT-1121 : notifications:ma_ziel_unterkunft_1121 (plus bas) ======================
 //  05.11.2026 · Lot E5 — LE LIEN PROFOND D'UNE CLOCHE DU MITARBEITER OUVRE
 //  TOUJOURS UN ONGLET QUI EXISTE.
 //  L'app du salarié a six onglets dans sa barre (App.jsx, tabbar `ma-tabbar`) et deux écrans hors barre. Le clic de
@@ -22,7 +22,7 @@ export function maZielTab(z) {
   if (z.tab && MA_TABS.includes(z.tab)) return z.tab;
   if (z.weekTag || (z.block != null && z.tag != null)) return "plan";
   if (z.bereich || z.modal) return "antr";
-  if (z.team && typeof z.team === "object") return "chat";   // 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe Team / d'Alle (sans « tab » avant 130000) → Team
+  if (z.team && typeof z.team === "object") return "chat"; if (z.view === "unterkunft" && schalterAn("notifications:ma_ziel_unterkunft_1121")) return "profil";   // 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe Team / d'Alle (sans « tab » avant 130000) → Team · NUIT-1121 : « Unterkunft zugewiesen / geändert / freigegeben » portent la forme de la Disposition ({ view }) ; le logement du Mitarbeiter est au Profil (« MEINE UNTERKUNFT »), « Heute » n'en montre rien. AUS : « heute », comme avant
   return "heute";
 }
 

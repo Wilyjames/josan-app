@@ -55,8 +55,11 @@ export async function sendenGeste({ server = gruppenServer, gruppe, entwurfId, t
   if (!t || !entwurfId) return { ok: false, grund: null };
   // 09.11 KOMM-12 · lot ② : une réponse citée — seul l'id du cité part (team_gruppe_zitat_senden) ; sans citation, l'appel d'avant
   if (zitat) await server.senden(gruppe.id, entwurfId, t, false, zitat); else await server.senden(gruppe.id, entwurfId, t, false);
-  return { ok: true, gruppe: await server.lesen(gruppe.id) };
+  // nuit 1121 (M8.ma) : le message est PARTI ; une relecture en panne ne le fait pas passer pour un échec (règle de FAUTE-A2-modules-10).
+  try { return { ok: true, gruppe: await server.lesen(gruppe.id) }; }
+  catch { return { ok: true, gruppe: null, grund: GESENDET_OHNE_ANSICHT }; }
 }
+export const GESENDET_OHNE_ANSICHT = "Gesendet — Ansicht nicht aktualisiert. Bitte später neu laden.";
 
 export const NICHT_IN_ANSICHT = "In der Ansicht nicht verfügbar.";
 export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false, palette = paletteAktiv() }) {
@@ -96,7 +99,7 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
   const verlassen = useCallback(() => verlassenGeste({ server, gruppe: roh, nurLesen }), [server, roh, nurLesen]);
   const senden = useCallback(async (entwurfId, text, zitat = null) => {
     const r = await sendenGeste({ server, gruppe: roh, entwurfId, text, nurLesen, zitat });
-    if (r.ok) { setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null }); if (zitat) zitateLaden(); }
+    if (r.ok && r.gruppe) { setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null }); if (zitat) zitateLaden(); }
     return r;
   }, [server, roh, nurLesen, gruppeId, zitateLaden]);
   return { verlassen, senden, ansicht: maGruppeAnsicht(roh, { jetzt, verlassenDa: verlassenVerfuegbar(server) }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };

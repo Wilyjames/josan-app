@@ -29,6 +29,13 @@ export function suiviWann(tag, uhrzeit) {
   return [t, u].filter(Boolean).join(" · ");
 }
 
+/** NUIT 1121 : le Zeitraum d'un Nachweis (`{ von, bis }`, ISO au magasin) comme l'écran dit ses jours :
+ *  « Mi 04.11. → Do 05.11. » ; un seul jour, une seule fois ; rien de lisible → "". */
+export function suiviZeitraum(z) {
+  const von = suiviTag(z && z.von), bis = suiviTag(z && z.bis);
+  return von && bis && von !== bis ? `${von} → ${bis}` : von || bis;
+}
+
 const ZU_TUN = ["abgelehnt", "angefordert"];   // le refus d'abord : c'est lui qui presse
 const LAUFEND = ["eingereicht", "abgeleitet"];
 const zeit = (e) => (e && e.dd instanceof Date ? e.dd.getTime() : 0);

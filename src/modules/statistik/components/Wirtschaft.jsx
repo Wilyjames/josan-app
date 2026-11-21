@@ -34,7 +34,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
+import { useQuery } from "@tanstack/react-query"; import { anzeigeTag } from "../../../lib/dates.js"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { tt } from "../../../i18n.js"; import { eingangsZeile } from "../../../lib/geld.js";   // M2 hotfix marge : les trois niveaux partent de l'encaissé de la ligne
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
@@ -693,7 +693,7 @@ function WirtschaftInhalt({ ctx }) {
                 </div>
                 <div className="wis-befund-zeile">
                   <span>{tt("Eigentümer")}: {tt(wortAus(DROLE_LABEL, b.besitzerRolle))}</span>
-                  <span>{tt("Frist")}: {b.frist}</span>
+                  <span>{tt("Frist")}: {anzeigeTag(b.frist)}</span>
                   <span>{tt("Nachweis")}: {b.nachweis}</span>
                   <span>{b.betrag == null ? tt("Betrag unbekannt") : euro(b.betrag)}</span>
                 </div>

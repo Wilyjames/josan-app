@@ -146,7 +146,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     let fehler = null;
     let betrag;
     for (;;) {
-      const a = await frage({ titel: tt("Gezahlter Betrag €?"), text: z.monat || "",
+      const a = await frage({ titel: tt("Gezahlter Betrag €?"), text: datumDe(z.monat),
         details: fehler,
         eingabe: { label: tt("Betrag €"), pflicht: true,
           ...(letzte != null ? { vorgabe: letzte } : { vorgabe: String(zahlungVorgabe(z)) }) },
@@ -165,7 +165,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
       try { await unterkunftZahlungRepository.erfassen(z.id, basis, akteur); }
       catch (e) {
         if (!e || e.code !== "bereits_bezahlt") throw e;
-        const b = await frage({ titel: tt("Bereits bezahlt — trotzdem erfassen?"), text: `${z.monat || ""} · ${tt("Überzahlung")}`,
+        const b = await frage({ titel: tt("Bereits bezahlt — trotzdem erfassen?"), text: `${datumDe(z.monat)} · ${tt("Überzahlung")}`,
           okLabel: tt("Trotzdem erfassen") });
         if (!b || !b.ok) return;
         await unterkunftZahlungRepository.erfassen(z.id, { ...basis, ueberzahlungBestaetigt: true }, akteur);
@@ -176,7 +176,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   const klaerung = async (z, an) => {
     let grund = null;
     if (an) {
-      const a = await frage({ titel: tt("Was ist zu klären? (Pflicht)"), text: z.monat || "",
+      const a = await frage({ titel: tt("Was ist zu klären? (Pflicht)"), text: datumDe(z.monat),
         eingabe: { label: tt("Klärungsgrund"), pflicht: true }, okLabel: tt("In Klärung setzen") });
       if (!a || !a.ok || !String(a.text).trim()) return;
       grund = a.text;
@@ -206,7 +206,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   // ============================================================
   const korrigieren = async (z) => {
     const a = await frage({ titel: tt("Gezahlten Betrag korrigieren"),
-      text: z.monat || "",
+      text: datumDe(z.monat),
       details: tt("Der Soll-Betrag kommt aus dem Vertrag und bleibt unberührt — korrigiert wird nur das, was tatsächlich gezahlt wurde."),
       eingabe: { label: tt("Gezahlt € (Ist)"), pflicht: true, vorgabe: String(+z.betragIst || 0) },
       okLabel: tt("Weiter") });
@@ -229,7 +229,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   };
   const zahlungLoeschen = async (z) => {
     const a = await frage({ titel: tt("Fälligkeit löschen — warum? (Pflicht)"),
-      text: `${z.monat || z.faelligAm} · ${euro(+z.betragSoll || 0)}`,
+      text: `${datumDe(z.monat || z.faelligAm)} · ${euro(+z.betragSoll || 0)}`,
       gefahr: true,
       details: tt("Die Forderung verschwindet aus dem Zahlungsstand. Der Verlauf behält Soll, Ist und den Grund."),
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Löschen") });

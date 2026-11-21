@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden } from "./dispoFaden.js";
+import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js";
 import { frage } from "../../lib/frage.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
@@ -28,7 +28,7 @@ const tagWort = (ts, jetzt) => { const d = new Date(ts); if (Number.isNaN(+d)) r
   return d.toDateString() === h.toDateString() ? "Heute" : d.toDateString() === g.toDateString() ? "Gestern" : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }); };
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 
-export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null, vb = null }) {
+export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null, vb = null, glocke = null }) {
   const maId = me && me.id; const [txt, setTxt] = useTeamEntwurf(nurLesen || !maId ? null : "dispo:" + maId);   // t-mateam PR-ma-c-06
   const [topic, setTopic] = useState(t0);
   const [ed, setEd] = useState(null);   // G1 : { id, text } du message en cours de modification
@@ -40,6 +40,12 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
   useEffect(() => {
     if (setMsgs && quittungFaellig({ quittiert, maId, msgs })) setMsgs((p) => alsGelesen(p, maId, true));
   }, [msgs, maId, quittiert, setMsgs]);
+  // nuit 1121 (M8.ma) : la cloche « Neue Mitteilung » des messages lus se solde avec la quittance — en tâche de fond, sous interrupteur (dispoFaden.js)
+  const glockeListe = glocke && glocke.list; const glockeLesen = glocke && glocke.markGelesen; const glockeVersucht = useRef(null);
+  useEffect(() => {
+    if (!glockeVersucht.current) glockeVersucht.current = new Set();
+    glockenLesen(fadenGlockenOffen({ quittiert, nurLesen, maId, msgs, liste: glockeListe }), glockeLesen, glockeVersucht.current);
+  }, [msgs, maId, quittiert, nurLesen, glockeListe, glockeLesen]);
   const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
   const abt = themaAbteilung(topic);
   const sendet = useRef(false);   // t-mateam PR-ma-c-02 : verrou pendant l'attente du verdict

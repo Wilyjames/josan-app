@@ -99,7 +99,7 @@ import { tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
 // le veilleur d'arrière-plan.
 import { signalFuerFall, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 // CONCEPT §8 — ce qui a changé depuis qu'une décision a été prise.
-import { neubewertung } from "../neubewertung.js"; import { festgehaltenFuer as festgehaltenFuerRegel, fallMerkmale, mobilitaetVon, einmal, unterkunftSeite, laufZeile, zahlDe, fallFuerEntscheidung } from "../schirmRegeln.js";
+import { neubewertung } from "../neubewertung.js"; import { datumDe } from "../logic.js"; import { festgehaltenFuer as festgehaltenFuerRegel, fallMerkmale, mobilitaetVon, einmal, unterkunftSeite, laufZeile, zahlDe, fallFuerEntscheidung } from "../schirmRegeln.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
 // 01.10.2026 · S6 — la carte « Erfahrung » (leçons de la maison, §4).
@@ -779,7 +779,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                     {`${eintrag.angebotName || tt("ohne Angebot")} · `}
                     {eintrag.kostenEuro == null ? tt("unbekannt") : euro(eintrag.kostenEuro)}
                     {` · ${tt("Quelle")}: ${eintrag.quelle || tt("unbekannt")}`}
-                    {` · ${tt("entschieden von")} ${eintrag.entschiedenVon} ${tt("am")} ${eintrag.entschiedenAm}`}
+                    {` · ${tt("entschieden von")} ${eintrag.entschiedenVon} ${tt("am")} ${datumDe(eintrag.entschiedenAm)}`}
                   </span>
                   <span className="hint">
                     {eintrag.gebucht == null ? tt("Buchung: unbekannt")
@@ -821,9 +821,9 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                             zéro », et le travail de celui qui avait décidé
                             serait perdu. */}
                         <span className="hint" data-anker="unterkunft-entscheidung.fall.neubewertung.historie">
-                          {`${tt("Entschieden am")} ${nb.historie.entschiedenAm}`}
+                          {`${tt("Entschieden am")} ${datumDe(nb.historie.entschiedenAm)}`}
                           {nb.historie.entschiedenVon ? ` ${tt("von")} ${nb.historie.entschiedenVon}` : ""}
-                          {` · ${nb.historie.von} → ${nb.historie.bis || tt("offen")}`}
+                          {` · ${datumDe(nb.historie.von)} → ${datumDe(nb.historie.bis) || tt("offen")}`}
                           {nb.historie.budgetEuro != null ? ` · ${tt("Budget")} ${euro(nb.historie.budgetEuro)}` : ""}
                         </span>
                         {/* CE QUI NE SE COMPARE PAS SE DIT AUSSI : une prémisse

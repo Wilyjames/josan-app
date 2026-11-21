@@ -56,7 +56,7 @@ import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf
 import { clean, gleicherName } from "../format.js";
 import { berlinTag } from "../dates.js";
 import { DROLE_LABEL, darfSchreiben } from "../roles.js";
-import { notificationsRepository } from "../../modules/notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } };   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md
+import { notificationsRepository } from "../../modules/notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); };   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
 
 export const NK_KEY = "state:nichtkonformitaeten";
 export const NK_QK = ["nichtkonformitaeten"];
@@ -980,7 +980,7 @@ const _nkRoh = {
    *  prévient ceux qui l'évaluent. */
   async erklaerungAbgeben({ id, erklaerungId, antwort = "", von = null, drole = null, jetzt = null } = {}) {
     if (!txt(antwort)) return nkRefus("ohne_erklaerung");
-    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+    return nkErklaerungGlockeWeg(erklaerungId, aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       // La personne de la SESSION (`handelnde`), jamais celle qu'un appelant
       // prétend : on ne répond pas à la place d'un autre.
       // R3.3 : l IDENTIFIANT du Mitarbeiter d abord (`gleichePerson`), le
@@ -1005,7 +1005,7 @@ const _nkRoh = {
           ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
-    });
+    }));
   },
 
   /** LA CLÔTURE. Refusée tant que l'efficacité n'est pas vérifiée ET

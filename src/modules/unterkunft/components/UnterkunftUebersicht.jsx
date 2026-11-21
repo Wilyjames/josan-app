@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js"; import { SucheAufgabenTafel } from "./Unt
 // virgule. `C` remplace les six couleurs posées en dur dans le JSX (dont un
 // `#B06A22` que la palette a relevé à `C.amber` le 04.09 pour le contraste).
 import { euro, prozent } from "../../../lib/format.js";
-import { C } from "../../../styles.js";
+import { C } from "../../../styles.js"; import { lesbar } from "../../../lib/farbeLesbar.js";
 // 05.09.2026 · S53 — `isoDay` borne la fenêtre du doublon à la fin du mois
 // affiché : la bannière voit ce qui est ÉCRIT, pas seulement ce qui est ce soir.
 import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
@@ -607,7 +607,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
         <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? C.red : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Leerstand (bezahlt, unbewohnt)")}</span></div>
           <div className={langerWert(euro(kosten.leerstand))} data-anker="unterkunft.uebersicht.kennzahl.leerstand"
-            style={{ color: kosten.leerstand > 0 ? C.red : undefined }}>{euro(kosten.leerstand)}</div></div>
+            style={{ color: kosten.leerstand > 0 ? lesbar(C.red) : undefined }}>{euro(kosten.leerstand)}</div></div>
         <div className="kpi"><div className="ka" style={{ background: (fristenZahl + impakt.abgelaufen.length) ? C.amber : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Verträge: Frist im Blick")}</span></div>
           <div className="kv" data-anker="unterkunft.uebersicht.kennzahl.fristen">{fristenZahl}</div>

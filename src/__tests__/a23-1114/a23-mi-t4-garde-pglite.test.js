@@ -38,8 +38,8 @@ afterEach(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("A23 mi-T4 · la garde de waechter_uhr (120510 ③)", () => {
-  it("le monde : une seule ligne waechter_uhr, éteinte ; la fonction porte le repère et le texte EL neutre", async () => {
-    expect(await aktiv()).toBe(false);
+  it("le monde : une seule ligne waechter_uhr, allumée depuis L3 (20261120233000) ; la fonction porte le repère et le texte EL neutre", async () => {
+    expect(await aktiv()).toBe(true);   // L3 · 21.11 (M6) : la migration 20261120233000 allume l'horloge ; l'allumage a passé la garde, le repère est donc là
     expect(definition.split(REPERE).length - 1).toBe(1);
     expect(definition.split(TEXTE_EL).length - 1).toBe(1);
   });

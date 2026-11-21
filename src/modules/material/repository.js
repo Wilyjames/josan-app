@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(rgPruefungGlocke(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
 import { entwurfVeraltet } from "./entwurfVeraltet.js";   // MT-05 · P064-02, sous clé AUS
 import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js"; import "./stueckJuge.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-01 (12.11) : interrupteur material.fiche_fassung (fin du fichier)
@@ -39,7 +39,7 @@ import { clean } from "../../lib/format.js"; import { uebergabePruefen } from ".
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
 // lieu de couper une chaine ISO UTC.
-import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustMaFehler, verlustMaStand, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
+import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustEntscheidGlockeAn, verlustMaEntschiedenNotif, verlustMaFehler, verlustMaStand, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
@@ -74,7 +74,7 @@ import {
 } from "./verbrauchsart.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
-  materialAusgegebenNotif, materialBestandNiedrigNotif,
+  materialAusgegebenNotif as uebernommenOhneSeit, materialBestandNiedrigNotif,
   materialRueckgabePruefungNotif, materialRueckgabeEntschiedenNotif,
   materialUebergabeAnnahmeNotif, materialMitgenommenNotif,
   materialVorschlagEntschiedenNotif,
@@ -141,7 +141,7 @@ const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammd
 // Une seule autorité pour lire un nombre — ici comme au formulaire.
 const zahl = (v) => mengeZahl(v);
 const materialMelden = (n) => notificationsRepository.sende(n)
-  .catch((e) => console.warn("[material] notification", e));
+  .catch((e) => console.warn("[material] notification", e)); const materialAusgegebenNotif = (maId, o) => ({ ...uebernommenOhneSeit(maId, o), seit: new Date().toISOString() }); const RG_PRUEFUNG_GLOCKE = "material:rueckgabe_pruefung_glocke_1121"; const rgPruefungGlockeAn = () => { try { return schalterAn(RG_PRUEFUNG_GLOCKE) === true; } catch { return false; } }; const rgPruefungGlocke = (notiz) => ({ ...materialRueckgabePruefungNotif(notiz), ...(rgPruefungGlockeAn() && notiz && notiz.rgId ? { id: "mat-rg-pruefung:" + notiz.rgId } : {}) }); const rgPruefungGlockeWeg = (id) => { if (rgPruefungGlockeAn()) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("mat-rg-pruefung:" + id)).catch(() => {}); }; const CHARGE_GLOCKE = "material:charge_glocke_1121"; const chargeGlockeAn = () => { try { return schalterAn(CHARGE_GLOCKE) === true; } catch { return false; } }; const chargeGlocke = (empfaengerId, artikel, menge, baustelle) => { if (!chargeGlockeAn() || !clean(empfaengerId) || !artikel) return; materialMelden(materialAusgegebenNotif(clean(empfaengerId), { artikel: artikel.name, artikelId: artikel.id, menge: `${menge} ${artikel.einheit || "Stück"}`, baustelle })); };   // n°81, clé AUS (docs/schalter/material-charge-glocke-1121.md) : « Material übernommen » à l'homme dont la charge MONTE (Annahme corrigée vers le haut, reliquat d'un Transfer) · NUIT 21.11 : l'instant de l'ACTE dans « Material übernommen » — sans lui, une 2e sortie identique (ou un Storno levé) réémet la même cloche, que `sende` et glocke_senden gardent LUE · clé AUS par défaut (docs/schalter/material-rueckgabe-pruefung-glocke-1121.md) : « Material-Rückgabe prüfen » porte l'id de SA Rückgabe et tombe à la décision, jamais attendue
 const meldeNiedrigenBestand = (artikel) => {
   if (artikel && artikel.mindest != null && Number(artikel.bestand) < Number(artikel.mindest))
     materialMelden(materialBestandNiedrigNotif(artikel));
@@ -1391,7 +1391,7 @@ const kv = {
     materialMelden(materialUebergabeAnnahmeNotif({ artikel: artikel && artikel.name,
       annahme, menge: erhalten, mengeAbgelehnt: zurueck,
       notiz: annahme === "voll" ? null : neu.empfangNotiz, restFehlt: fehltRest,
-      baustelle: alt.baustelle, maName: neu.empfangBestaetigtVon, zustand: neu.empfangZustand }));
+      baustelle: alt.baustelle, maName: neu.empfangBestaetigtVon, zustand: neu.empfangZustand })); if (zurueckAufQuelle && (verlaufAkteur() || {}).drole !== "mitarbeiter") chargeGlocke(zurueckAufQuelle.empfaengerId, artikel, zurueck, vonBs);   // n°81 : jamais d'une session Mitarbeiter — glocke_senden refuse (42501) une cloche vers ma:<un autre> hors des faits connus
     await logEreignis({ domaene: "material",
       aktion: annahme === "voll" ? "annahme_voll" : annahme === "teilweise" ? "annahme_teilweise" : "annahme_abgelehnt",
       akteur: clean(maName) || "Mitarbeiter", grund: annahme !== "voll" ? clean(notiz) || null : null,
@@ -1511,7 +1511,7 @@ const kv = {
     // Q30 (Proprietaire, 02.09) : l'equipe qui tient le Lager l'apprend. Best-effort
     // — une cloche muette ne fait jamais echouer le geste comptable.
     materialMelden(materialUebergabeFehlgeschlagenNotif({ bewegungId: id,
-      artikel: artikel && artikel.name, menge: draussen, baustelle: alt.baustelle, grund: clean(grund) }));
+      artikel: artikel && artikel.name, menge: draussen, baustelle: alt.baustelle, grund: clean(grund) })); if (zurueckAufQuelle) chargeGlocke(zurueckAufQuelle.empfaengerId, artikel, draussen, vonBs);   // n°81
     return markiert;
   },
 
@@ -1812,7 +1812,7 @@ const kv = {
     // l'avis, il ne l'empile pas. Une sortie sans porteur nomme (pas
     // d'empfaengerId) n'a personne a prevenir au-dela des acteurs du geste.
     if (clean(storniert.empfaengerId))
-      await materialMelden({ id: `mat-storno:${id}`, an: "ma:" + clean(storniert.empfaengerId),
+      void materialMelden({ id: `mat-storno:${id}`, an: "ma:" + clean(storniert.empfaengerId),   // NUIT 21.11 · règle du train n°1 : la cloche part en tâche de fond, le Storno ne l'attend pas (une cloche muette figeait le geste ET la file du module)
         typ: "material_storno", prioritaet: "info", // 27.10.2026 · audit n°14 — « normal » n'est pas du vocabulaire (info / wichtig / kritisch)
         titel: "Ausgabe storniert",
         text: `${(artikel && artikel.name) || ""} · ${alt.baustelle || ""} — ${clean(grund)}`,
@@ -1919,7 +1919,7 @@ const kv = {
       grund: neu.notiz || null, dateien: neu.fotoId ? [neu.fotoId] : null,
       details: { artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
         baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } }; if (!wartet) await logEreignis({ ...meldeVerlauf, aktion: "rueckgabe_eingereicht" });   // r363.6 (K1-BAU-3636-A) : le code reste LITTÉRAL dans la porte — le balayage du Verlauf (aktionen-balayage.js) ne lit que `aktion:` DANS `logEreignis(…)` ; par la variable seule, le code vivant passait pour mort sans être historique
-    const meldeNotiz = { artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName }; if (wartet) ausstehendMeldungSetzen(neu.id, { verlauf: meldeVerlauf, notiz: meldeNotiz }); else materialMelden(materialRueckgabePruefungNotif(meldeNotiz)); if (wartet) return { ...neu, wartetAufNetz: true }; if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
+    const meldeNotiz = { artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName, ...(rgPruefungGlockeAn() ? { rgId: neu.id } : {}) }; if (wartet) ausstehendMeldungSetzen(neu.id, { verlauf: meldeVerlauf, notiz: meldeNotiz }); else materialMelden(rgPruefungGlocke(meldeNotiz)); if (wartet) return { ...neu, wartetAufNetz: true }; if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
     return neu;
   },
 
@@ -2022,7 +2022,7 @@ const kv = {
         maId: alt.maId || null, maName: alt.maName || null,
         einheitNr: alt.einheitNr ?? null, zustand: alt.zustand || "einsatzbereit",
         bewegungId: rueckBewegung ? rueckBewegung.id : null } });
-    if (alt.maId) materialMelden(materialRueckgabeEntschiedenNotif(alt.maId, {
+    rgPruefungGlockeWeg(id); if (alt.maId) materialMelden(materialRueckgabeEntschiedenNotif(alt.maId, {
       artikel: artikel && artikel.name, status, notiz: clean(notiz) || null,
     }));
     return entschieden;
@@ -2456,7 +2456,7 @@ const kv = {
     materialMelden(materialUebergabeAnnahmeNotif({ artikel: artikel && artikel.name,
       annahme, menge: erhalten, mengeAbgelehnt: zurueck, notiz: clean(grund),
       baustelle: alt.baustelle, maName: alt.empfangBestaetigtVon || alt.empfaenger,
-      zustand: zs }));
+      zustand: zs })); if (strittigNeu) chargeGlocke(strittigNeu.empfaengerId, artikel, zurueck, korrVonBs); if (erhalten > (alt.annahme === "voll" ? gesamt : alt.annahme === "abgelehnt" ? 0 : (zahl(alt.mengeErhalten) || 0))) chargeGlocke(alt.empfaengerId, artikel, erhalten, alt.baustelle);   // n°81
     return neu;
   },
 
@@ -3638,7 +3638,7 @@ const verlustMaKv = {
   //  Le Bestand ne bouge pas. Idempotent par clientRequestId.
   // ============================================================
   async verlustMaMelden({ artikelId, baustelle, menge, grund, feststellungsDatum = null, fotoId = null, fotoName = null,
-    wer = null, clientRequestId = null } = {}) {
+    wer = null, maId = null, clientRequestId = null } = {}) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const liste = Array.isArray(S.verlustMeldungenMa) ? S.verlustMeldungenMa : [];
     const ruf = clean(clientRequestId) || null;
@@ -3653,7 +3653,7 @@ const verlustMaKv = {
     const ts = new Date().toISOString();
     const neu = { id: uid(), artikelId, artikel: artikel.name, menge: zahl(menge), baustelle: clean(baustelle), grund: clean(grund),
       feststellungsDatum: clean(feststellungsDatum) || heute, fotoId: fotoId || null, fotoName: clean(fotoName) || null,
-      gemeldetVon, gemeldetAm: ts, clientRequestId: ruf };
+      gemeldetVon, ...(clean(maId) && verlustEntscheidGlockeAn() ? { maId: clean(maId) } : {}), gemeldetAm: ts, clientRequestId: ruf };   // maId : l'adresse de la cloche de retour (M8 nuit 1121) ; absent ou clé AUS = comme avant
     const audit = [...S.audit, { id: uid(), aktion: "material_verlust_ma_gemeldet", zielId: neu.id, artikelId, artikel: neu.artikel,
       baustelle: neu.baustelle, menge: neu.menge, wer: gemeldetVon, grund: neu.grund, ts, vorher: null,
       nachher: { verlustMeldung: neu.artikel }, daten: { ...neu } }];
@@ -3661,7 +3661,7 @@ const verlustMaKv = {
     await logEreignis({ domaene: "material", aktion: "material_verlust_ma_gemeldet", akteur: gemeldetVon, grund: neu.grund,
       vorher: null, nachher: neu.artikel, ref: neu.id, dateien: fotoId ? [fotoId] : null,
       details: { artikelId, artikel: neu.artikel, menge: neu.menge, baustelle: neu.baustelle, feststellungsDatum: neu.feststellungsDatum } });
-    materialMelden({ id: `mat-verlust-ma:${neu.id}`, an: "dispo:material", typ: "material_verlust_ma", prioritaet: "hoch",
+    materialMelden({ id: `mat-verlust-ma:${neu.id}`, an: "dispo:material", typ: "material_verlust_ma", prioritaet: verlustEntscheidGlockeAn() ? "wichtig" : "hoch",
       titel: "Verlust gemeldet (MA)", text: `${neu.artikel} · ${neu.baustelle} · ${neu.menge} · ${gemeldetVon}`, ziel: { view: "material" } });
     try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
     return neu;
@@ -3689,7 +3689,7 @@ const verlustMaKv = {
     await logEreignis({ domaene: "material", aktion: "material_verlust_ma_" + entscheid, akteur: e.wer || "Material", grund: e.grund,
       vorher: "offen", nachher: entscheid, ref: meldungId, details: { artikel: m.artikel, menge: m.menge, baustelle: m.baustelle,
         gemeldetVon: m.gemeldetVon, verlustId: e.verlustId } });
-    return e;
+    const glocke = verlustEntscheidGlockeAn() ? verlustMaEntschiedenNotif(m, e) : null; if (glocke) materialMelden(glocke); return e;   // M8 nuit 1121 (décision M6) : le résultat revient au MA ; jamais attendu (hors ligne, le bureau garde la main) ; sans maId, pas de cloche
   },
 };
 

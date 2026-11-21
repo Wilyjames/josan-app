@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
 import { isoDay } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // pas de <select> natif : la liste maison
-import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel } from "../repository.js";
+import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel } from "../repository.js"; import { abgelehnterEntwurf } from "../abgelehntEntwurf.js";
 import {
   WETTER, BEHINDERUNG_ARTEN, FOTOS_JE_EINTRAG_SAKRA, OHNE_NETZ_TEXT, FOTOS_NACHREICHEN_TEXT,
   eintragFehler, eintragFormen, personalAusSchicht, elementId, neueEintragId, tagDe,
@@ -36,7 +36,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
   const k = ortSchluessel(ort);
   const [start] = useState(() => {
     const entwurf = ausstehend().find((x) => ortSchluessel(x) === k);
-    if (entwurf) return { id: entwurf.id, f: ausServer(entwurf.eintrag) };
+    if (entwurf) return { id: entwurf.id, f: ausServer(entwurf.eintrag) }; const zurueck = abgelehnterEntwurf(abgelehnt(), k); if (zurueck) return { id: neueEintragId(), f: ausServer(zurueck.eintrag), zurueck: true };   // nuit 21.11 : le brouillon refusé revient (abgelehntEntwurf.js, sous sa clé)
     return { id: neueEintragId(), f: { wetter: "", temperatur: "", leistung: "", behinderungen: [], maengel: [], fotos: [], personal: personalAusSchicht(schicht, me) } };
   });
   const idRef = useRef(start.id);   // l'identité du brouillon : le même envoi rejoué ne fait qu'une entrée
@@ -56,7 +56,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
     let lebt = true;
     // l'entrée déjà écrite (par lui ou par l'Einsatzleitung) : on la complète, on n'en crée pas une seconde
     if (!ausstehend().some((x) => ortSchluessel(x) === k))
-      bautagebuchRepository.schichtLesen(ort).then((e) => { if (lebt && e) { idRef.current = e.id; setF(ausServer(e)); } }).catch(() => { /* hors ligne : le formulaire vide */ });
+      bautagebuchRepository.schichtLesen(ort).then((e) => { if (lebt && e) { idRef.current = e.id; if (!start.zurueck) setF(ausServer(e)); } }).catch(() => { /* hors ligne : le formulaire vide */ });
     return () => { lebt = false; ab(); };
   }, [k]);   // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -86,7 +86,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
       const r = await bautagebuchRepository.speichern({ id: idRef.current, ...ort, eintrag });
       if (r.gespeichert) { idRef.current = r.eintrag.id; toast && toast(tt("Bautagebuch gespeichert")); }
       else toast && toast(tt(OHNE_NETZ_TEXT));
-      setFertig(true);
+      setFertig(true); if (start.zurueck) abgelehntVerstanden(k);   // renvoyé (ou remis en file) : le refus est soldé
     } catch (e) {
       setFehler(klartextBreit((e && e.message) || tt("Speichern fehlgeschlagen. Bitte erneut versuchen.")));
     } finally { laeuft.current = false; setBusy(false); }

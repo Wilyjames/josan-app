@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js";
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "../entscheidungen.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheidungen.js";
@@ -751,7 +751,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               <div className="uk-fakten">
                 <span>❗ {e.problem}</span>
                 <span>👤 {e.verantwortlich}</span>
-                {e.frist && <span>📅 {e.frist}</span>}
+                {e.frist && <span>📅 {anzeigeTag(e.frist)}</span>}
                 <span>🧩 {tt(wortAus(BEREICH_WORT, e.bereich))}</span>
                 {+e.kostenAktuell > 0 && <span>💸 {tt("kostet aktuell")}: {euro(+e.kostenAktuell)}</span>}
                 {e.vertrauen && <span>🎯 {tt("Vertrauen")}: {tt(e.vertrauen)}</span>}

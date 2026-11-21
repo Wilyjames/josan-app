@@ -124,8 +124,8 @@ describe("S98 · le meme lit deux fois : la maison le DIT, elle ne le refuse pas
     const satz = bettKonfliktSatz("B1",
       [{ wer: "P-KETTE-S98-MARLENE", von: VON, bis: BIS }]);
     expect(satz).toContain("B1");
-    expect(satz).toContain(VON);
-    expect(satz).toContain(BIS);
+    expect(satz).toContain("14.09.2026");   // n°157 : l'écran dit TT.MM.JJJJ
+    expect(satz).toContain("18.09.2026");
     expect(satz).toContain("P-KETTE-S98-MARLENE");
     // Signature d'echec S98 : « le motif affiche en allemand sur un ecran
     // francais ». La phrase de l'ecran n'est donc PAS celle de la maison :

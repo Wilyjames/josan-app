@@ -47,7 +47,7 @@ const zeilenTag = (z) => {
 };
 
 export const AMPEL_WORT = { gruen: "Vollständig", gelb: "Punkte offen", rot: "Nicht abschließbar" };
-export const AMPEL_FARBE = { gruen: "#3E7A4C", gelb: "#B06A22", rot: "#A2332F" };
+export const AMPEL_FARBE = { gruen: "#3E7A4C", gelb: "#A0601F", rot: "#A2332F" };   // M8 21.11 : gelb #B06A22 = 4,26:1 sous du blanc → 5,0:1
 
 /**
  * §5.2 — l'état d'une Schicht au moment de clore.

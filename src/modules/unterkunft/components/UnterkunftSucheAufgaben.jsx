@@ -38,7 +38,7 @@ import { useRef, useState } from "react"; import { secIkone } from "../../gemein
 import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { hausKonflikte, hausKonfliktSatz } from "../logic.js";
+import { hausKonflikte, hausKonfliktSatz, datumDe } from "../logic.js";
 import { hausZuordnenMitRuf, schonUntergebrachtText, sucheUnterbringung } from "../sucheUnterbringung.js";   // RETEST 3.5 · B1
 
 /** Le corps déplié d'une tâche : les liens, la fiche — ou ce qui manque. */
@@ -63,7 +63,7 @@ function HausZuordnen({ suche, haeuser, akteur, drole, schreibRechte = null, toa
       const r = await hausZuordnenMitRuf({ rufHalter: ruf, neuerRuf, suche, haus, haeuser, akteur, drole });
       if (!r.zugeordnet) { if (r.schonImHaus && toast) toast(tt("Schon in diesem Haus untergebracht — nichts doppelt angelegt."), "warn"); return; }   // AUDIT 1111 · aup-uk-06
       // un échec (plus bas) GARDE la clef : le second clic rejoue le même geste
-      if (toast) toast(`${tt("Haus zugeordnet")} ✓ · ${suche.belegung.von} → ${suche.belegung.bis}`);
+      if (toast) toast(`${tt("Haus zugeordnet")} ✓ · ${datumDe(suche.belegung.von)} → ${datumDe(suche.belegung.bis)}`);
     } catch (e) { if (toast) toast(e.message, "err"); }
   };
   return (

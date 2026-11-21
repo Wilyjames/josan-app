@@ -42,7 +42,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { gleicherName } from "../../../lib/format.js";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
-import { unterkunftRepository, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "../repository.js";
+import { unterkunftRepository, UNTERKUNFT_BELEGUNG_EMPFAENGER, _ukGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
 const AKTEUR = "P-KETTE-S55-SOMMER";
@@ -75,7 +75,7 @@ describe("S55 · la cloche du namenlos atteint les TROIS profils du tableau d'im
   it("① le rouge mesure a l'ecran : Unterkunft, Verwaltung ET Dispo l'apprennent", async () => {
     const u = await haus("P-KETTE-S55-ROSEN");
     const b = await unterkunftRepository.belegen(u.id,
-      { name: "P-KETTE-S55-NOWAK", von: "2026-09-07", bis: "2026-09-30" }, AKTEUR);
+      { name: "P-KETTE-S55-NOWAK", von: "2026-09-07", bis: "2026-09-30" }, AKTEUR); await _ukGlockenRuhe();
 
     for (const drole of DREI) {
       const g = await glocken(drole);
@@ -103,7 +103,7 @@ describe("S55 · la cloche du namenlos atteint les TROIS profils du tableau d'im
   it("③ une occupation AVEC compte ne sonne chez aucun des trois", async () => {
     const u = await haus("P-KETTE-S55-LINDEN");
     await unterkunftRepository.belegen(u.id,
-      { maId: "P-KETTE-S55-MA", name: "P-KETTE-S55-MIT-KONTO", von: "2026-09-07" }, AKTEUR);
+      { maId: "P-KETTE-S55-MA", name: "P-KETTE-S55-MIT-KONTO", von: "2026-09-07" }, AKTEUR); await _ukGlockenRuhe();
     for (const drole of DREI) expect(await glocken(drole), drole).toHaveLength(0);
   });
 });
@@ -112,8 +112,8 @@ describe("S55 · WORTLAUT 168 — seule la disparition de l'occupation tait la c
   it("④ fin de sejour (`freigeben`, le bouton « auszieht heute ») : elle sonne ENCORE, chez les trois", async () => {
     const u = await haus("P-KETTE-S55-LINDEN");
     const b = await unterkunftRepository.belegen(u.id,
-      { name: "P-KETTE-S55-ZWEITER", von: "2026-09-15", bis: "" }, AKTEUR);
-    await unterkunftRepository.freigeben(u.id, b.id, "2026-09-20", AKTEUR);
+      { name: "P-KETTE-S55-ZWEITER", von: "2026-09-15", bis: "" }, AKTEUR); await _ukGlockenRuhe();
+    await unterkunftRepository.freigeben(u.id, b.id, "2026-09-20", AKTEUR); await _ukGlockenRuhe();
     for (const drole of DREI)
       expect(await glocken(drole), `clore le sejour n'a prevenu personne (${drole})`)
         .toHaveLength(1);
@@ -122,7 +122,7 @@ describe("S55 · WORTLAUT 168 — seule la disparition de l'occupation tait la c
   it("⑤ LE FAUX ROUGE : le compte cree plus tard (casse + double espace) NE tait PAS la cloche", async () => {
     const u = await haus("P-KETTE-S55-ROSEN");
     const b = await unterkunftRepository.belegen(u.id,
-      { name: "P-KETTE-S55 Nowak", von: "2026-09-07", bis: "2026-09-30" }, AKTEUR);
+      { name: "P-KETTE-S55 Nowak", von: "2026-09-07", bis: "2026-09-30" }, AKTEUR); await _ukGlockenRuhe();
     // Wortlaut 169, l'autorite unique par laquelle Stammdaten juge : le compte
     // saisi « p-kette-s55  nowak » (minuscules, double espace) EST cet homme.
     expect(gleicherName("p-kette-s55  nowak", "P-KETTE-S55 Nowak"),
@@ -137,7 +137,7 @@ describe("S55 · WORTLAUT 168 — seule la disparition de l'occupation tait la c
     // 09:02 — l'orthographe corrigee sur l'occupation elle-meme : la cloche ne
     // se DOUBLE pas (l'id porte l'occupation, pas la graphie) et ne part pas.
     await unterkunftRepository.belegungAendern(u.id, b.id,
-      { name: "P-KETTE-S55 NOWAK" }, AKTEUR);
+      { name: "P-KETTE-S55 NOWAK" }, AKTEUR); await _ukGlockenRuhe();
     for (const drole of DREI) {
       const g = await glocken(drole);
       expect(g, `une seule cloche, liee a l'occupation (${drole})`).toHaveLength(1);
@@ -148,10 +148,10 @@ describe("S55 · WORTLAUT 168 — seule la disparition de l'occupation tait la c
   it("⑥ l'occupation RETIREE (`tagSetzen` qui vide) : elle se tait chez les trois a la fois", async () => {
     const u = await haus("P-KETTE-S55-LINDEN");
     await unterkunftRepository.tagSetzen(
-      { name: "P-KETTE-S55-TAGESGAST", datum: "2026-09-15", unterkunftId: u.id }, AKTEUR);
+      { name: "P-KETTE-S55-TAGESGAST", datum: "2026-09-15", unterkunftId: u.id }, AKTEUR); await _ukGlockenRuhe();
     for (const drole of DREI) expect(await glocken(drole), drole).toHaveLength(1);
     await unterkunftRepository.tagSetzen(
-      { name: "p-kette-s55-tagesgast", datum: "2026-09-15", unterkunftId: null }, AKTEUR);
+      { name: "p-kette-s55-tagesgast", datum: "2026-09-15", unterkunftId: null }, AKTEUR); await _ukGlockenRuhe();
     for (const drole of DREI)
       expect(await glocken(drole), `retiree pour TOUS, pas pour le cliqueur seul (${drole})`)
         .toHaveLength(0);
@@ -161,12 +161,12 @@ describe("S55 · WORTLAUT 168 — seule la disparition de l'occupation tait la c
     const u = await haus("P-KETTE-S55-ROSEN");
     const nachbar = await haus("P-KETTE-S55-LINDEN");
     await unterkunftRepository.belegen(u.id,
-      { name: "P-KETTE-S55-NOWAK", von: "2026-09-07", bis: "2026-09-30" }, AKTEUR);
+      { name: "P-KETTE-S55-NOWAK", von: "2026-09-07", bis: "2026-09-30" }, AKTEUR); await _ukGlockenRuhe();
     await unterkunftRepository.belegen(nachbar.id,
-      { name: "P-KETTE-S55-ZWEITER", von: "2026-09-15", bis: "" }, AKTEUR);
+      { name: "P-KETTE-S55-ZWEITER", von: "2026-09-15", bis: "" }, AKTEUR); await _ukGlockenRuhe();
     expect(await alleGlocken()).toHaveLength(2 * DREI.length);
 
-    await unterkunftRepository.loeschen(u.id, AKTEUR, "P-KETTE-S55 Vertrag ausgelaufen");
+    await unterkunftRepository.loeschen(u.id, AKTEUR, "P-KETTE-S55 Vertrag ausgelaufen"); await _ukGlockenRuhe();
     const rest = await alleGlocken();
     expect(rest.filter((n) => n.text.includes("P-KETTE-S55-NOWAK")),
       "la cloche part avec la maison, elle ne reste pas orpheline").toHaveLength(0);
@@ -177,14 +177,14 @@ describe("S55 · WORTLAUT 168 — seule la disparition de l'occupation tait la c
   it("⑧ bord ④ : le geste de retrait rejoue (double clic) ne jette pas et ne retire pas deux fois", async () => {
     const u = await haus("P-KETTE-S55-ROSEN");
     await unterkunftRepository.belegen(u.id,
-      { name: "P-KETTE-S55-NOWAK", von: "2026-09-07", bis: "2026-09-30" }, AKTEUR);
+      { name: "P-KETTE-S55-NOWAK", von: "2026-09-07", bis: "2026-09-30" }, AKTEUR); await _ukGlockenRuhe();
     expect(await unterkunftRepository.loeschen(u.id, AKTEUR, "P-KETTE-S55 erster Klick"))
       .toBeTruthy();
     // Le second clic : la maison n'existe plus. La porte rend `false` sans
     // jeter (l'ecran n'affiche pas d'erreur au double clic, mesure S55), et
     // aucune cloche ne revient d'entre les morts.
     expect(await unterkunftRepository.loeschen(u.id, AKTEUR, "P-KETTE-S55 zweiter Klick"))
-      .toBe(false);
+      .toBe(false); await _ukGlockenRuhe();
     expect(await alleGlocken()).toHaveLength(0);
   });
 });

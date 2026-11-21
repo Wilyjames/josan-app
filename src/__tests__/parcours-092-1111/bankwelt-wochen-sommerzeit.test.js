@@ -43,7 +43,7 @@ describe("PARCOURS 092 · le monde de banc nomme ses semaines par leur lundi", (
       if (Number(m[2]) === 12 && /-\d{2}\.01\./.test(t)) jahr -= 1;
       return new Date(Date.UTC(jahr, Number(m[2]) - 1, Number(m[1]))).getUTCDay() !== 1;
     });
-    expect(tags.length).toBe(25);
+    expect(tags.length).toBeGreaterThanOrEqual(25);   // M8 nuit 1121 : fenêtre glissante après le 03.01.2027
     expect(keinMontag, "semaines dont le premier jour n'est pas un lundi").toEqual([]);
   }, 300000);
 });

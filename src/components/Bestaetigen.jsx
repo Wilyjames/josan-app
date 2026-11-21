@@ -147,7 +147,7 @@ export default function Bestaetigen({
               absurde, et la vraie cause — le champ obligatoire vide — n'était
               dite nulle part. Le titre nomme désormais CE QUI MANQUE. */}
           <button ref={geheimnis ? okRef : undefined}
-            className="btn-prim" style={gefahr && !geheimnis ? { background: C.red } : undefined}
+            className="btn-prim" style={gefahr && !geheimnis ? { background: C.red, color: C.card } : undefined}
             disabled={!frei} aria-disabled={!frei}
             title={frei ? undefined
               : (wort && !wortStimmt(wort, wortEingabe)

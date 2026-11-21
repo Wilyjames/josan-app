@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-20T23:16:19.023Z",
+ "erzeugtAm": "2026-11-21T06:21:23.150Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -24,14 +24,14 @@
   "portesEcriture": 613,
   "parArt": {
    "tabelle": 2,
-   "rpc": 551,
+   "rpc": 552,
    "mixte": 12,
-   "kv": 28,
+   "kv": 27,
    "lokal": 0,
    "service": 3,
    "ecrivainNonTrouve": 17
   },
-  "avecTable": 565,
+  "avecTable": 566,
   "tables": 67,
   "ambigues": 610
  },
@@ -26060,6 +26060,9 @@
    "zeile": 1300,
    "art": "rpc",
    "tablesParRpc": {
+    "glocke_zurueckziehen": [
+     "notification_gelesen"
+    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -26113,6 +26116,7 @@
     "kv_zeilen",
     "kv_zeilen_form",
     "kv_zeilen_fremd",
+    "notification_gelesen",
     "papierkorb",
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
@@ -26121,7 +26125,8 @@
    ],
    "tablesDeService": [
     "event_idempotenz",
-    "event_log"
+    "event_log",
+    "notifications"
    ],
    "kv": [
     "chat:konv:*"
@@ -26129,15 +26134,19 @@
    "kvDeService": [
     "state:eventlog",
     "state:eventlog_archiv_stand",
-    "state:eventlog_stand"
+    "state:eventlog_stand",
+    "state:notifstatus",
+    "state:notifv2"
    ],
    "navigateur": [
+    "josan.glocke.warteschlange",
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -26170,6 +26179,30 @@
       "src/lib/verlauf.js#logEreignis@src/modules/chat/repository.js:548",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
+     ]
+    },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:463",
+     "par": [
+      "src/modules/chat/ruecknahmeGlocken.js#raeumeNachrichtGlocken@src/modules/chat/repository.js:1302",
+      "notificationsRepository.zurueckziehenAlle@src/modules/chat/ruecknahmeGlocken.js:73",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1048"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:1043",
+     "par": [
+      "src/modules/chat/ruecknahmeGlocken.js#raeumeNachrichtGlocken@src/modules/chat/repository.js:1302",
+      "notificationsRepository.zurueckziehenAlle@src/modules/chat/ruecknahmeGlocken.js:73"
+     ]
+    },
+    "lokal:josan.glocke.warteschlange": {
+     "ecrit": "src/modules/notifications/warteschlange.js:25",
+     "par": [
+      "src/modules/chat/ruecknahmeGlocken.js#raeumeNachrichtGlocken@src/modules/chat/repository.js:1302",
+      "notificationsRepository.zurueckziehenAlle@src/modules/chat/ruecknahmeGlocken.js:73",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -26395,6 +26428,24 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "src/modules/chat/ruecknahmeGlocken.js#raeumeNachrichtGlocken@src/modules/chat/repository.js:1302",
+      "notificationsRepository.zurueckziehenAlle@src/modules/chat/ruecknahmeGlocken.js:73"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+    },
+    "tabelle:notifications": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "src/modules/chat/ruecknahmeGlocken.js#raeumeNachrichtGlocken@src/modules/chat/repository.js:1302",
+      "notificationsRepository.zurueckziehenAlle@src/modules/chat/ruecknahmeGlocken.js:73"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -67951,7 +68002,7 @@
    "zeile": 1186,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -68083,30 +68134,30 @@
      "ecrit": "src/modules/fahrgemeinschaft/repository.js:1207"
     },
     "kv:state:notifstatus": {
-     "ecrit": "src/modules/notifications/repository.js:437",
+     "ecrit": "src/modules/notifications/repository.js:463",
      "par": [
-      "src/modules/fahrgemeinschaft/repository.js#meldeTeilnehmer@src/modules/fahrgemeinschaft/repository.js:1749",
-      "src/modules/fahrgemeinschaft/repository.js#melde@src/modules/fahrgemeinschaft/repository.js:636",
-      "notificationsRepository.sende@src/modules/fahrgemeinschaft/repository.js:597",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:938"
+      "src/modules/fahrgemeinschaft/repository.js#norm2@src/modules/fahrgemeinschaft/repository.js:1671",
+      "fgVorschlagRepository.entfernen@src/modules/fahrgemeinschaft/repository.js:1665",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1048"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:917",
+     "ecrit": "src/modules/notifications/repository.js:1043",
      "par": [
-      "src/modules/fahrgemeinschaft/repository.js#meldeTeilnehmer@src/modules/fahrgemeinschaft/repository.js:1749",
-      "src/modules/fahrgemeinschaft/repository.js#melde@src/modules/fahrgemeinschaft/repository.js:636",
-      "notificationsRepository.sende@src/modules/fahrgemeinschaft/repository.js:597"
+      "src/modules/fahrgemeinschaft/repository.js#norm2@src/modules/fahrgemeinschaft/repository.js:1671",
+      "fgVorschlagRepository.entfernen@src/modules/fahrgemeinschaft/repository.js:1665",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/fahrgemeinschaft/repository.js#meldeTeilnehmer@src/modules/fahrgemeinschaft/repository.js:1749",
-      "src/modules/fahrgemeinschaft/repository.js#melde@src/modules/fahrgemeinschaft/repository.js:636",
-      "notificationsRepository.sende@src/modules/fahrgemeinschaft/repository.js:597",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "src/modules/fahrgemeinschaft/repository.js#norm2@src/modules/fahrgemeinschaft/repository.js:1671",
+      "fgVorschlagRepository.entfernen@src/modules/fahrgemeinschaft/repository.js:1665",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:v2:boot_auto_neu_laden": {
@@ -68354,24 +68405,24 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1553",
+     "ecrit": "src/modules/notifications/repository.js:1619",
      "par": [
-      "src/modules/fahrgemeinschaft/repository.js#meldeTeilnehmer@src/modules/fahrgemeinschaft/repository.js:1749",
-      "src/modules/fahrgemeinschaft/repository.js#melde@src/modules/fahrgemeinschaft/repository.js:636",
-      "notificationsRepository.sende@src/modules/fahrgemeinschaft/repository.js:597"
+      "src/modules/fahrgemeinschaft/repository.js#norm2@src/modules/fahrgemeinschaft/repository.js:1671",
+      "fgVorschlagRepository.entfernen@src/modules/fahrgemeinschaft/repository.js:1665",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1553",
+     "ecrit": "src/modules/notifications/repository.js:1619",
      "par": [
-      "src/modules/fahrgemeinschaft/repository.js#meldeTeilnehmer@src/modules/fahrgemeinschaft/repository.js:1749",
-      "src/modules/fahrgemeinschaft/repository.js#melde@src/modules/fahrgemeinschaft/repository.js:636",
-      "notificationsRepository.sende@src/modules/fahrgemeinschaft/repository.js:597"
+      "src/modules/fahrgemeinschaft/repository.js#norm2@src/modules/fahrgemeinschaft/repository.js:1671",
+      "fgVorschlagRepository.entfernen@src/modules/fahrgemeinschaft/repository.js:1665",
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -70616,6 +70667,9 @@
    "zeile": 743,
    "art": "rpc",
    "tablesParRpc": {
+    "glocke_zurueckziehen": [
+     "notification_gelesen"
+    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -70669,6 +70723,7 @@
     "kv_zeilen",
     "kv_zeilen_form",
     "kv_zeilen_fremd",
+    "notification_gelesen",
     "papierkorb",
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
@@ -70677,7 +70732,8 @@
    ],
    "tablesDeService": [
     "event_idempotenz",
-    "event_log"
+    "event_log",
+    "notifications"
    ],
    "kv": [
     "state:fahrgemeinschaft_vorschlaege"
@@ -70685,15 +70741,19 @@
    "kvDeService": [
     "state:eventlog",
     "state:eventlog_archiv_stand",
-    "state:eventlog_stand"
+    "state:eventlog_stand",
+    "state:notifstatus",
+    "state:notifv2"
    ],
    "navigateur": [
+    "josan.glocke.warteschlange",
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -70727,6 +70787,27 @@
     },
     "kv:state:fahrgemeinschaft_vorschlaege": {
      "ecrit": "src/modules/fahrgemeinschaft/repository.js:751"
+    },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:463",
+     "par": [
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1048"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:1043",
+     "par": [
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
+     ]
+    },
+    "lokal:josan.glocke.warteschlange": {
+     "ecrit": "src/modules/notifications/warteschlange.js:25",
+     "par": [
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
+     ]
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -70951,6 +71032,22 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+    },
+    "tabelle:notifications": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -98927,6 +99024,9 @@
    "zeile": 3037,
    "art": "rpc",
    "tablesParRpc": {
+    "glocke_zurueckziehen": [
+     "notification_gelesen"
+    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -98980,6 +99080,7 @@
     "kv_zeilen",
     "kv_zeilen_form",
     "kv_zeilen_fremd",
+    "notification_gelesen",
     "papierkorb",
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
@@ -98988,7 +99089,8 @@
    ],
    "tablesDeService": [
     "event_idempotenz",
-    "event_log"
+    "event_log",
+    "notifications"
    ],
    "kv": [
     "state:fuelreq"
@@ -98996,17 +99098,21 @@
    "kvDeService": [
     "state:eventlog",
     "state:eventlog_archiv_stand",
-    "state:eventlog_stand"
+    "state:eventlog_stand",
+    "state:notifstatus",
+    "state:notifv2"
    ],
    "navigateur": [
+    "josan.glocke.warteschlange",
     "v2:boot_auto_neu_laden",
     "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -99040,6 +99146,27 @@
     },
     "kv:state:fuelreq": {
      "ecrit": "src/modules/kraftstoff/repository.js:2585"
+    },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:437",
+     "par": [
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:2589",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:878"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:858",
+     "par": [
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:2589"
+     ]
+    },
+    "lokal:josan.glocke.warteschlange": {
+     "ecrit": "src/modules/notifications/warteschlange.js:25",
+     "par": [
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:2589",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
+     ]
     },
     "lokal:v2:boot_auto_neu_laden": {
      "ecrit": "src/data/backendFlag.js:403",
@@ -99282,6 +99409,22 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:2589"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+    },
+    "tabelle:notifications": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:2589"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -110458,16 +110601,81 @@
    "modul": "ln",
    "datei": "src/modules/ln/anfrageRepository.js",
    "zeile": 125,
-   "art": "kv",
+   "art": "rpc",
+   "tablesParRpc": {
+    "glocke_zurueckziehen": [
+     "notification_gelesen"
+    ]
+   },
+   "tablesParTrigger": [
+    "notification_gelesen"
+   ],
+   "tablesDeService": [
+    "notifications"
+   ],
    "kv": [
     "state:lnanfragen"
    ],
+   "kvDeService": [
+    "state:notifstatus",
+    "state:notifv2"
+   ],
+   "navigateur": [
+    "josan.glocke.warteschlange"
+   ],
    "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
+    "table atteinte seulement par un trigger : notification_gelesen"
    ],
    "preuves": {
     "kv:state:lnanfragen": {
      "ecrit": "src/modules/ln/anfrageRepository.js:135"
+    },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:463",
+     "par": [
+      "src/modules/ln/anfrageGlocke.js#lnAnfrageGlockenAus@src/modules/ln/anfrageRepository.js:135",
+      "src/modules/ln/anfrageGlocke.js#imHintergrund@src/modules/ln/anfrageGlocke.js:39",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/anfrageGlocke.js:27",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1048"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:1043",
+     "par": [
+      "src/modules/ln/anfrageGlocke.js#lnAnfrageGlockenAus@src/modules/ln/anfrageRepository.js:135",
+      "src/modules/ln/anfrageGlocke.js#imHintergrund@src/modules/ln/anfrageGlocke.js:39",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/anfrageGlocke.js:27"
+     ]
+    },
+    "lokal:josan.glocke.warteschlange": {
+     "ecrit": "src/modules/notifications/warteschlange.js:25",
+     "par": [
+      "src/modules/ln/anfrageGlocke.js#lnAnfrageGlockenAus@src/modules/ln/anfrageRepository.js:135",
+      "src/modules/ln/anfrageGlocke.js#imHintergrund@src/modules/ln/anfrageGlocke.js:39",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/anfrageGlocke.js:27",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
+     ]
+    },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "src/modules/ln/anfrageGlocke.js#lnAnfrageGlockenAus@src/modules/ln/anfrageRepository.js:135",
+      "src/modules/ln/anfrageGlocke.js#imHintergrund@src/modules/ln/anfrageGlocke.js:39",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/anfrageGlocke.js:27"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+    },
+    "tabelle:notifications": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "src/modules/ln/anfrageGlocke.js#lnAnfrageGlockenAus@src/modules/ln/anfrageRepository.js:135",
+      "src/modules/ln/anfrageGlocke.js#imHintergrund@src/modules/ln/anfrageGlocke.js:39",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/anfrageGlocke.js:27"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     }
    }
   },
@@ -112597,6 +112805,9 @@
    "zeile": 328,
    "art": "rpc",
    "tablesParRpc": {
+    "glocke_zurueckziehen": [
+     "notification_gelesen"
+    ],
     "ln_pruefen": [
      "agg_ma_stunden",
      "app_state",
@@ -112660,6 +112871,7 @@
     "kv_zeilen",
     "kv_zeilen_form",
     "kv_zeilen_fremd",
+    "notification_gelesen",
     "papierkorb",
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
@@ -112679,15 +112891,19 @@
    "kvDeService": [
     "state:eventlog",
     "state:eventlog_archiv_stand",
-    "state:eventlog_stand"
+    "state:eventlog_stand",
+    "state:notifstatus",
+    "state:notifv2"
    ],
    "navigateur": [
+    "josan.glocke.warteschlange",
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : ln_pruefen écrit agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, leistungsnachweise, ln_ablehnungen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schichten, schreib_quittungen, tankbelege, zuweisungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, konversationen, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen"
+    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, konversationen, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen"
    ],
    "preuves": {
     "kv:?": {
@@ -112721,6 +112937,30 @@
     },
     "kv:state:ln": {
      "ecrit": "src/modules/ln/managementRepository.js:103"
+    },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:463",
+     "par": [
+      "src/modules/ln/glockenNachEntscheidung.js#lnGlockenAus@src/modules/ln/managementRepository.js:344",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/glockenNachEntscheidung.js:44",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1048"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:1043",
+     "par": [
+      "src/modules/ln/glockenNachEntscheidung.js#lnGlockenAus@src/modules/ln/managementRepository.js:344",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/glockenNachEntscheidung.js:44"
+     ]
+    },
+    "lokal:josan.glocke.warteschlange": {
+     "ecrit": "src/modules/notifications/warteschlange.js:25",
+     "par": [
+      "src/modules/ln/glockenNachEntscheidung.js#lnGlockenAus@src/modules/ln/managementRepository.js:344",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/glockenNachEntscheidung.js:44",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
+     ]
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -112875,6 +113115,15 @@
      "fonctionServeur": "ln_pruefen",
      "definieEn": "supabase/migrations/20260717300001_p4_ln_re_rpcs.sql:217"
     },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "src/modules/ln/glockenNachEntscheidung.js#lnGlockenAus@src/modules/ln/managementRepository.js:344",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/glockenNachEntscheidung.js:44"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+    },
     "tabelle:notifications": {
      "ecrit": "src/modules/ln/managementRepository.js:140",
      "fonctionServeur": "ln_pruefen",
@@ -112931,6 +113180,9 @@
     "leistungsnachweise"
    ],
    "tablesParRpc": {
+    "glocke_zurueckziehen": [
+     "notification_gelesen"
+    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -112984,6 +113236,7 @@
     "kv_zeilen",
     "kv_zeilen_form",
     "kv_zeilen_fremd",
+    "notification_gelesen",
     "papierkorb",
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
@@ -112992,7 +113245,8 @@
    ],
    "tablesDeService": [
     "event_idempotenz",
-    "event_log"
+    "event_log",
+    "notifications"
    ],
    "kv": [
     "state:ln"
@@ -113000,15 +113254,19 @@
    "kvDeService": [
     "state:eventlog",
     "state:eventlog_archiv_stand",
-    "state:eventlog_stand"
+    "state:eventlog_stand",
+    "state:notifstatus",
+    "state:notifv2"
    ],
    "navigateur": [
+    "josan.glocke.warteschlange",
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -113042,6 +113300,30 @@
     },
     "kv:state:ln": {
      "ecrit": "src/modules/ln/managementRepository.js:103"
+    },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:463",
+     "par": [
+      "src/modules/ln/glockenNachEntscheidung.js#lnGlockenAus@src/modules/ln/managementRepository.js:935",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/glockenNachEntscheidung.js:44",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1048"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:1043",
+     "par": [
+      "src/modules/ln/glockenNachEntscheidung.js#lnGlockenAus@src/modules/ln/managementRepository.js:935",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/glockenNachEntscheidung.js:44"
+     ]
+    },
+    "lokal:josan.glocke.warteschlange": {
+     "ecrit": "src/modules/notifications/warteschlange.js:25",
+     "par": [
+      "src/modules/ln/glockenNachEntscheidung.js#lnGlockenAus@src/modules/ln/managementRepository.js:935",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/glockenNachEntscheidung.js:44",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
+     ]
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -113272,6 +113554,24 @@
      "par": [
       "src/modules/ln/repository.js#spiegleLnRec@src/modules/ln/managementRepository.js:119"
      ]
+    },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "src/modules/ln/glockenNachEntscheidung.js#lnGlockenAus@src/modules/ln/managementRepository.js:935",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/glockenNachEntscheidung.js:44"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+    },
+    "tabelle:notifications": {
+     "ecrit": "src/modules/notifications/repository.js:1619",
+     "par": [
+      "src/modules/ln/glockenNachEntscheidung.js#lnGlockenAus@src/modules/ln/managementRepository.js:935",
+      "notificationsRepository.zurueckziehenAlle@src/modules/ln/glockenNachEntscheidung.js:44"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -130855,6 +131155,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -130918,6 +131220,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2456",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2456",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -131295,6 +131615,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -131358,6 +131680,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1815",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1815",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -131735,6 +132075,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -131798,6 +132140,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1051",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1051",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -132564,6 +132924,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -132627,6 +132989,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2286",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2286",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -133393,6 +133773,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -133456,6 +133838,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1623",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1623",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -133833,6 +134233,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -133896,6 +134298,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1513",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1513",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -135596,6 +136016,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -135659,6 +136081,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2866",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2866",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -136036,6 +136476,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -136099,6 +136541,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:597",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:597",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -136476,6 +136936,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -136539,6 +137001,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:649",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:649",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -137304,6 +137784,8 @@
    "navigateur": [
     "*:*",
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -137374,6 +137856,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1922",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1922",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -137722,6 +138222,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -137785,6 +138287,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2025",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2025",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -138162,6 +138682,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -138225,6 +138747,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2169",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2169",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -138602,6 +139142,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -138665,6 +139207,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2514",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:2514",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -139042,6 +139602,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -139105,6 +139667,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1749",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1749",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -139550,9 +140130,8 @@
     "lokal:v2:boot_auto_neu_laden": {
      "ecrit": "src/data/backendFlag.js:403",
      "par": [
-      "src/modules/material/repository.js#fehltRestVon@src/modules/material/repository.js:1335",
-      "src/modules/material/repository.js#teilannahmeFehltAn@src/modules/material/repository.js:3752",
-      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:3749",
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1391",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
      ]
@@ -139560,9 +140139,8 @@
     "lokal:v2:schalter_gemerkt": {
      "ecrit": "src/data/backendFlag.js:393",
      "par": [
-      "src/modules/material/repository.js#fehltRestVon@src/modules/material/repository.js:1335",
-      "src/modules/material/repository.js#teilannahmeFehltAn@src/modules/material/repository.js:3752",
-      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:3749",
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1391",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
@@ -139913,6 +140491,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -139976,6 +140556,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:462",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:462",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -140353,6 +140951,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -140416,6 +141016,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:519",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:519",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -141182,6 +141800,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -141245,6 +141865,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/verlustNachtraeglich.js#verlustEntscheidGlockeAn@src/modules/material/repository.js:3656",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/verlustNachtraeglich.js:178",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/verlustNachtraeglich.js#verlustEntscheidGlockeAn@src/modules/material/repository.js:3656",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/verlustNachtraeglich.js:178",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -141620,6 +142258,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -141686,6 +142326,26 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#meldeNiedrigenBestand@src/modules/material/repository.js:2644",
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:147",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#meldeNiedrigenBestand@src/modules/material/repository.js:2644",
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:147",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -142425,6 +143085,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -142488,6 +143150,24 @@
       "notificationsRepository.sende@src/modules/material/repository.js:143",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1172",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/modules/material/repository.js#materialMelden@src/modules/material/repository.js:1172",
+      "src/data/backendFlag.js#schalterAn@src/modules/material/repository.js:144",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -160075,6 +160755,8 @@
    ],
    "navigateur": [
     "josan.glocke.warteschlange",
+    "v2:boot_auto_neu_laden",
+    "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
@@ -160117,10 +160799,10 @@
      "ecrit": "src/modules/projekte/repository.js:696"
     },
     "kv:state:notifstatus": {
-     "ecrit": "src/modules/notifications/repository.js:437",
+     "ecrit": "src/modules/notifications/repository.js:463",
      "par": [
-      "notificationsRepository.sende@src/modules/projekte/repository.js:289",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:938"
+      "notificationsRepository.zurueckziehenAlle@src/modules/projekte/repository.js:732",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1048"
      ]
     },
     "kv:state:notifv2": {
@@ -160135,6 +160817,22 @@
       "notificationsRepository.sendeAlle@src/modules/projekte/repository.js:732",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:v2:boot_auto_neu_laden": {
+     "ecrit": "src/data/backendFlag.js:403",
+     "par": [
+      "src/data/backendFlag.js#schalterAn@src/modules/projekte/repository.js:732",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
+     ]
+    },
+    "lokal:v2:schalter_gemerkt": {
+     "ecrit": "src/data/backendFlag.js:393",
+     "par": [
+      "src/data/backendFlag.js#schalterAn@src/modules/projekte/repository.js:732",
+      "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
+      "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
     },
     "lokal:verlauf:offen": {
@@ -230742,9 +231440,9 @@
     "lokal:v2:boot_auto_neu_laden": {
      "ecrit": "src/data/backendFlag.js:403",
      "par": [
-      "src/modules/zeitbefund/repository.js#zf06Wache@src/modules/zeitbefund/repository.js:261",
-      "src/modules/zeitbefund/zf06Spiegel.js#zf06An@src/modules/zeitbefund/repository.js:269",
-      "src/data/backendFlag.js#schalterAn@src/modules/zeitbefund/zf06Spiegel.js:42",
+      "src/modules/zeitbefund/qualifiziertGlocke.js#qualifiziertGlockeAus@src/modules/zeitbefund/repository.js:413",
+      "src/modules/zeitbefund/qualifiziertGlocke.js#qualifiziertGlockeAn@src/modules/zeitbefund/qualifiziertGlocke.js:42",
+      "src/data/backendFlag.js#schalterAn@src/modules/zeitbefund/qualifiziertGlocke.js:29",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
      ]
@@ -230752,9 +231450,9 @@
     "lokal:v2:schalter_gemerkt": {
      "ecrit": "src/data/backendFlag.js:393",
      "par": [
-      "src/modules/zeitbefund/repository.js#zf06Wache@src/modules/zeitbefund/repository.js:261",
-      "src/modules/zeitbefund/zf06Spiegel.js#zf06An@src/modules/zeitbefund/repository.js:269",
-      "src/data/backendFlag.js#schalterAn@src/modules/zeitbefund/zf06Spiegel.js:42",
+      "src/modules/zeitbefund/qualifiziertGlocke.js#qualifiziertGlockeAus@src/modules/zeitbefund/repository.js:413",
+      "src/modules/zeitbefund/qualifiziertGlocke.js#qualifiziertGlockeAn@src/modules/zeitbefund/qualifiziertGlocke.js:42",
+      "src/data/backendFlag.js#schalterAn@src/modules/zeitbefund/qualifiziertGlocke.js:29",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
      ]
@@ -243855,6 +244553,7 @@
    "bueroRepository.pruefungAufheben",
    "chatRepository.alsGelesen",
    "chatRepository.dispoSenden",
+   "chatRepository.nachrichtZuruecknehmen",
    "chatRepository.senden",
    "dateienRepository.fotoHinzufuegen",
    "dateienRepository.fotoVerschieben",
@@ -243904,6 +244603,7 @@
    "fgProblemRepository.geklaert",
    "fgProblemRepository.melden",
    "fgProblemRepository.wiederOeffnen",
+   "fgVorschlagRepository.entfernen",
    "fgVorschlagRepository.speichern",
    "fuhrparkAbzugRepository.ablehnen",
    "fuhrparkAbzugRepository.bestaetigen",
@@ -243959,6 +244659,7 @@
    "kraftstoffRepository.belegverlustZuruecknehmen",
    "kraftstoffRepository.bewegungStornieren",
    "kraftstoffRepository.chatSenden",
+   "kraftstoffRepository.chatZuruecknehmen",
    "kraftstoffRepository.doppelVersuchVerwerfen",
    "kraftstoffRepository.doppelbelegFreigeben",
    "kraftstoffRepository.einreichen",
@@ -243979,10 +244680,13 @@
    "lehrenRepository.lehreSchliessen",
    "lehrenRepository.lehreWiederoeffnen",
    "lnAnfrageRepository.anfordern",
+   "lnAnfrageRepository.erledigen",
    "lnDossierRepository.phaseSetzen",
    "lnDossierRepository.phaseZuruecknehmen",
    "lnManagementRepository.ablehnen",
    "lnManagementRepository.akzeptanzZuruecknehmen",
+   "lnManagementRepository.akzeptieren",
+   "lnManagementRepository.alsErhalten",
    "lnManagementRepository.entkoppeln",
    "lnManagementRepository.tankbelegZuordnungFreigeben",
    "lnPostfachRepository.erwartungBestaetigen",
@@ -247543,8 +248247,9 @@
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
@@ -248625,8 +249330,9 @@
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
@@ -249409,8 +250115,9 @@
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
@@ -249675,9 +250382,9 @@
   },
   {
    "porte": "lnAnfrageRepository.erledigen",
-   "art": "kv",
+   "art": "rpc",
    "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
+    "table atteinte seulement par un trigger : notification_gelesen"
    ]
   },
   {
@@ -249734,8 +250441,9 @@
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : ln_pruefen écrit agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, erinnerungen, eventlog_archiv_marken, konversationen, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, leistungsnachweise, ln_ablehnungen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schichten, schreib_quittungen, tankbelege, zuweisungen",
-    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, konversationen, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen"
+    "table atteinte seulement par un trigger : agg_ma_stunden, app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, konversationen, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen, tankbelege, zuweisungen"
    ]
   },
   {
@@ -249743,8 +250451,9 @@
    "art": "mixte",
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {

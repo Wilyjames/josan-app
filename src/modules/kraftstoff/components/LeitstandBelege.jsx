@@ -400,7 +400,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       )}
       {a.transaktion &&
         <TransaktionsChat transaktionId={a.transaktion.id} chats={lt.chats}
-          chatSenden={lt.chatSenden} wer={wer} name={wer} nurLesen={!darfRevidieren} toast={toast} />}
+          chatSenden={lt.chatSenden} chatZuruecknehmen={lt.chatZuruecknehmen} wer={wer} name={wer} nurLesen={!darfRevidieren} toast={toast} />}
     </div>
   );
 }

@@ -119,6 +119,7 @@ export function useMaterial() {
  *  pastille et l'alerte de l'écran comptent la même population.
  */
 export function useMaterialMenueQuellen(weeks) {
+  const jetzt = useBerlinJetzt();   // NUIT 21.11 : l'heure est une dépendance (tic minute), plus un `new Date()` gelé dans le memo
   const q = useQuery({
     queryKey: ["material", "inventar"],
     queryFn: () => materialRepository.uebersicht(),
@@ -130,10 +131,10 @@ export function useMaterialMenueQuellen(weeks) {
     // l'est pas n'a pas été lu, et la fonction pure rend alors `null`.
     const quelle = materialNichtBereitQuelle({
       inventar: d.inventar, bewegungen: d.bewegungen, nichtErhalten: d.nichtErhalten,
-      weeks, now: new Date(),
+      weeks, now: jetzt,
     });
     return { materialNichtBereit: quelle === null ? undefined : quelle };
-  }, [q.data, weeks]);
+  }, [q.data, weeks, jetzt]);
 }
 
 // ============================================================

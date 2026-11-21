@@ -349,7 +349,8 @@ describe("S149-3 — « non lu » existe enfin", () => {
   it("le point rouge ne compte que ce qui est PLUS RECENT que la derniere lecture", () => {
     expect(SRC, "il comptait tous les messages de l autre camp")
       .not.toMatch(/const vomAnderen = faden\.filter\(\(c\) => c\.von !== von\)\.length;/);
-    expect(SRC).toMatch(/const neu = faden\.filter\(\(c\) => c\.von !== von\s*\n\s*&& String\(c\.createdAt \|\| ""\) > String\(gelesenBis \|\| ""\)\);/);
+    // n°27 (clé kraftstoff:chat_zuruecknehmen_knopf_1121, AUS) : seule la garde exacte « !(knopf && c.zurueckgenommen) » est admise ; la règle gelesenBis reste stricte.
+    expect(SRC).toMatch(/const neu = faden\.filter\(\(c\) => c\.von !== von(?: && !\(knopf && c\.zurueckgenommen\))?\s*\n\s*&& String\(c\.createdAt \|\| ""\) > String\(gelesenBis \|\| ""\)\);/);
   });
 
   it("ouvrir le fil, c est le lire — et la marque est PAR VISITEUR et par fil", () => {

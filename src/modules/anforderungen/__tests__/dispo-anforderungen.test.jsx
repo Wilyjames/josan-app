@@ -55,7 +55,7 @@ describe("KOMM-2 · Neue Anforderung — ce qui manque est dit avant l'envoi", (
     expect(anforderungEntwurf({ typ: "ln_anfordern", fristLokal: "2026-11-10T12:00", maIds: ["m1"] }, "a").anfrage.details).toEqual({});
   });
   it("Checkliste : au moins un point, un par ligne", () => {
-    expect(anforderungEntwurf({ typ: "checkliste", fristLokal: "2026-11-10T12:00", maIds: ["m1"], punkte: " \n " }, "a").fehler).toEqual(["Checkliste : mindestens ein Punkt"]);
+    expect(anforderungEntwurf({ typ: "checkliste", fristLokal: "2026-11-10T12:00", maIds: ["m1"], punkte: " \n " }, "a").fehler).toEqual(["Checkliste: mindestens ein Punkt"]);
     expect(anforderungEntwurf({ typ: "checkliste", fristLokal: "2026-11-10T12:00", maIds: ["m1"], punkte: "Warnweste\n\n Absperrung " }, "a").anfrage.details.punkte).toEqual(["Warnweste", "Absperrung"]);
   });
   it("destinataires : Mitarbeiter actifs, triés, recherche", () => {

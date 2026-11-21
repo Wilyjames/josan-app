@@ -205,7 +205,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; setScan(true); }}>
           <span>{secIkone("📷")}</span><b>{tt("QR-Code scannen")}</b><small>{nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Mitnehmen oder zurückbringen")}</small>
-        </button>{/* H-MAT volet MA (12.11) : le MA déclare une perte — rendu nul si une clé est éteinte */}<VerlustMaMelden maName={maName} weeks={weeks} toast={toast} nurLesen={nurLesen} />
+        </button>{/* H-MAT volet MA (12.11) : le MA déclare une perte — rendu nul si une clé est éteinte */}<VerlustMaMelden maName={maName} maId={maId} weeks={weeks} toast={toast} nurLesen={nurLesen} />
         <div className="ma-mat-stats">
           <div><strong>{mein.length}</strong><span>{tt("offene Positionen")}</span></div>
           {beiDirKacheln(mein, inventar, gesamt).map((t) => <div key={t.familie || t.einheit} data-anker={"ma-material-bei-dir-" + (t.familie || "teile")}><strong>{t.menge}</strong><span>{t.einheit} {tt("bei dir")}</span></div>)}

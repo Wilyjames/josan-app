@@ -605,7 +605,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     onClick={() => verschieben(id, 1)}>↓</button>
                 </div>
               ))}
-              <div className="fns" style={{ marginTop: 6, opacity: .75 }}>
+              <div className="fns" style={{ marginTop: 6 }}>
                 {tt("Gilt für die Sortierung nach Kategorie.")}</div>
             </div>}
 

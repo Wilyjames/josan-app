@@ -116,8 +116,8 @@ describe("Une modification importante rouvre CE dossier", () => {
     expect(r.faellig).toBe(true);
     const a = r.aenderungen.find((x) => x.art === "zeitraum");
     expect(a.text).toBe(AENDERUNG_TEXT.zeitraum);
-    expect(a.vorher).toBe("2026-09-28 → 2026-10-02");
-    expect(a.nachher).toBe("2026-10-05 → 2026-10-09");
+    expect(a.vorher).toBe("28.09.2026 → 02.10.2026");   // n°157 : TT.MM.JJJJ à l'écran
+    expect(a.nachher).toBe("05.10.2026 → 09.10.2026");
   });
 
   it("le jour est devenu la nuit", () => {

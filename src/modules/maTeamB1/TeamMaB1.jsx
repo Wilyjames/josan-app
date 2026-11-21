@@ -128,7 +128,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     let konvId;
     try {
       konvId = await chatRepository.direktOeffnen({ schichtId: schicht.id, michName: name, partnerName, partnerProfilId: partner.id });
-    } catch (e) { console.warn("[team] direktOeffnen", e); sagFehler((e && e.message) || "direktOeffnen"); return; }
+    } catch (e) { console.warn("[team] direktOeffnen", e); sagFehler(klartextBreit((e && e.message) || tt("Der private Chat konnte nicht geöffnet werden."))); return; }
     if (!konvId) { sagFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
     setVoll(false); setAktiv({ art: "direkt", konvId, schicht, partner, archiviert: !!(aktiv && aktiv.archiviert) }); setAnsicht("fil");
   }, [data, name, nurLesen, tt, aktiv, sagFehler]);
@@ -204,7 +204,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
       if (einreichen) einreichen(e);
     }} /> : null;
   const dispo = ansicht === "dispo" ? <DispoFaden me={me} name={name} msgs={msgs} setMsgs={setMsgs} toast={toast || (() => {})} tt={tt} nurLesen={nurLesen}
-    quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} vb={vb} /> : null;
+    quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} vb={vb} glocke={glocke} /> : null;
   if (fil && !breit) return fil;
   if (dispo && !breit) return dispo;
   // B1-r7 (C.rel-k4 rh9k b) : au bureau le sous-écran de B2 s'ouvre dans le panneau de DROITE, la liste reste à gauche
