@@ -20,8 +20,21 @@
 //  Seul le compte Mitarbeiter est couvert : la file d'un poste de Disposition
 //  porte d'autres gestes sur `state:conf2` que des réponses ; elle part comme
 //  hier.
+//
+//  RÉSERVE DE LA REVUE CTRL (21.11) — LA PORTE NE RETIRE LA FILE QUE SI SES
+//  GESTES NOTÉS COUVRENT TOUT L'ÉCART. Retirer l'entrée et ne rejouer que les
+//  gestes notés perdait tout ce que la file portait d'autre (une réponse hors
+//  ligne donnée clé éteinte, une écriture de `state:conf2` hors de la porte).
+//  Chaque geste noté porte donc l'empreinte de la saisie en file JUSTE AVANT
+//  lui (`vor` ; `null` : rien n'attendait, la saisie naît de ce geste sur la
+//  valeur lue) et JUSTE APRÈS (`nach`). Les notes couvrent tout l'écart si
+//  elles forment une chaîne sans trou : la première part de `null`, chacune
+//  repart de l'empreinte laissée par la précédente, et la dernière est
+//  l'empreinte de la saisie qui attend maintenant. Un seul maillon manquant :
+//  la porte ne juge pas, l'entrée reste TELLE QUELLE et la file part comme
+//  hier. Rien ne peut être perdu.
 // ============================================================
-import { ausstehendeSchreibungen, aufRejeuTor, ausstandFuerTorNehmen } from "../../lib/storage.js";
+import { ausstehendeSchreibungen, aufRejeuTor, ausstandFuerTorNehmen, ausstandSaisieFuerTor } from "../../lib/storage.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
 import { einsatzAmPlan, planWocheLesen, PLAN_GEAENDERT_TEXT } from "./planTor.js";
 import { planTorAn } from "./planTorSchalter.js";
@@ -41,13 +54,31 @@ const wartet = () => { try { return ausstehendeSchreibungen().some((x) => x.key 
 const istMa = () => { const a = verlaufAkteur(); return !!a && String(a.drole || "").trim() === "mitarbeiter"; };
 const von = () => { const a = verlaufAkteur() || {}; return String(a.maId || a.name || ""); };
 
-/** Après une écriture réussie : si elle attend dans la file, le geste est noté. */
-export function ohneNetzMerken(art, args, ts) {
+/** L'empreinte d'une saisie en file (longueur + djb2) ; `null` : rien n'attend. */
+const abdruck = (json) => { if (typeof json !== "string") return null; let h = 5381; for (let i = 0; i < json.length; i++) h = ((h << 5) + h + json.charCodeAt(i)) | 0; return json.length + ":" + (h >>> 0).toString(36); };
+const saisie = () => { try { return ausstandSaisieFuerTor(CONF2); } catch { return null; } };
+/** JUSTE AVANT l'écriture d'un geste : l'empreinte de ce qui attend déjà (`null` : rien). AUS, ou pas un Mitarbeiter : `undefined`, rien n'est lu. */
+export function ohneNetzVorher() {
+  if (!planTorAn() || !istMa()) return undefined;
+  return abdruck(saisie());
+}
+/** Les notes couvrent-elles TOUT ce que la saisie `json` porte ? Une chaîne sans trou, de `null` à l'empreinte de `json`. */
+export function notenDeckenAlles(noten, json) {
+  if (!Array.isArray(noten) || !noten.length || typeof json !== "string") return false;
+  let stand = null;
+  for (const g of noten) { if (!g || g.vor !== stand || typeof g.nach !== "string") return false; stand = g.nach; }
+  return stand === abdruck(json);
+}
+
+/** Après une écriture réussie : si elle attend dans la file, le geste est noté, avec l'empreinte de la file avant (`vor`) et après lui. */
+export function ohneNetzMerken(art, args, ts, vor) {
   if (!planTorAn() || !args || !istMa() || !wartet()) return;   // AUS : rien n'est noté
   const { tag, name, maId = null, schichtKey, status, grund = null, snap, quelle, gesteTs = null, baustelle, ziel, faellige, alleSchichten } = args;
-  schreiben([...lesen(), art === "woche"
-    ? { art, von: von(), ts, args: { tag, name, maId, faellige, alleSchichten } }
-    : { art: "schicht", von: von(), ts, args: { tag, name, maId, schichtKey, status, grund, snap, quelle, gesteTs, baustelle, ziel } }]);
+  const kette = { vor: vor === undefined ? "?" : vor, nach: abdruck(saisie()) };   // `vor` inconnu : maillon manquant, la porte ne jugera pas
+  const bisher = vor === null ? lesen().filter((g) => !g || g.von !== von()) : lesen();   // rien n'attendait : mes notes d'une file déjà partie ne valent plus
+  schreiben([...bisher, art === "woche"
+    ? { art, von: von(), ts, ...kette, args: { tag, name, maId, faellige, alleSchichten } }
+    : { art: "schicht", von: von(), ts, ...kette, args: { tag, name, maId, schichtKey, status, grund, snap, quelle, gesteTs, baustelle, ziel } }]);
 }
 export function _ohneNetzFuerBank() { return lesen(); }
 export function _ohneNetzLeeren() { schreiben([]); }
@@ -66,6 +97,8 @@ export function conf2RejeuTorEinrichten(repo, melde) {
     if (!istMa()) return false;
     const meine = alle.filter((g) => g && g.von === von());
     if (!meine.length) return false;                          // les gestes d'un autre compte : pas ici
+    const json = saisie();
+    if (!notenDeckenAlles(meine, json)) return false;         // réserve CTRL : la file porte autre chose que mes gestes notés — elle part TELLE QUELLE, comme hier
     const wochen = new Map();
     let bewegt = false;
     for (const g of meine) {
@@ -75,7 +108,8 @@ export function conf2RejeuTorEinrichten(repo, melde) {
       for (const z of zuPruefen(g)) { const r = einsatzAmPlan(week, z); if (r && (r.refus || r.key !== z.schichtKey)) bewegt = true; }
     }
     if (!bewegt) return false;                                // chaque clé désigne encore sa Schicht
-    if (!ausstandFuerTorNehmen(CONF2, "CONF2-1: Plan geändert — Antworten über das Plan-Tor neu gespielt")) return true;
+    if (saisie() !== json) return false;                      // la saisie a changé pendant la lecture du plan : plus jugée, elle part comme hier
+    if (!ausstandFuerTorNehmen(CONF2, "CONF2-1: Plan geändert — Antworten über das Plan-Tor neu gespielt", json)) return true;
     schreiben(alle.filter((g) => !meine.includes(g)));
     for (const g of meine) {
       try {

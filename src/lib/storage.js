@@ -3562,11 +3562,19 @@ async function rejeuTorHaelt(key){const f=REJEU_TORE.get(key);if(!f)return false
 /** Le module retire SA saisie de la file pour la rejouer geste par geste : elle
  *  va au Papierkorb de la file (jamais perdue en silence), comme une saisie
  *  abandonnée, avec son motif. Rend `false` si rien n'a pu être retiré. */
-export function ausstandFuerTorNehmen(rohKey,grund){
+export function ausstandFuerTorNehmen(rohKey,grund,nurDieseSaisie){
   const key=echteKey(rohKey);const id=kontoAngleichen();const o=ausstandLesen();const e=o[key];
   if(!e||(e.konto&&id&&e.konto!==id))return false;
+  if(nurDieseSaisie!==undefined&&e.json!==nurDieseSaisie)return false;   // réserve CTRL (21.11) : seule la saisie que le module a JUGÉE est retirée — changée entre-temps, elle reste telle quelle
   const motiv=String(grund||"").trim()||"rejeu-tor";
   if(!korbAnhaengen(key,{...e,verworfenAm:Date.now(),verworfenGrund:motiv,verworfenVon:null}))return false;
   const n={...o};delete n[key];fileJournal("verworfen",key,e,fileGrundHash(motiv));
   return ausstandSchreiben(n)!==false;
+}
+/** Réserve CTRL (21.11) : la saisie en file d'une clé pour le compte connecté, telle qu'elle repartirait (`null` : rien n'attend).
+ *  Lue par la porte d'un module pour décider si SES gestes notés couvrent tout ce que la file porte. */
+export function ausstandSaisieFuerTor(rohKey){
+  const key=echteKey(rohKey);const id=kontoAngleichen();const e=ausstandLesen()[key];
+  if(!e||(e.konto&&id&&e.konto!==id)||typeof e.json!=="string")return null;
+  return e.json;
 }
