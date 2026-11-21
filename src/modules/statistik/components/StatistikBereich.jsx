@@ -24,7 +24,7 @@ import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent, zahlAusDe } from "../../../lib/format.js";
 import { nachtraegeFuerStreifen, nachtragPeriodeAn } from "../nachtragPeriode.js";   // T44 · 42 PN-18 : le bandeau suit la période, ÉTEINT
 import { kostenZuordnen } from "../../../lib/befehle.metier.js";
-import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
+import { isoDay, dateLabel, berlinZeit, anzeigeTag } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js"; import { unterkunftBelegungenAufloesen } from "../sammler.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
@@ -1425,7 +1425,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
               <ul className="wis-belege">
                 {(herkunftZeile.herkunft || []).filter((h) => herkunftZeile.baustelle + "|" + h.spalte === herkunftAuf).map((h, i) => (
                   <li key={(h.id || "?") + ":" + i} data-beleg-id={h.id || ""}>
-                    <span className="muted">{h.datum || "—"}</span>{" · "}<b>{h.label}</b>
+                    <span className="muted">{anzeigeTag(h.datum) || "—"}</span>{" · "}<b>{h.label}</b>
                     {" · "}{tt(KAT_LABEL[h.kategorie] || h.kategorie)}
                     {h.quelle ? " · " + tt("Quelle") + ": " + h.quelle : ""}{h.id ? " · " + h.id : ""}
                     {" — "}{eur(h.betrag)}{h.fahrzeug ? <span className="muted">{" · "}{fahrzeugHerkunftText(h.fahrzeug)}</span> : null}
