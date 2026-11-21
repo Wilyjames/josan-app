@@ -21051,7 +21051,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     gauche, le compte ou l etat a droite, un filet entre deux. */
  .maapp .macontent :is(.prof-row,.antr-item,.ze-zeile,.ma-mat-history-row){min-height:48px;padding:var(--sp-3) 0;align-items:center;font-size:var(--t-text)}
  .maapp .macontent .prof-row>*:last-child{text-align:right;font-variant-numeric:tabular-nums}
- .maapp .macontent :is(.prof-row,.antr-item):last-child{border-bottom:0}
+ .maapp .macontent :is(.prof-row,.antr-item):last-child{border-bottom:0}.maapp .macontent .antr-item{flex-wrap:wrap}.maapp .macontent .antr-item>.grow{flex:1 1 150px}/* M8 21.11 : avec « ↩ Antrag zurückziehen », le texte tombait à une colonne d'un caractère */
 
  /* 8 · LE CHOIX A DEUX (Schichten / Disposition) : une ligne de deux
     cases de la hauteur du pouce, un filet, pas d ombre. */
