@@ -67,6 +67,7 @@
 | 62 | css-d-lnw-bearbeiten (+ n°59 + n°26) | m8/nuit-css-d-lnw-bearbeiten-1121 @f9206dc88c (arbre 2ef06421c56f) | styles.js l.11638, 11653 | TÊTE de la pile n°26/59 dans le train styles.js |
 | 63 | zuruecknehmen-glocke : « Entscheidung zurücknehmen » remet à offen sans reposer « Bitte bestätigen » (txqy constat 1) | à F3 | app bestaetigung, cloche reposée → pas de clé (règle) | banc rouge d abord ; jamais de jumeau ; train N2 ou N3 |
 | 64 | durchfuehrungRepository.setzen attend ses cloches (txqy constat 2) | à M3 | terrain M3 | décision M3 avant tout lot |
+| 65 | css-d-kunden-regeln (+ n°62/59/26) | m8/nuit-css-d-kunden-regeln-1121 @05272f5564 (arbre 20f33d234716, 4eig) | styles.js l.9097, 9102 (2+/2−) | contraste sombre 2,76 → ≥ 6:1 ; NOUVELLE TÊTE de la pile n°26 ← 59 ← 62 ← 65, train styles.js |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
