@@ -6,6 +6,7 @@
 | unterkunft | Freigabe au plan → « Unterkunft suchen » (manager) + « Unterkunft freigegeben » (Mitarbeiter) | défaut (dates ISO) → même lot |
 | unterkunft | ce que lit le Mitarbeiter (MEINE UNTERKUNFT, carte de Schicht, « kommend ») : droits | vérifié sain — projection serveur `app_state_ma_unterkunft_sicht` : seulement ses maisons (id, name, adresse, kontakt, baustelle) et SES séjours ; aucun colocataire, aucun montant |
 | unterkunft | « Problem melden » du Mitarbeiter → cloches Disposition → in Bearbeitung / erledigt → cloche du Mitarbeiter | vérifié sain (lecture ; garde de vue empruntée, anti-doublon, réponse obligatoire) |
+| unterkunft | banc `uk11-austritt-monat-geschlossen` rouge à partir du 01.12 | BANC (horloge non figée ; l'app est juste) → lot `m8/nuit-banc-uk11-1121` @90f75688be |
 | unterkunft | Bedarf / Leerstand (cloches `uk-bedarf`, `uk-leerstand`), Belegung-Woche, Buchhaltung, Entscheidung | pas encore lu |
 | unterkunft | panneau legacy `MaUnterkunftPanel` (App.jsx:20169) : « 📆 2026-… → … » en ISO | défaut → lot `m8/nuit-uk-datum-reste-1121` @6ac87f8270 (App.jsx l.20167, 1+/1− ; + cloche « Belegung ohne Mitarbeiter-Konto ») |
 | projektierung | Abgleich der Besetzung → cloche Einsatzleitung (`projektierung:*`, 5 Erinnerungen + Besetzung), Kasten SiPla, « Plan senden » | vérifié sain (lecture : cloches à id calculé, raeumeAuf par préfixe, garde « source non lue », registre des titres null ≠ []) ; base : src/modules/projektierung 96 fichiers → 0 |
