@@ -1,0 +1,5 @@
+ÉTAPE 0 avec la CARTE DE PROD (controle/carte-prod-0951Z.tsv) — R12 et n°34 (2026-11-21T10:02Z). Verdicts INCHANGÉS : ABSORBÉS.
+- Carte de banc = les 903 clés de la carte de prod à « an » ou « ein », avec leur valeur de prod. Laissées hors carte : les 83 valeurs d'aiguillage (tables / kv / dual / server / aus / refus), qui changent le magasin du monde de banc et non un comportement.
+- R12 : les 4 bancs de l'ancienne tête ebf2bd5bd9 sur 726322de76 avec cette carte → MÊMES 7 rouges / 35 (② ③ ④ ⑤ ⑥ AZK, ⑤ VMA, ⑦ fieldset) + le panneau inexécutable. Classement de jbwk/pqxd inchangé : oracle d'avant le Stichtag LN-ABGLEICH (décision datée, pas une clé), FEHLER 6 voulu, data-anker (forme), panneau propre de la prod (lohn:einstellungen, déjà « ein »). Aucune clé AUS à allumer pour n°27.
+- n°34 : le banc neuf @9b3cc6a9bc rejoué avec la carte de prod fusionnée dans chacune de ses cartes → 0 (2/2). ABSORBÉ (la prod porte le correctif, storage.js:2852/2856/2857).
+Branches de travail locales effacées ; rien de poussé de plus. Aucune écriture en base.
