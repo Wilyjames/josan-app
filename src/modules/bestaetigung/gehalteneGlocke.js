@@ -83,3 +83,42 @@ export function gehalteneGlockeErledigen(err, args, erledigen) {
     return true;
   } catch { return false; }
 }
+
+// ============================================================
+//  21.11.2026 · M8.planung — « GANZE WOCHE BESTÄTIGEN » GARDÉE SONNE CHEZ L'EINSATZPLANUNG (suite du n°96).
+//  La cloche de semaine (`zuweisungStatusNotif`, woche:true, id `zuweisung-status-woche:<maId>:<tag>`) venait après
+//  `kv.wocheBestaetigen` : pour une semaine GARDÉE (toutes les Schichten du clic dans la saisie « kollision » en file,
+//  même juge que le n°97) elle ne partait jamais. Sous `bestaetigung:gehalten_woche_glocke_1121` (AUS = aujourd'hui) :
+//  MÊME fabricant, MÊMES champs, MÊME id que la façade ; `seit` = instant de la saisie gardée ; une émission par geste
+//  (les essais rejoués du geste, ~1,3 s, retombent ici : même id dans les 10 s → rien) ; en tâche de fond.
+//  LIMITE : comme le n°96, la cloche part avec la saisie GARDÉE, même si elle est garée au rejeu.
+// ============================================================
+export const GEHALTEN_WOCHE_GLOCKE_SCHALTER = "bestaetigung:gehalten_woche_glocke_1121";
+export function gehaltenWocheGlockeAn() {
+  try { return schalterAn(GEHALTEN_WOCHE_GLOCKE_SCHALTER) === true; } catch { return false; }
+}
+const WOCHE_FENSTER_MS = 10000;
+let zuletztWoche = { id: null, t: 0 };
+
+/** Appelée dans le `catch` de `kv.wocheBestaetigen`. Rend true si une cloche est partie. Ne lève jamais, n'attend rien. */
+export function gehalteneWocheMelden(err, args, melde) {
+  try {
+    if (!gehaltenWocheGlockeAn()) return false;
+    const faellige = (args && Array.isArray(args.faellige)) ? args.faellige : [];
+    if (!faellige.length || typeof melde !== "function") return false;
+    const gehalten = faellige.map((f) => f && gehalteneSchicht(err, args.tag, f.name || args.name, f.maId || null, f.schichtKey, "bestaetigt"));
+    if (!gehalten.every(Boolean)) return false;
+    const mitId = faellige.find((f) => f && f.maId);
+    const n = zuweisungStatusNotif({ name: args.name, maId: (mitId && mitId.maId) || null,
+      woche: true, status: "bestaetigt",
+      baustelle: `Ganze Woche · ${args.tag}`, tag: args.tag,
+      ziel: { weekTag: args.tag } });
+    const jetzt = Date.now();
+    const id = n.id || `woche:${args.tag}:${args.name}`;
+    if (zuletztWoche.id === id && jetzt - zuletztWoche.t < WOCHE_FENSTER_MS) return false;
+    zuletztWoche = { id, t: jetzt };
+    const seit = gehalten.map((x) => x && x.ts).filter(Boolean).sort().pop() || new Date().toISOString();
+    void Promise.resolve().then(() => melde({ ...n, seit })).catch(() => {});
+    return true;
+  } catch { return false; }
+}
