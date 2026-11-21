@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 12:29 (Berlin). 356 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 12:30 (Berlin). 357 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 12:29 (Berlin). 356 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 93 |
+| Fermé · retiré · info | 94 |
 
 ## En prod (118)
 
@@ -224,7 +224,7 @@ Mis à jour : 21/11 12:29 (Berlin). 356 sujets. Page : https://claude.ai/artifac
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
 | 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | TÊTE DE POSE HN6+7 910f842c21 : CTRL CONFORME (R100 purs, heritage+n340 27/27 rejoués par CTRL), pas de nouvelle suite ; T4 lu, même cause, corrigé ; RESTE T8 (suite-B) → verdict de pose CTRL → staging, R9, prod, +5, cmp, controle-prod |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | RENDU F3 : m6/pile-b3-1121 @ed32c2f814 → revue CTRL, train ; PILE B3 m6/pile-b3-1121 @ed32c2f814 = B2 + n°181 338256d4cb (7f49174f98) + R10 n°6 d830e072f4 (ed32c2f814) : 2 fusions pures, étage = lot sur sa base (d7fd95c631 / 726322de76) ; demandé par M3 qszs ; LAUF-4 à régénérer sur B3 |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILES : v7r m6/pile-seuls-v7r-1121 @cfd4523eb1 (HN6+7 910f842c21 + pile des seuls régénérée ; e2 en cours) ; PILE B4 m6/pile-b4-1121 @49c8ec45e8 sur cfd4523eb1 = n°15 8c094e8fbd → n°18 6e78b4c364 → n°19 318855d0db → n°52 d06340ea83 → n°38 4f7a4f96ad → n°221 6ccc3c6c2a → n°181 b504316e3e → R10 n°6 49c8ec45e8 (8 fusions pures, étage = lot ; étages 1-4 arbres = B2) ; n°97+98 RETIRÉ (CTRL : à refaire, tt) → remonte en haut une fois refait ; revue CTRL B2 (étages 1-4 + 38/221 CONFORMES) ; LAUF-4 à régénérer sur B4 (F3) |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @338256d4cb | REJOUÉ F3 ouns : 82/82 sur la tête |
 
 ## Trains en tests (HN6+7 · pile des seuls) (9)
@@ -268,7 +268,7 @@ Mis à jour : 21/11 12:29 (Berlin). 356 sujets. Page : https://claude.ai/artifac
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @16cf0618bd (arbre 8fb50a9e95e0) | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
 | 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 @8d0067923d (arbre 32b50a71aa2b ; sur a4b02be053) | tête de pose 1653a228ba (n°287) RENDUE ; OUI M3 ; suite + build CTRL, pose |
-| 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
+| 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier ; CTRL B2 CONFORME + remarque : borne 4 s du n°64, envoi lent puis retrait peut laisser une cloche → LOT DE SUITE demandé (modèle 1dfa15db15 « attendre l'envoi en vol ») pour tous les modules à file |
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-3-1121 @579114fa06 | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 19 | ANWESEN-1 garde présence = occupant | à venir | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 22 | maheute-homonym | m8/nuit-pose-homonym-1121 @79757d4384 | OUI M3 sur la tête de pose 79757d4384 (92a1) ; F3 RENDU (nvuf) : lot seul sur 726322, chaîne 0, modules 2004 verts ; → suite + build CTRL, puis pose |
@@ -280,8 +280,8 @@ Mis à jour : 21/11 12:29 (Berlin). 356 sujets. Page : https://claude.ai/artifac
 | 72 | kollision-gehalten | m8/nuit-kollision-gehalten-1121 @b9467df000 (arbre 0d107718b463, aem1 ; fusion de N2, 548/548) | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) |
 | 91 | fuhrpark-abzug-glocke : cloche Lohn « Lohnabzug prüfen » morte après retrait Fuhrpark ; gestes qui attendent leurs cloches (1cdl) | attend OUI M3 (paie) | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 96 | cloche vers la Disposition pour une réponse GARDÉE (Kollision) — ne part jamais aujourd hui (c6i5 b) | à F3 après CONF2-1, copie M3 | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) |
-| 97 | n°72-bis : même garde pour « Ganze Woche bestätigen » et la réponse par la cloche (App.jsx:19882-19890, « ✓ Abgelehnt … informiert » hors ligne) (c6i5 a) | à F3 après n°72 | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) |
-| 98 | 5 textes d erreur du chemin de la réponse (fehlerKlartext : vouvoiement, « Kollision (mehrdeutig) », semaine_nom, « Bitte erneut speichern », « Speicher voll ») (c6i5 c) | à F3 | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) |
+| 97 | n°72-bis : même garde pour « Ganze Woche bestätigen » et la réponse par la cloche (App.jsx:19882-19890, « ✓ Abgelehnt … informiert » hors ligne) (c6i5 a) | à F3 après n°72 | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) ; CTRL revue pile B2 11:28Z : À REFAIRE — antwortFehlerText kollisionGehalten.js:70 rend err.message sans tt() → return tt(err.message) + banc avec un tt non identité ; RETIRÉ de la pile (B4), remonte en haut une fois refait |
+| 98 | 5 textes d erreur du chemin de la réponse (fehlerKlartext : vouvoiement, « Kollision (mehrdeutig) », semaine_nom, « Bitte erneut speichern », « Speicher voll ») (c6i5 c) | à F3 | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) ; CTRL revue pile B2 11:28Z : À REFAIRE — antwortFehlerText kollisionGehalten.js:70 rend err.message sans tt() → return tt(err.message) + banc avec un tt non identité ; RETIRÉ de la pile (B4), remonte en haut une fois refait |
 | 102 | lohn-abrechnung-glocke : cloche du bulletin supprimé + pastille « neu » (bulletin A/B, App.jsx l.13879 réservée) (ctmb) | rien codé | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) |
 | 193 | [lot] kollision-glocke : n°96 cloche Disposition, banc TABLES @7d9a848430 | m8/nuit-kollision-glocke-1121 | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) |
 | 197 | [lot] n°96 défaut (3) : solde de la cloche « bitte bestätigen » du Mitarbeiter quand la réponse est gardée (4w5b) | m8/nuit-gehalten-glocke-erledigt-1121 @c6094b13ae | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
@@ -336,7 +336,7 @@ Mis à jour : 21/11 12:29 (Berlin). 356 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (93)
+## Fermé · retiré · info (94)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -433,3 +433,4 @@ Mis à jour : 21/11 12:29 (Berlin). 356 sujets. Page : https://claude.ai/artifac
 | 354 | [info] branche du n°234 | m8/nuit-refus-glocke-msgs-1121 @335d70adba | voir n°234 |
 | 355 | [info] lot « oublies » : relevé ASM v5jg des lots décidés sans agent (256, 211, 232, 94, 112-115, 188 A-E) → relancé chez F3 (17bu 11:16Z) ; 188 E rendu (glocke-retrait-file 242e805243) | — | réponse F3 par n° attendue |
 | 356 | [info] branche du n°312 | m6/pile-b3-1121 @ed32c2f814 | voir n°312 |
+| 357 | [info] branche du n°312 | m6/pile-b4-1121 @49c8ec45e8 | voir n°312 |
