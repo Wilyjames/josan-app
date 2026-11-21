@@ -3959,3 +3959,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - LAUF-4 v8c b6e2fc130d (14 artefacts + echtzeitKarte), annoncé avec une chaîne à 0 ; le banc LAUF-4 tourne chez F3. Je le contrôle (docs + echtzeitKarte seuls) dès son rendu.
 
 - 14:07Z · Accord du propriétaire pour G4 écrit dans DECISIONS (l.1601-1605, verbatim) : vérifié. +5 G4a VERT (M6, 14:04:03Z) et cmp IDENTIQUE → qm GO (base 1043 → 1044 e98cf09d45f7). erinnern_glocke et qualifiziert_glocke : pas de cmp paie (M3) ; R9 avec effet et témoin AUS, puis carte. Pile v8c : b6e2 change aussi echtzeitKarte (CONFORME). Recommandation CTRL : poser v8c sans n°148 si la suite complète est verte ; n°148 au train suivant.
+
+- 14:18Z · **cmp qm PROD : IDENTIQUE.** carte-prod-1409Z = ma carte G4a-QM : 1044 = 1044, 0 écart. Prod = 910f842c21 + 1044 e98cf09d45f7. Le +5 de qm est à 14:14Z.
+- 14:18Z · cmp-paie v4 81401788c3, relu :
+  - aucun montant hors --montants-local ;
+  - une carte par côté (--avant-an/--apres-an) ;
+  - entrée par stdin, rien en clair sur disque ;
+  - erreur = étape, classe et code, sans message ; code 3 = NON ;
+  - --abzuege donne des comptes et un md5 par sorte, sans montant.
+  Les défauts 1 et 2 sont remédiés. Le banc tourne encore (il a dépassé 400 s).
