@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:22 (Berlin). 311 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:23 (Berlin). 311 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -104,14 +104,14 @@ Mis à jour : 21/11 11:22 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 118 | ALLUMER chat:ruecknahme_glocke_1121 (clé du lot n°7) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
 | 119 | ALLUMER datencenter:unterlage_glocke_erledigt_1121 (clé du lot n°50) | arrive AUS avec le train N2 | EN PROD 08:00:54Z (1026 999787267aab = carte CTRL) ; +5 à 08:06Z |
-| 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | EN PROD 10:09:17Z (G2b, GO CTRL nhvk) ; carte 1041 39aa201fdfd9 conforme ; +5 à 10:14Z |
-| 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | EN PROD 10:09:17Z (G2b, GO CTRL nhvk) ; carte 1041 39aa201fdfd9 conforme ; +5 à 10:14Z |
-| 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | EN PROD 10:09:17Z (G2b, GO CTRL nhvk) ; carte 1041 39aa201fdfd9 conforme ; +5 à 10:14Z |
+| 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | EN PROD 10:09:17Z ; +5 10:13:52Z vert ; cmp CTRL IDENTIQUE (l475) → CLOS ; G1+G2 COMPLETS, carte de référence prod 1041 39aa201fdfd9 |
+| 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | EN PROD 10:09:17Z ; +5 10:13:52Z vert ; cmp CTRL IDENTIQUE (l475) → CLOS ; G1+G2 COMPLETS, carte de référence prod 1041 39aa201fdfd9 |
+| 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | EN PROD 10:09:17Z ; +5 10:13:52Z vert ; cmp CTRL IDENTIQUE (l475) → CLOS ; G1+G2 COMPLETS, carte de référence prod 1041 39aa201fdfd9 |
 | 123 | ALLUMER ln:glocken_nach_entscheidung_1121 (clé du lot n°35) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 124 | ALLUMER ma:anforderung_karte_bis_dokument_1121 (clé du lot n°40) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 125 | ALLUMER ma:wochenplan_knopf_ehrlich_1121 (clé du lot n°60) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 126 | ALLUMER material:rueckgabe_pruefung_glocke_1121 (clé du lot n°80) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
-| 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | EN PROD 10:09:17Z (G2b, GO CTRL nhvk) ; carte 1041 39aa201fdfd9 conforme ; +5 à 10:14Z |
+| 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | EN PROD 10:09:17Z ; +5 10:13:52Z vert ; cmp CTRL IDENTIQUE (l475) → CLOS ; G1+G2 COMPLETS, carte de référence prod 1041 39aa201fdfd9 |
 | 128 | ALLUMER notifications:ma_ziel_unterkunft_1121 (clé du lot n°44) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
 | 129 | ALLUMER projekte:nachtrag_glocken_1121 (clé du lot n°12) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 130 | ALLUMER statistik:alarm_glocken_raeumen_1121 (clé du lot n°47) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
@@ -226,15 +226,15 @@ Mis à jour : 21/11 11:22 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | m8/nuit-beleg-verlust-warnung-1121 @4416f9d09e | PILE v2 m6/pile-seuls-v2-1121 sur HN6+7 3314e4cae4 : dcb0bcb166 (homonym) → 7e11869de4 (vw17) → cd7b2b8cd9 (n°190), merge-tree purs, 0 écart src avec v1 619f624f96 (e1 CTRL feuz CONFORME) ; suite entière du haut après HN6+7 ; minHeight:44 inline → classe nommée SEULEMENT si un banc responsive rougit (e5) |
+| 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | m8/nuit-beleg-verlust-warnung-1121 @4416f9d09e | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 274 | [lot] css-d-survol : contraste au survol, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-survol-1121 @ed7175eb3f | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 275 | [lot] css-d-ckl-wer : contraste, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-ckl-wer-1121 @9551629c70 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 276 | [lot] banc ln-glocken-tabellen-pglite (absente de FILE, signalée F3 kiu5) | m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 282 | [lot] Lohn-Monat « ‹ › Heute » survol 2,36:1 (LohnkostenAblage.jsx l.42), DEMANDE 0x5b | m8/nuit-css-d-lohn-monat-survol-1121 @a91c332ce5 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
-| 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | PILE v2 m6/pile-seuls-v2-1121 sur HN6+7 3314e4cae4 : dcb0bcb166 (homonym) → 7e11869de4 (vw17) → cd7b2b8cd9 (n°190), merge-tree purs, 0 écart src avec v1 619f624f96 (e1 CTRL feuz CONFORME) ; suite entière du haut après HN6+7 ; e4 cmp paie novembre AUS = prod au +5, lu par M3 |
-| 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | PILE v2 m6/pile-seuls-v2-1121 sur HN6+7 3314e4cae4 : dcb0bcb166 (homonym) → 7e11869de4 (vw17) → cd7b2b8cd9 (n°190), merge-tree purs, 0 écart src avec v1 619f624f96 (e1 CTRL feuz CONFORME) ; suite entière du haut après HN6+7 |
+| 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
+| 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @675615e20e (sur 0d7d3389d3) | F3 0lrh : rouge « gesendet 2→1 » expliqué = commit n°96 efe2391b78 (cloche sans clé voulue par M3), seul le compteur change ; dans le RENDU de la tête |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | RENDU F3 jbd2 : TÊTE FINALE 3314e4cae4 = b62be1f409 + 1 commit docs seul (artefacts LAUF-4) ; chaîne 0, banc 513/514 ; REVUE CTRL feuz CONFORME (1 fusion non pure = WORTLAUT généré, à condition v10.loi + lecteurs WORTLAUT verts) ; suite entière sur b62be1f409 (même code) en cours depuis 10:07Z, 8 tranches + piège ; POSE = 3314e4cae4 |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | tête finale 3314e4cae4 CONFORME (CTRL l475 : docs seuls vs b62be1f409 ; build CTRL index-pqi4xmG5.js VALABLE) ; suite entière sur b62be1f409 en cours (8 tranches + piège) ; v10.loi doit être VERT (condition WORTLAUT) |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 
 ## Train styles.js (1)
