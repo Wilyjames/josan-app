@@ -1,30 +1,31 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 10:38 (Berlin). 300 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 64 |
-| Décidé · lot à faire | 24 |
+| En prod | 106 |
+| Décidé · lot à faire | 22 |
 | Rendu · prochain train | 5 |
-| Trains HN3 · HN4 · HN5 · en tests | 28 |
-| Train styles.js | 14 |
-| Train des bancs | 5 |
-| À poser seul | 12 |
-| Attend M3 (paie / Bestätigung) | 37 |
+| Trains HN3 · HN4 · HN5 · en tests | 12 |
+| Train styles.js | 0 |
+| Train des bancs | 3 |
+| À poser seul | 7 |
+| Attend M3 (paie / Bestätigung) | 36 |
 | Pour vous (décision) | 7 |
-| Condition avant pose ou allumage | 13 |
+| Condition avant pose ou allumage | 12 |
 | Constat à faire ou à mesurer | 35 |
 | Clé à allumer (une par une) | 12 |
-| Noté · plus tard · retiré | 44 |
+| Noté · plus tard · retiré | 43 |
 
-## En prod (64)
+## En prod (106)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | EN PROD 00:29:01Z (Ccg612Db), +5 vert ; clé gf:abteilung_steuerung_1119 AUS jusqu à capture vue par le propriétaire |
 | 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) — EN PROD 01:36:12Z, registre 01:40:19Z, CTRL CLOS (p67a) | EN PROD 01:36Z (migration 20261120233000), +10 vert, CLOS |
 | 3 | 2 clés ob01 (konto_verwaist, miete_ende_projekt) | — (prod read_from) | EN PROD 00:49:00Z, carte 1021 abe497730558 ; lesefehler RETIRÉE (inerte) |
+| 6 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @cfdd8b6eb4 (tic minute ; revue CTRL demandée ; avant : e467cc4555) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 7 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @871521c8b1 (arbre 910d4bc62f2f) | clé posée (wu60), témoin + kontrollen 18/18 ; train N2 ; R9 au staging |
 | 8 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | rendu ; train d'app |
 | 9 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | rendu ; train d'app |
@@ -32,17 +33,24 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @5185425134 (arbre 7d6ad936db00) | clé posée (3gjs), témoin AUS + kontrollen 21/21 ; train N2 ; R9 au staging  ; CTRL : fiche écrite m8/nuit-nachtrag-glocken-fiche-1121 @e9b67ac693 (docs seuls, N3) ; schalterAn sans === true mais booléen |
 | 13 | css-d-plan-ist-gold (train App.jsx 13+14 ACCEPTÉ CTRL 04lj) | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
+| 16 | ersetzt-hinweis | m8/nuit-ersetzt-hinweis-1121 @6fb7a1d582 (arbre 38d7d7ff53eb) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 17 | css-chatname (m + d) | m8/nuit-css-d-chatname-1121 @f21e2a5ec5 (arbre fa730f0a0f07 ; contient b26c4f3315) | rendu (6j6d, a8qv) ; portes 0 ; train CSS |
 | 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @90db33de18 (arbre e432be523244) | PGlite tables OK (qvs0) ; proposé pour N1 |
+| 23 | bancs à date fixe | m8/nuit-bancs-date-1121 (à venir) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @220c74677a (arbre 1c417a3a8b33) | PGlite tables OK (qvs0) ; proposé pour N1 |
+| 26 | css-glocke-zeit (m + d) | m8/nuit-css-d-glocke-zeit-1121 @ca32891128 (arbre 8815ee102768 ; contient 00b0610178) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 27 | ks-chat-zuruecknehmen-knopf | m8/nuit-ks-chat-zuruecknehmen-1121 @ece58e326d | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 @dcfd6412f6 (arbre 450f5ea91685 ; FINAL, poor) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
 | 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @26cd800231 (arbre 26a6ecb34d70) | prêt (ysr4) ; kontrollen 10/10 ; train N2 |
+| 30 | css-glocke-knopf (m + d) | m8/nuit-css-d-glocke-knopf-1121 @a03f710ace (arbre dfb37e113d1d) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 31 | clé abwesenheit:zurueck_frisch = an | — (prod read_from) | EN PROD 02:11:00Z, carte 1022 23c6cf55c813 (CTRL 7xo9) ; CMP IDENTIQUE, CLOS (pxg4) |
 | 32 | css-d-frage-gefahr | m8/nuit-css-d-frage-gefahr-1121 @8d22a7709a (arbre cefa369de733) | LAUF 4 entière à 0 (sprs) ; train N2 |
 | 33 | css-m-nachweis | m8/nuit-css-m-nachweis-1121 @5f63b8bb95 (arbre d5119990c948) | portes 0 ; train CSS |
 | 34 | lnw-datum | m8/nuit-lnw-datum-1121 @e32ac5ae90 (arbre e14b088d9515) | LAUF 4 jouée ; sans clé ; train d'app |
 | 35 | lnw-glocken | m8/nuit-lnw-glocken-1121 @2e9d13e3ec (arbre c686e99c8da4) | clé posée (q03s) ; train N2 |
 | 36 | dispofaden-glocke | m8/nuit-dispofaden-glocke-1121 @adf9f4015e (arbre e9c9bbdad90e) | LAUF 4 jouée, kontrollen 10/10 ; train N2 |
+| 37 | css-m-plan-inhalt | m8/nuit-css-m-plan-inhalt-1121 @fb52df66d0 (arbre d3ca68bfa00f) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 39 | css-m-antrag-zeile | m8/nuit-css-m-antrag-zeile-1121 @94bf1a8362 (arbre ea60fed6912a) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 40 | anforderung-karte-bleibt | m8/nuit-anforderung-karte-bleibt-1121 @9768f54608 (arbre 55461d96899e) | LAUF 4 à 0 ; train N2 |
 | 41 | team-direkt-klartext | m8/nuit-team-direkt-klartext-1121 @a8acf79e8f (arbre 6e47630465bb) | LAUF 4 à 0 ; train N2 |
 | 42 | uk-glocken-datum-dispo | m8/nuit-uk-glocken-datum-dispo-1121 @02499d69f9 (arbre 904d3c146895) | sans clé ; 0 uk-nachfass en prod ; train N2 |
@@ -55,24 +63,43 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 49 | dok-wiederhergestellt-glocke (+ n°43 + n°29) | m8/nuit-dok-wiederhergestellt-glocke-1121 @a4b02be053 (arbre 3d5bd3bec8b5) | TÊTE de la pile verwaltung dans N2  ; CTRL : ses 3 clés verwaltung (verwaltung:anforderung_erledigt_1121 n°29, verwaltung:pruefung_glocke_erledigt_1121 n°43, verwaltung:wiederhergestellt_glocke_1121 n°49) au compte rendu et à allumer UNE PAR UNE |
 | 50 | unterlage-angefordert-glocke | m8/nuit-unterlage-angefordert-glocke-1121 @853c71d0e5 (arbre 60fee09a712a ; sur n°29) | fusion avec a4b02be053 verte ; train N2 |
 | 51 | anforderungen-text | m8/nuit-anforderungen-text-1121 @aa3f44388f (arbre 0d98a43cc5f6) | sans clé ; train N2 |
+| 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 55 | lnw-erinnern | m8/nuit-lnw-erinnern-1121 @2e45077f1d (arbre 18770bd61719 ; sur n°28) | LAUF 4 à 0 ; train N2 après n°28 |
 | 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @7cec971d0f (arbre 0db899b05ad7, izxo) | PGlite OK, témoin AUS étendu ; train N2 |
+| 57 | css-d-kraftstoff-datum | m8/nuit-css-d-kraftstoff-datum-1121 @224c897f9a (arbre 327b59f84694) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 58 | css-sombre-lnw-dokument | m8/nuit-css-sombre-lnw-dokument-1121 @ca29cf7f4f (arbre 3be8d71b8ee2) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 59 | css-d-glocke-schliessen (+ n°26) | m8/nuit-css-d-glocke-schliessen-1121 @90aaed4ec3 (arbre 132be30466b9 ; contient ca32891128) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 60 | wochenplan-knopf | m8/nuit-wochenplan-knopf-1121 @4fdce1a049 (arbre fd1f8165bd01) | LAUF 4 à 0 ; train N2 |
 | 61 | erinnern-glocke | m8/nuit-erinnern-glocke-1121 @ef58b0798e (arbre 1d6651fa37fc, txqy) | PGlite TABLES 26/26 ; train N2 |
+| 62 | css-d-lnw-bearbeiten (+ n°59 + n°26) | m8/nuit-css-d-lnw-bearbeiten-1121 @f9206dc88c (arbre 2ef06421c56f) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 63 | zuruecknehmen-glocke | m8/nuit-zuruecknehmen-glocke-1121 @d8a4686bdc (arbre 575d70487113, uvsd) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 65 | css-d-kunden-regeln (+ n°62/59/26) | m8/nuit-css-d-kunden-regeln-1121 @05272f5564 (arbre 20f33d234716, 4eig) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 67 | ln-upload-ehrlich : « LN hochgeladen — Danke! » dit avant le verdict (refus, hors ligne) | m8/nuit-ln-upload-ehrlich-1121 @f1f589cd4e (arbre 01f0d5b69659, 24vw) | chaîne 0 ; revue CTRL (attente du verdict de sa propre écriture) ; train N2 (remplacement 1 ligne App.jsx) |
 | 68 | css-d-dc-kategorien | m8/nuit-css-d-dc-kategorien-1121 @ab1606f5b9 (arbre 4d0edd4323dd, x1bc) | chaîne 0 ; train N2 |
 | 69 | ln-gesten-ehrlich | m8/nuit-ln-gesten-ehrlich-1121 @ea2a9c68f1 (arbre f5d778280b6f, evxg), EMPILÉ sur n°67 | rouge 5 → vert 25/25 ; condition faite ; N2 après n°67 ; revue CTRL |
 | 71 | be-2309 chat : rouge DEV seul (import à froid de paletteTeam) — AUCUN effet en prod | m8/nuit-be2309-palette-1121 @0a8d906097 (arbre 53b90012cf07, xi1g) | banc be-2309 inchangé vert 2 passes ; CTRL sp73 CONFORME (bundle = base) ; train N2 |
 | 73 | material-ausgabe-glocke | m8/nuit-material-ausgabe-glocke-1121 @253207d23b (arbre 5aaf9a81300d, 3a21), EMPILÉ sur n°56 | rouge 2 → vert 15/15 ; train N2 à la place de n°56 (le contient) ; SCHNAPPSCHUSS à rejouer par la chaîne |
+| 74 | ln-entfernen-reihenfolge | m8/nuit-ln-entfernen-reihenfolge-1121 @37e6c2fa37 (arbre b39afe663524, 3rjz), EMPILÉ sur n°69 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 75 | material-storno-wartet | m8/nuit-material-storno-wartet-1121 @6df7c56841 (arbre e201ce6c00d9, hqn0), EMPILÉ sur n°73 | rouge 2 → vert 17/17 ; train N2, nouvelle tête de la pile Material (56 ← 73 ← 75) |
 | 77 | css-d-plan-bereitschaft | m8/nuit-css-d-plan-bereitschaft-1121 @8cd7321694 (arbre 2cb7d605bb53, 99kb) | rouge 3 → vert 13/13 ; train N2 |
+| 78 | css-m-uk-tabellen | m8/nuit-css-m-uk-tabellen-1121 @22ff6a4d67 (arbre ac3ab6034, 263x) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 79 | css-d-assistent-fragen | m8/nuit-css-d-assistent-fragen-1121 @9415a4ae5f (arbre 0931aa0551f7, 263x) | rouge 3 → vert 13/13 ; train N2 |
 | 80 | material-rueckgabe-glocke | m8/nuit-material-rueckgabe-glocke-1121 @6966f5fd80 (arbre 2947bec00e00, g3iw ; témoin des cartes posé) | 30/30 ; TÊTE de la pile Material pour N2 (56 ← 73 ← 75 ← 80) ; revue CTRL |
+| 81 | material-charge-glocke | m8/nuit-material-charge-glocke-1121 @48c8f82623 (arbre 85ecb0fc0d76, 90t8), EMPILÉ sur n°80 = NOUVELLE TÊTE pile Material | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 82 | team-pastille | m8/nuit-team-pastille-1121 @4d241224b2 (zjb0) | train N2 ; revue CTRL |
 | 83 | css-d-uk-csv | m8/nuit-css-d-uk-csv-1121 @f5162b1fba (zjb0) | train N2 ou styles.js selon fichier |
 | 84 | fg-glocke-wieder | m8/nuit-fg-glocke-wieder-1121 @60de6ea1c8 (arbre c50b29513ddb, t318) | rouge 7 → vert 24/24 ; train N2 |
+| 85 | fahrgemeinschaft : gestes figés derrière une cloche muette | m8/nuit-fg-glocke-hintergrund-1121 @a229a24022 (arbre 9ad922620979, 5p8e), EMPILÉ sur n°84 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 86 | anschlag-glocken | m8/nuit-anschlag-glocken-1121 @e438785234 (arbre 23917a5ea824, ofwp) | rouge → vert 15/15 ; train N2 |
+| 87 | anschlag-glocken-hintergrund | m8/nuit-anschlag-glocken-hintergrund-1121 @cd10ff6a12 (arbre c04190a2c413, aydz), EMPILÉ sur n°86 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 89 | qm-erklaerung-glocke | m8/nuit-qm-erklaerung-glocke-1121 @b375a5d7f1 (arbre 49d4d611211f, 10a4 ; eslint 0) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 90 | css-d-plan-kopie | m8/nuit-css-d-plan-kopie-1121 @2ddc397dee (arbre 4bdac5cde033, 12kw), TÊTE de la pile 26 ← 59 ← 62 ← 65 ← 90 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 92 | ks-glocke-wieder | m8/nuit-ks-glocke-wieder-n2-1121 @d15131037f (arbre 0ea6c2bfbda3, sbjx), base 8986bb8c7f | rouge 4 → vert 1584/1584 ; entre dans N2 après le banc en cours |
+| 93 | css-d-plan-assistent | m8/nuit-css-d-plan-assistent-1121 @70a4775d98 (arbre 54a0e073daa6, 4ioo), NOUVELLE TÊTE de la pile 26 ← 59 ← 62 ← 65 ← 90 ← 93 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 95 | css-sombre-ckl-akte | m8/nuit-css-sombre-ckl-akte-1121 @83d62f3b95 (arbre 4d93ca24e08f, 57t1) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 99 | css-sombre-team-kopfzahl | m8/nuit-css-sombre-team-kopfzahl-1121 @4f98302204 (arbre 77f92570afa0, omze), base N1 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (c80k, base N1) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 118 | ALLUMER chat:ruecknahme_glocke_1121 (clé du lot n°7) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
 | 119 | ALLUMER datencenter:unterlage_glocke_erledigt_1121 (clé du lot n°50) | arrive AUS avec le train N2 | EN PROD 08:00:54Z (1026 999787267aab = carte CTRL) ; +5 à 08:06Z |
 | 123 | ALLUMER ln:glocken_nach_entscheidung_1121 (clé du lot n°35) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
@@ -84,10 +111,25 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 133 | ALLUMER verwaltung:anforderung_erledigt_1121 (clé du lot n°29) | arrive AUS avec le train N2 | EN PROD 05:34:42Z (banc PGlite fffd933392, CTRL CONFORME) ; +5 vert 05:40Z ; carte 1023 7f8ff03b0d0f |
 | 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 | 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
+| 152 | [constat] erinnern-glocke sous clé : l escalade monte avant l écriture des Mitteilungen, même refusée (b0lb, zjb0) | — | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 157 | [constat] dates ISO à l écran Disposition : UnterkunftSucheAufgaben.jsx:66, UnterkunftEntscheidung.jsx:824-826, Wirtschaft.jsx:696, WirtschaftCockpit.jsx:754 (projektierung/CIRCUITS) | — | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 192 | [lot] fg-vorschlag-glocke : la cloche « Fahrgemeinschaft möglich » ne s éteint jamais ; banc rouge @d216aac188, correctif sous clé AUS fahrgemeinschaft:vorschlag_glocke_weg_1121 (n6o5) | m8/nuit-fg-vorschlag-glocke-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 194 | [lot] qm-freigabe-glocke-hintergrund : cloches QM-Freigabe en tâche de fond (file ordonnée, borne 4 s) @a512bca5d9 | m8/nuit-qm-freigabe-glocke-hintergrund-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 196 | [lot] tête d assemblage F3 m8/nuit-hotfix-n3-1121 = N3 + styles.js + bancs sur 2fa30c8c64 (n6o5) | m8/nuit-hotfix-n3-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 205 | [condition] avant d allumer fahrgemeinschaft:vorschlag_glocke_weg_1121 (n°192) : (1) glocken.js:100 liste de rôles en paramètre par défaut (= FG_VORSCHLAG_EMPFAENGER), invisible au Rollen-Inventar → la rendre requise ou l inscrire ; (2) banc « envoi lent puis retrait → aucune cloche restante » (CTRL, revue HN3 05:19Z) | m8/nuit-fg-vorschlag-glocke-bedingungen-1121 (en cours F3) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 206 | [lot] css-m-schicht-kacheln @836f37729d (rejoué vert F3, pas encore transmis, 4y83) | m8/nuit-css-m-schicht-kacheln-1121 @f3c4dbbee5 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 207 | [lot] banc PGlite TABLES du n°29 (preuve de la clé 1/20 verwaltung:anforderung_erledigt_1121, lot cle-133) | m8/nuit-dok-angefordert-tabellen-pglite-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 208 | [lot] zeitbefund-qualifiziert-glocke @21f28acdf6, clé zeitbefund:qualifiziert_glocke_1121 AUS (OUI M3 cupy) | m8/nuit-zeitbefund-qualifiziert-glocke-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 209 | [lot] n°158 (2/3) uk-glocke-hintergrund @29bb76fe23 et (3/3) stat-befunde-glocke-hintergrund @a25047cd2a | m8/nuit-uk-glocke-hintergrund-1121 ; m8/nuit-stat-befunde-glocke-hintergrund-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 210 | [lot] branches de lots déjà numérotés : n°152 erinnern-eskalation (lot erinnern-eskalation) ; n°157 disposition-datum + disposition-datum-stat ; n°101 css-lohn-feiertage @c3bf6de0f8 (seul, OUI M3) ; n°91 fz-abzug-glocke @054a4b51fd ; n°97+98 kollision-gehalten-woche @621393fd8e ; n°178 schaden-handfahrt (migration 20261121051500) ; n°189 tank-kollision-text @b6613f61e8 (en retour : tt() perdu) | m8/nuit-erinnern-eskalation-1121 ; m8/nuit-disposition-datum-1121 ; m8/nuit-disposition-datum-stat-1121 ; m8/nuit-css-lohn-feiertage-1121 ; m8/nuit-fz-abzug-glocke-1121 ; m8/nuit-kollision-gehalten-woche-1121 ; m8/nuit-schaden-handfahrt-1121 ; m8/nuit-tank-kollision-text-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 216 | [lot] tête HN4 m8/nuit-hotfix-n4-1121 @3720330fb7 sur HN3 : n°152, 157 ×2, 206, 158 (2/3, 3/3), 208, 207 ; chaîne/portes/build/banc 0 (c0z1) | m8/nuit-hotfix-n4-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 217 | [lot] HN3 : 2 défauts trouvés par la suite et corrigés par M6 — n°107 générateur de la coque MA (ce457965d8, CTRL CONFORME) ; n°81 chargeGlocke hors motif n142 ⑨ (bf72681b35) ; tête de pose HN3 = bf72681b35 | m6/hn3-fix-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | EN PROD 09:37:52Z : index-DEtoqbm8.js servi (= build CTRL), GO CTRL 09:33Z ; +5 à 09:43Z ; carte attendue 1033 9aa832cfd05a inchangée |
 | 239 | [constat] koord_t1_urteil prend gesetztVon comme donneur sans vérifier que c'est un profil ; sous e18_01 scharf, le LN-Management ne peut plus prüfen (c4aq, c659) | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (migration 20261121070000) | CORRIGÉ EN PROD 08:58:50Z par n°277 (migration e18_01) ; +5 à 09:04Z |
+| 271 | [lot] tête HN5 de F3 (avant remède M6), lot « hotfix-n5 » | m8/nuit-hotfix-n5-1121 @a40ebf91e2 | remplacée par m6/hn5-fix-1121 (n°218) — son contenu EN PROD 09:37:52Z |
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 
-## Décidé · lot à faire (24)
+## Décidé · lot à faire (22)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -101,8 +143,6 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 178 | [question] Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » pour le Schaden (dwlx) | — | RENDU @6532d6f7ec, migration 20261121051500 (7cm0) ; ordre : migration n°5 → 20261121051500 → paquet → clé ; mesure schaden-md5 d'abord (n°258) |
 | 179 | [question] Schaden d un jour passé quand le mois est clos (monatsWache) (fuhrpark/CIRCUITS NOTES n°1) | — | RENDU @8c0af790ac (xbvm), empilé sur n°178 ; question : avertissement aussi pour le mois courant clos, ou « jour passé » seul ? |
 | 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | tt() perdu CORRIGÉ @6f66198819 (eyvy) ; pile HN6 |
-| 192 | [lot] fg-vorschlag-glocke : la cloche « Fahrgemeinschaft möglich » ne s éteint jamais ; banc rouge @d216aac188, correctif sous clé AUS fahrgemeinschaft:vorschlag_glocke_weg_1121 (n6o5) | m8/nuit-fg-vorschlag-glocke-1121 | RENDU @5ca4fadb9b (cz5a, 537/537) ; dans hotfix-n3 |
-| 209 | [lot] n°158 (2/3) uk-glocke-hintergrund @29bb76fe23 et (3/3) stat-befunde-glocke-hintergrund @a25047cd2a | m8/nuit-uk-glocke-hintergrund-1121 ; m8/nuit-stat-befunde-glocke-hintergrund-1121 | RENDUS (f19u, 1678/1678 et 1041/1041) ; tête HN4 |
 | 211 | [constat] dates ISO restantes : Lohn-Monat › Feiertage « 2026-01-01 » (Lohn → M3) ; Statistik wirtschaft.js l.140 ; cloches UnterkunftUebersicht l.427/455 (4y83) | — | lots texte sans clé ; Lohn avec OUI M3 |
 | 212 | [lot] n°158 suite : même motif (geste qui attend sa cloche) dans unterkunft/aufenthaltEntfernen.js l.44/50, elPrime.js l.152, kautionSchluessel.js l.83 (f19u) | m8/nuit-uk-glocke-hintergrund-reste-1121 (en cours F3) | RENDU @c4b129b563 (o5la) ; pile HN6 ; suite bettGlocke = n°232 |
 | 224 | [lot] fg-fahrer-abgeloest-glocke : « du fährst nicht mehr » de nouveau non lue au 2e remplacement du même conducteur (seit) | m8/nuit-fg-fahrer-abgeloest-glocke-1121 @c65b5babd3 | RENDU F3 attendu (pas de message à M6 encore) |
@@ -126,28 +166,12 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | m8/nuit-buero-fehlertext-1121 @2aea02ab51 | RENDU (jq6f) ; texte seul, sans clé ; train suivant |
 | 223 | [lot] css-sombre-ln-rechnung : « Einsatzzeitraum lt. Rechnung » lisible en sombre (RechnungAbgleich.jsx l.311) | m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 | RENDU (css-mobile rvdp) ; train suivant |
 
-## Trains HN3 · HN4 · HN5 · en tests (28)
+## Trains HN3 · HN4 · HN5 · en tests (12)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 74 | ln-entfernen-reihenfolge | m8/nuit-ln-entfernen-reihenfolge-1121 @37e6c2fa37 (arbre b39afe663524, 3rjz), EMPILÉ sur n°69 | 40/40 ; décisions faites ; train N3 ; revue CTRL |
-| 81 | material-charge-glocke | m8/nuit-material-charge-glocke-1121 @48c8f82623 (arbre 85ecb0fc0d76, 90t8), EMPILÉ sur n°80 = NOUVELLE TÊTE pile Material | rouge 6 → vert 52/52 ; cas (2) muet en prod (session MA → voie serveur plus tard) ; train N3 ; revue CTRL |
-| 85 | fahrgemeinschaft : gestes figés derrière une cloche muette | m8/nuit-fg-glocke-hintergrund-1121 @a229a24022 (arbre 9ad922620979, 5p8e), EMPILÉ sur n°84 | 6 rouges → 11/11, témoin d ordre, 595/595 ; écarts acceptés (3 × la borne ; 54 tests) ; limite : cloche lente > 4 s → ordre non garanti ; train N3 |
-| 87 | anschlag-glocken-hintergrund | m8/nuit-anschlag-glocken-hintergrund-1121 @cd10ff6a12 (arbre c04190a2c413, aydz), EMPILÉ sur n°86 | rouge 8 → vert 306/306 ; ordre retrait/émission : ensembles disjoints ; train N3 |
-| 89 | qm-erklaerung-glocke | m8/nuit-qm-erklaerung-glocke-1121 @b375a5d7f1 (arbre 49d4d611211f, 10a4 ; eslint 0) | 26/26 ; condition faite ; train N3 ; revue CTRL |
 | 98 | 5 textes d erreur du chemin de la réponse (fehlerKlartext : vouvoiement, « Kollision (mehrdeutig) », semaine_nom, « Bitte erneut speichern », « Speicher voll ») (c6i5 c) | à F3 | RENDU fondu n°97+98 @621393fd8e (y7x7, 572/572) ; SEUL après n°96 (ordre CONF2-1 → n°72+96 → n°97+98) ; revue CTRL + OUI M3 sur la tête |
-| 99 | css-sombre-team-kopfzahl | m8/nuit-css-sombre-team-kopfzahl-1121 @4f98302204 (arbre 77f92570afa0, omze), base N1 | rouge 2 → vert 78/78 ; train N3 |
-| 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (c80k, base N1) | rouge → vert ; train N3 |
-| 152 | [constat] erinnern-glocke sous clé : l escalade monte avant l écriture des Mitteilungen, même refusée (b0lb, zjb0) | — | RENDU @d02ea638cf (hqzr, 509/509) ; tête HN4 ; avant allumage clé n°61 |
-| 157 | [constat] dates ISO à l écran Disposition : UnterkunftSucheAufgaben.jsx:66, UnterkunftEntscheidung.jsx:824-826, Wirtschaft.jsx:696, WirtschaftCockpit.jsx:754 (projektierung/CIRCUITS) | — | RENDU @4d7cf15cf5 + stat @a00f292d97 (hqzr) ; texte sans clé ; tête HN4 ; schonUntergebrachtText reste ISO |
-| 194 | [lot] qm-freigabe-glocke-hintergrund : cloches QM-Freigabe en tâche de fond (file ordonnée, borne 4 s) @a512bca5d9 | m8/nuit-qm-freigabe-glocke-hintergrund-1121 | RENDU @a512bca5d9 (cz5a, 777/777) ; dans hotfix-n3, revue CTRL |
-| 196 | [lot] tête d assemblage F3 m8/nuit-hotfix-n3-1121 = N3 + styles.js + bancs sur 2fa30c8c64 (n6o5) | m8/nuit-hotfix-n3-1121 | tête 69022d344d, 24 lots CONFORMES (ydgg) ; remèdes ce457965d8 + bf72681b35 ; fondue dans HN5 |
-| 206 | [lot] css-m-schicht-kacheln @836f37729d (rejoué vert F3, pas encore transmis, 4y83) | m8/nuit-css-m-schicht-kacheln-1121 @f3c4dbbee5 | RENDU complément (b756) : 2 tuiles au téléphone seulement, 1280 inchangé ; constat 1280 → n°225 ; tête HN4 à remonter à f3c4dbbee5 |
-| 216 | [lot] tête HN4 m8/nuit-hotfix-n4-1121 @3720330fb7 sur HN3 : n°152, 157 ×2, 206, 158 (2/3, 3/3), 208, 207 ; chaîne/portes/build/banc 0 (c0z1) | m8/nuit-hotfix-n4-1121 | revue CTRL CONFORME 8/8 (g2e9) ; OUI M3 n°152 (t978) ; NE PAS poser seule (5lo1) ; fondue dans HN5 |
-| 217 | [lot] HN3 : 2 défauts trouvés par la suite et corrigés par M6 — n°107 générateur de la coque MA (ce457965d8, CTRL CONFORME) ; n°81 chargeGlocke hors motif n142 ⑨ (bf72681b35) ; tête de pose HN3 = bf72681b35 | m6/hn3-fix-1121 | CTRL CONFORME sur bf72681b35 (hqg2) ; NON posé seul : fondu dans HN5 (voie A, règle n°7 tenue par la tête HN5) |
-| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | STAGING index-DEtoqbm8.js 09:10:47Z, R9 VU OK ; c12 : T5 LEVÉE par CTRL 09:27Z ; T1 envoyée 09:32Z (6 sautés rejoués : 3 verts, 3 hérités identiques à N2 ; f1 ⑥ bruit) ; GO prod attendu |
 | 230 | [lot] HN6 annoncé par F3 : pile de rejeu n°91, 178, 179, tank, conditions n°192, ln-rechnung, checkin, DURCH-1+64, 202, 203, 105, 183, 212, mesure n°145 (7vv9) | m8/nuit-hotfix-n6-1121 @e88a0cad63 | HN6 = e88a0cad63 (7734e516b0 + 0d7d3389d3) ; CTRL NON (storage-miroir vs buero-fehlertext) ; M3 60pv/p7eb : HN6+HN7 en UNE tête après HN5, remède storage-miroir dedans, refondue sur 726322de76 ; puis suite entière |
-| 271 | [lot] tête HN5 de F3 (avant remède M6), lot « hotfix-n5 » | m8/nuit-hotfix-n5-1121 @a40ebf91e2 | remplacée par m6/hn5-fix-1121 @4aa1f13b7c (n°218) |
 | 273 | [lot] HN7 sur HN6 (F3 31qp, OUI M3 5vun, OUI M6) : css-d-akte-probe-hover b8e97594bd, dc-protokoll-widerrufen 7227a6be43, leiste-fahrten-name 04434acf22, ks-anfrage-glocke-weg 28cd6d2e07 (clé AUS), bancs conf-v1-mesure cd8e197846 + personal-lesefehler-mesure (après eslint) | m8/nuit-hotfix-n7-1121 @7798d62a84 | ancienne HN7 7798d62a84 (sur 0d7d) REMPLACÉE par la tête HN6+7 n67 (n°293) — M3 dqt5 |
 | 274 | [lot] css-d-survol : contraste au survol, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-survol-1121 @ed7175eb3f | dans HN7 (rejouée 3/6→6/6) ; OUI M6 08:1xZ |
 | 275 | [lot] css-d-ckl-wer : contraste, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-ckl-wer-1121 @9551629c70 | dans HN7 (tête 9551629c70 : bancs fiables sous charge, F3 sbcw) ; OUI M6 08:1xZ |
@@ -159,53 +183,27 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | à vérifier : base 726322de76, remède storage-miroir 4fc24b5237 inclus, SANS 43fd773060 ; puis suite entière 8 machines + CTRL |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans la tête HN6+7 (n°293) |
 
-## Train styles.js (14)
+## Train des bancs (3)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 26 | css-glocke-zeit (m + d) | m8/nuit-css-d-glocke-zeit-1121 @ca32891128 (arbre 8815ee102768 ; contient 00b0610178) | une tête ; SEUL sauf avis CTRL |
-| 30 | css-glocke-knopf (m + d) | m8/nuit-css-d-glocke-knopf-1121 @a03f710ace (arbre dfb37e113d1d) | une tête ; train styles.js demandé à CTRL |
-| 37 | css-m-plan-inhalt | m8/nuit-css-m-plan-inhalt-1121 @fb52df66d0 (arbre d3ca68bfa00f) | portes 0 ; train styles.js |
-| 39 | css-m-antrag-zeile | m8/nuit-css-m-antrag-zeile-1121 @94bf1a8362 (arbre ea60fed6912a) | portes 0 ; train styles.js |
-| 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | train styles.js ; captures MA/LN faites (9fpm) |
-| 57 | css-d-kraftstoff-datum | m8/nuit-css-d-kraftstoff-datum-1121 @224c897f9a (arbre 327b59f84694) | portes 0 ; train styles.js |
-| 58 | css-sombre-lnw-dokument | m8/nuit-css-sombre-lnw-dokument-1121 @ca29cf7f4f (arbre 3be8d71b8ee2) | LAUF 4 à 0 ; train styles.js (chaîne au train) |
-| 59 | css-d-glocke-schliessen (+ n°26) | m8/nuit-css-d-glocke-schliessen-1121 @90aaed4ec3 (arbre 132be30466b9 ; contient ca32891128) | REMPLACE n°26 dans le train styles.js |
-| 62 | css-d-lnw-bearbeiten (+ n°59 + n°26) | m8/nuit-css-d-lnw-bearbeiten-1121 @f9206dc88c (arbre 2ef06421c56f) | TÊTE de la pile n°26/59 dans le train styles.js |
-| 65 | css-d-kunden-regeln (+ n°62/59/26) | m8/nuit-css-d-kunden-regeln-1121 @05272f5564 (arbre 20f33d234716, 4eig) | contraste sombre 2,76 → ≥ 6:1 ; NOUVELLE TÊTE de la pile n°26 ← 59 ← 62 ← 65, train styles.js |
-| 78 | css-m-uk-tabellen | m8/nuit-css-m-uk-tabellen-1121 @22ff6a4d67 (arbre ac3ab6034, 263x) | rouge 2 → vert 12/12 ; train styles.js |
-| 90 | css-d-plan-kopie | m8/nuit-css-d-plan-kopie-1121 @2ddc397dee (arbre 4bdac5cde033, 12kw), TÊTE de la pile 26 ← 59 ← 62 ← 65 ← 90 | rouge 2 → vert 80/80 ; merge-tree 0 ×10 ; train styles.js |
-| 93 | css-d-plan-assistent | m8/nuit-css-d-plan-assistent-1121 @70a4775d98 (arbre 54a0e073daa6, 4ioo), NOUVELLE TÊTE de la pile 26 ← 59 ← 62 ← 65 ← 90 ← 93 | rouge → vert 82/82 ; train styles.js |
-| 95 | css-sombre-ckl-akte | m8/nuit-css-sombre-ckl-akte-1121 @83d62f3b95 (arbre 4d93ca24e08f, 57t1) | rouge 2 → vert 74/74 sur boutons témoins ; capture réelle « après » FAITE (g55x : 14,13:1 sombre 390/1280) |
-
-## Train des bancs (5)
-
-| n° | sujet | branche | état |
-|---|---|---|---|
-| 23 | bancs à date fixe | m8/nuit-bancs-date-1121 (à venir) | dans HN3 → HN5 (5uhv) : p084-05, uk11, bancs-date, bankwelt-woche, storage-miroir-mesure @665fdf929d |
 | 191 | [lot] fuelreq-portes-mesure @0307ae6ee0 (banc seul, 56/56, reav) | m8/nuit-fuelreq-portes-mesure-1121 | CTRL CONFORME (s2ki) banc seul 46/46 ; 9 cas « ÉCART » écran≠serveur = MESURE à décider (n°189) ; HN6 |
 | 204 | [lot] banc de mesure n°145 @0635d83a72 | m8/nuit-personal-lesefehler-mesure-1121 @16d7e40a25 | relecture F3 puis train des bancs ; tête 16d7e40a25 (correctif eslint, kiu5) |
-| 207 | [lot] banc PGlite TABLES du n°29 (preuve de la clé 1/20 verwaltung:anforderung_erledigt_1121, lot cle-133) | m8/nuit-dok-angefordert-tabellen-pglite-1121 | RENDU @fffd933392 (ewjf), rejoué M6 sur N2 8/8 ; train des bancs |
 | 220 | [lot] bancs PGlite TABLES des clés G1 (preuve par clé, voie A ; lot accel) : m8/nuit-pruefung-glocke-tabellen-pglite-1121, m8/nuit-wiederhergestellt-tabellen-pglite-1121, puis les 8 autres | m8/nuit-*-tabellen-pglite-1121 (7 branches) | 9/10 poussés : m8/nuit-pruefung-glocke-tabellen-pglite-1121 @5f8d187f64, m8/nuit-wiederhergestellt-tabellen-pglite-1121 @c2b65525d3, m8/nuit-unterlage-erledigt-tabellen-pglite-1121 @cf363502bd (G1a) ; m8/nuit-chat-ruecknahme-tabellen-pglite-1121 @7f138af87c, m8/nuit-dispofaden-gelesen-tabellen-pglite-1121 @611a0da58d, m8/nuit-ma-ziel-unterkunft-tabellen-pglite-1121 @c8bc2662d4 (G1b) ; m8/nuit-nachtrag-glocken-tabellen-pglite-1121 @8f89202da0, m8/nuit-rueckgabe-pruefung-tabellen-pglite-1121 @18db2ca57e (G1c) ; G1a et G1b complets → je rejoue, puis UPDATE carte ; + m8/nuit-stat-alarm-tabellen-pglite-1121 @f2a2ae66d7 (G1c) → 10/10 |
 
-## À poser seul (12)
+## À poser seul (7)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
-| 6 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @cfdd8b6eb4 (tic minute ; revue CTRL demandée ; avant : e467cc4555) | CTRL CONFORME sur cfdd8b6eb4 (cfbd) ; dans HN5 ; allumage : R9 « la remise saisie fait disparaître le Nicht erhalten » |
 | 10 | vw17-lesefehler | m8/nuit-vw17-lesefehler-inert-1121 @8d0067923d (arbre 32b50a71aa2b ; sur a4b02be053) | OUI M3 POSE clé AUS (cupy) ; SEUL |
-| 16 | ersetzt-hinweis | m8/nuit-ersetzt-hinweis-1121 @6fb7a1d582 (arbre 38d7d7ff53eb) | dans HN5 (a946, 7vv9) ; texte : réponse du propriétaire A1/A2 (n°214) |
 | 24 | css-d-lohn-kontrast | m8/nuit-css-d-lohn-kontrast-1121 @e0677115b1 (arbre 7cfbe8e5d361) | OUBLI DE PLAN (49tk) : absent de la pile des seuls depuis 01h ; maintenant EN TÊTE de la pile des seuls (bvp7) ; OUI M3 pnrl |
-| 27 | ks-chat-zuruecknehmen-knopf | m8/nuit-ks-chat-zuruecknehmen-1121 @ece58e326d | CTRL CONFORME, étendu au complément ece58e326d (s2ki) ; dans HN5 4aa1f13b7c |
 | 54 | fz-qr-uebernahme-glocke | m8/nuit-qr-uebernahme-glocke-1121 @f373461435 (arbre f2618b94f77c, v368) | w2/m02 vert 102/102 ; rouge 4 → vert 25/25 ; CTRL CONFORME (2e revue) ; SEUL ; staging puis prod |
-| 63 | zuruecknehmen-glocke | m8/nuit-zuruecknehmen-glocke-1121 @d8a4686bdc (arbre 575d70487113, uvsd) | dans HN5 (a946, 7vv9) |
-| 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | CTRL CONFORME (brq4) ; dans HN5 |
 | 202 | [lot] n°145 : une reprise au lieu de trois sur 503/520 (postgrest-js), src/supabase.js l.60, clé neuve AUS (1a7s) | m8/nuit-lese-reprise-1121 @a2f1d1f1de | RENDU (ocn5) ; clé netz:lese_reprise_einmal_1121 AUS ; OUI M3 POSE (8w7l) ; SEUL ; ALLUMAGE : banc « Lesefehler Lohn » à écrire par M8 (9qhd, HN6 : lecture échouée de state:conf2/ist/anwesen/zeitbefunde → état visible sur Lohn-Monat) |
 | 278 | [lot] gehalten-woche-glocke (planung r7) | m8/nuit-gehalten-woche-glocke-1121 @a644c0640b | OUI M3 pose AUS (e53261dfa2) ; pile des seuls, tête sur HN5 réparé |
 | 279 | [lot] sakra-anwesen-mesure (n°19b, Sakra state:anwesen) | m8/nuit-sakra-anwesen-mesure-1121 @ba967cd769 (migration 20261121070100) | OUI M3 pose (pile des seuls) ; tête sur HN5 réparé |
 
-## Attend M3 (paie / Bestätigung) (37)
+## Attend M3 (paie / Bestätigung) (36)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -239,7 +237,6 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 198 | [lot] n°96 défaut (4) : Verlauf « schreiben_fehlgeschlagen » sans ligne de succès (4w5b) | m8/nuit-gehalten-verlauf-1121 @b369bca85c | CTRL CONFORME (s2ki ; rouge 2/5 → 5/5) ; OUI M3 POSE (hj93) ; clé AUS ; SEUL après n°197 |
 | 199 | [lot] n°96 défaut (2) : ligne de chat « ✕ ABGELEHNT » absente au Postfach de la Disposition (4w5b) | m8/nuit-gehalten-chatzeile-1121 @4c6991ecae | branche @4c6991ecae (« n°198 » chez F3) ; OUI M3 POSE (5vun) ; pile des seuls, sur CONF2-1, avec n°198 gehalten-verlauf |
 | 201 | [lot] n°96 défaut (5) : réponse gardée non notée par ohneNetzMerken → deux réponses hors ligne sortent de la protection CONF2-1 (4w5b) | session conf2 F3 | = n°222 CONF2-1 (b) : banc rouge @b08faedc90 ; OUI M6 + OUI M3 à la forme |
-| 208 | [lot] zeitbefund-qualifiziert-glocke @21f28acdf6, clé zeitbefund:qualifiziert_glocke_1121 AUS (OUI M3 cupy) | m8/nuit-zeitbefund-qualifiziert-glocke-1121 | RENDU (f19u, 603 verts, PGlite TABLES inclus) ; tête HN4 ; allumage : R9 + OUI M3 |
 | 213 | [constat] M3 : le serveur ne rend au Sakra que SES lignes de state:anwesen ; le motif reconduit et la garde « Sakra hebt Qualifizierung nicht auf » de melden lisent une case vide (f19u, envoyé à M3 par F3) | — | M3 a tranché (m3kb, iytt) : lecture app_state_eigen_projektion, banc PGlite, comptage par Verlauf, puis lot n°19b clé AUS si confirmé → n°228 |
 | 221 | [lot] bulletins A : pastille « neu » sur la Lohnabrechnung, sous clé AUS (OUI M3 cupy pour coder) | m8/nuit-lohnabrechnung-neu-1121 | RENDU @8c8661879a (40aq) ; clés lohn:abrechnung_loeschen_glocke_1121 + ma:lohn_neu_marke_1121 AUS ; SEUL (App.jsx), empilé sur css-lohn-feiertage ; OUI M3 |
 | 222 | [lot] CONF2-1 (b) : trou PROUVÉ — deux réponses hors ligne dans le même onglet, la 2e (gardée) n'est pas notée ; rangée effacée → les deux confirmations sous l'ancienne position (5lfh) | m8/nuit-conf2-1b-1121 @bc94fc0be0 | REMÈDE CODÉ @bc94fc0be0 (sur le banc rouge b08faedc90) ; RENDU F3 attendu ; revue CTRL + OUI M3 sur la tête ; posé avec CONF2-1 (dernier des seuls) |
@@ -259,7 +256,7 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | posée au propriétaire 06:2xZ |
 | 257 | [question] F3 a demandé au propriétaire si ses agents peuvent écrire au staging (xsiq, 4y83) | — | au propriétaire |
 
-## Condition avant pose ou allumage (13)
+## Condition avant pose ou allumage (12)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -267,7 +264,6 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 170 | [condition] n°48 : CTRL doit dire si un banc d effet est exigé avant l allumage (urm7) | — | clé du n°48 classée G2 (R9 au staging) (dr1a) |
 | 171 | [condition] n°82 : coût de 2 lectures / 2 min par travailleur à peser ; en-tête de repli (ma.kopf = alt) non couvert (9ynt) | — | avant allumage |
 | 172 | [condition] n°39 : banc posé en sonde, vérifier l écran réel au staging à la pose (t2sy) | — | R9 à la pose du train styles.js |
-| 205 | [condition] avant d allumer fahrgemeinschaft:vorschlag_glocke_weg_1121 (n°192) : (1) glocken.js:100 liste de rôles en paramètre par défaut (= FG_VORSCHLAG_EMPFAENGER), invisible au Rollen-Inventar → la rendre requise ou l inscrire ; (2) banc « envoi lent puis retrait → aucune cloche restante » (CTRL, revue HN3 05:19Z) | m8/nuit-fg-vorschlag-glocke-bedingungen-1121 (en cours F3) | conditions CTRL codées @1dfa15db15, CONFORME (rouge 1/19 → 22/22), dans HN5 ; LEVÉES |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | chaîne LAUF 4 complète à la pose CONF2-1 |
 | 245 | [condition] CTRL c11/c12 : chaque note de tranche liste les bancs sautés (référence p3e5 : 11 fichiers) et dit si la palette était là ; mq2 vert NON sauté (qm9c, mqae, p3e5) | — | à chaque suite |
 | 246 | [condition] CTRL accel c7-c10 : preuve propre à chaque clé avant son groupe ; 1 UPDATE = 1 carte ; retour du groupe par value − clés ; après un retour, rallumage un par un (dr1a) | — | à chaque groupe |
@@ -334,7 +330,7 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Noté · plus tard · retiré (44)
+## Noté · plus tard · retiré (43)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -363,7 +359,6 @@ Mis à jour : 21/11 10:33 (Berlin). 300 sujets. Page : https://claude.ai/artifac
 | 176 | [question] M3 muet depuis 00:47Z, six mots en attente (fuiu) | — | CLOS : M3 revenu 04:44Z (13A) |
 | 185 | [mesure] Treffpunkt tronqué : se lit-il en entier au téléphone (feuille de Schicht) ? (3fsc) | — | MESURÉ : lisible en entier, pas de lot (q0bf) |
 | 195 | [autre] processus controle-prod de F3 (controle-prod-m8.sh), accepté hwk4 ; sortie après chaque pose | travail/M8/NUIT-1121/controle | actif |
-| 210 | [lot] branches de lots déjà numérotés : n°152 erinnern-eskalation (lot erinnern-eskalation) ; n°157 disposition-datum + disposition-datum-stat ; n°101 css-lohn-feiertage @c3bf6de0f8 (seul, OUI M3) ; n°91 fz-abzug-glocke @054a4b51fd ; n°97+98 kollision-gehalten-woche @621393fd8e ; n°178 schaden-handfahrt (migration 20261121051500) ; n°189 tank-kollision-text @b6613f61e8 (en retour : tt() perdu) | m8/nuit-erinnern-eskalation-1121 ; m8/nuit-disposition-datum-1121 ; m8/nuit-disposition-datum-stat-1121 ; m8/nuit-css-lohn-feiertage-1121 ; m8/nuit-fz-abzug-glocke-1121 ; m8/nuit-kollision-gehalten-woche-1121 ; m8/nuit-schaden-handfahrt-1121 ; m8/nuit-tank-kollision-text-1121 | carte à jour : tank @6f66198819 (eyvy) ; fz-abzug @4fbd3d36d5 (xi7s) ; schaden-handfahrt RENDU (7cm0) |
 | 215 | [lot] branches neuves de lots déjà numérotés : n°202 lese-reprise (une reprise, clé AUS) ; n°179 schaden-monat-zu (Schaden mois clos, avertissement, clé AUS) ; n°105 schulung-zuweisung-glocke (cloche au travailleur, clé AUS) | m8/nuit-lese-reprise-1121 ; m8/nuit-schaden-monat-zu-1121 ; m8/nuit-schulung-zuweisung-glocke-1121 | les trois rendus (ocn5, xbvm, duqc) ; rejeu F3 dans HN6 (7vv9) |
 | 219 | [autre] ACCÉLÉRATION (ordre propriétaire 06:01Z) : trains fondus ; 4 machines de suite de plus (M6.suite-A..D) ; clés par groupes de ≤ 4 (cartes CTRL G1a 1026, G1b 1029, G1c 1033, G2a 1037, G2b 1041, G3a 1042) ; recouvrement pendant les +5 | — | actif |
 | 226 | [question] n°202 : (1) backendFlag.js l.413 touché (lecteur de la clé, cycle d'import) accepté ? (2) OUI M3 requis ? (kyrj) | — | M6 : (1) OUI si revue CTRL ; (2) copie M3 par prudence (lectures Lohn) |
