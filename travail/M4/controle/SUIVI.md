@@ -4481,3 +4481,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - rollen-inventar : entrée kein_recht pour koord_t1_geber, compteur 32 → 33, nachtrag daté. Accepté.
   - m02 : 2 écarts e18_01 « akzeptiert » (posée le 21.11, manifeste antérieur) ; 6 écarts de n°143 (120000, jamais posée) « ausstehend ». C'est une attente, pas une acceptation : 120000 passera staging, md5 et m02 avant la prod.
   - Reste à couvrir : T4 (n340, c6-sakra, praefixliste), T6 (WORTLAUT) et T7 (c-eventlog, ETAT-CIBLE). **Pas de verdict de pose v8f4 avant que les 10 rouges soient couverts.**
+- 20:38Z · **Étage T1+T5 3beb12ec4a : CONFORME.** Bancs CTRL : 15 fichiers, 153/153 (heritage, rollen-inventar, m02, S029-1, ist-abweichung, ancres App.jsx, gate-sweep, bancs renommés). **n340 ⑮ vert aussi (15/15)** : le renommage règle la collision [155, 206], donc ce rouge de T4 est couvert. Reste : c6-sakra et praefixliste (T4), WORTLAUT (T6), c-eventlog et ETAT-CIBLE (T7).
