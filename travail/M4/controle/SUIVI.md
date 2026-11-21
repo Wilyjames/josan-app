@@ -3768,3 +3768,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:17Z · HN6+7 : 2e défaut du train (heritage ⑤, noms de banc n145/n203) → remède = renommage seul. Pile v7 régénérée da079f71bc CONFORME. Pile B 06ee71f9e7 : structure e1 CONFORME (7 fusions pures, diff = lots, 0 migration) ; revue du contenu des 7 lots EN COURS (sous-agent + vérification) ; builds en cours.
 
 - 11:18Z · Builds CTRL de la pile B : n°15 CiWNeQH8 / n°18 JcTD8JQP / n°19 DtuS1Pub / n°52 IxhJHv_R / n°97+98 CNTSeLEj / n°38 DoL-VRKI / n°221 C96V7AW2. La revue des lots est en cours.
+
+- 11:26Z · HN6+7 910f842c21 : 2 renommages purs (R100), heritage + n340 27/27 → CONFORME, sans nouvelle suite ; T4 lue (rouge = même cause, réparé) ; il manque T8. M3 v2fo/w19g/r852/q5yg/bn29/rk85 : réponse écrite ; n°181 338256d4cb à revoir.
