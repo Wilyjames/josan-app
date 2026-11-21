@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 12:30 (Berlin). 357 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 12:31 (Berlin). 357 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -222,7 +222,7 @@ Mis à jour : 21/11 12:30 (Berlin). 357 sujets. Page : https://claude.ai/artifac
 | 237 | [constat] DURCH-1 : Zeiterfassung (zeitbefund/repository.js l.663) et istSchritte n'envoient pas d'empreinte (6qtd) | — | CTRL cjsd CODE CONFORME ; OUI M3 de POSE déjà donné (fjyn 10:49Z) ; CONFLIT avec 140/184 → F3 refait la tête sur la pile v5 b1002f8ad7 |
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | REJOUÉ F3 4kls : 4/12 → 12/12 ; relecture M3 ; revue CTRL ; train |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | TÊTE DE POSE HN6+7 910f842c21 : CTRL CONFORME (R100 purs, heritage+n340 27/27 rejoués par CTRL), pas de nouvelle suite ; T4 lu, même cause, corrigé ; RESTE T8 (suite-B) → verdict de pose CTRL → staging, R9, prod, +5, cmp, controle-prod |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | SUITE ENTIÈRE COMPLÈTE : 8/8 tranches + piège (T8 suite-B EXIT 0, 0 rouge) ; vrais rouges tous corrigés (hf7 → fddad43023 ; heritage ⑤ + n340 ⑮ → 910f842c21 R100) ; tête de pose 910f842c21 CTRL CONFORME → VERDICT DE POSE CTRL demandé 11:3xZ → staging, R9, prod, +5, cmp M3, controle-prod F3 |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
 | 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILES : v7r m6/pile-seuls-v7r-1121 @cfd4523eb1 (HN6+7 910f842c21 + pile des seuls régénérée ; e2 en cours) ; PILE B4 m6/pile-b4-1121 @49c8ec45e8 sur cfd4523eb1 = n°15 8c094e8fbd → n°18 6e78b4c364 → n°19 318855d0db → n°52 d06340ea83 → n°38 4f7a4f96ad → n°221 6ccc3c6c2a → n°181 b504316e3e → R10 n°6 49c8ec45e8 (8 fusions pures, étage = lot ; étages 1-4 arbres = B2) ; n°97+98 RETIRÉ (CTRL : à refaire, tt) → remonte en haut une fois refait ; revue CTRL B2 (étages 1-4 + 38/221 CONFORMES) ; LAUF-4 à régénérer sur B4 (F3) |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @338256d4cb | REJOUÉ F3 ouns : 82/82 sur la tête |
