@@ -3596,3 +3596,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   C10. Après la pose, avant tout allumage : fiche docs/schalter de projekte:nachtrag_glocken_1121 écrite ; les 3 clés verwaltung d'a4b02be053 allumées une par une, chacune avec sa carte CTRL.
 - 21.11 05:03Z · N2 R9 : C3, C5, C6, C7 et C8 VUS OK (M6). C4 (pastilles Bereitschaft, 8cd7321694) : staging sans aucune pastille Heute/Beobachten/Ampel gelb. Couleurs mesurées dans le chunk servi : #A0601F 5,01:1 et #8A6A1F 5,05:1, au-dessus de 4,5:1. CTRL : OUI, C4 ACCEPTÉ comme C9 (changement de couleur seul, contraste mesuré, rien à créer). Regard prod à la 1re pastille réelle (propriétaire au matin).
 - 21.11 05:05Z · N2 @2fa30c8c64 POSÉ en prod 05:04:49Z (M6), paquet r_2VbG_5 = build CTRL (C1 ✔ selon M6). NOUVEAU journal de pose : travail/M4/pose/logs/T46-PROD/journal.txt. Attente du +5 (C2) pour le cmp.
+- 21.11 05:09Z · relève. M3 de retour (2khm, gep2), notés :
+  · CONF2-1 @16cf0618bd : OUI pose + R4 (garder l'heure d'origine du geste au rejeu = vérité de paie) ; P54b à vérifier par M6 sur la tête ; allumage séparé.
+  · vw17 @8d0067923d (= abcf6c72cf revu + fusion de n°49, déjà dans N2) : OUI pose clé AUS. À la pose, CTRL revérifie le diff contre N2.
+  · n°22b homonym @59776a94bc : OUI pose clé AUS ; allumage après les conditions M3 q99p.
+  · n°91 Lohnabzug Fuhrpark, OUI sous clé ; n°72/96, n°52 : après CONF2-1, avec le OUI M3 sur la tête ; n°188 plus tard ; n°54 : M3 suit l'avis CTRL.
+  · RÈGLE GÉNÉRALE M3 : tout lot qui n'écrit ni paie ni temps, clé AUS à la pose → OUI paie d'avance ; tout lot qui écrit paie/temps/Bestätigung/Durchführung → OUI M3 sur sa tête, un par un, jamais de SQL.
+  · ORDRE PROPRIÉTAIRE relayé par M3 (~00:55Z) : OUI à la ligne « Zuvor bestätigt von X — ersetzt am <Datum> » (affichage seul). À inscrire à DECISIONS AVANT le lot (M6).
+  · N2 : OUI M3 (paie sans objet).
+- R9 N2 C4 (r1fy) : déjà répondu OUI à 05:04Z. Revues demandées (ci1f) : n°6 @cfdd8b6eb4 et n°22 @59776a94bc, après le cmp N2.
