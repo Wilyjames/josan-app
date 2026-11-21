@@ -22,7 +22,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 | Wochenplan (état de base + « Baustellen ▾ ») | Administrator | vu | vu | défaut → lot css-m-plan-inhalt (RENDU) |
 | Profil du Mitarbeiter (menu du profil, 51 boutons) | Mitarbeiter | vu | vu | défaut → lot css-m-nachweis (RENDU) ; le reste sain |
 | « Meine Anträge » (ancien écran, ligne eingereicht) | Mitarbeiter | sonde | sonde | défaut → lot css-m-antrag-zeile (RENDU) |
-| Wochenplan, Material, Unterkunft, Fahrgemeinschaft, Postfach (états, bouton par bouton) | Administrator | partiel | partiel | 78 états parcourus sans défilement horizontal, NON dépouillés (relève) |
+| Wochenplan (35 états), Material, Unterkunft, Fahrgemeinschaft, Postfach — bouton par bouton, 110 états | Administrator | vu | vu | dépouillés (relève 2) : défaut → lot css-m-uk-tabellen (RENDU) ; le reste sain (aucun défilement de page, aucun texte coupé ou écrasé, aucune cible < 44 px de haut hors tableau) |
 | Fuhrpark, Projekte, Durchführung, Abwesenheiten, Aufgaben (états, bouton par bouton) | Administrator | — | — | pas encore lu (état de base : sain) |
 | Teamleiter (35 vues), Einsatzleitung (35), Unterkunft (16), Fahrgemeinschaft (18), Lohnbuchhaltung (23), Verwaltung (26), LN-Management (15), Statistiker (19) — état de base | chacun | vu | — | vérifié sain en clair (aucun défilement horizontal, aucun hors cadre, aucune cible < 44 hors tableau, aucun texte écrasé) ; sombre non rejoué par profil (mêmes vues que l'Administrator) |
 
@@ -36,6 +36,8 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 7. css-m-antrag-zeile — Meine Anträge : texte d'une demande écrasé à une colonne.
 8. css-sombre-kraftstoff (relève 2) — Kraftstoff, sombre : cinq encres 2,4–3,1:1 → ≥ 6,9:1 (styles.js l. 2744, 2746, 2789, 2827, 3049).
 9. css-sombre-lnw-dokument (relève 2) — LNW › Sakra-Qualität (Ablehnquote, encre en ligne dans LnManagementView.jsx l. 1430) et document ouvert (styles.js l. 8792, 8833), sombre : 1,9–2,8:1 → ≥ 6,5:1. Vu, non corrigé : .dka-leer (styles.js l. 8797, même gris #5F6672, pas à l'écran dans le monde de démonstration).
+
+10. css-m-uk-tabellen (relève 2) — Unterkunft : trois tableaux coupés à droite sans défilement (styles.js l. 13443).
 
 ## À faire (relève)
 - Lots « sombre » demandés par F3 (message …xbop) : m8/nuit-css-sombre-kraftstoff-1121 (styles.js l. 2744, 2746, 2789, 2827, 3049) puis m8/nuit-css-sombre-lnw-dokument-1121 ; PAS commencés, aucune ligne annoncée.
@@ -55,6 +57,7 @@ Règle générale : tout `button` hors tableau a min-height:44px (styles.js:138,
 - Tank : « Senden » 70×44 (×2) ; « Verlauf ansehen » 135×44.
 - cloche : « Öffnen », « ⏰ Erinnerung », « ⏰ 24 h » 44 de haut.
 Disposition (Administrator) : Kraftstoff › Belege & Konten « Verlauf (n) ▾ » 77×44 ; Mietmaterial : boutons 44 (relevé du R9) ; Assistent « Heute » 41,7×44 (largeur sous 44, hauteur 44).
+Unterkunft › Bedarf : liens .ukb-link (🚗 38×44, 35×44 : largeur sous 44, hauteur 44) ; dans le tableau Wochenbedarf, lien « Umkreis 30 km » 51×35 (tableau, exempté).
 Sous 44 hors loi : cases à cocher 24×24 de la matrice des droits (Stammdaten, tableau, exempté par la loi 185).
 
 ## Défauts vus, NON corrigés (hors de mon @media : couleurs valables à toutes les largeurs → M8.css-desktop / F3)
