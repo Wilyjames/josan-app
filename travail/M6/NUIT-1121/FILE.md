@@ -478,4 +478,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 434 | [info] branche du n°17 | m8/nuit-r17-ist-monat-390-1121 @068900a8bb | — | voir n°17 |
 | 435 | [info] branche du n°148 | m8/nuit-sakra-maid-align-1121 @f47619c97d | — | voir n°148 |
 | 436 | [info] branche du n°312 | m8/nuit-v8f4-t1t5-1121 @d8e865d544 | — | voir n°312 |
-| 437 | HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | M6 | en fabrication ; CTRL 21:05Z : dernier étage de v8f4 (pas de pose seule), après les rejeux ; ordre verbatim inscrit dans DECISIONS-PROPRIETAIRE |
+| 437 | HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | M6 | rendu 342a1535e3 (base adf5082f8f) : LnManagementView 5+/5−, dispoteam/logic.js 1+/1− (dtZielFaden ouvre le fil Sakra), banc neuf ; 15 f 189 ✓ ciblés, 115 f 1848 ✓ large ; build OK ; sonde lnb-2 S169 à repointer ; envoyé CTRL pour BON, empilage après rejeux |
