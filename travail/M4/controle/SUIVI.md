@@ -3863,3 +3863,24 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 12:41Z · HN6+7 : M3 le clôt sur preuves (xf61, r2jh). Vérifié par CTRL : diff 726322..910f842c21, hors bancs, ne touche aucun fichier lohn/, zeitbefund, abschluss, lib/lohn*, lnw*, vertrag.js ou woche.js. controle-prod F3 (59q0) : 130 lots en prod, 0 clé éteinte. Règle M3 retenue : (1) les poses de clés AUS touchant la paie passent par la preuve en 3 points ; (2) pour un allumage G3, cmp-paie-nov.mjs est obligatoire. CTRL ajoute à son verdict d'étage le point (a) (tout changement de calcul est sous une clé === true / try-catch).
 
 - 12:42Z · +5 HN6+7 (M6, 12:31:00Z) VERT : index-BsUQu3s- servi, 0 × 42501, carte 1041 39aa201fdfd9 inchangée, rpclog 0, schicht-weg 0, recompte 0. Avec le cmp CTRL IDENTIQUE, le cmp paie M3 et le controle-prod F3, **HN6+7 est CLOS** côté CTRL. PROD = 910f842c21 + clés 1041.
+
+- 12:49Z · **PILE v8 f39b5c1403 (sur la prod 910f842c21, 21 étages) : e1 STRUCTURE CONFORME, mais 1 vrai rouge de banc → À REPRENDRE (banc seul).**
+  - **Pureté :** 20 fusions PURES. CONF2-1(b) est IMPURE seulement par les 13 artefacts docs/AUTOPILOT/VT2609/LAUF-4 en --ours (merge-tree contre arbre : 0 fichier hors LAUF-4).
+  - **Étage = lot :** patch-id identique pour 17 étages. n°15 vaut 83ea51645907, comme dans B2.
+  - Les autres sont vérifiés en lignes triées :
+    - n°190 = 0abceefdfd^..2c1bf04df7 ;
+    - n°142 = 26d139a3ce..f13b70ab1a ;
+    - CONF2-1(b) hors docs = 726322..a90aad18b4 hors docs, 0 ligne d'écart.
+  - n°189 est exclu (conflit TankNachtraeglich avec n°190), et sera refait par F3.
+  - **CONF2-1(b) f29 a90aad18b4** (sur 71e6a5a9a0) : banc seul, renforcé. Il fournit la vraie antwortFehlerMeldung et vérifie l'import de MaPlan.jsx.
+  - **Bancs sur la tête** (wt-zz) : gate-sweep, f29, h7, tank-notfall-ghost, beleg-verlust, kollision-tt, r10, zuruecknehmen, fuhrpark-abzug, audit-knopf → 107/109.
+  - **VRAI ROUGE f29 « le nom appelé est à portée en vrai »** : sa regex exige `import { antwortFehlerMeldung } from` SEUL. Depuis l'étage n°97+98 (213374f830), MaPlan.jsx l.37 importe `{ antwortFehlerMeldung, wocheFehlerMeldung }`, donc le banc est rouge sur la tête.
+    - C'est un défaut d'interaction du banc f29 ; le code est juste.
+    - Remède, banc seul : regex `import \{[^}]*\bantwortFehlerMeldung\b[^}]*\} from "\.\.\/bestaetigung\/kollisionGehalten\.js"`, puis rouge/vert démontré sur la tête.
+  - tank-notfall-ghost-chromium : rouge dans le lot, VERT seul (3/3), donc bruit de charge du navigateur.
+  - Build de la tête (wt-zz) : index-QQhaOwBw.
+  - Restent :
+    - remède du banc f29, puis refonte de l'étage CONF2-1(b) ;
+    - LAUF-4 régénéré par F3 ;
+    - n°189 refait ;
+    - suite COMPLÈTE sur la tête finale.
