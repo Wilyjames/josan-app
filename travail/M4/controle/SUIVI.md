@@ -3781,3 +3781,24 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Conditions : touche src → suite COMPLÈTE après entrée dans une pile (n°7). Clé G3 (Bestätigung) : allumage seul, OUI M3, R9 staging, carte.
 
 - 11:53Z · **VERDICT POSE HN6+7 910f842c21 (build pqi4xmG5) : CONFORME.** T8 (suite-B, NOTE-suiteB-t8) jouée sur b62be1f409 : 1126 verts / 5 sautés, tous dans la liste de référence (av-02/11/16 .rouge, s-paie-02 .rouge, v3f), 0 rouge. b62be → 910f : 0 fichier d'app src ; seulement docs LAUF-4 régénérés, banc hf7 (vérifié), 2 renommages R100 (vérifiés 27/27). Rerun ciblé CTRL sur 910f842c21 : 250 bancs lauf4 → 249 verts, 1 rouge = modelle-im-journal (bruit connu, clone superficiel). Bilan 8 tranches + piège : seuls vrais rouges hf7, heritage ⑤, n340 ⑮, tous corrigés. M6 peut poser ; cmp de bundle après (index attendu de pqi4xmG5).
+
+- 12:02Z · **PILE B4 49c8ec45e8 → cb4c77fbca (LAUF-4) → 31fc42679c (migrations) : STRUCTURE CONFORME.**
+  - Sur v7r cfd4523eb1, il y a 8 étages : n°15, 18, 19, 52, 38, 221, 181, R10. Les 8 fusions sont PURES (merge-tree = arbre).
+  - Le patch-id de chaque étage est identique à celui de l'étage de B2 vérifié : n°15 83ea51645907, n°18 63c8…, n°19 9b5b…, n°52 9a4d…, n°38 fb59…, n°221 4a26…. n°97+98 est bien SORTI.
+  - Les étages n°181 (f01b2cd51e2a = diff d7fd95c631..338256d4cb) et R10 (ee7e1adc65b9 = diff 726322..d830e072f4) sont égaux à leurs lots.
+  - cb4c77fbca est un commit docs seul : 13 fichiers LAUF-4, 0 hors docs.
+  - Migrations : n°5 c3f1101253, n°178 1dd3b0f87b et n°179 31fc42679c sont PURES, étage = lot (58e6…, 6af6…, 3472…). Aucune n'est jouée.
+  - Note : n°181 2e37dda121 = 338256d4cb + fusion PURE de 71e6a5a9a0 (merge-tree c3687b03 = arbre), sans lot. B4 porte 338256d4cb, ce qui est équivalent puisque 71e6 est déjà dans v7r.
+- 12:02Z · **R10 n°6 ist-bestreiten d830e072f4 (OUI M3 mfl6) : CODE CONFORME.**
+  - Clé neuve zeit:ist_bestreiten_1121, sur === true dans un try/catch.
+  - Clé AUS : fremdFuerZeile → null, donc fremd vaut null partout. Les textes, la condition du bouton et le payload restent ceux d'hier, et antragGlockeAuch → []. App.jsx ne fait qu'étendre le Set, avec [] quand la clé est AUS.
+  - glockeAuch est borné : reklamation seule, ma:<id> ou dispo:einsatzleiter, au plus 2.
+  - Banc r10 : 9/10 rouges sur b16ab500f4 (1 témoin vert), vert sur d830.
+  - 177 bancs zeitMeldung/stunden/antraege/reklam/audit18-p67 : 176 verts. Le seul rouge, p015 tl-antraege-schirm, est la garde du lanceur ; il est rouge aussi sur 726322.
+  - Clé G3 (temps) : allumage seul, avec OUI M3 et R9.
+- 12:02Z · **n°97+98 refait 9cb2c1337e (sur 621393fd8e) : CONFORME.**
+  - Diff = kollisionGehalten.js:70, return tt(err.message), plus le banc kollision-tt.
+  - Banc : 2/3 rouges sur 73093ba305, 3/3 verts sur 9cb2.
+  - bestaetigung + kollision* : 105 fichiers verts, 1 sauté. Le sauté est av-03-05 .rouge, qui est dans la liste de référence.
+  - OUI M3 rétabli (y84b). Il remonte en haut de B4 par une fusion pure, avec diff = lot.
+- Tête de pile finale (B4 + migrations + 97+98) : suite COMPLÈTE obligatoire (n°7) avant la pose ; et e2/e3 étage par étage comme pour v7r.
