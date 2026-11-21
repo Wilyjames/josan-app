@@ -48,3 +48,11 @@ Lots ÉCRITS par la relève 3 : n°84 fg-glocke-wieder @60de6ea1c8 (fg-empfang +
 Balayage de nuit de la 1re session (horloge figée 23:30Z) : fuhrpark, geraet, pwa, kraftstoff, fahrgemeinschaft : verts.
 
 n°190 (TEXTE FIGÉ M3 rh4a point 2) — Tank « Beleg verloren » → avertissement « Achtung: Abzug vom Lohn » (case obligatoire, bouton actif case cochée, Abbrechen) sous clé neuve AUS kraftstoff:beleg_verlust_warnung_1121 : ÉCRIT, m8/nuit-beleg-verlust-warnung-1121 @4416f9d09e sur N2 2fa30c8c64 (rouge 0abceefdfd). Aucune écriture lohn nouvelle.
+
+Suite 21.11 (réécritures et cloches VIVANTES) :
+- R6 (n°4) : ABSORBÉ derrière lohn_nachweis_festsatz_zeile (AUS en prod ; vert 4/4 clé AN) — aucun lot.
+- R10 (n°6) : « Zeiten bestreiten », clé zeit:ist_bestreiten_1121 AUS — m8/nuit-r10-t05-nachmeldung-1121 @d830e072f4 (aw8p).
+- n°190 pose : m8/nuit-pose-beleg-verlust-1121 @23437c7f83 poussée avant le contre-ordre, REMPLACÉE par la pile M6 ; lot avancé à 452b95db2c (classe 44 px).
+- n°160 : cloche fz-anfrage retirée à la réponse, clé fuhrpark:anfrage_glocke_weg_1121 — @a5aa994860 (pp5b).
+- n°142 : cloche contraire de la paire Fahrzeug/MA, clé fuhrpark:glocke_gegenteil_zurueck_1121 — @3c9c73d0ee, EMPILÉ sur n°160 (pp5b).
+- n°88 : kv.sendeAlle efface l'accusé d'une cloche changée, sans clé — @9201da8146 (kek1).
