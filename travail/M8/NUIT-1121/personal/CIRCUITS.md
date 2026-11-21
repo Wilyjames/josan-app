@@ -61,3 +61,8 @@ Mise à jour : 2026-11-21T02:13:51Z. Bases : 5e218490a6, puis 3858760959 pour le
 Balayage « jour UTC au lieu du jour de Berlin » (toISOString().slice(0,10)) sur tout le périmètre : 20 sites lus, aucun défaut.
 Méthode qui a payé : chercher les faits qui se DÉFONT (retrait, suppression, pièce arrivée) et vérifier que la cloche posée à l'aller est retirée ; puis vérifier que l'écran est MONTÉ avant d'écrire le banc.
 Harnais navigateur : travail/M8/NUIT-1121/personal/outils-r9/ (LISEZMOI.md).
+
+## Relève 2 — n°145
+| module | circuit | état |
+|---|---|---|
+| verwaltung (Personal) | écran en squelette quand la lecture de state:verwaltung tombe (n°145) | MESURÉ (n145/MESURE.md, banc vert @0635d83a72) ; cause : 3 reprises 1·2·4 s de postgrest-js sur 503/520 ; proposition envoyée à M8, aucun correctif codé |
