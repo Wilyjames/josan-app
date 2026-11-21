@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 10:46 (Berlin). 301 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 10:47 (Berlin). 301 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -324,10 +324,10 @@ Mis à jour : 21/11 10:46 (Berlin). 301 sujets. Page : https://claude.ai/artifac
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 117 | ALLUMER bestaetigung:erinnern_glocke_1121 (clé du lot n°61) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
+| 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | G2b : STAGING an 09:47:27Z ; bancs AUS/AN sur code prod (G2B-PREUVES F3) + R9 lecture M6 ; précédent C4/C9 permis ; carte CTRL (1041 39aa201fdfd9 groupe entier, sinon sous-groupe) |
+| 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | G2b : STAGING an 09:47:27Z ; bancs AUS/AN sur code prod (G2B-PREUVES F3) + R9 lecture M6 ; précédent C4/C9 permis ; carte CTRL (1041 39aa201fdfd9 groupe entier, sinon sous-groupe) |
+| 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | G2b : STAGING an 09:47:27Z ; ÉCRIT une ligne de Verlauf → précédent C4/C9 INTERDIT (CTRL) : R9 qui MONTRE la ligne écrite sur compte de test, sinon reste AUS et sort du groupe. TRANCHÉ M6 : le sous-groupe des 3 autres part sans l'attendre |
+| 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | G2b : STAGING an 09:47:27Z ; bancs AUS/AN sur code prod (G2B-PREUVES F3) + R9 lecture M6 ; précédent C4/C9 permis ; carte CTRL (1041 39aa201fdfd9 groupe entier, sinon sous-groupe) |
 | 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | après la capture vue par le propriétaire |
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
