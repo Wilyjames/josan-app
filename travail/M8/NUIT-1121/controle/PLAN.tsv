@@ -114,7 +114,7 @@ PILE DES SEULS v6 M6	m6/pile-seuls-v6-1121
 PILE v6 + artefacts (haut pour e2)	m8/nuit-pile-v6-chaine-1121
 HN6+7 tête 910f842c21 (renommage n145/n203, M6 obqt/si2d, 11:28Z)	m8/nuit-hotfix-n67-1121
 LOT banc seul renommage n145/n203 (11:28Z)	m8/nuit-bancs-n-prefixe-1121
-PILE B chaîne LAUF-4 (M6 obqt, docs seul sur 06ee71f9e7, en cours)	m8/nuit-pile-b-chaine-1121
+PILE B chaîne LAUF-4 sur 06ee71f9e7 — ABANDONNÉE (B → B4, M6 9wal)	m8/nuit-pile-b-chaine-1121
 LOT n°256 vouvoiement (personal, M6 17bu)	m8/nuit-sie-texte-n98-1121
 LOT n°94 signer la version vue (personal, M6 17bu)	m8/nuit-brett-version-signiert-1121
 LOT n°211 dates ISO restantes (projektierung, M6 17bu)	m8/nuit-datum-iso-211-1121
@@ -128,3 +128,10 @@ LOT n°147 machat glocke gelesen (material)	m8/nuit-machat-glocke-gelesen-1121
 LOT n°70 plan-chat-sakra (css-desktop)	m8/nuit-plan-chat-sakra-1121
 LOT n°156c postfach-baustelle-name (personal)	m8/nuit-postfach-baustelle-name-1121
 LOT memversion-garee (lohn, clé storage:mem_version_geparkt_1121 AUS)	m8/nuit-memversion-garee-1121
+PILE B4 chaîne LAUF-4 docs seul sur 49c8ec45e8 (11:44Z)	m8/nuit-pile-b4-chaine-1121 @cb4c77fbca
+PILE B4 migrations n°5→178→179 (étages purs)	m8/nuit-pile-b4-migrations-1121 @31fc42679c
+LOT n°97+98 tt remède (ma, CTRL 9wal)	m8/nuit-kollision-tt-1121
+LOT suite n°15 retrait attend envoi (material, CTRL 9wal)	m8/nuit-retrait-attend-envoi-1121
+LOT n°234 refus glocke msgs (material, RENDU 335d70adba)	m8/nuit-refus-glocke-msgs-1121
+LOT n°238 fuhrpark-abzug-melde (ma, RENDU 7fbbb27314)	m8/nuit-fuhrpark-abzug-melde-1121
+n°188 A = pose de clé vorschlag_glocke_weg (avec G4a, propriétaire) ; C/D bloqués liste FG (M6 rp3r)	—
