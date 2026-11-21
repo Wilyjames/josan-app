@@ -3,6 +3,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 
 | agent | modules (src/modules/) | état |
 |---|---|---|
+| M8.conf2 | hotfix CONF2-1 seul (bestaetigung : chemin de la réponse) | lancé 00:21Z |
 | M8.planung | bestaetigung, einsatzsteuerung, dispoteam, ketten, durchfuehrung, phasec, maHeute, ma, maB3, maTeamB1, maTeamB2, maTabbar, maTabbarB2 (+ Wochenplan dans legacy/App.jsx) | en place, au travail |
 | M8.lnw | ln, dokumentation, bautagebuch, abschluss, dateien, ma-einreichen, anforderungen, verlauf, papierkorb, rueckgaengig | en place, au travail |
 | M8.fuhrpark | fuhrpark, kraftstoff, fahrgemeinschaft, geraet, pwa, datencenter, diagnose | en place, au travail |
@@ -22,7 +23,9 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @4bd82a5c31 | M8.personal | RENDU à M6 00:16Z (lot d'app ; complément hors ligne demandé) |
 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @e467cc4555 | M8.material | RENDU à M6 00:18Z (lot d'app, App.jsx 2+/2−) |
 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | M8.projektierung | RENDU à M6 00:18Z (lot d'app) |
-| schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 | M8.fuhrpark | en cours ; numéro de migration demandé à M6 |
+| schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @946fa8cfe2 | M8.fuhrpark | RENDU à M6 00:24Z (client + migration 20261121000100 en fichier) |
+| verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | M8.material | RENDU à M6 00:24Z (lot d'app, jour UTC → Berlin) |
+| conf2-1 (hotfix, remède 2) | m8/nuit-conf2-1-1121 | M8.conf2 | lancé 00:21Z ; M6 le pose en premier |
 | vw17-lesefehler-inert | m8/nuit-vw17-lesefehler-inert-1121 | M8.personal | banc rouge ; correctif en attente de la décision de M6 |
 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 | M8.projektierung | demandé (App.jsx l. 20169) |
 
@@ -44,7 +47,11 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 ## Défauts trouvés non corrigés
 | défaut | agent | preuve | attente |
 |---|---|---|---|
-| CONF2-1 : Bestätigung écrite après une renumérotation → perdue ou sur la Schicht voisine | M8.planung | m8/nuit-conf2-rouges-1121 @af08cb77d2 (banc rouge, rejoué par F3) | décision de keying de M6 (00:13Z) |
+| CONF2-1 : Bestätigung écrite après une renumérotation → perdue ou sur la Schicht voisine | M8.planung | m8/nuit-conf2-rouges-1121 @af08cb77d2 (banc rouge, rejoué par F3) | M6 a décidé le remède (2) → lot conf2-1 (00:13Z) |
+
+| CONF2-2 : cellule au nom ≠ fiche (même maId) → Bestätigung du MA refusée 42501 | M8.planung | m8/nuit-conf2-rouges-1121 @dbc9b203c3 (banc PGlite rouge) | mesure prod : 0 cas sur 8 semaines ; remède à décider par M6 |
+| Chat : une correction ✎ laisse l'ancien aperçu dans la cloche ; un push déjà parti ne se rappelle pas | M8.personal | constat | hors lot (M6) |
+| Fuhrpark : les Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » | M8.fuhrpark | constat | décision |
 
 ## Questions au propriétaire
 - Cible tactile mobile : 44 px (loi 185, banc css-cibles-app-1111) ou 48 px (ordre de la nuit) ? En attendant : sous 44 = cassé.
