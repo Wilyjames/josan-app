@@ -49,7 +49,7 @@ import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis } from "./bussgel
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
  *  Mitarbeiter, le journal et l'écran doivent lire le MÊME mot. */
 export const FZ_ANFRAGE_FAHRZEUG_ENTFERNT = "Fahrzeug entfernt";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn as fpSchalterAn } from "../../lib/schalterKarte.js";   // n°160 (nuit 21.11) : fuhrpark:anfrage_glocke_weg_1121
 import { protokollDatumAn, protokollZeitFehler, protokolleVor, protokollWann } from "./protokollZeit.js"; import { fahrzeugAkteAn, protokollMaMeldungen, papierMaMeldung } from "./fahrzeugAkte.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : la cloche MA détaillée (AUS fuhrpark:fahrzeug_akte) */ import { josanFormularAn, formularFehler, formularSauber } from "./josanFormular.js";   /* HF 18.11 : le formulaire papier Josan (AUS fuhrpark:protokoll_josan_formular) */   // T08 (M1.ba-13) : le protocole daté après coup
 
 // Émission cloche best-effort (même pattern que le module material).
@@ -1013,8 +1013,8 @@ const kv = {
         details: { maId: a.maId || null, maName: a.maName || null, grund: a.grund || null,
           antwort: FZ_ANFRAGE_FAHRZEUG_ENTFERNT, kennzeichen: fz.kennzeichen || null,
           erledigtAm: jetztIso } });
-      if (a.maId) fpMelden({ an: "ma:" + a.maId, typ: "fz_anfrage", prioritaet: "normal",
-        id: "fz-anfrage:" + a.id, titel: "Fahrzeug-Anfrage beantwortet",
+      if (a.maId) fzAnfrageAntworten(a.id, { an: "ma:" + a.maId, typ: "fz_anfrage", prioritaet: "normal",
+        titel: "Fahrzeug-Anfrage beantwortet",
         text: `${fz.kennzeichen || "Das Fahrzeug"} — ${FZ_ANFRAGE_FAHRZEUG_ENTFERNT}`,
         ziel: { tab: "profil" } });
     }
@@ -1280,8 +1280,8 @@ const kv = {
       vorher: alt.status || null, nachher: neu.status,
       details: { maId: neu.maId, maName: neu.maName, grund: neu.grund || null,
         antwort: neu.antwort, erledigtAm: neu.erledigtAm } });
-    if (neu.maId) fpMelden({ an: "ma:" + neu.maId, typ: "fz_anfrage", prioritaet: "normal",
-      id: "fz-anfrage:" + id, titel: "Fahrzeug-Anfrage beantwortet",
+    if (neu.maId) fzAnfrageAntworten(id, { an: "ma:" + neu.maId, typ: "fz_anfrage", prioritaet: "normal",
+      titel: "Fahrzeug-Anfrage beantwortet",
       text: neu.antwort || "Deine Fahrzeug-Anfrage wurde bearbeitet.", ziel: { tab: "profil" } });
     return neu;
   },
@@ -2139,4 +2139,30 @@ function fahrzeugFassungPruefen(alt, fahrzeug) {
 }
 function fahrzeugFassungWeiter(alt) {
   return fuhrparkFassungAn() ? { fassung: fahrzeugFassung(alt) + 1 } : {};
+}
+
+// ============================================================
+//  NUIT 21.11.2026 · M8.fuhrpark · n°160 (VIVANT en prod, notifications = tables) — LA CLOCHE « Fahrzeug-Anfrage » DU
+//  FUHRPARK SE RETIRE À LA RÉPONSE. fahrzeugAnfrageStellen la pose chez dispo:fuhrpark sous `fz-anfrage:<id>` ; la réponse
+//  (fahrzeugAnfrageErledigen, ou la clôture par suppression du véhicule) partait chez le MA sous le MÊME id et rien ne
+//  retirait celle du Fuhrpark (en tables : ouverte pour toujours ; en KV : écrasée par collision d'ids, pas par un retrait).
+//  Clé NEUVE AUS : read_from["fuhrpark:anfrage_glocke_weg_1121"] === "an" (fiche docs/schalter/fuhrpark-anfrage-glocke-weg-1121.md).
+//  AN : retrait de `fz-anfrage:<id>` (id exact) PUIS la réponse sous un id PROPRE `fz-anfrage-antwort:<id>` — un retrait Dispo
+//  vise l'id chez TOUS les destinataires (notify/index.ts), il ne doit jamais toucher la réponse. Le tout en tâche de fond :
+//  le geste n'attend pas ses cloches ; un retrait qui pend est borné (FZ_ANFRAGE_GLOCKE_FRIST_MS), un retrait en échec
+//  n'empêche pas la cloche du MA. AUS : la prod, appel pour appel.
+// ============================================================
+export const FZ_ANFRAGE_GLOCKE_WEG_SCHALTER = "fuhrpark:anfrage_glocke_weg_1121";
+export const FZ_ANFRAGE_GLOCKE_FRIST_MS = 4000;
+export function fzAnfrageGlockeWegAn() {
+  try { return fpSchalterAn(FZ_ANFRAGE_GLOCKE_WEG_SCHALTER) === true; } catch { return false; }
+}
+function fzAnfrageAntworten(anfrageId, n) {
+  if (!fzAnfrageGlockeWegAn()) { fpMelden({ ...n, id: "fz-anfrage:" + anfrageId }); return; }
+  let weg;
+  try { weg = Promise.resolve(notificationsRepository.zurueckziehenAlle(["fz-anfrage:" + anfrageId])); }
+  catch (e) { weg = Promise.reject(e); }
+  const frist = new Promise((r) => { const t = setTimeout(r, FZ_ANFRAGE_GLOCKE_FRIST_MS); if (t && t.unref) t.unref(); });
+  Promise.race([weg.catch((e) => console.warn("[fuhrpark] fz-anfrage zurückziehen", e)), frist])
+    .then(() => fpMelden({ ...n, id: "fz-anfrage-antwort:" + anfrageId }));
 }
