@@ -271,7 +271,7 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .sender{color:color-mix(in sr
    chef-preuves). 13.11 (train 37) : UNE encre, celle du 35 (css-team-kopfzahl, l. 209) : --akzent-tinte sur l'or plein, dans les deux thèmes.
    L'or n'est plus assombri en clair (avec l'encre sombre il tombait à 3,64). .urg garde son rouge. Banc : dispoteam/__tests__/m2-km-kopfzahl-kontrast.test.js */
 html:not([data-theme=dark]) #komm-maquette.teamapp .km-kopfzahl:not(.urg){background:var(--badge);color:var(--akzent-tinte)}
-[data-theme=dark] #komm-maquette.teamapp .km-kopfzahl:not(.urg){color:var(--akzent-tinte)}
+[data-theme=dark] #komm-maquette.teamapp .km-kopfzahl:not(.urg){color:var(--akzent-tinte)}[data-theme=dark] #komm-maquette.teamapp .km-kopfzahl.urg{color:var(--tinte)}/* M8 21.11 : sur le rouge assombri du sombre, l encre de l or tombait a 2,8:1 */
 [data-theme=dark] #komm-maquette.teamapp .rail .rb:not([aria-current="true"]) .c:not(.k){color:color-mix(in srgb,var(--akzent) 55%,var(--tinte))}
 [data-theme=dark] #komm-maquette.teamapp .sender{color:color-mix(in srgb,var(--nc,var(--tinte)) 50%,var(--tinte))}
 [data-theme=dark] #komm-maquette.teamapp .sender small{color:color-mix(in srgb,var(--faint) 50%,var(--tinte))}
