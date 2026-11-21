@@ -1,5 +1,5 @@
 # Nuit 20→21.11 — F3 (M8) — module → agent → état
-Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-1121/prompts/PROMPT-<nom>.md.
+Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs sur 3858760959 (T45.5 en prod). Missions : travail/M8/NUIT-1121/prompts/PROMPT-<nom>.md.
 
 | agent | modules (src/modules/) | état |
 |---|---|---|
@@ -57,6 +57,9 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 | Fuhrpark : les Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » | M8.fuhrpark | constat | décision |
 
 | Contraste < 4,5:1 sur Lohn › Abzüge (sombre, 2,44:1) et Lohn › Klärung (clair, 2,30:1) | M8.css-desktop | mesures | OUI de M3 reçu (00:28Z) → lot m8/nuit-css-d-lohn-kontrast-1121 en cours |
+
+| Banc uk11-austritt-monat-geschlossen rouge à partir du 01.12 (banc ou app ?) | M8.projektierung | mesure horloge décalée (M8.material) | à trancher |
+| Monde des bancs navigateur (welt.mjs) : semaines semées jusqu'au 03.01.2027 seulement | M8.material | hypothèse, non mesurée | signalé à M6 |
 
 ## Questions au propriétaire
 - Cible tactile mobile : 44 px (loi 185, banc css-cibles-app-1111) ou 48 px (ordre de la nuit) ? En attendant : sous 44 = cassé.
