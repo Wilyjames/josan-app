@@ -37,8 +37,8 @@ export const SCHADEN_TEXTE = Object.freeze({
   zuAlt: `Mehr als ${SCHADEN_MAX_TAGE} Tage her — bitte begründen, warum erst jetzt gemeldet wird`,
   beschreibungPflicht: "Was ist passiert? (Pflicht)",
   artUnbekannt: "Panne, Schaden oder Unfall wählen",
-  zeitUngueltig: "Zeitpunkt ungültig",
-});
+  zeitUngueltig: "Zeitpunkt ungültig", monatZu: "Der Monat ist bereits abgeschlossen — der Fuhrpark prüft deine Meldung gesondert.",   // NUIT 21.11 (n°179)
+}); export const SCHADEN_MONAT_ZU_SCHALTER = "fuhrpark:schaden_monat_zu_warnung_1121"; export function schadenMonatZuWarnungAn() { try { return schalterAn(SCHADEN_MONAT_ZU_SCHALTER) === true; } catch { return false; } }   // NUIT 21.11 (n°179, décision 9A) : Schalter neuf, Standard AUS (= hier) — un Schaden d'un mois clos passe, avec un avertissement ; fiche docs/schalter/fuhrpark-schaden-monat-zu-warnung-1121.md
 
 export function schadenJedesFahrzeugAn({ an } = {}) {
   if (an !== undefined) return an === true;

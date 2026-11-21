@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } fr
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-08 (12.11) : interrupteur fuhrpark.fiche_fassung (fin du fichier)
-import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT, schadenHandfahrtAn } from "./schadenMelden.js";   // T02 (12.11)
+import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT, schadenHandfahrtAn, schadenMonatZuWarnungAn } from "./schadenMelden.js";   // T02 (12.11)
 import { aktuellerMaSchreibenAn, aktuellerMaFeld } from "./aktuellerMaSchalter.js";   // 42 FZ-13 (T44)
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
@@ -2094,7 +2094,7 @@ const schadenKv = {
     if (gleicherRuf) return gleicherRuf;
     const zp = zeitpunkt ? new Date(zeitpunkt).toISOString() : jetzt.toISOString();
     const datum = berlinTag(new Date(zp));
-    await monatsWache(datum, "Schaden melden");
+    let monatZu = null; if (schadenMonatZuWarnungAn()) { try { if (await abschlussRepository.istGeschlossen(datum.slice(0, 7))) monatZu = datum.slice(0, 7); } catch { monatZu = null; } } else await monatsWache(datum, "Schaden melden");   // NUIT 21.11 (n°179) : sous clé, le mois clos n'arrête plus la déclaration — il se DIT (écran, cloche, Verlauf) ; aucune écriture de paie
     const neu = { id: uid(), fahrzeugId, typ: "panne", schadenArt: art, datum, zeitpunkt: zp,
       beschreibung: clean(beschreibung), kosten: null, fotoId: fotoId || null, ort: clean(ort) || null,
       spaetGrund: clean(spaetGrund) || null, panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
@@ -2106,11 +2106,11 @@ const schadenKv = {
       vorher: null, nachher: geschrieben.panneStatus, dateien: geschrieben.fotoId ? [geschrieben.fotoId] : undefined,
       details: { fahrzeugId, kennzeichen: fz.kennzeichen, datum, zeitpunkt: zp, art, ort: geschrieben.ort,
         beschreibung: geschrieben.beschreibung, meldungVon: geschrieben.meldungVon, meldungMaId: geschrieben.meldungMaId,
-        spaetGrund: geschrieben.spaetGrund } });
+        spaetGrund: geschrieben.spaetGrund, ...(monatZu ? { monatGeschlossen: monatZu } : {}) } });
     await fpMelden({ an: "dispo:fuhrpark", typ: "fz_panne", prioritaet: "hoch",
-      titel: `${SCHADEN_ART_WORT[art]} gemeldet`, text: `${fz.kennzeichen} · ${clean(maName) || "—"} — ${clean(beschreibung).slice(0, 90)}`,
+      titel: `${SCHADEN_ART_WORT[art]} gemeldet`, text: `${fz.kennzeichen} · ${clean(maName) || "—"} — ${clean(beschreibung).slice(0, 90)}` + (monatZu ? ` · Monat ${monatZu} abgeschlossen` : ""),
       id: `fz-panne:${geschrieben.id}`, ziel: { view: "fzereignis" } });
-    return geschrieben;
+    return monatZu ? { ...geschrieben, monatGeschlossen: monatZu } : geschrieben;
   },
 };
 
