@@ -103,7 +103,8 @@ describe("n°188 D · handfahrten-glocken — la Handfahrt sonne comme la FG (cl
     await R.aendern(f.id, { abfahrtZeit: "07:00" }, "Dispo-Bank");
     await R.loeschen(f.id, "Dispo-Bank", "Baustelle zu");
     expect(Date.now() - t0, "le geste n'attend pas sa cloche").toBeLessThan(1500);
-  });
+    await _fgGlockenRuhe();   // la file muette se vide ICI, la maquette encore posée : rien ne fuit dans le banc suivant
+  }, 30000);
 });
 
 describe("n°188 D · témoins AUS — aujourd'hui, octet pour octet", () => {

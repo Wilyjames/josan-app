@@ -63,3 +63,22 @@ La `queryKey` du Handweg s'écrivait `const handQK = (() => { … fgRepo.FAHRG_Q
 
 ## Banc
 `src/modules/fahrgemeinschaft/__tests__/fz09-profil-zwei-schalter.test.js` (11 clauses) et les clauses T44.9 de `k3-fg-ma-07b01-handweg-in-der-ma-karte.test.js`.
+
+## 21.11.2026 · n°188 D « handfahrten-glocken » — die Hand-Fahrt klingelt auch bei Anlegen, Ändern, Löschen, Ausfall
+
+Quelle: Konstat Projektierung n°188, Punkte 1–4 (bis hierhin klingelten im Register der Fahrten nur `einsteigen` und `aussteigen`).
+Code: `src/modules/fahrgemeinschaft/handfahrtGlocken1121.js`, aufgerufen am Ende von `anlegen`, `aendern`, `loeschen`,
+`wiederherstellen`, `_roh.fahrerAusgefallen`, `fahrerZurueck` (`repository.js`, je Zeilenende). Gelesen `schalterAn(K) === true` in einem `try`.
+Bank: `src/__tests__/m8-nuit-1121/fg-handfahrten-glocken.test.js` (EIN, Gegenfall, stumme Glocke, sechs Zeugen AUS).
+
+- **AUS**: wie bisher, Wort für Wort — keine dieser Glocken.
+- **EIN**:
+  - Anlegen → der eingeteilte Fahrer („Fahrt: du fährst“).
+  - Ändern von Tag, Abfahrt, Treffpunkt, Ziel, Baustelle, Fahrzeug oder Fahrer → die Besatzung („Fahrt geändert“).
+    Beim Fahrerwechsel: der alte Fahrer („… du fährst nicht mehr“), der neue („Fahrt: du fährst“). Ein Patch ohne Änderung klingelt nicht.
+  - Löschen → die Besatzung („Fahrt abgesagt“, mit Grund). Wiederherstellen → „Fahrt wieder aktiv“.
+  - Fahrer einer reinen Hand-Fahrt als nicht durchgeführt festgestellt → die Dispo (`fahrt-fahrer-fehlt:<ma>:<tag>`, wie die FG-Glocke, nur Dispo).
+    Der Befund zurückgenommen → die Glocke fällt. Ein neuer Fahrer, oder die gelöschte Fahrt, nimmt sie zurück, sobald keine Fahrt des Tages mehr wartet.
+- Eine Glocke je Geste (Suffix), im Hintergrund über `melde`: keine Geste wartet auf ihre Glocke.
+- **Achtung, Prod**: diese Clé steht in Prod auf `"an"`. Mit dem Merge klingeln diese Glocken dort sofort, ohne eigene Pose.
+  Rücksprung nur für diese neuen Glocken: Revert des Lots (die Clé nimmt auch einsteigen/aussteigen und die Karte zurück).
