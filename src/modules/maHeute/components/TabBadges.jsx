@@ -20,7 +20,7 @@ import { wochenplanListe } from "../../bestaetigung/wochenplanBestaetigen.js";
 import { weekIndexForDate } from "../../../lib/woche.js";
 import { tankUebersicht } from "../../kraftstoff/tankHeld.js";
 import { teamUngelesenSumme } from "../logic.js"; import { useTagWechsel } from "../tagWechsel.js";
-import { PastilleKlasseKontext } from "../../maTabbar/pastilleKontext.js";
+import { PastilleKlasseKontext } from "../../maTabbar/pastilleKontext.js"; import { useTeamRest } from "../teamRest.js";   // nuit 1121 : le reste de Team (0 sous AUS)
 
 export function Pastille({ n, anker, klasse = null }) {
   const vomOrt = useContext(PastilleKlasseKontext);
@@ -40,8 +40,8 @@ export function TeamPastille({ data, name, me, dispo = 0 }) {
   const baustellen = useMaBaustellen(data, name);
   const konvIds = useMemo(() => (baustellen || []).map((s) => s.id), [baustellen]);
   const unread = useSchichtUnread(konvIds, michId);
-  const abt = useMeineAbteilungsFaeden(name, michId, 0);
-  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt })} anker="ma-tab-chat-badge" />;
+  const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest();
+  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt, rest })} anker="ma-tab-chat-badge" />;
 }
 
 export function PlanPastille({ data, name, ausser = null, freigegeben = null }) {

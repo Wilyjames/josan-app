@@ -7,10 +7,10 @@ import { gleicherName } from "../../lib/format.js";
 import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
  export function abZeit(u) { const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim()); return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : ""; }  /** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul. *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
 /** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
-export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [] } = {}) {
+export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [], rest = 0 } = {}) {
   const s = Object.values(schichten || {}).reduce((a, v) => a + (Number(v) || 0), 0);
   const ab = (abteilungen || []).reduce((a, f) => a + (Number(f && f.ungelesen) || 0), 0);
-  return (Number(dispo) || 0) + s + ab;
+  return (Number(dispo) || 0) + s + ab + Math.max(0, Number(rest) || 0);   // nuit 1121 : rest = Alle Mitarbeiter, Gruppen, Sakra-Kanal, Brett (teamRest.js ; 0 sous AUS)
 }
 
 
