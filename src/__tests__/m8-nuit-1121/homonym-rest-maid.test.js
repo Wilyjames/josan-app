@@ -27,15 +27,15 @@ const NAME = "Max Probe";
 const HEUTE = new Date("2026-09-30T05:00:00.000Z");   // mercredi, jour 2 de la semaine
 const lies = (p) => { try { return fs.readFileSync(path.resolve(process.cwd(), p), "utf8"); } catch { return ""; } };
 const leer = () => Array.from({ length: 7 }, () => ({}));
-/** Kasten 0 : « Baustelle Nord », m1 en SA. Kasten 1 : « Baustelle Süd », m2 en Sakra. Kasten 2 : « Baustelle Ost »,
+/** Kasten 0 : « Baustelle Nord », m1 en Sicherungsposten (100 SI). Kasten 1 : « Baustelle Süd », m2 en Sakra (150 SA). Kasten 2 : « Baustelle Ost »,
  *  une case au maId de m1 mais sous un AUTRE nom (fiche renommée) — elle est à m1. */
 function welt() {
   const kasten = (titel, pd) => { const t = leer(); t[2] = { uhrzeit: "07:00-16:00", kunde: "Kunde Erfunden" };
     const ti = ["", "", titel, "", "", "", ""]; return { titles: ti, days: t, pers: [{ perDay: Array.from({ length: 7 }, (_, d) => (d === 2 ? pd : {})) }] }; };
   return { weeks: [{ tag: "28.09-04.10.26", monday: new Date("2026-09-28T00:00:00.000Z").toISOString(),
-    blocks: [kasten("Baustelle Nord", { gemeldet: NAME, maId: "m1", funktion: "150 SA" }),
-      kasten("Baustelle Süd", { gemeldet: NAME, maId: "m2", funktion: "Sakra" }),
-      kasten("Baustelle Ost", { gemeldet: "Max Probe-Neu", maId: "m1", funktion: "150 SA" })] }],
+    blocks: [kasten("Baustelle Nord", { gemeldet: NAME, maId: "m1", funktion: "100 SI" }),
+      kasten("Baustelle Süd", { gemeldet: NAME, maId: "m2", funktion: "150 SA" }),
+      kasten("Baustelle Ost", { gemeldet: "Max Probe-Neu", maId: "m1", funktion: "100 SI" })] }],
     stammdaten: { mitarbeiter: [{ id: "m1", name: NAME }, { id: "m2", name: NAME }] } };
 }
 const P1 = { name: NAME, maId: "m1", drole: "mitarbeiter" };
