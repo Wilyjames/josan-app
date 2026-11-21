@@ -4385,3 +4385,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:22Z · **cmp PROD v8e2 (version 27a65a6f, posée à 18:20:39Z) : IDENTIQUE.** index.html (josan-cockpit.de et www) et les 139 assets servis par la prod sont égaux octet pour octet à builds/v8e2-adf5. **Prod = adf5082f8f + 1048 3331e37e47d6.** Retour arrière : redeploy de 55bb533b71. +5 à 18:25Z, puis M3 (b)+(c), puis le R9 n°184.
 
 - 18:23Z · **Étage n°148 sur v8f4 6f50b4482b : CONFORME.** 189 fichiers, 2196 ✓, 2 rouges seulement : banc-spielen (n°188 E) et szenario.28 6.2 (n°199), déjà attribués, rien de nouveau. Il reste dans v8f4 : les correctifs de n°188 E et n°199, puis le LAUF-4 final et la suite complète.
+
+- 18:31Z · **+5 v8e2 VERT** (18:25:53Z ; 0 × 42501 ; carte 1048 3331e37e47d6 relue). **Pose v8e2 CLOSE côté CTRL.** Prod = adf5082f8f + 1048 3331e37e47d6. M3 (b)+(c) à suivre.
+- 18:31Z · **n°199 borne nommée 1ba623624d (étage b0e523d5f0) : CONFORME.**
+  - Diff contre 7a34d4b340 = exactement `const SOLDE_MERKER_MAX = 200;` (avec un commentaire) et `liste.slice(-SOLDE_MERKER_MAX)`, 1 fichier 2+/2−. C'est la condition de M3 (fkwk), elle est remplie.
+  - Étage PUR, = correctif ; n°256 et lese-reprise non ancêtres ; 0 trailer.
+  - szenario.28 et les bancs gehalten/solde : 95 fichiers, 1081/1081. Le témoin 6.2 n'est pas touché.
+  - Dans v8f4, il ne reste que n°188 E. R9 n°184 en cours (seul R9).
