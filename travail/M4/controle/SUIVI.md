@@ -4212,3 +4212,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Migrations 000100 puis 051500 : md5 avant/après contrôlés, voir plus haut.
   - Build attendu : index-DPFJorSc.js. Le cmp des assets se fait après S3 et après P3.
   - Accord direct du propriétaire requis pour P1 et P2 (M6).
+
+- 17:04Z · **CONF2-2 n°138 aada5936fc (bestaetigung:zellname_fiche_1121) : CODE CONFORME, mais 1 VRAI ROUGE de banc d'ancre → À REPRENDRE (banc seul).**
+  - Lot propre = 71e6..aada : zellnameFiche.js neuf, logic.js (1 ligne), woche.js (1 ligne), repository.js (2 écritures), echtzeitKarte (1 ligne), 2 bancs, fiche.
+  - Clé AUS : ficheSchluessel et ficheNameVon rendent null, d'où la clé d'hier. zellEintrag rend conf2[`${tag}_${namensSchluessel(nom)}`] = conf2[wKey(…)] (vérifié l.57), et woche.js prend l'expression d'hier. Aucun droit serveur, aucune entrée déplacée.
+  - **Bancs d'ancre (règle CTRL)** : 277 fichiers (gate-sweep, conf2-2, bestaetigung, woche, echtzeit, t36) → 275 verts, 1 sauté.
+  - **ROUGE** : einsatzsteuerung/agenten-r08-wochenkopie-und-kasten « SAIN — la Bestätigung est indexée par la PERSONNE » (l.250) exige la ligne « const wk = conf2 && conf2[wKey(week.tag, e.name)] » de logic.js, que n°138 remplace par zellEintrag(…). Il est vert sur 71e6 et rouge sur aada.
+  - L'invariant tient toujours : zellEintrag lit par nom de cellule et maId, jamais par position. Remède = banc seul, avec un parent aada : l'ancre accepte « zellEintrag(conf2, week.tag, e.name, e.maId) », et le banc ajoute la preuve que zellEintrag ne lit que par nom et maId.
+  - Paie / Bestätigung : allumage G3 (OUI M3 sur la carte, cmp-paie, R9).
