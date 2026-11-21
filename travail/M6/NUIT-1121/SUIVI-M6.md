@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 18:58 (Berlin). 428 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 18:59 (Berlin). 428 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -225,7 +225,7 @@ Mis à jour : 21/11 18:58 (Berlin). 428 sujets. Page : https://claude.ai/artifac
 | 233 | [constat] la Kollision de la 2e réponse ne sort que si la session n'a rien écrit en ligne sur state:conf2 (cmhw 6, ukqc) | — | RENDU F3 : m8/nuit-memversion-garee-1121 @b2988e615d → revue CTRL, train |
 | 234 | [constat] la cloche du Mitarbeiter (App.jsx:19882-19890) n'écrit aucune ligne de chat, même en ligne (ukqc) | — | OUI M3 17:45Z (G2, pas de paie) ; étage 5d9c35ce5f CONFORME CTRL. Allumage G2 + R9 d'affichage après la pose v8f. |
 | 235 | [constat] planTor « an » avec clé déplacée : non couvert par les bancs n°96/n°97 (w7jc, v1ev) | — | RENDU F3 : m8/nuit-conf2-schichtkey-1121 @ddb5f095ac → revue CTRL, train |
-| 237 | [constat] DURCH-1 : Zeiterfassung (zeitbefund/repository.js l.663) et istSchritte n'envoient pas d'empreinte (6qtd) | — | POSÉE EN PROD 17:53:21Z (GO CTRL, sans R9 : garde) : base relue 1045 f8f6546dc566 → 1046 363223c41c37 = carte CTRL ; staging 17:53:10Z. TSV carte-prod-1753Z. +5 à 17:58Z. |
+| 237 | [constat] DURCH-1 : Zeiterfassung (zeitbefund/repository.js l.663) et istSchritte n'envoient pas d'empreinte (6qtd) | — | POSÉE EN PROD 17:53:21Z (1046 363223c41c37 = carte CTRL) ; +5 17:58:53Z VERT (0 erreur après pose, carte inchangée). TSV carte-prod-1753Z. |
 | 238 | [constat] lohn/fuhrparkAbzug.js l.37-38 attend encore ses cloches (dx1p) | — | Suivante (après +5 n°237) : carte relue sur base réelle 1046 363223c41c37 → 1047 2dbd9af4561e, envoyée à CTRL (17:55Z). Sans R9 (voie A). |
 | 241 | [constat] n°194 qm-freigabe : limite « un retrait double un envoi lent » à vérifier (remède 60 s posé pour fg et n°91 seulement) (xi7s C) | — | RENDU F3 : m8/nuit-qm-freigabe-sperre-1121 @c0b9c5d51b → revue CTRL, train |
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | REJOUÉ F3 4kls : 4/12 → 12/12 ; relecture M3 ; revue CTRL ; train |
