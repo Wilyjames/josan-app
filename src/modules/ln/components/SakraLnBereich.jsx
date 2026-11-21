@@ -26,7 +26,7 @@ import { frage } from "../../../lib/frage.js";
 // S88 — un dépôt de Leistungsnachweis en cours interdit la bascule de build.
 import { eingabeBeginnt } from "../../pwa/neue-version.js";
 import { LN_STATUS_META, sakraZeitraum, LN_EINHEIT_REGEL } from "../logic.js";
-import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
+import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js"; import SakraLnSuivi from "./SakraLnSuivi.jsx"; import { lnSuiviV2An, suiviZeitraum } from "../sakraLnSuivi.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
 import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
@@ -253,7 +253,7 @@ export default function SakraLnBereich({ data, name, toast, onSync, onZurueck, n
           <div className="kf-gruppe-h fns"><b>⛔ {tt("Nicht möglich")}</b> · {nichtMoeglich.length} {tt(nichtMoeglich.length === 1 ? "Schicht" : "Schichten")}</div>
           {nichtMoeglich.map((n) => (
             <div key={n.key} className="kf-item grau" data-anker={"ln-sakra.nicht-moeglich." + n.grund}>
-              <div className="kf-item-h"><b>{n.baustelle || tt("Schicht")}</b> <span className="fns">{n.datum}{n.uhrzeit ? " · " + n.uhrzeit : ""}</span></div>
+              <div className="kf-item-h"><b>{n.baustelle || tt("Schicht")}</b> <span className="fns">{anzeigeTag(n.datum)}{n.uhrzeit ? " · " + n.uhrzeit : ""}</span></div>
               <div className="fns">{tt(n.text)}</div>
             </div>
           ))}

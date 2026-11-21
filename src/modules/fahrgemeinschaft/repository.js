@@ -15,7 +15,7 @@ import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen,
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 // VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
 // (`fuhrparkRechtFehler`) et Kraftstoff (`entscheidungsRechtFehler`).
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { schalterAn } from "../../data/backendFlag.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { schalterAn } from "../../data/backendFlag.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 // 04.09.2026, constructeur R6 — le verrou du mois clos (audit
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG, § « LE MOIS CLOS » : 1 domaine sur 26 le
 // consultait). Une Fahrgemeinschaft d'un mois PAYÉ ne se rejuge plus en
@@ -1368,7 +1368,7 @@ const _fahrgemeinschaften = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "mitfahrt_abgesagt",
       akteur, grund: clean(grund), ref: id, vorher: fg.status, nachher: "Problem",
       details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
-    invalidiereAlles(); await fgProblemRepository.melden({ fgId: id, typ: "passagier_offen", text: `${clean(name) || wer} (${fg.baustelle} ${fg.datum}): ${clean(grund)}` }, akteur); // EXT-02 (28.10.2026) : UNE GESTE, UN APPEL — la porte pose le cas (von = le MA, eigen name:von), la Dispo a UNE cloche (celle du cas), l'auteur aucune
+    invalidiereAlles(); await fgProblemRepository.melden({ fgId: id, typ: "passagier_offen", text: `${clean(name) || wer} (${fg.baustelle} ${textTag(fg.datum)}): ${clean(grund)}` }, akteur); // EXT-02 (28.10.2026) : UNE GESTE, UN APPEL — la porte pose le cas (von = le MA, eigen name:von), la Dispo a UNE cloche (celle du cas), l'auteur aucune
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Absage — Fahrgemeinschaft zu überarbeiten",
       `${clean(name) || wer} kann nicht mitfahren — ${clean(grund)}`, { ausser: { maId, name }, ohneDispo: true });
     return neu;

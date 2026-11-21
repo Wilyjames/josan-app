@@ -14,7 +14,7 @@ import { clean, euro, anzahlText } from "../../lib/format.js";
 // Q26 (02.09.2026, agents) — l'autorité du montant engagé vit dans `logic.js`
 // et elle tient le ZÉRO accordé ; ce fichier la LIT, il n'en écrit pas une
 // deuxième (doctrine : jamais deux autorités pour un même centime).
-import { betragDerAnfrage } from "./logic.js";
+import { betragDerAnfrage } from "./logic.js"; import { anzeigeTag } from "../../lib/dates.js";   // n°211
 import { berlinTag } from "../../lib/dates.js";   // BA-05 / K-04
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -200,7 +200,7 @@ export function gruppierbar(anfragen = [], { nach = "auto" } = {}) {
     .map((g) => ({ ...g, anzahl: g.anfragen.length,
       // Q26 : la somme du groupe est celle de l'argent ACCORDÉ (zéro compris).
       summe: R2(g.anfragen.reduce((s, a) => s + betragDerAnfrage(a), 0)),
-      text: `${wort[g.art]} ${g.schluessel || "—"} · ${g.datum}: ${g.anfragen.length} Anfragen` }))
+      text: `${wort[g.art]} ${g.schluessel || "—"} · ${anzeigeTag(g.datum)}: ${g.anfragen.length} Anfragen` }))
     .sort((a, b) => b.anzahl - a.anzahl);
 }
 
