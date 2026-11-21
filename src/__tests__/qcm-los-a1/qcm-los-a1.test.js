@@ -6,7 +6,7 @@
 //     (le rechneur reçoit aussi `periode` et `anker` ; LohnBereich passe `abschlussRechnerFuer(...)`) : les deux
 //     assertions de forme de la tête sont remplacées par la même exigence lue sur la forme de la prod ;
 //   · A7 : la PROD A TRANCHÉ À L'INVERSE (AUD-D16-G5-002) : le mois courant ne se ferme pas (« erst nach dem
-//     Monatsende möglich »), au geste comme au bouton. Le réécrire déferait une décision d'audit de la prod :
+//     Monatsende möglich »), au geste, au bouton, et au dépôt (`abschluss.laufender_monat_zu`, « an » en prod). Le réécrire déferait une décision d'audit de la prod :
 //     non repris, signalé à M3. Le banc tient ici la règle de la prod, à sa place.
 //   · A2, L2 : verts tels quels.
 // ============================================================
@@ -39,7 +39,8 @@ import * as LK from "../../modules/statistik/lohnkosten.js";
 import { befundRepository } from "../../modules/statistik/befunde.js";
 import { abschlussRepository } from "../../modules/abschluss/repository.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
-const KLEFS = { "statistik.befund_nach_abschluss": "an", "abschluss:lohnkosten_beim_abschluss": "an" };
+// R11 : les clés de la prod qui touchent ce banc, telles qu'à la carte de prod 0951Z (toutes « an »).
+const KLEFS = { "statistik.befund_nach_abschluss": "an", "abschluss:lohnkosten_beim_abschluss": "an", "abschluss.laufender_monat_zu": "an" };
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const lies = (p) => readFileSync(join(RACINE, p), "utf8");
@@ -77,12 +78,12 @@ describe("QCM A7 · laufenden Monat schließen: erlaubt, mit Warnung", () => {
     const src = lies("src/modules/abschluss/components/MonatsAbschluss.jsx");
     expect(src).toMatch(/if \(monatLaeuftNoch\(monat, heuteIso\(\)\)\) \{ toast && toast\(`\$\{tt\("Monat schließen"\)\} — \$\{tt\("erst nach dem Monatsende möglich"\)\}`/);
   });
-  it("Schließen des laufenden Monats bleibt erlaubt (kein Sperren)", async () => {
+  it("[prod abschluss.laufender_monat_zu] la porte du dépôt refuse aussi le mois courant (A7 non repris)", async () => {
     const d = new Date();
     const m = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     setVerlaufAkteur({ name: "Chefin", rolle: "Geschäftsführung", drole: "master" });
-    const rec = await abschlussRepository.schliessen({ monat: m, rolle: "master", akteur: "Geschäftsführung" });
-    expect(rec.status).toBe("geschlossen");
+    await expect(abschlussRepository.schliessen({ monat: m, rolle: "master", akteur: "Geschäftsführung" }))
+      .rejects.toThrow(/erst nach dem Monatsende möglich/);
   });
 });
 
