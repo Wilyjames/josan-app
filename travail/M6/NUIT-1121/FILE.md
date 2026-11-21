@@ -55,7 +55,7 @@
 | 50 | unterlage-angefordert-glocke | m8/nuit-unterlage-angefordert-glocke-1121 @853c71d0e5 (arbre 60fee09a712a ; sur n°29) | app (verwaltung), clé datencenter:unterlage_glocke_erledigt_1121 AUS | fusion avec a4b02be053 verte ; train N2 |
 | 51 | anforderungen-text | m8/nuit-anforderungen-text-1121 @aa3f44388f (arbre 0d98a43cc5f6) | app (texte 1 ligne) | sans clé ; train N2 |
 | 52 | antwort-glocke | m8/nuit-antwort-glocke-1121 @9076fd5829 (arbre bd59d3d80b14) | app (bestaetigung/repository.js 5+/5−, cloche seule) | sans clé ; PGlite OK ; SEUL après CONF2-1 |
-| 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN demandées |
+| 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN faites (9fpm) |
 | 54 | fz-qr-uebernahme-glocke | (à venir) | MIGRATION 20261121030000 + client | coder (a) ; SEUL ; pose après revue CTRL |
 | 55 | lnw-erinnern | m8/nuit-lnw-erinnern-1121 @2e45077f1d (arbre 18770bd61719 ; sur n°28) | app (ln, JSX 2+/2−), clé ln:erinnern_nur_offen_1121 AUS | LAUF 4 à 0 ; train N2 après n°28 |
 | 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @3a246836e6 (arbre 526f313046db) — « hoch→wichtig » à passer sous la clé | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS | PGlite OK ; train N2 après correction |
@@ -63,6 +63,7 @@
 | 58 | css-sombre-lnw-dokument | m8/nuit-css-sombre-lnw-dokument-1121 @ca29cf7f4f (arbre 3be8d71b8ee2) | styles.js 2+/2− + LnManagementView.jsx 1+/1− | LAUF 4 à 0 ; train styles.js (chaîne au train) |
 | 59 | css-d-glocke-schliessen (+ n°26) | m8/nuit-css-d-glocke-schliessen-1121 @90aaed4ec3 (arbre 132be30466b9 ; contient ca32891128) | styles.js l.2490, 2519 (+ 2482) | REMPLACE n°26 dans le train styles.js |
 | 60 | wochenplan-knopf | m8/nuit-wochenplan-knopf-1121 @120f20f988 (arbre a61bda1bbe68) | app (maDesign2/plan JSX), clé ma:wochenplan_knopf_ehrlich_1121 AUS | LAUF 4 à 0 ; aligner lecture de clé ; train N2 |
+| 61 | erinnern-glocke | m8/nuit-erinnern-glocke-1121 @68efd28e83 (arbre 371d0a1ffd53) | app (bestaetigung JSX 3+/3−), clé bestaetigung:erinnern_glocke_1121 AUS | LAUF 4 à 0 ; aligner clé + PGlite ; train N2 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
