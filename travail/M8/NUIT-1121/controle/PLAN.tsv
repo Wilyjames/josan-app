@@ -209,3 +209,6 @@ OUTIL cmp-paie v3 sans montants (lohn, CTRL legj + M3 njga)	m8/nuit-cmp-paie-out
 PILE v8b chaîne LAUF-4 + echtzeitKarte (F3) ; banc/modules en cours	m8/nuit-pile-v8b-chaine-1121 @54cf2e3ab4
 OUTIL cmp-paie code 3 sans donnée (lohn) ; v4 attendue (sans montants, carte par côté, stdin)	m8/nuit-cmp-paie-outil-1121 @84ef6f2c32
 LOT n°70 R70 Kasten flux (css-mobile, clé planung:kasten_fluss_1121 AUS)	m8/nuit-r70-kasten-fluss-1121 @0d918acb67
+PILE v8c m6/pile-v8c-1121 @cb8ad7cb82 (v8b + n°237)	m6/pile-v8c-1121
+PILE v8c chaîne LAUF-4 + echtzeitKarte (F3), kontrollen 2 passages ; banc LAUF-4 en cours	m8/nuit-pile-v8c-chaine-1121 @b6e2fc130d
+LOT n°148 refait sur v8c (ma, RENDU ~14:10Z)	e5ae68bcbc
