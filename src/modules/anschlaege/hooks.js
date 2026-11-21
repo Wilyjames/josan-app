@@ -14,7 +14,7 @@ import {
   offeneLeser, dispoGelesenAnzahl, istGueltig, lesungGueltig, maGelesenAnzahl,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { anschlagNotif } from "../notifications/ereignisse.js";
+import { anschlagNotif } from "../notifications/ereignisse.js"; import { glockeImHintergrund } from "./glockeHintergrund.js";   // NUIT 21.11 (n°87) : un geste n'attend pas sa cloche
 
 // ------------------------------------------------------------
 //  05.09.2026 — S62 · LA RELANCE PART À L'ADRESSE DU PORTEUR, PAS À UNE
@@ -166,7 +166,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
           const cible = anschlagZiel(payload, r);   // rev-anschlaege 1111 : rien d'écrit (`leer`) → aucune cloche (elle partait sans id, vers toute la maison)
           const adressen = r && r.anschlag ? anschlagEmpfaenger(cible, Q || {}) : [];
           if (adressen.length) {
-            await notificationsRepository.sendeAlle(adressen.map((an) => anschlagNotif(an, cible)));
+            glockeImHintergrund("[anschlaege] Benachrichtigung", () => notificationsRepository.sendeAlle(adressen.map((an) => anschlagNotif(an, cible))));
           }
         } catch (e) { console.warn("[anschlaege] Benachrichtigung", e); }
         await refetch();
@@ -190,7 +190,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
           schreibRechte: (L && L.schreibRechte) || null, clientRequestId });
         // B-1 : l'avis retiré ne laisse aucune de ses cloches, chez personne.
-        await glockenZurueckziehen(anschlagGlockenIds(id, alleAdressen(Q)));
+        const weg = anschlagGlockenIds(id, alleAdressen(Q)); glockeImHintergrund("[anschlaege] Glocken zurückziehen", () => glockenZurueckziehen(weg));
         await refetch();
       },
       alsGelesen: async (id) => {
@@ -202,7 +202,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         // vise un RÔLE (dispo:<drole>) que d'autres porteurs n'ont peut-être
         // pas signé ; elle reste.
         if (!(L && L.istDispo)) {
-          await glockenZurueckziehen(anschlagGlockenIds(id, ["ma:" + id2], GLOCKEN_ARTEN));   // AUDIT2-1113 A2-gestes-12 : « Anschlag geändert » tombe aussi à la re-signature
+          const weg = anschlagGlockenIds(id, ["ma:" + id2], GLOCKEN_ARTEN); glockeImHintergrund("[anschlaege] Glocken zurückziehen", () => glockenZurueckziehen(weg));   // AUDIT2-1113 A2-gestes-12 : « Anschlag geändert » tombe aussi à la re-signature
         }
         await refetch();
       },
@@ -225,19 +225,19 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         // perd ses cloches ; la cloche « geändert » ne part que vers qui le voit.
         const visiert = heuteVisiert(r && r.anschlag, Q);
         if (r && r.anschlag && r.anschlag.id) {
-          await glockenZurueckziehen(anschlagGlockenIds(r.anschlag.id,
-            alleAdressen(Q).filter((an) => !visiert.includes(an))));
+          const weg = anschlagGlockenIds(r.anschlag.id,
+            alleAdressen(Q).filter((an) => !visiert.includes(an))); glockeImHintergrund("[anschlaege] Glocken zurückziehen", () => glockenZurueckziehen(weg));
         }
         try {
           const adressen = visiert;
           if (adressen.length) {
-            await notificationsRepository.sendeAlle(adressen.map((an) => ({
+            glockeImHintergrund("[anschlaege] Änderungs-Benachrichtigung", () => notificationsRepository.sendeAlle(adressen.map((an) => ({
               ...geaendertNotif(an, r.anschlag),   // NUIT 21.11 : porte `seit` ; les quatre champs ci-dessous restent écrits ici (mêmes valeurs, lignes citées par numéro)
               id: "anschlag_geaendert:" + r.anschlag.id + ":" + an,
               prioritaet: "wichtig",
               titel: "Anschlag geändert",
               text: r.anschlag.titel || "",
-            })));
+            }))));
           }
         } catch (e) { console.warn("[anschlaege] Änderungs-Benachrichtigung", e); }
         await refetch();
