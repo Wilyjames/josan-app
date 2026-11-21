@@ -130,7 +130,7 @@ describe("lot n°72 · A — le toast (sans clé) : antwortFehlerMeldung, et son
     expect(WARTET_TEXT).toBe("Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist.");
   });
   it("toute autre erreur reste un toast d'erreur ; depuis le n°98 la Kollision non gardée et le refus 403 sont dits au travailleur, le refus du métier garde son texte", async () => {
-    const PLAN_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";
+    const PLAN_GEAENDERT = "Ihre Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";
     const { antwortFehlerMeldung } = await laden();
     const k = kollision();
     expect(antwortFehlerMeldung(k, WEEK, E2, "bestaetigt")).toEqual([PLAN_GEAENDERT, "err"]);                    // Kollision sans saisie gardée
@@ -140,7 +140,7 @@ describe("lot n°72 · A — le toast (sans clé) : antwortFehlerMeldung, et son
     expect(antwortFehlerMeldung(k, WEEK, E2, "bestaetigt")).toEqual([PLAN_GEAENDERT, "err"]);                    // garée : elle attend une décision, pas le réseau
     gehalten();
     const refus = new Error("Keine Berechtigung — fremder Eintrag wird nicht verändert");
-    expect(antwortFehlerMeldung(refus, WEEK, E2, "bestaetigt")).toEqual(["Keine Berechtigung — diese Schicht gehört nicht zu dir. Bitte die Einsatzplanung fragen.", "err"]);            // refus 403
+    expect(antwortFehlerMeldung(refus, WEEK, E2, "bestaetigt")).toEqual(["Keine Berechtigung — diese Schicht gehört nicht zu Ihnen. Bitte die Einsatzplanung fragen.", "err"]);            // refus 403
     expect(antwortFehlerMeldung(new Error("Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung."), WEEK, E2, "bestaetigt"))
       .toEqual(["Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.", "err"]);         // refus du métier
     expect(antwortFehlerMeldung(k, WEEK, E1, "abgelehnt")).toEqual([PLAN_GEAENDERT, "err"]);                     // une autre Schicht, un autre statut
