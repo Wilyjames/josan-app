@@ -126,9 +126,9 @@ async function spure(e) {
 }
 
 async function melde(n) {
-  try { await notificationsRepository.sende(n); }
+  try { imHintergrund(() => notificationsRepository.sende(n), "[qm-freigabe] notification"); }   // NUIT 21.11 (n°158) · règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le geste ET la file du magasin
   catch (e) { console.warn("[qm-freigabe] notification", e); }
-}
+} /* NUIT 21.11 (n°158) — LA FILE DES CLOCHES DE LA QM-FREIGABE : elles partent EN TÂCHE DE FOND, l'une après l'autre dans l'ordre où les gestes les ont demandées (comme avant, quand chaque geste les attendait), sans qu'aucun geste ne les attende. Une cloche MUETTE ne retient la suivante que QM_GLOCKE_FRIST_MS ; un refus est avalé (console.warn), comme avant. `_qmGlockenRuhe` : pour les bancs, rend la main quand la file est vide. */ export const QM_GLOCKE_FRIST_MS = 4000; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, QM_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _qmGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); }
 
 const nurObjekt = (roh) => (roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {});
 

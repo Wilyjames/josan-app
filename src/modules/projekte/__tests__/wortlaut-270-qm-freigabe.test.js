@@ -171,7 +171,7 @@ describe("③ la porte", () => {
 
   it("le Verlauf porte l'acte, et la cloche sonne chez l'autre profil, pas chez celui qui libère", async () => {
     sitzung("Gerda Beispiel", "chefin");
-    await erteilen();
+    await erteilen(); await QF._qmGlockenRuhe();
     const log = (await sGet("state:eventlog", [])).filter((e) => e.aktion === "qm_freigabe_erteilt");
     expect(log).toHaveLength(1);
     expect(log[0]).toMatchObject({ akteur: "Gerda Beispiel", ref: K.KONTROLLE_VORLAGE_ID });

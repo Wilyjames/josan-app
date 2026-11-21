@@ -60,7 +60,7 @@ describe("NUIT 21.11 · QM-Freigabe — un geste n'attend pas sa cloche", () => 
   });
 
   it("porte muette — freigabeZurueckziehen : la cloche ne répond jamais, le geste rend quand même", async () => {
-    await erteilen();
+    await erteilen(); await QF._qmGlockenRuhe?.();
     stumm();
     const r = await Promise.race([zurueck(), frist(1500)]);
     expect(await freigabe(), "la libération est retirée").toBeNull();
@@ -96,7 +96,7 @@ describe("NUIT 21.11 · QM-Freigabe — un geste n'attend pas sa cloche", () => 
   });
 
   it("porte qui lève — freigabeZurueckziehen : la cloche refuse, le geste rend, le retrait reste écrit", async () => {
-    await erteilen();
+    await erteilen(); await QF._qmGlockenRuhe?.();
     wirft();
     const r = await Promise.race([zurueck(), frist(1500)]);
     expect(r).not.toBe("FIGÉ");
