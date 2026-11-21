@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-11-21T03:41:30.787Z",
+  "erzeugtAm": "2026-11-21T04:52:40.689Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -39771,7 +39771,7 @@
     {"modul":"maB3","ecran":"TankBlattNotfall","datei":"src/modules/maB3/TankNachtraeglich.jsx","zeile":47,"profile":["mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#saveFile"]},
     {"modul":"maDesign2","fonction":"paletteVersen","datei":"src/modules/maDesign2/paletteVersen.js","zeile":85,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"maDesign2","ecran":"SchichtBlatt","datei":"src/modules/maDesign2/plan/Plan.jsx","zeile":723,"profile":["mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#dateiEntfernen","src/modules/maDesign2/plan/planGesten.js#lnEntfernen"]},
-    {"modul":"maDesign2","fonction":"lnEntfernen","datei":"src/modules/maDesign2/plan/planGesten.js","zeile":135,"profile":["mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#dateiEntfernen"]},
+    {"modul":"maDesign2","fonction":"lnEntfernen","datei":"src/modules/maDesign2/plan/planGesten.js","zeile":136,"profile":["mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#dateiEntfernen"]},
     {"modul":"maTeamB1","ecran":"TeamFil","datei":"src/modules/maTeamB1/TeamFil.jsx","zeile":104,"profile":["mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#saveFile"]},
     {"modul":"maTeamB1","ecran":"TeamMaB1Innen","datei":"src/modules/maTeamB1/TeamMaB1.jsx","zeile":91,"profile":["mitarbeiter"],"weg":"aufruf","via":["src/modules/notifications/push.js#inhaberLesen","src/modules/notifications/push.js#pushAbgleich","src/modules/notifications/push.js#getPushStatus","src/modules/maTeamB1/teamPush.js#useTeamPush"]},
     {"modul":"maTeamB1","fonction":"useTeamPush","datei":"src/modules/maTeamB1/teamPush.js","zeile":20,"profile":["mitarbeiter"],"weg":"aufruf","via":["src/modules/notifications/push.js#inhaberLesen","src/modules/notifications/push.js#pushAbgleich","src/modules/notifications/push.js#getPushStatus"]},
