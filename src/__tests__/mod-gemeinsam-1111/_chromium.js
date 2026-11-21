@@ -10,6 +10,11 @@ import path from "node:path";
 import process from "node:process";
 
 const PFAD = [process.env.CHROME_PATH].find((p) => p && existsSync(p));
+// n°186 (M6 ojns, M8 21.11) : horloge du navigateur par variable d'environnement — BANC_UHR=2027-01-15T12:00:00+01:00
+// fige Date/Date.now() de chaque page à cet instant (les minuteries tournent) ; sans la variable, l'heure réelle, comme avant.
+const UHR = process.env.BANC_UHR ? new Date(process.env.BANC_UHR) : null;
+if (UHR && Number.isNaN(UHR.getTime())) throw new Error(`BANC_UHR illisible : ${process.env.BANC_UHR}`);
+export const bancUhr = () => UHR;
 
 /** Assemble `quelle` (un module JS/JSX, chemins d'import depuis la racine du dépôt : "src/…") en un script autonome. */
 export async function buendeln(quelle) {
@@ -36,6 +41,7 @@ export async function chromiumOeffnen() {
     const browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const seite = async (skript, { breite = 1280, hoehe = 900, css = "", touch = false } = {}) => {
       const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, hasTouch: touch });
+      if (UHR) await ctx.clock.setFixedTime(UHR);
       await ctx.route(/^https?:\/\//, (r) => r.abort());
       const page = await ctx.newPage();
       const fehler = [];
