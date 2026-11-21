@@ -3810,3 +3810,18 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Conséquence : B4 hérite du rouge par v7r. Les étages 160/142/190 sont à refondre avec les remèdes ; puis e1 CTRL (pureté, étage = lot), et une suite complète sur la tête finale.
 - 12:07Z · **ÉCART CTRL n°160/n°142** : je les avais jugés CONFORMES à 10:49Z sur lecture du code, sans faire tourner gate-sweep, alors que les deux touchent fuhrpark/repository.js.
   - Nouvelle règle CTRL : tout lot qui touche un *Repository (data/repositories ou modules/*/repository.js) doit passer gate-sweep.test.js avant mon CONFORME.
+
+- 12:15Z · **n°238 7fbbb27314 (fuhrpark-abzug-melde, OUI M3 PAIE fny2) : CODE CONFORME pour la pose, avec 1 condition avant l'allumage.**
+  - Clé lohn:fuhrpark_abzug_glocke_1121, sur === true dans un try/catch.
+  - Clé AUS : mitGlocke et glockeDetails rendent l'objet tel quel, et glockeHinweis rend "".
+  - melde rend seulement un booléen ; les appels et les montants ne changent pas.
+  - echtzeitKarte : 1 ligne (domaine lohn).
+  - Banc : 5/14 rouges sur 2d08405bbd, vert sur la tête.
+  - 46 fichiers abzug/fuhrparkAbzug/gate-sweep/echtzeit : 351/351.
+  - CONDITION AVANT LA CLÉ : le texte de glockeHinweis (« Benachrichtigung nicht zugestellt — bitte selbst Bescheid geben ») est concaténé SANS tt(), alors que les toasts voisins passent par tt(). C'est le même défaut que n°97. Il faut passer par tt() et ajouter un banc avec un tt non identité. M3 relit ce texte.
+- 12:15Z · **n°189 dbce97cd41 (fuelreq-ecart-vorbehalt, OUI M3 fny2) : CODE CONFORME.**
+  - Clé kraftstoff:offline_vorbehalt_1121, sur === true dans un try/catch.
+  - Clé AUS : mitVorbehalt(text) rend text, donc les 5 textes de succès sont identiques à l'octet. La réserve passe par tt() et ne change aucune écriture.
+  - Banc : 14/28 rouges sur 37dc98cada, vert sur la tête.
+  - 341 fichiers fuelreq/kraftstoff/tank/gate-sweep/echtzeit : 2807/2807.
+  - Empilage : n°189 et n°190 touchent tous deux TankNachtraeglich.jsx. À la pile, il faudra un merge-tree pur et étage = lot ; sinon, rebase de l'un sur l'autre.
