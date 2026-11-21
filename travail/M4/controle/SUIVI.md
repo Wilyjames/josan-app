@@ -3428,3 +3428,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   (h) un lot retiré après bissection change la tête : la suite entière est rejouée sur la nouvelle tête du train (règle n°7) ;
   (i) les clés livrées par le train sont allumées dans la même séance, avec une carte CTRL par geste ;
   (j) paquet = build CTRL sur la tête du train.
+
+## 21.11 00:36Z · CMP POSE T45.5 3858760959 (00:29:01Z) — IDENTIQUE
+- Journal l.114-116 + M6 y4q0 : migration 191000 (md5 0a872d93c97d, git show) exécutée 00:27:37Z, vérifiée AVANT le registre (00:28:10Z, à son numéro, 1071 → 1072). Paquet prod index-Ccg612Db.js = build CTRL = staging 00:26:59Z. +5 00:34:07Z : carte 1019 dc9a961e06b7 INCHANGÉE, 0 × 403 neuf, err24 bruit, recompte 0/0/0. Aucun DELETE. Conditions r5iu 1-4 tenues. T45.5 CLOS.
+- Précision sur ma condition 1 (« rien d'autre ajouté ») : role_permissions +2 = geschaeftsfuehrung (migration) + administrator. CTRL a lu la source de la seconde ligne : le déclencheur trg_rechte_katalog_nachziehen (20261028030000_w4_rechte_einheit.sql, l.1275-1300) ajoute administrator à TOUT droit semé (« master/administrator hat immer alles », propriétaire 27.10). C'est attendu, pas une fuite. Le constat staging du 19.11 (« pas de trigger ») est donc expliqué. Ma condition aurait dû le prévoir.
+- Base des candidats : 3858760959.
+
+## 21.11 00:36Z · L3 m6/l3-waechter-uhr-1120 @fc7d8170ae (arbre 492e2a883e1c) — tranches 7-8 CTRL lancées
+- Demande M6 lz1a. fc7d8170ae = 0b61f2e240 (diff identique, migration md5 0c71687afa9e inchangée) fusionné sur 3858760959 + chaîne LAUF 4. 0 trailer. Journaux scratchpad/l3 (wt-r).
