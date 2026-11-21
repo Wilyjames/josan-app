@@ -6,7 +6,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
-import { feiertageJahr, feiertagHinzufuegen, feiertagEntfernen, feiertagJahrZuruecksetzen } from "../../../lib/feiertagListe.js";
+import { feiertageJahr, feiertagHinzufuegen, feiertagEntfernen, feiertagJahrZuruecksetzen } from "../../../lib/feiertagListe.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211 Lohn
 
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const deDatum = (iso) => `${WT[new Date(iso + "T00:00:00").getDay()]} ${iso.slice(8)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
@@ -26,7 +26,7 @@ export default function FeiertageListe({ sd, setStammdaten, darf = true, toast =
     return true;
   };
   const hinzu = () => {
-    if (anwenden(feiertagHinzufuegen(sd, datum, name), `${tt("Feiertag hinzugefügt")} · ${datum}`, "—", `${datum} ${name}`.trim())) { setDatum(""); setName(""); }
+    if (anwenden(feiertagHinzufuegen(sd, datum, name), `${tt("Feiertag hinzugefügt")} · ${anzeigeTag(datum)}`, "—", `${datum} ${name}`.trim())) { setDatum(""); setName(""); }
   };
   return (
     <section className="sec" data-testid="lohn-feiertage" data-anker="lohn-feiertage">
@@ -46,8 +46,8 @@ export default function FeiertageListe({ sd, setStammdaten, darf = true, toast =
             {tage.map((t) => (
               <li key={t.datum} data-testid={`lohn-feiertag-${t.datum}`} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", gap: 8 }}>
                 <span><span className="tnum" style={{ display: "inline-block", minWidth: 118 }}>{deDatum(t.datum)}</span> <b style={{ overflowWrap: "anywhere" }}>{t.name || tt("(ohne Namen)")}</b></span>
-                <button type="button" className="btn sm ghost" data-testid={`lohn-feiertag-weg-${t.datum}`} aria-label={`${tt("Entfernen")} ${t.datum}`}
-                  onClick={() => anwenden(feiertagEntfernen(sd, t.datum), `${tt("Feiertag entfernt")} · ${t.datum}`, `${t.datum} ${t.name}`.trim(), "—")}>{tt("Entfernen")}</button>
+                <button type="button" className="btn sm ghost" data-testid={`lohn-feiertag-weg-${t.datum}`} aria-label={`${tt("Entfernen")} ${anzeigeTag(t.datum)}`}
+                  onClick={() => anwenden(feiertagEntfernen(sd, t.datum), `${tt("Feiertag entfernt")} · ${anzeigeTag(t.datum)}`, `${t.datum} ${t.name}`.trim(), "—")}>{tt("Entfernen")}</button>
               </li>))}
           </ul>
           <div className="st-form" style={{ marginTop: 10 }}>

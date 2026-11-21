@@ -22,7 +22,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, WAHL_TEXT, ZIEL_STANDARD, azkEinstellungAm, azkStartpunkte } from "../azkEinstellungenRegel.js";
 import { azkEinstellungenRepository, einstellungPruefen } from "../azkEinstellungen.js";
 import { vertragsWochenstunden } from "../vertragsWochen.js";
-import { vertragMitVolumen } from "../../../lib/vertrag.js";
+import { vertragMitVolumen } from "../../../lib/vertrag.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211 Lohn
 
 const zahlDe = (x) => (x == null || x === "" ? "—" : String(x).replace(".", ","));
 const wertDe = (feld, w) => (w == null ? tt("Rückfall") : AZK_FELDER[feld] && AZK_FELDER[feld].art === "wahl" ? tt(WAHL_TEXT[w] || w) : zahlDe(w));
@@ -172,7 +172,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
             </tr></thead><tbody>
               {verlauf.map((e) => (
                 <tr key={e.id} style={e.zurueckgenommen ? { opacity: 0.6 } : undefined}>
-                  <td className="tnum">{e.ab}</td>
+                  <td className="tnum">{anzeigeTag(e.ab)}</td>
                   <td className="fns">{Object.entries(e.werte || {}).map(([f, w]) => `${tt((AZK_FELDER[f] || {}).label || f)}: ${wertDe(f, w)}`).join(" · ")}</td>
                   <td className="fns">{e.grund || "—"}</td><td>{e.akteur}</td><td className="tnum">{String(e.ts || "").slice(0, 10)}</td>
                   <td>{e.zurueckgenommen
