@@ -50,7 +50,7 @@ export async function istSchritteNachholen({ ort, wert, kanal, akteur, rolle } =
     const st = wochenStatus(week, d.conf, d.conf2).get(e.id);
     if (nurDs) out.bestaetigung = istNichtBestaetigt(st) || "schon"; else if (st && st.st !== "offen") out.bestaetigung = "schon";   // 18.11 : die Bestätigung bleibt beim Disponenten ; streng
     else if (!nurDs) {
-      await (await import("../bestaetigung/istzeitTor.js")).istzeitBestaetigungRepository.antwortDurchIstzeit({ tag: week.tag, name: e.name, monday: week.monday, schichtKey: sKey(e), status: "bestaetigt", grund: IST_SCHRITTE_GRUND,
+      await (await import("../bestaetigung/istzeitTor.js")).istzeitBestaetigungRepository.antwortDurchIstzeit({ tag: week.tag, gesehen: (await import("../bestaetigung/istzeitGesehen.js")).istzeitStandAus(d, { tag: week.tag, name: e.name, maId: e.maId || null, schichtKey: sKey(e) }), name: e.name, monday: week.monday, schichtKey: sKey(e), status: "bestaetigt", grund: IST_SCHRITTE_GRUND,
         quelle: "manuell", gesteTs: new Date().toISOString(), erfasstVon: clean(akteur), snap: schnappschuss(e, week.monday), alleSchichten: alleSchichtenVon(week, e.name),
         zuweisungId: e.zuweisungId || null, maId: e.maId || null, baustelle: e.baustelle, ziel: { weekTag: week.tag, bi: e.block, tag: e.tag } });
       out.bestaetigung = "gesetzt";

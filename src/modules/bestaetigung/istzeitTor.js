@@ -16,13 +16,13 @@ import { torWache } from "../../lib/torwache.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
 import { tt } from "../../i18n.js";
 import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
-import { CONF2_KEY, bestaetigungAntwortRoh } from "./repository.js";
+import { CONF2_KEY, bestaetigungAntwortRoh } from "./repository.js"; import { istzeitGesehenPruefen } from "./istzeitGesehen.js";   // n°237 (b) : ce que l'appelant a vu
 
 const _istzeitBestaetigungRepositoryRoh = {
   async antwortDurchIstzeit(args) {
     const a = { ...(args || {}), durchIstzeit: true, stellvertretend: true };
     if (!istSchrittBestaetigung(a, (verlaufAkteur() || {}).drole)) throw new Error(tt("Keine Berechtigung: nur die Istzeit der Lohnbuchhaltung bestätigt auf diesem Weg"));
-    return bestaetigungAntwortRoh(a);
+    return bestaetigungAntwortRoh(await istzeitGesehenPruefen(a));   // n°237 (b) (M8 nuit 21.11) : `gesehen` joint → relu dans la file de state:conf2 ; changé depuis : refus, rien d'écrit
   },
 };
 export const istzeitBestaetigungRepository = seriellesRepository(CONF2_KEY, _istzeitBestaetigungRepositoryRoh, {
