@@ -1,0 +1,11 @@
+      1 src/modules/fahrgemeinschaft/__tests__/agenten-axe-r14-a3-a5-a6-a7-leben-raender.test.js
+      1 src/modules/fahrgemeinschaft/__tests__/agenten-vt2609-absage-meldet-den-fahrer-2026-09-11.test.js
+      1 src/modules/fahrgemeinschaft/__tests__/audit-fg-01-fahrerwechsel-nach-fahrer-fehlt.test.js
+      1 src/modules/fahrgemeinschaft/__tests__/audit-fg-02-beenden-meldet-die-besatzung.test.js
+      2 src/modules/fahrgemeinschaft/__tests__/audit-fg-03-storno-meldet-die-uebrigen.test.js
+      3 src/modules/fahrgemeinschaft/__tests__/audit-fg-05-fahrer-fehlt-je-tag.test.js
+      1 src/modules/fahrgemeinschaft/__tests__/audit-fg-13-storno-glocke-geht-mit-dem-fall.test.js
+      4 src/modules/fahrgemeinschaft/__tests__/ext02-eine-geste-ein-schreiben.test.js
+      1 src/modules/fahrgemeinschaft/__tests__/k3-fg-ma-07b01-handweg-in-der-ma-karte.test.js
+      5 src/modules/fahrgemeinschaft/__tests__/konzept-repository.test.js
+      4 src/modules/fahrgemeinschaft/__tests__/lot-g-455-die-glocken-der-fahrgemeinschaft.test.js
