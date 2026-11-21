@@ -4401,3 +4401,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **n°188 D a7676db9de** : les cloches Handfahrt passent de handfahrten_ma (déjà « an » en prod) à la clé NEUVE AUS fahrgemeinschaft:handfahrten_glocken_1121. Correct : le comportement neuf ne s'allume pas avec la pose. handfahrtGlocken1121.js n'est pas en prod.
   - **n°149 rueck-maid 63703a7523d** (étages 45-46 @67acb33b60) : « Wer hat nicht bestätigt » groupé par maId sous ma:homonym_kein_namensrueckfall, qui vaut **"aus" en prod** (carte G3-114b). AUS = namensSchluessel et maByName mot pour mot.
   - Les bancs de ces lots font partie de la suite complète de v8f4, à venir.
+
+- 18:41Z · **v8f4 tête finale 635dd99dd0, 3 étages sur b0e523d5f0 : e1 CONFORME** (chacun PUR, = lot, merge-base c402e8e0cb, n°256 et lese-reprise non ancêtres, 0 trailer).
+  - **n°188 E nom 4c9b499aca** (82a1155e2e) : la propriété `zurueckziehen` devient `ruecknehmen` (repository.js l.51, warteschlange.js), remplacements seuls. Aucun autre appelant de rueckzugAbspielen.
+  - **n°17 390 px 068900a8bb** (dd7032eaa6) : classe monat-ist seulement si istH (non nul seulement sous monatIstAn), plus un @media ≤ 420px limité à .tbl.monat-ist. Clé AUS : markup et CSS de la prod. Le R9 d'affichage est à refaire avant l'allumage.
+  - **constat au_fehlt c6bb66e3e9** (635dd99dd0) : clé NEUVE abwesenheit:waechter_nicht_beim_lesen_1121 (schalterKarte === "an"). AUS : abwesenheitWaechterAktiv rend true, donc la sentinelle d'hier partout (prop `aktiv` existante, défaut true). App.jsx : 2 lignes remplacées ; drole et view sont à portée. **Étage ACCEPTÉ pour la pose.**
+    - Allumage : à trancher plus tard avec M3. Sous AN, les relances ne partent qu'à l'ouverture de l'écran des absences par un compte qui a le droit d'écrire. Il faut vérifier qu'elles partent toujours chaque jour. R9 requis.
+  - Bancs ciblés CTRL sur la tête lancés (banc-spielen, szenario.28, sentinelle, warteschlange, MonatView/r17, ancres App.jsx, gate-sweep). En parallèle, M6 fait tourner le LAUF-4 final, puis la suite complète.
