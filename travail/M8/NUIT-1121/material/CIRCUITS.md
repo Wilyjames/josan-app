@@ -64,3 +64,8 @@ PÉRIMÈTRE CLOS (relève 3) : aucun circuit « pas encore lu ». Restent ouvert
 | module | circuit | état |
 |---|---|---|
 | projekte (QM) | qmFreigabe : freigabeErteilen / freigabeZurueckziehen attendaient `await melde(…)` (prouvé : 4 rouges porte muette) | défaut → lot `m8/nuit-qm-freigabe-glocke-hintergrund-1121` @a512bca5d9, sans clé, file ordonnée borne 4 s |
+| unterkunft | repository.js : poses (`melde`, `meldeAlle`) et retraits (`zurueckziehen*`, `raeumeBettDoppelt`) attendus par le geste (prouvé : 9 rouges porte muette) | défaut → lot `m8/nuit-uk-glocke-hintergrund-1121` @29bb76fe23, sans clé, file ordonnée borne 4 s ; 16 bancs existants gagnent la ligne d'attente |
+| unterkunft | même motif hors du fichier du lot : aufenthaltEntfernen.js l.44/50, elPrime.js l.152, kautionSchluessel.js l.83 | non corrigé (hors périmètre du n°158, signalé dans le RENDU) |
+| statistik | befunde.js : les six portes attendaient `await melde(…)` (prouvé : 6 rouges porte muette) | défaut → lot `m8/nuit-stat-befunde-glocke-hintergrund-1121` @a25047cd2a, sans clé, file ordonnée borne 4 s ; aucun banc existant à adapter |
+
+PÉRIMÈTRE CLOS (relève 4) : les trois fichiers du n°158 attendaient vraiment leurs cloches ; trois lots rendus, indépendants (merge-tree 0 entre eux).
