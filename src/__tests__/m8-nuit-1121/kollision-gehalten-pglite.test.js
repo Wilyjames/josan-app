@@ -126,7 +126,7 @@ const retour = async (M) => { const aus = [];
 const SCHALTER = "bestaetigung:kollision_gehalten_1121";
 const WARTET = "Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist.";
 const KOLLISION = "Kollision (veraltet): state:conf2";
-const PLAN_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";   // n°98 : la Kollision NON gardée, dite au travailleur
+const PLAN_GEAENDERT = "Ihre Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";   // n°98 : la Kollision NON gardée, dite au travailleur
 const WEEK = { tag: TAG };
 const einsatz = (schichtKey) => ({ name: ANNA.name, maId: ANNA.maId, block: 0, tag: schichtKey === "b0:t2:p1" ? 2 : 3, pi: 1 });
 /** La porte réelle ; rend l'erreur levée (ou null). */
@@ -220,7 +220,7 @@ describe("lot n°72 — la 2e réponse hors ligne (Kollision veraltet) est gard�
       expect(!!(f && f.kollision)).toBe(false);
       expect(M.S.ausstehendeSchreibungen().filter((x) => x.key === "state:conf2").map((x) => x.grund)).toEqual(["verweigert"]);
       expect(K.antwortGehalten(f, WEEK, fremd, "bestaetigt")).toBe(false);
-      expect(K.antwortFehlerMeldung(f, WEEK, fremd, "bestaetigt")).toEqual(["Keine Berechtigung — diese Schicht gehört nicht zu dir. Bitte die Einsatzplanung fragen.", "err"]);   // n°98 : la clé de ligne ne va plus à l'écran du travailleur
+      expect(K.antwortFehlerMeldung(f, WEEK, fremd, "bestaetigt")).toEqual(["Keine Berechtigung — diese Schicht gehört nicht zu Ihnen. Bitte die Einsatzplanung fragen.", "err"]);   // n°98 : la clé de ligne ne va plus à l'écran du travailleur
       // même en lui prêtant le drapeau d'une Kollision : la saisie en file est « verweigert », pas « kollision »
       const k = Object.assign(new Error(KOLLISION), { kollision: true });
       expect(K.antwortGehalten(k, WEEK, fremd, "bestaetigt")).toBe(false);

@@ -46,8 +46,8 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SCHALTER = "bestaetigung:kollision_gehalten_1121";
 const WARTET = "Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist.";
-const PLAN_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";   // n°98
-const FREMDE_SCHICHT = "Keine Berechtigung — diese Schicht gehört nicht zu dir. Bitte die Einsatzplanung fragen.";
+const PLAN_GEAENDERT = "Ihre Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";   // n°98
+const FREMDE_SCHICHT = "Keine Berechtigung — diese Schicht gehört nicht zu Ihnen. Bitte die Einsatzplanung fragen.";
 const WEEK = { tag: "07.12-13.12.26", monday: "2026-12-07", blocks: [] };
 const NAME = "Erika Muster";
 const E1 = { id: "b0:t2:p1", block: 0, tag: 2, pi: 1, name: NAME, baustelle: "ERFUNDEN-NORD", von: "07:00", bis: "15:00" };

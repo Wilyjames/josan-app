@@ -54,12 +54,12 @@ export function antwortGehalten(err, week, e, status) {
 }
 
 // n°98 (21.11, voie 2) — LES TEXTES DE LA PORTE, DITS AU TRAVAILLEUR. Aux points d'appel du travailleur seulement
-// (carte du plan, « Ganze Woche bestätigen », cloche) : tutoiement, aucune clé technique, une consigne utile.
+// (carte du plan, « Ganze Woche bestätigen », cloche) : vouvoiement (n°256), aucune clé technique, une consigne utile.
 // lib/fehlerKlartext.js (règles communes au bureau) n'est pas touché. Toute autre erreur garde son texte.
-export const ANTWORT_PLAN_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";
-export const ANTWORT_EINTRAG_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil dein Eintrag gerade von jemand anderem geändert wurde — bitte neu ansehen.";
-export const ANTWORT_FREMDE_SCHICHT = "Keine Berechtigung — diese Schicht gehört nicht zu dir. Bitte die Einsatzplanung fragen.";
-export const ANTWORT_NICHT_GESPEICHERT = "Deine Antwort wurde nicht gespeichert — bitte neu ansehen und noch einmal antworten.";
+export const ANTWORT_PLAN_GEAENDERT = "Ihre Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";
+export const ANTWORT_EINTRAG_GEAENDERT = "Ihre Antwort wurde nicht übernommen, weil Ihr Eintrag gerade von jemand anderem geändert wurde — bitte neu ansehen.";
+export const ANTWORT_FREMDE_SCHICHT = "Keine Berechtigung — diese Schicht gehört nicht zu Ihnen. Bitte die Einsatzplanung fragen.";
+export const ANTWORT_NICHT_GESPEICHERT = "Ihre Antwort wurde nicht gespeichert — bitte neu ansehen und noch einmal antworten.";
 /** Le texte d'une erreur de la porte de la réponse, pour le travailleur. */
 export function antwortFehlerText(err) {
   const t = String((err && err.message) || "");
