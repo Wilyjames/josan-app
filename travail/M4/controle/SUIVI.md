@@ -4309,3 +4309,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - staging avant prod ; md5 avant/après ; relecture des 2 branches ;
     - **numéro 030000 antérieur à 000100 et 051500 déjà posées** : vérifier que l'outil et le registre l'acceptent, sinon renuméroter par un commit sur le lot ;
     - un +5 après chaque geste.
+
+- 17:54Z · v8f4 f5bb87ddbc, 2 étages de plus : structure CONFORME (PURS, étage = lot, n°256 et lese-reprise non ancêtres, 0 trailer).
+  - **n°229a ersatzkette-course 9ba5934053** : clé ketten:spaete_lesung_verworfen_1121 ; ErsatzKetteHost.jsx (12 lignes) + spaeteLesung.js. Banc navigateur (registre de hooks).
+  - **n°199+200+278 gehalten-woche-glocke 7a34d4b340** : notifications/repository.js (+49, solde « bitte bestätigen » rejoué hors ligne sous bestaetigung:gehalten_glocke_erledigt_1121 ; clé AUS : rien n'est retenu) et bestaetigung/repository.js (3 .catch qui REJETTENT l'erreur : flux d'erreur inchangé sous AUS, vérifié).
+  - Lecteurs et appelants (glockenNachholen, gehaltene*, wocheBestaetigen, ErsatzKetteHost…) + gate-sweep en cours sur la tête.
