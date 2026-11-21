@@ -70,7 +70,7 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   belegNorm, letzteAbrechnung } from "./abrechnung.js";
 import { istSchritteNachholen } from "./istSchritte.js"; import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 import { zf06An, zf06Nachpruefen, spiegelKeyTeile } from "./zf06Spiegel.js";   // T44 P1 P56 (ZF-06) : une case sans ligne miroir se voit — cle zeitbefund:zf06_restrisiken, AUS
-import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
+import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js"; import { qualifiziertGlockeAus } from "./qualifiziertGlocke.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -410,7 +410,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
-    invalidiere();
+    invalidiere(); if (st !== "abwesend") qualifiziertGlockeAus(notificationsRepository, id, vorher, k);   // nuit 21.11 : le Sakra corrige — la cloche de l'absence tombe (clé AUS, tâche de fond)
     return { id, status: st, grund: behaltenerGrund || null, quelle };
   },
 
@@ -449,7 +449,7 @@ const _roh = {
       // decision et passe.
       const vSt = (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen";
       const vG = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
-      if (vSt === st && vG === g) return { id, status: st, grund: g || null, schon: true }; if (erwartet != null && vSt !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
+      if (vSt === st && vG === g) { qualifiziertGlockeAus(notificationsRepository, id, vorher, k); return { id, status: st, grund: g || null, schon: true }; } if (erwartet != null && vSt !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
     }
@@ -465,7 +465,7 @@ const _roh = {
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: { kanal } });
-    invalidiere();
+    invalidiere(); qualifiziertGlockeAus(notificationsRepository, id, vorher, k);   // nuit 21.11 : la cloche « bitte qualifizieren » suit le fait (clé AUS, tâche de fond)
     return { id, status: st, grund: g || null, quelle };
   },
 
