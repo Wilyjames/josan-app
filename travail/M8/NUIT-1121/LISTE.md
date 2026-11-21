@@ -25,6 +25,8 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | M8.projektierung | RENDU à M6 00:18Z (lot d'app) |
 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @946fa8cfe2 | M8.fuhrpark | RENDU à M6 00:24Z (client + migration 20261121000100 en fichier) |
 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | M8.material | RENDU à M6 00:24Z (lot d'app, jour UTC → Berlin) |
+| css-m-treffpunkt | m8/nuit-css-m-treffpunkt-1121 @c9d58db8eb | M8.css-mobile | RENDU à M6 00:28Z (CSS, 1 ligne) |
+| nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @5c52a5b983 | M8.projektierung | RENDU à M6 00:28Z (lot d'app ; complément hors ligne demandé) |
 | conf2-1 (hotfix, remède 2) | m8/nuit-conf2-1-1121 | M8.conf2 | lancé 00:21Z ; M6 le pose en premier |
 | vw17-lesefehler-inert | m8/nuit-vw17-lesefehler-inert-1121 | M8.personal | banc rouge ; correctif en attente de la décision de M6 |
 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 | M8.projektierung | demandé (App.jsx l. 20169) |
