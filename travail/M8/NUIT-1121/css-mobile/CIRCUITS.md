@@ -8,7 +8,7 @@ Le détail écran par écran est dans ECRANS.md (même dossier). Ici : module �
 | Wochenplan (Disposition) | état de base + « Baustellen ▾ » | défaut → lot css-m-plan-inhalt (RENDU) ; états bouton par bouton : pas encore lu |
 | Bestätigungen, Anträge (Disposition) | bouton par bouton | vérifié sain |
 | Kraftstoff (Disposition) | bouton par bouton | mise en page saine ; contrastes sombres → lot css-sombre-kraftstoff (RENDU) |
-| Leistungsnachweise | bouton par bouton (60/92) | mise en page saine ; sombre (Sakra-Qualität, document ouvert) → lot css-sombre-lnw-dokument (en cours) |
+| Leistungsnachweise | bouton par bouton (60/92) | mise en page saine ; sombre (Sakra-Qualität, document ouvert) → lot css-sombre-lnw-dokument (RENDU) |
 | Material, Unterkunft, Fahrgemeinschaft, Postfach (Disposition) | bouton par bouton | pas encore lu (parcourus, non dépouillés) |
 | Fuhrpark, Projekte, Durchführung, Abwesenheiten, Aufgaben (Disposition) | bouton par bouton | pas encore lu (état de base sain) |
 | Autres profils (Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Lohnbuchhaltung, Verwaltung, LN-Management, Statistiker) | état de base, clair | vérifié sain |

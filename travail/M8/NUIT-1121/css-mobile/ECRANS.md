@@ -17,7 +17,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 | 67 vues de la Disposition (état de base) | Administrator | vu | vu | aucun défilement horizontal, aucun hors cadre, aucune cible < 44 px hors tableau |
 | Bestätigungen (21 états) | Administrator | vu | vu | vérifié sain |
 | Kraftstoff (29 états) | Administrator | vu | vu | mise en page saine ; contrastes en SOMBRE → lot css-sombre-kraftstoff (RENDU, relève 2) |
-| Leistungsnachweise (60 états sur 92) | Administrator | vu | vu | mise en page saine ; contrastes en SOMBRE non corrigés |
+| Leistungsnachweise (60 états sur 92) | Administrator | vu | vu | mise en page saine ; contrastes en SOMBRE → lot css-sombre-lnw-dokument (RENDU, relève 2) |
 | Anträge (28 états) | Administrator | vu | vu | vérifié sain |
 | Wochenplan (état de base + « Baustellen ▾ ») | Administrator | vu | vu | défaut → lot css-m-plan-inhalt (RENDU) |
 | Profil du Mitarbeiter (menu du profil, 51 boutons) | Mitarbeiter | vu | vu | défaut → lot css-m-nachweis (RENDU) ; le reste sain |
@@ -35,6 +35,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 6. css-m-plan-inhalt — Wochenplan : liste « Baustellen ▾ » 145 px hors écran.
 7. css-m-antrag-zeile — Meine Anträge : texte d'une demande écrasé à une colonne.
 8. css-sombre-kraftstoff (relève 2) — Kraftstoff, sombre : cinq encres 2,4–3,1:1 → ≥ 6,9:1 (styles.js l. 2744, 2746, 2789, 2827, 3049).
+9. css-sombre-lnw-dokument (relève 2) — LNW › Sakra-Qualität (Ablehnquote, encre en ligne dans LnManagementView.jsx l. 1430) et document ouvert (styles.js l. 8792, 8833), sombre : 1,9–2,8:1 → ≥ 6,5:1. Vu, non corrigé : .dka-leer (styles.js l. 8797, même gris #5F6672, pas à l'écran dans le monde de démonstration).
 
 ## À faire (relève)
 - Lots « sombre » demandés par F3 (message …xbop) : m8/nuit-css-sombre-kraftstoff-1121 (styles.js l. 2744, 2746, 2789, 2827, 3049) puis m8/nuit-css-sombre-lnw-dokument-1121 ; PAS commencés, aucune ligne annoncée.
