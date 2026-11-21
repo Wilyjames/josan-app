@@ -5,8 +5,8 @@ Mis à jour : 21/11 11:22 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | état | nombre |
 |---|---|
 | En prod | 116 |
-| Décidé · lot à faire | 65 |
-| Rendu · prochain train | 8 |
+| Décidé · lot à faire | 64 |
+| Rendu · prochain train | 9 |
 | Trains en tests (HN6+7 · pile des seuls) | 10 |
 | Train styles.js | 1 |
 | Train des bancs | 7 |
@@ -139,7 +139,7 @@ Mis à jour : 21/11 11:22 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (65)
+## Décidé · lot à faire (64)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -164,7 +164,6 @@ Mis à jour : 21/11 11:22 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez ma (sur tête CONF2-1b d7fd95c631) |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | CONSTAT ASM btss 10:15Z : VIVANT — relance Unbestätigte groupée par nom (rueck.js:63-66), Mitteilung au 1er homonyme (UnbestaetigtBoard.jsx:302-309, lohn.js:1099 maByName), idem telOf l.198 / maIdOf l.200 → LOT sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:maId → F3 |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | CONSTAT ASM sq2u : VIVANT — pastille Plan (A) sans maId (App.jsx:19915, TabBadges.jsx:52-53) ; (B) semaine courante seule (TabBadges.jsx:48-51), N+1 publiée ne s'allume pas → LOT sous mae-client (A) et clé AUS neuve (B) → F3 |
-| 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez personal |
 | 153 | [constat] PSA (verwaltung/repository.js) : 11 cloches priorité « normal » hors vocabulaire, 12 cloches attendues par le geste ; idem QM (nachfassen.js, nichtkonformitaeten.js) (zjb0) | — | CONSTAT suite-D : écart de vocabulaire « normal » (11 PSA + 3 QM), effet visible NUL (peint p-info) ; « 12 cloches » non trouvé → M6 TRANCHE (a) : « normal » → « info » aux 14 sites + banc d'interdiction, sans clé → F3 (prio basse) |
 | 154 | [constat] QM : le Mitarbeiter qui signale un écart ne reçoit rien à la clôture (10a4) | — | CONSTAT suite-D : VIVANT, fonction absente — schliessen (nichtkonformitaeten.js:1013) ne sonne pas le signaleur ; pas de maId sur la fiche → LOT erfasstMaId à la saisie + cloche nk-abschluss-ma:<id> neutre, clé AUS audit:nk_abschluss_ma ; fiches anciennes non couvertes → F3 |
 | 155 | [constat] Einsatz-Freigabe reprise : l ancienne cloche « genehmigt » reste à côté de « wird erneut geprüft » (personal/CIRCUITS) | — | CONSTAT ASM t0v0 : VIVANT et symétrique — einsatzFreigabeZurueckziehen (verwaltung/repository.js:2396-2446) ne retire jamais einsatzfreigabe-ma:<antragId> (l.2361) → LOT retrait sous clé AUS neuve → F3 |
@@ -209,13 +208,14 @@ Mis à jour : 21/11 11:22 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (8)
+## Rendu · prochain train (9)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 104 | check-in corrigé à quatre yeux (team_checkin_korrigieren) : aucune cloche au travailleur (v4ef C) | m8/nuit-checkin-korrektur-glocke-1121 @47c5f81b95 | RENDU (M8.lohn hcqr+5b6v ; texte figé M3 egv8) ; clé zeit:checkin_korrektur_glocke_1121 AUS ; train suivant |
 | 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | RENDU F3 : m8/nuit-homonym-rest-1121 @a6a43ffa3a (Smart « Deine Lage » + Sakra-Mappe par maId, clé ma:homonym_rest_maid_1121 AUS) → revue CTRL puis train des seuls |
 | 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | RENDU F3 : m8/nuit-ist-abweichung-glocke-1121 @40f4d2765c (cloche Abweichung Ist/Soll retirée quand l'Ist est validé/effacé, clé zeitbefund:ist_abweichung_glocke_1121 AUS) ; TEMPS → OUI M3 sur la tête ; revue CTRL |
+| 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | RENDU F3 : m8/nuit-antrag-zurueckziehen-1121 @340ea42cd5 (« ↩ Antrag zurückziehen » dans Team › Gesendet, clé team:gesendet_zurueckziehen_1121 AUS, aucun droit nouveau) → revue CTRL, train des seuls |
 | 180 | [question] Koordination « LN abgelehnt » reste ouverte après l acceptation : se fermer seule ? (rlgc) | m8/nuit-ln-abgelehnt-schliesst-1121 @a0326a2b3f | RENDU, dans HN6 ; allumage : HN6+7 en prod → R9 staging → carte CTRL → OUI M3 (CTRL 09:05Z) |
 | 183 | [question] cloche du Befund vise view « defizit » que le porteur par défaut (verwaltung) ne peut pas ouvrir : droit ou cible ? (projektierung/CIRCUITS) | m8/nuit-befund-glocke-ziel-1121 @1d146ed0ce | RENDU, dans HN6 ; tête 1d146ed0ce (complément banc seul F3, kiu5) |
 | 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | RENDU F3 : m8/nuit-ist-durchfuehrung-schreiben-1121 @17a0fb4c35 (3 défauts R9 sous lohn:ist_durchfuehrung_schreiben_1118 AUS, repris à l'identique de e0e5a5cf2b) ; TEMPS → OUI M3 sur la tête ; revue CTRL ; train des seuls |
