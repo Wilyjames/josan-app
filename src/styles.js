@@ -2841,7 +2841,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
    redondante : elle part. Celle qui porte !important RESTE, elle traite une
    autre cause, documentee (K-1946 : une encre claire posee en ligne).
    Preuve : src/__tests__/lauf4/harmonie-sombre-statut.test.js */
-.kf-chip.orange{background:var(--st-warn-fl);color:var(--st-warn)}
+.kf-chip.orange{background:var(--st-warn-fl);color:var(--st-warn)}@media(hover:none){.kf-saldozeile>.kf-chip.orange[title]::after{content:" — " attr(title);text-transform:none;letter-spacing:0}}   /* n°161 (21.11) : au doigt, la puce montre son title */
 .kf-chip.gruen{background:var(--st-ok-fl);color:var(--st-ok)}
 .kf-chip.rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .kf-tuev-weg{color:${C.red}}
