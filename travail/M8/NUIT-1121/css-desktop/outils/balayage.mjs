@@ -12,6 +12,7 @@ const BASIS = arg("basis", "http://127.0.0.1:5195");
 const PROFIL = arg("profil", "Administrator");
 const NUR = (arg("nur", "") || "").split(",").filter(Boolean);
 const TABS = Number(arg("tabs", 1));
+const AB = arg("ab", "");
 const JSON_AUS = arg("json", "");
 const W = Number(arg("w", 1280)), H = Number(arg("h", 800));
 if (!/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(BASIS)) { console.error("local seulement"); process.exit(2); }
@@ -134,8 +135,19 @@ async function lauf() {
     };
     for (const v of views) {
       if (NUR.length && !NUR.includes(v)) continue;
+      if (AB && views.indexOf(v) < views.indexOf(AB)) continue;
       const ok = await page.evaluate((v) => { const b = document.querySelector(`[data-anker='menue-eintrag-${v}']`); if (!b) return false; b.click(); return true; }, v);
-      if (!ok) { console.log("  (absent) " + v); continue; }
+      if (!ok) {
+        // l'app a été quittée (un bouton a mené ailleurs) : on la rouvre et on réessaie une fois
+        await page.goto(`${BASIS}/?dev=dispo`, { waitUntil: "domcontentloaded" }).catch(() => {});
+        const b = page.getByRole("button").filter({ hasText: new RegExp("^" + PROFIL) }).first();
+        if (await b.waitFor({ state: "visible", timeout: 30000 }).then(() => true, () => false)) await b.click();
+        await page.waitForSelector("[data-anker^='menue-eintrag-']", { timeout: 60000, state: "attached" }).catch(() => {}); await page.waitForTimeout(2500);
+        await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" }).catch(() => {});
+        const ok2 = await page.evaluate((v) => { const b = document.querySelector(`[data-anker='menue-eintrag-${v}']`); if (!b) return false; b.click(); return true; }, v).catch(() => false);
+        if (!ok2) { console.log("  (absent) " + v); continue; }
+        console.log("  (app rouverte avant " + v + ")");
+      }
       await page.waitForTimeout(1600);
       await page.evaluate(() => window.scrollTo(0, 0));
       await miss(v);

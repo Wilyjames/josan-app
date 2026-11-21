@@ -14,7 +14,7 @@ await page.waitForSelector("[data-anker^='menue-eintrag-']", { timeout: 60000, s
 await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
 await page.evaluate((v) => document.querySelector(`[data-anker='menue-eintrag-${v}']`).click(), view); await page.waitForTimeout(1800);
 if (tab) { await page.evaluate((t) => { const l = [...document.querySelectorAll("main [role=tab], main button")].find((e) => (e.innerText || "").replace(/\s+/g, " ").trim().startsWith(t) && e.getBoundingClientRect().width > 2); if (l) l.click(); }, tab); await page.waitForTimeout(1300); }
-for (const k of (arg("klick", "") || "").split("||").filter(Boolean)) { await page.evaluate((k) => { const l = [...document.querySelectorAll(k)].find((e) => e.getBoundingClientRect().width > 2); if (l) l.click(); }, k); await page.waitForTimeout(900); }
+for (const k of (arg("klick", "") || "").split("||").filter(Boolean)) { await page.evaluate((k) => { const l = k.startsWith("text=") ? [...document.querySelectorAll("button")].find((e) => e.getBoundingClientRect().width > 2 && (e.innerText || "").trim() === k.slice(5)) : [...document.querySelectorAll(k)].find((e) => e.getBoundingClientRect().width > 2); if (l) l.click(); }, k); await page.waitForTimeout(900); }
 for (const [t, n] of [["light", "clair"], ["dark", "sombre"]]) {
   await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, t); await page.waitForTimeout(300);
   const hat = arg("hat", ""); const el = (hat ? page.locator(sel).filter({ hasText: hat }) : page.locator(sel)).nth(nth); await el.scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(200);
