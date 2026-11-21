@@ -3526,3 +3526,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   2. paquet prod = index-tB8iVzlw.js, sinon STOP ;
   3. +5 : carte 1022 23c6cf55c813 INCHANGÉE ; err24 bruit ; 0 × 4xx neuf.
 - 21.11 03:07Z · N1 : staging posé 03:06:09Z @8986bb8c7f = tB8iVzlw (M6). RÉSERVE DE FORME LEVÉE : M6 ne dépose pas les journaux 1-2 au bus, car un garde-fou de permission a refusé ce geste plus tôt cette nuit et M6 ne le contourne pas, à juste titre. La NOTE-M6 (totaux + rouges nommés) suffit ; CTRL demandera la ligne précise s'il en a besoin.
+- 21.11 03:21Z · N1 R9 staging (M6) : tB8iVzlw servi, 0 pageerror / 0 console / 0 4xx ; VU n°13, n°11, n°17. NON VU à l'écran faute de données : n°8/14, n°34, n°33, n°9. Question de M6 : « chunk servi + banc vert » suffit-il ?
+  RÉPONSE CTRL : OUI pour n°8, 14, 34, 9. Ce sont des fonctions de format pures (datumDe, suiviZeitraum, berlinTag) sur des chemins d'affichage, couvertes par leurs bancs et par la suite entière ; pas de données de test à créer en staging. OUI aussi pour n°33 (CSS seul, @media ≤ 560 px), avec une OBSERVATION après la pose : le 1er profil MA ouvert au téléphone (390) est regardé (F3 ou le propriétaire au matin). Si l'écran est cassé, le retour est une règle CSS (hotfix).
+  MAINTENU AVANT LA PROD : la 2e cloche n°21/25 prouvée en staging (changement de comportement, additif).
