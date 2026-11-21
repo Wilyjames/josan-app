@@ -1,0 +1,10 @@
+RENDU TÊTE DE POSE n°10 vw17, mise à jour sur HN5 @726322de76 (2026-11-21T09:40Z) — LOT SEUL (appelants Lohn de maPlanbar ; OUI M3 de pose : cupy). Aucun changement de code.
+- branche m8/nuit-pose-vw17-1121 · tête 1653a228baeb1f6f436a583329baf3022e85144d · arbre 88fcfc6770597ec405fc14c681dff207de77533b · commit de fusion (auteur M8 <m8@bus>, aucune ligne d'attribution), parents 2f73e4667a (tête de pose précédente) et 726322de76 (m6/hn5-fix-1121). Pas de rebase, pas de force-push.
+- 726322de76 descend de 0d7d3389d3 et ne change que docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md (2+/2−). Fusion SANS conflit : --theirs pas nécessaire ; wortlaut-abdeckung.mjs NON relancé (v10.loi ③c vert sur la tête).
+- git diff --stat 726322de76 HEAD → les 4 fichiers du lot seuls (154+/6−), 0 suppression : docs/schalter/verwaltung-lesefehler-nicht-planbar.md +17 ; nuit-1121-personal/vw17-lesung-gefallen-erreicht-den-hook-nicht.test.js +114 ; verwaltung/leseFehlerUrteil.js 21+/4− ; verwaltung/repository.js 2+/2−.
+- build : 0.
+- CHAÎNE LAUF 4, codes nus : kontrollen 0 (point fixe au 1er passage) ; liens 0 ; --plan 0 ; --tabellen 0 ; --ancres 0 ; profil-tage 0 ; joubar 0 ; ecran/leseplan 0 ; leser-anker --tabelle 0 ; --lots v3 --tabelle 0 ; --lots kontrolle --tabelle 0 ; leser-anker-poser 0. 13 artefacts réécrits, horodatage seul (14+/14−) ; src/__tests__/lauf4 joué dessus → 0 (244 fichiers, 2369 verts, 5 sautés) ; artefacts REMIS : aucun posé.
+- bancs du lot + audit-schirm-rendu + tous les bancs *palette* + mq2-generator-regen (palette origin/coord/uebergabe @33333e3848, ① joué) + v10.loi → 0 (29 fichiers, 608 verts, 0 sauté).
+- modules ENTIERS : verwaltung → 0 (134 fichiers, 1599 verts) ; lohn → 0 (390, 3539) ; datencenter → 0 (55, 541). 0 sauté.
+- SAUTÉS (tous dans src/__tests__/lauf4, sautés par leur propre condition, aussi sur la base) : gs0-d2-l-homme-nomme-en-prose-sous-le-mauvais-champ ③ ; gs0-d1-une-porte-qui-versionne-na-pas-de-code-pour-l-idempotence ×2 ; banc-ankertabelle « rend les écrans que le banc sait rendre » ; banc-jourjeu « le jour null au banc ».
+- non joué : suite entière. Aucune écriture en base.
