@@ -3842,3 +3842,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - cmp CTRL : les 134 assets js/css servis par le staging sont IDENTIQUES à l'octet à mon build wt-zz de 910f, et les références de index.html aussi.
   - Le code servi est donc 910f842c21, le même source que les suites (les bancs ne dépendent pas du découpage des chunks).
   - Nouvelle règle CTRL : le build de référence se fait dans un worktree dont le chemin trie comme celui du déploiement (wt-zz pour wt-skript). Le cmp prod se fera contre builds/910f-zz.
+
+- 12:26Z · **cmp PROD HN6+7 910f842c21 : IDENTIQUE.** M6 a posé le staging (12:24:55Z) puis la prod (12:25:44Z) depuis wt-skript.
+  - josan-cockpit.de sert index-BsUQu3s-. Ses 134 assets js/css sont identiques à l'octet au build CTRL builds/910f-zz, et les références de index.html aussi.
+  - Le code prod est maintenant HN6+7 910f842c21. Les clés sont inchangées (1041 39aa201fdfd9).
+  - Retour possible : redeploy de 726322de76.
+  - Restent : le +5 de M6, le cmp paie de M3 et le controle-prod de F3.
