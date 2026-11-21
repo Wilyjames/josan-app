@@ -149,4 +149,19 @@ describe("NUIT 21.11 · n°178 — fuhrpark_schaden_melden : la Fahrt saisie à 
     expect(m.fehler, JSON.stringify(m.fehler)).toBeNull();
     expect(m.unveraendert).toBe(false);
   }, 120000);
+  it("⑥ la garde md5 : rejouée, la migration se reconnaît ; devant un corps INCONNU elle s'arrête sans rien changer", async () => {
+    const MIG = fs.readFileSync(new URL("../../../supabase/migrations/20261121051500_m8_schaden_handfahrt.sql", import.meta.url), "utf8");
+    const N5 = fs.readFileSync(new URL("../../../supabase/migrations/20261121000100_m8_schaden_fg_fahrer.sql", import.meta.url), "utf8");
+    const md5 = async () => (await admin("select p.proname, md5(p.prosrc) m from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('fuhrpark_schaden_melden', 'fuhrpark_schaden_genutzt') order by 1")).map((r) => r.m);
+    const eigen = await md5();
+    expect(eigen).toEqual(["238c09754877b1fc89aff6ea9664787b", "97c731bf1a9da194feb8edd52d846574"]);
+    await G.db.exec("reset role"); await G.db.exec(MIG);
+    expect(await md5()).toEqual(eigen);
+    await G.db.exec(`create or replace function public.fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[]) returns boolean language plpgsql stable security definer set search_path to 'public', 'pg_temp' as $x$ begin return false; end $x$`);
+    const fremd = await md5();
+    await expect(G.db.exec(MIG)).rejects.toThrow(/fuhrpark_schaden_genutzt hat einen unbekannten Stand/);
+    expect(await md5()).toEqual(fremd);
+    await G.db.exec(N5); await G.db.exec(MIG);
+    expect(await md5()).toEqual(eigen);
+  }, 120000);
 });

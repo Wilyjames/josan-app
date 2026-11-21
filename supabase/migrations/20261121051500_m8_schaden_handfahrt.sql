@@ -1,5 +1,5 @@
 -- ============================================================
---  20261121000200 (NUMÉRO PROVISOIRE, demandé à M8) · NUIT 21.11.2026, M8.fuhrpark — n°178, décision 8A du
+--  20261121051500 (numéro donné par M8, 5pxp) · NUIT 21.11.2026, M8.fuhrpark — n°178, décision 8A du
 --  propriétaire : T02 « Schaden / Unfall melden » — UNE FAHRT SAISIE À LA MAIN COMPTE COMME « VÉHICULE UTILISÉ ».
 --
 --  La porte public.fuhrpark_schaden_melden et la règle public.fuhrpark_schaden_genutzt (20261113432330, puis
@@ -18,7 +18,38 @@
 --  véhicule et la porte le refuse encore).
 --  Bancs : src/__tests__/t02-schaden/m8-nuit-handfahrt-pglite.test.js (rouge avant, vert après),
 --          src/__tests__/t02-schaden/m8-nuit-fg-fahrer-pglite.test.js et t02-schaden-pglite.test.js (inchangés, verts).
+--
+--  GARDE (comme le n°54) : la migration s'arrête AVANT de rien écrire si l'une des deux fonctions manque, ou si
+--  son corps n'est NI celui que pose 20261121000100 (melden md5 da3180238c5ab47ff1ab99c7e864475c, genutzt md5
+--  a5d4df64e3d50fef9c30ea7fb5196461) NI celui de cette migration (melden md5 97c731bf1a9da194feb8edd52d846574,
+--  genutzt md5 238c09754877b1fc89aff6ea9664787b) : un corps inconnu serait écrasé sans avoir été lu. En
+--  particulier le corps de 20261113432330 (sans fahrer.maId) est refusé : 20261121000100 d'abord.
+--  Mesure avant la pose (lecture seule) :
+--    select p.proname, md5(p.prosrc) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+--     where n.nspname = 'public' and p.proname in ('fuhrpark_schaden_melden', 'fuhrpark_schaden_genutzt');
+--  REJOUABLE : rejouée, la garde reconnaît son propre corps et les « create or replace » réécrivent les mêmes fonctions.
 -- ============================================================
+
+do $m8hf$
+declare
+  v_m text;
+  v_g text;
+begin
+  if to_regprocedure('public.fuhrpark_schaden_melden(jsonb)') is null or to_regprocedure('public.fuhrpark_schaden_genutzt(jsonb, text, text[])') is null then
+    raise exception 'm8_schaden_handfahrt : fuhrpark_schaden_melden / fuhrpark_schaden_genutzt fehlt — 20261113432330 und 20261121000100 zuerst'
+      using errcode = 'P0001';
+  end if;
+  select md5(p.prosrc) into v_m from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.fuhrpark_schaden_melden(jsonb)');
+  select md5(p.prosrc) into v_g from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.fuhrpark_schaden_genutzt(jsonb, text, text[])');
+  if v_m not in ('da3180238c5ab47ff1ab99c7e864475c', '97c731bf1a9da194feb8edd52d846574') then
+    raise exception 'm8_schaden_handfahrt : fuhrpark_schaden_melden hat einen unbekannten Stand (md5 %) — nichts wurde geändert ; 20261121000100 zuerst', v_m
+      using errcode = 'P0001';
+  end if;
+  if v_g not in ('a5d4df64e3d50fef9c30ea7fb5196461', '238c09754877b1fc89aff6ea9664787b') then
+    raise exception 'm8_schaden_handfahrt : fuhrpark_schaden_genutzt hat einen unbekannten Stand (md5 %) — nichts wurde geändert ; 20261121000100 zuerst', v_g
+      using errcode = 'P0001';
+  end if;
+end $m8hf$;
 
 create or replace function public.fuhrpark_schaden_melden(p_ereignis jsonb)
 returns jsonb

@@ -4,7 +4,7 @@
 Nr. 5 `m8/nuit-schaden-fg-fahrer-1121` @0cc6512497).
 Client: `src/modules/fuhrpark/schadenMelden.js` (`schadenHandfahrtAn`, `genutzteFahrzeuge`), `src/modules/fuhrpark/repository.js`
 (`schadenMelden`), `src/modules/fuhrpark/components/SchadenMelden.jsx`, `src/modules/ma-profil/ProfilMaquette.jsx` (reicht die Fahrten durch).
-Server: Migration `supabase/migrations/20261121000200_m8_schaden_handfahrt.sql` (`fuhrpark_schaden_melden`, `fuhrpark_schaden_genutzt` ;
+Server: Migration `supabase/migrations/20261121051500_m8_schaden_handfahrt.sql` (`fuhrpark_schaden_melden`, `fuhrpark_schaden_genutzt` ;
 setzt 20261121000100 voraus). Server und Client lesen DENSELBEN Schlüssel in `app_config.read_from`.
 Bänke: `src/__tests__/t02-schaden/m8-nuit-handfahrt.test.js` (Client, EIN + Zeuge der Karten),
 `src/__tests__/t02-schaden/m8-nuit-handfahrt-pglite.test.js` (Tür und Wächter am Server, AUS und EIN).
@@ -21,7 +21,7 @@ Bänke: `src/__tests__/t02-schaden/m8-nuit-handfahrt.test.js` (Client, EIN + Zeu
 - Der Client liest die Fahrten nur, wenn `fahrgemeinschaft:handfahrten_ma_profil` an ist (in Prod an).
 
 ## Reihenfolge
-1. Migration 20261121000100 (Nr. 5), dann 20261121000200 (dieses Los) einspielen. 2. Paket ausliefern. 3. Erst dann einschalten.
+1. Migration 20261121000100 (Nr. 5), dann 20261121051500 (dieses Los) einspielen. 2. Paket ausliefern. 3. Erst dann einschalten.
 Schalter an ohne Migration: der Bildschirm zeigt das Fahrzeug, die Tür lehnt noch ab.
 
 ## Einschalten
