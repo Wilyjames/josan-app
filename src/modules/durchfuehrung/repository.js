@@ -50,7 +50,7 @@ import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehle
 
 /** Best-effort : une cloche muette ne doit jamais annuler le constat. */
 async function melde(n) {
-  try { imHintergrund(() => notificationsRepository.sende(n), "[durchfuehrung] notification"); }   // NUIT 21.11 · n°64, règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le constat ET la file du magasin
+  try { imHintergrund(() => dfUnterwegsMerken(n && n.id, notificationsRepository.sende(n)), "[durchfuehrung] notification"); }   // NUIT 21.11 · n°64, règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le constat ET la file du magasin
   catch (e) { console.warn("[durchfuehrung] notification", e); }
 }
 
@@ -62,7 +62,7 @@ async function melde(n) {
 // retirer une cloche ne fait pas échouer le constat.
 const glockenId = (tag, schichtKey) => `durchfuehrung:${tag}:${schichtKey}`;
 async function ziehGlockeZurueck(tag, schichtKey) {
-  try { imHintergrund(() => notificationsRepository.zurueckziehen(glockenId(tag, schichtKey)), "[durchfuehrung] Glocke zurückziehen"); }   // n°64 : le retrait aussi, à sa place dans la file
+  try { imHintergrund(() => dfNachUnterwegs(glockenId(tag, schichtKey), () => notificationsRepository.zurueckziehen(glockenId(tag, schichtKey))), "[durchfuehrung] Glocke zurückziehen"); }   // n°64 : le retrait aussi, à sa place dans la file
   catch (e) { console.warn("[durchfuehrung] Glocke zurückziehen", e); }
 }
 
@@ -70,9 +70,9 @@ async function ziehGlockeZurueck(tag, schichtKey) {
  *  les deux ne doivent jamais se remplacer l'une l'autre dans la boîte. */
 const okGlockenId = (tag, schichtKey) => `durchfuehrung-ok:${tag}:${schichtKey}`;
 async function ziehOkGlockeZurueck(tag, schichtKey) {
-  try { imHintergrund(() => notificationsRepository.zurueckziehen(okGlockenId(tag, schichtKey)), "[durchfuehrung] Glocke (ok) zurückziehen"); }   // n°64 : idem
+  try { imHintergrund(() => dfNachUnterwegs(okGlockenId(tag, schichtKey), () => notificationsRepository.zurueckziehen(okGlockenId(tag, schichtKey))), "[durchfuehrung] Glocke (ok) zurückziehen"); }   // n°64 : idem
   catch (e) { console.warn("[durchfuehrung] Glocke (ok) zurückziehen", e); }
-} /* NUIT 21.11 (n°64) — LA FILE DES CLOCHES DU MODULE (modèle : fahrgemeinschaft/repository.js, n°85) : elles partent EN TÂCHE DE FOND, l'une après l'autre dans l'ordre où les gestes les ont demandées (comme avant, quand chaque geste les attendait), sans qu'aucun geste ne les attende. Une cloche MUETTE ne retient la suivante que DF_GLOCKE_FRIST_MS ; un refus est avalé (console.warn), comme avant. `_dfGlockenRuhe` : pour les bancs, rend la main quand la file est vide. */ export const DF_GLOCKE_FRIST_MS = 4000; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, DF_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _dfGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); }
+} /* NUIT 21.11 (n°64) — LA FILE DES CLOCHES DU MODULE (modèle : fahrgemeinschaft/repository.js, n°85) : elles partent EN TÂCHE DE FOND, l'une après l'autre dans l'ordre où les gestes les ont demandées (comme avant, quand chaque geste les attendait), sans qu'aucun geste ne les attende. Une cloche MUETTE ne retient la suivante que DF_GLOCKE_FRIST_MS ; un refus est avalé (console.warn), comme avant. `_dfGlockenRuhe` : pour les bancs, rend la main quand la file est vide. */ import { glockenUnterwegs } from "../../lib/glockeUnterwegs.js"; const { unterwegsMerken: dfUnterwegsMerken, nachUnterwegs: dfNachUnterwegs } = glockenUnterwegs("[durchfuehrung]"); /* suite n°15 (DF n°64) : sous glocke:retrait_attend_envoi_1121 (AUS), le retrait d'une cloche attend l'envoi encore en route du même id — src/lib/glockeUnterwegs.js */ export const DF_GLOCKE_FRIST_MS = 4000; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, DF_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _dfGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); }
 
 // ------------------------------------------------------------
 //  05.09.2026 · S63 — « l'équipage FG-4103-0915 tombe à kein Fahrer ».
