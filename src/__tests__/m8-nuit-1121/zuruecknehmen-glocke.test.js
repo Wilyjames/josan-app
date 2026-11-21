@@ -73,7 +73,8 @@ async function erfasstUndValidiert(w, antwort = "bestaetigt") {
 const maAntwortet = async (status, grund) => { als(MA); const r = await bestaetigungRepository.antwort({ tag: TAG, name: NAME, maId: "M1", schichtKey: "b0:t2:p0", status, grund,
   snap: SNAP, quelle: "app", baustelle: "BST-BANK-NORD", ziel: { weekTag: TAG, bi: 0, tag: 2 } }); await ruhe(); return r; };
 
-beforeEach(() => {
+beforeEach(async () => {
+  await lade();   // le module de la cloche est chargé d'avance : `ruhe` ne mesure pas un temps de compilation
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); setGlobalDemo(false); _resetDemo();
 });
