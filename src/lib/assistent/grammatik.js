@@ -711,6 +711,19 @@ export const ZUSATZ = Object.freeze({
     },
     rangNach: { krank: "urlaub" },
   }),
+  //  SMART-FIN-1121 · LOT 9 — LES MOTS DE QUATRE ORDRES DE BUREAU (ajout « buero »,
+  //  demandé par l'hôte derrière `josan:buero_auftraege_1121`). AUCUN verbe de plus :
+  //  « lege … an », « erstelle », « stell … zusammen » sont déjà `bereite_vor`,
+  //  « weise … zu » est déjà `ordne_zu`. Deux OBJETS de plus, que la maison nomme
+  //  tous les jours et que la grammaire ne lisait pas (« Aufgabe » se lisait
+  //  « Ausgabe », à une lettre près : material).
+  buero: Object.freeze({
+    objekte: {
+      aufgabe: { de: ["aufgabe"] },
+      fahrgemeinschaft: { de: ["fahrgemeinschaft"] },
+    },
+    rangNach: { fahrgemeinschaft: "unterkunft", aufgabe: "posten" },
+  }),
 });
 
 /** Les tables avec les ajouts nommés, ou `null` (= les tables d'hier). */
