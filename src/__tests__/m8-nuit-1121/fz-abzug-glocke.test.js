@@ -108,4 +108,13 @@ describe("NUIT 21.11 · Fuhrpark → Lohnabzug (b) — aucun geste n'attend sa c
     await fuhrparkAbzugTuer.abzugZurueckziehen({ ereignisId: e.id, grund: "Halter ermittelt" }); await ruhe();
     expect(folge).toEqual(["sende dispo Lohnabzug prüfen", "sende ma Bußgeld", "weg fp-lohnabzug", "sende ma Lohnabzug zurückgezogen"]);
   }, 20000);
+  it("condition CTRL — un ENVOI lent (plus long que la borne de la file) puis le RETRAIT : la cloche du Lohn ne reste pas", async () => {
+    karte[WEG] = "an";
+    const echt = notificationsRepository.sende.bind(notificationsRepository), spaet = [];
+    vi.spyOn(notificationsRepository, "sende").mockImplementation((n) => { if (n.an !== "dispo:lohn") return echt(n); const p = new Promise((r) => setTimeout(r, TUER.FP_ABZUG_GLOCKE_FRIST_MS + 500)).then(() => echt(n)); spaet.push(p); return p; });
+    const e = await vorschlag();
+    await fuhrparkAbzugTuer.abzugZurueckziehen({ ereignisId: e.id, grund: "Halter ermittelt" }); await ruhe();
+    await Promise.allSettled(spaet); await new Promise((r) => setTimeout(r, 200)); await ruhe();
+    expect(await lohnGlocken()).toEqual([]);
+  }, 60000);
 });
