@@ -4271,3 +4271,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:30Z · **Pile v8f3 0aee198fb3** (lese-reprise sorti) : les étages 53 à 57 refaits sur a89d08f466 sont PURS et égaux à leurs lots ; le diff v8f3→v8f2 = patch-id du lot lese-reprise (8d270c4c48f2).
   - **ÉCART BLOQUANT** : l'étage « n°256 n°97 n°98 @787766da52 » (0cccd2058f) est dans la pile. Or M3 a dit **NON** à n°256 @787766da52 (fny2, 12:08Z : l'app MA tutoie, 29 du / 0 Sie), et aucun OUI postérieur n'est au bus ni dans FILE (ligne 300 : « question »).
   - → Sortir cet étage de v8f3, sauf OUI écrit de M3 ou décision propriétaire.
+
+- 17:31Z · **Pile v8f4 5d283b09e5 (55 étages) : e1 CONFORME.** n°256 et lese-reprise sont absents (0 étage cité) ; le diff v8f3→v8f4 = patch-id du lot n°256 (dfd038e024ac) ; les étages 54 à 57 refaits sur a89d08f466 sont PURS et égaux à leurs lots. Les étages 1 à 51 sont inchangés depuis v8f2 (déjà conformes). Restent : LAUF-4 régénéré, puis suite complète, puis verdict de pose (migrations n°143 et n°76 selon mes conditions ; e18_01 au registre seulement).
