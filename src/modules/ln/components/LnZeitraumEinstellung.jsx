@@ -19,7 +19,7 @@ import { tt } from "../../../i18n.js";   // B10 (15.11.2026) : un bouton qui ref
 import {
   LN_ZEITRAUM, LN_ZEITRAUM_ARTEN, LN_ZEITRAUM_LABEL,
   lnZeitraumEinstellung, mitLnZeitraum, lnZeitraumAnzahl,
-} from "../../../lib/lnZeitraum.js"; export const lnzMotiv = ({ laeuft, frei, fVon, fBis, freiFalsch, geaendert }, t = (x) => x) => laeuft ? t("Wird gespeichert …") : frei && !(fVon && fBis) ? t("Von und Bis wählen") : freiFalsch ? t("Von liegt nach Bis") : !geaendert ? t("Nichts geändert") : "";   // NAV37 5.1 (15.11.2026, RENDU 4ugh ; VERDICT M4 mpje) : le motif du bouton, sorti en fonction PURE pour qu'un banc le lise sans ecran. Avant, une periode libre SANS dates disait « Von liegt nach Bis » — on accusait la personne d'un ordre qu'elle n'avait pas saisi (freiFalsch est vrai des qu'UNE date manque, l.39). Mots deja a l'ecran : « Von » l.63, « Bis » l.66, et la tournure « ... wahlen » est celle de la maison.
+} from "../../../lib/lnZeitraum.js"; const lnzMotiv = ({ laeuft, frei, fVon, fBis, freiFalsch, geaendert }, t = (x) => x) => laeuft ? t("Wird gespeichert …") : frei && !(fVon && fBis) ? t("Von und Bis wählen") : freiFalsch ? t("Von liegt nach Bis") : !geaendert ? t("Nichts geändert") : "";   // NAV37 5.1 (15.11.2026, RENDU 4ugh ; VERDICT M4 mpje) : le motif du bouton, sorti en fonction PURE pour qu'un banc le lise sans ecran. Avant, une periode libre SANS dates disait « Von liegt nach Bis » — on accusait la personne d'un ordre qu'elle n'avait pas saisi (freiFalsch est vrai des qu'UNE date manque, l.39). Mots deja a l'ecran : « Von » l.63, « Bis » l.66, et la tournure « ... wahlen » est celle de la maison.
 
 export default function LnZeitraumEinstellung({
   stammdaten = null, baustelle = "", tage = [], darfSchreiben = false,
