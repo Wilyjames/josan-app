@@ -26,9 +26,24 @@
 //  ligne (cloche et réponse attendent dans deux files séparées).
 //
 //  Aucune écriture du magasin, aucun keying : ce module lit la file et émet une cloche.
+//
+//  LOT n°199 (21.11.2026) — LA CLOCHE « bitte bestätigen » DU MITARBEITER SE SOLDE AUSSI POUR LA RÉPONSE GARDÉE.
+//  La façade solde la cloche qui demandait la réponse (`schichtGlockenErledigen`) APRÈS `kv.antwort` : pour la
+//  réponse gardée elle n'était jamais atteinte, et la cloche restait ouverte, boutons actifs. Sous la clé
+//  `bestaetigung:gehalten_glocke_erledigt_1121` (AUS = aujourd'hui), `gehalteneGlockeErledigen` demande ce solde
+//  en tâche de fond, UNE fois par geste (même marque gesteTs). Gardée = hors ligne : le solde tombe faute de
+//  réseau, il est retenu sur l'appareil et rejoué au retour du réseau (notifications/repository.js,
+//  `schichtSoldeNachholen`, appelé par `glockenNachholen`).
 // ============================================================
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { gehalteneSchicht } from "./kollisionGehalten.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
+
+export const GEHALTEN_GLOCKE_ERLEDIGT_SCHALTER = "bestaetigung:gehalten_glocke_erledigt_1121";
+/** n°199 — seule la valeur « an » allume ; carte illisible : AUS. */
+export function gehaltenGlockeErledigtAn() {
+  try { return schalterAn(GEHALTEN_GLOCKE_ERLEDIGT_SCHALTER) === true; } catch { return false; }
+}
 
 let zuletzt = null;   // `<id>|<gesteTs>` de la dernière cloche émise : les essais rejoués d'un même geste n'émettent pas deux fois
 
@@ -46,6 +61,25 @@ export function gehalteneAntwortMelden(err, args, melde, datumText) {
     zuletzt = marke;
     const seit = schicht.ts || args.gesteTs || new Date().toISOString();
     void Promise.resolve().then(() => melde({ ...n, seit })).catch(() => {});
+    return true;
+  } catch { return false; }
+}
+
+let zuletztErledigt = null;   // `<maId>|<schichtKey>|<gesteTs>` du dernier solde demandé : les essais rejoués d'un même geste n'en demandent pas deux
+
+/** n°199 — appelée dans le `catch` de `kv.antwort`, à côté de `gehalteneAntwortMelden`. Sous la clé, pour une
+ *  réponse GARDÉE, demande le solde de la cloche « bitte bestätigen » de la Schicht (`erledigen(maId, ziel)`,
+ *  la même porte que la façade). Rend true si le solde est demandé. Ne lève jamais, n'attend rien. */
+export function gehalteneGlockeErledigen(err, args, erledigen) {
+  try {
+    if (!gehaltenGlockeErledigtAn()) return false;
+    if (!args || !args.status || !args.maId || !args.ziel || typeof erledigen !== "function") return false;
+    if (!gehalteneSchicht(err, args.tag, args.name, args.maId, args.schichtKey, args.status)) return false;
+    const marke = args.gesteTs ? [args.maId, args.schichtKey, args.gesteTs].join("|") : null;
+    if (marke && marke === zuletztErledigt) return false;
+    zuletztErledigt = marke;
+    const ziel = { weekTag: args.tag, block: args.ziel.bi, tag: args.ziel.tag };
+    void Promise.resolve().then(() => erledigen(args.maId, ziel)).catch(() => {});
     return true;
   } catch { return false; }
 }
