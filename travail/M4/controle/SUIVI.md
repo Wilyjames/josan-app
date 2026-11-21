@@ -4227,3 +4227,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - S3 deploy:staging @55bb.
   - **cmp STAGING CTRL : IDENTIQUE.** index-DPFJorSc ; les 134 assets js/css sont identiques à l'octet au build wt-zz de 55bb, et les références de index.html aussi.
   - Décision du propriétaire du 16:55Z (DECISIONS l.1608, verbatim) : toutes les migrations sont autorisées. **GO P1** (puis P2, puis P3, un +5 chacun ; md5 contrôlé).
+
+- 17:07Z · **n°148 e5ae68bcbc : À REPRENDRE (vrai rouge, rapporté par M6/suite-B en T2 de v8e).**
+  - bancs/zf-m5-krank-zurueck-meldet-einsatzleitung : 4/4 sur cb8ad7cb82, mais 2 rouges sur e5ae (« expected +0 to be 1 ») : la cloche « wieder verfügbar » vers l'Einsatzleitung, au retour de Krank, n'est plus émise. Morsure CTRL confirmée.
+  - Le banc allume ZF_MINEURS seul ; ma:sakra_maid_1121 reste AUS. Le chemin AUS n'est donc PAS identique : ma revue disait le contraire.
+  - **ÉCART CTRL (n°148)** : mon verdict de 14:49Z reposait sur 18/19 fichiers d'un choix de voisins par nom (t36, sakra, e5, ma2-profil, kollision, r10). Il ne comprenait pas les lecteurs indirects (ln/logic, abwesenheit via sakraSchichten).
+  - Nouvelle règle CTRL : pour un lot qui modifie une fonction de lib ou de logic partagée, le choix des voisins se fait par git grep des APPELANTS de la fonction, et non par le nom du lot.
+  - Pile v8e : NON posable avec cet étage. Il faut un correctif M8 de n°148, puis la refonte de l'étage, puis la suite complète.
