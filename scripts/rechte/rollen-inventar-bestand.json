@@ -6,7 +6,7 @@
   "tor": 58,
   "admin_fest": 16,
   "empfaenger": 66,
-  "kein_recht": 32,
+  "kein_recht": 33,
   "standardliste": 32,
   "zuordnung": 22
  },
@@ -2612,6 +2612,17 @@
    "einordnung": "tor",
    "recht": "neu: lohn.ist_schritte_nachholen (noch nicht in role_permissions ; Tor hinter Schalter AUS lohn:ist_schritte_schreiben_1117)",
    "notiz": "hérité 813d, inscrit sur décision M6 du 18.11 ; aucun droit changé. LOHN 6b71efef06 (17.11) : istSchrittAkteurLohn — nur die Sitzungsrolle lohn holt Schritte nach ; Schuld : vor EIN in ein Recht aus role_permissions überführen."
+  },
+  {
+   "sig": "sql:funktion:koord_t1_geber#case when p_t ->> 'quelle' = 'zugewiesen' then 'teamleiter' end);#1",
+   "art": "sql",
+   "ort": "sql:funktion:koord_t1_geber(p_t jsonb):7",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "e18_01 20261121070000 (registre seul, corps déjà en prod depuis 08:58:50Z) : repli du DONNEUR d'une Tätigkeit quand quelle = « zugewiesen » et qu'aucun profil ni zugewiesenVon n'est lu — libellé de source, pas une autorisation (CTRL 7t5z, 21.11 19:40Z) ; aucun droit changé"
   }
  ],
  "nachtraege": [
@@ -2716,6 +2727,12 @@
    "basis": "m6/train-n2-1121 @ 7bb3913653",
    "stellen": 1,
    "grund": "train N2 : 1 Stelle du lot n°35 (ln:glocken_nach_entscheidung_1121, clé AUS), inscrite sur décision M6 ; aucun droit changé — 1 empfaenger (glockenNachEntscheidung.js ESK_PROFILE, miroir de LN_ABLEHNUNG_EMPFAENGER) ; empfaenger 65 → 66"
+  },
+  {
+   "am": "2026-11-21",
+   "basis": "m6/pile-v8f4-1121 @ 91fb41e1ff",
+   "stellen": 1,
+   "grund": "v8f4 étage 23 e18_01 (migration 20261121070000, registre seul) : 1 Stelle SQL koord_t1_geber l.7, inscrite sur attribution CTRL 7t5z ; aucun droit changé — 1 kein_recht (libellé de source du donneur) ; kein_recht 32 → 33"
   }
  ]
 }

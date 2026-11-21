@@ -5,7 +5,7 @@
 Befund : Die Einsatzleitung entscheidet die Einsatz-Freigabe → beim Mitarbeiter läutet « Urlaub: du bist aus deinen Schichten freigegeben » (oder « Urlaub: deine Schichten bleiben bestehen »), Glocke `einsatzfreigabe-ma:<Antrag>`. Wird die Entscheidung zurückgenommen, läutet « Einsatz-Freigabe wird erneut geprüft » (`einsatzfreigabe-zurueck-<Antrag>`, bei der Verwaltung `einsatzfreigabe-zurueck-vw-<Antrag>`) — die alte Entscheidung blieb daneben stehen. Umgekehrt blieben nach einer neuen Entscheidung beide Rücknahme-Glocken stehen.
 
 Code : `src/modules/verwaltung/einsatzFreigabeGlocke.js` (`EINSATZFREIGABE_GLOCKE`, `einsatzFreigabeGlockeAn`, `veralteteFreigabeGlocken`, `freigabeGlockenRaeumen`) ; in `src/modules/verwaltung/repository.js` ein Import und je ein Aufruf am Ende einer bestehenden Zeile von `einsatzFreigabeEntscheiden` und `einsatzFreigabeZurueckziehen` (4121 Zeilen wie vorher).
-Bank : `src/__tests__/nuit-1121-personal/n155-einsatzfreigabe-glocke.test.js` (beide Richtungen, stumme Tür, werfende Tür, abgelehnte Rücknahme, Zeuge AUS für fehlend / "" / "aus" / "ein" / true / "AN").
+Bank : `src/__tests__/nuit-1121-personal/einsatzfreigabe-glocke-nr155.test.js` (beide Richtungen, stumme Tür, werfende Tür, abgelehnte Rücknahme, Zeuge AUS für fehlend / "" / "aus" / "ein" / true / "AN").
 
 ## Was der Schalter tut
 - AUS (Standard, kein Eintrag, jeder andere Wert als `"an"`) : wie heute, Byte für Byte — keine Glocke wird zurückgezogen, die Glocken-Tür wird nicht gerufen.
