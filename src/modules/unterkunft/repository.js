@@ -32,7 +32,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   platzBelegung, platzWarnungText, selbeKopf, zeitraumUeberlappt,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
-  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat } from "./logic.js";   // UK-05 : planSollImMonat
+  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
 import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
 import { schalterAn } from "../../data/backendFlag.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
@@ -462,7 +462,7 @@ const _roh = {
     //  cette place-là n'a prévenu personne.
     // ============================================================
     const wo = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
-    const zeitraum = `${von} → ${bis || "offen"}`;
+    const zeitraum = `${datumDe(von)} → ${bis ? datumDe(bis) : "offen"}`;   // NUIT-1121 : le Mitarbeiter lit « 07.12.2026 », pas l'ISO
     if (maId) {
       await melde({ id: `uk-belegt:${maId}:${b.id}`, an: "ma:" + maId,
         typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
@@ -780,7 +780,7 @@ const _roh = {
       await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
         typ: "unterkunft_beendet", prioritaet: "info",
         titel: "Aufenthalt beendet",
-        text: `${woEnde} — ${tagVon(b)} → ${ende}.`,
+        text: `${woEnde} — ${datumDe(tagVon(b))} → ${datumDe(ende)}.`,
         ziel: { view: "unterkunft" } });
     }
     // 05.09.2026 · S53 — l'autre porte du raccourcissement. « ↩ auszieht
@@ -827,7 +827,7 @@ const _roh = {
       await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
         typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
         titel: "Aufenthalt läuft weiter",
-        text: `${woAuf} — ${tagVon(b)} → offen.`,
+        text: `${woAuf} — ${datumDe(tagVon(b))} → offen.`,
         ziel: { view: "unterkunft" } });
     }
     invalidiere();
@@ -1030,7 +1030,7 @@ async function melde(n) {
 /** AUDIT-KOSTEN K10/K10b — la cloche de l'homme (même id que `belegen` : remplacée, jamais doublée). */
 async function meldeBelegungMa(u, b, titel) {
   await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId, typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
-    titel, text: `${[u.name, clean(u.adresse)].filter(Boolean).join(" · ")} — ${b.von} → ${b.bis || "offen"}.`, ziel: { view: "unterkunft" } });
+    titel, text: `${[u.name, clean(u.adresse)].filter(Boolean).join(" · ")} — ${datumDe(b.von)} → ${b.bis ? datumDe(b.bis) : "offen"}.`, ziel: { view: "unterkunft" } });
 }
 
 /** ============================================================

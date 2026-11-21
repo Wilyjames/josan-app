@@ -19,7 +19,7 @@
 //  testing-library, et une copie qui derive rend un PASS qui commente le
 //  desastre (KraftstoffWaechter.jsx l.30-33).
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { datumDe } from "./logic.js";
 import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageZwischen, suchLinks, suchFiche, aufenthaltDaten } from "./entscheidung.js";
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
@@ -88,8 +88,8 @@ export function anreiseVorabendNoetig(e) {
 }
 
 const zeitraum = (e) => {
-  const von = clean(e && e.von).slice(0, 10);
-  const bis = clean(e && e.bis).slice(0, 10);
+  const von = datumDe(clean(e && e.von).slice(0, 10));   // NUIT-1121 : « 23.11.2026 », comme les autres avis (P027-2)
+  const bis = datumDe(clean(e && e.bis).slice(0, 10));
   return bis ? `${von} – ${bis}` : von;
 };
 
