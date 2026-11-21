@@ -557,6 +557,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // ré-conciliation d'absence a défait la confirmation ; son banc le mesure
       // (modules/bestaetigung/__tests__/t9-rueckzug-sagt-sich-dem-ma).
       "bestaetigung/RueckzugHinweis",
+      "bestaetigung/ZuvorBestaetigtMarke",   // M8 21.11 : clé planung:ersetzt_hinweis_1121 AUS (défaut) → `return null` ; AN : rien sans ancien confirmé
       "bestaetigung/SchichtBestaetigung",  // une Schicht qui ne compte pas
       // 29.09.2026 · F4 — `if (!dokument || !G) return null` : sans document
       // NI gabarit, l'aperçu n'a rien à montrer, et une feuille vide avec un
