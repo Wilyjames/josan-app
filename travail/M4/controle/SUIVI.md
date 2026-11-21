@@ -3722,3 +3722,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:56Z · 12 conditions de FILE jugées. LEVÉES : 170, 250 (vérifiée après coup), 245/246 (règles permanentes). À LA POSE : 169, 236, 247 (n°54 et n°5 hors HN5 → l'ordre tient encore), 248, 249. À FAIRE MAINTENANT : 171 (pastille en prod : coût jugé acceptable, R9 de l'en-tête de repli à faire), 172 (n°39 en prod : R9 à 390 px à faire). BLOQUANTE : 251 (allumage n°202). ÉCARTS CTRL : 171 et 250, non relues avant G2a / G1c. Règle ajoutée : relire les [condition] de FILE avant chaque carte.
 
 - 09:58Z · Train des seuls empilé (homonym, vw17, n°190 sur 726322) : OUI sous e1-e5 (même schéma que P1-P6). G2b entier : réserve gesten_ehrlich LEVÉE (lu dans planGesten.js:138 : il supprime une fausse ligne, n'en écrit pas) ; G2B-PREUVES 42/42 ; conditions FILE relues → GO après les 4 R9, carte 1041 39aa201fdfd9.
+
+- 10:06Z · GO G2b (4 clés, carte 1041 39aa201fdfd9). R9 lus (journal l.38-42). n°171 LEVÉE (en-tête de repli = comportement AUS ; limite à inscrire dans la fiche). n°172 LEVÉE (C4/C9, 0 débordement).
