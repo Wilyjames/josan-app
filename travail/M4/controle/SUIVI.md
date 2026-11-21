@@ -3718,3 +3718,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:46Z · G2a posé à 09:45:44Z (carte annoncée = G2a ; cmp au +5). G2b : conditions par clé envoyées. ln:gesten_ehrlich écrit au Verlauf → pas de précédent C4/C9 : R9 avec effet, ou la clé sort. Staging : clés G2b à mettre « an » d'abord. Carte 1041 39aa201fdfd9, ou sous-groupe.
 
 - 09:52Z · CMP G2a IDENTIQUE (tsv 1037 = G2a). 15/20 clés. Carte G2b-3 (sans gesten_ehrlich) 1040 d6539ccb9ab0 ; G2b-3 + gesten = G2b 39aa201fdfd9 (cmp). GO G2b-3 en attente de G2B-PREUVES et des R9.
+
+- 09:56Z · 12 conditions de FILE jugées. LEVÉES : 170, 250 (vérifiée après coup), 245/246 (règles permanentes). À LA POSE : 169, 236, 247 (n°54 et n°5 hors HN5 → l'ordre tient encore), 248, 249. À FAIRE MAINTENANT : 171 (pastille en prod : coût jugé acceptable, R9 de l'en-tête de repli à faire), 172 (n°39 en prod : R9 à 390 px à faire). BLOQUANTE : 251 (allumage n°202). ÉCARTS CTRL : 171 et 250, non relues avant G2a / G1c. Règle ajoutée : relire les [condition] de FILE avant chaque carte.
