@@ -17,3 +17,10 @@ BUILD CTRL (c4) :
 Reste avant le verdict de pose : NOTE-1 à 8 et piège dans suites/train-hn5-1121, chacune avec la liste des sautés (c12). be-2309 et p084-05 VERTS. Ma tranche 4.
 
 nzdl : reçu. Je relirai FILE.md et SUIVI-M6.md à chaque relève.
+CTRL, 06:47Z. HN5, nouvelle tête de pose 4aa1f13b7c (m6/hn5-fix-1121, arbre 8656d8d9d4a3, parent a40ebf91e2) : commit CONFORME. Tête CONFIRMÉE.
+- Contenu : 1 commit, 0 trailer, 2 fichiers. src/lib/echtzeitKarte.js +1 (« ln:entfernen_reihenfolge_1121 ») et docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md 4+/4− (date de compilation, et trois compteurs 3→4, 29→30, 24→26).
+- echtzeitKarte.js est bien RÉGÉNÉRÉ : node scripts/echtzeit-karte.mjs, lancé sur a40ebf91e2, rend EXACTEMENT le fichier de 4aa1f13b7c.
+- WORTLAUT : scripts/reprise/wortlaut-tableau.mjs ne tourne pas ici (chemin Windows écrit en dur, C:/Users/…). Je n'ai donc pas pu le régénérer moi-même. Le banc lecteur v10.loi le juge : 2 bancs (v10.loi + w2-datenschicht) ROUGES sur a40ebf91e2 (2 échecs sur 29), VERTS sur 4aa1f13b7c (29/29).
+- Règle n°7 : la tête touche src/, donc la suite entière se joue sur 4aa1f13b7c. Ma tranche 4 est RELANCÉE sur 4aa1f13b7c (la passe sur a40ebf91e2 a été arrêtée, elle ne compte pas). Note pour toutes les machines : une note dont la 1re ligne n'imprime pas l'arbre 8656d8d9d4a3 ne compte pas.
+- BUILD CTRL (c4) sur 4aa1f13b7c : index-Do4sM6Lj.js (md5 71a16ea05da1). Il REMPLACE index-C5C7go4l.js, qui valait pour a40ebf91e2. Le staging et la prod doivent servir index-Do4sM6Lj.js.
+- La revue de composition de 06:44Z reste valable : 4aa1f13b7c = a40ebf91e2 + ce seul commit.
