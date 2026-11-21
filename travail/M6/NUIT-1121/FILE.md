@@ -101,6 +101,8 @@
 | 96 | cloche vers la Disposition pour une réponse GARDÉE (Kollision) — ne part jamais aujourd hui (c6i5 b) | à F3 après CONF2-1, copie M3 | bestaetigung/repository.js ; cloche ajoutée → sans clé si additive, jamais de jumeau | pose AVEC n°72 |
 | 97 | n°72-bis : même garde pour « Ganze Woche bestätigen » et la réponse par la cloche (App.jsx:19882-19890, « ✓ Abgelehnt … informiert » hors ligne) (c6i5 a) | à F3 après n°72 | App.jsx remplacement seul | plus tard |
 | 98 | 5 textes d erreur du chemin de la réponse (fehlerKlartext : vouvoiement, « Kollision (mehrdeutig) », semaine_nom, « Bitte erneut speichern », « Speicher voll ») (c6i5 c) | à F3 | texte seul, sans clé | train N3 |
+| 99 | css-sombre-team-kopfzahl | m8/nuit-css-sombre-team-kopfzahl-1121 @4f98302204 (arbre 77f92570afa0, omze), base N1 | kommRahmen.css l.274 1+/1− ; sans clé | rouge 2 → vert 78/78 ; train N3 |
+| 100 | Bestaetigen.jsx l.150 : bouton dangereux encre foncée sur rouge 2,06:1 (deux thèmes) (omze annoncé) | à F3 | JSX partagé → chaîne LAUF 4 ; sans clé | train N3 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
