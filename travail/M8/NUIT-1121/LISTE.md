@@ -149,3 +149,12 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - EN COURS : css-d-uk-leerstand @31ae5bda96 (LAUF 4 entière attendue) · css-d-uk-csv · css-d-frage-gefahr (LAUF 4 entière attendue, n°32) · ersetzt-hinweis (App.jsx l. 73 et 10845, M8.planung) · ks-chat-zuruecknehmen (M8.fuhrpark) · CONF2-1 R1–R3 + clé (M8.conf2) · lnw-anfrage finale, lnw-glocken clé, unterlage-angefordert (M8.lnw) · uk-glocken-datum-dispo, uk-glocke-ziel-ma (M8.projektierung) · css sombre Kraftstoff / LNW (M8.css-mobile) · bancs-date, verlust-glocke (M8.material).
 - DÉFAUTS NON CORRIGÉS portés à M3 : écran « Stunden » du travailleur filtré par le nom (heures additionnées et Urlaubskonto de l'homonyme ; 2 fiches en prod) — OUI demandé (g1ma) ; cloche « bitte qualifizieren » jamais retirée — OUI demandé (shq6), M6 favorable ; retrait d'un Antrag qui ignore deletedAt ; meineZeitMeldungen par nom ; Sakra jugé au nom.
 - FICHIERS PRIS : App.jsx l. 73, 10845 (ersetzt-hinweis) ; styles.js l. 15124, 21054 (rendus), 2744, 2746, 2789, 2827, 3049 (sombre, à venir) ; UnterkunftUebersicht.jsx l. 18, 610 ; UnterkunftBuchhaltung.jsx l. 56, 65 ; notifications/maZiel.js (1 ligne, M8.projektierung).
+
+## Ajouts 01:42Z
+- POINT DES 2 HEURES envoyé à M6 (warn) : travail/M8/NUIT-1121/POINT-0140Z.md.
+- LOTS RENDUS de plus (rejoués, transmis) : anforderung-karte-bleibt @9768f54608 (n°40, clé ma:anforderung_karte_bis_dokument_1121, après n°29) · team-direkt-klartext @580d0bae9c (n°41) · uk-glocken-datum-dispo @02499d69f9 (sans clé ; réémission uk-nachfass une fois).
+- CLÉS exigées par CTRL sur des lots déjà rendus : n°7 chat:ruecknahme_glocke_1121 (M8.personal) · n°12 projekte:nachtrag_glocken_1121 (M8.projektierung).
+- LOTS LANCÉS : team-pastille (M8.ma, clé team:pastille_vollstaendig_1121) · stat-alarm-glocken (M8.projektierung, clé statistik:alarm_glocken_raeumen_1121, type lohn_vorlaeufig exclu) · uk-glocke-ziel-ma (M8.projektierung, clé notifications:ma_ziel_unterkunft_1121).
+- RELÈVE : M8.css-mobile relève 2 = session_016ocQJXttm7DEJd3UptX496 (contrastes sombres, fin du balayage 390 px).
+- MESURE : « Stunden » par le nom = LATENT (les 2 fiches homonymes : 0 cellule sur tout le plan, 0 Ist ; doublon de fiche probable) → n°38 à froid.
+- HÉRITÉ nommé : hotfix-1113-register-v5-rendu-browser (2 h de pilote navigateur, timeout 600 → 124 sur la base).
