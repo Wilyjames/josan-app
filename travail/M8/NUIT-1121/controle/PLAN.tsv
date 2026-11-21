@@ -290,3 +290,4 @@ n°440 hotfix Deckung rund (v8g étage 3)	m6/hotfix-deckung-rund-1121
 VERDICT M8 v8g 71d1beb295 OK ; R9 n°17 : pré-contrôle local 336/336 OK, partie staging NON lancée (écriture en base interdite) → M6	m6/pile-v8g-1121
 POINT 23:16Z ; R9 n°17 → agent R9 M6 après v8g (vmzs)	m6/pile-v8g-1121
 POINT 23:27Z ; v8g 71d1 en attente suite CTRL	m6/pile-v8g-1121
+POINT 23:39Z ; suite v8g chez M6 (w538) ; SUIVI n°439 sha périmé signalé	m6/pile-v8g-1121
