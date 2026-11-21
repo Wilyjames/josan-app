@@ -3,13 +3,13 @@
 // veille et pas encore finie reste la sienne ; le jour rendu est celui de la Schicht.
 import { describe, it, expect, vi } from "vitest";
 import { block, ausfuehren } from "./_app.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js"; import { sakraBinIch } from "../../lib/sakraMaId.js";   // n°148 (v8f4, CTRL bz6o) : le bloc juge par sakraBinIch — la vraie fonction, clé AUS = gleicherName
 
 const code = block("const sakraHeute=useMemo(()=>{", "},[week,eins,all,name,data]);");
 function sakraHeute(jetztLokal, eins) {
   vi.useFakeTimers(); vi.setSystemTime(jetztLokal);
   const r = ausfuehren(`${code}\nreturn sakraHeute;`, { useMemo: (f) => f(), week: { monday: "2026-10-19" }, eins, all: [], name: "Test Sakra", data: { stammdaten: {} },
-    dayDate, isoDay, sakraOf: () => ({ name: "Test Sakra" }), gleicherName: (a, b) => a === b, clean: (s) => String(s || "").trim() });
+    dayDate, isoDay, sakraOf: () => ({ name: "Test Sakra" }), gleicherName: (a, b) => a === b, clean: (s) => String(s || "").trim(), sakraBinIch, me: null });
   vi.useRealTimers();
   return r;
 }

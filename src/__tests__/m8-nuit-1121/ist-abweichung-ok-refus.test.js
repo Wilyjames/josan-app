@@ -87,8 +87,12 @@ describe("NUIT 21.11 · n°227a — la décision du Cockpit / de la Präsenz-Kon
 
   it("les trois gestes passent par la porte, avec LEUR case et LEUR décision ; istSetzen (n°140) n'est pas doublé", () => {
     const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
-    expect(app).toContain('istEntscheidGlockeNach(setIst(p=>({...(p||{}),[id]:{...r,st:"ok"}})),notificationsRepository,id,{st:"ok"})');
-    expect(app).toContain('istEntscheidGlockeNach(setIst(p=>({...(p||{}),[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}})),notificationsRepository,id,{st:"abgelehnt"})');
+    // Correctif S029-1 (CTRL ro54, OUI M3 x64v) : la ligne setIst garde le texte épinglé par S029-2 ; sa promesse est liée à
+    // istZusage en fin de ligne précédente, et c'est ELLE que reçoit la porte de la cloche (même sens qu'avant, sans enveloppe).
+    const lit = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const geste = (setIstZeile, st) => new RegExp("const istZusage=[^\\n]*\\n {12}" + lit(setIstZeile) + lit(`istEntscheidGlockeNach(istZusage,notificationsRepository,id,{st:"${st}"})`));
+    expect(app).toMatch(geste('setIst(p=>({...(p||{}),[id]:{...r,st:"ok"}}));', "ok"));
+    expect(app).toMatch(geste('setIst(p=>({...(p||{}),[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}}));', "abgelehnt"));
     const pk = fs.readFileSync("src/modules/durchfuehrung/components/PraesenzKontrolle.jsx", "utf8");
     expect(pk).toContain('const istZusage = setIst && setIst(neu, typeof frei === "string" ? { grund: frei } : undefined); istEntscheidGlockeNach(setIst ? istZusage : false, notificationsRepository, pk, neu[pk]);');
     expect(fs.readFileSync("src/modules/zeitbefund/repository.js", "utf8")).not.toContain("istEntscheidGlocke");

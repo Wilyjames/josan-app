@@ -6437,8 +6437,8 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
             if(!await frage({titel:tt("Ist-Zeiten bestätigen?"),
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats."),
-              gefahr:true,okLabel:tt("Ja, bestätigen")}))return;
-            istEntscheidGlockeNach(setIst(p=>({...(p||{}),[id]:{...r,st:"ok"}})),notificationsRepository,id,{st:"ok"});}}>{tt("bestätigen ✓")}</button>
+              gefahr:true,okLabel:tt("Ja, bestätigen")}))return;const istZusage=   // n°227a : la promesse passe à la porte de la cloche, la ligne setIst reste celle de S029-2
+            setIst(p=>({...(p||{}),[id]:{...r,st:"ok"}}));istEntscheidGlockeNach(istZusage,notificationsRepository,id,{st:"ok"});}}>{tt("bestätigen ✓")}</button>
           {/* 05.09 (design premium) : le refus portait son rouge EN LIGNE — donc
               sans pendant sombre (#A2332F sur charbon ≈ 3:1). `.linkbtn.gefahr`
               porte les deux thèmes. */}
@@ -6447,8 +6447,8 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die gemeldeten Zeiten zählen dann nicht für den Lohn. Der Mitarbeiter wird benachrichtigt."),
               gefahr:true,okLabel:tt("Ja, ablehnen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
-            if(!a||!a.ok)return;
-            istEntscheidGlockeNach(setIst(p=>({...(p||{}),[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}})),notificationsRepository,id,{st:"abgelehnt"});}}>{tt("ablehnen")}</button></div>);})}
+            if(!a||!a.ok)return;const istZusage=   // n°227a : idem, refus
+            setIst(p=>({...(p||{}),[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}}));istEntscheidGlockeNach(istZusage,notificationsRepository,id,{st:"abgelehnt"});}}>{tt("ablehnen")}</button></div>);})}
     </Sec>}
     {trend.wks.length>1&&<Sec n="↗" t={`Trend — letzte ${trend.wks.length} WOCHEN`}>
       {/* 05.09 (design premium) : ces deux titres de courbe vivaient en styles
