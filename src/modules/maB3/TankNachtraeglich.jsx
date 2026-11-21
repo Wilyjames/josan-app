@@ -12,7 +12,7 @@ import { tt } from "../../i18n.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
-import { frage } from "../../lib/frage.js";
+import { frage } from "../../lib/frage.js"; import { schalterAn } from "../../lib/schalterKarte.js";
 import { notfallEinreichen, notfallFehler, notfallMotivFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast
@@ -92,7 +92,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
 }
 
 export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNachtraeglichRepository }) {
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const [warnung, setWarnung] = useState(false); const [verstanden, setVerstanden] = useState(false);
   const maId = me && me.id;
   const tun = async (fn, ok, verlust = false) => {
     if (busy) return; setBusy(true);
@@ -115,7 +115,7 @@ export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNacht
     if (!d || !d.ok) return;
     await tun(() => repo.anfrageZurueckziehen({ anfrageId: a.id, maId, grund: d.text }), "Anfrage zurückgezogen");
   };
-  const verloren = async () => {
+  const verloren = async (gewarnt = false) => { if (gewarnt !== true && belegVerlustWarnungAn()) { setVerstanden(false); setWarnung(true); return; } setWarnung(false); setVerstanden(false);
     const d = await frage({ titel: tt("Beleg verloren?"), text: tt("Der Kraftstoff-Manager entscheidet. Bis dahin bleibt der Beleg offen."),
       eingabe: { label: tt("Was ist passiert? (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
     if (!d || !d.ok) return;
@@ -130,7 +130,38 @@ export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNacht
       {a.belegVerlustGemeldet && !a.belegVerlust && <p className="mx-nk-h" data-t04="verlust-gemeldet">{tt("Beleg verloren gemeldet — der Kraftstoff-Manager entscheidet.")}</p>}
       {offen && <button type="button" className="mx-btn line" data-a="tkKorrigieren" disabled={busy} onClick={korrigieren}>{tt("Korrigieren")}</button>}
       {offen && <button type="button" className="mx-btn line" data-a="tkZurueckziehen" disabled={busy} onClick={zurueckziehen}>{tt("Zurückziehen")}</button>}
-      {meldbar && <button type="button" className="mx-btn line" data-a="tkBelegVerloren" disabled={busy} onClick={verloren}>{tt("Beleg verloren")}</button>}
+      {meldbar && <button type="button" className="mx-btn line" data-a="tkBelegVerloren" disabled={busy} onClick={() => verloren()}>{tt("Beleg verloren")}</button>}{meldbar && warnung && <BelegVerlustWarnung busy={busy} verstanden={verstanden} onVerstanden={setVerstanden} onMelden={() => verloren(true)} onAbbrechen={() => setWarnung(false)} />}
+    </div>
+  );
+}
+
+// NUIT 21.11.2026 (M8.fuhrpark, n°190 — DÉCIDÉ propriétaire, TEXTE FIGÉ M3) — avant « Beleg verloren », l'avertissement de la
+// retenue sur salaire. Clé neuve AUS par défaut : read_from["kraftstoff:beleg_verlust_warnung_1121"] === "an" seulement ;
+// éteinte = l'écran d'hier. Aucune écriture lohn nouvelle (le Lohnabzug existant reste le seul chemin), aucun montant.
+// Fiche : docs/schalter/kraftstoff-beleg-verlust-warnung-1121.md. Banc : src/__tests__/m8-nuit-1121/beleg-verlust-warnung.test.jsx.
+export const BELEG_VERLUST_WARNUNG_SCHALTER = "kraftstoff:beleg_verlust_warnung_1121";
+export function belegVerlustWarnungAn() {
+  try { return schalterAn(BELEG_VERLUST_WARNUNG_SCHALTER) === true; } catch { return false; }
+}
+export const BELEG_VERLUST_WARNUNG_TEXT = Object.freeze({
+  titel: "Achtung: Abzug vom Lohn",
+  text: "Wenn du den Beleg als verloren meldest, wird der Betrag von deinem Lohn abgezogen. Das ist die Regel.",
+  haken: "Ich habe verstanden, dass der Betrag von meinem Lohn abgezogen wird.",
+  melden: "Beleg als verloren melden",
+  abbrechen: "Abbrechen",
+});
+export function BelegVerlustWarnung({ busy, verstanden = false, onVerstanden, onMelden, onAbbrechen }) {
+  const T = BELEG_VERLUST_WARNUNG_TEXT;
+  return (
+    <div role="alertdialog" aria-labelledby="tkVerlustWarnungTitel" data-t04="verlust-warnung" style={{ flexBasis: "100%" }}>
+      <p className="mx-nk-h" id="tkVerlustWarnungTitel"><strong>{tt(T.titel)}</strong></p>
+      <p>{tt(T.text)}</p>
+      <label data-t04="verlust-haken" style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, cursor: "pointer" }}>
+        <input type="checkbox" data-a="tkVerlustVerstanden" checked={!!verstanden} onChange={(e) => onVerstanden && onVerstanden(!!(e && e.target && e.target.checked))} />
+        <span>{tt(T.haken)}</span>
+      </label>
+      <button type="button" className="mx-btn line" data-a="tkVerlustAbbrechen" onClick={() => onAbbrechen && onAbbrechen()}>{tt(T.abbrechen)}</button>
+      <button type="button" className="mx-btn" data-a="tkVerlustMelden" disabled={!verstanden || !!busy} onClick={() => { if (verstanden && onMelden) onMelden(); }}>{tt(T.melden)}</button>
     </div>
   );
 }
