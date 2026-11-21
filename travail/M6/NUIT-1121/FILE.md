@@ -18,7 +18,7 @@
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | app, App.jsx 1+/1− l.20167 + repository.js | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
 | 15 | DURCH-1 constat sur position périmée | m8/nuit-conf2-rouges-1121 @d3ebb8649e (banc rouge seul) | app, PAIE | décidé : APRÈS CONF2-1, SEUL, OUI M3 ; mesure anwesen/ist/psaq d'abord |
 | 16 | ersetzt-hinweis (affichage remplacement d'un confirmé) | à venir | app, App.jsx, clé neuve planung:ersetzt_hinweis_1121 AUS | OUI M6 ; captures pour le propriétaire avant allumage ; SEUL |
-| 17 | css-m-chatname | m8/nuit-css-m-chatname-1121 @b26c4f3315 (arbre dbd8006ea14c) | CSS 1 ligne komm12-ma-premium.css | rendu (6j6d) ; train CSS |
+| 17 | css-chatname (m + d) | m8/nuit-css-d-chatname-1121 @f21e2a5ec5 (arbre fa730f0a0f07 ; contient b26c4f3315) | CSS 2 lignes komm12-ma-premium.css (l.150, l.215) | rendu (6j6d, a8qv) ; portes 0 ; train CSS |
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-rouges-1121 @73f2e78aa0 (banc rouge seul) | app, Bestätigung | APRÈS CONF2-1, SEUL, OUI M3 ; fréquence à mesurer |
 | 19 | ANWESEN-1 garde présence = occupant | à venir | app, PAIE | APRÈS CONF2-1, SEUL, OUI M3 |
 | 20 | mitteilung-loeschen-glocke | m8/nuit-mitteilung-loeschen-glocke-1121 @2b7f61735d | app (MsgsView) | clé mitteilungen:loeschen_glocke_1121 AUS + banc hors ligne + LAUF 4 demandés ; train d'app |
