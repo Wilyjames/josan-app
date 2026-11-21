@@ -43,3 +43,11 @@ Fichier complet : BRANCHES-HORS-PROD-0705Z.tsv (branche, date, état, nombres de
 | 20261121051500_m8_schaden_handfahrt.sql | m8/nuit-schaden-handfahrt-1121 m8/nuit-schaden-monat-zu-1121 |
 
 Appliquées en base mais absentes du dépôt de prod (registre à recaler) : 20261024120000_t10_divergenz_gezielt_aufheben, 20261112431340_t38_tabellen_klassen.
+
+## ANCIENS (avant la nuit du 21.11) — mesuré 08:25Z contre prod 2fa30c8c64 (agent de recensement, lecture seule)
+Registres relus : RESULTAT-AUDIT, FINI-NON-INTEGRE, TRI-AX1, OUBLIS-PAR-CONTENU, TRAIN-44, SUIVI-MAITRE T44/T45, M3/T44-1-LOTS, BILAN 39-42, AUDIT-AX2…
+1804 fonctions (dédoublonnées) : EN PROD 435 · ABSORBÉ autrement 314 · HORS PROD avec effet 602 · HORS PROD sans effet 332 · REFUSÉ 12 · ILLISIBLE 109 (dont paie : 323).
+Têtes HORS PROD avec effet : 314 (586 fonctions) = 53 paie/Bestätigung, 33 temps, 228 autres.
+Trains 44 et 45 : 113 points ; EN PROD 55, ABSORBÉ 38, HORS PROD avec effet 4 (P54b abandonné, P60a périmée, P47 « ne pas cueillir », P54c = seul vrai reste, paie), sans effet 7, refusé 1, ILLISIBLE 8 (T44.3, T44.4, T44.5 = paie ; T44.10/11/13/16 : gestes non mesurables par git).
+Le tableau complet (2179 lignes) reste hors du bus (il cite des textes de registres non relus ligne à ligne pour les noms) ; extraits sur demande.
+Suite : tri des 53 têtes paie/Bestätigung avec M3, puis les 33 temps ; P54c et T44.3-5 en premier.

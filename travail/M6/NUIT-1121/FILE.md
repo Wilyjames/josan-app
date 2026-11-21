@@ -325,3 +325,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 281 | [info] lot point : POINT F3 07:30Z (kiu5) : 2 oubliées CSS, 1 absente, 2 têtes périmées | — | — | traité 08:1xZ : n°274-276, n°183, n°204 corrigés |
 | 282 | [lot] Lohn-Monat « ‹ › Heute » survol 2,36:1 (LohnkostenAblage.jsx l.42), DEMANDE 0x5b | — (à coder, M8.css-desktop) | styles, sans clé | OUI M3 (0euj) : lot contraste seul 1+/1−, dans HN7 |
 | 283 | [constat] impression depuis le thème sombre : 66 vues illisibles (css-desktop 1uv2) | — | styles | M3 : PLUS TARD, lot à part sous clé AUS, pas cette nuit |
+| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | tri | à trier avec M3 (paie d'abord), puis F3 pour les têtes ; P54c en tête |

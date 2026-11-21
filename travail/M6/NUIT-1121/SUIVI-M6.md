@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 09:08 (Berlin). 283 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 09:12 (Berlin). 284 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -11,7 +11,7 @@ Mis à jour : 21/11 09:08 (Berlin). 283 sujets. Page : https://claude.ai/artifac
 | Train styles.js | 14 |
 | Train des bancs | 5 |
 | À poser seul | 13 |
-| Attend M3 (paie / Bestätigung) | 35 |
+| Attend M3 (paie / Bestätigung) | 36 |
 | Pour vous (décision) | 8 |
 | Condition avant pose ou allumage | 13 |
 | Constat à faire ou à mesurer | 35 |
@@ -190,7 +190,7 @@ Mis à jour : 21/11 09:08 (Berlin). 283 sujets. Page : https://claude.ai/artifac
 | 278 | [lot] gehalten-woche-glocke (planung r7) | m8/nuit-gehalten-woche-glocke-1121 @a644c0640b | OUI M3 pose AUS (e53261dfa2) ; pile des seuls, tête sur HN5 réparé |
 | 279 | [lot] sakra-anwesen-mesure (n°19b, Sakra state:anwesen) | m8/nuit-sakra-anwesen-mesure-1121 | OUI M3 pose (pile des seuls) ; tête sur HN5 réparé |
 
-## Attend M3 (paie / Bestätigung) (35)
+## Attend M3 (paie / Bestätigung) (36)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -229,6 +229,7 @@ Mis à jour : 21/11 09:08 (Berlin). 283 sujets. Page : https://claude.ai/artifac
 | 221 | [lot] bulletins A : pastille « neu » sur la Lohnabrechnung, sous clé AUS (OUI M3 cupy pour coder) | m8/nuit-lohnabrechnung-neu-1121 | RENDU @8c8661879a (40aq) ; clés lohn:abrechnung_loeschen_glocke_1121 + ma:lohn_neu_marke_1121 AUS ; SEUL (App.jsx), empilé sur css-lohn-feiertage ; OUI M3 |
 | 222 | [lot] CONF2-1 (b) : trou PROUVÉ — deux réponses hors ligne dans le même onglet, la 2e (gardée) n'est pas notée ; rangée effacée → les deux confirmations sous l'ancienne position (5lfh) | m8/nuit-conf2-1b-1121 @bc94fc0be0 | REMÈDE CODÉ @bc94fc0be0 (sur le banc rouge b08faedc90) ; RENDU F3 attendu ; revue CTRL + OUI M3 sur la tête ; posé avec CONF2-1 (dernier des seuls) |
 | 228 | [lot] n°19 ANWESEN-1 PAS COMMENCÉ ; mesure n°19b (Sakra, state:anwesen) acquittée PAS COMMENCÉE — pour la relève 5 de M8.conf2 (zfiz) | m8/nuit-anwesen-1-1121 @e8ba9b34de | OUI M3 POSE (5vun), pile des seuls ; tête de pose à bâtir sur HN5 réparé (M3 1mxf) ; allumage G3 |
+| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | à trier avec M3 (paie d'abord), puis F3 pour les têtes ; P54c en tête |
 
 ## Pour vous (décision) (8)
 
