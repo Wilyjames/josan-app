@@ -171,7 +171,7 @@ TRAIN N2 TÊTE DE POSE 04:44Z : @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + 
 | 142 | [lot] fz-zuordnung : l ancienne cloche contraire reste dans la liste (pnp7, 8n4n) | — | — | lot séparé plus tard si besoin |
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | — | plus tard, migration à part |
 | 144 | [lot] Nachtrag : cloches déjà périmées en prod non nettoyées (écriture de prod) (u7mp, 0svd, nxog) | — | — | lot à part si voulu |
-| 145 | [constat] écran Personal ~11 s en squelette quand la lecture de state:verwaltung tombe (hérité) (pnp7, geyv, ig69) | — | — | défaut séparé, à faire |
+| 145 | [constat] écran Personal ~11 s en squelette quand la lecture de state:verwaltung tombe (hérité) (pnp7, geyv, ig69) | — | — | MESURÉ (1a7s) : reprises postgrest-js 1·2·4 s → lot n°202 |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | — | à trancher M6 |
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | — | à trier |
 | 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | — | porté à M3 |
@@ -242,3 +242,6 @@ TRAIN N2 TÊTE DE POSE 04:44Z : @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + 
 | 199 | [lot] n°96 défaut (2) : ligne de chat « ✕ ABGELEHNT » absente au Postfach de la Disposition (4w5b) | à coder F3 | app, Bestätigung, clé AUS | après CONF2-1, OUI M3 |
 | 200 | [mesure] n°96 défaut (1) : projection v1 state:conf non écrite — qui lit encore state:conf ? (4w5b) | à mesurer F3 | — | lot seulement si lecteur vivant |
 | 201 | [lot] n°96 défaut (5) : réponse gardée non notée par ohneNetzMerken → deux réponses hors ligne sortent de la protection CONF2-1 (4w5b) | session conf2 F3 | app, PAIE | banc rouge d abord, OUI M3 |
+| 202 | [lot] n°145 : une reprise au lieu de trois sur 503/520 (postgrest-js), src/supabase.js l.60, clé neuve AUS (1a7s) | à coder F3 (M8.personal) | app, couche de lecture, clé AUS | SEUL, revue CTRL ; allumage avec R9 Personal + Lohn |
+| 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | à coder F3 | app, texte seul, sans clé | train suivant |
+| 204 | [lot] banc de mesure n°145 @0635d83a72 | m8/nuit-personal-lesefehler-mesure-1121 | bancs | relecture F3 puis train des bancs |
