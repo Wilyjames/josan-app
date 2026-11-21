@@ -11,8 +11,11 @@ const TABELLEN = [
   "<thead><tr><th>Code</th><th>Kürzel</th><th>Bezeichnung</th><th>Herkunft</th><th></th></tr></thead>",
   "<thead><tr><th>Erste Funktion (zählt für den Lohn)</th><th>Zweite Funktion</th><th>Im Menü</th><th></th></tr></thead>",
   '<thead><tr><th class="num">Code</th><th>Kürzel</th><th>Erste Funktion (zählt für den Lohn)</th>',
+  // HOTFIX 21.11 (M8, m8/nuit-schreibrechte-karten-1121) : « Schreibrechte », vide au téléphone, en cartes à son tour ;
+  // son tableau porte en plus la classe tbl-schreibrechte (ramenée aussi : la base n'en avait pas).
+  "<thead><tr><th>Bereich</th><th>Rollen</th><th></th></tr></thead>",
 ];
-const OEFFNUNG = /<div class="table-scroll ts-karten"([^>]*)><table class="tbl tbl-karten">/g;
+const OEFFNUNG = /<div class="table-scroll ts-karten"([^>]*)><table class="tbl tbl-karten(?: tbl-schreibrechte)?">/g;
 
 /** E2 : le DOM rendu → la forme d'avant a2-stamm pour les trois tableaux. */
 export function a2StammHtml(html) {
