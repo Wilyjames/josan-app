@@ -26,7 +26,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { unterkunftRepository, unterkunftVertragRepository,
   unterkunftZuordnungRepository, unterkunftZahlungRepository,
-  UNTERKUNFT_BELEGUNG_EMPFAENGER } from "../repository.js";
+  UNTERKUNFT_BELEGUNG_EMPFAENGER, _ukGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { belegungAm, koepfeAm, kapazitaetsBilanz, auslastungAm, naechteImMonat,
   monatsKostenAm, vertragsEndeAm, zahlungVorgabe, zahlungStatus,
@@ -64,7 +64,7 @@ describe("R13 · A5 — les bords du lieu", () => {
   it("① une maison SANS LIT : aucune place ne s'invente, aucun taux ne se divise par zero", async () => {
     // `plaetze` vaut 0 : le garde refuse un nombre NEGATIF, pas l'absence.
     const u = await unterkunftRepository.anlegen({ name: "P-R13-A5-KEIN-BETT",
-      typ: "Wohnung", adresse: "P-R13-Str. 0", baustelle: "P-R13-BAU-A" }, AKTEUR);
+      typ: "Wohnung", adresse: "P-R13-Str. 0", baustelle: "P-R13-BAU-A" }, AKTEUR); await _ukGlockenRuhe();
     const h = (await unterkunftRepository.liste()).find((x) => x.id === u.id);
     expect(h.plaetze).toBe(0);
     expect(auslastungAm(h, "2026-09-15", [])).toBeNull();        // pas de taux sans capacite
@@ -78,7 +78,7 @@ describe("R13 · A5 — les bords du lieu", () => {
   it("② une occupation d'UNE SEULE NUIT : elle compte pour un, et pour un seul jour", async () => {
     const u = await haus("P-R13-A5-EINE-NACHT", 3);
     await unterkunftRepository.belegen(u.id,
-      { maId: "P-R13-MA-1", name: "P-R13-Eine-Nacht", von: "2026-09-15", bis: "2026-09-15" }, AKTEUR);
+      { maId: "P-R13-MA-1", name: "P-R13-Eine-Nacht", von: "2026-09-15", bis: "2026-09-15" }, AKTEUR); await _ukGlockenRuhe();
     const h = (await unterkunftRepository.liste()).find((x) => x.id === u.id);
     expect(belegungAm(h, "2026-09-14")).toHaveLength(0);
     expect(belegungAm(h, "2026-09-15")).toHaveLength(1);
@@ -91,10 +91,10 @@ describe("R13 · A5 — les bords du lieu", () => {
     const u = await haus("P-R13-A5-ZWEI-VERTRAEGE", 4);
     await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,
       partner: "P-R13-Vermieter-ALT", von: "2026-08-01", bis: "2026-09-15",
-      betrag: 600, nebenkosten: 0 }, AKTEUR);
+      betrag: 600, nebenkosten: 0 }, AKTEUR); await _ukGlockenRuhe();
     await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,
       partner: "P-R13-Vermieter-NEU", von: "2026-09-10", bis: "",
-      betrag: 950, nebenkosten: 50 }, AKTEUR);
+      betrag: 950, nebenkosten: 50 }, AKTEUR); await _ukGlockenRuhe();
     const [liste, vertraege] = await Promise.all([
       unterkunftRepository.liste(), unterkunftVertragRepository.liste()]);
     const h = liste.find((x) => x.id === u.id);
@@ -114,8 +114,8 @@ describe("R13 · A5 — les bords du lieu", () => {
   it("④ LE VERSEMENT DE ZERO n'existe pas : la porte le refuse, et rien ne bouge", async () => {
     const u = await haus("P-R13-A5-NULL", 3);
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,
-      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 500, nebenkosten: 0 }, AKTEUR);
-    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR);
+      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 500, nebenkosten: 0 }, AKTEUR); await _ukGlockenRuhe();
+    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR); await _ukGlockenRuhe();
     const id = `uz:${v.id}:2026-09`;
     for (const betrag of [0, -100, "", null]) {
       await expect(unterkunftZahlungRepository.erfassen(id, { betrag }, AKTEUR))
@@ -130,11 +130,11 @@ describe("R13 · A5 — les bords du lieu", () => {
   it("⑤ une fin ANTERIEURE au debut se refuse aux TROIS portes de sortie (repare le 03.09)", async () => {
     const u = await haus("P-R13-A5-VERKEHRT", 3);
     const b = await unterkunftRepository.belegen(u.id,
-      { name: "P-R13-Rueckwaerts", von: "2026-09-10", bis: "" }, AKTEUR);
+      { name: "P-R13-Rueckwaerts", von: "2026-09-10", bis: "" }, AKTEUR); await _ukGlockenRuhe();
     const z = await unterkunftZuordnungRepository.anlegen({ unterkunftId: u.id,
-      baustelle: "P-R13-BAU-A", von: "2026-09-10", bis: "", geplant: 1 }, AKTEUR);
+      baustelle: "P-R13-BAU-A", von: "2026-09-10", bis: "", geplant: 1 }, AKTEUR); await _ukGlockenRuhe();
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,
-      partner: "P-R13-Vermieter", von: "2026-09-10", bis: "", betrag: 500 }, AKTEUR);
+      partner: "P-R13-Vermieter", von: "2026-09-10", bis: "", betrag: 500 }, AKTEUR); await _ukGlockenRuhe();
 
     await expect(unterkunftRepository.freigeben(u.id, b.id, "2026-09-01", AKTEUR))
       .rejects.toThrow(/Ende liegt vor dem Beginn/);
@@ -160,13 +160,13 @@ describe("R13 · A6 — le geste rejoue", () => {
   it("① F5 EN PLEIN VERSEMENT : regenerer le plan ne remet AUCUN compteur a zero", async () => {
     const u = await haus("P-R13-A6-F5", 3);
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,
-      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR);
-    const plan1 = await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR);
+      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR); await _ukGlockenRuhe();
+    const plan1 = await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR); await _ukGlockenRuhe();
     const id = `uz:${v.id}:2026-09`;
-    await unterkunftZahlungRepository.erfassen(id, { betrag: 300 }, AKTEUR);
+    await unterkunftZahlungRepository.erfassen(id, { betrag: 300 }, AKTEUR); await _ukGlockenRuhe();
 
     // L'operateur recharge l'ecran et reclique « Zahlungsplan bis heute ».
-    const plan2 = await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR);
+    const plan2 = await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR); await _ukGlockenRuhe();
     const zahlungen = await unterkunftZahlungRepository.liste();
     expect(plan1).toHaveLength(plan2.length);
     expect(zahlungen.filter((z) => z.vertragId === v.id)).toHaveLength(1);   // aucun doublon
@@ -178,10 +178,10 @@ describe("R13 · A6 — le geste rejoue", () => {
   it("② LE DOUBLE PAIEMENT : les versements S'AJOUTENT — et la boite ne propose plus rien apres", async () => {
     const u = await haus("P-R13-A6-DOPPEL", 3);
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,
-      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR);
-    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR);
+      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR); await _ukGlockenRuhe();
+    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR); await _ukGlockenRuhe();
     const id = `uz:${v.id}:2026-09`;
-    await unterkunftZahlungRepository.erfassen(id, { betrag: 800 }, AKTEUR);
+    await unterkunftZahlungRepository.erfassen(id, { betrag: 800 }, AKTEUR); await _ukGlockenRuhe();
     let z = (await unterkunftZahlungRepository.liste()).find((x) => x.id === id);
     expect(zahlungStatus(z, "2026-09-20")).toBe("Bezahlt");
     // La boite d'encaissement ne propose plus AUCUN montant : le geste
@@ -190,7 +190,7 @@ describe("R13 · A6 — le geste rejoue", () => {
     // PR-verw-c-05 : sans confirmation, l'échéance soldée refuse (deux postes, même loyer).
     await expect(unterkunftZahlungRepository.erfassen(id, { betrag: 800 }, AKTEUR)).rejects.toThrow(/bereits bezahlt/);
     // Et si quelqu'un force la main (confirmation nommée), l'excedent est VISIBLE, jamais gomme.
-    await unterkunftZahlungRepository.erfassen(id, { betrag: 800, ueberzahlungBestaetigt: true }, AKTEUR);
+    await unterkunftZahlungRepository.erfassen(id, { betrag: 800, ueberzahlungBestaetigt: true }, AKTEUR); await _ukGlockenRuhe();
     z = (await unterkunftZahlungRepository.liste()).find((x) => x.id === id);
     expect(z.betragIst).toBe(1600);
     const spuren = (await verlaufListe("unterkunft")).filter((e) => e.aktion === "zahlung_erfasst");
@@ -202,9 +202,9 @@ describe("R13 · A6 — le geste rejoue", () => {
   it("③ LA DOUBLE OCCUPATION DU MEME LIT : la porte du plan refuse de poser deux fois le meme jour", async () => {
     const u = await haus("P-R13-A6-BETT", 2);
     await unterkunftRepository.tagSetzen({ maId: "P-R13-MA-3", name: "P-R13-Doppelt",
-      datum: "2026-09-15", unterkunftId: u.id }, AKTEUR);
+      datum: "2026-09-15", unterkunftId: u.id }, AKTEUR); await _ukGlockenRuhe();
     const zweites = await unterkunftRepository.tagSetzen({ maId: "P-R13-MA-3",
-      name: "P-R13-Doppelt", datum: "2026-09-15", unterkunftId: u.id }, AKTEUR);
+      name: "P-R13-Doppelt", datum: "2026-09-15", unterkunftId: u.id }, AKTEUR); await _ukGlockenRuhe();
     expect(zweites.some((x) => x.aktion === "tag_gesetzt")).toBe(false);   // rien de neuf
     const h = (await unterkunftRepository.liste()).find((x) => x.id === u.id);
     expect(belegungAm(h, "2026-09-15")).toHaveLength(1);
@@ -214,10 +214,10 @@ describe("R13 · A6 — le geste rejoue", () => {
   it("④ la cloche 168 rejouee ne s'empile pas : id deterministe par occupation", async () => {
     const u = await haus("P-R13-A6-GLOCKE", 3);
     await unterkunftRepository.tagSetzen({ name: "P-R13-Namenlos",
-      datum: "2026-09-15", unterkunftId: u.id }, AKTEUR);
+      datum: "2026-09-15", unterkunftId: u.id }, AKTEUR); await _ukGlockenRuhe();
     const eins = await ohneKonto();
     await unterkunftRepository.tagSetzen({ name: "P-R13-Namenlos",
-      datum: "2026-09-15", unterkunftId: u.id }, AKTEUR);
+      datum: "2026-09-15", unterkunftId: u.id }, AKTEUR); await _ukGlockenRuhe();
     expect(await ohneKonto()).toHaveLength(eins.length);
   });
 });
@@ -232,7 +232,7 @@ describe("R13 · A7 — quand quelque chose lache", () => {
       .mockRejectedValue(new Error("P-R13-Netz weg"));
     // Le geste ne doit PAS echouer parce que l'avis n'est pas parti.
     const b = await unterkunftRepository.belegen(u.id,
-      { name: "P-R13-Trotzdem", von: "2026-09-01", bis: "" }, AKTEUR);
+      { name: "P-R13-Trotzdem", von: "2026-09-01", bis: "" }, AKTEUR); await _ukGlockenRuhe();
     expect(b.id).toBeTruthy();
     expect(kaputt).toHaveBeenCalled();
     const h = (await unterkunftRepository.liste()).find((x) => x.id === u.id);
@@ -243,8 +243,8 @@ describe("R13 · A7 — quand quelque chose lache", () => {
   it("② LE VERSEMENT INTERROMPU : une echeance inconnue rejette, et RIEN n'est ecrit", async () => {
     const u = await haus("P-R13-A7-ABBRUCH", 3);
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,
-      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR);
-    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR);
+      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR); await _ukGlockenRuhe();
+    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR); await _ukGlockenRuhe();
     const vorher = await unterkunftZahlungRepository.liste();
     await expect(unterkunftZahlungRepository.erfassen("uz:P-R13-KEIN-VERTRAG:2026-09",
       { betrag: 800 }, AKTEUR)).rejects.toThrow(/nicht gefunden/i);
@@ -258,12 +258,12 @@ describe("R13 · A7 — quand quelque chose lache", () => {
     const kaputt = vi.spyOn(notificationsRepository, "sende")
       .mockRejectedValue(new Error("P-R13-Netz weg"));
     await unterkunftRepository.tagSetzen({ name: "P-R13-Wieder",
-      datum: "2026-09-15", unterkunftId: u.id }, AKTEUR);
+      datum: "2026-09-15", unterkunftId: u.id }, AKTEUR); await _ukGlockenRuhe();
     expect(await ohneKonto()).toHaveLength(0);                    // rien n'est parti
     kaputt.mockRestore();
     // Le reseau revient ; l'operateur repose la meme journee.
     await unterkunftRepository.tagSetzen({ name: "P-R13-Wieder",
-      datum: "2026-09-16", unterkunftId: u.id }, AKTEUR);
+      datum: "2026-09-16", unterkunftId: u.id }, AKTEUR); await _ukGlockenRuhe();
     const c = await ohneKonto();
     expect(c).toHaveLength(UNTERKUNFT_BELEGUNG_EMPFAENGER.length);   // UNE fois, pas deux
     expect(c[0].text).toContain("P-R13-Wieder");
@@ -301,10 +301,10 @@ describe("R13 · TRANSVERSAL — concurrence", () => {
     const a = await haus("P-R13-QUER-A", 3);
     const c = await haus("P-R13-QUER-B", 3);
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: a.id,
-      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR);
-    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR);
+      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR); await _ukGlockenRuhe();
+    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR); await _ukGlockenRuhe();
     await unterkunftRepository.belegen(a.id,
-      { maId: "P-R13-MA-Z", name: "P-R13-Zugleich", von: "2026-09-01", bis: "2026-09-30" }, AKTEUR);
+      { maId: "P-R13-MA-Z", name: "P-R13-Zugleich", von: "2026-09-01", bis: "2026-09-30" }, AKTEUR); await _ukGlockenRuhe();
 
     await Promise.all([
       unterkunftZahlungRepository.erfassen(`uz:${v.id}:2026-09`, { betrag: 250 }, "P-R13-OP-KASSE"),
@@ -323,14 +323,14 @@ describe("R13 · TRANSVERSAL — integrite et cascades", () => {
   it("① la maison et TOUTES ses dependances : ce qui n'a plus d'objet part, la comptabilite reste", async () => {
     const u = await haus("P-R13-QUER-INTEG", 4);
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,
-      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR);
-    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR);
-    await unterkunftZahlungRepository.erfassen(`uz:${v.id}:2026-09`, { betrag: 800 }, AKTEUR);
+      partner: "P-R13-Vermieter", von: "2026-09-01", bis: "", betrag: 800, nebenkosten: 0 }, AKTEUR); await _ukGlockenRuhe();
+    await unterkunftZahlungRepository.planErzeugen(v.id, "2026-09", AKTEUR); await _ukGlockenRuhe();
+    await unterkunftZahlungRepository.erfassen(`uz:${v.id}:2026-09`, { betrag: 800 }, AKTEUR); await _ukGlockenRuhe();
     await unterkunftZuordnungRepository.anlegen({ unterkunftId: u.id,
-      baustelle: "P-R13-BAU-A", von: "2026-09-01", bis: "", geplant: 2 }, AKTEUR);
-    await unterkunftRepository.belegen(u.id, { name: "P-R13-Bewohner", von: "2026-09-01" }, AKTEUR);
+      baustelle: "P-R13-BAU-A", von: "2026-09-01", bis: "", geplant: 2 }, AKTEUR); await _ukGlockenRuhe();
+    await unterkunftRepository.belegen(u.id, { name: "P-R13-Bewohner", von: "2026-09-01" }, AKTEUR); await _ukGlockenRuhe();
 
-    await unterkunftRepository.loeschen(u.id, AKTEUR, "P-R13-Standort geschlossen");
+    await unterkunftRepository.loeschen(u.id, AKTEUR, "P-R13-Standort geschlossen"); await _ukGlockenRuhe();
     expect((await unterkunftZuordnungRepository.liste())).toHaveLength(0);
     const zahlung = (await unterkunftZahlungRepository.liste()).find((x) => x.vertragId === v.id);
     expect(zahlung.betragIst).toBe(800);                          // l'euro encaisse ne s'efface pas
@@ -342,13 +342,13 @@ describe("R13 · TRANSVERSAL — integrite et cascades", () => {
     const a = await haus("P-R13-QUER-PLAN-A", 3);
     const c = await haus("P-R13-QUER-PLAN-B", 3);
     await unterkunftVertragRepository.anlegen({ unterkunftId: a.id,
-      partner: "P-R13-V-A", von: "2026-09-01", bis: "", betrag: 600, nebenkosten: 0 }, AKTEUR);
+      partner: "P-R13-V-A", von: "2026-09-01", bis: "", betrag: 600, nebenkosten: 0 }, AKTEUR); await _ukGlockenRuhe();
     await unterkunftVertragRepository.anlegen({ unterkunftId: c.id,
-      partner: "P-R13-V-B", von: "2026-09-01", bis: "", betrag: 900, nebenkosten: 0 }, AKTEUR);
+      partner: "P-R13-V-B", von: "2026-09-01", bis: "", betrag: 900, nebenkosten: 0 }, AKTEUR); await _ukGlockenRuhe();
     await unterkunftRepository.belegen(a.id,
-      { maId: "P-R13-MA-P", name: "P-R13-Planmann", von: "2026-09-01", bis: "2026-09-30" }, AKTEUR);
+      { maId: "P-R13-MA-P", name: "P-R13-Planmann", von: "2026-09-01", bis: "2026-09-30" }, AKTEUR); await _ukGlockenRuhe();
     await unterkunftRepository.tagSetzen({ maId: "P-R13-MA-P", name: "P-R13-Planmann",
-      datum: "2026-09-20", unterkunftId: c.id }, AKTEUR);
+      datum: "2026-09-20", unterkunftId: c.id }, AKTEUR); await _ukGlockenRuhe();
 
     const [liste, vertraege] = await Promise.all([
       unterkunftRepository.liste(), unterkunftVertragRepository.liste()]);

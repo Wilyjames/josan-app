@@ -45,7 +45,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
-import { unterkunftRepository } from "../repository.js";
+import { unterkunftRepository, _ukGlockenRuhe } from "../repository.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 import { hausKonflikte, hausWarnungText, hausKonfliktSatz, selbeKopf,
   doppelBelegungen } from "../logic.js";
@@ -85,9 +85,9 @@ async function derDoppelteGriff(extra = {}) {
   const l = await linden();
   const r = await rosen();
   const bL = await unterkunftRepository.belegen(l.id,
-    { name: KOPF, von: VON_LINDEN, bis: BIS_LINDEN }, AKTEUR);
+    { name: KOPF, von: VON_LINDEN, bis: BIS_LINDEN }, AKTEUR); await _ukGlockenRuhe();
   const bR = await unterkunftRepository.belegen(r.id,
-    { name: KOPF, von: VON, bis: BIS_ROSEN, ...extra }, AKTEUR);
+    { name: KOPF, von: VON, bis: BIS_ROSEN, ...extra }, AKTEUR); await _ukGlockenRuhe();
   return { l, r, bL, bR };
 }
 
@@ -146,11 +146,11 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
   it("③b rejouer le geste REMPLACE l'avis, il ne l'empile pas (regle 19)", async () => {
     const { l, r } = await (async () => {
       const a = await linden(); const b = await rosen();
-      await unterkunftRepository.belegen(a.id, { name: KOPF, von: VON_LINDEN, bis: BIS_LINDEN }, AKTEUR);
+      await unterkunftRepository.belegen(a.id, { name: KOPF, von: VON_LINDEN, bis: BIS_LINDEN }, AKTEUR); await _ukGlockenRuhe();
       return { l: a, r: b };
     })();
-    await unterkunftRepository.belegen(r.id, { name: KOPF, von: VON, bis: BIS_ROSEN }, AKTEUR);
-    await unterkunftRepository.belegen(r.id, { name: KOPF, von: VON, bis: BIS_ROSEN }, AKTEUR);
+    await unterkunftRepository.belegen(r.id, { name: KOPF, von: VON, bis: BIS_ROSEN }, AKTEUR); await _ukGlockenRuhe();
+    await unterkunftRepository.belegen(r.id, { name: KOPF, von: VON, bis: BIS_ROSEN }, AKTEUR); await _ukGlockenRuhe();
     const meine = (await glockeUnterkunft())
       .filter((n) => n && n.typ === "unterkunft_haus_doppelt");
     // Deux occupations distinctes ⇒ deux avis distincts, chacun sur SON id :
@@ -163,7 +163,7 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
   it("④ la commande ANNONCE le double loyer comme un effet du geste", async () => {
     const l = await linden();
     const r = await rosen();
-    await unterkunftRepository.belegen(l.id, { name: KOPF, von: VON_LINDEN, bis: BIS_LINDEN }, AKTEUR);
+    await unterkunftRepository.belegen(l.id, { name: KOPF, von: VON_LINDEN, bis: BIS_LINDEN }, AKTEUR); await _ukGlockenRuhe();
     const { auswirkungen } = await unterkunftZuordnen({
       unterkunftId: r.id, akteur: AKTEUR, drole: "unterkunft",
       belegung: { name: KOPF, von: VON, bis: BIS_ROSEN } });
@@ -179,7 +179,7 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
   it("④b une tete qui ne dort QUE la ne declenche rien (le bruit tuerait l'alerte)", async () => {
     const l = await linden();
     const r = await rosen();
-    await unterkunftRepository.belegen(l.id, { name: KOPF, von: VON_LINDEN, bis: BIS_LINDEN }, AKTEUR);
+    await unterkunftRepository.belegen(l.id, { name: KOPF, von: VON_LINDEN, bis: BIS_LINDEN }, AKTEUR); await _ukGlockenRuhe();
     const { auswirkungen } = await unterkunftZuordnen({
       unterkunftId: r.id, akteur: AKTEUR, drole: "unterkunft",
       belegung: { name: "P-KETTE-S54-9", von: VON, bis: BIS_ROSEN } });
@@ -191,9 +191,9 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
     const l = await linden();
     const r = await rosen();
     await unterkunftRepository.belegen(l.id,
-      { name: KOPF, von: "2026-09-01", bis: "2026-09-13" }, AKTEUR);
+      { name: KOPF, von: "2026-09-01", bis: "2026-09-13" }, AKTEUR); await _ukGlockenRuhe();
     const b = await unterkunftRepository.belegen(r.id,
-      { name: KOPF, von: VON, bis: BIS_ROSEN }, AKTEUR);
+      { name: KOPF, von: VON, bis: BIS_ROSEN }, AKTEUR); await _ukGlockenRuhe();
     expect(b.hausKonflikte, "le 13 finit, le 14 commence — c'est un demenagement")
       .toHaveLength(0);
   });
@@ -242,8 +242,8 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
 
   it("⑥b deux sejours dans la MEME maison ne sont pas un double loyer", async () => {
     const l = await linden();
-    await unterkunftRepository.belegen(l.id, { name: KOPF, von: VON, bis: BIS_ROSEN, bett: "B1" }, AKTEUR);
-    await unterkunftRepository.belegen(l.id, { name: KOPF, von: VON, bis: BIS_ROSEN, bett: "B2" }, AKTEUR);
+    await unterkunftRepository.belegen(l.id, { name: KOPF, von: VON, bis: BIS_ROSEN, bett: "B1" }, AKTEUR); await _ukGlockenRuhe();
+    await unterkunftRepository.belegen(l.id, { name: KOPF, von: VON, bis: BIS_ROSEN, bett: "B2" }, AKTEUR); await _ukGlockenRuhe();
     const liste = await unterkunftRepository.liste();
     expect(doppelBelegungen(liste, VON, { bis: BIS_LINDEN }),
       "c'est le LIT qui parle alors (bettKonflikte), pas la maison").toHaveLength(0);
@@ -254,7 +254,7 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
     // Britta Sommer borne le sejour du Lindenweg a la veille du transfert :
     // c'est le champ « bis » de la ligne (UnterkunftHaeuser), rien d'autre.
     const nb = await unterkunftRepository.belegungAendern(l.id, bL.id,
-      { bis: "2026-09-13" }, AKTEUR);
+      { bis: "2026-09-13" }, AKTEUR); await _ukGlockenRuhe();
     expect(nb.hausKonflikte, "l'homme ne dort plus deux fois").toHaveLength(0);
     expect(nb.hausWarnung).toBe("");
     const liste = await unterkunftRepository.liste();
@@ -269,7 +269,7 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
     expect((await glockeUnterkunft())
       .filter((n) => n && n.typ === "unterkunft_haus_doppelt"),
     "l'avis est ne").toHaveLength(1);
-    await unterkunftRepository.belegungAendern(l.id, bL.id, { bis: "2026-09-13" }, AKTEUR);
+    await unterkunftRepository.belegungAendern(l.id, bL.id, { bis: "2026-09-13" }, AKTEUR); await _ukGlockenRuhe();
     expect((await glockeUnterkunft())
       .filter((n) => n && n.typ === "unterkunft_haus_doppelt"),
     "l'avis pose sur l'AUTRE maison part quand c'est ICI qu'on raccourcit")
@@ -278,7 +278,7 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
 
   it("⑦c « ↩ auszieht heute » eteint le meme avis — les deux portes s'accordent", async () => {
     const { l, bL } = await derDoppelteGriff();
-    await unterkunftRepository.freigeben(l.id, bL.id, "2026-09-13", AKTEUR);
+    await unterkunftRepository.freigeben(l.id, bL.id, "2026-09-13", AKTEUR); await _ukGlockenRuhe();
     expect((await glockeUnterkunft())
       .filter((n) => n && n.typ === "unterkunft_haus_doppelt"),
     "la cloche ne survit pas selon la porte empruntee").toHaveLength(0);
@@ -286,7 +286,7 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
 
   it("⑧ la maison supprimee emporte l'avis — jamais d'orpheline (regle S55)", async () => {
     const { r } = await derDoppelteGriff();
-    await unterkunftRepository.loeschen(r.id, AKTEUR, "P-KETTE-S53 · fin de mesure");
+    await unterkunftRepository.loeschen(r.id, AKTEUR, "P-KETTE-S53 · fin de mesure"); await _ukGlockenRuhe();
     expect((await glockeUnterkunft())
       .filter((n) => n && n.typ === "unterkunft_haus_doppelt"),
     "une cloche qui nomme une maison disparue ne s'explique plus").toHaveLength(0);

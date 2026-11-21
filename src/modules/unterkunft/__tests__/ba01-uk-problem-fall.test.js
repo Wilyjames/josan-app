@@ -29,7 +29,7 @@ const glocken = (drole) => notificationsRepository.list({ art: "dispo", drole })
 describe("Unterkunft-Problem · le signalement est un cas", () => {
   it("melden STOCKE un cas ouvert (haus, text, maId, von, statut) — rouge sur la prod 33 : aucun magasin", async () => {
     const u = await haus();
-    const p = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster");
+    const p = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster"); await repo._ukGlockenRuhe();
     const s = await sGet(KEY, {});
     expect(Array.isArray(s.probleme) && s.probleme.length).toBe(1);
     expect(s.probleme[0]).toMatchObject({ id: p.id, unterkunftId: u.id, haus: "Haus Linde", text: "Anna Muster: Heizung aus", status: "offen", maId: "m-1", von: "Anna Muster" });
@@ -37,14 +37,14 @@ describe("Unterkunft-Problem · le signalement est un cas", () => {
 
   it("sans maId (écran legacy), l'id vient de la fiche par le nom — le serveur n'accepte que SON id", async () => {
     const u = await haus();
-    await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Bert Beispiel: Schlüssel fehlt" }, "Bert Beispiel");
+    await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Bert Beispiel: Schlüssel fehlt" }, "Bert Beispiel"); await repo._ukGlockenRuhe();
     expect((await sGet(KEY, {})).probleme[0].maId).toBe("m-2");
   });
 
   it("le même cas OUVERT ne s'empile pas ; les trois cloches portent l'id du cas", async () => {
     const u = await haus();
-    const a = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster");
-    const b = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster");
+    const a = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster"); await repo._ukGlockenRuhe();
+    const b = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster"); await repo._ukGlockenRuhe();
     expect(b.id).toBe(a.id);
     expect((await sGet(KEY, {})).probleme).toHaveLength(1);
     for (const d of repo.UNTERKUNFT_PROBLEM_EMPFAENGER)
@@ -53,9 +53,9 @@ describe("Unterkunft-Problem · le signalement est un cas", () => {
 
   it("erledigen : réponse obligatoire ; statut erledigt, Verlauf, cloche au MA, les trois cloches retirées", async () => {
     const u = await haus();
-    const p = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster");
+    const p = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster"); await repo._ukGlockenRuhe();
     await expect(repo.unterkunftProblemErledigen(p.id, { antwort: "  ", akteur: "Uta Unterkunft" })).rejects.toThrow(/Antwort ist Pflicht/);
-    const z = await repo.unterkunftProblemErledigen(p.id, { antwort: "Techniker kommt morgen", akteur: "Uta Unterkunft", drole: "unterkunft" });
+    const z = await repo.unterkunftProblemErledigen(p.id, { antwort: "Techniker kommt morgen", akteur: "Uta Unterkunft", drole: "unterkunft" }); await repo._ukGlockenRuhe();
     expect(z).toMatchObject({ status: "erledigt", antwort: "Techniker kommt morgen", erledigtVon: "Uta Unterkunft" });
     expect((await sGet(KEY, {})).probleme[0].status).toBe("erledigt");
     expect((await verlaufListe()).some((e) => e.aktion === "problem_erledigt" && e.ref === p.id)).toBe(true);
@@ -65,15 +65,15 @@ describe("Unterkunft-Problem · le signalement est un cas", () => {
       expect((await glocken(d)).some((n) => n.id === `uk-problem:${p.id}:${d}`), d).toBe(false);
     // idempotent : un second « erledigt » ne retrace pas
     const n = (await verlaufListe()).filter((e) => e.aktion === "problem_erledigt").length;
-    await repo.unterkunftProblemErledigen(p.id, { antwort: "noch mal", akteur: "Uta Unterkunft" });
+    await repo.unterkunftProblemErledigen(p.id, { antwort: "noch mal", akteur: "Uta Unterkunft" }); await repo._ukGlockenRuhe();
     expect((await verlaufListe()).filter((e) => e.aktion === "problem_erledigt").length).toBe(n);
   });
 
   it("T03 · cycle complet : offen → in Bearbeitung (commentaire) → erledigt ; une cloche au MA à chaque changement", async () => {
     const u = await haus();
-    const p = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster");
+    const p = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster"); await repo._ukGlockenRuhe();
     expect(p.status).toBe("offen");
-    const b = await repo.unterkunftProblemUebernehmen(p.id, { kommentar: "Wir rufen den Vermieter an", akteur: "Uta Unterkunft", drole: "unterkunft" });
+    const b = await repo.unterkunftProblemUebernehmen(p.id, { kommentar: "Wir rufen den Vermieter an", akteur: "Uta Unterkunft", drole: "unterkunft" }); await repo._ukGlockenRuhe();
     expect(b).toMatchObject({ status: "in_bearbeitung", kommentar: "Wir rufen den Vermieter an", inBearbeitungVon: "Uta Unterkunft" });
     let ma = await notificationsRepository.list({ art: "ma", id: "m-1" });
     expect(ma.some((n) => n.id === `uk-problem-status:${p.id}:in_bearbeitung`)).toBe(true);
@@ -81,7 +81,7 @@ describe("Unterkunft-Problem · le signalement est un cas", () => {
     for (const d of repo.UNTERKUNFT_PROBLEM_EMPFAENGER)
       expect((await glocken(d)).some((n) => n.id === `uk-problem:${p.id}:${d}`), d).toBe(true);
     expect((await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster")).id).toBe(p.id);
-    await repo.unterkunftProblemErledigen(p.id, { antwort: "Heizung läuft wieder", akteur: "Uta Unterkunft", drole: "unterkunft" });
+    await repo.unterkunftProblemErledigen(p.id, { antwort: "Heizung läuft wieder", akteur: "Uta Unterkunft", drole: "unterkunft" }); await repo._ukGlockenRuhe();
     ma = await notificationsRepository.list({ art: "ma", id: "m-1" });
     expect(ma.some((n) => n.id === `uk-problem-antwort:${p.id}`)).toBe(true);
     const v = (await verlaufListe()).map((e) => e.aktion);
@@ -92,7 +92,7 @@ describe("Unterkunft-Problem · le signalement est un cas", () => {
 
   it("erledigen refuse un profil sans droit d'écriture Unterkunft (kraftstoff)", async () => {
     const u = await haus();
-    const p = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster");
+    const p = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster"); await repo._ukGlockenRuhe();
     await expect(repo.unterkunftProblemErledigen(p.id, { antwort: "x", akteur: "K", drole: "kraftstoff" })).rejects.toThrow(/Keine Berechtigung/);
     expect((await sGet(KEY, {})).probleme[0].status).toBe("offen");
   });

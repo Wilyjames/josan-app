@@ -67,7 +67,7 @@ vi.mock("../../notifications/repository.js", async (importOriginal) => {
 });
 
 const { unterkunftRepository, unterkunftZuordnungRepository,
-  UNTERKUNFT_KAPAZITAET_EMPFAENGER } = await import("../repository.js");
+  UNTERKUNFT_KAPAZITAET_EMPFAENGER, _ukGlockenRuhe } = await import("../repository.js");
 const { notificationsRepository, _resetDemo } =
   await import("../../notifications/repository.js");
 const { gruppiere, istOffen, zaehleUngelesen } =
@@ -83,7 +83,7 @@ const KAP_IDS = UNTERKUNFT_KAPAZITAET_EMPFAENGER.map((d) => `uk-kap:${d}:u1`);
 async function debordement() {
   return unterkunftZuordnungRepository.anlegen(
     { unterkunftId: "u1", baustelle: "P-BANC-BAU", von: HEUTE, geplant: 3, tatsaechlich: 0 },
-    "Unterkunft");
+    "Unterkunft").finally(_ukGlockenRuhe);
 }
 
 /** Ce que la cloche PORTE réellement, vu du profil qui doit l'entendre. */
@@ -120,7 +120,7 @@ describe("n°315 · UNIT — l'émetteur retire enfin ce qu'il a posé", () => {
   it("② LE CAS DU DÉFAUT — `beenden` : le fait est réglé, l'avis part", async () => {
     const z = await debordement();
     appels.zurueckziehen.length = 0;
-    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
+    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     expect(appels.zurueckziehen.sort(),
       "avant le n°315 : aucun appel, jamais").toEqual(KAP_IDS.slice().sort());
   });
@@ -128,7 +128,7 @@ describe("n°315 · UNIT — l'émetteur retire enfin ce qu'il a posé", () => {
   it("③ `loeschen` : la maison part, son avis aussi", async () => {
     await debordement();
     appels.zurueckziehen.length = 0;
-    await unterkunftRepository.loeschen("u1", "Unterkunft", "Banc n315");
+    await unterkunftRepository.loeschen("u1", "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     expect(appels.zurueckziehen.sort()).toEqual(KAP_IDS.slice().sort());
   });
 
@@ -136,7 +136,7 @@ describe("n°315 · UNIT — l'émetteur retire enfin ce qu'il a posé", () => {
     const z = await debordement();
     appels.zurueckziehen.length = 0;
     appels.sende.length = 0;
-    await unterkunftZuordnungRepository.aendern(z.id, { geplant: 1 }, "Unterkunft");
+    await unterkunftZuordnungRepository.aendern(z.id, { geplant: 1 }, "Unterkunft"); await _ukGlockenRuhe();
     expect(appels.zurueckziehen.sort()).toEqual(KAP_IDS.slice().sort());
     expect(appels.sende.filter((n) => String(n.id || "").startsWith("uk-kap:")),
       "et surtout : on ne repose pas ce qu'on vient de retirer").toHaveLength(0);
@@ -145,7 +145,7 @@ describe("n°315 · UNIT — l'émetteur retire enfin ce qu'il a posé", () => {
   it("⑤ `aendern` de la MAISON : relever les places règle le fait, l'avis part", async () => {
     await debordement();
     appels.zurueckziehen.length = 0;
-    await unterkunftRepository.aendern("u1", { plaetze: 4 }, "Unterkunft");
+    await unterkunftRepository.aendern("u1", { plaetze: 4 }, "Unterkunft"); await _ukGlockenRuhe();
     expect(appels.zurueckziehen.sort()).toEqual(KAP_IDS.slice().sort());
   });
 
@@ -158,7 +158,7 @@ describe("n°315 · UNIT — l'émetteur retire enfin ce qu'il a posé", () => {
       { id: "z9", unterkunftId: "u1", baustelle: "P-BANC-BAU", von: HEUTE, bis: "",
         geplant: 3, tatsaechlich: 0, beendet: false }] };
     appels.sende.length = 0;
-    await unterkunftRepository.aendern("u1", { plaetze: 2 }, "Unterkunft");
+    await unterkunftRepository.aendern("u1", { plaetze: 2 }, "Unterkunft"); await _ukGlockenRuhe();
     expect(appels.sende.filter((n) => String(n.id || "").startsWith("uk-kap:")),
       "un changement de comportement n'est pas une réparation").toHaveLength(0);
   });
@@ -169,9 +169,9 @@ describe("n°315 · UNIT — l'émetteur retire enfin ce qu'il a posé", () => {
     const z1 = await debordement();
     await unterkunftZuordnungRepository.anlegen(
       { unterkunftId: "u1", baustelle: "P-BANC-BAU-2", von: HEUTE, geplant: 2, tatsaechlich: 0 },
-      "Unterkunft");
+      "Unterkunft"); await _ukGlockenRuhe();
     appels.zurueckziehen.length = 0;
-    await unterkunftZuordnungRepository.beenden(z1.id, HEUTE, "Unterkunft", "Banc n315");
+    await unterkunftZuordnungRepository.beenden(z1.id, HEUTE, "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     expect(appels.zurueckziehen,
       "2 planifiés pour 1 place : le problème vit encore").toHaveLength(0);
   });
@@ -179,7 +179,7 @@ describe("n°315 · UNIT — l'émetteur retire enfin ce qu'il a posé", () => {
   it("⑧ le retrait vise SA cloche, pas celle du voisin", async () => {
     await debordement();
     appels.zurueckziehen.length = 0;
-    await unterkunftRepository.loeschen("u1", "Unterkunft", "Banc n315");
+    await unterkunftRepository.loeschen("u1", "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     expect(appels.zurueckziehen.every((id) => String(id).startsWith("uk-kap:u")
       || KAP_IDS.includes(id))).toBe(true);
     expect(appels.zurueckziehen.some((id) => /uk-zahlung|uk-vertrag|uk-belegt/.test(String(id))),
@@ -201,7 +201,7 @@ describe("n°315 · KETTE — de la maison jusqu'au compteur de la cloche", () =
     expect(avant[0].titel).toContain("P-BANC-UK-315");
     expect(avant[0].text).toContain("3 geplant, 0 untergebracht — 1 Plätze");
 
-    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
+    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     const apres = await clocheDe("unterkunft");
     expect(apres, "le fait réglé, la vraie liste ne le porte plus").toHaveLength(0);
   });
@@ -210,7 +210,7 @@ describe("n°315 · KETTE — de la maison jusqu'au compteur de la cloche", () =
     const z = await debordement();
     for (const d of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
       expect(await clocheDe(d), `${d} doit l'entendre`).toHaveLength(1);
-    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
+    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     for (const d of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
       expect(await clocheDe(d), `${d} doit être libéré`).toHaveLength(0);
   });
@@ -227,7 +227,7 @@ describe("n°315 · KETTE — de la maison jusqu'au compteur de la cloche", () =
     expect(istOffen(mienA)).toBe(false);
     expect(gruppiere(listeA).infos.some((n) => n.id === mienA.id)).toBe(true);
 
-    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
+    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     const listeB = await notificationsRepository.list(who);
     expect(gruppiere(listeB).infos.some((n) => n.typ === "unterkunft_kapazitaet_unzureichend"),
       "la section « Infos » le perd aussi — l'écran ne garde pas de copie").toBe(false);
@@ -245,7 +245,7 @@ describe("n°315 · KETTE — de la maison jusqu'au compteur de la cloche", () =
     const z = await debordement();
     const haut = zaehleUngelesen(await notificationsRepository.list(who));
     expect(haut - sol, "capacité + zuordnung : 84 → 88 pour deux destinataires").toBe(2);
-    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
+    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     // ------------------------------------------------------------
     //  24.10.2026 · LOT T10 — LA LECTURE ÉTAIT PLUS LARGE QUE LE TITRE, ET
     //  JE LE DIS FORT. Cette composition mesure CE QUE LE RETRAIT REPREND
@@ -278,7 +278,7 @@ describe("n°315 · KETTE — de la maison jusqu'au compteur de la cloche", () =
     const z = await debordement();
     const voisinesA = (await notificationsRepository.list(who))
       .filter((n) => n.typ !== "unterkunft_kapazitaet_unzureichend").map((n) => n.id).sort();
-    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
+    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     const voisinesB = (await notificationsRepository.list(who))
       .filter((n) => n.typ !== "unterkunft_kapazitaet_unzureichend").map((n) => n.id).sort();
     // 24.10.2026 · LOT T10 — même correction de lecture qu'en ⑫, et pour la
@@ -296,9 +296,9 @@ describe("n°315 · KETTE — de la maison jusqu'au compteur de la cloche", () =
 
   it("⑭ NO-REENTRY : refaire le geste ne fabrique ni double avis ni double retrait", async () => {
     const z = await debordement();
-    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
+    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     const apres1 = await clocheDe("unterkunft");
-    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
+    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     const apres2 = await clocheDe("unterkunft");
     expect(apres2).toEqual(apres1);
     expect(apres2).toHaveLength(0);
@@ -309,7 +309,7 @@ describe("n°315 · KETTE — de la maison jusqu'au compteur de la cloche", () =
     // 13.08 : `pruefeKapazitaet` retournait muet sur `if (!u) return`.
     await debordement();
     expect(await clocheDe("unterkunft")).toHaveLength(1);
-    await unterkunftRepository.loeschen("u1", "Unterkunft", "Banc n315");
+    await unterkunftRepository.loeschen("u1", "Unterkunft", "Banc n315"); await _ukGlockenRuhe();
     expect(await clocheDe("unterkunft"),
       "plus de maison, plus d'avis — sinon il sonne pour toujours").toHaveLength(0);
     expect(await clocheDe("einsatzleiter")).toHaveLength(0);
