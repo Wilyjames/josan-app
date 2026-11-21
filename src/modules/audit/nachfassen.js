@@ -94,7 +94,7 @@ export function nachfassMeldung(eingabe) {
     id,
     typ: "qm_nachfass",
     rollen,
-    prioritaet: (stufe && stufe.prioritaet) || "normal",
+    prioritaet: (stufe && stufe.prioritaet) || "info",
     // Le TITRE prend celui de l'étage quand un étage est franchi : l'étage est
     // un palier, pas un compte — il ne change pas chaque matin.
     titel: (stufe && stufe.titel) || "Nachfassen: Anfrage wartet auf Antwort",
@@ -148,7 +148,7 @@ export function nachfassGlocken(meldung) {
     id: `${m.id}${nr}:${rolle}`,
     an: "dispo:" + rolle,
     typ: m.typ || "qm_nachfass",
-    prioritaet: m.prioritaet || "normal",
+    prioritaet: m.prioritaet || "info",
     titel: m.titel,
     text: m.text,
     ziel: { view },
