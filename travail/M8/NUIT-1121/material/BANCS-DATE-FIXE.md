@@ -21,5 +21,15 @@
 ## Hors fenêtre, à savoir (hypothèse, non mesurée)
 - Le monde des bancs navigateur (`scripts/r33/boot-bank/welt.mjs` l. 101–103) sème les semaines du 13.07.2026 à celle du 28.12.2026–03.01.2027. À partir du lundi 04.01.2027, la semaine courante n'existe plus dans ce monde : les bancs qui ouvrent « cette semaine » peuvent rougir en masse.
 
-## En cours
-- Second passage des 1068 fichiers à l'horloge 01.12.2026 00:30 Berlin (30.11 23:30Z) : jour UTC ≠ jour de Berlin ET mois différent. Résultat dans un message suivant.
+## Second passage : horloge au 01.12.2026 00:30 Berlin (30.11 23:30Z), mêmes 1068 fichiers — 3 bancs de plus, dont 2 que le passage du 31.12 ne voyait pas
+| banc | ligne | rouge | cause |
+|---|---|---|---|
+| src/lib/dokument/__tests__/r33-planfolger-laden-schreibt-nur-abweichung.test.js | 54 : `expect(data.weeks.some((w) => w.tag === leer.tag)).toBe(false)` → « expected true to be false » | du 30.11 au 20.12.2026 inclus (vert le 29.11, vert le 21.12 ; mesuré aux deux bornes) | le banc pose en dur la semaine « 07.12-13.12.26 » comme étant HORS du plan de démo ; le plan de démo suit la date du jour et la contient pendant ces trois semaines. Banc, pas app. 1 essai sur 4. |
+| src/modules/verwaltung/__tests__/agenten-axe-r07-a13-die-spur-jeder-entscheidung.test.js | 81 : `expect(JSON.stringify(med)).not.toContain("2026-11-30")` | le 30.11.2026 seulement, jour UTC (de 01:00 Berlin le 30.11 à 01:00 le 01.12 ; vert le 29.11 et le 01.12 à 01:30 Berlin) | l'échéance « 2026-11-30 » que la trace ne doit pas montrer est aussi le jour de l'horodatage de la trace. Banc, pas app. 1 essai sur 6. |
+| src/__tests__/lohn-1117/sakra-zeitbefunde-tempo-pglite.test.js | — | pas un rouge de date | banc de mesure de temps (« AN ≤ 1,2 × AUS »), rouge sous la charge du passage, VERT rejoué seul à l'horloge réelle et aux trois horloges décalées. |
+- uk11 et horloge-navigateur : comme au premier passage.
+- LEÇON : ces rouges ne sont pas monotones (r33-planfolger est vert le 31.12). Un passage par semaine est lancé (23.11, 07.12, 14.12, 21.12) ; résultat dans un message suivant.
+
+## Ordre des jours
+- 30.11 : agenten-axe-r07-a13 (ce jour seul), r33-planfolger (jusqu'au 20.12).
+- 01.12 : uk11-austritt-monat-geschlossen (au moins jusqu'au 31.12).
