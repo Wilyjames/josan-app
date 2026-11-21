@@ -4001,3 +4001,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - au bus, seulement la sortie SANS montants ;
     - code 3 = NON ; DIFFÉRENT sur une clé « affichage » = STOP et retour à M3.
   - M6 lance l'outil ; seuls les 2 SELECT gardés touchent la base.
+
+- 14:31Z · cmp-paie, 1er lancement au staging (M6) : même sha ×2 → IDENTIQUE, code 0 (14 lignes). Témoin : PAS de DIFFÉRENT (nz_ohne_pause AN, grundlohn_je_satz AUS) → G3 reste BLOQUÉ. Analyse CTRL : la carte atteint bien le calcul (schalterKarte posée par le runner ; bancs ② et ⑧ verts) ; ce sont les 14 lignes du staging qui ne déclenchent pas ces clés. Proposé : (1) minijob_baustelle_mindest AUS au staging, si une ligne Minijob avec Baustelle existe (compte en lecture) ; sinon (2) témoin dans le monde production, lecture seule, même sha, --apres-aus d%une clé de calcul, avec l%accord de M3. Banc LAUF-4 v8c (F3) : 320/320, la suite complète tourne sur b6e2fc130d.
