@@ -2479,7 +2479,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* n°93/94 : le CONTENEUR du centre de notifications + l'horodatage — ils
    n'avaient AUCUN style (audit classes orphelines). */
 .ncenter{display:flex;flex-direction:column;min-width:0}
-.nc-zeit{color:${C.slate2};font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:560px){html:not([data-theme=dark]) .nc-zeit{color:${C.slate}}}/* M8 21.11 : au téléphone, clair : l'heure passait à 2,6:1 sur blanc */
+.nc-zeit{color:${C.slate2};font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}html:not([data-theme=dark]) .nc-zeit{color:${C.slate}}/* M8 21.11 : clair, à toutes les largeurs : l'heure passait à 2,6:1 sur blanc ; sombre inchangé */
 /* Deux actions coexistent maintenant dans cet en-tete (« tout marquer lu »
    et « nettoyer les reglees ») : sans retour a la ligne, la seconde sortait
    du panneau, coupee au milieu d'un mot. */
