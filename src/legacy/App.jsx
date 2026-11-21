@@ -385,7 +385,7 @@ import NotificationBell from "../modules/notifications/components/NotificationBe
 // la personne EFFECTIVE et par identifiant. La garde n'est pas retirée, elle
 // est remplacée par plus fin ; la fonction reste exportée pour ses autres
 // lecteurs et pour son banc.
-import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from "../modules/notifications/repository.js"; import BearbeitetGerade from "../modules/dispoteam/components/BearbeitetGerade.jsx";   /* F4 (11.11.2026, lot E) */ import { dispoNachrichtenRepository } from "../modules/dispoteam/repository.js"; import { usePostfachUngelesen } from "../modules/dispoteam/komm/postfachZahl.js"; import { dispoTeamOeffnen } from "../modules/dispoteam/logic.js"; import DispoTeamKopf from "../modules/dispoteam/components/DispoTeamKopf.jsx"; const TeamChat=faul(()=>import("../modules/dispoteam/components/TeamChat.jsx")); import "../modules/dispoteam/komm/kommRahmen.css"; import "../modules/dispoteam/komm/kommAudio.css"; import "../modules/dispoteam/komm/kommAnhang.css"; import "../modules/chat/components/geburtstagKarte.css"; import "../modules/dispoteam/komm/kommRubriken.css"; import "../modules/dispoteam/komm/kommZiele.css"; import "../modules/dispoteam/komm/blasenMenue.css";   // audit2 démarrage 1 (10.11.2026) : l'écran Team de la Disposition (KommTeam, ≈ 370 kB de code) se charge à la demande, préchargé au repos (lib/faulVorladen.js, FAUL_ZIELE) ; ses feuilles restent ICI, dans la feuille du démarrage et dans le même ordre : chargées avec l'écran, elles passeraient APRÈS la feuille de l'app (<style id="josan-app-stil">) et la cascade changerait
+import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from "../modules/notifications/repository.js"; import { istEntscheidGlockeNach } from "../modules/zeitbefund/istAbweichungGlocke.js";   /* n°227a */ import BearbeitetGerade from "../modules/dispoteam/components/BearbeitetGerade.jsx";   /* F4 (11.11.2026, lot E) */ import { dispoNachrichtenRepository } from "../modules/dispoteam/repository.js"; import { usePostfachUngelesen } from "../modules/dispoteam/komm/postfachZahl.js"; import { dispoTeamOeffnen } from "../modules/dispoteam/logic.js"; import DispoTeamKopf from "../modules/dispoteam/components/DispoTeamKopf.jsx"; const TeamChat=faul(()=>import("../modules/dispoteam/components/TeamChat.jsx")); import "../modules/dispoteam/komm/kommRahmen.css"; import "../modules/dispoteam/komm/kommAudio.css"; import "../modules/dispoteam/komm/kommAnhang.css"; import "../modules/chat/components/geburtstagKarte.css"; import "../modules/dispoteam/komm/kommRubriken.css"; import "../modules/dispoteam/komm/kommZiele.css"; import "../modules/dispoteam/komm/blasenMenue.css";   // audit2 démarrage 1 (10.11.2026) : l'écran Team de la Disposition (KommTeam, ≈ 370 kB de code) se charge à la demande, préchargé au repos (lib/faulVorladen.js, FAUL_ZIELE) ; ses feuilles restent ICI, dans la feuille du démarrage et dans le même ordre : chargées avec l'écran, elles passeraient APRÈS la feuille de l'app (<style id="josan-app-stil">) et la cascade changerait
 // 05.09.2026 · S23 (KONF2) — `abwesenheitDatumFehler` et son mot entrent AVANT
 // les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
 // pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
@@ -6438,7 +6438,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats."),
               gefahr:true,okLabel:tt("Ja, bestätigen")}))return;
-            setIst(p=>({...(p||{}),[id]:{...r,st:"ok"}}));}}>{tt("bestätigen ✓")}</button>
+            istEntscheidGlockeNach(setIst(p=>({...(p||{}),[id]:{...r,st:"ok"}})),notificationsRepository,id,{st:"ok"});}}>{tt("bestätigen ✓")}</button>
           {/* 05.09 (design premium) : le refus portait son rouge EN LIGNE — donc
               sans pendant sombre (#A2332F sur charbon ≈ 3:1). `.linkbtn.gefahr`
               porte les deux thèmes. */}
@@ -6448,7 +6448,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
               details:tt("Die gemeldeten Zeiten zählen dann nicht für den Lohn. Der Mitarbeiter wird benachrichtigt."),
               gefahr:true,okLabel:tt("Ja, ablehnen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
             if(!a||!a.ok)return;
-            setIst(p=>({...(p||{}),[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}}));}}>{tt("ablehnen")}</button></div>);})}
+            istEntscheidGlockeNach(setIst(p=>({...(p||{}),[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}})),notificationsRepository,id,{st:"abgelehnt"});}}>{tt("ablehnen")}</button></div>);})}
     </Sec>}
     {trend.wks.length>1&&<Sec n="↗" t={`Trend — letzte ${trend.wks.length} WOCHEN`}>
       {/* 05.09 (design premium) : ces deux titres de courbe vivaient en styles
