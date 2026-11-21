@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 15:43 (Berlin). 403 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 15:53 (Berlin). 403 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -200,7 +200,7 @@ Mis à jour : 21/11 15:43 (Berlin). 403 sujets. Page : https://claude.ai/artifac
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | RENDU F3 : m8/nuit-fuelreq-chats-garde-1121 @ee268c8a4c → revue CTRL, train ; RENDU ee268c8a4c, migration jamais posée ; 1 rouge ATTENDU = acte de registre c-eventlog ⑤ 114→115, au train |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | RENDU F3 : m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c → revue CTRL, train |
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | RENDU F3 : m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 → revue CTRL, train |
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | RENDU F3 : m8/nuit-sakra-maid-v8b-1121 @e5ae68bcbc → revue CTRL, train |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | n°148 e5ae68bcbc CONFORME CTRL (ac0w) + OUI M3 : train SUIVANT après pose v8c (fusion pure, étage = lot, puis suite complète) |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | RENDU F3 : m8/nuit-rueck-maid-1121 @67acb33b60 → revue CTRL, train |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | RENDU F3 : m8/nuit-tabbadges-maid-1121 @f2fa453f61 → revue CTRL, train |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | REJOUÉ F3 4kls : 2/12 → 12/12 ; relecture M3 ; revue CTRL ; étage de pile |
@@ -234,7 +234,7 @@ Mis à jour : 21/11 15:43 (Berlin). 403 sujets. Page : https://claude.ai/artifac
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @71e6a5a9a0 (sur 0d7d3389d3) | RENDU F3 : m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 → revue CTRL, train |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 + chaîne b6e2fc130d (banc LAUF-4 320/320). Suite COMPLÈTE : T1 M6 EXIT 0 (1132 ok / 6 sautés ; 9715 ok, 0 rouge) ; T8 suite-B EXIT 0 (0 rouge, 5 sautés nommés) ; T2/piège M6 en cours ; T3/T4 A, T5 C, T6/T7 D en cours. Sautés de T1/T2 nommés par une passe json après. → verdict de pose CTRL |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 + chaîne b6e2fc130d (banc LAUF-4 320/320). Suite COMPLÈTE : T1 M6 EXIT 0 (1132 ok / PILE v8c b6e2fc130d. Suite : T1 M6 vert ; T8 B vert ; T6 D vert (1 durée, vert seul) ; T7 D : VRAI ROUGE m2-t12/t12-etat-cible (ETAT-CIBLE.json sans read_from / fuhrpark:schaden_handfahrt_zaehlt_1121, garde lue par la migration n°178 6532d6f7ec) → F3 corrige le lot n°178 → nouvelle tête ; T2/piège M6, T3/T4 A, T5 C en cours. Verdict de pose CTRL après. |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | OUTIL PROUVÉ (CTRL 14:4xZ) : témoin prod DIFFÉRENT. Protocole G3 par clé : 1. cmp prod lecture seule carte du moment --apres-an <clé> (+ --abzuege si retenue) ; 2. OUI M3 ; 3. carte + GO CTRL ; 4. UPDATE + +5. Aucun G3 Büro avant réponse M3 (Büro 0 prod / 2 staging). NOTE M6 : les clés G3 de n°17, n°114, n°237 n'ont leur code qu'APRÈS la pose v8c → leurs G3 suivent la pose v8c. CTRL : cmp de chaque G3 APRÈS la pose v8c, sur le sha v8c posé, carte du moment ; ni sur 910f ni avant le +5. |
 
