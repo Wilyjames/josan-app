@@ -235,16 +235,16 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   // se tromper de coordonnées pour rien. Elle ne se recalcule donc que pour
   // une ligne reconstruite qui n'a pas d'`id` — le cas des listes de clôture
   // et des bancs, où `block`/`tag`/`pi` sont tout ce qu'on a.
-  const k = clean(e.id) || eKey(weekTag, e.block, e.tag, e.pi);
+  const k = clean(e.id) || eKey(weekTag, e.block, e.tag, e.pi); const Ak = anwesenGehoertZu(A[k], e) ? A[k] : undefined;   // ANWESEN-1 (21.11) : sous zeitbefund:anwesen_folgt_person_1121, la présence d'une autre personne nommée ne passe pas au nouvel occupant (AUS : A[k])
   //
   //  ET LA MÊME CASE PORTE DEUX CHOSES. `state:anwesen` contient aussi
   //  l'état de DÉPLACEMENT du téléphone (`FAHRT_STATUS`) : il n'entre donc
   //  PAS dans `praesenz` — il part dans `fahrt`, sous son propre nom.
   //  Voir `praesenzBrancheVon` (plus haut) pour ce que ce trou coûtait.
   if (schichtFahrtNachtragAn()) {   // T41 P1 P19 ① (zeit:schicht_fahrt_nachtrag) — AUS : la lecture d'aujourd'hui, inchangée
-    zb.praesenz = praesenzBrancheVon(A[k]);
-    zb.fahrt = fahrtBrancheVon(A[k]);
-  } else {
+    zb.praesenz = praesenzBrancheVon(Ak);
+    zb.fahrt = fahrtBrancheVon(Ak);
+  } else { const A = { [k]: Ak };   // ANWESEN-1 : la case jugée (AUS : la même)
     // AUS : le geste d'aujourd'hui, mot pour mot (le banc befunde-04 le cite).
     const aw = anwesenLesen(A[k]);
     if (aw && aw.st) {
@@ -615,4 +615,17 @@ export function zusatzOhneSid(zb, Z) {
     && namensSchluessel((z.person && z.person.name) || "") === p && z.ort
     && String(z.ort.weekTag || "") === String(o.weekTag || "") && Number(z.ort.bi) === Number(o.bi) && Number(z.ort.d) === Number(o.d));
   return treffer.length === 1 ? treffer[0] : null;
+}
+/** ANWESEN-1 (21.11.2026, OUI M3) — même forme que `istGehoertZu`, pour `state:anwesen` : interrupteur AUS
+ *  `zeitbefund:anwesen_folgt_person_1121` (fiche docs/schalter/zeitbefund-anwesen-folgt-person-1121.md). AN : une entrée qui
+ *  nomme une personne (maId, sinon nom — melden et qualifizieren écrivent le nom) n'est rendue qu'à elle ; une entrée sans
+ *  nom (ancienne, chaîne nue) reste lue comme avant. */
+export const ANWESEN_FOLGT_PERSON_SCHALTER = "zeitbefund:anwesen_folgt_person_1121";
+const anwesenFolgtPersonAn = () => { try { return zbSchalterAn(ANWESEN_FOLGT_PERSON_SCHALTER) === true; } catch { return false; } };
+export function anwesenGehoertZu(roh, e) {
+  if (!anwesenFolgtPersonAn()) return true;
+  if (!roh || typeof roh !== "object" || !e) return true;
+  if (roh.maId != null && roh.maId !== "" && e.maId != null && e.maId !== "") return String(roh.maId) === String(e.maId);
+  if (clean(roh.name)) return gleicherName(roh.name, e.name);
+  return true;
 }
