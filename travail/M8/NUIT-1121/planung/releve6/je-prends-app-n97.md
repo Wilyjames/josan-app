@@ -1,0 +1,1 @@
+JE PRENDS src/legacy/App.jsx lignes 409 (fin de la ligne d'import bestaetigung : un import ajouté en fin de ligne), 19888 et 19890 (cloche du Mitarbeiter : toast de succès, catch) — lot n°97 m8/nuit-kollision-gehalten-woche-1121, empilé sur 7d9a848430 (n°96). Remplacement seul, 22520 lignes. 2026-11-21T05:00Z
