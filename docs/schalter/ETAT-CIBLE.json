@@ -1238,6 +1238,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fuhrpark:schaden_handfahrt_zaehlt_1121",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-schaden-handfahrt-zaehlt-1121.md",
+   "migration": "20261121051500_m8_schaden_handfahrt.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "dokumente:ketten_filter_vorher",
    "prod": null,
    "staging": null,
