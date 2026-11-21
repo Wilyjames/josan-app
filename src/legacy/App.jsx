@@ -11771,7 +11771,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const echte=(garde.befunde||[]).filter(b=>b.systematisch);
       return(<DispoFalte k="planist" telefon={telefon} titel={`${tt("Plan")} / ${tt("Ist")}`} zahl={`${gemessen} / ${zeilen.length}`}><div className="geld-banner no-print reihe">
         <b>{`${tt("Plan")} / ${tt("Ist")}`}</b>
-        <span className="fns" style={{color:gemessen?kvFarbe(C.slate):"#B0893C"}}>
+        <span className="fns" style={{color:gemessen?kvFarbe(C.slate):kvFarbe(C.amber)}}>
           {`${gemessen} / ${zeilen.length} ${tt("gemessen")}`}</span>
         <Herkunft herkunft={herkunftVon(HERKUNFT_ART.PLAN_IST,{abweichung:planIst,einheit:"Minuten"})} titel="Plan / Ist"/>
         {!gemessen&&<span className="wchip amber" title={tt("Ohne Ist-Zeiten kann keine Abweichung berechnet werden")}>
