@@ -82,7 +82,9 @@ describe("NUIT 21.11 · n°148 — deux homonymes = deux personnes (clé an)", (
     expect((ma.match(/istIchZelle\(x,/g) || []).length).toBe(1); expect((pl.match(/istIchZelle\(x,/g) || []).length).toBe(1);   // l'équipe du Sakra (Anwesenheit)
     expect(ma).not.toMatch(/gleicherName\(sak\.name,\s*name\)/);
     expect(pl).not.toMatch(/gleicherName\(sak\.name,\s*name\)/);
-    expect((app.match(/useMaLnOffen\(\{data,name,antraege,maId:me&&me\.id\}\)/g) || []).length).toBe(2);
+    // MaGrosseWarnung reçoit `me` en prop ; MA déclare `me` plus bas (l.19580) : il lit l'identité de ses props (jamais sous vue empruntée).
+    expect((app.match(/useMaLnOffen\(\{data,name,antraege,maId:me&&me\.id\}\)/g) || []).length).toBe(1);
+    expect(app.includes('useMaLnOffen({data,name,antraege,maId:(!viewAs&&(maId||(konto&&konto.mitarbeiter_id)))||""})')).toBe(true);
   });
 });
 
