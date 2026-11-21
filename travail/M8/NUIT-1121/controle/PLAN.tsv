@@ -249,3 +249,6 @@ RECALAGES v8f confiés 17:30Z : ersatzkette→css-desktop, gehalten-woche(+199/2
 RECALAGE n°188 C fg-retraits sur v8f4 (material + report F3)	m8/nuit-fg-retraits-v8f4-1121 @b3c4adf754
 RECALAGE n°234 refus-glocke-msgs sur v8f4 (lohn + report F3)	m8/nuit-refus-glocke-msgs-v8f4-1121 @27112c48a2
 RECALAGE n°54 qr-uebernahme sur v8f4 (fuhrpark) ; migration 030000 sans clé (à trancher CTRL)	m8/nuit-qr-uebernahme-glocke-v8f4-1121 @ea7133f8f1
+RECALAGE n°229a ersatzkette sur v8f4 (css-desktop)	m8/nuit-ersatzkette-course-v8f4-1121 @9ba5934053
+RECALAGE n°199+200+278 gehalten sur v8f4 (planung) — paie M3	m8/nuit-gehalten-woche-glocke-v8f4-1121 @7a34d4b340
+RECALAGE retrait uk212+803f sur v8f4 (projektierung + report F3)	m8/nuit-retrait-attend-envoi-v8f4-1121 @0298197b5c
