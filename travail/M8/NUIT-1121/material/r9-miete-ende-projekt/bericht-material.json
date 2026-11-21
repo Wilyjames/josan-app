@@ -1,0 +1,206 @@
+[
+ {
+  "drole": "material",
+  "stand": "aus",
+  "breite": 1280,
+  "erste": {
+   "karten": [
+    "Minibagger Im Einsatz ⚠ Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären VERMIETER Muster-Verleih BAUSTELLE Baustelle Nord ZEITRAUM 20.10.2026 → 10.12.2026 (geplant) NUTZUNGSDAUER 33 Tage KOSTEN BIS HEUTE 1.485,00 € · 45,00 € pro Tag je Stück ↩ Rückgabe bestätigen ✎ Bearbeiten Stornieren",
+    "Lichtmast · 2× Im Einsatz ⚠ Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären VERMIETER Muster-Verleih BAUSTELLE Baustelle Süd ZEITRAUM 25.10.2026 → 15.12.2026 (geplant) NUTZUNGSDAUER 28 Tage KOSTEN BIS HEUTE 1.680,00 € · 30,00 € pro Tag je Stück ↩ Rückgabe bestätigen ✎ Bearbeiten Stornieren"
+   ],
+   "alarm": [
+    "⚠ RÜCKGABE AN DEN VERMIETER (2) Minibagger · Muster-Verleih · Baustelle Nord — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären Lichtmast · Muster-Verleih · Baustelle Süd — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären"
+   ],
+   "nichtImPlan": [
+    "2 Baustelle nicht im Plan"
+   ],
+   "kopf": "",
+   "postfach": "MATERIAL-POSTFACH 2 offen Postfach anzeigen",
+   "hscroll": 0,
+   "breit": 1280,
+   "klein": [
+    "Übersicht & Rückgabe:30",
+    "Buchhaltung:30",
+    "+ Mietmaterial erfassen:44",
+    "↩ Rückgabe bestätigen:44",
+    "✎ Bearbeiten:44",
+    "Stornieren:44",
+    "↩ Rückgabe bestätigen:44",
+    "✎ Bearbeiten:44",
+    "Stornieren:44",
+    "Archiv anzeigen:36"
+   ]
+  },
+  "zweite": {
+   "karten": 2,
+   "alarm": [
+    "⚠ RÜCKGABE AN DEN VERMIETER (2) Minibagger · Muster-Verleih · Baustelle Nord — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären Lichtmast · Muster-Verleih · Baustelle Süd — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären"
+   ],
+   "nichtImPlan": [
+    "2 Baustelle nicht im Plan"
+   ]
+  },
+  "anfragen": {
+   "ersteOeffnung": 46,
+   "nachZweiter": 46,
+   "projekte": [],
+   "status5xx": 0,
+   "s4xx": []
+  },
+  "fremd": 0,
+  "fehler": []
+ },
+ {
+  "drole": "material",
+  "stand": "an",
+  "breite": 1280,
+  "erste": {
+   "karten": [
+    "Minibagger Rückgabe fällig ⚠ Baustelle beendet — Mietmaterial noch nicht zurückgegeben VERMIETER Muster-Verleih BAUSTELLE Baustelle Nord ZEITRAUM 20.10.2026 → 10.12.2026 (geplant) NUTZUNGSDAUER 33 Tage KOSTEN BIS HEUTE 1.485,00 € · 45,00 € pro Tag je Stück ↩ Rückgabe bestätigen ✎ Bearbeiten Stornieren",
+    "Lichtmast · 2× Im Einsatz ⚠ Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären VERMIETER Muster-Verleih BAUSTELLE Baustelle Süd ZEITRAUM 25.10.2026 → 15.12.2026 (geplant) NUTZUNGSDAUER 28 Tage KOSTEN BIS HEUTE 1.680,00 € · 30,00 € pro Tag je Stück ↩ Rückgabe bestätigen ✎ Bearbeiten Stornieren"
+   ],
+   "alarm": [
+    "⚠ RÜCKGABE AN DEN VERMIETER (2) Minibagger · Muster-Verleih · Baustelle Nord — Baustelle beendet — Mietmaterial noch nicht zurückgegeben Lichtmast · Muster-Verleih · Baustelle Süd — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären"
+   ],
+   "nichtImPlan": [
+    "1 Baustelle nicht im Plan"
+   ],
+   "kopf": "",
+   "postfach": "MATERIAL-POSTFACH 2 offen Postfach anzeigen",
+   "hscroll": 0,
+   "breit": 1280,
+   "klein": [
+    "Übersicht & Rückgabe:30",
+    "Buchhaltung:30",
+    "+ Mietmaterial erfassen:44",
+    "↩ Rückgabe bestätigen:44",
+    "✎ Bearbeiten:44",
+    "Stornieren:44",
+    "↩ Rückgabe bestätigen:44",
+    "✎ Bearbeiten:44",
+    "Stornieren:44",
+    "Archiv anzeigen:36"
+   ]
+  },
+  "zweite": {
+   "karten": 2,
+   "alarm": [
+    "⚠ RÜCKGABE AN DEN VERMIETER (2) Minibagger · Muster-Verleih · Baustelle Nord — Baustelle beendet — Mietmaterial noch nicht zurückgegeben Lichtmast · Muster-Verleih · Baustelle Süd — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären"
+   ],
+   "nichtImPlan": [
+    "1 Baustelle nicht im Plan"
+   ]
+  },
+  "anfragen": {
+   "ersteOeffnung": 36,
+   "nachZweiter": 36,
+   "projekte": [],
+   "status5xx": 0,
+   "s4xx": []
+  },
+  "fremd": 0,
+  "fehler": []
+ },
+ {
+  "drole": "material",
+  "stand": "aus",
+  "breite": 390,
+  "erste": {
+   "karten": [
+    "Minibagger Im Einsatz ⚠ Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären VERMIETER Muster-Verleih BAUSTELLE Baustelle Nord ZEITRAUM 20.10.2026 → 10.12.2026 (geplant) NUTZUNGSDAUER 33 Tage KOSTEN BIS HEUTE 1.485,00 € · 45,00 € pro Tag je Stück ↩ Rückgabe bestätigen ✎ Bearbeiten Stornieren",
+    "Lichtmast · 2× Im Einsatz ⚠ Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären VERMIETER Muster-Verleih BAUSTELLE Baustelle Süd ZEITRAUM 25.10.2026 → 15.12.2026 (geplant) NUTZUNGSDAUER 28 Tage KOSTEN BIS HEUTE 1.680,00 € · 30,00 € pro Tag je Stück ↩ Rückgabe bestätigen ✎ Bearbeiten Stornieren"
+   ],
+   "alarm": [
+    "⚠ RÜCKGABE AN DEN VERMIETER (2) Minibagger · Muster-Verleih · Baustelle Nord — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären Lichtmast · Muster-Verleih · Baustelle Süd — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären"
+   ],
+   "nichtImPlan": [
+    "2 Baustelle nicht im Plan"
+   ],
+   "kopf": "",
+   "postfach": "MATERIAL-POSTFACH 2 offen Postfach anzeigen",
+   "hscroll": 0,
+   "breit": 390,
+   "klein": [
+    "Übersicht & Rückgabe:44",
+    "Buchhaltung:44",
+    "+ Mietmaterial erfassen:44",
+    "↩ Rückgabe bestätigen:44",
+    "✎ Bearbeiten:44",
+    "Stornieren:44",
+    "↩ Rückgabe bestätigen:44",
+    "✎ Bearbeiten:44",
+    "Stornieren:44",
+    "Archiv anzeigen:44"
+   ]
+  },
+  "zweite": {
+   "karten": 2,
+   "alarm": [
+    "⚠ RÜCKGABE AN DEN VERMIETER (2) Minibagger · Muster-Verleih · Baustelle Nord — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären Lichtmast · Muster-Verleih · Baustelle Süd — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären"
+   ],
+   "nichtImPlan": [
+    "2 Baustelle nicht im Plan"
+   ]
+  },
+  "anfragen": {
+   "ersteOeffnung": 47,
+   "nachZweiter": 47,
+   "projekte": [],
+   "status5xx": 0,
+   "s4xx": []
+  },
+  "fremd": 0,
+  "fehler": []
+ },
+ {
+  "drole": "material",
+  "stand": "an",
+  "breite": 390,
+  "erste": {
+   "karten": [
+    "Minibagger Rückgabe fällig ⚠ Baustelle beendet — Mietmaterial noch nicht zurückgegeben VERMIETER Muster-Verleih BAUSTELLE Baustelle Nord ZEITRAUM 20.10.2026 → 10.12.2026 (geplant) NUTZUNGSDAUER 33 Tage KOSTEN BIS HEUTE 1.485,00 € · 45,00 € pro Tag je Stück ↩ Rückgabe bestätigen ✎ Bearbeiten Stornieren",
+    "Lichtmast · 2× Im Einsatz ⚠ Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären VERMIETER Muster-Verleih BAUSTELLE Baustelle Süd ZEITRAUM 25.10.2026 → 15.12.2026 (geplant) NUTZUNGSDAUER 28 Tage KOSTEN BIS HEUTE 1.680,00 € · 30,00 € pro Tag je Stück ↩ Rückgabe bestätigen ✎ Bearbeiten Stornieren"
+   ],
+   "alarm": [
+    "⚠ RÜCKGABE AN DEN VERMIETER (2) Minibagger · Muster-Verleih · Baustelle Nord — Baustelle beendet — Mietmaterial noch nicht zurückgegeben Lichtmast · Muster-Verleih · Baustelle Süd — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären"
+   ],
+   "nichtImPlan": [
+    "1 Baustelle nicht im Plan"
+   ],
+   "kopf": "",
+   "postfach": "MATERIAL-POSTFACH 2 offen Postfach anzeigen",
+   "hscroll": 0,
+   "breit": 390,
+   "klein": [
+    "Übersicht & Rückgabe:44",
+    "Buchhaltung:44",
+    "+ Mietmaterial erfassen:44",
+    "↩ Rückgabe bestätigen:44",
+    "✎ Bearbeiten:44",
+    "Stornieren:44",
+    "↩ Rückgabe bestätigen:44",
+    "✎ Bearbeiten:44",
+    "Stornieren:44",
+    "Archiv anzeigen:44"
+   ]
+  },
+  "zweite": {
+   "karten": 2,
+   "alarm": [
+    "⚠ RÜCKGABE AN DEN VERMIETER (2) Minibagger · Muster-Verleih · Baustelle Nord — Baustelle beendet — Mietmaterial noch nicht zurückgegeben Lichtmast · Muster-Verleih · Baustelle Süd — Baustelle nicht (mehr) im Plan — Rückgabe an den Vermieter klären"
+   ],
+   "nichtImPlan": [
+    "1 Baustelle nicht im Plan"
+   ]
+  },
+  "anfragen": {
+   "ersteOeffnung": 36,
+   "nachZweiter": 36,
+   "projekte": [],
+   "status5xx": 0,
+   "s4xx": []
+  },
+  "fremd": 0,
+  "fehler": []
+ }
+]
