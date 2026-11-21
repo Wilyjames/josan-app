@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 15:05 (Berlin). 399 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 15:06 (Berlin). 400 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 15:05 (Berlin). 399 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 135 |
+| Fermé · retiré · info | 136 |
 
 ## En prod (130)
 
@@ -232,7 +232,7 @@ Mis à jour : 21/11 15:05 (Berlin). 399 sujets. Page : https://claude.ai/artifac
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @71e6a5a9a0 (sur 0d7d3389d3) | RENDU F3 : m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 → revue CTRL, train |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 ; LAUF-4 F3 b6e2fc130d (= cb8ad7cb82 + 1 commit d'artefacts, kontrollen 2 passages, chaîne 0) → vérif docs-only → suite COMPLÈTE sur b6e2fc130d → verdict de pose CTRL |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | RENDU F3 : m8/nuit-pile-v8c-chaine-1121 @b6e2fc130d → revue CTRL, train |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | v3 84ef6f2c32 incomplète (code 3 seul) ; v4 lohn ~14:10Z avec les 4 remèdes (aucun montant, carte par côté, stdin) → revue CTRL → staging même sha ×2 |
 
@@ -337,7 +337,7 @@ Mis à jour : 21/11 15:05 (Berlin). 399 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (135)
+## Fermé · retiré · info (136)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -476,3 +476,4 @@ Mis à jour : 21/11 15:05 (Berlin). 399 sujets. Page : https://claude.ai/artifac
 | 397 | [info] branche du n°312 | m6/pile-v8b-1121 @d6c22468bd | voir n°312 |
 | 398 | [info] branche du n°312 | m8/nuit-pile-v8b-chaine-1121 @54cf2e3ab4 | voir n°312 |
 | 399 | [info] branche du n°70 | m8/nuit-r70-kasten-fluss-1121 @0d918acb67 | voir n°70 |
+| 400 | [info] branche du n°312 | m8/nuit-pile-v8c-chaine-1121 @b6e2fc130d | voir n°312 |
