@@ -27,6 +27,7 @@ for (const p of (arg("pas", "") || "").split("||").filter(Boolean)) {
     else if (k === "css") await page.locator(v).locator("visible=true").first().click({ timeout: 5000 });
     else if (k === "neu") { await page.goto(B + "/" + url, { waitUntil: "domcontentloaded" }); await page.waitForSelector("[data-anker^='menue-eintrag-'], [data-anker=ma-tabbar]", { timeout: 120000, state: "attached" }); await page.waitForTimeout(1800); await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" }); }
     else if (k === "tippe") await page.keyboard.type(v, { delay: 30 });
+    else if (k === "survol") await page.locator(v).locator("visible=true").first().hover({ timeout: 5000 });
     else if (k === "taste") await page.keyboard.press(v);
     else if (k === "warte") await page.waitForTimeout(+v);
   } catch (e) { ok = false; console.log("   " + String(e).split("\n")[0].slice(0, 140)); }
