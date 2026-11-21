@@ -3702,3 +3702,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:08Z · VERDICT POSE HN5 726322de76 : STAGING CONFORME maintenant ; PROD CONFORME avec 1 condition (c12 : nommer les sautés de T1 ×6 et T5 ×3). Bundle attendu index-DEtoqbm8.js ; retour = r_2VbG_5. HN5 avant G2a : d'accord.
 
 - 09:09Z · CMP G1c IDENTIQUE (tsv 1033 = G1c, 0 écart ; +5 vert). G1 complet (11/20). Carte de référence de la prod : 1033 9aa832cfd05a.
+
+- 09:14Z · HN5 staging 09:10:47Z sert index-DEtoqbm8.js (= build CTRL). R9 staging VU OK 09:14Z (journal) : accepté. Prod HN5 : en attente de c12 (noms des sautés T1/T5 vers 09:30Z).
