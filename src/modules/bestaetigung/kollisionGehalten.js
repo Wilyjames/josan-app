@@ -50,7 +50,7 @@ export function gehalteneSchicht(err, tag, name, maId, schichtKey, status) {
  *  est-elle GARDÉE dans la file ? Le juge est `gehalteneSchicht` (le même pour la cloche du n°96). */
 export function antwortGehalten(err, week, e, status) {
   if (!week || !week.tag || !e) return false;
-  try { return !!gehalteneSchicht(err, week.tag, e.name, e.maId || null, sKey(e), status); } catch { return false; }
+  try { return !!gehalteneSchicht(err, week.tag, e.name, e.maId || null, (err && typeof err.schichtKey === "string" && err.schichtKey && err.gesteSchichtKey === sKey(e) && err.schichtKey) || sKey(e), status); } catch { return false; }   // n°235 (joint à CONF2-1) : la clé où la porte a écrit — seulement pour le geste de CETTE Schicht — sinon celle de l'écran
 }
 
 // n°98 (21.11, voie 2) — LES TEXTES DE LA PORTE, DITS AU TRAVAILLEUR. Aux points d'appel du travailleur seulement
