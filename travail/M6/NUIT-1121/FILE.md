@@ -52,6 +52,7 @@
 | 47 | stat-alarm-glocken | m8/nuit-stat-alarm-glocken-1121 @904ee4fb21 (arbre 557d72dff5b0) | app (statistik), clé statistik:alarm_glocken_raeumen_1121 AUS | kontrollen 0 ; train N2 |
 | 48 | bautagebuch-entwurf | m8/nuit-bautagebuch-entwurf-1121 @e1605ad49d (arbre 604a2e324c07) | app (bautagebuch JSX 4+/4−), clé bautagebuch:abgelehnt_entwurf_1121 AUS | kontrollen 0 ; train N2 |
 | 49 | dok-wiederhergestellt-glocke (+ n°43 + n°29) | m8/nuit-dok-wiederhergestellt-glocke-1121 @a4b02be053 (arbre 3d5bd3bec8b5) | app (verwaltung), clé verwaltung:wiederhergestellt_glocke_1121 AUS | TÊTE de la pile verwaltung dans N2 |
+| 50 | unterlage-angefordert-glocke | m8/nuit-unterlage-angefordert-glocke-1121 @853c71d0e5 (arbre 60fee09a712a ; sur n°29) | app (verwaltung), clé datencenter:unterlage_glocke_erledigt_1121 AUS | fusion avec a4b02be053 verte ; train N2 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
