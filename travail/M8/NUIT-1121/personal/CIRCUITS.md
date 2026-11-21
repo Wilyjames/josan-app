@@ -69,3 +69,4 @@ Harnais navigateur : travail/M8/NUIT-1121/personal/outils-r9/ (LISEZMOI.md).
 | lectures GET (client PostgREST) | n°202 : une reprise au lieu de trois | défaut → lot m8/nuit-lese-reprise-1121 @a2f1d1f1de, clé AUS netz:lese_reprise_einmal_1121, RENDU envoyé || écritures (storage / kvEigen) | n°203 : clé technique dans deux erreurs montrées à l'écran | défaut → lot m8/nuit-buero-fehlertext-1121 @2aea02ab51, texte seul, RENDU envoyé |
 | bancs | n°204 : banc de mesure n°145 @0635d83a72 au train des bancs | rien à faire (M6) |
 | abwesenheit / Team › Gesendet | n°151 : retrait de l'Antrag introuvable dans la coquille actuelle | défaut → lot m8/nuit-antrag-zurueckziehen-1121 @340ea42cd5, clé AUS team:gesendet_zurueckziehen_1121, RENDU envoyé |
+| Team › Für dich / Tausch | n°301 : un 403 de team_tausch_lesen faisait dire « Prüfe die Verbindung » | défaut → lot m8/nuit-tausch-403-text-1121 @36069b731b, clé AUS team:tausch_403_text_1121, RENDU envoyé |
