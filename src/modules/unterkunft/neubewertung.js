@@ -38,7 +38,7 @@
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { missionTank } from "./tankgeld.js";
 import { istBilanz } from "./erfahrung.js";
-import { unterkunftStatus, kapazitaetsBilanz } from "./logic.js";
+import { unterkunftStatus, kapazitaetsBilanz, datumDe } from "./logic.js";
 
 /** Les six modifications que le concept nomme, et leur phrase. */
 export const AENDERUNG_TEXT = Object.freeze({
@@ -155,14 +155,14 @@ export function neubewertung({ entscheidung = null, fall = null, unterkuenfte = 
   // chantier a changé — et un changement de chantier fait un AUTRE cas, donc
   // celui-ci n'a plus d'objet. C'est la modification la plus forte des six.
   if (!fall) {
-    sage("fall_weg", `${clean(e.von)} → ${clean(e.bis) || "offen"}`, null);
+    sage("fall_weg", `${datumDe(e.von)} → ${datumDe(e.bis) || "offen"}`, null);
   } else {
     // ② LES DATES.
     const z = zeitraumVon(fall);
     const vonAlt = clean(e.von).slice(0, 10);
     const bisAlt = clean(e.bis).slice(0, 10);
     if (z.von && (z.von !== vonAlt || (bisAlt && z.bis !== bisAlt)))
-      sage("zeitraum", `${vonAlt} → ${bisAlt || "offen"}`, `${z.von} → ${z.bis || "offen"}`);
+      sage("zeitraum", `${datumDe(vonAlt)} → ${datumDe(bisAlt) || "offen"}`, `${datumDe(z.von)} → ${datumDe(z.bis) || "offen"}`);
 
     // ③ LES HORAIRES (jour ou nuit). La décision ne les gardait pas avant
     // aujourd'hui : pour celles-là, « non comparable », et rien ne se rouvre.

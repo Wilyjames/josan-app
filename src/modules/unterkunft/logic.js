@@ -225,7 +225,7 @@ export function hausKonfliktSatz(konflikte = []) {
   const k = (konflikte || []).filter(Boolean);
   if (!k.length) return "";
   return "⚠ " + tt("schläft dieselben Nächte auch hier") + " · "
-    + k.map((x) => `${x.haus} · ${x.von || "?"}–${x.bis || tt("offen")}`).join(" · ")
+    + k.map((x) => `${x.haus} · ${datumDe(x.von) || "?"}–${datumDe(x.bis) || tt("offen")}`).join(" · ")
     + " — " + tt("zweimal Miete für denselben Kopf");
 }
 
@@ -312,7 +312,7 @@ export function bettKonfliktSatz(bett, konflikte = []) {
   const k = (konflikte || []).filter(Boolean);
   if (!k.length) return "";
   return "⚠ " + tt("Bett") + " " + (clean(bett) || "—") + " ×" + (k.length + 1) + " · "
-    + k.map((x) => `${x.von || "?"}–${x.bis || "…"} · ${x.wer || "—"}`).join(" · ");
+    + k.map((x) => `${datumDe(x.von) || "?"}–${datumDe(x.bis) || "…"} · ${x.wer || "—"}`).join(" · ");
 }
 
 // ============================================================
