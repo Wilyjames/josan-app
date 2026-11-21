@@ -55,7 +55,7 @@ import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean, gleicherName } from "../format.js";
 import { berlinTag } from "../dates.js";
-import { DROLE_LABEL, darfSchreiben } from "../roles.js";
+import { DROLE_LABEL, darfSchreiben } from "../roles.js"; import { nkErfasstMaId, nkAbschlussMaNach } from "./nkAbschlussMa.js";   // n°154 (M8 nuit 21.11) : audit:nk_abschluss_ma, AUS
 import { notificationsRepository } from "../../modules/notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); };   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
 
 export const NK_KEY = "state:nichtkonformitaeten";
@@ -588,7 +588,7 @@ const _nkRoh = {
     // les décisions du Postfach). Le rang dans le registre tranche.
     const n = {
       id: `NK-${am.slice(0, 10).replace(/-/g, "")}-${String(alt.length + 1).padStart(4, "0")}`, sid: neueElementSid(),   // LOT C : le rang se calcule pareil sur deux appareils, la sid non
-      erfasstAm: am, erfasstVon: person, erfasstRolle: rolle,
+      erfasstAm: am, erfasstVon: person, erfasstRolle: rolle, ...nkErfasstMaId(h),   // n°154 : sous audit:nk_abschluss_ma, le maId du signaleur d'une Meldung
       herkunft: { art: h, ref: txt(herkunftRef) || null },
       ziel: { art: zArt, id: zId, bezeichnung: txt(ziel.bezeichnung) || null },
       titel: txt(titel), beschreibung: txt(beschreibung) || null,
@@ -1011,7 +1011,7 @@ const _nkRoh = {
   /** LA CLÔTURE. Refusée tant que l'efficacité n'est pas vérifiée ET
    *  confirmée : c'est le point que la lettre de la DB regarde. */
   async schliessen({ id, text = "", ausnahme = "", von = null, drole = null, jetzt = null } = {}) {
-    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+    return nkAbschlussMaNach(aendern(id, von, drole, jetzt, (n, person, rolle, am) => {   // n°154 : après la clôture, la cloche neutre au signaleur (tâche de fond ; AUS : le lauf tel quel)
       if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
       // R10 : une verification perimee (une mesure declaree faite APRES un NON)
       //  ne vaut pas verification — le dossier attend la suivante, et le refus le
@@ -1034,7 +1034,7 @@ const _nkRoh = {
           ...(ausn ? { details: { ausnahme: ausn } } : {}) },
         art: "geschlossen", rolleDesAktes: rolle,
       };
-    });
+    }));
   },
 
   /** LA RÉOUVERTURE, avec son motif. Une clôture n'est pas une porte à sens
