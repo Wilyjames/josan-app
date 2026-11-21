@@ -14,13 +14,14 @@ attend en file hors ligne, la carte dit toujours « hochgeladen ✓ » et pointe
 - La ligne d'abord ; le fichier n'est effacé qu'une fois l'écriture de la ligne ACCEPTÉE.
 - Ligne refusée → le fichier reste, la carte dit vrai.
 - Ligne en file hors ligne → le fichier reste (rien n'est encore accepté) ; phrase d'attente comme avant.
-- L'effacement du fichier échoue après la ligne acceptée → la ligne est partie, « LN entfernt », le fichier reste en dépôt
-  sans ligne (fichier orphelin plutôt que ligne orpheline) ; pas de phrase d'erreur.
+- La phrase « LN entfernt » n'attend pas le dépôt : l'effacement du fichier part en tâche de fond APRÈS la phrase.
+- L'effacement du fichier échoue, ou le dépôt ne répond pas → la ligne est partie, « LN entfernt », le fichier reste en dépôt
+  sans ligne (fichier orphelin plutôt que ligne orpheline) ; pas de phrase d'erreur. Décision de M6 (21.11 03:41Z) : accepté.
 
 ## Was NICHT drin ist (ehrlich)
 - `state:ln` reçoit les mêmes octets dans les deux ordres ; ni la ligne ni le calcul de paie ne changent.
 - En file hors ligne, rien n'efface le fichier plus tard, une fois la ligne partie : il reste en dépôt sans ligne.
-- Aucun ménage des fichiers sans ligne n'est fourni ici.
+  Décision de M6 (21.11 03:41Z) : accepté — pas de ménage, jamais d'effacement automatique.
 - La ligne de Verlauf sur un refus relève de `ln:gesten_ehrlich_1121` (clé à part).
 
 ## Banc
