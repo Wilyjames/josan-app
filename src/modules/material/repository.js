@@ -39,7 +39,7 @@ import { clean } from "../../lib/format.js"; import { uebergabePruefen } from ".
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
 // lieu de couper une chaine ISO UTC.
-import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustMaEntschiedenNotif, verlustMaFehler, verlustMaStand, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
+import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustEntscheidGlockeAn, verlustMaEntschiedenNotif, verlustMaFehler, verlustMaStand, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
@@ -3653,7 +3653,7 @@ const verlustMaKv = {
     const ts = new Date().toISOString();
     const neu = { id: uid(), artikelId, artikel: artikel.name, menge: zahl(menge), baustelle: clean(baustelle), grund: clean(grund),
       feststellungsDatum: clean(feststellungsDatum) || heute, fotoId: fotoId || null, fotoName: clean(fotoName) || null,
-      gemeldetVon, ...(clean(maId) ? { maId: clean(maId) } : {}), gemeldetAm: ts, clientRequestId: ruf };   // maId : l'adresse de la cloche de retour (M8 nuit 1121) ; absent = comme avant
+      gemeldetVon, ...(clean(maId) && verlustEntscheidGlockeAn() ? { maId: clean(maId) } : {}), gemeldetAm: ts, clientRequestId: ruf };   // maId : l'adresse de la cloche de retour (M8 nuit 1121) ; absent ou clé AUS = comme avant
     const audit = [...S.audit, { id: uid(), aktion: "material_verlust_ma_gemeldet", zielId: neu.id, artikelId, artikel: neu.artikel,
       baustelle: neu.baustelle, menge: neu.menge, wer: gemeldetVon, grund: neu.grund, ts, vorher: null,
       nachher: { verlustMeldung: neu.artikel }, daten: { ...neu } }];
@@ -3689,7 +3689,7 @@ const verlustMaKv = {
     await logEreignis({ domaene: "material", aktion: "material_verlust_ma_" + entscheid, akteur: e.wer || "Material", grund: e.grund,
       vorher: "offen", nachher: entscheid, ref: meldungId, details: { artikel: m.artikel, menge: m.menge, baustelle: m.baustelle,
         gemeldetVon: m.gemeldetVon, verlustId: e.verlustId } });
-    const glocke = verlustMaEntschiedenNotif(m, e); if (glocke) materialMelden(glocke); return e;   // M8 nuit 1121 (décision M6) : le résultat revient au MA ; jamais attendu (hors ligne, le bureau garde la main) ; sans maId, pas de cloche
+    const glocke = verlustEntscheidGlockeAn() ? verlustMaEntschiedenNotif(m, e) : null; if (glocke) materialMelden(glocke); return e;   // M8 nuit 1121 (décision M6) : le résultat revient au MA ; jamais attendu (hors ligne, le bureau garde la main) ; sans maId, pas de cloche
   },
 };
 

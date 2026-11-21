@@ -14,7 +14,7 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { materialRepository } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
-import { VERLUST_MA_SCHALTER, VERLUST_SCHALTER } from "../verlustNachtraeglich.js";
+import { VERLUST_MA_SCHALTER, VERLUST_SCHALTER, VERLUST_ENTSCHEID_GLOCKE, verlustEntscheidGlockeAn } from "../verlustNachtraeglich.js";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -28,7 +28,7 @@ const ruhe = () => new Promise((r) => { setTimeout(r, 5); });
 let gesendet;
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
-  setDemo(true); setGlobalDemo(false); _resetDemo(); _readFromFuerBank(null);
+  setDemo(true); setGlobalDemo(false); _resetDemo(); _readFromFuerBank({ [VERLUST_ENTSCHEID_GLOCKE]: "an" });
   gesendet = [];
   vi.spyOn(notificationsRepository, "sende").mockImplementation(async (n) => { gesendet.push(n); return n; });
 });
@@ -127,13 +127,42 @@ describe("Verlust melden (MA) · la décision du bureau sonne chez le Mitarbeite
     expect(b.prioritaet).toBe("wichtig");
   });
 
+  it("clé AUS (défaut, ou toute autre valeur que « an ») : la déclaration d'aujourd'hui octet pour octet, aucune cloche de retour", async () => {
+    const felder = ["id", "artikelId", "artikel", "menge", "baustelle", "grund", "feststellungsDatum", "fotoId", "fotoName", "gemeldetVon", "gemeldetAm", "clientRequestId"];
+    for (const karte of [null, {}, { [VERLUST_ENTSCHEID_GLOCKE]: "aus" }, { [VERLUST_ENTSCHEID_GLOCKE]: "ein" }, { [VERLUST_ENTSCHEID_GLOCKE]: true }]) {
+      for (const k of Object.keys(MEM)) delete MEM[k];
+      _resetDemo(); gesendet.length = 0; _readFromFuerBank(karte);
+      expect(verlustEntscheidGlockeAn(), JSON.stringify(karte)).toBe(false);
+      const { m } = await deklariert();
+      expect(Object.keys(m), JSON.stringify(karte)).toEqual(felder);
+      const u = await materialRepository.uebersicht();
+      expect(Object.keys(u.verlustMeldungenMa[0])).toEqual(felder);
+      expect(JSON.stringify(u.verlustMeldungenMa[0])).not.toContain(MA_ID);
+      expect(JSON.stringify(u.audit)).not.toContain(MA_ID);
+      await materialRepository.verlustMaEntscheiden(m.id, { ...RECHT, entscheid: "abgelehnt", grund: "nicht nachvollziehbar", wer: "P-Bank-Lager" });
+      await ruhe();
+      expect(anMa(), JSON.stringify(karte)).toHaveLength(0);
+      // hors clé : la cloche du bureau parle « wichtig » dans les deux positions
+      expect(gesendet.find((n) => n && n.typ === "material_verlust_ma").prioritaet).toBe("wichtig");
+    }
+  });
+
+  it("clé AN puis AUS : une déclaration qui porte déjà un maId ne sonne plus quand la clé est éteinte", async () => {
+    const { m } = await deklariert();
+    expect(m.maId).toBe(MA_ID);
+    _readFromFuerBank(null);
+    await materialRepository.verlustMaEntscheiden(m.id, { ...RECHT, entscheid: "uebernommen", verlustId: "v-9", wer: "P-Bank-Lager" });
+    await ruhe();
+    expect(anMa()).toHaveLength(0);
+  });
+
   it("l'écran du MA passe son id à la feuille, qui le passe à la déclaration", async () => {
     expect(hier("../components/MaterialMaBereich.jsx")).toMatch(/<VerlustMaMelden maName=\{maName\} maId=\{maId\}/);
     const blatt = hier("../components/VerlustMaMelden.jsx");
     expect(blatt).toMatch(/<VerlustMaBlatt maName=\{maName\} maId=\{maId\}/);
     expect(blatt).toMatch(/verlustMaMelden\(\{[^}]*maId[,} ]/);
     // le bouton reste le même, avec ou sans id
-    _readFromFuerBank({ [VERLUST_SCHALTER]: "an", [VERLUST_MA_SCHALTER]: "ein" });
+    _readFromFuerBank({ [VERLUST_SCHALTER]: "an", [VERLUST_MA_SCHALTER]: "ein", [VERLUST_ENTSCHEID_GLOCKE]: "an" });
     const { default: VerlustMaMelden } = await import("../components/VerlustMaMelden.jsx");
     expect(renderToStaticMarkup(createElement(VerlustMaMelden, { maName: MA, maId: MA_ID })))
       .toBe(renderToStaticMarkup(createElement(VerlustMaMelden, { maName: MA })));

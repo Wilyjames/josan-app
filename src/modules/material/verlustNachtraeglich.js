@@ -169,6 +169,15 @@ export function verlustMaStand(meldung, entscheide = []) {
   const e = (entscheide || []).filter((x) => x && x.meldungId === (meldung && meldung.id));
   return e.length ? e[e.length - 1] : null;
 }
+/** M8 nuit 1121 (verdict M6) — clé `material:verlust_entscheid_glocke_1121`, AUS par défaut : le champ maId de la
+ *  déclaration ET la cloche de retour au Mitarbeiter. AUS = la déclaration d'aujourd'hui, octet pour octet.
+ *  Fiche : docs/schalter/material-verlust-entscheid-glocke-1121.md. */
+export const VERLUST_ENTSCHEID_GLOCKE = "material:verlust_entscheid_glocke_1121";
+export function verlustEntscheidGlockeAn({ an } = {}) {
+  if (an !== undefined) return an === true;
+  try { return schalterAn(VERLUST_ENTSCHEID_GLOCKE) === true; } catch { return false; }
+}
+
 /** La cloche de retour au Mitarbeiter après la décision du bureau (modèle : materialRueckgabeEntschiedenNotif).
  *  `null` sans maId (déclarations d'avant) : pas de cloche. Aucun montant dans le texte. */
 export function verlustMaEntschiedenNotif(meldung, entscheid) {
