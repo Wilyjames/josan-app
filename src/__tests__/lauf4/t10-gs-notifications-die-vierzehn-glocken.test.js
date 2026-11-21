@@ -45,7 +45,7 @@ const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { chatRepository } = await import("../../modules/chat/repository.js");
 const { dokumentregisterRepository, dokumentregisterZeigerRepository } = await import("../../modules/datencenter/registerRepository.js");
 const { durchfuehrungRepository } = await import("../../modules/durchfuehrung/repository.js");
-const { fahrgemeinschaftenRepository } = await import("../../modules/fahrgemeinschaft/repository.js");
+const { fahrgemeinschaftenRepository, _fgGlockenRuhe } = await import("../../modules/fahrgemeinschaft/repository.js");
 const { nichtkonformitaetenRepository } = await import("../../lib/audit/nichtkonformitaeten.js");
 const { lnDossierRepository } = await import("../../modules/ln/dossierRepository.js");
 const { projekteRepository } = await import("../../modules/projekte/repository.js");
@@ -315,7 +315,7 @@ describe("⑧ fahrgemeinschaftenRepository.empfangBestaetigen — le conducteur 
       treffpunkt: "Sammelplatz VT2609 Nürnberg",
       fahrer: { maId: "m14", name: "Stefan Huber" },
       mitfahrer: [{ maId: "m07", name: "Kamil Nowak" }],
-    }, "Marek Wolf");
+    }, "Marek Wolf"); await _fgGlockenRuhe();
     fgId = fg.id;
     const g = (await notificationsRepository.meldungenVomTyp(null)) || [];
     await notificationsRepository.zurueckziehenAlle(g.map((n) => n.id));
@@ -323,13 +323,13 @@ describe("⑧ fahrgemeinschaftenRepository.empfangBestaetigen — le conducteur 
 
   it("le CONDUCTEUR qui confirme n'écrit à personne", async () => {
     await fahrgemeinschaftenRepository.empfangBestaetigen(fgId,
-      { maId: "m14", name: "Stefan Huber" }, "Stefan Huber");
+      { maId: "m14", name: "Stefan Huber" }, "Stefan Huber"); await _fgGlockenRuhe();
     expect(await avis()).toEqual([]);
   });
 
   it("un PASSAGER qui confirme écrit au conducteur : la garde est bien la seule cause", async () => {
     await fahrgemeinschaftenRepository.empfangBestaetigen(fgId,
-      { maId: "m07", name: "Kamil Nowak" }, "Kamil Nowak");
+      { maId: "m07", name: "Kamil Nowak" }, "Kamil Nowak"); await _fgGlockenRuhe();
     expect(an(await avis())).toEqual(["ma:m14"]);
   });
 });
