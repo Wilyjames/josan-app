@@ -1,10 +1,10 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 10:44 (Berlin). 301 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 10:45 (Berlin). 301 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 106 |
+| En prod | 111 |
 | Décidé · lot à faire | 22 |
 | Rendu · prochain train | 5 |
 | Trains HN3 · HN4 · HN5 · en tests | 12 |
@@ -15,10 +15,10 @@ Mis à jour : 21/11 10:44 (Berlin). 301 sujets. Page : https://claude.ai/artifac
 | Pour vous (décision) | 7 |
 | Condition avant pose ou allumage | 12 |
 | Constat à faire ou à mesurer | 36 |
-| Clé à allumer (une par une) | 12 |
-| Noté · plus tard · retiré | 43 |
+| Clé à allumer (une par une) | 8 |
+| Noté · plus tard · retiré | 42 |
 
-## En prod (106)
+## En prod (111)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -100,14 +100,18 @@ Mis à jour : 21/11 10:44 (Berlin). 301 sujets. Page : https://claude.ai/artifac
 | 99 | css-sombre-team-kopfzahl | m8/nuit-css-sombre-team-kopfzahl-1121 @4f98302204 (arbre 77f92570afa0, omze), base N1 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (c80k, base N1) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974 = carte CTRL) ; +5 à 09:51Z |
 | 118 | ALLUMER chat:ruecknahme_glocke_1121 (clé du lot n°7) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
 | 119 | ALLUMER datencenter:unterlage_glocke_erledigt_1121 (clé du lot n°50) | arrive AUS avec le train N2 | EN PROD 08:00:54Z (1026 999787267aab = carte CTRL) ; +5 à 08:06Z |
 | 123 | ALLUMER ln:glocken_nach_entscheidung_1121 (clé du lot n°35) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
+| 124 | ALLUMER ma:anforderung_karte_bis_dokument_1121 (clé du lot n°40) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974 = carte CTRL) ; +5 à 09:51Z |
+| 125 | ALLUMER ma:wochenplan_knopf_ehrlich_1121 (clé du lot n°60) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974 = carte CTRL) ; +5 à 09:51Z |
 | 126 | ALLUMER material:rueckgabe_pruefung_glocke_1121 (clé du lot n°80) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 128 | ALLUMER notifications:ma_ziel_unterkunft_1121 (clé du lot n°44) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
 | 129 | ALLUMER projekte:nachtrag_glocken_1121 (clé du lot n°12) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 130 | ALLUMER statistik:alarm_glocken_raeumen_1121 (clé du lot n°47) | arrive AUS avec le train N2 | EN PROD 09:03:55Z (G1c) ; +5 VERT 09:08Z ; cmp CTRL IDENTIQUE 09:09Z — G1 COMPLET, carte de référence prod 1033 9aa832cfd05a |
 | 131 | ALLUMER team:dispofaden_glocke_gelesen_1121 (clé du lot n°36) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
+| 132 | ALLUMER team:pastille_vollstaendig_1121 (clé du lot n°82) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974 = carte CTRL) ; +5 à 09:51Z |
 | 133 | ALLUMER verwaltung:anforderung_erledigt_1121 (clé du lot n°29) | arrive AUS avec le train N2 | EN PROD 05:34:42Z (banc PGlite fffd933392, CTRL CONFORME) ; +5 vert 05:40Z ; carte 1023 7f8ff03b0d0f |
 | 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 | 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
@@ -124,10 +128,11 @@ Mis à jour : 21/11 10:44 (Berlin). 301 sujets. Page : https://claude.ai/artifac
 | 210 | [lot] branches de lots déjà numérotés : n°152 erinnern-eskalation (lot erinnern-eskalation) ; n°157 disposition-datum + disposition-datum-stat ; n°101 css-lohn-feiertage @c3bf6de0f8 (seul, OUI M3) ; n°91 fz-abzug-glocke @054a4b51fd ; n°97+98 kollision-gehalten-woche @621393fd8e ; n°178 schaden-handfahrt (migration 20261121051500) ; n°189 tank-kollision-text @b6613f61e8 (en retour : tt() perdu) | m8/nuit-erinnern-eskalation-1121 ; m8/nuit-disposition-datum-1121 ; m8/nuit-disposition-datum-stat-1121 ; m8/nuit-css-lohn-feiertage-1121 ; m8/nuit-fz-abzug-glocke-1121 ; m8/nuit-kollision-gehalten-woche-1121 ; m8/nuit-schaden-handfahrt-1121 ; m8/nuit-tank-kollision-text-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 216 | [lot] tête HN4 m8/nuit-hotfix-n4-1121 @3720330fb7 sur HN3 : n°152, 157 ×2, 206, 158 (2/3, 3/3), 208, 207 ; chaîne/portes/build/banc 0 (c0z1) | m8/nuit-hotfix-n4-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 217 | [lot] HN3 : 2 défauts trouvés par la suite et corrigés par M6 — n°107 générateur de la coque MA (ce457965d8, CTRL CONFORME) ; n°81 chargeGlocke hors motif n142 ⑨ (bf72681b35) ; tête de pose HN3 = bf72681b35 | m6/hn3-fix-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
-| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | EN PROD 09:37:52Z (index-DEtoqbm8.js) ; +5 VERT 09:43:12Z (carte 1033 9aa832cfd05a inchangée, 0 × 42501) ; cmp CTRL demandé |
+| 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | EN PROD 09:37:52Z ; +5 VERT 09:43Z ; cmp CTRL IDENTIQUE 09:45Z — HN5 CLOS |
 | 239 | [constat] koord_t1_urteil prend gesetztVon comme donneur sans vérifier que c'est un profil ; sous e18_01 scharf, le LN-Management ne peut plus prüfen (c4aq, c659) | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (migration 20261121070000) | CORRIGÉ EN PROD 08:58:50Z par n°277 (migration e18_01) ; +5 à 09:04Z |
 | 271 | [lot] tête HN5 de F3 (avant remède M6), lot « hotfix-n5 » | m8/nuit-hotfix-n5-1121 @a40ebf91e2 | remplacée par m6/hn5-fix-1121 (n°218) — son contenu EN PROD 09:37:52Z |
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
+| 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
 ## Décidé · lot à faire (22)
 
@@ -314,24 +319,20 @@ Mis à jour : 21/11 10:44 (Berlin). 301 sujets. Page : https://claude.ai/artifac
 | 264 | [promesse] M6 non tenues (audit) : controle-prod après la clé 1 (05:34Z) non envoyé ; heures des « an » staging 05:36Z/06:06Z/06:17Z non écrites aux n°116-137 ; eslint l.108 sur N2 non vérifié ; revue CTRL du n°96 non demandée ; revue CTRL fuelreq-portes-mesure non demandée ; C10 (fiche nachtrag_glocken avant allumage) à vérifier pour la clé 1 | — | controle-prod après clé 1 FAIT (6h38) ; C10 ne visait PAS la clé 1 (s2ki : fiche nachtrag_glocken n°12, dans HN5) ; revue n°96 et fuelreq FAITES (s2ki) ; d2pe = 20 ; reste : eslint l.108 sur N2 |
 | 301 | [constat] staging : 403 sur rpc team_tausch_lesen pour le MA de test (onglet Team « Für dich ») ; code inchangé par HN5, sans lien avec G2a | — | à mesurer en prod par F3 (lecture des logs) ; pas de geste |
 
-## Clé à allumer (une par une) (12)
+## Clé à allumer (une par une) (8)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | G2a voie B : STAGING an 09:06:27Z ; R9 staging demandé à F3 ; puis carte CTRL 1037 9387880fb974, prod |
 | 117 | ALLUMER bestaetigung:erinnern_glocke_1121 (clé du lot n°61) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
 | 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 124 | ALLUMER ma:anforderung_karte_bis_dokument_1121 (clé du lot n°40) | arrive AUS avec le train N2 | G2a voie B : STAGING an 09:06:27Z ; R9 staging demandé à F3 ; puis carte CTRL 1037 9387880fb974, prod |
-| 125 | ALLUMER ma:wochenplan_knopf_ehrlich_1121 (clé du lot n°60) | arrive AUS avec le train N2 | G2a voie B : STAGING an 09:06:27Z ; R9 staging demandé à F3 ; puis carte CTRL 1037 9387880fb974, prod |
 | 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 132 | ALLUMER team:pastille_vollstaendig_1121 (clé du lot n°82) | arrive AUS avec le train N2 | G2a voie B : STAGING an 09:06:27Z ; R9 staging demandé à F3 ; puis carte CTRL 1037 9387880fb974, prod |
 | 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | après la capture vue par le propriétaire |
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Noté · plus tard · retiré (43)
+## Noté · plus tard · retiré (42)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -374,7 +375,6 @@ Mis à jour : 21/11 10:44 (Berlin). 301 sujets. Page : https://claude.ai/artifac
 | 286 | [lot] n°27 complément 3 (remède CTRL voie a, TransaktionsChat.jsx 2+/2−) — fait en DOUBLE avec le remède (b) de M6 0d7d3389d3, que CTRL a accepté (08:13Z) | m8/nuit-ks-chat-zuruecknehmen-1121 @43fd773060 | EXCEPTION M3 (33as, 08:48Z) : doublon du remède (b) déjà dans HN5 → RETIRÉ de HN7 ; inscrit EXCEPTIONS.tsv |
 | 290 | [décision] propriétaire 08:58Z : 2e déployeur = OUI, CLÉS SEULEMENT ; le code reste à une seule personne (M6) | — | TRANCHÉ M3 (fg0y) + CTRL (wvkt) 09:03Z : PAS de 2e déployeur cette nuit (F3 = staging, DECISIONS l.1555) ; M6 garde code + clés ; F3 PRÉPARE les cartes. À revoir avec le propriétaire ce soir |
 | 292 | [décision] ORDRE propriétaire 09:0xZ : absent jusqu'au soir ; plus AUCUNE question ; chacun tranche selon la recommandation et l'écrit ; rien ne bloque ; plan mis à jour à chaque étape, par tous les coordinateurs | DECISIONS-PROPRIETAIRE.md | transmis 09:0xZ à M3, F3, CTRL, ASM, Projektierung, suites A-D |
-| 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | R9 écran M6 09:42Z (staging HN5, lecture) : pastille Team VU OK ; 3 autres : écran chargé sans erreur, effet sans données d'essai (preuves F3 25/25) ; carte CTRL / sous-groupe demandés |
 | 296 | [info] lot point-commun : point commun M3 à :15 chaque heure (nu6m) | — | lu ; M6 y répond par SUIVI-M6.md |
 | 297 | [info] lot anciens-paie : mesure des 31 P1 (banc rouge rejoué sur la prod 2fa30c8c64), 4 paquets d'agents F3 (nj31) | travail/M3/NUIT-1121/ANCIENS-VERDICT-M3.tsv | ~10:30Z ; banc vert → ABSORBÉ ; rouge → lot NEUF réécrit (clé AUS, R9, cmp paie, OUI M3 tête par tête) |
 | 298 | [info] lot point-2h : POINT 2 h F3 09:29Z (0vxc) : 0 OUBLIÉE ; HN6+7 n67 en banc ; 31 P1 en mesure ; 87/88 absorbées | — | lu |
