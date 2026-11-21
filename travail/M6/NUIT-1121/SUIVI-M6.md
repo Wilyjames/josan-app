@@ -223,7 +223,7 @@ Mis à jour : 21/11 14:35 (Berlin). 397 sujets. Page : https://claude.ai/artifac
 | 233 | [constat] la Kollision de la 2e réponse ne sort que si la session n'a rien écrit en ligne sur state:conf2 (cmhw 6, ukqc) | — | RENDU F3 : m8/nuit-memversion-garee-1121 @b2988e615d → revue CTRL, train |
 | 234 | [constat] la cloche du Mitarbeiter (App.jsx:19882-19890) n'écrit aucune ligne de chat, même en ligne (ukqc) | — | RENDU F3 : m8/nuit-refus-glocke-msgs-1121 @335d70adba → revue CTRL, train |
 | 235 | [constat] planTor « an » avec clé déplacée : non couvert par les bancs n°96/n°97 (w7jc, v1ev) | — | RENDU F3 : m8/nuit-conf2-schichtkey-1121 @ddb5f095ac → revue CTRL, train |
-| 237 | [constat] DURCH-1 : Zeiterfassung (zeitbefund/repository.js l.663) et istSchritte n'envoient pas d'empreinte (6qtd) | — | RENDU F3 : m8/nuit-durchfuehrung-erwartet-v8-1121 @eb898901fa → revue CTRL, train |
+| 237 | [constat] DURCH-1 : Zeiterfassung (zeitbefund/repository.js l.663) et istSchritte n'envoient pas d'empreinte (6qtd) | — | OUI M3 paie pose (2g7m 13:24Z) ; EMPILÉ étage 25 de la pile v8c @cb8ad7cb82 (étage = lot patch-id) ; allumage durchfuehrung_erwartet_pflicht_1121 = G3 (cmp-paie v3 + OUI M3 carte + liste appelants hors app) |
 | 238 | [constat] lohn/fuhrparkAbzug.js l.37-38 attend encore ses cloches (dx1p) | — | RENDU F3 : m8/nuit-fuhrpark-abzug-tt-1121 @44775fc4a4 → revue CTRL, train ; tt() 44775fc4a4 : OUI M3 (rg80), condition d'allumage levée ; dans v8b |
 | 241 | [constat] n°194 qm-freigabe : limite « un retrait double un envoi lent » à vérifier (remède 60 s posé pour fg et n°91 seulement) (xi7s C) | — | RENDU F3 : m8/nuit-qm-freigabe-sperre-1121 @c0b9c5d51b → revue CTRL, train |
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | REJOUÉ F3 4kls : 4/12 → 12/12 ; relecture M3 ; revue CTRL ; train |
@@ -234,7 +234,7 @@ Mis à jour : 21/11 14:35 (Berlin). 397 sujets. Page : https://claude.ai/artifac
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
 | 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c m6/pile-v8c-1121 @cb8ad7cb82 = v8b d6c22468bd (e1 CTRL CONFORME 13:4xZ, 24 étages = lots, 2710/2710 dont gate-sweep) + étage 25 n°237 eb898901fa (OUI M3 2g7m, étage = lot patch-id, 7 fichiers). Ensuite : e1 CTRL étage 25 ; LAUF-4 F3 sur cb8ad7cb82 ; suite COMPLÈTE (8 tranches + piège, sautés nommés) ; verdict de pose CTRL. n°148 : F3 refait sur le haut (~13:55Z), puis revue CTRL complète. |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
-| 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | F3 lohn ~13:30Z → revue CTRL → M6 lance |
+| 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | v2 f4621ab980 PAS ENCORE (M3 3pi9) : v3 lohn ~14:00Z sans aucun montant (md5 + nombres, sommes seulement --montants-local), carte par côté, stdin, condition 1 retirée du --help → revue CTRL → 1er lancement staging (même sha deux fois = IDENTIQUE) |
 
 ## Trains en tests (pile v8) (3)
 
@@ -443,7 +443,7 @@ Mis à jour : 21/11 14:35 (Berlin). 397 sujets. Page : https://claude.ai/artifac
 | 363 | [info] branche du n°312 | m8/nuit-pile-b4-chaine-1121 @cb4c77fbca | voir n°312 |
 | 364 | [info] branche du n°312 | m8/nuit-pile-b4-migrations-1121 @31fc42679c | voir n°312 |
 | 365 | [info] branche du n°153 | m8/nuit-psa-qm-info-1121 @3508aea557 | voir n°153 |
-| 366 | [info] branche du n°114 | m8/nuit-vws-zeile-2-1121 @44ebc04d62 | voir n°114 |
+| 366 | [info] branche du n°114 | m8/nuit-vws-zeile-2-1121 @44ebc04d62 | voir n°114 — allumage = G3 (M3 th08 se range sur CTRL ; OUI d'avance retiré pour l'allumage, OUI pose maintenu) |
 | 367 | [info] branche du n°97 | m8/nuit-kollision-tt-1121 @9cb2c1337e | voir n°97 |
 | 368 | [info] branche du n°149 | m8/nuit-rueck-maid-1121 @67acb33b60 | voir n°149 |
 | 369 | [info] branche du n°312 | m6/pile-b5-1121 @5a0c40f5c7 | voir n°312 |
