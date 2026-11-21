@@ -3708,3 +3708,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:27Z · c12 partie T5 : 3 sautés nommés et rejoués seuls. av-06 1/1 et av-15 2/2 verts ; rouge-client-chat-glocke 2/5 rouges, vérifié par CTRL : pareil sur 726322de76 ET sur 2fa30c8c64 → hérité. T5 levée. Reste la partie T1 (6 fichiers).
 
 - 09:33Z · c12 LEVÉE (T1 : 6 sautés nommés, rejoués seuls ; av-08 vérifié rouge pareil sur la prod N2 par CTRL ; v5f/v6f hérités). GO PROD HN5 726322de76, bundle index-DEtoqbm8.js ; +5 : read_from 1033 9aa832cfd05a inchangé ; retour = r_2VbG_5.
+
+- 09:35Z · RELÈVE. 10 messages lus, ack, réponses écrites. G2a : les bancs F3 25/25 sont acceptés comme preuve de code ; le R9 d'écran par clé (M6, en lecture, sur le staging HN5) reste EXIGÉ. Une clé sans R9 reste AUS, et la carte du sous-groupe se recalcule. HN6+7 (n67) et P54c : revue quand RENDUS. Prod : HN5 GO donné à 09:3xZ, pas encore posé au journal.
