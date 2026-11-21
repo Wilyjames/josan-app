@@ -21,7 +21,7 @@ Base lue : `5e218490a6` (lot anfrage), puis `3858760959` (lots suivants). Preuve
 | verlauf | Journal des gestes LN | lu : libellés tenus complets par le banc `aktionen-balayage` |
 | papierkorb | Corbeille (LN, LN-Anfragen) | lu côté client ; règles au serveur, non rejouées |
 | rueckgaengig | « Rückgängig » sur le toast | lu (logique) ; rien à corriger à ce stade |
-| datencenter | Cloche `unterlage-angefordert:<dokId>` jamais retirée à l'arrivée de la pièce | à prouver → lot `m8/nuit-unterlage-angefordert-glocke-1121` |
+| datencenter | Cloche `unterlage-angefordert:<dokId>` jamais retirée à l'arrivée de la pièce | **défaut prouvé → lot `m8/nuit-unterlage-angefordert-glocke-1121` @853c71d0e5** (contient n°29 @26cd800231 ; clé `datencenter:unterlage_glocke_erledigt_1121` AUS) |
 
 ## LNW en 4 temps (réclamation)
 
