@@ -1,0 +1,16 @@
+CONTRÔLE DU PLAN M6 · FILE.md c85d29c19a 2026-11-21T07:27:40+01:00 · prod = 2fa30c8c64 · 2026-11-21T06:35:03Z
+branches hors prod (hors têtes hotfix) : 98 · ABSENTES de FILE.md : 1 · têtes PÉRIMÉES : 2 · lignes EN PROD fausses : 0 · neuves (< 30 min, pas encore un écart) : 7
+
+  ABSENTE   m8/nuit-css-m-glocke-knopf-1121 @9228c91d55
+
+  PÉRIMÉE   m8/nuit-conf2-rouges-1121 — tête actuelle 73f2e78aa0 jamais citée ; la ligne de FILE.md cite : 
+  PÉRIMÉE   m8/nuit-css-gefahr-knopf-1121 — tête actuelle 14ea7ccfbb jamais citée ; la ligne de FILE.md cite : 
+
+  NEUVE     m8/nuit-anwesen-1-1121 @e8ba9b34de (poussée il y a 4 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-conf2-1b-1121 @bc94fc0be0 (poussée il y a 12 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 (poussée il y a 5 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-dispofaden-gelesen-tabellen-pglite-1121 @611a0da58d (poussée il y a 6 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-gehalten-woche-glocke-1121 @2e62544179 (poussée il y a 6 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-leiste-fahrten-name-1121 @04434acf22 (poussée il y a 4 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-ma-ziel-unterkunft-tabellen-pglite-1121 @c8bc2662d4 (poussée il y a 7 min : M6 a 30 min pour l'inscrire)
+VERDICT : PLAN À REPRENDRE — 1 absente(s), 2 périmée(s), 0 faux « EN PROD »
