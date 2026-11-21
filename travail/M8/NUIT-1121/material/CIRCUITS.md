@@ -8,7 +8,7 @@ Légende de l'état : « sain (lu) » = code lu en entier pour ce circuit · « 
 | material | « Nicht erhalten » : signalement MA → tâche Materialverwaltung → remise → fermeture | DÉFAUT → lot m8/nuit-material-nichterhalten-1121 (rendu, 2e tête cfdd8b6e) |
 | material | Ausgabe / Übergabe (Lager) → cloche MA → annehmen / Teilannahme / ablehnen → cloche Lager | sondé : chaque geste a sa cloche dans les deux sens (repository.js l. 1051, 1391, 1513, 1815, 2025, 2169, 2286, 2456) ; pas de défaut prouvé |
 | material | Rückgabe MA → Prüfung → Freigabe / Ablehnung → cloche MA | sondé : cloches présentes (l. 1922, 2025, 2169) ; pas de défaut prouvé |
-| material | Verlust melden (MA) → Materialverwaltung → décision | NON CORRIGÉ : la décision ne sonne pas chez le Mitarbeiter (message jxp7) |
+| material | Verlust melden (MA) → Materialverwaltung → décision → cloche MA | défaut → lot m8/nuit-verlust-glocke-1121 @3a246836e6 (clé material:verlust_entscheid_glocke_1121, AUS ; banc client 11/11, banc PGlite 2/2, chaîne LAUF 4 verte) ; rendu zmv2 + nclu |
 | material | Bedarf demandé par le travailleur | pas de tel geste dans l'app : le besoin vient du plan (planBedarf / lagerBedarf) ; côté MA, seuls « Nicht erhalten » et « Verlust melden » existent |
 | material | Mietmaterial : fin de Baustelle, signaux, Kaution | R9 de material:miete_ende_projekt_abschluss : PASS (réserve A levée, réserve B héritée) ; banc p084-05 chez F3 |
 | material (PSA) | PSA / Kleidung | hors du module material (vit dans verwaltung, vue « psakleidung ») : non lu ici, à rattacher à l'agent Verwaltung |

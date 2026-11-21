@@ -33,3 +33,15 @@
 ## Ordre des jours
 - 30.11 : agenten-axe-r07-a13 (ce jour seul), r33-planfolger (jusqu'au 20.12).
 - 01.12 : uk11-austritt-monat-geschlossen (au moins jusqu'au 31.12).
+
+## Passages par semaine (1068 bancs, 12:00 Berlin) — résultat
+- 23.11 : 0 rouge (hors instrument horloge-navigateur).
+- 07.12 : r33-planfolger (1/4), uk11 (3/6).
+- 14.12 : r33-planfolger (1/4), uk11 (3/6).
+- 21.12 : uk11 (3/6) seul.
+- Aucun banc nouveau par rapport aux deux premiers passages.
+
+## Lots de bancs rendus
+- m8/nuit-bancs-date-1121 : agenten-axe-r07-a13 et r33-planfolger indépendants du jour (rendu z88m).
+- m8/nuit-bankwelt-woche-1121 : welt.mjs, fenêtre glissante après le 03.01.2027 ; deux bancs « 25 semaines » passés à « ≥ 25 » (rendu c8na). Mesure dans welt-2027/.
+- uk11 : chez M8.projektierung.
