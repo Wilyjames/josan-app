@@ -40,7 +40,6 @@ const KONTEN = {
   K: { id: "00000000-0000-4000-8000-0000f3a00001", email: "kraftstoff@m8n.test", role: "disposition", drole: "kraftstoff" },
   A: { id: "00000000-0000-4000-8000-0000f3a00003", email: "ma@m8n.test", role: "mitarbeiter", drole: null, maKv: "m8n-ma-1", maUuid: "00000000-0000-4000-8000-0000f3a0f001" },
 };
-const WER = { K: { art: "dispo", drole: "kraftstoff", kontoId: KONTEN.K.id }, A: { art: "ma", id: KONTEN.A.maKv, kontoId: KONTEN.A.id } };
 const TX = "tx1";
 const PORTE = "kraftstoff:chat_zuruecknehmen", KNOPF = "kraftstoff:chat_zuruecknehmen_knopf_1121";
 let KARTE = { notifications: "tables", "notifications:kv": "aus", [PORTE]: "an", [KNOPF]: "an" };
@@ -181,6 +180,22 @@ describe("NUIT 21.11 · Kraftstoff-Chat — la porte chatZuruecknehmen relit et 
     const r = await zuruecknehmen("A", m.id);
     expect(r.ok).toBe(false);
     expect(r.fehler).toBe(REFUS);
+  }, 120000);
+
+  it("Mitarbeiter : un DEUXIÈME essai est refusé aussi (sa file locale garde la marque refusée, la porte ne s'y fie pas)", async () => {
+    await karte(AN); await neu();
+    const m = await schreiben("A", "Ich habe den falschen Beleg geschickt.");
+    const D = await sitzung("A");
+    const r = await im(D, async () => {
+      const aus = [];
+      for (let i = 0; i < 2; i++) {
+        try { await D.F.kraftstoffRepository.chatZuruecknehmen({ id: m.id, von: "ma", maId: KONTEN.A.maKv, name: "Max Probe", grund: "Falsch gesendet" }); aus.push("ok"); }
+        catch (e) { aus.push(String(e.message)); }
+      }
+      return aus;
+    });
+    expect(r).toEqual([REFUS, REFUS]);
+    expect((await faden())[0].zurueckgenommen).toBeFalsy();
   }, 120000);
 
   it("Mitarbeiter : après le refus, rien au Verlauf (« nachricht_zurueckgenommen » n'est pas écrit)", async () => {

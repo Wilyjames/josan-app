@@ -12,6 +12,7 @@
 //  (repository.js : le Gate Sweep lit son corps) ; ce fichier porte l'interrupteur et la règle partagée écran/porte.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
+import { DEMO, istTeamModus } from "../../lib/storage.js";
 import { BEARBEITEN_FENSTER_MIN } from "../chat/logic.js";
 
 export const CHAT_ZURUECKNEHMEN_SCHALTER = "kraftstoff:chat_zuruecknehmen";
@@ -48,4 +49,28 @@ export function chatGlockeNachZuruecknehmen({ chats, msg, zurueckziehen }) {
     const id = (msg.von === "ma" ? "ks-chat-ma:" : "ks-chat:") + msg.transaktionId;
     void Promise.resolve().then(() => zurueckziehen(id)).catch(() => {});
   } catch { /* la cloche ne défait jamais le geste */ }
+}
+
+// ------------------------------------------------------------
+//  NUIT 21.11.2026 (ordre de M6 4rfb) — LA PORTE RELIT. Pour un Mitarbeiter, la part « chats » de state:fuelreq est
+//  en AJOUT SEUL au serveur (20261027035900, 20261027040100) : son écriture répond 200 et la marque d'un message
+//  existant tombe sans refus. La porte rendait alors « zurückgenommen » pour rien. Elle relit après l'écriture CE
+//  QUE LE SERVEUR PORTE — la lecture de l'hôte (`window.storage.get`, comme lib/dokument/zeilenTuer.js), pas `sGet` :
+//  `sGet` ressert au poste sa propre saisie tant qu'elle attend en file, et celle du Mitarbeiter y reste. La marque
+//  n'y est pas → refus nommé, rien au Verlauf, rien à la cloche. Une relecture TOMBÉE (hors ligne, réseau) ne prouve
+//  rien : la porte reste celle d'avant (la saisie part de la file au retour du réseau). Démo, poste seul : rien à
+//  relire. Sous la clé du bouton.
+// ------------------------------------------------------------
+export const CHAT_ZURUECKNEHMEN_NICHT_GEHALTEN = "Zurücknehmen wurde nicht gespeichert – die Nachricht steht weiter im Faden";
+async function hostStand(key) {
+  if (DEMO || !istTeamModus() || typeof window === "undefined" || !window.storage || typeof window.storage.get !== "function") return null;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
+  try { const r = await window.storage.get(key, true); return r && r.value != null ? JSON.parse(r.value) : {}; } catch { return null; }
+}
+export async function chatZuruecknehmenGehalten({ id, key, lesen = hostStand }) {
+  let wert;
+  try { wert = await lesen(key); } catch { return; }
+  if (!wert) return;
+  const m = (wert.chats || []).find((x) => x && x.id === id);
+  if (!m || !m.zurueckgenommen) throw new Error(CHAT_ZURUECKNEHMEN_NICHT_GEHALTEN);
 }
