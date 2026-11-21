@@ -75,7 +75,7 @@ describe("NUIT 21.11 · Tank n°190 — l'avertissement « Achtung: Abzug vom Lo
     const lab = finden(b, "data-t04", "verlust-haken")[0];
     expect(lab.type).toBe("label"); expect(lab.props.className).toBe("mx-tk-verlust-haken"); expect(lab.props.style).toBeUndefined();
     const css = readFileSync(new URL("../../modules/maB3/ma-b3.css", import.meta.url), "utf8");
-    expect(css).toMatch(/\.mx-tk-verlust-haken\{[^}]*min-height:44px/);
+    expect(css).toMatch(/\.mx-tk-verlust-haken\{[^}]*min-height:var\(--mx-ziel\)/);
     expect(readFileSync(new URL("../../modules/maB3/TankMa.jsx", import.meta.url), "utf8")).toContain('import "./ma-b3.css"');
   });
   for (const [nom, karte] of [["carte absente", null], ["clé absente", {}], ['"ein"', { [CLE]: "ein" }], ['"AN"', { [CLE]: "AN" }]])
