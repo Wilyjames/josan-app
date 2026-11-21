@@ -1,12 +1,12 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 23:58 (Berlin). 440 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 23:59 (Berlin). 440 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 212 |
 | Décidé · lot à faire | 17 |
-| Rendu · prochain train | 6 |
+| Rendu · prochain train | 5 |
 | Dans la pile v8g (en tests) | 3 |
 | Train styles.js | 0 |
 | Train des bancs | 5 |
@@ -16,7 +16,7 @@ Mis à jour : 21/11 23:58 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 5 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 167 |
+| Fermé · retiré · info | 168 |
 
 ## En prod (212)
 
@@ -38,7 +38,7 @@ Mis à jour : 21/11 23:58 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
 | 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | RENDU F3 : m8/nuit-retrait-attend-envoi-uk212-1121 @0a90887a8e → revue CTRL, train |
 | 16 | ersetzt-hinweis | m8/nuit-ersetzt-hinweis-1121 @6fb7a1d582 (arbre 38d7d7ff53eb) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
-| 17 | css-chatname (m + d) | m8/nuit-css-d-chatname-1121 @f21e2a5ec5 (arbre fa730f0a0f07 ; contient b26c4f3315) | RENDU F3 : m8/nuit-r17-ist-monat-390-1121 @068900a8bb → revue CTRL, train |
+| 17 | css-chatname (m + d) | m8/nuit-css-d-chatname-1121 @f21e2a5ec5 (arbre fa730f0a0f07 ; contient b26c4f3315) | rendu (6j6d, a8qv) ; correctif 390 px EN PROD avec v8f4 ; R9 390 px à refaire au staging (= 816b) : préparé par M8 (M3 xs3o) ; puis cmp + OUI M3 carte |
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-3-1121 @579114fa06 | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @90db33de18 (arbre e432be523244) | PGlite tables OK (qvs0) ; proposé pour N1 |
 | 22 | maheute-homonym | m8/nuit-pose-homonym-1121 @79757d4384 | OUI M3 sur la tête de pose 79757d4384 (92a1) ; F3 RENDU (nvuf) : lot seul sur 726322, chaîne 0, modules 2004 verts ; → suite + build CTRL, puis pose |
@@ -257,14 +257,13 @@ Mis à jour : 21/11 23:58 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | en cours chez M3 ; au RENDU : revue CTRL puis train v8g ou après |
 
-## Rendu · prochain train (6)
+## Rendu · prochain train (5)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 94 | Schwarzes Brett : « gelesen & verstanden » écrit mais pas compté si les horloges divergent (2g91, banc rouge au bus) | (a) REFUSÉE (fausse heure sur une attestation) ; (b) signer la version : hors nuit, au propriétaire | RENDU F3 : m8/nuit-brett-version-signiert-1121 @645ae5452d → revue CTRL, train |
 | 163 | [constat] eslint hérités à nommer : LnZeitraumEinstellung.jsx:22, ProfilMaquette.jsx:26, fahrgemeinschaft/repository.js:108 (poor, izyx, t318) | — | RENDU F3 : m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163 + n°243, eslint hérités à 0, aucun comportement) → revue CTRL, train |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
-| 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | NON M3 (fny2 12:08Z, uzuc 17:27Z : l'app MA tutoie, 29 du / 0 Sie) → EXCEPTION ÉCRITE, retiré de v8f (v8f4 5d283b09e5). Ne part pas. |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | OUTIL PROUVÉ (CTRL 14:4xZ) : témoin prod DIFFÉRENT. Protocole G3 par clé : 1. cmp prod lecture seule carte du moment --apres-an <clé> (+ --abzuege si retenue) ; 2. OUI M3 ; 3. carte + GO CTRL ; 4. UPDATE + +5. Aucun G3 Büro avant réponse M3 (Büro 0 prod / 2 staging). NOTE M6 : les clés G3 de n°17, n°114, n°237 n'ont leur code qu'APRÈS la pose v8c → leurs G3 suivent la pose v8c. CTRL : cmp de chaque G3 APRÈS la pose v8c, sur le sha v8c posé, carte du moment ; ni sur 910f ni avant le +5. |
 
@@ -274,7 +273,7 @@ Mis à jour : 21/11 23:58 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 |---|---|---|---|
 | 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) v8g étage 2 : pile m6/pile-v8g-1121 @50f0e2833b (816b + n°439 8130fed9bf + n°148, patch-id 79e3870e1d36 = lot) ; e1 CTRL demandé |
 | 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @0ebe0671c9 | v8g étage 1 : OUI M3 (0yan/noms) + e1 CTRL CONFORME ; LAUF-4 en cours sur 50f0e2833b ; puis suite complète T1-T8 + piège |
-| 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) RENDU e8d19c155b ; v8g étage 3 → pile 11ffc38d6a ; e1 + relecture CTRL CONFORME 23:00Z (écart déclaré accepté) ; attend OUI M3 ; LAUF-4 sur 11ff en cours |
+| 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) e8d19c155b ; v8g étage 3 (pile 11ffc38d6a) ; OUI M3 22:53Z + CTRL e1 CONFORME 23:00Z ; LAUF-4 sur 11ff en cours, puis suite complète |
 
 ## Train des bancs (5)
 
@@ -336,7 +335,7 @@ Mis à jour : 21/11 23:58 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (167)
+## Fermé · retiré · info (168)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -370,6 +369,7 @@ Mis à jour : 21/11 23:58 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | 253 | [question] clés AUS par règle à passer en exception signée : josan.vorwarnen, ui:responsive_gesamt(+fein), schreib_zeile.eventlog, smart.kein_modell, zeit:zf_mineurs, ArbZG, urlaub_kuerzung, ist_schritte, auth:ma_sitzung_id, ma:homonym_kein_namensrueckfall (hwk4) | — | SIGNÉ M3 (DECISIONS-36 C) + M6 : exceptions signées, clés AUS par règle ; FERMÉ, à revoir ce soir avec le propriétaire |
 | 254 | [question] auteur « Claude » sur le commit 2fa30c8c64 (N2, en prod) : signalé, non réécrit (n6o5, n4b7) | — | FERMÉ : pas de réécriture (règle : pas de force-push) ; les commits suivants sont signés M6/M8 |
 | 255 | [question] CTRL : 20 clés comptées par l'outil contre 21 dans N2, laquelle manque ? (d2pe) | — | RÉSOLU (s2ki) : c'est 20, le 21 était une erreur de compte CTRL ; aucune clé ne manque |
+| 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | NON M3, NE JAMAIS POSER (exception écrite M3 xs3o 22:53Z, aussi lese-reprise a2f1d1f1de) ; absent de la prod (vérifié M3/M8) |
 | 257 | [question] F3 a demandé au propriétaire si ses agents peuvent écrire au staging (xsiq, 4y83) | — | FERMÉ (règle 3→A : écriture staging sur comptes de test) ; F3 n'a pas de compte de test → M6 fait les R9 qui écrivent |
 | 259 | [mesure] e18_01 (prod et staging) : dit si le n°180 a un effet (56v3, c4aq) | — | FAIT (F3 0hhf) : e18 et e18_01 scharf=true en prod et staging |
 | 263 | [autre] branches de la nuit citées par hash seulement : storage-miroir-mesure @665fdf929d, ks-glocke-wieder @453ce5526b, mitteilung-loeschen-glocke @482128f816, teamfil-anhang-mesure @7f26318c60, css-m-chatname, css-m-glocke-knopf, css-m-glocke-zeit | — | dans HN3/HN5 : m8/nuit-css-m-glocke-knopf-1121 @9228c91d55, m8/nuit-css-m-chatname-1121, m8/nuit-css-m-glocke-zeit-1121, m8/nuit-storage-miroir-mesure-1121 @665fdf929d ; EXCEPTÉES par M3 (2uck) : m8/nuit-ks-glocke-wieder-1121 @453ce5526b, m8/nuit-mitteilung-loeschen-glocke-1121 @482128f816, m8/nuit-teamfil-anhang-mesure-1121 @7f26318c60, m8/nuit-css-gefahr-knopf-1121 @14ea7ccfbb, m8/nuit-conf2-rouges-1121 @73f2e78aa0 |
