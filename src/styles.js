@@ -8789,7 +8789,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .dka-warn{border-left:3px solid ${C.amber};padding-left:10px;color:${C.amber};font-size:var(--fs-sm);margin:6px 0 0}
 .dka-block{border-top:1px solid ${C.line};padding-top:12px}
 .dka-block h4{margin:0 0 8px;font-size:var(--fs-lg);color:${C.ink}}
-.dka-block h5{margin:10px 0 6px;font-size:var(--fs-md);color:${C.slate}}
+.dka-block h5{margin:10px 0 6px;font-size:var(--fs-md);color:${C.slate}}:where([data-theme=dark]) .dka-block h5{color:var(--tx-muted)}/* M8 21.11 : sombre, 2,8:1 → lisible ; :where() laisse passer la règle sombre de .dka-sammel>h5 */
 /* Une section du gabarit (« A. Leistung », « B. Prüfpunkte ») : elle groupe et
    respire, elle ne redessine rien. Sans cette regle, la classe etait posee a
    l'ecran sans exister dans la feuille — le banc de la livraison l'a vu. */
@@ -8830,7 +8830,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .dka-sign{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .dka-sign-f{flex:1 1 180px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .dka-sign-linie{display:block;height:28px;border-bottom:1px solid ${C.slate2}}
-.dka-sign-f small{color:${C.slate};font-size:var(--fs-xs)}
+.dka-sign-f small{color:${C.slate};font-size:var(--fs-xs)}[data-theme=dark] .dka-sign-f small{color:var(--tx-muted)}/* M8 21.11 : sombre, 2,8:1 → lisible */
 .dka-rueck{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
 .dka-upload{min-height:44px;margin-top:8px}
 .dka-datei{display:none}
