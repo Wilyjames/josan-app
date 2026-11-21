@@ -1,13 +1,13 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 12:18 (Berlin). 347 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 12:25 (Berlin). 350 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 118 |
 | Décidé · lot à faire | 46 |
-| Rendu · prochain train | 29 |
-| Trains en tests (HN6+7 · pile des seuls) | 10 |
+| Rendu · prochain train | 30 |
+| Trains en tests (HN6+7 · pile des seuls) | 9 |
 | Train styles.js | 2 |
 | Train des bancs | 8 |
 | À poser seul | 31 |
@@ -16,7 +16,7 @@ Mis à jour : 21/11 12:18 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 84 |
+| Fermé · retiré · info | 87 |
 
 ## En prod (118)
 
@@ -192,7 +192,7 @@ Mis à jour : 21/11 12:18 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (29)
+## Rendu · prochain train (30)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -222,11 +222,12 @@ Mis à jour : 21/11 12:18 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | 237 | [constat] DURCH-1 : Zeiterfassung (zeitbefund/repository.js l.663) et istSchritte n'envoient pas d'empreinte (6qtd) | — | CTRL cjsd CODE CONFORME ; OUI M3 de POSE déjà donné (fjyn 10:49Z) ; CONFLIT avec 140/184 → F3 refait la tête sur la pile v5 b1002f8ad7 |
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | REJOUÉ F3 4kls : 4/12 → 12/12 ; relecture M3 ; revue CTRL ; train |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | NOUVELLE TÊTE HN6+7 910f842c21 = fddad43023 + 2 renommages R100 (n145→lesefehler-mesure-nr145, n203→buero-fehlertext-nr203 ; 0+/0−) ; heritage ⑤ + n340 ⑮ VERTS seuls (M6 sur arbre propre, 27/27) ; T1-T7 valent (même build, renommage de bancs) ; reste T8 (suite-B) → verdict de pose CTRL (vérif. diff -M) |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v7 régénérée da079f71bc, e2 lancée 11:2xZ (M6 T1+T2+piège, A T3+T4, C T5+T8, D T6+T7) — T5 aura le même rouge heritage ⑤ (vient de HN6+7) ; PILE B m6/pile-b-oui-m3-1121 @06ee71f9e7 sur da079f71bc : 7 OUI M3 hors pile (ASM v5jg) n°15 durch-1, n°18 conf2-3, n°19 anwesen-1, n°52, n°97+98, n°38, n°221 — 7 étages purs, chaque diff d'étage = son lot (n°15 : octet pour octet a2a034429d..e195) ; e1 STRUCTURE CTRL CONFORME 11:17Z (7 fusions pures, diff = lot, 0 migration) ; revue de contenu des 7 lots + 7 builds d étage EN COURS chez CTRL ; LAUF-4 B à régénérer par F3 |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v7r m6/pile-seuls-v7r-1121 @cfd4523eb1 = da079f71bc + HN6+7 910f842c21 (fusion pure, 2 renommages) ; heritage + n340 VERTS sur cfd4523eb1 ; e2 en cours sur da079f71bc (vaut pour v7r, écart = 2 renommages) ; PILE B2 m6/pile-b2-oui-m3-1121 @48c37eeb64 sur cfd4523eb1 : 7 étages purs, patch-id de chaque étage = étage B1 (e1 structure CTRL vaut) ; revue de contenu CTRL en cours ; LAUF-4 sur B2 par F3 |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @338256d4cb | REJOUÉ F3 ouns : 82/82 sur la tête |
 
-## Trains en tests (HN6+7 · pile des seuls) (10)
+## Trains en tests (HN6+7 · pile des seuls) (9)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -238,7 +239,6 @@ Mis à jour : 21/11 12:18 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @675615e20e (sur 0d7d3389d3) | CTRL b160 : étage 8 CONFORME sous condition (régénération LAUF-4 docs seule par F3, chaîne à 0) ; lot = têtes approuvées à 2 écarts nommés (d7fd95c631 banc compteur 2→1 ; 092c8004ef echtzeitKarte régénéré) ; build vM87Aeah |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | CTRL CONFORME fddad43023 (qo9a) ; 2 VRAIS ROUGES, UNE CAUSE : bancs neufs n145-lesefehler-mesure + n203-buero-fehlertext mal numérotés → T5 heritage ⑤ (rejoué M6 arbre propre) et T4 n340 ⑮ collision [111,145,203] (suite-B, seul, déterministe) → F3 renomme (banc seul), URGENT obqt ; liens ⑧ VERT sur arbre propre ; T8 en cours (suite-B) |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 
 ## Train styles.js (2)
@@ -336,7 +336,7 @@ Mis à jour : 21/11 12:18 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (84)
+## Fermé · retiré · info (87)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -424,3 +424,6 @@ Mis à jour : 21/11 12:18 (Berlin). 347 sujets. Page : https://claude.ai/artifac
 | 345 | [info] branche du n°312 | m6/pile-seuls-v7-chaine-1121 @da079f71bc | voir n°312 |
 | 346 | [info] branche du n°312 | m6/pile-b-oui-m3-1121 @06ee71f9e7 | voir n°312 |
 | 347 | [info] branche du n°70 | m8/nuit-plan-chat-sakra-1121 @87a78e7e0b | voir n°70 |
+| 348 | [info] branche du n°293 | m8/nuit-bancs-n-prefixe-1121 @910f842c21 | voir n°293 |
+| 349 | [info] branche du n°312 | m6/pile-seuls-v7r-1121 @cfd4523eb1 | voir n°312 |
+| 350 | [info] branche du n°312 | m6/pile-b2-oui-m3-1121 @48c37eeb64 | voir n°312 |
