@@ -16,22 +16,18 @@
 //  drapeau déjà levé (`druckLaeuft()`), donc entières, dans le même passage.
 // ============================================================
 import { flushSync } from "react-dom";
-import { schalterAn } from "../lib/schalterKarte.js";
 
 let druckt = false;
 const aufrufe = new Set();
 // 21.11.2026 · druck-hell (n°299, OUI M3) — imprimer depuis le thème SOMBRE : le papier redevient blanc (styles.js,
 // @media print, les jetons), mais les règles « [data-theme=dark] » à couleur FIXE restent actives et posent une encre
 // claire sur le blanc (66 vues, constat 1uv2). Le temps de l'impression, le thème CLAIR est posé ; il est rendu après.
-// Derrière la clé neuve ui:druck_hell_1121, AUS par défaut (la page derrière la boîte d'impression change) :
-// AUS = ce fichier d'avant, octet pour octet dans l'effet. Fiche : docs/schalter/ui-druck-hell-1121.md
-export const DRUCK_HELL_SCHALTER = "ui:druck_hell_1121";
-const druckHellAn = () => { try { return schalterAn(DRUCK_HELL_SCHALTER) === true; } catch { return false; } };
+// Sans clé : M3 l'a tranché (rjmp, 21.11) — seul le papier change.
 let themaVorDruck = null;
 
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("beforeprint", () => {
-    try { const r = document.documentElement; if (r.dataset.theme === "dark" && druckHellAn()) { themaVorDruck = "dark"; r.dataset.theme = "light"; } } catch { /* sans document : rien à poser */ }
+    try { const r = document.documentElement; if (r.dataset.theme === "dark") { themaVorDruck = "dark"; r.dataset.theme = "light"; } } catch { /* sans document : rien à poser */ }
     druckt = true;
     const alle = [...aufrufe];
     try { flushSync(() => { for (const f of alle) f(); }); }

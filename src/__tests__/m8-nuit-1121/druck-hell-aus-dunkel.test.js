@@ -5,9 +5,9 @@
 //  redevient blanc (styles.js : @media print remet les JETONS au clair), mais ~578 règles « [data-theme=dark] … »
 //  à COULEUR FIXE restent actives sur le papier : textes 1,2–2,9:1 sur blanc. Le bloc de jetons existe déjà ;
 //  il ne peut pas atteindre ces couleurs fixes.
-//  Remède, derrière la clé neuve ui:druck_hell_1121 (AUS par défaut) : à `beforeprint`, l'écouteur d'impression unique
-//  (components/sichtbarDruck.js) pose le thème CLAIR ; à `afterprint`, il rend le thème d'avant.
-//  La clé s'allume dans la page par le module de l'app (backendFlag._readFromFuerBank, même instance servie par vite).
+//  Remède, SANS CLÉ (M3 rjmp) : à `beforeprint`, l'écouteur d'impression unique (components/sichtbarDruck.js) pose le
+//  thème CLAIR ; à `afterprint` il rend le thème d'avant — et, si `afterprint` ne vient pas, au premier `focus` ou
+//  `visibilitychange` (page visible) qui suit.
 //
 //  Mesure : Administrator, 1280 px, chaque vue du menu. Pour chaque vue :
 //   · référence : thème clair, média « print » ;
@@ -15,7 +15,7 @@
 //  ROUGE : le sombre imprimé a des textes sous le seuil (4,5:1 ; 3:1 pour le grand texte) que le clair imprimé n'a pas.
 //  VERT  : aucun texte de plus sous le seuil que dans le clair imprimé, dans aucune vue.
 //  TÉMOIN : après `afterprint`, le thème de l'écran est de nouveau « dark ».
-//  TÉMOINS AUS (absente, "", "aus", "ein", true, "AN") : à l'impression depuis le sombre, data-theme ne bouge pas.
+//  SANS afterprint : le thème revient au sombre au premier focus, ou au premier visibilitychange visible.
 //  Local seulement (réseau hors 127.0.0.1 bloqué), monde de démonstration, DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -57,7 +57,6 @@ const MESSEN = () => {
   return [...aus];
 };
 
-const SCHALTER = "ui:druck_hell_1121";
 async function admin() {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce", locale: "de-DE", timezoneId: "Europe/Berlin", serviceWorkers: "block" });
   const page = await ctx.newPage();
@@ -70,14 +69,9 @@ async function admin() {
   await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}.toast,.toasts,.wtoast{display:none!important}" });
   return { ctx, page };
 }
-/** La carte des interrupteurs de la page : `karte` posée par le module de l'app ; rend schalterAn(SCHALTER). */
-//  (en texte : vitest réécrirait un import() écrit dans le code du banc)
-const karte = (page, k) => page.evaluate(`(async () => { const m = await import("/src/data/backendFlag.js"); m._readFromFuerBank(${JSON.stringify(k)}); return m.schalterAn(${JSON.stringify(SCHALTER)}); })()`);
-
 describe("druck-hell · aus dem dunklen Thema gedruckt ist so lesbar wie aus dem hellen (alle Ansichten, Administrator, 1280 px)", () => {
-  it("clé « an » — chaque vue du menu : le sombre imprimé n'a aucun texte sous le seuil que le clair imprimé n'ait pas ; après l'impression l'écran est de nouveau sombre", async () => {
+  it("chaque vue du menu : le sombre imprimé n'a aucun texte sous le seuil que le clair imprimé n'ait pas ; après l'impression l'écran est de nouveau sombre", async () => {
     const { ctx, page } = await admin();
-    expect(await karte(page, { [SCHALTER]: process.env.BANC_MORSURE === "1" ? "aus" : "an" }), "la clé est lue allumée").toBe(process.env.BANC_MORSURE !== "1");
     const views = await page.evaluate(() => [...new Set([...document.querySelectorAll("[data-anker^='menue-eintrag-']")].map((e) => e.dataset.view).filter(Boolean))]);
     const schlecht = [], themaNach = [];
     for (const v of views) {
@@ -108,18 +102,24 @@ describe("druck-hell · aus dem dunklen Thema gedruckt ist so lesbar wie aus dem
     expect(fremd, "aucune requête hors 127.0.0.1").toEqual([]);
   }, 1500000);
 
-  for (const [name, wert] of [["absente", undefined], ['""', ""], ['"aus"', "aus"], ['"ein"', "ein"], ["true", true], ['"AN"', "AN"]])
-    it(`TÉMOIN — clé ÉTEINTE (${name}) : à l'impression depuis le sombre, data-theme ne bouge pas — l'app d'hier`, async () => {
+  for (const [name, ereignis] of [["focus", "window.dispatchEvent(new Event('focus'))"], ["visibilitychange", "document.dispatchEvent(new Event('visibilitychange'))"]])
+    it(`afterprint NE VIENT PAS : le thème revient au sombre au premier ${name} (M3 rjmp, condition 2)`, async () => {
       const { ctx, page } = await admin();
-      const an = await karte(page, wert === undefined ? {} : { [SCHALTER]: wert });
       await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
       await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
       const waehrend = await page.evaluate(() => document.documentElement.dataset.theme);
-      await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+      await page.evaluate(ereignis);
       const nach = await page.evaluate(() => document.documentElement.dataset.theme);
+      // un afterprint tardif ensuite ne change plus rien
+      await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+      const spaet = await page.evaluate(() => document.documentElement.dataset.theme);
+      // un focus ordinaire, sans impression : le thème clair choisi reste clair
+      await page.evaluate(() => { document.documentElement.dataset.theme = "light"; window.dispatchEvent(new Event("focus")); document.dispatchEvent(new Event("visibilitychange")); });
+      const hell = await page.evaluate(() => document.documentElement.dataset.theme);
       await ctx.close();
-      expect(an).toBe(false);
-      expect(waehrend, "pendant l'impression").toBe("dark");
-      expect(nach, "après l'impression").toBe("dark");
+      expect(waehrend, "pendant l'impression : clair").toBe("light");
+      expect(nach, `après ${name} sans afterprint : sombre`).toBe("dark");
+      expect(spaet).toBe("dark");
+      expect(hell, "un focus sans impression ne touche pas au thème").toBe("light");
     }, 300000);
 });
