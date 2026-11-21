@@ -3690,3 +3690,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 08:57Z · Tranche 4 CTRL sur 0d7d3389d3 (vaut pour 726322de76) : VERTE. Rouges : modelle (bruit), sc1, t18, tutorial (verts seuls, charge), register-v5 browser (hérité). Sautés nommés par json : v3f-lohn-server (DA, référence). NOTE-CTRL-4-0d7d.md.
 
 - 08:58Z · HN5 suite : T2, T3, T4, T6 (avec 726322), T7, T8 VERTES. c12 rejoué par CTRL pour T6 : av-01 et rouge-s-komm-01 rouges pareil sur la prod N2 → hérités. Manquent : T1, T5, piège.
+
+- 09:00Z · CMP G1b IDENTIQUE (tsv prod 1029 = G1b, 0 écart) → GO G1c (1033 9aa832cfd05a). e18_01 posé à 08:58:50Z : contrôles conformes (md5 39d26b208f5a, geber sans grant, registre après, 0 × 42501), +5 complet attendu. 2e déployeur clés (DECISIONS l.1583) : mêmes règles, jamais deux gestes en même temps.
