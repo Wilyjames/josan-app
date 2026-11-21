@@ -73,3 +73,25 @@ describe("R17 · ce qui ne bouge pas", () => {
     });
   }
 });
+
+describe("R17 · preuve M3 : même fonction, pas de copie, rien écrit", () => {
+  it("App.jsx importe istStundenJeMitarbeiter/istVonQuelle de statistik/istStunden.js et n'en définit aucune copie", () => {
+    const A = APP.join("\n");
+    expect(A).toMatch(/import \{ istStundenJeMitarbeiter, istVonQuelle \} from "\.\.\/modules\/statistik\/istStunden\.js";/);
+    expect(A).not.toMatch(/(function|const|let|var)\s+(istStundenJeMitarbeiter|istVonQuelle)\b/);
+    expect(istAusdruck).toContain("istStundenJeMitarbeiter(list,istVonQuelle(befund,ist))");
+  });
+  it("l'heure Ist affichée = fmtH de la valeur du module, pour chaque MA", async () => {
+    karte("an");
+    const r = await rechne();
+    const direct = istStundenJeMitarbeiter(LIST, istVonQuelle(null, IST));
+    for (const n of Object.keys(direct.perMA)) expect(r.perMA[n].ist).toBe(direct.perMA[n].ist);
+    expect(zelle).toMatch(/istH\.perMA\[n\]\?fmtH\(istH\.perMA\[n\]\.ist\):"—"/);
+  });
+  it("affichage seul : ni la ligne istH, ni la cellule, ni monatIst.js n'écrivent (aucun set/save/insert/update/fetch)", () => {
+    const W = /\b(set[A-Z]\w*|save\w*|insert|upsert|update|fetch|localStorage|supabase)\s*\(/;
+    expect(istZeile.slice(istZeile.indexOf("const istH="))).not.toMatch(W);
+    expect(zelle).not.toMatch(W);
+    expect(readFileSync("src/modules/statistik/monatIst.js", "utf8")).not.toMatch(W);
+  });
+});
