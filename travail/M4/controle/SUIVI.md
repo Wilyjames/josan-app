@@ -3744,3 +3744,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:49Z · Revue n°237 5df9e42f68 : code CONFORME (clé neuve AUS ; (b) dormant sous lohn:ist_schritte_schreiben_1117) ; OUI M3 POSE requis sur la tête. n°160 a5aa994860 + n°142 3c9c73d0ee : CONFORMES (cloches, clés AUS) ; pour l'allumage, banc PGlite manquant. Pose : dans un train ou une pile, puis suite entière.
 
 - 10:52Z · Pile v4 : étages 4 (n°140 e524ae3de1) et 5 (n°184 57d80bd40f) CONFORMES (diff = lots, purs ; lots revus, rouges puis verts, clés AUS). Builds CC6CD-p8 / CFRCRc9i. Script n°144/227 46a68c74e8 : d1 CONFORME (porte de l'app seule, lecture seule pour la vue, garde de comptage, sauvegarde, rollback exact) → la vue à blanc est autorisée.
+
+- 10:53Z · Pile v5 b1002f8ad7 : e1 CONFORME (étages 6 n°160 bb139c929d et 7 n°142 b1002f8ad7 : purs, diff = lots). Builds d'étage 6 CFu1L_UU et 7 2hVAcSGt. La suite e2 se joue sur b1002f8ad7.
