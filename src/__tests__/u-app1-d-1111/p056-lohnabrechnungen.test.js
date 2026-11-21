@@ -65,10 +65,11 @@ describe("u-app1-d · 056-3 — un geste = un bulletin = une cloche", () => {
     expect(w.frisch.map((x) => x.id)).toEqual(["inzwischen", "u2"]);
   });
   it("supprimer aussi : sur la valeur fraîche", async () => {
-    const delCode = block("const del=async(l)=>{", "await dateiEntfernen(l.fileId);};");
+    const delCode = block("const del=async(l)=>{", "await dateiEntfernen(l.fileId);lohnAbrechnungGlockeAus(notificationsRepository,l);};");
     let frisch = [{ id: "a" }, { id: "b" }, { id: "neu" }]; const fragen = [];
     const del = ausfuehren(`${delCode}\nreturn del;`, { lohnWache: "", toast: () => {}, tt: (x) => x, frage: async (o) => { fragen.push(o); return true; }, monthLabel: (m) => (m === "2026-11" ? "November 2026" : m),
-      lohn: [{ id: "a" }, { id: "b" }], setLohn: (v) => { frisch = typeof v === "function" ? v(frisch) : v; }, dateiEntfernen: async () => {} });
+      lohn: [{ id: "a" }, { id: "b" }], setLohn: (v) => { frisch = typeof v === "function" ? v(frisch) : v; }, dateiEntfernen: async () => {},
+      notificationsRepository: {}, lohnAbrechnungGlockeAus: () => {} });   // 9b07c78f48 : la cloche suit la suppression (clé AUS)
     await del({ id: "a", name: "Anna Beispiel", monat: "2026-11", fileId: "f" });
     expect(frisch.map((x) => x.id)).toEqual(["b", "neu"]);
     expect(fragen[0].text).toBe("Anna Beispiel · November 2026");   // 056-5
