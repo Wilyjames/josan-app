@@ -1,0 +1,34 @@
+{
+  "ref": "sbiwnyrmfroabvnbjslj",
+  "am": "2026-11-21T10:53:08.340Z",
+  "modus": "vorschau",
+  "praefix": "ist-abweichung:",
+  "offen_gesamt": {
+    "zeilen": 0,
+    "faelle": 0
+  },
+  "zurueckziehen": {
+    "zeilen": 0,
+    "faelle": 0
+  },
+  "bleiben_case_offen": {
+    "zeilen": 0,
+    "faelle": 0
+  },
+  "bleiben_ambig": {
+    "zeilen": 0,
+    "faelle": 0
+  },
+  "bleiben_introuvable": {
+    "zeilen": 0,
+    "faelle": 0
+  },
+  "faelle_nach_marke": {},
+  "spiegel_ist_zeiten": 70,
+  "beispiel": [],
+  "geschriebene_felder": [
+    "public.notifications.zurueckgezogen_am"
+  ],
+  "schluessel": []
+}
+Weiter : --ref sbiwnyrmfroabvnbjslj --ja --erwartet 0 --als <uuid eines aktiven Büro-Profils>
