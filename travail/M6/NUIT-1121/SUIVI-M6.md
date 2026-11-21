@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:40 (Berlin). 326 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:41 (Berlin). 326 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -14,9 +14,9 @@ Mis à jour : 21/11 11:40 (Berlin). 326 sujets. Page : https://claude.ai/artifac
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 0 |
 | Condition avant pose ou allumage | 9 |
-| Constat à faire ou à mesurer | 11 |
+| Constat à faire ou à mesurer | 9 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 62 |
+| Fermé · retiré · info | 64 |
 
 ## En prod (116)
 
@@ -192,7 +192,7 @@ Mis à jour : 21/11 11:40 (Berlin). 326 sujets. Page : https://claude.ai/artifac
 | 238 | [constat] lohn/fuhrparkAbzug.js l.37-38 attend encore ses cloches (dx1p) | — | OUI M3 ulyq 10:14Z : aucun montant changé, aucun Abzug en double (banc 2 appels → 1 Abzug), écran sous clé AUS → F3 à material/ma |
 | 241 | [constat] n°194 qm-freigabe : limite « un retrait double un envoi lent » à vérifier (remède 60 s posé pour fg et n°91 seulement) (xi7s C) | — | CONSTAT suite-D : NON MESURABLE tel quel (aucun remède 60 s côté QM ; données sans effet) ; VIVANT UI : freigabeGeste sans verrou → LOT useRef « en cours » PhaseCSchirme.jsx + banc, clé AUS ui:qm_freigabe_sperre → F3 |
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | TRANCHÉ M6 10:00Z : les 4 phrases passent au VOUVOIEMENT (« Sie »), comme le reste de l'app ; lot demandé à F3 (textes seuls, sans clé) ; M3 relit |
-| 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | OUI M3 qadt : druck-tabellen ET druck-kopf élargi, sans clé (titres, en-têtes, chiffres jamais masqués) → F3 code |
+| 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | BILAN FINAL Projektierung 10:41Z : QM, Statistiker, FG, Unterkunft, Fuhrpark, fzfahrten, impression FAITS ; FG/fzfahrten 0 constat neuf ; 2 observations non mesurées (fzfahrten carte 13 lignes coupée ; bouton « J » sur une pastille) ; lots css-d-druck-kopf + css-d-druck-tabellen (OUI M3) chez F3 ; écart déclaré : 3 gestes finaux cliqués en DÉMO locale, réseau coupé, aucune base touchée → CLOS |
 | 266 | [lot] ks-anfrage-revision-glocke : « Deine Kraftstoff-Anfrage wird erneut geprüft » re-sonne à la 2e réouverture au même motif (seit), repository.js 1+/1−, sans clé | m8/nuit-ks-anfrage-revision-glocke-1121 @949bb213a3 | RENDU F3 attendu |
 | 267 | [lot] ks-anfrage-glocke-weg : nuit 21.11 · Kraftstoff : la demande tranchée (annehmen / ablehnen) quitte la cloche « Neue Kraftstoff-Anfrage » du Manager — derrière le Schal | m8/nuit-ks-anfrage-glocke-weg-1121 @28cd6d2e07 | RENDU F3 attendu ; HN6 si sans clé ou clé AUS, revue CTRL |
 | 269 | [lot] dc-protokoll-widerrufen : un Übergabe-Protokoll révoqué porte « · widerrufen » dans son nom (texte seul) | m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 | RENDU F3 attendu ; HN6 |
@@ -305,21 +305,19 @@ Mis à jour : 21/11 11:40 (Berlin). 326 sujets. Page : https://claude.ai/artifac
 | 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | avant G3 |
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
-| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | CTRL ot6h DÉCOUPE : G4a (fg vorschlag_glocke_weg + material charge_glocke, voie A, GO, carte 1043 7367131fb619) ; G4b (planung ersetzt_hinweis + ln entfernen_reihenfolge, R9 par clé, entfernen avec effet, carte 1045 dbb8cd9cf19f) ; G4c (kraftstoff chat_zuruecknehmen_knopf seule, R9 avec EFFET, carte 1046 d5eeb171d71e) ; qm erklaerung_glocke_faellt : banc PGlite TABLES manquant → F3 ; G3 un par un avec M3 : bestaetigung erinnern_glocke, zeitbefund qualifiziert_glocke. 10:39Z : PROD G4a REFUSÉE PAR LE GARDE-FOU (non contourné, propriétaire prévenu) ; staging G4a an 10:39:33Z (1031 a4bd398f3445) |
+| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | M3 ve2q : erinnern_glocke + qualifiziert_glocke : cmp paie NON exigé (n'écrivent ni Ist, ni Zeitbefund, ni Bestätigung, ni Lohn), OUI carte d'avance une par une après R9 ; G4a prod en attente de l'accord propriétaire (garde-fou) ; GO CTRL G4a valable tant que prod = 1041 39aa201fdfd9 |
 
-## Constat à faire ou à mesurer (11)
+## Constat à faire ou à mesurer (9)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 66 | storage miroir — MESURÉ @665fdf929d (2brv, 41/41) : 13 refus nommés sains ; 6 chutes silencieuses (fuelreq, sonstige_antraege, porte par entrée) ; pas de file fantôme sur un poste MA connecté | (ii) mesure des 3 portes fuelreq sur écran périmé → relève Fuhrpark ; (iii) carte large plus tard | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
-| 88 | KV seul : sendeAlle garde gelesen sur une entrée remplacée (ofwp constat 2) | noté, hors prod | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
-| 161 | [constat] Kraftstoff Leitstand 390 px : « Verlauf (1) ▾ » cible 24 px ; infobulle de la puce illisible au doigt (j0oa) | — | MESURÉ : pas de défaut de cible (77×44) ; reste l'infobulle de la puce LeitstandBelege.jsx l.571 (q0bf, rvdp) ; lot CSS mineur plus tard |
+| 66 | storage miroir — MESURÉ @665fdf929d (2brv, 41/41) : 13 refus nommés sains ; 6 chutes silencieuses (fuelreq, sonstige_antraege, porte par entrée) ; pas de file fantôme sur un poste MA connecté | (ii) mesure des 3 portes fuelreq sur écran périmé → relève Fuhrpark ; (iii) carte large plus tard | → Projektierung 10:4xZ (libre après n°261) : mesure en lecture seule + lot minimal |
+| 88 | KV seul : sendeAlle garde gelesen sur une entrée remplacée (ofwp constat 2) | noté, hors prod | → Projektierung 10:4xZ (libre après n°261) : mesure en lecture seule + lot minimal |
+| 161 | [constat] Kraftstoff Leitstand 390 px : « Verlauf (1) ▾ » cible 24 px ; infobulle de la puce illisible au doigt (j0oa) | — | → Projektierung 10:4xZ (libre après n°261) : mesure en lecture seule + lot minimal |
 | 200 | [mesure] n°96 défaut (1) : projection v1 state:conf non écrite — qui lit encore state:conf ? (4w5b) | m8/nuit-conf-v1-mesure-1121 @cd8e197846 | pile des seuls avec la tête Kollision/CONF2-1, PAS en HN7 (F3 eit5 ; confirmé M6 08:1xZ) |
 | 244 | [constat] clés neuves (n°192, zeitbefund, lohnabrechnung, checkin) ne ramassent pas les cloches posées avant l'allumage (jma5, yr6k, 40aq, hcqr) | — | dit dans chaque carte d'allumage |
-| 255 | [question] CTRL : 20 clés comptées par l'outil contre 21 dans N2, laquelle manque ? (d2pe) | — | RÉSOLU (s2ki) : c'est 20, le 21 était une erreur de compte CTRL ; aucune clé ne manque |
 | 258 | [mesure] schaden-md5 (prod et staging, lecture seule) avant la pose n°5/n°178 (7cm0) | — | M6 avant n°5 |
 | 260 | [mesure] semaine gardée non rejouée au PGlite (v1ev, y7x7) | — | F3 |
-| 264 | [promesse] M6 non tenues (audit) : controle-prod après la clé 1 (05:34Z) non envoyé ; heures des « an » staging 05:36Z/06:06Z/06:17Z non écrites aux n°116-137 ; eslint l.108 sur N2 non vérifié ; revue CTRL du n°96 non demandée ; revue CTRL fuelreq-portes-mesure non demandée ; C10 (fiche nachtrag_glocken avant allumage) à vérifier pour la clé 1 | — | controle-prod après clé 1 FAIT (6h38) ; C10 ne visait PAS la clé 1 (s2ki : fiche nachtrag_glocken n°12, dans HN5) ; revue n°96 et fuelreq FAITES (s2ki) ; d2pe = 20 ; reste : eslint l.108 sur N2 |
 | 301 | [constat] staging : 403 sur rpc team_tausch_lesen pour le MA de test (onglet Team « Für dich ») ; code inchangé par HN5, sans lien avec G2a | — | M3 TRANCHE (rh87 10:00Z) : 403 VOULU pour compte de test (F3 5rpb, MESURE-301.md) ; droit serveur inchangé ; OUI lot ÉCRAN G2 clé AUS (texte « Tausch ist für dein Konto gerade nicht verfügbar… ») → F3 code + banc 403 simulé |
 | 305 | [constat] prod : 2 MA actifs refusés par team_tausch_ma_konto (Akte déjà occupée) — probable compte double (F3 5rpb, M3 rh87) | travail/M8/NUIT-1121/controle/MESURE-301.md | à corriger PAR LE BUREAU dans l'app (fusion ou Akte), jamais SQL ; point du soir au propriétaire ; pas de geste cette nuit |
 
@@ -332,7 +330,7 @@ Mis à jour : 21/11 11:40 (Berlin). 326 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (62)
+## Fermé · retiré · info (64)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -366,9 +364,11 @@ Mis à jour : 21/11 11:40 (Berlin). 326 sujets. Page : https://claude.ai/artifac
 | 252 | [question] EXCEPTIONS.tsv : 5 entrées NON CONFIRMÉ (n°20, conf2-rouges, teamfil, ks-glocke-wieder, css-gefahr-knopf) à faire signer (ccqw, hwk4, n6o5, n4b7) | — | TRANCHÉ M3 (2uck) : les 5 exceptées ; FERMÉ |
 | 253 | [question] clés AUS par règle à passer en exception signée : josan.vorwarnen, ui:responsive_gesamt(+fein), schreib_zeile.eventlog, smart.kein_modell, zeit:zf_mineurs, ArbZG, urlaub_kuerzung, ist_schritte, auth:ma_sitzung_id, ma:homonym_kein_namensrueckfall (hwk4) | — | SIGNÉ M3 (DECISIONS-36 C) + M6 : exceptions signées, clés AUS par règle ; FERMÉ, à revoir ce soir avec le propriétaire |
 | 254 | [question] auteur « Claude » sur le commit 2fa30c8c64 (N2, en prod) : signalé, non réécrit (n6o5, n4b7) | — | FERMÉ : pas de réécriture (règle : pas de force-push) ; les commits suivants sont signés M6/M8 |
+| 255 | [question] CTRL : 20 clés comptées par l'outil contre 21 dans N2, laquelle manque ? (d2pe) | — | RÉSOLU (s2ki) : c'est 20, le 21 était une erreur de compte CTRL ; aucune clé ne manque |
 | 257 | [question] F3 a demandé au propriétaire si ses agents peuvent écrire au staging (xsiq, 4y83) | — | FERMÉ (règle 3→A : écriture staging sur comptes de test) ; F3 n'a pas de compte de test → M6 fait les R9 qui écrivent |
 | 259 | [mesure] e18_01 (prod et staging) : dit si le n°180 a un effet (56v3, c4aq) | — | FAIT (F3 0hhf) : e18 et e18_01 scharf=true en prod et staging |
 | 263 | [autre] branches de la nuit citées par hash seulement : storage-miroir-mesure @665fdf929d, ks-glocke-wieder @453ce5526b, mitteilung-loeschen-glocke @482128f816, teamfil-anhang-mesure @7f26318c60, css-m-chatname, css-m-glocke-knopf, css-m-glocke-zeit | — | dans HN3/HN5 : m8/nuit-css-m-glocke-knopf-1121 @9228c91d55, m8/nuit-css-m-chatname-1121, m8/nuit-css-m-glocke-zeit-1121, m8/nuit-storage-miroir-mesure-1121 @665fdf929d ; EXCEPTÉES par M3 (2uck) : m8/nuit-ks-glocke-wieder-1121 @453ce5526b, m8/nuit-mitteilung-loeschen-glocke-1121 @482128f816, m8/nuit-teamfil-anhang-mesure-1121 @7f26318c60, m8/nuit-css-gefahr-knopf-1121 @14ea7ccfbb, m8/nuit-conf2-rouges-1121 @73f2e78aa0 |
+| 264 | [promesse] M6 non tenues (audit) : controle-prod après la clé 1 (05:34Z) non envoyé ; heures des « an » staging 05:36Z/06:06Z/06:17Z non écrites aux n°116-137 ; eslint l.108 sur N2 non vérifié ; revue CTRL du n°96 non demandée ; revue CTRL fuelreq-portes-mesure non demandée ; C10 (fiche nachtrag_glocken avant allumage) à vérifier pour la clé 1 | — | controle-prod après clé 1 FAIT (6h38) ; C10 ne visait PAS la clé 1 (s2ki : fiche nachtrag_glocken n°12, dans HN5) ; revue n°96 et fuelreq FAITES (s2ki) ; d2pe = 20 ; reste : eslint l.108 sur N2 |
 | 265 | [autre] inbox/M6.ctrl/PROPRE-ASM-40.md : RENDU FINAL ASM-40 « à relayer à M4 » marqué NON REMIS (ancien) | — | à relayer |
 | 268 | [autre] ORDRE PROPRIÉTAIRE ~06:30Z (h0zz) : M6 n'est plus coordinateur ; M3/M6/M8 à égalité, contrôle mutuel ; registre commun controle/ ; page à jour à chaque geste | — | inscrit DECISIONS ; ACK ; lien de la page au bus |
 | 273 | [lot] HN7 sur HN6 (F3 31qp, OUI M3 5vun, OUI M6) : css-d-akte-probe-hover b8e97594bd, dc-protokoll-widerrufen 7227a6be43, leiste-fahrten-name 04434acf22, ks-anfrage-glocke-weg 28cd6d2e07 (clé AUS), bancs conf-v1-mesure cd8e197846 + personal-lesefehler-mesure (après eslint) | m8/nuit-hotfix-n7-1121 @7798d62a84 | REMPLACÉE par la tête unique HN6+7 n67 (n°293) |
