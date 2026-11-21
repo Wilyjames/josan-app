@@ -259,3 +259,6 @@ LOT n°148 corrigé (ma 16fa23e601) fondu sur v8f4 par F3 — t36 union des delt
 CORRECTIF n°199 borne nommée SOLDE_MERKER_MAX (CTRL aqll) — szenario.28 34/34	m8/nuit-gehalten-solde-max-1121 @1ba623624d
 LOT n°148 alignement (M3 q9r8 : LN fehlt App au maId + sakraBinIch gestes du jour) → ma, base 6f50b4482b	m8/nuit-sakra-maid-align-1121 (à venir)
 CONSTAT sentinelle au_fehlt en lecture (M3 w3y5) → lohn, lot si simple	m8/nuit-au-fehlt-lesen-1121 (à venir)
+CORRECTIF n°188 E nom (fuhrpark) — banc-spielen 165/165	m8/nuit-glocke-retrait-file-nom-1121 @4c9b499aca
+CORRECTIF n°17 390 px sous AN (css-mobile) — 365→336	m8/nuit-r17-ist-monat-390-1121 @068900a8bb
+PILE v8f4 @b0e523d5f0 (+ n°148 6f50, + n°199 borne) — CTRL : n°148 CONFORME, n°199 CONFORME, v8e2 CLOSE	m6/pile-v8f4-1121
