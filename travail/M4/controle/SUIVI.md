@@ -3738,3 +3738,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:38Z · Pile v3, étage 3 f50975a5ea CONFORME (px retiré, classe à jetons) ; nouveau build d'étage 3 index-9jcL6n3l.js. G4 : carte unique refusée (natures mêlées). G4a (fg + material) voie A CONFORME, morsures faites, GO, carte 1043 7367131fb619. G4b (ersetzt + entfernen_reihenfolge) R9 requis, carte 1045 dbb8cd9cf19f. G4c (chat zuruecknehmen knopf) seule, R9 avec effet, carte 1046 d5eeb171d71e. qm:erklaerung : banc PGlite manquant. G3 une par une : erinnern_glocke, zeitbefund.
 
 - 10:40Z · G4a : l'UPDATE prod a été refusé par le garde-fou de la session M6 (pas de contournement : correct). G4a allumé au staging à 10:39:33Z (1029 → 1031). Prod inchangée, 1041 39aa201fdfd9. Mon GO G4a reste valable tant que la carte prod est 1041 39aa201fdfd9.
+
+- 10:43Z · RELÈVE. 12 messages lus, ack. M3 navg/936b/ot91 : réponse écrite. HN6+7 : F3 rapporte 3314e4cae4 tout vert chez lui (banc 514/514, register-v5 vert seul) ; notes de suite au bus : T6 seule pour l'instant (verte, sautés nommés). Prod : 1041 39aa201fdfd9 inchangée (G4a bloqué par le garde-fou M6).
