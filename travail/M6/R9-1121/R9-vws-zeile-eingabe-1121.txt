@@ -1,0 +1,120 @@
+R9 AVEC EFFET · STAGING · n°114 · clé read_from « lohn:vws_zeile_eingabe_1121 »
+Pour M6 (copie CTRL / M3). Code 55bb533b71 (worktree /home/user/wt-skript, non modifié : git status vide, HEAD 55bb533b71).
+Rien en prod. Aucun DELETE. Aucun nom de personne, aucun secret, aucun montant ci-dessous.
+
+VERDICT PAR POINT (liste CTRL 17:4xZ)
+ 1. Écran à 1280 et 390, « Neu eintragen » par ligne, « Nur lesen » si gesperrt ........ PASS (« Nur lesen » : C4/C9 par le banc, voir 1c)
+ 2. Saisie témoin + relecture ......................................................... FAIL au sens strict : écriture PASS, refus hors bornes PASS, journal +0 au lieu de +1 (cause hors n°114, voir 2c)
+ 3. Clé AUS = markup de la prod ....................................................... PASS (staging avant ON = après OFF ; banc témoin md5 = prod)
+ 4. Pas d'admin en Verwaltung ; carte revenue ; rapport ................................. FAIL à cause d'un écart : 12 cloches au_fehlt envoyées par ma session r9-lohn, dont 5 vers des profils non test (voir 4b). Admin/Verwaltung PASS ; carte PASS pour ma clé.
+
+COMPTE ET ÉCRAN
+- Compte : r9-lohn-1118 (drole lohn, rolle lohn ; aucun autre rôle). C'est le profil qui a le moins de droits et qui voit l'écran.
+  Selon le code, l'écran demande la vue « loehne » (ansicht.loehne + lohn.saetze_lesen, filtre lohn-04 actif au staging). Pour écrire, il faut en plus lohn.saetze_pflegen et schreiben.lohn (lohnSperre, App.jsx:13948).
+  Au staging, seuls administrator, geschaeftsfuehrung et lohn ont saetze_lesen. r9-m6-1117 (Administrator) et r9-buero-1118 (fuhrpark) n'ont pas servi.
+- Chemin cliqué : menu [data-anker=menue-eintrag-lohnauto], puis [data-anker=zentrale.lohn.loehne] (Stundenlöhne), puis le bloc [data-testid=vertrags-wochenstunden].
+  À 390, le bouton du menu était hors du viewport : clic DOM sur le même élément exact.
+  La page Lohn-Monat affiche « Aggregat ablegen » et Stundenlöhne affiche « DATEV-PNr. übernehmen » : ces deux boutons n'ont jamais été cliqués.
+- Aucune visite de Verwaltung. Aucune session admin. Aucune modale ni aucun dialogue rencontré : la détection de modale a été faite à chaque étape, 0 trouvée.
+- Le fichier PAUSE a été testé avant chaque écriture (clé ON, Speichern, clé OFF). Il était absent les 3 fois.
+
+GESTES (heure date -u)
+ 17:49:32Z  T0. Relevé AVANT à 17:49:53Z (voir RELEVÉS).
+ 17:50:22Z  Sonde lecture seule : connexion r9-lohn à 1280 et relevé du menu (aucun clic).
+ ~17:51Z    Sonde de navigation : clic sur le menu « Lohn & Gehalt », arrivée sur Lohn-Monat (aucun autre clic).
+ ~17:52Z    Sonde lecture seule à 390 (aucun clic).
+ 17:52:15Z  Capture AUS de référence « aus0 » à 1280.
+ ~17:52:4xZ et 17:53:21Z  Deux essais de « aus0 » à 390 en échec : le clic de menu a expiré (élément hors viewport), aucun clic n'a abouti.
+ 17:54:20Z  « aus0 » à 390 (clic DOM) ; 17:54:4xZ : « aus0 » à 1280 refait.
+ 17:55:02Z  CLÉ ON (UPDATE read_from || {"lohn:vws_zeile_eingabe_1121":"an"}) → "an".
+ 17:56:10Z  Lecture clé ON à 1280 ; 17:56:30Z : lecture clé ON à 390.
+ 17:57:27Z  Session de saisie (1280). Ligne « VT-R9 Testmitarbeiter » : fiche de test r9 (id au5rgz4), une seule ligne trouvée.
+ 17:57:31Z  Champ h/Woche de cette ligne = 200 : message rouge, Speichern inactif. Aucun clic.
+ 17:57:32Z  Champ = 39 (gültig ab = 21.11.2026 par défaut) ; Speichern actif. UN SEUL clic sur « Speichern » de cette ligne.
+ 17:57:33Z  Serveur : app:stammdaten version 2209 → 2210.
+ 17:59:06Z  Relecture à l'écran après rechargement, clé ON.
+ 17:59:13Z  CLÉ OFF (UPDATE read_from - 'lohn:vws_zeile_eingabe_1121') → null.
+ 17:59:41Z  Lecture clé AUS « aus1 » à 1280.
+ 17:59:49Z  ⚠ La sentinelle AbwesenheitWaechter crée 12 cloches au_fehlt, expéditeur = session r9-lohn (voir 4b).
+ 18:00:00Z  Lecture clé AUS « aus1 » à 390.
+ 18:00:19Z  Relevé APRÈS ; enquête SQL en lecture seule jusqu'à 18:02Z.
+ En tout, 14 connexions de r9-lohn-1118 (outil r9/login.cjs). Chacune remet un mot de passe neuf, à ce compte r9-* seulement.
+
+1. ÉCRAN CLÉ ON — PASS
+ a) 1280 : 5 colonnes, dont « NEU EINTRAGEN ». 156 lignes, 156 saisies par ligne visibles (h/Woche, gültig ab, Speichern).
+    Le placeholder de chaque ligne est sa valeur du jour. Le haut indique « Erst einen Mitarbeiter wählen — oder direkt in seiner Zeile unten eintragen. ».
+    Pas de défilement horizontal (page 1280/1280, tableau 902/902). Aucune erreur console, http ou page.
+ b) 390 : même contenu. Libellé « Neu eintragen » affiché dans la carte de chaque ligne (td[data-lbl], ::before = "Neu eintragen").
+    Pas de défilement horizontal (390/390, tableau 336/336).
+    Markup du bloc identique à 1280 et à 390 (md5 ac3411f544ea, champs value neutralisés).
+ c) « Nur lesen » (gesperrt) : aucun compte de test ne remplit la condition au staging, donc preuve par le banc (C4/C9). Aucun compte n'a été fabriqué.
+    - Condition : gesperrt = !!lohnSperre = useSchreibWache("lohn","lohnsaetzeSetzen") || (drole sans lohn.saetze_pflegen).
+    - Voir l'écran exige ansicht.loehne + lohn.saetze_lesen (rollen:loehne_nur_saetze_lesen = "ein" au staging).
+    - role_permissions staging : saetze_lesen n'est porté que par administrator, geschaeftsfuehrung et lohn, qui ont tous aussi saetze_pflegen et schreiben.lohn.
+    - qm a ansicht.loehne mais est retiré du menu par le filtre lohn-04. teamleiter : lohn:teamleiter_lesen est absente.
+    - rechte_je_konto : 0 ligne pour ces droits. Pas de surcharge schreibRechte dans les Stammdaten.
+    - Banc : src/modules/lohn/__tests__/hf-vws-zeile-1120/vws-zeile-eingabe.test.jsx « ③ gesperrt » et vws-zeile-2-aus.test.jsx « clé allumée … vws-nur-lesen ».
+      Lancé à 55bb533b71 : 2 fichiers, 18/18 verts.
+
+2. SAISIE TÉMOIN — écriture PASS · hors bornes PASS · journal FAIL (cause hors n°114)
+ a) wochenstundenSetzen a écrit sa valeur.
+    - AVANT : vertragsWochenstunden.au5rgz4 absent (5e MA = non ; n_ma = 4). À l'écran : « 40 / Vertragsstunden fehlen / — ».
+    - APRÈS (SQL) : app:stammdaten v2210, updated_at 17:57:33Z, au5rgz4 = [{"ab":"2026-11-21","stunden":39}], n_ma = 5.
+    - Relu à l'écran après rechargement : « 39 / eingetragen / 39 h ab 21.11.2026 ».
+    La valeur témoin est LAISSÉE sur la fiche de test, sans 2e saisie. Pour revenir à l'état d'avant, il faudrait le « × Eintrag entfernen » de la ligne, qui ne figure pas sur la liste CTRL : je ne l'ai pas cliqué.
+ b) Valeur hors bornes refusée en rouge : 200 → « Stunden pro Woche zwischen 0 und 168 ».
+    Détail : div.hint.rot, role=alert, couleur rgb(142,42,42). Speichern disabled, avec le même motif en title. Aucune écriture (version restée 2209 jusqu'au clic sur 39).
+ c) Journal vertragsvolumen_geaendert : 0 ligne avant, 0 ligne après. Écart : +0 au lieu de +1.
+    - Cause : au staging, read_from["verlauf:ganz"] = "aus" (HOTFIX 15.11, ordre du propriétaire, src/lib/verlaufGanzAus.js).
+    - Avec cette valeur, logEreignis rend l'entrée sans l'envoyer (verlauf.js:432), et ce pour tout le journal.
+    - Le setzen est le même sous AN et sous AUS : n°114 ne change pas l'écriture du journal.
+    - Je n'ai pas touché à verlauf:ganz.
+    - L'appel journal est prouvé au banc : vws-zeile-eingabe.test.jsx « 39 ab 01.12.2026 … journal vertragsvolumen_geaendert » (vert).
+    → À CTRL de trancher si ce point est accepté en C4/C9.
+
+3. CLÉ AUS = PROD — PASS
+ - AUS avant ON (aus0) et AUS après OFF (aus1), à 1280 et 390, donnent le même état :
+   4 colonnes, 0 saisie par ligne, 0 Speichern de ligne, pas de « Nur lesen », placeholder du haut « 38 », Übernehmen grisé avec son infobulle, pas de message du haut.
+ - md5 du bloc : aus0 = 364ce5915c59 (1280 = 390) ; aus1 = 970ae9787c9d.
+   La différence vient uniquement de la donnée de la ligne témoin (39 au lieu de 40). Sans cette ligne : md5 43b72bc5df0a identique pour les 4 captures (aus0/aus1 × 1280/390).
+ - « markup = prod » : banc témoin vws-zeile-2-aus.test.jsx (markup AUS = prod 726322de76, en md5), vert. Pas de comparaison en direct avec la prod (rien en prod).
+
+4. ADMIN / CARTE / NOTIFICATIONS
+ a) Aucune session admin, aucune lecture de Verwaltung : PASS. Seul r9-lohn-1118 (lohn) a servi.
+ b) ⚠ ÉCART MAJEUR : 12 notifications au_fehlt (« AU-Bescheinigung seit zwei Wochen / einer Woche offen »).
+    - Créées à 17:59:49Z, expéditeur = r9-lohn-1118 (ma session). Elles viennent de la sentinelle AbwesenheitWaechter, montée dans App.jsx:5568 pour toute session Dispo qui a chargé les Anträge, hors Verwaltung.
+    - 7 vers des profils test, 5 vers des profils NON test (2 master, 2 lohn, 1 verwaltung).
+    - Sources : au-fehlt:<antrag>:14:lohn ×5, :14:verwaltung ×5, :14 ×1, :7 ×1.
+    - Toutes les 12 sont retirées (zurueckgezogen_am) à 18:00:12Z. Ce retrait n'est pas un geste de ma part et je n'en ai pas identifié l'auteur.
+    - Aucune lue. push_ergebnis = « ohne_abo » ; push_subscriptions = 0 avant et après, donc aucun push n'est parti vers un appareil.
+    - Les 13 connexions r9-lohn précédentes (17:50–17:59) n'en avaient créé aucune. Ce qui l'a déclenchée à cette connexion-là n'est pas établi (tor/sollSignatur de la sentinelle).
+    - Le nombre de lignes de la table est resté à 13078 (72 lignes datées du futur, préexistantes, exclues du relevé par la fenêtre [T0, now()]).
+    → Même famille que l'incident (3), mais par une session lohn, PAS admin, et PAS par Verwaltung. La règle « éviter Verwaltung » ne suffit pas : toute session Dispo qui lit les Anträge peut réveiller cette sentinelle.
+ c) Carte staging :
+    - avant : 1033 · 856c31746398 (conforme à l'attendu) ;
+    - clé ON : 1035 · af3b5c2d96aa, soit +1 de ma part et +1 d'un tiers ;
+    - après OFF : 1034 · 36b1a38ff060 ; à 18:00:19Z un passage à 1035 · 4beeb7150945 (2e clé tierce, passagère) ; finale 18:01:45Z : 1034 · 36b1a38ff060.
+    Clé tierce restante : zeitbefund:durchfuehrung_erwartet_pflicht_1121 = "an".
+    - Elle a été ajoutée entre 17:49:53Z et 17:55:02Z, pas par moi, et je n'y ai pas touché.
+    - Preuve : carte finale moins cette clé = 1033 · 856c31746398 (recalcul md5). Ma clé est absente de la carte finale.
+
+RELEVÉS AVANT / APRÈS (staging)
+                                   AVANT 17:49:53Z               APRÈS 18:00:19Z
+ carte                             1033 · 856c31746398           1034 · 36b1a38ff060 (= départ + clé tierce zeitbefund)
+ clé lohn:vws_zeile_eingabe_1121   absente                       absente
+ journal vertragsvolumen_geaendert 0                             0   (verlauf:ganz = aus)
+ app:stammdaten                    v2209 · au5rgz4 absent        v2210 · au5rgz4 = [{ab 2026-11-21, 39}]
+ notifications [T0, now()]         0 (0 non test)                12 (5 non test), toutes retirées à 18:00:12Z
+ push_subscriptions                0                             0
+
+ÉCRITURES FAITES (toutes au staging)
+ 1. public.app_config read_from : + clé à 17:55:02Z ; − clé à 17:59:13Z.
+ 2. public.app_state app:stammdaten v2209→2210, par l'écran : vertragsWochenstunden.au5rgz4 (fiche de test « VT-R9 Testmitarbeiter ») = 39 h ab 21.11.2026. Valeur témoin laissée.
+ 3. auth.users : mot de passe de r9-lohn-1118 remis 14 fois par l'outil r9 (compte r9-* seulement).
+ 4. Indirect, non voulu : 12 public.notifications au_fehlt écrites par la sentinelle depuis ma session (voir 4b).
+ Rien d'autre. Bancs lancés dans wt-skript sans aucun fichier suivi modifié.
+
+AUTRES
+ - Messages du bus inbox/M6 lus en cours de route (M8 v0e1/a6r1/my18, M3 njmz/ler2/i1gn/pvsc/7ki2/uz7a, M6.ctrl bv2r) : aucun ne touche n°114. Aucun ack : c'est à M6.
+ - « git pull » du bus refusé pendant le R9 à cause de modifications locales non commitées qui ne sont pas les miennes. Voir l'issue du commit de ce fichier.
+ - Captures (avec des noms, gardées hors bus) : scratchpad r9-114/shots/ (an-1280, an-390, aus0-*, aus1-*, ecrire-200, ecrire-apres).
