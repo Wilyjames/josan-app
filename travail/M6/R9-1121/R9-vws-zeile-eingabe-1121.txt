@@ -118,3 +118,10 @@ AUTRES
  - Messages du bus inbox/M6 lus en cours de route (M8 v0e1/a6r1/my18, M3 njmz/ler2/i1gn/pvsc/7ki2/uz7a, M6.ctrl bv2r) : aucun ne touche n°114. Aucun ack : c'est à M6.
  - « git pull » du bus refusé pendant le R9 à cause de modifications locales non commitées qui ne sont pas les miennes. Voir l'issue du commit de ce fichier.
  - Captures (avec des noms, gardées hors bus) : scratchpad r9-114/shots/ (an-1280, an-390, aus0-*, aus1-*, ecrire-200, ecrire-apres).
+
+ADDENDUM M6 (18:1xZ) — AUTEUR DU RETRAIT DE 18:00:12Z (enquête en lecture seule, demande CTRL 9rgl)
+- Auteur : la session du compte de test r9-buero-1118 (disposition, drole fuhrpark), ouverte à 18:00:08Z pour le R9 n°17.
+- Preuve journal API staging : un seul POST rpc/glocke_zurueckziehen à 18:00:12.384Z (200), jeton authenticated de cette session ; précédé de glocke_meldungen à 18:00:11.903Z dans la même session (suite de notificationsRepository.raeumeAuf).
+- Preuve SQL : les 12 lignes ont le même zurueckgezogen_am = updated_at = 18:00:12.444611Z (une transaction) ; aucune autre cloche retirée entre 17:55Z et 18:05Z ; la session r9-lohn n'appelle rien entre 18:00:00Z et 18:00:30Z.
+- Mécanisme : AbwesenheitWaechter.jsx:74 appelle raeumeAuf avec praefix « au-fehlt: » (seul appelant). La fonction serveur glocke_zurueckziehen (migration 20261113433298) laisse un profil Dispo avec droits retirer des cloches qu'il n'a pas émises.
+- Donc : la sentinelle de la session buero a jugé ces 12 cloches hors de SON soll et les a retirées. Deux sessions Dispo de profils différents se contredisent (l'une émet, l'autre retire). Non prouvé : le corps p_ids (non journalisé) ; pourquoi le soll buero n'inclut pas l'Antrag concerné (piste : droits de lecture des Anträge).
