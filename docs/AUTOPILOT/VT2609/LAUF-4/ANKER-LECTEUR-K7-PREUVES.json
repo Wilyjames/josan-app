@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-20T21:11:53.221Z",
+ "erzeugtAm": "2026-11-20T23:16:27.437Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 8088,
- "releve": 5601,
+ "releve": 5602,
  "noms": 5,
  "citations": 9,
  "dossier": [
@@ -1860,6 +1860,7 @@
       "src/modules/audit/components/QmUebersicht.jsx",
       "src/modules/audit/components/AuditMappe.jsx",
       "src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx",
+      "src/modules/koordination/components/GfAbteilungLeiste.jsx",
       "src/modules/dispoteam/components/DispoTeamLeiste.jsx",
       "src/modules/bestaetigung/components/BestaetigungsStand.jsx",
       "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
@@ -6452,6 +6453,7 @@
       "stundenkonto-gutschrift@src/legacy/App.jsx:21374",
       "stundenkonto-label@src/legacy/App.jsx:21374",
       "stundenkonto-vertrag-fehlt@src/legacy/App.jsx:21347",
+      "t45-5.gf-abteilung-steuerung@src/modules/koordination/components/GfAbteilungLeiste.jsx:34",
       "tank-beleg-akte@src/modules/maB3/TankBelegAkte.jsx:18",
       "tank-beleg-revision@src/modules/maB3/TankBelegAkte.jsx:32",
       "tank-fil@src/modules/maB3/TankBlattFil.jsx:24",
