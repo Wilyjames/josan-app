@@ -18,7 +18,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
 import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus, antwortProjektion, wocheNachZellenBestaetigen } from "./befehle.js"; import { maeClientAn } from "./maeClient.js";   // D5 (39) : sous mae:client, une écriture par nom de CELLULE (M3)
 import { unbestaetigteZeilen } from "./rueck.js"; import { weekEinsaetze } from "../../lib/woche.js";
-import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js";
+import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js"; import { antwortGehalten, kollisionGehaltenAn } from "./kollisionGehalten.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   wochenBilanz, farbeFuer, sKey, schnappschuss,
@@ -106,7 +106,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
         ({ auswirkungen } = await schichtBestaetigen({
           week, einsatz: e, name: e.name, status, grund: grund || null }));
       } catch (err) {
-        if (vorher) queryClient.setQueryData(qk, vorher);
+        if (vorher && !(kollisionGehaltenAn() && antwortGehalten(err, week, e, status))) queryClient.setQueryData(qk, vorher);   // n°72 : sous bestaetigung:kollision_gehalten_1121 (AUS), la réponse GARDÉE en file reste affichée
         throw err;
       }
       // La projection v1 vient des IMPACTS de la commande — plus de seconde
