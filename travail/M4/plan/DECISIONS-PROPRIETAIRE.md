@@ -1617,3 +1617,7 @@ Propriétaire, verbatim, message à F3/M8, avec deux captures téléphone de Sta
 Lecture F3/M8 (la mienne, pas ses mots) : « ..xa » se lit « ça ». Ce qui « ne fonctionne vraiment pas » est le tableau Schreibrechte vide de la seconde capture. Il est reproduit à 384 px sur la prod adf5082f8f : la colonne Rollen fait 1912 px, la rangée 795 px.
 Application : lot m8/nuit-schreibrechte-karten-1121 @0ebe0671c9 (base prod), affichage seul, OUI M3 (9b4n). Ordre standing du propriétaire : tout en prod en hotfix.
 Note : dans mes RENDU 26ub et vxc1, « 22:22 » est l'heure Berlin des captures, pas une heure Z.
+
+## ~22:45Z (23:39 Berlin, heure de la capture) — HOTFIX Wochenplan « Überlappung »
+Propriétaire, verbatim (avec une capture du Wochenplan KW 48 : une Baustelle « MO–FR · DURCHGEHEND » sans étiquette « rund um die Uhr », avec « ⚠ <Tag> Überlappung … » chaque jour) : « Hotfix est ce normal? »
+Application M6 (sans question, selon la recommandation) : non, ce n'est pas normal. L'avertissement de couverture des 24 heures (Lücke / Überlappung) est calculé pour toute ligne de plus d'un Kasten, alors qu'il ne vaut que pour une ligne « rund um die Uhr ». Deux équipes parallèles aux mêmes heures reçoivent donc un faux « Überlappung ». Ce n'est pas une régression de v8f4 (code inchangé depuis adf5082f8f). Hotfix n°440 : l'avertissement seulement quand l'étiquette « ◷ rund um die Uhr » s'affiche. Le compteur « unvollständig » ne change pas. Affichage seul, aucune clé, aucune donnée.
