@@ -54,6 +54,8 @@
 | 49 | dok-wiederhergestellt-glocke (+ n°43 + n°29) | m8/nuit-dok-wiederhergestellt-glocke-1121 @a4b02be053 (arbre 3d5bd3bec8b5) | app (verwaltung), clé verwaltung:wiederhergestellt_glocke_1121 AUS | TÊTE de la pile verwaltung dans N2 |
 | 50 | unterlage-angefordert-glocke | m8/nuit-unterlage-angefordert-glocke-1121 @853c71d0e5 (arbre 60fee09a712a ; sur n°29) | app (verwaltung), clé datencenter:unterlage_glocke_erledigt_1121 AUS | fusion avec a4b02be053 verte ; train N2 |
 | 51 | anforderungen-text | m8/nuit-anforderungen-text-1121 @aa3f44388f (arbre 0d98a43cc5f6) | app (texte 1 ligne) | sans clé ; train N2 |
+| 52 | antwort-glocke | m8/nuit-antwort-glocke-1121 @9076fd5829 (arbre bd59d3d80b14) | app (bestaetigung/repository.js 5+/5−, cloche seule) | sans clé ; PGlite OK ; SEUL après CONF2-1 |
+| 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN demandées |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
