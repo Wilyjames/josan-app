@@ -16,7 +16,7 @@ Mis à jour : 21/11 10:54 (Berlin). 301 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 12 |
 | Constat à faire ou à mesurer | 44 |
 | Clé à allumer (une par une) | 8 |
-| Noté · plus tard · retiré | 35 |
+| Fermé · retiré · info | 35 |
 
 ## En prod (111)
 
@@ -334,7 +334,7 @@ Mis à jour : 21/11 10:54 (Berlin). 301 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Noté · plus tard · retiré (35)
+## Fermé · retiré · info (35)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
