@@ -4,6 +4,23 @@ M2.s-noms37, 14.11.2026. Keine Migration. Nur Frontend.
 Code : `src/modules/verwaltung/leseFehlerUrteil.js` (neu, 74 Z.), plus je eine ersetzte Zeile in `logic.js` (Z. 22 und 271) und drei in `hooks.js`.
 Bank : `src/modules/verwaltung/__tests__/vw17-lesefehler-nicht-planbar.test.js` (ohne die Verdrahtung rot, mit ihr grün — 8 Fälle).
 
+## Nachtrag 21.11.2026 (M8.personal, R9 vor dem Umlegen) — der Schalter war wirkungslos ; Regel von M6
+
+Gemessen : `q.isError` wird bei einer gefallenen Lesung NIE wahr. `verwaltungRepository.uebersicht()` liest über `sGet`, und `sGet` wirft nie (lib/leseFehler.js) : es gibt den Spiegel oder den Standardwert zurück. Die Fahne des Hooks blieb also falsch, der Schalter tat unter `"ein"` nichts.
+
+**Regel (M6, 21.11.) :**
+| Lesung von `state:verwaltung` | unter `"ein"` |
+|---|---|
+| gelungen | Urteil wie immer |
+| gefallen, aus dem SPIEGEL bedient (letzter bekannter Stand, auch offline) | **schließt NICHT** — geurteilt wird auf dem letzten bekannten Stand ; das Band « Quelle fehlt » sagt, dass er alt sein kann |
+| gefallen, OHNE Spiegel (leerer Standardwert) | **schließt** : « Verwaltung (Prüfung nicht möglich) » |
+| Abfrage im Fehler (`q.isError`) | schließt, wie bisher vorgesehen |
+
+Umsetzung : `uebersicht()` meldet « gefallen UND nichts zu bedienen » (`lesungOhneSpiegelMelden`, `repository.js` Z. 531, eine ersetzte Zeile — 4121 Zeilen wie vorher) ; `verwaltungLesefehlerVerdeckt()` liest diese Fahne, nur unter `"ein"`. `hooks.js` und `logic.js` unverändert.
+Bank : `src/__tests__/nuit-1121-personal/vw17-lesung-gefallen-erreicht-den-hook-nicht.test.js`.
+**Der Wert heißt `"ein"`, nicht `"an"`** — `"an"` schaltet nichts.
+**Vor dem Umlegen** : das Urteil erreicht auch die Lohn-Aufrufer von `maPlanbar` (`lohn/sammelfreigabe.js`, `lohn/repository.js`, `lohn/lohnSperrenBaustelle.js`) — eine Lesung ohne Spiegel sperrt dann auch dort. Das braucht das JA von M3.
+
 ## Der Befund (TRAIN-42 l.112)
 
 « État "Prüfung nicht möglich" quand la lecture de `state:verwaltung` tombe » — PLAN-4 : « jamais écrit (preuves-mae-t4 ; verwaltung/hooks.js sans état fehler) ».
