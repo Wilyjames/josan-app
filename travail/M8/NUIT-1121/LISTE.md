@@ -20,18 +20,24 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 |---|---|---|---|
 | p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | M8 | RENDU à M6 00:02Z (banc seul) |
 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @4bd82a5c31 | M8.personal | RENDU à M6 00:16Z (lot d'app ; complément hors ligne demandé) |
+| material-nichterhalten | m8/nuit-material-nichterhalten-1121 @e467cc4555 | M8.material | RENDU à M6 00:18Z (lot d'app, App.jsx 2+/2−) |
+| uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | M8.projektierung | RENDU à M6 00:18Z (lot d'app) |
+| schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 | M8.fuhrpark | en cours ; numéro de migration demandé à M6 |
+| vw17-lesefehler-inert | m8/nuit-vw17-lesefehler-inert-1121 | M8.personal | banc rouge ; correctif en attente de la décision de M6 |
+| uk-datum-reste | m8/nuit-uk-datum-reste-1121 | M8.projektierung | demandé (App.jsx l. 20169) |
 
 ## Fichiers uniques pris
 | fichier | lignes | agent | lot |
 |---|---|---|---|
-| src/legacy/App.jsx | 19638 (1+/1−) | M8.material | m8/nuit-material-nichterhalten-1121 |
+| src/legacy/App.jsx | 19638–19639 (2+/2−) | M8.material | m8/nuit-material-nichterhalten-1121 |
+| src/legacy/App.jsx | 20169 (1+/1−) | M8.projektierung | m8/nuit-uk-datum-reste-1121 |
 
 ## Demandes de M6 en cours (00:11Z)
 | demande | agent | état |
 |---|---|---|
 | R9 local kraftstoff:konto_verwaist_1119 | M8.fuhrpark | demandé |
 | R9 local material:miete_ende_projekt_abschluss | M8.material | demandé |
-| R9 local verwaltung:lesefehler_nicht_planbar | M8.personal | demandé |
+| R9 local verwaltung:lesefehler_nicht_planbar | M8.personal | ÉCHEC provisoire : clé inerte, valeur « ein » ; transmis à M6 |
 | enquête abwesenheit:zurueck_frisch | M8.personal | demandé |
 | enquête netz:app_config_wache | M8.fuhrpark | demandé |
 
