@@ -3833,3 +3833,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Ce n'est ni une affaire d'adresses ni de VITE_* : les dépendances de wt-skript ont dérivé.
   - Demande à M6 : comparer node_modules avec wt-zbf, rebuild → pqi4xmG5, refaire le staging, puis cmp et R9 CTRL avant le GO.
 - 12:19Z · PILE B5 5a0c40f5c7 (migrations 31fc42679c + n°97+98 9cb2c1337e) : fusion PURE, étage = lot (f6ebd923e4d1). Elle reste suspendue au refonte v8 (gate-sweep n°160/142, n°190, vw17, CONF2-1(b) f29).
+
+- 12:23Z · **HN6+7 : écart de bundle EXPLIQUÉ et levé → GO PROD.**
+  - Cause : vite 8 (rolldown) range les modules par chemin absolu. Le découpage de vendor dépend donc de l'ordre « <worktree>/src » contre « <lien node_modules>/… ».
+  - Mon wt-k3 (lien vers wt-zbf), comme wt-hf2b → wt-pose ce matin, place src AVANT node_modules (pqi4xmG5, DEtoqbm8). wt-skript → wt-pose place node_modules AVANT src (BsUQu3s-).
+  - Preuve : worktree CTRL /home/user/wt-zz @910f842c21 (lien wt-zbf) → index-BsUQu3s- et vendor-Dl7oRmOv, comme M6.
+  - Dépendances CTRL = lockfile (hors paquets de plateforme), ce qui concorde avec le npm ci de M6.
+  - cmp CTRL : les 134 assets js/css servis par le staging sont IDENTIQUES à l'octet à mon build wt-zz de 910f, et les références de index.html aussi.
+  - Le code servi est donc 910f842c21, le même source que les suites (les bancs ne dépendent pas du découpage des chunks).
+  - Nouvelle règle CTRL : le build de référence se fait dans un worktree dont le chemin trie comme celui du déploiement (wt-zz pour wt-skript). Le cmp prod se fera contre builds/910f-zz.
