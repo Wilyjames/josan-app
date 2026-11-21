@@ -4193,3 +4193,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Registre après l'exécution vérifiée.
   - Build attendu : DPFJorSc.
   - Le GO S1 suit T7 et le piège verts.
+
+- 16:38Z · **cmp qualifiziert_glocke PROD : IDENTIQUE.** carte-prod-1637Z.tsv = ma carte QG.json, 1045 clés, 0 écart. UPDATE à 16:37:22Z (OUI M3 wsuy). Prod = 910f842c21 + 1045 f8f6546dc566, nouvelle base de référence pour v8d. +5 à 16:42Z. Piège v8d : 38/38 vert (T2 et T3 verts aussi) ; T7 en cours.
