@@ -173,10 +173,10 @@ export function fuhrparkBackend() {
 /** Notification best-effort autour d'une Zuordnung Fahrzeug↔MA. */
 async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von, bis, protokollId = null }) {
   const bez = `${fahrzeug.kennzeichen}${fahrzeug.name ? " · " + fahrzeug.name : ""}`;
-  const zeitraum = von ? ` (${String(von).slice(0, 10)}${bis ? " – " + String(bis).slice(0, 10) : ""})` : "";
+  const zeitraum = von ? ` (${String(von).slice(0, 10)}${bis ? " – " + String(bis).slice(0, 10) : ""})` : ""; const seit = new Date().toISOString();   // NUIT 21.11 : l'instant de l'ACTE dans la cloche — sans lui, redonner (ou reprendre) le même véhicule au même homme réémet la même cloche, que `sende` et glocke_senden gardent LUE
   try {
     if (mitarbeiterId)
-      await notificationsRepository.sende({ an: "ma:" + mitarbeiterId, typ: "fahrzeug_zugeordnet",
+      await notificationsRepository.sende({ an: "ma:" + mitarbeiterId, typ: "fahrzeug_zugeordnet", seit,
         prioritaet: "wichtig", id: `fz-zuordnung:${fahrzeug.id}:${mitarbeiterId}`,
         titel: "Fahrzeug zugeordnet",
         // 03.11.2026 : nach einem unterschriebenen Übergabe-Protokoll ist das
@@ -188,7 +188,7 @@ async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von,
     // Le conducteur PRÉCÉDENT doit savoir qu'il n'a plus la voiture — sinon il
     // reste comptable d'un véhicule qu'il a rendu.
     if (alterMaId && alterMaId !== mitarbeiterId)
-      await notificationsRepository.sende({ an: "ma:" + alterMaId, typ: "fahrzeug_entzogen",
+      await notificationsRepository.sende({ an: "ma:" + alterMaId, typ: "fahrzeug_entzogen", seit,
         prioritaet: "info", id: `fz-entzug:${fahrzeug.id}:${alterMaId}`,
         titel: "Fahrzeug nicht mehr zugeordnet",
         text: `${bez} ist dir nicht mehr zugeordnet.`,
