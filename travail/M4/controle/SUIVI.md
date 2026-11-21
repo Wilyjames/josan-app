@@ -4083,3 +4083,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Forme admise pour w3-pm** : étage 28, banc seul, un seul parent 2b09ae12a5, pas d'affaiblissement (la colonne Ist h n'est permise que sous la clé). La tête finale = b6e2 + 3 fichiers.
   - Rejeux sur la tête finale : t12, T2, T3, T7, les 8 bancs ETAT-CIBLE, p056 et w3-pm.
 - 15:13Z · **ÉCART CTRL (R17)** : comme pour n°221, mon CONFORME de R17 (13:2xZ) a été donné sans les bancs d'ancre d'App.jsx et de Monat (w3-pm). La règle « bancs d'ancre avant CONFORME » s'applique désormais à tout lot qui touche App.jsx.
+
+- 15:15Z · **Étage 27 v8d 08be4352e2 : e1 CONFORME.**
+  - 1a6c0e4872 : un seul parent 8c8661879a (n°221), auteur M8, 0 trailer, le fichier p056 seul (+3/−2).
+  - Diff lu : seule l'ancre de fin du bloc del change (suffixe lohnAbrechnungGlockeAus(…), celui de 9b07c78f48), plus 2 stubs pour exécuter le bloc. Aucune assertion n'est touchée ; 056-3 (lecture fraîche) reste exigé.
+  - Fusion PURE, étage = lot (57885c48). git diff --stat b6e2..08be : ETAT-CIBLE.json et p056 seuls.
+  - **Morsure CTRL p056** : 1/18 rouge sur 8c8661879a, 18/18 sur 1a6c et sur 08be.
