@@ -97,6 +97,7 @@
 | 92 | ks-glocke-wieder | m8/nuit-ks-glocke-wieder-n2-1121 @d15131037f (arbre 0ea6c2bfbda3, sbjx), base 8986bb8c7f | kraftstoff/repository.js 2+/2− ; sans clé | rouge 4 → vert 1584/1584 ; entre dans N2 après le banc en cours |
 | 93 | css-d-plan-assistent | m8/nuit-css-d-plan-assistent-1121 @70a4775d98 (arbre 54a0e073daa6, 4ioo), NOUVELLE TÊTE de la pile 26 ← 59 ← 62 ← 65 ← 90 ← 93 | styles.js l.352 1+/1− ; sans clé | rouge → vert 82/82 ; train styles.js |
 | 94 | Schwarzes Brett : « gelesen & verstanden » écrit mais pas compté si les horloges divergent (2g91, banc rouge au bus) | (a) REFUSÉE (fausse heure sur une attestation) ; (b) signer la version : hors nuit, au propriétaire | clé AUS si codé | rien cette nuit |
+| 95 | css-sombre-ckl-akte | m8/nuit-css-sombre-ckl-akte-1121 @83d62f3b95 (arbre 4d93ca24e08f, 57t1) | styles.js l.16365 1+/1− ; sans clé | rouge 2 → vert 74/74 sur boutons témoins ; capture réelle « après » exigée (locale ou R9 staging) avant la pose du train styles.js |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
