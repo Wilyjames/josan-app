@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PASSE FINALE train HN5 (m8/nuit-hotfix-n5-1121 @4aa1f13b7c = a40ebf91e2 + m6/hn5-fix-1121) — usage : passe-finale.sh <N> (tranche N/8) | passe-finale.sh piege
+# PASSE FINALE train HN5 (m8/nuit-hotfix-n5-1121 @0d7d3389d3 = a40ebf91e2 + m6/hn5-fix-1121 (relance 08:1xZ ; avant 4aa1f13b7c)) — usage : passe-finale.sh <N> (tranche N/8) | passe-finale.sh piege
 # À lancer à la racine d'un worktree propre sur la tête annoncée, dist déjà bâti (adresses fausses).
 # Hors piège, les 3 gardes de lanceur (parcours-015 x2 schirm + garde, verw-c-sondes) refusent de partir : leur verdict est la passe « piege ».
 # UNE tranche à la fois par machine (les bancs lents dépassent 20 s sous double charge).
