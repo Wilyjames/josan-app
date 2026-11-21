@@ -11,7 +11,9 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../lib/storage.js";
-import { fgVorschlagRepository, fahrgemeinschaftenRepository, FG_VORSCHLAG_EMPFAENGER, _fgGlockenRuhe } from "../../modules/fahrgemeinschaft/repository.js";
+import { fgVorschlagRepository, fahrgemeinschaftenRepository, FG_VORSCHLAG_EMPFAENGER, _fgGlockenRuhe, FG_VORSCHLAG_GLOCKE_WEG_SCHALTER } from "../../modules/fahrgemeinschaft/repository.js";
+import { fgVorschlagGlockenIds, fgVorschlagNochOffen } from "../../modules/fahrgemeinschaft/glocken.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
 
 const TAG = "2026-12-10", BS = "BS-Nord";
@@ -20,7 +22,7 @@ const VORSCHLAG = () => ({ datum: TAG, baustelle: BS, fahrzeugId: "privat", kmEr
   mitfahrer: [{ maId: "M1", name: "P-Bank-Mit", umweg: 2 }] });
 const moeglich = async (drole) => (await notificationsRepository.list({ art: "dispo", drole })).filter((n) => n.typ === "fahrgemeinschaft_vorschlag");
 
-beforeEach(() => { setDemo(true); setGlobalDemo(false); Object.keys(MEM).forEach((k) => delete MEM[k]); _resetDemo(); });
+beforeEach(() => { setDemo(true); setGlobalDemo(false); Object.keys(MEM).forEach((k) => delete MEM[k]); _resetDemo(); _readFromFuerBank({ [FG_VORSCHLAG_GLOCKE_WEG_SCHALTER]: "an" }); });   // le correctif vit derrière la clé neuve (AUS par défaut) : ce banc l'ARME
 
 describe("NUIT 21.11 · Fahrgemeinschaft — la cloche « Fahrgemeinschaft möglich » part avec la proposition", () => {
   it("témoin : la proposition calculée sonne chez les deux profils", async () => {
@@ -50,4 +52,42 @@ describe("NUIT 21.11 · Fahrgemeinschaft — la cloche « Fahrgemeinschaft mögl
     expect(await fgVorschlagRepository.liste()).toHaveLength(1);
     for (const d of FG_VORSCHLAG_EMPFAENGER) expect(await moeglich(d), d).toHaveLength(1);
   });
+});
+
+describe("NUIT 21.11 · Fahrgemeinschaft — la clé du retrait : AUS = l'app d'hier, seule la valeur exacte allume", () => {
+  const einmal = async (karte) => {
+    _readFromFuerBank(karte);
+    const [v] = await fgVorschlagRepository.speichern({ datum: TAG, baustelle: BS, vorschlaege: [VORSCHLAG()] }, "EL"); await _fgGlockenRuhe();
+    await fahrgemeinschaftenRepository.bestaetigen(v, "EL"); await _fgGlockenRuhe();
+    return (await moeglich("fahrgemeinschaft")).length + (await moeglich("einsatzleiter")).length;
+  };
+  for (const [nom, karte] of [["carte absente", null], ["clé absente", {}], ['""', { [FG_VORSCHLAG_GLOCKE_WEG_SCHALTER]: "" }], ['"aus"', { [FG_VORSCHLAG_GLOCKE_WEG_SCHALTER]: "aus" }],
+    ['"ein"', { [FG_VORSCHLAG_GLOCKE_WEG_SCHALTER]: "ein" }], ["true", { [FG_VORSCHLAG_GLOCKE_WEG_SCHALTER]: true }], ['"AN"', { [FG_VORSCHLAG_GLOCKE_WEG_SCHALTER]: "AN" }]])
+    it(`témoin des cartes — ${nom} : éteint, les deux cloches restent (comme hier)`, async () => { expect(await einmal(karte)).toBe(2); });
+  it('témoin des cartes — "an" seul allume : les deux cloches partent', async () => { expect(await einmal({ [FG_VORSCHLAG_GLOCKE_WEG_SCHALTER]: "an" })).toBe(0); });
+  it("l'émetteur et le retrait composent le même id (aide pure)", async () => {
+    await fgVorschlagRepository.speichern({ datum: TAG, baustelle: BS, vorschlaege: [VORSCHLAG()] }, "EL"); await _fgGlockenRuhe();
+    const ids = [...(await moeglich("fahrgemeinschaft")), ...(await moeglich("einsatzleiter"))].map((n) => n.id).sort();
+    expect(ids).toEqual(fgVorschlagGlockenIds(TAG, BS, FG_VORSCHLAG_EMPFAENGER).sort());
+    expect(fgVorschlagGlockenIds("", BS)).toEqual([]); expect(fgVorschlagGlockenIds(TAG, " ")).toEqual([]);
+  });
+  it("fgVorschlagNochOffen : seule une AUTRE proposition OUVERTE du même jour × Baustelle retient la cloche", () => {
+    const L = [{ id: "a", datum: TAG, baustelle: BS, status: "Vorschlag" }, { id: "b", datum: TAG, baustelle: "bs-nord", status: "Bestätigt" }, { id: "c", datum: "2026-12-11", baustelle: BS, status: "Vorschlag" }, { id: "d", datum: TAG, baustelle: "BS-Süd" }];
+    expect(fgVorschlagNochOffen(L, TAG, BS, "a")).toBe(false);
+    expect(fgVorschlagNochOffen(L, TAG, BS, "x")).toBe(true);
+    expect(fgVorschlagNochOffen([...L, { id: "e", datum: TAG, baustelle: " bs-nord " }], TAG, BS, "a")).toBe(true);
+    expect(fgVorschlagNochOffen(null, TAG, BS)).toBe(false);
+  });
+  it("le geste n'attend pas le retrait : porte muette → bestätigen rend la main ; porte qui lève → le geste réussit", async () => {
+    const echt = notificationsRepository.zurueckziehenAlle;
+    try {
+      let [v] = await fgVorschlagRepository.speichern({ datum: TAG, baustelle: BS, vorschlaege: [VORSCHLAG()] }, "EL"); await _fgGlockenRuhe();
+      notificationsRepository.zurueckziehenAlle = () => new Promise(() => {});
+      const r = await Promise.race([fahrgemeinschaftenRepository.bestaetigen(v, "EL").then(() => "rendu"), new Promise((x) => setTimeout(() => x("figé"), 1500))]);
+      expect(r).toBe("rendu");
+      notificationsRepository.zurueckziehenAlle = async () => { throw new Error("42501"); };
+      [v] = await fgVorschlagRepository.speichern({ datum: "2026-12-12", baustelle: BS, vorschlaege: [{ ...VORSCHLAG(), datum: "2026-12-12" }] }, "EL");
+      await expect(fahrgemeinschaftenRepository.ablehnen(v, "Material", "EL")).resolves.toBeTruthy();
+    } finally { notificationsRepository.zurueckziehenAlle = echt; }
+  }, 20000);
 });
