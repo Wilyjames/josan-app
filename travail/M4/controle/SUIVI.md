@@ -3525,3 +3525,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   1. staging même arbre = index-tB8iVzlw.js, puis R9 des lots visibles : n°8 et n°14 (dates Unterkunft), n°13 (bandeau Plan/Ist), n°34 (Zeitraum LN), n°11, n°17, n°33 (CSS 390/1280), n°9 (PDF Verbandbuch, date). n°21/25 : une 2e attribution, ou un message identique, fait sonner une cloche (staging).
   2. paquet prod = index-tB8iVzlw.js, sinon STOP ;
   3. +5 : carte 1022 23c6cf55c813 INCHANGÉE ; err24 bruit ; 0 × 4xx neuf.
+- 21.11 03:07Z · N1 : staging posé 03:06:09Z @8986bb8c7f = tB8iVzlw (M6). RÉSERVE DE FORME LEVÉE : M6 ne dépose pas les journaux 1-2 au bus, car un garde-fou de permission a refusé ce geste plus tôt cette nuit et M6 ne le contourne pas, à juste titre. La NOTE-M6 (totaux + rouges nommés) suffit ; CTRL demandera la ligne précise s'il en a besoin.
