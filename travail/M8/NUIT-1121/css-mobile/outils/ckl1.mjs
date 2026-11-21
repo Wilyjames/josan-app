@@ -1,0 +1,10 @@
+import { browser, ouvrir, theme } from "./balai.mjs";
+const { page } = await ouvrir();
+await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 }); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector(`.side [data-view="postfach"]`).click()); await page.waitForTimeout(1800);
+const k = await page.evaluate(() => [...document.querySelectorAll("button, [role=button], a, summary, [role=tab], [onclick]")].filter((e) => e.getBoundingClientRect().width > 0 && !e.disabled && !e.closest(".side, .bnav, nav, header, .topbar")).slice(0, 8).map((e) => (e.innerText || e.title || "").trim().slice(0, 30) + (e.dataset.anker ? "[" + e.dataset.anker + "]" : "")));
+console.log(k.join(" | "));
+await page.evaluate(() => [...document.querySelectorAll("button, [role=button], a, summary, [role=tab], [onclick]")].filter((e) => e.getBoundingClientRect().width > 0 && !e.disabled && !e.closest(".side, .bnav, nav, header, .topbar"))[3].click()); await page.waitForTimeout(6000); console.log(await page.evaluate(() => (document.querySelector(".ckl") || document.body).innerText.replace(/\s+/g, " ").slice(0, 500) + " ## " + [...document.querySelectorAll(".ckl-akt-btn")].map((e) => e.textContent.slice(0, 30) + "|" + (e.dataset.anker || "")).join(" ; ")));
+for (const t of ["light", "dark"]) { await theme(page, t);
+  console.log(t, await page.evaluate(() => { const e = document.querySelector("[data-anker='checkliste.akte-anlegen']"); if (!e) return "absent"; const s = getComputedStyle(e); const regeln = []; for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch { continue; } const walk = (list) => { for (const r of list) { if (r.cssRules && !r.selectorText) walk(r.cssRules); else if (r.selectorText && e.matches(r.selectorText) && /background|opacity|color/.test(r.cssText)) regeln.push(r.cssText.slice(0, 230)); } }; walk(rs); } return s.backgroundColor + " | " + s.backgroundImage.slice(0, 40) + " | " + s.color + " | op " + s.opacity + " dis=" + e.disabled + "\n  " + regeln.join("\n  "); })); }
+await browser.close();

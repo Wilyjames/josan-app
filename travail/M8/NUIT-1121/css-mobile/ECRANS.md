@@ -38,6 +38,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 9. css-sombre-lnw-dokument (relève 2) — LNW › Sakra-Qualität (Ablehnquote, encre en ligne dans LnManagementView.jsx l. 1430) et document ouvert (styles.js l. 8792, 8833), sombre : 1,9–2,8:1 → ≥ 6,5:1. Vu, non corrigé : .dka-leer (styles.js l. 8797, même gris #5F6672, pas à l'écran dans le monde de démonstration).
 
 10. css-m-uk-tabellen (relève 2) — Unterkunft : trois tableaux coupés à droite sans défilement (styles.js l. 13443).
+11. css-sombre-ckl-akte (relève 2) — Baustellen-Postfach › Checkliste, sombre : « Akte anlegen und Entwurf erzeugen » 1,08:1 (styles.js l. 16365).
 
 ## À faire (relève)
 - Lots « sombre » demandés par F3 (message …xbop) : m8/nuit-css-sombre-kraftstoff-1121 (styles.js l. 2744, 2746, 2789, 2827, 3049) puis m8/nuit-css-sombre-lnw-dokument-1121 ; PAS commencés, aucune ligne annoncée.
