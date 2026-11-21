@@ -80,6 +80,8 @@
 | 75 | material-storno-wartet | m8/nuit-material-storno-wartet-1121 @6df7c56841 (arbre e201ce6c00d9, hqn0), EMPILÉ sur n°73 | material/repository.js l.1815 1+/1− (await → void) ; sans clé (un geste n attend pas sa cloche) | rouge 2 → vert 17/17 ; train N2, nouvelle tête de la pile Material (56 ← 73 ← 75) |
 | 76 | Material übernommen du Lager bloquée après Mitnahme QR (E1 ② glocke_senden) — LATENT, 0 ligne en prod (hqn0 B) | différé | voie serveur (migration) plus tard | rien cette nuit |
 | 77 | css-d-plan-bereitschaft | m8/nuit-css-d-plan-bereitschaft-1121 @8cd7321694 (arbre 2cb7d605bb53, 99kb) | lib/bereitschaft.js l.155 + durchfuehrung/abschluss.js l.50 (1+/1− chacun) ; sans clé (contraste 3,24/4,26 → 5,0) | rouge 3 → vert 13/13 ; train N2 |
+| 78 | css-m-uk-tabellen | m8/nuit-css-m-uk-tabellen-1121 @22ff6a4d67 (arbre ac3ab6034, 263x) | styles.js l.13443 1+/1− ; sans clé | rouge 2 → vert 12/12 ; train styles.js |
+| 79 | css-d-assistent-fragen | m8/nuit-css-d-assistent-fragen-1121 @9415a4ae5f (arbre 0931aa0551f7, 263x) | styles/refonte/assistenz.js l.255 1+/1− ; sans clé | rouge 3 → vert 13/13 ; train N2 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
