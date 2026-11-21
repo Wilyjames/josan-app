@@ -148,14 +148,16 @@ describe("NUIT 21.11 · Unbestätigte erinnern — la relance sonne chez le Mita
 });
 
 describe("NUIT 21.11 · Unbestätigte erinnern — l'interrupteur et le câblage de l'écran", () => {
-  it("la clé est AUS par défaut ; seule « an » l'allume", async () => {
+  it("la clé est AUS par défaut (carte absente, vide, « aus », « ein », true) ; seule « an » l'allume, et la lecture rend un booléen strict", async () => {
     const { erinnernGlockeAn, ERINNERN_GLOCKE } = await lade();
     expect(ERINNERN_GLOCKE).toBe(KLE);
     _readFromFuerBank(null); expect(erinnernGlockeAn()).toBe(false);
     _readFromFuerBank({}); expect(erinnernGlockeAn()).toBe(false);
     _readFromFuerBank({ [KLE]: "aus" }); expect(erinnernGlockeAn()).toBe(false);
+    _readFromFuerBank({ [KLE]: "ein" }); expect(erinnernGlockeAn()).toBe(false);
     _readFromFuerBank({ [KLE]: true }); expect(erinnernGlockeAn()).toBe(false);
     _readFromFuerBank({ [KLE]: "an" }); expect(erinnernGlockeAn()).toBe(true);
+    expect(fs.readFileSync(path.resolve(process.cwd(), "src/modules/bestaetigung/erinnernGlocke.js"), "utf8")).toContain("schalterAn(ERINNERN_GLOCKE) === true");
   });
 
   const k = korpus(SRC, "const alleErinnern = async () => {");

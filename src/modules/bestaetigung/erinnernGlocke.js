@@ -18,7 +18,7 @@ import { mitteilungNotif } from "../notifications/ereignisse.js";
 
 export const ERINNERN_GLOCKE = "bestaetigung:erinnern_glocke_1121";
 export function erinnernGlockeAn() {
-  try { return schalterAn(ERINNERN_GLOCKE); } catch { return false; }
+  try { return schalterAn(ERINNERN_GLOCKE) === true; } catch { return false; }
 }
 
 /** Les cloches des relances posées — une par destinataire, id par message. */
