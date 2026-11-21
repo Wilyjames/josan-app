@@ -77,7 +77,7 @@ import { stilEinsetzen as postfachTelefonStil, schirmMarkieren as postfachSchirm
 // erstelltAm, createdAt, eingereichtAm, … Le module Dokumentation est déjà
 // dans le graphe de ce fichier (le bouton juste au-dessus en vient) ; on lui
 // emprunte sa règle plutôt que d'en écrire une seconde, qui divergerait.
-import { datumVon } from "../../dokumentation/logic.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
+import { datumVon } from "../../dokumentation/logic.js"; import { dialogA11y } from "../../../lib/dialogFokus.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import { postfachGeordnet, postfachNachbarn, postfachStartKey } from "../postfachOrdnung.js"; /* K1-AUSGABE-RUECKGABE (31.10.2026) : Baustelle → KW */ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
@@ -1634,7 +1634,7 @@ export default function BaustellenPostfach(props) {
             sub="Wer fährt wann zu dieser Baustelle — Fahrer, Mitfahrer, Abfahrt.">
             {kFahrten.map((f) => (
               <div key={f.id} className="drow">
-                <span className="b w150">{f.datum}</span>
+                <span className="b w150">{anzeigeTag(f.datum)}</span>
                 <span className="grow fns">🚗 {f.fahrerName || "—"}{(f.mitfahrer || []).length ? " + " + f.mitfahrer.map((m) => m.name || m.maId).join(", ") : ""}</span>
                 <span className="fns">{f.abfahrtZeit || ""}{f.abfahrtOrt ? " · " + f.abfahrtOrt : ""}</span>
               </div>))}

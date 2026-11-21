@@ -29,7 +29,7 @@ import { matNormalisieren } from "../../../lib/atws.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { materialEngpass, artikelStand } from "../logic.js";
 import { lagerUebersicht, mengeMitEinheit } from "../lagerBedarf.js";
-import { namenVereinheitlichen } from "../materialName.js";
+import { namenVereinheitlichen } from "../materialName.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 
 const datumKurz = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 
@@ -224,7 +224,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
                 <div key={i} className="kf-item rot">
                   <div className="kf-item-h"><b className="kf-item-t">{x.name}</b><span className="grow" />
                     <span className="kf-chip rot">{tt("Name und Artikel widersprechen sich")}</span></div>
-                  <div className="fns">{x.tag} · {tt("Artikel")} {x.artikel} · {tt("Name passt zu")} {x.nachName}</div>
+                  <div className="fns">{anzeigeTag(x.tag)} · {tt("Artikel")} {x.artikel} · {tt("Name passt zu")} {x.nachName}</div>
                 </div>
               ))}
             </div>
