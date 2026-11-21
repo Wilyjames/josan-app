@@ -101,7 +101,7 @@ describe("R10 · clé zeit:ist_bestreiten_1121 — AUS = la prod", () => {
   const r = { id: "e8", e: { date: new Date(2026, 10, 3) }, src: "ist", geplant: false };
   const befund = { istFuer: () => ({ von: "07:00", bis: "15:30", quelle: { wer: "Sakra Eins", kanal: "sakra" } }) };
   it("son nom ; lue « an » seulement (témoin des cartes)", () => {
-    expect(L.IST_BESTREITEN_SCHALTER).toBe(CLE);
+    expect(L.IST_BESTREITEN_SCHALTER).toBe(CLE); expect(antraegeLogic.ANTRAG_GLOCKE_AUCH_SCHALTER, "App.jsx lit la même clé (antraege/logic.js)").toBe(CLE);
     for (const k of [null, {}, { [CLE]: "" }, { [CLE]: "aus" }, { [CLE]: "ein" }, { [CLE]: true }, { [CLE]: "AN" }]) { _readFromFuerBank(k); expect(L.istBestreitenAn(), JSON.stringify(k)).toBe(false); }
     _readFromFuerBank({ [CLE]: "an" }); expect(L.istBestreitenAn()).toBe(true);
   });
