@@ -66,9 +66,9 @@ const invalidiere = () => {
 };
 
 async function melde(n) {
-  try { await notificationsRepository.sende(n); }
+  try { imHintergrund(() => notificationsRepository.sende(n), "[statistik/befunde] notification"); }   // NUIT 21.11 (n°158) · règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le geste ET la file du magasin
   catch (e) { console.warn("[statistik/befunde] notification", e); }
-} export const BEFUND_GLOCKE_OHNE_BETRAG = "v2:befund_glocke_ohne_betrag"; const glockeOhneBetrag = () => { try { return typeof localStorage !== "undefined" && localStorage.getItem(BEFUND_GLOCKE_OHNE_BETRAG) === "1"; } catch { return false; } };   // POUR PROPRIETAIRE (mod-statistik H6) : interrupteur AUS par défaut — allumé, la cloche du porteur ne porte plus le montant
+} /* NUIT 21.11 (n°158) — LA FILE DES CLOCHES DES BEFUNDE : elles partent EN TÂCHE DE FOND, l'une après l'autre dans l'ordre où les gestes les ont demandées (comme avant, quand chaque geste les attendait), sans qu'aucun geste ne les attende. Une cloche MUETTE ne retient la suivante que BEFUND_GLOCKE_FRIST_MS ; un refus est avalé (console.warn), comme avant. `_befundGlockenRuhe` : pour les bancs, rend la main quand la file est vide. */ export const BEFUND_GLOCKE_FRIST_MS = 4000; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, BEFUND_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _befundGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); } export const BEFUND_GLOCKE_OHNE_BETRAG = "v2:befund_glocke_ohne_betrag"; const glockeOhneBetrag = () => { try { return typeof localStorage !== "undefined" && localStorage.getItem(BEFUND_GLOCKE_OHNE_BETRAG) === "1"; } catch { return false; } };   // POUR PROPRIETAIRE (mod-statistik H6) : interrupteur AUS par défaut — allumé, la cloche du porteur ne porte plus le montant
 
 /** LE VERROU DU MOIS DE PAIE. Un Befund porte un montant et un mois : il
  *  entre dans le tableau économique que la clôture fige. Une date inconnue
