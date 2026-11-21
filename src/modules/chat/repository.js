@@ -36,7 +36,7 @@ import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFad
 // 24.10.2026 · LOT T10 — « qui est en face » sur un fil privé. Lecture PURE
 // (l'id du fil + le registre des Mitarbeiter), testable sans magasin : la
 // porte l'appelle, elle ne la recopie pas (doctrine S-072).
-import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js"; import { raeumeNachrichtGlocken, ruecknahmeGlockeAn } from "./ruecknahmeGlocken.js";
+import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js"; import { raeumeNachrichtGlocken, ruecknahmeGlockeAn } from "./ruecknahmeGlocken.js"; import { laeuteBearbeitung, bearbeitungGlockeAn } from "./bearbeitungGlocke.js";   // n°146 : ✎ corrige ses cloches (clé AUS)
 // 04.09.2026 (20 h 05) — PROPRIETAIRE : « les profils ne reçoivent pas de
 // notifications centrales quand ils reçoivent les messages ». Les payloads de
 // la cloche se fabriquent en UN seul endroit, pur et testable sans React : ce
@@ -1294,8 +1294,8 @@ const _chatRepositoryRoh = {
    *  « nichtGefunden ». Le backend `tables` a désormais son équivalent, et le
    *  miroir KV y est écrit en second. */
   async nachrichtBearbeiten(konvId, nachrichtId, opt) {
-    return backends[chatBackend()].nachrichtBearbeiten(konvId, nachrichtId,
-      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true });
+    const r = await backends[chatBackend()].nachrichtBearbeiten(konvId, nachrichtId,
+      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true }); if (bearbeitungGlockeAn()) void laeuteBearbeitung(konvId, r, { rechte: schreibRechteAusStammdaten, stammdaten: stammdatenRoh }); return r;   // n°146 : en tâche de fond ; AUS = la prod
   },
   async nachrichtZuruecknehmen(konvId, nachrichtId, opt) {
     const r = await backends[chatBackend()].nachrichtZuruecknehmen(konvId, nachrichtId,
