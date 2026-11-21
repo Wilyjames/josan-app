@@ -1,0 +1,12 @@
+RENDU — TÊTE DE POSE du n°22 homonym (demande M6 1gkm § 5 / M3, relayée par F3). LOT SEUL (MaHeute, écran JSX). AUCUN changement de code : fusion SANS conflit.
+Branche m8/nuit-pose-homonym-1121 · tête a9b1c7861f8e9ca3f4ec2b6bf3e9821276725d30 (commit de fusion, auteur M8 <m8@bus>, aucune ligne d'attribution) · arbre f37cca0d2720c3dac80d1dbab82e3961da56a027.
+Parents : m6/hn5-fix-1121 @0d7d3389d3 (HN5 réparé) + m8/nuit-maheute-homonym-1121 @59776a94bc. Base de fusion : 3858760959.
+git merge-tree --write-tree 0d7d3389d3 59776a94bc → EXIT=0, arbre f37cca0d27 (= l'arbre de la tête).
+git diff --stat 0d7d3389d3 HEAD — SEULEMENT les 8 fichiers du lot, +210/−14, aucune grosse suppression (identique au diff du lot contre 3858760959 : rien de N2 n'est retiré) :
+ docs/schalter/maheute-homonym-maid-1121.md +25 · src/modules/ma-design/MaHeute.jsx 3+/3− · ma-design/__tests__/heute-weitere-schichten.test.jsx 1+/1− · maDesign2/__tests__/mq2-heute-weitere-schichten.test.jsx 1+/1− · maHeute/__tests__/m8-nuit-1121-heute-homonym.test.js +130 · maHeute/homonymSchalter.js +14 · maHeute/logic.js 37 lignes changées (auto-fusionné, sans conflit) · smart/components/LageMitarbeiter.jsx 4+/4−. App.jsx/styles.js/roles.js : 0.
+package-lock.json identique à la base de mon arbre : pas de npm ci.
+CHAÎNE LAUF 4 (TZ=Europe/Berlin) : kontrollen point fixe en 1 passage EXIT=0 ; liens, --plan, --tabellen, --ancres 0 ; profil-tage 0 ; joubar 0 ; ecran/leseplan 0 ; leser-anker --tabelle, --lots v3, --lots kontrolle 0 ; leser-anker-poser 0. PORTES : liens --plan --controle 0 ; refus-motif-leer 0. Artefacts régénérés REVERTÉS : aucun commis.
+BANC LAUF 4 + bancs du lot (lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser,ecran-p5} + gate-sweep + heute-weitere-schichten + mq2-heute-weitere-schichten + m8-nuit-1121-heute-homonym) → EXIT=0, 16 fichiers, 214 tests.
+MODULES TOUCHÉS ENTIERS + audit-schirm-rendu (palette coord/uebergabe récupérée) : src/modules/ma-design, maDesign2, maHeute, smart + src/__tests__/audit-schirm-rendu.test.js → EXIT=0, 186 fichiers, 1377 passed | 1 skipped.
+SKIPPED : src/modules/ma-design/__tests__/ba01-app-heute-tueren-patch.test.js « l'ancre est là une fois ; le patch donne les trois portes » — it.skipIf(gesetzt), saut voulu par le banc (patch déjà posé).
+Clé du lot inchangée : maheute:homonym_maid_1121 (AUS). OUI de M3 sur cette tête, comme demandé.
