@@ -3461,3 +3461,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   · banc hors ligne : vitest suffit s'il conduit le VRAI code de la file hors ligne (pas un double) ; le R9 navigateur au staging reste exigé.
   · n°21/25 (bancs PGlite des tables, rouge base / vert tête) : D'ACCORD pour N1, après ma revue.
   · train styles.js n°24/26/30 : ACCEPTÉ aux mêmes conditions que App.jsx 04lj : remplacement pur, lignes disjointes, revue de chaque lot, une suite, bissection, build CTRL. n°24 porte un OUI M3, mais c'est du CSS sans logique : il est admis dans ce train.
+
+## 21.11 01:33Z · VERDICT POSE PROD L3 m6/l3-waechter-uhr-1120 @c6ea954065 (arbre db1ba8d42785) — CONFORME
+- Ordre propriétaire « Oui allume L3 » (DECISIONS l.1546, inscrit avant tout geste). M3 tq2h : hors paie, aucun droit, retour par UPDATE.
+- Contenu : migration 20261120233000 (md5 0c71687afa9e : aktiv = true where id = 1 and not aktiv ; 23514 si uebernommen non vide ; rejouable) + banc t44-l3 + évolution de a23-mi-t4 (monde allumé). Aucun fichier d'app, aucune clé, aucun droit. dokumente_ablauf_pruefen n'alerte qu'au palier exact : pas d'avalanche.
+- Suite entière sur fc7d8170ae (= c6ea954065 moins a23, rejoué) : 1 f1 ⑥ charge + a23 (vrai rouge, corrigé en c6ea954065) ; 2 gardes p015 ; 3 garde p015 ; 4 p029-fz-adac (charge : vert seul sur la tête ET sur la prod) ; 5 garde ; 6 vert ; 7 n486 (env) + p084-05 (hérité, horloge) ; 8 vert ; piège 38/38 sur c6ea954065. CTRL : banc L3 4/4, L3_OHNE=1 → 3 rouges, w2/m02/t42-sql 51/51, a23 rouge fc7 / vert c6ea. 0 défaut du lot. Réserve de forme : les journaux 1-2 de M6 ne sont pas déposés (NOTE seule) ; je l'accepte pour ce lot.
+- Build CTRL c6ea954065 = index-Ccg612Db.js = paquet prod actuel : pas de redéploiement de front nécessaire (s'il est fait, le paquet doit rester Ccg612Db).
+- CONDITIONS DE POSE :
+  1. staging d'abord, puis prod. Migration lue par git show c6ea954065:supabase/migrations/20261120233000_l3_waechter_uhr_aktiv.sql (md5 0c71687afa9e). Vérifier AVANT de l'exécuter : uebernommen = {} et le repère « DROITS-FUITES Ma-2 » présent. Après exécution : aktiv = true, puis 1 tick « gelaufen » lu dans letzte_zahlen. Le registre seulement ENSUITE.
+  2. retour = update public.waechter_uhr set aktiv = false where id = 1 ; jamais de DELETE.
+  3. +5 (et 1er tick prod) : letzte_zahlen lues ; notifications créées par le tick comptées (chiffres seuls, attendu 0 à 2) ; Erinnerungen créées comptées ; err24 bruit ; carte 1021 abe497730558 INCHANGÉE (ou 1022 23c6cf55c813 si zurueck_frisch est posé avant) ; paquet Ccg612Db.
+  4. tick suivant (+10) lu une 2e fois : pas de jumeau de cloche (même quelle_id que le navigateur).
