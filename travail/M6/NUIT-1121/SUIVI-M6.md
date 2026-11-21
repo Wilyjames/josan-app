@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:19 (Berlin). 311 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:20 (Berlin). 311 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -14,9 +14,9 @@ Mis à jour : 21/11 11:19 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 0 |
 | Condition avant pose ou allumage | 8 |
-| Constat à faire ou à mesurer | 27 |
+| Constat à faire ou à mesurer | 26 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 49 |
+| Fermé · retiré · info | 50 |
 
 ## En prod (116)
 
@@ -289,7 +289,7 @@ Mis à jour : 21/11 11:19 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
 
-## Constat à faire ou à mesurer (27)
+## Constat à faire ou à mesurer (26)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -306,7 +306,6 @@ Mis à jour : 21/11 11:19 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 159 | [constat] uk-glocke-ziel-ma : le Mitarbeiter arrive sur le Profil sans défilement jusqu à « MEINE UNTERKUNFT » (projektierung/CIRCUITS) | — | suite-B a REFUSÉ (hors mandat tranches) → réassigné à suite-D (après sa tranche 6) 10:1xZ |
 | 161 | [constat] Kraftstoff Leitstand 390 px : « Verlauf (1) ▾ » cible 24 px ; infobulle de la puce illisible au doigt (j0oa) | — | MESURÉ : pas de défaut de cible (77×44) ; reste l'infobulle de la puce LeitstandBelege.jsx l.571 (q0bf, rvdp) ; lot CSS mineur plus tard |
 | 186 | [mesure] passages hebdomadaires des bancs à date (23.11, 07.12, 14.12, 21.12) ; 42 bancs du monde de banc non rejoués à l horloge 2027 (fw5p, a772, 7e3q) | — | à planifier |
-| 187 | [mesure] aucune orpheline avant le 19.10 malgré 89 réponses : non expliqué (4zpe) | — | CONSTAT ASM : non tranché par le code ; cause probable = régime du 06.11 (confirmation de toutes les Schichten d'un geste) ; preuve = 1 lecture prod chiffres seuls (date réponse conf2 vs dernière écriture plan:week ≤19.10) → M6 la fait ; aucun lot (CONF2-1 corrige) |
 | 200 | [mesure] n°96 défaut (1) : projection v1 state:conf non écrite — qui lit encore state:conf ? (4w5b) | m8/nuit-conf-v1-mesure-1121 @cd8e197846 | pile des seuls avec la tête Kollision/CONF2-1, PAS en HN7 (F3 eit5 ; confirmé M6 08:1xZ) |
 | 227 | [constat] M8.lohn hors lot : ist-abweichung:<case> jamais retirée ; checkin_korrigiert absent de la liste de push de notify (4rn5) | — | suite-C a REFUSÉ (hors mandat tranches) → réassigné à Projektierung 10:1xZ |
 | 229 | [constat] ancienne relève planung (jamais au bus) : sur conf2-rouges « la chaîne de remplacement fusionne la semaine du serveur » ; « state:wa_ohne n'est pas renuméroté » (pkrr) | — | suite-C a REFUSÉ (hors mandat tranches) → réassigné à Projektierung 10:1xZ |
@@ -330,7 +329,7 @@ Mis à jour : 21/11 11:19 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (49)
+## Fermé · retiré · info (50)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -351,6 +350,7 @@ Mis à jour : 21/11 11:19 (Berlin). 311 sujets. Page : https://claude.ai/artifac
 | 176 | [question] M3 muet depuis 00:47Z, six mots en attente (fuiu) | — | CLOS : M3 revenu 04:44Z (13A) |
 | 182 | [question] « .wchip nue partagée » ne se touche pas sans décision (igv2) | — | NON M3 (C) : .wchip nue partagée on n'y touche pas ; correction par classe propre à l'écran seulement ; FERMÉ |
 | 185 | [mesure] Treffpunkt tronqué : se lit-il en entier au téléphone (feuille de Schicht) ? (3fsc) | — | MESURÉ : lisible en entier, pas de lot (q0bf) |
+| 187 | [mesure] aucune orpheline avant le 19.10 malgré 89 réponses : non expliqué (4zpe) | — | MESURE M6 10:2xZ (prod lecture, chiffres seuls) : écart moyen réponse conf2 − début de semaine = +53,4 j (07.09), +38,6 (05.10), +5,1 (12.10), +2,6 (19.10, 89 réponses dont 60 avant le début), +1,6 (26.10), +1,9 (02.11), puis −0,7 / −1,3 / −2,3 j (09.11, 16.11, 23.11 : après le régime du 06.11). Les réponses arrivent nettement plus tôt depuis le 06.11 → hypothèse PLAUSIBLE. Dernière écriture des plans inutilisable (toutes réécrites du 06.11 au 21.11). Pas de preuve stricte ; aucun lot (CONF2-1 corrige). CLOS côté mesure |
 | 195 | [autre] processus controle-prod de F3 (controle-prod-m8.sh), accepté hwk4 ; sortie après chaque pose | travail/M8/NUIT-1121/controle | actif |
 | 214 | [question] n°16 ersetzt-hinweis : le OUI du propriétaire (~00:55Z) vise « Zuvor bestätigt von X — ersetzt am <Datum> » ; le lot montre la ligne SANS date (56dn). Avant l allumage de planung:ersetzt_hinweis_1121 : accord écrit du propriétaire sur la forme sans date, ou lot qui ajoute la date (CTRL 1b23e75b3c) | — | RÉPONDU par le propriétaire (QCM A1 : sans date) ; n°16 EN PROD avec HN5 ; clé planung:ersetzt_hinweis_1121 à allumer avec sa carte |
 | 215 | [lot] branches neuves de lots déjà numérotés : n°202 lese-reprise (une reprise, clé AUS) ; n°179 schaden-monat-zu (Schaden mois clos, avertissement, clé AUS) ; n°105 schulung-zuweisung-glocke (cloche au travailleur, clé AUS) | m8/nuit-lese-reprise-1121 ; m8/nuit-schaden-monat-zu-1121 ; m8/nuit-schulung-zuweisung-glocke-1121 | les trois rendus (ocn5, xbvm, duqc) ; rejeu F3 dans HN6 (7vv9) |
