@@ -4426,3 +4426,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - après vidage, la ligne kv a daten = null au lieu d'être absente. C'est le comportement de l'app, hors clé. Constat noté pour le plan, sans effet.
   - **Carte CTRL 1049 b12aa5a2cd25** (base 1048 3331e37e47d6 + la clé) = celle de M6.
   - **GO après le OUI carte écrit de M3** (clé d'écriture, G3). Base relue avant l'UPDATE, un +5, rollback par value - clé.
+
+- 18:51Z · **cmp n°184 PROD : IDENTIQUE** (carte-prod-1850Z = G3-184b : 1049, 0 écart). OUI carte M3 hcqg écrit avant l'UPDATE (18:48Z). Prod = adf5082f8f + 1049 b12aa5a2cd25. cmp-paie prod sans montant IDENTIQUE (M6). +5 à 18:54Z.
+  - G3 de v8c : n°237, n°238, n°114 et n°184 posées. Reste n°17 (R9 à refaire sur v8f4, clé AUS).
+- 18:51Z · **v8f4 91fb41e1ff = 635dd99dd0 + LAUF-4 final : CONFORME** (15 fichiers, tous sous docs/AUTOPILOT/VT2609/LAUF-4 ; 0 sous src ; 0 trailer ; point fixe en 2 passages ; portes 0/0 ; banc 361/361). Mon build de référence index-CbTzp8Vb.js reste valable. Suite complète en cours (M6).
