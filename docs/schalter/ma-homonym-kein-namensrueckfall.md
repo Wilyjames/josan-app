@@ -40,6 +40,20 @@ des réponses du Mitarbeiter. Les 25 autres appelants de `wKey` (dont `App.jsx` 
   sous AN : l'allumage ne casse donc rien, mais il ne sépare les homonymes que là où le `maId`
   est fourni. Les lignes à ajouter chez les appelants sont à porter par leurs propres fenêtres.
 
+## Lecteur ajouté — n°149 (M8, nuit 21.11) : « Wer hat nicht bestätigt »
+- `src/modules/bestaetigung/rueckMaId.js` : `gruppenSchluessel(e)` (la clé de groupe du board :
+  `id:<maId>` sous AN, `namensSchluessel(e.name)` sinon) et `maVon(sd, name, maId)` (la fiche du
+  maId sous AN, `maByName` sinon).
+- `rueck.js#unbestaetigteZeilen` groupe par `gruppenSchluessel` ; une ligne groupée par maId porte
+  `maId`. `UnbestaetigtBoard.jsx` : `telOf`, `maIdOf` et la relance groupée lisent la fiche par
+  `maVon(sd, z.name, z.maId)`.
+- AUS : une ligne par nom, numéro et maId par le nom — mot pour mot hier. AN : deux homonymes =
+  deux lignes, deux numéros, deux cloches. Une cellule sans maId reste groupée par le nom.
+- Limites : la clé de relance (`wKey(tag, name)`, `state:wa` et les rappels) reste par le nom, donc
+  deux homonymes partagent encore leur cran de relance ; `maIdOf(name)` des deux validations (l.419,
+  l.465) ne reçoit pas de maId et reste par le nom.
+- Banc : `src/__tests__/m8-nuit-1121/rueck-maid.test.js`. Ce lot n'allume rien.
+
 ## Allumage
 Serveur d'abord (433730 et 433735 posées), puis `ma:homonym_kein_namensrueckfall = an`.
 Les deux parts portent la même clé : allumer le serveur sans le client, ou l'inverse, laisse
