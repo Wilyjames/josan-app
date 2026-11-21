@@ -1,6 +1,6 @@
 // ============================================================
 //  NUIT 21.11.2026 (M8.css-mobile, n°188 D « handfahrten-glocken », constat Projektierung n°1, 2, 3, 4) — BANC ROUGE PUIS VERT.
-//  Clé EXISTANTE fahrgemeinschaft:handfahrten_ma (la cloche du Handweg « Fahrten »). Backend KV réel des cloches. DONNÉES INVENTÉES.
+//  Clé NEUVE AUS fahrgemeinschaft:handfahrten_glocken_1121 (décision F3). Backend KV réel des cloches. DONNÉES INVENTÉES.
 //   n°1 : conducteur constaté absent alors que sa voiture n'est qu'une Handfahrt → la Dispo l'apprend ; le constat démenti la retire ;
 //   n°2 : Handfahrt angelegt → le conducteur désigné l'apprend ;
 //   n°3 : Handfahrt geändert (heure, Treffpunkt, jour, conducteur) → l'équipage l'apprend ; l'ancien conducteur aussi ;
@@ -15,7 +15,8 @@ import { notificationsRepository, _kvBackend, _resetDemo } from "../../modules/n
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 
-const K = "fahrgemeinschaft:handfahrten_ma";
+const K = "fahrgemeinschaft:handfahrten_glocken_1121";
+const ALT = "fahrgemeinschaft:handfahrten_ma";   // « an » en prod : la clé du 07-B-01 seule n'allume RIEN de ce lot
 const AN = process.env.BANC_MORSURE === "1" ? "aus" : "an";
 const TAG = "2026-11-25";
 const MA = (id) => ({ art: "ma", id });
@@ -49,7 +50,7 @@ async function alleGesten() {
   return { fehltVorZurueck, f1: await meine(MA("F1")), m1: await meine(MA("M1")), b2: await meine(MA("B2")), dispo: await meine(DISPO) };
 }
 
-describe("n°188 D · handfahrten-glocken — la Handfahrt sonne comme la FG (clé « an »)", () => {
+describe("n°188 D · handfahrten-glocken — la Handfahrt sonne comme la FG (clé neuve « an »)", () => {
   it("n°2 : Handfahrt angelegt → le conducteur désigné l'apprend", async () => {
     _readFromFuerBank({ [K]: AN });
     const f = await anlegen();
@@ -116,4 +117,10 @@ describe("n°188 D · témoins AUS — aujourd'hui, octet pour octet", () => {
       expect([...r.f1, ...r.m1, ...r.b2, ...r.dispo]).toEqual([]);
     });
   }
+  it("prod d'aujourd'hui : handfahrten_ma « an », clé neuve absente → aucune cloche de ce lot", async () => {
+    _readFromFuerBank({ [ALT]: "an" });
+    const r = await alleGesten();
+    expect(r.fehltVorZurueck).toBe(false);
+    expect([...r.f1, ...r.m1, ...r.b2, ...r.dispo]).toEqual([]);
+  });
 });

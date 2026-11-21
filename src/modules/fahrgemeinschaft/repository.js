@@ -146,7 +146,7 @@ const _roh = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_angelegt", akteur,
       ref: f.id, details: { datum: f.datum, ziel: f.zielOrt || f.baustelle, fahrer: f.fahrerName,
         mehrfahrzeugGrund: f.mehrfahrzeugGrund } });
-    invalidiere(); await hfAngelegt(f, melde);   // n°188 D (constat n°2) : sous fahrgemeinschaft:handfahrten_ma seulement
+    invalidiere(); await hfAngelegt(f, melde);   // n°188 D (constat n°2) : sous fahrgemeinschaft:handfahrten_glocken_1121 seulement (clé neuve AUS)
     return f;
   },
 

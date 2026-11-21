@@ -11,14 +11,15 @@
 //         (fahrt-geaendert) ; au changement de conducteur, l'ancien apprend qu'il ne conduit plus (fahrt-fahrer-weg)
 //         et le nouveau qu'il conduit (fahrt-angelegt). Un patch qui ne change rien ne sonne pas.
 //   n°4 — loeschen / wiederherstellen : l'équipage l'apprend (fahrt-geloescht, avec le motif ; fahrt-wieder).
-//  Sous la clé EXISTANTE `fahrgemeinschaft:handfahrten_ma` (fiche docs/schalter/fahrgemeinschaft-handfahrten-ma.md),
-//  lue `=== true` dans un try : AUS = aujourd'hui, octet pour octet. Une cloche PAR geste (suffixe), comme
+//  Sous la clé NEUVE AUS `fahrgemeinschaft:handfahrten_glocken_1121` (fiche docs/schalter/fahrgemeinschaft-handfahrten-glocken-1121.md ;
+//  décision F3 : un comportement neuf ne s'accroche pas à handfahrten_ma, déjà « an » en prod), lue `=== true` dans un try :
+//  AUS = aujourd'hui, octet pour octet. Une cloche PAR geste (suffixe), comme
 //  handwegGlocke. Les cloches partent par `melde` du module : en tâche de fond, aucun geste ne les attend.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 
-const SCHALTER = "fahrgemeinschaft:handfahrten_ma";
-function an() { try { return schalterAn(SCHALTER) === true; } catch { return false; } }
+export const FG_HANDFAHRTEN_GLOCKEN_SCHALTER = "fahrgemeinschaft:handfahrten_glocken_1121";
+function an() { try { return schalterAn(FG_HANDFAHRTEN_GLOCKEN_SCHALTER) === true; } catch { return false; } }
 const FELDER = ["datum", "abfahrtZeit", "abfahrtOrt", "zielOrt", "baustelle", "fahrzeugId", "fahrerId"];
 const tagVon = (x) => String(x || "").slice(0, 10);
 const stempel = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
