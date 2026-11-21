@@ -4367,3 +4367,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Écart déclaré (compteur « LN fehlt » d'App au nom sous AN) : **décision à M3.** Aucun appelant ne passe encore maId à useMaLnOffen, donc le juge maId de ln/logic reste inactif tant qu'un lot ne l'a pas branché.
   - Recalage sur v8f4 à faire par M8 (la base est v8c).
 - 18:15Z · M3 fkwk : OUI de n°199 confirmé d'avance si le diff ne fait que nommer la borne. Je le vérifierai. Constat sentinelle : instruit maintenant, en lecture (agent F3), noté.
+
+- 18:18Z · **+5 n°114 VERT** (18:15:34Z ; 0 × 42501 ; carte 1048 3331e37e47d6 inchangée). G3 de v8c : n°237, n°238 et n°114 posées. Restent n°17 (correctif 390 px puis R9) et n°184 (R9).
+- 18:18Z · **cmp STAGING v8e2 (version bfa31019) : IDENTIQUE octet pour octet.** index.html et les 139 assets que j'ai tirés moi-même du staging = mon build de référence builds/v8e2-adf5 (index-SqJnvQ8_ 3560fc01d018, Dl4CqZmI 273581aa9808, BZ6XEVhl 266b7a7d02e1, jzZIa4aP 3c606c137944, DAXXjFlN 0df50dc855e8). **GO PROD v8e2.** Conditions : même arbre (wt-skript adf5082f8f, status vide) ; un +5 ; donner l'URL prod pour mon cmp après la pose ; M3 (b)+(c). R9 n°184 seulement après la prod et le +5 (un geste à la fois).
