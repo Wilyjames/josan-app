@@ -3,7 +3,7 @@
 | # | lot | tête | genre | état |
 |---|---|---|---|---|
 | 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | app + migration 191000 | EN PROD 00:29:01Z (Ccg612Db) ; +5 en cours ; clé AUS |
-| 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) — EN PROD 01:36:12Z, registre 01:40:19Z | migration 20261120233000 | suite entière en cours (M6 1-2, ASM 3-4, Proj 5-6, CTRL 7-8) |
+| 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) — EN PROD 01:36:12Z, registre 01:40:19Z, CTRL CLOS (p67a) | migration 20261120233000 | suite entière en cours (M6 1-2, ASM 3-4, Proj 5-6, CTRL 7-8) |
 | 3 | 2 clés ob01 (konto_verwaist, miete_ende_projekt) | — (prod read_from) | interrupteurs | EN PROD 00:49:00Z, carte 1021 abe497730558 ; lesefehler RETIRÉE (inerte) |
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @1b19f6b458 (pas prête) | app, PAIE (M3 pz6c/aqdm) | R1-R3 + clé bestaetigung:plan_tor_1121 AUS demandés ; R4 à M3 ; SEUL |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | client + migration 20261121000100 | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
