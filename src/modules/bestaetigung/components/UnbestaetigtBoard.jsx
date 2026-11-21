@@ -336,8 +336,8 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       // ------------------------------------------------------------
       erreichbar.forEach(({ z }) => { const tel = telOf(z.name);
         if (tel) window.open(waLink(tel, erinnerText(z)), "_blank", "noopener"); });
-      await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));
-      const abgelegt = erinnernGlockeAn() ? await erinnerungenAblegenMitGlocke({ add, msgs, setMsgs }) : (setMsgs([...(msgs || []), ...add]), true);   // M8 nuit 21.11 : sous la clé bestaetigung:erinnern_glocke_1121 (AUS), liste fraîche + verdict + cloche en tâche de fond (erinnernGlocke.js)
+      const mitGlocke = erinnernGlockeAn(); if (!mitGlocke) await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));   // n°152 (21.11) : sous la clé, l'échelon monte APRÈS l'écriture acceptée des Mitteilungen (`danach`) ; clé éteinte : d'abord, comme avant
+      const abgelegt = mitGlocke ? await erinnerungenAblegenMitGlocke({ add, msgs, setMsgs, danach: () => rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name)) }) : (setMsgs([...(msgs || []), ...add]), true);   // M8 nuit 21.11 : sous la clé bestaetigung:erinnern_glocke_1121 (AUS), liste fraîche + verdict + cloche en tâche de fond (erinnernGlocke.js)
       if (abgelegt) toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1${rest}`);
       ub.refresh();
     } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }

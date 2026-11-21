@@ -161,9 +161,9 @@ describe("NUIT 21.11 · Unbestätigte erinnern — l'interrupteur et le câblage
   });
 
   const k = korpus(SRC, "const alleErinnern = async () => {");
-  it("l'écran prend le chemin neuf SOUS la clé, après la réussite de erinnern", () => {
-    const iErinnern = k.indexOf("await rueckRepository.erinnern(");
-    const iNeu = k.indexOf("erinnernGlockeAn() ? await erinnerungenAblegenMitGlocke({ add, msgs, setMsgs })");
+  it("l'écran prend le chemin neuf SOUS la clé ; clé éteinte, erinnern est attendu d'abord (n°152 : sous la clé, l'échelon monte après l'écriture acceptée, par `danach`)", () => {
+    const iErinnern = k.indexOf("const mitGlocke = erinnernGlockeAn(); if (!mitGlocke) await rueckRepository.erinnern(");
+    const iNeu = k.indexOf("mitGlocke ? await erinnerungenAblegenMitGlocke({ add, msgs, setMsgs, danach: () => rueckRepository.erinnern(");
     expect(iErinnern).toBeGreaterThan(-1);
     expect(iNeu).toBeGreaterThan(iErinnern);
   });
