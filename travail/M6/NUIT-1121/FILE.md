@@ -138,6 +138,7 @@ TRAIN N1 EN PROD 03:26Z (index-tB8iVzlw.js, +5 vert) — ASSEMBLÉ : m6/train-n1
 
 TRAIN N2 ASSEMBLÉ 03:50Z : m6/train-n2-1121 @7bb3913653 (arbre 16a95f5bee04), 31 lots sur N1 8986bb8c7f ; chaîne + portes 0 ; banc 63/912 + kraftstoff 1584 ; build M6 index-r_2VbG_5.js ; suite lancée (M6 1-2+piège, ASM 3-4, Proj 5-6, CTRL 7-8 + revue).
 TRAIN N2 TÊTE DE POSE 04:44Z : @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + inscription Rollen-Inventar ESK_PROFILE (n°35, défaut tranche 5, h6bq) ; verdict CTRL attendu sur cette tête
+TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C4 accepté comme C9 ; +5 05:10Z VERT (carte 1022 23c6cf55c813 inchangée) ; controle-prod : 48 en prod, 55 hors prod, 20 clés éteintes ; cmp CTRL attendu
 
 ## CLÉS À ALLUMER (une ligne par clé ; rien ne s allume sans staging + R9 + carte CTRL)
 | 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | read_from, une clé à la fois | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
