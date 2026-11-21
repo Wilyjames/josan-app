@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 10:04 (Berlin). 292 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 10:05 (Berlin). 292 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -372,5 +372,5 @@ Mis à jour : 21/11 10:04 (Berlin). 292 sujets. Page : https://claude.ai/artifac
 | 283 | [constat] impression depuis le thème sombre : 66 vues illisibles (css-desktop 1uv2) | — | M3 : PLUS TARD, lot à part sous clé AUS, pas cette nuit |
 | 285 | [info] lot controle-plan : contrôles F3/M3 du plan M6 (FILE.md, délais) — M3 ia19 08:12Z, utqj 08:14Z | — | FILE corrigé 08:15Z (n°274-284) ; M3 utqj : M8 ne bâtit pas de 2e HN5, seulement les têtes de pose sur 0d7d3389d3 |
 | 286 | [lot] n°27 complément 3 (remède CTRL voie a, TransaktionsChat.jsx 2+/2−) — fait en DOUBLE avec le remède (b) de M6 0d7d3389d3, que CTRL a accepté (08:13Z) | m8/nuit-ks-chat-zuruecknehmen-1121 @43fd773060 | NON fusionné dans HN5 (même effet, le remède (b) est déjà revu et testé) ; à inscrire en exception par M3 si d'accord |
-| 290 | [décision] propriétaire 08:58Z : 2e déployeur = OUI, CLÉS SEULEMENT ; le code reste à une seule personne (M6) | — | à organiser avec M3 et F3 : qui, et règle « une clé à la fois, carte CTRL, +5 » |
+| 290 | [décision] propriétaire 08:58Z : 2e déployeur = OUI, CLÉS SEULEMENT ; le code reste à une seule personne (M6) | — | TRANCHÉ par CTRL 09:04Z (sans question, réversible) : F3 ne pose pas de clé en prod cette nuit (DECISIONS l.1555 : F3 = staging) ; M6 garde tous les gestes de clé (repli M3 dro1) ; à revoir avec le propriétaire ce soir |
 | 292 | [décision] ORDRE propriétaire 09:0xZ : absent jusqu'au soir ; plus AUCUNE question ; chacun tranche selon la recommandation et l'écrit ; rien ne bloque ; plan mis à jour à chaque étape, par tous les coordinateurs | DECISIONS-PROPRIETAIRE.md | transmis 09:0xZ à M3, F3, CTRL, ASM, Projektierung, suites A-D |
