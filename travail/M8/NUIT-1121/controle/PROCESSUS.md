@@ -43,3 +43,8 @@ Mot pour mot : « M6, est licencié de ses fonctions. Il est dénué de ses fonc
 - `controle-file-m6.sh <commit servi>` compare `travail/M6/NUIT-1121/FILE.md` aux branches : ABSENTE (branche hors prod jamais nommée), PÉRIMÉE (tête actuelle jamais citée), FAUX-PROD (ligne « EN PROD » dont la tête n'est pas dans le commit servi). Une branche poussée depuis moins de 30 min est NEUVE, pas un écart.
 - F3 lance les deux outils (controle-prod-m8.sh et controle-file-m6.sh) à chaque lecture du bus, au moins toutes les 30 min, et envoie la sortie à M6 et M3 dès qu'un écart existe. M6 corrige FILE.md dans les 30 min.
 - Les gestes en staging/prod restent ceux que le MANDAT donne (F3 : aucun deploy, aucune écriture en base) ; ce qui change, c'est que chacun contrôle l'autre, et qu'aucun ne clôt seul.
+
+## Règle 10 (question du propriétaire, 08:4xZ : « le plan de travail est-il mis à jour à chaque étape ? ») — la même exigence pour F3
+- F3 tient son plan (LISTE.md) avec la même règle que M6 : après CHAQUE contrôle, `liste-table-m8.sh` régénère la table de toutes les branches hors prod (tête actuelle + place dans le plan), et `controle-file-m6.sh <prod> …/LISTE.md` doit sortir « PLAN À JOUR ». F3 publie les deux sorties avec celles de M6.
+- M6 et M3 peuvent lancer les mêmes outils sur LISTE.md (contrôle réciproque, règle 9).
+- Constat honnête à 08:50Z : LISTE.md n'avait pas bougé depuis 05:37Z (45 branches absentes) ; corrigé à 08:52Z (0 absente, 0 périmée).
