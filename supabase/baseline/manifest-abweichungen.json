@@ -1917,6 +1917,9 @@
       "koerper:lohn_monat_zu_antraege_tag(p text)",
       "trigger:app_state.trg_19z_lohn_monat_antraege",
       "trigger:dokumente_wache_probe.probe_trg_19z_lohn_monat_antraege"
+    ],
+    "20261121030000": [
+      "koerper:glocke_kollegen_sachverhalt(p_typ text, p_quelle text, p_text text, p_eigene text[], p_x text)"
     ]
   },
   "jamais": {
