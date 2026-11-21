@@ -133,6 +133,16 @@ describe("NUIT 21.11 · Material — charge-glocke : témoin des cartes, sens de
     expect(typen.filter((t) => t === "material_ausgegeben")).toHaveLength(1);
     expect(typen.filter((t) => t !== "material_ausgegeben").length).toBeGreaterThanOrEqual(2);
   });
+  it("clé « an », ② répondu par une session MITARBEITER : aucune cloche tentée vers l'expéditeur (le serveur la refuserait, 42501) — limite connue, voie serveur plus tard", async () => {
+    an();
+    const id = await transfer();
+    setVerlaufAkteur({ name: "P-Bank-Bea", rolle: "mitarbeiter", drole: "mitarbeiter", maId: "M2" });
+    const senden = vi.spyOn(notificationsRepository, "sende");
+    await materialRepository.uebergabeBestaetigen(id, "P-Bank-Bea", { annahme: "teilweise", mengeErhalten: 1, notiz: "nur einer angekommen" }); await still();
+    expect(await strittig()).toHaveLength(1);
+    expect(senden.mock.calls.map(([n]) => n.typ)).not.toContain("material_ausgegeben");
+    expect(await beiAli()).toHaveLength(0);
+  });
   it.each([["muette", () => new Promise(() => {})], ["qui lève", () => Promise.reject(new Error("42501"))]])(
     "clé « an », porte %s : la correction n'attend pas la cloche et reste écrite", async (_n, tuer) => {
       an();

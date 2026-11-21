@@ -141,7 +141,7 @@ const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammd
 // Une seule autorité pour lire un nombre — ici comme au formulaire.
 const zahl = (v) => mengeZahl(v);
 const materialMelden = (n) => notificationsRepository.sende(n)
-  .catch((e) => console.warn("[material] notification", e)); const materialAusgegebenNotif = (maId, o) => ({ ...uebernommenOhneSeit(maId, o), seit: new Date().toISOString() }); const RG_PRUEFUNG_GLOCKE = "material:rueckgabe_pruefung_glocke_1121"; const rgPruefungGlockeAn = () => { try { return schalterAn(RG_PRUEFUNG_GLOCKE) === true; } catch { return false; } }; const rgPruefungGlocke = (notiz) => ({ ...materialRueckgabePruefungNotif(notiz), ...(rgPruefungGlockeAn() && notiz && notiz.rgId ? { id: "mat-rg-pruefung:" + notiz.rgId } : {}) }); const rgPruefungGlockeWeg = (id) => { if (rgPruefungGlockeAn()) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("mat-rg-pruefung:" + id)).catch(() => {}); };   // NUIT 21.11 : l'instant de l'ACTE dans « Material übernommen » — sans lui, une 2e sortie identique (ou un Storno levé) réémet la même cloche, que `sende` et glocke_senden gardent LUE · clé AUS par défaut (docs/schalter/material-rueckgabe-pruefung-glocke-1121.md) : « Material-Rückgabe prüfen » porte l'id de SA Rückgabe et tombe à la décision, jamais attendue
+  .catch((e) => console.warn("[material] notification", e)); const materialAusgegebenNotif = (maId, o) => ({ ...uebernommenOhneSeit(maId, o), seit: new Date().toISOString() }); const RG_PRUEFUNG_GLOCKE = "material:rueckgabe_pruefung_glocke_1121"; const rgPruefungGlockeAn = () => { try { return schalterAn(RG_PRUEFUNG_GLOCKE) === true; } catch { return false; } }; const rgPruefungGlocke = (notiz) => ({ ...materialRueckgabePruefungNotif(notiz), ...(rgPruefungGlockeAn() && notiz && notiz.rgId ? { id: "mat-rg-pruefung:" + notiz.rgId } : {}) }); const rgPruefungGlockeWeg = (id) => { if (rgPruefungGlockeAn()) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("mat-rg-pruefung:" + id)).catch(() => {}); }; const CHARGE_GLOCKE = "material:charge_glocke_1121"; const chargeGlockeAn = () => { try { return schalterAn(CHARGE_GLOCKE) === true; } catch { return false; } }; const chargeGlocke = (maId, artikel, menge, baustelle) => { if (!chargeGlockeAn() || !clean(maId) || !artikel) return; const n = materialAusgegebenNotif(clean(maId), { artikel: artikel.name, artikelId: artikel.id, menge: `${menge} ${artikel.einheit || "Stück"}`, baustelle }); materialMelden(n); };   // n°81, clé AUS (docs/schalter/material-charge-glocke-1121.md) : « Material übernommen » à l'homme dont la charge MONTE (Annahme corrigée vers le haut, reliquat d'un Transfer) · NUIT 21.11 : l'instant de l'ACTE dans « Material übernommen » — sans lui, une 2e sortie identique (ou un Storno levé) réémet la même cloche, que `sende` et glocke_senden gardent LUE · clé AUS par défaut (docs/schalter/material-rueckgabe-pruefung-glocke-1121.md) : « Material-Rückgabe prüfen » porte l'id de SA Rückgabe et tombe à la décision, jamais attendue
 const meldeNiedrigenBestand = (artikel) => {
   if (artikel && artikel.mindest != null && Number(artikel.bestand) < Number(artikel.mindest))
     materialMelden(materialBestandNiedrigNotif(artikel));
@@ -1391,7 +1391,7 @@ const kv = {
     materialMelden(materialUebergabeAnnahmeNotif({ artikel: artikel && artikel.name,
       annahme, menge: erhalten, mengeAbgelehnt: zurueck,
       notiz: annahme === "voll" ? null : neu.empfangNotiz, restFehlt: fehltRest,
-      baustelle: alt.baustelle, maName: neu.empfangBestaetigtVon, zustand: neu.empfangZustand }));
+      baustelle: alt.baustelle, maName: neu.empfangBestaetigtVon, zustand: neu.empfangZustand })); if (zurueckAufQuelle && (verlaufAkteur() || {}).drole !== "mitarbeiter") chargeGlocke(zurueckAufQuelle.empfaengerId, artikel, zurueck, vonBs);   // n°81 : jamais d'une session Mitarbeiter — glocke_senden refuse (42501) une cloche vers ma:<un autre> hors des faits connus
     await logEreignis({ domaene: "material",
       aktion: annahme === "voll" ? "annahme_voll" : annahme === "teilweise" ? "annahme_teilweise" : "annahme_abgelehnt",
       akteur: clean(maName) || "Mitarbeiter", grund: annahme !== "voll" ? clean(notiz) || null : null,
@@ -1511,7 +1511,7 @@ const kv = {
     // Q30 (Proprietaire, 02.09) : l'equipe qui tient le Lager l'apprend. Best-effort
     // — une cloche muette ne fait jamais echouer le geste comptable.
     materialMelden(materialUebergabeFehlgeschlagenNotif({ bewegungId: id,
-      artikel: artikel && artikel.name, menge: draussen, baustelle: alt.baustelle, grund: clean(grund) }));
+      artikel: artikel && artikel.name, menge: draussen, baustelle: alt.baustelle, grund: clean(grund) })); if (zurueckAufQuelle) chargeGlocke(zurueckAufQuelle.empfaengerId, artikel, draussen, vonBs);   // n°81
     return markiert;
   },
 
@@ -2456,7 +2456,7 @@ const kv = {
     materialMelden(materialUebergabeAnnahmeNotif({ artikel: artikel && artikel.name,
       annahme, menge: erhalten, mengeAbgelehnt: zurueck, notiz: clean(grund),
       baustelle: alt.baustelle, maName: alt.empfangBestaetigtVon || alt.empfaenger,
-      zustand: zs }));
+      zustand: zs })); if (strittigNeu) chargeGlocke(strittigNeu.empfaengerId, artikel, zurueck, korrVonBs); if (erhalten > (alt.annahme === "voll" ? gesamt : alt.annahme === "abgelehnt" ? 0 : (zahl(alt.mengeErhalten) || 0))) chargeGlocke(alt.empfaengerId, artikel, erhalten, alt.baustelle);   // n°81
     return neu;
   },
 
