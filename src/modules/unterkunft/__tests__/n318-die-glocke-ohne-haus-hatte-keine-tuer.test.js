@@ -86,7 +86,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { setDemo, MEM } from "../../../lib/storage.js";
 import { unterkunftZuordnungRepository, unterkunftRepository,
-  UNTERKUNFT_KAPAZITAET_EMPFAENGER } from "../repository.js";
+  UNTERKUNFT_KAPAZITAET_EMPFAENGER, _ukGlockenRuhe } from "../repository.js";
 import { kapazitaetsBilanz } from "../logic.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { hinfaelligeMeldungIds } from "../../notifications/ereignisse.js";
@@ -334,7 +334,7 @@ describe("n°318 · KETTE — du geste métier jusqu'à la cloche du destinatair
    *  VRAI dépôt — donc l'avis part par le VRAI chemin d'émission. */
   const decor = (unterkunftId, geplant) => unterkunftZuordnungRepository.anlegen({
     unterkunftId, baustelle: "P-BANC-N318-BAU", von: dans(-1), bis: dans(30),
-    geplant, tatsaechlich: 0 }, "Banc n318");
+    geplant, tatsaechlich: 0 }, "Banc n318").finally(_ukGlockenRuhe);
 
   it("⑮ AMONT — le geste réel fait naître le fait ET l'avis, chez les DEUX destinataires", async () => {
     const sol = {};
@@ -401,7 +401,7 @@ describe("n°318 · KETTE — du geste métier jusqu'à la cloche du destinatair
     for (const d of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
       expect((await clocheDe(d)).map((n) => n.id)).toContain(idKap(d, "u1"));
     // le geste, seul, retire déjà (n°315)
-    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Banc n318", "fin de banc");
+    await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Banc n318", "fin de banc"); await _ukGlockenRuhe();
     for (const d of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
       expect((await clocheDe(d)).map((n) => n.id)).not.toContain(idKap(d, "u1"));
     // et le balayage qui suit ne trouve plus rien à faire : pas de double effet

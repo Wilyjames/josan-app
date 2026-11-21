@@ -14,11 +14,11 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 // Chaque cas charge un graphe de modules NEUF : un geste figé bloque la file sérielle du magasin, il ne doit
 // pas retenir le cas suivant.
-let sGet, sSet, U, notificationsRepository, sende, zurueck, warn;
+let sGet, sSet, U, notificationsRepository, sende, warn;
 const frist = (ms) => new Promise((r) => { setTimeout(() => r("FIGÉ"), ms); });
 const BORNE_MS = 4000;
 const PORTES = ["sende", "sendeAlle", "zurueckziehen", "zurueckziehenAlle"];
-const tor = (wie) => { const sp = {}; for (const p of PORTES) sp[p] = vi.spyOn(notificationsRepository, p).mockImplementation(wie); sende = sp.sende; zurueck = sp.zurueckziehen; return sp; };
+const tor = (wie) => { const sp = {}; for (const p of PORTES) sp[p] = vi.spyOn(notificationsRepository, p).mockImplementation(wie); sende = sp.sende; return sp; };
 const stumm = () => tor(() => new Promise(() => {}));
 const wirft = () => tor(() => Promise.reject(new Error("42501")));
 const typen = () => sende.mock.calls.map(([n]) => n && n.typ);

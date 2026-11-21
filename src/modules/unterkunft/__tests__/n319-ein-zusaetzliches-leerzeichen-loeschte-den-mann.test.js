@@ -58,7 +58,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { setDemo, MEM } from "../../../lib/storage.js";
-import { unterkunftRepository, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "../repository.js";
+import { unterkunftRepository, UNTERKUNFT_BELEGUNG_EMPFAENGER, _ukGlockenRuhe } from "../repository.js";
 import { maUnterkunftAm, doppelBelegungen } from "../logic.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { gruppiere, zaehleUngelesen } from "../../notifications/logic.js";
@@ -222,7 +222,7 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
     const ma = resoudre(MA, AVEC_ESPACE_DOUBLE, gleicherName);
     expect(ma.id).toBe("ma-hellmann");            // ce que le CALLER décide
     await unterkunftRepository.belegen("u1",
-      { maId: ma.id, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: ma.id, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
 
     // MODULE → CONSOMMATEUR : le vrai dépôt des notifications, lu par le
     // vrai module, du côté de l'HOMME.
@@ -245,7 +245,7 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
     const ma = resoudre(MA, AVEC_ESPACE_DOUBLE, ANCIEN);
     expect(ma).toBeNull();                        // ce que la production faisait
     await unterkunftRepository.belegen("u1",
-      { maId: (ma && ma.id) || null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: (ma && ma.id) || null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
 
     // ⚠ Le magasin de démo est SEEDÉ (n°94) : la cloche d'un homme n'est
     // jamais vide au départ. On mesure donc la FAMILLE, pas le total.
@@ -265,7 +265,7 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
     const ma = resoudre(MA, "P-BANC-N319-SUBUNTERNEHMER", gleicherName);
     expect(ma).toBeNull();
     await unterkunftRepository.belegen("u1",
-      { maId: null, name: "P-BANC-N319-SUBUNTERNEHMER", von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: null, name: "P-BANC-N319-SUBUNTERNEHMER", von: HEUTE, bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
     for (const drole of UNTERKUNFT_BELEGUNG_EMPFAENGER) {
       const dispo = await clocheDispo(drole);
       expect(dispo.filter((n) => String(n.id).startsWith("uk-belegt-namenlos:"))).toHaveLength(1);
@@ -280,9 +280,9 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
     // devenait invisible. C'est la conséquence aval du défaut, pas la cloche.
     const ma = resoudre(MA, AVEC_ESPACE_DOUBLE, gleicherName);
     await unterkunftRepository.belegen("u1",
-      { maId: "ma-hellmann", name: "Enno Sandmark", von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: "ma-hellmann", name: "Enno Sandmark", von: HEUTE, bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
     await unterkunftRepository.belegen("u2",
-      { maId: (ma && ma.id) || null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: (ma && ma.id) || null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
 
     const liste = await unterkunftRepository.liste();
     const doppel = doppelBelegungen(liste, HEUTE);
@@ -318,9 +318,9 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
     const ma = resoudre(MA, AVEC_ESPACE_DOUBLE, ANCIEN);
     expect(ma, "le prédicat d'avant le n°319 ne reconnaît pas l'espace double").toBeNull();
     await unterkunftRepository.belegen("u1",
-      { maId: "ma-hellmann", name: "Enno Sandmark", von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: "ma-hellmann", name: "Enno Sandmark", von: HEUTE, bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
     await unterkunftRepository.belegen("u2",
-      { maId: (ma && ma.id) || null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: (ma && ma.id) || null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
 
     const liste = await unterkunftRepository.liste();
     // L'occupation de u2 est bien partie SANS compte : c'est la donnée mixte.
@@ -341,7 +341,7 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
 
     const ma = resoudre(MA, AVEC_ESPACE_FIN, gleicherName);
     await unterkunftRepository.belegen("u1",
-      { maId: ma.id, name: AVEC_ESPACE_FIN, von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: ma.id, name: AVEC_ESPACE_FIN, von: HEUTE, bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
 
     const sienne = await clocheMa("ma-hellmann");
     expect(avisLogement(sienne)).toHaveLength(1);
@@ -362,17 +362,17 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
         await unterkunftRepository.belegen("u1",
           { maId: ma.id, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
       else
-        await unterkunftRepository.belegungAendern("u1", u.belegungen[0].id, { bis: HEUTE }, AKTEUR);
+        await unterkunftRepository.belegungAendern("u1", u.belegungen[0].id, { bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
     }
     expect(avisLogement(await clocheMa("ma-hellmann"))).toHaveLength(1);
   });
 
   it("⑱ LE DÉPÔT LUI-MÊME : `tagSetzen` retrouve la période saisie avec un espace en trop", async () => {
     await unterkunftRepository.belegen("u1",
-      { maId: null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR); await _ukGlockenRuhe();
     // Le déménagement du jour : la période d'un jour part de la maison u1.
     await unterkunftRepository.tagSetzen(
-      { name: "Enno Sandmark", datum: HEUTE, unterkunftId: "u2" }, AKTEUR);
+      { name: "Enno Sandmark", datum: HEUTE, unterkunftId: "u2" }, AKTEUR); await _ukGlockenRuhe();
     const liste = await unterkunftRepository.liste();
     expect(liste.find((x) => x.id === "u1").belegungen).toHaveLength(0);
     expect(maUnterkunftAm(liste, "Enno Sandmark", HEUTE).unterkunft.id).toBe("u2");

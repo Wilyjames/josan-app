@@ -49,7 +49,7 @@ const { fahrgemeinschaftenRepository } = await import("../../modules/fahrgemeins
 const { nichtkonformitaetenRepository } = await import("../../lib/audit/nichtkonformitaeten.js");
 const { lnDossierRepository } = await import("../../modules/ln/dossierRepository.js");
 const { projekteRepository } = await import("../../modules/projekte/repository.js");
-const { unterkunftRepository, unterkunftZuordnungRepository } = await import("../../modules/unterkunft/repository.js");
+const { unterkunftRepository, unterkunftZuordnungRepository, _ukGlockenRuhe } = await import("../../modules/unterkunft/repository.js");
 
 const STAMMDATEN_KEY = "app:stammdaten";
 
@@ -237,11 +237,11 @@ describe("⑥ unterkunftZuordnungRepository.beenden — la clôture qui déplaç
   beforeEach(async () => {
     const u = await unterkunftRepository.anlegen(
       { name: "VT2609-U01 Mannheim", adresse: "Lindenweg 3", plaetze: 4, kostenMonat: 600 },
-      "Rita Falk");
+      "Rita Falk"); await _ukGlockenRuhe();
     haus = u.id;
     const z = await unterkunftZuordnungRepository.anlegen(
       { unterkunftId: haus, baustelle: "VT2609-B07", von: "2026-11-01", geplant: 2, tatsaechlich: 2 },
-      "Rita Falk");
+      "Rita Falk"); await _ukGlockenRuhe();
     zuordnung = z.id;
     const g = (await notificationsRepository.meldungenVomTyp(null)) || [];
     await notificationsRepository.zurueckziehenAlle(g.map((n) => n.id));
@@ -249,15 +249,15 @@ describe("⑥ unterkunftZuordnungRepository.beenden — la clôture qui déplaç
 
   it("clore prévient les mêmes profils que la réouverture", async () => {
     await unterkunftZuordnungRepository.beenden(zuordnung, "2026-11-28", "Rita Falk",
-      "LAUF 4, essai : Zuordnung irrtümlich beendet");
+      "LAUF 4, essai : Zuordnung irrtümlich beendet"); await _ukGlockenRuhe();
     const l = await avis();
     expect(an(l)).toEqual(["dispo:einsatzleiter", "dispo:unterkunft"]);
     expect(l.every((x) => x.typ === "unterkunft_zuordnung_beendet")).toBe(true);
   });
 
   it("son identifiant porte la Zuordnung ET le destinataire : rejouer ne double pas", async () => {
-    await unterkunftZuordnungRepository.beenden(zuordnung, "2026-11-28", "Rita Falk", "essai");
-    await unterkunftZuordnungRepository.beenden(zuordnung, "2026-11-28", "Rita Falk", "essai");
+    await unterkunftZuordnungRepository.beenden(zuordnung, "2026-11-28", "Rita Falk", "essai"); await _ukGlockenRuhe();
+    await unterkunftZuordnungRepository.beenden(zuordnung, "2026-11-28", "Rita Falk", "essai"); await _ukGlockenRuhe();
     const l = await avis();
     expect(l).toHaveLength(2);
     expect(l.map((x) => x.id).sort()).toEqual([
@@ -420,13 +420,13 @@ describe("⑫⑬ unterkunftRepository.freigeben / belegungWiederOeffnen — la c
   beforeEach(async () => {
     const u = await unterkunftRepository.anlegen(
       { name: "VT2609-U02 Karlsruhe", adresse: "Rosenstraße 14", plaetze: 4, kostenMonat: 600 },
-      "Rita Falk");
+      "Rita Falk"); await _ukGlockenRuhe();
     haus = u.id;
   });
 
   async function belegung({ maId, name }) {
     await unterkunftRepository.belegen(haus,
-      { maId, name, von: "2026-11-20", bett: "B7" }, "Rita Falk");
+      { maId, name, von: "2026-11-20", bett: "B7" }, "Rita Falk"); await _ukGlockenRuhe();
     const l = await unterkunftRepository.liste();
     const h = l.find((x) => x.id === haus);
     const b = (h.belegungen || [])[0];
@@ -437,7 +437,7 @@ describe("⑫⑬ unterkunftRepository.freigeben / belegungWiederOeffnen — la c
 
   it("AVEC compte : la fin de séjour écrit à l'homme", async () => {
     const b = await belegung({ maId: "m11", name: "Jonas Keller" });
-    await unterkunftRepository.freigeben(haus, b, "2026-11-28", "Rita Falk");
+    await unterkunftRepository.freigeben(haus, b, "2026-11-28", "Rita Falk"); await _ukGlockenRuhe();
     const l = await avis();
     expect(an(l)).toEqual(["ma:m11"]);
     expect(l[0].typ).toBe("unterkunft_beendet");
@@ -445,9 +445,9 @@ describe("⑫⑬ unterkunftRepository.freigeben / belegungWiederOeffnen — la c
 
   it("AVEC compte : la réouverture écrit à l'homme, sous le MÊME identifiant", async () => {
     const b = await belegung({ maId: "m11", name: "Jonas Keller" });
-    await unterkunftRepository.freigeben(haus, b, "2026-11-28", "Rita Falk");
+    await unterkunftRepository.freigeben(haus, b, "2026-11-28", "Rita Falk"); await _ukGlockenRuhe();
     await unterkunftRepository.belegungWiederOeffnen(haus, b,
-      "Auszug irrtümlich gesetzt", "Rita Falk");
+      "Auszug irrtümlich gesetzt", "Rita Falk"); await _ukGlockenRuhe();
     const l = await avis();
     expect(an(l)).toEqual(["ma:m11"]);
     expect(l[0].id).toBe(`uk-belegt:m11:${b}`);
@@ -456,13 +456,13 @@ describe("⑫⑬ unterkunftRepository.freigeben / belegungWiederOeffnen — la c
 
   it("SANS compte : les deux portes se taisent, et la cloche du namenlos veille (n°102)", async () => {
     await unterkunftRepository.belegen(haus,
-      { name: "Tobias Reim", von: "2026-11-20", bett: "B6" }, "Rita Falk");
+      { name: "Tobias Reim", von: "2026-11-20", bett: "B6" }, "Rita Falk"); await _ukGlockenRuhe();
     const h = (await unterkunftRepository.liste()).find((x) => x.id === haus);
     const b = (h.belegungen || [])[0].id;
     const posee = an(await avis());
     expect(posee).toEqual(["dispo:einsatzleiter", "dispo:unterkunft", "dispo:verwaltung"]);
-    await unterkunftRepository.freigeben(haus, b, "2026-11-28", "Rita Falk");
-    await unterkunftRepository.belegungWiederOeffnen(haus, b, "Auszug irrtümlich", "Rita Falk");
+    await unterkunftRepository.freigeben(haus, b, "2026-11-28", "Rita Falk"); await _ukGlockenRuhe();
+    await unterkunftRepository.belegungWiederOeffnen(haus, b, "Auszug irrtümlich", "Rita Falk"); await _ukGlockenRuhe();
     // Rien de neuf, et la veilleuse est toujours là : c'est le but du n°102.
     expect(an(await avis())).toEqual(posee);
   });

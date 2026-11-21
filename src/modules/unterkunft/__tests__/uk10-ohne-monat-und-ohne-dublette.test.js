@@ -27,7 +27,7 @@ vi.mock("../../abschluss/repository.js", async (orig) => {
 
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { unterkunftZahlungRepository as Z, unterkunftProblemMelden,
-  UNTERKUNFT_PROBLEM_EMPFAENGER } from "../repository.js";
+  UNTERKUNFT_PROBLEM_EMPFAENGER, _ukGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
 const UK = "uk-10-haus";
@@ -69,17 +69,17 @@ describe("UK-10 ① l'échéance sans mois et le mois clos", () => {
   it("ALLUMÉ — un mois OUVERT passe toujours, et une échéance QUI PORTE son mois n'est pas touchée", async () => {
     SCHALTER = { "unterkunft:zahlung_monat_fallback": "an" };
     const offen = await Z.planen({ unterkunftId: UK, vertragId: "v1", monat: "",
-      faelligAm: "2027-01-05", betragSoll: 900 }, "Verwaltung");
+      faelligAm: "2027-01-05", betragSoll: 900 }, "Verwaltung"); await _ukGlockenRuhe();
     await expect(Z.erfassen(offen.id, { betrag: 900 }, "Verwaltung")).resolves.toBeTruthy();
     // celle-ci porte « 2026-11 » : le repli ne joue pas, et novembre est ouvert
     const mitMonat = await Z.planen({ unterkunftId: UK, vertragId: "v1", monat: "2026-11",
-      faelligAm: "2026-12-05", betragSoll: 900 }, "Verwaltung");
+      faelligAm: "2026-12-05", betragSoll: 900 }, "Verwaltung"); await _ukGlockenRuhe();
     await expect(Z.erfassen(mitMonat.id, { betrag: 900 }, "Verwaltung")).resolves.toBeTruthy();
   });
 });
 
 describe("UK-10 ② le même problème ne sonne pas deux fois", () => {
-  const melden = () => unterkunftProblemMelden({ unterkunftId: UK, text: "Heizung aus" }, "MA-7");
+  const melden = () => unterkunftProblemMelden({ unterkunftId: UK, text: "Heizung aus" }, "MA-7").finally(_ukGlockenRuhe);
 
   it("ÉTEINT — deux signalements, deux cloches par destinataire (l'écran d'aujourd'hui)", async () => {
     await melden(); await melden();
@@ -95,7 +95,7 @@ describe("UK-10 ② le même problème ne sonne pas deux fois", () => {
   it("ALLUMÉ — une AUTRE panne sonne, elle", async () => {
     SCHALTER = { "unterkunft:problem_keine_dublette": "an" };
     await melden();
-    await unterkunftProblemMelden({ unterkunftId: UK, text: "Fenster kaputt" }, "MA-7");
+    await unterkunftProblemMelden({ unterkunftId: UK, text: "Fenster kaputt" }, "MA-7"); await _ukGlockenRuhe();
     for (const d of UNTERKUNFT_PROBLEM_EMPFAENGER) expect((await glocken(d)).length).toBe(2);
   });
 
