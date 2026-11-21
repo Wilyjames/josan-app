@@ -6,7 +6,7 @@
 // ============================================================
 import { useRef, useState } from "react";
 import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -348,9 +348,9 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
         ocrTickets: tickets, ocrNichtGelesen: ungelesen,
       });
       const korr = r && r.korrektur;
-      toast && toast(korr
+      toast && toast(mitVorbehalt(korr
         ? `${tt("Beleg nachgereicht — danke!")} · ${tt("Konto")} ${korr > 0 ? "+" : ""}${euro(korr)}`
-        : tt("Beleg nachgereicht — danke!"));
+        : tt("Beleg nachgereicht — danke!")));
       zuruecksetzen();
     } catch (err) { toast && toast(err.message, "err"); }
     setBusy(false);
