@@ -3884,3 +3884,20 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - LAUF-4 régénéré par F3 ;
     - n°189 refait ;
     - suite COMPLÈTE sur la tête finale.
+
+- 13:19Z · **OUTIL cmp-paie-nov 372461a19a (OUI M3 980s, revue CTRL avant 1er usage) : À REPRENDRE, 2 défauts.**
+  - Ce qui est juste :
+    - 3 fichiers neufs sous scripts/ + 1 banc, 0 fichier d'app ;
+    - nurLesen() : SELECT seul, ni ; multiple ni mot d'écriture (littéraux neutralisés) ;
+    - SELECT constants ;
+    - calcul = lnAbgleichVergleich du sha dans un worktree jetable, console muette ;
+    - clé de ligne = md5(mois|bereich|nom), jamais le nom ;
+    - codes 0/1/2/3 ;
+    - banc PGlite 4/4.
+  - **DÉFAUT 1 (bloquant pour les allumages G3)** : --carte-an / --carte-aus produisent UNE variante, appliquée aux DEUX sha (cmpPaie : `const k = karteVariante(...)` puis rechneSha(avant, k) et rechneSha(après, k)). L'outil ne sait donc PAS comparer un même sha clé AUS contre clé AN, alors que c'est son usage pour un allumage.
+    - Remède : une carte par côté, par exemple --carte-avant-an/--carte-apres-an, ou la forme « <sha> <sha> --apres-an k », plus un banc AN≠AUS sur une clé qui change la paie dans le monde PGlite.
+  - **DÉFAUT 2 (règle dure)** : bericht() imprime les sommes en euros (Brutto, Auszahlung, VMA) et les écarts en euros. Une somme de paie est une donnée de paie, et la règle dure l'interdit DANS LE DÉPÔT ET DANS LE BUS. La condition 1 de M3 (« les sommes sur le bus seulement ») est donc contraire à la règle.
+    - Remède : la sortie par défaut ne porte que le VERDICT, md5 avant/après, lignes avant/après, et pour DIFFÉRENT les NOMS des champs qui bougent avec le signe, sans montant.
+    - Les montants restent derrière une option --montants-local, réservée au terminal de M6 et jamais copiée.
+  - Remarque, non bloquante : entree.json (tous les state, y compris des noms) est écrit en clair dans tmpdir. Il est retiré dans le finally, mais un kill -9 le laisse sur place. Mieux : passer les state par stdin au runner.
+  - Les conditions 2 (comptage des abzug), 3 (code 3 = NON) et 4 (staging, même sha deux fois → IDENTIQUE avant tout usage en prod) de M3 sont reprises par CTRL.
