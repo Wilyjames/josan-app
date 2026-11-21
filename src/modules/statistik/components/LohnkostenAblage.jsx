@@ -39,7 +39,7 @@ const STIL = `.lka{display:flex;flex-direction:column;gap:var(--sp-2);margin:var
 .lka .st-nav{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .lka .st-nav>b{min-width:118px;text-align:center;font-variant-numeric:tabular-nums}
 .lka .st-nav button{display:inline-flex;align-items:center;justify-content:center;min-width:var(--mx-ziel,44px);height:var(--mx-ziel,44px);padding:0;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:700;cursor:pointer}
-.lka .st-nav button:hover{border-color:var(--akzent);color:var(--akzent)}
+.lka .st-nav button:hover{border-color:var(--akzent);color:var(--tx-gold)} /* M8 21.11 : encre or lisible au survol — l or de fond comme encre tombait à 2,36:1 en clair ; sombre réglé l. 47 */
 .lka .st-nav button:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 .lka .st-nav .st-heute{padding:0 var(--sp-3)}
 .lka-ok{color:var(--st-ok)}
