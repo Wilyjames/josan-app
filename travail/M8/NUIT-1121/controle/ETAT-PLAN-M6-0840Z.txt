@@ -1,0 +1,9 @@
+CONTRÔLE DU PLAN M6 · FILE.md d14b3d8f5c 2026-11-21T09:14:38+01:00 · prod = 2fa30c8c64 · 2026-11-21T08:39:49Z
+branches hors prod (hors têtes hotfix) : 106 · ABSENTES de FILE.md : 0 · têtes PÉRIMÉES : 3 · lignes EN PROD fausses : 0 · neuves (< 30 min, pas encore un écart) : 1
+
+  PÉRIMÉE   m8/nuit-css-d-ckl-wer-1121 — tête actuelle 9551629c70 jamais citée ; la ligne de FILE.md cite : @55315784a7 
+  PÉRIMÉE   m8/nuit-ks-chat-zuruecknehmen-1121 — tête actuelle 43fd773060 jamais citée ; la ligne de FILE.md cite : @ece58e326d 
+  PÉRIMÉE   m8/nuit-sakra-anwesen-mesure-1121 — tête actuelle ba967cd769 jamais citée ; la ligne de FILE.md cite : 
+
+  NEUVE     m8/nuit-css-d-lohn-monat-survol-1121 @a91c332ce5 (poussée il y a 25 min : M6 a 30 min pour l'inscrire)
+VERDICT : PLAN À REPRENDRE — 0 absente(s), 3 périmée(s), 0 faux « EN PROD »
