@@ -29,5 +29,5 @@ Lots rendus (base 3858760959, aucun rebase) — relève 1 : dispofaden-glocke ad
 | module | circuit | état |
 |---|---|---|
 | dispoteam (Postfach › Aktionen) | n°105 · « Schulung zuweisen » → Mitarbeiter | défaut → lot `m8/nuit-schulung-zuweisung-glocke-1121` @d872e1de3c, clé `schulung:zuweisung_glocke_1121` AUS ; rendu 05:39Z |
-| ln (LN-Management → Koordination) | n°180 · entrée « LN abgelehnt » après l'acceptation | en cours |
+| ln (LN-Management → Koordination) | n°180 · entrée « LN abgelehnt » après l acceptation | défaut → lot `m8/nuit-ln-abgelehnt-schliesst-1121`, clé `ln:abgelehnt_schliesst_1121` AUS ; limite e18_01 (mesure demandée) |
 | statistik (Befund → porteur) | n°183 · cible de la cloche du Befund | défaut → lot `m8/nuit-befund-glocke-ziel-1121` @9c5f3a871e, sans clé (champ ziel seul) |
