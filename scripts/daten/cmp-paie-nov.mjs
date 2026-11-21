@@ -103,16 +103,36 @@ export function rechneSha({ sha = null, wurzel = null, repo = REPO_STD, keys, ka
     writeFileSync(ein, JSON.stringify({ keys, karte, monat, abzuege, karteAus }));
     const r = spawnSync(process.execPath, [join(ICI, "cmp-paie-nov-lauf.mjs"), root, ein], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], env: { ...process.env, TZ: "Europe/Berlin" }, maxBuffer: 64 * 1024 * 1024 });
     const zeile = String(r.stdout || "").split("\n").reverse().find((l) => l.startsWith("@@CMP-PAIE@@"));
-    if (!zeile) throw new Error("le calcul n'a rien rendu (sha " + String(sha || "arbre").slice(0, 10) + ")");
+    const laufFehler = (klasse) => Object.assign(new Error("calcul en erreur"), { klasse });   // la classe du processus de calcul, jamais son message
+    if (!zeile) throw laufFehler("KeinErgebnis");
     const agg = JSON.parse(zeile.slice("@@CMP-PAIE@@".length));
-    if (agg.fehler) throw new Error("calcul en erreur (sha " + String(sha || "arbre").slice(0, 10) + ") : " + agg.fehler);
-    if (abzuege) for (const w of ["an", "aus"]) if (!agg.abzuege || !agg.abzuege[w] || agg.abzuege[w].fehler) throw new Error("Abzüge en erreur (sha " + String(sha || "arbre").slice(0, 10) + ", " + w + ") : " + ((agg.abzuege && agg.abzuege[w] && agg.abzuege[w].fehler) || "rien rendu"));
+    if (agg.fehler) throw laufFehler(agg.klasse);
+    if (abzuege) for (const w of ["an", "aus"]) if (!agg.abzuege || !agg.abzuege[w] || agg.abzuege[w].fehler) throw laufFehler((agg.abzuege && agg.abzuege[w] && agg.abzuege[w].klasse) || "KeinErgebnis");
     return agg;
   } finally {
     if (wt) { try { execFileSync("git", ["-C", repo, "worktree", "remove", "--force", wt], { stdio: "ignore" }); } catch { /* déjà parti */ } }
     rmSync(tmp, { recursive: true, force: true });
   }
 }
+
+/** F3 (13:25Z) — UNE ERREUR SANS DONNÉE. Le message d'une erreur (JSON, calcul, porte SQL) peut citer une valeur, un nom ou
+ *  un montant : il ne sort JAMAIS. Ce qui sort : l'étape, le nom de classe, un code fixe. Le message complet reste en
+ *  mémoire (`cause`), n'est écrit nulle part. */
+export const ETAPPEN = { lecture: "CMP-E1", "calcul avant": "CMP-E2", "calcul après": "CMP-E3", comparaison: "CMP-E4", autre: "CMP-E9" };
+const klasseVon = (e) => { const n = (e && e.klasse) || (e && e.constructor && e.constructor.name) || (e && e.name) || typeof e; return /^[A-Za-z][A-Za-z0-9_]{0,40}$/.test(String(n)) ? String(n) : "Error"; };
+export class CmpFehler extends Error {
+  constructor(etappe, ursache) {
+    const e = ETAPPEN[etappe] ? etappe : "autre";
+    super(`étape ${e} · ${klasseVon(ursache)} · code ${ETAPPEN[e]}`, { cause: ursache });
+    this.name = "CmpFehler"; this.etappe = e; this.klasse = klasseVon(ursache); this.code = ETAPPEN[e];
+  }
+}
+/** La seule ligne d'erreur que l'outil imprime. */
+export function fehlerZeile(e) {
+  const f = e instanceof CmpFehler ? e : new CmpFehler("autre", e);
+  return `VERDICT : NON / ERREUR — étape ${f.etappe} · ${f.klasse} · code ${f.code}`;
+}
+const etappe = async (name, fn) => { try { return await fn(); } catch (e) { throw e instanceof CmpFehler ? e : new CmpFehler(name, e); } };
 
 /** Le verdict de deux agrégats : IDENTIQUE si lignes, sommes et md5 sont égaux ; sinon DIFFÉRENT et les écarts. */
 export function vergleich(a, b) {
@@ -149,14 +169,13 @@ export function bericht({ avant, apres, a, b, v, monde, monat, karteQuelle }) {
 
 /** Le tout, pour le banc comme pour la ligne de commande. */
 export async function cmpPaie({ avant, apres, monde = "staging", monat = "2026-11", karte = null, an = [], aus = [], lire = null, pgliteDir = null, db = null, repo = REPO_STD, wurzelAvant = null, wurzelApres = null, abzuege = false }) {
-  const leser = lire || await leserFuer(monde, { pgliteDir, db });
-  const st = await staateLesen(leser);
+  const st = await etappe("lecture", async () => staateLesen(lire || await leserFuer(monde, { pgliteDir, db })));
   const basis = karte || st.karte;
   const k = karteVariante(basis, { an, aus });
   const karteAus = karteVariante(basis, { aus: [...an, ...aus] });   // AUS : les clés à l'essai retirées
-  const a = rechneSha({ sha: avant, wurzel: wurzelAvant, repo, keys: st.keys, karte: k, monat, abzuege, karteAus });
-  const b = rechneSha({ sha: apres, wurzel: wurzelApres, repo, keys: st.keys, karte: k, monat, abzuege, karteAus });
-  const v = vergleich(a, b);
+  const a = await etappe("calcul avant", () => rechneSha({ sha: avant, wurzel: wurzelAvant, repo, keys: st.keys, karte: k, monat, abzuege, karteAus }));
+  const b = await etappe("calcul après", () => rechneSha({ sha: apres, wurzel: wurzelApres, repo, keys: st.keys, karte: k, monat, abzuege, karteAus }));
+  const v = await etappe("comparaison", () => vergleich(a, b));
   return { a, b, v, text: bericht({ avant, apres, a, b, v, monde, monat, karteQuelle: (karte ? "fichier" : "lue dans le monde") + (an.length || aus.length ? ` (+an ${an.length}, -aus ${aus.length})` : "") }) };
 }
 
@@ -164,7 +183,8 @@ export async function cmpPaie({ avant, apres, monde = "staging", monat = "2026-1
 export const USAGE = `usage : node scripts/daten/cmp-paie-nov.mjs <sha-avant> <sha-après> [--monde production|staging|pglite] [--monat 2026-11]
         [--carte f.tsv] [--carte-an k,k] [--carte-aus k,k] [--abzuege] [--pglite-dir d] [--help]
   Lecture seule (SELECT), agrégats seuls (aucun nom, aucun maId, aucune ligne individuelle).
-  Sortie : 0 IDENTIQUE · 1 DIFFÉRENT · 2 usage · 3 NON / ERREUR (jamais lu comme IDENTIQUE).
+  Sortie : 0 IDENTIQUE · 1 DIFFÉRENT · 2 usage · 3 NON / ERREUR (jamais lu comme IDENTIQUE) : « étape · classe · code CMP-E1…E9 »,
+  jamais le message d'erreur (E1 lecture, E2 calcul avant, E3 calcul après, E4 comparaison, E9 autre).
   --abzuege : Abzüge par sorte (Vorschuss, Kraftstoff, Fuhrpark), nombre et somme, carte AN contre AUS (clés de --carte-an).
   CONDITIONS DE M3 (f42p) POUR LE LANCEMENT :
    1. les sorties vont sur le BUS, jamais dans le dépôt ;
@@ -191,7 +211,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.log(r.text);
     process.exit(r.v.verdict === "IDENTIQUE" ? 0 : 1);
   } catch (e) {
-    console.log("VERDICT : NON / ERREUR — " + String((e && e.message) || e).replace(/[^\x20-\x7e\u00c0-\u017f€·—]/g, "?").slice(0, 200));
+    console.log(fehlerZeile(e));   // F3 : étape, classe, code — jamais le message
     process.exit(3);
   }
 }

@@ -18,6 +18,8 @@ for (const m of ["log", "info", "warn", "error", "debug"]) console[m] = () => {}
 const imp = (p) => import(pathToFileURL(join(racine, p)).href);
 const md5 = (s) => createHash("md5").update(s).digest("hex");
 const C = (x) => Math.round((+x || 0) * 100);   // au centime, en entier
+/** Le NOM DE CLASSE d'une erreur, réduit à un identifiant (jamais son message). */
+const klasse = (e) => { const n = (e && e.constructor && e.constructor.name) || (e && e.name) || typeof e; return /^[A-Za-z][A-Za-z0-9_]{0,40}$/.test(n) ? n : "Error"; };
 
 /** Condition 2 de M3 (f42p) — LES ABZÜGE DU MOIS, par sorte (Vorschuss, Kraftstoff, Fuhrpark), sous une carte : la porte du
  *  Lohn-Monat de CE sha (lohn/logic.js#abzuegeJeMitarbeiter, ses trois sources ; Fuhrpark seulement si la clé du sha
@@ -43,7 +45,7 @@ async function abzugAgg(k) {
       je[sorte].n++; je[sorte].centimes += C(p.betrag);
     }
     return je;
-  } catch (e) { return { fehler: String((e && e.message) || e).replace(/[^\x20-\x7e]/g, "?").slice(0, 160) }; }
+  } catch (e) { return { fehler: true, klasse: klasse(e) }; }   // F3 : jamais le message (il peut citer une valeur, un nom, un montant)
 }
 
 try {
@@ -67,6 +69,6 @@ try {
   process.stdout.write("\n@@CMP-PAIE@@" + JSON.stringify(agg) + "\n");
   process.exit(0);
 } catch (e) {
-  process.stdout.write("\n@@CMP-PAIE@@" + JSON.stringify({ fehler: String((e && e.message) || e).replace(/[^\x20-\x7e]/g, "?").slice(0, 160) }) + "\n");
+  process.stdout.write("\n@@CMP-PAIE@@" + JSON.stringify({ fehler: true, klasse: klasse(e) }) + "\n");   // F3 : la classe seule, jamais le message
   process.exit(3);
 }

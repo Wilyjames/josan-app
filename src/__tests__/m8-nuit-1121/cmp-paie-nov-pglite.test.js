@@ -9,7 +9,9 @@
 //   ④ la garde lecture seule refuse toute requête qui écrit ; la carte TSV et sa variante AN/AUS ;
 //   ⑤ --abzuege (condition 2 de M3) : Abzüge par sorte, AN contre AUS (Fuhrpark derrière fuhrpark:bussgeld_abzug) ;
 //   ⑥ une erreur (condition 3) : la fonction rejette, la ligne de commande sort 3 « NON / ERREUR », jamais IDENTIQUE ;
-//      --help porte les conditions 1 et 4.
+//      --help porte les conditions 1 et 4 ;
+//   ⑦ (F3 13:25Z) une erreur dont le message porte « Max Mustermann 1234,56 » — à la lecture ET dans le calcul d'un sha —
+//      sort « étape · classe · code », sans le nom ni le montant.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -18,7 +20,7 @@ import { mkdtempSync, rmSync, readFileSync, writeFileSync, symlinkSync } from "n
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { baseAufbauen, setzen } from "../w4/_ma-schreiben.js";
-import { cmpPaie, nurLesen, karteAusTsv, karteVariante, staateLesen, argumente, vergleich } from "../../../scripts/daten/cmp-paie-nov.mjs";
+import { cmpPaie, nurLesen, karteAusTsv, karteVariante, staateLesen, argumente, vergleich, fehlerZeile, CmpFehler } from "../../../scripts/daten/cmp-paie-nov.mjs";
 
 const REPO = resolve(__dirname, "../../..");
 const BASIS = "726322de76";
@@ -57,7 +59,7 @@ function welt() {
   return K;
 }
 
-let db, klon, injiziert;
+let db, klon, injiziert, wirft;
 beforeAll(async () => {
   db = await baseAufbauen();
   for (const [k, v] of Object.entries(welt())) await setzen(db, k, v);
@@ -73,6 +75,12 @@ beforeAll(async () => {
   writeFileSync(f, s.replace(alt, `z[f + "Neu"] = (n ? n[f] || 0 : 0) + (f === "brutto" && n ? 0.01 : 0);`));
   execFileSync("git", ["-C", klon, "-c", "user.name=banc", "-c", "user.email=banc@banc", "commit", "-q", "-am", "banc : écart injecté"]);
   injiziert = execFileSync("git", ["-C", klon, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  // un second commit local : le calcul lève une erreur dont le message porte un nom et un montant
+  const s2 = readFileSync(f, "utf8"); const kopf = "export function lnAbgleichVergleich({";
+  expect(s2.includes(kopf)).toBe(true);
+  writeFileSync(f, s2.replace(/export function lnAbgleichVergleich\(\{[^\n]*\n/, (z) => z + '  throw new Error("Max Mustermann 1234,56");\n'));
+  execFileSync("git", ["-C", klon, "-c", "user.name=banc", "-c", "user.email=banc@banc", "commit", "-q", "-am", "banc : erreur bavarde"]);
+  wirft = execFileSync("git", ["-C", klon, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   symlinkSync(join(REPO, "node_modules"), join(klon, "node_modules"));
 }, 600000);
 afterAll(async () => { if (klon) rmSync(klon, { recursive: true, force: true }); if (db) await db.close(); });
@@ -131,7 +139,7 @@ describe("cmp-paie-nov — l'outil de comparaison de paie, lecture seule", () =>
     try {
       const p = spawnSync(process.execPath, [join(REPO, "scripts/daten/cmp-paie-nov.mjs"), BASIS, BASIS, "--monde", "pglite", "--pglite-dir", vide], { encoding: "utf8" });
       expect(p.status).toBe(3);
-      expect(p.stdout).toMatch(/VERDICT : NON \/ ERREUR/);
+      expect(p.stdout).toMatch(/VERDICT : NON \/ ERREUR — étape lecture · \w+ · code CMP-E1/);
       expect(p.stdout).not.toMatch(/IDENTIQUE/);
     } finally { rmSync(vide, { recursive: true, force: true }); }
     const h = spawnSync(process.execPath, [join(REPO, "scripts/daten/cmp-paie-nov.mjs"), "--help"], { encoding: "utf8" });
@@ -140,5 +148,24 @@ describe("cmp-paie-nov — l'outil de comparaison de paie, lecture seule", () =>
     expect(h.stdout).toMatch(/4\. le 1er lancement se fait sur STAGING, même sha deux fois/);
     expect(h.stdout).toMatch(/3 NON \/ ERREUR/);
     expect(argumente(["a", "--abzuege", "b", "--monde", "staging"])).toMatchObject({ pos: ["a", "b"], "--monde": "staging" });
+  }, 600000);
+  it("⑦ une erreur bavarde (« Max Mustermann 1234,56 ») : la sortie ne porte ni le nom ni le montant", async () => {
+    const BAVARD = ["Max", "Mustermann", "1234,56", "1234"];
+    const pruefe = (e, etappe, code) => {
+      expect(e).toBeInstanceOf(CmpFehler);
+      expect(e.etappe).toBe(etappe); expect(e.code).toBe(code);
+      const zeile = fehlerZeile(e);
+      expect(zeile).toMatch(new RegExp(`^VERDICT : NON / ERREUR — étape ${etappe} · \\w+ · code ${code}$`));
+      for (const b of BAVARD) { expect(zeile.includes(b), b).toBe(false); expect(e.message.includes(b), b).toBe(false); }
+    };
+    // à la lecture
+    let e1 = null;
+    try { await cmpPaie({ avant: BASIS, apres: BASIS, lire: async () => { throw new Error("Max Mustermann 1234,56"); }, repo: REPO }); } catch (e) { e1 = e; }
+    pruefe(e1, "lecture", "CMP-E1");
+    // dans le calcul du sha « après » (le message ne quitte pas le processus de calcul)
+    let e2 = null;
+    try { await cmpPaie({ avant: BASIS, apres: wirft, monde: "pglite", db, repo: klon }); } catch (e) { e2 = e; }
+    pruefe(e2, "calcul après", "CMP-E3");
+    expect(e2.klasse).toBe("Error");
   }, 600000);
 });
