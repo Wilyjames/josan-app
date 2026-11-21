@@ -1,12 +1,12 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 13:04 (Berlin). 377 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 13:04 (Berlin). 378 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 118 |
-| Décidé · lot à faire | 31 |
-| Rendu · prochain train | 46 |
+| Décidé · lot à faire | 30 |
+| Rendu · prochain train | 47 |
 | Trains en tests (HN6+7 · pile des seuls) | 9 |
 | Train styles.js | 2 |
 | Train des bancs | 8 |
@@ -16,7 +16,7 @@ Mis à jour : 21/11 13:04 (Berlin). 377 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 114 |
+| Fermé · retiré · info | 115 |
 
 ## En prod (118)
 
@@ -141,7 +141,7 @@ Mis à jour : 21/11 13:04 (Berlin). 377 sujets. Page : https://claude.ai/artifac
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (31)
+## Décidé · lot à faire (30)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -167,7 +167,6 @@ Mis à jour : 21/11 13:04 (Berlin). 377 sujets. Page : https://claude.ai/artifac
 | 231 | [lot] « Ganze Woche bestätigen » gardée : cloche vers la Disposition jamais émise (bestaetigung/repository.js l.400, une ligne comme le n°96) (v1ev, ukqc, y7x7) | à coder F3 | DOUBLON du n°278 (même clé bestaetigung:gehalten_woche_glocke_1121, même ligne repository.js:401) — fondu dans n°278 m8/nuit-gehalten-woche-glocke-1121 @a644c0640b (ASM v5jg 11:10Z) |
 | 232 | [lot] bettGlocke.js l.24 : un imHintergrund par retrait — les jumeaux « Bett doppelt » restent posés (o5la, 3a06) | à coder F3 | → projektierung m8/nuit-bett-glocke-jumeaux-1121 (clé AUS), rendu 12:45Z |
 | 241 | [constat] n°194 qm-freigabe : limite « un retrait double un envoi lent » à vérifier (remède 60 s posé pour fg et n°91 seulement) (xi7s C) | — | CONSTAT suite-D : NON MESURABLE tel quel (aucun remède 60 s côté QM ; données sans effet) ; VIVANT UI : freigabeGeste sans verrou → LOT useRef « en cours » PhaseCSchirme.jsx + banc, clé AUS ui:qm_freigabe_sperre → F3 |
-| 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | CLOS SANS LOT : NON M3 (rg48 12:08Z) — les 4 phrases s'affichent au Mitarbeiter, l'app MA tutoie (29 du / 0 Sie en prod) → restent en « du » comme livrées dans n°97+98 ; branche 787766da52 non posée |
 | 266 | [lot] ks-anfrage-revision-glocke : « Deine Kraftstoff-Anfrage wird erneut geprüft » re-sonne à la 2e réouverture au même motif (seit), repository.js 1+/1−, sans clé | m8/nuit-ks-anfrage-revision-glocke-1121 @949bb213a3 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
 | 267 | [lot] ks-anfrage-glocke-weg : nuit 21.11 · Kraftstoff : la demande tranchée (annehmen / ablehnen) quitte la cloche « Neue Kraftstoff-Anfrage » du Manager — derrière le Schal | m8/nuit-ks-anfrage-glocke-weg-1121 @28cd6d2e07 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
 | 269 | [lot] dc-protokoll-widerrufen : un Übergabe-Protokoll révoqué porte « · widerrufen » dans son nom (texte seul) | m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
@@ -177,7 +176,7 @@ Mis à jour : 21/11 13:04 (Berlin). 377 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (46)
+## Rendu · prochain train (47)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -222,6 +221,7 @@ Mis à jour : 21/11 13:04 (Berlin). 377 sujets. Page : https://claude.ai/artifac
 | 238 | [constat] lohn/fuhrparkAbzug.js l.37-38 attend encore ses cloches (dx1p) | — | RENDU F3 : m8/nuit-fuhrpark-abzug-melde-1121 @7fbbb27314 → revue CTRL, train ; RENDU 7fbbb27314 ; OUI M3 PAIE de POSE (rg48) clé lohn:fuhrpark_abzug_glocke_1121 AUS ; allumage G3 → à empiler |
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | REJOUÉ F3 4kls : 4/12 → 12/12 ; relecture M3 ; revue CTRL ; train |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
+| 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | RENDU F3 : m8/nuit-sie-texte-n98-1121 @787766da52 → revue CTRL, train |
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | VERDICT POSE CTRL CONFORME 910f842c21 (otu4 11:53Z) ; STAGING POSÉ 11:57:42Z (EXIT 0) → sert index-BsUQu3s-.js ≠ build CTRL pqi4xmG5 → PROD EN ATTENTE de l'explication CTRL (porte témoin jusqu'à 12:27Z) ; puis prod, +5, cmp bundle, cmp paie M3, controle-prod F3 |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
@@ -336,7 +336,7 @@ Mis à jour : 21/11 13:04 (Berlin). 377 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (114)
+## Fermé · retiré · info (115)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -454,3 +454,4 @@ Mis à jour : 21/11 13:04 (Berlin). 377 sujets. Page : https://claude.ai/artifac
 | 375 | [info] branche du n°261 | m8/nuit-css-d-druck-kopf-1121 @491e937a1d | voir n°261 |
 | 376 | [info] branche du n°261 | m8/nuit-css-d-druck-tabellen-1121 @9106b0252e | voir n°261 |
 | 377 | [info] branche du n°150 | m8/nuit-tabbadges-maid-1121 @f2fa453f61 | voir n°150 |
+| 378 | [info] branche du n°256 | m8/nuit-sie-texte-n98-1121 @787766da52 | voir n°256 |

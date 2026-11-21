@@ -297,7 +297,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 253 | [question] clés AUS par règle à passer en exception signée : josan.vorwarnen, ui:responsive_gesamt(+fein), schreib_zeile.eventlog, smart.kein_modell, zeit:zf_mineurs, ArbZG, urlaub_kuerzung, ist_schritte, auth:ma_sitzung_id, ma:homonym_kein_namensrueckfall (hwk4) | — | clés | SIGNÉ M3 (DECISIONS-36 C) + M6 : exceptions signées, clés AUS par règle ; FERMÉ, à revoir ce soir avec le propriétaire |
 | 254 | [question] auteur « Claude » sur le commit 2fa30c8c64 (N2, en prod) : signalé, non réécrit (n6o5, n4b7) | — | — | FERMÉ : pas de réécriture (règle : pas de force-push) ; les commits suivants sont signés M6/M8 |
 | 255 | [question] CTRL : 20 clés comptées par l'outil contre 21 dans N2, laquelle manque ? (d2pe) | — | clés | RÉSOLU (s2ki) : c'est 20, le 21 était une erreur de compte CTRL ; aucune clé ne manque |
-| 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | texte | CLOS SANS LOT : NON M3 (rg48 12:08Z) — les 4 phrases s'affichent au Mitarbeiter, l'app MA tutoie (29 du / 0 Sie en prod) → restent en « du » comme livrées dans n°97+98 ; branche 787766da52 non posée |
+| 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | texte | RENDU F3 : m8/nuit-sie-texte-n98-1121 @787766da52 → revue CTRL, train |
 | 257 | [question] F3 a demandé au propriétaire si ses agents peuvent écrire au staging (xsiq, 4y83) | — | — | FERMÉ (règle 3→A : écriture staging sur comptes de test) ; F3 n'a pas de compte de test → M6 fait les R9 qui écrivent |
 | 258 | [mesure] schaden-md5 (prod et staging, lecture seule) avant la pose n°5/n°178 (7cm0) | — | DB lecture | FAIT 11:27:18Z (lecture seule) : prod = staging = corps de 20261113432330 (melden c99468b8…, genutzt 2bd1e995…), comme attendu → ordre : migration n°5 PUIS n°178 ; n258/MESURE-1127Z.txt ; F3 a monté n°5 → 178 → 179 sur B4 régénérée (31fc42679c) |
 | 259 | [mesure] e18_01 (prod et staging) : dit si le n°180 a un effet (56v3, c4aq) | — | DB lecture | FAIT (F3 0hhf) : e18 et e18_01 scharf=true en prod et staging |
@@ -419,3 +419,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 375 | [info] branche du n°261 | m8/nuit-css-d-druck-kopf-1121 @491e937a1d | — | voir n°261 |
 | 376 | [info] branche du n°261 | m8/nuit-css-d-druck-tabellen-1121 @9106b0252e | — | voir n°261 |
 | 377 | [info] branche du n°150 | m8/nuit-tabbadges-maid-1121 @f2fa453f61 | — | voir n°150 |
+| 378 | [info] branche du n°256 | m8/nuit-sie-texte-n98-1121 @787766da52 | — | voir n°256 |
