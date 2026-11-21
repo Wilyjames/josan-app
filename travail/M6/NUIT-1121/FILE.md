@@ -87,7 +87,7 @@
 | 82 | team-pastille | m8/nuit-team-pastille-1121 @4d241224b2 (zjb0) | clé team:pastille_vollstaendig_1121 AUS | train N2 ; revue CTRL |
 | 83 | css-d-uk-csv | m8/nuit-css-d-uk-csv-1121 @f5162b1fba (zjb0) | CSS, sans clé | train N2 ou styles.js selon fichier |
 | 84 | fg-glocke-wieder | m8/nuit-fg-glocke-wieder-1121 @60de6ea1c8 (arbre c50b29513ddb, t318) | fahrgemeinschaft/repository.js 4+/4− ; sans clé (cloche qui re-sonne) | rouge 7 → vert 24/24 ; train N2 |
-| 85 | fahrgemeinschaft : 4 gestes attendent leur cloche (await melde) (t318 constat) | à F3 : mesure porte muette d abord | un geste n attend pas sa cloche → sans clé (comme n°75) | empiler sur n°84 |
+| 85 | fahrgemeinschaft : gestes figés derrière une cloche muette — MESURÉ (banc rouge @b0e178bcff, uqze) | DÉCIDÉ : variante B (file ordonnée en tâche de fond, borne 4 s), empilée sur n°84 | sans clé (un geste n attend pas sa cloche) ; 24 tests/11 fichiers adaptés d une ligne, chacun nommé | train N3 |
 | 86 | anschlag-glocken | m8/nuit-anschlag-glocken-1121 @e438785234 (arbre 23917a5ea824, ofwp) | anschlaege/hooks.js 3+/3− ; sans clé (cloche qui re-sonne) | rouge → vert 15/15 ; train N2 |
 | 87 | anschlaege : useAnschlaege attend ses cloches (ofwp constat 1) | OUI : lot void empilé sur n°86, sans clé, preuve par porte muette sur fonction extraite | — | N2 après n°86 |
 | 88 | KV seul : sendeAlle garde gelesen sur une entrée remplacée (ofwp constat 2) | noté, hors prod | — | rien |
