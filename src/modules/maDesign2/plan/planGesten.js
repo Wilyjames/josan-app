@@ -132,12 +132,12 @@ export async function lnEntfernen({ e, d, dd, key, rec, lnState, setLnState, nam
     gefahr: true, wort: tt("LÖSCHEN"), okLabel: tt("Ja, löschen") })) return;
   const mk = dd ? monthKey(dd) : null;
   const zu = mk && await abschlussRepository.istGeschlossen(mk).catch(() => false);
-  try { if (rec.fileId && !bleibt.length) await dateiEntfernen(rec.fileId); }
-  catch (err) { return toast(tt(schreibFehlerText(err)), "err"); }
+  let danach = false; try { danach = schalterAn("ln:entfernen_reihenfolge_1121") === true; } catch { /* carte illisible → AUS */ }   // nuit 1121 (n°74) : « an » → le fichier ne part qu'APRÈS la ligne acceptée ; AUS = l'ordre d'avant
+  if (!danach) { try { if (rec.fileId && !bleibt.length) await dateiEntfernen(rec.fileId); } catch (err) { return toast(tt(schreibFehlerText(err)), "err"); } }
   entfernenAnkuendigen("state:ln", [...mitgehen, key]);
   const r = await rueckmeldung(setLnState((p) => { const nn = { ...(p || {}) }; mitgehen.forEach((k) => { delete nn[k]; }); delete nn[key]; return nn; }), "state:ln"); let streng = false; try { streng = schalterAn("ln:gesten_ehrlich_1121") === true; } catch { /* carte illisible → AUS */ } if (!r.ok && streng) return;   // W1-f : refusé → pas de « LN entfernt » (sans clé) ; la ligne de Verlauf ne se tait que sous la clé (AUS = comme avant)
   if (zu) logEreignis({ domaene: "ln", aktion: "ln_entfernt", akteur: name, ref: key, vorher: rec.st || null, nachher: null,
-    details: { key, nachAbschluss: mk, vermerk: lnNachAbschlussText(mk) } });
+    details: { key, nachAbschluss: mk, vermerk: lnNachAbschlussText(mk) } }); if (danach && r.ok && !r.wartet && rec.fileId && !bleibt.length) { try { await dateiEntfernen(rec.fileId); } catch { /* n°74 : la ligne est partie, le fichier reste — fichier orphelin plutôt que ligne orpheline */ } }
   if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : zu ? `${tt("LN entfernt")} · ${tt(lnNachAbschlussText(mk))}` : tt("LN entfernt"));
 }
 
