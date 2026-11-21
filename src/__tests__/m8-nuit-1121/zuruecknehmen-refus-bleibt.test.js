@@ -51,6 +51,8 @@ function woche() {
 const ruhe = async () => { for (let i = 0; i < 30; i++) await Promise.resolve(); await new Promise((r) => { setTimeout(r, 40); }); };
 const glocken = async () => (await _kvBackend.list({ art: "ma", id: "M1" })).filter((n) => n.typ === "schicht_zuweisung" && !n.gelesen_am);
 const deckt = (n, tag) => { const z = n.ziel || {}; return Array.isArray(z.schichten) && z.schichten.length ? z.schichten.some((x) => Number(x.tag) === tag) : Number(z.tag) === tag; };
+/** La cloche repart en tâche de fond : on l'attend (borne 2 s), puis on lit. */
+const glockenNach = async () => { for (let i = 0; i < 40; i++) { const g = await glocken(); if (g.some((n) => deckt(n, 2))) { await ruhe(); return glocken(); } await new Promise((r) => { setTimeout(r, 50); }); } return glocken(); };
 const eintrag = () => (MEM["state:conf2"] || {})[wKey(TAG, NAME)] || null;
 const antwort = async (schichtKey, status, grund, d, tag) => { setVerlaufAkteur(MA);
   await bestaetigungRepository.antwort({ tag: TAG, name: NAME, maId: "M1", schichtKey, status, grund, snap: snap(d), quelle: "app",
@@ -95,7 +97,7 @@ describe("NUIT 21.11 · n°181 — Bestätigung zurücknehmen : la confirmation 
     _readFromFuerBank({ [KLE]: "an" });
     await decor();
     await reprendre();
-    const g = await glocken();
+    const g = await glockenNach();
     expect(g.some((n) => deckt(n, 2)), "mercredi est de nouveau « offen » : sa cloche revient").toBe(true);
     expect(g.some((n) => deckt(n, 3)), "jeudi reste refusé : aucune cloche").toBe(false);
   });

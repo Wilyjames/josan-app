@@ -41,7 +41,7 @@ import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden } from "./gehalteneGlocke.js"; import { ohneNetzMerken, ohneNetzVorher, ohneNetzGehaltenMerken, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { nurAblehnungenBehalten } from "./zuruecknehmenRefus.js";   // n°181 (M8 nuit 21.11) : sous clé AUS, la reprise garde les refus
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
 import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
 
@@ -444,11 +444,11 @@ const _bestaetigungRepositoryRoh = {
     // `toggleConf`), et la porte le refuse sans lui.
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const neu = { ...conf2 };
-    delete neu[k];
+    const behalten = nurAblehnungenBehalten(conf2[k]); if (behalten) neu[k] = behalten; else delete neu[k];   // n°181 : clé AN → les refus restent (zuruecknehmenRefus.js) ; AUS : l'entrée part entière, comme hier
     await sSet(CONF2_KEY, neu);
     // Annulation tracée (Bloc 2) — l'acteur/rôle Dispo viennent de la session.
     await spure({ aktion: "bestaetigung_zurueckgenommen", vorher: "bestaetigt",
-      nachher: "offen", grund: clean(grund), ref: { tag, name } });   void import("./zurueckGlocke.js").then((m) => m.bitteBestaetigenWiederSetzen({ tag, name, schichtKeys: m.wiederOffenNachWoche(conf2[k]) })).catch(() => {});   // M8 nuit 21.11 (n°63) : la semaine redevient « offen », la cloche « bitte bestätigen » revient — en tâche de fond
+      nachher: "offen", grund: clean(grund), ref: { tag, name } });   void import("./zurueckGlocke.js").then((m) => m.bitteBestaetigenWiederSetzen({ tag, name, schichtKeys: m.wiederOffenNachWoche(conf2[k]).filter((sk) => !(behalten && behalten.schichten[sk])) })).catch(() => {});   // M8 nuit 21.11 (n°63) : la semaine redevient « offen », la cloche « bitte bestätigen » revient — en tâche de fond
   },
 
   // ============================================================
