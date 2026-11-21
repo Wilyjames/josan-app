@@ -1,0 +1,87 @@
+n	risque	branche@tete	fonctions	paie
+1	paie / Bestätigung	m1/ba-05-material-1111@371e5ebea4	35	oui
+2	paie / Bestätigung	m1/ba-04-chantier-1111@0e9e7fe4dd	21	oui
+3	paie / Bestätigung	a/u-app3-c-1111@3fe94aee66	15	oui
+4	paie / Bestätigung	m2/fautes-app-nw-1112@f8b8e63c4b	8	oui
+5	paie / Bestätigung	m2/fix-verw-2-1111@bfbfabd15b	7	oui
+6	paie / Bestätigung	m1/ba-13-t05-1112@edf999fc08	6	oui
+7	paie / Bestätigung	m1/ba-22-d5-39-1113@a25007278a	5	oui
+8	paie / Bestätigung	a/u-app1-f-1111@806a725da7	4	oui
+9	paie / Bestätigung	a/u-app3-e-1111@8e6e0f5c5e	4	oui
+10	paie / Bestätigung	coord/lohn-mineurs@14af4c53ce	4	oui
+11	paie / Bestätigung	m1/lohn-algo-okt-1111@d549498862	4	oui
+12	paie / Bestätigung	m2/zero-pr-dispo-l-04-1111@fb45682837	4	oui
+13	paie / Bestätigung	m2/audit-parcours-1111@76f59c4e63	3	oui
+14	paie / Bestätigung	m2/zero-pr-tl-c-04-1111@9e0a2100ac	3	oui
+15	paie / Bestätigung	a/l-audit-lohn-2-1111@22c04da55e	2	oui
+16	paie / Bestätigung	a/l-audit-lohn-3-1111@1128782475	2	oui
+17	paie / Bestätigung	a/u-app1-ba07-f9-1111@3634b62af1	2	oui
+18	paie / Bestätigung	a/hotfix-ecrans-bureau-1111@d478431b3a	1	oui
+19	paie / Bestätigung	a/l-audit-lohn-1111@bdba06a317	1	oui
+20	paie / Bestätigung	a/w1-verlauf-lib-1112@3600fbe41b	1	oui
+21	paie / Bestätigung	audit/vorschlag-d16-zuschlag-basis@8811bcbee9	1	oui
+22	paie / Bestätigung	coord/lohn-ouverts@cfc21c8bb1	1	oui
+23	paie / Bestätigung	coord/paie-reelle@473e11bdc6	1	oui
+24	paie / Bestätigung	coord/preuves-paie-reelle-a@e8230dbc22	1	oui
+25	paie / Bestätigung	coord/stat-mineurs@fabec25743	1	oui
+26	paie / Bestätigung	coord/zf01-suite@de80c9e587	1	oui
+27	paie / Bestätigung	feat/lohn-einstellungen-panel@ebf2bd5bd9	1	oui
+28	paie / Bestätigung	feat/qcm-los-a1@3074351c06	1	oui
+29	paie / Bestätigung	feat/qcm-los-b2@ae41f1e894	1	oui
+30	paie / Bestätigung	feat/qcm-los-u1@b426bc02b4	1	oui
+31	paie / Bestätigung	fix/k1-urlaub-jahreswechsel@b621430c68	1	oui
+32	paie / Bestätigung	fix/luecken-dokumente@92ba0aa9e5	1	oui
+33	paie / Bestätigung	fix/r34-lohn-g1@057e346d68	1	oui
+34	paie / Bestätigung	fix/r3636-lohnkosten@77bbe3f0c2	1	oui
+35	paie / Bestätigung	hotfix-lohn-pruefen@61bf52041b	1	oui
+36	paie / Bestätigung	m1/a3-app-fix-1113@19d35428ca	1	oui
+37	paie / Bestätigung	m1/ba-07-gf-1111@54d60e0245	1	oui
+38	paie / Bestätigung	m2/t25-monat-zu-1112@38488fad31	1	oui
+39	paie / Bestätigung	m2/zero-p098-3-lohn-gruppe-1111@a3f63c7349	1	oui
+40	paie / Bestätigung	m3/wip-b5-kuerzung-1113@3e4916fc11	1	oui
+41	paie / Bestätigung	smart-pruefassistent@ca5d3d8467	1	oui
+42	paie / Bestätigung	smart-vorschau@effc95b3be	1	oui
+43	paie / Bestätigung	wip/k1-u3-prototyp@2286ee3582	1	oui
+44	paie / Bestätigung	m1/ba-05-suite-1111@b9d2a0f3b6	25	non
+45	paie / Bestätigung	m2/fix-plan-1111@93d48d7f6d	6	non
+46	paie / Bestätigung	m2/a2-plan-09-nacht-1113@a51c55cd1f	4	non
+47	paie / Bestätigung	a/mod-ma-profil-1111@4a3a76adb5	1	non
+48	paie / Bestätigung	coord/mae-posenote@b125795571	1	non
+49	paie / Bestätigung	hotfix-prod-bestaetigung-2@8bfc7b6d70	1	non
+50	paie / Bestätigung	hotfix-prod-bestaetigung-3@7a26c77e20	1	non
+51	paie / Bestätigung	hotfix-prod-bestaetigung-4@ba968e680c	1	non
+52	paie / Bestätigung	hotfix-prod-bestaetigung-5@1ba3621fac	1	non
+53	paie / Bestätigung	hotfix-prod-bestaetigung@ee6b41ebe3	1	non
+54	temps	a/l-audit-mix-1111@d2c7aba6e7	8	non
+55	temps	a/u-app3-d-1111@204b040fc4	8	non
+56	temps	m2/train33-candidat-1111@5bef8e723a	8	non
+57	temps	m1/ba-01-ma-1111@4847158c6a	4	non
+58	temps	m1/ba-05-a7w03r01-abandon-1111@a2b0d5f2fc	4	non
+59	temps	a/perf-plan-2-verlauf-1111@78bc3693bc	3	non
+60	temps	a/u-app3-archiv-1112@19d42293a9	3	non
+61	temps	m2/hotfix-ln-zeitraum-1111@6da4d2d25e	3	non
+62	temps	m2/koepfe-direkt-1112@01aaed3445	3	non
+63	temps	a/u-app1-1111@2d45e51239	2	non
+64	temps	a/u-app3-fzteam-1112@4568b863f0	2	non
+65	temps	m1/ba-14-t07-1112@ecbd0c08eb	2	non
+66	temps	m2/josan-ja7-rp-1112@88f6c955cc	2	non
+67	temps	m2/t14-union-archiv-1112@efc1a78605	2	non
+68	temps	m2/zero-ein-fix-stunden-1111@a000822ffa	2	non
+69	temps	claude/refonte-frontend-2026@57fdde804b	1	non
+70	temps	coord/dispo-saldo-wochenplan@561e628e7f	1	non
+71	temps	coord/essai-train-ma-5@07a1c713ac	1	non
+72	temps	coord/hotfix-schicht-mi5-t23@3f0a1c56bb	1	non
+73	temps	coord/hotfix-schicht-mi5-t25@07b308b885	1	non
+74	temps	coord/hotfix-schicht-mi5-t25b@b978a16a34	1	non
+75	temps	coord/hotfix-schicht-mi5@e4fd7ea276	1	non
+76	temps	coord/hotfix-schicht-x-mae@369a4ab3f6	1	non
+77	temps	cpu/plan-woche-schreiben-schneller@15945679ab	1	non
+78	temps	fix/cockpit-k10-kompass-name-lnf@5598a160c1	1	non
+79	temps	fix/cockpit-k10-kompass-name@1ff24099c1	1	non
+80	temps	fix/r31-css-responsive-gesamt@8e376e27a5	1	non
+81	temps	fix/w1b-ma-projektion@80fbf9a7f5	1	non
+82	temps	josan-band-chic@b28a616c8c	1	non
+83	temps	m2/fix-nach-versand-client-1111@6578e2aa0a	1	non
+84	temps	m2/zero-plan-woche-archiv-1112@a3d89a4320	1	non
+85	temps	mises-a-jour-374-379@b4b2c130ba	1	non
+86	temps	p4-korrektur-ln-leistungszeitraum@84cceb4a6f	1	non
