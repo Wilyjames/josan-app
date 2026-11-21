@@ -1,15 +1,15 @@
 # M8.lnw — circuits Disposition ↔ travailleurs (nuit 1121)
 
-Base lue : `5e218490a6`. Preuves par lecture du code et bancs locaux (la lecture SQL prod/staging a été refusée par le garde-fou, voir BLOQUE au bus).
+Base lue : `5e218490a6` (lot anfrage), puis `3858760959` (lots suivants). Preuves par lecture du code et bancs locaux (la lecture SQL prod/staging a été refusée par le garde-fou, voir BLOQUE au bus).
 
 ## Tableau
 
 | Module | Circuit | État |
 |---|---|---|
-| ln | Réclamation « 📨 LN anfordern » (Disposition → Sakra/équipe → dépôt → clôture) | **défaut → lot `m8/nuit-lnw-anfrage-1121`** |
+| ln | Réclamation « 📨 LN anfordern » (Disposition → Sakra/équipe → dépôt → clôture) | **défaut → lot `m8/nuit-lnw-anfrage-1121` @dcfd6412f6, sous la clé `ln:anfrage_ma_erfuellt_1121` (AUS)** ; « Erneut erinnern » sur une box servie → lot séparé à venir |
 | ln | Dépôt du Mitarbeiter (`SakraLnBereich` → `lnRepository.einreichen`) → cloche LN-Management | vérifié sain (double dépôt, pièce déjà acceptée, motif au retrait) ; 2 remarques d'écran → voir « écran LN du Mitarbeiter » |
-| ln | Écran LN du Mitarbeiter : dates ISO affichées, toast hors ligne | défaut d'écran → lot à venir |
-| ln | Prüfung : akzeptieren / ablehnen / zurücknehmen / entkoppeln (droits `ln`, mois clos, deux onglets) | vérifié sain pour l'état ; cloches du refus jamais éteintes → lot à venir |
+| ln | Écran LN du Mitarbeiter : dates ISO affichées, toast hors ligne | dates ISO → **lot `m8/nuit-lnw-datum-1121` @e32ac5ae90** (transmis) ; toast hors ligne : constat, bandeau global |
+| ln | Prüfung : akzeptieren / ablehnen / zurücknehmen / entkoppeln (droits `ln`, mois clos, deux onglets) | état sain ; cloches jamais éteintes après décision → **lot `m8/nuit-lnw-glocken-1121`** (clé `ln:glocken_nach_entscheidung_1121` en cours) ; portes de box à suivre |
 | ln | Unterschrift (zur Unterschrift, Fehlende Unterschrift anfordern, retour signé) | vérifié sain (lecture ; rappels et retrait côté serveur, E6) |
 | ln | « Erledigen » de la bande sur `ln_korrektur_angefordert` | non corrigé (connu depuis rev-ln-1111 : table `ENTSCHEIDUNG_REITER` de lib, câblage App.jsx) |
 | anforderungen | Anforderung Dispo → « Für dich » → réponse → panneau Dispo | lu ; texte « Checkliste : mindestens ein Punkt » (espace avant le deux-points) → lot texte à venir |
@@ -20,7 +20,8 @@ Base lue : `5e218490a6`. Preuves par lecture du code et bancs locaux (la lecture
 | dateien | Baustellen-Postfach, Ablage | pas encore lu |
 | verlauf | Journal des gestes LN | lu : libellés tenus complets par le banc `aktionen-balayage` |
 | papierkorb | Corbeille (LN, LN-Anfragen) | lu côté client ; règles au serveur, non rejouées |
-| rueckgaengig | « Rückgängig » sur le toast | pas encore lu |
+| rueckgaengig | « Rückgängig » sur le toast | lu (logique) ; rien à corriger à ce stade |
+| datencenter | Cloche `unterlage-angefordert:<dokId>` jamais retirée à l'arrivée de la pièce | à prouver → lot `m8/nuit-unterlage-angefordert-glocke-1121` |
 
 ## LNW en 4 temps (réclamation)
 
