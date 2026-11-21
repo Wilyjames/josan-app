@@ -216,3 +216,6 @@ PILE v8c chaîne : point fixe OK, banc LAUF-4 2623/2623, liens ⑦⑧⑨ verts	m
 REJEUX conformes : n°17 2b09ae12a5, n°241 c0b9c5d51b, n°114 44ebc04d62, n°70 0d918acb67	—
 LOT n°148 v8c (ma, OUI M3 xm1f)	m8/nuit-sakra-maid-v8b-1121 @e5ae68bcbc
 OUTIL cmp-paie v4 lancé staging par M6 : IDENTIQUE ×2, témoins clés IDENTIQUE → témoin par sha (M3 1cvv)	m8/cmp-temoin-1121 (JETABLE, jamais posée)
+OUTIL cmp-paie v4 VALIDE (M3 296l : témoin prod DIFFÉRENT) ; témoin jetable inutile, supprimé par lohn	m8/nuit-cmp-paie-outil-1121 @81401788c3
+LOT n°178 ETAT-CIBLE garde schaden_handfahrt_zaehlt (F3, M6 4la0)	m8/nuit-schaden-handfahrt-1121 @1e7853286e
+DOC R9 chemins G4 avec effet (ma, M6 f2ux)	R9-CHEMINS-G4.md
