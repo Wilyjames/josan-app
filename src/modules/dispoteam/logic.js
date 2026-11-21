@@ -801,7 +801,7 @@ export function dtZielFaden(a) {
   const z = em(a);
   if (!z) return null;
   if (z === "gruppe:dispo" || z === "team") return "team";
-  if (z === "alle") return "alle";
+  if (z === "alle" || z === "sakra-kanal") return z;   // HOTFIX 21.11 : « sakra-kanal » = FIX.sakra (kommAnsicht.js) — le lien LN « Im Team öffnen » ouvre le fil Sakra
   if (z.startsWith("g:") && z.length > 2) return z;
   return "dm:" + z;
 }

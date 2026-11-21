@@ -50,7 +50,7 @@ import { lnEntscheider, lnArtSetzen } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js"; import { lnAnfrageNochOffen } from "../anfrageErinnern.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx"; import ErloesSchirm from "./ErloesSchirm.jsx"; import NachtraegeAbrechenbar from "./NachtraegeAbrechenbar.jsx";   // audit 10.11 (ln M4)   // G1 · QCM A1 (K1-ERLOES) : Rechnungsausgang-Nr. → Schicht, Geldeingang → Baustelle
 import { verlaufVermerk } from "../rechnung.js";
-import SakraKanal from "./SakraKanal.jsx";
+import SakraKanal from "./SakraKanal.jsx"; import { sakraImTeam } from "../../dispoteam/komm/sakraFaden.js"; import { dispoTeamOeffnen } from "../../dispoteam/logic.js";   /* HOTFIX 21.11 : le Sakra-Kanal est dans Team ; LN y renvoie, l'ancien canal reste pour les rôles sans fil Team */
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
 // 29.09.2026 · Z4 (clause 226) — l'onglet « Präsenz » ouvre le MÊME écran que
 // la Durchführung, le Lohn-Monat, les Abwesenheiten et la Sakra-Mappe, avec
@@ -176,8 +176,8 @@ export default function LnManagementView(props) {
   const boxMonate = (b) => [b && b.von, b && b.bis].map((d) => (d ? monthKey(d) : null));
   const boxMonatZu = useGeschlosseneMonate(boxen.flatMap(boxMonate));
   const boxZuGrund = (b) => lnLohnWirkungText(ersterZuMonat(boxMonate(b), boxMonatZu)); const reMonat = (e) => (e && e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : lnMonatAusKey(e && e.key)); const reMonatZu = useGeschlosseneMonate((mgmt.liste || []).filter((e) => e && e.needsRe).map(reMonat)); const reZuText = (e) => { const m = reMonat(e); return m && reMonatZu[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : ""; };   // M1.ba-03b : « RE setzen » dit le refus de la porte (hooks.js reSetzen → lnMonatVerriegeltFuer) AVANT le clic
-  // Identité du membre courant pour le Sakra-Kanal (rôle Dispo → écrit comme rôle).
-  const mich = { name: akteur, drole: drole || "lnb" };   const lnPapierAn = lnPapierDarf(drole || null); const [p3Dialog, setP3Dialog] = useState(null);   /* HOTFIX LN-PAPIER phase 3 : le dialogue du Leistungszeitraum */ const [lnArtKarte, setLnArtKarte] = useState(null); useEffect(() => { if (!lnPapierAn) return; let weg = false; sGet("state:ln", {}).then((s) => { if (!weg) setLnArtKarte(lnArtKarteAus(s)); }).catch(() => {}); return () => { weg = true; }; }, [lnPapierAn, week && week.tag]);   // HOTFIX LN-PAPIER 12.11 (AN) : le choix du LN par Schicht (écran 07)
+  // HOTFIX 21.11 (propriétaire : « le sakra canal est maintenant dans Team ») : l'onglet renvoie au fil Sakra du Team bureau (KommTeam, même règle sakraImTeam).
+  const sakraTeamDa = sakraImTeam({ drole: drole || "", schreibRechte: (data && data.stammdaten && data.stammdaten.schreibrechte) || null });   const lnPapierAn = lnPapierDarf(drole || null); const [p3Dialog, setP3Dialog] = useState(null);   /* HOTFIX LN-PAPIER phase 3 : le dialogue du Leistungszeitraum */ const [lnArtKarte, setLnArtKarte] = useState(null); useEffect(() => { if (!lnPapierAn) return; let weg = false; sGet("state:ln", {}).then((s) => { if (!weg) setLnArtKarte(lnArtKarteAus(s)); }).catch(() => {}); return () => { weg = true; }; }, [lnPapierAn, week && week.tag]);   // HOTFIX LN-PAPIER 12.11 (AN) : le choix du LN par Schicht (écran 07)
 
   // États d'interaction (panneaux inline)
   const [ablehnZiel, setAblehnZiel] = useState(null);   // key ciblée
@@ -1227,7 +1227,7 @@ export default function LnManagementView(props) {
               rien dès qu'on ouvre l'écran en turc (clause 232). */}
           <button className={seg === "postfach" ? "on" : ""} data-gruppe="eingang" data-ordre="zutun" data-anker="ln-volet-postfach"
             onClick={() => setSeg("postfach")}>{tt("Postfach")}</button>
-          <button className={seg === "kanal" ? "on" : ""} data-gruppe="vorbereitung" data-ordre="mehr" onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")}</button>
+          <button className={seg === "kanal" ? "on" : ""} data-gruppe="vorbereitung" data-ordre="mehr" onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")} → {tt("Team")}</button>
           <button className={seg === "qualitaet" ? "on" : ""} data-gruppe="archiv" data-ordre="mehr" onClick={() => setSeg("qualitaet")}>{tt("Sakra-Qualität")}</button>
           <button className={seg === "dateien" ? "on" : ""} data-gruppe="archiv" data-ordre="mehr" onClick={() => setSeg("dateien")}>{tt("Dateien")}</button>
           <button className={seg === "verlauf" ? "on" : ""} data-gruppe="archiv" data-ordre="mehr" onClick={() => setSeg("verlauf")}>{tt("Verlauf")}</button>
@@ -1411,7 +1411,7 @@ export default function LnManagementView(props) {
           Depuis cette racine, le lecteur atteint les lignes en descendant. */}
       {seg === "kanal" &&
         <div className="jt-tor" data-anker={(drole || "lnb") === "teamleiter" ? "teamleiter-sakra-kanal" : "lnb-sakra-kanal"}>
-          <SakraKanal data={data} mich={mich} toast={toast} />
+          {sakraTeamDa ? <div className="ln-panel" data-anker="ln.sakra-kanal.team"><div className="ln-panel-t">{tt("Der SAKRA-Kanal ist jetzt im Team")}</div><div className="fns">{tt("Nachrichten an alle SAKRAs und BÜPs schreiben und lesen Sie im Team, im Faden „Sakra-Kanal“.")}</div><button type="button" className="btn btn-sm" data-anker="ln.sakra-kanal.team-oeffnen" onClick={() => dispoTeamOeffnen("sakra-kanal")}>{tt("Im Team öffnen")}</button></div> : <SakraKanal data={data} mich={{ name: akteur, drole: drole || "lnb" }} toast={toast} />}{/* HOTFIX 21.11 : le canal complet vit dans Team (KommTeam, fil FIX.sakra) ; ici un renvoi, sous la même ancre — sans fil Team (sakraImTeam faux), l'ancien canal reste monté (aucun accès retiré sans AUS) */}
         </div>}
 
       {/* ---------- Qualité par Sakra ---------- */}
