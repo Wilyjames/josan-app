@@ -4101,3 +4101,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - entfernen hors ligne : OUI au staging, le fichier orphelin noté par son chemin, pas de DELETE.
   - chat_zuruecknehmen : une demande Kraftstoff de test au montant minimal, « TEST R9 ».
   - Point fixe LAUF-4 sur v8d+27 : 0 porte, horodatages seuls, pas de régénération.
+
+- 15:37Z · **n°241 c0b9c5d51b (qm-freigabe-sperre, sur 726322) : CODE CONFORME.**
+  - Lot propre : freigabeSperre.js neuf (22 l.), PhaseCSchirme.jsx (import + useRef + 1 ligne), banc, fiche.
+  - Clé ui:qm_freigabe_sperre, sur === true dans un try/catch. Clé AUS : gesperrteGeste rend tat(), exactement l'appel d'avant.
+  - Clé AN : la promesse en cours est rendue au 2e clic, sans rappel de la porte ; le verrou tombe au finally ; aucune minuterie.
+  - useRef est au niveau du composant, sans return précoce avant la l.811 : règle des hooks tenue.
+  - Pas de repository, pas d'App.jsx, pas de [condition] FILE (« pas de paie », sans fichier de calcul).
+  - Banc : rouge sur 0b0bc3e93e par module absent (le banc importe le module neuf ; ce rouge est faible, mais le cas AUS = tat() se lit dans le code), vert sur la tête.
+  - phasec + qm-freigabe : 24 fichiers, 298/298.
+  - Pour l'empiler : fusion pure dans le train suivant.
