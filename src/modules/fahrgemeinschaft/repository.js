@@ -146,7 +146,7 @@ const _roh = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_angelegt", akteur,
       ref: f.id, details: { datum: f.datum, ziel: f.zielOrt || f.baustelle, fahrer: f.fahrerName,
         mehrfahrzeugGrund: f.mehrfahrzeugGrund } });
-    invalidiere();
+    invalidiere(); await hfAngelegt(f, melde);   // n°188 D (constat n°2) : sous fahrgemeinschaft:handfahrten_glocken_1121 seulement (clé neuve AUS)
     return f;
   },
 
@@ -223,7 +223,7 @@ const _roh = {
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_geaendert", akteur,
       ref: id, details: { felder: Object.keys(patch || {}) } });
-    invalidiere();
+    invalidiere(); await hfGeaendert(f, neu, alt.map((x) => (x.id === id ? neu : x)), melde, zieheZurueck);   // n°188 D (constat n°3)
     return neu;
   },
 
@@ -272,7 +272,7 @@ const _roh = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_geloescht", akteur,
       ref: id, grund: grund || null,
       details: { datum: f.datum, ziel: f.baustelle, mitfahrer: (f.mitfahrer || []).length } });
-    invalidiere();
+    invalidiere(); await hfGeloescht(f, clean(grund), alt.filter((x) => x.id !== id), melde, zieheZurueck);   // n°188 D (constat n°4)
     return true;
   },
 
@@ -376,7 +376,7 @@ const _roh = {
       details: { datum: f.datum, ziel: f.zielOrt || f.baustelle, fahrer: f.fahrerName,
         mitfahrer: (f.mitfahrer || []).length,
         geloeschtVon: weg.geloeschtVon || null, geloeschtAm: weg.deletedAt || null } });
-    invalidiere();
+    invalidiere(); await hfWieder(f, melde);   // n°188 D (constat n°4)
     return f;
   },
 
@@ -474,7 +474,7 @@ const _roh = {
         vorher: f.fahrerName || maId, nachher: "Fahrer fehlt",
         details: { mitarbeiterId: maId, datum: f.datum || null,
           baustelle: f.baustelle || null, mitfahrer: (f.mitfahrer || []).length } });
-    invalidiere();
+    invalidiere(); await hfFahrerFehlt(maId, tag, betroffen, melde);   // n°188 D (constat n°1) : la Handfahrt seule n'avait pas de « Fahrer fehlt »
     return { fahrten: betroffen.length };
   },
 
@@ -507,7 +507,7 @@ const _roh = {
         vorher: "Fahrer fehlt", nachher: f.fahrerName || maId,
         details: { mitarbeiterId: maId, datum: f.datum || null,
           baustelle: f.baustelle || null } });
-    invalidiere();
+    invalidiere(); await hfFahrerZurueck(maId, tag, zieheZurueck);   // n°188 D (constat n°1) : le constat démenti retire la cloche
     return { fahrten: betroffen.length };
   },
 };
@@ -561,7 +561,7 @@ export async function seedeDemoFahrgemeinschaft(jetztD = new Date()) {
 //  ⑤ Verlauf → ⑥ invalider Einsatzplanung/Fuhrpark/Kraftstoff →
 //  ⑦ notifier LES SEULS CONCERNÉS (§21-22).
 // ════════════════════════════════════════════════════════════
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { hfAngelegt, hfGeaendert, hfGeloescht, hfWieder, hfFahrerFehlt, hfFahrerZurueck } from "./handfahrtGlocken1121.js";   // n°188 D
 // Lot G du 455 : la cle, les lecteurs et le retrait des cloches vivent dans le
 // module PUR ; l emetteur et le retrait composent leurs ids avec les memes
 // fonctions (n°266).
