@@ -11635,7 +11635,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
 .lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
-.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}
+.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}html:not([data-theme=dark]) .lnwb-leer{color:${C.slate}}/* M8 21.11 : clair : l'explication passait à 2,2:1 sur crème ; sombre inchangé (dunkel.js) */
 .lnwb-warn{margin:0;color:${C.amber};font-size:var(--fs-sm);overflow-wrap:break-word}
 .lnwb-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
  color:${C.red};font-size:var(--fs-sm);overflow-wrap:break-word}
@@ -11650,7 +11650,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnwb-eingabe .inp{flex:1 1 auto;min-width:0;min-height:var(--tap)}
 .lnwb-zurueck{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-2)}
 .lnwb-gesperrt{gap:var(--sp-1)}
-.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}html:not([data-theme=dark]) .lnwb-grund{color:${C.slate}}/* M8 21.11 : clair : le motif passait à 2,6:1 sur blanc ; sombre inchangé (dunkel.js) */
 .lnwb-tab{border:1px solid ${C.line};border-radius:10px;background:${C.card};min-width:0}
 .lnwb-tab>summary{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
  min-height:var(--tap);padding:var(--sp-2);cursor:pointer;color:${C.ink};
