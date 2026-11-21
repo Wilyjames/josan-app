@@ -32,7 +32,7 @@
 | 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 @dcfd6412f6 (arbre 450f5ea91685 ; FINAL, poor) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
 | 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @26cd800231 (arbre 26a6ecb34d70) | app (verwaltung), clé verwaltung:anforderung_erledigt_1121 AUS | prêt (ysr4) ; kontrollen 10/10 ; train N2 |
 | 30 | css-glocke-knopf (m + d) | m8/nuit-css-d-glocke-knopf-1121 @a03f710ace (arbre dfb37e113d1d) | styles.js l.2542 | une tête ; train styles.js demandé à CTRL |
-| 31 | clé abwesenheit:zurueck_frisch = an | — (prod read_from) | interrupteur | EN PROD 02:11:00Z, carte 1022 23c6cf55c813 (CTRL 7xo9) |
+| 31 | clé abwesenheit:zurueck_frisch = an | — (prod read_from) | interrupteur | EN PROD 02:11:00Z, carte 1022 23c6cf55c813 (CTRL 7xo9) ; CMP IDENTIQUE, CLOS (pxg4) |
 | 32 | css-d-frage-gefahr | m8/nuit-css-d-frage-gefahr-1121 @8d22a7709a (arbre cefa369de733) | JSX partagé Bestaetigen.jsx 1+/1− (couleur) | LAUF 4 entière à 0 (sprs) ; train N2 |
 | 33 | css-m-nachweis | m8/nuit-css-m-nachweis-1121 @5f63b8bb95 (arbre d5119990c948) | CSS profilStil.js 1+/1− | portes 0 ; train CSS |
 | 34 | lnw-datum | m8/nuit-lnw-datum-1121 @e32ac5ae90 (arbre e14b088d9515) | app (ln, format de date) | LAUF 4 jouée ; sans clé ; train d'app |
