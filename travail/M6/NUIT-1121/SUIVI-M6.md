@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 10:57 (Berlin). 302 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 10:58 (Berlin). 302 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -13,10 +13,10 @@ Mis à jour : 21/11 10:57 (Berlin). 302 sujets. Page : https://claude.ai/artifac
 | À poser seul | 33 |
 | Attend M3 (paie / Bestätigung) | 0 |
 | Pour vous (décision) | 0 |
-| Condition avant pose ou allumage | 14 |
+| Condition avant pose ou allumage | 10 |
 | Constat à faire ou à mesurer | 44 |
 | Clé à allumer (une par une) | 8 |
-| Fermé · retiré · info | 41 |
+| Fermé · retiré · info | 45 |
 
 ## En prod (112)
 
@@ -243,24 +243,20 @@ Mis à jour : 21/11 10:57 (Berlin). 302 sujets. Page : https://claude.ai/artifac
 | 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | tête 1653a228ba sur 726322 RENDUE (3eoa) ; OUI M3 ; suite entière à lancer (train des seuls empilé, proposé CTRL) |
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | tête 79757d4384 sur 726322 RENDUE (nvuf), OUI M3 (92a1) ; suite entière à lancer |
 
-## Condition avant pose ou allumage (14)
+## Condition avant pose ou allumage (10)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | CONDITION (M3 D) : clôture novembre = recompte empreinte différente 0 et anwesen hors position 0, puis OUI M3 |
 | 169 | [condition] bancs du n°72 à rejouer avec CONF2-1 fusionné (aem1) | — | avant la pose de n°72 |
-| 170 | [condition] n°48 : CTRL doit dire si un banc d effet est exigé avant l allumage (urm7) | — | clé du n°48 classée G2 (R9 au staging) (dr1a) |
-| 171 | [condition] n°82 : coût de 2 lectures / 2 min par travailleur à peser ; en-tête de repli (ma.kopf = alt) non couvert (9ynt) | — | avant allumage |
-| 172 | [condition] n°39 : banc posé en sonde, vérifier l écran réel au staging à la pose (t2sy) | — | R9 à la pose du train styles.js |
+| 171 | [condition] n°82 : coût de 2 lectures / 2 min par travailleur à peser ; en-tête de repli (ma.kopf = alt) non couvert (9ynt) | — | ÉCART CTRL (clé allumée avant relecture) ; coût jugé acceptable (1 lecture/min/travailleur au premier plan) ; À FAIRE MAINTENANT : (a) compte des requêtes team-alle/team-gruppen sur 30 min au +5 ; (b) R9 lecture MA avec ma.kopf=alt — M6 |
+| 172 | [condition] n°39 : banc posé en sonde, vérifier l écran réel au staging à la pose (t2sy) | — | À FAIRE MAINTENANT (CTRL uxm1) : R9 lecture à 390 px de la ligne d'un Antrag (n°39, en prod depuis HN5) — M6 |
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
-| 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | chaîne LAUF 4 complète à la pose CONF2-1 |
-| 245 | [condition] CTRL c11/c12 : chaque note de tranche liste les bancs sautés (référence p3e5 : 11 fichiers) et dit si la palette était là ; mq2 vert NON sauté (qm9c, mqae, p3e5) | — | à chaque suite |
-| 246 | [condition] CTRL accel c7-c10 : preuve propre à chaque clé avant son groupe ; 1 UPDATE = 1 carte ; retour du groupe par value − clés ; après un retour, rallumage un par un (dr1a) | — | à chaque groupe |
-| 247 | [condition] CTRL P4/P5 : CONF2-1 posé EN DERNIER, OUI M3 reconfirmé si la tête change ; migrations n°54 et n°5 en premier, seules (6ymz) | — | ordre de pose |
+| 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
+| 247 | [condition] CTRL P4/P5 : CONF2-1 posé EN DERNIER, OUI M3 reconfirmé si la tête change ; migrations n°54 et n°5 en premier, seules (6ymz) | — | À LA POSE, VALABLE : migrations n°54 et n°5 seules et EN PREMIER (clients pas en prod), CONF2-1 en dernier |
 | 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | avant G3 |
-| 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | à la pose |
-| 250 | [condition] n°173 contre G1c : « Lohn vorläufig » doit rester hors du balai statistik:alarm_glocken_raeumen_1121 (dr1a, 0r1n) | — | avant G1c |
-| 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | avant allumage |
+| 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
+| 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
 
 ## Constat à faire ou à mesurer (44)
 
@@ -316,15 +312,15 @@ Mis à jour : 21/11 10:57 (Berlin). 302 sujets. Page : https://claude.ai/artifac
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 117 | ALLUMER bestaetigung:erinnern_glocke_1121 (clé du lot n°61) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | G2b : STAGING an 09:47:27Z ; bancs AUS/AN sur code prod (G2B-PREUVES F3) + R9 lecture M6 ; précédent C4/C9 permis ; carte CTRL (1041 39aa201fdfd9 groupe entier, sinon sous-groupe) |
-| 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | G2b : STAGING an 09:47:27Z ; bancs AUS/AN sur code prod (G2B-PREUVES F3) + R9 lecture M6 ; précédent C4/C9 permis ; carte CTRL (1041 39aa201fdfd9 groupe entier, sinon sous-groupe) |
-| 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | G2b : STAGING an 09:47:27Z ; ÉCRIT une ligne de Verlauf → précédent C4/C9 INTERDIT (CTRL) : R9 qui MONTRE la ligne écrite sur compte de test, sinon reste AUS et sort du groupe. TRANCHÉ M6 : le sous-groupe des 3 autres part sans l'attendre |
-| 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | G2b : STAGING an 09:47:27Z ; bancs AUS/AN sur code prod (G2B-PREUVES F3) + R9 lecture M6 ; précédent C4/C9 permis ; carte CTRL (1041 39aa201fdfd9 groupe entier, sinon sous-groupe) |
+| 120 | ALLUMER ln:anfrage_ma_erfuellt_1121 (clé du lot n°28) | arrive AUS avec le train N2 | G2b-3 : G2B-PREUVES 42/42 sur 726322 (F3) ; R9 lecture M6 à faire ; carte CTRL 1040 d6539ccb9ab0 (retour 1037 9387880fb974) |
+| 121 | ALLUMER ln:erinnern_nur_offen_1121 (clé du lot n°55) | arrive AUS avec le train N2 | G2b-3 : G2B-PREUVES 42/42 sur 726322 (F3) ; R9 lecture M6 à faire ; carte CTRL 1040 d6539ccb9ab0 (retour 1037 9387880fb974) |
+| 122 | ALLUMER ln:gesten_ehrlich_1121 (clé du lot n°69) | arrive AUS avec le train N2 | F3 fqgm : la clé RETIRE une fausse ligne (planGesten.js l.138), n'en écrit pas ; M3 l0w1 : R9 lecture suffit ; G2B-PREUVES 42/42 ; carte seule 1041 39aa201fdfd9 si CTRL l'accepte |
+| 127 | ALLUMER material:verlust_entscheid_glocke_1121 (clé du lot n°56) | arrive AUS avec le train N2 | G2b-3 : G2B-PREUVES 42/42 sur 726322 (F3) ; R9 lecture M6 à faire ; carte CTRL 1040 d6539ccb9ab0 (retour 1037 9387880fb974) |
 | 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | après la capture vue par le propriétaire |
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (41)
+## Fermé · retiré · info (45)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -337,6 +333,7 @@ Mis à jour : 21/11 10:57 (Berlin). 302 sujets. Page : https://claude.ai/artifac
 | 162 | [constat] CSS sans mesure : .dka-leer (l.8797), .ueb-stand.ab (l.14937), « ✓ Freigegeben » de MeineAnfragen.jsx ; 2 types de cloche du n°56 sans icône ni libellé (jzic, 12kw, 9fpm, n2f7) | — | FERMÉ sans lot (F3 n6o5 : contrastes mesurés bons) |
 | 165 | [condition] écart CTRL N1 : 2e cloche n°25 non jouée en staging (25vf) | — | CLOS : CTRL a retiré le remède (sa condition « OU »), N1 clos sans réserve |
 | 166 | [condition] réserve de forme CTRL : journaux des tranches 1-2 de M6 hors du bus (dc3o, c2ko) | — | CLOS : CTRL a levé sa réserve (garde-fou), NOTE suffit |
+| 170 | [condition] n°48 : CTRL doit dire si un banc d effet est exigé avant l allumage (urm7) | — | LEVÉE (CTRL uxm1) : clé en prod G2a, preuves 25/25 + C4/C9 ; FERMÉ |
 | 173 | [condition] n°47 : le type « Lohn vorläufig » reste hors balai jusqu au OUI de M3 (7 cloches vivantes en prod) (fdad, 8yym) | — | NON M3 (C) : les 7 cloches « Lohn vorläufig » restent hors balai jusqu'à la clôture de novembre ; FERMÉ |
 | 175 | [question] un garde-fou a refusé « git checkout -- . + git clean » chez un agent : à dire au propriétaire (wybr, kgut) | — | dit au propriétaire (cette ligne) |
 | 176 | [question] M3 muet depuis 00:47Z, six mots en attente (fuiu) | — | CLOS : M3 revenu 04:44Z (13A) |
@@ -348,6 +345,9 @@ Mis à jour : 21/11 10:57 (Berlin). 302 sujets. Page : https://claude.ai/artifac
 | 219 | [autre] ACCÉLÉRATION (ordre propriétaire 06:01Z) : trains fondus ; 4 machines de suite de plus (M6.suite-A..D) ; clés par groupes de ≤ 4 (cartes CTRL G1a 1026, G1b 1029, G1c 1033, G2a 1037, G2b 1041, G3a 1042) ; recouvrement pendant les +5 | — | actif |
 | 226 | [question] n°202 : (1) backendFlag.js l.413 touché (lecteur de la clé, cycle d'import) accepté ? (2) OUI M3 requis ? (kyrj) | — | M6 : (1) OUI si revue CTRL ; (2) copie M3 par prudence (lectures Lohn) |
 | 230 | [lot] HN6 annoncé par F3 : pile de rejeu n°91, 178, 179, tank, conditions n°192, ln-rechnung, checkin, DURCH-1+64, 202, 203, 105, 183, 212, mesure n°145 (7vv9) | m8/nuit-hotfix-n6-1121 @e88a0cad63 | REMPLACÉE par la tête unique HN6+7 n67 (n°293) |
+| 245 | [condition] CTRL c11/c12 : chaque note de tranche liste les bancs sautés (référence p3e5 : 11 fichiers) et dit si la palette était là ; mq2 vert NON sauté (qm9c, mqae, p3e5) | — | RÈGLE PERMANENTE (levée pour HN5) : sautés nommés à chaque suite |
+| 246 | [condition] CTRL accel c7-c10 : preuve propre à chaque clé avant son groupe ; 1 UPDATE = 1 carte ; retour du groupe par value − clés ; après un retour, rallumage un par un (dr1a) | — | RÈGLE PERMANENTE : preuve par clé, 1 UPDATE = 1 carte, retour par value − clés ; CTRL relit les [condition] avant chaque carte |
+| 250 | [condition] n°173 contre G1c : « Lohn vorläufig » doit rester hors du balai statistik:alarm_glocken_raeumen_1121 (dr1a, 0r1n) | — | ÉCART CTRL (G1c avant relecture) ; vérifié après coup dans statistik/alarmGlocken.js (ALARM_RAEUM_TYPEN) ; NON M3 n°173 respecté |
 | 252 | [question] EXCEPTIONS.tsv : 5 entrées NON CONFIRMÉ (n°20, conf2-rouges, teamfil, ks-glocke-wieder, css-gefahr-knopf) à faire signer (ccqw, hwk4, n6o5, n4b7) | — | TRANCHÉ M3 (2uck) : les 5 exceptées ; FERMÉ |
 | 253 | [question] clés AUS par règle à passer en exception signée : josan.vorwarnen, ui:responsive_gesamt(+fein), schreib_zeile.eventlog, smart.kein_modell, zeit:zf_mineurs, ArbZG, urlaub_kuerzung, ist_schritte, auth:ma_sitzung_id, ma:homonym_kein_namensrueckfall (hwk4) | — | SIGNÉ M3 (DECISIONS-36 C) + M6 : exceptions signées, clés AUS par règle ; FERMÉ, à revoir ce soir avec le propriétaire |
 | 254 | [question] auteur « Claude » sur le commit 2fa30c8c64 (N2, en prod) : signalé, non réécrit (n6o5, n4b7) | — | FERMÉ : pas de réécriture (règle : pas de force-push) ; les commits suivants sont signés M6/M8 |
