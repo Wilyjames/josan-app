@@ -14,7 +14,7 @@ Règles communes (M3 ji33 + MANDAT) :
 |---|---|---|---|
 | R1 | 11 | `m1/lohn-algo-okt-1111@d549498862` | lohn |
 | R2 | 19 | `a/l-audit-lohn-1111@bdba06a317` | ma |
-| R3 | 15 | `a/l-audit-lohn-2-1111@22c04da55e` | personal |
+| R3 | 15 | `a/l-audit-lohn-2-1111@22c04da55e` | ma (après R2, EMPILÉ sur R2 : n°19 est un sous-ensemble de n°15) |
 | R4 | 33 | `fix/r34-lohn-g1@057e346d68` | planung |
 | R5 | 29 | `feat/qcm-los-b2@ae41f1e894` | projektierung |
 | R6 | 4 | `m2/fautes-app-nw-1112@f8b8e63c4b` | fuhrpark |
@@ -23,5 +23,5 @@ Règles communes (M3 ji33 + MANDAT) :
 | R9 | 16 | `a/l-audit-lohn-3-1111@1128782475` | lohn (après R1) |
 | R10 | 6 | `m1/ba-13-t05-1112@edf999fc08` | fuhrpark (après R6) |
 | R11 | 28 | `feat/qcm-los-a1@3074351c06` | projektierung (après R5) |
-| R12 | 27 | `feat/lohn-einstellungen-panel@ebf2bd5bd9` | ma (après R2) |
-| n34 | 34 | `fix/r3636-lohnkosten@77bbe3f0c2` | personal (après R3) : écrire D'ABORD un banc sur la prod ; rouge → R13 (même règles), vert → absorbé |
+| R12 | 27 | `feat/lohn-einstellungen-panel@ebf2bd5bd9` | personal |
+| n34 | 34 | `fix/r3636-lohnkosten@77bbe3f0c2` | personal (après R12) : écrire D'ABORD un banc sur la prod ; rouge → R13 (même règles), vert → absorbé |
