@@ -64,6 +64,7 @@
 | 59 | css-d-glocke-schliessen (+ n°26) | m8/nuit-css-d-glocke-schliessen-1121 @90aaed4ec3 (arbre 132be30466b9 ; contient ca32891128) | styles.js l.2490, 2519 (+ 2482) | REMPLACE n°26 dans le train styles.js |
 | 60 | wochenplan-knopf | m8/nuit-wochenplan-knopf-1121 @120f20f988 (arbre a61bda1bbe68) | app (maDesign2/plan JSX), clé ma:wochenplan_knopf_ehrlich_1121 AUS | LAUF 4 à 0 ; aligner lecture de clé ; train N2 |
 | 61 | erinnern-glocke | m8/nuit-erinnern-glocke-1121 @68efd28e83 (arbre 371d0a1ffd53) | app (bestaetigung JSX 3+/3−), clé bestaetigung:erinnern_glocke_1121 AUS | LAUF 4 à 0 ; aligner clé + PGlite ; train N2 |
+| 62 | css-d-lnw-bearbeiten (+ n°59 + n°26) | m8/nuit-css-d-lnw-bearbeiten-1121 @f9206dc88c (arbre 2ef06421c56f) | styles.js l.11638, 11653 | TÊTE de la pile n°26/59 dans le train styles.js |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
