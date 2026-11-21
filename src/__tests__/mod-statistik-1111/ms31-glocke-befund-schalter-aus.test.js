@@ -34,7 +34,7 @@ describe("mod-statistik 31 · cloche du Befund", () => {
     const n = gesendet.find((x) => x.typ === "statistik_befund");
     expect(n.text).not.toMatch(/500/);
     expect(n.text).toContain("Betrag im Befund");
-    expect(n.text).toContain("Frist 2026-12-10");
+    expect(n.text).toContain("Frist 10.12.2026");
   });
   it("le Befund lui-même garde son montant dans les deux cas (aucune donnée perdue)", async () => {
     lager[BEFUND_GLOCKE_OHNE_BETRAG] = "1";

@@ -83,7 +83,7 @@ async function monatsTor(monat, was, nachAbschlussErlaubt = false) {   // P35 (Q
     + " (zuerst den Monat wieder öffnen)"); return !!zu;   // rend « le mois était clos » à qui l'a permis
 } export const BEFUND_NACH_ABSCHLUSS_SCHALTER = "statistik.befund_nach_abschluss"; function befundNachAbschlussAn() { try { return schalterAn(BEFUND_NACH_ABSCHLUSS_SCHALTER); } catch { return false; } }
 
-const monatVon = (b) => clean(b && b.monat) || String(clean(b && b.datum) || "").slice(0, 7);
+const monatVon = (b) => clean(b && b.monat) || String(clean(b && b.datum) || "").slice(0, 7); const fristDe = (x) => String(x == null ? "" : x).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1");   // NUIT-1121 : « Frist 30.11.2026 » dans la cloche ; un texte libre reste tel quel
 
 const _befunde = {
   async liste() {
@@ -158,7 +158,7 @@ const _befunde = {
       titel: `Befund ${b.baustelle}: ${b.titel}`,
       text: `${b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese"} — `
         + (b.betrag == null ? "Betrag unbekannt" : glockeOhneBetrag() ? "Betrag im Befund" : euro(b.betrag))
-        + ` · Frist ${b.frist} · Nachweis: ${b.nachweis}`,
+        + ` · Frist ${fristDe(b.frist)} · Nachweis: ${b.nachweis}`,
       ziel: { view: "defizit", baustelle: b.baustelle } });
     return b;
   },
@@ -296,7 +296,7 @@ const _befunde = {
     invalidiere();
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "wichtig",
       titel: `Aufgabe: ${b.titel}`,
-      text: `${b.baustelle} — Frist ${b.frist} · Nachweis: ${b.nachweis}`,
+      text: `${b.baustelle} — Frist ${fristDe(b.frist)} · Nachweis: ${b.nachweis}`,
       ziel: { view: "defizit", baustelle: b.baustelle } });
     return neu;
   },
