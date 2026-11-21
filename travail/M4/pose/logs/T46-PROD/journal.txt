@@ -98,3 +98,4 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - P2 22:34:15.876Z → 22:34:20.996Z PROD migration 20261121120000 n°143 : fuelreq_chats_garde_an ef93d3458983, app_state_fuelreq_chats_garde 54aeed258725 (= staging) ; trg_18_fuelreq_chats_garde sur app_state sans table de transition ; eigen_eintrag.chats_autor absente (AUS) ; registre inscrit et relu.
 - P3 22:34:30.124Z → 22:34:32.986Z PROD migration 20261121130000 n°76 : glocke_senden be8e4fda54b3 → b07448743931 (= staging), marque n76 PRÉSENTE ; registre inscrit et relu.
 - P4 22:34:41.385Z → 22:35:09.877Z PROD code npm run deploy 816b6d8e4c (wt-skript propre) : version 3dcdd6e5 ; josan-cockpit.de sert index-CU_arTs6.js dd66b5a7b57c (= réf CTRL). Aucune clé posée. +5 à suivre.
+- 22:37Z cmp CTRL PROD v8f4 : IDENTIQUE (index.html apex+www, 139 assets, datenschutz, impressum à l'octet) ; migrations prod CONFORMES. Prod = 816b6d8e4c + 1049 b12aa5a2cd25.
