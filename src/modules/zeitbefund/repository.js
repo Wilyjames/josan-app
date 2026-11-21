@@ -70,7 +70,7 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   belegNorm, letzteAbrechnung } from "./abrechnung.js";
 import { istSchritteNachholen } from "./istSchritte.js"; import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 import { zf06An, zf06Nachpruefen, spiegelKeyTeile } from "./zf06Spiegel.js";   // T44 P1 P56 (ZF-06) : une case sans ligne miroir se voit — cle zeitbefund:zf06_restrisiken, AUS
-import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js"; import { qualifiziertGlockeAus } from "./qualifiziertGlocke.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
+import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js"; import { qualifiziertGlockeAus } from "./qualifiziertGlocke.js"; import { istAbweichungGlockeAus } from "./istAbweichungGlocke.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -511,7 +511,7 @@ const _roh = {
     if ((!wert && !vorher) || (wert && vorher && vorher.von === wert.von && vorher.bis === wert.bis
       && feldGleich(vorher.st, wert.st) && feldGleich(vorher.plan, wert.plan)
       && feldGleich(vorher.pause, wert.pause) && (!stempel || istGeprueft(vorher))))
-      return { id, ist: vorher, quelle, schon: true };
+      { if (!ma && vorher) istAbweichungGlockeAus(notificationsRepository, k, vorher); return { id, ist: vorher, quelle, schon: true }; }   // n°140 : le même Ist validé reposé retire la cloche restée (clé AUS, tâche de fond)
     await spiegelEintrag("state:ist", k, wert);
     let schonAbgerechnet = false;   // ZF-03 : la case porte-t-elle déjà un décompte du Lohn-Manager ?
     await zusatzSchreiben(id, (alt) => {
@@ -554,7 +554,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
-    let schritte = null; if (wert && !ma) { try { schritte = await istSchritteNachholen({ ort, wert, kanal, akteur, rolle }); } catch (e) { console.warn("[zeitbefund] istSchritte", e); } } invalidiere();   // 17.11 : unter lohn:ist_schritte_schreiben_1117 ; AUS = null
+    let schritte = null; if (wert && !ma) { try { schritte = await istSchritteNachholen({ ort, wert, kanal, akteur, rolle }); } catch (e) { console.warn("[zeitbefund] istSchritte", e); } } invalidiere(); if (!ma) istAbweichungGlockeAus(notificationsRepository, k, wert);   /* n°140 : l'Ist validé ou effacé par le bureau retire « Abweichung Ist/Soll » (clé AUS, tâche de fond) */   // 17.11 : unter lohn:ist_schritte_schreiben_1117 ; AUS = null
     return { id, ist: wert, quelle, ...(schonAbgerechnet ? { nachAbrechnung: true } : {}), ...(schritte ? { schritte } : {}) };
   },
 
