@@ -1427,7 +1427,7 @@ export default function LnManagementView(props) {
                   <th className="r">{tt("offen/eingereicht")}</th><th className="r">{tt("abgelehnt")}</th><th className="r">{tt("Ablehnquote")}</th></tr></thead>
                 <tbody>{qualitaet.map((s) => {
                   const q = Math.round(s.ablehnQuote * 100);
-                  const c = q >= 30 ? C.red : q >= 15 ? C.amber : C.green;
+                  const c = q >= 30 ? "var(--st-gefahr)" : q >= 15 ? "var(--st-warn)" : "var(--st-ok)"; /* M8 21.11 : jetons du thème — mêmes encres en clair, lisibles en sombre */
                   return (<tr key={s.name} data-anker="lnb-sakra-qualitaet" data-id={s.name}>
                     <td className="b" data-l={tt("Sakra")}>{s.name}</td>
                     <td className="r mono" data-l={tt("LN gesamt")}>{s.gesamt}</td>
