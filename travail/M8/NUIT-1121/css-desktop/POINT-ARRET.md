@@ -29,3 +29,8 @@ En attente : OUI de M3 pour Lohn-Monat › Feiertage (DEMANDE xlgk, App.jsx l. 1
 Outils neufs (outils/) : pas.mjs (suite de vrais clics + mesure + capture, pas « neu », « tippe »), sel.mjs (contraste d'un sélecteur), gefahr.mjs (fenêtres derrière les boutons évités, jamais confirmé), ma-tief.mjs (états profonds de l'app Mitarbeiter), chaine-lauf4-arbre.sh <logs> <arbre> (chaîne LAUF 4 sur un second arbre de travail), k2find.mjs (ouvre les Kästen du Wochenplan).
 Méthode qui a payé : un SECOND arbre (`git worktree add /home/user/lot …`, lien node_modules, vite sur 5197) pour les lots, l'arbre principal restant à la sonde ; commiter ses fichiers du bus AVANT `ecrire` (sinon le rebase de l'outil échoue et le message n'est pas envoyé).
 Reste à lire : vues d'impression (@media print) ; 3e niveau hors Wochenplan (fenêtres ouvertes depuis une fenêtre : Bestätigung, dossier Leistungsnachweis, Unterkunft, Fuhrpark) — c'est à ce niveau que le Kasten du Wochenplan a donné 3 lots ; profondeur de Qualitätsmanagement, Statistiker, Fahrgemeinschaft (sous-ensembles d'Administrator, arrêtés).
+
+## RELÈVE 2, suite sur N2 (2026-11-21T07:19:37Z)
+3 lots de plus, pile styles.js NEUVE sur N2 : css-d-akte-probe-hover b8e97594bd → css-d-survol ed7175eb3f → css-d-ckl-wer 15cfbc10df. Lignes prises : styles.js 2087, 3221, 16293, 21293.
+Outils neufs : tief3.mjs (3e niveau), survol.mjs (état survol, 2 thèmes), druck.mjs (média print). pas.mjs : pas « survol ».
+En attente : DEMANDE M3 xlgk (Feiertage) et 0x5b (navigation Lohn-Monat) ; décision sur l'impression depuis le sombre (1uv2).

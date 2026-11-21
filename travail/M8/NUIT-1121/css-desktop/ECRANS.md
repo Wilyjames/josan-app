@@ -1,6 +1,6 @@
 # ECRANS — M8.css-desktop, nuit 1121 (1280 × 800, clair + sombre)
 
-État au 2026-11-21T05:12:54Z (relève 2 ; relève 1 arrêtée à 02:14:30Z). Méthode : vite local (`?dev=dispo`, `?dev=ma`, données de démonstration, jamais staging ni prod), sonde `outils/balayage.mjs` (largeur de défilement, contrôle hors de sa carte / de l'écran, contraste WCAG du texte, texte coupé, chevauchement), en 1er niveau (67 vues + onglets), en profondeur (`--tief` : panneaux `<details>`, chaque bouton du contenu, fenêtres) et par profil ; chaque constat vérifié en capture. Thème sombre posé comme l'app (`data-theme=dark`).
+État au 2026-11-21T07:19:37Z (relève 2 ; relève 1 arrêtée à 02:14:30Z). Méthode : vite local (`?dev=dispo`, `?dev=ma`, données de démonstration, jamais staging ni prod), sonde `outils/balayage.mjs` (largeur de défilement, contrôle hors de sa carte / de l'écran, contraste WCAG du texte, texte coupé, chevauchement), en 1er niveau (67 vues + onglets), en profondeur (`--tief` : panneaux `<details>`, chaque bouton du contenu, fenêtres) et par profil ; chaque constat vérifié en capture. Thème sombre posé comme l'app (`data-theme=dark`).
 
 Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vue, aucun profil, aucun thème. Aucun contrôle hors de sa carte. Les défauts trouvés sont des contrastes et deux boutons mal habillés.
 
@@ -25,6 +25,9 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | css-d-plan-kopie (relève 2) | Wochenplan › Kasten › « Tag duplizieren », « Übertragen » | sombre 2,43–2,76:1 ; « gelöscht » 2,36:1 en clair | m8/nuit-css-d-plan-kopie-1121 (2ddc397dee) | 05272f5564 (kunden-regeln) |
 | css-d-plan-assistent (relève 2) | Wochenplan › Kasten › « 🧠 Assistent » (clair) | libellés et compléments des faits 2,20:1 | m8/nuit-css-d-plan-assistent-1121 (70a4775d98) | 2ddc397dee (plan-kopie) |
 | css-d-ma-angeheftet (relève 2) | app Mitarbeiter › Team › Sakra-Kanal (sombre) | barre « Angeheftet » 1,93:1 | m8/nuit-css-d-ma-angeheftet-1121 (6436389171) | 8986bb8c7f (N1) |
+| css-d-akte-probe-hover (relève 2, N2) | Baustellen-Postfach › Akte, « Audit-Probe » survolé (sombre) | libellé invisible 1,00:1 | m8/nuit-css-d-akte-probe-hover-1121 (b8e97594bd) | 2fa30c8c64 (N2) |
+| css-d-survol (relève 2, N2) | Wochenplan « Filter » survolé (sombre) ; calendrier Meine Aufgaben survolé (clair) | 1,06:1 ; 1,88:1 | m8/nuit-css-d-survol-1121 (ed7175eb3f) | b8e97594bd |
+| css-d-ckl-wer (relève 2, N2) | Checkliste, trace d'un point coché (sombre) | 2,57:1 | m8/nuit-css-d-ckl-wer-1121 (15cfbc10df) | ed7175eb3f |
 
 ## Écrans
 | écran (vue) | profil | clair | sombre | état |
@@ -59,6 +62,9 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | App Mitarbeiter, états profonds, monde palette (87 + 78 mesures) | Mitarbeiter | constats connus | défaut | lot ma-angeheftet ; titres et légende de document (styles.js l. 8792, 8833) déjà pris par css-sombre-lnw-dokument (css-mobile) |
 | Recherche globale (« Suche in der ganzen App », résultats) ; Tutorial (« Diese Seite erklären ») | Administrator | sain | sain | sain |
 | RELÈVE 2 — profondeur 60 boutons par vue (ordre du propriétaire : « balayer en profondeur le profil Administrator ») | Administrator (67 vues, 963 mesures) | sain hors lots | sain hors lots | TERMINÉ : aucun défaut neuf ; tout ce qui sort est déjà en lot (relèves 1 et 2) ou en constat. Deux alertes écartées : sélecteur d'émoji flottant au-dessus de la barre de mode du chat d'équipe (feuille flottante) ; Lohn › Klärung, deux boutons qui se touchent sur 4 px de haut (écran Lohn, marginal, non touché) |
+| RELÈVE 2 — 3e niveau (outils/tief3.mjs : bouton → ce qui s'ouvre → chaque bouton sûr de ce qui s'est ouvert ; jamais confirmé) : unbest, bestaetigungen, ln, postfach, durchfuehrung, unterkunft, fzliste, fzzuord, fzprotokoll, fzpostfach, fzwartung, fzereignis, fzfahrten — 262 mesures | Administrator | défauts | défauts | lots akte-probe-hover, ckl-wer ; reste sain ou déjà connu (LNW « Quelle », champs Unterkunft « ruht » estompés exprès) |
+| RELÈVE 2 — état SURVOL (outils/survol.mjs) : 67 vues, 2 863 boutons × 2 thèmes | Administrator | défauts | défauts | lot survol ; Lohn-Monat navigation → DEMANDE M3 (0x5b) ; « Zurück » Kommunikation 4,23:1 marginal |
+| RELÈVE 2 — impression (outils/druck.mjs, média print) : 67 vues | Administrator | sain | DÉFAUT DE FAMILLE | imprimer depuis le thème sombre : textes 1,2–2,9:1 sur papier blanc (≈ 578 règles sombres à couleur fixe) — signalé (1uv2), piste beforeprint à décider, non codé |
 
 ## Constats non corrigés
 1. LNW, clair : pastille « Quelle » (.wchip nue) 4,40:1 — marginal ; la .wchip nue n'est sous 4,5:1 que là et dans le Lohn-Monat (3,88:1, autre couple de couleurs) : pas un défaut général.
