@@ -212,7 +212,7 @@
 @media (max-width:599px){
   .maapp.maapp.maapp .mx-top:has(.mx-einr){gap:8px;padding-left:16px;padding-right:16px}
   .maapp.maapp.maapp .mx-top:has(.mx-einr) .mx-hi small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .maapp.maapp.maapp .mx-top .mx-einr{padding:0 12px 0 10px;gap:4px;font-size:14px}
+  .maapp.maapp.maapp .mx-top .mx-einr{padding:0 12px 0 10px;gap:4px;font-size:14px}:root:not([data-theme="dark"]) .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-who{color:#00695a}/* M8 21.11 : le nom de l'expéditeur, #06cf9c sur le fond du fil #ece5dd = 1,6:1 ; vert « texte » de la même famille, 5,3:1 */
 }
 
 /* §20 · HOTFIX Proprietaire, 10.11 (« que cette zone ressemble vraiment à WhatsApp en tout point… dans Team Dispo et Team
