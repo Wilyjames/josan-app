@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# CONTRÔLE « TOUT LE TRAVAIL DE LA NUIT EST EN PROD » — ordre du propriétaire à F3 (M8), 21.11 ~04:34Z.
+# Lecture seule : ne pose rien, n'écrit rien en base, ne pousse rien. Se lance depuis un clone de josan-app.
+#
+#   bash controle-prod-m8.sh <commit servi par la prod> [fichier des clés lues dans la carte de prod]
+#
+# 1er argument : le commit dont le build tourne en prod (celui que M6 vient de poser).
+# 2e argument (facultatif) : un fichier « clé<TAB>valeur », une ligne par clé de la carte read_from de prod.
+#                            Sans lui, toute clé _1121 du code compte « non allumée ».
+#
+# La liste des lots n'est PAS écrite ici : elle est relue à chaque passage sur le dépôt
+# (toutes les branches m8/nuit-*-1121). Une branche neuve entre donc seule dans le contrôle ; aucune ne s'oublie.
+#
+# Sortie 0 : tout est en prod, tout est allumé (ou excepté par écrit par le propriétaire / M3).
+# Sortie 1 : il reste du travail hors prod, ou une clé éteinte. La nuit n'est PAS close.
+set -u
+PROD="${1:?commit de la prod manquant}"; CARTE="${2:-}"
+ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; EXC="$ICI/EXCEPTIONS.tsv"
+git fetch -q origin '+refs/heads/m8/nuit-*:refs/remotes/origin/m8/nuit-*' || { echo "fetch refusé"; exit 1; }
+git cat-file -e "$PROD^{commit}" 2>/dev/null || git fetch -q origin "$PROD" || { echo "commit de prod introuvable : $PROD"; exit 1; }
+PROD="$(git rev-parse "$PROD^{commit}")"
+exception() { [ -f "$EXC" ] && awk -F'\t' -v b="$1" '$1==b && ($3=="proprietaire" || $3=="M3") && $4!="" {print $2" — "$3" ("$4")"; f=1} END{exit !f}' "$EXC"; }
+proposee()  { [ -f "$EXC" ] && awk -F'\t' -v b="$1" '$1==b {print $2" — proposé par "$3" ("$4")"; f=1} END{exit !f}' "$EXC"; }
+ok=0; man=0; exc=0; tot=0; MANQUE=""; EXCEP=""
+for r in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/m8/nuit-*' | sort); do
+  b="${r#origin/}"; h="$(git rev-parse "$r")"; tot=$((tot+1))
+  if git merge-base --is-ancestor "$h" "$PROD" 2>/dev/null; then ok=$((ok+1)); continue; fi
+  # repris à l'identique sous un autre commit (cherry-pick) : aucun commit de la branche ne manque à la prod
+  if [ -z "$(git cherry "$PROD" "$h" 2>/dev/null | grep '^+')" ]; then ok=$((ok+1)); continue; fi
+  mb="$(git merge-base "$h" "$PROD" 2>/dev/null)"
+  app="$(git diff --name-only "$mb" "$h" 2>/dev/null | grep -vcE '(__tests__|\.test\.|^docs/)')"
+  genre="app, $app fichier(s)"; [ "$app" = 0 ] && genre="bancs / docs seuls"
+  if e="$(exception "$b")"; then exc=$((exc+1)); EXCEP="$EXCEP\n  EXCEPTÉ   $b @${h:0:10} — $e"; continue; fi
+  p="$(proposee "$b" || true)"; man=$((man+1)); MANQUE="$MANQUE\n  HORS PROD $b @${h:0:10} ($genre)${p:+ · $p — NON CONFIRMÉ}"
+done
+echo "CONTRÔLE M8 · prod = ${PROD:0:10} · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "branches de la nuit : $tot · en prod : $ok · exceptées par écrit : $exc · HORS PROD : $man"
+[ -n "$MANQUE" ] && printf "$MANQUE\n"; [ -n "$EXCEP" ] && printf "$EXCEP\n"
+# Les clés de la nuit présentes dans le code servi : un lot sous clé éteinte est posé mais personne ne le voit.
+eteintes=0; ncles=0; ETEINT=""
+for k in $(git grep -ohE "[a-z0-9_]+:[a-z0-9_]+_1121" "$PROD" -- src | sort -u); do
+  ncles=$((ncles+1)); v=""; [ -n "$CARTE" ] && [ -f "$CARTE" ] && v="$(awk -F'\t' -v k="$k" '$1==k {print $2}' "$CARTE")"
+  [ "$v" = "an" ] && continue
+  if e="$(exception "$k")"; then ETEINT="$ETEINT\n  EXCEPTÉE  $k — $e"; continue; fi
+  eteintes=$((eteintes+1)); ETEINT="$ETEINT\n  ÉTEINTE   $k (carte : « ${v:-absente} »)"
+done
+echo "clés de la nuit dans le code servi : $ncles · éteintes sans exception : $eteintes"
+[ -n "$ETEINT" ] && printf "$ETEINT\n"
+if [ "$man" -eq 0 ] && [ "$eteintes" -eq 0 ]; then echo "VERDICT : TOUT EST EN PROD — la nuit peut être close."; exit 0; fi
+echo "VERDICT : PAS CLOS — $man branche(s) hors prod, $eteintes clé(s) éteinte(s)."; exit 1
