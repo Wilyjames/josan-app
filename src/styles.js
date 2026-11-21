@@ -893,7 +893,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 
 /* ---------- Print ---------- */
 @media print{
- .no-print,.side,.mainbar,.toasts{display:none!important}
+ .no-print,.side,.mainbar,.toasts,.shell :is(.no-print,.mainbar,.nav-faden,.nbell-wrap,.jd-knopf,[role=tablist]){display:none!important} /* M8 21.11 (druck-kopf, OUI M3) : à la largeur A4 (794 px) la règle mobile (max-width:1020px) qui force .mainbar en flex réaffichait barre et cloche — le poids (0,2,0) la passe ; onglets de vue hors papier */
  .print-only{display:inline!important}
  .shell{display:block}.content{padding:0;max-width:none}
  .table-scroll{max-height:none!important;overflow:visible!important}
