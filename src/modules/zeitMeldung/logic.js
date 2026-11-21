@@ -97,9 +97,9 @@ export function nachmeldungPayload(f, { monatZu = false, entwurfId = null, jetzt
     ...(entwurfId ? { entwurfId } : {}), ...(jetzt ? { erstellt: jetzt } : {}),
   };
 }
-export function reklamationPayload(f, { bezug = null, monatZu = false, fileAtt = null, entwurfId = null, jetzt = null } = {}) {
+export function reklamationPayload(f, { bezug = null, monatZu = false, fileAtt = null, entwurfId = null, jetzt = null, fremd = null, sakraMaId = null } = {}) {
   return {
-    von: f.datum, bis: f.datum, detail: String(f.motiv).trim(),
+    von: f.datum, bis: f.datum, detail: String(f.motiv).trim(), ...(fremd ? { art: IST_BESTREITEN, erfasstVon: { wer: fremd.wer, kanal: fremd.kanal || null }, glockeAuch: bestreitenGlocken(fremd, sakraMaId) } : {}),   // R10 : seulement une Ist saisie par un autre (fremd, passé sous zeit:ist_bestreiten_1121)
     bezug: bezug ? { einsatzId: bezug.id || null, baustelle: bezug.site || bezug.baustelle || null, quelle: bezug.src || null, netMin: bezug.net || 0 } : null,
     monatAbgeschlossen: !!monatZu, zaehltNicht: true,
     ...(fileAtt ? { fileAtt } : {}), ...(entwurfId ? { entwurfId } : {}), ...(jetzt ? { erstellt: jetzt } : {}),
@@ -123,4 +123,40 @@ export function zeitMeldungStatus(a) {
   if (s === "storniert" || s === "zurueckgezogen") return { text: "zurückgezogen", c: "p" };
   if (s === "rueckfrage") return { text: "Rückfrage", c: "o", grund: (a && (a.entscheidGrund || a.grund)) || "" };
   return { text: "offen — wartet auf Prüfung", c: "o" };
+}
+
+// ============================================================
+//  NUIT 21.11.2026 · M8.fuhrpark · R10 (réécriture n°6 de m1/ba-13-t05-1112@edf999fc08, « ajout M1 », OUI M3 ji33) —
+//  « ZEITEN BESTREITEN » : une Ist SAISIE PAR UN AUTRE (Sakra : « Ist für das Team », zeitbefund istSetzen ; ou la Dispo)
+//  se conteste — une « reklamation » de cette nature (`art: "ist_bestreiten"`), au Lohn ET à qui l'a saisie.
+//  Une demande, jamais une heure : rien n'est écrit ici. Clé NEUVE AUS : read_from["zeit:ist_bestreiten_1121"] === "an"
+//  (fiche docs/schalter/zeit-ist-bestreiten-1121.md) ; AUS = la prod (Stunden ne lit pas l'auteur, App.jsx n'entend pas glockeAuch).
+// ============================================================
+export const IST_BESTREITEN = "ist_bestreiten";
+export const IST_BESTREITEN_SCHALTER = "zeit:ist_bestreiten_1121";
+export function istBestreitenAn() {
+  try { return schalterAn(IST_BESTREITEN_SCHALTER) === true; } catch { return false; }
+}
+const nameGleich = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+/** Qui a saisi cette Ist, si ce n'est PAS le Mitarbeiter lui-même — sinon null. `roh` = `befund.istFuer(e)` (Zeitbefund :
+ *  `quelle` = la dernière main {wer, kanal}, `meldung` = ce que le MA a déclaré). Sans heure, ou sans auteur connu : null. */
+export function fremdErfasst(roh, name) {
+  if (!roh || typeof roh !== "object" || !(roh.von || roh.bis) || !String(name || "").trim()) return null;
+  const q = roh.quelle && typeof roh.quelle === "object" ? roh.quelle : null;
+  if (q && q.wer) return nameGleich(q.wer, name) ? null : { wer: String(q.wer).trim(), kanal: q.kanal || null };
+  const m = roh.meldung && typeof roh.meldung === "object" ? roh.meldung : null;
+  if (m && m.wer && !nameGleich(m.wer, name)) return { wer: String(m.wer).trim(), kanal: null };
+  return null;
+}
+/** Les cloches EN PLUS du Lohn pour une Ist contestée : le Sakra (son compte MA), sinon l'Einsatzleitung. Forme bornée :
+ *  App.jsx ne prend que `ma:<id>` ou `dispo:einsatzleiter` (au plus deux). */
+export function bestreitenGlocken(fremd, sakraMaId) {
+  if (!fremd) return [];
+  if (fremd.kanal === "sakra" && /^[\w-]{1,64}$/.test(String(sakraMaId || ""))) return ["ma:" + sakraMaId];
+  return ["dispo:einsatzleiter"];
+}
+/** Ce que Stunden lit pour une ligne : l'auteur de l'Ist, seulement sous la clé, jamais pour une Schicht à venir. */
+export function fremdFuerZeile(r, befund, name) {
+  if (!istBestreitenAn() || !r || r.geplant || !befund || typeof befund.istFuer !== "function") return null;
+  try { return fremdErfasst(befund.istFuer(r.e), name); } catch { return null; }
 }
