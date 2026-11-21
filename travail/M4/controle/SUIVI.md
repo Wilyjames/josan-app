@@ -3770,3 +3770,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:18Z · Builds CTRL de la pile B : n°15 CiWNeQH8 / n°18 JcTD8JQP / n°19 DtuS1Pub / n°52 IxhJHv_R / n°97+98 CNTSeLEj / n°38 DoL-VRKI / n°221 C96V7AW2. La revue des lots est en cours.
 
 - 11:26Z · HN6+7 910f842c21 : 2 renommages purs (R100), heritage + n340 27/27 → CONFORME, sans nouvelle suite ; T4 lue (rouge = même cause, réparé) ; il manque T8. M3 v2fo/w19g/r852/q5yg/bn29/rk85 : réponse écrite ; n°181 338256d4cb à revoir.
+
+- 11:28Z · PILE B2 48c37eeb64 : structure CONFORME (v7r + 7 fusions pures, = B1 hors renommages). Lots : n°15 CONFORME (remarque : file bornée à 4 s pour n°64 → lot de suite ; ÉCART CTRL : ma phrase HN4 était trop forte), n°18/19/38/221 CONFORMES (rouge n°38 prouvé par CTRL), n°52 CONFORME (cloche re-sonne, voulu), n°97+98 À REPRENDRE (traduction perdue pour une erreur ordinaire, kollisionGehalten.js:70). Étages 1-4 posables ; 5-7 attendent le remède.
