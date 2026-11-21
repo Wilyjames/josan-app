@@ -423,3 +423,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 379 | [info] branche du n°146 | m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c | — | voir n°146 |
 | 380 | [info] branche du n°188 | m8/nuit-fg-retraits-1121 @a1cb9234f2 | — | voir n°188 |
 | 381 | [info] branche du n°241 | m8/nuit-qm-freigabe-sperre-1121 @c0b9c5d51b | — | voir n°241 |
+| 382 | [info] lot de bus « n188 » (messages F3 78qx, rp3r) | voir n°188 | — | voir n°188 |

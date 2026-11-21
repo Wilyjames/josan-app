@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 13:20 (Berlin). 381 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 13:21 (Berlin). 382 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 13:20 (Berlin). 381 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 118 |
+| Fermé · retiré · info | 119 |
 
 ## En prod (118)
 
@@ -336,7 +336,7 @@ Mis à jour : 21/11 13:20 (Berlin). 381 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (118)
+## Fermé · retiré · info (119)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -458,3 +458,4 @@ Mis à jour : 21/11 13:20 (Berlin). 381 sujets. Page : https://claude.ai/artifac
 | 379 | [info] branche du n°146 | m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c | voir n°146 |
 | 380 | [info] branche du n°188 | m8/nuit-fg-retraits-1121 @a1cb9234f2 | voir n°188 |
 | 381 | [info] branche du n°241 | m8/nuit-qm-freigabe-sperre-1121 @c0b9c5d51b | voir n°241 |
+| 382 | [info] lot de bus « n188 » (messages F3 78qx, rp3r) | voir n°188 | voir n°188 |
