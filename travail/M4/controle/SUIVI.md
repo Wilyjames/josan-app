@@ -3496,3 +3496,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   · n°11 / n°17 / n°33 : CSS seul (maPlanFein, komm12 clair seul #00695a, profilStil) ; chaque lot porte son banc 390/1280.
   · n°21 fz-zuordnung-glocke 90db33de18 et n°25 ks-chat-glocke 220c74677a : la cloche porte l'instant de l'acte (seit) ou l'id du message (nachricht), donc un 2e acte réel re-sonne. CTRL : banc PGlite TABLES 4/4 sur chaque tête, 2/4 ROUGE sur la base 3858760959 (fichier copié, retiré). Sans clé : ACCEPTÉ, l'effet est additif (au pire une cloche de plus, jamais une cloche perdue), à l'inverse des n°7/12 qui retirent des cloches.
 - Conditions du train N1 (rappel f-j) : fusion réelle revue (surtout l'import n°8/n°14) ; chaîne LAUF 4 et deux portes ; UNE suite entière sur la tête du train ; bissection si rouge ; build CTRL ; staging + R9 de chaque lot visible ; puis UNE pose.
+
+## 21.11 02:10Z · Train N1 @8986bb8c7f (arbre 2fd434ec8884) — tranches 7-8 CTRL lancées
+- Demande M6 49xj. Composition vérifiée : 10 fusions sur c6ea954065, chacune avec pour 2e parent la tête REVUE du lot (b7d5f36118, b4a4e47f60, 33c3c5467d, 6ac87f8270, e32ac5ae90, c9d58db8eb, f21e2a5ec5, 5f63b8bb95, 90db33de18, 220c74677a). Chaque arbre de fusion = git merge-tree automatique pur (aucune retouche à la main). Dernier commit f2e8a259d8..8986bb8c7f = 13 registres LAUF 4 seuls. Import unterkunft/repository.js : datumDe une fois. 0 trailer.
+- Build CTRL 8986bb8c7f = index-tB8iVzlw.js. Tranches 7-8 en cours (scratchpad/n1t, wt-r).
+- Rappel pour M6 : le verdict sur zurueck_frisch est DÉJÀ rendu (7xo9, 01:20Z, CONFORME, carte 1022 23c6cf55c813).
