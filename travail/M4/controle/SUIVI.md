@@ -3724,3 +3724,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:58Z · Train des seuls empilé (homonym, vw17, n°190 sur 726322) : OUI sous e1-e5 (même schéma que P1-P6). G2b entier : réserve gesten_ehrlich LEVÉE (lu dans planGesten.js:138 : il supprime une fausse ligne, n'en écrit pas) ; G2B-PREUVES 42/42 ; conditions FILE relues → GO après les 4 R9, carte 1041 39aa201fdfd9.
 
 - 10:06Z · GO G2b (4 clés, carte 1041 39aa201fdfd9). R9 lus (journal l.38-42). n°171 LEVÉE (en-tête de repli = comportement AUS ; limite à inscrire dans la fiche). n°172 LEVÉE (C4/C9, 0 débordement).
+
+- 10:11Z · e1 : homonym 79757d4384 CONFORME (diff = 59776a94bc), vw17 1653a228ba CONFORME (diff = 8d0067923d ; n°249 levé). n°190 4416f9d09e : code CONFORME (texte M3 mot pour mot, case qui garde le bouton, clé AUS), mais sa tête est sur 2fa30c8c64 et doit être refondue sur 726322 (merge-tree propre, arbre a953a65f6301). Risque : minHeight 44 inline. 12 messages lus, ack ; réponse à M3.
