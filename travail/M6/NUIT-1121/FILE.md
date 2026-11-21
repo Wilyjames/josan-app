@@ -165,7 +165,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | read_from | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 
 ## AUDIT 04:35Z (relecture des 258 messages de la nuit) — sujets qui n avaient pas de ligne
-| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | — | CONF2-2 — M6 TRANCHE 10:2xZ (demande F3 qrpj, M3 e3xp) : OUI keying ÉTROIT, issue 1, sous clé neuve AUS bestaetigung:zellname_fiche_1121 (cellule au maId avec nom ≠ fiche seulement, wKey(tag, nom de fiche), lecteurs cellule puis fiche, aucune entrée déplacée, AUS = prod, aucun droit serveur) → planung code ; ET issue 2 tout de suite pour le BUREAU (namenUmhaengen, aucun code). Raison : seul remède qui tient les 2 règles, et AUS ne change rien |
+| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | — | branche m8/nuit-conf2-2-1121 @ebd6276d35 (en cours chez planung, sur CONF2-1(b)) → RENDU, revue CTRL, OUI M3 |
 | 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | — | REJOUÉ F3 4kls : 83/83 ; OUI M3 à relire ; revue CTRL ; étage de pile |
 | 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | — | REJOUÉ F3 la5b : 4/11 → 11/11, clé zeitbefund:ist_abweichung_glocke_1121 AUS ; OUI M3 de POSE (gdkq) ; = la CAUSE du n°227 (retrait de ist-abweichung à la validation) → train des seuls (étage sur la pile v2), revue CTRL |
 | 141 | [lot] marque « Zuvor bestätigt von X » absente du raster de la semaine (HF8) (8yym, 80l2) | — | — | à vérifier : sans doute = n°16 (OUI propriétaire « ersetzt am », cupy) |
@@ -367,3 +367,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 323 | [info] branche du n°76 (migration glocke_senden E1②, clé AUS) | m8/nuit-glocke-eigene-zeile-1121 @5cfda8eb1d | — | voir n°76 ; migration : git show, staging, CTRL |
 | 324 | [info] branche du n°308 (écran Tausch 403 → texte, clé AUS) | m8/nuit-tausch-403-text-1121 @36069b731b | — | voir n°308 |
 | 325 | [info] branche du n°225 (.mx-nums, tuiles à toutes largeurs) | m8/nuit-css-mx-nums-1121 @fbb3aa1f83 | — | voir n°225 |
+| 326 | [info] branche du n°138 CONF2-2 (keying étroit, clé AUS bestaetigung:zellname_fiche_1121) | m8/nuit-conf2-2-1121 @ebd6276d35 | — | voir n°138 |

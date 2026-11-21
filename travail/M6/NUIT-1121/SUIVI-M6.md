@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:40 (Berlin). 325 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:40 (Berlin). 326 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 11:40 (Berlin). 325 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 9 |
 | Constat à faire ou à mesurer | 11 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 61 |
+| Fermé · retiré · info | 62 |
 
 ## En prod (116)
 
@@ -154,7 +154,7 @@ Mis à jour : 21/11 11:40 (Berlin). 325 sujets. Page : https://claude.ai/artifac
 | 113 | smart_konto 409 (d avant la nuit) | — | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
 | 114 | vws-zeile-2 (d avant la nuit) | — | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
 | 115 | teamleiter_lesen (d avant la nuit) | — | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
-| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | CONF2-2 — M6 TRANCHE 10:2xZ (demande F3 qrpj, M3 e3xp) : OUI keying ÉTROIT, issue 1, sous clé neuve AUS bestaetigung:zellname_fiche_1121 (cellule au maId avec nom ≠ fiche seulement, wKey(tag, nom de fiche), lecteurs cellule puis fiche, aucune entrée déplacée, AUS = prod, aucun droit serveur) → planung code ; ET issue 2 tout de suite pour le BUREAU (namenUmhaengen, aucun code). Raison : seul remède qui tient les 2 règles, et AUS ne change rien |
+| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | branche m8/nuit-conf2-2-1121 @ebd6276d35 (en cours chez planung, sur CONF2-1(b)) → RENDU, revue CTRL, OUI M3 |
 | 142 | [lot] fz-zuordnung : l ancienne cloche contraire reste dans la liste (pnp7, 8n4n) | — | CONSTAT suite-D : VIVANT — fz-zuordnung / fz-entzug contraires restent côte à côte (fuhrpark/repository.js:171-198, 0 zurueckziehen) → LOT retrait de la cloche contraire, clé AUS fuhrpark:glocke_gegenteil_zurueck → F3 |
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | CONSTAT suite-D : VIVANT serveur — chatSenden prend von du client, aucune garde serveur sur chats[] de state:fuelreq → LOT MIGRATION garde app_state (auteur, marque ≤30 min, pas de retrait) sous read_from eigen_eintrag.chats_autor AUS + banc PGlite → F3 ; migration : CTRL + staging avant prod |
 | 144 | [lot] Nachtrag : cloches déjà périmées en prod non nettoyées (écriture de prod) (u7mp, 0svd, nxog) | — | CONDITIONS avant geste : CTRL 8kma d1-d8 (script sur branche + revue, vue à blanc : total / à retirer / restent / ambiguës qui RESTENT, échantillon 10 ids sans nom, sauvegarde ids + md5, --erwartet qui arrête, staging d'abord, 1 passage hors pose, +5 avec compte après, copie M3) ; M3 02b6 : n'écrit RIEN hors cloches (pas state:ist/anwesen/Zeitbefund/Lohn), prouvé au banc et à la vue à blanc → transmis à F3 (projektierung) |
@@ -332,7 +332,7 @@ Mis à jour : 21/11 11:40 (Berlin). 325 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (61)
+## Fermé · retiré · info (62)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -397,3 +397,4 @@ Mis à jour : 21/11 11:40 (Berlin). 325 sujets. Page : https://claude.ai/artifac
 | 323 | [info] branche du n°76 (migration glocke_senden E1②, clé AUS) | m8/nuit-glocke-eigene-zeile-1121 @5cfda8eb1d | voir n°76 ; migration : git show, staging, CTRL |
 | 324 | [info] branche du n°308 (écran Tausch 403 → texte, clé AUS) | m8/nuit-tausch-403-text-1121 @36069b731b | voir n°308 |
 | 325 | [info] branche du n°225 (.mx-nums, tuiles à toutes largeurs) | m8/nuit-css-mx-nums-1121 @fbb3aa1f83 | voir n°225 |
+| 326 | [info] branche du n°138 CONF2-2 (keying étroit, clé AUS bestaetigung:zellname_fiche_1121) | m8/nuit-conf2-2-1121 @ebd6276d35 | voir n°138 |
