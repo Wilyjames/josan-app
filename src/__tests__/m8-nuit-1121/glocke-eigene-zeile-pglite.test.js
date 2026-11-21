@@ -34,7 +34,7 @@ afterAll(async () => { await W.abbauen(); });
 
 const lauf = async (eigene) => {
     const laden = await karte(eigene);
-    await W.setzen(LEER());
+    await W.setzen(LEER()); await W.admin("delete from public.notifications where typ = 'material_ausgegeben'");  // chaque cas part de zéro (base PGlite partagée)
     const B = await W.berta(); await laden();
     const a = await W.geste(() => B.M.bewegungBuchen({ artikelId: "art-aud", typ: "ausgabe", baustelle: BS, menge: 2,
       wer: "Berta Probe", empfaenger: "Berta Probe", empfaengerId: "ma-berta", clientRequestId: "ruf-qr" }));
