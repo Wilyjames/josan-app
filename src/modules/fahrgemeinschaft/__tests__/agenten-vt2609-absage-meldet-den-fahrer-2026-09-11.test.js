@@ -16,7 +16,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
-import { fahrgemeinschaftenRepository, FAHRGN_KEY } from "../repository.js";
+import { fahrgemeinschaftenRepository, FAHRGN_KEY, _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
 const HEUTE = new Date().toISOString().slice(0, 10);
@@ -48,7 +48,7 @@ describe("VT2609 · le refus d'un passager prévient l'équipage", () => {
   });
 
   it("avec motif : Problem, engagement levé, refus journalisé, et le conducteur le lit dans sa cloche", async () => {
-    const neu = await fahrgemeinschaftenRepository.mitfahrtAbsagen("fg-b06", { maId: "m15", name: "M15 Burak Şahin" }, "Kind krank", "M15 Burak Şahin");
+    const neu = await fahrgemeinschaftenRepository.mitfahrtAbsagen("fg-b06", { maId: "m15", name: "M15 Burak Şahin" }, "Kind krank", "M15 Burak Şahin"); await _fgGlockenRuhe();
     expect(neu.status).toBe("Problem");
     const relu = await fg();
     expect(relu.status).toBe("Problem");

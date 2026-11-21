@@ -12,7 +12,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import {
   fahrgemeinschaftenRepository, fgProblemRepository, FG_ABLEHNUNG_EMPFAENGER,
-} from "../repository.js";
+ _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import {
   FG_GLOCKEN_LESER, FG_GLOCKEN_RETRAIT, fgAbgelehntGlockenId, fgAbgelehntGlockenIds,
@@ -74,15 +74,15 @@ describe("_abgelehnt : une cle stable, un retrait", () => {
   it("un second refus du meme jour REMPLACE l avis, il ne l empile pas", async () => {
     const v = VORSCHLAG();
     await fahrgemeinschaftenRepository.ablehnen(v, "Fahrer übernimmt Material", "EL");
-    await fahrgemeinschaftenRepository.ablehnen({ ...v, id: "fgv:autre" }, "Anderer Grund", "EL");
+    await fahrgemeinschaftenRepository.ablehnen({ ...v, id: "fgv:autre" }, "Anderer Grund", "EL"); await _fgGlockenRuhe();
     for (const drole of FG_ABLEHNUNG_EMPFAENGER)
       expect(await abgelehnte(drole), drole).toHaveLength(1);
   });
 
   it("la confirmation d une Fahrgemeinschaft du meme jour et de la meme Baustelle retire l avis", async () => {
-    await fahrgemeinschaftenRepository.ablehnen(VORSCHLAG(), "Zu weit", "EL");
+    await fahrgemeinschaftenRepository.ablehnen(VORSCHLAG(), "Zu weit", "EL"); await _fgGlockenRuhe();
     expect(await abgelehnte("einsatzleiter")).toHaveLength(1);
-    await fahrgemeinschaftenRepository.bestaetigen(VORSCHLAG({ id: "fgv:neu" }), "EL");
+    await fahrgemeinschaftenRepository.bestaetigen(VORSCHLAG({ id: "fgv:neu" }), "EL"); await _fgGlockenRuhe();
     for (const drole of FG_ABLEHNUNG_EMPFAENGER)
       expect(await abgelehnte(drole), drole).toHaveLength(0);
   });
@@ -91,14 +91,14 @@ describe("_abgelehnt : une cle stable, un retrait", () => {
     await fahrgemeinschaftenRepository.ablehnen(VORSCHLAG(), "Zu weit", "EL");
     await fahrgemeinschaftenRepository.bestaetigen(
       VORSCHLAG({ id: "fgv:worms", baustelle: "Worms", mitfahrer: [{ maId: "ma-c", name: "Carlo", umweg: 2 }],
-        fahrer: { maId: "ma-d", name: "Dora", start: "x", startQuelle: "wohnort" } }), "EL");
+        fahrer: { maId: "ma-d", name: "Dora", start: "x", startQuelle: "wohnort" } }), "EL"); await _fgGlockenRuhe();
     expect(await abgelehnte("einsatzleiter")).toHaveLength(1);
   });
 
   it("lever le refus (avec son motif) retire l avis : le fait n est plus vrai", async () => {
-    const fg = await fahrgemeinschaftenRepository.ablehnen(VORSCHLAG(), "Zu weit", "EL");
+    const fg = await fahrgemeinschaftenRepository.ablehnen(VORSCHLAG(), "Zu weit", "EL"); await _fgGlockenRuhe();
     expect(await abgelehnte("fahrgemeinschaft")).toHaveLength(1);
-    await fahrgemeinschaftenRepository.ablehnungAufheben(fg.id, "Doch machbar", "EL");
+    await fahrgemeinschaftenRepository.ablehnungAufheben(fg.id, "Doch machbar", "EL"); await _fgGlockenRuhe();
     expect(await abgelehnte("fahrgemeinschaft")).toHaveLength(0);
     expect(await abgelehnte("einsatzleiter")).toHaveLength(0);
   });
@@ -106,35 +106,35 @@ describe("_abgelehnt : une cle stable, un retrait", () => {
 
 describe("_passagier_offen et _fahrzeug_problem : clarifier le cas retire la cloche", () => {
   it("un probleme signale par un humain porte l id du probleme et part avec lui", async () => {
-    const p = await fgProblemRepository.melden({ typ: "passagier_offen", text: "Bruno ohne Platz" }, "EL");
+    const p = await fgProblemRepository.melden({ typ: "passagier_offen", text: "Bruno ohne Platz" }, "EL"); await _fgGlockenRuhe();
     const vorher = (await anDispo("einsatzleiter")).filter((n) => n.typ === "fahrgemeinschaft_passagier_offen");
     expect(vorher).toHaveLength(1);
     expect(vorher[0].id).toBe(fgMeldungGlockenId(p.id, "einsatzleiter"));
-    await fgProblemRepository.geklaert(p.id, "EL", "Platz gefunden");
+    await fgProblemRepository.geklaert(p.id, "EL", "Platz gefunden"); await _fgGlockenRuhe();
     for (const drole of ["einsatzleiter", "fahrgemeinschaft"])
       expect((await anDispo(drole)).filter((n) => n.typ === "fahrgemeinschaft_passagier_offen"), drole).toHaveLength(0);
   });
 
   it("le meme probleme signale deux fois ne double pas la cloche", async () => {
     await fgProblemRepository.melden({ typ: "fahrzeug_problem", text: "Panne" }, "EL");
-    await fgProblemRepository.melden({ typ: "fahrzeug_problem", text: "Panne" }, "EL");
+    await fgProblemRepository.melden({ typ: "fahrzeug_problem", text: "Panne" }, "EL"); await _fgGlockenRuhe();
     expect((await anDispo("einsatzleiter")).filter((n) => n.typ === "fahrgemeinschaft_fahrzeug_problem")).toHaveLength(1);
   });
 
   it("le controle d actualite pose les cloches sous les ids du module pur, et clarifier les retire", async () => {
-    const fg = await fahrgemeinschaftenRepository.bestaetigen(VORSCHLAG(), "EL");
+    const fg = await fahrgemeinschaftenRepository.bestaetigen(VORSCHLAG(), "EL"); await _fgGlockenRuhe();
     _resetDemo();
     await fahrgemeinschaftenRepository.aktualitaetPruefen({ datum: "2026-08-10",
       eintraege: [{ name: "Anton" }, { name: "Bruno" }],
       fahrzeuge: [{ id: "fz-a", status: "werkstatt" }],
-      sperreFn: () => "in der Werkstatt" }, "System");
+      sperreFn: () => "in der Werkstatt" }, "System"); await _fgGlockenRuhe();
     const fuhr = (await anDispo("fuhrpark")).filter((n) => n.typ === "fahrgemeinschaft_fahrzeug_problem");
     expect(fuhr).toHaveLength(1);
     expect(fuhr[0].id).toBe(fgFahrzeugGlockenId(fg.id));
     const probleme = await fgProblemRepository.liste();
     const pf = probleme.find((p) => p.typ === "fahrzeug_problem" && p.fgId === fg.id);
     expect(pf).toBeTruthy();
-    await fgProblemRepository.geklaert(pf.id, "EL", "Auto zurück");
+    await fgProblemRepository.geklaert(pf.id, "EL", "Auto zurück"); await _fgGlockenRuhe();
     expect((await anDispo("fuhrpark")).filter((n) => n.typ === "fahrgemeinschaft_fahrzeug_problem")).toHaveLength(0);
     expect((await anDispo("einsatzleiter")).filter((n) => n.typ === "fahrgemeinschaft_fahrzeug_problem")).toHaveLength(0);
   });

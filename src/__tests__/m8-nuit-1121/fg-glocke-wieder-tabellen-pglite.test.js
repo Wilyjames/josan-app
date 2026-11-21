@@ -108,7 +108,7 @@ async function neu() {
 }
 /** La Dispo a réparé la Fahrt : de nouveau « Bestätigt », équipage inchangé. */
 const repariert = async () => fgSetzen({ ...(await fgLesen()), status: "Bestätigt" });
-const tun = async (r, fn) => { const D = await sitzung(r); return im(D, () => fn(D.F.fahrgemeinschaftenRepository).then(() => "ok", (e) => String((e && e.message) || e))); };
+const tun = async (r, fn) => { const D = await sitzung(r); return im(D, () => fn(D.F.fahrgemeinschaftenRepository).then(() => D.F._fgGlockenRuhe()).then(() => "ok", (e) => String((e && e.message) || e))); };
 const glocke = async (r, id) => { const D = await sitzung(r); return (await im(D, () => D.R.list(WER[r]))).find((n) => n.id === id) || null; };
 const lesen = async (r, id) => { const D = await sitzung(r); await im(D, () => D.R.markGelesen(WER[r], id)); };
 const ICH = { maId: KONTEN.A.maKv, name: KONTEN.A.name };
