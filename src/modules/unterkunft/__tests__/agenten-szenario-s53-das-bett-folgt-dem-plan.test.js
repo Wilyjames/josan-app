@@ -202,8 +202,8 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
     const satz = hausKonfliktSatz([{ haus: "P-UK-HAUS-LINDEN-S53", wer: KOPF,
       von: VON, bis: BIS_ROSEN }]);
     expect(satz).toContain("P-UK-HAUS-LINDEN-S53");
-    expect(satz).toContain(VON);
-    expect(satz).toContain(BIS_ROSEN);
+    expect(satz).toContain("14.09.2026");   // n°157 : l'écran dit TT.MM.JJJJ
+    expect(satz).toContain("18.09.2026");
     // Signature S98 reprise : la phrase de l'ecran n'est PAS celle du
     // Verlauf — elle se recompose, ses mots passent par tt().
     expect(satz).not.toBe(hausWarnungText([{ haus: "P-UK-HAUS-LINDEN-S53", wer: KOPF,

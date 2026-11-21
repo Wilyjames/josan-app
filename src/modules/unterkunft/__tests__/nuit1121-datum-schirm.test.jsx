@@ -112,7 +112,7 @@ describe("n°157 ② — l'écran Entscheidung", () => {
   const stueck = (html, anker) => {
     const i = html.indexOf(`data-anker="${anker}"`);
     expect(i, `l'ancre ${anker} n'est pas rendue`).toBeGreaterThan(-1);
-    return html.slice(i, html.indexOf("</div>", i));
+    return html.slice(i, html.indexOf("</span></span>", i));
   };
 
   it("« entschieden von … am 27.09.2099 »", () => {
@@ -129,6 +129,10 @@ describe("n°157 ② — l'écran Entscheidung", () => {
     expect(hist).toContain("Entschieden am 27.09.2099");
     expect(hist).toContain("05.10.2099 → 08.10.2099");
     expect(hist).not.toMatch(ISO);
+    // … et le motif au-dessus : « Zeitraum geändert 05.10.2099 → 08.10.2099 → 05.10.2099 → 09.10.2099 ».
+    const nb = html.slice(html.indexOf('data-anker="unterkunft-entscheidung.fall.neubewertung"'), i);
+    expect(nb).toContain("05.10.2099 → 08.10.2099 → 05.10.2099 → 09.10.2099");
+    expect(nb).not.toMatch(ISO);
   });
 });
 
