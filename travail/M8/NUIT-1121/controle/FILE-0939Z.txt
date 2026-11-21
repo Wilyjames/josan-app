@@ -1,0 +1,6 @@
+CONTRÔLE DU PLAN M6 · FILE.md e603a028d7 2026-11-21T10:38:40+01:00 · prod = 726322de76 · 2026-11-21T09:40:08Z
+branches hors prod (hors têtes hotfix) : 66 · ABSENTES de FILE.md : 0 · têtes PÉRIMÉES : 0 · lignes EN PROD fausses : 0 · neuves (< 30 min, pas encore un écart) : 2
+
+  NEUVE     m8/nuit-pose-conf2-1b-1121 @d7fd95c631 (poussée il y a 2 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-pose-homonym-1121 @79757d4384 (poussée il y a 18 min : M6 a 30 min pour l'inscrire)
+VERDICT : PLAN À JOUR
