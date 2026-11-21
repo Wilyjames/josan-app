@@ -59,16 +59,16 @@ n	branche@tete	verdict	priorite	mesure(present/applicable/conflit)	raison
 58	m1/ba-05-a7w03r01-abandon-1111@a2b0d5f2fc	REFUSÉ	-	15/3/8	branche « abandon » ; ses 3 migrations jamais posées
 59	a/perf-plan-2-verlauf-1111@78bc3693bc	PLUS TARD	P2	0/0/1	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
 60	a/u-app3-archiv-1112@19d42293a9	REFUSÉ	-	0/1/3	clé planung:woche_archivieren refusée
-61	m2/hotfix-ln-zeitraum-1111@6da4d2d25e	PLUS TARD	P2	6/0/7	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
+61	m2/hotfix-ln-zeitraum-1111@6da4d2d25e	PLUS TARD	P2	6/0/7	MESURE-E2 : ROUGE sur la prod → dossier de décision F3 → M3
 62	m2/koepfe-direkt-1112@01aaed3445	REFUSÉ	-	0/1/0	« NON PROPOSÉ au montage, gardée pour la trace » (message du commit)
 63	a/u-app1-1111@2d45e51239	ABSORBÉ	-	230/4/172	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
-64	a/u-app3-fzteam-1112@4568b863f0	PLUS TARD	P2	4/2/10	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-65	m1/ba-14-t07-1112@ecbd0c08eb	PLUS TARD	P2	1/0/1	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
+64	a/u-app3-fzteam-1112@4568b863f0	PLUS TARD	P2	4/2/10	MESURE-E2 : ROUGE sur la prod → dossier de décision F3 → M3
+65	m1/ba-14-t07-1112@ecbd0c08eb	ABSORBÉ	-	1/0/1	mesure ma MESURE-E2 (carte prod) : vert
 66	m2/josan-ja7-rp-1112@88f6c955cc	REFUSÉ	-	0/1/2	clé josan.vorwarnen refusée
 67	m2/t14-union-archiv-1112@efc1a78605	REFUSÉ	-	0/1/1	clé planung:woche_archivieren refusée
-68	m2/zero-ein-fix-stunden-1111@a000822ffa	PLUS TARD	P2	0/1/0	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
+68	m2/zero-ein-fix-stunden-1111@a000822ffa	PLUS TARD	P2	0/1/0	MESURE-E2 : ROUGE sur la prod → dossier de décision F3 → M3
 69	claude/refonte-frontend-2026@57fdde804b	REFUSÉ	-	0/0/1	ui:responsive_gesamt_fein refusée (breiteFein)
-70	coord/dispo-saldo-wochenplan@561e628e7f	PLUS TARD	P2	0/0/2	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
+70	coord/dispo-saldo-wochenplan@561e628e7f	PLUS TARD	P2	0/0/2	MESURE-E2 : ROUGE sur la prod → dossier de décision F3 → M3
 71	coord/essai-train-ma-5@07a1c713ac	ABSORBÉ	-	54/3/105	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
 72	coord/hotfix-schicht-mi5-t23@3f0a1c56bb	ABSORBÉ	-	25/3/27	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
 73	coord/hotfix-schicht-mi5-t25@07b308b885	ABSORBÉ	-	5/4/14	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
@@ -76,15 +76,15 @@ n	branche@tete	verdict	priorite	mesure(present/applicable/conflit)	raison
 75	coord/hotfix-schicht-mi5@e4fd7ea276	ABSORBÉ	-	10/3/27	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
 76	coord/hotfix-schicht-x-mae@369a4ab3f6	ABSORBÉ	-	10/3/27	train ancien : migrations déjà en prod (même fichier) ; wa_ohne_schluessel renuméroté 20261113432940 en prod
 77	cpu/plan-woche-schreiben-schneller@15945679ab	ABSORBÉ	-	1/0/0	migrations déjà en prod (même fichier), code présent
-78	fix/cockpit-k10-kompass-name-lnf@5598a160c1	PLUS TARD	P2	0/1/1	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-79	fix/cockpit-k10-kompass-name@1ff24099c1	PLUS TARD	P2	0/1/1	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
+78	fix/cockpit-k10-kompass-name-lnf@5598a160c1	PLUS TARD	P2	0/1/1	MESURE-E2 : ROUGE sur la prod → dossier de décision F3 → M3
+79	fix/cockpit-k10-kompass-name@1ff24099c1	PLUS TARD	P2	0/1/1	MESURE-E2 : ROUGE sur la prod → dossier de décision F3 → M3
 80	fix/r31-css-responsive-gesamt@8e376e27a5	REFUSÉ	-	1/0/3	clé ui:responsive_gesamt refusée
-81	fix/w1b-ma-projektion@80fbf9a7f5	PLUS TARD	P2	0/2/4	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-82	josan-band-chic@b28a616c8c	PLUS TARD	P2	0/0/1	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-83	m2/fix-nach-versand-client-1111@6578e2aa0a	PLUS TARD	P2	2/0/3	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
+81	fix/w1b-ma-projektion@80fbf9a7f5	PLUS TARD	P2	0/2/4	MESURE-E2 : ROUGE sur la prod → dossier de décision F3 → M3
+82	josan-band-chic@b28a616c8c	PLUS TARD	P2	0/0/1	MESURE-E2 : inexécutable sur la prod
+83	m2/fix-nach-versand-client-1111@6578e2aa0a	ABSORBÉ	-	2/0/3	mesure ma MESURE-E2 (carte prod) : vert
 84	m2/zero-plan-woche-archiv-1112@a3d89a4320	REFUSÉ	-	0/1/1	clé planung:woche_archivieren refusée
-85	mises-a-jour-374-379@b4b2c130ba	PLUS TARD	P2	0/0/7	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
-86	p4-korrektur-ln-leistungszeitraum@84cceb4a6f	PLUS TARD	P2	0/0/4	aucune fusion pure possible (conflits contre 2fa30c8c64) : d'abord MESURER — rejouer le banc rouge de la branche sur la prod ; vert = ABSORBÉ ; rouge = lot NEUF réécrit (carte, clé AUS, R9, cmp paie AN/AUS, OUI M3)
+85	mises-a-jour-374-379@b4b2c130ba	PLUS TARD	P2	0/0/7	MESURE-E2 : ROUGE sur la prod → dossier de décision F3 → M3
+86	p4-korrektur-ln-leistungszeitraum@84cceb4a6f	PLUS TARD	P2	0/0/4	MESURE-E2 : inexécutable sur la prod
 87	coord/lohn-mineurs: migration 20261107155100	ABSORBÉ	-	-	mesure F3 ym13 : effet déjà en prod via 20261113433000_ld7_lohnfreigabe_brutto_recht ; NE JAMAIS POSER (déferait la v2)
 88	coord/lohn-ouverts: migration 20261107190100	ABSORBÉ	-	-	mesure F3 ym13 : effet déjà en prod via 20261113433000_ld7_lohnfreigabe_brutto_recht ; NE JAMAIS POSER (déferait la v2)
 89	m3/t44-p1-p54c-1116@9e449f6a4c	ABSORBÉ	-	-	P54c ancêtre de la prod puis remplacé par P54 d1/d2 (58859d4b6f) : ne jamais rebâtir (F3 hliq, vérifié M3)
