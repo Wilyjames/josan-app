@@ -27198,7 +27198,7 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:3664",
+     "zeile": "src/modules/material/repository.js:3692",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
