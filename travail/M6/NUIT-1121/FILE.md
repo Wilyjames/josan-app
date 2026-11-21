@@ -293,7 +293,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | train | à la pose |
 | 250 | [condition] n°173 contre G1c : « Lohn vorläufig » doit rester hors du balai statistik:alarm_glocken_raeumen_1121 (dr1a, 0r1n) | — | clés, PAIE | avant G1c |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | clé | avant allumage |
-| 252 | [question] EXCEPTIONS.tsv : 5 entrées NON CONFIRMÉ (n°20, conf2-rouges, teamfil, ks-glocke-wieder, css-gefahr-knopf) à faire signer (ccqw, hwk4, n6o5, n4b7) | — | — | posée au propriétaire 06:2xZ |
+| 252 | [question] EXCEPTIONS.tsv : 5 entrées NON CONFIRMÉ (n°20, conf2-rouges, teamfil, ks-glocke-wieder, css-gefahr-knopf) à faire signer (ccqw, hwk4, n6o5, n4b7) | — | — | TRANCHÉ par M3 (2uck) : les 5 sont EXCEPTÉES (doublon, remplacé, effet nul, constat retiré, bancs rouges déjà dans les têtes) ; inscrit EXCEPTIONS.tsv |
 | 253 | [question] clés AUS par règle à passer en exception signée : josan.vorwarnen, ui:responsive_gesamt(+fein), schreib_zeile.eventlog, smart.kein_modell, zeit:zf_mineurs, ArbZG, urlaub_kuerzung, ist_schritte, auth:ma_sitzung_id, ma:homonym_kein_namensrueckfall (hwk4) | — | clés | posée au propriétaire 06:2xZ |
 | 254 | [question] auteur « Claude » sur le commit 2fa30c8c64 (N2, en prod) : signalé, non réécrit (n6o5, n4b7) | — | — | DIT au propriétaire 06:2xZ |
 | 255 | [question] CTRL : 20 clés comptées par l'outil contre 21 dans N2, laquelle manque ? (d2pe) | — | clés | à CTRL |
