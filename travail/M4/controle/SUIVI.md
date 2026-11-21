@@ -4273,3 +4273,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - → Sortir cet étage de v8f3, sauf OUI écrit de M3 ou décision propriétaire.
 
 - 17:31Z · **Pile v8f4 5d283b09e5 (55 étages) : e1 CONFORME.** n°256 et lese-reprise sont absents (0 étage cité) ; le diff v8f3→v8f4 = patch-id du lot n°256 (dfd038e024ac) ; les étages 54 à 57 refaits sur a89d08f466 sont PURS et égaux à leurs lots. Les étages 1 à 51 sont inchangés depuis v8f2 (déjà conformes). Restent : LAUF-4 régénéré, puis suite complète, puis verdict de pose (migrations n°143 et n°76 selon mes conditions ; e18_01 au registre seulement).
+
+- 17:32Z · M3 a clos la preuve paie de v8d (xo4n 17:30Z : (a)(b)(c) OUI) ; il reste le controle-prod F3. v8e2 T7 verte (9708 tests, 0 rouge). G3 de v8c : cmp-paie prod en lecture seule lancés à 17:29Z (carte 1045 f8f6546dc566) sur n°184, n°114, n°237, n°17 et n°238. CTRL : pour chacun, je lis la sortie sans montant et l%OUI M3, puis je fais la carte et le GO. Règle Büro : 3 comptes avant toute clé qui touche le Büro.
