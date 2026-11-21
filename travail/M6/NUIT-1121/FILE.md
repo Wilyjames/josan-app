@@ -16,6 +16,7 @@
 | 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @5c52a5b983 | app 1 ligne | rendu ; banc hors ligne attendu ; train d'app |
 | 13 | css-d-plan-ist-gold | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | app, App.jsx 1+/1− l.11774 (couleur) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | app, App.jsx 1+/1− l.20167 + repository.js | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
+| 15 | DURCH-1 constat sur position périmée | m8/nuit-conf2-rouges-1121 @d3ebb8649e (banc rouge seul) | app, PAIE | décidé : APRÈS CONF2-1, SEUL, OUI M3 ; mesure anwesen/ist/psaq d'abord |
 | T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
