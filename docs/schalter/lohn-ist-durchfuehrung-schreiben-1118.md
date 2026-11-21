@@ -30,3 +30,10 @@ Dans les deux cas rien n'était faux en base, mais l'écran se taisait. Maintena
 - `IST_DURCHFUEHRUNG_FEHLER_TEXT` : « Ist-Zeit freigegeben. Die Durchführung konnte nicht gesetzt werden — bitte erneut versuchen. »
 `fehler: kein_lohn` (la garde de rôle : aucune étape tentée) reste comme aujourd'hui. AUS : identique à aujourd'hui. Aucune écriture ne change.
 Banc : `src/__tests__/lohn-1117/ist-durchfuehrung-schreiben.test.js`, vraies pannes (lecture et écriture) simulées sur le vrai chemin `istSetzen`, Berlin et UTC.
+
+## Essai R9 (staging) — trois défauts corrigés (19.11.2026, HF ist-durch R9)
+Sous AN seulement. AUS (clé absente ou autre valeur) : identique. Aucune écriture nouvelle, aucun montant ni calcul touché.
+- **Lecture de la semaine tombée** (`planungRepository.readWeek`, ou un module qui ne se charge pas) : l'erreur était avalée par `zeitbefund/repository.js` (`schritte = null`) et l'écran disait vert. Maintenant `schritte` porte `fehler: …` et l'écran affiche `IST_BESTAETIGUNG_UNLESBAR_TEXT` (texte ci-dessus). Rien n'est écrit.
+- **Écriture de la Durchführung mise en file** (erreur 500, coupure) : `sSet` se résout et la file renvoie seule. Avant, le rapport disait `gesetzt` et l'écran vert. Maintenant (instantané de la file avant/après, `lib/nichtGesendet.js`) `schritte.durchfuehrung = "wartet: noch nicht gesendet"` et l'écran affiche « Ist-Zeit freigegeben. Die Durchführung ist noch nicht gesendet — sie wartet auf diesem Gerät und wird automatisch nachgesendet. » L'envoi automatique reste. Le refus 403 garde son message (`IST_DURCHFUEHRUNG_FEHLER_TEXT`).
+- **Durchführung « nicht durchgeführt » posée à la main** : elle n'est pas écrasée (inchangé), mais `wochenStatus` saute cette Schicht, et l'écran disait « Schicht offen ». Maintenant `schritte = "schon: Durchführung von Hand gesetzt"` et l'écran affiche « Ist-Zeit freigegeben. Die Durchführung wurde schon von Hand gesetzt und bleibt, wie sie ist. »
+Banc : `src/__tests__/hf-istdurch-r9-1119/` (rouge sur f406d4fdea, vert après).
