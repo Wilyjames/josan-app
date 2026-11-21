@@ -11,7 +11,7 @@
 //  Le banc joue la porte réelle des cloches en mémoire (DEMO) et lit la source
 //  de l'écran pour le câblage (un écran ne se monte pas ici).
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
@@ -48,10 +48,54 @@ describe("mitteilungen · une Mitteilung supprimée retire sa cloche", () => {
     await expect(mitteilungGlockeZurueck({ id: "m-1", maId: "ma-7", from: "dispo" }, kaputt)).resolves.toEqual({ entfernt: 0 });
   });
 
-  it("l'écran : 🗑 « löschen » retire la cloche APRÈS une suppression acceptée", () => {
+  it("l'écran : 🗑 « löschen » passe par la porte du lot, avec l'écrivain et la porte des cloches", () => {
     const zeile = ECRAN.split("\n").find((l) => l.includes('tt("Diese Nachricht löschen?")'));
     expect(zeile, "la ligne du bouton 🗑").toBeTruthy();
-    expect(zeile).toMatch(/setMsgs\(p=>\(p\|\|\[\]\)\.filter\(x=>x\.id!==m\.id\)\)/);
-    expect(zeile, "refus de l'écriture → aucune cloche retirée").toMatch(/!==false\)mitteilungGlockeZurueck\(m,notificationsRepository\)/);
+    expect(zeile).toMatch(/\)\)mitteilungLoeschen\(m,setMsgs,notificationsRepository\);\}\}/);
+  });
+});
+
+describe("mitteilungen · interrupteur mitteilungen:loeschen_glocke_1121", () => {
+  const m = { id: "m-1", maId: "ma-7", from: "dispo", text: "x" };
+  const liste = [{ id: "m-0" }, m];
+
+  it("le nom de la clé, et AUS par défaut", async () => {
+    const { LOESCHEN_GLOCKE, loeschenGlockeAn } = await laden();
+    expect(LOESCHEN_GLOCKE).toBe("mitteilungen:loeschen_glocke_1121");
+    expect(loeschenGlockeAn()).toBe(false);
+  });
+
+  it("AUS : le 🗑 d'aujourd'hui — setMsgs appelé une fois, tout de suite, NON attendu ; aucune cloche touchée", async () => {
+    const { mitteilungLoeschen } = await laden();
+    const setMsgs = vi.fn(() => new Promise(() => {}));               // un écrivain qui ne répond jamais ne retient rien
+    const repo = { zurueckziehenAlle: vi.fn() };
+    const r = mitteilungLoeschen(m, setMsgs, repo, { an: () => false });
+    expect(r).toBeUndefined();
+    expect(setMsgs).toHaveBeenCalledTimes(1);
+    expect(setMsgs.mock.calls[0][0](liste)).toEqual([{ id: "m-0" }]);  // le même filtre qu'avant
+    await new Promise((ok) => setTimeout(ok, 30));
+    expect(repo.zurueckziehenAlle).not.toHaveBeenCalled();
+  });
+
+  it("AN : écriture acceptée → la cloche du message part ; écriture REFUSÉE (false) → aucune cloche retirée", async () => {
+    const { mitteilungLoeschen } = await laden();
+    const repo = { zurueckziehenAlle: vi.fn(async () => ({ entfernt: 1 })) };
+    await mitteilungLoeschen(m, vi.fn(async () => true), repo, { an: () => true });
+    await vi.waitFor(() => expect(repo.zurueckziehenAlle).toHaveBeenCalledWith(["mitteilung:m-1:ma:ma-7"]));
+    const repo2 = { zurueckziehenAlle: vi.fn() };
+    expect(await mitteilungLoeschen(m, vi.fn(async () => false), repo2, { an: () => true })).toBe(false);
+    await new Promise((ok) => setTimeout(ok, 30));
+    expect(repo2.zurueckziehenAlle).not.toHaveBeenCalled();
+  });
+
+  it("AN, HORS LIGNE : la porte des cloches ne répond jamais — le geste rend la main dès que l'écriture a répondu", async () => {
+    const { mitteilungLoeschen } = await laden();
+    const repo = { zurueckziehenAlle: vi.fn(() => new Promise(() => {})) };
+    const r = await Promise.race([
+      mitteilungLoeschen(m, vi.fn(async () => undefined), repo, { an: () => true }),
+      new Promise((ok) => setTimeout(() => ok("HAENGT"), 1000)),
+    ]);
+    expect(r).not.toBe("HAENGT");
+    expect(repo.zurueckziehenAlle).toHaveBeenCalledTimes(1);
   });
 });
