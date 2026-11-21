@@ -42,9 +42,9 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 | demande | agent | état |
 |---|---|---|
 | R9 local kraftstoff:konto_verwaist_1119 | M8.fuhrpark | demandé |
-| R9 local material:miete_ende_projekt_abschluss | M8.material | PASS (réserve de droits à lever), transmis à M6 |
+| R9 local material:miete_ende_projekt_abschluss | M8.material | PASS, réserve de droits levée (00:31Z), transmis à M6 |
 | R9 local verwaltung:lesefehler_nicht_planbar | M8.personal | ÉCHEC provisoire : clé inerte, valeur « ein » ; transmis à M6 |
-| enquête abwesenheit:zurueck_frisch | M8.personal | demandé |
+| enquête abwesenheit:zurueck_frisch | M8.personal | rendue : oubli (lot P102 de M3), allumable après R9 + OUI de M3 (demandé 00:34Z) |
 | enquête netz:app_config_wache | M8.fuhrpark | demandé |
 
 ## Défauts trouvés non corrigés
@@ -61,6 +61,11 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 | Banc uk11-austritt-monat-geschlossen rouge à partir du 01.12 (banc ou app ?) | M8.projektierung | mesure horloge décalée (M8.material) | à trancher |
 | Monde des bancs navigateur (welt.mjs) : semaines semées jusqu'au 03.01.2027 seulement | M8.material | hypothèse, non mesurée | signalé à M6 |
 
+| Material « Verlust melden » : la décision du bureau ne sonne pas chez le Mitarbeiter | M8.material | lecture (repository.js l. 3672–3693) | décision (champ maId à ajouter) : M6 / propriétaire |
+| Le serveur donne state:projekte à tout compte Disposition, alors que la vue Projekte n'est au menu que de quelques profils | M8.material | banc PGlite | constat ; décision du propriétaire |
+
 ## Questions au propriétaire
 - Cible tactile mobile : 44 px (loi 185, banc css-cibles-app-1111) ou 48 px (ordre de la nuit) ? En attendant : sous 44 = cassé.
 - Écriture de test en staging pour les agents M8 : non tant qu'il ne l'a pas dit à F3.
+- « Verlust melden » : faut-il une cloche chez le Mitarbeiter quand le bureau tranche sa déclaration de perte ?
+- Lecture des projets : tout compte Disposition peut lire la liste des projets côté serveur ; est-ce voulu ?
