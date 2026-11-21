@@ -135,3 +135,4 @@ LOT suite n°15 retrait attend envoi (material, CTRL 9wal)	m8/nuit-retrait-atten
 LOT n°234 refus glocke msgs (material, RENDU 335d70adba)	m8/nuit-refus-glocke-msgs-1121
 LOT n°238 fuhrpark-abzug-melde (ma, RENDU 7fbbb27314)	m8/nuit-fuhrpark-abzug-melde-1121
 n°188 A = pose de clé vorschlag_glocke_weg (avec G4a, propriétaire) ; C/D bloqués liste FG (M6 rp3r)	—
+LOT n°189 fuelreq-ecart-vorbehalt (lohn, 7 cas en 1 lot, clé kraftstoff:offline_vorbehalt_1121 AUS, RENDU dbce97cd41)	m8/nuit-fuelreq-ecart-vorbehalt-1121
