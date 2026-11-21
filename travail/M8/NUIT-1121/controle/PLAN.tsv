@@ -219,3 +219,6 @@ OUTIL cmp-paie v4 lancé staging par M6 : IDENTIQUE ×2, témoins clés IDENTIQU
 OUTIL cmp-paie v4 VALIDE (M3 296l : témoin prod DIFFÉRENT) ; témoin jetable inutile, supprimé par lohn	m8/nuit-cmp-paie-outil-1121 @81401788c3
 LOT n°178 ETAT-CIBLE garde schaden_handfahrt_zaehlt (F3, M6 4la0)	m8/nuit-schaden-handfahrt-1121 @1e7853286e
 DOC R9 chemins G4 avec effet (ma, M6 f2ux)	R9-CHEMINS-G4.md
+LOT p056 banc seul, étage 27 (F3, M6 32eh) ; fusion pure v8d 18/18	m8/nuit-p056-anker-1121 @1a6c0e4872
+CHAÎNE point fixe v8d+27 : portes 0, horodatages+kopf seuls → pas de régénération (6vm2)	essai local 546115ecb1 (non poussé)
+SUITE uk-03 borne 120000 banc seul (tjw3) — attend GO CTRL, puis projektierung	m8/nuit-uk03-borne-1121 (à créer, parent 910f842c21)
