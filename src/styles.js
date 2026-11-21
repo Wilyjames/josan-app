@@ -2741,9 +2741,9 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-pt.rueck i,.kf-pt.rueck span{color:var(--tx-muted)}
 .kf-pt em{font-style:italic;color:var(--tx-muted);font-size:var(--fs-xs)}
 .kf-vorschlag{background:linear-gradient(135deg,${C.primPale},${C.skyPale});border:1px solid ${C.primSoft};border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:3px}
-.kf-vt{font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:${C.primDeep}}
+.kf-vt{font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:${C.primDeep}}[data-theme=dark] .kf-vt{color:var(--akzent)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-vv{font-size:var(--fs-5xl);font-weight:900;color:${C.ink}}
-.kf-vh{font-size:var(--fs-xs);font-weight:700;color:${C.amber}}
+.kf-vh{font-size:var(--fs-xs);font-weight:700;color:${C.amber}}[data-theme=dark] .kf-vh{color:var(--st-warn)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-liste{display:flex;flex-direction:column;gap:9px}
 /* 02.10.2026 · Wortlaut 368 : l hote de la chaine (ErsatzKetteHost), meme pas que la liste. */
 .kf-host{display:flex;flex-direction:column;gap:9px}
@@ -2786,7 +2786,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-bew-n{flex:1;color:var(--tx-muted);font-size:var(--fs-xs);min-width:120px}
 .kf-bew-d{color:${C.slate2};font-size:var(--fs-xxs)}
 .kf-bew-b.neg{color:${C.red}}
-.kf-bew-b.pos{color:${C.green}}
+.kf-bew-b.pos{color:${C.green}}[data-theme=dark] .kf-bew-b.pos{color:var(--st-ok)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-item{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
 .kf-item.orange{border-left-color:${C.amber}}
 .kf-item.gruen{border-left-color:${C.green}}
@@ -2824,7 +2824,7 @@ button.kf-item-z-klick:focus-visible{outline:2px solid var(--c-gold,#C29A4B);out
    chiffre, juste par la nature. */
 .kf-spring{opacity:.45;font-size:1.1em;line-height:1}
 button.kf-item-z-klick:hover .kf-spring{opacity:.9}
-.kf-frei{color:${C.green};font-weight:700}
+.kf-frei{color:${C.green};font-weight:700}[data-theme=dark] .kf-frei{color:var(--st-ok)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-chip{font-size:var(--fs-xxs);font-weight:var(--fw-text);padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 /* F1 (04.09) : .wchip a recu ce filet apres « Ausfallschicht unbezahlt » ; ses cinq soeurs gardaient le nowrap qui les fait deborder — un jeton de deux lignes reste un jeton. */
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
@@ -3046,7 +3046,7 @@ td.red,td.red b{color:${C.red}}
 .kf-datei{display:inline-flex;flex-direction:column;gap:6px}
 .kf-datei-bild{max-width:min(340px,100%);border:1px solid ${C.line};border-radius:11px;box-shadow:var(--sh)}
 .kf-pruef{border:1.5px dashed ${C.blue};background:#F3F7FC;border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}
-.kf-pruef-h{font-size:var(--fs-sm);color:${C.blue}}
+.kf-pruef-h{font-size:var(--fs-sm);color:${C.blue}}[data-theme=dark] .kf-pruef-h{color:var(--st-info)}/* M8 21.11 : en sombre, le jeton clair du thème (lisible ≥ 4,5:1) */
 .kf-pruef-vs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .kf-pruef-box{display:flex;flex-direction:column;gap:2px;border:1px solid ${C.line};border-radius:11px;padding:8px 14px;background:#fff}
 .kf-pruef-box b{font-size:var(--fs-2xl);color:${C.ink}}
