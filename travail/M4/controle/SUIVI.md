@@ -4445,3 +4445,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - M3 h8oi : point commun noté. Ses remarques sur SUIVI-M6 visent le fichier de M6, pas le mien.
 - 19:27Z · **Alignement n°148 f47619c97d : CONFORME.** Bancs CTRL : 173 fichiers (gate-sweep, appelants, ancres App.jsx, les 4 bancs de texte avec le delta, t36, t40, zf-*), 1846 ✓, 0 rouge.
   - Conditions : la confirmation écrite de M3 pour l'extension du delta ; l'empilage APRÈS la pose de v8f4, avec e1 et ces bancs plus banc-spielen sur la nouvelle tête ; un R9 d'affichage (cas homonyme + cas renommé) avant l'allumage de ma:sakra_maid_1121.
+- 19:35Z · **Suite v8f4, T5 : 3 rouges réels** (lauf4/heritage ⑤, rechte/rollen-inventar-wache ①, w2/m02-manifest-rekonstruktion). Rejoués par CTRL : VERTS sur la prod adf5082f8f, ROUGES sur la base v8f4 5d283b09e5 et sur 91fb41e1ff. Ils viennent donc des 55 premiers étages. Bisection CTRL en cours par fichier. **Pas de verdict de pose v8f4.**
