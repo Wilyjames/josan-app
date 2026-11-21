@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 15:42 (Berlin). 403 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 15:43 (Berlin). 403 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -309,7 +309,7 @@ Mis à jour : 21/11 15:42 (Berlin). 403 sujets. Page : https://claude.ai/artifac
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
 | 247 | [condition] CTRL P4/P5 : CONF2-1 posé EN DERNIER, OUI M3 reconfirmé si la tête change ; migrations n°54 et n°5 en premier, seules (6ymz) | — | À LA POSE, VALABLE : migrations n°54 et n°5 seules et EN PREMIER (clients pas en prod), CONF2-1 en dernier |
-| 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | avant G3 |
+| 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | Protocole G3 M3 52bs (clé, carte avant n°+sha, cmp sans montant → OUI M3 → carte + GO CTRL → pose, +5). G3 avec code en prod : erinnern_glocke, qualifiziert_glocke (cloches, R9 effet, sans cmp) ; ist_durchfuehrung_schreiben_1118 + n°17/114/237/238 APRÈS pose v8c. Büro : 3 comptes lecture seule avant tout G3 Büro (M3 moqn). |
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
 | 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | ACCORD DU PROPRIÉTAIRE 13:5xZ. G4a EN PROD (n°401) ; qm EN PROD CLOS (n°402). G4b : R9 ersetzt_hinweis PASS C4/C9 (CTRL) ; R9 entfernen_reihenfolge AVEC EFFET au staging par l'app (OUI CTRL voie a, conditions : R9 Testperson + PDF test seuls, relevés md5/version avant/après, aucune notification vers une vraie personne sinon STOP, nettoyage par l'app) — fixtures demandées à F3 (f2ux) → carte G4b 1045 dbb8cd9cf19f recalculée par CTRL. G4c et erinnern/qualifiziert : R9 avec effet, même règle. |
