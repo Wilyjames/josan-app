@@ -3802,3 +3802,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - bestaetigung + kollision* : 105 fichiers verts, 1 sauté. Le sauté est av-03-05 .rouge, qui est dans la liste de référence.
   - OUI M3 rétabli (y84b). Il remonte en haut de B4 par une fusion pure, avec diff = lot.
 - Tête de pile finale (B4 + migrations + 97+98) : suite COMPLÈTE obligatoire (n°7) avant la pose ; et e2/e3 étage par étage comme pour v7r.
+
+- 12:07Z · **PILE v7r cfd4523eb1 : À REPRENDRE (étages n°160, n°142 et n°190).**
+  - Morsure CTRL sur gate-sweep.test.js : 726322 41/41 ; aed97c776f (avant n°160) 41/41 ; 6c4f7fe689 (étage n°160) 3 rouges ; cfd4523eb1 3 rouges.
+  - Cause : fuhrparkRepository.fahrzeugAnfrageErledigen et .loeschen passent de NOTIFICATION gruen à ohne. Le constat F3 (p7sm) est confirmé. L'étage n°190 a en plus le rouge tank-notfall-ghost, remède 63a3fff0ad + title M3 (4irw).
+  - L'e2 de v7r n'avait joué que T1, T2 et le piège : le rouge est attrapé avant la pose.
+  - Conséquence : B4 hérite du rouge par v7r. Les étages 160/142/190 sont à refondre avec les remèdes ; puis e1 CTRL (pureté, étage = lot), et une suite complète sur la tête finale.
+- 12:07Z · **ÉCART CTRL n°160/n°142** : je les avais jugés CONFORMES à 10:49Z sur lecture du code, sans faire tourner gate-sweep, alors que les deux touchent fuhrpark/repository.js.
+  - Nouvelle règle CTRL : tout lot qui touche un *Repository (data/repositories ou modules/*/repository.js) doit passer gate-sweep.test.js avant mon CONFORME.
