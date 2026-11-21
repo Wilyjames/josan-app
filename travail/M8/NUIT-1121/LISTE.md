@@ -19,6 +19,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 | lot | branche | agent | état |
 |---|---|---|---|
 | p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | M8 | RENDU à M6 00:02Z (banc seul) |
+| chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @4bd82a5c31 | M8.personal | RENDU à M6 00:16Z (lot d'app ; complément hors ligne demandé) |
 
 ## Fichiers uniques pris
 | fichier | lignes | agent | lot |
