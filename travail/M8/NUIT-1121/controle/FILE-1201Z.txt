@@ -1,0 +1,15 @@
+CONTRÔLE DU PLAN M6 · FILE.md 018e754b64 2026-11-21T13:03:32+01:00 · prod = 726322de76 · 2026-11-21T12:03:48Z
+branches hors prod (hors têtes hotfix) : 132 · ABSENTES de FILE.md : 0 · têtes PÉRIMÉES : 3 · lignes EN PROD fausses : 0 · neuves (< 30 min, pas encore un écart) : 6
+
+  PÉRIMÉE   m8/nuit-schulung-zuweisung-glocke-1121 — tête actuelle d872e1de3c jamais citée ; la ligne de FILE.md cite : 
+  PÉRIMÉE   m8/nuit-tank-kollision-text-1121 — tête actuelle 6f66198819 jamais citée ; la ligne de FILE.md cite : @4fbd3d36d5 @621393fd8e @b6613f61e8 @c3bf6de0f8 
+  PÉRIMÉE   m8/nuit-uk-glocke-hintergrund-reste-1121 — tête actuelle c4b129b563 jamais citée ; la ligne de FILE.md cite : 
+
+  NEUVE     m8/nuit-bett-glocke-jumeaux-1121 @7e5c235788 (poussée il y a 26 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-brett-version-signiert-1121 @645ae5452d (poussée il y a 3 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-conf2-2-1121 @f5dd748635 (poussée il y a 5 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-fz-anfrage-glocke-weg-1121 @26d139a3ce (poussée il y a 1 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-fz-gegenteil-glocke-1121 @f13b70ab1a (poussée il y a 1 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-sie-texte-n98-1121 @787766da52 (poussée il y a 19 min : M6 a 30 min pour l'inscrire)
+VERDICT : PLAN À REPRENDRE — 0 absente(s), 3 périmée(s), 0 faux « EN PROD »
+FINI
