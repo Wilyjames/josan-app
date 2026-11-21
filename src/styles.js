@@ -9094,12 +9094,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kst-breit{grid-column:1 / -1}
 .kst-quelle,.lnwv-quelle{margin:0;color:${C.slate};font-size:var(--fs-sm)}
 .kst-codes{border-top:1px solid ${C.lineSoft};padding-top:10px}
-.kst-codes h5{margin:0 0 6px;font-size:var(--fs-md);color:${C.slate}}
+.kst-codes h5{margin:0 0 6px;font-size:var(--fs-md);color:var(--tx-muted)} /* M8 21.11 : jeton — en sombre l'encre claire restait à 2,8:1 ; clair identique */
 .kst-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
 .kst-tab th{text-align:left;color:${C.slate};font-size:var(--fs-xs);padding:4px 6px;
  border-bottom:1px solid ${C.line};font-weight:700}
 .kst-tab td{padding:6px;border-bottom:1px solid ${C.lineSoft};vertical-align:top;color:${C.ink}}
-.kst-fn-name,.kst-kandidat,.kst-grund{display:block;color:${C.slate};font-size:var(--fs-xs);margin-top:2px}
+.kst-fn-name,.kst-kandidat,.kst-grund{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px} /* M8 21.11 : jeton, comme l. 9097 */
 .kst-verboten{color:${C.red};font-weight:700;font-size:var(--fs-xs)}
 .kst-code-feld{width:64px;min-height:44px;text-align:center;text-transform:uppercase;
  background:${C.paper};color:${C.ink};border:1px solid ${C.line};border-radius:10px;
