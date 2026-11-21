@@ -108,7 +108,7 @@
 | 103 | zeitbefund : cloche « bitte qualifizieren » jamais retirée + 2 constats abwesenheit (whb7) | rien codé | paie / heures | EN PROD 09:37:52Z avec HN5 (zeitbefund-qualifiziert) |
 | 104 | check-in corrigé à quatre yeux (team_checkin_korrigieren) : aucune cloche au travailleur (v4ef C) | m8/nuit-checkin-korrektur-glocke-1121 @47c5f81b95 | heures | RENDU (M8.lohn hcqr+5b6v ; texte figé M3 egv8) ; clé zeit:checkin_korrektur_glocke_1121 AUS ; train suivant |
 | 105 | « Schulung zuweisen » : écrit côté serveur, aucun effet chez le travailleur (v4ef B) | rien codé | écran neuf ou cloche sous clé | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
-| 106 | dispoteam : envoi et réaction du canal Disposition↔Disposition attendent la cloche (v4ef E) | noté | aucun travailleur touché | CONSTAT Projektierung : VIVANT (Disposition seule) — senden/reagieren attendent la cloche (nachrichtenRepository.js:100/177), bouton bloqué → LOT cloche en tâche de fond, clé AUS neuve → F3 (prio basse) |
+| 106 | dispoteam : envoi et réaction du canal Disposition↔Disposition attendent la cloche (v4ef E) | noté | aucun travailleur touché | RENDU F3 : m8/nuit-dispoteam-glocke-hintergrund-1121 @8da813a193 → revue CTRL, train |
 | 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (c80k, base N1) | ma-app.js l.533, CSS ; sans clé | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 108 | netz:app_config_wache (enquête 34ce : saine) | — | interrupteur seul | EN DERNIER et SEULE ; 4 passes de staging manquent |
 | 109 | doublon probable d une fiche Mitarbeiter (mesure homonymes : 1 nom, 2 fiches) | constat | données | DÉCIDÉ 5A : le propriétaire vérifie et corrige lui-même |
@@ -427,3 +427,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 383 | [info] branche du n°188 | m8/nuit-fg-handfahrten-glocken-1121 @abc27ed60d | — | voir n°188 |
 | 384 | [info] branche du n°289 | m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 | — | voir n°289 |
 | 385 | [info] branche du n°15 | m8/nuit-retrait-attend-envoi-1121 @803f8c3c3f | — | voir n°15 |
+| 386 | [info] branche du n°106 | m8/nuit-dispoteam-glocke-hintergrund-1121 @8da813a193 | — | voir n°106 |
