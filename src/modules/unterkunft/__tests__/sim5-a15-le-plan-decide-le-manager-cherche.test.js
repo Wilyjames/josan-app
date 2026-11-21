@@ -114,8 +114,8 @@ describe("A15 ③ — la tache NOMMEE du Unterkunft-Manager", () => {
     expect(UK_SUCHE_LESER).toContain("unterkunft");
     expect(a.text).toContain("Sverre Morgental");
     expect(a.text).toContain("Speyer Bf");
-    expect(a.text).toContain("2026-11-02");
-    expect(a.text).toContain("2026-11-06");
+    expect(a.text).toContain("02.11.2026");
+    expect(a.text).toContain("06.11.2026");
     expect(a.naechte).toBe(4);      // du 02 au 06 : quatre nuits
   });
 
@@ -148,8 +148,8 @@ describe("A15 ④ — l'avis « freigegeben » a la personne concernee", () => {
     expect(h.typ).toBe(UK_FREIGABE_TYP);
     expect(h.an).toBe("ma:sverre-morgental");
     expect(h.naechte).toBe(4);
-    expect(h.text).toContain("2026-11-02");
-    expect(h.text).toContain("2026-11-06");
+    expect(h.text).toContain("02.11.2026");
+    expect(h.text).toContain("06.11.2026");
   });
 
   it("⑭ il ne nomme AUCUNE maison tant qu'aucune n'est choisie", () => {

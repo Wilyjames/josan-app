@@ -62,13 +62,13 @@ describe("n°102 · prévenir la personne qu'on loge", () => {
     await unterkunftRepository.belegen("u1",
       { maId: "ma-02", name: "FINALTEST-MA-02", von: "2026-08-17", bis: "2026-09-30" }, "Unterkunft");
     const n = gesendet.find((x) => x.an === "ma:ma-02");
-    expect(n.text).toContain("2026-08-17 → 2026-09-30");
+    expect(n.text).toContain("17.08.2026 → 30.09.2026");
   });
 
   it("④ période ouverte : « offen », pas une date inventée", async () => {
     await unterkunftRepository.belegen("u1",
       { maId: "ma-02", name: "FINALTEST-MA-02", von: "2026-08-17" }, "Unterkunft");
-    expect(gesendet.find((x) => x.an === "ma:ma-02").text).toContain("2026-08-17 → offen");
+    expect(gesendet.find((x) => x.an === "ma:ma-02").text).toContain("17.08.2026 → offen");
   });
 
   it("⑤ l'id est déterministe — rejouer remplace, n'empile pas (règle 19)", async () => {

@@ -18,7 +18,7 @@ import { heuteIso } from "../../lib/dates.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { UNTERKUNFT_KEY, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "./repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
+import { UNTERKUNFT_KEY, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "./repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js"; import { datumDe } from "./logic.js";
 
 /** Ce séjour peut-il être retiré (et non clôturé) ? */
 export const aufenthaltKuenftig = (b, heute = heuteIso()) =>
@@ -43,7 +43,7 @@ const _roh = {
       try {
         await notificationsRepository.sende({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
           typ: "unterkunft_zugewiesen", prioritaet: "wichtig", titel: "Aufenthalt entfernt",
-          text: `${u.name} — ${b.von} → ${b.bis || "offen"} entfällt.`, ziel: { view: "unterkunft" } });
+          text: `${u.name} — ${datumDe(b.von)} → ${b.bis ? datumDe(b.bis) : "offen"} entfällt.`, ziel: { view: "unterkunft" } });
       } catch (e) { console.warn("[unterkunft] aufenthalt entfernt", e); }
     }
     // MOD-1111 (n°359, n°315) : le geste qui RETIRE l'occupation retire ses cloches — « ohne Konto », « Bett doppelt », « zwei Häuser ».
