@@ -16067,7 +16067,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-
       <div className="fin-form">
         <DatumFeld className="inp" value={fTxt} onChange={e=>setFTxt(e.target.value)}/>
         <button className="btn-ghost sm" onClick={addF}>{tt("+ Feiertag")}</button></div>
-      <div>{(Z.feiertage||[]).map(d=>(<span key={d} className="wchip" style={{background:"var(--feiertag-fl, #F6EFDD)",color:"var(--feiertag-tx, #8F7434)",margin:"0 6px 6px 0",display:"inline-flex",alignItems:"center",gap:6}}>
+      <div>{(Z.feiertage||[]).map(d=>(<span key={d} className="wchip" style={{background:"var(--feiertag-fl, #F6EFDD)",color:"var(--feiertag-tx, #6F5926)",margin:"0 6px 6px 0",display:"inline-flex",alignItems:"center",gap:6}}>
         {d}<button className="edp-del" aria-label={tt("Entfernen")} style={{fontSize:"var(--fs-md)"}} onClick={()=>delF(d)}>{tt("×")}</button></span>))}</div>
     </Sec>
   </div>);
