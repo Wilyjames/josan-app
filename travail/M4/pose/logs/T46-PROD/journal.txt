@@ -54,3 +54,6 @@ TRAIN HN5 — m6/hn5-fix-1121 @726322de76 (arbre 8be82d912c63) ; verdict CTRL 09
 TRAIN HN6+7 — m8/nuit-hotfix-n67-1121 @910f842c21 ; verdict CTRL otu4 11:53Z : POSE CONFORME (build CTRL pqi4xmG5)
 - 11:57:07Z → 11:57:42Z staging (wt-skript @910f842c21, status vide) npm run -s deploy:staging EXIT 0 ; staging sert index-BsUQu3s-.js (curl) ≠ pqi4xmG5 → PROD EN ATTENTE de l'explication CTRL (porte témoin jusqu'à 12:27Z).
 - 12:19Z CTRL : NON PROD (vendor diffère : 973705 o contre 973654 o, répartition pdf/xlsx). Porte témoin fermée 12:27Z sans pose. M6 : npm ci sur lockfile → toujours BsUQu3s-/Dl7oRmOv ; 726322 rebâti ici → Vrkq4shf (≠ DEtoqbm8 du matin, même machine) → environnement de build M6 non reproductible ; proposé : CTRL pose depuis son environnement (pqi4xmG5).
+- 12:23Z CTRL bv1f : GO PROD, écart expliqué (rolldown range par chemin absolu ; build CTRL /home/user/wt-zz = BsUQu3s-/Dl7oRmOv, 134 assets identiques à l'octet au staging).
+- 12:24:32Z → 12:24:55Z staging (wt-skript @910f842c21, status vide) npm run -s deploy:staging EXIT 0 ; staging sert index-BsUQu3s-.js (curl).
+- 12:25:05Z → 12:25:44Z PROD npm run -s deploy (wt-skript @910f842c21), EXIT 0, GO CTRL bv1f ; avant : index-DEtoqbm8.js (HN5) ; après : index-BsUQu3s-.js servi (curl josan-cockpit.de). Retour possible : redeploy 726322de76.
