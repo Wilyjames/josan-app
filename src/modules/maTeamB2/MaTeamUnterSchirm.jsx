@@ -78,7 +78,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     const gesendet = txt;   // t-mateam PR-ma-c-07 : ce qui est tapé PENDANT l'envoi reste (règle de TeamFil)
     try {
       const r = await senden(entwurf.current, gesendet, zitat && zitat.id ? zitat.id : null);
-      if (r.ok) { entwurf.current = null; setTxt((jetzt) => brouillonNachSenden(gesendet, jetzt)); setZitat(null); setGrund(null); } else if (r.grund) setGrund(r.grund);
+      if (r.ok) { entwurf.current = null; setTxt((jetzt) => brouillonNachSenden(gesendet, jetzt)); setZitat(null); setGrund(r.grund || null); } else if (r.grund) setGrund(r.grund);
     } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
   };
   return (
