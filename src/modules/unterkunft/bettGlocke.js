@@ -4,7 +4,7 @@
 //  ligne (sim5-t6u-cascade-16 ⑨), il ne grandit pas.
 // ============================================================
 import { bettKonflikte } from "./logic.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { nachlaufZurueckziehen } from "./glockenUnterwegs.js";   // suite n°15 : glocke:retrait_attend_envoi_1121 (AUS)
 /* ============================================================
  *  « BETT DOPPELT BELEGT » SURVIVAIT À SON PROBLÈME.
  *  La cloche `uk-bett-doppelt:<haus>:<belegung>` se posait à `belegen` et à
@@ -21,7 +21,7 @@ export async function raeumeBettDoppelt(uAlt, uNeu, belegungId) {
   for (const bid of ziele) {
     const b = ((uNeu && uNeu.belegungen) || []).find((x) => x && x.id === bid);
     if (b && bettKonflikte(uNeu, b, { ausser: bid }).length) continue;
-    try { await notificationsRepository.zurueckziehen(`uk-bett-doppelt:${(uAlt || uNeu).id}:${bid}`); }
+    try { const gid = `uk-bett-doppelt:${(uAlt || uNeu).id}:${bid}`; await notificationsRepository.zurueckziehen(gid); nachlaufZurueckziehen(gid, (x) => notificationsRepository.zurueckziehen(x)); }   /* suite n°15 : AN → si un envoi du même id est en route, un second retrait part à sa fin, en tâche de fond (le geste n'attend pas) */
     catch (e) { console.warn("[unterkunft] Bett-doppelt zurückziehen", e); }
   }
 }

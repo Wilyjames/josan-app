@@ -17,7 +17,7 @@ import { clean } from "../../lib/format.js";
 import { heuteIso } from "../../lib/dates.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { nachlaufZurueckziehen } from "./glockenUnterwegs.js";   // suite n°15 (M8 nuit 21.11) : glocke:retrait_attend_envoi_1121, AUS
 import { UNTERKUNFT_KEY, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "./repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js"; import { datumDe } from "./logic.js";
 
 /** Ce séjour peut-il être retiré (et non clôturé) ? */
@@ -47,7 +47,7 @@ const _roh = {
       } catch (e) { console.warn("[unterkunft] aufenthalt entfernt", e); }
     }
     // MOD-1111 (n°359, n°315) : le geste qui RETIRE l'occupation retire ses cloches — « ohne Konto », « Bett doppelt », « zwei Häuser ».
-    try { for (const d of UNTERKUNFT_BELEGUNG_EMPFAENGER) await notificationsRepository.zurueckziehen(`uk-belegt-namenlos:${d}:${b.id}`); await notificationsRepository.zurueckziehen(`uk-haus-doppelt:${id}:${b.id}`); } catch (e) { console.warn("[unterkunft] aufenthalt entfernt", e); }
+    try { for (const d of UNTERKUNFT_BELEGUNG_EMPFAENGER) await notificationsRepository.zurueckziehen(`uk-belegt-namenlos:${d}:${b.id}`); await notificationsRepository.zurueckziehen(`uk-haus-doppelt:${id}:${b.id}`); nachlaufZurueckziehen([...UNTERKUNFT_BELEGUNG_EMPFAENGER.map((d) => `uk-belegt-namenlos:${d}:${b.id}`), `uk-haus-doppelt:${id}:${b.id}`], (x) => notificationsRepository.zurueckziehen(x)); } catch (e) { console.warn("[unterkunft] aufenthalt entfernt", e); }
     await raeumeBettDoppelt(u, neu, b.id);
     try { queryClient.invalidateQueries({ queryKey: ["unterkunft"] }); } catch { /* hors app */ }
     return b;

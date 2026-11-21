@@ -33,7 +33,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
-import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js"; import { unterwegsMerken, nachUnterwegs } from "./glockenUnterwegs.js";   /* suite n°15 (M8 nuit 21.11) : glocke:retrait_attend_envoi_1121, AUS */
 import { schalterAn } from "../../data/backendFlag.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
@@ -1022,9 +1022,9 @@ export const UNTERKUNFT_ENTSCHEIDUNG_KEY = "state:unterkunft_entscheidungen";
 export const UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY = "state:unterkunft_entscheidung_regeln";
 
 /** Notification best-effort (miroir des benachrichtige_* serveur) — un échec de cloche ne doit jamais faire échouer l'action métier. */
-async function meldeAlle(liste) { try { imHintergrund(() => notificationsRepository.sendeAlle(liste), "[unterkunft] notification"); } catch (e) { console.warn("[unterkunft] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
+async function meldeAlle(liste) { try { imHintergrund(() => unterwegsMerken((liste || []).map((x) => x && x.id), notificationsRepository.sendeAlle(liste)), "[unterkunft] notification"); } catch (e) { console.warn("[unterkunft] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
 async function melde(n, ausser = null) {
-  try { imHintergrund(async () => { if (ausser && await ausser()) return; await notificationsRepository.sende(n); }, "[unterkunft] notification"); }   // NUIT 21.11 (n°158) · règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le geste ET la file du magasin ; `ausser` : la lecture « déjà là ? » (UK-10) se fait à la place de la cloche dans la file, derrière celles qui la précèdent
+  try { imHintergrund(async () => { if (ausser && await ausser()) return; await unterwegsMerken(n && n.id, notificationsRepository.sende(n)); }, "[unterkunft] notification"); }   // NUIT 21.11 (n°158) · règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le geste ET la file du magasin ; `ausser` : la lecture « déjà là ? » (UK-10) se fait à la place de la cloche dans la file, derrière celles qui la précèdent
   catch (e) { console.warn("[unterkunft] notification", e); }
 } /* NUIT 21.11 (n°158) — LA FILE DES CLOCHES DU MODULE : poses ET retraits partent EN TÂCHE DE FOND, l'un après l'autre dans l'ordre où les gestes les ont demandés (comme avant, quand chaque geste les attendait), sans qu'aucun geste ne les attende. Un appel MUET ne retient le suivant que UK_GLOCKE_FRIST_MS ; un refus est avalé (console.warn, même étiquette), comme avant. `_ukGlockenRuhe` : pour les bancs, rend la main quand la file est vide. */ export const UK_GLOCKE_FRIST_MS = 4000; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, UK_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _ukGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); }
 /** AUDIT-KOSTEN K10/K10b — la cloche de l'homme (même id que `belegen` : remplacée, jamais doublée). */
@@ -1086,7 +1086,7 @@ async function meldeBelegungMa(u, b, titel) {
 async function zieheBelegungOhneKontoZurueck(belegungIds = []) {
   for (const bid of (belegungIds || []).filter(Boolean))
     for (const drole of UNTERKUNFT_BELEGUNG_EMPFAENGER)
-      try { imHintergrund(() => notificationsRepository.zurueckziehen(`uk-belegt-namenlos:${drole}:${bid}`), "[unterkunft] Belegung-ohne-Konto zurückziehen"); }
+      try { imHintergrund(() => nachUnterwegs(`uk-belegt-namenlos:${drole}:${bid}`, () => notificationsRepository.zurueckziehen(`uk-belegt-namenlos:${drole}:${bid}`)), "[unterkunft] Belegung-ohne-Konto zurückziehen"); }
       catch (e) { console.warn("[unterkunft] Belegung-ohne-Konto zurückziehen", e); }
 }
 
@@ -1148,7 +1148,7 @@ async function meldeHausDoppelt({ unterkunftId, haus, belegung, konflikte, akteu
  *  tête ne dort plus deux fois. Best-effort, comme toute cloche. */
 async function zieheHausDoppeltZurueck(unterkunftId, belegungId) {
   if (!unterkunftId || !belegungId) return;
-  try { imHintergrund(() => notificationsRepository.zurueckziehen(`uk-haus-doppelt:${unterkunftId}:${belegungId}`), "[unterkunft] Haus-doppelt-Meldung zurückziehen"); }
+  try { imHintergrund(() => nachUnterwegs(`uk-haus-doppelt:${unterkunftId}:${belegungId}`, () => notificationsRepository.zurueckziehen(`uk-haus-doppelt:${unterkunftId}:${belegungId}`)), "[unterkunft] Haus-doppelt-Meldung zurückziehen"); }
   catch (e) { console.warn("[unterkunft] Haus-doppelt-Meldung zurückziehen", e); }
 }
 
@@ -1236,7 +1236,7 @@ export function nachfassGlocken(unterkuenfte = [], datum = new Date()) {
 async function zieheNachfassZurueck(unterkunftId, belegungId) {
   if (!unterkunftId || !belegungId) return;
   for (const drole of UNTERKUNFT_NACHFASS_EMPFAENGER)
-    try { imHintergrund(() => notificationsRepository.zurueckziehen(nachfassGlockenId(drole, unterkunftId, belegungId)), "[unterkunft] Nachfass-Meldung zurückziehen"); }
+    try { imHintergrund(() => nachUnterwegs(nachfassGlockenId(drole, unterkunftId, belegungId), () => notificationsRepository.zurueckziehen(nachfassGlockenId(drole, unterkunftId, belegungId))), "[unterkunft] Nachfass-Meldung zurückziehen"); }
     catch (e) { console.warn("[unterkunft] Nachfass-Meldung zurückziehen", e); }
 }
 
@@ -1247,7 +1247,7 @@ async function zieheNachfassZurueck(unterkunftId, belegungId) {
 async function zieheKapazitaetZurueck(unterkunftId) {
   if (!unterkunftId) return;
   for (const drole of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
-    try { imHintergrund(() => notificationsRepository.zurueckziehen(`uk-kap:${drole}:${unterkunftId}`), "[unterkunft] Kapazität-Meldung zurückziehen"); }
+    try { imHintergrund(() => nachUnterwegs(`uk-kap:${drole}:${unterkunftId}`, () => notificationsRepository.zurueckziehen(`uk-kap:${drole}:${unterkunftId}`)), "[unterkunft] Kapazität-Meldung zurückziehen"); }
     catch (e) { console.warn("[unterkunft] Kapazität-Meldung zurückziehen", e); }
 }
 
@@ -2681,7 +2681,7 @@ export async function unterkunftProblemErledigen(id, { antwort, akteur, drole, s
     details: { haus: p.haus || null, text: p.text } });
   if (p.maId) await melde({ id: `uk-problem-antwort:${id}`, an: "ma:" + p.maId, typ: "unterkunft_problem_erledigt", prioritaet: "info",
     titel: `Unterkunft-Problem erledigt${p.haus ? ": " + p.haus : ""}`, text: a, ziel: { tab: "profil" } });
-  try { imHintergrund(() => notificationsRepository.zurueckziehenAlle(UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => ukProblemGlockenId(id, d))), "[unterkunft] notification zurückziehen"); }
+  try { imHintergrund(() => nachUnterwegs(UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => ukProblemGlockenId(id, d)), () => notificationsRepository.zurueckziehenAlle(UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => ukProblemGlockenId(id, d)))), "[unterkunft] notification zurückziehen"); }
   catch (e) { console.warn("[unterkunft] notification zurückziehen", e); }
   queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
   return neu;
