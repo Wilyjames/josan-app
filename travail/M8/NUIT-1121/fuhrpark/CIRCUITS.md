@@ -61,3 +61,4 @@ Suite 21.11 (réécritures et cloches VIVANTES) :
 - n°55 suite (12:54Z) : ABSORBÉ — mitarbeiter_entfernt déjà journalisé (verwaltung/repository.js:1263 e313aaff9d ; StammdatenSchirm.jsx:488 d03f5114bd) ; invisible tant que verlauf:ganz=aus. RENDU l11k.
 - n°54 recalé v8f (17:37Z) : @84f1657e98 sur m6/pile-v8f2-1121 @32f7553eb4, migration 20261121030000 md5 363be0ed (non posée).
 - n°54 v8f4 (17:42Z) : @ea7133f8f1 sur m6/pile-v8f4-1121 @5d283b09e5 — REMPLACE -v8f-1121 @84f1657e98 (base v8f2, abandonnée).
+- n°188 E nom (18:25Z) : @4c9b499aca sur v8f4 @c402e8e0cb, rueckzugAbspielen{zurueckziehen→ruecknehmen}, banc-spielen 165/165 ; szenario.28 6.2 rouge déjà sur la base.
