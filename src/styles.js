@@ -434,7 +434,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .table-scroll{overflow:auto;max-height:62vh}
 .table-scroll thead th{position:sticky;top:0;z-index:2;background:#fff;border-bottom:none;box-shadow:inset 0 -2px 0 ${C.prim}}
 td.r,th.r{white-space:nowrap}
-.tbl{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
+.tbl{width:100%;border-collapse:collapse;font-size:var(--fs-md)}@media (max-width:420px){.cock-cols .table-scroll .tbl.monat-ist th,.cock-cols .table-scroll .tbl.monat-ist td{padding-left:var(--sp-1);padding-right:var(--sp-1)}}
 .tbl th{text-align:left;font-size:var(--fs-xxs);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.5px;padding:7px 8px;border-bottom:2px solid ${C.prim};white-space:nowrap}
 .tbl td{padding:8px;border-bottom:1px solid ${C.lineSoft};vertical-align:middle}.tbl .r{text-align:right}
 /* 12.10.2026 · phase D (M3 : .pet 22 fois, 2,87 et 2,75 en CLAIR sur les
