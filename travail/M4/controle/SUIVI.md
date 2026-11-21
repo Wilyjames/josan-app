@@ -3578,3 +3578,19 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 21.11 04:35Z · relève : bus vide ; prod N1 inchangée. N2 : ma tranche 7 FINIE = verlauf-lohn-kosten ② (charge), n486 (env), p084-05 (hérité ; le banc corrigé eec4a46546 n'est PAS dans N2, il reste au train de bancs) ; tranche 8 m1-m5 vertes. Attente M6 1-2 + piège, ASM 3-4, Projektierung 5-6.
 - 21.11 04:44Z · N2 NOUVELLE TÊTE DE POSE @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + scripts/rechte/rollen-inventar-bestand.json (+19/−1). Défaut trouvé en tranche 5 (Projektierung) : rollen-inventar-wache ①, liste de rôles neuve ESK_PROFILE (lot n°35, glockenNachEntscheidung.js:31). CTRL : ESK_PROFILE = ["einsatzleiter","projektmanager"] = LN_ABLEHNUNG_EMPFAENGER (managementRepository.js:273), inscrite « empfaenger », même étiquette « neu: glocke.ln_ablehnung » que l'entrée existante ; aucun droit. rollen-inventar-wache : ROUGE 1/13 sur 7bb3913653, VERT 13/13 sur 2fa30c8c64. Aucune tranche à rejouer : le fichier n'est lu que par ce banc, rejoué sur la nouvelle tête. ACCEPTÉ.
   ÉCART DE REVUE CTRL : ma grille (et celle de mes lecteurs) cherchait les fichiers de droits (rechteKatalog, roles, role_permissions, rechte-saat), PAS les listes de rôles neuves dans le code, que garde le Rollen-Inventar. Grille complétée : « toute constante neuve qui liste des profils/rôles → Rollen-Inventar ».
+
+## 21.11 04:45Z · VERDICT POSE PROD train N2 @2fa30c8c64 (arbre d3790d7d3fef) — CONFORME
+- Base N1 8986bb8c7f (prod). 30 lots revus (gzh1), composition vérifiée (fusions auto pures), chaîne + inscription Rollen-Inventar (2fa30c8c64, acceptée 7lue). 0 migration, 0 droit, 0 clé refusée, 0 trailer, 0 écriture paie/temps ; 21 clés neuves AUS.
+- Suite entière (sur 7bb3913653, seul le JSON du Rollen-Inventar diffère, banc rejoué sur 2fa30c8c64 : 13/13) : 1 f1 ⑥ (charge, 7/7 seul) ; 2 gardes p015, be-2309 VERT ; 3 garde ; 4 vert ; 5 rollen-inventar-wache (DÉFAUT, corrigé en 2fa30c8c64) + garde verw-c ; 6 vert ; 7 verlauf-lohn-kosten (charge) + n486 (env) + p084-05 (hérité) ; 8 vert ; piège 38/38 ; eslint 0 (M6).
+- Build CTRL 2fa30c8c64 = index-r_2VbG_5.js = build M6. be-2309 vert seul sur la tête (CTRL).
+- CONDITIONS (une par ligne) :
+  C1. staging même arbre = index-r_2VbG_5.js ; paquet prod = index-r_2VbG_5.js, sinon STOP.
+  C2. +5 : carte 1022 23c6cf55c813 INCHANGÉE (les 21 clés restent AUS) ; err24 bruit ; 0 × 4xx neuf.
+  C3. R9 staging, VU à l'écran : 8d22a7709a, bouton rouge « gefahr » (encre blanche).
+  C4. R9 staging, VU : 8cd7321694, pastilles Bereitschaft (contraste).
+  C5. R9 staging, VU : 9415a4ae5f, barre « Fragen » du Josan-Assistent à 390 px (le bouton flottant ne la couvre pas).
+  C6. R9 staging, VU : f5162b1fba, boutons « ⬇ CSV » de la Buchhaltung Unterkunft.
+  C7. R9 staging, VU : 31ae5bda96, montant Leerstand en thème sombre.
+  C8. R9 staging, VU : ab1606f5b9, note Reihenfolge der Kategorien (Datencenter).
+  C9. Pour les lots sans données de staging (02499d69f9 dates des cloches Dispo, aa3f44388f texte Checkliste, a8acf79e8f texte Privat, da5d53c67f « Gesendet — Ansicht nicht aktualisiert », ea2a9c68f1 toasts LN, et les 4 lots « seit » 6966f5fd80 / 60de6ea1c8 / e438785234 / d15131037f) : chunk servi + banc vert, ACCEPTÉ d'avance (pas de données de test à créer).
+  C10. Après la pose, avant tout allumage : fiche docs/schalter de projekte:nachtrag_glocken_1121 écrite ; les 3 clés verwaltung d'a4b02be053 allumées une par une, chacune avec sa carte CTRL.
