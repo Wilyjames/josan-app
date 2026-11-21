@@ -61,6 +61,7 @@
 | 56 | verlust-glocke | m8/nuit-verlust-glocke-1121 @5c6a660abb (complément clé + PGlite à venir) | app (material, JSX), clé material:verlust_entscheid_glocke_1121 AUS | train N2 |
 | 57 | css-d-kraftstoff-datum | m8/nuit-css-d-kraftstoff-datum-1121 @224c897f9a (arbre 327b59f84694) | styles.js 2+/2− (l.2787, 3064) | portes 0 ; train styles.js |
 | 58 | css-sombre-lnw-dokument | m8/nuit-css-sombre-lnw-dokument-1121 @ca29cf7f4f (arbre 3be8d71b8ee2) | styles.js 2+/2− + LnManagementView.jsx 1+/1− | LAUF 4 à 0 ; train styles.js (chaîne au train) |
+| 59 | css-d-glocke-schliessen (+ n°26) | m8/nuit-css-d-glocke-schliessen-1121 @90aaed4ec3 (arbre 132be30466b9 ; contient ca32891128) | styles.js l.2490, 2519 (+ 2482) | REMPLACE n°26 dans le train styles.js |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
