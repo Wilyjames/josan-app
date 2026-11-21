@@ -18,7 +18,9 @@ vi.mock("../../bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", ma
 vi.mock("../homonymSchalter.js", () => ({ HEUTE_HOMONYM: "maheute:homonym_maid_1121", heuteHomonymAn: () => KLE.wert }));
 
 import { emptyBlock } from "../../../lib/woche.js";
-import { heuteSchichten, wocheMoSo } from "../logic.js";
+import * as logik from "../logic.js";
+import { weekEinsaetze } from "../../../lib/woche.js";
+const { heuteSchichten, wocheMoSo } = logik;
 
 const N = "Erfunden, Hans";
 const leer = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" });
@@ -90,6 +92,28 @@ describe("Heute — clé du lot AUS (défaut) : la base, mae:client allumée", (
     const mit = wocheMoSo(d, N, JETZT, "ma-2"), ohne = wocheMoSo(d, N, JETZT);
     expect(mit.find((t) => t.idx === 2).schichten).toHaveLength(2);
     expect(JSON.stringify(mit)).toBe(JSON.stringify(ohne));
+  });
+});
+
+// R9 local (21.11) : sous la clé, la carte « weitere Schichten » de Heute montrait encore la Schicht de l'homonyme —
+// elle vient de la Mappe (lib/sakra-mappe.js), lue par le nom. Heute retire de CETTE liste les Schichten de l'autre fiche.
+describe("Heute — la liste de la Mappe (lue par le nom) sans les Schichten de l'autre fiche", () => {
+  const d = daten([kasten("ERFUNDEN-NORD", 2, "07:00-15:00", ["ma-1"]), kasten("ERFUNDEN-SUED", 2, "14:00-22:00", ["ma-2"]), kasten("ERFUNDEN-ALT", 2, "18:00-20:00", [""])]);
+  const mappe = () => weekEinsaetze(d.weeks[0]).filter((e) => e.name === N).map((e) => ({ einsatz: { id: e.id, weekTag: e.weekTag, baustelle: e.baustelle } }));
+
+  it("clé an : la Schicht de l'autre fiche tombe ; la mienne et la case sans maId restent", () => {
+    const liste = mappe();
+    expect(liste.map((s) => s.einsatz.baustelle)).toEqual(["ERFUNDEN-NORD", "ERFUNDEN-SUED", "ERFUNDEN-ALT"]);
+    expect(logik.ohneHomonymSchichten(liste, d, N, "ma-1").map((s) => s.einsatz.baustelle)).toEqual(["ERFUNDEN-NORD", "ERFUNDEN-ALT"]);
+    expect(logik.ohneHomonymSchichten(liste, d, N, "ma-2").map((s) => s.einsatz.baustelle)).toEqual(["ERFUNDEN-SUED", "ERFUNDEN-ALT"]);
+  });
+
+  it("clé AUS, mae:client AUS, session sans fiche : la MÊME liste (même référence)", () => {
+    const liste = mappe();
+    KLE.wert = false; expect(logik.ohneHomonymSchichten(liste, d, N, "ma-1")).toBe(liste);
+    KLE.wert = true; AN.wert = false; expect(logik.ohneHomonymSchichten(liste, d, N, "ma-1")).toBe(liste);
+    AN.wert = true; expect(logik.ohneHomonymSchichten(liste, d, N, "")).toBe(liste);
+    expect(logik.ohneHomonymSchichten(null, d, N, "ma-1")).toBe(null);
   });
 });
 
