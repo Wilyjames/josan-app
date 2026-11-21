@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 23:59 (Berlin). 440 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 00:01 (Berlin). 440 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -271,9 +271,9 @@ Mis à jour : 21/11 23:59 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) v8g étage 2 : pile m6/pile-v8g-1121 @50f0e2833b (816b + n°439 8130fed9bf + n°148, patch-id 79e3870e1d36 = lot) ; e1 CTRL demandé |
-| 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @0ebe0671c9 | v8g étage 1 : OUI M3 (0yan/noms) + e1 CTRL CONFORME ; LAUF-4 en cours sur 50f0e2833b ; puis suite complète T1-T8 + piège |
-| 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) e8d19c155b ; v8g étage 3 (pile 11ffc38d6a) ; OUI M3 22:53Z + CTRL e1 CONFORME 23:00Z ; LAUF-4 sur 11ff en cours, puis suite complète |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) v8g étage 2 ; CTRL CONFORME ; tête finale v8g 71d1beb295 ; suite complète lancée 23:01Z ; R9 homonyme + renommé après la pose, avant allumage |
+| 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @0ebe0671c9 | v8g étage 1 ; OUI M3 + CTRL CONFORME (bancs 259 f 4794 ✓) ; tête finale v8g 71d1beb295 ; suite complète lancée 23:01Z |
+| 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) e8d19c155b ; v8g étage 3 ; OUI M3 + CTRL CONFORME ; LAUF-4 fait → tête finale v8g 71d1beb295 ; suite complète T1-T8 + piège lancée 23:01Z |
 
 ## Train des bancs (5)
 
