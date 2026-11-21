@@ -3720,3 +3720,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 09:52Z · CMP G2a IDENTIQUE (tsv 1037 = G2a). 15/20 clés. Carte G2b-3 (sans gesten_ehrlich) 1040 d6539ccb9ab0 ; G2b-3 + gesten = G2b 39aa201fdfd9 (cmp). GO G2b-3 en attente de G2B-PREUVES et des R9.
 
 - 09:56Z · 12 conditions de FILE jugées. LEVÉES : 170, 250 (vérifiée après coup), 245/246 (règles permanentes). À LA POSE : 169, 236, 247 (n°54 et n°5 hors HN5 → l'ordre tient encore), 248, 249. À FAIRE MAINTENANT : 171 (pastille en prod : coût jugé acceptable, R9 de l'en-tête de repli à faire), 172 (n°39 en prod : R9 à 390 px à faire). BLOQUANTE : 251 (allumage n°202). ÉCARTS CTRL : 171 et 250, non relues avant G2a / G1c. Règle ajoutée : relire les [condition] de FILE avant chaque carte.
+
+- 09:58Z · Train des seuls empilé (homonym, vw17, n°190 sur 726322) : OUI sous e1-e5 (même schéma que P1-P6). G2b entier : réserve gesten_ehrlich LEVÉE (lu dans planGesten.js:138 : il supprime une fausse ligne, n'en écrit pas) ; G2B-PREUVES 42/42 ; conditions FILE relues → GO après les 4 R9, carte 1041 39aa201fdfd9.
