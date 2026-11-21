@@ -136,3 +136,27 @@ describe("③ le Mitarbeiter qui a livré éteint SA cloche (sa copie, pas celle
     expect(await glocken()).toHaveLength(1);
   });
 });
+
+describe("④ hors ligne : la clôture n'attend pas le retrait de la cloche", () => {
+  it("`erledigen` rend la main alors que le retrait ne répond jamais", async () => {
+    const { vi } = await import("vitest");
+    await fordern();
+    await warte();
+    const haengt = vi.spyOn(notificationsRepository, "zurueckziehenAlle").mockImplementation(() => new Promise(() => {}));
+    try {
+      const r = await Promise.race([
+        lnAnfrageRepository.erledigen({ key: BOX, grund: "hochgeladen" }),
+        new Promise((res) => setTimeout(() => res("haengt"), 400)),
+      ]);
+      expect(r).toEqual({ geaendert: 1 });
+      expect(haengt).toHaveBeenCalledTimes(1);
+    } finally { haengt.mockRestore(); }
+  });
+
+  it("le hook du dépôt n'attend pas la cloche (appel sans await, épinglé)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const quelle = readFileSync(new URL("../../modules/ln/hooks.js", import.meta.url), "utf8");
+    expect(quelle).toMatch(/void lnAnfrageGlockeNachUpload\(/);
+    expect(quelle).not.toMatch(/await lnAnfrageGlockeNachUpload\(/);
+  });
+});

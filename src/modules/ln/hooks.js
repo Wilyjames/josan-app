@@ -115,7 +115,7 @@ export function useSakraLn(data, name, { onSync, antraege = null } = {}) {
         baustelle: eintrag.baustelle || "",
         datumLabel: eintrag.dd ? dateLabel(eintrag.dd) : "",
       });
-      await lnAnfrageGlockeNachUpload({ key: sakraZielKey(eintrag), name });   // NUIT 1121 : il a livré — sa cloche « bitte hochladen » de cette box tombe (best-effort)
+      void lnAnfrageGlockeNachUpload({ key: sakraZielKey(eintrag), name });   // NUIT 1121 : il a livré — sa cloche « bitte hochladen » de cette box tombe (best-effort, en tâche de fond : le dépôt ne l'attend pas)
       if (onSyncRef.current) await onSyncRef.current();
       refresh();
       return Object.assign(dateien, { lohnMonatZu: (res && res.lohnMonatZu) || null }); // R3.5.1 L-B1 : le Lohnmonat clos voyage jusqu'à l'écran, qui le DIT

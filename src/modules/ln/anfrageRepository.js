@@ -163,8 +163,9 @@ const _lnAnfrageRepositoryRoh = {
     await sSet(LNANFRAGE_KEY, neu);
     invalidate();
     // NUIT 1121 — §11.1 : la cloche disparaît quand le problème est RÉSOLU, et
-    // l'émetteur la retire par l'id déterministe qu'il avait posé. Best-effort.
-    if (glocken.length) await notificationsRepository.zurueckziehenAlle(glocken)
+    // l'émetteur la retire par l'id déterministe qu'il avait posé. Best-effort, et EN TÂCHE DE
+    // FOND : la clôture n'attend pas le retrait (hors ligne, le geste rend la main sans délai réseau).
+    if (glocken.length) Promise.resolve().then(() => notificationsRepository.zurueckziehenAlle(glocken))
       .catch((e) => console.warn("[ln-anfrage] Glocke zurückziehen", e));
     await spure({
       aktion: "ln_anfrage_erledigt", ref: key,
