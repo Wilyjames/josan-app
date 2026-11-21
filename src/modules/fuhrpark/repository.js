@@ -49,7 +49,7 @@ import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis } from "./bussgel
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
  *  Mitarbeiter, le journal et l'écran doivent lire le MÊME mot. */
 export const FZ_ANFRAGE_FAHRZEUG_ENTFERNT = "Fahrzeug entfernt";
-import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn as fpSchalterAn } from "../../lib/schalterKarte.js";   // n°160 (nuit 21.11) : fuhrpark:anfrage_glocke_weg_1121
+import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn as fpSchalterAn } from "../../lib/schalterKarte.js";   // n°160 + n°142 (nuit 21.11) : fuhrpark:anfrage_glocke_weg_1121, fuhrpark:glocke_gegenteil_zurueck_1121
 import { protokollDatumAn, protokollZeitFehler, protokolleVor, protokollWann } from "./protokollZeit.js"; import { fahrzeugAkteAn, protokollMaMeldungen, papierMaMeldung } from "./fahrzeugAkte.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : la cloche MA détaillée (AUS fuhrpark:fahrzeug_akte) */ import { josanFormularAn, formularFehler, formularSauber } from "./josanFormular.js";   /* HF 18.11 : le formulaire papier Josan (AUS fuhrpark:protokoll_josan_formular) */   // T08 (M1.ba-13) : le protocole daté après coup
 
 // Émission cloche best-effort (même pattern que le module material).
@@ -174,7 +174,7 @@ export function fuhrparkBackend() {
 async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von, bis, protokollId = null }) {
   const bez = `${fahrzeug.kennzeichen}${fahrzeug.name ? " · " + fahrzeug.name : ""}`;
   const zeitraum = von ? ` (${String(von).slice(0, 10)}${bis ? " – " + String(bis).slice(0, 10) : ""})` : ""; const seit = new Date().toISOString();   // NUIT 21.11 : l'instant de l'ACTE dans la cloche — sans lui, redonner (ou reprendre) le même véhicule au même homme réémet la même cloche, que `sende` et glocke_senden gardent LUE
-  try {
+  try { fzGegenteilWeg(fahrzeug, mitarbeiterId, alterMaId, bis);   // n°142 (nuit 21.11) : la cloche contraire de la paire, en tâche de fond, sous fuhrpark:glocke_gegenteil_zurueck_1121
     if (mitarbeiterId)
       await notificationsRepository.sende({ an: "ma:" + mitarbeiterId, typ: "fahrzeug_zugeordnet", seit,
         prioritaet: "wichtig", id: `fz-zuordnung:${fahrzeug.id}:${mitarbeiterId}`,
@@ -2166,3 +2166,28 @@ function fzAnfrageAntworten(anfrageId, n) {
   Promise.race([weg.catch((e) => console.warn("[fuhrpark] fz-anfrage zurückziehen", e)), frist])
     .then(() => fpMelden({ ...n, id: "fz-anfrage-antwort:" + anfrageId }));
 }
+
+// ============================================================
+//  NUIT 21.11.2026 · M8.fuhrpark · n°142 — meldeZuordnung : LA CLOCHE CONTRAIRE DE LA PAIRE SE RETIRE. Le nouveau conducteur
+//  reçoit `fz-zuordnung:<F>:<MA>`, l'ancien `fz-entzug:<F>:<MA>` ; rien ne retirait la cloche contraire de la même paire
+//  (après M1 → M2, M1 lisait « zugeordnet » ET « nicht mehr zugeordnet » ; rendue à M1, il lisait encore « entzogen »).
+//  Clé NEUVE AUS : read_from["fuhrpark:glocke_gegenteil_zurueck_1121"] === "an" (fiche docs/schalter/fuhrpark-glocke-gegenteil-zurueck-1121.md).
+//  AN : retrait de `fz-entzug:<F>:<neu>` (Zuordnung EN COURS seulement : une période bornée est de l'historique) et de
+//  `fz-zuordnung:<F>:<alt>` quand l'ancien est prévenu. Ids par paire : un retrait Dispo (tous destinataires) ne touche
+//  personne d'autre. En tâche de fond : le geste n'attend pas. AUS : la prod, appel pour appel.
+//  Empilé sur le n°160 (même fichier) : l'import fpSchalterAn est partagé.
+// ============================================================
+export const FZ_GLOCKE_GEGENTEIL_SCHALTER = "fuhrpark:glocke_gegenteil_zurueck_1121";
+export function fzGlockeGegenteilAn() {
+  try { return fpSchalterAn(FZ_GLOCKE_GEGENTEIL_SCHALTER) === true; } catch { return false; }
+}
+function fzGegenteilWeg(fahrzeug, neuMaId, altMaId, bis) {
+  if (!fzGlockeGegenteilAn() || !fahrzeug || !fahrzeug.id) return;
+  const ids = [];
+  if (neuMaId && !bis) ids.push(`fz-entzug:${fahrzeug.id}:${neuMaId}`);
+  if (altMaId && altMaId !== neuMaId) ids.push(`fz-zuordnung:${fahrzeug.id}:${altMaId}`);
+  if (!ids.length) return;
+  try { Promise.resolve(notificationsRepository.zurueckziehenAlle(ids)).catch((e) => console.warn("[fuhrpark] Gegenteil-Glocke", e)); }
+  catch (e) { console.warn("[fuhrpark] Gegenteil-Glocke", e); }
+}
+
