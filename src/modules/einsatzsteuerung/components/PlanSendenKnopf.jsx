@@ -18,7 +18,7 @@
 //  monde a reçu, la ligne le dit et l'action se tait.
 //  Le corps de l'envoi reste le fabricant unique ../planSenden.js.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react"; import { entferntWiederAn, entferntGlockenLesen } from "../entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS : rien n'est lu)
 import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht, letzterVersand, versandWort } from "../planSenden.js";
@@ -45,9 +45,9 @@ function useSendeLage({ data, week, waState, drole, ausser = null }) {
   const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
   //  Tour 9 (D5, sous mae:client) : la liste des orphelines (state:wa_ohne) entre dans la vue ; la ligne se recalcule à sa lecture. AUS : rien de lu, la vue du 38.
   const maeAn = maeClientAn();
-  const waOhne = useWaOhne();
-  const lage = useMemo(() => planSendenLage({ week, waState: maeAn ? waSicht(waState, waOhne) : waState, stammdaten: data && data.stammdaten, ...(maeAn ? { ausser } : {}) }),
-    [week, waState, waOhne, data, ausser, maeAn]);
+  const waOhne = useWaOhne(); const entfAn = entferntWiederAn(); const [entfernt, setEntfernt] = useState(null); useEffect(() => { if (!entfAn) { setEntfernt(null); return undefined; } let lebt = true; entferntGlockenLesen().then((l) => { if (lebt) setEntfernt(l); }); return () => { lebt = false; }; }, [entfAn, week, waState]);   // CONF2-3 : les cloches « Aus Schicht entfernt », relues quand la semaine ou les envois changent
+  const lage = useMemo(() => planSendenLage({ week, waState: maeAn ? waSicht(waState, waOhne) : waState, stammdaten: data && data.stammdaten, ...(maeAn ? { ausser } : {}), ...(entfernt ? { entfernt } : {}) }),
+    [week, waState, waOhne, data, ausser, maeAn, entfernt]);
   return { darf, lage, maeAn };
 }
 
