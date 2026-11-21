@@ -70,7 +70,7 @@ import { istLnwVorlage } from "./lnwVordruck.js";
 // reçoit `istSakra(data, name)`) : les avis réservés aux Sakra se lisent sous
 // les mêmes jetons dans la Mappe et dans le Schwarzes Brett.
 import { istSakra as istSakraVon } from "../modules/ln/logic.js";
-import { lnRecMitInhalt } from "../modules/ln/logic.js";
+import { lnRecMitInhalt } from "../modules/ln/logic.js"; import { naechsteSchichtenVon, istSakraPerson } from "./homonymRestMaId.js";   // M8 nuit 21.11 · n°139 (clé AUS)
 
 /** Le mot que l'écran écrit quand une source ne s'est pas exprimée. Il est le
  *  MÊME que celui de la file unique : deux mots pour une seule idée finiraient
@@ -110,7 +110,7 @@ const tagVon = (d) => isoDay(d instanceof Date ? d : new Date(d));
  * nuit). La Mappe les rend TOUTES, dans l'ordre de départ : n'en montrer
  * qu'une serait décider à la place de l'homme laquelle compte.
  */
-export function schichtenHeute(data, name, jetzt = new Date()) {
+export function schichtenHeute(data, name, jetzt = new Date(), maId = "") {   // n°139 : maId (sous la clé ma:homonym_rest_maid_1121)
   if (!data || !Array.isArray(data.weeks)) return nichtGemessen();
   const n = txt(name);
   if (!n) return nichtGemessen();
@@ -127,7 +127,7 @@ export function schichtenHeute(data, name, jetzt = new Date()) {
   const gesternBeginn = new Date(tagBeginn); gesternBeginn.setDate(gesternBeginn.getDate() - 1);
   const gestern = tagVon(gesternBeginn);
   const minuten = (hm) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(clean(hm)); return m ? (+m[1]) * 60 + (+m[2]) : null; };
-  const liste = nextShifts(data, n, new Date(gesternBeginn.getTime() + 6 * 36e5))
+  const liste = naechsteSchichtenVon(data, n, maId, new Date(gesternBeginn.getTime() + 6 * 36e5))
     .filter((e) => {
       const t = tagVon(dayDate(e.monday, e.tag));
       if (t === heute) return true;
@@ -756,8 +756,8 @@ export function sakraMappe(data, name, quellen = {}) {
   // Schicht aujourd'hui doit voir ce qu'elle a encore à signer, c'est même
   // exactement le cas qui la laissait sans rien.
   const zurUnterschrift = dokumenteZurUnterschrift(data, q.dokumente, q.person);
-  const sch = schichtenHeute(data, name, jetzt);
-  const istSakra = istSakraVon(data, name);
+  const sch = schichtenHeute(data, name, jetzt, q.person && q.person.maId);   // n°139 : AUS = par le nom, tel quel
+  const istSakra = istSakraPerson(data, name, q.person && q.person.maId);
   if (!sch.gemessen) return { tag: heute, gemessen: false, schichten: null, zurUnterschrift, istSakra };
   const schichten = sch.liste.map((e) => {
     const z = zusatzDerSchicht(data, e);
