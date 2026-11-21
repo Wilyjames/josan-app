@@ -4381,3 +4381,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - n°256 et lese-reprise non ancêtres.
   - Bancs sur la tête lancés (appelants, t36, t40, gate-sweep, banc-spielen, szenario.28 ; ces deux derniers doivent rester rouges seulement par n°188 E et n°199).
   - v8e2 : le GO PROD a croisé le message de M6 ; je l'ai confirmé à 18:20Z.
+
+- 18:22Z · **cmp PROD v8e2 (version 27a65a6f, posée à 18:20:39Z) : IDENTIQUE.** index.html (josan-cockpit.de et www) et les 139 assets servis par la prod sont égaux octet pour octet à builds/v8e2-adf5. **Prod = adf5082f8f + 1048 3331e37e47d6.** Retour arrière : redeploy de 55bb533b71. +5 à 18:25Z, puis M3 (b)+(c), puis le R9 n°184.
