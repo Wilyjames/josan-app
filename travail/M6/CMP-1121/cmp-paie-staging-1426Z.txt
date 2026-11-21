@@ -1,0 +1,20 @@
+cmp-paie-nov v4 81401788c3 — 1er lancement STAGING par M6 (lecture seule), sorties SANS --montants-local
+## 1. même sha ×2, mêmes cartes (14:26:27Z → 14:27:11Z), code 0
+cmp-paie 2026-11 · monde staging · carte lue dans le monde (deux côtés +0/−0 ; avant +0/−0 ; après +0/−0)
+avant 910f842c21 : lignes 14 (Baustelle 12, Büro 2) · md5 176708c83b7d8edfbb1939ef772ea804
+après 910f842c21 : lignes 14 (Baustelle 12, Büro 2) · md5 176708c83b7d8edfbb1939ef772ea804
+VERDICT : IDENTIQUE
+## 2. témoins (14:27:24Z → 14:29:20Z)
+### --apres-an lohn:nz_ohne_pause_1117
+cmp-paie 2026-11 · monde staging · carte lue dans le monde (deux côtés +0/−0 ; avant +0/−0 ; après +1/−0)
+avant 910f842c21 : lignes 14 (Baustelle 12, Büro 2) · md5 176708c83b7d8edfbb1939ef772ea804
+après 910f842c21 : lignes 14 (Baustelle 12, Büro 2) · md5 176708c83b7d8edfbb1939ef772ea804
+VERDICT : IDENTIQUE
+rc=0
+### --apres-aus lohn:grundlohn_je_satz
+cmp-paie 2026-11 · monde staging · carte lue dans le monde (deux côtés +0/−0 ; avant +0/−0 ; après +0/−1)
+avant 910f842c21 : lignes 14 (Baustelle 12, Büro 2) · md5 176708c83b7d8edfbb1939ef772ea804
+après 910f842c21 : lignes 14 (Baustelle 12, Büro 2) · md5 176708c83b7d8edfbb1939ef772ea804
+VERDICT : IDENTIQUE
+rc=0
+LECTURE M6 : étape 1 PASS (IDENTIQUE, code 0). Étape 2 : AUCUN DIFFÉRENT avec deux clés lohn (nz_ohne_pause_1117 AN d'un côté ; grundlohn_je_satz AUS d'un côté). Les cartes sont bien lues (après +1/−0, puis +0/−1), mais le md5 ne bouge pas. Soit ces clés ne touchent pas les 14 lignes de novembre au staging, soit le calcul ne voit pas la carte. Règle M3 wmwx : sans DIFFÉRENT, aucun IDENTIQUE ne vaut OUI → G3 BLOQUÉ. Je n'essaie pas d'autres clés au hasard : F3 (lohn) nomme une clé qui change à coup sûr le calcul de novembre au staging, puis CTRL la valide.
