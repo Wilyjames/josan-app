@@ -129,3 +129,13 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - LOT RENDU n°18 : `m8/nuit-css-d-chatname-1121` @f21e2a5ec5 (contient css-m-chatname) — transmis à M6 (a8qv).
 - Décisions demandées à M6 (ui8d) : source du lot « ersetzt » ; bouton Zurücknehmen du Kraftstoff-Chat.
 - M6 : fz-zuordnung-glocke n°21 (banc PGlite demandé) ; maheute-homonym n°22 (clé neuve + R9) ; bancs-date OUI ; mitteilung-loeschen n°20.
+
+## Ajouts 01:20Z
+- CONF2-1 `m8/nuit-conf2-1-1121` @1b19f6b458 : rejoué (rouge 4/5, vert 8/8), transmis M6 + M3 (nfuv, otow). VERDICT M6 (2z9g) : R1 banc PGlite compte MA / copie KV, R2 lecture fraîche seulement, R3 borne 4 s, + interrupteur `bestaetigung:plan_tor_1121` AUS ; R4 (heure d'origine au rejeu) à M3. Relayé à M8.conf2 (b3tj). EN COURS. Non couverts : fenêtre enregistrement/renumérotation ; file d'un poste Disposition.
+- LOTS RENDUS (rejoués, transmis à M6) : n°19 `m8/nuit-lnw-anfrage-1121` @78f3789d79 (ibwv) · n°20 `m8/nuit-dokument-angefordert-glocke-1121` @2a4b6e9469 (atoa) · n°21 `m8/nuit-css-m-glocke-knopf-1121` @9228c91d55 (d33t) · n°22 `m8/nuit-vw17-lesefehler-inert-1121` @abcf6c72cf, règle du miroir, SEUL, OUI M3 demandé (ig69, n068) · n°23 `m8/nuit-css-d-frage-gefahr-1121` @8d22a7709a (47pt) · n°24 `m8/nuit-css-m-nachweis-1121` @5f63b8bb95 · n°25 `m8/nuit-lnw-datum-1121` @e32ac5ae90.
+- R9 local `abwesenheit:zurueck_frisch` : PASS, rendu à M6 + M3 (7ub6, iyad).
+- MESURES rendues à M6 + M3 (ykhs, o8hc) : homonymes = 1 nom / 2 fiches, 0 présence à tort ; CONF2-3 = 1 cas en novembre (lundi 16.11) sur 33 retraits.
+- Décisions M6 (56dn) : « ersetzt » = (b) conf2 seul sans date → M8.planung ; bouton Zurücknehmen du Kraftstoff-Chat à CODER sous `kraftstoff:chat_zuruecknehmen_knopf_1121` AUS → M8.fuhrpark (après le banc PGlite exigé pour fz-zuordnung n°21 et ks-chat n°25).
+- RELÈVES : M8.projektierung relève 2 = session_016ocQJbYyoUExDXGiHvvtap (uk11 d'abord).
+- EN COURS chez les agents : css-d-glocke-zeit et css-d-glocke-knopf (têtes empilées, M8.css-desktop) ; css-m-antrag-zeile puis 2 lots « sombre » (M8.css-mobile, styles.js l. 2744, 2746, 2789, 2827, 3049) ; mitteilung-loeschen sous clé + banc navigateur (M8.personal) ; bancs-date, verlust-glocke (M8.material) ; unterlage-angefordert (M8.lnw).
+- DÉFAUTS NON CORRIGÉS notés : squelette ~11 s de l'écran Personal sous lecture tombée ; ✎ « bearbeiten » laisse l'ancien aperçu dans la cloche ; « ↩ Antrag zurückziehen » absent de la coquille Team › Gesendet ; carton « Dokument angefordert » fermé par simple lecture de la cloche ; « Erneut erinnern » sur une box LN déjà servie ; ancienne cloche Fahrzeug contraire qui reste.
