@@ -202,3 +202,12 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - CLOS : M8.planung r4 (2 constats à M6 : « Entscheidung zurücknehmen » ne repose pas la cloche « Bitte bestätigen » ; durchfuehrung.setzen attend ses cloches) · M8.conf2 r2 (lot rendu) · M8.material r1 (clos AVEC RÉSERVES : Ausgabe/Übergabe, Rückgabe, pflichten, anschlaege, QM seulement sondés).
 - RELÈVE : M8.material r2 = lecture ligne à ligne des circuits sondés (session lancée 02:48Z, id dans le bus au « en place »).
 - LIGNES PRISES de plus : App.jsx 1988 (M8.ma r2, lot ln-upload-ehrlich) ; styles.js 9097, 9102 (css-desktop r2).
+
+## Ajouts 02:55Z
+- CONF2-1 (n°4) @803156843f : revue CTRL = conforme sous AUS, MAIS réserve à lever avant pose (ausstandFuerTorNehmen ne doit retirer l'entrée de file state:conf2 que si les gestes notés couvrent tout l'écart) → M8.conf2 r2, priorité absolue, une tête de plus.
+- n°27 ks-chat-zuruecknehmen : c583e1c334 NON posable ; borne de 4 s sur la relecture demandée à M8.fuhrpark r3 (M6 n'attend que cette tête).
+- n°63 (ordre M6) : « Entscheidung zurücknehmen » repose la cloche « Bitte bestätigen » — M8.planung r4, branche m8/nuit-zuruecknehmen-glocke-1121, base 5e218490a6, sans clé.
+- n°64 (durchfuehrung.setzen attend ses cloches) : chez M3.
+- n°66 (miroir qui ressert une saisie refusée) : mesure prod faite (41 règles armées ; porte par entrée = fuelreq, antraege, sonstige_antraege) ; matrice PGlite accordée par M6 → M8.conf2 r2 APRÈS la réserve CONF2-1 (branche m8/nuit-storage-miroir-mesure-1121, bancs seuls).
+- RENDUS de plus : css-d-kunden-regeln @05272f5564 (pile n°26 ← 59 ← 62, styles.js l.9097, 9102).
+- RELÈVE lancée 02:48Z : M8.material r2 = session_016ocQJaYqMQkqbQ2xmryphf (circuits seulement sondés, ligne à ligne).
