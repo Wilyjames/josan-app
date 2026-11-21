@@ -3764,3 +3764,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:08Z · HN6+7 fddad43023 (banc hf7 seul, sens gardé et renforcé) : CONFORME, sans suite entière (règle n°7, banc seul) ; build identique pqi4xmG5. Pile v7 5ac4f6afa0 : e1 CONFORME (0 différence d'app avec v6 ; mêmes bundles, vérifié sur le haut vM87Aeah).
 
 - 11:12Z · RELÈVE. 8 messages lus, ack. M3 iv34/3gqn/770o/wyqx/26df : réponse écrite. Haut v6 régénéré 5a9efba71d (docs seuls), mais la pile est passée en v7 5ac4f6afa0 : il faudra la même régénération sur v7.
+
+- 11:17Z · HN6+7 : 2e défaut du train (heritage ⑤, noms de banc n145/n203) → remède = renommage seul. Pile v7 régénérée da079f71bc CONFORME. Pile B 06ee71f9e7 : structure e1 CONFORME (7 fusions pures, diff = lots, 0 migration) ; revue du contenu des 7 lots EN COURS (sous-agent + vérification) ; builds en cours.
