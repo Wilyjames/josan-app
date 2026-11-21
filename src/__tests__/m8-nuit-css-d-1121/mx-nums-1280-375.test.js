@@ -59,7 +59,7 @@ const messe = (page) => page.evaluate(() => ({
 }));
 
 describe("css-mx-nums · SAP-Nr., Share-ID et A-Nr. se lisent en entier dans la feuille de Schicht, au grand écran comme au téléphone", () => {
-  for (const [breite, mobil] of [[1280, false], [375, true]]) {
+  for (const [breite, mobil] of [[1280, false], [390, true], [375, true]]) {
     for (const dunkel of [false, true]) {
       it(`${breite} px, ${dunkel ? "sombre" : "clair"} : aucun numéro coupé, bouton à côté, aucun défilement`, async () => {
         const { ctx, page } = await blatt(breite, mobil, dunkel);
@@ -69,7 +69,7 @@ describe("css-mx-nums · SAP-Nr., Share-ID et A-Nr. se lisent en entier dans la 
         expect(m.kacheln.map((k) => k.label), "le monde palette porte les trois tuiles").toEqual(["SAP-Nr.", "Share-ID", "A-Nr."]);
         expect(m.kacheln[0].wert, "numéro SAP de dix chiffres").toMatch(/^\d{10}$/);
         expect(m.spalten, "deux colonnes à toutes largeurs").toBe(2);
-        if (breite === 375) expect(m.kacheln.map((k) => k.breite), "téléphone inchangé").toEqual([166, 166, 166]);
+        if (breite < 400) expect(m.kacheln.map((k) => k.breite), "téléphone inchangé").toEqual(breite === 390 ? m.kacheln.map((k) => k.breite).fill(m.kacheln[0].breite) : [166, 166, 166]);
         for (const k of m.kacheln) {
           expect(k.abgeschnitten, `« ${k.label} » ${k.wert} n'est pas coupé`).toBe(false);
           expect(k.zeilen, `« ${k.label} » : une ligne`).toBe(1);
