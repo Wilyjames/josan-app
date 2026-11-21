@@ -59,3 +59,8 @@ Légende : « lu ligne à ligne » = chaque ligne du geste, de sa cloche et de s
 | material | n°81 charge-glocke (Annahme corrigée vers le haut ; reliquats de Transfer) | RENDU : m8/nuit-material-charge-glocke-1121 @48c8f82623, empilé sur 6966f5fd80, clé AUS material:charge_glocke_1121 (banc client 20/20, PGlite 2/2, 205 voisins verts). LIMITE : le reliquat né de la réponse du DESTINATAIRE (session Mitarbeiter) ne sonne pas — glocke_senden refuse ma:<un autre> ; voie serveur plus tard. |
 
 PÉRIMÈTRE CLOS (relève 3) : aucun circuit « pas encore lu ». Restent ouverts, hors de cette nuit : n°76 (voie serveur), n°88 (KV seul), n°94 (propriétaire), reliquat ② du n°81 depuis une session Mitarbeiter (voie serveur).
+
+## Relève 4 — n°158 « un geste n'attend pas sa cloche » (base N2 7bb3913653)
+| module | circuit | état |
+|---|---|---|
+| projekte (QM) | qmFreigabe : freigabeErteilen / freigabeZurueckziehen attendaient `await melde(…)` (prouvé : 4 rouges porte muette) | défaut → lot `m8/nuit-qm-freigabe-glocke-hintergrund-1121` @a512bca5d9, sans clé, file ordonnée borne 4 s |
