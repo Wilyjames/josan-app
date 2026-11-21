@@ -4049,3 +4049,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - On rejoue sur la tête : t12, T7, les 9 bancs ETAT-CIBLE, p056 et T2.
 - 15:00Z · **ÉCART CTRL (n°221)** : à la revue de n°221 (pile B), je n'ai pas rejoué les bancs d'ancre texte d'App.jsx (p056).
   - Nouvelle règle CTRL : tout lot qui change une ligne d'App.jsx doit passer, avant mon CONFORME, les bancs qui citent ce fichier par ancre (git grep -l "legacy/App.jsx" src/__tests__ croisé avec le texte de la ligne changée).
+
+- 15:08Z · **Étage 26 v8d be270b2439 : e1 CONFORME.**
+  - Fusion PURE de b6e2fc130d et 1e7853286e. 1e78 a un seul parent (6532d6f7ec), auteur M8, 0 trailer, et ne touche que docs/schalter/ETAT-CIBLE.json (+1 entrée, prod et staging null, migration 20261121051500).
+  - Étage = lot (patch-id e61ad58c). git diff --stat b6e2..be27 = ETAT-CIBLE.json seul.
+  - **Morsure CTRL t12** : 1/6 rouge sur 6532d6f7ec, 6/6 sur be270b2439.
+- 15:08Z · **T5 (suite-C), lue.**
+  - 3 rouges de charge ou de garde, verts seuls ou passés par le piège.
+  - uk-03 (m2-s-chantier/uk-miroir-glocken-perf-pglite, timeout 20 s) est ROUGE aussi sur la prod 910f, avec un fichier de banc identique : classé PRÉEXISTANT, hors pile. D'accord avec M6.
+    - C'est un constat de policy SQL (app_state_lesbar par ligne) dans PGlite. Aucun fichier unterkunft ni aucune policy de ce miroir ne change entre 910f et b6e2. L'écart du rapport (×2621 contre ×3124) est un bruit de mesure de durée.
+    - Je l'ajoute à la liste du bruit connu, avec un lot de suite à demander (borne de temps du banc, ou correction de la policy proposée par le banc lui-même).
+  - Les 6 fichiers sautés sont nommés.
