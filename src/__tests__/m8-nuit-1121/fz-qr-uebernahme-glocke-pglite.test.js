@@ -112,10 +112,16 @@ const WELT = () => ({
     { id: "F-WID", kennzeichen: "B-WI 4", name: "Widerruf", mitarbeiterId: KONTEN.C.maKv },
     { id: "F-NIE", kennzeichen: "B-NI 5", name: "Nie", mitarbeiterId: null },
     { id: "F-OHNE", kennzeichen: "B-OH 6", name: "Ohne", mitarbeiterId: KONTEN.C.maKv },
+    { id: "F-EHEM", kennzeichen: "B-EH 7", name: "Ehemals", mitarbeiterId: KONTEN.D.maKv },   // tenu AUTREFOIS par C, aujourd'hui par D
+    { id: "F-FREI", kennzeichen: "B-FR 8", name: "Frei", mitarbeiterId: KONTEN.A.maKv },      // rendu par C hier, repris aujourd'hui par A
   ],
   zuordnungen: [
     { id: "z1", fahrzeugId: FZ, mitarbeiterId: KONTEN.C.maKv, mitarbeiterName: "Probe Vorher", von: "2026-11-01", bis: null },
     { id: "z2", fahrzeugId: "F-ALT", mitarbeiterId: KONTEN.C.maKv, mitarbeiterName: "Probe Vorher", von: "2026-10-01", bis: "2026-11-20" },
+    { id: "z3", fahrzeugId: "F-EHEM", mitarbeiterId: KONTEN.C.maKv, mitarbeiterName: "Probe Vorher", von: "2026-09-01T07:00:00.000Z", bis: "2026-10-01T08:00:00.000Z", beendetAm: "2026-10-01T08:00:00.000Z" },
+    { id: "z4", fahrzeugId: "F-EHEM", mitarbeiterId: KONTEN.D.maKv, mitarbeiterName: "Probe Dritt", von: "2026-10-01T08:00:00.000Z", bis: null },
+    { id: "z5", fahrzeugId: "F-FREI", mitarbeiterId: KONTEN.C.maKv, mitarbeiterName: "Probe Vorher", von: "2026-11-01T07:00:00.000Z", bis: vorMin(1440), beendetAm: vorMin(1440) },
+    { id: "z6", fahrzeugId: "F-FREI", mitarbeiterId: KONTEN.A.maKv, mitarbeiterName: "Probe Neu", von: vorMin(0), bis: null },
   ],
   protokolle: [
     pv(PV, FZ, KZ),
@@ -124,6 +130,8 @@ const WELT = () => ({
     pv("pv-wid", "F-WID", "B-WI 4", { mehr: { widerrufen: { am: vorMin(0), grund: "Irrtum" } } }),   // PV révoqué
     pv("pv-nie", "F-NIE", "B-NI 5"),                                                   // le « précédent » n'a jamais tenu ce véhicule
     { ...pv("pv-rueck", FZ, KZ), art: "rueckgabe" },                                   // une Rückgabe n'est pas une reprise
+    pv("pv-ehem", "F-EHEM", "B-EH 7"),                                                 // « précédent » = un conducteur d'AUTREFOIS, pas le dernier
+    pv("pv-frei", "F-FREI", "B-FR 8"),                                                 // la période de C a été close HIER, pas par ce PV
   ],
   ereignisse: [], fuehrerscheine: {}, einstellungen: {},
 });
@@ -167,7 +175,10 @@ describe("NUIT 21.11 · Fuhrpark — reprise par QR : le conducteur précédent 
     expect(g[0].titel).toBe("Fahrzeug nicht mehr zugeordnet");
     expect(g[0].text).toBe("B-PL 1 · Pool-Bus ist dir nicht mehr zugeordnet.");
     // après l'attribution qui suit le PV : le véhicule est au repreneur, la période du précédent est close
-    const W = WELT(); W.fahrzeuge[0].mitarbeiterId = KONTEN.A.maKv; W.zuordnungen[0].bis = "2026-11-21";
+    // (fuhrpark/logic.js#zuordnungenAktualisiert : `bis` = l'instant de l'attribution, puis la période ouverte du repreneur)
+    const W = WELT(), T = vorMin(0); W.fahrzeuge[0].mitarbeiterId = KONTEN.A.maKv;
+    Object.assign(W.zuordnungen[0], { bis: T, beendetAm: T, beendetVon: "Probe Neu" });
+    W.zuordnungen.push({ id: "z-neu", fahrzeugId: FZ, mitarbeiterId: KONTEN.A.maKv, mitarbeiterName: "Probe Neu", von: T, bis: null });
     await fuhrparkSetzen(W);
     await alsDienst("delete from public.notifications where quelle_id like 'fz-%'");
     expect(await vomNeuen(ENTZUG())).toBe("ok");
@@ -192,6 +203,11 @@ describe("NUIT 21.11 · Fuhrpark — reprise par QR : le conducteur précédent 
     it("PV d'un AUTRE compte", () => refuse(WEITER("pv-fremd", "F-FREMD", "B-FR 3"), "fz-protokoll-ma-vorher:pv-fremd"), 120000);
     it("PV révoqué", () => refuse(WEITER("pv-wid", "F-WID", "B-WI 4"), "fz-protokoll-ma-vorher:pv-wid"), 120000);
     it("le « précédent » nommé par le PV n'a jamais tenu ce véhicule", () => refuse(WEITER("pv-nie", "F-NIE", "B-NI 5"), "fz-protokoll-ma-vorher:pv-nie"), 120000);
+    // verdict CTRL (n°54) : le DERNIER conducteur seulement — une zuordnung ancienne ne suffit pas
+    it("zuordnung ANCIENNE : le destinataire a tenu le véhicule autrefois, un autre le tient aujourd'hui", () => refuse(WEITER("pv-ehem", "F-EHEM", "B-EH 7"), "fz-protokoll-ma-vorher:pv-ehem"), 120000);
+    it("zuordnung ANCIENNE : « nicht mehr zugeordnet » de ce véhicule aussi", () => refuse(ENTZUG("F-EHEM", "B-EH 7"), `fz-entzug:F-EHEM:${KONTEN.C.maKv}`), 120000);
+    it("période close HIER (pas par ce PV), véhicule déjà au repreneur", () => refuse(WEITER("pv-frei", "F-FREI", "B-FR 8"), "fz-protokoll-ma-vorher:pv-frei"), 120000);
+    it("période close HIER : « nicht mehr zugeordnet » aussi", () => refuse(ENTZUG("F-FREI", "B-FR 8"), `fz-entzug:F-FREI:${KONTEN.C.maKv}`), 120000);
     it("une Rückgabe n'ouvre rien", () => refuse(WEITER("pv-rueck"), "fz-protokoll-ma-vorher:pv-rueck"), 120000);
     it("autre véhicule : aucun PV de ce compte dessus", () => refuse(ENTZUG("F-OHNE", "B-OH 6")), 120000);
     it("autre destinataire que le conducteur d'avant", () => refuse((D) => ({ ...WEITER()(D), an: "ma:m8n-ma-dritt" })), 120000);
