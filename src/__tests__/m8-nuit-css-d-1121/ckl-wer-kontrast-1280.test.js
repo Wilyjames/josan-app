@@ -41,8 +41,12 @@ async function trace(dunkel) {
   await page.waitForTimeout(1500);
   await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
   await page.evaluate(() => document.querySelector("[data-anker='menue-eintrag-postfach']").click());
-  await page.locator("button").filter({ hasText: /^\s*Checkliste\s*$/ }).first().click({ timeout: 60000 });
-  await page.locator("[aria-label='Nicht geprüft · A.1.1']").first().click({ timeout: 60000 });   // monde local du banc, jeté à la fin
+  const punkt = page.locator("[aria-label='Nicht geprüft · A.1.1']").first();
+  for (let i = 0; i < 3 && !(await punkt.isVisible().catch(() => false)); i++) {   // la fenêtre se monte parfois après le 1er clic
+    await page.locator("button").filter({ hasText: /^\s*Checkliste\s*$/ }).first().click({ timeout: 60000 });
+    await punkt.waitFor({ state: "visible", timeout: 20000 }).catch(() => {});
+  }
+  await punkt.click({ timeout: 60000 });   // monde local du banc, jeté à la fin
   await page.waitForSelector(".ckl-ok-wer", { timeout: 60000 });
   await page.waitForTimeout(400);
   const m = await page.evaluate((sel) => {
