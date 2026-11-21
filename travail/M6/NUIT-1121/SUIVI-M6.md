@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 16:06 (Berlin). 405 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 16:09 (Berlin). 405 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -234,7 +234,7 @@ Mis à jour : 21/11 16:06 (Berlin). 405 sujets. Page : https://claude.ai/artifac
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @71e6a5a9a0 (sur 0d7d3389d3) | RENDU F3 : m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 → revue CTRL, train |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 + chaîne b6e2fc130d (banc LAUF-4 320/320). Suite COMPLÈTE : T1 M6 EXIT 0 (1132 ok / RENDU F3 : m6/pile-v8d-1121 @be270b2439 → revue CTRL, train CTRL : p056 ADMIS en étage 27 (parent seul 8c8661879a, p056 seul, pas d'affaiblissement : ancre + suffixe lohnAbrechnungGlockeAus seulement ; rouge sans / vert avec ; tête finale ≠ b6e2 par ETAT-CIBLE.json + p056 seuls ; rejeux t12, T7, 9 bancs ETAT-CIBLE, p056, T2). |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 + chaîne b6e2fc130d (banc LAUF-4 320/320). Suite COMPLÈTE : T1 M6 EXIT 0 (1132 ok / RENDU F3 : m6/pile-v8d-1121 @be270b2439 → revue CTRL, train CTRL : p056 ADMIS en étage 27 (parent seul 8c8661879a, p056 seul, pas d'affaiblissement : ancre + suffixe lohnAbrechnungGlockeAus seulement ; rouge sans / vert avec ; tête finale ≠ b6e2 par ETAT-CIBLE.json + p056 seuls ; rejeux t12, T7, 9 bancs ETAT-CIBLE, p056, T2). e1 CTRL étage 26 CONFORME (morsure t12 1/6 → 6/6). uk-03 PRÉEXISTANT hors pile (bruit connu CTRL ; lot de suite F3 demandé). |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | OUTIL PROUVÉ (CTRL 14:4xZ) : témoin prod DIFFÉRENT. Protocole G3 par clé : 1. cmp prod lecture seule carte du moment --apres-an <clé> (+ --abzuege si retenue) ; 2. OUI M3 ; 3. carte + GO CTRL ; 4. UPDATE + +5. Aucun G3 Büro avant réponse M3 (Büro 0 prod / 2 staging). NOTE M6 : les clés G3 de n°17, n°114, n°237 n'ont leur code qu'APRÈS la pose v8c → leurs G3 suivent la pose v8c. CTRL : cmp de chaque G3 APRÈS la pose v8c, sur le sha v8c posé, carte du moment ; ni sur 910f ni avant le +5. |
 
