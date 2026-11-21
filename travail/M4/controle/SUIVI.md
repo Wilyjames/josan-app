@@ -3654,3 +3654,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 06:12Z · HN3 2e remède bf72681b35 (material l.144, 1+/1−, même comportement, conforme au sens de n142 ⑨) : CODE CONFORME, material + n146 + ereignisse 187 fichiers 2039/2039. Règle n°7 : suite entière requise sur une tête qui contient bf72681b35. Recommandé : A, fondre HN3 dans HN5 (une suite, une pose). Sinon B, suite entière sur bf72681b35 puis pose.
 
 - 06:14Z · RELÈVE : bus vide. inbox/M6 lu (0r1n M3 = dbze, 7vv9 F3). Prod inchangée depuis K38 (cmp 05:41Z IDENTIQUE). Staging : 9 clés G1 « an ». HN5 assemblé par F3 sur 3720330fb7 SANS les remèdes HN3 → c11 renforcée (bf72681b35 doit être ancêtre de la tête HN5). lot-d4-kosten + t36/e2 seuls sur bf72681b35 : 9/9 verts (rouge de charge confirmé).
+
+- 06:16Z · Tranches CTRL 7-8 sur 69022d344d terminées (information ; la tête est maintenant bf72681b35). T7 : n486 env, t36/e2 et lot-d4 de charge (verts seuls sur bf72681b35). T8 : 0 rouge. Sautés (c12) : 11 fichiers, tous conditionnés à l'environnement (v3f/v4f DA, lauf4 AN/JOUR/D5, n298 hooks, 5 *.rouge). Liste de référence pour HN5.
