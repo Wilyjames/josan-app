@@ -92,3 +92,15 @@ export const fgFahrerFehltGlockenId = (maId, tag) =>
 export const fgStornoGlockenId = (fgId, drole) => `fg-storno:${drole}:${fgId}`;
 export const istStornoProblem = (p) => !!p && String(p.typ || "sonstiges") === "sonstiges"
   && String(p.text || "").trim().startsWith("Schicht storniert");
+
+/** NUIT 21.11.2026 (n°188) — « Fahrgemeinschaft möglich » : un jour, une Baustelle, un lecteur. L emetteur
+ *  (`fgVorschlagRepository.speichern`) et le retrait (`entfernen`, quand la DERNIERE proposition ouverte du jour
+ *  est tranchee) composent l id ICI. */
+export const fgVorschlagGlockenId = (drole, datum, baustelle) => `fg-vorschlag:${drole}:${datum}:${slugig(baustelle)}`;
+export function fgVorschlagGlockenIds(datum, baustelle, rollen = ["fahrgemeinschaft", "einsatzleiter"]) {
+  if (!datum || !String(baustelle || "").trim()) return [];
+  return rollen.map((r) => fgVorschlagGlockenId(r, datum, baustelle));
+}
+/** Reste-t-il une proposition OUVERTE (statut « Vorschlag » ou sans statut) ce jour-la sur cette Baustelle, hors `ohneId` ? */
+export const fgVorschlagNochOffen = (liste, datum, baustelle, ohneId = null) => (Array.isArray(liste) ? liste : []).some((v) => v && v.id !== ohneId
+  && v.datum === datum && slugig(v.baustelle) === slugig(baustelle) && (!String(v.status || "").trim() || v.status === "Vorschlag"));

@@ -566,7 +566,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // module PUR ; l emetteur et le retrait composent leurs ids avec les memes
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
-  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId } from "./glocken.js";
+  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId, fgVorschlagGlockenIds, fgVorschlagNochOffen } from "./glocken.js"; export const FG_VORSCHLAG_GLOCKE_WEG_SCHALTER = "fahrgemeinschaft:vorschlag_glocke_weg_1121"; function vorschlagGlockeWeg() { try { return schalterAn(FG_VORSCHLAG_GLOCKE_WEG_SCHALTER) === true; } catch { return false; } }   // NUIT 21.11 (n°188) : Schalter neuf, Standard AUS (= hier) ; fiche docs/schalter/fahrgemeinschaft-vorschlag-glocke-weg-1121.md
 import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
 
 // ------------------------------------------------------------
@@ -751,7 +751,7 @@ const _vorschlaege = {
     await sSet(FAHRG_VORSCHLAG_KEY, vorschlagWert(roh, alt.filter((v) => v.id !== id), vorschlagBereich(weg.datum, weg.baustelle)));
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "vorschlag_entfernt", akteur,
       grund: grund || null, ref: id });
-    invalidiereAlles();
+    invalidiereAlles(); if (vorschlagGlockeWeg() && !fgVorschlagNochOffen(alt, weg.datum, weg.baustelle, id)) await zieheZurueck(fgVorschlagGlockenIds(weg.datum, weg.baustelle, FG_VORSCHLAG_EMPFAENGER));   // NUIT 21.11 (n°188) : la DERNIÈRE proposition ouverte du jour × Baustelle est tranchée → « Fahrgemeinschaft möglich » part chez les deux profils (file des cloches du n°85 : le geste n'attend pas)
     return true;
   },
 };
