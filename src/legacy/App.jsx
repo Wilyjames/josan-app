@@ -9,7 +9,7 @@ import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBel
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
 import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js";
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
-import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js";
+import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js"; import { useMaChatGlocke } from "../modules/maTeamB1/maChatGlocke.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js"; import { dialogA11y } from "../lib/dialogFokus.js";   // T31 (13.11) : rôle dialog, nom, focus, Tab piégé
 import React from "react"; import { createPortal } from "react-dom"; import { Stammdaten } from "../modules/stammdaten/StammdatenSchirm.jsx"; import { nameLeerUrteil } from "../modules/konto/nameLeerHinweis.js";   /* T44 konto:name_leer_hinweis (M6 wsyh) — pose AVANT le commentaire de fin de ligne, sinon le // l avale en silence */   // KOMM-11 : l'ex-écran Mitteilungen rendu dans Team › Anfragen (audit de parité A, 09.11)
 import { C, css, FONT_STACK } from "../styles.js"; import { AppStil } from "../hooks/useAppStil.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
@@ -21393,7 +21393,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,start=null,view
   // en « lu » au seul changement de segment, sous des yeux étrangers.
   const quittiert=maAnsichtLesequittung(viewAs).quittiert;
   const[edD,setEdD]=useState(null);const[edT,setEdT]=useState("");
-  const[seg,setSeg]=useState("team");useEffect(()=>{if(start&&start.seg==="dispo")setSeg("dispo");},[start]);
+  const[seg,setSeg]=useState("team");useEffect(()=>{if(start&&start.seg==="dispo")setSeg("dispo");},[start]);useMaChatGlocke({me,quittiert,nurLesen,msgs,seg});   /* n°147 (M8 nuit 21.11) : team:machat_glocke_gelesen_1121 (AUS) — lire le fil Dispo solde « Neue Mitteilung » */
   const[dtopic,setDtopic]=useState("allgemein");
   const[txt,setTxt]=useState("");
   const endRef=useRef();
