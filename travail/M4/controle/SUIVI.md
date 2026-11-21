@@ -4007,3 +4007,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:33Z · cmp-paie : DÉCISION M3 = témoin par sha jetable (910f + 1 commit qui change un calcul, jamais posé). CTRL d'accord, avec revue du commit avant usage. Le chemin de la clé est prouvé par le banc ⑧. v8c b6e2fc130d : banc LAUF-4 F3 320/320 (2623), point fixe tenu ; la suite complète T1–T8 tourne.
 
 - 14:33Z · cmp-paie : 3e témoin au staging (minijob_baustelle_mindest AUS) → IDENTIQUE, donc ce sont les données. M6 suit M3 : témoin par sha jetable, aucune lecture prod avec l'outil. La revue CTRL de m8/cmp-temoin-1121 est due avant son lancement.
+
+- 14:37Z · **Témoin cmp-paie en PRODUCTION, lecture seule : OUI CTRL** (après OUI M3 f4cd, lu au bus).
+  Conditions : v4 tel quel, 2 SELECT gardés ; sans --montants-local ; même sha 910f ; carte 1409Z relue (= 1044 e98cf09d45f7, sinon STOP) ; --apres-aus minijob_baustelle_mindest d'abord ; code 3 = NON.
+  n°148 e5ae68bcbc (OUI M3) : train suivant, revue CTRL à l'empilage. Suite v8c : T1 EXIT 0 (1132 / 6 sautés, liste demandée) et T8 EXIT 0 (0 rouge).
