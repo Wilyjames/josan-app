@@ -15,13 +15,18 @@
 # Sortie 1 : il reste du travail hors prod, ou une clé éteinte. La nuit n'est PAS close.
 set -u
 PROD="${1:?commit de la prod manquant}"; CARTE="${2:-}"
-ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; EXC="$ICI/EXCEPTIONS.tsv"
+ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; EXC="$ICI/EXCEPTIONS.tsv"; PLAN="$ICI/PLAN.tsv"
+# PLAN.tsv (tenu par F3, une ligne par tête ou lot SEUL que M6 a promis de poser) : « étiquette<TAB>branche ou commit ».
+# Une branche HORS PROD contenue dans une tête du plan est « PRÉVUE » ; contenue dans AUCUNE, elle est « OUBLIÉE ».
 git fetch -q origin '+refs/heads/m8/nuit-*:refs/remotes/origin/m8/nuit-*' || { echo "fetch refusé"; exit 1; }
 git cat-file -e "$PROD^{commit}" 2>/dev/null || git fetch -q origin "$PROD" || { echo "commit de prod introuvable : $PROD"; exit 1; }
 PROD="$(git rev-parse "$PROD^{commit}")"
 exception() { [ -f "$EXC" ] && awk -F'\t' -v b="$1" '$1==b && ($3=="proprietaire" || $3=="M3") && $4!="" {print $2" — "$3" ("$4")"; f=1} END{exit !f}' "$EXC"; }
 proposee()  { [ -f "$EXC" ] && awk -F'\t' -v b="$1" '$1==b {print $2" — proposé par "$3" ("$4")"; f=1} END{exit !f}' "$EXC"; }
-ok=0; man=0; exc=0; tot=0; MANQUE=""; EXCEP=""
+prevu() { [ -f "$PLAN" ] || return 1; while IFS=$'\t' read -r lab ref; do case "$lab" in ""|\#*) continue;; esac
+  c="$(git rev-parse -q --verify "origin/$ref^{commit}" 2>/dev/null || git rev-parse -q --verify "$ref^{commit}" 2>/dev/null)" || continue
+  git merge-base --is-ancestor "$1" "$c" 2>/dev/null && { echo "$lab"; return 0; }; done < "$PLAN"; return 1; }
+ok=0; man=0; exc=0; tot=0; oub=0; MANQUE=""; EXCEP=""; OUBLI=""
 for r in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/m8/nuit-*' | sort); do
   b="${r#origin/}"; h="$(git rev-parse "$r")"; tot=$((tot+1))
   if git merge-base --is-ancestor "$h" "$PROD" 2>/dev/null; then ok=$((ok+1)); continue; fi
@@ -31,11 +36,13 @@ for r in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/m8/
   app="$(git diff --name-only "$mb" "$h" 2>/dev/null | grep -vcE '(__tests__|\.test\.|^docs/)')"
   genre="app, $app fichier(s)"; [ "$app" = 0 ] && genre="bancs / docs seuls"
   if e="$(exception "$b")"; then exc=$((exc+1)); EXCEP="$EXCEP\n  EXCEPTÉ   $b @${h:0:10} — $e"; continue; fi
-  p="$(proposee "$b" || true)"; man=$((man+1)); MANQUE="$MANQUE\n  HORS PROD $b @${h:0:10} ($genre)${p:+ · $p — NON CONFIRMÉ}"
+  p="$(proposee "$b" || true)"; man=$((man+1))
+  if pl="$(prevu "$h")"; then MANQUE="$MANQUE\n  HORS PROD $b @${h:0:10} ($genre) · PRÉVU dans $pl${p:+ · $p — NON CONFIRMÉ}"
+  else oub=$((oub+1)); OUBLI="$OUBLI\n  OUBLIÉ    $b @${h:0:10} ($genre) — dans AUCUNE tête du plan${p:+ · $p — NON CONFIRMÉ}"; fi
 done
 echo "CONTRÔLE M8 · prod = ${PROD:0:10} · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-echo "branches de la nuit : $tot · en prod : $ok · exceptées par écrit : $exc · HORS PROD : $man"
-[ -n "$MANQUE" ] && printf "$MANQUE\n"; [ -n "$EXCEP" ] && printf "$EXCEP\n"
+echo "branches de la nuit : $tot · en prod : $ok · exceptées par écrit : $exc · HORS PROD : $man (dont OUBLIÉES, dans aucune tête du plan : $oub)"
+[ -n "$OUBLI" ] && printf "$OUBLI\n"; [ -n "$MANQUE" ] && printf "$MANQUE\n"; [ -n "$EXCEP" ] && printf "$EXCEP\n"
 # Les clés de la nuit présentes dans le code servi : un lot sous clé éteinte est posé mais personne ne le voit.
 eteintes=0; ncles=0; ETEINT=""
 for k in $(git grep -ohE "[a-z0-9_]+:[a-z0-9_]+_1121" "$PROD" -- src | sort -u); do
@@ -47,4 +54,4 @@ done
 echo "clés de la nuit dans le code servi : $ncles · éteintes sans exception : $eteintes"
 [ -n "$ETEINT" ] && printf "$ETEINT\n"
 if [ "$man" -eq 0 ] && [ "$eteintes" -eq 0 ]; then echo "VERDICT : TOUT EST EN PROD — la nuit peut être close."; exit 0; fi
-echo "VERDICT : PAS CLOS — $man branche(s) hors prod, $eteintes clé(s) éteinte(s)."; exit 1
+echo "VERDICT : PAS CLOS — $man branche(s) hors prod (dont $oub OUBLIÉE(S)), $eteintes clé(s) éteinte(s)."; [ "$oub" -gt 0 ] && exit 2; exit 1

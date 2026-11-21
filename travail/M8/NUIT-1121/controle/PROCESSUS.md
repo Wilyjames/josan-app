@@ -30,3 +30,10 @@ M6 reste la seule à poser. Ce contrôle ne pose rien : il compte ce qui manque,
 ## État au lancement (04:35Z)
 - Prod = train N1 `8986bb8c7f` : 93 branches, 11 en prod, 82 hors prod, 0 clé de la nuit dans le code servi. Sortie entière : `ETAT-prod-8986bb8c7f.txt`.
 - Si le train N2 `7bb3913653` était posé tel quel : 48 en prod, 45 hors prod, 20 clés de la nuit dans le code, toutes éteintes (la carte de prod n'en porte aucune). Sortie : `ETAT-si-N2-pose-7bb3913653.txt`.
+
+## Règle 8 (ordre du propriétaire, 21.11 ~06:20Z : « Tu dois contrôler M6, qu'il n'oublie rien »)
+- `PLAN.tsv` (tenu par F3) liste chaque tête et chaque lot SEUL que M6 a promis de poser. L'outil classe toute branche hors prod en **PRÉVUE** (contenue dans une tête du plan) ou **OUBLIÉE** (contenue dans aucune). Sortie 2 = il existe au moins une branche OUBLIÉE.
+- F3 lance l'outil à chaque lecture du bus (au moins toutes les 30 min), et après chaque pose annoncée par M6. Il envoie à M6 la sortie ENTIÈRE dès qu'une branche est OUBLIÉE.
+- Pour chaque ligne OUBLIÉE, M6 répond dans les 30 min : soit la tête qui la portera (F3 l'ajoute au plan), soit la place dans la pile des seuls avec la condition qui la bloque et qui la lève, soit une exception que seul le propriétaire (ou M3 pour la paie) signe. Rien d'autre ne fait sortir une ligne de la liste OUBLIÉE.
+- Une ligne OUBLIÉE sans réponse de M6 après 30 min : F3 envoie un URGENT à M6 et la porte dans son point suivant au propriétaire.
+- Une tête du plan n'est rayée que lorsque l'outil la voit contenue dans le commit servi par la prod.
