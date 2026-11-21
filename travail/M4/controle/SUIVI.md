@@ -3637,3 +3637,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   (P4) CONF2-1 en DERNIER, avec le OUI M3 sur sa sous-tête (pris pour 16cf0618bd, à reconfirmer si la tête change), clé AUS.
   (P5) les migrations (n°54, n°5) hors pile et en premier, chacune seule.
   (P6) un rouge de la suite de pile → bissection par sous-tête avant toute pose.
+- 21.11 05:41Z · CMP allumage clé 1/20 verwaltung:anforderung_erledigt_1121 (05:34:42Z) — IDENTIQUE. Carte 1023 7f8ff03b0d0f = K38 CTRL ; +5 05:40:03Z : err24 3 lignes de bruit, rpclog 0, 0 notification créée ou retirée (aucun geste réel, attendu), recompte 0. CLOS. CARTE PROD DE RÉFÉRENCE = 1023 7f8ff03b0d0f. Clés 2/3 et 3/3 : bancs PGlite demandés sur le modèle a-d.
