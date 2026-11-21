@@ -26,6 +26,13 @@ let sende;
 const stumm = () => { sende = vi.spyOn(notificationsRepository, "sende").mockImplementation(() => new Promise(() => {})); vi.spyOn(notificationsRepository, "zurueckziehenAlle").mockImplementation(() => new Promise(() => {})); };
 const wirft = () => { sende = vi.spyOn(notificationsRepository, "sende").mockImplementation(() => Promise.reject(new Error("42501"))); vi.spyOn(notificationsRepository, "zurueckziehenAlle").mockImplementation(() => Promise.reject(new Error("42501"))); };
 const typen = () => sende.mock.calls.map(([n]) => n && n.typ);
+// VERDICT DE M6 (evso, 21.11 03:59Z) — DEUX cas lisent une cloche qui sort DERRIÈRE une cloche muette : la file garde l'ordre, une muette
+// retient la suivante pendant la borne (4 s). Dans ces deux cas seulement, la lecture attend 3 × la borne aux horloges factices (l'Absage
+// émet QUATRE cloches : dispo:fahrgemeinschaft, dispo:einsatzleiter, le conducteur, l'autre passager — la dernière sort après trois muettes) ; la
+// garde « FIGÉ » reste à l'horloge vraie (posée avant) ; les assertions sont mot pour mot celles du banc rouge.
+const BORNE_MS = 4000;
+const mitFalscherUhr = async (geste) => { const grenze = frist(1500); vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  try { const r = await Promise.race([geste(), grenze]); await vi.advanceTimersByTimeAsync(3 * BORNE_MS); return r; } finally { vi.useRealTimers(); } };
 
 /** Les gestes du circuit : [nom, geste, l'acte est-il écrit ?, la cloche attendue]. */
 const GESTEN = [
@@ -58,7 +65,7 @@ describe("NUIT 21.11 · Fahrgemeinschaft — un geste n'attend pas sa cloche", (
   for (const [name, geste, geschrieben, typ] of GESTEN) {
     it(`porte muette — ${name} : la cloche ne répond jamais, le geste rend quand même`, async () => {
       stumm();
-      const r = await Promise.race([geste(), frist(1500)]);
+      const r = name.startsWith("Absage") ? await mitFalscherUhr(geste) : await Promise.race([geste(), frist(1500)]);
       expect(await geschrieben(), "l'acte est écrit").toBe(true);
       expect(typen(), "la cloche est bien partie").toContain(typ);
       expect(r, "le geste ne reste pas figé derrière la cloche").not.toBe("FIGÉ");
@@ -79,12 +86,22 @@ describe("NUIT 21.11 · Fahrgemeinschaft — un geste n'attend pas sa cloche", (
     expect((await fg()).empfangen.M1).toBeUndefined();
   });
 
-  it("porte muette — toutes les cloches du geste partent (aucune n'attend la précédente) : l'Absage prévient le conducteur ET l'autre passager", async () => {
+  it("porte muette — toutes les cloches du geste partent (une cloche muette ne retient la suivante que 4 s) : l'Absage prévient le conducteur ET l'autre passager", async () => {
     stumm();
-    await Promise.race([R.mitfahrtAbsagen("fg1", MIT, "Krank", MIT.name), frist(1500)]);
+    await mitFalscherUhr(() => R.mitfahrtAbsagen("fg1", MIT, "Krank", MIT.name));
     await new Promise((r) => { setTimeout(r, 50); });
     const an = sende.mock.calls.map(([n]) => n && n.an);
     expect(an).toContain("ma:F1");
     expect(an).toContain("ma:M2");
+  });
+
+  it("témoin — l'ordre des cloches est celui d'aujourd'hui : chacune part quand la précédente a fini (porte lente, puis rapide)", async () => {
+    const lauf = [];
+    vi.spyOn(notificationsRepository, "sende").mockImplementation((n) => { lauf.push("début " + n.an);
+      return new Promise((r) => { setTimeout(() => { lauf.push("fin " + n.an); r(); }, lauf.length === 1 ? 60 : 0); }); });
+    await R.mitfahrtAbsagen("fg1", MIT, "Krank", MIT.name);
+    await new Promise((r) => { setTimeout(r, 400); });
+    expect(lauf).toEqual(["début dispo:fahrgemeinschaft", "fin dispo:fahrgemeinschaft", "début dispo:einsatzleiter", "fin dispo:einsatzleiter",
+      "début ma:F1", "fin ma:F1", "début ma:M2", "fin ma:M2"]);
   });
 });
