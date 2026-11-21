@@ -27,6 +27,7 @@
 //  portes, et c'est `geste.js` qui les reçoit.
 // ============================================================
 import { clean } from "../format.js";
+import { normalisieren } from "./lesehilfe.js"; import { schalterAn as zielAntragSchalterAn } from "../schalterKarte.js";   // SMART-FIN-1121 lot 4 (josan:ziel_antrag_1121)
 import { STUFE } from "./auftraege.js";
 
 /** Les portes que les ordres empruntent. Trois existent déjà chez l'hôte
@@ -222,8 +223,23 @@ function zielVon(l) {
     //  de `go`, pas le plan à la place).
     tankbeleg: "fuel", urlaub: "abwesenheiten", krank: "abwesenheiten",   // G3 : « krank » n'est lu que sous zusatz ["antrag"]
   };
+  if (!nach[l.objekt] && zielAntragAn() && ANTRAG_WORT.test(" " + normalisieren(l.roh || "").replace(/[^a-z0-9]+/g, " ") + " ")) return "antr";   // SMART-FIN-1121 lot 4
   return nach[l.objekt] || "plan";
 }
+
+// ============================================================
+//  SMART-FIN-1121 · LOT 4 — « Zeig mir die offenen Anträge » ouvrait le
+//  Wochenplan : la grammaire n'a pas d'objet « Antrag », et le plan était la
+//  cible par défaut. Sous la clé NEUVE AUS read_from["josan:ziel_antrag_1121"]
+//  === "an" (fiche docs/schalter/josan-ziel-antrag-1121.md), une phrase
+//  « zeig » SANS objet lu qui porte le MOT ENTIER Antrag / Anträge ouvre la
+//  vue « antr ». Un objet lu garde son écran. AUS = la cible d'hier.
+// ============================================================
+export const ZIEL_ANTRAG_SCHALTER = "josan:ziel_antrag_1121";
+export function zielAntragAn() {
+  try { return zielAntragSchalterAn(ZIEL_ANTRAG_SCHALTER) === true; } catch { return false; }
+}
+const ANTRAG_WORT = / (antrag|antrags|antrage|antragen) /;
 
 /**
  *  L'ORDRE QUE CES CASES PRÉPARENT, ou `null` avec ce qui manque.
