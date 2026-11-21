@@ -167,7 +167,7 @@ export async function eigenSchreiben(client, key, json, erwartung, { mitStatus =
     throw mitStatus(error, status);
   }
   if (streng && merk && data && data.unveraendert === true) { const b = merk.basis(konto, key, v);   // P044-1 (11.11.2026) : « unveraendert » sur une valeur qui N'EST PAS la part lue = rien n'a été écrit — jamais un succès, et la mémoire ne retient pas l'envoi
-    if (b != null && !gleicherWert(b, json)) { const f = new Error("Nicht gespeichert: " + key + " — der Server hat die Änderung nicht übernommen. Bitte erneut speichern."); f.nichtUebernommen = true; throw f; } }
+    if (b != null && !gleicherWert(b, json)) { const f = new Error("Nicht gespeichert — der Server hat die Änderung nicht übernommen. Bitte erneut speichern."); f.nichtUebernommen = true; f.schluessel = key; try { console.warn("[nicht uebernommen]", key); } catch { /* console absente */ } throw f; } }   // n°203 (21.11) : la clé reste sur l'erreur et à la console, plus à l'écran
   return fertig({ version: data && data.eintrag === true ? v : data && data.version != null ? Number(data.version) : null });   // LOT B : « eintrag » = écrit dans la part de MAINTENANT (autre chose que l'envoi) → l'écran reste daté de SA version lue : le geste suivant repasse par la fusion par ligne, et une ancienne porte le refuserait (PT409) au lieu de prendre un envoi périmé
 }
 
