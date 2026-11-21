@@ -74,7 +74,7 @@ import {
 } from "./verbrauchsart.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
-  materialAusgegebenNotif, materialBestandNiedrigNotif,
+  materialAusgegebenNotif as uebernommenOhneSeit, materialBestandNiedrigNotif,
   materialRueckgabePruefungNotif, materialRueckgabeEntschiedenNotif,
   materialUebergabeAnnahmeNotif, materialMitgenommenNotif,
   materialVorschlagEntschiedenNotif,
@@ -141,7 +141,7 @@ const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammd
 // Une seule autorité pour lire un nombre — ici comme au formulaire.
 const zahl = (v) => mengeZahl(v);
 const materialMelden = (n) => notificationsRepository.sende(n)
-  .catch((e) => console.warn("[material] notification", e));
+  .catch((e) => console.warn("[material] notification", e)); const materialAusgegebenNotif = (maId, o) => ({ ...uebernommenOhneSeit(maId, o), seit: new Date().toISOString() });   // NUIT 21.11 : l'instant de l'ACTE dans « Material übernommen » — sans lui, une 2e sortie identique (ou un Storno levé) réémet la même cloche, que `sende` et glocke_senden gardent LUE
 const meldeNiedrigenBestand = (artikel) => {
   if (artikel && artikel.mindest != null && Number(artikel.bestand) < Number(artikel.mindest))
     materialMelden(materialBestandNiedrigNotif(artikel));
