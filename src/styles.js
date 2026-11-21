@@ -349,7 +349,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .wfakt{display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;
   border-radius:9px;background:${C.lineSoft};border:1px solid ${C.line};
   font-size:var(--fs-xxs);line-height:1.5;max-width:100%}
-.wfakt .k{color:${C.slate2};font-weight:600}
+.wfakt .k{color:${C.slate2};font-weight:600}html:not([data-theme=dark]) .wfakt :is(.k,.r){color:${C.slate}}/* M8 21.11 : clair : libellé et complément passaient à 2,2:1 sur le jeton ; sombre inchangé */
 /* Chiffres a chasse fixe : deux montants l'un sous l'autre doivent s'aligner,
    sinon on les compare a l'oeil et on se trompe. */
 .wfakt .v{color:var(--tx-muted);font-weight:700;font-variant-numeric:tabular-nums}
@@ -2479,7 +2479,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* n°93/94 : le CONTENEUR du centre de notifications + l'horodatage — ils
    n'avaient AUCUN style (audit classes orphelines). */
 .ncenter{display:flex;flex-direction:column;min-width:0}
-.nc-zeit{color:${C.slate2};font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nc-zeit{color:${C.slate2};font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}html:not([data-theme=dark]) .nc-zeit{color:${C.slate}}/* M8 21.11 : clair, à toutes les largeurs : l'heure passait à 2,6:1 sur blanc ; sombre inchangé */
 /* Deux actions coexistent maintenant dans cet en-tete (« tout marquer lu »
    et « nettoyer les reglees ») : sans retour a la ligne, la seconde sortait
    du panneau, coupee au milieu d'un mot. */
@@ -2487,7 +2487,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-head b{font-size:var(--fs-lg);font-weight:900;letter-spacing:-.2px;color:${C.ink};margin-right:auto}
 .nc-alle{background:none;border:none;color:${C.primDeep};font-weight:800;font-size:var(--fs-xs);padding:0;white-space:nowrap;transition:color .13s}
 .nc-alle:hover{color:${C.primDeep}}
-.nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}
+.nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}html:not([data-theme=dark]) .nc-close{color:${C.slate}}/* M8 21.11 : clair : le « ✕ » passait à 2,6:1 sur blanc ; sombre inchangé */
 /* le X reste a droite de SA ligne, meme quand l'en-tete passe a la ligne */
 .nc-close:hover{color:${C.ink};border-color:${C.slate2}}
 .nc-filter{display:flex;gap:5px;padding:9px 13px;border-bottom:1px solid ${C.lineSoft}}
@@ -2516,7 +2516,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
   padding:11px 10px;cursor:pointer;font-family:inherit;font-size:var(--fs-sm);color:${C.ink}}
 .nc-gruppe-h b{font-weight:800}
 .nc-gruppe-h .fns{font-size:var(--fs-xs);color:var(--tx-muted)}
-.nc-gruppe-pf{color:${C.slate2}}
+.nc-gruppe-pf{color:${C.slate2}}html:not([data-theme=dark]) .nc-gruppe-pf{color:${C.slate}}/* M8 21.11 : clair : la flèche du groupe passait à 2,6:1 sur blanc ; sombre inchangé */
 .nc-gruppe .nc-item{padding-left:26px;background:${C.paper}}
 .nc-sec i{font-style:normal;background:${C.redSoft};color:${C.red};min-width:16px;height:16px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;font-size:var(--fs-3xs)}
 .nc-item{display:flex;gap:9px;padding:10px 11px 10px 9px;border-radius:11px;border-left:3px solid transparent;cursor:pointer;transition:background .13s}
@@ -9094,12 +9094,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kst-breit{grid-column:1 / -1}
 .kst-quelle,.lnwv-quelle{margin:0;color:${C.slate};font-size:var(--fs-sm)}
 .kst-codes{border-top:1px solid ${C.lineSoft};padding-top:10px}
-.kst-codes h5{margin:0 0 6px;font-size:var(--fs-md);color:${C.slate}}
+.kst-codes h5{margin:0 0 6px;font-size:var(--fs-md);color:var(--tx-muted)} /* M8 21.11 : jeton — en sombre l'encre claire restait à 2,8:1 ; clair identique */
 .kst-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
 .kst-tab th{text-align:left;color:${C.slate};font-size:var(--fs-xs);padding:4px 6px;
  border-bottom:1px solid ${C.line};font-weight:700}
 .kst-tab td{padding:6px;border-bottom:1px solid ${C.lineSoft};vertical-align:top;color:${C.ink}}
-.kst-fn-name,.kst-kandidat,.kst-grund{display:block;color:${C.slate};font-size:var(--fs-xs);margin-top:2px}
+.kst-fn-name,.kst-kandidat,.kst-grund{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px} /* M8 21.11 : jeton, comme l. 9097 */
 .kst-verboten{color:${C.red};font-weight:700;font-size:var(--fs-xs)}
 .kst-code-feld{width:64px;min-height:44px;text-align:center;text-transform:uppercase;
  background:${C.paper};color:${C.ink};border:1px solid ${C.line};border-radius:10px;
@@ -11635,7 +11635,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
 .lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
-.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}
+.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}html:not([data-theme=dark]) .lnwb-leer{color:${C.slate}}/* M8 21.11 : clair : l'explication passait à 2,2:1 sur crème ; sombre inchangé (dunkel.js) */
 .lnwb-warn{margin:0;color:${C.amber};font-size:var(--fs-sm);overflow-wrap:break-word}
 .lnwb-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
  color:${C.red};font-size:var(--fs-sm);overflow-wrap:break-word}
@@ -11650,7 +11650,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnwb-eingabe .inp{flex:1 1 auto;min-width:0;min-height:var(--tap)}
 .lnwb-zurueck{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-2)}
 .lnwb-gesperrt{gap:var(--sp-1)}
-.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}html:not([data-theme=dark]) .lnwb-grund{color:${C.slate}}/* M8 21.11 : clair : le motif passait à 2,6:1 sur blanc ; sombre inchangé (dunkel.js) */
 .lnwb-tab{border:1px solid ${C.line};border-radius:10px;background:${C.card};min-width:0}
 .lnwb-tab>summary{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
  min-height:var(--tap);padding:var(--sp-2);cursor:pointer;color:${C.ink};
@@ -14919,21 +14919,21 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .dup-tag.an.belegt{border-color:${C.bordeaux}}
 .dup-tag-wahl{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;cursor:pointer}
 .dup-tag-wahl>input{width:20px;height:20px;accent-color:${C.prim}}
-.dup-tag-stand{font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
+.dup-tag-stand{font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word} /* M8 21.11 : jeton — en sombre l'encre claire restait à 2,4–2,8:1 ; clair identique */
 .dup-modus{display:flex;flex-wrap:wrap;gap:6px}
 .dup-frage{margin:0;color:${C.bordeaux};font-weight:800;font-size:var(--fs-sm)}
 .dup-tag.aus{opacity:.55}
 .ueb-gruppe{border:1px solid ${C.line};border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;gap:2px}
 .ueb-gruppe-kopf{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
 .ueb-gruppe-kopf>input,.ueb-posten>input{width:20px;height:20px;flex:none;accent-color:${C.prim}}
-.ueb-zahl{margin-left:auto;font-size:var(--fs-sm);color:${C.slate}}
+.ueb-zahl{margin-left:auto;font-size:var(--fs-sm);color:var(--tx-muted)} /* M8 21.11 : jeton, comme l. 14922 */
 .ueb-posten{display:flex;align-items:center;gap:8px;min-height:44px;padding:2px 4px;border-radius:8px;cursor:pointer}
 .ueb-posten.an{background:${C.skyPale}}
 .ueb-text{display:flex;flex-direction:column;min-width:0;flex:1}
 .ueb-label{font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.ueb-wert{font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
-.ueb-frisch{font-size:var(--fs-xs,11px);font-weight:800;color:${C.prim};border:1px solid ${C.primSoft};border-radius:999px;padding:0 6px}
-.ueb-stand{flex:none;font-size:var(--fs-sm);color:${C.green};white-space:nowrap}
+.ueb-wert{font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word} /* M8 21.11 : jeton, comme l. 14922 */
+.ueb-frisch{font-size:var(--fs-xs,11px);font-weight:800;color:${C.prim};border:1px solid ${C.primSoft};border-radius:999px;padding:0 6px}html:not([data-theme=dark]) .ueb-frisch{color:var(--tx-gold)}/* M8 21.11 : clair : l'or passait à 2,4:1 sur blanc ; sombre inchangé */
+.ueb-stand{flex:none;font-size:var(--fs-sm);color:var(--st-ok);white-space:nowrap} /* M8 21.11 : jeton — le vert du clair restait à 2,5:1 en sombre ; clair identique */
 .ueb-stand.ab{color:${C.bordeaux};font-weight:700}
 .k2-tag-ueb.frisch{border-color:${C.prim};color:${C.prim};font-weight:800}
 .k2-tag-ueb:disabled{opacity:.5;cursor:not-allowed}
