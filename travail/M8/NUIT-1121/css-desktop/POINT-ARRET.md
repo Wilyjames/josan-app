@@ -45,3 +45,16 @@ En attente : DEMANDE M3 xlgk (Feiertage) et 0x5b (navigation Lohn-Monat) ; déci
 | n°186 | m8/nuit-chromium-uhr-1121 | a61809d6fd | committé (arbre /home/user/lot) : BANC_UHR ; 23 bancs _chromium.js verts réel ET 2027 ; chaîne en file ; NON POUSSÉ |
 | n°229a | m8/nuit-ersatzkette-course-1121 | 5a3032cf69 | banc ROUGE sur 726322 (course réelle, toast stable App l.1197) → lot clé AUS ketten:spaete_lesung_verworfen_1121 (arbre /home/user/lot3) ; chaîne en file ; NON POUSSÉ |
 File d'attente des chaînes : scratchpad file3.sh (70 → 186 → 229). Pousser chaque branche quand sa chaîne et sa série sont vertes, puis RENDU.
+
+## Relève 2 — point 2026-11-21T12:00Z : TOUS les lots demandés par F3 (10:13Z, 10:26Z, 10:51Z) sont POUSSÉS, RENDU envoyés
+| lot | branche | tête | RENDU |
+|---|---|---|---|
+| n°206 | m8/nuit-css-d-206-nummer-1121 | 918f81f4ea | 6k9i (+ fusion 3314e4cae4, banc compatible 225) |
+| n°225 | m8/nuit-css-mx-nums-1121 | e323914b12 | vro0 + complément arbitrage |
+| n°70 | m8/nuit-plan-chat-sakra-1121 | 87a78e7e0b | 5pun |
+| n°186 | m8/nuit-chromium-uhr-1121 | a61809d6fd | 5qrp |
+| n°229a | m8/nuit-ersatzkette-course-1121 | 188fff7f30 | hby0 (clé AUS ketten:spaete_lesung_verworfen_1121) |
+| n°261 | m8/nuit-css-d-cibles-linkbtn-1121 | f80ed4db10 | 6ppr |
+| druck-kopf | m8/nuit-css-d-druck-kopf-1121 | 491e937a1d | 4b9j |
+| druck-tabellen | m8/nuit-css-d-druck-tabellen-1121 | 9106b0252e | 4b9j |
+Rien en cours. Arbres : /home/user/lot, lot2, lot3, lot4 (propres). Pièges notés : chaîne LAUF 4 → si un JSX décale des lignes, régénérer les artefacts (chaîne sans revert) et les committer ; gabarit « hooks en registre » → useCallback mémorisé et props stables, sinon faux vert.
