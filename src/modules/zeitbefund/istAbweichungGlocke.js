@@ -45,3 +45,36 @@ export function istAbweichungGlockeAus(repo, k, wert) {
   void Promise.resolve().then(() => repo.zurueckziehenAlle([gid]))
     .catch((e) => { console.warn("[zeitbefund] Glocke « Abweichung Ist/Soll »", e); });
 }
+
+// ============================================================
+//  NUIT 21.11.2026 (M8.projektierung, n°227a) — LES GESTES DE DÉCISION HORS `istSetzen`.
+//  Constat : le Cockpit (legacy/App.jsx, « bestätigen ✓ » → st « ok », « ablehnen » → st « abgelehnt ») et la
+//  Präsenz-Kontrolle (correction d'heure par un profil qui libère → st « ok ») écrivent state:ist par `setIst`,
+//  sans passer par `istSetzen` : le retrait du n°140 ne les voit pas, la cloche restait (prod : 1 710 lignes
+//  ouvertes). Ici, EMPILÉ sur le n°140 sans le doubler : ces seuls gestes retirent la cloche de LEUR case, après
+//  l'écriture acceptée (une écriture refusée — `false` — ne retire rien), EN TÂCHE DE FOND : le geste n'attend
+//  jamais la porte des cloches et n'en reçoit aucune erreur. Ce code n'écrit AUCUN Ist ni Zeitbefund.
+//  INTERRUPTEUR `zeitbefund:ist_abweichung_ok_refus_1121`, AUS ; seule la valeur "an" allume.
+//  Fiche : docs/schalter/zeitbefund-ist-abweichung-ok-refus-1121.md
+//  Banc : src/__tests__/m8-nuit-1121/ist-abweichung-ok-refus.test.js
+// ============================================================
+export const IST_ENTSCHEID_GLOCKE_SCHALTER = "zeitbefund:ist_abweichung_ok_refus_1121";
+export function istEntscheidGlockeAn() { try { return schalterAn(IST_ENTSCHEID_GLOCKE_SCHALTER) === true; } catch { return false; } }
+
+/** L'id de la cloche que la décision retire, ou null. Pur : seule une case « ok » ou « abgelehnt » en retire une. */
+export function istEntscheidGlockeId(k, wert) {
+  const z = clean(k);
+  const st = wert && typeof wert === "object" ? clean(wert.st) : "";
+  return z && (st === "ok" || st === "abgelehnt") ? "ist-abweichung:" + z : null;
+}
+
+/** `zusage` : la promesse de l'écriture (setIst), rendue telle quelle à l'appelant. Clé éteinte : rien d'autre. */
+export function istEntscheidGlockeNach(zusage, repo, k, wert) {
+  let gid = null;
+  try { gid = istEntscheidGlockeAn() ? istEntscheidGlockeId(k, wert) : null; } catch { gid = null; }
+  if (gid && repo) {
+    void Promise.resolve(zusage).then((ok) => (ok === false ? null : repo.zurueckziehenAlle([gid])))
+      .catch((e) => { console.warn("[zeitbefund] Glocke « Abweichung Ist/Soll » (Entscheid)", e); });
+  }
+  return zusage;
+}

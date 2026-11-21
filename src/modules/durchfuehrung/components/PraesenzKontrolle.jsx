@@ -33,7 +33,7 @@ import { korrekturKontext, durchfuehrungRepository } from "../repository.js";
 // calcul vit dans la logique pure, pas dans le JSX.
 import { istAbweichung } from "../differenz.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
-import { istMarkeNachKorrektur } from "../../zeitbefund/abrechnung.js";
+import { istMarkeNachKorrektur } from "../../zeitbefund/abrechnung.js"; import { istEntscheidGlockeNach } from "../../zeitbefund/istAbweichungGlocke.js"; import { notificationsRepository } from "../../notifications/repository.js";   // n°227a
 import { verlaufAkteur, logEreignis } from "../../../lib/verlauf.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // S119-5 : `schreibFehlerText` est LE mot de la maison pour une ecriture qui
@@ -508,7 +508,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             const neu = { ...jetzt, [pk]: { ...ohneSt, ...(st ? { st } : {}), von: nv, bis: nb } };
             istRef.current = neu;
             if (el) el.value = wert;
-            setIst && setIst(neu, typeof frei === "string" ? { grund: frei } : undefined);   // 27.10.2026 : la phrase du mois clos part avec l'heure
+            const istZusage = setIst && setIst(neu, typeof frei === "string" ? { grund: frei } : undefined); istEntscheidGlockeNach(setIst ? istZusage : false, notificationsRepository, pk, neu[pk]);   // 27.10.2026 : la phrase du mois clos part avec l'heure
           };
           // ============================================================
           //  05.09.2026 · S05 — L'APPEL DU MATIN : 🔴 SANS UN MOT.
