@@ -271,3 +271,4 @@ CORRECTIFS v8f4 T1+T5 (heritage renommages, rollen-inventar, m02 + 120000 ausste
 CORRECTIFS v8f4 T4+T6+T7 (c6, praefixliste, c-eventlog, ETAT-CIBLE, WORTLAUT) — même branche, 10/10 rouges réels verts	m8/nuit-v8f4-t1t5-1121 @d8e865d544
 POINT 20:45Z ; OUI M3 d8e865d544 (17js) ; CTRL attendu	m8/nuit-v8f4-t1t5-1121
 CTRL M8 étage v8f4 c47fed86af (patch-id = lot, n256 absent, bornes) ; LAUF-4 0a06c4facc docs seuls	m6/pile-v8f4-1121
+POINT 21:07Z ; v8g contient f47619c97d (FILE.md M6)	m6/pile-v8f4-1121
