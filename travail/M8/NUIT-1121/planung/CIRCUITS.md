@@ -1,6 +1,6 @@
 # M8.planung — circuits (état au 2026-11-21T00:41:24Z, deuxième fenêtre)
 
-Branche des bancs rouges : m8/nuit-conf2-rouges-1121, tête 73f2e78aa0 (base 5e218490a6) : CONF2-1, CONF2-2, DURCH-1, CONF2-3. Aucun correctif livré (clé conf2 / paie : M6, M3). CONF2-1 est confié à M8.conf2.
+Branche des bancs rouges : m8/nuit-conf2-rouges-1121, tête 73f2e78aa0 (base 5e218490a6) : CONF2-1, CONF2-2, DURCH-1, CONF2-3. Aucun correctif livré (clé conf2 / paie : M6, M3). CONF2-1 est confié à M8.conf2. Lot rendu : m8/nuit-maheute-homonym-1121, tête b036188f1f (base 3858760959).
 
 | module | circuit | état |
 |---|---|---|
@@ -20,5 +20,8 @@ Branche des bancs rouges : m8/nuit-conf2-rouges-1121, tête 73f2e78aa0 (base 5e2
 | ketten | ErsatzKetteHost.onWoche (App.jsx:12232) face à un second Disponent | vérifié sain : la semaine rendue est celle de planungRepository.writeWeekZusammengefuehrt (fusion à trois voies sur planBasis, lib/ketten/repository.js:350 et :999), pas la copie de l'écran ; cloche du remplaçant posée et retirée par la chaîne |
 | durchfuehrung | constat « durchgeführt » posé après une renumérotation (second Disponent) | défaut DURCH-1 → banc rouge, non corrigé (paie M3, clé M6) ; aucune empreinte dans l'entrée. Même clé : state:ist / anwesen / psaq, non prouvé |
 | Wochenplan + bestaetigung | remplacer une personne confirmée : boîte (depuis 19.11), cloche de X, case de Y « offen » | circuit décrit (54i7) ; signal manquant côté Dispo (« zuvor bestätigt von X ») ; défaut CONF2-3 (retiré puis remis à la main : bestätigt sans nouvel envoi) → banc rouge, non corrigé |
-| dispoteam, phasec | gestes Dispo → travailleur | pas encore lu |
-| maHeute, ma, maB3, maTeamB1, maTeamB2, maTabbar, maTabbarB2 | écrans du travailleur, droits, textes | pas encore lu |
+| dispoteam (canal interne de la Disposition, state:dispomsgs), phasec | gestes Dispo → travailleur | en-têtes lus seulement ; pas encore lu |
+| maHeute | « Heute » : Schichten du jour, bande de la semaine, équipe — deux fiches du même nom | défaut → lot m8/nuit-maheute-homonym-1121 (RENDU 8vxx), rouge→vert. Dates du jour (isoDay local, Schicht de nuit après minuit) : lu, sain |
+| durchfuehrung / zeitbefund | state:anwesen (présence : travailleur, Sakra, Dispo) | clé de position SANS personne ; l'ordre d'écriture porte sid + personne (sain) ; le lecteur du miroir ne compare pas « name » à l'occupant — décrit (c0q8), mesuré 0 en novembre, non corrigé (M3). state:ist : garde L25 « an » en prod |
+| ma, maB3, maTeamB1 (dont DispoFaden : cloche « Neue Mitteilung » non soldée à la lecture, à vérifier), maTeamB2, maTabbar, maTabbarB2 | écrans du travailleur, droits, textes | pas encore lu |
+| Wochenplan | signal « Zuvor bestätigt von X — ersetzt am … » sur la case remplacée | lot d'affichage ordonné par M6 (yn06), ARRÊTÉ avant code : le Verlauf n'est pas chargé dans PlanEdit ; proposition conf2 + stand.am envoyée |
