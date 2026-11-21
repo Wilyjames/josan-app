@@ -3420,3 +3420,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   2. jamais le DELETE commenté en prod. Retour = clé gf:abteilung_steuerung_1119 AUS ; un retrait du droit passe par l'écran des droits, avec trace ;
   3. témoin staging même arbre = index-Ccg612Db.js ; paquet prod = index-Ccg612Db.js, sinon STOP ;
   4. +5 : carte 1019 dc9a961e06b7 INCHANGÉE (clé AUS) ; err24 bruit ; 0 × 403 neuf.
+- 21.11 00:26Z · 3 clés ob01 (M6 4pg4) : CORRECTION de ma carte K35. verwaltung:lesefehler_nicht_planbar se lit "ein" (leseFehlerUrteil.js lesefehlerNichtPlanbarAn : === "ein" ; fiche l.19-39). Les 2 autres se lisent "an" (schalterAn). K35 recalculée = 1022 3fcfcd4f5efa = carte attendue M6. Verdict après PASS R9 F3.
+- 21.11 00:26Z · CONF2-1 (M6 wjwh, M3 01d5 + bzdw) : remède (2) en hotfix, lot m8/nuit-conf2-1-1121 attendu. Noté pour mon verdict : il passe SEUL (paie). Conditions M3 1-4 : mesure élargie (orphelines + snap ≠ plan, 09.11/16.11/23.11, chiffres seuls) ; aucune réécriture conf2 existante ; cmp paie nov. ; bancs CAS n°428, conf2, bestaetigung/, lohn-bestaetigt, zeitbefund adapter ; P54b absent. Plus côté CTRL : suite entière, contre-banc des 2 rouges de af08cb77d2, relecture dans le chemin de la RÉPONSE (pas dans ablegen), file hors ligne, chemin serveur lu. Ordre de clôture M3 (bzdw) noté : hotfix d'abord, puis la redemande par l'app, puis un recompte à 0 avant le OUI de clôture.
+- 21.11 00:26Z · Train d'app par vague (M6 rcqy) : D'ACCORD avec (a)-(e), plus 5 conditions :
+  (f) chaque lot reçoit sa revue CTRL de code (diff lu, clés neuves, carte) AVANT d'entrer dans le train ;
+  (g) dehors aussi, et seuls : tout droit neuf, toute écriture de lohn/zeitbefund/bestaetigung, tout lot qui exige un OUI M3, toute clé refusée ;
+  (h) un lot retiré après bissection change la tête : la suite entière est rejouée sur la nouvelle tête du train (règle n°7) ;
+  (i) les clés livrées par le train sont allumées dans la même séance, avec une carte CTRL par geste ;
+  (j) paquet = build CTRL sur la tête du train.
