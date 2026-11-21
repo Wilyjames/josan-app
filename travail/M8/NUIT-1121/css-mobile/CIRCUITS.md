@@ -16,5 +16,5 @@ Le détail écran par écran est dans ECRANS.md (même dossier). Ici : module �
 | Durchführung › Team & Nachrichten (Team de la Disposition) | bouton par bouton | défaut → lot css-sombre-team-kopfzahl (RENDU) ; le reste sain |
 | Aufgaben (Meine / Alle) | bouton par bouton | mise en page saine ; dialogue « Aufgabe stornieren? » : bouton « Ja, stornieren » 2,06:1 → lot css-gefahr-knopf (RENDU) |
 | Autres profils (Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Lohnbuchhaltung, Verwaltung, LN-Management, Statistiker) | état de base, clair | vérifié sain |
-| Feuille de la Schicht (Mitarbeiter, Plan) | 390 px | Treffpunkt lisible en entier (n°185) ; tuiles SAP-NR. / SHARE-ID coupées → NON CORRIGÉ (relève 3) |
+| Feuille de la Schicht (Mitarbeiter, Plan) | 390 px | Treffpunkt lisible en entier (n°185) ; tuiles SAP-NR. / SHARE-ID coupées → lot css-m-schicht-kacheln 836f37729d (RENDU, relève 3) |
 | Kraftstoff Leitstand, soldes (n°161) | 390 px | cibles à 44 px, vérifié sain ; infobulle de la puce : décision M6 |
