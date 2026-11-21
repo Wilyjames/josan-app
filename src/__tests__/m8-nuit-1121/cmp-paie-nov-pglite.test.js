@@ -1,0 +1,107 @@
+// ============================================================
+//  n° cmp-paie (M8 · NUIT 21.11.2026) — L'OUTIL scripts/daten/cmp-paie-nov.mjs, EN LECTURE SEULE, SUR UN MONDE DE BANC.
+//  Monde : PGlite, toutes les migrations (décor W4), state semés par le service ; trois Mitarbeiter INVENTÉS (deux
+//  Baustelle, un Büro), novembre 2026. L'outil lit par SELECT, calcule chaque sha dans un worktree jetable.
+//   ① même sha deux fois → IDENTIQUE (lignes, sommes, md5 égaux) ;
+//   ② un sha avec un écart de calcul injecté (clone jetable, commit local jamais poussé : +1 centime de Brutto par
+//      ligne dans la tafel) → DIFFÉRENT, écart agrégé Brutto +0,03 €, Auszahlung idem ;
+//   ③ aucune sortie (texte, agrégats) ne contient un nom ni un maId ;
+//   ④ la garde lecture seule refuse toute requête qui écrit ; la carte TSV et sa variante AN/AUS.
+//  DONNÉES INVENTÉES.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, readFileSync, writeFileSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { baseAufbauen, setzen } from "../w4/_ma-schreiben.js";
+import { cmpPaie, nurLesen, karteAusTsv, karteVariante, staateLesen } from "../../../scripts/daten/cmp-paie-nov.mjs";
+
+const REPO = resolve(__dirname, "../../..");
+const BASIS = "726322de76";
+const A = { id: "erf-ma-1", name: "Erfunden Eins", vertrag: "vollzeit_168" };
+const B = { id: "erf-ma-2", name: "Erfunden Zwei", vertrag: "geringfuegig_40" };
+const C = { id: "erf-ma-3", name: "Erfunden Drei", vertrag: "vollzeit_168", einsatzbereich: "buero" };
+const NAMEN = [A, B, C].flatMap((m) => [m.name, m.id, ...m.name.split(" ")]);
+const zelle = (ma) => ({ funktion: "100 SI", gemeldet: ma.name, abgerechnet: "", auto: "", maId: ma.id });
+const leer = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" });
+const emptyBlock = () => ({ titles: Array(7).fill(""), days: Array.from({ length: 7 }, () => ({ uhrzeit: "", status: "" })), pers: [] });
+function block(ma, uhr) {
+  const b = { ...emptyBlock(), titles: Array(7).fill("ERF Musterbahnhof") };
+  uhr.forEach((u, d) => { if (u) { b.days[d].uhrzeit = u; b.days[d].status = "Erfolgreich"; } });
+  b.pers = [{ perDay: uhr.map((u) => (u ? zelle(ma) : leer())) }];
+  return b;
+}
+function welt() {
+  const K = { "plan:index": [] };
+  for (let t = Date.UTC(2026, 9, 26); t <= Date.UTC(2026, 10, 30); t += 7 * 86400000) {
+    const mo = new Date(t); const tag = "ERF-" + mo.toISOString().slice(0, 10);
+    K["plan:index"].push(tag);
+    K["plan:week:" + tag] = { tag, monday: mo.toISOString(), blocks: [block(A, ["07:00-16:00", "07:00-16:00", "07:00-16:00", "07:00-16:00", "", "", ""]), block(B, ["", "22:00-06:00", "", "", "", "", "06:00-16:00"])] };
+  }
+  K["app:stammdaten"] = { mitarbeiter: [A, B, C], loehne: { [A.id]: { std: 16 }, [B.id]: { std: 14 }, [C.id]: { std: 18 } } };
+  K["state:lohnkonfig"] = { nurBestaetigt: false };
+  K["state:buero"] = [];
+  for (let t = Date.UTC(2026, 10, 2); t <= Date.UTC(2026, 10, 27); t += 86400000) {
+    const d = new Date(t); const wd = d.getUTCDay(); if (wd === 0 || wd === 6) continue;
+    K["state:buero"].push({ id: "b-" + t, maId: C.id, datum: d.toISOString().slice(0, 10), von: "08:00", bis: "16:30", stunden: 8, geprueft: true });
+  }
+  return K;
+}
+
+let db, klon, injiziert;
+beforeAll(async () => {
+  db = await baseAufbauen();
+  for (const [k, v] of Object.entries(welt())) await setzen(db, k, v);
+  await db.query(`insert into public.app_config (key, value) values ('read_from', '{"lohn:algo_okt_1114":"an"}'::jsonb)
+                  on conflict (key) do update set value = excluded.value`);
+  // le sha « avec écart » : un clone jetable, un commit local (jamais poussé) qui ajoute 1 centime de Brutto par ligne
+  klon = mkdtempSync(join(tmpdir(), "cmp-paie-klon-"));
+  execFileSync("git", ["clone", "-q", "--shared", "--no-checkout", REPO, klon]);
+  execFileSync("git", ["-C", klon, "checkout", "-q", "--detach", BASIS]);
+  const f = join(klon, "src/modules/lohn/lnAbgleichVergleich.js");
+  const s = readFileSync(f, "utf8"); const alt = `z[f + "Neu"] = n ? n[f] || 0 : 0;`;
+  expect(s.includes(alt)).toBe(true);
+  writeFileSync(f, s.replace(alt, `z[f + "Neu"] = (n ? n[f] || 0 : 0) + (f === "brutto" && n ? 0.01 : 0);`));
+  execFileSync("git", ["-C", klon, "-c", "user.name=banc", "-c", "user.email=banc@banc", "commit", "-q", "-am", "banc : écart injecté"]);
+  injiziert = execFileSync("git", ["-C", klon, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  symlinkSync(join(REPO, "node_modules"), join(klon, "node_modules"));
+}, 600000);
+afterAll(async () => { if (klon) rmSync(klon, { recursive: true, force: true }); if (db) await db.close(); });
+
+describe("cmp-paie-nov — l'outil de comparaison de paie, lecture seule", () => {
+  let r1, r2;
+  it("① même sha deux fois → IDENTIQUE", async () => {
+    r1 = await cmpPaie({ avant: BASIS, apres: BASIS, monde: "pglite", db, repo: REPO });
+    expect(r1.v.verdict).toBe("IDENTIQUE");
+    expect(r1.a.lignes).toBe(3);
+    expect(r1.a.centimes.brutto).toBeGreaterThan(0);
+    expect(r1.a).toEqual(r1.b);
+    expect(r1.text).toMatch(/VERDICT : IDENTIQUE/);
+  }, 600000);
+  it("② un sha avec un écart de calcul injecté → DIFFÉRENT, écarts agrégés", async () => {
+    r2 = await cmpPaie({ avant: BASIS, apres: injiziert, monde: "pglite", db, repo: klon });
+    expect(r2.v.verdict).toBe("DIFFÉRENT");
+    expect(r2.v.ecarts).toEqual({ brutto: 3, auszahlung: 3 });
+    expect(r2.v.md5Gleich).toBe(false);
+    expect(r2.text).toMatch(/VERDICT : DIFFÉRENT/);
+    expect(r2.text).toMatch(/brutto \+0,03 €/);
+  }, 600000);
+  it("③ aucune sortie ne contient un nom ni un maId", () => {
+    const tout = [r1.text, r2.text, JSON.stringify(r1), JSON.stringify(r2)].join("\n");
+    for (const n of NAMEN) expect(tout.includes(n), n).toBe(false);
+    expect(tout).not.toMatch(/erf-ma-/);
+  });
+  it("④ garde lecture seule ; carte TSV et variante AN/AUS ; lecture des state par SELECT", async () => {
+    expect(() => nurLesen("update public.app_state set value = '1'")).toThrow(/lecture seule/);
+    expect(() => nurLesen("select 1; delete from public.app_state")).toThrow(/lecture seule/);
+    expect(() => nurLesen("insert into x values (1)")).toThrow(/lecture seule/);
+    expect(nurLesen("select key from public.app_state")).toBe("select key from public.app_state");
+    const k = karteAusTsv("a:b\tan\nc\taus\n");
+    expect(k).toEqual({ "a:b": "an", c: "aus" });
+    expect(karteVariante(k, { an: ["x"], aus: ["a:b"] })).toEqual({ c: "aus", x: "an" });
+    const st = await staateLesen(async (q) => (await db.query(nurLesen(q))).rows);
+    expect(st.karte).toEqual({ "lohn:algo_okt_1114": "an" });
+    expect(Object.keys(st.keys).filter((x) => x.startsWith("plan:week:")).length).toBeGreaterThan(0);
+  });
+});
