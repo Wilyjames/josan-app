@@ -255,3 +255,4 @@ RECALAGE retrait uk212+803f sur v8f4 (projektierung + report F3)	m8/nuit-retrait
 PILE v8f4 @c402e8e0cb : 4 recalages empilés (n°54, n°229a, n°199/200/278, uk212), patch-id = lots, n°256 absent, bornes tenues	m6/pile-v8f4-1121
 CORRECTIF n°188 E nom de propriété (CTRL xswi, banc-spielen) → fuhrpark, base c402e8e0cb	m8/nuit-glocke-retrait-file-nom-1121 (à venir)
 CORRECTIF CSS n°17 monat_ist 390 px sous AN (M6 bj3n) → css-mobile, base c402e8e0cb	m8/nuit-r17-ist-monat-390-1121 (à venir)
+LOT n°148 corrigé (ma 16fa23e601) fondu sur v8f4 par F3 — t36 union des deltas ; écart M3 : LN fehlt d'App au nom sous AN	m8/nuit-sakra-maid-v8f4-1121 @6f50b4482b
