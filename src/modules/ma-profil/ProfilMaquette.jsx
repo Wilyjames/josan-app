@@ -24,7 +24,7 @@ import { kontoOhneAkteMelden } from "../diagnose/kontoOhneAkte.js";   // T44 · 
 import { supabase } from "../../supabase.js";
 import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
-import { nachweisPruefung, qualisDateiNachgereicht, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js";
+import { nachweisPruefung, qualisDateiNachgereicht, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js"; import { angeforderteKarten } from "./anforderungKarte.js";
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { frage } from "../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
@@ -305,7 +305,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       toast(r.wartet ? tt(WARTET_TEXT) : tt(DATEI_NACHGEREICHT_TEXT));
     } catch (err) { toast(err.message, "err"); } finally { qLaeuft.current = false; }
   }; const nachweisEntfernen = async (q) => { if (nurLesen) return sperrHinweis(); if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); if (!await frage({ titel: tt("Nachweis entfernen?"), text: q.name || "", details: tt("Der Nachweis verschwindet aus deiner Liste und aus der Ablauf-Warnung der Disposition. Du kannst ihn jederzeit neu hinterlegen."), gefahr: true, okLabel: tt("Ja, entfernen") })) return; try { const r = await rueckmeldung(setQualis(qualisOhne(qualis, q.id)), "state:qualis"); if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); } };   // REV 1111 P006-F2 (TRANCHÉ : avec confirmation)
-  const angefordert = glocken.filter((n) => n.typ === "dokument_angefordert" && !n.gelesen_am);
+  const angefordert = angeforderteKarten(glocken);   // nuit 21.11 : sous ma:anforderung_karte_bis_dokument_1121 le carton reste jusqu'à la pièce (anforderungKarte.js) ; AUS = les cloches non lues, comme avant
   // ---------- Lohnabrechnungen (ST-03) ----------
   const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id));
   const lohnNeu = glocken.some((n) => n.typ === "lohn_verfuegbar" && !n.gelesen_am);
