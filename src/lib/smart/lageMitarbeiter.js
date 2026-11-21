@@ -33,7 +33,7 @@
 //  (`DIMENSION`) ; ce fichier n'importe pas la table : l'écran la reçoit de
 //  son hôte, et les mots, signes et phrases viennent d'une seule source.
 // ============================================================
-import { nextShifts, bestaetigungsTorLesen } from "../woche.js";
+import { nextShifts, bestaetigungsTorLesen } from "../woche.js"; import { naechsteSchichtenVon } from "../homonymRestMaId.js";   // M8 nuit 21.11 · n°139 (clé ma:homonym_rest_maid_1121, AUS)
 import { wochenStatus } from "../../modules/bestaetigung/logic.js";
 import { mappeKopf } from "../kompass.js";
 import { isoDay, dayDate } from "../dates.js";
@@ -136,7 +136,7 @@ export function lageMitarbeiter({
   const auftragLage = auftraegeLage(auftraege, { jetzt: now.toISOString() });
 
   const planGelesen = !!(data && Array.isArray(data.weeks)) && !!name;
-  const schichten = planGelesen ? nextShifts(data, name, now) : [];
+  const schichten = planGelesen ? naechsteSchichtenVon(data, name, maId, now) : [];   // n°139 : AUS = nextShifts(data, name, now) tel quel
 
   const horizonte = LAGE_HORIZONTE.map((h) => {
     const bis = plusTage(heute, h.tage - 1);
