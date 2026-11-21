@@ -37,9 +37,9 @@ import {
 } from "./lesehilfe.js";
 // 07.10.2026 · SMART lot C partie 2 — le SECOND lecteur. Il ne remplace pas
 // les motifs : il prend la phrase que les motifs n'ont pas reconnue.
-import { lesen as grammatikLesen, zuFrage as grammatikZuFrage } from "./grammatik.js";
+import { lesen as grammatikLesen, zuFrage as grammatikZuFrage, zeitAus as grammatikZeitAus } from "./grammatik.js"; import { schalterAn as wochentagSchalterAn } from "../schalterKarte.js";   // SMART-FIN-1121 lot 6 (josan:wochentag_frage_1121)
 import { fachFrageStellen, fachFrageErkennen, FACH, prozedurDarf, fachDarfPlan } from "./fachfragen.js";
-import { dayDate, isoDay, isoWeek, berlinTag } from "../dates.js";
+import { dayDate, isoDay, isoWeek, berlinTag, berlinTagPlus } from "../dates.js";
 import { weekEinsaetze, geplanteSchicht } from "../woche.js";
 import { maByName } from "../lohn.js";
 import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsCode, normFunktion } from "../funktionen.js";
@@ -436,12 +436,14 @@ function werKannParameter(text, welt) {
     jahr = jahrAusWochen(weeks, d.monat, d.tag);
     if (jahr != null) jahrQuelle = "wochen";
   }
-  if (!d) fehlend.push("datum");
-  else if (jahr == null) fehlend.push("jahr");
+  const tagDatum = d ? null : wochentagDatum(text, welt && welt.jetzt);   // SMART-FIN-1121 lot 6 : « am Freitag » (AUS = null, comme hier)
+  if (tagDatum) jahrQuelle = "relativ";
+  if (!d && !tagDatum) fehlend.push("datum");
+  else if (d && jahr == null) fehlend.push("jahr");
   if (!zeit) fehlend.push("uhrzeit");
   if (!funktion) fehlend.push("funktion");
-  const datum = d && jahr != null
-    ? `${jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : null;
+  const datum = tagDatum || (d && jahr != null
+    ? `${jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : null);
   return { werte: { datum, jahrQuelle, von: zeit ? zeit.von : null, bis: zeit ? zeit.bis : null, funktion, ort }, fehlend };
 }
 
@@ -819,10 +821,40 @@ function tagesParameter(text, welt) {
     if (jahr == null) fehlend.push("jahr");
     else datum = `${jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}`;
   } else {
-    datum = relativesDatum(text, welt && welt.jetzt);
+    datum = relativesDatum(text, welt && welt.jetzt) || wochentagDatum(text, welt && welt.jetzt);   // SMART-FIN-1121 lot 6 : « am Freitag » (AUS = null, comme hier)
     if (datum) jahrQuelle = "relativ"; else fehlend.push("datum");
   }
   return { werte: { datum, jahrQuelle }, fehlend };
+}
+
+// ============================================================
+//  SMART-FIN-1121 · LOT 6 — UN JOUR DE LA SEMAINE EST UNE DATE.
+//  « Wer arbeitet am Freitag? » recevait « An welchem Tag? » : la grammaire
+//  lisait le jour, la famille était reconnue, mais les paramètres ne savaient
+//  faire une date que d'une date écrite ou d'un mot relatif (heute, morgen).
+//  Sous la clé NEUVE AUS read_from["josan:wochentag_frage_1121"] === "an"
+//  (fiche docs/schalter/josan-wochentag-frage-1121.md), un jour de la semaine
+//  désigne sa PROCHAINE occurrence à partir d'aujourd'hui, aujourd'hui compris
+//  (jour de Berlin, n°252) ; avec « nächste Woche », ce jour de la semaine
+//  calendaire suivante. Une date écrite ou un mot relatif gagnent toujours
+//  (cette fonction n'est appelée qu'après eux). La date est DITE dans la
+//  réponse, comme pour « morgen ». AUS = `null` : la question en retour d'hier.
+// ============================================================
+export const WOCHENTAG_FRAGE_SCHALTER = "josan:wochentag_frage_1121";
+export function wochentagFrageAn() {
+  try { return wochentagSchalterAn(WOCHENTAG_FRAGE_SCHALTER) === true; } catch { return false; }
+}
+function wochentagDatum(text, jetzt) {
+  if (!wochentagFrageAn()) return null;
+  let z;
+  try { z = grammatikZeitAus(text, jetzt || null); } catch { return null; }
+  if (!z || z.wochentag == null || z.datum || z.iso) return null;
+  const heute = berlinTag(jetzt) || berlinTag(new Date());
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(heute || ""));
+  if (!m) return null;
+  const wt = (new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay() + 6) % 7;   // 0 = lundi, comme la grammaire
+  const plus = z.naechsteWoche ? (7 - wt) + z.wochentag : (z.wochentag - wt + 7) % 7;
+  return berlinTagPlus(heute, plus) || null;
 }
 
 const ABWESENHEIT_TYP = ["urlaub", "krank"];

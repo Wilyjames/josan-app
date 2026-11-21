@@ -86,7 +86,9 @@ describe("SMART-FIN-1121 · lot 6 — clé allumée : le jour de la semaine est 
     _readFromFuerBank({ [CLE]: "an" });
     const tag = stellen("Wer arbeitet am Freitag?");
     const datum = stellen("Wer arbeitet am 2. Oktober 2026?");
-    expect(JSON.stringify(tag.antwort)).toBe(JSON.stringify(datum.antwort));
+    //  seule la provenance de la date diffère (« relativ » ici, « frage » pour la date écrite) : tout le reste est identique
+    expect(tag.antwort.jahrQuelle).toBe("relativ"); expect(datum.antwort.jahrQuelle).toBe("frage");
+    expect(JSON.stringify({ ...tag.antwort, jahrQuelle: null })).toBe(JSON.stringify({ ...datum.antwort, jahrQuelle: null }));
   });
   it("« wer kann » : le jour de la semaine donne la date, plus rien ne manque", () => {
     _readFromFuerBank({ [CLE]: "an" });
