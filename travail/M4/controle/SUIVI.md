@@ -4220,3 +4220,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **ROUGE** : einsatzsteuerung/agenten-r08-wochenkopie-und-kasten « SAIN — la Bestätigung est indexée par la PERSONNE » (l.250) exige la ligne « const wk = conf2 && conf2[wKey(week.tag, e.name)] » de logic.js, que n°138 remplace par zellEintrag(…). Il est vert sur 71e6 et rouge sur aada.
   - L'invariant tient toujours : zellEintrag lit par nom de cellule et maId, jamais par position. Remède = banc seul, avec un parent aada : l'ancre accepte « zellEintrag(conf2, week.tag, e.name, e.maId) », et le banc ajoute la preuve que zellEintrag ne lit que par nom et maId.
   - Paie / Bestätigung : allumage G3 (OUI M3 sur la carte, cmp-paie, R9).
+
+- 17:06Z · **Pose v8d, staging fait (M6)** :
+  - S1 000100 : md5 c99468b8/2bd1e995 → da3180238c5a/a5d4df64e3d5 = attendu ; droits inchangés.
+  - S2 051500 : → 97c731bf1a9d/238c09754877 = attendu ; carte staging inchangée.
+  - S3 deploy:staging @55bb.
+  - **cmp STAGING CTRL : IDENTIQUE.** index-DPFJorSc ; les 134 assets js/css sont identiques à l'octet au build wt-zz de 55bb, et les références de index.html aussi.
+  - Décision du propriétaire du 16:55Z (DECISIONS l.1608, verbatim) : toutes les migrations sont autorisées. **GO P1** (puis P2, puis P3, un +5 chacun ; md5 contrôlé).
