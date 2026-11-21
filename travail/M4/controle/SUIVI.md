@@ -4549,3 +4549,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 22:39Z · **n°439 Schreibrechte e1798eee0d (sur 0ebe, 0 trailer) : relecture CONFORME, bancs en cours.** La cellule du domaine revient à l'octet : `<td><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>`, présente 1 fois. Le reste (cartes, data-lbl des autres cellules, règle CSS) ne bouge pas. L'ordre du propriétaire est dans DECISIONS (l.1617-1618, inscrit par F3/M8). 1er étage de v8g, après le +5 de v8f4. M3 wz8k : OUI retiré sur 0ebe, à redonner sur e179.
 - 22:41Z · **+5 v8f4 VERT** (22:40:09Z → 22:40:28Z ; 0 × 42501 ; carte 1049 b12aa5a2cd25 inchangée ; 0 erreur rpc après 22:34Z ; index-CU_arTs6.js servi). **Pose v8f4 CLOSE côté CTRL.** Prod = 816b6d8e4c + 1049 b12aa5a2cd25. J'attends M3 (b)+(c) et le controle-prod de M8.
   - v8g en préparation sur 816b : étage 1 n°439 (e1798eee0d), étage 2 alignement n°148 (f47619c97d, CONFORME). CTRL fera l'e1, les bancs et le build de référence. Rappels pour v8g : repointer lnb-2 S169 ; m02 « posé » pour 120000 ; n°17 R9 avant l'allumage.
+- 22:42Z · **v8g m6/pile-v8g-1121 50f0e2833b (sur la prod 816b) : e1 CONFORME.**
+  - Étage 1 8130fed9bf = n°439 e1798eee0d (patch-id 4ab40d372f9d) ; étage 2 50f0e2833b = alignement n°148 f47619c97d (patch-id 79e3870e1d36). Les deux sont PURS.
+  - n°256 et lese-reprise non ancêtres ; 0 trailer ; 0 migration ; 16 fichiers, 205+/27−.
+  - Bancs ciblés CTRL et build de référence lancés. Règle n°7 : src change (App.jsx, MaPlan, Stammdaten), donc **suite complète requise** avant la pose (T1-T8 + piège, M6).
+  - Il faut le OUI M3 sur e1798eee0d.
