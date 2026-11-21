@@ -120,7 +120,7 @@ describe("Verlust melden (MA) · la décision du bureau sonne chez le Mitarbeite
     warn.mockRestore();
   });
 
-  it("la cloche du bureau à la déclaration parle le vocabulaire des priorités (info / wichtig / kritisch)", async () => {
+  it("clé AN : la cloche du bureau à la déclaration parle le vocabulaire des priorités (info / wichtig / kritisch)", async () => {
     await deklariert();
     const b = gesendet.find((n) => n && n.typ === "material_verlust_ma");
     expect(b).toBeTruthy();
@@ -142,8 +142,10 @@ describe("Verlust melden (MA) · la décision du bureau sonne chez le Mitarbeite
       await materialRepository.verlustMaEntscheiden(m.id, { ...RECHT, entscheid: "abgelehnt", grund: "nicht nachvollziehbar", wer: "P-Bank-Lager" });
       await ruhe();
       expect(anMa(), JSON.stringify(karte)).toHaveLength(0);
-      // hors clé : la cloche du bureau parle « wichtig » dans les deux positions
-      expect(gesendet.find((n) => n && n.typ === "material_verlust_ma").prioritaet).toBe("wichtig");
+      // sous la clé (verdict M6 kgut) : AUS = la cloche du bureau d'aujourd'hui, octet pour octet — priorité « hoch » comprise
+      const buero = gesendet.find((n) => n && n.typ === "material_verlust_ma");
+      expect(buero, JSON.stringify(karte)).toEqual({ id: `mat-verlust-ma:${m.id}`, an: "dispo:material", typ: "material_verlust_ma", prioritaet: "hoch",
+        titel: "Verlust gemeldet (MA)", text: `M8-Nacht-Gitter · ${BS} · 2 · ${MA}`, ziel: { view: "material" } });
     }
   });
 

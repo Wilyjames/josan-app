@@ -3661,7 +3661,7 @@ const verlustMaKv = {
     await logEreignis({ domaene: "material", aktion: "material_verlust_ma_gemeldet", akteur: gemeldetVon, grund: neu.grund,
       vorher: null, nachher: neu.artikel, ref: neu.id, dateien: fotoId ? [fotoId] : null,
       details: { artikelId, artikel: neu.artikel, menge: neu.menge, baustelle: neu.baustelle, feststellungsDatum: neu.feststellungsDatum } });
-    materialMelden({ id: `mat-verlust-ma:${neu.id}`, an: "dispo:material", typ: "material_verlust_ma", prioritaet: "wichtig",
+    materialMelden({ id: `mat-verlust-ma:${neu.id}`, an: "dispo:material", typ: "material_verlust_ma", prioritaet: verlustEntscheidGlockeAn() ? "wichtig" : "hoch",
       titel: "Verlust gemeldet (MA)", text: `${neu.artikel} · ${neu.baustelle} · ${neu.menge} · ${gemeldetVon}`, ziel: { view: "material" } });
     try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
     return neu;

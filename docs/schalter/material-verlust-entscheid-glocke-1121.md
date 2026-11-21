@@ -8,7 +8,7 @@ Code : `src/modules/material/verlustNachtraeglich.js` (`VERLUST_ENTSCHEID_GLOCKE
 Bänke : `src/modules/material/__tests__/m8-nacht-verlust-entscheid-klingelt-beim-mitarbeiter.test.jsx` (beide Stellungen, offline, alte Meldungen) ; `src/__tests__/h-mat-verlust/m8-nacht-verlust-entscheid-glocke-pglite.test.js` (Server, alle Migrationen, Glocken-Weg der Produktion).
 
 ## Was der Schalter tut
-- AUS (Standard, kein Eintrag, jeder andere Wert als `"an"`) : wie heute, Byte für Byte — die Meldung trägt kein Feld `maId`, nach der Entscheidung wird keine Glocke gesendet.
+- AUS (Standard, kein Eintrag, jeder andere Wert als `"an"`) : wie heute, Byte für Byte — die Meldung trägt kein Feld `maId`, nach der Entscheidung wird keine Glocke gesendet, die Glocke an das Büro behält die Priorität « hoch ».
 - EIN (`"an"`) :
   - eine NEUE Meldung trägt die `maId` des Mitarbeiters (ein Feld mehr im Eintrag, sonst nichts) ;
   - nach der Entscheidung des Büros bekommt dieser Mitarbeiter eine Glocke, die seinen Reiter Material öffnet :
@@ -16,11 +16,9 @@ Bänke : `src/modules/material/__tests__/m8-nacht-verlust-entscheid-klingelt-bei
     - « Verlustmeldung abgelehnt » (wichtig), mit dem Grund der Ablehnung in Klammern ;
   - der Text nennt Artikel, Menge und Baustelle — keinen Betrag ;
   - die Glocke wird im HINTERGRUND gesendet : die Entscheidung des Büros wartet nie darauf (offline, totes Netz).
+  - die Glocke an das Büro bei der Meldung (« Verlust gemeldet (MA) ») trägt die Priorität « wichtig » statt « hoch » (« hoch » gehört nicht zum Vokabular info / wichtig / kritisch ; die Glocke liest es schon als « wichtig »).
 - Meldungen ohne `maId` (alle, die vor dem Einschalten entstanden sind) : keine Glocke, kein Fehler.
 - Kein neues Recht, kein neuer Bildschirm.
-
-## Nicht unter dem Schalter
-Die Glocke an das Büro bei der Meldung (« Verlust gemeldet (MA) ») trägt jetzt die Priorität « wichtig » statt « hoch » (« hoch » gehört nicht zum Vokabular info / wichtig / kritisch). Das gilt in beiden Stellungen.
 
 ## Voraussetzung
 `material:verlust_nachtraeglich` = `an` und `material.ma_verlust_melden` = `ein` (sonst gibt es keine Meldung des Mitarbeiters).
