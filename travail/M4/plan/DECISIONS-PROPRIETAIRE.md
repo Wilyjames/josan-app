@@ -1545,3 +1545,21 @@ La Sperre (sperre_1119) a été retirée en prod à 16:14Z par un administrateur
 - 20.11 ~22:15Z · PROPRIÉTAIRE : « Vas-y allume le chat Kraftstoff » → kraftstoff:chat_zuruecknehmen = an (prod), staging allumé 22:17:50Z, verdict CTRL j4yy CONFORME. Aucun effet visible tant qu'il n'y a pas de bouton ; le bouton « Zurücknehmen » est un lot à part.
 - 20.11 ~23:27Z · PROPRIÉTAIRE : « Oui allume L3 » → waechter_uhr.aktiv = true (horloge des veilles, toutes les 5 min côté serveur : alertes de documents J-60/J-30/J-7 à Verwaltung + Einsatzleiter, escalade des rappels au Teamleiter, partitions du journal). Effets mesurés et dits au propriétaire avant son oui : 0 rappel en attente, 0 document au palier aujourd'hui, environ 1 à 2 cloches par jour. uebernommen reste VIDE (le navigateur garde ses 4 familles, jamais de jumeau). Circuit : migration + banc, CTRL, staging, prod.
 - 21.11 ~00:55Z · PROPRIÉTAIRE (réponse écrite à une question de M3, relayée par M3 cupy 04:44Z) : OUI à la ligne « Zuvor bestätigt von X — ersetzt am <Datum> » sur la case remplacée. Affichage seul, aucune écriture conf2. Lot App.jsx en remplacement (règle n°7), FILE M6.
+
+## 21.11 04:52Z · PROPRIÉTAIRE · réponses au QCM des 14 questions (M6)
+- Mot pour mot : « 12.B le reste des autres quwstion u tranches selon ton vorschlag » ; « M3 est reveiller ».
+- 12 → B : le propriétaire donne un compte de test aux agents, pour regarder un profil Mitarbeiter à 390 px en prod (n°33 / n°110). Lecture seule.
+- Les autres questions, tranchées par M6 sur délégation, selon sa recommandation :
+  - 1 → A : 44 px (règle de la maison).
+  - 2 → A : la Disposition lit tous les projets, c'est voulu.
+  - 3 → A : les agents F3 écrivent sur staging, sur comptes de test seulement, chaque écriture notée.
+  - 4 → A : « Schulung zuweisen » → cloche au travailleur, sous clé AUS (petit lot).
+  - 5 → A : le doublon de fiche est vérifié et corrigé par le propriétaire lui-même (aucun geste d'agent).
+  - 6 → A : lot « signer la version vue » (n°94), 2 écrans, dans un train de jour.
+  - 7 → A : la cloche du Befund change de cible.
+  - 8 → A (choix M6, pas d'étoile au QCM) : les Fahrten saisies à la main comptent comme « véhicule utilisé », sous clé AUS (changement de règle).
+  - 9 → A (choix M6, pas d'étoile au QCM) : un Schaden d'un jour passé, mois clos, est accepté avec un avertissement, sous clé AUS ; aucune écriture de paie.
+  - 10 → A : l'entrée Koordination « LN abgelehnt » se ferme seule après l'acceptation.
+  - 11 → A (par délégation) : chaque clé (T45.5, « ersetzt », Zurücknehmen) s'allume seulement après ses étapes (staging, R9, carte CTRL).
+  - 13 → A : fait, M3 est revenu (04:44Z).
+  - 14 → A : CONF2-1 s'allume après le OUI M3 et ses conditions (cupy).
