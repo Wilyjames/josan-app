@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 18:56 (Berlin). 427 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 18:57 (Berlin). 427 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -199,7 +199,7 @@ Mis à jour : 21/11 18:56 (Berlin). 427 sujets. Page : https://claude.ai/artifac
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | RENDU F3 : m8/nuit-fuelreq-chats-garde-1121 @ee268c8a4c → revue CTRL, train ; RENDU ee268c8a4c, migration jamais posée ; 1 rouge ATTENDU = acte de registre c-eventlog ⑤ 114→115, au train |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | RENDU F3 : m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c → revue CTRL, train |
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | RENDU F3 : m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 → revue CTRL, train |
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | RENDU F3 : m8/nuit-qr-uebernahme-glocke-v8f4-1121 @ea7133f8f1 → revue CTRL, train · 17:44Z : v8f4 @5d9c35ce5f = +n°188 C (a2fbd8f248) +n°234 (5d9c35ce5f), étages = lots, n°256 absent ; recalages fondés v8f4 seulement (règle F3 l51y) ; LAUF-4 à refaire sur la tête finale. · étages n°188 C et n°234 CONFORMES CTRL (874/874). |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | RENDU F3 : m8/nuit-qr-uebernahme-glocke-v8f4-1121 @ea7133f8f1 → revue CTRL, train · 17:44Z : v8f4 @5d9c35ce5f = +n°188 C (a2fbd8f248) +n°234 (5d9c35ce5f), étages = lots, n°256 absent ; recalages fondés v8f4 seulement (règle F3 l51y) ; LAUF-4 à refaire sur la tête finale. · étages n°188 C et n°234 CONFORMES CTRL (874/874). · SUITE v8e2 adf5082f8f (17:57Z) : T1 0 ; T2 2 gardes lanceur ; T3 1 garde lanceur ; T4 0 ; T5 2 charge (verts seuls) + 1 lanceur ; T8 0 (10348) ; piège 38/38, 0 sortante ; T6 en cours (local) ; T7 à confirmer. Aucun rouge réel. |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | RENDU F3 : m8/nuit-rueck-maid-1121 @67acb33b60 → revue CTRL, train |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | RENDU F3 : m8/nuit-tabbadges-maid-1121 @f2fa453f61 → revue CTRL, train |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | REJOUÉ F3 4kls : 2/12 → 12/12 ; relecture M3 ; revue CTRL ; étage de pile |
