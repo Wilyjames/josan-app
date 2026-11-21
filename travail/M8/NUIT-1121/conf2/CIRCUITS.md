@@ -6,9 +6,10 @@
 | bestaetigung | Porte du plan, compte Mitarbeiter, planung = tables (R1) | vérifié sain (banc PGlite 11/11 : part de la copie KV, posée par le serveur dans la transaction) |
 | bestaetigung | Lecture servie par le miroir (R2), lecture muette 4 s (R3) | vérifié sain (bancs du lot) |
 | bestaetigung | Réponse hors ligne rejouée par la file (porte de rejeu) | dans le lot ; ne retire la file que si les gestes notés couvrent tout l'écart (banc 6/6) ; R4 attend M3 |
-| storage → bestaetigung | Seconde écriture hors ligne de state:conf2 dans le même onglet : « Kollision (veraltet) » | non corrigé (constaté au banc, hors lot ; écran non vérifié) |
+| storage → bestaetigung | Seconde écriture hors ligne de state:conf2 dans le même onglet : « Kollision (veraltet) » | MESURÉ (m8/nuit-storage-miroir-mesure-1121 @665fdf929d) : MaPlan.jsx:290 montre le texte brut, la réponse part quand même au retour du réseau ; non corrigé |
 | planung → bestaetigung | Copie KV en retard sur les tables (repli kv:client) | non corrigé : la porte juge sur l'ancienne copie, l'app d'hier dans cette fenêtre (prouvé au banc) |
 | planung → bestaetigung | Fenêtre entre plan enregistré et renumérotation de fond | non corrigé (hors lot, décision M6) |
 | planung → bestaetigung | File hors ligne d'un poste Disposition | non corrigé (hors lot, décision M6) |
 | bestaetigung | Réponse sans empreinte | non corrigé (la porte ne juge pas) |
 | serveur | Garde trg_15y par position | non corrigé (migration : jamais cette nuit sans M6) |
+| storage / kvEigen | Mesure n°66 : un Mitarbeiter modifie un existant interdit, 12 clés (MESURE-66.md) | MESURÉ : 9 clés par ligne + antraege = refus nommé, sain ; fuelreq et sonstige_antraege = 200 + chute silencieuse (succès annoncé, rien gardé) ; file « netz » sans fin seulement sur un poste sans rôle retenu ; non corrigé (mesure seule) |
