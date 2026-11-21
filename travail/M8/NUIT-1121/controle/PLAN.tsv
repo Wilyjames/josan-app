@@ -162,3 +162,6 @@ n°233 memversion CONFORME (1 rouge = ckl-wer instable, de la base)	m8/nuit-memv
 n°186/229 déjà faits par css-desktop	m8/nuit-chromium-uhr-1121 @a61809d6fd ; m8/nuit-ersatzkette-course-1121 @188fff7f30
 LOT n°188 D handfahrten-glocken (css-mobile, clé neuve AUS demandée)	m8/nuit-fg-handfahrten-glocken-1121 @abc27ed60d
 MESURE anciens PLUS TARD non paie ×24 (lohn, b6aj B)	anciens/MESURE-E.tsv (à venir)
+LOT suite n°15 retrait attend envoi (material, RENDU 803f8c3c3f, clé glocke:retrait_attend_envoi_1121 AUS)	m8/nuit-retrait-attend-envoi-1121 @803f8c3c3f
+LOT report remède n°15 sur DF n°64 e195a4b21d (material)	m8/nuit-retrait-attend-envoi-df64-1121
+LOT report remède n°15 sur uk n°212 c4b129b563 (material)	m8/nuit-retrait-attend-envoi-uk212-1121
