@@ -87,3 +87,10 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - FICHIER PRIS : src/styles.js ligne 2482 (1+/1−) — M8.css-mobile, lot `m8/nuit-css-m-glocke-zeit-1121`, base 3858760959, en cours.
 - NON CORRIGÉS (Mitteilungen) : ✎ « bearbeiten » laisse l'ancien aperçu dans la cloche ; lire le fil Disposition ne solde pas la cloche « Neue Mitteilung » (demandé à M8.planung).
 - Mesuré sain : Treffpunkt lisible en entier dans la feuille de la Schicht ; « Verlauf (1) ▾ » Kraftstoff = 77 × 44 px (liste des 44–47).
+
+## Décisions 00:55Z (M6 vhqm, M3 3t0k)
+- Lot d'affichage « ersetzt » : OUI de M6, sous clé neuve AUS `planung:ersetzt_hinweis_1121` ; `m8/nuit-ersetzt-hinweis-1121` → M8.planung, en cours. M3 pose la question au propriétaire ; la clé reste AUS.
+- CONF2-3 : lot à part APRÈS CONF2-1, seul, OUI M3 ; M6 préfère le remède (a). Mesure de fréquence par le Verlauf : requête demandée à M8.planung.
+- ANWESEN-1 (M3) : la paie lit le miroir positionnel de la présence, sans garde « personne = occupant » → lot après CONF2-1, OUI M3. Condition de clôture de novembre : recompte anwesen hors position = 0 (aujourd'hui 0). Cas du 12.10 : détail sans nom rendu à M3.
+- netz:app_config_wache : pas cette nuit ; en dernier, seule, après 4 passes de staging (M6).
+- css-m-chatname : n°17, train CSS ; liens --plan --controle = 0 et refus-motif-leer = 0 joués par F3. Cas > 599 px : `m8/nuit-css-d-chatname-1121` sur b26c4f3315 → M8.css-desktop.
