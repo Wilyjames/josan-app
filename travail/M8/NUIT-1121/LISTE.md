@@ -41,7 +41,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 ## Demandes de M6 en cours (00:11Z)
 | demande | agent | état |
 |---|---|---|
-| R9 local kraftstoff:konto_verwaist_1119 | M8.fuhrpark | demandé |
+| R9 local kraftstoff:konto_verwaist_1119 | M8.fuhrpark | PASS (mesure prod : 0 puce), transmis à M6 |
 | R9 local material:miete_ende_projekt_abschluss | M8.material | PASS, réserve de droits levée (00:31Z), transmis à M6 |
 | R9 local verwaltung:lesefehler_nicht_planbar | M8.personal | ÉCHEC provisoire : clé inerte, valeur « ein » ; transmis à M6 |
 | enquête abwesenheit:zurueck_frisch | M8.personal | rendue : oubli (lot P102 de M3), allumable après R9 + OUI de M3 (demandé 00:34Z) |
