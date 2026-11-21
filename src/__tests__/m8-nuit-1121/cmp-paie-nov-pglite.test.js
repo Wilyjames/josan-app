@@ -11,7 +11,10 @@
 //   ⑥ une erreur (condition 3) : la fonction rejette, la ligne de commande sort 3 « NON / ERREUR », jamais IDENTIQUE ;
 //      --help porte les conditions 1 et 4 ;
 //   ⑦ (F3 13:25Z) une erreur dont le message porte « Max Mustermann 1234,56 » — à la lecture ET dans le calcul d'un sha —
-//      sort « étape · classe · code », sans le nom ni le montant.
+//      sort « étape · classe · code », sans le nom ni le montant ;
+//   ⑧ (v3, défaut 1 de CTRL) une carte PAR CÔTÉ : même sha, lohn:minijob_baustelle_mindest AN du seul côté après →
+//      DIFFÉRENT (brutto +) ; même sha, même carte des deux côtés → IDENTIQUE ;
+//   ⑨ (v3) AUCUN MONTANT en sortie (grep « 12,34 ») sauf sous --montants-local ; l'entrée du calcul passe par stdin.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -59,7 +62,7 @@ function welt() {
   return K;
 }
 
-let db, klon, injiziert, wirft;
+let db, klon, injiziert, wirft; const TEXTE = [];
 beforeAll(async () => {
   db = await baseAufbauen();
   for (const [k, v] of Object.entries(welt())) await setzen(db, k, v);
@@ -93,15 +96,16 @@ describe("cmp-paie-nov — l'outil de comparaison de paie, lecture seule", () =>
     expect(r1.a.lignes).toBe(3);
     expect(r1.a.centimes.brutto).toBeGreaterThan(0);
     expect(r1.a).toEqual(r1.b);
-    expect(r1.text).toMatch(/VERDICT : IDENTIQUE/);
+    expect(r1.text).toMatch(/VERDICT : IDENTIQUE/); TEXTE.push(r1.text);
   }, 600000);
   it("② un sha avec un écart de calcul injecté → DIFFÉRENT, écarts agrégés", async () => {
     r2 = await cmpPaie({ avant: BASIS, apres: injiziert, monde: "pglite", db, repo: klon });
     expect(r2.v.verdict).toBe("DIFFÉRENT");
     expect(r2.v.ecarts).toEqual({ brutto: 3, auszahlung: 3 });
     expect(r2.v.md5Gleich).toBe(false);
-    expect(r2.text).toMatch(/VERDICT : DIFFÉRENT/);
-    expect(r2.text).toMatch(/brutto \+0,03 €/);
+    expect(r2.text).toMatch(/VERDICT : DIFFÉRENT/); TEXTE.push(r2.text);
+    expect(r2.text).toMatch(/champs qui diffèrent : .*brutto \+/);
+    expect(r2.text).not.toMatch(/0,03/);
   }, 600000);
   it("③ aucune sortie ne contient un nom ni un maId", () => {
     const tout = [r1.text, r2.text, JSON.stringify(r1), JSON.stringify(r2)].join("\n");
@@ -123,13 +127,16 @@ describe("cmp-paie-nov — l'outil de comparaison de paie, lecture seule", () =>
   it("⑤ --abzuege : par sorte, AN contre AUS, sans nom ; dans le verdict", async () => {
     const r = await cmpPaie({ avant: BASIS, apres: BASIS, monde: "pglite", db, repo: REPO, abzuege: true, an: ["fuhrpark:bussgeld_abzug"] });
     expect(r.v.verdict).toBe("IDENTIQUE");
-    expect(r.a.abzuege.an).toEqual({ Vorschuss: { n: 1, centimes: 10000 }, Kraftstoff: { n: 1, centimes: 1234 }, Fuhrpark: { n: 1, centimes: 2000 }, andere: { n: 0, centimes: 0 } });
-    expect(r.a.abzuege.aus).toEqual({ Vorschuss: { n: 1, centimes: 10000 }, Kraftstoff: { n: 1, centimes: 1234 }, Fuhrpark: { n: 0, centimes: 0 }, andere: { n: 0, centimes: 0 } });
-    expect(r.text).toMatch(/Abzüge avant — AN−AUS : Vorschuss \+0 \/ \+0,00 € · Kraftstoff \+0 \/ \+0,00 € · Fuhrpark \+1 \/ \+20,00 €/);
+    expect(r.a.abzuege.an).toMatchObject({ Vorschuss: { n: 1, centimes: 10000 }, Kraftstoff: { n: 1, centimes: 1234 }, Fuhrpark: { n: 1, centimes: 2000 }, andere: { n: 0, centimes: 0 } });
+    expect(r.a.abzuege.aus).toMatchObject({ Vorschuss: { n: 1, centimes: 10000 }, Kraftstoff: { n: 1, centimes: 1234 }, Fuhrpark: { n: 0, centimes: 0 }, andere: { n: 0, centimes: 0 } });
+    expect(r.a.abzuege.an.md5).not.toBe(r.a.abzuege.aus.md5);
+    expect(r.text).toMatch(/Abzüge AN : Vorschuss 1 · Kraftstoff 1 · Fuhrpark 1 · andere 0 · md5 [0-9a-f]{32}/);
+    expect(r.text).toMatch(/Abzüge AUS : Vorschuss 1 · Kraftstoff 1 · Fuhrpark 0 · andere 0 · md5 [0-9a-f]{32}/);
+    TEXTE.push(r.text);
     // dans le verdict : des Abzüge qui changent d'un sha à l'autre (ici : Fuhrpark AN chez « après », AUS chez « avant ») → DIFFÉRENT
     const d = await cmpPaie({ avant: BASIS, apres: BASIS, monde: "pglite", db, repo: REPO, abzuege: true, an: [] });
     expect(d.a.abzuege.an.Fuhrpark).toEqual({ n: 0, centimes: 0 });
-    expect(vergleich(d.a, r.a)).toEqual({ verdict: "DIFFÉRENT", ecarts: { "abzug.Fuhrpark.n": 1, "abzug.Fuhrpark.centimes": 2000 }, md5Gleich: true });
+    expect(vergleich(d.a, r.a)).toEqual({ verdict: "DIFFÉRENT", ecarts: { "abzug.Fuhrpark.n": 1, "abzug.Fuhrpark.centimes": 2000 }, md5Gleich: true, abzugMd5Gleich: false });
     const tout = [r.text, JSON.stringify(r), d.text].join("\n");
     for (const n of NAMEN) expect(tout.includes(n), n).toBe(false);
   }, 600000);
@@ -144,8 +151,9 @@ describe("cmp-paie-nov — l'outil de comparaison de paie, lecture seule", () =>
     } finally { rmSync(vide, { recursive: true, force: true }); }
     const h = spawnSync(process.execPath, [join(REPO, "scripts/daten/cmp-paie-nov.mjs"), "--help"], { encoding: "utf8" });
     expect(h.status).toBe(0);
-    expect(h.stdout).toMatch(/1\. les sorties vont sur le BUS, jamais dans le dépôt/);
-    expect(h.stdout).toMatch(/4\. le 1er lancement se fait sur STAGING, même sha deux fois/);
+    expect(h.stdout).not.toMatch(/sorties vont sur le BUS/);
+    expect(h.stdout).toMatch(/AUCUN MONTANT hors --montants-local/);
+    expect(h.stdout).toMatch(/le 1er lancement se fait sur STAGING, même sha deux fois/);
     expect(h.stdout).toMatch(/3 NON \/ ERREUR/);
     expect(argumente(["a", "--abzuege", "b", "--monde", "staging"])).toMatchObject({ pos: ["a", "b"], "--monde": "staging" });
   }, 600000);
@@ -167,5 +175,29 @@ describe("cmp-paie-nov — l'outil de comparaison de paie, lecture seule", () =>
     try { await cmpPaie({ avant: BASIS, apres: wirft, monde: "pglite", db, repo: klon }); } catch (e) { e2 = e; }
     pruefe(e2, "calcul après", "CMP-E3");
     expect(e2.klasse).toBe("Error");
+  }, 600000);
+  it("⑧ une carte par côté : même sha, une clé qui change la paie d'un seul côté → DIFFÉRENT ; même carte des deux côtés → IDENTIQUE", async () => {
+    const K = "lohn:minijob_baustelle_mindest";
+    const d = await cmpPaie({ avant: BASIS, apres: BASIS, monde: "pglite", db, repo: REPO, apresAn: [K] });
+    expect(d.v.verdict).toBe("DIFFÉRENT");
+    expect(d.v.ecarts.brutto).toBeGreaterThan(0);
+    expect(d.text).toMatch(/champs qui diffèrent : .*brutto \+/);
+    TEXTE.push(d.text);
+    const g = await cmpPaie({ avant: BASIS, apres: BASIS, monde: "pglite", db, repo: REPO, an: [K] });
+    expect(g.v.verdict).toBe("IDENTIQUE");
+    const g2 = await cmpPaie({ avant: BASIS, apres: BASIS, monde: "pglite", db, repo: REPO, avantAn: [K], apresAn: [K] });
+    expect(g2.v.verdict).toBe("IDENTIQUE");
+    TEXTE.push(g.text, g2.text);
+  }, 600000);
+  it("⑨ aucun montant en sortie (hors --montants-local) ; l'entrée du calcul passe par stdin, rien sur disque", async () => {
+    expect(TEXTE.length).toBeGreaterThanOrEqual(6);
+    for (const t of TEXTE) { expect(t).not.toMatch(/\d+,\d{2}/); expect(t).not.toMatch(/€/); }
+    const m = await cmpPaie({ avant: BASIS, apres: BASIS, monde: "pglite", db, repo: REPO, abzuege: true, montants: true });
+    expect(m.text).toMatch(/--- montants \(local, jamais écrit\) ---/);
+    expect(m.text).toMatch(/brutto \d+,\d{2} €/);
+    for (const n of NAMEN) expect(m.text.includes(n), n).toBe(false);
+    const quelle = readFileSync(join(REPO, "scripts/daten/cmp-paie-nov.mjs"), "utf8") + readFileSync(join(REPO, "scripts/daten/cmp-paie-nov-lauf.mjs"), "utf8");
+    expect(quelle).not.toMatch(/writeFileSync|appendFileSync|createWriteStream/);
+    expect(quelle).toMatch(/readFileSync\(0, "utf8"\)/);
   }, 600000);
 });

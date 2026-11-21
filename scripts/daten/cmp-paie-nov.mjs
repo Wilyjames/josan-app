@@ -4,32 +4,28 @@
 //  UN CHANGEMENT DE CODE, EN LECTURE SEULE.
 //
 //  USAGE (M6 seul lance l'outil contre production ou staging) :
-//    node scripts/daten/cmp-paie-nov.mjs <sha-avant> <sha-après> [--monde production|staging|pglite]
-//         [--monat 2026-11] [--carte <fichier.tsv>] [--carte-an clé,clé] [--carte-aus clé,clé] [--pglite-dir <dossier>]
-//    · --monde : d'où viennent les state (défaut : staging). production|staging : par scripts/v10/balayage/sql-mondes.mjs,
-//      UN SELECT (clés state:, plan:, app: de public.app_state), aucune écriture, aucun DDL. pglite : un dossier de
-//      données PGlite (--pglite-dir), même SELECT.
-//    · --carte : la carte des clés (TSV « clé<TAB>valeur », ex. bus travail/M8/NUIT-1121/controle/carte-prod-1014Z.tsv) ;
-//      sans --carte : la carte LUE dans le monde (app_config.read_from), même SELECT. --carte-an / --carte-aus : une
-//      variante AN/AUS de la carte (les deux sha la reçoivent identique).
-//    · Pour chaque sha : un git worktree JETABLE (retiré à la fin), et la MÊME fonction que la paie du mois —
-//      src/modules/lohn/lnAbgleichVergleich.js de CE sha (les portes du Lohn-Schirm : berechneLohnMonat,
-//      azkAuszahlungJeMa, bueroLohnMonat), colonne « neu », mois --monat (défaut 2026-11).
+//    node scripts/daten/cmp-paie-nov.mjs <sha-avant> <sha-après> [--monde production|staging|pglite] [--monat 2026-11]
+//         [--carte f.tsv] [--carte-an k,k] [--carte-aus k,k] [--avant-an k,k] [--avant-aus k,k] [--apres-an k,k] [--apres-aus k,k]
+//         [--abzuege] [--montants-local] [--pglite-dir d] [--help]
+//    · --monde : d'où viennent les state (défaut staging). production|staging : scripts/v10/balayage/sql-mondes.mjs, deux
+//      SELECT gardés (app_state state:/plan:/app:, app_config.read_from) ; pglite : un dossier de données PGlite.
+//    · LA CARTE : --carte (TSV « clé<TAB>valeur », ex. carte-prod-1014Z.tsv), sans elle la carte lue dans le monde ;
+//      --carte-an/--carte-aus s'appliquent aux DEUX côtés ; --avant-an/--avant-aus et --apres-an/--apres-aus à UN côté
+//      (défaut 1 de CTRL : une carte par côté — même sha, une clé AN d'un seul côté → la différence de la clé).
+//    · Chaque sha : un git worktree JETABLE (retiré à la fin) ; la MÊME fonction que la paie du mois —
+//      src/modules/lohn/lnAbgleichVergleich.js de CE sha (berechneLohnMonat, azkAuszahlungJeMa, bueroLohnMonat), colonne
+//      « neu ». L'entrée du calcul passe par STDIN : rien en clair sur disque.
 //
-//  CE QUI S'IMPRIME, ET RIEN D'AUTRE : par sha, le nombre de lignes MA (Baustelle / Büro), les sommes au centime
-//  (Brutto, Auszahlung = Brutto + VMA, et Stunden, Grundlohn, Zuschläge, Abwesenheiten, Aufstockung, AZK), le md5 de
-//  la liste triée des résultats par ligne (clé de ligne = md5 du mois|bereich|nom, jamais le nom) ; puis le VERDICT
-//  IDENTIQUE ou DIFFÉRENT avec les écarts agrégés. JAMAIS un nom, un maId en clair, ni une ligne individuelle.
-//  LIMITE DITE : la tafel du Lohn-Schirm ne porte pas les Abzüge (Lohnabzüge Kraftstoff, Vorschuss) — « abzuege » est
-//  imprimé « non porté par la tafel », pas inventé.
-//  --abzuege (condition 2 de M3, f42p) : en plus, les Abzüge du mois par sorte (Vorschuss, Kraftstoff, Fuhrpark) —
-//  nombre et somme au centime, par la porte du Lohn-Monat de chaque sha (lohn/logic.js#abzuegeJeMitarbeiter), carte AN
-//  (telle que donnée, --carte-an posées) contre AUS (les clés de --carte-an retirées) ; dans le verdict (AN, avant/après).
-//  Code de sortie : 0 IDENTIQUE, 1 DIFFÉRENT, 2 usage, 3 erreur — une erreur imprime « VERDICT : NON / ERREUR »,
-//  jamais IDENTIQUE (condition 3 de M3).
+//  CE QUI S'IMPRIME (v3, CTRL legj/eq2k, M3 njga/8g2l) : AUCUN MONTANT. Par sha : nombre de lignes MA (Baustelle, Büro),
+//  md5 de la liste triée des résultats par ligne (clé = md5 mois|bereich|nom). --abzuege : par sorte (Vorschuss,
+//  Kraftstoff, Fuhrpark) le NOMBRE AN / AUS et le md5 de la liste des Abzüge. VERDICT IDENTIQUE / DIFFÉRENT ; si DIFFÉRENT :
+//  les NOMS des champs qui diffèrent et leur signe (+ / −), aucune valeur. Les montants SEULEMENT sous --montants-local
+//  (affichage terminal pour M6, jamais écrit, jamais au bus).
+//  Code de sortie : 0 IDENTIQUE, 1 DIFFÉRENT, 2 usage, 3 « VERDICT : NON / ERREUR — étape · classe · code » (jamais le
+//  message d'erreur, jamais IDENTIQUE).
 // ============================================================
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, readFileSync, rmSync, symlinkSync, existsSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, symlinkSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -89,7 +85,7 @@ export async function leserFuer(monde, { pgliteDir = null, db = null } = {}) {
 
 /** Le calcul d'un sha : worktree jetable, runner dans un processus à part, rend l'agrégat. `wurzel` (banc) : un
  *  arbre déjà prêt au lieu d'un sha. */
-export function rechneSha({ sha = null, wurzel = null, repo = REPO_STD, keys, karte, monat, abzuege = false, karteAus = null }) {
+export function rechneSha({ sha = null, wurzel = null, repo = REPO_STD, keys, karte, monat, abzuege = false, karteAus = null }) {   // l'entrée passe par stdin
   const tmp = mkdtempSync(join(tmpdir(), "cmp-paie-"));
   let root = wurzel, wt = null;
   try {
@@ -99,9 +95,7 @@ export function rechneSha({ sha = null, wurzel = null, repo = REPO_STD, keys, ka
       root = wt;
       if (!existsSync(join(root, "node_modules"))) symlinkSync(join(repo, "node_modules"), join(root, "node_modules"));
     }
-    const ein = join(tmp, "entree.json");
-    writeFileSync(ein, JSON.stringify({ keys, karte, monat, abzuege, karteAus }));
-    const r = spawnSync(process.execPath, [join(ICI, "cmp-paie-nov-lauf.mjs"), root, ein], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], env: { ...process.env, TZ: "Europe/Berlin" }, maxBuffer: 64 * 1024 * 1024 });
+    const r = spawnSync(process.execPath, [join(ICI, "cmp-paie-nov-lauf.mjs"), root], { input: JSON.stringify({ keys, karte, monat, abzuege, karteAus }), encoding: "utf8", stdio: ["pipe", "pipe", "ignore"], env: { ...process.env, TZ: "Europe/Berlin" }, maxBuffer: 64 * 1024 * 1024 });
     const zeile = String(r.stdout || "").split("\n").reverse().find((l) => l.startsWith("@@CMP-PAIE@@"));
     const laufFehler = (klasse) => Object.assign(new Error("calcul en erreur"), { klasse });   // la classe du processus de calcul, jamais son message
     if (!zeile) throw laufFehler("KeinErgebnis");
@@ -143,53 +137,66 @@ export function vergleich(a, b) {
   if (a.abzuege && b.abzuege) for (const sorte of ABZUG_SORTEN) for (const f of ["n", "centimes"]) {
     const d = ((b.abzuege.an[sorte] || {})[f] || 0) - ((a.abzuege.an[sorte] || {})[f] || 0); if (d) ecarts[`abzug.${sorte}.${f}`] = d;
   }
-  return { verdict: md5Gleich && !Object.keys(ecarts).length ? "IDENTIQUE" : "DIFFÉRENT", ecarts, md5Gleich };
+  const abzugMd5Gleich = !(a.abzuege && b.abzuege) || a.abzuege.an.md5 === b.abzuege.an.md5;
+  return { verdict: md5Gleich && abzugMd5Gleich && !Object.keys(ecarts).length ? "IDENTIQUE" : "DIFFÉRENT", ecarts, md5Gleich, ...(a.abzuege && b.abzuege ? { abzugMd5Gleich } : {}) };
 }
 
 const eur = (c) => (c < 0 ? "-" : "") + Math.floor(Math.abs(c) / 100) + "," + String(Math.abs(c) % 100).padStart(2, "0") + " €";
-/** Le rapport, texte : uniquement des agrégats. */
-export function bericht({ avant, apres, a, b, v, monde, monat, karteQuelle }) {
+const zeichen = (d) => (d > 0 ? "+" : "−");
+/** Le rapport, texte : AUCUN MONTANT (v3) — lignes, md5, nombres d'Abzüge, noms des champs qui diffèrent et leur signe.
+ *  `montants` (--montants-local) : les sommes s'ajoutent, pour le terminal de M6 seulement. */
+export function bericht({ avant, apres, a, b, v, monde, monat, karteQuelle, montants = false }) {
   const L = [];
   L.push(`cmp-paie ${monat} · monde ${monde} · carte ${karteQuelle}`);
   for (const [nom, sha, x] of [["avant", avant, a], ["après", apres, b]]) {
-    L.push(`${nom} ${String(sha).slice(0, 10)} : lignes ${x.lignes} (Baustelle ${x.lignesBaustelle}, Büro ${x.lignesBuero}) · Brutto ${eur(x.centimes.brutto)} · Auszahlung ${eur(x.centimes.auszahlung)} · VMA ${eur(x.centimes.vma)} · Abzüge : non porté par la tafel · md5 ${x.md5Lignes}`);
-  }
-  for (const [nom, x] of [["avant", a], ["après", b]]) if (x.abzuege) {
-    const t = (w) => ABZUG_SORTEN.map((so) => `${so} ${(x.abzuege[w][so] || {}).n || 0} / ${eur((x.abzuege[w][so] || {}).centimes || 0)}`).join(" · ");
-    const d = ABZUG_SORTEN.map((so) => { const dn = ((x.abzuege.an[so] || {}).n || 0) - ((x.abzuege.aus[so] || {}).n || 0), dc = ((x.abzuege.an[so] || {}).centimes || 0) - ((x.abzuege.aus[so] || {}).centimes || 0); return `${so} ${dn >= 0 ? "+" : ""}${dn} / ${dc >= 0 ? "+" : ""}${eur(dc)}`; }).join(" · ");
-    L.push(`Abzüge ${nom} — AN : ${t("an")}`); L.push(`Abzüge ${nom} — AUS : ${t("aus")}`); L.push(`Abzüge ${nom} — AN−AUS : ${d}`);
+    L.push(`${nom} ${String(sha).slice(0, 10)} : lignes ${x.lignes} (Baustelle ${x.lignesBaustelle}, Büro ${x.lignesBuero}) · md5 ${x.md5Lignes}`);
+    if (x.abzuege) for (const w of ["an", "aus"]) L.push(`  Abzüge ${w.toUpperCase()} : ${ABZUG_SORTEN.map((so) => `${so} ${(x.abzuege[w][so] || {}).n || 0}`).join(" · ")} · md5 ${x.abzuege[w].md5}`);
   }
   L.push(`VERDICT : ${v.verdict}`);
   if (v.verdict === "DIFFÉRENT") {
-    const e = Object.entries(v.ecarts).map(([k, d]) => (k === "lignes" || k.endsWith(".n") ? `${k} ${d > 0 ? "+" : ""}${d}` : k === "stunden" ? `stunden ${d > 0 ? "+" : ""}${(d / 100).toFixed(2)} h` : `${k} ${d > 0 ? "+" : ""}${eur(d)}`));
-    L.push(`écarts agrégés : ${e.length ? e.join(" · ") : "aucune somme ne bouge, la répartition par ligne change (md5)"}`);
+    const e = Object.entries(v.ecarts).map(([k, d]) => `${k} ${zeichen(d)}`);
+    if (!v.md5Gleich) e.push("md5 lignes ≠");
+    if (v.abzugMd5Gleich === false) e.push("md5 Abzüge ≠");
+    L.push(`champs qui diffèrent : ${e.join(" · ")}`);
+  }
+  if (montants) {   // --montants-local : terminal seulement
+    L.push("--- montants (local, jamais écrit) ---");
+    for (const [nom, x] of [["avant", a], ["après", b]]) {
+      L.push(`${nom} : ${FELDER.filter((f) => f !== "stunden").map((f) => `${f} ${eur(x.centimes[f] || 0)}`).join(" · ")} · stunden ${((x.centimes.stunden || 0) / 100).toFixed(2)} h`);
+      if (x.abzuege) for (const w of ["an", "aus"]) L.push(`  Abzüge ${w.toUpperCase()} : ${ABZUG_SORTEN.map((so) => `${so} ${eur((x.abzuege[w][so] || {}).centimes || 0)}`).join(" · ")}`);
+    }
   }
   return L.join("\n");
 }
 
 /** Le tout, pour le banc comme pour la ligne de commande. */
-export async function cmpPaie({ avant, apres, monde = "staging", monat = "2026-11", karte = null, an = [], aus = [], lire = null, pgliteDir = null, db = null, repo = REPO_STD, wurzelAvant = null, wurzelApres = null, abzuege = false }) {
+export async function cmpPaie({ avant, apres, monde = "staging", monat = "2026-11", karte = null, an = [], aus = [], avantAn = [], avantAus = [], apresAn = [], apresAus = [], lire = null, pgliteDir = null, db = null, repo = REPO_STD, wurzelAvant = null, wurzelApres = null, abzuege = false, montants = false }) {
   const st = await etappe("lecture", async () => staateLesen(lire || await leserFuer(monde, { pgliteDir, db })));
   const basis = karte || st.karte;
-  const k = karteVariante(basis, { an, aus });
-  const karteAus = karteVariante(basis, { aus: [...an, ...aus] });   // AUS : les clés à l'essai retirées
-  const a = await etappe("calcul avant", () => rechneSha({ sha: avant, wurzel: wurzelAvant, repo, keys: st.keys, karte: k, monat, abzuege, karteAus }));
-  const b = await etappe("calcul après", () => rechneSha({ sha: apres, wurzel: wurzelApres, repo, keys: st.keys, karte: k, monat, abzuege, karteAus }));
+  // une carte PAR CÔTÉ (défaut 1 de CTRL) ; AUS d'un côté = ses clés AN à l'essai retirées (Abzüge AN contre AUS)
+  const seite = (sAn, sAus) => ({ an: karteVariante(basis, { an: [...an, ...sAn], aus: [...aus, ...sAus] }), aus: karteVariante(basis, { aus: [...an, ...sAn, ...aus, ...sAus] }) });
+  const kA = seite(avantAn, avantAus), kB = seite(apresAn, apresAus);
+  const a = await etappe("calcul avant", () => rechneSha({ sha: avant, wurzel: wurzelAvant, repo, keys: st.keys, karte: kA.an, monat, abzuege, karteAus: kA.aus }));
+  const b = await etappe("calcul après", () => rechneSha({ sha: apres, wurzel: wurzelApres, repo, keys: st.keys, karte: kB.an, monat, abzuege, karteAus: kB.aus }));
   const v = await etappe("comparaison", () => vergleich(a, b));
-  return { a, b, v, text: bericht({ avant, apres, a, b, v, monde, monat, karteQuelle: (karte ? "fichier" : "lue dans le monde") + (an.length || aus.length ? ` (+an ${an.length}, -aus ${aus.length})` : "") }) };
+  const n = (x) => x.length;
+  const quelle = (karte ? "fichier" : "lue dans le monde") + ` (deux côtés +${n(an)}/−${n(aus)} ; avant +${n(avantAn)}/−${n(avantAus)} ; après +${n(apresAn)}/−${n(apresAus)})`;
+  return { a, b, v, text: bericht({ avant, apres, a, b, v, monde, monat, karteQuelle: quelle, montants }) };
 }
 
 // ---- ligne de commande ----
 export const USAGE = `usage : node scripts/daten/cmp-paie-nov.mjs <sha-avant> <sha-après> [--monde production|staging|pglite] [--monat 2026-11]
-        [--carte f.tsv] [--carte-an k,k] [--carte-aus k,k] [--abzuege] [--pglite-dir d] [--help]
-  Lecture seule (SELECT), agrégats seuls (aucun nom, aucun maId, aucune ligne individuelle).
+        [--carte f.tsv] [--carte-an k,k] [--carte-aus k,k] [--avant-an k,k] [--avant-aus k,k] [--apres-an k,k] [--apres-aus k,k]
+        [--abzuege] [--montants-local] [--pglite-dir d] [--help]
+  Lecture seule (SELECT) ; sortie : lignes, md5, verdict, champs qui diffèrent et leur signe — aucun nom, aucun maId, aucune ligne.
+  AUCUN MONTANT hors --montants-local (affichage terminal, jamais écrit).
+  Cartes : --carte-an/--carte-aus pour les deux côtés ; --avant-an/--avant-aus, --apres-an/--apres-aus pour un seul côté.
   Sortie : 0 IDENTIQUE · 1 DIFFÉRENT · 2 usage · 3 NON / ERREUR (jamais lu comme IDENTIQUE) : « étape · classe · code CMP-E1…E9 »,
   jamais le message d'erreur (E1 lecture, E2 calcul avant, E3 calcul après, E4 comparaison, E9 autre).
-  --abzuege : Abzüge par sorte (Vorschuss, Kraftstoff, Fuhrpark), nombre et somme, carte AN contre AUS (clés de --carte-an).
-  CONDITIONS DE M3 (f42p) POUR LE LANCEMENT :
-   1. les sorties vont sur le BUS, jamais dans le dépôt ;
-   4. le 1er lancement se fait sur STAGING, même sha deux fois → doit dire IDENTIQUE, avant toute autre comparaison.`;
-const MIT_WERT = new Set(["--monde", "--monat", "--carte", "--carte-an", "--carte-aus", "--pglite-dir"]);
+  --abzuege : Abzüge par sorte (Vorschuss, Kraftstoff, Fuhrpark), NOMBRE AN / AUS et md5 (AUS = clés AN à l'essai retirées).
+  CONDITION DE M3 POUR LE LANCEMENT : le 1er lancement se fait sur STAGING, même sha deux fois → doit dire IDENTIQUE,
+  avant toute autre comparaison. Aucun montant hors --montants-local.`;
+const MIT_WERT = new Set(["--monde", "--monat", "--carte", "--carte-an", "--carte-aus", "--avant-an", "--avant-aus", "--apres-an", "--apres-aus", "--pglite-dir"]);
 export function argumente(args) {
   const o = { pos: [], flags: new Set() };
   for (let i = 0; i < args.length; i++) {
@@ -207,7 +214,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const kf = o["--carte"];
     const r = await cmpPaie({ avant, apres, monde: o["--monde"] || "staging", monat: o["--monat"] || "2026-11",
       karte: kf ? karteAusTsv(readFileSync(kf, "utf8")) : null, an: liste(o["--carte-an"]), aus: liste(o["--carte-aus"]),
-      pgliteDir: o["--pglite-dir"] || null, abzuege: o.flags.has("--abzuege") });
+      avantAn: liste(o["--avant-an"]), avantAus: liste(o["--avant-aus"]), apresAn: liste(o["--apres-an"]), apresAus: liste(o["--apres-aus"]),
+      pgliteDir: o["--pglite-dir"] || null, abzuege: o.flags.has("--abzuege"), montants: o.flags.has("--montants-local") });
     console.log(r.text);
     process.exit(r.v.verdict === "IDENTIQUE" ? 0 : 1);
   } catch (e) {

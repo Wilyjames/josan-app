@@ -1,6 +1,7 @@
 // ============================================================
 //  n° cmp-paie (M8 · NUIT 21.11.2026, demande M6 v71p, OUI M3 ol5c) — LE CALCUL D'UN SHA, DANS SON ARBRE.
-//  Appelé par scripts/daten/cmp-paie-nov.mjs, jamais seul : `node cmp-paie-nov-lauf.mjs <racine-du-sha> <entrée.json>`.
+//  Appelé par scripts/daten/cmp-paie-nov.mjs, jamais seul : `node cmp-paie-nov-lauf.mjs <racine-du-sha>`, l'entrée
+//  (state, carte, mois) sur STDIN — rien en clair sur disque (CTRL/M3, v3).
 //  Il importe LA fonction de la racine donnée (src/modules/lohn/lnAbgleichVergleich.js : les mêmes portes que le
 //  Lohn-Schirm — berechneLohnMonat, azkAuszahlungJeMa, bueroLohnMonat — dont la clôture photographie les chiffres),
 //  pose la carte de clés, calcule le mois, et n'écrit sur stdout QUE l'agrégat (une ligne JSON après la marque) :
@@ -12,8 +13,8 @@ import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 
-const [racine, entree] = process.argv.slice(2);
-const { keys, karte, monat, abzuege = false, karteAus = null } = JSON.parse(readFileSync(entree, "utf8"));
+const [racine] = process.argv.slice(2);
+const { keys, karte, monat, abzuege = false, karteAus = null } = JSON.parse(readFileSync(0, "utf8"));
 for (const m of ["log", "info", "warn", "error", "debug"]) console[m] = () => {};
 const imp = (p) => import(pathToFileURL(join(racine, p)).href);
 const md5 = (s) => createHash("md5").update(s).digest("hex");
@@ -40,11 +41,14 @@ async function abzugAgg(k) {
     }
     const out = abzuegeJeMitarbeiter({ antraege, kraftstoff, monat, fuhrpark });
     const je = { Vorschuss: { n: 0, centimes: 0 }, Kraftstoff: { n: 0, centimes: 0 }, Fuhrpark: { n: 0, centimes: 0 }, andere: { n: 0, centimes: 0 } };
-    for (const liste of (out.positionen ? out.positionen.values() : [])) for (const p of liste) {
+    const liste = [];
+    for (const [name, pos] of (out.positionen ? out.positionen.entries() : [])) for (const p of pos) {
       const sorte = ["Vorschuss", "Kraftstoff", "Fuhrpark"].find((x) => String(p.bezeichnung || "").startsWith(x)) || "andere";
       je[sorte].n++; je[sorte].centimes += C(p.betrag);
+      liste.push([md5(String(name)), sorte, C(p.betrag)]);
     }
-    return je;
+    liste.sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1));
+    return { ...je, md5: md5(JSON.stringify(liste)) };   // md5 de la liste triée (empreinte de personne, sorte, centimes) : aucun nom
   } catch (e) { return { fehler: true, klasse: klasse(e) }; }   // F3 : jamais le message (il peut citer une valeur, un nom, un montant)
 }
 
