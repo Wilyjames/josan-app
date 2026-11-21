@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 18:40 (Berlin). 420 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 18:42 (Berlin). 421 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 18:40 (Berlin). 420 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 9 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 153 |
+| Fermé · retiré · info | 154 |
 
 ## En prod (132)
 
@@ -199,7 +199,7 @@ Mis à jour : 21/11 18:40 (Berlin). 420 sujets. Page : https://claude.ai/artifac
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | RENDU F3 : m8/nuit-fuelreq-chats-garde-1121 @ee268c8a4c → revue CTRL, train ; RENDU ee268c8a4c, migration jamais posée ; 1 rouge ATTENDU = acte de registre c-eventlog ⑤ 114→115, au train |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | RENDU F3 : m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c → revue CTRL, train |
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | RENDU F3 : m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 → revue CTRL, train |
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | v8e2 @adf5082f8f : T7 VERTE (D), T8 VERTE + piège 38/38 (local) ; T1-T2 A, T3-T4 B, T5 C, T6 local en cours. v8f4 @35bfd77c4f (17:40Z) = 5d283b09e5 (55 étages, e1 CONFORME) + chaîne LAUF-4 régénérée (kontrollen 2 passages, portes 0/0, banc 15/219, echtzeitKarte inchangée) → suite complète après v8e2. G3 v8c : 5 cmp IDENTIQUE ; OUI M3 n°114 et n°237 (bnum), n°184 après R9 staging (agent en lecture : liste des gestes), n°17/n°238 OUI demandé (v6eo) ; n°114 envoyé à CTRL pour carte + GO. |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | RENDU F3 : m8/nuit-fg-retraits-v8f4-1121 @b3c4adf754 → revue CTRL, train |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | RENDU F3 : m8/nuit-rueck-maid-1121 @67acb33b60 → revue CTRL, train |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | RENDU F3 : m8/nuit-tabbadges-maid-1121 @f2fa453f61 → revue CTRL, train |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | REJOUÉ F3 4kls : 2/12 → 12/12 ; relecture M3 ; revue CTRL ; étage de pile |
@@ -310,7 +310,7 @@ Mis à jour : 21/11 18:40 (Berlin). 420 sujets. Page : https://claude.ai/artifac
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
 | 247 | [condition] CTRL P4/P5 : CONF2-1 posé EN DERNIER, OUI M3 reconfirmé si la tête change ; migrations n°54 et n°5 en premier, seules (6ymz) | — | À LA POSE, VALABLE : migrations n°54 et n°5 seules et EN PREMIER (clients pas en prod), CONF2-1 en dernier |
-| 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | G3 de v8c (sha 55bb, carte 1729Z 1045 f8f6546dc566) : cmp IDENTIQUE (39/39, Büro 0, md5 e20312ada96d) pour n°184 lohn:ist_durchfuehrung_schreiben_1118, n°114 lohn:vws_zeile_eingabe_1121, n°237 zeitbefund:durchfuehrung_erwartet_pflicht_1121 → OUI M3 demandé (ig54 17:37Z) ; n°17 statistik:monat_ist_1121 et n°238 lohn:fuhrpark_abzug_glocke_1121 (--abzuege) en cours. Puis carte + GO CTRL, une clé à la fois, +5. |
+| 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | G3 de v8c (sha 55bb, carte 1729Z 1045 f8f6546dc566) : cmp IDENTIQUE (39/39, Büro 0, md5 e20312ada96d) pour n°184 lohn:ist_durchfuehrung_schreiben_1118, n°114 lohn:vws_zeile_eingabe_1121, n°237 zeitbefund:durchfuehrung_erwartet_pflicht_1121 → OUI M3 demandé (ig54 17:37Z) ; n°17 statistik:monat_ist_1121 et n°238 lohn:fuhrpark_abzug_glocke_1121 (--abzuege) en cours. Puis carte + GO CTRL, une clé à la fois, +5. · 17:41Z : OUI M3 n°238 et n°17 (homonymes prod = 0) ; ordre n°114 → n°237 → n°238 → n°17 → n°184 (R9). |
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
 | 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | ACCORD DU PROPRIÉTAIRE 13:5xZ. G4a EN PROD (n°401) ; qm EN PROD CLOS (n°402). G4b : R9 ersetzt_hinweis PASS C4/C9 (CTRL) ; R9 entfernen_reihenfolge AVEC EFFET au staging par l'app (OUI CTRL voie a, conditions : R9 Testperson + PDF test seuls, relevés md5/version avant/après, aucune notification vers une vraie personne sinon STOP, nettoyage par l'app) — fixtures demandées à F3 (f2ux) → carte G4b 1045 dbb8cd9cf19f recalculée par CTRL. G4c et erinnern/qualifiziert : R9 avec effet, même règle. / R9-CHEMINS-G4 (F3 eyb7) reçu ; ordre M3 91p4 : qualifiziert → erinnern → entfernen (hors ligne OUI staging, orphelin noté) → chat_zuruecknehmen (demande Tank TEST minimale, reste au staging). Pré-contrôle notifications staging (lecture, sans nom) : push_subscriptions 0 ; 56 comptes dont 15 sur domaines réels ; les 3 comptes Dispo actifs (chefin, einsatzleiter, master) ont des adresses réelles → OUI CTRL demandé avant tout R9. / OUI CTRL R9 qualifiziert sous 5 conditions (triggers notifications = dépôt ✓ 15:11Z ; test seulement ; retrait A pour les 3 Dispo, 0 cloche ouverte ; nettoyage app + md5/version ; carte staging aller-retour). Lancement après relecture CTRL de la section. / qualifiziert_glocke EN PROD 16:37:22Z (VOIE A CTRL 0prk : banc TABLES PGlite 12/12, morsure 7/12 ; R9 (b) arrêté, NON b1 CTRL+M3) : staging 1033 856c31746398 ; prod 1044 → 1045 f8f6546dc566 = carte CTRL ; OUI M3 wsuy. +5 16:42Z. Incident au_fehlt : noté, pas de contact (M3 j28s) ; règle neuve : pas de lecture Verwaltung admin au staging pendant un R9. Reste G4 : erinnern (voie A possible, CTRL), entfernen, chat_zuruecknehmen. |
@@ -335,7 +335,7 @@ Mis à jour : 21/11 18:40 (Berlin). 420 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (153)
+## Fermé · retiré · info (154)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -492,3 +492,4 @@ Mis à jour : 21/11 18:40 (Berlin). 420 sujets. Page : https://claude.ai/artifac
 | 418 | [info] branche du n°148 | m8/nuit-fg-retraits-v8f-1121 @bc49902a77 | voir n°148 |
 | 419 | [info] branche du n°148 | m8/nuit-gehalten-woche-glocke-v8f-1121 @0e02a32028 | voir n°148 |
 | 420 | [info] branche du n°148 | m8/nuit-qr-uebernahme-glocke-v8f-1121 @84f1657e98 | voir n°148 |
+| 421 | [info] branche du n°148 | m8/nuit-fg-retraits-v8f4-1121 @b3c4adf754 | voir n°148 |
