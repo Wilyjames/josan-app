@@ -13440,7 +13440,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .lnd-entscheidung-akt{margin-left:0;width:100%}
  .lnd-entscheidung-akt>button{flex:1 1 100%;min-height:var(--tap)}
  .lnd-tabelle .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-}
+}@media(max-width:700px){[data-anker="unterkunft.wochenbedarf"] .tbl,[data-anker="unterkunft.buchhaltung"] .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}/* M8 21.11 : au téléphone ces trois tableaux (561–617 px) étaient coupés à droite sans défilement — même remède que .lnd-tabelle */
 /* ---- fin ANKER-E3-LNDOSSIER ---- */
 /* ============================================================   == ANKER-F1-MATERIALLAGE == MATERIAL-LAGE MIT VERBRAUCH (.mlv-*)
    30.09.2026 — update 12 du concept, Wortlaut 219 ; clause 228 pour
