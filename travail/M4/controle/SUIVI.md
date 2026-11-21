@@ -3640,3 +3640,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 21.11 05:41Z · CMP allumage clé 1/20 verwaltung:anforderung_erledigt_1121 (05:34:42Z) — IDENTIQUE. Carte 1023 7f8ff03b0d0f = K38 CTRL ; +5 05:40:03Z : err24 3 lignes de bruit, rpclog 0, 0 notification créée ou retirée (aucun geste réel, attendu), recompte 0. CLOS. CARTE PROD DE RÉFÉRENCE = 1023 7f8ff03b0d0f. Clés 2/3 et 3/3 : bancs PGlite demandés sur le modèle a-d.
 
 - 05:46Z · n°16 ersetzt-hinweis @6fb7a1d582 : CONFORME pose clé AUS (App.jsx 2+/2−, best.conf2 en portée, AUS = return null, banc rouge df73830545 / vert 478/478, fiche OK, affichage seul). Condition avant allumage : accord propriétaire sur la forme SANS date (l.1547 disait « — ersetzt am <Datum> »). P1 de la pile complète. Copie M3.
+
+- 05:49Z · n°101 css-lohn-feiertage @c3bf6de0f8 : CONFORME (App.jsx 1+/1− repli clair seul, 3,88→5,84:1 recalculé, banc rouge 06b219ad96 / vert 7/7, sombre inchangé). Ajouté à la pile après n°16. Copie M3.
