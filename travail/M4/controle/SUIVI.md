@@ -4431,3 +4431,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - G3 de v8c : n°237, n°238, n°114 et n°184 posées. Reste n°17 (R9 à refaire sur v8f4, clé AUS).
 - 18:51Z · **v8f4 91fb41e1ff = 635dd99dd0 + LAUF-4 final : CONFORME** (15 fichiers, tous sous docs/AUTOPILOT/VT2609/LAUF-4 ; 0 sous src ; 0 trailer ; point fixe en 2 passages ; portes 0/0 ; banc 361/361). Mon build de référence index-CbTzp8Vb.js reste valable. Suite complète en cours (M6).
 - 18:55Z · controle-prod adf5082f8f (F3 t7j5) : 171 en prod. Les 8 « oubliées » sont des branches REMPLACÉES (OUI M3 d8s1). **Vérifié CTRL** : les 6 branches -v8f-1121 contiennent 787766da52 (n°256), et aucune n'est dans la prod. À ne jamais poser. M3 qyqw (point paie) et jjcj (OUI carte n°184) : notés.
+- 18:56Z · **+5 n°184 VERT** (18:54:35Z ; 0 × 42501 ; carte 1049 inchangée ; cmp-paie sans montant IDENTIQUE, 37 lignes : condition M3 n°3 remplie). **n°184 CLOSE.**
+  - Les 2 × 409 smart_konto_schreiben de 18:46:12Z, ANTÉRIEURS à la pose, viennent d'un navigateur de bureau. C'est un conflit de version optimiste, le comportement attendu à deux onglets. Je ne demande pas d'enquête ; à surveiller seulement s'ils se répètent après la pose de v8f4.
+  - v8f4 : piège 38/38, T1-T8 en cours.
