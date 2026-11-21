@@ -3859,3 +3859,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - 189 fichiers maB3/tank/beleg-verlust/audit-knopf/wortlaut : 2204/2204.
   - **vw17 c60a479990** (banc seul) : les regex h7 ⑨ acceptent « (?:, aus)? ». Ce n'est pas un affaiblissement : le crochet akteNoetig reste exigé, et la forme ancienne élargie rend son absence plus stricte. perf-h7-1114 : 38/38.
   - Pour la pile v8 : e1 CTRL (pureté, étage = lot, gate-sweep 41/41 sur la tête), puis une suite complète. CONF2-1(b) f29 est attendu vers 12:45Z.
+
+- 12:41Z · HN6+7 : M3 le clôt sur preuves (xf61, r2jh). Vérifié par CTRL : diff 726322..910f842c21, hors bancs, ne touche aucun fichier lohn/, zeitbefund, abschluss, lib/lohn*, lnw*, vertrag.js ou woche.js. controle-prod F3 (59q0) : 130 lots en prod, 0 clé éteinte. Règle M3 retenue : (1) les poses de clés AUS touchant la paie passent par la preuve en 3 points ; (2) pour un allumage G3, cmp-paie-nov.mjs est obligatoire. CTRL ajoute à son verdict d'étage le point (a) (tout changement de calcul est sous une clé === true / try-catch).
