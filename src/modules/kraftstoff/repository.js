@@ -2531,14 +2531,14 @@ const kv = {
     if (absender === "ma") {
       // Réponse du Mitarbeiter → la file du gestionnaire.
       await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_nachricht", prioritaet: "normal",
-        id: "ks-chat-ma:" + transaktionId,
+        id: "ks-chat-ma:" + transaktionId, nachricht: msg.id,   // NUIT 21.11 : le MESSAGE dans la cloche — le même mot écrit deux fois est un second message, pas une réémission
         titel: "Antwort zum Tankbeleg",
         text: `${clean(name) || "Mitarbeiter"}: ${auszug}`,
         ziel: { view: "fuel" } });
     } else if (maId) {
       // Le gestionnaire signale un écart / un problème → le MA doit le savoir.
       await melde({ an: "ma:" + maId, typ: "kraftstoff_nachricht", prioritaet: "wichtig",
-        id: "ks-chat:" + transaktionId,
+        id: "ks-chat:" + transaktionId, nachricht: msg.id,
         titel: "Nachricht zu deinem Tankbeleg",
         text: auszug,
         ziel: { tab: "antr", bereich: "kraftstoff" } });
