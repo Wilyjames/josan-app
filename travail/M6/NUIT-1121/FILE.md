@@ -217,3 +217,17 @@ TRAIN N2 TÊTE DE POSE 04:44Z : @2fa30c8c64 (arbre d3790d7d3fef) = 7bb3913653 + 
 | 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | — | à donner à F3 || 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | — | OUI M6 ; train N3 ou bancs |
 | 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | — | — | VOUS |
 | 191 | [lot] fuelreq-portes-mesure @0307ae6ee0 (banc seul, 56/56, reav) | m8/nuit-fuelreq-portes-mesure-1121 | bancs | revue CTRL puis train des bancs |
+
+## M3 DE RETOUR (cupy 04:44Z, 7ssi 04:46Z) — inscrit 04:48Z
+- n°4 CONF2-1 @16cf0618bd : OUI POSE clé AUS ; P54b 35abf93394 ABSENT (ni ancêtre, ni patch-id, mesuré M6 04:48Z) ; R4 OUI ; allumage = R9 + cmp paie nov AN/AUS + recompte « empreinte différente » = 0 + OUI M3.
+- n°10 vw17 @8d0067923d : OUI POSE clé AUS ; allumage séparé.
+- n°22 homonym @59776a94bc : OUI POSE clé AUS ; allumage après q99p (réserves 0n75 + R9 AN + cmp paie).
+- n°72 + n°96 ; n°52 : OUI après CONF2-1, clé AUS, OUI M3 sur la tête.
+- n°91 Lohnabzug Fuhrpark : (a) OUI clé AUS ; (b) OUI cloches en tâche de fond.
+- n°15, 18, 19, 38 : OUI après CONF2-1, chacun seul, OUI M3 sur sa tête. n°64 : OUI lot, joint à DURCH-1.
+- constats : bitte qualifizieren (clé zeitbefund:qualifiziert_glocke_1121 AUS), bulletins A+B sous clé, check-in 4 yeux → cloche (clé AUS), contraste Lohn-Monat Feiertage (App.jsx 1+/1−) : OUI lots.
+- n°54 : suit l avis CTRL.
+- n°188 : PLUS TARD — constat en 3 lignes demandé par M3.
+- RÈGLE GÉNÉRALE M3 : lot qui n écrit ni paie ni temps, clé AUS à la pose = OUI d avance ; lot qui écrit paie/temps/Bestätigung/Durchführung = OUI M3 sur sa tête, un par un, jamais de SQL.
+- N2 @2fa30c8c64 : 0 écriture paie/temps, OUI M3.
+- DÉCISION PROPRIÉTAIRE (~00:55Z, relayée M3) : ligne « Zuvor bestätigt von X — ersetzt am <Datum> » sur la case remplacée (affichage seul) → DECISIONS ; lot App.jsx en remplacement.
