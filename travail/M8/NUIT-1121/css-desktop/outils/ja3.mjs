@@ -1,0 +1,10 @@
+import { chromium } from "/home/user/josan-app/scripts/lib/playwright-garde.mjs";
+const br = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const ctx = await br.newContext({ viewport: { width: +(process.argv[2] || 1280), height: 800 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
+const page = await ctx.newPage();
+await page.goto("http://127.0.0.1:5195/?dev=dispo");
+const b = page.getByRole("button").filter({ hasText: /^Administrator/ }).first(); await b.waitFor({ state: "visible", timeout: 120000 }); await b.click();
+await page.waitForSelector("[data-anker^='menue-eintrag-']", { state: "attached" }); await page.waitForTimeout(2000);
+await page.evaluate(() => document.querySelector("[data-anker='menue-eintrag-assistent']").click()); await page.waitForTimeout(1500);
+console.log(JSON.stringify(await page.evaluate(() => { const r = (e) => { const x = e.getBoundingClientRect(); return [Math.round(x.left), Math.round(x.right), Math.round(x.top), Math.round(x.bottom)]; }; const e = document.querySelector(".ja-gross .ja-eingabe"), s = getComputedStyle(e); return { W: innerWidth, eingabe: r(e), padR: s.paddingRight, pos: s.position, section: r(document.querySelector(".ja-gross")), fragen: r([...e.querySelectorAll("button")].pop()), fab: r(document.querySelector(".jd-knopf")), kinder: [...e.children].map((c) => c.tagName + "." + c.className + " " + r(c).slice(0, 2)) }; })));
+await br.close();

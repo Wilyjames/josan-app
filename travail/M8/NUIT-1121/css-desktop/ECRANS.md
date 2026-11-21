@@ -1,10 +1,10 @@
 # ECRANS — M8.css-desktop, nuit 1121 (1280 × 800, clair + sombre)
 
-État au 2026-11-21T02:14:30Z. Méthode : vite local (`?dev=dispo`, `?dev=ma`, données de démonstration, jamais staging ni prod), sonde `outils/balayage.mjs` (largeur de défilement, contrôle hors de sa carte / de l'écran, contraste WCAG du texte, texte coupé, chevauchement), en 1er niveau (67 vues + onglets), en profondeur (`--tief` : panneaux `<details>`, chaque bouton du contenu, fenêtres) et par profil ; chaque constat vérifié en capture. Thème sombre posé comme l'app (`data-theme=dark`).
+État au 2026-11-21T03:06:29Z (relève 2 ; relève 1 arrêtée à 02:14:30Z). Méthode : vite local (`?dev=dispo`, `?dev=ma`, données de démonstration, jamais staging ni prod), sonde `outils/balayage.mjs` (largeur de défilement, contrôle hors de sa carte / de l'écran, contraste WCAG du texte, texte coupé, chevauchement), en 1er niveau (67 vues + onglets), en profondeur (`--tief` : panneaux `<details>`, chaque bouton du contenu, fenêtres) et par profil ; chaque constat vérifié en capture. Thème sombre posé comme l'app (`data-theme=dark`).
 
 Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vue, aucun profil, aucun thème. Aucun contrôle hors de sa carte. Les défauts trouvés sont des contrastes et deux boutons mal habillés.
 
-## Lots rendus (9)
+## Lots rendus (9 en relève 1, puis ceux de la relève 2 en bas du tableau)
 | lot | écran | défaut | branche (tête) | base |
 |---|---|---|---|---|
 | css-d-plan-ist-gold | Wochenplan, bandeau Plan / Ist | « 0 / n gemessen » 3,24:1 en clair | m8/nuit-css-d-plan-ist-gold-1121 (33c3c5467d) | 5e218490a6 |
@@ -16,6 +16,10 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | css-d-uk-leerstand | Unterkunft › Unterkünfte & Belegung (sombre) | montant du Leerstand 1,91:1 | m8/nuit-css-d-uk-leerstand-1121 (31ae5bda96) | 3858760959 |
 | css-d-uk-csv | Unterkunft › Verträge & Zahlungen | 2 boutons « ⬇ CSV » natifs (sombre 3,97 et 2,11:1) | m8/nuit-css-d-uk-csv-1121 (f5162b1fba) | 3858760959 |
 | css-d-kraftstoff-datum | Kraftstoff › Belege / Verlauf / chat (clair) | dates 2,64:1 et 2,30:1 | m8/nuit-css-d-kraftstoff-datum-1121 | 3858760959 |
+| css-d-glocke-schliessen (relève 2) | cloche, tous profils (clair) | « ✕ » et flèches de groupe 2,64:1 | m8/nuit-css-d-glocke-schliessen-1121 (90aaed4ec3) | ca32891128 (glocke-zeit) |
+| css-d-lnw-bearbeiten (relève 2) | Leistungsnachweise › Dokument öffnen › « ✎ Bearbeiten » (clair) | motifs et explications 2,20–2,64:1 | m8/nuit-css-d-lnw-bearbeiten-1121 (f9206dc88c) | 90aaed4ec3 |
+| css-d-kunden-regeln (relève 2) | Stammdaten › Kunden › fiche client, « Rollencodes » (sombre) | 31 textes à 2,76:1 | m8/nuit-css-d-kunden-regeln-1121 | f9206dc88c |
+| css-d-dc-kategorien (relève 2) | Datencenter › « ⇅ Kategorien ordnen » | note estompée 3,01:1 (clair), 3,73:1 (sombre) | m8/nuit-css-d-dc-kategorien-1121 (ab1606f5b9) | 3858760959 |
 
 ## Écrans
 | écran (vue) | profil | clair | sombre | état |
