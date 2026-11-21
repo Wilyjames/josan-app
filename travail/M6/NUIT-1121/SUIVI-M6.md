@@ -1,13 +1,13 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 13:23 (Berlin). 384 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 13:27 (Berlin). 384 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 118 |
-| Décidé · lot à faire | 28 |
-| Rendu · prochain train | 50 |
-| Trains en tests (HN6+7 · pile des seuls) | 8 |
+| En prod | 131 |
+| Décidé · lot à faire | 21 |
+| Rendu · prochain train | 49 |
+| Trains en tests (pile v8) | 3 |
 | Train styles.js | 2 |
 | Train des bancs | 8 |
 | À poser seul | 30 |
@@ -18,7 +18,7 @@ Mis à jour : 21/11 13:23 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | Clé à allumer (une par une) | 4 |
 | Fermé · retiré · info | 121 |
 
-## En prod (118)
+## En prod (131)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -100,6 +100,7 @@ Mis à jour : 21/11 13:23 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | 99 | css-sombre-team-kopfzahl | m8/nuit-css-sombre-team-kopfzahl-1121 @4f98302204 (arbre 77f92570afa0, omze), base N1 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 103 | zeitbefund : cloche « bitte qualifizieren » jamais retirée + 2 constats abwesenheit (whb7) | rien codé | EN PROD 09:37:52Z avec HN5 (zeitbefund-qualifiziert) |
+| 105 | « Schulung zuweisen » : écrit côté serveur, aucun effet chez le travailleur (v4ef B) | rien codé | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
 | 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (c80k, base N1) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 116 | ALLUMER bautagebuch:abgelehnt_entwurf_1121 (clé du lot n°48) | arrive AUS avec le train N2 | EN PROD 09:45:44Z (G2a, 1037 9387880fb974) ; +5 VERT 09:51Z ; cmp CTRL demandé |
 | 118 | ALLUMER chat:ruecknahme_glocke_1121 (clé du lot n°7) | arrive AUS avec le train N2 | EN PROD 08:45:01Z (G1b, 1029 0bedd8344209) ; +5 vert 08:59Z ; cmp CTRL IDENTIQUE 09:00Z |
@@ -132,22 +133,33 @@ Mis à jour : 21/11 13:23 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | 208 | [lot] zeitbefund-qualifiziert-glocke @21f28acdf6, clé zeitbefund:qualifiziert_glocke_1121 AUS (OUI M3 cupy) | m8/nuit-zeitbefund-qualifiziert-glocke-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 209 | [lot] n°158 (2/3) uk-glocke-hintergrund @29bb76fe23 et (3/3) stat-befunde-glocke-hintergrund @a25047cd2a | m8/nuit-uk-glocke-hintergrund-1121 ; m8/nuit-stat-befunde-glocke-hintergrund-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 210 | [lot] branches de lots déjà numérotés : n°152 erinnern-eskalation (lot erinnern-eskalation) ; n°157 disposition-datum + disposition-datum-stat ; n°101 css-lohn-feiertage @c3bf6de0f8 (seul, OUI M3) ; n°91 fz-abzug-glocke @4fbd3d36d5 ; n°97+98 kollision-gehalten-woche @621393fd8e ; n°178 schaden-handfahrt (migration 20261121051500) ; n°189 tank-kollision-text @b6613f61e8 (en retour : tt() perdu) | m8/nuit-erinnern-eskalation-1121 ; m8/nuit-disposition-datum-1121 ; m8/nuit-disposition-datum-stat-1121 ; m8/nuit-css-lohn-feiertage-1121 ; m8/nuit-fz-abzug-glocke-1121 ; m8/nuit-kollision-gehalten-woche-1121 ; m8/nuit-schaden-handfahrt-1121 ; m8/nuit-tank-kollision-text-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 212 | [lot] n°158 suite : même motif (geste qui attend sa cloche) dans unterkunft/aufenthaltEntfernen.js l.44/50, elPrime.js l.152, kautionSchluessel.js l.83 (f19u) | m8/nuit-uk-glocke-hintergrund-reste-1121 (en cours F3) | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
 | 216 | [lot] tête HN4 m8/nuit-hotfix-n4-1121 @3720330fb7 sur HN3 : n°152, 157 ×2, 206, 158 (2/3, 3/3), 208, 207 ; chaîne/portes/build/banc 0 (c0z1) | m8/nuit-hotfix-n4-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 217 | [lot] HN3 : 2 défauts trouvés par la suite et corrigés par M6 — n°107 générateur de la coque MA (ce457965d8, CTRL CONFORME) ; n°81 chargeGlocke hors motif n142 ⑨ (bf72681b35) ; tête de pose HN3 = bf72681b35 | m6/hn3-fix-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | EN PROD 09:37:52Z ; +5 VERT 09:43Z ; cmp CTRL IDENTIQUE 09:45Z — HN5 CLOS |
 | 227 | [constat] M8.lohn hors lot : ist-abweichung:<case> jamais retirée ; checkin_korrigiert absent de la liste de push de notify (4rn5) | — | CLOS CTRL 11:04Z : fait en prod 10:57:33Z (1 698 retirées), +5 vert, 12 restent (2 cases ouvertes), carte inchangée |
 | 239 | [constat] koord_t1_urteil prend gesetztVon comme donneur sans vérifier que c'est un profil ; sous e18_01 scharf, le LN-Management ne peut plus prüfen (c4aq, c659) | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (migration 20261121070000) | CORRIGÉ EN PROD 08:58:50Z par n°277 (migration e18_01) ; +5 à 09:04Z |
+| 266 | [lot] ks-anfrage-revision-glocke : « Deine Kraftstoff-Anfrage wird erneut geprüft » re-sonne à la 2e réouverture au même motif (seit), repository.js 1+/1−, sans clé | m8/nuit-ks-anfrage-revision-glocke-1121 @949bb213a3 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
+| 267 | [lot] ks-anfrage-glocke-weg : nuit 21.11 · Kraftstoff : la demande tranchée (annehmen / ablehnen) quitte la cloche « Neue Kraftstoff-Anfrage » du Manager — derrière le Schal | m8/nuit-ks-anfrage-glocke-weg-1121 @28cd6d2e07 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
+| 269 | [lot] dc-protokoll-widerrufen : un Übergabe-Protokoll révoqué porte « · widerrufen » dans son nom (texte seul) | m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
+| 270 | [lot] leiste-fahrten-name : une saisie retenue des Fahrten se nomme « Fahrten » au lieu de state:fahrge… (Leiste / Diagnose) | m8/nuit-leiste-fahrten-name-1121 @04434acf22 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
 | 271 | [lot] tête HN5 de F3 (avant remède M6), lot « hotfix-n5 » | m8/nuit-hotfix-n5-1121 @a40ebf91e2 | remplacée par m6/hn5-fix-1121 (n°218) — son contenu EN PROD 09:37:52Z |
+| 272 | [lot] css-d-akte-probe-hover : css-d-akte-probe-hover : « Audit-Probe » survolé garde son encre foncée sur l'or (styles.js l. 16293, 1+/1−, 21440 lignes) | m8/nuit-css-d-akte-probe-hover-1121 @b8e97594bd | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
+| 274 | [lot] css-d-survol : contraste au survol, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-survol-1121 @ed7175eb3f | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
+| 275 | [lot] css-d-ckl-wer : contraste, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-ckl-wer-1121 @9551629c70 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
+| 276 | [lot] banc ln-glocken-tabellen-pglite (absente de FILE, signalée F3 kiu5) | m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | EN PROD 08:58:50Z ; +5 VERT 09:03:29Z (0 × 42501, md5 39d26b208f5a) ; cmp CTRL demandé ; puis n°180 (voie B, carte CTRL) |
+| 282 | [lot] Lohn-Monat « ‹ › Heute » survol 2,36:1 (LohnkostenAblage.jsx l.42), DEMANDE 0x5b | m8/nuit-css-d-lohn-monat-survol-1121 @a91c332ce5 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | EN PROD 12:25:44Z : HN6+7 910f842c21, index-BsUQu3s-.js (GO CTRL bv1f, écart expliqué : ordre des chemins rolldown, 134 assets = build CTRL à l'octet) ; staging 12:24:55Z ; contrôle précoce 12:26Z VERT (err24 4 info, 0 × 42501 ; carte 1041 39aa201fdfd9 inchangée ; rpclog 0 ; zb 18611 ; schicht-weg 0 ; recompte 0) ; +5 à 12:31Z ; puis cmp CTRL, cmp paie M3, controle-prod F3 |
+| 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 
-## Décidé · lot à faire (28)
+## Décidé · lot à faire (21)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 66 | storage miroir — MESURÉ @665fdf929d (2brv, 41/41) : 13 refus nommés sains ; 6 chutes silencieuses (fuelreq, sonstige_antraege, porte par entrée) ; pas de file fantôme sur un poste MA connecté | (ii) mesure des 3 portes fuelreq sur écran périmé → relève Fuhrpark ; (iii) carte large plus tard | (c) sonstige_antraege sous carte large (Projektierung 10:49Z) : 28/28 identiques ; 2 chutes muettes inchangées (entrée d'un autre, checkins ajout seul) ; candidat réel NON MESURÉ : tauschKollegeAntwort sur écran périmé → M6 TRANCHE : banc « sonstige-portes-mesure » (portes MA × 3 voies × écran périmé, carte large figée) écrit par F3 ; lot d'app seulement si tauschKollegeAntwort rougit |
 | 94 | Schwarzes Brett : « gelesen & verstanden » écrit mais pas compté si les horloges divergent (2g91, banc rouge au bus) | (a) REFUSÉE (fausse heure sur une attestation) ; (b) signer la version : hors nuit, au propriétaire | → personal m8/nuit-brett-version-signiert-1121 (clé AUS si comportement change), rendu 12:40Z |
-| 105 | « Schulung zuweisen » : écrit côté serveur, aucun effet chez le travailleur (v4ef B) | rien codé | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
 | 106 | dispoteam : envoi et réaction du canal Disposition↔Disposition attendent la cloche (v4ef E) | noté | CONSTAT Projektierung : VIVANT (Disposition seule) — senden/reagieren attendent la cloche (nachrichtenRepository.js:100/177), bouton bloqué → LOT cloche en tâche de fond, clé AUS neuve → F3 (prio basse) |
 | 109 | doublon probable d une fiche Mitarbeiter (mesure homonymes : 1 nom, 2 fiches) | constat | DÉCIDÉ 5A : le propriétaire vérifie et corrige lui-même |
 | 110 | regard sur un profil Mitarbeiter à 390 px EN PROD (suite de n°33, demandé par CTRL) | — | DÉCIDÉ 12B : le propriétaire donne un compte de test (variables d environnement, nouvelle session), lecture seule |
@@ -161,20 +173,14 @@ Mis à jour : 21/11 13:23 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | 178 | [question] Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » pour le Schaden (dwlx) | — | RENDU @6532d6f7ec, migration 20261121051500 (7cm0) ; ordre : migration n°5 → 20261121051500 → paquet → clé ; mesure schaden-md5 d'abord (n°25 ; mesure schaden-md5 FAITE (n°258) : prod/staging = 20261113432330 → n°5 d'abord ; pile migrations n°5 → n°178 6532d6f7ec → n°179 8c0af790ac à monter (F3 g720) |
 | 179 | [question] Schaden d un jour passé quand le mois est clos (monatsWache) (fuhrpark/CIRCUITS NOTES n°1) | — | RENDU @8c0af790ac (xbvm), empilé sur n°178 ; question : avertissement aussi pour le mois courant clos, ou « jour passé » seul ? ; suit le n°178 ; avertissement « jour passé quand le mois est clos » seul, tranché F3 (g720) |
 | 181 | [question] « zurücknehmen » efface toute l entrée de semaine du Mitarbeiter, refus compris : encore voulu ? (planung/CIRCUITS) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez material (138/139/148/181 sur tête CONF2-1b d7fd95c631) ; revue CTRL due avant pose (338256d4cb) ; OUI M3 de pose (r852) ; EMPILÉ en pile B3 étage 7f49174 ; CTRL CODE CONFORME (otu4) ; pose via pile B4/B5 + suite complète ; clé G3 seule (OUI M3, R9, carte) |
-| 212 | [lot] n°158 suite : même motif (geste qui attend sa cloche) dans unterkunft/aufenthaltEntfernen.js l.44/50, elPrime.js l.152, kautionSchluessel.js l.83 (f19u) | m8/nuit-uk-glocke-hintergrund-reste-1121 (en cours F3) | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
 | 224 | [lot] fg-fahrer-abgeloest-glocke : « du fährst nicht mehr » de nouveau non lue au 2e remplacement du même conducteur (seit) | m8/nuit-fg-fahrer-abgeloest-glocke-1121 @c65b5babd3 | RENDU F3 attendu (pas de message à M6 encore) ; exception b1da8c6f27 (= c65b5babd3 + fusion vide 726322) SIGNÉE M3 (g0z6) |
 | 231 | [lot] « Ganze Woche bestätigen » gardée : cloche vers la Disposition jamais émise (bestaetigung/repository.js l.400, une ligne comme le n°96) (v1ev, ukqc, y7x7) | à coder F3 | DOUBLON du n°278 (même clé bestaetigung:gehalten_woche_glocke_1121, même ligne repository.js:401) — fondu dans n°278 m8/nuit-gehalten-woche-glocke-1121 @a644c0640b (ASM v5jg 11:10Z) |
 | 232 | [lot] bettGlocke.js l.24 : un imHintergrund par retrait — les jumeaux « Bett doppelt » restent posés (o5la, 3a06) | à coder F3 | → projektierung m8/nuit-bett-glocke-jumeaux-1121 (clé AUS), rendu 12:45Z |
-| 266 | [lot] ks-anfrage-revision-glocke : « Deine Kraftstoff-Anfrage wird erneut geprüft » re-sonne à la 2e réouverture au même motif (seit), repository.js 1+/1−, sans clé | m8/nuit-ks-anfrage-revision-glocke-1121 @949bb213a3 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
-| 267 | [lot] ks-anfrage-glocke-weg : nuit 21.11 · Kraftstoff : la demande tranchée (annehmen / ablehnen) quitte la cloche « Neue Kraftstoff-Anfrage » du Manager — derrière le Schal | m8/nuit-ks-anfrage-glocke-weg-1121 @28cd6d2e07 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
-| 269 | [lot] dc-protokoll-widerrufen : un Übergabe-Protokoll révoqué porte « · widerrufen » dans son nom (texte seul) | m8/nuit-dc-protokoll-widerrufen-1121 @7227a6be43 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
-| 270 | [lot] leiste-fahrten-name : une saisie retenue des Fahrten se nomme « Fahrten » au lieu de state:fahrge… (Leiste / Diagnose) | m8/nuit-leiste-fahrten-name-1121 @04434acf22 | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
-| 272 | [lot] css-d-akte-probe-hover : css-d-akte-probe-hover : « Audit-Probe » survolé garde son encre foncée sur l'or (styles.js l. 16293, 1+/1−, 21440 lignes) | m8/nuit-css-d-akte-probe-hover-1121 @b8e97594bd | DANS HN6+7 910f842c21 (merge-base --is-ancestor vérifié par M6 11:2xZ ; F3 g720) |
 | 291 | [décision] propriétaire 08:58Z : anciens (314 têtes hors prod) = PAIE D'ABORD avec M3 (53 paie/Bestätigung, puis 33 temps ; P54c en tête), le reste après la nuit | travail/M6/RECENSEMENT/README.md | R1-R12 en réécriture chez F3 (OUI M3 rcq0) ; 24 non paie en mesure |
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 
-## Rendu · prochain train (50)
+## Rendu · prochain train (49)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -210,7 +216,7 @@ Mis à jour : 21/11 13:23 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | 188 | [autre] circuits PAS ENCORE LUS : Tankanfrage → Rückzahlung/Lohnabzug ; Fahrgemeinschaft (Vorschlag → Bestätigung, Fahrerwechsel, Handfahrten) ; gestes hors ligne ; datencenter/diagnose (fuhrpark/CIRCUITS) | — | RENDU F3 : m8/nuit-fg-handfahrten-glocken-1121 @abc27ed60d → revue CTRL, train ; D RENDU abc27ed60d (handfahrten-glocken sous handfahrten_ma) ; C RENDU a1cb9234f2 (fg-retraits) |
 | 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | RENDU dbce97cd41 (7 cas, clé kraftstoff:offline_vorbehalt_1121 AUS) ; OUI M3 de POSE (rg48) ; touche TankNachtraeglich.jsx comme n°190 → merge-tree à l'empilage → à empiler ; CTRL CODE CONFORME (g3zb) |
 | 203 | [lot] texte bureau sans clé technique : storage.js:824 « Kollision (mehrdeutig) », kvEigen.js:170 « Nicht gespeichert » (1a7s) | m8/nuit-buero-fehlertext-1121 @2aea02ab51 | RENDU (jq6f) ; texte seul, sans clé ; train suivant |
-| 211 | [constat] dates ISO restantes : Lohn-Monat › Feiertage « 2026-01-01 » (Lohn → M3) ; Statistik wirtschaft.js l.140 ; cloches UnterkunftUebersicht l.427/455 (4y83) | — | RENDU F3 : m8/nuit-datum-iso-211-1121 @d02257f346 → revue CTRL, train |
+| 211 | [constat] dates ISO restantes : Lohn-Monat › Feiertage « 2026-01-01 » (Lohn → M3) ; Statistik wirtschaft.js l.140 ; cloches UnterkunftUebersicht l.427/455 (4y83) | — | RENDU F3 : m8/nuit-datum-iso-211-1121 @d02257f346 → revue CTRL, train ; hors Lohn d02257f346 ; Lohn d0bc8b99cb OUI M3 de POSE (x0xh) → v8 |
 | 223 | [lot] css-sombre-ln-rechnung : « Einsatzzeitraum lt. Rechnung » lisible en sombre (RechnungAbgleich.jsx l.311) | m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 | RENDU (css-mobile rvdp) ; train suivant |
 | 229 | [constat] ancienne relève planung (jamais au bus) : sur conf2-rouges « la chaîne de remplacement fusionne la semaine du serveur » ; « state:wa_ohne n'est pas renuméroté » (pkrr) | — | RENDU F3 : m8/nuit-ersatzkette-course-1121 @188fff7f30 → revue CTRL, train |
 | 233 | [constat] la Kollision de la 2e réponse ne sort que si la session n'a rien écrit en ligne sur state:conf2 (cmhw 6, ukqc) | — | RENDU F3 : m8/nuit-memversion-garee-1121 @b2988e615d → revue CTRL, train |
@@ -224,23 +230,17 @@ Mis à jour : 21/11 13:23 (Berlin). 384 sujets. Page : https://claude.ai/artifac
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | RENDU F3 : m8/nuit-sie-texte-n98-1121 @787766da52 → revue CTRL, train |
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @71e6a5a9a0 (sur 0d7d3389d3) | RENDU F3 : m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 → revue CTRL, train |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | PROD NON (CTRL 12:19Z) : le staging (BsUQu3s-, vendor Dl7oRmOv) ≠ bundle validé pqi4xmG5 (vendor CVNVJgeO) ; build M6 non reproductible ici (npm ci lockfile idem ; 726322 → Vrkq4shf ≠ DEtoqbm8 du matin) ; porte fermée 12:27Z sans pose ; PROPOSÉ : CTRL fait staging + prod depuis son environnement ; M6 fait +5 et cmp ; 12:25Z : npm ci (lockfile, .package-lock 092eae26ceb1 = wt-pose du matin), vite build seul : toujours BsUQu3s- (stable ×3) → dérive hors node_modules ; demandé à CTRL : md5 de son arbre, et pose staging/prod depuis SON environnement |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | v7r cfd4523eb1 et B4/B5 : À REPRENDRE (CTRL j6mj, gate-sweep 41/41 → 38/41 dès l'étage n°160) — AUCUNE POSE de v7r/B4 ; refonte v8 dès les têtes : vw17 (h7 ⑨), n°160 + n°142 (gate-sweep), n°190 (63a3fff0ad + title M3), CONF2-1(b) (f29), + n°238 et n°189 (OUI M3, CTRL CONFORME), n°97+98 9cb2c1337e en haut ; puis e1 CTRL (gate-sweep 41/41) et suite complète ; nouvelle règle CTRL : tout lot repository passe gate-sweep |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | v8 À MONTER (sur HN6+7 910f842c21, maintenant en prod) : têtes prêtes n°190 2c1bf04df7, n°160 26d139a3ce, n°142 f13b70ab1a, vw17 c60a479990 (OUI M3 tiennent) ; attend CONF2-1(b) f29 (planung ~12:45Z : défaut de banc a90aad18b4) ; + n°238 (tt à venir), n°189, n°211 Lohn d0bc8b99cb (OUI M3), n°112 7e08abc873, n°114 (à venir), B5 m6/pile-b5-1121 @5a0c40f5c7 (B4 + LAUF-4 cb4c77fbca + migrations 31fc42679c + n°97+98) ; ensuite e1 CTRL (gate-sweep 41/41) + suite complète |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 
-## Trains en tests (HN6+7 · pile des seuls) (8)
+## Trains en tests (pile v8) (3)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 190 | [question] belegVerlustMelden accepté sur une demande déjà « abgeschlossen » : voulu ? (reav) | m8/nuit-beleg-verlust-warnung-1121 @4416f9d09e | OUI M3 qadt sur l'étage complété 452b95db2c (style seul) + exception 23437c7f83 SIGNÉE ; e1 CTRL du dernier étage v ; T7 CSS CORRIGÉ 63a3fff0ad (règle + commentaire avant le repère HOTFIX, 13/13, cascade identique) ; S38 TankNachtraeglich:164 : TEXTE FIGÉ M3 (rpy8) title={!verstanden ? tt("Bitte zuerst ankreuzen, dass du die Regel verstanden hast.") : ""} via T.gesperrt → F3 ; OUI M3 tient avec ces 2 remèdes |
-| 274 | [lot] css-d-survol : contraste au survol, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-survol-1121 @ed7175eb3f | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
-| 275 | [lot] css-d-ckl-wer : contraste, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-ckl-wer-1121 @9551629c70 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
-| 276 | [lot] banc ln-glocken-tabellen-pglite (absente de FILE, signalée F3 kiu5) | m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
-| 282 | [lot] Lohn-Monat « ‹ › Heute » survol 2,36:1 (LohnkostenAblage.jsx l.42), DEMANDE 0x5b | m8/nuit-css-d-lohn-monat-survol-1121 @a91c332ce5 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | pile v2 CONFORME (CTRL l475), builds d'étage valables (CO5duVrL / Dd7vnnwS / BTvljPbd) ; e2 = suite entière sur cd7b2b8cd9 après HN6+7 |
-| 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 
 ## Train styles.js (2)
 
