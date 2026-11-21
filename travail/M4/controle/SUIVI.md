@@ -3934,3 +3934,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Clés AUS (zeitbefund:durchfuehrung_erwartet_pflicht_1121, lohn:ist_schritte_schreiben_1117). Paie et temps : G3 à l'allumage.
   - Il peut entrer dans v8b par une fusion pure, étage = lot.
 - cmp-paie : M3 retire sa condition 1 (hqvr, aucun montant au bus). La v2 f4621ab980 n'a pas les remèdes (M3 dv0d). J'attends la v3 de F3.
+
+- 13:52Z · **v8c cb8ad7cb82, étage 25 (n°237 eb898901fa) : CONFORME.** Le 1er parent est la v8b d6c22468bd, la fusion est PURE, et le patch-id de l'étage vaut celui de f39b5c1403..eb898901fa (44954f9aab74).
+- 13:52Z · **Suite n°15 (retrait qui attend l'envoi en route, clé neuve glocke:retrait_attend_envoi_1121, OUI M3 d'avance)** :
+  - **DF64 a2e57c2880** (sur n°15 e195a4b21d, déjà dans la v8b) : CONFORME.
+    - Il ajoute lib/glockeUnterwegs.js (sur === true dans un try/catch ; clé AUS : rien n'est noté, le retrait part tout de suite).
+    - L'attente est bornée à 60 s. Elle tourne DANS un travail de la file, qui garde sa borne de 4 s : aucun blocage des autres cloches.
+    - Banc : 1/9 rouge sur 0e7c32143c → vert. 480 fichiers durchfuehrung/unterkunft/glocke + gate-sweep : 3777/3777.
+  - **uk212 0a90887a8e** (sur n°212 c4b129b563, déjà en prod) : relu. Même mécanisme, branché sur la file unique de glockenReihe.js. Banc : 2/10 rouges sur c35a00be41 → vert. Le run vert large tourne encore.
+  - **803f8c3c3f** (unterkunft sur 726322) : REMPLACÉ par 0a90887a8e, à NE PAS empiler. Il porte sa propre mémoire (modules/unterkunft/glockenUnterwegs.js) sur une base qui n'a pas la file unique de n°212. Empiler les deux doublerait le mécanisme dans les mêmes fichiers (repository.js, bettGlocke.js, aufenthaltEntfernen.js).
