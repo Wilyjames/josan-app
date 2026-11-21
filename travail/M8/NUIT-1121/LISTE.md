@@ -23,20 +23,25 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 | chat-ruecknahme-glocke | m8/nuit-chat-ruecknahme-glocke-1121 @4bd82a5c31 | M8.personal | RENDU à M6 00:16Z (lot d'app ; complément hors ligne demandé) |
 | material-nichterhalten | m8/nuit-material-nichterhalten-1121 @cfdd8b6eb4 (2e tête) | M8.material | RENDU à M6 00:18Z, 2e tête 00:29Z (lot d'app, App.jsx 2+/2−) |
 | uk-glocke-datum | m8/nuit-uk-glocke-datum-1121 @b7d5f36118 | M8.projektierung | RENDU à M6 00:18Z (lot d'app) |
-| schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @946fa8cfe2 | M8.fuhrpark | RENDU à M6 00:24Z (client + migration 20261121000100 en fichier) |
+| schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (2e tête) | M8.fuhrpark | RENDU à M6 00:24Z, complément 00:38Z (client + migration 20261121000100 en fichier ; passe à part) |
 | verbandbuch-tag | m8/nuit-verbandbuch-tag-1121 @b4a4e47f60 | M8.material | RENDU à M6 00:24Z (lot d'app, jour UTC → Berlin) |
 | css-m-treffpunkt | m8/nuit-css-m-treffpunkt-1121 @c9d58db8eb | M8.css-mobile | RENDU à M6 00:28Z (CSS, 1 ligne) |
 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @5c52a5b983 | M8.projektierung | RENDU à M6 00:28Z (lot d'app ; complément hors ligne demandé) |
 | conf2-1 (hotfix, remède 2) | m8/nuit-conf2-1-1121 | M8.conf2 | lancé 00:21Z ; M6 le pose en premier |
 | vw17-lesefehler-inert | m8/nuit-vw17-lesefehler-inert-1121 | M8.personal | banc rouge ; correctif en attente de la décision de M6 |
-| uk-datum-reste | m8/nuit-uk-datum-reste-1121 | M8.projektierung | demandé (App.jsx l. 20169) |
+| uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 | M8.projektierung | RENDU à M6 00:38Z (App.jsx l. 20167, chaîne LAUF 4 jouée) |
+| css-d-plan-ist-gold | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d | M8.css-desktop | RENDU à M6 00:38Z (App.jsx l. 11774) |
+| css-d-lohn-kontrast | m8/nuit-css-d-lohn-kontrast-1121 | M8.css-desktop | en cours (OUI de M3 ; styles.js 4483 et 7366) |
+| verlust-glocke | m8/nuit-verlust-glocke-1121 | M8.material | demandé (décision OUI de M6) |
+| welt-semaines (banc) | — | M8.material | priorité basse, avant mi-décembre |
 
 ## Fichiers uniques pris
 | fichier | lignes | agent | lot |
 |---|---|---|---|
 | src/legacy/App.jsx | 19638–19639 (2+/2−) | M8.material | m8/nuit-material-nichterhalten-1121 |
-| src/legacy/App.jsx | 20169 (1+/1−) | M8.projektierung | m8/nuit-uk-datum-reste-1121 |
+| src/legacy/App.jsx | 20167 (1+/1−) | M8.projektierung | m8/nuit-uk-datum-reste-1121 |
 | src/legacy/App.jsx | 11774 (1+/1−) | M8.css-desktop | m8/nuit-css-d-plan-ist-gold-1121 |
+| src/styles.js | 4483 et 7366 (2 lignes remplacées) | M8.css-desktop | m8/nuit-css-d-lohn-kontrast-1121 |
 
 ## Demandes de M6 en cours (00:11Z)
 | demande | agent | état |
@@ -44,7 +49,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 | R9 local kraftstoff:konto_verwaist_1119 | M8.fuhrpark | PASS (mesure prod : 0 puce), transmis à M6 |
 | R9 local material:miete_ende_projekt_abschluss | M8.material | PASS, réserve de droits levée (00:31Z), transmis à M6 |
 | R9 local verwaltung:lesefehler_nicht_planbar | M8.personal | ÉCHEC provisoire : clé inerte, valeur « ein » ; transmis à M6 |
-| enquête abwesenheit:zurueck_frisch | M8.personal | rendue : oubli (lot P102 de M3), allumable après R9 + OUI de M3 (demandé 00:34Z) |
+| enquête abwesenheit:zurueck_frisch | M8.personal | rendue : oubli (lot P102 de M3) ; OUI de M3 reçu ; R9 local demandé |
 | enquête netz:app_config_wache | M8.fuhrpark | demandé |
 
 ## Défauts trouvés non corrigés
