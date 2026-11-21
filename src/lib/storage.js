@@ -1531,7 +1531,7 @@ async function ausstandSendenIntern(){
     // `kontoAngleichen` a normalement déjà garé ces entrées ; ce garde tient le
     // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
     // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
-    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}if(await rejeuTorHaelt(key)){if(ausstandLesen()[key])zurueckgehalten++;continue;}   // CONF2-1 (21.11) : la porte du module avant le renvoi (fin du fichier)
+    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}if(REJEU_TORE.has(key)&&await rejeuTorHaelt(key)){if(ausstandLesen()[key])zurueckgehalten++;continue;}   // CONF2-1 (21.11) : la porte du module avant le renvoi (fin du fichier)
     // K1-UMZUG-U1 KERN v2c (Review ③) : la porte de la ligne est PLUS BAS — derrière teilWartet, HALTEGRUENDE et quittungErledigt
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
@@ -3551,7 +3551,8 @@ export const GRUPPEN_PARALLEL=6;
 //  inscrit ici UNE porte par clé ; elle est interrogée juste avant le renvoi.
 //  `true` : la clé ne part pas à ce tour (elle reste en file, ou le module l'a
 //  prise pour rejouer ses gestes par sa propre porte). Une porte qui lève ne
-//  retient rien : le renvoi d'hier. Sans porte inscrite : rien ne change.
+//  retient rien : le renvoi d'hier. Sans porte inscrite sur la clé : rien ne
+//  change, pas même un tour de boucle d'attente (banc urgence-2210 ⑪ a).
 // ============================================================
 const REJEU_TORE=new Map();
 export function aufRejeuTor(rohKey,f){const key=echteKey(rohKey);if(typeof f!=="function")return()=>{};REJEU_TORE.set(key,f);return()=>{if(REJEU_TORE.get(key)===f)REJEU_TORE.delete(key);};}
