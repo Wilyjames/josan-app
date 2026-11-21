@@ -8,7 +8,7 @@
 //  Lecture : null quand le serveur refuse ou manque ; écriture : lève (l'écran dit l'échec, message du serveur).
 // ============================================================
 import { kommWelt } from "../../../lib/demo/kommWelt.js";
-import { nurAnsicht } from "../kommServer.js";
+import { nurAnsicht } from "../kommServer.js"; import { schulungZuweisungGlockeAn, schulungZugewiesenLaeuten } from "./schulungZuweisungGlocke.js";   // M8 nuit 21.11 · n°105 (clé AUS)
 
 /** Les RPC et le nom de l'argument « personne » (270700). UN seul endroit à ajuster si B nomme autrement. */
 export const B4 = Object.freeze({
@@ -100,7 +100,7 @@ export const postfachAktionen = {
     const id = neueId("schul");
     const kw = kommWelt();
     if (kw) { D(kw).schulungen.unshift({ id, mitarbeiter_id: maId, ma_name: "", thema: String(thema).trim(), datum: datum || null, notiz: notiz || null, am: new Date().toISOString(), archiviert_am: null, von_name: DU }); return { id, neu: true }; }
-    return rpc(B4.SCHULUNG_ZUWEISEN, { p_id: id, [B4.PERSON]: ma, p_thema: String(thema).trim(), p_datum: datum || null, p_notiz: notiz || null });
+    const r = rpc(B4.SCHULUNG_ZUWEISEN, { p_id: id, [B4.PERSON]: ma, p_thema: String(thema).trim(), p_datum: datum || null, p_notiz: notiz || null }); if (schulungZuweisungGlockeAn()) void r.then(() => schulungZugewiesenLaeuten(maId, { schulId: id, thema, datumText: schulDatum(datum || "") }), () => {}); return r;   // M8 nuit 21.11 · n°105 : sous la clé schulung:zuweisung_glocke_1121 (AUS), la cloche part après le OUI du serveur, sans être attendue
   },
   schulungArchivieren: async (id, o) => {
     if (nurAnsicht(o)) return null;
