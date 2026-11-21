@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:37 (Berlin). 324 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:40 (Berlin). 324 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -221,7 +221,7 @@ Mis à jour : 21/11 11:37 (Berlin). 324 sujets. Page : https://claude.ai/artifac
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | REJOUÉ F3 4kls : 4/12 → 12/12 ; relecture M3 ; revue CTRL ; train |
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @338256d4cb | RENDU F3 ; revue CTRL |
+| 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @338256d4cb | OUI M3 rip9 de POSE n°181 (Bestätigung, clé AUS, sur CONF2-1(b) d7fd95c631) → revue CTRL ; étage après CONF2-1 |
 
 ## Trains en tests (HN6+7 · pile des seuls) (11)
 
@@ -237,7 +237,7 @@ Mis à jour : 21/11 11:37 (Berlin). 324 sujets. Page : https://claude.ai/artifac
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @675615e20e (sur 0d7d3389d3) | F3 0lrh : rouge « gesendet 2→1 » expliqué = commit n°96 efe2391b78 (cloche sans clé voulue par M3), seul le compteur change ; dans le RENDU de la tête |
 | 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | suite b62be1f409 : T6 suite-D VERTE ; T1 M6 = 1124 fichiers verts, 2 ROUGES (v10.oeil-sol-propre-port-libre 3 tests port 4173 ; phasec f1-der-knopf ⑥ à délai 5 s) sous charge → rejeu SEUL après T2/piège (tâche apres.sh), puis v10.loi/w2/chaîne seuls sur 3314e4cae4 ; T2 + piège en cours ; A/B/C attendues |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v3 m6/pile-seuls-v3-1121 @f50975a5ea = v2 cd7b2b8cd9 + fusion 452b95db2c (n°190 : classe .mx-tk-verlust-haken, jetons, aucun px ; VRAI rouge « kein px » vu par fuhrpark sur 4416) ; merge-tree pur, 3 fichiers +9/−3 → e1 CTRL sur le dernier étage + OUI M3 sur n°190 complété ; e2 sur f50975a5ea |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | étage 3 v3 CONFORME (CTRL ot6h), build index-9jcL6n3l.js remplace BTvljPbd ; e2 sur f50975a5ea |
 
 ## Train styles.js (1)
 
@@ -305,7 +305,7 @@ Mis à jour : 21/11 11:37 (Berlin). 324 sujets. Page : https://claude.ai/artifac
 | 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | avant G3 |
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
-| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | OUI M3 qadt sur les 8 (zeitbefund:qualifiziert_glocke et bestaetigung:erinnern_glocke relues : cloches seules) ; conditions CTRL habituelles : carte CTRL → staging an → R9 lecture une ligne par clé → GO → 1 UPDATE → +5 → cmp |
+| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | CTRL ot6h DÉCOUPE : G4a (fg vorschlag_glocke_weg + material charge_glocke, voie A, GO, carte 1043 7367131fb619) ; G4b (planung ersetzt_hinweis + ln entfernen_reihenfolge, R9 par clé, entfernen avec effet, carte 1045 dbb8cd9cf19f) ; G4c (kraftstoff chat_zuruecknehmen_knopf seule, R9 avec EFFET, carte 1046 d5eeb171d71e) ; qm erklaerung_glocke_faellt : banc PGlite TABLES manquant → F3 ; G3 un par un avec M3 : bestaetigung erinnern_glocke, zeitbefund qualifiziert_glocke. 10:39Z : PROD G4a REFUSÉE PAR LE GARDE-FOU (non contourné, propriétaire prévenu) ; staging G4a an 10:39:33Z (1031 a4bd398f3445) |
 
 ## Constat à faire ou à mesurer (11)
 
