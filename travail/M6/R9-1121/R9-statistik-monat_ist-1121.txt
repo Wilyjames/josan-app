@@ -1,0 +1,68 @@
+R9 STAGING — AFFICHAGE — clé statistik:monat_ist_1121 (n°17, colonne « Ist h », Monat & Statistik)
+21.11.2026, 17:56:18Z → 18:01:37Z. Staging seul. Code déployé : wt-skript @55bb533b71 (staging index-DPFJorSc.js).
+Aucun nom de personne, aucun montant de paie, aucun secret dans ce rapport.
+
+VERDICT : ÉCHEC (débordement à 390 px). Le reste passe.
+- AUS : pas de colonne, 390 et 1280. OK.
+- AN : colonne « Ist h » présente, heures seulement (format H:MM), 0 € . OK.
+- AN 390 : le conteneur du tableau déborde de 21 px (scrollWidth 357 > clientWidth 336).
+  La colonne « Ist h » est coupée à droite (en-tête « IST », valeurs tronquées). Body sans débordement.
+- AN 1280 : aucun débordement. OK.
+- OFF : carte revenue à 1034 · 36b1a38ff060, colonne disparue. OK.
+
+CODE LU (lecture seule)
+- src/modules/statistik/monatIst.js : monatIstAn() = schalterAn("statistik:monat_ist_1121") === true ; erreur = AUS.
+- src/legacy/App.jsx MonatView l.12579 : istH = monatIstAn() ? istStundenJeMitarbeiter(...) : null.
+- l.12628-12631 : <th>Ist h</th> et cellules data-anker="monat.ist-h" (fmtH, « — » sans valeur), seulement si istH.
+- Tableau dans <div class="table-scroll"> (Sec « Mitarbeiter (N) — Stunden »).
+- Vue « monat » ouverte au rôle fuhrpark (role_permissions ansicht.monat) : pas besoin d'un compte admin.
+
+COMPTE
+- r9-buero-1118 (compte test R9, Disposition « fuhrpark », PAS admin). Connexion r9/login.cjs (mot de passe neuf posé à chaque connexion, outil neuesPasswort, motif r9-*).
+- Navigation seule : Controlling › Monat & Statistik (390 : menu du bas / tiroir). Mois affiché : novembre 2026 (défaut). Aucun changement de mois. Aucune saisie.
+- Verwaltung jamais ouvert. Aucun dialogue non prévu (0 à la connexion, 0 sur l'écran, 6 sessions). Fichier PAUSE absent à chaque contrôle.
+
+GESTES HORODATÉS (heures copiées de date -u)
+1. 17:56:18Z carte staging : 1035 clés · md5 af3b5c2d96aa — ÉCART à l'attendu 1034 · 36b1a38ff060.
+   Calcul : la clé en plus était lohn:vws_zeile_eingabe_1121 = "an" (posée par un autre acteur, pas par moi).
+   Clé statistik:monat_ist_1121 : ABSENTE (AUS). Vérifié en SQL.
+   17:59:30Z (juste avant ON) : carte revenue d'elle-même à 1034 · 36b1a38ff060 (l'autre clé retirée par son auteur).
+2. AUS avant :
+   17:58:41Z 1280 : en-têtes Mitarbeiter / Einsätze / Netto h. 0 « Ist h ». 4 lignes. Conteneur 526/526, body 1280/1280.
+   17:59:09Z 390  : mêmes en-têtes, 0 « Ist h ». Conteneur 336/336, body 390/390.
+3. 17:59:30.211Z ON (ligne exacte de la consigne) → returning read_from (17:59:31.299Z).
+   Carte : 1035 clés · md5 4beeb7150945 = 1034 · 36b1a38ff060 + la seule clé "statistik:monat_ist_1121":"an" (vérifié par calcul).
+4. AN :
+   17:59:54Z 390  : en-têtes Mitarbeiter / Einsätze / Netto h / Ist h. 4 cellules monat.ist-h, 4 avec valeur, 0 « — ».
+                    € / EUR : 0 dans les cellules, 0 dans le tableau, 0 dans la section.
+                    Conteneur .table-scroll : scrollWidth 357 > clientWidth 336 → DÉBORDEMENT 21 px. ÉCHEC.
+                    body 390/390, html 390/390 : pas de défilement horizontal de page.
+                    Capture : la colonne « IST » est coupée au bord droit, valeurs tronquées (« 23:3 »).
+   18:00:18Z 1280 : mêmes en-têtes + Ist h, entièrement visible. 4 valeurs H:MM, 0 « — ».
+                    € / EUR : 0 cellules, 0 tableau, 0 section. Conteneur 526/526, body 1280/1280. OK.
+   Remarque : le contrôle automatique « heures seulement » de mon script attendait un nombre décimal ; l'app écrit H:MM.
+   Jugé sur capture : 4 valeurs au format H:MM, sans unité monétaire. Chaque Ist = Netto h de la même ligne
+   (aucun Ist confirmé différent ce mois : la règle documentée « ohne bestätigtes Ist zählt der Plan »).
+5. 18:00:39.703Z OFF (ligne exacte de la consigne) → returning read_from (18:00:40.704Z).
+   Carte : 1034 clés · md5 36b1a38ff060. Conforme.
+   18:01:01Z 390  : colonne absente (3 en-têtes, 0 cellule). Conteneur 336/336, body 390/390.
+   18:01:23Z 1280 : colonne absente. Conteneur 526/526, body 1280/1280.
+   18:01:37Z carte relue : 1034 · 36b1a38ff060.
+
+ÉCRITURES
+- app_config read_from : ON 17:59:30Z, OFF 18:00:39Z. Rien d'autre en SQL.
+- auth.users : mot de passe neuf du compte test r9-buero-1118, à chaque connexion (6 fois).
+- notifications : 13078 à 17:56Z, 13078 à 18:01Z. Aucune cloche automatique émise.
+- Aucune donnée saisie, aucun DELETE, production jamais touchée (ni SQL, ni navigation).
+- 0 erreur HTTP ≥ 400, 0 erreur de page, 0 erreur console dans les 6 sessions.
+
+CAUSE PROBABLE DU DÉBORDEMENT (pour le correctif, pas joué)
+- 4 colonnes dans 336 px : la colonne ajoutée ne tient pas à 390. .table-scroll défile, mais la règle demande 0 débordement.
+- Pistes : réduire padding / police des colonnes chiffrées en mobile, ou nom en une ligne tronquée, ou masquer « Einsätze » sous 420 px.
+
+CAPTURES (deviceScaleFactor 2) — /tmp/claude-0/-home-user-josan-app/2e98bbe7-def5-599f-a6c2-f5f188e5ee30/scratchpad/r9-n17/shots/
+- aus1-390-vue.png, aus1-390-tabelle.png, aus1-1280-vue.png, aus1-1280-tabelle.png (AUS avant)
+- an-390-vue.png, an-390-tabelle.png (débordement visible), an-1280-vue.png, an-1280-tabelle.png (AN)
+- aus2-390-vue.png, aus2-390-tabelle.png, aus2-1280-vue.png, aus2-1280-tabelle.png (AUS après)
+Mesures JSON : même dossier r9-n17/ (aus1-*.json, an-*.json, aus2-*.json). Cartes : carte-avant.json, carte-an.json, carte-apres.json.
+Script : r9-n17/n17-monat.cjs (lecture seule, réutilise r9/login.cjs).
