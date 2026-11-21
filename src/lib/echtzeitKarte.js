@@ -281,6 +281,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "file:foto-ablage-lkw7",
   "ln:anschreiben_sperre",
   "ln:drehen",
+  "ln:entfernen_reihenfolge_1121",
   "ln:gesten_ehrlich_1121",
   "ln:menage_panel",
   "ln:ordre_css",
