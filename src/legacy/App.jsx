@@ -7,7 +7,7 @@ import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, ma
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
-import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js";
+import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js"; import { useMaChatGlocke } from "../modules/maTeamB1/maChatGlocke.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js"; import { dialogA11y } from "../lib/dialogFokus.js";   // T31 (13.11) : rôle dialog, nom, focus, Tab piégé
@@ -19884,7 +19884,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
                 snap:bstSchnappschuss(e,w.monday),alleSchichten:bstAlleSchichten(w,e.name),
                 zuweisungId:e.zuweisungId||null,baustelle:e.baustelle,
                 ziel:{weekTag:w.tag,bi:e.block,tag:e.tag}}).catch((err)=>{try{err.gehalteneMeldung=antwortFehlerMeldung(err,w,e,kind==="ablehnen"?"abgelehnt":"bestaetigt");}catch{/* erreur gelée : le toast garde sa phrase */}throw err;});   /* n°97 (21.11) : réponse GARDÉE en file (Kollision veraltet) → la phrase d attente, jugée ICI (w et e ne vivent que dans le try) */
-              queryClient.invalidateQueries({queryKey:["bestaetigung",w.tag]});
+              queryClient.invalidateQueries({queryKey:["bestaetigung",w.tag]});kind==="ablehnen"&&refusGlockeMsgsAn()&&setMsgsSicht(p=>[...p||[],abgelehntZeile({maId:me?.id,name,baustelle:e.baustelle,tag:e.tag,monday:w.monday,grund})]);
               toast(wartetInSchlange("state:conf2")?tt(WARTET_TEXT):"✓ "+(kind==="ablehnen"?tt("Abgelehnt — die Einsatzplanung wurde informiert"):tt("Schicht bestätigt")));   /* n°97 (21.11) : hors ligne la réponse attend en file — la phrase d attente, comme la carte du plan */
               return true;
             }catch(err){toast(...((err&&err.gehalteneMeldung)||[tt(err.message),"err"]));return false;}   /* n°97 : le toast jugé à l appel (l.19886) ; toute autre erreur : toast(tt(err.message),"err") comme avant */
