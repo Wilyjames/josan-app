@@ -1,0 +1,7 @@
+CONTRÔLE DU PLAN M6 · FILE.md 8f26db301a 2026-11-21T07:52:59+01:00 · prod = 2fa30c8c64 · 2026-11-21T06:55:22Z
+branches hors prod (hors têtes hotfix) : 102 · ABSENTES de FILE.md : 0 · têtes PÉRIMÉES : 0 · lignes EN PROD fausses : 0 · neuves (< 30 min, pas encore un écart) : 3
+
+  NEUVE     m8/nuit-befund-glocke-ziel-1121 @1d146ed0ce (poussée il y a 1 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-conf-v1-mesure-1121 @cd8e197846 (poussée il y a 19 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786 (poussée il y a 17 min : M6 a 30 min pour l'inscrire)
+VERDICT : PLAN À JOUR

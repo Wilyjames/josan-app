@@ -1,5 +1,5 @@
 # étiquette	branche ou commit (tenu par F3 ; source : plans de M6 a946 + uqnz, 06:02–06:15Z)
-HN5 (HN3 fondu, tête de pose M6)	m8/nuit-hotfix-n5-1121
+HN5 (tête de pose M6 rp2y, = HN3 fondu + a40ebf91e2 + 2 artefacts)	m6/hn5-fix-1121
 PILE SEULS M6 a946 · n°10 vw17	m8/nuit-vw17-lesefehler-inert-1121
 PILE SEULS M6 a946 · n°22 homonym	m8/nuit-maheute-homonym-1121
 PILE SEULS M6 a946 · CONF2-1	m8/nuit-conf2-1-1121
@@ -7,3 +7,13 @@ PILE SEULS M6 a946 · n°72+96 puis n°97+98	m8/nuit-kollision-gehalten-woche-11
 PILE SEULS M6 a946 · migration n°54 + client	m8/nuit-qr-uebernahme-glocke-1121
 PILE SEULS M6 a946 · migration n°5 + client	m8/nuit-schaden-fg-fahrer-1121
 PILE SEULS M6 a946 · n°52 antwort-glocke (après CONF2-1)	m8/nuit-antwort-glocke-1121
+HN6 (OUI M6 bvp7 § A, sur 4aa1f13b7c, assemblée F3)	m8/nuit-hotfix-n6-1121
+PILE SEULS M6 bvp7 · 1 css-d-lohn-kontrast (n°24, EN TÊTE)	m8/nuit-css-d-lohn-kontrast-1121
+PILE SEULS M6 bvp7 · 3 schaden-handfahrt → schaden-monat-zu (après n°5)	m8/nuit-schaden-monat-zu-1121
+PILE SEULS M6 bvp7 · 4 fz-abzug-glocke (n°91)	m8/nuit-fz-abzug-glocke-1121
+PILE SEULS M6 bvp7 · 5 lese-reprise (n°202)	m8/nuit-lese-reprise-1121
+PILE SEULS M6 bvp7 · 6 lohnabrechnung-neu (après feiertage)	m8/nuit-lohnabrechnung-neu-1121
+PILE SEULS M6 bvp7 · 7 CONF2-1 (b)	m8/nuit-conf2-1b-1121
+PILE SEULS M6 bvp7 · 7 durch-1 (sur CONF2-1)	m8/nuit-durch-1-1121
+PILE SEULS M6 bvp7 · 7 conf2-3 (sur CONF2-1)	m8/nuit-conf2-3-1121
+PILE SEULS M6 bvp7 · 7 gehalten-verlauf (contient gehalten-glocke-erledigt)	m8/nuit-gehalten-verlauf-1121
