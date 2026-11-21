@@ -109,7 +109,7 @@
 | 104 | check-in corrigé à quatre yeux (team_checkin_korrigieren) : aucune cloche au travailleur (v4ef C) | rien codé | heures | ATTEND OUI M3 |
 | 105 | « Schulung zuweisen » : écrit côté serveur, aucun effet chez le travailleur (v4ef B) | rien codé | écran neuf ou cloche sous clé | DÉCISION DU PROPRIÉTAIRE |
 | 106 | dispoteam : envoi et réaction du canal Disposition↔Disposition attendent la cloche (v4ef E) | noté | aucun travailleur touché | plus tard (même forme que n°75/87) |
-| 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (poussée 04:21Z) | ma-app.js, CSS | RENDU F3 attendu |
+| 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (c80k, base N1) | ma-app.js l.533, CSS ; sans clé | rouge → vert ; train N3 |
 | 108 | netz:app_config_wache (enquête 34ce : saine) | — | interrupteur seul | EN DERNIER et SEULE ; 4 passes de staging manquent |
 | 109 | doublon probable d une fiche Mitarbeiter (mesure homonymes : 1 nom, 2 fiches) | constat | données | DÉCISION DU PROPRIÉTAIRE |
 | 110 | regard sur un profil Mitarbeiter à 390 px EN PROD (suite de n°33, demandé par CTRL) | — | aucun compte agent | AU PROPRIÉTAIRE, au matin |
