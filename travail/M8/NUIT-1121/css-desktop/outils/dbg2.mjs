@@ -1,0 +1,13 @@
+import { chromium } from "/home/user/josan-app/scripts/lib/playwright-garde.mjs";
+const br = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] }).catch(() => chromium.launch({ args: ["--no-sandbox"] }));
+const ctx = await br.newContext({ viewport: { width: 1280, height: 800 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
+const page = await ctx.newPage();
+await page.goto("http://127.0.0.1:5195/?dev=dispo", { waitUntil: "domcontentloaded" });
+const b = page.getByRole("button").filter({ hasText: /^Administrator/ }).first(); await b.waitFor({ state: "visible", timeout: 120000 }); await b.click();
+await page.waitForSelector("[data-anker^='menue-eintrag-']", { timeout: 60000, state: "attached" }); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector("[data-anker='menue-eintrag-fuel']").click()); await page.waitForTimeout(1800);
+const t = () => page.evaluate(() => [...document.querySelectorAll("main button, main [role=tab], main summary")].filter((e) => e.getBoundingClientRect().width > 2).map((e) => e.tagName[0] + (e.getAttribute("role") || "") + ":" + (e.innerText || "").replace(/\s+/g, " ").trim().slice(0, 34)).filter((x) => /Leitstand|Chat|Verlauf|Beleg/.test(x)));
+console.log(JSON.stringify(await t()));
+await page.evaluate(() => { const l = [...document.querySelectorAll("main [role=tab], main button")].find((e) => (e.innerText || "").replace(/\s+/g, " ").trim().startsWith("Leitstand (Anfragen") && e.getBoundingClientRect().width > 2); if (l) l.click(); }); await page.waitForTimeout(1500);
+console.log(JSON.stringify(await t()));
+await br.close();
