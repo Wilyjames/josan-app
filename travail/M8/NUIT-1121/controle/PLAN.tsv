@@ -248,3 +248,4 @@ PILE v8f2 @32f7553eb4 = v8e2 + 57 étages (M6 hdu5, PLAN-V8F.tsv 84 lignes) ; M3
 RECALAGES v8f confiés 17:30Z : ersatzkette→css-desktop, gehalten-woche(+199/200)→planung, qr n°54→fuhrpark, refus n°234→lohn, retrait uk212(+803f)→projektierung, fg-retraits→material	base 32f7553eb4
 RECALAGE n°188 C fg-retraits sur v8f4 (material + report F3)	m8/nuit-fg-retraits-v8f4-1121 @b3c4adf754
 RECALAGE n°234 refus-glocke-msgs sur v8f4 (lohn + report F3)	m8/nuit-refus-glocke-msgs-v8f4-1121 @27112c48a2
+RECALAGE n°54 qr-uebernahme sur v8f4 (fuhrpark) ; migration 030000 sans clé (à trancher CTRL)	m8/nuit-qr-uebernahme-glocke-v8f4-1121 @ea7133f8f1
