@@ -1573,3 +1573,7 @@ La Sperre (sperre_1119) a été retirée en prod à 16:14Z par un administrateur
 - « Rien ne se perd » : tout lot reçu ou rendu par l'un des trois finit EN PROD, ou porte un NON écrit du propriétaire. Registre commun : travail/M8/NUIT-1121/controle/.
 - Artefact : chacun tient la page de son travail (lots, état, prochaine action) et la met à jour à CHAQUE geste. Page M6 : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S (mise à jour automatique par un crochet depuis 07:13 Berlin).
 - Inchangé : CTRL juge avant tout geste prod ; staging avant prod ; +5 ; OUI M3 sur la paie ; aucun DELETE ; les clés refusées ne sont jamais allumées.
+
+## 21.11 08:10Z — e18_01 (migration 20261121070000, garde-geber) : OUI (relayé par F3, 0js7)
+Question F3 mot pour mot : le serveur refuse (42501) au LN-Management de vérifier ou retirer une entrée « LN abgelehnt » alors que l'écran montre ces boutons ; la migration aligne le serveur sur l'écran ; autorisez-vous ? Réponse : « Oui, autoriser » — pose SEULE : staging, puis prod, puis +5 ; ensuite le n°180.
+Exécution : staging 08:14:03Z. Prod : refusée par le garde-fou de permission de la session M6 (08:15Z), confirmation directe demandée au propriétaire.

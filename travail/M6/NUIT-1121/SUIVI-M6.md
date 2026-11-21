@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 09:12 (Berlin). 284 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 09:14 (Berlin). 285 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 09:12 (Berlin). 284 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 13 |
 | Constat à faire ou à mesurer | 35 |
 | Clé à allumer (une par une) | 19 |
-| Noté · plus tard · retiré | 36 |
+| Noté · plus tard · retiré | 37 |
 
 ## En prod (55)
 
@@ -186,7 +186,7 @@ Mis à jour : 21/11 09:12 (Berlin). 284 sujets. Page : https://claude.ai/artifac
 | 63 | zuruecknehmen-glocke | m8/nuit-zuruecknehmen-glocke-1121 @d8a4686bdc (arbre 575d70487113, uvsd) | dans HN5 (a946, 7vv9) |
 | 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | CTRL CONFORME (brq4) ; dans HN5 |
 | 202 | [lot] n°145 : une reprise au lieu de trois sur 503/520 (postgrest-js), src/supabase.js l.60, clé neuve AUS (1a7s) | m8/nuit-lese-reprise-1121 @a2f1d1f1de | RENDU (ocn5) ; clé netz:lese_reprise_einmal_1121 AUS ; OUI M3 POSE (8w7l) ; SEUL ; ALLUMAGE : banc « Lesefehler Lohn » à écrire par M8 (9qhd, HN6 : lecture échouée de state:conf2/ist/anwesen/zeitbefunde → état visible sur Lohn-Monat) |
-| 239 | [constat] koord_t1_urteil prend gesetztVon comme donneur sans vérifier que c'est un profil ; sous e18_01 scharf, le LN-Management ne peut plus prüfen (c4aq, c659) | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (migration 20261121070000) | DÉFAUT EN PROD. Correctif lot e18-01 RENDU (chth) ; CTRL j9aw CONFORME techniquement ; CONDITION : ordre écrit du propriétaire (droit serveur élargi pour le LN-Management) — question posée 08:1xZ ; puis staging, pose SEULE, +5 |
+| 239 | [constat] koord_t1_urteil prend gesetztVon comme donneur sans vérifier que c'est un profil ; sous e18_01 scharf, le LN-Management ne peut plus prüfen (c4aq, c659) | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (migration 20261121070000) | DÉFAUT EN PROD. Correctif n°277 : staging posé 08:14Z ; prod bloquée par le garde-fou, attend confirmation directe du propriétaire |
 | 278 | [lot] gehalten-woche-glocke (planung r7) | m8/nuit-gehalten-woche-glocke-1121 @a644c0640b | OUI M3 pose AUS (e53261dfa2) ; pile des seuls, tête sur HN5 réparé |
 | 279 | [lot] sakra-anwesen-mesure (n°19b, Sakra state:anwesen) | m8/nuit-sakra-anwesen-mesure-1121 | OUI M3 pose (pile des seuls) ; tête sur HN5 réparé |
 
@@ -242,7 +242,7 @@ Mis à jour : 21/11 09:12 (Berlin). 284 sujets. Page : https://claude.ai/artifac
 | 254 | [question] auteur « Claude » sur le commit 2fa30c8c64 (N2, en prod) : signalé, non réécrit (n6o5, n4b7) | — | DIT au propriétaire 06:2xZ |
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | posée au propriétaire 06:2xZ |
 | 257 | [question] F3 a demandé au propriétaire si ses agents peuvent écrire au staging (xsiq, 4y83) | — | au propriétaire |
-| 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | CTRL CONFORME techniquement (j9aw) ; ATTEND ORDRE ÉCRIT du propriétaire ; puis staging, pose SEULE, +5 ; n°180 allumé après |
+| 277 | [lot] lot e18-01 : garde-geber (koord_t1_geber + koord_t1_urteil), remède du n°239 | m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 | OUI propriétaire relayé par F3 (0js7, 08:10Z). STAGING POSÉ 08:14:03Z, relu. PROD : le garde-fou de permission a REFUSÉ le geste 08:15Z — pas contourné ; confirmation directe demandée au propriétaire |
 
 ## Condition avant pose ou allumage (13)
 
@@ -326,7 +326,7 @@ Mis à jour : 21/11 09:12 (Berlin). 284 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Noté · plus tard · retiré (36)
+## Noté · plus tard · retiré (37)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -366,3 +366,4 @@ Mis à jour : 21/11 09:12 (Berlin). 284 sujets. Page : https://claude.ai/artifac
 | 280 | [info] lot n180 : MESURE e18_01 scharf en prod et staging → Prüfung « LN abgelehnt » refusée 42501 (d7664f1d34) | — | intégré au n°239 / n°277 |
 | 281 | [info] lot point : POINT F3 07:30Z (kiu5) : 2 oubliées CSS, 1 absente, 2 têtes périmées | — | traité 08:1xZ : n°274-276, n°183, n°204 corrigés |
 | 283 | [constat] impression depuis le thème sombre : 66 vues illisibles (css-desktop 1uv2) | — | M3 : PLUS TARD, lot à part sous clé AUS, pas cette nuit |
+| 285 | [info] lot controle-plan : contrôles F3/M3 du plan M6 (FILE.md, délais) — M3 ia19 08:12Z, utqj 08:14Z | — | FILE corrigé 08:15Z (n°274-284) ; M3 utqj : M8 ne bâtit pas de 2e HN5, seulement les têtes de pose sur 0d7d3389d3 |
