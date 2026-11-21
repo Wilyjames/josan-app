@@ -92,7 +92,7 @@ Aucun artefact fabriqué (LAUF-4/*.json, gate-sweep.json) n'a été régénéré
 
 ## 6 bis. Série large après les lots 7–9
 
-Série large (tous les bancs qui lisent les modules changés) et build : en cours au moment de ce commit ; le résultat est inscrit ici au commit suivant.
+Sur la tête des lots 7–9 (`c6c4780bc7`) : `npm run build` passe ; 179 fichiers de bancs (tous ceux qui lisent `grammatik`, `auftragKatalog`, `auftragAusSatz`, `handeln`, `handelnTueren`, `schalterKarte`, `faktenraum`, `AssistentFrage`) : **178 verts, 1 sauté par le banc lui-même, 2064 tests verts, 0 rouge**. `lauf4/liens` 11/11 (rejoué avec le lot 9). Lint des fichiers touchés : 0 erreur.
 
 ## 7. Migrations
 
