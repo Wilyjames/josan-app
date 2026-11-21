@@ -11,7 +11,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../lib/storage.js";
-import { fgVorschlagRepository, fahrgemeinschaftenRepository, FG_VORSCHLAG_EMPFAENGER, _fgGlockenRuhe, FG_VORSCHLAG_GLOCKE_WEG_SCHALTER } from "../../modules/fahrgemeinschaft/repository.js";
+import { fgVorschlagRepository, fahrgemeinschaftenRepository, FG_VORSCHLAG_EMPFAENGER, _fgGlockenRuhe, FG_VORSCHLAG_GLOCKE_WEG_SCHALTER, FG_GLOCKE_FRIST_MS } from "../../modules/fahrgemeinschaft/repository.js";
 import { fgVorschlagGlockenIds, fgVorschlagNochOffen } from "../../modules/fahrgemeinschaft/glocken.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
@@ -90,4 +90,26 @@ describe("NUIT 21.11 · Fahrgemeinschaft — la clé du retrait : AUS = l'app d'
       await expect(fahrgemeinschaftenRepository.ablehnen(v, "Material", "EL")).resolves.toBeTruthy();
     } finally { notificationsRepository.zurueckziehenAlle = echt; }
   }, 20000);
+  it("condition CTRL — un ENVOI lent (plus long que la borne de la file) puis le RETRAIT : aucune cloche ne reste", async () => {
+    const echt = notificationsRepository.sende.bind(notificationsRepository), roh = notificationsRepository.sende;
+    const spaet = [];
+    try {
+      notificationsRepository.sende = (n) => { if (!String(n.id).startsWith("fg-vorschlag:")) return echt(n); const p = new Promise((r) => setTimeout(r, FG_GLOCKE_FRIST_MS + 500)).then(() => echt(n)); spaet.push(p); return p; };
+      const [v] = await fgVorschlagRepository.speichern({ datum: TAG, baustelle: BS, vorschlaege: [VORSCHLAG()] }, "EL");
+      await fahrgemeinschaftenRepository.bestaetigen(v, "EL"); await _fgGlockenRuhe();
+      await Promise.allSettled(spaet); await new Promise((r) => setTimeout(r, 200)); await _fgGlockenRuhe();
+      for (const d of FG_VORSCHLAG_EMPFAENGER) expect(await moeglich(d), d).toEqual([]);
+    } finally { notificationsRepository.sende = roh; }
+  }, 60000);
+  it("témoin de la file : l'ordre des AUTRES cloches ne change pas — une cloche lente ne retient la suivante que la borne", async () => {
+    const roh = notificationsRepository.sende, echt = roh.bind(notificationsRepository), folge = [];
+    try {
+      notificationsRepository.sende = (n) => { folge.push(n.id); return n.id.includes(":fahrgemeinschaft:") ? new Promise((r) => setTimeout(r, FG_GLOCKE_FRIST_MS + 500)).then(() => echt(n)) : echt(n); };
+      const t0 = Date.now();
+      await fgVorschlagRepository.speichern({ datum: TAG, baustelle: BS, vorschlaege: [VORSCHLAG()] }, "EL"); await _fgGlockenRuhe();
+      expect(folge).toEqual(fgVorschlagGlockenIds(TAG, BS, FG_VORSCHLAG_EMPFAENGER).sort((a, b) => folge.indexOf(a) - folge.indexOf(b)));
+      expect(folge).toHaveLength(2);
+      expect(Date.now() - t0).toBeLessThan(FG_GLOCKE_FRIST_MS + 400);
+    } finally { notificationsRepository.sende = roh; await new Promise((r) => setTimeout(r, 700)); }
+  }, 60000);
 });
