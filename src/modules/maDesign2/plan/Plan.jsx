@@ -590,7 +590,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
         {!m.ausfall && (
           <div className="mx-nums">
             {[["SAP-Nr.", m.sap], ["Share-ID", m.shareId], ["A-Nr.", m.anr]].filter(([l, v]) => v || l !== "A-Nr.").map(([l, v]) => (
-              <div key={l} className="mx-num"><small>{tt(l)}</small><b>{v || "—"}</b>
+              <div key={l} className="mx-num"><small>{tt(l)}</small><b title={v || undefined}>{v || "—"}</b>
                 {v ? <button className="mx-cpy" aria-label={`${tt(l)} ${tt("kopieren")}`} onClick={() => kopieren(v, toast)}>{KOPIE}</button> : null}</div>
             ))}
           </div>
