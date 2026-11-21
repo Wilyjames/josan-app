@@ -19,7 +19,7 @@ import ZahlFeld from "../../components/ZahlFeld.jsx";
 import { belegDifferenz } from "../kraftstoff/logic.js";
 import { belegModus, belegOptionen, belegZahlGrund } from "./tankBeleg.js";
 import { erkenneDateien } from "../kraftstoff/ocr.js";
-import { anfrageTitel } from "../kraftstoff/tankHeld.js";
+import { anfrageTitel } from "../kraftstoff/tankHeld.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const BELEG = "M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6zM8.5 8.5h7M8.5 12h7M8.5 15.5h4";
@@ -109,7 +109,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
         : await onEinreichen({ ...gemeinsam, baustellen: belegOpt.filter((o) => served.has(o.schichtId)), trajektReal: trajekt, kmStand,
           clientRequestId: ids[0] ? "beleg-" + ids[0] : null }, { geschrieben: fertig });
       fertig(r);
-    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err); else toast && toast(err.message, "err"); }
+    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err); else toast && toast(...tankFehlerMeldung(err)); }
     if (!quittiert) setBusy(false);
   };
 
