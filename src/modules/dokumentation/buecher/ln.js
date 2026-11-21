@@ -14,7 +14,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, jaNein,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, schwelle,
- tagen } from "./_gemeinsam.js"; import { anzahlText } from "../../../lib/format.js";
+ tagen } from "./_gemeinsam.js"; import { anzahlText } from "../../../lib/format.js"; import { lnAnfrageErfuellt, lnAnfrageMaErfuelltAn } from "../../ln/anfrageErfuellt.js";
 
 export const LN_DOMAENEN = ["ln", "lnanfrage", "lnklaerung", "sakra", "rechnung"];
 
@@ -30,7 +30,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
   const anfragen = (welt.anfragen || []).filter(Boolean);
   const klaerung = (welt.klaerung || []).filter(Boolean);
   const zuordnung = welt.rechnungZuordnung || {};
-  const lnTage = schwelle(schwellen.lnTage, 7);
+  const lnTage = schwelle(schwellen.lnTage, 7); const anfOffen = (a) => /offen|angefordert/i.test(String(a.status)) && !(lnAnfrageMaErfuelltAn() && lnAnfrageErfuellt(a, lnState));   // NUIT 1121 (M8.lnw), sous ln:anfrage_ma_erfuellt_1121 (AUS : le statut du magasin seul, comme avant) : « offen » au magasin mais Nachweis arrivé APRÈS la demande = elle a sa réponse (le dépôt du Mitarbeiter ne referme pas le magasin)
   const problemTage = schwelle(schwellen.problemTage, 7);
 
   // ---- par chantier : les jours de la période, LN et RE ----
@@ -95,7 +95,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
     }
     const meineAnfragen = anfragen.filter((a) => a && (clean(a.titel).toLowerCase() === B.titel.toLowerCase() || (a.anr && B.anr.has(a.anr)) || (a.key && B.keys.has(a.key))) && imZeitraum(dat(a, "createdAt", "ts"), spanne));
     if (meineAnfragen.length) bloecke.push(tabelle(buch, { titel: "Angeforderte Leistungsnachweise", spalten: [["Datum", "_datum", "datum"], ["ANR", "anr"], ["Status", "status"], ["Mahnungen", "_mahn", "zahl"], ["Empfänger", "_empf"], ["Angefordert von", "wer"], ["Erledigt am", "erledigtAm", "datum"]],
-      objekte: meineAnfragen.map((a) => ({ ...a, _datum: dat(a, "createdAt", "ts"), _mahn: Array.isArray(a.mahnungen) ? a.mahnungen.length : Number(a.mahnungen) || 0, _empf: Array.isArray(a.empfaenger) ? a.empfaenger.map((e) => (e && typeof e === "object" ? e.name : e)).join(", ") : clean(a.empfaenger) })) }));
+      objekte: meineAnfragen.map((a) => ({ ...a, ...(/offen|angefordert/i.test(String(a.status)) && !anfOffen(a) ? { status: "eingereicht" } : {}), _datum: dat(a, "createdAt", "ts"), _mahn: Array.isArray(a.mahnungen) ? a.mahnungen.length : Number(a.mahnungen) || 0, _empf: Array.isArray(a.empfaenger) ? a.empfaenger.map((e) => (e && typeof e === "object" ? e.name : e)).join(", ") : clean(a.empfaenger) })) }));
     const meineKl = klaerung.filter((k) => k && k.key && B.keys.has(k.key) && imZeitraum(dat(k, "ts", "createdAt", "frageTs"), spanne));
     if (meineKl.length) bloecke.push(tabelle(buch, { titel: "Klärungsfälle", spalten: [["Datum", "_datum", "datum"], ["Status", "status"], ["Frage", "frage"], ["Antwort", "antwort"], ["Von", "antwortVon"], ["Entscheidung", "entscheidung"]], objekte: meineKl.map((k) => ({ ...k, _datum: dat(k, "ts", "createdAt", "frageTs") })) }));
     bloecke.push(postenTabelle(`Zusammenfassung ${B.titel}`, [
@@ -112,7 +112,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
       if (t.re) auff.push(auffaelligkeit({ regel: "Abgerechnet ohne Nachweis", objekt: `${B.titel} · ${tagLabel(t.datum)}`, tag: t.datum, seit: t.datum, text: "Rechnung erwartet oder gestellt, aber kein Leistungsnachweis." }));
       offen.push({ was: "Leistungsnachweis fehlt", objekt: `${B.titel} · ${tagLabel(t.datum)}`, seit: t.datum, wer: "LN-Management" });
     }
-    for (const a of meineAnfragen) if (/offen|angefordert/i.test(String(a.status))) { anfOffenB++; const seit = dat(a, "createdAt", "ts"); offen.push({ was: "Anforderung ohne Antwort", objekt: `${B.titel}${a.anr ? " · " + a.anr : ""}`, seit, wer: "LN-Management" }); if ((Array.isArray(a.mahnungen) ? a.mahnungen.length : Number(a.mahnungen) || 0) >= 2) auff.push(auffaelligkeit({ regel: "Anforderung mehrfach gemahnt", objekt: B.titel, tag: seit, seit, text: "Zwei oder mehr Mahnungen ohne Antwort." })); }
+    for (const a of meineAnfragen) if (anfOffen(a)) { anfOffenB++; const seit = dat(a, "createdAt", "ts"); offen.push({ was: "Anforderung ohne Antwort", objekt: `${B.titel}${a.anr ? " · " + a.anr : ""}`, seit, wer: "LN-Management" }); if ((Array.isArray(a.mahnungen) ? a.mahnungen.length : Number(a.mahnungen) || 0) >= 2) auff.push(auffaelligkeit({ regel: "Anforderung mehrfach gemahnt", objekt: B.titel, tag: seit, seit, text: "Zwei oder mehr Mahnungen ohne Antwort." })); }
     for (const k of meineKl) if (!/abgeschlossen|erledigt/i.test(String(k.status))) { klOffenB++; const seit = dat(k, "ts", "createdAt", "frageTs"); const t = tageZwischen(seit, stichtag); if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Klärungsfall offen", objekt: B.titel, tag: seit, seit, text: `Seit ${tagen(t)} offen (Schwelle ${problemTage}).` })); offen.push({ was: "Klärungsfall offen", objekt: B.titel, seit, wer: k.antwort ? "LN-Management" : "Einsatzleitung" }); }
   }
 
@@ -125,7 +125,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
     { label: "Leistungsnachweise fehlend", wert: lnFehlt },
     { label: "LN-Quote", wert: tageN ? Math.round(100 * lnDa / tageN) + " %" : "—" },
     { label: "Rechnungen erwartet", wert: reDa },
-    { label: "Anforderungen offen", wert: clean(fokus) ? anfOffenB : anfragen.filter((a) => /offen|angefordert/i.test(String(a.status))).length },
+    { label: "Anforderungen offen", wert: clean(fokus) ? anfOffenB : anfragen.filter(anfOffen).length },
     { label: "Klärungsfälle offen", wert: clean(fokus) ? klOffenB : klaerung.filter((k) => !/abgeschlossen|erledigt/i.test(String(k.status))).length },
   ];
   const fehlendAm = (tag) => [...jeBs.values()].flatMap((B) => B.tage).filter((t) => !t.storniert && !t.ln && t.datum <= tag).length;
