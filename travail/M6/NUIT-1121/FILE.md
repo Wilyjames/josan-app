@@ -84,6 +84,8 @@
 | 79 | css-d-assistent-fragen | m8/nuit-css-d-assistent-fragen-1121 @9415a4ae5f (arbre 0931aa0551f7, 263x) | styles/refonte/assistenz.js l.255 1+/1− ; sans clé | rouge 3 → vert 13/13 ; train N2 |
 | 80 | material-rueckgabe-glocke | m8/nuit-material-rueckgabe-glocke-1121 @a204143b01 (arbre 8f8230244, hbi6), EMPILÉ sur n°75 ; +1 commit de banc (témoin des cartes) à venir | material/repository.js 4+/4− ; clé material:rueckgabe_pruefung_glocke_1121 AUS (retire une cloche) | rouge 3 → vert 23/23 ; tête finale attendue ; N2 (tête de pile Material) |
 | 81 | material : charge du Mitarbeiter qui augmente sans cloche (Annahme korrigieren ; reliquat de Transfer) (hbi6 B) | à F3 APRÈS les lectures de l agent, empilé sur n°80 | clé material:charge_glocke_1121 AUS, cloche existante « Material übernommen », aucun texte neuf | priorité basse (0 cloche vivante en prod) |
+| 82 | team-pastille | m8/nuit-team-pastille-1121 @4d241224b2 (zjb0) | clé team:pastille_vollstaendig_1121 AUS | train N2 ; revue CTRL |
+| 83 | css-d-uk-csv | m8/nuit-css-d-uk-csv-1121 @f5162b1fba (zjb0) | CSS, sans clé | train N2 ou styles.js selon fichier |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
