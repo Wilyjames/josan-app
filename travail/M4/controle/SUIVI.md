@@ -4242,3 +4242,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:10Z · zf-mineurs (auditzf/zf-mineurs, bancs/zf-mineurs-raender) : verts sur v8e2 adf5 et sur 55bb, rouges sur e5ae → **n°148 a 6 bancs rouges au total**, envoyés à M8. v8e2 n%est pas touchée par ces rouges.
 
 - 17:14Z · **+5 P1 VERT** (0 × 42501, carte 1045 inchangée). **P2 FAIT (prod, 051500, 17:14:21-26Z)** : md5 → 97c731bf1a9d/238c09754877 = attendu ; registre relu ; carte inchangée. Le +5 de P2 est à 17:19:26Z, puis P3.
+
+- 17:19Z · n°138 banc r08 f83e91916d : CONFORME. Un seul parent aada, auteur M8, 0 trailer, 1 fichier (+9/−1). L%ancre suit zellEintrag et le banc est RENFORCÉ : la clé = jour + NOM, aucun index de position (pas de sKey, block ni bi), et un voisin de même maId n%hérite de rien. Morsure CTRL : 1/17 rouge sur aada, 17/17 sur f83e. Règle des appelants appliquée à n°138 : 324 fichiers (wochenStatus, wocheBestaetigen, torBestaetigt, weekEinsaetze, zellEintrag…), run en cours.
