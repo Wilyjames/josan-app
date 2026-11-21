@@ -23,7 +23,7 @@ import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff, useAufrechnungFreigeschaltet } from "../hooks.js";
 import TransaktionsChat from "./TransaktionsChat.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FUELREQ_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
-import AnfrageFrise from "./AnfrageFrise.jsx";   // 07.11 LAUF 4 MA : la frise de la maquette v22
+import AnfrageFrise from "./AnfrageFrise.jsx"; import { tankFehlerMeldung } from "../tankFehlerText.js";   // 07.11 LAUF 4 MA : la frise de la maquette v22 · NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : « 23,05 » restait 2305 dans un champ numérique */ 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
@@ -165,7 +165,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
         trajektReal: trajekt, kmStand, clientRequestId: ids[0] ? "beleg-" + ids[0] : null,   // 27.10.2026 (R3.2) : la clef de CET envoi (les ids des fichiers, gardés jusqu au succès) — un double clic ou un essai rejoué rend le Beleg déjà posé
       }, { geschrieben: fertig });
       fertig(r);
-    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err); else toast && toast(err.message, "err"); }
+    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err); else toast && toast(...tankFehlerMeldung(err)); }
     if (!quittiert) setBusy(false);
   };
 
@@ -352,7 +352,7 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
         ? `${tt("Beleg nachgereicht — danke!")} · ${tt("Konto")} ${korr > 0 ? "+" : ""}${euro(korr)}`
         : tt("Beleg nachgereicht — danke!"));
       zuruecksetzen();
-    } catch (err) { toast && toast(err.message, "err"); }
+    } catch (err) { toast && toast(...tankFehlerMeldung(err)); }
     setBusy(false);
   };
 

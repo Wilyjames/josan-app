@@ -15,7 +15,7 @@ import { prepFile, saveFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js";
 import { notfallEinreichen, notfallFehler, notfallMotivFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js";
+import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const CLIP = "M21 11.5 12.5 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2L9.9 17.4a1.8 1.8 0 0 1-2.6-2.6L15 7.2";
@@ -50,7 +50,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
       idsRef.current = null;
       onFertig && onFertig();
       onClose && onClose();
-    } catch (err) { toast && toast(tt(err.message), "err"); }
+    } catch (err) { toast && toast(...tankFehlerMeldung(err, { uebersetzt: true })); }
     setBusy(false);
   };
   return (
@@ -94,10 +94,10 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
 export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNachtraeglichRepository }) {
   const [busy, setBusy] = useState(false);
   const maId = me && me.id;
-  const tun = async (fn, ok) => {
+  const tun = async (fn, ok, verlust = false) => {
     if (busy) return; setBusy(true);
     try { await fn(); toast && toast(tt(ok)); onFertig && onFertig(); }
-    catch (err) { toast && toast(err.message, "err"); }
+    catch (err) { toast && toast(...tankFehlerMeldung(err, { gehaltenMoeglich: verlust })); }
     setBusy(false);
   };
   const korrigieren = async () => {
@@ -119,7 +119,7 @@ export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNacht
     const d = await frage({ titel: tt("Beleg verloren?"), text: tt("Der Kraftstoff-Manager entscheidet. Bis dahin bleibt der Beleg offen."),
       eingabe: { label: tt("Was ist passiert? (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
     if (!d || !d.ok) return;
-    await tun(() => repo.belegVerlustMelden({ anfrageId: a.id, maId, grund: d.text }), "Gemeldet — der Kraftstoff-Manager entscheidet");
+    await tun(() => repo.belegVerlustMelden({ anfrageId: a.id, maId, grund: d.text }), "Gemeldet — der Kraftstoff-Manager entscheidet", true);
   };
   const offen = offenFuerMa(a);
   const meldbar = belegVerlustMeldbar(a);
