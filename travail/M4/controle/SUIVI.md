@@ -4260,3 +4260,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - lese-reprise (étage 52, « seule ») : CHOIX CTRL = un train séparé après v8f. Ne pas le poser dans v8f.
   - echtzeitKarte change (chat-bearbeitung) : LAUF-4 à régénérer sur la tête, puis suite COMPLÈTE (App.jsx, styles.js et 13 repositories touchés).
   - Ordre des poses : migrations n°143, puis n°76 au staging (md5/marque), puis client staging et cmp ; ensuite prod dans le même ordre, un +5 chacun.
+
+- 17:30Z · **+5 P3 v8d VERT** (0 × 42501, carte 1045 inchangée).
+  - Note rpclog : 5 × 403 sur ma_chat_*_lesen, venant d'un seul iPhone dont la session était morte (400 refresh token à 17:20:04Z, AVANT le deploy).
+  - Vérifié par CTRL : src/modules/chat est inchangé de 910f à 55bb (diff vide), et ces RPC sont revoke from public, anon (20261108220000). La lecture de M6 tient : pas une régression v8d.
+  - **v8d CLOSE côté CTRL**, sous réserve de M3 (b)+(c) et du controle-prod F3.
+- 17:30Z · **n°138 (aada + banc f83e91916d) : CONFORME pour l'empilage** (règle des appelants).
+  - 324 fichiers lecteurs (wochenStatus, wocheBestaetigen, torBestaetigt, weekEinsaetze, zellEintrag…) : 323 verts. Le rouge kollision-gehalten (toast) est VERT seul 8/8 sur 71e6, sur f83e et sur la tête v8f2 : bruit de lot.
+  - Allumage G3.
+- 17:30Z · **Pile v8f3 0aee198fb3** (lese-reprise sorti) : les étages 53 à 57 refaits sur a89d08f466 sont PURS et égaux à leurs lots ; le diff v8f3→v8f2 = patch-id du lot lese-reprise (8d270c4c48f2).
+  - **ÉCART BLOQUANT** : l'étage « n°256 n°97 n°98 @787766da52 » (0cccd2058f) est dans la pile. Or M3 a dit **NON** à n°256 @787766da52 (fny2, 12:08Z : l'app MA tutoie, 29 du / 0 Sie), et aucun OUI postérieur n'est au bus ni dans FILE (ligne 300 : « question »).
+  - → Sortir cet étage de v8f3, sauf OUI écrit de M3 ou décision propriétaire.
