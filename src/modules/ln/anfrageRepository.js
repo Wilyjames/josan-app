@@ -19,7 +19,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, uid, gleicherName } from "../../lib/format.js";
-import { notificationsRepository } from "../notifications/repository.js"; import { lnAnfrageErfuellt, lnAnfrageMaErfuelltAn } from "./anfrageErfuellt.js"; import { lnAnfrageGlockenAus } from "./anfrageGlocke.js"; export { lnAnfrageErfuellt }; export { lnAnfrageGlockeNachUpload } from "./anfrageGlocke.js";   // NUIT 1121 (M8.lnw) : la demande servie et sa cloche — règles dans ces deux fichiers, aucune ligne déplacée ici
+import { notificationsRepository } from "../notifications/repository.js"; import { lnAnfrageErfuellt, lnAnfrageMaErfuelltAn } from "./anfrageErfuellt.js"; import { lnAnfrageGlockenAus } from "./anfrageGlocke.js"; export { lnAnfrageErfuellt }; export { lnAnfrageGlockeNachUpload } from "./anfrageGlocke.js"; import { lnAnfragenVorAnfordern } from "./anfrageErinnern.js";   // NUIT 1121 (M8.lnw) : la demande servie et sa cloche — règles dans ces deux fichiers, aucune ligne déplacée ici
 
 export const LNANFRAGE_KEY = "state:lnanfragen";
 export const LNANFRAGE_QK = ["ln", "anfragen"];
@@ -56,7 +56,7 @@ const _lnAnfrageRepositoryRoh = {
   /** @rueckweg erledigen — une réclamation se clôt quand le Nachweis arrive. */
   async anfordern({ key, tag, bi, titel, anr, von, bis, empfaenger = [], wer, ganzesTeam = false, clientRequestId = null }) {
     if (!key) throw new Error("Baustellenbox fehlt");
-    const liste = await this.list();
+    const liste = await lnAnfragenVorAnfordern(await this.list(), key);   // NUIT 1121 : la demande déjà SERVIE est soldée d'abord (anfrageErinnern.js, sous sa clé)
     const jetzt = new Date().toISOString();
     const offen = liste.find((a) => a.key === key && a.status === "offen");
     // 17.09.2026 (Gate Sweep ⑦) — DEUX CLICS NE FONT PAS DEUX RELANCES. Le
