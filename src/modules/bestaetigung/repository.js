@@ -39,7 +39,7 @@ import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from ".
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden } from "./gehalteneGlocke.js"; import { ohneNetzMerken, ohneNetzVorher, ohneNetzGehaltenMerken, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
-import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
+import { ficheSchluessel, ficheNameVon, ficheFelder } from "./zellnameFiche.js"; import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { nurAblehnungenBehalten } from "./zuruecknehmenRefus.js";   // n°181 (M8 nuit 21.11) : sous clé AUS, la reprise garde les refus
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
@@ -177,7 +177,7 @@ const kv = {
     // clef allemande que le banc A8 pèse.
     if (gFehler) throw new Error(tt(gFehler));
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
-    const k = wKeyFuerEintrag(conf2, tag, name, maId);   // A22
+    const fk = ficheSchluessel(tag, name, maId, await ficheNameVon(maId, { akteur: verlaufAkteur(), lesen: (x) => sGet(x, null) })); const k = fk || wKeyFuerEintrag(conf2, tag, name, maId);   // A22 · CONF2-2 (21.11) : cellule au maId, nom ≠ fiche → clé de la fiche (bestaetigung:zellname_fiche_1121, AUS)
     const alt = conf2[k] || { schichten: {} };
     const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
     const ts = (!stellvertretend && rejeuTs) || new Date().toISOString();   // CONF2-1 (b) : une réponse hors ligne rejouée par la porte garde SON heure (comme la file la renvoyait)
@@ -211,7 +211,7 @@ const kv = {
     const gedeckt = alt.gedeckt
       ? { ...alt.gedeckt, schluessel: [...new Set([...(alt.gedeckt.schluessel || []), schichtKey])] }
       : alt.gedeckt;
-    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ...nameFuerEintrag(k, tag, name), ts, schichten, gedeckt } });   // A22 : sous une cle par maId, l'entree porte le nom
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ...nameFuerEintrag(k, tag, name), ...(fk ? ficheFelder(maId, name) : {}), ts, schichten, gedeckt } });   // A22 : sous une cle par maId, l'entree porte le nom · CONF2-2 : sous la fiche, l'entrée dit sa cellule
     // 03.09.2026 · R09/A13 — L'AUTEUR RÉEL, ET LUI SEUL, DANS LA CASE « QUI ».
     // Ce que cela remplace : `akteur: name` — le nom du SALARIÉ, quel que soit
     // le chemin. Une inscription faite par l'Einsatzleitung en procuration se
@@ -243,7 +243,7 @@ const kv = {
   async wocheBestaetigen({ tag, name, faellige, alleSchichten,
     stellvertretend = false, erfasstVon = null, maId = null }) {
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
-    const k = wKeyFuerEintrag(conf2, tag, name, maId || maIdAusFaellige(faellige));   // A22
+    const fm = maId || maIdAusFaellige(faellige); const fk = ficheSchluessel(tag, name, fm, await ficheNameVon(fm, { akteur: verlaufAkteur(), lesen: (x) => sGet(x, null) })); const k = fk || wKeyFuerEintrag(conf2, tag, name, fm);   // A22 · CONF2-2 (21.11) : même clé de fiche que `antwort`
     const alt = conf2[k] || { schichten: {} };
     const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
     const ts = new Date().toISOString();
@@ -267,7 +267,7 @@ const kv = {
       ...Object.keys(schichten),
       ...(alleSchichten || []).map((s) => s.schichtKey),
     ])] };
-    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ...nameFuerEintrag(k, tag, name), ts, schichten, gedeckt } });   // A22 : sous une cle par maId, l'entree porte le nom
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ...nameFuerEintrag(k, tag, name), ...(fk ? ficheFelder(fm, name) : {}), ts, schichten, gedeckt } });   // A22 : sous une cle par maId, l'entree porte le nom · CONF2-2 : sous la fiche, l'entrée dit sa cellule
     if ((faellige || []).length)
       await spure({ aktion: "woche_bestaetigt",
         akteur: (stellvertretend && erfasstVon) ? erfasstVon : name,

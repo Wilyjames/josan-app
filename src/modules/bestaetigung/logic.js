@@ -22,7 +22,7 @@
 //  normalise avant de comparer — une virgule corrigée n'est pas un
 //  changement de Schicht, un changement de fonction en est un.
 // ============================================================
-import { dayDate } from "../../lib/dates.js";
+import { dayDate } from "../../lib/dates.js"; import { zellEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11)
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
@@ -258,7 +258,7 @@ export function wochenStatus(week, conf, conf2) {
     // `unbestaetigt` (porte de confirmation) : la Schicht ne compte pas ENCORE,
     // mais elle doit rester dans la liste — c'est ici qu'on la confirme.
     if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
-    const wk = conf2 && conf2[wKey(week.tag, e.name)];
+    const wk = conf2 && zellEintrag(conf2, week.tag, e.name, e.maId);   // CONF2-2 (21.11) : AUS = conf2[wKey(cellule)] ; AN : + l'entrée écrite sous la fiche pour cette cellule
     const proSchicht = (wk && wk.schichten) || {};
     // clé exacte (kv, avec pers) puis clé sans pers (backend tables, P3)
     const eintrag = proSchicht[sKey(e)] || proSchicht[`b${e.block}:t${e.tag}`] || null;
