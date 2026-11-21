@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 15:17 (Berlin). 402 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 15:18 (Berlin). 402 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -153,7 +153,7 @@ Mis à jour : 21/11 15:17 (Berlin). 402 sujets. Page : https://claude.ai/artifac
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans HN6+7 tête finale 3314e4cae4 (suite en cours) |
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 | 401 | [clé] G4a : fahrgemeinschaft:vorschlag_glocke_weg_1121 + material:charge_glocke_1121 (accord propriétaire 13:5xZ, GO CTRL ot6h) | — (prod read_from) | EN PROD 13:59:05Z, carte 1041 39aa201fdfd9 → 1043 7367131fb619 ; +5 VERT 14:04Z ; cmp CTRL IDENTIQUE (2af4) |
-| 402 | [clé] qm:erklaerung_glocke_faellt_1121 (accord propriétaire, GO CTRL je2u/2af4) | — (prod read_from) | EN PROD 14:09:07Z, carte 1043 → 1044 e98cf09d45f7 ; +5 VERT 14:14:12Z ; cmp CTRL demandé |
+| 402 | [clé] qm:erklaerung_glocke_faellt_1121 (accord propriétaire, GO CTRL je2u/2af4) | — (prod read_from) | EN PROD 14:09:07Z, carte 1043 → 1044 e98cf09d45f7 ; +5 VERT 14:14:12Z ; cmp CTRL IDENTIQUE (14:2xZ) |
 
 ## Décidé · lot à faire (20)
 
@@ -200,7 +200,7 @@ Mis à jour : 21/11 15:17 (Berlin). 402 sujets. Page : https://claude.ai/artifac
 | 143 | [lot] Kraftstoff-Chat : garde serveur de l auteur + droit du Mitarbeiter de marquer son message (migration) (j8hk, il6x) | — | RENDU F3 : m8/nuit-fuelreq-chats-garde-1121 @ee268c8a4c → revue CTRL, train ; RENDU ee268c8a4c, migration jamais posée ; 1 rouge ATTENDU = acte de registre c-eventlog ⑤ 114→115, au train |
 | 146 | [constat] chat : une correction de message (✎) laisse l ancien aperçu dans la cloche (45fi) | — | RENDU F3 : m8/nuit-chat-bearbeitung-glocke-1121 @3dee10fd4c → revue CTRL, train |
 | 147 | [constat] ancien MaChat (ma.team = alt) : lire le fil ne solde pas « Neue Mitteilung » (même trou que n°36) (gi8f) | — | RENDU F3 : m8/nuit-machat-glocke-gelesen-1121 @7ff1e1d2b8 → revue CTRL, train |
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | RENDU F3 : m8/nuit-sakra-maid-1121 @c7eae04209 (+ fusion CONF2-1(b)) → revue CTRL, train ; tête 32b666695b (banc t36 remédié, sur c7eae04209) : OUI M3 (3dmx) ; revue CTRL (diff hors t36 = c7eae04209) puis v8 ; EXCLU de v8b (conflit t36/e1-maplan-gleicher-text.test.js avec le delta n°97) → F3 refait sur le haut v8b |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | RENDU F3 : m8/nuit-sakra-maid-1121 @c7eae04209 (+ fusion CONF2-1(b)) → revue CTRL, train ; tête 32b666695b (banc t36 remédié, sur c7eae04209) : OUI M3 (3dmx) ; revue CTRL (diff hors t36 = c7eae04 ; DÉCIDÉ (reco CTRL 14:08Z) : v8c se pose SANS n°148 si la suite est verte ; n°148 au train suivant (touche App.jsx + MaPlan → nouvelle suite complète) |
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | RENDU F3 : m8/nuit-rueck-maid-1121 @67acb33b60 → revue CTRL, train |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | RENDU F3 : m8/nuit-tabbadges-maid-1121 @f2fa453f61 → revue CTRL, train |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | REJOUÉ F3 4kls : 2/12 → 12/12 ; relecture M3 ; revue CTRL ; étage de pile |
