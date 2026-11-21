@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 23:45 (Berlin). 440 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 23:50 (Berlin). 440 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -274,7 +274,7 @@ Mis à jour : 21/11 23:45 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 |---|---|---|---|
 | 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) v8g étage 2 : pile m6/pile-v8g-1121 @50f0e2833b (816b + n°439 8130fed9bf + n°148, patch-id 79e3870e1d36 = lot) ; e1 CTRL demandé |
 | 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @0ebe0671c9 | v8g étage 1 : OUI M3 (0yan/noms) + e1 CTRL CONFORME ; LAUF-4 en cours sur 50f0e2833b ; puis suite complète T1-T8 + piège |
-| 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | en fabrication 22:47Z ; pas une régression de v8f4 ; puis OUI M3, CTRL, étage de v8g |
+| 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) RENDU e8d19c155b (App.jsx 2+/2− : Deckung seulement si rund ; banc 5 ; 153 f 2037 ✓ ; build 0) ; empilé v8g étage 3 → pile 11ffc38d6a ; relecture M3 + e1 CTRL demandées ; LAUF-4 refait sur 11ff |
 
 ## Train des bancs (5)
 
