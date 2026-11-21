@@ -19,6 +19,12 @@ export const DESIGN_STAMM_5_TEXT = [
   // T44-I1 (16.11.2026, M6.DIAG) : fehler:klartext_breit enveloppe le motif d'échec de loadKonten ; l'enveloppe, et seulement elle, ramenée ici.
   { neu: 'setKontenFehler(klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden.")))', alt: 'setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."))', anzahl: 1 },
   { neu: 'const [maSuche,setMaSuche]=useState(startSuche||"");   /* F1 VT2609 #26 (stammdaten:start_suche) : l\'hôte ouvre les Stammdaten sur la personne du Zahlen-Cockpit ; sans elle, "" comme avant */ const', alt: 'const [maSuche,setMaSuche]=useState(""); const', anzahl: 1 },
+  // HOTFIX 21.11 (M8, m8/nuit-schreibrechte-karten-1121) : « Schreibrechte » était VIDE au téléphone — le tableau passe en
+  // cartes (ts-karten / tbl-karten, data-lbl) comme les trois tableaux a2-stamm ; ces trois endroits, et seulement eux, ramenés ici
+  // (la cellule du domaine reste à l'octet : banc agenten-bauB ⑥).
+  { neu: '{rechteOffen?<div className="table-scroll ts-karten"><table className="tbl tbl-karten tbl-schreibrechte">{/* HOTFIX 21.11 (M8) : vide au téléphone (min-width:max-content) → cartes sous 620 px */}', alt: '{rechteOffen?<div className="table-scroll"><table className="tbl">', anzahl: 1 },
+  { neu: '<td data-lbl={tt("Rollen")}><div style={{display:"flex",flexWrap:"wrap",gap:8}}>', alt: '<td><div style={{display:"flex",flexWrap:"wrap",gap:8}}>', anzahl: 1 },
+  { neu: '<td data-lbl="">{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>', alt: '<td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>', anzahl: 1 },
 ];
 
 /** E2 : le DOM. Les trois champs Kraftstoff, dans leur ordre d'écran ; `alt(wert)` = la balise d'avant pour la
