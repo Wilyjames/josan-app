@@ -24,6 +24,12 @@ const aufrufe = new Set();
 // claire sur le blanc (66 vues, constat 1uv2). Le temps de l'impression, le thème CLAIR est posé ; il est rendu après.
 // Sans clé : M3 l'a tranché (rjmp, 21.11) — seul le papier change.
 let themaVorDruck = null;
+/** Rend le thème d'avant l'impression, une fois. afterprint d'abord ; s'il ne vient pas (M3 rjmp), le premier focus
+ *  ou visibilitychange (page visible) qui suit. Sans impression en cours : ne touche à rien. */
+function themaZurueck() {
+  try { if (themaVorDruck) document.documentElement.dataset.theme = themaVorDruck; } catch { /* sans document */ }
+  themaVorDruck = null;
+}
 
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("beforeprint", () => {
@@ -32,7 +38,10 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
     const alle = [...aufrufe];
     try { flushSync(() => { for (const f of alle) f(); }); }
     catch { for (const f of alle) f(); }   // sans react-dom utilisable (banc) : comme avant
-  }); window.addEventListener("afterprint", () => { druckt = false; try { if (themaVorDruck) document.documentElement.dataset.theme = themaVorDruck; } catch { /* idem */ } themaVorDruck = null; });   // REV-COMPONENTS 2 : l'impression finie, les gabarits montés ENSUITE se fenêtrent de nouveau (sinon toute la session montait chaque ligne)
+  }); window.addEventListener("afterprint", () => { druckt = false; themaZurueck(); });   // REV-COMPONENTS 2 : l'impression finie, les gabarits montés ENSUITE se fenêtrent de nouveau (sinon toute la session montait chaque ligne)
+  window.addEventListener("focus", themaZurueck);
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function")
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "hidden") themaZurueck(); });
 }
 
 /** L'impression a-t-elle commencé ? Un gabarit monté ensuite se pose entier. */
