@@ -4332,3 +4332,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - L'app n'est pas touchée : zurueckziehen(id) garde sa signature, la ligne ajoutée est un rappel local. Mais tout geste LAUF-4 sur notificationsRepository.zurueckziehen sera FAUX ROUGE au LAUF-4 final.
   - **À REPRENDRE (M8) avant le LAUF-4 final de v8f4** : renommer la propriété dans n°188 E (par ex. `retirer:` côté rueckzugAbspielen, remplacements seuls) OU apprendre à namenAusDeklaration à ignorer les propriétés d'objet. Plus le banc banc-spielen vert. Le correctif doit être relu par CTRL.
   - **Écart CTRL :** ce rouge aurait dû sortir à l'empilage de n°188 E. Le banc lauf4 n'était pas parmi les voisins choisis. Règle : pour tout lot qui touche notifications/repository.js, lancer src/__tests__/lauf4/banc-spielen.test.js.
+
+- 18:05Z · **+5 n°237 VERT** (M6, 17:58:53Z ; 0 × 42501 ; carte inchangée). **n°238 GO confirmé, ordre : n°238 puis v8e2.**
+- 18:05Z · **v8e2 adf5082f8f : VERDICT POSE CONFORME.** Arbre 86baf3dcad59. 55bb ancêtre ; n°256 et lese-reprise non ancêtres ; aucune migration (diff supabase/ vide).
+  - Suite : T1, T4, T6, T7, T8 à 0 rouge. T2, T3 et T5 rouges par les gardes du lanceur ou la charge (verts seuls) ; piège 38/38, 0 sortie. Pas de paie.
+  - Conditions : staging, puis STOP pour mon cmp des assets contre builds/v8e2-adf5 (SqJnvQ8_, Dl4CqZmI, BZ6XEVhl), puis prod, un +5, M3 (b)+(c). Les clés n°70, n°148, n°241 restent AUS.
+- 18:05Z · **R9 n°184 : OUI au plan, option A** (préparation par l'app : vider l'Ist, puis ressaisir exactement l'heure du plan). Option B (UPDATE SQL) refusée. Mot de passe par l'outil r9 seul (option (a)). Carte staging relue en P0 et remise en P4. STOP sur toute cloche hors compte de test, sur un Ist différent du plan, sur un dialogue, ou sans renvoi en 2 min.
