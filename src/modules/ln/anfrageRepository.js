@@ -19,9 +19,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, uid, gleicherName } from "../../lib/format.js";
-import { notificationsRepository } from "../notifications/repository.js";
-import { lnAnfrageErfuellt } from "./anfrageErfuellt.js";
-export { lnAnfrageErfuellt };
+import { notificationsRepository } from "../notifications/repository.js"; import { lnAnfrageErfuellt } from "./anfrageErfuellt.js"; import { lnAnfrageGlockenAus } from "./anfrageGlocke.js"; export { lnAnfrageErfuellt }; export { lnAnfrageGlockeNachUpload } from "./anfrageGlocke.js";   // NUIT 1121 (M8.lnw) : la demande servie et sa cloche — règles dans ces deux fichiers, aucune ligne déplacée ici
 
 export const LNANFRAGE_KEY = "state:lnanfragen";
 export const LNANFRAGE_QK = ["ln", "anfragen"];
@@ -42,30 +40,6 @@ async function spure(e) {
     const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
     const lauf = logEreignis({ domaene: "ln", ...e }); await ohneWarten(lauf);
   } catch (err) { console.warn("[ln-anfrage] Verlauf", err); }
-}
-
-/**
- *  NUIT 1121 — LE MITARBEITER QUI A LIVRÉ ÉTEINT SA PROPRE CLOCHE. Après un dépôt
- *  réussi, sa copie de « Leistungsnachweis angefordert … bitte hochladen » de CETTE
- *  box tombe (§11.1 : résolu, pas seulement lu). Il ne retire que la sienne — c'est
- *  aussi ce que le serveur lui permet (`glocke_zurueckziehen` : sa propre copie).
- *  `key` = la clé du Nachweis (`<semaine>|<bloc>|<jour>`). Best-effort, ne jette jamais.
- */
-export async function lnAnfrageGlockeNachUpload({ key, maId, name } = {}) {
-  try {
-    const teile = String(key || "").split("|");
-    if (teile.length < 3) return 0;
-    const box = teile.slice(0, -1).join("|");
-    const ids = [];
-    for (const a of (await sGet(LNANFRAGE_KEY, [])) || []) {
-      if (!a || a.key !== box || a.status !== "offen") continue;
-      for (const e of a.empfaenger || [])
-        if (e && e.id && ((maId && e.id === maId) || (e.name && gleicherName(e.name, name)))) ids.push("ln-anfrage:" + a.id + ":" + e.id);
-    }
-    if (!ids.length) return 0;
-    const r = await notificationsRepository.zurueckziehenAlle(ids);
-    return (r && Number(r.entfernt)) || 0;
-  } catch (e) { console.warn("[ln-anfrage] Glocke nach Upload", e); return 0; }
 }
 
 const invalidate = () => {
@@ -152,21 +126,14 @@ const _lnAnfrageRepositoryRoh = {
     const liste = await this.list();
     const jetzt = new Date().toISOString();
     let geaendert = false;
-    const glocken = [];
     const neu = liste.map((a) => {
       if (a.key !== key || a.status !== "offen") return a;
       geaendert = true;
-      for (const e of a.empfaenger || []) if (e && e.id) glocken.push("ln-anfrage:" + a.id + ":" + e.id);
       return { ...a, status: "erledigt", erledigtAm: jetzt, erledigtGrund: grund };
     });
     if (!geaendert) return { geaendert: 0 };
-    await sSet(LNANFRAGE_KEY, neu);
+    await sSet(LNANFRAGE_KEY, neu); lnAnfrageGlockenAus(liste, key);   // NUIT 1121 : close — la cloche de chaque destinataire tombe (tâche de fond)
     invalidate();
-    // NUIT 1121 — §11.1 : la cloche disparaît quand le problème est RÉSOLU, et
-    // l'émetteur la retire par l'id déterministe qu'il avait posé. Best-effort, et EN TÂCHE DE
-    // FOND : la clôture n'attend pas le retrait (hors ligne, le geste rend la main sans délai réseau).
-    if (glocken.length) Promise.resolve().then(() => notificationsRepository.zurueckziehenAlle(glocken))
-      .catch((e) => console.warn("[ln-anfrage] Glocke zurückziehen", e));
     await spure({
       aktion: "ln_anfrage_erledigt", ref: key,
       vorher: "offen", nachher: "erledigt", grund: clean(grund) || null,
@@ -177,11 +144,8 @@ const _lnAnfrageRepositoryRoh = {
 
   /** Réclamations ouvertes qui concernent CE Mitarbeiter (côté Anträge). */
   async fuerMitarbeiter(maId, name) {
-    const liste = await this.list();
-    // NUIT 1121 : sans lecture de state:ln (hors ligne, refus), rien n'est caché — la carte reste.
-    // `state:ln` = LN_KEY (ln/repository.js) : le KV est TOUJOURS écrit au dépôt, quel que soit le backend de lecture.
-    let ln = null; try { ln = await sGet("state:ln", {}); } catch { ln = null; }
-    return liste.filter((a) => a.status === "offen" && !lnAnfrageErfuellt(a, ln)
+    const liste = await this.list(); let ln = null; try { ln = await sGet("state:ln", {}); } catch { ln = null; }   // NUIT 1121 : state:ln (= LN_KEY, toujours écrit au dépôt) ; sans lecture, rien n'est caché
+    return liste.filter((a) => a.status === "offen" && !lnAnfrageErfuellt(a, ln)   // NUIT 1121 : il a livré APRÈS la demande — sa carte n'est plus « offen » (anfrageErfuellt.js)
       // n°321 : une réclamation qu'on ne rattache pas est une réclamation que
       // son destinataire ne voit jamais.
       && (a.empfaenger || []).some((e) => (e.id && e.id === maId) || (e.name && gleicherName(e.name, name))));

@@ -30,10 +30,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
   const anfragen = (welt.anfragen || []).filter(Boolean);
   const klaerung = (welt.klaerung || []).filter(Boolean);
   const zuordnung = welt.rechnungZuordnung || {};
-  // NUIT 1121 (M8.lnw) : une demande « offen » au magasin dont le Nachweis est arrivé APRÈS elle a reçu sa réponse
-  // (le dépôt du Mitarbeiter ne referme pas le magasin) — elle n'est ni comptée ouverte ni dite « ohne Antwort ».
-  const anfOffen = (a) => /offen|angefordert/i.test(String(a.status)) && !lnAnfrageErfuellt(a, lnState);
-  const lnTage = schwelle(schwellen.lnTage, 7);
+  const lnTage = schwelle(schwellen.lnTage, 7); const anfOffen = (a) => /offen|angefordert/i.test(String(a.status)) && !lnAnfrageErfuellt(a, lnState);   // NUIT 1121 (M8.lnw) : « offen » au magasin mais Nachweis arrivé APRÈS la demande = elle a sa réponse (le dépôt du Mitarbeiter ne referme pas le magasin)
   const problemTage = schwelle(schwellen.problemTage, 7);
 
   // ---- par chantier : les jours de la période, LN et RE ----
