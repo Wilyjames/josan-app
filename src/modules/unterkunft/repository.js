@@ -33,7 +33,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
-import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt, bettGlockeTraeger } from "./bettGlocke.js";
 import { schalterAn } from "../../data/backendFlag.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
@@ -551,7 +551,7 @@ const _roh = {
         grund: "Warnung, keine Sperre — Regel 15: melden statt blockieren",
         details: { bett: clean(nb.bett), haus: u.name, wer: nb.name || nb.maId,
           von: nb.von, bis: nb.bis || "offen", konflikte } });
-      await melde({ id: `uk-bett-doppelt:${id}:${nb.id}`, an: "dispo:unterkunft",
+      await melde({ id: `uk-bett-doppelt:${id}:${bettGlockeTraeger(neu, nb, konflikte)}`, an: "dispo:unterkunft",
         typ: "unterkunft_bett_doppelt", prioritaet: "wichtig",
         titel: `Bett doppelt belegt: ${u.name}`,
         text: `${warnung} — ${nb.name || nb.maId || "—"} bleibt eingetragen (Regel 15: melden, nicht sperren).`,
