@@ -14,7 +14,7 @@ import { ANTRAG_LABEL, antragWerte, antragMitDatei, zurueckMelden } from "./ma-c
 import "./ma-c2-host.css";
 import { schalterAn } from "../../data/backendFlag.js";
 import { antragVorlageNehmen, p57aAn } from "../../ma/profilHilfen.js";   // T44.9 P57 A ⑥ : le sonstiger Antrag s'ouvre rempli de son sujet (cle ma:profil_p57a, AUS)
-import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js";
+import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js"; import { krankDetail } from "./krankDatumDe.js";
 import { arbeitsunfallRepository } from "../arbeitsunfall/repository.js";
 import KrankUnfallFeld, { KRANK_UNFALL_WAEHLEN } from "../arbeitsunfall/components/KrankUnfallFeld.jsx";   // T01 (12.11) : la case « Arbeitsunfall », derrière read_from["ma:arbeitsunfall"]
 
@@ -75,7 +75,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
       art: undefined,
       betrag: betrag ? +betrag : undefined, fileAtt,
       grund: typ === "sonstige" ? (String(detail || "").trim() || undefined) : undefined,
-      detail: typ === "krank" ? `Krank ${von}${bis && bis !== von ? " – " + bis : ""}${detail ? " · " + detail : ""}`
+      detail: typ === "krank" ? krankDetail(von, bis, detail)   // n°156b : dates DE sous la clé einreichen:krank_datum_de_1121 (AUS = la forme ISO d'hier)
         : detail || ANTRAG_LABEL[typ],
     });
     // T01 : la Krankmeldung partie, la case la lie à SA déclaration (best-effort : la Krankmeldung ne tombe jamais pour le lien).

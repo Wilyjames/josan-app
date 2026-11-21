@@ -13,7 +13,7 @@ import { dateLabel } from "../lib/dates.js";
 import { weekEinsaetze } from "../lib/woche.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
-import { lesbar } from "../lib/farbeLesbar.js"; import { schalterAn } from "../data/backendFlag.js"; import { dialogA11y } from "../lib/dialogFokus.js";
+import { lesbar } from "../lib/farbeLesbar.js"; import { schalterAn } from "../data/backendFlag.js"; import { dialogA11y } from "../lib/dialogFokus.js"; import { detailMitDeDatum } from "../modules/ma-einreichen/krankDatumDe.js";
 
 const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag", sonst: "Sonstiger Antrag" };   // REV-COMPONENTS 10 (H2) + 17 (P010-5) : les mots du Mitarbeiter (chat/gesendetAnsicht.js#TITEL, « Urlaubsantrag »), pas les codes bruts
 
@@ -83,7 +83,7 @@ export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], ma
       if (!meinAntrag(a, name, meId, antraegePerId)) continue;   // SICHT-03 : sans meId ou sous AUS ma:antraege_per_id, le nom comme avant
       const typText = ANTRAG_TYP_TEXT[a.typ] ? tt(ANTRAG_TYP_TEXT[a.typ]) : a.typ, statusText = a.status ? statusWort(a.status) : a.status; const hay = norm([a.typ, typText, a.detail, a.grund, a.status, statusText].filter(Boolean).join(" "));
       if (hay.includes(query))
-        add(tt("Antrag"), "📩", typText || tt("Antrag"), [statusText, a.detail || a.grund].filter(Boolean).join(" · "), "antr", null);
+        add(tt("Antrag"), "📩", typText || tt("Antrag"), [statusText, detailMitDeDatum(a.detail) || a.grund].filter(Boolean).join(" · "), "antr", null);   // n°156b : la date d'une ancienne Krankmeldung se montre en DE (clé AUS)
     }
     return out.slice(0, 40);
 }
