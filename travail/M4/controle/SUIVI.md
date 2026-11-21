@@ -4182,3 +4182,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Carte G3-QG** (base prod 1044 e98cf09d45f7 + zeitbefund:qualifiziert_glocke_1121=an) : **1045 f8f6546dc566**.
   - Avant l'UPDATE : OUI M3 sur la carte (donné d'avance pour cette cloche), base relue = 1044 e98cf09d45f7, une clé à la fois, pas pendant une pose ; puis le +5.
   - Retour arrière : value - 'zeitbefund:qualifiziert_glocke_1121'.
+
+- 16:37Z · **Migrations de la pose v8d, relues (git show 55bb) :**
+  - **20261121000100 (n°5, T02 FG-Fahrer)** : par rapport à 20261113432330, +1 ligne « or g->'fahrer'->>'maId' = any(ids) » dans melden et dans genutzt ; rien d'autre (signatures, droits, search_path, trigger non rejoué).
+    - Pas sous clé : c'est un élargissement minimal, le conducteur d'une FG confirmée comptant comme ayant utilisé le véhicule.
+    - Les interrupteurs schaden_jedes_fahrzeug et nur_eigenes_fahrzeug sont « an » en prod : le changement agit dès P1. L'accord direct du propriétaire est demandé par M6.
+  - **20261121051500 (n°178)** : garde md5 (melden da3180238c5a/97c731bf1a9d, genutzt a5d4df64e3d5/238c09754877), sinon rien n'est écrit. Sous fuhrpark:schaden_handfahrt_zaehlt_1121 ; clé absente → la règle de 000100.
+  - **Ordre accordé** : S1 000100 → S2 051500 → S3 deploy staging → P1 → P2 → P3, un geste à la fois, avec un +5.
+  - Contrôle md5 avant et après chaque migration. Valeurs attendues : 1res valeurs de la garde après 000100, 2es après 051500. Sinon STOP et retour par 432330.
+  - Registre après l'exécution vérifiée.
+  - Build attendu : DPFJorSc.
+  - Le GO S1 suit T7 et le piège verts.
