@@ -24,7 +24,7 @@ import { weekEinsaetze, buildAbsences, isAbsent } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName, splitUhrzeit } from "../../lib/format.js";
-import { istStorniert } from "../../lib/istStorniert.js"; import { lnDigitalHinweisAn } from "../../lib/dokument/lnL1Schalter.js"; import { sakraMaIdAktiv, meineZelleImTeam, lnZustaendigPerson } from "../../lib/sakraMaId.js";   /* P75 · QCM D6 */   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
+import { istStorniert } from "../../lib/istStorniert.js"; import { lnDigitalHinweisAn } from "../../lib/dokument/lnL1Schalter.js"; import { meineZelleImTeam, lnZustaendigPerson } from "../../lib/sakraMaIdRein.js";   /* P75 · QCM D6 */   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
@@ -353,7 +353,7 @@ export function istLnPflichtig(data, name, { jetzt = new Date() } = {}) {
  *  et dans la fenêtre de temps (lnGrund). `mitGrund: true` garde AUSSI les
  *  refusées, chacune avec son `grund` (sauf Storniert) — pour la liste
  *  « nicht möglich » et pour une pièce déjà déposée. Trié par date. */
-export function sakraSchichten(data, name, { jetzt = new Date(), mitGrund = false, maId = "" } = {}) {   // n°148 : maId (sous la clé)
+export function sakraSchichten(data, name, { jetzt = new Date(), mitGrund = false, maId = "" } = {}) {   // n°148 : maId — non vide seulement clé « an » (l'appelant, ln/hooks.js, en décide)
   const out = [];
   (data && data.weeks || []).forEach((week, wi) => {
     const eins = weekEinsaetze(week);
@@ -367,8 +367,8 @@ export function sakraSchichten(data, name, { jetzt = new Date(), mitGrund = fals
       // Wortlaut 24.07 : les Sakras (TOUS) sinon TOUTE l'équipe — avant, seul
       // le PREMIER Sakra était retenu et une équipe sans Sakra était ignorée
       // (le LN n'apparaissait alors chez personne).
-      if (!(sakraMaIdAktiv(maId) ? lnZustaendigPerson(team, name, maId, sakrasDesTeams) : istLnZustaendig(team, name))) continue;   // n°148 : AUS = au nom
-      const sak = sakraMaIdAktiv(maId) ? meineZelleImTeam(team, name, maId) : team.find((e) => gleicherName(e.name, name));   // n°320 ; n°148 : maId sous la clé
+      if (!(clean(maId) ? lnZustaendigPerson(team, name, maId, sakrasDesTeams) : istLnZustaendig(team, name))) continue;   // n°148 : AUS = au nom
+      const sak = clean(maId) ? meineZelleImTeam(team, name, maId) : team.find((e) => gleicherName(e.name, name));   // n°320 ; n°148 : maId sous la clé
       if (!sak) continue;
       const grund = lnGrund(sak, { datum: dayDate(week.monday, sak.tag), jetzt });
       if (grund && (!mitGrund || grund === "storniert")) continue;

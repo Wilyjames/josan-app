@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react"; import { lnPapierM
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
 import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf, lnFotosAlsPdf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
-import { uid, clean, euro } from "../../lib/format.js";
+import { uid, clean, euro } from "../../lib/format.js"; import { sakraMaIdAktiv } from "../../lib/sakraMaId.js";   /* n°148 : la clé se lit ici, ln/logic.js reste pur */
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
@@ -52,7 +52,7 @@ export function useMaLnOffen({ data, name, antraege = null, maId = "" } = {}) { 
     queryFn: () => lnRepository.list(),
   });
   return useMemo(() => (data && Array.isArray(data.weeks)
-    ? lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege, maId }) : null), [data, name, antraege, q.data, maId]);
+    ? lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege, maId: sakraMaIdAktiv(maId) ? maId : "" }) : null), [data, name, antraege, q.data, maId]);
 }
 
 export function useSakraLn(data, name, { onSync, antraege = null } = {}) {

@@ -12,8 +12,8 @@ export const N148_MAPLAN_TEXT = [
     alt: "if(!sak||!gleicherName(sak.name,name))continue;", anzahl: 1 },
   { neu: "{sak&&(sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id)",
     alt: "{sak&&(gleicherName(sak.name,name)", anzahl: 1 },
-  { neu: "{isToday&&sak&&sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id)&&!abwT",
-    alt: "{isToday&&sak&&gleicherName(sak.name,name)&&!abwT", anzahl: 1 },
+  { neu: " if(!sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id))return null;",
+    alt: "", anzahl: 1 },   // complément (le05) : le texte d'avant reste en tête de ligne (bancs aud-d07 / g2-app-quelle), le juge maId dans le corps
   { neu: "x.tag===d&&!istIchZelle(x,name,me&&me.id));",
     alt: "x.tag===d&&!gleicherName(x.name,name));", anzahl: 1 },
   { neu: "const darfLn=!sak||sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id);",

@@ -19,7 +19,7 @@ import process from "node:process";
 import { lnOffenFuerMa } from "../../modules/ln/logic.js";
 import { lnZiel } from "../../modules/ma/lnZiel.js";
 import { sakraOf, weekEinsaetze } from "../../lib/woche.js";
-import { _readFromFuerBank } from "../../data/backendFlag.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js"; import { sakraMaIdAktiv } from "../../lib/sakraMaId.js";
 
 const KLE = "ma:sakra_maid_1121";
 const NAME = "Max Probe";
@@ -38,7 +38,9 @@ function welt() {
       kasten("Baustelle Süd", 1, [{ gemeldet: NAME, maId: "m2", funktion: "150 SA" }, { gemeldet: NAME, maId: "m1", funktion: "100 SI" }])] }],
     stammdaten: { mitarbeiter: [{ id: "m1", name: NAME }, { id: "m2", name: NAME }] } };
 }
-const offen = (maId) => lnOffenFuerMa({ data: welt(), name: NAME, maId, heute: HEUTE }).map((f) => f.baustelle).sort();
+// Complément (bus pvbk / le05) : ln/logic.js est PUR (graphe T40) — la clé se lit dans ln/hooks.js `useMaLnOffen`, qui ne passe
+// le maId que clé « an ». `offen` rejoue exactement cette décision (le banc ci-dessous vérifie que hooks.js la porte).
+const offen = (maId) => lnOffenFuerMa({ data: welt(), name: NAME, maId: sakraMaIdAktiv(maId) ? maId : "", heute: HEUTE }).map((f) => f.baustelle).sort();
 
 afterEach(() => _readFromFuerBank(null));
 
@@ -80,7 +82,10 @@ describe("NUIT 21.11 · n°148 — deux homonymes = deux personnes (clé an)", (
     expect((ma.match(/sakraBinIch\(sak,/g) || []).length).toBe(4);
     expect((pl.match(/sakraBinIch\(sak,/g) || []).length).toBe(3);   // lnZeile, « Sakra: <Name> », binSakra
     expect((ma.match(/istIchZelle\(x,/g) || []).length).toBe(1); expect((pl.match(/istIchZelle\(x,/g) || []).length).toBe(1);   // l'équipe du Sakra (Anwesenheit)
-    expect(ma).not.toMatch(/gleicherName\(sak\.name,\s*name\)/);
+    // Complément (le05) : la tête de la ligne « gestes du jour » garde son texte d'avant (bancs aud-d07-g2-003 et g2-app-quelle) ;
+    // le juge maId est dans le corps, en premier. Une seule occurrence, et c'est celle-là.
+    expect((ma.match(/gleicherName\(sak\.name,\s*name\)/g) || []).length).toBe(1);
+    expect(ma).toContain('{isToday&&sak&&gleicherName(sak.name,name)&&!abwT&&bst.st!=="abgelehnt"&&(()=>{ if(!sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id))return null;');
     expect(pl).not.toMatch(/gleicherName\(sak\.name,\s*name\)/);
     // MaGrosseWarnung reçoit `me` en prop ; MA déclare `me` plus bas (l.19580) : il lit l'identité de ses props (jamais sous vue empruntée).
     expect((app.match(/useMaLnOffen\(\{data,name,antraege,maId:me&&me\.id\}\)/g) || []).length).toBe(1);
@@ -104,5 +109,24 @@ describe("NUIT 21.11 · n°148 — clé AUS : le nom, comme aujourd'hui (témoin
     expect(src).toMatch(/try \{ return schalterAn\(SAKRA_MAID\) === true; \} catch \{ return false; \}/);
     expect(src).toContain(`"${KLE}"`);
     expect(lies("docs/schalter/ma-sakra-maid-1121.md")).toContain(KLE);
+  });
+});
+
+describe("NUIT 21.11 · n°148 complément — ln/logic.js reste pur ; la clé se lit dans ln/hooks.js", () => {
+  it("ln/logic.js n'importe ni sakraMaId.js ni backendFlag ; il lit sakraMaIdRein.js (qui n'importe que format.js)", () => {
+    const lg = lies("src/modules/ln/logic.js"), rein = lies("src/lib/sakraMaIdRein.js");
+    expect(lg).not.toMatch(/lib\/sakraMaId\.js/);
+    expect(lg).toContain('import { meineZelleImTeam, lnZustaendigPerson } from "../../lib/sakraMaIdRein.js";');
+    expect([...rein.matchAll(/from "([^"]+)"/g)].map((m) => m[1])).toEqual(["./format.js"]);
+  });
+  it("useMaLnOffen ne passe le maId que clé « an » (sakraMaIdAktiv)", () => {
+    expect(lies("src/modules/ln/hooks.js")).toContain('lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege, maId: sakraMaIdAktiv(maId) ? maId : "" })');
+  });
+  it("istMeineZelle (pur) = istMeineSchicht (Plan) sur les mêmes cas", async () => {
+    const { istMeineZelle } = await import("../../lib/sakraMaIdRein.js");
+    const { istMeineSchicht } = await import("../../modules/einsatzsteuerung/meineSchicht.js");
+    const faelle = [[{ name: NAME, maId: "m1" }, "m1"], [{ name: NAME, maId: "m2" }, "m1"], [{ name: NAME }, "m1"], [{ name: "Anders" }, "m1"],
+      [{ name: NAME, maId: "m1" }, ""], [{ name: "Anders", maId: "m1" }, "m1"], [null, "m1"]];
+    for (const [e, id] of faelle) expect(istMeineZelle(e, id, NAME)).toBe(istMeineSchicht(e, { id }, NAME));
   });
 });

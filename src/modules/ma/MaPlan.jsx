@@ -536,7 +536,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
                   panneau de contrôle de l'Einsatzleitung. */}
               {/* n°322 : la ligne SUIVANTE posait déjà la question par
                   `gleicherName`. Celle-ci, sur la même paire, à l'octet. */}
-              {isToday&&sak&&sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id)&&!abwT&&bst.st!=="abgelehnt"&&(()=>{
+              {isToday&&sak&&gleicherName(sak.name,name)&&!abwT&&bst.st!=="abgelehnt"&&(()=>{ if(!sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id))return null;
                 const team=all.filter(x=>x.block===e.block&&x.tag===d&&!istIchZelle(x,name,me&&me.id));
                 if(!team.length)return null;
                 return(<div data-anker="mitarbeiter-sakra-team" className="mc-team-meldung no-print">

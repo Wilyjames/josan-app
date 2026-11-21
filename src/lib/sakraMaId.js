@@ -30,15 +30,7 @@ export function sakraBinIch(sak, { eins = [], block, tag } = {}, name, maId) {
   return !!erster && istMeineSchicht(erster, { id: clean(maId) }, name);
 }
 
-/** Ma case dans l'équipe d'un Kasten (`sakraSchichten`), par la règle du Plan. */
-export const meineZelleImTeam = (team, name, maId) => (team || []).find((e) => istMeineSchicht(e, { id: clean(maId) }, name));
-/** `istLnZustaendig` jugé au maId : un ou plusieurs Sakras → eux seuls ; aucun → toute l'équipe. */
-export function lnZustaendigPerson(team, name, maId, sakrasDesTeams) {
-  if (!team || !name) return false;
-  const sakras = sakrasDesTeams(team);
-  const ich = (e) => istMeineSchicht(e, { id: clean(maId) }, name);
-  return sakras.length ? sakras.some(ich) : team.some(ich);
-}
+export { meineZelleImTeam, lnZustaendigPerson } from "./sakraMaIdRein.js";   // complément n°148 : la version pure, lue par ln/logic.js
 
 /** « Cette case est-elle la mienne ? » pour l'équipe du Sakra (Anwesenheit). AUS ou sans maId :
  *  `gleicherName(x.name, name)`, comme aujourd'hui (un homonyme collègue disparaissait de la liste). */
