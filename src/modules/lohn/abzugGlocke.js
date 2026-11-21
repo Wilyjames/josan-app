@@ -11,7 +11,7 @@
 //  Clé : lohn:fuhrpark_abzug_glocke_1121 — AUS par défaut, lue === true
 //  (docs/schalter/lohn-fuhrpark-abzug-glocke-1121.md). AUS = l'app d'hier.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { tt } from "../../i18n.js";
 
 export const ABZUG_GLOCKE = "lohn:fuhrpark_abzug_glocke_1121";
 export function abzugGlockeAn() { try { return schalterAn(ABZUG_GLOCKE) === true; } catch { return false; } }
@@ -23,4 +23,4 @@ export function mitGlocke(d, oks) { return abzugGlockeAn() ? { ...d, glocke: glo
 /** Les details du logEreignis : même règle. */
 export function glockeDetails(details, oks) { return abzugGlockeAn() ? { ...details, glocke: glockeVon(oks) } : details; }
 /** Le suffixe du message à l'écran : vide sauf clé AN ET cloche perdue. */
-export function glockeHinweis(r) { return abzugGlockeAn() && r && r.glocke === "verloren" ? " · Benachrichtigung nicht zugestellt — bitte selbst Bescheid geben" : ""; }
+export function glockeHinweis(r) { return abzugGlockeAn() && r && r.glocke === "verloren" ? " · " + tt("Benachrichtigung nicht zugestellt — bitte selbst Bescheid geben") : ""; }
