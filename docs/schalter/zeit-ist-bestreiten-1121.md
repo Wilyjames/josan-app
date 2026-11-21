@@ -1,7 +1,7 @@
 # zeit:ist_bestreiten_1121
 
-- **Clé** : `app_config.read_from["zeit:ist_bestreiten_1121"]` — allumée : `"an"` (`schalterAn(K) === true` dans un try/catch : `istBestreitenAn`, et `luAn` dans App.jsx). Absente, `""`, `"aus"`, `"ein"`, `true`, `"AN"` : AUS.
-- **Lecteurs** : `src/modules/zeitMeldung/logic.js` (`istBestreitenAn`, `fremdFuerZeile`), appelé par `maDesign2/stunden/Stunden.jsx` ; `src/legacy/App.jsx` (`submit`, bloc des cloches : `glockeAuch`).
+- **Clé** : `app_config.read_from["zeit:ist_bestreiten_1121"]` — allumée : `"an"` (`schalterAn(K) === true` dans un try/catch : `istBestreitenAn` dans zeitMeldung/logic.js, `antragGlockeAuch` dans antraege/logic.js). Absente, `""`, `"aus"`, `"ein"`, `true`, `"AN"` : AUS.
+- **Lecteurs** : `src/modules/zeitMeldung/logic.js` (`istBestreitenAn`, `fremdFuerZeile`), appelé par `maDesign2/stunden/Stunden.jsx` ; `src/modules/antraege/logic.js` (`antragGlockeAuch`), appelé par `src/legacy/App.jsx` (`submit`, bloc des cloches : `glockeAuch`).
 - **État à la livraison** : AUS (clé neuve, nuit du 21.11.2026, lot `m8/nuit-r10-t05-nachmeldung-1121`, R10 = réécriture du n°6 `m1/ba-13-t05-1112@edf999fc08`, OUI M3 de réécriture ji33). Aucune migration.
 - **Suppose** : `zeit:nachmeldung_reklamation` = `"an"` (T05 : sans elle, ni « Reklamieren » ni la feuille n'existent).
 
