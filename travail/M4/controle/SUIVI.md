@@ -3943,3 +3943,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - Banc : 1/9 rouge sur 0e7c32143c → vert. 480 fichiers durchfuehrung/unterkunft/glocke + gate-sweep : 3777/3777.
   - **uk212 0a90887a8e** (sur n°212 c4b129b563, déjà en prod) : relu. Même mécanisme, branché sur la file unique de glockenReihe.js. Banc : 2/10 rouges sur c35a00be41 → vert. Le run vert large tourne encore.
   - **803f8c3c3f** (unterkunft sur 726322) : REMPLACÉ par 0a90887a8e, à NE PAS empiler. Il porte sa propre mémoire (modules/unterkunft/glockenUnterwegs.js) sur une base qui n'a pas la file unique de n°212. Empiler les deux doublerait le mécanisme dans les mêmes fichiers (repository.js, bettGlocke.js, aufenthaltEntfernen.js).
+
+- 14:01Z · **uk212 0a90887a8e : CONFORME.** 481 fichiers unterkunft/glocke/retrait + gate-sweep : 3800/3800. La suite n°15 est close : DF64 et uk212 CONFORMES, 803f REMPLACÉ.
+- 14:01Z · **Clés G4 : selon M6 (14:00Z), le propriétaire a dit « oui » à 13:5xZ** pour les 8 réglages G4. Cet accord n'est PAS encore écrit dans DECISIONS-PROPRIETAIRE ; je l'ai demandé à M6.
+  - G4a est posé en prod à 13:59:05Z (1041 → 1043, d'après M6).
+  - Le [condition] n°205 a été relu après coup (FILE l.249) : il était REMPLI, puisque 1dfa15db15 est dans 910f et que `rollen` est requis dans glocken.js. Le GO G4a de 10:38Z tenait.
+  - Le cmp de G4a attend la carte prod TSV de M6.
+  - qm : GO maintenu, sous ces conditions : +5 G4a vert, cmp G4a IDENTIQUE, base 1043 7367131fb619, résultat 1044 e98cf09d45f7, retour par value - qm.
+  - G4b/G4c : protocole R9 envoyé à M6 (staging, une clé à la fois, avec contre-cas et témoin AUS, données de test nettoyées par l'app).
