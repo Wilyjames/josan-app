@@ -1563,3 +1563,7 @@ La Sperre (sperre_1119) a été retirée en prod à 16:14Z par un administrateur
   - 11 → A (par délégation) : chaque clé (T45.5, « ersetzt », Zurücknehmen) s'allume seulement après ses étapes (staging, R9, carte CTRL).
   - 13 → A : fait, M3 est revenu (04:44Z).
   - 14 → A : CONF2-1 s'allume après le OUI M3 et ses conditions (cupy).
+
+## 21.11 06:25:32Z — QCM propriétaire (via M6)
+- n°214 « ersetzt » sans date : **A1** — afficher « ersetzt » sans date quand la date manque ; rien d'inventé.
+- n°190 « Beleg verloren » sur une demande Kraftstoff close : réponse du propriétaire, mot pour mot : « Si iö signale que le beleg est verloren il doit savoir que ca serait deduit de son salaire..c est la regle ». Règle : quand le Mitarbeiter signale un Beleg perdu, il doit être prévenu que le montant sera déduit de son salaire (même si la demande est close).
