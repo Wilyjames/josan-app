@@ -1,4 +1,4 @@
-# CIRCUITS — M8.css-mobile (périmètre : mise en page 390 px, clair + sombre) — tenu par la relève 2
+# CIRCUITS — M8.css-mobile (périmètre : mise en page 390 px, clair + sombre) — tenu par les relèves 2 et 3
 
 Le détail écran par écran est dans ECRANS.md (même dossier). Ici : module → circuit (écran) → état.
 
