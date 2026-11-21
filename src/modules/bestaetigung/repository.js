@@ -371,7 +371,7 @@ const _bestaetigungRepositoryRoh = {
         const zid = args.zuweisungId || await zuweisungIdFinden(args);
         return rpcAntwort({ ...args, zuweisungId: zid });
       })().catch((e) => console.error("[bestaetigung] RPC", e));
-    const vorTor = ohneNetzVorher(); const res = await kv.antwort(args).catch((e) => { gehalteneAntwortMelden(e, args, melde, schichtDatumText); ohneNetzGehaltenMerken("schicht", args, args.gesteTs || null, vorTor); throw e; }); ohneNetzMerken("schicht", args, res && res.ts, vorTor);   // CONF2-1 (b) : partie en file hors ligne, la réponse est notée — elle repassera par la porte (conf2RejeuTor.js)
+    const vorTor = ohneNetzVorher(); const res = await kv.antwort(args).catch((e) => { try { if (e && typeof e === "object" && args && typeof args.schichtKey === "string" && args.schichtKey) e.schichtKey = args.schichtKey; } catch { /* n°235 : erreur figée */ } gehalteneAntwortMelden(e, args, melde, schichtDatumText); ohneNetzGehaltenMerken("schicht", args, args.gesteTs || null, vorTor); throw e; }); ohneNetzMerken("schicht", args, res && res.ts, vorTor);   // CONF2-1 (b) : partie en file hors ligne, la réponse est notée — elle repassera par la porte (conf2RejeuTor.js)
     // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
     // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
     if (args && args.status)
