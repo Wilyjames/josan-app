@@ -77,20 +77,18 @@ describe("NUIT 21.11 · n°148 — deux homonymes = deux personnes (clé an)", (
     const f = lnOffenFuerMa({ data: w, name: NAME, maId: "m1", heute: HEUTE })[0];
     expect(lnZiel(w.weeks, f, NAME, "m1")).toEqual({ wi: 0, block: 0, tag: 0 });
   });
-  it("les écrans passent par le juge maId : MaPlan (4 : sakraHeute, « Du bist Sakra », gestes du jour, darfLn), Plan (3) + l'équipe du Sakra dans les deux, — App.jsx N'EST PAS touché (complément : zahlfeld-reste fige ses deux appels useMaLnOffen)", () => {
+  it("les écrans passent par le juge maId : MaPlan (4 : sakraHeute, « Du bist Sakra », gestes du jour, darfLn), Plan (3) + l'équipe du Sakra dans les deux, et App passe maId au compteur « LN fehlt » (alignement M3 q9r8)", () => {
     const ma = lies("src/modules/ma/MaPlan.jsx"), pl = lies("src/modules/maDesign2/plan/Plan.jsx"), app = lies("src/legacy/App.jsx");
     expect((ma.match(/sakraBinIch\(sak,/g) || []).length).toBe(4);
     expect((pl.match(/sakraBinIch\(sak,/g) || []).length).toBe(3);   // lnZeile, « Sakra: <Name> », binSakra
     expect((ma.match(/istIchZelle\(x,/g) || []).length).toBe(1); expect((pl.match(/istIchZelle\(x,/g) || []).length).toBe(1);   // l'équipe du Sakra (Anwesenheit)
-    // Complément (le05) : la tête de la ligne « gestes du jour » garde son texte d'avant (bancs aud-d07-g2-003 et g2-app-quelle) ;
-    // le juge maId est dans le corps, en premier. Une seule occurrence, et c'est celle-là.
-    expect((ma.match(/gleicherName\(sak\.name,\s*name\)/g) || []).length).toBe(1);
-    expect(ma).toContain('{isToday&&sak&&gleicherName(sak.name,name)&&!abwT&&bst.st!=="abgelehnt"&&(()=>{ if(!sakraBinIch(sak,{eins:all,block:e.block,tag:d},name,me&&me.id))return null;');
+    // Alignement (M3 q9r8) : la garde extérieure des « gestes du jour » est sakraBinIch ; les bancs de texte suivent par le delta nommé.
+    expect(ma).not.toMatch(/gleicherName\(sak\.name,\s*name\)/);
     expect(pl).not.toMatch(/gleicherName\(sak\.name,\s*name\)/);
-    // Complément (pvbk) : le compteur « LN fehlt » d'App (MaGrosseWarnung, portail MA) reste AU NOM, même clé « an » — le banc
-    // src/__tests__/audit-perf-20261104/zahlfeld-reste.test.js fige ces deux appels, et les bancs ne se touchent pas. Écart déclaré à M3.
-    expect(app).toContain("const lnFehlt=useMaLnOffen({data,name,antraege})||[];");
-    expect(app).toContain("const maLnOffen=useMaLnOffen({data,name,antraege});");
+    // Alignement (M3 q9r8) : le compteur « LN fehlt » d'App reçoit le maId (MaGrosseWarnung : ses props ; portail MA : sa session, jamais
+    // sous vue empruntée) ; useMaLnOffen ne le passe à ln/logic.js que clé « an ». zahlfeld-reste et e5 suivent par le delta nommé.
+    expect(app).toContain("const lnFehlt=useMaLnOffen({data,name,antraege,maId:me&&me.id})||[];");
+    expect(app).toContain('const maLnOffen=useMaLnOffen({data,name,antraege,maId:(!viewAs&&(maId||(konto&&konto.mitarbeiter_id)))||""});');
   });
 });
 

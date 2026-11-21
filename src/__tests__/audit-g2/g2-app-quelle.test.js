@@ -8,9 +8,9 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { quelle, appAllein } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+import { quelle, appAllein } from "../_quelle.js"; import { mitN148Delta } from "../_n148-quelle-delta.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle();
+const APP = mitN148Delta(quelle());   // alignement n°148 (M3 q9r8) : delta NOMMÉ, strict (src/__tests__/_n148-quelle-delta.js)
 const BOARD = fs.readFileSync(path.join(process.cwd(), "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"), "utf8");
 const PK = fs.readFileSync(path.join(process.cwd(), "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx"), "utf8");
 
