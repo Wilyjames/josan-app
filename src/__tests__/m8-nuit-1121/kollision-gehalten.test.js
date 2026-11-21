@@ -129,20 +129,21 @@ describe("lot n°72 · A — le toast (sans clé) : antwortFehlerMeldung, et son
     }
     expect(WARTET_TEXT).toBe("Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist.");
   });
-  it("toute autre erreur garde sa phrase d'aujourd'hui : [err.message, \"err\"]", async () => {
+  it("toute autre erreur reste un toast d'erreur ; depuis le n°98 la Kollision non gardée et le refus 403 sont dits au travailleur, le refus du métier garde son texte", async () => {
+    const PLAN_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";
     const { antwortFehlerMeldung } = await laden();
     const k = kollision();
-    expect(antwortFehlerMeldung(k, WEEK, E2, "bestaetigt")).toEqual([k.message, "err"]);                    // Kollision sans saisie gardée
+    expect(antwortFehlerMeldung(k, WEEK, E2, "bestaetigt")).toEqual([PLAN_GEAENDERT, "err"]);                    // Kollision sans saisie gardée
     gehalten("offen");
-    expect(antwortFehlerMeldung(k, WEEK, E2, "bestaetigt")).toEqual([k.message, "err"]);                    // la file ne porte pas la réponse
+    expect(antwortFehlerMeldung(k, WEEK, E2, "bestaetigt")).toEqual([PLAN_GEAENDERT, "err"]);                    // la file ne porte pas la réponse
     gehalten("bestaetigt", { wartetAufBestaetigung: true });
-    expect(antwortFehlerMeldung(k, WEEK, E2, "bestaetigt")).toEqual([k.message, "err"]);                    // garée : elle attend une décision, pas le réseau
+    expect(antwortFehlerMeldung(k, WEEK, E2, "bestaetigt")).toEqual([PLAN_GEAENDERT, "err"]);                    // garée : elle attend une décision, pas le réseau
     gehalten();
     const refus = new Error("Keine Berechtigung — fremder Eintrag wird nicht verändert");
-    expect(antwortFehlerMeldung(refus, WEEK, E2, "bestaetigt")).toEqual([refus.message, "err"]);            // refus 403
+    expect(antwortFehlerMeldung(refus, WEEK, E2, "bestaetigt")).toEqual(["Keine Berechtigung — diese Schicht gehört nicht zu dir. Bitte die Einsatzplanung fragen.", "err"]);            // refus 403
     expect(antwortFehlerMeldung(new Error("Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung."), WEEK, E2, "bestaetigt"))
       .toEqual(["Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.", "err"]);         // refus du métier
-    expect(antwortFehlerMeldung(k, WEEK, E1, "abgelehnt")).toEqual([k.message, "err"]);                     // une autre Schicht, un autre statut
+    expect(antwortFehlerMeldung(k, WEEK, E1, "abgelehnt")).toEqual([PLAN_GEAENDERT, "err"]);                     // une autre Schicht, un autre statut
   });
   it("MaPlan.jsx : le geste de la Schicht passe par antwortFehlerMeldung ; le texte d'attente n'a pas de 2e copie", () => {
     const maplan = fs.readFileSync(path.join(SRC, "modules/ma/MaPlan.jsx"), "utf8");

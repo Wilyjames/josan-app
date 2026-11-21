@@ -28,8 +28,9 @@ const FAELLE = [
   [mit("Kollision (mehrdeutig): state:conf2 — Eintrag 07.12-13.12.26_erika muster wurde gerade von jemand anderem geändert, nichts wurde überschrieben", { kollision: true }),
     "Kollision (mehrdeutig): „Bestätigungen“ — Eintrag 07.12-13.12.26_erika muster wurde gerade von jemand anderem geändert, nichts wurde überschrieben",
     "Deine Antwort wurde nicht übernommen, weil dein Eintrag gerade von jemand anderem geändert wurde — bitte neu ansehen."],
-  [mit("Keine Berechtigung — fremder Eintrag 07.12-13.12.26_bernd baum wird nicht verändert", { status: 403 }),
-    "Keine Berechtigung — fremder Eintrag 07.12-13.12.26_bernd baum wird nicht verändert",
+  // le texte RÉEL du serveur (mesuré au monde PGlite, kollision-gehalten-pglite.test.js) :
+  [mit("Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:conf2: fremder Eintrag 07.12-13.12.26_bernd baum wird nicht verändert)", { status: 403 }),
+    "Keine Berechtigung — das Mitarbeiterkonto ändert nur eigene Einträge (state:conf2: fremder Eintrag 07.12-13.12.26_bernd baum wird nicht verändert)",   // la règle commune ne retire ni la clé ni la clé de ligne
     "Keine Berechtigung — diese Schicht gehört nicht zu dir. Bitte die Einsatzplanung fragen."],
   [mit("Nicht gespeichert: state:conf2 — der Server hat die Änderung nicht übernommen. Bitte erneut speichern.", { nichtUebernommen: true }),
     "Nicht gespeichert: „Bestätigungen“ — der Server hat die Änderung nicht übernommen. Bitte erneut speichern.",

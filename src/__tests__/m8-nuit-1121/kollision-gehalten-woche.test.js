@@ -46,6 +46,8 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SCHALTER = "bestaetigung:kollision_gehalten_1121";
 const WARTET = "Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist.";
+const PLAN_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";   // n°98
+const FREMDE_SCHICHT = "Keine Berechtigung — diese Schicht gehört nicht zu dir. Bitte die Einsatzplanung fragen.";
 const WEEK = { tag: "07.12-13.12.26", monday: "2026-12-07", blocks: [] };
 const NAME = "Erika Muster";
 const E1 = { id: "b0:t2:p1", block: 0, tag: 2, pi: 1, name: NAME, baustelle: "ERFUNDEN-NORD", von: "07:00", bis: "15:00" };
@@ -116,7 +118,7 @@ describe("lot n°97 · la semaine entière GARDÉE (vrai crochet useBestaetigung
       FILE.liste = []; FILE.eintrag = null; karte("an"); stellen();
       const r = await geste();
       expect([fall, r.fehler === tuer.fehler, r.danach, r.fehler.wocheGehalten === true]).toEqual([fall, true, ["offen", "offen"], false]);
-      expect([fall, wocheFehlerMeldung(r.fehler)]).toEqual([fall, [tuer.fehler.message, "err"]]);
+      expect([fall, wocheFehlerMeldung(r.fehler)]).toEqual([fall, [tuer.fehler.kollision ? PLAN_GEAENDERT : tuer.fehler.status === 403 ? FREMDE_SCHICHT : tuer.fehler.message, "err"]]);   // n°98 : les phrases au travailleur
     }
   });
 });
@@ -155,7 +157,7 @@ describe("lot n°97 · le câblage des écrans (lu dans la source : pas de DOM a
     gehalten("bestaetigt", "abgelehnt"); const k = kollision();
     expect(await lauf({ antwort: async () => { throw k; } })).toEqual({ r: false, toasts: [[WARTET]] });
     FILE.liste = []; FILE.eintrag = null;
-    expect(await lauf({ antwort: async () => { throw k; } })).toEqual({ r: false, toasts: [[k.message, "err"]] });
+    expect(await lauf({ antwort: async () => { throw k; } })).toEqual({ r: false, toasts: [[PLAN_GEAENDERT, "err"]] });
     expect(await lauf({ antwort: async () => { throw new Error("Die Schicht ist vorbei"); } })).toEqual({ r: false, toasts: [["Die Schicht ist vorbei", "err"]] });
     expect(await lauf({ antwort: async () => ({}), wartet: true })).toEqual({ r: true, toasts: [[WARTET]] });
     expect(await lauf({ antwort: async () => ({}) })).toEqual({ r: true, toasts: [["✓ Abgelehnt — die Einsatzplanung wurde informiert"]] });
@@ -165,6 +167,6 @@ describe("lot n°97 · le câblage des écrans (lu dans la source : pas de DOM a
     gehalten("bestaetigt", "abgelehnt");
     expect(antwortFehlerMeldung(kollision(), { tag: WEEK.tag, monday: WEEK.monday }, E2, "abgelehnt")).toEqual([WARTET]);
     const k = kollision(); FILE.liste = []; FILE.eintrag = null;
-    expect(antwortFehlerMeldung(k, { tag: WEEK.tag }, E2, "abgelehnt")).toEqual([k.message, "err"]);
+    expect(antwortFehlerMeldung(k, { tag: WEEK.tag }, E2, "abgelehnt")).toEqual([PLAN_GEAENDERT, "err"]);
   });
 });
