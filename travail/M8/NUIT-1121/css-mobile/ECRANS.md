@@ -1,4 +1,4 @@
-# ECRANS — M8.css-mobile (390 × 844 tactile, clair + sombre) — état au 2026-11-21T01:03:28Z
+# ECRANS — M8.css-mobile (390 × 844 tactile, clair + sombre) — état au 2026-11-21T01:31:14Z
 
 Méthode : app locale (vite), mondes de démonstration `?dev=ma&welt=palette&mid=ma-13`, `?dev=ma&mid=enno-sandmark`, `?dev=dispo&welt=komm` (profil Administrator : il voit les 67 vues), réseau bloqué hors 127.0.0.1.
 Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux) : défilement horizontal, éléments hors cadre, cibles < 44 px (option 1 de F3), textes coupés (y compris ellipse sur boîte flex), contraste RÉEL au pixel (< 4,5:1, < 3:1 en grand).
@@ -19,14 +19,29 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 | Kraftstoff (29 états) | Administrator | vu | vu | mise en page saine ; contrastes en SOMBRE non corrigés (hors @media, voir bas) |
 | Leistungsnachweise (60 états sur 92) | Administrator | vu | vu | mise en page saine ; contrastes en SOMBRE non corrigés |
 | Anträge (28 états) | Administrator | vu | vu | vérifié sain |
-| Wochenplan, Material, Unterkunft, Fahrgemeinschaft, Postfach, Fuhrpark, Projekte, Durchführung, Abwesenheiten, Aufgaben (états) | Administrator | — | — | en cours |
-| autres profils (Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Lohn, Verwaltung, LN, Statistiker) | — | — | — | mêmes vues que l'Administrator (sous-ensembles) ; contrôle par échantillon à faire |
+| Wochenplan (état de base + « Baustellen ▾ ») | Administrator | vu | vu | défaut → lot css-m-plan-inhalt (RENDU) |
+| Profil du Mitarbeiter (menu du profil, 51 boutons) | Mitarbeiter | vu | vu | défaut → lot css-m-nachweis (RENDU) ; le reste sain |
+| « Meine Anträge » (ancien écran, ligne eingereicht) | Mitarbeiter | sonde | sonde | défaut → lot css-m-antrag-zeile (RENDU) |
+| Wochenplan, Material, Unterkunft, Fahrgemeinschaft, Postfach (états, bouton par bouton) | Administrator | partiel | partiel | 78 états parcourus sans défilement horizontal, NON dépouillés (relève) |
+| Fuhrpark, Projekte, Durchführung, Abwesenheiten, Aufgaben (états, bouton par bouton) | Administrator | — | — | pas encore lu (état de base : sain) |
+| Teamleiter (35 vues), Einsatzleitung (35), Unterkunft (16), Fahrgemeinschaft (18), Lohnbuchhaltung (23), Verwaltung (26), LN-Management (15), Statistiker (19) — état de base | chacun | vu | — | vérifié sain en clair (aucun défilement horizontal, aucun hors cadre, aucune cible < 44 hors tableau, aucun texte écrasé) ; sombre non rejoué par profil (mêmes vues que l'Administrator) |
 
 ## Lots rendus
 1. css-m-treffpunkt — Plan MA : Treffpunkt coupé net sans « … ».
 2. css-m-chatname — Team MA : nom de l'expéditeur 1,62:1 (clair).
 3. css-m-glocke-zeit — cloche : heure d'une notification 2,64:1 (clair).
 4. css-m-glocke-knopf — cloche dans l'app MA : boutons d'action sans retrait.
+5. css-m-nachweis — Profil MA : nom d'un Nachweis écrasé à 29 px.
+6. css-m-plan-inhalt — Wochenplan : liste « Baustellen ▾ » 145 px hors écran.
+7. css-m-antrag-zeile — Meine Anträge : texte d'une demande écrasé à une colonne.
+
+## À faire (relève)
+- Lots « sombre » demandés par F3 (message …xbop) : m8/nuit-css-sombre-kraftstoff-1121 (styles.js l. 2744, 2746, 2789, 2827, 3049) puis m8/nuit-css-sombre-lnw-dokument-1121 ; PAS commencés, aucune ligne annoncée.
+- Dépouiller / rejouer les états Disposition restants (outils/explo-d.mjs).
+- Mineurs vus, non corrigés : pastille « Heute » coupée avec un titre long (Team MA, liste des fils) ; « Antrag stellen » 3,4:1 ; sous-titre du bouton or du Material 3,7:1.
+
+## Outils (travail/M8/NUIT-1121/css-mobile/outils/)
+vite local : `TZ=Europe/Berlin npx vite --port 5199 --host 127.0.0.1 --strictPort` ; lier node_modules à côté des scripts. balai.mjs (sonde MESSE + contraste au pixel ; THEME=dunkel, PROFIL=<profil>, DSF=2) · ma1.mjs (6 onglets MA, base) · explo.mjs (MA, bouton par bouton ; onglets + « profil ») · dispo.mjs (toutes les vues d'un profil ; LEGER=1) · explo-d.mjs (Disposition, bouton par bouton) · menu.mjs · rap.js (rapport dédoublonné d'un mesures.json). Piège : ne jamais retirer un nœud du DOM de React (l'app tombe sur son écran d'erreur) ; cacher par CSS.
 
 ## Liste des boutons d'action à 44–47 px (si le propriétaire dit 48)
 Règle générale : tout `button` hors tableau a min-height:44px (styles.js:138, loi 185) → la quasi-totalité des boutons mesure exactement 44 px. La barre du bas MA est à 49 px. Relevé nominatif, profil Mitarbeiter, 390 px :
