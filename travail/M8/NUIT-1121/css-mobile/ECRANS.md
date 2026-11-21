@@ -16,7 +16,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 | mêmes six onglets, second monde (enno-sandmark) | Mitarbeiter | vu | vu | vérifié sain (pastille « Heute » d'un fil au titre long : coupée avec le titre, mineur, non corrigé) |
 | 67 vues de la Disposition (état de base) | Administrator | vu | vu | aucun défilement horizontal, aucun hors cadre, aucune cible < 44 px hors tableau |
 | Bestätigungen (21 états) | Administrator | vu | vu | vérifié sain |
-| Kraftstoff (29 états) | Administrator | vu | vu | mise en page saine ; contrastes en SOMBRE non corrigés (hors @media, voir bas) |
+| Kraftstoff (29 états) | Administrator | vu | vu | mise en page saine ; contrastes en SOMBRE → lot css-sombre-kraftstoff (RENDU, relève 2) |
 | Leistungsnachweise (60 états sur 92) | Administrator | vu | vu | mise en page saine ; contrastes en SOMBRE non corrigés |
 | Anträge (28 états) | Administrator | vu | vu | vérifié sain |
 | Wochenplan (état de base + « Baustellen ▾ ») | Administrator | vu | vu | défaut → lot css-m-plan-inhalt (RENDU) |
@@ -34,6 +34,7 @@ Sonde par écran et par état (chaque bouton cliqué, page rechargée entre deux
 5. css-m-nachweis — Profil MA : nom d'un Nachweis écrasé à 29 px.
 6. css-m-plan-inhalt — Wochenplan : liste « Baustellen ▾ » 145 px hors écran.
 7. css-m-antrag-zeile — Meine Anträge : texte d'une demande écrasé à une colonne.
+8. css-sombre-kraftstoff (relève 2) — Kraftstoff, sombre : cinq encres 2,4–3,1:1 → ≥ 6,9:1 (styles.js l. 2744, 2746, 2789, 2827, 3049).
 
 ## À faire (relève)
 - Lots « sombre » demandés par F3 (message …xbop) : m8/nuit-css-sombre-kraftstoff-1121 (styles.js l. 2744, 2746, 2789, 2827, 3049) puis m8/nuit-css-sombre-lnw-dokument-1121 ; PAS commencés, aucune ligne annoncée.
