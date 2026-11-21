@@ -29,7 +29,7 @@ import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, 
 import { clean } from "../../lib/format.js"; import { zielFehler } from "./absender.js"; import { kommWelt } from "../../lib/demo/kommWelt.js";   /* 08.11 KOMM-DESIGN-3 : monde « komm » (DEV) */   /* QCM 30.10.2026 · E1 — wer darf wem eine Glocke schicken */
 // 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
 // quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
-import { maByName } from "../../lib/lohn.js";
+import { maByName } from "../../lib/lohn.js"; import { postfachBaustelleName } from "./postfachBaustelleName.js";   // n°156c : la cloche du Postfach nomme la Baustelle (clé AUS) — même ligne, fichier cité par numéro
 import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
@@ -2420,7 +2420,7 @@ export function faecherZusammenfassen(liste) {
 
 export const POSTFACH_EINGANG_PRAEFIX = "postfach-eingang:";
 /** L'avis « une pièce est entrée au Postfach », ou `null` si rien à annoncer. */
-export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = "" } = {}) {
+export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = "", baustelle = "" } = {}) {
   const key = String(baustelleKey || "");
   const datei = String(fileId || "");
   if (!key || !datei) return null;
@@ -2433,7 +2433,7 @@ export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = ""
     prioritaet: "info",
     id: POSTFACH_EINGANG_PRAEFIX + key + ":" + datei,
     titel: `${tt("Baustellen-Postfach")} — ${tt("Foto hinzugefügt")}`,
-    text: `${tt("Baustelle")} ${weekTag || key}${Number.isFinite(bi) ? ` · ${bi + 1}` : ""}${stueck ? ` · ${stueck}` : ""}`,
+    text: `${tt("Baustelle")} ${postfachBaustelleName(baustelle) || ((weekTag || key) + (Number.isFinite(bi) ? ` · ${bi + 1}` : ""))}${stueck ? ` · ${stueck}` : ""}`,
     ziel: { view: "postfach", weekTag: weekTag || null, ...(Number.isFinite(bi) ? { bi } : {}) },
   };
 }
