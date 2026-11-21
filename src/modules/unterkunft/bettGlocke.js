@@ -4,7 +4,7 @@
 //  ligne (sim5-t6u-cascade-16 ⑨), il ne grandit pas.
 // ============================================================
 import { bettKonflikte } from "./logic.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js";   // n°232
 /* ============================================================
  *  « BETT DOPPELT BELEGT » SURVIVAIT À SON PROBLÈME.
  *  La cloche `uk-bett-doppelt:<haus>:<belegung>` se posait à `belegen` et à
@@ -24,4 +24,29 @@ export async function raeumeBettDoppelt(uAlt, uNeu, belegungId) {
     try { await notificationsRepository.zurueckziehen(`uk-bett-doppelt:${(uAlt || uNeu).id}:${bid}`); }
     catch (e) { console.warn("[unterkunft] Bett-doppelt zurückziehen", e); }
   }
+}
+
+/* ============================================================
+ *  NUIT 21.11.2026 (M8.projektierung, n°232) — DEUX CLOCHES JUMELLES POUR UN MÊME LIT.
+ *  B saisi sur le lit de A sonne `uk-bett-doppelt:<haus>:B` (belegen). Modifier ensuite A sans lever le
+ *  chevauchement sonnait `…:A` (belegungAendern) : le même conflit, deux cloches chez le profil Unterkunft.
+ *  Sous la clé AUS `unterkunft:bett_glocke_ein_traeger_1121` ("an" seul allume), la cloche porte TOUJOURS l'id
+ *  du séjour saisi le plus tard parmi ceux qui se chevauchent (rang dans `belegungen`) : `belegen` ne change pas
+ *  (le séjour saisi est le dernier), une modification REMPLACE la cloche existante au lieu d'en poser une jumelle.
+ *  Le retrait (`raeumeBettDoppelt`) regarde déjà le séjour touché ET ses voisins de lit : il couvre cet id.
+ *  Clé éteinte : l'id du séjour modifié, comme aujourd'hui. Fiche : docs/schalter/unterkunft-bett-glocke-ein-traeger-1121.md
+ * ============================================================ */
+export const BETT_GLOCKE_TRAEGER_SCHALTER = "unterkunft:bett_glocke_ein_traeger_1121";
+export function bettGlockeTraegerAn() { try { return schalterAn(BETT_GLOCKE_TRAEGER_SCHALTER) === true; } catch { return false; } }
+/** L'id de séjour qui porte la cloche « Bett doppelt belegt ». `u` : la maison APRÈS le geste ; `b` : le séjour
+ *  touché ; `konflikte` : bettKonflikte(u, b). Clé éteinte ou rien à départager : b.id. */
+export function bettGlockeTraeger(u, b, konflikte) {
+  if (!b || !bettGlockeTraegerAn() || !Array.isArray(konflikte) || !konflikte.length) return b && b.id;
+  const rang = new Map(((u && u.belegungen) || []).map((x, i) => [x && x.id, i]));
+  let best = b.id, r = rang.has(b.id) ? rang.get(b.id) : -1;
+  for (const k of konflikte) {
+    const id = k && k.belegungId;
+    if (id && rang.has(id) && rang.get(id) > r) { best = id; r = rang.get(id); }
+  }
+  return best;
 }
