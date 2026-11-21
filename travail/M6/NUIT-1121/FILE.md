@@ -37,6 +37,8 @@
 | 33 | css-m-nachweis | m8/nuit-css-m-nachweis-1121 @5f63b8bb95 (arbre d5119990c948) | CSS profilStil.js 1+/1− | portes 0 ; train CSS |
 | 34 | lnw-datum | m8/nuit-lnw-datum-1121 @e32ac5ae90 (arbre e14b088d9515) | app (ln, format de date) | LAUF 4 jouée ; sans clé ; train d'app |
 | 35 | lnw-glocken | m8/nuit-lnw-glocken-1121 @ec0f681f69 (complément clé à venir) | app (ln) | clé ln:glocken_nach_entscheidung_1121 AUS en cours ; train d'app |
+| 36 | dispofaden-glocke | m8/nuit-dispofaden-glocke-1121 @adf9f4015e (arbre e9c9bbdad90e) | app (maTeamB1), clé team:dispofaden_glocke_gelesen_1121 AUS | LAUF 4 jouée, kontrollen 10/10 ; train N2 |
+| 37 | css-m-plan-inhalt | m8/nuit-css-m-plan-inhalt-1121 @fb52df66d0 (arbre d3ca68bfa00f) | styles.js l.15124 | portes 0 ; train styles.js |
 | T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
