@@ -76,11 +76,13 @@ describe("css-m-schicht-kacheln · SAP-Nr. und Share-ID sind im Schichtblatt gan
     }, 240000);
   }
 
-  it("témoin 1280 px : le panneau garde trois tuiles par rang (mise en page du grand écran inchangée)", async () => {
+  // n°225 (M6 atju, arbitrage F3 10:28Z) : ce témoin disait « trois colonnes » — le complément f3c4dbbee5 gardait trois tuiles au grand écran
+  // sur une hypothèse fausse (à 1280 le SAP-Nr. veut 102 px et n'en a que 75 : coupé). La règle vaut désormais à toutes largeurs.
+  it("témoin 1280 px : deux colonnes comme au téléphone, aucun numéro coupé (n°225, remplace f3c4dbbee5)", async () => {
     const { ctx, page } = await blatt(1280, false);
     const m = await messe(page);
     expect(m.kacheln.length).toBe(3);
-    expect(m.spalten, "trois colonnes").toBe(3);
+    expect(m.spalten, "deux colonnes").toBe(2); expect(m.kacheln.filter((k) => k.abgeschnitten), "aucun numéro coupé").toEqual([]);
     await ctx.close();
   }, 240000);
 });

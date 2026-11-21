@@ -1385,7 +1385,7 @@ export const MA_APP_CSS = `
 .maapp .mx-kpi.mx-kpi.mx-kpi small{font-size:var(--mx-fs-3xs);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .maapp .mx-kpi.mx-kpi{padding-left:10px;padding-right:10px}
 /* 3. le bouton « kopieren » ne recouvre plus le numéro SAP : la place lui est gardée à droite. */
-@media (max-width:560px){.maapp .mx-nums{grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}}.maapp .mx-num:has(.mx-cpy){padding-right:38px}   /* téléphone : 152 = 102 (SAP-Nr., dix chiffres) + 12 + 38, le numéro se lit en entier ; grand écran : 3 tuiles inchangées (M8, 21.11) */
+.maapp .mx-nums{grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}.maapp .mx-num:has(.mx-cpy){padding-right:38px}   /* toutes largeurs (n°225, M6 atju, M8 21.11 ; remplace le complément f3c4dbbee5 « trois tuiles au grand écran ») : 152 = 102 (SAP-Nr., dix chiffres) + 12 + 38 ; au grand écran le panneau de 391 px passe de 3 tuiles coupées à 2 colonnes, le numéro se lit en entier */
 .maapp .mx-num b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* le numéro SAP sur UNE ligne, l'icône à côté (2b, A 05:36Z) */
 .maapp .mx-scrim{z-index:45}
 .maapp .mx-sheet{z-index:46}
