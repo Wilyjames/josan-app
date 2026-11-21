@@ -722,7 +722,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .k2-modal{position:fixed;inset:0;z-index:1000;background:rgba(8,14,22,.6);overflow-y:auto;padding:22px 14px}
 .k2-modal-panel{max-width:920px;margin:0 auto}
 .k2-below{max-width:960px;margin:20px auto 0;scroll-margin-top:14px}
-.k2-detail{max-width:980px;margin:22px auto 0;scroll-margin-top:14px}
+.k2-detail{max-width:980px;margin:22px auto 0;scroll-margin-top:14px}@media (min-width:621px) and (min-height:600px){[data-kasten-fluss] .k2-detail{position:sticky;bottom:0;z-index:30;max-height:var(--wm-kasten-hoch);overflow:auto;padding-right:var(--wm-j-raum);background:var(--flaeche);box-shadow:var(--sh-2)}}@media (min-width:621px) and (max-height:599px){[data-kasten-fluss] .k2-detail{left:0;right:0;bottom:0;position:fixed;margin:0;max-width:none;max-height:var(--wm-kasten-niedrig);overflow:auto;z-index:30;padding-right:var(--wm-j-raum);background:var(--flaeche);box-shadow:var(--sh-2)}}:root{--wm-kasten-hoch:48vh;--wm-kasten-niedrig:40vh;--wm-j-raum:calc(var(--sp-4) + 56px + var(--sp-2))}
 .k2-ph{display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 22px;text-align:center;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;line-height:1.55;background:#fff;border:1.5px dashed ${C.line};border-radius:16px;max-width:520px;margin:0 auto}
 .k2-ph-ic{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:var(--fs-3xl)}
 /* 16.10.2026 : l etat vide n est pas un heros — en RANGEE discrete au lieu
