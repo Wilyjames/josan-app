@@ -12,7 +12,8 @@ describe("nuit 1121 · Team — l'échec de « Privat schreiben » se dit en all
   it("ROUGE sur la base : le texte de l'échec passe par klartextBreit, comme l'ouverture d'un fil de Baustelle", () => {
     const fang = team.split("\n").find((z) => z.includes('console.warn("[team] direktOeffnen", e)'));
     expect(fang).toBeTruthy();
-    expect(fang).toContain('sagFehler(klartextBreit((e && e.message) || "direktOeffnen"))');
+    expect(fang).toContain('sagFehler(klartextBreit((e && e.message) || tt("Der private Chat konnte nicht geöffnet werden.")))');
+    expect(fang).not.toContain('"direktOeffnen")');   // complément (M6, nngi) : sans message d'erreur, plus le mot interne « direktOeffnen »
     expect(team).toContain('setFehler(klartextBreit((e && e.message) || "schichtKonvId"))');   // le témoin : le site voisin
   });
   it("aucun message d'erreur brut ne va à sagFehler / setFehler dans TeamMaB1", () => {
