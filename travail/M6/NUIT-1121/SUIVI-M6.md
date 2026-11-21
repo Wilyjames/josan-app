@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 12:04 (Berlin). 338 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 12:04 (Berlin). 339 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 12:04 (Berlin). 338 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 9 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 75 |
+| Fermé · retiré · info | 76 |
 
 ## En prod (116)
 
@@ -309,7 +309,7 @@ Mis à jour : 21/11 12:04 (Berlin). 338 sujets. Page : https://claude.ai/artifac
 | 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | avant G3 |
 | 249 | [condition] vw17 : CTRL revérifie le diff contre N2 à la pose (rsth) | — | À LA POSE : CTRL vérifie prod ancêtre + diff identique à 8d0067923d (tête 1653a228ba) |
 | 251 | [condition] allumage n°202 : relectures de fond ≈ 2 req/s pendant une panne, à peser (ocn5, kyrj) | — | BLOQUANTE pour l'allumage du n°202 : banc « Lesefehler Lohn » vert + mesure du débit de relecture en panne simulée |
-| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | qm (n°89) : CTRL je2u CONFORME, carte 1042 eb20ba3ebdd3 ; staging an 11:04:05Z ; PROD REFUSÉE par le garde-fou (11:04Z, 2e refus après G4a 10:39Z) → toutes les poses de clés en prod attendent l'accord du PROPRIÉTAIRE (non contourné) ; prod 1041 39aa201fdfd9 inchangée |
+| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | RENDU F3 : m8/nuit-qm-erklaerung-tabellen-pglite-1121 @8400099010 → revue CTRL, train |
 
 ## Constat à faire ou à mesurer (6)
 
@@ -331,7 +331,7 @@ Mis à jour : 21/11 12:04 (Berlin). 338 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (75)
+## Fermé · retiré · info (76)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -410,3 +410,4 @@ Mis à jour : 21/11 12:04 (Berlin). 338 sujets. Page : https://claude.ai/artifac
 | 336 | [info] branche du n°227 | m8/nuit-ist-abweichung-ok-refus-1121 @9421d77955 | voir n°227 |
 | 337 | [info] branche du n°159 | m8/nuit-unterkunft-glocke-anker-1121 @6d54eb41d5 | voir n°159 |
 | 338 | [info] branche du n°88 | m8/nuit-sendealle-statusvergessen-1121 @9201da8146 | voir n°88 |
+| 339 | [info] branche du n°316 | m8/nuit-qm-erklaerung-tabellen-pglite-1121 @8400099010 | voir n°316 |

@@ -357,7 +357,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 313 | [info] lots-oui-coder (F3) : répartition de tous les lots OUI CODER | travail/M8/NUIT-1121/LOTS-OUI-CODER.md | — | voir k0lw |
 | 314 | [info] branche du n°140 (cause du n°227) | m8/nuit-ist-abweichung-glocke-1121 @40f4d2765c | — | voir n°140 |
 | 315 | [info] branche du n°184 (= e0e5a5cf2b repris) | m8/nuit-ist-durchfuehrung-schreiben-1121 @17a0fb4c35 | — | voir n°184 |
-| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | clés | qm (n°89) : CTRL je2u CONFORME, carte 1042 eb20ba3ebdd3 ; staging an 11:04:05Z ; PROD REFUSÉE par le garde-fou (11:04Z, 2e refus après G4a 10:39Z) → toutes les poses de clés en prod attendent l'accord du PROPRIÉTAIRE (non contourné) ; prod 1041 39aa201fdfd9 inchangée |
+| 316 | [groupe] G4 : 8 clés neuves de la nuit, code en prod depuis HN5, dans aucun groupe (bestaetigung:erinnern_glocke_1121, fahrgemeinschaft:vorschlag_glocke_weg_1121, kraftstoff:chat_zuruecknehmen_knopf_1121, ln:entfernen_reihenfolge_1121, material:charge_glocke_1121, planung:ersetzt_hinweis_1121, qm:erklaerung_glocke_faellt_1121, zeitbefund:qualifiziert_glocke_1121) | travail/M8/NUIT-1121/G4-PREUVES.md | clés | RENDU F3 : m8/nuit-qm-erklaerung-tabellen-pglite-1121 @8400099010 → revue CTRL, train |
 | 317 | [info] point-10min : synchro toutes les 10 min entre M6, M3, F3, CTRL (ordre propriétaire 10:29Z) ; M6 aux minutes 3, M3 aux minutes 5 | travail/M4/plan/DECISIONS-PROPRIETAIRE.md | — | en place |
 | 318 | [info] branche du n°151 | m8/nuit-antrag-zurueckziehen-1121 @340ea42cd5 | — | voir n°151 |
 | 319 | [info] branche du n°242 | m8/nuit-datum-iso-reste-1121 @0ce8b39cce | — | voir n°242 |
@@ -380,3 +380,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 336 | [info] branche du n°227 | m8/nuit-ist-abweichung-ok-refus-1121 @9421d77955 | — | voir n°227 |
 | 337 | [info] branche du n°159 | m8/nuit-unterkunft-glocke-anker-1121 @6d54eb41d5 | — | voir n°159 |
 | 338 | [info] branche du n°88 | m8/nuit-sendealle-statusvergessen-1121 @9201da8146 | — | voir n°88 |
+| 339 | [info] branche du n°316 | m8/nuit-qm-erklaerung-tabellen-pglite-1121 @8400099010 | — | voir n°316 |
