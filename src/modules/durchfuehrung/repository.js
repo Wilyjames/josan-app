@@ -31,7 +31,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
 import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js"; import { fgKaskadeRefusMelden } from "../fahrgemeinschaft/kaskadeRefus.js";   // H3 · tour 3 : le refus de la cascade se dit à l'écran
 import { logEreignis } from "../../lib/verlauf.js"; import { glockeFuerMaGesendet } from "../einsatzsteuerung/planSenden.js";   //  hotfix 06.11 c)
-import { korrekturPruefen } from "./abschluss.js"; import { krankZurueckMelden } from "./krankZurueck.js"; import { monatZuVorab } from "../abschluss/monatZuKlartext.js";
+import { korrekturPruefen } from "./abschluss.js"; import { krankZurueckMelden } from "./krankZurueck.js"; import { monatZuVorab } from "../abschluss/monatZuKlartext.js"; import { durchPlanTor, durchPlanTorMasse } from "./planTor.js";   // DURCH-1 (21.11) : la clé du moment, relue au plan du magasin (durchfuehrung:plan_tor_1121, AUS)
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
 // avait nomme la dette : le texte etait ASSEMBLE en allemand hors `tt()` — la
 // date et la Baustelle tombaient au MILIEU de la phrase, donc aucune de ses
@@ -240,7 +240,7 @@ const _durchfuehrungRepositoryRoh = {
    *  devait empêcher. Profil autorisé, motif, et la correction entre au
    *  Verlauf sous son nom : « späte Korrektur » ou « Nachtrag nötig ». */
   async setzen({ tag, name, maId, schichtKey, status, grundId, notiz, akteur, rolle,
-    baustelle, datumLabel, schichtDatum, gesehen }) {   // P051-F4 : `gesehen` = le statut que l’écran affichait (facultatif)
+    baustelle, datumLabel, schichtDatum, gesehen, planRef }) {   // P051-F4 : `gesehen` = le statut que l’écran affichait (facultatif)
     if (!tag || !name || !schichtKey) throw new Error("Schicht unvollständig");
     if (!DURCH_STATUS.includes(status)) throw new Error("Unbekannter Status");
     // S-072 : le motif se vérifie au point de passage unique, pas seulement à
@@ -253,7 +253,7 @@ const _durchfuehrungRepositoryRoh = {
     // `grundLabel` compare ensuite à l'octet. « ␣krank␣ » passait donc la porte
     // et se rangeait illisible : Verlauf sans motif, cloche sans « Grund: … ».
     // UNE seule forme jugée, rangée et relue — celle que la garde a validée.
-    const grund = clean(grundId);
+    const grund = clean(grundId); schichtKey = await durchPlanTor({ tag, name, schichtKey, planRef });   // DURCH-1 (21.11) : sous EIN, le constat s'écrit sous la clé DU MOMENT — introuvable ou ambiguë : refus, rien d'écrit (planTor.js)
 
     const S = await sGet(DURCH_KEY, {});
     const k = dwKey(tag, name);
@@ -558,8 +558,8 @@ const _durchfuehrungRepositoryRoh = {
       const m = monatVon(e);
       return m ? geschlossen.has(m) : irgendeinerZu;
     });
-    const zuSetzen = eintraege.filter((e) => !uebersprungen.includes(e));
-    if (!zuSetzen.length) return { anzahl: 0, uebersprungen };
+    let zuSetzen = eintraege.filter((e) => !uebersprungen.includes(e));
+    if (!zuSetzen.length) return { anzahl: 0, uebersprungen }; zuSetzen = await durchPlanTorMasse(tag, zuSetzen);   // DURCH-1 (21.11) : même porte pour le geste de masse
     const S = await sGet(DURCH_KEY, {});
     const neu = { ...S };
     const ts = new Date().toISOString();
