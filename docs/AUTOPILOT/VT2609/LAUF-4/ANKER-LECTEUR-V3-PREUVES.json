@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-21T05:36:36.015Z",
+ "erzeugtAm": "2026-11-21T06:21:35.914Z",
  "lots": [
   "v3"
  ],
@@ -80,6 +80,7 @@
       "src/modules/kraftstoff/components/TransaktionsChat.jsx",
       "src/components/DateiVorschau.jsx",
       "src/components/DatumFeld.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/components/PdfSeiten.jsx"
      ],
      "ancres": [
@@ -1041,7 +1042,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -2588,7 +2590,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -3994,7 +3997,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -5387,7 +5391,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -7687,7 +7692,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -9078,7 +9084,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -15473,7 +15480,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -21009,7 +21017,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -22256,7 +22265,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -23753,6 +23763,7 @@
       "src/modules/kraftstoff/components/TransaktionsChat.jsx",
       "src/components/DateiVorschau.jsx",
       "src/components/DatumFeld.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/components/PdfSeiten.jsx"
      ],
      "ancres": [
@@ -24000,6 +24011,7 @@
       "src/modules/kraftstoff/components/TransaktionsChat.jsx",
       "src/components/DateiVorschau.jsx",
       "src/components/DatumFeld.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/components/PdfSeiten.jsx"
      ],
      "ancres": [
@@ -26452,6 +26464,7 @@
       "src/modules/projekte/components/EinsatzProjektChip.jsx",
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
       "src/modules/schale/components/ZeitumstellungHinweis.jsx",
@@ -26935,6 +26948,7 @@
       "src/modules/maTeamB2/TeamGruppe.jsx",
       "src/modules/maTeamB2/TeamBrett.jsx",
       "src/modules/maTeamB2/TeamSakra.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/modules/bautagebuch/components/BautagebuchEintrag.jsx",
       "src/modules/maTeamB1/SpracheInhalt.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
@@ -32107,6 +32121,7 @@
       "src/modules/projekte/components/EinsatzProjektChip.jsx",
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
       "src/modules/schale/components/ZeitumstellungHinweis.jsx",
@@ -32590,6 +32605,7 @@
       "src/modules/maTeamB2/TeamGruppe.jsx",
       "src/modules/maTeamB2/TeamBrett.jsx",
       "src/modules/maTeamB2/TeamSakra.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/modules/bautagebuch/components/BautagebuchEintrag.jsx",
       "src/modules/maTeamB1/SpracheInhalt.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
@@ -37762,6 +37778,7 @@
       "src/modules/projekte/components/EinsatzProjektChip.jsx",
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
       "src/modules/schale/components/ZeitumstellungHinweis.jsx",
@@ -38245,6 +38262,7 @@
       "src/modules/maTeamB2/TeamGruppe.jsx",
       "src/modules/maTeamB2/TeamBrett.jsx",
       "src/modules/maTeamB2/TeamSakra.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/modules/bautagebuch/components/BautagebuchEintrag.jsx",
       "src/modules/maTeamB1/SpracheInhalt.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
@@ -45047,7 +45065,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -46888,6 +46907,7 @@
       "src/modules/kraftstoff/components/TransaktionsChat.jsx",
       "src/components/DateiVorschau.jsx",
       "src/components/DatumFeld.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/components/PdfSeiten.jsx"
      ],
      "ancres": [
@@ -49723,7 +49743,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -51255,6 +51276,7 @@
       "src/modules/projekte/components/EinsatzProjektChip.jsx",
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
       "src/modules/schale/components/ZeitumstellungHinweis.jsx",
@@ -51738,6 +51760,7 @@
       "src/modules/maTeamB2/TeamGruppe.jsx",
       "src/modules/maTeamB2/TeamBrett.jsx",
       "src/modules/maTeamB2/TeamSakra.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/modules/bautagebuch/components/BautagebuchEintrag.jsx",
       "src/modules/maTeamB1/SpracheInhalt.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
@@ -56965,7 +56988,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -58124,6 +58148,7 @@
       "src/modules/projekte/components/EinsatzProjektChip.jsx",
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
       "src/modules/schale/components/ZeitumstellungHinweis.jsx",
@@ -58607,6 +58632,7 @@
       "src/modules/maTeamB2/TeamGruppe.jsx",
       "src/modules/maTeamB2/TeamBrett.jsx",
       "src/modules/maTeamB2/TeamSakra.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/modules/bautagebuch/components/BautagebuchEintrag.jsx",
       "src/modules/maTeamB1/SpracheInhalt.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",

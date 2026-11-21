@@ -2426,7 +2426,7 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-11-21T05:36:38.582Z",
+ "erzeugtAm": "2026-11-21T06:21:38.538Z",
  "gesten": 8088,
  "releve": 5602,
  "noms": 56,
@@ -3621,6 +3621,7 @@
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
       "src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
@@ -6625,6 +6626,7 @@
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
       "src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
@@ -11262,6 +11264,7 @@
       "src/modules/kraftstoff/components/TransaktionsChat.jsx",
       "src/components/DateiVorschau.jsx",
       "src/components/DatumFeld.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/components/PdfSeiten.jsx"
      ],
      "ancres": [
@@ -13317,7 +13320,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -14946,6 +14950,7 @@
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
       "src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
@@ -18715,6 +18720,7 @@
       "src/modules/kraftstoff/components/TransaktionsChat.jsx",
       "src/components/DateiVorschau.jsx",
       "src/components/DatumFeld.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/components/PdfSeiten.jsx"
      ],
      "ancres": [
@@ -19015,6 +19021,7 @@
       "src/modules/kraftstoff/components/TransaktionsChat.jsx",
       "src/components/DateiVorschau.jsx",
       "src/components/DatumFeld.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx",
       "src/components/PdfSeiten.jsx"
      ],
      "ancres": [
@@ -23290,6 +23297,7 @@
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
       "src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
@@ -28259,6 +28267,7 @@
       "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
       "src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
       "src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx",
+      "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/material/components/LagerWarnung.jsx",
       "src/modules/ln/components/LnNachweisListe.jsx",
@@ -30273,7 +30282,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -31546,7 +31556,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
@@ -33557,7 +33568,8 @@
       "src/modules/maTeamB2/TeamSakra.jsx",
       "src/modules/ma-design/MaKopfSlot.jsx",
       "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
-      "src/modules/kraftstoff/components/FahrtenWahl.jsx"
+      "src/modules/kraftstoff/components/FahrtenWahl.jsx",
+      "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx"
      ],
      "ancres": [
       "${sek}@src/legacy/App.jsx:19962",
