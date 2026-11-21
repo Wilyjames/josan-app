@@ -9,15 +9,15 @@ Base lue : `5e218490a6` (lot anfrage), puis `3858760959` (lots suivants). Preuve
 | ln | Réclamation « 📨 LN anfordern » (Disposition → Sakra/équipe → dépôt → clôture) | **défaut → lot `m8/nuit-lnw-anfrage-1121` @dcfd6412f6, sous la clé `ln:anfrage_ma_erfuellt_1121` (AUS)** ; « Erneut erinnern » sur une box servie → lot séparé à venir |
 | ln | Dépôt du Mitarbeiter (`SakraLnBereich` → `lnRepository.einreichen`) → cloche LN-Management | vérifié sain (double dépôt, pièce déjà acceptée, motif au retrait) ; 2 remarques d'écran → voir « écran LN du Mitarbeiter » |
 | ln | Écran LN du Mitarbeiter : dates ISO affichées, toast hors ligne | dates ISO → **lot `m8/nuit-lnw-datum-1121` @e32ac5ae90** (transmis) ; toast hors ligne : constat, bandeau global |
-| ln | Prüfung : akzeptieren / ablehnen / zurücknehmen / entkoppeln (droits `ln`, mois clos, deux onglets) | état sain ; cloches jamais éteintes après décision → **lot `m8/nuit-lnw-glocken-1121`** (clé `ln:glocken_nach_entscheidung_1121` en cours) ; portes de box à suivre |
+| ln | Prüfung : akzeptieren / ablehnen / zurücknehmen / entkoppeln (droits `ln`, mois clos, deux onglets) | état sain ; cloches jamais éteintes après décision → **lot `m8/nuit-lnw-glocken-1121`** @2e9d13e3ec, clé `ln:glocken_nach_entscheidung_1121` (AUS), « als erhalten » couvert ; portes de box : confirment une période, rien à retirer |
 | ln | Unterschrift (zur Unterschrift, Fehlende Unterschrift anfordern, retour signé) | vérifié sain (lecture ; rappels et retrait côté serveur, E6) |
 | ln | « Erledigen » de la bande sur `ln_korrektur_angefordert` | non corrigé (connu depuis rev-ln-1111 : table `ENTSCHEIDUNG_REITER` de lib, câblage App.jsx) |
 | anforderungen | Anforderung Dispo → « Für dich » → réponse → panneau Dispo | lu ; texte « Checkliste : mindestens ein Punkt » (espace avant le deux-points) → lot texte à venir |
-| bautagebuch | Saisie du Sakra (hors ligne, rejeu, refus) → Einsatzleitung → Freigabe client | lu ; brouillon refusé non rendu au formulaire → à prouver |
+| bautagebuch | Saisie du Sakra (hors ligne, rejeu, refus) → Einsatzleitung → Freigabe client | **défaut prouvé → lot `m8/nuit-bautagebuch-entwurf-1121` @e1605ad49d** (clé `bautagebuch:abgelehnt_entwurf_1121` AUS) ; reste du circuit lu sain |
 | ma-einreichen | Feuille « Anträge & Belege » → formulaires → Disposition | lu (Krank/Urlaub : constat seulement, M3) |
 | dokumentation | LN-Buch (demandes, Klärungen, Quoten) | touché par le lot anfrage (demande servie dite « ohne Antwort ») |
-| abschluss | Monatsabschluss ↔ LN | pas encore lu |
-| dateien | Baustellen-Postfach, Ablage | pas encore lu |
+| abschluss | Monatsabschluss ↔ LN | lu : paie → constat seulement ; cloches `lohn-monat-geschlossen:<mois>:<profil>` internes au bureau, remplacées par leur issue (même id) ; aucun circuit vers un travailleur |
+| dateien | Baustellen-Postfach, Ablage | lu : cloches d'arrivée (information, bureau), une par pièce, id dérivé de la pièce ; rien à solder ; aucun circuit vers un travailleur |
 | verlauf | Journal des gestes LN | lu : libellés tenus complets par le banc `aktionen-balayage` |
 | papierkorb | Corbeille (LN, LN-Anfragen) | lu côté client ; règles au serveur, non rejouées |
 | rueckgaengig | « Rückgängig » sur le toast | lu (logique) ; rien à corriger à ce stade |
