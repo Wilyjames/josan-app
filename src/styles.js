@@ -2784,7 +2784,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-bew{display:flex;align-items:baseline;gap:8px;font-size:var(--fs-sm);background:#fff;border:1px solid ${C.lineSoft};border-radius:11px;padding:8px 12px;flex-wrap:wrap}
 .kf-bew-g{font-weight:800;color:${C.ink}}
 .kf-bew-n{flex:1;color:var(--tx-muted);font-size:var(--fs-xs);min-width:120px}
-.kf-bew-d{color:${C.slate2};font-size:var(--fs-xxs)}
+.kf-bew-d{color:var(--tx-muted);font-size:var(--fs-xxs)}
 .kf-bew-b.neg{color:${C.red}}
 .kf-bew-b.pos{color:${C.green}}
 .kf-item{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
@@ -3061,7 +3061,7 @@ td.red,td.red b{color:${C.red}}
 .kf-txmsg.ma{align-self:flex-end;background:${C.primPale};border-color:${C.primSoft}}
 .kf-txmsg-w{font-size:var(--fs-xxs);font-weight:900;color:var(--tx-muted);text-transform:uppercase;letter-spacing:.3px}
 .kf-txmsg-t{font-size:var(--fs-sm);color:${C.ink}}
-.kf-txmsg-d{font-size:var(--fs-xxs);color:${C.slate2}}
+.kf-txmsg-d{font-size:var(--fs-xxs);color:var(--tx-muted)}
 .kf-saldozeile{display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 13px;margin-bottom:7px;box-shadow:var(--sh)}
 /* Inventaire des coûts (Wortlaut 25.07, 26-27) : une ligne = une catégorie,
    sa règle réglable, ce que ça donne et ce que ça coûte. Cinq colonnes sur
