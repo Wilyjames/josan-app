@@ -34,6 +34,8 @@
 | 30 | css-m-glocke-knopf | m8/nuit-css-m-glocke-knopf-1121 @9228c91d55 (+ tête empilée css-d à venir) | styles.js l.2542 | attend la tête empilée ; SEUL sauf avis CTRL |
 | 31 | clé abwesenheit:zurueck_frisch = an | — (prod read_from) | interrupteur | R9 PASS (7ub6) ; OUI M3 ke8j ; staging an 01:16:24Z ; verdict CTRL demandé (1022 23c6cf55c813) |
 | 32 | css-d-frage-gefahr | m8/nuit-css-d-frage-gefahr-1121 @8d22a7709a (arbre cefa369de733) | JSX partagé Bestaetigen.jsx 1+/1− (couleur) | LAUF 4 entière exigée ; train d'app |
+| 33 | css-m-nachweis | m8/nuit-css-m-nachweis-1121 @5f63b8bb95 (arbre d5119990c948) | CSS profilStil.js 1+/1− | portes 0 ; train CSS |
+| 34 | lnw-datum | m8/nuit-lnw-datum-1121 @e32ac5ae90 (arbre e14b088d9515) | app (ln, format de date) | LAUF 4 jouée ; sans clé ; train d'app |
 | T | train des bancs : p084-05 | m8/nuit-p084-05-1121 @eec4a46546 | banc seul | CTRL CONFORME sur le fond (07y3) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
