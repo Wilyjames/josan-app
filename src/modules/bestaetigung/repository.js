@@ -38,7 +38,7 @@ import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, s
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
-import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden } from "./gehalteneGlocke.js"; import { ohneNetzMerken, ohneNetzVorher, ohneNetzGehaltenMerken, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
+import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden, gehalteneGlockeErledigen, gehalteneWocheMelden } from "./gehalteneGlocke.js"; import { gehalteneAntwortSpuren } from "./gehaltenerVerlauf.js"; import { ohneNetzMerken, ohneNetzVorher, ohneNetzGehaltenMerken, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
 import { ficheSchluessel, ficheNameVon, ficheFelder } from "./zellnameFiche.js"; import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { nurAblehnungenBehalten } from "./zuruecknehmenRefus.js";   // n°181 (M8 nuit 21.11) : sous clé AUS, la reprise garde les refus
@@ -211,7 +211,7 @@ const kv = {
     const gedeckt = alt.gedeckt
       ? { ...alt.gedeckt, schluessel: [...new Set([...(alt.gedeckt.schluessel || []), schichtKey])] }
       : alt.gedeckt;
-    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ...nameFuerEintrag(k, tag, name), ...(fk ? ficheFelder(maId, name) : {}), ts, schichten, gedeckt } });   // A22 : sous une cle par maId, l'entree porte le nom · CONF2-2 : sous la fiche, l'entrée dit sa cellule
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ...nameFuerEintrag(k, tag, name), ...(fk ? ficheFelder(maId, name) : {}), ts, schichten, gedeckt } }).catch((e) => { gehalteneAntwortSpuren(e, { tag, name, maId, schichtKey, status, gesteTs }, spure, () => ({ aktion: "schicht_" + status, akteur: (stellvertretend && erfasstVon) ? erfasstVon : name, vorher, nachher: status, grund: grund || null, ref: { tag, schichtKey, name }, details: { quelle: eintrag.quelle, baustelle: (snap && snap.b) || null, ...(stellvertretend ? { stellvertretend: true, fuer: name } : {}), ...(eintrag.ablehnung_korrigiert ? { ablehnungKorrigiert: true, vorherGrund: eintrag.ablehnung_korrigiert.grund, vorherTs: eintrag.ablehnung_korrigiert.ts } : {}) } })); throw e; });   // A22 : sous une cle par maId, l'entree porte le nom · CONF2-2 : sous la fiche, l'entrée dit sa cellule · n°200 (bestaetigung:gehalten_verlauf_1121, AUS) : la réponse GARDÉE écrit au geste la même ligne que la spure ci-dessous (gehaltenerVerlauf.js)
     // 03.09.2026 · R09/A13 — L'AUTEUR RÉEL, ET LUI SEUL, DANS LA CASE « QUI ».
     // Ce que cela remplace : `akteur: name` — le nom du SALARIÉ, quel que soit
     // le chemin. Une inscription faite par l'Einsatzleitung en procuration se
@@ -371,7 +371,7 @@ const _bestaetigungRepositoryRoh = {
         const zid = args.zuweisungId || await zuweisungIdFinden(args);
         return rpcAntwort({ ...args, zuweisungId: zid });
       })().catch((e) => console.error("[bestaetigung] RPC", e));
-    const vorTor = ohneNetzVorher(); const res = await kv.antwort(args).catch((e) => { try { if (e && typeof e === "object" && args && typeof args.schichtKey === "string" && args.schichtKey) { e.schichtKey = args.schichtKey; e.gesteSchichtKey = gesteKey; } } catch { /* n°235 : erreur figée */ } gehalteneAntwortMelden(e, args, melde, schichtDatumText); ohneNetzGehaltenMerken("schicht", args, args.gesteTs || null, vorTor); throw e; }); ohneNetzMerken("schicht", args, res && res.ts, vorTor);   // CONF2-1 (b) : partie en file hors ligne, la réponse est notée — elle repassera par la porte (conf2RejeuTor.js)
+    const vorTor = ohneNetzVorher(); const res = await kv.antwort(args).catch((e) => { try { if (e && typeof e === "object" && args && typeof args.schichtKey === "string" && args.schichtKey) { e.schichtKey = args.schichtKey; e.gesteSchichtKey = gesteKey; } } catch { /* n°235 : erreur figée */ } gehalteneAntwortMelden(e, args, melde, schichtDatumText); gehalteneGlockeErledigen(e, args, schichtGlockenErledigen); ohneNetzGehaltenMerken("schicht", args, args.gesteTs || null, vorTor); throw e; }); ohneNetzMerken("schicht", args, res && res.ts, vorTor);   // CONF2-1 (b) : partie en file hors ligne, la réponse est notée — elle repassera par la porte (conf2RejeuTor.js)
     // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
     // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
     if (args && args.status)
@@ -398,7 +398,7 @@ const _bestaetigungRepositoryRoh = {
     if (rf) throw new Error(rf); args = await planTorWoche(args);   // CONF2-1 (21.11) : même porte pour la semaine entière
     if (dualSchreiben())
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
-    const vorTor = ohneNetzVorher(); const n = await kv.wocheBestaetigen(args).catch((e) => { ohneNetzGehaltenMerken("woche", args, null, vorTor); throw e; }); if (n > 0) ohneNetzMerken("woche", args, null, vorTor);   // CONF2-1 (b) · le trou (21.11) : la semaine GARDÉE en file est notée aussi
+    const vorTor = ohneNetzVorher(); const n = await kv.wocheBestaetigen(args).catch((e) => { gehalteneWocheMelden(e, args, melde); ohneNetzGehaltenMerken("woche", args, null, vorTor); throw e; }); if (n > 0) ohneNetzMerken("woche", args, null, vorTor);   // CONF2-1 (b) · le trou (21.11) : la semaine GARDÉE en file est notée aussi · bestaetigung:gehalten_woche_glocke_1121 (AUS) : la semaine GARDÉE sonne chez l'Einsatzplanung (gehalteneGlocke.js)
     // 16.10.2026 · BUGS-947 S180-6 (etape 3) — LA CLEF DE SEMAINE, ET LE CHAMP
     // QU'IL FAUT ALLER CHERCHER. La maison a tranche
     // `zuweisung-status-woche:<maId>:<tag>` (porte de L11). Mais cette porte-ci
