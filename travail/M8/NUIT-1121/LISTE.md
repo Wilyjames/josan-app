@@ -56,7 +56,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6. Missions : travail/M8/NUIT-
 | Chat : une correction ✎ laisse l'ancien aperçu dans la cloche ; un push déjà parti ne se rappelle pas | M8.personal | constat | hors lot (M6) |
 | Fuhrpark : les Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » | M8.fuhrpark | constat | décision |
 
-| Contraste < 4,5:1 sur Lohn › Abzüge (sombre, 2,44:1) et Lohn › Klärung (clair, 2,30:1) | M8.css-desktop | mesures | OUI de M3 demandé au bus (00:26Z) |
+| Contraste < 4,5:1 sur Lohn › Abzüge (sombre, 2,44:1) et Lohn › Klärung (clair, 2,30:1) | M8.css-desktop | mesures | OUI de M3 reçu (00:28Z) → lot m8/nuit-css-d-lohn-kontrast-1121 en cours |
 
 ## Questions au propriétaire
 - Cible tactile mobile : 44 px (loi 185, banc css-cibles-app-1111) ou 48 px (ordre de la nuit) ? En attendant : sous 44 = cassé.
