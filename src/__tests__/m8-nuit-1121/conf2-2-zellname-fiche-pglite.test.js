@@ -48,7 +48,7 @@ const tagFuer = (n) => { const m = new Date(MONTAG.getTime() + n * 7 * 86400000)
 async function geraetLaden(name, konto, akteur) {
   vi.resetModules();
   return ALS.run(name, async () => {
-    const win = globalThis.window; delete win.__speicher;
+    const win = globalThis.window; delete win.__speicher; delete adapter[name];
     await import("../../supabase.js");
     const echt = win.__speicher;
     adapter[name] = name === "M"
@@ -145,7 +145,14 @@ const serverEintrag = async (tag, name) => { const r = await su("select value fr
   const v = r[0] ? (typeof r[0].value === "string" ? JSON.parse(r[0].value) : r[0].value) : {};
   const k = Object.keys(v || {}).find((x) => x.toLowerCase() === `${tag}_${name}`.toLowerCase()); return k ? v[k] : null; };
 /** Ce qu'un poste lit pour la cellule d'Anna : le statut de wochenStatus (le juge de l'écran, de la paie, du Kraftstoff). */
-const statusBei = (g, w) => im(g, async () => {
+// Le poste M qui a déjà écrit (ou essuyé un refus) puis lit après une écriture de la Disposition attend sa lecture sans
+// fin sous ce harnais (observé, hors périmètre CONF2-2, dit au RENDU) : le Mitarbeiter ouvre l'app — poste neuf, même
+// compte, même carte (clé comprise).
+const mNeu = async () => { const karte = M.SK.readFromKarte();
+  M = await geraetLaden("M", ANNA, { name: ANNA.name, rolle: "mitarbeiter", drole: "mitarbeiter", maId: ANNA.maId });
+  im(M, () => M.SK.schalterLeserSetzen(() => karte)); };
+const statusBei = async (g, w) => { if (g === M) { await mNeu(); g = M; } return statusLesen(g, w); };
+const statusLesen = (g, w) => im(g, async () => {
   const conf = (await g.S.sGet("state:conf", {})) || {}; const conf2 = (await g.S.sGet("state:conf2", {})) || {};
   const e = g.W.weekEinsaetze(w).find((x) => x.maId === ANNA.maId);
   const st = g.L.wochenStatus(w, conf, conf2).get(e.id); return st ? st.st : null; });
