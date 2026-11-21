@@ -1,0 +1,19 @@
+CONTRÔLE DU PLAN M6 · FILE.md a464a10fe7 2026-11-21T12:26:12+01:00 · prod = 726322de76 · 2026-11-21T11:35:01Z
+branches hors prod (hors têtes hotfix) : 114 · ABSENTES de FILE.md : 1 · têtes PÉRIMÉES : 6 · lignes EN PROD fausses : 0 · neuves (< 30 min, pas encore un écart) : 6
+
+  ABSENTE   m8/nuit-chromium-uhr-1121 @a61809d6fd
+
+  PÉRIMÉE   m8/nuit-druck-hell-1121 — tête actuelle d14f8873ff jamais citée ; la ligne de FILE.md cite : @9dde39a3ff 
+  PÉRIMÉE   m8/nuit-fz-abzug-glocke-1121 — tête actuelle 4fbd3d36d5 jamais citée ; la ligne de FILE.md cite : @054a4b51fd @621393fd8e @b6613f61e8 @c3bf6de0f8 
+  PÉRIMÉE   m8/nuit-lohnabrechnung-neu-1121 — tête actuelle 8c8661879a jamais citée ; la ligne de FILE.md cite : 
+  PÉRIMÉE   m8/nuit-pose-conf2-1b-1121 — tête actuelle 71e6a5a9a0 jamais citée ; la ligne de FILE.md cite : @675615e20e 
+  PÉRIMÉE   m8/nuit-r11-qcm-los-a1-1121 — tête actuelle 1fd7551e11 jamais citée ; la ligne de FILE.md cite : @9b68a074fb 
+  PÉRIMÉE   m8/nuit-zuruecknehmen-verlauf-1121 — tête actuelle 2e37dda121 jamais citée ; la ligne de FILE.md cite : @338256d4cb 
+
+  NEUVE     m8/nuit-conf2-2-1121 @0079c85fe4 (poussée il y a 17 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-datum-iso-211-lohn-1121 @d0bc8b99cb (poussée il y a 0 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-ersatzkette-course-1121 @188fff7f30 (poussée il y a 1 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-fuhrpark-abzug-melde-1121 @7fbbb27314 (poussée il y a 11 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-homonym-rest-1121 @76afc260d4 (poussée il y a 24 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-sakra-maid-1121 @c7eae04209 (poussée il y a 25 min : M6 a 30 min pour l'inscrire)
+VERDICT : PLAN À REPRENDRE — 1 absente(s), 6 périmée(s), 0 faux « EN PROD »

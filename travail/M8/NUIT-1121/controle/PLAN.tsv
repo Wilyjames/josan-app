@@ -112,3 +112,19 @@ LOT hf7 banc tankfehler (débloque HN6+7)	m8/nuit-hf7-banc-tankfehler-1121
 CHAÎNE pile v6 (docs seuls)	m8/nuit-pile-v6-chaine-1121
 PILE DES SEULS v6 M6	m6/pile-seuls-v6-1121
 PILE v6 + artefacts (haut pour e2)	m8/nuit-pile-v6-chaine-1121
+HN6+7 tête 910f842c21 (renommage n145/n203, M6 obqt/si2d, 11:28Z)	m8/nuit-hotfix-n67-1121
+LOT banc seul renommage n145/n203 (11:28Z)	m8/nuit-bancs-n-prefixe-1121
+PILE B chaîne LAUF-4 (M6 obqt, docs seul sur 06ee71f9e7, en cours)	m8/nuit-pile-b-chaine-1121
+LOT n°256 vouvoiement (personal, M6 17bu)	m8/nuit-sie-texte-n98-1121
+LOT n°94 signer la version vue (personal, M6 17bu)	m8/nuit-brett-version-signiert-1121
+LOT n°211 dates ISO restantes (projektierung, M6 17bu)	m8/nuit-datum-iso-211-1121
+LOT n°232 bettGlocke jumeaux (projektierung, M6 17bu)	m8/nuit-bett-glocke-jumeaux-1121
+MESURE n°112-115 anciens réouverts (fuhrpark, tête ou ABSORBÉ)	(à venir)
+MESURE n°189 9 ÉCART fuelreq (lohn, M6 17bu)	m8/nuit-fuelreq-ecart-*-1121
+LOT n°188E glocke-retrait-file (css-mobile, RENDU 242e805243)	m8/nuit-glocke-retrait-file-1121
+LOT n°227a ist-abweichung ok/refus (projektierung)	m8/nuit-ist-abweichung-ok-refus-1121
+LOT n°159 unterkunft glocke anker (projektierung)	m8/nuit-unterkunft-glocke-anker-1121
+LOT n°147 machat glocke gelesen (material)	m8/nuit-machat-glocke-gelesen-1121
+LOT n°70 plan-chat-sakra (css-desktop)	m8/nuit-plan-chat-sakra-1121
+LOT n°156c postfach-baustelle-name (personal)	m8/nuit-postfach-baustelle-name-1121
+LOT memversion-garee (lohn, clé storage:mem_version_geparkt_1121 AUS)	m8/nuit-memversion-garee-1121
