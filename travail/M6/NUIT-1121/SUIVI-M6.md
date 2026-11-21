@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 13:32 (Berlin). 386 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 13:32 (Berlin). 387 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 21/11 13:32 (Berlin). 386 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 123 |
+| Fermé · retiré · info | 124 |
 
 ## En prod (131)
 
@@ -183,7 +183,7 @@ Mis à jour : 21/11 13:32 (Berlin). 386 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | RENDU F3 : m8/nuit-retrait-attend-envoi-1121 @803f8c3c3f → revue CTRL, train |
+| 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | RENDU F3 : m8/nuit-retrait-attend-envoi-df64-1121 @a2e57c2880 → revue CTRL, train |
 | 70 | constats M8.ma r2 (2zs6) non corrigés : Plan.jsx l.609 Chat en Nur-Ansicht (mineur) ; TeamFil : MESURÉ b7ij, sans effet écran, retiré (banc = pièce de mesure, hors train) ; pastille Material (voulu 09.11, propriétaire Material) ; libellé l.37 sans traduction ; MaPlan repli mort | notés | RENDU F3 : m8/nuit-plan-chat-sakra-1121 @87a78e7e0b → revue CTRL, train |
 | 76 | Material übernommen du Lager bloquée après Mitnahme QR (E1 ② glocke_senden) — LATENT, 0 ligne en prod (hqn0 B) | différé | RENDU F3 : m8/nuit-glocke-eigene-zeile-1121 @5cfda8eb1d → revue CTRL (migration), staging avant prod ; F3 rejoue 3bfd172390 : 1/8 → 8/8 (xtmc), migration écrite jamais posée |
 | 88 | KV seul : sendeAlle garde gelesen sur une entrée remplacée (ofwp constat 2) | noté, hors prod | RENDU F3 : m8/nuit-sendealle-statusvergessen-1121 @9201da8146 → revue CTRL, train |
@@ -336,7 +336,7 @@ Mis à jour : 21/11 13:32 (Berlin). 386 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (123)
+## Fermé · retiré · info (124)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -463,3 +463,4 @@ Mis à jour : 21/11 13:32 (Berlin). 386 sujets. Page : https://claude.ai/artifac
 | 384 | [info] branche du n°289 | m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 | voir n°289 |
 | 385 | [info] branche du n°15 | m8/nuit-retrait-attend-envoi-1121 @803f8c3c3f | voir n°15 |
 | 386 | [info] branche du n°106 | m8/nuit-dispoteam-glocke-hintergrund-1121 @8da813a193 | voir n°106 |
+| 387 | [info] branche du n°15 | m8/nuit-retrait-attend-envoi-df64-1121 @a2e57c2880 | voir n°15 |

@@ -16,7 +16,7 @@
 | 12 | nachtrag-glocken | m8/nuit-nachtrag-glocken-1121 @5185425134 (arbre 7d6ad936db00) | app (projekte/repository.js 2+/2−), clé projekte:nachtrag_glocken_1121 AUS | clé posée (3gjs), témoin AUS + kontrollen 21/21 ; train N2 ; R9 au staging  ; CTRL : fiche écrite m8/nuit-nachtrag-glocken-fiche-1121 @e9b67ac693 (docs seuls, N3) ; schalterAn sans === true mais booléen |
 | 13 | css-d-plan-ist-gold (train App.jsx 13+14 ACCEPTÉ CTRL 04lj) | m8/nuit-css-d-plan-ist-gold-1121 @33c3c5467d (arbre 9bd71131acbc) | app, App.jsx 1+/1− l.11774 (couleur) | rendu (pveb) ; SEUL (App.jsx) sauf avis CTRL ; fusion avec L3 et 14 propre |
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | app, App.jsx 1+/1− l.20167 + repository.js | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
-| 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | app, PAIE | RENDU F3 : m8/nuit-retrait-attend-envoi-1121 @803f8c3c3f → revue CTRL, train |
+| 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | app, PAIE | RENDU F3 : m8/nuit-retrait-attend-envoi-df64-1121 @a2e57c2880 → revue CTRL, train |
 | 16 | ersetzt-hinweis | m8/nuit-ersetzt-hinweis-1121 @6fb7a1d582 (arbre 38d7d7ff53eb) | app, App.jsx 2+/2− (l.73, 10845), clé planung:ersetzt_hinweis_1121 AUS | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 17 | css-chatname (m + d) | m8/nuit-css-d-chatname-1121 @f21e2a5ec5 (arbre fa730f0a0f07 ; contient b26c4f3315) | CSS 2 lignes komm12-ma-premium.css (l.150, l.215) | rendu (6j6d, a8qv) ; portes 0 ; train CSS |
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-3-1121 @579114fa06 | app, Bestätigung | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
@@ -428,3 +428,4 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 384 | [info] branche du n°289 | m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 | — | voir n°289 |
 | 385 | [info] branche du n°15 | m8/nuit-retrait-attend-envoi-1121 @803f8c3c3f | — | voir n°15 |
 | 386 | [info] branche du n°106 | m8/nuit-dispoteam-glocke-hintergrund-1121 @8da813a193 | — | voir n°106 |
+| 387 | [info] branche du n°15 | m8/nuit-retrait-attend-envoi-df64-1121 @a2e57c2880 | — | voir n°15 |
