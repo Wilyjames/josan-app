@@ -6,7 +6,7 @@ import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
-import { SCHNELL, postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, korrekturVorgabe, aktionUhr, schulDatum } from "./postfachAktionen.js";
+import { SCHNELL, postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, korrekturVorgabe, aktionUhr, schulDatum } from "./postfachAktionen.js"; import { korrekturUebernehmen } from "./checkinKorrekturGlocke.js";   // nuit 21.11 : cloche au Mitarbeiter, clé AUS
 
 const FELD_NAME = Object.fromEntries(KORREKTUR_FELDER);
 
@@ -79,7 +79,7 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
           <div key={p.korrektur} className="ak-ck" data-anker={"team.akte.pruef." + p.korrektur}>
             <span className="grow"><b>{tt(FELD_NAME[p.feld] || p.feld)}: {aktionUhr(p.alt)} → {aktionUhr(p.neu)}</b><small>{p.wer} · {p.grund}</small></span>
             <button type="button" className="btn" disabled={laeuft} onClick={() => tun(() => postfachAktionen.entscheiden(p.korrektur, "verworfen", null, o), "Korrektur verworfen")} data-anker={"team.akte.verwerfen." + p.korrektur}>{tt("Verwerfen")}</button>
-            <button type="button" className="btn pri" disabled={laeuft} onClick={() => tun(() => postfachAktionen.entscheiden(p.korrektur, "uebernommen", null, o), "Korrektur übernommen")} data-anker={"team.akte.uebernehmen." + p.korrektur}>{tt("Übernehmen")}</button>
+            <button type="button" className="btn pri" disabled={laeuft} onClick={() => tun(() => korrekturUebernehmen(postfachAktionen, maId, p, o), "Korrektur übernommen")} data-anker={"team.akte.uebernehmen." + p.korrektur}>{tt("Übernehmen")}</button>
           </div>))}</>}
       <div className="ak-h">{tt("SCHULUNGEN")}</div>
       {schul === null && <div className="empty-l">{tt("Schulungen gerade nicht lesbar")}</div>}
