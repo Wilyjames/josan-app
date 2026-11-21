@@ -1713,7 +1713,7 @@ async function fahrerWechselNachlauf(alt, fg, neu) {
   // ne connaît que l'équipage NOUVEAU. Un id par destinataire et par FG.
   const altId = fg && fg.fahrer && fg.fahrer.maId;
   if (altId && altId !== (neu && neu.fahrer && neu.fahrer.maId))
-    await melde({ id: `fg-fahrer-abgeloest:${fg.id}:${altId}`, an: "ma:" + altId,
+    await melde({ id: `fg-fahrer-abgeloest:${fg.id}:${altId}`, an: "ma:" + altId, seit: new Date().toISOString(),   // NUIT 21.11 : l'instant du fait — remplacé une seconde fois, l'ancien conducteur re-sonne
       typ: "fahrgemeinschaft_geaendert", prioritaet: "wichtig",
       titel: "Fahrgemeinschaft: du fährst nicht mehr", ziel: { view: "plan" },
       text: `${mitfahrTextFuer(neu)} · neuer Fahrer: ${(neu.fahrer && neu.fahrer.name) || "—"}` });
