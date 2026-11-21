@@ -68,6 +68,7 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 
 | Material « Verlust melden » : la décision du bureau ne sonne pas chez le Mitarbeiter | M8.material | lecture (repository.js l. 3672–3693) | décision (champ maId à ajouter) : M6 / propriétaire |
 | Le serveur donne state:projekte à tout compte Disposition, alors que la vue Projekte n'est au menu que de quelques profils | M8.material | banc PGlite | constat ; décision du propriétaire |
+| DURCH-1 : constat « durchgeführt » posé après une renumérotation → perdu ou sur la Schicht voisine (clé de position, sans empreinte) | M8.planung | m8/nuit-conf2-rouges-1121 @d3ebb8649e (banc rouge rejoué) ; mesure prod : 5 constats, 0 hors position | décision M6 + OUI M3 (paie) ; proposé : après CONF2-1 |
 
 ## Questions au propriétaire
 - Cible tactile mobile : 44 px (loi 185, banc css-cibles-app-1111) ou 48 px (ordre de la nuit) ? En attendant : sous 44 = cassé.
