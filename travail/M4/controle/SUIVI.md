@@ -4325,3 +4325,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Bancs uk (règle des appelants) : à lancer sur la tête quand le banc de fond f5bb sera fini.
   - Banc de fond f5bb (n°229a, n°199+200+278 : voisins et gate-sweep, 1160 fichiers) en cours. **1 rouge vu** : lauf4/banc-spielen « et le constructeur d'arguments le pose vraiment ainsi ». Je compare avec la base avant de juger.
   - Réponses écrites à M3 (règle n°8) : 7xd0 (n°234 : OUI noté), 1u46 (n°54 : même avis, CONFORME 17:52Z), a1s1 (point paie : noté), 7n6t (n°199/200/278 : OUI noté, appelants en cours).
+
+- 18:03Z · **Rouge lauf4/banc-spielen « le constructeur d'arguments le pose vraiment ainsi » : la cause est l'étage n°188 E glocke-retrait-file (8c12d55a77d, lot 242e805243), PAS n°229a ni n°199.**
+  - Vert sur la prod 55bb et sur 8c12d55a77d~1. Rouge sur 8c12d55a77d et sur la base v8f4 5d283b09e5.
+  - Mécanisme : n°188 E ajoute l.51 de notifications/repository.js `rueckzugAbspielen({ uid, zurueckziehen: (ids) => … })`. namenAusDeklaration (scripts/v10/lauf4/banc/aufrufer.mjs l.1167) relève TOUTES les déclarations de « zurueckziehen » dans le fichier. Il trouve maintenant id ET ids, donc aucun nom unique. Le correctif ⑥ (« einzig ») décline, le geste retombe en « objet », puis mitSitzung lit ctx.akteur.name sur undefined.
+  - L'app n'est pas touchée : zurueckziehen(id) garde sa signature, la ligne ajoutée est un rappel local. Mais tout geste LAUF-4 sur notificationsRepository.zurueckziehen sera FAUX ROUGE au LAUF-4 final.
+  - **À REPRENDRE (M8) avant le LAUF-4 final de v8f4** : renommer la propriété dans n°188 E (par ex. `retirer:` côté rueckzugAbspielen, remplacements seuls) OU apprendre à namenAusDeklaration à ignorer les propriétés d'objet. Plus le banc banc-spielen vert. Le correctif doit être relu par CTRL.
+  - **Écart CTRL :** ce rouge aurait dû sortir à l'empilage de n°188 E. Le banc lauf4 n'était pas parmi les voisins choisis. Règle : pour tout lot qui touche notifications/repository.js, lancer src/__tests__/lauf4/banc-spielen.test.js.
