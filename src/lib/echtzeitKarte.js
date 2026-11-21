@@ -28,6 +28,7 @@ export const ECHTZEIT_KARTE = {
   "file:kfd-demo-zp": [["alle-profil"],["dateien"],["datencenter"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["lohn"],["sonstige_antraege"],["team-gruppen-meine"],["unterkunft"]],
   "file:lnf-demo-kl": [["alle-profil"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["nichtkonformitaeten"],["team-gruppen-meine"]],
   "foto:foto-demo-1": [["anschlaege"],["dateien"],["datencenter"]],
+  "ln:abgelehnt_schliesst_1121": [["eventlog"],["ln"]],
   "ln:anforderung_schliessen": [["ln"]],
   "ln:anfrage_ma_erfuellt_1121": [["ln"]],
   "ln:annehmen_nach_zuordnung": [["dokumente"],["ln"]],

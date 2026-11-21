@@ -27,7 +27,7 @@ import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
 import { lnRecAkzeptiert, lnMonatAusKey, monateImZeitraum } from "./logic.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { clean as sauber } from "../../lib/format.js"; import { freigabeZielFehler, zuordnungMitStatus } from "../kraftstoff/logic.js";
-import { notificationsRepository } from "../notifications/repository.js"; import { lnGlockenAus, lnGlockenNachAkzeptanz, lnGlockenNachAblehnung } from "./glockenNachEntscheidung.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { lnGlockenAus, lnGlockenNachAkzeptanz, lnGlockenNachAblehnung } from "./glockenNachEntscheidung.js"; import { lnAbgelehntEintragSchliessen } from "./abgelehntSchliesst.js";   // M8 nuit 21.11 · n°180 (clé ln:abgelehnt_schliesst_1121, AUS)
 import { ttFor } from "../../i18n.js";
 // 04.09.2026 — reprendre une décision LN : le profil qui l'a le droit, et le
 // mois qui refuse. `abschluss/repository.js` n'importe rien de `ln/` : pas de
@@ -341,7 +341,7 @@ const _lnManagementRepositoryRoh = {
     };
     delete neuRec.verdachtFalschZugeordnet;
     const ln = await setRec(key, neuRec);
-    await logEreignis({ aktion: "ln_akzeptiert", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } }); lnGlockenAus(lnGlockenNachAkzeptanz(key));   // NUIT 1121 : jugé — ses cloches tombent (tâche de fond, glockenNachEntscheidung.js)
+    await logEreignis({ aktion: "ln_akzeptiert", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } }); lnGlockenAus(lnGlockenNachAkzeptanz(key)); lnAbgelehntEintragSchliessen(key, akteur);   // NUIT 1121 : jugé — ses cloches tombent (tâche de fond, glockenNachEntscheidung.js)
     return { ln, rec: neuRec, lohnMonatZu: lz || null };
   },
 
@@ -932,7 +932,7 @@ const _lnManagementRepositoryRoh = {
       pruefer: akteur || "LN-Management", ts: new Date().toISOString(),
     };
     const ln = await setRec(key, neuRec);
-    await logEreignis({ aktion: "ln_erhalten", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } }); lnGlockenAus(lnGlockenNachAkzeptanz(key));   // NUIT 1121 : « erhalten » vaut jugé — mêmes cloches (sous la clé de glockenNachEntscheidung.js)
+    await logEreignis({ aktion: "ln_erhalten", akteur, ref: key, details: { baustelle, wer, ...lohnVermerk(lz) } }); lnGlockenAus(lnGlockenNachAkzeptanz(key)); lnAbgelehntEintragSchliessen(key, akteur);   // NUIT 1121 : « erhalten » vaut jugé — mêmes cloches (sous la clé de glockenNachEntscheidung.js)
     return { ln, rec: neuRec, lohnMonatZu: lz || null };
   },
 
