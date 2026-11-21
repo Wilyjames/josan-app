@@ -478,5 +478,5 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 434 | [info] branche du n°17 | m8/nuit-r17-ist-monat-390-1121 @068900a8bb | — | voir n°17 |
 | 435 | [info] branche du n°148 | m8/nuit-sakra-maid-align-1121 @f47619c97d | — | voir n°148 |
 | 436 | [info] branche du n°312 | m8/nuit-v8f4-t1t5-1121 @d8e865d544 | — | voir n°312 |
-| 437 | (lot bus n437) HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | M6 | OUI M3 21:24Z sur 5624726d8f (aucun accès retiré, ordre respecté) ; attend BON CTRL ; empilé en dernier étage de v8f4 après T5/T6 |
+| 437 | (lot bus n437) HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | M6 | 5624726d8f OUI M3 + CONFORME CTRL 21:30Z (202 f, 2196 ✓, 0 rouge) ; étage 816b6d8e4c prêt, poussé après T6 ; puis e1 + banc ciblé + build réf CTRL |
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | M3 | en cours chez M3 ; au RENDU : revue CTRL puis train v8g ou après |
