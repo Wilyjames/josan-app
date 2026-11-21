@@ -1812,7 +1812,7 @@ const kv = {
     // l'avis, il ne l'empile pas. Une sortie sans porteur nomme (pas
     // d'empfaengerId) n'a personne a prevenir au-dela des acteurs du geste.
     if (clean(storniert.empfaengerId))
-      await materialMelden({ id: `mat-storno:${id}`, an: "ma:" + clean(storniert.empfaengerId),
+      void materialMelden({ id: `mat-storno:${id}`, an: "ma:" + clean(storniert.empfaengerId),   // NUIT 21.11 · règle du train n°1 : la cloche part en tâche de fond, le Storno ne l'attend pas (une cloche muette figeait le geste ET la file du module)
         typ: "material_storno", prioritaet: "info", // 27.10.2026 · audit n°14 — « normal » n'est pas du vocabulaire (info / wichtig / kritisch)
         titel: "Ausgabe storniert",
         text: `${(artikel && artikel.name) || ""} · ${alt.baustelle || ""} — ${clean(grund)}`,
