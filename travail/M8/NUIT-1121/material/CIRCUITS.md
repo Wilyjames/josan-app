@@ -69,3 +69,11 @@ PÉRIMÈTRE CLOS (relève 3) : aucun circuit « pas encore lu ». Restent ouvert
 | statistik | befunde.js : les six portes attendaient `await melde(…)` (prouvé : 6 rouges porte muette) | défaut → lot `m8/nuit-stat-befunde-glocke-hintergrund-1121` @a25047cd2a, sans clé, file ordonnée borne 4 s ; aucun banc existant à adapter |
 
 PÉRIMÈTRE CLOS (relève 4) : les trois fichiers du n°158 attendaient vraiment leurs cloches ; trois lots rendus, indépendants (merge-tree 0 entre eux).
+
+## Relève 4, complément — n°212 (accordé par M6)
+| module | circuit | état |
+|---|---|---|
+| unterkunft | aufenthaltEntfernen.js l.44/50, elPrime.js l.152, kautionSchluessel.js l.83 : le geste attendait sa cloche (prouvé : 4 rouges porte muette + ordre perdu entre deux files) | défaut → lot `m8/nuit-uk-glocke-hintergrund-reste-1121` @c4b129b563, empilé sur 29bb76fe23, sans clé, UNE file (glockenReihe.js) |
+| unterkunft | bettGlocke.js l.24 : retraits en série dans UN appel de la file (borne commune 4 s) | mesuré, non corrigé (attend le mot de M6) : premier retrait muet → jumeaux jamais retirés, pas de régression vs base |
+
+PÉRIMÈTRE CLOS (relève 4, avec le n°212).
