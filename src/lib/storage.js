@@ -1531,7 +1531,7 @@ async function ausstandSendenIntern(){
     // `kontoAngleichen` a normalement déjà garé ces entrées ; ce garde tient le
     // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
     // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
-    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}
+    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}if(await rejeuTorHaelt(key)){if(ausstandLesen()[key])zurueckgehalten++;continue;}   // CONF2-1 (21.11) : la porte du module avant le renvoi (fin du fichier)
     // K1-UMZUG-U1 KERN v2c (Review ③) : la porte de la ligne est PLUS BAS — derrière teilWartet, HALTEGRUENDE et quittungErledigt
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
@@ -3543,3 +3543,27 @@ export function ausstandVeraltet(e,jetzt=Date.now(),grenze=AUSSTAND_VERFALL_MS){
   return (Number(jetzt)-ts)>Number(grenze);}
 /** HOTFIX 15.11 (lenteur) : combien de lots de sGetViele (60 clés chacun) sont en vol à la fois. */
 export const GRUPPEN_PARALLEL=6;
+// ============================================================
+//  21.11.2026 · CONF2-1 — LA PORTE D'UN MODULE DEVANT LE RENVOI DE LA FILE.
+//  La file renvoie une VALEUR, pas un geste : une réponse de Schicht donnée
+//  hors ligne repartait des heures plus tard sous la clé de position d'alors,
+//  sans repasser par la porte du plan (bestaetigung/planTor.js). Un module
+//  inscrit ici UNE porte par clé ; elle est interrogée juste avant le renvoi.
+//  `true` : la clé ne part pas à ce tour (elle reste en file, ou le module l'a
+//  prise pour rejouer ses gestes par sa propre porte). Une porte qui lève ne
+//  retient rien : le renvoi d'hier. Sans porte inscrite : rien ne change.
+// ============================================================
+const REJEU_TORE=new Map();
+export function aufRejeuTor(rohKey,f){const key=echteKey(rohKey);if(typeof f!=="function")return()=>{};REJEU_TORE.set(key,f);return()=>{if(REJEU_TORE.get(key)===f)REJEU_TORE.delete(key);};}
+async function rejeuTorHaelt(key){const f=REJEU_TORE.get(key);if(!f)return false;try{return(await f(key))===true;}catch(e){console.warn("[storage] Rejeu-Tor",key,String(e&&e.message||e));return false;}}
+/** Le module retire SA saisie de la file pour la rejouer geste par geste : elle
+ *  va au Papierkorb de la file (jamais perdue en silence), comme une saisie
+ *  abandonnée, avec son motif. Rend `false` si rien n'a pu être retiré. */
+export function ausstandFuerTorNehmen(rohKey,grund){
+  const key=echteKey(rohKey);const id=kontoAngleichen();const o=ausstandLesen();const e=o[key];
+  if(!e||(e.konto&&id&&e.konto!==id))return false;
+  const motiv=String(grund||"").trim()||"rejeu-tor";
+  if(!korbAnhaengen(key,{...e,verworfenAm:Date.now(),verworfenGrund:motiv,verworfenVon:null}))return false;
+  const n={...o};delete n[key];fileJournal("verworfen",key,e,fileGrundHash(motiv));
+  return ausstandSchreiben(n)!==false;
+}

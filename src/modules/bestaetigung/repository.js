@@ -38,7 +38,7 @@ import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, s
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
-import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
+import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { ohneNetzMerken, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
@@ -164,7 +164,7 @@ const kv = {
   },
 
   async antwort({ tag, name, schichtKey, status, grund, snap, quelle, alleSchichten,
-    stellvertretend = false, erfasstVon = null, gesteTs = null, maId = null }) {
+    stellvertretend = false, erfasstVon = null, gesteTs = null, maId = null, rejeuTs = null }) {
     // Le magasin est le point de passage unique — donc le dernier verrou.
     // La cloche du Mitarbeiter appelle ce repository DIRECTEMENT, sans
     // passer par la commande : c'est exactement par là que le verrou
@@ -180,7 +180,7 @@ const kv = {
     const k = wKeyFuerEintrag(conf2, tag, name, maId);   // A22
     const alt = conf2[k] || { schichten: {} };
     const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
-    const ts = new Date().toISOString();
+    const ts = (!stellvertretend && rejeuTs) || new Date().toISOString();   // CONF2-1 (b) : une réponse hors ligne rejouée par la porte garde SON heure (comme la file la renvoyait)
     const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";   const altEintrag = schichten[schichtKey] || null;   // HOTFIX 10.11 (Proprietaire) : la réponse que cette écriture remplace — un refus corrigé reste lisible (l.198)
     // PR-dispo-c-06 (11.11.2026) : le geste du MA, REJOUÉ par la file après un 409, ne passe pas
     // par-dessus une décision stellvertretend de la Dispo écrite APRÈS ce geste — l'écran du MA
@@ -371,7 +371,7 @@ const _bestaetigungRepositoryRoh = {
         const zid = args.zuweisungId || await zuweisungIdFinden(args);
         return rpcAntwort({ ...args, zuweisungId: zid });
       })().catch((e) => console.error("[bestaetigung] RPC", e));
-    const res = await kv.antwort(args);
+    const res = await kv.antwort(args); ohneNetzMerken("schicht", args, res && res.ts);   // CONF2-1 (b) : partie en file hors ligne, la réponse est notée — elle repassera par la porte (conf2RejeuTor.js)
     // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
     // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
     if (args && args.status)
@@ -398,7 +398,7 @@ const _bestaetigungRepositoryRoh = {
     if (rf) throw new Error(rf); args = await planTorWoche(args);   // CONF2-1 (21.11) : même porte pour la semaine entière
     if (dualSchreiben())
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
-    const n = await kv.wocheBestaetigen(args);
+    const n = await kv.wocheBestaetigen(args); if (n > 0) ohneNetzMerken("woche", args, null);   // CONF2-1 (b)
     // 16.10.2026 · BUGS-947 S180-6 (etape 3) — LA CLEF DE SEMAINE, ET LE CHAMP
     // QU'IL FAUT ALLER CHERCHER. La maison a tranche
     // `zuweisung-status-woche:<maId>:<tag>` (porte de L11). Mais cette porte-ci
@@ -612,7 +612,7 @@ export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigu
 });
 // PR-dispo-c-06 : l'instant du geste est frappé UNE fois, avant la file — le rejeu (409) garde le même.
 { const antwortSeriell = bestaetigungRepository.antwort;
-  bestaetigungRepository.antwort = (args) => antwortSeriell(args && !args.gesteTs ? { ...args, gesteTs: new Date().toISOString() } : args); }
+  bestaetigungRepository.antwort = (args) => antwortSeriell(args && !args.gesteTs ? { ...args, gesteTs: new Date().toISOString() } : args); } try { conf2RejeuTorEinrichten(bestaetigungRepository, melde); } catch { /* bancs avec storage.js doublé : pas de porte de rejeu */ }   // CONF2-1 (b)
 
 // ============================================================
 //  Repository Rückmeldung WhatsApp + relances + planungs_faelle
