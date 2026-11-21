@@ -174,3 +174,8 @@ LOT n°188 D bis clé neuve AUS (css-mobile)	m8/nuit-fg-handfahrten-glocken-1121
 LOT n°241 qm-freigabe-sperre (planung, clé AUS)	m8/nuit-qm-freigabe-sperre-1121 @c0b9c5d51b
 MESURE-E2 rendue (ma) : 2 absorbés, 8 rouges, 2 inexécutables	anciens/MESURE-E2.tsv @00a7ea5335
 DÉCISION E2 rouges 70, 78/79, 81 (css-mobile, préparation)	anciens/DECISION-E2-a.md
+LOT n°148 t36 delta nommé (ma, 32b666695b ; diff banc à M3 3mud et CTRL eiaf)	m8/nuit-sakra-maid-1121 @32b666695b
+MESURE-E rendue (lohn 3347ef3bf2) : absorbés 9,13,18,37 (+45 avec carte) ; rouges 17,32,47,54,55 ; périmé 8 ; à revoir 59	anciens/MESURE-E.tsv
+DÉCISION E2-a (css-mobile a84c0b1d51) : 70 RÉÉCRIRE réduit, 78/79 ABANDONNER, 81 ABANDONNER	anciens/DECISION-E2-a.md
+DÉCISION E2-b 61/64/68/85 (css-mobile)	anciens/DECISION-E2-b.md
+DÉCISION E-a 17/32/47/54/55/59 (ma)	anciens/DECISION-E-a.md
