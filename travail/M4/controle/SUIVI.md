@@ -3726,3 +3726,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:06Z · GO G2b (4 clés, carte 1041 39aa201fdfd9). R9 lus (journal l.38-42). n°171 LEVÉE (en-tête de repli = comportement AUS ; limite à inscrire dans la fiche). n°172 LEVÉE (C4/C9, 0 débordement).
 
 - 10:11Z · e1 : homonym 79757d4384 CONFORME (diff = 59776a94bc), vw17 1653a228ba CONFORME (diff = 8d0067923d ; n°249 levé). n°190 4416f9d09e : code CONFORME (texte M3 mot pour mot, case qui garde le bouton, clé AUS), mais sa tête est sur 2fa30c8c64 et doit être refondue sur 726322 (merge-tree propre, arbre a953a65f6301). Risque : minHeight 44 inline. 12 messages lus, ack ; réponse à M3.
+
+- 10:15Z · REVUE HN6+7 b62be1f409 : composition CONFORME (30/31 fusions pures ; 392c3d3bf8 = conflit WORTLAUT généré, accepté si v10.loi est vert). Remède matrice : textes seuls. 8 lots neufs CONFORMES. Pile des seuls (99ef24b14e → abc4161f0d → 619f624f96) : e1 CONFORME (pile tenue, pur, diff = lot approuvé). BUILDS CTRL : pqi4xmG5 / CO5duVrL / Dd7vnnwS / BTvljPbd.
