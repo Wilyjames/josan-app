@@ -1,0 +1,147 @@
+R9 AVEC EFFET · STAGING · n°184 · clé read_from « lohn:ist_durchfuehrung_schreiben_1118 » · phase 2, option A (CTRL OUI)
+Pour M6 (copie CTRL / M3). Code servi : v8e2 adf5082f8f, paquet index-SqJnvQ8_.js (vérifié en P0 et dans la session).
+Rien en prod. Aucun DELETE. Aucun UPDATE SQL sur les données. Aucun nom de personne, aucun montant, aucun secret ci-dessous.
+
+VERDICT
+ Cas 1 « gesetzt » (R9-ID Istzeit B, 17.11, b12:t1:p1) ........ PASS
+ Cas 2 « wartet » (R9-ID Istzeit C, 17.11, b13:t1:p1) .......... PASS (message orange, PATCH coupé, renvoi automatique 29 s après la fin de la coupure)
+ Carte remise .................................................. PASS (1036 · 88adf965b4c7 = P0)
+ Cloches ....................................................... PASS : 2 neuves, toutes deux schicht_erfasst vers ma:(test) ; aucune au_fehlt créée, modifiée ou retirée
+ Écarts : 3 essais arrêtés avant la réussite (essai 4), dont 1 avec écriture (vidage de B) ; détails plus bas.
+
+VÉRIFICATION DU CODE À LA TÊTE adf5082f8f (wt-skript, lecture seule)
+ - Zeiterfassung.jsx : istFreigeben l.391-399 (inchangé), message l.398 ; champs ze-ist-von / ze-ist-bis / ze-ist-speichern / ze-ist-freigeben l.1165-1208.
+ - istSchritte.js : setzen « durchgefuehrt », notiz IST_SCHRITTE_GRUND, ne part que sur st = "ok" (Speichern sans marque n'appelle rien).
+ - istDurchfuehrung.js:62 : texte « wartet » inchangé.
+ - Ancres utilisées : menue-eintrag-lohnmonat, lm-volet-zeit, ze-gruppe / .ze-gruppe-name, ze-kasten / .ze-kasten-tag, ze-zeile, ze-meldung.
+ - Clés voisines au staging : zeitbefund:ist_abweichung_glocke_1121 absente (AUS), verlauf:ganz = aus, lohn:ist_schritte_schreiben_1117 absente.
+
+DISPOSITIF (règles CTRL)
+ - Une seule route Playwright sur /rest/v1/**, posée sur la page AVANT le premier chargement, jusqu'à la fermeture :
+   ABORT de tout POST rpc/glocke_senden dont le corps contient « au-fehlt ».
+   Au cas 2 seulement : ABORT des écritures (hors GET et rpc *lesen) contenant state:durchfuehrung, par un drapeau. Jamais setOffline.
+ - Écart de forme voulu : en fin de coupure, le drapeau est remis à faux au lieu d'un unrouteAll, pour garder la règle glocke jusqu'à la fermeture.
+ - Contexte navigateur avec serviceWorkers « block » (sw.js laisse de toute façon passer Supabase ; le blocage garantit que la route voit tout).
+ - Mot de passe : outil r9 (neuesPasswort, compte r9-lohn-1118 seulement). Aucune session admin, aucune lecture de Verwaltung.
+ - PAUSE testé avant P1, avant chaque Speichern et chaque Freigeben, et avant P4 : absent à chaque fois.
+ - Détection de dialogue (role=dialog/alertdialog, .modal, aria-modal, dialogues natifs) à chaque étape : 0 trouvé.
+ - Contrôles touchés : ze-ist-von, ze-ist-bis, ze-ist-speichern, ze-ist-freigeben des deux lignes de test. Rien d'autre (pas de panneau des cloches, ni Alle anwesend, ni Planzeiten, ni Kasten durchgeführt, ni Präsenz/Durchführung, ni clôture, ni Klärung, ni quota).
+
+GESTES (heures date -u)
+ 18:29:54Z  T0. Relevé P0 à 18:29:55Z.
+ Essai 1 :
+ 18:34:47Z  P1 clé ON → "an" ; carte 1037 · 0bdbc4ad749b.
+ 18:34:50Z  Connexion ; 18:35:03Z Zeiterfassung (November 2026) ; 18:35:15Z cloches : 0.
+ 18:35:31Z  STOP de mon script : Kasten 17.11 du groupe B introuvable (gabarits SichtbarBlock non rendus, molette sur la barre latérale). Aucune écriture de données.
+ 18:35:31Z  P4 clé OFF → null ; carte 1036 · 88adf965b4c7.
+ Essai 2 :
+ 18:36:11Z  clé ON ; 18:37:23Z même STOP (recherche corrigée mais insuffisante). Aucune écriture de données. 18:37:23Z clé OFF ; carte 1036 · 88adf965b4c7.
+ Sondes lecture seule, clé AUS : 18:38:20Z (erreur dans mon script) et 18:38:43Z.
+   Les deux Kästen 17.11 sont trouvés en faisant défiler les gabarits du groupe. B : 08:00/09:00, C : 10:00/11:00, ligne de test unique.
+ Essai 3 :
+ 18:39:36Z  clé ON ; 18:40:03Z cloches : 0.
+ 18:40:11Z  B avant : champs 08:00/09:00, « ✓ Freigegeben ». Ist en base : 08:00–09:00, st ok.
+ 18:40:15Z  B vidé, champs "" / "" contrôlés ; CLIC Speichern (Ist vide).
+ 18:40:16Z  Ligne ist 12_1_1 v3, daten = null : c'est l'effacement fait par l'app (tombe, pas de suppression de ligne).
+ 18:40:56Z  STOP de mon script : il attendait une ligne absente, pas daten = null. Faux arrêt.
+ 18:40:57Z  clé OFF ; carte 1036 · 88adf965b4c7.
+   Cloches depuis T0 : 0. B reste vidé entre 18:40:16Z et 18:42:00Z.
+ Essai 4 (réussi) :
+ 18:41:23Z  P1 clé ON → "an".
+ 18:41:26Z  Connexion r9-lohn-1118 à 1280. Aucun « Profil wählen », aucun dialogue.
+ 18:41:49Z  Zeiterfassung, November 2026 ; cloches : 0.
+ 18:41:58Z  B : Ist déjà vide (essai 3), étape « vider » sautée.
+ 18:41:59Z  B : champs 08:00/09:00 contrôlés ; CLIC Speichern.
+            « Gespeichert. » ; ist 12_1_1 v4 08:00–09:00, sans st, geprueft. Cloches : 0.
+ 18:42:09Z  B : CLIC Freigeben.
+            Message vert « Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit. » (toast ok).
+ 18:42:23Z  C : champs vidés, "" / "" contrôlés ; CLIC Speichern (Ist vide).
+            « Gespeichert. » ; ist 13_1_1 daten null.
+ 18:42:30Z  C : champs 10:00/11:00 contrôlés ; CLIC Speichern.
+            « Gespeichert. » ; ist 13_1_1 v4 10:00–11:00, sans st.
+ 18:42:40Z  C : coupure ciblée ON ; CLIC Freigeben.
+ 18:42:43Z  C : message « Ist-Zeit freigegeben. Die Durchführung ist noch nicht gesendet — sie wartet auf diesem Gerät und wird automatisch nachgesendet. » (toast warn).
+ 18:42:52Z  C : coupure OFF. Attente sans aucun clic.
+ 18:43:21Z  Renvoi automatique : PATCH state:durchfuehrung 200, 29 s après la fin de la coupure.
+ 18:43:28Z  Navigateur fermé.
+ 18:43:28Z  P4 clé OFF → null ; carte 1036 · 88adf965b4c7.
+ 18:43:30Z  Relevé P5.
+ En tout : 6 connexions de r9-lohn-1118 (4 essais, 2 sondes). Chacune a remis un mot de passe neuf, à ce compte r9-* seulement.
+
+PREUVES SQL
+ Cas 1 (B) :
+  - ist 12_1_1 : v2 ok → v3 vidé (essai 3) → v4 08:00–09:00 sans st → v5 st "ok", geprueft.
+  - durchfuehrung : app_state v224 → v225 à 18:42:12Z. b12:t1:p1 = "durchgefuehrt", notiz « durch Lohnbuchhaltung (Istzeit) » (app_state et kv).
+  - conf2 : app_state v249 3d76b09f8a57 et kv test v4 95cc077bb6be, inchangés. conf : v83 99914b932bd3, inchangé.
+ Cas 2 (C) :
+  - ist 13_1_1 : v2 → v3 vidé → v4 10:00–11:00 → v5 st "ok" (18:42:41Z).
+  - Pendant la coupure (18:42:52Z) : b13:t1:p1 absente ; durchfuehrung toujours v225.
+    L'écran affiche déjà « Durchgeführt » dans la ligne : c'est le défaut connu mt5j (affichage local).
+  - Après le renvoi (18:43:25Z) : durchfuehrung v226 ; b13:t1:p1 = "durchgefuehrt", notiz « durch Lohnbuchhaltung (Istzeit) ».
+  - conf2/conf inchangés.
+
+RÉSEAU OBSERVÉ (essai 4, écritures)
+ B, Freigeben :
+  - kv_zeilen_setzen state:ist 200 ; kv_zeilen_setzen state:zeitbefunde 200 ;
+  - PATCH app_state state:durchfuehrung version=eq.224 → 200 ;
+  - glocke_senden [schicht_erfasst] 200 ; glocke_senden [au_fehlt] ABORT.
+ C, Freigeben :
+  - kv_zeilen_setzen state:ist 200 ; zeitbefunde 200 ;
+  - PATCH durchfuehrung eq.225 → ERR_FAILED à 18:42:43Z, puis une relance interne à 18:42:51Z → ERR_FAILED (encore sous la coupure) ;
+  - glocke_senden [schicht_erfasst] 200 ; [au_fehlt] ABORT ;
+  - après la coupure : PATCH eq.225 → 200 à 18:43:21Z.
+ Aucune écriture de conf2 ni de conf. Aucune réponse HTTP ≥ 400. Aucune pageerror.
+ Console : 5 « Failed to load resource: net::ERR_FAILED », ce sont les abandons voulus.
+ Écritures de fond : smart_konto_schreiben (compte r9) ; la ressaisie de B est partie aussi par PATCH app_state state:ist (200).
+ Abandons au-fehlt (glocke_senden) : 1 par session à la connexion, sur les 6 sessions. S'y ajoutent, à l'essai 4, 1 après chaque Freigeben.
+   Soit 8 lots au_fehlt arrêtés. Aucun n'a atteint le serveur.
+
+CLOCHES (public.notifications créées, modifiées ou retirées depuis T0)
+ - P0 18:29:55Z : 0. au_fehlt : 225, 0 active, md5 d'état 2695f34d897f.
+ - Après la connexion (à chaque essai) : 0.
+ - Après le vidage de B (essai 3) et de C (essai 4) : aucune nouvelle (la seule ligne présente au vidage de C était le schicht_erfasst de B).
+ - P5 18:43:30Z : 2 cloches, schicht_erfasst, an = ma:(personne de test, profil r9-buero), quelle durchfuehrung-ok, créées à 18:42:12Z et 18:42:43Z.
+ - au_fehlt : 225, 0 active, md5 2695f34d897f, inchangé.
+ - Table : 13078 → 13080. push : non mesuré à part (aucune autre cloche).
+
+RELEVÉS P0 / P5 (staging)
+                                  P0 18:29:55Z                        P5 18:43:30Z
+ carte                            1036 · 88adf965b4c7                 1036 · 88adf965b4c7
+ clé n°184                        absente                             absente
+ state:durchfuehrung (app)        v224 ae666fad28bf                   v226 2fb8b6a6c126  (+2)
+ state:conf2 (app)                v249 3d76b09f8a57                   v249 3d76b09f8a57
+ state:conf (app)                 v83 99914b932bd3                    v83 99914b932bd3
+ state:ist (app)                  v306 a3076a867751                   v312 39042f3a3a12
+ state:zeitbefunde (app)          v38 5eada1bcd3ef                    v44 f3df2c9fa52f
+ state:notifv2                    v11880 6a5f58daae82                 v11880 6a5f58daae82
+ kv ist 12_1_1                    v2 54a6a1474fad 08–09 ok            v5 7cdf22fa6ab1 08–09 ok
+ kv ist 13_1_1                    v2 dd5e235dc81c 10–11 ok            v5 1dd47c7c3e10 10–11 ok
+ kv conf2 (test)                  v4 95cc077bb6be                     v4 95cc077bb6be
+ kv durchfuehrung (test)          v8 45c56e0f62c1                     v10 f2dc71dd32b4
+ kv zeitbefunde B / C             v2 / v2                             v5 / v5
+ b12:t1:p1 / b13:t1:p1            absentes                            durchgefuehrt / durchgefuehrt
+
+ÉCRITURES FAITES (toutes au staging)
+ 1. app_config read_from : + clé et − clé, 4 fois. ON 18:34:47Z, 18:36:11Z, 18:39:36Z, 18:41:23Z ; OFF 18:35:31Z, 18:37:23Z, 18:40:57Z, 18:43:28Z.
+ 2. Par l'écran, sur la personne de test seulement :
+    - state:ist 12_1_1 et 13_1_1 (vidage, ressaisie à l'heure du plan, Freigeben) ;
+    - state:zeitbefunde des deux Schichten ;
+    - state:durchfuehrung v224 → v226 (b12 et b13 « durchgefuehrt »).
+ 3. Indirect, attendu : 2 cloches schicht_erfasst vers ma:(test) ; smart_konto_schreiben (compte r9).
+ 4. auth.users : mot de passe de r9-lohn-1118 remis 6 fois par l'outil r9.
+ Rien d'autre. Aucun UPDATE SQL sur les données, aucun DELETE.
+
+ÉCARTS
+ - 4 essais au lieu d'un : 3 arrêts de mon script (deux pour la recherche de la ligne, un faux contrôle).
+   La clé a donc été allumée et éteinte 4 fois. Entre ces cycles, la carte est revenue chaque fois à 1036 · 88adf965b4c7.
+ - Le vidage de B s'est fait à l'essai 3, la ressaisie et le Freigeben à l'essai 4. B est resté sans Ist entre 18:40:16Z et 18:42:00Z.
+ - Le plan disait « ligne ist absente » après le vidage. En réalité, l'app laisse une tombe : la ligne kv reste, version +1, daten = null.
+ - L'Ist ressaisi porte « geprueft » : c'est le tampon du rôle lohn à l'écriture. Il ne porte aucune marque st avant Freigeben, comme prévu.
+ - Coupure levée par un drapeau et non par unrouteAll, pour garder la règle glocke jusqu'à la fermeture. Service worker bloqué dans le contexte de test.
+ - À chaque session et après chaque Freigeben, la sentinelle AbwesenheitWaechter a tenté un glocke_senden au_fehlt. Tous ont été abandonnés par la route.
+   Sans cette règle, l'incident du R9 n°114 se serait reproduit.
+ - Pendant la file d'attente, la ligne C affiche « Durchgeführt » avant l'envoi (défaut connu mt5j, déjà noté au plan).
+
+FICHIERS (scratchpad, hors bus ; les captures peuvent montrer des noms)
+ /tmp/claude-0/-home-user-josan-app/2e98bbe7-def5-599f-a6c2-f5f188e5ee30/scratchpad/r9-184/
+   lauf.cjs, lib.cjs, gesamt.sh, mesure.sh, sonde.cjs ; p0.txt, p5.txt, gesamt.log, lauf.json (essai 4) ; essai1-3-*.{log,json,txt} ; shots/
