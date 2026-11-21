@@ -128,8 +128,9 @@ describe("H7 · le boot du salarié et la Personalakte", () => {
     // APRÈS son passage — c'est ce qu'ASM-41-42 a fait basculer, à juste titre.
     // Ce qu'il interdit dans les deux cas : une ligne à moitié posée.
     const S = lire("src/modules/verwaltung/repository.js");
-    const ancienne = /sGet\(VERWALTUNG_KEY, null\), akteLesen\(\)\]\)/;
-    const posee = /sGet\(VERWALTUNG_KEY, null\), akteNoetig\(\) \? akteLesen\(\) : null\]\)/;
+    // VW-17 (nuit 21.11, n°10) : la lecture prend un 3e argument « aus » (tombée sans miroir) ; le crochet reste exigé entier.
+    const ancienne = /sGet\(VERWALTUNG_KEY, null(?:, aus)?\), akteLesen\(\)\]\)/;
+    const posee = /sGet\(VERWALTUNG_KEY, null(?:, aus)?\), akteNoetig\(\) \? akteLesen\(\) : null\]\)/;
     if (S.includes("akteNoetig")) {
       // État APRÈS l'assembleuse : le crochet est là, entier, et il est importé.
       expect(S, "la ligne de uebersicht() porte le crochet, au Wortlaut de la fiche").toMatch(posee);
