@@ -978,7 +978,7 @@ const kv = {
       let aktuell = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
       const anfang = aktuell.length;
       const ergebnis = [];
-      const geschrieben = []; // ce qui a RÉELLEMENT été posé (banc SPUR A13)
+      const geschrieben = []; const ersetzt = []; // ce qui a RÉELLEMENT été posé (banc SPUR A13) ; n°88 (nuit 21.11) : `ersetzt` = les ids dont le CONTENU a changé — leur accusé de lecture ne vaut plus (parité avec sende, S-085)
       let geaendert = false;
       for (const n of liste) {
         const neu = {
@@ -990,14 +990,14 @@ const kv = {
         if (n && n.id) {
           const vorhanden = aktuell.find((x) => x && x.id === n.id);
           if (meldungUnveraendert(vorhanden, neu)) { FRISCH.delete(vorhanden); ergebnis.push(vorhanden); continue; }
-          aktuell = aktuell.filter((x) => x.id !== n.id);
+          if (vorhanden) ersetzt.push(String(n.id)); aktuell = aktuell.filter((x) => x.id !== n.id);
         }
         aktuell = [...aktuell, neu];
         ergebnis.push(neu);
         geschrieben.push(neu);
         geaendert = true;
       }
-      if (geaendert) await sSet(KV_NOTIF_V2_KEY, await kuerzen(aktuell));
+      if (geaendert) await sSet(KV_NOTIF_V2_KEY, await kuerzen(aktuell)); if (ersetzt.length) await statusVergessenAlle(ersetzt);   // n°88 : UN effacement pour le lot, après l'écriture (best-effort, comme sende)
       for (const x of geschrieben) FRISCH.add(x); // 24.09 : seuls les ecrits partent au miroir push
       // 03.09.2026 — banc SPUR (A13) : même règle qu'à l'émission unitaire,
       // UNE seule ligne pour le LOT (le lot existe pour n'écrire qu'une fois ;
