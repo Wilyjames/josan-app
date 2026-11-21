@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-21T20:48:13.503Z",
+ "erzeugtAm": "2026-11-21T22:55:25.083Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 8088,
- "releve": 5613,
+ "releve": 5615,
  "noms": 5,
  "citations": 9,
  "dossier": [
@@ -4404,6 +4404,8 @@
       "ln.papier.zeitraum.von@src/modules/ln/components/LnManagementView.jsx:1844",
       "ln.papier.zeitraum@src/modules/ln/components/LnManagementView.jsx:1840",
       "ln.postfach@src/modules/ln/components/LnManagementView.jsx:1291[prop]",
+      "ln.sakra-kanal.team-oeffnen@src/modules/ln/components/LnManagementView.jsx:1414",
+      "ln.sakra-kanal.team@src/modules/ln/components/LnManagementView.jsx:1414",
       "ln.schicht.ln-art.wahl@src/modules/ln/components/LnManagementView.jsx:688",
       "ln.schicht.ln-art@src/modules/ln/components/LnManagementView.jsx:688",
       "ln.schicht.ln-hochladen@src/modules/ln/components/LnManagementView.jsx:688",

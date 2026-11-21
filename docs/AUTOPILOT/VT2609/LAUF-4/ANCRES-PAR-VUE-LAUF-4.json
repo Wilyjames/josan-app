@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-21T20:48:09.017Z",
+ "erzeugtAm": "2026-11-21T22:55:20.411Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4851,
+  "ancresDansLeCode": 4853,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -30790,6 +30790,16 @@
     "zeile": 1291
    },
    {
+    "anker": "ln.sakra-kanal.team",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 1414
+   },
+   {
+    "anker": "ln.sakra-kanal.team-oeffnen",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 1414
+   },
+   {
     "anker": "ln.schicht.ln-art",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
     "zeile": 688
@@ -58509,8 +58519,18 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 481,
+    "ancresDeLaVue": 483,
     "candidates": [
+     {
+      "anker": "ln.sakra-kanal.team",
+      "datei": "src/modules/ln/components/LnManagementView.jsx",
+      "zeile": 1414
+     },
+     {
+      "anker": "ln.sakra-kanal.team-oeffnen",
+      "datei": "src/modules/ln/components/LnManagementView.jsx",
+      "zeile": 1414
+     },
      {
       "anker": "ln.kanal.zuruecknehmen",
       "datei": "src/modules/ln/components/SakraKanal.jsx",
