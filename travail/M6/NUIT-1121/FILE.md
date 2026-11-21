@@ -2,8 +2,8 @@
 
 | # | lot | tête | genre | état |
 |---|---|---|---|---|
-| 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | app + migration 191000 | EN PROD 00:29:01Z (Ccg612Db) ; +5 en cours ; clé AUS |
-| 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) — EN PROD 01:36:12Z, registre 01:40:19Z, CTRL CLOS (p67a) | migration 20261120233000 | suite entière en cours (M6 1-2, ASM 3-4, Proj 5-6, CTRL 7-8) |
+| 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | app + migration 191000 | EN PROD 00:29:01Z (Ccg612Db), +5 vert ; clé gf:abteilung_steuerung_1119 AUS jusqu à capture vue par le propriétaire |
+| 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) — EN PROD 01:36:12Z, registre 01:40:19Z, CTRL CLOS (p67a) | migration 20261120233000 | EN PROD 01:36Z (migration 20261120233000), +10 vert, CLOS |
 | 3 | 2 clés ob01 (konto_verwaist, miete_ende_projekt) | — (prod read_from) | interrupteurs | EN PROD 00:49:00Z, carte 1021 abe497730558 ; lesefehler RETIRÉE (inerte) |
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @16cf0618bd (arbre 8fb50a9e95e0) | app, PAIE | CTRL klwp : RÉSERVE LEVÉE, CONFORME ; reste : OUI M3 + R4, suite entière, pose SEULE clé AUS ; allumage à part (OUI M3, R9, carte) |
 | 5 | schaden-fg-fahrer | m8/nuit-schaden-fg-fahrer-1121 @0cc6512497 (arbre 21ca2c173805) | client + migration 20261121000100 | rendu ; garde conducteur+passager PROUVÉE 27/27 (vvs1) ; migration AVANT le client ; SEUL |
@@ -74,7 +74,7 @@
 | 69 | ln-gesten-ehrlich | m8/nuit-ln-gesten-ehrlich-1121 @ea2a9c68f1 (arbre f5d778280b6f, evxg), EMPILÉ sur n°67 | planGesten.js ; toasts sans clé ; part Verlauf sous clé ln:gesten_ehrlich_1121 AUS (=== true, 5 témoins) | rouge 5 → vert 25/25 ; condition faite ; N2 après n°67 ; revue CTRL |
 | 70 | constats M8.ma r2 (2zs6) non corrigés : Plan.jsx l.609 Chat en Nur-Ansicht (mineur) ; TeamFil : MESURÉ b7ij, sans effet écran, retiré (banc = pièce de mesure, hors train) ; pastille Material (voulu 09.11, propriétaire Material) ; libellé l.37 sans traduction ; MaPlan repli mort | notés | — | aucun lot sans nouvelle preuve |
 | 71 | be-2309 chat : rouge DEV seul (import à froid de paletteTeam) — AUCUN effet en prod | m8/nuit-be2309-palette-1121 @0a8d906097 (arbre 53b90012cf07, xi1g) | maTeamB1/paletteLaden.js 3+/3− + paletteGefragt.js neuf ; chat/repository.js NON touché ; sans clé | banc be-2309 inchangé vert 2 passes ; CTRL sp73 CONFORME (bundle = base) ; train N2 |
-| 72 | kollision-gehalten | m8/nuit-kollision-gehalten-1121 @8fa1d58eec (arbre 77080031c01b, c6i5 ; fusion de 7bb3913653 à venir : conflit de banc t36/e1) | A toast sans clé ; B clé bestaetigung:kollision_gehalten_1121 AUS | rouge 8 → vert 562/562 ; NE PAS POSER SEUL : avec n°96 (cloche Disposition) ; après CONF2-1 ; copie M3 |
+| 72 | kollision-gehalten | m8/nuit-kollision-gehalten-1121 @b9467df000 (arbre 0d107718b463, aem1 ; fusion de N2, 548/548) | A toast sans clé ; B clé bestaetigung:kollision_gehalten_1121 AUS | rouge 8 → vert 562/562 ; NE PAS POSER SEUL : avec n°96 (cloche Disposition) ; après CONF2-1 ; copie M3 |
 | 73 | material-ausgabe-glocke | m8/nuit-material-ausgabe-glocke-1121 @253207d23b (arbre 5aaf9a81300d, 3a21), EMPILÉ sur n°56 | material/repository.js 2+/2− ; sans clé (cloche qui re-sonne, seit) | rouge 2 → vert 15/15 ; train N2 à la place de n°56 (le contient) ; SCHNAPPSCHUSS à rejouer par la chaîne |
 | 74 | ln-entfernen-reihenfolge | m8/nuit-ln-entfernen-reihenfolge-1121 @37e6c2fa37 (arbre b39afe663524, 3rjz), EMPILÉ sur n°69 | planGesten.js ; clé ln:entfernen_reihenfolge_1121 AUS ; effacement en tâche de fond après la phrase | 40/40 ; décisions faites ; train N3 ; revue CTRL |
 | 75 | material-storno-wartet | m8/nuit-material-storno-wartet-1121 @6df7c56841 (arbre e201ce6c00d9, hqn0), EMPILÉ sur n°73 | material/repository.js l.1815 1+/1− (await → void) ; sans clé (un geste n attend pas sa cloche) | rouge 2 → vert 17/17 ; train N2, nouvelle tête de la pile Material (56 ← 73 ← 75) |
@@ -103,6 +103,21 @@
 | 98 | 5 textes d erreur du chemin de la réponse (fehlerKlartext : vouvoiement, « Kollision (mehrdeutig) », semaine_nom, « Bitte erneut speichern », « Speicher voll ») (c6i5 c) | à F3 | texte seul, sans clé | train N3 |
 | 99 | css-sombre-team-kopfzahl | m8/nuit-css-sombre-team-kopfzahl-1121 @4f98302204 (arbre 77f92570afa0, omze), base N1 | kommRahmen.css l.274 1+/1− ; sans clé | rouge 2 → vert 78/78 ; train N3 |
 | 100 | Bestaetigen.jsx l.150 : bouton dangereux encre foncée sur rouge 2,06:1 (deux thèmes) (omze annoncé) | à F3 | JSX partagé → chaîne LAUF 4 ; sans clé | train N3 |
+| 101 | css-d-lohnmonat-feiertage : contraste Feiertage dans Lohn-Monat (App.jsx l.16070 réservée) (5482) | rien codé | App.jsx 1+/1− ; paie | ATTEND OUI M3 |
+| 102 | lohn-abrechnung-glocke : cloche du bulletin supprimé + pastille « neu » (bulletin A/B, App.jsx l.13879 réservée) (ctmb) | rien codé | paie | ATTEND OUI M3 |
+| 103 | zeitbefund : cloche « bitte qualifizieren » jamais retirée + 2 constats abwesenheit (whb7) | rien codé | paie / heures | ATTEND OUI M3 |
+| 104 | check-in corrigé à quatre yeux (team_checkin_korrigieren) : aucune cloche au travailleur (v4ef C) | rien codé | heures | ATTEND OUI M3 |
+| 105 | « Schulung zuweisen » : écrit côté serveur, aucun effet chez le travailleur (v4ef B) | rien codé | écran neuf ou cloche sous clé | DÉCISION DU PROPRIÉTAIRE |
+| 106 | dispoteam : envoi et réaction du canal Disposition↔Disposition attendent la cloche (v4ef E) | noté | aucun travailleur touché | plus tard (même forme que n°75/87) |
+| 107 | css-d-ma-angeheftet : barre « Angeheftet » du Sakra-Kanal ≥ 4,5:1 en sombre | m8/nuit-css-d-ma-angeheftet-1121 @6436389171 (poussée 04:21Z) | ma-app.js, CSS | RENDU F3 attendu |
+| 108 | netz:app_config_wache (enquête 34ce : saine) | — | interrupteur seul | EN DERNIER et SEULE ; 4 passes de staging manquent |
+| 109 | doublon probable d une fiche Mitarbeiter (mesure homonymes : 1 nom, 2 fiches) | constat | données | DÉCISION DU PROPRIÉTAIRE |
+| 110 | regard sur un profil Mitarbeiter à 390 px EN PROD (suite de n°33, demandé par CTRL) | — | aucun compte agent | AU PROPRIÉTAIRE, au matin |
+| 111 | questions de F3 : cibles tactiles 44 px (maison) ou 48 px (nuit) ? ; toute la Disposition lit state:projekte : voulu ? | — | les agents restent sur l option prudente | DÉCISION DU PROPRIÉTAIRE |
+| 112 | T-12 (d avant la nuit) | — | — | plus tard |
+| 113 | smart_konto 409 (d avant la nuit) | — | — | plus tard |
+| 114 | vws-zeile-2 (d avant la nuit) | — | — | plus tard |
+| 115 | teamleiter_lesen (d avant la nuit) | — | — | plus tard |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
