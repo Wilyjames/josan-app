@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:04 (Berlin). 308 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:06 (Berlin). 308 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -148,17 +148,17 @@ Mis à jour : 21/11 11:04 (Berlin). 308 sujets. Page : https://claude.ai/artifac
 | 113 | smart_konto 409 (d avant la nuit) | — | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
 | 114 | vws-zeile-2 (d avant la nuit) | — | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
 | 115 | teamleiter_lesen (d avant la nuit) | — | RÉOUVERT 10:00Z (ordre propriétaire : rien « plus tard ») : mesure ou lot en cours (sessions A-D/ASM/Projektierung, F3) |
-| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | OUI M3 POUR CODER (DECISIONS-36 B) : lot clé AUS, banc rouge→vert ; demandé à F3 10:0xZ |
-| 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | OUI M3 POUR CODER (DECISIONS-36 B) : lot clé AUS, banc rouge→vert ; demandé à F3 10:0xZ |
-| 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | OUI M3 POUR CODER (DECISIONS-36 B) : lot clé AUS, banc rouge→vert ; demandé à F3 10:0xZ |
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | OUI M3 POUR CODER (DECISIONS-36 B) : lot clé AUS, banc rouge→vert ; demandé à F3 10:0xZ |
-| 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | OUI M3 POUR CODER (DECISIONS-36 B) : lot clé AUS, banc rouge→vert ; demandé à F3 10:0xZ |
+| 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | F3 0lrh 10:05Z : CONF2-2 chez planung APRÈS R4 |
+| 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez ma (sur tête CONF2-1b d7fd95c631) |
+| 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez material (138/139/148/181 sur tête CONF2-1b d7fd95c631) |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez ma (sur tête CONF2-1b d7fd95c631) |
+| 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez personal |
 | 168 | [condition] avant d allumer bestaetigung:plan_tor_1121 : dire au propriétaire le prix (cas mêlés = ancienne clé) et la fenêtre « copie KV en retard » (kb1r, qeuw) | — | DÉCIDÉ 14A : allumer après OUI M3 et conditions cupy |
 | 174 | [question] au propriétaire : les agents peuvent-ils faire des écritures d essai au staging ? (5egx, zjb0) | — | F3 refuse sans ordre direct du propriétaire, pas de compte de test (xsiq) ; R9 M6 bloqué (login = UPDATE auth.users, interdit) → voie A ; 12B : compte de test par variables d'environnement, à fournir par le propriétaire |
 | 178 | [question] Fahrten saisies à la main ne comptent pas comme « véhicule utilisé » pour le Schaden (dwlx) | — | RENDU @6532d6f7ec, migration 20261121051500 (7cm0) ; ordre : migration n°5 → 20261121051500 → paquet → clé ; mesure schaden-md5 d'abord (n°258) |
 | 179 | [question] Schaden d un jour passé quand le mois est clos (monatsWache) (fuhrpark/CIRCUITS NOTES n°1) | — | RENDU @8c0af790ac (xbvm), empilé sur n°178 ; question : avertissement aussi pour le mois courant clos, ou « jour passé » seul ? |
-| 181 | [question] « zurücknehmen » efface toute l entrée de semaine du Mitarbeiter, refus compris : encore voulu ? (planung/CIRCUITS) | — | OUI M3 POUR CODER (DECISIONS-36 B) : lot clé AUS, banc rouge→vert ; demandé à F3 10:0xZ |
-| 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | M3 C : 3 clés paie restent AUS ; OUI pour le lot correctif de lohn:ist_durchfuehrung_schreiben_1118 (R9 en échec) → F3 |
+| 181 | [question] « zurücknehmen » efface toute l entrée de semaine du Mitarbeiter, refus compris : encore voulu ? (planung/CIRCUITS) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez material (138/139/148/181 sur tête CONF2-1b d7fd95c631) |
+| 184 | [clé] lohn:ist_durchfuehrung_schreiben_1118 (R9 en ÉCHEC, correctif à faire), lohn_nachweis_festsatz_zeile (mois témoin), lohn:zb_team_nur_sakra_1119 (à vérifier) (bn4d, 1hzp) | — | F3 0lrh 10:05Z : lot OUI CODER lancé chez lohn |
 | 189 | [lot] fuelreq-texte : « Kollision (veraltet) » brut dans 4 toasts Tank + texte d'échec faux de belegVerlustMelden ; texte seul, sans clé (reav, hwk4) | à ouvrir par F3 | tt() perdu CORRIGÉ @6f66198819 (eyvy) ; pile HN6 |
 | 211 | [constat] dates ISO restantes : Lohn-Monat › Feiertage « 2026-01-01 » (Lohn → M3) ; Statistik wirtschaft.js l.140 ; cloches UnterkunftUebersicht l.427/455 (4y83) | — | lots texte sans clé ; Lohn avec OUI M3 |
 | 212 | [lot] n°158 suite : même motif (geste qui attend sa cloche) dans unterkunft/aufenthaltEntfernen.js l.44/50, elPrime.js l.152, kautionSchluessel.js l.83 (f19u) | m8/nuit-uk-glocke-hintergrund-reste-1121 (en cours F3) | RENDU @c4b129b563 (o5la) ; pile HN6 ; suite bettGlocke = n°232 |
@@ -194,8 +194,8 @@ Mis à jour : 21/11 11:04 (Berlin). 308 sujets. Page : https://claude.ai/artifac
 | 275 | [lot] css-d-ckl-wer : contraste, CSS desktop, non paie (F3 kiu5, OUI M3 0euj) | m8/nuit-css-d-ckl-wer-1121 @9551629c70 | dans HN7 (tête 9551629c70 : bancs fiables sous charge, F3 sbcw) ; OUI M6 08:1xZ |
 | 276 | [lot] banc ln-glocken-tabellen-pglite (absente de FILE, signalée F3 kiu5) | m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786 | dans HN6 |
 | 282 | [lot] Lohn-Monat « ‹ › Heute » survol 2,36:1 (LohnkostenAblage.jsx l.42), DEMANDE 0x5b | m8/nuit-css-d-lohn-monat-survol-1121 @a91c332ce5 | RENDU par M8.css-desktop ; OUI M3 (0euj) ; dans HN7 |
-| 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @675615e20e (sur 0d7d3389d3) | idem n°287 ; CONF2-1 reste DERNIER de la pile |
-| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | à vérifier : base 726322de76, remède storage-miroir 4fc24b5237 inclus, SANS 43fd773060 ; puis suite entière 8 machines + CTRL |
+| 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @675615e20e (sur 0d7d3389d3) | F3 0lrh : rouge « gesendet 2→1 » expliqué = commit n°96 efe2391b78 (cloche sans clé voulue par M3), seul le compteur change ; dans le RENDU de la tête |
+| 293 | [lot] tête HN6+7 en UNE (M3 p7eb) — en cours chez F3 | m8/nuit-hotfix-n67-1121 @b62be1f409 | tête b62be1f409 PRÊTE depuis 09:20Z, vérifiée M6 10:1xZ : base 726322 oui, 4fc24b5237 oui, 43fd773060 absent, 274/275/276/282 dedans ; SUITE ENTIÈRE LANCÉE 10:1xZ (retard M6 : non lancée avant) |
 | 294 | [lot] remède storage-miroir-mesure-matrice : textes attendus l.312-320 (n°203 buero-fehlertext), rufe/codes inchangés (CTRL 01lh, M3 60pv) | m8/nuit-storage-miroir-texte-1121 @4fc24b5237 | dans la tête HN6+7 (n°293) |
 
 ## Train des bancs (6)
@@ -246,7 +246,7 @@ Mis à jour : 21/11 11:04 (Berlin). 308 sujets. Page : https://claude.ai/artifac
 | 279 | [lot] sakra-anwesen-mesure (n°19b, Sakra state:anwesen) | m8/nuit-sakra-anwesen-mesure-1121 @ba967cd769 (migration 20261121070100) | OUI M3 pose (pile des seuls) ; tête sur HN5 réparé |
 | 287 | [lot] tête de pose n°10 vw17 = HN5 réparé + lot (F3, M3 1mxf) | m8/nuit-pose-vw17-1121 @1653a228ba | tête 1653a228ba sur 726322 RENDUE (3eoa) ; OUI M3 ; suite entière à lancer (train des seuls empilé, proposé CTRL) |
 | 288 | [lot] tête de pose n°22 homonym = HN5 réparé + lot | m8/nuit-pose-homonym-1121 @79757d4384 | tête 79757d4384 sur 726322 RENDUE (nvuf), OUI M3 (92a1) ; suite entière à lancer |
-| 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | à coder par F3 + banc 403 simulé |
+| 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | F3 0lrh 10:05Z : lancé chez personal |
 
 ## Condition avant pose ou allumage (10)
 
@@ -366,7 +366,7 @@ Mis à jour : 21/11 11:04 (Berlin). 308 sujets. Page : https://claude.ai/artifac
 | 280 | [info] lot n180 : MESURE e18_01 scharf en prod et staging → Prüfung « LN abgelehnt » refusée 42501 (d7664f1d34) | — | intégré au n°239 / n°277 |
 | 281 | [info] lot point : POINT F3 07:30Z (kiu5) : 2 oubliées CSS, 1 absente, 2 têtes périmées | — | traité 08:1xZ : n°274-276, n°183, n°204 corrigés |
 | 283 | [constat] impression depuis le thème sombre : 66 vues illisibles (css-desktop 1uv2) | — | M3 : PLUS TARD, lot à part sous clé AUS, pas cette nuit |
-| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | M3 pijy 10:03Z : ANCIENS-VERDICT-M3.tsv corrigé (n°11 19 15 31 16 ABSORBÉS) ; 7 (n°33 29 4 30 6 28 27) + n°34 : remesure AVEC carte prod avant réécriture ; R5 n°29 → n°304 ABSORBÉ, R11 n°28 → n°307 |
+| 284 | [recensement] ANCIENS d'avant la nuit : 314 têtes HORS PROD avec effet (53 paie/Bestätigung, 33 temps, 228 autres) ; T44/T45 : seul vrai reste P54c (paie) + T44.3-5 illisibles (paie) | travail/M6/RECENSEMENT/README.md | F3 0lrh 10:05Z : étape 0 avec carte prod → R5 n°29, R6 n°4, R12 n°27, n°34 ABSORBÉS ; 25/31 absorbés ; restent R4 (planung), R7 (lnw), R10 (fuhrpark), R11 (projektierung) en mesure ; LOTS OUI CODER lancés (LOTS-OUI-CODER.md) |
 | 285 | [info] lot controle-plan : contrôles F3/M3 du plan M6 (FILE.md, délais) — M3 ia19 08:12Z, utqj 08:14Z | — | FILE corrigé 08:15Z (n°274-284) ; M3 utqj : M8 ne bâtit pas de 2e HN5, seulement les têtes de pose sur 0d7d3389d3 |
 | 286 | [lot] n°27 complément 3 (remède CTRL voie a, TransaktionsChat.jsx 2+/2−) — fait en DOUBLE avec le remède (b) de M6 0d7d3389d3, que CTRL a accepté (08:13Z) | m8/nuit-ks-chat-zuruecknehmen-1121 @43fd773060 | EXCEPTION M3 (33as, 08:48Z) : doublon du remède (b) déjà dans HN5 → RETIRÉ de HN7 ; inscrit EXCEPTIONS.tsv |
 | 290 | [décision] propriétaire 08:58Z : 2e déployeur = OUI, CLÉS SEULEMENT ; le code reste à une seule personne (M6) | — | TRANCHÉ M3 (fg0y) + CTRL (wvkt) 09:03Z : PAS de 2e déployeur cette nuit (F3 = staging, DECISIONS l.1555) ; M6 garde code + clés ; F3 PRÉPARE les cartes. À revoir avec le propriétaire ce soir |
