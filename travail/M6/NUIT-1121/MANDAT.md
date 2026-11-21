@@ -37,6 +37,7 @@ Ordre du propriétaire, 20.11 vers 23:30Z : un compte de plus, avec son coordina
   - `urlaub_kuerzung` ;
   - `ist_schritte` ;
   - `auth:ma_sitzung_id` (INTERDITE).
+  Aussi refusées : `josan.vorwarnen`, `ui:responsive_gesamt_fein`, `schreib_zeile.eventlog`, `smart.kein_modell` (arrêt d'urgence), `zeit:zf_mineurs`, et toute clé ArbZG (y compris `planung:arbzg_ausnahme_gf`).
   `ma:homonym_kein_namensrueckfall` reste AUS : elle déplacerait les Bestätigungen.
 
 ## Règles des bancs
