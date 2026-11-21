@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-21 07:29.
+Compile le 2026-11-21 09:44.
 
 ## Le compte
 
@@ -341,7 +341,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 182 | Q18 TRANCHÉE, AU-DELÀ DES DEUX BRANCHES PROPOSÉES : LA SÉRIE | code | METHODE-v10 | 1 | — |
 | 183 | L'ÉPREUVE FINALE DES MIGRATIONS, AVANT LE RESET FINAL. | code+dossier | METHODE-v10 | 1 | MIGRATIONS-ENDPRUEFUNG-2026-09-04 MIGRATIONS-ENDPRUEFUNG |
 | 184 | LA VÉRIFICATION DES MIGRATIONS VIT À TROIS ÉTAGES. Précise | code+dossier | METHODE-v10 | 1 | MIGRATIONS-ENDPRUEFUNG |
-| 185 | LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS | code | R01 | 4 | — |
+| 185 | LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS | code | R01 | 3 | — |
 | 186 | LE MOTEUR NE BLOQUE PLUS : IL TRANCHE, ET LES TESTS CONTINUENT. | code | METHODE-v10 | 1 | — |
 | 187 | LE PARALLÉLISME DE LA MESURE : SIX WORKERS, TOUJOURS. | code | METHODE-v10 | 1 | — |
 | 188 | UN DOSSIER TROP GROS SE DECOUPE, PAR LA MAIN QUI LE TIENT. | code | METHODE-v10 | 1 | — |
