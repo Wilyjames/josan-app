@@ -11,17 +11,17 @@ import { queryClient } from "../../../data/queryClient.js";
 import { fuhrparkRepository } from "../repository.js";
 import { fotosVorbereiten, fotosAblegen, FZ_FOTO_OHNE_NETZ_TEXT } from "../fotoAnhang.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { schadenJedesFahrzeugAn, genutzteFahrzeuge, schadenFehler, SCHADEN_ARTEN, SCHADEN_ART_WORT, SCHADEN_TEXTE, SCHADEN_MAX_TAGE } from "../schadenMelden.js";
+import { schadenJedesFahrzeugAn, schadenHandfahrtAn, genutzteFahrzeuge, schadenFehler, SCHADEN_ARTEN, SCHADEN_ART_WORT, SCHADEN_TEXTE, SCHADEN_MAX_TAGE } from "../schadenMelden.js";
 
 const lokal = (d) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 16); };
 
-export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], me = {}, toast, an, nurLesen = false }) {
+export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrten = [], me = {}, toast, an, nurLesen = false }) {
   const [offen, setOffen] = useState(false);
   const [fz, setFz] = useState(""), [art, setArt] = useState("schaden"), [zeit, setZeit] = useState(() => lokal(new Date()));
   const [ort, setOrt] = useState(""), [text, setText] = useState(""), [spaet, setSpaet] = useState(""), [foto, setFoto] = useState(null);
   const [fehler, setFehler] = useState(""), [busy, setBusy] = useState(false), [jetzt, setJetzt] = useState(() => Date.now());   // l'horloge lue à l'ouverture, pas au rendu
   if (!schadenJedesFahrzeugAn({ an }) || nurLesen) return null;
-  const genutzt = genutzteFahrzeuge({ fp, fahrgemeinschaften, ma: me });
+  const genutzt = genutzteFahrzeuge({ fp, fahrgemeinschaften, fahrten: schadenHandfahrtAn() ? fahrten : [], ma: me });   // NUIT 21.11 (n°178) : sous clé, les Fahrten saisies à la main comptent
   const liste = (fp.fahrzeuge || []).filter((f) => genutzt.includes(f.id));
   const fzId = fz || (liste[0] && liste[0].id) || "";
   const zp = zeit ? new Date(zeit) : new Date(jetzt);
