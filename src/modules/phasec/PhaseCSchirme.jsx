@@ -47,7 +47,7 @@ import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaeste
 // la recalculer ici ferait dater deux documents différemment le même chantier.
 import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION, kontrolleBesuchZeitraum, KONTROLLE_JE_BESUCH_SCHALTER } from "../../lib/kontrolle.js"; import { schalterAn } from "../../data/backendFlag.js";   // P84 (T41) : QCM D8 derrière un Schalter (Standard AUS)
 // Wortlaut 270 ④ — la QM-Freigabe du modèle : son magasin et sa porte.
-import { qmFreigabeRepository, QM_FREIGABEN_QK, freigabeVon } from "../projekte/qmFreigabe.js";
+import { qmFreigabeRepository, QM_FREIGABEN_QK, freigabeVon } from "../projekte/qmFreigabe.js"; import { gesperrteGeste } from "./freigabeSperre.js";   // n°241
 import { lnwPerioden } from "../../lib/lnw.js";
 // Wortlaut 248 — la sortie d'un document : le gabarit par son modèle, le
 // message et les destinataires (pur), et la porte de l'appareil.
@@ -809,9 +809,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  entier, comme celle qui signe : un prénom seul ne nomme personne.
   // ------------------------------------------------------------
   const kannFreigeben = darfSchreiben("qm_freigabe", drole, schreibRechte);
+  const freigabeLaeuftRef = useRef(null);   // n°241 : la libération en cours (ui:qm_freigabe_sperre, AUS)
   const freigabeGeste = async (tat) => {
     try {
-      const r = await tat();
+      const r = await gesperrteGeste(freigabeLaeuftRef, tat);
       qc.invalidateQueries({ queryKey: QM_FREIGABEN_QK });
       return r;
     } catch (e) {
