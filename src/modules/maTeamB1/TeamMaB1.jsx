@@ -204,7 +204,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
       if (einreichen) einreichen(e);
     }} /> : null;
   const dispo = ansicht === "dispo" ? <DispoFaden me={me} name={name} msgs={msgs} setMsgs={setMsgs} toast={toast || (() => {})} tt={tt} nurLesen={nurLesen}
-    quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} vb={vb} /> : null;
+    quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} vb={vb} glocke={glocke} /> : null;
   if (fil && !breit) return fil;
   if (dispo && !breit) return dispo;
   // B1-r7 (C.rel-k4 rh9k b) : au bureau le sous-écran de B2 s'ouvre dans le panneau de DROITE, la liste reste à gauche
