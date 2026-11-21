@@ -4,7 +4,7 @@
 
 Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vue, aucun profil, aucun thème. Aucun contrôle hors de sa carte. Les défauts trouvés sont des contrastes et deux boutons mal habillés.
 
-## Lots rendus (8)
+## Lots rendus (9)
 | lot | écran | défaut | branche (tête) | base |
 |---|---|---|---|---|
 | css-d-plan-ist-gold | Wochenplan, bandeau Plan / Ist | « 0 / n gemessen » 3,24:1 en clair | m8/nuit-css-d-plan-ist-gold-1121 (33c3c5467d) | 5e218490a6 |
@@ -29,7 +29,7 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 | Leistungsnachweise : ln (3 onglets + profondeur) | Administrator | « Quelle » 4,40:1 | « Einsatzzeitraum lt. Rechnung » vert 2,50:1 | constats (clair : marginal ; sombre : contrastes LNW pris par M8.css-mobile) |
 | Material : material, matverfolgung | Administrator | sain | sain | sain (1er niveau + profondeur) |
 | Kraftstoff : fuel | Administrator | défaut | « Freigegeben » 2,50:1, « Prüfung » 2,36:1 | clair : lot css-d-kraftstoff-datum ; sombre : pris par M8.css-mobile (styles.js l. 2744–3049) |
-| Kommunikation : showroom, wa, unbest, durchfuehrung, antr, abwesenheiten | Administrator | sain | sain | sain ; showroom : bouton « Archiviert » coupé de 7 px à droite (à vérifier) |
+| Kommunikation : showroom, wa, unbest, durchfuehrung, antr, abwesenheiten | Administrator | sain | sain | sain (1er niveau + profondeur) |
 | Fuhrpark : 11 vues | Administrator | sain | sain | sain (1er niveau + profondeur) |
 | Unterkunft, Fahrgemeinschaft | Administrator | sain | défauts | lots css-d-uk-leerstand, css-d-uk-csv ; carte « kein Vertrag angelegt » volontairement estompée (opacité .65) : constat |
 | Personal : dokumente (13 onglets), schulungen, urlaubverw, bestaetigungen, kosten, psakleidung, medizinisch | Administrator | sain | sain | sain (1er niveau + profondeur) |
@@ -43,7 +43,7 @@ Résultat d'ensemble : AUCUN débordement horizontal (scrollWidth) sur aucune vu
 1. LNW, clair : pastille « Quelle » (.wchip nue) 4,40:1 — marginal ; la .wchip nue n'est sous 4,5:1 que là et dans le Lohn-Monat (3,88:1, autre couple de couleurs) : pas un défaut général.
 2. Lohn-Monat › Zuschläge & Feiertage, clair : pastilles de date 3,88:1 — écran Lohn, attend un OUI de M3.
 3. Unterkunft › Verträge : pastille ambre d'une carte estompée (opacité .65) 2,76:1 / 3,70:1 — estompage voulu.
-4. Kommunikation (Team) : bouton « Archiviert » coupé de 7 px par `aside.left{overflow:hidden}` — non vérifié en capture.
+4. Kommunikation (Team) : bouton « Archiviert » « coupé de 7 px » — vérifié en capture : ligne sans bord, rien de visible n'est coupé. Fausse alerte, écartée.
 5. MA-App : « 4 überfällig » (.mx-team-ueber) 3,87:1 en clair ; sous-titre du bouton or « QR-Code scannen » 3,62:1 — règles partagées avec le mobile.
 6. Fausses alertes écartées : listes JosanWahl « hors écran » (clic synthétique sans défilement), chevauchements de la cloche et des feuilles au-dessus du contenu, émoji posé dans le champ du chat.
 
