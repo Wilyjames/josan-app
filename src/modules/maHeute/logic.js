@@ -5,6 +5,7 @@ import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { gleicherName, clean } from "../../lib/format.js";
 import { maeClientAn } from "../bestaetigung/maeClient.js";
+import { heuteHomonymAn } from "./homonymSchalter.js";
 import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
  export function abZeit(u) { const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim()); return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : ""; }  /** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul. *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
 /** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
@@ -43,9 +44,10 @@ function schichtEndeMin(s) {
 }
 
 /** 21.11.2026 (M8, homonymes) : « ma » Schicht — la règle du Plan (einsatzsteuerung/meineSchicht.js `istMeineSchicht`,
- *  ma/MaPlan.jsx:206). Sous mae:client, quand la case ET la session portent un maId, lui seul décide ; sinon le nom.
- *  AUS : le nom seul, comme avant. */
+ *  ma/MaPlan.jsx:206). Sous maheute:homonym_maid_1121 (AUS par défaut, verdict M6) ET mae:client, quand la case ET la
+ *  session portent un maId, lui seul décide ; sinon le nom. AUS : le nom seul, comme avant. */
 function meineSchicht(e, name, maId) {
+  if (!heuteHomonymAn()) return gleicherName(e && e.name, name);
   const zelle = clean((e && e.maId) || ""), fiche = clean(maId || "");
   if (maeClientAn() && zelle && fiche) return zelle === fiche;
   return gleicherName(e && e.name, name);

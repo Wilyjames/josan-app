@@ -8,11 +8,14 @@
 //  voyait la Schicht de ma-1 comme la sienne, avec son bouton de check-in, et
 //  son vrai collègue homonyme manquait dans « Team ».
 //  Sous mae:client AUS : rien ne change (le nom, comme avant).
+//  Verdict M6 (21.11) : le correctif passe SOUS UNE CLÉ NEUVE, AUS par défaut,
+//  maheute:homonym_maid_1121. Clé AUS = la base, mae:client allumée ou non.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-const AN = { wert: true };
+const AN = { wert: true }, KLE = { wert: true };
 vi.mock("../../bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => AN.wert }));
+vi.mock("../homonymSchalter.js", () => ({ HEUTE_HOMONYM: "maheute:homonym_maid_1121", heuteHomonymAn: () => KLE.wert }));
 
 import { emptyBlock } from "../../../lib/woche.js";
 import { heuteSchichten, wocheMoSo } from "../logic.js";
@@ -32,9 +35,9 @@ const JETZT = new Date(2026, 10, 25, 10, 0, 0);
 const daten = (blocks) => ({ stammdaten: { mitarbeiter: [{ id: "ma-1", name: N }, { id: "ma-2", name: N }] },
   weeks: [{ tag: "23.11-29.11.26", monday: new Date(2026, 10, 23).toISOString(), blocks }] });
 
-beforeEach(() => { AN.wert = true; });
+beforeEach(() => { AN.wert = true; KLE.wert = true; });
 
-describe("Heute — deux fiches du même nom (mae:client an)", () => {
+describe("Heute — deux fiches du même nom (clé du lot an, mae:client an)", () => {
   it("heuteSchichten ne rend que la Schicht de SA fiche", () => {
     const d = daten([kasten("ERFUNDEN-NORD", 2, "07:00-15:00", ["ma-1"]), kasten("ERFUNDEN-SUED", 2, "14:00-22:00", ["ma-2"])]);
     expect(heuteSchichten(d, N, "ma-2", JETZT).map((s) => s.baustelle)).toEqual(["ERFUNDEN-SUED"]);
@@ -64,5 +67,40 @@ describe("Heute — deux fiches du même nom (mae:client an)", () => {
     const d = daten([kasten("ERFUNDEN-NORD", 2, "07:00-15:00", ["ma-1"]), kasten("ERFUNDEN-SUED", 2, "14:00-22:00", ["ma-2"])]);
     expect(heuteSchichten(d, N, "ma-2", JETZT)).toHaveLength(2);
     expect(wocheMoSo(d, N, JETZT, "ma-2").find((t) => t.idx === 2).schichten).toHaveLength(2);
+  });
+});
+
+describe("Heute — clé du lot AUS (défaut) : la base, mae:client allumée", () => {
+  beforeEach(() => { KLE.wert = false; AN.wert = true; });
+
+  it("heuteSchichten rend les deux Schichten du nom, comme la base", () => {
+    const d = daten([kasten("ERFUNDEN-NORD", 2, "07:00-15:00", ["ma-1"]), kasten("ERFUNDEN-SUED", 2, "14:00-22:00", ["ma-2"])]);
+    expect(heuteSchichten(d, N, "ma-2", JETZT).map((s) => s.baustelle)).toEqual(["ERFUNDEN-NORD", "ERFUNDEN-SUED"]);
+  });
+
+  it("l'homonyme du même Kasten n'est pas dans l'équipe, comme la base", () => {
+    const d = daten([kasten("ERFUNDEN-NORD", 2, "07:00-15:00", ["ma-1", "ma-2"])]);
+    const meine = heuteSchichten(d, N, "ma-2", JETZT);
+    expect(meine).toHaveLength(2);
+    expect(meine[0].team).toEqual([]);
+  });
+
+  it("wocheMoSo compte les deux Schichten du nom, avec ou sans maId passé", () => {
+    const d = daten([kasten("ERFUNDEN-NORD", 2, "07:00-15:00", ["ma-1"]), kasten("ERFUNDEN-SUED", 2, "14:00-22:00", ["ma-2"])]);
+    const mit = wocheMoSo(d, N, JETZT, "ma-2"), ohne = wocheMoSo(d, N, JETZT);
+    expect(mit.find((t) => t.idx === 2).schichten).toHaveLength(2);
+    expect(JSON.stringify(mit)).toBe(JSON.stringify(ohne));
+  });
+});
+
+describe("l'interrupteur lu pour de vrai", () => {
+  it("absent = AUS ; seule la valeur « an » allume", async () => {
+    const { _readFromFuerBank } = await vi.importActual("../../../data/backendFlag.js");
+    const echt = await vi.importActual("../homonymSchalter.js");
+    expect(echt.HEUTE_HOMONYM).toBe("maheute:homonym_maid_1121");
+    _readFromFuerBank({}); expect(echt.heuteHomonymAn()).toBe(false);
+    _readFromFuerBank({ [echt.HEUTE_HOMONYM]: "true" }); expect(echt.heuteHomonymAn()).toBe(false);
+    _readFromFuerBank({ [echt.HEUTE_HOMONYM]: "an" }); expect(echt.heuteHomonymAn()).toBe(true);
+    _readFromFuerBank({});
   });
 });
