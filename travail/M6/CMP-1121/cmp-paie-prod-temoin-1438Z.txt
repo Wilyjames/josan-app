@@ -1,0 +1,9 @@
+cmp-paie-nov v4 81401788c3 — TÉMOIN PRODUCTION lecture seule (OUI M3 f4cd, OUI CTRL 14:3xZ), lancé par M6. Sortie SANS --montants-local (0 chaîne de type montant vérifiée).
+Carte prod relue juste avant : 1044 clés · md5 e98cf09d45f7 = carte-prod-1409Z.tsv (--carte). Même sha 910f842c21 des deux côtés. Fin 14:40:14Z, rc=1.
+cmp-paie 2026-11 · monde production · carte fichier (deux côtés +0/−0 ; avant +0/−0 ; après +0/−1)
+avant 910f842c21 : lignes 39 (Baustelle 39, Büro 0) · md5 1ec14d2ac4fc2f621f36b43be79caeae
+après 910f842c21 : lignes 39 (Baustelle 39, Büro 0) · md5 96f6f553cf9ec1f7360cf599d4035850
+VERDICT : DIFFÉRENT
+champs qui diffèrent : brutto − · auszahlung − · aufstockung − · md5 lignes ≠
+
+LECTURE M6 : DIFFÉRENT avec lohn:minijob_baustelle_mindest AUS d'un seul côté (champs brutto −, auszahlung −, aufstockung −). L'outil VOIT l'écart → témoin PROUVÉ. grundlohn_je_satz NON lancé (inutile). Aucun autre lancement prod. G3 se débloque clé par clé, avec OUI M3 sur chaque carte.

@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 15:38 (Berlin). 403 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 15:40 (Berlin). 403 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -236,7 +236,7 @@ Mis à jour : 21/11 15:38 (Berlin). 403 sujets. Page : https://claude.ai/artifac
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
 | 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c @cb8ad7cb82 + chaîne b6e2fc130d (banc LAUF-4 320/320). Suite COMPLÈTE : T1 M6 EXIT 0 (1132 ok / 6 sautés ; 9715 ok, 0 rouge) ; T8 suite-B EXIT 0 (0 rouge, 5 sautés nommés) ; T2/piège M6 en cours ; T3/T4 A, T5 C, T6/T7 D en cours. Sautés de T1/T2 nommés par une passe json après. → verdict de pose CTRL |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
-| 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | v4 CONFORME. Staging même sha ×2 IDENTIQUE ; 3 témoins clé IDENTIQUE (données). Témoin : (a) sha jetable m8/cmp-temoin-1121 au staging (M3 od9w, CTRL revoit la branche d'abord) OU (b) prod lecture seule minijob_baustelle_mindest (OUI M3 f4cd ; OUI CTRL demandé, CTRL avait dit « aucune lecture prod »). Le 1er DIFFÉRENT débloque G3, clé par clé avec OUI M3 par carte. |
+| 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | v4 81401788c3 PROUVÉ : témoin PROD lecture seule 14:40Z (minijob_baustelle_mindest AUS d'un côté) → DIFFÉRENT (brutto −, auszahlung −, aufstockung −), rc 1, sans montant. Staging même sha ×2 IDENTIQUE. → G3 débloqué clé par clé (cmp avant/après + OUI M3 par carte). Rapports travail/M6/CMP-1121/ |
 
 ## Trains en tests (pile v8) (3)
 
