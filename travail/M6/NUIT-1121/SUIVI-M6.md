@@ -272,7 +272,7 @@ Mis à jour : 22/11 00:43 (Berlin). 440 sujets. Page : https://claude.ai/artifac
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) v8g étage 2 ; CTRL CONFORME ; tête finale v8g 71d1beb295 ; suite complète lancée 23:01Z ; R9 homonyme + renommé après la pose, avant allumage |
-| 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @0ebe0671c9 | v8g étage 1 ; OUI M3 + CTRL CONFORME (bancs 259 f 4794 ✓) ; tête finale v8g 71d1beb295 ; suite complète lancée 23:01Z |
+| 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @e1798eee0d (0ebe0671c9 remplacé : rouge agenten-bauB) | v8g étage 1 ; OUI M3 + CTRL CONFORME (bancs 259 f 4794 ✓) ; tête finale v8g 71d1beb295 ; suite complète lancée 23:01Z |
 | 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) v8g étage 3 ; tête finale 71d1beb295 CONFORME CTRL (réf index-B1BYRaKI.js) ; suite : T5 VERTE hors charge (ckl-wer-kontrast vert seul) + garde lanceur ; T1-T4, T6-T8, piège en cours |
 
 ## Train des bancs (5)
