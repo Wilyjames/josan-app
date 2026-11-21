@@ -35,7 +35,7 @@ import { relanceStufe, stundenBisNaechste, BESTAETIGUNG_QUELLEN, QUELLE_WORT } f
 import { rechteDienst } from "../../../lib/dienste.js";
 import { sKey, wKey, schichtEnde, farbeFuer, standProPerson } from "../logic.js";
 import { useMinutenTakt } from "../hooks.js";
-import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js"; import { rufSchluesselFuer } from "../sendeSchluessel.js";
+import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js"; import { rufSchluesselFuer } from "../sendeSchluessel.js"; import { erinnernGlockeAn, erinnerungenAblegenMitGlocke } from "../erinnernGlocke.js";
 // 16.10.2026 · BUGS-947 S095-7/S095-8 — la projection v1 se bâtit sur ce que
 // le MAGASIN porte, pas sur la copie que ce rendu-ci a reçue en props.
 import { sGet } from "../../../lib/storage.js";
@@ -337,8 +337,8 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       erreichbar.forEach(({ z }) => { const tel = telOf(z.name);
         if (tel) window.open(waLink(tel, erinnerText(z)), "_blank", "noopener"); });
       await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));
-      setMsgs([...(msgs || []), ...add]);
-      toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1${rest}`);
+      const abgelegt = erinnernGlockeAn() ? await erinnerungenAblegenMitGlocke({ add, msgs, setMsgs }) : (setMsgs([...(msgs || []), ...add]), true);   // M8 nuit 21.11 : sous la clé bestaetigung:erinnern_glocke_1121 (AUS), liste fraîche + verdict + cloche en tâche de fond (erinnernGlocke.js)
+      if (abgelegt) toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1${rest}`);
       ub.refresh();
     } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
