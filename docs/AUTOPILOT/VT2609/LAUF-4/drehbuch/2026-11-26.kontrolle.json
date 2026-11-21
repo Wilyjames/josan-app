@@ -60521,7 +60521,16 @@
    "tor": "notificationsRepository.zurueckziehen",
    "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
-    "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3"
+    "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:notifv2"
+     },
+     "quelle": "src/modules/notifications/repository.js:858"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -60591,14 +60600,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Kollision: {key}",
+    "motif": "Kollision: state:notifv2",
     "quelle": "src/supabase.js:386",
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
+      "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "lacune": "la porte écrit par une rpc du serveur (glocke_senden) : la requête interdite est cet appel, et ses arguments se lisent à la main"
+      "clefQuelle": "src/modules/notifications/repository.js:858"
      },
      {
       "was": "état final",
@@ -60618,13 +60627,13 @@
      "zeile": "src/modules/notifications/repository.js:858",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
-     "motif": "Kollision: {key}",
+     "motif": "Kollision: state:notifv2",
      "quelle": "src/supabase.js:386",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: {key}",
-      "lacune": "la porte écrit par une rpc du serveur (glocke_senden) : la requête interdite est cet appel, et ses arguments se lisent à la main"
+      "motif": "Kollision: state:notifv2",
+      "clefQuelle": "src/modules/notifications/repository.js:858"
      },
      "endzustand": "la cloche du premier onglet est retirée ; le retrait du second passe par kvSendeKette et non par sSeriell (repository.js:761-768), donc pas de rejeu après la Kollision : l'erreur remonte et sa cloche reste dans state:notifv2"
     }

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-21T17:32:27.911Z",
+ "erzeugtAm": "2026-11-21T18:43:45.323Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -16724,6 +16724,7 @@
    "navigateur": [
     "josan.glocke.rueckzug",
     "josan.glocke.warteschlange",
+    "josan.schichtGlockeSoldeOffen",
     "v2:bestaetigung:antwort_ohne_netz",
     "v2:boot_auto_neu_laden",
     "v2:schalter_gemerkt",
@@ -16799,6 +16800,15 @@
       "notificationsRepository.sende@src/modules/bestaetigung/repository.js:60",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:josan.schichtGlockeSoldeOffen": {
+     "ecrit": "src/modules/notifications/repository.js:2633",
+     "par": [
+      "src/modules/notifications/repository.js#schichtGlockenErledigen@src/modules/bestaetigung/repository.js:389",
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/notifications/repository.js:2309",
+      "src/modules/notifications/repository.js#soldeMerken@src/modules/notifications/repository.js:2317",
+      "src/modules/notifications/repository.js#soldeSchreiben@src/modules/notifications/repository.js:2641"
      ]
     },
     "lokal:v2:bestaetigung:antwort_ohne_netz": {
@@ -17513,6 +17523,7 @@
    "navigateur": [
     "josan.glocke.rueckzug",
     "josan.glocke.warteschlange",
+    "josan.schichtGlockeSoldeOffen",
     "v2:bestaetigung:antwort_ohne_netz",
     "v2:boot_auto_neu_laden",
     "v2:schalter_gemerkt",
@@ -17588,6 +17599,14 @@
       "notificationsRepository.sende@src/modules/bestaetigung/repository.js:60",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
+    },
+    "lokal:josan.schichtGlockeSoldeOffen": {
+     "ecrit": "src/modules/notifications/repository.js:2633",
+     "par": [
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:426",
+      "src/modules/notifications/repository.js#soldeMerken@src/modules/notifications/repository.js:2317",
+      "src/modules/notifications/repository.js#soldeSchreiben@src/modules/notifications/repository.js:2641"
      ]
     },
     "lokal:v2:bestaetigung:antwort_ohne_netz": {
@@ -172238,6 +172257,7 @@
    "navigateur": [
     "josan.glocke.rueckzug",
     "josan.glocke.warteschlange",
+    "josan.schichtGlockeSoldeOffen",
     "v2:boot_auto_neu_laden",
     "v2:schalter_gemerkt",
     "verlauf:offen"
@@ -172315,6 +172335,14 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2326",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1618",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
+     ]
+    },
+    "lokal:josan.schichtGlockeSoldeOffen": {
+     "ecrit": "src/modules/notifications/repository.js:2633",
+     "par": [
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:875",
+      "src/modules/notifications/repository.js#soldeMerken@src/modules/notifications/repository.js:2317",
+      "src/modules/notifications/repository.js#soldeSchreiben@src/modules/notifications/repository.js:2641"
      ]
     },
     "lokal:v2:boot_auto_neu_laden": {
