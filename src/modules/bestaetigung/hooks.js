@@ -18,7 +18,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
 import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus, antwortProjektion, wocheNachZellenBestaetigen } from "./befehle.js"; import { maeClientAn } from "./maeClient.js";   // D5 (39) : sous mae:client, une écriture par nom de CELLULE (M3)
 import { unbestaetigteZeilen } from "./rueck.js"; import { weekEinsaetze } from "../../lib/woche.js";
-import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js"; import { antwortGehalten, kollisionGehaltenAn } from "./kollisionGehalten.js";
+import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js"; import { antwortGehalten, kollisionGehaltenAn, wocheGehalten } from "./kollisionGehalten.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   wochenBilanz, farbeFuer, sKey, schnappschuss,
@@ -146,7 +146,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
         einzeln: async (e) => {
           ({ auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null }));
         } });
-      } catch (err) { if (vorher) queryClient.setQueryData(qk, vorher); else queryClient.removeQueries({ queryKey: qk, exact: true }); try { refresh(); } catch { /* relecture best-effort */ } throw err; }   // AUDIT2-1113 A2-gestes-15 : un échec PARTIEL (semaine écrite, une Schicht refusée) relit le magasin — l'écran ne remontre pas « offen » ce qui est confirmé
+      } catch (err) { const gehalten = wocheGehalten(err, week, [...liste.faellige, ...liste.aktualisiert]); if (gehalten) { try { err.wocheGehalten = true; } catch { /* erreur gelée : le toast garde sa phrase */ } } if (gehalten && kollisionGehaltenAn()) throw err;   /* n°97 : semaine GARDÉE en file — marquée pour le toast (sans clé) ; sous bestaetigung:kollision_gehalten_1121 (AUS) l'affichage reste */ if (vorher) queryClient.setQueryData(qk, vorher); else queryClient.removeQueries({ queryKey: qk, exact: true }); try { refresh(); } catch { /* relecture best-effort */ } throw err; }   // AUDIT2-1113 A2-gestes-15 : un échec PARTIEL (semaine écrite, une Schicht refusée) relit le magasin — l'écran ne remontre pas « offen » ce qui est confirmé
       const gruen = projektionAus(auswirkungen);
       if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
       refresh();
