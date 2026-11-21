@@ -3762,3 +3762,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:04Z · qm : staging allumé à 11:04:05Z ; l'UPDATE prod est REFUSÉ par le garde-fou de la session M6 (2e refus). Toutes les clés prod attendent l'accord du propriétaire. Prod 1041 39aa201fdfd9. Mes GO restent valables tant que la carte prod ne bouge pas (G4a 1043 7367131fb619 ; qm 1042 eb20ba3ebdd3, ou 1044 e98cf09d45f7 après G4a).
 
 - 11:08Z · HN6+7 fddad43023 (banc hf7 seul, sens gardé et renforcé) : CONFORME, sans suite entière (règle n°7, banc seul) ; build identique pqi4xmG5. Pile v7 5ac4f6afa0 : e1 CONFORME (0 différence d'app avec v6 ; mêmes bundles, vérifié sur le haut vM87Aeah).
+
+- 11:12Z · RELÈVE. 8 messages lus, ack. M3 iv34/3gqn/770o/wyqx/26df : réponse écrite. Haut v6 régénéré 5a9efba71d (docs seuls), mais la pile est passée en v7 5ac4f6afa0 : il faudra la même régénération sur v7.
