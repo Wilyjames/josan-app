@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(rgPruefungGlocke(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
 import { entwurfVeraltet } from "./entwurfVeraltet.js";   // MT-05 · P064-02, sous clé AUS
 import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js"; import "./stueckJuge.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-01 (12.11) : interrupteur material.fiche_fassung (fin du fichier)
@@ -141,7 +141,7 @@ const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammd
 // Une seule autorité pour lire un nombre — ici comme au formulaire.
 const zahl = (v) => mengeZahl(v);
 const materialMelden = (n) => notificationsRepository.sende(n)
-  .catch((e) => console.warn("[material] notification", e)); const materialAusgegebenNotif = (maId, o) => ({ ...uebernommenOhneSeit(maId, o), seit: new Date().toISOString() });   // NUIT 21.11 : l'instant de l'ACTE dans « Material übernommen » — sans lui, une 2e sortie identique (ou un Storno levé) réémet la même cloche, que `sende` et glocke_senden gardent LUE
+  .catch((e) => console.warn("[material] notification", e)); const materialAusgegebenNotif = (maId, o) => ({ ...uebernommenOhneSeit(maId, o), seit: new Date().toISOString() }); const RG_PRUEFUNG_GLOCKE = "material:rueckgabe_pruefung_glocke_1121"; const rgPruefungGlockeAn = () => { try { return schalterAn(RG_PRUEFUNG_GLOCKE) === true; } catch { return false; } }; const rgPruefungGlocke = (notiz) => ({ ...materialRueckgabePruefungNotif(notiz), ...(rgPruefungGlockeAn() && notiz && notiz.rgId ? { id: "mat-rg-pruefung:" + notiz.rgId } : {}) }); const rgPruefungGlockeWeg = (id) => { if (rgPruefungGlockeAn()) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("mat-rg-pruefung:" + id)).catch(() => {}); };   // NUIT 21.11 : l'instant de l'ACTE dans « Material übernommen » — sans lui, une 2e sortie identique (ou un Storno levé) réémet la même cloche, que `sende` et glocke_senden gardent LUE · clé AUS par défaut (docs/schalter/material-rueckgabe-pruefung-glocke-1121.md) : « Material-Rückgabe prüfen » porte l'id de SA Rückgabe et tombe à la décision, jamais attendue
 const meldeNiedrigenBestand = (artikel) => {
   if (artikel && artikel.mindest != null && Number(artikel.bestand) < Number(artikel.mindest))
     materialMelden(materialBestandNiedrigNotif(artikel));
@@ -1919,7 +1919,7 @@ const kv = {
       grund: neu.notiz || null, dateien: neu.fotoId ? [neu.fotoId] : null,
       details: { artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
         baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } }; if (!wartet) await logEreignis({ ...meldeVerlauf, aktion: "rueckgabe_eingereicht" });   // r363.6 (K1-BAU-3636-A) : le code reste LITTÉRAL dans la porte — le balayage du Verlauf (aktionen-balayage.js) ne lit que `aktion:` DANS `logEreignis(…)` ; par la variable seule, le code vivant passait pour mort sans être historique
-    const meldeNotiz = { artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName }; if (wartet) ausstehendMeldungSetzen(neu.id, { verlauf: meldeVerlauf, notiz: meldeNotiz }); else materialMelden(materialRueckgabePruefungNotif(meldeNotiz)); if (wartet) return { ...neu, wartetAufNetz: true }; if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
+    const meldeNotiz = { artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName, ...(rgPruefungGlockeAn() ? { rgId: neu.id } : {}) }; if (wartet) ausstehendMeldungSetzen(neu.id, { verlauf: meldeVerlauf, notiz: meldeNotiz }); else materialMelden(rgPruefungGlocke(meldeNotiz)); if (wartet) return { ...neu, wartetAufNetz: true }; if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
     return neu;
   },
 
@@ -2022,7 +2022,7 @@ const kv = {
         maId: alt.maId || null, maName: alt.maName || null,
         einheitNr: alt.einheitNr ?? null, zustand: alt.zustand || "einsatzbereit",
         bewegungId: rueckBewegung ? rueckBewegung.id : null } });
-    if (alt.maId) materialMelden(materialRueckgabeEntschiedenNotif(alt.maId, {
+    rgPruefungGlockeWeg(id); if (alt.maId) materialMelden(materialRueckgabeEntschiedenNotif(alt.maId, {
       artikel: artikel && artikel.name, status, notiz: clean(notiz) || null,
     }));
     return entschieden;
