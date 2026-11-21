@@ -1,18 +1,23 @@
-# M8.material — circuits (tenu à chaque RENDU ; dernière mise à jour 2026-11-21T00:15Z)
+# M8.material — circuits (tenu à chaque RENDU ; dernière mise à jour 2026-11-21T00:33Z)
+
+Légende de l'état : « sain (lu) » = code lu en entier pour ce circuit · « sondé » = sondage ciblé (cloches, dates UTC/Berlin, textes allemands, bancs du module), pas une lecture ligne à ligne · « défaut → lot » · « non corrigé ».
 
 | module | circuit | état |
 |---|---|---|
-| (transversal) | bancs à date fixe 22.11 → 31.12 | balayage à horloge décalée en cours (1068 bancs) |
-| material | « Nicht erhalten » : signalement MA → tâche Materialverwaltung → remise → fermeture | DÉFAUT → lot m8/nuit-material-nichterhalten-1121 (rendu) |
-| material | Ausgabe / Rücknahme (Lager, Disposition) → « Noch bei mir » / bestätigen | pas encore lu |
-| material | Bedarf demandé par le travailleur → réponse | pas encore lu |
-| material | PSA | pas encore lu |
-| material | Mietmaterial | pas encore lu (banc p084-05 : chez F3) |
-| anschlaege | publication → lecture / confirmation → retour | pas encore lu |
-| arbeitsunfall | déclaration → Verbandbuch | pas encore lu (candidat : date « Stand » du PDF prise en UTC) |
-| pflichten | | pas encore lu |
-| audit (QM) | | pas encore lu |
-| erfahrung | | pas encore lu |
-| notation | | pas encore lu |
-| navigation / schale / gemeinsam | onglets par profil, cloches du cadre | pas encore lu |
-| tutorial / tutorial-integriert | | pas encore lu |
+| (transversal) | bancs à date fixe 22.11 → 31.12 | FAIT — liste rendue (BANCS-DATE-FIXE.md) : 1 banc, uk11 (Unterkunft), rouge le 01.12 ; second passage « nuit du 01.12 » en cours |
+| material | « Nicht erhalten » : signalement MA → tâche Materialverwaltung → remise → fermeture | DÉFAUT → lot m8/nuit-material-nichterhalten-1121 (rendu, 2e tête cfdd8b6e) |
+| material | Ausgabe / Übergabe (Lager) → cloche MA → annehmen / Teilannahme / ablehnen → cloche Lager | sondé : chaque geste a sa cloche dans les deux sens (repository.js l. 1051, 1391, 1513, 1815, 2025, 2169, 2286, 2456) ; pas de défaut prouvé |
+| material | Rückgabe MA → Prüfung → Freigabe / Ablehnung → cloche MA | sondé : cloches présentes (l. 1922, 2025, 2169) ; pas de défaut prouvé |
+| material | Verlust melden (MA) → Materialverwaltung → décision | NON CORRIGÉ : la décision ne sonne pas chez le Mitarbeiter (message jxp7) |
+| material | Bedarf demandé par le travailleur | pas de tel geste dans l'app : le besoin vient du plan (planBedarf / lagerBedarf) ; côté MA, seuls « Nicht erhalten » et « Verlust melden » existent |
+| material | Mietmaterial : fin de Baustelle, signaux, Kaution | R9 de material:miete_ende_projekt_abschluss : PASS (réserve A levée, réserve B héritée) ; banc p084-05 chez F3 |
+| material (PSA) | PSA / Kleidung | hors du module material (vit dans verwaltung, vue « psakleidung ») : non lu ici, à rattacher à l'agent Verwaltung |
+| anschlaege | publication → lecture / « gelesen » → retour au Brett | sondé : validité « gültig bis » en heure locale de l'appareil (cohérent), textes allemands ; pas de défaut prouvé |
+| arbeitsunfall | déclaration MA → cloches Verwaltung + Einsatzleiter → Verbandbuch | DÉFAUT → lot m8/nuit-verbandbuch-tag-1121 (rendu) ; reste sondé |
+| pflichten | Deckung (écran de couverture) | sondé : aucune horloge, aucune cloche propre ; pas de défaut prouvé |
+| audit (QM) | Parcours, Korrekturen, Nachfassen → cloche « dispo:<profil> » | sondé : dates par berlinTag, cloche adressée au rôle ; pas de défaut prouvé |
+| erfahrung | Lehren | sondé : dates par berlinTag ; pas de défaut prouvé |
+| notation | Stellungnahme : demande → cloche MA → réponse → cloche du demandeur → décision → cloche MA | sain (lu) : les quatre temps ont leur cloche, la demande se retire à la réponse (repository.js l. 123, 776, 782, 963) |
+| navigation / schale | menu par profil | sondé : 7 fichiers de schale sont du code NON monté (banc faute-a2-modules-05) ; le vrai menu vit dans lib/menue.js et roles.js, hors de mes modules ; vu à l'écran pour le profil Material (R9) |
+| gemeinsam | Postfach partagé, navigation de module | sondé : les 2 Postfach reçoivent le jour ; arithmétique de semaines en UTC voulue ; pas de défaut prouvé |
+| tutorial / tutorial-integriert | visites guidées | sondé (textes) ; bancs du module à jouer dans le passage « nuit » |
