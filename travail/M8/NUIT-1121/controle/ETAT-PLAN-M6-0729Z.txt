@@ -1,0 +1,13 @@
+CONTRÔLE DU PLAN M6 · FILE.md 84851314e5 2026-11-21T08:00:41+01:00 · prod = 2fa30c8c64 · 2026-11-21T07:29:03Z
+branches hors prod (hors têtes hotfix) : 105 · ABSENTES de FILE.md : 1 · têtes PÉRIMÉES : 2 · lignes EN PROD fausses : 0 · neuves (< 30 min, pas encore un écart) : 4
+
+  ABSENTE   m8/nuit-ln-glocken-tabellen-pglite-1121 @11af53a786
+
+  PÉRIMÉE   m8/nuit-befund-glocke-ziel-1121 — tête actuelle 1d146ed0ce jamais citée ; la ligne de FILE.md cite : @9c5f3a871e 
+  PÉRIMÉE   m8/nuit-personal-lesefehler-mesure-1121 — tête actuelle 16d7e40a25 jamais citée ; la ligne de FILE.md cite : @0635d83a72 
+
+  NEUVE     m8/nuit-css-d-ckl-wer-1121 @15cfbc10df (poussée il y a 10 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-css-d-survol-1121 @ed7175eb3f (poussée il y a 16 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-e18-01-garde-geber-1121 @6e89d0ae23 (poussée il y a 28 min : M6 a 30 min pour l'inscrire)
+  NEUVE     m8/nuit-gehalten-woche-glocke-1121 @a644c0640b (poussée il y a 29 min : M6 a 30 min pour l'inscrire)
+VERDICT : PLAN À REPRENDRE — 1 absente(s), 2 périmée(s), 0 faux « EN PROD »

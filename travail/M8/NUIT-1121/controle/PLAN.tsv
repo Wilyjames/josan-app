@@ -17,3 +17,15 @@ PILE SEULS M6 bvp7 · 7 CONF2-1 (b)	m8/nuit-conf2-1b-1121
 PILE SEULS M6 bvp7 · 7 durch-1 (sur CONF2-1)	m8/nuit-durch-1-1121
 PILE SEULS M6 bvp7 · 7 conf2-3 (sur CONF2-1)	m8/nuit-conf2-3-1121
 PILE SEULS M6 bvp7 · 7 gehalten-verlauf (contient gehalten-glocke-erledigt)	m8/nuit-gehalten-verlauf-1121
+HN7 (OUI M6 d7pk + M3 out2, sur HN6) · css-d-akte-probe-hover	m8/nuit-css-d-akte-probe-hover-1121
+HN7 (OUI M6 d7pk) · dc-protokoll-widerrufen	m8/nuit-dc-protokoll-widerrufen-1121
+HN7 (OUI M6 d7pk) · leiste-fahrten-name	m8/nuit-leiste-fahrten-name-1121
+HN7 (OUI M6 d7pk) · ks-anfrage-glocke-weg (clé AUS)	m8/nuit-ks-anfrage-glocke-weg-1121
+HN7 (OUI M6 d7pk) · banc conf-v1-mesure	m8/nuit-conf-v1-mesure-1121
+HN7 (OUI M6 d7pk) · banc personal-lesefehler-mesure (corrigé 16d7e40a25)	m8/nuit-personal-lesefehler-mesure-1121
+PILE SEULS M6 d7pk · e18_01 garde-geber, migration 20261121070000, PRIORITÉ (défaut vivant)	m8/nuit-e18-01-garde-geber-1121
+PILE SEULS M6 d7pk · n°198 gehalten-chatzeile (sur CONF2-1)	m8/nuit-gehalten-chatzeile-1121
+PILE SEULS M6 d7pk · n°19 anwesen-1 (sur CONF2-1)	m8/nuit-anwesen-1-1121
+PILE SEULS M6 d7pk · gehalten-woche-glocke (clé AUS, sur CONF2-1)	m8/nuit-gehalten-woche-glocke-1121
+PILE SEULS M6 d7pk · n°38 stunden-nach-fiche (seul, hors CONF2-1)	m8/nuit-stunden-nach-fiche-1121
+PILE SEULS M6 d7pk · n°19b sakra-anwesen, migration 20261121070100	m8/nuit-sakra-anwesen-mesure-1121
