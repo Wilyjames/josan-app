@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 14:24 (Berlin). 397 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 14:35 (Berlin). 397 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -232,7 +232,7 @@ Mis à jour : 21/11 14:24 (Berlin). 397 sujets. Page : https://claude.ai/artifac
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @71e6a5a9a0 (sur 0d7d3389d3) | RENDU F3 : m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 → revue CTRL, train |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8b m6/pile-v8b-1121 @d6c22468bd sur PROD 910f842c21, 24 étages : homonym 26f68d780e → vw17 955a6f983b → n°190 78d203ae71 → n°140 e8bc99c828 → n°184 5fe4581516 → n°160 93cae37d47 → n°142 2b81cf1c7d → CONF2-1(b) f29b ecd44d08d3 db43484d16 (13 LAUF-4 --ours) → n°15 bd5b9c6d21 → n°18 c15b577fcb → n°19 83c9969849 → n°52 0556e44242 → n°38 e834a51765 → n°221 a59d663b45 → n°181 932fcff0af → R10 e64a5ef502 → n°97+98 0db5050720 → n°238+tt 44775fc4a4 1052910617 → migrations n°5 cfab33c39a → n°178 8c286a7c1c → n°179 25e67f6e22 → n°189 v8 35ebd82872 a3835f8b6d → n°17 R17 fb57dca837 → n°114 d6c22468bd ; étage = lot partout (patch-id, ou lignes changées par fichier) ; n°148 EXCLU (conflit t36/e1-maplan-gleicher-text.test.js) → F3 refait sur le haut ; n°237 eb898901fa attend relecture M3 ; OUI paie M3 (a) fwps + rg80 + 38oj ; LAUF-4 F3 sur le haut, puis e1 CTRL + suite complète ; v8 f39b5c1403 remplacée |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | PILE v8c m6/pile-v8c-1121 @cb8ad7cb82 = v8b d6c22468bd (e1 CTRL CONFORME 13:4xZ, 24 étages = lots, 2710/2710 dont gate-sweep) + étage 25 n°237 eb898901fa (OUI M3 2g7m, étage = lot patch-id, 7 fichiers). Ensuite : e1 CTRL étage 25 ; LAUF-4 F3 sur cb8ad7cb82 ; suite COMPLÈTE (8 tranches + piège, sautés nommés) ; verdict de pose CTRL. n°148 : F3 refait sur le haut (~13:55Z), puis revue CTRL complète. |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | F3 lohn ~13:30Z → revue CTRL → M6 lance |
 
