@@ -4446,3 +4446,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 19:27Z · **Alignement n°148 f47619c97d : CONFORME.** Bancs CTRL : 173 fichiers (gate-sweep, appelants, ancres App.jsx, les 4 bancs de texte avec le delta, t36, t40, zf-*), 1846 ✓, 0 rouge.
   - Conditions : la confirmation écrite de M3 pour l'extension du delta ; l'empilage APRÈS la pose de v8f4, avec e1 et ces bancs plus banc-spielen sur la nouvelle tête ; un R9 d'affichage (cas homonyme + cas renommé) avant l'allumage de ma:sakra_maid_1121.
 - 19:35Z · **Suite v8f4, T5 : 3 rouges réels** (lauf4/heritage ⑤, rechte/rollen-inventar-wache ①, w2/m02-manifest-rekonstruktion). Rejoués par CTRL : VERTS sur la prod adf5082f8f, ROUGES sur la base v8f4 5d283b09e5 et sur 91fb41e1ff. Ils viennent donc des 55 premiers étages. Bisection CTRL en cours par fichier. **Pas de verdict de pose v8f4.**
+
+- 19:40Z · **Bisection CTRL des 3 rouges de T5 (chaîne first-parent adf5082f8f..5d283b09e5, 55 étages) : attribués.**
+  1. **lauf4/heritage ⑤** : 3 bancs n<NNN> sans ligne d'héritage :
+     - n34-hote-pas-interroge-sans-porte (étage 6, n°34 @9b3cc6a9bc, premier rouge) ;
+     - n206-nummer-title-1280-375 (étage 19, n°206/225 @918f81f4ea) ;
+     - n155-einsatzfreigabe-glocke (étage 38, n°155 @ecb874bb20).
+     Correctif (bancs et docs seulement) : les 3 lignes d'héritage dans le relevé LAUF-4.
+  2. **rechte/rollen-inventar-wache ①** : étage 23 (n°35/n°92 @6e89d0ae23 = migration **e18_01** 20261121070000). Nouvelle « Stelle » : `sql:funktion:koord_t1_geber(p_t jsonb):7 case when p_t ->> 'quelle' = 'zugewiesen' then 'teamleiter' end`.
+     Correctif : une entrée datée et classée dans la liste de scripts/rechte/rollen-inventar (c'est un libellé de source, pas un droit), sans toucher la migration (e18_01 est « registre seul », le corps est déjà en prod).
+  3. **w2/m02-manifest-rekonstruktion** : même étage 23 (e18_01). Écarts non nommés : funktion:koord_t1_geber(p_t jsonb) et koerper:koord_t1_geber(p_t jsonb).
+     Correctif : 2 entrées nommées dans supabase/baseline/manifest-abweichungen.json, motif e18_01.
+  - **Écart CTRL** : j'ai jugé e18_01 CONFORME sans les bancs m02 et rollen-inventar. Règle : **pour tout lot de migration, lancer w2/m02-manifest-rekonstruktion-pglite et rechte/rollen-inventar-wache** ; pour tout banc n<NNN> neuf, lancer lauf4/heritage.
