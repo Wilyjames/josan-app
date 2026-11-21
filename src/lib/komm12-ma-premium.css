@@ -147,7 +147,7 @@
 .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me)>.mx-who+.mx-bb::after{content:"";position:absolute;top:0;left:-8px;width:8px;height:13px;background:var(--wa-ein);clip-path:polygon(100% 0,0 0,100% 100%)}
 .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me:not(.mx-bm.me+.mx-bm.me)>.mx-bb{border-top-right-radius:0}
 .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me:not(.mx-bm.me+.mx-bm.me)>.mx-bb::after{content:"";position:absolute;top:0;right:-8px;width:8px;height:13px;background:var(--wa-aus);clip-path:polygon(0 0,100% 0,0 100%)}
-.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-who{color:var(--wa-zitat-b);font-weight:600}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-who{color:var(--wa-zitat-b);font-weight:600}:root:not([data-theme="dark"]) .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-who{color:#00695a}/* M8 21.11 : au-dessus de 599 px aussi, #06cf9c sur le fond du fil #ece5dd = 1,6:1 ; même vert « texte » que le téléphone (5,3:1), clair seulement ; --wa-zitat-b (barre de citation) inchangé */
 .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-txt{color:var(--wa-tx)}
 /* l'heure DANS la bulle, en bas à droite */
 .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-bb .mx-tm2{float:right;position:relative;top:5px;margin:0 0 0 10px;font-size:11px;line-height:15px;color:var(--wa-meta);opacity:1;letter-spacing:0}
