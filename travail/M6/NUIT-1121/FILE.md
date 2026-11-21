@@ -29,7 +29,7 @@
 | 25 | ks-chat-glocke | m8/nuit-ks-chat-glocke-1121 @220c74677a (arbre 1c417a3a8b33) | app (kraftstoff/repository.js 2+/2−) | PGlite tables OK (qvs0) ; proposé pour N1 |
 | 26 | css-glocke-zeit (m + d) | m8/nuit-css-d-glocke-zeit-1121 @ca32891128 (arbre 8815ee102768 ; contient 00b0610178) | styles.js l.2482 | une tête ; SEUL sauf avis CTRL |
 | 27 | ks-chat-zuruecknehmen-knopf | à venir | app (TransaktionsChat, TankBlattFil), clé neuve kraftstoff:chat_zuruecknehmen_knopf_1121 AUS | OUI pour coder ; captures au propriétaire ; SEUL ; garde serveur = lot séparé |
-| 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 (NE PAS prendre 78f3789d79 : kontrollen ① ; tête finale à venir) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
+| 28 | lnw-anfrage | m8/nuit-lnw-anfrage-1121 @dcfd6412f6 (arbre 450f5ea91685 ; FINAL, poor) | app (ln) | clé ln:anfrage_ma_erfuellt_1121 AUS + PGlite tables + banc large demandés ; train d'app |
 | 29 | dokument-angefordert-glocke | m8/nuit-dokument-angefordert-glocke-1121 @26cd800231 (arbre 26a6ecb34d70) | app (verwaltung), clé verwaltung:anforderung_erledigt_1121 AUS | prêt (ysr4) ; kontrollen 10/10 ; train N2 |
 | 30 | css-glocke-knopf (m + d) | m8/nuit-css-d-glocke-knopf-1121 @a03f710ace (arbre dfb37e113d1d) | styles.js l.2542 | une tête ; train styles.js demandé à CTRL |
 | 31 | clé abwesenheit:zurueck_frisch = an | — (prod read_from) | interrupteur | R9 PASS (7ub6) ; OUI M3 ke8j ; staging an 01:16:24Z ; verdict CTRL demandé (1022 23c6cf55c813) |
@@ -45,6 +45,7 @@
 | 40 | anforderung-karte-bleibt | m8/nuit-anforderung-karte-bleibt-1121 @9768f54608 (arbre 55461d96899e) | app (ma-profil), clé ma:anforderung_karte_bis_dokument_1121 AUS (après n°29) | LAUF 4 à 0 ; train N2 |
 | 41 | team-direkt-klartext | m8/nuit-team-direkt-klartext-1121 @580d0bae9c (arbre 1c0d296ec99e) | app (TeamMaB1.jsx 1+/1−), derrière fehler:klartext_breit | LAUF 4 à 0 ; train N2 |
 | 42 | uk-glocken-datum-dispo | m8/nuit-uk-glocken-datum-dispo-1121 @02499d69f9 (arbre 904d3c146895) | app (unterkunft, statistik : dates de cloches) | sans clé ; 0 uk-nachfass en prod ; train N2 |
+| 43 | dok-pruefung-glocke | (empilé sur n°29, à venir) | app (verwaltung) | N2 juste après n°29 |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
@@ -57,3 +58,5 @@ RÈGLE D'INTERRUPTEUR (M6, 01:13Z) : retire/cache/ferme ce que voit le travaille
 TRAIN N1 proposé à CTRL (22u6, 01:19Z) : n°8, 9, 13, 14, 34, 11, 17, 33, 7, 12 (+ 21, 25 proposés 01:24Z) sur L3 c6ea954065 ; fusion d'essai propre.
 
 CTRL 6soo (01:31Z) : N1 sans n°7/12 ; n°21/25 admis ; train styles.js ACCEPTÉ (n°24, 26, 30).
+
+ORDRE verwaltung/repository.js (ligne d'import commune) : n°29 → dok-pruefung-glocke (empilé) → vw17 n°10 (empilé sur n°29, SEUL).
