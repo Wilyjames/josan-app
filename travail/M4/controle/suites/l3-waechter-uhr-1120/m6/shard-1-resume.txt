@@ -1,0 +1,4 @@
+      Tests  2 failed | 9528 passed | 3 expected fail | 72 skipped (9605)
+ FAIL  |baenke| src/__tests__/a23-1114/a23-mi-t4-garde-pglite.test.js > A23 mi-T4 · la garde de waechter_uhr (120510 ③) > le monde : une seule ligne waechter_uhr, éteinte ; la fonction porte le repère et le texte EL neutre
+ FAIL  |baenke| src/modules/phasec/__tests__/f1-der-knopf-hing-an-keinem-draht.test.js > CHAÎNE · le geste passe la porte, et l'écran se relit > ⑥ un double clic n'ouvre qu'un dossier ; un clic de plus retrouve le dossier et le dit
+ Test Files  2 failed | 1106 passed | 6 skipped (1114)
