@@ -9,7 +9,8 @@
 //
 //  ROUGE : à 390 px, le numéro d'une tuile déborde de sa boîte (scrollWidth > clientWidth) : il est coupé.
 //  VERT  : la tuile est assez large pour un numéro SAP de dix chiffres ET son bouton (grille à deux rangs).
-//  TÉMOINS : le numéro reste sur UNE ligne, le bouton « kopieren » ne le recouvre pas, aucun défilement horizontal.
+//  TÉMOINS : le numéro reste sur UNE ligne, le bouton « kopieren » ne le recouvre pas, aucun défilement horizontal ;
+//  à 1280 px la grille garde ses TROIS tuiles par rang (F3, 21.11 : pas de changement de mise en page au grand écran).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -49,6 +50,7 @@ async function blatt(breite, mobil) {
 }
 const messe = (page) => page.evaluate(() => ({
   hScroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  spalten: getComputedStyle(document.querySelector(".mx-nums")).gridTemplateColumns.split(" ").length,
   kacheln: [...document.querySelectorAll(".mx-nums .mx-num")].map((e) => { const b = e.querySelector("b"); const c = e.querySelector(".mx-cpy");
     const r = document.createRange(); r.selectNodeContents(b); const t = r.getBoundingClientRect();
     return { label: e.querySelector("small").textContent, wert: b.textContent, platz: b.clientWidth, text: Math.ceil(t.width), zeilen: Math.round(t.height / parseFloat(getComputedStyle(b).lineHeight) || 1),
@@ -73,4 +75,12 @@ describe("css-m-schicht-kacheln · SAP-Nr. und Share-ID sind im Schichtblatt gan
       expect(fremd, "aucune requête hors 127.0.0.1").toEqual([]);
     }, 240000);
   }
+
+  it("témoin 1280 px : le panneau garde trois tuiles par rang (mise en page du grand écran inchangée)", async () => {
+    const { ctx, page } = await blatt(1280, false);
+    const m = await messe(page);
+    expect(m.kacheln.length).toBe(3);
+    expect(m.spalten, "trois colonnes").toBe(3);
+    await ctx.close();
+  }, 240000);
 });
