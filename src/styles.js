@@ -2539,7 +2539,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-ack:hover{transform:translateY(-1px)}
 /* REFINEMENT #11 — Handlungen contextuelles au clic (registre typ→actions) */
 .nc-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-.nc-akt{border:1px solid ${C.line};background:${C.card};color:var(--tx-body);padding:6px 11px;border-radius:9px;font-weight:800;font-size:var(--fs-xs);line-height:1.1;cursor:pointer;transition:transform .12s,background .12s,border-color .12s;white-space:nowrap}
+.nc-akt{border:1px solid ${C.line};background:${C.card};color:var(--tx-body);padding:6px 11px;border-radius:9px;font-weight:800;font-size:var(--fs-xs);line-height:1.1;cursor:pointer;transition:transform .12s,background .12s,border-color .12s;white-space:nowrap}.maapp .nc-akt{padding:6px 11px}/* M8 21.11 : à toutes les largeurs — la coque MA (.maapp :where(… button){padding:0}, même poids, posée après) effaçait le retrait */
 .nc-akt:hover{transform:translateY(-1px)}
 .nc-akt.prim{border-color:transparent}
 .nc-akt-bestaetigen{color:${C.primDeep};border-color:${C.primSoft}}
