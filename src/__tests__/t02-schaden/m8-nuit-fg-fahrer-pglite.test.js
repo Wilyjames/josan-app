@@ -7,7 +7,8 @@
 //  ① conducteur d'une FG confirmée (forme réelle) : accepté par la porte ;
 //  ② passager de la même FG : accepté, comme avant ;
 //  ③ ni conducteur ni passager : 42501, rien écrit ;
-//  ④ garde de l'écriture directe (interrupteur séparé EIN) : le conducteur écrit, le tiers non.
+//  ④ garde de l'écriture directe (interrupteur séparé EIN) : le conducteur et le passager écrivent, le tiers non ;
+//  ⑤ la règle fuhrpark_schaden_genutzt appelée seule : conducteur, passager, tiers, autre véhicule.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
@@ -111,7 +112,7 @@ describe("NUIT 21.11 · fuhrpark_schaden_melden — le conducteur d'une Fahrgeme
     expect(x.error, JSON.stringify(x.error)).toBeNull();
     expect(x.s.ereignisse.at(-1)).toMatchObject({ fahrzeugId: "fz-fg", typ: "panne", schadenArt: "unfall", panneStatus: "gemeldet", meldungMaId: "ma-fahrer" });
   }, 120000);
-  it("④ écriture directe sous la garde séparée : le conducteur écrit, le tiers est refusé", async () => {
+  it("④ écriture directe sous la garde séparée : le conducteur ET le passager écrivent, le tiers est refusé", async () => {
     await an("fuhrpark:schaden_nur_eigenes_fahrzeug", true);
     const d = await direkt(DRITTER_U, "ma-dritter", { id: "direkt-dritter" });
     expect(d.fehler && d.fehler.code, JSON.stringify(d.fehler)).toBe("42501");
@@ -119,5 +120,15 @@ describe("NUIT 21.11 · fuhrpark_schaden_melden — le conducteur d'une Fahrgeme
     const f = await direkt(FAHRER_U, "ma-fahrer", { id: "direkt-fahrer" });
     expect(f.fehler, JSON.stringify(f.fehler)).toBeNull();
     expect(f.unveraendert).toBe(false);
+    const m = await direkt(MIT_U, "ma-mit", { id: "direkt-mit" });
+    expect(m.fehler, JSON.stringify(m.fehler)).toBeNull();
+    expect(m.unveraendert).toBe(false);
+  }, 120000);
+  it("⑤ la règle fuhrpark_schaden_genutzt, appelée seule : conducteur vrai, passager vrai, tiers faux, autre véhicule faux", async () => {
+    const r = async (fz, id) => (await admin("select public.fuhrpark_schaden_genutzt($1::jsonb, $2, array[$3]::text[]) as g", [JSON.stringify(FP()), fz, id]))[0].g;
+    expect(await r("fz-fg", "ma-fahrer")).toBe(true);
+    expect(await r("fz-fg", "ma-mit")).toBe(true);
+    expect(await r("fz-fg", "ma-dritter")).toBe(false);
+    expect(await r("fz-anderes", "ma-fahrer")).toBe(false);
   }, 120000);
 });
