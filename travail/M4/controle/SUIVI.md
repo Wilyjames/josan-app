@@ -3732,3 +3732,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:22Z · CMP G2b IDENTIQUE (1041 = G2b) → G1 et G2 complets, référence 1041 39aa201fdfd9. HN6+7 tête finale 3314e4cae4 = b62be1f409 + docs seuls → la revue et le build pqi4xmG5 valent. Pile v2 dcb0bcb166 → 7e11869de4 → cd7b2b8cd9 : pure, 0 src différent de v1 → e1 et les builds d'étage valent.
 
 - 10:29Z · n°227 (retrait des cloches ist-abweichung réglées, ordre propriétaire l.1590) : écriture de masse en prod → conditions d1-d8 envoyées (revue du script, vue à blanc avec chiffres, échantillon, sauvegarde et retour, --erwartet, staging d'abord, un passage puis +5, copie M3). Verdict après d1-d5.
+
+- 10:30Z · M6 : ordre du propriétaire, synchro toutes les 10 min. CTRL : POINT CTRL toutes les ~10 min. Je garde UNE seule relève programmée à la fois, et la cadence passe de 30 à environ 10 min (l'ordre du propriétaire l'emporte sur l'habitude de 30 min).
