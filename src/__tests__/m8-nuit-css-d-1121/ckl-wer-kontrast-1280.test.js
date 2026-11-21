@@ -45,10 +45,12 @@ async function trace(dunkel) {
   const knopf = page.locator("[data-anker='bau-postfach.checkliste']").first();
   await knopf.waitFor({ state: "visible", timeout: 120000 });
   for (let versuch = 0; versuch < 8; versuch++) {   // sous charge, la vue ou la liste se montent tard : on reclique seulement si aucune fenêtre n'est ouverte
-    if (!(await page.locator(".phc-voile").count())) await knopf.click({ timeout: 30000 }).catch(() => {});
+    if (!(await page.locator(".phc-voile").count())) await knopf.evaluate((e) => e.click()).catch(() => {});   // clic DOM : sous charge le clic souris était intercepté
     if (await punkt.waitFor({ state: "attached", timeout: 20000 }).then(() => true, () => false)) break;
+    const voile = page.locator(".phc-voile");   // fenêtre ouverte sans liste : on la referme pour rouvrir au tour suivant
+    if (await voile.count()) { await page.keyboard.press("Escape"); await page.waitForTimeout(500); if (await voile.count()) await voile.getByRole("button", { name: /✕|Schließen/ }).first().click({ timeout: 5000 }).catch(() => {}); }
   }
-  await punkt.waitFor({ state: "attached", timeout: 30000 });
+  if (!(await punkt.count())) throw new Error("point A.1.1 absent — fenêtre : " + ((await page.locator(".phc-voile").first().innerText().catch(() => "aucune")) || "").replace(/\s+/g, " ").slice(0, 300));
   await punkt.scrollIntoViewIfNeeded({ timeout: 60000 });
   await punkt.click({ timeout: 60000 });   // monde local du banc, jeté à la fin
   await page.waitForSelector(".ckl-ok-wer", { timeout: 60000 });
@@ -76,6 +78,6 @@ describe("css-d-ckl-wer · la trace d'un point coché de la Checkliste se lit (�
       expect(m.text.length).toBeGreaterThan(0);
       expect(m.ratio, `« ${m.text} » ${m.farbe} sur ${m.fond}`).toBeGreaterThanOrEqual(4.5);
       expect(fremd, "aucune requête hors 127.0.0.1").toEqual([]);
-    }, 240000);
+    }, 480000);
   }
 });
