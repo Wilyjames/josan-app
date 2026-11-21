@@ -186,3 +186,12 @@ Mise à jour : 2026-11-20T23:56Z. Base : 5e218490a6 jusqu'à 00:29Z ; lots neufs
 - RENDUS de plus (rejoués, transmis) : n°10 vw17 @8d0067923d (empilé sur a4b02be053 ; SEUL après N2, OUI M3) · verlust-glocke @5c6a660abb (n°56 ; M6 exige clé material:verlust_entscheid_glocke_1121 + banc PGlite → M8.material) · bancs-date @a27f221ce9 (train des bancs) · css-d-kraftstoff-datum @224c897f9a (styles.js l.2787, 3064).
 - Règle de lancement : source_revision = identifiant COMPLET (3858760959e708b3daa6d8761531cc833df0a49f), puis vérifier l'état de la session dans la minute.
 - M8.conf2 r2 = session_016ocQJcJf7c5s1zHZZd6Wns (02:21Z, R1 PGlite sur c4988495e1). CONF2-1 @c4988495e1 : clé + R2 + R3 rejoués verts, état transmis à M6.
+
+## Ajouts 02:40Z
+- RELÈVES EN PLACE (toutes annoncées au bus) : conf2 r2 (R1 PGlite) · planung r4 · fuhrpark r3 · ma r2 · css-desktop r2 · css-mobile r2. M8.material continue (300 bancs du périmètre). Clos : lnw, projektierung, personal.
+- NUMÉROS M6 de plus : n°56 verlust-glocke (nouvelle tête 3a246836e6 : clé material:verlust_entscheid_glocke_1121 + PGlite) · n°58 css-sombre-lnw-dokument @ca29cf7f4f (train styles.js + chaîne) · n°59 css-d-glocke-schliessen @90aaed4ec3 (remplace la tête de n°26) · bankwelt-woche @699f247004 et bancs-date @a27f221ce9 (train des bancs).
+- RENDUS de plus (rejoués, transmis, numéro attendu) : wochenplan-knopf @120f20f988 (clé ma:wochenplan_knopf_ehrlich_1121 ; « Wochenplan bestätigen » armé pour un clic sans effet) · erinnern-glocke @68efd28e83 (clé bestaetigung:erinnern_glocke_1121 ; copie M3).
+- n°53 : captures sombres MA/LN faites (condition M6 levée).
+- GARDE-FOU signalé à M6 (wybr) : refus de « git checkout -- . + git clean » chez M8.ma r2 ; rien effacé, chaîne jouée dans un arbre à part.
+- ATTEND M3 (relancé en URGENT par M6 à 02:37Z) : vw17 · R4 CONF2-1 · qualifizieren · bulletin A/B · check-in · Feiertage (App.jsx l.16070 réservée si OUI).
+- LIGNES PRISES de plus : styles.js 2490, 2519, 11638, 11653.
