@@ -4195,3 +4195,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Le GO S1 suit T7 et le piège verts.
 
 - 16:38Z · **cmp qualifiziert_glocke PROD : IDENTIQUE.** carte-prod-1637Z.tsv = ma carte QG.json, 1045 clés, 0 écart. UPDATE à 16:37:22Z (OUI M3 wsuy). Prod = 910f842c21 + 1045 f8f6546dc566, nouvelle base de référence pour v8d. +5 à 16:42Z. Piège v8d : 38/38 vert (T2 et T3 verts aussi) ; T7 en cours.
+
+- 16:39Z · M3 : (j28s) on ne contacte pas les 3 profils (incident au_fehlt) ; règle CTRL+M3 : pas de session admin en lecture Verwaltung au staging pendant un R9 ; NON à b1 ; qualifiziert jugée sur code+bancs (voie A), posée. (fxwg) Clés v8e : kasten_fluss et sakra_maid en G2 (R9 d%affichage, cas d%homonymes pour sakra_maid) ; qm_freigabe_sperre avec un R9 avec effet avant la carte. F3 : v8e contrôlée, 4 étages = lots.
