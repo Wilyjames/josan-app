@@ -1108,3 +1108,16 @@ const OHNE_TEAMLEITER = (eintrag) => [eintrag[0], eintrag[1].filter((d) => d !==
 const ENTSCHEID_RECHT_EIN = { ...ENTSCHEID_RECHT, sonstige: OHNE_TEAMLEITER(ENTSCHEID_RECHT.sonstige), gespraech: OHNE_TEAMLEITER(ENTSCHEID_RECHT.gespraech) };
 /** [droit nommé, profils par défaut] de ce type, selon l'interrupteur ; undefined si le type est inconnu. */
 export function entscheidRecht(typ) { return (schalterAn(GESPRAECH_TEAMLEITER_SCHALTER) ? ENTSCHEID_RECHT_EIN : ENTSCHEID_RECHT)[typ]; }
+
+// NUIT 21.11.2026 · M8.fuhrpark · R10 (réécriture n°6, « Zeiten bestreiten ») — les cloches EN PLUS d'une Ist contestée
+// (`payload.glockeAuch`, posé par zeitMeldung/logic.js reklamationPayload) : le Sakra qui l'a saisie (`ma:<id>`) ou
+// l'Einsatzleitung. Lu par App.jsx (submit, bloc des cloches). Seulement une `reklamation`, seulement sous la clé neuve
+// zeit:ist_bestreiten_1121 (=== "an", try/catch → AUS = rien), seulement ces deux formes d'adresse, au plus deux.
+export const ANTRAG_GLOCKE_AUCH_SCHALTER = "zeit:ist_bestreiten_1121";
+export function antragGlockeAuch(typ, payload) {
+  try {
+    if (typ !== "reklamation" || schalterAn(ANTRAG_GLOCKE_AUCH_SCHALTER) !== true) return [];
+    const l = payload && Array.isArray(payload.glockeAuch) ? payload.glockeAuch : [];
+    return l.filter((x) => /^(ma:[\w-]{1,64}|dispo:einsatzleiter)$/.test(String(x))).slice(0, 2);
+  } catch { return []; }
+}
