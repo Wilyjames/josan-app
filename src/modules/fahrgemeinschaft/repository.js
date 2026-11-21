@@ -566,7 +566,7 @@ import { notificationsRepository } from "../notifications/repository.js"; import
 // module PUR ; l emetteur et le retrait composent leurs ids avec les memes
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
-  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId, fgVorschlagGlockenIds, fgVorschlagNochOffen } from "./glocken.js"; export const FG_VORSCHLAG_GLOCKE_WEG_SCHALTER = "fahrgemeinschaft:vorschlag_glocke_weg_1121"; function vorschlagGlockeWeg() { try { return schalterAn(FG_VORSCHLAG_GLOCKE_WEG_SCHALTER) === true; } catch { return false; } }   // NUIT 21.11 (n°188) : Schalter neuf, Standard AUS (= hier) ; fiche docs/schalter/fahrgemeinschaft-vorschlag-glocke-weg-1121.md
+  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId, fgVorschlagGlockenIds, fgVorschlagNochOffen } from "./glocken.js"; import { fgRetraitsNachWechsel, fgEntferntMerken, fgEmpfangWeg } from "./retraits1121.js"; export const FG_VORSCHLAG_GLOCKE_WEG_SCHALTER = "fahrgemeinschaft:vorschlag_glocke_weg_1121"; function vorschlagGlockeWeg() { try { return schalterAn(FG_VORSCHLAG_GLOCKE_WEG_SCHALTER) === true; } catch { return false; } }   // NUIT 21.11 (n°188) : Schalter neuf, Standard AUS (= hier) ; fiche docs/schalter/fahrgemeinschaft-vorschlag-glocke-weg-1121.md
 import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
 
 // ------------------------------------------------------------
@@ -1014,7 +1014,7 @@ const _fahrgemeinschaften = {
       vorher: altFahrer.name || "—", nachher: neu.fahrer.name,
       details: { datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles();
-    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Neuer Fahrer"); await fahrerWechselNachlauf(alt, fg, neu);
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Neuer Fahrer"); await fahrerWechselNachlauf(alt, fg, neu); await fgRetraitsNachWechsel(alt, fg, neu, zieheZurueck);   // n°188 C · n°7 + n°9
     return neu;
   },
 
@@ -1060,7 +1060,7 @@ const _fahrgemeinschaften = {
         alsFahrer += 1;
         // Le NOM reste lisible — savoir qui conduisait est un fait ; le lien
         // vers un homme qui n'existe plus part, sinon la ligne désigne un vide.
-        neu.fahrer = { ...(fg.fahrer || {}), maId: null, ...wegMarke };
+        neu.fahrer = { ...(fg.fahrer || {}), maId: null, ...wegMarke }; fgEntferntMerken(neu, maId);   // n°188 C · n°9 (clé fahrgemeinschaft:retraits_1121)
         neu.fahrerFehlt = true;
         neu.fahrerFehltSeit = jetzt;
         neu.fahrerFehltGrund = "Mitarbeiter entfernt";
@@ -1311,7 +1311,7 @@ const _fahrgemeinschaften = {
       vorher: `zugesagt am ${berlinMinute(bisher)}`,   // BA-05 · G-07a : l'heure de Berlin, pas l'UTC
       nachher: "keine Zusage",
       details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
-    invalidiereAlles();
+    invalidiereAlles(); await fgEmpfangWeg(id, wer, zieheZurueck);   // n°188 C · n°8
     // L'équipage l'apprend : le conducteur n'attend plus quelqu'un qui ne vient pas.
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Zusage zurückgezogen",
       `${clean(name) || wer} — ${clean(grund)}`, { ausser: { maId, name } }); // EXT-02 ②
@@ -1369,7 +1369,7 @@ const _fahrgemeinschaften = {
       akteur, grund: clean(grund), ref: id, vorher: fg.status, nachher: "Problem",
       details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles(); await fgProblemRepository.melden({ fgId: id, typ: "passagier_offen", text: `${clean(name) || wer} (${fg.baustelle} ${textTag(fg.datum)}): ${clean(grund)}` }, akteur); // EXT-02 (28.10.2026) : UNE GESTE, UN APPEL — la porte pose le cas (von = le MA, eigen name:von), la Dispo a UNE cloche (celle du cas), l'auteur aucune
-    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Absage — Fahrgemeinschaft zu überarbeiten",
+    await fgEmpfangWeg(id, wer, zieheZurueck); await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Absage — Fahrgemeinschaft zu überarbeiten",
       `${clean(name) || wer} kann nicht mitfahren — ${clean(grund)}`, { ausser: { maId, name }, ohneDispo: true });
     return neu;
   },
