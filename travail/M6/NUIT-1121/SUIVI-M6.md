@@ -187,7 +187,7 @@ Mis à jour : 21/11 07:45 (Berlin). 271 sujets. Page : https://claude.ai/artifac
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-3-1121 @579114fa06 | RENDU (skd3) ; clé einsatzsteuerung:entfernt_wieder_senden_1121 AUS ; OUI M3 de POSE (hj93) ; SEUL après CONF2-1 ; allumage G3 : R9 + cmp paie + OUI M3 |
 | 19 | ANWESEN-1 garde présence = occupant | à venir | APRÈS CONF2-1, SEUL, OUI M3 |
 | 22 | maheute-homonym | m8/nuit-maheute-homonym-1121 @59776a94bc (2 commits de plus ; revue CTRL demandée ; avant : b036188f1f) (arbre c2436ee88208) | CTRL CONFORME (o6bu) + OUI M3 POSE ; allumage après q99p : R9 deux fiches du même nom + carte CTRL |
-| 38 | stunden-nach-fiche | (à froid) | défaut LATENT (saqc) : PAS cette nuit ; après CONF2-1 ; SEUL, OUI M3 |
+| 38 | stunden-nach-fiche | m8/nuit-stunden-nach-fiche-1121 @6c2cb6ce4f | branche POUSSÉE m8/nuit-stunden-nach-fiche-1121 @6c2cb6ce4f ; RENDU F3 attendu ; clé ma:stunden_nach_fiche_1121 AUS ; SEUL, OUI M3 (heures) |
 | 52 | antwort-glocke | m8/nuit-antwort-glocke-1121 @9076fd5829 (arbre bd59d3d80b14) | SEUL après CONF2-1, empilé avec durch-1/conf2-3/gehalten (bvp7) ; pas dans HN6 |
 | 64 | durchfuehrungRepository.setzen attend ses cloches (txqy constat 2) | à M3 | OUI M3 (cupy) ; RENDU avec DURCH-1 @e195a4b21d (6qtd) → voir n°15 |
 | 72 | kollision-gehalten | m8/nuit-kollision-gehalten-1121 @b9467df000 (arbre 0d107718b463, aem1 ; fusion de N2, 548/548) | rouge 8 → vert 562/562 ; NE PAS POSER SEUL : avec n°96 (cloche Disposition) ; après CONF2-1 ; copie M3 |

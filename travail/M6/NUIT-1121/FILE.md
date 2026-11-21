@@ -39,7 +39,7 @@
 | 35 | lnw-glocken | m8/nuit-lnw-glocken-1121 @2e9d13e3ec (arbre c686e99c8da4) | app (ln), clé ln:glocken_nach_entscheidung_1121 AUS | clé posée (q03s) ; train N2 |
 | 36 | dispofaden-glocke | m8/nuit-dispofaden-glocke-1121 @adf9f4015e (arbre e9c9bbdad90e) | app (maTeamB1), clé team:dispofaden_glocke_gelesen_1121 AUS | LAUF 4 jouée, kontrollen 10/10 ; train N2 |
 | 37 | css-m-plan-inhalt | m8/nuit-css-m-plan-inhalt-1121 @fb52df66d0 (arbre d3ca68bfa00f) | styles.js l.15124 | portes 0 ; train styles.js |
-| 38 | stunden-nach-fiche | (à froid) | app, App.jsx l.20011, clé ma:stunden_nach_fiche_1121 AUS | défaut LATENT (saqc) : PAS cette nuit ; après CONF2-1 ; SEUL, OUI M3 |
+| 38 | stunden-nach-fiche | m8/nuit-stunden-nach-fiche-1121 @6c2cb6ce4f | app, App.jsx l.20011, clé ma:stunden_nach_fiche_1121 AUS | branche POUSSÉE m8/nuit-stunden-nach-fiche-1121 @6c2cb6ce4f ; RENDU F3 attendu ; clé ma:stunden_nach_fiche_1121 AUS ; SEUL, OUI M3 (heures) |
 | 39 | css-m-antrag-zeile | m8/nuit-css-m-antrag-zeile-1121 @94bf1a8362 (arbre ea60fed6912a) | styles.js l.21054 | portes 0 ; train styles.js |
 | 22b | maheute-homonym (tête finale) | m8/nuit-maheute-homonym-1121 @59776a94bc (arbre f545d11ff150) | voir n°22 | R9 PASS, LAUF 4 à 0 ; SEUL |
 | 40 | anforderung-karte-bleibt | m8/nuit-anforderung-karte-bleibt-1121 @9768f54608 (arbre 55461d96899e) | app (ma-profil), clé ma:anforderung_karte_bis_dokument_1121 AUS (après n°29) | LAUF 4 à 0 ; train N2 |
