@@ -6,7 +6,7 @@
 //  ÉTEINT : exactement le refus d'aujourd'hui (tout ou rien, TRAIN 5 · porte ⑯).
 //  DONNÉES INVENTÉES.
 // ============================================================
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 let SCHALTER = {};
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => SCHALTER[k] === "an" }));
@@ -23,12 +23,20 @@ import { notificationsRepository, _resetDemo } from "../../notifications/reposit
 
 const glocke = async (id) => (await notificationsRepository.list({ art: "dispo", drole: "unterkunft" })).find((n) => n.id === id);
 
+//  21.11.2026 — L'HORLOGE DU BANC EST CELLE DU SCÉNARIO (le départ se saisit le 20.11.2026).
+//  Sans elle, le banc rougissait dès le 01.12 : le séjour OUVERT de « Haus Neu » court « jusqu'à
+//  maintenant » (auszugMonate, monatsTore.js), donc à partir de décembre il touche lui aussi le
+//  mois clos 2026-12 et se garde — règle voulue de l'app, pas le cas que ce banc épingle.
+//  Seul `Date` est figé : les promesses et les minuteries restent vraies.
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-20T10:00:00+01:00") });
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); setGlobalDemo(false); _resetDemo();
   SCHALTER = { "unterkunft:austritt_monat_zu": "an" };
   ZU = new Set(["2026-12"]);   // le séjour de « Haus Alt » court jusqu'au 31.12 : la porte y passe
 });
+
+afterEach(() => { vi.useRealTimers(); });
 
 /** Deux maisons : l'une dont le séjour tombe dans le mois clos, l'autre non. */
 async function zweiBetten() {
