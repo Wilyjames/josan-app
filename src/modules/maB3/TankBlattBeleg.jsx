@@ -12,7 +12,7 @@
 //  le montant lu (OCR) n'est qu'un Vorschlag. Banc : src/modules/maB3/__tests__/tank-senden-palette.test.jsx.
 // ============================================================
 import { useRef, useState } from "react";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { mitVorbehalt } from "../kraftstoff/offlineVorbehalt.js";   // n°189 (AUS)
 import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
@@ -91,7 +91,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
       dateiIdsRef.current = null;
       if (nach) {
         const korr = r && r.korrektur;
-        toast && toast(korr ? `${tt("Beleg nachgereicht — danke!")} · ${tt("Konto")} ${korr > 0 ? "+" : ""}${euro(korr)}` : tt("Beleg nachgereicht — danke!"));
+        toast && toast(mitVorbehalt(korr ? `${tt("Beleg nachgereicht — danke!")} · ${tt("Konto")} ${korr > 0 ? "+" : ""}${euro(korr)}` : tt("Beleg nachgereicht — danke!")));
       } else {
         const frei = a.betragFreigegeben != null ? +a.betragFreigegeben : (a.transaktion && a.transaktion.betrag);
         const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, frei);
