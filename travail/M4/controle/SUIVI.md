@@ -4111,3 +4111,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Banc : rouge sur 0b0bc3e93e par module absent (le banc importe le module neuf ; ce rouge est faible, mais le cas AUS = tat() se lit dans le code), vert sur la tête.
   - phasec + qm-freigabe : 24 fichiers, 298/298.
   - Pour l'empiler : fusion pure dans le train suivant.
+
+- 15:38Z · uk-03 : la migration 20261111421100 est APPLIQUÉE en prod (M6, lecture seule de schema_migrations, 15:33:57Z). Le préalable du lot borne est rempli. T1 v8c, sautés (passe json) : 6 fichiers (av-03-05 .rouge, av-08 .rouge, v3f-client, v3f-eigen, v5f-server, v6f-client), tous dans la liste de référence ; le seul rouge est phasec f1 ⑥, du bruit connu. La passe json de T2 tourne.
