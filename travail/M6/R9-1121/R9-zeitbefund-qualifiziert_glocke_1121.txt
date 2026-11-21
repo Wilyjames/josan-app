@@ -1,0 +1,116 @@
+R9 STAGING — clé zeitbefund:qualifiziert_glocke_1121
+Date : 21.11.2026, 15:14Z → 15:39Z. Staging seulement. Aucun nom réel.
+Référence : travail/M8/NUIT-1121/R9-CHEMINS-G4.md, section 4 et « Commun aux 4 ».
+
+VERDICT : BLOQUÉ (arrêt propre, pas de violation de règle).
+La cloche n'est jamais partie. Le chemin A n'a donc pas pu être joué.
+Raison : le seul compte test r9 planifiable comme Sakra est un compte Disposition.
+Sa Meldung Sakra est refusée par le serveur (state:zeitbefunde, 403).
+Sans écriture du Zeitbefund, melden() n'atteint pas l'émission de la cloche.
+
+1. AVANT (15:15Z – 15:20Z)
+- Carte staging : 1032 clés · md5 db837b035fdc. Conforme.
+- Bundle staging index-BsUQu3s-.js : la clé est présente (chunk geteilt-C8ez0VR-.js).
+- Cloches quelle_id 'zeitbefund:%' : 0 au total, 0 non lue, 0 ouverte.
+- push_subscriptions : 0.
+- Empreintes (version · md5 12) :
+  plan:week:16.11-22.11.26 v99 · 98c907ca5097
+  state:anwesen v873 · f038f6ffbe6e ; kv_zeilen state:anwesen 249 lignes · bf9cd3b21ba8
+  state:wa v26 · f0b68244ffe2 ; kv_zeilen state:wa 20 lignes · 4d19c3e8455f
+  state:wa_ohne v7 · 9de69b93c738
+  state:zeitbefunde v38 · 5eada1bcd3ef ; kv_zeilen 18 lignes · 84328ff47b7e
+  plan_wochen KW47 v97 ; plan_bloecke KW47 15 ; schichten KW47 105 ; schicht_zeilen KW47 266
+  zeitbefunde KW47 14 lignes · d654bbd4b761
+  wochenplan_versand KW47 0 ; vertrag_kontingent_freigaben 0
+  plan:praesenz:16.11-22.11.26 35 lignes
+  Fichier complet : scratchpad r9-qg/avant.txt
+
+2. CLÉ ON
+- 15:20:24Z : update read_from (ligne ON exacte). Carte : 1033 clés · md5 856c31746398.
+
+3. MISE EN PLACE (par l'app, compte test Administrator r9-m6)
+- 15:21:52Z : nouveau Kasten « R9-QG Glocke », samedi 21.11 seul, KW47.
+- 15:23:48Z : heure 08:00-20:00, deux lignes, fonctions 150 SA et 200 HELFER.
+- Premier essai (15:24Z) : les deux comptes test VT-R9 (Sakra et MA) sont refusés par la Plansperre.
+  Motif : documents obligatoires absents. Rien n'est écrit sur la ligne.
+- 15:29:23Z : ligne Sakra = « R9 Testperson » (compte test r9-buero, seule personne r9 planifiable).
+  Dialogue « Wochenkontingent überschreiten? » (25,0 h / 9,2 h) → « Für diese Woche freigeben ».
+  Effet : une ligne vertrag_kontingent_freigaben (KW47, cette personne test).
+- 15:29:31Z : ligne collègue = personne test du jeu VT2609 (compte p-vt2609-m06, @josan-test.invalid).
+- Sid du samedi : s1-mwqk386u-6-zrk0lz.
+- 15:34:23Z : Freigabe minimale. KOMMUNIKATION › WhatsApp › une seule personne (R9 Testperson) › bouton WhatsApp.
+  Seule sa clé state:wa KW47 est posée. 1/21 envoyé. Le lien api.whatsapp.com a été bloqué dans le navigateur.
+  Aucune notification créée.
+
+4. DÉCLENCHEUR (compte test MA R9 Testperson, vue Mitarbeiter, 390 px)
+- 15:35:22Z : push_subscriptions = 0. OK.
+- La carte du samedi dit « du bist Sakra ⭐ ». Section « Team melden (Sakra) » visible avec le collègue test.
+- 15:35:48Z : clic « 🔴 abwesend » sur le collègue test.
+- Résultat :
+  state:anwesen : écrit (ligne 16.11-22.11.26_15_5_1, abwesend, 15:35:49Z).
+  state:zeitbefunde : REFUSÉ. HTTP 403 sur rpc/app_state_eigen_schreiben.
+  Toast : « 1 Eingabe vom Server abgelehnt state:zeitbefunde — keine Berechtigung ».
+- SELECT : 0 cloche zeitbefund:%. Aucune notification depuis 15:15Z.
+- Cause lue dans le code :
+  melden() (zeitbefund/repository.js) écrit state:anwesen, puis le Zeitbefund (zusatzSchreiben), puis la cloche (l.403-411).
+  Le refus du Zeitbefund lève avant la cloche.
+  Migration 20261118150000 : « une session Dispo ne prend jamais la part ma ». Le compte r9-buero est un compte Disposition (fuhrpark).
+  Il n'a pas le droit Sakra sur state:zeitbefunde.
+- Constat secondaire : écriture partielle. state:anwesen passe, le Zeitbefund non. Aucune cloche.
+
+5. CHEMIN A : NON JOUÉ (pas de cloche à retirer).
+
+6. NETTOYAGE PAR L'APP
+- 15:38:21Z : même compte, « 🟢 anwesend » sur le collègue test.
+  state:anwesen ligne 15_5_1 v2 = anwesend (15:38:22Z). Le Zeitbefund est de nouveau refusé (403), sans effet.
+- 0 cloche zeitbefund:% ouverte. 0 au total.
+- Le Kasten de test n'est PAS retiré. Raisons : il servira à rejouer ; « 🗑 Baustelle » suit un flux d'effacement
+  que le staging montre déjà bloqué (« Löschung unterbrochen – prüfen 7 Baustellen ») ; retirer la Schicht après l'envoi
+  déclencherait le circuit « entzogene Schicht ».
+
+7. CLÉ OFF
+- 15:38:36Z : update read_from (ligne OFF exacte). Carte : 1032 clés · md5 db837b035fdc. Conforme.
+
+8. APRÈS (15:38:43Z) — liste des écritures
+- app_config read_from : ON 15:20:24Z, OFF 15:38:36Z. Carte revenue à db837b035fdc.
+- plan:week:16.11-22.11.26 : v99 → v108 (Kasten R9-QG, 15:21Z–15:29Z). md5 4bd39c0acd54.
+- plan_wochen KW47 : v97 → v106. plan_bloecke 15 → 16 (bloc 15 « R9-QG Glocke »).
+- schichten KW47 : 105 → 112 (7 lignes du nouveau Kasten, seul le samedi est planifié).
+- schicht_zeilen KW47 : 266 → 280. baustellen : +1 (« R9-QG Glocke »).
+- vertrag_kontingent_freigaben : 0 → 1 (KW47, R9 Testperson, 15:29:23Z). event_log : +1 vertrag_kontingent_freigabe.
+- state:wa : v26 → v27 ; kv_zeilen +1 (16.11-22.11.26_r9 testperson, 15:34:24Z).
+- state:wa_ohne : v7 → v8 (15:34:23Z). wochenplan_versand KW47 : 0 → 1 (whatsapp).
+- state:anwesen : v873 → v875 ; kv_zeilen +1 (16.11-22.11.26_15_5_1 : v1 abwesend 15:35:49Z, v2 anwesend 15:38:22Z).
+- plan:praesenz:16.11-22.11.26 : 35 → 41 lignes (présence d'édition posée par l'app).
+- auth.users : mot de passe neuf (outil r9/login.cjs neuesPasswort) pour r9-m6-1117 et r9-buero-1118, à chaque connexion.
+- event_log : 24 lignes techniques sans domaine (écritures KV), 15:20Z–15:38Z.
+- INCHANGÉ : state:zeitbefunde v38, zeitbefunde KW47 (d654bbd4b761), notifications (13078), state:conf2, state:ist,
+  state:durchfuehrung, push_subscriptions 0, anwesenheit_befunde 0.
+- Aucune écriture non voulue. Aucun SQL d'écriture hors ON/OFF. Aucun DELETE. Production non touchée.
+- Fichier complet : scratchpad r9-qg/apres.txt
+
+RESTE AU STAGING
+- Kasten « R9-QG Glocke » (KW47, samedi 21.11, R9 Testperson en 150 SA + collègue test VT2609 en 200 HELFER) et sa Baustelle.
+- La Freigabe Kontingent KW47 de R9 Testperson (retirable par « Freigabe zurücknehmen », Stammdaten › Planung nach Vertrag).
+- La marque d'envoi KW47 de R9 Testperson (state:wa, wochenplan_versand).
+- state:anwesen du collègue test au samedi = « anwesend » (avant : pas de ligne).
+- Aucune cloche, aucune notification.
+
+TÉMOIN AUS (code et banc, non joué en direct)
+- src/modules/zeitbefund/qualifiziertGlocke.js : qualifiziertGlockeAus() commence par « if (!qualifiziertGlockeAn()) return; ».
+  qualifiziertGlockeAn() = schalterAn("zeitbefund:qualifiziert_glocke_1121") === true, toute erreur = AUS.
+  Sous AUS, zurueckziehenAlle n'est donc jamais appelé : la cloche reste.
+- Appels : repository.js, qualifizieren (deux fois : verdict identique et verdict neuf), melden (correction du Sakra, st ≠ abwesend).
+- Bancs : src/__tests__/m8-nuit-1121/zeitbefund-qualifiziert-glocke.test.js
+          src/__tests__/m8-nuit-1121/zeitbefund-qualifiziert-glocke-tabellen-pglite.test.js
+
+POUR DÉBLOQUER (à décider par M6 / M3)
+- a) Un compte de rôle Mitarbeiter, planifiable en 150/175 SA, avec une connexion autorisée.
+     Les comptes p-vt2609-m01/m05/m10 (@josan-test.invalid) ont les documents, mais l'outil neuesPasswort n'accepte que r9-*.
+- b) Ou : déposer par l'app les documents de test du compte r9-sakra (rôle Mitarbeiter), environ 16 types, puis le placer en Sakra.
+- c) Ou : accepter un déclencheur par Zeiterfassung, vue « Sakra », compte bureau test (même melden(), même émission).
+     Écart au chemin MA du document de référence.
+- Le Kasten R9-QG peut être réutilisé : changer la ligne Sakra, refaire la Freigabe de cette personne seule.
+
+Captures : scratchpad r9-qg/shots (a1-kasten, a2-setzen, a3-wa-senden, b1-sakra-abwesend, b1-sakra-anwesend).
+Scripts : scratchpad r9-qg (mesure.sh, a1-anlegen.cjs, a2-personen.cjs, a3-wa.cjs, b1-sakra.cjs).
