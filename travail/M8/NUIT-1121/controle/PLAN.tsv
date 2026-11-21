@@ -212,3 +212,7 @@ LOT n°70 R70 Kasten flux (css-mobile, clé planung:kasten_fluss_1121 AUS)	m8/nu
 PILE v8c m6/pile-v8c-1121 @cb8ad7cb82 (v8b + n°237)	m6/pile-v8c-1121
 PILE v8c chaîne LAUF-4 + echtzeitKarte (F3), kontrollen 2 passages ; banc LAUF-4 en cours	m8/nuit-pile-v8c-chaine-1121 @b6e2fc130d
 LOT n°148 refait sur v8c (ma, RENDU ~14:10Z)	e5ae68bcbc
+PILE v8c chaîne : point fixe OK, banc LAUF-4 2623/2623, liens ⑦⑧⑨ verts	m8/nuit-pile-v8c-chaine-1121 @b6e2fc130d
+REJEUX conformes : n°17 2b09ae12a5, n°241 c0b9c5d51b, n°114 44ebc04d62, n°70 0d918acb67	—
+LOT n°148 v8c (ma, OUI M3 xm1f)	m8/nuit-sakra-maid-v8b-1121 @e5ae68bcbc
+OUTIL cmp-paie v4 lancé staging par M6 : IDENTIQUE ×2, témoins clés IDENTIQUE → témoin par sha (M3 1cvv)	m8/cmp-temoin-1121 (JETABLE, jamais posée)
