@@ -50,7 +50,7 @@ import { lnEntscheider, lnArtSetzen } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js"; import { lnAnfrageNochOffen } from "../anfrageErinnern.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx"; import ErloesSchirm from "./ErloesSchirm.jsx"; import NachtraegeAbrechenbar from "./NachtraegeAbrechenbar.jsx";   // audit 10.11 (ln M4)   // G1 · QCM A1 (K1-ERLOES) : Rechnungsausgang-Nr. → Schicht, Geldeingang → Baustelle
 import { verlaufVermerk } from "../rechnung.js";
-import { sakraImTeam } from "../../dispoteam/komm/sakraFaden.js"; import { dispoTeamOeffnen } from "../../dispoteam/logic.js";   /* HOTFIX 21.11 : le Sakra-Kanal est dans Team ; LN y renvoie */
+import SakraKanal from "./SakraKanal.jsx"; import { sakraImTeam } from "../../dispoteam/komm/sakraFaden.js"; import { dispoTeamOeffnen } from "../../dispoteam/logic.js";   /* HOTFIX 21.11 : le Sakra-Kanal est dans Team ; LN y renvoie, l'ancien canal reste pour les rôles sans fil Team */
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
 // 29.09.2026 · Z4 (clause 226) — l'onglet « Präsenz » ouvre le MÊME écran que
 // la Durchführung, le Lohn-Monat, les Abwesenheiten et la Sakra-Mappe, avec
@@ -1411,7 +1411,7 @@ export default function LnManagementView(props) {
           Depuis cette racine, le lecteur atteint les lignes en descendant. */}
       {seg === "kanal" &&
         <div className="jt-tor" data-anker={(drole || "lnb") === "teamleiter" ? "teamleiter-sakra-kanal" : "lnb-sakra-kanal"}>
-          <div className="ln-panel" data-anker="ln.sakra-kanal.team"><div className="ln-panel-t">{tt("Der SAKRA-Kanal ist jetzt im Team")}</div>{sakraTeamDa ? <><div className="fns">{tt("Nachrichten an alle SAKRAs und BÜPs schreiben und lesen Sie im Team, im Faden „Sakra-Kanal“.")}</div><button type="button" className="btn btn-sm" data-anker="ln.sakra-kanal.team-oeffnen" onClick={() => dispoTeamOeffnen("sakra-kanal")}>{tt("Im Team öffnen")}</button></> : <div className="fns">{tt("Für Ihre Rolle ist der Sakra-Kanal im Team nicht freigegeben.")}</div>}</div>{/* HOTFIX 21.11 : le canal complet (SakraKanal.jsx) vit dans Team (KommTeam, fil FIX.sakra) ; ici un renvoi, sous la même ancre */}
+          {sakraTeamDa ? <div className="ln-panel" data-anker="ln.sakra-kanal.team"><div className="ln-panel-t">{tt("Der SAKRA-Kanal ist jetzt im Team")}</div><div className="fns">{tt("Nachrichten an alle SAKRAs und BÜPs schreiben und lesen Sie im Team, im Faden „Sakra-Kanal“.")}</div><button type="button" className="btn btn-sm" data-anker="ln.sakra-kanal.team-oeffnen" onClick={() => dispoTeamOeffnen("sakra-kanal")}>{tt("Im Team öffnen")}</button></div> : <SakraKanal data={data} mich={{ name: akteur, drole: drole || "lnb" }} toast={toast} />}{/* HOTFIX 21.11 : le canal complet vit dans Team (KommTeam, fil FIX.sakra) ; ici un renvoi, sous la même ancre — sans fil Team (sakraImTeam faux), l'ancien canal reste monté (aucun accès retiré sans AUS) */}
         </div>}
 
       {/* ---------- Qualité par Sakra ---------- */}
