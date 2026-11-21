@@ -287,3 +287,4 @@ Exceptions M3 5vlr inscrites (6 originaux) ; OUI M3 n°439 (0yan) ; v8f4 FERMÉE
 POINT 22:51Z ; contrôle prod 816b : 0 OUBLIÉE, 13 hors prod	m6/pile-v8f4-1121
 CTRL M8 v8g 71d1beb295 : 3 étages = lots (n°439, n°148, n°440), LAUF-4 docs seuls, n256/lese-reprise absents, bornes	m6/pile-v8g-1121
 n°440 hotfix Deckung rund (v8g étage 3)	m6/hotfix-deckung-rund-1121
+VERDICT M8 v8g 71d1beb295 OK ; R9 n°17 : pré-contrôle local 336/336 OK, partie staging NON lancée (écriture en base interdite) → M6	m6/pile-v8g-1121
