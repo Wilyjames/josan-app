@@ -217,7 +217,7 @@ import {
   funktionenVon, funktionsSchluessel,
   jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
 // recopie pas sa règle : `state:sonstige_antraege` est le magasin de R18.
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
@@ -528,7 +528,7 @@ const PSA_STATUS_SET = new Set(["offen", "bestellt"]);
 const kv = {
   async uebersicht() {
     // n°403 : la Personalakte complète la lecture quand elle est lisible.
-    const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null), akteNoetig() ? akteLesen() : null]); return zusammenfuehren(norm(roh), akte);   // R3.4 Lohn-Perf : les deux lectures ensemble · H7 04-13 : la Personalakte seulement si on peut la lire (AUS : akteNoetig rend toujours true)
+    const aus = { gefallen: null }; const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null, aus), akteNoetig() ? akteLesen() : null]); lesungOhneSpiegelMelden(!!aus.gefallen && roh == null); return zusammenfuehren(norm(roh), akte);   /* VW-17, nuit 21.11 : tombée SANS miroir → leseFehlerUrteil.js */   // R3.4 Lohn-Perf : les deux lectures ensemble · H7 04-13 : la Personalakte seulement si on peut la lire (AUS : akteNoetig rend toujours true)
   },
 
   /** n°403 — LE DÉMÉNAGEMENT, idempotent : ce que state:verwaltung porte

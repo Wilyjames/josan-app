@@ -29,7 +29,7 @@
 //  à l'identique. Fiche : docs/schalter/verwaltung-lesefehler-nicht-planbar.md.
 // ============================================================
 import { PRUEFUNG_NICHT_MOEGLICH } from "./medizinUrteil.js";
-import { readFromKarte } from "../../lib/schalterKarte.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // nuit 21.11 : le registre des lectures tombées
+import { readFromKarte } from "../../lib/schalterKarte.js";
 
 export const LESEFEHLER_SCHALTER = "verwaltung:lesefehler_nicht_planbar";
 
@@ -49,17 +49,30 @@ export function lesefehlerMelden(da) { LESEFEHLER = da === true; }
 /** Pour le banc et pour qui veut l'état brut, interrupteur ou pas. */
 export function lesefehlerDa() { return LESEFEHLER; }
 
-/** Le banc repart d'une maison qui a lu. */
-export function lesefehlerVergessen() { LESEFEHLER = false; }
+//  Nuit 21.11 (M8.personal, R9 ; règle de M6) — LA LECTURE TOMBÉE SANS MIROIR.
+//  `q.isError` ne voit jamais une lecture tombée : `sGet` ne lève pas, il rend
+//  le MIROIR (dernier état connu) ou, sans miroir, le repli vide — et c'est ce
+//  repli vide qui faisait de tout le monde un homme planbar. La porte de
+//  lecture (`verwaltungRepository.uebersicht`) le dit ici à chaque lecture.
+//  Servie depuis le miroir, la lecture tombée NE ferme PAS : on juge sur le
+//  dernier état connu (le bandeau « Quelle fehlt » dit déjà qu'il peut dater).
+let OHNE_SPIEGEL = false;
 
-/** Faut-il juger « Prüfung nicht möglich » ? La lecture est tombée ET
- *  l'interrupteur est allumé. C'est la SEULE question que `maPlanbar` pose.
- *  Nuit 21.11 (M8.personal, R9) : `q.isError` ne voit JAMAIS une lecture tombée —
- *  `sGet` ne lève pas, il rend le miroir ou le repli et le dit au registre
- *  (lib/leseFehler.js). Allumée, la clé était donc inerte. Le verdict lit aussi
- *  ce registre, au moment de juger ; l'interrupteur d'abord : éteinte, rien n'est lu. */
+/** La porte de lecture dit : tombée ET rien à servir (ni miroir, ni saisie en attente). */
+export function lesungOhneSpiegelMelden(da) { OHNE_SPIEGEL = da === true; }
+
+/** Pour le banc : la dernière lecture est-elle tombée sans miroir ? */
+export function lesungOhneSpiegel() { return OHNE_SPIEGEL; }
+
+/** Le banc repart d'une maison qui a lu. */
+export function lesefehlerVergessen() { LESEFEHLER = false; OHNE_SPIEGEL = false; }
+
+/** Faut-il juger « Prüfung nicht möglich » ? L'interrupteur est allumé ET la
+ *  lecture n'a RIEN rendu : requête en erreur (`q.isError`) ou lecture tombée
+ *  sans miroir. C'est la SEULE question que `maPlanbar` pose. L'interrupteur
+ *  d'abord : éteinte, aucun drapeau n'est lu. */
 export function verwaltungLesefehlerVerdeckt() {
-  return lesefehlerNichtPlanbarAn() && (LESEFEHLER || !!leseFehlerFuer("state:verwaltung"));
+  return lesefehlerNichtPlanbarAn() && (LESEFEHLER || OHNE_SPIEGEL);
 }
 
 /** Le verdict d'une lecture tombée : fermé, nommé, sans découpe par fonction.

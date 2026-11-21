@@ -37,7 +37,7 @@ describe("VW-17 · la lecture tombée de state:verwaltung atteint-elle le verdic
     expect(leseFehlerFuer("state:verwaltung"), "la chute est pourtant connue de la maison").toBeTruthy();
   });
 
-  it("ATTENDU (rouge à la base) : allumée, une lecture tombée ferme le verdict — « Prüfung nicht möglich »", async () => {
+  it("ATTENDU (rouge à la base) : allumée, une lecture tombée SANS miroir ferme le verdict — « Prüfung nicht möglich »", async () => {
     const { verwaltungRepository } = await import("../../modules/verwaltung/repository.js");
     const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js");
     const urteil = await import("../../modules/verwaltung/leseFehlerUrteil.js");
@@ -52,6 +52,40 @@ describe("VW-17 · la lecture tombée de state:verwaltung atteint-elle le verdic
     W.heile(); schalterLeserSetzen(null); urteil.lesefehlerVergessen();
     expect(u.planbar).toBe(false);
     expect(u.gruende[0] && u.gruende[0].pruef).toBe("Prüfung nicht möglich");
+  });
+
+  it("RÈGLE DE M6 — tombée, mais servie depuis le MIROIR (dernier état connu) : rien ne ferme, on juge sur le miroir", async () => {
+    const { verwaltungRepository, VERWALTUNG_KEY } = await import("../../modules/verwaltung/repository.js");
+    const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js");
+    const urteil = await import("../../modules/verwaltung/leseFehlerUrteil.js");
+    const { maPlanbar } = await import("../../modules/verwaltung/logic.js");
+    const { leseFehlerFuer } = await import("../../lib/leseFehler.js");
+    schalterLeserSetzen(() => ({ [urteil.LESEFEHLER_SCHALTER]: "ein" }));
+    const typ = { id: "t1", name: "Pflichtnachweis", voraussetzung: true, pflicht: true };
+    const abgelaufen = { id: "d1", mitarbeiterId: "m01", typId: "t1", ablaufAm: "2020-01-01", createdAt: "2019-01-01T00:00:00.000Z", deletedAt: null };
+    W.legeAn(VERWALTUNG_KEY, { dokumentTypen: [typ], maDokumente: [abgelaufen] });
+    await verwaltungRepository.uebersicht();                        // lecture saine : le miroir se remplit
+    W.wirf(new TypeError("Failed to fetch"));
+    const vw = await verwaltungRepository.uebersicht();             // tombée, servie depuis le miroir
+    W.heile();
+    expect(leseFehlerFuer("state:verwaltung"), "la chute est connue").toBeTruthy();
+    expect(vw.maDokumente.map((d) => d.id), "le dernier état connu est servi").toEqual(["d1"]);
+    expect(urteil.lesungOhneSpiegel()).toBe(false);
+    expect(urteil.verwaltungLesefehlerVerdeckt(), "le miroir ne ferme pas").toBe(false);
+    const u = maPlanbar(vw.maDokumente, vw.dokumentTypen, ["100 SI"], new Date("2026-11-21T08:00:00.000Z"));
+    schalterLeserSetzen(null); urteil.lesefehlerVergessen();
+    expect(u.gruende.some((g) => g.lesefehler), "aucun « Prüfung nicht möglich » de lecture").toBe(false);
+    expect(u.planbar, "le jugement est celui du miroir : la pièce périmée bloque comme d'habitude").toBe(false);
+  });
+
+  it("tombée SANS miroir : le drapeau le dit, et seulement dans ce cas", async () => {
+    const { verwaltungRepository } = await import("../../modules/verwaltung/repository.js");
+    const urteil = await import("../../modules/verwaltung/leseFehlerUrteil.js");
+    W.wirf(new TypeError("Failed to fetch")); await verwaltungRepository.uebersicht(); W.heile();
+    expect(urteil.lesungOhneSpiegel()).toBe(true);
+    await verwaltungRepository.uebersicht();
+    expect(urteil.lesungOhneSpiegel(), "une lecture réussie l'efface").toBe(false);
+    urteil.lesefehlerVergessen();
   });
 
   it("la lecture REVENUE rouvre le verdict (rien ne reste fermé après la panne)", async () => {
