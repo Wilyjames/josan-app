@@ -4569,3 +4569,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Pile 50f0e2833b : 296 fichiers, 5109 ✓. 1 fichier en échec de chargement, schreibmatrix-dispomsgs (ENOENT sur une migration) : 5/5 vert seul sur 816b et sur 50f0.
   - **Écart CTRL (procédure)** : ce dernier échec vient de moi. J'ai changé le checkout de wt-h5 (pour rejouer kollision) pendant que le banc de 50f0 tournait dans ce même worktree. Règle : **un worktree par run, jamais de checkout dans un worktree occupé.**
   - **n°439 et l'étage n°148 : CONFORMES pour v8g.** J'attends LAUF-4 et la suite complète (M6) pour le verdict de pose.
+- 22:58Z · **3e hotfix du propriétaire, n°440 (faux « Überlappung » dans le Wochenplan), e8d19c155b, étage 3 de v8g : e1 CONFORME, relecture CONFORME.** Ordre verbatim dans DECISIONS (l.1620+).
+  - Tête 11ffc38d6a : patch-id de l'étage = lot (779d526980d5) ; n°256 et lese-reprise non ancêtres ; 0 trailer.
+  - App.jsx : 2 lignes remplacées (22520). La Deckung n'est calculée que si `sc.includes("N")&&sc.length>1` sur `L.kaesten.map(k=>k.spur).filter(Boolean)`, qui est exactement `L.spurCodes` (l.6647), donc la même condition que l'étiquette ◷ rund (l.6787). Vérifié.
+  - Pas de droit touché. Écart déclaré, accepté : une ligne Früh+Spät ou 24 h sans code N n'a plus d'avertissement de couverture. C'est cohérent avec l'étiquette, et c'est ce que demande l'ordre.
+  - Bancs CTRL et nouveau build de référence de 11ff lancés (un worktree par run).
