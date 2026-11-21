@@ -3436,3 +3436,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 21.11 00:36Z · L3 m6/l3-waechter-uhr-1120 @fc7d8170ae (arbre 492e2a883e1c) — tranches 7-8 CTRL lancées
 - Demande M6 lz1a. fc7d8170ae = 0b61f2e240 (diff identique, migration md5 0c71687afa9e inchangée) fusionné sur 3858760959 + chaîne LAUF 4. 0 trailer. Journaux scratchpad/l3 (wt-r).
+- 21.11 00:41Z · L3 fc7d8170ae (wt-v) : banc L3 4/4 ; L3_OHNE=1 → 3 rouges / 4 (contre-banc CTRL OK) ; w2/ (dont m02-manifest) + t42-sql : 51/51 fichiers, 544 tests verts. Tranches 7-8 en cours.
