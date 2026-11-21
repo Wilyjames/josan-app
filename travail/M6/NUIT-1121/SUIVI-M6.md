@@ -1,10 +1,10 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 11:07 (Berlin). 309 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 11:07 (Berlin). 310 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 111 |
+| En prod | 112 |
 | Décidé · lot à faire | 35 |
 | Rendu · prochain train | 6 |
 | Trains HN3 · HN4 · HN5 · en tests | 7 |
@@ -18,7 +18,7 @@ Mis à jour : 21/11 11:07 (Berlin). 309 sujets. Page : https://claude.ai/artifac
 | Clé à allumer (une par une) | 8 |
 | Fermé · retiré · info | 45 |
 
-## En prod (111)
+## En prod (112)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -122,6 +122,7 @@ Mis à jour : 21/11 11:07 (Berlin). 309 sujets. Page : https://claude.ai/artifac
 | 194 | [lot] qm-freigabe-glocke-hintergrund : cloches QM-Freigabe en tâche de fond (file ordonnée, borne 4 s) @a512bca5d9 | m8/nuit-qm-freigabe-glocke-hintergrund-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 196 | [lot] tête d assemblage F3 m8/nuit-hotfix-n3-1121 = N3 + styles.js + bancs sur 2fa30c8c64 (n6o5) | m8/nuit-hotfix-n3-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 205 | [condition] avant d allumer fahrgemeinschaft:vorschlag_glocke_weg_1121 (n°192) : (1) glocken.js:100 liste de rôles en paramètre par défaut (= FG_VORSCHLAG_EMPFAENGER), invisible au Rollen-Inventar → la rendre requise ou l inscrire ; (2) banc « envoi lent puis retrait → aucune cloche restante » (CTRL, revue HN3 05:19Z) | m8/nuit-fg-vorschlag-glocke-bedingungen-1121 (en cours F3) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 206 | [lot] css-m-schicht-kacheln @836f37729d (rejoué vert F3, pas encore transmis, 4y83) | m8/nuit-css-m-schicht-kacheln-1121 @f3c4dbbee5 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 207 | [lot] banc PGlite TABLES du n°29 (preuve de la clé 1/20 verwaltung:anforderung_erledigt_1121, lot cle-133) | m8/nuit-dok-angefordert-tabellen-pglite-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 208 | [lot] zeitbefund-qualifiziert-glocke @21f28acdf6, clé zeitbefund:qualifiziert_glocke_1121 AUS (OUI M3 cupy) | m8/nuit-zeitbefund-qualifiziert-glocke-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 209 | [lot] n°158 (2/3) uk-glocke-hintergrund @29bb76fe23 et (3/3) stat-befunde-glocke-hintergrund @a25047cd2a | m8/nuit-uk-glocke-hintergrund-1121 ; m8/nuit-stat-befunde-glocke-hintergrund-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
@@ -201,7 +202,7 @@ Mis à jour : 21/11 11:07 (Berlin). 309 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 206 | [lot] css-m-schicht-kacheln @836f37729d (rejoué vert F3, pas encore transmis, 4y83) | m8/nuit-css-m-schicht-kacheln-1121 @f3c4dbbee5 | RENDU F3 : m8/nuit-css-d-206-nummer-1121 @1df28241ea (title sur numéro coupé, mise en page inchangée, OUI M3 xcf4) ; → train styles |
+| 310 | [lot] css-d-206-nummer : numéro de tuile coupé (SAP-Nr., Share-ID à 1280) lisible par son title ; mise en page inchangée (OUI M3 xcf4) | m8/nuit-css-d-206-nummer-1121 @1df28241ea | RENDU F3 ; train styles (après HN6+7) |
 
 ## Train des bancs (7)
 
