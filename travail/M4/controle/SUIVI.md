@@ -4465,3 +4465,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - (6) lot-c-app-1111/c6-sakra-nachtschicht : **étage n°148 6f50b4482b**. Vert sur 6f50~1 (3/3), rouge sur 6f50 (2/3) : ReferenceError sakraBinIch, le banc exécute le bloc sakraHeute hors contexte. Correctif : fournir sakraBinIch au contexte du banc par un delta nommé, sans retirer d'assertion. Vérifier aussi le texte après le lot d'alignement.
   - (7) diagnose/praefixliste : josan.schichtGlockeSoldeOffen introduit par 4978ea43b67 (n°199), josan.glocke.rueckzug introduit par ea87b0dfa3d (n°188 E, warteschlange.js RZ_KEY). Correctif : inscrire les 2 préfixes dans la liste admise.
   - **Écarts CTRL** : les bancs de n°148 (c6) et de n°199/188 E (praefixliste) ne figuraient pas dans mes listes d'appelants. Règles : toute **nouvelle clé localStorage** → diagnose/praefixliste ; toute modification d'un bloc que des bancs **exécutent** (eval de texte) → git grep sur le nom du bloc (sakraHeute…), pas seulement sur le module.
+- 19:48Z · **T7 : 2 rouges, confirmés par CTRL à l'étage 27 n°143 (b3bb05cbbb, migration 20261121120000).** Vert sur l'étage d'avant (14/14), rouge sur celui-ci (2/14).
+  - (8) hygiene-base/c-eventlog ⑤ : trg_18_fuelreq_chats_garde n'a pas d'acte de registre (115 au lieu de 114).
+  - (9) m2-t12/t12-etat-cible : read_from|eigen_eintrag.chats_autor manque dans ETAT-CIBLE.json.
+  - Correctif : l'acte de registre et l'entrée ETAT-CIBLE (listes et docs), migration intacte. Total : 9 rouges réels.
+  - **Écart CTRL** : la migration n°143 jugée sans c-eventlog ni t12-etat-cible. Règle : tout lot de migration → w2/m02, rechte/rollen-inventar-wache, hygiene-base/c-eventlog, m2-t12/t12-etat-cible (pour une nouvelle clé read_from).
