@@ -4413,3 +4413,16 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:44Z · **Bancs ciblés CTRL sur v8f4 635dd99dd0 : 107 fichiers, 1781 ✓, 0 rouge.** banc-spielen et szenario.28 sont VERTS : les correctifs de n°188 E et de n°199 tiennent sur la tête. Le reste : sentinelle, warteschlange, MonatView/r17, ancres App.jsx, gate-sweep.
 - 18:44Z · **Build de référence CTRL de 635dd99dd0** (wt-zz, même ordre de chemins que wt-skript) : scratchpad/builds/v8f4-635d, 139 assets, **index-CbTzp8Vb.js 329b260d502e**, index-Dl4CqZmI.css 273581aa9808, index.es-BZ6XEVhl.js. Il servira au cmp staging et prod.
 - Verdict de POSE de v8f4 : après le LAUF-4 final et la suite complète (M6).
+
+- 18:46Z · **R9 n°184 lohn:ist_durchfuehrung_schreiben_1118 : PASS QUALIFIÉ.**
+  - Cas 1 « gesetzt » : PATCH 200, v224 → v225, b12 durchgefuehrt avec la notiz attendue ; md5 conf2 et conf identiques.
+  - Cas 2 « wartet » : 2 ERR_FAILED pendant la coupure ciblée, puis renvoi automatique 29 s après (v226).
+  - Option A respectée : aucun UPDATE SQL, aucun DELETE. Carte remise = P0.
+  - Cloches : 2, schicht_erfasst vers le ma de test seulement. L'abort au-fehlt a bloqué 8 envois.
+  - Écarts acceptés :
+    - 3 STOP du script, sans écriture de données ;
+    - clé basculée 4 fois, carte remise à chaque fois ;
+    - B sans Ist pendant environ 1 min 45 (personne de test) ;
+    - après vidage, la ligne kv a daten = null au lieu d'être absente. C'est le comportement de l'app, hors clé. Constat noté pour le plan, sans effet.
+  - **Carte CTRL 1049 b12aa5a2cd25** (base 1048 3331e37e47d6 + la clé) = celle de M6.
+  - **GO après le OUI carte écrit de M3** (clé d'écriture, G3). Base relue avant l'UPDATE, un +5, rollback par value - clé.
