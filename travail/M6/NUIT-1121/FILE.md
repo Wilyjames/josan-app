@@ -56,6 +56,7 @@
 | 51 | anforderungen-text | m8/nuit-anforderungen-text-1121 @aa3f44388f (arbre 0d98a43cc5f6) | app (texte 1 ligne) | sans clé ; train N2 |
 | 52 | antwort-glocke | m8/nuit-antwort-glocke-1121 @9076fd5829 (arbre bd59d3d80b14) | app (bestaetigung/repository.js 5+/5−, cloche seule) | sans clé ; PGlite OK ; SEUL après CONF2-1 |
 | 53 | css-sombre-kraftstoff | m8/nuit-css-sombre-kraftstoff-1121 @cb8b7213b0 (arbre 198879637717) | styles.js 5+/5− | train styles.js ; captures MA/LN demandées |
+| 54 | fz-qr-uebernahme-glocke | (à venir) | MIGRATION 20261121030000 + client | coder (a) ; SEUL ; pose après revue CTRL |
 | T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; bancs-date à venir | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
@@ -70,3 +71,5 @@ TRAIN N1 proposé à CTRL (22u6, 01:19Z) : n°8, 9, 13, 14, 34, 11, 17, 33, 7, 1
 CTRL 6soo (01:31Z) : N1 sans n°7/12 ; n°21/25 admis ; train styles.js ACCEPTÉ (n°24, 26, 30).
 
 ORDRE verwaltung/repository.js (ligne d'import commune) : n°29 → n°43 dok-pruefung → n°49 dok-wiederhergestellt (tête a4b02be053, N2) → vw17 n°10 (empilé sur a4b02be053, SEUL).
+
+TRAIN N1 ASSEMBLÉ : m6/train-n1-1121 @8986bb8c7f (arbre 2fd434ec8884), revues CTRL 5u8d CONFORMES ; chaîne + portes 0 ; banc 279/279 ; suite entière lancée 02:07Z (M6 1-2+piège, ASM 3-4, Proj 5-6, CTRL 7-8).
