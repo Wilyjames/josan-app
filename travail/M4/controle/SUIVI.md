@@ -4030,3 +4030,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - ordre G3 : erinnern et qualifiziert (R9 avec effet, sans cmp), puis les clés dont le code est en prod ; n°17, n°114, n°237, n°238 et n°184 après la pose de v8c ;
   - Büro : 3 comptes prod en lecture seule avant tout G3 Büro ;
   - données de test FICTIVES au staging admises pour les R9, sans nom réel ; c'est à CTRL de juger le chemin. Condition CTRL maintenue : aucune notification vers une vraie personne.
+
+- 14:49Z · **n°148 refait e5ae68bcbc : CONFORME (train suivant).** Diff de lot hors t36 = 32b666695b (0 écart) ; deltas t36 additionnés. Bancs : 19 fichiers (t36, sakra-maid, e5, ma2-profil, kollision-tt, r10, gate-sweep) donnent 18 verts. Le seul rouge, t36/e2-stammdaten-gleiches-dom (8 cas), est VERT seul 8/8 sur e5ae, cb8a, b6e2 et 910f : je le classe en bruit de lot, en charge. Pour l%empilage : fusion pure, étage = lot, puis suite complète du train.
