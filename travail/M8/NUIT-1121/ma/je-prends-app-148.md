@@ -1,0 +1,1 @@
+JE PRENDS src/legacy/App.jsx lignes 19517 et 19537 (base m8/nuit-pose-conf2-1b-1121 @d7fd95c631), lot n°148 m8/nuit-sakra-maid-1121 : remplacement 1/1 de chaque ligne, sans insertion. Seul changement : useMaLnOffen({data,name,antraege}) reçoit en plus maId:me&&me.id. Bornes non relevées.
