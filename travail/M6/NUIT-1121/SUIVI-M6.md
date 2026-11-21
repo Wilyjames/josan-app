@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 13:27 (Berlin). 385 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 13:29 (Berlin). 385 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -232,7 +232,7 @@ Mis à jour : 21/11 13:27 (Berlin). 385 sujets. Page : https://claude.ai/artifac
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 289 | [lot] tête de pose CONF2-1 (b) = HN5 réparé + lot | m8/nuit-pose-conf2-1b-1121 @71e6a5a9a0 (sur 0d7d3389d3) | RENDU F3 : m8/nuit-pose-conf2-1b-f29-1121 @a90aad18b4 → revue CTRL, train |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | v8 À MONTER (sur HN6+7 910f842c21, maintenant en prod) : têtes prêtes n°190 2c1bf04df7, n°160 26d139a3ce, n°142 f13b70ab1a, vw17 c60a479990 (OUI M3 tiennent) ; attend CONF2-1(b) f29 (planung ~12:45Z : défaut de banc a90aad18b4) ; + n°238 (tt à venir), n°189, n°211 Lohn d0bc8b99cb (OUI M3), n°112 7e08abc873, n°114 (à venir), B5 m6/pile-b5-1121 @5a0c40f5c7 (B4 + LAUF-4 cb4c77fbca + migrations 31fc42679c + n°97+98) ; ensuite e1 CTRL (gate-sweep 41/41) + suite complète |
+| 312 | [lot] PILE DES SEULS v2 (REMPLACE m6/pile-seuls-1121 @619f624f96) : HN6+7 3314e4cae4 → homonym dcb0bcb166 → vw17 7e11869de4 → n°190 cd7b2b8cd9 | m6/pile-seuls-v2-1121 @cd7b2b8cd9 | v8 À MONTER (sur HN6+7 910f842c21, maintenant en prod) : têtes prêtes n°190 2c1bf04df7, n°160 26d139a3ce, n°142 f13b70ab1a, vw17 c60a479990 (OUI M3 tiennent) ; attend CONF2-1(b) f29 (planung ~12:45Z : défaut de banc a90aad18b4) ; + n°238 (tt à venir), n°189, n°211 Lohn d0bc8b99cb (OUI M3), n°112 7e08abc873, n°114 (à venir), B5 m6/pile-b5-1121 @5a0c40f5c7 (B4 + LAUF-4 cb4c77fbca + migrations 31fc42679c + n°97+98) ; ensuite e1 CTRL (gate-sweep 41/41) + suite complète ; e2 v7 COMPLÈTE (8 tranches + piège) : tous les vrais rouges rattachés et corrigés dans les têtes v8 (notes pile-v7-1121/notes/) |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 
 ## Trains en tests (pile v8) (3)
