@@ -4070,3 +4070,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - À vérifier en lecture au staging : la liste pg_trigger de notifications est égale à celle du dépôt.
   - **Ordre modifié** : sous AUS, la cloche du témoin reste ouverte (fiche §4). Elle doit être retirée par l'app sous AN, avec 0 cloche de test ouverte à la fin. Sinon, le témoin AUS se fait sans cloche (prouvé par le banc).
   - 8 bancs ETAT-CIBLE : complets (rendu-serveur.mjs est une aide, pas un banc).
+
+- 15:12Z · R9 qualifiziert : **OUI DE LANCEMENT.** pg_trigger au staging = les 7 triggers du dépôt (vérifié dans les migrations : aucun appel http). La chaîne push (pg_cron + net.http_post) n%envoie qu%aux push_subscriptions, et le staging en a 0 : nombre relu juste avant, sinon STOP. Ordre modifié, ou variante sans cloche sous AUS.
