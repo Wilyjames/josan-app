@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 21/11 23:41 (Berlin). 439 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 21/11 23:42 (Berlin). 439 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -273,7 +273,7 @@ Mis à jour : 21/11 23:41 (Berlin). 439 sujets. Page : https://claude.ai/artifac
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | RENDU F3 : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e → revue CTRL, train |
 | 278 | [lot] gehalten-woche-glocke (planung r7) | m8/nuit-gehalten-woche-glocke-1121 @a644c0640b | CORRIGÉ : m8/nuit-gehalten-solde-max-1121 @1ba623624d (borne nommée, 2+/2−, szenario.28 34/34, OUI M3 tient ax5v) empilé → pile v8f4 b0e523d5f0 (patch-id = lot, n°256=0). |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | RENDU F3 : m8/nuit-tausch-403-text-1121 @36069b731b → revue CTRL, train |
-| 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @0ebe0671c9 | v8g étage 1 : 8130fed9bf (patch-id 4ab40d372f9d = lot e1798eee0d) ; pile v8g 50f0e2833b ; e1 CTRL + relecture M3 demandés |
+| 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @0ebe0671c9 | v8g étage 1 : 8130fed9bf ; e1 CTRL CONFORME 22:44Z (pile v8g 50f0e2833b, 0 migration) ; attend OUI M3 sur e1798eee0d ; LAUF-4 en cours, puis suite complète T1-T8 + piège (règle n°7) |
 
 ## Train des bancs (5)
 
