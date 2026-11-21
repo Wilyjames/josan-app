@@ -14,12 +14,13 @@ Propriétaire absent jusqu'au soir : aucune question ; je tranche et j'écris ma
 | 08:45Z | défaut matrice storage-miroir | remède dans HN7 | textes attendus seulement |
 | 08:50Z | ks-chat-zuruecknehmen 43fd773060 | EXCEPTION, retiré de HN7 | doublon du remède (b) dans HN5 |
 | 09:03Z | anciens hors prod | paie d'abord (53 puis 33 temps, P54c en tête) | ordre propriétaire 08:58Z |
+| 09:40Z | anciens 86 têtes (liste M6) | 20 ABSORBÉ, 11 REFUSÉ, 55 PLUS TARD (31 P1 à mesurer d'abord) — ANCIENS-VERDICT-M3.tsv | aucune fusion pure possible contre 2fa30c8c64 ; migrations des trains déjà en prod |
 | 09:05Z | 2e déployeur clés | aucun jusqu'au soir ; M6 garde tout ; F3 prépare les cartes | l.1555 interdit prod à F3 |
 
 ## À faire (M3)
-1. Juger les 53 têtes paie/Bestätigung (liste M6 attendue) une par une ; P54b 35abf93394 exclu.
+1. FAIT 09:40Z : verdicts des 86 anciens. Suite : OUI par tête sur chaque lot NEUF réécrit (P1 d'abord) ; P54b 35abf93394 exclu ; P54c : branche à nommer par M6.
 2. Relire le diff des têtes n°10, n°22, CONF2-1 (sur 726322de76) dans les 10 min après leur RENDU.
-3. OUI sur la carte du n°180 après +5 e18_01 + R9 staging + carte CTRL.
+3. OUI sur la carte du n°180 après pose HN6+7 + R9 staging + carte CTRL (e18_01 CLOS 09:03Z).
 4. G3 : allumage un par un après R9 + cmp paie novembre AN/AUS + mon OUI.
 5. Clôture novembre : recompte empreinte différente = 0 et anwesen hors position = 0.
 6. Avant allumage CONF2-1 : dire ce qu'il ne couvre pas (point 168).
