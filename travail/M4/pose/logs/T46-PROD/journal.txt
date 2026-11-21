@@ -58,3 +58,4 @@ TRAIN HN6+7 — m8/nuit-hotfix-n67-1121 @910f842c21 ; verdict CTRL otu4 11:53Z :
 - 12:24:32Z → 12:24:55Z staging (wt-skript @910f842c21, status vide) npm run -s deploy:staging EXIT 0 ; staging sert index-BsUQu3s-.js (curl).
 - 12:25:05Z → 12:25:44Z PROD npm run -s deploy (wt-skript @910f842c21), EXIT 0, GO CTRL bv1f ; avant : index-DEtoqbm8.js (HN5) ; après : index-BsUQu3s-.js servi (curl josan-cockpit.de). Retour possible : redeploy 726322de76.
 - 12:27Z cmp CTRL PROD HN6+7 : IDENTIQUE (josan-cockpit.de sert index-BsUQu3s- ; 134 assets js/css = build CTRL wt-zz @910f842c21 à l'octet, références index.html aussi).
+- 12:31:00Z +5 HN6+7 : paquet servi index-BsUQu3s-.js ; err24 4 (info), 0 × 42501 ; carte 1041 39aa201fdfd9 INCHANGÉE ; rpclog 0 ; zb 18611 ; schicht-weg 0 ; recompte 0 ; vitesse méd 0,124 s ; VERT. Restent : cmp paie M3, controle-prod F3.
