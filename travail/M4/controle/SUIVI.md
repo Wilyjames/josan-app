@@ -3957,3 +3957,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:06Z · M3 9sul : erinnern_glocke et qualifiziert_glocke ne sont PAS des G3 de calcul (cmp-paie levé par M3, OUI carte d'avance) ; il leur faut seulement le R9 staging et la carte. Mon R9 reste requis.
   - n°114 : M3 se range à G3 à l'allumage (kw4j).
   - LAUF-4 v8c b6e2fc130d (14 artefacts + echtzeitKarte), annoncé avec une chaîne à 0 ; le banc LAUF-4 tourne chez F3. Je le contrôle (docs + echtzeitKarte seuls) dès son rendu.
+
+- 14:07Z · Accord du propriétaire pour G4 écrit dans DECISIONS (l.1601-1605, verbatim) : vérifié. +5 G4a VERT (M6, 14:04:03Z) et cmp IDENTIQUE → qm GO (base 1043 → 1044 e98cf09d45f7). erinnern_glocke et qualifiziert_glocke : pas de cmp paie (M3) ; R9 avec effet et témoin AUS, puis carte. Pile v8c : b6e2 change aussi echtzeitKarte (CONFORME). Recommandation CTRL : poser v8c sans n°148 si la suite complète est verte ; n°148 au train suivant.
