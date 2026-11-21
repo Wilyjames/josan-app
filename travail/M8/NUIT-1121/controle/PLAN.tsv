@@ -199,3 +199,10 @@ OUTIL cmp-paie OUI M3 f42p ; conditions 2/3 ajoutées par lohn	m8/nuit-cmp-paie-
 PILE v8 chaîne LAUF-4 + echtzeitKarte (F3)	m8/nuit-pile-v8-chaine-1121 @2262cdc29b
 OUI M3 zgrd : n°238 tt, n°189 v8, n°17 R17	—
 LOT n°114 vws-zeile-2 (fuhrpark, rendu 11:41Z y6uq, manqué par F3 ; OUI M3 requis)	m8/nuit-vws-zeile-2-1121 @44ebc04d62
+PILE v8b m6/pile-v8b-1121 @d6c22468bd (24 étages) remplace v8	m6/pile-v8b-1121
+PILE v8b chaîne LAUF-4 (F3, en cours) ; 2262cdc29b périmée	m8/nuit-pile-v8b-chaine-1121
+LOT n°148 refait sur v8b (ma)	m8/nuit-sakra-maid-v8b-1121
+LOT n°237 v8 (material, OUI M3 attendu)	m8/nuit-durchfuehrung-erwartet-v8-1121 @eb898901fa
+LOT suite n°15 DF64 (material)	m8/nuit-retrait-attend-envoi-df64-1121 @a2e57c2880
+LOT suite n°15 uk212 (material)	m8/nuit-retrait-attend-envoi-uk212-1121 @0a90887a8e
+OUTIL cmp-paie v3 sans montants (lohn, CTRL legj + M3 njga)	m8/nuit-cmp-paie-outil-1121
