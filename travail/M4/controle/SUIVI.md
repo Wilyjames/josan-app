@@ -3980,3 +3980,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:20Z · R9 ln:entfernen_reihenfolge : la donnée de test manque au staging. **OUI CTRL à la voie (a) par l'app** (Freigabe du Kasten du MA « R9 Testperson », LN PDF de test, AN, hors ligne, AUS, nettoyage par l'app).
   Conditions : données de test seules ; relevés md5 et version avant et après ; aucune cloche vers une vraie personne, sinon STOP ; pas de DELETE.
   Même règle pour G4c et pour erinnern/qualifiziert (un seed F3 passe par CTRL avant usage). M6 : v8c se pose sans n°148 (FILE 148).
+
+- 14:22Z · R9 entfernen : STOP préventif de M6, CORRECT. L'envoi du plan KW 47 notifierait d'autres personnes (condition 3). J'attends le chemin ou le seed F3, à juger avant usage. Piste CTRL : une KW de test vide, avec le seul Kasten du MA test. La version 346 ne peut plus être lue (pas d'historique au staging).
