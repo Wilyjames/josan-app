@@ -3,3 +3,4 @@ m8/nuit-mitteilung-loeschen-glocke-1121	RETIRÉ : l écran visé (MsgsView) n es
 m8/nuit-conf2-rouges-1121	bancs ROUGES seuls (preuves des défauts DURCH-1 et CONF2-3) : ne peuvent pas entrer dans un train tant que le correctif n existe pas	M6	FILE n°15, n°18
 m8/nuit-teamfil-anhang-mesure-1121	mesure dont le constat a été retiré ; banc hors train	M6	FILE
 m8/nuit-ks-glocke-wieder-1121	REMPLACÉ par m8/nuit-ks-glocke-wieder-n2-1121 @d15131037f (même correctif, reporté sur N1 ; dans N2)	M8	n°92
+m8/nuit-css-gefahr-knopf-1121	DOUBLON du n°32 css-d-frage-gefahr (dans N2) : même ligne Bestaetigen.jsx l.150 ; son banc est vert 4/4 sur N2 sans son correctif	M8	bq2u
