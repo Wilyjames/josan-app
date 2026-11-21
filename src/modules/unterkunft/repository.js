@@ -1096,7 +1096,7 @@ async function zieheBelegungOhneKontoZurueck(belegungIds = []) {
  *  par destinataire ET par Belegung : rejouer remplace, ne s'empile pas. */
 async function meldeBelegungOhneKonto(u, b) {
   const wo = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
-  const zeitraum = `${b.von} → ${b.bis || "offen"}`;
+  const zeitraum = `${datumDe(b.von)} → ${b.bis ? datumDe(b.bis) : "offen"}`;   // NUIT-1121 : comme les autres avis (P027-2)
   for (const drole of UNTERKUNFT_BELEGUNG_EMPFAENGER)
     await melde({ id: `uk-belegt-namenlos:${drole}:${b.id}`, an: "dispo:" + drole,
       typ: "unterkunft_belegung_ohne_konto", prioritaet: "info",

@@ -20164,7 +20164,7 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
           <span className="grow"/><span className="kf-chip blau">{tt("aktuell")}</span></div>
         <div className="uk-fakten" style={{marginTop:6}}>
           {u.adresse&&<span>📍 {u.adresse}</span>}
-          <span>📆 {b.von||"?"} → {b.bis||tt("offen")}</span>
+          <span>📆 {b.von?anzeigeTag(b.von):"?"} → {b.bis?anzeigeTag(b.bis):tt("offen")}</span>
           {u.baustelle&&<span>🏗 {u.baustelle}</span>}
           {u.kontakt&&<span>☎ {u.kontakt}</span>}
         </div>

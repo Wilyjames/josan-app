@@ -158,7 +158,7 @@ describe("R13 · A4 — chaque avis a sa regle de vie exacte", () => {
     expect(c.text).toContain("P-R13-Namenlos");                  // QUI
     expect(c.text).toContain("P-R13-A4-TEXT");                   // OU (la maison)
     expect(c.text).toContain("P-R13-Bahnhofstr. 7");             // et son ADRESSE
-    expect(c.text).toContain("2026-09-01 → 2026-09-20");         // QUAND
+    expect(c.text).toContain("01.09.2026 → 20.09.2026");         // QUAND
     expect(c.text).toContain("NICHT benachrichtigt");            // QUOI completer
     expect(c.ziel).toMatchObject({ view: "unterkunft" });         // OU aller
   });
