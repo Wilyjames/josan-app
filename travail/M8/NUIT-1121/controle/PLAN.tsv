@@ -273,3 +273,4 @@ POINT 20:45Z ; OUI M3 d8e865d544 (17js) ; CTRL attendu	m8/nuit-v8f4-t1t5-1121
 CTRL M8 étage v8f4 c47fed86af (patch-id = lot, n256 absent, bornes) ; LAUF-4 0a06c4facc docs seuls	m6/pile-v8f4-1121
 POINT 21:07Z ; v8g contient f47619c97d (FILE.md M6)	m6/pile-v8f4-1121
 CTRL M8 hotfix n°437 342a1535e3 : écart M3 confirmé (accès canal retiré aux rôles LN sans droit sakra) ; n°437 à empiler dans v8f4 (fusion propre)	m6/hotfix-sakra-team-1121
+HOTFIX propriétaire 22:22 : Schreibrechte vide au téléphone → cartes ; 3 rouges avant, 6/6 après ; à poser + empiler v8f4	m8/nuit-schreibrechte-karten-1121
