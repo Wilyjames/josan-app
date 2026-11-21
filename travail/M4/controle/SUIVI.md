@@ -4434,3 +4434,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:56Z · **+5 n°184 VERT** (18:54:35Z ; 0 × 42501 ; carte 1049 inchangée ; cmp-paie sans montant IDENTIQUE, 37 lignes : condition M3 n°3 remplie). **n°184 CLOSE.**
   - Les 2 × 409 smart_konto_schreiben de 18:46:12Z, ANTÉRIEURS à la pose, viennent d'un navigateur de bureau. C'est un conflit de version optimiste, le comportement attendu à deux onglets. Je ne demande pas d'enquête ; à surveiller seulement s'ils se répètent après la pose de v8f4.
   - v8f4 : piège 38/38, T1-T8 en cours.
+
+- 19:23Z · **Lot d'alignement n°148 f47619c97d (parent 6f50b4482b) : relu, bancs en cours.**
+  - 11 fichiers 144+/22−, 0 trailer.
+  - App.jsx : 2 lignes REMPLACÉES (22520). l.19517 : `me` est une prop de MaGrosseWarnung. l.19537 : maId, viewAs et konto sont des props de MA, à portée. Jamais sous viewAs.
+  - MaPlan : la garde extérieure devient sakraBinIch (la garde intérieure est retirée, elle ferait doublon).
+  - Clé AUS : sakraBinIch vaut gleicherName, et ln/logic ignore maId (sakraMaIdAktiv faux). Même comportement qu'avant.
+  - Delta NOMMÉ _n148-quelle-delta.js, strict (chaque `neu` exactement `anzahl` fois, sinon il lève). Il est lu par 4 bancs de texte (2 lignes chacun : l'import et l'appel), sans assertion retirée.
+    - L'extension à 3 bancs au-delà de zahlfeld-reste attend la confirmation écrite de M3. Pour CTRL c'est acceptable : la même ligne est lue par ces bancs, et le delta est strict.
+  - M3 h8oi : point commun noté. Ses remarques sur SUIVI-M6 visent le fichier de M6, pas le mien.
