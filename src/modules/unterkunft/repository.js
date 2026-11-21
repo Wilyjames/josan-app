@@ -9,7 +9,7 @@ import { torWache } from "../../lib/torwache.js";
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { isoDay, heuteIso, monthKey, revDate } from "../../lib/dates.js";
+import { isoDay, heuteIso, monthKey, revDate, anzeigeTag } from "../../lib/dates.js";
 // F2 (update 13, Wortlaut 219) : la règle de validité et le mois touché par
 // une décision d'Unterkunft vivent dans la logique pure, jamais dans la porte.
 import { entscheidungFehler, entscheidungMonat, parameterMitStandard, bestaetigerPruefen,
@@ -1323,7 +1323,7 @@ const _zuordnungen = {
     // sont des pourcentages ABSOLUS du loyer, et une maison dont elles ne font
     // pas 100 % ne s'enregistre pas. Le calcul ne les étire plus ; sans ce
     // refus, la moitié d'un loyer resterait non imputée sans décision.
-    const gleich = zuordnungDoppel([...alt, z]).find((d) => d.doppel === z); if (gleich) throw new Error(`Diese Zuordnung besteht bereits (${gleich.original.baustelle || "—"}, ${gleich.original.von} → ${gleich.original.bis || "offen"}, ${+gleich.original.geplant || 0} geplant) — bitte die bestehende ändern statt eine zweite anzulegen.`); const anteilFehler = anteilSummeFehler(alt, z); // 04.11.2026 · AUD-D12-002 — la clef d'envoi ne couvre que le double clic ; deux envois DÉLIBÉRÉS de la même affectation (maison, Baustelle, von, bis) posaient deux clés de répartition sur les mêmes nuits (staging 49409da8… : 168,75 € de Leerstand passés au chantier). Garde métier : la copie est refusée, l'existante nommée. Sur une ligne existante : le compte de lignes de ce fichier est épinglé (sim5-t6u).
+    const gleich = zuordnungDoppel([...alt, z]).find((d) => d.doppel === z); if (gleich) throw new Error(`Diese Zuordnung besteht bereits (${gleich.original.baustelle || "—"}, ${anzeigeTag(gleich.original.von)} → ${gleich.original.bis ? anzeigeTag(gleich.original.bis) : "offen"}, ${+gleich.original.geplant || 0} geplant) — bitte die bestehende ändern statt eine zweite anzulegen.`); const anteilFehler = anteilSummeFehler(alt, z); // 04.11.2026 · AUD-D12-002 — la clef d'envoi ne couvre que le double clic ; deux envois DÉLIBÉRÉS de la même affectation (maison, Baustelle, von, bis) posaient deux clés de répartition sur les mêmes nuits (staging 49409da8… : 168,75 € de Leerstand passés au chantier). Garde métier : la copie est refusée, l'existante nommée. Sur une ligne existante : le compte de lignes de ce fichier est épinglé (sim5-t6u).
     if (anteilFehler) throw new Error(anteilFehler); for (const m of anlegenMonate({ von: z.von, bis: z.bis })) await monatSperrePruefen(m, "Zuordnung anlegen", ZEITRAUM_RAT); // TRAIN 5 · famille de la porte ⑨ : une affectation qui NAÎT pose la clé de répartition du loyer dans chacun de ses mois — ses jumelles beenden (l.1258) et wiederOeffnen (l.1306) demandent déjà ; derrière la forme ET Q24
     const neu = [...alt, z];
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
@@ -1353,7 +1353,7 @@ const _zuordnungen = {
     // AUDIT 1111 · aup-uk-05 (M1.ba-06) : la garde de `anlegen` (AUD-D12-002) vaut aussi pour le crayon —
     // une ligne qui devient la copie d'une autre sortirait des comptes (zuordnungenOhneDoppel).
     { const g = zuordnungDoppel(alt.map((x) => (x.id === id ? nz : x))).find((d) => d.doppel === nz || d.original === nz);
-      if (g) { const o = g.doppel === nz ? g.original : g.doppel; throw new Error(`Diese Zuordnung besteht bereits (${o.baustelle || "—"}, ${o.von} → ${o.bis || "offen"}, ${+o.geplant || 0} geplant) — bitte die bestehende ändern.`); } }
+      if (g) { const o = g.doppel === nz ? g.original : g.doppel; throw new Error(`Diese Zuordnung besteht bereits (${o.baustelle || "—"}, ${anzeigeTag(o.von)} → ${o.bis ? anzeigeTag(o.bis) : "offen"}, ${+o.geplant || 0} geplant) — bitte die bestehende ändern.`); } }
     for (const m of belegungPatchMonate({ alt: z, neu: nz, patch })) await monatSperrePruefen(m, "Zuordnung ändern"); // VERROU ABSENT 23.10 : ce crayon deplace des nuits donc la cle de repartition du loyer, et ne demandait AUCUN mois — alors que son voisin belegungAendern (l.460) le demande depuis le train 4. Meme geste, meme calcul
     const neu = alt.map((x) => (x.id === id ? nz : x));
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
@@ -2231,7 +2231,7 @@ const _entscheidungen = {
       && clean(x.von).slice(0, 10) === clean(daten.von).slice(0, 10));
     if (vorhanden)
       throw new Error(`Für ${clean(daten.mitarbeiterName) || clean(daten.mitarbeiterId)} `
-        + `ab dem ${clean(daten.von).slice(0, 10)} ist bereits eine Entscheidung festgehalten `
+        + `ab dem ${anzeigeTag(clean(daten.von).slice(0, 10))} ist bereits eine Entscheidung festgehalten `
         + `(${vorhanden.wahl}). Erst zurücknehmen, dann neu entscheiden.`);
     const jetztIso = new Date().toISOString();
     const e = {

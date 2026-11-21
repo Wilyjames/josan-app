@@ -22,7 +22,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, anzeigeTag } from "../../lib/dates.js"; import { schalterAn as datumSchalterAn } from "../../data/backendFlag.js"; export const DATUM_KLARTEXT_SCHALTER = "statistik:datum_klartext"; function datumKlartextAn() { try { return datumSchalterAn(DATUM_KLARTEXT_SCHALTER) === true; } catch { return false; } } const datumKlartext = (x) => (x && datumKlartextAn() ? anzeigeTag(x) : x);   // n°242 : AUS = la valeur telle quelle (octet pour octet) ; AN = TT.MM.JJJJ (docs/schalter/statistik-datum-klartext.md)
 import { clean, euro } from "../../lib/format.js";
 // 05.09.2026 · S59 — la serrure de la paie se décrit elle-même : quels postes
 // un mois de paie clos fige (Lohn), et lesquels il laisse passer (Kfz).
@@ -476,7 +476,7 @@ const kv = {
     if (vorher) await zeitraumWache(vorher.von, vorher.bis);
     if (vorher && vorher.akzeptiert && !clean(grund))
       throw new Error("Einen übernommenen Leistungszeitraum zu ändern braucht einen Grund — er bleibt im Verlauf.");
-    const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
+    const zeit = (z) => (z && (z.von || z.bis) ? `${datumKlartext(z.von) || "—"} – ${datumKlartext(z.bis) || "—"}` : "—");   // n°242 (statistik:datum_klartext, AUS) : AN = TT.MM.JJJJ au Verlauf et dans la cloche
     const neu = { von: clean(von) || null, bis: clean(bis) || null, akzeptiert: !!akzeptiert };
     // 23.09.2026 (Gate Sweep ⑦) — LE SECOND « ÜBERNEHMEN » EST NOMMÉ (K1690).
     // Cette porte ne détient pas la donnée (`state:finanzen`, écrit par
@@ -552,7 +552,7 @@ const kv = {
       if (schon) return schon.details.unveraendert
         ? { nr: clean(nr), unveraendert: true } : { nr: clean(nr) };
     }
-    const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
+    const zeit = (z) => (z && (z.von || z.bis) ? `${datumKlartext(z.von) || "—"} – ${datumKlartext(z.bis) || "—"}` : "—");   // n°242 (statistik:datum_klartext, AUS) : AN = TT.MM.JJJJ au Verlauf et dans la cloche
     // 23.09.2026 (Gate Sweep ⑦) — K1690, comme `rechnungZeitraumSetzen` : une
     // Rechnung sans période posée (l'écran l'a déjà remise au Vorschlag, et
     // le second clic arrive) ne rebouge aucun euro. La ligne le NOMME ; la
