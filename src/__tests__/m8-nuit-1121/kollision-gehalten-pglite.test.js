@@ -11,8 +11,9 @@
 //   · ce que `bestaetigungRepository.list` ressert dans le tunnel : les deux Schichten répondues (l'affichage
 //     gardé sous « an » dit donc ce que le magasin ressert) ;
 //   · au retour du réseau : UNE écriture, les DEUX réponses au serveur, la file vide ;
-//   · témoins : un refus de droit (la Schicht d'un autre), une Kollision sans saisie gardée, une erreur
-//     inconnue gardent leur phrase.
+//   · ÉCART NON CORRIGÉ, figé : la Disposition ne reçoit qu'UNE cloche « hat bestätigt » (celle de la 1re réponse) ;
+//   · témoins : un refus 403 du serveur (en ligne, la ligne d'un autre), une Kollision sans saisie gardée,
+//     une erreur inconnue gardent leur phrase.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -116,9 +117,6 @@ const status = (w) => { const k = Object.keys(w || {}).find((x) => x === WKEY); 
 const file = (M) => M.S.ausstehendeSchreibungen().filter((x) => x.key === "state:conf2").map((x) => x.grund);
 const geste = (schichtKey) => ({ tag: TAG, name: ANNA.name, maId: ANNA.maId, schichtKey, status: "bestaetigt", quelle: "app",
   snap: { tag: schichtKey === "b0:t2:p1" ? 2 : 3, baustelle: "ERFUNDEN-NORD", von: "07:00", bis: "15:00" } });
-/** La porte réelle ; rend « ok » ou le texte exact de l'erreur. */
-const antwort = async (M, k) => { const R = await import("../../modules/bestaetigung/repository.js");
-  try { await R.bestaetigungRepository.antwort(geste(k)); return "ok"; } catch (e) { return `lève « ${String((e && e.message) || e)} »${e && e.kollision ? " (kollision)" : ""}`; } };
 const retour = async (M) => { const aus = [];
   for (let i = 0; i < 2; i++) { const v = G.protokoll.length; const r = await M.S.ausstandSenden().catch((e) => ({ leve: String(e && e.message) })); await ruhe(200);
     aus.push({ gesendet: r.gesendet, offen: r.offen, rufe: schreibRufe(v, "state:conf2"), file: file(M) }); }
@@ -141,11 +139,13 @@ async function spielen(schalter) {
   TUNNEL.an = false;
   await karteSetzen(schalter);
   await saen("state:conf2", CONF2());
+  await G.reihe(async () => { await G.db.exec("set session_replication_role = replica"); try { await G.db.query("delete from public.app_state where key = 'state:notifv2'"); } finally { await G.db.exec("set session_replication_role = origin"); } });   // la cloche de la 1re réponse (state:notifv2, en file « netz ») repart de zéro dans chaque monde
   const M = await sitzung("m" + (++lfd));
   const r = {};
   await im(M, async () => {
     const K = await import("../../modules/bestaetigung/kollisionGehalten.js");
     const R = await import("../../modules/bestaetigung/repository.js");
+    K.kollisionGehaltenAn(); await ruhe(400);   // la carte se charge en fond (backendFlag.ladeKonfig)
     r.schalterAn = K.kollisionGehaltenAn();
     await M.S.sGet("state:conf2", {});
     TUNNEL.an = true;
@@ -162,10 +162,7 @@ async function spielen(schalter) {
     r.andereSchicht = K.antwortGehalten(f2, WEEK, { ...einsatz("b0:t3:p1"), tag: 4 }, "bestaetigt");
     const unbekannt = new Error("Failed to fetch");
     r.unbekannt = [K.antwortGehalten(unbekannt, WEEK, einsatz("b0:t3:p1"), "bestaetigt"), K.antwortFehlerMeldung(unbekannt, WEEK, einsatz("b0:t3:p1"), "bestaetigt")];
-    // le refus de droit : la Schicht d'un autre, par la même porte
-    const fremd = await antwortFehler("b0:t2:p0", BERND);
-    r.fremd = { lève: !!fremd, kollision: !!(fremd && fremd.kollision), gehalten: K.antwortGehalten(fremd, WEEK, { name: BERND.name, maId: BERND.maId, block: 0, tag: 2, pi: 0 }, "bestaetigt"),
-      toast: fremd && K.antwortFehlerMeldung(fremd, WEEK, { name: BERND.name, maId: BERND.maId, block: 0, tag: 2, pi: 0 }, "bestaetigt"), text: fremd && fremd.message };
+    r.fileAlle = M.S.ausstehendeSchreibungen().map((x) => x.key + "=" + x.grund).sort();
     r.liste = status(((await R.bestaetigungRepository.list(TAG)) || {}).conf2);   // ce que l'écran relit dans le tunnel
   });
   r.serveurImTunnel = status(await server("state:conf2"));
@@ -179,6 +176,7 @@ async function spielen(schalter) {
     r.ohneEintrag = [K.antwortGehalten(k, WEEK, einsatz("b0:t3:p1"), "bestaetigt"), K.antwortFehlerMeldung(k, WEEK, einsatz("b0:t3:p1"), "bestaetigt")];
   });
   r.serveur = status(await server("state:conf2"));
+  r.glocken = ((await server("state:notifv2")) || []).filter((g) => g && g.typ === "zuweisung_status").length;
   return r;
 }
 
@@ -196,15 +194,36 @@ describe("lot n°72 — la 2e réponse hors ligne (Kollision veraltet) est gard�
       expect(r.toast).toEqual([WARTET]);                                          // la phrase de la maison, toast neutre
       expect([r.andererStatus, r.andereSchicht]).toEqual([false, false]);         // la file ne porte pas CETTE réponse → pas « gardée »
       expect(r.unbekannt).toEqual([false, ["Failed to fetch", "err"]]);           // erreur inconnue : sa phrase d'aujourd'hui
-      expect(r.fremd.lève).toBe(true);                                            // refus de droit : sa phrase d'aujourd'hui
-      expect([r.fremd.kollision, r.fremd.gehalten]).toEqual([false, false]);
-      expect(r.fremd.toast).toEqual([r.fremd.text, "err"]);
+      expect(r.fileAlle).toEqual(["state:conf2=kollision", "state:notifv2=netz"]);   // toute la file du tunnel : les réponses, et la cloche de la 1re
       expect(r.liste).toEqual(BEIDE);                                             // l'écran relit les deux réponses dans le tunnel
       expect(r.serveurImTunnel).toEqual({ "b0:t2:p1": "offen", "b0:t3:p1": "offen" });
       expect(r.retour[0]).toEqual({ gesendet: 2, offen: 0, rufe: ["app_state_eigen_schreiben 200"], file: [] });   // UNE écriture, la file se vide seule
       expect(r.fileNachRetour).toBe(0);
       expect(r.serveur).toEqual(BEIDE);                                           // rien n'est perdu
+      expect(r.glocken).toBe(1);                                                  // ÉCART NON CORRIGÉ (hors lot, repository.js) : la cloche « hat bestätigt » de la 2e réponse ne part jamais (melde vient après kv.antwort, qui a levé)
       expect(r.ohneEintrag).toEqual([false, [KOLLISION, "err"]]);                 // Kollision sans saisie gardée : sa phrase d'aujourd'hui
     });
   }
+  it("témoin — refus 403 du serveur (EN LIGNE, la ligne d'un autre) : pas une réponse gardée, la phrase du serveur reste, en toast d'erreur", async () => {
+    TUNNEL.an = false;
+    await karteSetzen("an");
+    await saen("state:conf2", CONF2());
+    const M = await sitzung("m" + (++lfd));
+    await im(M, async () => {
+      const K = await import("../../modules/bestaetigung/kollisionGehalten.js");
+      await M.S.sGet("state:conf2", {});
+      const fremd = { name: BERND.name, maId: BERND.maId, block: 0, tag: 2, pi: 0 };
+      let f = null;
+      try { await M.S.sSet("state:conf2", { ...CONF2(), [`${TAG}_${BERND.name}`]: { schichten: { "b0:t2:p0": { st: "bestaetigt" } } } }); } catch (e) { f = e; }
+      expect(f && f.message).toMatch(/^Keine Berechtigung — .*fremder Eintrag/);
+      expect(!!(f && f.kollision)).toBe(false);
+      expect(M.S.ausstehendeSchreibungen().filter((x) => x.key === "state:conf2").map((x) => x.grund)).toEqual(["verweigert"]);
+      expect(K.antwortGehalten(f, WEEK, fremd, "bestaetigt")).toBe(false);
+      expect(K.antwortFehlerMeldung(f, WEEK, fremd, "bestaetigt")).toEqual([f.message, "err"]);
+      // même en lui prêtant le drapeau d'une Kollision : la saisie en file est « verweigert », pas « kollision »
+      const k = Object.assign(new Error(KOLLISION), { kollision: true });
+      expect(K.antwortGehalten(k, WEEK, fremd, "bestaetigt")).toBe(false);
+    });
+    expect(status(await server("state:conf2"))).toEqual({ "b0:t2:p1": "offen", "b0:t3:p1": "offen" });
+  });
 });

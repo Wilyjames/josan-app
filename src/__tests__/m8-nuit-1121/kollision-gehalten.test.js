@@ -62,6 +62,7 @@ const karte = (wert) => schalterLeserSetzen(() => (wert === undefined ? {} : { [
 async function geste(status = "bestaetigt") {
   const vorher = VORHER(); zustand.daten = vorher; queryClient.setQueryData(QK, vorher);
   let fehler = null;
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- banc : React est simulé (vi.mock plus haut), le crochet s'appelle comme une fonction
   try { await useBestaetigung(WEEK, NAME).antworten(E2, status, status === "abgelehnt" ? "krank" : null); } catch (e) { fehler = e; }
   return { fehler, beimAufruf: st(tuer.beimAufruf, E2), danach: st(queryClient.getQueryData(QK), E2), unveraendert: JSON.stringify(queryClient.getQueryData(QK)) === JSON.stringify(VORHER()) };
 }
