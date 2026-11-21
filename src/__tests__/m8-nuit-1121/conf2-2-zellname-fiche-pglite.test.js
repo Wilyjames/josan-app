@@ -63,8 +63,9 @@ async function geraetLaden(name, konto, akteur) {
     const R = await import("../../modules/bestaetigung/repository.js");
     const T = await import("../../modules/bestaetigung/planTor.js");
     const SCH = await import("../../modules/bestaetigung/planTorSchalter.js");
+    const SK = await import("../../lib/schalterKarte.js");
     await P.planungRepository.listWeeks().catch(() => null);   // la carte read_from est lue (planung = tables)
-    return { name, konto, S, V, B, P, W, L, R, T, SCH };
+    return { name, konto, S, V, B, P, W, L, R, T, SCH, SK };
   });
 }
 
@@ -115,10 +116,14 @@ async function dispoSchreibt(w) {
 }
 
 const ZELL_ANNA = { name: ZELLE, maId: null };
+/** L'interrupteur, client seul : chaque poste lit sa carte (celle qu'il a chargée) + la clé. */
+const basisKarte = new Map();
 const cle = async (wert) => {
-  await su(wert == null ? "update public.app_config set value = value - $1 where key = 'read_from'"
-    : "update public.app_config set value = value || jsonb_build_object($1::text, $2::text) where key = 'read_from'", wert == null ? [CLE] : [CLE, wert]);
-  for (const g of [D, M]) await im(g, async () => { await g.B.leseReadFrom().catch(() => null); });
+  for (const g of [D, M]) im(g, () => {
+    if (!basisKarte.has(g.name)) basisKarte.set(g.name, { ...g.SK.readFromKarte() });
+    const basis = basisKarte.get(g.name);
+    g.SK.schalterLeserSetzen(() => (wert == null ? basis : { ...basis, [CLE]: wert }));
+  });
 };
 /** Le plan : un Kasten, le mercredi ; Bernd, puis la cellule « Arndt Anna » au maId d'Anna. */
 const zellWoche = (n) => { ZELL_ANNA.maId = ANNA.maId; return woche(n, "07:00-15:00", [BERND, ZELL_ANNA]); };
