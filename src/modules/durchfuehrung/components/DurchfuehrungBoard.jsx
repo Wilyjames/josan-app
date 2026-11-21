@@ -34,7 +34,7 @@ import { useDurchfuehrung } from "../hooks.js";
 import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js";
 // Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
-import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
+import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js"; import { planRefVon } from "../planTor.js";   // DURCH-1 (21.11) : l'empreinte de la ligne voyage avec le geste (durchfuehrung:plan_tor_1121, AUS = rien de plus)
 import { widersprueche, schichtDifferenz, istJeSchicht } from "../differenz.js";
 // §5.2 — l'Ampel de clôture et le motif qui revient.
 import { abschlussAmpel, abschlussUebersicht,
@@ -232,7 +232,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const setze = async (z, status, extra = {}) => { const lk = zeilenId(z); if (laeuft.current.has(lk)) return false; laeuft.current.add(lk);   // MOD-DF-1111 ④ : le second tap n'est pas un second geste · ③ : rend `true` quand c'est écrit, `false` quand c'est refusé
     try {
       await durchfuehrungAbschliessen({
-        tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey,
+        tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey, planRef: planRefVon(z),
         status, akteur, drole, baustelle: z.baustelle, overrides: schreibRechte || (sd && sd.schreibrechte) || null,   // FAUTE-A2-partiels-26 : les mêmes surcharges que `darf` (lues par la commande sous EIN)
         datumLabel: z.datum ? dateLabel(z.datum) : "",
         // §5.2 : la commande doit pouvoir juger — sans la DATE elle ne sait
@@ -299,7 +299,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     // qu'il écrase, mais reprendre une note demande de savoir DE QUI : les
     // constats écrits avant cette date ne portent pas encore leur maId. On le
     // donne donc ici aussi, comme le fait `setze` ligne par ligne.
-    const offene = machbareOffene.map((z) => ({ ...z, maId: maIdVon(z.name), gesehen: z.status }));   // FAUTE-A2-partiels-22 : le statut que la boîte montre (lu par la porte sous EIN)
+    const offene = machbareOffene.map((z) => ({ ...z, planRef: planRefVon(z), maId: maIdVon(z.name), gesehen: z.status }));   // FAUTE-A2-partiels-22 : le statut que la boîte montre (lu par la porte sous EIN)
     if (!offene.length) return;
     // Un constat en lot engage la paie de plusieurs personnes : la boîte les
     // nomme, pour qu'on voie CE QU'ON valide avant de le valider.
