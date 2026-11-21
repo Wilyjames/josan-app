@@ -179,12 +179,12 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 149 | [constat] relance « Unbestätigte » passe par maByName (risque homonyme) (planung/CIRCUITS) | — | — | à froid, à trier |
 | 150 | [constat] pastille Plan du travailleur jugée sans maId (App.jsx l.19915) ; ne s allume pas pour la semaine suivante (0ydk) | — | — | à trancher |
 | 151 | [constat] « ↩ Antrag zurückziehen » absent de Team › Gesendet (7ub6) | — | — | porté à M3 |
-| 152 | [constat] erinnern-glocke sous clé : l escalade monte avant l écriture des Mitteilungen, même refusée (b0lb, zjb0) | — | — | à corriger avant d allumer la clé de n°61 |
+| 152 | [constat] erinnern-glocke sous clé : l escalade monte avant l écriture des Mitteilungen, même refusée (b0lb, zjb0) | — | — | RENDU @d02ea638cf (hqzr, 509/509) ; tête HN4 ; avant allumage clé n°61 |
 | 153 | [constat] PSA (verwaltung/repository.js) : 11 cloches priorité « normal » hors vocabulaire, 12 cloches attendues par le geste ; idem QM (nachfassen.js, nichtkonformitaeten.js) (zjb0) | — | — | à trier |
 | 154 | [constat] QM : le Mitarbeiter qui signale un écart ne reçoit rien à la clôture (10a4) | — | — | fonction absente, à décider |
 | 155 | [constat] Einsatz-Freigabe reprise : l ancienne cloche « genehmigt » reste à côté de « wird erneut geprüft » (personal/CIRCUITS) | — | — | à trier |
 | 156 | [constat] LN : « Erledigen » sur ln_korrektur_angefordert non câblé ; détail Krank en ISO (M3) ; postfachEingangNotif nomme la Baustelle par semaine/index (lnw/CIRCUITS) | — | — | à trier |
-| 157 | [constat] dates ISO à l écran Disposition : UnterkunftSucheAufgaben.jsx:66, UnterkunftEntscheidung.jsx:824-826, Wirtschaft.jsx:696, WirtschaftCockpit.jsx:754 (projektierung/CIRCUITS) | — | — | lot texte sans clé, à faire |
+| 157 | [constat] dates ISO à l écran Disposition : UnterkunftSucheAufgaben.jsx:66, UnterkunftEntscheidung.jsx:824-826, Wirtschaft.jsx:696, WirtschaftCockpit.jsx:754 (projektierung/CIRCUITS) | — | — | RENDU @4d7cf15cf5 + stat @a00f292d97 (hqzr) ; texte sans clé ; tête HN4 ; schonUntergebrachtText reste ISO |
 | 158 | [constat] gestes qui attendent leurs cloches dans qmFreigabe, unterkunft/repository.js, statistik/befunde.js (projektierung/CIRCUITS) | — | — | même famille que n°75/87, à faire |
 | 159 | [constat] uk-glocke-ziel-ma : le Mitarbeiter arrive sur le Profil sans défilement jusqu à « MEINE UNTERKUNFT » (projektierung/CIRCUITS) | — | — | complément de n°44 |
 | 160 | [constat] cloche fz-anfrage:<id> jamais retirée à la réponse (odek) | — | — | à décider |
