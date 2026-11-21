@@ -5,7 +5,7 @@
  "zaehler": {
   "tor": 58,
   "admin_fest": 16,
-  "empfaenger": 65,
+  "empfaenger": 66,
   "kein_recht": 32,
   "standardliste": 32,
   "zuordnung": 22
@@ -891,6 +891,18 @@
    "einordnung": "empfaenger",
    "recht": "neu: glocke.ln_ablehnung",
    "notiz": ""
+  },
+  {
+   "sig": "src/modules/ln/glockenNachEntscheidung.js#konstante#ESK_PROFILE = [\"einsatzleiter\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/ln/glockenNachEntscheidung.js:31",
+   "rollen": [
+    "einsatzleiter",
+    "projektmanager"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: glocke.ln_ablehnung",
+   "notiz": "miroir de LN_ABLEHNUNG_EMPFAENGER : ids des cloches à retirer, aucun droit"
   },
   {
    "sig": "src/modules/ln/rechnungRepository.js#konstante#RECHNUNG_GLOCKE_EMPFAENGER = [\"chefin\", \"projektmanager\"]#1",
@@ -2698,6 +2710,12 @@
    "basis": "hf/1129j @ 813de55890",
    "stellen": 2,
    "grund": "1129j : 2 Stellen hérité 813d (Produktion), inscrit sur décision M6 du 18.11 ; aucun droit changé — 1 empfaenger (meldungen.js LIEST_ALLE, PROJEKTIERUNG), 1 tor (istSchritte.js, LOHN, Schalter AUS) ; tor 57 → 58, empfaenger 64 → 65"
+  },
+  {
+   "am": "2026-11-21",
+   "basis": "m6/train-n2-1121 @ 7bb3913653",
+   "stellen": 1,
+   "grund": "train N2 : 1 Stelle du lot n°35 (ln:glocken_nach_entscheidung_1121, clé AUS), inscrite sur décision M6 ; aucun droit changé — 1 empfaenger (glockenNachEntscheidung.js ESK_PROFILE, miroir de LN_ABLEHNUNG_EMPFAENGER) ; empfaenger 65 → 66"
   }
  ]
 }
