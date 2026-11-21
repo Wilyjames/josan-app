@@ -23,7 +23,8 @@ describe("LOT C · F29 — la réponse à une Schicht dit si elle est enregistr�
   });
   it("le nom appelé par le morceau est à portée en vrai : importé par MaPlan.jsx depuis kollisionGehalten.js", () => {
     expect(code).toContain("antwortFehlerMeldung(");
-    expect(MAPLAN).toMatch(/^import [^\n]*\{ antwortFehlerMeldung \} from "\.\.\/bestaetigung\/kollisionGehalten\.js";/m);
+    // v8 : n°97+98 importe aussi wocheFehlerMeldung sur la même ligne ; seul compte que antwortFehlerMeldung soit importée de ce module.
+    expect(MAPLAN).toMatch(/^import [^\n]*\{[^}\n]*\bantwortFehlerMeldung\b[^}\n]*\} from "\.\.\/bestaetigung\/kollisionGehalten\.js";/m);
   });
   it("échec → false, l'erreur reste dite", async () => {
     expect(await antworte({ wirft: "Netz weg" })).toEqual({ r: false, toasts: [["Netz weg", "err"]] });
