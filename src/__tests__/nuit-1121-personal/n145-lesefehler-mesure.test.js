@@ -1,4 +1,3 @@
-/* global Buffer */
 // ============================================================
 //  n°145 (nuit 21.11.2026, M8.personal) — MESURE, PAS UN CORRECTIF.
 //  Ce banc DÉCRIT l'app d'aujourd'hui et passe au VERT. Il ne demande rien.
@@ -20,6 +19,7 @@
 //  de banc, l'horloge de vitest. Aucun réseau. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
+import { Buffer } from "node:buffer";
 
 let SB;
 let antwort = () => new Response("{}", { status: 200 });
