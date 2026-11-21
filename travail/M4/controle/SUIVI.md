@@ -4166,3 +4166,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   (1) rejeux v8d en parallèle sur 55bb (T2 M6, T3 suite-A, T7 suite-D) ; 11 bancs ETAT-CIBLE/p056/w3-pm 173/173 et notiz-rendu 11/11 déjà verts ;
   (2) R9 : nettoyage et b0 à b2 maintenant, sans clé ; b3 à b6 après la pose prod v8d et son +5 ; aucun geste staging pendant une pose ;
   (3) pile v8e (n°148, n°241, n°70) préparée. Elle exigera une suite COMPLÈTE (deux lots touchent App.jsx) et part après la pose v8d.
+
+- 16:26Z · **PILE v8e 9380a64fc0 (sur v8d 55bb533b71) : e1 STRUCTURE CONFORME.** 4 étages PURS, chacun égal à son lot (patch-id) : n°148 522a91cdf6, n°241 30535f8f45, n°70 206675ce3c, uk-03 9380a64fc0. Deux lots touchent App.jsx (n°148, n°70) → suite COMPLÈTE et bancs d%ancre exigés ; départ seulement après la pose v8d et son +5. M3 l0rx : lu, réponse jointe au prochain point.
