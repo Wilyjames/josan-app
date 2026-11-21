@@ -34,7 +34,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 import GanzeWocheLeiste from "../bestaetigung/components/GanzeWocheLeiste.jsx";
 import SchichtBestaetigung, { SPERRE as BST_SPERRE } from "../bestaetigung/components/SchichtBestaetigung.jsx";
 import { useBestaetigung } from "../bestaetigung/hooks.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { istMeineSchicht } from "../einsatzsteuerung/meineSchicht.js";
-import { selbstAntwortErlaubt, wKey } from "../bestaetigung/logic.js"; import { antwortFehlerMeldung, wocheFehlerMeldung } from "../bestaetigung/kollisionGehalten.js";
+import { selbstAntwortErlaubt, wKey } from "../bestaetigung/logic.js"; import { antwortFehlerMeldung, wocheFehlerMeldung, antwortGehalten, gehaltenChatzeileAn } from "../bestaetigung/kollisionGehalten.js";
 import { CONF2_KEY } from "../bestaetigung/repository.js";
 import { istAbweichung, istMeldung } from "../durchfuehrung/differenz.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
@@ -287,7 +287,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
       toast(wartetInSchlange(CONF2_KEY)?tt(WARTET_TEXT):status==="bestaetigt"?tt("Schicht bestätigt ✓")
         :status==="abgelehnt"?tt("Schicht abgelehnt — Einsatzleitung ist informiert")
         :tt("Als unsicher gespeichert"));return true;}   /* F29 (rev-bestaetigung H3) : l appelant sait si la réponse est enregistrée */
-    catch(err){toast(...antwortFehlerMeldung(err,week,e2,status));return false;}   /* n°72 (21.11) : réponse GARDÉE en file (Kollision veraltet) → la phrase d attente, pas un échec ; toute autre erreur : toast(err.message,"err") comme avant */
+    catch(err){if(status==="abgelehnt"&&gehaltenChatzeileAn()&&antwortGehalten(err,week,e2,status)){const dd2=dayDate(week.monday,e2.tag);setMsgs(p=>[...(p||[]),{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",text:`✕ ABGELEHNT · ${e2.baustelle} · ${tt(DAYS[e2.tag])}${dd2?" "+dateLabel(dd2):""}${grund?": "+grund:""}`,ts:new Date().toISOString(),rd:false,rm:true}]);}toast(...antwortFehlerMeldung(err,week,e2,status));return false;}   /* n°72 (21.11) : réponse GARDÉE en file (Kollision veraltet) → la phrase d attente, pas un échec ; toute autre erreur : toast(err.message,"err") comme avant · n°198 (bestaetigung:gehalten_chatzeile_1121, AUS) : refus GARDÉ → la même ligne de chat que dans le try */
     // On relâche la clé : un vrai second geste (changer d'avis, refuser après
     // avoir confirmé) doit rester possible. Ce verrou ferme la rafale, pas la
     // porte.
