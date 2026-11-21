@@ -1,0 +1,4 @@
+MESURE schaden-md5 (n°258), M6, 11:27:18Z, lecture seule (select pg_proc), via sql-mondes.mjs.
+production : fuhrpark_schaden_genutzt 2bd1e995d22c6b8f16c3074564466dbf ; fuhrpark_schaden_melden c99468b85fc002bce45fd9299bd20a30
+staging    : fuhrpark_schaden_genutzt 2bd1e995d22c6b8f16c3074564466dbf ; fuhrpark_schaden_melden c99468b85fc002bce45fd9299bd20a30
+= corps de 20261113432330, attendus (7cm0). Donc la garde md5 de 20261121051500 (n°178) REFUSERAIT aujourd hui : la migration du n°5 se pose d abord, puis celle du n°178.
