@@ -143,7 +143,7 @@ export const PROFIL_STIL = `
   /* l'aide (« Diese drei Einstellungen… », « Mindestens 6 Zeichen… ») partage sa ligne avec son bouton au lieu d'en prendre une à elle */
   .maapp .mx-prof-page .mx-prof-row:has(>.mx-hint2){flex-wrap:nowrap}
   .maapp .mx-prof-page .mx-prof-row>.mx-hint2{flex:1 1 0;min-width:0;margin:0}
-  .maapp .mx-prof-page .mx-prof-row>:is(.mx-btn,.mx-lnk){flex:none}
+  .maapp .mx-prof-page .mx-prof-row>:is(.mx-btn,.mx-lnk){flex:none}@media (max-width:560px){.maapp .mx-prof-page #pf-nachw .mx-mat{flex-wrap:wrap}.maapp .mx-prof-page #pf-nachw .mx-mat .mx-tx{flex:1 1 100%}}/* M8 21.11 : au téléphone le nom d'un Nachweis prend sa ligne (deux pastilles + × l'écrasaient à 29 px) */
   @media (min-width:360px){
   .maapp .mx-prof-page .mx-prof-add:not([data-anker="fuhrpark-schaden-blatt"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
   .maapp .mx-prof-page .mx-prof-add>.mx-btn.full{height:100%;min-height:var(--mx-ziel)}
