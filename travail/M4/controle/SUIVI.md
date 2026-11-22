@@ -5068,3 +5068,17 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 14:59:49Z · **PILE 15:00Z staging : cmp CTRL 140/140 IDENTIQUES** contre builds/pile1500-bc4cd2320d (index-Dtn5KCwi.js), mesuré à 14:59:02Z. md5 des migrations (M6) : n°81 f8a6 → e8d0 ; grundId → 9c0e ; G10 af41 → 0564 ; inverses et rejeux justes. « cmp OK ». **GO prod CTRL dès que les bancs de la pile sont verts** (en cours, 41 fichiers). S'ils ne sont pas finis à 15:12Z, M6 pose sur le 2 sur 3 (M3 + M8) et je rends mon verdict de bancs au +5.
 - 15:02:31Z · **PILE 15:00Z @bc4cd2320d : CONFORME CTRL → GO PROD.** Bancs de la pile : 39 fichiers, 380 verts, 0 rouge, 6 skipped. Ils comprennent les 5 bancs qui étaient rouges sur G10 (c15-e20, r35, w4-reihenfolge, t2 sensible, fileindex-dispo), désormais VERTS, ainsi que josan-16 et handbuch-deutsch-zuerst, VERTS. Avec e1 (12:58Z), la référence et le cmp staging 140/140. Le verdict vaut pour les lots que je n'ai pas revus un par un (606, ZEILE, 1019 ×2, handbuch, G10 repris, demo-akte, 862 corrigé), à 3 sur 3 avec M3 et M8. Prod : 3 migrations avec md5 avant = staging, deploy, mon cmp, clés ÉTEINTES.
 - 15:07:50Z · **PILE 15:00Z EN PROD : cmp CTRL 140/140 IDENTIQUES sur les deux domaines** (version 51e417bf, index-Dtn5KCwi.js, mesuré à 15:06:03Z). PROD = bc4cd2320d ; retour code = redeploy affe356dba, puis les inverses (G10, grundId, n°81, dans cet ordre) si besoin. **statut-perime (bc4c) = 5 : n°980, 982, 1004, 1014 et 1015 n'ont pas encore leur statut EN PROD. BLOCAGE du geste suivant** (toute clé) jusqu'à ce que statut-perime = 0. Le +5 de la pile (carte 1084 inchangée, cmp-paie) peut se faire : c'est une lecture.
+- 15:23:27Z · Relève. statut-perime (bc4c) = 0 : FILE est à jour depuis le BLOCAGE de 15:06Z.
+  - **Pile 15:00Z : +5 CONFORME** (carte 1084 inchangée, M8 7gz5 et M3 1t6i).
+  - **Allumés hors de mes cartes, à 2 sur 3** (M3 + M8, l'un sur ordre du propriétaire n°1020) : gf:abteilung_steuerung_1119 à 15:11:33Z (1085) et lohn:freigabe_sperre_401_1122 (678) à 15:17:45Z (1086). **Vérifiés après coup par moi** : pile → gf = +1 clé seule, gf → 678 = +1 clé seule, 0 josan:* ; gf est lue par le code servi (rechteKatalog.js, gfAbteilungSteuerung.js). CONFORMES. Constat : je n'ai pas publié de carte avant ces gestes, puisque j'étais en revue de la pile. Le 2 sur 3 a joué normalement.
+  - **Mes cartes P4B-1…P4D (base 1084) ne valent PLUS** (base réelle : 1086). Elles ne sont pas réécrites. **Chaîne s2 NEUVE sur la carte réelle 1086** (carte-prod-678-plus5.json), une clé à la fois :
+    - s2-01 assistent:handbuch_deutsch_titel = 1087 (bancs AN verts dans la pile) ;
+    - s2-02 bestaetigung:plan_tor = 1088 ;
+    - s2-03 bestaetigung:kollision_gehalten = 1089 ;
+    - s2-04 einsatzsteuerung:entfernt_wieder_senden = 1090 ;
+    - s2-05 bestaetigung:erinnern_glocke = 1091 ;
+    - s2-06 eigen_eintrag.chats_autor + kraftstoff:chat_zuruecknehmen_knopf (même geste) = 1093 ;
+    - s2-07 einreichen:krank_datum_de = 1094.
+    Les 7 clés sont lues par le code servi bc4c ; la garde chats_autor est en prod (migration 20261121120000). Si l'ordre change : un NOUVEAU fichier, jamais une réécriture.
+  - **Clés de la pile 15:00Z, contrainte d'ordre** : sakra:conf2_team_projektion_1122 (n°81) AVANT sakra:grund_neutral_1122. Je publie leurs cartes sur demande, à partir de la carte réelle du moment.
+  - **E (M3 in7o)** : lohn:ist_schritte_schreiben_1117 LAISSÉE (remplacée par 1118) ; planung:vertrag_kontingent_toleranz_1120 est une valeur, LAISSÉE. CTRL d'accord → 2 sur 3, puis 3 sur 3.
