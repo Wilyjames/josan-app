@@ -35,7 +35,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js"; import { mitInstant } from "./glockeInstant.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, schichtEnde } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2)
-import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
+import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag, eintragLesen, homonymKeinNamensrueckfallAn } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden, gehalteneGlockeErledigen, gehalteneWocheMelden } from "./gehalteneGlocke.js"; import { gehalteneAntwortSpuren } from "./gehaltenerVerlauf.js"; import { ohneNetzMerken, ohneNetzVorher, ohneNetzGehaltenMerken, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
@@ -61,7 +61,7 @@ async function melde(n) {
   catch (e) { console.warn("[bestaetigung] notification", e); }
 }
 
-export const CONF_KEY = "state:conf";   // v1 — lecture seule ici
+const v1 = (conf, k, { tag, name }, maId = null) => (k === wKey(tag, name) || !homonymKeinNamensrueckfallAn() ? conf[k] : eintragLesen(conf, tag, name, maId)); export const CONF_KEY = "state:conf";   // v1 — lecture seule ici · HF 19.11 (homonym-lesen) : `v1` — la marque v1 (state:conf) s'écrit TOUJOURS sous le nom (MaPlan, écran WhatsApp) ; quand la clé conf2 est celle par maId (A22), on la cherche par eintragLesen (maId, puis le nom) ; A22 AUS : conf[k] comme hier (la clé k peut être celle de la fiche, CONF2-2)
 export const CONF2_KEY = "state:conf2"; // extension tri-état (sidecar)
 export const RUECK_KEY = "state:warueck";         // retours WhatsApp erfasst (sidecar v2)
 export const FAELLE_KEY = "state:planungsfaelle"; // miroir KV de planungs_faelle (table P1)
@@ -179,7 +179,7 @@ const kv = {
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
     const fk = ficheSchluessel(tag, name, maId, await ficheNameVon(maId, { akteur: verlaufAkteur(), lesen: (x) => sGet(x, null) })); const k = fk || wKeyFuerEintrag(conf2, tag, name, maId);   // A22 · CONF2-2 (21.11) : cellule au maId, nom ≠ fiche → clé de la fiche (bestaetigung:zellname_fiche_1121, AUS)
     const alt = conf2[k] || { schichten: {} };
-    const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
+    const schichten = materialisiereLegacy({ ...alt.schichten }, v1(conf, k, { tag, name }, maId), alleSchichten, k in conf2);   // HF 19.11
     const ts = (!stellvertretend && rejeuTs) || new Date().toISOString();   // CONF2-1 (b) : une réponse hors ligne rejouée par la porte garde SON heure (comme la file la renvoyait)
     const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";   const altEintrag = schichten[schichtKey] || null;   // HOTFIX 10.11 (Proprietaire) : la réponse que cette écriture remplace — un refus corrigé reste lisible (l.198)
     // PR-dispo-c-06 (11.11.2026) : le geste du MA, REJOUÉ par la file après un 409, ne passe pas
@@ -245,7 +245,7 @@ const kv = {
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
     const fm = maId || maIdAusFaellige(faellige); const fk = ficheSchluessel(tag, name, fm, await ficheNameVon(fm, { akteur: verlaufAkteur(), lesen: (x) => sGet(x, null) })); const k = fk || wKeyFuerEintrag(conf2, tag, name, fm);   // A22 · CONF2-2 (21.11) : même clé de fiche que `antwort`
     const alt = conf2[k] || { schichten: {} };
-    const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
+    const schichten = materialisiereLegacy({ ...alt.schichten }, v1(conf, k, { tag, name }, maId || maIdAusFaellige(faellige)), alleSchichten, k in conf2);   // HF 19.11
     const ts = new Date().toISOString();
     // 16.10.2026 · BUGS-947 S097-2 — « GANZE WOCHE » PORTE AUSSI LE NOM DE
     // QUI SIGNE. `antwort` le fait depuis le 03.09 (R09/A13) : une
@@ -836,7 +836,7 @@ const _rueckRepositoryRoh = {
     const anwendungen = gedeckteEinsaetze(week, rueck)
       .filter((e) => { if (!wocheAblehnungNurKommend(rueck)) return true; const en = schichtEnde(e, week.monday); const gesagt = new Date(rueck.empfangen_am || rueck.erfasst_am || Date.now()); if (en && Number.isFinite(gesagt.getTime()) && en <= gesagt) { vorbeiAusgelassen.push(sKey(e)); return false; } return true; })
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
-    const basis = materialisiereLegacy({ ...alt.schichten }, conf[k], alle, k in conf2);
+    const basis = materialisiereLegacy({ ...alt.schichten }, v1(conf, k, rueck), alle, k in conf2);
     const jetzt = new Date();
     const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen); await monatGeschlossenSperre(week, sperreAlleSchichtenAn() ? anwendungen.map((a) => a.schichtKey) : angewendet);   // AUDIT2-1113 A2-gestes-03 : un mois clos ne bouge plus, par AUCUNE porte · T42 (rueck:sperre_alle_schichten, AUS) : EIN, toutes les Schichten couvertes, sautées comprises
     if (angewendet.length)
@@ -1009,7 +1009,7 @@ const _rueckRepositoryRoh = {
       const seine = weekEinsaetze(week)
         .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, k.name))
         .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
-      const basis = materialisiereLegacy({ ...alt.schichten }, conf[wk], seine, wk in conf2);
+      const basis = materialisiereLegacy({ ...alt.schichten }, v1(conf, wk, k), seine, wk in conf2);   // HF 19.11
       //  P3 P48 (14.11.2026) : « abgelehnt » pour un jour STRICTEMENT à venir, sous
       //  `abwesenheit:kollision_zukunft_abgelehnt` ; « pendeln » partout ailleurs, et
       //  partout sous AUS. Le fall, la cloche et la trace disent le MÊME mot que l'entrée.

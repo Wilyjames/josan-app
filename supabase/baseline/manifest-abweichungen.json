@@ -1940,6 +1940,17 @@
       "trigger:app_state.trg_18_fuelreq_chats_garde",
       "trigger:dokumente_wache_probe.probe_trg_18_fuelreq_chats_garde"
     ],
+    "20261122060000": [
+      "funktion:a22_wochen_eintrag_schluessel(p_karte jsonb, p_tag text, p_name text, p_ma_id text)",
+      "koerper:a22_wochen_eintrag_schluessel(p_karte jsonb, p_tag text, p_name text, p_ma_id text)",
+      "koerper:bestaetigung_offen(p_jetzt timestamp with time zone, p_wa jsonb, p_conf2 jsonb, p_conf jsonb)",
+      "koerper:bestaetigungen_abweichende_gruppen(p_conf jsonb, p_conf2 jsonb)",
+      "koerper:conf2_vorbei_garde()",
+      "koerper:conf_v1_ma_garde()",
+      "koerper:kvs_bestaetigungen_paritaet()",
+      "koerper:uebernahme_bestaetigungen()",
+      "koerper:uebernahme_bestaetigungen_aenderungen()"
+    ],
     "20261122080000": [
       "koerper:app_state_ma_wkarte_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text, p_team boolean)"
     ],

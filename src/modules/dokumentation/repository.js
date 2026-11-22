@@ -20,7 +20,7 @@
 //  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
-import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js"; import { leseFehlerListe } from "../../lib/leseFehler.js";
+import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js"; import { leseFehlerListe } from "../../lib/leseFehler.js"; import { a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen)
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -78,12 +78,12 @@ const leer = (v) => (Array.isArray(v) ? v : []);
 /** Aplatit les magasins imbriqués `{ "<woche>_<name>": { schichten: {…} } }`
  *  de la Bestätigung et de la Durchführung en lignes datées. */
 function schichtenFlach(store, zusatz = () => ({})) {
-  const out = [];
+  const out = []; const a22 = a22LesenAn();
   for (const [k, wert] of Object.entries(store || {})) {
     const schichten = (wert && wert.schichten) || {};
     const strich = String(k).lastIndexOf("_");
     const woche = strich > 0 ? String(k).slice(0, strich) : String(k);
-    const name = strich > 0 ? String(k).slice(strich + 1) : "";
+    const name = a22 && wert && typeof wert === "object" && typeof wert.name === "string" && wert.name.trim() ? wert.name.trim() : (strich > 0 ? String(k).slice(strich + 1) : "");   // HF 19.11 (homonym-lesen) : sous A22, une clé « <tag>_<maId> » porte le nom DANS l'entrée — c'est lui que le document nomme, pas la maId. AUS : la partie nom de la clé, comme hier
     for (const [sk, e] of Object.entries(schichten)) {
       if (!e || typeof e !== "object") continue;
       out.push({ woche, mitarbeiter: name, schicht: sk, ...e, ...zusatz(e, sk, woche, name) });

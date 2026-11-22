@@ -29,7 +29,7 @@
 import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
-import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
+import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js"; import { a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : clé A22, lue sans backendFlag
 import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
@@ -1974,11 +1974,24 @@ export function konstatOffenImMonat({ einsaetze = [], konfig = null, ist = {}, b
 export function fremdeBestaetigungenJeWoche(weeks = [], einsaetze = [], conf = {}, conf2 = {}) {
   const namen = (weeks || []).map(() => new Set());
   for (const e of einsaetze || []) if (e && namen[e.wi]) namen[e.wi].add(namensSchluessel(e.name));
+  //  HF 19.11 (homonym-lesen, PAIE — M3) : sous A22, une entrée neuve vit sous « <tag>_<maId> » avec le nom
+  //  inscrit dedans. Elle n'est pas « fremd » si cette maId, ou ce nom, porte un Einsatz de la semaine.
+  //  AUS : la partie nom de la clé seule, comme hier.
+  const a22 = a22LesenAn();
+  const ids = a22 ? (weeks || []).map(() => new Set()) : null;
+  if (a22) for (const e of einsaetze || []) if (e && ids[e.wi] && e.maId) { ids[e.wi].add(String(e.maId).trim()); ids[e.wi].add(namensSchluessel(e.maId)); }
+  const eigen = (wi, k, rest) => {
+    if (namen[wi].has(rest)) return true;
+    if (!a22) return false;
+    if (ids[wi].has(rest)) return true;
+    const ev = (conf2 || {})[k];
+    return !!(ev && typeof ev === "object" && ev.name && namen[wi].has(namensSchluessel(ev.name)));
+  };
   const schluessel = [...new Set([...Object.keys(conf || {}), ...Object.keys(conf2 || {})])];
   return (weeks || []).map((w, wi) => {
     const vor = `${(w && w.tag) || ""}_`;
     if (vor === "_") return 0;
-    return schluessel.filter((k) => k.startsWith(vor) && !namen[wi].has(k.slice(vor.length))).length;
+    return schluessel.filter((k) => k.startsWith(vor) && !eigen(wi, k, k.slice(vor.length))).length;
   });
 }
 export function bestaetigungsStandImMonat({ einsaetze = [], monat, fremdJeWoche = [], konfig = null, statusMap = null } = {}) {   // DÉFAUT 1 : `abweichung` = au planning bestätigt, à la paie non (zweiRichterAbweichung)

@@ -26,6 +26,7 @@ import { dayDate } from "../../lib/dates.js"; import { zellEintrag } from "./zel
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
+import { wochenEintrag, wochenEintragSchluessel, a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : l'entrée d'une semaine se lit maId d'abord sous A22 ; AUS : conf2[wKey(tag, nom)], comme hier
 import { kopieVon, hatKopieInWoche, inhaltGleich, personInhalt } from "../../lib/planKopie.js"; import { planAm } from "../../lib/schichtStand.js";   // PLAN-MINEURS 07.11 · m1 PS-02
 
 // ============================================================
@@ -254,15 +255,16 @@ export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false)
 export function wochenStatus(week, conf, conf2) {
   const map = new Map();
   if (!week) return map;
+  const a22 = a22LesenAn();   // HF 19.11 (homonym-lesen) : lu une fois par semaine, pas par Schicht
   for (const e of weekEinsaetze(week)) {
     // `unbestaetigt` (porte de confirmation) : la Schicht ne compte pas ENCORE,
     // mais elle doit rester dans la liste — c'est ici qu'on la confirme.
     if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
-    const wk = conf2 && zellEintrag(conf2, week.tag, e.name, e.maId);   // CONF2-2 (21.11) : AUS = conf2[wKey(cellule)] ; AN : + l'entrée écrite sous la fiche pour cette cellule
+    const wk = conf2 && (a22 ? wochenEintrag(conf2, week.tag, e.name, e.maId, a22) : zellEintrag(conf2, week.tag, e.name, e.maId));   // HF 19.11 : la clé par maId (A22) se lit aussi · CONF2-2 (21.11) : AUS = conf2[wKey(cellule)] ; AN : + l'entrée écrite sous la fiche pour cette cellule
     const proSchicht = (wk && wk.schichten) || {};
     // clé exacte (kv, avec pers) puis clé sans pers (backend tables, P3)
     const eintrag = proSchicht[sKey(e)] || proSchicht[`b${e.block}:t${e.tag}`] || null;
-    let st = statusFuer(e, week.monday, conf && conf[wKey(week.tag, e.name)], eintrag,
+    let st = statusFuer(e, week.monday, conf && wochenEintrag(conf, week.tag, e.name, e.maId, a22), eintrag,
       Object.keys(proSchicht).length > 0);
     if (st && st === eintrag && altesNeinNeuGefragt(week, e, eintrag))
       st = { st: "offen", ts: null, neueVersion: true, vorher: eintrag.st, vorherTs: eintrag.ts || null,
@@ -416,17 +418,17 @@ export function nichtBestaetigbareTage(
  *  qu'il traîne alors qu'elle vient elle-même d'ajouter la Schicht.
  *  Rend { am, neue: [Einsatz] } — `neue` se limite à ce qui attend ENCORE une
  *  réponse : une fois répondu, il n'y a plus rien à signaler. */
-export function neueSeitBestaetigung(week, name, conf2, statusMap) {
+export function neueSeitBestaetigung(week, name, conf2, statusMap, maId = null) {
   // LAUF 4 · M3 : une personne par maId peut porter plusieurs noms de cellule —
   // une clé conf2 par nom, la plus récente « gedeckt » donne `am`.
   if (name && typeof name === "object") {
     const teile = zellNamen(zaehlende(week, name)).map((n) =>
-      neueSeitBestaetigung(week, n, conf2, statusMap));
+      neueSeitBestaetigung(week, n, conf2, statusMap, name.maId || null));   // HF 19.11 : la maId suit (clé A22)
     const eigene = new Set(zaehlende(week, name).map((e) => e.id));
     const am = teile.map((t) => t.am).filter(Boolean).sort().pop() || null;
     return { am, neue: teile.flatMap((t) => t.neue).filter((e) => eigene.has(e.id)) };
   }
-  const wk = week && conf2 && conf2[wKey(week.tag, name)];
+  const wk = week && conf2 && wochenEintrag(conf2, week.tag, name, maId);   // HF 19.11 : maId d'abord sous A22, puis le nom, puis le nom inscrit
   const g = wk && wk.gedeckt;
   if (!g || !g.am) return { am: null, neue: [] };
   const wartet = new Set(["offen", "pendeln"]);
@@ -557,10 +559,13 @@ export const STAND_WORT = {
 export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt = new Date()) {
   if (!daten || !week || !e) return daten;
   const conf = daten.conf || {}, conf2 = daten.conf2 || {};
-  const k = wKey(week.tag, e.name);
+  //  HF 19.11 (homonym-lesen) : la MÊME clé que kv.antwort (wKeyFuerEintrag) — l'entrée déjà écrite
+  //  garde la sienne ; une entrée NEUVE prend « <tag>_<maId> » sous A22, avec le nom dedans. AUS : wKey.
+  const alt0 = wKey(week.tag, e.name), an = a22LesenAn(), id = String((e && e.maId) || "").trim();
+  const k = wochenEintragSchluessel(conf2, week.tag, e.name, e.maId, an) || (an && id ? `${week.tag}_${id}` : alt0);
   const alt = conf2[k] || { schichten: {} };
   const schichten = { ...(alt.schichten || {}) };
-  const legacy = leseLegacyConf(conf[k]);
+  const legacy = leseLegacyConf(k === alt0 ? conf[k] : wochenEintrag(conf, week.tag, e.name, e.maId, an));
   if (legacy && !(k in conf2))
     for (const s of alleSchichtenVon(week, e.name))
       if (!schichten[s.schichtKey])
@@ -572,7 +577,7 @@ export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt
   if (status === "bestaetigt" || status === "abgelehnt" || status === "pendeln") { const snap = schnappschuss(e, week.monday); eintrag.v = fingerprint(snap); eintrag.snap = snap; }
   if (status === "abgelehnt" && grund) eintrag.grund = grund;
   schichten[sKey(e)] = eintrag;
-  return { ...daten, conf2: { ...conf2, [k]: { ...alt, ts, schichten } } };
+  return { ...daten, conf2: { ...conf2, [k]: { ...alt, ...(k !== alt0 ? { name: e.name } : {}), ts, schichten } } };
 }
 
 /** R34 · B5 — la marque « Uhrzeit geändert » d'une Schicht confirmée dont
