@@ -104,18 +104,28 @@ describe("S-KOMM-30 · lectures paginées « …_seite », additives", () => {
     console.log("[S-KOMM-30] portier / longueur (ancienne = page 500) :", JSON.stringify(tab));
   });
   it("③ pages de 7 mises bout à bout = l'ancienne liste (sans doublon ni trou), pour chaque rôle qui lit", async () => {
+    // 22.11.2026 · M8 (n°443, M6 49xr) — team_anforderungen porte faelligkeit.rest_minuten / etikett / gruppe, calculés
+    // par now() du serveur : si la minute tourne entre la lecture entière et les pages, les deux listes diffèrent d'1 sur
+    // rest_minuten (rouge vu en T2 de v8h). L'égalité reste ENTIÈRE : la lecture entière est refaite APRÈS les pages ;
+    // si elle a changé (l'horloge a tourné pendant la ronde), la ronde est rejouée (3 fois au plus), sinon on compare.
     for (const [nom, sql, seite, liste, p] of FAELLE) for (const w of ALLE) {
-      const a = await ruf(neu, w, sql, p);
-      if (a === null || a?.fehler) continue;
-      let c = null, alle = [], verm = [], reak = [], runden = 0;
+      let a, alle, verm, reak, versuch = 0;
       for (;;) {
-        const [s2, p2] = seite(c, 7);
-        const b = await ruf(neu, w, s2, p2);
-        expect(b[liste].length, `${nom} ${w}`).toBeLessThanOrEqual(7);
-        alle = [...b[liste], ...alle]; verm.push(...(b.vermerke || [])); reak.push(...(b.reaktionen || []));
-        if (!b.seite.mehr) break;
-        c = b.seite; if (++runden > 50) throw new Error("boucle");
+        a = await ruf(neu, w, sql, p);
+        if (a === null || a?.fehler) break;
+        let c = null, runden = 0; alle = []; verm = []; reak = [];
+        for (;;) {
+          const [s2, p2] = seite(c, 7);
+          const b = await ruf(neu, w, s2, p2);
+          expect(b[liste].length, `${nom} ${w}`).toBeLessThanOrEqual(7);
+          alle = [...b[liste], ...alle]; verm.push(...(b.vermerke || [])); reak.push(...(b.reaktionen || []));
+          if (!b.seite.mehr) break;
+          c = b.seite; if (++runden > 50) throw new Error("boucle");
+        }
+        if (JSON.stringify(ohneZeit(await ruf(neu, w, sql, p))) === JSON.stringify(ohneZeit(a))) break;   // horloge stable sur la ronde
+        if (++versuch >= 3) throw new Error(`${nom} ${w} : l'horloge a tourné pendant 3 rondes de suite`);
       }
+      if (a === null || a?.fehler) continue;
       expect(new Set(alle.map((x) => x.id)).size, `${nom} ${w} doublons`).toBe(alle.length);
       expect(nachId(alle), `${nom} ${w}`).toEqual(nachId(a[liste]));
       if (a.vermerke) { expect(nachId(verm)).toEqual(nachId(a.vermerke)); expect(nachId(reak)).toEqual(nachId(a.reaktionen)); }
