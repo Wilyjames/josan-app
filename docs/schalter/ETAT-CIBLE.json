@@ -1723,6 +1723,16 @@
    "fiche": "docs/schalter/planung-vertrag-kontingent-durchgehend-1120.md",
    "migration": "20261120094200_hf_vertrag_kontingent_durchgehend.sql",
    "bemerkung": "20.11 (M6, hotfix Planung nach Vertrag) : les 4 RPC (réglages, Freigabe, retrait, lecture) restent muettes tant que la clé n'est pas « an ». AUS (absente) = l'écran et la pastille d'hier. Sous AN, vertrag_kontingent_regelung_setzen écrit read_from planung:vertrag_kontingent_sperre_1119 et planung:vertrag_kontingent_toleranz_1120 depuis l'écran (admin + GF ; HF3 20.11, migration 20261120130000, ordre du propriétaire : + Einsatzleitung par le droit existant sonder.vertrag_kontingent_freigabe, qui ouvre aussi le seul champ mitarbeiter[].planKontingentH), avec trace au Verlauf (réserve de gouvernance CTRL v8dz)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sakra:conf2_team_projektion_1122",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/sakra-conf2-team-projektion-1122.md",
+   "migration": "20261122080000_n81_sakra_conf2_filtre.sql",
+   "bemerkung": "22.11 (M8, n°81, OUI CODER M3) : retrait d'accès sous AUS. app_state_ma_wkarte_sicht, branche équipe (state:conf2 et state:durchfuehrung) : sous « an », la Schicht d'un collègue de la Schicht du Sakra ne garde que st, ts, v, snap, aktuelleVersion, grundId, maId (retirés : grund, notiz, stellvertretend, erfasst_von, quelle, akteur, zugeordnetVon…). Absente (null) = la part d'aujourd'hui, octet pour octet. Inverse : supabase/rollback/20261122080000_n81_sakra_conf2_filtre_inverse.sql."
   }
  ]
 }
