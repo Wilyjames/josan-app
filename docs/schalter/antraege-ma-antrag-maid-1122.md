@@ -1,7 +1,7 @@
 # Interrupteur `read_from["antraege:ma_antrag_maid_1122"]` — hotfix « le Mitarbeiter ne voit pas son propre Antrag » (22.11.2026, M3.smart)
 
 Code : `src/modules/abwesenheit/antragMaId.js` (`antragMitMaId`), appelé par `submit` dans `src/legacy/App.jsx` (2 lignes remplacées : l'import l.403 et le dépôt l.19720 ; 22520 lignes inchangé).
-Banc : `src/__tests__/hf-antrag-maid-1122/antrag-maid-pglite.test.js` (règle + porte SQL réelle `app_state_eigen_lesen` sous `antraege_eigen_strikt`).
+Bancs : `src/__tests__/hf-antrag-maid-1122/antrag-maid-pglite.test.js` (règle + porte SQL réelle `app_state_eigen_lesen` sous `antraege_eigen_strikt`) et `antrag-maid-schreiben-pglite.test.js` (le dépôt ÉCRIT par une session Mitarbeiter, par la vraie porte `app_state_eigen_schreiben_eintrag`, puis relu).
 Clé lue par le client seul ; aucune migration ; pas d'entrée dans ETAT-CIBLE.json.
 
 ## Ce que c'est
