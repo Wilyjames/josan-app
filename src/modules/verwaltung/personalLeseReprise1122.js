@@ -51,8 +51,29 @@ export function mitPersonalFrist(lesen, { frist = PERSONAL_LESE_FRIST_MS, ohneSp
   });
 }
 
+// ------------------------------------------------------------
+//  n°251 (22.11) — EN PANNE, PAS DE RAFALE. Mesuré (banc
+//  src/__tests__/m3-n251-personal-debit) : sous AN la requête finit EN ERREUR,
+//  donc périmée ; chaque montage d'un consommateur de `useVerwaltung` (20
+//  fichiers) la relançait — 13 lectures et 56 requêtes en 60 s de panne, contre
+//  2 lectures et 16 requêtes sous AUS (où le repli « réussi » reste frais 30 s).
+//  La même cadence que AUS, donc : un montage ne relance la requête en erreur
+//  que si aucune lecture n'est en vol ET que la dernière est FINIE depuis
+//  PERSONAL_LESE_RUHE_MS (le staleTime de la maison). Le clic « Erneut
+//  versuchen » (invalidateQueries) relit toujours, tout de suite.
+// ------------------------------------------------------------
+export const PERSONAL_LESE_RUHE_MS = 30_000;
+let imFlug = 0; let zuletztFertig = 0;
+const gezaehlt = (lesen) => () => { imFlug += 1; return Promise.resolve().then(lesen).finally(() => { imFlug = Math.max(0, imFlug - 1); zuletztFertig = Date.now(); }); };
+/** Un montage peut-il relancer la requête en erreur ? (une horloge qui recule ne bloque jamais) */
+export function personalMontageDarfLesen() {
+  if (imFlug > 0) return false;
+  const seit = Date.now() - zuletztFertig;
+  return zuletztFertig === 0 || seit < 0 || seit >= PERSONAL_LESE_RUHE_MS;
+}
+
 /** Les options de la requête Personal sous AN (même clé de cache que sous AUS). */
 export function personalLeseOptionen(queryKey, lesen, client) {
   const spaet = (wert) => { if (client && client.getQueryState(queryKey)?.status === "error") client.setQueryData(queryKey, wert); };
-  return { queryKey, queryFn: () => mitPersonalFrist(lesen, { spaet }), retry: false };
+  return { queryKey, queryFn: () => mitPersonalFrist(gezaehlt(lesen), { spaet }), retry: false, retryOnMount: personalMontageDarfLesen() };
 }

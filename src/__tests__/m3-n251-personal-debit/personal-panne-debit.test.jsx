@@ -104,7 +104,7 @@ async function panne(karte, o = {}) {
     const t = ms + 250;
     if (o.fokus && t % 10000 === 0) { QO.focusManager.setFocused(false); QO.focusManager.setFocused(true); }
     if (o.netz && t % 15000 === 0) { QO.onlineManager.setOnline(false); QO.onlineManager.setOnline(true); }
-    if (o.montagen && t % 5000 === 0) kurz.push({ bis: t + 1000, ab: montieren(opt) });
+    if (o.montagen && t % 5000 === 0) kurz.push({ bis: t + 1000, ab: montieren(optionen()) });   // les options du hook À CE RENDU (il les rebâtit à chaque rendu)
     for (const k of kurz) if (k.ab && t >= k.bis) { k.ab(); k.ab = null; }
     if (o.klicks && o.klicks.includes(t)) QC.invalidateQueries({ queryKey: ["verwaltung"] });
   }

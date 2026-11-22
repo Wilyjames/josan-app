@@ -36,3 +36,21 @@ Les écritures, les droits, la paie, `src/supabase.js` et les reprises de postgr
 
 ## Retour arrière
 Retirer la valeur.
+
+## n°251 (22.11.2026) — débit en panne : pas de rafale de relectures
+
+Banc : `src/__tests__/m3-n251-personal-debit/personal-panne-debit.test.jsx` (60 s de panne, vrai client, vrai hook, faux timers). Requêtes HTTP Personal émises, AUS / AN :
+
+| Scénario (60 s de panne) | AUS | AN avant n°251 | AN après |
+|---|---|---|---|
+| écran monté seul | 16 (1 lecture) | 16 (1) | 16 (1) |
+| + focus de fenêtre toutes les 10 s | 8 (1) | 8 (1) | 8 (1) |
+| + retour du réseau toutes les 15 s | 8 (1) | 8 (1) | 8 (1) |
+| + un autre consommateur de `useVerwaltung` monté toutes les 5 s | 16 (2) | **56 (13)** | 16 (2) |
+| tout + 2 clics « Erneut versuchen » | 24 (3) | **56 (13)** | 24 (3) |
+| tout, réseau rejeté (« Failed to fetch ») | 16 (2) | **56 (13)** | 16 (2) |
+
+Cause : sous AN la requête finit en erreur, donc périmée ; chaque montage d'un consommateur (20 fichiers appellent `useVerwaltung`) la relançait.
+Correctif, sous la même clé : un montage ne relance la requête en erreur que si aucune lecture n'est en vol et que la dernière est finie depuis 30 s
+(`PERSONAL_LESE_RUHE_MS`, le `staleTime` de la maison — la cadence de AUS). « Erneut versuchen » relit toujours tout de suite.
+Focus de fenêtre : sans effet (`refetchOnWindowFocus: false` global). AUS : inchangé, rien de ce code n'est appelé.
