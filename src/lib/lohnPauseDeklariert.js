@@ -20,8 +20,9 @@
 //     légal (ArbZG § 4 : plus de 6 h → 30 min, plus de 9 h → 45) ;
 //   · Helfer / Arbeiter (codes 200, 225 : hors du Leistungsnachweis, paie
 //     pauschal), Ist non « ok », sans pause déclarée, pause illisible : la règle ;
-//   · une Schicht d'avant LOHN_PAUSE_DEKLARIERT_AB (mois clos : octobre et
-//     avant) : la règle — un mois payé ne se réécrit pas.
+//   · une Schicht d'avant LOHN_PAUSE_DEKLARIERT_AB = 01.12.2026 (décision M3
+//     dsqm : novembre est clos, comme octobre et avant) : la règle — un mois payé
+//     ne se réécrit pas. La même borne vaut pour le LNW (LNW_PAUSE_DEKLARIERT_AB).
 //
 //  LA MÊME DÉCISION QUE LE LNW (lib/lnwPauseDeklariert.js#lnwPauseEntscheid, clé
 //  zeit:lnw_pause_deklariert_1122) : même plancher, même lecture de l'Ist « ok »
@@ -35,8 +36,10 @@ import { funktionsCode } from "./funktionen.js";
 import { lnTag } from "./lnAbgleich.js";
 
 export const LOHN_PAUSE_DEKLARIERT_SCHALTER = "zeit:lohn_pause_deklariert_1122";
-/** Premier jour payé avec la pause déclarée : octobre est clos (sa photo fait foi). */
-export const LOHN_PAUSE_DEKLARIERT_AB = "2026-11-01";
+/** Premier jour payé avec la pause déclarée (M3 dsqm) : novembre est clos (sa photo fait foi). */
+export const LOHN_PAUSE_DEKLARIERT_AB = "2026-12-01";
+/** Vrai si la Schicht du jour `datum` (ISO, Date…) est à partir de la borne ; sans date lisible : faux (la règle). */
+export function lohnPauseAbGilt(datum) { const t = lnTag(datum); return !!t && t >= LOHN_PAUSE_DEKLARIERT_AB; }
 /** Les codes qui ne sortent jamais sur le LNW (= lib/lnw.js#HELFER_CODES, recopiés : la paie n'importe pas lnw.js). */
 export const LOHN_PAUSE_HELFER_CODES = Object.freeze(["200", "225"]);
 
@@ -55,12 +58,13 @@ const istHelfer = (funktion) => LOHN_PAUSE_HELFER_CODES.includes(funktionsCode(f
 /**
  *  LA DÉCISION (pure), même forme que lnwPauseEntscheid. `istRec` : l'Ist de la
  *  Schicht ; `brutto` : minutes von–bis ; `regelMin` : la pause de la règle de
- *  la paie ; `funktion` : la fonction de la Schicht (Helfer → la règle).
+ *  la paie ; `funktion` : la fonction de la Schicht (Helfer → la règle) ;
+ *  `datum` : le jour de la Schicht (avant LOHN_PAUSE_DEKLARIERT_AB, ou illisible : la règle).
  *  Rend `null` sans règle, sinon `{ pauseMin, quelle, regel, erklaert, abweichung }`.
  */
-export function lohnPauseEntscheid({ istRec = null, brutto = null, regelMin = null, funktion = "" } = {}) {
+export function lohnPauseEntscheid({ istRec = null, brutto = null, regelMin = null, funktion = "", datum = null } = {}) {
   if (regelMin == null) return null;
-  const roh = istOk(istRec) && !istHelfer(funktion) ? istRec.pause : null;
+  const roh = istOk(istRec) && !istHelfer(funktion) && lohnPauseAbGilt(datum) ? istRec.pause : null;
   const erklaert = roh != null && txt(roh) !== "" && Number.isInteger(+roh) && +roh >= 0
     && Number.isFinite(+brutto) && +roh < +brutto ? +roh : null;
   if (erklaert == null) return { pauseMin: regelMin, quelle: "regel", regel: regelMin, erklaert: null, abweichung: false };
@@ -78,9 +82,8 @@ const MARKE = Symbol("lohnPauseDeklariert");
  */
 export function lohnPauseQuelle(quelle, { an = false, istRec = null, funktion = "", datum = null } = {}) {
   if (an !== true || !istOk(istRec) || istRec.pause == null || istHelfer(funktion)) return quelle;
-  const t = lnTag(datum);
-  if (!t || t < LOHN_PAUSE_DEKLARIERT_AB) return quelle;
-  return Object.freeze({ [MARKE]: true, quelle, istRec, funktion });
+  if (!lohnPauseAbGilt(datum)) return quelle;
+  return Object.freeze({ [MARKE]: true, quelle, istRec, funktion, datum });
 }
 
 /** Vrai pour la marque de `lohnPauseQuelle` (jamais pour une source du plan). */
@@ -89,6 +92,6 @@ export const lohnPauseMarke = (q) => !!(q && typeof q === "object" && q[MARKE] =
 /** La pause retenue pour une marque : `regelFn(quelle du plan)` donne la règle de la paie. */
 export function lohnPauseRetenue(marke, brutto, regelFn) {
   const regelMin = regelFn(marke.quelle);
-  const p = lohnPauseEntscheid({ istRec: marke.istRec, brutto, regelMin, funktion: marke.funktion });
+  const p = lohnPauseEntscheid({ istRec: marke.istRec, brutto, regelMin, funktion: marke.funktion, datum: marke.datum });
   return p ? p.pauseMin : regelMin;
 }

@@ -4,10 +4,11 @@
 //  berechneLohnMonat), state:ist au format de la Zeiterfassung (clé eKey, { von, bis, st, pause }).
 //  Minutes payées = stundenNeu × 60 ; pause retenue = brut − minutes payées.
 //   ① AUS (absente, aus, ein, AN, true, "") = la paie d'aujourd'hui, À L'OCTET (empreinte md5 relevée sur 6fbf1afa6a) ;
-//   ② AN : Ist ok 21:00–09:45 pause 45 → 45 retenues (12 h 00 payées) ; plancher légal : 15 sur 8 h → 30, 20 sur
-//      12 h 45 → 45 ; 75 sur 12 h 45 → 75 ; pause = règle → inchangé ;
-//   ③ témoins AN = AUS : Ist « offen » / « abweichung », sans pause, pause illisible, Helfer, plan seul (sans Ist),
-//      mois clos (octobre, Ist ok pause 45) ;
+//   ② AN, en DÉCEMBRE (borne du 01.12.2026, décision M3 dsqm) : Ist ok 21:00–09:45 pause 45 → 45 retenues
+//      (12 h 00 payées) ; plancher légal : 15 sur 8 h → 30, 20 sur 12 h 45 → 45 ; 75 sur 12 h 45 → 75 ; = règle → inchangé ;
+//   ③ témoins AN = AUS (décembre) : Ist « offen » / « abweichung », sans pause, pause illisible, Helfer, plan seul
+//      (sans Ist) ; mois clos (octobre, Ist ok pause 45) ;
+//   ⑤ NOVEMBRE (clos) : les mêmes cas 45 / 15 / 20 / 75 → AN = AUS, la règle ; le 30.11 aussi.
 //   ④ allumage : les deux clés (paie + LNW) ensemble = la clé paie seule ; la clé LNW seule = AUS.
 //  DONNÉES INVENTÉES. Aucun montant dans les messages (heures et minutes seulement).
 // ============================================================
@@ -22,6 +23,8 @@ const SCHALTER = "zeit:lohn_pause_deklariert_1122";
 const LNW_SCHALTER = "zeit:lnw_pause_deklariert_1122";
 const MA = { id: "erf-ma-pause", name: "Erfunden Pause", vertrag: "vollzeit_168" };
 const NOV = { tag: "ERF-2026-11-02", monday: Date.UTC(2026, 10, 2), monat: "2026-11", datum: "2026-11-02" };
+const DEZ = { tag: "ERF-2026-12-07", monday: Date.UTC(2026, 11, 7), monat: "2026-12", datum: "2026-12-07" };
+const NOV30 = { tag: "ERF-2026-11-30", monday: Date.UTC(2026, 10, 30), monat: "2026-11", datum: "2026-11-30" };
 const OKT = { tag: "ERF-2026-10-19", monday: Date.UTC(2026, 9, 19), monat: "2026-10", datum: "2026-10-19" };
 const NACHT = { plan: "21:00-09:45", von: "21:00", bis: "09:45", brutto: 765 };
 const TAG8 = { plan: "07:00-15:00", von: "07:00", bis: "15:00", brutto: 480 };
@@ -59,6 +62,9 @@ const ist = (schicht, extra = {}) => ({ von: schicht.von, bis: schicht.bis, st: 
 const hm = (m) => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
 const md5 = (s) => createHash("md5").update(s).digest("hex");
 
+// M3 dsqm : la pause déclarée n'entre qu'à partir du 01.12.2026 — les cas AN se jouent en décembre (une option `woche` l'emporte)
+const bezahltD = (o, k) => bezahlt({ woche: DEZ, ...o }, k);
+const rechneD = (o, k) => rechne({ woche: DEZ, ...o }, k);
 afterEach(() => schalterLeserSetzen(null));
 
 // les cas de l'empreinte AUS : nuit et jour, Ist ok avec et sans pause, non ok, illisible, Helfer, plan seul, octobre clos
@@ -95,35 +101,35 @@ describe("n°1012 · ① AUS = la paie d'aujourd'hui, à l'octet", () => {
   });
 });
 
-describe("n°1012 · ② AN : la pause déclarée de l'Ist « ok », jamais sous le plancher légal", () => {
+describe("n°1012 · ② AN (décembre) : la pause déclarée de l'Ist « ok », jamais sous le plancher légal", () => {
   it("21:00–09:45 pause déclarée 45 → 45 retenues, 12h00 payées (le test ① du banc M3 sous AN)", () => {
-    const m = bezahlt({ istRec: ist(NACHT, { pause: 45 }) }, AN);
+    const m = bezahltD({ istRec: ist(NACHT, { pause: 45 }) }, AN);
     expect(NACHT.brutto - m, `minutes payées ${m}`).toBe(45);
     expect(hm(m)).toBe("12h00");
     expect(pauseMinFor(NACHT.brutto, NOV.datum)).toBe(60);   // la règle, elle, dit toujours 60
   });
   it("plancher : 15 déclarées sur 8 h → 30 ; 20 sur 12 h 45 → 45", () => {
-    expect(TAG8.brutto - bezahlt({ istRec: ist(TAG8, { pause: 15 }), schicht: TAG8 }, AN)).toBe(30);
-    expect(NACHT.brutto - bezahlt({ istRec: ist(NACHT, { pause: 20 }) }, AN)).toBe(45);
+    expect(TAG8.brutto - bezahltD({ istRec: ist(TAG8, { pause: 15 }), schicht: TAG8 }, AN)).toBe(30);
+    expect(NACHT.brutto - bezahltD({ istRec: ist(NACHT, { pause: 20 }) }, AN)).toBe(45);
   });
   it("au-dessus de la règle : 75 sur 12 h 45 → 75 (11h30 payées)", () => {
-    const m = bezahlt({ istRec: ist(NACHT, { pause: 75 }) }, AN);
+    const m = bezahltD({ istRec: ist(NACHT, { pause: 75 }) }, AN);
     expect(NACHT.brutto - m).toBe(75); expect(hm(m)).toBe("11h30");
   });
   it("pause déclarée = règle (60 sur 12 h 45, 30 sur 8 h) → inchangé", () => {
     for (const [s, p] of [[NACHT, 60], [TAG8, 30]]) {
       const o = { istRec: ist(s, { pause: p }), schicht: s };
-      expect(bezahlt(o, AN), `${s.plan} pause ${p}`).toBe(bezahlt(o));
-      expect(s.brutto - bezahlt(o, AN)).toBe(p);
+      expect(bezahltD(o, AN), `${s.plan} pause ${p}`).toBe(bezahltD(o));
+      expect(s.brutto - bezahltD(o, AN)).toBe(p);
     }
   });
   it("« 45 » écrit en texte se lit comme 45 (même lecture que le LNW)", () => {
-    expect(NACHT.brutto - bezahlt({ istRec: ist(NACHT, { pause: "45" }) }, AN)).toBe(45);
+    expect(NACHT.brutto - bezahltD({ istRec: ist(NACHT, { pause: "45" }) }, AN)).toBe(45);
   });
 });
 
-describe("n°1012 · ③ témoins : AN = AUS", () => {
-  const gleich = (o, wie) => expect(JSON.stringify(rechne(o, AN)), wie).toBe(JSON.stringify(rechne(o, {})));
+describe("n°1012 · ③ témoins (décembre) : AN = AUS", () => {
+  const gleich = (o, wie) => expect(JSON.stringify(rechneD(o, AN)), wie).toBe(JSON.stringify(rechneD(o, {})));
   it("Ist « offen » et « abweichung » à pause déclarée 45", () => {
     gleich({ istRec: { ...ist(NACHT, { pause: 45 }), st: "offen" } }, "offen");
     gleich({ istRec: { ...ist(NACHT, { pause: 45 }), st: "abweichung" } }, "abweichung");
@@ -145,7 +151,7 @@ describe("n°1012 · ③ témoins : AN = AUS", () => {
   it("mois clos (octobre) : Ist ok pause 45 → la règle (60), AN = AUS", () => {
     const o = { istRec: ist(NACHT, { pause: 45 }), woche: OKT, abschluss: true };
     gleich(o, "octobre clos");
-    expect(NACHT.brutto - bezahlt(o, AN)).toBe(60);
+    expect(NACHT.brutto - bezahltD(o, AN)).toBe(60);
     gleich({ ...o, abschluss: false }, "octobre (avant le premier jour du lot)");
   });
 });
@@ -153,7 +159,21 @@ describe("n°1012 · ③ témoins : AN = AUS", () => {
 describe("n°1012 · ④ allumage : les deux clés ensemble", () => {
   it("paie + LNW = paie seule ; LNW seule = AUS (la clé LNW ne touche pas la paie)", () => {
     const o = { istRec: ist(NACHT, { pause: 45 }) };
-    expect(JSON.stringify(rechne(o, { ...AN, [LNW_SCHALTER]: "an" }))).toBe(JSON.stringify(rechne(o, AN)));
-    expect(JSON.stringify(rechne(o, { [LNW_SCHALTER]: "an" }))).toBe(JSON.stringify(rechne(o, {})));
+    expect(JSON.stringify(rechneD(o, { ...AN, [LNW_SCHALTER]: "an" }))).toBe(JSON.stringify(rechneD(o, AN)));
+    expect(JSON.stringify(rechneD(o, { [LNW_SCHALTER]: "an" }))).toBe(JSON.stringify(rechneD(o, {})));
+  });
+});
+
+describe("n°1012 · ⑤ M3 dsqm : NOVEMBRE est clos → AN = AUS, la règle", () => {
+  it("novembre (semaine du 02.11) : 45 / 15 / 20 / 75 déclarées → la ligne entière AN = AUS, pause retenue = la règle", () => {
+    for (const [s, p] of [[NACHT, 45], [TAG8, 15], [NACHT, 20], [NACHT, 75]]) {
+      const o = { istRec: ist(s, { pause: p }), schicht: s, woche: NOV };
+      expect(JSON.stringify(rechne(o, AN)), `${s.plan} pause ${p}`).toBe(JSON.stringify(rechne(o, {})));
+      expect(s.brutto - bezahlt(o, AN)).toBe(pauseMinFor(s.brutto, NOV.datum));
+    }
+  });
+  it("le dernier jour de novembre (30.11) : 45 déclarées → 60 (la règle) ; le 07.12 : 45", () => {
+    expect(NACHT.brutto - bezahlt({ istRec: ist(NACHT, { pause: 45 }), woche: NOV30 }, AN)).toBe(60);
+    expect(NACHT.brutto - bezahlt({ istRec: ist(NACHT, { pause: 45 }), woche: DEZ }, AN)).toBe(45);
   });
 });
