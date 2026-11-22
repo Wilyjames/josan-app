@@ -462,10 +462,27 @@ export const KOMPLETT_LEEREN = [
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
   "state:unterkunft_zahlungen",                  // `unterkunft_regeln` RESTE
   "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
-  "state:fahrgemeinschaft_probleme",             // `fahrgemeinschaft_regeln` RESTE
+  "state:fahrgemeinschaft_probleme",             // `fahrgemeinschaft_regeln` RESTE · 22.11.2026 : sa sœur `state:unterkunft_probleme` part sous l'interrupteur `demo:werksreset_uk_probleme_1122` (voir `komplettLeerenListe`, juste sous cette liste)
   "state:statistik_entscheidungen",              // `statistik_wirtschaftregeln` RESTE
   "state:projektierung_index", "state:fileindex",                             // les blobs file: partent avec (§2bis) ; 16.11.2026 · Projektierung : l'index des dossiers part, et chaque blob projektierung:dossier:* avec lui (§2bis aussi) — ce sont des SAISIES. Les réglages de la maison (state:projektierung_regelwerk) se PARAMÈTRENT : ils RESTENT, comme unterkunft_regeln et fahrgemeinschaft_regeln juste au-dessus. Nommée par la migration 20261116100000 (garde des deux étages ④)
 ];
+
+// 22.11.2026 · M8 — `state:unterkunft_probleme` (les cas signalés d'un logement, T03) est de la
+//  SAISIE, comme sa sœur `state:fahrgemeinschaft_probleme` : une maison neuve n'a reçu aucun
+//  signalement. La clé était entrée ici le 12.11 (r7xm), puis le revert du train 37 (7d49d3b0ba)
+//  l'a retirée sans que personne ne la remette : la sortie d'usine laissait les cas d'avant.
+//  La remise à zéro est un geste fort, elle revient donc sous un interrupteur AUS :
+//  read_from["demo:werksreset_uk_probleme_1122"] = "an" la vide à l'étape 2 (même geste, même
+//  forme vide `{}` que les autres) ; absente ou autre valeur = la liste d'hier, octet pour octet.
+//  La photo d'avant le ménage la porte déjà (backup.js, ZUSATZ_BACKUP_KEYS) : l'acte reste
+//  réversible. `KOMPLETT_LEEREN` reste la liste d'hier ; l'étape 2 et le compte du journal lisent
+//  `komplettLeerenListe()`. Fiche docs/schalter/demo-werksreset-uk-probleme-1122.md.
+export const WERKSRESET_UK_PROBLEME_SCHALTER = "demo:werksreset_uk_probleme_1122";
+export const UK_PROBLEME_KEY_WERKSRESET = "state:unterkunft_probleme";
+export function komplettLeerenListe() {
+  let an = false; try { an = readFromKarte()[WERKSRESET_UK_PROBLEME_SCHALTER] === "an"; } catch { an = false; }
+  return an && !KOMPLETT_LEEREN.includes(UK_PROBLEME_KEY_WERKSRESET) ? [...KOMPLETT_LEEREN, UK_PROBLEME_KEY_WERKSRESET] : KOMPLETT_LEEREN;
+}
 
 // Les magasins qui sont des TABLEAUX. Rendre `{}` à un lecteur qui fait
 // `.filter` ne donne pas « aucune donnée » mais un écran blanc : la forme
@@ -717,7 +734,7 @@ export async function werksReset(akteur, rolle, grund) {
   } for (const id of fileindexIds(await sGet("state:projektierung_index", []))) { if ((await sGet("projektierung:dossier:" + id, null)) == null) continue; await sSet("projektierung:dossier:" + id, null); geloeschteBlobs++; }   // 16.11.2026 · Projektierung : même loi que les deux boucles au-dessus — l'index est le chemin que la SAUVEGARDE a suivi (backup.js `mitnehmen`), donc tout dossier effacé ici est dans la photo ; l'index lui-même se vide à l'étape 2 (KOMPLETT_LEEREN). On ne compte que ce qui existait
 
   // 2) Les magasins d'exploitation : vidés.
-  const glockeOhneKopie = (await import("../../data/backendFlag.js")).kvAus("notifications"); for (const k of KOMPLETT_LEEREN) { if (glockeOhneKopie && k === "state:notifv2") continue; await ersetzenMitLoeschGeste(k, LEER_WERT(k)); } if (glockeOhneKopie) { const { notificationsRepository: nr } = await import("../notifications/repository.js"); const ids = [...new Set(((await nr.meldungenVomTyp()) || []).map((n) => n && n.id).filter(Boolean))]; for (let i = 0; i < ids.length; i += 50) await nr.zurueckziehenAlle(ids.slice(i, i + 50)); }   // K4-NOTIF-KV-AUS : unter read_from["notifications:kv"]="aus" leert der Werksreset nicht die Kopie, er zieht die Glocken in der Tabelle zurück — dieselben, die heute mit der Kopie verschwinden   // EXT-19 (3.5.2) : state:dokumente se vide par la geste de suppression (la Schrumpf-Wache refuse le reste)
+  const glockeOhneKopie = (await import("../../data/backendFlag.js")).kvAus("notifications"); const kLeeren = komplettLeerenListe(); for (const k of kLeeren) { if (glockeOhneKopie && k === "state:notifv2") continue; await ersetzenMitLoeschGeste(k, LEER_WERT(k)); } if (glockeOhneKopie) { const { notificationsRepository: nr } = await import("../notifications/repository.js"); const ids = [...new Set(((await nr.meldungenVomTyp()) || []).map((n) => n && n.id).filter(Boolean))]; for (let i = 0; i < ids.length; i += 50) await nr.zurueckziehenAlle(ids.slice(i, i + 50)); }   // K4-NOTIF-KV-AUS : unter read_from["notifications:kv"]="aus" leert der Werksreset nicht die Kopie, er zieht die Glocken in der Tabelle zurück — dieselben, die heute mit der Kopie verschwinden   // EXT-19 (3.5.2) : state:dokumente se vide par la geste de suppression (la Schrumpf-Wache refuse le reste)
 
   // 2 bis) 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
   // `state:eventlog_archiv` est dans KOMPLETT_LEEREN et le reste (l'archive
@@ -927,7 +944,7 @@ export async function werksReset(akteur, rolle, grund) {
       //  unterkunft, koordination) et l etape 4 le PLAN : dix zones en plus de
       //  KOMPLETT_LEEREN. Un journal qui minore ce qu il a fait vaut un journal
       //  qui le majore : on ne le croit plus le jour ou il faut le croire.
-      bereiche: KOMPLETT_LEEREN.length + GEMISCHTE_BEREICHE + 1 - h3Aus.length, ...(h3Aus.length ? { nichtGelesen: h3Aus } : {}),   // H3 · tour 6 : un magasin non réécrit n'est pas compté
+      bereiche: kLeeren.length + GEMISCHTE_BEREICHE + 1 - h3Aus.length, ...(h3Aus.length ? { nichtGelesen: h3Aus } : {}),   // H3 · tour 6 : un magasin non réécrit n'est pas compté
       blobs: geloeschteBlobs, demo: demoGeleert } });
   // 6) LA CLOCHE. La chefin répond de l'entreprise : le jour où la maison
   //    repart de zéro, elle ne l'apprend pas par un écran qu'elle n'ouvre pas.
