@@ -1,15 +1,15 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:30 (Berlin). 972 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
-| En prod | 319 |
-| Décidé · lot à faire | 22 |
-| Rendu · prochain train | 4 |
+| En prod | 323 |
+| Décidé · lot à faire | 21 |
+| Rendu · prochain train | 3 |
 | Dans la pile v8j (en tests) | 5 |
 | Train styles.js | 0 |
-| Train des bancs | 2 |
+| Train des bancs | 1 |
 | À poser seul | 10 |
 | Clés paie : OUI M3 donné d’avance (G3, niveaux 1-3) | 24 |
 | Lots M3 hors prod (mesure E2 / décision) | 44 |
@@ -18,9 +18,9 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 20 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (après v8j, jugée par CTRL) | 32 |
-| Fermé · retiré · info | 99 |
+| Fermé · retiré · info | 98 |
 
-## En prod (319)
+## En prod (323)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -86,6 +86,7 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 62 | css-d-lnw-bearbeiten (+ n°59 + n°26) | m8/nuit-css-d-lnw-bearbeiten-1121 @f9206dc88c (arbre 2ef06421c56f) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 63 | zuruecknehmen-glocke | m8/nuit-zuruecknehmen-glocke-1121 @d8a4686bdc (arbre 575d70487113, uvsd) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 65 | css-d-kunden-regeln (+ n°62/59/26) | m8/nuit-css-d-kunden-regeln-1121 @05272f5564 (arbre 20f33d234716, 4eig) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
+| 66 | storage miroir — MESURÉ @665fdf929d (2brv, 41/41) : 13 refus nommés sains ; 6 chutes silencieuses (fuelreq, sonstige_antraege, porte par entrée) ; pas de file fantôme sur un poste MA connecté | (ii) mesure des 3 portes fuelreq sur écran périmé → relève Fuhrpark ; (iii) carte large plus tard | EN PROD (tête 665fdf929d ancêtre de 3208db2310, vérifié M6 07:29Z) ; clé éventuelle : voir sa ligne [clé n°459] |
 | 67 | ln-upload-ehrlich : « LN hochgeladen — Danke! » dit avant le verdict (refus, hors ligne) | m8/nuit-ln-upload-ehrlich-1121 @f1f589cd4e (arbre 01f0d5b69659, 24vw) | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:27Z ; M3 ri22) |
 | 68 | css-d-dc-kategorien | m8/nuit-css-d-dc-kategorien-1121 @ab1606f5b9 (arbre 4d0edd4323dd, x1bc) | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
 | 69 | ln-gesten-ehrlich | m8/nuit-ln-gesten-ehrlich-1121 @ea2a9c68f1 (arbre f5d778280b6f, evxg), EMPILÉ sur n°67 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
@@ -196,6 +197,7 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 216 | [lot] tête HN4 m8/nuit-hotfix-n4-1121 @3720330fb7 sur HN3 : n°152, 157 ×2, 206, 158 (2/3, 3/3), 208, 207 ; chaîne/portes/build/banc 0 (c0z1) | m8/nuit-hotfix-n4-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 217 | [lot] HN3 : 2 défauts trouvés par la suite et corrigés par M6 — n°107 générateur de la coque MA (ce457965d8, CTRL CONFORME) ; n°81 chargeGlocke hors motif n142 ⑨ (bf72681b35) ; tête de pose HN3 = bf72681b35 | m6/hn3-fix-1121 | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
 | 218 | [lot] HN5 = HN3 fixé + HN4 + n°63, 27, 6, 16, 101 (ordre vitesse du propriétaire 06:01Z ; CTRL + M3 OUI) | m6/hn5-fix-1121 @726322de76 | EN PROD 09:37:52Z ; +5 VERT 09:43Z ; cmp CTRL IDENTIQUE 09:45Z — HN5 CLOS |
+| 220 | [lot] bancs PGlite TABLES des clés G1 (preuve par clé, voie A ; lot accel) : m8/nuit-pruefung-glocke-tabellen-pglite-1121, m8/nuit-wiederhergestellt-tabellen-pglite-1121, puis les 8 autres | m8/nuit-*-tabellen-pglite-1121 (7 branches) | EN PROD : les 9 têtes m8/nuit-*-tabellen-pglite-1121 (18db2ca57e, 5f8d187f64, 611a0da58d, 7f138af87c, 8f89202da0, c2b65525d3, c8bc2662d4, cf363502bd, f2a2ae66d7) ancêtres de 3208db2310, vérifié M6 07:29Z (bancs seuls) |
 | 221 | [lot] bulletins A : pastille « neu » sur la Lohnabrechnung, sous clé AUS (OUI M3 cupy pour coder) | m8/nuit-lohnabrechnung-neu-1121 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; (pas de sha dans la ligne : constat M8) |
 | 222 | [lot] CONF2-1 (b) : trou PROUVÉ — deux réponses hors ligne dans le même onglet, la 2e (gardée) n'est pas notée ; rangée effacée → les deux confirmations sous l'ancienne position (5lfh) | m8/nuit-conf2-1b-1121 @bc94fc0be0 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
 | 223 | [lot] css-sombre-ln-rechnung : « Einsatzzeitraum lt. Rechnung » lisible en sombre (RechnungAbgleich.jsx l.311) | m8/nuit-css-sombre-ln-rechnung-1121 @9c4c7bee03 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
@@ -214,6 +216,7 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 240 | [constat] Befunde aufgabeVerknuepfen attend koordinationRepository.todoSpeichern (non lu) (qn8p, 3a06) | — | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:27Z ; M3 ri22) ; têtes : m8/nuit-befund-eine-glocke-1121 @4385ec33b2 |
 | 241 | [constat] n°194 qm-freigabe : limite « un retrait double un envoi lent » à vérifier (remède 60 s posé pour fg et n°91 seulement) (xi7s C) | — | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:27Z ; M3 ri22) ; têtes : m8/nuit-qm-freigabe-sperre-1121 @c0b9c5d51b |
 | 242 | [constat] dates ISO hors n°211 : unterkunft/repository.js l.1326/1356/2234, statistik/repository.js l.479/555 (d7xz, 7meg) | — | EN PROD (0ce8b39cce ancêtre de 3208, vérifié M6 06:52Z) — FERMÉ par M3 jf7i 06:50Z |
+| 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | EN PROD dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163), ancêtre de 3208db2310, vérifié M6 07:29Z |
 | 261 | [mesure] css-desktop pas encore lu : vues d'impression, 3e niveau hors Wochenplan, QM/Statistiker/Fahrgemeinschaft (u34b) | — | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:27Z ; M3 ri22) ; têtes : m8/nuit-css-d-druck-tabellen-1121 @9106b0252e |
 | 266 | [lot] ks-anfrage-revision-glocke : « Deine Kraftstoff-Anfrage wird erneut geprüft » re-sonne à la 2e réouverture au même motif (seit), repository.js 1+/1−, sans clé | m8/nuit-ks-anfrage-revision-glocke-1121 @949bb213a3 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
 | 267 | [lot] ks-anfrage-glocke-weg : nuit 21.11 · Kraftstoff : la demande tranchée (annehmen / ablehnen) quitte la cloche « Neue Kraftstoff-Anfrage » du Manager — derrière le Schal | m8/nuit-ks-anfrage-glocke-weg-1121 @28cd6d2e07 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
@@ -237,7 +240,7 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 295 | [info] lot cles-g2-1121 : G2a voie B, 4 clés (n°116/124/125/132) — staging an 09:06:27Z ; R9 staging F3 sur HN5 ; carte CTRL 1037 9387880fb974 | — | EN PROD 09:45:44Z (1037 9387880fb974) ; +5 à 09:51Z |
 | 303 | [lot] banc n°34 lohnkosten (paramètre inutilisé retiré, eslint 0) | m8/nuit-n34-lohnkosten-banc-1121 @9b3cc6a9bc | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:27Z ; M3 ri22) |
 | 304 | [lot] R5 (ancien P1 n°29) : bancs qcm-los-b2 rejoués sur la prod — ABSORBÉ derrière les clés de prod (bancs seuls) | m8/nuit-r05-qcm-los-b2-1121 @9f74fc5a75 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
-| 306 | [lot] druck-hell : imprimer depuis le thème sombre pose le thème clair le temps de l'impression (sichtbarDruck.js) | m8/nuit-druck-hell-1121 @d14f8873ff | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:29Z) |
+| 306 | [lot] druck-hell : imprimer depuis le thème sombre pose le thème clair le temps de l'impression (sichtbarDruck.js) | m8/nuit-druck-hell-1121 @d14f8873ff | EN PROD (doublon de n°299 ; m8/nuit-druck-hell-1121 @d14f8873ff ancêtre de 3208db2310, vérifié M6 07:29Z) |
 | 307 | [lot] R11 (ancien n°28) : banc qcm-los-a1 rejoué sur la prod — K0304.11b et A4 ABSORBÉS, A7 tranché à l'inverse (banc seul) | m8/nuit-r11-qcm-los-a1-1121 @1fd7551e11 (R11 REFUSÉ) | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
 | 308 | [lot] n301 écran Tausch : 403 → texte « nicht verfügbar … Büro » (G2, clé AUS, M3 rh87) | lot n301 (F3) | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:27Z ; M3 ri22) ; têtes : m8/nuit-tausch-403-text-1121 @36069b731b |
 | 310 | [lot] css-d-206-nummer : numéro de tuile coupé (SAP-Nr., Share-ID à 1280) lisible par son title ; mise en page inchangée (OUI M3 xcf4) | m8/nuit-css-d-206-nummer-1121 @1df28241ea | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
@@ -311,6 +314,7 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 410 | [info] pile v8e2 (n°241, n°70, uk-03) | m6/pile-v8e2-1121 @adf5082f8f | EN PROD 18:20Z, CLOSE |
 | 411 | [info] branche du n°94 | m8/nuit-brett-version-signiert-1121 @645ae5452d | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
 | 412 | [info] branche du n°138 | m8/nuit-r08-anker-1121 @f83e91916d | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
+| 416 | [info] pile v8f4 (base 5d283b09e5 ; tête active 91fb41e1ff) | m6/pile-v8f4-1121 @5d283b09e5 | EN PROD (m6/pile-v8f4-1121 @5d283b09e5 ancêtre de 3208db2310, vérifié M6 07:29Z) |
 | 421 | [info] branche du n°188 C (recalage v8f4) | m8/nuit-fg-retraits-v8f4-1121 @b3c4adf754 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
 | 422 | [info] branche du n°229a (recalage v8f4) | m8/nuit-ersatzkette-course-v8f4-1121 @9ba5934053 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
 | 423 | [info] branche du n°199+200+278 (recalage v8f4) | m8/nuit-gehalten-woche-glocke-v8f4-1121 @7a34d4b340 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
@@ -344,11 +348,10 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 536 | [lot SMART-FIN 8/9, n°438] « in Germersheim » lu comme la Baustelle « Germersheim Bf » quand une seule Baustelle porte ce mot | m3/smart-fin-1121 @0fe64c72d7 (65a539f54f→cfcb26038c) | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:29Z) — reste : CODE EN PROD depuis v8h 563ba21285 (02:21:41Z), toujours en prod dans v8i ; clé josan:ort_teilname_1121 ÉTEINTE (ligne n°490) → invisible tant qu'elle n'est pas allumée (une à une, R9 + cmp + OUI carte M3) |
 | 537 | [lot SMART-FIN 9/9, n°438] quatre ordres de bureau ouvrent l'écran du geste (Nachtrag/Projekt anlegen, Aufgabe/Fahrzeug zuweisen, Fahrgemeinschaft) ; Josan n'écrit rien | m3/smart-fin-1121 @0fe64c72d7 (846b7d07c2→c6c4780bc7) | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:29Z) — reste : CODE EN PROD depuis v8h 563ba21285 (02:21:41Z), toujours en prod dans v8i ; clé josan:buero_auftraege_1121 ÉTEINTE (ligne n°487) → invisible tant qu'elle n'est pas allumée (une à une, R9 + cmp + OUI carte M3) |
 
-## Décidé · lot à faire (22)
+## Décidé · lot à faire (21)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 66 | storage miroir — MESURÉ @665fdf929d (2brv, 41/41) : 13 refus nommés sains ; 6 chutes silencieuses (fuelreq, sonstige_antraege, porte par entrée) ; pas de file fantôme sur un poste MA connecté | (ii) mesure des 3 portes fuelreq sur écran périmé → relève Fuhrpark ; (iii) carte large plus tard | (c) sonstige_antraege sous carte large (Projektierung 10:49Z) : 28/28 identiques ; 2 chutes muettes inchangées (entrée d'un autre, checkins ajout seul) ; candidat réel NON MESURÉ : tauschKollegeAntwort sur écran périmé → M6 TRANCHE : banc « sonstige-portes-mesure » (portes MA × 3 voies × écran périmé, carte large figée) écrit par F3 ; lot d'app seulement si tauschKollegeAntwort rougit |
 | 109 | doublon probable d une fiche Mitarbeiter (mesure homonymes : 1 nom, 2 fiches) | constat | DÉCIDÉ 5A : le propriétaire vérifie et corrige lui-même |
 | 110 | regard sur un profil Mitarbeiter à 390 px EN PROD (suite de n°33, demandé par CTRL) | — | DÉCIDÉ 12B : le propriétaire donne un compte de test (variables d environnement, nouvelle session), lecture seule |
 | 111 | questions de F3 : cibles tactiles 44 px (maison) ou 48 px (nuit) ? ; toute la Disposition lit state:projekte : voulu ? | — | DÉCIDÉ 1A 44 px ; 2A voulu, on laisse |
@@ -371,11 +374,10 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) TRI rendu ; 11 AUS voulus + gehalten_verlauf INERTE exceptés ; 25 PLANIFIÉES M3 ; 25 PLANIFIÉE M6/CTRL + 4 À TRANCHER (CTRL juge) ; clé 1 waechter : preuve (d) M8 CONFORME (CTRL qn2x, M3 w3bd) ; conséquence acceptée : rappels AU seulement si un profil qui écrit ouvre Abwesenheiten → conditions M3 (a) compte +24 h des Krank sans AU sans cloche (M6, contrôlé CTRL), (b) phrase au bilan du propriétaire ; reste : volet silence r9-buero staging, pg_proc, err24, cmp-paie, carte CTRL, OUI carte M3, GO CTRL ; après v8j + son +5 |
 | 972 | [DÉFAUT VIVANT EN PROD] ancien n°32 (G20) : l'Ergänzung d'un MA ne s'inscrit pas (côté MA) ; le banc de la prod le marque lui-même it.fails « OUVERT » (E2 M8 : 74/78) | fix/luecken-dokumente @92ba0aa9e5 | LOT NEUF (M3 iy2l/rjhw 07:22Z ; n°390 l'avait classé abandonné, M3 change) : M8 décrit en 3 lignes ce qu'est l'Ergänzung G20 et si elle touche les heures ; si temps/paie : clé AUS, R9, cmp-paie, OUI M3 ; sinon CTRL + M6 ; APRÈS n°81 |
 
-## Rendu · prochain train (4)
+## Rendu · prochain train (3)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 452 | [constat] OUBLI n°449-1 PAIE : homonym-lesen-2 + homonym-server-2 (lecture par maId des semaines conf/conf2 + migration 20261119200000) ; clé ma:homonym_kein_namensrueckfall AUS ; ordre propriétaire 20.11 06:47Z « allumer après cand5 » (DECISIONS:1485) jamais exécuté | m6/hf-homonym-lesen-2-1119 + m6/hf-homonym-server-2-1119 | RENDU M8 rl5z @ec87168167 ; OUI M3 o1k6 + s1zj (OUI de POSE d'avance si 3 conditions vertes) ; COND 1 VERTE 07:04Z (M6, prod lecture seule) : md5(prosrc) des 7 fonctions = corps du fichier inverse 7/7, a22 absente (n452-cond1-prosrc-0704Z.tsv) ; reste COND 2 staging migration + inverse jouée/rejouée md5 égaux et COND 3 cmp-paie v4 staging AUS IDENTIQUE — staging APRÈS le +5 de v8j (un staging à la fois) ; puis GO CTRL ; v8k ; bancs CTRL (q3ve 07:11Z) sur la fusion locale 1b24+ec87 VERTS : 157 fichiers, 2031 tests, 0 rouge ; verdict après suite v8k + 3 conditions M3 |
 | 526 | [banc] ckl-wer-kontrast-1280 stabilisé : rejoue une fois dans un contexte neuf si « point A.1.1 absent » (Vite froid sous charge) ; mesure ≥ 4,5:1 inchangée | m8/nuit-ckl-banc-stabil-1122 @ed7cf3c98a | NON CONFORME — M8 2k7g 06:57Z : preuve sur la build n'a rien mesuré (?dev=dispo n'existe qu'en dev ; 10 contextes arrêtés au choix du profil) ; M8 cherche un chemin dans la build (session de démo, jamais admin) ; pour v8k |
@@ -390,11 +392,10 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 458 | [info] branche du n°450 | m6/pile-v8j-1122 @e965b1bc21 | voir n°450 |
 | 460 | [info] branche du n°457 | m8/nuit-sakra-heute-1122 @62006825d6 | voir n°457 |
 
-## Train des bancs (2)
+## Train des bancs (1)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 220 | [lot] bancs PGlite TABLES des clés G1 (preuve par clé, voie A ; lot accel) : m8/nuit-pruefung-glocke-tabellen-pglite-1121, m8/nuit-wiederhergestellt-tabellen-pglite-1121, puis les 8 autres | m8/nuit-*-tabellen-pglite-1121 (7 branches) | 9/10 poussés : m8/nuit-pruefung-glocke-tabellen-pglite-1121 @5f8d187f64, m8/nuit-wiederhergestellt-tabellen-pglite-1121 @c2b65525d3, m8/nuit-unterlage-erledigt-tabellen-pglite-1121 @cf363502bd (G1a) ; m8/nuit-chat-ruecknahme-tabellen-pglite-1121 @7f138af87c, m8/nuit-dispofaden-gelesen-tabellen-pglite-1121 @611a0da58d, m8/nuit-ma-ziel-unterkunft-tabellen-pglite-1121 @c8bc2662d4 (G1b) ; m8/nuit-nachtrag-glocken-tabellen-pglite-1121 @8f89202da0, m8/nuit-rueckgabe-pruefung-tabellen-pglite-1121 @18db2ca57e (G1c) ; G1a et G1b complets → je rejoue, puis UPDATE carte ; + m8/nuit-stat-alarm-tabellen-pglite-1121 @f2a2ae66d7 (G1c) → 10/10 |
 | 309 | [lot] R4 (ancien n°33) : banc de la prod rétabli tel quel, porte déjà G1 sous lohn:nachweis_eigene_zeilen_1114, 6/6 → ABSORBÉ (banc seul) | m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac | train des bancs |
 
 ## À poser seul (10)
@@ -958,7 +959,7 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 518 | [clé n°459] team:tausch_403_text_1121 — Un 403 du Tausch donne une ligne calme au lieu du faux message de panne ; texte seul | (prod read_from) | ÉTEINTE en prod — À ALLUMER (tri M6) : valeur "an", procédure l.1390, cmp-paie IDENTIQUE, jugement CTRL, après v8j + son +5 |
 | 519 | [clé n°459] unterkunft:bett_glocke_ein_traeger_1121 — Une seule cloche de lit double au lieu de deux | (prod read_from) | ÉTEINTE en prod — À ALLUMER (tri M6) : valeur "an", procédure l.1390, cmp-paie IDENTIQUE, jugement CTRL, après v8j + son +5 |
 
-## Fermé · retiré · info (99)
+## Fermé · retiré · info (98)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -1044,7 +1045,6 @@ Mis à jour : 22/11 08:29 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 413 | [info] ancienne tête de pile v8f (périmée) | m6/pile-v8f-1121 @273cfd0248 | remplacée par m6/pile-v8f4-1121, ne jamais poser |
 | 414 | [info] ancienne tête de pile v8f (périmée) | m6/pile-v8f2-1121 @32f7553eb4 | remplacée par m6/pile-v8f4-1121, ne jamais poser |
 | 415 | [info] ancienne tête de pile v8f (périmée) | m6/pile-v8f3-1121 @0aee198fb3 | remplacée par m6/pile-v8f4-1121, ne jamais poser |
-| 416 | [info] pile v8f4 (base 5d283b09e5 ; tête active 91fb41e1ff) | m6/pile-v8f4-1121 @5d283b09e5 | en tests : suite complète |
 | 417 | [info] recalage REMPLACÉ (fondé sur v8f2, porte n°256) | m8/nuit-ersatzkette-course-v8f-1121 @6741312c62 | ne jamais poser — exception écrite, decide_par M3 (gtqo) |
 | 418 | [info] recalage REMPLACÉ (fondé sur v8f2, porte n°256) | m8/nuit-fg-retraits-v8f-1121 @bc49902a77 | ne jamais poser — exception écrite, decide_par M3 (gtqo) |
 | 419 | [info] recalage REMPLACÉ (fondé sur v8f2, porte n°256) | m8/nuit-gehalten-woche-glocke-v8f-1121 @0e02a32028 | ne jamais poser — exception écrite, decide_par M3 (gtqo) |
