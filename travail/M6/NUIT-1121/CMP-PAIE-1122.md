@@ -25,3 +25,6 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - s4-08-buero-auftraege (relevé 17:39:21Z) : VERDICT : IDENTIQUE
 - s6-01-sakra-p-plus-g (relevé 17:59:03Z) : VERDICT : IDENTIQUE
 - s6-02-kachel-nicht-gemessen (relevé 18:06:20Z) : VERDICT : IDENTIQUE
+- s6-03-cockpit-periode (relevé 18:11:45Z) : VERDICT : IDENTIQUE
+- T1 pile 1900 @444f0ee967 contre fd93c08627, monde STAGING (18:1xZ) : 14 lignes, md5 acb703a5678d avant = après : VERDICT : IDENTIQUE
+- T1 pile 1900 @444f0ee967 contre fd93c08627, monde PRODUCTION (lecture, 18:1xZ) : 39 lignes, md5 5000431551ac avant = après : VERDICT : IDENTIQUE
