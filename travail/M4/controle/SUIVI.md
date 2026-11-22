@@ -5109,3 +5109,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - s3-04 sakra:conf2_team_projektion_1122 = 1099 (conditions M3 : OUI carte avant, R9 staging en lecture) ;
   - s3-05 sakra:grund_neutral_1122 = 1100, seulement APRÈS le +5 de s3-04.
   antraege:ohne_maid_name_eindeutig_1122 (1019b) : sa carte viendra après le R9 de dépôt MA exigé par M3.
+- 16:21:54Z · Relève. statut-perime (fd93) = 0. Pile 17:00Z : +5 CONFORME (carte 1094 inchangée). **s3-01 kosten_abteilung (1095) et s3-02 pause_deklariert (1097) : +5 CONFORMES**, carte relue = cible clé par clé. n°1020 est EN PROD et ALLUMÉ ; les 2 clés pause, n°1012 et n°723, sont allumées. s3-03 à s3-05 : attendus.
+  - **Tâches CTRL (M6 zbuc, ordre du propriétaire, train 19:00Z)** : n°108 netz:app_config_wache (allumer ou fermer ?), n°265 (preuve du relais), revue de n°452 et de n°526. En cours.
