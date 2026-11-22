@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 05:24 (Berlin). 459 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 05:26 (Berlin). 459 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -265,7 +265,7 @@ Mis à jour : 22/11 05:24 (Berlin). 459 sujets. Page : https://claude.ai/artifac
 | 453 | [constat] OUBLI n°449-5 : hf-lenteur-2-7-b, lots de vitesse 2 à 7 (5 clés perf AUS) ; CONFORME retiré (rf9b) | m6/hf-lenteur-2-7-b-1119 | (lot bus n453) EXCEPTION M3 « inerte » (rn1l) ; aucun allumage sans recalage |
 | 457 | [lot] complément sakra_maid : maHeute/logic.js:87 binSakra = gleicherName et App.jsx:19917 istSakra(data,name) jugent au nom — sous AN, l'homonyme B voit encore « du bist Sakra », Präsenz, Profil · Sakra (preuve (d) M8 9ig6) ; à passer par sakraBinIch + maId sous ma:sakra_maid_1121 (AUS identique) | à coder par M8 | (lot bus n457) EN COURS M8 m8/nuit-sakra-heute-1122 ; OUI M3 s7km + M6 ; décision M6 04:21Z : v8j part sans lui (450+454), n°457 → v8k sauf rendu avant le lancement des suites ; allumage = décision du propriétaire |
 | 458 | [info] branche du n°450 | m6/pile-v8j-1122 @e965b1bc21 | voir n°450 |
-| 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) TRI en cours (agent M6, lecture seule : A_ALLUMER / A_ALLUMER_M3 / AUS_VOULU / A_TRANCHER, d'après fiches + DECISIONS) ; puis CTRL juge, OUI M3 pour les 7, staging + R9 puis prod une par une ou par lot validé, +5 ; exceptions écrites dans EXCEPTIONS.tsv ; liste travail/M8/NUIT-1121/controle/CLES-ETEINTES-v8i-0422Z.tsv |
+| 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) CONFIRMÉ CTRL (92 clés _1121 lues, 65 absentes) ; procédure : DECISIONS l.1363/1365/1390 (staging, un R9 à la fois, OUI M3 pour 7 paie/temps, CTRL avant prod, contrôle « ne casse aucun code ») ; 11 exceptions ÉCRITES 04:26Z dans EXCEPTIONS.tsv (sakra ×3, josan ×8) ; tri des 54 autres en cours (agent M6, lecture seule) |
 
 ## Rendu · prochain train (10)
 
