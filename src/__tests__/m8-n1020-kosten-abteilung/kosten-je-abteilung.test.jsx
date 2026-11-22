@@ -74,7 +74,7 @@ describe("n°1020 · AUS = la vue d'aujourd'hui, à l'octet", () => {
       const c = new QueryClient();
       const html = rendreUeberwachung(UeberwachungTab, { akteur, client: c });
       expect(empreinte(html)).toBe(EMPREINTE_HEUTE);
-      expect(html).not.toContain("ueberwachung-kosten-abteilung");
+      expect(html).not.toContain("kostenblick-abteilung");
       const schluessel = c.getQueryCache().getAll().map((q) => JSON.stringify(q.queryKey));
       expect(schluessel.filter((k) => /unterkunft|verwaltung|fuhrpark/.test(k))).toEqual([]);
     });
@@ -82,7 +82,7 @@ describe("n°1020 · AUS = la vue d'aujourd'hui, à l'octet", () => {
   it("AN : le bloc est dans la vue, juste après les Kraftstoff-Abweichungen", () => {
     schalter.an = true;
     const html = rendreUeberwachung(UeberwachungTab, { akteur: "chefin", erreichbar: ALLE });
-    const i = html.indexOf('data-anker="kraftstoff-abweichungen"'), j = html.indexOf('data-anker="ueberwachung-kosten-abteilung"');
+    const i = html.indexOf('data-anker="kraftstoff-abweichungen"'), j = html.indexOf('data-anker="kostenblick-abteilung"');
     expect(i).toBeGreaterThan(-1);
     expect(j).toBeGreaterThan(i);
     expect(j).toBeLessThan(html.indexOf("ÜBERWACHUNG — ALLE ABTEILUNGEN"));
@@ -179,7 +179,7 @@ describe("n°1020 · droits de lecture : non lisible → « nicht gemessen »", 
   });
   it("clic sur une Abteilung → son écran existant", () => {
     const html = rendreBlock({ art: "woche", heute: "2026-12-02" });
-    for (const r of ["kraftstoff", "unterkunft", "schulung", "fuhrpark"]) expect(html).toContain(`ueberwachung-kosten-abteilung.oeffnen.${r}`);
+    for (const r of ["kraftstoff", "unterkunft", "schulung", "fuhrpark"]) expect(html).toContain(`kostenblick-abteilung.oeffnen.${r}`);
     expect(K.KOSTEN_ABTEILUNGEN.map((a) => a.view)).toEqual(["fuel", "unterkunft", "kosten", "fzkosten"]);
   });
 });

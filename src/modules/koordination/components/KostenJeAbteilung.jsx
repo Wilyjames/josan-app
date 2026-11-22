@@ -49,7 +49,7 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
   const t = kostenJeAbteilung({ periode, lesbar, quellen });
 
   return (
-    <section className="sec" data-anker="ueberwachung-kosten-abteilung" data-periode={art} data-von={periode ? periode.von : ""} data-bis={periode ? periode.bis : ""}>
+    <section className="sec" data-anker="kostenblick-abteilung" data-periode={art} data-von={periode ? periode.von : ""} data-bis={periode ? periode.bis : ""}>
       <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
         <span className="sec-t">{tt("KOSTEN JE ABTEILUNG")}</span></div>
       <div className="sec-b">
@@ -57,13 +57,13 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
           <div className="seg" role="group" aria-label={tt("Zeitraum")}>
             {KOSTEN_PERIODEN.map((p) => (
               <button key={p} type="button" className={art === p ? "on" : ""} aria-pressed={art === p}
-                data-anker={`ueberwachung-kosten-abteilung.${p}`} onClick={() => setArt(p)}>{tt(KOSTEN_PERIODE_WORT[p])}</button>
+                data-anker={`kostenblick-abteilung.${p}`} onClick={() => setArt(p)}>{tt(KOSTEN_PERIODE_WORT[p])}</button>
             ))}
           </div>
-          <button type="button" className="btn-ghost sm" aria-label={tt("zurück")} data-anker="ueberwachung-kosten-abteilung.zurueck"
+          <button type="button" className="btn-ghost sm" aria-label={tt("zurück")} data-anker="kostenblick-abteilung.zurueck"
             onClick={() => setAnker(kostenPeriodeSchritt(art, anker, -1))}>‹</button>
-          <b data-anker="ueberwachung-kosten-abteilung.zeitraum">{periode ? periode.label : "—"}</b>
-          <button type="button" className="btn-ghost sm" aria-label={tt("weiter")} data-anker="ueberwachung-kosten-abteilung.weiter"
+          <b data-anker="kostenblick-abteilung.zeitraum">{periode ? periode.label : "—"}</b>
+          <button type="button" className="btn-ghost sm" aria-label={tt("weiter")} data-anker="kostenblick-abteilung.weiter"
             onClick={() => setAnker(kostenPeriodeSchritt(art, anker, 1))}>›</button>
         </div>
         <table className="tbl" style={{ marginTop: 8 }}>
@@ -72,7 +72,7 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
             {t.zeilen.map((z) => (
               <tr key={z.rolle} data-rolle={z.rolle} data-gemessen={z.gemessen ? "ja" : "nein"} title={tt("Quelle")+ ": " + z.quelle}>
                 <td>{z.gemessen && typeof goto === "function"
-                  ? <button type="button" className="btn-ghost sm" data-anker={`ueberwachung-kosten-abteilung.oeffnen.${z.rolle}`}
+                  ? <button type="button" className="btn-ghost sm" data-anker={`kostenblick-abteilung.oeffnen.${z.rolle}`}
                     onClick={() => goto(z.view)}>{z.ic} {tt(z.titel)} ›</button>
                   : <span>{z.ic} {tt(z.titel)}</span>}</td>
                 <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? euro(z.betrag) : <span className="hint">{tt(NICHT_GEMESSEN)}</span>}</td>

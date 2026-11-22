@@ -22,7 +22,7 @@ describe("n°1020 · bloc « Kosten je Abteilung » dans le profil Überwachung"
   it("AN : le bloc est rendu, avec le sélecteur Tag / KW / Monat", () => {
     schalter.an = true;
     const html = rendre();
-    expect(html).toContain('data-anker="ueberwachung-kosten-abteilung"');
+    expect(html).toContain('data-anker="kostenblick-abteilung"');
     expect(html).toContain("KOSTEN JE ABTEILUNG");
     expect(html).toMatch(/>Tag</);
     expect(html).toMatch(/>KW</);
