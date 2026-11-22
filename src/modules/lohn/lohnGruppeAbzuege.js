@@ -5,7 +5,8 @@
 //  Sous AN, et SEULEMENT pour un nom porté par plusieurs fiches (`fichenMitNamen` sur les Stammdaten COMPLÈTES
 //  passées à `abzuegeJeMitarbeiter({ sd })`) : chaque retenue (Vorschuss, Kraftstoff, Fuhrpark) est rangée sous
 //  une clé propre à SA fiche (« nom #maId ») que `nachId` relie à la ligne de ce maId ; sans maId, elle ne va à
-//  aucune ligne : `res.abzuegeOffen`, signalée, jamais devinée.
+//  aucune ligne : `res.abzuegeOffen`, signalée, jamais devinée. M3.w12e : la fiche n'a AUCUNE ligne ce mois → pas de
+//  ligne neuve « nom #id » (maId null) ; la retenue va dans `res.abzuegeOffen` (maId, grund « keine Lohnzeile im Monat »).
 //  AUS, `sd` absent, aucun nom partagé : `null`, `mitAbzuegen` garde le chemin d'aujourd'hui, octet pour octet.
 // ============================================================
 import { lohnGruppeMaIdAn, fichenMitNamen } from "./lohnGruppeMaId.js";
@@ -21,10 +22,12 @@ export function abzuegeJeFiche(res, jeMa, weiter) {
   const geteilt = (n) => { const k = namensSchluessel(n); if (!memo.has(k)) memo.set(k, fichenMitNamen(sd, n).length > 1); return memo.get(k); };
   if (!einzeln.some((x) => x.geliefert && geteilt(x.n))) return null;
   const map = new Map(), positionen = new Map(), nachId = new Map(), offen = [];
+  const mitZeile = new Set(((res && res.rows) || []).map((A) => String((A && A.maId) == null ? "" : A.maId).trim()).filter(Boolean));   // M3.w12e : les fiches qui ont une ligne ce mois
   for (const x of einzeln) {
     let n = x.n;
     if (x.geliefert && geteilt(n)) {
       if (!x.id) { offen.push({ name: n, maId: null, betrag: rund2(x.b), bezeichnung: x.bezeichnung }); continue; }
+      if (!mitZeile.has(x.id)) { offen.push({ name: n, maId: x.id, betrag: rund2(x.b), bezeichnung: x.bezeichnung, grund: "keine Lohnzeile im Monat" }); continue; }   // M3.w12e : jamais de ligne « nom #id », rien n'est retenu
       n = `${n} #${x.id}`;
     }
     map.set(n, rund2((map.get(n) || 0) + x.b));
