@@ -131,3 +131,4 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - 04:27Z cmp CTRL staging v8j a4888a94 : 140/140 IDENTIQUES (index-Byi5Z_3_.js 0264323f3854 ; BgozErTj v8i gardé, dc49d3978f89). Verdict de pose : attend la suite + P75 vert sur la tête.
 - 04:37Z PILE v8j RECONSTRUITE : + n°457 (m8/nuit-sakra-heute-1122 @62006825d6, OUI M3 aj7m) → m6/pile-v8j-1122 @77c114dcad (arbre bfbffb8650) ; patch-id efb11f35708b = lot ; bornes OK ; 256/202/P54b non ancêtres. Suites sur e965 ANNULÉES, reprises sur 77c1 (décision M6 : évite un cycle v8k). Staging à refaire sur 77c1.
 - 04:40Z e1 CTRL CONFORME pile v8j @77c114dcad ; STAGING 77c1 : Version ID: d2e44058 ; index-qZqezpwh.js (77c114dcad) à 2026-11-22T04:40:15.248Z..
+- 04:41Z cmp CTRL staging v8j 77c1 d2e44058 : 140/140 IDENTIQUES (index-qZqezpwh.js 38a63f2a0c10). Verdict de pose : attend la suite complète sur 77c1 + P75 vert sur la tête.
