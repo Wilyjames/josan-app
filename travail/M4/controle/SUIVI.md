@@ -5309,3 +5309,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - cmp prod CTRL **140/140 sur les 2 domaines** (relevé 23:01–23:03Z). Carte t4q-plus5 = t3b (1119) clé à clé, 0 diff. Annonce au bus (x8ww, 22:53:40Z) faite AVANT la pose de 22:56Z.
 - **statut-perime(0e477da046) = 1 → BLOCAGE** : la ligne n°1048 de travail/M6/NUIT-1121/FILE.md porte le statut « LEVÉ », qui n'est pas final, alors que ses shas -propre (w10-propre, w11-propre) sont maintenant ancêtres de la prod. M6 doit passer n°1048 à un statut final (EN PROD / CLOS) AVANT tout autre geste, T5 compris. Je refais le statut-perime ensuite.
 - PROD = T4q 0e477da046. Rollback = redeploy 8f8b6fd7d6.
+- 23:07:00Z — **statut-perime(0e477da046) = 0** : M6 a passé n°1048 à EN PROD / CLOS (23:06Z). **BLOCAGE levé.** T5 peut avancer : e1 dès que M8 donne la tête, staging annoncé avant.
