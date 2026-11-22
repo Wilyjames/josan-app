@@ -380,3 +380,5 @@ n°1019b Anträge sans maId, repli nom unique (M3.smart, en code)	m3/hf-antrag-o
 14:12Z	1019b	m3/hf-antrag-ohne-maid-lesen-1122	bc0da7b783	CODE NON CONFORME F3 (unicité table vs identité JSON, fuite homonyme reproduite) ; pile 17:00Z non figeable ; revert de la fusion si pas de tête relue à 16:15Z
 14:17Z	pile-1500	m8/pile-1500-1122	bc4cd2320d	FIGÉE (remplace 91b4b87734) : + 1019 @75182b2276, bancs seuls, 9/9 ; attend M6
 14:17Z	pile-1700	m8/pile-1700-1122	a8d63f1fbd	candidate : 1500 bc4cd2320d + paie + LNW + 1019b (NON CONFORME, revert à 16:15Z sans tête)
+14:34Z	1019b	m3/hf-antrag-ohne-maid-lesen-1122	cb8174d641	CODE CONFORME F3 (unicité JSON+table, fail-closed) ; bancs 10/10 (88) sur pile
+14:34Z	pile-1700	m8/pile-1700-1122	ff947b156d	poussée : 1500 bc4cd2320d + paie + LNW + 1019b cb8174d641 ; attend confirmation M3 code paie/LNW pour figer
