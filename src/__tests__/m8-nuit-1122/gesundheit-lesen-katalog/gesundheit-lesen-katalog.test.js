@@ -8,8 +8,10 @@
 //  pas : standardRollen() rend null, rechteVorschau() (catalogue du code)
 //  l'oublie, et sans catalogue serveur l'écran des droits ne le montre pas.
 //  AN : l'entrée entre au catalogue du code, texte et standard = le serveur.
-//  Aucun droit effectif ne change, ni AUS ni AN : liestGesundheit garde son
-//  repli strict (Administrator, GF, Verwaltung) tant que la table n'est pas lue.
+//  AUS : rien ne change (catalogue et liestGesundheit d'hier). AN : table lue,
+//  aucun droit ne change ; table PAS lue (démarrage, lecture en échec), le
+//  repli suit le standard du serveur (+ Teamleiter, Einsatzleiter) au lieu de
+//  GESUNDHEIT_REPLI — c'est pourquoi l'entrée est sous clé (B4, B6).
 //  Monde : la baseline des droits de prod (fichier du dépôt), aucune base réelle.
 // ============================================================
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
@@ -86,15 +88,12 @@ describe("n°998 · AN = le catalogue du code porte personal.gesundheit_lesen, a
     AN(); gelesen();
     for (const d of ALLE) expect(rechteVorschau(d).includes(R)).toBe(HALTER.includes(d));
   });
-  it("B4 · aucun droit effectif ne change : liestGesundheit AN = AUS, avant la table, après, et table sans le TL", () => {
-    const faelle = [() => vorLesung(), () => gelesen(), () => gelesen(ZEILEN.filter((z) => !(z.permission === R && z.rolle === "teamleiter")))];
+  it("B4 · table lue : liestGesundheit AN = AUS pour chaque profil (baseline prod, et table sans le TL)", () => {
+    const faelle = [() => gelesen(), () => gelesen(ZEILEN.filter((z) => !(z.permission === R && z.rolle === "teamleiter")))];
     for (const f of faelle) {
       AUS(); f(); const aus = sichtAlle();
       AN(); f(); expect(sichtAlle()).toEqual(aus);
     }
-    AN(); vorLesung();
-    expect(liestGesundheit("teamleiter")).toBe(false);
-    expect(liestGesundheit("einsatzleiter")).toBe(false);
   });
   it("B5 · table lue : hatRecht(personal.gesundheit_lesen) AN = AUS pour chaque profil", () => {
     gelesen();
@@ -102,8 +101,14 @@ describe("n°998 · AN = le catalogue du code porte personal.gesundheit_lesen, a
     AN();
     expect(ALLE.map((d) => hatRecht(R, d))).toEqual(aus);
   });
-  it("B6 · avant la table, seul l'AFFICHAGE du standard suit le serveur (rollenMitRecht = porteurs de la prod)", () => {
+  it("B6 · table PAS lue : le repli passe de GESUNDHEIT_REPLI (AUS) au standard du serveur (AN) — le seul effet, d'où la clé", () => {
+    vorLesung();
+    const aus = sichtAlle();
     AN();
+    const an = sichtAlle();
+    expect(Object.keys(aus).filter((d) => aus[d]).sort()).toEqual([...GESUNDHEIT_REPLI].sort());
+    expect(Object.keys(an).filter((d) => an[d]).sort()).toEqual(HALTER);
+    expect(Object.keys(an).filter((d) => an[d] !== aus[d]).sort()).toEqual(["einsatzleiter", "teamleiter"]);
     expect([...rollenMitRecht(R)].sort()).toEqual(HALTER);
   });
   it("B7 · écran : katalogZusammen avec la ligne du serveur = une seule ligne, celle du serveur", () => {
