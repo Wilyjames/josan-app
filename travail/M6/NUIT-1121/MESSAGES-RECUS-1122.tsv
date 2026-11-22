@@ -187,3 +187,6 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 11:37	M3	ngn6 : B clé 2, n°1011 exigée	n°1010/1011	1011
 11:42	M3	7q7x : CLOSE B	n°1010	1010
 11:42	CTRL	0f00 : k11 CONFORME	n°987	987
+11:47	M8	9gwo : B +5 CONFORME	n°1010	1010
+11:47	CTRL	c0j4 : B CLOSE, 1011 lance, au_fehlt GO	n°461	461
+11:47	M3	hwi4 : 1011 relu	n°1011	1011
