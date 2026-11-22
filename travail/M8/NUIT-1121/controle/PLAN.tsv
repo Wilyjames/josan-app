@@ -303,3 +303,4 @@ POINT 01:04Z ; LAUF-4 v8h 563ba21285 docs seuls ; n°17 OUI carte 1050 (conditio
 POINT 01:17Z ; n°17 allumée carte 1050 (M6/M3) ; prod 71d1 : 7 hors prod, 0 OUBLIÉE	m6/pile-v8h-1122
 POINT 01:28Z ; v8h en attente	m6/pile-v8h-1122
 EXCEPTIONS 5 lots remplacés inscrites (0450/xbzi) ; prod 71d1 : 2 hors prod, 0 OUBLIÉE ; lecture bus par non-accusés	m6/pile-v8h-1122
+POINT 01:55Z ; 0 non-accusé ; v8h en attente	m6/pile-v8h-1122
