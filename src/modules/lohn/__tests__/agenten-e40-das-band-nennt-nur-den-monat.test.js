@@ -194,7 +194,7 @@ describe("DÉCISION 40 ③ · la carte elle-même filtre, pas seulement l'affich
 
   it("les trois lecteurs lisent toujours CETTE carte, sous l'identité", () => {
     expect(ECRAN, "le pré-contrôle du clic et le jeton de ligne")
-      .toContain("const s = lohnSperren.get(maIdVon(name));");
+      .toContain("const s = lohnSperren.get(maIdVon(name, A));");   // M3.w9 : + la ligne A (lohn:gruppe_maid_1122)
     expect(ECRAN, "le bandeau").toContain("{[...lohnSperren.values()].map(({ name, gruende }) =>");
   });
 });

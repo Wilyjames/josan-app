@@ -162,3 +162,25 @@ export function lohnZeileSchluessel(sd, A) {
   if (id) return lohnFicheSchluessel(sd, { id, name: A.name });
   return fichenMitNamen(sd, A && A.name).length > 1 ? "?" + k : k;
 }
+
+/** M3.w9 · LohnBereich (Freigabe, Sperre, exports) : l'id de Freigabe d'une ligne. AUS, ou sans ligne `A` :
+ *  `lohnFreigabeId(sd, name)` d'aujourd'hui (logic.js), recopiée ici pour ne pas boucler les imports.
+ *  AN : la fiche de la LIGNE (`lohnStammZeile` : son maId) ; la ligne sans fiche (nom partagé, sans maId) rend
+ *  « ?nom » — aucune Freigabe n'existe sous cette clé, jamais celle de l'homonyme devinée. */
+export function lohnZeileFreigabeId(sd, name, A = null) {
+  const heute = () => { const ma = (lohnStamm(sd || {}, name) || {}).ma; return (ma && (ma.id || ma.maId)) || namensSchluessel(name); };
+  if (!A || !lohnGruppeMaIdAn()) return heute();
+  const st = lohnStammZeile(sd, A);
+  if (st && st.ma) return st.ma.id || st.ma.maId || heute();
+  return "?" + namensSchluessel(name);
+}
+
+/** M3.w9 · LohnBereich : la clé React et la clé de dépliage d'une ligne. AUS → `A.name`, aujourd'hui. AN → `A.name`
+ *  tant que la ligne est celle que le nom trouve, sinon sa clé de ligne (« #id » / « ?nom ») : deux homonymes,
+ *  deux clés. */
+export function lohnZeileAnzeigeKey(sd, A) {
+  const name = A && A.name;
+  if (!sd || !lohnGruppeMaIdAn()) return name;
+  const k = lohnZeileSchluessel(sd, A);
+  return k === namensSchluessel(name) ? name : k;
+}

@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js"; import LohnEinstellungen from "../einstellungen/LohnEinstellungen.jsx"; import { lohnEinstellungenAn } from "../einstellungen/repository.js";   // LOHN-EINSTELLUNGEN T1 (14.11.2026) : Reiter nur unter read_from["lohn:einstellungen"] = "ein"
-import { mitarbeiterVerlaufDokument } from "../export.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js"; import { lohnZeileSchluessel } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -753,12 +753,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // pas une Freigabe. La règle vit au module (`lohnMaId`) depuis que le
   // Verlauf du Mitarbeiter pose la même question (décision 27) — une seule
   // autorité pour une identité qui décide de l'argent.
-  const maIdVon = (name) => lohnMaId(sd, name);
+  const maIdVon = (name, A = null) => lohnZeileFreigabeId(sd, name, A);   // lohn:gruppe_maid_1122 : AUS ou sans ligne = lohnMaId(sd, name) ; AN = la fiche de la ligne A
   /** Les motifs du verrou documentaire pour CET homme — une seule autorité de
    *  lecture pour les trois lecteurs (le pré-contrôle du clic, le bandeau du
    *  haut, le jeton 🔒 de la ligne), et la MÊME identité que la Freigabe. */
-  const sperrGruende = (name) => {
-    const s = lohnSperren.get(maIdVon(name));
+  const sperrGruende = (name, A = null) => {
+    const s = lohnSperren.get(maIdVon(name, A));
     return s && s.gruende && s.gruende.length ? s.gruende : null;
   };
   // ============================================================
@@ -783,13 +783,13 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Nachweis (`NachweisTab`) : le nom de session passe devant, et le nom du
   // service reste le dernier recours quand aucune personne n'est nommée.
   const freigabeAkteur = () => akteurPerson(verlaufAkteur()) || tt("Lohnbuchhaltung");
-  const [freigabeWartet, setFreigabeWartet] = useState({}); const freigeben = async (name, auszahlung = null) => {
+  const [freigabeWartet, setFreigabeWartet] = useState({}); const freigeben = async (name, auszahlung = null, A = null) => {
     // 05.09.2026 · S24 — LE CADENAS PARLE AVANT LA QUESTION. La porte refuse
     // de toute façon (`lohnRepository.dokumentSperre`, seule autorité) ; on ne
     // pose pas une question dont la réponse « oui » ne peut que se cogner.
     // C'est l'écran qui s'épargne un pas, pas une seconde garde : le message
     // affiché EST celui de la porte, mot pour mot.
-    const gesperrt = sperrGruende(name);
+    const gesperrt = sperrGruende(name, A);
     if (gesperrt) {
       toast && toast(lohnDokumentSperrText(name, gesperrt), "err");
       return;
@@ -809,19 +809,19 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       // déjà (`res`, celui-là même que `lohnBlockerVon` lit pour la clôture),
       // la porte ne les recalcule pas. `res` et non `resA` : les Abzüge
       // n'entrent pas dans la question « cette ligne dit-elle un euro vrai ».
-      if (istOhneNetz()) { setFreigabeWartet((w) => ({ ...w, [name]: true })); toast && toast(tt(FREIGABE_OHNE_NETZ_TEXT), "warn"); } await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,   // P058-5 : hors ligne, le geste est DIT avant l'attente, et la ligne montre « ⏳ wird gesendet »
+      if (istOhneNetz()) { setFreigabeWartet((w) => ({ ...w, [name]: true })); toast && toast(tt(FREIGABE_OHNE_NETZ_TEXT), "warn"); } await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name, A), name,   // P058-5 : hors ligne, le geste est DIT avant l'attente, et la ligne montre « ⏳ wird gesendet »
         akteur: freigabeAkteur(), drole, schreibRechte, stammdaten: sd, lohnRes: res });
       setFreigabeWartet((w) => (w[name] ? { ...w, [name]: false } : w)); toast && toast(tt("Lohn freigegeben"));
     } catch (e) { setFreigabeWartet((w) => (w[name] ? { ...w, [name]: false } : w)); freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
   };
-  const freigabeZurueck = async (name) => {
+  const freigabeZurueck = async (name, A = null) => {
     const a = await frage({ titel: tt("Lohn-Freigabe zurücknehmen"), text: name,
       details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Zurücknehmen") });
     if (!a || !a.ok) return;
     try {
-      await lohnRepository.freigabeZuruecknehmen({ monat: mk, mitarbeiterId: maIdVon(name),
+      await lohnRepository.freigabeZuruecknehmen({ monat: mk, mitarbeiterId: maIdVon(name, A),
         grund: (a.text || "").trim(), akteur: freigabeAkteur(), drole, schreibRechte });
       toast && toast(tt("Lohn-Freigabe zurückgenommen"));
     } catch (e) { freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
@@ -837,7 +837,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  l'Excel la posent depuis 16 h (décision 27), et chacun refait sa ligne
   //  « Summe » sur les seules lignes qu'il emporte.
   // ============================================================
-  const istFreiFuerExport = (name, A = null) => istFreigegeben(freigaben, mk, maIdVon(name), A);   // L-M8 : une Freigabe périmée (Brutto changé) ne sort pas « freigegeben »
+  const istFreiFuerExport = (name, A = null) => istFreigegeben(freigaben, mk, maIdVon(name, A), A);   // L-M8 : une Freigabe périmée (Brutto changé) ne sort pas « freigegeben »
 
   // ============================================================
   //  16.10.2026 · BUGS-947 (S165-6) — LES TROIS PORTES CSV PORTENT LE MÊME
@@ -1202,7 +1202,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}: {tt("Abschluss-Stand")} {euro(abwZu.damals)} → {tt("aktuell")} {euro(abwZu.jetzt)} ({abwZu.differenz > 0 ? "+" : ""}{euro(abwZu.differenz)}). {tt("Maßgeblich bleibt der Abschluss; Änderungen nur per Nachtrag. Bitte erklären oder Monat neu abschließen.")}
           </div>}
           {!res.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze in diesem Monat.")}</div>}{!!res.rows.length && <SammelFreigabeKnopf monat={mk} zeilen={gezeigteZeilen} sd={sd} lohnRes={res} freigaben={freigaben} darf={darfFreigeben} drole={drole} schreibRechte={schreibRechte} maIdVon={maIdVon} toast={toast}
-            gesperrt={(A) => !!sperrGruende(A.name) || offeneKlaerungen.length > 0 || +A.ohneSatz > 0} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} />}{!!res.rows.length && <SammelRuecknahmeKnopf monat={mk} zeilen={gezeigteZeilen} freigaben={freigaben} darf={darfFreigeben} drole={drole} schreibRechte={schreibRechte} maIdVon={maIdVon} toast={toast} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} />}{/* AUD-D16-G5-009 (04.11.2026) : le compte dit les prüfbaren — une Klärung ouverte du mois bloque tout le mois (sammelfreigabe.js#klaerungFuer) */}
+            gesperrt={(A) => !!sperrGruende(A.name, A) || offeneKlaerungen.length > 0 || +A.ohneSatz > 0} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} />}{!!res.rows.length && <SammelRuecknahmeKnopf monat={mk} zeilen={gezeigteZeilen} freigaben={freigaben} darf={darfFreigeben} drole={drole} schreibRechte={schreibRechte} maIdVon={maIdVon} toast={toast} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} />}{/* AUD-D16-G5-009 (04.11.2026) : le compte dit les prüfbaren — une Klärung ouverte du mois bloque tout le mois (sammelfreigabe.js#klaerungFuer) */}
           {!!res.rows.length && (
             /* 05.09.2026 — PREMIUM §9.2 : sous 620 px le mois devient des CARTES
                nommées (`tbl-karten` + `data-lbl` sur chaque cellule). Rien n'est
@@ -1223,15 +1223,15 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 </tr></thead>
                 <tbody>
                   {gezeigteZeilen.map((A) => (
-                    <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(lohnZeileSchluessel(sd, A))}
+                    <FragmentRow key={lohnZeileAnzeigeKey(sd, A)} A={A} offen={!!open[lohnZeileAnzeigeKey(sd, A)]} kats={katsJeMa.get(lohnZeileSchluessel(sd, A))}
                       sd={sd} konstatOffen={konstatJeName[namensSchluessel(A.name)] || 0} onKonstat={onZiel ? () => onZiel({ view: "durchfuehrung" }) : null}
                       austritt={austrittsDatum(sd, A.name)}
-                      frei={istFreigegeben(freigaben, mk, maIdVon(A.name), A)}
-                      dokSperre={sperrGruende(A.name)}
+                      frei={istFreigegeben(freigaben, mk, maIdVon(A.name, A), A)}
+                      dokSperre={sperrGruende(A.name, A)}
                       darfFreigeben={darfFreigeben}
-                      onFreigeben={() => freigeben(A.name, A.auszahlung)} wartet={!!freigabeWartet[A.name]}
-                      onFreigabeZurueck={() => freigabeZurueck(A.name)} vorab={freigabeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen"), faelle: klaerQ.data || [], name: A.name, ohneSatz: A.ohneSatz })} vorabZurueck={ruecknahmeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen") })}
-                      onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
+                      onFreigeben={() => freigeben(A.name, A.auszahlung, A)} wartet={!!freigabeWartet[A.name]}
+                      onFreigabeZurueck={() => freigabeZurueck(A.name, A)} vorab={freigabeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen"), faelle: klaerQ.data || [], name: A.name, ohneSatz: A.ohneSatz })} vorabZurueck={ruecknahmeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen") })}
+                      onToggle={() => setOpen({ ...open, [lohnZeileAnzeigeKey(sd, A)]: !open[lohnZeileAnzeigeKey(sd, A)] })} />
                   ))}
                   {/* ============================================================
                       16.10.2026 · BUGS-947 (S162-8, S166-1 et S163-2) — LE PIED
