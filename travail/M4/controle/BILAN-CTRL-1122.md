@@ -16,14 +16,15 @@ Dans l'ordre. Pour chaque pose : mon e1, mes bancs, ma référence de build, pui
 | Pile 17:00Z | fd93c08627 | n°1020 Kosten je Abteilung (hotfix, ordre du propriétaire), n°1012 et n°723 pause déclarée, 1019b | 140/140 (16:04Z) |
 | T1 19:00Z | 444f0ee967 | 1021/1021b, kontrollen (n°1023), n°20, n°390, n°998 (clé éteinte), n°451 paie, n°453, n°1022, n°251/145, n°526 | 140/140 (18:23Z, après la pose) |
 | T2a 20:30Z | b325e7ead2 | n°1028 (migration 20261122190000, Sakra ist ; clé pas encore allumée), n°1029, n°1001 ; sans n°452 (la tête bc08408faf a été rejetée : migration 060000 antérieure à 080000–190000) | 140/140 (20:31Z) |
-| T2b 21:15Z | 9a4f63310a (e1 CONFORME 20:43Z) | n°452 redaté 20261122200000 (inverse vérifié : C = A à l'octet), n°1038, statistik perioden_berlin, gf steuerung_unten (AUS), n°213 banc | à compléter |
-| T3 22:00Z | — | à compléter | — |
+| T2b (posée 20:51Z) | 9a4f63310a | n°452 redaté 20261122200000 (inverse vérifié : C = A à l'octet), n°1038, statistik perioden_berlin, gf steuerung_unten (AUS), n°213 banc | 140/140 (21:00Z) |
+| T3b (posée 21:28Z) | 8f8b6fd7d6 | w7 Urlaub mémoire op, w8 + w9 lohn:gruppe_maid (portes, AUS), n°607 gate-sweep (outil) ; remplace T3 252ba91cef, contrôlée CONFORME mais jamais posée | 140/140 (21:36Z) |
+| T4 (22:45Z prévue) | — | w10, w12, bancs f2-datev et g3-10, plus w11c, w12b, w10c, w13b s'ils sont relus et verts | à compléter |
 
 ## 2. Ce qui est allumé aujourd'hui
 
 Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les cartes et leurs relevés sont dans travail/M4/controle/.
 
-- **Carte de prod** : 1050 clés à 06:49Z, **1118 clés** à 19:4xZ (s7-04b toggleab_garde), sans aucune clé josan:* hors des clés Josan voulues.
+- **Carte de prod** : 1050 clés à 06:49Z, 1118 clés à 19:4xZ (s7-04b toggleab_garde), **1119 clés à 21:02:49Z** (s8-01 sakra:ist_projektion_1122, qui ferme la fuite ist), sans aucune clé josan:* hors des clés Josan voulues.
 - **Retours ordonnés par le propriétaire** (interrupteurs AUS, vérifiés sur carte) : gf:profil_v2 éteinte à 18:56:35Z ; gf:abteilung_steuerung_1119 éteinte à 19:06:17Z.
 - **Les allumages** :
   - sakra ×3 ;
@@ -61,12 +62,15 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 
 0. **n°1040 : kraftstoff:rueckzahlung_ausnahme = ein en prod**, allumée par un script le 16.11, contre le NON paie du 15.11. L'extinction a été refusée par le garde-fou de permission, et M6 l'a portée au propriétaire. Vote M3 : AUS ; selon M3, pas de risque aujourd'hui. **Décision du propriétaire attendue** (avec n°1035, la leiste STEUERUNG en bas).
 
-1. **Fuite vers le Sakra (protection des données)** : les détails des Schichten des collègues, dont le motif « krank ». **FERMÉE en prod à 17:5xZ** par P + G. **La fuite ist (entrée de temps des collègues : von, bis, pause, geprueft.wer) reste OUVERTE** ; c'est n°1028, prévu en T2.
+1. **Fuite vers le Sakra (protection des données)** : les détails des Schichten des collègues, dont le motif « krank ». **FERMÉE en prod à 17:5xZ** par P + G. **La fuite ist (entrée de temps des collègues : von, bis, pause, geprueft.wer) est FERMÉE à 21:02:49Z** : n°1028, migration 190000 (T2a) + clé s8-01. Toute la fuite Sakra est donc fermée.
 2. **n°1019, des Anträge MA sans maId** : le MA ne voyait pas son propre Antrag sous antraege_eigen_strikt = ein. 1019b est en prod et allumée ; au +5, 13/13 Anträge visibles.
 3. **409 smart_konto_schreiben** : un refus CAS quand deux appareils écrivent la mémoire de compte Smart. Aucune perte. Il ne vient d'aucun lot du jour, et le même motif existait la veille.
 4. **Homonymes dans la paie** (n°451) : un défaut préexistant, que M3 juge théorique. À traiter avec n°452.
 5. **Requêtes lentes** au journal des plans de Supabase (lignes « duration: … plan: ») : à mesurer, en lien avec n°453 perf.
 6. **n°1011, les Schichten disparues** : 0 Übertragen écrasant sur 14 jours. 34 Bestätigungen portent aujourd'hui une autre personne : 29 sont des échanges propres, 5 sont au bilan sans correction.
+
+7. **Deux bancs rouges en prod** (lot-c-app-1111) : f2-datev (depuis n°1029, T2a ; bouchon lohnKartePrueflinge manquant) et g3-10 (bouchon kontingentWocheSperre). Ce sont des bancs en retard ; l'écran n'est pas touché. Les correctifs sont des tests seuls (M3 CONFORME pour f2-datev, CTRL CONFORME pour g3-10) et vont en T4.
+8. **lohn:gruppe_maid_1122 (homonymes en paie) reste AUS.** Les portes w8 et w9 sont en prod et les suivantes partent en T4. Il reste des lectures par nom (relevé w13). Les réserves d'allumage sont dans les rendus de M3.
 
 ## 5. Écarts CTRL du jour (reconnus, consignés)
 
@@ -79,7 +83,15 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 7. **Aucune relève de 12:36Z à 14:53Z**, faute d'avoir reprogrammé la send_later.
 8. Un BLOCAGE envoyé avec 2 min 23 s de retard (18:23 → 18:25Z) ; M6 a posé s6-05 entre-temps. Sans conséquence sur la carte.
 9. « pkill -f vitest » lancé par un de mes agents : il a tué d'autres bancs, que j'ai rejoués.
+10. **Grille de bancs trop étroite pour T2a, T2b, T3 et T3b** : fichiers du diff + jeu de base seulement. Je n'ai donc pas vu f2-datev rouge en prod (la grille p2 de M8 avait le même trou). Corrigé : vitest complet sur la prod 8f8b6fd7d6, et exigé pour T4.
+11. 334 messages du bus sans accusé (traités en direct, pas acquittés). Je les acquitte un par un, après lecture.
+12. Mon premier lancement de bancs T2b visait 6 chemins de base faux. Je l'ai vu et rejoué aux bons chemins avant le verdict.
 
-## 6. Ce qui reste pour le T2 (21:30Z)
+## 6. Écarts des autres, constatés
 
-À compléter : n°1028 ist Sakra (@43dcf8d06c, CONFORME M8), n°452 homonymes (tête fusionnée), la paie par maId, n°1001, les clés s7-01 à s7-05.
+- **M6 :** T2b posée à 20:51Z, alors que le GO visait 21:15Z, sans annonce au bus. T3 remplacée au staging au moment même du message. M6 l'a reconnu. Depuis 21:17Z, il annonce avant de poser (T3b : zuge à 21:25:15Z, pose à 21:28Z).
+- **M8 :** ETAT de 18:52Z en retard jusqu'à 21:30Z. Grille p2 sans lot-c-app-1111 ni baenke. Les deux sont corrigés.
+
+## 7. Ce qui reste
+
+À compléter après T4 : le contenu posé, le cmp prod, la carte, et le résultat du vitest complet sur la prod.
