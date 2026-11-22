@@ -85,3 +85,89 @@ Un fil avec 10 photos de prod = 15 à 29 Mo retéléchargés à chaque retour su
 - eslint propre sur les fichiers touchés (l'erreur react-refresh de MaterialMaBereich.jsx l.744 existe sur la base).
 - Gain attendu en prod, allumé : octets des pièces × (montages − 1) ; à chiffrer par M6 (nombre de messages avec pièce
   dans les fils actifs) puis à mesurer AN/AUS au staging avec des pièces de taille prod.
+
+### Lot 2 (même clé `perf:datei_ansicht_merken`) — les autres pièces lues entières au montage
+Six fichiers, une ligne remplacée chacun (+ l'import), aucun numéro de ligne décalé : bulle audio (AudioBlase.jsx,
+KommAudio.jsx), photo de l'Ablageort (MaterialBlattFoto.jsx), photo de contrôle de la Rückgabe (MaterialVerfolgung.jsx),
+vignette d'un Mangel (KontrolleErfassung.jsx), vignette du Baustellen-Postfach (BaustellenPostfach.jsx).
+Laissés tels quels, exprès : la Vorschau du LN-Postfach (pièce d'une décision) et tous les clics « öffnen ».
+Preuves : banc lenteur-1118 10/10 (cas ⑩ étendu) ; 154 bancs voisins → 2 467 verts, 2 rouges DÉJÀ rouges sur 0083a3cfb2
+intacte (parcours-016 / preuves-1111 `postfach-start-kw` ③ : dépendent de la date du jour) ; eslint propre.
+
+### Écarté par mesure (18.11)
+- Volume du plan : `allEinsaetze` sur 19 semaines = 0,7 ms (65 kB), 3,2 ms (257 kB), 5,5 ms (769 kB) ; prod = 96 kB.
+- Invalidation « globale toutes les 15 s » : App.jsx:1796 n'est prise que pour `tout` ; le tic des 2 min et
+  visibilitychange passent par versionsTout (clés changées seulement ; passe complète toutes les 30 min).
+
+### Lot 3 — la marque dès la première lecture (clé NEUVE `perf:ma_katalog_marke_sofort`, AUS par défaut), SANS migration
+Mesure prod (M6) : `dokumente_ketten_der_ids` 1 974 ms en moyenne, max 7 954 ms. Cause client : la 1re lecture passe par les
+portes d'avant (sans marque) → les chaînes ne sont pas gardées → la 2e lecture les RELIT. Les portes `…_seit(null)`
+(20261111106000) rendent déjà « réponse d'avant || {marke} » : allumé, la 1re lecture les appelle tout de suite
+(`src/lib/dokument/maKatalogSeit.js`, `sofortHolen`, une ligne remplacée + un bloc au pied du fichier).
+Avant / après (banc `src/__tests__/lenteur-1118/ma-katalog-marke-sofort.test.js`, 9/9) — deux lectures de suite, Mitarbeiter :
+éteint = 5 appels dont 2 × dokumente_ketten_der_ids ; allumé = 4 appels dont 1 × dokumente_ketten_der_ids (≈ −2 s en prod
+par chargement). Même réponse (comparée à la référence éteinte) ; écriture serveur, autres racines, autre compte, porte
+absente, porte en 5xx : couverts. Banc d'origine lot-f (ma-katalog-seit) vert sans y toucher ; 9 bancs voisins, 76 verts.
+
+### Lot 4 — le retour au premier plan ne relance plus la salve des tables (clé NEUVE `perf:sichtbar_ruhe`, AUS par défaut)
+Mesure au banc (boot-bank vite-dev, master, écran Lage, 120 MA, 3 minutes de repos) : 95 requêtes du démarrage au calme, puis
+au tour du filet 42 requêtes d'un coup dont 22 × `rpc kv_tabellen_lesen` (prod : 121 ms de moyenne, 57 932 appels).
+`src/lib/versionsTout.js` : ce tour part toutes les 2 minutes ET à CHAQUE `visibilitychange` visible, même après deux
+secondes dans une autre fenêtre — les mots du propriétaire : « d'un onglet à un autre, d'une fenêtre à une autre ».
+Allumé : un retour moins de 60 s après la dernière invalidation des racines ne les réinvalide pas ; le relevé des versions
+d'app_state part toujours ; le filet de 2 minutes, le premier tour et le tour complet des 30 minutes ne changent pas.
+Avant / après (banc `src/__tests__/lenteur-1118/sichtbar-ruhe.test.js`, 7/7) : trois retours en 10 s = 3 salves (éteint),
+1 salve (allumé). Bancs existants de versionsTout : verts sans y toucher (11 fichiers, 71 tests). 147 bancs de registres
+de clés : 1 973 verts, 1 rouge déjà rouge sur la base (team-glocke-pglite).
+Reste à faire sur ce point : regrouper les 22 `kv_tabellen_lesen` d'un même tour en un seul appel (lot suivant).
+
+### CORRECTION du lot 4 (chiffre) et « regrouper les 22 appels »
+Les 22 × `kv_tabellen_lesen` venaient de la carte de MON banc (sans `chat:bilanz = server`). La prod porte cette clé.
+Rejoué avec la carte prod (948 clés, CARTE-prod-948-0753.json) : la salve du filet / du retour au premier plan = 21 petites
+requêtes (13 Ko) en 6 vagues enchaînées, 1,5 s à 100 ms l'aller-retour. Il n'y a donc PAS 22 appels à regrouper en prod ;
+le frein du lot 4 épargne ces 21 requêtes à chaque retour rapproché. Fiche et commentaire corrigés.
+
+### Lot 5 — au repos, le compte SMART se lit au lieu de se réécrire (sans clé : aucun changement visible)
+Mesuré au banc (carte prod, master, 3 min de repos) : chaque minute, 2 × `rpc smart_konto_schreiben` + 3 × `josan_gedaechtnis_lesen`
+par onglet ouvert, sans aucun geste. Cause : `modules/smart/auftragRepository.js`, `abgleichen` — au 2e passage (stand connu)
+la liste était RÉÉCRITE sans condition (l'écriture servait de détection de conflit), 2 écritures par minute et par onglet,
+et un `stand` qui monte pour rien. Correctif : liste inchangée sur l'appareil depuis le dernier passage → on LIT le compte
+(un changement d'ailleurs se voit à la lecture) ; une saisie locale part toujours tout de suite.
+Avant / après (banc `src/__tests__/lenteur-1118/smart-konto-liest-statt-schreibt.test.js`) : 3 rechargements au repos =
+6 écritures (rouge sur 0083a3cfb2) → 0 écriture, 6 lectures (vert). Bancs SMART existants : 5 fichiers verts (dont PGlite).
+
+## Lot 6 — la liste de documents entière ne redescend plus à chaque démarrage
+
+- Cause : quand le serveur répond « ganz = true, zug = null » (le cas de la prod, mesure M6), rien n'était gardé sur l'appareil ; chaque démarrage à froid rappelait la porte et recevait la liste entière (2,2 Mo en prod).
+- Correctif : la réponse entière est gardée sur l'appareil, par compte (`kopfBasisGeraet.js` : `kopfGanzLaden` / `kopfGanzMerken`). Au démarrage, `kopfStand.js` lit la tête de la ligne (`sKopf`, quelques octets) : même version ET même heure → la copie sert, aucun appel de la porte. Sinon la porte, comme avant.
+- Sans clé : la réponse est une fonction pure de la ligne (migration 20261103171000) ; même version + même heure = même réponse. Autre compte, tête illisible, copie de plus de trois jours, sortie : jamais la copie.
+- Banc : `src/__tests__/lenteur-1118/koepfe-ganz-geraet.test.js` (10 cas) + les 9 bancs existants des têtes : 117 tests verts.
+- Mesure locale (banc) : rechargement, ligne inchangée → 0 appel de la porte au lieu de 1. Gain réel en prod : à mesurer par M6 au staging.
+
+## Lot 7 — Verwaltung & System : le tableau Mitarbeiter ne pose plus toutes ses lignes d'un coup (clé `perf:stamm_ma_zeilen`, AUS)
+
+- Cause : l'écran pose 8 061 nœuds, dont 5 101 pour le seul tableau « Mitarbeiter (120) », et 843 champs de saisie (7 par personne) dans la même tâche.
+- Correctif : les 20 premières lignes tout de suite, les suivantes quand la page les approche (`StammMaZeile`, sur `SichtbarZeilen`). Recherche, « + Mitarbeiter », impression : comme avant. Clé éteinte : même DOM (banc ③ et preuve T36-E2).
+- Banc T36-E1 (texte figé octet pour octet) : les trois endroits changés sont déclarés dans `src/__tests__/t36/_design-stamm-5.js`, comme F1 et T44-I1 avant. Fixture inchangée. À juger par CTRL.
+- Mesure (boot-bank, build de prod, carte prod, 120 MA, CPU×4, aller-retour 150 ms ; 2 passages avant, 2 après — pas 5) :
+
+| Verwaltung & System | clé éteinte | clé allumée |
+|---|---|---|
+| nœuds | 8 061 | 4 568 |
+| champs de saisie | 936 | 236 |
+| premier affichage | 1 025 – 1 169 ms | 604 – 622 ms |
+| plus longue tâche | 1 172 ms | 605 ms |
+| écran stable | 3 391 – 3 566 ms | 2 192 – 2 578 ms |
+
+- Reste lourd sur cet écran, non touché : « Vertragliche Wochenstunden » (874 nœuds) ; et, écran Personal, « Übersicht — alle Mitarbeiter × Dokumenttypen » (4 112 nœuds, 795 ms de tâche longue à CPU×4).
+
+## Non fait, et pourquoi
+
+- « Regrouper les 22 appels » : sans objet. Avec la carte de prod (`chat:bilanz = server`) la salve fait 21 requêtes, sans les 22 `kv_tabellen_lesen` ; ils venaient de la carte du banc.
+- « Garder les onglets Mitarbeiter montés » : refusé par mesure et par risque. Mesure : changer d'onglet Mitarbeiter prend 10 à 160 ms en local, il n'y a rien à gagner. Risque : un onglet monté fait tourner ses effets même caché — `MaChat` (App.jsx l.21385 et suivantes) pose la quittance de lecture des messages de la Dispo dans un effet ; monté en fond, il marquerait « lu » ce que la personne n'a pas vu.
+- Le propriétaire a répondu à M6 (08:29Z) que l'app n'est plus lente depuis 1129e (mois clos lus en parallèle, en prod 07:03Z).
+
+## Lot 6, suite — passé sous clé `perf:koepfe_ganz_geraet` (AUS)
+
+À la demande de M3 (sujet de droits). Éteinte : la copie de l'appareil n'est jamais lue, la porte est appelée comme avant (banc ⑪).
+Droits : la tête de ligne se lit sous la même règle que la porte (`app_state_lesbar`) ; droit retiré → tête illisible → copie non servie (banc ⑤) ; par compte, vidée à la sortie et au changement de compte. Le lien « droit retiré → tête illisible » est lu dans les migrations, pas joué sur une vraie base : à vérifier par R9 au staging avant d'allumer. Fiche : docs/schalter/perf-koepfe-ganz-geraet.md. La mention « sans clé » du lot 6 ci-dessus ne vaut plus.

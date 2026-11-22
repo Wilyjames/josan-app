@@ -25,6 +25,13 @@ export const DESIGN_STAMM_5_TEXT = [
   { neu: '{rechteOffen?<div className="table-scroll ts-karten"><table className="tbl tbl-karten tbl-schreibrechte">{/* HOTFIX 21.11 (M8) : vide au téléphone (min-width:max-content) → cartes sous 620 px */}', alt: '{rechteOffen?<div className="table-scroll"><table className="tbl">', anzahl: 1 },
   { neu: '<td data-lbl={tt("Rollen")}><div style={{display:"flex",flexWrap:"wrap",gap:8}}>', alt: '<td><div style={{display:"flex",flexWrap:"wrap",gap:8}}>', anzahl: 1 },
   { neu: '<td data-lbl="">{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>', alt: '<td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>', anzahl: 1 },
+  // lenteur-1118 (18.11.2026, M3.lent) : perf:stamm_ma_zeilen (AUS) enveloppe chaque ligne du tableau Mitarbeiter dans StammMaZeile
+  // (éteinte : les enfants tels quels, même DOM — E2 le juge) et annonce la fiche neuve ; les trois endroits, et seulement eux, ramenés ici.
+  { neu: '!maPasst(m,maSuche)?null:(<StammMaZeile key={m.id||i} rang={i} id={m.id}>{[<tr key={m.id||i} data-ma=', alt: '!maPasst(m,maSuche)?null:([<tr key={m.id||i} data-ma=', anzahl: 1 },
+  { neu: '</td></tr>):null]}</StammMaZeile>))}</tbody></table></div>', alt: '</td></tr>):null]))}</tbody></table></div>', anzahl: 1 },
+  // hf-lenteur-2-7 (19.11) : l'annonce de la fiche neuve se fait au seul appel de neueFicheZeigen (même ordre, même effet), pour
+  // laisser intacte la ligne de neueFicheZeigen que NOMS-4 ramène.
+  { neu: 'stammMaZeileSofort(m.id);neueFicheZeigen(m.id);};', alt: 'neueFicheZeigen(m.id);};', anzahl: 1 },
 ];
 
 /** E2 : le DOM. Les trois champs Kraftstoff, dans leur ordre d'écran ; `alt(wert)` = la balise d'avant pour la

@@ -27,6 +27,7 @@ import React from "react";
 import RechteMatrix from "../rechte/RechteMatrix.jsx";
 import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js";
 import StammFaulBlock from "./StammFaulBlock.jsx";
+import StammMaZeile from "./StammMaZeile.jsx"; import { stammMaZeileSofort } from "./stammMaZeilenSchalter.js";   // 18.11 LENTEUR : perf:stamm_ma_zeilen (AUS) — les lignes Mitarbeiter loin de l'écran attendent
 import StammKopf from "./StammKopf.jsx";
 import { StundensatzAbweichungen } from "../lohn/components/StundensatzMatrix.jsx";
 import { URLAUB_NICHT_ERFASST, urlaubAnspruchAusFiche, urlaubSaisieFestAn } from "../verwaltung/urlaubSaisieFest.js";
@@ -368,7 +369,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
   // double-clic doit etre ferme un jour, c'est le bouton qui se desactive
   // pendant l'ecriture, pas la forme de ce geste qui change.
   const add=()=>{const m=neuerMitarbeiterMitSpur();setMaSuche("");stammNeueFiche.schreiben(m,()=>mitarbeiterSchreiben(frisch=>({...frisch,   // STAMM-NEUE-FICHE-ZWEIMAL : la file rejoue le rappel entier (mitWiederholung, 10 fois) — une fiche DEJA posee ne se repose pas, sinon deux fiches portent le MEME id ; et la recherche se vide, sinon la carte neuve naitrait derriere le filtre
-    mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]):[...(frisch.mitarbeiter||[]),m]})).catch(e=>toast(tt(schreibFehlerText(e)),"err")));neueFicheZeigen(m.id);};   // K4-BUERO-NAME : läuft das Schreiben DIESER Fiche schon (Doppelklick), wird es nicht wiederholt   // la carte se montre AUSSITOT (la pose optimiste l a deja rendue), pas au retour du reseau : un geste qui attend trois secondes avant de montrer quoi que ce soit se reclique
+    mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]):[...(frisch.mitarbeiter||[]),m]})).catch(e=>toast(tt(schreibFehlerText(e)),"err")));stammMaZeileSofort(m.id);neueFicheZeigen(m.id);};   // K4-BUERO-NAME : läuft das Schreiben DIESER Fiche schon (Doppelklick), wird es nicht wiederholt   // la carte se montre AUSSITOT (la pose optimiste l a deja rendue), pas au retour du reseau : un geste qui attend trois secondes avant de montrer quoi que ce soit se reclique
   // 02.09.2026, agents — « Créer un Mitarbeiter n'entre pas au journal » :
   // A3 (« un homme : créé, complété, actif, retiré ») n'avait pas de première
   // borne. La fiche apparaît aussitôt dans le plan, la paie et l'Unterkunft ;
@@ -1130,7 +1131,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             même geste que `.ma-ohne-note` posé pour S75 la veille. Il ne
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
-        <tbody>{sd.mitarbeiter.map((m,i)=>!maPasst(m,maSuche)?null:([<tr key={m.id||i} data-ma={m.name||""} data-ma-id={m.id||""} onFocus={()=>setMaFokus(m.id)}>
+        <tbody>{sd.mitarbeiter.map((m,i)=>!maPasst(m,maSuche)?null:(<StammMaZeile key={m.id||i} rang={i} id={m.id}>{[<tr key={m.id||i} data-ma={m.name||""} data-ma-id={m.id||""} onFocus={()=>setMaFokus(m.id)}>
           <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} disabled={!maDarf||!personalaktenDarf} onSpeichern={v=>upd(m.id,"name",v)}/><BearbeitetGerade art="mitarbeiter" id={m.id} ich={maDarf&&maFokus===m.id}/></td>
           <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" disabled={!maDarf} wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
           <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" disabled={!maDarf} inputMode="tel" autoComplete="tel" wert={m.tel||""}
@@ -1177,7 +1178,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
             <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
               <VerbundenTiroir name={clean(m.name)} welt={verbundenWelt} profil={drole}/>
-            </td></tr>):null]))}</tbody></table></div>
+            </td></tr>):null]}</StammMaZeile>))}</tbody></table></div>
       {maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}
       {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste

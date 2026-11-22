@@ -39,7 +39,8 @@
 //  comme avant (absente/refusée/sans `ganz` : plus redemandée).
 //  Bank : src/__tests__/lot-b2/lotb2-koepfe-delta-pglite.test.js
 // ============================================================
-import { aufSchreiben, sKopf, kontoAktuell, aufFicheGeschrieben } from "../storage.js"; import { kopfBasisLaden, kopfBasisMerken, kopfBasisGeneration } from "./kopfBasisGeraet.js";   // 15.11 lenteur : la base du delta survit à un rechargement
+import { perfSchalterAn } from "../imLeerlauf.js";
+import { aufSchreiben, sKopf, kontoAktuell, aufFicheGeschrieben } from "../storage.js"; import { kopfBasisLaden, kopfBasisMerken, kopfBasisGeneration, kopfGanzLaden, kopfGanzMerken } from "./kopfBasisGeraet.js";   // 15.11 lenteur : la base du delta survit à un rechargement
 
 export const KOPF_STAND_RPC = "dokumente_koepfe_stand_lesen";
 export const KOPF_FICHE_RPC = "dokumente_kopf_stand_fiche";   // K4-WELLE (20261031099600)
@@ -103,7 +104,7 @@ async function holenSeit(rpc, konto) {
     const ids = liste.map((k) => (k && typeof k === "object" ? String(k.id) : null));
     basis = data.zug != null && ids.every((x) => x != null) ? { konto, zug: data.zug, ids, liste } : null; if (basis && !(b && b.zug === basis.zug) && kontoAktuell() === konto) kopfBasisMerken(basis, { generation });   // 15.11 : gardée sur l'appareil quand le zug a bougé — jamais pour un compte qui n'est plus connecté (réponse arrivée après la sortie)
     const out = { liste, n: data.n, version: data.version, am: data.am };
-    letzter = { version: out.version, data: out, am: Date.now(), konto };
+    letzter = { version: out.version, data: out, am: Date.now(), konto }; if (!basis && data.ganz && kontoAktuell() === konto && ganzGeraetAn()) kopfGanzMerken(konto, out, { generation });   /* 19.11 hf-lenteur-2-7 (CTRL 0epc, M3 xzqt) : clé AUS = rien n'est écrit sur l'appareil */   // 18.11 lenteur : réponse entière SANS zug → gardée sur l'appareil (voir ganzVomGeraet, au pied)
     return out;
   }
   basis = null;
@@ -131,7 +132,7 @@ function mischen(b, d) {
 }
 
 async function holen(rpc, konto) {
-  letzteStoerung = null;
+  letzteStoerung = null; { const g = await ganzVomGeraet(konto); if (g) return g; }
   if (!seitTuerFehlt) {
     try {
       const r = await holenSeit(rpc, konto);
@@ -147,7 +148,7 @@ async function holen(rpc, konto) {
       return null;
     }
     if (!gueltig(data)) { letzteStoerung = "anders"; return null; }
-    letzter = { version: data.version, data, am: Date.now(), konto };
+    letzter = { version: data.version, data, am: Date.now(), konto }; if (kontoAktuell() === konto && ganzGeraetAn()) kopfGanzMerken(konto, data);   // 19.11 hf-lenteur-2-7 : clé AUS = aucune copie entière sur l'appareil
     return data;
   } catch { letzteStoerung = "netz"; return null; }
 }
@@ -236,5 +237,34 @@ async function naehen(basis, id, nach, konto) {
 // Vereinigung: das Vergessen muss ALLES vergessen, sonst trägt eine Bank den
 // Rest der vorigen in sich — die Naht der Welle und den Störungsgrund des
 // Trains.
-export function _kopfStandVergessen() { tuerFehlt = false; laufend = null; letzter = null; naht = null; nahtTuerFehlt = false; letzteStoerung = null; seitTuerFehlt = false; basis = null; geraetGefragt = null; }
+export function _kopfStandVergessen() { ganzGefragt = null; tuerFehlt = false; laufend = null; letzter = null; naht = null; nahtTuerFehlt = false; letzteStoerung = null; seitTuerFehlt = false; basis = null; geraetGefragt = null; }
 export function _kopfStandNahtRpc(fn) { nahtRpc = typeof fn === "function" ? fn : null; }
+
+// ============================================================
+//  18.11.2026 · LENTEUR (M3.lent) — AU DÉMARRAGE À FROID, LA RÉPONSE ENTIÈRE GARDÉE SUR L'APPAREIL SERT SI LA LIGNE
+//  N'A PAS BOUGÉ. Voir le pied de kopfBasisGeraet.js : la réponse est une fonction pure de la ligne (version, heure).
+//  Une fois par compte et par chargement, quand aucune réponse ni base n'est en mémoire : la copie de l'appareil,
+//  puis la TÊTE de la ligne (`sKopf`, sous la RLS de l'appelant). Version et heure identiques → la copie devient
+//  `letzter`, la porte n'est pas appelée. Tête absente (droit retiré, ligne partie), version ou heure différentes,
+//  compte changé pendant la question : `null`, le chemin d'avant, mot pour mot.
+// ============================================================
+let ganzGefragt = null;
+export const GANZ_GERAET_SCHALTER = "perf:koepfe_ganz_geraet";
+function ganzGeraetAn() { try { return !!perfSchalterAn(GANZ_GERAET_SCHALTER); } catch { return false; } }
+async function ganzVomGeraet(konto) {
+  if (!ganzGeraetAn()) return null;   // perf:koepfe_ganz_geraet, AUS par défaut (M3, 18.11 : sujet de droits → sous clé)
+  if (konto == null || ganzGefragt === konto || letzter || (basis && basis.konto === konto)) return null;
+  ganzGefragt = konto;
+  try {
+    const g = await kopfGanzLaden(konto);
+    if (!g || letzter || kontoAktuell() !== konto) return null;
+    const k = await sKopf(DOKUMENTE_KEY);
+    if (letzter || kontoAktuell() !== konto || !k || !k.da || k.v == null || k.v !== g.version) return null;
+    const am = g.data.am;
+    if (!(am == null || k.am == null ? am == null && k.am == null : zeit(am) === zeit(k.am))) return null;
+    letzter = { version: g.version, data: g.data, am: Date.now(), konto };
+    return g.data;
+  } catch { return null; }
+}
+/** Pour les bancs. */
+export function _ganzGefragtVergessen() { ganzGefragt = null; }

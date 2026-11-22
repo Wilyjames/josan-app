@@ -20,7 +20,7 @@ import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum, berlinZeit, berlinTag } from "../../../lib/dates.js"; import { abschlussRepository } from "../../abschluss/repository.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { getFile, prepFile, saveFile } from "../../../lib/files.js";
+import { getFile, prepFile, saveFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
@@ -75,7 +75,7 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
   const [fehler, setFehler] = useState(false);
   useEffect(() => { let aktiv = true;
     if (!fileId) return undefined;
-    getFile(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
+    dateiFuerAnsicht(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
       .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; }; }, [fileId]);
   useEffect(() => { if (datei === null || fehler) onLoaded && onLoaded(); }, [datei, fehler, onLoaded]);

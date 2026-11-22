@@ -30,7 +30,7 @@
 // ============================================================
 const DB_NAME = "josan-kopf-basis";
 const STORE = "basis";
-const ZEILE = "state:dokumente";
+const ZEILE = "state:dokumente"; const ZEILE_GANZ = "state:dokumente|ganz";
 export const KOPF_BASIS_MAX_ALTER_MS = 3 * 24 * 60 * 60 * 1000;
 export const KOPF_BASIS_PAUSE_MS = 2500;
 
@@ -51,6 +51,7 @@ function idbBackend() {
     async lesen() { const d = await oeffnen(); return anfrage(d.transaction(STORE, "readonly").objectStore(STORE).get(ZEILE)); },
     async schreiben(wert) { const d = await oeffnen(); const tx = d.transaction(STORE, "readwrite"); tx.objectStore(STORE).put(wert, ZEILE); await fertig(tx); },
     async leeren() { const d = await oeffnen(); const tx = d.transaction(STORE, "readwrite"); tx.objectStore(STORE).clear(); await fertig(tx); },
+    async lesenGanz() { const d = await oeffnen(); return anfrage(d.transaction(STORE, "readonly").objectStore(STORE).get(ZEILE_GANZ)); }, async schreibenGanz(wert) { const d = await oeffnen(); const tx = d.transaction(STORE, "readwrite"); tx.objectStore(STORE).put(wert, ZEILE_GANZ); await fertig(tx); },   // 18.11 lenteur : la réponse ENTIÈRE sans zug (voir le pied du fichier)
   };
 }
 let backend;   // undefined = pas encore demandé ; null = pas de magasin
@@ -100,11 +101,57 @@ export function kopfBasisMerken(basis, { pause = KOPF_BASIS_PAUSE_MS, jetzt = ()
 /** La session part : rien ne reste sur l'appareil, et une écriture en attente ne part plus. */
 export function kopfBasisVergessen() {
   generation += 1;
-  if (wartet) { clearTimeout(wartet.uhr); wartet = null; }
+  if (wartet) { clearTimeout(wartet.uhr); wartet = null; } if (wartetGanz) { clearTimeout(wartetGanz.uhr); wartetGanz = null; }
   const m = magazin();
   if (!m) return Promise.resolve(false);
   return Promise.resolve().then(() => m.leeren()).then(() => true, () => false);
 }
 
 /** Pour les bancs : un magasin injecté (`{ lesen, schreiben, leeren }`), `null` = aucun, `undefined` = celui du navigateur. */
-export function _kopfBasisBackend(b) { if (wartet) { clearTimeout(wartet.uhr); wartet = null; } backend = b; }
+export function _kopfBasisBackend(b) { if (wartet) { clearTimeout(wartet.uhr); wartet = null; } if (wartetGanz) { clearTimeout(wartetGanz.uhr); wartetGanz = null; } backend = b; }
+
+// ============================================================
+//  18.11.2026 · LENTEUR (M3.lent) — LA RÉPONSE ENTIÈRE SANS ZUG SURVIT AUSSI À UN RECHARGEMENT.
+//
+//  MESURÉ EN PROD (M6, lecture seule) : `dokumente_koepfe_stand_seit` retombe souvent sur la liste entière
+//  (`ganz = true, zug = null`) quand le Stand n'est pas frais par fiche ; `dokumente_koepfe_stand_lesen` : 3 368
+//  appels. Sans zug, la base du delta ci-dessus n'existe pas : chaque démarrage à froid retélécharge tout
+//  (2,2 Mo en prod, 8 Mo au banc), et le fil principal analyse tout.
+//
+//  CE QUI EST EXACT : la réponse `{ liste, n, version, am }` est une fonction PURE de la ligne `state:dokumente`
+//  (20261103171000 : `dokumente_kopf_stand` se lit par version, heure et longueur de la ligne). Même version et
+//  même heure → même réponse, au bit près. kopfStand.js garde donc cette réponse sur l'appareil, par compte, et au
+//  démarrage suivant demande d'abord la TÊTE de la ligne (`sKopf`, quelques octets, sous la RLS de l'appelant) :
+//  version et heure identiques → la réponse gardée, sans la porte ; sinon, ou sans droit de lire la ligne, le
+//  chemin d'avant. Mêmes gardes que la base : par compte, effacée à la sortie (`kopfBasisVergessen` vide tout le
+//  magasin), trois jours au plus, génération, rien sans IndexedDB.
+//  Banc : src/__tests__/lenteur-1118/koepfe-ganz-geraet.test.js
+// ============================================================
+let wartetGanz = null;
+const ganzBrauchbar = (g, konto, jetzt) => !!g && typeof g === "object" && konto != null && g.konto === konto
+  && g.version != null && g.data && typeof g.data === "object" && Array.isArray(g.data.liste) && Number.isInteger(g.data.n) && g.data.version === g.version
+  && typeof g.gemerktAm === "number" && jetzt - g.gemerktAm >= 0 && jetzt - g.gemerktAm <= KOPF_BASIS_MAX_ALTER_MS;
+
+/** La réponse entière gardée pour `konto` : `{ version, data }`, ou `null`. */
+export async function kopfGanzLaden(konto, jetzt = Date.now()) {
+  const m = magazin();
+  if (!m || typeof m.lesenGanz !== "function" || konto == null) return null;
+  try { const g = await m.lesenGanz(); return ganzBrauchbar(g, konto, jetzt) ? { version: g.version, data: g.data } : null; } catch { return null; }
+}
+
+/** Garde la réponse entière `data` (`{ liste, n, version, am }`) pour `konto`, après une courte pause. Ne jette jamais. */
+export function kopfGanzMerken(konto, data, { pause = KOPF_BASIS_PAUSE_MS, jetzt = () => Date.now(), generation: gen = generation } = {}) {
+  const m = magazin();
+  if (!m || typeof m.schreibenGanz !== "function" || konto == null || !data || !Array.isArray(data.liste) || data.version == null) return false;
+  if (gen !== generation) return false;
+  if (wartetGanz) { clearTimeout(wartetGanz.uhr); wartetGanz = null; }
+  const e = { uhr: null };
+  e.uhr = setTimeout(() => {
+    if (wartetGanz !== e) return;
+    wartetGanz = null;
+    if (gen !== generation) return;
+    Promise.resolve().then(() => (gen !== generation ? null : m.schreibenGanz({ konto, version: data.version, data: { liste: data.liste, n: data.n, version: data.version, am: data.am }, gemerktAm: jetzt() }))).catch(() => null);
+  }, pause);
+  wartetGanz = e;
+  return true;
+}

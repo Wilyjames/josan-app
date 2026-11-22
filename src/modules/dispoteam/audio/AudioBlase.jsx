@@ -8,7 +8,7 @@
 //  data:audio/, ou forme d'onde invalide) ne plantent pas.
 // ============================================================
 import { useEffect, useState } from "react";
-import { getFile } from "../../../lib/files.js";
+import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 import AudioIcon from "./AudioIcon.jsx";
 import { audioAriaText, dateiSpielbar, dauerText, wellenformGueltig } from "./vertrag.js";
 import { umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText, geschwindigkeitSetzen, blaseVerbinden } from "./wiedergabe.js";
@@ -58,7 +58,7 @@ export function BlaseAnsicht({ zustand = "bereit", spielt = false, positionMs = 
   );
 }
 
-export default function AudioBlase({ audio, tt = id, ladeDatei = getFile }) {
+export default function AudioBlase({ audio, tt = id, ladeDatei = dateiFuerAnsicht }) {
   const dateiId = audio && audio.dateiId;
   const welleOk = !audio || audio.wellenform == null || wellenformGueltig(audio.wellenform);
   // Le fichier lu, rangé sous SA dateiId : l'état « lädt » se déduit (aucun setState synchrone dans un effet).
