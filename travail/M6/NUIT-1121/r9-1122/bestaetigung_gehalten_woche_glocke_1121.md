@@ -1,5 +1,24 @@
 # R9 staging · bestaetigung:gehalten_woche_glocke_1121
 
+**Verdict (2e passage) : IMPOSSIBLE.** Aucune Schicht R9 ouverte, et le serveur refuse d'en créer.
+
+- Le geste exige que r9-ma ait ≥ 2 Schichten envoyées et ouvertes (bouton « Ganze Woche bestätigen »). La préparation a échoué : voir le cadre ci-dessous.
+- Compte du 1er passage, AUS/AN : **non mesuré**. Clé non touchée (reste "an").
+- Pour lever le blocage : donner à une fiche R9 (r9-ma) les pièces exigées par la Plansperre pour « 200 HELFER » (Aufenthaltstitel et Prüfungsscheine), avec un statut « geprüft » posé par la Verwaltung. Je ne l'ai pas fait : il faut un dépôt de fichiers et une écriture dans `state:verwaltung`, un magasin partagé, et cela dépassait la durée prévue. Ensuite : plan KW 49 par r9-el (2 Schichten, envoi « Nicht gesendete Schichten senden », dialogue vérifié à 1 destinataire R9), puis l'essai.
+- Les Schichten R9 qui existent déjà (KW 48, fiche R9 de r9-buero) ont toutes une réponse (6 bestätigt, 1 abgelehnt) : aucune n'est ouverte.
+
+## Cadre du 2e passage (22.11, 11:50–12:20 UTC)
+- Staging seul, version servie `index-Cs82zpVv.js` du début à la fin. Aucune requête vers la production. Pas de DELETE, pas de commit, pas de déploiement.
+- Compte créé pour l'essai : **r9-el-1122@example.invalid** (API admin auth du staging, comme r9-ma/r9-lohn), profil disposition / drole einsatzleiter / droles {einsatzleiter}, rolle einsatzleiter, **non admin**, sans fiche Mitarbeiter, nom « VT-R9 Einsatzleitung (Test) ». Le droit « bestaetigung » vient du standard einsatzleiter : l'écran Unbestätigt et le bouton « Alle erinnern » sont visibles (sondé). Mot de passe en mémoire seulement.
+- Plan à r9-ma (2 Schichten futures) : **NON FAIT, refusé par le serveur.** Essai dans KW 49 (30.11–06.12), Kasten de test existant « TEST-COCKPIT K29 » (aucune personne planifiée cette semaine-là), lundi : la porte du serveur (Plansperre, `nicht_planbar`) refuse la fiche de r9-ma (« Nachweis fehlt » : Aufenthaltstitel, Prüfungsscheine) et la fiche R9 de r9-buero aussi. Rien n'a été écrit (relu : 0 ligne occupée en KW 49). Aucune des fiches R9 n'a de pièce au dossier (0 ligne dans les tables de documents). Aucun « Plan senden » n'a donc eu lieu. Seule trace de la visite : le marqueur de présence `plan:praesenz:30.11-06.12.26` (12:10).
+- Toutes les cloches (`glocke_*` d'écriture) ont été interceptées par page.route, comptées puis abortées. Aucune cloche n'est partie, et aucun corps de cloche ne visait une personne non R9.
+- Les 4 clés : seule erinnern_glocke a été retirée (12:14) puis remise à « an » (12:15). Les 3 autres n'ont pas été touchées. À la fin, les 4 sont à **"an"** (relu 12:19).
+- Outils : scratchpad/r9-el1122/ (konto.mjs, gate.cjs, setz.cjs, plan.cjs, ub.cjs, ub2.cjs, erinnern.cjs, out-erinnern-AUS.json, out-erinnern-AN.json).
+
+---
+
+# 1er passage (22.11, 11:18–11:43 UTC), conservé
+
 **Verdict : IMPOSSIBLE** (geste non reproductible avec les comptes r9 actuels).
 
 - Valeur au staging avant l'essai : absente (= AUS). Valeur à la fin : **"an"** (posée à 11:40 UTC).
