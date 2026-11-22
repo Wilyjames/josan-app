@@ -103,6 +103,16 @@ Aucun artefact fabriqué (LAUF-4/*.json, gate-sweep.json) n'a été régénéré
 
 Sur la tête des lots 7–9 (`c6c4780bc7`) : `npm run build` passe ; 179 fichiers de bancs (tous ceux qui lisent `grammatik`, `auftragKatalog`, `auftragAusSatz`, `handeln`, `handelnTueren`, `schalterKarte`, `faktenraum`, `AssistentFrage`) : **178 verts, 1 sauté par le banc lui-même, 2064 tests verts, 0 rouge**. `lauf4/liens` 11/11 (rejoué avec le lot 9). Lint des fichiers touchés : 0 erreur.
 
+## 6 ter. Revue CTRL (22.11.2026) — correctif du lot 7
+
+- Demande : la mise à l'écart de la Ersatz-Kette pour « nachricht-senden » doit lire la clé elle aussi.
+- Fait : `src/modules/assistent/handeln.js`, même ligne (`&& nachrichtVorabAn()`), aucune ligne ajoutée. Commits `556bc0ec60` (rouge) puis `696b86a496`.
+- Banc `nachricht-vorab-1121.test.js` : 13/13. Garde tenue dans la source ; AUS = « Erinnere …, sie ist krank » propose encore « Ersatz-Kette öffnen »
+  et le message reste sans brouillon ; AN = « Erinnere » la propose toujours, le message non.
+- Dit franchement : sous AUS, la branche du brouillon n'est PAS atteignable pour `auftrag.id = "nachricht-senden"` par la porte publique
+  (`artVon` lit le même id et rend `null`). Le cas « appel direct » demandé n'a donc pas pu être écrit ; la garde est épinglée par le texte de la source.
+- Relance : `modules/assistent` + `lib/assistent` + `josan-mass` + `lauf4/liens` = 73 fichiers, 1030 tests verts ; lint 0 ; build passe.
+
 ## 7. Migrations
 
 Aucune.
