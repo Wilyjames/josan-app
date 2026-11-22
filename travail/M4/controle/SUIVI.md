@@ -5065,3 +5065,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - référence : builds/pile1500-bc4cd2320d (index-Dtn5KCwi.js).
   - Bancs en cours : jeu de pile + les 5 bancs rouges de G10 + josan-16 et handbuch-deutsch-zuerst.
   - Lots NON revus un par un par CTRL : 606 562e, ZEILE 433d, 1019 d9e1 et 7518, handbuch eeeb, G10 1b36 (repris), demo-akte aad8, 862 a3ed (corrigé). Ils sont CONFORMES à 2 sur 3 (M3 + M8). Le verdict CTRL de la pile vaudra pour eux, à partir des bancs.
+- 14:59:49Z · **PILE 15:00Z staging : cmp CTRL 140/140 IDENTIQUES** contre builds/pile1500-bc4cd2320d (index-Dtn5KCwi.js), mesuré à 14:59:02Z. md5 des migrations (M6) : n°81 f8a6 → e8d0 ; grundId → 9c0e ; G10 af41 → 0564 ; inverses et rejeux justes. « cmp OK ». **GO prod CTRL dès que les bancs de la pile sont verts** (en cours, 41 fichiers). S'ils ne sont pas finis à 15:12Z, M6 pose sur le 2 sur 3 (M3 + M8) et je rends mon verdict de bancs au +5.
