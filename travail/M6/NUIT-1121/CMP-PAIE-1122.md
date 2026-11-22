@@ -47,3 +47,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - T3 staging 21:01Z 9a4f→252b : IDENTIQUE (M6)
 - s8-01 sakra:ist_projektion_1122 an 21:02Z : cmp prod IDENTIQUE ; +5 vert (M6)
 - T3b staging 21:19Z 9a4f→8f8b : IDENTIQUE (M6)
+- T3b prod 21:28Z @8f8b6fd7d6 : cmp prod 1b24 HEAD IDENTIQUE ; 9a4f→8f8b IDENTIQUE ; +5 vert (M6)
