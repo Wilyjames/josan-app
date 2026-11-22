@@ -1,0 +1,433 @@
+# AUDIT M3 jwdi/yml2 (07:09Z) : 385 lots + 47 intermédiaires, SANS fenêtre de temps. date	branche	tete	absentes/ajoutees	genre (P paie/temps, - autre, I intermédiaire)
+2026-10-07	smart-bilanz	d472464960	110/320	-
+2026-10-07	smart-ketten	599679b655	179/484	-
+2026-10-07	smart-ketten-hosts	fcb39ee7c2	82/288	-
+2026-10-07	smart-lage-ma	0336c5417c	58/331	-
+2026-10-07	smart-woerterbuch	a721d10771	90/305	-
+2026-10-07	lohn-vorschau-file	2243c872a1	4/27	P
+2026-10-08	l3-statistiker	865474d08e	564/583	P
+2026-10-09	l3-audit-5	028aa1e3a1	62/298	P
+2026-10-12	wa-emoji-link	214ec96a80	298/780	P
+2026-10-12	wa-plan-als-bild	5fe1fa0b69	308/747	P
+2026-10-12	wa-premium	b729cd9756	407/961	P
+2026-10-12	wa-teilen	e2eab41f17	297/768	P
+2026-10-13	lot10-prod	f683242998	175/1157	P
+2026-10-14	w477-kontoid-wert	187a759ca9	13/13	-
+2026-10-15	app-coord	ee35522493	10/13	-
+2026-10-15	l4c-anc1-b	d968856ca6	7/9	-
+2026-10-15	l4c-anc2	8b5d5c553e	15/17	-
+2026-10-15	l4c-anc3	e642342e72	10/10	-
+2026-10-15	l4c-d2-b	8f06d54a1d	5/5	-
+2026-10-15	l4c-d3	013b50b65a	819/947	-
+2026-10-15	l4c-k12	db18d2a9a5	22/22	-
+2026-10-15	l4c-anc1	e84cad39f8	36/50	P
+2026-10-15	l4c-d2	1a04d3d858	8/9	P
+2026-10-15	l4c-d1-b	0f54381ac2	126/213	P
+2026-10-15	l4c-d1	17d296bb40	413/676	P
+2026-10-22	sim5-s2-reprise-21-10	3bb33799ca	219/231	-
+2026-10-22	sim5-koordinateur	848c3e54bb	15/27	P
+2026-10-23	hotfix/anmeldung-speicher-voll	c61cf83a8c	7/86	-
+2026-10-23	t4-corrections	b3426e3e11	1/1	-
+2026-10-23	t6-gruppenschulung-sprache	46ee4329fb	15/37	-
+2026-10-24	d2-uk-typ	98ab136f18	1/2	-
+2026-10-24	hotfix-plan-senden-ux	f3ed775a8f	79/149	-
+2026-10-24	revert-material-teamleiter	63c50e2650	1/1	-
+2026-10-24	t10-gs-audit	6ec122993c	70/107	-
+2026-10-24	t10-tank-rueckzahlung	20e016a407	223/388	-
+2026-10-24	t11-decisions	0ba36ee6e8	11/11	-
+2026-10-24	t11-tank-rueckzahlung	0a8c28b4e6	223/388	-
+2026-10-24	t9-postfach-profile	3c22579884	31/68	-
+2026-10-24	t9-unterkunft-el-prime	77b2d25034	61/326	-
+2026-10-24	w-kw44-dispo	ef5d1329df	2/11	-
+2026-10-24	correctif-rejouabilite-migrations	4eecde5f7d	51/54	P
+2026-10-24	t10-divergenz-orphelines	c9f552a08a	173/173	P
+2026-10-25	lot-corbeille-1424	1d06fbc46a	5/44	-
+2026-10-25	lot-n484-paquet	0871a980d9	29/37	-
+2026-10-27	fix/r31-kosten-inventar-backticks	6b0a972978	1/1	-
+2026-10-27	fix/r33-modul-unterkunft-fuhrpark	f196b19c59	6/9	-
+2026-10-27	fix/r34-material-knopf	f196b19c59	6/9	-
+2026-10-27	fix/w4-lesen	3964ebb2dd	2/6	-
+2026-10-27	fix/r32-basis-gruen	aa3e7651e6	66/66	P
+2026-10-27	fix/w2-rls-tbz-2	c0962fa5f6	116/116	P
+2026-10-27	fix/w3-menues-taux	d95230accf	2/3	P
+2026-10-27	fix/w2-kv3	f64073164f	1020/1540	P
+2026-10-27	fix/w4-rls-gesundheit	07e57a6c8d	1010/2524	P
+2026-10-27	fix/abwesenheit-wirkung	58030daed5	114/130	P
+2026-10-27	fix/stundenkonto-vertrag	c44003a2de	31/171	P
+2026-10-27	fix/r32-rls-felder	bdfd1ef556	57/838	P
+2026-10-29	fix/r355-k3-s03	9f1ec3470c	7/8	P
+2026-10-29	fix/r355-k3-ext32	003ee6bb48	156/2167	P
+2026-10-30	feat/qcm-los-l1	d8fd3d7fa5	104/234	-
+2026-10-30	feat/qcm-los-q1	e7660513e3	9/43	-
+2026-10-30	feat/qcm-m2	f7c48f8e4c	38/205	-
+2026-10-30	feat/qcm-pa1	9642d99804	104/292	-
+2026-10-30	fix/cockpit-k10-korrektur-grund-lnf	69895d6570	18/31	-
+2026-10-30	fix/cockpit-k11-schichtglocke	1db3e476be	2/24	-
+2026-10-30	fix/k3-abwesenheit-rest	e1479be45e	12/79	-
+2026-10-30	fix/k3-fg-ma	7677639ae4	10/51	-
+2026-10-30	fix/luecken-datencenter	49eef180a9	28/61	-
+2026-10-30	perf/k3-ma-schale	6aa4d886b1	61/84	-
+2026-10-30	feat/qcm-los-a2	ef62e49564	180/215	P
+2026-10-30	feat/qcm-los-d2	acb7f21446	224/672	P
+2026-10-30	feat/qcm-los-l2	0d1ef73e28	57/59	P
+2026-10-30	feat/sakra-ln-aendern	f69c47201d	206/368	P
+2026-10-30	fix/cockpit-k4-k05-plan-schreiben	332ce27609	335/360	P
+2026-10-30	fix/cockpit-k4-k26-notation-projektion	eea145405b	66/66	P
+2026-10-30	fix/k3-reparatur-freigabe	adbc7bd386	109/339	P
+2026-10-30	fix/k3-waechter-server	a1bd382c70	126/178	P
+2026-10-30	fix/koll-rest	ccf32e92bd	197/198	P
+2026-10-30	perf/boot-ladewelle	7da2786482	21/142	P
+2026-10-30	feat/qcm-g1	48a53638f6	667/836	P
+2026-10-30	feat/qcm-m1	42657836eb	71/174	P
+2026-10-30	feat/qcm-p1	0f9e1de2c1	19/314	P
+2026-10-30	fix/k3-ma-dokumente	c0c59ef82c	287/390	P
+2026-10-30	fix/luecken-aufgaben	5154555a8a	255/419	P
+2026-10-30	fix/luecken-fehlertexte-k1b	12e5634f06	466/479	P
+2026-10-30	fix/ma-au	c051df0b05	29/120	P
+2026-10-30	fix/ma-schutz-mitarbeiter	fbbecbd607	417/591	P
+2026-10-30	feat/qcm-nb1	429fff8032	313/350	P
+2026-10-30	fix/cockpit-k23-kachel-luecke	2892a16e9c	169/216	P
+2026-10-30	fix/k3-ma-antraege	f46eb0af62	126/251	P
+2026-10-30	fix/luecken-statistik	1f5e507515	149/201	P
+2026-10-30	fix/luecken-fehlertexte-k1	e033ecc896	147/153	P
+2026-10-30	fix/k3-sperre-failclosed	de6bf0a54f	60/208	P
+2026-10-31	fix/r3636-g	f1ee7827b6	2/3	-
+2026-10-31	feat/umzug-u9-rest-r3636	791e7301ec	213/925	P
+2026-11-01	feat/r3638-zeile-c	e66c82e88d	620/1169	P
+2026-11-01	feat/r3638-zeile-d	ae0d95d5e5	748/1300	P
+2026-11-02	fix/rouges-base-fb11ad9	aba4af3260	1/20	P
+2026-11-03	hotfix/safari-update	0b2de44b0f	2/41	-
+2026-11-04	audit/vorschlag-g4a-leerstand	1a359e9279	18/22	P
+2026-11-04	audit/vorschlag-g4a-tote-tabellen	8d2a403534	17/21	P
+2026-11-05	audit/train17	217d54cc3e	33/152	P
+2026-11-06	coord/admin-a1	d6da2a3357	4/21	-
+2026-11-06	coord/css-mobile	f0f948fb9a	7/63	-
+2026-11-06	coord/css-mobile-t23	572c46783f	7/63	-
+2026-11-06	coord/h2-bis-t8m	c72bc5ab0d	1/7	-
+2026-11-06	coord/h2-ter	9bc673c2f2	8/65	-
+2026-11-06	coord/h3	bbd3cc5661	99/132	-
+2026-11-06	coord/h3-chat	e68a5b5d2f	16/16	-
+2026-11-06	coord/h3-fahrgemeinschaft	ab3dc0fea3	9/9	-
+2026-11-06	coord/hotfix-kaskade-ca85	89f18bce23	25/516	-
+2026-11-06	coord/hotfix-kaskade-prod	ba372c1ba7	25/494	-
+2026-11-06	coord/refonte-fix-a	406b96a19d	29/31	-
+2026-11-06	coord/refonte-fix-b	7fba0fd3e7	1/15	-
+2026-11-06	coord/h3-gate-gf1	466a6108fa	132/452	P
+2026-11-06	coord/h3-gate-gf2	93da7819c2	134/454	P
+2026-11-06	coord/preuves-unterkunft-f2-a	c299bd1fad	5/74	P
+2026-11-06	coord/unterkunft-f2	4a3414d098	5/74	P
+2026-11-06	coord/unterkunft-f2-fiche	bbd9e5697a	5/74	P
+2026-11-06	coord/ma-erreichbarkeit	077e2e1c59	434/1732	P
+2026-11-06	coord/notif-a3	f8c078a9b5	434/1743	P
+2026-11-06	coord/refonte-fix-a3	f136d7c011	658/891	P
+2026-11-06	coord/refonte-fix-b3	73471023eb	632/869	P
+2026-11-06	k3/deploy-t24b	fd830b0013	200/4457	P
+2026-11-06	coord/notif-a3-t24	71318503cd	222/4246	P
+2026-11-06	k3/deploy-t24	0d22f5f105	222/4235	P
+2026-11-06	coord/preuves-mae	21c1d2a923	152/530	P
+2026-11-07	coord/css-mobile-a929	06863467e9	5/92	-
+2026-11-07	coord/css-mobile-hf	4f83e4e08e	8/78	-
+2026-11-07	coord/l4-k12-t24	2351187d47	242/786	-
+2026-11-07	coord/ln-ml1	ae0b02b8f9	1/23	-
+2026-11-07	coord/koord-garde-t1	889decb104	138/138	P
+2026-11-07	coord/ma-checkin-ns-t27	dc37e155ce	17/242	P
+2026-11-07	coord/rueckzahlung-garde	54d382bcd8	114/114	P
+2026-11-07	coord/gf-projekte-t25b	a21aec8574	16/44	P
+2026-11-07	coord/l4-k2-rejeu	c1151caf3f	247/855	P
+2026-11-07	coord/l4-m4-t24	d001cbe184	247/855	P
+2026-11-07	coord/zf-mineurs	ed58004a48	52/73	P
+2026-11-07	coord/ma-erreichbarkeit-t25	b3e1f057b6	419/1168	P
+2026-11-07	coord/ma-erreichbarkeit-t25b	bd4bb0f556	431/1180	P
+2026-11-07	coord/paie-reelle-prod	82484c68e1	7/88	P
+2026-11-08	coord/rouges-t4	5d47ccc226	8/57	-
+2026-11-08	coord/b-rouges-sondes	88eef738c7	43/43	P
+2026-11-08	coord/ma-chat-termin	9b436c0c21	1400/2456	P
+2026-11-08	coord/team-ma-dispo-k7	ca43b0d0cc	68/116	P
+2026-11-08	coord/ma-v22-dispo	9b6d6319bf	480/482	P
+2026-11-08	coord/ma-heute-srv-k5	847f9c7744	129/1297	P
+2026-11-08	coord/team-dispo-server-k5	ba5e09ea91	100/890	P
+2026-11-11	a/l-perf-1111	3fadf21efd	19/71	-
+2026-11-11	a/l-revue-b-1111	4751b27e6e	39/392	-
+2026-11-11	a/rev-dateien-1111	c0e04acd4e	6/86	-
+2026-11-11	a/rev-fahrgemeinschaft-1111	432e0667d0	3/72	-
+2026-11-11	a/rev-ma-profil-1111	3ccfa85b97	23/57	-
+2026-11-11	a/rev-matabbar-1111	70b0c741bd	3/6	-
+2026-11-11	a/rev-mateam-1111	ebbae51d4b	43/43	-
+2026-11-11	a/u-app1-i-1111	828ec9dfa5	3/3	-
+2026-11-11	a/u-app1b-1111	92b630e573	5/16	-
+2026-11-11	a/wagon-4-1-1111	1651bbd95b	29/208	-
+2026-11-11	m2/hotfix-team-css-1111	598069c11f	5/65	-
+2026-11-11	m2/zero-authgate-1111	0b8a48f337	2/2	-
+2026-11-11	m2/zero-p077-2-team-retour-1111	578709f1b7	1/1	-
+2026-11-11	m2/zero-p078-1111	9f98e7686b	9/13	-
+2026-11-11	m2/zero-pr-ma-f-05-1111	2adfff04dc	1/1	-
+2026-11-11	a/corr-g3-divers-1111	28c8e4967b	22/215	P
+2026-11-11	a/l-f47-f94-1111	a2559725b7	24/24	P
+2026-11-11	a/mod-lib-1111	00b80abd40	19/73	P
+2026-11-11	a/rev-dispoteam-1111	ebd16172cc	37/423	P
+2026-11-11	a/rev-lib-1111	1af4f418fd	32/113	P
+2026-11-11	m2/zero-chat-ungelesen-1111	27d555d51a	2/36	P
+2026-11-11	a/rev-statistik-1111	75a62f2988	9/91	P
+2026-11-11	a/wagon-4-3-1111	bccf206b43	97/954	P
+2026-11-11	a/rev-notifications-1111	b380568c79	68/746	P
+2026-11-11	a/wagon-3-1-1111	07ea4e2f85	44/458	P
+2026-11-11	m2/s-flotte-1111	d8c5d1274d	103/409	P
+2026-11-11	a/lot-c-sid-1111	5a6fe4a7e4	76/1159	P
+2026-11-12	a/kontrollen-wer-purge-1111	6666e2e6e3	2/2	-
+2026-11-12	a/l-refus-10-1111	54fd6106fd	1/1	-
+2026-11-12	a/l-refus-7-1111	2232965db2	6/21	-
+2026-11-12	a/l-refus-9b-1111	57c3cbfdff	6/18	-
+2026-11-12	a/l-refus-g13-1111	6d919c9e43	1/1	-
+2026-11-12	a/u-app1-ba02-26-1111	9b305af964	5/5	-
+2026-11-12	a/u-app1-wochejahr-1111	f2a35d32b1	1/5	-
+2026-11-12	a/u-app3-b-1111	fd6853a993	4/17	-
+2026-11-12	a/u-app3-f-1111	cfbed27255	1/2	-
+2026-11-12	a/u-app3-g-1111	41c9d8a499	1/8	-
+2026-11-12	a/u-app3-h-1111	b58306c489	18/258	-
+2026-11-12	m1/ba-01-edge-version-1112	4344852522	47/167	-
+2026-11-12	m1/ba-01-ma-propre-1112	d6037fbe43	4/90	-
+2026-11-12	m1/ba-02-dispo-1111	f5d21f9261	16/160	-
+2026-11-12	m1/ba-02-f6-quelle-1111	b50ebcd30f	2/18	-
+2026-11-12	m1/ba-02-plan-gesendet-1111	2e4974398f	8/36	-
+2026-11-12	m1/ba-04-t01-ohne-netz-1112	db2c8225ea	9/91	-
+2026-11-12	m1/ba-15-t48-train35-1112	b32f4dc35f	2/8	-
+2026-11-12	m2/baseline-bancs-1112	cd4ab94f5f	5/13	-
+2026-11-12	m2/baseline-rechte-1112	86ada256eb	5/13	-
+2026-11-12	m2/fix-plansperre-client-1111	52fd805ddb	1/3	-
+2026-11-12	m2/rechte-rt-session-1112	fa20006073	10/22	-
+2026-11-12	m3/css-cibles-1111	b26f00f934	12/50	-
+2026-11-12	m3/css-var-1112	36b3475d66	1/8	-
+2026-11-12	m3/ln-ordre-w1-1112	bc4ce9fa4e	4/97	-
+2026-11-12	m3/ln-ordre-w1-2-1112	c6bf3ec98b	4/97	-
+2026-11-12	m3/ln-ordre-w2-1112	461291ca88	4/76	-
+2026-11-12	m3/ln-ordre-w2-2-1112	0e10269cac	4/76	-
+2026-11-12	m3/ln-ordre-w3-1112	3faa6d5c39	5/122	-
+2026-11-12	m3/ln-ordre-w3-2-1112	aadf1f73f9	5/122	-
+2026-11-12	m3/ln-ordre-w6-1112	2092874656	6/148	-
+2026-11-12	m3/t33-1112	96f8797043	84/800	-
+2026-11-12	a/chef-uniques-t38-klassen-1112	2b557e28f1	18/18	P
+2026-11-12	a/t18-1112	0606383add	162/162	P
+2026-11-12	m1/ba-09-komm-1111	0790a53245	269/323	P
+2026-11-12	m2/fuehrerschein-maske-1112	132839665b	83/83	P
+2026-11-12	m2/ketten-einmal-1112	83c1d65613	79/79	P
+2026-11-12	m2/t18-sicherung-1112	5f49bd5e95	190/211	P
+2026-11-12	m2/zero-g10-verlauf-maske-1111	02e5d83bde	158/160	P
+2026-11-12	m2/zero-g38-pdf-1111	aa0d06acb9	125/133	P
+2026-11-12	m2/zero-g42-spiegel-alarm-1111	0e8d0888bb	151/166	P
+2026-11-12	m3/perf-w1-verlauf-1112	2331a52873	33/35	P
+2026-11-12	m2/josan-ja4-1112	f1f541b36a	25/429	P
+2026-11-12	m2/koepfe-schluessel-1112	5d4a47e3d6	226/226	P
+2026-11-12	m3/css-cibles-modules-1111	9cf262fa10	42/77	P
+2026-11-12	m2/t18-worker-1112	2c794a57a5	302/329	P
+2026-11-12	m2/fautes-app-1112	0ca3da8a70	8/187	P
+2026-11-12	a/u-app1-lotc-fusion-1111	08540317c0	59/1095	P
+2026-11-13	m1/a3-lib-fix-1113	f32dc0cf2f	5/73	-
+2026-11-13	m1/a3-lib-wagon37-1113	7665285d40	4/19	-
+2026-11-13	m1/ba-23-T51-37-1113	1b1f2a83c7	29/29	-
+2026-11-13	m1/sans-npx-2-1113	e61b0dae91	1/1	-
+2026-11-13	m2/s-wagons37b-1113	ca94bc5303	12/115	-
+2026-11-13	m2/verw-c-38-1113	5963b21cbd	12/187	-
+2026-11-13	m3/t31-37-1113	e091301889	4/81	-
+2026-11-13	m3/t45-37-1113	e7ad8b75dc	1/1	-
+2026-11-13	m3/t50-38-voie-i-1113	6e517939a5	2/48	-
+2026-11-13	m1/a2-outils-premier-tour-1113	7607b4f111	12/175	P
+2026-11-13	m1/a3-sql-fix-1113	63a584b228	70/75	P
+2026-11-13	m1/ba-19-t38r16-1113	b909d071fb	170/178	P
+2026-11-13	m1/ba-20-t48-v2-1113	5eb5aae7b2	315/862	P
+2026-11-13	m1/sicht-334-css-1113	c4fdd09bca	6/82	P
+2026-11-13	m2/a2-partiels-mineures-1113	12a982274a	161/170	P
+2026-11-13	m2/q6-je-konto-1112	6602f2f88d	207/439	P
+2026-11-13	m2/s-lib37-waise-brouillon-1113	d33aa0e24f	95/95	P
+2026-11-13	m3/av02-38-1113	3238ef5132	8/162	P
+2026-11-13	m3/t36-w2-37-1113-wip	26cc4ec7c2	160/339	P
+2026-11-13	m3/t36-w2-38-1113-wip	13a47f4fc1	159/339	P
+2026-11-13	m3/sicht-38-ui-1113	b33a6a75e8	2/43	P
+2026-11-13	m1/ba-21-T05-37-1113	2fc7d0d5d7	12/181	P
+2026-11-14	m3/fix-verw-2-reste-39-1113	f2213a7a23	41/91	-
+2026-11-14	m3/t41-p47-cma-1114	763e437c2d	5/59	-
+2026-11-14	m3/t42-f3-plan-a-1114	d3863eee1b	1/1	-
+2026-11-14	m3/t42d-app37-1114	f4ac07fa46	8/8	-
+2026-11-14	m3/t42d-plan-b-1114	df6396b9b8	2/48	-
+2026-11-14	m4/t39-liens-1114	44ca5a7cb1	21/21	-
+2026-11-14	m4/t40-aktionen-1114	72e6993fba	2/3	-
+2026-11-14	m4/t40-f6-schluessel-1114	6b69caab79	1/1	-
+2026-11-14	m4/t40-socle-1114	d3882d13ba	3/51	-
+2026-11-14	m4/t40-verlauf-1114	8e4d5f40ea	10/70	-
+2026-11-14	m4/t40-vollzugriff-1114	12f56a1883	1/1	-
+2026-11-14	m4/t41-a11y-1114	da3aeb8841	17/377	-
+2026-11-14	m4/t41-a11y-p87-schalter-1114	e592a16743	48/282	-
+2026-11-14	m4/t41-registre-1114	b0ae5e39f4	46/163	-
+2026-11-14	m4/t41-vw04-maske-v2-1114	4c353e2e69	14/109	-
+2026-11-14	m4/t42-a11y-1114	951e0e35b0	18/397	-
+2026-11-14	m4/t42-auth-1114	86092c80b7	1/4	-
+2026-11-14	m4/t42-droits-1114	0804b25aff	2/12	-
+2026-11-14	m4/t42-p101-klartext-1114	963a75e242	13/13	-
+2026-11-14	m4/t42-p106-1114	e37822eac1	98/99	-
+2026-11-14	m5/t39-rouges-optA-1114	8aefe73c3c	17/17	-
+2026-11-14	m5/t41-c1a-1114	34d4d0e716	10/67	-
+2026-11-14	m5/t41-c8-unterkunft-1114	9b02e7da68	30/421	-
+2026-11-14	m5/t41-c9-1114	d9a61c226b	139/262	-
+2026-11-14	m5/t41-p57b-1114	ab5509ae58	155/351	-
+2026-11-14	m5/t41-vw06-1114	bcf7430a3a	92/92	-
+2026-11-14	m5/t42-c6b-1114	fc756f7ea1	2/2	-
+2026-11-14	m5/t42-leerstand-1114	636b59b9f5	30/445	-
+2026-11-14	m5/t42-pn-20-1114	0d922fa489	71/297	-
+2026-11-14	m5/t42-sm14-1114	984dc99181	8/8	-
+2026-11-14	m5/t42-sql-1114	c006992578	69/69	-
+2026-11-14	m5/t42-w2-datenschicht-1114	1280363b2f	43/87	-
+2026-11-14	m1/ba-18-t03-v2-1113	f70bdbf473	39/297	P
+2026-11-14	m3/t40-p15-cma-1114	b471c3b4b4	5/25	P
+2026-11-14	m5/t41-ba04-1114	df9b374a42	1/1	P
+2026-11-14	m5/t41-c5-1114	c5f2951ad7	105/514	P
+2026-11-14	m5/t41-fakten-uk-1114	5c26ef7e87	11/11	P
+2026-11-14	m5/t41-sql-1114	c261b8ce7f	194/194	P
+2026-11-14	m5/t41-plan-b-1114-r	b37b381497	90/1363	P
+2026-11-14	m3/t40-p25-cma-1114	acd3fd9fea	3/44	P
+2026-11-14	m5/t41-fz02-1114	78e8302d8a	4/4	P
+2026-11-14	m5/t41-material-1114	f4a6868fa8	23/461	P
+2026-11-14	m5/t42-material-1114	28b5deb825	22/179	P
+2026-11-14	m5/t42-pn18-1114	9ab33f87d4	29/33	P
+2026-11-14	m3/t40-lz-1114	6fc88ec069	12/181	P
+2026-11-14	m5/t40-p18-verw-1114	982307821e	24/157	P
+2026-11-14	m3/t42-lm-1114	7fb66a34e3	80/1457	P
+2026-11-14	m5/t42-lm-1114-r	2cd448f71c	80/1457	P
+2026-11-14	m4/t42-sql-b14-1114	68a748a8e6	426/4923	P
+2026-11-14	m4/t42-sql-v2-1114	89d92b94da	426/4923	P
+2026-11-14	m4/t42-sql-h10-1114	11e43335e7	430/5017	P
+2026-11-14	m4/t42-sql-p94-1114	e8a19d20de	426/5076	P
+2026-11-14	m3/lohnein-t1-40-1114	6295d9404d	70/385	P
+2026-11-14	m5/t40-aenderung-geste-1114	a06ed92e59	45/116	P
+2026-11-14	m3/b5-entscheidung-39-1113	704907f1ed	117/296	P
+2026-11-14	m3/t41b-ln-a-1114	0b716483cf	24/515	P
+2026-11-14	m3/t42-ma-a-1114	3c7971a664	22/535	P
+2026-11-14	m5/t41-c2a-1114	ce3a2a0192	174/211	P
+2026-11-15	m4/hotfix-1115-plan-doppel	c46feaf0f4	35/51	-
+2026-11-15	m4/hotfix-1115-plan-doppel-perf	a6c96a80cc	24/35	-
+2026-11-15	m4/t44-rollen-rechte-1115	56837895db	8/8	-
+2026-11-15	m5/t41-ks04-fix-1115	8b16b09145	1/10	-
+2026-11-15	m6/diag-gel41-gatesweep-1115	b736031723	9/19	-
+2026-11-15	m6/diag-gel41-gatesweep-f6-1115	4cebc8f85b	12/262	-
+2026-11-15	m4/hotfix-1115-archiv-weg-sql	c60b43ca59	81/91	P
+2026-11-15	m4/hotfix-1115-fehlt-absent	34562ee3b0	4/85	P
+2026-11-15	m4/t42-c11-c12-b10-1114	b25c30862e	2/18	P
+2026-11-15	m4/t42-nav37-korrektur-1115	62cdff915d	1/19	P
+2026-11-15	m4/t42-sql-p89-1114	bf37dd313e	426/5133	P
+2026-11-16	m3/t44-41-c8-1116	a5455fb4aa	1/1	-
+2026-11-16	m3/t44-41-p37-1116	2c2ae55aeb	1/22	-
+2026-11-16	m3/t44-41-p38-1116	314aa3244b	3/61	-
+2026-11-16	m3/t44-41-p38-1116b	8233cf97cc	3/63	-
+2026-11-16	m3/t44-41-p39-1116b	3da98dfae1	4/91	-
+2026-11-16	m3/t44-41-p44-1116	e6e6562c01	1/24	-
+2026-11-16	m3/t44-41-p47-1116	337865a5c1	10/112	-
+2026-11-16	m3/t44-41-sm04-1116	95b32bfbcb	2/43	-
+2026-11-16	m3/t44-c11-1116	e8e7f73945	1/4	-
+2026-11-16	m3/t44-p1-p54b-1116	5d9a910bde	44/45	-
+2026-11-16	m3/t44-p60a-mqprofil-1116	b3217ba1d1	16/57	-
+2026-11-16	m3/t44-p90-1116	f5a02971cc	2/27	-
+2026-11-17	m3/t44-p60a-sur1125e-1117	7387eb639c	16/57	-
+2026-11-17	m6/akte-mit-checkliste	ac3c40f12b	2/11	-
+2026-11-17	m6/glocke-panel-1117	ff938176ae	130/179	-
+2026-11-17	m6/lohn-fz-ab-okt-1117	8c67346898	1/5	-
+2026-11-17	m6/ma-karte-lesefehler-1117	9c56804e62	2/2	-
+2026-11-17	m6/ma-ln-suivi-v2	6d96f0e523	57/139	-
+2026-11-17	m6/ma-status-heute-1117	c89632c1dc	1/21	-
+2026-11-17	m6/nachfuehren-auf-kommando-1117	cba05da740	12/121	-
+2026-11-17	m6/pflicht-liste	43a451c55a	8/153	-
+2026-11-17	m3/t44-p56-libelle-1117	52c2191e90	20/21	P
+2026-11-17	m6/lohn-schreibmatrix-ist-schritte-1117	8974c1baeb	34/34	P
+2026-11-17	m6/eslint-central-1117	f37c5e69ef	52/54	P
+2026-11-17	m6/lohn-b1-1117	49ef76ce75	4/51	P
+2026-11-17	m6/lohn-b1b-1117	f0754a6258	4/53	P
+2026-11-17	m6/lohn-a2-appjsx-1117	75b3292d7f	53/73	P
+2026-11-17	m6/lohn-c2-bulletin-1117	5f8c1b4863	53/79	P
+2026-11-17	m6/lohn-ist-gilt-1117	047ea635ad	16/251	P
+2026-11-17	m6/ln-gedreht-label-1117	729ffff463	158/2041	P
+2026-11-17	m6/lohn-ist-tor-eigen-1128	90ea28728b	2/28	P
+2026-11-17	m6/lohn-up-teilzeit-1117	8a2ae44afb	1/19	P
+2026-11-17	m6/lohn-c1-abrechnung-gilt-1117	a1e6afe219	23/327	P
+2026-11-17	m6/lohn-ist-schritte-1117	68f0ba72b6	27/309	P
+2026-11-17	m6/lohn-c1-abrechnung-fenster-1117	ef8b46550e	28/313	P
+2026-11-17	m6/lohn-a3-uez-wochentag-1117	38a81a07d1	28/366	P
+2026-11-17	m6/lohn-d2-abzug-verfuegbar-1117	5599e7bd30	32/333	P
+2026-11-17	m6/lohn-refus-gewinnt-1117	d357a2b537	29/362	P
+2026-11-17	m6/lohn-c5-nacht-gestern-1117	fa223600a9	28/385	P
+2026-11-17	m6/lohn-c3-pause-abrechnung-1117	5692ddc5e6	28/402	P
+2026-11-17	m6/lohn-b4-krank-kette-1117	b939e880f7	28/414	P
+2026-11-17	m6/lohn-d7-azk-journal-tag-1117	9f459ccc5c	27/431	P
+2026-11-17	m6/lohn-d6-verlauf-jahr-1117	e7709f745a	27/465	P
+2026-11-17	m6/lohn-a1-feiertag-lesen-1117	55aaaa69fb	29/510	P
+2026-11-17	m6/lohn-d5-monat-pdf-spalten-1117	fa469a3ce6	28/507	P
+2026-11-17	m6/lohn-ist-schritte-rolle-1117	08080f280f	29/519	P
+2026-11-17	m6/lohn-q3-ist-freigabe-banc-1117	0088a0e9f3	29/510	P
+2026-11-17	m6/lohn-fiche-a1-casse-1117	d407f8744f	29/533	P
+2026-11-17	m6/lohn-signal-verbunden-tor-1117	23058bdfdb	29/533	P
+2026-11-18	m6/hf-fuhrpark-uebergabe-1118	295510a3fa	95/572	-
+2026-11-18	m6/hotfix-direct-1128	2918eb0192	3/43	-
+2026-11-18	m6/komm-chev-gruppe-1129g	adcbbcca30	3/20	-
+2026-11-18	m6/komm-toast-chev-1129g	d5e9dc30ec	3/10	-
+2026-11-18	m6/projektierung-fa-telefon-1118	7567f7f41f	5/70	-
+2026-11-18	m6/projektierung-fa-telefon-1129b	517bef32c0	5/70	-
+2026-11-18	m6/lohn-uez-editor-sperre-1118	7b1d3897b5	2/20	P
+2026-11-18	m6/lohn-uez-editor-sperre-1118-1b38	83f2c2f83e	5/29	P
+2026-11-18	m6/lohn-uez-wochentag-sperre-1118	11ac1def71	2/4	P
+2026-11-18	m6/eslint-central-1129c	c31357e671	52/54	P
+2026-11-18	m6/lohn-ist-durchfuehrung-1118	255e49abfb	5/42	P
+2026-11-19	m6/hf-oublis-41-42-1119	273a0d4838	35/35	P
+2026-11-19	m6/hf-oublis-41-42-2-1119	02e3d0ecbd	35/35	P
+2026-11-19	m6/hf-homonym-lesen-1119	36f5b3216a	152/152	P
+2026-11-19	m6/hf-homonym-lesen-2-1119	24aa0e2c25	143/143	P
+2026-11-19	m6/hf-homonym-server-1119	30a43f7346	1089/1089	P
+2026-11-19	m6/hf-homonym-server-2-1119	108ed0915a	1080/1080	P
+2026-11-20	m6/hf-entzogen-karte-1119	6345b26513	1/16	-
+2026-11-20	m6/hf-entzogen-karte-2-1120	e503898796	1/23	-
+2026-11-20	m6/hf-entzogen-karte-3-1120	9fbb96ed11	2/26	-
+2026-11-22	m8/nuit-sakra-heute-1122	62006825d6	14/14	-
+2026-11-22	m8/nuit-oublis-41-42-v8j-1122	5cc6df3d56	35/35	P
+2026-11-22	m8/nuit-homonym-v8k-1122	ec87168167	1513/1513	P
+2026-11-12	a/chef-uniques-magold-1111	1/1		I
+2026-11-12	a/g13-demo-1112	4/40		I
+2026-11-11	a/train-32-chaine-31d-1111	652/9502		I
+2026-11-17	asm/hf-1126-cand	202/4513		I
+2026-11-17	asm/hf-1126-gs-cand	231/4608		I
+2026-11-17	asm/hf-1126b-cand	214/4638		I
+2026-11-17	asm/hf-1126b-cand2	162/2410		I
+2026-11-17	asm/hf-1126b-cand3	161/2133		I
+2026-11-17	asm/hf-1126b-cand4	161/2133		I
+2026-11-17	asm/hf-1126b-cand5	161/2134		I
+2026-10-22	bugs947/integration	318/789		I
+2026-11-08	claude/ma-design-3	684/748		I
+2026-11-06	claude/serene-cray-0ys45e	239/815		I
+2026-11-08	coord/essai-train-ma-4	2629/13160		I
+2026-11-06	coord/h3-backup	61/68		I
+2026-11-06	coord/h3-verwaltung	11/11		I
+2026-11-06	coord/train-A	99/131		I
+2026-11-06	coord/train-notfall	16/342		I
+2026-11-06	coord/train21-wip	632/854		I
+2026-10-28	ext/kasten-hinweise	29/29		I
+2026-10-28	ext/kasten-hinweise-2	14/14		I
+2026-10-28	ext/train-r354-vor	4/54		I
+2026-10-28	ext/train-r355-gehilfe	62/387		I
+2026-10-30	ext/train-r363.2	9/163		I
+2026-10-30	ext/train-r363.3	24/538		I
+2026-10-30	ext/train-r363.4k	31/715		I
+2026-10-29	fix/k4-alt-s03	1/1		I
+2026-11-12	m2/noms-v3-1112	2128/2129		I
+2026-11-11	m2/verwaltung-ad4-prorata-1111	145/298		I
+2026-11-11	m2/zero-verwaltung-av-1111	46/199		I
+2026-11-14	m3/gf-profil-38-l6-1113-wip	16/42		I
+2026-11-14	m4/train40-cand-1114	13/212		I
+2026-11-14	m4/train41-cand-1114	20/463		I
+2026-11-14	m4/train42-cand-1114	20/463		I
+2026-11-17	m6/hf7v2-notfall-grund	1/17		I
+2026-11-17	m6/lohn-a1-alteditor-1117	53/98		I
+2026-11-21	m6/pile-v8f-1121	62/1272		I
+2026-11-21	m6/pile-v8f2-1121	54/155		I
+2026-11-21	m6/pile-v8f3-1121	5/106		I
+2026-11-22	m6/pile-v8j-1122	50/50		I
+2026-10-27	release/2.1	25/244		I
+2026-10-30	rettung/k3-ma-schale-merge	61/84		I
+2026-10-22	sim5/integration	139/950		I
+2026-10-22	sim5/korrektur-o5	21/33		I
+2026-10-23	sim5/provenance-1a1	4/4		I
+2026-10-22	sim5/train-2-istzeiten	29/700		I
+2026-10-31	wip/k1-train-4	21/21		I

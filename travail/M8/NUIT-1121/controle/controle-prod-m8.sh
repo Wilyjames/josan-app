@@ -58,6 +58,18 @@ for k in $(git grep -ohE "[a-z0-9_]+:[a-z0-9_]+_1121" "$PROD" -- src ':!src/**/_
   if e="$(exception "$k")"; then case "$e" in PLANIFI*) plan=$((plan+1)); ETEINT="$ETEINT\n  PLANIFIÉE $k — $e";; *) ETEINT="$ETEINT\n  EXCEPTÉE  $k — $e";; esac; continue; fi   # 22.11 : une clé PLANIFIÉE reste ouverte jusqu'à son allumage
   eteintes=$((eteintes+1)); ETEINT="$ETEINT\n  ÉTEINTE   $k (carte : « ${v:-absente} »)"
 done
+# 22.11 07:16Z (M3 jwdi) : les 432 lots de l audit yml2 (AUDIT-432-yml2.tsv), SANS fenêtre de temps. Un lot est clos s il est
+# en prod (ancêtre ou cherry vide) ou excepté par écrit (M3/propriétaire, décision E2 comprise). Sinon : OUVERT, et la nuit n est pas close.
+AUD="$ICI/AUDIT-432-yml2.tsv"; aok=0; aexc=0; aouv=0; aint=0; AOUV=""
+if [ -f "$AUD" ]; then while IFS=$'\t' read -r d b t n g; do case "$d" in ""|\#*) continue;; esac
+  h="$(git rev-parse -q --verify "origin/$b^{commit}" 2>/dev/null)" || { git fetch -q origin "+refs/heads/$b:refs/remotes/origin/$b" 2>/dev/null; h="$(git rev-parse -q --verify "origin/$b^{commit}" 2>/dev/null)"; } || { aint=$((aint+1)); AOUV="$AOUV\n  INTROUVABLE $b @$t"; continue; }
+  if git merge-base --is-ancestor "$h" "$PROD" 2>/dev/null || [ -z "$(git cherry "$PROD" "$h" 2>/dev/null | grep '^+')" ]; then aok=$((aok+1)); continue; fi
+  if exception "$b" >/dev/null; then aexc=$((aexc+1)); continue; fi
+  aouv=$((aouv+1)); AOUV="$AOUV\n  OUVERT    $b @${h:0:10} ($g, $d)"
+done < "$AUD"
+echo "audit yml2 (432, sans fenêtre) : en prod $aok · exceptés par écrit $aexc · OUVERTS sans décision $aouv · introuvables $aint"
+[ -n "$AOUV" ] && [ -n "$AUDIT_DETAIL" ] && printf "$AOUV\n"; fi
+man=$((man+aouv+aint))
 echo "clés de la nuit dans le code servi : $ncles · éteintes sans exception : $eteintes · planifiées (éteintes, ouvertes) : $plan"
 [ -n "$ETEINT" ] && printf "$ETEINT\n"
 if [ "$man" -eq 0 ] && [ "$eteintes" -eq 0 ] && [ "$plan" -eq 0 ]; then echo "VERDICT : TOUT EST EN PROD — la nuit peut être close."; exit 0; fi
