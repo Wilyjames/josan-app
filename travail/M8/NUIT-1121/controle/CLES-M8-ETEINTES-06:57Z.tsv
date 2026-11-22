@@ -1,35 +1,35 @@
-état	clé	fiche (auteur)
-PLANIFIÉE	abwesenheit:waechter_nicht_beim_lesen_1121	M8
-ÉTEINTE	anschlaege:version_signiert_1121	M8.personal
-PLANIFIÉE	bestaetigung:erinnern_glocke_1121	M8
-PLANIFIÉE	bestaetigung:zuruecknehmen_refus_bleibt_1121	M8.material
-ÉTEINTE	chat:bearbeitung_glocke_1121	M8
-ÉTEINTE	datum:klartext_gespeicherte_texte_1121	M8.projektierung
-ÉTEINTE	dispoteam:glocke_hintergrund_1121	M8
-PLANIFIÉE	einreichen:krank_datum_de_1121	M8.personal
-ÉTEINTE	fahrgemeinschaft:handfahrten_glocken_1121	F3
-PLANIFIÉE	fuhrpark:abzug_glocke_zurueck_1121	M8.fuhrpark
-ÉTEINTE	fuhrpark:schaden_monat_zu_warnung_1121	M8.fuhrpark
-ÉTEINTE	glocke:retrait_attend_envoi_1121	M8.material
-ÉTEINTE	ketten:spaete_lesung_verworfen_1121	M8.css-desktop
-ÉTEINTE	kraftstoff:anfrage_glocke_weg_1121	M8.fuhrpark
-ÉTEINTE	kraftstoff:chat_zuruecknehmen_knopf_1121	M8.fuhrpark
-ÉTEINTE	kraftstoff:offline_vorbehalt_1121	M8
-ÉTEINTE	ln:entfernen_reihenfolge_1121	M8.ma
-PLANIFIÉE	lohn:abrechnung_loeschen_glocke_1121	M8.lohn
-EXCEPTÉE	ma:homonym_rest_maid_1121	M8
-PLANIFIÉE	ma:lohn_neu_marke_1121	M8.lohn
-ÉTEINTE	ma:plan_pastille_n1_1121	M8
-PLANIFIÉE	ma:refus_glocke_msgs_1121	M8.material
-EXCEPTÉE	ma:sakra_maid_1121	M8
-EXCEPTÉE	maheute:homonym_maid_1121	M8
-ÉTEINTE	notifications:ma_ziel_unterkunft_anker_1121	M8.projektierung
-ÉTEINTE	planung:ersetzt_hinweis_1121	M8
-ÉTEINTE	schulung:zuweisung_glocke_1121	M8
-ÉTEINTE	storage:mem_version_geparkt_1121	M8
-PLANIFIÉE	team:machat_glocke_gelesen_1121	M8.material
-ÉTEINTE	unterkunft:bett_glocke_ein_traeger_1121	M8.projektierung
-PLANIFIÉE	verwaltung:einsatzfreigabe_glocke_1121	M8.personal
-PLANIFIÉE	zeit:checkin_korrektur_glocke_1121	M8.lohn
-PLANIFIÉE	zeitbefund:ist_abweichung_glocke_1121	M8.material
-PLANIFIÉE	zeitbefund:ist_abweichung_ok_refus_1121	M8.projektierung
+état	clé	fiche (auteur)	décision
+PLANIFIÉE	abwesenheit:waechter_nicht_beim_lesen_1121	M8	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+ÉTEINTE	anschlaege:version_signiert_1121	M8.personal	À ALLUMER (n462, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+PLANIFIÉE	bestaetigung:erinnern_glocke_1121	M8	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+PLANIFIÉE	bestaetigung:zuruecknehmen_refus_bleibt_1121	M8.material	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+ÉTEINTE	chat:bearbeitung_glocke_1121	M8	À ALLUMER (n473, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	datum:klartext_gespeicherte_texte_1121	M8.projektierung	À ALLUMER (n474, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	dispoteam:glocke_hintergrund_1121	M8	À ALLUMER (n475, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+PLANIFIÉE	einreichen:krank_datum_de_1121	M8.personal	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+ÉTEINTE	fahrgemeinschaft:handfahrten_glocken_1121	F3	À ALLUMER (n479, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+PLANIFIÉE	fuhrpark:abzug_glocke_zurueck_1121	M8.fuhrpark	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+ÉTEINTE	fuhrpark:schaden_monat_zu_warnung_1121	M8.fuhrpark	À ALLUMER (n485, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	glocke:retrait_attend_envoi_1121	M8.material	À ALLUMER (n486, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	ketten:spaete_lesung_verworfen_1121	M8.css-desktop	À ALLUMER (n495, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	kraftstoff:anfrage_glocke_weg_1121	M8.fuhrpark	À ALLUMER (n496, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	kraftstoff:chat_zuruecknehmen_knopf_1121	M8.fuhrpark	À TRANCHER par CTRL (n498, M6 a9nj) : fiche laisse ouvert « Kein Server-Auslöser »
+ÉTEINTE	kraftstoff:offline_vorbehalt_1121	M8	À ALLUMER (n499, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	ln:entfernen_reihenfolge_1121	M8.ma	À ALLUMER (n501, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+PLANIFIÉE	lohn:abrechnung_loeschen_glocke_1121	M8.lohn	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+EXCEPTÉE	ma:homonym_rest_maid_1121	M8	PLANIFIÉE propriétaire « Oui allume » (sakra ×3)
+PLANIFIÉE	ma:lohn_neu_marke_1121	M8.lohn	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+ÉTEINTE	ma:plan_pastille_n1_1121	M8	À ALLUMER (n505, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+PLANIFIÉE	ma:refus_glocke_msgs_1121	M8.material	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+EXCEPTÉE	ma:sakra_maid_1121	M8	PLANIFIÉE propriétaire « Oui allume » (sakra ×3)
+EXCEPTÉE	maheute:homonym_maid_1121	M8	PLANIFIÉE propriétaire « Oui allume » (sakra ×3)
+ÉTEINTE	notifications:ma_ziel_unterkunft_anker_1121	M8.projektierung	À ALLUMER (n510, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	planung:ersetzt_hinweis_1121	M8	À ALLUMER (n512, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	schulung:zuweisung_glocke_1121	M8	À ALLUMER (n514, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+ÉTEINTE	storage:mem_version_geparkt_1121	M8	À TRANCHER par CTRL + M3 (n515, M6 a9nj) : noyau storage.js, base CAS de state:conf2 (paie)
+PLANIFIÉE	team:machat_glocke_gelesen_1121	M8.material	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+ÉTEINTE	unterkunft:bett_glocke_ein_traeger_1121	M8.projektierung	À ALLUMER (n519, tri M6 a9nj) : an, l.1390, cmp-paie IDENTIQUE, CTRL, après v8j +5, une à la fois
+PLANIFIÉE	verwaltung:einsatzfreigabe_glocke_1121	M8.personal	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+PLANIFIÉE	zeit:checkin_korrektur_glocke_1121	M8.lohn	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+PLANIFIÉE	zeitbefund:ist_abweichung_glocke_1121	M8.material	PLANIFIÉE M3 (EXCEPTIONS.tsv)
+PLANIFIÉE	zeitbefund:ist_abweichung_ok_refus_1121	M8.projektierung	PLANIFIÉE M3 (EXCEPTIONS.tsv)
