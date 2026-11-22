@@ -462,7 +462,7 @@ const geschlossenGetroffen = async (alle, kondition, satz) => {
     geschlosseneMonate(await abschlussRepository.list()));
   return m ? tt(satz).replace("{monat}", m) : null;
 };
-export const VMA_GESCHLOSSEN_SCHALTER = "lohn:vma_regel_geschlossen"; export const FREIGABE_LESEFEHLER_SCHALTER = "lohn:freigabe_sperre_lesefehler";   // S5 (c-lohn1, 11.11) : sous ce schalter (AUS), Freigaben illisibles = verrou fermé
+export const VMA_GESCHLOSSEN_SCHALTER = "lohn:vma_regel_geschlossen"; export const FREIGABE_LESEFEHLER_SCHALTER = "lohn:freigabe_sperre_lesefehler"; export const FREIGABE_401_SCHALTER = "lohn:freigabe_sperre_401_1122";   // S5 (c-lohn1, 11.11) : sous ce schalter (AUS), Freigaben illisibles = verrou fermé · n°678 ⑥ (M8, 22.11, AUS) : FREIGABE_401_SCHALTER, une lecture tombée en 401 (sitzungTotMelden, aucun Lesefehler) ferme aussi le verrou — fiche docs/schalter/lohn-freigabe-sperre-401-1122.md
 const schalterIst = async (s) => { try { const { schalterAn } = await import("../../data/backendFlag.js"); return schalterAn(s) === true; } catch { return false; } }; async function vmaGeschlossenSperreAn() {
   try {
     const { schalterAn } = await import("../../data/backendFlag.js");
@@ -486,8 +486,8 @@ const _lohnRepositoryRoh = {
   async konfig() { return anwenden(await kv.konfig()); },
 
   /** Toutes les lignes de Freigabe (objet clé → rec). */
-  async freigaben() {
-    const l = await sGet(LOHN_FREIGABE_KEY, {});
+  async freigaben(aus) {
+    const l = await sGet(LOHN_FREIGABE_KEY, {}, aus);   // n°678 : `aus` (facultatif) apprend à freigabeSperre si la lecture est tombée, et pourquoi (sGet F27)
     return l && typeof l === "object" && !Array.isArray(l) ? l : {};
   },
 
@@ -496,7 +496,7 @@ const _lohnRepositoryRoh = {
    *  test écrit ailleurs finirait par dire autre chose (`buero.js#eintragen`
    *  et `#bearbeiten` la posent avant d'écrire une heure). */
   async freigabeSperre({ monat, mitarbeiterId }) {
-    const alle = await _lohnRepositoryRoh.freigaben(); if (leseFehlerFuer([LOHN_FREIGABE_KEY]) && await schalterIst(FREIGABE_LESEFEHLER_SCHALTER)) return `${tt("Freigaben nicht lesbar")} (${clean(monat)}) — ${tt("bitte neu laden")}`;
+    const gef = { gefallen: null }; const alle = await _lohnRepositoryRoh.freigaben(gef); if ((leseFehlerFuer([LOHN_FREIGABE_KEY]) && await schalterIst(FREIGABE_LESEFEHLER_SCHALTER)) || (gef.gefallen === "sitzung" && await schalterIst(FREIGABE_401_SCHALTER))) return `${tt("Freigaben nicht lesbar")} (${clean(monat)}) — ${tt("bitte neu laden")}`;
     const f = alle[freigabeSchluessel(monat, mitarbeiterId)] || null;
     if (!f || f.status !== FREIGEGEBEN) return null;
     return `${tt("Der Lohn ist freigegeben")} (${clean(monat)}) — ${tt("erst Freigabe zurücknehmen (mit Grund)")}`;
