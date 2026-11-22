@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 03:29 (Berlin). 447 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 03:31 (Berlin). 447 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -277,7 +277,7 @@ Mis à jour : 22/11 03:29 (Berlin). 447 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) EN PROD (v8g) ; clé AUS ; R9 staging voie (a) LANCÉ 02:29Z (agent M6, seul R9) : fiches fictives par geste de l'app sous un compte r9 qui a déjà schreiben.stammdaten, sans DELETE, sans Verwaltung, sans écriture SQL directe |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) EN PROD (v8g) ; clé AUS ; R9 voie (a) ARRÊTÉ AVANT P0 (02:30Z, 0 écriture) : le droit schreiben.stammdaten n'existe pas sur staging ; le seul compte r9 avec mitarbeiter.write est admin (interdit) ; le renommage par l'app reporte le nom dans le plan (umbenennen_plan_nachziehen), donc RENOMMÉE ne se forme pas ainsi ; décision M3/CTRL attendue |
 | 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z ; attend M3 (b)+(c) |
 
 ## Train des bancs (5)

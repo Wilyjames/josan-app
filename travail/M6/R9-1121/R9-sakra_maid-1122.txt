@@ -1,0 +1,61 @@
+R9 STAGING — AFFICHAGE — clé ma:sakra_maid_1121 (lot n°148, alignement), 2e passage, « voie (a) »
+22.11.2026, 02:28:51Z → 02:30:34Z. Staging seul. Code : wt-skript, non modifié. Staging sert v8h 563ba21285 (index-DmUOgyM6.js).
+Aucun nom de personne réelle, aucun montant de paie, aucun secret dans ce rapport.
+
+VERDICT : ARRÊTÉ AVANT P0 (condition 1 de la voie (a) non remplie). Rien n'est joué, rien n'est écrit.
+- AUS : NON VU (pas joué).
+- AN RENOMMÉE : NON VU.
+- AN HOMONYME : NON VU.
+- Clé jamais touchée : AUS du début à la fin.
+
+POURQUOI ARRÊTÉ
+- La voie (a) exige un compte r9-*@example.invalid qui a DÉJÀ le droit schreiben.stammdaten.
+- SQL de lecture (02:29:48Z, 02:29:58Z, 02:30:05Z, 02:30:15Z) :
+  - « schreiben.stammdaten » n'existe pas sur staging : absent de rechte_katalog, absent de role_permissions.
+    Les seuls droits voisins sont schreiben.stammdaten_import (administrator, geschaeftsfuehrung, teamleiter)
+    et mitarbeiter.write (catalogue : master, chefin, verwaltung, teamleiter).
+  - Aucun compte @example.invalid n'a hat_recht_fuer(…, 'schreiben.stammdaten') = vrai (0 ligne).
+  - Les 5 comptes r9 :
+    r9-buero-1118 (disposition, rôles {fuhrpark}) : stammdaten non, plan non, verwaltung non, mitarbeiter.write non.
+    r9-lohn-1118 (disposition, {lohn}) : rien de tout cela.
+    r9-ma-1118 (mitarbeiter, {mitarbeiter}) : rien.
+    r9-sakra-1118 (mitarbeiter, {mitarbeiter}) : rien.
+    r9-m6-1117 (disposition, 14 rôles dont administrator et verwaltung) : mitarbeiter.write oui, stammdaten non.
+      Ce compte est une session admin : interdit (condition 2). Il n'a pas non plus schreiben.stammdaten.
+- Je ne donne aucun droit (condition 1). Je ne prends pas le compte admin (condition 2). Donc STOP.
+- Les conditions 4 à 9 n'ont pas été atteintes : aucune session ouverte, aucune donnée fictive créée.
+
+CE QU'IL FAUT POUR DÉBLOQUER (à décider par M3 / CTRL)
+- Soit nommer le droit exact attendu sur staging (mitarbeiter.write ? schreiben.stammdaten_import ?),
+  et un compte r9 non admin qui le porte DÉJÀ. Aujourd'hui il n'y en a aucun.
+- Soit un semis staging décidé par M3 (2e fiche homonyme + case Sakra à l'ancien nom), hors voie (a).
+- Rappel du premier R9 : le renommage de l'app (mitarbeiter_umbenennen) reporte le nouveau nom dans les cases
+  du plan (stammdaten:umbenennen_plan_nachziehen = an). Même avec le bon compte, il faut une semaine où ce report
+  ne s'applique pas, sinon le cas RENOMMÉE ne se forme pas.
+- Condition 5 non vérifiée : pas de geste Sakra du dimanche 22.11 connu pour r9-buero (premier R9).
+
+GESTES HORODATÉS (heures prises avec date -u dans la même commande)
+02:28:51Z lecture du premier R9 et du lot 148. PAUSE absent (contrôlé une fois, aucun geste ensuite).
+02:29:10Z → 02:30:15Z SQL de lecture : tables de droits, comptes r9, catalogue, droits voisins.
+02:30:28Z carte staging relue (lecture seule) : voir CARTE.
+02:30:34Z cloches relues : voir ÉCRITURES.
+Aucun autre geste.
+
+ÉCRITURES (staging)
+- Aucune. 0 écriture prévue faite, 0 écriture imprévue.
+- Pas de mot de passe neuf (aucune connexion), pas de clé ON/OFF, pas de DELETE, pas de SQL d'écriture.
+- Cloches : 13082 (dont 225 au-fehlt) à 02:30:15Z / 02:30:34Z. Aucune session : pas d'après distinct, rien n'a pu en ajouter.
+- Verwaltung jamais ouvert, aucune session admin, aucune session du tout. Production jamais touchée.
+
+CARTE
+                 relue (02:30:28Z)
+read_from        1038 clés · md5 745a976097b3 (carte-md5.mjs) ; md5(value::text) a56459347c11a65afc9900834c07fcea
+clé              absente (AUS = prod)
+- Note : 1038 clés hors notre clé (1037 au premier R9) ; une autre clé a été posée entre-temps, pas par moi.
+- P4 = P0 par construction (aucune écriture). Pas de 2e relecture faite.
+
+DONNÉES FICTIVES QUI RESTENT
+- Aucune créée dans ce passage.
+
+CAPTURES
+- Aucune. Dossier créé vide : /tmp/claude-0/-home-user-josan-app/2e98bbe7-def5-599f-a6c2-f5f188e5ee30/scratchpad/r9-sakra2/
