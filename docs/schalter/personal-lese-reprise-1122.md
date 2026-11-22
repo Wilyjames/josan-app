@@ -54,3 +54,14 @@ Cause : sous AN la requête finit en erreur, donc périmée ; chaque montage d'u
 Correctif, sous la même clé : un montage ne relance la requête en erreur que si aucune lecture n'est en vol et que la dernière est finie depuis 30 s
 (`PERSONAL_LESE_RUHE_MS`, le `staleTime` de la maison — la cadence de AUS). « Erneut versuchen » relit toujours tout de suite.
 Focus de fenêtre : sans effet (`refetchOnWindowFocus: false` global). AUS : inchangé, rien de ce code n'est appelé.
+
+### Revue M8 (22.11) — « déjà lu, puis panne »
+
+`retryOnMount` ne joue que pour une requête SANS donnée. Lue une fois, la requête en erreur garde sa donnée périmée et les montages passaient par `refetchOnMount`.
+La même garde y est posée (`refetchOnMount: (q) => q.state.status !== "error" || personalMontageDarfLesen()`), lue au montage.
+
+| Scénario (une lecture réussie, puis 60 s de panne, montages toutes les 5 s) | AUS | AN avant | AN après |
+|---|---|---|---|
+| avec miroir (la valeur tardive remplace l'erreur) | 20 (2 lectures) | 24 (5) | 20 (2) |
+| avec miroir, + focus + réseau | 20 (2) | 24 (5) | 20 (2) |
+| sans miroir (l'erreur reste, avec la donnée) | 16 (2) | **48 (12)** | 16 (2) |

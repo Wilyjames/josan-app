@@ -106,6 +106,8 @@ async function panne(karte, o = {}) {
     ab = montieren(opt);
     await vi.advanceTimersByTimeAsync(31000);   // lue, puis périmée (staleTime 30 s)
     if (QC.getQueryState(KEY)?.status !== "success") throw new Error("banc : la première lecture devait réussir");
+    //  `ohneSpiegel` : onglet sans miroir ni mémoire — la valeur tardive ne peut pas remplacer l'erreur, elle RESTE (avec la donnée).
+    if (o.ohneSpiegel) { for (const k of Object.keys(ST.MEM)) delete ST.MEM[k]; ST.kontoWerteVergessen(); ST.spiegelVergessen(); }
     antwort = o.antwort || (() => json({ message: "bank" }, 503));
     anfragen.length = 0; t0 = Date.now(); lesungen = 0;
   } else ab = montieren(opt);
@@ -170,6 +172,13 @@ describe("n°251 · 60 s de panne (503) : AN n'émet pas plus de requêtes que A
   it("④c DÉJÀ LU, puis panne, tout ensemble (focus, réseau, montages) : AN ≤ AUS", async () => {
     const { aus, an } = await messen("④c déjà lu, tout", { vorgelesen: true, fokus: true, netz: true, montagen: true });
     expect(an.n, `AN ${an.n} (${an.lesungen} lectures) contre AUS ${aus.n} (${aus.lesungen})`).toBeLessThanOrEqual(aus.n);
+  }, 120000);
+
+  it("④d DÉJÀ LU, puis panne SANS miroir (l'erreur reste, avec la donnée périmée) + montages : AN ≤ AUS", async () => {
+    const { aus, an } = await messen("④d déjà lu, sans miroir, montages", { vorgelesen: true, ohneSpiegel: true, montagen: true });
+    expect(an.status).toBe("error");
+    expect(an.n, `AN ${an.n} (${an.lesungen} lectures) contre AUS ${aus.n} (${aus.lesungen})`).toBeLessThanOrEqual(aus.n);
+    expect(an.lesungen).toBeLessThanOrEqual(aus.lesungen);
   }, 120000);
 
   it("⑤ tout ensemble + deux clics « Erneut versuchen » (20 s, 40 s) : AN ≤ AUS ; les lectures AN = montage + clics", async () => {

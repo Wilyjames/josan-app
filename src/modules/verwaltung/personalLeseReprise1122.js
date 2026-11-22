@@ -75,5 +75,8 @@ export function personalMontageDarfLesen() {
 /** Les options de la requête Personal sous AN (même clé de cache que sous AUS). */
 export function personalLeseOptionen(queryKey, lesen, client) {
   const spaet = (wert) => { if (client && client.getQueryState(queryKey)?.status === "error") client.setQueryData(queryKey, wert); };
-  return { queryKey, queryFn: () => mitPersonalFrist(gezaehlt(lesen), { spaet }), retry: false, retryOnMount: personalMontageDarfLesen() };
+  return { queryKey, queryFn: () => mitPersonalFrist(gezaehlt(lesen), { spaet }), retry: false, retryOnMount: personalMontageDarfLesen(),
+    //  Revue M8 (22.11) : `retryOnMount` ne joue que SANS donnée. Déjà lue une fois, la requête en erreur garde sa
+    //  donnée périmée et les montages passent par `refetchOnMount` — la même garde, lue AU MONTAGE.
+    refetchOnMount: (q) => !(q && q.state && q.state.status === "error") || personalMontageDarfLesen() };
 }
