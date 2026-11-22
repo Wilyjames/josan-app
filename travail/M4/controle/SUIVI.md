@@ -5005,3 +5005,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - H3 @8ce0a9c9b3 : clé AUS fahrgemeinschaft:keine_schreibung_ohne_lesung_1122, lue en === true, illisible → off ; App.jsx non touché.
   - **À REPRENDRE : LN-Dossier phase await @ec83b7cc04.** lauf4/liens ⑦ est ROUGE : +9 lignes insérées dans dossierRepository.js, fichier cité par numéro de ligne (20 ancres). Ce banc est vert sur la prod. Correctif : remplacer sans insérer, ou régénérer le registre (node scripts/v10/lauf4/liens.mjs).
   - Constat : un agent CTRL a lancé « pkill -f vitest » pour arrêter ses workers. Cela a pu tuer d'autres runs de la machine, dont mon run des 3 lots M3 (exit 144). Je le rejoue.
+- 11:51Z · Relève. statut-perime (affe356dba) = 0 : n°987 EN PROD, écrit avant la clé.
+  - **k11 : CLOSE CTRL.** Clé à 11:38:33Z, un geste. Carte +5 (carte-prod-k11-plus5.json) = cible 1064, md5 66c5ef95649f, 0 écart, 0 josan:*. cmp-paie IDENTIQUE ; 0 erreur 42501 ; 0 réponse 4xx/5xx ; 0 cloche de plus ; 0 Schicht disparue. → **paquet P1-2 autorisé** (carte-cible-P1-2.json, 1069).
+  - **chat_zuruecknehmen_knopf** : R9 = NON en l'état. La garde serveur trg_18 dépend de eigen_eintrag.chats_autor, ABSENT en prod. Selon ma condition (refus serveur mesuré), c'est un **LOT NEUF** : allumer chats_autor + le bouton, puis un R9 HTTP qui montre le refus. La clé reste éteinte d'ici là. C'est cohérent avec n°498.
+  - Clés planifiées non allumées : chacune a son train dans ALLUMAGE-1122 (P1-2…P1-5, P2, P3, P4) ; aucune sans date → pas de blocage.
