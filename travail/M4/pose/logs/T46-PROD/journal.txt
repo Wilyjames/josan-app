@@ -118,3 +118,4 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - 02:28Z cmp CTRL de la carte +5 : 1050 99af60080750 identique octet pour octet, 0 clé josan. v8h CLOSE côté CTRL.
 - 02:30Z M3 jhm2 : v8h FERMÉE côté paie ((b) 580 fichiers 5162 ✓ 0 rouge ; (c) +5 vert ; n°256 absent). Reste M8 controle-prod.
 - 02:45:07Z → 02:45:38Z STAGING pile v8i f01c5e8b69 (= v8h 563ba21285 + n°445 entzogen-karte, CONFORME CTRL vw9o, OUI M3 pc4c) pour le R9 d'affichage : version a4df6ffa ; index-BgozErTj.js dc49d3978f89 ; témoin écrit (porte prod ouverte 30 min, AUCUN deploy prod prévu). Prod inchangée = v8h.
+- 02:49Z v8h 563ba21285 FERMÉE : CTRL CLOSE (uf2g 02:28Z), M3 paie FERMÉE (jhm2 02:30Z), M8 controle-prod (yhke 02:47Z : n°256 absent, n°438 + n°441 en prod, 48 h : 0 OUBLIÉE).
