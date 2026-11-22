@@ -58,7 +58,7 @@ export function BlaseAnsicht({ zustand = "bereit", spielt = false, positionMs = 
   );
 }
 
-export default function AudioBlase({ audio, tt = id, ladeDatei = dateiFuerAnsicht }) {   // n°453 : la lecture passe par getFile au travers de dateiFuerAnsicht (perf:datei_ansicht_merken ; AUS = getFile tel quel)
+export default function AudioBlase({ audio, tt = id, ladeDatei = dateiFuerAnsicht }) {
   const dateiId = audio && audio.dateiId;
   const welleOk = !audio || audio.wellenform == null || wellenformGueltig(audio.wellenform);
   // Le fichier lu, rangé sous SA dateiId : l'état « lädt » se déduit (aucun setState synchrone dans un effet).
