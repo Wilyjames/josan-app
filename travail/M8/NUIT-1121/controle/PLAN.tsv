@@ -457,3 +457,10 @@ T5 w11c Verlauf PDF (contient w11b), gardes CONFORMES p4	m3/w11c-verlauf-pdf-fic
 T5 w10d AZK ARGENT, revue M8 à faire	m3/w10d-azk-auszahlung-fiche-1122
 T5 w12b NON (fuite #id sous AN), correctif M3	m3/w12b-abzuege-fiche-1122
 T5 w11c banc lohn complet VERT (3515/3515 ; seuls rouges f2-datev/g3-10 préexistants, corrigés en T4) p5	m3/w11c-verlauf-pdf-fiche-1122
+T4 PROPRE @d7ac7471a9 (w10/w11 -propre, w12, f2, g3-10, w10e, w10f+w10g), remplace 6e78 ; vitest complet p2	m8/pile-2245-t4p-1122
+T4 w10-propre	m3/w10-propre-1122
+T4 w11-propre	m3/w11-propre-1122
+T4 w10e-propre n°1047 CONFORME M8	m3/w10e-propre-1122
+T4 w10f-propre n°1049 CONFORME M8	m3/w10f-propre-1122
+T4 w10g banc toggleab CONFORME M8	m3/w10g-toggleab-banc-1122
+REMPLACÉE par T4 propre (trailers)	m8/pile-2230-t4-1122
