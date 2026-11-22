@@ -90,7 +90,7 @@ describe("A1-1 · Lohn freigeben — l'argent d'un homme ne part pas au premier 
   });
 
   it("le montant réellement affiché est celui de la ligne (`A.auszahlung`)", () => {
-    expect(LOHN_BEREICH).toContain("onFreigeben={() => freigeben(A.name, A.auszahlung)}");
+    expect(LOHN_BEREICH).toContain("onFreigeben={() => freigeben(A.name, A.auszahlung, A)}");   // M3.w9 : + la ligne A (lohn:gruppe_maid_1122)
   });
 
   it("PAS de mot d'irréversibilité — la Freigabe se reprend, le dire serait faux", () => {
