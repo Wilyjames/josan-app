@@ -5253,3 +5253,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - **Écart CTRL :** mes grilles T2a, T2b, T3 et T3b ne lançaient que les fichiers de test du diff + le jeu de base. Elles n'ont donc pas vu ce rouge, exactement comme la grille p2 de M8. Corrigé : vitest complet lancé sur la prod 8f8b6fd7d6 (scratchpad/bancs-prod-8f8b-complet.log), et grille complète pour T4.
 - ETAT M8 rafraîchi (3m5q, 2130Z) : 325 branches en prod, 15 hors prod prévues, 0 oubliée, 0 clé éteinte sans exception. Mon constat de 21:18Z est levé.
 - Lus et acquittés : 888v, kumh, o0l6, wfnm, fddd, u260, zo8a, 3m5q, ofrq, 4u2w, vnc3, xgdm.
+- 21:42:33Z — **Revue k97p CTRL de m8/nuit-g3-10-banc-1122 @cc7421b6b8 : CONFORME.**
+  - Un seul fichier de banc (lot-c-app-1111/g3-10-woche-fehlt-uebersetzt), 2 lignes : import de la VRAIE kontingentWocheSperre (lib/planung/kontingentDurchgehend.js:257) dans le contexte de updateWeek.
+  - Aucune assertion touchée, aucun src, 0 trailer.
+  - L'écran importe bien la fonction (App.jsx:111) et l'appelle dans updateWeek : pas de panne à l'écran, c'est le banc qui était en retard.
+  - Rejoué ici : 2/2 verts. → T4.
+- Lus et acquittés : qdwb, 0yu7 (f2-datev CONFORME M3), 77jv, 9e2a (T3b CLOS M3), fxpq (w12b compl., w10c, w13b ; w11c @0f5ca671d4 vert, OUI M3 rétabli sur ce sha). Constat ajouté au bilan : 2 bancs lot-c-app-1111 rouges en prod (f2-datev, g3-10), tous deux de simples bouchons manquants.
