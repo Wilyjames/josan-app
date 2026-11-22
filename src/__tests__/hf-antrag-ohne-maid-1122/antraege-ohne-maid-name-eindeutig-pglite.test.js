@@ -28,7 +28,7 @@ const FN = "public.app_state_ma_antraege_sicht(text, jsonb, text, text)";
 const DRITTE = "00000000-0000-4000-8000-0000111100c3";
 // md5 de pg_get_functiondef, mesurés au PGlite (toutes les migrations de la prod 6fbf1afa6a). VORHER = le corps de
 // 20261111419500 : M6 a relevé en prod, en lecture seule, le 22.11 à 12:30:57Z, une empreinte qui commence par 8b10f37e5ad3.
-const MD5_VORHER = "8b10f37e5ad344548387aa12aa3cace5", MD5_NACHHER = "fa8c51685b12967bd6e24cf193bf34da";
+const MD5_VORHER = "8b10f37e5ad344548387aa12aa3cace5", MD5_NACHHER = "040c00bde5a213908dd92981644f2fc7";
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -60,6 +60,9 @@ beforeAll(async () => {
     { id: "a-fremd", name: anna, maId: "ben-b", typ: "urlaub", art: "Urlaub", von: "2026-12-07", bis: "2026-12-08", status: "eingereicht", detail: "trägt Bens maId" },
     { id: "b-alt", name: ben, typ: "krank", art: "Krank", von: "2026-12-03", bis: "2026-12-03", status: "eingereicht", detail: "Ben alt, ohne maId" },
   ]);
+  // la fiche JSON et sa ligne de table sont la MÊME personne (source_key, comme la reprise de la prod)
+  await db.query("update public.mitarbeiter set source_key = 'anna-a' where id = $1", [MA.anna]);
+  await db.query("update public.mitarbeiter set source_key = 'ben-b' where id = $1", [MA.ben]);
   await karte("antraege_eigen_strikt", "ein");
 }, 600000);
 afterAll(async () => { await db?.close(); });
@@ -111,6 +114,44 @@ describe("20261122140000 · le repli étroit par le nom", () => {
     expect((await liest("anna")).eins["a-alt"].detail).toBe("alt, ohne maId");
   });
 
+  it("③b (M8, 14:13Z) homonyme dans app:stammdaten SEUL — la table porte encore l'ancien nom : ni l'un ni l'autre ne reçoit le détail", async () => {
+    await karte(KLE, "an");
+    const sd = { mitarbeiter: [{ id: "anna-a", name: KONTEN.anna.name }, { id: "ben-b", name: KONTEN.ben.name }] };
+    // l'identité d'un compte vient d'ABORD de app:stammdaten (app_state_ma_akte) : Ben y porte le nom d'Anna, la table non.
+    await setzen("app:stammdaten", { mitarbeiter: [sd.mitarbeiter[0], { id: "ben-b", name: KONTEN.anna.name }] });
+    try {
+      const b = (await liest("ben")).eins, a = (await liest("anna")).eins;
+      expect(b["a-alt"]?.detail, "Ben lit la demande d'Anna").toBeUndefined();
+      expect(a["a-alt"]?.detail, "nom ambigu : pas de repli pour Anna non plus").toBeUndefined();
+    } finally { await setzen("app:stammdaten", sd); }
+  });
+
+  it("③c fail-closed : app:stammdaten illisible ou sans liste → pas de repli", async () => {
+    await karte(KLE, "an");
+    const sd = { mitarbeiter: [{ id: "anna-a", name: KONTEN.anna.name }, { id: "ben-b", name: KONTEN.ben.name }] };
+    await setzen("app:stammdaten", { mitarbeiter: "kaputt" });
+    try { expect((await liest("anna")).eins["a-alt"]?.detail).toBeUndefined(); }
+    finally { await setzen("app:stammdaten", sd); }
+  });
+
+  it("③d une fiche JSON SANS ligne de table rapprochée et une ligne du même nom : deux personnes → pas de repli", async () => {
+    await karte(KLE, "an");
+    await db.query("update public.mitarbeiter set source_key = null where id = $1", [MA.anna]);
+    try { expect((await liest("anna")).eins["a-alt"]?.detail).toBeUndefined(); }
+    finally { await db.query("update public.mitarbeiter set source_key = 'anna-a' where id = $1", [MA.anna]); }
+    expect((await liest("anna")).eins["a-alt"].detail).toBe("alt, ohne maId");
+  });
+
+  it("la fonction d'unicité : nom vide, inconnu → false ; nom unique → true ; personne ne peut l'appeler directement", async () => {
+    const eind = async (n) => (await q("select public.app_state_ma_antrag_name_eindeutig(public.app_state_ma_namensschluessel($1)) r", [n]))[0].r;
+    expect(await eind(KONTEN.anna.name)).toBe(true);
+    expect(await eind("Niemand Unbekannt")).toBe(false);
+    expect((await q("select public.app_state_ma_antrag_name_eindeutig('') r"))[0].r).toBe(false);
+    expect((await q("select public.app_state_ma_antrag_name_eindeutig(null) r"))[0].r).toBe(false);
+    const r = (await q("select has_function_privilege('authenticated', 'public.app_state_ma_antrag_name_eindeutig(text)', 'execute') a, has_function_privilege('anon', 'public.app_state_ma_antrag_name_eindeutig(text)', 'execute') b"))[0];
+    expect(r).toEqual({ a: false, b: false });
+  });
+
   it("sans « strikt » : la clé ne change rien (le nom vaut comme avant)", async () => {
     await karte("antraege_eigen_strikt", null);
     try {
@@ -151,6 +192,7 @@ describe("20261122140000 · la forme, l'inverse, les droits", () => {
     expect(zurueck).not.toContain("20261122140000");
     expect(zurueck).not.toContain(KLE);
     expect(zurueck).toContain("and a.nk = p_name and not v_strikt)");
+    expect((await q("select to_regprocedure('public.app_state_ma_antrag_name_eindeutig(text)') is null as weg"))[0].weg).toBe(true);
     expect(await darf()).toEqual({ a: false, b: false });
     await db.exec(fs.readFileSync(INVERSE, "utf8"));   // idempotente
     await db.exec(fs.readFileSync(pfad("migrations", DATEI), "utf8"));
