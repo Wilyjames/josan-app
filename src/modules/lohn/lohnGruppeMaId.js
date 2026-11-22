@@ -207,13 +207,21 @@ export function lohnSonderfallName(sd, name) {
   return id ? "#" + id : null;
 }
 
-/** M3.w13b · Le même « nom » de clé à l'ÉCRITURE (sonderfall.js, `setzen` / `aufheben`). `sdLesen` n'est appelé
- *  que sous AN. AUS : `name`. AN et nom partagé : « #<maId> » de la fiche donnée, sinon de celle que le nom trouve
- *  (l'écran Lohn-Monat est un écran par nom : il pose pour `maByName`). Nom non partagé : `name`. */
-export async function lohnSonderfallNameSchreiben({ name, maId = null, sdLesen }) {
-  if (!lohnGruppeMaIdAn()) return name;
-  let sd; try { sd = await sdLesen(); } catch { sd = null; }
-  if (!sd || fichenMitNamen(sd, name).length <= 1) return name;
-  const id = clean(maId) || clean(((lohnStamm(sd, name) || {}).ma || {}).id);
-  return id && fichenMitNamen(sd, name).includes(id) ? "#" + id : name;
+/** M3.w13b/w13c · Le même « nom » de clé à l'ÉCRITURE (sonderfall.js, `setzen` / `aufheben`). `sdLesen` n'est appelé
+ *  que sous AN. AUS : `name`, aujourd'hui. AN : nom non partagé → `name` ; nom partagé → « #<maId> » de la fiche
+ *  DONNÉE (une des fiches de ce nom). `alt` (lever une ANCIENNE entrée « nom|jour ») → `name`.
+ *  Refus (rien d'écrit) : Stammdaten illisibles (D2 — une clé par nom ne serait pas lue par la paie) ; nom partagé
+ *  sans maId d'une de ses fiches (D3 — jamais la première fiche devinée). */
+export const SONDERFALL_STAMM_FEHLT = "Sonderfall nicht gespeichert: Stammdaten nicht lesbar";
+export const SONDERFALL_FICHE_FEHLT = "Sonderfall nicht gespeichert: mehrere Mitarbeiter mit diesem Namen, keine Zuordnung";
+export async function lohnSonderfallNameSchreiben({ name, maId = null, sdLesen, alt = false }) {
+  if (!lohnGruppeMaIdAn() || alt) return name;
+  let sd;
+  try { sd = await sdLesen(); } catch { sd = null; }
+  if (!sd || typeof sd !== "object") throw new Error(SONDERFALL_STAMM_FEHLT);
+  const f = fichenMitNamen(sd, name);
+  if (f.length <= 1) return name;
+  const id = clean(maId);
+  if (!id || !f.includes(id)) throw new Error(SONDERFALL_FICHE_FEHLT);
+  return "#" + id;
 }

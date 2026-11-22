@@ -120,10 +120,10 @@ describe("④ écriture (sonderfall.js) : le nom de la clé", () => {
     expect(await lohnSonderfallNameSchreiben({ name: H1.name, maId: H2.id, sdLesen })).toBe(H1.name);
     expect(lu).toBe(0);
   });
-  it("AN : nom partagé → « #maId » de la fiche donnée, sinon celle que le nom trouve ; nom seul → le nom", async () => {
+  it("AN : nom partagé → « #maId » de la fiche donnée (sans maId : refus, w13c D3) ; nom seul → le nom", async () => {
     schalter.an = { [KEY]: true };
     expect(await lohnSonderfallNameSchreiben({ name: H1.name, maId: H2.id, sdLesen })).toBe("#" + H2.id);
-    expect(await lohnSonderfallNameSchreiben({ name: H1.name, sdLesen })).toBe("#" + H1.id);
+    await expect(lohnSonderfallNameSchreiben({ name: H1.name, sdLesen })).rejects.toThrow(/keine Zuordnung/);
     expect(await lohnSonderfallNameSchreiben({ name: SOLO.name, maId: SOLO.id, sdLesen })).toBe(SOLO.name);
   });
 });
