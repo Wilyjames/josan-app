@@ -31,3 +31,6 @@ EXIT 1. 4 fichiers en échec, 1142 passés, 3 sautés (1149). Tests : 5 en éche
 EXIT 0. 1147 fichiers passés, 2 sautés (1149). 9824 tests passés. 0 rouge. kontrollen ① VERT (le jour 2026-11-26 concorde) ; lot-d4-kosten vert.
 ## suite-B T3 sur e0915ba8f3 — 06:04Z
 EXIT 1. 1 fichier en échec, 1147 passés, 2 sautés (1150) ; 0 pending. leser-anker-poser ⑬ VERT (21/21 dans la passe et seul). Seul rouge : garde-p015 (lanceur).
+## suite-C T6 sur 77c1 — 06:10Z
+EXIT 0. 1145 fichiers passés, 4 sautés (1149). 10451 tests passés, 1 expected fail, 9 sautés. 0 rouge. Ensuite : T5 complète sur 1b24a72e31.
+## ckl-wer-kontrast-1280 : INSTABLE, CLOS par CTRL (rouge aussi sur 3208 au 1er passage ; 3/3 vert seul sur e091 ; la fenêtre Checkliste ne s'ouvre pas, aucune mesure). M8 : n°450 ne touche que .maapp (app MA).
