@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 17:40 (Berlin). 1022 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 17:41 (Berlin). 1022 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -936,7 +936,7 @@ Mis à jour : 22/11 17:40 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 108 | netz:app_config_wache (enquête 34ce : saine) | — | M6 16:27:55Z : agent R9 M6 lancé 16:3xZ au staging, 4 passes (sans session→connexion, déconnexion→reconnexion, session expirée→relance, hors ligne→retour). Puis carte CTRL, allumage EN DERNIER et SEUL. — avant : EN DERNIER et SEULE ; 4 passes de staging manquent |
+| 108 | netz:app_config_wache (enquête 34ce : saine) | — | M6 16:40:48Z : R9 staging IMPOSSIBLE pour les passes avec session : le GARDE-FOU DE PERMISSION a refusé la connexion de l'agent (session de test, puis réinitialisation du mot de passe r9-ma) ; non contourné, DIT AU PROPRIÉTAIRE. Sans session : VU OK AUS = AN (0 requête app_config, 1 seul 400 sur /auth/v1/token attendu, pas de boucle, jamais d'écran blanc). La clé RESTE ÉTEINTE en prod ; au bilan. — avant : M6 16:27:55Z : agent R9 M6 lancé 16:3xZ au staging, 4 passes (sans session→connexion, déconnexion→reconnexion, session expirée→relance, hors ligne→retour). Puis carte CTRL, allumage EN DERNIER et SEUL. — avant : EN DERNIER et SEULE ; 4 passes de staging manquent |
 | 169 | [condition] bancs du n°72 à rejouer avec CONF2-1 fusionné (aem1) | — | avant la pose de n°72 |
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
@@ -1007,7 +1007,7 @@ Mis à jour : 22/11 17:40 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 |---|---|---|---|
 | 20 | mitteilung-loeschen-glocke | (482128f816, mémoire) | (lot bus n20) M6 16:39:48Z : banc m8/nuit-mitteilung-loeschen-glocke-mesure-1122 @55a68483c3 au train. — avant : M6 16:32:48Z : FERMÉ (preuve, CONFORME M3 qraw). Le banc @55a68483c3 entre dans la pile du train 19:00Z, sans clé. NOTFALL : la cloche reste, voulu (M3). ABSAGE retirée par le MA : question au propriétaire au bilan (cloche « zurückgezogen » ?). — avant : M6 16:31:53Z : RENDU M8 paquet C (b670) : DÉFAUT ABSENT en prod, banc seul m8/nuit-mitteilung-loeschen-glocke-mesure-1122 @55a68483c3, 9/9 verts (l'écran actuel n'a pas de 🗑 ; MsgsView n'est plus monté). Relecture du banc : M3 ou CTRL. Au bilan : code mort MsgsView ; cas voisin ABSAGE/NOTFALL supprimé par le MA, cloche restante (garder l'alerte probablement voulu). — avant : RÉINTÉGRÉ (propriétaire 07:37Z, rien ne se perd) : le besoin (retirer la cloche quand un message est supprimé) est repris sur l'écran de messages ACTUEL ; M8 mesure J2 si le défaut existe → lot neuf v8m ; sinon couvert. Avant : RETIRÉ (lhn2), MsgsView n'est plus monté ; état précédent : RETIRÉ (lhn2) : MsgsView n'est plus monté (portail anfrZiel mort) ; jamais posé |
 | 141 | [lot] marque « Zuvor bestätigt von X » absente du raster de la semaine (HF8) (8yym, 80l2) | — | à vérifier : sans doute = n°16 (OUI propriétaire « ersetzt am », cupy) |
-| 145 | [constat] écran Personal ~11 s en squelette quand la lecture de state:verwaltung tombe (hérité) (pnp7, geyv, ig69) | — | MESURÉ (1a7s) : reprises postgrest-js 1·2·4 s → lot n°202 |
+| 145 | [constat] écran Personal ~11 s en squelette quand la lecture de state:verwaltung tombe (hérité) (pnp7, geyv, ig69) | — | M6 16:40:48Z : RENDU M3 D m3/hf-personal-lese-reprise-1122 @1035cd9ca5 (lot neuf, clé AUS personal:lese_reprise_1122 ; lecture Personal bornée à 2,5 s + « Erneut versuchen »), 10/10 + 3225 voisins verts ; revue de code M8 ; vieille branche n°202 non utilisée. — avant : MESURÉ (1a7s) : reprises postgrest-js 1·2·4 s → lot n°202 |
 | 158 | [constat] gestes qui attendent leurs cloches dans qmFreigabe, unterkunft/repository.js, statistik/befunde.js (projektierung/CIRCUITS) | — | FAIT : n°194, 209, 212 |
 | 162 | [constat] CSS sans mesure : .dka-leer (l.8797), .ueb-stand.ab (l.14937), « ✓ Freigegeben » de MeineAnfragen.jsx ; 2 types de cloche du n°56 sans icône ni libellé (jzic, 12kw, 9fpm, n2f7) | — | FERMÉ sans lot (F3 n6o5 : contrastes mesurés bons) |
 | 165 | [condition] écart CTRL N1 : 2e cloche n°25 non jouée en staging (25vf) | — | CLOS : CTRL a retiré le remède (sa condition « OU »), N1 clos sans réserve |
