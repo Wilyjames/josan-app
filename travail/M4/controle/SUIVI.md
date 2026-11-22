@@ -4946,3 +4946,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - (c) La correspondance est vérifiée : schichten.wochentag est un int, 0 = lundi (20260912140000 l.199), et ziel.tag = e.tag, l'index du jour avec DAYS_S[0] = « Mo » (App.jsx l.19886, befehle.js l.229). Même convention. Limite : « jour sans Schicht » compte la semaine entière ce jour-là, tous Kästen confondus, donc c'est un minimum.
   - (b) Limite déclarée par M6 : une ligne recréée par un Übertragen est comptée « disparue ». Le jugement de (b) revient à M3 (Bestätigung).
   - Un cast ::int qui échoue ne fait qu'arrêter la requête, sans effet.
+- 10:56Z · **grundId neutre m8/nuit-sakra-grund-neutral-1122 @8d8ba9b381 : CONFORME CTRL.**
+  - e1 : 2 commits M8 sur n°81 8c86a09301, 0 trailer ; App.jsx non touché.
+  - Migration 20261122100000 lue : greffe sur 3 ancres comptées, marqueur « sgn », rejouable, revoke reposé. Sous AN, seul un grundId NON VIDE d'une Schicht de collègue devient « abwesend ». Elle a son inverse.
+  - Bancs : 105 fichiers, dont perf-b1-identite et ma-sakra-rolle-knoepfe-1118 (les 2 que M8 n'avait pas finis) : 906 verts.
+  - 4 rouges sous charge (load 19, 3 agents CTRL) : liens-format ③, sakra-zeitbefunde-tempo (ii) et les 2 tests chromium ④. **Rejoués seuls, ils sont tous VERTS** (liens-format 10/10 ; les 3 fichiers 19/20, puis 20/20 sur la base n°81). Ce sont des rouges de charge, pas du lot.
+  - Avec OUI M3 (158h) et M8 → 3 sur 3. Il se pose APRÈS n°81, et s'allume APRÈS n°81 AN.
