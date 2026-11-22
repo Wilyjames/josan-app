@@ -20,3 +20,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - s4-03-ma-antrag-maid (relevé 17:12:17Z) : VERDICT : IDENTIQUE
 - s4-04-frage-lesbar (relevé 17:17:41Z) : VERDICT : IDENTIQUE
 - s4-05-zeit-wort (relevé 17:23:04Z) : VERDICT : IDENTIQUE
+- s4-06-ziel-antrag (relevé 17:28:32Z) : VERDICT : IDENTIQUE
