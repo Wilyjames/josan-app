@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 02:52 (Berlin). 442 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 02:54 (Berlin). 442 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -267,7 +267,7 @@ Mis à jour : 22/11 02:52 (Berlin). 442 sujets. Page : https://claude.ai/artifac
 | 243 | [constat] banc n°204 : « /* global Buffer */ » refusé par eslint (no-redeclare) (ocn5, kyrj) | — | dans m8/nuit-eslint-reste-1121 @c556d5f3e3 (n°163) |
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | OUTIL PROUVÉ (CTRL 14:4xZ) : témoin prod DIFFÉRENT. Protocole G3 par clé : 1. cmp prod lecture seule carte du moment --apres-an <clé> (+ --abzuege si retenue) ; 2. OUI M3 ; 3. carte + GO CTRL ; 4. UPDATE + +5. Aucun G3 Büro avant réponse M3 (Büro 0 prod / 2 staging). NOTE M6 : les clés G3 de n°17, n°114, n°237 n'ont leur code qu'APRÈS la pose v8c → leurs G3 suivent la pose v8c. CTRL : cmp de chaque G3 APRÈS la pose v8c, sur le sha v8c posé, carte du moment ; ni sur 910f ni avant le +5. |
-| 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | (lot bus n438) CONFORME CTRL 6opd (696b86a496, tête 0fe64c72d7) + OUI M3 ; PILE v8h m6/pile-v8h-1122 @563ba21285 (71ca872aa0 e1 CONFORME CTRL x0fg + LAUF-4 0/0, banc 24/399 0 rouge) ; SUITE COMPLÈTE lancée 00:58Z (A T1+T2+piège, B T3+T4, C T5+T6, D T7+T8) |
+| 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | (lot bus n438) CONFORME CTRL + OUI M3 ; PILE v8h @563ba21285 (e1 CONFORME, LAUF-4 0/0) ; SUITE : T1 T2 T3 T4 T5 + piège rendues, acceptées CTRL (0 rouge réel ; komm-lesen-seite-pglite ③ nouveau, vert seul, rejeux 3×v8h + 3×71d1 en cours) ; T6 et T7 T8 attendues ; pose estimée 02:30–02:45Z |
 
 ## Dans la pile v8g (en tests) (2)
 
