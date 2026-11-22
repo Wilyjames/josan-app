@@ -432,3 +432,6 @@ T3 n°607 gate-sweep (outil), revue CTRL demandée	m8/nuit-607-gate-sweep-1122
 REMPLACÉE par T2a b325 + T2b 9a4f (ne pas poser)	m8/pile-2130-1122
 T2a +5 CONFORME (carte 1118 inchangée, 0 clé éteinte sans exception)	m8/pile-2130-t2a-1122
 T3 GO staging @252ba91cef (p2 5922/5922 ; w8 CONFORME p1, 607 CONFORME M3)	m8/pile-2200-t3-1122
+T2b EN PROD 20:51Z @9a4f63310a ; +5 carte CONFORME	m8/pile-2115-1122
+T3b (T3 + w9 lohn reste) @8f8b6fd7d6, revue p1 / banc p2	m8/pile-2200-t3b-1122
+T3b w9 lohn gruppe_maid reste, OUI paie M3, revue M8.p1	m3/w9-lohn-gruppe-maid-reste-1122
