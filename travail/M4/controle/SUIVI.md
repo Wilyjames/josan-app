@@ -4627,3 +4627,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - nachId trie sur le JSON entier de chaque entrée. ③ ne passe pas ohneZeit, et le contrôle de doublons passe juste avant la ligne 120 : l'écart porte donc sur le contenu d'une entrée entre les deux lectures, pas sur la pagination.
     - Classement provisoire : **instabilité préexistante, non causée par v8h.**
   - **Le verdict de pose attend :** les rejeux de M6 (3 seuls sur v8h, 3 seuls sur 71d1), la T6 de C et D.
+- 01:55Z · Suite M6 v8h, suite-D. **T7 :** 2 rouges, verts seuls. verlauf-lohn-kosten ② est un banc de durée (la charge, déjà vu en v8f4). p017-team-liste-liest-mit ① a dépassé son attente de 90 s, 4/4 seul ; c'est la charge, mais une première pour ce fichier, donc noté. **T8 :** VERT. **Accepté.** Reste à rendre : la T6 (vws-zeile) et les 6 rejeux de komm-lesen ③.
