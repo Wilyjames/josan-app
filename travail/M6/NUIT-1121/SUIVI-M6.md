@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 08:35 (Berlin). 972 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:36 (Berlin). 972 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -1060,4 +1060,4 @@ Mis à jour : 22/11 08:35 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 584 | [ORDRE DU PROPRIÉTAIRE, reçu par CTRL 07:11Z] « Tant que le statut du plan de travail n'est pas à jour, vous bloquez le travail de M6. Tant que son contrôle n'est pas à jour, il n'a pas le droit de continuer de travailler. » | — | (lot bus statut-m6) M6 BLOQUÉ par CTRL 07:11Z : AUCUN geste (pose v8j de 07:21Z suspendue, rappel annulé) jusqu'à la levée écrite de CTRL après « STATUT À JOUR » ; statut repris aux commits 3e92e0b2 et 7bdd7997 (08:22-08:25), « STATUT À JOUR » envoyé à CTRL, M3 et M8 |
 | 586 | [ORDRE APRÈS v8j, tranché M3 e7x7 07:08Z à la majorité M3+M8 contre CTRL 005k] 1. v8j + son +5 + (b)(c) + controle-prod ; 2. sakra ×3 ensemble ; 3. clé 1 au_fehlt (volet silence r9-buero au staging fait PENDANT la fenêtre v8j) ; 4. n°452 v8k | — | ADOPTÉ par M6 (CTRL informé) ; un geste prod à la fois |
 | 970 | [info] branche du n°12 | m8/nuit-nachtrag-glocken-fiche-1121 @e9b67ac693 | voir n°12 |
-| 971 | [info] audit E2 des 432 lots hors prod sans décision (M3 yml2, M8 jwdi) | — | (lot bus audit-e2) EN COURS : M8, 3 agents sur les 66 lots paie/temps les plus récents ; AUDIT-432-yml2.tsv dans controle-prod (OUVERT tant que non décidé) ; une ligne par lot dans la section « Lots hors prod sans décision » |
+| 971 | [info] audit E2 des 432 lots hors prod sans décision (M3 yml2, M8 jwdi) | — | (lot bus audit-e2) EN COURS : M8, 3 agents sur les 66 lots paie/temps les plus récents ; AUDIT-432-yml2.tsv dans controle-prod (OUVERT tant que non décidé) ; une ligne par lot dans la section « Lots hors prod sans décision » ; DÉCISIONS des 432 données par M6 07:35Z ; PAIE SIGNÉE par M3 (er4j 07:35Z) : J1 commence par les lots paie des 17-19.11, chaque rouge paie = ligne de constat à M3 ; hors paie : CTRL à signer (sans objection à 07:50Z, tient) |
