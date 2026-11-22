@@ -1,11 +1,11 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 16:12 (Berlin). 1020 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 16:14 (Berlin). 1020 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
-| En prod | 402 |
-| En prod, clé à allumer | 53 |
+| En prod | 403 |
+| En prod, clé à allumer | 52 |
 | Absorbé, provisoire (preuve J1) | 208 |
 | Couvert par une autre version | 36 |
 | Prochaine pose (v8j) | 6 |
@@ -20,11 +20,11 @@ Mis à jour : 22/11 16:12 (Berlin). 1020 lots. Page : https://claude.ai/artifact
 | Votre décision | 5 |
 | Fermé · info | 111 |
 
-## En prod (402)
+## En prod (403)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | EN PROD 00:29:01Z (Ccg612Db), +5 vert ; clé gf:abteilung_steuerung_1119 AUS jusqu à capture vue par le propriétaire |
+| 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | (T45.5) clé gf:abteilung_steuerung_1119 ALLUMÉE 15:11:33Z sur ordre du propriétaire — avant : EN PROD 00:29:01Z (Ccg612Db), +5 vert ; clé gf:abteilung_steuerung_1119 AUS jusqu à capture vue par le propriétaire |
 | 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) — EN PROD 01:36:12Z, registre 01:40:19Z, CTRL CLOS (p67a) | EN PROD 01:36Z (migration 20261120233000), +10 vert, CLOS |
 | 3 | 2 clés ob01 (konto_verwaist, miete_ende_projekt) | — (prod read_from) | EN PROD 00:49:00Z, carte 1021 abe497730558 ; lesefehler RETIRÉE (inerte) |
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @16cf0618bd (arbre 8fb50a9e95e0) | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
@@ -145,6 +145,7 @@ Mis à jour : 22/11 16:12 (Berlin). 1020 lots. Page : https://claude.ai/artifact
 | 133 | ALLUMER verwaltung:anforderung_erledigt_1121 (clé du lot n°29) | arrive AUS avec le train N2 | EN PROD 05:34:42Z (banc PGlite fffd933392, CTRL CONFORME) ; +5 vert 05:40Z ; carte 1023 7f8ff03b0d0f |
 | 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 | 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
+| 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | ALLUMÉE 15:11:33Z (date -u) : carte 1085 a5bf5af1fcb1 = 1084 + gf:abteilung_steuerung_1119=an seule (carte-prod-gf-plus5.json) ; cmp-paie et +5 (15:16:33Z) en cours — avant : ALLUMAGE en cours 15:11:29Z sur ORDRE PROPRIÉTAIRE (« allume urgemment ») + OUI carte M3 plrv + OUI F3 bldk : carte 1084 + gf:abteilung_steuerung_1119=an seule ; migration de droit 20261119191000 déjà posée — avant : après la capture vue par le propriétaire |
 | 138 | [lot] CONF2-2 : cellule au maId du Mitarbeiter mais nom différent → sa Bestätigung refusée (42501), celle de la Dispo non rendue ; banc rouge m8/nuit-conf2-rouges-1121 ; remèdes (a)/(b)/(c) (cq54) | — | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:27Z ; M3 ri22) ; têtes : m8/nuit-r08-anker-1121 @f83e91916d (lot bus n138) |
 | 139 | [lot] homonymes restants : « Deine Lage — Heute » (smart) et lib/sakra-mappe.js lisent par le nom (42yf, w5lk) | — | EN PROD (a6a43ffa3a ancêtre de 3208, vérifié M6 06:52Z) — FERMÉ par M3 jf7i 06:50Z |
 | 140 | [lot] cloche ist-abweichung:<case> jamais retirée quand l Ist est validé (k08v, whb7) | — | dans la PILE v4, étage e524ae3de1 (pur) |
@@ -427,12 +428,11 @@ Mis à jour : 22/11 16:12 (Berlin). 1020 lots. Page : https://claude.ai/artifact
 | 1014 | [LOT EN CODE chez M8, « langue », hors paie] Material-QR : textes « 🤖 1 Vorschlag » et « seit 40 Tagen » en allemand (texte seul) | m8/nuit-material-deutsch-1122 @b7a797f2dc (RENDU) | EN PROD 15:04:16Z (date -u) dans la pile 1500 @bc4cd2320d (deploy 51e417bf, index-Dtn5KCwi.js, cmp CTRL 140/140) ; clé ÉTEINTE, allumage à sa carte — avant : RENDU M8 va3l 10:09Z @b7a797f2dc (texte, sans clé) : vorschlagZahlWort + seitTageText par tt() ; 1→6/6 ; à valider : datif de la colonne « seit » ; attend revue CTRL — avant : (lot bus n1014, lot G20-langue-722) en code chez M8 (POINT : « G20 + langue + 722 ») ; attend RENDU, puis revue CTRL |
 | 1015 | [LOT NEUF hors paie, RENDU M8 jxy4 10:07Z] LN dossier : invalidiere n'attendait pas les deux relectures avant de rendre la main aux portes | m8/nuit-ln-dossier-phase-await-1122 @ec83b7cc04 | EN PROD 15:04:16Z (date -u) dans la pile 1500 @bc4cd2320d (deploy 51e417bf, index-Dtn5KCwi.js, cmp CTRL 140/140) ; clé ÉTEINTE, allumage à sa carte — avant : (lot bus n1015, petits-1122) RENDU : sans clé (l'ordre seul change) ; 2→4/4 ; 42 voisins verts ; ln/__tests__ entier à rejouer par CTRL (machine pleine) ; attend revue CTRL, train 11:00Z |
 
-## En prod, clé à allumer (53)
+## En prod, clé à allumer (52)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 117 | ALLUMER bestaetigung:erinnern_glocke_1121 (clé du lot n°61) | arrive AUS avec le train N2 | après la pose N2 : staging « an » + R9 + carte CTRL, puis prod ; jamais deux à la fois |
-| 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | ALLUMAGE en cours 15:11:29Z sur ORDRE PROPRIÉTAIRE (« allume urgemment ») + OUI carte M3 plrv + OUI F3 bldk : carte 1084 + gf:abteilung_steuerung_1119=an seule ; migration de droit 20261119191000 déjà posée — avant : après la capture vue par le propriétaire |
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 | 462 | [clé n°459] anschlaege:version_signiert_1121 — La Lesebestätigung porte la version vue (fin du faux « Bitte erneut lesen » dû aux deux horloges) ; client seul ; aucune exception écrite | (prod read_from) | ÉTEINTE en prod — À ALLUMER (tri M6) : valeur "an", procédure l.1390, cmp-paie IDENTIQUE, jugement CTRL, après v8j + son +5 |
