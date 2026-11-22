@@ -11,7 +11,7 @@
 //    n'écrit que ces deux clés et juge le droit sonder.vollzugriff.
 // ============================================================
 import { KONTINGENT_SPERRE_SCHALTER, KONTINGENT_TOLERANZ_SCHLUESSEL, KONTINGENT_TOLERANZ_MAX, KONTINGENT_TOLERANZ_PROZENT,
-  toleranzLesen, kontingentRegelungGesetzt, kontingentSperreAn, kontingentToleranz } from "../../lib/planung/vertragsKontingent.js";
+  toleranzLesen, kontingentRegelungGesetzt, kontingentSperreAn, kontingentToleranz, kontingentBasis, basisLesen, KONTINGENT_BASIS_SCHLUESSEL, KONTINGENT_SCHALTER, KONTINGENT_MONAT_SCHALTER } from "../../lib/planung/vertragsKontingent.js";
 
 export const PNV_TEXT = Object.freeze({
   titel: "Planung nach Vertrag",
@@ -31,11 +31,11 @@ export const PNV_TEXT = Object.freeze({
 });
 
 export const REGELUNG_RPC = "vertrag_kontingent_regelung_setzen";
-export const FELD_SCHLUESSEL = Object.freeze({ sperre: KONTINGENT_SPERRE_SCHALTER, toleranz: KONTINGENT_TOLERANZ_SCHLUESSEL });
+export const FELD_SCHLUESSEL = Object.freeze({ sperre: KONTINGENT_SPERRE_SCHALTER, toleranz: KONTINGENT_TOLERANZ_SCHLUESSEL, basis: KONTINGENT_BASIS_SCHLUESSEL });   // 22.11 (2) : « basis » = bloquer selon la semaine ou le mois (clé planung:vertrag_kontingent_monat_1122)
 
 /** Le stand d'une carte read_from : `{ sperre: bool, toleranz: 0–100 }` (invalide ou absente → 15). */
 export const regelungAusKarte = (karte) => ({ sperre: !!(karte && karte[KONTINGENT_SPERRE_SCHALTER] === "an"),
-  toleranz: toleranzLesen(karte ? karte[KONTINGENT_TOLERANZ_SCHLUESSEL] : null) });
+  toleranz: toleranzLesen(karte ? karte[KONTINGENT_TOLERANZ_SCHLUESSEL] : null), ...(karte && karte[KONTINGENT_SCHALTER] === "an" && karte[KONTINGENT_MONAT_SCHALTER] === "an" ? { basis: basisLesen(karte[KONTINGENT_BASIS_SCHLUESSEL]) } : {}) });
 
 /** Une saisie de tolérance : un entier 0–100, sinon `null` (refusée à l'écran, rien n'est écrit). */
 export function toleranzEingabe(v) {
@@ -50,7 +50,7 @@ export async function karteLesen() {
   const { konfigAusstehend, konfigWarten } = await import("../../data/backendFlag.js");
   if (konfigAusstehend()) await konfigWarten();
   const t = kontingentToleranz();
-  return { sperre: kontingentSperreAn(), toleranz: t == null ? KONTINGENT_TOLERANZ_PROZENT : t };
+  const b = kontingentBasis(); return { sperre: kontingentSperreAn(), toleranz: t == null ? KONTINGENT_TOLERANZ_PROZENT : t, ...(b ? { basis: b } : {}) };
 }
 /** Le clic : la carte fraîche (une requête). */
 export async function frischLesen() {
@@ -70,7 +70,19 @@ export async function regelungSetzen(feld, wert) {
 export async function umschalten({ angezeigt, feld, neu, lesen = frischLesen, setzen = regelungSetzen }) {
   const frisch = await lesen();
   if (!angezeigt || frisch[feld] !== angezeigt[feld]) return { stand: frisch, geschrieben: false, geaendert: true };
-  await setzen(feld, feld === "sperre" ? (neu ? "an" : "aus") : neu);
+  await setzen(feld, feld === "sperre" ? (neu ? "an" : "aus") : feld === "basis" ? (neu === "vertrag" ? null : neu) : neu);
   kontingentRegelungGesetzt({ [feld]: neu });   // cet onglet juge tout de suite avec le nouveau réglage (la carte se relit toutes les 5 min)
   return { stand: { ...frisch, [feld]: neu }, geschrieben: true, geaendert: false };
 }
+
+// ---------- 22.11 (2) · le réglage « Sperre nach Woche oder Monat » (clé planung:vertrag_kontingent_monat_1122) ----------
+export const PNV_BASIS_TEXT = Object.freeze({
+  name: "Gezählt wird nach",
+  wahl: Object.freeze([
+    ["vertrag", "Vertrag", "Monatsvertrag nach Monat, Wochenvertrag nach Woche (empfohlen)."],
+    ["woche", "Woche", "Alle nach den Stunden der Woche."],
+    ["monat", "Monat", "Alle nach den Stunden des Monats."],
+    ["beide", "Woche und Monat", "Beides wird geprüft, das strengere Ergebnis gilt."],
+  ]),
+});
+export const basisSatz = (basis) => { const w = PNV_BASIS_TEXT.wahl.find((x) => x[0] === basis); return w ? w[2] : ""; };

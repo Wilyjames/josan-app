@@ -18,7 +18,7 @@
 //  qui coupent), son `position: fixed` serait cadré ou recouvert : au corps, au-dessus de tout.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { STUFE, kontingentText, stundenText, prozentText } from "../../../lib/planung/vertragsKontingent.js";
+import { STUFE, kontingentText, stundenText, prozentText, kontingentInfobulle } from "../../../lib/planung/vertragsKontingent.js";
 import { kontingentDurchgehendAn } from "../../../lib/planung/kontingentDurchgehend.js";
 import KontingentPanel from "./KontingentPanel.jsx";
 import { stilEinsetzen } from "../../stammdaten/planungNachVertragStil.js";
@@ -26,7 +26,7 @@ import { panelPlatz } from "../../../lib/planung/kontingentWoche.js";
 
 const KLASSE = { [STUFE.FREI]: "wchip", [STUFE.TOLERANZ]: "wchip amber", [STUFE.UEBER]: "wchip red", [STUFE.OHNE_VERTRAG]: "wchip amber" };
 
-function KontingentKnopf({ urteil, tt, kontext, text, inhalt }) {
+function KontingentKnopf({ urteil, tt, kontext, text, inhalt, zwei = false }) {
   const [auf, setAuf] = useState(null);   // null = fermé ; sinon la place du panneau
   const knopf = useRef(null);
   const schliessen = useCallback(() => setAuf(null), []);
@@ -40,10 +40,10 @@ function KontingentKnopf({ urteil, tt, kontext, text, inhalt }) {
   const umschalten = () => setAuf((a) => (a ? null : panelPlatz(knopf.current && knopf.current.getBoundingClientRect(), window.innerWidth, window.innerHeight)));
   return (
     <span className="kontingent-anker" style={{ verticalAlign: "middle" }}>
-      <button type="button" ref={knopf} className={`${KLASSE[urteil.stufe] || "wchip"} kontingent-marke kontingent-knopf`} data-anker="plan.vertrag-kontingent" data-kontingent-knopf=""
-        data-stufe={urteil.stufe} title={`${text} — ${tt("Details und Freigabe")}`} aria-label={`${text} — ${tt("Details und Freigabe")}`} aria-haspopup="dialog" aria-expanded={!!auf}
+      <button type="button" ref={knopf} className={zwei ? "kt2 kontingent-knopf" : `${KLASSE[urteil.stufe] || "wchip"} kontingent-marke kontingent-knopf`} data-anker="plan.vertrag-kontingent" data-kontingent-knopf=""
+        data-stufe={urteil.stufe} title={zwei ? undefined : `${text} — ${tt("Details und Freigabe")}`} aria-label={`${text} — ${tt("Details und Freigabe")}`} aria-haspopup="dialog" aria-expanded={!!auf}
         onClick={(e) => { e.stopPropagation(); e.preventDefault(); umschalten(); }} onMouseDown={(e) => e.stopPropagation()}
-        style={urteil.stufe === STUFE.FREI ? { background: "var(--flaeche-tief)", color: "var(--st-ok)" } : undefined}>
+        style={!zwei && urteil.stufe === STUFE.FREI ? { background: "var(--flaeche-tief)", color: "var(--st-ok)" } : undefined}>
         {inhalt}
       </button>
       {auf && typeof document !== "undefined" && createPortal(<KontingentPanel urteil={urteil} kontext={kontext} tt={tt} schliessen={schliessen} platz={auf} />, document.body)}
@@ -56,7 +56,7 @@ export default function KontingentMarke({ urteil, tt = (x) => x, voll = false, k
   const text = kontingentText(urteil, tt);
   const kurz = urteil.stufe === STUFE.OHNE_VERTRAG ? tt("Kein Vertrag hinterlegt")
     : `${stundenText(urteil.istMin)} / ${stundenText(urteil.sollMin)} h${urteil.stufe === STUFE.FREI ? "" : ` (+${prozentText(urteil.prozent)} %)`}`;
-  const zeichen = urteil.stufe === STUFE.UEBER || urteil.stufe === STUFE.OHNE_VERTRAG ? "⚠ " : "";
+  const zeichen = urteil.stufe === STUFE.UEBER || urteil.stufe === STUFE.OHNE_VERTRAG ? "⚠ " : ""; if (urteil.beides && urteil.stufe !== STUFE.OHNE_VERTRAG) return <KontingentZwei urteil={urteil} tt={tt} voll={voll} kontext={kontext} text={text} />;   // 22.11 (2) : deux sommes, deux infobulles (clé planung:vertrag_kontingent_monat_1122)
   if (kontext && kontingentDurchgehendAn()) return <KontingentKnopf urteil={urteil} tt={tt} kontext={kontext} text={text} inhalt={<>{zeichen}{voll ? text : kurz}</>} />;
   return (
     <span className={`${KLASSE[urteil.stufe] || "wchip"} kontingent-marke`} data-anker="plan.vertrag-kontingent" data-stufe={urteil.stufe} title={text} aria-label={text}
@@ -64,4 +64,22 @@ export default function KontingentMarke({ urteil, tt = (x) => x, voll = false, k
       {zeichen}{voll ? text : kurz}
     </span>
   );
+}
+
+// 22.11 (2) · LA PASTILLE À DEUX SOMMES (clé planung:vertrag_kontingent_monat_1122 ; éteinte : la pastille d'hier, plus haut).
+// Semaine | mois, chacune avec SON infobulle ; celle qui juge est pleine, l'autre discrète. Style : `.kt2` (planungNachVertragStil.js).
+function KontingentZwei({ urteil, tt, voll, kontext, text }) {
+  useEffect(() => { stilEinsetzen(); }, []);
+  const seg = (was) => {
+    const s = urteil.beides[was]; if (!s) return null;
+    const kopf = was === "woche" ? (voll ? tt("Woche") : tt("W")) : (voll ? tt("Monat") : tt("M"));
+    return (
+      <span className="kt2-seg" data-seg={was} data-stufe={s.stufe} data-massgeblich={urteil.beides.grund === was ? "" : undefined} title={kontingentInfobulle(urteil, was, tt)}>
+        <i>{kopf}</i>{stundenText(s.istMin)}<u>/ {stundenText(s.sollMin)} h</u>
+      </span>
+    );
+  };
+  const inhalt = <>{seg("woche")}{seg("monat")}</>;
+  if (kontext && kontingentDurchgehendAn()) return <KontingentKnopf urteil={urteil} tt={tt} kontext={kontext} text={text} inhalt={inhalt} zwei />;
+  return <span className="kt2" data-anker="plan.vertrag-kontingent" data-stufe={urteil.stufe} aria-label={text}>{inhalt}</span>;
 }

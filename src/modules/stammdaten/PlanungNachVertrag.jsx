@@ -34,7 +34,7 @@ import { KONTINGENT_FREIGABE_RECHT, KONTINGENT_MAX_H, KONTINGENT_TOLERANZ_MAX,
 import { kontingentFreigabenLaden, kontingentFreigabeGeben, kontingentFreigabeZuruecknehmen,
   planungNachVertragAnfrageNehmen } from "../../lib/planung/kontingentDurchgehend.js";
 import { kontingentWochenZeilen, zeilenFiltern, quelleText, abweichungText, freigabeText, montagVonDatum, isoTag, FILTER } from "../../lib/planung/kontingentWoche.js";
-import { karteLesen, frischLesen, regelungSetzen, umschalten, toleranzEingabe, PNV_TEXT } from "./planungNachVertragQuellen.js";
+import { karteLesen, frischLesen, regelungSetzen, umschalten, toleranzEingabe, PNV_TEXT, PNV_BASIS_TEXT, basisSatz } from "./planungNachVertragQuellen.js";
 import { stilEinsetzen } from "./planungNachVertragStil.js";
 import { StufeChip } from "../einsatzsteuerung/components/KontingentPanel.jsx";
 
@@ -88,7 +88,7 @@ function Regelung({ drole, karte, lesen, setzen, anfang, toast }) {
           title={aus ? ausGrund : (String(stand && stand.toleranz) === String(tolFeld).trim() ? tt("Toleranz unverändert") : "")}
           onClick={() => schreiben("toleranz", toleranzEingabe(tolFeld))} data-testid="pnv-toleranz-speichern">{tt("Speichern")}</button>
       </div>
-      <p className="hint" data-testid="pnv-stand">
+      {stand && stand.basis && <BasisZeile stand={stand} aus={aus} ausGrund={ausGrund} schreiben={schreiben} />}<p className="hint" data-testid="pnv-stand">
         {gelesen
           ? <><b>{tt("Jetzt")}: {tt("Sperre")} {stand.sperre ? tt("an") : tt("aus")} · {tt("Toleranz")} {stand.toleranz} %.</b> {stand.sperre
             ? tt("Über der Toleranz wird die Einplanung gesperrt, außer mit Freigabe für die Woche.")
@@ -240,6 +240,22 @@ export default function PlanungNachVertrag({ sd, weeks = [], drole, mutiere = nu
       <Regelung drole={drole} karte={karte} lesen={lesen} setzen={setzen} anfang={anfang} toast={toast} />
       <Woche sd={sd} weeks={weeks} drole={drole} mutiere={mutiere} toast={toast} vonName={vonName} freigabenLesen={freigabenLesen}
         heute={heute} offenAnfang={offen != null ? offen : !!anfrage} wocheAnfang={anfrage && anfrage.woche} />
+    </div>
+  );
+}
+
+// 22.11 (2) · le second réglage : bloquer selon la semaine, le mois, les deux, ou selon le contrat.
+// Montée seulement quand le stand porte `basis` (clé planung:vertrag_kontingent_monat_1122 AN). Fin de fichier : le registre de liens compte les lignes.
+function BasisZeile({ stand, aus, ausGrund, schreiben }) {
+  return (
+    <div className="pnv-zeile" data-anker="stammdaten.planung_nach_vertrag.basis">
+      <span className="pnv-name">{tt(PNV_BASIS_TEXT.name)}<span className="pnv-klein" data-testid="pnv-basis-satz">{tt(basisSatz(stand.basis))}</span></span>
+      <div className="seg" role="group" aria-label={tt(PNV_BASIS_TEXT.name)}>
+        {PNV_BASIS_TEXT.wahl.map(([wert, wort, satz]) => (
+          <button key={wert} type="button" className={stand.basis === wert ? "on" : ""} aria-pressed={stand.basis === wert} disabled={aus} title={aus ? ausGrund : tt(satz)}
+            onClick={() => schreiben("basis", wert)} data-testid={`pnv-basis-${wert}`}>{tt(wort)}</button>
+        ))}
+      </div>
     </div>
   );
 }

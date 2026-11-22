@@ -160,13 +160,16 @@ describe("clé allumée : une semaine à cheval sur deux mois", () => {
 });
 
 describe("clé allumée : le contrat à la semaine garde son juge", () => {
-  it("10 h / Woche réglées : 16 h = +60 %, über, bloqué — comme hier, sans chiffre de mois", () => {
+  it("10 h / Woche réglées : 16 h = +60 %, über, bloqué — comme hier, le mois seulement dit", () => {
     const w = () => woche("KW47", 16, 10, [kasten({ 0: ACHT, 1: ACHT }, { 0: WOCHE_V })]);
     karte = ALT(); kontingentWochenMerken([w()]); const hier = geste(w(), 1, WOCHE_V);
     karte = AN(); kontingentWochenMerken([w()]); const an = geste(w(), 1, WOCHE_V);
     expect(an.erlaubt).toBe(false); expect(an.stufe).toBe(STUFE.UEBER);
     expect(an.urteil.monat).toBeUndefined();
-    expect(JSON.stringify(an)).toBe(JSON.stringify(hier));
+    // 22.11 (2) : le jugement de la semaine est celui d'hier ; s'y ajoutent les deux sommes (`beides`) et le mois dit à la suite du message
+    const { beides, ...urteilOhne } = an.urteil;
+    expect(beides.grund).toBe("woche");
+    expect(JSON.stringify({ ...an, urteil: urteilOhne, text: an.text.replace(" · Monat 11.2026: 16,0 h / 43,3 h", "") })).toBe(JSON.stringify(hier));
   });
 });
 

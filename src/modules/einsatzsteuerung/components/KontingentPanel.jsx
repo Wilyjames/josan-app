@@ -8,7 +8,7 @@
 //  Freigabe vient de la page (relue au chargement des semaines).
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { STUFE, KONTINGENT_FREIGABE_RECHT, KONTINGENT_TEXT, stundenText, kontingentFreigabe, wochenSollDetail } from "../../../lib/planung/vertragsKontingent.js";
+import { STUFE, KONTINGENT_FREIGABE_RECHT, KONTINGENT_TEXT, stundenText, kontingentFreigabe, wochenSollDetail, kontingentGrundText, kontingentInfobulle } from "../../../lib/planung/vertragsKontingent.js";
 import { kontingentFreigabeGeben, kontingentFreigabeZuruecknehmen, planungNachVertragAnfordern } from "../../../lib/planung/kontingentDurchgehend.js";
 import { quelleText, abweichungText, freigabeText } from "../../../lib/planung/kontingentWoche.js";
 import { hatRecht } from "../../../lib/rechte.js";
@@ -67,10 +67,10 @@ function PanelInhalt({ urteil, kontext, tt = (x) => x, schliessen, platz = null 
         <dt>{tt("Wochenkontingent")}</dt><dd>{urteil.sollMin != null ? `${stundenText(urteil.sollMin)} h` : "—"}</dd>
         <dt>{tt("Quelle")}</dt><dd>{quelleText(detail, tt)}</dd>
         <dt>{tt("Geplant")}</dt><dd>{stundenText(urteil.istMin)} h</dd>
-        {urteil.monat && <><dt>{tt("Monat")} {urteil.monat.schluessel.slice(5)}.{urteil.monat.schluessel.slice(0, 4)}</dt><dd data-testid="kontingent-panel-monat">{stundenText(urteil.monat.istMin)} h / {stundenText(urteil.monat.sollMin)} h</dd></>}<dt>{tt("Abweichung")}</dt><dd>{abweichungText(urteil.monat ? urteil.monat.prozent : urteil.prozent)}</dd>
+        <dt>{tt("Abweichung")}</dt><dd>{abweichungText(urteil.monat ? urteil.monat.prozent : urteil.prozent)}</dd>
         <dt>{tt("Stand")}</dt><dd><StufeChip stufe={urteil.stufe} tt={tt} />{urteil.toleranz != null && <span style={{ fontWeight: 400, color: "var(--tx-muted)" }}> · {tt("Toleranz")} {urteil.toleranz} %</span>}</dd>
       </dl>
-      {freigabe && <p className="hint" data-testid="kontingent-panel-freigegeben">{freigabeText(freigabe, tt)}</p>}
+      {urteil.beides && <KontingentZweiSummen urteil={urteil} tt={tt} />}{freigabe && <p className="hint" data-testid="kontingent-panel-freigegeben">{freigabeText(freigabe, tt)}</p>}
       {darf && urteil.stufe !== STUFE.OHNE_VERTRAG && woche && (freigabe
         ? <button type="button" className="btn-ghost" disabled={busy} data-testid="kontingent-panel-zuruecknehmen"
             onClick={() => geste(() => kontingentFreigabeZuruecknehmen({ maRef, woche, von: vonName }), "Freigabe zurückgenommen")}>{tt("Freigabe zurücknehmen")}</button>
@@ -82,6 +82,32 @@ function PanelInhalt({ urteil, kontext, tt = (x) => x, schliessen, platz = null 
           onClick={() => { planungNachVertragAnfordern(woche); schliessen(); oeffnen(); }}>{tt("Planung nach Vertrag öffnen")}</button>}
         <button type="button" className="btn-ghost" onClick={schliessen}>{tt("Schließen")}</button>
       </div>
+    </div>
+  );
+}
+
+// 22.11 (2) · LES DEUX SOMMES (clé planung:vertrag_kontingent_monat_1122) : la semaine et le mois, chacune avec sa barre
+// et son infobulle, celle qui juge marquée ; et, s'il faut une Freigabe, la phrase qui dit POURQUOI.
+export function KontingentZweiSummen({ urteil, tt = (x) => x }) {
+  const b = urteil && urteil.beides;
+  if (!b) return null;
+  const grund = kontingentGrundText(urteil, tt);
+  const zeile = (was, titel) => {
+    const s = b[was]; if (!s) return null;
+    const breite = Math.max(2, Math.min(100, Math.round((s.istMin / Math.max(1, s.sollMin)) * 100)));
+    return (
+      <div className="kt2-zeile" data-seg={was} data-stufe={s.stufe} data-massgeblich={b.grund === was ? "" : undefined} title={kontingentInfobulle(urteil, was, tt)}>
+        <span className="kt2-kopf"><b>{titel}</b><span>{stundenText(s.istMin)} h / {stundenText(s.sollMin)} h</span></span>
+        <span className="kt2-balken" aria-hidden="true"><span style={{ width: `${breite}%` }} /></span>
+        <span className="kt2-rolle">{tt(b.grund === was ? "maßgeblich" : "nur zur Information")}</span>
+      </div>
+    );
+  };
+  return (
+    <div className="kt2-summen" data-testid="kontingent-zwei-summen">
+      {zeile("woche", tt("Diese Woche"))}
+      {zeile("monat", b.monat ? `${tt("Monat")} ${b.monat.schluessel.slice(5)}.${b.monat.schluessel.slice(0, 4)}` : "")}
+      {grund && <p className="kt2-grund" role="note" data-testid="kontingent-grund">{grund}</p>}
     </div>
   );
 }

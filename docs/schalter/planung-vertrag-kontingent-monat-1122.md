@@ -15,6 +15,15 @@ Cause : une Vertragsart est un volume PAR MOIS (40, 80, 100, 168 h). La règle d
 - Semaine à cheval sur deux mois : chaque mois avec ses jours. Une cellule = le mois du jour posé ; un lot = les mois dont les heures montent.
 - Message : « Woche 16,0 h · Monat 11.2026: 32,0 h / 40,0 h Vertrag ».
 
+## Le réglage « Gezählt wird nach » (22.11, 2)
+Ordre du propriétaire : « un second réglage : bloquer par rapport au mois ou à la semaine ; un écran ; et s'il faut une Freigabe, dire pourquoi, avec la somme du mois et de la semaine ».
+- Où : `app_config.read_from["planung:vertrag_kontingent_basis_1122"]`, écrit par l'écran Stammdaten › Planung nach Vertrag (ligne « Gezählt wird nach », montée seulement sous cette clé AN). Lu seulement sous cette clé AN.
+- Valeurs : absent = « Vertrag » (contrat au mois → mois, contrat à la semaine → semaine) · `woche` (tous à la semaine) · `monat` (tous au mois ; un contrat à la semaine vaut h × 52 / 12 par mois) · `beide` (le plus sévère des deux).
+- Chaque jugement porte `beides` : la semaine ET le mois, et lequel juge (`grund`).
+- Écran du plan : pastille à deux sommes « W 16,0 / 9,2 h | M 32,0 / 40,0 h », une infobulle par somme ; la somme qui juge est en couleur, l'autre en gris. Panneau : deux barres, et s'il faut une Freigabe la phrase « Freigabe nötig: Im Monat 11.2026 sind 48,0 h geplant, erlaubt sind 40,0 h (+20 %, Toleranz 15 %). »
+- Style : `.kt2…` dans `src/modules/stammdaten/planungNachVertragStil.js` (styles.js non touché).
+- MIGRATION NEUVE, JAMAIS POSÉE : `supabase/migrations/20261122090000_hf_vertrag_kontingent_basis.sql` (numéro provisoire, à confirmer par M6). Greffe de `vertrag_kontingent_regelung_setzen` : accepte la clé `…_basis_1122` seulement sous cette clé AN. Sans elle, l'écran affiche le réglage mais l'enregistrement est refusé (« diese Einstellung gibt es nicht ») ; le défaut « Vertrag » vaut. Banc : `src/__tests__/t42-sql/hf-kontingent-basis-1122-pglite.test.js`.
+
 ## Limite connue
 Seules les semaines que l'app a chargées comptent. Une semaine du mois non chargée ne compte pas : le mois peut être sous-compté, jamais sur-compté. Donc jamais un blocage à tort ; au pire une Freigabe en moins.
 
@@ -31,4 +40,4 @@ update public.app_config set value = value || '{"planung:vertrag_kontingent_mona
 update public.app_config set value = value - 'planung:vertrag_kontingent_monat_1122' where key = 'read_from';
 ```
 
-Banc : `src/lib/planung/__tests__/vertrags-kontingent-monat-1122.test.js`.
+Bancs : `src/lib/planung/__tests__/vertrags-kontingent-monat-1122.test.js`, `vertrags-kontingent-basis-1122.test.js`, `src/modules/einsatzsteuerung/__tests__/kontingent-zwei-summen-1122.test.jsx`.

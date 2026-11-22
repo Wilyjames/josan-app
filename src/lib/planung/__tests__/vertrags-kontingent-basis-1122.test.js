@@ -62,7 +62,7 @@ describe("le réglage", () => {
     expect(kontingentBasis()).toBeNull();
     const u = kontingentFuerName({ week: miniWelt(), sd: SD, name: MINI });
     expect(u.stufe).toBe(STUFE.UEBER); expect(u.beides).toBeUndefined(); expect(u.monat).toBeUndefined();
-    expect(kontingentText(u)).toBe("16,0 h / 9,2 h Vertrag (+74 %) — über dem Toleranzbereich 15 %");
+    expect(kontingentText(u)).toBe("16,0 h / 9,2 h Vertrag (+73,9 %) — über dem Toleranzbereich 15 %");
   });
   it("allumée : absent → « vertrag », sinon la valeur", () => {
     karte = AN(); expect(kontingentBasis()).toBe("vertrag");
@@ -77,7 +77,7 @@ describe("les deux sommes, toujours, et laquelle juge", () => {
     const u = kontingentFuerName({ week: miniWelt(), sd: SD, name: MINI });
     expect(u.stufe).toBe(STUFE.FREI);
     expect(u.beides.basis).toBe("vertrag"); expect(u.beides.grund).toBe("monat");
-    expect(u.beides.woche).toMatchObject({ istMin: 960, sollMin: 554, stufe: STUFE.UEBER });
+    expect(u.beides.woche).toMatchObject({ istMin: 960, sollMin: 552, stufe: STUFE.UEBER });
     expect(u.beides.monat).toMatchObject({ schluessel: "2026-11", istMin: 1440, sollMin: 2400, stufe: STUFE.FREI });
   });
   it("selon le contrat : le contrat à la semaine est jugé à la semaine — le mois est dit (10 h × 52 / 12 = 43,3 h)", () => {
@@ -92,7 +92,7 @@ describe("les deux sommes, toujours, et laquelle juge", () => {
     karte = AN("woche");
     const u = kontingentFuerName({ week: miniWelt(), sd: SD, name: MINI });
     expect(u.stufe).toBe(STUFE.UEBER); expect(u.beides.grund).toBe("woche"); expect(u.monat).toBeUndefined();
-    expect(kontingentText(u)).toBe("16,0 h / 9,2 h Vertrag (+74 %) — über dem Toleranzbereich 15 % · Monat 11.2026: 24,0 h / 40,0 h");
+    expect(kontingentText(u)).toBe("16,0 h / 9,2 h Vertrag (+73,9 %) — über dem Toleranzbereich 15 % · Monat 11.2026: 24,0 h / 40,0 h");
   });
   it("« monat » : tout le monde au mois (le contrat à la semaine aussi)", () => {
     karte = AN("monat");
@@ -117,7 +117,7 @@ describe("pourquoi une Freigabe : la phrase et les deux infobulles", () => {
     expect(kontingentGrundText(u)).toBe("Freigabe nötig: Im Monat 11.2026 sind 52,0 h geplant, erlaubt sind 43,3 h (+20 %, Toleranz 15 %).");
     karte = AN("woche");
     const v = kontingentFuerName({ week: miniWelt(), sd: SD, name: MINI });
-    expect(kontingentGrundText(v)).toBe("Freigabe nötig: In dieser Woche sind 16,0 h geplant, erlaubt sind 9,2 h (+74 %, Toleranz 15 %).");
+    expect(kontingentGrundText(v)).toBe("Freigabe nötig: In dieser Woche sind 16,0 h geplant, erlaubt sind 9,2 h (+73,9 %, Toleranz 15 %).");
     karte = AN();
     expect(kontingentGrundText(kontingentFuerName({ week: miniWelt(), sd: SD, name: MINI }))).toBe("");
     expect(kontingentGrundText(null)).toBe("");
@@ -125,8 +125,8 @@ describe("pourquoi une Freigabe : la phrase et les deux infobulles", () => {
   it("deux infobulles : la semaine et le mois, chacune dit si elle compte pour le blocage", () => {
     karte = AN();
     const u = kontingentFuerName({ week: miniWelt(), sd: SD, name: MINI });
-    expect(kontingentInfobulle(u, "woche")).toBe("Woche: 16,0 h geplant · 9,2 h Wochenkontingent (+74 %) — nur zur Information");
-    expect(kontingentInfobulle(u, "monat")).toBe("Monat 11.2026: 24,0 h geplant · 40,0 h im Monat — zählt für die Sperre");
+    expect(kontingentInfobulle(u, "woche")).toBe("Woche: 16,0 h geplant · 9,2 h Wochenkontingent (+73,9 %) — nur zur Information");
+    expect(kontingentInfobulle(u, "monat")).toBe("Monat 11.2026: 24,0 h geplant · 40,0 h im Monat — maßgeblich");
     expect(kontingentInfobulle({ stufe: STUFE.FREI, istMin: 0, sollMin: 600 }, "monat")).toBe("");
   });
 });

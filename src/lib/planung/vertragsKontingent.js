@@ -120,11 +120,11 @@ export function kontingentUrteil(sd, ma, wochenMin, montag = null, toleranz = nu
   // comparaison entière : pile +15 % reste dans la tolérance, sans erreur de flottant
   const stufe = istMin <= sollMin ? STUFE.FREI
     : istMin * 100 <= sollMin * (100 + (toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : toleranz)) ? STUFE.TOLERANZ : STUFE.UEBER;
-  const r = toleranz == null ? { stufe, sollMin, istMin, prozent, quelle } : { stufe, sollMin, istMin, prozent, quelle, toleranz }; const mu = opt && opt.week ? monatsUrteil(sd, ma, montag, toleranz, opt) : null; return mu ? { ...r, stufe: mu.stufe, monat: mu.monat } : r;   // HF 22.11 (clé planung:vertrag_kontingent_monat_1122, AUS = r tel quel) : un contrat au MOIS se juge au mois
+  const r = toleranz == null ? { stufe, sollMin, istMin, prozent, quelle } : { stufe, sollMin, istMin, prozent, quelle, toleranz }; return (opt && opt.week ? zweiUrteile(sd, ma, montag, toleranz, opt, r) : null) || r;   // HF 22.11 (clé planung:vertrag_kontingent_monat_1122, AUS = r tel quel) : un contrat au MOIS se juge au mois
 }
 
 /** Le message d'un jugement, prêt pour l'écran. `tt` traduit les morceaux fixes. */
-export function kontingentText(u, tt = (x) => x) {
+export function kontingentText(u, tt = (x) => x) { return kontingentTextKern(u, tt) + monatAnhang(u, tt); } function kontingentTextKern(u, tt) {
   if (!u || !u.stufe) return "";
   if (u.stufe === STUFE.OHNE_VERTRAG) return tt(KONTINGENT_TEXT.ohneVertrag);
   const wort = tt(u.quelle === "plan" ? KONTINGENT_TEXT.kontingent : KONTINGENT_TEXT.vertrag);
@@ -330,29 +330,81 @@ function minutenJeMonat(week, k) {
 }
 const monatDesTags = (week, tag) => { const mo = montagVon(week); if (!mo) return null; const [j, mm, t] = mo.split("-").map(Number); const d = new Date(j, mm - 1, t + tag); return `${d.getFullYear()}-${z2(d.getMonth() + 1)}`; };
 const gleicheWoche = (a, b) => (clean(a.tag) && clean(a.tag) === clean(b.tag)) || (montagVon(a) && montagVon(a) === montagVon(b));
-/** Le jugement au mois, ou `null` (clé éteinte, contrat à la semaine, personne sans heure dans la semaine). */
-function monatsUrteil(sd, ma, montag, toleranz, opt) {
-  if (!kontingentMonatAn(opt.schalter || null)) return null;
-  const v = vertragsWochenstunden(sd, ma, montag || null);
-  if (!v || v.fehlt || v.quelle !== "vertragsart" || !(Number(v.monat) > 0)) return null;
-  const k = namensSchluessel(opt.name || ma.name);
+/** Les heures du MOIS le plus chargé parmi ceux que la semaine touche, ou `null` (personne sans heure dans la semaine). */
+function monatsSumme(k, sollMin, tol, opt) {
   const eigen = minutenJeMonat(opt.week, k);
   let monate = [...eigen.keys()];
   if (Number.isInteger(opt.nurTag)) { const mt = monatDesTags(opt.week, opt.nurTag); monate = monate.filter((x) => x === mt); }
   if (opt.alt) { const vor = minutenJeMonat(opt.alt, k); monate = monate.filter((x) => (eigen.get(x) || 0) > (vor.get(x) || 0)); }
-  if (!monate.length) return null;
-  const sollMin = Math.round(Number(v.monat) * 60);
-  const tol = toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : toleranz;
-  let schlimmster = null;
+  let m = null;
   for (const mk of monate) {
     let ist = eigen.get(mk) || 0;
     for (const w of wochenBekannt) if (!gleicheWoche(w, opt.week)) ist += minutenJeMonat(w, k).get(mk) || 0;
     ist = Math.max(0, Math.round(ist));
-    if (!schlimmster || ist > schlimmster.istMin) schlimmster = { schluessel: mk, istMin: ist, sollMin, prozent: ((ist - sollMin) / sollMin) * 100 };
+    if (!m || ist > m.istMin) m = { schluessel: mk, istMin: ist, sollMin, prozent: ((ist - sollMin) / sollMin) * 100 };
   }
-  const i = schlimmster.istMin;
-  const stufe = i <= sollMin ? STUFE.FREI : i * 100 <= sollMin * (100 + tol) ? STUFE.TOLERANZ : STUFE.UEBER;
-  return { stufe, monat: schlimmster };
+  return m ? { ...m, stufe: stufeVon(m.istMin, sollMin, tol) } : null;
+}
+const stufeVon = (ist, soll, tol) => (ist <= soll ? STUFE.FREI : ist * 100 <= soll * (100 + tol) ? STUFE.TOLERANZ : STUFE.UEBER);
+const RANG = { [STUFE.FREI]: 0, [STUFE.TOLERANZ]: 1, [STUFE.UEBER]: 2 };
+
+// ---------- 22.11 (2) · LE RÉGLAGE « SEMAINE OU MOIS » ET LES DEUX SOMMES ----------
+//  Ordre du propriétaire : « S'il faut une Freigabe, on doit savoir pourquoi : la somme du mois ET
+//  de la semaine. Il doit y avoir un second réglage : bloquer par rapport au mois ou à la semaine. »
+//  read_from["planung:vertrag_kontingent_basis_1122"] (écrit par l'écran « Planung nach Vertrag ») :
+//  absent = selon le contrat (au mois → mois, à la semaine → semaine) · "woche" · "monat" ·
+//  "beide" (le plus sévère). Ne vaut que sous la clé du mois ; éteinte : rien de tout cela.
+//  Un contrat à la semaine jugé au mois : heures de la semaine × 52 / 12 (l'inverse de la règle du 19.11).
+export const KONTINGENT_BASIS_SCHLUESSEL = "planung:vertrag_kontingent_basis_1122";
+export const KONTINGENT_BASIS = Object.freeze({ VERTRAG: "vertrag", WOCHE: "woche", MONAT: "monat", BEIDE: "beide" });
+export const basisLesen = (w) => (w === "woche" || w === "monat" || w === "beide" ? w : "vertrag");
+/** Le réglage en vigueur, ou `null` sous AUS. */
+export function kontingentBasis(schalter = null) {
+  if (!kontingentMonatAn(schalter)) return null;
+  const l = regelungLokal("basis", schalter);
+  if (l !== undefined) return basisLesen(l);
+  try { return basisLesen(readFromKarte()[KONTINGENT_BASIS_SCHLUESSEL]); } catch { return "vertrag"; }
+}
+/** Le jugement à deux sommes, ou `null` (clé éteinte : le jugement d'hier). `r` = le jugement de la semaine. */
+function zweiUrteile(sd, ma, montag, toleranz, opt, r) {
+  const schalter = opt.schalter || null;
+  if (!kontingentMonatAn(schalter) || !(r.sollMin > 0)) return null;
+  const amMonat = r.quelle === "vertragsart";
+  const v = amMonat ? vertragsWochenstunden(sd, ma, montag || null) : null;
+  const sollMonat = v && Number(v.monat) > 0 ? Math.round(Number(v.monat) * 60) : Math.round((r.sollMin * 52) / 12);
+  const tol = toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : toleranz;
+  const monat = monatsSumme(namensSchluessel(opt.name || ma.name), sollMonat, tol, opt);
+  const woche = { istMin: r.istMin, sollMin: r.sollMin, prozent: r.prozent, stufe: r.stufe };
+  const basis = kontingentBasis(schalter) || "vertrag";
+  const eff = basis === "vertrag" ? (amMonat ? "monat" : "woche") : basis;
+  const grund = !monat || eff === "woche" ? "woche" : eff === "monat" ? "monat"
+    : RANG[monat.stufe] > RANG[r.stufe] ? "monat" : RANG[monat.stufe] < RANG[r.stufe] ? "woche" : (amMonat ? "monat" : "woche");
+  const beides = { basis, grund, woche, monat };
+  if (grund === "woche") return { ...r, beides };
+  return { ...r, stufe: monat.stufe, monat: { schluessel: monat.schluessel, istMin: monat.istMin, sollMin: monat.sollMin, prozent: monat.prozent }, beides };
+}
+const monatName = (schluessel) => { const [j, m] = String(schluessel).split("-"); return `${m}.${j}`; };
+/** La semaine juge : le mois est dit à la suite (« · Monat 11.2026: 24,0 h / 40,0 h »). */
+function monatAnhang(u, tt) {
+  const b = u && u.beides;
+  if (!b || b.grund !== "woche" || !b.monat || u.stufe === STUFE.OHNE_VERTRAG) return "";
+  return ` · ${tt("Monat")} ${monatName(b.monat.schluessel)}: ${stundenText(b.monat.istMin)} h / ${stundenText(b.monat.sollMin)} h`;
+}
+/** POURQUOI une Freigabe : ce qui dépasse, avec les chiffres. Rien ne dépasse (ou clé éteinte) : "". */
+export function kontingentGrundText(u, tt = (x) => x) {
+  const b = u && u.beides;
+  if (!b || u.stufe !== STUFE.UEBER || !b[b.grund]) return "";
+  const g = b[b.grund]; const tol = u.toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : u.toleranz;
+  const wo = b.grund === "monat" ? `${tt("Im Monat")} ${monatName(g.schluessel)}` : tt("In dieser Woche");
+  return `${tt("Freigabe nötig")}: ${wo} ${tt("sind")} ${stundenText(g.istMin)} h ${tt("geplant, erlaubt sind")} ${stundenText(g.sollMin)} h (+${prozentText(g.prozent)} %, ${tt("Toleranz")} ${tol} %).`;
+}
+/** L'infobulle d'UNE somme (`was` : "woche" ou "monat"). Somme inconnue : "". */
+export function kontingentInfobulle(u, was, tt = (x) => x) {
+  const b = u && u.beides; const g = b && b[was];
+  if (!g) return "";
+  const kopf = was === "monat" ? `${tt("Monat")} ${monatName(g.schluessel)}` : tt("Woche");
+  const mehr = g.istMin > g.sollMin ? ` (+${prozentText(g.prozent)} %)` : "";
+  return `${kopf}: ${stundenText(g.istMin)} h ${tt("geplant")} · ${stundenText(g.sollMin)} h ${tt(was === "monat" ? "im Monat" : "Wochenkontingent")}${mehr} — ${tt(b.grund === was ? "maßgeblich" : "nur zur Information")}`;
 }
 /** « Woche 16,0 h · Monat 11.2026: 32,0 h / 40,0 h Vertrag ». */
 function monatKopf(u, wort, tt) {
