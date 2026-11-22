@@ -1,0 +1,68 @@
+branche	tete	genre	date	n_FILE	decision_M6_actuelle	preuve
+lohn-vorschau-file	2243c872a1	P	2026-10-07	592	ABANDONNÉ, PÉRIMÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+wa-emoji-link	214ec96a80	P	2026-10-12	595	ABANDONNÉ, PÉRIMÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+wa-plan-als-bild	5fe1fa0b69	P	2026-10-12	596	ABANDONNÉ, PÉRIMÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+wa-premium	b729cd9756	P	2026-10-12	597	ABANDONNÉ, PÉRIMÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+wa-teilen	e2eab41f17	P	2026-10-12	598	ABANDONNÉ, PÉRIMÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+revert-material-teamleiter	63c50e2650	-	2026-10-24	619	ABANDONNÉ, PÉRIMÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+fix/w4-lesen	3964ebb2dd	-	2026-10-27	634	ABANDONNÉ, PÉRIMÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+fix/r355-k3-ext32	003ee6bb48	P	2026-10-29	644	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+feat/umzug-u9-rest-r3636	791e7301ec	P	2026-10-31	680	ABANDONNÉ, PÉRIMÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+fix/rouges-base-fb11ad9	aba4af3260	P	2026-11-02	683	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/admin-a1	d6da2a3357	-	2026-11-06	688	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/css-mobile	f0f948fb9a	-	2026-11-06	689	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/css-mobile-t23	572c46783f	-	2026-11-06	690	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/h2-bis-t8m	c72bc5ab0d	-	2026-11-06	691	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/unterkunft-f2	4a3414d098	P	2026-11-06	703	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/unterkunft-f2-fiche	bbd9e5697a	P	2026-11-06	704	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/css-mobile-hf	4f83e4e08e	-	2026-11-07	714	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/koord-garde-t1	889decb104	P	2026-11-07	717	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/gf-projekte-t25b	a21aec8574	P	2026-11-07	720	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+coord/paie-reelle-prod	82484c68e1	P	2026-11-07	726	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+a/u-app1b-1111	92b630e573	-	2026-11-11	742	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m2/zero-p077-2-team-retour-1111	578709f1b7	-	2026-11-11	746	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+a/wagon-4-3-1111	bccf206b43	P	2026-11-11	756	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+a/l-refus-9b-1111	57c3cbfdff	-	2026-11-12	764	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+a/u-app3-b-1111	fd6853a993	-	2026-11-12	768	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m1/ba-15-t48-train35-1112	b32f4dc35f	-	2026-11-12	778	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m3/ln-ordre-w1-1112	bc4ce9fa4e	-	2026-11-12	783	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m3/ln-ordre-w2-1112	461291ca88	-	2026-11-12	?	(ligne antérieure de FILE)	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m3/ln-ordre-w3-1112	3faa6d5c39	-	2026-11-12	785	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m3/t33-1112	96f8797043	-	2026-11-12	?	(ligne antérieure de FILE)	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m2/josan-ja4-1112	f1f541b36a	P	2026-11-12	797	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m1/a2-outils-premier-tour-1113	7607b4f111	P	2026-11-13	808	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m1/a3-sql-fix-1113	63a584b228	P	2026-11-13	809	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m4/t40-aktionen-1114	72e6993fba	-	2026-11-14	818	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m4/t40-f6-schluessel-1114	6b69caab79	-	2026-11-14	819	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m3/t40-p15-cma-1114	b471c3b4b4	P	2026-11-14	?	(ligne antérieure de FILE)	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m3/t40-lz-1114	6fc88ec069	P	2026-11-14	?	(ligne antérieure de FILE)	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m5/t40-aenderung-geste-1114	a06ed92e59	P	2026-11-14	860	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m5/t41-ks04-fix-1115	8b16b09145	-	2026-11-15	865	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m4/t42-c11-c12-b10-1114	b25c30862e	P	2026-11-15	870	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m4/t42-nav37-korrektur-1115	62cdff915d	P	2026-11-15	871	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m3/t44-41-p37-1116	2c2ae55aeb	-	2026-11-16	?	(ligne antérieure de FILE)	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/akte-mit-checkliste	ac3c40f12b	-	2026-11-17	874	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/ma-ln-suivi-v2	6d96f0e523	-	2026-11-17	878	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/ma-status-heute-1117	c89632c1dc	-	2026-11-17	879	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/nachfuehren-auf-kommando-1117	cba05da740	-	2026-11-17	880	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/pflicht-liste	43a451c55a	-	2026-11-17	881	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/ln-gedreht-label-1117	729ffff463	P	2026-11-17	889	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/lohn-ist-tor-eigen-1128	90ea28728b	P	2026-11-17	890	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/hf-fuhrpark-uebergabe-1118	295510a3fa	-	2026-11-18	909	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/hotfix-direct-1128	2918eb0192	-	2026-11-18	910	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/komm-chev-gruppe-1129g	adcbbcca30	-	2026-11-18	911	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/komm-toast-chev-1129g	d5e9dc30ec	-	2026-11-18	912	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/projektierung-fa-telefon-1118	7567f7f41f	-	2026-11-18	913	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/projektierung-fa-telefon-1129b	517bef32c0	-	2026-11-18	914	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/lohn-uez-editor-sperre-1118	7b1d3897b5	P	2026-11-18	915	ABSORBÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/lohn-uez-editor-sperre-1118-1b38	83f2c2f83e	P	2026-11-18	916	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/lohn-uez-wochentag-sperre-1118	11ac1def71	P	2026-11-18	917	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/lohn-ist-durchfuehrung-1118	255e49abfb	P	2026-11-18	919	À RÉÉCRIRE	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+a/g13-demo-1112	9a69fcc873	I	2026-11-12	929	REMPLACÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+asm/hf-1126b-cand3	74bf329acd	I	2026-11-17	935	REMPLACÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+asm/hf-1126b-cand4	d00d97e715	I	2026-11-17	936	REMPLACÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+asm/hf-1126b-cand5	729ffff463	I	2026-11-17	937	REMPLACÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+ext/train-r354-vor	dd62434ee8	I	2026-10-28	949	REMPLACÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+m6/hf7v2-notfall-grund	a8ead3dafa	I	2026-11-17	961	REMPLACÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+sim5/integration	ee4183d0c3	I	2026-10-22	965	REMPLACÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
+sim5/train-2-istzeiten	657d0ca92e	I	2026-10-22	968	REMPLACÉ	tête ancêtre de 3208db2310 ou git cherry 3208db2310 <tête> sans « + »
