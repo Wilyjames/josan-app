@@ -76,3 +76,7 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 09:05	M3	jerf : OUI M3 n°81 + décisions (greffe OK, aktuelleVersion et grundId gardés)	n°585, constat n°980	585,980
 09:05	M3	qhuq : relais HOTFIX Kontingent mois (M3.smart)	n°981, en tête du plan après sakra ×3	981
 09:08	M6	recomptes n°167 08:07Z	empreinte 6 (toutes KW44), anwesen 0 → décision M3	167
+09:10	M3	9krp : OUI CARTE sakra ×3 (1053)	consigné	503,507,509
+09:10	CTRL	x5rl : carte cible 1053 CONFORME, GO après controle-prod M8 ; n°81 À REPRENDRE (heritage ⑤)	consigné	503,507,509,585
+09:10	M8	lh11 : controle-prod v8j VERT, 0 oubliée	consigné ; geste sakra	450,454,457
+09:10	M3	q84c : n°471 NON (paie) ; n°498 à CTRL ; sakra go	n°471, n°498	471,498
