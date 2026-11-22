@@ -28,7 +28,7 @@ export default function SammelFreigabeKnopf({ monat, zeilen = [], sd = null, loh
   const [laeuft, setLaeuft] = useState(false);
   if (!darf || monatZu) return null;
   const kandidaten = (zeilen || []).filter((A) => !(gesperrt && gesperrt(A)))
-    .map((A) => ({ name: A.name, mitarbeiterId: maIdVon(A.name), auszahlung: A.auszahlung,
+    .map((A) => ({ name: A.name, mitarbeiterId: maIdVon(A.name, A), auszahlung: A.auszahlung,
     hinweis: hinweisVon ? hinweisVon(A.name) || null : null }))
     .filter((k) => !istFreigegeben(freigaben, monat, k.mitarbeiterId, lohnZeilenVon(lohnRes, k.mitarbeiterId, k.name)[0] || null));   // L-2 (porte c-lohn1, L-M8) : une Freigabe PÉRIMÉE ne compte plus
   if (kandidaten.length < 2) return null;
