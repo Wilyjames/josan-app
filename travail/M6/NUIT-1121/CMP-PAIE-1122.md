@@ -44,3 +44,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - T2a prod 20:24Z @b325e7ead2 : cmp prod 1b24 HEAD IDENTIQUE ; 444f→b325 IDENTIQUE ; +5 vert (M6)
 - T2b staging 20:42Z b325→9a4f : IDENTIQUE (M6)
 - T2b prod 20:51Z @9a4f63310a : cmp prod 1b24 HEAD IDENTIQUE ; b325→9a4f IDENTIQUE ; +5 vert (M6)
+- T3 staging 21:01Z 9a4f→252b : IDENTIQUE (M6)
