@@ -322,3 +322,4 @@ n°450 bancs paie M3 VERTS : 941 fichiers lohn/zeitbefund/statistik/urlaub, 939 
 POINT 03:55Z : n°457 (sakra Heute/nav au maId, OUI M6 hwl4 + M3 y78r) en codage (agent) sur m8/nuit-sakra-heute-1122 ; n°450 attend M3/CTRL ; n°452 ensuite	m8/nuit-sakra-heute-1122
 n°450 CONFORME CTRL 8h0f + OUI M3 3plr → tête v8j ; delta t36 _p75 validé CTRL	m8/nuit-oublis-41-42-v8j-1122
 v8i GO PROD CTRL lrma + OUI M3 3rjf ; préavis M6 1l4c : fenêtre dès 04:13Z ; M8 : controle-prod + n°256 après pose	m6/pile-v8i-1122
+v8i EN PROD 3208db2310 04:13:43Z (zhpa ; cmp CTRL 140/140 ib59) ; CONTRÔLE M8 04:22Z : n°256/lese-reprise absents ; 48 h : 5 hors prod (toutes prévues), 0 OUBLIÉE ; CLÉS : 65 clés _1121 lues par le code servi, ABSENTES de 1050, sans exception écrite → M6/M3/CTRL	m6/pile-v8i-1122

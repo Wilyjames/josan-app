@@ -15,6 +15,9 @@
 # Sortie 1 : il reste du travail hors prod, ou une clé éteinte. La nuit n'est PAS close.
 set -u
 PROD="${1:?commit de la prod manquant}"; CARTE="${2:-}"
+# 22.11 (M8) : une carte en JSON ({"clé":"valeur",…}) est convertie en « clé<TAB>valeur » ; sans carte, la partie clés N'EST PAS mesurée.
+if [ -n "$CARTE" ] && [ -f "$CARTE" ] && [ "$(head -c1 "$CARTE")" = "{" ]; then T="$(mktemp)"; python3 -c 'import json,sys; [print(k+"\t"+str(v)) for k,v in json.load(open(sys.argv[1])).items()]' "$CARTE" > "$T" && CARTE="$T"; fi
+[ -z "$CARTE" ] && echo "ATTENTION : aucune carte donnée — la partie « clés » ci-dessous n'est pas mesurée (toutes « absentes » par défaut)."
 ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; EXC="$ICI/EXCEPTIONS.tsv"; PLAN="$ICI/PLAN.tsv"
 # PLAN.tsv (tenu par F3, une ligne par tête ou lot SEUL que M6 a promis de poser) : « étiquette<TAB>branche ou commit ».
 # Une branche HORS PROD contenue dans une tête du plan est « PRÉVUE » ; contenue dans AUCUNE, elle est « OUBLIÉE ».
@@ -49,7 +52,7 @@ echo "branches de la nuit (m8/*, m3/*, m6/* hors piles, 48 h) : $tot · en prod 
 [ -n "$OUBLI" ] && printf "$OUBLI\n"; [ -n "$MANQUE" ] && printf "$MANQUE\n"; [ -n "$EXCEP" ] && printf "$EXCEP\n"
 # Les clés de la nuit présentes dans le code servi : un lot sous clé éteinte est posé mais personne ne le voit.
 eteintes=0; ncles=0; ETEINT=""
-for k in $(git grep -ohE "[a-z0-9_]+:[a-z0-9_]+_1121" "$PROD" -- src | sort -u); do
+for k in $(git grep -ohE "[a-z0-9_]+:[a-z0-9_]+_1121" "$PROD" -- src ':!src/**/__tests__/**' ':!src/__tests__/**' | sort -u); do
   ncles=$((ncles+1)); v=""; [ -n "$CARTE" ] && [ -f "$CARTE" ] && v="$(awk -F'\t' -v k="$k" '$1==k {print $2}' "$CARTE")"
   [ "$v" = "an" ] && continue
   if e="$(exception "$k")"; then ETEINT="$ETEINT\n  EXCEPTÉE  $k — $e"; continue; fi
