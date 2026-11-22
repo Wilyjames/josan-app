@@ -248,3 +248,23 @@ cloches 11:26:27: [{"c10":0,"c30":0}]
    1 | PoolingReplicationError: %Postgrex.Error{
   CORRECTION M6 11:28Z : les heures des journaux Supabase sont en UTC sans « Z » ; mon outil les lisait en heure de Berlin (−1 h). Les 10 réponses 409 smart_konto_schreiben sont à 10:28–10:3xZ (et non 09:2x–09:3xZ) ; l'erreur PoolingReplicationError est à 10:59:22Z.
 11:34:16.898Z PROD deploy k11 affe356dba : 11:33:43.686Z → 11:34:16.883Z, code 0, bfa28e0b
+11:38:33Z PROD clé k11 notifications:schicht_ziel_teil_1122 ; carte 1064 66c5ef95649f ; cmp-paie IDENTIQUE
+debut 11:43:40Z
+    code: :query_canceled,
+    line: "#",
+    message: "canceling statement due to user request",
+    file:
+42501: 0
+production read_from : 1064 clés · md5 66c5ef95649f
+0
+https://josan-cockpit.de/ méd 0.091 min 0.078 max 0.264
+https://josan-cockpit.de/assets/index-Cs82zpVv.js méd 0.119 min 0.112 max 0.144
+MESURE octets=18611 entrees=2 ms={116.1,76.9,73.0,70.3,70.6,76.8,69.6,69.8,72.3,74.3}
+SCHICHT-WEG 0 groupes, alertes 0
+T-01 : state:ln 7918 octets ; dates 29.12.2025–04.01.2026 = 0
+/dev/vda        252G   57G   13G  82% /
+fin 11:43:56Z
+cloches 11:43:56: [{"c10":0,"c30":0}]
+   5 | info | Hook ran successfully | api
+   1 | duration: #.# ms  plan:
+   1 | PoolingReplicationError: %Postgrex.Error{
