@@ -15,7 +15,8 @@ import { MA } from "../src/legacy/App.jsx";
 const q = new URLSearchParams(location.search);
 const AN = q.get("an") === "1", FALL = q.get("fall") || "homo", SESS = q.get("sess") || "B", VIEWAS = q.get("viewas") === "1";
 // prod (docs/schalter/stammdaten-umbenennen-plan-nachziehen.md : « mae:client = an comme au staging et en prod »)
-_readFromFuerBank(AN ? { "mae:client": "an", "ma:sakra_maid_1121": "an" } : { "mae:client": "an" });
+// ?rest=1 : en plus ma:homonym_rest_maid_1121 = an (mesure complémentaire « deux clés »)
+_readFromFuerBank({ "mae:client": "an", ...(AN ? { "ma:sakra_maid_1121": "an" } : {}), ...(q.get("rest") === "1" ? { "ma:homonym_rest_maid_1121": "an" } : {}), ...(q.get("mh") === "1" ? { "maheute:homonym_maid_1121": "an" } : {}) });   // ?mh=1 : troisième clé (Heute), mesure témoin
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 document.body.style.margin = "0";
 
@@ -37,7 +38,12 @@ const UMBEN = { block: kasten("Baustelle Erfunden-Süd", 0, [
     { gemeldet: ALT, abgerechnet: "", maId: "ma-r", funktion: "150 SA", auto: "" },
     { gemeldet: KOLL, abgerechnet: "", maId: "ma-k", funktion: "100 SI", auto: "" }]),
   ma: [{ id: "ma-r", name: NEU }, { id: "ma-k", name: KOLL }], namen: [ALT, NEU, KOLL] };
-const W = FALL === "umben" ? UMBEN : HOMO;
+// Renommée SANS maId : la case Sakra à l'ancien nom n'a pas de maId (case posée hors namensPatch), la fiche ma-r est renommée.
+const UMBEN_OHNE = { block: kasten("Baustelle Erfunden-Süd", 0, [
+    { gemeldet: ALT, abgerechnet: "", maId: "", funktion: "150 SA", auto: "" },
+    { gemeldet: KOLL, abgerechnet: "", maId: "ma-k", funktion: "100 SI", auto: "" }]),
+  ma: [{ id: "ma-r", name: NEU }, { id: "ma-k", name: KOLL }], namen: [ALT, NEU, KOLL] };
+const W = FALL === "umben" ? UMBEN : FALL === "umbenohne" ? UMBEN_OHNE : HOMO;
 // setupOk : la fiche a déjà passé le premier login (FirstLogin, App.jsx l.21869, ne recouvre pas l écran)
 const weltRoh = { weeks: [{ tag: TAG, monday: MONTAG, blocks: [W.block] }], stammdaten: { mitarbeiter: W.ma.map((m) => ({ ...m, setupOk: true })) } };
 const waState = Object.fromEntries(W.namen.map((n) => [wKey(TAG, n), AM]));

@@ -317,3 +317,4 @@ n°454 bancs t44/t45 recalés sur 563b : m8/nuit-bancs-t44-t45-v8j-1122 @4b79958
 POINT 03:25Z : n°445 (d) CONFORME CTRL fhbm + M3 umyg ; v8i attend la suite complète M6 sur 3208 ; n°450 recalage en cours (11 commits locaux) ; sakra_maid (d) en cours (agent)	m6/pile-v8i-1122
 n°450 RECALÉ m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56 (10 cherry-pick + delta t36 P75) : avant 4 rouges/22, après 400 fichiers 4102/4102 ; bancs paie M3 en cours	m8/nuit-oublis-41-42-v8j-1122
 POINT 03:41Z : sakra_maid (d) 1re passe au bus (preuve-sakra-maid/) ; compléments 2 clés + RENOMMÉE (a)/(b)/sans maId en cours ; n°454 CONFORME CTRL ec2q	m8/nuit-bancs-t44-t45-v8j-1122
+sakra_maid (d) RENDUE 03:46Z : homonyme/renommée conformes au Plan ; CONSTAT Heute au nom (maHeute/logic.js:87, App.jsx:19917) ; case sans maId = Schicht invisible ; (a)/(b) gardent le maId	563ba21285

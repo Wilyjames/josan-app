@@ -1,0 +1,46 @@
+{
+ "fremd": 0,
+ "pageerror": [],
+ "namensPatch": {
+  "gemeldet": "Testa Altname",
+  "maId": "ma-r"
+ },
+ "a": {
+  "art": "ohne_recht",
+  "wochen": [
+   "23.11-29.11.26"
+  ],
+  "toast": [
+   [
+    "Der Wochenplan trägt noch den alten Namen. Bitte von der Disposition (Recht auf den Plan) nachziehen lassen.",
+    "warn"
+   ]
+  ],
+  "updateWeekAufrufe": 0,
+  "zelleDanach": {
+   "gemeldet": "Testa Altname",
+   "abgerechnet": "",
+   "funktion": "150 SA",
+   "maId": "ma-r"
+  },
+  "toastIstPLAN_BLEIBT": true
+ },
+ "b": {
+  "art": "nachgezogen",
+  "wochen": [
+   "16.11-22.11.26"
+  ],
+  "kw47Zelle": {
+   "gemeldet": "Testa Neuname",
+   "abgerechnet": "",
+   "funktion": "150 SA",
+   "maId": "ma-r"
+  },
+  "kw48ZelleBeimLesen": {
+   "gemeldet": "Testa Altname",
+   "abgerechnet": "",
+   "funktion": "150 SA",
+   "maId": "ma-r"
+  }
+ }
+}
