@@ -5111,3 +5111,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   antraege:ohne_maid_name_eindeutig_1122 (1019b) : sa carte viendra après le R9 de dépôt MA exigé par M3.
 - 16:21:54Z · Relève. statut-perime (fd93) = 0. Pile 17:00Z : +5 CONFORME (carte 1094 inchangée). **s3-01 kosten_abteilung (1095) et s3-02 pause_deklariert (1097) : +5 CONFORMES**, carte relue = cible clé par clé. n°1020 est EN PROD et ALLUMÉ ; les 2 clés pause, n°1012 et n°723, sont allumées. s3-03 à s3-05 : attendus.
   - **Tâches CTRL (M6 zbuc, ordre du propriétaire, train 19:00Z)** : n°108 netz:app_config_wache (allumer ou fermer ?), n°265 (preuve du relais), revue de n°452 et de n°526. En cours.
+- 16:23:06Z · **Tâches CTRL du train 19:00Z (M6 zbuc)** :
+  - **n°265 : FERMÉ par CTRL.** Le « relais à M4 » d'ASM-40 (inbox/M6.ctrl/PROPRE-ASM-40.md) s'adressait au rôle de contrôle de l'époque, c'est-à-dire à moi. Je l'ai lu à 16:23:06Z. C'est le rendu final du train 40 (14.11, tête m4/train40-cand-v2-1114 @52899929ec, git propre, rien en cours). Son contenu est caduc : le train 40 est remplacé depuis par v8 à v8j et par les piles du 22.11. Rien à poser.
+  - **n°108 netz:app_config_wache : décision CTRL = À ALLUMER aujourd'hui, EN DERNIER et SEULE, après les 4 passes de staging.** Lecture : sous AN, une requête /rest/v1/app_config sans jeton reçoit un 401 local, alors que le serveur refusait déjà (42501). Personne ne perd rien, seul le bruit s'en va. Risque : la clé se lit dans la mémoire de l'appareil (v2:schalter_gemerkt) et agit avant toute session. Les 4 passes, par un agent M6 au staging :
+    1. démarrage sans session puis connexion OK ;
+    2. déconnexion puis reconnexion OK ;
+    3. session expirée, puis relance OK ;
+    4. hors ligne puis retour OK.
+    Pour chacune : 0 erreur de page, et les GET app_config avec session restent à 200. Si une passe est rouge, la clé reste ÉTEINTE et la raison va au bilan.
+  - **n°452 m8/nuit-homonym-v8k-1122 @ec87168167 : PAS PRÊT.** La fusion avec la prod fd93 donne un CONFLIT dans supabase/baseline/manifest-abweichungen.json, donc il faut d'abord une tête fusionnée et POUSSÉE par M8 (union des entrées). Ensuite, mes bancs (la suite migration et la paie) et les conditions M3 2 et 3 au staging (migration, inverse, cmp-paie sous AUS).
+  - **n°526 @7d6b66e99a** (banc seul) : rejeu en cours, 3 passes sur la prod fd93, où le semis démo de l'Akte, aad8, est en prod. J'exige 0 rejeu interne sur 3, sinon le banc garde son rejeu, et je le note.
