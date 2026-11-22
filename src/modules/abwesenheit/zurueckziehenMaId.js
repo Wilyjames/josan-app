@@ -29,8 +29,7 @@ export function fichenDesNamens(sd, name) {
 /** `true` = refuser (« fremd ») sous AN. AUS → `false`. `maId` : la fiche de la session (facultatif). */
 export async function zurueckziehenFicheFremd({ antrag, maId = null } = {}) {
   if (!antrag || !zurueckziehenMaIdAn()) return false;
-  let sd = null;
-  try { sd = await sGet("app:stammdaten", null); } catch { sd = null; }
+  const sd = await sGet("app:stammdaten", null).catch(() => null);
   const fichen = fichenDesNamens(sd, antrag.name || "");
   const ich = t(maId) || (fichen.length === 1 ? fichen[0] : "");
   const aid = t(antrag.maId);
