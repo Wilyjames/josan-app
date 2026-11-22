@@ -27,7 +27,7 @@
 ## 4. Les 432 lots de l'audit : une décision pour chacun
 Total exact : 432 = 47 couverts + 119 absorbés + 265 à réécrire si défaut + 1 jamais tel quel. Dont 198 de paie/temps. 6 de ces lots sont en fait dans v8j ou v8k.
 - 47 couverts par une autre version (versions intermédiaires, hors paie) : décision signée, M8 vérifie la version finale à J1.
-- 119 absorbés (au moins 90 % du code est déjà en prod) : 66 paie : décision FINALE (M3, preuve 748k ; lignes absentes lues : 64 couverts, 2 où il ne manque que P54b, abandonné par vous le 17.11 à 23:15Z) ; les autres, hors paie : lecture CTRL avant 10:30. Une ligne qui change le comportement = le lot passe « à réécrire ».
+- 119 absorbés (au moins 90 % du code est déjà en prod) : 66 paie : décision FINALE (M3, preuve 748k ; lignes absentes lues : 64 couverts, 2 où il ne manque que P54b, abandonné par vous le 17.11 à 23:15Z) ; les autres, hors paie (59 : 39 provisoires + 20 lots M3, M3 otkm) : lecture CTRL avant 10:30 (554 lignes absentes au bus). Une ligne qui change le comportement = le lot passe « à réécrire ».
 - 265 à réécrire si leur défaut existe encore (132 paie, 133 hors paie ; dont 88 au code périmé d'avant le 01.11) : décision CONDITIONNELLE, en attente de la mesure de M8 (E2). La paie à J1 (en commençant par les lots des 17 au 19.11), le reste à J2 et J3. Vert = déjà couvert ; rouge = lot neuf réécrit sur la prod.
 - 1 jamais posé tel quel (w477), mais son besoin est repris (voir 5).
 - Chiffres qui vont bouger : M8 trouve 67 des 432 lots déjà EN PROD (tête ancêtre de 3208 ou commits repris à l'identique, merge-base + cherry, 07:43Z). Dès sa liste, ils passent EN PROD (M3 contrôle 5 lots paie au hasard) et la somme de 432 est refaite.
