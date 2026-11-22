@@ -41,8 +41,11 @@ describe("ALLUMÉ · deux homonymes, chacun son maId", () => {
     expect(mit(DETAILS(), { maId: eff1.maId, name: eff1.name, stammdaten: SD }).maId).toBe("m-1");
   });
   it("REVUE M8 · setP, case SANS identifiant, nom partagé : zellenEntscheidung rend un homonyme (entferntId) — la ligne ne le prend PAS", () => {
-    const ohneId = { funktion: "100 SI", gemeldet: "Berta Muster", abgerechnet: "Berta Muster", auto: "" };
+    //  « abgerechnet » : la colonne porte une AUTRE personne que « gemeldet » (sinon la vider ne retire personne : « wie gemeldet »).
+    const FAELLE = { gemeldet: { funktion: "100 SI", gemeldet: "Berta Muster", abgerechnet: "Berta Muster", auto: "" },
+      abgerechnet: { funktion: "100 SI", gemeldet: "Anton Beispiel", maId: "m-3", abgerechnet: "Berta Muster", auto: "" } };
     for (const feld of ["gemeldet", "abgerechnet"]) {
+      const ohneId = FAELLE[feld];
       const e = zellenEntscheidung({ zelle: ohneId, feld, wert: "", stammdaten: SD, funktion: "100 SI", zweitfunktion: "" });
       expect(e.entfernt, feld).toBe("Berta Muster");
       expect(e.entferntId, "le fait mesuré : personDerZelle rend le premier homonyme").toBe("m-1");
