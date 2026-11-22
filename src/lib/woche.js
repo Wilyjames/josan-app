@@ -6,7 +6,7 @@ import { psaFor, safeFor } from "./psa.js";
 // Les deux règles vivent hors d'ici parce qu'elles sont lues ailleurs (le
 // repository des tables P1, l'import Excel) ; deux copies auraient divergé au
 // premier champ ajouté — c'est le motif exact de `leererTag` plus bas.
-import { neueSid, sidFuer } from "./schichtId.js";
+import { neueSid, sidFuer } from "./schichtId.js"; import { schalterAn as schalterKarteAn } from "./schalterKarte.js";   // M8 n°753 (ics:alt_uid_bereinigung_1122)
 import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag, tagMitPersonenSichtbarAn, tagNurMitPersonen } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
@@ -1434,6 +1434,24 @@ export function buildICSAltBereinigung(name,data){
   const items=nextShifts(data,name,new Date(0),true);let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
   items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStampUTC(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});
   return ics+"END:VCALENDAR\r\n";}
+// M8 n°753 (22.11.2026) — LE FICHIER À PART N'ÉTAIT OFFERT PAR AUCUN ÉCRAN. Depuis l-woche 2c, « Wecker laden »
+// n'annule plus les UID de position des imports d'avant, et aucun écran n'appelle buildICSAltBereinigung : un
+// téléphone qui avait importé l'ancien fichier garde chaque Schicht en double. Sous la clé NEUVE AUS
+// read_from["ics:alt_uid_bereinigung_1122"] === "an" (fiche docs/schalter/ics-alt-uid-bereinigung-1122.md),
+// le fichier que l'ÉCRAN télécharge (buildICSWecker) = buildICS + les annulations de buildICSAltBereinigung, dans
+// le MÊME VCALENDAR, avant END:VCALENDAR. buildICS lui-même ne change pas : il garde UN événement par Schicht
+// (n°270 ⑨, n°320 ⑦, l-woche 2c). Une annulation dont l'UID est déjà dans le fichier n'entre pas (RFC 5545 : un
+// UID = un événement). AUS : buildICSWecker rend buildICS, octet pour octet.
+export const ICS_ALT_UID_BEREINIGUNG_SCHALTER="ics:alt_uid_bereinigung_1122";
+export function icsAltUidBereinigungAn(){try{return schalterKarteAn(ICS_ALT_UID_BEREINIGUNG_SCHALTER)===true;}catch{return false;}}
+export function buildICSWecker(name,data,hinweise){
+  const ics=buildICS(name,data,hinweise);
+  if(!icsAltUidBereinigungAn())return ics;
+  const da=new Set([...ics.matchAll(/\r\nUID:([^\r\n]*)/g)].map((m)=>m[1]));
+  const alt=buildICSAltBereinigung(name,data).split("BEGIN:VEVENT\r\n").slice(1).map((v)=>"BEGIN:VEVENT\r\n"+v.replace(/END:VCALENDAR\r\n$/,""))
+    .filter((v)=>{const u=(/^UID:([^\r\n]*)/m.exec(v)||[])[1];return u&&!da.has(u);});
+  const ende="END:VCALENDAR\r\n";
+  return ics.slice(0,ics.length-ende.length)+alt.join("")+ende;}
 
 // ------------------------------------------------------------
 //  L-REFUS-7 · A#5/X5 (12.11.2026) — LA NOTE DE KASTEN GLISSAIT DE SEMAINE.
