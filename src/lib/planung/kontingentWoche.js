@@ -53,7 +53,7 @@ export function kontingentWochenZeilen({ sd = null, week = null, montag = null, 
     .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "de"))
     .map((ma) => {
       const istMin = Math.max(0, Math.round(ausl[namensSchluessel(ma.name)] || 0));
-      const u = kontingentUrteil(sd, ma, istMin, montag, toleranz);   // LE jugement de la pastille et de la porte
+      const u = kontingentUrteil(sd, ma, istMin, montag, toleranz, week && Array.isArray(week.blocks) ? { week, name: ma.name } : null);   // LE jugement de la pastille et de la porte (HF 22.11 : au mois pour un contrat au mois, sous sa clé)
       const detail = u.stufe === STUFE.OHNE_VERTRAG ? null : wochenSollDetail(sd, ma, montag);
       return { ma, maRef: clean(ma.id), name: ma.name, detail, sollMin: u.sollMin, istMin, prozent: u.prozent, stufe: u.stufe, urteil: u,
         freigabe: detail ? (freigabe(clean(ma.id)) || null) : null };

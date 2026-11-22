@@ -39,7 +39,7 @@
 //  écran src/modules/stammdaten/PlanungNachVertrag.jsx.
 // ============================================================
 import { vertragsWochenstunden } from "../../modules/lohn/vertragsWochen.js";
-import { weekAuslastung, effektiveZelle } from "../woche.js";
+import { weekAuslastung, effektiveZelle, weekEinsaetze, geplanteSchicht } from "../woche.js";
 import { namensSchluessel, clean } from "../format.js";
 import { maByName } from "../lohn.js";
 import { schalterAn, readFromKarte } from "../schalterKarte.js";
@@ -111,7 +111,7 @@ export function maOhneVertrag(sd) {
 
 /** LE JUGEMENT PUR. `wochenMin` = les minutes planifiées de la semaine (lundi → dimanche).
  *  Rend `{ stufe, sollMin, istMin, prozent, quelle }` ; `prozent` = dépassement en % (négatif = sous le quota). */
-export function kontingentUrteil(sd, ma, wochenMin, montag = null, toleranz = null) {   // 20.11 : `toleranz` = le réglage d'entreprise (kontingentToleranz) ; null → 15, et le jugement garde sa forme d'hier
+export function kontingentUrteil(sd, ma, wochenMin, montag = null, toleranz = null, opt = null) {   // 20.11 : `toleranz` = le réglage d'entreprise (kontingentToleranz) ; null → 15, et le jugement garde sa forme d'hier
   const istMin = Math.max(0, Math.round(Number(wochenMin) || 0));
   const s = wochenSoll(sd, ma, montag);
   if (!s) return { stufe: STUFE.OHNE_VERTRAG, sollMin: null, istMin, prozent: null, quelle: null };
@@ -120,7 +120,7 @@ export function kontingentUrteil(sd, ma, wochenMin, montag = null, toleranz = nu
   // comparaison entière : pile +15 % reste dans la tolérance, sans erreur de flottant
   const stufe = istMin <= sollMin ? STUFE.FREI
     : istMin * 100 <= sollMin * (100 + (toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : toleranz)) ? STUFE.TOLERANZ : STUFE.UEBER;
-  return toleranz == null ? { stufe, sollMin, istMin, prozent, quelle } : { stufe, sollMin, istMin, prozent, quelle, toleranz };
+  const r = toleranz == null ? { stufe, sollMin, istMin, prozent, quelle } : { stufe, sollMin, istMin, prozent, quelle, toleranz }; const mu = opt && opt.week ? monatsUrteil(sd, ma, montag, toleranz, opt) : null; return mu ? { ...r, stufe: mu.stufe, monat: mu.monat } : r;   // HF 22.11 (clé planung:vertrag_kontingent_monat_1122, AUS = r tel quel) : un contrat au MOIS se juge au mois
 }
 
 /** Le message d'un jugement, prêt pour l'écran. `tt` traduit les morceaux fixes. */
@@ -128,9 +128,9 @@ export function kontingentText(u, tt = (x) => x) {
   if (!u || !u.stufe) return "";
   if (u.stufe === STUFE.OHNE_VERTRAG) return tt(KONTINGENT_TEXT.ohneVertrag);
   const wort = tt(u.quelle === "plan" ? KONTINGENT_TEXT.kontingent : KONTINGENT_TEXT.vertrag);
-  const kopf = `${stundenText(u.istMin)} h / ${stundenText(u.sollMin)} h ${wort}`;
+  const kopf = u.monat ? monatKopf(u, wort, tt) : `${stundenText(u.istMin)} h / ${stundenText(u.sollMin)} h ${wort}`;
   if (u.stufe === STUFE.FREI) return kopf;
-  const p = `(+${prozentText(u.prozent)} %)`; const tol = u.toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : u.toleranz;   // 20.11 : le réglage d'entreprise (sous AN de planung:vertrag_kontingent_durchgehend_1120)
+  const p = `(+${prozentText(u.monat ? u.monat.prozent : u.prozent)} %)`; const tol = u.toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : u.toleranz;   // 20.11 : le réglage d'entreprise (sous AN de planung:vertrag_kontingent_durchgehend_1120)
   if (u.stufe === STUFE.TOLERANZ) return `${kopf} ${p}, ${tt(KONTINGENT_TEXT.toleranz)} ${tol} %`;
   return `${kopf} ${p} — ${tt(KONTINGENT_TEXT.ueber)} ${tol} %`;
 }
@@ -246,7 +246,7 @@ export function kontingentFuerName({ week, sd, name, schalter = null, auslastung
   if (!kontingentAn(schalter) || !clean(name) || !week) return null;
   const ma = maByName(sd, name); if (!ma) return null;
   const min = (auslastung || weekAuslastung(week))[namensSchluessel(name)] || 0;   // `auslastung` : la carte déjà calculée par l'écran (weekH)
-  return kontingentUrteil(sd, ma, min, montagVon(week), kontingentToleranz(schalter));
+  return kontingentUrteil(sd, ma, min, montagVon(week), kontingentToleranz(schalter), { week, name, schalter });
 }
 
 /**
@@ -269,7 +269,7 @@ export function kontingentZelle({ week = null, bi = 0, pi = 0, d = 0, feld = "",
   const k = namensSchluessel(eff.name);
   const vorher = weekAuslastung(week)[k] || 0, nachher = weekAuslastung(neu)[k] || 0;
   const woche = clean(week.tag) || montagVon(week) || "";
-  const u = kontingentUrteil(sd, ma, nachher, montagVon(week), kontingentToleranz(schalter));
+  const u = kontingentUrteil(sd, ma, nachher, montagVon(week), kontingentToleranz(schalter), { week: neu, name: eff.name, nurTag: d, schalter });
   const basis = { stufe: u.stufe, urteil: u, maRef: clean(ma.id) || eff.maId || eff.name, name: eff.name, woche, freigabeMoeglich: false };
   const text = kontingentText(u, tt);
   if (u.stufe === STUFE.FREI) return { ...basis, erlaubt: true, text, art: null };
@@ -283,4 +283,79 @@ export function kontingentZelle({ week = null, bi = 0, pi = 0, d = 0, feld = "",
   const darf = !!drole && (recht || hatRecht)(KONTINGENT_FREIGABE_RECHT, drole) === true;
   const wo = durchgehendSchalterAn(schalter) ? ` — ${tt(KONTINGENT_FREIGABE_WO)}` : "";   // 20.11 (clé durchgehend AN) : le message dit où débloquer ; AUS : le texte d'hier
   return { ...basis, erlaubt: false, text: `${text} — ${tt(KONTINGENT_TEXT.gesperrt)}${wo}`, art: "err", freigabeMoeglich: darf };
+}
+
+// ============================================================
+//  HOTFIX 22.11.2026 · LE CONTRAT AU MOIS SE JUGE AU MOIS.
+//  Ordre du propriétaire : « À chaque fois il faut "Für diese Woche freigeben".
+//  La Freigabe ne doit entrer en compte que quand les heures de la semaine ou
+//  du mois sont déjà dépassées. Ça doit tester sur la Woche et sur le mois. »
+//
+//  Une Vertragsart est un volume PAR MOIS (40, 80, 100, 168 h). Ramené à la
+//  semaine (× 12 / 52) et jugé à la semaine seule, il rendait « über » toute
+//  semaine un peu chargée d'un mois pourtant dans le contrat.
+//  Sous read_from["planung:vertrag_kontingent_monat_1122"] === "an" (AUS par
+//  défaut ; ne vaut qu'avec la clé principale du 19.11 ; fiche
+//  docs/schalter/planung-vertrag-kontingent-monat-1122.md) :
+//   · contrat au MOIS (quelle « vertragsart ») : le juge est le MOIS civil —
+//     heures planifiées du mois (les semaines que l'app a chargées, la semaine
+//     jugée remplaçant sa copie) contre les heures du contrat ; ≤ contrat =
+//     frei, ≤ + tolérance = toleranz, au-delà = über (Freigabe).
+//   · contrat à la SEMAINE (Lohnbuchhaltung, Wochenkontingent du plan) :
+//     inchangé.
+//   · semaine à cheval : chaque mois avec SES jours ; pour une cellule, le mois
+//     du jour posé ; pour un lot, les mois dont les heures montent.
+//  Une semaine que l'app n'a pas chargée ne compte pas : le mois peut être
+//  sous-compté, jamais sur-compté — aucun blocage inventé.
+//  Rien ici n'écrit ni ne lit la paie au-delà de la Vertragsart (lecture seule).
+//  Posé en FIN de fichier : les registres de liens comptent les lignes.
+// ============================================================
+export const KONTINGENT_MONAT_SCHALTER = "planung:vertrag_kontingent_monat_1122";
+export const kontingentMonatAn = (schalter = null) => { try { return kontingentAn(schalter) && (schalter || schalterAn)(KONTINGENT_MONAT_SCHALTER) === true; } catch { return false; } };
+let wochenBekannt = [];
+/** Les semaines que l'app a chargées (posées par `kontingentDurchgehendMerken`, à chaque changement de `data`). */
+export function kontingentWochenMerken(weeks) { wochenBekannt = (Array.isArray(weeks) ? weeks : []).filter((w) => w && Array.isArray(w.blocks)); }
+const z2 = (n) => String(n).padStart(2, "0");
+/** Les minutes planifiées de `k` (clé de nom) dans `week`, par mois civil : Map « AAAA-MM » → minutes. */
+function minutenJeMonat(week, k) {
+  const m = new Map(); const mo = montagVon(week); if (!mo) return m;
+  const [j, mm, t] = mo.split("-").map(Number);
+  for (const e of weekEinsaetze(week)) {
+    if (!e || !e.name || !geplanteSchicht(e) || namensSchluessel(e.name) !== k) continue;
+    const d = new Date(j, mm - 1, t + (Number(e.tag) || 0));
+    const key = `${d.getFullYear()}-${z2(d.getMonth() + 1)}`;
+    m.set(key, (m.get(key) || 0) + (Number(e.net) || 0));
+  }
+  return m;
+}
+const monatDesTags = (week, tag) => { const mo = montagVon(week); if (!mo) return null; const [j, mm, t] = mo.split("-").map(Number); const d = new Date(j, mm - 1, t + tag); return `${d.getFullYear()}-${z2(d.getMonth() + 1)}`; };
+const gleicheWoche = (a, b) => (clean(a.tag) && clean(a.tag) === clean(b.tag)) || (montagVon(a) && montagVon(a) === montagVon(b));
+/** Le jugement au mois, ou `null` (clé éteinte, contrat à la semaine, personne sans heure dans la semaine). */
+function monatsUrteil(sd, ma, montag, toleranz, opt) {
+  if (!kontingentMonatAn(opt.schalter || null)) return null;
+  const v = vertragsWochenstunden(sd, ma, montag || null);
+  if (!v || v.fehlt || v.quelle !== "vertragsart" || !(Number(v.monat) > 0)) return null;
+  const k = namensSchluessel(opt.name || ma.name);
+  const eigen = minutenJeMonat(opt.week, k);
+  let monate = [...eigen.keys()];
+  if (Number.isInteger(opt.nurTag)) { const mt = monatDesTags(opt.week, opt.nurTag); monate = monate.filter((x) => x === mt); }
+  if (opt.alt) { const vor = minutenJeMonat(opt.alt, k); monate = monate.filter((x) => (eigen.get(x) || 0) > (vor.get(x) || 0)); }
+  if (!monate.length) return null;
+  const sollMin = Math.round(Number(v.monat) * 60);
+  const tol = toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : toleranz;
+  let schlimmster = null;
+  for (const mk of monate) {
+    let ist = eigen.get(mk) || 0;
+    for (const w of wochenBekannt) if (!gleicheWoche(w, opt.week)) ist += minutenJeMonat(w, k).get(mk) || 0;
+    ist = Math.max(0, Math.round(ist));
+    if (!schlimmster || ist > schlimmster.istMin) schlimmster = { schluessel: mk, istMin: ist, sollMin, prozent: ((ist - sollMin) / sollMin) * 100 };
+  }
+  const i = schlimmster.istMin;
+  const stufe = i <= sollMin ? STUFE.FREI : i * 100 <= sollMin * (100 + tol) ? STUFE.TOLERANZ : STUFE.UEBER;
+  return { stufe, monat: schlimmster };
+}
+/** « Woche 16,0 h · Monat 11.2026: 32,0 h / 40,0 h Vertrag ». */
+function monatKopf(u, wort, tt) {
+  const [j, m] = String(u.monat.schluessel).split("-");
+  return `${tt("Woche")} ${stundenText(u.istMin)} h · ${tt("Monat")} ${m}.${j}: ${stundenText(u.monat.istMin)} h / ${stundenText(u.monat.sollMin)} h ${wort}`;
 }

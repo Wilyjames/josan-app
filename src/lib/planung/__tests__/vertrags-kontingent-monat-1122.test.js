@@ -49,7 +49,7 @@ function kasten(stunden, namen = {}) {
     (stunden[d] ? { ...leer(), funktion: "100 SI", gemeldet: (z === 0 && namen[d]) || "" } : leer())) }));
   return b;
 }
-const ACHT = "07:00-15:00", VIER = "07:00-11:00";
+const ACHT = "07:00-15:30", VIER = "07:00-11:00";   // 8 h nettes (30 min de pause déduites), 4 h nettes
 const woche = (tag, tagImMonat, monat, blocks) => ({ tag, monday: new Date(2026, monat, tagImMonat).toISOString(), blocks });
 /** KW45 et KW46 : 8 h le lundi. KW47 : 8 h le lundi ; mardi, mercredi, jeudi 8 h et vendredi 4 h à poser. */
 const KW45 = () => woche("KW45", 2, 10, [kasten({ 0: ACHT }, { 0: MINI })]);

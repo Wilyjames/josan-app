@@ -67,7 +67,7 @@ function PanelInhalt({ urteil, kontext, tt = (x) => x, schliessen, platz = null 
         <dt>{tt("Wochenkontingent")}</dt><dd>{urteil.sollMin != null ? `${stundenText(urteil.sollMin)} h` : "—"}</dd>
         <dt>{tt("Quelle")}</dt><dd>{quelleText(detail, tt)}</dd>
         <dt>{tt("Geplant")}</dt><dd>{stundenText(urteil.istMin)} h</dd>
-        <dt>{tt("Abweichung")}</dt><dd>{abweichungText(urteil.prozent)}</dd>
+        {urteil.monat && <><dt>{tt("Monat")} {urteil.monat.schluessel.slice(5)}.{urteil.monat.schluessel.slice(0, 4)}</dt><dd data-testid="kontingent-panel-monat">{stundenText(urteil.monat.istMin)} h / {stundenText(urteil.monat.sollMin)} h</dd></>}<dt>{tt("Abweichung")}</dt><dd>{abweichungText(urteil.monat ? urteil.monat.prozent : urteil.prozent)}</dd>
         <dt>{tt("Stand")}</dt><dd><StufeChip stufe={urteil.stufe} tt={tt} />{urteil.toleranz != null && <span style={{ fontWeight: 400, color: "var(--tx-muted)" }}> · {tt("Toleranz")} {urteil.toleranz} %</span>}</dd>
       </dl>
       {freigabe && <p className="hint" data-testid="kontingent-panel-freigegeben">{freigabeText(freigabe, tt)}</p>}

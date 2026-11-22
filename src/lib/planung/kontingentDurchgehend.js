@@ -32,7 +32,7 @@
 // ============================================================
 import { kontingentAn, kontingentSperreAn, kontingentUrteil, kontingentText, kontingentFreigabe,
   kontingentFreigabeVormerken, kontingentFreigabeEntfernen, kontingentFreigabenErsetzen, kontingentFreigabeEreignis,
-  _kontingentFreigabeHoererSetzen, kontingentToleranz, durchgehendSchalterAn,
+  _kontingentFreigabeHoererSetzen, kontingentToleranz, durchgehendSchalterAn, kontingentWochenMerken,
   KONTINGENT_DURCHGEHEND_SCHALTER, KONTINGENT_FREIGABE_WO, KONTINGENT_TEXT, STUFE } from "./vertragsKontingent.js";
 import { weekAuslastung, weekEinsaetze, geplanteSchicht } from "../woche.js";
 import { namensSchluessel, clean } from "../format.js";
@@ -80,7 +80,7 @@ let pauseBis = 0;
 /** App.jsx, à chaque changement de `data` : retient les Stammdaten (la porte d'écriture n'en a pas
  *  d'autres) et, sous AN, relit une fois les Freigaben durables des semaines chargées. */
 export function kontingentDurchgehendMerken({ sd = null, weeks = null, dispo = true } = {}) {
-  sdAktuell = sd || null; wochenAktuell = new Map((weeks || []).filter((w) => w && clean(w.tag)).map((w) => [clean(w.tag), w]));   // HF2b 20.11 : les semaines de l'écran, base de la porte quand la page n'en a pas
+  sdAktuell = sd || null; kontingentWochenMerken(weeks); wochenAktuell = new Map((weeks || []).filter((w) => w && clean(w.tag)).map((w) => [clean(w.tag), w]));   // HF2b 20.11 : les semaines de l'écran, base de la porte quand la page n'en a pas
   if (!dispo || !kontingentDurchgehendAn()) return null;   // HF2b 20.11 : un Mitarbeiter ne lit pas les Freigaben (la RPC les réserve à la Disposition : 403)
   if (Date.now() < pauseBis) return null;
   const tags = [...new Set((weeks || []).map((w) => clean(w && w.tag)).filter((t) => t && !geladen.has(t)))];
@@ -181,7 +181,7 @@ export function kontingentUeberschreitungen({ alt = null, neu = null, sd = null,
     if (!(nachher > vorher)) continue;   // un retrait, un geste qui n'ajoute pas d'heures
     const ma = (p.maId && ((sd.mitarbeiter) || []).find((m) => m && clean(m.id) === p.maId)) || maByName(sd, p.name) || null;
     if (!ma) continue;   // un nom inconnu : la porte des personnes le juge déjà
-    const u = kontingentUrteil(sd, ma, nachher, montag, toleranz);
+    const u = kontingentUrteil(sd, ma, nachher, montag, toleranz, { week: neu, name: p.name, alt: alt && Array.isArray(alt.blocks) ? alt : null });   // HF 22.11 : contrat au mois → jugé au mois (clé planung:vertrag_kontingent_monat_1122)
     if (u.stufe !== STUFE.UEBER) continue;   // frei, toleranz, ohne_vertrag : jamais bloqué
     out.push({ name: p.name, maRef: clean(ma.id) || p.maId || p.name, urteil: u,
       text: `${kontingentText(u, tt)} — ${tt(KONTINGENT_TEXT.gesperrt)}` });
