@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 17:42 (Berlin). 1022 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 17:47 (Berlin). 1022 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -9,8 +9,8 @@ Mis à jour : 22/11 17:42 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 | Absorbé, provisoire (preuve J1) | 208 |
 | Couvert par une autre version | 36 |
 | Prochaine pose (v8j) | 6 |
-| Prochain train (v8k) | 20 |
-| Lot neuf à faire | 35 |
+| Prochain train (v8k) | 21 |
+| Lot neuf à faire | 34 |
 | À réécrire si défaut (E2 en attente) | 77 |
 | Retiré ou suspendu : réintégré | 6 |
 | À poser seul | 10 |
@@ -753,7 +753,7 @@ Mis à jour : 22/11 17:42 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 | 460 | [info] branche du n°457 | m8/nuit-sakra-heute-1122 @62006825d6 | voir n°457 ; dans l'audit 432 (M3 yml2) parce que pas encore en prod : DÉCISION = POSÉ avec v8j, pas un oubli |
 | 921 | [hors prod sans décision · PAIE/TEMPS, livré le 19.11] m6/hf-oublis-41-42-2-1119 : 35 lignes absentes de la prod sur 35 | m6/hf-oublis-41-42-2-1119 @02e3d0ecbd | DÉCISION M6 22.11 : POSÉ AVEC v8j — c'est la base de n°450 (oublis-41-42), recalée par M8 en m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56, dans la pile v8j 1b24a72e31 ; pas un oubli |
 
-## Prochain train (v8k) (20)
+## Prochain train (v8k) (21)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -777,8 +777,9 @@ Mis à jour : 22/11 17:42 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 | 1013 | [LOT NEUF hors paie, RENDU M3 n4m0 09:46Z] n°766 GF › Zahlen-Cockpit : le clic sur un Mitarbeiter ouvre les Stammdaten sur la liste entière | m3/nuit-stamm-start-suche-1122 @0ecdb1c3a9 | (lot bus n1013, n766) RENDU M3 : sous stammdaten:start_suche (déjà an en prod → actif dès la pose) ; App.jsx 4 lignes remplacées ; banc 2/5 → 5/5 ; lot large 438/447 + 7 délais rejoués 33/33 ; build vert ; attend revue CTRL, train 11:00Z |
 | 1016 | [LOT NEUF hors paie, RENDU M8 jxy4 10:07Z] Rückweg : le toast de succès sortait après les remarques du Papierkorb | m8/nuit-rueckweg-toast-reihenfolge-1122 @7b4bf01745 | (lot bus n1016, petits-1122) RENDU : sans clé ; lignes remplacées ; 3→5/5 ; doute : le toast « conflits » passe aussi après le succès ; attend revue CTRL, train 11:00Z |
 | 1021 | [LOT NEUF hors paie, trouvé par R9 M6 15:50Z] Assistant Josan : après « Ja » sur un ordre de plan, il affiche « Ausgeführt … durchgeführt » et propose « Rückgängig » alors que le serveur a REFUSÉ (« Plansperre … nichts wurde gespeichert ») et que la base n'a pas changé — même chose en AUS et en AN (pas lié aux clés) ; rapport r9-1122/josan_plan_vorab_1121.md | M3.smart |  |
+| 1022 | [LOT NEUF hors paie, OUI CODER M3 c9py/brod 16:34Z, vu par M8 ftas] vider une case du Wochenplan écrit plan/schicht_entfernt (et planung/aus_schicht_entfernt) avec le nom seul, sans maId (App.jsx:9556, 9749, 9839) | M3.smart | M6 16:46:59Z : RENDU M3.smart m3/hf-schicht-entfernt-maid-1122 @7cab76695e (clé AUS plan:schicht_entfernt_maid_1122), banc 7/7 avec homonymes (6/7 rouge sur la base), 3984 tests verts, App.jsx 5 lignes remplacées ; OUI temps/paie M3 ; revue de code M8. Sans effet tant que verlauf:ganz = aus (au bilan). — avant : M6 16:36:29Z : CONFIÉ à M3.smart : clé AUS, maId ajouté aux details (le nom reste), App.jsx en remplacement seul, banc rouge avec deux homonymes, ni paie ni écriture hors journal ; revue de code M8 ; tête avant 18:15Z. |
 
-## Lot neuf à faire (35)
+## Lot neuf à faire (34)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -816,7 +817,6 @@ Mis à jour : 22/11 17:42 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 | 1002 | [LOT NEUF hors paie, E2 M3 part 2 o0iy 09:01Z] n°862/863 Wochenplan : deux écritures de la MÊME personne se percutent, « NICHT gespeichert » à tort | m3/nuit-plan-doppel-1122 (en code chez M3) | clé AUS neuve planung:schreiben_eine_in_flug_1122 ; CTRL ; train |
 | 1005 | [LOT NEUF latent, M3 nbup 09:15Z] n°682/681 ZEILE-C/D, moitié client : liesZeile.js sans blobAus ni zeileFehlt (sous « Blob aus », une ligne manquante retombe sur le blob gelé) | m3/nuit-zeile-cd-client-1122 (codé par M3, après n°1004 ; doublon M8 arrêté) | clé AUS ; latent tant que la marque n'est pas posée |
 | 1008 | [LOT NEUF hors paie + mesure paie, E2 M3 part 3b 0qk5 09:30Z] n°606 : (a) Profil › Meine Unterkunft, un MA SANS logement peut « Melden » → alerte « Unterkunft-Problem » sans maison (unterkunft/repository.js:2570-2588) ; (b) d3-19 PAIE à vérifier : urlaubSpeichern, rejeu tardif A-B-A recompte +2 jours de congé | (a) codé par M3.smart | pas de branche d3-19 sur origin (M8) : rien dans EXCEPTIONS — avant : DÉCISION M3 mdc0 11:04Z : d3-19 ABSORBÉ, aucun lot (correction déjà dans le code sous urlaub:op_id_einmal = an en prod, banc p43 18/18) ; M8 : EXCEPTIONS.tsv « ne jamais poser » si la branche existe ; 606 suit chez M3.smart, têtes avant 14:00Z — avant : (a) clé AUS, CTRL ; (b) M3.smart MESURE d'abord (banc seul) ; rouge réel → lot neuf paie, OUI CODER M3 acquis d'avance (clé AUS, cmp-paie, aucun mois clos touché) |
-| 1022 | [LOT NEUF hors paie, OUI CODER M3 c9py/brod 16:34Z, vu par M8 ftas] vider une case du Wochenplan écrit plan/schicht_entfernt (et planung/aus_schicht_entfernt) avec le nom seul, sans maId (App.jsx:9556, 9749, 9839) | M3.smart | M6 16:36:29Z : CONFIÉ à M3.smart : clé AUS, maId ajouté aux details (le nom reste), App.jsx en remplacement seul, banc rouge avec deux homonymes, ni paie ni écriture hors journal ; revue de code M8 ; tête avant 18:15Z. |
 
 ## À réécrire si défaut (E2 en attente) (77)
 
