@@ -38,7 +38,7 @@ import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
 import AuftragKarte from "./AuftragKarte.jsx";
-import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, antragArtenAn, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
+import { frageLesbarEinsetzen } from "../frageLesbarStil.js"; import { bueroAuftraegeAn, BUERO_ZUSATZ } from "../../../lib/assistent/auftragKatalog.js"; import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, antragArtenAn, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
 import HeuteReiter from "./HeuteReiter.jsx";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
@@ -370,7 +370,7 @@ export default function AssistentFrage({
   // G6 (12.11) — banc seulement : la liste brute des leçons ; absente, la requête de la Lage.
   lehren = undefined,
 }) {
-  useInsertionEffect(() => { zieleStilEinsetzen(); }, []);   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
+  useInsertionEffect(() => { zieleStilEinsetzen(); }, []); useInsertionEffect(() => { frageLesbarEinsetzen(); });   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
   const maModus = maHeuteAn() && istMaHeute({ gross, kontext });   // SMART-JA09 : AUS → false, l'écran d'hier
   const [text, setText] = useState(startText);
@@ -468,7 +468,7 @@ export default function AssistentFrage({
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
     // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
     // l'ordre attend son oui dans le fil, avec son aperçu.
-    const befehl = auftragAusSatz(q, { erkannt: !!e.erkannt, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString(), ...(antragArtenAn() ? { zusatz: ["antrag"] } : {}) });   // G3 : Krank et Material derrière josan.antrag_arten
+    const befehl = auftragAusSatz(q, { erkannt: !!e.erkannt, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString(), ...(antragArtenAn() ? { zusatz: ["antrag"] } : {}), ...(bueroAuftraegeAn() ? { zusatz: [...(antragArtenAn() ? ["antrag"] : []), BUERO_ZUSATZ] } : {}) });   // G3 : Krank et Material derrière josan.antrag_arten
     if (befehl) {
       zaehler.current += 1;
       const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };

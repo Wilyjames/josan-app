@@ -23,6 +23,7 @@
 //  paramètres, et c'est le Faktenraum qui lit les faits, avec les droits.
 // ============================================================
 import { clean } from "../format.js";
+import { schalterAn as zeitWortSchalterAn } from "../schalterKarte.js";   // SMART-FIN-1121 lot 2 (josan:zeit_wort_1121)
 import {
   normalisieren, datumAus, relativesDatum, uhrzeitAus, kwAus, jahrAus,
 } from "./lesehilfe.js";
@@ -459,6 +460,79 @@ export function zeitAus(text, jetzt = null) {
   };
 }
 
+// ============================================================
+//  SMART-FIN-1121 · LOT 2 — LE MORCEAU DE PHRASE D'UN TEMPS SANS DATE.
+//  Un temps dit par un jour de la semaine, « nächste Woche », une trace
+//  (Nacht, Früh, Spät) ou une plage horaire n'a ni `roh` ni `kw` : la pastille
+//  « Verstanden » affichait « ZEIT : [object Object] » (`String(objet)`).
+//  Sous la clé NEUVE AUS read_from["josan:zeit_wort_1121"] === "an" (fiche
+//  docs/schalter/josan-zeit-wort-1121.md), la pastille porte le mot tel que
+//  la personne l'a écrit (la correction par clic le retrouve dans la phrase).
+//  AUS = le texte d'hier, au caractère près. Les cases lues ne changent pas.
+// ============================================================
+export const ZEIT_WORT_SCHALTER = "josan:zeit_wort_1121";
+export function zeitWortAn() {
+  try { return zeitWortSchalterAn(ZEIT_WORT_SCHALTER) === true; } catch { return false; }
+}
+function zeitStueck(roh, zeit) {
+  const worte = String(roh || "").split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+  const norm = worte.map((w) => mots(normalisieren(w)).join("-"));
+  const teile = [];
+  if (zeit.wochentag != null) {
+    const liste = WOCHENTAGE[zeit.wochentag] || [];
+    const i = norm.findIndex((t) => liste.some((w) => t === w || (w.length >= TAG_STAMM_MIN && t.startsWith(w))));
+    if (i >= 0) teile.push(worte[i]);
+  }
+  if (zeit.naechsteWoche) {
+    const i = norm.findIndex((t, k) => k + 1 < norm.length && NAECHSTE_WOCHE.test(t + " " + norm[k + 1]));
+    if (i >= 0) teile.push(worte[i] + " " + worte[i + 1]);
+  }
+  if (zeit.spur) {
+    const re = (SPUR_WORT.find(([k]) => k === zeit.spur) || [null, null])[1];
+    const i = re ? norm.findIndex((t) => re.test(t)) : -1;
+    if (i >= 0) teile.push(worte[i]);
+  }
+  if (zeit.uhrzeit && zeit.uhrzeit.von && zeit.uhrzeit.bis) teile.push(zeit.uhrzeit.von + "–" + zeit.uhrzeit.bis);
+  return teile.join(" ");
+}
+
+// ============================================================
+//  SMART-FIN-1121 · LOT 8 — LE MOT PORTEUR D'UNE BAUSTELLE.
+//  Le Kasten s'appelle « Germersheim Bf » ; on écrit « in Germersheim ».
+//  `nameAus` exige tous les mots du nom : aucun lieu n'était lu, et l'ordre
+//  « Plane … ein » se refusait (« Auf welche Baustelle? »).
+//  Sous la clé NEUVE AUS read_from["josan:ort_teilname_1121"] === "an" (fiche
+//  docs/schalter/josan-ort-teilname-1121.md), et SEULEMENT quand aucun nom
+//  complet n'est lu : le mot porteur d'un nom (son premier mot d'au moins
+//  cinq lettres, hors mots de service) dit en MOT ENTIER désigne la Baustelle
+//  si elle est LA SEULE à le porter. Deux Baustellen : rien n'est deviné. Un
+//  mot du client ou de la personne lus n'est jamais un lieu. La pastille
+//  « Verstanden » montre le nom complet retenu : une lecture fausse se voit.
+// ============================================================
+export const ORT_TEILNAME_SCHALTER = "josan:ort_teilname_1121";
+export function ortTeilnameAn() {
+  try { return zeitWortSchalterAn(ORT_TEILNAME_SCHALTER) === true; } catch { return false; }
+}
+const ORT_DIENSTWORT = new Set(["demo", "baustelle", "bahnhof", "strecke", "bereich", "abschnitt", "noch", "kommt", "lauft", "fertig", "nord", "sued", "west", "mitte", "tunnel", "bruecke", "brucke", "station", "gleis"]);
+const ORT_TEIL_MIN = 5;
+function ortTeilname(roh, liste, belegt) {
+  const worte = String(roh || "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const norm = worte.map((w) => mots(normalisieren(w)).join(""));
+  const gesperrt = new Set((belegt || []).filter(Boolean).flatMap((t) => mots(normalisieren(t.wert))));
+  const treffer = new Map();   // nom normalisé → { wert, text }
+  for (const x of Array.isArray(liste) ? liste : []) {
+    const k = clean(typeof x === "string" ? x : (x && (x.name || x.titel || x.bezeichnung)) || "");
+    if (!k) continue;
+    const kn = normalisieren(k);
+    if (treffer.has(kn)) continue;
+    const traeger = mots(kn).find((t) => t.length >= ORT_TEIL_MIN && !/^\d+$/.test(t) && !ORT_DIENSTWORT.has(t));
+    if (!traeger || gesperrt.has(traeger)) continue;
+    const i = norm.indexOf(traeger);
+    if (i >= 0) treffer.set(kn, { wert: k, text: worte[i] });
+  }
+  return treffer.size === 1 ? [...treffer.values()][0] : null;
+}
+
 /** LES CASES D'UNE PHRASE.
  *
  *  `woerter` porte les mots de la maison : `{ baustellen, kunden, personen,
@@ -501,13 +575,14 @@ export function lesen(text, optionen = {}) {
   const objekte = o.alle.map((x) => x.id);
 
   const zeit = roh ? zeitAus(roh, optionen.jetzt || null) : null;
-  if (zeit) merken("zeit", zeit, zeit.roh || (zeit.kw != null ? `KW ${zeit.kw}` : ""));
+  if (zeit) merken("zeit", zeit, zeit.roh || (zeit.kw != null ? `KW ${zeit.kw}` : "") || (zeitWortAn() ? zeitStueck(roh, zeit) : ""));
 
   const ortTreffer = nameAus(roh, woerter.baustellen);
   const kundeTreffer = nameAus(roh, woerter.kunden);
   const personTreffer = nameAus(roh, woerter.personen);
   const funktionTreffer = nameAus(roh, woerter.funktionen);
-  const ort = ortTreffer ? merken("ort", ortTreffer.wert, ortTreffer.text) : null;
+  const ortTeil = !ortTreffer && roh && ortTeilnameAn() ? ortTeilname(roh, woerter.baustellen, [kundeTreffer, personTreffer]) : null;   // SMART-FIN-1121 lot 8 (AUS = null, comme hier)
+  const ort = ortTreffer ? merken("ort", ortTreffer.wert, ortTreffer.text) : ortTeil ? merken("ort", ortTeil.wert, ortTeil.text) : null;
   const kunde = kundeTreffer ? merken("kunde", kundeTreffer.wert, kundeTreffer.text) : null;
   const person = personTreffer ? merken("person", personTreffer.wert, personTreffer.text) : null;
   const funktion = funktionTreffer ? merken("funktion", funktionTreffer.wert, funktionTreffer.text) : null;
@@ -635,6 +710,19 @@ export const ZUSATZ = Object.freeze({
       material: { de: ["handschuh", "arbeitskleidung", "arbeitshose", "sicherheitsschuh", "warnweste", "helm", "werkzeug"], fr: ["gants", "outil"], en: ["gloves", "tool"] },
     },
     rangNach: { krank: "urlaub" },
+  }),
+  //  SMART-FIN-1121 · LOT 9 — LES MOTS DE QUATRE ORDRES DE BUREAU (ajout « buero »,
+  //  demandé par l'hôte derrière `josan:buero_auftraege_1121`). AUCUN verbe de plus :
+  //  « lege … an », « erstelle », « stell … zusammen » sont déjà `bereite_vor`,
+  //  « weise … zu » est déjà `ordne_zu`. Deux OBJETS de plus, que la maison nomme
+  //  tous les jours et que la grammaire ne lisait pas (« Aufgabe » se lisait
+  //  « Ausgabe », à une lettre près : material).
+  buero: Object.freeze({
+    objekte: {
+      aufgabe: { de: ["aufgabe"] },
+      fahrgemeinschaft: { de: ["fahrgemeinschaft"] },
+    },
+    rangNach: { fahrgemeinschaft: "unterkunft", aufgabe: "posten" },
   }),
 });
 

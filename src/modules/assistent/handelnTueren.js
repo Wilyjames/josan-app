@@ -141,12 +141,12 @@ export function zwillingVorschauTuer(ctx = {}) {
 export function mitArbzgTor(tueren, ctx = {}) {
   if (!tueren || typeof tueren !== "object") return tueren;
   const az = arbzgVorschauAn(ctx.schalter);
-  const zw = zwillingVorschauAn(ctx.schalter);
-  if (!az && !zw) return tueren;
+  const zw = zwillingVorschauAn(ctx.schalter); const pv = planVorabAn();   // SMART-FIN-1121 lot 3 (josan:plan_vorab_1121, AUS = rien de plus)
+  if (!az && !zw && !pv) return tueren;
   return {
     ...tueren,
     ...(az ? { arbzgVorschau: arbzgVorschauTuer(ctx) } : null),
-    ...(zw ? { zwillingVorschau: zwillingVorschauTuer(ctx) } : null),
+    ...(zw ? { zwillingVorschau: zwillingVorschauTuer(ctx) } : null), ...(pv ? { planVorab: planVorabTuer(ctx) } : null),
   };
 }
 
@@ -177,4 +177,37 @@ export function antragTuerArt(args = {}, karte = null) {
   if (!antragArtenAn(karte)) return (args && args.art) || "urlaub";
   const a = String((args && args.art) || "urlaub").trim();
   return ANTRAG_TUER_ARTEN.includes(a) ? a : null;
+}
+
+// ============================================================
+//  SMART-FIN-1121 · LOT 3 — LE REFUS DU PLAN, AVANT LE OUI.
+//  « Plane … ein » montrait son brouillon, attendait le oui, et n'apprenait
+//  qu'APRÈS que la Baustelle manquait, que la Schicht n'existait pas ce
+//  jour-là, que la ligne n'était pas libre ou que le nom était inconnu :
+//  seul `planSchreiben` jouait `planSchichtVorbereiten`.
+//  Sous la clé NEUVE AUS read_from["josan:plan_vorab_1121"] === "an" (fiche
+//  docs/schalter/josan-plan-vorab-1121.md), l'hôte offre `planVorab(args)` :
+//  la MÊME fonction pure, le même contexte que l'aperçu ArbZG, rien d'écrit.
+//  Elle rend `null` (cellule trouvée, ou rien à juger) ou
+//  `{ ok: false, refus: { code, text }, gruende }`. Le brouillon (handeln.js)
+//  en fait un contrôle « verweigert ». `planSchreiben` n'est PAS touché : il
+//  reste le seul à écrire et rejoue sa lecture au oui.
+// ============================================================
+export const PLAN_VORAB_SCHALTER = "josan:plan_vorab_1121";
+export function planVorabAn() {
+  try { return schalterAn(PLAN_VORAB_SCHALTER) === true; } catch { return false; }
+}
+export function planVorabTuer(ctx = {}) {
+  return async function planVorab(args = {}) {
+    if (!planVorabAn()) return null;
+    const darf = fn(ctx.darf) ? ctx.darf : null;
+    if (!darf) return null;
+    const r = planSchichtVorbereiten({
+      weeks: wert(ctx.weeks, []) || [], anzeige: wert(ctx.anzeige, 0) || 0, args,
+      stammdaten: wert(ctx.stammdaten, null), darf,
+      jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined,
+    });
+    if (!r || r.ok || !r.refus) return null;
+    return { ok: false, refus: { code: r.refus.code, text: r.refus.text }, gruende: Array.isArray(r.gruende) ? r.gruende.map((g) => String(g)) : [] };
+  };
 }

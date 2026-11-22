@@ -27,6 +27,7 @@
 //  portes, et c'est `geste.js` qui les reçoit.
 // ============================================================
 import { clean } from "../format.js";
+import { normalisieren } from "./lesehilfe.js"; import { schalterAn as zielAntragSchalterAn } from "../schalterKarte.js";   // SMART-FIN-1121 lot 4 (josan:ziel_antrag_1121)
 import { STUFE } from "./auftraege.js";
 
 /** Les portes que les ordres empruntent. Trois existent déjà chez l'hôte
@@ -220,10 +221,26 @@ function zielVon(l) {
     //  das zeigt » : le plan ne montre ni l'un ni l'autre. La grammaire lit ces
     //  deux objets ; ils ont leur écran (le profil sans la vue reçoit le refus
     //  de `go`, pas le plan à la place).
+    aufgabe: "todos", fahrgemeinschaft: "fahrgemeinschaft",   // SMART-FIN-1121 lot 9 : ces deux objets ne sont lus que sous zusatz ["buero"]
     tankbeleg: "fuel", urlaub: "abwesenheiten", krank: "abwesenheiten",   // G3 : « krank » n'est lu que sous zusatz ["antrag"]
   };
+  if (!nach[l.objekt] && zielAntragAn() && ANTRAG_WORT.test(" " + normalisieren(l.roh || "").replace(/[^a-z0-9]+/g, " ") + " ")) return "antr";   // SMART-FIN-1121 lot 4
   return nach[l.objekt] || "plan";
 }
+
+// ============================================================
+//  SMART-FIN-1121 · LOT 4 — « Zeig mir die offenen Anträge » ouvrait le
+//  Wochenplan : la grammaire n'a pas d'objet « Antrag », et le plan était la
+//  cible par défaut. Sous la clé NEUVE AUS read_from["josan:ziel_antrag_1121"]
+//  === "an" (fiche docs/schalter/josan-ziel-antrag-1121.md), une phrase
+//  « zeig » SANS objet lu qui porte le MOT ENTIER Antrag / Anträge ouvre la
+//  vue « antr ». Un objet lu garde son écran. AUS = la cible d'hier.
+// ============================================================
+export const ZIEL_ANTRAG_SCHALTER = "josan:ziel_antrag_1121";
+export function zielAntragAn() {
+  try { return zielAntragSchalterAn(ZIEL_ANTRAG_SCHALTER) === true; } catch { return false; }
+}
+const ANTRAG_WORT = / (antrag|antrags|antrage|antragen) /;
 
 /**
  *  L'ORDRE QUE CES CASES PRÉPARENT, ou `null` avec ce qui manque.
@@ -250,7 +267,7 @@ export function zuAuftrag(lesart, opt = {}) {
   //  VERBE et son OBJET ; ce qui lui manque se dit ensuite, champ par champ.
   //  (Un seul ordre du catalogue porte un `braucht`, et son verbe n'est partagé
   //  avec aucun autre : la reconnaissance ne devient donc pas ambiguë.)
-  const treffer = [...ORDNUNG, ...ZUSATZ_ORDNUNG.filter((o) => (opt.zusatz || []).includes(o.zusatz))].find((o) => o.verben.includes(l.verb)   // G3 : les ordres ajoutés seulement sur demande
+  const treffer = [...ORDNUNG, ...ZUSATZ_ORDNUNG.filter((o) => (opt.zusatz || []).includes(o.zusatz)), ...BUERO_ORDNUNG.filter((o) => (opt.zusatz || []).includes(o.zusatz))].find((o) => o.verben.includes(l.verb)   // G3 : les ordres ajoutés seulement sur demande
     && (!o.objekte || o.objekte.includes(l.objekt)));
   if (!treffer) return { auftrag: null, fehlt: ["auftrag"] };
 
@@ -318,3 +335,51 @@ export const ZUSATZ_ORDNUNG = Object.freeze([
     ],
   },
 ]);
+
+/** SMART-FIN-1121 lot 9 — les ordres de l'ajout « buero », dans LEUR liste : `ZUSATZ_ORDNUNG` (G3) reste celle d'hier. */
+export const BUERO_ORDNUNG = Object.freeze([
+  //  SMART-FIN-1121 · LOT 9 — QUATRE ORDRES DE BUREAU, SUR DEMANDE SEULEMENT (ajout
+  //  « buero », clé de l'hôte `josan:buero_auftraege_1121`, fiche
+  //  docs/schalter/josan-buero-auftraege-1121.md). Niveau « zeigen » : Josan OUVRE
+  //  l'écran où le geste se fait, il n'écrit rien ; la personne agit là-bas, avec
+  //  ses droits (un profil sans la vue reçoit le refus de la navigation).
+  {
+    id: "nachtrag-anlegen", zusatz: "buero",
+    verben: ["bereite_vor"],
+    objekte: ["auftrag"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Projekt oder Nachtrag anlegen",
+    schritte: () => [S(TUER.GEH_ZU, { ziel: "projekte", view: "projekte" }, "Die Projekte öffnen; angelegt wird dort, von dir")],
+  },
+  {
+    id: "aufgabe-zuweisen", zusatz: "buero",
+    verben: ["ordne_zu", "bereite_vor"],
+    objekte: ["aufgabe"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Aufgabe zuweisen",
+    schritte: () => [S(TUER.GEH_ZU, { ziel: "todos", view: "todos" }, "Die Aufgaben öffnen; zugewiesen wird dort, von dir")],
+  },
+  {
+    id: "fahrzeug-zuweisen", zusatz: "buero",
+    verben: ["ordne_zu"],
+    objekte: ["fahrzeug"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Fahrzeug zuweisen",
+    schritte: () => [S(TUER.GEH_ZU, { ziel: "fzliste", view: "fzliste" }, "Die Fahrzeugliste öffnen; zugewiesen wird dort, von dir")],
+  },
+  {
+    id: "fahrgemeinschaft-zusammenstellen", zusatz: "buero",
+    verben: ["bereite_vor"],
+    objekte: ["fahrgemeinschaft"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Fahrgemeinschaft zusammenstellen",
+    schritte: () => [S(TUER.GEH_ZU, { ziel: "fahrgemeinschaft", view: "fahrgemeinschaft" }, "Die Fahrgemeinschaften öffnen; zusammengestellt wird dort, von dir")],
+  },
+]);
+
+/** SMART-FIN-1121 lot 9 — le nom de l'ajout que l'hôte demande (`zusatz: [BUERO_ZUSATZ]`) et sa clé. */
+export const BUERO_ZUSATZ = "buero";
+export const BUERO_AUFTRAEGE_SCHALTER = "josan:buero_auftraege_1121";
+export function bueroAuftraegeAn() {
+  try { return zielAntragSchalterAn(BUERO_AUFTRAEGE_SCHALTER) === true; } catch { return false; }
+}
