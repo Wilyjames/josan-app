@@ -394,6 +394,6 @@ Paquet P1 n°451 garde abgerechnet mois clos + id de fiche (paie, OUI CODER M3 d
 n°1021b Josan updater (M3.smart, revue code M8, train 19:00Z)	m3/hf-assistent-updater-1122
 n°1023 fichiers de jour kontrollen recalés (dossierRepository.js, rouges ①⑦ en prod ; règle drehbuch à confirmer CTRL)	m8/nuit-ln-await-tagesdateien-1122
 Paquet A n°998 gesundheit_lesen au catalogue sous clé AUS (rendu, revue CTRL, train 19:00Z)	m8/nuit-gesundheit-lesen-katalog-1122
-Paquet E n°453 recalage vitesse (rendu, À REPRENDRE : commentaires-témoins liens ⑦, hors train 19:00Z sauf décision CTRL)	m8/nuit-lenteur-recalage-1122
+Paquet E n°453 recalage vitesse (repris @4823ce760b, revue CTRL, train 19:00Z si relu)	m8/nuit-lenteur-recalage-1122
 n°1022 schicht_entfernt maId (M3.smart, revue code M8)	m3/hf-schicht-entfernt-maid-1122
 n°145 + n°251 Personal lecture reprise (M3.smart, revue code M8)	m3/hf-personal-lese-reprise-251-1122
