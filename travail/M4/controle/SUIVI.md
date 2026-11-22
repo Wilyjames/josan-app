@@ -5198,3 +5198,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Pas d'écrasement de greffe**, vérifié : 452 redéfinit a22_wochen_eintrag_schluessel, bestaetigung_offen, bestaetigungen_abweichende_gruppen, conf2_vorbei_garde, conf_v1_ma_garde, kvs_bestaetigungen_paritaet et uebernahme_bestaetigungen(_aenderungen). Aucune n'est touchée par 080000, 100000, 110000, 140000 ou 190000.
   - **Correctif** : renuméroter la migration 452 (et son inverse) en 20261122200000, après 190000 ; adapter la référence du banc ; rejouer ①. Sinon, retirer 452 de T2a et la mettre en T2b.
   - Référence de build bâtie, mais à refaire sur la nouvelle tête.
+- 20:23:58Z · **T2a m8/pile-2130-t2a-1122 @b325e7ead2 (sans n°452) : CONFORME CTRL → GO PROD.**
+  - e1 : elle contient la prod 444f ; 0 trailer ; bornes OK. 6 fusions, toutes = arbre, sans conflit.
+  - Composition : 1028 (fuite ist Sakra, migration 20261122190000 avec inverse), bancs 585, 260 et 976, ui:material_woche_verbrauch (clé AUS), 1029 Lohn par maId (clé AUS, paie, OUI M3), 1001 baseline des droits.
+  - Bancs : 127 fichiers, 1250 verts, 0 rouge.
+  - Référence : builds/t2a-b325e7ead2 (index-DXjoHHli.js). **Staging : cmp 140/140 IDENTIQUES** (mesuré à 20:23:14Z).
+  - Prod : migration 190000, avec md5 avant = celui du staging (relevé M6) puis après (daa3dda3…), deploy, mon cmp. Clés ÉTEINTES ; la clé de 1028 ensuite, avec sa carte.
+  - n°452, redaté en 20261122200000 (m3/hf-452-redate-1122 @1704eca87b, corps identiques) : en T2b, revue sur sa tête.
