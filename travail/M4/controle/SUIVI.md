@@ -4993,3 +4993,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - le même motif existait hier à 18:4xZ, avant A et B ;
   - les 200 continuent ensuite.
   Constat pour le bilan : la mémoire de compte Smart refuse en CAS quand deux appareils écrivent. Demande à M6 : le nombre de 409 par heure sur 24 h, en lecture seule.
+- 11:36Z · **k11 PROD : cmp CTRL 140/140 IDENTIQUES sur les deux domaines** (version bfa28e0b, index-Cs82zpVv.js, mesuré à 11:34:35Z). PROD = affe356dba ; retour code = redeploy 6fbf1afa6a. **statut-perime (affe) = 1 : n°987 (k11) n'a pas encore le statut EN PROD.** La clé est autorisée, mais APRÈS la mise à jour de FILE n°987 (code en prod, clé AUS) : FILE doit refléter le dernier geste avant le suivant.
