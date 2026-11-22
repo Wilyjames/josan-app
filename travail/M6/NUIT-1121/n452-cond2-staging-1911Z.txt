@@ -1,0 +1,11 @@
+prod    : bestaetigung_offen=f8a44cf386e7 bestaetigungen_abweichende_gruppen=48993fb7b537 conf2_vorbei_garde=fd4b09f8f25e conf_v1_ma_garde=4b5e6d0a012b kvs_bestaetigungen_paritaet=7f1eb12fc46f uebernahme_bestaetigungen=6a9487d500f4 uebernahme_bestaetigungen_aenderungen=f1b8a8577118
+staging : a22_wochen_eintrag_schluessel=b26f7374ecb2 bestaetigung_offen=88a13904d1db bestaetigungen_abweichende_gruppen=61ec64a17b4c conf2_vorbei_garde=36a5a2e4aefe conf_v1_ma_garde=aa0ec55b4640 kvs_bestaetigungen_paritaet=142d7d3ec626 uebernahme_bestaetigungen=84e3c27fd74a uebernahme_bestaetigungen_aenderungen=229a067b426d
+19:11:34Z staging inverse : []
+après inverse : bestaetigung_offen=f8a44cf386e7 bestaetigungen_abweichende_gruppen=48993fb7b537 conf2_vorbei_garde=fd4b09f8f25e conf_v1_ma_garde=4b5e6d0a012b kvs_bestaetigungen_paritaet=7f1eb12fc46f uebernahme_bestaetigungen=6a9487d500f4 uebernahme_bestaetigungen_aenderungen=f1b8a8577118
+  = PROD : OK
+19:11:37Z staging migration : []
+après migration : a22_wochen_eintrag_schluessel=b26f7374ecb2 bestaetigung_offen=88a13904d1db bestaetigungen_abweichende_gruppen=61ec64a17b4c conf2_vorbei_garde=36a5a2e4aefe conf_v1_ma_garde=aa0ec55b4640 kvs_bestaetigungen_paritaet=142d7d3ec626 uebernahme_bestaetigungen=84e3c27fd74a uebernahme_bestaetigungen_aenderungen=229a067b426d
+  = staging d'avant : OK
+19:11:39Z staging rejeu migration : []
+rejeu : inchangé OK
+FIN COND2 OK 19:11:40Z
