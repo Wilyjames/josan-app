@@ -20,5 +20,10 @@ Contenu : tout ce que les fenêtres auront rendu et fait relire avant 21:35Z.
 - 21:40Z tête M8, 21:45Z staging, 22:00Z prod.
 Ce qui n'est pas prêt à 21:35Z va au bilan, avec sa raison.
 
+## T4 — prod 22:45Z (le train du compte M9, 20 fenêtres)
+Contenu : les rendus M9 (verdicts des 51 clés « à allumer », lots n°528, cloche ABSAGE, n°256 « du », n°110, n°102, n°202, tris 921/648/113/447/449), RENDU avant 22:15Z.
+- 22:25Z tête M8, 22:30Z staging M6, 22:45Z prod M6, puis allumages des OUI.
+Prompt : PROMPT-M9-20-FENETRES.md. M9 a aussi la fenêtre « rien d'oublié » (W20).
+
 ## Après chaque train : allumages
 Une clé par geste. Le R9 au staging et la carte sont faits par une fenêtre M8, la carte est vérifiée par CTRL, le OUI paie vient de M3, et la pose est faite par M6.
