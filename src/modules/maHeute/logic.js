@@ -7,6 +7,7 @@ import { gleicherName, clean } from "../../lib/format.js";
 import { maeClientAn } from "../bestaetigung/maeClient.js";
 import { heuteHomonymAn } from "./homonymSchalter.js";
 import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
+import { sakraBinIch } from "../../lib/sakraMaId.js";   // n°457 (clé ma:sakra_maid_1121, AUS) : « du bist Sakra » au maId, le juge du Plan
  export function abZeit(u) { const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim()); return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : ""; }  /** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul. *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
 /** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
 export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [], rest = 0 } = {}) {
@@ -84,7 +85,7 @@ function tagesSchichten(data, name, maId, jetzt) {
       let sak; try { sak = sakraOf(week, e.block, e.tag, (data && data.stammdaten) || {}, alle); } catch { sak = null; }
       const von = e.von || abZeit(e.uhrzeit);   /* AUDIT2-1113 A2-ma-04 : « ab 09:00 » commence à 09:00 (comme lib/woche.js abZeit) */ return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von, bis: e.bis || "",
         uhrzeit: e.uhrzeit || "", tp: e.tp || "", funktion: e.funktion || "", team,
-        sakra: sak && sak.name ? sak.name : "", binSakra: !!(sak && sak.name && gleicherName(sak.name, name)),
+        sakra: sak && sak.name ? sak.name : "", binSakra: !!(sak && sak.name && sakraBinIch(sak, { eins: alle, block: e.block, tag: e.tag }, name, maId)),   /* n°457 : AUS ou sans maId = gleicherName(sak.name, name), comme avant */
         ref: checkinRef(week, e, maId), dd, startIso: von ? schichtStartIso(dd, von) : null };   // A2-ma-04 : sans heure, rien n'est mesuré (H1) — jamais 07:00 inventé
     })
     .sort((a, b) => String(a.von).localeCompare(String(b.von)));

@@ -33,3 +33,8 @@ update public.app_config set value = value - 'ma:sakra_maid_1121' where key = 'r
 - `MaPlan.jsx`, « Gesten des Tages »: die äußere Bedingung ist `sakraBinIch` — eine UMBENANNTE Person (Zelle mit ihrer maId und dem alten Namen) behält ihre Gesten ; ein Homonym (gleicher Name, andere maId) nicht.
 - Unter AUS: wie gestern (sakraBinIch = gleicherName ; keine maId an ln/logic.js).
 - Text-Bänke (zahlfeld-reste, e5, aud-d07-g2-003, g2-app-quelle) folgen über das benannte Delta `src/__tests__/_n148-quelle-delta.js` (jede neue Form genau 1×, sonst fällt die Bank). Bank der Ausrichtung: `src/__tests__/m8-nuit-1121/sakra-maid-align.test.js`.
+
+## n°457 (22.11) — Heute und Navigation, gleicher Schalter
+- `maHeute/logic.js` (`binSakra` → MaHeute « du bist Sakra », aufgabenQuellen « Präsenz deines Teams melden ») richtet über `sakraBinIch` (Richter des Plans). Unter AUS oder ohne maId: `gleicherName(sak.name, name)` wie gestern.
+- `App.jsx`, MA-Navigation « Profil · Sakra »: `istSakraRolle(data,name,me&&me.id)` (`lib/sakraMaId.js`). Unter AUS oder ohne maId: `istSakra(data,name)` wie gestern; bei « an »: eine MEINER Zellen (`istMeineSchicht`) mit `traegtLn`. Zwei Ersetzungen in bestehenden Zeilen, App.jsx bleibt bei 22520 Zeilen.
+- Grenze: eine umbenannte Person (Zelle mit altem Namen) sieht ihre Schicht in « Heute » nur unter `maheute:homonym_maid_1121` (eigener Schalter) ; dort ist sie dann Sakra. Bank: `src/__tests__/m8-nuit-1121/sakra-heute-maid.test.js`.
