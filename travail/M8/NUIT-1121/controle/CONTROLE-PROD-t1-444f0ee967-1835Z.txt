@@ -1,0 +1,69 @@
+CONTRÔLE M8 · prod = 444f0ee967 · 2026-11-22T18:31:30Z
+branches de la nuit (m8/*, m3/*, m6/* hors piles, 48 h) : 354 · en prod : 316 · exceptées par écrit : 29 · HORS PROD : 9 (dont OUBLIÉES, dans aucune tête du plan : 4)
+
+  OUBLIÉ    m3/constat-260-woche-gehalten-pglite-1122 @99c8ed01d1 (bancs / docs seuls) — dans AUCUNE tête du plan
+  OUBLIÉ    m3/constat-585-sakra-projektion-1122 @ed1416bead (bancs / docs seuls) — dans AUCUNE tête du plan
+  OUBLIÉ    m3/constat-976-komm-banc-horloge-1122 @81f9b46180 (bancs / docs seuls) — dans AUCUNE tête du plan
+  OUBLIÉ    m3/hf-sakra-ist-projektion-1122 @43dcf8d06c (app, 3 fichier(s)) — dans AUCUNE tête du plan
+
+  HORS PROD m3/hf-gehalten-sie-1122 @b8e218c409 (app, 1 fichier(s)) · PRÉVU dans n°256 gehalten Sie : GELÉE (M3 54fh, règle propriétaire « écrans Mitarbeiter : du »), question propriétaire
+  HORS PROD m8/nuit-banc-pause-paie-1122 @ee2e791ec8 (bancs / docs seuls) · PRÉVU dans Banc seul pause paie (n°723, demande M3 j3ot) : la paie retient la règle 60, preuve par calcul
+  HORS PROD m8/nuit-homonym-v8k-1122 @ec87168167 (app, 16 fichier(s)) · PRÉVU dans n°459 CONFORME M3 kwb0 (+ conditions a/b au +24 h) ; gehalten_verlauf → INERTE M3 9wae ; n°452 recalage homonym en cours (agent, risque migration 15 fonctions)
+  HORS PROD m8/nuit-lohn-gruppe-maid-1122 @6b2936236a (app, 5 fichier(s)) · PRÉVU dans T2 PAIE Lohn regroupe par maId (OUI CODER M3 cyk5, clé AUS lohn:gruppe_maid_1122, en code)
+  HORS PROD m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac (bancs / docs seuls) · PRÉVU dans ANCIENS R4 (réécriture OUI M3 ji33, pose une à une R1→R12)
+
+  EXCEPTÉ   m8/nuit-conf2-rouges-1121 @73f2e78aa0 — bancs rouges déjà dans conf2-3 et durch-1 — M3 (2uck)
+  EXCEPTÉ   m8/nuit-css-gefahr-knopf-1121 @14ea7ccfbb — doublon du n°32 (dans N2) — M3 (2uck)
+  EXCEPTÉ   m8/nuit-durchfuehrung-erwartet-1121 @5df9e42f68 — REMPLACÉE par la version en prod 8459a4f496 (n°237 refait, 71d1beb295) ; jamais à poser — M3 (0450/xbzi (20261122T005204Z-M3-M8-0450))
+  EXCEPTÉ   m8/nuit-ersatzkette-course-1121 @188fff7f30 — REMPLACÉE par la variante -v8f4-1121 EN PROD (ancêtre de 816b6d8e4c) ; base plus ancienne, sans les corrections des étages v8f4 : NE JAMAIS POSER — M3 (5vlr (20261121T224242Z-M3-M8-5vlr))
+  EXCEPTÉ   m8/nuit-ersatzkette-course-v8f-1121 @6741312c62 — REMPLACÉE par la branche -v8f4-1121 (même lot) ; fondée sur v8f2, elle porte n°256 (NON M3) et lese-reprise : NE JAMAIS POSER — M3 (gtqo (20261121T185414Z-M3-M8-gtqo))
+  EXCEPTÉ   m8/nuit-fg-retraits-1121 @a1cb9234f2 — REMPLACÉE par la variante -v8f4-1121 EN PROD (ancêtre de 816b6d8e4c) ; base plus ancienne, sans les corrections des étages v8f4 : NE JAMAIS POSER — M3 (5vlr (20261121T224242Z-M3-M8-5vlr))
+  EXCEPTÉ   m8/nuit-fg-retraits-v8f-1121 @bc49902a77 — REMPLACÉE par la branche -v8f4-1121 (même lot) ; fondée sur v8f2, elle porte n°256 (NON M3) et lese-reprise : NE JAMAIS POSER — M3 (gtqo (20261121T185414Z-M3-M8-gtqo))
+  EXCEPTÉ   m8/nuit-fuelreq-ecart-vorbehalt-1121 @dbce97cd41 — REMPLACÉE par la version en prod 35ebd82872 (n°189, 71d1beb295) ; jamais à poser — M3 (0450/xbzi (20261122T005204Z-M3-M8-0450))
+  EXCEPTÉ   m8/nuit-gehalten-glocke-erledigt-1121 @c6094b13ae — REMPLACÉE par la version en prod 4978ea43b6 (n°199 recalé, 71d1beb295) ; jamais à poser — M3 (0450/xbzi (20261122T005204Z-M3-M8-0450))
+  EXCEPTÉ   m8/nuit-gehalten-verlauf-1121 @b369bca85c — REMPLACÉE par la version en prod df4f8fb894 (n°200, 71d1beb295) ; jamais à poser — M3 (0450/xbzi (20261122T005204Z-M3-M8-0450))
+  EXCEPTÉ   m8/nuit-gehalten-woche-glocke-1121 @a644c0640b — REMPLACÉE par la variante -v8f4-1121 EN PROD (ancêtre de 816b6d8e4c) ; base plus ancienne, sans les corrections des étages v8f4 : NE JAMAIS POSER — M3 (5vlr (20261121T224242Z-M3-M8-5vlr))
+  EXCEPTÉ   m8/nuit-gehalten-woche-glocke-v8f-1121 @0e02a32028 — REMPLACÉE par la branche -v8f4-1121 (même lot) ; fondée sur v8f2, elle porte n°256 (NON M3) et lese-reprise : NE JAMAIS POSER — M3 (gtqo (20261121T185414Z-M3-M8-gtqo))
+  EXCEPTÉ   m8/nuit-hotfix-n7-1121 @7798d62a84 — remplacée par m8/nuit-hotfix-n67-1121 (confirmé) — M3 (lppr)
+  EXCEPTÉ   m8/nuit-ks-chat-zuruecknehmen-1121 @43fd773060 — doublon du remède (b) de HN5 0d7d3389d3 (n°27 complément 3, même effet) — M3 (20261121T084834Z-M3-M6-33as)
+DOUBLON du remède b de n°27 déjà dans HN5 (43fd773060) : retiré de HN6+7 — M3 (33as, FILE n°286)
+  EXCEPTÉ   m8/nuit-lese-reprise-1121 @a2f1d1f1de — n°202 lese-reprise : NON M3, NE JAMAIS POSER — M3 (zd6l (20261121T225132Z-M3-M8-zd6l))
+  EXCEPTÉ   m8/nuit-mitteilung-loeschen-glocke-1121 @482128f816 — écran MsgsView non monté, effet nul — M3 (2uck)
+  EXCEPTÉ   m8/nuit-pile-b4-chaine-1121 @cb4c77fbca — REMPLACÉE : tête de chaîne périmée, contenu repris par b6e2fc130d (en prod) — PLAN-V8F « remplacé » — M3 (gtqo (20261121T185414Z-M3-M8-gtqo))
+  EXCEPTÉ   m8/nuit-pile-b4-migrations-1121 @31fc42679c — REMPLACÉE : tête de chaîne périmée, contenu repris par b6e2fc130d (en prod) — PLAN-V8F « remplacé » — M3 (gtqo (20261121T185414Z-M3-M8-gtqo))
+  EXCEPTÉ   m8/nuit-pile-v6-chaine-1121 @5a9efba71d — REMPLACÉE par la régénération LAUF-4 de la pile en prod (echtzeitKarte.js généré, contenu déjà en prod) : NE JAMAIS POSER — M3 (sbkd (20261122T004115Z-M3-M8-sbkd))
+  EXCEPTÉ   m8/nuit-pile-v8-chaine-1121 @2262cdc29b — REMPLACÉE par la régénération LAUF-4 de la pile en prod (echtzeitKarte.js généré, contenu déjà en prod) : NE JAMAIS POSER — M3 (sbkd (20261122T004115Z-M3-M8-sbkd))
+  EXCEPTÉ   m8/nuit-pile-v8b-chaine-1121 @54cf2e3ab4 — REMPLACÉE par la régénération LAUF-4 de la pile en prod (echtzeitKarte.js généré, contenu déjà en prod) : NE JAMAIS POSER — M3 (sbkd (20261122T004115Z-M3-M8-sbkd))
+  EXCEPTÉ   m8/nuit-qr-uebernahme-glocke-1121 @f373461435 — REMPLACÉE par la variante -v8f4-1121 EN PROD (ancêtre de 816b6d8e4c) ; base plus ancienne, sans les corrections des étages v8f4 : NE JAMAIS POSER — M3 (5vlr (20261121T224242Z-M3-M8-5vlr))
+  EXCEPTÉ   m8/nuit-qr-uebernahme-glocke-v8f-1121 @84f1657e98 — REMPLACÉE par la branche -v8f4-1121 (même lot) ; fondée sur v8f2, elle porte n°256 (NON M3) et lese-reprise : NE JAMAIS POSER — M3 (gtqo (20261121T185414Z-M3-M8-gtqo))
+  EXCEPTÉ   m8/nuit-refus-glocke-msgs-1121 @335d70adba — REMPLACÉE par la variante -v8f4-1121 EN PROD (ancêtre de 816b6d8e4c) ; base plus ancienne, sans les corrections des étages v8f4 : NE JAMAIS POSER — M3 (5vlr (20261121T224242Z-M3-M8-5vlr))
+  EXCEPTÉ   m8/nuit-refus-glocke-msgs-v8f-1121 @e3e6683186 — REMPLACÉE par la branche -v8f4-1121 (même lot) ; fondée sur v8f2, elle porte n°256 (NON M3) et lese-reprise : NE JAMAIS POSER — M3 (gtqo (20261121T185414Z-M3-M8-gtqo))
+  EXCEPTÉ   m8/nuit-retrait-attend-envoi-1121 @803f8c3c3f — REMPLACÉE par la variante -v8f4-1121 EN PROD (ancêtre de 816b6d8e4c) ; base plus ancienne, sans les corrections des étages v8f4 : NE JAMAIS POSER — M3 (5vlr (20261121T224242Z-M3-M8-5vlr))
+  EXCEPTÉ   m8/nuit-retrait-attend-envoi-uk212-1121 @0a90887a8e — REMPLACÉE par la version en prod 0e7c32143c (recalé 0298197b5c, 71d1beb295) ; jamais à poser — M3 (0450/xbzi (20261122T005204Z-M3-M8-0450))
+  EXCEPTÉ   m8/nuit-retrait-attend-envoi-v8f-1121 @0574e66b86 — REMPLACÉE par la branche -v8f4-1121 (même lot) ; fondée sur v8f2, elle porte n°256 (NON M3) et lese-reprise : NE JAMAIS POSER — M3 (gtqo (20261121T185414Z-M3-M8-gtqo))
+  EXCEPTÉ   m8/nuit-sie-texte-n98-1121 @787766da52 — n°256 : NON M3, NE JAMAIS POSER (ni aucune branche qui l'a pour ancêtre) — M3 (zd6l (20261121T225132Z-M3-M8-zd6l))
+clés de la nuit dans le code servi : 92 · éteintes sans exception : 0 · planifiées (éteintes, ouvertes) : 20
+
+  PLANIFIÉE bestaetigung:gehalten_chatzeile_1121 — PLANIFIÉE M3 niveau 2 : R9 staging obligatoire : ligne « ✕ ABGELEHNT » écrite une fois, sans double ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE bestaetigung:gehalten_glocke_erledigt_1121 — PLANIFIÉE M3 niveau 1 : cloche retirée/lue ; pas de R9, bancs + compte de cloches au +5 (baisse seulement) ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE bestaetigung:gehalten_woche_glocke_1121 — PLANIFIÉE M3 niveau 1 : ENVOIE des cloches ; R9 staging compte r9 non admin, glocke_senden compté puis aborté, compte du 1er passage ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE bestaetigung:zellname_fiche_1121 — PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À TRANCHER, FILE n°471 — strategie-3sur3 (FILE n°471 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j)
+  PLANIFIÉE bestaetigung:zuruecknehmen_refus_bleibt_1121 — PLANIFIÉE M3 niveau 3 : G3 + OUI carte M3 : écrit state:conf2 ; R9 avec relecture conf2 avant/après sur Schicht fictive ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE durchfuehrung:plan_tor_1121 — PLANIFIÉE M3 niveau 3 : G3 + OUI carte M3 : R9 ; geste de masse refusé = message clair, aucune écriture partielle ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE fuhrpark:abzug_glocke_zurueck_1121 — PLANIFIÉE M3 niveau 1 : cloche retirée/lue ; pas de R9, bancs + compte de cloches au +5 (baisse seulement) ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  EXCEPTÉE  josan:ort_teilname_1121 — AUS VOULU : n°438 smart (ordre du propriétaire 21:10Z) posé avec les 8 clés AUS, « allumages plus tard, une à une » ; condition « 0 clé josan:* » des +5 v8h et v8i — M3 (FILE n°438 ; journal T46-PROD v8h/v8i ; M3 p0gg)
+  PLANIFIÉE lohn:abrechnung_loeschen_glocke_1121 — PLANIFIÉE M3 (ordre 4/7, procédure G3 : cmp-paie avant/après IDENTIQUE, carte CTRL, OUI M3 écrit, GO CTRL, UPDATE, +5, 2e cmp) ; début ce matin, au plus tard 07:00Z, une à la fois, hors fenêtre de pose — M3 (M3 p0gg)
+  PLANIFIÉE ma:lohn_neu_marke_1121 — PLANIFIÉE M3 niveau 1 : pastille lecture seule ; écran réel 390 et 1280 ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE ma:refus_glocke_msgs_1121 — PLANIFIÉE M3 niveau 2 : R9 staging obligatoire : ligne « ✕ ABGELEHNT » écrite une fois, sans double ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE ma:stunden_nach_fiche_1121 — PLANIFIÉE M3 niveau 3 : G3 + OUI carte M3 : comparaison écran / calcul paie sur 3 MA fictifs ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE storage:mem_version_geparkt_1121 — PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À TRANCHER, FILE n°515 — strategie-3sur3 (FILE n°515 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j)
+  PLANIFIÉE team:gesendet_zurueckziehen_1121 — PLANIFIÉE M3 niveau 3 : G3 + OUI carte M3 : R9 compte MA r9, retrait par la porte abwesenheit:selbstrueckzug, seule écriture ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE team:machat_glocke_gelesen_1121 — PLANIFIÉE M3 niveau 1 : cloche retirée/lue ; pas de R9, bancs + compte de cloches au +5 (baisse seulement) ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE verwaltung:einsatzfreigabe_glocke_1121 — PLANIFIÉE M3 niveau 1 : cloche retirée/lue ; pas de R9, bancs + compte de cloches au +5 (baisse seulement) ; après v8j et son +5, un geste prod à la fois, l.1390, cmp-paie v4 avant/après IDENTIQUE — M3 (wrnq (20261122T044011Z-M3-M8-wrnq ; lnba))
+  PLANIFIÉE zeit:checkin_korrektur_glocke_1121 — PLANIFIÉE M3 (ordre 5/7, procédure G3 : cmp-paie avant/après IDENTIQUE, carte CTRL, OUI M3 écrit, GO CTRL, UPDATE, +5, 2e cmp) ; début ce matin, au plus tard 07:00Z, une à la fois, hors fenêtre de pose — M3 (M3 p0gg)
+  PLANIFIÉE zeit:ist_bestreiten_1121 — PLANIFIÉE M3 (ordre 7/7, procédure G3 : cmp-paie avant/après IDENTIQUE, carte CTRL, OUI M3 écrit, GO CTRL, UPDATE, +5, 2e cmp) ; début ce matin, au plus tard 07:00Z, une à la fois, hors fenêtre de pose — M3 (M3 p0gg)
+  PLANIFIÉE zeitbefund:anwesen_folgt_person_1121 — PLANIFIÉE M3 (ordre 6/7, procédure G3 : cmp-paie avant/après IDENTIQUE, carte CTRL, OUI M3 écrit, GO CTRL, UPDATE, +5, 2e cmp) ; début ce matin, au plus tard 07:00Z, une à la fois, hors fenêtre de pose — M3 (M3 p0gg)
+  PLANIFIÉE zeitbefund:ist_abweichung_glocke_1121 — PLANIFIÉE M3 (ordre 2/7, procédure G3 : cmp-paie avant/après IDENTIQUE, carte CTRL, OUI M3 écrit, GO CTRL, UPDATE, +5, 2e cmp) ; début ce matin, au plus tard 07:00Z, une à la fois, hors fenêtre de pose — M3 (M3 p0gg)
+  PLANIFIÉE zeitbefund:ist_abweichung_ok_refus_1121 — PLANIFIÉE M3 (ordre 3/7, procédure G3 : cmp-paie avant/après IDENTIQUE, carte CTRL, OUI M3 écrit, GO CTRL, UPDATE, +5, 2e cmp) ; début ce matin, au plus tard 07:00Z, une à la fois, hors fenêtre de pose — M3 (M3 p0gg)
+VERDICT : PAS CLOS — 9 branche(s) hors prod (dont 4 OUBLIÉE(S)), 0 clé(s) éteinte(s) sans exception, 20 planifiée(s) non allumée(s).
+rc=2

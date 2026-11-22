@@ -407,3 +407,8 @@ T1 19:00Z PILE FINALE (poussée 18:08Z)	m8/pile-1900-1122
 # n°1006 déjà en prod (62d927d1c9)
 18:14Z T1 OUI M3 @444f0ee967 ; s6-01/02 CLOS ; n°1028 NON M8 (name) ; agent 1003+1006 lancé
 T2 material_woche_verbrauch	m8/nuit-material-woche-verbrauch-1122
+T2 n°1028 sakra ist (M3.smart, CONFORME M8)	m3/hf-sakra-ist-projektion-1122
+T2 banc n°260	m3/constat-260-woche-gehalten-pglite-1122
+T2 banc n°585	m3/constat-585-sakra-projektion-1122
+T2 banc n°976	m3/constat-976-komm-banc-horloge-1122
+18:34Z +5 T1 CONFORME ; 1028 CONFORME
