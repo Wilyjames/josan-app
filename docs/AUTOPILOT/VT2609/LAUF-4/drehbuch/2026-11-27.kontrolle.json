@@ -23428,10 +23428,10 @@
    "text": "RÜCKWEG (R2) de abwesenheitTor.ausDurchfuehrungErledigen : R2 CONTREDIT PAR LA SOURCE, et la fiche le dit au lieu de deviner un inverse : cette porte ne REMPLACE pas une valeur qu'un second appel reposerait, elle pose une MARQUE définitive (storniert, zurueckGrund, « une marque, jamais une suppression », l.252), et rien ne la défait : elle ne travaille QUE sur une ligne encore eingereicht (l.265), donc rejouée elle ne voit plus sa propre ligne. Le retour réel est une NOUVELLE Krankmeldung : reposer le constat « Krank gemeldet » rappelle krankAusDurchfuehrung, qui crée une ligne d'id neuf (krank-df-<horodatage>, ausDurchfuehrung.js:26) par abwesenheitTor.erfassen, un autre objet, pas l'état d'avant à l'octet, et la ligne storniert reste avec son motif. Aucun inverse n'est donc posé ici, et ce n'est pas un trou : c'est le dessin de la porte",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "durchfuehrung.krank-df-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) » ; ancre non trouvée dans le code : « durchfuehrung.krank-df-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) »"
    }
   },
   {

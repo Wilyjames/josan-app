@@ -70,10 +70,10 @@
    "text": "Einsatzleitung tente abwesenheitTor.ausDurchfuehrungErledigen sans motif : refus (la Krankmeldung que la Durchführung avait ouverte, RETIRÉE quand le constat est corrigé : la ligne de state:antraege de quelle « durchfuehrung », typ krank, du nom et du jour, encore eingereicht, passe à status storniert avec zurueckGrund, zurueckgezogenVon et zurueckgezogenAm. Une MARQUE, jamais une suppression (repository.js:252), et jamais une ligne accordée, refusée ou saisie à la main (passt, l.262-264) ; aucune suite de paie, une Krankmeldung eingereicht n'en a pas)",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "durchfuehrung.krank-df-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) » ; ancre non trouvée dans le code : « durchfuehrung.krank-df-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) »"
    }
   },
   {
@@ -207,10 +207,10 @@
    "text": "Einsatzleitung : la Krankmeldung que la Durchführung avait ouverte, RETIRÉE quand le constat est corrigé : la ligne de state:antraege de quelle « durchfuehrung », typ krank, du nom et du jour, encore eingereicht, passe à status storniert avec zurueckGrund, zurueckgezogenVon et zurueckgezogenAm. Une MARQUE, jamais une suppression (repository.js:252), et jamais une ligne accordée, refusée ou saisie à la main (passt, l.262-264) ; aucune suite de paie, une Krankmeldung eingereicht n'en a pas (abwesenheitTor.ausDurchfuehrungErledigen), passage du geste",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "durchfuehrung.krank-df-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) » ; ancre non trouvée dans le code : « durchfuehrung.krank-df-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|ohne-grund|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle"
@@ -285,10 +285,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente abwesenheitTor.ausDurchfuehrungErledigen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "durchfuehrung.krank-df-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) » ; ancre non trouvée dans le code : « durchfuehrung.krank-df-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle"
@@ -384,10 +384,10 @@
    "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit abwesenheitTor.ausDurchfuehrungErledigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "durchfuehrung.krank-df-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) » ; ancre non trouvée dans le code : « durchfuehrung.krank-df-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle"

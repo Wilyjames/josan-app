@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-22T02:49:55.292Z",
+ "erzeugtAm": "2026-11-22T05:32:53.862Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,12 +13,12 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4856,
+  "ancresDansLeCode": 4857,
   "vues": 78,
-  "ancresIntrouvables": 217,
-  "avecCandidate": 48,
+  "ancresIntrouvables": 216,
+  "avecCandidate": 47,
   "sansCandidate": 169,
-  "lecturesConcernees": 511,
+  "lecturesConcernees": 507,
   "lecturesTotales": 14146
  },
  "parVue": {
@@ -16699,6 +16699,11 @@
     "anker": "df.zuruecknehmen",
     "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
     "zeile": 572
+   },
+   {
+    "anker": "durchfuehrung.krank-df-zuruecknehmen",
+    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+    "zeile": 589
    },
    {
     "anker": "einsatzleiter-durch-klaerung-ln",
@@ -56310,59 +56315,6 @@
     ]
    }
   },
-  "durchfuehrung.krank-df-zuruecknehmen": {
-   "durchfuehrung": {
-    "gestes": [
-     "2026-11-27|einsatzleiter|ohne-r2|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
-     "2026-11-29|einsatzleiter|ohne-grund|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
-     "2026-11-29|einsatzleiter|passage|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
-     "2026-11-29|qm|falscher-akteur|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle"
-    ],
-    "ancresDeLaVue": 126,
-    "candidates": [
-     {
-      "anker": "einsatzleiter-durch-zuruecknehmen",
-      "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-      "zeile": 587
-     },
-     {
-      "anker": "df.zuruecknehmen",
-      "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-      "zeile": 572
-     },
-     {
-      "anker": "einsatzleiter-durch-klaerung-ln",
-      "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-      "zeile": 423
-     },
-     {
-      "anker": "einsatzleiter-durch-klaerung-lohn",
-      "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-      "zeile": 452
-     },
-     {
-      "anker": "ze-abr-zurueck",
-      "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1676
-     },
-     {
-      "anker": "ze-chip-durchfuehrung",
-      "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1273
-     },
-     {
-      "anker": "ze-durch-grund",
-      "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1287
-     },
-     {
-      "anker": "ze-durch-lesen",
-      "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1278
-     }
-    ]
-   }
-  },
   "einsatzleiter-lohn-suivi-lecture": {
    "lohnauto": {
     "gestes": [
@@ -56741,8 +56693,13 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 126,
+    "ancresDeLaVue": 127,
     "candidates": [
+     {
+      "anker": "durchfuehrung.krank-df-zuruecknehmen",
+      "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+      "zeile": 589
+     },
      {
       "anker": "einsatzleiter-durch-klaerung-ln",
       "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",

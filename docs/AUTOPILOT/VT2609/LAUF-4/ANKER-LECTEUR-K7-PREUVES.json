@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-22T02:50:00.176Z",
+ "erzeugtAm": "2026-11-22T05:32:58.991Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 8088,
- "releve": 5618,
+ "releve": 5619,
  "noms": 5,
  "citations": 9,
  "dossier": [
@@ -3316,6 +3316,7 @@
       "dossiers.tor@src/legacy/App.jsx:5670",
       "dossiers.zeile@src/modules/smart/components/DossierListe.jsx:29",
       "durchfuehrung-zuruecknehmen@src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:479[geste]",
+      "durchfuehrung.krank-df-zuruecknehmen@src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:589",
       "durchgefuehrt@src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:559[geste]",
       "einsatzfreigaben-nicht-geladen@src/modules/abwesenheit/components/AbwesenheitenView.jsx:180",
       "einsatzleiter-antr-au-fehlt@src/modules/abwesenheit/components/AbwesenheitenView.jsx:413",

@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 5 | 9 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 56 | 543 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 55 | 535 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 123 | 541 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -33,7 +33,7 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 4 970 |
+| `data-anker="…"` littéral | 4 971 |
 | dont au schéma K16 (`data-id` à côté) | 222 |
 | `data-anker={… + …}` **cuite** | 497 |
 | `data-testid={… + …}` **cuite** | 95 |
@@ -46,15 +46,15 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 184 |
-| noms distincts | 161 |
+| lignes dans les trois tables | 183 |
+| noms distincts | 160 |
 | dont cités dans plus d’un lot | 23 |
-| **ancres d’app à poser** | **43 noms, 237 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **236** |
-| sur | 18 fichiers, **27 endroits** |
+| **ancres d’app à poser** | **42 noms, 229 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **228** |
+| sur | 17 fichiers, **26 endroits** |
 
-Un nom cité dans deux lots est **une seule pose**. Les 43 noms à poser ne font que
-**27 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
+Un nom cité dans deux lots est **une seule pose**. Les 42 noms à poser ne font que
+**26 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
 
 ## `hoch474-*` n’est pas une ancre : c’est l’id d’une recette (28 nom(s) dans ce tas)
 
@@ -244,12 +244,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 |---|---|---|---|---|
 | `einsatzleiter-lohn-suivi-lecture` | 13 | K7, V3 | onglet Lohn automatisch / table Baustelle | la ligne d'un homme en lecture Einsatzleiter (heures, chantier), SANS le taux |
 
-### `src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx` — 1 ancre(s), 8 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `durchfuehrung.krank-df-zuruecknehmen` | 8 | KONTROLLE | DurchfuehrungBoard (560-595) | le bouton « ↩ Feststellung zurücknehmen » d'un constat « nicht durchgeführt — krank » ; il porte déjà data-anker="df.zuruecknehmen" : le nom se pose sur un élément voisin (enveloppe ou data-testid), comme ANC3 l'a fait pour einsatzleiter-durch-zuruecknehmen |
-
 ### `src/modules/verwaltung/components/VerwaltungBereich.jsx` — 3 ancre(s), 6 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -321,11 +315,11 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
-| **ANC1** | 9 | 9 | 17 | 123 |
+| **ANC1** | 8 | 8 | 17 | 116 |
 | **ANC2** | 1 | 9 | 12 | 18 |
-| **ANC3** | 8 | 9 | 14 | 96 |
+| **ANC3** | 8 | 9 | 13 | 95 |
 
-### ANC1 — 9 fichier(s), 9 endroit(s), 123 citation(s)
+### ANC1 — 8 fichier(s), 8 endroit(s), 116 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -336,11 +330,10 @@ section ③ ci-dessus.
 | `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 43 |
 | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` | 1 | 29 |
 | `src/modules/maB3/TankNachtraeglich.jsx` | 1 | 20 |
-| `src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx` | 1 | 8 |
-| `src/modules/diagnose/components/DiagnoseView.jsx` | 1 | 4 |
-| `src/modules/projekte/components/ProjekteBereich.jsx` | 1 | 4 |
-| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
-| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
+| `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | 1 | 4 |
+| `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` | 1 | 4 |
+| `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 1 | 2 |
+| `src/modules/abwesenheit/components/AbwesenheitenView.jsx` | 1 | 1 |
 
 ### ANC2 — 1 fichier(s), 9 endroit(s), 18 citation(s)
 
@@ -351,7 +344,7 @@ section ③ ci-dessus.
 |---|---|---|
 | `src/legacy/App.jsx` | 9 | 18 |
 
-### ANC3 — 8 fichier(s), 9 endroit(s), 96 citation(s)
+### ANC3 — 8 fichier(s), 9 endroit(s), 95 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -362,8 +355,8 @@ section ③ ci-dessus.
 | `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 1 | 38 |
 | `src/modules/statistik/components/StatistikBereich.jsx` | 1 | 28 |
 | `src/modules/lohn/components/LohnBereich.jsx` | 1 | 13 |
-| `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | 1 | 4 |
-| `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` | 1 | 4 |
-| `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 1 | 2 |
-| `src/modules/abwesenheit/components/AbwesenheitenView.jsx` | 1 | 1 |
+| `src/modules/diagnose/components/DiagnoseView.jsx` | 1 | 4 |
+| `src/modules/projekte/components/ProjekteBereich.jsx` | 1 | 4 |
+| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
+| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
 

@@ -8814,10 +8814,10 @@
    "text": "Einsatzleitung écrit abwesenheitTor.ausDurchfuehrungErledigen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "durchfuehrung.krank-df-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) » ; ancre non trouvée dans le code : « durchfuehrung.krank-df-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitTor.ausDurchfuehrungErledigen : ansicht « durchfuehrung », chemin « Durchführung › la ligne du constat « Krank gemeldet » › ↩ Feststellung zurücknehmen (Grund Pflicht) »"
    }
   },
   {
@@ -13731,7 +13731,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat {monat} ist geschlossen.",
-    "quelle": "src/modules/lohn/urlaubKuerzungRepository.js:26"
+    "quelle": "src/modules/lohn/urlaubKuerzungRepository.js:28"
    },
    "lesen": [
     {
@@ -13753,7 +13753,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.",
-     "quelle": "src/modules/lohn/urlaubKuerzungRepository.js:26"
+     "quelle": "src/modules/lohn/urlaubKuerzungRepository.js:28"
     }
    ],
    "deckt": [
@@ -20413,7 +20413,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat {monat} ist geschlossen.",
-    "quelle": "src/modules/lohn/urlaubKuerzungRepository.js:26"
+    "quelle": "src/modules/lohn/urlaubKuerzungRepository.js:28"
    },
    "lesen": [
     {
@@ -20435,7 +20435,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.",
-     "quelle": "src/modules/lohn/urlaubKuerzungRepository.js:26"
+     "quelle": "src/modules/lohn/urlaubKuerzungRepository.js:28"
     }
    ],
    "deckt": [

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-22T02:49:49.792Z",
+ "erzeugtAm": "2026-11-22T05:32:48.670Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -206598,9 +206598,12 @@
   "urlaubKuerzungRepository.entscheiden": {
    "modul": "lohn",
    "datei": "src/modules/lohn/urlaubKuerzungRepository.js",
-   "zeile": 36,
+   "zeile": 38,
    "art": "rpc",
    "tablesParRpc": {
+    "glocke_senden": [
+     "notification_gelesen"
+    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -206654,6 +206657,7 @@
     "kv_zeilen",
     "kv_zeilen_form",
     "kv_zeilen_fremd",
+    "notification_gelesen",
     "papierkorb",
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
@@ -206662,7 +206666,8 @@
    ],
    "tablesDeService": [
     "event_idempotenz",
-    "event_log"
+    "event_log",
+    "notifications"
    ],
    "kv": [
     "state:urlaubkuerzung"
@@ -206670,55 +206675,89 @@
    "kvDeService": [
     "state:eventlog",
     "state:eventlog_archiv_stand",
-    "state:eventlog_stand"
+    "state:eventlog_stand",
+    "state:notifstatus",
+    "state:notifv2"
    ],
    "navigateur": [
+    "josan.glocke.rueckzug",
+    "josan.glocke.warteschlange",
     "v2:boot_auto_neu_laden",
     "v2:schalter_gemerkt",
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:437",
+     "par": [
+      "notificationsRepository.sende@src/modules/lohn/urlaubKuerzungRepository.js:51",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:938"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:917",
+     "par": [
+      "notificationsRepository.sende@src/modules/lohn/urlaubKuerzungRepository.js:51"
+     ]
+    },
     "kv:state:urlaubkuerzung": {
-     "ecrit": "src/modules/lohn/urlaubKuerzungRepository.js:40"
+     "ecrit": "src/modules/lohn/urlaubKuerzungRepository.js:42"
+    },
+    "lokal:josan.glocke.rueckzug": {
+     "ecrit": "src/modules/notifications/warteschlange.js:163",
+     "par": [
+      "notificationsRepository.sende@src/modules/lohn/urlaubKuerzungRepository.js:51",
+      "src/modules/notifications/warteschlange.js#rueckzugVergessen@src/modules/notifications/repository.js:1551",
+      "src/modules/notifications/warteschlange.js#rzSchreiben@src/modules/notifications/warteschlange.js:182"
+     ]
+    },
+    "lokal:josan.glocke.warteschlange": {
+     "ecrit": "src/modules/notifications/warteschlange.js:25",
+     "par": [
+      "notificationsRepository.sende@src/modules/lohn/urlaubKuerzungRepository.js:51",
+      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1558",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+     ]
     },
     "lokal:v2:boot_auto_neu_laden": {
      "ecrit": "src/data/backendFlag.js:403",
      "par": [
-      "src/modules/lohn/urlaubKuerzung.js#urlaubKuerzungEntscheidungAn@src/modules/lohn/urlaubKuerzungRepository.js:18",
+      "src/modules/lohn/urlaubKuerzung.js#urlaubKuerzungEntscheidungAn@src/modules/lohn/urlaubKuerzungRepository.js:20",
       "src/data/backendFlag.js#schalterAn@src/modules/lohn/urlaubKuerzung.js:32",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
@@ -206727,7 +206766,7 @@
     "lokal:v2:schalter_gemerkt": {
      "ecrit": "src/data/backendFlag.js:393",
      "par": [
-      "src/modules/lohn/urlaubKuerzung.js#urlaubKuerzungEntscheidungAn@src/modules/lohn/urlaubKuerzungRepository.js:18",
+      "src/modules/lohn/urlaubKuerzung.js#urlaubKuerzungEntscheidungAn@src/modules/lohn/urlaubKuerzungRepository.js:20",
       "src/data/backendFlag.js#schalterAn@src/modules/lohn/urlaubKuerzung.js:32",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
@@ -206736,7 +206775,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1290"
      ]
@@ -206744,7 +206783,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206753,7 +206792,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206762,7 +206801,7 @@
     "tabelle:app_state_datei_kopf": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206771,7 +206810,7 @@
     "tabelle:app_state_datei_segment": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206780,7 +206819,7 @@
     "tabelle:app_state_datei_segmente": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206789,7 +206828,7 @@
     "tabelle:app_state_datei_waise": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206798,7 +206837,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206807,7 +206846,7 @@
     "tabelle:app_state_ma_zellen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206816,7 +206855,7 @@
     "tabelle:app_state_ma_zellen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206825,7 +206864,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206834,7 +206873,7 @@
     "tabelle:audit_kette": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206843,7 +206882,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206852,7 +206891,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206861,7 +206900,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206870,7 +206909,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206879,7 +206918,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206888,7 +206927,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206897,7 +206936,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206906,7 +206945,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206915,7 +206954,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206924,7 +206963,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206933,7 +206972,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206942,7 +206981,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206951,16 +206990,32 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1553",
+     "par": [
+      "notificationsRepository.sende@src/modules/lohn/urlaubKuerzungRepository.js:51"
+     ],
+     "fonctionServeur": "glocke_senden",
+     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+    },
+    "tabelle:notifications": {
+     "ecrit": "src/modules/notifications/repository.js:1553",
+     "par": [
+      "notificationsRepository.sende@src/modules/lohn/urlaubKuerzungRepository.js:51"
+     ],
+     "fonctionServeur": "glocke_senden",
+     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+    },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206969,7 +207024,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206978,7 +207033,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206987,7 +207042,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -206996,7 +207051,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:42",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:44",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207007,7 +207062,7 @@
   "urlaubKuerzungRepository.zuruecknehmen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/urlaubKuerzungRepository.js",
-   "zeile": 50,
+   "zeile": 61,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -207095,39 +207150,39 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:urlaubkuerzung": {
-     "ecrit": "src/modules/lohn/urlaubKuerzungRepository.js:54"
+     "ecrit": "src/modules/lohn/urlaubKuerzungRepository.js:65"
     },
     "lokal:v2:boot_auto_neu_laden": {
      "ecrit": "src/data/backendFlag.js:403",
      "par": [
-      "src/modules/lohn/urlaubKuerzung.js#urlaubKuerzungEntscheidungAn@src/modules/lohn/urlaubKuerzungRepository.js:18",
+      "src/modules/lohn/urlaubKuerzung.js#urlaubKuerzungEntscheidungAn@src/modules/lohn/urlaubKuerzungRepository.js:20",
       "src/data/backendFlag.js#schalterAn@src/modules/lohn/urlaubKuerzung.js:32",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#bootSchalterMerken@src/data/backendFlag.js:71"
@@ -207136,7 +207191,7 @@
     "lokal:v2:schalter_gemerkt": {
      "ecrit": "src/data/backendFlag.js:393",
      "par": [
-      "src/modules/lohn/urlaubKuerzung.js#urlaubKuerzungEntscheidungAn@src/modules/lohn/urlaubKuerzungRepository.js:18",
+      "src/modules/lohn/urlaubKuerzung.js#urlaubKuerzungEntscheidungAn@src/modules/lohn/urlaubKuerzungRepository.js:20",
       "src/data/backendFlag.js#schalterAn@src/modules/lohn/urlaubKuerzung.js:32",
       "src/data/backendFlag.js#ladeKonfig@src/data/backendFlag.js:170",
       "src/data/backendFlag.js#schalterMerken@src/data/backendFlag.js:71"
@@ -207145,7 +207200,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1290"
      ]
@@ -207153,7 +207208,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207162,7 +207217,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207171,7 +207226,7 @@
     "tabelle:app_state_datei_kopf": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207180,7 +207235,7 @@
     "tabelle:app_state_datei_segment": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207189,7 +207244,7 @@
     "tabelle:app_state_datei_segmente": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207198,7 +207253,7 @@
     "tabelle:app_state_datei_waise": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207207,7 +207262,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207216,7 +207271,7 @@
     "tabelle:app_state_ma_zellen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207225,7 +207280,7 @@
     "tabelle:app_state_ma_zellen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207234,7 +207289,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207243,7 +207298,7 @@
     "tabelle:audit_kette": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207252,7 +207307,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207261,7 +207316,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207270,7 +207325,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207279,7 +207334,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207288,7 +207343,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207297,7 +207352,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207306,7 +207361,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207315,7 +207370,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207324,7 +207379,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207333,7 +207388,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207342,7 +207397,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207351,7 +207406,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207360,7 +207415,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207369,7 +207424,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207378,7 +207433,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207387,7 +207442,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207396,7 +207451,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -207405,7 +207460,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:56",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/urlaubKuerzungRepository.js:67",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -248298,6 +248353,7 @@
    "unterkunftZuordnungRepository.anlegen",
    "unterkunftZuordnungRepository.beenden",
    "unterkunftZuordnungRepository.wiederOeffnen",
+   "urlaubKuerzungRepository.entscheiden",
    "verlaufRepository.richtigstellen",
    "verwaltung.dokumentRegelSetzen",
    "verwaltungRepository.dokumentAblaufMelden",
@@ -256111,8 +256167,9 @@
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_datei_segment, app_state_datei_segmente, app_state_datei_waise, app_state_ma_dateiautor, app_state_ma_zellen, app_state_ma_zellen_stand, app_state_signal, audit_kette, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-22T02:49:07.543Z",
+ "erzeugtAm": "2026-11-22T05:32:07.504Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,20 +24,20 @@
   ]
  },
  "summe": {
-  "liens": 5992,
+  "liens": 5995,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8088,
   "gestesPorteurs": 6036,
-  "liensOuverts": 5992,
-  "liensFermes": 969,
+  "liensOuverts": 5995,
+  "liensFermes": 970,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 613,
   "chaines": 17,
   "portesCiteesInconnues": 55,
   "lectures": 14146,
-  "ancresIntrouvables": 213
+  "ancresIntrouvables": 212
  },
  "parJour": {
   "2026-11-26": {
@@ -3963,6 +3963,9 @@
      "akteur": "gf",
      "deckt": [
       "lien:urlaubKuerzungRepository.entscheiden>kv:state:eventlog",
+      "lien:urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.rueckzug",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.warteschlange",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:boot_auto_neu_laden",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:schalter_gemerkt",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:verlauf:offen",
@@ -5454,6 +5457,9 @@
      "akteur": "lohn",
      "deckt": [
       "lien:urlaubKuerzungRepository.entscheiden>kv:state:eventlog",
+      "lien:urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.rueckzug",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.warteschlange",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:boot_auto_neu_laden",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:schalter_gemerkt",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:verlauf:offen",
@@ -5846,6 +5852,9 @@
      "akteur": "lohn",
      "deckt": [
       "lien:urlaubKuerzungRepository.entscheiden>kv:state:eventlog",
+      "lien:urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.rueckzug",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.warteschlange",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:boot_auto_neu_laden",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:schalter_gemerkt",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:verlauf:offen",
@@ -9457,6 +9466,9 @@
      "akteur": "qm",
      "deckt": [
       "lien:urlaubKuerzungRepository.entscheiden>kv:state:eventlog",
+      "lien:urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.rueckzug",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.warteschlange",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:boot_auto_neu_laden",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:schalter_gemerkt",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:verlauf:offen",
@@ -18401,6 +18413,9 @@
     "unterkunftRepository.zahlungErfassen>tabelle:rechte_katalog",
     "unterkunftRepository.zahlungErfassen>tabelle:role_permissions",
     "urlaubKuerzungRepository.entscheiden>kv:state:eventlog",
+    "urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
+    "urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.rueckzug",
+    "urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.warteschlange",
     "urlaubKuerzungRepository.entscheiden>lokal:v2:boot_auto_neu_laden",
     "urlaubKuerzungRepository.entscheiden>lokal:v2:schalter_gemerkt",
     "urlaubKuerzungRepository.entscheiden>lokal:verlauf:offen",
@@ -75966,6 +75981,7 @@
       "lien:unterkunftZuordnungRepository.anlegen>kv:state:notifv2",
       "lien:unterkunftZuordnungRepository.beenden>kv:state:notifv2",
       "lien:unterkunftZuordnungRepository.wiederOeffnen>kv:state:notifv2",
+      "lien:urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
       "lien:verlaufRepository.richtigstellen>kv:state:notifv2",
       "lien:verwaltung.dokumentRegelSetzen>kv:state:notifv2",
       "lien:verwaltungRepository.dokumentAblaufMelden>kv:state:notifv2",
@@ -76294,6 +76310,7 @@
       "lien:unterkunftZuordnungRepository.anlegen>kv:state:notifv2",
       "lien:unterkunftZuordnungRepository.beenden>kv:state:notifv2",
       "lien:unterkunftZuordnungRepository.wiederOeffnen>kv:state:notifv2",
+      "lien:urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
       "lien:verlaufRepository.richtigstellen>kv:state:notifv2",
       "lien:verwaltung.dokumentRegelSetzen>kv:state:notifv2",
       "lien:verwaltungRepository.dokumentAblaufMelden>kv:state:notifv2",
@@ -80079,6 +80096,7 @@
     "unterkunftZuordnungRepository.beenden>kv:state:unterkunft_zuordnungen",
     "unterkunftZuordnungRepository.wiederOeffnen>kv:state:notifv2",
     "unterkunftZuordnungRepository.wiederOeffnen>kv:state:unterkunft_zuordnungen",
+    "urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
     "verlaufRepository.richtigstellen>kv:state:notifv2",
     "verwaltung.dokumentRegelSetzen>kv:state:notifv2",
     "verwaltungRepository.dokumentAblaufMelden>kv:state:notifv2",
@@ -83714,6 +83732,9 @@
      "akteur": "lohn",
      "deckt": [
       "lien:urlaubKuerzungRepository.entscheiden>kv:state:eventlog",
+      "lien:urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.rueckzug",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.warteschlange",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:boot_auto_neu_laden",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:schalter_gemerkt",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:verlauf:offen",
@@ -84479,6 +84500,9 @@
      "akteur": "lohn",
      "deckt": [
       "lien:urlaubKuerzungRepository.entscheiden>kv:state:eventlog",
+      "lien:urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.rueckzug",
+      "lien:urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.warteschlange",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:boot_auto_neu_laden",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:v2:schalter_gemerkt",
       "lien:urlaubKuerzungRepository.entscheiden>lokal:verlauf:offen",
@@ -91652,6 +91676,9 @@
     "unterkunftZuordnungRepository.wiederOeffnen>tabelle:rechte_katalog",
     "unterkunftZuordnungRepository.wiederOeffnen>tabelle:role_permissions",
     "urlaubKuerzungRepository.entscheiden>kv:state:eventlog",
+    "urlaubKuerzungRepository.entscheiden>kv:state:notifv2",
+    "urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.rueckzug",
+    "urlaubKuerzungRepository.entscheiden>lokal:josan.glocke.warteschlange",
     "urlaubKuerzungRepository.entscheiden>lokal:v2:boot_auto_neu_laden",
     "urlaubKuerzungRepository.entscheiden>lokal:v2:schalter_gemerkt",
     "urlaubKuerzungRepository.entscheiden>lokal:verlauf:offen",
@@ -148706,14 +148733,6 @@
    "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypSpeichern#kontrolle",
    "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypSpeichern#kontrolle",
    "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypSpeichern#kontrolle"
-  ],
-  "durchfuehrung.krank-df-zuruecknehmen": [
-   "2026-11-27|einsatzleiter|ohne-r2|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
-   "2026-11-29|einsatzleiter|ohne-grund|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
-   "2026-11-29|einsatzleiter|passage|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
-   "2026-11-29|gf|veraltet|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
-   "2026-11-29|gf|veraltet|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle"
   ],
   "einsatzleiter-lohn-suivi-lecture": [
    "2026-11-26|lohn|funktion|lohn-buero-bearbeiten#v3",
