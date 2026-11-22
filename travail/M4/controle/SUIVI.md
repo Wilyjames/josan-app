@@ -4823,3 +4823,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - statut-perime = 0 (prod 1b24).
   - GO CTRL sous condition : controle-prod M8 de v8j VERT d'abord ; UN geste (un update read_from) ; aucune pose en cours ; +5 = carte relue identique à la carte cible clé par clé, cmp-paie après identique, erreurs 1 h = 0.
   - Note : ma:sakra_maid_1121 et maheute:homonym_maid_1121 sont lues depuis v8i (3208), pas depuis v8j.
+- 08:11Z · Relève. (1) statut-perime = 0 (prod 1b24) ; FILE n°978-981 écrits. (2) v8j CLOSE (déjà) ; controle-prod M8 VERT (25ar) ; M3 OUI carte sakra ×3 (k88v, 9krp) → sakra ×3 : 3 sur 3, au geste M6 sur ma carte cible 1053.
+- 08:11Z · **Décision CTRL n°498 kraftstoff:chat_zuruecknehmen_knopf_1121 (hors paie, M3 sans objection mb3u) : PAS D'ALLUMAGE AUJOURD'HUI.**
+  - Raison : sa propre fiche dit « Kein Server-Auslöser : die Autorprüfung steht nur im Client-Tor … vor dem Einschalten in Produktion zu entscheiden ». Autre limite : le MA voit « zurückgenommen » sans avoir le bouton.
+  - Allumage possible après une preuve R9 au staging avec effet : le manager retire son message, le MA le voit retiré, et une écriture directe sur le message d'un autre est mesurée REFUSÉE par le serveur. Si le serveur ne refuse pas : un lot neuf (déclencheur serveur) d'abord.
+  - La porte kraftstoff:chat_zuruecknehmen = an reste telle quelle : aucun accès n'est retiré.
+- 08:11Z · Noté : M3 co75 OUI n°81 (greffe validée ; aktuelleVersion et grundId gardés ; constat n°980) ; M3 mb3u n°471 NON paie ; M3 y4qq n°167 règle KW44 ; M3 oyeb hotfix Kontingent n°981 (après sakra ×3).
