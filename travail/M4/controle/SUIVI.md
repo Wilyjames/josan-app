@@ -4752,3 +4752,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Rejeux exigés sur 1b24 :** la T5 entière (M6), plus mes bancs. Les autres tranches restent valables, puisque seule une ligne de donnée lue par ces modules a changé.
   - ckl-wer-kontrast-1280 : **INSTABLE**, pas une régression (3/3 vert seul sur e091 ; sur 3208, 1 rouge à froid puis 2 verts, même message ; la fenêtre ne s'ouvre pas, donc le contraste n'est jamais mesuré). Clos.
   - liens 11/11 sur e091.
+- 06:08Z · Référence de build v8j 1b24 : index-_979IhsV.js b5bbbeb4899c (= le témoin de M6), 139 assets. **Cmp staging 93ff3100 : 140 sur 140 IDENTIQUES.** Mes bancs echtzeit, papierkorb et drossel sur 1b24 tournent encore.
