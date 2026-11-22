@@ -333,3 +333,4 @@ banc ckl-wer-kontrast-1280 STABILISÉ m8/nuit-ckl-banc-stabil-1122 @ed7cf3c98a (
 n°452 RENDU m8/nuit-homonym-v8k-1122 @ec87168167 (v8k) : 8 fonctions (7 redéfinies + 1 neuve), 0 conflit avec 3208, inverse testée PGlite A=C ; 3705/3705 fichiers	m8/nuit-homonym-v8k-1122
 ORDRE PROPRIÉTAIRE 07:01Z : tout ce que M8 a livré en prod IMMÉDIATEMENT (v8j, n°452, 34 clés) → exigé à M6	m6/pile-v8j-1122
 PROPRIÉTAIRE « Oui allume » 07:03Z : sakra_maid + homonym_rest_maid + maheute:homonym_maid ENSEMBLE après v8j (n°457) +5 et recomptage orphelines	m8/nuit-sakra-heute-1122
+BLOQUE M6 07:09Z (ordre propriétaire : statut à jour avant de continuer) : FILE.md en retard sur GO v8j 005k et n°167 5p7w	m6/pile-v8j-1122
