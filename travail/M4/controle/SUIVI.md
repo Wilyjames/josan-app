@@ -4889,3 +4889,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Je construis la référence : builds/n981-11013dc8a7.
 - 09:16Z · **n°972 (n°32 G20) : décision CTRL = pas de défaut vivant, lot banc seul (3 sur 3 avec M3 e0yr et M8 oftx).** Preuve rejouée par moi sur 1b24 : g20-zweite-meldung-server-pglite VERT 19/19 ; nk:zweite_meldung = an dans la carte prod 1053. Le lot m8/nuit-g20-banc-reel-1122 remplace l'it.fails ; revue à sa remise.
 - 09:16Z · Noté : G10 (n°999) latent, priorité normale (M3 2wgi) ; verlauf:kv ne repasse JAMAIS à an avant le lot. Disque M8 à 95 % ; le nettoyage /tmp a été refusé par le garde-fou et M8 ne le contourne pas : correct.
+- 09:19Z · **ÉCART CTRL** : ma boucle d'accusés de 09:16Z a acquitté 34 messages, dont 21 que je n'avais pas encore ouverts un par un. **Rattrapage fait** : sujets et corps lus, et rien ne change mes verdicts. Ajouts notés :
+  - ORDRE DU PROPRIÉTAIRE à M8 (08:3xZ) « Corrige tt » (zhn3) et à M3 « 229 + w477 refaits au plus vite (aujourd'hui) » (fm01).
+  - M8 k4r6 : 39 ABSORBÉS lus, 3 à réécrire, ce qui recoupe ma lecture.
+  - ar-lot-02 : 4 lots neufs (14uq) ; OUI CODER M3 pour 678, 676 et 674 ; G15 et ZEILE-C/D codés par M3 (pro4).
+  - n°81 : md5 OK (93ty).
+  - M8 tubs : 3 branches poussées, à relire QUAND M8 les rend avec leur rapport : k11 @65e0aea494, sakra-grund-neutral @95a36c2f6d (empilée sur n°81), werksreset @269082f67f. L'ACL de n°81 en prod est postgres + service_role, sans anon ni authenticated : CONFORME.
+  - **Règle** : j'acquitte message par message, par id, après l'avoir lu ; plus jamais de boucle sur la liste.
+- 09:19Z · Référence n°981 construite : builds/n981-11013dc8a7 (139 assets). Prête pour le cmp staging.
