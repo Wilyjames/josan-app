@@ -4746,3 +4746,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 05:49Z · Relève : M8 js9x lu (n°452 en local, bancs en cours). La pile v8j est toujours à e091 ; la carte echtzeit, les rejeux ckl-wer, la T6 et les rejeux T3/T5/T7 sont attendus.
 - 06:01Z · **T7 sur e091 : VERTE** (1147 passés, 2 sautés, 0 rouge ; kontrollen ① vert). Restent la T3 sur e091, la T6, la carte echtzeit et les rejeux de ckl-wer-kontrast.
 - 06:04Z · **T3 rejouée sur e091 : sans rouge réel** (seul garde-p015, le lanceur, couvert par la passe piège ; leser-anker-poser ⑬ vert ; 1147 passés, 2 sautés). Conditions (b) et T7 tenues. Restent la T6, la carte echtzeit (P04) et ckl-wer-kontrast.
+- 06:08Z · **2e avance rapide v8j @1b24a72e31, vérifiée par moi** : parent e091, 1 commit, 0 trailer, 1 seul fichier, src/lib/echtzeitKarte.js, 1 ligne (chat:teamchat_id_drossel ajoute le lecteur « papierkorb » ; généré par scripts/echtzeit-karte.mjs, cause n°450 P101). **Ce fichier est dans le build** : echtzeitAbgleich (statique) et schrumpfRefus (dynamique). Effet en prod : un changement de la clé drossel relance aussi la requête papierkorb, ce qui est une invalidation de cache en plus, sans écriture.
+  - Je refais ma référence de build (builds/v8j-1b24) et le cmp du staging 93ff3100.
+  - Mes bancs : tous ceux qui touchent echtzeitKarte, echtzeitAbgleich, schrumpfRefus, papierkorb, la clé drossel et w2-datenschicht, plus gate-sweep et heritage.
+  - **Rejeux exigés sur 1b24 :** la T5 entière (M6), plus mes bancs. Les autres tranches restent valables, puisque seule une ligne de donnée lue par ces modules a changé.
+  - ckl-wer-kontrast-1280 : **INSTABLE**, pas une régression (3/3 vert seul sur e091 ; sur 3208, 1 rouge à froid puis 2 verts, même message ; la fenêtre ne s'ouvre pas, donc le contraste n'est jamais mesuré). Clos.
+  - liens 11/11 sur e091.
