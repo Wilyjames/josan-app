@@ -30,7 +30,7 @@ prevu() { [ -f "$PLAN" ] || return 1; while IFS=$'\t' read -r lab ref; do case "
   c="$(git rev-parse -q --verify "origin/$ref^{commit}" 2>/dev/null || git rev-parse -q --verify "$ref^{commit}" 2>/dev/null)" || continue
   git merge-base --is-ancestor "$1" "$c" 2>/dev/null && { echo "$lab"; return 0; }; done < "$PLAN"; return 1; }
 ok=0; man=0; exc=0; tot=0; oub=0; MANQUE=""; EXCEP=""; OUBLI=""
-LIMITE=$(( $(date +%s) - 48*3600 ))
+LIMITE=$(( $(date +%s) - ${FENETRE_H:-48}*3600 ))   # FENETRE_H (heures), 48 par défaut
 for r in $(git for-each-ref --format='%(committerdate:unix) %(refname:short)' 'refs/remotes/origin/m8' 'refs/remotes/origin/m6' 'refs/remotes/origin/m3' | awk -v t=$LIMITE '$1>t{print $2}' | grep -v '^origin/m6/pile-' | sort); do
   b="${r#origin/}"; h="$(git rev-parse "$r")"; tot=$((tot+1))
   if git merge-base --is-ancestor "$h" "$PROD" 2>/dev/null; then ok=$((ok+1)); continue; fi
