@@ -101,3 +101,39 @@ describe("le câblage (App.jsx) : les trois gestes en lot demandent AVANT d'écr
     expect(APP.split("\n")).toHaveLength(22521);   // 22520 lignes : on remplace, on n'insère pas
   });
 });
+
+// ------------------------------------------------------------
+//  22.11 (5) · L'ÉCRAN NE S'ÉCARTE PLUS DU SERVEUR.
+//  Constat : refusée par la porte d'écriture, la semaine restait MODIFIÉE à l'écran. Chaque geste
+//  suivant renvoyait la semaine entière, toujours refusée : plus rien ne s'enregistrait, et tout
+//  disparaissait au rechargement (« des Schichten ont disparu de la planification »).
+//  `kontingentWocheSperre` juge la semaine d'AVANT contre celle d'APRÈS dans `updateWeek` (toute
+//  écriture de l'écran du plan) et dans « Woche kopieren » : refusé = l'écran ne change pas.
+// ------------------------------------------------------------
+import { kontingentWocheSperre } from "../kontingentDurchgehend.js";
+
+describe("22.11 (5) · l'écran ne change pas quand la porte refuserait", () => {
+  it("même motif que la porte ; rien quand rien ne monte ; rien dans un compte Mitarbeiter ; rien clé éteinte", async () => {
+    const { w, andere, lot } = welt(); const neu = { ...w, blocks: [lot()] };
+    lage(AN, [...andere, w]);
+    const r = kontingentWocheSperre({ alt: w, neu, sd: SD });
+    expect(r).toBe(await kontingentSchreibTor({ tag: w.tag, alt: w, neu, sd: SD, lesen: async () => [] }));
+    expect(r).toContain("Einplanung gesperrt");
+    expect(kontingentWocheSperre({ alt: neu, neu, sd: SD })).toBe("");                 // déjà au-delà, rien ne monte : jamais bloqué
+    expect(kontingentWocheSperre({ alt: neu, neu: w, sd: SD })).toBe("");              // un retrait
+    lage(AN, [...andere, w], false);
+    expect(kontingentWocheSperre({ alt: w, neu, sd: SD })).toBe("");
+    lage(BASIS, [...andere, w]);
+    expect(kontingentWocheSperre({ alt: w, neu, sd: SD })).toBe("");
+  });
+  it("Woche kopieren (aucune semaine d'avant) : la copie qui dépasse le mois est refusée avant d'apparaître", () => {
+    const { w, andere } = welt(); lage(AN, [...andere, w]);                              // mois : 16 + 16 + 8 = 40 h
+    const kopie = { tag: "KW48", monday: new Date(2026, 10, 23).toISOString(), blocks: [voll([1])] };   // + 16 h = 56 h
+    expect(kontingentWocheSperre({ alt: null, neu: kopie, sd: SD })).toContain("Monat 11.2026: 56,0 h / 40,0 h Vertrag");
+  });
+  it("le câblage : updateWeek et copyWeek demandent avant de changer l'écran", () => {
+    const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    expect(APP).toContain("const ks=kontingentWocheSperre({alt:weeks[ix],neu:w,sd:d.stammdaten,tt});if(ks){toast(ks,\"err\");return d;}");
+    expect(APP).toContain("const ks=kontingentWocheSperre({alt:null,neu:w,sd:d.stammdaten,tt});if(ks){toast(ks,\"err\");return d;}");
+  });
+});

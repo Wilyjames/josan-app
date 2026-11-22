@@ -248,3 +248,20 @@ export function kontingentLotSperre({ week = null, bi = 0, block = null, sd = nu
     return rest.length ? `${rest.map((o) => `${o.name}: ${o.text}`).join("; ")} — ${tt(KONTINGENT_FREIGABE_WO)}` : "";
   } catch { return ""; }
 }
+
+// 22.11 (5) · L'ÉCRAN NE S'ÉCARTE PLUS DU SERVEUR. Refusée par la porte, la semaine restait modifiée à l'écran ;
+// chaque geste suivant renvoyait la semaine entière, toujours refusée : plus rien ne s'enregistrait et tout
+// disparaissait au rechargement. `kontingentWocheSperre` juge `alt → neu` (deux semaines) AVANT que l'écran change :
+// même motif que la porte, ou "". Appelée par `updateWeek` et « Woche kopieren » (App.jsx). Compte Mitarbeiter,
+// clé éteinte, blocage éteint, rien qui monte : "". Même clé (planung:vertrag_kontingent_monat_1122).
+export function kontingentWocheSperre({ alt = null, neu = null, sd = null, schalter = null, tt = (x) => x } = {}) {
+  try {
+    if (!dispoAktuell || !kontingentMonatAn(schalter) || !durchgehendSperreAn(schalter)) return "";
+    const stamm = sd || sdAktuell;
+    if (!stamm || !neu || !Array.isArray(neu.blocks)) return "";
+    const woche = clean(neu.tag) || montagVon(neu) || "";
+    const rest = kontingentUeberschreitungen({ alt: alt && Array.isArray(alt.blocks) ? alt : null, neu, sd: stamm, toleranz: kontingentToleranz(schalter), tt })
+      .filter((o) => !kontingentFreigabe(o.maRef, woche));
+    return rest.length ? `${rest.map((o) => `${o.name}: ${o.text}`).join("; ")} — ${tt(KONTINGENT_FREIGABE_WO)}` : "";
+  } catch { return ""; }
+}
