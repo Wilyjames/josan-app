@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 09:35 (Berlin). 986 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 09:36 (Berlin). 986 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -16,9 +16,9 @@ Mis à jour : 22/11 09:35 (Berlin). 986 lots. Page : https://claude.ai/artifact/
 | À poser seul | 10 |
 | Train des bancs | 1 |
 | Condition avant geste | 19 |
-| Constat à mesurer | 14 |
+| Constat à mesurer | 13 |
 | Votre décision | 2 |
-| Fermé · info | 98 |
+| Fermé · info | 99 |
 
 ## En prod (393)
 
@@ -952,7 +952,7 @@ Mis à jour : 22/11 09:35 (Berlin). 986 lots. Page : https://claude.ai/artifact/
 | 498 | [clé n°459] kraftstoff:chat_zuruecknehmen_knopf_1121 — Accord du propriétaire (G4), mais la fiche laisse ouvert « Kein Server-Auslöser … vor dem Einschalten in Produktion zu entscheiden » et le R | (prod read_from) | (lot bus n498) DÉCISION CTRL 4okc 08:11Z (M3 sans objection) : PAS D'ALLUMAGE AUJOURD'HUI, reste éteinte. Pour allumer : R9 staging avec effet (le manager retire son message < 30 min ; les deux côtés voient « zurückgenommen » ; écriture directe sur le message d'un autre mesurée REFUSÉE par le serveur) ; sinon lot neuf d'abord (déclencheur serveur, migration, banc). La porte kraftstoff:chat_zuruecknehmen = an reste |
 | 515 | [clé n°459] storage:mem_version_geparkt_1121 — Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascule | (prod read_from) | ÉTEINTE en prod — À TRANCHER (M6/CTRL) : Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascules de stockage jamais posées sur « tout allumer » |
 
-## Constat à mesurer (14)
+## Constat à mesurer (13)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -965,7 +965,6 @@ Mis à jour : 22/11 09:35 (Berlin). 986 lots. Page : https://claude.ai/artifact/
 | 974 | [constat CTRL] n°81 : la fuite Sakra doit aussi être mesurée sur state:durchfuehrung (même projecteur wkarte_team) | m8/nuit-sakra-conf2-filtre-1122 | À MESURER J1 par M8 (avec le lot n°81) ; si exposition : dans le même correctif |
 | 975 | [constat CTRL] 12 cases du plan sans maId | — | À VÉRIFIER J1 AVANT sakra ×3 (recomptage des orphelines, lecture seule) : une case orpheline dans les semaines courantes ou futures = STOP + propriétaire |
 | 976 | [constat CTRL] n°443 : banc komm-lesen-seite-pglite ③ instable (horloge réelle faelligkeit.rest_minuten non neutralisée) | à ouvrir par M8 | À CORRIGER J2 par M8 (horloge figée dans le banc) ; le code est en prod (v8i) |
-| 979 | [constat M8 pv4j 07:58Z] 67 des 432 lots de l'audit déjà EN PROD (merge-base + cherry 07:43Z) ; 17 m6/lohn-*-1117 ABSORBÉS ; VÉRIFIÉ M6 08:31Z par git : 67/67 (54 cherry 0, 13 fusions dont tous les parents sont couverts) ; M8 0uf0 : contenu propre des 13 fusions présent en prod (21/21) | liste M8 à venir | (lot bus n979) 67 lots EN PROD (git), liste M8 AUDIT-432-EN-PROD-3208.tsv (976s 08:24Z ; 28 paie, 31 hors paie, 8 intermédiaires) ; ACCEPTÉS M3, DÉFINITIF (nip7 08:32Z) (lsl0 08:26Z, 5/5 au hasard ; attention aux têtes de fusion : parents ancêtres requis). À FAIRE M6 après le hotfix Kontingent : passer ces 67 en « EN PROD (git) » (26 à réécrire, 20 absorbés, 8 périmés, 8 remplacés, 5 lignes plus anciennes) et refaire la somme de 432 ; 17 m6/lohn-*-1117 ABSORBÉS |
 | 980 | [constat M3 jerf 08:05Z] n°81 : sous la clé, le Sakra voit encore le motif « Krank gemeldet » d'un collègue (grundId gardé dans n°81, aucun écran ne change) | — | À JUGER plus tard (motif neutre « abwesend » ?), lot séparé sous clé AUS ; au bilan |
 | 982 | [constat E2 M8 wor8 08:19Z] m1/ba-18-t03-v2-1113 (f70bdbf473), hors paie : la sortie d'usine (werksReset) ne vide pas state:unterkunft_probleme (clé absente de KOMPLETT_LEEREN, src/modules/demo/global.js, depuis le revert du train 37 7d49d3b0ba) ; banc r7xm rouge | à écrire par M8 | LOT NEUF (avis M3 : une ligne + banc, derrière une clé AUS) — décision CTRL + M6 |
 | 984 | [J1 audit, M8 xfkh + M3 zzqe/otkm 08:31Z] absorbés hors paie : 59 (et non 53, M3 otkm) ; lignes absentes 554 au bus (travail/M3/NUIT-1121/LIGNES-ABSENTES-59-HORS-PAIE.md) ; M8 : 36 confirmés, 3 « à réécrire si défaut » (n°650 k11 schichtglocke à mesurer ; n°834, 839 Unterkunft probablement sans défaut) ; 47 intermédiaires : 24 confirmés, exceptions M3 paie (asm/hf-1126 ×3 = P54b, AD-4, pile-v8f ×2 = n°202), 4+ à vérifier par M8 (dont m6/lohn-a1-alteditor-1117 et m2/zero-verwaltung-av-1111 pour M3) | travail/M8/NUIT-1121/audit-e2/J1-*.{md,tsv} | VERDICTS CTRL attendus (hors paie) avant 10:30 ; STRATEGIE §4 53 → 59 à corriger avant le prochain geste d'audit |
@@ -978,7 +977,7 @@ Mis à jour : 22/11 09:35 (Berlin). 986 lots. Page : https://claude.ai/artifact/
 | 527 | [décision] rappels AU (clé abwesenheit:waechter_nicht_beim_lesen_1121) : sous AN, les rappels 3/7/14 jours partent seulement quand un profil qui écrit (Verwaltung, Lohn) ouvre Abwesenheiten | — | Pour le PROPRIÉTAIRE : phrase à son bilan « les rappels AU partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten » ; M6 compte à +24 h les rappels manquants (M3 w3bd, CTRL qn2x) |
 | 528 | [décision] toast (a) de renommage : le message après un renommage ne prévient personne | — | Pour le PROPRIÉTAIRE : à trancher (garder tel quel, ou prévenir Dispo/Lohn) |
 
-## Fermé · info (98)
+## Fermé · info (99)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -1079,4 +1078,5 @@ Mis à jour : 22/11 09:35 (Berlin). 986 lots. Page : https://claude.ai/artifact/
 | 973 | [ORDRE DU PROPRIÉTAIRE 07:37Z, à M6] « Quel est le plan de travail précis? Tu vas suivre ce plan de travail. M3 a deja tt trancher pk n a tu pas changer de chiffres? artefact bien programmé, bien formaté… sur le téléphone. Ce qui est retiré doit être réintégré. Rien ne doit se perdre. Ce qui est suspendu doit être réintégré. Tant que tu ne m'as pas sorti une bonne stratégie, tu restes bloqué. Et dans ton plan, quelle est la place que tu accordes au hotfix? » | — | (lot bus strategie) VALIDÉE par CTRL (07:49Z), M3 (paie, 07:49Z, d5xg) et F3/M8 (07:52Z, pv4j) = 3 sur 3, sur ordre du propriétaire n°977 ; corrections CTRL ×7, M3 ×5+2, M8 ×4 appliquées → M6 DÉBLOQUÉ, plan suivi pas à pas |
 | 977 | [ORDRE PROPRIÉTAIRE, relayé par CTRL 07:50Z] « C'est vous qui devez valider. Toi, M3 et F3. C'est à vous que revient la décision. Je ne suis plus là. Faites comme si je ne suis pas là. » | — | APPLIQUÉ : les validations reviennent à CTRL, M3 et F3/M8 ; 2 sur 3 sans objection paie de M3 = débloqué. CTRL VALIDÉE, M3 paie SIGNÉE (hs98) → DÉBLOQUÉ. Ordre : v8j, sakra ×3, au_fehlt, n°81, n°452 |
 | 978 | [EXCEPTION M3 tqa1 07:58Z] E2 lot 01 m4/hotfix-1115-archiv-weg-sql : seul rouge de comportement (plan_woche_archivieren gardée par la branche, retirée en prod 20261115100000 sur ordre du propriétaire → 42883) | m4/hotfix-1115-archiv-weg-sql | EXCEPTION M3 : « fonction retirée exprès en prod, rien à reprendre » — CLOS, aucun geste |
+| 979 | [constat M8 pv4j 07:58Z] 67 des 432 lots de l'audit déjà EN PROD (merge-base + cherry 07:43Z) ; 17 m6/lohn-*-1117 ABSORBÉS ; VÉRIFIÉ M6 08:31Z par git : 67/67 (54 cherry 0, 13 fusions dont tous les parents sont couverts) ; M8 0uf0 : contenu propre des 13 fusions présent en prod (21/21) | liste M8 à venir | (lot bus n979) FAIT 08:36Z : les 67 lots passent EN PROD (git) dans FILE (liste M8 976s ; vérifiée M6 : 54 cherry 0 + 13 fusions aux parents couverts ; acceptée M3 lsl0, définitive nip7). NOUVELLE SOMME : 432 = 67 EN PROD + 39 remplacés + 96 absorbés + 229 à réécrire ou périmés + 1 (STRATEGIE §4) |
 | 983 | [constat E2 M8 wor8 08:19Z] m5/t41-fakten-uk-1114 (5c26ef7e87) P36 N1 cloche « Urlaubsanspruch » : rouge sur 3208, ajoutée par n°450 (v8j 1b24, urlaubKuerzungRepository.js) | — | (lot bus n983) CLOS M3 (pmlv 08:26Z) : P36 N1 m5/t41-fakten-uk-1114 DÉJÀ RECALÉ par n°450 (b5-glocke-ma sur 1b24 : AUS 7/7, AN 6/6, aucun montant). 3 inexécutables : m4/t42-c11-c12-b10-1114 et m4/t42-nav37-korrektur-1115 EN PROD (git) ; m5/t41-ba04-1114 ABSORBÉ (ancre K7 présente) |
