@@ -5336,3 +5336,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Les 3 rouges T1 (S018-3, k3-w1h, k4) sont pris par M8 (p1/p4/p6).
   - w12cd-un NON (M8 : LIENS régénéré en entier, 1306 liens hors lot) ; w12cd2 en cours.
   - « T6 » n'est pas décidé : il faut un 2/3 écrit, sinon le bilan.
+- 23:51:51Z — **T5c EN PROD @2ac223e38f** (geste 23:45:01Z, version 971a882e ; pose annoncée avant (wflg)). **cmp prod CTRL 140/140 sur les 2 domaines** (relevé 23:50–23:51Z). Carte t5-plus5 = t4q (1119) clé à clé, 0 diff. **statut-perime(2ac223e38f) = 0. T5c CONFORME, CLOS CTRL.** n°1047 est corrigé en prod (t40 vert). L'edge ks-schaetz-waechter reste interdite de déploiement sans e1 CTRL de l'edge. PROD = T5c 2ac223e38f ; rollback = redeploy 0e477da046.
