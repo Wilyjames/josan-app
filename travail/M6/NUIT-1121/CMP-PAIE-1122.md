@@ -50,3 +50,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - T3b prod 21:28Z @8f8b6fd7d6 : cmp prod 1b24 HEAD IDENTIQUE ; 9a4f→8f8b IDENTIQUE ; +5 vert (M6)
 - T4 staging 21:58Z 8f8b→6e7869fc94 : IDENTIQUE (M6) — pile bloquée n°1048, à refaire
 - T4p staging 22:23Z 8f8b→d7ac7471a9 : IDENTIQUE (M6)
+- T4q staging 22:32Z 8f8b→0e477da046 : IDENTIQUE (M6)
