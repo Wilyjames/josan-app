@@ -65,3 +65,5 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:50	CTRL	shri : STRATEGIE CONFORME (7 corrections vérifiées)	consigné	973
 08:50	M3	hs98 : partie paie SIGNÉE (2 lignes : n°972 Ergänzung ; A22+CONF2-2 jamais ensemble sans banc et sans OUI M3)	appliquées	973
 08:50	CTRL	ordre du propriétaire relayé : CTRL, M3, F3 valident à sa place	n°977 ; débloqué (CTRL + M3) ; v8j maintenant	977
+08:52	CTRL	g40y : ordre propriétaire (CTRL, M3, F3 valident)	n°977	977
+08:52	M3	d5xg : STRATÉGIE VALIDÉE paie, sans objection → 2 sur 3, débloqué	v8j posée 07:52Z	450,454,457
