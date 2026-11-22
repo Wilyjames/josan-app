@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 17:41 (Berlin). 1022 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 17:48 (Berlin). 1022 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -9,15 +9,15 @@ Mis à jour : 22/11 17:41 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 | Absorbé, provisoire (preuve J1) | 208 |
 | Couvert par une autre version | 36 |
 | Prochaine pose (v8j) | 6 |
-| Prochain train (v8k) | 20 |
-| Lot neuf à faire | 35 |
+| Prochain train (v8k) | 21 |
+| Lot neuf à faire | 34 |
 | À réécrire si défaut (E2 en attente) | 77 |
 | Retiré ou suspendu : réintégré | 6 |
 | À poser seul | 10 |
 | Train des bancs | 1 |
-| Condition avant geste | 35 |
+| Condition avant geste | 34 |
 | Constat à mesurer | 14 |
-| Votre décision | 5 |
+| Votre décision | 6 |
 | Fermé · info | 111 |
 
 ## En prod (407)
@@ -753,7 +753,7 @@ Mis à jour : 22/11 17:41 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 | 460 | [info] branche du n°457 | m8/nuit-sakra-heute-1122 @62006825d6 | voir n°457 ; dans l'audit 432 (M3 yml2) parce que pas encore en prod : DÉCISION = POSÉ avec v8j, pas un oubli |
 | 921 | [hors prod sans décision · PAIE/TEMPS, livré le 19.11] m6/hf-oublis-41-42-2-1119 : 35 lignes absentes de la prod sur 35 | m6/hf-oublis-41-42-2-1119 @02e3d0ecbd | DÉCISION M6 22.11 : POSÉ AVEC v8j — c'est la base de n°450 (oublis-41-42), recalée par M8 en m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56, dans la pile v8j 1b24a72e31 ; pas un oubli |
 
-## Prochain train (v8k) (20)
+## Prochain train (v8k) (21)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -777,8 +777,9 @@ Mis à jour : 22/11 17:41 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 | 1013 | [LOT NEUF hors paie, RENDU M3 n4m0 09:46Z] n°766 GF › Zahlen-Cockpit : le clic sur un Mitarbeiter ouvre les Stammdaten sur la liste entière | m3/nuit-stamm-start-suche-1122 @0ecdb1c3a9 | (lot bus n1013, n766) RENDU M3 : sous stammdaten:start_suche (déjà an en prod → actif dès la pose) ; App.jsx 4 lignes remplacées ; banc 2/5 → 5/5 ; lot large 438/447 + 7 délais rejoués 33/33 ; build vert ; attend revue CTRL, train 11:00Z |
 | 1016 | [LOT NEUF hors paie, RENDU M8 jxy4 10:07Z] Rückweg : le toast de succès sortait après les remarques du Papierkorb | m8/nuit-rueckweg-toast-reihenfolge-1122 @7b4bf01745 | (lot bus n1016, petits-1122) RENDU : sans clé ; lignes remplacées ; 3→5/5 ; doute : le toast « conflits » passe aussi après le succès ; attend revue CTRL, train 11:00Z |
 | 1021 | [LOT NEUF hors paie, trouvé par R9 M6 15:50Z] Assistant Josan : après « Ja » sur un ordre de plan, il affiche « Ausgeführt … durchgeführt » et propose « Rückgängig » alors que le serveur a REFUSÉ (« Plansperre … nichts wurde gespeichert ») et que la base n'a pas changé — même chose en AUS et en AN (pas lié aux clés) ; rapport r9-1122/josan_plan_vorab_1121.md | M3.smart |  |
+| 1022 | [LOT NEUF hors paie, OUI CODER M3 c9py/brod 16:34Z, vu par M8 ftas] vider une case du Wochenplan écrit plan/schicht_entfernt (et planung/aus_schicht_entfernt) avec le nom seul, sans maId (App.jsx:9556, 9749, 9839) | M3.smart | M6 16:46:59Z : RENDU M3.smart m3/hf-schicht-entfernt-maid-1122 @7cab76695e (clé AUS plan:schicht_entfernt_maid_1122), banc 7/7 avec homonymes (6/7 rouge sur la base), 3984 tests verts, App.jsx 5 lignes remplacées ; OUI temps/paie M3 ; revue de code M8. Sans effet tant que verlauf:ganz = aus (au bilan). — avant : M6 16:36:29Z : CONFIÉ à M3.smart : clé AUS, maId ajouté aux details (le nom reste), App.jsx en remplacement seul, banc rouge avec deux homonymes, ni paie ni écriture hors journal ; revue de code M8 ; tête avant 18:15Z. |
 
-## Lot neuf à faire (35)
+## Lot neuf à faire (34)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -816,7 +817,6 @@ Mis à jour : 22/11 17:41 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 | 1002 | [LOT NEUF hors paie, E2 M3 part 2 o0iy 09:01Z] n°862/863 Wochenplan : deux écritures de la MÊME personne se percutent, « NICHT gespeichert » à tort | m3/nuit-plan-doppel-1122 (en code chez M3) | clé AUS neuve planung:schreiben_eine_in_flug_1122 ; CTRL ; train |
 | 1005 | [LOT NEUF latent, M3 nbup 09:15Z] n°682/681 ZEILE-C/D, moitié client : liesZeile.js sans blobAus ni zeileFehlt (sous « Blob aus », une ligne manquante retombe sur le blob gelé) | m3/nuit-zeile-cd-client-1122 (codé par M3, après n°1004 ; doublon M8 arrêté) | clé AUS ; latent tant que la marque n'est pas posée |
 | 1008 | [LOT NEUF hors paie + mesure paie, E2 M3 part 3b 0qk5 09:30Z] n°606 : (a) Profil › Meine Unterkunft, un MA SANS logement peut « Melden » → alerte « Unterkunft-Problem » sans maison (unterkunft/repository.js:2570-2588) ; (b) d3-19 PAIE à vérifier : urlaubSpeichern, rejeu tardif A-B-A recompte +2 jours de congé | (a) codé par M3.smart | pas de branche d3-19 sur origin (M8) : rien dans EXCEPTIONS — avant : DÉCISION M3 mdc0 11:04Z : d3-19 ABSORBÉ, aucun lot (correction déjà dans le code sous urlaub:op_id_einmal = an en prod, banc p43 18/18) ; M8 : EXCEPTIONS.tsv « ne jamais poser » si la branche existe ; 606 suit chez M3.smart, têtes avant 14:00Z — avant : (a) clé AUS, CTRL ; (b) M3.smart MESURE d'abord (banc seul) ; rouge réel → lot neuf paie, OUI CODER M3 acquis d'avance (clé AUS, cmp-paie, aucun mois clos touché) |
-| 1022 | [LOT NEUF hors paie, OUI CODER M3 c9py/brod 16:34Z, vu par M8 ftas] vider une case du Wochenplan écrit plan/schicht_entfernt (et planung/aus_schicht_entfernt) avec le nom seul, sans maId (App.jsx:9556, 9749, 9839) | M3.smart | M6 16:36:29Z : CONFIÉ à M3.smart : clé AUS, maId ajouté aux details (le nom reste), App.jsx en remplacement seul, banc rouge avec deux homonymes, ni paie ni écriture hors journal ; revue de code M8 ; tête avant 18:15Z. |
 
 ## À réécrire si défaut (E2 en attente) (77)
 
@@ -932,11 +932,10 @@ Mis à jour : 22/11 17:41 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 |---|---|---|---|
 | 309 | [lot] R4 (ancien n°33) : banc de la prod rétabli tel quel, porte déjà G1 sous lohn:nachweis_eigene_zeilen_1114, 6/6 → ABSORBÉ (banc seul) | m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac | train des bancs |
 
-## Condition avant geste (35)
+## Condition avant geste (34)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 108 | netz:app_config_wache (enquête 34ce : saine) | — | M6 16:40:48Z : R9 staging IMPOSSIBLE pour les passes avec session : le GARDE-FOU DE PERMISSION a refusé la connexion de l'agent (session de test, puis réinitialisation du mot de passe r9-ma) ; non contourné, DIT AU PROPRIÉTAIRE. Sans session : VU OK AUS = AN (0 requête app_config, 1 seul 400 sur /auth/v1/token attendu, pas de boucle, jamais d'écran blanc). La clé RESTE ÉTEINTE en prod ; au bilan. — avant : M6 16:27:55Z : agent R9 M6 lancé 16:3xZ au staging, 4 passes (sans session→connexion, déconnexion→reconnexion, session expirée→relance, hors ligne→retour). Puis carte CTRL, allumage EN DERNIER et SEUL. — avant : EN DERNIER et SEULE ; 4 passes de staging manquent |
 | 169 | [condition] bancs du n°72 à rejouer avec CONF2-1 fusionné (aem1) | — | avant la pose de n°72 |
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
@@ -991,10 +990,11 @@ Mis à jour : 22/11 17:41 (Berlin). 1022 lots. Page : https://claude.ai/artifact
 | 990 | [E2 ar-lot-01, M8 h582 + M3 a0kn 08:45Z] 22 lots paie/temps n°750-700 : 16 ABSORBÉS acceptés (dont code en prod derrière une clé AUS : comportement NON en prod) ; n°708 divergence voulue (68809f0b82) → CTRL ; LOTS NEUFS : n°723 LNW (voir n°995), H3 fahrgemeinschaft écrasement de state:fahrgemeinschaften (m8/nuit-h3-fg-ecrasement-1122) (n°700, 701, 707, 708 ; M8 vérifie la garde de version en mode équipe), n°722 outil de banc, 2 fautes d'allemand (MaterialVerfolgung.jsx:837, MaterialBaustellen.jsx:43) | travail/M8/NUIT-1121/audit-e2/RESULTAT-11.tsv | EN CODE chez M8 (hors paie, « Corrige tt ») ; CTRL juge |
 | 1001 | [CONSTAT E2 M3 part 2 09:01Z] n°780 : la baseline supabase/baseline/rollenrechte-produktion.json date du 03.11 ; 6 bancs droits rouges sur la prod à cause d'elle | à écrire | M6 16:23:11Z : EXPORT LU de la prod déposé, travail/M6/NUIT-1121/ROLLENRECHTE-PROD-1122.json (role_permissions, begin read only…rollback, 1931 lignes ; contre le 03.11 : +71, −4 — les 4 retraits sont einsatzleiter : ansicht.lohnauto, lohn.select, schreiben.nachtrag_entscheiden, sonder.plan_lohnschaetzung). À M8 : rafraîchir la baseline sur une branche, banc avant/après. — avant : LOT NEUF CTRL : rafraîchir la baseline depuis un export prod LU (données de banc, aucun droit changé) |
 
-## Votre décision (5)
+## Votre décision (6)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
+| 108 | netz:app_config_wache (enquête 34ce : saine) | — | M6 16:40:48Z : R9 staging IMPOSSIBLE pour les passes avec session : le GARDE-FOU DE PERMISSION a refusé la connexion de l'agent (session de test, puis réinitialisation du mot de passe r9-ma) ; non contourné, DIT AU PROPRIÉTAIRE. Sans session : VU OK AUS = AN (0 requête app_config, 1 seul 400 sur /auth/v1/token attendu, pas de boucle, jamais d'écran blanc). La clé RESTE ÉTEINTE en prod ; au bilan. — avant : M6 16:27:55Z : agent R9 M6 lancé 16:3xZ au staging, 4 passes (sans session→connexion, déconnexion→reconnexion, session expirée→relance, hors ligne→retour). Puis carte CTRL, allumage EN DERNIER et SEUL. — avant : EN DERNIER et SEULE ; 4 passes de staging manquent |
 | 256 | [question] les 4 phrases au tutoiement du n°98 : relecture par le propriétaire (u5my, y7x7) | — | M6 16:27:55Z : GELÉ par M3 (jnzk 16:21Z) : règle écrite « écrans Mitarbeiter : du » ; aucun ordre écrit « Sie » du propriétaire. Branche m3/hf-gehalten-sie-1122 gelée, clé jamais allumée. QUESTION AU PROPRIÉTAIRE au bilan : du ou Sie pour le Mitarbeiter. n°256-suite annulé. — avant : M6 16:23:11Z : NOUVEAU LOT B m3/hf-gehalten-sie-1122 @b8e218c409 (clé AUS bestaetigung:gehalten_sie_1122, 485 tests verts) — revue de code M8. La vieille branche n°256 reste interdite. — avant : RÉINTÉGRÉ : les 4 phrases du n°98 sont RÉÉCRITES au vouvoiement (Sie) dans un lot neuf (M8, J2, revue M3) ; le code tutoyé reste non posé (NON M3 xs3o) ; état précédent : NON M3, NE JAMAIS POSER (exception écrite M3 xs3o 22:53Z, aussi lese-reprise a2f1d1f1de) ; absent de la prod (vérifié M3/M8) |
 | 527 | [décision] rappels AU (clé abwesenheit:waechter_nicht_beim_lesen_1121) : sous AN, les rappels 3/7/14 jours partent seulement quand un profil qui écrit (Verwaltung, Lohn) ouvre Abwesenheiten | — | Pour le PROPRIÉTAIRE : phrase à son bilan « les rappels AU partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten » ; M6 compte à +24 h les rappels manquants (M3 w3bd, CTRL qn2x) |
 | 528 | [décision] toast (a) de renommage : le message après un renommage ne prévient personne | — | Pour le PROPRIÉTAIRE : à trancher (garder tel quel, ou prévenir Dispo/Lohn) |
