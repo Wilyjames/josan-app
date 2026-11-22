@@ -470,3 +470,5 @@ T5 w10e-propre : bancs m3-w10/w11/w12 à aligner (lecteur lohnGruppeQuelle)	m3/w
 REMPLACÉE par T4q	m8/pile-2245-t4p-1122
 T4q TÊTE @0e477da046 (p2 3892/3893, t40 préexistant) GO sous accord CTRL	m8/pile-2245-t4q-1122
 T5 w13d-propre @e6d4b6480a CONFORME M8.p5 (M1 AN : arrondi somme vs ligne, 1 ct possible → bilan)	m3/w13d-*-propre
+T4q EN PROD 22:56Z @0e477da046 ; +5 carte CONFORME (1119)	m8/pile-2245-t4q-1122
+T5 @3efcec9684 (w10e2 base, w11d3, w10c/d, w13b/c/d) résolution CONFORME M8, bancs p2	m3/t5-propre-1122
