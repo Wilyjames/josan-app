@@ -1,12 +1,12 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 05:37 (Berlin). 459 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 05:38 (Berlin). 460 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 213 |
 | Décidé · lot à faire | 26 |
-| Rendu · prochain train | 10 |
+| Rendu · prochain train | 11 |
 | Dans la pile v8g (en tests) | 2 |
 | Train styles.js | 0 |
 | Train des bancs | 5 |
@@ -263,11 +263,11 @@ Mis à jour : 22/11 05:37 (Berlin). 459 sujets. Page : https://claude.ai/artifac
 | 451 | [constat] OUBLI n°449-4 PAIE : ob01-appjsx-2, partie u-app3-c — garde « abgerechnet » en mois clos (lohn:toggleab_garde_1119), id de la bonne fiche (App.jsx:16451 maByName… |  | m6/hf-oublis-ob01-appjsx-2-1119 / PAIE, app / (lot bus n451) EXCEPTION M3 « inerte » s3r0 (clés toggleab_garde + material_woche_verbrauch AUS) ; -1 remplacée par -2 (0f1s) ; aucun allumage sans recalage ; App.jsx:16451 maByName /  / name = risque latent ancien, recalage avec la garde sous AUS après v8j |
 | 452 | [constat] OUBLI n°449-1 PAIE : homonym-lesen-2 + homonym-server-2 (lecture par maId des semaines conf/conf2 + migration 20261119200000) ; clé ma:homonym_kein_namensrueckfall AUS ; ordre propriétaire 20.11 06:47Z « allumer après cand5 » (DECISIONS:1485) jamais exécuté | m6/hf-homonym-lesen-2-1119 + m6/hf-homonym-server-2-1119 | (lot bus n452) clé ma:homonym_kein_namensrueckfall = aus (CTRL l7w6) ; à recaler sous AUS (M3) ; allumage = décision du propriétaire ce matin (avec sakra_maid) |
 | 453 | [constat] OUBLI n°449-5 : hf-lenteur-2-7-b, lots de vitesse 2 à 7 (5 clés perf AUS) ; CONFORME retiré (rf9b) | m6/hf-lenteur-2-7-b-1119 | (lot bus n453) EXCEPTION M3 « inerte » (rn1l) ; aucun allumage sans recalage |
-| 457 | [lot] complément sakra_maid : maHeute/logic.js:87 binSakra = gleicherName et App.jsx:19917 istSakra(data,name) jugent au nom — sous AN, l'homonyme B voit encore « du bist Sakra », Präsenz, Profil · Sakra (preuve (d) M8 9ig6) ; à passer par sakraBinIch + maId sous ma:sakra_maid_1121 (AUS identique) | à coder par M8 | (lot bus n457) RENDU M8 w5dm @62006825d6 (8 rouges sur 14 → 15/15 ; AUS = prod md5 DOM 12/12 ; App.jsx 2 remplacements, 22520) ; OUI M3 aj7m ; EMPILÉ v8j @77c114dcad (04:37Z) ; attend e1 CTRL + suite ; allumage : sakra_maid + homonym_rest_maid + maheute:homonym_maid ENSEMBLE (M8, M3 aj7m), décision du propriétaire ce matin, après recomptage des cases orphelines |
 | 458 | [info] branche du n°450 | m6/pile-v8j-1122 @e965b1bc21 | voir n°450 |
 | 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) CONFIRMÉ CTRL 79jl ; TRI agent M6 rendu : travail/M6/NUIT-1121/TRI-CLES-1121.tsv = 25 A_ALLUMER, 25 A_ALLUMER_M3 (dont 18 hors des 7 de M3 : OUI M3 demandé), 11 AUS_VOULU (exceptés M3), 4 A_TRANCHER (handbuch_deutsch_titel, zellname_fiche, chat_zuruecknehmen_knopf, mem_version_geparkt) ; toutes à « an », 1 lue serveur (migrations déjà en prod), aucun refus du propriétaire ; clé 1 waechter : OUI M3 8tmw aux 3 étages + cmp-paie IDENTIQUE ; pas de compte r9 non admin (M8 201j) → (d) + bancs ; après v8j + son +5 |
+| 460 | [info] branche du n°457 | m8/nuit-sakra-heute-1122 @62006825d6 | voir n°457 |
 
-## Rendu · prochain train (10)
+## Rendu · prochain train (11)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -281,6 +281,7 @@ Mis à jour : 22/11 05:37 (Berlin). 459 sujets. Page : https://claude.ai/artifac
 | 445 | [constat] DÉFAUT EN PROD (contrôle M8 élargi) : sous planung:bestaetigte_schicht_schutz_1119 = an (relu M6 02:20Z), une Schicht confirmée puis retirée sans renvoi montre encore « offen » + Bestätigen/Ablehnen, « Dein Status », le compte de la semaine et « Nach der Schicht » à la MA ; lots M6 hf-entzogen-karte-1119/-2/-3 jamais posés (15/27 rouges sur 71d1, M8 uw5g) | m6/hf-entzogen-karte-3-1120 @9fbb96ed11 → recalage M8 m8/nuit-entzogen-karte-v8h-1122 | (pile v8i 3208db2310) EN PROD 04:13:43Z — FERMÉE : CLOSE CTRL 04:20Z, M3 (b)+(c) 04:19Z, M8 controle-prod 04:23Z (0 OUBLIÉE) |
 | 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) EMPILÉ v8j m6/pile-v8j-1122 @77c114dcad (avec n°457) ; e1 CTRL CONFORME sur e965, à refaire sur 77c1 ; suites reprises sur 77c1 |
 | 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) EMPILÉ v8j m6/pile-v8j-1122 @77c114dcad (avec n°457) ; e1 CTRL CONFORME sur e965, à refaire sur 77c1 ; suites reprises sur 77c1 |
+| 457 | [lot] complément sakra_maid : maHeute/logic.js:87 binSakra = gleicherName et App.jsx:19917 istSakra(data,name) jugent au nom — sous AN, l'homonyme B voit encore « du bist Sakra », Präsenz, Profil · Sakra (preuve (d) M8 9ig6) ; à passer par sakraBinIch + maId sous ma:sakra_maid_1121 (AUS identique) | à coder par M8 | (lot bus n457) RENDU M8 w5dm @62006825d6 ; OUI M3 aj7m ; EMPILÉ v8j @77c114dcad ; attend e1 CTRL + suite ; allumage des 3 clés ENSEMBLE = décision du propriétaire ce matin, après recomptage des cases orphelines |
 
 ## Dans la pile v8g (en tests) (2)
 
