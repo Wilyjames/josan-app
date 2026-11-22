@@ -1,12 +1,12 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 03:03 (Berlin). 443 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 03:19 (Berlin). 447 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 213 |
-| Décidé · lot à faire | 18 |
-| Rendu · prochain train | 6 |
+| Décidé · lot à faire | 20 |
+| Rendu · prochain train | 7 |
 | Dans la pile v8g (en tests) | 2 |
 | Train styles.js | 0 |
 | Train des bancs | 5 |
@@ -16,7 +16,7 @@ Mis à jour : 22/11 03:03 (Berlin). 443 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 5 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 169 |
+| Fermé · retiré · info | 170 |
 
 ## En prod (213)
 
@@ -236,7 +236,7 @@ Mis à jour : 22/11 03:03 (Berlin). 443 sujets. Page : https://claude.ai/artifac
 | 437 | (lot bus n437) HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | CLOSE : en prod 22:35:09Z dans v8f4 816b6d8e4c ; +5 VERT |
 | 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @e1798eee0d (0ebe0671c9 remplacé : rouge agenten-bauB) | EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z |
 
-## Décidé · lot à faire (18)
+## Décidé · lot à faire (20)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -257,9 +257,11 @@ Mis à jour : 22/11 03:03 (Berlin). 443 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 | 441 | (lot bus n441) [banc] bombe de date : vws-zeile-2-aus (n°114) rouge partout depuis 00:00Z 22.11 (DatumFeld peint la date du jour, md5 figé le 21.11) — prod comprise, sans lien avec v8g | m8/nuit-vws-bombe-date-1122 (à faire) | (lot bus n441) vws-zeile-2-aus VERT en T6 (5/5 seul) ; v8h GO STAGING 02:03Z, staging 02:18Z |
-| 443 | [banc] komm-lesen-seite-pglite ③ instable : faelligkeit.rest_minuten (horloge réelle) non neutralisé, décalé d'1 min entre lecture entière et paginée (suite-A v8h T2 ; 6/6 verts seuls sur v8h et 71d1) | à ouvrir par M8 | (lot bus n443) À FAIRE M8 : neutraliser rest_minuten ou figer l'horloge (comme n°441), banc rouge → vert prouvé, pour v8i ; non bloquant v8h (CTRL) |
+| 445 | [constat] DÉFAUT EN PROD (contrôle M8 élargi) : sous planung:bestaetigte_schicht_schutz_1119 = an (relu M6 02:20Z), une Schicht confirmée puis retirée sans renvoi montre encore « offen » + Bestätigen/Ablehnen, « Dein Status », le compte de la semaine et « Nach der Schicht » à la MA ; lots M6 hf-entzogen-karte-1119/-2/-3 jamais posés (15/27 rouges sur 71d1, M8 uw5g) | m6/hf-entzogen-karte-3-1120 @9fbb96ed11 → recalage M8 m8/nuit-entzogen-karte-v8h-1122 | (lot bus n445) OUI M3 l9n2 au recalage par M8 sur v8h 563ba21285, conditions M3 ; 1er étage de v8i ; puis revue CTRL, R9 staging, pose ; pas de geste de clé |
+| 446 | [décision] hf3b (migration 20261120150000, retirer lohn au bureau) : branches m6/hf3b-cand1-1120 @cc926873a5 et m6/hf-kontingent-el-1120 @fa2afa8688 | — | (lot bus n446) EXCEPTION M3 diii « NE JAMAIS POSER » : refus du propriétaire 20.11 14:23Z, voie A hf3c 160000 en prod |
+| 447 | [constat] 4 candidats de hotfix du 20.11 hors prod : m6/hf-1120-hotfix-cand @a956297e0b, -cand2 @1254c91e98, -cand3 @47db538732, m6/hf-vws-zeile-1120 @8b87b56c65 (conflit avec 71d1, M8 : 76/90, 76/90, 121/136, 52/66 lignes en prod) | — | (lot bus n447) vérification ligne à ligne en cours (agent M6) ; puis M6 dit « remplacées » ou non, et M3 écrit l'exception |
 
-## Rendu · prochain train (6)
+## Rendu · prochain train (7)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -269,6 +271,7 @@ Mis à jour : 22/11 03:03 (Berlin). 443 sujets. Page : https://claude.ai/artifac
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | OUTIL PROUVÉ (CTRL 14:4xZ) : témoin prod DIFFÉRENT. Protocole G3 par clé : 1. cmp prod lecture seule carte du moment --apres-an <clé> (+ --abzuege si retenue) ; 2. OUI M3 ; 3. carte + GO CTRL ; 4. UPDATE + +5. Aucun G3 Büro avant réponse M3 (Büro 0 prod / 2 staging). NOTE M6 : les clés G3 de n°17, n°114, n°237 n'ont leur code qu'APRÈS la pose v8c → leurs G3 suivent la pose v8c. CTRL : cmp de chaque G3 APRÈS la pose v8c, sur le sha v8c posé, carte du moment ; ni sur 910f ni avant le +5. |
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | (lot bus n438) v8h 563ba21285 : suite complète 0 rouge réel ; VERDICT CTRL GO STAGING 02:03Z ; staging programmé 02:18Z (préavis M3 02:02Z), STOP cmp, puis prod |
+| 443 | [banc] komm-lesen-seite-pglite ③ instable : faelligkeit.rest_minuten (horloge réelle) non neutralisé, décalé d'1 min entre lecture entière et paginée (suite-A v8h T2 ; 6/6 verts seuls sur v8h et 71d1) | à ouvrir par M8 | (lot bus n443) RENDU M8 m8/nuit-komm-lesen-horloge-1122 @c77238fd94 (base v8h ; banc seul : ronde rejouée si la lecture entière a changé, égalité entière gardée ; rouge reproduit → vert) ; OUI M3 av9w ; attend CTRL ; v8i |
 
 ## Dans la pile v8g (en tests) (2)
 
@@ -337,7 +340,7 @@ Mis à jour : 22/11 03:03 (Berlin). 443 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (169)
+## Fermé · retiré · info (170)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -510,3 +513,4 @@ Mis à jour : 22/11 03:03 (Berlin). 443 sujets. Page : https://claude.ai/artifac
 | 435 | [info] branche du n°148 | m8/nuit-sakra-maid-align-1121 @f47619c97d | voir n°148 |
 | 436 | [info] branche du n°312 | m8/nuit-v8f4-t1t5-1121 @d8e865d544 | voir n°312 |
 | 442 | [info] branche du n°438 | m6/pile-v8h-1122 @71ca872aa0 | voir n°438 |
+| 444 | [info] branche du n°443 | m8/nuit-komm-lesen-horloge-1122 @c77238fd94 | voir n°443 |
