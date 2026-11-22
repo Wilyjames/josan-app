@@ -20,6 +20,6 @@ begin
   if position(v_neu in v_def) = 0 then
     raise exception 'hf 22.11 antraege inverse : motif de greffe introuvable dans app_state_ma_antraege_sicht';
   end if;
-  execute replace(v_def, v_neu, v_alt);
+  execute replace(replace(v_def, v_neu, v_alt), 'LOT-L F-L2-2 [20261122140000]', 'LOT L F-L2-2');
   revoke all on function public.app_state_ma_antraege_sicht(text, jsonb, text, text) from public, anon, authenticated;
 end $hf$;

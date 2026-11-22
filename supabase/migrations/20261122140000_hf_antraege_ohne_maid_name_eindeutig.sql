@@ -28,6 +28,9 @@
 -- Fiche : docs/schalter/antraege-ohne-maid-name-eindeutig-1122.md.
 -- GARDE : ne greffe QUE sur le corps de 20261111419500 (« LOT L F-L2-2 ») ;
 -- sinon AVIS et rien n'est remplacé. Idempotente. AUCUNE DONNÉE TOUCHÉE.
+-- REJEU DE 20261111419500 : elle remplace tout corps qui porte son marqueur ; la greffe
+-- réécrit donc ce marqueur (« LOT-L F-L2-2 [20261122140000] ») : rejouée, l'ancienne
+-- migration ne reconnaît plus le corps et ne défait pas la greffe. L'inverse le remet.
 -- security definer, search_path et ACL : ceux de la fonction (create or replace
 -- les garde) ; le revoke est rejoué.
 -- Banc : src/__tests__/hf-antrag-ohne-maid-1122/antraege-ohne-maid-name-eindeutig-pglite.test.js
@@ -59,6 +62,8 @@ begin
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
     raise exception 'hf 22.11 antraege : motif de greffe introuvable ou multiple dans app_state_ma_antraege_sicht';
   end if;
-  execute replace(v_def, v_alt, v_neu);
+  -- Le marqueur « LOT L F-L2-2 » est réécrit : 20261111419500 remplace tout corps qui le porte ; rejouée, elle
+  -- déferait la greffe. Sans lui, son rejeu rend un AVIS et ne touche à rien (sa propre garde).
+  execute replace(replace(v_def, v_alt, v_neu), 'LOT L F-L2-2', 'LOT-L F-L2-2 [20261122140000]');
   revoke all on function public.app_state_ma_antraege_sicht(text, jsonb, text, text) from public, anon, authenticated;
 end $hf$;

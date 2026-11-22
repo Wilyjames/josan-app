@@ -25,7 +25,8 @@ Sous « strikt », une demande SANS `maId` redevient « la mienne » par le nom,
 - Un Mitarbeiter qui a changé de nom depuis le dépôt ne retrouve pas la demande déposée sous l'ancien nom.
 
 ## Pose
-1. md5 de `pg_get_functiondef` avant ; jouer la migration ; md5 après ; vérifier que le corps porte `/* 20261122140000 */`. Si la base ne porte pas le corps « LOT L F-L2-2 », la migration le DIT (raise notice) et ne change rien.
+1. md5 de `pg_get_functiondef(to_regprocedure('public.app_state_ma_antraege_sicht(text, jsonb, text, text)'))` AVANT : attendu `8b10f37e5ad344548387aa12aa3cace5` (mesuré au PGlite ; M6 a relevé en prod le 22.11 à 12:30:57Z une empreinte qui commence par `8b10f37e5ad3`). Jouer la migration. md5 APRÈS : attendu `fa8c51685b12967bd6e24cf193bf34da`, et le corps porte `/* 20261122140000 */`. L'inverse rend `8b10f37e…`. Si la base ne porte pas le corps « LOT L F-L2-2 », la migration le DIT (raise notice) et ne change rien.
+   Note : la greffe réécrit le marqueur « LOT L F-L2-2 » du corps en « LOT-L F-L2-2 [20261122140000] ». Sans cela, un rejeu de 20261111419500 (qui remplace tout corps portant son marqueur) déferait la greffe ; ainsi il rend un avis et ne touche à rien. L'inverse remet le marqueur.
 2. ACL : `has_function_privilege('authenticated', …, 'execute')` = false avant comme après (le revoke est rejoué).
 3. Allumer la clé ; contrôler sur un compte Mitarbeiter au nom unique : ses demandes anciennes reviennent sous Gesendet, avec leur détail.
 

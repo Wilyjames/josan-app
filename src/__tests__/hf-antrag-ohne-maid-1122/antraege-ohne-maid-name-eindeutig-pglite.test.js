@@ -26,6 +26,9 @@ const KLE = "antraege:ohne_maid_name_eindeutig_1122";
 const KEY = "state:antraege";
 const FN = "public.app_state_ma_antraege_sicht(text, jsonb, text, text)";
 const DRITTE = "00000000-0000-4000-8000-0000111100c3";
+// md5 de pg_get_functiondef, mesurés au PGlite (toutes les migrations de la prod 6fbf1afa6a). VORHER = le corps de
+// 20261111419500 : M6 a relevé en prod, en lecture seule, le 22.11 à 12:30:57Z, une empreinte qui commence par 8b10f37e5ad3.
+const MD5_VORHER = "8b10f37e5ad344548387aa12aa3cace5", MD5_NACHHER = "fa8c51685b12967bd6e24cf193bf34da";
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -127,12 +130,23 @@ describe("20261122140000 · la forme, l'inverse, les droits", () => {
     expect(roh).toContain("LOT L F-L2-2");
   });
 
+  it("le rejeu de 20261111419500 (qui remplace tout corps portant son marqueur) ne défait PAS la greffe", async () => {
+    const vorher = await md5();
+    expect(vorher).toBe(MD5_NACHHER);
+    await db.exec(fs.readFileSync(pfad("migrations", "20261111419500_lot_l_antraege_eigen_nur_mit_id.sql"), "utf8"));
+    expect(await md5()).toBe(vorher);
+    await karte(KLE, "an");
+    expect((await liest("anna")).eins["a-alt"].detail).toBe("alt, ohne maId");
+  });
+
   it("⑦ la greffe est posée ; l'inverse rend le corps d'avant ; rejouée, elle revient à l'identique ; ACL inchangée", async () => {
     const def = async () => (await q(`select pg_get_functiondef(to_regprocedure('${FN}')) d`))[0].d;
     const nachher = await md5();
+    expect(nachher).toBe(MD5_NACHHER);
     expect(await def()).toContain("/* 20261122140000 */");
     expect(await darf()).toEqual({ a: false, b: false });
     await db.exec(fs.readFileSync(INVERSE, "utf8"));
+    expect(await md5()).toBe(MD5_VORHER);
     const zurueck = await def();
     expect(zurueck).not.toContain("20261122140000");
     expect(zurueck).not.toContain(KLE);
