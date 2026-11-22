@@ -1,11 +1,11 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 05:21 (Berlin). 457 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 05:22 (Berlin). 458 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 213 |
-| Décidé · lot à faire | 24 |
+| Décidé · lot à faire | 25 |
 | Rendu · prochain train | 10 |
 | Dans la pile v8g (en tests) | 2 |
 | Train styles.js | 0 |
@@ -236,7 +236,7 @@ Mis à jour : 22/11 05:21 (Berlin). 457 sujets. Page : https://claude.ai/artifac
 | 437 | (lot bus n437) HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | CLOSE : en prod 22:35:09Z dans v8f4 816b6d8e4c ; +5 VERT |
 | 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @e1798eee0d (0ebe0671c9 remplacé : rouge agenten-bauB) | EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z |
 
-## Décidé · lot à faire (24)
+## Décidé · lot à faire (25)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -264,6 +264,7 @@ Mis à jour : 22/11 05:21 (Berlin). 457 sujets. Page : https://claude.ai/artifac
 | 452 | [constat] OUBLI n°449-1 PAIE : homonym-lesen-2 + homonym-server-2 (lecture par maId des semaines conf/conf2 + migration 20261119200000) ; clé ma:homonym_kein_namensrueckfall AUS ; ordre propriétaire 20.11 06:47Z « allumer après cand5 » (DECISIONS:1485) jamais exécuté | m6/hf-homonym-lesen-2-1119 + m6/hf-homonym-server-2-1119 | (lot bus n452) clé ma:homonym_kein_namensrueckfall = aus (CTRL l7w6) ; à recaler sous AUS (M3) ; allumage = décision du propriétaire ce matin (avec sakra_maid) |
 | 453 | [constat] OUBLI n°449-5 : hf-lenteur-2-7-b, lots de vitesse 2 à 7 (5 clés perf AUS) ; CONFORME retiré (rf9b) | m6/hf-lenteur-2-7-b-1119 | (lot bus n453) EXCEPTION M3 « inerte » (rn1l) ; aucun allumage sans recalage |
 | 457 | [lot] complément sakra_maid : maHeute/logic.js:87 binSakra = gleicherName et App.jsx:19917 istSakra(data,name) jugent au nom — sous AN, l'homonyme B voit encore « du bist Sakra », Präsenz, Profil · Sakra (preuve (d) M8 9ig6) ; à passer par sakraBinIch + maId sous ma:sakra_maid_1121 (AUS identique) | à coder par M8 | (lot bus n457) EN COURS M8 m8/nuit-sakra-heute-1122 ; OUI M3 s7km + M6 ; décision M6 04:21Z : v8j part sans lui (450+454), n°457 → v8k sauf rendu avant le lancement des suites ; allumage = décision du propriétaire |
+| 458 | [info] branche du n°450 | m6/pile-v8j-1122 @e965b1bc21 | voir n°450 |
 
 ## Rendu · prochain train (10)
 
@@ -277,7 +278,7 @@ Mis à jour : 22/11 05:21 (Berlin). 457 sujets. Page : https://claude.ai/artifac
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | (lot bus n438) EN PROD 02:21:41Z (v8h 563ba21285) — FERMÉE : CTRL, M3 paie, M8 controle-prod ; les 8 clés smart AUS (allumages plus tard, une à une) |
 | 443 | [banc] komm-lesen-seite-pglite ③ instable : faelligkeit.rest_minuten (horloge réelle) non neutralisé, décalé d'1 min entre lecture entière et paginée (suite-A v8h T2 ; 6/6 verts seuls sur v8h et 71d1) | à ouvrir par M8 | (pile v8i 3208db2310) EN PROD 04:13:43Z ; +5 VERT ; CLOSE CTRL 04:20Z ; (c) M3 fait ; attend M3 (b), M8 controle-prod |
 | 445 | [constat] DÉFAUT EN PROD (contrôle M8 élargi) : sous planung:bestaetigte_schicht_schutz_1119 = an (relu M6 02:20Z), une Schicht confirmée puis retirée sans renvoi montre encore « offen » + Bestätigen/Ablehnen, « Dein Status », le compte de la semaine et « Nach der Schicht » à la MA ; lots M6 hf-entzogen-karte-1119/-2/-3 jamais posés (15/27 rouges sur 71d1, M8 uw5g) | m6/hf-entzogen-karte-3-1120 @9fbb96ed11 → recalage M8 m8/nuit-entzogen-karte-v8h-1122 | (pile v8i 3208db2310) EN PROD 04:13:43Z ; +5 VERT ; CLOSE CTRL 04:20Z ; (c) M3 fait ; attend M3 (b), M8 controle-prod |
-| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) EMPILÉ v8j m6/pile-v8j-1122 @e965b1bc21 (C1 20b3f57a55, patch-id = lot) ; CONFORME CTRL s4pz + OUI M3 9cd0 ; change en prod : photo LN → PDF (ln:foto_pdf=an), contraste ma-gold, comptes onglets FG, message débit chat 42501 ; attend e1 CTRL + suite v8j |
+| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) EMPILÉ v8j m6/pile-v8j-1122 @e965b1bc21 (C1 20b3f57a55, patch-id = lot ; lot M8 m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56) ; CONFORME CTRL s4pz + OUI M3 9cd0 ; change en prod : photo LN → PDF (ln:foto_pdf=an), contraste ma-gold, comptes onglets FG, message débit chat 42501 ; attend e1 CTRL + suite v8j |
 | 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) EMPILÉ v8j m6/pile-v8j-1122 @e965b1bc21 (patch-id = lot) ; CONFORME CTRL 3wlm ; attend e1 CTRL + suite v8j |
 
 ## Dans la pile v8g (en tests) (2)
