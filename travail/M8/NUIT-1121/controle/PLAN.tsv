@@ -397,3 +397,5 @@ Paquet A n°998 gesundheit_lesen au catalogue sous clé AUS (rendu, revue CTRL, 
 Paquet E n°453 recalage vitesse (repris @4823ce760b, revue CTRL, train 19:00Z si relu)	m8/nuit-lenteur-recalage-1122
 n°1022 schicht_entfernt maId (M3.smart, revue code M8)	m3/hf-schicht-entfernt-maid-1122
 n°145 + n°251 Personal lecture reprise (M3.smart, revue code M8)	m3/hf-personal-lese-reprise-251-1122
+T2 PAIE Lohn regroupe par maId (OUI CODER M3 cyk5, clé AUS lohn:gruppe_maid_1122, en code)	m8/nuit-lohn-gruppe-maid-1122
+T2 n°1001 baseline rollenrechte depuis export prod lu 22.11 (en code)	m8/nuit-rollenrechte-baseline-1122
