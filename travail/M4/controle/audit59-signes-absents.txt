@@ -1,0 +1,157 @@
+## n°541 m3/ln-ordre-w2-1112 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°542 m3/ln-ordre-w2-2-1112 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°545 m3/av02-38-1113 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°546 m3/sicht-38-ui-1113 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°547 m3/t31-37-1113 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°551 m3/t50-38-voie-i-1113 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°557 m3/t40-lz-1114 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°559 m3/t40-p25-cma-1114 : NEUF 1 · AILLEURS 0 · IMPORT-FICHIER 1
+   [IMPORT-FICHIER] src/modules/maDesign2/plan/Plan.jsx: nachVersandNurLesen
+   [NEUF] src/modules/maDesign2/plan/Plan.jsx:  : nachVersandNurLesen(week, e) ?   ← sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : nachVersandNurLesen(week, e) ? "
+## n°560 m3/t41-p47-cma-1114 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°561 m3/t41b-ln-a-1114 : NEUF 7 · AILLEURS 2 · IMPORT-FICHIER 0
+   [AILLEURS] src/data/repositories/planung.js: ohneArchiv  ← async writeIndex(tags) { await kv.writeIndex(await ohneArchiv(tags, [])); },   // 12.11 · M2 ARCHIV : sous EIN, persistA
+   [NEUF] src/data/repositories/planung.js: WOCHE_ARCHIVIERT_TEXT  ← const e = new Error((code === "monat_geschlossen" && data.meldung) || PLAN_TABELLEN_REFUS[code] || (code === "woche_arch
+   [NEUF] src/data/repositories/planung.js: archivKvSperre  ← const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : await archivKvSperre(tag, ausKv
+   [NEUF] src/data/repositories/planung.js: archivKvSperre  ← const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : await archivKvSperre(tag, ausKv
+   [NEUF] src/data/repositories/planung.js: archivKvSperre  ← const w = await archivKvSperre(tag, await kv.readWeek(tag)); kvPanneWerfen(tag, w);   // F23 : une lecture tombée n'est 
+   [NEUF] src/data/repositories/planung.js: archivKvSperre  ← if (!tables) { const kvA = await archivKvSperre(tag, ausKv); if (basis) basisMerken(tag, kvA); je.set(tag, kvA); return;
+   [AILLEURS] src/data/repositories/planung.js: ohneArchiv  ← return ohneArchiv(await indexMitEntscheidung({ entscheidung: async () => await planungBackendBereit(), kv: () => kv.list
+   [NEUF] src/data/repositories/planung.js: , null); if (error) return null; return new Set((data || []).filter((r) => r && r.tag && r.deleted_at).map((r) => r.tag)); })().catch(() =>   ← } const WOCHE_ARCHIVIERT_TEXT = "Diese Woche ist archiviert und kann nicht mehr geschrieben werden."; export const WOCHE
+   [NEUF] src/modules/abwesenheit/components/AbwesenheitenView.jsx: buero-fuer-rest  ← const bueroQ = useQuery({ queryKey: ["abwesenheit", "buero-fuer-rest"], queryFn: () => sGet("state:buero", []), enabled:
+## n°563 m3/t42-lm-1114 : NEUF 33 · AILLEURS 2 · IMPORT-FICHIER 4
+   [NEUF] src/lib/vertrag.js: urlaubMindestTeilzeit  ← const mindest = urlaubMindestTeilzeit(ma);
+   [NEUF] src/lib/vertrag.js: arbeitstageProWoche  ← const n = istTeilzeit(ma) ? arbeitstageProWoche(ma) : null;
+   [NEUF] src/lib/vertrag.js: urlaubMindestTeilzeit  ← const roh = eigenerAnspruch(ma) ?? 12, mindest = urlaubMindestTeilzeit(ma);
+   [NEUF] src/lib/vertrag.js: URLAUB_MINDEST_TEILZEIT_SCHALTER, urlaubMindestAn  ← const urlaubMindestAn = () => lohnMineurAn(URLAUB_MINDEST_TEILZEIT_SCHALTER);
+   [NEUF] src/lib/vertrag.js: arbeitstageProWoche  ← const v = ma && ma.arbeitstageProWoche;
+   [NEUF] src/lib/vertrag.js: URLAUB_MINDEST_TEILZEIT_SCHALTER, lohn:urlaub_mindest_teilzeit, urlaub_mindest_teilzeit  ← export const URLAUB_MINDEST_TEILZEIT_SCHALTER = "lohn:urlaub_mindest_teilzeit";
+   [NEUF] src/lib/vertrag.js: arbeitstageFeldSichtbar, urlaubMindestAn  ← export function arbeitstageFeldSichtbar(ma) { return urlaubMindestAn() && istTeilzeit(ma); }
+   [NEUF] src/lib/vertrag.js: arbeitstageProWoche  ← export function arbeitstageProWoche(ma) {
+   [NEUF] src/lib/vertrag.js: urlaubMindestHinweis  ← export function urlaubMindestHinweis(ma) {
+   [NEUF] src/lib/vertrag.js: urlaubMindestTeilzeit  ← export function urlaubMindestTeilzeit(ma) {
+   [NEUF] src/lib/vertrag.js: urlaubMindestAnwenden  ← function urlaubMindestAnwenden(ma, anspruch) {
+   [NEUF] src/lib/vertrag.js: urlaubMindestAn  ← if (!urlaubMindestAn() || !istTeilzeit(ma)) return null;
+   [NEUF] src/lib/vertrag.js: urlaubMindestAn  ← if (!urlaubMindestAn()) return anspruch;
+   [NEUF] src/lib/vertrag.js: arbeitstageProWoche  ← if (arbeitstageProWoche(ma) == null) return { code: "fehlt" };
+   [AILLEURS] src/lib/vertrag.js: isInteger  ← return Number.isInteger(n) && n >= 1 && n <= 7 ? n : null;
+   [AILLEURS] src/lib/vertrag.js: anspruch  ← return mindest != null && anspruch != null && anspruch < mindest ? mindest : anspruch;
+   [NEUF] src/lib/vertrag.js: angehoben  ← return roh < mindest ? { code: "angehoben", vorher: roh, mindest } : null;
+   [NEUF] src/lib/vertrag.js: urlaubMindestAnwenden  ← urlaubMindestAnwenden(ma, eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null));   // P1 P54 (b) 
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: Mindesturlaub, Urlaubsanspruch auf den gesetzlichen Mindesturlaub angehoben, angehoben  ← : `${tt("Urlaubsanspruch auf den gesetzlichen Mindesturlaub angehoben")}: ${h.vorher} → ${h.mindest}`;
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: Mindesturlaub, gesetzlicher  ← : h.code === "fehlt" ? tt("Arbeitstage pro Woche fehlen — kein gesetzlicher Mindesturlaub geprüft")
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: Tage/Wo.  ← <ZahlFeld className="inp cell stkl" nachkomma={0} min={1} max={7} disabled={disabled} placeholder={tt("Tage/Wo.")}
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: urlaubMindestHinweis  ← const h = urlaubMindestHinweis(ma);
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: Arbeitstage pro Woche (gesetzlicher Mindesturlaub: 4 × Tage), Mindesturlaub, gesetzlicher  ← const titel = !h ? tt("Arbeitstage pro Woche (gesetzlicher Mindesturlaub: 4 × Tage)")
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: ArbeitstageProWocheFeld  ← export default function ArbeitstageProWocheFeld({ ma, disabled = false, onSetzen }) {
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: arbeitstageFeldSichtbar  ← if (!arbeitstageFeldSichtbar(ma)) return null;
+   [IMPORT-FICHIER] src/modules/lohn/ArbeitstageProWocheFeld.jsx: ZahlFeld
+   [IMPORT-FICHIER] src/modules/lohn/ArbeitstageProWocheFeld.jsx: arbeitstageFeldSichtbar, arbeitstageProWoche, urlaubMindestHinweis
+   [IMPORT-FICHIER] src/modules/lohn/ArbeitstageProWocheFeld.jsx: tt
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: lohn.vertrag.arbeitstage  ← return (<span className="no-print" data-anker="lohn.vertrag.arbeitstage" title={titel}>
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: arbeitstageProWoche, } onWert={(v) => onSetzen && onSetzen(v ===   ← value={arbeitstageProWoche(ma) ?? ""} onWert={(v) => onSetzen && onSetzen(v === "" || v == null ? null : Number(v))} />
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: Mindesturlaub, angehoben  ← {h && h.code === "angehoben" && <span className="wchip blue">{`${tt("Mindesturlaub")} ${h.mindest}`}</span>}
+   [NEUF] src/modules/lohn/ArbeitstageProWocheFeld.jsx: Tage/Woche fehlen  ← {h && h.code === "fehlt" && <span className="wchip orange">{tt("Tage/Woche fehlen")}</span>}
+   [NEUF] src/modules/lohn/einstellungen/katalog.js: LOHN_EINSTELLUNGEN_RECHT_STANDARD  ← export const LOHN_EINSTELLUNGEN_RECHT_STANDARD = Object.freeze(["master", "lohn"]);
+   [NEUF] src/modules/lohn/einstellungen/katalog.js: , wert: LN_VMA.satz, standard: `${LN_VMA.satz} €`, min: 0, max: VMA_DEF.satz, warnung:   ← { id: "A15-ln-vma-satz", erklaerung: "Der Betrag der Pauschale in den Lohnnachweisen. Höchstens der gesetzliche Satz.", 
+   [NEUF] src/modules/lohn/einstellungen/repository.js: LOHN_EINSTELLUNGEN_RECHT_STANDARD  ← export const darfLohnEinstellungen = (drole) => rechtOderStandard(LOHN_EINSTELLUNGEN_RECHT, drole, LOHN_EINSTELLUNGEN_RE
+   [IMPORT-FICHIER] src/modules/lohn/einstellungen/repository.js: LOHN_EINSTELLUNGEN_RECHT_STANDARD
+   [NEUF] src/modules/lohn/nachweis.js:  && (arbeit || (arbeit = arbeitsTageVon(einsaetze, ma && ma.name, monat, heute === undefined ? berlinTag(new Date()) : heute))).has(iso)) re  ← jeTag(a.von, a.bis, (iso) => { if (a.typ === "krank" && !krankVerdraengtUrlaub(a) && urlaubTage.has(iso)) return; if (ku
+   [NEUF] src/modules/lohn/urlaubKuerzung.js: STANDARD_ROLLEN  ← const STANDARD_ROLLEN = ["lohn", "master"];   // le standard du catalogue, tant que la table vivante ne l'a pas
+   [NEUF] src/modules/lohn/urlaubKuerzung.js: STANDARD_ROLLEN  ← export const darfKuerzungEntscheiden = (drole) => !!drole && hatRecht(URLAUB_KUERZUNG_RECHT, drole, STANDARD_ROLLEN);
+## n°564 m3/t42-ma-a-1114 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°566 m3/t42d-plan-b-1114 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°568 m3/t44-41-p37-1116 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°569 m3/t44-41-p38-1116 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°570 m3/t44-41-p38-1116b : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°571 m3/t44-41-p39-1116b : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°572 m3/t44-41-p47-1116 : NEUF 1 · AILLEURS 1 · IMPORT-FICHIER 0
+   [AILLEURS] src/lib/roles.js: PLAN_ANSICHT  ← const s=DROLE_START[drole];  if(wahl===PLAN_ANSICHT&&allow.includes(PLAN_ANSICHT))return PLAN_ANSICHT;   // QCM F15 : « 
+   [NEUF] src/lib/roles.js: ; export const PLAN_ANSICHT=  ← export const LAGE_ANSICHT="lage"; export const PLAN_ANSICHT="plan";   // QCM F15 : l'écran que la Lage remplaça pour tou
+## n°573 m3/t44-41-sm04-1116 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°577 m3/t44-p90-1116 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°614 hotfix/anmeldung-speicher-voll : NEUF 5 · AILLEURS 0 · IMPORT-FICHIER 0
+   [NEUF] src/i18n.auto.js: Bu tarayıcının belleği dolu — bunun nedeni şifren DEĞİL. Lütfen işletmeciye haber ver.  ← "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "Bu tara
+   [NEUF] src/i18n.auto.js: La mémoire de ce navigateur est pleine — cela ne vient PAS de ton mot de passe. Merci d'informer l'exploitant., informer  ← "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "La mémo
+   [NEUF] src/i18n.auto.js: Memoria acestui browser este plină — NU este din cauza parolei tale. Te rugăm să informezi operatorul., informezi, operatorul  ← "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "Memoria
+   [NEUF] src/i18n.auto.js: Pamięć tej przeglądarki jest pełna — to NIE wina Twojego hasła. Poinformuj operatora., Poinformuj, operatora  ← "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "Pamięć 
+   [NEUF] src/i18n.auto.js: This browser's storage is full — this is NOT because of your password. Please inform the operator., operator  ← "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "This br
+## n°650 fix/cockpit-k11-schichtglocke : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°684 hotfix/safari-update : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°696 coord/hotfix-kaskade-ca85 : NEUF 4 · AILLEURS 0 · IMPORT-FICHIER 0
+   [NEUF] src/components/OfflineLeiste.jsx: )}</button>{meldung && <span className=  ← const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.cli
+   [NEUF] src/lib/baustelleCascade.js: NACH_DEM_LOT  ← const NACH_DEM_LOT = Object.freeze(["chat", "dateien", "dateiindex", "speicher", "glocke"]);
+   [NEUF] src/lib/baustelleCascade.js: NACH_DEM_LOT  ← const nurZweige = offen.filter((z) => !NACH_DEM_LOT.includes(z));
+   [NEUF] src/lib/baustelleCascade.js: NACH_DEM_LOT  ← return { erlaubt: true, grund: null, nurZweige, gesperrt: offen.filter((z) => NACH_DEM_LOT.includes(z)), kaesten };
+## n°697 coord/hotfix-kaskade-prod : NEUF 4 · AILLEURS 0 · IMPORT-FICHIER 0
+   [NEUF] src/components/OfflineLeiste.jsx: )}</button>{meldung && <span className=  ← const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.cli
+   [NEUF] src/lib/baustelleCascade.js: NACH_DEM_LOT  ← const NACH_DEM_LOT = Object.freeze(["chat", "dateien", "dateiindex", "speicher", "glocke"]);
+   [NEUF] src/lib/baustelleCascade.js: NACH_DEM_LOT  ← const nurZweige = offen.filter((z) => !NACH_DEM_LOT.includes(z));
+   [NEUF] src/lib/baustelleCascade.js: NACH_DEM_LOT  ← return { erlaubt: true, grund: null, nurZweige, gesperrt: offen.filter((z) => NACH_DEM_LOT.includes(z)), kaesten };
+## n°699 coord/refonte-fix-b : NEUF 0 · AILLEURS 1 · IMPORT-FICHIER 0
+   [AILLEURS] src/styles/refonte/szene.js: anywhere  ← ${MB} .mod-bereich .ln-card-t{white-space:normal;overflow-wrap:anywhere;text-align:left}
+## n°713 coord/css-mobile-a929 : NEUF 0 · AILLEURS 2 · IMPORT-FICHIER 0
+   [AILLEURS] src/styles/mobilFein.js: anywhere  ← .maapp .mahead .ma-name{white-space:normal;text-overflow:clip;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box
+   [AILLEURS] src/styles/mobilFein.js: anywhere  ← .mz-zeile-kopf>.mz-name{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+## n°716 coord/ln-ml1 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°735 a/l-revue-b-1111 : NEUF 4 · AILLEURS 0 · IMPORT-FICHIER 0
+   [NEUF] src/lib/dokument/ablage.js: strengHier  ← const strengHier = await strengAktiv({ schalter });
+   [NEUF] src/lib/dokument/ablage.js: strengHier  ← if (strengHier ? istUnterwegs(dok) : istVerteilt(dok)) {
+   [NEUF] src/lib/dokument/register.js: rohRolle  ← const rohRolle = txt(d.rolle);
+   [NEUF] src/lib/dokument/register.js: rohRolle  ← const rolle = rohRolle ? rohRolle.toLowerCase() : "original";
+## n°736 a/rev-dateien-1111 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°737 a/rev-fahrgemeinschaft-1111 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°744 m2/hotfix-team-css-1111 : NEUF 1 · AILLEURS 0 · IMPORT-FICHIER 0
+   [NEUF] src/modules/dispoteam/komm/kommRahmen.css: allure du redessin est intacte, et 44 au doigt est plus près de la messagerie dont <NOM> a demandé l  ← souris l'allure du redessin est intacte, et 44 au doigt est plus près de la messagerie dont <NOM> a demandé l'allure. 
+## n°771 a/u-app3-h-1111 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°773 m1/ba-01-ma-propre-1112 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°774 m1/ba-02-dispo-1111 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°777 m1/ba-04-t01-ohne-netz-1112 : NEUF 4 · AILLEURS 1 · IMPORT-FICHIER 0
+   [AILLEURS] src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx: anhangOderOhneNetz  ← const an = await anhangOderOhneNetz(id, pf);   // hors ligne, le binaire attend dans la file des fichiers (IndexedDB), j
+   [NEUF] src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx: ohneFoto  ← if (an.gespeichert) fotoDatei = id; else ohneFoto = true;
+   [NEUF] src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx: ohneFoto  ← let fotoDatei = null; let ohneFoto = false;
+   [NEUF] src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx: ohneFoto  ← setFertig({ ...r, ohneFoto });
+   [NEUF] src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx: ohneFoto  ← {fertig.ohneFoto && <p className="mx-sd-warn sm">{tt(FOTO_SPAETER_TEXT)}</p>}
+## n°783 m3/ln-ordre-w1-1112 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°784 m3/ln-ordre-w1-2-1112 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°785 m3/ln-ordre-w3-1112 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°786 m3/ln-ordre-w3-2-1112 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°787 m3/ln-ordre-w6-1112 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°802 m1/a3-lib-fix-1113 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°807 m2/verw-c-38-1113 : NEUF 0 · AILLEURS 1 · IMPORT-FICHIER 1
+   [AILLEURS] src/modules/kraftstoff/schaetzQuellen.js: continue  ← if (vu.has(t)) continue;
+   [IMPORT-FICHIER] src/modules/kraftstoff/schaetzQuellen.js: tagEnde
+## n°820 m4/t40-socle-1114 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°823 m4/t41-a11y-1114 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°827 m4/t42-a11y-1114 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°834 m5/t41-c8-unterkunft-1114 : NEUF 0 · AILLEURS 3 · IMPORT-FICHIER 0
+   [AILLEURS] src/modules/unterkunft/entscheidungRoh.js: listeAus  ← const listeAus = (roh, feld) => (Array.isArray(roh) ? roh
+   [AILLEURS] src/modules/unterkunft/entscheidungRoh.js: listeAus  ← export const ukEntscheidungenAus = (roh) => listeAus(roh, "entscheidungen");
+   [AILLEURS] src/modules/unterkunft/entscheidungRoh.js: listeAus  ← export const ukKandidatenAus = (roh) => listeAus(roh, "kandidaten");
+## n°839 m5/t42-leerstand-1114 : NEUF 0 · AILLEURS 3 · IMPORT-FICHIER 0
+   [AILLEURS] src/modules/unterkunft/entscheidungRoh.js: listeAus  ← const listeAus = (roh, feld) => (Array.isArray(roh) ? roh
+   [AILLEURS] src/modules/unterkunft/entscheidungRoh.js: listeAus  ← export const ukEntscheidungenAus = (roh) => listeAus(roh, "entscheidungen");
+   [AILLEURS] src/modules/unterkunft/entscheidungRoh.js: listeAus  ← export const ukKandidatenAus = (roh) => listeAus(roh, "kandidaten");
+## n°865 m5/t41-ks04-fix-1115 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 1
+   [IMPORT-FICHIER] src/modules/kraftstoff/repository.js: AUSNAHME_ZEUGEN
+## n°867 m6/diag-gel41-gatesweep-f6-1115 : NEUF 7 · AILLEURS 0 · IMPORT-FICHIER 0
+   [NEUF] src/diagnose/gate-sweep.json: 2026-11-15T14:45:32.143Z  ← "erzeugtAm": "2026-11-15T14:45:32.143Z",
+   [NEUF] src/diagnose/gate-sweep.json: :16196178},  ← "herkunft": {"leser":"scripts/v10/lauf4/register-spalten.mjs","leserEmpreinte":"897cf5f1","regeln":"quatre états (PASS, 
+   [NEUF] src/diagnose/gate-sweep.json: :4804,  ← "summe": {"portes":763,"gruen":4804,"rot":74,"ohne":3515},
+   [NEUF] src/diagnose/gate-sweep.json: :3945,  ← "summeSpalten": {"banc":{"pass":3945,"fail":30,"blockiert":2032,"ohneObjekt":106,"nichtGespielt":2280},"ecran":{"pass":2
+   [NEUF] src/diagnose/seiten-abdeckung.json: 2026-11-15T14:52:10.307Z  ← "erzeugtAm": "2026-11-15T14:52:10.307Z",
+   [NEUF] src/diagnose/seiten-abdeckung.json: :16196178},  ← "herkunft": {"leser":"scripts/v10/lauf4/register-spalten.mjs","leserEmpreinte":"897cf5f1","regeln":"quatre états (PASS, 
+   [NEUF] src/diagnose/seiten-abdeckung.json: 2026-12-03|lohn|monat-zu|lohnKlaerungRepository.anlegen#kontrolle  ← {"pdf":68,"profil":"lohn","funktion":"Klärung › Fall anlegen (« Klärung erforderlich »)","szenario":"BE|lohn|lohn-klaeru
+## n°873 m3/t44-41-p44-1116 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°879 m6/ma-status-heute-1117 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°880 m6/nachfuehren-auf-kommando-1117 : NEUF 3 · AILLEURS 0 · IMPORT-FICHIER 0
+   [NEUF] src/modules/phasec/PlanVeraltetLeiste.jsx:  + datum(m.zeitraum) : ,  + m.baustelle :   ← <b>{vorlageName(m.vorlage) || m.vorlage}</b>{m.baustelle ? " · " + m.baustelle : ""}{datum(m.zeitraum) ? " · " + datum(m
+   [NEUF] src/modules/phasec/PlanVeraltetLeiste.jsx: , margin: 0, padding: 0, display:   ← <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "var(--sp-2)" }}>
+   [NEUF] src/modules/phasec/PlanVeraltetLeiste.jsx: wchip orange  ← {" · "}{tt("Version")} {m.version} <span className="wchip orange">{tt("Plan geändert")}</span>
+## n°881 m6/pflicht-liste : NEUF 1 · AILLEURS 0 · IMPORT-FICHIER 0
+   [NEUF] src/modules/ln/components/LnManagementView.jsx: , wi) : undefined} />}{seg ===   ← {seg === "lnw" && pflichtListeAn() && <PflichtListe onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "sta
+## n°910 m6/hotfix-direct-1128 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°913 m6/projektierung-fa-telefon-1118 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°914 m6/projektierung-fa-telefon-1129b : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°926 m6/hf-entzogen-karte-1119 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0
+## n°927 m6/hf-entzogen-karte-2-1120 : NEUF 0 · AILLEURS 0 · IMPORT-FICHIER 0

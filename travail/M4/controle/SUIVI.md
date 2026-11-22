@@ -4847,3 +4847,26 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Les 2 bancs sont VERTS 27/27 sur la prod 1b24 : les 2 rouges viennent du lot.
   - Constat : l'en-tête de la migration annonce une ACL postgres + authenticated, alors que la prod a aussi le rôle service (mesure M6). La greffe garde l'ACL en place, donc c'est sans effet ; corriger le texte.
 - 08:42Z · Relève : statut-perime = 0 (1b24). sakra ×3 CLOSE (déjà). **n°81 @8c86a09301 : CONFORME CTRL.** Le diff contre dc5d964059 se limite à 3 renommages et 4+/4− (imports, fiche), sans code ni SQL. heritage et les 2 bancs du lot rejoués : 35/35. Le reste de ma revue de dc5d (migration, inverse, 239 voisins) tient. → 3 sur 3 (M3 4lgs, M8 auteur). Staging possible selon les conditions M3 (md5 avant au bus, inverse joué au staging, r9 en lecture), dans l'ordre de M3 : après n°981 et au_fehlt.
+- 08:46Z · **AUDIT : les 59 ABSORBÉS hors paie sont LUS** (fichier M3 ls08, 554 lignes, contre la prod 3208 ; vérifications sur 1b24).
+  - Méthode : lecture des lignes, plus un tri par signes. Pour chaque ligne absente, je cherche chaque identifiant de 8 caractères ou plus et chaque chaîne de 6 ou plus dans le MÊME fichier prod, puis dans TOUTE la prod. Pour un import, je vérifie chaque nom dans le fichier prod. Résultat : travail/M4/controle/audit59-signes-absents.txt (noms remplacés par <NOM>).
+  - **40 lots : 0 signe absent.** Leur code est en prod sous une autre forme. Sondés à la main : n°545 Übertrag, n°557 Reklamieren, n°541 Sakra-Kanal, n°561 ohneZiel → présents. **ABSORBÉ CONFIRMÉ.**
+  - **12 lots lus et couverts** :
+    - n°572 et n°560 : PLAN_ANSICHT est passé dans startWahl.js l.57.
+    - n°807 : déplacé dans schaetzNahe.js.
+    - n°865 : ausnahmeNachAbschluss est en prod (repository.js l.3819).
+    - n°777 : ohneFoto est en prod.
+    - n°834 et n°839 : listeAus réécrit, ukKandidatenAus présent.
+    - n°699 et n°713 : les règles CSS existent sous une autre forme.
+    - n°744 : un commentaire seulement.
+    - n°867 : JSON de diagnostic généré.
+    - n°880 et n°881 : « Plan geändert » et PflichtListe sont présents.
+    → **ABSORBÉ CONFIRMÉ.**
+  - **n°614** : ABSORBÉ, avec un constat. Le message allemand « Speicher voll » est en prod (sessionMeldungen.js l.58), mais ses 5 traductions manquent dans i18n.auto.js. C'est un défaut d'écran mineur pour qui n'a pas l'allemand ; à suivre avec la prochaine régénération i18n.
+  - **n°561** : ABSORBÉ avec EXCEPTION. Le code absent est la part client de l'ARCHIV (plan.woche_archivieren : archivKvSperre, WOCHE_ARCHIVIERT_TEXT). Elle est caduque : le propriétaire a retiré plan_woche_archivieren le 15.11, comme pour n°978. Le reste est couvert. M3 doit confirmer l'exception.
+  - **n°563 m3/t42-lm-1114 : C'EST DE LA PAIE**, mal rangée en hors paie : vertrag.js P54b (urlaub_mindest_teilzeit, ABANDONNÉ par le propriétaire le 17.11), le katalog des LohnEinstellungen, LOHN_EINSTELLUNGEN_RECHT_STANDARD, nachweis.js. → à M3.
+  - **À RÉÉCRIRE, sous réserve de la mesure E2 (comportement absent)** :
+    - n°559 : nach_versand dans le Plan du MA ; c'est confirmé, LOT NEUF (pas de paie, selon M3 ls08).
+    - n°696 et n°697 : coord/hotfix-kaskade. NACH_DEM_LOT (les branches chat, dateien, dateiindex, speicher, glocke bloquées après le lot) est absent ; la prod n'a que nurZweige.
+    - n°735 a/l-revue-b-1111 : ablage.js strengHier (istUnterwegs ou istVerteilt) et register.js rohRolle, rôle « original » par défaut.
+  - **Bilan des 59 : 54 ABSORBÉ (dont 1 avec constat et 1 avec exception), 1 reclassé PAIE, 4 À RÉÉCRIRE.**
+  - Limite déclarée : le tri par signes ne voit pas une condition changée dont tous les noms existent déjà dans le fichier. J'ai lu les 554 lignes et je n'en ai pas vu d'autre, mais ce n'est pas une preuve par banc.
