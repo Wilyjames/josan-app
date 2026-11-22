@@ -1938,6 +1938,9 @@
     ],
     "20261122080000": [
       "koerper:app_state_ma_wkarte_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text, p_team boolean)"
+    ],
+    "20261122100000": [
+      "koerper:app_state_ma_wkarte_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text, p_team boolean)"
     ]
   },
   "jamais": {
