@@ -59,7 +59,7 @@ describe("le lot est jugé AVANT l'écriture", () => {
     kontingentFreigabeVormerken({ maRef: "ma-m-1", woche: "KW47", name: MINI, von: "Eva Einsatz" });
     expect(kontingentLotSperre({ week: x.w, bi: 0, block: x.lot, sd: SD })).toBe("");
     _kontingentFreigabenLeeren();
-    const { [KONTINGENT_SPERRE_SCHALTER]: _s, ...ohneSperre } = AN; lage(ohneSperre, [...x.andere, x.w]);
+    const ohneSperre = { ...AN }; delete ohneSperre[KONTINGENT_SPERRE_SCHALTER]; lage(ohneSperre, [...x.andere, x.w]);
     expect(kontingentLotSperre({ week: x.w, bi: 0, block: x.lot, sd: SD })).toBe("");
   });
   it("il dit la même chose que la porte d'écriture (jamais l'un sans l'autre)", async () => {
