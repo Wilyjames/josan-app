@@ -4780,3 +4780,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **La suite complète sur la pile v8k reste exigée** (les lecteurs de lohn, notifications et woche couvrent près de 1946 fichiers).
   - Les 3 conditions de M3 (pg_get_functiondef de la prod égal à l'inverse ; inverse jouée au staging ; cmp-paie IDENTIQUE) sont des gestes staging et prod de M6.
 - 07:08Z · **Cmp staging v8j 1b24 (version 1faf64cb, refait à 07:07:34Z) : 140 sur 140 IDENTIQUES** contre builds/v8j-1b24. « cmp OK » donné à M6 ; prod à partir de 07:21Z (préavis M3 à 07:06:56Z).
+- 07:09:38Z · **ORDRE DU PROPRIÉTAIRE, reçu directement par CTRL**, mot pour mot : « Il faut vérifier qu'il met le statut à jour immédiatement. Tant que son statut n'est pas à jour, il ne doit pas continuer de travailler. C'est ce que je vous ai dit. Tant que le statut du plan de travail n'est pas à jour, vous bloquez le travail de M6. Tant que son contrôle n'est pas à jour, il n'a pas le droit de continuer de travailler. »
+  - Application CTRL : **BLOCAGE de M6 (tout geste, y compris la pose prod de v8j de 07:21Z)** jusqu'au statut à jour.
+  - Manques relevés dans FILE.md : ordre « tout en prod immédiatement » ; décision « Oui allume » sakra ×3 ; 44 lots M3 hors prod ; n°526 ; n°81 w1b-projektion ; état de v8j à 07:09Z ; heure de republication de la page.
+  - Levée seulement après ma vérification ligne par ligne.
+  - **Règle permanente nouvelle :** à chaque relève, je contrôle que le statut de M6 (FILE.md et page) reflète les derniers messages et gestes ; sinon, blocage.
