@@ -155,3 +155,8 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - STAGING 09:20:52Z rejeu 2 (doit être sans effet): [] → [{"m":"7a023889f4a6","acl":"{postgres=X/postgres,svc=X/postgres,authenticated=X/postgres}"}]
 - STAGING 09:20:54Z registre: [{"version":"20261122090000"}]
 - 09:21:03Z → 09:21:29Z STAGING deploy:staging 11013dc8a7 depuis wt-hk (rm -rf dist ; code 0) : version 3097c85a, index-DC2q3Udv.js ; témoin jusqu'à 09:51Z ; cmp CTRL demandé.
+09:47:39.410Z PROD avant: [{"m":"a6f49d5189a6","acl":"{postgres=X/postgres,svc=X/postgres,authenticated=X/postgres}"}]
+09:47:39.414Z → 09:47:40.509Z PROD migration: []
+09:47:41.538Z PROD après: [{"m":"7a023889f4a6","acl":"{postgres=X/postgres,svc=X/postgres,authenticated=X/postgres}"}]
+09:47:41.542Z PROD registre: [{"version":"20261122090000"}]
+09:48:43.269Z PROD deploy 11013dc8a7 : 09:47:54.828Z → 09:48:27.062Z, version d5631905, index-DC2q3Udv.js (même build que le staging), code 0
