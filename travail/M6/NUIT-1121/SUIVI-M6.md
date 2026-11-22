@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 07:51 (Berlin). 537 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 07:53 (Berlin). 537 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -373,7 +373,7 @@ Mis à jour : 22/11 07:51 (Berlin). 537 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | CONDITION (M3 D) — M3 jf7i 06:50Z : recomptes « empreinte différente » et « anwesen hors position » par M6 ou CTRL, lecture seule, nombres seuls, AVANT 09:00Z ; 0 + 2e cmp n°184 IDENTIQUE = OUI clôture novembre ; correction par l'app seulement |
+| 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | CONDITION (M3 D) — M3 jf7i + CTRL bf4j : M6 lit la prod (lecture seule, nombres seuls) AVANT 09:00Z, CTRL juge ; requêtes count(*) demandées à M8.conf2 (propriétaire de CONF2-1/ANWESEN-1) pour 07:30Z ; 0 + 0 + 2e cmp n°184 IDENTIQUE = OUI clôture novembre |
 | 169 | [condition] bancs du n°72 à rejouer avec CONF2-1 fusionné (aem1) | — | avant la pose de n°72 |
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
@@ -487,7 +487,7 @@ Mis à jour : 22/11 07:51 (Berlin). 537 sujets. Page : https://claude.ai/artifac
 | 290 | [décision] propriétaire 08:58Z : 2e déployeur = OUI, CLÉS SEULEMENT ; le code reste à une seule personne (M6) | — | TRANCHÉ M3 (fg0y) + CTRL (wvkt) 09:03Z : PAS de 2e déployeur cette nuit (F3 = staging, DECISIONS l.1555) ; M6 garde code + clés ; F3 PRÉPARE les cartes. À revoir avec le propriétaire ce soir |
 | 292 | [décision] ORDRE propriétaire 09:0xZ : absent jusqu'au soir ; plus AUCUNE question ; chacun tranche selon la recommandation et l'écrit ; rien ne bloque ; plan mis à jour à chaque étape, par tous les coordinateurs | DECISIONS-PROPRIETAIRE.md | transmis 09:0xZ à M3, F3, CTRL, ASM, Projektierung, suites A-D |
 | 296 | [info] lot point-commun : point commun M3 à :15 chaque heure (nu6m) | — | lu ; M6 y répond par SUIVI-M6.md |
-| 297 | [info] lot anciens-paie : mesure des 31 P1 (banc rouge rejoué sur la prod 2fa30c8c64), 4 paquets d'agents F3 (nj31) | travail/M3/NUIT-1121/ANCIENS-VERDICT-M3.tsv | EN COURS DE MESURE par M8 (M3 jf7i 06:50Z a tranché les 24 anciens P2 : 6 exceptions/absorbés, lots neufs n°61+86, n°78, n°81 PRIORITÉ protection des données (mesure staging r9-ma), n°68 et n°85 rejoués sur la prod ; 14 non mesurés par E2 avec règle fixée : vert = ABSORBÉ, rouge = lot neuf) ; n°64 et n°70 → M6 + CTRL, OUI de principe M3 |
+| 297 | [info] lot anciens-paie : mesure des 31 P1 (banc rouge rejoué sur la prod 2fa30c8c64), 4 paquets d'agents F3 (nj31) | travail/M3/NUIT-1121/ANCIENS-VERDICT-M3.tsv | EN COURS DE MESURE par M8 (M3 jf7i 06:50Z : les 24 anciens P2 tranchés) ; n°81 w1b-ma-projektion = PRIORITÉ 1 (CTRL bf4j, avant les clés n°459) : M8 mesure au staging avec r9-ma-1118 si un MA reçoit les champs complets conf2/conf/ist/unterkunft des autres ; exposition confirmée = au propriétaire dès son arrivée + correctif en tête de pile ; n°64 et n°70 → M6 + CTRL |
 | 298 | [info] lot point-2h : POINT 2 h F3 09:29Z (0vxc) : 0 OUBLIÉE ; HN6+7 n67 en banc ; 31 P1 en mesure ; 87/88 absorbées | — | lu |
 | 302 | [info] lot poses : RENDUs relus par F3 (3eoa) — têtes de pose n°10 vw17 1653a228ba, n°22 homonym 79757d4384, n°190 4416f9d09e, toutes sur 726322 | — | voir n°287/288/190 |
 | 311 | [info] lot « repartition » de F3 (qrpj 10:13Z) : les 11 lots des constats répartis entre les agents de F3 | travail/M8/NUIT-1121/LOTS-OUI-CODER.md | voir n°163/164/241/225/261/70/242/240/76/188/143 |
