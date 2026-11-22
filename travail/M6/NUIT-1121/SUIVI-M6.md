@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 09:46 (Berlin). 995 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 09:48 (Berlin). 996 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -10,12 +10,12 @@ Mis à jour : 22/11 09:46 (Berlin). 995 lots. Page : https://claude.ai/artifact/
 | Couvert par une autre version | 35 |
 | Prochaine pose (v8j) | 6 |
 | Prochain train (v8k) | 4 |
-| Lot neuf à faire | 24 |
+| Lot neuf à faire | 23 |
 | À réécrire si défaut (E2 en attente) | 224 |
 | Retiré ou suspendu : réintégré | 9 |
 | À poser seul | 10 |
-| Train des bancs | 1 |
-| Condition avant geste | 23 |
+| Train des bancs | 2 |
+| Condition avant geste | 24 |
 | Constat à mesurer | 13 |
 | Votre décision | 2 |
 | Fermé · info | 101 |
@@ -638,7 +638,7 @@ Mis à jour : 22/11 09:46 (Berlin). 995 lots. Page : https://claude.ai/artifact/
 | 526 | [banc] ckl-wer-kontrast-1280 stabilisé : rejoue une fois dans un contexte neuf si « point A.1.1 absent » (Vite froid sous charge) ; mesure ≥ 4,5:1 inchangée | m8/nuit-ckl-banc-stabil-1122 @ed7cf3c98a | NON CONFORME — M8 2k7g 06:57Z : preuve sur la build n'a rien mesuré (?dev=dispo n'existe qu'en dev ; 10 contextes arrêtés au choix du profil) ; M8 cherche un chemin dans la build (session de démo, jamais admin) ; pour v8k |
 | 981 | [HOTFIX M3.smart, relais M3 qhuq 08:05Z] « Planung nach Vertrag » : contrat au mois jugé au mois civil, réglage planung:vertrag_kontingent_basis_1122, écran avec les deux sommes ; clé AUS neuve planung:vertrag_kontingent_monat_1122 (avec planung:vertrag_kontingent_1119) ; migration 20261122090000_hf_vertrag_kontingent_basis.sql (greffe) | m3/hf-kontingent-monat-1122 (locale, à pousser après rebase sur 1b24a72e31) | (lot bus n981) HOTFIX ÉLARGI (ordre du propriétaire à M3.smart, relais M3 g2ks 08:45Z : « Planung nach Vertrag créait des problèmes de Bestätigung et de comptes ; des Schichten ont disparu ; corrige tout, même Zwilling et Plan senden ; ça va en hotfix ») : branche A m3/hf-kontingent-monat-1122 = 3 corrections CTRL + (4) jugement avant « bitte bestätigen » + (5) écran non modifié après refus ; branche B m3/hf-plan-senden-uebertragen-1122 = (6) Überschreiben sans avis + (7) Plan senden, clés AUS neuves, pose juste après A. QUESTION à CTRL + M8 (majorité) : éteindre la sperre si A n'est pas en prod à 10:00Z (avis M3 : non tout de suite, oui à 10:00Z). — REVUE CTRL v2p1 08:32Z : À REPRENDRE (2 rouges de forme : docs/schalter/ETAT-CIBLE.json sans read_from / planung:vertrag_kontingent_monat_1122 ; artefact leser-anker-poser ⑬ à régénérer 4 973 → 4 971 ; en-tête ACL à corriger) → PAS DE STAGING avant la nouvelle tête de M3.smart ; ordre de pose CTRL : migration (md5 après 7a023889f4a6) → deploy → cmp → clé → +5 1054 → cmp-paie. — RENDU M3.smart @bcd2d6afe7 (relais M3 dkfo 08:15Z ; rebasé sur 1b24, 7 commits) ; OUI temps M3 ; 91 bancs Baukasten VERT (l8ud). ORDRE DU PROPRIÉTAIRE à M3.smart : « Livre ça déjà avec la clé allumée… c'est prioritaire » → planung:vertrag_kontingent_monat_1122 = an À LA POSE, même fenêtre. RELEVÉ PROD 08:20Z : md5 pg_get_functiondef(vertrag_kontingent_regelung_setzen(text,text)) = a6f49d5189a678ef… = attendu ; ACL {postgres, service_role, authenticated = X} ; planung:vertrag_kontingent_1119 = an (la clé mois aura effet) ; monat_1122 et basis_1122 absentes. STAGING lu 08:22Z : même md5 a6f49d5189a6, même ACL (postgres, rôle service, authenticated), 1119 = an, dernière migration 20261121130000. Worktree wt-hk @bcd2d6afe7 prêt. NOTE : l'en-tête de la migration annonce l'ACL PGlite sans le rôle service ; la greffe (create or replace) garde l'ACL réelle. À FAIRE : revue CTRL (e1, migration, inverse, cmp-paie) ; staging + inverse joué (md5 + ACL) ; cmp-paie 1b24 → bcd2d6afe7 avec la clé an : IDENTIQUE (08:27Z, 80919caad6d7, 39 lignes) ; OUI CARTE M3 ÉCRIT (6ing 08:22Z : cible 1054 = 1053 d39987a8861a + planung:vertrag_kontingent_monat_1122 = an SEULE ; basis_1122 reste absente) ; prod ; +5. Place : MAINTENANT (après sakra ×3), avant au_fehlt |
 
-## Lot neuf à faire (24)
+## Lot neuf à faire (23)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -661,7 +661,6 @@ Mis à jour : 22/11 09:46 (Berlin). 995 lots. Page : https://claude.ai/artifact/
 | 451 | [constat] OUBLI n°449-4 PAIE : ob01-appjsx-2, partie u-app3-c — garde « abgerechnet » en mois clos (lohn:toggleab_garde_1119), id de la bonne fiche (App.jsx:16451 maByName… |  | m6/hf-oublis-ob01-appjsx-2-1119 / PAIE, app / (lot bus n451) EXCEPTION M3 « inerte » s3r0 (clés toggleab_garde + material_woche_verbrauch AUS) ; -1 remplacée par -2 (0f1s) ; aucun allumage sans recalage ; App.jsx:16451 maByName /  / name = risque latent ancien, recalage avec la garde sous AUS après v8j |
 | 453 | [constat] OUBLI n°449-5 : hf-lenteur-2-7-b, lots de vitesse 2 à 7 (5 clés perf AUS) ; CONFORME retiré (rf9b) | m6/hf-lenteur-2-7-b-1119 | (lot bus n453) EXCEPTION M3 « inerte » (rn1l) ; aucun allumage sans recalage |
 | 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) TRI rendu ; 11 AUS voulus + gehalten_verlauf INERTE exceptés ; 25 PLANIFIÉES M3 ; 25 PLANIFIÉE M6/CTRL + 4 À TRANCHER (CTRL juge) ; clé 1 waechter : preuve (d) M8 CONFORME (CTRL qn2x, M3 w3bd) ; conséquence acceptée : rappels AU seulement si un profil qui écrit ouvre Abwesenheiten → conditions M3 (a) compte +24 h des Krank sans AU sans cloche (M6, contrôlé CTRL), (b) phrase au bilan du propriétaire ; reste : volet silence r9-buero staging, pg_proc, err24, cmp-paie, carte CTRL, OUI carte M3, GO CTRL ; après v8j + son +5 |
-| 972 | [DÉFAUT VIVANT EN PROD] ancien n°32 (G20) : l'Ergänzung d'un MA ne s'inscrit pas (côté MA) ; le banc de la prod le marque lui-même it.fails « OUVERT » (E2 M8 : 74/78) | fix/luecken-dokumente @92ba0aa9e5 | LOT NEUF (M3 iy2l/rjhw 07:22Z ; n°390 l'avait classé abandonné, M3 change) : M8 décrit en 3 lignes ce qu'est l'Ergänzung G20 et si elle touche les heures ; si temps/paie : clé AUS, R9, cmp-paie, OUI M3 ; sinon CTRL + M6 ; APRÈS n°81 |
 | 980 | [constat M3 jerf 08:05Z] n°81 : sous la clé, le Sakra voit encore le motif « Krank gemeldet » d'un collègue (grundId gardé dans n°81, aucun écran ne change) | — | (lot bus n980) OUI CODER M3 (88an 08:42Z) : lot séparé sous clé AUS neuve ; sous AN la part Sakra (équipe, durchfuehrung) reçoit « abwesend » au lieu du grundId d'un collègue ; MA lui-même, Dispo et Verwaltung voient toujours le vrai motif ; banc rouge/vert + témoins « Dispo inchangée » et « aucune Bestätigung touchée » ; greffe APRÈS la pose de n°81 (md5 + ancres + inverse). EN CODE chez M8 (ordre « Corrige tt ») |
 | 985 | [LOT NEUF hors paie, M3 otkm 08:31Z] n°559 m3/t40-p25-cma-1114 : nach_versand sur Plan.jsx — l'écran doit suivre le refus déjà fait par le serveur | à écrire | LOT NEUF sous la clé existante schicht:nach_versand_streng (pas de clé neuve) ; décision CTRL + M6 ; J2 |
 | 987 | [LOT NEUF k11, M8 sutr + OUI CODER M3 5k7c 08:37Z] n°650 fix/cockpit-k11-schichtglocke : DÉFAUT LATENT confirmé — un avis schicht_zuweisung/schicht_aenderung à ziel partiel garde « Bestätigen/Ablehnen » ; l'acquittement le passe erledigt/abgelehnt SANS Bestätigung écrite (K11.7) | à coder par M8 | OUI CODER M3 : clé AUS neuve, AUS = octet pour octet, banc rouge→vert sur 3 formes de ziel partiel, témoins (ziel complet ; aucune Bestätigung écrite ni effacée), App.jsx non touché si possible. PRIORITÉ selon la mesure M6 en prod (comptage seul) : > 0 → après hotfix + au_fehlt, avant n°81 ; = 0 → J2 après n°452. MESURE M6 08:38Z (prod, lecture seule, comptage) : 71 avis à ziel partiel sur 539 avis Schicht — tous de la forme {view} seule (66 schicht_zuweisung, dernier 12.11 ; 5 schicht_aenderung, dernier 30.10), tous ouverts et non lus ; 0 à ziel vide → > 0 : PRIORITÉ après hotfix + au_fehlt, AVANT n°81 (règle M3) ; CONFIRMÉ M3 88an : forme {view} au banc ; les 71 avis restent ouverts après la pose (le correctif change les boutons, n'efface rien), leur sort se décide à part, jamais par SQL |
@@ -925,13 +924,14 @@ Mis à jour : 22/11 09:46 (Berlin). 995 lots. Page : https://claude.ai/artifact/
 | 202 | [lot] n°145 : une reprise au lieu de trois sur 503/520 (postgrest-js), src/supabase.js l.60, clé neuve AUS (1a7s) | m8/nuit-lese-reprise-1121 @a2f1d1f1de | RENDU (ocn5) ; clé netz:lese_reprise_einmal_1121 AUS ; OUI M3 POSE (8w7l) ; SEUL ; ALLUMAGE : banc « Lesefehler Lohn » à écrire par M8 (9qhd, HN6 : lecture échouée de state:conf2/ist/anwesen/zeitbefunde → état visible sur Lohn-Monat) |
 | 213 | [constat] M3 : le serveur ne rend au Sakra que SES lignes de state:anwesen ; le motif reconduit et la garde « Sakra hebt Qualifizierung nicht auf » de melden lisent une case vide (f19u, envoyé à M3 par F3) | — | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 
-## Train des bancs (1)
+## Train des bancs (2)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 309 | [lot] R4 (ancien n°33) : banc de la prod rétabli tel quel, porte déjà G1 sous lohn:nachweis_eigene_zeilen_1114, 6/6 → ABSORBÉ (banc seul) | m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac | train des bancs |
+| 972 | [DÉFAUT VIVANT EN PROD] ancien n°32 (G20) : l'Ergänzung d'un MA ne s'inscrit pas (côté MA) ; le banc de la prod le marque lui-même it.fails « OUVERT » (E2 M8 : 74/78) | fix/luecken-dokumente @92ba0aa9e5 | (lot bus n972) M8 6eh2 + M3 ruri 08:48Z : PAS de la paie (audit/qualité seulement), PAS un défaut vivant — le banc it.fails rejoue un geste périmé (écrire sur la fiche d'autrui, interdit depuis le choix A du 12.11) ; le vrai chemin (fiche neuve rangée en Ergänzung sous nk:zweite_meldung, an en prod) est couvert 27/27. Correctif = BANC SEUL, hors paie (m8/nuit-g20-banc-reel-1122) → CTRL ; pas de pose d'app |
 
-## Condition avant geste (23)
+## Condition avant geste (24)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -958,6 +958,7 @@ Mis à jour : 22/11 09:46 (Berlin). 995 lots. Page : https://claude.ai/artifact/
 | 992 | [clé à juger pour allumage, M3 a0kn 08:45Z] kraftstoff:rueckzahlung_nur_genehmigt — code en prod, comportement non (n°719) | (prod read_from) | À JUGER : G3, cmp-paie, OUI M3 si paie ; carte CTRL |
 | 993 | [clé à juger pour allumage, M3 a0kn 08:45Z] porte C15 e18_01 — code en prod, comportement non (n°717) | (prod read_from) | À JUGER : nom exact de la clé à lire dans RESULTAT-11.tsv ; G3, cmp-paie, OUI M3 si paie |
 | 994 | [clé à juger pour allumage, M3 a0kn 08:45Z] 4 clés material:* — code en prod, comportement non (n°749) | (prod read_from) | À JUGER : noms à lire dans RESULTAT-11.tsv ; G3, cmp-paie ; carte CTRL |
+| 996 | [DÉCISION MAJORITÉ M3 + M8, ruri/6eh2 08:48Z] porte planung:vertrag_kontingent_sperre_1119 (an en prod) : risque (5) « après un refus, l'écran reste modifié, la semaine entière renvoyée est refusée, tout disparaît au rechargement » | (prod read_from) | COMPTAGE M6 EN COURS (prod, lecture seule, nombres seuls) : refus de la porte sur 24 h et, parmi eux, ceux suivis d'un renvoi de semaine refusé. ≥ 1 cas (5) → perte EN COURS : sperre ÉTEINTE SEULE tout de suite (un geste read_from, carte avant/après, cmp-paie), retour = la rallumer, propriétaire prévenu, aucun droit retiré. 0 → la porte reste ; échéance 10:00Z si la branche A n'est pas en prod |
 
 ## Constat à mesurer (13)
 
