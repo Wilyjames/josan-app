@@ -131,7 +131,7 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     pruefungen.push(adresse
       ? { art: "empfaenger", stand: PRUEFUNG.OK, text: "Empfänger gefunden." }
       : { art: "empfaenger", stand: PRUEFUNG.VERWEIGERT, text: "Empfänger unbekannt: niemand bekäme die Nachricht." });
-    const k = txt(auftrag.id) === "nachricht-senden" ? null : ketteVorschlag(befehl, l, t, txt(a.an) || txt(l.person));   // lot 7 : un message ne gagne aucune étape
+    const k = txt(auftrag.id) === "nachricht-senden" && nachrichtVorabAn() ? null : ketteVorschlag(befehl, l, t, txt(a.an) || txt(l.person));   // lot 7 : un message ne gagne aucune étape
     if (k) {
       auftrag = { ...auftrag, schritte: [...auftrag.schritte, k.schritt],
         ...(Array.isArray(auftrag.vorschau) ? { vorschau: [...auftrag.vorschau, k.schritt.text] } : null) };
