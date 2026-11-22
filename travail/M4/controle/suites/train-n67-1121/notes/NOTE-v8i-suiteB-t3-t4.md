@@ -6,3 +6,6 @@ T4 : EXIT=1 SANS test rouge · Test Files 1147 passed | 1 skipped · Tests 10363
 - 1148 fichiers sur 1149 ont un résultat : UN FICHIER N'EN A PAS.
 - B relance la T4 (demande M6 03:45Z). Si le worker meurt encore, B trouve le fichier manquant et le joue seul.
 - dokumente-seit-pglite (T5) : CLOS par CTRL, c'est du bruit (code mesuré et banc identiques octet pour octet).
+
+## 03:52Z — T4 : fichier sans résultat = m2-s-realtime/app-state-stempel-pglite.test.js (4 tests « pending », worker mort ; ce n'était PAS des sautés, correction suite-B). Shard 4/8 recalculé : 1149/1149 fichiers présents.
+## Verdict CTRL 03:52Z : T4 CLOSE. app-state-stempel-pglite seul sur 3208, 2 passages, 17/17 verts ; 563b..3208 vide sur m2-s-realtime/ et supabase. Le rejeu de B ne bloque plus (il dira seulement si le worker meurt encore).
