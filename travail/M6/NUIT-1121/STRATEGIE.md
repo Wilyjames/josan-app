@@ -11,28 +11,37 @@
 4. Clés, une à la fois : d'abord les 3 sakra (votre OUI), puis les clés de paie de M3 dans son ordre, puis les autres.
 5. Lots neufs trouvés par les mesures : trains v8l, v8m, v8n.
 6. En parallèle, toute la journée : les mesures de M8, en lecture seule.
+## Ce que v8j change pour les utilisateurs
+- Le Leistungsnachweis accepte une photo (JPG ou PNG) : elle est convertie en PDF avant le contrôle.
+- Le bouton or de l'écran employé devient lisible (contraste 3,6 → 5,3).
+- Les onglets du chef d'équipe affichent leurs compteurs.
+- Le chat d'équipe dit « Zu viele Nachrichten… » au lieu d'une erreur quand on écrit trop vite.
 ## 3. Les 65 clés éteintes (code en prod, app inchangée)
-- 3 sakra et homonymes : votre « Oui allume » → juste après v8j.
-- 24 clés de paie, avec le OUI de M3 : 7 dans son ordre (clé 1 = rappels d'absence), puis 7 + 3 + 7 par niveaux → J1 après-midi à J3.
+- 3 sakra et homonymes : votre « Oui allume » → juste après v8j. À savoir : il y a 1 vrai groupe d'homonymes en prod ; on recompte d'abord les cases sans fiche (12 cases du plan sans maId à vérifier) ; si une case est orpheline, STOP et je vous le dis.
+- 24 clés de paie, avec le OUI de M3 : 7 dans son ordre, puis 7 + 3 + 7 par niveaux → J1 après-midi à J3. À savoir : la clé 1 fait partir les rappels d'absence (AU) seulement depuis un profil qui ouvre l'écran Abwesenheiten, donc MOINS d'envois ; je compte à +24 h ceux qui manquent et je vous le dis.
+- Le message (toast) de renommage attend votre décision (n°528).
 - 25 clés hors paie à allumer, dont 16 de M8 → J2 et J3, une à la fois, jugées par CTRL.
 - 8 clés de l'assistant Josan (lots smart-fin), dont celle qui rend lisible la question tapée → J2.
 - 4 clés à trancher par CTRL → réponse J1.
 - 1 clé éteinte par votre ordre du 15.11 (ligne Verlauf) : elle reste éteinte, sauf si vous dites le contraire.
 ## 4. Les 432 lots de l'audit : une décision pour chacun
-- 47 couverts par une autre version (versions intermédiaires) : décision signée, M8 vérifie la version finale à J1.
-- 120 absorbés (au moins 90 % du code est déjà en prod) : décision PROVISOIRE. Avant 10:30, CTRL lit toutes les lignes absentes et M3 celles de la paie. Une ligne qui change le comportement = le lot passe « à réécrire ».
-- 260 à réécrire si leur défaut existe encore : décision CONDITIONNELLE, en attente de la mesure de M8 (E2). La paie à J1 (en commençant par les lots des 17 au 19.11), le reste à J2 et J3. Vert = déjà couvert ; rouge = lot neuf réécrit sur la prod.
-- 2 jamais posés tels quels (w477, P54b), mais leur besoin est repris (voir 5).
-- 6 sont déjà dans v8j ou v8k.
+Total exact : 432 = 47 couverts + 119 absorbés + 265 à réécrire si défaut + 1 jamais tel quel. Dont 198 de paie/temps. 6 de ces lots sont en fait dans v8j ou v8k.
+- 47 couverts par une autre version (versions intermédiaires, hors paie) : décision signée, M8 vérifie la version finale à J1.
+- 119 absorbés (au moins 90 % du code est déjà en prod ; 66 paie, 53 hors paie) : décision PROVISOIRE. Avant 10:30, CTRL lit toutes les lignes absentes et M3 celles de la paie. Une ligne qui change le comportement = le lot passe « à réécrire ».
+- 265 à réécrire si leur défaut existe encore (132 paie, 133 hors paie ; dont 88 au code périmé d'avant le 01.11) : décision CONDITIONNELLE, en attente de la mesure de M8 (E2). La paie à J1 (en commençant par les lots des 17 au 19.11), le reste à J2 et J3. Vert = déjà couvert ; rouge = lot neuf réécrit sur la prod.
+- 1 jamais posé tel quel (w477), mais son besoin est repris (voir 5).
 ## 5. Rien ne se perd
-- Retiré ou suspendu = réintégré, avec une date. Il y en a 9, plus v8j : n°20 (cloche des messages supprimés) J2 ; n°100 et n°286 couverts par des lots en prod ; n°256 (4 phrases réécrites au vouvoiement) J2 ; n°575 P54b couvert par P54 d1/d2 ; n°581 (lenteur) J3 ; n°600 w477 J2 ; v8j : pose dès votre OK.
+- Retiré ou suspendu = réintégré, avec une date. Il y en a 9, plus v8j : n°20 (cloche des messages supprimés) J2 ; n°100 et n°286 couverts par des lots en prod ; n°256 : le BESOIN (les 4 phrases) est repris par un lot neuf au vouvoiement J2 ; le commit tutoyé 787766da52 reste exclu ; n°575 P54b couvert par P54 d1/d2 ; n°581 (lenteur) J3 ; n°600 w477 J2 ; v8j : pose dès votre OK.
 - Les lots abandonnés hier (n°390 : 61, 64, 68, 78/79, 85, 82, 86) sont repris comme les autres : mesure de M8 à J2, et lot neuf si le défaut existe encore.
 - n°526 (banc de la Checkliste, pas conforme) : nouvelle preuve à J3.
-- Seules exceptions : VOS 2 refus écrits (hf3b le 20.11, la ligne Verlauf le 15.11). Ils restent visibles ; un mot de vous suffit pour les réintégrer.
+- Le CODE de ces lots reste exclu, avec sa raison écrite, mais leur besoin est repris : n°202 lese-reprise (a2f1d1f1de), n°256 (787766da52), P54b (remplacé par P54 d1/d2), w477 (périmée).
+- VOS refus écrits restent exclus : hf3b et kontingent-el (20.11), la ligne Verlauf (15.11). Ils restent visibles ; un mot de vous suffit pour les réintégrer.
+- Constats ouverts, datés : n°81, la fuite est aussi à mesurer sur la Durchführung (J1) ; les 12 cases du plan sans maId (avant sakra ×3) ; n°443, banc instable à cause de l'horloge réelle (J2, M8).
 ## 6. Clôture de novembre
 - Les 2 recomptes de n°167, en lecture seule (requêtes vérifiées par CTRL), et la 2e comparaison de paie de n°184, avant 10:00.
 - 0 + 0 + identique = OUI de M3 pour clôturer novembre.
 ## 7. Le contrôle
 - FILE.md et cette page sont mis à jour AVANT chaque geste.
+- À chaque pose, CTRL fait 3 contrôles : les branches (rien d'oublié, rien en trop), les clés (la carte de la prod), le statut (0 ligne périmée).
 - À chaque relève, CTRL et M3 mesurent : 0 ligne périmée et une page égale à FILE. Sinon je suis bloqué.
 - Chaque soir, un bilan écrit pour vous : ce qui est posé, ce qui est allumé, les lots neufs trouvés.

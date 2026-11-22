@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 08:43 (Berlin). 973 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:45 (Berlin). 976 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 22/11 08:43 (Berlin). 973 lots. Page : https://claude.ai/artifact/
 | À poser seul | 10 |
 | Train des bancs | 1 |
 | Condition avant geste | 20 |
-| Constat à mesurer | 6 |
+| Constat à mesurer | 9 |
 | Votre décision | 3 |
 | Fermé · info | 93 |
 
@@ -951,7 +951,7 @@ Mis à jour : 22/11 08:43 (Berlin). 973 lots. Page : https://claude.ai/artifact/
 | 498 | [clé n°459] kraftstoff:chat_zuruecknehmen_knopf_1121 — Accord du propriétaire (G4), mais la fiche laisse ouvert « Kein Server-Auslöser … vor dem Einschalten in Produktion zu entscheiden » et le R | (prod read_from) | ÉTEINTE en prod — À TRANCHER (M6/CTRL) : Accord du propriétaire (G4), mais la fiche laisse ouvert « Kein Server-Auslöser … vor dem Einschalten in Produktion zu entscheiden » et le R9 avec effet exigé par CTRL n'est pas fait ; porte kraftstof |
 | 515 | [clé n°459] storage:mem_version_geparkt_1121 — Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascule | (prod read_from) | ÉTEINTE en prod — À TRANCHER (M6/CTRL) : Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascules de stockage jamais posées sur « tout allumer » |
 
-## Constat à mesurer (6)
+## Constat à mesurer (9)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -961,6 +961,9 @@ Mis à jour : 22/11 08:43 (Berlin). 973 lots. Page : https://claude.ai/artifact/
 | 301 | [constat] staging : 403 sur rpc team_tausch_lesen pour le MA de test (onglet Team « Für dich ») ; code inchangé par HN5, sans lien avec G2a | — | M3 TRANCHE (rh87 10:00Z) : 403 VOULU pour compte de test (F3 5rpb, MESURE-301.md) ; droit serveur inchangé ; OUI lot ÉCRAN G2 clé AUS (texte « Tausch ist für dein Konto gerade nicht verfügbar… ; rejeu F3 36069b731b 2/9 → 9/9 (xtmc) |
 | 305 | [constat] prod : 2 MA actifs refusés par team_tausch_ma_konto (Akte déjà occupée) — probable compte double (F3 5rpb, M3 rh87) | travail/M8/NUIT-1121/controle/MESURE-301.md | à corriger PAR LE BUREAU dans l'app (fusion ou Akte), jamais SQL ; point du soir au propriétaire ; pas de geste cette nuit |
 | 585 | [PRIORITÉ 1] n°81 w1b-ma-projektion : un MA reçoit-il en prod les champs COMPLETS de conf2, conf, ist ou unterkunft des AUTRES ? (protection des données, paie) | m3/… (ancien P2) | (lot bus n81) EXPOSITION CONFIRMÉE EN PGLITE (M8 wkhs 07:12Z, travail/M8/NUIT-1121/n81/) : un MA SAKRA reçoit la Schicht conf2 ENTIÈRE de ses collègues (grund, notiz, stellvertretend, erfasst_von, quelle, gedeckt) ; non-Sakra : rien ; ist et unterkunft conformes ; RLS étanche, fuite dans la PROJECTION serveur app_state_ma_wkarte_sicht (p_team=true, jsonb_object_agg sans filtre) ; OUI CODER M3 priorité 1 (ehf6) : M8 code le filtre {st,ts,v,snap} + champs Präsenz justifiés, sous clé AUS lue serveur, migration neuve + inverse + banc PGlite + banc Präsenz ; CTRL blo4 : AJOUTER state:durchfuehrung (même projecteur, NON mesuré) ; CONFIRMATION SUR LA VRAIE BASE au staging (r9 MA Sakra d'une Schicht fictive, lecture seule) = geste M6 après la levée du blocage ; propriétaire prévenu dès son arrivée ; EN CODE chez M8 (l7bx 07:20Z) : branche m8/nuit-sakra-conf2-filtre-1122, clé AUS lue serveur, migration après 20261122060000 + inverse, durchfuehrung mesuré |
+| 974 | [constat CTRL] n°81 : la fuite Sakra doit aussi être mesurée sur state:durchfuehrung (même projecteur wkarte_team) | m8/nuit-sakra-conf2-filtre-1122 | À MESURER J1 par M8 (avec le lot n°81) ; si exposition : dans le même correctif |
+| 975 | [constat CTRL] 12 cases du plan sans maId | — | À VÉRIFIER J1 AVANT sakra ×3 (recomptage des orphelines, lecture seule) : une case orpheline dans les semaines courantes ou futures = STOP + propriétaire |
+| 976 | [constat CTRL] n°443 : banc komm-lesen-seite-pglite ③ instable (horloge réelle faelligkeit.rest_minuten non neutralisée) | à ouvrir par M8 | À CORRIGER J2 par M8 (horloge figée dans le banc) ; le code est en prod (v8i) |
 
 ## Votre décision (3)
 
