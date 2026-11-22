@@ -424,3 +424,4 @@ T2a PILE (prod 20:30Z)	m8/pile-2130-1122
 T2a PILE sans 452	m8/pile-2130-t2a-1122
 20:13Z T2a refaite @b325e7ead2 (452 hors ordre de migration → T2b redatée)
 T2b pile (452r,1035,213,1038,G16) @9a4f63310a, banc p2	m8/pile-2115-1122
+T2b GO staging @9a4f63310a (p2 1417/1417)	m8/pile-2115-1122
