@@ -1773,6 +1773,16 @@
    "fiche": "docs/schalter/antraege-ohne-maid-name-eindeutig-1122.md",
    "migration": "20261122140000_hf_antraege_ohne_maid_name_eindeutig.sql",
    "bemerkung": "22.11 (M3.smart, hotfix Anträge) : repli ÉTROIT de lecture — sous antraege_eigen_strikt, une demande SANS maId redevient « la mienne » par le nom, seulement si ce nom ne désigne qu'UNE fiche (supprimées comprises). AUS (absente) = la lecture d'avant, mot pour mot. null ici = l'état avant la pose."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sakra:ist_projektion_1122",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/sakra-ist-projektion-1122.md",
+   "migration": "20261122190000_sakra_ist_projektion.sql",
+   "bemerkung": "22.11 (M3.smart, constat 585, OUI CODER M3) : retrait d'accès sous AUS. app_state_ma_ist_sicht, branche Sakra (state:ist) : sous « an », l'entrée Ist d'un collègue de la Schicht du Sakra ne garde que von, bis, pause, plan, st, maId, zugeordnet, ts, geprueft { am }, meldung { von, bis, ts } ; ses propres entrées et celles du Mitarbeiter restent entières. Absente ou autre valeur : AUS, la sortie d'avant. Migration écrite, jamais exécutée par son auteur."
   }
  ]
 }
