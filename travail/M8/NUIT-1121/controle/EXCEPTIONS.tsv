@@ -167,3 +167,6 @@ schulung:zuweisung_glocke_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À
 storage:mem_version_geparkt_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À TRANCHER, FILE n°515	strategie-3sur3	FILE n°515 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
 team:tausch_403_text_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°518	strategie-3sur3	FILE n°518 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
 unterkunft:bett_glocke_ein_traeger_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°519	strategie-3sur3	FILE n°519 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+w477-kontoid-wert	ABSORBÉ, défaut absent : n°487 (valeur kontoId) en prod par fabf680a54, 18 bancs verts sur 1b24 ; branche périmée À NE JAMAIS POSER (n°600)	M3	signé M3 2iql/2or7 10:29Z
+correctif-rejouabilite-migrations	ABSORBÉ, présent autrement : migration à part 20260912155000_t10_tankbeleg_zuordnungen_vor_ihrem_nachbarn (E2 627, sans effet paie)	M3	2or7 10:29Z
+fix/r355-k3-s03	ABSORBÉ, présent autrement : schreib_quittungen classée « system » dans 20261030400100 (E2 643, sans effet paie)	M3	2or7 10:29Z
