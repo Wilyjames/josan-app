@@ -308,3 +308,4 @@ Périmètre contrôle prod élargi (m8/*, m3/*, m6/* hors piles, 48 h) après CT
 n°443 banc komm-lesen ③ : ronde rejouée si horloge serveur tourne ; rouge reproduit/vert (v8i)	m8/nuit-komm-lesen-horloge-1122
 entzogen-karte ×3 : défaut CONFIRMÉ sur prod (15/27 rouges) → recalage v8i en cours par M8	m6/hf-entzogen-karte-3-1120
 HF-ENTZOGEN-KARTE recalé sur v8h (4 lots M6 + ANKER) : 15/27 rouges avant sur prod, 81 fichiers 981/981 après (v8i)	m8/nuit-entzogen-karte-v8h-1122
+v8h EN PROD 563ba21285 02:21:41Z (o8ln ; cmp 140/140 ; +5 vert)	m6/pile-v8h-1122
