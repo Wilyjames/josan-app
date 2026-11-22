@@ -55,7 +55,15 @@ Code dans `src/modules/lohn/lohnGruppeZeile.js` ; dans `LohnBereich.jsx`, lignes
 - Pré-sperre : `lohnZeileVorab(sd, A, …)` — `freigabeVorabSperre` d'aujourd'hui ; ligne sans fiche : mois clos d'abord, sinon « Kein Stammdatensatz — Lohn nicht freigebbar ».
 - Verlauf : le sélecteur propose une entrée par fiche (`lohnVerlaufOptionen` : AUS la valeur est le nom, AN « #id » pour un homonyme) ; `istFreiMonat` lit `lohnVerlaufFreigabeId` (la fiche choisie).
 - Banc : `src/__tests__/m3-w11-1122/lohn-gruppe-maid-lohnbereich-b.test.js` (rouge sur la base a5b6a24331). Empreinte md5 AUS : base = branche.
-- Reste : le reste du Verlauf (`maVerlauf`, `kategorien`, `monatsZeile`, `maMonatDetail`, Abzüge) lit toujours le NOM — sous AN, le second homonyme choisi voit les heures par nom ; `lohnMaId` l.683 (`r.maId ||` d'abord).
+- Reste : `lohnMaId` l.683 (`r.maId ||` d'abord). Le Verlauf : FAIT en w11b (ci-dessous).
+
+## Verlauf par fiche (22.11, branche `m3/w11b-verlauf-fiche-1122`) — MÊME clé, AUS = base à l'octet
+- `lohnVerlaufSicht({ sd, einsaetze, wahl })` (`lohnGruppeZeile.js`) : AUS / nom non partagé → les MÊMES objets (`sd`, `einsaetze`, `maByName`). AN, homonyme : `sd` sans les autres vivants de ce nom, Einsätze de ce nom réduits à ceux que `lohnGruppeResolver` range chez la fiche (sans maId au nom partagé : à personne).
+- Le Verlauf la lit (lignes REMPLACÉES) : `maVerlauf`, `maMonatDetail` (×2), plancher 8 h (`mindestJeTag`), `geldMonateVon`, Ziel du contrat (`zielMa`) ; catégories : `kategorienVerlauf` avec `ma` = la fiche et le `sd` entier (w9) ; `monatsZeile` : `ma` = la fiche.
+- `lohnMonatZeileRechner` (`lohnMonatRezept.js`) : clé `lohnFicheSchluessel(sd, ma)`, ligne trouvée par `lohnZeileSchluessel(sd, A)` (AUS = `namensSchluessel`, aujourd'hui).
+- Abzüge (Vorschuss `name`, carburant `maName`) : `lohnVerlaufTrifft` — AN, homonyme : le `maId` de la retenue ; sans maId, à personne.
+- Banc : `src/__tests__/m3-w11b-1122/lohn-gruppe-maid-verlauf.test.js` (rouge sur f3041d0938) ; empreinte md5 AUS relevée sur la base = branche.
+- Reste : le PDF / la Übersicht du Verlauf (`pdf`, `nachweisReihe`, l.~1655-1737) lisent encore `maByName(sd, name)`.
 
 ## Réserve (reste à faire, AUS comme AN)
 - LohnBereich, encore par NOM : `konstatJeName` (compteur d'affichage, `konstatOffenJeName`) ; `datevPnrPruefliste(auswahl.rows.map(A => A.name))` à l'export DATEV (le pendant de `lohnKartePrueflinge`) ; `SammelFreigabeKnopf` / `SammelRuecknahmeKnopf` (id de Freigabe en interne, non regardés) ; (ancres, `freigabeVorabSperre`, `austrittsDatum`, `istFreiMonat` : FAIT, M3.w11). Le signalement à l'écran de `kategorienOffeneAntraege`.
