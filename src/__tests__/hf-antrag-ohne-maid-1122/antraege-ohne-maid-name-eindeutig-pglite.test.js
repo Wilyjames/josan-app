@@ -111,6 +111,26 @@ describe("20261122140000 · le repli étroit par le nom", () => {
     expect((await liest("anna")).eins["a-alt"].detail).toBe("alt, ohne maId");
   });
 
+  it("③b (M8, 14:13Z) homonyme dans app:stammdaten SEUL — la table porte encore l'ancien nom : ni l'un ni l'autre ne reçoit le détail", async () => {
+    await karte(KLE, "an");
+    const sd = { mitarbeiter: [{ id: "anna-a", name: KONTEN.anna.name }, { id: "ben-b", name: KONTEN.ben.name }] };
+    // l'identité d'un compte vient d'ABORD de app:stammdaten (app_state_ma_akte) : Ben y porte le nom d'Anna, la table non.
+    await setzen("app:stammdaten", { mitarbeiter: [sd.mitarbeiter[0], { id: "ben-b", name: KONTEN.anna.name }] });
+    try {
+      const b = (await liest("ben")).eins, a = (await liest("anna")).eins;
+      expect(b["a-alt"]?.detail, "Ben lit la demande d'Anna").toBeUndefined();
+      expect(a["a-alt"]?.detail, "nom ambigu : pas de repli pour Anna non plus").toBeUndefined();
+    } finally { await setzen("app:stammdaten", sd); }
+  });
+
+  it("③c fail-closed : app:stammdaten illisible ou sans liste → pas de repli", async () => {
+    await karte(KLE, "an");
+    const sd = { mitarbeiter: [{ id: "anna-a", name: KONTEN.anna.name }, { id: "ben-b", name: KONTEN.ben.name }] };
+    await setzen("app:stammdaten", { mitarbeiter: "kaputt" });
+    try { expect((await liest("anna")).eins["a-alt"]?.detail).toBeUndefined(); }
+    finally { await setzen("app:stammdaten", sd); }
+  });
+
   it("sans « strikt » : la clé ne change rien (le nom vaut comme avant)", async () => {
     await karte("antraege_eigen_strikt", null);
     try {
