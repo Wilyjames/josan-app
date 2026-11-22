@@ -43,11 +43,12 @@ Monde sans homonyme : AUS = AN = base (empreintes md5 relevées sur la base, ⑤
 
 ## Porte kategorienAusDaten (22.11, branche `m3/w9-lohn-gruppe-maid-reste-1122`) — MÊME clé, AUS = base à l'octet
 - `kategorienAusDaten` (`nachweis.js`) : sous AN et SEULEMENT pour un nom porté par plusieurs fiches (`fichenMitNamen`), les Anträge et les Einsätze lus (Urlaub, Krank, « le travail l'emporte », férié, week-end planifié) sont ceux de CETTE fiche : maId = la fiche ; sans maId → à aucune, signalé par `kategorienOffeneAntraege`, jamais deviné. Code dans `src/modules/lohn/lohnGruppeKategorien.js` ; dans `nachweis.js`, deux lignes REMPLACÉES (import, `const out = []`), aucune insérée (banc sim5 ⑩, 1374 lignes). Schulungen (`mitarbeiterId`) et Büro (`maId`) : inchangés.
-- Couvre par ricochet les appelants qui passent `sd` : `kategorienJeMaBauer` (Lohn-Monat), `bueroKategorienJeMa` et `bueroStundenkonto` (Büro : Anträge), `azkAuszahlungMonat`, NachweisTab, LohnBereich (Verlauf). Sans `sd` (ou une vue `sd` à une seule fiche, ex. `firmenkosten`), le code d'aujourd'hui.
+- Couvre par ricochet les appelants qui passent `sd` : `kategorienJeMaBauer` (Lohn-Monat), `bueroKategorienJeMa` et `bueroStundenkonto` (Büro : Anträge), `azkAuszahlungMonat`, NachweisTab, LohnBereich (Verlauf). Sans `sd` (ou une vue `sd` à une seule fiche), le code d'aujourd'hui ; `firmenkosten` : FAIT (M3.w12, plus bas).
 - Büro : `bueroKategorienJeMa` (carte déjà par maId) — le retrait Fixgehalt des jours « Unbezahlt » lisait le NOM ; il lit `antragDerFiche` (ligne remplacée dans `buero.js`). `lnAbgleichVergleich` côté Büro : déjà par maId (`buero|maId`), rien à changer ; ses Anträge passent par `bueroKategorienJeMa`. Banc `lohn-gruppe-maid-buero.test.js` (2 rouges sur la base).
 - LohnBereich (`LohnBereich.jsx`, lignes REMPLACÉES, aucune insérée) : `maIdVon(name, A)` → `lohnZeileFreigabeId` (lohnGruppeMaId.js) : AUS ou sans ligne = `lohnFreigabeId` d'aujourd'hui ; AN = la fiche de la ligne, « ?nom » pour la ligne sans fiche. Portent la ligne : `sperrGruende`, `freigeben`, `freigabeZurueck`, `istFreiFuerExport` (CSV, DATEV, Gesamt, PDF via `freigabeAuswahl`), `frei` / `dokSperre` / `gesperrt` de la ligne ; `key` et `open` → `lohnZeileAnzeigeKey` (AUS = `A.name`). Banc `lohn-gruppe-maid-lohnbereich.test.js` (5 rouges sur la base).
 - Banc : `src/__tests__/m3-w9-1122/lohn-gruppe-maid-kategorien.test.js` (4 rouges sur la base 90a80e3678, verts ensuite) ; empreintes md5 AUS et monde sans homonyme : base = branche.
 
+<<<<<<< HEAD
 ## LohnBereich, reste b (22.11, branche `m3/w11-lohnbereich-reste-b-1122`) — MÊME clé, AUS = base à l'octet
 Code dans `src/modules/lohn/lohnGruppeZeile.js` ; dans `LohnBereich.jsx`, lignes REMPLACÉES, aucune insérée.
 - Ancres de ligne (`data-id`, trois) : `lohnZeileFreigabeId(sd, A.name, A)` — deux homonymes, deux ancres (celles de leur Freigabe).
@@ -56,6 +57,12 @@ Code dans `src/modules/lohn/lohnGruppeZeile.js` ; dans `LohnBereich.jsx`, lignes
 - Verlauf : le sélecteur propose une entrée par fiche (`lohnVerlaufOptionen` : AUS la valeur est le nom, AN « #id » pour un homonyme) ; `istFreiMonat` lit `lohnVerlaufFreigabeId` (la fiche choisie).
 - Banc : `src/__tests__/m3-w11-1122/lohn-gruppe-maid-lohnbereich-b.test.js` (rouge sur la base a5b6a24331). Empreinte md5 AUS : base = branche.
 - Reste : le reste du Verlauf (`maVerlauf`, `kategorien`, `monatsZeile`, `maMonatDetail`, Abzüge) lit toujours le NOM — sous AN, le second homonyme choisi voit les heures par nom ; `lohnMaId` l.683 (`r.maId ||` d'abord).
+=======
+## Porte firmenkosten (22.11, branche `m3/w12-firmenkosten-gruppe-maid-1122`) — MÊME clé, AUS = base à l'octet
+- `firmenSeaue` (`statistik/firmenkosten.js`, seau « kategorien ») parcourait les NOMS : un nom partagé ne comptait que la 1re fiche (`lohnStamm`), avec les Anträge des deux homonymes ; la 2e n'était jamais payée. Sous AN, et SEULEMENT pour un nom porté par plusieurs fiches (`fichenMitNamen` sur les Stammdaten COMPLÈTES) : une entrée par fiche, sa vue (taux, contrat), ses Anträge / Einsätze triés sur les Stammdaten complètes AVANT l'appel (la vue réduite à une fiche ne peut pas décider du « nom partagé »). Sans maId au nom partagé : payé à personne.
+- Code : `src/modules/statistik/firmenkostenGruppe.js` ; dans `firmenkosten.js`, un import et une branche (AUS → `null`, chemin d'aujourd'hui).
+- Banc : `src/__tests__/m3-w12-1122/firmenkosten-gruppe-maid.test.js` (2 rouges sur la base a5b6a24331, verts ensuite) ; empreinte md5 AUS (homonymes, monde sans homonyme) = base.
+>>>>>>> 83797095b5
 
 ## Réserve (reste à faire, AUS comme AN)
 - LohnBereich, FAIT (M3.w10, `lohnBereichFiche.js`, lignes REMPLACÉES) : `konstatJeName` → `konstatJeZeile` / `konstatDerZeile` (compteur par clé de ligne du résolveur ; AUS = `konstatOffenJeName`) ; Prüfliste DATEV → `datevPrueflingeZeilen` (AN : `{ maId, name }` de la fiche, ligne « ?nom » laissée à datevOhnePnr) ; `SammelFreigabeKnopf` / `SammelRuecknahmeKnopf` → `maIdVon(A.name, A)`. Banc `src/__tests__/m3-w10-1122/` (rouge sur a5b6a24331). Encore par NOM : `data-id={lohnMaId(sd, A.name)}` (ancres) ; `freigabeVorabSperre({ name })` ; `austrittsDatum(sd, A.name)` ; le Verlauf du Mitarbeiter (`istFreiMonat`, l.1599). Le signalement à l'écran de `kategorienOffeneAntraege`.
