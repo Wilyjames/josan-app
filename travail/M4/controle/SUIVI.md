@@ -4668,3 +4668,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Aucune écriture neuve ; les boutons sont seulement masqués.
   - Bancs : 137 fichiers (appelants de Plan.jsx et de bestaetigteSchichtSchutz, textes figés, kartenStatus, heritage, banc-spielen, gate-sweep, ancres) en cours dans wt-h5.
 - 02:44Z · **n°445 f01c5e8b69 : CONFORME** (137 fichiers de bancs verts, 1417 tests passés, 0 rouge ; 4 conditions M3 tenues ; conflits relus). R9 d'affichage à faire au staging avant la pose v8i. Verdict envoyé à M8, M3 et M6 ; il répond aussi à w0na et avuk.
+- 02:50Z · **n°443 c77238fd94 : CONFORME** (banc seul ; 3 passages seuls à 4/4 ; remarque : JSON.stringify dépend de l'ordre, ce qui peut donner un faux rouge mais jamais un faux vert). **Staging v8i a4df6ffa : 140 fichiers sur 140 IDENTIQUES** contre builds/v8i-f01c (index-BgozErTj.js dc49d3978f89).
