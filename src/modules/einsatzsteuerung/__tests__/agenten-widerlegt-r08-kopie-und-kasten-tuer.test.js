@@ -36,6 +36,7 @@
 //  d'interroger la porte, meme si la ligne de code reste ecrite.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { kontingentWocheSperre } from "../../../lib/planung/kontingentDurchgehend.js";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -215,6 +216,10 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
       // sont injectees telles quelles, sinon la source levait « is not defined ».
       zeilenIdsVergeben, reihenfolgeFuerKopie,
       kopierRef,
+      // 22.11.2026 (HF Planung nach Vertrag, 5) — `copyWeek` consulte `kontingentWocheSperre` AVANT de poser
+      // la semaine copiee (cle planung:vertrag_kontingent_monat_1122). La VRAIE porte est injectee telle
+      // quelle : cle eteinte (ce banc), elle rend "" sans rien lire — les mesures restent celles d hier.
+      kontingentWocheSperre,
       JAHR_MIN: 2000, JAHR_MAX: 2099,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),
