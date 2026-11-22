@@ -731,7 +731,7 @@ const MaterialLageVerbrauch=faul(()=>import("../modules/material/components/Mate
 const MaterialVerbrauchsart=faul(()=>import("../modules/material/components/MaterialVerbrauchsart.jsx"));
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
 // logique est pure et testée, elle s'appelle là où le geste a lieu.
-import { bedarfPrognose, stornoKaskade, mitBestand } from "../modules/material/bestandslage.js"; import MatCodeWarnung from "../modules/material/components/MatCodeWarnung.jsx"; // EXT-02b M1 : codes en double, nommés (lecture seule)
+import { bedarfPrognose, stornoKaskade, mitBestand, verbrauch30Je } from "../modules/material/bestandslage.js"; import MatCodeWarnung from "../modules/material/components/MatCodeWarnung.jsx"; // EXT-02b M1 : codes en double, nommés (lecture seule)
 // Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
@@ -15505,7 +15505,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
   const radarW=radarWertDraussen(radar,inventar);   // 11-M1 : menge × preis par ligne, pas un preis par article
   const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
   const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
-  const stornoMat=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);
+  const matWocheAn=((kastenKarte()||{})["ui:material_woche_verbrauch_1119"]==="an");const stornoMat=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);const stornoMatWoche=useMemo(()=>matWocheAn&&week?stornoMat.filter(v=>v.tag===week.tag):stornoMat,[matWocheAn,stornoMat,week]);const matV30=useMemo(()=>matWocheAn&&!mat.laedt&&Array.isArray(mat.verbrauch)?verbrauch30Je(mat.verbrauch):null,[matWocheAn,mat.laedt,mat.verbrauch,heute]);   /* ui:material_woche_verbrauch_1119 (AUS = comme avant) : material-4 le bandeau de l onglet Woche ne compte que la semaine affichée, la cascade de Bestand garde tout (stornoMat) ; material-6 la consommation 30 jours se lit dans le tiroir mat.verbrauch (verbrauch30Je) */
   // §6.1 — LA PRÉVISION DU BESOIN. Elle ne s'appuie que sur ce qui s'est
   // VRAIMENT passé sur cette même Baustelle : les fois précédentes, combien
   // de matériel pour combien de gens et combien de jours. Ramené à
@@ -15632,8 +15632,8 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
         annulant qu'on doit apprendre ce que ça déclenche, pas en allant
         chercher l'onglet Bestand. */}
-    {seg==="woche"&&stornoMat.length>0&&<div className="warn-gross" data-anker="material-kaskade-storno" data-wert="woche" style={{marginBottom:12}} role="alert">
-      <LinienIcon name="alert" size={16} className="warn-ic" /> <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(stornoKaskade(stornoMat).text)}
+    {seg==="woche"&&stornoMatWoche.length>0&&<div className="warn-gross" data-anker="material-kaskade-storno" data-wert="woche" style={{marginBottom:12}} role="alert">
+      <LinienIcon name="alert" size={16} className="warn-ic" /> <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMatWoche.length})</b> — {tt(stornoKaskade(stornoMatWoche).text)}
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
     </div>}
@@ -15763,7 +15763,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
         Le prix et l'ancienneté viennent de l'inventaire : sans eux,
         l'analyse rendrait des quantités sans valeur. */}
     {seg==="lage"&&<MaterialLage
-      positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)==="defekt")
+      positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)==="defekt").filter(((s)=>v=>{if(!matWocheAn)return true;const k=String(v.artikelId||clean(v.artikel||v.name||"").toLowerCase())+"\u0001"+clean(v.baustelle||"").toLowerCase();if(s.has(k))return false;s.add(k);return true;})(new Set()))   /* D7 (ui:material_woche_verbrauch_1119) : une ligne par Material et Baustelle, la plus récente (planVerlauf est trié du plus neuf) — AUS : une par jour planifié */
         .map(v=>{const a=artikelZuName(v.artikel||v.name,mat.inventar,v.artikelId).artikel;
           return{artikelId:a&&a.id,name:v.artikel||v.name,menge:v.menge,status:v.status,
             baustelle:v.baustelle,preisCt:a?Math.round((+a.preis||0)*100):0,
@@ -15773,7 +15773,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             // tôt. `v.date` est le jour de la position elle-même.
             seitTagen:(v.date||v.monday)?Math.round((Date.now()-new Date(v.date||v.monday).getTime())/86400000):null};})}
       bestand={(inventar||[]).map(a=>({artikelId:a.id,name:a.name,menge:a.verfuegbar??a.bestand,
-        minMenge:+a.mindest||0,verbrauch30:a.verbrauch30}))}/>}
+        minMenge:+a.mindest||0,verbrauch30:!matWocheAn?a.verbrauch30:!matV30?undefined:(matV30.get(a.id)??(a.verbrauchsart==="verbrauchbar"?0:undefined))   /* material-6 (ui:material_woche_verbrauch_1119) : somme du tiroir mat.verbrauch sur 30 jours ; sans ligne : 0 pour un consommable renseigné, inconnu sinon ; tiroir pas lu : inconnu */}))}/>}
     {/* F1 · update 12 — LE PLAN CONTRE LE GESTE, par Schicht. */}
     {seg==="verbrauch"&&<>
       <div className="plan-toolbar no-print" data-anker="mlv-schicht-wahl">
