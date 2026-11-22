@@ -5273,3 +5273,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - w11 = 695ebf1a9b (w11 + gardes), et non w11c : il faut le OUI paie M3 et la revue M8 sur ce sha-là.
 - Ma propre grille T2a→T3b comptait les trailers : 0. Ce défaut est nouveau dans T4.
 - 21:58:23Z — Résolution 5be5fff59b (LohnBereich.jsx l.1224-1231) lue : elle garde konstatDerZeile (w10) ET lohnZeileAustritt (w11), soit l'union des deux côtés, correcte. Elle reste à revérifier, à l'identique, sur la tête refaite.
+- 22:01:30Z — Relève : statut-perime(8f8b) = 0. Lus et acquittés : wl4h, lt2l, dok8, 9w5q, 8jb7, x1e6, 2qcp, l0np, wsvf, udij, 16ry.
+  - BLOCAGE T4 accusé par M3 (l0np) : w10-propre (arbre de 1aefe3f9a8) et w11-propre (arbre de 695ebf1a9b), parent a5b6a24331, 0 trailer. Rien en prod n'en porte (M3 : 0 sur 8f8b et ses ancêtres depuis le 21.11).
+  - **Nouveau rouge en prod, pour le bilan :** t41 schalteran-import-manquant ④ « appel non protégé » dans App.jsx (2 rouges sur 8f8b, 1 après w10e). Je le route à M8.
+  - n°1047 w10e @0e0293cd87 (M3, OUI paie) : revue M8 demandée ; T4 si relu à temps, sinon edge interdite de déploiement jusqu'au correctif.
+  - « T5 » n'existe pas au plan n°1037 : elle demande une décision 2/3 écrite, sinon le bilan.
