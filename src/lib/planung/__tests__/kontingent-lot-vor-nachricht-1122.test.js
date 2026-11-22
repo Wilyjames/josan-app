@@ -131,6 +131,19 @@ describe("22.11 (5) · l'écran ne change pas quand la porte refuserait", () => 
     const kopie = { tag: "KW48", monday: new Date(2026, 10, 23).toISOString(), blocks: [voll([1])] };   // + 16 h = 56 h
     expect(kontingentWocheSperre({ alt: null, neu: kopie, sd: SD })).toContain("Monat 11.2026: 56,0 h / 40,0 h Vertrag");
   });
+  it("TÉMOIN : le jugement n'efface ni ne modifie aucune Schicht — ni la semaine d'avant, ni celle d'après, ni les Stammdaten", () => {
+    const { w, andere, lot } = welt(); const neu = { ...w, blocks: [lot()] }; lage(AN, [...andere, w]);
+    const vorher = JSON.stringify([w, neu, andere, SD]);
+    expect(kontingentWocheSperre({ alt: w, neu, sd: SD })).not.toBe("");
+    expect(kontingentLotSperre({ week: w, bi: 0, block: lot, sd: SD })).not.toBe("");
+    expect(JSON.stringify([w, neu, andere, SD])).toBe(vorher);
+  });
+  it("TÉMOIN : refusé, l'écran rend la semaine d'AVANT telle quelle (la ligne d'updateWeek : `return d`) — rien d'enregistré n'est retiré", () => {
+    const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    const zeile = APP.split("\n").find((l) => l.includes("kontingentWocheSperre({alt:weeks[ix],neu:w"));
+    expect(zeile.indexOf("if(ks){toast(ks,\"err\");return d;}")).toBeLessThan(zeile.indexOf("weeks[ix]=w;saveWeekDebounced(w);"));   // le refus sort AVANT toute affectation et tout envoi
+    expect(APP).toContain("if(!r2.refus&&!(()=>{const ks=kontingentWocheSperre({alt:w2,neu:{...w2,blocks:neu?");   // dimanche → lundi de la semaine suivante
+  });
   it("le câblage : updateWeek et copyWeek demandent avant de changer l'écran", () => {
     const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(APP).toContain("const ks=kontingentWocheSperre({alt:weeks[ix],neu:w,sd:d.stammdaten,tt});if(ks){toast(ks,\"err\");return d;}");

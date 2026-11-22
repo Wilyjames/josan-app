@@ -35,6 +35,9 @@ Ordre du propriétaire : « Planung nach Vertrag créait des problèmes au nivea
 - Les comptes d'heures (Stundenkonto : Soll, Gutschrift) ne sont ni lus autrement ni écrits : banc `kontingent-konten-unberuehrt-1122`.
 - Bancs : `kontingent-lot-vor-nachricht-1122`, `baukasten-kontingent-1122`.
 
+## Où les défauts (4) et (5) frappent
+Seulement quand le BLOCAGE est allumé (`planung:vertrag_kontingent_sperre_1119` = « an », bascule de l'écran Stammdaten › Planung nach Vertrag). Relevé M3 du 22.11 : en prod cette clé est ABSENTE (blocage éteint), seules `…_1119` et `…_durchgehend_1120` sont « an », et 0 suppression de Schicht sur 7 jours. Blocage éteint : la porte ne refuse rien, (4) et (5) ne changent rien (témoins « blocage éteint » dans les bancs). Ils frappent dès que quelqu'un allume le blocage, y compris dans l'onglet qui vient de l'allumer (réglage local, 6 min).
+
 ## Limite connue
 Seules les semaines que l'app a chargées comptent. Une semaine du mois non chargée ne compte pas : le mois peut être sous-compté, jamais sur-compté. Donc jamais un blocage à tort ; au pire une Freigabe en moins.
 
