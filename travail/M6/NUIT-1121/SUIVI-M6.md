@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 03:26 (Berlin). 447 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 03:27 (Berlin). 447 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -259,7 +259,7 @@ Mis à jour : 22/11 03:26 (Berlin). 447 sujets. Page : https://claude.ai/artifac
 | 441 | (lot bus n441) [banc] bombe de date : vws-zeile-2-aus (n°114) rouge partout depuis 00:00Z 22.11 (DatumFeld peint la date du jour, md5 figé le 21.11) — prod comprise, sans lien avec v8g | m8/nuit-vws-bombe-date-1122 (à faire) | (lot bus n441) EN PROD 02:21:41Z dans v8h ; +5 VERT 02:26Z |
 | 445 | [constat] DÉFAUT EN PROD (contrôle M8 élargi) : sous planung:bestaetigte_schicht_schutz_1119 = an (relu M6 02:20Z), une Schicht confirmée puis retirée sans renvoi montre encore « offen » + Bestätigen/Ablehnen, « Dein Status », le compte de la semaine et « Nach der Schicht » à la MA ; lots M6 hf-entzogen-karte-1119/-2/-3 jamais posés (15/27 rouges sur 71d1, M8 uw5g) | m6/hf-entzogen-karte-3-1120 @9fbb96ed11 → recalage M8 m8/nuit-entzogen-karte-v8h-1122 | (lot bus n445) OUI M3 l9n2 au recalage par M8 sur v8h 563ba21285, conditions M3 ; 1er étage de v8i ; puis revue CTRL, R9 staging, pose ; pas de geste de clé |
 | 446 | [décision] hf3b (migration 20261120150000, retirer lohn au bureau) : branches m6/hf3b-cand1-1120 @cc926873a5 et m6/hf-kontingent-el-1120 @fa2afa8688 | — | (lot bus n446) EXCEPTION M3 diii « NE JAMAIS POSER » : refus du propriétaire 20.11 14:23Z, voie A hf3c 160000 en prod |
-| 447 | [constat] 4 candidats de hotfix du 20.11 hors prod : m6/hf-1120-hotfix-cand @a956297e0b, -cand2 @1254c91e98, -cand3 @47db538732, m6/hf-vws-zeile-1120 @8b87b56c65 (conflit avec 71d1, M8 : 76/90, 76/90, 121/136, 52/66 lignes en prod) | — | (lot bus n447) REMPLACÉES (vérif. ligne à ligne M6 02:21Z) : les 4 branches portent seulement des commits déjà en prod, sauf la saisie VWS 8b87b56c65, en prod sous la forme n°114 44ebc04d62 (clé lohn:vws_zeile_eingabe_1121) ; la ligne App.jsx:6019 de cand3 est fusionnée en prod ; 0 migration ; exception à écrire par M3 |
+| 447 | [constat] 4 candidats de hotfix du 20.11 hors prod : m6/hf-1120-hotfix-cand @a956297e0b, -cand2 @1254c91e98, -cand3 @47db538732, m6/hf-vws-zeile-1120 @8b87b56c65 (conflit avec 71d1, M8 : 76/90, 76/90, 121/136, 52/66 lignes en prod) | — | (lot bus n447) EXCEPTION M3 wcmu 02:23Z : REMPLACÉES par la prod 71d1 (forme n°114 approuvée et allumée) ; NE PAS poser (reviendrait en arrière sur la paie) |
 
 ## Rendu · prochain train (7)
 
