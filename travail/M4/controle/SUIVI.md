@@ -4744,3 +4744,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **verw-c-sondes :** la passe piège.
 - 05:46Z · **Mes bancs LAUF-4 sur e091 : VERTS** (53 fichiers dont leser-anker-poser, kontrollen, liens, gate-sweep, heritage et banc-spielen ; 802 tests passés, 4 sautés, 0 rouge). Les deux artefacts réels (⑬ et ①) et liens sont corrigés par e091. Restent : la carte echtzeit (P04), les rejeux de ckl-wer-kontrast, la T6, et les T3, T5 et T7 sur la tête finale.
 - 05:49Z · Relève : M8 js9x lu (n°452 en local, bancs en cours). La pile v8j est toujours à e091 ; la carte echtzeit, les rejeux ckl-wer, la T6 et les rejeux T3/T5/T7 sont attendus.
+- 06:01Z · **T7 sur e091 : VERTE** (1147 passés, 2 sautés, 0 rouge ; kontrollen ① vert). Restent la T3 sur e091, la T6, la carte echtzeit et les rejeux de ckl-wer-kontrast.
