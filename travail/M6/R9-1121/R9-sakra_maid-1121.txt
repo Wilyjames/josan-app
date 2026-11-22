@@ -1,0 +1,104 @@
+R9 STAGING — AFFICHAGE — clé ma:sakra_maid_1121 (lot n°148, « suis-je le Sakra » jugé au maId)
+22.11.2026, 00:37:14Z → 00:50Z. Staging seul. Code : wt-skript @71d1beb295 (staging index-B1BYRaKI.js ; la clé est dans le chunk geteilt-rEcWFIMc.js).
+Aucun nom de personne réelle, aucun montant de paie, aucun secret dans ce rapport.
+
+VERDICT : INCOMPLET. Rien de faux vu, mais les deux cas du lot n'ont pas pu être joués.
+- AUS : comportement d'hier, juge au nom. VU OK.
+- AN RENOMMÉE : NON VU, pas de données.
+- AN HOMONYME : NON VU, pas de données.
+- AN, témoin sur les données d'origine (même nom, même maId) : identique à AUS. VU OK (pas de régression).
+- OFF : clé retirée, écran identique, carte revenue à 1037 · 37a443ac4409. OK.
+
+POURQUOI NON VU
+- Staging n'a aucun cas : aucune case de plan avec un maId r9 et un autre nom (SQL sur tous les plan:week), et aucun homonyme de fiche r9.
+- Pour les créer, il faut changer le nom d'une fiche de test r9.
+  Le portail MA lit ce nom dans le blob app_state « app:stammdaten » (app_state_eigen_lesen), pas dans kv_zeilen.
+  - Une écriture SQL sur ce blob déclenche environ 90 déclencheurs. Exemples : app_state_override_uebernehmen (fait des DELETE dans des tables dérivées), journal en ajout seul, miroir kv, signal temps réel.
+    Contraire à la règle « jamais de DELETE ». Écriture refusée par moi.
+  - Le renommage de l'app (mitarbeiter_umbenennen) exige le droit Verwaltung. Il reporte aussi le nouveau nom dans les cases du plan (stammdaten:umbenennen_plan_nachziehen = an). Il ne produit donc pas le cas RENOMMÉE.
+  - Changer le nom d'une case de plan : même problème (blob plan:week, déclencheurs ma_zellen et miroirs).
+- Essai fait puis annulé (voir W1) : renommer la seule ligne kv_zeilen de la fiche n'a aucun effet sur le portail MA.
+- Pour débloquer (à décider par M6/M3) : un renommage de fiche r9 fait par un compte Disposition autorisé, sur une semaine où le report vers le plan ne s'applique pas. Ou bien un semis staging qui crée une fiche r9 homonyme et une case Sakra avec un ancien nom.
+
+CODE LU (lecture seule)
+- src/lib/sakraMaId.js : sakraMaIdAn() = schalterAn("ma:sakra_maid_1121") === true ; une erreur vaut AUS.
+  sakraBinIch : sans clé ou sans maId → gleicherName(sak.name, name). Avec la clé : on prend la première case Sakra du Kasten, jugée par istMeineSchicht (le maId de la case et celui de la fiche décident seuls).
+- src/lib/sakraMaIdRein.js : istMeineZelle, meineZelleImTeam, lnZustaendigPerson (même règle, pure).
+- ln/hooks.js useMaLnOffen : passe le maId à lnOffenFuerMa seulement si sakraMaIdAktiv(maId). Sinon "" : jugé au nom.
+- App.jsx l.19517 MaGrosseWarnung (maId = me.id) ; l.19537 portail MA (maId de la session, jamais en vue empruntée) → LageMitarbeiter / heuteBasis « N Leistungsnachweise offen ».
+- MaPlan.jsx : MQ2.plan est vrai sur staging, donc le Plan rendu est maDesign2/plan/Plan.jsx.
+  Les gestes Sakra visibles y sont :
+  - « du bist Sakra » sur la carte et l'en-tête ;
+  - « Sakra · Du » dans la fiche ;
+  - la ligne LN (« LN: fehlt · hochladen · digital ✓ », lnZeile / darfLn) ;
+  - l'équipe.
+  L'ancienne section « Team melden (Sakra) » (l.539, isToday) n'est pas rendue sous MQ2.
+- Nom de session MA = le nom de la fiche (maStartZiel / maWeltEinstieg). maId = profiles.mitarbeiter_id.
+
+COMPTES
+- r9-buero-1118 (Disposition avec fiche de test « R9 Testperson », entrée par l'onglet Mitarbeiter). Il est Sakra (150 SA) du Kasten de test R9-QG, samedi 21.11, KW47, maId de la case = le sien.
+- r9-ma-1118 (rôle Mitarbeiter, fiche de test « VT-R9 Testmitarbeiter ») : aucune Schicht cette semaine.
+- Connexion par le script r9-sakra/sakra.cjs : mot de passe neuf (neuesPasswort, motif r9-*), fuseau Europe/Berlin, de-DE.
+  Navigation seule : Heute, puis Plan, puis ouverture de la fiche de la carte R9-QG. Aucun clic de geste, aucune saisie.
+- Dans chaque session, rpc/glocke_senden est intercepté et annulé (abort) du début à la fin. Résultat : 0 appel, aucun « au-fehlt ».
+- Verwaltung jamais ouvert, aucune session admin. Fichier PAUSE absent à chaque contrôle.
+- Le seul « aujourd'hui » possible est dimanche 22.11, et r9-buero n'a rien ce jour-là. Les gestes « du jour » (isToday) n'ont donc pas pu être vus. Les gestes Sakra de Plan.jsx ne dépendent pas du jour : ils ont été vus sur la carte du samedi.
+
+GESTES HORODATÉS (heures prises avec date -u dans la même commande)
+00:37:14Z P0 carte : 1037 clés · md5 37a443ac4409. Clé absente (AUS).
+00:40:48Z P0 empreintes (r9-sakra/p0.txt) :
+          app:stammdaten v2210 075e4226c736 ; kv app:stammdaten 211 lignes 752c5120128a ;
+          plan:week:16.11-22.11.26 v108 4bd39c0acd54 ; state:ln v296 ; state:conf/conf2/anwesen/wa/zeitbefunde inchangés depuis le 21.11.
+          Cloches (notifications) : 13082, dont 225 au-fehlt ; notification_gelesen 27208 ; event_log 76787.
+00:41:59Z Essai fuseau America/Sao_Paulo, 390, lecture seule. ABANDONNÉ : l'app décale les dates d'un jour (la carte du samedi est affichée « Fr. 20 »). Non retenu comme preuve. 0 écriture.
+00:44:00Z AUS-0, 390 : voir AUS. 00:44:27Z AUS-0, 1280.
+00:45:11.264Z W1 UPDATE kv_zeilen app:stammdaten g1lkhu2 : name « R9 Testperson » → « R9 Umbenannt », v17 → v18.
+00:45:19Z / 00:45:44Z sessions 390 / 1280 : rien n'a changé (le portail lit le blob, pas cette ligne). Donc PAS un cas RENOMMÉE.
+00:47:14.701Z W1 annulée par UPDATE : nom, version 17 et geaendert_am d'origine remis.
+          Ligne md5 d060e67ca21b = avant ; kv app:stammdaten 752c5120128a = P0.
+00:47:48Z carte relue : 1037 · 37a443ac4409.
+00:47:49.408Z ON : update read_from || {"ma:sakra_maid_1121":"an"}. Carte 1038 · ca3e5aecccc4 ; sans la clé = 37a443ac4409 (seule la clé change).
+00:47:56Z AN, r9-buero, 390. 00:48:22Z AN, r9-buero, 1280. 00:48:52Z AN, r9-ma, 390.
+00:49:23.236Z OFF : update read_from - 'ma:sakra_maid_1121'. Carte 1037 · 37a443ac4409.
+00:49:29Z OFF, r9-buero, 390.
+00:49:54Z P4 empreintes (r9-sakra/p4.txt) : identiques à P0, sauf event_log (voir ÉCRITURES).
+
+AUS (données d'origine, clé absente) — 390 et 1280, même résultat
+- Plan, carte R9-QG (sam. 21.11, 08:00–20:00, vorbei) : « 150 SA · du bist Sakra ⭐ », ligne « LN: fehlt · hochladen · digital ✓ ».
+- Fiche ouverte : « Sakra · Du », équipe de 2 (le collègue test est masqué ici).
+- 15 cartes sur 16 portent « LN: fehlt », dont R9-QG.
+- Heute, « Für dich » : « 9 Leistungsnachweise offen · R9-ID Istzeit A · Do., 19.11. · +8 weitere ».
+- Pas de défilement horizontal : body 390/390 et 1280/1280.
+- C'est le comportement d'hier : le nom de la case et celui de la session sont identiques.
+
+AN RENOMMÉE : NON VU, pas de données (voir POURQUOI).
+AN HOMONYME : NON VU, pas de données. r9-ma n'a aucune Schicht cette semaine, et il n'y a aucun homonyme r9.
+
+AN (même données, clé « an ») — témoin de non-régression
+- r9-buero 390 et 1280 : à l'octet le même relevé qu'AUS. du bist Sakra, Sakra · Du, LN: fehlt sur R9-QG, 15 cartes LN, « 9 Leistungsnachweise offen ». Pas de défilement horizontal.
+  Normal : la case porte son maId, donc istMeineSchicht est vrai, comme gleicherName sous AUS.
+- r9-ma 390 : Heute et Plan vides de Schicht, aucun « Sakra », aucun compteur LN.
+
+OFF
+- r9-buero 390 : même relevé qu'AUS-0.
+
+ÉCRITURES (staging)
+- app_config read_from : ON 00:47:49Z, OFF 00:49:23Z. event_log +2 (app_config.update ×2, les miennes : 76787 → 76789).
+- kv_zeilen app:stammdaten g1lkhu2 : W1 à 00:45:11Z, annulée à 00:47:14Z par UPDATE. Contenu, version et date d'origine remis, md5 de la ligne et du domaine = P0.
+- auth.users : mot de passe neuf des comptes test à chaque connexion. r9-buero 8 fois (essai Sao Paulo compris), r9-ma 1 fois.
+- Réseau, 9 sessions : seulement des POST de lecture (rpc *_lesen, auth/token). 0 PATCH, 0 écriture d'état, 0 glocke_senden.
+- 1 réponse HTTP 403 par session r9-buero : rpc/josan_rueckmeldung_lesen (lecture refusée, déjà là avant, sans effet). 0 erreur de page.
+- Cloches : 13082 avant, 13082 après ; au-fehlt 225 avant, 225 après. notification_gelesen 27208 → 27208.
+- Aucun DELETE. Production jamais touchée. Rien ne reste sur staging (W1 annulée, clé AUS).
+
+CARTE
+                 avant (00:37Z / 00:47:48Z)   pendant (ON)            après (00:49:23Z / 00:49:54Z)
+read_from        1037 · 37a443ac4409          1038 · ca3e5aecccc4     1037 · 37a443ac4409
+clé              absente (AUS)                "an"                    absente (AUS = prod)
+
+CAPTURES (deviceScaleFactor 2) — /tmp/claude-0/-home-user-josan-app/2e98bbe7-def5-599f-a6c2-f5f188e5ee30/scratchpad/r9-sakra/shots/
+- aus0-{390,1280}-{heute,plan,karteQG,blatt}.png (AUS)
+- an-{390,1280}-{heute,plan,karteQG,blatt}.png (AN, r9-buero) ; an-ma-390-*.png (AN, r9-ma)
+- off-390-*.png (OFF) ; ren-aus-*.png (essai W1, sans effet) ; explo-390-*.png (essai Sao Paulo, écarté)
+- Note : les captures montrent le nom de la fiche du collègue test du jeu VT2609 (compte @josan-test.invalid).
+Mesures : r9-sakra/*.json ; empreintes p0.txt / p4.txt ; script sakra.cjs, run.sh, mesure.sh (même dossier).
