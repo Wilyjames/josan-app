@@ -5090,3 +5090,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - e1 : 3 commits M8 sur bc4c (prod), 0 trailer, bornes 22520 / 21440 / 1901 ; App.jsx non touché.
   - Code relu : clé ueberwachung:kosten_abteilung_1122, lue en === true, illisible → off. Sous AUS, rien n'est rendu (TeamleiterBereich : 2 lignes remplacées). Lecture seule. Une Abteilung que le profil n'atteint pas n'est pas lue (enabled: false) et reste « nicht gemessen ». Les clés de requête sont celles des écrans propriétaires, donc pas de seconde lecture. Aucune lecture de paie (grep lohn = 0).
   - Bancs : 124 fichiers, 1450/1451. **ROUGE lauf4/leser-anker-poser ⑬** : l'artefact ANKER-APP-A-POSER.md n'a pas été régénéré, alors que le lot ajoute des data-anker « kostenblick-abteilung.* ». Ce banc est VERT 21/21 sur la prod bc4c : le rouge vient du lot. Correctif : relancer son générateur et committer l'artefact, puis rejouer ce banc.
+- 15:50:17Z · **n°1020 @55e54a5a3b : CONFORME CTRL.** Le diff contre e966 se limite à l'artefact ANKER-APP-A-POSER.md, régénéré (2+/2−). leser-anker-poser est rejoué dans la pile : VERT.
+- 15:50:17Z · **PILE 17:00Z m8/pile-1700-1122 @fd93c08627 : CONFORME CTRL → GO PROD.**
+  - e1 : elle contient la prod bc4c ; 0 trailer ; bornes 22520 / 21440 / 1901 ; ancêtres interdits absents. 7 fusions, dont 6 = arbre ; 1 conflit ETAT-CIBLE (1019b) résolu par union, lu.
+  - Composition : lohn-pause-deklariert ad41 (paie, n°1012, OUI M3), lnw-pause-deklariert 68b2 (n°723), antrag-ohne-maid-lesen bc0d et cb81 (1019b, migration 20261122140000, OUI M3), n°1020 e966 puis 55e5.
+  - Bancs de la pile (lauf4 heritage/liens/leser-anker, t12, m02, rollen-inventar, migrationen-versionen, c-eventlog, praefixliste, w2-datenschicht, plus tous les bancs neufs) : 25 fichiers, 260/260.
+  - Référence : builds/pile1700-fd93c08627 (index-CAgI4k_b.js).
+  - **Staging : cmp 140/140 IDENTIQUES** (mesuré à 15:49:42Z). Migration 1019b au staging : 8b10 → 040c, inverse et rejeu justes (M6).
+  - Prod : migration 1019b avec md5 avant (= 8b10, mon relevé de 12:30Z), deploy, mon cmp. TOUTES les clés neuves restent ÉTEINTES : lohn et lnw pause_deklariert (s'allument ensemble selon M3), antraege ohne maid, ueberwachung:kosten_abteilung. Le hotfix n°1020 s'allume ensuite seul, avec sa carte (ordre du propriétaire).
+  - Je n'ai pas revu un par un ad41, 68b2, bc0d et cb81 : CONFORMES à 2 sur 3 (M3 + M8) ; mon verdict s'appuie sur les bancs de la pile.
