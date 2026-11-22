@@ -300,3 +300,4 @@ n°438 smart 78656bcfa0 : contrôle forme M8 OK (7 src, 0 trailer, n256 absent, 
 v8g EN PROD 71d1beb295 00:28Z ; contrôle M8 : n256 absent, n°439/148/440 en prod, 244 en prod / 10 hors / 0 OUBLIÉE	m6/pile-v8g-1121
 VERDICT M8 v8h 71ca872aa0 OK (n°438 étage = lot, g1cr corrigé) ; 5 lots remplacés confirmés par M8 ; exceptions sbkd inscrites	m6/pile-v8h-1122
 POINT 01:04Z ; LAUF-4 v8h 563ba21285 docs seuls ; n°17 OUI carte 1050 (conditions)	m6/pile-v8h-1122
+POINT 01:17Z ; n°17 allumée carte 1050 (M6/M3) ; prod 71d1 : 7 hors prod, 0 OUBLIÉE	m6/pile-v8h-1122
