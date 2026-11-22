@@ -60,13 +60,25 @@ export const ANTWORT_PLAN_GEAENDERT = "Deine Antwort wurde nicht übernommen, we
 export const ANTWORT_EINTRAG_GEAENDERT = "Deine Antwort wurde nicht übernommen, weil dein Eintrag gerade von jemand anderem geändert wurde — bitte neu ansehen.";
 export const ANTWORT_FREMDE_SCHICHT = "Keine Berechtigung — diese Schicht gehört nicht zu dir. Bitte die Einsatzplanung fragen.";
 export const ANTWORT_NICHT_GESPEICHERT = "Deine Antwort wurde nicht gespeichert — bitte neu ansehen und noch einmal antworten.";
+// n°256 (M3, 22.11.2026) — LE VOUVOIEMENT. Règle du propriétaire : on vouvoie le travailleur. Sous la clé
+// `read_from["bestaetigung:gehalten_sie_1122"] = "an"` (AUS par défaut, carte illisible comprise), antwortFehlerText
+// rend les textes en « Sie » ; AUS : les 4 constantes ci-dessus, au caractère près. Fiche :
+// docs/schalter/bestaetigung-gehalten-sie-1122.md
+export const GEHALTEN_SIE_SCHALTER = "bestaetigung:gehalten_sie_1122";
+export function gehaltenSieAn() {
+  try { return schalterAn(GEHALTEN_SIE_SCHALTER) === true; } catch { return false; }
+}
+export const ANTWORT_PLAN_GEAENDERT_SIE = "Ihre Antwort wurde nicht übernommen, weil der Plan inzwischen geändert wurde — bitte neu ansehen.";
+export const ANTWORT_EINTRAG_GEAENDERT_SIE = "Ihre Antwort wurde nicht übernommen, weil Ihr Eintrag gerade von jemand anderem geändert wurde — bitte neu ansehen.";
+export const ANTWORT_FREMDE_SCHICHT_SIE = "Keine Berechtigung — diese Schicht gehört nicht zu Ihnen. Bitte die Einsatzplanung fragen.";
+export const ANTWORT_NICHT_GESPEICHERT_SIE = "Ihre Antwort wurde nicht gespeichert — bitte neu ansehen und noch einmal antworten.";
 /** Le texte d'une erreur de la porte de la réponse, pour le travailleur. */
 export function antwortFehlerText(err) {
-  const t = String((err && err.message) || "");
-  if (/^Kollision \(mehrdeutig\): /.test(t)) return tt(ANTWORT_EINTRAG_GEAENDERT);
-  if (/^Kollision(?: \(veraltet\))?: \S+$/.test(t)) return tt(ANTWORT_PLAN_GEAENDERT);
-  if (/^Keine Berechtigung — .*fremder Eintrag\b/.test(t)) return tt(ANTWORT_FREMDE_SCHICHT);
-  if (/^Nicht gespeichert: \S+ — der Server hat die Änderung nicht übernommen\./.test(t)) return tt(ANTWORT_NICHT_GESPEICHERT);
+  const t = String((err && err.message) || ""), sie = gehaltenSieAn();   // n°256 : AUS = les textes d'avant
+  if (/^Kollision \(mehrdeutig\): /.test(t)) return tt(sie ? ANTWORT_EINTRAG_GEAENDERT_SIE : ANTWORT_EINTRAG_GEAENDERT);
+  if (/^Kollision(?: \(veraltet\))?: \S+$/.test(t)) return tt(sie ? ANTWORT_PLAN_GEAENDERT_SIE : ANTWORT_PLAN_GEAENDERT);
+  if (/^Keine Berechtigung — .*fremder Eintrag\b/.test(t)) return tt(sie ? ANTWORT_FREMDE_SCHICHT_SIE : ANTWORT_FREMDE_SCHICHT);
+  if (/^Nicht gespeichert: \S+ — der Server hat die Änderung nicht übernommen\./.test(t)) return tt(sie ? ANTWORT_NICHT_GESPEICHERT_SIE : ANTWORT_NICHT_GESPEICHERT);
   return tt(err.message);
 }
 
