@@ -53,6 +53,11 @@ Monde sans homonyme : AUS = AN = base (empreintes md5 relevées sur la base, ⑤
 - Code : `src/modules/statistik/firmenkostenGruppe.js` ; dans `firmenkosten.js`, un import et une branche (AUS → `null`, chemin d'aujourd'hui).
 - Banc : `src/__tests__/m3-w12-1122/firmenkosten-gruppe-maid.test.js` (2 rouges sur la base a5b6a24331, verts ensuite) ; empreinte md5 AUS (homonymes, monde sans homonyme) = base.
 
+## Porte retenues (22.11, branche `m3/w12b-abzuege-fiche-1122`) — MÊME clé, AUS = base à l'octet
+- `abzuegeJeMitarbeiter` sommait par NOM et `mitAbzuegen` posait la somme sur la 1re ligne atteinte : la retenue d'un homonyme tombait sur la ligne de l'autre. Sous AN, et SEULEMENT pour un nom porté par plusieurs fiches (`fichenMitNamen` sur les Stammdaten COMPLÈTES, passées par `abzuegeJeMitarbeiter({ sd })`) : chaque retenue (Vorschuss, Kraftstoff, Fuhrpark) va à la ligne de SA fiche (maId) ; sans maId, à aucune ligne : `res.abzuegeOffen` (signalée, jamais devinée ; pas encore affichée).
+- Code : `src/modules/lohn/lohnGruppeAbzuege.js`. Dans `logic.js`, 5 lignes REMPLACÉES (import, signature, index non énumérables `einzeln` / `sd`, entrée de `mitAbzuegen`), aucune insérée. Appelants (`sd` passé, ligne remplacée) : LohnBereich.jsx (memo `resA`), dokumentation/repository.js.
+- Banc : `src/__tests__/m3-w12b-1122/abzuege-fiche.test.js` (3 rouges sur la base 83797095b5, verts ensuite) ; md5 AUS (homonymes, sans `sd`, monde sans homonyme) = base.
+
 ## Réserve (reste à faire, AUS comme AN)
 - LohnBereich, encore par NOM : `konstatJeName` (compteur d'affichage, `konstatOffenJeName`) ; `datevPnrPruefliste(auswahl.rows.map(A => A.name))` à l'export DATEV (le pendant de `lohnKartePrueflinge`) ; `SammelFreigabeKnopf` / `SammelRuecknahmeKnopf` (id de Freigabe en interne, non regardés) ; `data-id={lohnMaId(sd, A.name)}` (ancres) ; `freigabeVorabSperre({ name })` ; `austrittsDatum(sd, A.name)` ; le Verlauf du Mitarbeiter (`istFreiMonat`, l.1599). Le signalement à l'écran de `kategorienOffeneAntraege`.
 - `kategorienAusDaten` : FAIT (M3.w9, voir plus haut).
