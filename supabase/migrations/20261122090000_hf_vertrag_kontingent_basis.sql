@@ -25,7 +25,8 @@
 --  À CONFIRMER sur la base réelle avant la pose — jamais lue en staging ni en prod ici) :
 --    avant la greffe : a6f49d5189a678ef90d27043b2e34e7a
 --    après la greffe : 7a023889f4a62fc89685a353b78c485c
---  ACL inchangée : {postgres=X/postgres,authenticated=X/postgres}.
+--  ACL inchangée par la greffe. Au PGlite : {postgres=X/postgres,authenticated=X/postgres} ; en prod elle porte AUSSI
+--  le rôle de service (postgres + service_role + authenticated) — la greffe ne touche à aucune ACL.
 -- INVERSE : supabase/rollback/20261122090000_hf_vertrag_kontingent_basis_inverse.sql (md5 + ACL retrouvés, banc ⑤).
 -- Fiche : docs/schalter/planung-vertrag-kontingent-monat-1122.md
 -- Banc : src/__tests__/t42-sql/hf-kontingent-basis-1122-pglite.test.js

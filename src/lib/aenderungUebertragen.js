@@ -54,7 +54,7 @@
 //  elle est mise à jour (ou laissée, en « ergaenzen ») ; sinon une ligne
 //  nouvelle s'ajoute. Les autres lignes du jour cible ne sont pas touchées.
 // ============================================================
-import { clean } from "./format.js";
+import { clean } from "./format.js"; import { schalterAn as schalterAnKarte } from "./schalterKarte.js";
 import { markenVon, markenNormalisieren, tagGeplant } from "./tagMarken.js";
 import { effektiveZelle } from "./woche.js";
 
@@ -258,7 +258,7 @@ export function aenderungUebertragen(block, von, nach, { posten = [], modus = UE
       // on ajoute le nom, on doit pouvoir übertragen le nom ». En « Nur leere
       // Felder ergänzen », une cellule qui ne porte qu'une Funktion n'a
       // PERSONNE : le nom la remplit. Seul un homme déjà planifié la garde.
-      if (!ueber && (clean(z.gemeldet) || clean(z.abgerechnet))) continue;
+      if (!ueber && (clean(z.gemeldet) || clean(z.abgerechnet))) continue; if (ersetztJemanden(q, z)) bericht.entfernt.push({ pi, gemeldet: clean(z.gemeldet), abgerechnet: clean(z.abgerechnet), maId: clean(z.maId), abMaId: clean(z.abMaId) });   // HF 22.11 (6, clé planung:uebertragen_ersetzt_melden_1122, AUS : jamais) : la personne REMPLACÉE est rendue, pour être prévenue
       for (const f of PERSON_FELDER) { if (q[f] !== undefined) z[f] = q[f]; else delete z[f]; }
       bericht.personen.push(pi);
     } else if (art === "materialweg") {
@@ -302,4 +302,23 @@ export function uebZielTage(block, von, wahl = "alle") {
     out.push(d);
   }
   return out;
+}
+
+// ============================================================
+//  HOTFIX 22.11.2026 (6) · « ÜBERSCHREIBEN » REND LA PERSONNE QU'IL REMPLACE.
+//  Avant : `bericht.entfernt` ne portait que le cas « source vide ». Une personne remplacée par
+//  celle du jour source n'était rendue nulle part : ni cloche, ni question si elle avait confirmé —
+//  sa Schicht disparaissait de son compte sans un mot (« Tag duplizieren » la rend depuis le 13.11).
+//  Sous read_from["planung:uebertragen_ersetzt_melden_1122"] === "an" (AUS par défaut ; fiche
+//  docs/schalter/planung-uebertragen-ersetzt-melden-1122.md) : elle est rendue, l'écran la prévient
+//  (`meldeEntfernt`, qui existe) et demande d'abord sous la clé du 19.11 (Schicht confirmée).
+//  La même personne des deux côtés, une case sans nom : personne n'est rendu.
+//  Fin de fichier : aucune ligne décalée plus haut.
+// ============================================================
+export const UEBERTRAGEN_ERSETZT_SCHALTER = "planung:uebertragen_ersetzt_melden_1122";
+export function uebertragenErsetztAn() { try { return schalterAnKarte(UEBERTRAGEN_ERSETZT_SCHALTER) === true; } catch { return false; } }
+const effName = (x) => String(clean(x && x.abgerechnet) || clean(x && x.gemeldet) || "").toLocaleLowerCase("de").replace(/\s+/g, " ").trim();
+function ersetztJemanden(q, z) {
+  const alt = effName(z);
+  return !!alt && alt !== effName(q) && uebertragenErsetztAn();
 }

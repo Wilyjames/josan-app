@@ -29,7 +29,9 @@ Ordre du propriétaire : « Planung nach Vertrag créait des problèmes au nivea
 - Constat : Tag duplizieren, Übertragen et Team vom Vortag écrivent puis préviennent aussitôt chaque personne posée (« bitte bestätigen », cloche dans son compte). Le blocage n'était jugé qu'à l'enregistrement : refusé, rien n'était au serveur, mais le Mitarbeiter avait déjà la demande de confirmer une Schicht qui n'existe pas.
 - Sous cette clé AN : ces trois gestes demandent d'abord `kontingentLotSperre` (`kontingentDurchgehend.js`, même motif que la porte d'écriture). Refusé = message à l'écran, rien n'est écrit, personne n'est prévenu. `App.jsx` : trois lignes remplacées (22520 lignes).
 - Sous cette clé AN : la porte d'écriture ne s'applique plus dans un compte Mitarbeiter (il ne planifie personne ; une saisie de sa part ne peut plus être refusée pour un dépassement de contrat).
-- Non couvert ici : le Zwilling (« Übernehmen ») et l'assistant en lot restent jugés à l'enregistrement (le Zwilling ne prévient personne avant « fertig »).
+- (5) L'écran ne s'écarte plus du serveur : `updateWeek` (toute écriture de l'écran du plan) et « Woche kopieren » demandent `kontingentWocheSperre` AVANT de changer l'écran. Avant : refusée par la porte, la semaine restait modifiée à l'écran ; chaque geste suivant renvoyait la semaine entière, toujours refusée — plus rien ne s'enregistrait et tout disparaissait au rechargement.
+- Zwilling « Übernehmen » et l'assistant en lot posent case par case (`setP`) : jugés case par case, et ne préviennent que ce qui est passé.
+- Non couvert ici : une écriture qui ne passe pas par l'écran du plan (import, autre client) reste jugée par la porte d'écriture seule.
 - Les comptes d'heures (Stundenkonto : Soll, Gutschrift) ne sont ni lus autrement ni écrits : banc `kontingent-konten-unberuehrt-1122`.
 - Bancs : `kontingent-lot-vor-nachricht-1122`, `baukasten-kontingent-1122`.
 
