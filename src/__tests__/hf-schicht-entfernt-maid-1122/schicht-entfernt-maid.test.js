@@ -31,7 +31,7 @@ describe("ALLUMÉ · deux homonymes, chacun son maId", () => {
   it("vider la case à la main (setP → zellenEntscheidung) : la ligne porte le maId de CELLE qui était dans la case", () => {
     const e = zellenEntscheidung({ zelle: ZELLE, feld: "gemeldet", wert: "", stammdaten: SD, funktion: "100 SI", zweitfunktion: "" });
     expect(e.entfernt).toBe("Berta Muster");
-    const d = mit(DETAILS(), { maId: e.entferntId, name: e.entfernt, stammdaten: SD });
+    const d = mit(DETAILS(), { maId: M && M.zellenKennung ? M.zellenKennung(ZELLE, "gemeldet") : e.entferntId, name: e.entfernt, stammdaten: SD });
     expect(d).toEqual({ ...DETAILS(), maId: "m-2" });
   });
   it("la corbeille (delP → effektivePerson) : idem, et l'autre homonyme donne l'autre identifiant", () => {
@@ -39,6 +39,32 @@ describe("ALLUMÉ · deux homonymes, chacun son maId", () => {
     expect(mit({ ...DETAILS(), quelle: "zelle_geleert" }, { maId: eff.maId, name: eff.name, stammdaten: SD }).maId).toBe("m-2");
     const eff1 = effektivePerson({ ...ZELLE, maId: "m-1", abMaId: "m-1" }, SD);
     expect(mit(DETAILS(), { maId: eff1.maId, name: eff1.name, stammdaten: SD }).maId).toBe("m-1");
+  });
+  it("REVUE M8 · setP, case SANS identifiant, nom partagé : zellenEntscheidung rend un homonyme (entferntId) — la ligne ne le prend PAS", () => {
+    const ohneId = { funktion: "100 SI", gemeldet: "Berta Muster", abgerechnet: "Berta Muster", auto: "" };
+    for (const feld of ["gemeldet", "abgerechnet"]) {
+      const e = zellenEntscheidung({ zelle: ohneId, feld, wert: "", stammdaten: SD, funktion: "100 SI", zweitfunktion: "" });
+      expect(e.entfernt, feld).toBe("Berta Muster");
+      expect(e.entferntId, "le fait mesuré : personDerZelle rend le premier homonyme").toBe("m-1");
+      expect(M && typeof M.zellenKennung, "zellenKennung (entferntMaId.js)").toBe("function");
+      //  Ce que setP passe (App.jsx) : l'identifiant que la CASE porte, jamais celui que le nom a fait deviner.
+      const d = mit(DETAILS(), { maId: M.zellenKennung(ohneId, feld), name: e.entfernt, stammdaten: SD });
+      expect(d.maId, feld + " : deux « Berta Muster », case sans id → personne n'est désigné").toBeNull();
+    }
+  });
+  it("REVUE M8 · zellenKennung : l'identifiant de la colonne écrite, tel que la case le porte", () => {
+    expect(M && typeof M.zellenKennung).toBe("function");
+    expect(M.zellenKennung(ZELLE, "gemeldet")).toBe("m-2");
+    expect(M.zellenKennung({ ...ZELLE, maId: "m-1", abMaId: "m-2" }, "gemeldet")).toBe("m-1");
+    expect(M.zellenKennung({ ...ZELLE, maId: "m-1", abMaId: "m-2" }, "abgerechnet")).toBe("m-2");
+    //  « wie gemeldet » : une colonne abgerechnet VIDE désigne la personne de gemeldet.
+    expect(M.zellenKennung({ gemeldet: "Berta Muster", abgerechnet: "", maId: "m-2", abMaId: "" }, "abgerechnet")).toBe("m-2");
+    expect(M.zellenKennung({ gemeldet: "Berta Muster", abgerechnet: "Anton Beispiel", maId: "m-2" }, "abgerechnet")).toBe("");
+    expect(M.zellenKennung(null, "gemeldet")).toBe("");
+  });
+  it("REVUE M8 · la corbeille (effektivePerson) ne devine pas non plus : case sans id, nom partagé → null", () => {
+    const eff = effektivePerson({ funktion: "100 SI", gemeldet: "Berta Muster", abgerechnet: "Berta Muster", auto: "" }, SD);
+    expect(mit(DETAILS(), { maId: eff.maId, name: eff.name, stammdaten: SD }).maId).toBeNull();
   });
   it("case sans identifiant : un nom d'homonymes ne désigne personne (null) ; un nom unique se résout", () => {
     expect(mit(DETAILS(), { maId: "", name: "Berta Muster", stammdaten: SD }).maId).toBeNull();
@@ -71,7 +97,9 @@ describe("la forme · App.jsx", () => {
   it("22520 lignes ; les trois lignes de journal passent par entferntMitMaId avec l'identifiant de la case", () => {
     expect(app.split("\n").length - 1).toBe(22520);
     expect(app.split("details:entferntMitMaId(").length - 1).toBe(3);
-    expect(app).toContain("{maId:e.entferntId,name:e.entfernt,stammdaten:data.stammdaten}");
+    //  DELTA NOMMÉ (revue M8, 22.11) : setP ne passe plus e.entferntId (un homonyme deviné) mais l'identifiant de la case.
+    expect(app).toContain("{maId:zellenKennung(zelle,f),name:e.entfernt,stammdaten:data.stammdaten}");
+    expect(app).not.toContain("maId:e.entferntId");
     expect(app).toContain("{maId:eff.maId,name:altName,stammdaten:data.stammdaten}");
     expect(app).toContain("{maId:altId,name:altName,stammdaten:data.stammdaten}");
   });
