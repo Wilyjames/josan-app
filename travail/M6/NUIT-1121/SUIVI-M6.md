@@ -273,7 +273,7 @@ Mis à jour : 22/11 01:51 (Berlin). 442 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) EN PROD 00:28:07Z dans v8g 71d1beb295 (étage 2) ; R9 staging homonyme + renommé LANCÉ ~00:35Z (agent M6) avant tout allumage ma:sakra_maid_1121 |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) EN PROD 00:28:07Z dans v8g 71d1beb295 ; R9 staging 00:37→00:50Z INCOMPLET : AUS/AN non-régression VU OK (390+1280), RENOMMÉE et HOMONYME NON VUS (pas de données r9 sans DELETE ni Verwaltung) ; carte 1037 37a443ac4409 remise, clé AUS, cloches 13082 avant=après, 0 glocke_senden ; clé ma:sakra_maid_1121 RESTE AUS — décision allumage à CTRL + M3 |
 | 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z ; attend M3 (b)+(c) |
 
 ## Train des bancs (5)
