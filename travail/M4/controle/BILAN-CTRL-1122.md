@@ -70,6 +70,7 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 6. **n°1011, les Schichten disparues** : 0 Übertragen écrasant sur 14 jours. 34 Bestätigungen portent aujourd'hui une autre personne : 29 sont des échanges propres, 5 sont au bilan sans correction.
 
 7. **Deux bancs rouges en prod** (lot-c-app-1111) : f2-datev (depuis n°1029, T2a ; bouchon lohnKartePrueflinge manquant) et g3-10 (bouchon kontingentWocheSperre). Ce sont des bancs en retard ; l'écran n'est pas touché. Les correctifs sont des tests seuls (M3 CONFORME pour f2-datev, CTRL CONFORME pour g3-10) et vont en T4.
+7b. **n°1047, une edge menacée :** t40-regel-graph-rein est rouge en prod depuis T2a. lohn/logic.js importe backendFlag.js via lohnGruppeMaId.js, ce qui est interdit. Le prochain déploiement de l'edge ks-schaetz-waechter tirerait un module navigateur. Rien n'est cassé aujourd'hui : les poses ne redéploient pas l'edge. **Pas de déploiement de cette edge avant le correctif** (fenêtre M3, revue M8, T4 ou T5).
 8. **lohn:gruppe_maid_1122 (homonymes en paie) reste AUS.** Les portes w8 et w9 sont en prod et les suivantes partent en T4. Il reste des lectures par nom (relevé w13). Les réserves d'allumage sont dans les rendus de M3.
 
 ## 5. Écarts CTRL du jour (reconnus, consignés)
