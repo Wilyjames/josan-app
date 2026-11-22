@@ -4714,3 +4714,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **ÉCART CTRL :** mes +5 de v8g, v8h et v8i ne vérifiaient que « carte inchangée ».
   - **Règle nouvelle :** à chaque pose, liste des clés neuves absentes de la carte, triée avant toute CLOSE.
   - M3 d1ue (v8i close côté paie) et 60b4 (OUI paie v8j sous 3 conditions) : lus.
+- 04:26Z · **Cmp staging v8j e965 (version a4888a94) : 140 sur 140 IDENTIQUES** contre builds/v8j-e965 (index-Byi5Z_3_.js 0264323f3854). L'index v8i BgozErTj est gardé et identique (dc49d3978f89, ASSETS_OHNE_LUECKE). v8i FERMÉE pour tous. Trou des clés inscrit au FILE n°459 ; tri en cours par M6 ; aucun geste de clé avant la pose de v8j et son +5, mon verdict, et le OUI de M3 pour les 7 clés paie et temps : un geste prod à la fois, c'est juste.
