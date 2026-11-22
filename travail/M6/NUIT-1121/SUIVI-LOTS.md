@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 09:55 (Berlin). 998 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 09:57 (Berlin). 999 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -15,7 +15,7 @@ Mis à jour : 22/11 09:55 (Berlin). 998 lots. Page : https://claude.ai/artifact/
 | Retiré ou suspendu : réintégré | 9 |
 | À poser seul | 10 |
 | Train des bancs | 2 |
-| Condition avant geste | 25 |
+| Condition avant geste | 26 |
 | Constat à mesurer | 13 |
 | Votre décision | 2 |
 | Fermé · info | 102 |
@@ -931,7 +931,7 @@ Mis à jour : 22/11 09:55 (Berlin). 998 lots. Page : https://claude.ai/artifact/
 | 309 | [lot] R4 (ancien n°33) : banc de la prod rétabli tel quel, porte déjà G1 sous lohn:nachweis_eigene_zeilen_1114, 6/6 → ABSORBÉ (banc seul) | m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac | train des bancs |
 | 972 | [DÉFAUT VIVANT EN PROD] ancien n°32 (G20) : l'Ergänzung d'un MA ne s'inscrit pas (côté MA) ; le banc de la prod le marque lui-même it.fails « OUVERT » (E2 M8 : 74/78) | fix/luecken-dokumente @92ba0aa9e5 | (lot bus n972) M8 6eh2 + M3 ruri 08:48Z : PAS de la paie (audit/qualité seulement), PAS un défaut vivant — le banc it.fails rejoue un geste périmé (écrire sur la fiche d'autrui, interdit depuis le choix A du 12.11) ; le vrai chemin (fiche neuve rangée en Ergänzung sous nk:zweite_meldung, an en prod) est couvert 27/27. Correctif = BANC SEUL, hors paie (m8/nuit-g20-banc-reel-1122) → CTRL ; pas de pose d'app |
 
-## Condition avant geste (25)
+## Condition avant geste (26)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -960,6 +960,7 @@ Mis à jour : 22/11 09:55 (Berlin). 998 lots. Page : https://claude.ai/artifact/
 | 993 | [clé à juger pour allumage, M3 a0kn 08:45Z] porte C15 e18_01 — code en prod, comportement non (n°717) | (prod read_from) | À JUGER : nom exact de la clé à lire dans RESULTAT-11.tsv ; G3, cmp-paie, OUI M3 si paie |
 | 994 | [clé à juger pour allumage, M3 a0kn 08:45Z] 4 clés material:* — code en prod, comportement non (n°749) | (prod read_from) | À JUGER : noms à lire dans RESULTAT-11.tsv ; G3, cmp-paie ; carte CTRL |
 | 997 | [clé à juger pour allumage, E2 M3 orja 08:54Z] verwaltung:uk11_betten_gesperrt_1119 + verwaltung:plansperre_zelle_auf_stand_1119 — code en prod, comportement non (n°835) | (prod read_from) | À JUGER : G3, carte CTRL ; hors paie |
+| 999 | [URGENT PAIE G10, M8 h1uo 08:57Z] n°794 m2/zero-g10-verlauf-maske-1111 : sous verlauf:lohn_verdeckt = an, la ligne buero_kondition (Fixgehalt) et sa Richtigstellung peuvent sortir à teamleiter et qm par la lecture KV du journal (app_state state:eventlog_tag_*, app_state_lesbar) ; 431350 ne ferme que la policy event_log et 4 RPC | m8/nuit-g10-eventlog-kv-maske-1122 (en préparation, rien poussé) | MESURE M6 EN COURS (prod, lecture seule, nombres seuls) : tranches state:eventlog_tag_*, dont avec buero_kondition, dernière écriture ; comptes actifs teamleiter et qm. > 0 = EXPOSITION VIVANTE, priorité 1 comme n°81 ; OUI CODER M3 demandé |
 
 ## Constat à mesurer (13)
 
