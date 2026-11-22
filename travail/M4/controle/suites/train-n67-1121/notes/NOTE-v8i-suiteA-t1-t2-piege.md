@@ -8,3 +8,5 @@ Rendu de la session suite-A : 3 passes, arbre imprimé, git status vide, dist re
   · komm-lesen-seite-pglite ③ : VERT (n°443).
 - PIÈGE : EXIT 0. 6/6 fichiers, 38/38 tests, 0 tentative sortante.
 Aucun rouge réel. Journaux hors bus (/tmp/v8i-tranche-1, /tmp/v8i-tranche-2, /tmp/v8i-piege).
+
+## Verdict CTRL 03:50Z : ACCEPTÉE (piège vert, gardes closes ; f1 ⑥ et p029 = charge ; lotb-kopf ③ CLOS bruit, 563b..3208 vide sur lot-b/, perf-0311/, supabase, package*.json ; komm-lesen ③ vert, n°443 tient)
