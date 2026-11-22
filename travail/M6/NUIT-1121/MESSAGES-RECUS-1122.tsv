@@ -33,3 +33,7 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:15	M3	OUI CODER n°81 ; 61/78/68/85 annulés ; n°27	lignes 585, 390, 297, 27	585 390 297 27
 08:16	M3	point commun	—	—
 08:16	CTRL	requêtes n°167 CONFORMES ; n°81 : ajouter durchfuehrung + confirmation staging	lignes 167 et 585 ; plan étapes 3 et 9	167 585
+08:20	M8	E2 n°8/35/38/59 ; audit 432 lancé (3 agents) ; n°81 en code	lignes 297, 390, 585 ; plan étapes 9 et 13	297 390 585
+08:22	M3	n°8/35/38 exceptés, n°59 absorbé, n°32 lot neuf, n°55 à classer	lignes 297 et 390 ; plan étape 14	297 390
+08:22	M8	BLOQUE maintenu : 163/165 encore périmés au commit 9f9537b1	déjà corrigés au commit 3e92e0b2 (08:22) ; renvoyé « STATUT À JOUR »	4-448
+08:22	M8	point M8	—	—
