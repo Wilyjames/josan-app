@@ -27,7 +27,7 @@
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
 import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { lohnGruppeResolver, lohnStammZeile } from "./lohnGruppeMaId.js";   /* lohn:gruppe_maid_1122 (AUS = null : le regroupement par nom d'aujourd'hui) */ import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { lohnGruppeResolver, lohnStammZeile } from "./lohnGruppeMaId.js"; import { abzuegeJeFiche } from "./lohnGruppeAbzuege.js";   /* lohn:gruppe_maid_1122 (AUS = null : le regroupement par nom d'aujourd'hui) */ import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
@@ -335,7 +335,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     };
   };
   const G = lohnGruppeResolver(sd), aSicht = new Map();   // lohn:gruppe_maid_1122 — AN : la ligne suit le maId de la fiche (lohnGruppeMaId.js) ; AUS : null
-  const abgelehntIst = [], doppelGemerkt = [], doppel = doppelzeilenVon(einsaetze, (e) => !!(e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap)));   // C2 (17.11) : unter lohn:doppelzeile_einmal_1117 die Zweitzeilen derselben Person im selben Kasten ; AUS = leer
+  const abgelehntIst = [], doppelGemerkt = [], doppel = doppelzeilenVon(einsaetze, (e) => !!(e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap)), sd);   // M3.w12b · lohn:gruppe_maid_1122 : `sd` complet (AUS : ficheSchluessel → null, rien ne change) · C2 (17.11) : unter lohn:doppelzeile_einmal_1117 die Zweitzeilen derselben Person im selben Kasten ; AUS = leer
   const gezahlt = (e) => !!(e && e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap) && !doppel.has(e.id) && !konstatOffen(e, karte.istFuer(e), e.date));
   for (const e of (lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG) ? mitUezTagesVorlauf((einsaetze || []).filter(gezahlt), (x) => istEinsatz(x, karte.istFuer(x)).e.net) : einsaetze)) {   // D1 (13.11) : sous lohn:uez_je_tag ; AUS = la boucle d'avant   // m6 (07.11) : l'ÜZ du JOUR — le Vorlauf ne compte que les Einsätze payés, au net payé
     if (!e || !e.date) continue;
@@ -743,7 +743,7 @@ export function zuschlagNamen(sd, monat = null) {
  *
  *  @returns {Map<string, number>} nom → total retenu, en euros.
  */
-export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fuhrpark = [] } = {}) {   // T07 : `fuhrpark` = décisions CONFIRMÉES par le Lohn (lohn/fuhrparkAbzug.js) ; vide par défaut et tant que fuhrpark:bussgeld_abzug est AUS
+export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fuhrpark = [], sd = null } = {}) {   // T07 : `fuhrpark` = décisions CONFIRMÉES par le Lohn (lohn/fuhrparkAbzug.js) ; vide par défaut et tant que fuhrpark:bussgeld_abzug est AUS
   const m = String(monat || "").slice(0, 7);
   const out = new Map();
   // 03.09.2026, rejeu des cas ecartes sans avoir ete joues (banc
@@ -783,7 +783,7 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fu
   //  bouge pas d'un centime — il reste le `Map<nom, euros>` que tous les
   //  lecteurs connaissent, et la propriété est non énumérable.
   // ============================================================
-  const positionen = new Map();
+  const positionen = new Map(); const einzeln = []; Object.defineProperty(out, "einzeln", { value: einzeln, enumerable: false }); Object.defineProperty(out, "sd", { value: sd, enumerable: false });   // lohn:gruppe_maid_1122 (M3.w12b) : chaque coupe et les Stammdaten, non énumérables — lus par lohnGruppeAbzuege.js sous AN seulement
   Object.defineProperty(out, "positionen", { value: positionen, enumerable: false });
   if (!m) return out;
   // 03.09.2026, 2e tour du rejeu (banc
@@ -815,7 +815,7 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fu
     const geliefert = String(name == null ? "" : name).trim();
     const n = geliefert || (name != null ? id : "");
     if (!n) return;
-    out.set(n, rund2((out.get(n) || 0) + b));
+    out.set(n, rund2((out.get(n) || 0) + b)); einzeln.push({ n, id, b, geliefert: !!geliefert, bezeichnung: String(bezeichnung == null ? "" : bezeichnung).trim() });
     if (id && !nachId.has(id)) nachId.set(id, n);
     // S52 : le motif tel qu'il a été ÉCRIT à la porte de la coupe. On n'en
     // invente aucun — à défaut, la ligne garde le libellé historique du DATEV.
@@ -900,7 +900,7 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fu
 // champ `rundung`, sa colonne au CSV du mois et sa Lohnart au DATEV — un mois
 // arrondi à l'euro peut dire OÙ sont passés les centimes.
 export function mitAbzuegen(res, jeMa) {
-  if (!res || !res.rows) return res;
+  if (!res || !res.rows) return res; { const g = abzuegeJeFiche(res, jeMa, mitAbzuegen); if (g) return g; }   // lohn:gruppe_maid_1122 (M3.w12b) : AUS → null, le chemin d'aujourd'hui
   const map = jeMa instanceof Map ? jeMa : new Map();
   // Le Brutto de l'argent est le Brutto EXACT. `bruttoGerundet` reste sur la
   // ligne pour l'affichage des Konditionen, il ne décide plus d'un euro.
