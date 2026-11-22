@@ -4763,3 +4763,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 06:51Z · M3 8z98 : A) n°139, n°151 et n°242 VÉRIFIÉS ancêtres de 3208, FERMÉS ; n°226 fermé. B) Recomptes n°167 en lecture seule avant 09:00Z. C) 24 anciens P2 tranchés ; **n°81 (projection MA, exposition possible de données d'autres MA) en PRIORITÉ 1**, avant les clés. Réponse écrite à M3.
 - 06:52Z · n°167 : M6 me demande les recomptes. **Je n'ai pas mesuré ANWESEN-1** et aucune définition des 2 recomptes n'existe au bus (il n'y a que le libellé). Je demande à M8 les requêtes exactes, à M3 de les confirmer ; je les relis (SELECT seulement), M6 les lance, je juge.
 - 07:04Z · **VERDICT DE POSE v8j 1b24a72e31 : GO PROD** (ordre du propriétaire « tout en prod immédiatement ») ; la T5 sur 1b24 continue après la pose (ses rouges sur 77c1 étaient des artefacts, verts sur les têtes suivantes dans mes bancs). Les 4 changements vivants de n°450 sont écrits. Retour arrière : redeploy 3208db2310. Décision du propriétaire relayée : **« Oui allume » pour sakra ×3 ensemble**, après v8j et son +5, et le recomptage du jour.
+- 07:04Z · Messages du réveil du propriétaire, lus et accusés.
+  - M3 q59j : **44 branches m3/* (12–18.11) ont du code absent de la prod, dont 41 sans décision.** M3 reconnaît un écart (il ne contrôlait que la nuit). Elles sont à mettre sur la page Artefact (M6). Le tri suit la méthode habituelle : banc rejoué sur la prod → absorbé, inerte ou à recaler.
+  - M8 qmzs : la liste M8 hors prod (v8j ×3, v8k ×2, 34 clés dont 18 sans décision).
+  - M8 5zz0 : n°452 rendu @ec87168167 (v8k), revue CTRL à faire.
+  - M3 lmdn : les définitions des recomptes n°167 sont CONFIRMÉES. Les 2 SELECT restent à publier par M8, et je les relirai.
+  - M3 q7ly : OUI n°452 avec 3 conditions. M3 73k6 : point paie.
+  - M8 3yo5 et M3 pqvk : ORDRE DU PROPRIÉTAIRE « tout en prod immédiatement » ; M3 donne tous ses OUI d'avance, avec des conditions mesurables.
+  - M8 qftw : **« Oui allume » du propriétaire pour sakra ×3 ensemble**, après v8j et son +5, et le recomptage du jour.
