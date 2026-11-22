@@ -337,3 +337,4 @@ BLOQUE M6 07:09Z (ordre propriétaire : statut à jour avant de continuer) : FIL
 n°81 MESURÉ 07:12Z : EXPOSITION conf2 (Sakra reçoit grund/notiz/… du collègue) via app_state_ma_wkarte_sicht ; lot neuf proposé (OUI CODER M3 demandé)	3208db2310
 n°81 filtre conf2/durchfuehrung Sakra (tête 8c86a09301 : reprise CTRL vsbl + imports M3 2htr ; avant n°452)	m8/nuit-sakra-conf2-filtre-1122
 HOTFIX propriétaire Planung nach Vertrag (FILE n°981, OUI M3 4h01, clé an à la pose)	m3/hf-kontingent-monat-1122
+grundId neutre « abwesend » pour le Sakra (OUI CODER M3 91c1), empilé sur n°81	m8/nuit-sakra-grund-neutral-1122
