@@ -24,7 +24,7 @@ export function firmenFichenGleichName(sd, st) {
     const s = lohnStamm(v.sd || {}, v.name);
     if (s && s.ma && String(s.ma.id || "").trim() === id) out.push({ ma: s.ma, sd: s.sd || v.sd });
   }
-  return out;
+  return out.length ? out : null;   // aucune fiche résolue : le chemin d'aujourd'hui, jamais un nom compté pour personne
 }
 
 /** Les Anträge et Einsätze de CETTE fiche, décidés sur les Stammdaten COMPLÈTES `sdVoll`. */
