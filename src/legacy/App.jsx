@@ -541,7 +541,7 @@ import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/log
 //  l'importe en dur pour `seedeDemoLohn`, et tout ce qui passe par lui entre
 //  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
 // ------------------------------------------------------------
-import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
+import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from "../modules/lohn/lohnGruppeMaId.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
 import { useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
 import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import { StundensatzAbweichungen } from "../modules/lohn/components/StundensatzMatrix.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
@@ -16458,7 +16458,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // sans rien vérifier. Un texte rouge n'est pas un verrou.
     // DÉCOCHER reste permis : retirer une libération n'est pas en accorder une.
     if(!abM[id]){
-      const m=maByName(sd,name);if(!m){toast(tt("Kein Stammdatensatz — Lohn nicht freigebbar"),"err");return;}
+      const m=maByName(sd,name)||lohnKarteFiche(sd,name);if(!m){toast(tt("Kein Stammdatensatz — Lohn nicht freigebbar"),"err");return;}   /* lohn:gruppe_maid_1122 : AN, la clé d'un homonyme est son maId ; AUS : undefined */
       // 11.09.2026 · PRÜFUNGSSCHEIN PAR FONCTION (ordre de Proprietaire) — cette case
       // jugeait encore le registre des fonctions à la date du JOUR (`nichtPlanbar`) :
       // un Schein HIB périmé le 30.09 fermait la paie d'un mois de Sipo. Elle juge
@@ -16466,7 +16466,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       // même porte que le module (lohn/repository.js#gearbeiteteFunktionen) et que
       // son bandeau ; un Pflicht ferme toujours tout.
       const pruefen=()=>{
-        const A=rows[namensSchluessel(m.name)]||rows[namensSchluessel(name)];
+        const A=lohnKarteZeile(rows,m,name);   /* lohn:gruppe_maid_1122 : AN, la ligne du maId de la fiche ; AUS : rows[nom de la fiche]||rows[clé] */
         const eins=((A&&A.rows)||[]).map(r=>({funktion:clean(r.funktion),datum:r.date||null})).filter(x=>x.funktion&&x.datum);
         const docs=(vwLohn.maDokumente||[]).filter(d=>d&&d.mitarbeiterId===m.id&&!d.deletedAt);
         const p=maPlanbarFuerEinsaetze(docs,vwLohn.dokumentTypen||[],eins,sd,new Date(),{maId:m.id});
@@ -16514,14 +16514,14 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // colonne « Mitarbeiter ». Il porte le NOM ; l'`id` de la case
     // « abgerechnet » continue de naître de la clé, inchangé.
     Object.entries(rows).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).forEach(([n,v])=>{
-      const ma=maByName(sd,n);const id=(ma&&ma.id)||n;
+      const ma=maByName(sd,n)||lohnKarteFiche(sd,n);const id=(ma&&ma.id)||n;
       out+=[esc(v.nom),esc((ma&&ma.steuerklasse)||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein",...(ntAn?[String(+v.nachtraege||0)]:[]),vm].join(";")+"\n";});
     // n°241 : cet ecran est LOHN-GRUNDLAGE — le brut seul. Son fichier le dit
     // maintenant dans son NOM (`Josan_Lohn-Grundlage_<mois>.csv`) : il ecrivait
     // le meme nom que le CSV du module, qui porte les Abzuege et l AUSZAHLUNG.
     out=csvDeutsch(out);downloadText(lohnDateiname("Lohn","grundlage",mk),"\uFEFF"+out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
   const datev=async()=>{
-    if(!darfExport)return toast(tt("Export nur für die Lohnbuchhaltung"),"warn");const pnrFehler=datevPnrPruefliste(Object.keys(rows),sd);if(pnrFehler.length)return datevPnrVerweigern(pnrFehler,{frage,oeffne:oeffneZiel,toast});
+    if(!darfExport)return toast(tt("Export nur für die Lohnbuchhaltung"),"warn");const pnrFehler=datevPnrPruefliste(lohnKartePrueflinge(rows),sd);if(pnrFehler.length)return datevPnrVerweigern(pnrFehler,{frage,oeffne:oeffneZiel,toast});
     if(!(await datevOhnePnrFragen(datevZeilenOhnePnr(datevGrundlageZeilen(einheit.res,sd)),{frage,toast})))return;const vm=await vermerkFuerExport();   /* F2 (lot K 3) : une ligne qui part sans Personalnummer est nommée avant, comme au Lohn-Monat et au Büro (datevOhnePnr.js) */
     const out=datevGrundlageCsv(einheit.res,sd,{vermerk:vm});   /* AUDIT L-B3 (06.11.2026, C.aud-lohn) : le fichier naît du DATEV du module — TOUTES les lignes du Brutto (1005/1006/1007-1009/1012/1013 comprises), sans 2000/2001 (modules/lohn/datevGrundlage.js) */
     // n°292 (Wortlaut 159) : cette porte inventait ses numeros comme celle du
