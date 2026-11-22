@@ -16,15 +16,35 @@ Monde sans homonyme : AN = AUS à l'octet (même clé `namensSchluessel(e.name)`
 
 ## Ce qui suit la clé (AN)
 - `berechneLohnMonat` : Einsätze, Doppelzeilen, VMA, plancher de 8 h (contrat de la fiche).
-- Portes qui n'ont qu'un NOM (catégories payées, AZK-Geld, Ausgleich) : nom d'une seule fiche, comme aujourd'hui ; nom partagé, la ligne à part.
+- Portes qui n'ont qu'un NOM (catégories payées, AZK-Geld, Ausgleich) : nom d'une seule fiche, comme aujourd'hui ; clé « #id » d'une fiche (portes T3, ci-dessous) : la ligne de CETTE fiche ; nom partagé sans fiche, la ligne à part.
 - `lohnMonatKarte` (LohnMonatView) : clé du nom tant qu'elle retrouve CETTE fiche, sinon le `maId` (qui sert alors d'id de Freigabe), « ?nom » pour la ligne sans fiche (non libérable : « Kein Stammdatensatz »).
 - LohnMonatView (App.jsx, lignes REMPLACÉES) : Freigabe (`toggleAb` et contrôle du Prüfungsschein), CSV (Steuerklasse), garde des Personalnummern DATEV.
 - `datevZeilen` (DATEV du module et Lohn-Grundlage) : Personalnummer et Steuerklasse de la fiche du `maId` de la ligne.
 
-## Réserve (non couvert, AUS comme AN)
-- « Lohn (automatisch) » (`LohnBereich.jsx`) : Freigabe, Sperre et exports par Mitarbeiter sont encore indexés par le NOM (`lohnFreigabeId(sd, name)`). Deux homonymes y partagent la Freigabe du premier.
-- Les cartes des catégories et de l'AZK sont bâties par nom en amont (`kategorienJeMaBauer`, `azkAuszahlungJeMa`). Pour deux homonymes, l'une écrase l'autre avant le calcul. Sous AN, elles tombent sur la ligne à part.
-- `lnAbgleichVergleich` (et donc `scripts/daten/cmp-paie-nov.mjs`), la photo de clôture et `lohnAusgleich` indexent une ligne par `namensSchluessel(A.name)`. Deux homonymes y restent confondus.
+## Portes T3 (22.11, branche `m3/w8-lohn-gruppe-maid-portes-1122`) — MÊME clé, AUS = base à l'octet
+Sous AN, les cartes par Mitarbeiter qui nourrissent `berechneLohnMonat` sont rangées par FICHE, plus par nom.
+Une seule vérité, dans `lohnGruppeMaId.js` :
+- `lohnFicheSchluessel(sd, ma)` : la clé d'une fiche dans une carte. AUS → `namensSchluessel(ma.name)`. AN → la même si le nom ne désigne que cette fiche, « #id » pour un homonyme.
+- `lohnZeileSchluessel(sd, A)` : la clé d'une ligne de paie (ou d'une ligne de photo `{ name, maId }`). AN → `lohnFicheSchluessel` de la fiche du `maId` ; sans maId et nom partagé → « ?nom » (la ligne à part).
+- `lohnGruppeResolver(sd).name("#id")` rend la clé que `.einsatz` donne aux Einsätze de CETTE fiche (le nom pour le premier homonyme, « #id » pour les autres), sa vue des Stammdaten et son nom. « ?nom » rend la ligne à part.
+
+| Porte | AN : ce qui change | Banc (ROUGE sur la base b325e7ead2, VERT ici) |
+|---|---|---|
+| `kategorienJeMaBauer` (`lohnMonatQuelle.js`) | une entrée par fiche ; chaque homonyme paie SES catégories à SON taux | ① |
+| `lohnAusgleich` (+ `ausgleichFuer`, `lohnAusgleichBauer` passent `sd`) | `jeMa` par fiche ; relu sur la bonne ligne | ② |
+| `azkAuszahlungJeMa` | une entrée par fiche, sur les seuls Einsätze de la fiche, sa vue (taux, contrat) | ③ |
+| `azkKategorienJeMaBauer`, `azkEntscheidUebersicht` (voisines, même carte) | idem | ⑦ |
+| `lnAbgleichVergleich` (affichage) | une ligne « baustelle » par fiche (catégories, Ausgleich, lignes) | ⑥ |
+| photo de clôture (`schnappschuss`) | rien à changer : elle copie les lignes et leur `maId` ; les lecteurs (`BueroTab`, `bueroMitFoto`, `lohnAusgleich`) cherchent par `maId` d'abord | ④ témoin (vert sur la base sans catégories) |
+| `LohnBereich.jsx` : puces de catégories de la ligne | lues par `lohnZeileSchluessel(sd, A)` (ligne remplacée, sans banc rendu) | — |
+
+Monde sans homonyme : AUS = AN = base (empreintes md5 relevées sur la base, ⑤ ⑥ ⑦). Banc : `src/__tests__/m3-w8-1122/lohn-gruppe-maid-portes.test.js`.
+`lib/lohn.js` et `App.jsx` : non touchés.
+
+## Réserve (reste à faire, AUS comme AN)
+- « Lohn (automatisch) » (`LohnBereich.jsx`) : Freigabe, Sperre, exports par Mitarbeiter (`lohnFreigabeId(sd, name)`, `maIdVon(A.name)`, `sperrGruende(A.name)`), clé React et dépliage (`key={A.name}`, `open[A.name]`), `konstatJeName` : encore par NOM. Deux homonymes y partagent la Freigabe du premier.
+- `kategorienAusDaten` (`nachweis.js`) : les Anträge (Urlaub, Krank) et le férié lisent le NOM (`gleicherName`) ; pour deux homonymes, chacun voit les Anträge des deux. Les Schulungen, elles, suivent `mitarbeiterId`.
+- `lnAbgleichVergleich` côté Büro et `bueroKategorienJeMa` : non regardés (Büro, hors carte du Lohn-Monat).
 
 ## Basculer
 ```sql
