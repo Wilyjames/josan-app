@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 09:06 (Berlin). 981 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 09:08 (Berlin). 981 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -931,7 +931,7 @@ Mis à jour : 22/11 09:06 (Berlin). 981 lots. Page : https://claude.ai/artifact/
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | CONDITION (M3 D) — requêtes M8 (5p7w, n167/) CONFIRMÉES M3 (nlhw) et CONFORMES CTRL (blo4 07:16Z : SELECT purs, 1 nombre, fonction IMMUTABLE ; limite : comparaison par nom normalisé, 1 groupe d'homonymes en prod) ; M6 lance « begin transaction read only; … ; rollback; » après la levée du blocage, avant 09:00Z, et rend les 2 nombres avec l'heure ; 0 + 0 + 2e cmp n°184 IDENTIQUE = OUI clôture novembre |
+| 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | CONDITION (M3 D) — RECOMPTES FAITS 08:07Z (begin transaction read only ; requêtes M8 n167/ ; rollback) : « empreinte différente » = 6 (≠ 0) ; « anwesen hors position » = 0. Les 6 sont TOUTES dans la semaine 26.10–01.11 (KW44, ne touche novembre que par le dim. 01.11) : 5 titre d'horaire, 1 chantier, 0 jour ; KW46-48 (requête d'origine) : abdruck_anders = 0. Paie novembre prod md5 80919caa… (= cmp n°17 post). → CLÔTURE NON ACQUISE : décision M3 (KW44 dans le périmètre ?) ; M8 : lire les 6 |
 | 169 | [condition] bancs du n°72 à rejouer avec CONF2-1 fusionné (aem1) | — | avant la pose de n°72 |
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
