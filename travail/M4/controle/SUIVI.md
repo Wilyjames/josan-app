@@ -5323,3 +5323,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Le jeu large n'a couvert que 800 fichiers sur 2511 : la liste n'est pas exhaustive.
 - M6 ajoute lohn:teamleiter_lesen aux clés que la carte T5b retire de « antraege » : 12 clés en tout.
 - 23:27:50Z — Bancs CTRL T5b @75db727c99 : 931/933 fichiers, 8281 verts. Rouges : lauf4/leser-anker-poser (la ligne ANKER manquante, déjà connue) et modelle-im-journal ×2 (environnemental). **t40 VERT** : n°1047 est corrigé dans T5. T5 attend toujours la décision écrite M3 sur les 12 clés « antraege » et la ligne ANKER ; je rejoue sur la nouvelle tête.
+
+## 23:34:04Z — T5c m3/t5c-propre-1122 @2ac223e38f : e1 CTRL CONFORME
+- = 75db727c99 + 1 commit : docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md seul. 0 trailer, 0 nom de modèle sur 0e47..2ac2. Aucune migration.
+- Les deux générateurs officiels rejoués (echtzeit-karte, leser-anker-poser) : 0 diff.
+- **Carte « antraege » :** décision écrite M3 (v42d), choix (a) voulu, avec preuve. Toutes les lectures de la racine « antraege » n'ont que sGet("state:antraege") pour queryFn, et ces 12 clés n'y étaient liées que par la sur-approximation du générateur, via un import direct de lib/lohn.js retiré par w10c/w10e2. J'ai lu le diff de carte 0e47→2ac2 : seule la racine « antraege » est retirée de ces 12 clés ; lohn, dokumente, kraftstoff, lohn-einstellungen et verwaltung les gardent. **Accepté par CTRL.**
+- Build : index-B60bQobn.js, octet pour octet identique à t5b (le delta est une doc). Bancs : jeu ciblé sur 75db (931/933, 8281 verts, t40 VERT) + rejeu sur 2ac2 de leser-anker-poser, w2-datenschicht et t40 : 11/11 verts.
+- **GO staging.** Pour la prod : cmp staging CTRL, cmp-paie AUS IDENTIQUE, heure de pose au bus avant.
