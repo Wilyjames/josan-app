@@ -1,0 +1,75 @@
+R9 STAGING — AFFICHAGE — clé statistik:monat_ist_1121 (n°17, colonne « Ist h », Monat & Statistik) — 2e passage
+22.11.2026, 00:55:16Z → 00:58:13Z. Staging seul. Code déployé : wt-skript @71d1beb295 (staging index-B1BYRaKI.js = prod).
+Correctif 390 px présent (068900a8bb, étage v8f dd7032eaa6). Lecture seule du code, rien modifié, rien commité.
+Aucun nom de personne, aucun montant de paie, aucun secret dans ce rapport.
+
+VERDICT : PASSE. Le débordement du 21.11 est corrigé.
+- AUS : pas de colonne, 390 et 1280. OK.
+- AN : colonne « Ist h » présente, heures seulement (format H:MM), 0 €. OK.
+- AN 390 : conteneur .table-scroll 336/336 (scrollWidth = clientWidth), 0 px de débordement.
+  La colonne « Ist h » est entière : en-tête « IST H » et 4 valeurs lisibles, bord droit au bord du conteneur.
+  Body 390/390, html 390/390, scrollX 0. Aucun défilement horizontal nécessaire (scrollLeft forcé reste 0).
+- AN 1280 : conteneur 526/526, body 1280/1280. OK.
+- OFF : carte revenue à 1037 · 37a443ac4409 = P0, colonne disparue. OK.
+
+CODE LU (lecture seule)
+- src/legacy/App.jsx l.12579 : istH = monatIstAn() ? istStundenJeMitarbeiter(...) : null (inchangé).
+- l.12627 : <table className={istH ? "tbl monat-ist" : "tbl"}> : la classe « monat-ist » n'existe que sous AN.
+  Le correctif resserre les cellules de cette table sous 420 px (commit 068900a8bb). Sous AUS, table « tbl » inchangée.
+- l.12628-12631 : <th>Ist h</th> et cellules data-anker="monat.ist-h", seulement si istH.
+
+COMPTE
+- r9-buero-1118 (compte test R9, Disposition « fuhrpark », PAS admin). Mot de passe neuf à chaque connexion (r9/login.cjs neuesPasswort, motif r9-*).
+- Navigation seule : Controlling › Monat & Statistik (390 : tiroir). Mois affiché : novembre 2026 (défaut). Aucun changement de mois. Aucune saisie.
+- Verwaltung jamais ouvert. Aucun dialogue non prévu (0 à la connexion, 0 sur l'écran, 0 en fin, 6 sessions). Fichier PAUSE absent à chaque contrôle.
+- Chaque session : page.route abort de TOUT POST rpc/glocke_senden (au-fehlt ou non), posé sur le contexte avant la connexion, jusqu'à la fermeture. 0 appel intercepté.
+
+GESTES HORODATÉS (heures copiées de date -u)
+1. 00:55:16Z P0 carte staging : 1037 clés · md5 37a443ac4409. Clé statistik:monat_ist_1121 ABSENTE (AUS). Vérifié en SQL.
+   Cloches (notifications) 13082, dont au-fehlt 225 ; notification_gelesen 27208 ; event_log 76789.
+2. AUS avant :
+   00:55:48Z 390  : en-têtes Mitarbeiter / Einsätze / Netto h. 0 « Ist h ». 4 lignes. Table « tbl ». Conteneur 336/336, body 390/390.
+   00:56:09Z 1280 : mêmes en-têtes, 0 « Ist h ». Conteneur 526/526, body 1280/1280.
+3. 00:56:22.073Z ON : update app_config set value = value || '{"statistik:monat_ist_1121":"an"}' where key='read_from' → returning (00:56:23.082Z).
+   Carte relue juste avant : 1037 · 37a443ac4409. Après : 1038 clés · md5 a56459347c11 ; sans la clé = 37a443ac4409 (seule la clé change).
+4. AN :
+   00:56:51Z 390  : en-têtes Mitarbeiter / Einsätze / Netto h / Ist h. Table « tbl monat-ist », largeur 336.
+                    4 cellules monat.ist-h, 4 avec valeur, 0 « — ». Toutes au format H:MM (contrôle automatique corrigé : H:MM).
+                    € / EUR : 0 dans les cellules, 0 dans le tableau, 0 dans la section.
+                    Conteneur .table-scroll : scrollWidth 336 = clientWidth 336 → 0 px de débordement. overflow-x auto.
+                    En-tête « Ist h » : x 311 → 363, largeur 52 ; bord droit du conteneur 363. Cellules : scrollWidth 52 = clientWidth 52 (aucun texte coupé).
+                    body 390/390, html 390/390, scrollX 0 : pas de défilement de page.
+                    Essai de défilement dans le conteneur (scrollLeft = scrollWidth) : reste 0, rien à faire défiler. Mesures identiques.
+                    Capture : « IST H » et les 4 valeurs entières, rien de coupé.
+   00:57:12Z 1280 : mêmes en-têtes + Ist h, entièrement visible (x 762 → 855, largeur 93). 4 valeurs H:MM, 0 « — ».
+                    € / EUR : 0 cellules, 0 tableau, 0 section. Conteneur 526/526, body 1280/1280. OK.
+   Remarque : chaque Ist = Netto h de la même ligne, comme le 21.11 (aucun Ist confirmé différent ce mois).
+5. 00:57:21.632Z OFF : update app_config set value = value - 'statistik:monat_ist_1121' where key='read_from' → returning (00:57:22.748Z).
+   Carte : 1037 clés · md5 37a443ac4409. Conforme à P0.
+   00:57:49Z 390  : colonne absente (3 en-têtes, 0 cellule, table « tbl »). Conteneur 336/336, body 390/390.
+   00:58:11Z 1280 : colonne absente. Conteneur 526/526, body 1280/1280.
+6. 00:58:13Z P4 : carte 1037 · 37a443ac4409 (= P0). Cloches 13082, au-fehlt 225 (= P0). notification_gelesen 27208 (= P0).
+   event_log 76791 (+2 : app_config.update à 00:56:22.97Z et 00:57:22.64Z, mes ON/OFF, rien d'autre).
+
+ÉCRITURES
+- app_config read_from : ON 00:56:22Z, OFF 00:57:21Z. Rien d'autre en SQL.
+- event_log : +2 lignes app_config.update, écrites par le déclencheur à cause de mes ON/OFF.
+- auth.users : mot de passe neuf du compte test r9-buero-1118, à chaque connexion (6 fois), comme le 21.11.
+- Requêtes navigateur non GET : uniquement auth/token et rpc de lecture (…_lesen, _bilanz, _lage, glocke_meldungen, _zaehlen, _seit). 0 glocke_senden.
+- notifications : 13082 avant, 13082 après. Aucune cloche émise.
+- Aucune donnée saisie, aucun DELETE, aucune écriture imprévue. Production jamais touchée (ni SQL, ni navigation).
+- 0 erreur HTTP ≥ 400, 0 erreur de page, 0 erreur console dans les 6 sessions.
+
+CARTE
+                 P0 (00:55:16Z)           pendant (ON)            P4 (00:57:22Z / 00:58:13Z)
+read_from        1037 · 37a443ac4409      1038 · a56459347c11     1037 · 37a443ac4409
+clé              absente (AUS)            "an"                    absente (AUS = prod)
+
+CAPTURES (deviceScaleFactor 2) — /tmp/claude-0/-home-user-josan-app/2e98bbe7-def5-599f-a6c2-f5f188e5ee30/scratchpad/r9-n17b/shots/
+- aus1-390-vue.png, aus1-390-tabelle.png, aus1-1280-vue.png, aus1-1280-tabelle.png (AUS avant)
+- an-390-vue.png, an-390-tabelle.png (colonne entière), an-1280-vue.png, an-1280-tabelle.png (AN)
+- aus2-390-vue.png, aus2-390-tabelle.png, aus2-1280-vue.png, aus2-1280-tabelle.png (AUS après)
+- Pas de capture « tabelle-defil » : rien à faire défiler.
+- Note : les captures montrent les noms des fiches de test du jeu staging.
+Mesures JSON : r9-n17b/ (aus1-*.json, an-*.json, aus2-*.json). Empreintes p0.txt / p4.txt.
+Script : r9-n17b/n17b-monat.cjs (copie de r9-n17/n17-monat.cjs + abort glocke_senden + journal des écritures + essai de défilement), mesure.sh (lecture SQL).
