@@ -1733,6 +1733,16 @@
    "fiche": "docs/schalter/sakra-conf2-team-projektion-1122.md",
    "migration": "20261122080000_n81_sakra_conf2_filtre.sql",
    "bemerkung": "22.11 (M8, n°81, OUI CODER M3) : retrait d'accès sous AUS. app_state_ma_wkarte_sicht, branche équipe (state:conf2 et state:durchfuehrung) : sous « an », la Schicht d'un collègue de la Schicht du Sakra ne garde que st, ts, v, snap, aktuelleVersion, grundId, maId (retirés : grund, notiz, stellvertretend, erfasst_von, quelle, akteur, zugeordnetVon…). Absente (null) = la part d'aujourd'hui, octet pour octet. Inverse : supabase/rollback/20261122080000_n81_sakra_conf2_filtre_inverse.sql."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sakra:grund_neutral_1122",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/sakra-grund-neutral-1122.md",
+   "migration": "20261122100000_sakra_grund_neutral.sql",
+   "bemerkung": "22.11 (M8, OUI CODER M3 temps) : retrait d'accès sous AUS, s'empile sur n°81 (indépendant de sa clé). app_state_ma_wkarte_sicht, branche équipe (state:durchfuehrung) : sous « an », le grundId non vide d'une Schicht de COLLÈGUE devient « abwesend » (affiché « Abwesend » par l'écran du Sakra, ni choisissable ni écrivable). Le MA lui-même, ses propres entrées, la Dispo et la ligne entière : le vrai motif. Absente (null) = la part d'aujourd'hui, octet pour octet. Inverse : supabase/rollback/20261122100000_sakra_grund_neutral_inverse.sql."
   }
  ]
 }

@@ -77,7 +77,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern, minutenAmTag, minutenGrenzeText } from "../abrechnung.js";
 import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN, KRANKMELDUNG_NICHT_ANGELEGT } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
-import { sakraRolleKnoepfeAn, rolleKnoepfeVerstecken, durchfuehrungLesen } from "../sakraRolleKnoepfe.js";   /* 18.11 (propriétaire via M6) : fiche du Sakra, ce que le rôle ferme se masque, clé AUS */ import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
+import { sakraRolleKnoepfeAn, rolleKnoepfeVerstecken, durchfuehrungLesen, GRUND_NEUTRAL } from "../sakraRolleKnoepfe.js";   /* 18.11 (propriétaire via M6) : fiche du Sakra, ce que le rôle ferme se masque, clé AUS */ import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
 import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js";
 import { zfMineursAn } from "../zfMineurs.js";   // T41 · P1 P17 (ZF-m3)
 import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import IstOhnePerson from "./IstOhnePerson.jsx";   // T41 · P1 P18 · D6 (14.11) : « Stunden ohne Person », sous read_from zeit:ist_person_zuordnen (AUS)
@@ -1288,7 +1288,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
               disabled={!!sperrGrund || laeuft} title={sperrGrund}
               onChange={(e) => onDurchfuehrung(z, "nicht_durchgefuehrt", e.target.value)}>
               <option value="">{tt("Grund wählen")}</option>
-              {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
+              {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}{z.durchfuehrung.grundId === GRUND_NEUTRAL.id ? <option value={GRUND_NEUTRAL.id} disabled>{tt(GRUND_NEUTRAL.label)}</option> : null}{/* 22.11 sakra:grund_neutral_1122 (serveur) : le motif neutre d'un collègue s'affiche, il ne se choisit pas */}
             </JosanWahl>
           ) : null}
         </div>
