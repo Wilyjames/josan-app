@@ -5207,3 +5207,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - n°452, redaté en 20261122200000 (m3/hf-452-redate-1122 @1704eca87b, corps identiques) : en T2b, revue sur sa tête.
 - 20:32:57Z · **T2a EN PROD : cmp CTRL 140/140 IDENTIQUES sur les deux domaines** (mesuré à 20:31:23Z, index-DXjoHHli.js). Migration 190000 : 15f8 → daa3 (= staging). Carte 1118 inchangée. statut-perime (b325) = 0. **PROD = b325e7ead2** ; retour code = redeploy 444f0ee967, puis l'inverse de 190000.
 - 20:33:10Z · **Carte s8-01 sakra:ist_projektion_1122 (n°1028, fuite ist) = 1119** (carte réelle 1118 + 1 clé ; clé lue par la migration 190000 en prod). Conditions : OUI carte M3 ; au +5, le banc M3 contre la prod (le Sakra ne reçoit plus geprueft ni meldung des collègues) ; cmp-paie IDENTIQUE.
+
+## 20:38:42Z — T2b m8/pile-2115-1122 @9a4f63310a : e1 CTRL
+- Contient la prod b325e7ead2 ; 0 trailer ; bornes App.jsx 22520 / styles.js 21440 / roles.js 1901 ; 787766da52, a2f1d1f1de, 35abf93394 non ancêtres.
+- 5 fusions first-parent : 4 = arbre merge-tree. d4e8b4b3c1c (n°452 redaté 1704eca87b) : 1 conflit résolu dans supabase/baseline/manifest-abweichungen.json, union des deux côtés (080000/190000 + 200000), JSON valide. CONFORME.
+- Lots : 2e17f6da3b gf:abteilung_steuerung_unten_1122 (AUS ; allumage = OUI propriétaire n°1035), ac603fcd3e n°213 banc seul, 098c4583f2 n°1038 ma:sakra_aushang_maid_1122, 6da74f1e71 statistik:perioden_berlin_1122, 1704eca87b n°452.
+- Migration 20261122200000 (après 190000) et son inverse : md5 cdaeaf56ab1e / 1015725df89a, identiques à la source 1704eca87b. Aucun DELETE de données ; aucune clé posée par la migration.
+- Clés neuves : toutes ABSENTES de la carte prod 1118 (relevé t2a-b325-plus5), donc AUS ; ma:homonym_kein_namensrueckfall = aus.
+- echtzeitKarte rejouée : 0 diff. Build de référence t2b-9a4f63310a (index-5xnH9odf.js, 178 fichiers).
+- lohn/logic.js et zeitbefund/adapter.js touchés : relecture paie M3 OK (wuws, k11d), p2 1417/1417.
+- Bancs : en cours.
+- Écart CTRL : 334 messages du bus sans accusé dans inbox/M6.ctrl (traités en direct, mais pas acquittés). Je les acquitte un par un après lecture, après T3. Aucun ack en boucle.
