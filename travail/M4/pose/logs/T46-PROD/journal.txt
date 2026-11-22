@@ -175,3 +175,17 @@ T-01 : state:ln 7918 octets ; dates 29.12.2025–04.01.2026 = 0
 fin 10:07:08Z
 10:01:43Z PROD clé planung:vertrag_kontingent_monat_1122 = an ; carte 1054 a3207637affa ; cmp-paie après IDENTIQUE 80919caad6d7
 10:17:06.192Z PROD deploy B 6fbf1afa6a : 10:16:36.138Z → 10:17:06.187Z, code 0, 947585e3, index-BLOZHjo2.js
+10:20:20Z PROD clé planung:uebertragen_ersetzt_melden_1122 = an ; carte 1055 f4e643e8ea8a, 0 écart avec carte-cible-hfB-1.json ; cmp-paie 1b24 → 6fbf1afa6a IDENTIQUE 80919caad6d7
+debut 10:25:25Z
+production 1 h : 5 lignes d'erreur (plafond 1000)
+   5 | info | Hook ran successfully | api
+42501: 0
+production read_from : 1055 clés · md5 f4e643e8ea8a
+0
+https://josan-cockpit.de/ méd 0.158 min 0.079 max 0.376
+https://josan-cockpit.de/assets/index-BLOZHjo2.js méd 0.126 min 0.113 max 0.239
+MESURE octets=18611 entrees=2 ms={108.8,73.8,70.7,68.4,68.7,79.9,70.4,70.0,71.0,70.2}
+SCHICHT-WEG 0 groupes, alertes 0
+T-01 : state:ln 7918 octets ; dates 29.12.2025–04.01.2026 = 0
+/dev/vda        252G   54G   16G  78% /
+fin 10:25:41Z
