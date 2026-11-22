@@ -17,6 +17,7 @@
 //  étape n'est ajoutée à l'ordre. Clé éteinte : le befehl d'hier, l'objet
 //  lui-même (témoin des cartes).
 // ============================================================
+import { readFileSync } from "node:fs";
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { handelnBefehl, PRUEFUNG, HANDELN_ART, NACHRICHT_VORAB_SCHALTER, nachrichtVorabAn } from "../handeln.js";
@@ -105,5 +106,37 @@ describe("SMART-FIN-1121 · lot 7 — clé allumée : le destinataire se cherche
     _readFromFuerBank({ [HANDELN]: "ein" }); const aus = await handelnBefehl(befehlVon(l), { tueren: tueren().t });
     _readFromFuerBank(AN); const an = await handelnBefehl(befehlVon(l), { tueren: tueren().t });
     expect(JSON.stringify(an)).toBe(JSON.stringify(aus));
+  });
+});
+
+// ------------------------------------------------------------
+//  REVUE CTRL (22.11.2026) — la mise à l'écart de la Ersatz-Kette pour un
+//  message est ELLE AUSSI sous la clé : la ligne lit `nachrichtVorabAn()`.
+//  Sous AUS, « nachricht-senden » n'entre pas dans le brouillon (artVon rend
+//  null : le befehl est l'objet lui-même, tenu plus haut) ; la branche n'est
+//  donc pas atteignable par la porte publique, et le banc tient la garde dans
+//  la source, plus les deux comportements observables.
+// ------------------------------------------------------------
+describe("SMART-FIN-1121 · lot 7 — revue CTRL : l'écart de la Ersatz-Kette est sous la clé", () => {
+  it("la source : la ligne ne met la chaîne à l'écart que si la clé est allumée", () => {
+    const src = readFileSync(new URL("../handeln.js", import.meta.url), "utf8");
+    expect(src).toContain('const k = txt(auftrag.id) === "nachricht-senden" && nachrichtVorabAn() ? null : ketteVorschlag(befehl, l, t, txt(a.an) || txt(l.person));');
+    expect(src).not.toContain('txt(auftrag.id) === "nachricht-senden" ? null');
+  });
+  it("AUS : « Erinnere …, sie ist krank » propose ENCORE « Ersatz-Kette öffnen » ; un message n'a pas de brouillon", async () => {
+    _readFromFuerBank({ [HANDELN]: "ein" });
+    const { t } = tueren();
+    const e = await handelnBefehl(befehlVon({ verb: "erinnere", person: "Berta Muster", roh: "Erinnere Berta Muster, sie ist krank" }), { tueren: t });
+    expect(e.entwurf.zeilen).toContainEqual(["Danach", "Ersatz-Kette öffnen"]);
+    const b0 = befehlVon(KRANK);
+    expect(await handelnBefehl(b0, { tueren: t })).toBe(b0);
+  });
+  it("AN : « Erinnere …, sie ist krank » la propose toujours ; le message ne la propose pas", async () => {
+    _readFromFuerBank({ [HANDELN]: "ein", [CLE]: "an" });
+    const { t } = tueren();
+    const e = await handelnBefehl(befehlVon({ verb: "erinnere", person: "Berta Muster", roh: "Erinnere Berta Muster, sie ist krank" }), { tueren: t });
+    expect(e.entwurf.zeilen).toContainEqual(["Danach", "Ersatz-Kette öffnen"]);
+    const m = await handelnBefehl(befehlVon(KRANK), { tueren: t });
+    expect(m.entwurf.zeilen.map(([k]) => k)).not.toContain("Danach");
   });
 });
