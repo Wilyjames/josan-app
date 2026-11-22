@@ -22,14 +22,14 @@ import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext, monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
-import { clean, euroTausend as euro, fmtH, gleicherName, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
+import { clean, euroTausend as euro, fmtH, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
 // 04.09.2026, scénario S34 — « die Waisenzeile, die ihren Namen behält ». La
 // ligne d'un homme parti au milieu du mois survit ici comme au Lohn-Monat
 // hérité : elle vient des Einsätze, pas des Stammdaten. Elle ne disait pas
 // qu'elle était orpheline — ni le mot, ni le jour. `austrittsDatum` est la
 // seule source qui puisse encore le dire, la fiche ayant disparu.
-import { lohnZeileAustritt, lohnZeileVorab, lohnVerlaufOptionen, lohnVerlaufFreigabeId } from "../lohnGruppeZeile.js";   // M3.w11 · lohn:gruppe_maid_1122 (ligne remplacée)
+import { lohnZeileAustritt, lohnZeileVorab, lohnVerlaufOptionen, lohnVerlaufFreigabeId, lohnVerlaufSicht, lohnVerlaufTrifft } from "../lohnGruppeZeile.js"; import LohnUngeklaertSignal from "./LohnUngeklaertSignal.jsx";   // M3.w11 · lohn:gruppe_maid_1122 (ligne remplacée)
 import { blockDays } from "../../../lib/woche.js";
 import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm, AUSFALL_OHNE_ZUSCHLAEGE_AB } from "../../../lib/lohn.js";
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
@@ -122,7 +122,7 @@ import {
   // 05.09.2026, confirmation KONF2 de S15 — l'identité qui porte la Freigabe
   // a REJOINT la porte qui la consomme : elle doit connaître, comme la paie,
   // celui qui vient de partir. Voir `logic.js#lohnFreigabeId`.
-  lohnFreigabeId,
+  // lohnFreigabeId : lu par lohnZeileFreigabeId (lohnGruppeMaId.js) depuis M3.w11c
 } from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js"; import { konstatJeZeile, konstatDerZeile, datevPrueflingeZeilen } from "../lohnBereichFiche.js"; import { konstatRueckfrage, konstatZaehlerText } from "../monatsende.js";   // 15-M6 (W2-e)
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
@@ -154,7 +154,7 @@ const eur = (x) => euro(rund2(x));
 // (`logic.js#lohnFreigabeId`) et passe par la porte unique de la paie
 // (`lohnStamm`) ; l'écran ne garde ici que son nom local, pour que les quatre
 // appels d'en dessous restent mot pour mot les mêmes.
-const lohnMaId = (sd, name) => lohnFreigabeId(sd, name);
+// M3.w11c : `lohnMaId(sd, name)` n'est plus lu ; ses lecteurs passent par `lohnZeileFreigabeId` (AUS ou sans ligne = lui).
 /** DÉCISION 43 — le mois d'APRÈS, « YYYY-MM » → « YYYY-MM ». Il se construit en
  *  heure LOCALE (`new Date(annee, mois, 1)`), jamais par une arithmétique sur
  *  la chaîne ni par la lecture ISO nue d'un moteur : celle-ci pose minuit UTC,
@@ -507,8 +507,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // avant clôture, ce qui n'est pas la même question.
   const fpAbzugAn = bussgeldAbzugAn(); const fpAbzQ = useQuery({ queryKey: ["lohn", "fuhrpark_abzug", "bestaetigt"], queryFn: () => fuhrparkAbzugRepository.bestaetigte(), enabled: fpAbzugAn }); const fpAbzListe = fpAbzugAn ? fpAbzQ.data : undefined; const resA = useMemo(   // T07 : les retenues Fuhrpark CONFIRMÉES par le Lohn — interrupteur fuhrpark:bussgeld_abzug ; AUS : pas de requête, liste vide, calcul inchangé
     () => mitAbzuegen(res, abzuegeJeMitarbeiter({
-      antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [] })),
-    [res, vorQ.data, az.liste, mk, fpAbzListe]
+      antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [], sd })),   // lohn:gruppe_maid_1122 (M3.w12b) : `sd` — sous AN, les retenues d'un nom partagé suivent la fiche ; AUS : sans effet
+    [res, vorQ.data, az.liste, mk, fpAbzListe, sd]
   );
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
@@ -680,7 +680,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     // MÊME notion de « qui est cet homme » que la Freigabe (`lohnMaId`), avec
     // `maId` d'abord parce que `berechneLohnMonat` l'a déjà résolu.
     const imMonat = new Set((res.rows || [])
-      .map((r) => r && (r.maId || lohnMaId(sd, r.name))).filter(Boolean));
+      .map((r) => r && (r.maId || lohnZeileFreigabeId(sd, r.name, r))).filter(Boolean));
     const jetzt = new Date();
     const eintraege = [];
     for (const m of (sd.mitarbeiter || [])) {
@@ -1302,7 +1302,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           n'y a rien à figer, et une clôture posée d'avance rendrait ensuite
           chaque Einsatz de ce mois-là refusé par `monatsWache`. La phrase
           remplace le bloc : le refus se LIT, il ne se devine pas. */}
-      <AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} drole={drole} toast={toast} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />{/* QCM B5 · 12.11 : le compte Urlaub de la Verwaltung (vwQ, l.439, même clé que useVerwaltung — aucune requête de plus) */}<AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
+      <LohnUngeklaertSignal sd={sd} monat={mk} antraege={antraegeQ.data} einsaetze={einsaetze} res={resA} konfig={konfig} statusMap={statusMap} />{/* M3.w11d · lohn:gruppe_maid_1122 : AN seulement, ce qui n'est à personne ; AUS : rien */}<AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} drole={drole} toast={toast} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />{/* QCM B5 · 12.11 : le compte Urlaub de la Verwaltung (vwQ, l.439, même clé que useVerwaltung — aucune requête de plus) */}<AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
         : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
           lohnRes={resA} drole={drole} toast={toast} goto={goto} lohnkostenRechnen={lohnkostenRechnen} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
@@ -1471,7 +1471,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   const namenKey = namen.join("|");
   const [gewaehlt, setName] = useState(namen[0] || "");
   const verlaufWahl = useMemo(() => verlaufOptionen.find((o) => o.wert === (namen.includes(gewaehlt) ? gewaehlt : (namen[0] || ""))) || null,
-    [namenKey, gewaehlt]); const name = useMemo(() => (verlaufWahl ? verlaufWahl.name : ""), [verlaufWahl]); const verlaufWert = verlaufWahl ? verlaufWahl.wert : ""; // eslint-disable-line react-hooks/exhaustive-deps
+    [namenKey, gewaehlt]); const name = useMemo(() => (verlaufWahl ? verlaufWahl.name : ""), [verlaufWahl]); const verlaufWert = verlaufWahl ? verlaufWahl.wert : ""; const verlaufSicht = useMemo(() => lohnVerlaufSicht({ sd, einsaetze, wahl: verlaufWahl }), [sd, einsaetze, verlaufWahl]);   /* M3.w11b : AUS = sd, einsaetze, maByName */ // eslint-disable-line react-hooks/exhaustive-deps
   const [periode, setPeriode] = useState("monat");
   const [anker, setAnker] = useState(() => new Date());
 
@@ -1509,7 +1509,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // n°321 : le nom de l'Antrag est SAISI, celui du Verlauf vient des
       // Stammdaten. Une avance qu'on ne retrouve pas est une avance qu'on ne
       // retient pas — l'invariant MONEY, dans le sens qui profite au salarié.
-      if (!a || a.typ !== "vorschuss" || !gleicherName(a.name, name)) continue;
+      if (!a || a.typ !== "vorschuss" || !lohnVerlaufTrifft(verlaufSicht, a, "name")) continue;
       const liste = Array.isArray(a.abzuege) && a.abzuege.length
         ? a.abzuege
         : (a.status === "abgezogen"
@@ -1526,11 +1526,11 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // sont le MÊME homme, PARTOUT. Les deux moitiés d'un seul montant
       // posaient deux questions différentes : la coupe n'entrait jamais dans
       // le Verlauf, et l'écran affichait une Auszahlung trop haute.
-      if (!gleicherName(l.maName, name)) continue;
+      if (!lohnVerlaufTrifft(verlaufSicht, l, "maName")) continue;
       zu(l.monat, l.betrag);
     }
     return proMonat;
-  }, [vq.data, kfz.liste, name]);
+  }, [vq.data, kfz.liste, verlaufSicht]);
 
   // `key` est la clé de période : "2026-08" au mois, "2026" à l'année,
   // "2026-08-11" au jour, "2026-W33" à la semaine.
@@ -1561,27 +1561,27 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); // W2 P12 : la clé canonique de useVerwaltung
   const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
   const kategorien = useMemo(() => {
-    const ma = maByName(sd, name);
+    const ma = verlaufSicht.ma;
     if (!ma) return [];
     return kategorienVerlauf({ ma, antraege: antraegeQ.data || [],
       schulungen: (vwQ.data && vwQ.data.schulungen) || [],
       feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund });
-  }, [antraegeQ.data, vwQ.data, sd, name, einsaetze, ist, befund]); const azkEinstQ = useQuery({ queryKey: AZK_EINSTELLUNGEN_QK, queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) }); const azkKetteQ = useQuery({ queryKey: AZK_AUSZAHLUNG_KETTE_QK, queryFn: azkAuszahlungKetteLesen }); const katHaus = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze, ist, befund }), [antraegeQ.data, vwQ.data, sd, einsaetze, ist, befund]); const { fuer: azkHaus } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer: katHaus, ist, befund }); const ausgleichHaus = useLohnAusgleich({ sd, einsaetze, konfig, ist, statusMap, kategorienJeMaFuer: katHaus, befund, sonderfaelle, azkAuszahlungFuer: azkHaus });   /* LOT K 5 (11.11.2026) : l'Ausgleich d'un mois rouvert, du bâtisseur du Lohn-Monat (mêmes clés de cache) — le Verlauf lit la ligne de l'homme */ const monatsZeile = useMemo(() => lohnMonatZeileRechner({ ma: maByName(sd, name), einsaetze, sd, konfig, statusMap, ist, befund, sonderfaelle, antraege: antraegeQ.data || [], verwaltung: vwQ.data || null, azkEinstellungen: azkEinstQ.data || [], merk: (azkKetteQ.data && azkKetteQ.data.merk) || {}, azkKorrekturen: (azkKetteQ.data && azkKetteQ.data.azkKorrekturen) || [], ausgleichFuer: ausgleichHaus }), [sd, name, einsaetze, konfig, statusMap, ist, befund, sonderfaelle, antraegeQ.data, vwQ.data, azkEinstQ.data, azkKetteQ.data, ausgleichHaus]); const geldMonate = useMemo(() => geldMonateVon({ einsaetze, kategorien, name, bis: heuteIso().slice(0, 7) }), [einsaetze, kategorien, name]);   // paie A4 : le AZK-Geld et le VMA du mois, lus sur la ligne du Lohn-Monat (mêmes clés de cache que useAzkAuszahlung)
+  }, [antraegeQ.data, vwQ.data, sd, verlaufSicht, einsaetze, ist, befund]); const azkEinstQ = useQuery({ queryKey: AZK_EINSTELLUNGEN_QK, queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) }); const azkKetteQ = useQuery({ queryKey: AZK_AUSZAHLUNG_KETTE_QK, queryFn: azkAuszahlungKetteLesen }); const katHaus = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze, ist, befund }), [antraegeQ.data, vwQ.data, sd, einsaetze, ist, befund]); const { fuer: azkHaus } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer: katHaus, ist, befund }); const ausgleichHaus = useLohnAusgleich({ sd, einsaetze, konfig, ist, statusMap, kategorienJeMaFuer: katHaus, befund, sonderfaelle, azkAuszahlungFuer: azkHaus });   /* LOT K 5 (11.11.2026) : l'Ausgleich d'un mois rouvert, du bâtisseur du Lohn-Monat (mêmes clés de cache) — le Verlauf lit la ligne de l'homme */ const monatsZeile = useMemo(() => lohnMonatZeileRechner({ ma: verlaufSicht.ma, einsaetze, sd, konfig, statusMap, ist, befund, sonderfaelle, antraege: antraegeQ.data || [], verwaltung: vwQ.data || null, azkEinstellungen: azkEinstQ.data || [], merk: (azkKetteQ.data && azkKetteQ.data.merk) || {}, azkKorrekturen: (azkKetteQ.data && azkKetteQ.data.azkKorrekturen) || [], ausgleichFuer: ausgleichHaus }), [sd, verlaufSicht, einsaetze, konfig, statusMap, ist, befund, sonderfaelle, antraegeQ.data, vwQ.data, azkEinstQ.data, azkKetteQ.data, ausgleichHaus]); const geldMonate = useMemo(() => geldMonateVon({ einsaetze: verlaufSicht.einsaetze, kategorien, name, bis: heuteIso().slice(0, 7) }), [verlaufSicht, kategorien, name]);   // paie A4 : le AZK-Geld et le VMA du mois, lus sur la ligne du Lohn-Monat (mêmes clés de cache que useAzkAuszahlung)
 
   const verlauf = useMemo(
-    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle, monatsZeile, geldMonate }),
-    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle, monatsZeile, geldMonate]
+    () => maVerlauf({ einsaetze: verlaufSicht.einsaetze, sd: verlaufSicht.sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle, monatsZeile, geldMonate }),
+    [verlaufSicht, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle, monatsZeile, geldMonate]
   );
   const detail = useMemo(
-    () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
-    [einsaetze, sd, konfig, ist, name, anker, statusMap]
+    () => maMonatDetail({ einsaetze: verlaufSicht.einsaetze, sd: verlaufSicht.sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
+    [verlaufSicht, konfig, ist, name, anker, statusMap]
   );
   // 04.11.2026 · AUD-D16-G5-003 : la part « Aufstockung 8 h » se montre (Verlauf : une colonne quand elle paie ; Monats-Detail : une ligne).
   const miVerlauf = aufstockungAn(verlauf.rows); const azkVerlauf = verlauf.rows.some((g) => g && +g.azkAuszahlung), vmaVerlauf = verlauf.rows.some((g) => g && +g.vma), agVerlauf = verlauf.rows.some((g) => g && +g.ausgleich);   // paie A4
-  const detailMindest = useMemo(() => { const mi = mindestJeTag(detail, { name, sonderfaelle, sd }); return (mi.tage.length && +mi.eur > 0) ? mi : null; }, [detail, name, sonderfaelle, sd]);   // audit 10.11 Lohn B1 : les lignes ENTIÈRES ({ ...e, L }) et `sd`, comme le Lohn-Monat
+  const detailMindest = useMemo(() => { const mi = mindestJeTag(detail, { name, sonderfaelle, sd: verlaufSicht.sd }); return (mi.tage.length && +mi.eur > 0) ? mi : null; }, [detail, name, sonderfaelle, verlaufSicht]);   // audit 10.11 Lohn B1 : les lignes ENTIÈRES ({ ...e, L }) et `sd`, comme le Lohn-Monat
   const alleDetails = useMemo(
-    () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: null, statusMap }),
-    [einsaetze, sd, konfig, ist, name, statusMap]
+    () => maMonatDetail({ einsaetze: verlaufSicht.einsaetze, sd: verlaufSicht.sd, konfig, ist, name, monat: null, statusMap }),
+    [verlaufSicht, konfig, ist, name, statusMap]
   );
 
   // ============================================================
@@ -1652,7 +1652,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   // (Vorlage_Nachweis_leer.pdf), UNE page par mois tenu, chaîne AZK incluse.
   const pdf = async () => {
     try {
-      const ma = maByName(sd, name);
+      const ma = verlaufSicht.ma;   // M3.w11c · lohn:gruppe_maid_1122 : AUS = maByName(sd, name) ; AN, la fiche choisie
       // 17.09.2026 — « un refus exige son motif » (09.08). Ici l'homme n'a pas
       // de Stammsatz : envoyer chercher des Einsätze absents fait chercher au
       // mauvais endroit, et le vrai manque est nommable.
@@ -1734,7 +1734,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // il compte donc les heures réellement constatées, jamais le plan.
       // n°277 : …et c'est bien « le MÊME » : deux documents par mois quand le
       // Mitarbeiter a fait les deux, jamais un total commun.
-      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll, befund, azkKorrekturen: (Array.isArray(azkAlle) ? azkAlle : []).filter((k) => k && String(k.maId) === String(ma.id)), azkEinstellungen: (await sGet(AZK_EINSTELLUNGEN_KEY, [])) ?? [] });   // K1-AZK : la série PDF lit les réglages de l'AZK, comme l'écran du Nachweis   // R3.3 : le MÊME document que l écran — décompte (befund) et corrections AZK compris
+      const ns = nachweisReihe({ name, sd: verlaufSicht.sd, einsaetze: verlaufSicht.einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll, befund, azkKorrekturen: (Array.isArray(azkAlle) ? azkAlle : []).filter((k) => k && String(k.maId) === String(ma.id)), azkEinstellungen: (await sGet(AZK_EINSTELLUNGEN_KEY, [])) ?? [] });   // K1-AZK : la série PDF lit les réglages de l'AZK, comme l'écran du Nachweis   // R3.3 : le MÊME document que l écran — décompte (befund) et corrections AZK compris
       const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
       await nachweisVerlaufPdfErzeugen(ns);
       // n°378 : le document officiel remis a l'homme — il laisse QUI l'a
@@ -1768,7 +1768,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   // semaine est celui du CONTRAT de ce Mitarbeiter, valable ce lundi-là
   // (vertragsWochen.js, la même que le Stundenkonto du MA). La valeur de la
   // maison (`zielStundenWoche`) ne sert plus que quand aucun contrat n'est connu.
-  const zielMa = maByName(sd, name);
+  const zielMa = verlaufSicht.ma;   // M3.w11b : AUS = maByName(sd, name)
   const zielFuer = (key) => wochenZiel(sd, zielMa, key, verlauf.zielStundenWoche);
 
   return (

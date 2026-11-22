@@ -7,10 +7,11 @@
 //  Module à part : lohnGruppeMaId.js et LohnBereich.jsx sont travaillés en parallèle (w10).
 // ============================================================
 import { tt } from "../../i18n.js";
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
+import { maByName } from "../../lib/lohn.js";
 import { austrittsDatum } from "../../lib/stammdaten.js";
 import { freigabeVorabSperre, lohnMonatZuText } from "./freigabeVorab.js";
-import { lohnGruppeMaIdAn, fichenMitNamen, lohnStammZeile, lohnZeileSchluessel, lohnZeileFreigabeId } from "./lohnGruppeMaId.js";
+import { lohnGruppeMaIdAn, lohnGruppeResolver, fichenMitNamen, lohnStammZeile, lohnZeileSchluessel, lohnZeileFreigabeId } from "./lohnGruppeMaId.js";
 
 const ohneFiche = (sd, A) => String(lohnZeileSchluessel(sd, A))[0] === "?";
 
@@ -52,4 +53,40 @@ export function lohnVerlaufOptionen(sd, liste) {
 export function lohnVerlaufFreigabeId(sd, wahl) {
   const name = (wahl && wahl.name) || "";
   return lohnZeileFreigabeId(sd, name, wahl && wahl.maId ? { name, maId: wahl.maId } : null);
+}
+
+// ============================================================
+//  M3.w11b · le Mitarbeiter-Verlauf suit la FICHE choisie (maVerlauf, maMonatDetail, catégories, Abzüge).
+// ============================================================
+/** La vue du Verlauf pour la fiche choisie. AUS, fiche absente, nom non partagé → `{ sd, einsaetze, ma: maByName }`,
+ *  les MÊMES objets qu'aujourd'hui. AN, homonyme : `sd` sans les autres vivants de ce nom (les lectures par nom
+ *  trouvent CETTE fiche), et les Einsätze de ce nom réduits à ceux que `lohnGruppeResolver` range chez elle — une
+ *  cellule sans maId au nom partagé n'est à personne. `fiche` = son id (pour les Abzüge). */
+export function lohnVerlaufSicht({ sd, einsaetze, wahl } = {}) {
+  const name = (wahl && wahl.name) || "";
+  const heute = { sd, einsaetze, ma: maByName(sd, name), fiche: null, name };
+  if (!sd || !wahl || !wahl.maId || !lohnGruppeMaIdAn()) return heute;
+  if (fichenMitNamen(sd, name).length <= 1) return heute;
+  const id = clean(wahl.maId);
+  const ma = (sd.mitarbeiter || []).find((m) => m && clean(m.id) === id);
+  const G = lohnGruppeResolver(sd);
+  if (!ma || !G) return heute;
+  const eigen = G.name("#" + id).key;
+  const eigene = [];
+  for (const e of einsaetze || []) {
+    const r = G.einsatz(e);
+    if (r.key === eigen) eigene.push(r.e);
+    else if (!(e && gleicherName(e.name, name))) eigene.push(e);
+  }
+  const sdV = { ...sd, mitarbeiter: (sd.mitarbeiter || []).filter((m) => !m || !gleicherName(m.name, name) || clean(m.id) === id) };
+  return { sd: sdV, einsaetze: eigene, ma, fiche: id, name };
+}
+
+/** Une retenue (Vorschuss : `name` ; carburant : `maName`) parle-t-elle de la fiche du Verlauf ? AUS / nom non
+ *  partagé : `gleicherName(rec[feld], name)`, aujourd'hui. AN, homonyme : son `maId` est celui de la fiche ; sans
+ *  maId, à personne (jamais devinée). */
+export function lohnVerlaufTrifft(sicht, rec, feld = "name") {
+  const name = (sicht && sicht.name) || "";
+  if (!sicht || !sicht.fiche) return gleicherName(rec && rec[feld], name);
+  return !!rec && clean(rec.maId) === sicht.fiche;
 }

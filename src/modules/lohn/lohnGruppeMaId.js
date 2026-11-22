@@ -39,12 +39,16 @@ export function fichenMitNamen(sd, name) {
 /** Les Stammdaten VUES par une seule fiche : `lohnStamm(view, name)` ne peut rendre qu'elle. `null` = aucune. */
 function sicht(S, id) {
   const m = lebende(S).find((x) => x && clean(x.id) === id);
-  if (m) return { sd: { ...S, mitarbeiter: [m], austritte: {} }, name: m.name };
+  if (m) return { sd: merke({ ...S, mitarbeiter: [m], austritte: {} }, S, id), name: m.name };
   const a = reg(S)[id];
-  if (a && a.datum) return { sd: { ...S, mitarbeiter: [], austritte: { [id]: a } }, name: clean(a.name) };
+  if (a && a.datum) return { sd: merke({ ...S, mitarbeiter: [], austritte: { [id]: a } }, S, id), name: clean(a.name) };
   return null;
 }
-const OHNE_FICHE = (S) => ({ ...S, mitarbeiter: [], austritte: {} });
+const OHNE_FICHE = (S) => merke({ ...S, mitarbeiter: [], austritte: {} }, S, null);
+/** M3.w13b · Les vues fabriquées ici gardent, À CÔTÉ (WeakMap, rien dans l'objet), les Stammdaten entières et la
+ *  fiche qu'elles voient (`null` = la ligne sans fiche). Ni AUS ni le monde sans homonyme n'en fabriquent. */
+const VUES = new WeakMap();
+function merke(v, S, id) { VUES.set(v, { S, id }); return v; }
 
 /** Le résolveur du mois, ou `null` sous AUS. `G.einsatz(e)` → `{ key, sd, e }` ; `G.name(name)` → `{ key, sd }`
  *  pour les portes qui n'ont qu'un nom (catégories, AZK, Ausgleich). `sd` / `e` sont ceux d'aujourd'hui tant que
@@ -183,4 +187,41 @@ export function lohnZeileAnzeigeKey(sd, A) {
   if (!sd || !lohnGruppeMaIdAn()) return name;
   const k = lohnZeileSchluessel(sd, A);
   return k === namensSchluessel(name) ? name : k;
+}
+
+/** M3.w13b · Sonderfall (`state:lohnsonderfall`, clé `lohnSonderfallKey(<nom>, <jour>)`) : le « nom » de la clé
+ *  pour une ligne de paie lue avec ces Stammdaten (`mindestJeTag(rows, { name, sd })`).
+ *  AUS, `sd` absent, nom porté par une seule fiche : `name`, aujourd'hui, octet pour octet.
+ *  AN et nom PARTAGÉ : « #<maId> » de la fiche de la ligne — la vue de `lohnGruppeResolver` dit laquelle ; des
+ *  Stammdaten entières (écrans par nom) désignent la fiche que le nom trouve (`lohnStamm`, le premier homonyme).
+ *  La ligne sans fiche (« ?nom ») rend `null` : aucun Sonderfall. Une entrée posée par le NOM pour un nom partagé
+ *  n'est plus lue sous AN : elle valait pour les deux, elle n'est attribuée à aucun (jamais devinée). */
+export function lohnSonderfallName(sd, name) {
+  if (!sd || !lohnGruppeMaIdAn()) return name;
+  const v = VUES.get(sd);
+  const S = v ? v.S : sd;
+  if (fichenMitNamen(S, name).length <= 1) return name;
+  if (v) return v.id ? "#" + v.id : null;
+  const st = lohnStamm(S, name);
+  const id = clean(st && st.ma && st.ma.id);
+  return id ? "#" + id : null;
+}
+
+/** M3.w13b/w13c · Le même « nom » de clé à l'ÉCRITURE (sonderfall.js, `setzen` / `aufheben`). `sdLesen` n'est appelé
+ *  que sous AN. AUS : `name`, aujourd'hui. AN : nom non partagé → `name` ; nom partagé → « #<maId> » de la fiche
+ *  DONNÉE (une des fiches de ce nom). `alt` (lever une ANCIENNE entrée « nom|jour ») → `name`.
+ *  Refus (rien d'écrit) : Stammdaten illisibles (D2 — une clé par nom ne serait pas lue par la paie) ; nom partagé
+ *  sans maId d'une de ses fiches (D3 — jamais la première fiche devinée). */
+export const SONDERFALL_STAMM_FEHLT = "Sonderfall nicht gespeichert: Stammdaten nicht lesbar";
+export const SONDERFALL_FICHE_FEHLT = "Sonderfall nicht gespeichert: mehrere Mitarbeiter mit diesem Namen, keine Zuordnung";
+export async function lohnSonderfallNameSchreiben({ name, maId = null, sdLesen, alt = false }) {
+  if (!lohnGruppeMaIdAn() || alt) return name;
+  let sd;
+  try { sd = await sdLesen(); } catch { sd = null; }
+  if (!sd || typeof sd !== "object") throw new Error(SONDERFALL_STAMM_FEHLT);
+  const f = fichenMitNamen(sd, name);
+  if (f.length <= 1) return name;
+  const id = clean(maId);
+  if (!id || !f.includes(id)) throw new Error(SONDERFALL_FICHE_FEHLT);
+  return "#" + id;
 }
