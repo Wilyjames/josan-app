@@ -366,3 +366,5 @@ k11 fusionné sur la prod 6fbf1afa6a (tête de pose du train 11:00Z)	m8/nuit-k11
 n°526 banc ckl mesuré en build (banc seul)	m8/nuit-ckl-banc-stabil-1122
 n°1012 PAIE pause déclarée (clé AUS zeit:lohn_pause_deklariert_1122, allumage AVEC la clé LNW ; OUI M3 demandé)	m8/nuit-lohn-pause-deklariert-1122
 PILE train 13:00Z (k11, n°585, grundId, 678 ; suite à venir)	m8/pile-1300-1122
+ZEILE-C/D n°682 (M3.smart, latent, clé AUS lies_zeile:zeile_fehlt_1122)	m3/nuit-zeile-cd-client-1122
+ZEILE-C/D fusionné sur prod + k11 + 606 (tête de pose)	m8/nuit-zeile-cd-sur-prod-1122
