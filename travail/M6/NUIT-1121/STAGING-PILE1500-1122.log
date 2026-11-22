@@ -1,0 +1,37 @@
+== 14:52:33Z STAGING pile 1500 bc4cd2320d
+14:52:35.041Z staging avant: f8a6b9133aa1
+14:52:35.043Z → 14:52:36.657Z staging n81: []
+14:52:37.720Z staging après n81: e8d01d971adc
+14:52:37.722Z → 14:52:38.802Z staging grundId: []
+14:52:39.834Z staging après grundId: 9c0e4722d534
+14:52:39.836Z → 14:52:40.889Z staging inverse grundId: []
+  après inverse grundId: e8d01d971adc (attendu e8d01d971adc)
+14:52:41.930Z → 14:52:42.936Z staging inverse n81: []
+  après inverse n81: f8a6b9133aa1 (attendu f8a6b9133aa1)
+14:52:43.991Z → 14:52:45.077Z staging rejeu n81: []
+14:52:45.080Z → 14:52:46.100Z staging rejeu grundId: []
+  après rejeu: 9c0e4722d534 (attendu 9c0e4722d534)
+14:52:47.117Z → 14:52:48.120Z staging rejeu 2 n81: []
+14:52:48.124Z → 14:52:49.142Z staging rejeu 2 grundId: []
+  rejeu 2 (sans effet): 9c0e4722d534
+14:52:50.150Z staging acl: {postgres=X/postgres,svc=X/postgres}
+14:52:51.174Z staging registre: [{"version":"20261122080000"},{"version":"20261122100000"}]
+FINAL staging 9c0e4722d534
+14:52:53.256Z staging avant: af411fa0e2b8
+14:52:53.258Z → 14:52:54.281Z staging g10: []
+14:52:55.392Z staging après g10: 056460436f04
+14:52:55.394Z → 14:52:56.370Z staging inverse g10: []
+  après inverse g10: af411fa0e2b8 (attendu af411fa0e2b8)
+14:52:57.388Z → 14:52:58.425Z staging rejeu g10: []
+  après rejeu: 056460436f04 (attendu 056460436f04)
+14:52:59.444Z → 14:53:00.508Z staging rejeu 2 g10: []
+  rejeu 2 (sans effet): 056460436f04
+14:53:01.516Z staging acl: {postgres=X/postgres,authenticated=X/postgres,svc=X/postgres}
+14:53:02.534Z staging registre: [{"version":"20261122110000"}]
+14:53:03.543Z staging fonction neuve: [{"m":"bc1f26df6127","acl":"{postgres=X/postgres,svc=X/postgres}"}]
+FINAL staging 056460436f04
+deploy:staging 14:53:06 → 14:54:01Z code 0
+  https://josan-app-staging.josan-cockpit.workers.dev
+Current Version ID: 833bcfb5-059a-4e50-b016-8c6b02c7555a
+✓ Témoin écrit : le staging a reçu index-Dtn5KCwi.js (bc4cd2320d) à 2026-11-22T14:54:01.243Z.
+  La porte de production l'acceptera pendant trente minutes.
