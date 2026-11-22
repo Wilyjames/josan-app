@@ -1,7 +1,7 @@
 # Interrupteur `read_from["lies_zeile:zeile_fehlt_1122"]` — n°682 / n°681, ZEILE-C/D moitié client (22.11.2026, M3.smart)
 
 Code : `src/lib/liesZeileBlobAus.js` (`zeileFehltAn`, `blobAus`, `blobAusFuer`, `zeileFehlt`), appelé par `zeilenLesenUmhuellen` (`src/lib/liesZeile.js`, 4 lignes remplacées, 133 lignes inchangé).
-Banc : `src/lib/__tests__/n682-zeile-fehlt-1122.test.js`.
+Banc : `src/lib/__tests__/zeile-fehlt-682-1122.test.js`.
 Source : `feat/r3638-zeile-c` @e66c82e88d et `feat/r3638-zeile-d` @ae0d95d5e5 (la moitié serveur est déjà posée : migration 20261115100400).
 Clé lue par le client seul ; aucune migration ; pas d'entrée dans ETAT-CIBLE.json.
 
