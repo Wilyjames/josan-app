@@ -443,3 +443,10 @@ T4 w11 LohnBereich reste b, OUI paie M3, revue M8.p4	m3/w11-lohnbereich-reste-b-
 T4 w12 firmenkosten, OUI paie M3, revue M8.p6	m3/w12-firmenkosten-gruppe-maid-1122
 T4 banc f2-datev (bouchon lohnKartePrueflinge), M8.p3	m8/nuit-f2-datev-banc-1122
 Relevé w13 lectures par nom (docs seul), bilan	m3/w13-releve-noms-1122
+T3b EN PROD 21:28Z @8f8b6fd7d6 ; +5 carte CONFORME (1119)	m8/pile-2200-t3b-1122
+T4 w11 gardes s34/ba03 alignées (sur w11b), M8.p4	m8/nuit-w11-gardes-1122
+T4 w11b Verlauf (contient w11), revue p4	m3/w11b-verlauf-fiche-1122
+T4 w10b doppelzeile ARGENT, revue p1	m3/w10b-doppelzeile-fiche-1122
+T4 w12b retenues ARGENT, revue p6	m3/w12b-abzuege-fiche-1122
+T4 w13b Sonderfall/Stkl, revue p5	m3/w13b-sonderfall-stkl-fiche-1122
+T4 banc g3-10 (bouchon kontingentWocheSperre), p3	m8/nuit-g3-10-banc-1122
