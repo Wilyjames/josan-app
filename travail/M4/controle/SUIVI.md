@@ -4732,3 +4732,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Charge : f1 ⑥, lot-d4-kosten et h4-vollbild, verts seuls.
   - **2e rouge réel : lauf4/kontrollen ① (fichier de jour 2026-11-26 périmé, cas R38).** Comme leser-anker-poser, c'est un artefact LAUF-4.
   - **Mes conditions s'étendent :** T3 ET T7 rejouées en entier sur la nouvelle tête ; le diff de la nouvelle tête doit rester limité aux artefacts générés, ce que je vérifie fichier par fichier ; mes 52 bancs LAUF-4.
+- 05:37Z · Relève : M8 h9qv lu. La nouvelle tête v8j (docs LAUF-4) n'est pas encore poussée (la branche est toujours à 77c1). T4 et T5 attendues.
