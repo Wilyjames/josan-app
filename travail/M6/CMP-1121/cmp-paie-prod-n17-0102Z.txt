@@ -1,0 +1,6 @@
+cmp-paie-nov v4 — PROD lecture seule par M6, 01:01:28Z → 01:02:50Z, sans --montants-local
+commande : cmp-paie-nov.mjs 71d1beb295 71d1beb295 --monde production --apres-an statistik:monat_ist_1121 (rc=0)
+cmp-paie 2026-11 · monde production · carte lue dans le monde (deux côtés +0/−0 ; avant +0/−0 ; après +1/−0)
+avant 71d1beb295 : lignes 39 (Baustelle 39, Büro 0) · md5 80919caad6d7b86779a97ffd957bf815
+après 71d1beb295 : lignes 39 (Baustelle 39, Büro 0) · md5 80919caad6d7b86779a97ffd957bf815
+VERDICT : IDENTIQUE
