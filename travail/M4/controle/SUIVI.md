@@ -4923,3 +4923,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Bancs : 724 fichiers, 5978 verts.
   - **ROUGE lauf4/liens ⑦** : registre en retard sur le code. Les lignes notifications/logic.js 405, 743, 804 et 811 ne lisent plus app_config après le décalage de lignes ; il faut relancer node scripts/v10/lauf4/liens.mjs. Ce banc est VERT 11/11 sur la prod 1b24 : le rouge vient du lot.
   - Les 2 rouges de lauf4/modelle-im-journal viennent de l'environnement (shallow), comme sur la prod.
+- 10:00Z · **n°981 PROD : cmp CTRL 140/140 IDENTIQUES sur les deux domaines** contre builds/n981-11013dc8a7 (mesuré à 09:59:36Z). Prod = 11013dc8a7 (version d5631905). md5 de M6 : avant a6f4 → après 7a02, à 09:47:39Z. « cmp OK » → la clé est autorisée (un geste) → +5 carte 1054. **Retour code dorénavant = redeploy 1b24a72e31** (puis l'inverse de la migration si besoin).
