@@ -63,7 +63,12 @@ Code dans `src/modules/lohn/lohnGruppeZeile.js` ; dans `LohnBereich.jsx`, lignes
 - `lohnMonatZeileRechner` (`lohnMonatRezept.js`) : clé `lohnFicheSchluessel(sd, ma)`, ligne trouvée par `lohnZeileSchluessel(sd, A)` (AUS = `namensSchluessel`, aujourd'hui).
 - Abzüge (Vorschuss `name`, carburant `maName`) : `lohnVerlaufTrifft` — AN, homonyme : le `maId` de la retenue ; sans maId, à personne.
 - Banc : `src/__tests__/m3-w11b-1122/lohn-gruppe-maid-verlauf.test.js` (rouge sur f3041d0938) ; empreinte md5 AUS relevée sur la base = branche.
-- Reste : le PDF / la Übersicht du Verlauf (`pdf`, `nachweisReihe`, l.~1655-1737) lisent encore `maByName(sd, name)`.
+- Reste : le PDF du Verlauf — FAIT en w11c (ci-dessous).
+
+## PDF du Verlauf et verrous documentaires (22.11, branche `m3/w11c-verlauf-pdf-fiche-1122`) — MÊME clé, AUS = base à l'octet
+- `pdf` (Vorlage) : `ma` = `verlaufSicht.ma` (la fiche choisie) ; `nachweisReihe` reçoit `verlaufSicht.sd` / `verlaufSicht.einsaetze` ; les catégories (`kategorienAusDaten`) gardent le `sd` entier avec `ma` = la fiche (garde w9). L'Übersicht lisait déjà `verlauf` / `alleDetails` (w11b).
+- `lohnSperren` (l.683) : une ligne sans maId → `lohnZeileFreigabeId(sd, r.name, r)` (AUS = `lohnFreigabeId`, aujourd'hui ; AN, nom partagé : « ?nom », aucun homonyme). `lohnMaId` n'est plus lu (ligne remplacée par un commentaire).
+- Banc : `src/__tests__/m3-w11c-1122/lohn-gruppe-maid-verlauf-pdf.test.js` (rouge sur 35d40ab8f5) ; md5 AUS = base, nom non partagé AN = AUS.
 
 ## Réserve (reste à faire, AUS comme AN)
 - LohnBereich, encore par NOM : `konstatJeName` (compteur d'affichage, `konstatOffenJeName`) ; `datevPnrPruefliste(auswahl.rows.map(A => A.name))` à l'export DATEV (le pendant de `lohnKartePrueflinge`) ; `SammelFreigabeKnopf` / `SammelRuecknahmeKnopf` (id de Freigabe en interne, non regardés) ; (ancres, `freigabeVorabSperre`, `austrittsDatum`, `istFreiMonat` : FAIT, M3.w11). Le signalement à l'écran de `kategorienOffeneAntraege`.

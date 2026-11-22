@@ -18,7 +18,7 @@ const schalter = { an: {} };
 vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
 
 import { normSd, maByName } from "../../lib/lohn.js";
-import { lohnEinsaetzeAus, lohnMonatKonfig } from "../../modules/lohn/lohnMonatQuelle.js";
+import { lohnEinsaetzeAus } from "../../modules/lohn/lohnMonatQuelle.js";
 import { nachweisReihe } from "../../modules/lohn/nachweis.js";
 import { lohnFreigabeId } from "../../modules/lohn/logic.js";
 import { lohnZeileFreigabeId } from "../../modules/lohn/lohnGruppeMaId.js";
@@ -44,23 +44,11 @@ function welt() {
   const einsaetze = lohnEinsaetzeAus({ weeks: [{ tag: "ERF-1", monday: "2026-11-02T00:00:00.000Z", blocks: [b] }], stammdaten: sd }).map((e) => ({ ...e }));
   return { sd, einsaetze };
 }
-const konfig = lohnMonatKonfig({ nurBestaetigt: false }, null);
 const setze = (an) => { schalter.an = an ? { [KEY]: true } : {}; };
 afterEach(() => { schalter.an = {}; });
 const wahlVon = (sd, id) => Z.lohnVerlaufOptionen(sd, sd.mitarbeiter).find((o) => o.maId === id || (!o.maId && o.name === sd.mitarbeiter.find((m) => m.id === id).name));
 const md5 = (x) => createHash("md5").update(JSON.stringify(x)).digest("hex");
 
-function verlaufVon(an, id) {
-  setze(an);
-  const { sd, einsaetze } = welt();
-  const wahl = wahlVon(sd, id);
-  const S = Z.lohnVerlaufSicht({ sd, einsaetze, wahl });
-  const name = wahl.name;
-  const v = maVerlauf({ einsaetze: S.einsaetze, sd: S.sd, konfig, ist: {}, name, periode: "monat" });
-  const det = maMonatDetail({ einsaetze: S.einsaetze, sd: S.sd, konfig, ist: {}, name, monat: MONAT });
-  const zeile = lohnMonatZeileRechner({ ma: S.ma, einsaetze, sd, konfig })(MONAT);
-  return { sd, einsaetze, S, v, det, zeile };
-}
 
 const MONATE = [MONAT];
 function reihe(an, id, mitSicht) {

@@ -122,7 +122,7 @@ import {
   // 05.09.2026, confirmation KONF2 de S15 — l'identité qui porte la Freigabe
   // a REJOINT la porte qui la consomme : elle doit connaître, comme la paie,
   // celui qui vient de partir. Voir `logic.js#lohnFreigabeId`.
-  lohnFreigabeId,
+  // lohnFreigabeId : lu par lohnZeileFreigabeId (lohnGruppeMaId.js) depuis M3.w11c
 } from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js"; import { konstatOffenJeName } from "../logic.js"; import { konstatRueckfrage, konstatZaehlerText } from "../monatsende.js";   // 15-M6 (W2-e)
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
@@ -154,7 +154,7 @@ const eur = (x) => euro(rund2(x));
 // (`logic.js#lohnFreigabeId`) et passe par la porte unique de la paie
 // (`lohnStamm`) ; l'écran ne garde ici que son nom local, pour que les quatre
 // appels d'en dessous restent mot pour mot les mêmes.
-const lohnMaId = (sd, name) => lohnFreigabeId(sd, name);
+// M3.w11c : `lohnMaId(sd, name)` n'est plus lu ; ses lecteurs passent par `lohnZeileFreigabeId` (AUS ou sans ligne = lui).
 /** DÉCISION 43 — le mois d'APRÈS, « YYYY-MM » → « YYYY-MM ». Il se construit en
  *  heure LOCALE (`new Date(annee, mois, 1)`), jamais par une arithmétique sur
  *  la chaîne ni par la lecture ISO nue d'un moteur : celle-ci pose minuit UTC,
@@ -680,7 +680,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     // MÊME notion de « qui est cet homme » que la Freigabe (`lohnMaId`), avec
     // `maId` d'abord parce que `berechneLohnMonat` l'a déjà résolu.
     const imMonat = new Set((res.rows || [])
-      .map((r) => r && (r.maId || lohnMaId(sd, r.name))).filter(Boolean));
+      .map((r) => r && (r.maId || lohnZeileFreigabeId(sd, r.name, r))).filter(Boolean));
     const jetzt = new Date();
     const eintraege = [];
     for (const m of (sd.mitarbeiter || [])) {
@@ -1652,7 +1652,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   // (Vorlage_Nachweis_leer.pdf), UNE page par mois tenu, chaîne AZK incluse.
   const pdf = async () => {
     try {
-      const ma = maByName(sd, name);
+      const ma = verlaufSicht.ma;   // M3.w11c · lohn:gruppe_maid_1122 : AUS = maByName(sd, name) ; AN, la fiche choisie
       // 17.09.2026 — « un refus exige son motif » (09.08). Ici l'homme n'a pas
       // de Stammsatz : envoyer chercher des Einsätze absents fait chercher au
       // mauvais endroit, et le vrai manque est nommable.
@@ -1734,7 +1734,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // il compte donc les heures réellement constatées, jamais le plan.
       // n°277 : …et c'est bien « le MÊME » : deux documents par mois quand le
       // Mitarbeiter a fait les deux, jamais un total commun.
-      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll, befund, azkKorrekturen: (Array.isArray(azkAlle) ? azkAlle : []).filter((k) => k && String(k.maId) === String(ma.id)), azkEinstellungen: (await sGet(AZK_EINSTELLUNGEN_KEY, [])) ?? [] });   // K1-AZK : la série PDF lit les réglages de l'AZK, comme l'écran du Nachweis   // R3.3 : le MÊME document que l écran — décompte (befund) et corrections AZK compris
+      const ns = nachweisReihe({ name, sd: verlaufSicht.sd, einsaetze: verlaufSicht.einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll, befund, azkKorrekturen: (Array.isArray(azkAlle) ? azkAlle : []).filter((k) => k && String(k.maId) === String(ma.id)), azkEinstellungen: (await sGet(AZK_EINSTELLUNGEN_KEY, [])) ?? [] });   // K1-AZK : la série PDF lit les réglages de l'AZK, comme l'écran du Nachweis   // R3.3 : le MÊME document que l écran — décompte (befund) et corrections AZK compris
       const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
       await nachweisVerlaufPdfErzeugen(ns);
       // n°378 : le document officiel remis a l'homme — il laisse QUI l'a
