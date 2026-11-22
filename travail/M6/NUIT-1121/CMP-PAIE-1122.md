@@ -14,3 +14,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - pile1700 @fd93c08627 (relevé 16:08:07Z, après la pose de 16:02:42Z) : VERDICT : IDENTIQUE
 - s3-01-kosten-abteilung (relevé 16:13:27Z) : VERDICT : IDENTIQUE
 - s3-02-pause-deklariert, paie + LNW ensemble (relevé 16:18:52Z) : VERDICT : IDENTIQUE
+- s3-03-gehalten-verlauf (relevé 16:24:14Z) : VERDICT : IDENTIQUE
