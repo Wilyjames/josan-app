@@ -1,0 +1,79 @@
+# Bilan CTRL du 22.11.2026 — brouillon de 18:45Z, complété après le T2 de 21:30Z
+
+Je suis CTRL, le contrôleur. Je ne pose rien : M6 pose seule. Chaque verdict ci-dessous a sa trace dans travail/M4/controle/SUIVI.md, avec l'heure tirée de date -u.
+
+## 1. Ce qui est posé en prod aujourd'hui
+
+Dans l'ordre. Pour chaque pose : mon e1, mes bancs, ma référence de build, puis le cmp staging et prod 140/140.
+
+| Train | Tête | Contenu principal | cmp prod CTRL |
+|---|---|---|---|
+| v8j | 1b24a72e31 | n°450, 454, 457 ; LN photo vers PDF ; contraste ma-gold | 140/140 (07:52Z) |
+| Hotfix Kontingent A | 11013dc8a7 | migration 20261122090000 ; contrat au mois jugé au mois (ordre du propriétaire) | 140/140 (09:59Z) |
+| Hotfix Kontingent B | 6fbf1afa6a | (6) Übertragen rend la personne remplacée ; (7) « Plan senden » n'envoie que ce qui est enregistré ; (8) le mois est compté en entier | 140/140 (10:18Z) |
+| k11 | affe356dba | avis à ziel partiel : plus d'acquittement sans Bestätigung | 140/140 (11:34Z) |
+| Pile 15:00Z | bc4cd2320d | n°81 (Sakra conf2), grundId, G10, 678, 766, G15, 862, 606, ZEILE-C/D, 1019, handbuch, LN-await, n°559, plus 10 petits lots | 140/140 (15:06Z) |
+| Pile 17:00Z | fd93c08627 | n°1020 Kosten je Abteilung (hotfix, ordre du propriétaire), n°1012 et n°723 pause déclarée, 1019b | 140/140 (16:04Z) |
+| T1 19:00Z | 444f0ee967 | 1021/1021b, kontrollen (n°1023), n°20, n°390, n°998 (clé éteinte), n°451 paie, n°453, n°1022, n°251/145, n°526 | 140/140 (18:23Z, après la pose) |
+| T2 21:30Z | — | à compléter | — |
+
+## 2. Ce qui est allumé aujourd'hui
+
+Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les cartes et leurs relevés sont dans travail/M4/controle/.
+
+- **Carte de prod** : 1050 clés à 06:49Z, **1114 clés** à 18:45Z (s6-07 en cours), sans aucune clé josan:* hors des clés Josan voulues.
+- **Les allumages** :
+  - sakra ×3 ;
+  - au_fehlt ;
+  - hotfix A et B (3 clés, plus 1 réglage humain, basis = woche) ;
+  - k11 ;
+  - P1, 25 clés en 5 paquets ;
+  - gf:abteilung_steuerung (ordre du propriétaire) et 678 ;
+  - la chaîne s2 (7 étapes, 8 clés), puis s3-01 à s3-03 ;
+  - la chaîne s4 (8 clés, dont 6 Josan et 1019) ;
+  - s6-01, P + G Sakra, en un geste, **pour fermer une fuite** ;
+  - les 3 GF ;
+  - s6-05 et s6-06 ;
+  - s6-07 en cours.
+- **Le cmp-paie** : IDENTIQUE avant et après chaque clé de paie. Le md5 de base a changé dans la journée, parce que les données de novembre ont bougé. Le code contre le code reste identique.
+
+## 3. Ce qui reste éteint, avec sa raison
+
+- **bestaetigung:zellname_fiche** : NON M3, paie. Les 3 lecteurs de conf2 ne sont pas couverts.
+- **storage:mem_version_geparkt** : NON M3, temps (2 sur 3).
+- **netz:app_config_wache (n°108)** : 2 sur 3 NON (CTRL et M8). Les passes de staging avec session sont impossibles, parce que le garde-fou a refusé la connexion de l'agent, à juste titre. L'allumage est possible après une passe faite par un humain ou un compte autorisé.
+- **durchfuehrung:plan_tor, gehalten_woche_glocke, gehalten_chatzeile, ma:refus_glocke_msgs, zuruecknehmen_refus_bleibt** : R9 impossible.
+- **ma:stunden_nach_fiche et ma:lohn_neu_marke** : non prouvées, faute de données de test.
+- **team:gesendet_zurueckziehen** : il attend n°1019.
+- **josan:ort_teilname** : décision du propriétaire.
+- **n°998 rechte:gesundheit_lesen_katalog** : NON M3, santé. Le repli serait élargi.
+- **zeit:zf_mineurs** : il CHANGE un montant payé. NON aujourd'hui ; c'est au propriétaire de décider.
+- **lohn:teamleiter_lesen** : la migration insère des role_permissions que l'extinction ne retire pas. NON aujourd'hui.
+- **lohn:urlaub_kuerzung_entscheidung, auth:ma_sitzung_id** : R9 avec homonymes d'abord.
+- **Décisions du propriétaire** : lohn_nachweis_festsatz_zeile, kvs:lohn, smart.kein_modell, d8:arbzg_zeilen, verwaltung:lesefehler_nicht_planbar.
+- **Laissées en place, parce que ce sont des réglages humains** : planung:vertrag_kontingent_basis_1122 = woche (posé par un administrateur à 10:28Z) ; planung:vertrag_kontingent_sperre_1119 (retirée par un administrateur le 20.11).
+
+## 4. Constats graves pour le propriétaire
+
+1. **Fuite vers le Sakra (protection des données)** : les détails des Schichten des collègues, dont le motif « krank ». **FERMÉE en prod à 17:5xZ** par P + G. **La fuite ist (entrée de temps des collègues : von, bis, pause, geprueft.wer) reste OUVERTE** ; c'est n°1028, prévu en T2.
+2. **n°1019, des Anträge MA sans maId** : le MA ne voyait pas son propre Antrag sous antraege_eigen_strikt = ein. 1019b est en prod et allumée ; au +5, 13/13 Anträge visibles.
+3. **409 smart_konto_schreiben** : un refus CAS quand deux appareils écrivent la mémoire de compte Smart. Aucune perte. Il ne vient d'aucun lot du jour, et le même motif existait la veille.
+4. **Homonymes dans la paie** (n°451) : un défaut préexistant, que M3 juge théorique. À traiter avec n°452.
+5. **Requêtes lentes** au journal des plans de Supabase (lignes « duration: … plan: ») : à mesurer, en lien avec n°453 perf.
+6. **n°1011, les Schichten disparues** : 0 Übertragen écrasant sur 14 jours. 34 Bestätigungen portent aujourd'hui une autre personne : 29 sont des échanges propres, 5 sont au bilan sans correction.
+
+## 5. Écarts CTRL du jour (reconnus, consignés)
+
+1. Mon contrôle des clés voyait les 52 clés planifiées non allumées, sans exiger leur allumage. Corrigé : je compte les clés planifiées à chaque relève.
+2. J'ai jugé n°650 ABSORBÉ par lecture, alors qu'il avait un défaut réel (M8 l'a montré). Corrigé : ABSORBÉ reste provisoire jusqu'à l'E2, pour les gestes.
+3. Mon premier passage de l'audit était faux : le clone shallow n'avait pas de merge-base. Je l'ai jeté et refait avec le fichier de M3.
+4. Des heures écrites sans date -u (12:27Z au lieu de 11:25Z ; puis 12:06Z, 12:16Z, 12:33Z), toutes corrigées.
+5. J'ai réécrit une carte cible déjà posée (P1-1, 11:25Z), puis je l'ai rétablie. Règle : une carte publiée n'est jamais réécrite.
+6. Une boucle d'accusés de réception sans lecture (34 messages, 09:16Z), rattrapée. Règle : un accusé par id, après lecture.
+7. **Aucune relève de 12:36Z à 14:53Z**, faute d'avoir reprogrammé la send_later.
+8. Un BLOCAGE envoyé avec 2 min 23 s de retard (18:23 → 18:25Z) ; M6 a posé s6-05 entre-temps. Sans conséquence sur la carte.
+9. « pkill -f vitest » lancé par un de mes agents : il a tué d'autres bancs, que j'ai rejoués.
+
+## 6. Ce qui reste pour le T2 (21:30Z)
+
+À compléter : n°1028 ist Sakra (@43dcf8d06c, CONFORME M8), n°452 homonymes (tête fusionnée), la paie par maId, n°1001, les clés s7-01 à s7-05.
