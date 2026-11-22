@@ -2198,7 +2198,7 @@ export function _elFuerBank() { _elBekannt.clear(); }
 //  Défini ici, en bas : les lignes du haut sont citées par numéro (remplacées une pour une).
 // ============================================================
 export const PLAN_EINE_IN_FLUG = "planung:schreiben_eine_in_flug_1122";
-export function planEineInFlugAn() { try { return !DEMO && _schalterAn(PLAN_EINE_IN_FLUG) === true; } catch { return false; } }
+export function planEineInFlugAn() { try { const k = _t37Karte(); return !DEMO && !!k && k[PLAN_EINE_IN_FLUG] === "an"; } catch { return false; } }   // carte déjà lue (konfigZuletzt), sans ladeKonfig ni écriture localStorage (liens.test)
 const _efGesten = new Map();   // tag -> fin du dernier geste d'écriture (jamais rejetée)
 const _efFluege = new Map();   // tag -> fin du dernier appel d'écriture au serveur (jamais rejetée)
 const _efGen = new Map();      // tag -> nombre de réponses d'écriture qui ont posé des empreintes
