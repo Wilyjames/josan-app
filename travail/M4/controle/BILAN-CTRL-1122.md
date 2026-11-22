@@ -21,7 +21,8 @@ Dans l'ordre. Pour chaque pose : mon e1, mes bancs, ma référence de build, pui
 
 Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les cartes et leurs relevés sont dans travail/M4/controle/.
 
-- **Carte de prod** : 1050 clés à 06:49Z, **1114 clés** à 18:45Z (s6-07 en cours), sans aucune clé josan:* hors des clés Josan voulues.
+- **Carte de prod** : 1050 clés à 06:49Z, **1118 clés** à 19:4xZ (s7-04b toggleab_garde), sans aucune clé josan:* hors des clés Josan voulues.
+- **Retours ordonnés par le propriétaire** (interrupteurs AUS, vérifiés sur carte) : gf:profil_v2 éteinte à 18:56:35Z ; gf:abteilung_steuerung_1119 éteinte à 19:06:17Z.
 - **Les allumages** :
   - sakra ×3 ;
   - au_fehlt ;
@@ -34,7 +35,8 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
   - s6-01, P + G Sakra, en un geste, **pour fermer une fuite** ;
   - les 3 GF ;
   - s6-05 et s6-06 ;
-  - s6-07 en cours.
+  - s6-07 (zeile_fehlt) ;
+  - la chaîne s7 : paire Josan n°1021/1021b, lese_reprise, schicht_entfernt_maid, nachtrag_g24, toggleab_garde (paie, OUI M3).
 - **Le cmp-paie** : IDENTIQUE avant et après chaque clé de paie. Le md5 de base a changé dans la journée, parce que les données de novembre ont bougé. Le code contre le code reste identique.
 
 ## 3. Ce qui reste éteint, avec sa raison
