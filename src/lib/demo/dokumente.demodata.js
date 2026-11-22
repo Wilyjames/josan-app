@@ -11,9 +11,27 @@
 //  range. Aucune forme n'est devinée ici. AUCUNE SIGNATURE n'est posée : les
 //  zones restent ouvertes, la démonstration ne signe à la place de personne.
 //
-//  REJOUÉ, il ne double rien : si la Dokumentenablage porte déjà un document,
-//  il ne touche à rien et le dit ; et la clé d'idempotence de la porte
-//  (`kennung`) retrouve une fiche déjà posée au lieu d'en créer une seconde.
+//  REJOUÉ, il ne double rien : si la Dokumentenablage porte déjà un document
+//  POSÉ PAR UN SEMIS DE LA DÉMO, il ne touche à rien et le dit ; et la clé
+//  d'idempotence de la porte (`kennung`) retrouve une fiche déjà posée au lieu
+//  d'en créer une seconde.
+//
+//  22.11.2026 (M8, lot demo-akte-semis) — LE PLAN PASSAIT PARFOIS DEVANT.
+//  Le garde disait « un document, quel qu'il soit ». Or, dans la démo, la
+//  dérivation du plan (lib/dokument/planFolger.js, lancée par App.jsx dès que
+//  le navigateur est libre, 5 s au plus) range les LN et les Checklisten de
+//  chaque grappe, sans Akte, pendant que la chaîne des semis tourne encore
+//  (le reste, puis la palette). Quand elle arrivait la première, ce semis
+//  lisait « 25 Dokument(e) schon vorhanden » et ne posait RIEN, pas même
+//  l'AKTE : la Checkliste du Baustellen-Postfach s'ouvrait alors sur « Noch
+//  keine Akte für diese Baustelle » — une fois sur deux, selon le Takt.
+//  Désormais : seules les pièces d'un semis (id « dok-demo-… » d'ici,
+//  « dok-palette-… » de la palette) arrêtent le semis ; les AKTEN sont toujours posées ;
+//  une Checkliste ou un LN que le plan a déjà fait naître pour la grappe est
+//  REPRIS (la Checkliste reste celle du plan, le LN du plan est libéré), jamais
+//  doublé. Seulement en mode démo en mémoire (`DEMO`, storage.js : `?dev=…`
+//  ou sessionStorage josan_demo = "1") ; hors de lui (le bouton « Demo
+//  laden » sur un magasin réel), le garde d'avant reste, à l'octet.
 // ============================================================
 import { aktenRepository } from "../../modules/projekte/repository.js";
 import { dokumentAblage } from "../dokument/ablage.js";
@@ -24,6 +42,7 @@ import { lnwVorbereiten } from "../lnw.js";
 import { kundeEntscheidung } from "../kunden.js";
 import { dokumentEmpfaenger, EMPFANG_GRUND } from "../dokument/teilen.js";
 import { isoDay } from "../dates.js";
+import { DEMO } from "../storage.js";
 
 const AKTEUR = "Demo";
 /** Combien de chantiers reçoivent leur fiche : assez pour montrer, pas un mur. */
@@ -50,12 +69,21 @@ function reihenfolge(weeks) {
   return [...alle.filter(getroffen), ...alle.filter((x) => !getroffen(x))];
 }
 
+/** Une pièce posée par un semis de la démo (ici, la palette) — pas par le plan ni par une personne : son id
+ *  vient de la clé d'idempotence du semis (« dok-demo-… », « dok-palette-… »). `erstelltVon` ne le dit pas :
+ *  la dérivation du plan signe ses pièces du nom de la dernière main du plan, « Demo » compris. */
+const vonDerSaat = (d) => !!d && /^dok-(demo|palette)-/.test(String(d.id || ""));
+const nrNorm = (v) => String(v || "").trim().toLowerCase();
+
 export async function seede(l) {
   const da = await dokumentAblage.liste();
   if (da == null) return "Dokumentenablage nicht gelesen: nichts gesät";
-  if (da.length) return `${da.length} Dokument(e) schon vorhanden: nichts gesät`;
+  // Hors du mode démo en mémoire (DEMO faux : « Demo laden » sur un magasin réel), le garde d'avant, à l'octet.
+  const gesaeteDok = DEMO ? da.filter(vonDerSaat) : da;
+  if (gesaeteDok.length) return `${da.length} Dokument(e) schon vorhanden: nichts gesät`;
   const weeks = [l.w0, l.w1].filter(Boolean);
-  let gesaet = 0;
+  const alleWochen = l && l.data && Array.isArray(l.data.weeks) && l.data.weeks.length ? l.data.weeks : weeks;
+  let gesaet = 0; let vomPlan = 0;
   const uebersprungen = [];
   for (const { gruppe, bund } of reihenfolge(weeks)) {
     if (gesaet >= HOECHSTENS) break;
@@ -66,6 +94,10 @@ export async function seede(l) {
       { drole: "master", akteur: AKTEUR, grund: "Demo" });
     if (!k || !k.eintrag) { uebersprungen.push(gruppe.baustelle || "?"); continue; }
     const e = checklisteEntwurf(bund, { akte: k.eintrag.nummer });
+    // La Checkliste de cette A-Nummer, déjà née du plan (sans Akte) : reprise, pas doublée.
+    const kaesten = new Set(gruppenKaesten(alleWochen, gruppe).map((x) => x.kasten.key));
+    if (da.some((d) => d && d.vorlage === e.vorlage && (!d.anr || nrNorm(d.anr) === nrNorm(e.anr))
+      && ((d.akte && d.akte === k.eintrag.nummer) || kaesten.has(d.baustelle)))) { gesaet += 1; vomPlan += 1; continue; }
     const r = await dokumentAblage.entwurfAnlegen({
       vorlage: e.vorlage, vorlageVersion: e.vorlageVersion, akte: e.akte, baustelle: e.baustelle,
       zeitraum: e.zeitraum, felder: e.felder, tabellen: e.tabellen, zuErgaenzen: e.zuErgaenzen,
@@ -74,8 +106,8 @@ export async function seede(l) {
     if (r && r.refus) { uebersprungen.push(`${gruppe.baustelle || "?"}: ${r.refus.code || "refus"}`); continue; }
     gesaet += 1;
   }
-  const ln = await seedeLn(l, weeks);
-  return `${gesaet} Checkliste(n) mit Akte · ${ln}`
+  const ln = await seedeLn(l, weeks, da);
+  return `${gesaet} Checkliste(n) mit Akte${vomPlan ? ` (${vomPlan} aus dem Plan)` : ""} · ${ln}`
     + (uebersprungen.length ? ` · übersprungen: ${uebersprungen.slice(0, 4).join(", ")}` : "");
 }
 
@@ -99,7 +131,7 @@ export async function seede(l) {
 //  AUCUNE SIGNATURE n'est posée : les deux zones restent ouvertes. La démo ne
 //  signe à la place de personne.
 // ============================================================
-async function seedeLn(l, weeks) {
+async function seedeLn(l, weeks, da = []) {
   const sd = l && l.data ? l.data.stammdaten : null;
   for (const gruppe of checklisteGrappen({ weeks })) {
     const k = kundeEntscheidung(sd, gruppe.kunde || "");
@@ -119,7 +151,9 @@ async function seedeLn(l, weeks) {
     });
     const v = r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen[0] : null;
     if (!v || !v.entwurf) continue;
-    const a = await dokumentAblage.entwurfAnlegen({
+    // Le LN de ce Kasten, déjà né du plan : c'est lui que le LN-Manager libère, pas un second.
+    const ausPlan = (da || []).find((d) => d && d.vorlage === v.entwurf.vorlage && d.baustelle === kaesten[0].kasten.key) || null;
+    const a = ausPlan ? { dokument: ausPlan } : await dokumentAblage.entwurfAnlegen({
       ...v.entwurf, von: AKTEUR, kennung: `demo-lnw-${kaesten[0].kasten.key}`,
     });
     if (!a || a.refus || !a.dokument) return `LN nicht angelegt: ${(a && a.refus && a.refus.code) || "?"}`;
