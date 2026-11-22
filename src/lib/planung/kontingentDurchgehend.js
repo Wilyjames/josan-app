@@ -32,7 +32,7 @@
 // ============================================================
 import { kontingentAn, kontingentSperreAn, kontingentUrteil, kontingentText, kontingentFreigabe,
   kontingentFreigabeVormerken, kontingentFreigabeEntfernen, kontingentFreigabenErsetzen, kontingentFreigabeEreignis,
-  _kontingentFreigabeHoererSetzen, kontingentToleranz, durchgehendSchalterAn, kontingentWochenMerken,
+  _kontingentFreigabeHoererSetzen, kontingentToleranz, durchgehendSchalterAn, kontingentWochenMerken, kontingentMonatAn,
   KONTINGENT_DURCHGEHEND_SCHALTER, KONTINGENT_FREIGABE_WO, KONTINGENT_TEXT, STUFE } from "./vertragsKontingent.js";
 import { weekAuslastung, weekEinsaetze, geplanteSchicht } from "../woche.js";
 import { namensSchluessel, clean } from "../format.js";
@@ -80,7 +80,7 @@ let pauseBis = 0;
 /** App.jsx, à chaque changement de `data` : retient les Stammdaten (la porte d'écriture n'en a pas
  *  d'autres) et, sous AN, relit une fois les Freigaben durables des semaines chargées. */
 export function kontingentDurchgehendMerken({ sd = null, weeks = null, dispo = true } = {}) {
-  sdAktuell = sd || null; kontingentWochenMerken(weeks); wochenAktuell = new Map((weeks || []).filter((w) => w && clean(w.tag)).map((w) => [clean(w.tag), w]));   // HF2b 20.11 : les semaines de l'écran, base de la porte quand la page n'en a pas
+  sdAktuell = sd || null; dispoAktuell = dispo !== false; kontingentWochenMerken(weeks); wochenAktuell = new Map((weeks || []).filter((w) => w && clean(w.tag)).map((w) => [clean(w.tag), w]));   // HF2b 20.11 : les semaines de l'écran, base de la porte quand la page n'en a pas
   if (!dispo || !kontingentDurchgehendAn()) return null;   // HF2b 20.11 : un Mitarbeiter ne lit pas les Freigaben (la RPC les réserve à la Disposition : 403)
   if (Date.now() < pauseBis) return null;
   const tags = [...new Set((weeks || []).map((w) => clean(w && w.tag)).filter((t) => t && !geladen.has(t)))];
@@ -197,7 +197,7 @@ export function kontingentUeberschreitungen({ alt = null, neu = null, sd = null,
  */
 export async function kontingentSchreibTor({ tag = null, alt = null, neu = null, sd = null, schalter = null,
   lesen = null, tt = (x) => x } = {}) {
-  if (!durchgehendSperreAn(schalter)) return null;   // AUS : rien n'est lu ni jugé
+  if (!durchgehendSperreAn(schalter)) return null; if (!dispoAktuell && kontingentMonatAn(schalter)) return null;   // AUS : rien n'est lu ni jugé · HF 22.11 (4, clé planung:vertrag_kontingent_monat_1122) : un compte Mitarbeiter ne planifie personne, la porte ne l'arrête jamais
   const stamm = sd || sdAktuell;
   if (!stamm || !neu || !Array.isArray(neu.blocks)) return null;
   const woche = clean(neu.tag) || clean(tag) || montagVon(neu) || "";
@@ -218,3 +218,33 @@ export function _durchgehendFuerBank({ lesen = null, setzen = null, zuruecknehme
   if (sd !== undefined) sdAktuell = sd;
 }
 export function _durchgehendLetzteSpeicherung() { return letzteSpeicherung; }
+
+// ============================================================
+//  HOTFIX 22.11.2026 (4) · LE LOT EST JUGÉ AVANT L'ÉCRITURE ET AVANT LES NOTIFICATIONS.
+//  Ordre du propriétaire : « Planung nach Vertrag créait des problèmes au niveau des Bestätigungen
+//  et des comptes des travailleurs. »
+//  Constat : Tag duplizieren, Übertragen et Team vom Vortag écrivent par `mut` puis préviennent
+//  aussitôt chaque personne posée (« bitte bestätigen »). La porte ci-dessus ne jugeait qu'à
+//  l'enregistrement : refusé, rien n'était au serveur, mais le Mitarbeiter avait déjà reçu la
+//  demande de confirmer une Schicht qui n'existe pas.
+//  `kontingentLotSperre` rend le MÊME motif que la porte (ou "" : le geste peut écrire), sans
+//  attendre : l'écran le lit avant `mut`. Les Freigaben connues de la page valent.
+//  `block` : le Kasten d'APRÈS, ou une fonction qui le construit (appelée seulement clé AN).
+//  Sous read_from["planung:vertrag_kontingent_monat_1122"] ; éteinte : "" sans rien construire.
+//  Un bloc qui ne se construit pas : "" (la porte d'écriture reste là).
+// ============================================================
+let dispoAktuell = true;
+export function kontingentLotSperre({ week = null, bi = 0, block = null, sd = null, schalter = null, tt = (x) => x } = {}) {
+  try {
+    if (!kontingentMonatAn(schalter) || !durchgehendSperreAn(schalter)) return "";
+    const stamm = sd || sdAktuell;
+    if (!stamm || !week || !Array.isArray(week.blocks)) return "";
+    const b = typeof block === "function" ? block() : block;
+    if (!b) return "";
+    const neu = { ...week, blocks: week.blocks.map((x, i) => (i === bi ? b : x)) };
+    const woche = clean(week.tag) || montagVon(week) || "";
+    const rest = kontingentUeberschreitungen({ alt: week, neu, sd: stamm, toleranz: kontingentToleranz(schalter), tt })
+      .filter((o) => !kontingentFreigabe(o.maRef, woche));
+    return rest.length ? `${rest.map((o) => `${o.name}: ${o.text}`).join("; ")} — ${tt(KONTINGENT_FREIGABE_WO)}` : "";
+  } catch { return ""; }
+}

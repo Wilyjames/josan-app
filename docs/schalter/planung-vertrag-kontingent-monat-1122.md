@@ -24,6 +24,15 @@ Ordre du propriétaire : « un second réglage : bloquer par rapport au mois ou 
 - Style : `.kt2…` dans `src/modules/stammdaten/planungNachVertragStil.js` (styles.js non touché).
 - MIGRATION NEUVE, JAMAIS POSÉE : `supabase/migrations/20261122090000_hf_vertrag_kontingent_basis.sql` (numéro provisoire, à confirmer par M6). Greffe de `vertrag_kontingent_regelung_setzen` : accepte la clé `…_basis_1122` seulement sous cette clé AN. Sans elle, l'écran affiche le réglage mais l'enregistrement est refusé (« diese Einstellung gibt es nicht ») ; le défaut « Vertrag » vaut. Banc : `src/__tests__/t42-sql/hf-kontingent-basis-1122-pglite.test.js`.
 
+## Bestätigungen et comptes des Mitarbeiter (22.11, 4)
+Ordre du propriétaire : « Planung nach Vertrag créait des problèmes au niveau des Bestätigungen et de l'interaction avec les comptes des travailleurs. »
+- Constat : Tag duplizieren, Übertragen et Team vom Vortag écrivent puis préviennent aussitôt chaque personne posée (« bitte bestätigen », cloche dans son compte). Le blocage n'était jugé qu'à l'enregistrement : refusé, rien n'était au serveur, mais le Mitarbeiter avait déjà la demande de confirmer une Schicht qui n'existe pas.
+- Sous cette clé AN : ces trois gestes demandent d'abord `kontingentLotSperre` (`kontingentDurchgehend.js`, même motif que la porte d'écriture). Refusé = message à l'écran, rien n'est écrit, personne n'est prévenu. `App.jsx` : trois lignes remplacées (22520 lignes).
+- Sous cette clé AN : la porte d'écriture ne s'applique plus dans un compte Mitarbeiter (il ne planifie personne ; une saisie de sa part ne peut plus être refusée pour un dépassement de contrat).
+- Non couvert ici : le Zwilling (« Übernehmen ») et l'assistant en lot restent jugés à l'enregistrement (le Zwilling ne prévient personne avant « fertig »).
+- Les comptes d'heures (Stundenkonto : Soll, Gutschrift) ne sont ni lus autrement ni écrits : banc `kontingent-konten-unberuehrt-1122`.
+- Bancs : `kontingent-lot-vor-nachricht-1122`, `baukasten-kontingent-1122`.
+
 ## Limite connue
 Seules les semaines que l'app a chargées comptent. Une semaine du mois non chargée ne compte pas : le mois peut être sous-compté, jamais sur-compté. Donc jamais un blocage à tort ; au pire une Freigabe en moins.
 
