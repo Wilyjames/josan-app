@@ -41,7 +41,7 @@ const plusTage = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCD
 const montagVon = (iso) => plusTage(iso, -((new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7));
 const NAECHSTE = plusTage(montagVon(berlinHeute()), 7);
 
-let G, P, W, BF, S, SF, PT, PZ, AL, PB;
+let G, P, W, WE, BF, S, SF, PT, PZ, AL, PB;
 const lsMap = new Map();
 const q = async (t, p) => (await G.db.query(t, p)).rows;
 async function karte(o) {
@@ -73,7 +73,7 @@ async function hote(tag) {
     verzoegerung: 5,
     aufFehler: (e, k) => { toasts.push(S.schreibFehlerText(e)); melden(k, e, null); },
   });
-  const updateWeek = (i, mut) => { const w = JSON.parse(JSON.stringify(weeks[i])); mut(w); weeks[i] = w; file.plane(w.tag, w); };
+  const updateWeek = (i, mut) => { const w = WE.wocheAendern(weeks[i], mut); weeks[i] = w; file.plane(w.tag, w); };   // le mutateur de l'écran, celui d'App.jsx
   const fertig = (t) => file.fertig(t);
   const bestaetigung = PB && typeof PB.planBestaetigungTuer === "function"
     ? PB.planBestaetigungTuer({ fertig, ausstehend: () => S.ausstehendeSchreibungen(), text: (e) => S.schreibFehlerText(e) }) : null;
@@ -128,6 +128,7 @@ describe("n°1021 · « Ausgeführt » seulement si le serveur a confirmé (PGli
     BF = await import("../../data/backendFlag.js");
     P = await import("../../data/repositories/planung.js");
     W = await import("../../lib/woche.js");
+    WE = await import("../../lib/wocheEntwurf.js");
     SF = await import("../../lib/schreibfile.js");
     PT = await import("../../lib/assistent/planTuer.js");
     PZ = await import("../../lib/assistent/planZurueck.js");
@@ -160,8 +161,9 @@ describe("n°1021 · « Ausgeführt » seulement si le serveur a confirmé (PGli
     expect(h.glocken).toEqual([]);
     //  L'écran ne garde pas la personne refusée, et la remise en état n'écrit rien.
     expect(h.zelle().gemeldet || "").toBe("");
-    expect(schreibRpc().filter((x) => x.status === 200), "aucune écriture acceptée").toEqual([]);
-    expect(schreibRpc().length, "un seul envoi : le refusé").toBe(1);
+    //  (la RPC répond 200 et porte son refus dans le corps : on compte les ENVOIS, la base ci-dessus dit le reste)
+    expect(schreibRpc().length, "un seul envoi : le refusé — remettre l'écran n'écrit rien").toBe(1);
+    expect(await zeilen(tag), "toujours rien en base après la remise de l'écran").toEqual([]);
   }, 240000);
 
   it("② ALLUMÉ · témoin : une personne planbar → « durchgeführt », écrite en base, Rückgängig offert ; le retour est confirmé lui aussi", async () => {
@@ -189,7 +191,8 @@ describe("n°1021 · « Ausgeführt » seulement si le serveur a confirmé (PGli
       logEreignis: async () => {}, istGeschlossen: async () => false, bestaetigung: stumm });
     const lauf = await AL.auftragAusfuehren(auftrag(tag, "planbar"), { akteur: AKTEUR, tueren: { planSchreiben: tuer }, speicher: null });
     expect(lauf.ok).toBe(false);
-    expect(lauf.bericht[0].refus.code).toBe("nicht_bestaetigt");
+    expect(lauf.bericht[0].stand).toBe(AL.SCHRITT_STAND.GESCHEITERT);
+    expect(lauf.bericht[0].refus.text, "le livre rend le motif de la porte").toBe(PB.PLAN_BESTAETIGT_REFUS.nicht_bestaetigt.text);
     expect(await zeilen(tag)).toEqual([]);
   }, 240000);
 
