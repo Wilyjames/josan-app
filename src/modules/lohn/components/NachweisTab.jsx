@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum, azkKorrekturSperre, nachweisUnlesbarNamen } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
 import { sGet, sSet } from "../../../lib/storage.js";
-import { maByName } from "../../../lib/lohn.js";
+import { nachweisFicheVon, nachweisFicheWert, nachweisFicheSicht } from "../nachweisFiche.js";   // M3.w10c · lohn:gruppe_maid_1122 : AUS = maByName, mêmes sd/einsaetze
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../lib/funktionen.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
@@ -43,7 +43,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   // c'est l'Abrechnung du personnel de bureau, et son Nachweis se remplit
   // comme celui du chantier — seule l'origine des heures change.
   const [bereich, setBereich] = useState("baustelle");
-  const ma = maByName(sd, name) || null;
+  const ma = nachweisFicheVon(sd, name); const nwSicht = useMemo(() => nachweisFicheSicht(sd, einsaetze, ma), [sd, einsaetze, ma]);   // lohn:gruppe_maid_1122 (M3.w10c) : AN et nom partagé, la fiche choisie (« #id ») et SES Einsätze ; AUS = maByName, mêmes objets
 
   const q = useQuery({
     queryKey: ["nachweis", "quellen"],
@@ -87,8 +87,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   // est au moteur, et la SÉRIE du Mitarbeiter-Verlauf y lit la même réponse.
   const aufteilung = useMemo(
     () => nachweisAufteilung({ monat, name: ma ? ma.name : null,
-      kategorien: kategorienAlle, einsaetze }),
-    [monat, ma, kategorienAlle, einsaetze]);
+      kategorien: kategorienAlle, einsaetze: nwSicht.einsaetze }),
+    [monat, ma, kategorienAlle, nwSicht]);
   const bueroTage = aufteilung.bueroKategorien.filter(istBueroKategorie);
   const nurBuero = aufteilung.nurBuero;
   const hatBeides = aufteilung.hatBeides;
@@ -124,11 +124,11 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
     };
-    return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist, befund,
+    return azkVormonatAuto({ monat, name: ma.name, sd: nwSicht.sd, einsaetze: nwSicht.einsaetze, ist, befund,
       kategorienVon, merk: quellen.merk || {}, maId: ma.id, bereich: aktiv,
       sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
-  }, [ma, monat, sd, einsaetze, ist, befund, quellen, handWert, aktiv, nurBuero, sollAktiv]);
+  }, [ma, monat, sd, einsaetze, nwSicht, ist, befund, quellen, handWert, aktiv, nurBuero, sollAktiv]);
   const azkKetteLn = useMemo(() => (!ma || aktiv === "buero") ? { vormonatAufbau: 0, bezahlbar: 0 } : azkKetteSchirm({ monat, ma, sd, einsaetze, ist, befund, merk: quellen.merk || {}, antraege: quellen.antraege || [], schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], buero: quellen.buero || [], azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) }), [ma, monat, sd, einsaetze, ist, befund, quellen, aktiv]); const azkVormonatAufbau = azkKetteLn.vormonatAufbau, azkBezahlbar = azkKetteLn.bezahlbar;   /* LN-ABGLEICH 04.11.2026 : der Aufbau des Vormonats (in diesem Monat ausgezahlt) und der bezahlbare Saldo — nur Baustelle */ const azkVormonat = handWert != null ? handWert : (autoWert || 0); const azkGuthaben = useMemo(() => azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze, ist, befund, merk: quellen.merk || {}, bereich: aktiv, nurBuero, sollStunden: sollAktiv, azkEinstellungen: ma ? azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }) : [], azkKorrekturen: ma ? azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) : [], antraege: quellen.antraege || [], schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], buero: quellen.buero || [] }), [ma, monat, sd, einsaetze, ist, befund, quellen, aktiv, nurBuero, sollAktiv]);   // 31.10.2026 · B-13 (K1E-17) : das bezahlbare AZK-Guthaben (nur wenn der Lohn-Manager den Abbau bezahlen lässt ; sonst null, keine Rechnung)
 
   // n°228 : la décision (« poser » ou « champ vidé = la chaîne reprend la
@@ -200,16 +200,16 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     if (!ma || nurBuero) return null;
     // I1 · update 16 : le Stundenzettel imprime le DECOMPTE du Lohn-Manager quand
     // il en existe un (clause 222 : « le decompte commande la paie, le Nachweis… »).
-    return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
+    return nachweisMonat({ monat, name: ma.name, sd: nwSicht.sd, einsaetze: nwSicht.einsaetze, ist, befund,
       kategorien: aufteilung.baustelleKategorien, azkVormonat, azkVormonatAufbau, azkBezahlbar, azkGuthabenBezahlbar: aktiv !== "buero" ? azkGuthaben : null, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) });
-  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, azkVormonatAufbau, azkBezahlbar, aktiv, azkGuthaben, nurBuero, quellen, sonderfaelle]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
+  }, [ma, monat, nwSicht, ist, befund, aufteilung, azkVormonat, azkVormonatAufbau, azkBezahlbar, aktiv, azkGuthaben, nurBuero, quellen, sonderfaelle]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;
     // Le document Büro ignore les Einsätze — c'est ce qui le rend indépendant —
     // et se juge contre son propre Soll.
-    return nachweisMonat({ monat, name: ma.name, sd, einsaetze: [],
+    return nachweisMonat({ monat, name: ma.name, sd: nwSicht.sd, einsaetze: [],
       kategorien: aufteilung.bueroKategorien, azkVormonat, azkGuthabenBezahlbar: aktiv === "buero" ? azkGuthaben : null,
       // n°63 : sans Konditionen Büro, ce document ne se juge contre RIEN — et
       // surtout pas contre le contrat de chantier.
@@ -218,7 +218,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       sollStunden: bueroSollMonat,
       ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat), azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "buero" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) });
-  }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen, aktiv, azkGuthaben]);
+  }, [ma, monat, nwSicht, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen, aktiv, azkGuthaben]);
 
   const quellenStand = nachweisQuellenStand(q); const n = quellenStand !== "gelesen" ? null : aktiv === "buero" ? nBuero : nBaustelle;   // 11.11.2026 · N-1 : aucun document (ni PDF, ni impression) avant la première lecture RÉUSSIE des sources — schirmRegeln.js
   // n°63 : le compte n'a AUCUNE référence — ni contrat, ni Soll propre au
@@ -238,11 +238,11 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
     };
-    return azkJournalFuer({ name: ma.name, sd, einsaetze, ist, befund, kategorienVon,
+    return azkJournalFuer({ name: ma.name, sd: nwSicht.sd, einsaetze: nwSicht.einsaetze, ist, befund, kategorienVon,
       merk: quellen.merk || {}, maId: ma.id, bisMonat: monat,
       bereich: aktiv, sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
-  }, [ma, monat, sd, einsaetze, ist, befund, quellen, aktiv, nurBuero, sollAktiv]);
+  }, [ma, monat, sd, einsaetze, nwSicht, ist, befund, quellen, aktiv, nurBuero, sollAktiv]);
 
   const monate = useMemo(() => {
     const s = new Set([monat]);
@@ -297,7 +297,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
               {/* Bloc 11 : la recherche globale filtre aussi le Nachweis/AZK. */}
               {(sd.mitarbeiter || [])
                 .filter((m) => !suche || String(m.name || "").toLowerCase().includes(String(suche).toLowerCase()))
-                .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
+                .map((m) => <option key={m.id} value={nachweisFicheWert(sd, m)}>{m.name}</option>)}
             </JosanWahl>
             <JosanWahl className="inp" value={monat} onChange={(e) => setMonat(e.target.value)}>
               {monate.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
