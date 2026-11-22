@@ -56,8 +56,18 @@ export function lohnGruppeResolver(sd) {
   const sichtVon = (id) => { if (!sichten.has(id)) sichten.set(id, sicht(S, id)); return sichten.get(id); };
   const istGeteilt = (name) => { const k = namensSchluessel(name); if (!geteilt.has(k)) geteilt.set(k, fichenMitNamen(S, name).length > 1); return geteilt.get(k); };
   const nachName = (name) => (istGeteilt(name) ? { key: "?" + namensSchluessel(name), sd: ohne, offen: true } : { key: namensSchluessel(name), sd });
+  const nachSchluessel = (n) => {   // T3 : une clé de fiche « #id » (lohnFicheSchluessel) rend SA vue ; un nom, comme avant
+    const t = String(n == null ? "" : n);
+    if (t[0] === "#") {   // la clé que `einsatz` donne aux Einsätze de CETTE fiche — une seule vérité
+      const id = t.slice(1), v = sichtVon(id);
+      if (v) { const heute = lohnStamm(S, v.name); if (heute && heute.ma && clean(heute.ma.id) === id) return { key: namensSchluessel(v.name), sd, name: v.name };
+        const f = fichenMitNamen(S, v.name); return { key: f.length === 1 && f[0] === id ? namensSchluessel(v.name) : t, sd: v.sd, name: v.name }; }
+    }
+    if (t[0] === "?") return { key: t, sd: ohne, offen: true };
+    return nachName(n);
+  };
   return {
-    S: sd, name: nachName,
+    S: sd, name: nachSchluessel,
     einsatz(e) {
       const id = clean(e && e.maId);
       if (id) {
@@ -128,4 +138,27 @@ export function lohnKartePrueflinge(rows) {
     else if (v.maId) out.push({ maId: v.maId, name: v.name });
   }
   return out;
+}
+
+/** T3 (portes à montants) : la clé d'une FICHE dans les cartes par Mitarbeiter (catégories, AZK, Ausgleich).
+ *  AUS → `namensSchluessel(ma.name)`, aujourd'hui. AN → la même tant que le nom ne désigne que cette fiche ;
+ *  « #id » pour un homonyme — la clé que `lohnGruppeResolver(...).einsatz` donne à ses Einsätze. */
+export function lohnFicheSchluessel(sd, ma) {
+  const k = namensSchluessel(ma && ma.name);
+  if (!lohnGruppeMaIdAn()) return k;
+  const id = clean(ma && ma.id);
+  if (!id) return k;
+  const f = fichenMitNamen(sd || {}, ma.name);
+  return f.length > 1 && f.includes(id) ? "#" + id : k;
+}
+
+/** T3 : la clé d'une LIGNE de paie (`A` de `berechneLohnMonat`, ou une ligne de photo `{ name, maId }`) dans une
+ *  carte relue par `berechneLohnMonat` (ausgleichJeMa). AUS → `namensSchluessel(A.name)`. AN → `lohnFicheSchluessel`
+ *  de la fiche du maId ; sans maId et nom partagé, « ?nom » (la ligne à part). Sans `sd` : le nom, comme aujourd'hui. */
+export function lohnZeileSchluessel(sd, A) {
+  const k = namensSchluessel(A && A.name);
+  if (!sd || !lohnGruppeMaIdAn()) return k;
+  const id = clean(A && A.maId);
+  if (id) return lohnFicheSchluessel(sd, { id, name: A.name });
+  return fichenMitNamen(sd, A && A.name).length > 1 ? "?" + k : k;
 }
