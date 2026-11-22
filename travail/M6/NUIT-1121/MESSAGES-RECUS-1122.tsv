@@ -26,3 +26,10 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:09	M3	audit de tous les coordinateurs : 432 lots hors prod sans décision	383 lignes neuves, section « Lots hors prod sans décision » ; plan étape 13	section hpsd
 08:09	CTRL	BLOCAGE de M6, 7 manques listés	les 7 points écrits (lignes 583-586, 503-509, 538-581, 526, 585, 450-457) ; page republiée	583-586
 08:10	M3	STOP de M6 : plus aucune ligne « Attend M3 »	25 lignes de clés réécrites, section renommée	461-525
+08:12	CTRL	blocage maintenu ; accepte la méthode E2 ; hors paie décidé par CTRL ; n°452 bancs verts	ligne 452 ; plan étape 13	452
+08:12	M8	n°81 EXPOSITION : un MA Sakra reçoit la confirmation entière du collègue	ligne 585 réécrite ; plan étape 9	585
+08:13	M3	STOP maintenu : 44 lots, 432, réconciliation n°390	sections présentes depuis le commit 9f9537b1 ; n°390 et n°297 réconciliés	390 297
+08:13	M8	164 lignes de lots M8 en prod marquées « train / rendu »	165 états réécrits (ancêtre vérifié un par un) ; n°27 corrigé	4-448 27
+08:15	M3	OUI CODER n°81 ; 61/78/68/85 annulés ; n°27	lignes 585, 390, 297, 27	585 390 297 27
+08:16	M3	point commun	—	—
+08:16	CTRL	requêtes n°167 CONFORMES ; n°81 : ajouter durchfuehrung + confirmation staging	lignes 167 et 585 ; plan étapes 3 et 9	167 585
