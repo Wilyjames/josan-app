@@ -1,0 +1,18 @@
+== 15:37:55Z STAGING pile 1700 519dd0ebca
+15:37:56.495Z staging avant: 8b10f37e5ad3
+15:37:56.497Z → 15:37:57.522Z staging 1019b: []
+15:37:58.540Z staging après 1019b: 040c00bde5a2
+15:37:58.543Z → 15:37:59.572Z staging inverse 1019b: []
+  après inverse g10: 8b10f37e5ad3 (attendu 8b10f37e5ad3)
+15:38:00.560Z → 15:38:01.609Z staging rejeu 1019b: []
+  après rejeu: 040c00bde5a2 (attendu 040c00bde5a2)
+15:38:02.597Z → 15:38:03.642Z staging rejeu 2 1019b: []
+  rejeu 2 (sans effet): 040c00bde5a2
+15:38:04.702Z staging acl: {postgres=X/postgres,svc=X/postgres}
+15:38:05.700Z staging registre: [{"version":"20261122140000"}]
+15:38:06.692Z staging fonction neuve: [{"m":"888440202c1b","acl":"{postgres=X/postgres,svc=X/postgres}"}]
+FINAL staging 040c00bde5a2
+deploy:staging 15:38:07 → 15:38:40Z code 0
+Current Version ID: 7ad4688e-9ea6-4728-940d-c6b1f3857249
+✓ Témoin écrit : le staging a reçu index-CAgI4k_b.js (519dd0ebca) à 2026-11-22T15:38:40.260Z.
+  La porte de production l'acceptera pendant trente minutes.
