@@ -13,8 +13,10 @@
 //  date écrite ou d'un mot relatif (heute, morgen).
 //
 //  CE QUE LE BANC TIENT. Sous la clé `josan:wochentag_frage_1121` allumée
-//  (« an »), un jour de la semaine désigne SA PROCHAINE OCCURRENCE à partir
-//  d'aujourd'hui, aujourd'hui compris (jour de Berlin) ; avec « nächste
+//  (« an »), un jour de la semaine désigne SA PROCHAINE OCCURRENCE APRÈS
+//  aujourd'hui (jour de Berlin) : « am Mittwoch », dit un mercredi, est le
+//  mercredi suivant — « heute » dit aujourd'hui (tranché le 22.11.2026, règle
+//  du propriétaire « ne bloque pas, tranche », avis de M3) ; avec « nächste
 //  Woche », ce jour de la semaine calendaire suivante. La date trouvée est
 //  dite dans la réponse comme pour « morgen » (`jahrQuelle: "relativ"`).
 //  Une date écrite ou un mot relatif gagnent toujours. Clé éteinte : la
@@ -34,7 +36,7 @@ const stellen = (q) => frageStellen(q, KONTEXT, s8Welt({ jetzt: JETZT }));
 /** question → la date attendue sous la clé allumée */
 const TAGE = [
   ["Wer arbeitet am Freitag?", "2026-10-02"],
-  ["Wer arbeitet am Mittwoch?", "2026-09-30"],      // aujourd'hui compris
+  ["Wer arbeitet am Mittwoch?", "2026-10-07"],      // dit un mercredi : le mercredi SUIVANT (« heute » dit aujourd'hui) — tranché le 22.11
   ["Wer arbeitet am Donnerstag?", "2026-10-01"],
   ["Wer arbeitet am Montag?", "2026-10-05"],         // le lundi qui vient
   ["Wer arbeitet am Dienstag?", "2026-10-06"],
