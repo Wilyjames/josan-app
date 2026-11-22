@@ -5234,3 +5234,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Bancs : en cours.
 - 21:10:54Z — **s8-01 sakra:ist_projektion_1122 = an (21:02:49Z, M6) : CONFORME.** carte-prod-s8-01-…-plus5 = cible 1119 clé à clé (0 diff) ; par rapport à 1118 : +1 clé seulement. La clé est lue par le code servi : fonction SQL de la migration 20261122190000, en prod depuis T2a. cmp-paie IDENTIQUE et +5 propre (M6). **La fuite ist vers le Sakra est FERMÉE en prod à 21:02:49Z.** Retour possible = la clé à AUS. Reste à faire : M3 rejoue son banc contre la prod.
 - 21:13:05Z — Bancs T3 @252ba91cef : 3 fichiers de test du diff + lauf4 + jeu de base + src/modules/lohn entier : 646/647 fichiers, 6033 verts, 2 rouges = lauf4/modelle-im-journal (environnemental, clone shallow). **VERDICT T3 e1 : CONFORME. GO CTRL pour la prod à 22:00Z** (le +5 de s8-01 est fait et conforme). Après la pose : cmp prod sur les 2 domaines, carte 1119 inchangée, statut-perime.
+
+## 21:14:54Z — T3 REMPLACÉE par T3b m8/pile-2200-t3b-1122 @8f8b6fd7d6 (T3 + w9 @a5b6a24331)
+- M6 me l'a écrit avant de changer le staging (21:13Z). Revue M8.p1 de w9 CONFORME (b2zl) ; OUI paie M3 (1eti) ; les 4 bancs modifiés sont des gardes de texte (M3 x9ou, M8).
+- e1 : contient T3 et T2b ; 0 trailer ; bornes tenues ; pas d'ancêtre interdit. 1 fusion (w9) = arbre. Aucune migration. Delta = 5 fichiers lohn + une fiche. echtzeitKarte : 0 diff.
+- Référence t3b-8f8b6fd7d6 (index-AOQCflbW.js, 178 fichiers). Bancs en cours. cmp staging au signal de M6.
+- Lus et acquittés : dgem, 4msa, 1eti, 4sa3, x9ou, hmds (s8-01 CLOS M3 ; carte de référence = 1119).
