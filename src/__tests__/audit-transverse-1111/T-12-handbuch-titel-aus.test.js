@@ -30,8 +30,8 @@ describe("NUIT 21.11 · n°112 T-12 — clé éteinte = la prod", () => {
     expect(AB_DE.map((a) => [a.h, a.a])).toEqual(ABSCHNITTE.map((a) => [a.h, a.a]));
     expect(HB_DE.filter((h) => /^Notice\b/i.test(h.titel))).toEqual([]);
   });
-  it("clé allumée : plus aucun manuel français, la recherche lit l'index allemand", () => {
+  it("clé allumée : la recherche lit l'index allemand ; le TEXTE du manuel fuhrpark reste français (delta nommé HF 22.11)", () => {
     _readFromFuerBank({ [CLE]: "an" });
-    expect(handbuecher()).toBe(HB_DE); expect(handbuchFranzoesisch("fuhrpark")).toBe(false);
+    expect(handbuecher()).toBe(HB_DE); expect(handbuchFranzoesisch("fuhrpark")).toBe(true);   // DELTA NOMMÉ (HF 22.11, m3/hf-handbuch-deutsch-1122) : `false` épinglait le défaut trouvé par M8 (11:55Z) — titre traduit, texte resté français, donc « Deutsch zuerst » citait du français. La langue du texte se lit dans l'index de la prod.
   });
 });

@@ -17,7 +17,7 @@ import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js";
 import { kiBereit } from "./ki.js";
 import { berlinTag } from "../../lib/dates.js";   // SM-11 / T-04
-import { handbuecher } from "../../lib/assistent/handbuch.js";   // n°112 T-12 (nuit 21.11) : l'index servi (prod, ou titres allemands sous assistent:handbuch_deutsch_titel_1121)
+import { handbuecher } from "../../lib/assistent/handbuch.js"; import { HANDBUECHER as HANDBUECHER_PROD } from "../../lib/assistent/handbuchIndex.js";   // n°112 T-12 (nuit 21.11) : l'index servi (prod, ou titres allemands sous assistent:handbuch_deutsch_titel_1121)
 import { spracheRaten } from "../../lib/assistent/grammatik.js";
 import { readFromKarte } from "../../data/backendFlag.js";
 
@@ -152,7 +152,7 @@ export function deutschZuerstAn(karte) {
 /** La phrase qui prévient, en allemand (l'écran la traduit comme les autres). */
 export const NUR_FRANZOESISCH = "Nur auf Französisch verfügbar: zu dieser Frage hat kein deutsches Handbuch einen Abschnitt.";
 /** Un manuel est français quand son titre l'est (« Notice … ») — lu dans l'index, jamais deviné. */
-const franzoesischeHefte = () => new Set(handbuecher().filter((h) => /^Notice\b/i.test(String(h.titel || ""))).map((h) => h.h));
+const franzoesischeHefte = () => new Set(HANDBUECHER_PROD.filter((h) => /^Notice\b/i.test(String(h.titel || ""))).map((h) => h.h));   // HF 22.11 : la LANGUE DU TEXTE se lit dans l'index de la prod (titres « Notice … ») — l'index aux titres allemands (assistent:handbuch_deutsch_titel_1121) ne traduit que les titres ; AUS : même liste qu'hier
 export const handbuchFranzoesisch = (stamm) => franzoesischeHefte().has(String(stamm || ""));
 /** Question allemande, ou profil réglé en allemand. */
 export const deutschGefragt = (q, sprache) => sprache === "de" || spracheRaten(String(q || ""), sprache || null) === "de";
