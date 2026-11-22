@@ -4800,3 +4800,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - J'ai supprimé un 2e send_later en double (07:16Z) ; il n'en reste qu'un.
 - 07:25Z · Vérification de FILE.md @980c : les 7 points et les 165 statuts M8 sont VÉRIFIÉS ; **il manque les verdicts M3 rjhw, dont n°32 = DÉFAUT VIVANT (G20, l'Ergänzung du MA ne s'inscrit pas) sans ligne.** BLOCAGE MAINTENU pour ce seul point.
 - 07:29Z · FILE @1ce7 : n°972 (n°32 défaut vivant) OK. **Encore 34 lignes dont la tête est en prod sans statut final** (ma mesure = celle de M3). BLOCAGE MAINTENU. Critère de levée mesurable : mon script rend 0.
+- 07:31Z · **BLOCAGE M6 LEVÉ** : FILE.md @cdf21734b4, statut-perime.py = 0, tous les points présents. Script déposé : outils/ctrl/statut-perime.py, à relancer à chaque relève. Reprise : page republiée avant le 1er geste, puis v8j (staging refait, cmp), sakra ×3, waechter, n°452.
