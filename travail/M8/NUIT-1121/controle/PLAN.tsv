@@ -437,3 +437,8 @@ T3b (T3 + w9 lohn reste) @8f8b6fd7d6, revue p1 / banc p2	m8/pile-2200-t3b-1122
 T3b w9 lohn gruppe_maid reste, OUI paie M3, revue M8.p1	m3/w9-lohn-gruppe-maid-reste-1122
 T3b GO @8f8b6fd7d6 à la place de T3 (w9 CONFORME p1, p2 3905/3905)	m8/pile-2200-t3b-1122
 s8-01 sakra:ist_projektion_1122 an 21:02Z ; +5 CONFORME (1118→1119)	carte
+T4 pile (w10, w11, w12) @b287ec7bce, revues p1/p4/p6, banc p2	m8/pile-2230-t4-1122
+T4 w10 LohnBereich reste a, OUI paie M3, revue M8.p1	m3/w10-lohnbereich-reste-a-1122
+T4 w11 LohnBereich reste b, OUI paie M3, revue M8.p4	m3/w11-lohnbereich-reste-b-1122
+T4 w12 firmenkosten, OUI paie M3, revue M8.p6	m3/w12-firmenkosten-gruppe-maid-1122
+T4 banc f2-datev (bouchon lohnKartePrueflinge), M8.p3	m8/nuit-f2-datev-banc-1122
