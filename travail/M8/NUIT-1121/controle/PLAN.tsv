@@ -347,3 +347,4 @@ HOTFIX B Plan senden / übertragen (M3.smart, OUI M3 en attente sur la nouvelle 
 Banc seul pause paie (n°723, demande M3 j3ot) : la paie retient la règle 60, preuve par calcul	m8/nuit-banc-pause-paie-1122
 678 ⑥ Freigabe fail-closed sur 401 (PAIE, clé AUS lohn:freigabe_sperre_401_1122 ; OUI M3 demandé)	m8/nuit-freigabe-401-failclosed-1122
 G24 n°669 Nachtrag storniert libère le candidat + Menge < 0 refusée (hors paie, clé AUS projekte:nachtrag_g24_1122)	m8/nuit-g24-nachtrag-1122
+766 GF Zahlen-Cockpit → Stammdaten sur la personne (M3, hors paie, sous stammdaten:start_suche déjà an)	m3/nuit-stamm-start-suche-1122
