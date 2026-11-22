@@ -4,9 +4,9 @@
 // UebergabeFoto : sinon la confirmation resterait grisée pour toujours ; l'écran le dit).
 import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
-import { getFile } from "../../lib/files.js";
+import { dateiFuerAnsicht } from "../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 
-export default function MaterialBlattFoto({ fotoId, name, onGesehen, onClose, laden = getFile }) {
+export default function MaterialBlattFoto({ fotoId, name, onGesehen, onClose, laden = dateiFuerAnsicht }) {
   const [datei, setDatei] = useState(() => (fotoId ? undefined : null));   // undefined = chargement · null = introuvable
   const [fehler, setFehler] = useState(false);
   useEffect(() => {

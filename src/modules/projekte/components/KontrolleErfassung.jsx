@@ -19,7 +19,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import { entwurfAbmelden } from "../../../lib/entwurfWache.js"; import { entwurfStart, istGeaendert, entwurfSichern, nachGespeichert, nachNeuemStand, entwurfVerwerfen, fotoAnMangel } from "../kontrolleEntwurf.js"; // AUDIT 14-H2 : en fin de ligne, la l.35 (getFile) est citée par LAUF-4/liens
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { prepFile, getFile } from "../../../lib/files.js";
+import { prepFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 import {
   erfassungLesen, kraefteVorschlag, fristText, ERFASSUNG, BEWERTUNG_SKALA, PRUEFPUNKTE, BEMERKUNGEN,
   KRAEFTE_SPALTEN, KRAEFTE_ZEILEN_AUF_DEM_BOGEN, MANGEL_ABSCHNITTE,
@@ -32,7 +32,7 @@ function FotoVorschau({ id }) {
   const [url, setUrl] = useState(null);
   useEffect(() => {
     let lebt = true;
-    getFile(id).then((f) => { if (lebt) setUrl(f && f.data ? f.data : null); }).catch(() => {});
+    dateiFuerAnsicht(id).then((f) => { if (lebt) setUrl(f && f.data ? f.data : null); }).catch(() => {});
     return () => { lebt = false; };
   }, [id]);
   return url

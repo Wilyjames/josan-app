@@ -52,12 +52,23 @@ const tabellenRtVerbunden = () => { const k = kanalZustand("tabellen_rt"); retur
 // le canal tabellen_rt qui les alimenterait n'est démarré nulle part (starteTabellenRealtime sans appelant), cette
 // invalidation est donc leur SEUL rafraîchissement.
 export const SCHALTER_GEZIELT = "versions_tout:gezielt";
+// 18.11.2026 · LENTEUR (M3.lent, clé AUS `perf:sichtbar_ruhe`) — CHAQUE RETOUR AU PREMIER PLAN RELANÇAIT LA SALVE DES TABLES.
+// Mesuré au banc (boot-bank, master, écran Lage, 120 MA, carte prod 948 clés) : un tour visible invalide les racines des
+// tables et fait repartir 21 requêtes en 6 vagues (1,5 s à 100 ms l'aller-retour) ; sans chat:bilanz=server, 42. Le filet
+// fait ce tour toutes les 2 minutes ; le retour au premier plan le refait À CHAQUE FOIS, même après deux secondes passées
+// dans une autre fenêtre, un autre onglet, l'appareil photo ou le sélecteur de fichiers.
+// Clé allumée : un retour au premier plan moins de `SICHTBAR_RUHE_MS` (60 s) après la dernière invalidation des racines
+// ne les réinvalide pas. Les données des tables ne sont alors jamais plus vieilles qu'elles ne le sont déjà pour un poste
+// resté visible (filet de 2 minutes). Le relevé des versions d'app_state part toujours ; le filet de 2 minutes, le premier
+// tour et le tour complet des 30 minutes ne changent pas. Éteint : comme avant.
+// Fiche : docs/schalter/perf-sichtbar-ruhe.md · Banc : src/__tests__/lenteur-1118/sichtbar-ruhe.test.js
+export const SCHALTER_SICHTBAR_RUHE = "perf:sichtbar_ruhe"; export const SICHTBAR_RUHE_MS = 60 * 1000;
 
 export function versionsTout({ storage, abgleich, planifie, versteckt = () => false, invalidieren = null, wurzeln = TABELLEN_WURZELN,
   echtzeitVerbunden = tabellenRtVerbunden, jetztMs = () => Date.now(), vollMs = VERSIONS_TOUT_VOLL_MS, bekannt = gelesenVersion, gefallen = lesungGefallen, bootSchluessel = BOOT_SCHLUESSEL,
-  gezielt = () => schalterAn(SCHALTER_GEZIELT) } = {}) {
-  const tabellen = (sichtbar) => {
-    if (typeof invalidieren !== "function") return;
+  gezielt = () => schalterAn(SCHALTER_GEZIELT), sichtbarRuhe = () => schalterAn(SCHALTER_SICHTBAR_RUHE), ruheMs = SICHTBAR_RUHE_MS } = {}) {
+  let letzteTabellen = null; const tabellen = (sichtbar) => {
+    if (typeof invalidieren !== "function") return; if (sichtbar && letzteTabellen != null && jetztMs() - letzteTabellen < ruheMs) { let an; try { an = !!sichtbarRuhe(); } catch { an = false; } if (an) return; } letzteTabellen = jetztMs();   // 18.11 lenteur : perf:sichtbar_ruhe
     let ohne = false;
     if (!sichtbar) { try { ohne = !!echtzeitVerbunden(); } catch { ohne = false; } }
     for (const r of wurzeln) { if (ohne && ECHTZEIT_WURZELN.includes(r)) continue; try { invalidieren(r); } catch { /* une racine ne doit pas arrêter le filet */ } }
@@ -65,7 +76,7 @@ export function versionsTout({ storage, abgleich, planifie, versteckt = () => fa
   let basis = false;      // un relevé de référence est posé dans `abgleich`
   let laeuft = false;
   let letzteVoll = null;  // l'instant du dernier tour complet
-  const alles = () => { letzteVoll = jetztMs(); planifie({}); return { art: "alles" }; };
+  const alles = () => { letzteVoll = jetztMs(); letzteTabellen = letzteVoll; planifie({}); return { art: "alles" }; };
   return async function tick({ sichtbar = false } = {}) {
     if (versteckt() || laeuft) return { art: "nichts" };
     if (!storage || typeof storage.aenderungenSeit !== "function" || !abgleich) return alles();

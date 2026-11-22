@@ -21,7 +21,7 @@ import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates
 import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat } from "../postfachGeld.js";   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
-import { getFile, prepFile, saveFile } from "../../../lib/files.js";
+import { getFile, prepFile, saveFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
@@ -227,7 +227,7 @@ function FotoThumb({ fileId, name, note, onOpen, onFehler }) {
   const [mini, setMini] = useState(false);
   const knopf = useRef(null);
   // REV 14 : la lecture part à l'entrée en vue (corbeille repliée, bas du dossier : rien n'est lu) ; REV 3 gardé (jamais de promesse sans `catch`)
-  useEffect(() => fotoBeiSichtLaden(knopf.current, fileId, getFile, setDatei), [fileId]);
+  useEffect(() => fotoBeiSichtLaden(knopf.current, fileId, dateiFuerAnsicht, setDatei), [fileId]);   // 18.11 lenteur : la vignette lit par la mémoire (perf:datei_ansicht_merken, AUS = lecture du magasin telle quelle) ; « öffnen » relit le magasin
   const oeffnen = async () => {
     const r = await fotoOeffnen(datei, fileId, getFile, typeof navigator === "undefined" ? true : navigator.onLine);
     if (!r.datei) return onFehler && onFehler(r.fehler);
