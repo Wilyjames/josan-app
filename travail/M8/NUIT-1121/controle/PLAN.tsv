@@ -472,3 +472,28 @@ T4q TÊTE @0e477da046 (p2 3892/3893, t40 préexistant) GO sous accord CTRL	m8/pi
 T5 w13d-propre @e6d4b6480a CONFORME M8.p5 (M1 AN : arrondi somme vs ligne, 1 ct possible → bilan)	m3/w13d-*-propre
 T4q EN PROD 22:56Z @0e477da046 ; +5 carte CONFORME (1119)	m8/pile-2245-t4q-1122
 T5 @3efcec9684 (w10e2 base, w11d3, w10c/d, w13b/c/d) résolution CONFORME M8, bancs p2	m3/t5-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/t5-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/t5b-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/w10b-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/w10c-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/w10d-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/w10e2-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/w11b-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/w11c-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/w11d3-propre-1122
+T5 (lignée t5b-propre 75db727c99)	m3/w12b-abzuege-fiche-1122-propre
+T5 (lignée t5b-propre 75db727c99)	m3/w12e-abzuege-sans-zeile-1122-propre
+T5 (lignée t5b-propre 75db727c99)	m3/w13d-propre-1122
+REMPLACÉE par sa version -propre (trailers, n°1048) — ne pas poser	m3/w10e-t40-graphe-pur-1122
+REMPLACÉE par sa version -propre (trailers, n°1048) — ne pas poser	m3/w11b-gardes-1122
+REMPLACÉE par sa version -propre (trailers, n°1048) — ne pas poser	m3/w11d-signal-ungeklaert-1122
+REMPLACÉE par sa version -propre (trailers, n°1048) — ne pas poser	m3/w12e-abzuege-sans-zeile-1122
+REMPLACÉE par sa version -propre (trailers, n°1048) — ne pas poser	m3/w13c-sonderfall-an-1122
+REMPLACÉE par sa version -propre (trailers, n°1048) — ne pas poser	m3/w13d-synthese-fiche-1122
+REMPLACÉE par w11d3-propre (NON libellé / version antérieure)	m3/w11d-propre-1122
+REMPLACÉE par w11d3-propre (NON libellé)	m3/w11d2-propre-1122
+T6/bilan : w12c NON (liens) → w12cd-propre-1122-un	m3/w12c-zurueckziehen-fiche-1122
+T6/bilan : w12d NON (liens) → w12cd-propre-1122-un	m3/w12d-zurueckziehen-appelants-1122
+NE PAS PRENDRE (même arbre que -un en 2 commits)	m3/w12cd-propre-1122
+T6/bilan : w12cd-propre-un, revue M8.p3 à faire	m3/w12cd-propre-1122-un
+Relevé docs seul, bilan (décision M6)	m3/w13-releve-noms-1122-propre
