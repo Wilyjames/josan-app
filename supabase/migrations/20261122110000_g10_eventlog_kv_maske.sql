@@ -32,8 +32,16 @@
 --      Greffe et non copie, comme n°81 (20261122080000) et 433730 : une copie du corps effacerait en silence le geste
 --      d'un autre lot. UNE ancre, sur une seule ligne (indifférente aux fins de ligne \r\n de la prod, cf. 431410),
 --      comptée (≠ 1 → exception, rien n'est changé) ; fonction absente → NOTICE ; marqueur « 20261122110000 g10kv »
---      (rejouable). La branche neuve vient EN TÊTE du case : aucune branche plus haut ne peut rouvrir la tranche.
+--      (rejouable). L'ANCRE est la branche nommée personal (09.10), le motif de 429930 : présente dans tous les
+--      mondes, avec ou sans C15 E20 (20261031160300) et r35. La branche neuve vient JUSTE APRÈS les quatre branches
+--      nommées (paie, taux, coûts, personal), avant smart-bilanz (429930) et le else : l'ordre du case reste la
+--      règle des registres (T2 ③ : avant les nommées, seulement des branches à clé propre). Aucune branche plus haut
+--      ne rouvre une tranche du journal : pour p_key = 'state:eventlog…', grundschluessel(p_key) = p_key n'est ni
+--      state:finanzen, ni state:lohnsaetze, ni state:lohnkosten, et app_state_ist_lohn / app_state_ist_personal
+--      rendent false — même verdict qu'en tête du case, pour chaque clé.
 --      AUS : la fonction neuve rend false dès la clé lue → le case continue comme avant, même réponse pour chaque clé.
+--      Ordre de pose (W4 reihenfolge) : greffe sur la tête posée après la 3.2 (429930 partage l'ancre) — déclarée
+--      dans NACH_32, comme 429930 et 432350.
 --   Signature, STABLE, SECURITY DEFINER, search_path, propriétaire, ACL de app_state_lesbar : inchangés (create or
 --   replace garde l'OID et l'ACL ; aucun grant ni revoke sur elle). role_permissions intact.
 -- COÛT : pour toute clé hors state:eventlog*, un starts_with de plus (la fonction neuve n'est pas appelée).
@@ -100,10 +108,10 @@ declare
   v_oid regprocedure := to_regprocedure(v_f);
   v_def text;
   v_n   int;
-  v_alt constant text := $a$  select case when public.c15_tuer_zu('e20')$a$;
-  v_neu constant text := $n$  select case when /* 20261122110000 g10kv */ starts_with(p_key, 'state:eventlog') and public.verlauf_kv_fix_verdeckt_1122(p_key)
-                   then false   -- read_from["verlauf:lohn_verdeckt_kv_1122"] = "an" : tranche du journal qui porte un Fixgehalt, lecteur sans lohn.betraege_lesen
-              when public.c15_tuer_zu('e20')$n$;
+  v_alt constant text := $a$              when public.app_state_ist_personal(p_key) then public.authorize('personal.select')$a$;
+  v_neu constant text := $n$              when public.app_state_ist_personal(p_key) then public.authorize('personal.select')
+              when /* 20261122110000 g10kv */ starts_with(p_key, 'state:eventlog') and public.verlauf_kv_fix_verdeckt_1122(p_key)
+                   then false   -- read_from["verlauf:lohn_verdeckt_kv_1122"] = "an" : tranche du journal qui porte un Fixgehalt, lecteur sans lohn.betraege_lesen$n$;
 begin
   if v_oid is null then raise notice '20261122110000 : % absente — rien', v_f; return; end if;
   v_def := pg_get_functiondef(v_oid);

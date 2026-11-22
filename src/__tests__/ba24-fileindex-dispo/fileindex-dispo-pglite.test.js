@@ -25,6 +25,7 @@ import { basisAufbauen, als, code, DROLES, KONTEN } from "../droits-fuites/_basi
 
 export const MIG = "20261113432770_app_state_fileindex_dispo_eng.sql";
 const WAISE = "20261113432750_app_state_datei_waise_marke.sql";
+const G10KV = "20261122110000_g10_eventlog_kv_maske.sql";   // greffe app_state_lesbar après 432350 : hors du monde « ohne »
 const MIG_SQL = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8");
 const ROT = process.env.FDI_ROT === "1";
 const ALLE = [...DROLES, "ma"];
@@ -98,7 +99,9 @@ const md5src = async (db, f) => (await db.query(`select md5(prosrc) m from pg_pr
 let mit, ohne;
 const AUS = { mit: {}, ohne: {} };
 beforeAll(async () => {
-  [mit, ohne] = await Promise.all([basisAufbauen(ROT ? { ohne: [MIG] } : {}), basisAufbauen({ ohne: [MIG] })]);
+  // 22.11.2026 (G10-KV, M8) : 20261122110000 greffe app_state_lesbar APRÈS 432350 (comme en Production) ; le monde « ohne »
+  // (= avant 432350) ne la joue pas non plus — sinon ⑥ mesurerait un corps qui n'a jamais précédé 432350. Clé AUS : ① inchangé.
+  [mit, ohne] = await Promise.all([basisAufbauen(ROT ? { ohne: [MIG] } : {}), basisAufbauen({ ohne: [MIG, G10KV] })]);
   for (const db of [mit, ohne]) {
     await db.query("insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing");
     await saeen(db);

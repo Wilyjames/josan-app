@@ -17,10 +17,10 @@ declare
   v_oid regprocedure := to_regprocedure(v_f);
   v_def text;
   v_n   int;
-  v_alt constant text := $a$  select case when public.c15_tuer_zu('e20')$a$;
-  v_neu constant text := $n$  select case when /* 20261122110000 g10kv */ starts_with(p_key, 'state:eventlog') and public.verlauf_kv_fix_verdeckt_1122(p_key)
-                   then false   -- read_from["verlauf:lohn_verdeckt_kv_1122"] = "an" : tranche du journal qui porte un Fixgehalt, lecteur sans lohn.betraege_lesen
-              when public.c15_tuer_zu('e20')$n$;
+  v_alt constant text := $a$              when public.app_state_ist_personal(p_key) then public.authorize('personal.select')$a$;
+  v_neu constant text := $n$              when public.app_state_ist_personal(p_key) then public.authorize('personal.select')
+              when /* 20261122110000 g10kv */ starts_with(p_key, 'state:eventlog') and public.verlauf_kv_fix_verdeckt_1122(p_key)
+                   then false   -- read_from["verlauf:lohn_verdeckt_kv_1122"] = "an" : tranche du journal qui porte un Fixgehalt, lecteur sans lohn.betraege_lesen$n$;
 begin
   if v_oid is null then raise notice '20261122110000 inverse : % absente — rien', v_f; return; end if;
   v_def := pg_get_functiondef(v_oid);

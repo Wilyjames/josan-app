@@ -255,11 +255,16 @@ describe("G10-KV · ⑤ droits et forme", () => {
     expect(B.rechte.vol).toBe("s");
   });
   it("son corps = la définition prod + la seule branche greffée, marqueur une fois", () => {
-    const alt = "  select case when public.c15_tuer_zu('e20')";
+    const alt = "              when public.app_state_ist_personal(p_key) then public.authorize('personal.select')";
     expect(A.def.split(alt).length - 1).toBe(1);
     expect(B.def.split("20261122110000 g10kv").length - 1).toBe(1);
     const neu = MIG().match(/v_neu constant text := \$n\$([\s\S]*?)\$n\$;/)[1];
     expect(B.def).toBe(A.def.replace(alt, neu));
+    // la place : après les quatre branches nommées (registres T2 ③), avant smart-bilanz et le else
+    const g = B.def.indexOf("20261122110000 g10kv");
+    expect(g).toBeGreaterThan(B.def.indexOf("app_state_ist_personal(p_key) then"));
+    expect(g).toBeLessThan(B.def.indexOf("else coalesce("));
+    if (B.def.includes("/* 20261111429930 */")) expect(g).toBeLessThan(B.def.indexOf("/* 20261111429930 */"));
   });
   it("rejouable : le fichier rejoué ne change rien", async () => {
     await db.exec(MIG());
