@@ -4799,3 +4799,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **n°81 : EXPOSITION mesurée en PGlite.** Un MA Sakra reçoit grund, notiz, stellvertretend, erfasst_von, quelle et gedeckt de ses collègues de Schicht. À ajouter : state:durchfuehrung, et la confirmation sur la vraie base au staging. OUI CODER M3, priorité 1. **À dire au propriétaire.**
   - J'ai supprimé un 2e send_later en double (07:16Z) ; il n'en reste qu'un.
 - 07:25Z · Vérification de FILE.md @980c : les 7 points et les 165 statuts M8 sont VÉRIFIÉS ; **il manque les verdicts M3 rjhw, dont n°32 = DÉFAUT VIVANT (G20, l'Ergänzung du MA ne s'inscrit pas) sans ligne.** BLOCAGE MAINTENU pour ce seul point.
+- 07:29Z · FILE @1ce7 : n°972 (n°32 défaut vivant) OK. **Encore 34 lignes dont la tête est en prod sans statut final** (ma mesure = celle de M3). BLOCAGE MAINTENU. Critère de levée mesurable : mon script rend 0.
