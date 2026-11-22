@@ -168,7 +168,7 @@ export function azkKategorienJeMaBauer({ antraege = null, schulungen = [], sd, e
     const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
     for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {
       const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], feiertage, einsaetze, sd, ist, befund });
-      if (kats.length) map.set(namensSchluessel(ma.name), kats);
+      if (kats.length) map.set(lohnFicheSchluessel(sd, ma), kats);   // lohn:gruppe_maid_1122 (T3) : AUS = namensSchluessel(ma.name), comme kategorienJeMaBauer
     }
     jeMonat.set(monat, map);
     return map;
@@ -213,11 +213,11 @@ export function azkEntscheidUebersicht({ monat, sd, einsaetze = [], kategorienJe
   azkEinstellungen = [], azkKorrekturen = [], merk = {}, personal = null } = {}) {
   const out = [];
   if (!monat || !lnAbgleichGilt(sd, "azkFolgemonatAb", monat) || !azkAuszahlungEinstellungen(sd).abbauBezahlt) return out;
-  const folgemonat = monatVerschieben(monat, 1), jeName = einsaetzeJeName(einsaetze);   // 11.11.2026 · PR-lohn-l-02 / Z7 : comme D19-G1, la chaîne ne reçoit que les Einsätze DU Mitarbeiter (sortie identique)
+  const folgemonat = monatVerschieben(monat, 1), jeName = einsaetzeJeName(einsaetze); const G = lohnGruppeResolver(sd);   // lohn:gruppe_maid_1122 (T3) : AUS = null   // 11.11.2026 · PR-lohn-l-02 / Z7 : comme D19-G1, la chaîne ne reçoit que les Einsätze DU Mitarbeiter (sortie identique)
   const katsVon = (m, key) => { const k = kategorienJeMaFuer(m); return (k instanceof Map ? k.get(key) : null) || []; };
   for (const ma of personal || baustellenPersonal((sd && sd.mitarbeiter) || [])) {
     if (!ma || !ma.name) continue;
-    const key = namensSchluessel(ma.name), einsaetze = jeName.get(key) || [];
+    const key = G ? lohnFicheSchluessel(sd, ma) : namensSchluessel(ma.name), gk = G && key[0] === "#" ? G.name(key) : null, sdM = gk ? gk.sd : sd, einsaetze = gk ? (jeName.get(namensSchluessel(ma.name)) || []).filter((e) => G.einsatz(e).key === gk.key) : (jeName.get(key) || []);   // T3 : AN, homonyme → la vue et les Einsätze de CETTE fiche
     const auf = nachweisAufteilung({ monat, name: ma.name, kategorien: katsVon(monat, key), einsaetze });
     if (auf.nurBuero) continue;
     const einAlle = azkEinstellungenFuer(azkEinstellungen, { maId: ma.id, bereich: "baustelle" });
@@ -225,14 +225,14 @@ export function azkEntscheidUebersicht({ monat, sd, einsaetze = [], kategorienJe
     const hatEntscheid = entHier.verlauf.length > 0;
     const kategorienVon = (m) => katsVon(m, key).filter((k) => !istBueroKategorie(k));
     const kor = (Array.isArray(azkKorrekturen) ? azkKorrekturen : []).filter((k) => k && String(k.maId) === String(ma.id) && k.bereich !== "buero");
-    const probe = nachweisMonat({ monat, name: ma.name, sd, einsaetze, kategorien: auf.baustelleKategorien, ist, befund, azkEinstellungen: einAlle });
-    const vorAufbau = azkVormonatAufbauFuer({ monat, name: ma.name, sd, einsaetze, kategorienVon, bereich: "baustelle", ist, befund, azkKorrekturen: kor, azkEinstellungen: einAlle });
+    const probe = nachweisMonat({ monat, name: ma.name, sd: sdM, einsaetze, kategorien: auf.baustelleKategorien, ist, befund, azkEinstellungen: einAlle });
+    const vorAufbau = azkVormonatAufbauFuer({ monat, name: ma.name, sd: sdM, einsaetze, kategorienVon, bereich: "baustelle", ist, befund, azkKorrekturen: kor, azkEinstellungen: einAlle });
     const pa = probe.azk || {};
     if (!(pa.aufbau > 0 || (pa.entscheid && pa.entscheid.abbau.defizit > 0) || vorAufbau > 0 || hatEntscheid || entFolge.verlauf.length)) continue;
     const rechne = (ein) => {
-      const quellen = { name: ma.name, sd, einsaetze, kategorienVon, merk: merk || {}, maId: ma.id, ist, befund, bereich: "baustelle", azkKorrekturen: kor, azkEinstellungen: ein };
+      const quellen = { name: ma.name, sd: sdM, einsaetze, kategorienVon, merk: merk || {}, maId: ma.id, ist, befund, bereich: "baustelle", azkKorrekturen: kor, azkEinstellungen: ein };
       const k = azkVormonatAuto({ monat, ...quellen, mitAufbau: true });
-      return nachweisMonat({ monat, name: ma.name, sd, einsaetze, kategorien: auf.baustelleKategorien, azkVormonat: k.vormonat, azkGuthabenBezahlbar: azkGuthabenBezahlbarFuer({ monat, ...quellen }),
+      return nachweisMonat({ monat, name: ma.name, sd: sdM, einsaetze, kategorien: auf.baustelleKategorien, azkVormonat: k.vormonat, azkGuthabenBezahlbar: azkGuthabenBezahlbarFuer({ monat, ...quellen }),
         azkVormonatAufbau: k.vormonatAufbau, azkBezahlbar: k.bezahlbar, ist, befund, azkKorrekturen: kor, azkEinstellungen: ein, ohneEigenenSoll: false });
     };
     const n = rechne(einAlle);
