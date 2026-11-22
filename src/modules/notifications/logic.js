@@ -15,6 +15,7 @@ import { tt } from "../../i18n.js";
 import { DISPO_ALLOW, ansichtenVon, startAnsicht } from "../../lib/roles.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { stichtagAccuseKnopfAn } from "./stichtag.js";   // P100 b3-2 : l'accusé fabriqué par le compteur du 01.11
+import { schichtZiele } from "./schichtGruppe.js";   // K11 ziel partiel (22.11) : les Schichten que l'hôte recevra, une par une
 import { schalterAn } from "../../data/backendFlag.js";   // P100 m-S3b : l'interrupteur glocke:erinnerung_homonym_refus ; et ⑥ sim5-postfach (41) : l'interrupteur du repli sous nurAnsicht (POSTFACH_OHNE_ZIEL_SCHALTER, plus bas)
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
@@ -384,7 +385,7 @@ export function schichtVergangen(n, now = new Date()) {
  *   - n°191 : les actions à échéance tombent quand le jour est révolu. */
 /** K3-FIX-BEISEITE · 29.10.2026 — « Erinnerung » setzt die Frist AUF dem Eintrag (state:notifv2, `kv.erinnern`). Ein Mitarbeiter ändert dort nur seine eigenen (an ma:<id>, 20261027035900) : auf einem Rundruf (ma:*) oder einer Konto-Glocke sagte der Server 42501, und die Eingabe ging in den Papierkorb (Prod 28.10 14:14). Die Kopie, nie der Speicher, trägt `nichtErinnerbar` ; ohne Betrachter oder für die Disposition bleibt die Liste DIESELBE. */ export function erinnerungMarkieren(liste, who) { if (!Array.isArray(liste) || !who || who.art === "dispo") return liste; const eigen = "ma:" + String(who.id || ""); return liste.map((n) => (n && n.an !== eigen ? { ...n, nichtErinnerbar: true } : n)); } export function aktionenFuer(n, opts) {
   if (!n) return [];
-  let out = registerAktionen(n);   // K11.8/K11.7 · 30.10.2026 : le registre suit le DESTINATAIRE et la CIBLE (registerTyp, registerAktionen, fin de fichier)
+  let out = registerAktionen(n, opts);   // K11.8/K11.7 · 30.10.2026 : le registre suit le DESTINATAIRE et la CIBLE (registerTyp, registerAktionen, fin de fichier)
   // 477 : on ne répond qu'à une QUESTION — ni à une réponse (`ref.relais`),
   // ni à une question dont on ignore l'auteur (rien où renvoyer la réponse).
   if (out.some((a) => a.kind === "antworten") && ((n.ref && n.ref.relais) || !n.von))
@@ -439,9 +440,9 @@ export function schichtVergangen(n, now = new Date()) {
     //  n'enferme personne pour autant : un avis qui porte SA cible garde son
     //  ouverture (cas juste en dessous, et le banc sim5-postfach-profile).
     const ersatzWeg = ohneZielKeinPlanAn(opts);   // AUS = l'écran d'hier, le repli reste
-    const nav = out.filter((a) => a.kind === "nav" && !(ersatzWeg && istErsatzNav(n, a)));
+    const nav = out.filter((a) => a.kind === "nav" && !(ersatzWeg && istErsatzNav(n, a, opts)));
     if (nav.length) return nav;
-    return n.ziel && (n.ziel.view || n.ziel.tab)
+    return !zielTeilOhneSchicht(n, opts) && n.ziel && (n.ziel.view || n.ziel.tab)   // K11 ziel partiel (22.11) : sous AN, un ziel sans block/tag se lit comme l'absence de ziel ; AUS : toujours faux
       ? [{ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel }] : [];
   }
   return out;
@@ -710,7 +711,8 @@ const SCHICHT_OHNE_ZIEL = Object.freeze([
 //  sans block/tag) échoue aussi chez l'hôte. Aucune cloche de ce genre n'a
 //  été mesurée en prod ni sur le staging ; l'écarter demanderait de réécrire
 //  les trois bancs ci-dessus, dont deux hors de mon couloir. Non fait sans
-//  décision.
+//  décision. → TRANCHÉ LE 22.11 (M3), SOUS CLÉ AUS : voir K11 ziel partiel,
+//  `SCHICHT_ZIEL_TEIL_SCHALTER`, juste après `istErsatzNav`.
 //
 //  DÉCIDÉ LE 14.11.2026 (M4) — et ce n'est PAS la question ci-dessus, qui
 //  reste ouverte : sous `nurAnsicht`, ce repli n'est pas offert du tout. La
@@ -746,11 +748,51 @@ function ohneZielKeinPlanAn({ an } = {}) {
  *  Lu par `aktionenFuer` sous `nurAnsicht` (décision M4 du 14.11.2026) : on ne propose pas, dans la boîte
  *  d'un autre, un écran dont le seul emploi est d'y écrire. Nommé par la liste elle-même, jamais par une
  *  copie de son contenu : si le repli change, ceci suit. */
-function istErsatzNav(n, a) {
-  return ohneZielFuer(n) && SCHICHT_OHNE_ZIEL.some((e) => e.key === a.key);
+function istErsatzNav(n, a, opts) {
+  return (ohneZielFuer(n) || zielTeilOhneSchicht(n, opts)) && SCHICHT_OHNE_ZIEL.some((e) => e.key === a.key);
 }
-function registerAktionen(n) {
-  if (FRIST_TYPEN.includes(n.typ) && ohneZielFuer(n))
+// ============================================================
+//  K11 · 22.11.2026 (M8, nuit) — LA QUESTION « RESTE OUVERT » DU 14.11,
+//  TRANCHÉE PAR M3, DERRIÈRE SON INTERRUPTEUR.
+//
+//  Un ziel PARTIEL (`{ tab: "plan" }`, `{ view, weekTag, tag: null }`,
+//  `{ weekTag }`) gardait « Bestätigen / Neu bestätigen / Ablehnen ». Or l'hôte
+//  du Mitarbeiter (App.jsx `onEntscheidung` : `if(z.block==null||z.tag==null)
+//  return true;`) ne trouve alors aucune Schicht et rend `true` ;
+//  `gruppeEntscheiden` (schichtGruppe.js) puis NotificationBell acquittent
+//  l'avis : il passait « erledigt » ou « abgelehnt » SANS qu'aucune
+//  Bestätigung soit écrite, et le bureau voyait toujours « offen ». Sans jour,
+//  `schichtVergangen` ne retirait pas non plus les boutons.
+//  La règle est celle de la source (fix/cockpit-k11-schichtglocke @1db3e476be,
+//  logic.js:658-659), MOT POUR MOT la garde de l'hôte : block OU tag absent
+//  (`== null`) = pas de cible de Schicht. Elle est lue sur CHACUN des ziels
+//  que `gruppeEntscheiden` passera à l'hôte (`schichtZiele`) : pour un avis
+//  simple c'est le ziel lui-même ; pour une cloche groupée (`ziel.schichten`,
+//  planStille.js), chaque Schicht — exactement ce que l'hôte verra.
+//  AUS (absente, ou toute autre valeur que "an") = l'écran d'aujourd'hui,
+//  octet pour octet : un ziel partiel garde ses gestes (les trois bancs du
+//  Wortlaut cités plus haut restent vrais tels quels). AN = un ziel partiel se
+//  lit comme un ziel absent : repli « Im Plan öffnen » + Erinnerung, et en
+//  consultation (`nurAnsicht`) exactement le traitement d'un ziel absent.
+//  Clé PUREMENT CLIENT (aucune migration ne la lit) : hors ETAT-CIBLE.json.
+//  Fiche : docs/schalter/notifications-schicht-ziel-teil-1122.md.
+//  Banc : src/__tests__/k11-ziel-teil-1122/schicht-ziel-teil.test.js.
+//  Surcharge d'essai : `aktionenFuer(n, { zielTeil: true|false })` (bancs seuls).
+// ============================================================
+export const SCHICHT_ZIEL_TEIL_SCHALTER = "notifications:schicht_ziel_teil_1122";
+function zielTeilAn(opts) {
+  if (opts && "zielTeil" in opts) return opts.zielTeil === true;
+  try { return schalterAn(SCHICHT_ZIEL_TEIL_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
+}
+/** Vrai SEULEMENT sous AN, pour un avis à échéance dont le ziel existe mais
+ *  ne nomme pas block ET tag. Sous AUS : toujours faux (rien ne change). */
+function zielTeilOhneSchicht(n, opts) {
+  if (!n || !FRIST_TYPEN.includes(n.typ) || ohneZielFuer(n)) return false;
+  if (!zielTeilAn(opts)) return false;
+  return schichtZiele(n).some((z) => z.block == null || z.tag == null);
+}
+function registerAktionen(n, opts) {
+  if (FRIST_TYPEN.includes(n.typ) && (ohneZielFuer(n) || zielTeilOhneSchicht(n, opts)))
     return SCHICHT_OHNE_ZIEL.map((a) => ({ ...a, ziel: { ...a.ziel } }));
   return (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));
 }
