@@ -4654,3 +4654,16 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Ce qui reste hors prod, et prévu : hf-entzogen-karte, recalée en n°445 (1er étage de v8i) ; r04-r34 ; n°443. hf3b et kontingent-el : NE JAMAIS POSER.
 - 02:35Z · R9 sakra_maid voie (a) : arrêté avant P0 par M6, 0 écriture. Le droit schreiben.stammdaten n'existe pas ; le seul compte r9 qui a mitarbeiter.write est admin ; l'app reporte le renommage dans le plan. **Avis CTRL : (c) semis staging précédé de (d), sous 5 conditions** (revue du script avant, INSERT seulement, marque r9, retour arrière par UPDATE, cmp de carte, OUI M3). **(a') refusée seule.** Question posée à M6 : combien de cases RENOMMÉE existent réellement en prod (lecture seule) ?
 - 02:36Z · M6 a accepté l'avis sakra_maid : (d), puis (c) à mes 5 conditions. Le comptage prod en lecture seule est lancé (SELECT, nombres seulement). Aucun semis avant ma revue du script et l'OUI de M3.
+- 02:40Z · Comptage prod sakra_maid (M6, lecture seule) : 917 cases nominatives, dont 323 Sakra.
+  - 12 orphelines : toutes passées, sans maId, aucune Sakra.
+  - **HOMONYMES : 1 groupe réel en prod**, il passe par (c), pas cette nuit.
+  - RENOMMÉE : 0 case Sakra orpheline, donc théorique ; (d) suffit, confiée à M8.
+  - stammdaten:umbenennen_plan_nachziehen = "an" : vérifié dans ma carte 1050. Aucun allumage cette nuit.
+- 02:40Z · **Revue n°445** m8/nuit-entzogen-karte-v8h-1122 @f01c5e8b69 (sur 563b, OUI M3 pc4c), EN COURS. Ce que j'ai déjà vu :
+  - 5 commits, 0 trailer.
+  - Fichiers : src/lib/planung/bestaetigteSchichtSchutz.js (+12, verlasseneZeile en lecture seule), Plan.jsx (32), 3 bancs et le doc ANKER (4967 → 4970, soit les +3 ancres entzogen-karte, -blatt et -nach).
+  - App.jsx, styles.js et roles.js : non touchés. 0 localStorage. 0 migration.
+  - Le dernier commit garde le patch-id de 9fbb96ed11 ; les 3 premiers ont un patch-id différent, ce qui est attendu pour un recalage sur un Plan.jsx qui a bougé.
+  - **Garde « hors du cas, identique à la prod » :** le nouvel état « entzogen » ne naît que dans bstVon, quand verlasseneZeile est vrai (nurLesenIds + ausKopie + clé AN). Les états de bestaetigung/hooks.js (offen, bestaetigt, geaendert, validiert, verworfen, zurueckgenommen) ne produisent jamais « entzogen » ni « zeile ». Les nouvelles branches restent donc inertes hors du cas.
+  - Aucune écriture neuve ; les boutons sont seulement masqués.
+  - Bancs : 137 fichiers (appelants de Plan.jsx et de bestaetigteSchichtSchutz, textes figés, kartenStatus, heritage, banc-spielen, gate-sweep, ancres) en cours dans wt-h5.
