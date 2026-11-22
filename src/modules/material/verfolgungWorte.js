@@ -21,3 +21,19 @@ export function rueckgabeZeile(artikel, mengeText, maName, baustelle) {
 export function vorschlaegeWort(n) {
   return n === 1 ? tt("offener Vorschlag des Radars — ansehen") : tt("offene Vorschläge des Radars — ansehen");
 }
+
+// 22.11.2026 (M8, Material-QR, texte seul) — DEUX FAUTES D'ALLEMAND À L'ÉCRAN.
+//  3. Le bouton du Kopf disait « 🤖 1 Vorschläge » : le mot suit le nombre.
+//  4. La carte d'une Baustelle disait « seit 40 Tage » : après « seit », le datif
+//     (« seit 40 Tagen ») ; « seit 1 Tag » et « seit heute » restent tels quels.
+//     Le compteur « älteste: 40 Tage » (nominatif) garde son mot (tageText, MaterialBaustellen).
+
+/** Le mot du bouton « 🤖 n … » : « Vorschlag » à un seul, « Vorschläge » sinon. */
+export function vorschlagZahlWort(n) {
+  return n === 1 ? tt("Vorschlag") : tt("Vorschläge");
+}
+
+/** La durée après « seit » (datif) : « heute », « 1 Tag », « n Tagen » ; sans date, « — ». */
+export function seitTageText(t) {
+  return t == null ? "—" : t === 0 ? tt("heute") : t === 1 ? "1 " + tt("Tag") : `${t} ${tt("Tagen")}`;
+}

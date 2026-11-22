@@ -38,6 +38,7 @@ import { ausgabeListe, ausgabeStand, baustellenMitPlan, scanZiel, baustelleBilan
 import { offeneMeldungen } from "../nichterhalten.js";
 import AusgabeArtWahl from "./AusgabeArtWahl.jsx"; import { ausgabeAblageFotoAn, uebergabeFelder, ablageFehler } from "../ausgabeArt.js"; import { prepFile, saveFile } from "../../../lib/files.js";   // HOTFIX ausgabe-art (Inhaber 13.11.)
 import MaterialScan from "./MaterialScan.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301, M1C-03)
+import { seitTageText } from "../verfolgungWorte.js";   // 22.11 : « seit 40 Tagen » (datif) ; « älteste: 40 Tage » garde tageText
 
 const zahlDe = (x) => (Math.round((Number(x) || 0) * 100) / 100).toLocaleString("de-DE");
 const tageText = (t) => (t == null ? "—" : t === 0 ? tt("heute") : t === 1 ? "1 " + tt("Tag") : `${t} ${tt("Tage")}`);
@@ -346,7 +347,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                       {bil.zaehler.defekt > 0 && <span className="kf-chip orange">🔧 {bil.zaehler.defekt} {tt("defekt")}</span>}
                       {bil.zaehler.probleme > 0 && <span className="kf-chip orange">❗ {bil.zaehler.probleme} {tt("Problem(e)")}</span>}
                     </span>
-                    {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {tageText(g.aeltesteTage)}</span>}
+                    {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {seitTageText(g.aeltesteTage)}</span>}
                     {g.personen.length > 0 && <span className="fns">👷 {g.personen.join(", ")}</span>}
                     <span className="grow" /><span className="kf-lt-akt no-print">
                     {darfSchreiben && g.positionenOffen > 0 && (
@@ -382,7 +383,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                               <td className="r tnum" data-l={tt("Menge")}>{zahlDe(p.menge)} {p.einheit}{p.inPruefung > 0 ? <div className="fns">{zahlDe(p.inPruefung)} {tt("in Prüfung")}</div> : null}</td>
                               <td data-l={tt("bei")}>{p.traeger.map((t) => `${t.name} (${zahlDe(t.menge)})`).join(", ") || "—"}</td>
                               <td className="fns" data-l={tt("QR-Einheiten")}>{p.einheiten.length ? p.einheiten.map((n) => "#" + n).join(" ") : "—"}</td>
-                              <td data-l={tt("seit")}><span className={"kf-chip " + (p.ueberfaellig ? "rot" : "grau")}>{tageText(p.alterTage)}</span>
+                              <td data-l={tt("seit")}><span className={"kf-chip " + (p.ueberfaellig ? "rot" : "grau")}>{seitTageText(p.alterTage)}</span>
                                 {p.seit ? <div className="fns">{berlinDatum(p.seit)}</div> : null}</td>
                               {rueck && <>
                                 <td className="r" data-l={tt("ok")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
