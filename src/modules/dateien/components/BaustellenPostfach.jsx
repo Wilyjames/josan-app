@@ -227,7 +227,7 @@ function FotoThumb({ fileId, name, note, onOpen, onFehler }) {
   const [mini, setMini] = useState(false);
   const knopf = useRef(null);
   // REV 14 : la lecture part à l'entrée en vue (corbeille repliée, bas du dossier : rien n'est lu) ; REV 3 gardé (jamais de promesse sans `catch`)
-  useEffect(() => fotoBeiSichtLaden(knopf.current, fileId, dateiFuerAnsicht, setDatei), [fileId]);   // 18.11 lenteur : la vignette lit par la mémoire (perf:datei_ansicht_merken, AUS = getFile) ; « öffnen » relit le magasin
+  useEffect(() => fotoBeiSichtLaden(knopf.current, fileId, dateiFuerAnsicht, setDatei), [fileId]);   // 18.11 lenteur : la vignette lit par la mémoire (perf:datei_ansicht_merken, AUS = lecture du magasin telle quelle) ; « öffnen » relit le magasin
   const oeffnen = async () => {
     const r = await fotoOeffnen(datei, fileId, getFile, typeof navigator === "undefined" ? true : navigator.onLine);
     if (!r.datei) return onFehler && onFehler(r.fehler);
