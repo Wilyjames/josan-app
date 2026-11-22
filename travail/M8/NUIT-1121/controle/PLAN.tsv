@@ -343,4 +343,4 @@ n°723 LNW pause déclarée (OUI CODER M3 1pcn ; R9 + décision paie d'allumage 
 G10 Fixgehalt journal KV, latent (OUI CODER M3 52jw ; train 13:00Z ; verlauf:kv reste aus)	m8/nuit-g10-eventlog-kv-maske-1122
 H3 fahrgemeinschaft : garde « pas d'écriture sans lecture » + ligne Verlauf du refus sans filet (hors paie ; mode équipe non exposé, CAS)	m8/nuit-h3-fg-ecrasement-1122
 HOTFIX B Plan senden / übertragen (M3.smart, OUI M3 en attente sur la nouvelle tête ; après A)	m3/hf-plan-senden-uebertragen-1122
-LOT 606 Unterkunft-Problem sans maison (M3.smart, clé AUS)	m3/nuit-606-unterkunft-melden-1122
+# LOT 606 Unterkunft-Problem sans maison (M3.smart, clé AUS) : branche pas encore poussée, à inscrire à son RENDU
