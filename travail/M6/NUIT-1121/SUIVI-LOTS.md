@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 09:48 (Berlin). 996 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 09:50 (Berlin). 996 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -15,10 +15,10 @@ Mis à jour : 22/11 09:48 (Berlin). 996 lots. Page : https://claude.ai/artifact/
 | Retiré ou suspendu : réintégré | 9 |
 | À poser seul | 10 |
 | Train des bancs | 2 |
-| Condition avant geste | 24 |
+| Condition avant geste | 23 |
 | Constat à mesurer | 13 |
 | Votre décision | 2 |
-| Fermé · info | 101 |
+| Fermé · info | 102 |
 
 ## En prod (393)
 
@@ -931,7 +931,7 @@ Mis à jour : 22/11 09:48 (Berlin). 996 lots. Page : https://claude.ai/artifact/
 | 309 | [lot] R4 (ancien n°33) : banc de la prod rétabli tel quel, porte déjà G1 sous lohn:nachweis_eigene_zeilen_1114, 6/6 → ABSORBÉ (banc seul) | m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac | train des bancs |
 | 972 | [DÉFAUT VIVANT EN PROD] ancien n°32 (G20) : l'Ergänzung d'un MA ne s'inscrit pas (côté MA) ; le banc de la prod le marque lui-même it.fails « OUVERT » (E2 M8 : 74/78) | fix/luecken-dokumente @92ba0aa9e5 | (lot bus n972) M8 6eh2 + M3 ruri 08:48Z : PAS de la paie (audit/qualité seulement), PAS un défaut vivant — le banc it.fails rejoue un geste périmé (écrire sur la fiche d'autrui, interdit depuis le choix A du 12.11) ; le vrai chemin (fiche neuve rangée en Ergänzung sous nk:zweite_meldung, an en prod) est couvert 27/27. Correctif = BANC SEUL, hors paie (m8/nuit-g20-banc-reel-1122) → CTRL ; pas de pose d'app |
 
-## Condition avant geste (24)
+## Condition avant geste (23)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -958,7 +958,6 @@ Mis à jour : 22/11 09:48 (Berlin). 996 lots. Page : https://claude.ai/artifact/
 | 992 | [clé à juger pour allumage, M3 a0kn 08:45Z] kraftstoff:rueckzahlung_nur_genehmigt — code en prod, comportement non (n°719) | (prod read_from) | À JUGER : G3, cmp-paie, OUI M3 si paie ; carte CTRL |
 | 993 | [clé à juger pour allumage, M3 a0kn 08:45Z] porte C15 e18_01 — code en prod, comportement non (n°717) | (prod read_from) | À JUGER : nom exact de la clé à lire dans RESULTAT-11.tsv ; G3, cmp-paie, OUI M3 si paie |
 | 994 | [clé à juger pour allumage, M3 a0kn 08:45Z] 4 clés material:* — code en prod, comportement non (n°749) | (prod read_from) | À JUGER : noms à lire dans RESULTAT-11.tsv ; G3, cmp-paie ; carte CTRL |
-| 996 | [DÉCISION MAJORITÉ M3 + M8, ruri/6eh2 08:48Z] porte planung:vertrag_kontingent_sperre_1119 (an en prod) : risque (5) « après un refus, l'écran reste modifié, la semaine entière renvoyée est refusée, tout disparaît au rechargement » | (prod read_from) | COMPTAGE M6 EN COURS (prod, lecture seule, nombres seuls) : refus de la porte sur 24 h et, parmi eux, ceux suivis d'un renvoi de semaine refusé. ≥ 1 cas (5) → perte EN COURS : sperre ÉTEINTE SEULE tout de suite (un geste read_from, carte avant/après, cmp-paie), retour = la rallumer, propriétaire prévenu, aucun droit retiré. 0 → la porte reste ; échéance 10:00Z si la branche A n'est pas en prod |
 
 ## Constat à mesurer (13)
 
@@ -985,7 +984,7 @@ Mis à jour : 22/11 09:48 (Berlin). 996 lots. Page : https://claude.ai/artifact/
 | 527 | [décision] rappels AU (clé abwesenheit:waechter_nicht_beim_lesen_1121) : sous AN, les rappels 3/7/14 jours partent seulement quand un profil qui écrit (Verwaltung, Lohn) ouvre Abwesenheiten | — | Pour le PROPRIÉTAIRE : phrase à son bilan « les rappels AU partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten » ; M6 compte à +24 h les rappels manquants (M3 w3bd, CTRL qn2x) |
 | 528 | [décision] toast (a) de renommage : le message après un renommage ne prévient personne | — | Pour le PROPRIÉTAIRE : à trancher (garder tel quel, ou prévenir Dispo/Lohn) |
 
-## Fermé · info (101)
+## Fermé · info (102)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -1090,3 +1089,4 @@ Mis à jour : 22/11 09:48 (Berlin). 996 lots. Page : https://claude.ai/artifact/
 | 983 | [constat E2 M8 wor8 08:19Z] m5/t41-fakten-uk-1114 (5c26ef7e87) P36 N1 cloche « Urlaubsanspruch » : rouge sur 3208, ajoutée par n°450 (v8j 1b24, urlaubKuerzungRepository.js) | — | (lot bus n983) CLOS M3 (pmlv 08:26Z) : P36 N1 m5/t41-fakten-uk-1114 DÉJÀ RECALÉ par n°450 (b5-glocke-ma sur 1b24 : AUS 7/7, AN 6/6, aucun montant). 3 inexécutables : m4/t42-c11-c12-b10-1114 et m4/t42-nav37-korrektur-1115 EN PROD (git) ; m5/t41-ba04-1114 ABSORBÉ (ancre K7 présente) |
 | 988 | [ORDRE PROPRIÉTAIRE à M8, relayé uzhn 08:40Z] « Corrige tt » | m8/nuit-k11-ziel-teil-1122, m8/nuit-werksreset-uk-probleme-1122, m8/nuit-ln-dossier-phase-await-1122, m8/nuit-rueckweg-toast-reihenfolge-1122, m8/nuit-nach-versand-plan-1122 | (lot bus corrige-tout) APPLIQUÉ : un lot par défaut, banc rouge → vert, base 1b24, M8 ne pose rien. EN CODE : k11 (n°987), werksReset (n°982), LN-Dossier (sim5/korrektur-o5), toasts Rueckweg (sim5/provenance-1a1), n°559 nach_versand (n°985) ; n°972 G20 (description puis paie oui/non) ; 11 bancs navigateur avant 12:00Z ; grundId neutre de n°81 (n°980) : OUI CODER M3 demandé ; ensuite n°20, 256, 600, 443, 526, 17, 70, 390 |
 | 989 | [ORDRE PROPRIÉTAIRE à M3, relayé lskb 08:40Z] « 229 sont à refaire ou périmés ; il reste 1 cas à part. Ça doit être refait le plus vite. » | liste M8 à 08:50Z (3 parts) | APPLIQUÉ (accord M6) : plus de J2/J3 — AUJOURD'HUI, en parallèle, derrière les poses prioritaires (hotfix Kontingent, au_fehlt, k11, n°81, n°452). Mesure E2 des 229 finie avant 12:00Z : part 1 (paie, récente) M8 ; part 2 M3 ; part 3 M8 ou M3.smart. Un rouge = LOT NEUF codé tout de suite (clé AUS, banc rouge → vert), CTRL revoit, OUI M3 si paie/temps. M6 pose par TRAINS GROUPÉS toutes les 2 h dès 11:00Z, cmp-paie avant/après à chaque train. w477 (n°600) : MAINTENANT. LISTE M8 4w7r 08:45Z (LISTE-229-NON-MESURES-3PARTS.tsv) : 88 déjà rendus (lots 00, 01, 02, ar-lot-01) ; 44 en cours chez M8 (ar-lot-00, ar-lot-02) ; 126 non mesurés = part 1 M8 25 paie, part 2 M3 50 hors paie récents, part 3 M8 (ou M3.smart) 51 hors paie anciens ; 49 lots à ligne antérieure dans FILE à lister par M6 pour la part 3 |
+| 996 | [DÉCISION MAJORITÉ M3 + M8, ruri/6eh2 08:48Z] porte planung:vertrag_kontingent_sperre_1119 (an en prod) : risque (5) « après un refus, l'écran reste modifié, la semaine entière renvoyée est refusée, tout disparaît au rechargement » | (prod read_from) | (lot bus n996) COMPTAGE M6 FAIT 08:49Z (prod, lecture seule) : la clé planung:vertrag_kontingent_sperre_1119 est ABSENTE de read_from (= blocage ÉTEINT ; seules planung:vertrag_kontingent_1119 et _durchgehend_1120 sont an) ; la porte n'a aucune trace serveur (jugée à l'écran seulement, migration 20261119142000 ②) → 0 refus possible côté serveur ; plan:week écrites en 24 h : 1 (dernière 21.11 20:42Z) ; suppressions schicht/plan dans event_log : 0 en 24 h, 0 en 7 j. → AUCUNE PERTE EN COURS mesurable, RIEN À ÉTEINDRE ; le cas (5) ne peut se produire qu'avec la sperre allumée (ou un réglage local d'écran). Échéance 10:00Z sans objet tant que la sperre reste éteinte |
