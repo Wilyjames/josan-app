@@ -42,15 +42,16 @@ Monde sans homonyme : AUS = AN = base (empreintes md5 relevées sur la base, ⑤
 `lib/lohn.js` et `App.jsx` : non touchés.
 
 ## Porte kategorienAusDaten (22.11, branche `m3/w9-lohn-gruppe-maid-reste-1122`) — MÊME clé, AUS = base à l'octet
-- `kategorienAusDaten` (`nachweis.js`) : sous AN et SEULEMENT pour un nom porté par plusieurs fiches (`fichenMitNamen`), les Anträge et les Einsätze lus (Urlaub, Krank, « le travail l'emporte », férié, week-end planifié) sont ceux de CETTE fiche : maId = la fiche ; sans maId → à aucune, signalé par `kategorienOffeneAntraege`, jamais deviné. Schulungen (`mitarbeiterId`) et Büro (`maId`) : inchangés.
+- `kategorienAusDaten` (`nachweis.js`) : sous AN et SEULEMENT pour un nom porté par plusieurs fiches (`fichenMitNamen`), les Anträge et les Einsätze lus (Urlaub, Krank, « le travail l'emporte », férié, week-end planifié) sont ceux de CETTE fiche : maId = la fiche ; sans maId → à aucune, signalé par `kategorienOffeneAntraege`, jamais deviné. Code dans `src/modules/lohn/lohnGruppeKategorien.js` ; dans `nachweis.js`, deux lignes REMPLACÉES (import, `const out = []`), aucune insérée (banc sim5 ⑩, 1374 lignes). Schulungen (`mitarbeiterId`) et Büro (`maId`) : inchangés.
 - Couvre par ricochet les appelants qui passent `sd` : `kategorienJeMaBauer` (Lohn-Monat), `bueroKategorienJeMa` et `bueroStundenkonto` (Büro : Anträge), `azkAuszahlungMonat`, NachweisTab, LohnBereich (Verlauf). Sans `sd` (ou une vue `sd` à une seule fiche, ex. `firmenkosten`), le code d'aujourd'hui.
+- Büro : `bueroKategorienJeMa` (carte déjà par maId) — le retrait Fixgehalt des jours « Unbezahlt » lisait le NOM ; il lit `antragDerFiche` (ligne remplacée dans `buero.js`). `lnAbgleichVergleich` côté Büro : déjà par maId (`buero|maId`), rien à changer ; ses Anträge passent par `bueroKategorienJeMa`. Banc `lohn-gruppe-maid-buero.test.js` (2 rouges sur la base).
 - Banc : `src/__tests__/m3-w9-1122/lohn-gruppe-maid-kategorien.test.js` (4 rouges sur la base 90a80e3678, verts ensuite) ; empreintes md5 AUS et monde sans homonyme : base = branche.
 
 ## Réserve (reste à faire, AUS comme AN)
 - « Lohn (automatisch) » (`LohnBereich.jsx`) : Freigabe, Sperre, exports par Mitarbeiter (`lohnFreigabeId(sd, name)`, `maIdVon(A.name)`, `sperrGruende(A.name)`), clé React et dépliage (`key={A.name}`, `open[A.name]`), `konstatJeName` : encore par NOM. Deux homonymes y partagent la Freigabe du premier.
 - `kategorienAusDaten` : FAIT (M3.w9, voir plus haut).
 - `kategorienOffeneAntraege` existe (les Anträge sans maId au nom partagé) mais n'est encore affichée par aucun écran : le signalement à l'écran (LohnBereich, NachweisTab) reste à poser.
-- `lnAbgleichVergleich` côté Büro et `bueroKategorienJeMa` : non regardés (Büro, hors carte du Lohn-Monat).
+- `lnAbgleichVergleich` côté Büro et `bueroKategorienJeMa` : FAIT (M3.w9).
 
 ## Basculer
 ```sql

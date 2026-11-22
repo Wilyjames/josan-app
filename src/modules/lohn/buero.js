@@ -24,7 +24,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026 — reprendre une validation d'heures de bureau, c'est retirer à un
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
-import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { algoOktAn } from "../../lib/lohnSchalter1114.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
+import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { algoOktAn } from "../../lib/lohnSchalter1114.js"; import { kategorienAusDaten } from "./nachweis.js"; import { antragDerFiche } from "./lohnGruppeKategorien.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
 import { BUERO_AUSGLEICH_LOHNART, BUERO_AUSGLEICH_BEZEICHNUNG } from "../../lib/lohnarten.js"; import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze, bueroKeineStundenText, bueroBeginnGleichEnde, bueroUeberlappungGrenze } from "./bueroPlausi.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "../../lib/lohnEntscheide1111.js"; import { bueroAussendienstDazu, bueroAussendienstDatev } from "./bueroAussendienst.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag · 09.11.2026 LN-OPTIMIERUNG ⑦b : VMA Außendienst Büro
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
@@ -1236,7 +1236,7 @@ export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], 
       stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd, ist, befund })
       .filter((x) => x && x.kuerzel !== "Büro" && bueroImArbeitsverhaeltnis(ma, x.datum));   // 06.11.2026 · AUDIT L-M1 (décision A, point 7) : hors Eintritt…Austritt, aucun jour d'absence (le férié du 25.12 après une sortie au 15.12 se payait 160 €)
     if (fix && !lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) continue;   // D1 : AUS = le Fixgehalt ne lit pas ses absences, comme avant
-    if (fix) for (const a of antraege || []) if (a && abwesenheitInKraft(a) && urlaubUnbezahlt(a) && gleicherName(a.name, ma.name))
+    if (fix) for (const a of antraege || []) if (a && abwesenheitInKraft(a) && urlaubUnbezahlt(a) && antragDerFiche(a, ma, sd))   // lohn:gruppe_maid_1122 : AUS = gleicherName ; AN et nom partagé = le maId
       for (const d of _tageVonBis(a.von, a.bis || a.von)) if (d.slice(0, 7) === monat && bueroImArbeitsverhaeltnis(ma, d)) kats.push({ kuerzel: UNBEZAHLT_KUERZEL, datum: d, stunden: 0 });
     if (fix) kats.fix = true;   // la liste d'un Fixgehalt ne sert qu'au retrait ; jamais payée comme un Stundenlohn
     if (kats.length) map.set(ma.id, kats);
