@@ -215,7 +215,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel,
-  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
+  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -2055,7 +2055,7 @@ const kv = {
     //  comportement : la saisie fait foi — c'est le seul sens possible quand
     //  on ne sait pas ce que l'appelant avait sous les yeux.
     // ------------------------------------------------------------
-    const basis = konto.basis || null; const opId = luAn(LU_SCHALTER.OP_ID_EINMAL) ? urlaubOpWahl(maId, zielJahr, basis, konto) : null; if (urlaubOpSchonGetan(bisher, opId)) return { ...bisher, schonGetan: true };   // P1 P43 (AN) · d3-19 : la même opération rejouée EN RETARD (A, B, puis A) ne s'applique pas deux fois
+    const basis = konto.basis || null; const opId = luAn(LU_SCHALTER.OP_ID_EINMAL) ? urlaubOpWahl(maId, zielJahr, basis, konto) : null; if (urlaubOpSchonGetan(bisher, opId)) return { ...bisher, schonGetan: true }; const opGd = opId ? luAn(LU_SCHALTER.OP_GEDAECHTNIS) : false; if (opGd && urlaubOpVeraltet(bisher, opId, basis)) throw new Error("Urlaubskonto veraltet, bitte neu laden");   // P1 P43 (AN) · d3-19 : la même opération rejouée EN RETARD (A, B, puis A) ne s'applique pas deux fois · M3.w7 (AN) · 1008b : plus ancien que la mémoire (20) → refus, jamais ré-appliqué en aveugle
     const zahlOderNull = (v) => (v == null || v === "" ? null : +v);
     const feld = (name, frisch) => {
       const saisie = zahlOderNull(konto[name]);
@@ -2114,7 +2114,7 @@ const kv = {
         : feld("genommen", (ueb.gewechselt ? ueb.konto : bisher).genommen),   // P1 P37 (AN) · 18-H4 : après un passage, la différence saisie − basis s'applique au compte de l'année QUI S'OUVRE
       uebertrag: feld("uebertrag", (ueb.gewechselt ? ueb.konto : bisher).uebertrag), ...(ueb.gewechselt ? { uebertragJahr: ueb.konto.uebertragJahr ?? null } : uebertragJahrFeld(bisher, ueb, feld("uebertrag", bisher.uebertrag))),   // AD-2 : la marque d'année du report suit la bascule, et tombe sur une saisie neuve
       jahr: zielJahr, ...(hinweisNeu ? { uebertragHinweise: hinweisNeu } : {}),
-      ...herkunftFelder(wer), ...urlaubOpMerken(bisher, opId), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
+      ...herkunftFelder(wer), ...(opGd ? urlaubOpMerkenNr(bisher, opId) : urlaubOpMerken(bisher, opId)), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
     await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,

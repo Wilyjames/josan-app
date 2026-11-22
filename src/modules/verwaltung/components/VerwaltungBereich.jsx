@@ -1884,7 +1884,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
       // l'OUVERTURE. On envoie désormais aussi la base — le repository écrit la
       // DIFFÉRENCE, si bien qu'un champ auquel personne n'a touché n'écrase
       // rien (voir `urlaubSpeichern`).
-      basis: { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", uebertragHinweisAm: uebertragHinweisAm(k) || "" } });   // P1 P37 · QCM U2 : l'avertissement du compte pour son année
+      basis: { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", uebertragHinweisAm: uebertragHinweisAm(k) || "", ...(luAn(LU_SCHALTER.OP_GEDAECHTNIS) ? { opsNr: +k.urlaubOpsNr || 0 } : {}) } });   // P1 P37 · QCM U2 : l'avertissement du compte pour son année
     setEdit(m.id);
   };
   // 02.09.2026, agents (R04) — n°227 : le compte ne bouge jamais sans un humain.
