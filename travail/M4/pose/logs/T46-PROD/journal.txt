@@ -101,3 +101,6 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - 22:37Z cmp CTRL PROD v8f4 : IDENTIQUE (index.html apex+www, 139 assets, datenschutz, impressum à l'octet) ; migrations prod CONFORMES. Prod = 816b6d8e4c + 1049 b12aa5a2cd25.
 - +5 v8f4 22:40:09Z → 22:40:28Z : err 1 h = 5 lignes (info Hook ran successfully), 0 × 42501 ; carte 1049 b12aa5a2cd25 INCHANGÉE ; rpclog 0 erreur après 22:34Z ; index-CU_arTs6.js servi ; zb 18611 ; schicht-weg 0 ; T-01 0 ; VERT. CLOSE côté M6 ; attend M3 (b)+(c), M8 controle-prod.
 - 22:45Z M3 : v8f4 FERMÉE côté paie (b) 586 f 5191 ✓, (c) +5 vert ; M8 controle-prod 22:40Z : n°256 absent. POSE v8f4 CLOSE.
+
+## POSE v8g 71d1beb295 (verdict CTRL k74l 00:08Z ; préavis M3 9hso 00:08Z ; 0 migration)
+- C1 00:24:41.542Z → 00:25:25.304Z STAGING code deploy:staging 71d1beb295 (wt-skript propre, dist vidé avant) : version fe3a0168 ; index-B1BYRaKI.js 4f44ed626647 servi = dist = réf CTRL ; css 273581aa9808 ; porte prod jusqu'à 00:55:25Z. STOP pour cmp CTRL.
