@@ -1733,6 +1733,16 @@
    "fiche": "docs/schalter/planung-vertrag-kontingent-monat-1122.md",
    "migration": "20261122090000_hf_vertrag_kontingent_basis.sql",
    "bemerkung": "22.11 (M3.smart, hotfix Planung nach Vertrag, ORDRE DU PROPRIÉTAIRE : « livre ça avec la clé allumée » — à passer à « an » par M6 À LA POSE ; null ici = l'état avant la pose) : contrat au mois jugé au mois, réglage « Gezählt wird nach », lot jugé avant l'écriture. La greffe de vertrag_kontingent_regelung_setzen n'accepte la clé planung:vertrag_kontingent_basis_1122 que sous cette clé « an ». AUS (absente) = le jugement d'hier."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege:ohne_maid_name_eindeutig_1122",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/antraege-ohne-maid-name-eindeutig-1122.md",
+   "migration": "20261122140000_hf_antraege_ohne_maid_name_eindeutig.sql",
+   "bemerkung": "22.11 (M3.smart, hotfix Anträge) : repli ÉTROIT de lecture — sous antraege_eigen_strikt, une demande SANS maId redevient « la mienne » par le nom, seulement si ce nom ne désigne qu'UNE fiche (supprimées comprises). AUS (absente) = la lecture d'avant, mot pour mot. null ici = l'état avant la pose."
   }
  ]
 }
