@@ -4688,3 +4688,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - T7 : verte.
   - T8 : p029, la charge.
   - Restent : C (T5 rendue, T6 attendue) et la T4 rejouée, avec le nom du fichier sans résultat.
+- 03:52Z · **T4 v8i : CLOSE.** Le fichier sans résultat était m2-s-realtime/app-state-stempel-pglite.test.js (worker mort pendant ce fichier). Je l'ai joué seul sur 3208 dans wt-h5, propre : 2 passages, 17/17 verts à chaque fois. git diff 563b..3208 est vide sur m2-s-realtime/ et supabase. Les 1149 fichiers ont donc tous un résultat, et aucun rouge réel. Le rejeu de la T4 entière par B reste utile pour le registre (l'accident du worker se répète-t-il ?) mais ne bloque pas. **Pour le verdict de pose v8i, il ne reste que la T6.**
