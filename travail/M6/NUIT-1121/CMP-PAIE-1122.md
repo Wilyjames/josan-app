@@ -53,3 +53,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - T4q staging 22:32Z 8f8b→0e477da046 : IDENTIQUE (M6)
 - T4q prod 22:56Z @0e477da046 : cmp prod 1b24 HEAD IDENTIQUE ; 8f8b→0e47 IDENTIQUE ; +5 vert (M6)
 - T5 staging 23:36Z 0e47→2ac223e38f : IDENTIQUE (14 lignes, md5 acb703a5…) (M6)
+- T5 prod 23:45Z @2ac223e38f : cmp prod 1b24 HEAD IDENTIQUE ; 0e47→2ac2 IDENTIQUE ; carte 1119 INCHANGÉE ; +5 vert (M6)
