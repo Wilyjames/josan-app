@@ -4897,3 +4897,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - M8 tubs : 3 branches poussées, à relire QUAND M8 les rend avec leur rapport : k11 @65e0aea494, sakra-grund-neutral @95a36c2f6d (empilée sur n°81), werksreset @269082f67f. L'ACL de n°81 en prod est postgres + service_role, sans anon ni authenticated : CONFORME.
   - **Règle** : j'acquitte message par message, par id, après l'avoir lu ; plus jamais de boucle sur la liste.
 - 09:19Z · Référence n°981 construite : builds/n981-11013dc8a7 (139 assets). Prête pour le cmp staging.
+- 09:19Z · **Cartes cibles écrites** :
+  - n°981 : travail/M4/controle/carte-cible-n981.json = 1054 (1053 + planung:vertrag_kontingent_monat_1122 = an).
+  - **au_fehlt n°461** : travail/M4/controle/carte-cible-aufehlt.json = 1055 (carte n°981 + abwesenheit:waechter_nicht_beim_lesen_1121 = an).
+- 09:19Z · **au_fehlt (clé 1) : GO CTRL, sous conditions, APRÈS la CLOSE de n°981.** Mes points ont été faits par M6 :
+  - pg_proc waechter = 0 en staging et en prod ; err24 = 0 ;
+  - volet silence au staging (r9-buero) : 0 avis AU, les 55 autres avis identiques, 0 erreur de page ;
+  - cmp-paie avec la clé AN IDENTIQUE ; OUI M3 d'avance.
+  **Limite acceptée et déclarée** : le volet prouve l'absence de bruit, pas la baisse (ce compte n'envoie déjà rien sous AUS). **La preuve de la baisse est donc le relevé à +24 h** des rappels AU en prod (nombre seul), qui reste OBLIGATOIRE. Un rappel AU attendu qui disparaît = retour (clé retirée).
+  Geste : UN update read_from, carte relue = carte cible 1055 clé par clé, cmp-paie après identique, erreurs 1 h = 0.
