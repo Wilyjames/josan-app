@@ -28,7 +28,7 @@ import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
 import { kannNicht, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
-import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js";
+import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
@@ -160,7 +160,7 @@ export function Plan({ k }) {
   const verlassenKopf = eins.filter((e) => zaehltImKopf(e, week) && verlasseneZeile(week, e)); const geplantN = eins.filter((e) => zaehltImKopf(e, week)).length - verlassenKopf.length; const kopfMin = verlassenKopf.length ? total - verlassenKopf.reduce((s, e) => s + (e.net || 0), 0) : total;   // wie Stunden : storniert oder vergangen-unbestätigt zählt nicht (P008-1) ; HF 20.11 : la ligne « verlassen » (AN seulement) ne compte ni en Schichten ni en heures
 
   const bstVon = (e) => (verlasseneZeile(week, e) ? { st: "entzogen", sperre: "entzogen", zeile: entzugZeile(schichtOrt({ week, bi: e.block, d: e.tag }), tt) } : { ...best.statusVon(e),   // HF 20.11 : la ligne « verlassen » (retiré sans renvoi, weltFuerMa) — sous AN, état retiré, aucune réponse
-    sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : null });
+    sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : nachVersandNurLesen(week, e) ? "nach_versand" : null });   // 22.11 · M8 (n°559, repris de m3/t40-p25-cma-1114) : à "an", la case en lecture seule (weltFuerMa → nurLesenIds : Schicht ajoutée après l'envoi, jour passé) garde « Ablehnen »/« Noch unsicher » (le juge serveur ne refuse que « bestaetigt »), « Bestätigen » désactivé avec NACH_VERSAND_TEXT (refus 42501) ; ne compte pas dans « warten » ; AUS : nachVersandNurLesen rend false, rien ne change
   const abwesend = (e) => !!(abs && isAbsent(abs, name, dayDate(week.monday, e.tag)));
   const sm = (e) => schichtModell(e, { week, eins: all, name, sd: data.stammdaten, wi, hinweise, wochen: data.weeks });
   const ics = () => {
@@ -379,7 +379,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
   const storno = kl === "x" && !e.wirk.zaehlt;
   const marke = bst.st === "bestaetigt" ? uhrzeitMarke(bst, e) : null;
   const tp = treffpunktTeile(e.tp).text;
-  const antwortBar = !abw && !vorbei && geplanteSchicht(e) && !bst.sperre && ["offen", "geaendert", "pendeln"].includes(bst.st);
+  const antwortBar = !abw && !vorbei && geplanteSchicht(e) && (!bst.sperre || bst.sperre === "nach_versand") && ["offen", "geaendert", "pendeln"].includes(bst.st); const okSperre = bst.sperre === "nach_versand" && !gesperrt ? tt(NACH_VERSAND_TEXT) : gesperrt;   // 22.11 (n°559) : seul « Bestätigen » est refusé après l'envoi
   const lnRec = lnRecMitInhalt(lnState[lnKey(week.tag, e.block, d)]);
   // Heute erst nach Schichtende (plan.png : 10:00, Schicht 07:00–16:00 → keine LN-Zeile) ; ohne Endzeit wie bisher.
   const bisMin = /^(\d{1,2}):(\d{2})$/.exec(String(e.bis || "")), vonMin = /^(\d{1,2}):(\d{2})$/.exec(String(e.von || ""));
@@ -466,7 +466,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
           <div className="mx-sc-a">
             <button className="mx-sa no" disabled={!!gesperrt} title={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
             <button className="mx-sa q" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "pendeln")}><Emo z="⏳" /> {tt("Noch unsicher")}</button>
-            <button className="mx-sa ok" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{OK}{tt("Bestätigen")}</button>
+            <button className="mx-sa ok" disabled={!!okSperre} title={okSperre} onClick={() => antworte(e, "bestaetigt")}>{OK}{tt("Bestätigen")}</button>
           </div>
         </>
       )}
@@ -553,7 +553,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const anw = anwesen[e.id];
   const team = binSakra ? all.filter((x) => x.block === e.block && x.tag === d && !istIchZelle(x, name, me && me.id)) : [];
   const istRec = ist[e.id];
-  const antwortBar = !abw && !vorbei && geplant && !bst.sperre && ["offen", "geaendert", "pendeln"].includes(bst.st);
+  const antwortBar = !abw && !vorbei && geplant && (!bst.sperre || bst.sperre === "nach_versand") && ["offen", "geaendert", "pendeln"].includes(bst.st); const okSperre = bst.sperre === "nach_versand" && !gesperrt ? tt(NACH_VERSAND_TEXT) : gesperrt;   // 22.11 (n°559) : seul « Bestätigen » est refusé après l'envoi
   const tageS = dd ? `${tt(WT[dd.getDay()])}, ${p2(dd.getDate())}. ${tt(MON[dd.getMonth()])} ${dd.getFullYear()}` : "";
   const fz = m.fahrzeug || {};
   return (
@@ -758,7 +758,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
         <div className="mx-sh-f">
           <button className="mx-btn line" disabled={!!gesperrt} title={gesperrt} onClick={() => ablehnen({ e, antworte })}>✕ {tt("Ablehnen")}</button>
           <button className="mx-btn line" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "pendeln")}><Emo z="⏳" /> {tt("Noch unsicher")}</button>
-          <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={() => antworte(e, "bestaetigt")}>{OK}{bst.st === "geaendert" ? tt("Neu bestätigen") : tt("Bestätigen")}</button>
+          <button className="mx-btn pri" disabled={!!okSperre} title={okSperre} onClick={() => antworte(e, "bestaetigt")}>{OK}{bst.st === "geaendert" ? tt("Neu bestätigen") : tt("Bestätigen")}</button>
         </div>
       )}
     </>
