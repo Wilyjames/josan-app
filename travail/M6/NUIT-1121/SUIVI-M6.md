@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 05:27 (Berlin). 459 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 05:28 (Berlin). 459 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -265,7 +265,7 @@ Mis à jour : 22/11 05:27 (Berlin). 459 sujets. Page : https://claude.ai/artifac
 | 453 | [constat] OUBLI n°449-5 : hf-lenteur-2-7-b, lots de vitesse 2 à 7 (5 clés perf AUS) ; CONFORME retiré (rf9b) | m6/hf-lenteur-2-7-b-1119 | (lot bus n453) EXCEPTION M3 « inerte » (rn1l) ; aucun allumage sans recalage |
 | 457 | [lot] complément sakra_maid : maHeute/logic.js:87 binSakra = gleicherName et App.jsx:19917 istSakra(data,name) jugent au nom — sous AN, l'homonyme B voit encore « du bist Sakra », Präsenz, Profil · Sakra (preuve (d) M8 9ig6) ; à passer par sakraBinIch + maId sous ma:sakra_maid_1121 (AUS identique) | à coder par M8 | (lot bus n457) EN COURS M8 m8/nuit-sakra-heute-1122 ; OUI M3 s7km + M6 ; décision M6 04:21Z : v8j part sans lui (450+454), n°457 → v8k sauf rendu avant le lancement des suites ; allumage = décision du propriétaire |
 | 458 | [info] branche du n°450 | m6/pile-v8j-1122 @e965b1bc21 | voir n°450 |
-| 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) CONFIRMÉ CTRL 79jl (92 lues, 65 absentes) ; 11 AUS VOULUS écrits (sakra ×3, josan ×8, decide_par M3 p0gg) ; 7 paie/temps PLANIFIÉES M3 (ordre : waechter_nicht_beim_lesen → ist_abweichung ×2 → loeschen/checkin glocke → anwesen_folgt_person (R9 + cmp) → ist_bestreiten (R9 ; zeit:nachmeldung_reklamation = an dans 1050)) ce matin ≤ 07:00Z ; 47 hors paie : tri agent M6 en cours, puis lots staging l.1390 + jugement CTRL, en commençant par les plans écrits jamais faits ; règle CTRL nouvelle : pas de CLOSE sans tri des clés neuves absentes |
+| 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) CONFIRMÉ CTRL 79jl (92 lues, 65 absentes) ; 11 AUS VOULUS écrits (decide_par M3 p0gg) ; 7 paie/temps PLANIFIÉES M3 (ordre p0gg, ≤ 07:00Z, après v8j + son +5) ; clé 1 waechter_nicht_beim_lesen : R9 admin/Verwaltung REFUSÉ (règle R9) → voie CTRL : (d) locale M8 (coque Dispo, rôles simulés, appels comptés, fremd 0) + R9 staging compte r9 NON admin avec abort glocke_senden/zurueckziehen (0 écriture) + points 18.11 ; attend OUI M3 sur la substitution ; 47 hors paie : tri agent M6 en cours |
 
 ## Rendu · prochain train (10)
 
