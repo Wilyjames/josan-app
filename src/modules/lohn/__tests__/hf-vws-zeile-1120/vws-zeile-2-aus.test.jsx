@@ -3,7 +3,7 @@
 //  markup à l'octet (gesperrt ou non, Mitarbeiter choisi ou non). Le markup de référence est celui de la prod, figé ici.
 //  Témoin des cartes : absente, "", "aus", "ein", true, "AN" → AUS ; seule "an" allume. Monde fictif.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createHash } from "node:crypto";
@@ -17,8 +17,14 @@ const html = (p = {}) => renderToStaticMarkup(createElement(VertragsWochenstunde
   .replace(/value="\d{4}-\d{2}-\d{2}"/g, 'value="HEUTE"');
 const md5 = (s) => createHash("md5").update(s).digest("hex");
 // Empreintes md5 du markup de la PROD 726322de76, mesurées avant le correctif (même rendu, date du jour neutralisée).
+// 22.11.2026 · M8 (M6 5mih) — BOMBE DE DATE : la neutralisation ci-dessus ne couvre que value="AAAA-MM-JJ" ; DatumFeld
+// peint AUSSI la date du jour en clair (toLocaleDateString), donc les empreintes ne valaient que le 21.11 (rouges dès
+// minuit UTC le 22.11, sur toutes les têtes). L'horloge du banc est FIGÉE au jour de la mesure : les empreintes de la
+// prod restent à l'octet, quel que soit le jour où le banc tourne. Composant inchangé, assertions inchangées.
+const JOUR_DE_MESURE = new Date("2026-11-21T12:00:00Z");
 
-beforeEach(() => _readFromFuerBank(null));
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JOUR_DE_MESURE); _readFromFuerBank(null); });
+afterEach(() => { vi.useRealTimers(); });
 
 describe("NUIT 21.11 · n°114 — clé éteinte : l'écran Vertragliche Wochenstunden d'aujourd'hui, à l'octet", () => {
   it("la clé : son nom ; lue « an » seulement (témoin des cartes)", () => {
