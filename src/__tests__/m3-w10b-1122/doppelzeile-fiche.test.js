@@ -41,7 +41,7 @@ describe("AN — deux homonymes dans le même Kasten, le même jour", () => {
     const liste = [zelle(0, NAME, "h1"), zelle(1, NAME, null), zelle(2, NAME, "h2")];
     expect([...doppelzeilenVon(liste)]).toEqual([]);
     const sansId = [zelle(0, NAME, null), zelle(1, NAME, "h1")];
-    expect([...doppelzeilenVon(sansId)]).toEqual([]);
+    expect([...doppelzeilenVon(sansId, null, sd)]).toEqual([]);   // sans `sd`, une seule fiche visible dans le Kasten : indécidable ici (voir le test suivant)
     expect(doppelzeilenUngeklaert(liste)).toEqual([`${TAG}_0_0_1`]);
   });
   it("nom partagé connu par les Stammdaten (sd) : la cellule sans maId est signalée même seule avec une fiche", () => {
