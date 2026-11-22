@@ -2,7 +2,7 @@
 STATUT|ÉTAPE|QUI|CONDITION / PREUVE|LIGNES
 FAIT|Stratégie validée par vous (08:5x) : je suis débloqué et je suis ce plan pas à pas.|Vous|votre OK|973
 FAIT|J1 08:35 : une décision pour chacun des 432 lots de l'audit. Paie signée par M3.|M6, M3, CTRL|une décision par ligne|Audit
-EN COURS|J1 : v8j POSÉE en prod 07:52Z (08:52 Berlin), version 0751b8d4 ; cmp prod CTRL + +5 en cours. Puis sakra ×3, au_fehlt, n°81, n°452 (ordre CTRL/M3) (n°450, 454, 457). CTRL a déjà comparé le staging : identique 140/140. Staging refait si la porte a expiré.|M6, CTRL|retour = 3208db2310|450 454 457
+FAIT|J1 : v8j EN PROD 07:52Z (08:52 Berlin), version 0751b8d4 ; cmp prod CTRL 140/140, +5 VERT, (b)+(c) M3, controle-prod M8 VERT. Puis sakra ×3, au_fehlt, n°81, n°452 (ordre CTRL/M3) (n°450, 454, 457). CTRL a déjà comparé le staging : identique 140/140. Staging refait si la porte a expiré.|M6, CTRL|retour = 3208db2310|450 454 457
 FAIT|J1 : sakra ×3 EN PROD 08:11Z (09:11 Berlin), +5 VERT, cmp-paie après IDENTIQUE — recomptage 08:01Z : 0 case Sakra orpheline, 12 vieilles cases sans fiche (KW41-44, abgerechnet), 0 en cours ou à venir ; cmp-paie avec les 3 clés IDENTIQUE (08:04Z). Attend controle-prod M8 de v8j|M6, M8, M3|controle-prod M8 vert|503,507,509
 EN COURS|HOTFIX J1 MAINTENANT : Kontingent mois de M3.smart @bcd2d6afe7 (RENDU + OUI M3 reçus ; clé allumée à la pose, ordre du propriétaire) : md5 prod de la fonction, revue CTRL, staging + inverse, cmp-paie, prod, +5|M6|RENDU + CTRL + M3|981
 À FAIRE|J1 +30 min : contrôle à +5 min de v8j. M3 relit la paie, M8 contrôle la prod.|M6, M3, M8|carte 1050|450
