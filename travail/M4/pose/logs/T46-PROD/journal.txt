@@ -106,3 +106,4 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - C1 00:24:41.542Z → 00:25:25.304Z STAGING code deploy:staging 71d1beb295 (wt-skript propre, dist vidé avant) : version fe3a0168 ; index-B1BYRaKI.js 4f44ed626647 servi = dist = réf CTRL ; css 273581aa9808 ; porte prod jusqu'à 00:55:25Z. STOP pour cmp CTRL.
 - 00:27Z cmp CTRL staging IDENTIQUE (index.html, 139 assets, datenschutz, impressum) ; GO PROD.
 - P1 00:27:37.981Z → 00:28:07.759Z PROD code npm run deploy 71d1beb295 : version 901e393e ; josan-cockpit.de et www servent index-B1BYRaKI.js 4f44ed626647 (= réf CTRL). Aucune clé, 0 migration. +5 en cours.
+- 00:31Z cmp CTRL PROD v8g IDENTIQUE (index.html apex+www, 139 assets, datenschutz, impressum ; ProjektierungBereich 1 Mo : transfert interrompu au 1er passage, identique sur 9 retéléchargements). Prod = 71d1beb295 + 1049.
