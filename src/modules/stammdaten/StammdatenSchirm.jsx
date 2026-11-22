@@ -26,8 +26,7 @@ import { PSA, PSA_BASE, SAFE, SAFE_BASE } from "../../lib/psa.js";
 import React from "react";
 import RechteMatrix from "../rechte/RechteMatrix.jsx";
 import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js";
-import StammFaulBlock from "./StammFaulBlock.jsx";
-import StammMaZeile from "./StammMaZeile.jsx"; import { stammMaZeileSofort } from "./stammMaZeilenSchalter.js";   // 18.11 LENTEUR : perf:stamm_ma_zeilen (AUS) — les lignes Mitarbeiter loin de l'écran attendent
+import StammFaulBlock from "./StammFaulBlock.jsx"; import StammMaZeile from "./StammMaZeile.jsx"; import { stammMaZeileSofort } from "./stammMaZeilenSchalter.js";   // 18.11 LENTEUR : perf:stamm_ma_zeilen (AUS) — les lignes Mitarbeiter loin de l'écran attendent
 import StammKopf from "./StammKopf.jsx";
 import { StundensatzAbweichungen } from "../lohn/components/StundensatzMatrix.jsx";
 import { URLAUB_NICHT_ERFASST, urlaubAnspruchAusFiche, urlaubSaisieFestAn } from "../verwaltung/urlaubSaisieFest.js";
