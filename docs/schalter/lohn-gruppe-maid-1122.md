@@ -48,8 +48,18 @@ Monde sans homonyme : AUS = AN = base (empreintes md5 relevées sur la base, ⑤
 - LohnBereich (`LohnBereich.jsx`, lignes REMPLACÉES, aucune insérée) : `maIdVon(name, A)` → `lohnZeileFreigabeId` (lohnGruppeMaId.js) : AUS ou sans ligne = `lohnFreigabeId` d'aujourd'hui ; AN = la fiche de la ligne, « ?nom » pour la ligne sans fiche. Portent la ligne : `sperrGruende`, `freigeben`, `freigabeZurueck`, `istFreiFuerExport` (CSV, DATEV, Gesamt, PDF via `freigabeAuswahl`), `frei` / `dokSperre` / `gesperrt` de la ligne ; `key` et `open` → `lohnZeileAnzeigeKey` (AUS = `A.name`). Banc `lohn-gruppe-maid-lohnbereich.test.js` (5 rouges sur la base).
 - Banc : `src/__tests__/m3-w9-1122/lohn-gruppe-maid-kategorien.test.js` (4 rouges sur la base 90a80e3678, verts ensuite) ; empreintes md5 AUS et monde sans homonyme : base = branche.
 
+## LohnBereich, reste b (22.11, branche `m3/w11-lohnbereich-reste-b-1122`) — MÊME clé, AUS = base à l'octet
+Code dans `src/modules/lohn/lohnGruppeZeile.js` ; dans `LohnBereich.jsx`, lignes REMPLACÉES, aucune insérée.
+- Ancres de ligne (`data-id`, trois) : `lohnZeileFreigabeId(sd, A.name, A)` — deux homonymes, deux ancres (celles de leur Freigabe).
+- Date de sortie : `lohnZeileAustritt(sd, A)` — fiche vivante = pas partie ; fiche du registre = SA date ; ligne sans fiche = `null`.
+- Pré-sperre : `lohnZeileVorab(sd, A, …)` — `freigabeVorabSperre` d'aujourd'hui ; ligne sans fiche : mois clos d'abord, sinon « Kein Stammdatensatz — Lohn nicht freigebbar ».
+- Verlauf : le sélecteur propose une entrée par fiche (`lohnVerlaufOptionen` : AUS la valeur est le nom, AN « #id » pour un homonyme) ; `istFreiMonat` lit `lohnVerlaufFreigabeId` (la fiche choisie).
+- Banc : `src/__tests__/m3-w11-1122/lohn-gruppe-maid-lohnbereich-b.test.js` (rouge sur la base a5b6a24331). Empreinte md5 AUS : base = branche.
+- Reste : le reste du Verlauf (`maVerlauf`, `kategorien`, `monatsZeile`, `maMonatDetail`, Abzüge) lit toujours le NOM — sous AN, le second homonyme choisi voit les heures par nom ; `lohnMaId` l.683 (`r.maId ||` d'abord).
+
 ## Réserve (reste à faire, AUS comme AN)
 - LohnBereich, FAIT (M3.w10, `lohnBereichFiche.js`, lignes REMPLACÉES) : `konstatJeName` → `konstatJeZeile` / `konstatDerZeile` (compteur par clé de ligne du résolveur ; AUS = `konstatOffenJeName`) ; Prüfliste DATEV → `datevPrueflingeZeilen` (AN : `{ maId, name }` de la fiche, ligne « ?nom » laissée à datevOhnePnr) ; `SammelFreigabeKnopf` / `SammelRuecknahmeKnopf` → `maIdVon(A.name, A)`. Banc `src/__tests__/m3-w10-1122/` (rouge sur a5b6a24331). Encore par NOM : `data-id={lohnMaId(sd, A.name)}` (ancres) ; `freigabeVorabSperre({ name })` ; `austrittsDatum(sd, A.name)` ; le Verlauf du Mitarbeiter (`istFreiMonat`, l.1599). Le signalement à l'écran de `kategorienOffeneAntraege`.
+- LohnBereich, encore par NOM : `konstatJeName` (compteur d'affichage, `konstatOffenJeName`) ; `datevPnrPruefliste(auswahl.rows.map(A => A.name))` à l'export DATEV (le pendant de `lohnKartePrueflinge`) ; `SammelFreigabeKnopf` / `SammelRuecknahmeKnopf` (id de Freigabe en interne, non regardés) ; (ancres, `freigabeVorabSperre`, `austrittsDatum`, `istFreiMonat` : FAIT, M3.w11). Le signalement à l'écran de `kategorienOffeneAntraege`.
 - `kategorienAusDaten` : FAIT (M3.w9, voir plus haut).
 - `kategorienOffeneAntraege` existe (les Anträge sans maId au nom partagé) mais n'est encore affichée par aucun écran : le signalement à l'écran (LohnBereich, NachweisTab) reste à poser.
 - `lnAbgleichVergleich` côté Büro et `bueroKategorienJeMa` : FAIT (M3.w9).

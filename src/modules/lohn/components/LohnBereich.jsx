@@ -29,7 +29,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum
 // hérité : elle vient des Einsätze, pas des Stammdaten. Elle ne disait pas
 // qu'elle était orpheline — ni le mot, ni le jour. `austrittsDatum` est la
 // seule source qui puisse encore le dire, la fiche ayant disparu.
-import { austrittsDatum } from "../../../lib/stammdaten.js";
+import { lohnZeileAustritt, lohnZeileVorab, lohnVerlaufOptionen, lohnVerlaufFreigabeId } from "../lohnGruppeZeile.js";   // M3.w11 · lohn:gruppe_maid_1122 (ligne remplacée)
 import { blockDays } from "../../../lib/woche.js";
 import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm, AUSFALL_OHNE_ZUSCHLAEGE_AB } from "../../../lib/lohn.js";
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
@@ -87,7 +87,7 @@ import KlaerungTab from "./KlaerungTab.jsx";
 // n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from "../klaerung.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : la porte et sa lecture pure.
-import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js"; import { freigabeVorabSperre, ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
+import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js"; import { ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn } from "../rechte.js"; import { abschlussRechnerFuer } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
@@ -1225,12 +1225,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                   {gezeigteZeilen.map((A) => (
                     <FragmentRow key={lohnZeileAnzeigeKey(sd, A)} A={A} offen={!!open[lohnZeileAnzeigeKey(sd, A)]} kats={katsJeMa.get(lohnZeileSchluessel(sd, A))}
                       sd={sd} konstatOffen={konstatDerZeile(konstatJeName, sd, A)} onKonstat={onZiel ? () => onZiel({ view: "durchfuehrung" }) : null}
-                      austritt={austrittsDatum(sd, A.name)}
+                      austritt={lohnZeileAustritt(sd, A)}
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name, A), A)}
                       dokSperre={sperrGruende(A.name, A)}
                       darfFreigeben={darfFreigeben}
                       onFreigeben={() => freigeben(A.name, A.auszahlung, A)} wartet={!!freigabeWartet[A.name]}
-                      onFreigabeZurueck={() => freigabeZurueck(A.name, A)} vorab={freigabeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen"), faelle: klaerQ.data || [], name: A.name, ohneSatz: A.ohneSatz })} vorabZurueck={ruecknahmeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen") })}
+                      onFreigabeZurueck={() => freigabeZurueck(A.name, A)} vorab={lohnZeileVorab(sd, A, { monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen"), faelle: klaerQ.data || [], ohneSatz: A.ohneSatz })} vorabZurueck={ruecknahmeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen") })}
                       onToggle={() => setOpen({ ...open, [lohnZeileAnzeigeKey(sd, A)]: !open[lohnZeileAnzeigeKey(sd, A)] })} />
                   ))}
                   {/* ============================================================
@@ -1315,7 +1315,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
   dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false, vorab = "", vorabZurueck = "" }) {
   return (
     <>
-      <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle} {...klickZeile(onToggle)}>
+      <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnZeileFreigabeId(sd, A.name, A)} style={{ cursor: "pointer" }} onClick={onToggle} {...klickZeile(onToggle)}>
         <td className="b">{A.name}{konstatZaehlerText(konstatOffen) && <button type="button" className="wchip amber linkbtn" data-testid="lohn-monat-konstat-offen" style={{ marginLeft: 6 }} title={tt("Zur Durchführung")} onClick={(e) => { e.stopPropagation(); if (onKonstat) onKonstat(); }}>{konstatZaehlerText(konstatOffen)}</button>}
           {/* 04.09.2026, S34 — le marqueur est DISCRET, pas une alarme : la
               ligne se lit, s'exporte et se paie une dernière fois. Ce qu'il
@@ -1391,7 +1391,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
             const gesperrt = !!(dokSperre && dokSperre.length > 0) || !!vorab;   // M1.ba-03b : mois clos, Klärung, ohne Satz — la phrase de la porte, avant le clic
             return (
               <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben"
-                onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}
+                onClick={onFreigeben} data-id={lohnZeileFreigabeId(sd, A.name, A)}
                 disabled={gesperrt || wartet} aria-disabled={gesperrt || wartet || undefined}
                 title={dokSperre && dokSperre.length > 0 ? lohnDokumentSperrText(A.name, dokSperre) : (vorab || "")}>
                 {freigabeKnopfText(wartet, tt)}</button>);
@@ -1402,7 +1402,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               pas. Le second nom va en `data-testid`, que `code-anker.mjs` relève
               aussi comme ancre du code. */}
           {darfFreigeben && frei &&
-            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" data-testid="chefin-lohn-freigabe-zurueck" data-id={lohnMaId(sd, A.name)} onClick={onFreigabeZurueck} disabled={!!vorabZurueck} title={vorabZurueck || undefined}>
+            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" data-testid="chefin-lohn-freigabe-zurueck" data-id={lohnZeileFreigabeId(sd, A.name, A)} onClick={onFreigabeZurueck} disabled={!!vorabZurueck} title={vorabZurueck || undefined}>
               ↩ {tt("Freigabe zurücknehmen")}</button>}
           {" "}{offen ? "▴" : "▾"}
         </td>
@@ -1467,11 +1467,11 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   // Bloc 11 : la recherche globale filtre le sélecteur du Verlauf. Le nom
   // EFFECTIF est dérivé au rendu (pas de setState dans un effet) : si la
   // recherche exclut le nom choisi, le premier de la liste filtrée prend.
-  const namen = sd.mitarbeiter.map((m) => m.name).filter((n) => sucheTrifft(suche, n));
+  const verlaufOptionen = lohnVerlaufOptionen(sd, sd.mitarbeiter.filter((m) => m && sucheTrifft(suche, m.name))); const namen = verlaufOptionen.map((o) => o.wert);   // M3.w11 : AUS, la valeur EST le nom ; AN, « #id » pour un homonyme
   const namenKey = namen.join("|");
   const [gewaehlt, setName] = useState(namen[0] || "");
-  const name = useMemo(() => (namen.includes(gewaehlt) ? gewaehlt : (namen[0] || "")),
-    [namenKey, gewaehlt]); // eslint-disable-line react-hooks/exhaustive-deps
+  const verlaufWahl = useMemo(() => verlaufOptionen.find((o) => o.wert === (namen.includes(gewaehlt) ? gewaehlt : (namen[0] || ""))) || null,
+    [namenKey, gewaehlt]); const name = useMemo(() => (verlaufWahl ? verlaufWahl.name : ""), [verlaufWahl]); const verlaufWert = verlaufWahl ? verlaufWahl.wert : ""; // eslint-disable-line react-hooks/exhaustive-deps
   const [periode, setPeriode] = useState("monat");
   const [anker, setAnker] = useState(() => new Date());
 
@@ -1596,7 +1596,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   // ============================================================
   const freigabenQ = useQuery({ queryKey: LOHN_FREIGABE_QK,
     queryFn: () => lohnRepository.freigaben() });
-  const istFreiMonat = (monat) => istFreigegeben(freigabenQ.data || {}, monat, lohnMaId(sd, name));
+  const istFreiMonat = (monat) => istFreigegeben(freigabenQ.data || {}, monat, lohnVerlaufFreigabeId(sd, verlaufWahl));
 
   const csv = () => {
     // « Deux mois du même homme sortent sous un seul nom de fichier »
@@ -1782,8 +1782,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
               390 px elle ecrasait le titre. `.sec-act kf-lt-akt` la replie
               proprement, avec des cibles de 44 px. */}
           <div className="sec-act kf-lt-akt">
-            <JosanWahl className="inp w-text" value={name} onChange={(e) => setName(e.target.value)}>
-              {namen.map((n) => <option key={n} value={n}>{n}</option>)}
+            <JosanWahl className="inp w-text" value={verlaufWert} onChange={(e) => setName(e.target.value)}>
+              {verlaufOptionen.map((o) => <option key={o.wert} value={o.wert}>{o.name}</option>)}
             </JosanWahl>
             <button className="btn" onClick={pdf} title={tt("Bloc 29: das Lohn-PDF auf DER Vorlage — eine Seite je Monat")}>{tt("PDF (Vorlage)")}</button>
             <button className="btn-ghost" onClick={pdfUebersicht} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("Übersicht")}</button>
