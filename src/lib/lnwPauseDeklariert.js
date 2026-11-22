@@ -21,10 +21,19 @@
 //     obligatoire « Pause prüfen » dans la liste « Noch zu ergänzen » de la Vorbereitung.
 //  La paie n'est pas touchée : elle garde sa Pausenregel (lib/lohn.js#pauseMinFor) et
 //  ne lit pas lib/lnw.js.
+//  BORNE (décision M3 dsqm, 22.11) : seule une ligne À PARTIR du 01.12.2026
+//  (LNW_PAUSE_DEKLARIERT_AB) prend la pause déclarée ; avant (novembre clos et plus
+//  tôt), la règle, même sous AN. La même borne vaut pour la paie
+//  (lib/lohnPauseDeklariert.js, clé zeit:lohn_pause_deklariert_1122).
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
+import { lnTag } from "./lnAbgleich.js";
 
 export const LNW_PAUSE_DEKLARIERT_SCHALTER = "zeit:lnw_pause_deklariert_1122";
+/** Premier jour où la pause déclarée entre au LNW (M3 dsqm) : novembre est clos. */
+export const LNW_PAUSE_DEKLARIERT_AB = "2026-12-01";
+/** Vrai si la ligne du jour `datum` (ISO, Date…) est à partir de la borne ; sans date lisible : faux (la règle). */
+export function lnwPauseAbGilt(datum) { const t = lnTag(datum); return !!t && t >= LNW_PAUSE_DEKLARIERT_AB; }
 
 /** L'interrupteur, lu sans jamais jeter (hors session : AUS). */
 export function lnwPauseDeklariertAn() {
@@ -55,12 +64,13 @@ const istOk = (r) => !!r && txt(r.st != null ? r.st : r.abgleich) === "ok";
 /**
  *  La pause de la ligne sous AN. `istRec` : l'Ist que la ligne a retenu (null si la
  *  ligne garde le plan) ; `brutto` : minutes von–bis ; `regelMin` : la pause de la
- *  règle du Nachweis. Rend `null` sans règle (pas d'heures), sinon
+ *  règle du Nachweis ; `datum` : le jour de la ligne (avant LNW_PAUSE_DEKLARIERT_AB,
+ *  ou illisible : la règle). Rend `null` sans règle (pas d'heures), sinon
  *  `{ pauseMin, quelle, regel, erklaert, abweichung, hinweis }`.
  */
-export function lnwPauseEntscheid({ istRec = null, brutto = null, regelMin = null } = {}) {
+export function lnwPauseEntscheid({ istRec = null, brutto = null, regelMin = null, datum = null } = {}) {
   if (regelMin == null) return null;
-  const roh = istOk(istRec) ? istRec.pause : null;
+  const roh = istOk(istRec) && lnwPauseAbGilt(datum) ? istRec.pause : null;
   const erklaert = roh != null && txt(roh) !== "" && Number.isInteger(+roh) && +roh >= 0
     && Number.isFinite(+brutto) && +roh < +brutto ? +roh : null;
   if (erklaert == null) return { pauseMin: regelMin, quelle: "regel", regel: regelMin, erklaert: null, abweichung: false, hinweis: false };

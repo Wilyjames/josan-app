@@ -411,7 +411,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   const pauseRegelMin = von && bis ? pauseMinuten(von, bis) : null;
   // 22.11.2026 · n°723 (ZF-m3 part LNW, sous read_from["zeit:lnw_pause_deklariert_1122"], AUS = la règle seule, à l'octet) :
   // AN, la pause DÉCLARÉE de l'Ist libéré « ok », jamais sous le minimum légal (lib/lnwPauseDeklariert.js).
-  const pd = lnwPauseDeklariertAn() ? lnwPauseEntscheid({ istRec: istTranche ? istRec : null, brutto: pauseRegelMin == null ? null : bruttoMinuten(von, bis), regelMin: pauseRegelMin }) : null;
+  const pd = lnwPauseDeklariertAn() ? lnwPauseEntscheid({ istRec: istTranche ? istRec : null, brutto: pauseRegelMin == null ? null : bruttoMinuten(von, bis), regelMin: pauseRegelMin, datum }) : null;   // M3 dsqm : à partir du 01.12.2026 seulement
   const pauseMin = pd ? pd.pauseMin : pauseRegelMin;
   const pause = pauseMin == null ? null : String(pauseMin);
   // LN-ZUSCHLAG : netto = brutto von–bis minus LN-Pause (pas la pause de la paie).

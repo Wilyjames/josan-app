@@ -23,15 +23,15 @@ const REPO = resolve(__dirname, "../../..");
 const KUNDE = { name: "Prüfkunde (erfunden)", lnwMitIstzeiten: true };
 const LEUTE = ["Erfunden Ahorn", "Erfunden Birke", "Erfunden Eiche", "Erfunden Linde"];
 
-// ---- ① le mois LNW inventé : 4 personnes × 10 jours (02.–13.11.2026, du lundi au vendredi) ----
+// ---- ① le mois LNW inventé : 4 personnes × 10 jours ouvrés (01.–14.12.2026 ; novembre : 02.–13.11, clos → rien ne bouge) ----
 //  Ahorn : nuit 21:00–09:45, Ist ok, pause déclarée 45 (règle 60)                 → change (10)
 //  Birke : jour 07:00–15:00, Ist ok, pause déclarée 30 (= règle 30)               → ne change pas
 //  Eiche : jour 07:00–15:00, Ist ok, pause déclarée 15 (≠ règle, plancher → 30)   → ne change pas (plancher = règle)
 //  Linde : nuit 21:00–09:45 ; jours pairs Ist « offen » pause 45, impairs Ist ok sans pause → ne change pas
-//  + deux lignes isolées : Linde le 16.11 Ist ok pause 75 (change), Birke le 16.11 Ist ok pause « x » (illisible).
-function lnwMonat() {
+//  + deux lignes isolées : Linde le 16 Ist ok pause 75 (change), Birke le 16 Ist ok pause « x » (illisible).
+function lnwMonat(m = "12") {   // M3 dsqm : la pause déclarée entre à partir du 01.12.2026 → le mois inventé est décembre ; "11" = novembre (clos), rien ne bouge
   const einsaetze = [], ist = {};
-  const tage = []; for (let d = 2; d <= 13; d++) { const iso = `2026-11-${String(d).padStart(2, "0")}`; const wd = new Date(iso + "T12:00:00Z").getUTCDay(); if (wd >= 1 && wd <= 5) tage.push(iso); }
+  const tage = []; for (let d = m === "12" ? 1 : 2; d <= (m === "12" ? 14 : 13); d++) { const iso = `2026-${m}-${String(d).padStart(2, "0")}`; const wd = new Date(iso + "T12:00:00Z").getUTCDay(); if (wd >= 1 && wd <= 5) tage.push(iso); }
   tage.forEach((datum, i) => {
     const add = (name, von, bis, rec) => { const id = `lnw-${name.split(" ")[1]}-${datum}`; einsaetze.push({ id, datum, name, von, bis, funktion: "100 SI", status: "" }); if (rec) ist[id] = { von, bis, ...rec }; };
     add(LEUTE[0], "21:00", "09:45", { st: "ok", pause: 45 });
@@ -39,11 +39,11 @@ function lnwMonat() {
     add(LEUTE[2], "07:00", "15:00", { st: "ok", pause: 15 });
     add(LEUTE[3], "21:00", "09:45", i % 2 === 0 ? { st: "offen", pause: 45 } : { st: "ok" });
   });
-  einsaetze.push({ id: "lnw-Linde-x", datum: "2026-11-16", name: LEUTE[3], von: "21:00", bis: "09:45", funktion: "100 SI", status: "" });
+  einsaetze.push({ id: "lnw-Linde-x", datum: `2026-${m}-16`, name: LEUTE[3], von: "21:00", bis: "09:45", funktion: "100 SI", status: "" });
   ist["lnw-Linde-x"] = { von: "21:00", bis: "09:45", st: "ok", pause: 75 };
-  einsaetze.push({ id: "lnw-Birke-x", datum: "2026-11-16", name: LEUTE[1], von: "07:00", bis: "15:00", funktion: "100 SI", status: "" });
+  einsaetze.push({ id: "lnw-Birke-x", datum: `2026-${m}-16`, name: LEUTE[1], von: "07:00", bis: "15:00", funktion: "100 SI", status: "" });
   ist["lnw-Birke-x"] = { von: "07:00", bis: "15:00", st: "ok", pause: "x" };
-  return { einsaetze, kunde: KUNDE, ist, heute: "2026-11-22" };
+  return { einsaetze, kunde: KUNDE, ist, heute: `2026-${m}-22` };
 }
 
 // ---- ② le monde de paie inventé (le même gabarit que le banc de l'outil, m8-nuit-1121) + des Ist « ok » à pause déclarée ----
@@ -91,6 +91,12 @@ describe("n°723 · ① LNW AN/AUS sur un mois inventé : seules les lignes à p
     expect(r.md5Aus).not.toBe(r.md5An);
     TEXTE.push(bericht(r));
   });
+  it("M3 dsqm : le même mois en NOVEMBRE (clos, avant le 01.12.2026) → rien ne bouge sous AN (0 déclarée retenue, 0 ligne changée, md5 AN = AUS)", async () => {
+    const n = await cmpLnwPause({ ...lnwMonat("11"), wurzel: REPO });
+    expect(n).toMatchObject({ lignes: 42, erklaert: 0, ungleich: 0, geaendert: 0, ausserhalb: 0, signale: 0, verdict: "OUI" });
+    expect(n.md5An).toBe(n.md5Aus);
+    TEXTE.push(bericht(n));
+  });
   it("la ligne de commande dit la même chose (code 0) ; une entrée illisible sort 3, sans message", () => {
     const f = join(tmp, "eingabe.json"); writeFileSync(f, JSON.stringify(lnwMonat()));
     const p = spawnSync(process.execPath, [join(REPO, "scripts/daten/cmp-lnw-pause.mjs"), f], { encoding: "utf8", env: { ...process.env, TZ: "Europe/Berlin" } });
@@ -105,7 +111,7 @@ describe("n°723 · ① LNW AN/AUS sur un mois inventé : seules les lignes à p
   });
   it("le témoin de l'outil : une AUTRE clé qui change le LNW du seul côté AN (lohn:lnw_bis_2400, une Schicht 16:00–24:00) → NON", async () => {
     const m = lnwMonat();
-    m.einsaetze.push({ id: "lnw-Ahorn-24", datum: "2026-11-17", name: LEUTE[0], von: "16:00", bis: "24:00", funktion: "100 SI", status: "" });
+    m.einsaetze.push({ id: "lnw-Ahorn-24", datum: "2026-12-17", name: LEUTE[0], von: "16:00", bis: "24:00", funktion: "100 SI", status: "" });
     const gleich = await cmpLnwPause({ ...m, wurzel: REPO, karte: { "lohn:lnw_bis_2400": "an" } });
     expect(gleich).toMatchObject({ lignes: 43, geaendert: 11, ausserhalb: 0, verdict: "OUI" });   // la même clé des deux côtés : rien hors du lot
     const fremd = await cmpLnwPause({ ...m, wurzel: REPO, nurAn: { "lohn:lnw_bis_2400": "an" } });

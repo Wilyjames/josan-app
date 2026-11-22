@@ -39,6 +39,9 @@ const FAELLE = [
   [E("n9", "", ""), undefined],
   [E("n10", "22:00", "06:30"), { von: "22:00", bis: "06:30", abgleich: "ok", pause: 20 }],
 ];
+// M3 dsqm : la pause déclarée n'entre qu'à partir du 01.12.2026 (LNW_PAUSE_DEKLARIERT_AB) ; les cas AN se jouent en décembre
+const DEZ = "2026-12-08";
+const dez = ([e, ...rest]) => [{ ...e, datum: DEZ }, ...rest];
 const abdruck = () => createHash("md5").update(JSON.stringify(FAELLE.map(([e, r, k]) => zeile(e, r, k)))).digest("hex");
 const MD5_1B24 = "2530597c14fe5febe107972f8c5e9c6d";
 
@@ -59,7 +62,7 @@ describe("n°723 · AUS = la ligne d'aujourd'hui, octet pour octet", () => {
 describe("n°723 · AN = la pause déclarée de l'Ist « ok », jamais sous le minimum légal, et l'écart se dit", () => {
   it("Ist ok, pause déclarée 45 sur 21:00–09:45 : le LNW porte 45 (règle 60), pauseQuelle « erklaert », écart vrai", () => {
     karte("an");
-    const z = zeile(...FAELLE[0]).zeile;
+    const z = zeile(...dez(FAELLE[0])).zeile;
     expect(z.pause).toBe("45");
     expect(z.pauseQuelle).toBe("erklaert");
     expect(z.pauseRegel).toBe("60");
@@ -67,24 +70,24 @@ describe("n°723 · AN = la pause déclarée de l'Ist « ok », jamais sous le m
   });
   it("… le signal : une entrée NON obligatoire « Pause prüfen » (nom, date, les deux nombres) ; rien ne se bloque", () => {
     karte("an");
-    const r = zeile(...FAELLE[0]);
+    const r = zeile(...dez(FAELLE[0]));
     const s = r.offen.filter((o) => o.feld === "pause_n1");
     expect(s).toHaveLength(1);
     expect(s[0].pflicht).toBe(false);
-    expect(s[0].label).toBe("Pause prüfen — Erfunden n1, 10.11.2026: im Nachweis 45 Min., Pausenregel 60 Min.");
+    expect(s[0].label).toBe("Pause prüfen — Erfunden n1, 08.12.2026: im Nachweis 45 Min., Pausenregel 60 Min.");
     expect(s[0].grund).toMatch(/erklärte Pause, die von der Pausenregel abweicht/);
-    karte(undefined); const aus = zeile(...FAELLE[0]);
+    karte(undefined); const aus = zeile(...dez(FAELLE[0]));
     expect(r.blockiert).toBe(aus.blockiert);
   });
   it("… les heures du LNW suivent la pause déclarée (net = brut − 45, et non − 60)", () => {
-    karte(undefined); const aus = zeile(...FAELLE[0]).zeile.stunden.svs;
-    karte("an"); const an = zeile(...FAELLE[0]).zeile.stunden.svs;
+    karte(undefined); const aus = zeile(...dez(FAELLE[0])).zeile.stunden.svs;
+    karte("an"); const an = zeile(...dez(FAELLE[0])).zeile.stunden.svs;
     expect(aus).toBe((765 - 60) / 60);
     expect(an).toBe((765 - 45) / 60);
   });
   it("plancher légal : 15 min déclarées sur 8 h brut → 30 (pauseQuelle « mindest ») ; égal à la règle, mais signalé", () => {
     karte("an");
-    const r = zeile(...FAELLE[1]);
+    const r = zeile(...dez(FAELLE[1]));
     expect(r.zeile.pause).toBe("30");
     expect(r.zeile.pauseQuelle).toBe("mindest");
     expect(r.zeile.pauseAbweichung).toBe(false);
@@ -94,19 +97,19 @@ describe("n°723 · AN = la pause déclarée de l'Ist « ok », jamais sous le m
   });
   it("plancher légal : 20 min déclarées sur 8 h 30 de nuit → 30 ; sur 12 h 45 → 45 (jamais en dessous)", () => {
     karte("an");
-    expect(zeile(...FAELLE[9]).zeile.pause).toBe("30");
-    const z = zeile(E("n11", "21:00", "09:45"), { von: "21:00", bis: "09:45", st: "ok", pause: 20 }).zeile;
+    expect(zeile(...dez(FAELLE[9])).zeile.pause).toBe("30");
+    const z = zeile(E("n11", "21:00", "09:45", { datum: DEZ }), { von: "21:00", bis: "09:45", st: "ok", pause: 20 }).zeile;
     expect(z.pause).toBe("45"); expect(z.pauseQuelle).toBe("mindest"); expect(z.pauseAbweichung).toBe(true);
   });
   it("une pause déclarée plus longue que la règle passe aussi (75 sur 12 h 45), signalée", () => {
     karte("an");
-    const r = zeile(E("n12", "21:00", "09:45"), { von: "21:00", bis: "09:45", st: "ok", pause: 75 });
+    const r = zeile(E("n12", "21:00", "09:45", { datum: DEZ }), { von: "21:00", bis: "09:45", st: "ok", pause: 75 });
     expect(r.zeile.pause).toBe("75"); expect(r.zeile.pauseQuelle).toBe("erklaert");
     expect(r.offen.some((o) => o.feld === "pause_n12")).toBe(true);
   });
   it("une pause déclarée égale à la règle : même pause, pauseQuelle « erklaert », aucun signal", () => {
     karte("an");
-    const r = zeile(E("n13", "21:00", "09:45"), { von: "21:00", bis: "09:45", st: "ok", pause: 60 });
+    const r = zeile(E("n13", "21:00", "09:45", { datum: DEZ }), { von: "21:00", bis: "09:45", st: "ok", pause: 60 });
     expect(r.zeile.pause).toBe("60"); expect(r.zeile.pauseQuelle).toBe("erklaert"); expect(r.zeile.pauseAbweichung).toBe(false);
     expect(r.offen.some((o) => o.feld.startsWith("pause_"))).toBe(false);
   });
@@ -118,7 +121,7 @@ describe("n°723 · AN = la pause déclarée de l'Ist « ok », jamais sous le m
 });
 
 describe("n°723 · témoins (verts avant comme après) : ce qui ne change pas sous AN", () => {
-  const gleich = (fall) => { karte(undefined); const aus = JSON.stringify(zeile(...fall)); karte("an"); const an = JSON.stringify(zeile(...fall)); return [an, aus]; };
+  const gleich = (fall0) => { const fall = dez(fall0); karte(undefined); const aus = JSON.stringify(zeile(...fall)); karte("an"); const an = JSON.stringify(zeile(...fall)); return [an, aus]; };
   it("Ist NON « ok » (offen) portant une pause 45 : ligne entière identique à AUS (la règle, 60)", () => {
     const [an, aus] = gleich(FAELLE[3]); expect(an).toBe(aus); expect(JSON.parse(an).zeile.pause).toBe("60");
   });
@@ -129,5 +132,26 @@ describe("n°723 · témoins (verts avant comme après) : ce qui ne change pas s
   it("Kunde qui ne relie pas son LN aux Ist-Zeiten (plan seul) : identique", () => { const [an, aus] = gleich(FAELLE[6]); expect(an).toBe(aus); });
   it("Helfer (hors du papier) et Schicht sans heures : identiques", () => {
     for (const f of [FAELLE[7], FAELLE[8]]) { const [an, aus] = gleich(f); expect(an).toBe(aus); }
+  });
+});
+
+describe("M3 dsqm · la borne du 01.12.2026 : novembre (clos) AN = AUS ; décembre AN = la pause déclarée", () => {
+  it("novembre : sous AN, l'empreinte des dix cas (datés du 10.11.2026) reste celle de 1b24a72e31", () => { karte("an"); expect(abdruck()).toBe(MD5_1B24); });
+  it("novembre : Ist ok 45 / 15 / 20 / 75 → la règle, sans pauseQuelle ni signal ; décembre : 45 / 30 / 45 / 75", () => {
+    karte("an");
+    const faelle = [["21:00", "09:45", 45, "45"], ["07:00", "15:00", 15, "30"], ["21:00", "09:45", 20, "45"], ["21:00", "09:45", 75, "75"]];
+    for (const [von, bis, p, dezErw] of faelle) {
+      const e = E(`b${p}`, von, bis), rec = { von, bis, st: "ok", pause: p };
+      const nov = zeile(e, rec);
+      karte(undefined); const aus = zeile(e, rec); karte("an");
+      expect(JSON.stringify(nov), `novembre ${von}–${bis} pause ${p}`).toBe(JSON.stringify(aus));
+      expect(zeile({ ...e, datum: DEZ }, rec).zeile.pause, `décembre ${von}–${bis} pause ${p}`).toBe(dezErw);
+    }
+  });
+  it("la borne exacte : 30.11.2026 → la règle ; 01.12.2026 → la pause déclarée", () => {
+    karte("an");
+    const rec = { von: "21:00", bis: "09:45", st: "ok", pause: 45 };
+    expect(zeile(E("g1", "21:00", "09:45", { datum: "2026-11-30" }), rec).zeile.pause).toBe("60");
+    expect(zeile(E("g2", "21:00", "09:45", { datum: "2026-12-01" }), rec).zeile.pause).toBe("45");
   });
 });

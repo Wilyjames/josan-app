@@ -11,6 +11,7 @@ Lecture : `lnwPauseDeklariertAn()` (`src/lib/lnwPauseDeklariert.js`), par le lec
   - la ligne porte `pauseQuelle` (`erklaert` | `mindest`), `pauseRegel` et `pauseAbweichung` ;
   - un écart avec la règle (ou une déclaration relevée au minimum légal) se SIGNALE : une entrée **non obligatoire** « Pause prüfen — Name, Datum: im Nachweis X Min., Pausenregel Y Min. » dans « Noch zu ergänzen » de la Vorbereitung. Rien ne se bloque.
   - Ist non « ok », Ist sans pause déclarée, pause illisible, Kunde « Aus dem Wochenplan », Helfer : ligne identique à AUS.
+  - **Borne (M3 dsqm, 22.11)** : seule une ligne à partir du **01.12.2026** (`LNW_PAUSE_DEKLARIERT_AB`) prend la pause déclarée ; une ligne d'avant (novembre, clos, et plus tôt) garde la règle, même sous AN. La paie a la même borne (`zeit:lohn_pause_deklariert_1122`, `src/lib/lohnPauseDeklariert.js`). Allumage : les deux clés ensemble, ou aucune.
 
 **La paie n'est pas touchée** : elle garde sa Pausenregel (`lib/lohn.js#pauseMinFor`) et aucun module de la paie n'importe `lib/lnw.js`. Le cmp-paie AN/AUS de cette clé doit dire IDENTIQUE. Les pièces LNW déjà déposées ne sont pas réécrites ; une Vorbereitung déjà déposée peut se dire « veraltet » si sa ligne change (Nachführung habituelle).
 

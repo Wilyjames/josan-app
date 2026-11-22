@@ -44,7 +44,8 @@ export async function cmpLnwPause({ einsaetze = [], kunde = null, ist = null, he
   const { lnwZeilen, bruttoMinuten } = await imp("src/lib/lnw.js");
   const { schalterLeserSetzen } = await imp("src/lib/schalterKarte.js");
   const { lohnSchalterLeserSetzen } = await imp("src/lib/lohn.js");
-  const { arbzgMindestPause } = await imp("src/lib/lnwPauseDeklariert.js");
+  const { arbzgMindestPause, lnwPauseAbGilt } = await imp("src/lib/lnwPauseDeklariert.js");   // lnwPauseAbGilt : la borne du 01.12.2026 (M3 dsqm)
+  const datumJe = new Map((einsaetze || []).map((e) => [e && e.id, e && e.datum]));
   const rechne = (k) => {
     schalterLeserSetzen(() => k); lohnSchalterLeserSetzen((n) => k[n] === "an");
     try { return lnwZeilen(einsaetze, { kunde, ist, heute }); } finally { schalterLeserSetzen(null); lohnSchalterLeserSetzen(null); }
@@ -58,7 +59,7 @@ export async function cmpLnwPause({ einsaetze = [], kunde = null, ist = null, he
     const rec = ist && za.id ? ist[za.id] : null;
     const regel = za.pause == null ? null : +za.pause;
     const brutto = za.von && za.bis ? bruttoMinuten(za.von, za.bis) : null;
-    const d = rec && istOk(rec) && kunde && kunde.lnwMitIstzeiten === true && za.helfer !== true && regel != null
+    const d = rec && istOk(rec) && kunde && kunde.lnwMitIstzeiten === true && za.helfer !== true && regel != null && (typeof lnwPauseAbGilt !== "function" || lnwPauseAbGilt(datumJe.get(za.id)))
       && rec.pause != null && txt(rec.pause) !== "" && Number.isInteger(+rec.pause) && +rec.pause >= 0 && brutto != null && +rec.pause < brutto ? +rec.pause : null;
     const istUngleich = d != null && d !== regel;
     if (d != null) erklaert++;
