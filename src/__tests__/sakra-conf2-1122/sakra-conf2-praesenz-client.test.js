@@ -17,7 +17,7 @@ import { istIchZelle } from "../../lib/sakraMaId.js";
 import { zeitbefundAus } from "../../modules/zeitbefund/adapter.js";
 import { zeilenAus } from "../../modules/zeitbefund/zeiterfassung.js";
 import { durchfuehrungLesen } from "../../modules/zeitbefund/sakraRolleKnoepfe.js";
-import { TAG, DIENSTAG, ANNA, BERND, DORA, EMIL, CONF2, DURCH, TEIL_AUS, TEIL_AN, GEHEIM, WOCHE_ROH } from "./_n81-welt.js";
+import { TAG, DIENSTAG, ANNA, BERND, DORA, EMIL, CONF2, DURCH, TEIL_AUS, TEIL_AN, GEHEIM, WOCHE_ROH } from "./_sakra-conf2-welt.js";
 
 afterEach(() => { setBestaetigungsTor(null); setDurchfuehrung({}); });
 

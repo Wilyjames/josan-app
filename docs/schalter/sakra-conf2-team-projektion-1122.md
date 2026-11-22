@@ -2,7 +2,7 @@
 
 M8, nuit du 22.11.2026 (n°81 ; OUI CODER M3, priorité 1). Clé **SERVEUR** (aucun client ne la lit).
 Migration : `supabase/migrations/20261122080000_n81_sakra_conf2_filtre.sql` ; inverse :
-`supabase/rollback/20261122080000_n81_sakra_conf2_filtre_inverse.sql`. Bancs : `src/__tests__/n81-sakra-conf2-1122/`.
+`supabase/rollback/20261122080000_n81_sakra_conf2_filtre_inverse.sql`. Bancs : `src/__tests__/sakra-conf2-1122/`.
 
 ## Le défaut
 

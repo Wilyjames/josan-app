@@ -4,7 +4,7 @@
 //  des collègues de sa Schicht, sous read_from["sakra:conf2_team_projektion_1122"] = "an".
 //  Monde : TOUTES les migrations de la branche SAUF 20261122080000 (= la fonction de la prod 3208db2310), matrice RLS
 //  de PRODUCTION (m2-s-droits/_welt.js), lecture par le chemin réel du client (app_state_eigen_lesen, session
-//  Mitarbeiter). PGlite en mémoire, DONNÉES INVENTÉES (monde commun : ./_n81-welt.js).
+//  Mitarbeiter). PGlite en mémoire, DONNÉES INVENTÉES (monde commun : ./_sakra-conf2-welt.js).
 //   ① AVANT (fonction prod) : la part du Sakra porte la Schicht entière (grund, notiz, stellvertretend,
 //      erfasst_von, quelle… ; notiz, akteur, zugeordnetVon…) — clé AUS comme clé AN (personne ne la lit) : le défaut ;
 //   ② APRÈS, clé AN : chaque Schicht de collègue réduite aux champs lus (TEIL_AN) ; rien de GEHEIM — ni par
@@ -24,7 +24,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
-import { SCHALTER, TAG, WOCHE_ROH, STAMMDATEN, CONF2, DURCH, TEIL_AUS, TEIL_AN, GEHEIM, BERND } from "./_n81-welt.js";
+import { SCHALTER, TAG, WOCHE_ROH, STAMMDATEN, CONF2, DURCH, TEIL_AUS, TEIL_AN, GEHEIM, BERND } from "./_sakra-conf2-welt.js";
 
 const DATEI = "20261122080000_n81_sakra_conf2_filtre.sql";
 const MIG = () => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", DATEI), "utf8");
