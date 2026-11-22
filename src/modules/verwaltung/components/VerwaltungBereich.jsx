@@ -3073,7 +3073,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   // jamais en une phrase posée seule sur l'ivoire : l'œil sait déjà où
   // regarder quand les données arrivent. Le mot reste — il part au lecteur
   // d'écran par `aria-label`, avec la même clef qu'avant.
-  if (vw.leseOhneDaten === true) return <><ZentraleKopf anker="personal-zentrale" titel="Personal" /><PersonalLeseFehler onErneut={vw.refresh} /></>;   /* n°145 : personal:lese_reprise_1122 AN seulement (le champ n'existe pas sous AUS) */ if (vw.laedt) return (
+  if (vw.laedt) return (
     <div className="vw-skel" aria-busy="true" aria-label={tt("Wird geladen …")}>
       <div className="skel-karte">
         <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
@@ -3096,7 +3096,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   //  (la classe `.jt-tor` de la maison, `styles.js:20207`, comme
   //  `App.jsx:6174` le fait déjà) : aucune boîte produite, aucun pixel
   //  déplacé, et aucun style en ligne — la maison nomme ses graphies en CSS.
-  const suchKopf = <PersonalSuche vw={medizinSicht(vw, rolle)} mitarbeiter={ma} view={view} rolle={rolle} beimZiel={(z) => { const pid = z && z.extra && z.extra.personId; if (pid) { setSuchPerson({ id: pid, t: Date.now() }); setAkteMaId(pid); } }} />;const schirm = (() => { switch (view) {
+  const suchKopf = <PersonalSuche vw={medizinSicht(vw, rolle)} mitarbeiter={ma} view={view} rolle={rolle} beimZiel={(z) => { const pid = z && z.extra && z.extra.personId; if (pid) { setSuchPerson({ id: pid, t: Date.now() }); setAkteMaId(pid); } }} />;const schirm = vw.leseOhneDaten === true ? <PersonalLeseFehler onErneut={vw.refresh} /> /* n°145 : personal:lese_reprise_1122 AN seulement (le champ n'existe pas sous AUS) */ : (() => { switch (view) {
     case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "urlaubverw":   return <div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} weeks={weeks} /></div>;
     case "kosten":       return <div className="jt-tor rf-personal-root rf-personal-kosten" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
