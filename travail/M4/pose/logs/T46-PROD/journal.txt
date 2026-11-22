@@ -268,3 +268,24 @@ cloches 11:43:56: [{"c10":0,"c30":0}]
    5 | info | Hook ran successfully | api
    1 | duration: #.# ms  plan:
    1 | PoolingReplicationError: %Postgrex.Error{
+== 15:03:33Z PROD pile 1500 bc4cd2320d
+15:03:34.162Z production avant: f8a6b9133aa1
+15:03:34.164Z → 15:03:35.475Z production n81: []
+15:03:36.471Z production après n81: e8d01d971adc
+15:03:36.473Z → 15:03:37.509Z production grundId: []
+15:03:38.527Z production après grundId: 9c0e4722d534
+15:03:38.530Z production acl: {postgres=X/postgres,svc=X/postgres}
+15:03:39.510Z production registre: [{"version":"20261122080000"},{"version":"20261122100000"}]
+FINAL production 9c0e4722d534
+15:03:41.555Z production avant: af411fa0e2b8
+15:03:41.557Z → 15:03:42.570Z production g10: []
+15:03:43.672Z production après g10: 056460436f04
+15:03:43.674Z production acl: {postgres=X/postgres,authenticated=X/postgres,svc=X/postgres}
+15:03:44.695Z production registre: [{"version":"20261122110000"}]
+15:03:45.727Z production fonction neuve: [{"m":"bc1f26df6127","acl":"{postgres=X/postgres,svc=X/postgres}"}]
+FINAL production 056460436f04
+deploy PROD 15:03:46.876Z → 15:04:16.575Z code 0
+Deployed josan-app triggers (1.34 sec)
+  josan-cockpit.de (custom domain)
+  www.josan-cockpit.de (custom domain)
+Current Version ID: 51e417bf-8c6c-43fd-8ca4-d938f69ca63d
