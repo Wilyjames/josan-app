@@ -17,12 +17,12 @@
 //  Tant que le nom ne désigne qu'une fiche et que la cellule la désigne aussi, le chemin est CELUI D'AUJOURD'HUI
 //  (même clé `namensSchluessel(e.name)`, mêmes `sd` et Einsatz) : un monde sans homonyme paie à l'octet pareil.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { lohnGruppeSchalterLesen } from "./lohnGruppeQuelle.js";   // n°1047 (M3.w10e) : plus d'import de src/data (t40) ; backendFlag.js inscrit `schalterAn`
 import { lohnStamm } from "../../lib/lohn.js";
 import { clean, gleicherName, namensSchluessel } from "../../lib/format.js";
 
 export const LOHN_GRUPPE_MAID_SCHALTER = "lohn:gruppe_maid_1122";
-export function lohnGruppeMaIdAn() { try { return schalterAn(LOHN_GRUPPE_MAID_SCHALTER) === true; } catch { return false; } }
+export function lohnGruppeMaIdAn() { try { return lohnGruppeSchalterLesen(LOHN_GRUPPE_MAID_SCHALTER) === true; } catch { return false; } }
 
 const reg = (S) => (S && S.austritte && typeof S.austritte === "object" ? S.austritte : {});
 const lebende = (S) => (S && Array.isArray(S.mitarbeiter) ? S.mitarbeiter : []);
