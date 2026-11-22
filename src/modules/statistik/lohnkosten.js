@@ -293,7 +293,7 @@ export function mitLohnkosten(res, agregat) {
   let ergaenzt = 0, fehlend = 0;
   const neu = (res.zeilen || []).map((z) => {
     const lohnCt = agregat[clean(z.baustelle)];
-    if (!Number.isFinite(lohnCt)) { fehlend++; return z; }
+    if (!Number.isFinite(lohnCt)) { fehlend++; return teilAblageEhrlichAn() ? { ...z, lohnkostenFehlen: true } : z; }   // G15 Teil-Ablage (statistik:teil_ablage_ehrlich_1122, fin de fichier) : AN, la ligne se dit « Lohnkosten fehlen » ; AUS, intacte
     ergaenzt++;
     const c = z._ct || {};
     const deltaCt = lohnCt - (c.lohn || 0);
@@ -535,4 +535,46 @@ export function abschlussRechnerFuer({ data, fin = null, fuelwk = undefined, rec
     const { lohnSeaue } = F.mitFirmenSeaue(res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker, ist, befund });
     return { res, lohnSeaue, lohnDatenFehlen };
   };
+}
+
+// ============================================================
+//  G15 « TEIL-ABLAGE » (M3, nuit 22.11.2026 ; anciens lots n°676 / n°674) —
+//  UNE MARGE SANS LOHNKOSTEN N'EST PAS UNE MARGE.
+//  Interrupteur read_from["statistik:teil_ablage_ehrlich_1122"] (fiche
+//  docs/schalter/statistik-teil-ablage-ehrlich-1122.md). Code neuf en FIN de
+//  fichier (ce fichier est cité par numéro de ligne) ; une seule ligne
+//  remplacée plus haut, dans `mitLohnkosten`.
+//
+//  Lecteur sans taux, agrégat déposé PARTIEL : la ligne d'un chantier absent
+//  de l'agrégat gardait Lohn 0 — Kosten trop bas, Gewinn et Marge trop hauts,
+//  et la Summe avec eux ; seul le compteur « ohne hinterlegte Lohnkosten » le
+//  disait. AN : `mitLohnkosten` marque la ligne `lohnkostenFehlen` ; la passe
+//  `lohnkostenFehlenAusSumme`, posée par les lecteurs APRÈS tout ce qui
+//  recalcule encore la Summe (seaux de l'entreprise, marge sur factures), met
+//  Gewinn/Marge de la ligne à null (« — ») et la SORT des totaux Gewinn/Marge
+//  (et de « Baustellen im Minus »). La ligne reste dans le tableau, nommée
+//  dans `summe.lohnkostenFehlen` ; Erlös et Kosten de la maison ne bougent
+//  pas (le Lohn inconnu n'est pas inventé). AUS : rien n'est marqué, la passe
+//  rend le MÊME objet. Le calcul de la paie n'est pas touché.
+// ============================================================
+export const TEIL_ABLAGE_EHRLICH_SCHALTER = "statistik:teil_ablage_ehrlich_1122";
+export const LOHNKOSTEN_FEHLEN_WORT = "Lohnkosten fehlen";
+export function teilAblageEhrlichAn() { try { return schalterAn(TEIL_ABLAGE_EHRLICH_SCHALTER); } catch { return false; } }
+
+/** La passe finale des totaux. Idempotente : une ligne déjà sortie (Gewinn null) ne se retranche pas deux fois. */
+export function lohnkostenFehlenAusSumme(res) {
+  if (!res || !Array.isArray(res.zeilen) || !res.summe || !teilAblageEhrlichAn()) return res;
+  const offen = res.zeilen.filter((z) => z && z.lohnkostenFehlen && (z.gewinn != null || z.marge != null || z.defizit));
+  if (!offen.length) return res;
+  const alle = res.zeilen.filter((z) => z && z.lohnkostenFehlen);
+  const gCt = offen.reduce((a, z) => a + ct(z.gewinn), 0);
+  const zeilen = res.zeilen.map((z) => (z && z.lohnkostenFehlen ? { ...z, gewinn: null, marge: null, defizit: false } : z));
+  const s = res.summe;
+  const gewinnCt = ct(s.gewinn) - gCt;
+  const basisCt = ct(s.erloes) - alle.reduce((a, z) => a + ct(z.erloes), 0);
+  return { ...res, zeilen, summe: { ...s,
+    gewinn: eur2(gewinnCt), marge: basisCt > 0 ? Math.round((gewinnCt / basisCt) * 1000) / 10 : null,
+    defizitaer: zeilen.filter((z) => z && z.defizit).length,
+    lohnkostenFehlen: { anzahl: alle.length, baustellen: alle.map((z) => z.baustelle),
+      erloes: eur2(alle.reduce((a, z) => a + ct(z.erloes), 0)), kostenOhneLohn: eur2(alle.reduce((a, z) => a + ct(z.kosten), 0)) } } };
 }
