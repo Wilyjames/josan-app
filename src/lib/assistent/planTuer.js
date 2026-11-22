@@ -39,7 +39,7 @@ import { niemandVorOrt } from "../woche.js";
 import { zellenEntscheidung, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
 import { schonEingeplantAmTag } from "../../modules/antraege/logic.js";
 import { schichtZuweisungNotif } from "../../modules/notifications/ereignisse.js";
-import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js";   // AUDIT-2 S1
+import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // AUDIT-2 S1 · n°1021 (même ligne : ce fichier est cité par numéro de ligne)
 
 const R = (code, text) => Object.freeze({ code, text });
 
@@ -261,15 +261,32 @@ export function planSchreibenTuer(h = {}) {
     //  porte continuait : trace schicht_zugewiesen, cloche « Neue Schicht
     //  zugewiesen », ok:true avec un `geschrieben` mensonger. La personne
     //  recevait un message pour un einsatz qui n'existait pas.
-    let gesetzt = false;
+    //  N°1021 (22.11) — sous josan:plan_bestaetigt_1122, la porte attend ce
+    //  que le serveur a répondu avant de dire « écrit » (planBestaetigt.js).
+    const best = planBestaetigungFuer(h);
+    const seit = best ? best.marke() : 0;
+    let gesetzt = false, davor = [];
+    const zeuge = updaterZeuge();   // 22.11 · josan:plan_updater_warten_1122 — React peut appeler l'updater au rendu suivant
     h.updateWeek(r.wi, (w) => {
+      zeuge.lief();
       const z = (((w.blocks || [])[r.bi] || {}).pers || [])[r.pi];
       const cell = z && z.perDay ? z.perDay[r.tag] : null;
       if (!cell || clean(cell.gemeldet) || clean(cell.abgerechnet)) return;
+      davor = Object.keys(r.patch || {}).map((k) => [k, Object.prototype.hasOwnProperty.call(cell, k), cell[k]]);   // n°1021 : l'état EXACT (un champ absent reste absent)
       Object.assign(cell, r.patch);
       gesetzt = true;
     });
+    if (!gesetzt && zeuge.an && !(await zeuge.warten())) wirf(PLAN_UPDATER_REFUS);
     if (!gesetzt) wirf(PLAN_REFUS.zeile_belegt);
+    if (best) {
+      const b = await best.warten(r.weekTag, seit);
+      if (!b || b.ok !== true) {
+        //  Le serveur a dit non : l'écran ne garde pas ce que la base n'a pas.
+        //  La cellule redevient ce qu'elle était, si elle porte encore NOTRE patch.
+        if (b && b.hart) bildschirmZurueck(h, { wi: r.wi, block: r.bi, zeile: r.pi, tag: r.tag }, r.patch, davor);
+        wirf((b && b.refus) || R("nicht_bestaetigt", "Der Server hat das Speichern nicht bestätigt."));
+      }
+    }
 
     let spur;
     try {

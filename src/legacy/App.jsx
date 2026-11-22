@@ -266,7 +266,7 @@ import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx";
 import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx";
 import { wochenbildFaellig, wocheVon } from "../lib/smart/bilanzWoche.js";
 import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js";
-import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
+import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js"; import { planSchreibGemeldet, planBestaetigungTuer } from "../modules/assistent/planBestaetigt.js";   /* n°1021 */
 // Wortlaut 454 (08.10.2026) : le système des dossiers. Le registre (magasin,
 // états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
 import DossierListe from "../modules/smart/components/DossierListe.jsx";
@@ -2373,14 +2373,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       //    replanifiée — ni elle ni le collègue ne se perdent (planAntwortUebernehmen.js).
       // ② Ce que la fusion n'a PAS tranché va à l'écran, jamais au hasard.
       const kl=r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null;const ko=umbasierteKonflikte(tag,(kl&&kl.liste)||[]);setPlanKonflikte(ko.length?{tag,liste:ko}:null);   // K07.1 : les conflits du rebasage restent ouverts jusqu'au choix (W2 ②)
-      planHinweiseMelden(r&&r.hinweise,tag,toast);return r;},
+      planHinweiseMelden(r&&r.hinweise,tag,toast);planSchreibGemeldet(tag,null,r);return r;},   /* n°1021 : ce que la file a rendu, pour la porte de l assistant (témoin, n écrit rien) */
     // S10, confirmation du 05.09 au soir : `schreiben` passe par le RÉSEAU, et
     // une requête lancée pendant `pagehide` meurt avec la page. Le NOTAIRE, lui,
     // dépose en synchrone dans la file hors-ligne (P8) : ce qui n'a pas eu le
     // temps de partir repart tout seul au chargement suivant.
     vormerken:(tag,w)=>planungRepository.vormerkenWeek(tag,w),
     verzoegerung:400,
-    aufFehler:(e)=>{console.warn("[plan] Woche nicht gespeichert",e);
+    aufFehler:(e,k)=>{console.warn("[plan] Woche nicht gespeichert",e);planSchreibGemeldet(k,e,null);   /* n°1021 */
       // S97 (05.09.2026) : la phrase de la maison, PUIS l'état du serveur
       // quand on a pu le lire (heure et valeur). `schreibFehlerText` n'est
       // pas touchée — deux bancs l'épinglent mot pour mot.
@@ -5987,11 +5987,11 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             // le Verlauf recoit `schicht_zugewiesen` signe Josan avec celui qui a dit oui. Un refus
             // leve, avec son motif : rien n est ecrit.
             planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
-              darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
+              darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,bestaetigung:planBestaetigungTuer({fertig:props.wocheFertig,ausstehend:ausstehendeSchreibungen,text:schreibFehlerText}),istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
             // Wortlaut 456 ④ (08.10.2026) : le retour d'un ordre de plan, avec son
             // propre oui ; la cellule redevient ce qu'elle était, la personne
             // reçoit le second message (réponse 10 de Proprietaire).
-            planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
+            planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,bestaetigung:planBestaetigungTuer({fertig:props.wocheFertig,ausstehend:ausstehendeSchreibungen,text:schreibFehlerText}),
               istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
             veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:"ohne_art"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:"speicher_stumm"};},
             ketteStarten:({kette,person}={})=>{if(String(kette||"")!=="abwesenheit")return {ok:false,refus:"unbekannte_kette"};oeffneZiel({view:"abwesenheiten"});return {ok:true,geoeffnet:"abwesenheiten",person:person||null};},
@@ -6171,8 +6171,8 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             tueren={mitArbzgTor({empfaengerFuer:(n)=>empfaengerMaAdresse(personDerZelle(data.stammdaten,{gemeldet:n})),sende:(n)=>notificationsRepository.sende(n),logEreignis,
               gehZu:(z)=>{setJosanTiroir(false);return oeffneZiel(z);},
               planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
-                darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
-              planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
+                darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,bestaetigung:planBestaetigungTuer({fertig:props.wocheFertig,ausstehend:ausstehendeSchreibungen,text:schreibFehlerText}),istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
+              planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,bestaetigung:planBestaetigungTuer({fertig:props.wocheFertig,ausstehend:ausstehendeSchreibungen,text:schreibFehlerText}),
                 istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)})},{weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,darf:planTuerDarf,drole})}/>
         </JosanTiroir>
       </div>;}}/>}

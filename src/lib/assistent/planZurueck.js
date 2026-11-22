@@ -13,7 +13,7 @@
 //  second message à la personne : elle n'est plus planifiée.
 // ============================================================
 import { clean } from "../format.js";
-import { PLAN_AKTEUR } from "./planTuer.js";
+import { PLAN_AKTEUR } from "./planTuer.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // n°1021 (même ligne : ce fichier est cité par numéro de ligne)
 import { dayDate, monthKey, monthLabel } from "../dates.js";
 import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 
@@ -97,15 +97,31 @@ export function planZuruecknehmenTuer(h = {}) {
     //  dédoublonne : même règle ici. Le statut se lit AVANT de vider la
     //  cellule (après, la Schicht n'a plus de nom). Inconnu = pas confirmé.
     const bestaetigt = r.maId ? await hatteBestaetigt(h, r) : false;
+    //  N°1021 (22.11) — le retour ne se dit pas fait avant que le serveur l'ait confirmé.
+    const best = planBestaetigungFuer(h);
+    const seit = best ? best.marke() : 0;
+    let vorRueck = null;
     let angewandt = false;
+    const zeuge = updaterZeuge();   // 22.11 · josan:plan_updater_warten_1122
     h.updateWeek(r.wi, (w) => {
+      zeuge.lief();
       const z = (((w.blocks || [])[r.block] || {}).pers || [])[r.zeile];
       const cell = z && z.perDay ? z.perDay[r.tag] : null;
       if (!cell || !gleichePatch(cell, patch)) return;
+      vorRueck = Object.keys(r.zurueck || {}).map((k) => [k, Object.prototype.hasOwnProperty.call(cell, k), cell[k]]);   // l'état EXACT (un champ absent reste absent)
       Object.assign(cell, r.zurueck);
       angewandt = true;
     });
+    if (!angewandt && zeuge.an && !(await zeuge.warten())) wirf(PLAN_UPDATER_REFUS);
     if (!angewandt) wirf(PLAN_ZURUECK_REFUS.geaendert);
+    if (best) {
+      const b = await best.warten(r.weekTag, seit);
+      if (!b || b.ok !== true) {
+        //  Le serveur a refusé le retour : la cellule de l'écran reprend ce que la base porte encore.
+        if (b && b.hart && vorRueck) bildschirmZurueck(h, { wi: r.wi, block: r.block, zeile: r.zeile, tag: r.tag }, r.zurueck, vorRueck);
+        wirf((b && b.refus) || R("nicht_bestaetigt", "Der Server hat das Speichern nicht bestätigt."));
+      }
+    }
 
     let spur;
     try {
