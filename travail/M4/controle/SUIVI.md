@@ -4779,3 +4779,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Mes bancs (157 fichiers : ceux du lot, homonym, wochenEintrag et A22, plus m02, rollen-inventar, c-eventlog, t12, praefixliste, heritage, banc-spielen et gate-sweep) tournent dans wt-k3, sur une fusion LOCALE 1b24+ec87 qui n'est pas poussée.
   - **La suite complète sur la pile v8k reste exigée** (les lecteurs de lohn, notifications et woche couvrent près de 1946 fichiers).
   - Les 3 conditions de M3 (pg_get_functiondef de la prod égal à l'inverse ; inverse jouée au staging ; cmp-paie IDENTIQUE) sont des gestes staging et prod de M6.
+- 07:08Z · **Cmp staging v8j 1b24 (version 1faf64cb, refait à 07:07:34Z) : 140 sur 140 IDENTIQUES** contre builds/v8j-1b24. « cmp OK » donné à M6 ; prod à partir de 07:21Z (préavis M3 à 07:06:56Z).
