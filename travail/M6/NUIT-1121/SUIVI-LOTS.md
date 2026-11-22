@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 08:46 (Berlin). 976 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:47 (Berlin). 976 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -17,8 +17,8 @@ Mis à jour : 22/11 08:46 (Berlin). 976 lots. Page : https://claude.ai/artifact/
 | Train des bancs | 1 |
 | Condition avant geste | 20 |
 | Constat à mesurer | 9 |
-| Votre décision | 3 |
-| Fermé · info | 93 |
+| Votre décision | 2 |
+| Fermé · info | 94 |
 
 ## En prod (323)
 
@@ -965,15 +965,14 @@ Mis à jour : 22/11 08:46 (Berlin). 976 lots. Page : https://claude.ai/artifact/
 | 975 | [constat CTRL] 12 cases du plan sans maId | — | À VÉRIFIER J1 AVANT sakra ×3 (recomptage des orphelines, lecture seule) : une case orpheline dans les semaines courantes ou futures = STOP + propriétaire |
 | 976 | [constat CTRL] n°443 : banc komm-lesen-seite-pglite ③ instable (horloge réelle faelligkeit.rest_minuten non neutralisée) | à ouvrir par M8 | À CORRIGER J2 par M8 (horloge figée dans le banc) ; le code est en prod (v8i) |
 
-## Votre décision (3)
+## Votre décision (2)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 527 | [décision] rappels AU (clé abwesenheit:waechter_nicht_beim_lesen_1121) : sous AN, les rappels 3/7/14 jours partent seulement quand un profil qui écrit (Verwaltung, Lohn) ouvre Abwesenheiten | — | Pour le PROPRIÉTAIRE : phrase à son bilan « les rappels AU partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten » ; M6 compte à +24 h les rappels manquants (M3 w3bd, CTRL qn2x) |
 | 528 | [décision] toast (a) de renommage : le message après un renommage ne prévient personne | — | Pour le PROPRIÉTAIRE : à trancher (garder tel quel, ou prévenir Dispo/Lohn) |
-| 973 | [ORDRE DU PROPRIÉTAIRE 07:37Z, à M6] « Quel est le plan de travail précis? Tu vas suivre ce plan de travail. M3 a deja tt trancher pk n a tu pas changer de chiffres? artefact bien programmé, bien formaté… sur le téléphone. Ce qui est retiré doit être réintégré. Rien ne doit se perdre. Ce qui est suspendu doit être réintégré. Tant que tu ne m'as pas sorti une bonne stratégie, tu restes bloqué. Et dans ton plan, quelle est la place que tu accordes au hotfix? » | — | M6 BLOQUÉ (aucun geste prod) jusqu'à votre validation ; réponse : STRATEGIE.md en tête de page (hotfix avant tout ; ordre fixe ; 65 clés ; audit 432 provisoire/conditionnel ; rien ne se perd : 9 réintégrés datés + n°390 repris ; clôture novembre ; contrôle) ; page refaite en cartes pour téléphone ; chiffres par décision ; brouillon envoyé à CTRL 07:45Z pour vérification ; EN ATTENTE DE VOTRE VALIDATION |
 
-## Fermé · info (93)
+## Fermé · info (94)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -1070,3 +1069,4 @@ Mis à jour : 22/11 08:46 (Berlin). 976 lots. Page : https://claude.ai/artifact/
 | 586 | [ORDRE APRÈS v8j, tranché M3 e7x7 07:08Z à la majorité M3+M8 contre CTRL 005k] 1. v8j + son +5 + (b)(c) + controle-prod ; 2. sakra ×3 ensemble ; 3. clé 1 au_fehlt (volet silence r9-buero au staging fait PENDANT la fenêtre v8j) ; 4. n°452 v8k | — | ADOPTÉ par M6 (CTRL informé) ; un geste prod à la fois |
 | 970 | [info] branche du n°12 | m8/nuit-nachtrag-glocken-fiche-1121 @e9b67ac693 | voir n°12 |
 | 971 | [info] audit E2 des 432 lots hors prod sans décision (M3 yml2, M8 jwdi) | — | (lot bus audit-e2) EN COURS : M8, 3 agents sur les 66 lots paie/temps les plus récents ; AUDIT-432-yml2.tsv dans controle-prod (OUVERT tant que non décidé) ; une ligne par lot dans la section « Lots hors prod sans décision » ; DÉCISIONS des 432 données par M6 07:35Z ; PAIE SIGNÉE par M3 (er4j 07:35Z) : J1 commence par les lots paie des 17-19.11, chaque rouge paie = ligne de constat à M3 ; hors paie : CTRL à signer (sans objection à 07:50Z, tient) |
+| 973 | [ORDRE DU PROPRIÉTAIRE 07:37Z, à M6] « Quel est le plan de travail précis? Tu vas suivre ce plan de travail. M3 a deja tt trancher pk n a tu pas changer de chiffres? artefact bien programmé, bien formaté… sur le téléphone. Ce qui est retiré doit être réintégré. Rien ne doit se perdre. Ce qui est suspendu doit être réintégré. Tant que tu ne m'as pas sorti une bonne stratégie, tu restes bloqué. Et dans ton plan, quelle est la place que tu accordes au hotfix? » | — | VALIDÉE PAR LE PROPRIÉTAIRE (07:47Z) : « Super. Suis scrupuleusement ton plan… Si un hôte fixe vient de n'importe quel coordinateur, ça a la priorité… nettoie aussi la machine… tu te débloques » → M6 DÉBLOQUÉ, plan suivi pas à pas, page mise à jour à chaque événement |

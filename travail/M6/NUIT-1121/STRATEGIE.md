@@ -1,6 +1,6 @@
-# Stratégie M6 — à partir du dimanche 22.11 (heures de Berlin)
+# Stratégie M6 — à partir du dimanche 22.11 (heures de Berlin) — VALIDÉE par le propriétaire
 ## 1. Les hotfix passent avant tout
-- Un hotfix que vous envoyez prend le PROCHAIN créneau de prod, devant tout le reste. Un seul hotfix à la fois.
+- Un hotfix, qu'il vienne de vous ou de N'IMPORTE QUEL coordinateur (M3, M8, CTRL, F3…), prend le PROCHAIN créneau de prod, devant tout le reste. Un seul hotfix à la fois. Il est inscrit dans le plan dès qu'il arrive.
 - Délai visé : moins d'1 heure entre votre message et la prod. M8 écrit le lot, puis staging, contrôle CTRL, OUI M3 si c'est de la paie (avec une comparaison de paie avant et après), prod, contrôle à +5 min.
 - Seule attente possible : un geste déjà lancé finit son contrôle de 5 minutes (10 minutes au plus).
 - Votre message est copié mot pour mot dans DECISIONS-PROPRIETAIRE et le hotfix a sa ligne en tête de la page, avant le travail.
@@ -41,6 +41,7 @@ Total exact : 432 = 47 couverts + 119 absorbés + 265 à réécrire si défaut +
 - Les 2 recomptes de n°167, en lecture seule (requêtes vérifiées par CTRL), et la 2e comparaison de paie de n°184, avant 10:00.
 - 0 + 0 + identique = OUI de M3 pour clôturer novembre.
 ## 7. Le contrôle
+- La machine est nettoyée régulièrement (anciens dist, worktrees et fichiers temporaires inutiles), sans toucher wt-hf3, wt-n3, wt-skript ni wt-pose.
 - FILE.md et cette page sont mis à jour AVANT chaque geste.
 - À chaque pose, CTRL fait 3 contrôles : (a) toutes les branches poussées comparées à la prod, 0 sans décision ; (b) toutes les clés lues par le code servi comparées à la carte, 0 sans décision ; (c) le statut : 0 ligne périmée et une page égale à FILE.
 - À chaque relève, CTRL et M3 mesurent : 0 ligne périmée et une page égale à FILE. Sinon je suis bloqué.
