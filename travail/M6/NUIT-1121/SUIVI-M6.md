@@ -1,11 +1,11 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 02:56 (Berlin). 442 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 02:56 (Berlin). 443 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 213 |
-| Décidé · lot à faire | 17 |
+| Décidé · lot à faire | 18 |
 | Rendu · prochain train | 6 |
 | Dans la pile v8g (en tests) | 2 |
 | Train styles.js | 0 |
@@ -236,7 +236,7 @@ Mis à jour : 22/11 02:56 (Berlin). 442 sujets. Page : https://claude.ai/artifac
 | 437 | (lot bus n437) HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | CLOSE : en prod 22:35:09Z dans v8f4 816b6d8e4c ; +5 VERT |
 | 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @e1798eee0d (0ebe0671c9 remplacé : rouge agenten-bauB) | EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z |
 
-## Décidé · lot à faire (17)
+## Décidé · lot à faire (18)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -257,6 +257,7 @@ Mis à jour : 22/11 02:56 (Berlin). 442 sujets. Page : https://claude.ai/artifac
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | OUI M3 ; prochaine tête après HN6+7, revue CTRL |
 | 441 | (lot bus n441) [banc] bombe de date : vws-zeile-2-aus (n°114) rouge partout depuis 00:00Z 22.11 (DatumFeld peint la date du jour, md5 figé le 21.11) — prod comprise, sans lien avec v8g | m8/nuit-vws-bombe-date-1122 (à faire) | (lot bus n441) CONFORME CTRL ; PILE v8h @563ba21285 ; suite complète en cours |
+| 443 | [banc] komm-lesen-seite-pglite ③ instable : faelligkeit.rest_minuten (horloge réelle) non neutralisé, décalé d'1 min entre lecture entière et paginée (suite-A v8h T2 ; 6/6 verts seuls sur v8h et 71d1) | à ouvrir par M8 | (lot bus n443) À FAIRE M8 : neutraliser rest_minuten ou figer l'horloge (comme n°441), banc rouge → vert prouvé, pour v8i ; non bloquant v8h (CTRL) |
 
 ## Rendu · prochain train (6)
 
