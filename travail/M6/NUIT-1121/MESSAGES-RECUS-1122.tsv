@@ -43,3 +43,5 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:26	CTRL	verdicts rjhw et n°32 manquants	n°297, n°390 et n°972	972
 08:27	M3	34 lignes en prod hors TSV M8	réécrites EN PROD (scan ancêtre ligne par ligne)	70-416
 08:30	CTRL	34 lignes en prod non finales (liste)	toutes EN PROD (vérifiées)	66-416
+08:29	CTRL	vérif 1ce7 : 34 lignes	fait (cdf21734)	66-416
+08:31	CTRL	BLOCAGE LEVÉ	mais le propriétaire exige d'abord une décision pour les 432 : faite à 08:35 ; puis v8j	584
