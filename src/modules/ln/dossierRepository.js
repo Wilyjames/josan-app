@@ -69,11 +69,20 @@ const PHASEN_MIT_GRUND = ["archiviert", "in_korrektur"];
 const jetztIso = () => new Date().toISOString();
 const glockenId = (key) => `ln-phase:${key}`;
 
+// 22.11.2026 · M8 — LA RELECTURE EST ATTENDUE. L'invalidation partait sans être attendue : sur
+//  l'écran LN-Dossier (« Phase setzen » / « Phase zurücknehmen »), le toast de succès partait et
+//  le champ Grund se vidait pendant que l'ancienne phase restait affichée, le temps d'une
+//  relecture. Les deux portes attendent désormais la relecture des deux racines (comme
+//  notation/hooks.js et projekte/repository.js) ; un échec de relecture ne défait pas l'écriture.
+//  Les lecteurs de ["ln"] / ["lnDossier"] passent hors de la file de `state:ln` (`list` est
+//  `nurLesen`) : attendre ici ne bloque pas la file sur elle-même.
 const invalidiere = () => {
   try {
-    queryClient.invalidateQueries({ queryKey: ["ln"] });
-    queryClient.invalidateQueries({ queryKey: ["lnDossier"] });
-  } catch { /* hors React */ }
+    return Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["ln"] }),   // racines EN CLAIR : la garde interaktion.invalidation-clefs les lit
+      queryClient.invalidateQueries({ queryKey: ["lnDossier"] }),
+    ]).then(() => {}, (e) => { console.warn("[ln-dossier] Auffrischung", e); });
+  } catch { return Promise.resolve(); /* hors React */ }
 };
 
 /**
@@ -197,7 +206,7 @@ const _roh = {
         ziel: { view: "ln", unteransicht: "dossier", lnKey: k },
       });
     } catch (e) { console.warn("[ln-dossier] Glocke", e); }
-    invalidiere();
+    await invalidiere();
     return { key: k, phase: p, vorher, rec: geschrieben };
   },
 
@@ -234,7 +243,7 @@ const _roh = {
       ref: { key: k }, details: null });
     try { await notificationsRepository.zurueckziehen(glockenId(k)); }
     catch (e) { console.warn("[ln-dossier] Glocke zurueck", e); }
-    invalidiere();
+    await invalidiere();
     return { key: k, vorher, phase: null };
   },
 };
