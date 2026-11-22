@@ -425,3 +425,9 @@ T2a PILE sans 452	m8/pile-2130-t2a-1122
 20:13Z T2a refaite @b325e7ead2 (452 hors ordre de migration → T2b redatée)
 T2b pile (452r,1035,213,1038,G16) @9a4f63310a, banc p2	m8/pile-2115-1122
 T2b GO staging @9a4f63310a (p2 1417/1417)	m8/pile-2115-1122
+T3 pile provisoire (w7 urlaub, w8 lohn, 607) @252ba91cef, revues w8 p1 / 607 CTRL en cours	m8/pile-2200-t3-1122
+T3 w7 urlaub op_gedaechtnis CONFORME M8, OUI M3	m3/w7-urlaub-op-gedaechtnis-1122
+T3 w8 lohn gruppe_maid portes, OUI paie M3, revue M8.p1	m3/w8-lohn-gruppe-maid-portes-1122
+T3 n°607 gate-sweep (outil), revue CTRL demandée	m8/nuit-607-gate-sweep-1122
+REMPLACÉE par T2a b325 + T2b 9a4f (ne pas poser)	m8/pile-2130-1122
+T2a +5 CONFORME (carte 1118 inchangée, 0 clé éteinte sans exception)	m8/pile-2130-t2a-1122
