@@ -37,7 +37,7 @@ const LS = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, 
 const json = (body, status) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
 let antwort = () => json({ message: "bank" }, 503);
-let RS; let QC; let QO; let VB; let KARTE; let verlauf; let schalter = {};
+let ST; let RS; let QC; let QO; let VB; let KARTE; let verlauf; let schalter = {};
 
 beforeAll(async () => {
   vi.stubGlobal("localStorage", LS);
@@ -58,9 +58,14 @@ beforeAll(async () => {
   const h = SB.supabase.rest.headers; if (typeof h.set === "function") h.set("Authorization", "Bearer " + jwt); else h.Authorization = "Bearer " + jwt;
   RS = await import("react-dom/server");
   QC = (await import("../../data/queryClient.js")).queryClient;
+  // Le rendu serveur crée un observateur NEUF à chaque rendu, jamais monté : TanStack le croit « au montage »
+  // et peint une requête en erreur comme relancée (pending). Au navigateur, l'observateur de l'écran est
+  // monté et ses re-rendus ne relancent rien. `retryOnMount: false` rend ce cas-là, pour le banc seul.
+  QC.setQueryDefaults(["verwaltung", "uebersicht"], { retryOnMount: false });
   QO = await import("@tanstack/react-query");
   VB = (await import("../../modules/verwaltung/components/VerwaltungBereich.jsx")).default;
   KARTE = await import("../../lib/schalterKarte.js");
+  ST = await import("../../lib/storage.js");
   verlauf = await import("../../lib/verlauf.js");
   verlauf.setVerlaufAkteur({ name: "Verwaltung", rolle: "verwaltung", drole: "verwaltung" });
 }, 120000);
@@ -69,6 +74,8 @@ afterAll(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks()
 let ab = null; let t0 = 0;
 beforeEach(() => {
   QC.clear(); store.clear(); schalter = {};
+  // chaque test part d'une maison qui n'a rien lu (ni valeur, ni version, ni miroir)
+  for (const k of Object.keys(ST.MEM)) delete ST.MEM[k]; ST.kontoWerteVergessen(); ST.spiegelVergessen();
   KARTE.schalterLeserSetzen(() => schalter);
   vi.useFakeTimers(); t0 = Date.now();
 });
@@ -120,6 +127,25 @@ describe("n°145 · AN : la lecture tombe → l'erreur se dit en ≤ 3 s, avec �
     }, 60000);
   }
 
+  it("déjà lue une fois (miroir, version connue) : erreur en ≤ 3 s ; le miroir, rendu à 14 s, prend sa place", async () => {
+    schalter = { "personal:lese_reprise_1122": "an" };
+    antwort = (url) => (url.includes("state%3Averwaltung")
+      ? json({ value: JSON.stringify({ dokumentTypen: [{ id: "t-m", name: "BANC-Spiegel", kategorie: "schein" }] }), version: 5, updated_at: "2026-11-22T00:00:00Z" }, 200)
+      : json(null, 200));
+    const erst = ST.sGet("state:verwaltung", null); await vi.advanceTimersByTimeAsync(100); await erst;
+    for (const k of Object.keys(ST.MEM)) delete ST.MEM[k];
+    await vi.advanceTimersByTimeAsync(60000);
+    antwort = () => json({ message: "bank" }, 503);
+    t0 = Date.now(); oeffnen();
+    const aus = await bisAusDemSkelett(3000);
+    expect(aus).not.toBeNull(); expect(aus).toBeLessThanOrEqual(3000);
+    expect(erneutKnopf(schirm())).toBe(true);
+    await vi.advanceTimersByTimeAsync(12000);
+    const h = schirm();
+    expect(erneutKnopf(h), "le dernier état connu a remplacé l'erreur").toBe(false);
+    expect(h).toContain("BANC-Spiegel");
+  }, 60000);
+
   it("« Erneut versuchen » relit : le serveur revenu, l'écran sort de l'erreur", async () => {
     schalter = { "personal:lese_reprise_1122": "an" };
     antwort = () => json({ message: "bank" }, 500);
@@ -129,8 +155,8 @@ describe("n°145 · AN : la lecture tombe → l'erreur se dit en ≤ 3 s, avec �
     antwort = (url) => (url.includes("state%3Averwaltung")
       ? json({ value: JSON.stringify({ dokumentTypen: [{ id: "t-b", name: "BANC-Schein", kategorie: "schein" }] }), version: 3, updated_at: "2026-11-22T00:00:00Z" }, 200)
       : json(null, 200));
-    await QC.invalidateQueries({ queryKey: ["verwaltung"] });   // = vw.refresh, que le bouton appelle
-    await vi.advanceTimersByTimeAsync(500);
+    const relu = QC.invalidateQueries({ queryKey: ["verwaltung"] });   // = vw.refresh, que le bouton appelle
+    await vi.advanceTimersByTimeAsync(500); await relu;
     const h = schirm();
     expect(imSkelett(h)).toBe(false);
     expect(erneutKnopf(h)).toBe(false);
@@ -138,6 +164,19 @@ describe("n°145 · AN : la lecture tombe → l'erreur se dit en ≤ 3 s, avec �
 });
 
 describe("n°145 · AUS : l'écran d'aujourd'hui, à l'identique", () => {
+  it("MESURE · déjà lue une fois (version connue) : la tête de version PUIS la lecture sont rejouées — 14 s de squelette", async () => {
+    antwort = (url) => (url.includes("state%3Averwaltung")
+      ? json({ value: JSON.stringify({ dokumentTypen: [] }), version: 5, updated_at: "2026-11-22T00:00:00Z" }, 200)
+      : json(null, 200));
+    const erst = ST.sGet("state:verwaltung", null); await vi.advanceTimersByTimeAsync(100); await erst;
+    for (const k of Object.keys(ST.MEM)) delete ST.MEM[k];   // l'écran rouvert à froid (onglet rechargé : le miroir reste, la mémoire non)
+    await vi.advanceTimersByTimeAsync(60000);   // la copie confirmée a vieilli : la tête de version repart
+    antwort = () => json({ message: "bank" }, 503);
+    t0 = Date.now(); oeffnen();
+    const aus = await bisAusDemSkelett(20000);
+    expect(aus, "ms de squelette, lecture déjà faite une fois").toBe(14000);
+  }, 60000);
+
   for (const wert of [undefined, "aus", true, "ein"]) {
     it(`clé ${JSON.stringify(wert)} : 503 → squelette jusqu'à 7 s, puis aucun bouton`, async () => {
       schalter = wert === undefined ? {} : { "personal:lese_reprise_1122": wert };
