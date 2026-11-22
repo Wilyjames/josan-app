@@ -72,6 +72,24 @@ describe("la porte de « Plan senden »", () => {
   });
 });
 
+describe("22.11 (8) · la vérité est le SERVEUR, relu juste avant d'envoyer (plus seulement la base de cette page)", () => {
+  const ecran = woche({ 0: "Anna Testperson", 1: "Anna Testperson" });
+  it("la base de la page dit « pareil », mais le serveur relu n'a plus la Schicht (un autre appareil l'a retirée) → rien ne part", async () => {
+    AN();
+    const r = await planNichtGespeichert(ecran, { basis: () => ecran, lesen: async () => woche({ 0: "Anna Testperson" }), warten: sofort });
+    expect(r).toContain("Anna Testperson (Di)"); expect(r).toContain("nichts gesendet");
+  });
+  it("TÉMOIN : serveur relu = écran → on envoie ; relecture tombée ou vide → la base de la page décide, comme avant", async () => {
+    AN();
+    expect(await planNichtGespeichert(ecran, { basis: () => ecran, lesen: async () => ecran, warten: sofort })).toBe("");
+    expect(await planNichtGespeichert(ecran, { basis: () => ecran, lesen: async () => { throw new Error("kaputt"); }, warten: sofort })).toBe("");
+    expect(await planNichtGespeichert(ecran, { basis: () => ecran, lesen: async () => null, warten: sofort })).toBe("");
+  });
+  it("TÉMOIN clé ÉTEINTE : le serveur n'est pas relu", async () => {
+    expect(await planNichtGespeichert(ecran, { basis: () => ecran, lesen: async () => { throw new Error("ne doit pas être lu"); }, warten: sofort })).toBe("");
+  });
+});
+
 describe("le câblage (planSenden.js)", () => {
   it("la porte est consultée avant tout envoi", () => {
     const Q = fs.readFileSync(path.join(process.cwd(), "src/modules/einsatzsteuerung/planSenden.js"), "utf8");
