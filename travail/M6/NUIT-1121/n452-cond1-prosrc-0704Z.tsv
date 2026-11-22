@@ -1,0 +1,16 @@
+# n°452 condition M3 n°1 — md5(prosrc) PROD vs corps du fichier inverse (ec87168167), lecture seule, 07:04Z
+inverse	bestaetigung_offen	4b2b1ac1cb0d2abb9970ef925db8aaf3	5514
+inverse	conf2_vorbei_garde	3ad755544c01a0e3c1da597526e3c412	5030
+inverse	conf_v1_ma_garde	94209fbb5b41ee5b38521a086899e69e	1912
+inverse	uebernahme_bestaetigungen	51ff154b28b54dc53fc5074fa260c2cd	6828
+inverse	bestaetigungen_abweichende_gruppen	968c8400679b23421bdbeae37755c0e3	4361
+inverse	uebernahme_bestaetigungen_aenderungen	7c171a7f8ce2ddeee5205d8e0e420e2b	7447
+inverse	kvs_bestaetigungen_paritaet	a49f2c8f6f95e4e663c5d9242692984b	1198
+prod	bestaetigung_offen	4b2b1ac1cb0d2abb9970ef925db8aaf3	5514
+prod	bestaetigungen_abweichende_gruppen	968c8400679b23421bdbeae37755c0e3	4361
+prod	conf2_vorbei_garde	3ad755544c01a0e3c1da597526e3c412	5030
+prod	conf_v1_ma_garde	94209fbb5b41ee5b38521a086899e69e	1912
+prod	kvs_bestaetigungen_paritaet	a49f2c8f6f95e4e663c5d9242692984b	1198
+prod	uebernahme_bestaetigungen	51ff154b28b54dc53fc5074fa260c2cd	6828
+prod	uebernahme_bestaetigungen_aenderungen	7c171a7f8ce2ddeee5205d8e0e420e2b	7447
+VERDICT: 7/7 IDENTIQUES ; a22_wochen_eintrag_schluessel absente en prod (attendu) ; 1 surcharge par fonction
