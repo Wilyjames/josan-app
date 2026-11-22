@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 04:58 (Berlin). 457 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 05:01 (Berlin). 457 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -277,7 +277,7 @@ Mis à jour : 22/11 04:58 (Berlin). 457 sujets. Page : https://claude.ai/artifac
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | (lot bus n438) EN PROD 02:21:41Z (v8h 563ba21285) — FERMÉE : CTRL, M3 paie, M8 controle-prod ; les 8 clés smart AUS (allumages plus tard, une à une) |
 | 443 | [banc] komm-lesen-seite-pglite ③ instable : faelligkeit.rest_minuten (horloge réelle) non neutralisé, décalé d'1 min entre lecture entière et paginée (suite-A v8h T2 ; 6/6 verts seuls sur v8h et 71d1) | à ouvrir par M8 | (pile v8i 3208db2310) GO PROD CTRL 03:58Z ; préavis M3, fenêtre 04:13Z |
 | 445 | [constat] DÉFAUT EN PROD (contrôle M8 élargi) : sous planung:bestaetigte_schicht_schutz_1119 = an (relu M6 02:20Z), une Schicht confirmée puis retirée sans renvoi montre encore « offen » + Bestätigen/Ablehnen, « Dein Status », le compte de la semaine et « Nach der Schicht » à la MA ; lots M6 hf-entzogen-karte-1119/-2/-3 jamais posés (15/27 rouges sur 71d1, M8 uw5g) | m6/hf-entzogen-karte-3-1120 @9fbb96ed11 → recalage M8 m8/nuit-entzogen-karte-v8h-1122 | (pile v8i 3208db2310) GO PROD CTRL 03:58Z ; préavis M3, fenêtre 04:13Z |
-| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) RENDU M8 we5j @5cc6df3d56 sur 563b ; OUI M3 9cd0 (lohn = urlaubKuerzungRepository +11, cloche sans montant, clé urlaub AUS ; bancs paie 941 fichiers 0 rouge déjà rendus) ; ln:foto_pdf = an dans 1050 → dépôt LN MA change en prod (P75 voulu), CTRL l'écrit dans le verdict v8j avec banc P75 vert ; delta t36 _p75-maplan.js validé par CTRL dans sa revue ; attend revue CTRL ; tête de v8j |
+| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) CONFORME CTRL s4pz 03:58Z pour v8j (164 fichiers 1804 tests 0 rouge ; delta t36 VALIDÉ ; P75 verts) + OUI M3 9cd0 ; CHANGE en prod à la pose : ln:foto_pdf=an → photo LN convertie en PDF ; contraste ma-gold ; comptes onglets FG ; message débit chat 42501 ; inertes : cloche Urlaubskürzung, ancre K7 ; @5cc6df3d56 tête de v8j |
 | 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) CONFORME CTRL 3wlm (4b7995836a, 2 bancs, 9 + 1 it.fails) ; pour v8j |
 
 ## Dans la pile v8g (en tests) (2)
