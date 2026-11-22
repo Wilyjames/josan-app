@@ -20,7 +20,7 @@ Referenz: `StammdatenSchirm.jsx` (`plan / aus_schicht_entfernt`, Austritt) schre
 
 `details.maId` wird HINZUGEFÜGT. Der Name (`vorher` / `nachher`, `betroffene`) bleibt, nichts wird entfernt.
 
-- Die Kennung ist die der ZELLE (`e.entferntId`, `effektivePerson(zelle).maId`, `altId`).
+- Die Kennung ist die, die die ZELLE trägt: `zellenKennung(zelle, feld)` in `setP` (nicht `e.entferntId` — das rät bei einer Zelle ohne Kennung den ersten Namensvetter; Review M8), `effektivePerson(zelle).maId` in `delP`, `altId` in `meldeEntfernt`.
 - Trägt die Zelle keine Kennung: der Name zählt nur, wenn er genau EINE Person bezeichnet; sonst `maId: null` (ein Namensvetter wird nie geraten).
 
 **AUS:** exakt die `details` von heute (dasselbe Objekt, kein Feld `maId`).
@@ -36,7 +36,7 @@ Alte Zeilen werden nicht nachgetragen.
 ## Dateien
 
 - `src/modules/einsatzsteuerung/entferntMaId.js` (neu).
-- `src/legacy/App.jsx` — 6 Zeilen ersetzt (Import + 3 Stellen), 22520 Zeilen.
+- `src/legacy/App.jsx` — 5 Zeilen ersetzt (Import l. 143 ; l. 9558, 9561, 9750, 9840), 22520 Zeilen.
 
 ## Beweis
 

@@ -140,7 +140,7 @@ import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisS
 //  la ligne de Verlauf ; `entzugGrund` donne au retiré son motif.
 // ============================================================
 import { effektivePerson, empfaengerWechsel, empfaengerSpur, entzugGrund, bestaetigteDerSchicht, zwillingNeuBestaetigen }
-  from "../modules/einsatzsteuerung/personen.js"; import { entferntMitMaId } from "../modules/einsatzsteuerung/entferntMaId.js";   /* 22.11 · plan:schicht_entfernt_maid_1122 */
+  from "../modules/einsatzsteuerung/personen.js"; import { entferntMitMaId, zellenKennung } from "../modules/einsatzsteuerung/entferntMaId.js";   /* 22.11 · plan:schicht_entfernt_maid_1122 */
 //  W3 (clause 241 ③) : le champ des noms PROPOSE au lieu de refuser. Il tient
 //  la frappe lui-même (la loi d'écho de StabilesFeld), ne pose que des valeurs
 //  RÉSOLUES, et rend le refus SOUS le champ au lieu de le crier par un toast.
@@ -9747,7 +9747,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // prévient de nouveau, au lieu de se taire.
       zuweisNotifFreigeben(bi,pi,d,e.entfernt);
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:e.entfernt,nachher:null,
-        details:entferntMitMaId({woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null},{maId:e.entferntId,name:e.entfernt,stammdaten:data.stammdaten})}).catch(()=>{});}   /* 22.11 (AUS) : + details.maId */
+        details:entferntMitMaId({woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null},{maId:zellenKennung(zelle,f),name:e.entfernt,stammdaten:data.stammdaten})}).catch(()=>{});}   /* 22.11 (AUS) : + details.maId */
     // Le destinataire NEUF. La clef de déduplication porte l'identifiant
     // EFFECTIF (`abMaId || maId`), pas celui de la colonne écrite.
     wechsel.neu.forEach(p=>{
