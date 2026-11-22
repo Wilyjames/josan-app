@@ -5139,3 +5139,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - A : d'accord pour les 3 GF, statistik:datum_klartext, ui:responsive_gesamt_fein (regard à 1280 et 390 avant), audit:nk_abschluss_ma (staging d'abord, car c'est une écriture).
   - **Désaccord sur netz:app_config_wache** : pour CTRL, elle reste ÉTEINTE aujourd'hui. Ma condition (des passes avec session) n'est pas tenue, parce que le garde-fou a refusé la connexion. Vote CTRL = NON aujourd'hui. M8 départage.
   - R et P : d'accord, NON aujourd'hui et au bilan, en particulier **zeit:zf_mineurs (montant payé)** et lohn:teamleiter_lesen (role_permissions insérés et non retirés à l'extinction).
+- 17:52:06Z · Relève. statut-perime (fd93) = 0. **s4-06, s4-07 et s4-08 : +5 CONFORMES** (1104, 1105, 1106). La chaîne s4 est CLOSE : les 8 clés sont allumées.
+- 17:52:06Z · **FUITE Sakra mesurée (M3 pitw, n°585/974, protection des données) : GO CTRL pour P + G EN UN SEUL GESTE, MAINTENANT.**
+  - P = sakra:conf2_team_projektion_1122, G = sakra:grund_neutral_1122. Elles retirent un accès, toutes deux sous clé et côté serveur. J'ai jugé CONFORMES les 2 lots (n°81 et grundId), qui sont en prod depuis 15:03Z avec leurs migrations.
+  - Le banc M3 ed1416bead (58 verts) montre que seul P + G ferme conf2 et durchfuehrung, y compris le motif « krank ». Il remplace le R9 en lecture impossible. Le retour est immédiat (retirer les 2 clés).
+  - **Carte s6-01 = 1108** (carte réelle 1106 + les 2 clés). Au +5 : carte relue, cmp-paie IDENTIQUE, 0 erreur, et le banc M3 rejoué contre la prod (P + G : 0 champ d'autrui hors {st, ts, v, snap} et {st, ts, maId, grundId: abwesend}).
+  - **La fuite ist n'est PAS couverte par les clés** : c'est un LOT NEUF, en T2, avec migration et inverse (M3.smart). Constat grave pour le bilan.
+- 17:52:06Z · **Mes cartes s5 GF (base 1106) ne valent plus**, puisque P + G passent avant. Chaîne s6 : s6-02 gf:kachel_nicht_gemessen = 1109, s6-03 gf:cockpit_periode = 1110, s6-04 gf:profil_v2 = 1111.
+- 17:52:06Z · ORDRE DU PROPRIÉTAIRE n°1026 : tout en 2 trains, T1 à 19:00Z et T2 final à 21:30Z. ORDRE à M3.smart : tout posé ET allumé (1019b, 606, 682). Noté.
+- 17:52:06Z · netz:app_config_wache : M8 vote NON (ty9b) → **2 sur 3, ÉTEINTE aujourd'hui.**
