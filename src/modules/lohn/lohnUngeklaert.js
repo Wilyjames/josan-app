@@ -3,7 +3,8 @@
 //  Sous AN, un élément sans maId au nom porté par plusieurs fiches n'est attribué à AUCUNE (jamais deviné) :
 //  il n'est ni payé ni retenu. Trois sources, déjà posées par les portes :
 //   · les Anträge du mois (`kategorienOffeneAntraege`, lohnGruppeKategorien.js) ;
-//   · les retenues (`res.abzuegeOffen`, lohnGruppeAbzuege.js — `mitAbzuegen`) ;
+//   · les retenues (`res.abzuegeOffen`, lohnGruppeAbzuege.js — `mitAbzuegen`) : sans maId → `abzuege` (nom partagé) ;
+//     AVEC maId (w12e, grund « keine Lohnzeile im Monat » : la fiche n'a pas de ligne ce mois) → `abzuegeOhneZeile` ;
 //   · les Schichten (`doppelzeilenUngeklaert`, doppelzeile.js), avec le filtre de `berechneLohnMonat`.
 //  AUS : `null` — l'écran n'affiche rien.
 // ============================================================
@@ -13,7 +14,7 @@ import { doppelzeilenUngeklaert } from "./doppelzeile.js";
 import { zaehltMit } from "./logic.js";
 import { monthKey } from "../../lib/dates.js";
 
-/** `{ antraege, abzuege, schichten }` du mois, ou `null` sous AUS. */
+/** `{ antraege, abzuege, abzuegeOhneZeile, schichten }` du mois, ou `null` sous AUS. */
 export function lohnUngeklaert({ sd, monat, antraege = [], einsaetze = [], res = null, konfig = null, statusMap = null } = {}) {
   if (!lohnGruppeMaIdAn()) return null;
   const S = sd || {};
@@ -28,9 +29,11 @@ export function lohnUngeklaert({ sd, monat, antraege = [], einsaetze = [], res =
       gesehen.add(k); offeneAntraege.push(a);
     }
   }
-  const abzuege = (res && Array.isArray(res.abzuegeOffen)) ? res.abzuegeOffen : [];
+  const offen = (res && Array.isArray(res.abzuegeOffen)) ? res.abzuegeOffen.filter(Boolean) : [];
+  const abzuege = offen.filter((x) => !x.maId);           // sans fiche : nom partagé, ohne Mitarbeiter-ID
+  const abzuegeOhneZeile = offen.filter((x) => x.maId);   // a SA fiche, mais pas de ligne de paie ce mois (w12e)
   const zaehlt = (e) => !!(e && e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, konfig, statusMap));
   const ids = new Set(doppelzeilenUngeklaert(einsaetze || [], zaehlt, S));
   const schichten = (einsaetze || []).filter((e) => e && ids.has(e.id));
-  return { antraege: offeneAntraege, abzuege, schichten };
+  return { antraege: offeneAntraege, abzuege, abzuegeOhneZeile, schichten };
 }

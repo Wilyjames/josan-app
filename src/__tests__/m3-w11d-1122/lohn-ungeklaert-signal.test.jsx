@@ -60,6 +60,32 @@ describe("AN — le Lohn-Monat dit ce qui n'est à personne", () => {
   });
 });
 
+describe("AN — w11d3 : la retenue AVEC maId sans ligne du mois n'est pas « ohne Mitarbeiter-ID »", () => {
+  const MIT_ID = { rows: [], abzuegeOffen: [{ name: H2.name, maId: H2.id, betrag: 30, bezeichnung: "Vorschuss", grund: "keine Lohnzeile im Monat" }] };
+  it("la liste la range à part", () => {
+    setze(true);
+    const u = lohnUngeklaert({ ...props(), res: MIT_ID });
+    expect(u.abzuege.length).toBe(0);
+    expect(u.abzuegeOhneZeile.length).toBe(1);
+  });
+  it("seule : le titre « ohne Mitarbeiter-ID » ne s'affiche pas, la sous-liste « Abzug ohne Lohnzeile im Monat » oui", () => {
+    setze(true);
+    const html = renderToStaticMarkup(<LohnUngeklaertSignal {...props()} antraege={[]} einsaetze={[]} res={MIT_ID} />);
+    expect(html).not.toContain("ohne Mitarbeiter-ID");
+    expect(html).toContain("Abzug ohne Lohnzeile im Monat");
+    expect(html).toContain("weder bezahlt noch abgezogen");
+    expect(html).toContain("30,00 €");
+  });
+  it("avec l'autre : chacune sous SON titre", () => {
+    setze(true);
+    const html = renderToStaticMarkup(<LohnUngeklaertSignal {...props()} res={{ rows: [], abzuegeOffen: [...RES.abzuegeOffen, ...MIT_ID.abzuegeOffen] }} />);
+    const ohneId = html.indexOf("ohne Mitarbeiter-ID"), ohneZeile = html.indexOf("Abzug ohne Lohnzeile im Monat");
+    expect(ohneId).toBeGreaterThan(-1); expect(ohneZeile).toBeGreaterThan(ohneId);
+    expect(html.slice(ohneId, ohneZeile)).toContain("50,00 €"); expect(html.slice(ohneId, ohneZeile)).not.toContain("30,00 €");
+    expect(html.slice(ohneZeile)).toContain("30,00 €");
+  });
+});
+
 describe("AUS — rien, à l'octet", () => {
   it("liste nulle, rendu vide", () => {
     setze(false);

@@ -86,6 +86,7 @@ Code dans `src/modules/lohn/lohnGruppeZeile.js` ; dans `LohnBereich.jsx`, lignes
 - `lohnUngeklaert({ sd, monat, antraege, einsaetze, res, konfig, statusMap })` (`src/modules/lohn/lohnUngeklaert.js`) : AUS → `null`. AN → les Anträge sans maId au nom partagé (`kategorienOffeneAntraege`, chaque fiche vivante ou partie, dédoublonnés), les retenues `res.abzuegeOffen`, les Schichten `doppelzeilenUngeklaert` (filtre du mois de `berechneLohnMonat`).
 - `LohnUngeklaertSignal.jsx` : « ⚠ Nicht zugeordnet — gleicher Name, ohne Mitarbeiter-ID » + « Diese Einträge werden weder bezahlt noch abgezogen, bis die Mitarbeiter-ID gesetzt ist. » ; rien d'ouvert ou AUS : `null` (aucun nœud). Monté dans le Lohn-Monat devant `AbwesenheitHinweise` (une ligne REMPLACÉE ; import sur la ligne d'import de w11) ; LohnBereich.jsx reste à 2807 lignes.
 - `audit-schirm-rendu` ⑨ : `lohn/LohnUngeklaertSignal` ajouté à VIDE_PAR_DESSEIN (ligne remplacée).
+- w11d3 : `res.abzuegeOffen` porte aussi (w12e) des retenues AVEC maId, grund « keine Lohnzeile im Monat » (la fiche n'a pas de ligne ce mois) : rangées à part (`abzuegeOhneZeile`), sous « ⚠ Abzug ohne Lohnzeile im Monat » ; le titre « ohne Mitarbeiter-ID » ne couvre plus que ce qui est sans maId.
 - Banc : `src/__tests__/m3-w11d-1122/lohn-ungeklaert-signal.test.jsx` (rouge sur la fusion 0f5ca671d4 + 07322d527a).
 
 ## Réserve (reste à faire, AUS comme AN)
