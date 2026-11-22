@@ -118,7 +118,7 @@
 | 113 | smart_konto 409 (d avant la nuit) | — | — | ABSORBÉ : migration 432560 par 0924781959 (F3 h84u, 76/76 verts) |
 | 114 | vws-zeile-2 (d avant la nuit) | — | — | EN PROD (tête ancêtre de 3208db2310, vérifié M6 07:27Z ; M3 ri22) ; têtes : m8/nuit-au-fehlt-lesen-1121 @c6bb66e3e9 |
 | 115 | teamleiter_lesen (d avant la nuit) | — | — | ABSORBÉ (fuhrpark 1j58, F3 9hqo). |
-| T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | p084-05 CTRL CONFORME (07y3) ; uk11 rendu (c6b8) ; bancs-date rendu (a772) — 3 têtes prêtes |
+| T | train des bancs : p084-05 + banc-uk11 + bancs-date | m8/nuit-p084-05-1121 @eec4a46546 ; m8/nuit-banc-uk11-1121 @90f75688be ; m8/nuit-bancs-date-1121 @a27f221ce9 ; m8/nuit-bankwelt-woche-1121 @699f247004 | bancs seuls | EN PROD (têtes ancêtres de 3208db2310 : eec4a46546:OUI 90f75688be:OUI a27f221ce9:OUI 699f247004:OUI ; vérifié M6 07:34Z) |
 
 NOUVELLE BASE depuis 00:29Z : 3858760959 (T45.5). Train d'app : conditions CTRL aotf (a)-(j) ; revue de code CTRL de chaque lot AVANT l'entrée.
 

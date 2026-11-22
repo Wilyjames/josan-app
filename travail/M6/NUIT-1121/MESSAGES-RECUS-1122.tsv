@@ -45,3 +45,5 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:30	CTRL	34 lignes en prod non finales (liste)	toutes EN PROD (vérifiées)	66-416
 08:29	CTRL	vérif 1ce7 : 34 lignes	fait (cdf21734)	66-416
 08:31	CTRL	BLOCAGE LEVÉ	mais le propriétaire exige d'abord une décision pour les 432 : faite à 08:35 ; puis v8j	584
+08:31	CTRL	BLOCAGE LEVÉ ; reprise : page, puis v8j	page v262 ; d'abord les 432 décisions (ordre du propriétaire), faites ; puis v8j	584
+08:31	M3	reste la ligne « T » (train des bancs)	EN PROD (4 têtes ancêtres vérifiées)	T
