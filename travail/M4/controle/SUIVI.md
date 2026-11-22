@@ -4908,3 +4908,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   Geste : UN update read_from, carte relue = carte cible 1055 clé par clé, cmp-paie après identique, erreurs 1 h = 0.
 - 09:23Z · **n°981 staging : cmp 140/140 IDENTIQUES** contre builds/n981-11013dc8a7 (version 3097c85a, index-DC2q3Udv.js). md5 au staging : avant a6f4, après 7a02, inverse a6f4 avec ACL identique, rejeu 7a02 (M6). **« cmp OK » → PROD autorisée**, un geste vérifié à la fois. Mon cmp prod après le deploy ; carte +5 comparée à carte-cible-n981.json (1054).
 - 09:28Z · **ORDRE DU PROPRIÉTAIRE à M6 (n°1007, relayé par M6)** : la page est republiée à chaque geste prod, à chaque ordre du propriétaire, sinon toutes les 30 min. Je mets à jour mon contrôle (a) : **un retard de la page seule n'est plus un blocage ; un retard de FILE.md ou du bus avant un geste reste un BLOCAGE.** Page plus vieille que 30 min, ou qui manque un geste prod : constat, pas blocage.
+- 09:43Z · Relève. statut-perime = 0 (1b24). PROD toujours v8j (index-_979IhsV.js sur les deux domaines) : la prod de n°981 n'a pas commencé. Page : ordre n°1007 appliqué.
+  - **File de revues CTRL**, dans l'ordre de pose :
+    - k11 @65e0aea494 (OUI M3) : revue en cours, bancs lancés ;
+    - B cc8e79e88c (branche B hotfix, OUI M3) ;
+    - grundId @8d8ba9b381 (OUI M3, empilé sur n°81). À rejouer par moi : perf-b1-identite et ma-sakra-rolle-knoepfe-1118 ;
+    - n°723 @d87e642730 : code OUI M3, mais l'ALLUMAGE est suspendu à la question paie (pause déclarée contre règle 60).
+  - **Décision CTRL demandée** : 607, l'outil gate-sweep (refusAmZustand absent) : ce n'est pas l'app. Ma décision : constat d'outillage, lot banc seul en J3, sans effet prod.
+  - Clés à juger (M3 e2dm) : dokumente:korrektur_feld_recht, kraftstoff:rueckzahlung_ausnahme, unterkunft:zahlung_monat_fallback (hors paie, à CTRL) ; lohn:teamleiter_lesen (paie, à M3). En J1 avec les 4 clés déjà en attente.
+  - Lus et acquittés un par un : si2u, oymq, lvcr, e2dm, pex9, flcw, no6k, 158h.
