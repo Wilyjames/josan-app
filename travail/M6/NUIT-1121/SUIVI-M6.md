@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 17:32 (Berlin). 1021 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 17:33 (Berlin). 1021 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -1001,7 +1001,7 @@ Mis à jour : 22/11 17:32 (Berlin). 1021 lots. Page : https://claude.ai/artifact
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 20 | mitteilung-loeschen-glocke | (482128f816, mémoire) | M6 16:31:53Z : RENDU M8 paquet C (b670) : DÉFAUT ABSENT en prod, banc seul m8/nuit-mitteilung-loeschen-glocke-mesure-1122 @55a68483c3, 9/9 verts (l'écran actuel n'a pas de 🗑 ; MsgsView n'est plus monté). Relecture du banc : M3 ou CTRL. Au bilan : code mort MsgsView ; cas voisin ABSAGE/NOTFALL supprimé par le MA, cloche restante (garder l'alerte probablement voulu). — avant : RÉINTÉGRÉ (propriétaire 07:37Z, rien ne se perd) : le besoin (retirer la cloche quand un message est supprimé) est repris sur l'écran de messages ACTUEL ; M8 mesure J2 si le défaut existe → lot neuf v8m ; sinon couvert. Avant : RETIRÉ (lhn2), MsgsView n'est plus monté ; état précédent : RETIRÉ (lhn2) : MsgsView n'est plus monté (portail anfrZiel mort) ; jamais posé |
+| 20 | mitteilung-loeschen-glocke | (482128f816, mémoire) | M6 16:32:48Z : FERMÉ (preuve, CONFORME M3 qraw). Le banc @55a68483c3 entre dans la pile du train 19:00Z, sans clé. NOTFALL : la cloche reste, voulu (M3). ABSAGE retirée par le MA : question au propriétaire au bilan (cloche « zurückgezogen » ?). — avant : M6 16:31:53Z : RENDU M8 paquet C (b670) : DÉFAUT ABSENT en prod, banc seul m8/nuit-mitteilung-loeschen-glocke-mesure-1122 @55a68483c3, 9/9 verts (l'écran actuel n'a pas de 🗑 ; MsgsView n'est plus monté). Relecture du banc : M3 ou CTRL. Au bilan : code mort MsgsView ; cas voisin ABSAGE/NOTFALL supprimé par le MA, cloche restante (garder l'alerte probablement voulu). — avant : RÉINTÉGRÉ (propriétaire 07:37Z, rien ne se perd) : le besoin (retirer la cloche quand un message est supprimé) est repris sur l'écran de messages ACTUEL ; M8 mesure J2 si le défaut existe → lot neuf v8m ; sinon couvert. Avant : RETIRÉ (lhn2), MsgsView n'est plus monté ; état précédent : RETIRÉ (lhn2) : MsgsView n'est plus monté (portail anfrZiel mort) ; jamais posé |
 | 108 | netz:app_config_wache (enquête 34ce : saine) | — | M6 16:27:55Z : agent R9 M6 lancé 16:3xZ au staging, 4 passes (sans session→connexion, déconnexion→reconnexion, session expirée→relance, hors ligne→retour). Puis carte CTRL, allumage EN DERNIER et SEUL. — avant : EN DERNIER et SEULE ; 4 passes de staging manquent |
 | 141 | [lot] marque « Zuvor bestätigt von X » absente du raster de la semaine (HF8) (8yym, 80l2) | — | à vérifier : sans doute = n°16 (OUI propriétaire « ersetzt am », cupy) |
 | 145 | [constat] écran Personal ~11 s en squelette quand la lecture de state:verwaltung tombe (hérité) (pnp7, geyv, ig69) | — | MESURÉ (1a7s) : reprises postgrest-js 1·2·4 s → lot n°202 |
