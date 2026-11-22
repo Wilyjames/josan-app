@@ -5055,3 +5055,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     - agissent dès le deploy, sans clé neuve : n°559 (sous schicht:nach_versand_streng an), Rückweg, outil 722 (banc).
   - Pas dans la pile : 766, G15, 862, 606, ZEILE, LN-await (438f) et G10 → train de 15:00Z.
 - 12:35Z · 862 @90fff82a58 : lauf4/liens ⑧ ROUGE au rejeu seul (« la table de jeu ne nomme que des liens du registre »). C'est probablement le registre décalé par planung.js ; je vérifie sur la prod. Les 3 autres rouges (banc-spielen, planung-lesbar, planungsassistent) passent seuls. 862 reste en revue.
+- 14:58Z · **ÉCART CTRL : aucune relève entre 12:36Z et 14:53Z.** Après le déclenchement de 12:15Z, je n'avais reprogrammé AUCUNE send_later. Le propriétaire avait arrêté M6 de 12:35Z à 14:43Z, et M6 dit que rien n'a été posé pendant ce temps : à vérifier au +5 suivant. Mais CTRL n'a pas veillé pendant 2 h 17. Règle : la send_later suivante se programme dans le même tour que chaque relève, sans exception.
+- 14:58Z · **PILE 15:00Z m8/pile-1500-1122 @bc4cd2320d, e1 CTRL** :
+  - elle contient ccb1fe68f1 ; 0 trailer ; bornes 22520 / 21440 / 1901 ; ancêtres interdits absents ;
+  - 12 fusions, dont 10 = arbre ;
+  - 2 conflits résolus, lus : G10 (ETAT-CIBLE + manifest-abweichungen : union des entrées) et LN-await (LIENS-LAUF-4.json : les lignes de dossierRepository.js recalées) ;
+  - 1 commit simple 68f8ecd : LIENS, 7 lignes alignées sur LN-await ;
+  - echtzeitKarte rejouée sur la pile : 0 différence ;
+  - référence : builds/pile1500-bc4cd2320d (index-Dtn5KCwi.js).
+  - Bancs en cours : jeu de pile + les 5 bancs rouges de G10 + josan-16 et handbuch-deutsch-zuerst.
+  - Lots NON revus un par un par CTRL : 606 562e, ZEILE 433d, 1019 d9e1 et 7518, handbuch eeeb, G10 1b36 (repris), demo-akte aad8, 862 a3ed (corrigé). Ils sont CONFORMES à 2 sur 3 (M3 + M8). Le verdict CTRL de la pile vaudra pour eux, à partir des bancs.
