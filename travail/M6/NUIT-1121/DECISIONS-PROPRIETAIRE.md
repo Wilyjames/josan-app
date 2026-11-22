@@ -1,0 +1,1 @@
+- 22.11 19:2xZ (à F3, relais M8 pvjf) : « Non c est avec opus 5.5 » — la clause 548 (Sonnet 5 / Opus 5) ne s'applique pas aux fenêtres de ce soir.
