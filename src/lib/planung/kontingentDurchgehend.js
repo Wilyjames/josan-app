@@ -32,11 +32,11 @@
 // ============================================================
 import { kontingentAn, kontingentSperreAn, kontingentUrteil, kontingentText, kontingentFreigabe,
   kontingentFreigabeVormerken, kontingentFreigabeEntfernen, kontingentFreigabenErsetzen, kontingentFreigabeEreignis,
-  _kontingentFreigabeHoererSetzen, kontingentToleranz, durchgehendSchalterAn, kontingentWochenMerken, kontingentMonatAn,
+  _kontingentFreigabeHoererSetzen, kontingentToleranz, durchgehendSchalterAn, kontingentWochenMerken, kontingentMonatAn, kontingentWochenErgaenzen,
   KONTINGENT_DURCHGEHEND_SCHALTER, KONTINGENT_FREIGABE_WO, KONTINGENT_TEXT, STUFE } from "./vertragsKontingent.js";
 import { weekAuslastung, weekEinsaetze, geplanteSchicht } from "../woche.js";
 import { namensSchluessel, clean } from "../format.js";
-import { maByName } from "../lohn.js";
+import { maByName } from "../lohn.js"; import { weekTagFor } from "../dates.js";
 
 export { KONTINGENT_DURCHGEHEND_SCHALTER };
 /** Au plus tant de semaines par lecture (la RPC refuse au-delà). */
@@ -81,7 +81,7 @@ let pauseBis = 0;
  *  d'autres) et, sous AN, relit une fois les Freigaben durables des semaines chargées. */
 export function kontingentDurchgehendMerken({ sd = null, weeks = null, dispo = true } = {}) {
   sdAktuell = sd || null; dispoAktuell = dispo !== false; kontingentWochenMerken(weeks); wochenAktuell = new Map((weeks || []).filter((w) => w && clean(w.tag)).map((w) => [clean(w.tag), w]));   // HF2b 20.11 : les semaines de l'écran, base de la porte quand la page n'en a pas
-  if (!dispo || !kontingentDurchgehendAn()) return null;   // HF2b 20.11 : un Mitarbeiter ne lit pas les Freigaben (la RPC les réserve à la Disposition : 403)
+  if (!dispo || !kontingentDurchgehendAn()) return null; kontingentMonateVorladen();   // 22.11 (8) : les semaines du mois que la page n'a pas (clé du mois ; AUS : rien) · HF2b 20.11 : un Mitarbeiter ne lit pas les Freigaben (la RPC les réserve à la Disposition : 403)
   if (Date.now() < pauseBis) return null;
   const tags = [...new Set((weeks || []).map((w) => clean(w && w.tag)).filter((t) => t && !geladen.has(t)))];
   if (!tags.length) return null;
@@ -200,7 +200,7 @@ export async function kontingentSchreibTor({ tag = null, alt = null, neu = null,
   if (!durchgehendSperreAn(schalter)) return null; if (!dispoAktuell && kontingentMonatAn(schalter)) return null;   // AUS : rien n'est lu ni jugé · HF 22.11 (4, clé planung:vertrag_kontingent_monat_1122) : un compte Mitarbeiter ne planifie personne, la porte ne l'arrête jamais
   const stamm = sd || sdAktuell;
   if (!stamm || !neu || !Array.isArray(neu.blocks)) return null;
-  const woche = clean(neu.tag) || clean(tag) || montagVon(neu) || "";
+  const woche = clean(neu.tag) || clean(tag) || montagVon(neu) || ""; await kontingentMonatSichern(neu, schalter);   // 22.11 (8) : le mois compté en entier (clé du mois ; AUS : aucune lecture)
   const basis = alt && Array.isArray(alt.blocks) ? alt : (wochenAktuell.get(woche) || null);   /* HF2b 20.11 (ordre du propriétaire) : SANS base de fusion, la porte jugeait chaque heure de la semaine comme neuve et refusait tout geste ; elle juge contre la semaine de l'écran (aucune relecture : le CAS du n°428 reste intact) — semaine inconnue de l'écran (copie, import vers une autre semaine) : tout est neuf, comme avant */
   const offen = kontingentUeberschreitungen({ alt: basis, neu, sd: stamm, toleranz: kontingentToleranz(schalter), tt });
   if (!offen.length) return null;
@@ -213,8 +213,8 @@ export async function kontingentSchreibTor({ tag = null, alt = null, neu = null,
 }
 
 /** Bancs seulement. */
-export function _durchgehendFuerBank({ lesen = null, setzen = null, zuruecknehmen = null, protokoll = null, sd = undefined } = {}) {
-  bank = { lesen, setzen, zuruecknehmen, protokoll }; geladen.clear(); pauseBis = 0; anfrage = null;
+export function _durchgehendFuerBank({ lesen = null, setzen = null, zuruecknehmen = null, protokoll = null, sd = undefined, wochenLesen = null } = {}) {
+  bank = { lesen, setzen, zuruecknehmen, protokoll, wochenLesen }; geladen.clear(); pauseBis = 0; anfrage = null; nachgeladen.clear(); kontingentWochenErgaenzen(null);
   if (sd !== undefined) sdAktuell = sd;
 }
 export function _durchgehendLetzteSpeicherung() { return letzteSpeicherung; }
@@ -264,4 +264,64 @@ export function kontingentWocheSperre({ alt = null, neu = null, sd = null, schal
       .filter((o) => !kontingentFreigabe(o.maRef, woche));
     return rest.length ? `${rest.map((o) => `${o.name}: ${o.text}`).join("; ")} — ${tt(KONTINGENT_FREIGABE_WO)}` : "";
   } catch { return ""; }
+}
+
+// ============================================================
+//  HOTFIX 22.11.2026 (8) · LE MOIS EST COMPTÉ EN ENTIER À LA PORTE D'ÉCRITURE.
+//  Le jugement au mois ne connaissait que les semaines chargées par la page (les premières secondes
+//  après l'ouverture, une semaine d'archive) : un dépassement pouvait passer sans Freigabe.
+//  Avant de juger, la porte lit les semaines du mois que la page n'a pas — UNE lecture groupée
+//  (`wochenLesen`, sans toucher la base de fusion), gardée 2 minutes. Une semaine que la page tient
+//  l'emporte toujours (elle porte les gestes pas encore relus). Lecture tombée : la porte juge avec
+//  ce qu'elle connaît. Sous la clé planung:vertrag_kontingent_monat_1122 ; éteinte : aucune lecture.
+// ============================================================
+const nachgeladen = new Map();   // tag → { bis, woche }
+const NACHGELADEN_MS = 120000;
+/** Les tags des semaines qui touchent les mois civils de la semaine `week` (lundi → dimanche), dans l'ordre. */
+export function monatsWochenTags(week) {
+  const iso = montagVon(week); if (!iso) return [];
+  const [j, m, t] = iso.split("-").map(Number); const mo = new Date(j, m - 1, t); if (isNaN(mo)) return [];
+  const so = new Date(j, m - 1, t + 6); const tags = [];
+  for (const [jj, mm] of [[mo.getFullYear(), mo.getMonth()], [so.getFullYear(), so.getMonth()]]) {
+    const erster = new Date(jj, mm, 1); const letzter = new Date(jj, mm + 1, 0);
+    const d = new Date(jj, mm, 1 - ((erster.getDay() + 6) % 7));
+    for (; d <= letzter; d.setDate(d.getDate() + 7)) { const tag = weekTagFor(new Date(d)); if (tag && !tags.includes(tag)) tags.push(tag); }
+  }
+  return tags;
+}
+/** Lit ce qui manque du mois de `neu` et le donne au jugement. Rend le nombre de semaines lues (0 : rien à lire, clé éteinte). Ne lève jamais. */
+export async function kontingentMonatSichern(neu, schalter = null) {
+  try {
+    if (!kontingentMonatAn(schalter) || !neu) return 0;
+    const tags = monatsWochenTags(neu).filter((t) => t !== clean(neu.tag) && !wochenAktuell.has(t));
+    const fehlen = tags.filter((t) => !(nachgeladen.has(t) && Date.now() < nachgeladen.get(t).bis));
+    if (fehlen.length) {
+      try {
+        const lesen = bank.wochenLesen || (async (liste) => (await import("../../data/repositories/planung.js")).wochenLesen(liste, { basis: false }));
+        const r = await lesen(fehlen);
+        fehlen.forEach((t, i) => nachgeladen.set(t, { bis: Date.now() + NACHGELADEN_MS, woche: (r && r[i]) || null }));
+      } catch { /* lecture tombée : on juge avec ce qu'on connaît */ }
+    }
+    extraSetzen();
+    return fehlen.length;
+  } catch { return 0; }
+}
+
+const extraSetzen = () => kontingentWochenErgaenzen([...nachgeladen.entries()].filter(([t, x]) => x && x.woche && !wochenAktuell.has(t)).map(([, x]) => x.woche));
+/** À chaque changement des semaines de la page (Disposition) : précharge, sans attendre, les semaines des mois
+ *  affichés que la page n'a pas — la pastille et les jugements de l'écran comptent alors le mois entier.
+ *  Une lecture groupée, au plus 60 semaines, une seule fois par 2 minutes et par semaine. Ne lève jamais. */
+export function kontingentMonateVorladen(schalter = null) {
+  try {
+    if (!kontingentMonatAn(schalter)) return null;
+    const tags = new Set();
+    for (const w of wochenAktuell.values()) for (const t of monatsWochenTags(w)) if (!wochenAktuell.has(t)) tags.add(t);
+    const fehlen = [...tags].filter((t) => !(nachgeladen.has(t) && Date.now() < nachgeladen.get(t).bis)).slice(0, 60);
+    extraSetzen();
+    if (!fehlen.length) return null;
+    fehlen.forEach((t) => nachgeladen.set(t, { bis: Date.now() + NACHGELADEN_MS, woche: null }));   // en vol : pas de seconde lecture
+    const lesen = bank.wochenLesen || (async (liste) => (await import("../../data/repositories/planung.js")).wochenLesen(liste, { basis: false }));
+    return Promise.resolve(lesen(fehlen)).then((r) => { fehlen.forEach((t, i) => nachgeladen.set(t, { bis: Date.now() + NACHGELADEN_MS, woche: (r && r[i]) || null })); extraSetzen(); return fehlen.length; })
+      .catch(() => { fehlen.forEach((t) => nachgeladen.delete(t)); return 0; });
+  } catch { return null; }
 }

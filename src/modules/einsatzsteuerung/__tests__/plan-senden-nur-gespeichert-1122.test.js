@@ -53,22 +53,22 @@ describe("ce que l'écran porte et que le serveur n'a pas", () => {
 describe("la porte de « Plan senden »", () => {
   const ecran = woche({ 0: "Anna Testperson", 1: "Anna Testperson" });
   it("clé ÉTEINTE : rien n'est lu, rien n'est refusé (hier)", async () => {
-    expect(await planNichtGespeichert(ecran, { basis: () => { throw new Error("ne doit pas être lu"); }, warten: sofort })).toBe("");
+    expect(await planNichtGespeichert(ecran, { basis: () => { throw new Error("ne doit pas être lu"); }, warten: sofort, lesen: async () => null })).toBe("");
   });
   it("clé ALLUMÉE : l'écran en avance sur le serveur → le motif, avec les Schichten ; rien ne part", async () => {
     AN();
-    const r = await planNichtGespeichert(ecran, { basis: () => woche({ 0: "Anna Testperson" }), warten: sofort });
+    const r = await planNichtGespeichert(ecran, { basis: () => woche({ 0: "Anna Testperson" }), warten: sofort, lesen: async () => null });
     expect(r).toContain("noch nicht gespeichert"); expect(r).toContain("Anna Testperson (Di)"); expect(r).toContain("nichts gesendet");
   });
   it("clé ALLUMÉE : l'écriture arrive pendant l'attente → on envoie", async () => {
     AN(); let n = 0;
-    expect(await planNichtGespeichert(ecran, { basis: () => (++n < 3 ? woche({ 0: "Anna Testperson" }) : ecran), warten: sofort })).toBe("");
+    expect(await planNichtGespeichert(ecran, { basis: () => (++n < 3 ? woche({ 0: "Anna Testperson" }) : ecran), warten: sofort, lesen: async () => null })).toBe("");
   });
   it("clé ALLUMÉE : écran et serveur pareils → on envoie ; base inconnue ou lecture tombée → on envoie (jamais un blocage inventé)", async () => {
     AN();
-    expect(await planNichtGespeichert(ecran, { basis: () => ecran, warten: sofort })).toBe("");
-    expect(await planNichtGespeichert(ecran, { basis: () => null, warten: sofort })).toBe("");
-    expect(await planNichtGespeichert(ecran, { basis: () => { throw new Error("kaputt"); }, warten: sofort })).toBe("");
+    expect(await planNichtGespeichert(ecran, { basis: () => ecran, warten: sofort, lesen: async () => null })).toBe("");
+    expect(await planNichtGespeichert(ecran, { basis: () => null, warten: sofort, lesen: async () => null })).toBe("");
+    expect(await planNichtGespeichert(ecran, { basis: () => { throw new Error("kaputt"); }, warten: sofort, lesen: async () => null })).toBe("");
   });
 });
 

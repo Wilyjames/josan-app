@@ -339,7 +339,7 @@ function monatsSumme(k, sollMin, tol, opt) {
   let m = null;
   for (const mk of monate) {
     let ist = eigen.get(mk) || 0;
-    for (const w of wochenBekannt) if (!gleicheWoche(w, opt.week)) ist += minutenJeMonat(w, k).get(mk) || 0;
+    for (const w of [...wochenBekannt, ...wochenExtra.filter((x) => !wochenBekannt.some((y) => gleicheWoche(x, y)))]) if (!gleicheWoche(w, opt.week)) ist += minutenJeMonat(w, k).get(mk) || 0;   // 22.11 (8) : + les semaines du mois relues par la porte
     ist = Math.max(0, Math.round(ist));
     if (!m || ist > m.istMin) m = { schluessel: mk, istMin: ist, sollMin, prozent: ((ist - sollMin) / sollMin) * 100 };
   }
@@ -411,3 +411,8 @@ function monatKopf(u, wort, tt) {
   const [j, m] = String(u.monat.schluessel).split("-");
   return `${tt("Woche")} ${stundenText(u.istMin)} h · ${tt("Monat")} ${m}.${j}: ${stundenText(u.monat.istMin)} h / ${stundenText(u.monat.sollMin)} h ${wort}`;
 }
+
+// 22.11 (8) · les semaines du mois que la page n'a PAS chargées, relues par la porte d'écriture
+// (`kontingentMonatSichern`, kontingentDurchgehend.js). Une semaine que la page tient l'emporte toujours.
+let wochenExtra = [];
+export function kontingentWochenErgaenzen(weeks) { wochenExtra = (Array.isArray(weeks) ? weeks : []).filter((w) => w && Array.isArray(w.blocks)); }

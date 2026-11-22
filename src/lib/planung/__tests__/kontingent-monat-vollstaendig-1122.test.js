@@ -14,7 +14,7 @@ import { weekTagFor } from "../../dates.js";
 import { schalterLeserSetzen } from "../../schalterKarte.js";
 import { kontingentWochenMerken, _kontingentFreigabenLeeren, _kontingentRegelungLokalLeeren,
   KONTINGENT_SCHALTER, KONTINGENT_SPERRE_SCHALTER, KONTINGENT_DURCHGEHEND_SCHALTER, KONTINGENT_MONAT_SCHALTER } from "../vertragsKontingent.js";
-import { kontingentSchreibTor, kontingentDurchgehendMerken, kontingentMonatSichern, monatsWochenTags, _durchgehendFuerBank } from "../kontingentDurchgehend.js";
+import { kontingentSchreibTor, kontingentDurchgehendMerken, kontingentMonatSichern, kontingentMonateVorladen, kontingentWocheSperre, monatsWochenTags, _durchgehendFuerBank } from "../kontingentDurchgehend.js";
 
 const MINI = "Monat Testperson";   // Geringfügig 40 h / Monat
 const SD = { mitarbeiter: [{ id: "ma-m-1", name: MINI, vertrag: "geringfuegig_40" }] };
@@ -74,6 +74,21 @@ describe("la porte lit les semaines du mois que la page n'a pas", () => {
     lage(BASIS, [alt()]);
     await kontingentSchreibTor({ tag: neu().tag, alt: alt(), neu: neu(), sd: SD, lesen: async () => [] });
     expect(await kontingentMonatSichern(neu())).toBe(0);
+    expect(gelesen).toEqual([]);
+  });
+});
+
+describe("l'écran précharge les semaines du mois (la pastille et les jugements de l'écran comptent le mois entier)", () => {
+  it("clé ALLUMÉE : à l'arrivée des semaines de la page, une lecture groupée ; ensuite le jugement de l'écran voit 48 h sur 40", async () => {
+    lage(AN, [woche(16, 0)]);                       // `lage` appelle kontingentDurchgehendMerken → préchargement lancé
+    await kontingentMonateVorladen();               // déjà en vol : rien de plus
+    await new Promise((r) => setTimeout(r, 0));
+    expect(gelesen).toHaveLength(1);
+    expect(kontingentWocheSperre({ alt: woche(16, 0), neu: woche(16, 2), sd: SD })).toContain("Monat 11.2026: 48,0 h / 40,0 h Vertrag");
+  });
+  it("clé ÉTEINTE, ou compte Mitarbeiter : aucune lecture", async () => {
+    lage(BASIS, [woche(16, 0)]); await new Promise((r) => setTimeout(r, 0));
+    karte = AN; kontingentDurchgehendMerken({ sd: SD, weeks: [woche(16, 0)], dispo: false }); await new Promise((r) => setTimeout(r, 0));
     expect(gelesen).toEqual([]);
   });
 });

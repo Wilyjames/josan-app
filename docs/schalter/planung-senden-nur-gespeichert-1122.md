@@ -17,9 +17,8 @@ Avant la question « Einsatzplan an alle Eingeplanten senden? », l'écran est c
 - message : « Der Plan ist noch nicht gespeichert — es wurde nichts gesendet. N Schichten fehlen auf dem Server: Name (Tag), … Bitte die Seite neu laden und die Planung prüfen. »
 Base inconnue (semaine pas encore lue du serveur, démo) ou lecture tombée : on envoie comme hier — jamais un blocage inventé. Une Schicht du serveur absente de l'écran ne bloque pas.
 
-## Limites
-- La base est celle de CETTE page : un changement fait sur un autre appareil n'y est qu'après la relecture habituelle.
-- Aucune Bestätigung n'est lue ni écrite ici.
+## Le serveur est relu (22.11, 8)
+Quand la base de la page dit « pareil » (ou n'existe pas), la semaine est relue UNE fois au serveur juste avant la question (`readWeek`, sans toucher la base de fusion) : une Schicht qu'un autre appareil a retirée ne part pas non plus. Relecture tombée ou vide : la base de la page décide. Aucune Bestätigung n'est lue ni écrite ici.
 
 ## Allumer / revenir
 ```sql

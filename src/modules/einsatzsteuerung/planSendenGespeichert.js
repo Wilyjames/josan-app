@@ -14,14 +14,14 @@
 //  succès). Une Schicht de l'écran (case + personne) absente de cette base, encore après une
 //  courte attente (l'écriture part 400 ms après le geste) : rien ne part, le message dit
 //  lesquelles. Base inconnue ou lecture tombée : on envoie comme hier (jamais un blocage inventé).
-//  Ne lit aucun réseau, n'écrit rien.
+//  22.11 (8) : puis le SERVEUR est relu une fois (un autre appareil a pu retirer la Schicht). N'écrit rien.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { namensSchluessel } from "../../lib/format.js";
 import { DAYS_S } from "../../lib/dates.js";
 import { tt } from "../../i18n.js";
-import { planBasis } from "../../data/repositories/planung.js";
+import { planBasis, planungRepository } from "../../data/repositories/planung.js";
 
 export const SENDEN_NUR_GESPEICHERT_SCHALTER = "planung:senden_nur_gespeichert_1122";
 export function sendenNurGespeichertAn() { try { return schalterAn(SENDEN_NUR_GESPEICHERT_SCHALTER) === true; } catch { return false; } }
@@ -40,17 +40,22 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
  *  La porte de « Plan senden ». Rend "" (on envoie) ou le motif (rien ne part).
  *  `basis(tag)` : la semaine tenue du serveur ; `warten(ms)` : l'attente entre deux regards (banc).
  */
-export async function planNichtGespeichert(week, { basis = planBasis, warten = pause, runden = 8, schritt = 400 } = {}) {
+export async function planNichtGespeichert(week, { basis = planBasis, warten = pause, runden = 8, schritt = 400,
+  lesen = (tag) => planungRepository.readWeek(tag, { basis: false }) } = {}) {
   if (!sendenNurGespeichertAn() || !week || !week.tag) return "";
   try {
     let offen = [];
     for (let i = 0; i < runden; i++) {
       const server = basis(week.tag);
-      if (!server) return "";
+      if (!server) { offen = []; break; }
       offen = nichtGespeicherteSchichten(week, server);
-      if (!offen.length) return "";
+      if (!offen.length) break;
       await warten(schritt);
     }
+    // 22.11 (8) : la base de la page dit « pareil » (ou n'existe pas) — la vérité est le SERVEUR, relu une fois
+    // (sans toucher la base de fusion). Un autre appareil a pu retirer la Schicht. Relecture tombée ou vide : la base décide.
+    if (!offen.length) { try { const frisch = await lesen(week.tag); if (frisch) offen = nichtGespeicherteSchichten(week, frisch); } catch { /* la base a décidé */ } }
+    if (!offen.length) return "";
     const liste = offen.slice(0, 6).map((o) => `${o.name} (${tt(DAYS_S[o.tag])})`).join(", ");
     return `${tt("Der Plan ist noch nicht gespeichert — es wurde nichts gesendet.")} ${offen.length} ${tt(offen.length === 1 ? "Schicht fehlt auf dem Server" : "Schichten fehlen auf dem Server")}: ${liste}${offen.length > 6 ? " …" : ""}. ${tt("Bitte die Seite neu laden und die Planung prüfen.")}`;
   } catch { return ""; }

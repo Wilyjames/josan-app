@@ -38,8 +38,11 @@ Ordre du propriétaire : « Planung nach Vertrag créait des problèmes au nivea
 ## Où les défauts (4) et (5) frappent
 Seulement quand le BLOCAGE est allumé (`planung:vertrag_kontingent_sperre_1119` = « an », bascule de l'écran Stammdaten › Planung nach Vertrag). Relevé M3 du 22.11 : en prod cette clé est ABSENTE (blocage éteint), seules `…_1119` et `…_durchgehend_1120` sont « an », et 0 suppression de Schicht sur 7 jours. Blocage éteint : la porte ne refuse rien, (4) et (5) ne changent rien (témoins « blocage éteint » dans les bancs). Ils frappent dès que quelqu'un allume le blocage, y compris dans l'onglet qui vient de l'allumer (réglage local, 6 min).
 
-## Limite connue
-Seules les semaines que l'app a chargées comptent. Une semaine du mois non chargée ne compte pas : le mois peut être sous-compté, jamais sur-compté. Donc jamais un blocage à tort ; au pire une Freigabe en moins.
+## Le mois est compté en entier (22.11, 8)
+Avant : seules les semaines déjà chargées par la page comptaient (premières secondes après l'ouverture, semaine d'archive). Sous cette clé :
+- à l'arrivée des semaines de la page (Disposition), les semaines des mois affichés que la page n'a pas sont lues en UNE lecture groupée (`kontingentMonateVorladen`, au plus 60, gardées 2 minutes) ;
+- la porte d'écriture relit ce qui manque du mois de la semaine écrite avant de juger (`kontingentMonatSichern`).
+Une semaine que la page tient l'emporte toujours. Lecture tombée : on juge avec ce qu'on connaît — jamais un blocage inventé. Compte Mitarbeiter, clé éteinte : aucune lecture. Banc : `kontingent-monat-vollstaendig-1122`.
 
 ## AUS (défaut, livré ainsi)
 Le jugement d'hier, au caractère près (banc : JSON identique, messages identiques).
