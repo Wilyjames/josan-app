@@ -11,6 +11,7 @@ EN COURS|HOTFIX J1 : Kontingent mois (M3.smart) — CTRL À REPRENDRE 08:32Z (2 
 À FAIRE|J1 +1 h 30 : n°81, je vérifie la fuite Sakra sur la vraie base (staging, lecture seule).|M6, CTRL|vous êtes prévenu ici|585
 À FAIRE|J1 +2 h : clé 1 de M3 (rappels d'absence).|M6, CTRL, M3|silence staging, +5|461
 À FAIRE|J1 +3 h : n°452 homonymes (v8k) : staging de la migration, retour testé, puis prod (n°81 passe avant s'il est prêt).|M6, CTRL, M3|7/7 fonctions identiques (fait)|452
+PRÊT À CODER|J1 après hotfix + au_fehlt, AVANT n°81 : k11 (n°987) — 71 avis à ziel partiel mesurés en prod ; M8 code (clé AUS), CTRL revoit, OUI M3|M8, CTRL, M3|RENDU M8|987
 EN COURS|J1 vers 13:00 : correctif n°81 (fuite Sakra) codé par M8, puis staging, contrôle, prod, allumage.|M8, CTRL, M3, M6|filtre serveur sous clé|585
 À FAIRE|J1 13:00 à 18:00 : clés 2 à 7 de M3, une toutes les 40 minutes.|M6, CTRL, M3|cmp paie + +5 chacune|521-525 502
 EN COURS|J1 avant 10:30 : CTRL lit les lignes absentes des 120 absorbés (M3 la paie : 19 sans ligne paie absente, 47 à relire). Toute la journée : M8 rejoue les bancs des 85 lots paie « à réécrire » et des 47 lots paie « à réécrire, code périmé », en commençant par les 17 à 19.11.|M8, M3|vert = en prod ; rouge = lot neuf|Audit
