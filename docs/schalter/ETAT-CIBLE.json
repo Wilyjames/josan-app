@@ -1763,6 +1763,16 @@
    "fiche": "docs/schalter/verlauf-lohn-verdeckt-kv-1122.md",
    "migration": "20261122110000_g10_eventlog_kv_maske.sql",
    "bemerkung": "22.11 (M8, défaut n°794 du relevé E2, paie : OUI M3 requis avant push) : retrait d'accès sous AUS. app_state_lesbar greffée : sous « an », une tranche du journal KV (state:eventlog, state:eventlog_tag_*, state:eventlog_archiv_tag_*) qui porte une ligne de Fixgehalt (buero_kondition, buero_kondition_entfernt) ou sa Richtigstellung n'est plus lisible par une session sans lohn.betraege_lesen (en prod : teamleiter et qm). Ferme le chemin KV que 431350 (verlauf:lohn_verdeckt) laisse ouvert. Absente (null) = lecture d'aujourd'hui, octet pour octet. Inverse : supabase/rollback/20261122110000_g10_eventlog_kv_maske_inverse.sql."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege:ohne_maid_name_eindeutig_1122",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/antraege-ohne-maid-name-eindeutig-1122.md",
+   "migration": "20261122140000_hf_antraege_ohne_maid_name_eindeutig.sql",
+   "bemerkung": "22.11 (M3.smart, hotfix Anträge) : repli ÉTROIT de lecture — sous antraege_eigen_strikt, une demande SANS maId redevient « la mienne » par le nom, seulement si ce nom ne désigne qu'UNE fiche (supprimées comprises). AUS (absente) = la lecture d'avant, mot pour mot. null ici = l'état avant la pose."
   }
  ]
 }
