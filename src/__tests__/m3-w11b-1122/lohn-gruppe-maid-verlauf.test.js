@@ -103,7 +103,7 @@ const EMPREINTE_AUS_BASE = "ed173dcfa00213291962c01805d32620";   // relevée sur
 describe("LohnBereich (Verlauf) lit la vue de la fiche (lignes remplacées)", () => {
   const src = readFileSync(new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
   it("maVerlauf, maMonatDetail, kategorien, monatsZeile, Abzüge", () => {
-    expect(src).toContain("Z_VERLAUF = lohnVerlaufSicht({ sd, einsaetze, wahl: verlaufWahl })".replace("Z_VERLAUF", "verlaufSicht"));
+    expect(src).toContain("const verlaufSicht = useMemo(() => lohnVerlaufSicht({ sd, einsaetze, wahl: verlaufWahl })");
     expect(src).toContain("maVerlauf({ einsaetze: verlaufSicht.einsaetze, sd: verlaufSicht.sd,");
     expect((src.match(/maMonatDetail\(\{ einsaetze: verlaufSicht\.einsaetze, sd: verlaufSicht\.sd,/g) || []).length).toBe(2);
     expect(src).toContain("ma: verlaufSicht.ma, einsaetze, sd, konfig, statusMap");
