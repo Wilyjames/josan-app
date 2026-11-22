@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 13:21 (Berlin). 1019 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 13:23 (Berlin). 1019 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
