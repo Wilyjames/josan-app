@@ -1251,6 +1251,18 @@ const indexVon = (korpus, motif) => korpus.findIndex((z) => motif.test(z.code));
 //  Les motifs sont RENDUS À L'ÉCRAN : ils parlent donc allemand, comme tout
 //  libellé de la maison (REZEPTE §4.7). Les commentaires, eux, restent en
 //  français.
+// ------------------------------------------------------------
+//  22.11.2026 · n°607 (réécriture sur la prod de `refusAmZustand`, l4c-k12) —
+//  INTERRUPTEUR DE L'OUTIL `gate-sweep:refus_am_zustand_1122`, AUS par défaut.
+//  Allumé par `balayen(…, { refusAmZustand: true })` ou par la variable
+//  d'environnement GATE_SWEEP_REFUS_AM_ZUSTAND_1122=an ("an" seul). AUS : la
+//  mesure d'avant, cellule pour cellule, et l'empreinte KRITERIEN inchangée.
+//  Fiche : docs/schalter/gate-sweep-refus-am-zustand-1122.md.
+// ------------------------------------------------------------
+export const REFUS_AM_ZUSTAND_SCHALTER = "gate-sweep:refus_am_zustand_1122";
+const REFUS_AM_ZUSTAND_ENV = process.env.GATE_SWEEP_REFUS_AM_ZUSTAND_1122 === "an";
+const SCHALTER_JETZT = { refusAmZustand: REFUS_AM_ZUSTAND_ENV };
+
 export const GRUENDE = {
   L: "Nur Lesen: dieses Tor schreibt nichts in den Speicher",
   A1: "Kein Akteur und keine Rolle in der Signatur: das Tor weiß nicht, wer handelt",
@@ -1814,8 +1826,48 @@ export function kontrollenVon(tor) {
     //  qui le rate : rien n'est donc change, la mesure est au rapport
     //  (RAPPORT-L15, JOSAN-V2-004 bis) et le faux vert y est NOMME.
     // ============================================================
+    // n°607 · `refusAmZustand` (AN seulement) : les NOMS QUI VIENNENT DE LA
+    // RELECTURE — semés par la ligne qui lit, puis fermés de proche en proche
+    // (`const vorher = S.inventar[id]` en vient aussi). Un `throw` ne compte
+    // comme refus de SECOND clic que si la condition qui le tient (sa ligne,
+    // ou une des quatre au-dessus) parle de l'état relu : `if (!clean(maName))
+    // throw` ou `if (fehler) throw` refusent le PREMIER clic autant que le
+    // second, ils ne disent rien de l'état déjà posé.
+    const zustandsNamen = new Set();
+    if (SCHALTER_JETZT.refusAmZustand) {
+      const bindet = (code) => {
+        const d = /^\s*(?:const|let|var)\s+(\{[^}]*\}|\[[^\]]*\]|[A-Za-z_$][\w$]*)\s*=/.exec(code);
+        return d ? (d[1].match(/[A-Za-z_$][\w$]*/g) || []) : [];
+      };
+      for (let i = lies; i <= bis; i++) {
+        const code = korpus[i].code;
+        const neu = bindet(code);
+        if (liestZustand(code)) { for (const n of neu) zustandsNamen.add(n); continue; }
+        if (!neu.length) continue;
+        const rechts = code.slice(code.indexOf("=") + 1).match(/[A-Za-z_$][\w$]*/g) || [];
+        if (rechts.some((c) => zustandsNamen.has(c))) for (const n of neu) zustandsNamen.add(n);
+      }
+    }
+    const amZustand = (i) => {
+      for (let j = i; j >= von && j >= i - 4; j--) {
+        const k = korpus[j].code.search(/\bif\s*\(/);
+        if (k < 0) continue;
+        let txt = korpus[j].code.slice(k);
+        if ((txt.match(/\(/g) || []).length > (txt.match(/\)/g) || []).length && j + 1 <= bis)
+          txt += " " + korpus[j + 1].code;
+        if (liestZustand(txt)) return true;
+        return (txt.match(/[A-Za-z_$][\w$]*/g) || []).some((c) => zustandsNamen.has(c));
+      }
+      return false;
+    };
     for (let i = lies + 1; i <= bis; i++) {
       if (schreib >= 0 && i >= schreib) break;
+      if (SCHALTER_JETZT.refusAmZustand && IDIOM.refus.test(korpus[i].code)) {
+        // Refusé ici, le jet ne retombe PAS sur la voie du retour conditionnel :
+        // ce serait le même faux vert par une autre porte.
+        if (zweiterKlick(korpus, i, von) && amZustand(i)) { iRefus = i; break; }
+        continue;
+      }
       if (IDIOM.refus.test(korpus[i].code) && zweiterKlick(korpus, i, von)) { iRefus = i; break; }
       // Le retour conditionnel : `if (…)` suivi d'un `return` sur la même
       // ligne ou dans les deux suivantes, toujours avant l'écriture.
@@ -2835,6 +2887,11 @@ export function ruferVon(wurzel = SRC) {
 //  LE BALAYAGE
 // ------------------------------------------------------------
 export function balayen(wurzel = SRC, opt = {}) {
+  const vorher = SCHALTER_JETZT.refusAmZustand;   // n°607 : l'interrupteur vaut pour CE balayage, puis revient
+  SCHALTER_JETZT.refusAmZustand = opt.refusAmZustand === undefined ? REFUS_AM_ZUSTAND_ENV : opt.refusAmZustand === true;
+  try { return balayenMit(wurzel, opt); } finally { SCHALTER_JETZT.refusAmZustand = vorher; }
+}
+function balayenMit(wurzel, opt) {
   const tore = [];
   Object.assign(helferGipfel, { hoehe: 0, tor: null, zeile: 0 });
   const rufer = ruferVon(wurzel);
@@ -3344,7 +3401,7 @@ export const KRITERIEN = JSON.stringify({
     //    fuhrpark:1726, `if (dualSchreiben())`). Le fait est mesure ; savoir
     //    si ce vert-la est faux demande sa propre mesure, que personne n'a
     //    faite. Il n'est donc pas touche ici — il est NOMME.
-    "spiegelHelfer"],
+    "spiegelHelfer", ...(REFUS_AM_ZUSTAND_ENV ? ["refusAmZustand"] : [])],   // n°607 : nommé seulement sous AN
 });
 
 // ------------------------------------------------------------
