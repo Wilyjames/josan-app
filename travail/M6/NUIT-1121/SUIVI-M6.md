@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 18:07 (Berlin). 1023 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 18:10 (Berlin). 1025 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -10,7 +10,7 @@ Mis à jour : 22/11 18:07 (Berlin). 1023 lots. Page : https://claude.ai/artifact
 | Couvert par une autre version | 36 |
 | Prochaine pose (v8j) | 6 |
 | Prochain train (v8k) | 22 |
-| Lot neuf à faire | 34 |
+| Lot neuf à faire | 36 |
 | À réécrire si défaut (E2 en attente) | 77 |
 | Retiré ou suspendu : réintégré | 6 |
 | À poser seul | 10 |
@@ -780,7 +780,7 @@ Mis à jour : 22/11 18:07 (Berlin). 1023 lots. Page : https://claude.ai/artifact
 | 1022 | [LOT NEUF hors paie, OUI CODER M3 c9py/brod 16:34Z, vu par M8 ftas] vider une case du Wochenplan écrit plan/schicht_entfernt (et planung/aus_schicht_entfernt) avec le nom seul, sans maId (App.jsx:9556, 9749, 9839) | M3.smart | M6 16:46:59Z : RENDU M3.smart m3/hf-schicht-entfernt-maid-1122 @7cab76695e (clé AUS plan:schicht_entfernt_maid_1122), banc 7/7 avec homonymes (6/7 rouge sur la base), 3984 tests verts, App.jsx 5 lignes remplacées ; OUI temps/paie M3 ; revue de code M8. Sans effet tant que verlauf:ganz = aus (au bilan). — avant : M6 16:36:29Z : CONFIÉ à M3.smart : clé AUS, maId ajouté aux details (le nom reste), App.jsx en remplacement seul, banc rouge avec deux homonymes, ni paie ni écriture hors journal ; revue de code M8 ; tête avant 18:15Z. |
 | 1023 | [LOT NEUF forme, M8 z1wc 16:52Z] 2 rouges lauf4/kontrollen ①⑦ déjà rouges sur fd93 (fichiers de jour 26.11 / 03.12 décalés par LN-await, dossierRepository.js) | m8/nuit-ln-await-tagesdateien-1122 | (lot bus n1022 côté M8) M6 16:57:13Z : même lot que le « n°1022 » de M8. — avant : M6 16:56:19Z : RENDU M8 @3492c68920 (3 fichiers, 10 lignes, aucun code servi), kontrollen.test 10/10 ; M3 (r49g) demande à CTRL de confirmer que la régénération drehbuch par son générateur est admise avant fusion. — avant : M6 16:54:02Z : M8 régénère par kontrollen.mjs (4 clefQuelle, 3 citations :122 → :131), kontrollen.test 10/10 ; aucun code servi ; vérifié par CTRL sur la pile de 19:00Z. M8 l'appelait n°1022 : n°1022 est déjà schicht_entfernt+maId dans FILE. |
 
-## Lot neuf à faire (34)
+## Lot neuf à faire (36)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -818,6 +818,8 @@ Mis à jour : 22/11 18:07 (Berlin). 1023 lots. Page : https://claude.ai/artifact
 | 1002 | [LOT NEUF hors paie, E2 M3 part 2 o0iy 09:01Z] n°862/863 Wochenplan : deux écritures de la MÊME personne se percutent, « NICHT gespeichert » à tort | m3/nuit-plan-doppel-1122 (en code chez M3) | clé AUS neuve planung:schreiben_eine_in_flug_1122 ; CTRL ; train |
 | 1005 | [LOT NEUF latent, M3 nbup 09:15Z] n°682/681 ZEILE-C/D, moitié client : liesZeile.js sans blobAus ni zeileFehlt (sous « Blob aus », une ligne manquante retombe sur le blob gelé) | m3/nuit-zeile-cd-client-1122 (codé par M3, après n°1004 ; doublon M8 arrêté) | clé AUS ; latent tant que la marque n'est pas posée |
 | 1008 | [LOT NEUF hors paie + mesure paie, E2 M3 part 3b 0qk5 09:30Z] n°606 : (a) Profil › Meine Unterkunft, un MA SANS logement peut « Melden » → alerte « Unterkunft-Problem » sans maison (unterkunft/repository.js:2570-2588) ; (b) d3-19 PAIE à vérifier : urlaubSpeichern, rejeu tardif A-B-A recompte +2 jours de congé | (a) codé par M3.smart | pas de branche d3-19 sur origin (M8) : rien dans EXCEPTIONS — avant : DÉCISION M3 mdc0 11:04Z : d3-19 ABSORBÉ, aucun lot (correction déjà dans le code sous urlaub:op_id_einmal = an en prod, banc p43 18/18) ; M8 : EXCEPTIONS.tsv « ne jamais poser » si la branche existe ; 606 suit chez M3.smart, têtes avant 14:00Z — avant : (a) clé AUS, CTRL ; (b) M3.smart MESURE d'abord (banc seul) ; rouge réel → lot neuf paie, OUI CODER M3 acquis d'avance (clé AUS, cmp-paie, aucun mois clos touché) |
+| 1024 | [QUESTION PROPRIÉTAIRE 17:1xZ « Les interrupteurs GF sont-ils allumés ? »] 3 clés GF dans le code servi fd93 et ÉTEINTES en prod : gf:cockpit_periode (sélecteur Monat/Quartal/Jahr), gf:kachel_nicht_gemessen (Kacheln « nicht gemessen »), gf:profil_v2 (profil GF v2 + menu L6, ordre propriétaire 13.11). Seule gf:abteilung_steuerung_1119 est allumée (15:11Z). | M6 | M6 17:09:17Z : ÉCART M6 : mon relevé de 15:xxZ (CLES-PROD-ETEINTES-1122.md) ne cherchait que les clés en _1xxx et les a manquées. R9 staging lancé (agent M6, r9-m6), puis cartes CTRL + OUI carte M3, allumage une à une après la chaîne s4. |
+| 1025 | [RELEVÉ M6 complet] clés lues par le code servi fd93 (schalterAn, read_from[…], *_SCHALTER, fiches) absentes de la carte prod 1101 : 76, dont 33 sans suffixe _1xxx jamais triées : audit:nk_abschluss_ma auth:ma_sitzung_id bestaetigung.homonyme_getrennt chat:nach_abschluss_tage chat:teamchat_drossel_max d8:arbzg_zeilen dokumente:koepfe gf:cockpit_periode gf:kachel_nicht_gemessen gf:profil_v2 koordination:aufgaben_garde kvs:lohn ln_ma_digital lohn:teamleiter_lesen lohn:urlaub_kuerzung_entscheidung lohn_nachweis_festsatz_zeile ma.heute ma.kopf ma.team netz:app_config_wache plan.woche_archivieren schreib_zeile.eventlog smart.kein_modell statistik.quartal_sprung statistik:datum_klartext ui:responsive_gesamt_fein v2:boot_auto_neu_laden v2:outbox_idb v2:schreib_quittung verlauf_marke verlauf_nutzung verwaltung:lesefehler_nicht_planbar zeit:zf_mineurs | CTRL + M3 | M6 17:09:17Z : liste au bus CLES-LUES-NON-ALLUMEES-1122.txt ; tri demandé à CTRL et M3 (valeurs vs interrupteurs, décisions propriétaire, conditions). |
 
 ## À réécrire si défaut (E2 en attente) (77)
 
