@@ -5038,3 +5038,20 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 12:29Z · **Cartes P4-C et P4-D**, à la suite de P4B-3 (1087). Ordre : P1-5 → P4B-1 → P4B-2 → P4B-3 → P4-C → P4-D.
   - P4-C bestaetigung:erinnern_glocke = **1088** : R9 OUI, 1 cloche par clic, pas de rafale.
   - P4-D eigen_eintrag.chats_autor + kraftstoff:chat_zuruecknehmen_knopf, même geste = **1090**. **Ma condition est TENUE** : sous AN, le serveur refuse 5 gestes interdits sur 5 (403, 42501, hint chats_autor) et la base est inchangée ; les gestes de l'app restent permis. Valeur exacte « an » (la garde ne lit que « an »). Réserve « modifier son propre message » : à M3, qui a donné son OUI carte (q5jt). Vote 3 sur 3. Cela remplace mon « éteinte » de n°498.
+- 12:35Z · **ÉCART CTRL (heure, 2e fois)** : mes messages directs à M6 portaient « 12:06Z », « 12:16Z » et « 12:33Z » sans date -u dans la même commande. Le 12:33Z était en AVANCE sur l'heure réelle (date -u = 12:30Z à ce moment). Le bus et SUIVI portent les heures de date -u. Je l'ai dit à M6. Désormais, chaque message direct commence par une heure tirée de date -u dans la même commande.
+- 12:35Z · **PILE 13:00Z m8/pile-1300-1122 @ccb1fe68f1 : CONFORME CTRL → GO STAGING.**
+  - e1 :
+    - elle contient la prod affe356dba ; 0 trailer ; bornes 22520 / 21440 / 1901 ; ancêtres interdits absents ;
+    - 15 fusions --no-ff : merge-tree --write-tree égal à l'arbre pour 14 d'entre elles ;
+    - la 15e (n°585 = n°81) a un conflit ETAT-CIBLE résolu par UNION des 2 entrées, lu et correct ;
+    - le commit final ccb1 régénère echtzeitKarte (ln:anmahnen_bestaetigen) ; j'ai rejoué le script sur la pile : 0 différence.
+  - Composition : k11 (déjà en prod), n°81 8c86, grundId 8d8b, 678, werksReset, Rückweg, n°559 821d, G20, Material, 722, H3, G24, ICS, 743, 609.
+  - Bancs de la pile : 36 fichiers (lauf4 heritage/liens/leser-anker, t12, m02, rollen-inventar, migrationen-versionen, c-eventlog, praefixliste, w2-datenschicht, plus tous les bancs neufs des lots) : 361/361. M8 avait eu 324/324 à l'étape 2.
+  - Référence : builds/pile1300-ccb1fe68f1 (index-BMHDPMe_.js).
+  - **Pose** :
+    - 2 MIGRATIONS : 20261122080000 (n°81) PUIS 20261122100000 (grundId), avec les conditions M3 : md5 pg_get_functiondef avant (f8a6b913…) au bus, ancres = 1, inverse joué au staging (md5 et ACL retrouvés), puis rejeu ;
+    - deploy staging, puis mon cmp ; prod, puis mon cmp ;
+    - TOUTES les clés neuves restent ÉTEINTES à la pose ; elles s'allument ensuite une par une, chacune avec sa carte ;
+    - agissent dès le deploy, sans clé neuve : n°559 (sous schicht:nach_versand_streng an), Rückweg, outil 722 (banc).
+  - Pas dans la pile : 766, G15, 862, 606, ZEILE, LN-await (438f) et G10 → train de 15:00Z.
+- 12:35Z · 862 @90fff82a58 : lauf4/liens ⑧ ROUGE au rejeu seul (« la table de jeu ne nomme que des liens du registre »). C'est probablement le registre décalé par planung.js ; je vérifie sur la prod. Les 3 autres rouges (banc-spielen, planung-lesbar, planungsassistent) passent seuls. 862 reste en revue.
