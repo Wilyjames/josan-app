@@ -1,11 +1,31 @@
 # R9 staging · bestaetigung:gehalten_woche_glocke_1121
 
-**Verdict (2e passage) : IMPOSSIBLE.** Aucune Schicht R9 ouverte, et le serveur refuse d'en créer.
+**Verdict (2e et 3e passages) : IMPOSSIBLE.** Aucune Schicht R9 ouverte, et le serveur refuse d'en créer.
 
 - Le geste exige que r9-ma ait ≥ 2 Schichten envoyées et ouvertes (bouton « Ganze Woche bestätigen »). La préparation a échoué : voir le cadre ci-dessous.
 - Compte du 1er passage, AUS/AN : **non mesuré**. Clé non touchée (reste "an").
 - Pour lever le blocage : donner à une fiche R9 (r9-ma) les pièces exigées par la Plansperre pour « 200 HELFER » (Aufenthaltstitel et Prüfungsscheine), avec un statut « geprüft » posé par la Verwaltung. Je ne l'ai pas fait : il faut un dépôt de fichiers et une écriture dans `state:verwaltung`, un magasin partagé, et cela dépassait la durée prévue. Ensuite : plan KW 49 par r9-el (2 Schichten, envoi « Nicht gesendete Schichten senden », dialogue vérifié à 1 destinataire R9), puis l'essai.
 - Les Schichten R9 qui existent déjà (KW 48, fiche R9 de r9-buero) ont toutes une réponse (6 bestätigt, 1 abgelehnt) : aucune n'est ouverte.
+
+## 3e passage (22.11, 12:20–12:35 UTC), sur décision de M6 : déblocage tenté, arrêté à la Plansperre
+
+**Verdict inchangé : IMPOSSIBLE.** Le serveur refuse encore de planifier r9-ma après la pose des pièces. Comme M6 l'avait demandé, je me suis arrêté là : aucune des 3 clés n'a été touchée, et elles restent à « an » (relu).
+
+1. **Pièces posées par l'écran Verwaltung › Personal**, avec le compte r9-m6, sur la fiche r9-ma SEULE. Aucun SQL dans `state:verwaltung`.
+   - Pourquoi 13 pièces : l'écran montre que, pour 200 HELFER, les 13 types Pflicht ferment tous les postes (« sperrend: 13 »). Il fallait donc l'Aufenthaltstitel, le « Prüfungsschein » générique et les 11 Prüfungsscheine 100 à 425. Bahnarzt et Psycho ne sont pas dus à un Helfer.
+   - Pièces fictives, échéance 31.12.2027, notiz « R9-TEST-… ». Le formulaire de pièce de cet écran n'a pas de champ fichier (seul l'onglet médical en a un) : aucun fichier n'a été joint.
+   - Ensuite, « ✓ geprüft » sur chaque pièce : r9-ma a 14 pièces, dont 14 « geprueft » (13 neuves + 1 Führerschein du 18.11).
+   - Empreinte de `state:verwaltung` hors fiche r9-ma : `e87bcc4d55006a58` avant et après, et 600 pièces des autres fiches avant et après. **Inchangée.**
+   - Cloches pendant la pose : 13 appels `glocke_senden`, tous abortés, aucun visant une personne non R9.
+2. **Plan KW 49, compte r9-el, lundi, Kasten « TEST-COCKPIT K29 »** : l'écran ne montre plus de motif ⛔ côté client, mais le serveur répond « Mitarbeiter nicht planbar (Plansperre: Nachweis fehlt oder abgelaufen) … nichts wurde gespeichert ». Relu : 0 ligne occupée en KW 49. Aucun « Plan senden ».
+
+**Pourquoi le serveur refuse encore** (lecture des fonctions SQL du staging, sans rien modifier) :
+- La porte serveur (`plan_sperre_ma_gesperrt` → `ma_voraussetzung_offen` → `dokument_typ_gedeckt`) lit la **table `public.ma_dokumente`**, pas `state:verwaltung`. Pour r9-ma, cette table a toujours **0 ligne**.
+- `ma_dokumente` compte 583 lignes au total, contre 601 pièces dans `state:verwaltung`. Sa dernière mise à jour date du 21.11 à 23:00 UTC, et 0 ligne a été écrite pendant ce passage. La pose par l'écran n'est donc pas reportée dans la table que lit la porte, ou pas tout de suite.
+- La règle de la maison (`dokument_sperrregel`, « sperrt auch wenn fehlt ») ferme aussi les types sans exemplaire : r9-ma reste gesperrt.
+
+**Pour aller plus loin, une décision est nécessaire** (non prise ici) : faire passer les pièces de r9-ma dans `ma_dokumente`, par la voie normale de la maison (synchronisation, peut-être le passage de 23:00) ou autrement, puis refaire l'étape 2. Ou attendre ce passage de la nuit et vérifier que les 14 lignes de r9-ma apparaissent dans `ma_dokumente`.
+- Outils : scratchpad/r9-el1122/ (vw2.cjs, empreinte.cjs, empreinte-avant.json, empreinte-apres.json, setz.cjs).
 
 ## Cadre du 2e passage (22.11, 11:50–12:20 UTC)
 - Staging seul, version servie `index-Cs82zpVv.js` du début à la fin. Aucune requête vers la production. Pas de DELETE, pas de commit, pas de déploiement.
