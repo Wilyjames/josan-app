@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 08:06 (Berlin). 582 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:08 (Berlin). 582 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -297,9 +297,9 @@ Mis à jour : 22/11 08:06 (Berlin). 582 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) EMPILÉ v8j m6/pile-v8j-1122 @1b24a72e31 (77c1 + docs LAUF-4 + carte echtzeit régénérée) ; staging 93ff3100 (index-_979IhsV.js) ; T3 et T7 vertes sur e091, A, T4 et T8 vertes sur 77c1 ; T5 à rejouer sur 1b24 ; T6 en cours ; cmp CTRL à refaire |
-| 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) EMPILÉ v8j m6/pile-v8j-1122 @1b24a72e31 (77c1 + docs LAUF-4 + carte echtzeit régénérée) ; staging 93ff3100 (index-_979IhsV.js) ; T3 et T7 vertes sur e091, A, T4 et T8 vertes sur 77c1 ; T5 à rejouer sur 1b24 ; T6 en cours ; cmp CTRL à refaire |
-| 457 | [lot] complément sakra_maid : maHeute/logic.js:87 binSakra = gleicherName et App.jsx:19917 istSakra(data,name) jugent au nom — sous AN, l'homonyme B voit encore « du bist Sakra », Präsenz, Profil · Sakra (preuve (d) M8 9ig6) ; à passer par sakraBinIch + maId sous ma:sakra_maid_1121 (AUS identique) | à coder par M8 | (lot bus n457) EMPILÉ v8j m6/pile-v8j-1122 @1b24a72e31 (77c1 + docs LAUF-4 + carte echtzeit régénérée) ; staging 93ff3100 (index-_979IhsV.js) ; T3 et T7 vertes sur e091, A, T4 et T8 vertes sur 77c1 ; T5 à rejouer sur 1b24 ; T6 en cours ; cmp CTRL à refaire |
+| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) v8j 1b24a72e31 : GO PROD CTRL 3idu 07:04Z ; OUI PAIE M3 ; préavis M3 07:06:56Z ; staging refait 07:07:34Z (1faf64cb, index-_979IhsV.js) ; cmp CTRL en cours ; DEPLOY PROD à partir de 07:21Z |
+| 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) v8j 1b24a72e31 : GO PROD CTRL 3idu 07:04Z ; OUI PAIE M3 ; préavis M3 07:06:56Z ; staging refait 07:07:34Z (1faf64cb, index-_979IhsV.js) ; cmp CTRL en cours ; DEPLOY PROD à partir de 07:21Z |
+| 457 | [lot] complément sakra_maid : maHeute/logic.js:87 binSakra = gleicherName et App.jsx:19917 istSakra(data,name) jugent au nom — sous AN, l'homonyme B voit encore « du bist Sakra », Präsenz, Profil · Sakra (preuve (d) M8 9ig6) ; à passer par sakraBinIch + maId sous ma:sakra_maid_1121 (AUS identique) | à coder par M8 | (lot bus n457) v8j 1b24a72e31 : GO PROD CTRL 3idu 07:04Z ; OUI PAIE M3 ; préavis M3 07:06:56Z ; staging refait 07:07:34Z (1faf64cb, index-_979IhsV.js) ; cmp CTRL en cours ; DEPLOY PROD à partir de 07:21Z |
 | 458 | [info] branche du n°450 | m6/pile-v8j-1122 @e965b1bc21 | voir n°450 |
 | 460 | [info] branche du n°457 | m8/nuit-sakra-heute-1122 @62006825d6 | voir n°457 |
 
@@ -420,7 +420,7 @@ Mis à jour : 22/11 08:06 (Berlin). 582 sujets. Page : https://claude.ai/artifac
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | CONDITION (M3 D) — requêtes CONFIRMÉES par M3 nlhw 06:56Z : (1) chaîne d'empreintes CONF2-1, confirmations de novembre dont l'empreinte de position ne correspond plus à la cellule du plan ; (2) mesure ANWESEN/DURCH-1 (LISTE M8 l.71), présences de novembre sous une case dont l'occupant n'est pas la personne. M8 publie les 2 SELECT, CTRL relit, M6 lance en lecture seule AVANT 09:00Z (nombres seuls) ; 0 + 0 + 2e cmp n°184 IDENTIQUE = OUI clôture novembre |
+| 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | CONDITION (M3 D) — requêtes publiées par M8 5p7w 07:04Z (travail/M8/NUIT-1121/n167/ : 1-empreinte-differente.sql, 2-anwesen-hors-position.sql ; SELECT, 1 ligne × 1 colonne, testées PGlite read only) ; M3 confirmées nlhw ; attend relecture CTRL ; M6 lance en begin read only … rollback APRÈS le +5 de v8j, avant 09:00Z ; 0 + 0 + 2e cmp n°184 IDENTIQUE = OUI clôture novembre |
 | 169 | [condition] bancs du n°72 à rejouer avec CONF2-1 fusionné (aem1) | — | avant la pose de n°72 |
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
