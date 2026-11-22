@@ -1,23 +1,23 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 08:32 (Berlin). 972 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:34 (Berlin). 972 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 323 |
 | Décidé · lot à faire | 21 |
 | Rendu · prochain train | 3 |
-| Dans la pile v8j (en tests) | 5 |
+| Pile v8j | 5 |
 | Train styles.js | 0 |
 | Train des bancs | 1 |
 | À poser seul | 10 |
-| Clés paie : OUI M3 donné d’avance (G3, niveaux 1-3) | 24 |
-| Lots M3 hors prod : décision donnée | 44 |
-| Audit 432 : décision donnée (absorbé, remplacé, abandonné, à réécrire) | 383 |
+| Clés paie · OUI M3 | 24 |
+| Lots M3 hors prod | 44 |
+| Audit 432 · décidés | 383 |
 | Pour vous (décision) | 2 |
-| Condition avant pose ou allumage | 20 |
-| Constat à faire ou à mesurer | 6 |
-| Clé à allumer (après v8j, jugée par CTRL) | 32 |
+| Condition | 20 |
+| Constat à faire | 6 |
+| Clé à allumer | 32 |
 | Fermé · retiré · info | 98 |
 
 ## En prod (323)
@@ -382,7 +382,7 @@ Mis à jour : 22/11 08:32 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 452 | [constat] OUBLI n°449-1 PAIE : homonym-lesen-2 + homonym-server-2 (lecture par maId des semaines conf/conf2 + migration 20261119200000) ; clé ma:homonym_kein_namensrueckfall AUS ; ordre propriétaire 20.11 06:47Z « allumer après cand5 » (DECISIONS:1485) jamais exécuté | m6/hf-homonym-lesen-2-1119 + m6/hf-homonym-server-2-1119 | RENDU M8 rl5z @ec87168167 ; OUI M3 o1k6 + s1zj (OUI de POSE d'avance si 3 conditions vertes) ; COND 1 VERTE 07:04Z (M6, prod lecture seule) : md5(prosrc) des 7 fonctions = corps du fichier inverse 7/7, a22 absente (n452-cond1-prosrc-0704Z.tsv) ; reste COND 2 staging migration + inverse jouée/rejouée md5 égaux et COND 3 cmp-paie v4 staging AUS IDENTIQUE — staging APRÈS le +5 de v8j (un staging à la fois) ; puis GO CTRL ; v8k ; bancs CTRL (q3ve 07:11Z) sur la fusion locale 1b24+ec87 VERTS : 157 fichiers, 2031 tests, 0 rouge ; verdict après suite v8k + 3 conditions M3 |
 | 526 | [banc] ckl-wer-kontrast-1280 stabilisé : rejoue une fois dans un contexte neuf si « point A.1.1 absent » (Vite froid sous charge) ; mesure ≥ 4,5:1 inchangée | m8/nuit-ckl-banc-stabil-1122 @ed7cf3c98a | NON CONFORME — M8 2k7g 06:57Z : preuve sur la build n'a rien mesuré (?dev=dispo n'existe qu'en dev ; 10 contextes arrêtés au choix du profil) ; M8 cherche un chemin dans la build (session de démo, jamais admin) ; pour v8k |
 
-## Dans la pile v8j (en tests) (5)
+## Pile v8j (5)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -413,7 +413,7 @@ Mis à jour : 22/11 08:32 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 202 | [lot] n°145 : une reprise au lieu de trois sur 503/520 (postgrest-js), src/supabase.js l.60, clé neuve AUS (1a7s) | m8/nuit-lese-reprise-1121 @a2f1d1f1de | RENDU (ocn5) ; clé netz:lese_reprise_einmal_1121 AUS ; OUI M3 POSE (8w7l) ; SEUL ; ALLUMAGE : banc « Lesefehler Lohn » à écrire par M8 (9qhd, HN6 : lecture échouée de state:conf2/ist/anwesen/zeitbefunde → état visible sur Lohn-Monat) |
 | 213 | [constat] M3 : le serveur ne rend au Sakra que SES lignes de state:anwesen ; le motif reconduit et la garde « Sakra hebt Qualifizierung nicht auf » de melden lisent une case vide (f19u, envoyé à M3 par F3) | — | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 
-## Clés paie : OUI M3 donné d’avance (G3, niveaux 1-3) (24)
+## Clés paie · OUI M3 (24)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -442,7 +442,7 @@ Mis à jour : 22/11 08:32 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 524 | [clé n°459] zeitbefund:ist_abweichung_glocke_1121 — Retire la cloche « Abweichung Ist/Soll » quand l'Ist est tranchée ; planifiée par M3 (bancs + lecture au +5, cmp IDENTIQUE) | (prod read_from) | ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 2/7 |
 | 525 | [clé n°459] zeitbefund:ist_abweichung_ok_refus_1121 — Même retrait après « bestätigen ✓ / ablehnen » du Cockpit et la Präsenz-Kontrolle ; planifiée par M3 après la précédente | (prod read_from) | ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 3/7 |
 
-## Lots M3 hors prod : décision donnée (44)
+## Lots M3 hors prod (44)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -491,7 +491,7 @@ Mis à jour : 22/11 08:32 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 580 | [lot M3 hors prod, livré le 17.11] m3/t44-p60a-sur1125e-1117 : 16 lignes src absentes de la prod sur 60 ajoutées | m3/t44-p60a-sur1125e-1117 @7387eb639c | DÉCISION (règle M3 q59j appliquée par M6 22.11) : À RÉÉCRIRE SUR LA PROD SI SON DÉFAUT EXISTE ENCORE — M8 rejoue ses bancs sur la prod (E2), jour 2 : vert = ABSORBÉ (exception signée) ; rouge = LOT NEUF (clé AUS, revue CTRL) dans le train suivant |
 | 581 | [lot M3 hors prod, livré le 18.11] m3/lenteur-1118 : 167 lignes src absentes de la prod sur 294 ajoutées | m3/lenteur-1118 @85bc9fd6e0 | DÉCIDÉ — INERTE (exception M3, avec sa condition) (M3 0ypq 06:55Z) |
 
-## Audit 432 : décision donnée (absorbé, remplacé, abandonné, à réécrire) (383)
+## Audit 432 · décidés (383)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -886,7 +886,7 @@ Mis à jour : 22/11 08:32 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 527 | [décision] rappels AU (clé abwesenheit:waechter_nicht_beim_lesen_1121) : sous AN, les rappels 3/7/14 jours partent seulement quand un profil qui écrit (Verwaltung, Lohn) ouvre Abwesenheiten | — | Pour le PROPRIÉTAIRE : phrase à son bilan « les rappels AU partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten » ; M6 compte à +24 h les rappels manquants (M3 w3bd, CTRL qn2x) |
 | 528 | [décision] toast (a) de renommage : le message après un renommage ne prévient personne | — | Pour le PROPRIÉTAIRE : à trancher (garder tel quel, ou prévenir Dispo/Lohn) |
 
-## Condition avant pose ou allumage (20)
+## Condition (20)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -911,7 +911,7 @@ Mis à jour : 22/11 08:32 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 498 | [clé n°459] kraftstoff:chat_zuruecknehmen_knopf_1121 — Accord du propriétaire (G4), mais la fiche laisse ouvert « Kein Server-Auslöser … vor dem Einschalten in Produktion zu entscheiden » et le R | (prod read_from) | ÉTEINTE en prod — À TRANCHER (M6/CTRL) : Accord du propriétaire (G4), mais la fiche laisse ouvert « Kein Server-Auslöser … vor dem Einschalten in Produktion zu entscheiden » et le R9 avec effet exigé par CTRL n'est pas fait ; porte kraftstof |
 | 515 | [clé n°459] storage:mem_version_geparkt_1121 — Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascule | (prod read_from) | ÉTEINTE en prod — À TRANCHER (M6/CTRL) : Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascules de stockage jamais posées sur « tout allumer » |
 
-## Constat à faire ou à mesurer (6)
+## Constat à faire (6)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -922,7 +922,7 @@ Mis à jour : 22/11 08:32 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 305 | [constat] prod : 2 MA actifs refusés par team_tausch_ma_konto (Akte déjà occupée) — probable compte double (F3 5rpb, M3 rh87) | travail/M8/NUIT-1121/controle/MESURE-301.md | à corriger PAR LE BUREAU dans l'app (fusion ou Akte), jamais SQL ; point du soir au propriétaire ; pas de geste cette nuit |
 | 585 | [PRIORITÉ 1] n°81 w1b-ma-projektion : un MA reçoit-il en prod les champs COMPLETS de conf2, conf, ist ou unterkunft des AUTRES ? (protection des données, paie) | m3/… (ancien P2) | (lot bus n81) EXPOSITION CONFIRMÉE EN PGLITE (M8 wkhs 07:12Z, travail/M8/NUIT-1121/n81/) : un MA SAKRA reçoit la Schicht conf2 ENTIÈRE de ses collègues (grund, notiz, stellvertretend, erfasst_von, quelle, gedeckt) ; non-Sakra : rien ; ist et unterkunft conformes ; RLS étanche, fuite dans la PROJECTION serveur app_state_ma_wkarte_sicht (p_team=true, jsonb_object_agg sans filtre) ; OUI CODER M3 priorité 1 (ehf6) : M8 code le filtre {st,ts,v,snap} + champs Präsenz justifiés, sous clé AUS lue serveur, migration neuve + inverse + banc PGlite + banc Präsenz ; CTRL blo4 : AJOUTER state:durchfuehrung (même projecteur, NON mesuré) ; CONFIRMATION SUR LA VRAIE BASE au staging (r9 MA Sakra d'une Schicht fictive, lecture seule) = geste M6 après la levée du blocage ; propriétaire prévenu dès son arrivée ; EN CODE chez M8 (l7bx 07:20Z) : branche m8/nuit-sakra-conf2-filtre-1122, clé AUS lue serveur, migration après 20261122060000 + inverse, durchfuehrung mesuré |
 
-## Clé à allumer (après v8j, jugée par CTRL) (32)
+## Clé à allumer (32)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -1061,4 +1061,3 @@ Mis à jour : 22/11 08:32 (Berlin). 972 sujets. Page : https://claude.ai/artifac
 | 586 | [ORDRE APRÈS v8j, tranché M3 e7x7 07:08Z à la majorité M3+M8 contre CTRL 005k] 1. v8j + son +5 + (b)(c) + controle-prod ; 2. sakra ×3 ensemble ; 3. clé 1 au_fehlt (volet silence r9-buero au staging fait PENDANT la fenêtre v8j) ; 4. n°452 v8k | — | ADOPTÉ par M6 (CTRL informé) ; un geste prod à la fois |
 | 970 | [info] branche du n°12 | m8/nuit-nachtrag-glocken-fiche-1121 @e9b67ac693 | voir n°12 |
 | 971 | [info] audit E2 des 432 lots hors prod sans décision (M3 yml2, M8 jwdi) | — | (lot bus audit-e2) EN COURS : M8, 3 agents sur les 66 lots paie/temps les plus récents ; AUDIT-432-yml2.tsv dans controle-prod (OUVERT tant que non décidé) ; une ligne par lot dans la section « Lots hors prod sans décision » |
-- 07:33Z Blocage levé par CTRL (07:31Z). Ordre du propriétaire : décision pour les 432 AVANT de continuer → décision écrite sur chaque ligne (120 absorbés, 47 remplacés, 88 abandonnés périmés, 172 à réécrire si défaut, 2 jamais, 6 dans v8j/v8k). Plan de travail J1-J4.
