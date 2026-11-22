@@ -834,7 +834,7 @@ function tagesParameter(text, welt) {
 //  faire une date que d'une date écrite ou d'un mot relatif (heute, morgen).
 //  Sous la clé NEUVE AUS read_from["josan:wochentag_frage_1121"] === "an"
 //  (fiche docs/schalter/josan-wochentag-frage-1121.md), un jour de la semaine
-//  désigne sa PROCHAINE occurrence à partir d'aujourd'hui, aujourd'hui compris
+//  désigne sa PROCHAINE occurrence APRÈS aujourd'hui (le même jour = dans sept jours)
 //  (jour de Berlin, n°252) ; avec « nächste Woche », ce jour de la semaine
 //  calendaire suivante. Une date écrite ou un mot relatif gagnent toujours
 //  (cette fonction n'est appelée qu'après eux). La date est DITE dans la
@@ -853,7 +853,7 @@ function wochentagDatum(text, jetzt) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(heute || ""));
   if (!m) return null;
   const wt = (new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay() + 6) % 7;   // 0 = lundi, comme la grammaire
-  const plus = z.naechsteWoche ? (7 - wt) + z.wochentag : (z.wochentag - wt + 7) % 7;
+  const plus = z.naechsteWoche ? (7 - wt) + z.wochentag : ((z.wochentag - wt + 7) % 7) || 7;   // le même jour qu'aujourd'hui = dans sept jours (« heute » dit aujourd'hui ; tranché le 22.11)
   return berlinTagPlus(heute, plus) || null;
 }
 

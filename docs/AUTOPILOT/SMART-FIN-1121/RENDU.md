@@ -70,6 +70,15 @@ Fichiers d'app touchés : `src/lib/assistent/grammatik.js`, `auftragKatalog.js`,
     Effet voisin voulu : « zeig … Aufgaben / Fahrgemeinschaft » ouvre le bon écran. Un banc existant (G3) épingle `ZUSATZ_ORDNUNG` : je ne l'ai pas touché,
     mes ordres sont dans `BUERO_ORDNUNG`.
 
+## 4 ter. Deux questions tranchées le 22.11 (propriétaire absent ; sa règle : « ne bloque pas, tranche » ; avis de M3 pris comme appui)
+
+- **Lot 6** : « am Montag », dit un lundi, désigne le lundi SUIVANT ; « heute » dit aujourd'hui. Raison : usage courant de l'allemand, et la date calculée est
+  toujours affichée dans la réponse. Changé par banc rouge puis correctif (lot 6 bis). Ceci REMPLACE la décision 2 du §4 (« aujourd'hui compris »).
+- **Lot 8** : OUI, Josan complète un nom de Baustelle — seulement si UNE seule correspond ; zéro ou plusieurs : rien n'est complété, on demande.
+  Le nom complété est affiché (pastille « Verstanden », ligne « Baustelle » du brouillon) avant toute écriture, et corrigeable. C'était déjà le comportement livré : aucun changement de code.
+
+Les deux restent sous clé AUS : le propriétaire peut revenir dessus avant tout allumage.
+
 ## 5. Reste, et pourquoi
 
 - **État des clés en prod inconnu de moi** (je ne lis pas la prod). Les lots 3 et 7 demandent `josan.handeln` allumée.

@@ -11,13 +11,13 @@ Vu au navigateur (local, démo) : « Wer arbeitet am Montag? » et « Wer ist am
 La question en retour d'hier (« An welchem Tag? »).
 
 ## AN
-Un jour de la semaine désigne sa prochaine occurrence à partir d'aujourd'hui, aujourd'hui compris (jour de Berlin) ; avec « nächste Woche », ce jour de la semaine calendaire suivante. Vaut pour « Wer arbeitet / wer ist frei am … » (TAGESLAGE) et « Wer kann am … » (WER_KANN). Une date écrite ou un mot relatif (heute, morgen) gagnent toujours. La date trouvée est dite en toutes lettres dans la réponse (« Am Freitag, 2. Oktober … »), comme pour « morgen » : une lecture fausse se voit. Aucun droit ne change : la réponse est celle de la même date écrite.
+Un jour de la semaine désigne sa prochaine occurrence APRÈS aujourd'hui (jour de Berlin) : « am Montag », dit un lundi, est le lundi suivant — « heute » dit aujourd'hui ; avec « nächste Woche », ce jour de la semaine calendaire suivante. Vaut pour « Wer arbeitet / wer ist frei am … » (TAGESLAGE) et « Wer kann am … » (WER_KANN). Une date écrite ou un mot relatif (heute, morgen) gagnent toujours. La date trouvée est dite en toutes lettres dans la réponse (« Am Freitag, 2. Oktober … »), comme pour « morgen » : une lecture fausse se voit. Aucun droit ne change : la réponse est celle de la même date écrite.
 
 ## Preuve
 `src/lib/assistent/__tests__/wochentag-frage-1121.test.js` (témoin des cartes ; AUS = « datum » manque ; AN = neuf questions datées, réponse identique à celle de la date écrite, « wer kann » compris ; dates écrites et mots relatifs inchangés).
 
-## Avant d'allumer
-Décision de lecture à confirmer par le propriétaire : « am Montag », dit un lundi, désigne aujourd'hui (et non le lundi suivant).
+## Décision (22.11.2026)
+« am Montag » dit un lundi = le lundi SUIVANT. Tranché sans attendre (règle du propriétaire « ne bloque pas, tranche », avis de M3) : en allemand courant « heute » dit aujourd'hui, et la date calculée est toujours affichée (« Am Montag, 23. November … »). Le propriétaire peut revenir dessus : la clé est éteinte.
 
 ## Retour arrière
 Retirer la valeur.
