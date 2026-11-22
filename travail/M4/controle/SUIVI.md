@@ -4952,3 +4952,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Bancs : 105 fichiers, dont perf-b1-identite et ma-sakra-rolle-knoepfe-1118 (les 2 que M8 n'avait pas finis) : 906 verts.
   - 4 rouges sous charge (load 19, 3 agents CTRL) : liens-format ③, sakra-zeitbefunde-tempo (ii) et les 2 tests chromium ④. **Rejoués seuls, ils sont tous VERTS** (liens-format 10/10 ; les 3 fichiers 19/20, puis 20/20 sur la base n°81). Ce sont des rouges de charge, pas du lot.
   - Avec OUI M3 (158h) et M8 → 3 sur 3. Il se pose APRÈS n°81, et s'allume APRÈS n°81 AN.
+- 10:57Z · **au_fehlt n°461 : CLOSE CTRL (+24 h encore dû).** Clé à 10:48:40Z, un geste. Carte +5 = carte-cible-aufehlt.json : md5 e598200977fd, 1058 = 1058, 0 écart, 0 josan:*. cmp-paie IDENTIQUE ; 0 erreur 42501.
+  - **Constat** : la base des rappels AU est de 0 sur 24 h, ce qui veut dire que le relevé du 23.11 10:55Z ne pourra pas montrer une baisse. Il ne prouvera que l'absence de bruit. Je le garde obligatoire : tout rappel AU attendu qui manque → retour (clé retirée).
+- 10:57Z · **n°1011 b2 et c2 (M3) : CONFORMES, « lance ».** SELECT en read only avec rollback, nombres seuls. Deux bornes déclarées :
+  - « case changée après » lit schicht_zeilen.updated_at, que toute mise à jour de la ligne fait bouger : c'est une borne haute ;
+  - la fenêtre de la sperre va de 19.11 20:58Z à 20.11 16:14Z et englobe les 13 min éteintes (12:27-12:40Z) : c'est aussi une borne haute.
+- 10:57Z · **k11 sur la prod** : je demande une tête POUSSÉE, et non une fusion locale de M6. M8 fusionne 6fbf1afa6a dans m8/nuit-k11-ziel-teil-1122 (merge, sans force-push) et pousse. Je vérifie que le diff contre 6fbf est égal au diff de k11, puis je fais ma référence de build et le cmp sur ce sha. Raison : le staging et la prod doivent porter un sha traçable au dépôt.
