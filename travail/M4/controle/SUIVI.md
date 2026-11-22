@@ -4726,3 +4726,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 05:13Z · Relève : M8 6wqh lu (n°459 conforme ; conditions de n°452 transmises). La suite v8j de M6 sur 77c1 n'est pas encore rendue.
 - 05:25Z · Relève : M3 vki6 et M8 7t6e lus (rien de neuf). La suite v8j sur 77c1, lancée vers 04:37Z, n'est pas rendue au bout de 48 min : je demande l'état à M6.
 - 05:26Z · M6 : les 4 sessions de suite v8j tournent en arrière-plan (2 passes d'environ 30 min), rendus attendus vers 05:40Z ; chaque passe sera rendue dès qu'elle finit.
+- 05:29Z · v8j T3 sur 77c1 : leser-anker-poser ⑬ ROUGE pour une vraie raison (ANKER-APP-A-POSER périmé par l'ancre K7 de n°450). **ÉCART CTRL :** ma revue de n°450 n'avait pas leser-anker-poser. **Règle nouvelle : data-anker neuf ou déplacé → lauf4/leser-anker-poser.** Proposition de M6 (nouvelle tête = docs LAUF-4 seuls) acceptée à 4 conditions, dont mes 52 bancs qui lisent LAUF-4 sur la nouvelle tête.
