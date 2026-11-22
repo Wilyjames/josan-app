@@ -4643,3 +4643,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Aucun effet sur v8h :** le lot ne touche pas ce code, et le défaut est déjà en prod. La pose de v8h continue.
   - n°443 c77238fd94 (RENDU jtz4, OUI M3 aihf) : revue CTRL après la pose de v8h.
 - 02:24Z · **CMP PROD v8h : josan-cockpit.de 140 sur 140 IDENTIQUES ; www 140 sur 140 IDENTIQUES** (index-DmUOgyM6.js ; datenschutz et impressum présents). Reste le +5 (relecture de 1050 99af60080750), puis M3 (b)+(c) et M8 controle-prod.
+- 02:25Z · Prod v8h posée par M6 de 02:21:09Z à 02:21:42Z, rc 0, version 8962f640. **Clé planung:bestaetigte_schicht_schutz_1119 = "an"**, vérifiée par moi dans ma carte de référence 1050 (cartes/G3-17b.json) : le défaut entzogen-karte touche donc bien la prod en ce moment. +5 vers 02:26Z.
