@@ -10,7 +10,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { verwaltungRepository } from "./repository.js"; import { lesefehlerMelden } from "./leseFehlerUrteil.js";   // VW-17
-import { urlaubFreigabenLesen, freigabenSicht } from "./urlaubFreigabenLesen.js";
+import { urlaubFreigabenLesen, freigabenSicht } from "./urlaubFreigabenLesen.js"; import { personalLeseAn, personalLeseOptionen } from "./personalLeseReprise1122.js";
 
 const LEER = {
   dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
@@ -21,7 +21,7 @@ const LEER = {
 };
 
 export function useVerwaltung() {
-  const q = useQuery({
+  const leseAn = personalLeseAn(); const q = useQuery(leseAn ? personalLeseOptionen(["verwaltung", "uebersicht"], () => verwaltungRepository.uebersicht(), queryClient) : {   // n°145 : personal:lese_reprise_1122 AN = échéance 2,5 s, l'erreur se dit (personalLeseReprise1122.js) ; AUS = la requête d'avant, à l'identique
     queryKey: ["verwaltung", "uebersicht"],
     queryFn: () => verwaltungRepository.uebersicht(),
   });
@@ -41,7 +41,7 @@ export function useVerwaltung() {
       finally { refresh(); }
     };
     return {
-      laedt: q.isLoading, lesefehler: q.isError === true, fehler: q.isError ? (q.error || null) : null,   // VW-17 : l'échec de lecture se DIT ; sous AUS rien ne change pour qui ne le lit pas
+      laedt: q.isLoading, lesefehler: q.isError === true, fehler: q.isError ? (q.error || null) : null, ...(leseAn ? { leseOhneDaten: q.isError === true && q.data === undefined } : {}),   // VW-17 : l'échec de lecture se DIT ; sous AUS rien ne change pour qui ne le lit pas
       dokumentTypen: daten.dokumentTypen,
       maDokumente: daten.maDokumente,
       schulungen: daten.schulungen,
