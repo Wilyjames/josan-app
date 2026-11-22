@@ -295,3 +295,5 @@ POINT 23:50Z ; suite v8g M6 en cours depuis 23:01Z	m6/pile-v8g-1121
 POINT 00:02Z ; suite v8g : tout vert sauf T6 en cours	m6/pile-v8g-1121
 n°441 bombe de date banc vws-zeile-2-aus : horloge figée ; preuve 3 dates (v8h)	m8/nuit-vws-bombe-date-1122
 VERDICT DE POSE v8g CONFORME (ipfl), pose ≥ 00:24Z	m6/pile-v8g-1121
+n°441 CONFORME CTRL (o5nq) → v8h	m8/nuit-vws-bombe-date-1122
+n°438 smart 78656bcfa0 : contrôle forme M8 OK (7 src, 0 trailer, n256 absent, fusion v8g propre)	m3/smart-fin-1121
