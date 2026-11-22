@@ -14,7 +14,7 @@ let geplant = [];
 vi.mock("../../lib/woche.js", async (orig) => ({ ...(await orig()), einsaetzeImZeitraum: () => geplant }));
 
 const { abwesenheitWirkung } = await import("../../modules/abwesenheit/wirkung.js");
-const { ZF_MINEURS_SCHALTER } = await import("../../modules/zeitbefund/zfMineurs.js");
+const { ZF_MINEURS_SCHALTER } = await import("../../modules/zeitbefund/zfMineurs.js"); beforeEach(() => schalterLeserSetzen(() => Object.fromEntries([...schalter].map((k) => [k, "an"]))));   /* 22.11.2026 · n°1051 : depuis 6b2936236a (lohn:gruppe_maid_1122, T2a), abwesenheit → lohn/logic → lohnGruppeMaId.js importe backendFlag : son chargement (import dynamique ci-dessus, APRÈS la pose de la l.6) repose le lecteur de l app (readFromKarte, carte vide) par-dessus celui du banc. Le banc le repose avant chaque cas, comme p103-auswirkungen-urlaub. */
 const data = { stammdaten: { mitarbeiter: [{ id: "m-1", name: "Anna Muster" }] }, weeks: [] };
 const k = { id: "k1", typ: "krank", name: "Anna Muster", maId: "m-1", von: "2026-11-10", bis: "2026-11-10", status: "genehmigt", quelle: "buero" };
 const el = () => gesendet.filter((n) => n.an === "dispo:einsatzleiter");
