@@ -368,3 +368,5 @@ n°1012 PAIE pause déclarée (clé AUS zeit:lohn_pause_deklariert_1122, allumag
 PILE train 13:00Z (k11, n°585, grundId, 678 ; suite à venir)	m8/pile-1300-1122
 ZEILE-C/D n°682 (M3.smart, latent, clé AUS lies_zeile:zeile_fehlt_1122)	m3/nuit-zeile-cd-client-1122
 ZEILE-C/D fusionné sur prod + k11 + 606 (tête de pose)	m8/nuit-zeile-cd-sur-prod-1122
+Semis démo de l'Akte (agent M8 en cours, train 19:00Z au plus tard)	m8/nuit-demo-akte-semis-1122
+LN-Dossier await repris (registre LIENS)	m8/nuit-ln-dossier-phase-await-1122
