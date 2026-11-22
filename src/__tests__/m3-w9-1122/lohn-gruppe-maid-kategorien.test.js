@@ -12,7 +12,7 @@ const schalter = { an: {} };
 vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
 
 import { normSd } from "../../lib/lohn.js";
-import { kategorienAusDaten, kategorienOffeneAntraege } from "../../modules/lohn/nachweis.js";
+import { kategorienAusDaten } from "../../modules/lohn/nachweis.js"; import { kategorienOffeneAntraege } from "../../modules/lohn/lohnGruppeKategorien.js";
 
 const KEY = "lohn:gruppe_maid_1122";
 const H1 = { id: "erf-gl-1", name: "Erfunden Gleichname", vertrag: "vollzeit_168" };
