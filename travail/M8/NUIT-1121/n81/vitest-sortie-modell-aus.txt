@@ -1,0 +1,4 @@
+      Tests  7 passed (7)
+   Start at  08:10:58
+   Duration  9.04s (transform 91ms, setup 435ms, import 74ms, tests 8.43s, environment 0ms)
+

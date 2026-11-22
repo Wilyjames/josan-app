@@ -1,0 +1,314 @@
+{
+  "montag": "2026-11-23T00:00:00.000Z",
+  "quellen": {
+    "rest_app_state": {
+      "state:conf2": {
+        "zeile": false
+      },
+      "state:conf": {
+        "zeile": false
+      },
+      "state:ist": {
+        "zeile": false
+      },
+      "state:unterkunft": {
+        "zeile": false
+      }
+    },
+    "kv_tabellen_lesen": {
+      "state:conf2": {
+        "quelle": "eigen",
+        "da": true,
+        "zwei": {}
+      },
+      "state:conf": {
+        "quelle": "eigen",
+        "da": true,
+        "zwei": {}
+      },
+      "state:ist": {
+        "quelle": "eigen",
+        "da": true,
+        "zwei": {}
+      },
+      "state:unterkunft": {
+        "quelle": "eigen",
+        "da": true,
+        "zwei": [
+          {
+            "id": "h1",
+            "felder": [
+              "adresse",
+              "baustelle",
+              "belegungen",
+              "id",
+              "kontakt",
+              "name"
+            ],
+            "fremdeBelegungen": []
+          }
+        ]
+      }
+    },
+    "kv_tabellen_lesen_versioniert": {
+      "state:conf2": {
+        "quelle": "eigen",
+        "da": true,
+        "zwei": {}
+      },
+      "state:conf": {
+        "quelle": "eigen",
+        "da": true,
+        "zwei": {}
+      },
+      "state:ist": {
+        "quelle": "eigen",
+        "da": true,
+        "zwei": {}
+      },
+      "state:unterkunft": {
+        "quelle": "eigen",
+        "da": true,
+        "zwei": [
+          {
+            "id": "h1",
+            "felder": [
+              "adresse",
+              "baustelle",
+              "belegungen",
+              "id",
+              "kontakt",
+              "name"
+            ],
+            "fremdeBelegungen": []
+          }
+        ]
+      }
+    },
+    "kv_zeilen_lesen": {
+      "state:conf2": {
+        "quelle": "blob",
+        "grund": "verweigert",
+        "da": false,
+        "zwei": null
+      },
+      "state:conf": {
+        "quelle": "blob",
+        "grund": "verweigert",
+        "da": false,
+        "zwei": null
+      },
+      "state:ist": {
+        "quelle": "blob",
+        "grund": "verweigert",
+        "da": false,
+        "zwei": null
+      },
+      "state:unterkunft": {
+        "quelle": "blob",
+        "grund": "verweigert",
+        "da": false,
+        "zwei": null
+      }
+    },
+    "app_state_eigen_lesen": {
+      "state:conf2": {
+        "zwei": {},
+        "eigeneDa": true
+      },
+      "state:conf": {
+        "zwei": {},
+        "eigeneDa": true
+      },
+      "state:ist": {
+        "zwei": {},
+        "eigeneDa": true
+      },
+      "state:unterkunft": {
+        "zwei": [
+          {
+            "id": "h1",
+            "felder": [
+              "adresse",
+              "baustelle",
+              "belegungen",
+              "id",
+              "kontakt",
+              "name"
+            ],
+            "fremdeBelegungen": []
+          }
+        ],
+        "eigeneDa": true
+      }
+    },
+    "app_state_eigen_viele_lesen": {
+      "state:conf2": {
+        "zwei": {}
+      },
+      "state:conf": {
+        "zwei": {}
+      },
+      "state:ist": {
+        "zwei": {}
+      },
+      "state:unterkunft": {
+        "zwei": [
+          {
+            "id": "h1",
+            "felder": [
+              "adresse",
+              "baustelle",
+              "belegungen",
+              "id",
+              "kontakt",
+              "name"
+            ],
+            "fremdeBelegungen": []
+          }
+        ]
+      }
+    }
+  },
+  "tabellen": {
+    "app_state": {
+      "art": "r",
+      "service": 6,
+      "testa": 0,
+      "beispiel": []
+    },
+    "app_state_ma_zellen": {
+      "art": "r",
+      "service": 3,
+      "testa": 0,
+      "beispiel": []
+    },
+    "bestaetigung_kv_eintraege": {
+      "art": "r",
+      "service": 2,
+      "testa": 0,
+      "beispiel": []
+    },
+    "event_log": {
+      "art": "p",
+      "service": 6,
+      "testa": 0,
+      "beispiel": []
+    },
+    "event_log_2026_11": {
+      "art": "r",
+      "service": 6,
+      "testa": 0,
+      "beispiel": []
+    },
+    "ist_zeiten": {
+      "art": "r",
+      "service": 3,
+      "testa": 0,
+      "beispiel": []
+    },
+    "kv_zeilen": {
+      "art": "r",
+      "service": 8,
+      "testa": 0,
+      "beispiel": []
+    },
+    "kv_zeilen_form": {
+      "art": "r",
+      "service": 1,
+      "testa": 0,
+      "beispiel": []
+    },
+    "mitarbeiter": {
+      "art": "r",
+      "service": 1,
+      "testa": 0,
+      "beispiel": []
+    },
+    "profiles": {
+      "art": "r",
+      "service": 1,
+      "testa": 0,
+      "beispiel": []
+    },
+    "unterkunft_kv_eintraege": {
+      "art": "r",
+      "service": 2,
+      "testa": 0,
+      "beispiel": []
+    }
+  },
+  "hinweise": [
+    "kv_zeilen ist: rueckfuellen {\"neu\":0,\"bereits\":5,\"domaene\":\"ist\",\"gelesen\":5,\"unlesbar\":0,\"angewendet\":true} ; form {\"form\":1,\"domaene\":\"ist\",\"unlesbar\":0}",
+    "kv_zeilen unterkunft: rueckfuellen {\"neu\":0,\"bereits\":2,\"domaene\":\"unterkunft\",\"gelesen\":2,\"unlesbar\":0,\"angewendet\":true} ; form {\"form\":1,\"domaene\":\"unterkunft\",\"unlesbar\":0}",
+    "kv_zeilen bestaetigungen: rueckfuellen {\"neu\":0,\"bereits\":2,\"domaene\":\"bestaetigungen\",\"gelesen\":2,\"unlesbar\":0,\"angewendet\":true} ; form {\"form\":1,\"domaene\":\"bestaetigungen\",\"unlesbar\":0}",
+    "kv_zeilen bestaetigungen_v1: rueckfuellen {\"neu\":0,\"bereits\":2,\"domaene\":\"bestaetigungen_v1\",\"gelesen\":2,\"unlesbar\":0,\"angewendet\":true} ; form {\"form\":1,\"domaene\":\"bestaetigungen_v1\",\"unlesbar\":0}"
+  ],
+  "spiegelDomaenen": [
+    "unterkunft_entscheidungen",
+    "ist",
+    "bestaetigungen",
+    "unterkunft",
+    "unterkunft_regeln",
+    "unterkunft_entscheidung_regeln",
+    "unterkunft_vertraege",
+    "unterkunft_zahlungen",
+    "unterkunft_zuordnungen",
+    "unterkunft_elmarke"
+  ],
+  "dispoSieht": [
+    "state:conf",
+    "state:conf2",
+    "state:ist",
+    "state:unterkunft"
+  ],
+  "spec": [
+    {
+      "grundschluessel": "state:conf",
+      "spec": "{\"ma\": {\"projektor\": \"wkarte\", \"verbergen\": true}}"
+    },
+    {
+      "grundschluessel": "state:conf2",
+      "spec": "{\"ma\": {\"projektor\": \"wkarte_team\", \"verbergen\": true}}"
+    },
+    {
+      "grundschluessel": "state:ist",
+      "spec": "{\"ma\": {\"projektor\": \"ist\", \"verbergen\": true}}"
+    },
+    {
+      "grundschluessel": "state:unterkunft",
+      "spec": "{\"ma\": {\"projektor\": \"unterkunft\", \"verbergen\": true}}"
+    }
+  ],
+  "schalter": {
+    "ma": [
+      {
+        "einzig": true,
+        "scharf": true,
+        "unbekannt_sperren": true,
+        "teil_scharf": true,
+        "feld_scharf": true,
+        "lesen_scharf": true
+      }
+    ],
+    "matrix": [
+      {
+        "einzig": true,
+        "scharf": true,
+        "schreiben_scharf": true
+      }
+    ]
+  },
+  "leseliste": [
+    {
+      "muster": "state:unterkunft",
+      "regel": "teil"
+    }
+  ],
+  "lesbarFuerTesta": {
+    "state:conf2": false,
+    "state:conf": false,
+    "state:ist": false,
+    "state:unterkunft": false
+  }
+}
