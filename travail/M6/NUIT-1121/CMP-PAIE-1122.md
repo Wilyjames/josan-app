@@ -32,6 +32,7 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - s6-07-zeile-fehlt (relevé 18:46:40Z) : VERDICT : IDENTIQUE
 - RETOUR gf:profil_v2 AUS (relevé 19:01:56Z) : VERDICT : IDENTIQUE
 - s7-01b-josan-plan-paire (relevé 19:07:36Z) : VERDICT : IDENTIQUE
+- RETOUR gf:abteilung_steuerung_1119 AUS (relevé 19:11:36Z) : VERDICT : IDENTIQUE
 - T1 pile 1900 @444f0ee967 contre fd93c08627, monde STAGING (18:1xZ) : 14 lignes, md5 acb703a5678d avant = après : VERDICT : IDENTIQUE
 - T1 pile 1900 @444f0ee967 contre fd93c08627, monde PRODUCTION (lecture, 18:1xZ) : 39 lignes, md5 5000431551ac avant = après : VERDICT : IDENTIQUE
 - T1 POSÉ PROD 18:17:54Z, cmp 1b24a72e31 HEAD monde PRODUCTION (après pose) : VERDICT : IDENTIQUE
