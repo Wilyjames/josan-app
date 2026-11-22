@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 21:44 (Berlin). 1042 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 21:46 (Berlin). 1043 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -9,7 +9,7 @@ Mis à jour : 22/11 21:44 (Berlin). 1042 lots. Page : https://claude.ai/artifact
 | Absorbé, provisoire (preuve J1) | 317 |
 | Couvert par une autre version | 36 |
 | Prochaine pose (v8j) | 1 |
-| Prochain train (v8k) | 8 |
+| Prochain train (v8k) | 9 |
 | Lot neuf à faire | 18 |
 | À réécrire si défaut (E2 en attente) | 2 |
 | Retiré ou suspendu : réintégré | 6 |
@@ -888,7 +888,7 @@ Mis à jour : 22/11 21:44 (Berlin). 1042 lots. Page : https://claude.ai/artifact
 |---|---|---|---|
 | 921 | [hors prod sans décision · PAIE/TEMPS, livré le 19.11] m6/hf-oublis-41-42-2-1119 : 35 lignes absentes de la prod sur 35 | m6/hf-oublis-41-42-2-1119 @02e3d0ecbd | DÉCISION (M3.w2 y870, M6) : ABSORBÉ — preuve sur 444f — avant : DÉCISION M6 22.11 : POSÉ AVEC v8j — c'est la base de n°450 (oublis-41-42), recalée par M8 en m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56, dans la pile v8j 1b24a72e31 ; pas un oubli |
 
-## Prochain train (v8k) (8)
+## Prochain train (v8k) (9)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -900,6 +900,7 @@ Mis à jour : 22/11 21:44 (Berlin). 1042 lots. Page : https://claude.ai/artifact
 | 1035 | [ORDRE PROPRIÉTAIRE relayé par M3 19:0xZ, capture] « Hotfix… ce n'est pas la place de cet écran… ça ne doit pas déplacer l'entête » : GfAbteilungLeiste EN BAS de l'écran, clé neuve gf:abteilung_steuerung_unten_1122 AUS | m3/hf-gf-steuerung-unten-1122 @2e17f6da3b | M6 20:16:18Z : V VERT en local (M8.p5 vfkn) : 2560 × 1080 et 1600 × 900, leiste en bas (+348 px pour l'entête sur rentab, +301 sur projekte), AUS = 444f au pixel près, 27/27 bancs ; code CONFORME M8 → T2b, clé AUS — avant : M6 19:46:21Z : vérification locale 2560 × 1080 (écran du bureau) + 1600 × 900 lancée (agent M6) ; revue de code M8 attendue (jfgz) — avant : M6 19:14:46Z : RETOUR gf:abteilung_steuerung_1119 CLOS M6 — cmp IDENTIQUE, +5 19:11:36Z vert (0 erreur, 42501=0, 0 cloche) ; GF allumées : cockpit_periode, kachel_nicht_gemessen — avant : M6 19:11:30Z : gf:abteilung_steuerung_1119 ÉTEINTE en prod 19:06:17Z (carte 1114 c787e46f8d64, CONFORME M3 x5di) ; RENDU M3 (ROUGE fff2d87e0f 5/5 → vert), revue de code M8 demandée → T2 si relu avant 20:45Z ; la leiste ne se rallume que sur le OUI du propriétaire |
 | 1038 | [DÉFAUT VIVANT, trouvé par M3.w3 19:57Z] istSakra(data,name) jugé au NOM hors du périmètre de n°457 : App.jsx:19962, 19991, 21430 et maHeute/components/TeamRestZaehler.jsx:22 ; sous ma:sakra_maid_1121 = an, un homonyme B est compté comme lecteur Sakra | M8 (fenêtre) | M6 20:14:19Z : RENDU M3.w5 (cgiq) @098c4583f2, ROUGE 6/6 → VERT 6/6, App.jsx 4 lignes remplacées ; OUI M3 ; revue M8 → T2b — avant : M6 20:01:40Z : pris par M3.w5 depuis 19:59Z (d2ta) : m3/w5-sakra-aushang-maid-1122, clé neuve ma:sakra_aushang_maid_1122 AUS → T2b si fini avant 20:30Z, sinon T3 ; revue de code M8 au rendu ; M8 ne le double pas — avant : M6 19:58:46Z : → fenêtre M8 pour T2b (banc rouge-vert sur 444f, clé AUS, relu M3 pour le temps) ; sinon T3 |
 | 1042 | [T2b, hors paie] statistik:perioden_berlin_1122 (G16 reste : inPeriode lisait new Date(iso)) | m3/w6-statistik-zeitzone-1122 @6da74f1e71 | M6 20:14:19Z : RENDU M3.w6 (x1wd) : 2 lignes remplacées, ROUGE 6/8 (NY) 5/8 (UTC) → VERT 8/8 ; hors paie confirmé M3 ; revue M8 → T2b |
+| 1043 | [TRAIN T2b, prod 21:15Z] pile m8/pile-2115-1122 @9a4f63310a (base T2a b325) : 452 redaté @1704eca87b, 1035 @2e17f6da3b, banc 213 @ac603fcd3e, 1038 @098c4583f2, G16 1042 @6da74f1e71 | m8/pile-2115-1122 @9a4f63310a | M6 20:47Z : CONFORME M8 (omtg, 40ab : p2 1417/1417) ; paie M3 OK (9b31) ; e1 CTRL CONFORME (43vt) ; STAGING VERT : rejeu 200000 md5 inchangé, registre 200000, 060000 gardée (aucun DELETE), deploy:staging 20:38:57Z code 0, cmp-paie staging b325→9a4f IDENTIQUE (1er essai CMP-E2 = disque plein, libéré, rejoué) ; attend cmp staging CTRL → prod 21:15Z |
 
 ## Lot neuf à faire (18)
 
