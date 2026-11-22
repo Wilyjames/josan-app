@@ -4642,3 +4642,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - hf3b et kontingent-el : exception M3 « NE JAMAIS POSER » (eiub). Les 4 candidats hf du 20.11 sont à confirmer « remplacés » par M6.
   - **Aucun effet sur v8h :** le lot ne touche pas ce code, et le défaut est déjà en prod. La pose de v8h continue.
   - n°443 c77238fd94 (RENDU jtz4, OUI M3 aihf) : revue CTRL après la pose de v8h.
+- 02:24Z · **CMP PROD v8h : josan-cockpit.de 140 sur 140 IDENTIQUES ; www 140 sur 140 IDENTIQUES** (index-DmUOgyM6.js ; datenschutz et impressum présents). Reste le +5 (relecture de 1050 99af60080750), puis M3 (b)+(c) et M8 controle-prod.
