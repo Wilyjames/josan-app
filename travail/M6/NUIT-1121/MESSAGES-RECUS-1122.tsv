@@ -39,3 +39,5 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:22	M8	point M8	—	—
 08:23	M3	vérif 3e92 : n°440, n°81, verdicts, statuts M8	n°440 CLOSE ; les 3 autres points étaient déjà dans 980ca66c	440
 08:27	CTRL	manque une ligne propre pour n°32 (défaut vivant G20)	ligne n°972	972
+08:25	M3	vérif 980c : n°440 + 34 lignes en prod marquées « train »	n°440 CLOSE (déjà) ; 40 lignes réécrites EN PROD (ancêtre vérifié)	70-308
+08:26	CTRL	verdicts rjhw et n°32 manquants	n°297, n°390 et n°972	972
