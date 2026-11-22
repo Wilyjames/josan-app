@@ -416,3 +416,6 @@ T2 PILE 21:30Z (en cours)	m8/pile-2130-1122
 T2 material_woche_verbrauch RENDU @d01d16565a (revue M3)	m8/nuit-material-woche-verbrauch-1122
 T2 mesure n°1008b Urlaub (banc seul)	m8/nuit-mesure-1008b-urlaub-1122
 19:07Z n°1032 : fenêtres M8.p1..p6 ouvertes (paquets 1-6)
+T2 PAIE Lohn maId RENDU @6b2936236a (revue M3)	m8/nuit-lohn-gruppe-maid-1122
+T2 n°1001 RENDU @13fa4823ed (revue M3/CTRL)	m8/nuit-rollenrechte-baseline-1122
+19:25Z 548 levée par propriétaire (Opus 5.5) ; p1/p4 reprises
