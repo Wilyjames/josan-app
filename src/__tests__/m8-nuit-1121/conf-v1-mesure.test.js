@@ -37,7 +37,7 @@ describe("n°197 · MESURE — lecteurs de state:conf (v1) face à la réponse g
     expect(lies("src/modules/lohn/logic.js")).toMatch(/import \{ wochenStatus/);
     expect(lies("src/modules/kraftstoff/repository.js")).toContain("const stand = wochenStatus(lage.week, conf, conf2).get(id);");
     const k = lies("src/lib/ketten/repository.js");
-    const i = k.indexOf("if (e2 && e2.schichten && e2.schichten[sk]) return txt(e2.schichten[sk].st)"); const j = k.indexOf("if (conf && conf[key]) return \"bestaetigt\";");
+    const i = k.indexOf("if (e2 && e2.schichten && e2.schichten[sk]) return txt(e2.schichten[sk].st)"); const j = k.indexOf("if (conf && wochenEintrag(conf, txt(ktx.weekTag), name, mid)) return \"bestaetigt\";");   // n°452 (homonym-lesen recalé) : la v1 se lit par wochenEintrag (AUS : conf[wKey], à l'octet), toujours APRÈS conf2
     expect([i > -1, j > i]).toEqual([true, true]);
   });
   it("legacy/App.jsx : le compte « confd » v1-seul n'est atteint que sans bestVon — le seul <WochenboardGrid> le passe", () => {
