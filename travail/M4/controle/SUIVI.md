@@ -4771,3 +4771,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - M3 q7ly : OUI n°452 avec 3 conditions. M3 73k6 : point paie.
   - M8 3yo5 et M3 pqvk : ORDRE DU PROPRIÉTAIRE « tout en prod immédiatement » ; M3 donne tous ses OUI d'avance, avec des conditions mesurables.
   - M8 qftw : **« Oui allume » du propriétaire pour sakra ×3 ensemble**, après v8j et son +5, et le recomptage du jour.
+- 07:07Z · **Revue n°452 @ec87168167 (v8k) commencée**, en parallèle de la pose de v8j (ordre du propriétaire).
+  - e1 : base 563b ; 5 commits ; 0 trailer ; bornes 22520 / 21440 / 1901.
+  - Le merge-tree sur 1b24 (v8j) passe sans conflit (arbre 363d6b6745), malgré bestaetigteSchichtSchutz.js touché aussi par n°445.
+  - Migration 20261122060000, datée après la dernière de la prod (20261121130000), avec sa migration inverse ; manifest-abweichungen.json +11.
+  - 22 fichiers : lohn/logic.js (PAIE), notifications/repository.js, bestaetigung, ketten, woche, wochenEintrag…
+  - Mes bancs (157 fichiers : ceux du lot, homonym, wochenEintrag et A22, plus m02, rollen-inventar, c-eventlog, t12, praefixliste, heritage, banc-spielen et gate-sweep) tournent dans wt-k3, sur une fusion LOCALE 1b24+ec87 qui n'est pas poussée.
+  - **La suite complète sur la pile v8k reste exigée** (les lecteurs de lohn, notifications et woche couvrent près de 1946 fichiers).
+  - Les 3 conditions de M3 (pg_get_functiondef de la prod égal à l'inverse ; inverse jouée au staging ; cmp-paie IDENTIQUE) sont des gestes staging et prod de M6.
