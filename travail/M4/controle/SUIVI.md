@@ -5278,3 +5278,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Nouveau rouge en prod, pour le bilan :** t41 schalteran-import-manquant ④ « appel non protégé » dans App.jsx (2 rouges sur 8f8b, 1 après w10e). Je le route à M8.
   - n°1047 w10e @0e0293cd87 (M3, OUI paie) : revue M8 demandée ; T4 si relu à temps, sinon edge interdite de déploiement jusqu'au correctif.
   - « T5 » n'existe pas au plan n°1037 : elle demande une décision 2/3 écrite, sinon le bilan.
+- 22:03:27Z — n°1048 (M6) : le défaut des trailers s'étend aux suites M3 : w10e 4, w11c 14, w12b 4, w13b 6, w10c 4, w10d 8 lignes ; seule w12c est propre. Toute suite qui entre dans une pile doit être refaite en -propre (0 trailer), sinon elle va au bilan. n°1049 = t41 ④, routé à M8 (DEMANDE de 22:02Z).
