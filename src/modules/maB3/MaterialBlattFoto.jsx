@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
 import { dateiFuerAnsicht } from "../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 
-export default function MaterialBlattFoto({ fotoId, name, onGesehen, onClose, laden = dateiFuerAnsicht }) {
+export default function MaterialBlattFoto({ fotoId, name, onGesehen, onClose, laden = dateiFuerAnsicht }) {   // n°453 : la lecture passe par getFile au travers de dateiFuerAnsicht (perf:datei_ansicht_merken ; AUS = getFile tel quel)
   const [datei, setDatei] = useState(() => (fotoId ? undefined : null));   // undefined = chargement · null = introuvable
   const [fehler, setFehler] = useState(false);
   useEffect(() => {

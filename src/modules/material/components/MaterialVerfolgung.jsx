@@ -75,7 +75,7 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
   const [fehler, setFehler] = useState(false);
   useEffect(() => { let aktiv = true;
     if (!fileId) return undefined;
-    dateiFuerAnsicht(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
+    dateiFuerAnsicht(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })   // n°453 : la lecture passe par getFile au travers de dateiFuerAnsicht (perf:datei_ansicht_merken ; AUS = getFile tel quel)
       .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; }; }, [fileId]);
   useEffect(() => { if (datei === null || fehler) onLoaded && onLoaded(); }, [datei, fehler, onLoaded]);

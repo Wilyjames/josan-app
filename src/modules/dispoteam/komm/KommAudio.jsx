@@ -27,7 +27,7 @@ export function KommAudioAufnahme({ onAufnahme }) {
 // → error → « fehlt ». Vite n'envoie aucun CSP. Remède, ICI (dispoteam/audio reste intact, garde ma-chat-sprache-ui ⑥) :
 // la même bulle (BlaseAnsicht, wiedergabe.js), mais les octets sont décodés sur place et joués par une URL blob:
 // (abspielQuelle.js, comme DateiVorschau). Le CSP n'est pas élargi. Banc : komm-12-audio-csp.
-export function KommAudioBlase({ audio, ladeDatei = dateiFuerAnsicht }) {
+export function KommAudioBlase({ audio, ladeDatei = dateiFuerAnsicht }) {   // n°453 : la lecture passe par getFile au travers de dateiFuerAnsicht (perf:datei_ansicht_merken ; AUS = getFile tel quel)
   const dateiId = audio && audio.dateiId;
   const welleOk = !audio || audio.wellenform == null || wellenformGueltig(audio.wellenform);
   const [geladen, setGeladen] = useState({ key: null, datei: undefined });

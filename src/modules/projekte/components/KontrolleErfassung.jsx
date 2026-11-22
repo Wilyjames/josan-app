@@ -32,7 +32,7 @@ function FotoVorschau({ id }) {
   const [url, setUrl] = useState(null);
   useEffect(() => {
     let lebt = true;
-    dateiFuerAnsicht(id).then((f) => { if (lebt) setUrl(f && f.data ? f.data : null); }).catch(() => {});
+    dateiFuerAnsicht(id).then((f) => { if (lebt) setUrl(f && f.data ? f.data : null); }).catch(() => {});   // n°453 : la lecture passe par getFile au travers de dateiFuerAnsicht (perf:datei_ansicht_merken ; AUS = getFile tel quel)
     return () => { lebt = false; };
   }, [id]);
   return url
