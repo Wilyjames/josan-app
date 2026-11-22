@@ -147,6 +147,33 @@ describe("② AN — le Sakra", () => {
   });
 });
 
+describe("②b REVUE M8 — « name » reste : un vieux relevé de collègue AVEC name et SANS maId (case réattribuée, L25)", () => {
+  //  Le relevé de l'ANCIEN occupant de la case de Test C (saveIst écrivait { …, name } ; pas de maId).
+  const ALT = { von: "06:00", bis: "17:00", st: "offen", ts: T0, plan: 7.5, name: "Vorgaenger Alt", meldung: { von: "06:00", bis: "17:00", wer: geheim(TC, "melder"), ts: T0 } };
+  it("sous AN le relevé garde « name » (le Sakra voit ce nom au plan : pas une donnée nouvelle) ; meldung.wer tombe toujours", async () => {
+    await setzen("state:ist", { ...IST(), [K.c]: ALT }); await schalter("an");
+    try {
+      const t = await teil(TA);
+      expect(t[K.c]).toEqual({ von: "06:00", bis: "17:00", st: "offen", ts: T0, plan: 7.5, name: "Vorgaenger Alt", meldung: { von: "06:00", bis: "17:00", ts: T0 } });
+    } finally { await schalter(undefined); await setzen("state:ist", IST()); }
+  });
+  it("côté client, zeitbefund:ist_folgt_person = an : istGehoertZu rend LE MÊME verdict sous AUS et sous AN (le relevé de l'ancien occupant n'est PAS rendu à Test C)", async () => {
+    const { _readFromFuerBank } = await import("../../data/backendFlag.js");
+    const { istGehoertZu, IST_FOLGT_PERSON_SCHALTER } = await import("../../modules/zeitbefund/adapter.js");
+    await setzen("state:ist", { ...IST(), [K.c]: ALT });
+    _readFromFuerBank({ [IST_FOLGT_PERSON_SCHALTER]: "an" });
+    try {
+      const e = { maId: TC.maId, name: TC.name };
+      await schalter(undefined); const aus = await teil(TA);
+      await schalter("an"); const an = await teil(TA);
+      expect(istGehoertZu(aus[K.c], e), "AUS : l'ancien relevé n'appartient pas à Test C").toBe(false);
+      expect(istGehoertZu(an[K.c], e), "AN : le même verdict").toBe(false);
+      //  et un relevé qui porte le maId du collègue lui appartient, sous AUS comme sous AN
+      expect([istGehoertZu(aus[K.b], { maId: TB.maId, name: TB.name }), istGehoertZu(an[K.b], { maId: TB.maId, name: TB.name })]).toEqual([true, true]);
+    } finally { _readFromFuerBank({}); await schalter(undefined); await setzen("state:ist", IST()); }
+  });
+});
+
 describe("③ AN — le Mitarbeiter garde SES Ist entières", () => {
   it("Test B et Test C : leur propre entrée, entière, et rien d'autre", async () => {
     await schalter("an");
