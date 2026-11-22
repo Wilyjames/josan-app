@@ -179,3 +179,41 @@ describe("⑥ lnAbgleichVergleich — AN, deux homonymes", () => {
   });
 });
 const EMPREINTE_LNABGLEICH_BASE = "e75e1ce8d5236ef7f4d492d94d7b02bf";   // relevée sur la base b325e7ead2 (AUS), avant correctif
+
+// ⑦ voisines de l'AZK qui lisent la même carte : azkKategorienJeMaBauer (Büro/Statistik) et azkEntscheidUebersicht.
+import { azkKategorienJeMaBauer, azkEntscheidUebersicht } from "../../modules/lohn/azkAuszahlungMonat.js";
+describe("⑦ AZK voisines — AN, deux homonymes", () => {
+  it("azkKategorienJeMaBauer : une entrée par fiche", () => {
+    const w = welt([H1, H2, SOLO], HOMONYM); setze(true);
+    const einsaetze = lohnEinsaetzeAus(w.data).map((e) => ({ ...e }));
+    const karte = azkKategorienJeMaBauer({ schulungen: SCHULUNGEN, sd: w.sd, einsaetze })(MONAT);
+    expect(karte.size).toBe(3);
+  });
+  it("azkEntscheidUebersicht : chaque homonyme à SON taux, sur SES heures", () => {
+    const w = welt([H1, H2, SOLO], [{ name: H1.name, maId: H1.id, tage: [0, 1, 2, 3, 4, 5] }, { name: H2.name, maId: H2.id, tage: [0, 1, 2, 3, 4, 5] }], 4); setze(true);
+    const einsaetze = lohnEinsaetzeAus(w.data).map((e) => ({ ...e }));
+    const kat = kategorienJeMaBauer({ sd: w.sd, einsaetze });
+    const out = azkEntscheidUebersicht({ monat: MONAT, sd: w.sd, einsaetze, kategorienJeMaFuer: kat, personal: [H1, H2] });
+    const a = out.find((z) => z.maId === H1.id), b = out.find((z) => z.maId === H2.id);
+    expect([a.grundlohn, b.grundlohn]).toEqual([15, 20]);
+    expect(a.ist).toBe(b.ist);   // mêmes jours chacun : la moitié des Einsätze du nom, pas leur somme
+    expect(a.ist).toBeLessThan(24 * 8);
+  });
+});
+describe("⑦ AZK voisines — sans homonyme : AUS = AN = base", () => {
+  const SOLO2 = { id: "erf-solo-2", name: "Erfunden Zweiter", vertrag: "vollzeit_168", datevPersonalnr: "90004" };
+  const tout = (an) => {
+    const w = welt([SOLO, SOLO2], [...OHNE, { name: SOLO2.name, maId: SOLO2.id, tage: [2] }], 4); setze(an);
+    const einsaetze = lohnEinsaetzeAus(w.data).map((e) => ({ ...e }));
+    const karte = azkKategorienJeMaBauer({ schulungen: SCHULUNGEN, sd: w.sd, einsaetze })(MONAT);
+    const kat = kategorienJeMaBauer({ verwaltung: { schulungen: SCHULUNGEN }, sd: w.sd, einsaetze });
+    const ueb = azkEntscheidUebersicht({ monat: MONAT, sd: w.sd, einsaetze, kategorienJeMaFuer: kat, personal: [SOLO, SOLO2] });
+    return { karte: md5(karte), ueb: md5(ueb), n: ueb.length };
+  };
+  it("AN = AUS = base", () => {
+    const aus = tout(false);
+    expect(tout(true)).toEqual(aus);
+    expect(aus).toEqual(EMPREINTE_AZK_VOISINES_BASE);
+  });
+});
+const EMPREINTE_AZK_VOISINES_BASE = { karte: "b9e856b8a52acd2b894b0d4f03d3b114", ueb: "127dcd3deaf2498bef91761fccb1578c", n: 2 };   // relevée sur la base b325e7ead2 (AUS), avant correctif
