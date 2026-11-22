@@ -19,3 +19,9 @@ Agent M6, chaîne LAUF-4 (étapes 3 à 6) sur 77c1 dans wt-bisect ; puis commit 
 EXIT 0. 1148 fichiers passés, 1 sauté (1149). 10368 tests passés, 1 expected fail, 14 sautés. 0 rouge, 0 pending, 0 worker mort.
 ## Conditions CTRL pour la nouvelle tête (77c1 + artefacts)
 Avance rapide ; diff limité aux artefacts générés (vérifié fichier par fichier) ; T3 et T7 rejouées en entier ; ses 52 bancs LAUF-4 ; le reste de la suite sur 77c1 vaut.
+## suite-C T5 sur 77c1 — 05:41Z
+EXIT 1. 4 fichiers en échec, 1142 passés, 3 sautés (1149). Tests : 5 en échec, 10037 passés. Durée 3094 s.
+- lauf4/liens ⑦⑧⑨ : rouges seuls, RÉEL (table et registre en retard) ; normalement corrigé par la chaîne de e091, à vérifier.
+- w2-datenschicht P04 : rouge seul, RÉEL. La carte de scripts/echtzeit-karte.mjs est périmée et ce générateur est HORS de la chaîne LAUF-4. Régénération en cours (agent M6 sur e091).
+- m8-nuit-css-d-1121/ckl-wer-kontrast-1280 : rouge seul (point A.1.1 absent), alors qu'il était vert seul avant ; suite-C le donne INSTABLE. À départager : 3 passages seuls sur e091 contre 3 sur 3208 (n°450 change le contraste ma-gold).
+- verw-c-sondes : garde de lanceur.
