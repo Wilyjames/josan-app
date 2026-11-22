@@ -108,3 +108,4 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - P1 00:27:37.981Z → 00:28:07.759Z PROD code npm run deploy 71d1beb295 : version 901e393e ; josan-cockpit.de et www servent index-B1BYRaKI.js 4f44ed626647 (= réf CTRL). Aucune clé, 0 migration. +5 en cours.
 - 00:31Z cmp CTRL PROD v8g IDENTIQUE (index.html apex+www, 139 assets, datenschutz, impressum ; ProjektierungBereich 1 Mo : transfert interrompu au 1er passage, identique sur 9 retéléchargements). Prod = 71d1beb295 + 1049.
 - +5 v8g 00:33:05Z → 00:33:23Z : err 1 h = 0 ligne, 0 × 42501 ; carte 1049 b12aa5a2cd25 INCHANGÉE ; rpclog 0 après 00:27Z ; index-B1BYRaKI.js servi ; zb 18611 ; schicht-weg 0 ; T-01 0 ; VERT. CLOSE côté M6 ; attend M3 (b)+(c), M8 controle-prod.
+- 00:48Z v8g 71d1beb295 FERMÉE : M3 (b)+(c) hpq4 00:39Z, M8 controle-prod a7uy 00:40Z (n°256 absent ; 244/275 en prod, 21 exceptées, 10 hors prod prévues, 0 oubliée), CTRL CLOSE 00:40Z.
