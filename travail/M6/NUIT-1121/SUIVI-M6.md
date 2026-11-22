@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 23:07 (Berlin). 1050 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 23:08 (Berlin). 1051 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -9,7 +9,7 @@ Mis à jour : 22/11 23:07 (Berlin). 1050 lots. Page : https://claude.ai/artifact
 | Absorbé, provisoire (preuve J1) | 316 |
 | Couvert par une autre version | 36 |
 | Prochaine pose (v8j) | 1 |
-| Prochain train (v8k) | 10 |
+| Prochain train (v8k) | 11 |
 | Lot neuf à faire | 18 |
 | À réécrire si défaut (E2 en attente) | 3 |
 | Retiré ou suspendu : réintégré | 6 |
@@ -894,7 +894,7 @@ Mis à jour : 22/11 23:07 (Berlin). 1050 lots. Page : https://claude.ai/artifact
 |---|---|---|---|
 | 921 | [hors prod sans décision · PAIE/TEMPS, livré le 19.11] m6/hf-oublis-41-42-2-1119 : 35 lignes absentes de la prod sur 35 | m6/hf-oublis-41-42-2-1119 @02e3d0ecbd | DÉCISION (M3.w2 y870, M6) : ABSORBÉ — preuve sur 444f — avant : DÉCISION M6 22.11 : POSÉ AVEC v8j — c'est la base de n°450 (oublis-41-42), recalée par M8 en m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56, dans la pile v8j 1b24a72e31 ; pas un oubli |
 
-## Prochain train (v8k) (10)
+## Prochain train (v8k) (11)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -907,7 +907,8 @@ Mis à jour : 22/11 23:07 (Berlin). 1050 lots. Page : https://claude.ai/artifact
 | 1047 | [ROUGE EN PROD, trouvé par M3 21:49Z] t40-regel-graph-rein 1/2 rouge depuis T2a : lohn/logic.js → lohnGruppeMaId.js → src/data/backendFlag.js (VERBOTEN) ; l'edge Deno ks-schaetz-waechter tirerait un module navigateur à son prochain déploiement ; paie non touchée | — | M6 22:07Z : w10e-propre @ca2f68c3b5 (0 trailer, arbre = 0e0293cd87) → T4 si relu M8 avant la tête, sinon T5 — avant : M6 22:02Z : RENDU w10e @0e0293cd87 (83gf : lohnGruppeQuelle.js pur, t40 rouge→vert, OUI paie M3) ; MAIS 4 lignes trailer → à recréer propre (n°1048) ; revue M8 — avant : M6 21:54Z : règle CTRL : aucun déploiement de ks-schaetz-waechter (ni d'edge important lohn/logic.js) avant le correctif relu M8 + e1 CTRL ; poses wrangler possibles — avant : M6 21:53Z : pris par M3.w10 (w10e, m3/w10e-t40-graphe-pur-1122 depuis 8f8b), rendu ≤22:15Z, revue paie M3 + k97p M8 — avant : M6 21:51Z : NE PAS redéployer ks-schaetz-waechter (aucune pose M6 ne le fait : npm run deploy = wrangler seul) ; confié à une fenêtre M3 (M8 saturé), revue code M8 k97p, AUS identique + t40 vert → T4 si prêt avant la tête, sinon T5 |
 | 1048 | [BLOCAGE CTRL 21:57Z, RÈGLE STRICTE] lignes Co-Authored-By / Claude-Session (nom de modèle) dans des commits M3 : pile T4 6e78 = 10 lignes dans 5 commits (w10 1aefe3f9a8 92a6994322 ; w11 75aaa8fdf6 f3041d0938 695ebf1a9b) ; aussi w10e 4, w11c 14, w12b 4, w13b 6, w10c 4, w10d 8 ; w12c 0 ; prod 444f..8f8b = 0 | — | M6 22:07Z : shas -propre VÉRIFIÉS PAR M6 (diff d'arbre vide, 0 trailer) : w10-propre @d74610144d, w11-propre @0e38ee5d13, w10e-propre @ca2f68c3b5 ; OUI paie M3 redonné (rp2z) ; suites T5 -propre : w10b @cf44392ee1, w10c @8f72e550ec, w10d @58ec1d6ea4, w11b @e5310a35a3, w11c @dc3d6793ab, w11d @50f70cd712 (porte w12b → seulement avec w12e) ; M8 refait la pile T4 — avant : M6 22:02Z : M3 (2kd7) remède lancé 21:59Z : m3/w10-propre-1122 (arbre 1aefe3f9a8), m3/w11-propre-1122 (arbre 695ebf1a9b), parent a5b6a24331 ; M3 vérifie diff vide + 0 trailer puis redonne le OUI paie ; ordre à toutes les fenêtres M3 — avant : M6 22:02Z : vérifié moi-même ; PAS de prod T4 avant levée ; remède CTRL sans amend ni force-push : M3 recrée chaque lot sur une NOUVELLE branche (-propre), un commit par lot, arbre identique, message sans trailer ni nom de modèle ; M8 refait la pile, compte 8f8b..tête = 0 ; CTRL refait e1 + cmp ; M3 corrige la config git de ses fenêtres |
 | 1049 | [ROUGE EN PROD préexistant, trouvé par M3.w10e 21:58Z] src/__tests__/t41/…schalteran-import-manquant ④ « appel non protégé » dans App.jsx : 2 rouges sur 8f8b, 1 après w10e | — | M6 22:03Z : pris par M3.w10f (h13b) — avant : M6 22:02Z : à router M8/CTRL (analyse : vrai défaut ou banc en retard) → T5 ou bilan |
-| 1050 | [TRAIN T5, après T4 + son +5] lots M3 en version -propre seulement : w10b, w10c, w10d, w10e (si pas en T4), w11c, w12b compl. + w12e, w12c (+ w12d), w13b | (pile M8 à venir) | M6 22:05Z : vote M6 OUI (avec M3 ey2u : 2 voix sur 3, T5 a lieu) ; conditions M3 : revue M8 par lot, vitest COMPLET p2, ligne lohnGruppeQuelleSetzen dans les bancs vi.mock, e1 CTRL, cmp-paie staging T4→T5 IDENTIQUE, carte inchangée, lohn:gruppe_maid_1122 + abwesenheit:zurueckziehen_maid_1122 AUS, 0 trailer sur 8f8b..tête |
+| 1050 | [TRAIN T5, après T4 + son +5] lots M3 en version -propre seulement : w10b, w10c, w10d, w10e (si pas en T4), w11c, w12b compl. + w12e, w12c (+ w12d), w13b | (pile M8 à venir) | M6 22:08Z : w12d @b6cfe65db3 (c325, 0 trailer, OUI temps M3) → revue M8, T5 avec w12c — avant : M6 22:05Z : vote M6 OUI (avec M3 ey2u : 2 voix sur 3, T5 a lieu) ; conditions M3 : revue M8 par lot, vitest COMPLET p2, ligne lohnGruppeQuelleSetzen dans les bancs vi.mock, e1 CTRL, cmp-paie staging T4→T5 IDENTIQUE, carte inchangée, lohn:gruppe_maid_1122 + abwesenheit:zurueckziehen_maid_1122 AUS, 0 trailer sur 8f8b..tête |
+| 1051 | [LISTE DES BANCS ROUGES EN PROD 8f8b] au moins 6 vus : f2-datev (n°1046, T4), g3-10 (T4), t40 (n°1047, w10e), t41 ④ (n°1049, w10f), agenten-konf2-s37 ⑦[2], n303 ⑰ (gardes de texte App.jsx) | — | M6 22:08Z : vitest COMPLET sur 8f8b en cours chez CTRL (21:40Z) → liste exhaustive ; chaque rouge = un lot ou une exception écrite, au bilan |
 
 ## Lot neuf à faire (18)
 
