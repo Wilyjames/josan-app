@@ -49,3 +49,9 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:31	M3	reste la ligne « T » (train des bancs)	EN PROD (4 têtes ancêtres vérifiées)	T
 08:35	M3	STOP LEVÉ ; SIGNE la paie de l'audit 432 (J1 commence par les lots paie des 17-19.11)	plan J1 noté ; ligne 971	971
 08:37	CTRL	cmp OK 140/140 sur le staging v8j	pose RETENUE : le propriétaire m'a bloqué à 08:37 jusqu'à ma stratégie	450 454 457 584
+08:36	CTRL	audit 432 hors paie : signé avec corrections (absorbé provisoire, lignes absentes lues à J1 ; à réécrire conditionnel)	libellés corrigés sur 339 lignes ; stratégie §4	Audit
+08:37	VOUS	plan précis, chiffres de M3, page téléphone, rien ne se perd, place des hotfix ; bloqué jusqu'à la stratégie	stratégie écrite en tête de page ; page refaite en cartes ; 9 retirés réintégrés ; v8j retenue	584
+08:38	M8	blocage M8 levé ; n°22b à écrire EN PROD	n°22b EN PROD (clé avec sakra ×3)	22b
+08:38	CTRL	la stratégie doit avoir 7 rubriques ; cmp OK ne vaut pas GO	stratégie §1 à §7	—
+08:39	M3	partie paie/temps de la stratégie ; n°81 avant n°452	stratégie §2, §3, §4, §6 ; plan	585 452
+08:40	M8	point M8 : 47 lots paie déjà mesurés sur 66	plan	Audit
