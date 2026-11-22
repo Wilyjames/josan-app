@@ -73,3 +73,20 @@ describe("AUS — octets de la base", () => {
 // relevé sur la base 83797095b5 (AUS : H1 porte 147 = toutes les retenues du nom, H2 0)
 const BASE_MD5_HOM = "fa99c4c990a5de4f732d50e54d4771ce";
 const BASE_MD5_SOLO = "2cfbd41f0310576da474e7dcef075dd7";
+
+// ── M3.w12e (NON de M8.p6 sur 07322d527a) : une retenue au maId d'une fiche SANS ligne ce mois ne crée pas de ligne
+//    « nom #id » (maId null) : elle va dans res.abzuegeOffen (maId, motif « keine Lohnzeile im Monat »), rien n'est retenu.
+describe("AN — retenue d'une fiche sans ligne de paie ce mois", () => {
+  const RES_OHNE_H2 = () => ({ monat: M, rundung: "none", rows: [zeile(H1), zeile(SOLO)], summe: { brutto: 2000, mitarbeiter: 2 } });
+  it("aucune ligne neuve, rien de « #id » à l'écran ; signalée avec maId et motif", () => {
+    const r = lauf(sdHom(), true, RES_OHNE_H2());
+    expect(r.rows).toHaveLength(2);   // ROUGE sur 07322d527a : 3 (ligne « Erfunden Gleichname #erf-gl-2 »)
+    expect(r.rows.some((A) => String(A.name).includes("#"))).toBe(false);
+    expect(von(r, H1.id).abzuege).toBe(10);
+    const o = (r.abzuegeOffen || []).filter((x) => x.maId === H2.id);
+    expect(o.map((x) => x.betrag)).toEqual([100, 30]);
+    expect(o.every((x) => x.grund === "keine Lohnzeile im Monat")).toBe(true);
+    expect(r.summe.abzuege).toBe(15);
+    expect(r.summe.mitarbeiter).toBe(2);
+  });
+});
