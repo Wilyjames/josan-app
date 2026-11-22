@@ -5180,3 +5180,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Le cas planbar (vrai succès) est IMPOSSIBLE au staging. Il est couvert par les bancs, rejoués par moi sur 444f : 2 fichiers, 20/20.
   - Au +5, M6 regarde 0 erreur et 0 cloche anormale. Au moindre signalement « Josan n'annonce plus un succès réel », on retire la paire (retour immédiat).
   - Carte s7-01 = 1116.
+- 19:17:54Z · Relève. statut-perime (444f) = 0.
+  - **Deux ORDRES DIRECTS du propriétaire, des retours** : gf:profil_v2 éteinte à 18:56:35Z, gf:abteilung_steuerung_1119 éteinte à 19:06:17Z. **Vérifiés par moi sur les cartes relues** : chaque retour retire 1 clé seule. Ce sont des interrupteurs AUS sur ordre du propriétaire, donc conformes à la règle « aucun accès retiré sans interrupteur ».
+  - **s7-01b, la paire josan (1115, carte recalculée par M6 sans profil_v2)** : +5 CONFORME, +2 clés seules.
+  - **Mes cartes s7-02 à s7-05 ne valent plus**, puisque la base a changé.
+  - **Les cartes recalculées par M6 sont VÉRIFIÉES par moi** : s7-02b personal:lese_reprise = 1115 (prod 1114 + 1 clé), s7-03b plan:schicht_entfernt_maid = 1116 (+1 clé). R9 r9-m6 OUI pour les deux, lus (lese_reprise : erreur lisible et « Erneut versuchen » en 2,2 s ; schicht_entfernt : details.maId au Verlauf). **GO CTRL**, une à la fois.
+  - n°452 : COND 2 verte au staging, COND 3 (cmp) en cours.
