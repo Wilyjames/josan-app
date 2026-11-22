@@ -304,3 +304,4 @@ POINT 01:17Z ; n°17 allumée carte 1050 (M6/M3) ; prod 71d1 : 7 hors prod, 0 OU
 POINT 01:28Z ; v8h en attente	m6/pile-v8h-1122
 EXCEPTIONS 5 lots remplacés inscrites (0450/xbzi) ; prod 71d1 : 2 hors prod, 0 OUBLIÉE ; lecture bus par non-accusés	m6/pile-v8h-1122
 POINT 01:55Z ; 0 non-accusé ; v8h en attente	m6/pile-v8h-1122
+Périmètre contrôle prod élargi (m8/*, m3/*, m6/* hors piles, 48 h) après CTRL m51z : 8 OUBLIÉES m6/*-1120 signalées (dont entzogen-karte ×3)	m6/pile-v8h-1122
