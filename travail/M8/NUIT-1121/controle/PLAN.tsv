@@ -353,3 +353,4 @@ werksReset vide aussi state:unterkunft_probleme (hors paie, clé AUS demo:werksr
 LN dossier : la porte attend sa relecture (hors paie, sans clé)	m8/nuit-ln-dossier-phase-await-1122
 Rückweg : toast de succès avant les remarques (hors paie, sans clé)	m8/nuit-rueckweg-toast-reihenfolge-1122
 Plan MA : barre masquée après envoi sous schicht:nach_versand_streng (hors paie, clé existante)	m8/nuit-nach-versand-plan-1122
+G20 banc réel (agent M8 en cours, banc seul ; rendu à venir)	m8/nuit-g20-banc-reel-1122
