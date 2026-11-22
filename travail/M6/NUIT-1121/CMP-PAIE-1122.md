@@ -28,6 +28,7 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - s6-03-cockpit-periode (relevé 18:11:45Z) : VERDICT : IDENTIQUE
 - s6-04-profil-v2 (relevé 18:17:08Z) : VERDICT : IDENTIQUE
 - s6-05-ohne-maid-name (relevé 18:31:06Z) : VERDICT : IDENTIQUE
+- s6-06-melden-nur-mit-haus (relevé 18:39:48Z) : VERDICT : IDENTIQUE
 - T1 pile 1900 @444f0ee967 contre fd93c08627, monde STAGING (18:1xZ) : 14 lignes, md5 acb703a5678d avant = après : VERDICT : IDENTIQUE
 - T1 pile 1900 @444f0ee967 contre fd93c08627, monde PRODUCTION (lecture, 18:1xZ) : 39 lignes, md5 5000431551ac avant = après : VERDICT : IDENTIQUE
 - T1 POSÉ PROD 18:17:54Z, cmp 1b24a72e31 HEAD monde PRODUCTION (après pose) : VERDICT : IDENTIQUE
