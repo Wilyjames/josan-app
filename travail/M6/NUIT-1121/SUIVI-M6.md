@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 03:53 (Berlin). 449 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 03:56 (Berlin). 449 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -272,7 +272,7 @@ Mis à jour : 22/11 03:53 (Berlin). 449 sujets. Page : https://claude.ai/artifac
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | OUTIL PROUVÉ (CTRL 14:4xZ) : témoin prod DIFFÉRENT. Protocole G3 par clé : 1. cmp prod lecture seule carte du moment --apres-an <clé> (+ --abzuege si retenue) ; 2. OUI M3 ; 3. carte + GO CTRL ; 4. UPDATE + +5. Aucun G3 Büro avant réponse M3 (Büro 0 prod / 2 staging). NOTE M6 : les clés G3 de n°17, n°114, n°237 n'ont leur code qu'APRÈS la pose v8c → leurs G3 suivent la pose v8c. CTRL : cmp de chaque G3 APRÈS la pose v8c, sur le sha v8c posé, carte du moment ; ni sur 910f ni avant le +5. |
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | (lot bus n438) EN PROD 02:21:41Z (v8h 563ba21285) — FERMÉE : CTRL, M3 paie, M8 controle-prod ; les 8 clés smart AUS (allumages plus tard, une à une) |
 | 443 | [banc] komm-lesen-seite-pglite ③ instable : faelligkeit.rest_minuten (horloge réelle) non neutralisé, décalé d'1 min entre lecture entière et paginée (suite-A v8h T2 ; 6/6 verts seuls sur v8h et 71d1) | à ouvrir par M8 | (lot bus n443) CONFORME CTRL s247 + OUI M3 ; empilé PILE v8i m6/pile-v8i-1122 @eabe6db5e9 (étage 2, banc seul) |
-| 445 | [constat] DÉFAUT EN PROD (contrôle M8 élargi) : sous planung:bestaetigte_schicht_schutz_1119 = an (relu M6 02:20Z), une Schicht confirmée puis retirée sans renvoi montre encore « offen » + Bestätigen/Ablehnen, « Dein Status », le compte de la semaine et « Nach der Schicht » à la MA ; lots M6 hf-entzogen-karte-1119/-2/-3 jamais posés (15/27 rouges sur 71d1, M8 uw5g) | m6/hf-entzogen-karte-3-1120 @9fbb96ed11 → recalage M8 m8/nuit-entzogen-karte-v8h-1122 | (lot bus n445) CONFORME CTRL + OUI M3 ; PILE v8i @eabe6db5e9 ; R9 staging impossible → voie (d) preuve locale ?demo ACCEPTÉE (CTRL fa78, OUI M3 rm3a), confiée à M8 en premier (3 cas AN + AUS, 390/1280, 0 réseau) ; puis suite complète, cmp, pose |
+| 445 | [constat] DÉFAUT EN PROD (contrôle M8 élargi) : sous planung:bestaetigte_schicht_schutz_1119 = an (relu M6 02:20Z), une Schicht confirmée puis retirée sans renvoi montre encore « offen » + Bestätigen/Ablehnen, « Dein Status », le compte de la semaine et « Nach der Schicht » à la MA ; lots M6 hf-entzogen-karte-1119/-2/-3 jamais posés (15/27 rouges sur 71d1, M8 uw5g) | m6/hf-entzogen-karte-3-1120 @9fbb96ed11 → recalage M8 m8/nuit-entzogen-karte-v8h-1122 | (lot bus n445) CONFORME CTRL + OUI M3 ; PILE v8i TÊTE FINALE @3208db2310 (eabe + docs LAUF-4 : point fixe 1 passage, portes 0/0, banc 16/223 0 rouge) ; preuve locale (d) par M8 ; SUITE COMPLÈTE lancée 02:58Z sur 3208db2310 ; puis cmp, verdict CTRL, pose |
 
 ## Dans la pile v8g (en tests) (2)
 
