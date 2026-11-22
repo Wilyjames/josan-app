@@ -185,3 +185,5 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 11:34	M8	ov24 : POINT 10:28Z, n°600, 608	n°600/608	600
 11:34	M3	5939 : n°600 signé, 643/627	n°600	600
 11:37	M3	ngn6 : B clé 2, n°1011 exigée	n°1010/1011	1011
+11:42	M3	7q7x : CLOSE B	n°1010	1010
+11:42	CTRL	0f00 : k11 CONFORME	n°987	987
