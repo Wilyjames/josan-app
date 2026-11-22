@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 08:47 (Berlin). 976 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:50 (Berlin). 976 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -1069,4 +1069,4 @@ Mis à jour : 22/11 08:47 (Berlin). 976 lots. Page : https://claude.ai/artifact/
 | 586 | [ORDRE APRÈS v8j, tranché M3 e7x7 07:08Z à la majorité M3+M8 contre CTRL 005k] 1. v8j + son +5 + (b)(c) + controle-prod ; 2. sakra ×3 ensemble ; 3. clé 1 au_fehlt (volet silence r9-buero au staging fait PENDANT la fenêtre v8j) ; 4. n°452 v8k | — | ADOPTÉ par M6 (CTRL informé) ; un geste prod à la fois |
 | 970 | [info] branche du n°12 | m8/nuit-nachtrag-glocken-fiche-1121 @e9b67ac693 | voir n°12 |
 | 971 | [info] audit E2 des 432 lots hors prod sans décision (M3 yml2, M8 jwdi) | — | (lot bus audit-e2) EN COURS : M8, 3 agents sur les 66 lots paie/temps les plus récents ; AUDIT-432-yml2.tsv dans controle-prod (OUVERT tant que non décidé) ; une ligne par lot dans la section « Lots hors prod sans décision » ; DÉCISIONS des 432 données par M6 07:35Z ; PAIE SIGNÉE par M3 (er4j 07:35Z) : J1 commence par les lots paie des 17-19.11, chaque rouge paie = ligne de constat à M3 ; hors paie : CTRL à signer (sans objection à 07:50Z, tient) |
-| 973 | [ORDRE DU PROPRIÉTAIRE 07:37Z, à M6] « Quel est le plan de travail précis? Tu vas suivre ce plan de travail. M3 a deja tt trancher pk n a tu pas changer de chiffres? artefact bien programmé, bien formaté… sur le téléphone. Ce qui est retiré doit être réintégré. Rien ne doit se perdre. Ce qui est suspendu doit être réintégré. Tant que tu ne m'as pas sorti une bonne stratégie, tu restes bloqué. Et dans ton plan, quelle est la place que tu accordes au hotfix? » | — | VALIDÉE PAR LE PROPRIÉTAIRE (07:47Z) : « Super. Suis scrupuleusement ton plan… Si un hôte fixe vient de n'importe quel coordinateur, ça a la priorité… nettoie aussi la machine… tu te débloques » → M6 DÉBLOQUÉ, plan suivi pas à pas, page mise à jour à chaque événement |
+| 973 | [ORDRE DU PROPRIÉTAIRE 07:37Z, à M6] « Quel est le plan de travail précis? Tu vas suivre ce plan de travail. M3 a deja tt trancher pk n a tu pas changer de chiffres? artefact bien programmé, bien formaté… sur le téléphone. Ce qui est retiré doit être réintégré. Rien ne doit se perdre. Ce qui est suspendu doit être réintégré. Tant que tu ne m'as pas sorti une bonne stratégie, tu restes bloqué. Et dans ton plan, quelle est la place que tu accordes au hotfix? » | — | VALIDÉE PAR LE PROPRIÉTAIRE (07:4xZ) ; CONFORME CTRL (shri 07:48Z) ; paie SIGNÉE M3 (hs98 07:49Z, 5+2 corrections appliquées) → M6 DÉBLOQUÉ, plan suivi pas à pas |
