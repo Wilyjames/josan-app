@@ -1,5 +1,11 @@
 -- =============================================================================
--- 20261119200000 · HOTFIX 19.11.2026 (M6) — homonym-server : la PART SERVEUR lit l'entrée de semaine
+-- 20261122060000 · RECALAGE 22.11.2026 (M8, n°452) de 20261119200000 (HOTFIX 19.11.2026, M6) — corps
+--   INCHANGÉS, seul l'horodatage change : le fichier du 19.11 n'a jamais été posé et arriverait derrière dix
+--   migrations déjà dans la prod (dernière : 20261121130000). Vérifié sur 3208db2310 : aucune migration
+--   postérieure à 20261107180000 ne redéfinit l'une des 8 fonctions ci-dessous ; la DERNIÈRE définition de
+--   chacune est celle que nomme « ORIGINES » (le ROLLBACK en bas la reproduit mot pour mot), donc le delta
+--   homonym s'applique tel quel. Clé ma:homonym_kein_namensrueckfall AUS en prod : rendu identique (banc).
+-- (texte d'origine) homonym-server : la PART SERVEUR lit l'entrée de semaine
 -- « <tag>_<maId> » de state:conf2 (et state:conf) sous A22 (ma:homonym_kein_namensrueckfall).
 -- =============================================================================
 -- CONSTAT : sous AN, le client écrit l'entrée NEUVE d'une semaine sous « <tag>_<maId> », avec `name` dedans
@@ -36,7 +42,9 @@
 -- ALLUMAGE : poser ce fichier (staging, puis prod), avec 20261119141500 et le client @36f5b3216a, PUIS
 --   update public.app_config set value = jsonb_set(value, '{ma:homonym_kein_namensrueckfall}', '"an"') where key = 'read_from';
 -- ROLLBACK immédiat : la clé à « aus ». ROLLBACK complet : en bas du fichier (commenté, jamais joué).
--- BANC : src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js
+-- BANC : src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js (monde : toutes les migrations sauf ce fichier, puis lui)
+--   et homonym-server-recale-inverse-pglite.test.js (md5 pg_get_functiondef avant / après / après l'inverse ; AUS identique).
+-- INVERSE (recalage n°452) : supabase/rollback/20261122060000_hf_homonym_server_lesen_recale_inverse.sql (jamais posé ici).
 -- =============================================================================
 
 -- ⓪ La clé de l'entrée de semaine, règle A22 (appelée SEULEMENT sous AN) ------------------------
