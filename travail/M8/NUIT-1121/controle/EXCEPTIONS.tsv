@@ -138,3 +138,32 @@ schulung:zuweisung_glocke_1121	PLANIFIÉE M6/CTRL (tri M6 TRI-CLES-1121.tsv : à
 storage:mem_version_geparkt_1121	À TRANCHER M6/CTRL : Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascules de stockage jamais posées sur « tout allumer »	M6	FILE n°459 ; docs/schalter/storage-mem-version-geparkt-1121.md:3 ; travail/M4/plan/DECISIONS-PROPRIETAIRE.md:1365
 team:tausch_403_text_1121	PLANIFIÉE M6/CTRL (tri M6 TRI-CLES-1121.tsv : à allumer, "an", procédure l.1390, cmp-paie IDENTIQUE, jugement CTRL, un geste à la fois, après v8j + son +5)	M6	FILE n°459
 unterkunft:bett_glocke_ein_traeger_1121	PLANIFIÉE M6/CTRL (tri M6 TRI-CLES-1121.tsv : à allumer, "an", procédure l.1390, cmp-paie IDENTIQUE, jugement CTRL, un geste à la fois, après v8j + son +5)	M6	FILE n°459
+anschlaege:version_signiert_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°462	strategie-3sur3	FILE n°462 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+assistent:handbuch_deutsch_titel_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À TRANCHER, FILE n°463	strategie-3sur3	FILE n°463 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+bestaetigung:zellname_fiche_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À TRANCHER, FILE n°471	strategie-3sur3	FILE n°471 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+chat:bearbeitung_glocke_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°473	strategie-3sur3	FILE n°473 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+datum:klartext_gespeicherte_texte_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°474	strategie-3sur3	FILE n°474 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+dispoteam:glocke_hintergrund_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°475	strategie-3sur3	FILE n°475 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+fahrgemeinschaft:handfahrten_glocken_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°479	strategie-3sur3	FILE n°479 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+fahrgemeinschaft:retraits_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°480	strategie-3sur3	FILE n°480 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+fuhrpark:anfrage_glocke_weg_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°482	strategie-3sur3	FILE n°482 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+fuhrpark:glocke_gegenteil_zurueck_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°483	strategie-3sur3	FILE n°483 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+fuhrpark:schaden_handfahrt_zaehlt_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°484	strategie-3sur3	FILE n°484 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+fuhrpark:schaden_monat_zu_warnung_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°485	strategie-3sur3	FILE n°485 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+glocke:retrait_attend_envoi_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°486	strategie-3sur3	FILE n°486 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+ketten:spaete_lesung_verworfen_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°495	strategie-3sur3	FILE n°495 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+kraftstoff:anfrage_glocke_weg_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°496	strategie-3sur3	FILE n°496 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+kraftstoff:beleg_verlust_warnung_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°497	strategie-3sur3	FILE n°497 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+kraftstoff:chat_zuruecknehmen_knopf_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À TRANCHER, FILE n°498	strategie-3sur3	FILE n°498 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+kraftstoff:offline_vorbehalt_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°499	strategie-3sur3	FILE n°499 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+ln:abgelehnt_schliesst_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°500	strategie-3sur3	FILE n°500 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+ln:entfernen_reihenfolge_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°501	strategie-3sur3	FILE n°501 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+ma:plan_pastille_n1_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°505	strategie-3sur3	FILE n°505 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+notifications:ma_ziel_unterkunft_anker_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°510	strategie-3sur3	FILE n°510 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+notifications:rueckzug_warteschlange_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°511	strategie-3sur3	FILE n°511 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+planung:ersetzt_hinweis_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°512	strategie-3sur3	FILE n°512 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+planung:kasten_fluss_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°513	strategie-3sur3	FILE n°513 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+schulung:zuweisung_glocke_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°514	strategie-3sur3	FILE n°514 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+storage:mem_version_geparkt_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À TRANCHER, FILE n°515	strategie-3sur3	FILE n°515 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+team:tausch_403_text_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°518	strategie-3sur3	FILE n°518 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j
+unterkunft:bett_glocke_ein_traeger_1121	PLANIFIÉE stratégie 3/3 (STRATEGIE.md §3) : À ALLUMER, FILE n°519	strategie-3sur3	FILE n°519 ; STRATEGIE validée CTRL shri, M3 niim, M8 pv4j

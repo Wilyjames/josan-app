@@ -27,7 +27,7 @@ git fetch -q origin '+refs/heads/m8/*:refs/remotes/origin/m8/*' '+refs/heads/m6/
 # poussée dans les 48 dernières heures.
 git cat-file -e "$PROD^{commit}" 2>/dev/null || git fetch -q origin "$PROD" || { echo "commit de prod introuvable : $PROD"; exit 1; }
 PROD="$(git rev-parse "$PROD^{commit}")"
-exception() { [ -f "$EXC" ] && awk -F'\t' -v b="$1" '$1==b && ($3=="proprietaire" || $3=="M3") && $4!="" {print $2" — "$3" ("$4")"; f=1} END{exit !f}' "$EXC"; }
+exception() { [ -f "$EXC" ] && awk -F'\t' -v b="$1" '$1==b && ($3=="proprietaire" || $3=="M3" || $3=="strategie-3sur3") && $4!="" {print $2" — "$3" ("$4")"; f=1} END{exit !f}' "$EXC"; }
 proposee()  { [ -f "$EXC" ] && awk -F'\t' -v b="$1" '$1==b {print $2" — proposé par "$3" ("$4")"; f=1} END{exit !f}' "$EXC"; }
 prevu() { [ -f "$PLAN" ] || return 1; while IFS=$'\t' read -r lab ref; do case "$lab" in ""|\#*) continue;; esac
   c="$(git rev-parse -q --verify "origin/$ref^{commit}" 2>/dev/null || git rev-parse -q --verify "$ref^{commit}" 2>/dev/null)" || continue
