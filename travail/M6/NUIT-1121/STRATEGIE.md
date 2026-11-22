@@ -1,4 +1,4 @@
-# Stratégie M6 — à partir du dimanche 22.11 (heures de Berlin) — VALIDÉE par le propriétaire
+# Stratégie M6 — à partir du dimanche 22.11 (heures de Berlin) — VALIDÉE par le propriétaire ; CONFORME CTRL (07:48Z) ; paie SIGNÉE M3 (07:49Z)
 ## 1. Les hotfix passent avant tout
 - Un hotfix, qu'il vienne de vous ou de N'IMPORTE QUEL coordinateur (M3, M8, CTRL, F3…), prend le PROCHAIN créneau de prod, devant tout le reste. Un seul hotfix à la fois. Il est inscrit dans le plan dès qu'il arrive.
 - Délai visé : moins d'1 heure entre votre message et la prod. M8 écrit le lot, puis staging, contrôle CTRL, OUI M3 si c'est de la paie (avec une comparaison de paie avant et après), prod, contrôle à +5 min.
@@ -18,7 +18,7 @@
 - Le chat d'équipe dit « Zu viele Nachrichten… » au lieu d'une erreur quand on écrit trop vite.
 ## 3. Les 65 clés éteintes (code en prod, app inchangée)
 - 3 sakra et homonymes : votre « Oui allume » → juste après v8j. À savoir : il y a 1 vrai groupe d'homonymes en prod ; on recompte d'abord les cases sans fiche (12 anciennes cases sans maId, KW41 à 44, déjà décomptées : fiches désactivées sans date de sortie ? à vérifier) ; si une case est orpheline, STOP et je vous le dis.
-- 24 clés de paie, avec le OUI de M3 : 7 dans son ordre, puis 7 + 3 + 7 par niveaux → J1 après-midi à J3. À savoir : avec la clé 1, les rappels d'AU manquante partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten ; contrôle à +24 h. Chaque clé paie : comparaison de paie avant et après identique, sinon arrêt. A22 homonymes et CONF2-2 ne sont jamais allumées ensemble sans un banc.
+- 24 clés de paie, avec le OUI de M3 : 7 dans son ordre, puis 7 + 3 + 7 par niveaux → J1 après-midi à J3. À savoir : avec la clé 1, les rappels d'AU manquante partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten ; contrôle à +24 h. Chaque clé paie : comparaison de paie avant et après identique, sinon arrêt. Les clés homonymes A22 (ma:homonym_kein_namensrueckfall) et CONF2-2 (bestaetigung:zellname_fiche_1121) ne sont jamais allumées ensemble sans un banc « les deux AN » et sans le OUI de M3.
 - Le message « Der Wochenplan trägt noch den alten Namen » (renommer un employé sans droit sur le plan : personne n'est prévenu) attend votre décision (n°528).
 - 25 clés hors paie à allumer, dont 16 de M8 → J2 et J3, une à la fois, jugées par CTRL.
 - 8 clés de l'assistant Josan (lots smart-fin), dont celle qui rend lisible la question tapée → J2.
