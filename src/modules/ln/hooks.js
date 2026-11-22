@@ -13,7 +13,7 @@ import { uid, clean, euro } from "../../lib/format.js"; import { sakraMaIdAktiv 
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
-import { frage } from "../../lib/frage.js";
+import { frage } from "../../lib/frage.js"; import { anmahnenFreigegeben } from "./anmahnenBestaetigen.js";   // E2 22.11 : ln:anmahnen_bestaetigen_1122 (AUS) — ligne REMPLACÉE, le compte de lignes ne bouge pas
 import { sGet } from "../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
 import { maByName } from "../../lib/lohn.js";
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
@@ -908,7 +908,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         // et n a donc rien a faire dans la trace.
         for (const m of add) if (m.name && !empf.includes(m.name)) empf.push(m.name);
       }
-      const total = alle.length;
+      const total = alle.length; if (!(await anmahnenFreigegeben({ total, orte }))) return 0;   // E2 22.11 · ln:anmahnen_bestaetigen_1122 : sous AN, « Fehlende LN anmahnen? » comme la vue classique, AVANT toute écriture ; AUS = rend vrai sans rien demander
       if (total) {
         setM([...(M || []), ...alle]);          // UNE seule ecriture, apres la boucle
         await logEreignis({ aktion: "sakra_angeschrieben", akteur: ref.current.akteur, ref: "sammel",
