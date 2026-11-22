@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 09:23 (Berlin). 983 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 09:24 (Berlin). 983 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -987,7 +987,7 @@ Mis à jour : 22/11 09:23 (Berlin). 983 lots. Page : https://claude.ai/artifact/
 | 162 | [constat] CSS sans mesure : .dka-leer (l.8797), .ueb-stand.ab (l.14937), « ✓ Freigegeben » de MeineAnfragen.jsx ; 2 types de cloche du n°56 sans icône ni libellé (jzic, 12kw, 9fpm, n2f7) | — | FERMÉ sans lot (F3 n6o5 : contrastes mesurés bons) |
 | 165 | [condition] écart CTRL N1 : 2e cloche n°25 non jouée en staging (25vf) | — | CLOS : CTRL a retiré le remède (sa condition « OU »), N1 clos sans réserve |
 | 166 | [condition] réserve de forme CTRL : journaux des tranches 1-2 de M6 hors du bus (dc3o, c2ko) | — | CLOS : CTRL a levé sa réserve (garde-fou), NOTE suffit |
-| 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | CLOS — OUI DE CLÔTURE DE NOVEMBRE M3 (6ing 08:22Z) : recompte 0 + 0 sur les jours de novembre (les 6 écarts sont 28-31.10, octobre clos) ; 2e cmp n°184 IDENTIQUE 80919caad6d7 (08:18:46Z, 5e relevé stable). Constat bilan : M8 lit les 6 retitrages d'octobre |
+| 167 | [condition] avant la clôture de novembre : recompte « empreinte différente » = 0 et « anwesen hors position » = 0, puis OUI de clôture de M3 (f1v8, bzdw, k3cg, 48c4) | — | (lot bus n167) CLOS — OUI DE CLÔTURE DE NOVEMBRE M3 (6ing 08:22Z) : recompte 0 + 0 sur les jours de novembre (les 6 écarts sont 28-31.10, octobre clos) ; 2e cmp n°184 IDENTIQUE 80919caad6d7 (08:18:46Z, 5e relevé stable). Constat bilan : M8 lit les 6 retitrages d'octobre |
 | 170 | [condition] n°48 : CTRL doit dire si un banc d effet est exigé avant l allumage (urm7) | — | LEVÉE (CTRL uxm1) : clé en prod G2a, preuves 25/25 + C4/C9 ; FERMÉ |
 | 171 | [condition] n°82 : coût de 2 lectures / 2 min par travailleur à peser ; en-tête de repli (ma.kopf = alt) non couvert (9ynt) | — | LEVÉE CTRL nhvk 10:06Z : en-tête de repli = ancien compte, limite connue (à noter dans la fiche), pas une erreur |
 | 172 | [condition] n°39 : banc posé en sonde, vérifier l écran réel au staging à la pose (t2sy) | — | LEVÉE CTRL nhvk 10:06Z |
