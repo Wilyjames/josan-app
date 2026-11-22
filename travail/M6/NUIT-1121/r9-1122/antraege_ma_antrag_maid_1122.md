@@ -1,39 +1,38 @@
 # R9 staging · antraege:ma_antrag_maid_1122 (n°1019)
 
-**Verdict : IMPOSSIBLE.** Le geste n'a pas été fait, ni en AUS ni en AN. Pour se connecter avec r9-ma-1118, il faudrait réinitialiser son mot de passe, et la consigne l'interdit.
+**Verdict : OUI**
 
-- Valeur au staging avant (16:29 UTC) : **absente (= AUS)**. Valeur à la fin : **absente (= AUS), inchangée**. Je ne l'ai pas mise à « an », puisqu'aucun essai n'a eu lieu (voir « Ce qui reste à décider »).
-- `read_from.antraege_eigen_strikt` = `ein` au staging (lu, pas changé).
+- Valeur au staging avant l'essai : absente (= AUS). Valeur à la fin : **"an"** (laissée, staging avant prod).
+- `read_from.antraege_eigen_strikt` = `ein` (lu, pas changé).
+- Compte : **r9-sakra-1118** (Mitarbeiter, fiche MA liée), réservé à cet essai par M6. Son mot de passe a été réinitialisé au staging par `login.cjs`, sur feu vert de M6. Aucun autre compte n'a été touché (r9-ma non utilisé). Un 1er passage, sans connexion, a été arrêté à 16:30 UTC : la consigne de départ interdisait toute réinitialisation.
+- Geste : Team › Antrag stellen › « Urlaub & Abwesenheit », von/bis, remarque « R9 Test », « Urlaub beantragen ». Puis rechargement, Team › Für dich › Gesendet. Largeur 390. Toutes les écritures du navigateur ont été capturées, et `glocke_*` a été aborté.
+- Accueil de premier lancement (« Willkommen ») fermé par « Später einrichten » avant le geste AUS, sans écriture comptée.
 
-## Pourquoi c'est bloqué
-- `login.cjs` › `anmelden()` prend le mot de passe dans `R9_PW_R9_MA_1118`. Si la variable est absente, il appelle `neuesPasswort()`, c'est-à-dire `update auth.users set encrypted_password = …`, donc une **réinitialisation**. `r9-cand4/lib.cjs` › `maLogin()` appelle toujours `neuesPasswort()`.
-- Cette session n'a aucune variable `R9_PW_*`, et je n'ai trouvé aucune session de navigateur enregistrée (storageState) dans le scratchpad.
-- Consigne : « ne réinitialise AUCUN mot de passe ». Je n'ai donc ouvert **aucune session navigateur** et fait **aucune écriture**. Je n'ai rien contourné : pas de jeton fabriqué, pas de recherche de mot de passe dans les fichiers.
-
-| | AUS (2027-03-01 → 03-02) | AN (2027-03-08 → 03-09) |
+| | AUS (16:34 UTC) | AN (16:35 UTC) |
 |---|---|---|
-| écriture envoyée (maId ?) | non mesurée (pas de connexion) | non mesurée |
-| ligne stockée `public.antraege_kv_eintraege` (maId ?) | aucune ligne r9 créée | aucune ligne r9 créée |
-| visible dans Team › Für dich › Gesendet | non mesuré | non mesuré |
-| glocke_* (aborté) | 0 (aucun geste) | 0 |
-| erreurs de page / HTTP ≥ 400 | — | — |
+| dates | 2027-03-01 → 03-02 | 2027-03-08 → 03-09 |
+| écritures | 1 `app_state_eigen_schreiben_eintrag` (state:antraege) + 1 `team_eingang_melden` | identique |
+| objet envoyé : maId ? | **absent** (art, bis, detail, erstellt, id, name, status, typ, von) | **présent** (mêmes champs + maId) |
+| ligne stockée `public.antraege_kv_eintraege` | a1795365267324-vt3fkq, urlaub, eingereicht, **sans maId** | a1795365367598-139c6u, urlaub, eingereicht, **avec maId** |
+| maId = une fiche MA r9 | — | oui (pas celle de r9-ma) |
+| Team › Für dich › Gesendet | **Gesendet · 0** « Noch nichts gesendet » | **Gesendet · 1** : « 08.03. – 09.03. · 2 Arbeitstage · gesendet am 22.11. » |
+| glocke_* (aborté) | 3 (glocke_unveraendert_lesen, glocke_senden) | 3 (mêmes) |
+| erreurs de page / HTTP ≥ 400 | 0 / 0 | 0 / 0 |
+| console | 3 « ERR_FAILED » = les 3 glocke abortés | idem |
 
-## Ce qui a été vérifié en lecture seule (staging)
-- **Bundle servi** (16:29 UTC) : `index-CAgI4k_b.js`. La clé est dans le morceau `App-JsKrXxyR.js`. La règle servie correspond à `antragMaId.js` : `schalterAn("antraege:ma_antrag_maid_1122")`, puis `{...neu, maId: String(me.id).trim()}` seulement si la clé est AN, sans `maId` déjà présent et avec une fiche liée. Elle est **bien appelée au dépôt** : `o = Q$({id, typ, name, status:"eingereicht", erstellt, ...n}, H)`, puis `erfassen({neu:o, …})`. Le code fd93c08627 est donc bien servi.
-- **Base** (`public.antraege_kv_eintraege`, quelle `state:antraege`) : 91 lignes, dont 88 sans `maId`. Les 3 lignes r9 déjà présentes (2 Krank de février 2027, 1 Urlaub du 15.03.2027) n'ont **pas** de `maId`. C'est le défaut constaté avant le correctif. La colonne `mitarbeiter_id` est vide sur ces lignes.
-- Un Urlaub du 2027-03-01 au 2027-03-02 existe déjà (créé le 30.10.2026). Il appartient à **un autre** profil de test que r9-ma (comparaison du nom par SQL, nom non relevé), donc pas de garde-fou de chevauchement pour r9-ma sur les dates AUS prévues.
-
-## Ce qui reste à décider (M6)
-1. Pour faire l'essai, il faut l'une de ces deux choses : (a) un feu vert explicite pour réinitialiser le mot de passe de r9-ma-1118 (`anmelden` le fait seul), en sachant que d'autres agents utilisent ce compte en même temps ; (b) une variable `R9_PW_R9_MA_1118` fournie à la session de l'agent.
-2. L'essai est prêt : mêmes étapes que k2.cjs (« Antrag stellen » › « Urlaub & Abwesenheit », dates ci-dessus, note « R9 Test »), puis Für dich › Gesendet, puis lecture SQL de `daten ? 'maId'` sur les deux lignes.
-3. Clé au staging : toujours **AUS**. Pour la mettre à « an » : `update public.app_config set value = value || jsonb_build_object('antraege:ma_antrag_maid_1122','an') where key='read_from'`. Je ne l'ai pas fait sans essai.
+- Sous AUS, le défaut se reproduit à l'identique : le dépôt part sans maId, et le MA ne voit pas son Antrag (porte stricte).
+- Sous AN, le dépôt porte le maId. La porte `antraege_eigen_strikt` rend l'Antrag au compte qui l'a déposé, ce qui prouve que le maId est bien celui de la fiche liée à r9-sakra. L'Antrag apparaît sous Gesendet avec ses dates.
 
 ## Limites
-- Contrôle statique seulement (bundle servi et règle). Aucun comportement vu dans le navigateur. Le cas « fiche liée au compte » (`me.id`) n'a pas été observé en vrai.
-- La prod n'a pas été lue.
+1. Seul le type Urlaub a été déposé. Krankmeldung et les autres types passent par le même `submit` (règle appelée une seule fois dans le bundle), mais ils n'ont pas été rejoués.
+2. L'Antrag AUS (sans maId) reste invisible pour son auteur, même sous AN. C'est voulu par la fiche : les Anträge anciens ne sont pas corrigés.
+3. Je n'ai pas cliqué de bouton de retrait sur l'Antrag AN (hors périmètre de la clé ; voir team:gesendet_zurueckziehen_1121, qui peut maintenant être rejoué avec r9-sakra).
+4. Côté bureau, je n'ai pas vérifié que l'Antrag est vu « comme avant ». cmp-paie AN/AUS n'a pas été fait (demandé par la fiche à la pose).
+5. 2 Urlaubsanträge de test restent au staging sur r9-sakra, statut eingereicht (aucun DELETE). Plus 2 avis `antrag_neu` qui n'ont pas été envoyés (glocke_senden aborté).
+6. La prod n'a pas été lue.
 
-## Cadre commun (22.11, 16:29–16:30 UTC)
-- Staging seul. Aucune requête vers la production. Pas de DELETE, pas de commit, pas de push, pas de déploiement. Aucun mot de passe réinitialisé.
-- Version servie : `index-CAgI4k_b.js`, clé dans `App-JsKrXxyR.js`.
-- Aucun Antrag de test créé par cet essai. Les 3 Anträge r9 plus anciens restent au staging.
-- Fichiers : scratchpad/r9-1122/n1019/ (index.html, bundle.js, chunks/).
+## Cadre commun (22.11, 16:29–16:38 UTC)
+- Staging seul. Aucune requête vers la production. Pas de DELETE, pas de commit, pas de push, pas de déploiement.
+- Version servie pendant tout l'essai : `index-CAgI4k_b.js`. Clé et règle dans `App-JsKrXxyR.js` : `schalterAn("antraege:ma_antrag_maid_1122")`, puis `{...neu, maId}` si fiche liée et sans maId déjà présent. Elle est appelée au dépôt `submit` (`Q$({id,typ,name,status:"eingereicht",erstellt,...n}, H)` puis `erfassen`), ce qui correspond à fd93c08627.
+- État de la base avant l'essai : 91 lignes state:antraege, dont 88 sans maId. Les 3 Anträge r9-ma plus anciens n'ont pas de maId (pas touchés).
+- Fichiers : scratchpad/r9-1122/n1019/ (n1019.cjs, probe.cjs, out-AUS.json, out-AN.json, writes-*.json en noms masqués, shots-*.png, bundle.js, chunks/).
