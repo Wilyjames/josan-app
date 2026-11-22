@@ -247,3 +247,4 @@ cloches 11:26:27: [{"c10":0,"c30":0}]
    1 | duration: #.# ms  plan:
    1 | PoolingReplicationError: %Postgrex.Error{
   CORRECTION M6 11:28Z : les heures des journaux Supabase sont en UTC sans « Z » ; mon outil les lisait en heure de Berlin (−1 h). Les 10 réponses 409 smart_konto_schreiben sont à 10:28–10:3xZ (et non 09:2x–09:3xZ) ; l'erreur PoolingReplicationError est à 10:59:22Z.
+11:34:16.898Z PROD deploy k11 affe356dba : 11:33:43.686Z → 11:34:16.883Z, code 0, bfa28e0b
