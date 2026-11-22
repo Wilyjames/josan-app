@@ -27,7 +27,7 @@
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
 import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { lohnGruppeResolver, lohnStammZeile } from "./lohnGruppeMaId.js";   /* lohn:gruppe_maid_1122 (AUS = null : le regroupement par nom d'aujourd'hui) */ import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { lohnGruppeResolver, lohnStammZeile, lohnSonderfallName } from "./lohnGruppeMaId.js";   /* lohn:gruppe_maid_1122 (AUS = null : le regroupement par nom d'aujourd'hui) */ import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
@@ -1174,8 +1174,8 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
   // S15 : la Steuerklasse d'un homme parti tombait à VIDE au tirage suivant
   // — une colonne qui bouge dans un fichier que le scénario veut identique
   // au 1er tirage. `lohnStamm` la retrouve au registre des départs.
-  const stkl = (name) => {
-    const st = sd && Array.isArray(sd.mitarbeiter) ? lohnStamm(sd, name) : null;
+  const stkl = (name, A = null) => {   // M3.w13b · lohn:gruppe_maid_1122 : la ligne `A` — AUS, `lohnStammZeile` = `lohnStamm(sd, A.name)`
+    const st = sd && Array.isArray(sd.mitarbeiter) ? (A ? lohnStammZeile(sd, A) : lohnStamm(sd, name)) : null;
     return (st && st.ma && st.ma.steuerklasse) || "";
   };
   // n°113 : les deux mêmes montants que l'écran et que le CSV du Verlauf.
@@ -1247,7 +1247,7 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
     + (gesamt ? ABGERECHNET_SPALTE + ";" : "")
     + VERMERK_SPALTEN + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const A of auswahl.rows) {
-    out += [esc(A.name), stkl(A.name), A.count, stundenDez(A).toFixed(2), rund2(A.grund).toFixed(2),
+    out += [esc(A.name), stkl(A.name, A), A.count, stundenDez(A).toFixed(2), rund2(A.grund).toFixed(2),
       rund2(A.zuschlagSum).toFixed(2), kat(A), ...miF(A), ...azkF(A), ...agF(A), rund2(A.brutto).toFixed(2),
       abz(A), aus(A), rdg(A), ...vmaF(A), ...ntF(A), ...abF(A), vm].join(";") + fg + "\n";
   }
@@ -1812,7 +1812,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     if (v2 && !gearbeitet[tag]) continue;   // Ausfall seul, absence, Urlaub, Krank : rien
     if (v2 && minijob) continue;
     if (v2 && LOHN_MANAGER_IST_VOR_BODEN && lmTag[tag]) continue;   // rmh0 L2 : le Lohn-Manager a tranché ce jour — sa valeur est finale, même sous 8 h
-    if (lohnSonderfall(name, tag, sonderfaelle)) { sonder += 1; continue; }
+    { const sfN = lohnSonderfallName(sd, name); if (sfN != null && lohnSonderfall(sfN, tag, sonderfaelle)) { sonder += 1; continue; } }   // M3.w13b · lohn:gruppe_maid_1122 : AUS ou nom non partagé = `name` ; AN et nom partagé, « #<maId> » de la fiche de la ligne (null : la ligne sans fiche)
     const a = mindestAufstockung(jeTag[tag], { mindestMin: lohnEinstellungWert("mindest.tagMinuten", tag, MINDEST_TAG_MINUTEN) });   // P1 P49 · A14 : le plancher réglé « gültig ab » au jour ; AUS = 480
     if (!a) continue;
     tage.push({ tag, ...a });
