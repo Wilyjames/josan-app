@@ -4760,3 +4760,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 06:26Z · **M3 8468 : OUI PAIE v8j 1b24 explicite.** Pour le verdict de pose v8j, il ne reste que la T5 sur 1b24.
 - 06:38Z · n°526 (ckl-wer stabilisé par un rejeu, v8k) : **avis CTRL aligné sur M3**. Le rejeu peut masquer un vrai défaut (la Checkliste qui ne s'ouvre pas au 1er clic). Condition : preuve sur vite preview, 10 contextes neufs sans rejeu, 10/10 attendus ; sinon c'est un défaut. Si 10/10 : un warm-up AVANT le 1er contexte plutôt qu'un rejeu après échec.
 - 06:39Z · Relève : M8 d6oh, njl0 et M3 orp4 lus. Mon avis sur n°526 est donné (3g45). T5 sur 1b24 toujours attendue.
+- 06:51Z · M3 8z98 : A) n°139, n°151 et n°242 VÉRIFIÉS ancêtres de 3208, FERMÉS ; n°226 fermé. B) Recomptes n°167 en lecture seule avant 09:00Z. C) 24 anciens P2 tranchés ; **n°81 (projection MA, exposition possible de données d'autres MA) en PRIORITÉ 1**, avant les clés. Réponse écrite à M3.
