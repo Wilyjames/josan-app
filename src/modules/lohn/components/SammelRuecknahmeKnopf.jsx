@@ -31,7 +31,7 @@ export default function SammelRuecknahmeKnopf({ monat, zeilen = [], freigaben = 
   try { an = schalterAn(SAMMEL_RUECKNAHME_SCHALTER) === true; } catch { an = false; }
   if (!an || !darf || monatZu) return null;
   const kandidaten = (zeilen || [])
-    .map((A) => ({ name: A.name, mitarbeiterId: maIdVon(A.name) }))
+    .map((A) => ({ name: A.name, mitarbeiterId: maIdVon(A.name, A) }))
     .filter((k) => k.mitarbeiterId && istFreigegeben(freigaben, monat, k.mitarbeiterId));
   if (!kandidaten.length) return null;
   const meld = (t, art) => { if (toast) toast(t, art); };
