@@ -89,3 +89,8 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 09:19	M3	h32t : décisions E2 lots 01-02	n°983	983
 09:23	M3	6ing : sakra ×3 CLOSE ; n°167 OUI clôture novembre ; OUI carte hotfix	n°167 CLOS, 503/507/509, 981	167,503,507,509,981
 09:24	M8	awhi : controle-prod sakra ×3 VERT ; n°81 reprise @2676f16aa0	n°503/507/509, n°585	503,507,509,585
+09:27	M3	ks74 : n°81 2676f16aa0 tête cassée	n°585, pas de staging	585
+09:27	M8	976s+urgk : 67 lots EN PROD (git)	n°979	979
+09:27	M3	lsl0 : 67 EN PROD acceptés	n°979, reclassement après hotfix	979
+09:27	M8	9ud9 : P36 recalé prouvé ; 3 inexécutables présents ; requête n°167 détail	n°983, n°167	983,167
+09:27	M3	pmlv : P36 clos ; inexécutables classés	n°983 CLOS	983
