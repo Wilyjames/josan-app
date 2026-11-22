@@ -125,3 +125,5 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 09:59	M8	h1uo : URGENT G10 Fixgehalt ; n°753 lot neuf	mesure : 0 exposition ; n°999, 753	999,753
 10:01	M3	tmxk : G10 OUI CODER ; part 2 agent 04	n°999, 1000, 1001	999,1000,1001
 10:01	M3	o0iy : E2 part 2 TERMINÉE 50/50	50 lignes FILE ; n°1002	989,1002
+10:03	M3	503t : G10 latent, train 13:00Z, verlauf:kv jamais an	n°999	999
+10:03	M8	g2ka : point M8 (preuve n°972, G10 en code, disque 95 %)	n°972	972
