@@ -1733,6 +1733,16 @@
    "fiche": "docs/schalter/planung-vertrag-kontingent-monat-1122.md",
    "migration": "20261122090000_hf_vertrag_kontingent_basis.sql",
    "bemerkung": "22.11 (M3.smart, hotfix Planung nach Vertrag, ORDRE DU PROPRIÉTAIRE : « livre ça avec la clé allumée » — à passer à « an » par M6 À LA POSE ; null ici = l'état avant la pose) : contrat au mois jugé au mois, réglage « Gezählt wird nach », lot jugé avant l'écriture. La greffe de vertrag_kontingent_regelung_setzen n'accepte la clé planung:vertrag_kontingent_basis_1122 que sous cette clé « an ». AUS (absente) = le jugement d'hier."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sakra:conf2_team_projektion_1122",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/sakra-conf2-team-projektion-1122.md",
+   "migration": "20261122080000_n81_sakra_conf2_filtre.sql",
+   "bemerkung": "22.11 (M8, n°81, OUI CODER M3) : retrait d'accès sous AUS. app_state_ma_wkarte_sicht, branche équipe (state:conf2 et state:durchfuehrung) : sous « an », la Schicht d'un collègue de la Schicht du Sakra ne garde que st, ts, v, snap, aktuelleVersion, grundId, maId (retirés : grund, notiz, stellvertretend, erfasst_von, quelle, akteur, zugeordnetVon…). Absente (null) = la part d'aujourd'hui, octet pour octet. Inverse : supabase/rollback/20261122080000_n81_sakra_conf2_filtre_inverse.sql."
   }
  ]
 }
