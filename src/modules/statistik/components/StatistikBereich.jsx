@@ -30,7 +30,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenFehlenAusSumme, LOHNKOSTEN_FEHLEN_WORT } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -377,7 +377,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
     return () => { vivant = false; };
   }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
 
-  return useMemo(() => ({ ...fertig, res: margeRechnungAnwenden(fertig.res, fertig.geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => margeSortierung(z, sortBy) }), ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey, periode, anker, sortBy]);   // M2 hotfix marge : marge sur factures + reste à encaisser (AUS : le même `res`)
+  return useMemo(() => ({ ...fertig, res: lohnkostenFehlenAusSumme(margeRechnungAnwenden(fertig.res, fertig.geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => margeSortierung(z, sortBy) })), ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey, periode, anker, sortBy]);   // M2 hotfix marge : marge sur factures + reste à encaisser (AUS : le même `res`)
 }
  /** mod-statistik 16 — le dépôt n'a rien tenté de neuf (même contenu, déjà essayé sur cette page). */ /** mod-statistik 16b — le résultat d'un dépôt ne se montre que sous SA période : l'erreur du dépôt d'octobre restait affichée sous novembre (les sorties anticipées de l'effet ne remettaient rien à zéro). */ export const ablageDerPeriode = (stand, fuer, ankerKey) => (fuer != null && fuer === ankerKey ? { ablageFehler: stand.ablageFehler || null, ablageStand: stand.ablageStand || null } : { ablageFehler: null, ablageStand: null }); export const ablageNurWiederholung = (r) => !!r && !r.geschrieben && !r.fehler && r.grund === "auf dieser Seite schon versucht";
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
@@ -1132,7 +1132,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
             ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r"],
             zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "—", exEuro(r.erloes),
               exU(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.unterkunft || 0), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
-              exU(r.kosten), `${r.gewinn == null && sicht.lohnUnbekannt ? "" : r.gewinn >= 0 ? "▲ " : "▼ "}${exU(r.gewinn)}`,
+              exU(r.kosten), r.lohnkostenFehlen ? "— " + tt(LOHNKOSTEN_FEHLEN_WORT) : `${r.gewinn == null && sicht.lohnUnbekannt ? "" : r.gewinn >= 0 ? "▲ " : "▼ "}${exU(r.gewinn)}`,
               prozent(r.marge)]),
             summe: [tt("Summe"), "", exEuro(summeRow.erloes), exU(summeRow.lohn),
               exEuro(summeRow.kraftstoff), exEuro(summeRow.material),
@@ -1346,7 +1346,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                   meme qui signe le controle d'un document. Une forme de date
                   ecrite a deux endroits finit par differer d'un endroit. */}
               {agregatTs ? " (" + berlinZeit(agregatTs) + ")" : ""}
-              {fehlend > 0 ? " · " + fehlend + " " + tt("Baustelle(n) ohne hinterlegte Lohnkosten") : ""}
+              {fehlend > 0 ? " · " + fehlend + " " + tt("Baustelle(n) ohne hinterlegte Lohnkosten") : ""}{res.summe && res.summe.lohnkostenFehlen ? " — " + tt(LOHNKOSTEN_FEHLEN_WORT) + ": " + res.summe.lohnkostenFehlen.baustellen.join(", ") + " (" + tt("Erlös") + " " + eur(res.summe.lohnkostenFehlen.erloes) + ") · " + tt("nicht in Gewinn und Marge der Summe") : ""}
             </div>}
 
           {!res.zeilen.length && <LeerOderFehlerSchalter quelle={STAT_QUELLEN}><div className="empty">
@@ -1384,9 +1384,9 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                       <td className="r tnum" data-lbl={tt("Sonstige")}>{herkunftKnopf(r, "sonstige")}</td>
                       <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
                       <td className="r tnum" data-lbl={tt("Kosten")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="kosten">{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
-                      <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="gewinn">
-                        <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}{lohnUnbekannt ? " *" : ""}</b></td>
-                      <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{lohnUnbekannt && r.marge != null ? " *" : ""}</td>
+                      <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.lohnkostenFehlen ? "muted" : r.gewinn < 0 ? "st-rot" : "st-gruen")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="gewinn">
+                        {r.lohnkostenFehlen ? <span title={tt("Für diese Baustelle ist kein Lohn hinterlegt — Gewinn und Marge wären zu hoch. Nicht in Gewinn und Marge der Summe.")}>— {tt(LOHNKOSTEN_FEHLEN_WORT)}</span> : <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}{lohnUnbekannt ? " *" : ""}</b>}</td>
+                      <td className="r tnum" data-lbl={tt("Marge")}>{r.lohnkostenFehlen ? "—" : prozent(r.marge)}{lohnUnbekannt && r.marge != null ? " *" : ""}</td>
                       <td className="r">
                         <button data-anker="statistiker-rentab-analysieren" className="btn ghost sm" onClick={() => analyse(r)}>
                           {r.defizit ? tt("Analysieren") : tt("Details")}
@@ -1960,7 +1960,7 @@ function DefizitTab({ ctx }) {
                   une flèche montante devant une perte. Trois états, trois
                   signes. */}
               {zeilen.map((r) => <option key={r.baustelle} value={r.baustelle}>
-                {(r.defizit ? "▼ " : r.erloesFehlt ? "◻ " : "▲ ") + r.baustelle} ({eur(r.gewinn)})
+                {(r.lohnkostenFehlen ? "— " : r.defizit ? "▼ " : r.erloesFehlt ? "◻ " : "▲ ") + r.baustelle} ({r.lohnkostenFehlen ? tt(LOHNKOSTEN_FEHLEN_WORT) : eur(r.gewinn)})
               </option>)}
             </JosanWahl>
           </div>
