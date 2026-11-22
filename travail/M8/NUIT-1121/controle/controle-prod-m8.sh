@@ -60,15 +60,19 @@ for k in $(git grep -ohE "[a-z0-9_]+:[a-z0-9_]+_1121" "$PROD" -- src ':!src/**/_
 done
 # 22.11 07:16Z (M3 jwdi) : les 432 lots de l audit yml2 (AUDIT-432-yml2.tsv), SANS fenêtre de temps. Un lot est clos s il est
 # en prod (ancêtre ou cherry vide) ou excepté par écrit (M3/propriétaire, décision E2 comprise). Sinon : OUVERT, et la nuit n est pas close.
+ACACHE="${CACHE_DIR:-$HOME/.cache/controle-m8}/audit-${PROD:0:12}.tsv"; mkdir -p "$(dirname "$ACACHE")"; AOK=""
 AUD="$ICI/AUDIT-432-yml2.tsv"; aok=0; aexc=0; aouv=0; aint=0; AOUV=""
 if [ -f "$AUD" ]; then while IFS=$'\t' read -r d b t n g; do case "$d" in ""|\#*) continue;; esac
   h="$(git rev-parse -q --verify "origin/$b^{commit}" 2>/dev/null)" || { git fetch -q origin "+refs/heads/$b:refs/remotes/origin/$b" 2>/dev/null; h="$(git rev-parse -q --verify "origin/$b^{commit}" 2>/dev/null)"; } || { aint=$((aint+1)); AOUV="$AOUV\n  INTROUVABLE $b @$t"; continue; }
-  if git merge-base --is-ancestor "$h" "$PROD" 2>/dev/null || [ -z "$(git cherry "$PROD" "$h" 2>/dev/null | grep '^+')" ]; then aok=$((aok+1)); continue; fi
+  # cache par (prod, tête) : le résultat ne change pas tant que ni la prod ni la tête ne bougent (24 min sans cache, 22.11)
+  r="$(awk -F'\t' -v h="$h" '$1==h{print $2}' "$ACACHE" 2>/dev/null | tail -1)"
+  if [ -z "$r" ]; then r=hors; { git merge-base --is-ancestor "$h" "$PROD" 2>/dev/null || [ -z "$(git cherry "$PROD" "$h" 2>/dev/null | grep '^+')" ]; } && r=prod; printf '%s\t%s\n' "$h" "$r" >> "$ACACHE"; fi
+  if [ "$r" = prod ]; then aok=$((aok+1)); AOK="$AOK\n  EN PROD   $b @${h:0:10} ($g, $d)"; continue; fi
   if exception "$b" >/dev/null; then aexc=$((aexc+1)); continue; fi
   aouv=$((aouv+1)); AOUV="$AOUV\n  OUVERT    $b @${h:0:10} ($g, $d)"
 done < "$AUD"
 echo "audit yml2 (432, sans fenêtre) : en prod $aok · exceptés par écrit $aexc · OUVERTS sans décision $aouv · introuvables $aint"
-[ -n "$AOUV" ] && [ -n "$AUDIT_DETAIL" ] && printf "$AOUV\n"; fi
+[ -n "$AUDIT_DETAIL" ] && { [ -n "$AOK" ] && printf "$AOK\n"; [ -n "$AOUV" ] && printf "$AOUV\n"; }; fi
 man=$((man+aouv+aint))
 echo "clés de la nuit dans le code servi : $ncles · éteintes sans exception : $eteintes · planifiées (éteintes, ouvertes) : $plan"
 [ -n "$ETEINT" ] && printf "$ETEINT\n"
