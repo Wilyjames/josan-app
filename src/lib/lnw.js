@@ -108,6 +108,7 @@ import { istEinsatz, zuschlaegeFuer, zuschlagPflicht, zuschlagRegelnAm, statusWi
 // ce fichier reste sans I/O, comme son en-tête le promet.
 import { karteOder } from "../modules/zeitbefund/leser.js"; /** 26.10.2026 · Proprietaire : « le ln se fait avec les heures qui sont sur le wochenplan..les istzeiten c est pour le lohn ». Le Leistungsnachweis ne lit plus l'Ist (ni `ist`, ni la carte du Zeitbefund) : ses heures sont celles du Wochenplan, à l'écran comme dans le planFolger. Les paramètres `ist`/`befund` restent acceptés et sont ignorés. */ export const LNW_LIEST_IST = false; /** 26.10.2026 — le réglage du Kunde qui relie le LN aux Istzeiten (désactivé par défaut). */ export const lnwMitIstzeiten = (kunde) => !!(kunde && kunde.lnwMitIstzeiten === true);
 import { funktionsCode } from "./funktionen.js";
+import { lnwPauseDeklariertAn, lnwPauseEntscheid, LNW_PAUSE_TEXT } from "./lnwPauseDeklariert.js";   // n°723 (zeit:lnw_pause_deklariert_1122, AUS)
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
 import {
   LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon,
@@ -407,7 +408,11 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   const bis = leereZeiten || !hatZeiten ? null : eff.bis;
   // LA PAUSE DU NACHWEIS, ET NON CELLE DE LA PAIE : 30 min jusqu'à 10 h, 60
   // au-delà (les trois manuels). `pauseMinFor` reste la règle de `lib/lohn.js`.
-  const pauseMin = von && bis ? pauseMinuten(von, bis) : null;
+  const pauseRegelMin = von && bis ? pauseMinuten(von, bis) : null;
+  // 22.11.2026 · n°723 (ZF-m3 part LNW, sous read_from["zeit:lnw_pause_deklariert_1122"], AUS = la règle seule, à l'octet) :
+  // AN, la pause DÉCLARÉE de l'Ist libéré « ok », jamais sous le minimum légal (lib/lnwPauseDeklariert.js).
+  const pd = lnwPauseDeklariertAn() ? lnwPauseEntscheid({ istRec: istTranche ? istRec : null, brutto: pauseRegelMin == null ? null : bruttoMinuten(von, bis), regelMin: pauseRegelMin, datum }) : null;   // M3 dsqm : à partir du 01.12.2026 seulement
+  const pauseMin = pd ? pd.pauseMin : pauseRegelMin;
   const pause = pauseMin == null ? null : String(pauseMin);
   // LN-ZUSCHLAG : netto = brutto von–bis minus LN-Pause (pas la pause de la paie).
   const netMin = pauseMin == null ? null : Math.max(0, bruttoMinuten(von, bis) - pauseMin);
@@ -418,6 +423,12 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
     offen.push(zuErgaenzenEintrag({
       feld: `zeit_${e.id}`, label: `Arbeitszeit — ${txt(e.name)}, ${datumDeutsch(datum)}`,
       pflicht: true, grund: "Im Wochenplan ist für diese Schicht keine Uhrzeit eingetragen.",
+    }));
+  }
+  if (pd && pd.hinweis) {   // n°723 : l'écart se SIGNALE (non obligatoire : il ne bloque rien)
+    offen.push(zuErgaenzenEintrag({
+      feld: `pause_${e.id}`, label: LNW_PAUSE_TEXT.label(txt(e.name), datumDeutsch(datum), pd),
+      pflicht: false, grund: pd.quelle === "mindest" ? LNW_PAUSE_TEXT.mindest(pd) : LNW_PAUSE_TEXT.erklaert,
     }));
   }
 
@@ -495,7 +506,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
       buchstabeQuelle: ueberschrieben ? "schicht" : (codeFehlt ? null : (r1.quelle || "muster")),
       funktionJosan: [txt(e.funktion), zweit].filter(Boolean).join(" / ") || null,
       kandidat: beide.map((r) => r.kandidat).filter(Boolean).join("/") || null,
-      von, bis, pause, stunden,
+      von, bis, pause, stunden, ...(pd && pd.quelle !== "regel" ? { pauseQuelle: pd.quelle, pauseRegel: String(pd.regel), pauseAbweichung: pd.abweichung } : {}),   // n°723 (AN, une pause déclarée retenue seulement)
       geplant, ausfall: aus.art !== AUSFALL_REGULAER ? aus.art : null,
       aufnehmen: aus.aufnehmen,
       sakra: istSakra,
