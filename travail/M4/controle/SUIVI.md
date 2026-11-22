@@ -4935,3 +4935,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 10:15Z · **Hotfix B staging : cmp 140/140 IDENTIQUES** (version 30b7bce5, index-BLOZHjo2.js) contre builds/hfB-6fbf1afa6a → « cmp OK », PROD autorisée.
 - 10:18Z · **Hotfix B PROD : cmp CTRL 140/140 IDENTIQUES sur les deux domaines** (version 947585e3, index-BLOZHjo2.js, mesuré à 10:18:03Z). PROD = 6fbf1afa6a ; retour code = redeploy 11013dc8a7. « cmp OK » → clé hfB-1 autorisée. statut-perime (6fbf) = 0.
 - 10:28Z · **Hotfix B clé 1 (uebertragen_ersetzt) : +5 CONFORME.** La carte carte-prod-hfB1-plus5.json est égale à la cible 1055, clé par clé. cmp-paie IDENTIQUE ; 0 erreur. → clé 2 autorisée.
+- 10:40Z · Relève : statut-perime (6fbf1afa6a) = 0. PROD = hotfix B 6fbf1afa6a, clé 1 an (1055 CONFORME), clé 2 en cours.
+  - **Constat (M3 bwc5) : planung:vertrag_kontingent_basis_1122 = « woche » a été posé par un ADMINISTRATEUR depuis l'écran à 10:28Z.** C'est le réglage neuf du hotfix A, et donc un réglage humain : on n'y touche pas, même règle que sperre_1119. Mes cartes sont recalculées :
+    - **hfB-2 réelle = 1057** (carte-cible-hfB-2-reel.json : 1056 + basis_1122 = woche) ;
+    - **au_fehlt = 1058** (carte-cible-aufehlt.json réécrite).
+  - **k11 @108a3ad95e : CONFORME CTRL.** Le diff contre 65e0 se limite au registre LIENS-LAUF-4.json, régénéré. J'ai rejoué liens + k11 + heritage : 67/67. Avec OUI M3 (fgfl) et M8 → 3 sur 3. Il se pose après au_fehlt, avant n°81. Clé à la pose : carte cible au moment venu.
+  - n°1011 : les requêtes ne sont pas encore au bus. M3 les exige maintenant ; je les relis dès leur dépôt.
