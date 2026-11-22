@@ -10,7 +10,7 @@
 //  Mesure : ancienne lecture contre une page de 200 (rapport, sans borne en ms).
 //  DONNÉES INVENTÉES.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { basisAufbauen, als, KONTEN, DROLES } from "../droits-fuites/_basis.js";
 
 const MIG = "20261111423410_s_chantier_komm_lesen_seite.sql";
@@ -74,11 +74,19 @@ const FAELLE = [
 const N = 60;
 const ohneZeit = (o) => (o && typeof o === "object" && "jetzt" in o ? { ...o, jetzt: 0 } : o);
 
+// 22.11.2026 · M3 (constat n°976) — horloge FIGÉE pour tout le banc. team_faelligkeit (rest_minuten, etikett, gruppe)
+// lit now() de PGlite, qui suit Date.now() du processus : sans gel, ③ dépendait de l'heure d'exécution (minute qui
+// tourne pendant une ronde). Date seule est simulée (les minuteurs de vitest restent réels). Heure choisie le jour du
+// décor : les fristen (08:00 + g/3 h) couvrent alors « Überfällig », « in n Std. », « heute », « morgen ».
+const JETZT = new Date("2026-10-01T09:30:00Z");
+
 beforeAll(async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(JETZT);
   alt = await basisAufbauen({ ohne: [MIG] }); await decor(alt, N);
   neu = await basisAufbauen(); await decor(neu, N);
 }, 300000);
-afterAll(async () => { await alt?.close(); await neu?.close(); });
+afterAll(async () => { await alt?.close(); await neu?.close(); vi.useRealTimers(); });
 
 describe("S-KOMM-30 · lectures paginées « …_seite », additives", () => {
   it("④ les anciennes RPC rendent la même chose avec et sans 423410 (16 rôles + MA)", async () => {
@@ -108,6 +116,7 @@ describe("S-KOMM-30 · lectures paginées « …_seite », additives", () => {
     // par now() du serveur : si la minute tourne entre la lecture entière et les pages, les deux listes diffèrent d'1 sur
     // rest_minuten (rouge vu en T2 de v8h). L'égalité reste ENTIÈRE : la lecture entière est refaite APRÈS les pages ;
     // si elle a changé (l'horloge a tourné pendant la ronde), la ronde est rejouée (3 fois au plus), sinon on compare.
+    // 22.11.2026 · M3 (n°976) : l'horloge est désormais figée (JETZT, plus haut) ; la relecture reste comme garde.
     for (const [nom, sql, seite, liste, p] of FAELLE) for (const w of ALLE) {
       let a, alle, verm, reak, versuch = 0;
       for (;;) {
