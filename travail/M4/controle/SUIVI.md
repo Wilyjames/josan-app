@@ -4994,3 +4994,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - les 200 continuent ensuite.
   Constat pour le bilan : la mémoire de compte Smart refuse en CAS quand deux appareils écrivent. Demande à M6 : le nombre de 409 par heure sur 24 h, en lecture seule.
 - 11:36Z · **k11 PROD : cmp CTRL 140/140 IDENTIQUES sur les deux domaines** (version bfa28e0b, index-Cs82zpVv.js, mesuré à 11:34:35Z). PROD = affe356dba ; retour code = redeploy 6fbf1afa6a. **statut-perime (affe) = 1 : n°987 (k11) n'a pas encore le statut EN PROD.** La clé est autorisée, mais APRÈS la mise à jour de FILE n°987 (code en prod, clé AUS) : FILE doit refléter le dernier geste avant le suivant.
+- 11:49Z · **Revues des petits lots M8 hors paie, groupes 1 et 2.** Bancs rejoués par 2 agents CTRL, rapports jugés par moi. J'ai refait l'e1 moi-même sur les 8 : 1 commit M8 chacun, base 1b24, 0 trailer, App.jsx 22520, fichiers touchés relus. Rejeu à moi : liens sur ec83 (1 rouge sur 11) et sur 391b (14/14).
+  - **CONFORME** :
+    - werksReset @269082f67f : clé AUS demo:werksreset_uk_probleme_1122 ; sous AUS, la même liste.
+    - Rückweg toasts @7b4bf01745 : pas de clé ; seul l'ordre des toasts change, et seulement pour Schulungen.
+    - **n°559 nach_versand @391bd929ad** : pas de clé neuve, il suit schicht:nach_versand_streng, DÉJÀ an. **Il agit dès la pose** : la barre de réponse est retirée sur une case en lecture seule, ce que la commande refusait déjà.
+    - G20 banc réel @95ffcf4149 : banc seul ; les contre-épreuves AUS et sans migration rougissent.
+    - langue Material @b7a797f2dc : texte seul (« 1 Vorschlag », « seit 40 Tagen »).
+    - outil 722 @9848c3530a : outil de banc seul.
+    - H3 @8ce0a9c9b3 : clé AUS fahrgemeinschaft:keine_schreibung_ohne_lesung_1122, lue en === true, illisible → off ; App.jsx non touché.
+  - **À REPRENDRE : LN-Dossier phase await @ec83b7cc04.** lauf4/liens ⑦ est ROUGE : +9 lignes insérées dans dossierRepository.js, fichier cité par numéro de ligne (20 ancres). Ce banc est vert sur la prod. Correctif : remplacer sans insérer, ou régénérer le registre (node scripts/v10/lauf4/liens.mjs).
+  - Constat : un agent CTRL a lancé « pkill -f vitest » pour arrêter ses workers. Cela a pu tuer d'autres runs de la machine, dont mon run des 3 lots M3 (exit 144). Je le rejoue.
