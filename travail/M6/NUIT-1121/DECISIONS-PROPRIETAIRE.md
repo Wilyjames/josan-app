@@ -1,2 +1,3 @@
 - 22.11 19:2xZ (à F3, relais M8 pvjf) : « Non c est avec opus 5.5 » — la clause 548 (Sonnet 5 / Opus 5) ne s'applique pas aux fenêtres de ce soir.
 - 22.11 19:3xZ (direct M6) : « M3 n'a pas de boulot… 4 fenêtres chez elle… coordinateur général… tout ce qui manque en 2 trains ; qui assemble les 2 trains ? » → TRAINS-1122.md, n°1036.
+- 22.11 19:5xZ (direct M6) : « Reprends ton rôle de coordinateur… plusieurs trains… tu ne fais plus les choses seul… F3 9 à 10 fenêtres, M3 4… archive les fenêtres inutiles » → n°1037, TRAINS-1122.md refait.
