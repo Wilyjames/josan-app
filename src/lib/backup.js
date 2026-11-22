@@ -1709,7 +1709,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       // hors de la photo et n'a pas ce souci.
     }
   }
-  if (rueckwegVerloren) await h3OhneRueckweg(rueckwegVerloren, { ohneRueckweg, wer });   /* H3 : sans filet, arrêt AVANT la première écriture */ const keys = obj.keys || {}; const notifVorher = await notifVorherLesen(); const ohneKopie = await kvAusGlocke();   /* K4-NOTIF-KV-AUS */   // W2 27.10 : voir notifRueckzugNachziehen
+  if (rueckwegVerloren) await h3OhneRueckweg(rueckwegVerloren, { ohneRueckweg, wer, obj });   /* H3 : sans filet, arrêt AVANT la première écriture */ const keys = obj.keys || {}; const notifVorher = await notifVorherLesen(); const ohneKopie = await kvAusGlocke();   /* K4-NOTIF-KV-AUS */   // W2 27.10 : voir notifRueckzugNachziehen
   // Décision n°24 (S39) — CE QUE CETTE RESTAURATION VA DÉFAIRE, retenu AVANT
   // que le journal de la photo n'écrase celui d'aujourd'hui. La liste voyage
   // ensuite dans la ligne du geste, écrite après le plan (voir plus bas).
@@ -2153,11 +2153,11 @@ async function kvAusGlocke() {
 //  `RUECKWEG_VERLOREN_KEY`, ligne de Verlauf).
 // ============================================================
 export const WIEDERHERSTELLUNG_OHNE_RUECKWEG = "Wiederherstellung abgebrochen: Der aktuelle Stand konnte vorher nicht gesichert werden, es gäbe keinen Weg zurück";
-async function h3OhneRueckweg(grund, { ohneRueckweg = false, wer = null } = {}) {
+async function h3OhneRueckweg(grund, { ohneRueckweg = false, wer = null, obj = null } = {}) {
   if (!ohneRueckweg) {
     const e = new Error(`${WIEDERHERSTELLUNG_OHNE_RUECKWEG} (${grund}). Es wurde nichts überschrieben.`);
     e.verweigert = true; e.rueckwegVerloren = grund;
-    throw e;
+    try { if ((await import("../data/backendFlag.js")).schalterAn("fahrgemeinschaft:keine_schreibung_ohne_lesung_1122")) await backupAbgelehnt({ grund: e.message, wer, obj }); } catch { /* best effort : le refus tient sans sa ligne */ } throw e;   // E2 n°700 (clé AUS) : le refus « sans filet » laisse sa ligne backup_wiederherstellung_abgelehnt (backupAbgelehnt, plus haut), avant toute écriture
   }
   // Tour 3, condition du coordinateur — SANS FILET, PAS DE RETOUR DU TOUT. Le
   // filet d'une restauration PRÉCÉDENTE est resté debout (tour 2) ; le laisser
