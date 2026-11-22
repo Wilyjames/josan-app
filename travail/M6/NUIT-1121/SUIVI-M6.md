@@ -1,12 +1,12 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 04:37 (Berlin). 455 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 04:38 (Berlin). 456 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 213 |
-| Décidé · lot à faire | 24 |
-| Rendu · prochain train | 9 |
+| Décidé · lot à faire | 23 |
+| Rendu · prochain train | 10 |
 | Dans la pile v8g (en tests) | 2 |
 | Train styles.js | 0 |
 | Train des bancs | 5 |
@@ -16,7 +16,7 @@ Mis à jour : 22/11 04:37 (Berlin). 455 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 8 |
 | Constat à faire ou à mesurer | 5 |
 | Clé à allumer (une par une) | 4 |
-| Fermé · retiré · info | 172 |
+| Fermé · retiré · info | 173 |
 
 ## En prod (213)
 
@@ -236,7 +236,7 @@ Mis à jour : 22/11 04:37 (Berlin). 455 sujets. Page : https://claude.ai/artifac
 | 437 | (lot bus n437) HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | CLOSE : en prod 22:35:09Z dans v8f4 816b6d8e4c ; +5 VERT |
 | 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @e1798eee0d (0ebe0671c9 remplacé : rouge agenten-bauB) | EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z |
 
-## Décidé · lot à faire (24)
+## Décidé · lot à faire (23)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -260,12 +260,11 @@ Mis à jour : 22/11 04:37 (Berlin). 455 sujets. Page : https://claude.ai/artifac
 | 446 | [décision] hf3b (migration 20261120150000, retirer lohn au bureau) : branches m6/hf3b-cand1-1120 @cc926873a5 et m6/hf-kontingent-el-1120 @fa2afa8688 | — | (lot bus n446) EXCEPTION M3 diii « NE JAMAIS POSER » : refus du propriétaire 20.11 14:23Z, voie A hf3c 160000 en prod |
 | 447 | [constat] 4 candidats de hotfix du 20.11 hors prod : m6/hf-1120-hotfix-cand @a956297e0b, -cand2 @1254c91e98, -cand3 @47db538732, m6/hf-vws-zeile-1120 @8b87b56c65 (conflit avec 71d1, M8 : 76/90, 76/90, 121/136, 52/66 lignes en prod) | — | (lot bus n447) EXCEPTION M3 wcmu 02:23Z : REMPLACÉES par la prod 71d1 (forme n°114 approuvée et allumée) ; NE PAS poser (reviendrait en arrière sur la paie) |
 | 449 | [constat] contrôle M8 élargi à 96 h (hxs7) : 50 branches hors prod sans exception (18–19.11) — A 22 probablement remplacées (≥ 96 %), B 9 bancs/docs seuls, C ~19 presque absentes de la prod (homonym-server/-lesen, istH-monatview, oublis-41-42, oublis-ob01, lenteur, p17-festsatz, lohn-ist-schritte-recht, rollen-inventar-proj, eslint-central, r9-reserven) ; tableau travail/M8/NUIT-1121/controle/OUBLIEES-96H-0240Z.tsv | — | (lot bus n449) TRI M6 fait 02:58Z (travail/M6/NUIT-1121/TRI-449-C-B.md) : 6 OUBLIS → n°450 à 454 + p17 (exception inerte) ; le reste REMPLACÉ/ABANDONNÉ, exception M3 à écrire ; groupe A (22) : 8 lohn exceptés, 14 à confirmer |
-| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) RECALAGE v8j par M8 (OUI M3 s3r0 sur le principe) ; défaut VIVANT hors paie (contraste ma-gold 3,62:1 ; fgZahlReiter sous ui:bereich_pastille_ziel = an) ; P36 N1 inerte (lohn:urlaub_kuerzung_entscheidung absente = AUS, CTRL l7w6) ; tête de v8j |
 | 451 | [constat] OUBLI n°449-4 PAIE : ob01-appjsx-2, partie u-app3-c — garde « abgerechnet » en mois clos (lohn:toggleab_garde_1119), id de la bonne fiche (App.jsx:16451 maByName… |  | m6/hf-oublis-ob01-appjsx-2-1119 / PAIE, app / (lot bus n451) EXCEPTION M3 « inerte » s3r0 (clés toggleab_garde + material_woche_verbrauch AUS) ; -1 remplacée par -2 (0f1s) ; aucun allumage sans recalage ; App.jsx:16451 maByName /  / name = risque latent ancien, recalage avec la garde sous AUS après v8j |
 | 452 | [constat] OUBLI n°449-1 PAIE : homonym-lesen-2 + homonym-server-2 (lecture par maId des semaines conf/conf2 + migration 20261119200000) ; clé ma:homonym_kein_namensrueckfall AUS ; ordre propriétaire 20.11 06:47Z « allumer après cand5 » (DECISIONS:1485) jamais exécuté | m6/hf-homonym-lesen-2-1119 + m6/hf-homonym-server-2-1119 | (lot bus n452) clé ma:homonym_kein_namensrueckfall = aus (CTRL l7w6) ; à recaler sous AUS (M3) ; allumage = décision du propriétaire ce matin (avec sakra_maid) |
 | 453 | [constat] OUBLI n°449-5 : hf-lenteur-2-7-b, lots de vitesse 2 à 7 (5 clés perf AUS) ; CONFORME retiré (rf9b) | m6/hf-lenteur-2-7-b-1119 | (lot bus n453) EXCEPTION M3 « inerte » (rn1l) ; aucun allumage sans recalage |
 
-## Rendu · prochain train (9)
+## Rendu · prochain train (10)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -277,6 +276,7 @@ Mis à jour : 22/11 04:37 (Berlin). 455 sujets. Page : https://claude.ai/artifac
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | (lot bus n438) EN PROD 02:21:41Z (v8h 563ba21285) — FERMÉE : CTRL, M3 paie, M8 controle-prod ; les 8 clés smart AUS (allumages plus tard, une à une) |
 | 443 | [banc] komm-lesen-seite-pglite ③ instable : faelligkeit.rest_minuten (horloge réelle) non neutralisé, décalé d'1 min entre lecture entière et paginée (suite-A v8h T2 ; 6/6 verts seuls sur v8h et 71d1) | à ouvrir par M8 | (lot bus n443) CONFORME CTRL s247 + OUI M3 ; empilé PILE v8i m6/pile-v8i-1122 @eabe6db5e9 (étage 2, banc seul) |
 | 445 | [constat] DÉFAUT EN PROD (contrôle M8 élargi) : sous planung:bestaetigte_schicht_schutz_1119 = an (relu M6 02:20Z), une Schicht confirmée puis retirée sans renvoi montre encore « offen » + Bestätigen/Ablehnen, « Dein Status », le compte de la semaine et « Nach der Schicht » à la MA ; lots M6 hf-entzogen-karte-1119/-2/-3 jamais posés (15/27 rouges sur 71d1, M8 uw5g) | m6/hf-entzogen-karte-3-1120 @9fbb96ed11 → recalage M8 m8/nuit-entzogen-karte-v8h-1122 | (lot bus n445) CONFORME CTRL + OUI M3 ; PILE v8i @3208db2310 (CONFORME) ; preuve (d) M8 j7i2 CONFORME CTRL 56qp + M3 0f1s (AN : « nicht mehr eingeplant », aucun bouton ; AUS = prod 12/12 md5 DOM ; fremd 0) ; reste la suite complète (lancée 02:56Z), puis GO prod |
+| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | RENDU F3 : m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56 → revue CTRL, train |
 | 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) CONFORME CTRL 3wlm (4b7995836a, 2 bancs, 9 + 1 it.fails) ; pour v8j |
 
 ## Dans la pile v8g (en tests) (2)
@@ -346,7 +346,7 @@ Mis à jour : 22/11 04:37 (Berlin). 455 sujets. Page : https://claude.ai/artifac
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 | 262 | [clé] clés neuves AUS sans ligne d'allumage : ln:entfernen_reihenfolge, material:charge_glocke, qm:erklaerung_glocke_faellt, fahrgemeinschaft:vorschlag_glocke_weg, maheute:homonym_maid, bestaetigung:plan_tor, planung:ersetzt_hinweis, bestaetigung:kollision_gehalten, fuhrpark:abzug_glocke_zurueck, fuhrpark:schaden_handfahrt_zaehlt, fuhrpark:schaden_monat_zu_warnung, netz:lese_reprise_einmal, zeitbefund:qualifiziert_glocke, zeit:checkin_korrektur_glocke, lohn:abrechnung_loeschen_glocke, ma:lohn_neu_marke, schulung:zuweisung_glocke, ln:abgelehnt_schliesst, durchfuehrung:plan_tor, einsatzsteuerung:entfernt_wieder_senden, bestaetigung:gehalten_glocke_erledigt, bestaetigung:gehalten_verlauf (toutes _1121) | — | groupes + cartes CTRL après la pose de leur client |
 
-## Fermé · retiré · info (172)
+## Fermé · retiré · info (173)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -522,3 +522,4 @@ Mis à jour : 22/11 04:37 (Berlin). 455 sujets. Page : https://claude.ai/artifac
 | 444 | [info] branche du n°443 | m8/nuit-komm-lesen-horloge-1122 @c77238fd94 | voir n°443 |
 | 448 | [info] branche du n°445 | m8/nuit-entzogen-karte-v8h-1122 @f01c5e8b69 | voir n°445 |
 | 455 | [info] branche du n°454 | m8/nuit-bancs-t44-t45-v8j-1122 @4b7995836a | voir n°454 |
+| 456 | [info] branche du n°450 | m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56 | voir n°450 |
