@@ -51,14 +51,14 @@ echo "CONTRÔLE M8 · prod = ${PROD:0:10} · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 echo "branches de la nuit (m8/*, m3/*, m6/* hors piles, 48 h) : $tot · en prod : $ok · exceptées par écrit : $exc · HORS PROD : $man (dont OUBLIÉES, dans aucune tête du plan : $oub)"
 [ -n "$OUBLI" ] && printf "$OUBLI\n"; [ -n "$MANQUE" ] && printf "$MANQUE\n"; [ -n "$EXCEP" ] && printf "$EXCEP\n"
 # Les clés de la nuit présentes dans le code servi : un lot sous clé éteinte est posé mais personne ne le voit.
-eteintes=0; ncles=0; ETEINT=""
+eteintes=0; plan=0; ncles=0; ETEINT=""
 for k in $(git grep -ohE "[a-z0-9_]+:[a-z0-9_]+_1121" "$PROD" -- src ':!src/**/__tests__/**' ':!src/__tests__/**' | sort -u); do
   ncles=$((ncles+1)); v=""; [ -n "$CARTE" ] && [ -f "$CARTE" ] && v="$(awk -F'\t' -v k="$k" '$1==k {print $2}' "$CARTE")"
   [ "$v" = "an" ] && continue
-  if e="$(exception "$k")"; then ETEINT="$ETEINT\n  EXCEPTÉE  $k — $e"; continue; fi
+  if e="$(exception "$k")"; then case "$e" in PLANIFI*) plan=$((plan+1)); ETEINT="$ETEINT\n  PLANIFIÉE $k — $e";; *) ETEINT="$ETEINT\n  EXCEPTÉE  $k — $e";; esac; continue; fi   # 22.11 : une clé PLANIFIÉE reste ouverte jusqu'à son allumage
   eteintes=$((eteintes+1)); ETEINT="$ETEINT\n  ÉTEINTE   $k (carte : « ${v:-absente} »)"
 done
-echo "clés de la nuit dans le code servi : $ncles · éteintes sans exception : $eteintes"
+echo "clés de la nuit dans le code servi : $ncles · éteintes sans exception : $eteintes · planifiées (éteintes, ouvertes) : $plan"
 [ -n "$ETEINT" ] && printf "$ETEINT\n"
-if [ "$man" -eq 0 ] && [ "$eteintes" -eq 0 ]; then echo "VERDICT : TOUT EST EN PROD — la nuit peut être close."; exit 0; fi
-echo "VERDICT : PAS CLOS — $man branche(s) hors prod (dont $oub OUBLIÉE(S)), $eteintes clé(s) éteinte(s)."; [ "$oub" -gt 0 ] && exit 2; exit 1
+if [ "$man" -eq 0 ] && [ "$eteintes" -eq 0 ] && [ "$plan" -eq 0 ]; then echo "VERDICT : TOUT EST EN PROD — la nuit peut être close."; exit 0; fi
+echo "VERDICT : PAS CLOS — $man branche(s) hors prod (dont $oub OUBLIÉE(S)), $eteintes clé(s) éteinte(s) sans exception, $plan planifiée(s) non allumée(s)."; [ "$oub" -gt 0 ] && exit 2; exit 1

@@ -324,3 +324,4 @@ n°450 CONFORME CTRL 8h0f + OUI M3 3plr → tête v8j ; delta t36 _p75 validé C
 v8i GO PROD CTRL lrma + OUI M3 3rjf ; préavis M6 1l4c : fenêtre dès 04:13Z ; M8 : controle-prod + n°256 après pose	m6/pile-v8i-1122
 v8i EN PROD 3208db2310 04:13:43Z (zhpa ; cmp CTRL 140/140 ib59) ; CONTRÔLE M8 04:22Z : n°256/lese-reprise absents ; 48 h : 5 hors prod (toutes prévues), 0 OUBLIÉE ; CLÉS : 65 clés _1121 lues par le code servi, ABSENTES de 1050, sans exception écrite → M6/M3/CTRL	m6/pile-v8i-1122
 n°457 RENDU m8/nuit-sakra-heute-1122 @62006825d6 (1 commit sur 563b) : banc 8 rouges/14 avant → 15/15 ; 1140+1371 fichiers 0 rouge ; AUS md5 12/12 ; App.jsx 22520 sans insertion	m8/nuit-sakra-heute-1122
+CLÉS 04:34Z (carte 0419Z) : 92 clés _1121 ; 11 AUS voulus exceptés M3 ; 7 PLANIFIÉES M3 (restent ouvertes) ; 47 hors paie en tri M6 ; n°459 preuve (d) waechter en cours (agent)	m6/pile-v8i-1122
