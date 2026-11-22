@@ -144,3 +144,14 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - 07:57:20–35Z +5 v8j VERT : erreurs prod 1 h = 0, 42501 = 0, carte read_from 1050 clés md5 99af60080750 (identique à 06:49Z), 0 clé josan:*, bundle index-_979IhsV.js servi (méd 0,114 s), SCHICHT-WEG 0, T-01 0 ; cmp prod CTRL 140/140 ×2 domaines (07:55Z) ; (b) M3 VERT.
 - 08:11:43.353Z → 08:11:44.407Z GESTE PROD sakra ×3 (GO CTRL x5rl ; OUI carte M3 9krp ; controle-prod M8 v8j VERT lh11) : base relue 1050 99af60080750 ; 1 UPDATE read_from || ma:sakra_maid_1121, maheute:homonym_maid_1121, ma:homonym_rest_maid_1121 = an → 1053 d39987a8861a = carte cible CTRL (0 écart, 0 josan:*). +5 à 08:16:45Z. Retour : retirer la clé de read_from.
 - 08:16:45–08:18:46Z +5 sakra ×3 VERT : erreurs 1 h = 1 ligne « info Hook ran successfully » (pas une erreur), 42501 = 0, carte 1053 d39987a8861a = cible CTRL (0 écart, 0 josan:*), bundle servi, SCHICHT-WEG 0, T-01 0 ; cmp-paie 2026-11 après IDENTIQUE (md5 80919caad6d7…, = avant).
+## POSE HOTFIX Kontingent n°981 branche A 11013dc8a7 (GO STAGING CTRL 325p 09:16Z ; OUI M3 dzpq ; OUI carte M3 6ing ; ordre du propriétaire : clé an à la pose)
+- STAGING 09:20:45Z avant: [{"m":"a6f49d5189a6","acl":"{postgres=X/postgres,svc=X/postgres,authenticated=X/postgres}"}]
+- STAGING 09:20:46Z migration: []
+- STAGING 09:20:47Z après: [{"m":"7a023889f4a6","acl":"{postgres=X/postgres,svc=X/postgres,authenticated=X/postgres}"}]
+- STAGING 09:20:48Z inverse: []
+- STAGING 09:20:49Z après inverse: [{"m":"a6f49d5189a6","acl":"{postgres=X/postgres,svc=X/postgres,authenticated=X/postgres}"}]
+- STAGING 09:20:50Z rejeu: []
+- STAGING 09:20:51Z après rejeu: [{"m":"7a023889f4a6","acl":"{postgres=X/postgres,svc=X/postgres,authenticated=X/postgres}"}]
+- STAGING 09:20:52Z rejeu 2 (doit être sans effet): [] → [{"m":"7a023889f4a6","acl":"{postgres=X/postgres,svc=X/postgres,authenticated=X/postgres}"}]
+- STAGING 09:20:54Z registre: [{"version":"20261122090000"}]
+- 09:21:03Z → 09:21:29Z STAGING deploy:staging 11013dc8a7 depuis wt-hk (rm -rf dist ; code 0) : version 3097c85a, index-DC2q3Udv.js ; témoin jusqu'à 09:51Z ; cmp CTRL demandé.
