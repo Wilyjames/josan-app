@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 05:41 (Berlin). 460 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 05:56 (Berlin). 460 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -264,7 +264,7 @@ Mis à jour : 22/11 05:41 (Berlin). 460 sujets. Page : https://claude.ai/artifac
 | 452 | [constat] OUBLI n°449-1 PAIE : homonym-lesen-2 + homonym-server-2 (lecture par maId des semaines conf/conf2 + migration 20261119200000) ; clé ma:homonym_kein_namensrueckfall AUS ; ordre propriétaire 20.11 06:47Z « allumer après cand5 » (DECISIONS:1485) jamais exécuté | m6/hf-homonym-lesen-2-1119 + m6/hf-homonym-server-2-1119 | (lot bus n452) clé ma:homonym_kein_namensrueckfall = aus (CTRL l7w6) ; à recaler sous AUS (M3) ; allumage = décision du propriétaire ce matin (avec sakra_maid) |
 | 453 | [constat] OUBLI n°449-5 : hf-lenteur-2-7-b, lots de vitesse 2 à 7 (5 clés perf AUS) ; CONFORME retiré (rf9b) | m6/hf-lenteur-2-7-b-1119 | (lot bus n453) EXCEPTION M3 « inerte » (rn1l) ; aucun allumage sans recalage |
 | 458 | [info] branche du n°450 | m6/pile-v8j-1122 @e965b1bc21 | voir n°450 |
-| 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) TRI rendu (TRI-CLES-1121.tsv : 25 A_ALLUMER, 25 A_ALLUMER_M3, 11 AUS_VOULU, 4 A_TRANCHER) ; 18 clés M3 décidées (oxd3, aucun NON) : niveau 1 délégué (7 : cloches/affichage ; R9 pour erinnern et gehalten_woche), niveau 2 délégué + R9 obligatoire (4 ; gehalten_verlauf : verlauf:ganz = aus dans 1050 → effet à dire à M3 avant), niveau 3 G3 complète + OUI carte M3 (7) ; cmp-paie IDENTIQUE avant chaque UPDATE ; ordre : 7 de M3 (clé 1 waechter en tête, volet silence r9-buero gardé, CTRL 3kty) → niveau 1 → 2 → 3 ; 25 A_ALLUMER jugés par CTRL après v8j + son +5 ; tout après v8j + son +5, un geste à la fois |
+| 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) TRI rendu ; 11 AUS voulus exceptés ; 25 PLANIFIÉES M3 (7 + 18 en 3 niveaux, oxd3) ; gehalten_verlauf → INERTE tant que verlauf:ganz = aus (CTRL 9wmy, M3 64yt) ; 25 A_ALLUMER inscrits PLANIFIÉE M6/CTRL et 4 À TRANCHER dans EXCEPTIONS.tsv (04:56Z) ; M8 signale storage:mem_version_geparkt et ln:entfernen_reihenfolge comme possibles bascules l.1365 → à juger par CTRL ; rien avant v8j + son +5 |
 | 460 | [info] branche du n°457 | m8/nuit-sakra-heute-1122 @62006825d6 | voir n°457 |
 
 ## Rendu · prochain train (11)
