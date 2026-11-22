@@ -11,3 +11,8 @@ Ensuite : 6 passages de dokumente-seit-pglite, un à la fois.
 - 3208db2310 (v8i) : vert, vert, vert.
 - 563ba21285 (v8h) : vert, ROUGE (ligne 148 : 8,557 pour un seuil de 8,156), vert.
 Les deux têtes franchissent le seuil de temps par intermittence sur cette machine. Rien ne montre une dégradation par v8i. Déjà CLOS par CTRL comme bruit machine.
+
+## Écarts de compte T6 résolus — suite-C 04:15Z
+1) La T6 a joué 1148 fichiers (1144 + 4) : c'est vitest --shard=6/8 qui le donne, liste seule. Le recalcul sha1 de suite-C comptait 1 fichier en trop, à la frontière des tranches : lauf4/d2-zeitraum-verloren-beim-lot.test.js, qui est dans la tranche 7 (jouée par suite-D). Ce n'est pas un fichier perdu.
+2) Les sautés sont bien 4 fichiers entiers, plus 1 fichier sauté en partie (gs0-d2-l-homme-nomme…, 4 passés et 1 sauté) : 9 tests. Le compte est conforme au résumé vitest.
+Clos (registre CTRL).
