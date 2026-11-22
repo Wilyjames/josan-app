@@ -12,6 +12,10 @@
 //  mercredi à 05:00 — le jour (mardi) est passé, la Schicht n'est pas finie (pas « vorbei »).
 //  AUS (absent, « aus », « ein ») = le Plan d'aujourd'hui, octet pour octet (rendu comparé).
 //  Sur 1b24 : ② ROUGE, ①③ VERTS.  DONNÉES INVENTÉES.
+//  22.11 (correction, majorité M3 + F3) : le juge serveur (schicht_antwort_richter, 20261111430000)
+//  ne refuse que « bestaetigt » ; « abgelehnt » et « pendeln » passent, comme la porte de la commande
+//  (befehle.js, `status === "bestaetigt"`). La barre reste donc, « Ablehnen » cliquable, et seul
+//  « Bestätigen » est désactivé, avec NACH_VERSAND_TEXT pour motif.  Sur 391bd929ad : ④ ROUGE.
 // ============================================================
 import { describe, it, expect, afterEach, afterAll, vi } from "vitest";
 import { createElement } from "react";
@@ -25,6 +29,7 @@ const { _readFromFuerBank } = await import("../../data/backendFlag.js");
 const { wKey } = await import("../../modules/bestaetigung/logic.js");
 const { weekEinsaetze } = await import("../../lib/woche.js");
 const { Plan } = await import("../../modules/maDesign2/plan/Plan.jsx");
+const { NACH_VERSAND_TEXT } = await import("../../modules/einsatzsteuerung/nachVersandStreng.js");
 
 const NAME = "Anna Muster";
 const TAG = "09.11-15.11.26";
@@ -56,7 +61,8 @@ function rendu() {
 }
 /** La carte d'une Schicht (de son id d'ancre à la suivante) : porte-t-elle la barre de réponse ? */
 const karte = (html, e) => { const i = html.indexOf(`id="mcard-${e.block}-${e.tag}"`); const j = html.indexOf('id="mcard-', i + 1); return html.slice(i, j < 0 ? undefined : j); };
-const barre = (html, e) => karte(html, e).includes('class="mx-sa ok"');   // « Bestätigen » (la rangée mx-sc-a sert aussi à la ligne LN)
+const knopf = (html, e, art) => (new RegExp(`<button class="mx-sa ${art}"[^>]*>`).exec(karte(html, e)) || [null])[0];   // la balise du bouton, ou null
+const barre = (html, e) => { const b = knopf(html, e, "ok"); return !!b && !/ disabled=/.test(b); };   // « Bestätigen » cliquable (la rangée mx-sc-a sert aussi à la ligne LN)
 const warten = (html) => { const m = /(\d+)\s*(?:<!-- -->)?\s*Schicht(?:en)? warte/.exec(html.replace(/<[^>]+>/g, " ")); return m ? +m[1] : 0; };
 
 describe("M8 1122 · n°559 — la barre de réponse du Plan MA et schicht:nach_versand_streng", () => {
@@ -87,5 +93,19 @@ describe("M8 1122 · n°559 — la barre de réponse du Plan MA et schicht:nach_
     expect(barre(ref, di)).toBe(true);
     expect(warten(ref)).toBe(2);
     for (const w of ["aus", "ein", "AN"]) { schalter(w); expect(rendu().html, String(w)).toBe(ref); }
+  });
+
+  it("④ \"an\" : sur la Nachtschicht ajoutée après l'envoi, « Ablehnen » est visible et cliquable, « Bestätigen » non (motif : NACH_VERSAND_TEXT)", () => {
+    schalter("an");
+    const { eins, html } = rendu();
+    const di = eins.find((e) => e.tag === 1);
+    const nein = knopf(html, di, "no"), ok = knopf(html, di, "ok");
+    expect(nein, "« Ablehnen » est rendu : le serveur accepte le refus").not.toBeNull();
+    expect(nein, "« Ablehnen » est cliquable").not.toMatch(/ disabled=/);
+    expect(karte(html, di)).toContain("Ablehnen");
+    expect(ok, "« Bestätigen » reste à sa place").not.toBeNull();
+    expect(ok, "« Bestätigen » est désactivé").toMatch(/ disabled=""/);
+    expect(ok, "le bouton désactivé dit pourquoi").toContain(`title="${NACH_VERSAND_TEXT}"`);
+    expect(knopf(html, eins.find((e) => e.tag === 3), "ok"), "la Schicht à venir : « Bestätigen » libre").not.toMatch(/ disabled=/);
   });
 });
