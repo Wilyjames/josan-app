@@ -15,7 +15,9 @@ Dans l'ordre. Pour chaque pose : mon e1, mes bancs, ma référence de build, pui
 | Pile 15:00Z | bc4cd2320d | n°81 (Sakra conf2), grundId, G10, 678, 766, G15, 862, 606, ZEILE-C/D, 1019, handbuch, LN-await, n°559, plus 10 petits lots | 140/140 (15:06Z) |
 | Pile 17:00Z | fd93c08627 | n°1020 Kosten je Abteilung (hotfix, ordre du propriétaire), n°1012 et n°723 pause déclarée, 1019b | 140/140 (16:04Z) |
 | T1 19:00Z | 444f0ee967 | 1021/1021b, kontrollen (n°1023), n°20, n°390, n°998 (clé éteinte), n°451 paie, n°453, n°1022, n°251/145, n°526 | 140/140 (18:23Z, après la pose) |
-| T2 21:30Z | — | à compléter | — |
+| T2a 20:30Z | b325e7ead2 | n°1028 (migration 20261122190000, Sakra ist ; clé pas encore allumée), n°1029, n°1001 ; sans n°452 (la tête bc08408faf a été rejetée : migration 060000 antérieure à 080000–190000) | 140/140 (20:31Z) |
+| T2b 21:15Z | 9a4f63310a (e1 CONFORME 20:43Z) | n°452 redaté 20261122200000 (inverse vérifié : C = A à l'octet), n°1038, statistik perioden_berlin, gf steuerung_unten (AUS), n°213 banc | à compléter |
+| T3 22:00Z | — | à compléter | — |
 
 ## 2. Ce qui est allumé aujourd'hui
 
@@ -56,6 +58,8 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 - **Laissées en place, parce que ce sont des réglages humains** : planung:vertrag_kontingent_basis_1122 = woche (posé par un administrateur à 10:28Z) ; planung:vertrag_kontingent_sperre_1119 (retirée par un administrateur le 20.11).
 
 ## 4. Constats graves pour le propriétaire
+
+0. **n°1040 : kraftstoff:rueckzahlung_ausnahme = ein en prod**, allumée par un script le 16.11, contre le NON paie du 15.11. L'extinction a été refusée par le garde-fou de permission, et M6 l'a portée au propriétaire. Vote M3 : AUS ; selon M3, pas de risque aujourd'hui. **Décision du propriétaire attendue** (avec n°1035, la leiste STEUERUNG en bas).
 
 1. **Fuite vers le Sakra (protection des données)** : les détails des Schichten des collègues, dont le motif « krank ». **FERMÉE en prod à 17:5xZ** par P + G. **La fuite ist (entrée de temps des collègues : von, bis, pause, geprueft.wer) reste OUVERTE** ; c'est n°1028, prévu en T2.
 2. **n°1019, des Anträge MA sans maId** : le MA ne voyait pas son propre Antrag sous antraege_eigen_strikt = ein. 1019b est en prod et allumée ; au +5, 13/13 Anträge visibles.
