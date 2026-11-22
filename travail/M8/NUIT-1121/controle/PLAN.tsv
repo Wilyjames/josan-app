@@ -375,3 +375,5 @@ Index allemand du handbuch (M3.smart, sans clé neuve ; allumage de assistent:ha
 n°1019b Anträge sans maId, repli nom unique (M3.smart, en code)	m3/hf-antrag-ohne-maid-lesen-1122
 13:30Z	pile-1500	m8/pile-1500-1122	68f8ecde63	candidate poussée : 766 G15 606 ZEILE LN-await 1019 handbuch G10 démo ; 862 retiré (liens ⑧) ; bancs 19/19 (162 verts) ; attend CONFORME CTRL
 13:44Z	pile-1500	m8/pile-1500-1122	91b4b87734	862 @a3ed394e1d refusionné (OUI F3) ; liens/heritage/liens-format/liens-rename/plan-doppel 46/46 ; 10 lots ; attend CONFORME CTRL
+14:05Z	pile-1500	m8/pile-1500-1122	91b4b87734	FIGÉE CONFORME 2/3 (M3 qpfd + F3), CTRL muet ; attend M6 pour poser
+14:05Z	pile-1700	m8/pile-1700-1122	6059e71605	candidate locale depuis 91b4b87734 : paie 1012 ad41e0ea42 + LNW 68b26019b2 + 1019b bc0da7b783 (ETAT-CIBLE union) ; bancs en cours ; relecture code 1019b en cours
