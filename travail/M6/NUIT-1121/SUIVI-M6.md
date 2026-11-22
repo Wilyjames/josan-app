@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 12:06 (Berlin). 1017 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 12:08 (Berlin). 1017 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -810,7 +810,7 @@ Mis à jour : 22/11 12:06 (Berlin). 1017 lots. Page : https://claude.ai/artifact
 | 998 | [LOT NEUF hors paie, données de santé, E2 M3 orja 08:54Z] n°826 masque médical : personal.gesundheit_lesen manque au catalogue du code (rechteKatalog.js:250, commit 0e086a6f3a non repris) ; le serveur l'envoie déjà, seul l'aperçu rechteVorschau peut l'oublier | à coder | À CODER (« Corrige tt ») : entrée au catalogue + banc, aucun droit retiré ; CTRL juge |
 | 1002 | [LOT NEUF hors paie, E2 M3 part 2 o0iy 09:01Z] n°862/863 Wochenplan : deux écritures de la MÊME personne se percutent, « NICHT gespeichert » à tort | m3/nuit-plan-doppel-1122 (en code chez M3) | clé AUS neuve planung:schreiben_eine_in_flug_1122 ; CTRL ; train |
 | 1005 | [LOT NEUF latent, M3 nbup 09:15Z] n°682/681 ZEILE-C/D, moitié client : liesZeile.js sans blobAus ni zeileFehlt (sous « Blob aus », une ligne manquante retombe sur le blob gelé) | m3/nuit-zeile-cd-client-1122 (codé par M3, après n°1004 ; doublon M8 arrêté) | clé AUS ; latent tant que la marque n'est pas posée |
-| 1008 | [LOT NEUF hors paie + mesure paie, E2 M3 part 3b 0qk5 09:30Z] n°606 : (a) Profil › Meine Unterkunft, un MA SANS logement peut « Melden » → alerte « Unterkunft-Problem » sans maison (unterkunft/repository.js:2570-2588) ; (b) d3-19 PAIE à vérifier : urlaubSpeichern, rejeu tardif A-B-A recompte +2 jours de congé | (a) codé par M3.smart | (a) clé AUS, CTRL ; (b) M3.smart MESURE d'abord (banc seul) ; rouge réel → lot neuf paie, OUI CODER M3 acquis d'avance (clé AUS, cmp-paie, aucun mois clos touché) |
+| 1008 | [LOT NEUF hors paie + mesure paie, E2 M3 part 3b 0qk5 09:30Z] n°606 : (a) Profil › Meine Unterkunft, un MA SANS logement peut « Melden » → alerte « Unterkunft-Problem » sans maison (unterkunft/repository.js:2570-2588) ; (b) d3-19 PAIE à vérifier : urlaubSpeichern, rejeu tardif A-B-A recompte +2 jours de congé | (a) codé par M3.smart | DÉCISION M3 mdc0 11:04Z : d3-19 ABSORBÉ, aucun lot (correction déjà dans le code sous urlaub:op_id_einmal = an en prod, banc p43 18/18) ; M8 : EXCEPTIONS.tsv « ne jamais poser » si la branche existe ; 606 suit chez M3.smart, têtes avant 14:00Z — avant : (a) clé AUS, CTRL ; (b) M3.smart MESURE d'abord (banc seul) ; rouge réel → lot neuf paie, OUI CODER M3 acquis d'avance (clé AUS, cmp-paie, aucun mois clos touché) |
 
 ## À réécrire si défaut (E2 en attente) (77)
 

@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 12:07 (Berlin). 1017 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 12:09 (Berlin). 1018 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -17,7 +17,7 @@ Mis à jour : 22/11 12:07 (Berlin). 1017 lots. Page : https://claude.ai/artifact
 | Train des bancs | 1 |
 | Condition avant geste | 35 |
 | Constat à mesurer | 14 |
-| Votre décision | 3 |
+| Votre décision | 4 |
 | Fermé · info | 111 |
 
 ## En prod (396)
@@ -988,13 +988,14 @@ Mis à jour : 22/11 12:07 (Berlin). 1017 lots. Page : https://claude.ai/artifact
 | 990 | [E2 ar-lot-01, M8 h582 + M3 a0kn 08:45Z] 22 lots paie/temps n°750-700 : 16 ABSORBÉS acceptés (dont code en prod derrière une clé AUS : comportement NON en prod) ; n°708 divergence voulue (68809f0b82) → CTRL ; LOTS NEUFS : n°723 LNW (voir n°995), H3 fahrgemeinschaft écrasement de state:fahrgemeinschaften (m8/nuit-h3-fg-ecrasement-1122) (n°700, 701, 707, 708 ; M8 vérifie la garde de version en mode équipe), n°722 outil de banc, 2 fautes d'allemand (MaterialVerfolgung.jsx:837, MaterialBaustellen.jsx:43) | travail/M8/NUIT-1121/audit-e2/RESULTAT-11.tsv | EN CODE chez M8 (hors paie, « Corrige tt ») ; CTRL juge |
 | 1001 | [CONSTAT E2 M3 part 2 09:01Z] n°780 : la baseline supabase/baseline/rollenrechte-produktion.json date du 03.11 ; 6 bancs droits rouges sur la prod à cause d'elle | à écrire | LOT NEUF CTRL : rafraîchir la baseline depuis un export prod LU (données de banc, aucun droit changé) |
 
-## Votre décision (3)
+## Votre décision (4)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 527 | [décision] rappels AU (clé abwesenheit:waechter_nicht_beim_lesen_1121) : sous AN, les rappels 3/7/14 jours partent seulement quand un profil qui écrit (Verwaltung, Lohn) ouvre Abwesenheiten | — | Pour le PROPRIÉTAIRE : phrase à son bilan « les rappels AU partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten » ; M6 compte à +24 h les rappels manquants (M3 w3bd, CTRL qn2x) |
 | 528 | [décision] toast (a) de renommage : le message après un renommage ne prévient personne | — | Pour le PROPRIÉTAIRE : à trancher (garder tel quel, ou prévenir Dispo/Lohn) |
 | 1017 | [ORDRE PROPRIÉTAIRE direct au M6, 11:01Z] « Auj c est le dernier jour...tout doit finir auj » | — | (lot bus n1017) M3 hhwy 11:02Z : reçu ; OUI carte par train dès les cibles CTRL ; M3.smart prévenu (d3-19, 606, ZEILE-C/D CONFORME au plus tard pour 15:00Z) — avant : (lot bus n1017) EN COURS : tout finit le 22.11 ; trains 13:00Z, 15:00Z, 17:00Z, 19:00Z ; lots en revue CTRL à juger avant 13:00Z ; lot paie pause déclarée (n°1012) avancé à aujourd'hui (au plus tard le train de 17:00Z) ; n°585 puis grundId puis n°452 aujourd'hui ; relevé AU à +8 h le 22.11 à 18:50Z (le +24 h du 23.11 reste en plus) ; bilan au propriétaire après 19:00Z |
+| 1018 | [ORDRE PROPRIÉTAIRE direct au M6, 11:09Z] « paralléliser au maximum… ouvrir les fenêtres sur les autres comptes… Verifie que tu as allumé les clefs » | — | (lot bus n1018) EN COURS : relevé des clés prévues contre la carte prod 1058 ; fenêtres et agents en parallèle pour le travail hors geste prod |
 
 ## Fermé · info (111)
 
