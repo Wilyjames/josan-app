@@ -35,6 +35,7 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - RETOUR gf:abteilung_steuerung_1119 AUS (relevé 19:11:36Z) : VERDICT : IDENTIQUE
 - s7-02b-personal-lese-reprise (relevé 19:24:16Z) : VERDICT : IDENTIQUE
 - s7-03b-plan-schicht-entfernt-maid (relevé 19:29:45Z) : VERDICT : IDENTIQUE
+- s7-05b-projekte-nachtrag-g24 (relevé 19:39:49Z) : VERDICT : IDENTIQUE
 - T1 pile 1900 @444f0ee967 contre fd93c08627, monde STAGING (18:1xZ) : 14 lignes, md5 acb703a5678d avant = après : VERDICT : IDENTIQUE
 - T1 pile 1900 @444f0ee967 contre fd93c08627, monde PRODUCTION (lecture, 18:1xZ) : 39 lignes, md5 5000431551ac avant = après : VERDICT : IDENTIQUE
 - T1 POSÉ PROD 18:17:54Z, cmp 1b24a72e31 HEAD monde PRODUCTION (après pose) : VERDICT : IDENTIQUE
