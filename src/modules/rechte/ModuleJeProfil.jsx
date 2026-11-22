@@ -13,7 +13,7 @@ import { DROLE_LABEL, DROLE_ORDER } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen } from "../../lib/rechte.js";
-import { modulListe, modusVon, modiFuer, MODUS_LABEL, rechteVonRolle, vorschauBerechnen, unentziehbarVomServer, MODUL_KEIN_GEMEINSAM_SCHALTER } from "../../lib/rechteModule.js"; import { schalterAn } from "../../data/backendFlag.js";   // A2-droits-06 : interrupteur rechte:modul_kein_gemeinsam (AUS par défaut)
+import { modulListe, modusVon, modiFuer, MODUS_LABEL, rechteVonRolle, vorschauBerechnen, unentziehbarVomServer, MODUL_KEIN_GEMEINSAM_SCHALTER } from "../../lib/rechteModule.js"; import { schalterAn } from "../../data/backendFlag.js"; import { matrixSicherAn } from "./matrixSicher1122.js";   // matrixSicherAn : M8 E2 22.11, rechte:matrix_sicher_1122 (AUS) ; A2-droits-06 : interrupteur rechte:modul_kein_gemeinsam (AUS par défaut)
 
 // Les 16 rôles du serveur : master = Administrator (tout, verrouillé), + mitarbeiter.
 // eslint-disable-next-line react-refresh/only-export-components -- la liste des 16 rôles, lue par le banc w4-rechte-matrix-16-rollen
@@ -87,7 +87,7 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
                   <JosanWahl className="inp" data-anker={"module." + m.ansicht + "." + rolle} value={soll}
                     disabled={admin || !darf || !live || laeuft || (ist === "kein" && maSpalteGesperrt(rolle, "ansicht." + m.ansicht))}
                     onChange={(ev) => setWahl((w) => ({ ...w, [m.ansicht]: ev.target.value }))}>
-                    {(admin ? [ist] : modiFuer(rolle, m)).map((x) => <option key={x} value={x}>{tt(MODUS_LABEL[x])}</option>)}
+                    {(admin ? [ist] : matrixSicherAn() && !modiFuer(rolle, m).includes(ist) ? [ist, ...modiFuer(rolle, m)] : modiFuer(rolle, m)).map((x) => <option key={x} value={x}>{tt(MODUS_LABEL[x])}</option>)}
                   </JosanWahl>
                 </li>);
             })}
