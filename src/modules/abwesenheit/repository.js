@@ -49,7 +49,7 @@
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
-import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05
+import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js"; import { zurueckziehenFicheFremd } from "./zurueckziehenMaId.js";   // audit ba-16 MA-05 · M3.w12c
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden, auNachreichenFehler, mitAuNachgereicht } from "./logic.js"; import { luAn, LU_SCHALTER } from "./luSchalter.js";   // K3-FIX-MA-AU · 02-H1 : la règle de l'AU nachgereicht, lue par la porte ci-dessous ; P1 P58 (T42 LU) : luSchalter
 import { ueberschneidungVerdikt } from "../antraege/logic.js"; import { aenderungAn, aenderungFehler, entscheidFehler } from "./aenderung.js"; import { aenderungSpur } from "./aenderungSpur.js";   // T06 (12.11) : imports sur cette ligne, la porte et ses numéros de ligne ne bougent pas
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
@@ -222,7 +222,7 @@ const kv = {
    * → { ok, unveraendert?, aus, fehlt, fremd, entschieden, monatZu?, antrag, antraege }
    * 06.11.2026 : `monatZu` (texte) = un mois couvert est clos, rien ecrit.
    */
-  async zurueckziehen({ id, wer, grund, jetzt = null, schreibe, schalter = null } = {}) {
+  async zurueckziehen({ id, wer, grund, jetzt = null, schreibe, schalter = null, maId = null } = {}) {   // M3.w12c : `maId` = la fiche de la session (abwesenheit:zurueckziehen_maid_1122 ; AUS : ignoré)
     const frisch = await frischeListe();
     const nein = (was) => ({ ok: false, aus: false, fehlt: false, fremd: false,
       entschieden: false, ...was, antrag: null, antraege: frisch });
@@ -231,7 +231,7 @@ const kv = {
     const a = frisch.find((x) => x && x.id === id) || null;
     if (!a || a.deletedAt) return nein({ fehlt: true });
     const ich = namensSchluessel(wer || "");   // MA-05 : la règle de la liste du MA (gleicherName)
-    if (!ich || namensSchluessel(a.name || "") !== ich) return nein({ fremd: true });
+    if (!ich || namensSchluessel(a.name || "") !== ich || await zurueckziehenFicheFremd({ antrag: a, maId })) return nein({ fremd: true });   // M3.w12c : sous abwesenheit:zurueckziehen_maid_1122, la fiche aussi (AUS → false)
     // Un second clic n'est pas une seconde reprise : SA reprise est deja posee
     // sur l'etat frais, rien a ecrire (meme regle que `entscheiden`, l.174).
     if (a.status === "storniert" && namensSchluessel(a.zurueckgezogenVon || "") === ich)
