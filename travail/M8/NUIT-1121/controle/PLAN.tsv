@@ -358,3 +358,4 @@ Langue Material : « 1 Vorschlag / n Vorschläge », « seit n Tagen » (hors pa
 Outil 722 banc spieler : la phrase « Monat … geschlossen » s'arrête à la fin de phrase (outil, hors app)	m8/nuit-banc-monatzu-phrase-1122
 n°743 E2 RechteMatrix : double Haken, recherche, aria, catalogue (hors paie, clé AUS rechte:matrix_sicher_1122)	m8/nuit-e2-rechte-matrix-1122
 G15 Teil-Ablage (M3, RENDU PARTIEL, ne pas poser encore)	m3/nuit-g15-teil-ablage-1122
+n°609 E2 LN-Management : « Fehlende anmahnen » demande confirmation (clé AUS ln:anmahnen_bestaetigen_1122 ; revue M3)	m8/nuit-e2-ln-anmahnen-bestaetigen-1122
