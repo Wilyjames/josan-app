@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 09:33 (Berlin). 985 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 09:34 (Berlin). 986 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -16,7 +16,7 @@ Mis à jour : 22/11 09:33 (Berlin). 985 lots. Page : https://claude.ai/artifact/
 | À poser seul | 10 |
 | Train des bancs | 1 |
 | Condition avant geste | 19 |
-| Constat à mesurer | 13 |
+| Constat à mesurer | 14 |
 | Votre décision | 2 |
 | Fermé · info | 98 |
 
@@ -952,7 +952,7 @@ Mis à jour : 22/11 09:33 (Berlin). 985 lots. Page : https://claude.ai/artifact/
 | 498 | [clé n°459] kraftstoff:chat_zuruecknehmen_knopf_1121 — Accord du propriétaire (G4), mais la fiche laisse ouvert « Kein Server-Auslöser … vor dem Einschalten in Produktion zu entscheiden » et le R | (prod read_from) | (lot bus n498) DÉCISION CTRL 4okc 08:11Z (M3 sans objection) : PAS D'ALLUMAGE AUJOURD'HUI, reste éteinte. Pour allumer : R9 staging avec effet (le manager retire son message < 30 min ; les deux côtés voient « zurückgenommen » ; écriture directe sur le message d'un autre mesurée REFUSÉE par le serveur) ; sinon lot neuf d'abord (déclencheur serveur, migration, banc). La porte kraftstoff:chat_zuruecknehmen = an reste |
 | 515 | [clé n°459] storage:mem_version_geparkt_1121 — Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascule | (prod read_from) | ÉTEINTE en prod — À TRANCHER (M6/CTRL) : Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascules de stockage jamais posées sur « tout allumer » |
 
-## Constat à mesurer (13)
+## Constat à mesurer (14)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -969,6 +969,7 @@ Mis à jour : 22/11 09:33 (Berlin). 985 lots. Page : https://claude.ai/artifact/
 | 980 | [constat M3 jerf 08:05Z] n°81 : sous la clé, le Sakra voit encore le motif « Krank gemeldet » d'un collègue (grundId gardé dans n°81, aucun écran ne change) | — | À JUGER plus tard (motif neutre « abwesend » ?), lot séparé sous clé AUS ; au bilan |
 | 982 | [constat E2 M8 wor8 08:19Z] m1/ba-18-t03-v2-1113 (f70bdbf473), hors paie : la sortie d'usine (werksReset) ne vide pas state:unterkunft_probleme (clé absente de KOMPLETT_LEEREN, src/modules/demo/global.js, depuis le revert du train 37 7d49d3b0ba) ; banc r7xm rouge | à écrire par M8 | LOT NEUF (avis M3 : une ligne + banc, derrière une clé AUS) — décision CTRL + M6 |
 | 984 | [J1 audit, M8 xfkh + M3 zzqe/otkm 08:31Z] absorbés hors paie : 59 (et non 53, M3 otkm) ; lignes absentes 554 au bus (travail/M3/NUIT-1121/LIGNES-ABSENTES-59-HORS-PAIE.md) ; M8 : 36 confirmés, 3 « à réécrire si défaut » (n°650 k11 schichtglocke à mesurer ; n°834, 839 Unterkunft probablement sans défaut) ; 47 intermédiaires : 24 confirmés, exceptions M3 paie (asm/hf-1126 ×3 = P54b, AD-4, pile-v8f ×2 = n°202), 4+ à vérifier par M8 (dont m6/lohn-a1-alteditor-1117 et m2/zero-verwaltung-av-1111 pour M3) | travail/M8/NUIT-1121/audit-e2/J1-*.{md,tsv} | VERDICTS CTRL attendus (hors paie) avant 10:30 ; STRATEGIE §4 53 → 59 à corriger avant le prochain geste d'audit |
+| 986 | [E2 lot 00, M8 skj4 08:34Z] 22 lots paie/temps 17-19.11 sur 3208 : 0 LOT NEUF ; 6 DÉJÀ RECALÉS (hf-homonym ×4 → n°452 ; hf-oublis-41-42 ×2 → n°450) ; 15 ABSORBÉS (11 bancs navigateur non rejoués, machine saturée) ; 1 INEXÉCUTABLE (m3/t44-p56-libelle-1117, libellé en prod sous un autre texte) ; m6/lohn-schreibmatrix-ist-schritte : migration 20261117100100 absente de la prod VOLONTAIREMENT | travail/M8/NUIT-1121/audit-e2/RESULTAT-00.tsv | EXCEPTION À SIGNER PAR M3 : « remplacé par istzeitTor.js (hf/1128) » ; bilan E2 paie lots 00-02 = 66 lots, 0 lot neuf |
 
 ## Votre décision (2)
 
