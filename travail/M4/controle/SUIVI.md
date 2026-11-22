@@ -5260,3 +5260,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Rejoué ici : 2/2 verts. → T4.
 - Lus et acquittés : qdwb, 0yu7 (f2-datev CONFORME M3), 77jv, 9e2a (T3b CLOS M3), fxpq (w12b compl., w10c, w13b ; w11c @0f5ca671d4 vert, OUI M3 rétabli sur ce sha). Constat ajouté au bilan : 2 bancs lot-c-app-1111 rouges en prod (f2-datev, g3-10), tous deux de simples bouchons manquants.
 - 21:51:44Z — **n°1047 (M3, relayé par M6) :** t40-regel-graph-rein est 1/2 rouge en prod depuis T2a. lohn/logic.js → lohnGruppeMaId.js → backendFlag.js est un import interdit. L'edge ks-schaetz-waechter tirerait un module navigateur à son prochain déploiement. La paie n'est pas touchée ; les poses M6 (wrangler seul) ne redéploient pas l'edge. **Règle CTRL : aucun déploiement de l'edge ks-schaetz-waechter avant le correctif n°1047** (relu par M8, puis e1 CTRL). Ajouté au bilan.
+
+## 21:57:41Z — **BLOCAGE T4 @6e7869fc94 : trailers interdits**
+- 5 commits de la pile portent des lignes Co-Authored-By + Claude-Session, avec un nom de modèle. La règle exige 0 trailer et aucun nom de modèle dans un commit.
+  - w10 : 1aefe3f9a8, 92a6994322 ;
+  - w11 : 75aaa8fdf6, f3041d0938, 695ebf1a9b.
+- Ces commits sont déjà poussés : on ne les amende pas, on ne force-pushe pas. **Remède** : M3 refait w10 et w11 sur de NOUVELLES branches (cherry-pick + message propre, même arbre, sans trailer) ; M8 refait la pile T4 dessus. Je vérifie : arbre identique à l'ancien sha, 0 trailer.
+- Pas de prod T4 tant que ce n'est pas levé. Le staging de 6e78 peut rester (ce n'est pas la prod), mais il ne vaut rien pour mon cmp.
+- Autres constats e1 (à revoir sur la nouvelle tête) :
+  - d3343205fe (marqueurs de conflit dans la fiche) est ANCÊTRE, sur le premier parent ; les marqueurs sont retirés en b287ec7bce ;
+  - 2 fusions diffèrent de merge-tree : 5be5fff59b (LohnBereich.jsx + fiche, résolution w10/w11) et d3343205fe (fiche). Je lis ces résolutions sur la nouvelle tête ;
+  - w11 = 695ebf1a9b (w11 + gardes), et non w11c : il faut le OUI paie M3 et la revue M8 sur ce sha-là.
+- Ma propre grille T2a→T3b comptait les trailers : 0. Ce défaut est nouveau dans T4.
