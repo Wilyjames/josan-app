@@ -371,3 +371,5 @@ ZEILE-C/D fusionné sur prod + k11 + 606 (tête de pose)	m8/nuit-zeile-cd-sur-pr
 Semis démo de l'Akte (agent M8 en cours, train 19:00Z au plus tard)	m8/nuit-demo-akte-semis-1122
 LN-Dossier await repris (registre LIENS)	m8/nuit-ln-dossier-phase-await-1122
 n°1019 Antrag MA avec maId (M3.smart, clé AUS antraege:ma_antrag_maid_1122)	m3/hf-antrag-maid-1122
+Index allemand du handbuch (M3.smart, sans clé neuve ; allumage de assistent:handbuch_deutsch_titel_1121 ensuite)	m3/hf-handbuch-deutsch-1122
+n°1019b Anträge sans maId, repli nom unique (M3.smart, en code)	m3/hf-antrag-ohne-maid-lesen-1122
