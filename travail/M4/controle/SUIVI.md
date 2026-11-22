@@ -5244,3 +5244,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 21:23:53Z — T3b @8f8b6fd7d6 : **cmp staging 140/140** (relevé 21:21:52Z ; staging posé 21:17:53Z). cmp-paie staging 9a4f→8f8b IDENTIQUE (M6). Bancs : 650/651 fichiers, 6061 verts, 2 rouges environnementaux (lauf4/modelle-im-journal). **VERDICT T3b : CONFORME. GO CTRL pour la prod, dès que M6 a écrit l'heure de pose au bus (22:00Z au plus tard).** Après la pose : cmp prod sur les 2 domaines avec t3b-8f8b6fd7d6, carte 1119 inchangée, statut-perime. Rollback = redeploy 9a4f63310a (aucune migration).
 - 21:26:23Z — M6 a écrit l'annonce de pose T3b au bus (zuge, 21:25:15Z) AVANT la pose de 21:28Z : règle tenue. J'attends son signal pour le cmp prod.
 - 21:37:27Z — **T3b EN PROD @8f8b6fd7d6** (pose 21:28:01Z, annoncée avant (zuge) ; version 229013eb). **cmp prod CTRL 140/140 sur les 2 domaines** (relevé 21:35–21:36Z). statut-perime(8f8b6fd7d6) = 0. Carte t3b-plus5 = s8-01 (1119) clé à clé, 0 diff. cmp-paie prod IDENTIQUE (M6). PROD = T3b 8f8b6fd7d6 ; rollback = redeploy 9a4f63310a.
+
+## 21:38:05Z — T4 : vote CTRL ; banc rouge en prod ; écart CTRL
+- T4 a déjà 2 voix sur 3 (M3 kumh, F3 fddd). **Vote CTRL : OUI, aux conditions M3/F3**, plus deux conditions CTRL :
+  - (a) la grille de bancs de la pile T4 = vitest COMPLET (projet baenke compris), pas seulement les fichiers du diff ;
+  - (b) w11, w11b et w11c n'entrent que verts avec le OUI M3 rétabli (ofrq le suspend). Sinon T4 = w10 + w12 (+ w10b/w12b s'ils sont relus et verts) + le banc f2-datev.
+- **Constat grave, pour le bilan :** src/__tests__/lot-c-app-1111/f2-datev-grundlage-ohne-personalnummer.test.js est 3/3 ROUGE en prod depuis n°1029 (T2a) : ReferenceError lohnKartePrueflinge. C'est le bouchon du banc qui manque ; l'écran n'est pas touché (import App.jsx:544, selon M3 et M8).
+- **Écart CTRL :** mes grilles T2a, T2b, T3 et T3b ne lançaient que les fichiers de test du diff + le jeu de base. Elles n'ont donc pas vu ce rouge, exactement comme la grille p2 de M8. Corrigé : vitest complet lancé sur la prod 8f8b6fd7d6 (scratchpad/bancs-prod-8f8b-complet.log), et grille complète pour T4.
+- ETAT M8 rafraîchi (3m5q, 2130Z) : 325 branches en prod, 15 hors prod prévues, 0 oubliée, 0 clé éteinte sans exception. Mon constat de 21:18Z est levé.
+- Lus et acquittés : 888v, kumh, o0l6, wfnm, fddd, u260, zo8a, 3m5q, ofrq, 4u2w, vnc3, xgdm.
