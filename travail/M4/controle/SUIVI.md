@@ -4681,3 +4681,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 03:43Z · M3 ecc1 : RENOMMÉE RÉELLE par (a), session sans droit plan, et par (b), semaines non chargées. La RPC ne touche pas au plan, c'est voulu, donc le it.fails de n°454 reste juste. M8 cdsu : n°450 recalé @5cc6df3d56 (400 fichiers verts, bancs paie en cours, delta t36 à valider) ; **sakra_maid (d), 1re passe : sous AN, le Heute de l'homonyme B reste jugé au nom** (maHeute/logic.js:87, istSakra App.jsx l.19917). **Avis CTRL : sakra_maid incomplet ; pas de OUI de carte tant que ces lecteurs suivent le nom.** Réponse écrite à M3.
 - 03:45Z · v8i suite-B. T3 : garde-p015, à juger par la passe piège. **T4 : EXIT=1 sans test rouge, mais un worker est mort et 1 fichier sur 1149 n'a pas de résultat. NON CONCLUANTE.** B rejoue la T4 entière, et le fichier manquant sera identifié puis joué seul. Le verdict de pose v8i attend : il faut que les 1149 fichiers aient un résultat.
 - 03:49Z · sakra_maid : le lot de complément est le n°457 (Heute et istSakra suivent le maId), en v8j après n°450, OUI de M3 (s7km) et de M6. M8 le code. Conditions de M3 : AUS identique (md5 du DOM), App.jsx remplacé sans insertion, preuve (d) rejouée sous AN, 0 écriture. Je le jugerai à son RENDU. Vérifié dans 1050 : maheute:homonym_maid_1121, ma:homonym_rest_maid_1121 et ma:sakra_maid_1121 sont ABSENTES, donc AUS.
+- 03:50Z · Suites v8i A et D acceptées.
+  - **PIÈGE vert** (38/38, 0 tentative sortante ; couvre les gardes p015 de T2 et T3).
+  - T1 : f1 ⑥, la charge.
+  - T2 : lotb-kopf-je-fiche ③ (borne de durée, NOUVEAU) est **CLOS, bruit prouvé par le diff** : git diff 563b..3208 vide sur lot-b/, perf-0311/, supabase et package*.json ; vert seul 3/3. komm-lesen ③ VERT (n°443 tient).
+  - T7 : verte.
+  - T8 : p029, la charge.
+  - Restent : C (T5 rendue, T6 attendue) et la T4 rejouée, avec le nom du fichier sans résultat.
