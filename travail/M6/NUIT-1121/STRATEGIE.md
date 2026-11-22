@@ -6,7 +6,7 @@
 - Votre message est copié mot pour mot dans DECISIONS-PROPRIETAIRE et le hotfix a sa ligne en tête de la page, avant le travail.
 ## 2. L'ordre de travail, toujours le même
 1. Hotfix du propriétaire.
-2. Fuite de données ou défaut vivant : n°81 (un Sakra voit les confirmations complètes de ses collègues), puis n°972 (n°32 G20 : l'ajout d'un employé ne s'inscrit pas).
+2. Fuite de données ou défaut vivant : n°81 (un Sakra voit les confirmations complètes de ses collègues), puis n°972 (n°32 G20 : le complément (Ergänzung) saisi par le salarié ne s'inscrit pas).
 3. Poses prêtes : v8j (n°450, 454, 457 ; contrôle CTRL déjà fait), puis n°452 homonymes (v8k). n°81 passe avant n°452 dès qu'il est prêt (demande de M3).
 4. Clés, une à la fois : d'abord les 3 sakra (votre OUI), puis les clés de paie de M3 dans son ordre, puis les autres.
 5. Lots neufs trouvés par les mesures : trains v8l, v8m, v8n.
@@ -18,7 +18,7 @@
 - Le chat d'équipe dit « Zu viele Nachrichten… » au lieu d'une erreur quand on écrit trop vite.
 ## 3. Les 65 clés éteintes (code en prod, app inchangée)
 - 3 sakra et homonymes : votre « Oui allume » → juste après v8j. À savoir : il y a 1 vrai groupe d'homonymes en prod ; on recompte d'abord les cases sans fiche (12 anciennes cases sans maId, KW41 à 44, déjà décomptées : fiches désactivées sans date de sortie ? à vérifier) ; si une case est orpheline, STOP et je vous le dis.
-- 24 clés de paie, avec le OUI de M3 : 7 dans son ordre, puis 7 + 3 + 7 par niveaux → J1 après-midi à J3. À savoir : avec la clé 1, les rappels d'absence (AU) partent quand la Verwaltung ou le Lohn ouvre l'écran Abwesenheiten, plus à la simple lecture ; je compte à +24 h ceux qui manquent et je vous le dis.
+- 24 clés de paie, avec le OUI de M3 : 7 dans son ordre, puis 7 + 3 + 7 par niveaux → J1 après-midi à J3. À savoir : avec la clé 1, les rappels d'AU manquante partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten ; contrôle à +24 h. Chaque clé paie : comparaison de paie avant et après identique, sinon arrêt. A22 homonymes et CONF2-2 ne sont jamais allumées ensemble sans un banc.
 - Le message « Der Wochenplan trägt noch den alten Namen » (renommer un employé sans droit sur le plan : personne n'est prévenu) attend votre décision (n°528).
 - 25 clés hors paie à allumer, dont 16 de M8 → J2 et J3, une à la fois, jugées par CTRL.
 - 8 clés de l'assistant Josan (lots smart-fin), dont celle qui rend lisible la question tapée → J2.
@@ -27,14 +27,14 @@
 ## 4. Les 432 lots de l'audit : une décision pour chacun
 Total exact : 432 = 47 couverts + 119 absorbés + 265 à réécrire si défaut + 1 jamais tel quel. Dont 198 de paie/temps. 6 de ces lots sont en fait dans v8j ou v8k.
 - 47 couverts par une autre version (versions intermédiaires, hors paie) : décision signée, M8 vérifie la version finale à J1.
-- 119 absorbés (au moins 90 % du code est déjà en prod) : les 66 de paie sont DÉFINITIFS (M3 a lu chaque ligne absente à 08:44 : 64 couverts, 2 sans P54b, que vous avez abandonné) ; les 53 hors paie sont PROVISOIRES jusqu'à ce que CTRL lise leurs lignes absentes, avant 10:30. Une ligne qui change le comportement = le lot passe « à réécrire ».
+- 119 absorbés (au moins 90 % du code est déjà en prod) : 66 paie : décision FINALE (M3, preuve 748k ; lignes absentes lues : 64 couverts, 2 où il ne manque que P54b, abandonné par vous le 17.11 à 23:15Z) ; les autres, hors paie : lecture CTRL avant 10:30. Une ligne qui change le comportement = le lot passe « à réécrire ».
 - 265 à réécrire si leur défaut existe encore (132 paie, 133 hors paie ; dont 88 au code périmé d'avant le 01.11) : décision CONDITIONNELLE, en attente de la mesure de M8 (E2). La paie à J1 (en commençant par les lots des 17 au 19.11), le reste à J2 et J3. Vert = déjà couvert ; rouge = lot neuf réécrit sur la prod.
 - 1 jamais posé tel quel (w477), mais son besoin est repris (voir 5).
 ## 5. Rien ne se perd
-- Retiré ou suspendu = réintégré, avec une date. Il y en a 9, plus v8j : n°20 (cloche des messages supprimés) J2 ; n°100 et n°286 couverts par des lots en prod ; n°256 : le BESOIN (les 4 phrases) est repris par un lot neuf au vouvoiement J2 ; le commit tutoyé 787766da52 reste exclu ; n°575 P54b couvert par P54 d1/d2 ; n°581 (lenteur) J3 ; n°600 w477 J2 ; v8j : pose dès votre OK.
-- Les lots abandonnés hier (n°390 : 61, 64, 68, 78/79, 85, 82, 86) sont repris comme les autres : mesure de M8 à J2, et lot neuf si le défaut existe encore.
+- Retiré ou suspendu = réintégré, avec une date. Il y en a 9, plus v8j : n°20 (cloche des messages supprimés) J2 ; n°100 et n°286 couverts par des lots en prod ; n°256 : le BESOIN (les 4 phrases) est repris par un lot neuf au vouvoiement J2 ; le commit tutoyé 787766da52 reste exclu ; n°575 P54b : abandonné par vous (17.11 23:15Z), remplacé par les réglages congés Vollzeit 24 / Teilzeit 12, P54 d1/d2, en prod ; n°581 (lenteur) J3 ; n°600 w477 J2 ; v8j : pose dès votre OK.
+- Les lots abandonnés hier (n°390 : 61, 64, 68, 78/79, 85, 82, 86) sont repris (rien ne se perd) : mesure de M8 à J2, APRÈS les 85 « à réécrire » paie ; la décision d3ib de M3 reste valable tant que la mesure n'est pas rouge ; lot neuf si le défaut existe encore.
 - n°526 (banc de la Checkliste, pas conforme) : nouvelle preuve à J3.
-- Le CODE de ces lots reste exclu, avec sa raison écrite, mais leur besoin est repris : n°202 lese-reprise (a2f1d1f1de), n°256 (787766da52), P54b (remplacé par P54 d1/d2), w477 (périmée).
+- Le CODE de ces lots reste exclu, avec sa raison écrite, mais leur besoin est repris : n°202 lese-reprise (a2f1d1f1de), n°256 (787766da52), P54b (abandonné par vous le 17.11 23:15Z, remplacé par les réglages congés Vollzeit 24 / Teilzeit 12, P54 d1/d2, en prod), w477 (périmée).
 - VOS refus écrits restent exclus : hf3b et kontingent-el (20.11), la ligne Verlauf (15.11). Ils restent visibles ; un mot de vous suffit pour les réintégrer.
 - Constats ouverts, datés : n°81, la fuite est aussi à mesurer sur la Durchführung (J1) ; les 12 cases du plan sans maId (avant sakra ×3) ; n°443, banc instable à cause de l'horloge réelle (J2, M8).
 ## 6. Clôture de novembre
