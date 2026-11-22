@@ -340,3 +340,4 @@ HOTFIX propriétaire Planung nach Vertrag (FILE n°981, OUI M3 4h01, clé an à 
 grundId neutre « abwesend » pour le Sakra (OUI CODER M3 91c1), empilé sur n°81	m8/nuit-sakra-grund-neutral-1122
 k11 avis Schicht à ziel partiel (OUI CODER M3 7pdi ; 71 avis {view} en prod ; après hotfix Kontingent et au_fehlt, avant n°81)	m8/nuit-k11-ziel-teil-1122
 n°723 LNW pause déclarée (OUI CODER M3 1pcn ; R9 + décision paie d'allumage à part)	m8/nuit-lnw-pause-deklariert-1122
+G10 Fixgehalt journal KV, latent (OUI CODER M3 52jw ; train 13:00Z ; verlauf:kv reste aus)	m8/nuit-g10-eventlog-kv-maske-1122
