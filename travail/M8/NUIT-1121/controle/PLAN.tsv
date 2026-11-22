@@ -331,3 +331,4 @@ n°459 CONFORME M3 kwb0 (+ conditions a/b au +24 h) ; gehalten_verlauf → INERT
 n°459 CONFORME CTRL moz9 ; n°452 → v8k, conditions M3 4tl2 (tableau 15 fonctions, PGlite AUS, inverse testée) transmises à l'agent	m8/nuit-homonym-v8k-1122
 banc ckl-wer-kontrast-1280 STABILISÉ m8/nuit-ckl-banc-stabil-1122 @ed7cf3c98a (bancs seuls) : 2/3 rouges sur 3208 → 3/3 verts ; v8j ou v8k	m8/nuit-ckl-banc-stabil-1122
 n°452 RENDU m8/nuit-homonym-v8k-1122 @ec87168167 (v8k) : 8 fonctions (7 redéfinies + 1 neuve), 0 conflit avec 3208, inverse testée PGlite A=C ; 3705/3705 fichiers	m8/nuit-homonym-v8k-1122
+ORDRE PROPRIÉTAIRE 07:01Z : tout ce que M8 a livré en prod IMMÉDIATEMENT (v8j, n°452, 34 clés) → exigé à M6	m6/pile-v8j-1122
