@@ -189,3 +189,20 @@ SCHICHT-WEG 0 groupes, alertes 0
 T-01 : state:ln 7918 octets ; dates 29.12.2025–04.01.2026 = 0
 /dev/vda        252G   54G   16G  78% /
 fin 10:25:41Z
+10:29:47Z PROD clé planung:senden_nur_gespeichert_1122 = an ; carte 1057 57b9cdaa43c8 = cible 1056 + basis_1122=woche (réglage humain administrateur 10:27:39Z–10:28:18Z, laissé) ; cmp-paie IDENTIQUE 80919caad6d7
+debut 10:34:50Z
+production 1 h : 6 lignes d'erreur (plafond 1000)
+   6 | info | Hook ran successfully | api
+42501: 0
+production read_from : 1057 clés · md5 57b9cdaa43c8
+10
+   6 POST | 409 | https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/smart_konto_schreiben | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, l
+   4 POST | 409 | https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/smart_konto_schreiben | Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec
+https://josan-cockpit.de/ méd 0.086 min 0.067 max 0.383
+https://josan-cockpit.de/assets/index-BLOZHjo2.js méd 0.121 min 0.104 max 0.353
+MESURE octets=18611 entrees=2 ms={144.4,112.0,95.8,97.1,106.9,104.6,104.7,94.3,93.9,94.3}
+SCHICHT-WEG 0 groupes, alertes 0
+T-01 : state:ln 7918 octets ; dates 29.12.2025–04.01.2026 = 0
+/dev/vda        252G   54G   16G  78% /
+fin 10:35:07Z
+  note M6 : les 10 réponses 409 smart_konto_schreiben datent de 09:2x–09:3xZ (avant A et B) ; depuis 10:20Z seulement des 200
