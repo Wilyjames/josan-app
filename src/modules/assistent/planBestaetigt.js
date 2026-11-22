@@ -12,16 +12,18 @@
 //  fiche docs/schalter/josan-plan-bestaetigt-1122.md), la porte ATTEND la file
 //  et lit ce qu'elle a rendu :
 //   · écrit (ou déjà identique en base)  → confirmé ;
-//   · refus du serveur                   → la phrase du serveur, avec
+//   · refus PROUVÉ du serveur (Plansperre, 409, 42501, refus dans le corps)
+//                                        → la phrase du serveur, avec
 //     « nichts wurde gespeichert », et la cellule de l'écran est remise ;
-//   · rien de sûr (pas d'écriture partie, dépôt hors-ligne, file muette)
-//                                        → « nicht bestätigt », jamais « durch ».
+//   · rien de sûr (délai, erreur réseau, pas d'écriture partie, dépôt
+//     hors-ligne, file muette)           → « nicht bestätigt », jamais « durch »,
+//     et l'écran n'est PAS remis (le serveur a pu valider sans que la réponse revienne).
 //
 //  L'hôte lui dit ce que la file a rendu (`planSchreibGemeldet`, deux lignes
 //  d'App.jsx) et lui prête `fertig`. AUCUNE ÉCRITURE NEUVE : le seul geste de
 //  ce fichier est `bildschirmZurueck`, qui remet la cellule de l'ÉCRAN après un
-//  refus — par `updateWeek`, et le dépôt n'envoie alors rien (la base est déjà
-//  identique : `unveraendert`, mesuré par le banc PGlite).
+//  refus PROUVÉ — par `updateWeek` ; la base n'ayant rien pris, le dépôt
+//  n'envoie alors rien (`unveraendert`, mesuré par le banc PGlite).
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 
@@ -56,6 +58,26 @@ export function serverRefusText(fehler, text = null) {
 }
 
 /**
+ *  LE REFUS PROUVÉ : le serveur a RÉPONDU non. Liste positive — tout le reste
+ *  (délai `frist`/408, « Failed to fetch », erreur sans statut, réponse illisible)
+ *  est « non confirmé », jamais « rien n'a été enregistré ».
+ *   · refus dans le corps de la réponse (`kaesten` posé par planung.tabellenSchreiben /
+ *     nichtPlanbarAusKv, avec un code connu) ;
+ *   · Plansperre (`nicht_planbar`, hint plan.sperre_serveur) ;
+ *   · 409 (collision), 42501 / 403 (droit).
+ */
+export function istBewiesenerRefus(e) {
+  if (!e || typeof e !== "object") return false;
+  const status = Number(e.status);
+  if (e.frist === true || status === 408) return false;
+  const code = satz(e.code);
+  if (code === "nicht_planbar" || e.hint === "plan.sperre_serveur") return true;
+  if (Array.isArray(e.kaesten) && code && code !== "unbekannt") return true;
+  if (code === "42501" || code === "409" || status === 409 || status === 403) return true;
+  return false;
+}
+
+/**
  *  L'adaptateur de l'hôte, donné aux portes du plan sous `bestaetigung`.
  *  @param h.fertig     `(tag) => Promise<boolean>` — la file n'a plus rien pour cette semaine.
  *  @param h.ausstehend `() => [{ key }]` — la file hors-ligne (storage.ausstehendeSchreibungen), ou rien.
@@ -76,6 +98,9 @@ export function planBestaetigungTuer(h = {}) {
       let wartet = false;
       try { wartet = typeof h.ausstehend === "function" && (h.ausstehend() || []).some((x) => x && x.key === "plan:week:" + tag); } catch { wartet = false; }
       if (wartet) return nein(PLAN_BESTAETIGT_REFUS.wartet);
+      //  R1 (revue M8, 22.11) : un délai ou une erreur réseau ne PROUVE pas que le serveur n'a rien
+      //  validé (RPC validée, réponse perdue). Pas de « nichts wurde gespeichert », pas de remise.
+      if (s.fehler && !istBewiesenerRefus(s.fehler)) return nein(PLAN_BESTAETIGT_REFUS.nicht_bestaetigt);
       if (s.fehler) return nein({ code: satz(s.fehler.code) || "server_abgelehnt", text: serverRefusText(s.fehler, h.text) }, true);
       const r = s.ergebnis && typeof s.ergebnis === "object" ? s.ergebnis : {};
       if (r.abgelehnt === true) return nein({ code: "server_abgelehnt", text: serverRefusText(null) }, true);

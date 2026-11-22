@@ -63,13 +63,14 @@ function wocheFrei(tag) {
 
 /** L'HÔTE, comme App.jsx le branche : `updateWeek` pose à l'écran et confie la
  *  semaine à la file ; la file écrit par le dépôt ; l'échec parle en toast. */
-async function hote(tag) {
+async function hote(tag, { antwortVerloren = false } = {}) {
   await P.planungRepository.writeWeek(tag, wocheFrei(tag));
   const weeks = [await P.planungRepository.readWeek(tag)];
   const toasts = [], spuren = [], glocken = [];
   const melden = PB && typeof PB.planSchreibGemeldet === "function" ? PB.planSchreibGemeldet : () => {};
   const file = SF.schreibFile({
-    schreiben: async (t, w) => { const r = await P.planungRepository.writeWeekZusammengefuehrt(t, w); melden(t, null, r); return r; },
+    //  `antwortVerloren` : le serveur VALIDE l'écriture, puis la réponse se perd en route (réseau).
+    schreiben: async (t, w) => { const r = await P.planungRepository.writeWeekZusammengefuehrt(t, w); if (antwortVerloren) throw new TypeError("Failed to fetch"); melden(t, null, r); return r; },
     verzoegerung: 5,
     aufFehler: (e, k) => { toasts.push(S.schreibFehlerText(e)); melden(k, e, null); },
   });
@@ -194,6 +195,25 @@ describe("n°1021 · « Ausgeführt » seulement si le serveur a confirmé (PGli
     expect(lauf.bericht[0].stand).toBe(AL.SCHRITT_STAND.GESCHEITERT);
     expect(lauf.bericht[0].refus.text, "le livre rend le motif de la porte").toBe(PB.PLAN_BESTAETIGT_REFUS.nicht_bestaetigt.text);
     expect(await zeilen(tag)).toEqual([]);
+  }, 240000);
+
+  it("⑤ ALLUMÉ · R1 (revue M8) : le serveur valide, la réponse se perd → « nicht bestätigt », AUCUNE remise, la saisie reste en base", async () => {
+    if (!PB) { expect(PB, "le module du correctif").not.toBeNull(); return; }
+    const tag = plusTage(NAECHSTE, 28);
+    const h = await hote(tag, { antwortVerloren: true });
+    G.protokoll.length = 0;
+    const lauf = await AL.auftragAusfuehren(auftrag(tag, "planbar"), { akteur: AKTEUR, tueren: h.tueren, speicher: null });
+    await h.fertig(tag);
+    expect(lauf.ok, "pas « Ausgeführt » sans confirmation").toBe(false);
+    expect(lauf.bericht[0].refus.text).toBe(PB.PLAN_BESTAETIGT_REFUS.nicht_bestaetigt.text);
+    expect(lauf.bericht[0].refus.text, "la porte ne prétend pas que rien n'est enregistré").not.toMatch(/nichts wurde gespeichert/);
+    expect(AL.rueckgaengigPlan(lauf).filter((r) => r.art === "widerruf")).toEqual([]);
+    expect(h.spuren.filter((e) => e.aktion === "schicht_zugewiesen")).toEqual([]);
+    expect(h.glocken).toEqual([]);
+    //  Le cœur de R1 : aucune écriture de remise — la saisie validée par le serveur n'est PAS effacée.
+    expect(schreibRpc().length, "un seul envoi : celui que le serveur a validé").toBe(1);
+    expect(await zeilen(tag), "la saisie est toujours en base").toEqual([MA.planbar]);
+    expect(h.zelle().gemeldet, "et toujours à l'écran").toBe(NAME.planbar);
   }, 240000);
 
   it("④ ÉTEINT · exactement le comportement d'aujourd'hui : la porte répond avant le serveur", async () => {
