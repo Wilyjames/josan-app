@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 08:00 (Berlin). 582 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:01 (Berlin). 582 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -291,7 +291,7 @@ Mis à jour : 22/11 08:00 (Berlin). 582 sujets. Page : https://claude.ai/artifac
 | 322 | [lot] n°181 : Bestätigung zurücknehmen retire la confirmation, le refus RESTE dans la semaine — clé neuve bestaetigung:zuruecknehmen_refus_bleibt_112 | m8/nuit-zuruecknehmen-verlauf-1121 @2e37dda121 (= 338256d4cb + fusion CONF2-1(b)) | REJOUÉ F3 ouns : 82/82 sur la tête |
 | 391 | [lot] outil cmp-paie-nov (lecture seule, chiffres seuls) — obligatoire pour les allumages G3 et la clôture de novembre (M3 01qd) | m8/nuit-cmp-paie-outil-1121 | OUTIL PROUVÉ (CTRL 14:4xZ) : témoin prod DIFFÉRENT. Protocole G3 par clé : 1. cmp prod lecture seule carte du moment --apres-an <clé> (+ --abzuege si retenue) ; 2. OUI M3 ; 3. carte + GO CTRL ; 4. UPDATE + +5. Aucun G3 Büro avant réponse M3 (Büro 0 prod / 2 staging). NOTE M6 : les clés G3 de n°17, n°114, n°237 n'ont leur code qu'APRÈS la pose v8c → leurs G3 suivent la pose v8c. CTRL : cmp de chaque G3 APRÈS la pose v8c, sur le sha v8c posé, carte du moment ; ni sur 910f ni avant le +5. |
 | 452 | [constat] OUBLI n°449-1 PAIE : homonym-lesen-2 + homonym-server-2 (lecture par maId des semaines conf/conf2 + migration 20261119200000) ; clé ma:homonym_kein_namensrueckfall AUS ; ordre propriétaire 20.11 06:47Z « allumer après cand5 » (DECISIONS:1485) jamais exécuté | m6/hf-homonym-lesen-2-1119 + m6/hf-homonym-server-2-1119 | (lot bus n452) v8k : agent M8, 4 commits locaux non poussés (3 cherry-pick + migration recalée 20261122060000_hf_homonym_server_lesen_recale.sql) ; en cours : migration inverse, tableau des 15 fonctions, bancs PGlite, passe large, bancs paie ; conditions M3 5nei + bancs CTRL ; pg_get_functiondef prod LECTURE SEULE par M6/CTRL ; branche m8/nuit-homonym-v8k-1122 @ec87168167 POUSSÉE (vue 06:59Z ; rendu attendu au bus) |
-| 526 | [banc] ckl-wer-kontrast-1280 stabilisé : rejoue une fois dans un contexte neuf si « point A.1.1 absent » (Vite froid sous charge) ; mesure ≥ 4,5:1 inchangée | m8/nuit-ckl-banc-stabil-1122 @ed7cf3c98a | RENDU M8 npnt 06:29Z ; CTRL hkch 06:38Z PAS ENCORE CONFORME (d'accord avec M3 : le rejeu peut masquer un défaut) → M8 : (1) preuve vite build + preview sans réseau, 10 contextes neufs, 1er clic, AUCUN rejeu, attendu 10/10 — un seul échec = défaut d'app ; (2) si 10/10 : warm-up au beforeAll au lieu du rejeu ; (3) contraste inchangé ; pour v8k |
+| 526 | [banc] ckl-wer-kontrast-1280 stabilisé : rejoue une fois dans un contexte neuf si « point A.1.1 absent » (Vite froid sous charge) ; mesure ≥ 4,5:1 inchangée | m8/nuit-ckl-banc-stabil-1122 @ed7cf3c98a | NON CONFORME — M8 2k7g 06:57Z : preuve sur la build n'a rien mesuré (?dev=dispo n'existe qu'en dev ; 10 contextes arrêtés au choix du profil) ; M8 cherche un chemin dans la build (session de démo, jamais admin) ; pour v8k |
 
 ## Dans la pile v8j (en tests) (5)
 
