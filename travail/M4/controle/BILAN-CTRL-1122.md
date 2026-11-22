@@ -1,4 +1,4 @@
-# Bilan CTRL du 22.11.2026 — brouillon de 18:45Z, complété après le T2 de 21:30Z
+# Bilan CTRL du 22.11.2026 — final, après T5c (23:51Z)
 
 Je suis CTRL, le contrôleur. Je ne pose rien : M6 pose seule. Chaque verdict ci-dessous a sa trace dans travail/M4/controle/SUIVI.md, avec l'heure tirée de date -u.
 
@@ -18,7 +18,8 @@ Dans l'ordre. Pour chaque pose : mon e1, mes bancs, ma référence de build, pui
 | T2a 20:30Z | b325e7ead2 | n°1028 (migration 20261122190000, Sakra ist ; clé pas encore allumée), n°1029, n°1001 ; sans n°452 (la tête bc08408faf a été rejetée : migration 060000 antérieure à 080000–190000) | 140/140 (20:31Z) |
 | T2b (posée 20:51Z) | 9a4f63310a | n°452 redaté 20261122200000 (inverse vérifié : C = A à l'octet), n°1038, statistik perioden_berlin, gf steuerung_unten (AUS), n°213 banc | 140/140 (21:00Z) |
 | T3b (posée 21:28Z) | 8f8b6fd7d6 | w7 Urlaub mémoire op, w8 + w9 lohn:gruppe_maid (portes, AUS), n°607 gate-sweep (outil) ; remplace T3 252ba91cef, contrôlée CONFORME mais jamais posée | 140/140 (21:36Z) |
-| T4 (22:45Z prévue) | — | w10, w12, bancs f2-datev et g3-10, plus w11c, w12b, w10c, w13b s'ils sont relus et verts | à compléter |
+| T4q (posée 22:56Z) | 0e477da046 | w10, w11 + gardes, w12 (lohn:gruppe_maid, AUS) ; w10f (n°1049, t41 ④) + w10g (n°1052, banc toggleab) ; bancs f2-datev et g3-10. Lots refaits « -propre » après le BLOCAGE trailers n°1048 ; T4 6e78 et T4p d7ac jamais posées | 140/140 (23:03Z) |
+| T5c (posée 23:45Z) | 2ac223e38f | w10e2 (n°1047, t40 vert), w11b/c/d3, w12b/e, w10b/c/d, w13b/c/d (tous lohn:gruppe_maid, AUS) ; carte echtzeit régénérée (choix (a) écrit de M3 : « antraege » ne dépend plus de 12 clés lohn:*) ; ligne ANKER | 140/140 (23:51Z) |
 
 ## 2. Ce qui est allumé aujourd'hui
 
@@ -72,8 +73,10 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 7. **Deux bancs rouges en prod** (lot-c-app-1111) : f2-datev (depuis n°1029, T2a ; bouchon lohnKartePrueflinge manquant) et g3-10 (bouchon kontingentWocheSperre). Ce sont des bancs en retard ; l'écran n'est pas touché. Les correctifs sont des tests seuls (M3 CONFORME pour f2-datev, CTRL CONFORME pour g3-10) et vont en T4.
 7b. **n°1047, une edge menacée :** t40-regel-graph-rein est rouge en prod depuis T2a. lohn/logic.js importe backendFlag.js via lohnGruppeMaId.js, ce qui est interdit. Le prochain déploiement de l'edge ks-schaetz-waechter tirerait un module navigateur. Rien n'est cassé aujourd'hui : les poses ne redéploient pas l'edge. **Pas de déploiement de cette edge avant le correctif** (fenêtre M3, revue M8, T4 ou T5).
 7c. **n°1052 : la garde paie n°451 (lohn:toggleab_garde_1119, allumée à 19:44Z) n'est plus vérifiée par son banc depuis T2a.** Le banc est 6/13 rouge parce que son contexte n'a pas lohnKarteZeile. Le code servi l'importe et l'appelle (App.jsx:544 et 16469). Correctif M3 en cours.
-7d. **Liste des bancs rouges en prod** (n°1051, au moins 9) : f2-datev, g3-10, t40 (n°1047), t41 ④ (n°1049), agenten-konf2-s37 ⑦, n303 ⑰, S018-3, perf-0311/woche-entwurf-frappe, sim5-plan-champs-perdus, toggleab-garde (n°1052). Les grilles par diff (CTRL et M8) ne les ont pas vus. La liste exhaustive vient de mon vitest complet sur 8f8b.
-8. **lohn:gruppe_maid_1122 (homonymes en paie) reste AUS.** Les portes w8 et w9 sont en prod et les suivantes partent en T4. Il reste des lectures par nom (relevé w13). Les réserves d'allumage sont dans les rendus de M3.
+7d. **Liste des bancs rouges en prod** (n°1051). Fermés ce soir : f2-datev, g3-10, t41 ④, toggleab (T4q) ; t40 n°1047 et les 3 zf (T5c). **Encore rouges en prod** (rejoués seuls, datés) : bugs947/l01/S018-3, k3-w1h/woche-anlegen-schreibt-eine et k4/k4-einladung-doppelname, rouges depuis T1 ou avant (verts sur v8j), pris par M8 ; agenten-konf2-s37 ⑦, n303 ⑰, perf-0311/woche-entwurf-frappe, sim5-plan-champs-perdus (relevés par M3). Liste non exhaustive : le jeu large n'a couvert que 800 fichiers sur 2511. Liste d'origine : f2-datev, g3-10, t40 (n°1047), t41 ④ (n°1049), agenten-konf2-s37 ⑦, n303 ⑰, S018-3, perf-0311/woche-entwurf-frappe, sim5-plan-champs-perdus, toggleab-garde (n°1052). Les grilles par diff (CTRL et M8) ne les ont pas vus. La liste exhaustive vient de mon vitest complet sur 8f8b.
+8. **lohn:gruppe_maid_1122 (homonymes en paie) reste AUS.** Les portes w8 à w13d sont en prod (T3b, T4q, T5c). Les réserves d'allumage restent ouvertes (voir les rendus M3/M8 : Sonderfall App.jsx, retenues « nom #id », libellés).
+9. **n°1048, des lignes Co-Authored-By / Claude-Session avec un nom de modèle dans les commits M3** (w10, w11 et leurs suites). BLOCAGE CTRL à 21:57Z, avant toute prod. Rien de cela n'est arrivé en prod : toutes les poses comptent 0 trailer. Remède : branches -propre à arbre identique, sans amend ni force-push.
+10. **L'edge ks-schaetz-waechter** ne doit pas être déployée sans un e1 CTRL de l'edge elle-même, même si n°1047 est corrigé en prod. Il reste des lectures par nom (relevé w13). Les réserves d'allumage sont dans les rendus de M3.
 
 ## 5. Écarts CTRL du jour (reconnus, consignés)
 
@@ -89,12 +92,21 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 10. **Grille de bancs trop étroite pour T2a, T2b, T3 et T3b** : fichiers du diff + jeu de base seulement. Je n'ai donc pas vu f2-datev rouge en prod (la grille p2 de M8 avait le même trou). Corrigé : vitest complet sur la prod 8f8b6fd7d6, et exigé pour T4.
 11. 334 messages du bus sans accusé (traités en direct, pas acquittés). Je les acquitte un par un, après lecture.
 12. Mon premier lancement de bancs T2b visait 6 chemins de base faux. Je l'ai vu et rejoué aux bons chemins avant le verdict.
+13. Deux fois, j'ai appelé bus.mjs avec SUIVI non commité. Le message et les accusés ont échoué, puis ont été renvoyés. Règle : commiter SUIVI avant bus.mjs.
+14. **Condition « vitest complet » non tenue pour T4q et T5c.** Le complet fait 9270 fichiers et ne pouvait pas finir. Je l'ai remplacé ouvertement (SUIVI) par un jeu ciblé d'environ 930 fichiers, plus le jeu p2 de M8. C'est un compromis, pas une preuve complète.
+15. **J'ai levé trop vite mon À REPRENDRE sur T5b** (23:16Z), sur le seul « générateur à 0 diff », sans lire ce que la régénération changeait : 12 clés lohn:* retirées de « antraege ». M8 l'a vu. Corrigé avant tout staging, avec une décision écrite de M3.
 
 ## 6. Écarts des autres, constatés
 
 - **M6 :** T2b posée à 20:51Z, alors que le GO visait 21:15Z, sans annonce au bus. T3 remplacée au staging au moment même du message. M6 l'a reconnu. Depuis 21:17Z, il annonce avant de poser (T3b : zuge à 21:25:15Z, pose à 21:28Z).
 - **M8 :** ETAT de 18:52Z en retard jusqu'à 21:30Z. Grille p2 sans lot-c-app-1111 ni baenke. Les deux sont corrigés.
 
-## 7. Ce qui reste
+- **M8 :** n'a pas vérifié les trailers des lots des autres dans ses piles (n°1048), corrigé. w12cd-un refusé à juste titre (registre LIENS régénéré en entier).
+- **M3 :** ses fenêtres ont committé avec des trailers et un nom de modèle (n°1048). Reconnu ; ordre donné à toutes les fenêtres.
 
-À compléter après T4 : le contenu posé, le cmp prod, la carte, et le résultat du vitest complet sur la prod.
+## 7. État final et ce qui reste
+
+- **PROD = T5c 2ac223e38f** (version 971a882e), carte 1119 (md5 7d59b4e0ea6d), cmp prod 140/140 sur les 2 domaines, statut-perime 0. Rollback = redeploy 0e477da046.
+- **Hors prod, au bilan :** w12cd (zurueckziehen par fiche, refait), w13e (durcissement des bancs zf), les 3 rouges T1 (chez M8), n°1040 et n°1035 (décision du propriétaire), lohn:teamleiter_lesen, zeit:zf_mineurs, netz:app_config_wache, les clés éteintes de la section 3.
+- **Un « T6 » n'est pas décidé** (il faut un 2/3 écrit).
+- **À faire :** le contrôle au_fehlt à +24 h, le 23.11 à 10:55Z ; le jeu large complet sur la prod ; les 334 accusés en retard, un par un.
