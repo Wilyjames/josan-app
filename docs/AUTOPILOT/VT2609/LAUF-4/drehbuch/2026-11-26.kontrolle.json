@@ -18783,7 +18783,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/dossierRepository.js:182"
+      "clefQuelle": "src/modules/ln/dossierRepository.js:191"
      },
      {
       "was": "état final",
@@ -18820,7 +18820,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ln",
-      "clefQuelle": "src/modules/ln/dossierRepository.js:182"
+      "clefQuelle": "src/modules/ln/dossierRepository.js:191"
      },
      "endzustand": "state:ln porte la phase entwurf sur les deux clés (B02 puis B03) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (relecture dans la file, l.121), rien n'est perdu"
     }
@@ -50980,7 +50980,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/dossierRepository.js:229"
+      "clefQuelle": "src/modules/ln/dossierRepository.js:238"
      },
      {
       "was": "état final",
@@ -51017,7 +51017,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ln",
-      "clefQuelle": "src/modules/ln/dossierRepository.js:229"
+      "clefQuelle": "src/modules/ln/dossierRepository.js:238"
      },
      "endzustand": "05.11.2026 : le second onglet retire la phase de B03 (posée par le second onglet de phaseSetzen) pendant que le premier retire celle de B02 : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (relecture dans la file), les deux phases sont retirées, rien n'est perdu ; le même dossier retiré deux fois serait refusé avant toute collision (keine Phase), il n'y aurait rien à éprouver"
     }

@@ -11428,7 +11428,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
-    "quelle": "src/modules/ln/dossierRepository.js:122"
+    "quelle": "src/modules/ln/dossierRepository.js:131"
    },
    "lesen": [
     {
@@ -11450,7 +11450,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
-     "quelle": "src/modules/ln/dossierRepository.js:122"
+     "quelle": "src/modules/ln/dossierRepository.js:131"
     }
    ],
    "deckt": [
@@ -19022,7 +19022,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
-    "quelle": "src/modules/ln/dossierRepository.js:122"
+    "quelle": "src/modules/ln/dossierRepository.js:131"
    },
    "lesen": [
     {
@@ -19044,7 +19044,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
-     "quelle": "src/modules/ln/dossierRepository.js:122"
+     "quelle": "src/modules/ln/dossierRepository.js:131"
     }
    ],
    "deckt": [
