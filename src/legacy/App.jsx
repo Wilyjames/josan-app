@@ -140,7 +140,7 @@ import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisS
 //  la ligne de Verlauf ; `entzugGrund` donne au retiré son motif.
 // ============================================================
 import { effektivePerson, empfaengerWechsel, empfaengerSpur, entzugGrund, bestaetigteDerSchicht, zwillingNeuBestaetigen }
-  from "../modules/einsatzsteuerung/personen.js";
+  from "../modules/einsatzsteuerung/personen.js"; import { entferntMitMaId } from "../modules/einsatzsteuerung/entferntMaId.js";   /* 22.11 · plan:schicht_entfernt_maid_1122 */
 //  W3 (clause 241 ③) : le champ des noms PROPOSE au lieu de refuser. Il tient
 //  la frappe lui-même (la loi d'écho de StabilesFeld), ne pose que des valeurs
 //  RÉSOLUES, et rend le refus SOUS le champ au lieu de le crier par un toast.
@@ -9555,10 +9555,10 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           lnOffen:!!(b&&b.days&&b.days[d]&&clean(b.days[d].ln))}});
       logEreignis({domaene:"planung",aktion:"aus_schicht_entfernt",
         ref:{weekTag:week.tag,block:bi,tag:d,baustelle},nachher:clean(altName),
-        details:{wirkung:{bestaetigungenZurueck:1,betroffene:[clean(altName)],
+        details:entferntMitMaId({wirkung:{bestaetigungenZurueck:1,betroffene:[clean(altName)],
           fahrgemeinschaft:fgSt==="fahrer"||fgSt==="mitfahrer",
           material:(b&&b.mat?b.mat:[]).filter(m=>(+(m.tag??0))===d).length,
-          notifikationen:1},folgen:imp.folgen}})
+          notifikationen:1},folgen:imp.folgen},{maId:altId,name:altName,stammdaten:data.stammdaten})})   /* 22.11 (AUS) : + details.maId */
         .catch(err=>console.warn("[plan] Verlauf",err));
       if(imp.folgen.length>1)
         toast(`${imp.titel} — ${imp.folgen.map(f=>tt(f.text)).join(" · ")}`,"warn");
@@ -9747,7 +9747,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // prévient de nouveau, au lieu de se taire.
       zuweisNotifFreigeben(bi,pi,d,e.entfernt);
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:e.entfernt,nachher:null,
-        details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null}}).catch(()=>{});}
+        details:entferntMitMaId({woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null},{maId:e.entferntId,name:e.entfernt,stammdaten:data.stammdaten})}).catch(()=>{});}   /* 22.11 (AUS) : + details.maId */
     // Le destinataire NEUF. La clef de déduplication porte l'identifiant
     // EFFECTIF (`abMaId || maId`), pas celui de la colonne écrite.
     wechsel.neu.forEach(p=>{
@@ -9837,7 +9837,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       zuweisNotifFreigeben(bi,pi,d,altName);
       const bk=week.blocks[bi];const baustelle=(bk&&(bk.titles[d]||bk.titles.find(Boolean)))||"—";
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:altName,nachher:null,
-        details:{woche:week.tag,block:bi,tag:d,baustelle,funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null,quelle:"zelle_geleert"}}).catch(()=>{});
+        details:entferntMitMaId({woche:week.tag,block:bi,tag:d,baustelle,funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null,quelle:"zelle_geleert"},{maId:eff.maId,name:altName,stammdaten:data.stammdaten})}).catch(()=>{});   /* 22.11 (AUS) : + details.maId */
     }
     uebMerken(bi,d,"person:"+pi);
     mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],leereZelle());
