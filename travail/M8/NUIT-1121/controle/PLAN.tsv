@@ -345,3 +345,4 @@ H3 fahrgemeinschaft : garde « pas d'écriture sans lecture » + ligne Verlauf d
 HOTFIX B Plan senden / übertragen (M3.smart, OUI M3 en attente sur la nouvelle tête ; après A)	m3/hf-plan-senden-uebertragen-1122
 # LOT 606 Unterkunft-Problem sans maison (M3.smart, clé AUS) : branche pas encore poussée, à inscrire à son RENDU
 Banc seul pause paie (n°723, demande M3 j3ot) : la paie retient la règle 60, preuve par calcul	m8/nuit-banc-pause-paie-1122
+678 ⑥ Freigabe fail-closed sur 401 (PAIE, clé AUS lohn:freigabe_sperre_401_1122 ; OUI M3 demandé)	m8/nuit-freigabe-401-failclosed-1122
