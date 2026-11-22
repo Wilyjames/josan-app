@@ -383,3 +383,5 @@ n°1019b Anträge sans maId, repli nom unique (M3.smart, en code)	m3/hf-antrag-o
 14:34Z	1019b	m3/hf-antrag-ohne-maid-lesen-1122	cb8174d641	CODE CONFORME F3 (unicité JSON+table, fail-closed) ; bancs 10/10 (88) sur pile
 14:34Z	pile-1700	m8/pile-1700-1122	ff947b156d	poussée : 1500 bc4cd2320d + paie + LNW + 1019b cb8174d641 ; attend confirmation M3 code paie/LNW pour figer
 14:41Z	pile-1700	m8/pile-1700-1122	ff947b156d	FIGÉE CONFORME 2/3 (M3 eut3/7ccw/up8g + F3 3pyl) ; attend M6 (après pose de 15:00Z)
+Train 17:00Z : pile CONFORME 2/3 figée (M8 437e), paie n°1012 + LNW + 1019b, après le +5 de 15:00Z	m8/pile-1700-1122
+n°1020 Kosten je Abteilung dans Überwachung (ordre propriétaire 14:47Z, en code, train 17:00Z)	m8/nuit-kosten-abteilung-1122
