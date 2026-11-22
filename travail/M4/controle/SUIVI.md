@@ -5331,3 +5331,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Build : index-B60bQobn.js, octet pour octet identique à t5b (le delta est une doc). Bancs : jeu ciblé sur 75db (931/933, 8281 verts, t40 VERT) + rejeu sur 2ac2 de leser-anker-poser, w2-datenschicht et t40 : 11/11 verts.
 - **GO staging.** Pour la prod : cmp staging CTRL, cmp-paie AUS IDENTIQUE, heure de pose au bus avant.
 - 23:39:40Z — **cmp staging T5c @2ac223e38f : 140/140** (relevé 23:39:20Z ; staging posé 23:36:31Z). cmp-paie staging IDENTIQUE (M6). OUI paie M3 (tkrf). **GO CTRL prod T5c**, pose annoncée au bus (wflg) pour 23:45Z, avant la pose. Rollback = redeploy 0e477da046. La règle sur l'edge ks-schaetz-waechter peut être levée après le cmp prod de T5c (n°1047 corrigé, t40 vert), mais il faut un e1 CTRL de l'edge elle-même avant tout déploiement.
+- 23:42:30Z — Relève : statut-perime(0e47) = 0. Lus et acquittés (12) : l20h, b1eo, 2ppi, 3ap5 (T5c tête M8, p2 VERT), rrhf, o4pm, fhpb, wflg (annonce prod 23:45Z faite avant), acgg (OUI prod paie M3 T5c), s8vg, a8z6, r1y0.
+  - n°1051 zf : la cause est n°1029 (lohnGruppeMaId → backendFlag réinscrit le lecteur et écrase celui du banc). Les 3 bancs zf sont VERTS sur T5c 2ac2, puisque w10e2 supprime la cause. Le durcissement w13e @c83a55dd95 n'est pas nécessaire pour T5.
+  - Les 3 rouges T1 (S018-3, k3-w1h, k4) sont pris par M8 (p1/p4/p6).
+  - w12cd-un NON (M8 : LIENS régénéré en entier, 1306 liens hors lot) ; w12cd2 en cours.
+  - « T6 » n'est pas décidé : il faut un 2/3 écrit, sinon le bilan.
