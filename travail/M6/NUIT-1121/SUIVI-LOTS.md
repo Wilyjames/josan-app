@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 22:20 (Berlin). 1044 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 22:22 (Berlin). 1046 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -9,7 +9,7 @@ Mis à jour : 22/11 22:20 (Berlin). 1044 lots. Page : https://claude.ai/artifact
 | Absorbé, provisoire (preuve J1) | 316 |
 | Couvert par une autre version | 36 |
 | Prochaine pose (v8j) | 1 |
-| Prochain train (v8k) | 5 |
+| Prochain train (v8k) | 7 |
 | Lot neuf à faire | 18 |
 | À réécrire si défaut (E2 en attente) | 3 |
 | Retiré ou suspendu : réintégré | 6 |
@@ -892,7 +892,7 @@ Mis à jour : 22/11 22:20 (Berlin). 1044 lots. Page : https://claude.ai/artifact
 |---|---|---|---|
 | 921 | [hors prod sans décision · PAIE/TEMPS, livré le 19.11] m6/hf-oublis-41-42-2-1119 : 35 lignes absentes de la prod sur 35 | m6/hf-oublis-41-42-2-1119 @02e3d0ecbd | DÉCISION (M3.w2 y870, M6) : ABSORBÉ — preuve sur 444f — avant : DÉCISION M6 22.11 : POSÉ AVEC v8j — c'est la base de n°450 (oublis-41-42), recalée par M8 en m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56, dans la pile v8j 1b24a72e31 ; pas un oubli |
 
-## Prochain train (v8k) (5)
+## Prochain train (v8k) (7)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -901,6 +901,8 @@ Mis à jour : 22/11 22:20 (Berlin). 1044 lots. Page : https://claude.ai/artifact
 | 972 | [DÉFAUT VIVANT EN PROD] ancien n°32 (G20) : l'Ergänzung d'un MA ne s'inscrit pas (côté MA) ; le banc de la prod le marque lui-même it.fails « OUVERT » (E2 M8 : 74/78) | fix/luecken-dokumente @92ba0aa9e5 | RENDU M8 va3l 10:09Z m8/nuit-g20-banc-reel-1122 @95ffcf4149 : banc seul (aucun fichier d'app) ; G20 n'est pas un défaut vivant (clé an en prod) ; 10/10 ; attend revue CTRL — avant : (lot bus n972) M8 6eh2 + M3 ruri 08:48Z : PAS de la paie (audit/qualité seulement), PAS un défaut vivant — le banc it.fails rejoue un geste périmé (écrire sur la fiche d'autrui, interdit depuis le choix A du 12.11) ; le vrai chemin (fiche neuve rangée en Ergänzung sous nk:zweite_meldung, an en prod) est couvert 27/27. Correctif = BANC SEUL, hors paie (m8/nuit-g20-banc-reel-1122) → CTRL : DÉCISION CTRL 325p (3 sur 3) pas de défaut vivant, lot banc seul, rejoué 19/19 sur 1b24 ; pas de pose d'app ; preuve M8 g2ka 09:02Z pour CTRL : nk:zweite_meldung = an en prod, g20-zweite-meldung-server 27 verts + 1 expected fail sur 1b24 |
 | 995 | [LOT NEUF paie, OUI CODER M3 a0kn 08:45Z] n°723 coord/zf-mineurs ZF-m3 LNW : lnwZeile écrit la pause de la RÈGLE même quand l'Ist « ok » porte une pause DÉCLARÉE | m8/nuit-lnw-pause-deklariert-1122 (en code chez M8) | banc par CALCUL M8 mj3p 09:48Z @ee2e791ec8 4/4 : la paie retient 60, le champ pause de l'Ist n'est pas lu (confirme) ; servira de banc rouge au lot n°1012 — avant : DÉCISION M3 hycy 09:42Z : n°723 se POSE ÉTEINT (zeit:lnw_pause_deklariert_1122 AUS, OUI sur d87e642730 tient) ; la paie retient la règle 60 (M8 dlmg, lecture du code) ; banc par CALCUL lancé par M8 (m8/nuit-banc-pause-paie-1122) ; allumage seulement avec la clé paie n°1012, les deux ensemble — avant : (lot bus n995, n723) RENDU M8 ac61 09:26Z : m8/nuit-lnw-pause-deklariert-1122 @d87e642730 (base 1b24, 1 commit M8, 0 trailer) ; clé CLIENT zeit:lnw_pause_deklariert_1122 ; banc 12/25 → 25/25 ; AUS octet pour octet (10 cas) ; sous AN pause = max(déclarée, plancher légal), pauseQuelle + signal « Pause prüfen » non bloquant ; cmp LNW : 11 lignes changent sur 42, 0 hors du cas ; cmp-paie IDENTIQUE nov. et oct. (aucun module lohn n'importe lnw.js). DOUTES pour M3 : heures du LNW (SVS, ÜZ, Zuschläge) suivent la pause déclarée ; une Vorbereitung déposée passe « veraltet ». R9 staging (6 étapes, annexe ac61) à faire par M6. OUI M3 sur la tête (9kfy 09:32Z : différence limitée au LNW, paie identique) ; ALLUMAGE SUSPENDU à la réponse M8 : quelle pause la PAIE retient-elle pour la même ligne (déclarée ou règle) ? ; ATTEND revue CTRL |
 | 1044 | [TRAIN T3, prod 22:00Z] pile m8/pile-2200-t3-1122 (tête M8 21:40Z, staging 21:45Z) : candidats 607 gate-sweep @96c2f4b9e0, M3.w7 urlaub:op_gedaechtnis_1122 @77a3edd5db (CONFORME M8 dp3m, OUI M3), M3.w8 lohn:gruppe_maid_1122 portes @90a80e3678 (revue M8 ~21:12Z) | m8/pile-2200-t3-1122 @252ba91cef (définitive, avant :252ba91cef) | M6 21:20Z : STAGING T3b VERT : deploy:staging 21:13:16→21:17:53Z code 0 ; cmp-paie staging 9a4f→8f8b IDENTIQUE (1er essai CMP-E2 = disque plein 1,3 Go → arbres T2a/T2b retirés, 6,5 Go, rejoué) ; attend e1 + cmp CTRL sur 8f8b — avant : M6 21:17Z : GO CTRL T3 22:00Z (3d47dc9532) ; T3b seulement avec e1 + cmp CTRL sur 8f8b ; sinon retour 252b au staging et T3 à 22:00Z, w9 → T4 (limite 21:50Z) — avant : M6 21:14Z : e1 CTRL CONFORME sur T3 @252ba91cef (28t6, cmp staging 140/140, rollback = redeploy 9a4f) ; OUI paie M3 sur T3b @8f8b6fd7d6 (tez2) ; je pose T3b si e1 + cmp CTRL sur 8f8b sont verts, sinon T3 (le staging se rejoue d'abord) — avant : M6 21:12:57Z : T3b m8/pile-2200-t3b-1122 @8f8b6fd7d6 REMPLACE T3 (M8 w28d : w9 CONFORME M8.p1 b2zl, p2 nxir 3905/3905, aucune migration ; OUI paie M3) ; STAGING T3b lancé — avant : M6 21:08Z : T3b = m8/pile-2200-t3b-1122 @8f8b6fd7d6 (T3 + w9) en revue M8.p1 + bancs p2 avant 21:30Z ; remplace T3 si T3 pas posée, sinon par-dessus ; w9 bancs modifiés = gardes de texte (M3 47u3) — avant : M6 21:02Z : STAGING T3 VERT : deploy:staging 20:59:50→21:00:25Z code 0, cmp-paie staging 9a4f→252b IDENTIQUE ; revue paie M3 OUI (1xis) ; attend e1 + cmp CTRL — avant : M6 21:00Z : tête T3 m8/pile-2200-t3-1122 @252ba91cef, GO staging M8 (3tvr : p2 5922/5922, build OK, AUCUNE migration neuve ; w7 CONFORME M8, w8 CONFORME M8.p1 mm6a, 607 CONFORME M3) ; STAGING T3 lancé 21:00Z — avant : M6 20:48Z : en assemblage chez M8 ; attend tête définitive 21:40Z |
+| 1045 | [TRAIN T4, prod 22:45Z] pile m8/pile-2230-t4-1122 (base T3b) : w10 @1aefe3f9a8, w11 @f3041d0938, w12 @83797095b5 (OUI paie M3, revues M8 attendues) + lots M9 selon revues ; lohn:gruppe_maid_1122 reste AUS | m8/pile-2230-t4-1122 @b287ec7bce (en cours) | M6 21:22Z : vote M6 OUI à T4 (avec M3 : 2 voix sur 3) ; conditions M3 y9t6 : revue M8 de chaque lot, e1 CTRL, cmp-paie staging T3b→T4 IDENTIQUE, carte 1119 inchangée |
+| 1046 | [BANC ROUGE EN PROD, trouvé par M3 21:18Z] src/__tests__/lot-c-app-1111/f2-datev-grundlage-ohne-personalnummer.test.js 3/3 rouges sur 9a4f (ReferenceError lohnKartePrueflinge : le contexte du banc n'a pas le bouchon ajouté par n°1029) ; pas de panne à l'écran (import App.jsx:544) | — | M6 21:22Z : à M8 (auteur de la pile 1029) : bouchon au contexte du banc, aucune borne → T4 ; et vérifier pourquoi p2 ne contenait pas ce fichier |
 
 ## Lot neuf à faire (18)
 
