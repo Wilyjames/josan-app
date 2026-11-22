@@ -89,10 +89,12 @@ describe("(c) fichiers de paie — chacun les siens", () => {
     }
   });
 
-  it("constat (droit de prod) : seul l'Einsatzleiter, hors Admin/GF/Lohn, lit l'index state:lohn (noms et mois, sans PDF)", async () => {
+  it("constat (droit de prod) : hors Admin/GF/Lohn, plus personne ne lit l'index state:lohn (noms et mois, sans PDF)", async () => {
     const leser = [];
     for (const r of OHNE) if ((await lesen(db, r, "select 1 from public.app_state where key = 'state:lohn'")).length) leser.push(r);
-    expect(leser).toEqual(["einsatzleiter"]);
+    // n°1001 (22.11) : baseline = export prod du 22.11 (+71/−4 vs 03.11) : [einsatzleiter, lohn.select] fait partie des 4
+    // retraits (G40 posée en prod) — au 03.11 l'Einsatzleiter lisait cet index ; au 22.11 personne hors Admin/GF/Lohn.
+    expect(leser).toEqual([]);
   });
 
   it("anon : ni app_state, ni bucket, ni meine_lohnabrechnungen, ni kv_dateien_lesbar", async () => {

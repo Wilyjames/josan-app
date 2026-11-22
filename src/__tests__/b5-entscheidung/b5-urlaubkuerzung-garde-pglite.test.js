@@ -43,7 +43,10 @@ describe("B5 · migration 433060 : le droit, la clé, la garde", () => {
   it("le droit neuf va au rôle lohn + administrator SEULEMENT (décision M4 n3qj) ; la Geschäftsführung ne l'a pas d'office ; schreiben.lohn ne bouge pas", async () => {
     expect(await schreibLohn(neu)).toEqual(await schreibLohn(alt));
     expect(await recht(neu)).toEqual(["administrator", "lohn"]);
-    expect(await recht(alt)).toEqual([]);
+    // n°1001 (22.11) : la baseline est l'export prod du 22.11 (+71/−4 vs 03.11) ; 433060 y est posée, ses deux lignes
+    // [administrator|lohn, lohn.urlaubkuerzung_entscheiden] font partie des +71 — le monde « sans la migration » les porte
+    // donc par la baseline (03.11 : personne) ; la garde, elle, lui manque toujours.
+    expect(await recht(alt)).toEqual(["administrator", "lohn"]);
     await leeren(neu); await oeffnen(neu);
     expect((await schreiben(neu, "chefin", eintrag("2026-10"))).hint).toBe("urlaubkuerzung_recht");
   });
