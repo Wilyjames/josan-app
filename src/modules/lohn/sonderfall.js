@@ -28,7 +28,7 @@ import { clean } from "../../lib/format.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { MINDEST_PFLICHT_AB } from "../../lib/lohn.js";
-import { setLohnSonderfaelle, lohnSonderfallKey } from "./logic.js"; import { lohnSonderfallNameSchreiben } from "./lohnGruppeMaId.js"; export { SONDERFALL_STAMM_FEHLT, SONDERFALL_FICHE_FEHLT } from "./lohnGruppeMaId.js";   // M3.w13b/w13c · lohn:gruppe_maid_1122
+import { setLohnSonderfaelle, lohnSonderfallKey } from "./logic.js"; import { lohnSonderfallNameSchreiben } from "./lohnGruppeMaId.js";   // M3.w13b/w13c · lohn:gruppe_maid_1122
 import { tt } from "../../i18n.js";
 
 export const LOHN_SONDERFALL_KEY = "state:lohnsonderfall";

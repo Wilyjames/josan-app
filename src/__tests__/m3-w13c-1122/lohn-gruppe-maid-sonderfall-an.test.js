@@ -24,7 +24,7 @@ import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { normSd } from "../../lib/lohn.js";
 import { lohnSonderfallKey, setLohnSonderfaelle } from "../../modules/lohn/logic.js";
 const SF = await import("../../modules/lohn/sonderfall.js");
-const { sonderfallRepository } = SF;
+const { sonderfallRepository } = SF; const GM = await import("../../modules/lohn/lohnGruppeMaId.js");
 const Z = await import("../../modules/lohn/lohnGruppeSonderfall.js").catch(() => ({}));
 
 const KEY = "lohn:gruppe_maid_1122";
@@ -83,13 +83,13 @@ describe("écriture (sonderfall.js)", () => {
   });
   it("D2 — AN, Stammdaten illisibles : refus, rien d'écrit", async () => {
     an(true); stamm.lesen = async () => { throw new Error("offline"); };
-    await expect(sonderfallRepository.setzen({ name: SOLO.name, maId: SOLO.id, datum: TAG, ...G })).rejects.toThrow(SF.SONDERFALL_STAMM_FEHLT);
+    await expect(sonderfallRepository.setzen({ name: SOLO.name, maId: SOLO.id, datum: TAG, ...G })).rejects.toThrow(GM.SONDERFALL_STAMM_FEHLT);
     expect(await sonderfallRepository.alle()).toEqual({});
   });
   it("D3 — AN, nom partagé sans maId : refus, jamais la première fiche", async () => {
     an(true);
-    await expect(sonderfallRepository.setzen({ name: H1.name, datum: TAG, ...G })).rejects.toThrow(SF.SONDERFALL_FICHE_FEHLT);
-    await expect(sonderfallRepository.setzen({ name: H1.name, maId: "erf-fremd", datum: TAG, ...G })).rejects.toThrow(SF.SONDERFALL_FICHE_FEHLT);
+    await expect(sonderfallRepository.setzen({ name: H1.name, datum: TAG, ...G })).rejects.toThrow(GM.SONDERFALL_FICHE_FEHLT);
+    await expect(sonderfallRepository.setzen({ name: H1.name, maId: "erf-fremd", datum: TAG, ...G })).rejects.toThrow(GM.SONDERFALL_FICHE_FEHLT);
     expect(await sonderfallRepository.alle()).toEqual({});
   });
   it("D1 — AN : l'ancienne entrée « nom|jour » se lève (alt), la clé de fiche reste", async () => {
