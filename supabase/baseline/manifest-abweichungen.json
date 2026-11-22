@@ -1935,6 +1935,11 @@
       "koerper:fuelreq_chats_garde_an()",
       "trigger:app_state.trg_18_fuelreq_chats_garde",
       "trigger:dokumente_wache_probe.probe_trg_18_fuelreq_chats_garde"
+    ],
+    "20261122110000": [
+      "funktion:verlauf_kv_fix_verdeckt_1122(p_key text)",
+      "koerper:verlauf_kv_fix_verdeckt_1122(p_key text)",
+      "koerper:app_state_lesbar(p_key text)"
     ]
   },
   "jamais": {

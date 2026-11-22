@@ -1723,6 +1723,16 @@
    "fiche": "docs/schalter/planung-vertrag-kontingent-durchgehend-1120.md",
    "migration": "20261120094200_hf_vertrag_kontingent_durchgehend.sql",
    "bemerkung": "20.11 (M6, hotfix Planung nach Vertrag) : les 4 RPC (réglages, Freigabe, retrait, lecture) restent muettes tant que la clé n'est pas « an ». AUS (absente) = l'écran et la pastille d'hier. Sous AN, vertrag_kontingent_regelung_setzen écrit read_from planung:vertrag_kontingent_sperre_1119 et planung:vertrag_kontingent_toleranz_1120 depuis l'écran (admin + GF ; HF3 20.11, migration 20261120130000, ordre du propriétaire : + Einsatzleitung par le droit existant sonder.vertrag_kontingent_freigabe, qui ouvre aussi le seul champ mitarbeiter[].planKontingentH), avec trace au Verlauf (réserve de gouvernance CTRL v8dz)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf:lohn_verdeckt_kv_1122",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/verlauf-lohn-verdeckt-kv-1122.md",
+   "migration": "20261122110000_g10_eventlog_kv_maske.sql",
+   "bemerkung": "22.11 (M8, défaut n°794 du relevé E2, paie : OUI M3 requis avant push) : retrait d'accès sous AUS. app_state_lesbar greffée : sous « an », une tranche du journal KV (state:eventlog, state:eventlog_tag_*, state:eventlog_archiv_tag_*) qui porte une ligne de Fixgehalt (buero_kondition, buero_kondition_entfernt) ou sa Richtigstellung n'est plus lisible par une session sans lohn.betraege_lesen (en prod : teamleiter et qm). Ferme le chemin KV que 431350 (verlauf:lohn_verdeckt) laisse ouvert. Absente (null) = lecture d'aujourd'hui, octet pour octet. Inverse : supabase/rollback/20261122110000_g10_eventlog_kv_maske_inverse.sql."
   }
  ]
 }
