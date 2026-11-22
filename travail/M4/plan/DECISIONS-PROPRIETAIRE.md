@@ -1644,3 +1644,6 @@ Application M6 (sans question, selon la recommandation) : non, ce n'est pas norm
 
 ## 2026-11-22T15:06Z — ordre (direct au M6)
 « Allume urgemment la clé Geschäftsführung… et regarde également les clés qui sont déjà en prod et non allumées. Qui t'a demandé de t'arrêter ? Je ne t'ai jamais demandé de t'arrêter. » → l'arrêt de 12:35Z–14:43Z venait d'un refus de republication de la page, mal lu par M6 comme un ordre d'arrêt.
+
+## 2026-11-22T15:48Z — ordre (direct au M6)
+« À faire, avec une date 206… ça doit être touché et programmé en parallèle… même les fermés doivent être touchés… ça doit être parallélisé au maximum. » (texte reçu tel quel ; M6 le lit : traiter tous les lots ouverts ET vérifier les fermés, en parallèle maximal.)
