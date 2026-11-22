@@ -4818,3 +4818,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Voisins : 22 fichiers, 239/240 tests. **ROUGE lauf4/heritage ⑤** : les 2 bancs neufs n81-sakra-* sont lus comme des bancs n<NNN> du relevé (81 ≤ max_n) sans ligne d'héritage. Le même banc est VERT 12/12 sur la prod 1b24 : le rouge vient du lot.
   - Reprise : renommer le dossier et les fichiers (sans préfixe n<NNN>) OU ajouter la ligne d'héritage ; puis rejouer heritage.
   - Restent avant la pose : la suite entière ; M3 OUI sur la forme « greffe » et décisions aktuelleVersion / grundId ; staging r9.
+- 08:07Z · **sakra ×3 : carte cible CTRL écrite, CONFORME.** Fichier travail/M4/controle/carte-cible-sakra3.json : 1053 clés = G3-17b (1050) + ma:sakra_maid_1121, maheute:homonym_maid_1121, ma:homonym_rest_maid_1121 = "an". Les 3 clés sont absentes de la prod aujourd'hui et lues par le code servi 1b24 (sakraMaId.js, homonymSchalter.js, homonymRestMaId.js).
+  - Recomptage M6 08:01Z lu (sakra3-recompte-0801Z.txt) : 0 orpheline Sakra, 0 orpheline courante ou future ; 12 cases sans maId, toutes passées KW41-44 et abgerechnet. cmp-paie 2026-11 IDENTIQUE avant.
+  - statut-perime = 0 (prod 1b24).
+  - GO CTRL sous condition : controle-prod M8 de v8j VERT d'abord ; UN geste (un update read_from) ; aucune pose en cours ; +5 = carte relue identique à la carte cible clé par clé, cmp-paie après identique, erreurs 1 h = 0.
+  - Note : ma:sakra_maid_1121 et maheute:homonym_maid_1121 sont lues depuis v8i (3208), pas depuis v8j.
