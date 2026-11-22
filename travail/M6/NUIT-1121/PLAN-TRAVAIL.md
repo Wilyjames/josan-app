@@ -1,6 +1,6 @@
 # PLAN DE TRAVAIL M6 (heures de Berlin)
 STATUT|ÉTAPE|QUI|CONDITION / PREUVE|LIGNES
-BLOQUÉ|Maintenant : bloqué par vous jusqu'à ce que vous validiez cette stratégie (08:37). Aucun geste en prod.|Vous|votre OK|584
+BLOQUÉ|Maintenant : bloqué par vous jusqu'à ce que vous validiez cette stratégie (08:37). Aucun geste en prod.|Vous|votre OK|973
 FAIT|J1 08:35 : une décision pour chacun des 432 lots de l'audit. Paie signée par M3.|M6, M3, CTRL|une décision par ligne|Audit
 PRÊT|J1 dès votre OK : HOTFIX éventuel d'abord. Puis pose de v8j (n°450, 454, 457). CTRL a déjà comparé le staging : identique 140/140. Staging refait si la porte a expiré.|M6, CTRL|retour = 3208db2310|450 454 457
 À FAIRE|J1 +30 min : contrôle à +5 min de v8j. M3 relit la paie, M8 contrôle la prod.|M6, M3, M8|carte 1050|450

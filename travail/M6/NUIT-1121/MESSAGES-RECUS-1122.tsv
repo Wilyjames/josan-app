@@ -55,3 +55,5 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:38	CTRL	la stratégie doit avoir 7 rubriques ; cmp OK ne vaut pas GO	stratégie §1 à §7	—
 08:39	M3	partie paie/temps de la stratégie ; n°81 avant n°452	stratégie §2, §3, §4, §6 ; plan	585 452
 08:40	M8	point M8 : 47 lots paie déjà mesurés sur 66	plan	Audit
+08:06	suite-C	T5 sur 1b24 finie : 0 rouge réel	lignes 450 454 457	450 454 457
+08:39	CTRL	l'ordre de 08:37 doit avoir sa propre ligne	ligne n°973 (catégorie « Pour vous »)	973
