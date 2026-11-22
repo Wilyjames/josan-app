@@ -5272,3 +5272,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - 2 fusions diffèrent de merge-tree : 5be5fff59b (LohnBereich.jsx + fiche, résolution w10/w11) et d3343205fe (fiche). Je lis ces résolutions sur la nouvelle tête ;
   - w11 = 695ebf1a9b (w11 + gardes), et non w11c : il faut le OUI paie M3 et la revue M8 sur ce sha-là.
 - Ma propre grille T2a→T3b comptait les trailers : 0. Ce défaut est nouveau dans T4.
+- 21:58:23Z — Résolution 5be5fff59b (LohnBereich.jsx l.1224-1231) lue : elle garde konstatDerZeile (w10) ET lohnZeileAustritt (w11), soit l'union des deux côtés, correcte. Elle reste à revérifier, à l'identique, sur la tête refaite.
