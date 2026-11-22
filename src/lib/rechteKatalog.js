@@ -246,6 +246,22 @@ export function rechtImSchirm(recht) {
   if (!k) return true;
   try { return schalterAn(k) === true; } catch { return false; }
 }
+// 22.11.2026 · M8 n°998 (E2 de n°826 ; t41 VW-04 0e086a6f3a non repris) — un droit de LECTURE du serveur que le client lit
+//  (medizinSicht.liestGesundheit) sans l'avoir au catalogue du code : standardRollen() rendait null, rechteVorschau() et
+//  l'écran sans catalogue serveur l'oubliaient. Texte = 20261028030000 l.1268 (art lesen) ; standard = les porteurs du
+//  serveur (semis 040700 + 030100, baseline prod : administrator, geschaeftsfuehrung, verwaltung, teamleiter,
+//  einsatzleiter). Au catalogue SEULEMENT sous read_from["rechte:gesundheit_lesen_katalog_1122"] = "an" : AUS, le
+//  catalogue d'hier octet pour octet. HORS de RECHT_HINTER_SCHALTER : RechteMatrix montre déjà la ligne du serveur, AUS
+//  comme AN. Table lue : aucun droit effectif ne change. Table PAS lue (démarrage, échec) : sous AN, hatRecht retombe sur
+//  ce standard au lieu de GESUNDHEIT_REPLI (medizinSicht.js) — + teamleiter, einsatzleiter, comme le serveur. D'où la clé.
+//  Fiche : docs/schalter/rechte-gesundheit-lesen-katalog-1122.md.
+export const GESUNDHEIT_KATALOG_SCHALTER = "rechte:gesundheit_lesen_katalog_1122";
+export const LESERECHTE_HINTER_SCHALTER = Object.freeze([
+  Object.freeze({ recht: "personal.gesundheit_lesen", gruppe: "Personal & Kosten", label: "Gesundheitsunterlagen lesen",
+    erklaerung: "Liest die AU-Dateien der Krankmeldungen; medizinische Dokumente der Personalakte brauchen zusätzlich „Personal lesen“ (personal.select). Der Mitarbeiter liest seine eigene Datei immer.",
+    standard: Object.freeze(["master", "chefin", "verwaltung", "teamleiter", "einsatzleiter"]), schalter: GESUNDHEIT_KATALOG_SCHALTER }),
+]);
+const leserechtAn = (s) => { try { return schalterAn(s.schalter) === true; } catch { return false; } };
 /** Le catalogue complet, dans l'ordre de l'écran : sonder, schreiben, ansicht, lesen. */
 export function rechteKatalog() {
   const k = [];
@@ -274,6 +290,7 @@ export function rechteKatalog() {
       erklaerung: `Liest und schreibt Mitteilungen zum Thema „${label}“.`,
       standard: ALLE_PROFILE.filter((p) => (ROLE_TOPICS[p] || []).includes(t)), unentziehbar: [] });
   }
+  for (const s of LESERECHTE_HINTER_SCHALTER) if (leserechtAn(s)) k.push({ recht: s.recht, art: "lesen", gruppe: s.gruppe, label: s.label, erklaerung: s.erklaerung, standard: [...s.standard], unentziehbar: [] });   // n°998 : AUS = le catalogue d'hier
   return k;
 }
 
