@@ -44,7 +44,7 @@ import { useFuhrpark } from "../fuhrpark/hooks.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
 import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { MeineProtokolle } from "../fuhrpark/protokollAnsicht.jsx";   // HF 18.11 (AN fuhrpark:fahrzeug_akte) : mes protocoles en lecture, la cloche ouvre la pièce
 import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
-import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
+import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { meldenZeigen } from "../unterkunft/meldenNurMitHaus.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import { handfahrtenProfilAn, handfahrtenRepo } from "../fahrgemeinschaft/handfahrtenProfil.js";
@@ -833,11 +833,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </div>; })()
           : ukLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Unterkunft konnte nicht geladen werden — ob dir eine zugeordnet ist, ist also offen.")}</div> : <div className="mx-none">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>}
         <MaUnterkunftKommendListe unterkuenfte={ukQ.data || []} maId={me.id || ""} name={nm} />
-        <label className="mx-fld">
+        {meldenZeigen(uh) && <label className="mx-fld">
           {tt("Problem in der Unterkunft melden")}
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
-        </label>
-        {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
+        </label>}
+        {!nurLesen && meldenZeigen(uh) && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
       </div>
     </section>);
   const sFg = (

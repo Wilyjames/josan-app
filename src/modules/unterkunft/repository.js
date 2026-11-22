@@ -34,7 +34,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
 import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt, bettGlockeTraeger } from "./bettGlocke.js";
-import { schalterAn } from "../../data/backendFlag.js";   // UK-11 : unterkunft:austritt_monat_zu
+import { schalterAn } from "../../data/backendFlag.js"; import { meldenOhneHausPruefen } from "./meldenNurMitHaus.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
 // une seule valeur, une seule autorité (voir _entscheidungRegeln.lesen).
@@ -2577,7 +2577,7 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
   const recht = maAnsichtSchreibrecht(viewAs);
   if (!recht.darfSchreiben) throw new Error(MA_ANSICHT_SPERRWORT);
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
-  const u = (await _roh.liste()).find((x) => x.id === unterkunftId);  const { p, schon } = await ukFallAnlegen({ unterkunftId, text, fotoId, maId, akteur, u }); if (schon) return schon;   // M1.ba-01 12.11 (T03) : sous l'interrupteur, le signalement devient un CAS (fin de fichier)
+  const u = (await _roh.liste()).find((x) => x.id === unterkunftId); meldenOhneHausPruefen(u);  const { p, schon } = await ukFallAnlegen({ unterkunftId, text, fotoId, maId, akteur, u }); if (schon) return schon;   // M1.ba-01 12.11 (T03) : sous l'interrupteur, le signalement devient un CAS (fin de fichier)
   await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
     ref: p ? p.id : (unterkunftId || null), details: { text: clean(text), haus: u ? u.name : null, ...(p ? { unterkunftId: unterkunftId || null } : {}) } });
   const titel = `Unterkunft-Problem${u ? ": " + u.name : ""}`;
