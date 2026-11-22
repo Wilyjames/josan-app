@@ -34,7 +34,8 @@
 import { clean, namensSchluessel, gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { schalterAn as zbSchalterAn } from "../../lib/schalterKarte.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dwKey, dsKey } from "../durchfuehrung/logic.js";
-import { wKey, sKey } from "../bestaetigung/logic.js";
+import { sKey } from "../bestaetigung/logic.js";
+import { wochenEintrag } from "../../lib/wochenEintrag.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { leererZeitbefund, zeitbefundId, quelleVon,
   PRAESENZ_STATUS } from "./logic.js";
@@ -220,7 +221,7 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   // ② LA PROMESSE — `state:conf2`. Elle n'est NI une présence NI un constat :
   //    un homme peut avoir promis et n'être pas venu (durchfuehrung/logic.js,
   //    en-tête). Elle voyage à part, sous son propre nom.
-  const cw = C[wKey(weekTag, e.name)];
+  const cw = wochenEintrag(C, weekTag, e.name, e.maId);   // HF 19.11 (homonym-lesen) : maId d'abord sous A22 ; AUS : C[wKey(weekTag, e.name)]
   const cs = cw && cw.schichten ? cw.schichten[sKey(e)] : null;
   zb.versprechen = cs
     ? { st: clean(cs.st) || null, ts: clean(cs.ts) || null,

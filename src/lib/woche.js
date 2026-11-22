@@ -10,7 +10,7 @@ import { neueSid, sidFuer } from "./schichtId.js"; import { schalterAn as schalt
 import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag, tagMitPersonenSichtbarAn, tagNurMitPersonen } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
-import { standNormalisieren } from "./schichtStand.js"; import { kopieNormalisieren } from "./planKopieForm.js";
+import { wochenEintrag, a22LesenAn } from "./wochenEintrag.js"; import { standNormalisieren } from "./schichtStand.js"; import { kopieNormalisieren } from "./planKopieForm.js";
 import { sollNormalisieren } from "./sollBesetzung.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "./dokument/abgeleitet.js";
 // La ligne et la Spur : la règle de lecture vit ici, sans dépendance (schichtSpuren.js importe woche.js).
 const zeileVon=(x)=>{const c=clean(x);return /^[A-Za-z0-9_-]{4,40}$/.test(c)?c:"";};
@@ -155,10 +155,13 @@ function torBestaetigt(weekTag,e,monday,tagPflichtig){   // l-woche 3 : `tagPfli
   // de `weekEinsaetze`, donc rien ne change aujourd'hui — mais la clé cesse
   // d'avoir deux fabricants, et c'est la porte qui décide si une Schicht
   // produit de l'argent.
-  const wk=zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121)
+  // HF 19.11 (homonym-lesen) : sous A22 (ma:homonym_kein_namensrueckfall), l'entrée neuve vit sous
+  // « <tag>_<maId> » — la porte la lit maId d'abord (lib/wochenEintrag.js). AUS : la clé par le nom, seule.
+  const a22=a22LesenAn();
+  const wk=a22?wochenEintrag(TOR.conf2||{},weekTag,e.name,e.maId,true):zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121) · HF 19.11 (A22 AN) : maId d'abord, avant CONF2-2
   const proSchicht=(wk&&wk.schichten)||{};
   const per=proSchicht[`b${e.block}:t${e.tag}:p${e.pi}`]||proSchicht[`b${e.block}:t${e.tag}`]||null;
-  const legacyVal=(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];
+  const legacyVal=a22?wochenEintrag(TOR.conf||{},weekTag,e.name,e.maId,true):(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];
   const legacyTs=typeof legacyVal==="string"&&legacyVal?legacyVal.split("|")[0]:"";
   let E=per;
   // Cahier §2 : « Une ancienne confirmation ne doit jamais confirmer

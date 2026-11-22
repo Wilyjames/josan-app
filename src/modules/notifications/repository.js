@@ -34,7 +34,7 @@ import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
-import { wKey } from "../bestaetigung/logic.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2
+import { wochenEintrag } from "../../lib/wochenEintrag.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2 (HF 19.11 : maId d'abord sous A22, le nom sinon — wKey)
 import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
@@ -2293,7 +2293,7 @@ async function sammelGlockenPruefen(posee, gueltig, direkt) {
     if (!jetzt.some(({ z: g }) => liste.some((s) => gleicheSchicht(g, s)))) continue;
     const c = await conf2Lesen();
     if (!c) continue;
-    const woche = z.name ? (c[wKey(z.weekTag, z.name)] || {}) : {};
+    const woche = z.name ? (wochenEintrag(c, z.weekTag, z.name, String(n.an || "").startsWith("ma:") ? String(n.an).slice(3) : null) || {}) : {};   // HF 19.11 (homonym-lesen) : la clé A22 par maId se lit aussi ; AUS : c[wKey(tag, nom)]
     const proSchicht = (woche && woche.schichten) || {};
     const beantwortet = (s) => jetzt.some(({ z: g }) => gleicheSchicht(g, s))
       || [proSchicht[`b${s.block}:t${s.tag}:p${s.pi == null ? 0 : s.pi}`], proSchicht[`b${s.block}:t${s.tag}`]]
