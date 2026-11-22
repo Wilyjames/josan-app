@@ -43,10 +43,12 @@ describe("S018-3 · l'indice ne suffit plus a oter une position", () => {
     // juste a cote, et un banc qui cite ne survit pas a sa voisine.
     const i0 = APP.indexOf("const updateWeek=useCallback(");
     expect(i0).toBeGreaterThan(0);
-    const regle = APP.slice(i0, i0 + 500);
+    const regle = APP.slice(i0, APP.indexOf("},[toast]);", i0));   // n°1051 : le corps entier de updateWeek, plus une fenêtre de 500 caractères
     expect(regle).toContain("setData(d=>{const weeks=d.weeks.slice();");
     // PERF 03.11 : la copie est structurelle (wocheAendern ne copie que le chemin écrit) ; le contrat ne bouge pas.
-    expect(regle).toMatch(/const w=wocheAendern\(weeks\[ix?\],mut\);weeks\[ix?\]=w;saveWeekDebounced\(w\);/);
+    // n°1051 (HF 22.11 (5), 98d4283796) : entre la copie et le rangement, la SEULE garde admise est celle du Kontingent,
+    // et elle rend `d` tel quel (rien rangé, rien sauvé) ; sinon la copie mutée est rangée et sauvée, comme avant.
+    expect(regle).toMatch(/const w=wocheAendern\(weeks\[ix?\],mut\);(\{const ks=kontingentWocheSperre\(\{alt:weeks\[ix?\],neu:w,[^}]*\}\);if\(ks\)\{toast\(ks,"err"\);return d;\}\})?weeks\[ix?\]=w;saveWeekDebounced\(w\);/);
     // La garde lit donc `w`, pas la copie du rendu.
     const i = APP.indexOf("updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&");
     expect(koerperAb(APP, i)).toContain("w.blocks[v.bi].mat[v.mi]");
