@@ -29,7 +29,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum
 // hérité : elle vient des Einsätze, pas des Stammdaten. Elle ne disait pas
 // qu'elle était orpheline — ni le mot, ni le jour. `austrittsDatum` est la
 // seule source qui puisse encore le dire, la fiche ayant disparu.
-import { lohnZeileAustritt, lohnZeileVorab, lohnVerlaufOptionen, lohnVerlaufFreigabeId, lohnVerlaufSicht, lohnVerlaufTrifft } from "../lohnGruppeZeile.js";   // M3.w11 · lohn:gruppe_maid_1122 (ligne remplacée)
+import { lohnZeileAustritt, lohnZeileVorab, lohnVerlaufOptionen, lohnVerlaufFreigabeId, lohnVerlaufSicht, lohnVerlaufTrifft } from "../lohnGruppeZeile.js"; import LohnUngeklaertSignal from "./LohnUngeklaertSignal.jsx";   // M3.w11 · lohn:gruppe_maid_1122 (ligne remplacée)
 import { blockDays } from "../../../lib/woche.js";
 import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm, AUSFALL_OHNE_ZUSCHLAEGE_AB } from "../../../lib/lohn.js";
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
@@ -1302,7 +1302,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           n'y a rien à figer, et une clôture posée d'avance rendrait ensuite
           chaque Einsatz de ce mois-là refusé par `monatsWache`. La phrase
           remplace le bloc : le refus se LIT, il ne se devine pas. */}
-      <AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} drole={drole} toast={toast} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />{/* QCM B5 · 12.11 : le compte Urlaub de la Verwaltung (vwQ, l.439, même clé que useVerwaltung — aucune requête de plus) */}<AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
+      <LohnUngeklaertSignal sd={sd} monat={mk} antraege={antraegeQ.data} einsaetze={einsaetze} res={resA} konfig={konfig} statusMap={statusMap} />{/* M3.w11d · lohn:gruppe_maid_1122 : AN seulement, ce qui n'est à personne ; AUS : rien */}<AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} drole={drole} toast={toast} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />{/* QCM B5 · 12.11 : le compte Urlaub de la Verwaltung (vwQ, l.439, même clé que useVerwaltung — aucune requête de plus) */}<AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
         : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
           lohnRes={resA} drole={drole} toast={toast} goto={goto} lohnkostenRechnen={lohnkostenRechnen} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
