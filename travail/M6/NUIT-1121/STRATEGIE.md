@@ -17,9 +17,9 @@
 - Les onglets du chef d'équipe affichent leurs compteurs.
 - Le chat d'équipe dit « Zu viele Nachrichten… » au lieu d'une erreur quand on écrit trop vite.
 ## 3. Les 65 clés éteintes (code en prod, app inchangée)
-- 3 sakra et homonymes : votre « Oui allume » → juste après v8j. À savoir : il y a 1 vrai groupe d'homonymes en prod ; on recompte d'abord les cases sans fiche (12 cases du plan sans maId à vérifier) ; si une case est orpheline, STOP et je vous le dis.
-- 24 clés de paie, avec le OUI de M3 : 7 dans son ordre, puis 7 + 3 + 7 par niveaux → J1 après-midi à J3. À savoir : la clé 1 fait partir les rappels d'absence (AU) seulement depuis un profil qui ouvre l'écran Abwesenheiten, donc MOINS d'envois ; je compte à +24 h ceux qui manquent et je vous le dis.
-- Le message (toast) de renommage attend votre décision (n°528).
+- 3 sakra et homonymes : votre « Oui allume » → juste après v8j. À savoir : il y a 1 vrai groupe d'homonymes en prod ; on recompte d'abord les cases sans fiche (12 anciennes cases sans maId, KW41 à 44, déjà décomptées : fiches désactivées sans date de sortie ? à vérifier) ; si une case est orpheline, STOP et je vous le dis.
+- 24 clés de paie, avec le OUI de M3 : 7 dans son ordre, puis 7 + 3 + 7 par niveaux → J1 après-midi à J3. À savoir : avec la clé 1, les rappels d'absence (AU) partent quand la Verwaltung ou le Lohn ouvre l'écran Abwesenheiten, plus à la simple lecture ; je compte à +24 h ceux qui manquent et je vous le dis.
+- Le message « Der Wochenplan trägt noch den alten Namen » (renommer un employé sans droit sur le plan : personne n'est prévenu) attend votre décision (n°528).
 - 25 clés hors paie à allumer, dont 16 de M8 → J2 et J3, une à la fois, jugées par CTRL.
 - 8 clés de l'assistant Josan (lots smart-fin), dont celle qui rend lisible la question tapée → J2.
 - 4 clés à trancher par CTRL → réponse J1.
@@ -27,7 +27,7 @@
 ## 4. Les 432 lots de l'audit : une décision pour chacun
 Total exact : 432 = 47 couverts + 119 absorbés + 265 à réécrire si défaut + 1 jamais tel quel. Dont 198 de paie/temps. 6 de ces lots sont en fait dans v8j ou v8k.
 - 47 couverts par une autre version (versions intermédiaires, hors paie) : décision signée, M8 vérifie la version finale à J1.
-- 119 absorbés (au moins 90 % du code est déjà en prod ; 66 paie, 53 hors paie) : décision PROVISOIRE. Avant 10:30, CTRL lit toutes les lignes absentes et M3 celles de la paie. Une ligne qui change le comportement = le lot passe « à réécrire ».
+- 119 absorbés (au moins 90 % du code est déjà en prod) : les 66 de paie sont DÉFINITIFS (M3 a lu chaque ligne absente à 08:44 : 64 couverts, 2 sans P54b, que vous avez abandonné) ; les 53 hors paie sont PROVISOIRES jusqu'à ce que CTRL lise leurs lignes absentes, avant 10:30. Une ligne qui change le comportement = le lot passe « à réécrire ».
 - 265 à réécrire si leur défaut existe encore (132 paie, 133 hors paie ; dont 88 au code périmé d'avant le 01.11) : décision CONDITIONNELLE, en attente de la mesure de M8 (E2). La paie à J1 (en commençant par les lots des 17 au 19.11), le reste à J2 et J3. Vert = déjà couvert ; rouge = lot neuf réécrit sur la prod.
 - 1 jamais posé tel quel (w477), mais son besoin est repris (voir 5).
 ## 5. Rien ne se perd
@@ -42,6 +42,6 @@ Total exact : 432 = 47 couverts + 119 absorbés + 265 à réécrire si défaut +
 - 0 + 0 + identique = OUI de M3 pour clôturer novembre.
 ## 7. Le contrôle
 - FILE.md et cette page sont mis à jour AVANT chaque geste.
-- À chaque pose, CTRL fait 3 contrôles : les branches (rien d'oublié, rien en trop), les clés (la carte de la prod), le statut (0 ligne périmée).
+- À chaque pose, CTRL fait 3 contrôles : (a) toutes les branches poussées comparées à la prod, 0 sans décision ; (b) toutes les clés lues par le code servi comparées à la carte, 0 sans décision ; (c) le statut : 0 ligne périmée et une page égale à FILE.
 - À chaque relève, CTRL et M3 mesurent : 0 ligne périmée et une page égale à FILE. Sinon je suis bloqué.
 - Chaque soir, un bilan écrit pour vous : ce qui est posé, ce qui est allumé, les lots neufs trouvés.
