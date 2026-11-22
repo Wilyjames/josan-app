@@ -176,7 +176,7 @@ describe("DÉCISION 40 ③ · la carte elle-même filtre, pas seulement l'affich
   it("`lohnSperren` se construit sur les identités des lignes du mois", () => {
     expect(ECRAN).toContain("const imMonat = new Set((res.rows || [])");
     expect(ECRAN, "la MÊME identité que la Freigabe — jamais le nom brut")
-      .toContain(".map((r) => r && (r.maId || lohnMaId(sd, r.name))).filter(Boolean));");
+      .toContain(".map((r) => r && (r.maId || lohnZeileFreigabeId(sd, r.name, r))).filter(Boolean));");   // M3.w11c : la ligne r (AUS ou ligne avec maId = l'identité d'avant)
     // 11.09.2026 : le filtre n'est plus un `.filter` posé sur `nichtPlanbar` —
     // l'écran construit sa carte EN NE REGARDANT QUE les hommes du mois, et
     // pose sur chacun la règle de la porte (`maPlanbarFuerEinsaetze`). Le fait
