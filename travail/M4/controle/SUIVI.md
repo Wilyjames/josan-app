@@ -4755,3 +4755,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 06:08Z · Référence de build v8j 1b24 : index-_979IhsV.js b5bbbeb4899c (= le témoin de M6), 139 assets. **Cmp staging 93ff3100 : 140 sur 140 IDENTIQUES.** Mes bancs echtzeit, papierkorb et drossel sur 1b24 tournent encore.
 - 06:10Z · **T6 v8j sur 77c1 : VERTE** (1145 passés, 4 sautés, 0 rouge). Elle vaut pour 1b24 : ACCEPTÉ, puisque 1b24 ne diffère de 77c1 que par les docs LAUF-4 (mes 53 bancs) et la ligne echtzeit (mes bancs en cours, plus la T5 sur 1b24).
 - 06:14Z · Relève : M8 t2pr lu (ckl-wer pas touché par v8j, même conclusion que moi). Mes bancs echtzeit sur 1b24 tournent encore ; la T5 sur 1b24 et le OUI paie de M3 sur 1b24 sont attendus.
+- 06:16Z · **Mes bancs echtzeit/papierkorb/drossel sur 1b24 : VERTS** (200 fichiers, 2630 tests passés, 1 expected fail, 0 rouge, avec w2-datenschicht, gate-sweep et heritage). Restent la T5 sur 1b24 et le OUI paie de M3 sur 1b24.
