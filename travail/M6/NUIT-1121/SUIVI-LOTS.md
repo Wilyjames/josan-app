@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 21:10 (Berlin). 1040 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 21:12 (Berlin). 1041 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -9,7 +9,7 @@ Mis à jour : 22/11 21:10 (Berlin). 1040 lots. Page : https://claude.ai/artifact
 | Absorbé, provisoire (preuve J1) | 317 |
 | Couvert par une autre version | 36 |
 | Prochaine pose (v8j) | 1 |
-| Prochain train (v8k) | 10 |
+| Prochain train (v8k) | 11 |
 | Lot neuf à faire | 18 |
 | À réécrire si défaut (E2 en attente) | 2 |
 | Retiré ou suspendu : réintégré | 6 |
@@ -883,7 +883,7 @@ Mis à jour : 22/11 21:10 (Berlin). 1040 lots. Page : https://claude.ai/artifact
 |---|---|---|---|
 | 921 | [hors prod sans décision · PAIE/TEMPS, livré le 19.11] m6/hf-oublis-41-42-2-1119 : 35 lignes absentes de la prod sur 35 | m6/hf-oublis-41-42-2-1119 @02e3d0ecbd | DÉCISION (M3.w2 y870, M6) : ABSORBÉ — preuve sur 444f — avant : DÉCISION M6 22.11 : POSÉ AVEC v8j — c'est la base de n°450 (oublis-41-42), recalée par M8 en m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56, dans la pile v8j 1b24a72e31 ; pas un oubli |
 
-## Prochain train (v8k) (10)
+## Prochain train (v8k) (11)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -897,6 +897,7 @@ Mis à jour : 22/11 21:10 (Berlin). 1040 lots. Page : https://claude.ai/artifact
 | 1034 | [T2, hors paie] ui:material_woche_verbrauch_1119 (recalage de d34c48b3de, sorti de n°451) : bandeau Woche (material-4), MaterialLage une ligne par article et endroit (D7), Überbestand verbrauch30 (material-6) | m8/nuit-material-woche-verbrauch-1122 @d01d16565a | M6 18:58:03Z : (lot bus matverb) = ce lot — avant : M6 18:55:10Z : OUI code M3 (f4yv, k97p) → JOINT À T2, clé AUS ; bilan : seuil « immobil » sous-alerte (ligne la plus récente gardée) — avant : M6 18:53:51Z : RENDU M8 (1pui) : banc ROUGE 6/15 sur 444f → VERT 15/15, lauf4 verts ; revue de code M3 (k97p) demandée → T2 si relu avant 20:45Z |
 | 1035 | [ORDRE PROPRIÉTAIRE relayé par M3 19:0xZ, capture] « Hotfix… ce n'est pas la place de cet écran… ça ne doit pas déplacer l'entête » : GfAbteilungLeiste EN BAS de l'écran, clé neuve gf:abteilung_steuerung_unten_1122 AUS | m3/hf-gf-steuerung-unten-1122 @2e17f6da3b | M6 19:46:21Z : vérification locale 2560 × 1080 (écran du bureau) + 1600 × 900 lancée (agent M6) ; revue de code M8 attendue (jfgz) — avant : M6 19:14:46Z : RETOUR gf:abteilung_steuerung_1119 CLOS M6 — cmp IDENTIQUE, +5 19:11:36Z vert (0 erreur, 42501=0, 0 cloche) ; GF allumées : cockpit_periode, kachel_nicht_gemessen — avant : M6 19:11:30Z : gf:abteilung_steuerung_1119 ÉTEINTE en prod 19:06:17Z (carte 1114 c787e46f8d64, CONFORME M3 x5di) ; RENDU M3 (ROUGE fff2d87e0f 5/5 → vert), revue de code M8 demandée → T2 si relu avant 20:45Z ; la leiste ne se rallume que sur le OUI du propriétaire |
 | 1038 | [DÉFAUT VIVANT, trouvé par M3.w3 19:57Z] istSakra(data,name) jugé au NOM hors du périmètre de n°457 : App.jsx:19962, 19991, 21430 et maHeute/components/TeamRestZaehler.jsx:22 ; sous ma:sakra_maid_1121 = an, un homonyme B est compté comme lecteur Sakra | M8 (fenêtre) | M6 20:01:40Z : pris par M3.w5 depuis 19:59Z (d2ta) : m3/w5-sakra-aushang-maid-1122, clé neuve ma:sakra_aushang_maid_1122 AUS → T2b si fini avant 20:30Z, sinon T3 ; revue de code M8 au rendu ; M8 ne le double pas — avant : M6 19:58:46Z : → fenêtre M8 pour T2b (banc rouge-vert sur 444f, clé AUS, relu M3 pour le temps) ; sinon T3 |
+| 1041 | [TRAIN T2a, prod 20:30Z] pile m8/pile-2130-1122 @bc08408faf (base 444f) : n°1028 + banc 585, bancs 260/976, n°1034, n°452 (migration 20261122060000), n°1029 (clé AUS), n°1001 | m8/pile-2130-1122 @bc08408faf | (lot bus t2a) M6 20:12:29Z : relecture paie du merge OK M3 (x34z : lib/lohn.js intact) ; STAGING lancé par M6 (migration 1028 pose/inverse/rejeu, registre, deploy:staging, cmp 444f→bc08) ; bancs + build p2 attendus ; cmp CTRL ; prod sur bancs verts + cmp IDENTIQUE |
 
 ## Lot neuf à faire (18)
 
