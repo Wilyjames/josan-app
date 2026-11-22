@@ -1,0 +1,8 @@
+Recomptage sakra ×3 — prod, lecture seule, 08:01Z, code de la prod v8j 1b24a72e31 (unpackWeek, weekEinsaetze, namensSchluessel, isSakraFn) — sans aucun nom.
+semaines plan:week = 19 (9 non vides) ; fiches app:stammdaten = 94 ; fiches actives en table = 91 ; homonymes actifs : 1 groupe de 2 fiches.
+cases nominatives : 917 (795 passées, 122 en KW47/48, 0 futures)
+cases Sakra : 323 (278 passées, 45 courantes, 0 futures)
+cases sans fiche active : 12 — toutes passées (KW41-44), toutes sans maId, toutes en colonne abgerechnet, aucune case Sakra
+cases Sakra orphelines : 0 ; cases orphelines courantes ou futures : 0
+=> condition (b) VERTE (aucun STOP). Identique au comptage de 02:38Z.
+cmp-paie 2026-11 production, 1b24a72e31 contre 1b24a72e31 + les 3 clés AN (après +3/−0) : 39 lignes ×2, md5 80919caad6d7b86779a97ffd957bf815 ×2 → VERDICT : IDENTIQUE (08:04:51Z) => condition (d) avant VERTE.
