@@ -16,3 +16,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - s3-02-pause-deklariert, paie + LNW ensemble (relevé 16:18:52Z) : VERDICT : IDENTIQUE
 - s3-03-gehalten-verlauf (relevé 16:24:14Z) : VERDICT : IDENTIQUE
 - s4-01-plan-vorab (relevé 16:59:10Z) : VERDICT : IDENTIQUE
+- s4-02-nachricht-vorab (relevé 17:06:56Z) : VERDICT : IDENTIQUE
