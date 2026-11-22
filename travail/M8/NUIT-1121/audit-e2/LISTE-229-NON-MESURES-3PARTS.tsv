@@ -1,0 +1,127 @@
+part	mesureur	n_FILE	genre	date	branche	tete	absentes/total	decision_M6
+1	M8	655	PAIE/TEMPS	30.10	feat/qcm-los-a2	ef62e49564	180/215	ABANDONNÉ, PÉRIMÉ
+1	M8	656	PAIE/TEMPS	30.10	feat/qcm-los-d2	acb7f21446	224/672	ABANDONNÉ, PÉRIMÉ
+1	M8	657	PAIE/TEMPS	30.10	feat/qcm-los-l2	0d1ef73e28	57/59	ABANDONNÉ, PÉRIMÉ
+1	M8	658	PAIE/TEMPS	30.10	feat/sakra-ln-aendern	f69c47201d	206/368	ABANDONNÉ, PÉRIMÉ
+1	M8	659	PAIE/TEMPS	30.10	fix/cockpit-k4-k05-plan-schreiben	332ce27609	335/360	ABANDONNÉ, PÉRIMÉ
+1	M8	660	PAIE/TEMPS	30.10	fix/cockpit-k4-k26-notation-projektion	eea145405b	66/66	ABANDONNÉ, PÉRIMÉ
+1	M8	661	PAIE/TEMPS	30.10	fix/k3-reparatur-freigabe	adbc7bd386	109/339	ABANDONNÉ, PÉRIMÉ
+1	M8	643	PAIE/TEMPS	29.10	fix/r355-k3-s03	9f1ec3470c	7/8	ABANDONNÉ, PÉRIMÉ
+1	M8	635	PAIE/TEMPS	27.10	fix/r32-basis-gruen	aa3e7651e6	66/66	ABANDONNÉ, PÉRIMÉ
+1	M8	636	PAIE/TEMPS	27.10	fix/w2-rls-tbz-2	c0962fa5f6	116/116	ABANDONNÉ, PÉRIMÉ
+1	M8	637	PAIE/TEMPS	27.10	fix/w3-menues-taux	d95230accf	2/3	ABANDONNÉ, PÉRIMÉ
+1	M8	638	PAIE/TEMPS	27.10	fix/w2-kv3	f64073164f	1020/1540	ABANDONNÉ, PÉRIMÉ
+1	M8	639	PAIE/TEMPS	27.10	fix/w4-rls-gesundheit	07e57a6c8d	1010/2524	ABANDONNÉ, PÉRIMÉ
+1	M8	640	PAIE/TEMPS	27.10	fix/abwesenheit-wirkung	58030daed5	114/130	ABANDONNÉ, PÉRIMÉ
+1	M8	641	PAIE/TEMPS	27.10	fix/stundenkonto-vertrag	c44003a2de	31/171	ABANDONNÉ, PÉRIMÉ
+1	M8	627	PAIE/TEMPS	24.10	correctif-rejouabilite-migrations	4eecde5f7d	51/54	ABANDONNÉ, PÉRIMÉ
+1	M8	628	PAIE/TEMPS	24.10	t10-divergenz-orphelines	c9f552a08a	173/173	ABANDONNÉ, PÉRIMÉ
+1	M8	613	PAIE/TEMPS	22.10	sim5-koordinateur	848c3e54bb	15/27	ABANDONNÉ, PÉRIMÉ
+1	M8	608	PAIE/TEMPS	15.10	l4c-anc1	e84cad39f8	36/50	ABANDONNÉ, PÉRIMÉ
+1	M8	609	PAIE/TEMPS	15.10	l4c-d2	1a04d3d858	8/9	ABANDONNÉ, PÉRIMÉ
+1	M8	610	PAIE/TEMPS	15.10	l4c-d1-b	0f54381ac2	126/213	ABANDONNÉ, PÉRIMÉ
+1	M8	611	PAIE/TEMPS	15.10	l4c-d1	17d296bb40	413/676	ABANDONNÉ, PÉRIMÉ
+1	M8	599	PAIE/TEMPS	13.10	lot10-prod	f683242998	175/1157	ABANDONNÉ, PÉRIMÉ
+1	M8	594	PAIE/TEMPS	09.10	l3-audit-5	028aa1e3a1	62/298	ABANDONNÉ, PÉRIMÉ
+1	M8	593	PAIE/TEMPS	08.10	l3-statistiker	865474d08e	564/583	ABANDONNÉ, PÉRIMÉ
+2	M3	875	HORS PAIE	17.11	m6/glocke-panel-1117	ff938176ae	130/179	À RÉÉCRIRE
+2	M3	876	HORS PAIE	17.11	m6/lohn-fz-ab-okt-1117	8c67346898	1/5	À RÉÉCRIRE
+2	M3	877	HORS PAIE	17.11	m6/ma-karte-lesefehler-1117	9c56804e62	2/2	À RÉÉCRIRE
+2	M3	862	HORS PAIE	15.11	m4/hotfix-1115-plan-doppel	c46feaf0f4	35/51	À RÉÉCRIRE
+2	M3	863	HORS PAIE	15.11	m4/hotfix-1115-plan-doppel-perf	a6c96a80cc	24/35	À RÉÉCRIRE
+2	M3	864	HORS PAIE	15.11	m4/t44-rollen-rechte-1115	56837895db	8/8	À RÉÉCRIRE
+2	M3	866	HORS PAIE	15.11	m6/diag-gel41-gatesweep-1115	b736031723	9/19	À RÉÉCRIRE
+2	M3	817	HORS PAIE	14.11	m4/t39-liens-1114	44ca5a7cb1	21/21	À RÉÉCRIRE
+2	M3	821	HORS PAIE	14.11	m4/t40-verlauf-1114	8e4d5f40ea	10/70	À RÉÉCRIRE
+2	M3	822	HORS PAIE	14.11	m4/t40-vollzugriff-1114	12f56a1883	1/1	À RÉÉCRIRE
+2	M3	824	HORS PAIE	14.11	m4/t41-a11y-p87-schalter-1114	e592a16743	48/282	À RÉÉCRIRE
+2	M3	825	HORS PAIE	14.11	m4/t41-registre-1114	b0ae5e39f4	46/163	À RÉÉCRIRE
+2	M3	826	HORS PAIE	14.11	m4/t41-vw04-maske-v2-1114	4c353e2e69	14/109	À RÉÉCRIRE
+2	M3	828	HORS PAIE	14.11	m4/t42-auth-1114	86092c80b7	1/4	À RÉÉCRIRE
+2	M3	829	HORS PAIE	14.11	m4/t42-droits-1114	0804b25aff	2/12	À RÉÉCRIRE
+2	M3	830	HORS PAIE	14.11	m4/t42-p101-klartext-1114	963a75e242	13/13	À RÉÉCRIRE
+2	M3	831	HORS PAIE	14.11	m4/t42-p106-1114	e37822eac1	98/99	À RÉÉCRIRE
+2	M3	832	HORS PAIE	14.11	m5/t39-rouges-optA-1114	8aefe73c3c	17/17	À RÉÉCRIRE
+2	M3	833	HORS PAIE	14.11	m5/t41-c1a-1114	34d4d0e716	10/67	À RÉÉCRIRE
+2	M3	835	HORS PAIE	14.11	m5/t41-c9-1114	d9a61c226b	139/262	À RÉÉCRIRE
+2	M3	836	HORS PAIE	14.11	m5/t41-p57b-1114	ab5509ae58	155/351	À RÉÉCRIRE
+2	M3	837	HORS PAIE	14.11	m5/t41-vw06-1114	bcf7430a3a	92/92	À RÉÉCRIRE
+2	M3	838	HORS PAIE	14.11	m5/t42-c6b-1114	fc756f7ea1	2/2	À RÉÉCRIRE
+2	M3	840	HORS PAIE	14.11	m5/t42-pn-20-1114	0d922fa489	71/297	À RÉÉCRIRE
+2	M3	841	HORS PAIE	14.11	m5/t42-sm14-1114	984dc99181	8/8	À RÉÉCRIRE
+2	M3	842	HORS PAIE	14.11	m5/t42-sql-1114	c006992578	69/69	À RÉÉCRIRE
+2	M3	843	HORS PAIE	14.11	m5/t42-w2-datenschicht-1114	1280363b2f	43/87	À RÉÉCRIRE
+2	M3	803	HORS PAIE	13.11	m1/a3-lib-wagon37-1113	7665285d40	4/19	À RÉÉCRIRE
+2	M3	804	HORS PAIE	13.11	m1/ba-23-T51-37-1113	1b1f2a83c7	29/29	À RÉÉCRIRE
+2	M3	805	HORS PAIE	13.11	m1/sans-npx-2-1113	e61b0dae91	1/1	À RÉÉCRIRE
+2	M3	806	HORS PAIE	13.11	m2/s-wagons37b-1113	ca94bc5303	12/115	À RÉÉCRIRE
+2	M3	761	HORS PAIE	12.11	a/kontrollen-wer-purge-1111	6666e2e6e3	2/2	À RÉÉCRIRE
+2	M3	762	HORS PAIE	12.11	a/l-refus-10-1111	54fd6106fd	1/1	À RÉÉCRIRE
+2	M3	763	HORS PAIE	12.11	a/l-refus-7-1111	2232965db2	6/21	À RÉÉCRIRE
+2	M3	765	HORS PAIE	12.11	a/l-refus-g13-1111	6d919c9e43	1/1	À RÉÉCRIRE
+2	M3	766	HORS PAIE	12.11	a/u-app1-ba02-26-1111	9b305af964	5/5	À RÉÉCRIRE
+2	M3	767	HORS PAIE	12.11	a/u-app1-wochejahr-1111	f2a35d32b1	1/5	À RÉÉCRIRE
+2	M3	769	HORS PAIE	12.11	a/u-app3-f-1111	cfbed27255	1/2	À RÉÉCRIRE
+2	M3	770	HORS PAIE	12.11	a/u-app3-g-1111	41c9d8a499	1/8	À RÉÉCRIRE
+2	M3	772	HORS PAIE	12.11	m1/ba-01-edge-version-1112	4344852522	47/167	À RÉÉCRIRE
+2	M3	775	HORS PAIE	12.11	m1/ba-02-f6-quelle-1111	b50ebcd30f	2/18	À RÉÉCRIRE
+2	M3	776	HORS PAIE	12.11	m1/ba-02-plan-gesendet-1111	2e4974398f	8/36	À RÉÉCRIRE
+2	M3	779	HORS PAIE	12.11	m2/baseline-bancs-1112	cd4ab94f5f	5/13	À RÉÉCRIRE
+2	M3	780	HORS PAIE	12.11	m2/baseline-rechte-1112	86ada256eb	5/13	À RÉÉCRIRE
+2	M3	781	HORS PAIE	12.11	m2/fix-plansperre-client-1111	52fd805ddb	1/3	À RÉÉCRIRE
+2	M3	782	HORS PAIE	12.11	m2/rechte-rt-session-1112	fa20006073	10/22	À RÉÉCRIRE
+2	M3	734	HORS PAIE	11.11	a/l-perf-1111	3fadf21efd	19/71	À RÉÉCRIRE
+2	M3	738	HORS PAIE	11.11	a/rev-ma-profil-1111	3ccfa85b97	23/57	À RÉÉCRIRE
+2	M3	739	HORS PAIE	11.11	a/rev-matabbar-1111	70b0c741bd	3/6	À RÉÉCRIRE
+2	M3	740	HORS PAIE	11.11	a/rev-mateam-1111	ebbae51d4b	43/43	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	741	HORS PAIE	11.11	a/u-app1-i-1111	828ec9dfa5	3/3	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	743	HORS PAIE	11.11	a/wagon-4-1-1111	1651bbd95b	29/208	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	745	HORS PAIE	11.11	m2/zero-authgate-1111	0b8a48f337	2/2	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	747	HORS PAIE	11.11	m2/zero-p078-1111	9f98e7686b	9/13	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	748	HORS PAIE	11.11	m2/zero-pr-ma-f-05-1111	2adfff04dc	1/1	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	727	HORS PAIE	08.11	coord/rouges-t4	5d47ccc226	8/57	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	715	HORS PAIE	07.11	coord/l4-k12-t24	2351187d47	242/786	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	692	HORS PAIE	06.11	coord/h2-ter	9bc673c2f2	8/65	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	693	HORS PAIE	06.11	coord/h3	bbd3cc5661	99/132	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	694	HORS PAIE	06.11	coord/h3-chat	e68a5b5d2f	16/16	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	695	HORS PAIE	06.11	coord/h3-fahrgemeinschaft	ab3dc0fea3	9/9	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	698	HORS PAIE	06.11	coord/refonte-fix-a	406b96a19d	29/31	À RÉÉCRIRE
+3	M8 (2e lot) ou M3.smart	679	HORS PAIE	31.10	fix/r3636-g	f1ee7827b6	2/3	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	645	HORS PAIE	30.10	feat/qcm-los-l1	d8fd3d7fa5	104/234	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	646	HORS PAIE	30.10	feat/qcm-los-q1	e7660513e3	9/43	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	647	HORS PAIE	30.10	feat/qcm-m2	f7c48f8e4c	38/205	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	648	HORS PAIE	30.10	feat/qcm-pa1	9642d99804	104/292	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	649	HORS PAIE	30.10	fix/cockpit-k10-korrektur-grund-lnf	69895d6570	18/31	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	651	HORS PAIE	30.10	fix/k3-abwesenheit-rest	e1479be45e	12/79	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	652	HORS PAIE	30.10	fix/k3-fg-ma	7677639ae4	10/51	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	653	HORS PAIE	30.10	fix/luecken-datencenter	49eef180a9	28/61	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	654	HORS PAIE	30.10	perf/k3-ma-schale	6aa4d886b1	61/84	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	631	HORS PAIE	27.10	fix/r31-kosten-inventar-backticks	6b0a972978	1/1	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	632	HORS PAIE	27.10	fix/r33-modul-unterkunft-fuhrpark	f196b19c59	6/9	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	633	HORS PAIE	27.10	fix/r34-material-knopf	f196b19c59	6/9	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	629	HORS PAIE	25.10	lot-corbeille-1424	1d06fbc46a	5/44	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	630	HORS PAIE	25.10	lot-n484-paquet	0871a980d9	29/37	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	617	HORS PAIE	24.10	d2-uk-typ	98ab136f18	1/2	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	618	HORS PAIE	24.10	hotfix-plan-senden-ux	f3ed775a8f	79/149	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	620	HORS PAIE	24.10	t10-gs-audit	6ec122993c	70/107	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	621	HORS PAIE	24.10	t10-tank-rueckzahlung	20e016a407	223/388	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	622	HORS PAIE	24.10	t11-decisions	0ba36ee6e8	11/11	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	623	HORS PAIE	24.10	t11-tank-rueckzahlung	0a8c28b4e6	223/388	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	624	HORS PAIE	24.10	t9-postfach-profile	3c22579884	31/68	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	625	HORS PAIE	24.10	t9-unterkunft-el-prime	77b2d25034	61/326	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	626	HORS PAIE	24.10	w-kw44-dispo	ef5d1329df	2/11	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	615	HORS PAIE	23.10	t4-corrections	b3426e3e11	1/1	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	616	HORS PAIE	23.10	t6-gruppenschulung-sprache	46ee4329fb	15/37	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	612	HORS PAIE	22.10	sim5-s2-reprise-21-10	3bb33799ca	219/231	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	601	HORS PAIE	15.10	app-coord	ee35522493	10/13	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	602	HORS PAIE	15.10	l4c-anc1-b	d968856ca6	7/9	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	603	HORS PAIE	15.10	l4c-anc2	8b5d5c553e	15/17	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	604	HORS PAIE	15.10	l4c-anc3	e642342e72	10/10	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	605	HORS PAIE	15.10	l4c-d2-b	8f06d54a1d	5/5	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	606	HORS PAIE	15.10	l4c-d3	013b50b65a	819/947	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	607	HORS PAIE	15.10	l4c-k12	db18d2a9a5	22/22	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	587	HORS PAIE	07.10	smart-bilanz	d472464960	110/320	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	588	HORS PAIE	07.10	smart-ketten	599679b655	179/484	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	589	HORS PAIE	07.10	smart-ketten-hosts	fcb39ee7c2	82/288	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	590	HORS PAIE	07.10	smart-lage-ma	0336c5417c	58/331	ABANDONNÉ, PÉRIMÉ
+3	M8 (2e lot) ou M3.smart	591	HORS PAIE	07.10	smart-woerterbuch	a721d10771	90/305	ABANDONNÉ, PÉRIMÉ
