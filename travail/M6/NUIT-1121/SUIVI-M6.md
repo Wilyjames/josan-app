@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 11:38 (Berlin). 1016 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 11:41 (Berlin). 1016 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -967,7 +967,7 @@ Mis à jour : 22/11 11:38 (Berlin). 1016 lots. Page : https://claude.ai/artifact
 | 997 | [clé à juger pour allumage, E2 M3 orja 08:54Z] verwaltung:uk11_betten_gesperrt_1119 + verwaltung:plansperre_zelle_auf_stand_1119 — code en prod, comportement non (n°835) | (prod read_from) | À JUGER : G3, carte CTRL ; hors paie |
 | 1000 | [clés à juger pour allumage, E2 M3 part 2 tmxk/o0iy 09:01Z] plan:nicht_gesendet_hinweis (n°776), perf:start_nach_laden (n°734, HUELLE_DAZU → CTRL), ma:heute_karte_lesung, ma:startpunkt_meldung_lesung — code en prod, comportement derrière une clé AUS | (prod read_from) | À JUGER : G3, carte CTRL ; hors paie |
 | 1009 | [clés à juger pour allumage, M3 0qk5 09:30Z] dokumente:korrektur_feld_recht, kraftstoff:rueckzahlung_ausnahme, lohn:teamleiter_lesen (PAIE, M3), unterkunft:zahlung_monat_fallback | (prod read_from) | À JUGER : G3, carte CTRL, OUI M3 pour la clé paie |
-| 1011 | [MESURE demandée par M3 qvrl 09:34Z, cause des « Schichten disparues »] prod, lecture seule, 14 jours, nombres seuls : (a) Verlauf aenderung_uebertragen en mode ueberschreiben avec personnes > 0, et dont la case portait une autre personne ; (b) state:conf2 « bestaetigt » dont la case porte aujourd'hui une autre personne ou personne, par semaine ; (c) cloches « schicht zugewiesen » / « bitte bestätigen » dont la Schicht n'est pas au serveur ; (d) périodes où la sperre a été an (dates) | — | À FAIRE par M6 APRÈS la pose prod de A : requêtes écrites au bus d'abord, CTRL relit 5 min, begin transaction read only … rollback ; (b) > 0 → M3 juge (correction par l'APP, jamais SQL) |
+| 1011 | [MESURE demandée par M3 qvrl 09:34Z, cause des « Schichten disparues »] prod, lecture seule, 14 jours, nombres seuls : (a) Verlauf aenderung_uebertragen en mode ueberschreiben avec personnes > 0, et dont la case portait une autre personne ; (b) state:conf2 « bestaetigt » dont la case porte aujourd'hui une autre personne ou personne, par semaine ; (c) cloches « schicht zugewiesen » / « bitte bestätigen » dont la Schicht n'est pas au serveur ; (d) périodes où la sperre a été an (dates) | — | (lot bus n1011) REQUÊTES DÉPOSÉES 10:40Z au bus (travail/M6/NUIT-1121/n1011/, 4 fichiers .sql + LISEZ-MOI) ; attend relecture CTRL (5 min), puis lancement read only par M6 — avant : À FAIRE par M6 APRÈS la pose prod de A : requêtes écrites au bus d'abord, CTRL relit 5 min, begin transaction read only … rollback ; (b) > 0 → M3 juge (correction par l'APP, jamais SQL) |
 
 ## Constat à mesurer (14)
 
