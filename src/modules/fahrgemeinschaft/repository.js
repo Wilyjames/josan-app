@@ -20,7 +20,7 @@ import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG, § « LE MOIS CLOS » : 1 domaine sur 26 le
 // consultait). Une Fahrgemeinschaft d'un mois PAYÉ ne se rejuge plus en
 // silence : son « durchgeführt » nourrit l'économie réelle de la Statistik.
-import { abschlussRepository, ABSCHLUSS_KEY } from "../abschluss/repository.js"; import { frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { h3MonateZu, monatVonFahrt, h3ListeSicher } from "./monateZu.js";   // H3 (06.11.2026) : gardes en ligne (monatGeschlossen, l.54) ; tour 3 : mitarbeiterEntfernt (monateZu.js)
+import { abschlussRepository, ABSCHLUSS_KEY } from "../abschluss/repository.js"; import { frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { h3MonateZu, monatVonFahrt, h3ListeSicher } from "./monateZu.js"; import { fgOhneLesungHalt } from "./keineSchreibungOhneLesung1122.js";   // H3 (06.11.2026) : gardes en ligne (monatGeschlossen, l.54) ; tour 3 : mitarbeiterEntfernt (monateZu.js)
 
 export const FAHRG_KEY = "state:fahrgemeinschaft";
 // 04.09.2026, constructeur B — la CORBEILLE de la Fahrt supprimée (règle du
@@ -1385,7 +1385,7 @@ const _fahrgemeinschaften = {
    *  Best-effort et jamais bloquant : un échec ici ne doit pas manger
    *  l'annulation elle-même. */
   async stornoKaskade({ datum, baustelle, eintraege = [] }, akteur) {
-    const alt = await _fahrgemeinschaften.liste();
+    const alt = await _fahrgemeinschaften.liste(); const ohneLesung = fgOhneLesungHalt(FAHRGN_KEY, "stornoKaskade"); if (ohneLesung) return ohneLesung;   // clé AUS fahrgemeinschaft:keine_schreibung_ohne_lesung_1122 (E2 n°700)
     const roh = stornoBetroffeneFgs({ fahrgemeinschaften: alt, datum, baustelle, eintraege });
     // BUGS-947 S133-6 : la cascade ne consultait AUCUNE garde de mois — elle
     // reecrivait donc le statut de Fahrgemeinschaften d un mois arrete. Elle
@@ -1433,7 +1433,7 @@ const _fahrgemeinschaften = {
    *  d'AUJOURD'HUI. Problème trouvé → statut Problem + fiche + cloches
    *  ciblées à id déterministe (elles se remplacent, ne s'empilent pas). */
   async aktualitaetPruefen({ datum, eintraege = [], fahrzeuge = [], sperreFn = null, fuehrerscheine = null }, akteur) {
-    const alt = await _fahrgemeinschaften.liste();
+    const alt = await _fahrgemeinschaften.liste(); const ohneLesung = fgOhneLesungHalt(FAHRGN_KEY, "aktualitaetPruefen"); if (ohneLesung) return ohneLesung;   // idem
     const befunde = [];
     let geaendert = false;
     const neu = [];
