@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 08:23 (Berlin). 970 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:24 (Berlin). 971 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -18,7 +18,7 @@ Mis à jour : 22/11 08:23 (Berlin). 970 sujets. Page : https://claude.ai/artifac
 | Condition avant pose ou allumage | 20 |
 | Constat à faire ou à mesurer | 6 |
 | Clé à allumer (après v8j, jugée par CTRL) | 32 |
-| Fermé · retiré · info | 98 |
+| Fermé · retiré · info | 99 |
 
 ## En prod (314)
 
@@ -957,7 +957,7 @@ Mis à jour : 22/11 08:23 (Berlin). 970 sujets. Page : https://claude.ai/artifac
 | 518 | [clé n°459] team:tausch_403_text_1121 — Un 403 du Tausch donne une ligne calme au lieu du faux message de panne ; texte seul | (prod read_from) | ÉTEINTE en prod — À ALLUMER (tri M6) : valeur "an", procédure l.1390, cmp-paie IDENTIQUE, jugement CTRL, après v8j + son +5 |
 | 519 | [clé n°459] unterkunft:bett_glocke_ein_traeger_1121 — Une seule cloche de lit double au lieu de deux | (prod read_from) | ÉTEINTE en prod — À ALLUMER (tri M6) : valeur "an", procédure l.1390, cmp-paie IDENTIQUE, jugement CTRL, après v8j + son +5 |
 
-## Fermé · retiré · info (98)
+## Fermé · retiré · info (99)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -1056,6 +1056,7 @@ Mis à jour : 22/11 08:23 (Berlin). 970 sujets. Page : https://claude.ai/artifac
 | 467 | [clé n°459] bestaetigung:gehalten_verlauf_1121 — Ligne Verlauf « schicht_<status> » pour la réponse gardée ; fiche : « OUI de M3 requis » ; à vérifier : verlauf:ganz = aus dans la carte pro | (prod read_from) | ÉTEINTE en prod — INERTE — exception M3 (verlauf:ganz = aus, ordre du 15.11) |
 | 582 | [info] branche du n°452 | m8/nuit-homonym-v8k-1122 @ec87168167 | voir n°452 |
 | 583 | [ORDRE DU PROPRIÉTAIRE 07:01Z, via F3/M8 s1y5] « Envoie tt ca a m6 et exige que ca aille immediatemnt en production » — tout ce que M8 a livré : v8j, puis n°452, puis les 34 clés éteintes | — | APPLIQUÉ dans le PLAN DE TRAVAIL en tête de page : v8j (GO CTRL 3idu), sakra ×3, clé 1, n°452 ; 18 clés M8 toutes décidées (16 à allumer, 2 à trancher CTRL) ; M3 a donné tous ses OUI d’avance (s1zj) |
-| 584 | [ORDRE DU PROPRIÉTAIRE, reçu par CTRL 07:11Z] « Tant que le statut du plan de travail n'est pas à jour, vous bloquez le travail de M6. Tant que son contrôle n'est pas à jour, il n'a pas le droit de continuer de travailler. » | — | M6 BLOQUÉ par CTRL 07:11Z : AUCUN geste (pose v8j de 07:21Z suspendue, rappel annulé) jusqu'à la levée écrite de CTRL après « STATUT À JOUR » |
+| 584 | [ORDRE DU PROPRIÉTAIRE, reçu par CTRL 07:11Z] « Tant que le statut du plan de travail n'est pas à jour, vous bloquez le travail de M6. Tant que son contrôle n'est pas à jour, il n'a pas le droit de continuer de travailler. » | — | (lot bus statut-m6) M6 BLOQUÉ par CTRL 07:11Z : AUCUN geste (pose v8j de 07:21Z suspendue, rappel annulé) jusqu'à la levée écrite de CTRL après « STATUT À JOUR » ; statut repris aux commits 3e92e0b2 et 7bdd7997 (08:22-08:25), « STATUT À JOUR » envoyé à CTRL, M3 et M8 |
 | 586 | [ORDRE APRÈS v8j, tranché M3 e7x7 07:08Z à la majorité M3+M8 contre CTRL 005k] 1. v8j + son +5 + (b)(c) + controle-prod ; 2. sakra ×3 ensemble ; 3. clé 1 au_fehlt (volet silence r9-buero au staging fait PENDANT la fenêtre v8j) ; 4. n°452 v8k | — | ADOPTÉ par M6 (CTRL informé) ; un geste prod à la fois |
 | 970 | [info] branche du n°12 | m8/nuit-nachtrag-glocken-fiche-1121 @e9b67ac693 | voir n°12 |
+| 971 | [info] audit E2 des 432 lots hors prod sans décision (M3 yml2, M8 jwdi) | — | (lot bus audit-e2) EN COURS : M8, 3 agents sur les 66 lots paie/temps les plus récents ; AUDIT-432-yml2.tsv dans controle-prod (OUVERT tant que non décidé) ; une ligne par lot dans la section « Lots hors prod sans décision » |
