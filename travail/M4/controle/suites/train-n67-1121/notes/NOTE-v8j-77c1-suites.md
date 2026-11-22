@@ -29,3 +29,5 @@ EXIT 1. 4 fichiers en échec, 1142 passés, 3 sautés (1149). Tests : 5 en éche
 ## CTRL 05:56Z : 52+ bancs LAUF-4 VERTS sur e091 (53 fichiers, 802 tests, 0 rouge) ; condition (c) tenue.
 ## suite-D T7 sur e0915ba8f3 (arbre b6ebca78fa) — 06:01Z
 EXIT 0. 1147 fichiers passés, 2 sautés (1149). 9824 tests passés. 0 rouge. kontrollen ① VERT (le jour 2026-11-26 concorde) ; lot-d4-kosten vert.
+## suite-B T3 sur e0915ba8f3 — 06:04Z
+EXIT 1. 1 fichier en échec, 1147 passés, 2 sautés (1150) ; 0 pending. leser-anker-poser ⑬ VERT (21/21 dans la passe et seul). Seul rouge : garde-p015 (lanceur).
