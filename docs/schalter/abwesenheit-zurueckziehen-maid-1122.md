@@ -15,7 +15,7 @@ Fiches du nom : `app:stammdaten` — `mitarbeiter` (vivants), puis `austritte` s
 ## Câblage
 - `repository.js` : 3 lignes REMPLACÉES (import, signature `maId = null`, garde « fremd »), aucune insérée.
 - `MaAntragZurueckziehen.jsx` : prop `maId` passée à la porte (lignes REMPLACÉES).
-- RESTE : ses appelants (`App.jsx` l.21550 via `AbwesenheitWaechter.Zurueckziehen`, `maTeamB1/GesendetBlatt.jsx`) ne passent pas encore `maId={me && me.id}` (App.jsx : par jeton). D'ici là, sous AN, un homonyme ne peut pas retirer son propre Antrag (refus, côté sûr) ; un nom d'une seule fiche, si.
+- Appelants (M3.w12d, lignes REMPLACÉES) : `App.jsx` (MaAntraege, `AbwesenheitWaechter.Zurueckziehen … maId={me&&me.id}`, App.jsx garde 22520 lignes) ; `TeamMaB1.jsx` → `GesendetBlatt` (`maId={me && me.id}`) → `MaAntragZurueckziehen`. Sous AN, un homonyme retire SON Antrag depuis ces deux écrans. Banc `src/__tests__/m3-w12d-1122/zurueckziehen-appelants.test.jsx` (3 rouges sur 2d9fd46c7c).
 
 ## Basculer
 ```sql
