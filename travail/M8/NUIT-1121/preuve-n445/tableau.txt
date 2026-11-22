@@ -1,0 +1,25 @@
+AN  i-pendant      390 kopf=[] knöpfe-page=[] | karten=['nichtMehr'] | blatt=nichtMehr,satz err=0
+AN  i-pendant     1280 kopf=[] knöpfe-page=[] | karten=['nichtMehr'] | blatt=nichtMehr,satz err=0
+AN  i-apres-fin    390 kopf=[] knöpfe-page=[] | karten=['nichtMehr'] | blatt=nichtMehr,satz err=0
+AN  i-apres-fin   1280 kopf=[] knöpfe-page=[] | karten=['nichtMehr'] | blatt=nichtMehr,satz err=0
+AN  ii-sans-ist    390 kopf=[] knöpfe-page=[] | karten=['nichtMehr'] | blatt=nichtMehr,satz err=0
+AN  ii-sans-ist   1280 kopf=[] knöpfe-page=[] | karten=['nichtMehr'] | blatt=nichtMehr,satz err=0
+AN  ii-avec-ist    390 kopf=[] knöpfe-page=[] | karten=['nichtMehr pst=Ist wird geprüft'] | blatt=nichtMehr,satz err=0
+AN  ii-avec-ist   1280 kopf=[] knöpfe-page=[] | karten=['nichtMehr pst=Ist wird geprüft'] | blatt=nichtMehr,satz err=0
+AN  iii-semaine    390 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=['nichtMehr', 'bestaetigt'] | blatt=- err=0
+AN  iii-semaine   1280 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=['nichtMehr', 'bestaetigt'] | blatt=nichtMehr,satz err=0
+AN  iii-blatt-di   390 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=['nichtMehr', 'bestaetigt'] | blatt=bestaetigt,kannNicht err=0
+AN  iii-blatt-di  1280 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=['nichtMehr', 'bestaetigt'] | blatt=bestaetigt,kannNicht err=0
+AUS i-pendant      390 kopf=[1 Einsatz · 4:00 h] knöpfe-page=['Ablehnen', 'Noch unsicher', 'Bestätigen<'] | karten=['offen'] | blatt=offen,kannNicht,status,nachDer err=0
+AUS i-pendant     1280 kopf=[1 Einsatz · 4:00 h] knöpfe-page=['Ablehnen', 'Noch unsicher', 'Bestätigen<'] | karten=['offen'] | blatt=offen,kannNicht,status,nachDer err=0
+AUS i-apres-fin    390 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=['offen'] | blatt=offen,kannNicht,status,nachDer err=0
+AUS i-apres-fin   1280 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=['offen'] | blatt=offen,kannNicht,status,nachDer err=0
+AUS ii-sans-ist    390 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=[' pst=Ist-Zeit fehlt'] | blatt=kannNicht,nachDer err=0
+AUS ii-sans-ist   1280 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=[' pst=Ist-Zeit fehlt'] | blatt=kannNicht,nachDer err=0
+AUS ii-avec-ist    390 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=[' pst=Ist wird geprüft'] | blatt=kannNicht,nachDer err=0
+AUS ii-avec-ist   1280 kopf=[1 Einsatz · 4:00 h] knöpfe-page=[] | karten=[' pst=Ist wird geprüft'] | blatt=kannNicht,nachDer err=0
+AUS iii-semaine    390 kopf=[2 Einsätze · 8:00 h] knöpfe-page=['Ablehnen', 'Noch unsicher', 'Bestätigen<'] | karten=['offen', 'bestaetigt'] | blatt=- err=0
+AUS iii-semaine   1280 kopf=[2 Einsätze · 8:00 h] knöpfe-page=['Ablehnen', 'Noch unsicher', 'Bestätigen<'] | karten=['offen', 'bestaetigt'] | blatt=offen,kannNicht,status,nachDer err=0
+AUS iii-blatt-di   390 kopf=[2 Einsätze · 8:00 h] knöpfe-page=['Ablehnen', 'Noch unsicher', 'Bestätigen<'] | karten=['offen', 'bestaetigt'] | blatt=bestaetigt,kannNicht err=0
+AUS iii-blatt-di  1280 kopf=[2 Einsätze · 8:00 h] knöpfe-page=['Ablehnen', 'Noch unsicher', 'Bestätigen<'] | karten=['offen', 'bestaetigt'] | blatt=bestaetigt,kannNicht err=0
+AUS v8i = prod 563b (md5 du DOM racine) : 12 / 12
