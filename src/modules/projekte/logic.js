@@ -34,7 +34,7 @@ export const KATALOG_KEY = "state:kundenkataloge";
 // §9.3 (08.08.2026) : « Entwurf → Prüfung → Eingereicht → décision GF ».
 // L'étape « pruefung » manquait — on soumettait au client ce que personne
 // n'avait relu. Elle s'insère ici, dans la SEULE liste de statuts du module.
-export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet", "storniert"];   // AUD-D14-005 (04.11.2026) : le retrait d'un Nachtrag saisi par erreur
+export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet", "storniert"]; export const NACHTRAG_G24_SCHALTER = "projekte:nachtrag_g24_1122";   // AUD-D14-005 (04.11.2026) : le retrait d'un Nachtrag saisi par erreur · G24 n°669 (M8, 22.11) : read_from[...] = "an" → « storniert » libère le candidat comme « abgelehnt », et une Menge < 0 est refusée comme le Betrag ; AUS = avant le lot. Fiche docs/schalter/projekte-nachtrag-g24-1122.md
 export const NACHTRAG_TYP = {
   stunden: "Stunden über Soll",
   funktion_fremd: "Funktion außerhalb des Solls",
@@ -408,7 +408,7 @@ export function budgetStand(projekt, ist, nachtraege = []) {
  *  `vorhandene` = les Nachträge déjà erfasst (leur ref bloque le doublon). */
 export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [] } = {}) {
   if (!projekt || !ist) return [];
-  const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt");
+  const g24 = schalterAn(NACHTRAG_G24_SCHALTER); const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt" && !(g24 && n.status === "storniert"));   // G24 n°669 : sous AN, un Nachtrag storniert ne bloque plus son candidat (des heures saisies par erreur puis stornées reviennent) ; AUS = la ligne d'avant
   const schon = new Set(eigene.map((n) => n.ref).filter(Boolean));
   // PJ-02 (07.11.2026) : les Nachträge saisis AVANT la ref stable portent l'ancienne ref (rang de ligne).
   // Elle bloque encore son candidat tant que la ligne n'a pas bougé (`alt`), et, si elle a bougé,
