@@ -21,6 +21,7 @@ import { unpackWeek, weekEinsaetze, schnappschuss, fingerprint } from "../../lib
 
 const P = "sakra:conf2_team_projektion_1122";
 const G = "sakra:grund_neutral_1122";
+const I = "sakra:ist_projektion_1122";   // 22.11 (M3.smart, 20261122190000) : la projection de l'Ist des collègues
 const KEYS = ["state:conf2", "state:conf", "state:ist", "state:unterkunft", "state:durchfuehrung"];
 const TAG = "KW47";
 const jetzt = new Date();
@@ -100,9 +101,9 @@ async function als(k, fn) {
   await db.exec("set role authenticated");
   try { return await fn(); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
 }
-async function schalter(p, gn) {
-  await db.query("update public.app_config set value = value - $1::text - $2::text where key = 'read_from'", [P, G]);
-  const add = { ...(p ? { [P]: "an" } : {}), ...(gn ? { [G]: "an" } : {}) };
+async function schalter(p, gn, i = false) {
+  await db.query("update public.app_config set value = value - $1::text - $2::text - $3::text where key = 'read_from'", [P, G, I]);
+  const add = { ...(p ? { [P]: "an" } : {}), ...(gn ? { [G]: "an" } : {}), ...(i ? { [I]: "an" } : {}) };
   if (Object.keys(add).length) await db.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(add)]);
 }
 async function messen(k) {
@@ -115,7 +116,8 @@ async function messen(k) {
   }
   return o;
 }
-const ZUSTAENDE = { aus: [false, false], P: [true, false], G: [false, true], PG: [true, true] };
+const ZUSTAENDE = { aus: [false, false], P: [true, false], G: [false, true], PG: [true, true], I: [false, false, true], PGI: [true, true, true] };
+const OHNE_I = ["aus", "P", "G", "PG"]; const MIT_I = ["I", "PGI"];
 const ROLLEN = { sakra: TA, ma: TB, ma2: TC };
 
 beforeAll(async () => {
@@ -130,8 +132,8 @@ beforeAll(async () => {
   await setzen(`plan:week:${TAG}`, WOCHE);
   await setzen("plan:index", [TAG]);
   for (const [key, v] of Object.entries(STATE)) await setzen(key, v);
-  for (const [z, [p, gn]] of Object.entries(ZUSTAENDE)) {
-    await schalter(p, gn);
+  for (const [z, [p, gn, i]] of Object.entries(ZUSTAENDE)) {
+    await schalter(p, gn, i);
     M[z] = {};
     for (const [r, k] of Object.entries(ROLLEN)) M[z][r] = await messen(k);
   }
@@ -219,15 +221,33 @@ describe("585 · le Sakra : durchfuehrung — notiz/akteur/zugeordnetVon fermés
   });
 });
 
-describe("585 · le Sakra : ist — la Schicht entière, AUCUNE clé ne la réduit (fuite qui persiste ; non corrigée ici)", () => {
+//  DELTA NOMMÉ (22.11, M3.smart, 20261122190000) : le constat « AUCUNE clé ne la réduit » n'est plus vrai — la clé
+//  sakra:ist_projektion_1122 la réduit. Sans elle (aus, P, G, PG) : la fuite mesurée reste, mot pour mot (it.fails
+//  gardés). Avec elle (I, PGI) : le test strict PASSE.
+describe("585 · le Sakra : ist — la Schicht entière sans la clé I (fuite) ; réduite sous sakra:ist_projektion_1122", () => {
   const streng = (z) => () => { const m = M[z].sakra["state:ist"]; expect([...m.eigen, ...m.kv, ...m.direkt]).toEqual([]); };
-  for (const z of Object.keys(ZUSTAENDE)) it.fails(`${z} : geprueft et meldung de Test B et Test C passent`, streng(z));
-  it("ce qui passe (tous états) : l'entrée Ist ENTIÈRE des collègues de SA Schicht ; rien de Test D", () => {
-    for (const z of Object.keys(ZUSTAENDE)) {
+  for (const z of OHNE_I) it.fails(`${z} : geprueft et meldung de Test B et Test C passent`, streng(z));
+  for (const z of MIT_I) it(`${z} : plus rien de personnel de Test B ni de Test C`, streng(z));
+  it("ce qui passe SANS la clé I : l'entrée Ist ENTIÈRE des collègues de SA Schicht ; rien de Test D", () => {
+    for (const z of OHNE_I) {
       const i = M[z].sakra["state:ist"].roh;
       expect(Object.keys(i).sort(), z).toEqual([IST_K[TA.maId], IST_K[TB.maId], IST_K[TC.maId]].sort());
       expect(i[IST_K[TB.maId]], z).toEqual(STATE["state:ist"][IST_K[TB.maId]]);
       expect(M[z].sakra["state:ist"].eigen, z).toEqual(["geprueft←test-b", "geprueft←test-c", "meldung←test-b", "meldung←test-c"]);
     }
+  });
+  it("ce qui passe AVEC la clé I : SON entrée entière ; celles des collègues réduites (geprueft { am }, meldung { von, bis, ts }) ; rien de Test D", () => {
+    for (const z of MIT_I) {
+      const i = M[z].sakra["state:ist"].roh;
+      expect(Object.keys(i).sort(), z).toEqual([IST_K[TA.maId], IST_K[TB.maId], IST_K[TC.maId]].sort());
+      expect(i[IST_K[TA.maId]], z).toEqual(STATE["state:ist"][IST_K[TA.maId]]);
+      for (const p of [TB, TC]) expect(i[IST_K[p.maId]], z).toEqual({ von: "07:00", bis: "15:00", pause: 30, plan: 7.5, st: "ok", maId: p.maId, ts: T0,
+        geprueft: { am: T0 }, meldung: { von: "07:00", bis: "15:00", ts: T0 } });
+    }
+  });
+  it("la clé I ne touche ni les Mitarbeiter (leur Ist entière), ni conf2 / durchfuehrung (I seul = aus pour eux)", () => {
+    for (const r of ["ma", "ma2"]) expect(M.I[r]["state:ist"].roh, r).toEqual(M.aus[r]["state:ist"].roh);
+    for (const key of ["state:conf2", "state:durchfuehrung", "state:conf", "state:unterkunft"]) expect(M.I.sakra[key].roh, key).toEqual(M.aus.sakra[key].roh);
+    for (const key of ["state:conf2", "state:durchfuehrung"]) expect(M.PGI.sakra[key].roh, key).toEqual(M.PG.sakra[key].roh);
   });
 });
