@@ -4932,3 +4932,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Bancs : 482 fichiers, 4429 verts. Les 2 seuls rouges sont lauf4/modelle-im-journal (environnement shallow, rouges aussi sur la prod). lauf4/liens, t12 et heritage sont VERTS.
   - Référence : builds/hfB-6fbf1afa6a (139 assets).
   - Pose : staging, mon cmp, prod, mon cmp, puis les clés UNE PAR UNE : hfB-1 (1055) → +5 → hfB-2 (1056) → +5 ; cmp-paie après chacune.
+- 10:15Z · **Hotfix B staging : cmp 140/140 IDENTIQUES** (version 30b7bce5, index-BLOZHjo2.js) contre builds/hfB-6fbf1afa6a → « cmp OK », PROD autorisée.
