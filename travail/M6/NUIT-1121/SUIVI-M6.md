@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 02:05 (Berlin). 442 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 02:12 (Berlin). 442 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -38,7 +38,7 @@ Mis à jour : 22/11 02:05 (Berlin). 442 sujets. Page : https://claude.ai/artifac
 | 14 | uk-datum-reste | m8/nuit-uk-datum-reste-1121 @6ac87f8270 (arbre 9bd72ddd330e) | rendu (lcv6) ; SEUL (App.jsx) sauf avis CTRL ; LAUF 4 jouée ; fusion avec 8 et 12 propre |
 | 15 | DURCH-1 constat sur position périmée | m8/nuit-durch-1-1121 @e195a4b21d | EXCEPTION M3 heyl 00:55Z : REMPLACÉE par la version déjà en prod 71d1beb295 (CTRL 6opd + M8 27ku confirment) ; jamais à poser |
 | 16 | ersetzt-hinweis | m8/nuit-ersetzt-hinweis-1121 @6fb7a1d582 (arbre 38d7d7ff53eb) | EN PROD 09:37:52Z avec HN5 726322de76 (index-DEtoqbm8.js ; clés neuves AUS) ; +5 à 09:43Z |
-| 17 | css-chatname (m + d) | m8/nuit-css-d-chatname-1121 @f21e2a5ec5 (arbre fa730f0a0f07 ; contient b26c4f3315) | CLÉ EN PROD 01:05:00Z statistik:monat_ist_1121 → carte 1050 99af60080750 (= CTRL) ; staging 1038 ; R9 390 px PASS, cmp-paie IDENTIQUE, OUI M3 7n9h ; +5 + 2e cmp à ~01:10Z |
+| 17 | css-chatname (m + d) | m8/nuit-css-d-chatname-1121 @f21e2a5ec5 (arbre fa730f0a0f07 ; contient b26c4f3315) | CLÉ EN PROD 01:05:00Z statistik:monat_ist_1121 → 1050 99af60080750 ; cmp CTRL IDENTIQUE 01:07Z ; +5 VERT 01:10Z ; 2e cmp-paie IDENTIQUE ; CLOSE côté M6 |
 | 18 | CONF2-3 confirmation qui revit | m8/nuit-conf2-3-1121 @579114fa06 | OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 21 | fz-zuordnung-glocke | m8/nuit-fz-zuordnung-glocke-1121 @90db33de18 (arbre e432be523244) | PGlite tables OK (qvs0) ; proposé pour N1 |
 | 22 | maheute-homonym | m8/nuit-pose-homonym-1121 @79757d4384 | OUI M3 sur la tête de pose 79757d4384 (92a1) ; F3 RENDU (nvuf) : lot seul sur 726322, chaîne 0, modules 2004 verts ; → suite + build CTRL, puis pose |
