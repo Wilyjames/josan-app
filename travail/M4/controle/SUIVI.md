@@ -4959,3 +4959,16 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - la fenêtre de la sperre va de 19.11 20:58Z à 20.11 16:14Z et englobe les 13 min éteintes (12:27-12:40Z) : c'est aussi une borne haute.
 - 10:57Z · **k11 sur la prod** : je demande une tête POUSSÉE, et non une fusion locale de M6. M8 fusionne 6fbf1afa6a dans m8/nuit-k11-ziel-teil-1122 (merge, sans force-push) et pousse. Je vérifie que le diff contre 6fbf est égal au diff de k11, puis je fais ma référence de build et le cmp sur ce sha. Raison : le staging et la prod doivent porter un sha traçable au dépôt.
 - 11:03Z · **ORDRE DU PROPRIÉTAIRE à M6 (relayé)** : « Auj c est le dernier jour...tout doit finir auj ». Trains à 13:00Z, 15:00Z, 17:00Z et 19:00Z ; rien n'est reporté ; un relevé AU de plus à +8 h (18:50Z) ; le bilan après 19:00Z. Mon organisation : 3 agents CTRL rejouent les 13 petits lots hors paie, et je juge leurs rapports moi-même. Je fais moi-même les lots paie et temps (678, G15, 766, 862) et k11 fusionné. **Les règles de pose ne changent pas** (e1, bancs, cmp, une clé à la fois, +5).
+- 11:19Z · **ALLUMAGE-1122 (ordre du propriétaire n°1018) : je donne mon GO CTRL sur le principe des PAQUETS, sous conditions.** CONSTAT ASSUMÉ : 52 clés prévues n'étaient pas allumées. Mon contrôle (c) « clés lues contre la carte » le voyait, mais je n'ai pas exigé l'allumage. C'est un écart CTRL.
+  - P1, 25 clés « À ALLUMER », 5 paquets de 5. Vérifié par moi : **les 25 sont lues par le code servi 6fbf1afa6a et absentes de la carte 1058.**
+  - Un paquet = UN update read_from = UN geste ; la carte cible est la mienne ; OUI carte M3. Au +5 : carte relue égale à la cible, cmp-paie IDENTIQUE, erreurs 1 h = 0, compte des cloches sans hausse.
+  - Rouge → on retire le paquet ENTIER. Le paquet suivant attend mon OK sur le +5 du précédent.
+  - **Paquet 1 : carte-cible-P1-1.json = 1063** (1058 + anschlaege:version_signiert, chat:bearbeitung_glocke, datum:klartext_gespeicherte_texte, dispoteam:glocke_hintergrund, fahrgemeinschaft:handfahrten_glocken). md5 d1e5f205cf7a.
+  - P2 (paie) : une clé à la fois, avec cmp-paie. P3 : un paquet, si chaque clé a son banc vert ; je vérifie la lecture par le code avant. P4 : R9 au staging d'abord, puis une par une.
+  - Les 4 à trancher :
+    - kraftstoff:chat_zuruecknehmen_knopf = ÉTEINTE (décidé 08:11Z, n°498) ;
+    - bestaetigung:zellname_fiche = NON M3 paie (n°471) ;
+    - assistent:handbuch_deutsch_titel et storage:mem_version_geparkt : je les tranche sur preuve avant 13:00Z.
+- 11:19Z · **678 @6ffeb16dae (paie, OUI M3 ubrr) : CONFORME CTRL.** 1 commit M8, 0 trailer, base 1b24 ; App.jsx non touché.
+  - Code : sous lohn:freigabe_sperre_401_1122, une lecture des Freigaben tombée sur une session morte → « Freigaben nicht lesbar », verrou FERMÉ. AUS = inchangé. La clé est aussi ajoutée à echtzeitKarte.
+  - Bancs : 77 fichiers, 813 verts. 2 rouges sous charge (banc-spielen durée, leser-anker ④), rejoués seuls : 193/193 VERTS.
