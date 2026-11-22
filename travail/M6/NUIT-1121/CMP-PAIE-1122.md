@@ -41,3 +41,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - T1 pile 1900 @444f0ee967 contre fd93c08627, monde PRODUCTION (lecture, 18:1xZ) : 39 lignes, md5 5000431551ac avant = après : VERDICT : IDENTIQUE
 - T1 POSÉ PROD 18:17:54Z, cmp 1b24a72e31 HEAD monde PRODUCTION (après pose) : VERDICT : IDENTIQUE
 - n°452 COND 3 : 3208db2310 → ec87168167, monde STAGING, clé ma:homonym_kein_namensrueckfall = aus (relevé 19:13:58Z) : 14 lignes, md5 acb703a5678d : VERDICT : IDENTIQUE
+- T2a prod 20:24Z @b325e7ead2 : cmp prod 1b24 HEAD IDENTIQUE ; 444f→b325 IDENTIQUE ; +5 vert (M6)
