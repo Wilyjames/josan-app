@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 04:36 (Berlin). 455 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 04:37 (Berlin). 455 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -277,13 +277,13 @@ Mis à jour : 22/11 04:36 (Berlin). 455 sujets. Page : https://claude.ai/artifac
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | (lot bus n438) EN PROD 02:21:41Z (v8h 563ba21285) — FERMÉE : CTRL, M3 paie, M8 controle-prod ; les 8 clés smart AUS (allumages plus tard, une à une) |
 | 443 | [banc] komm-lesen-seite-pglite ③ instable : faelligkeit.rest_minuten (horloge réelle) non neutralisé, décalé d'1 min entre lecture entière et paginée (suite-A v8h T2 ; 6/6 verts seuls sur v8h et 71d1) | à ouvrir par M8 | (lot bus n443) CONFORME CTRL s247 + OUI M3 ; empilé PILE v8i m6/pile-v8i-1122 @eabe6db5e9 (étage 2, banc seul) |
 | 445 | [constat] DÉFAUT EN PROD (contrôle M8 élargi) : sous planung:bestaetigte_schicht_schutz_1119 = an (relu M6 02:20Z), une Schicht confirmée puis retirée sans renvoi montre encore « offen » + Bestätigen/Ablehnen, « Dein Status », le compte de la semaine et « Nach der Schicht » à la MA ; lots M6 hf-entzogen-karte-1119/-2/-3 jamais posés (15/27 rouges sur 71d1, M8 uw5g) | m6/hf-entzogen-karte-3-1120 @9fbb96ed11 → recalage M8 m8/nuit-entzogen-karte-v8h-1122 | (lot bus n445) CONFORME CTRL + OUI M3 ; PILE v8i @3208db2310 (CONFORME) ; preuve (d) M8 j7i2 CONFORME CTRL 56qp + M3 0f1s (AN : « nicht mehr eingeplant », aucun bouton ; AUS = prod 12/12 md5 DOM ; fremd 0) ; reste la suite complète (lancée 02:56Z), puis GO prod |
-| 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) RENDU M8 m8/nuit-bancs-t44-t45-v8j-1122 @4b7995836a (base 563b ; 9 verts + 1 it.fails attendu ; 0 trailer) ; attend revue CTRL ; v8j |
+| 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) CONFORME CTRL 3wlm (4b7995836a, 2 bancs, 9 + 1 it.fails) ; pour v8j |
 
 ## Dans la pile v8g (en tests) (2)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) EN PROD (v8g) ; clé AUS. Décision M3 ap11/pc4c + CTRL og9y : (d) preuve locale ?demo par M8 (monde inventé) ; HOMONYME par (c) semis staging INSERT-seul revu CTRL + OUI M3, PAS cette nuit ; allumage au plus tôt ce matin avec le propriétaire. Comptage PROD M6 02:39Z : 0 case Sakra orpheline (RENOMMÉE théorique), 1 groupe de 2 homonymes actifs (HOMONYME réel), umbenennen_plan_nachziehen = an |
+| 148 | [constat] rôle Sakra jugé au nom (woche.js:1101, MaPlan.jsx, Plan.jsx) ; « LN fehlt » vise par le nom (ma/lnZiel.js:14, ln/logic.js:646) (7tyt) | — | (lot bus n148) EN PROD (v8g) ; clé AUS. CORRECTION M3 lgx7 + CTRL 3wlm : RENOMMÉE n'est PAS théorique — le rattrapage du plan (umbenennen_plan_nachziehen = an) a 2 trous écrits : (a) session sans droit d'écrire le plan (Verwaltung pure) → seulement un toast ; (b) seules les semaines chargées sont renommées. 0 case orpheline aujourd'hui (02:40Z). Preuve (d) M8 doit montrer (a) et (b) ; recomptage prod le jour de l'allumage ; HOMONYME par (c) ; allumage avec le propriétaire |
 | 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z ; attend M3 (b)+(c) |
 
 ## Train des bancs (5)
