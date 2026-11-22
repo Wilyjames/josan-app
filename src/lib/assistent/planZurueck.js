@@ -13,7 +13,7 @@
 //  second message à la personne : elle n'est plus planifiée.
 // ============================================================
 import { clean } from "../format.js";
-import { PLAN_AKTEUR } from "./planTuer.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js";   // n°1021 (même ligne : ce fichier est cité par numéro de ligne)
+import { PLAN_AKTEUR } from "./planTuer.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // n°1021 (même ligne : ce fichier est cité par numéro de ligne)
 import { dayDate, monthKey, monthLabel } from "../dates.js";
 import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 
@@ -102,7 +102,9 @@ export function planZuruecknehmenTuer(h = {}) {
     const seit = best ? best.marke() : 0;
     let vorRueck = null;
     let angewandt = false;
+    const zeuge = updaterZeuge();   // 22.11 · josan:plan_updater_warten_1122
     h.updateWeek(r.wi, (w) => {
+      zeuge.lief();
       const z = (((w.blocks || [])[r.block] || {}).pers || [])[r.zeile];
       const cell = z && z.perDay ? z.perDay[r.tag] : null;
       if (!cell || !gleichePatch(cell, patch)) return;
@@ -110,6 +112,7 @@ export function planZuruecknehmenTuer(h = {}) {
       Object.assign(cell, r.zurueck);
       angewandt = true;
     });
+    if (!angewandt && zeuge.an && !(await zeuge.warten())) wirf(PLAN_UPDATER_REFUS);
     if (!angewandt) wirf(PLAN_ZURUECK_REFUS.geaendert);
     if (best) {
       const b = await best.warten(r.weekTag, seit);
