@@ -5,7 +5,7 @@ import re, sys, subprocess
 f, prod = sys.argv[1], sys.argv[2]; repo = sys.argv[3] if len(sys.argv) > 3 else "."
 bad = []
 for l in open(f):
-    m = re.match(r'^\| (\d+) \|', l)
+    m = re.match(r'^\| (\d+[a-z]?) \|', l)
     if not m or '[info] branche du' in l: continue
     shas = re.findall(r'@([0-9a-f]{10,40})', l)
     if not shas: continue
