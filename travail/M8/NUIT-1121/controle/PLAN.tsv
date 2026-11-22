@@ -390,3 +390,6 @@ Paquet A n°998 personal.gesundheit_lesen au catalogue (train 19:00Z, en code)	m
 Paquet C n°20 mesure J2 Mitteilung (train 19:00Z, en code)	m8/nuit-mitteilung-loeschen-glocke-mesure-1122
 Paquet F n°390 journal du retrait d un MA avec maId (train 19:00Z, en code)	m8/nuit-retrait-ma-journal-maid-1122
 Paquet E n°453 recalage vitesse 2-7 (train 19:00Z, en code)	m8/nuit-lenteur-recalage-1122
+n°1021 Josan Ausgeführt seulement si gespeichert (M3.smart, revue code M8, train 19:00Z)	m3/hf-assistent-ausgefuehrt-1122
+n°256 gehalten Sie (M3, revue code M8, train 19:00Z)	m3/hf-gehalten-sie-1122
+Paquet P1 n°451 garde abgerechnet mois clos + id de fiche (paie, OUI CODER M3 d2j4, train 19:00Z, en code)	m8/nuit-abgerechnet-garde-1122
