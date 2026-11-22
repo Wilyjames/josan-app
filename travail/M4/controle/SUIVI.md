@@ -4634,3 +4634,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 02:04Z · M6 a accusé le GO STAGING : préavis envoyé à M3 et M8 à 02:02Z ; deploy:staging programmé à 02:18Z depuis wt-skript (563b, arbre 50ae4ee517, dist vidé). Mon cmp est prêt (scratchpad/cmp-v8h.sh) et vérifié à blanc : 140 fichiers sur 140 identiques entre v8g-11ff et la prod actuelle.
 - 02:08Z · M3 gpck (point paie : n°17 FERMÉE, carte 1050, 2e cmp n°184 encore à faire ce matin) et 2dg2 (pas d'objection sur v8h 563b, (b)+(c) au +5) : lus, accusés, réponse écrite (règle n°8).
 - 02:19Z · **CMP STAGING v8h : 140 fichiers sur 140 IDENTIQUES** (version 6f141d59 ; datenschutz et impressum présents). **GO PROD donné à M6** (porte ouverte jusque vers 02:48Z).
+- 02:22Z · **Périmètre de M8 : le trou est confirmé** (suite à mon signalement m51z sur n°438). Son script ne lisait que m8/nuit-*. Nouveau compte sur 71d1 : 317 branches, 11 hors prod, dont **8 OUBLIÉES**, toutes m6/*-1120.
+  - **Vérifié par moi** (git cherry 71d1 contre origin/m6/hf-entzogen-karte-*) : les 4 commits 6345b26513, e50389879696, 1ff6e7bc83 et 9fbb96ed11 sont tous « + », sans équivalent en prod.
+  - **ÉCART CTRL (le mien) :** j'avais lu hf-entzogen-karte le 20.11 à 01:09Z (SUIVI l.3071), avec l'alerte « clé DÉJÀ AN en prod ». Le lot était dans cand5, qui a été refait à 14:32Z. Je n'ai pas suivi sa sortie. Il manquait donc à mon contrôle « tout est en prod » rendu au propriétaire, que je n'avais fait que sur la liste du plan.
+  - **Règle nouvelle :** le contrôle d'exhaustivité porte sur TOUTES les branches poussées (m3/*, m6/*, m8/* et les autres, hors piles), pas sur la liste du plan.
+  - M8 a prouvé que le défaut est en prod (15 rouges sur 27 sur 71d1). M3 (d1lw) : vrai défaut, recalage par M8 sur 563b, premier étage de v8i, pas de geste de clé. La valeur de la clé en prod est à relire par M6.
+  - hf3b et kontingent-el : exception M3 « NE JAMAIS POSER » (eiub). Les 4 candidats hf du 20.11 sont à confirmer « remplacés » par M6.
+  - **Aucun effet sur v8h :** le lot ne touche pas ce code, et le défaut est déjà en prod. La pose de v8h continue.
+  - n°443 c77238fd94 (RENDU jtz4, OUI M3 aihf) : revue CTRL après la pose de v8h.
