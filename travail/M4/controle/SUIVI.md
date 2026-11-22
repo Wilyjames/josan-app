@@ -5206,3 +5206,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Prod : migration 190000, avec md5 avant = celui du staging (relevé M6) puis après (daa3dda3…), deploy, mon cmp. Clés ÉTEINTES ; la clé de 1028 ensuite, avec sa carte.
   - n°452, redaté en 20261122200000 (m3/hf-452-redate-1122 @1704eca87b, corps identiques) : en T2b, revue sur sa tête.
 - 20:32:57Z · **T2a EN PROD : cmp CTRL 140/140 IDENTIQUES sur les deux domaines** (mesuré à 20:31:23Z, index-DXjoHHli.js). Migration 190000 : 15f8 → daa3 (= staging). Carte 1118 inchangée. statut-perime (b325) = 0. **PROD = b325e7ead2** ; retour code = redeploy 444f0ee967, puis l'inverse de 190000.
+- 20:33:10Z · **Carte s8-01 sakra:ist_projektion_1122 (n°1028, fuite ist) = 1119** (carte réelle 1118 + 1 clé ; clé lue par la migration 190000 en prod). Conditions : OUI carte M3 ; au +5, le banc M3 contre la prod (le Sakra ne reçoit plus geprueft ni meldung des collègues) ; cmp-paie IDENTIQUE.
