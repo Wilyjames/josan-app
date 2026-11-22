@@ -4785,3 +4785,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Manques relevés dans FILE.md : ordre « tout en prod immédiatement » ; décision « Oui allume » sakra ×3 ; 44 lots M3 hors prod ; n°526 ; n°81 w1b-projektion ; état de v8j à 07:09Z ; heure de republication de la page.
   - Levée seulement après ma vérification ligne par ligne.
   - **Règle permanente nouvelle :** à chaque relève, je contrôle que le statut de M6 (FILE.md et page) reflète les derniers messages et gestes ; sinon, blocage.
+- 07:11Z · **Relève à 3 contrôles (règle nouvelle).**
+  - STATUT M6 : en retard, BLOCAGE MAINTENU (M3 et M8 bloquent aussi).
+  - PROD : v8i 3208 (index-BgozErTj), aucun geste pendant le blocage.
+  - BRANCHES : l'audit de M3 (csm6) donne **432 branches hors prod sans décision (385 lots, 198 paie/temps), sur tous les auteurs du 24.10 au 22.11**. **ÉCART CTRL majeur, reconnu** : c'est le contrôle d'exhaustivité que je devais faire.
+  - Méthode E2 acceptée. Hors paie (187) : CTRL décideur avec M6, règle fixée d'avance, sondage 1 sur 10 rejoué par moi.
+  - **n°452 : mes bancs VERTS** (157 fichiers, 2031 tests). Ordre après v8j (majorité 9jvx) : sakra ×3, puis au_fehlt, puis n°452.
