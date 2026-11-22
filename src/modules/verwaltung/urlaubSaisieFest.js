@@ -51,7 +51,7 @@ export async function urlaubAnspruchAusFiche(maId, urlaubTage, akteur = null) {
   return verwaltungRepository.urlaubSpeichern(maId, {
     anspruch: wert, genommen: +k.genommen || 0, uebertrag: +k.uebertrag || 0,
     jahr: +k.jahr || new Date().getFullYear(),
-    basis: { anspruch: k.anspruch ?? "", genommen: +k.genommen || 0, uebertrag: +k.uebertrag || 0 }, ...(luAn(LU_SCHALTER.OP_ID_EINMAL) ? { opId: urlaubOpJeton() } : {}),   // P1 P43 v2 (AN) : un jeton par saisie de la fiche
+    basis: { anspruch: k.anspruch ?? "", genommen: +k.genommen || 0, uebertrag: +k.uebertrag || 0, ...(luAn(LU_SCHALTER.OP_GEDAECHTNIS) ? { opsNr: +k.urlaubOpsNr || 0 } : {}) }, ...(luAn(LU_SCHALTER.OP_ID_EINMAL) ? { opId: urlaubOpJeton() } : {}),   // P1 P43 v2 (AN) : un jeton par saisie de la fiche
   }, akteur);
 }
 
