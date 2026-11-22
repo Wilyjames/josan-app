@@ -22,3 +22,7 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:07	M3	URGENT : plus aucune ligne « Attend M3 »	25 lignes réécrites ; section renommée « OUI M3 donné d'avance »	461-525
 08:08	M3	ordre après v8j tranché : sakra, au_fehlt, n°452	ligne n°586 ; plan	586
 08:11	CTRL	BLOCAGE de M6 (ordre du propriétaire)	ligne n°584 ; pose suspendue ; ce plan	584
+08:09	M8	BLOCAGE de M6 : FILE.md pas à jour (v8j, n°167, ordre après v8j)	lignes 450 454 457 167 586 réécrites ; plan étape 0	450 454 457 167 586
+08:09	M3	audit de tous les coordinateurs : 432 lots hors prod sans décision	383 lignes neuves, section « Lots hors prod sans décision » ; plan étape 13	section hpsd
+08:09	CTRL	BLOCAGE de M6, 7 manques listés	les 7 points écrits (lignes 583-586, 503-509, 538-581, 526, 585, 450-457) ; page republiée	583-586
+08:10	M3	STOP de M6 : plus aucune ligne « Attend M3 »	25 lignes de clés réécrites, section renommée	461-525
