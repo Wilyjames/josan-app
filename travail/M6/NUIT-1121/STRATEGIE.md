@@ -46,6 +46,7 @@ Total exact : 432 = 47 couverts + 119 absorbés + 265 à réécrire si défaut +
 - Les 2 recomptes de n°167, en lecture seule (requêtes vérifiées par CTRL), et la 2e comparaison de paie de n°184, avant 10:00.
 - 0 + 0 + identique = OUI de M3 pour clôturer novembre.
 ## 7. Le contrôle
+- Ordre du propriétaire (09:2xZ) : FILE.md et le bus sont à jour AVANT chaque geste ; la page est republiée à chaque geste prod, à chaque ordre du propriétaire, sinon toutes les 30 min (pas à chaque message).
 - À chaque pose, M8 lance controle-prod-m8.sh <commit> <carte JSON> à +5 (branches de 48 h, clés de la nuit, audit 432 sans fenêtre de temps). M8 balaie aussi FILE.md à chaque POINT, toutes les lignes, sous-numéros compris (n°22b…). Un écart = blocage M8, au même titre que CTRL et M3.
 - La machine est nettoyée régulièrement (anciens dist, worktrees et fichiers temporaires inutiles), sans toucher wt-hf3, wt-n3, wt-skript ni wt-pose.
 - FILE.md et cette page sont mis à jour AVANT chaque geste.
