@@ -5100,3 +5100,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Prod : migration 1019b avec md5 avant (= 8b10, mon relevé de 12:30Z), deploy, mon cmp. TOUTES les clés neuves restent ÉTEINTES : lohn et lnw pause_deklariert (s'allument ensemble selon M3), antraege ohne maid, ueberwachung:kosten_abteilung. Le hotfix n°1020 s'allume ensuite seul, avec sa carte (ordre du propriétaire).
   - Je n'ai pas revu un par un ad41, 68b2, bc0d et cb81 : CONFORMES à 2 sur 3 (M3 + M8) ; mon verdict s'appuie sur les bancs de la pile.
 - 15:51:25Z · Relève. statut-perime (bc4c) = 0. **Chaîne s2 : les +5 de s2-01 à s2-05 sont CONFORMES** ; chaque carte relue = sa cible clé par clé (1087, 1088, 1089, 1090, 1091 ; 0 écart). handbuch_deutsch_titel, plan_tor, kollision_gehalten, entfernt_wieder_senden et erinnern_glocke sont EN PROD et ALLUMÉES. s2-06 (chats_autor + knopf) et s2-07 (krank_datum) : +5 attendus. Pile 17:00Z : GO prod donné à 15:50Z.
+- 16:05:59Z · **Chaîne s2 TERMINÉE** (16:01:54Z) : les +5 de s2-06 (chats_autor + knopf, 1093) et de s2-07 (krank_datum, 1094) sont CONFORMES, carte relue = cible, 0 écart.
+- 16:05:59Z · **PILE 17:00Z EN PROD : cmp CTRL 140/140 IDENTIQUES sur les deux domaines** (mesuré à 16:04:15Z, index-CAgI4k_b.js). Migration 1019b : 8b10 → 040c (= staging). PROD = fd93c08627 ; retour code = redeploy bc4cd2320d, puis l'inverse de 20261122140000. statut-perime (fd93) = 0.
+- 16:05:59Z · **Mes cartes s2-08, s2-09 et s2-10 (base 1094, sans kosten) ne valent PLUS** : l'ordre a changé, et elles ne sont pas réécrites. **Chaîne s3 NEUVE sur la carte réelle 1094** (carte-prod-s2-07-krank-datum-plus5.json) :
+  - s3-01 ueberwachung:kosten_abteilung_1122 = 1095 (n°1020, ordre du propriétaire) ;
+  - s3-02 zeit:lohn_pause_deklariert_1122 + zeit:lnw_pause_deklariert_1122, même geste (OUI M3, paie : cmp-paie AVANT/APRÈS obligatoire) = 1097 ;
+  - s3-03 bestaetigung:gehalten_verlauf_1121 = 1098 (inerte tant que verlauf:ganz = aus) ;
+  - s3-04 sakra:conf2_team_projektion_1122 = 1099 (conditions M3 : OUI carte avant, R9 staging en lecture) ;
+  - s3-05 sakra:grund_neutral_1122 = 1100, seulement APRÈS le +5 de s3-04.
+  antraege:ohne_maid_name_eindeutig_1122 (1019b) : sa carte viendra après le R9 de dépôt MA exigé par M3.
