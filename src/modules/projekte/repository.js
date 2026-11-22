@@ -22,7 +22,7 @@ import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 import { notificationsRepository } from "../notifications/repository.js";
-import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";   // LOT G 3 (11.11.2026)
+import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";   // LOT G 3 (11.11.2026)
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
@@ -626,7 +626,7 @@ const _projekteRepositoryRoh = {
   async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
     betrag = 0, begruendung = "", dateien = [], positionen = null, nrKunde = "", clientRequestId = "" }, akteur) {   // T51 W5 : nrKunde (« Nr. beim Auftraggeber »), clientRequestId (un geste = un Nachtrag : rejoué, même après Prüfung, il retrouve SON Nachtrag)
     if (!projektId) throw new Error("Projekt fehlt");
-    if (!clean(betreff)) throw new Error("Betreff angeben"); if (+betrag < 0) throw new Error("Betrag darf nicht negativ sein");   // audit 11.11 : même règle que nachtragAendern — un Nachtrag à −500 € se saisissait, puis ne se modifiait plus
+    if (!clean(betreff)) throw new Error("Betreff angeben"); if (+betrag < 0) throw new Error("Betrag darf nicht negativ sein"); if (schalterAn(NACHTRAG_G24_SCHALTER) && +menge < 0) throw new Error("Menge darf nicht negativ sein");   // audit 11.11 : même règle que nachtragAendern — un Nachtrag à −500 € se saisissait, puis ne se modifiait plus · G24 n°669 (M8, 22.11), sous `projekte:nachtrag_g24_1122` : la Menge suit la même règle (AUS : une Menge < 0 s'enregistre, comme avant)
     let neu = null; const nrAnfrage = nachtragAnfrage();   // LOT G 3 : une demande par geste — le rejeu de la file garde le même numéro
     let schon = null;
     await sSeriell(NACHTRAG_KEY, async () => {
@@ -780,7 +780,7 @@ _projekteRepositoryRoh.nachtragAendern = async function nachtragAendern(id, feld
       throw new Error("Nur ein erfasster oder in Prüfung befindlicher Nachtrag lässt sich ändern — beim Kunden eingereicht, geht er erst zurück zur Prüfung.");
     const neu = {};
     if ("betreff" in felder) { neu.betreff = clean(felder.betreff); if (!neu.betreff) throw new Error("Betreff angeben"); }
-    if ("menge" in felder) neu.menge = +felder.menge || 0;
+    if ("menge" in felder) { neu.menge = +felder.menge || 0; if (neu.menge < 0 && schalterAn(NACHTRAG_G24_SCHALTER)) throw new Error("Menge darf nicht negativ sein"); }   // G24 n°669 (M8, 22.11) : sous `projekte:nachtrag_g24_1122`, même règle que le Betrag ci-dessous ; AUS = la ligne d'avant
     if ("einheit" in felder) neu.einheit = clean(felder.einheit);
     if ("betrag" in felder) {
       const b = Math.round((+felder.betrag || 0) * 100) / 100;
