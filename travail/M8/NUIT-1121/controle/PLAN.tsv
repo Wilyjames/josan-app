@@ -419,3 +419,5 @@ T2 mesure n°1008b Urlaub (banc seul)	m8/nuit-mesure-1008b-urlaub-1122
 T2 PAIE Lohn maId RENDU @6b2936236a (revue M3)	m8/nuit-lohn-gruppe-maid-1122
 T2 n°1001 RENDU @13fa4823ed (revue M3/CTRL)	m8/nuit-rollenrechte-baseline-1122
 19:25Z 548 levée par propriétaire (Opus 5.5) ; p1/p4 reprises
+T2a PILE (prod 20:30Z)	m8/pile-2130-1122
+20:06Z T2a @bc08408faf = +452 +1029 +1001 ; bancs p2
