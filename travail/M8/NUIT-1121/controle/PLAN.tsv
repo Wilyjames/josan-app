@@ -468,3 +468,4 @@ T5 w13b-propre @d433df9d55 + w13c-propre @71e2d159c0 CONFORME M8.p5 (D1/D2/D3 le
 T4q @0e477da046 = T4 propre sans w10e (9 rouges AN) ; ne pas poser d7ac	m8/pile-2245-t4q-1122
 T5 w10e-propre : bancs m3-w10/w11/w12 à aligner (lecteur lohnGruppeQuelle)	m3/w10e-propre-1122
 REMPLACÉE par T4q	m8/pile-2245-t4p-1122
+T4q TÊTE @0e477da046 (p2 3892/3893, t40 préexistant) GO sous accord CTRL	m8/pile-2245-t4q-1122
