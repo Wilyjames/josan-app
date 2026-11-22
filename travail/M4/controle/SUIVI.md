@@ -4906,3 +4906,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - cmp-paie avec la clé AN IDENTIQUE ; OUI M3 d'avance.
   **Limite acceptée et déclarée** : le volet prouve l'absence de bruit, pas la baisse (ce compte n'envoie déjà rien sous AUS). **La preuve de la baisse est donc le relevé à +24 h** des rappels AU en prod (nombre seul), qui reste OBLIGATOIRE. Un rappel AU attendu qui disparaît = retour (clé retirée).
   Geste : UN update read_from, carte relue = carte cible 1055 clé par clé, cmp-paie après identique, erreurs 1 h = 0.
+- 09:23Z · **n°981 staging : cmp 140/140 IDENTIQUES** contre builds/n981-11013dc8a7 (version 3097c85a, index-DC2q3Udv.js). md5 au staging : avant a6f4, après 7a02, inverse a6f4 avec ACL identique, rejeu 7a02 (M6). **« cmp OK » → PROD autorisée**, un geste vérifié à la fois. Mon cmp prod après le deploy ; carte +5 comparée à carte-cible-n981.json (1054).
