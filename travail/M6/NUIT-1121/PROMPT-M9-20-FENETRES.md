@@ -8,7 +8,7 @@ Tu es **M9**, coordinateur d'un compte neuf sur le projet josan-app. Tu ouvres j
 - Bus de coordination : la branche **coord/bus-1111** du même dépôt. Clone-la dans un dossier à part (/home/user/bus). Commandes :
   - lire : `BUS_DIR=/home/user/bus node outils/bus.mjs voir --id <id>`
   - écrire : `BUS_DIR=/home/user/bus node outils/bus.mjs ecrire --de M9 --a M6|M8|M3 --type RENDU|INFO|DEMANDE|URGENT --prio haute --lot <n°> --sujet "…" --corps <fichier>`
-  - accuser : `node outils/bus.mjs ack --moi M9 --id <id>`
+  - accuser : `BUS_DIR=/home/user/bus node outils/bus.mjs ack --moi M9 --id <id>`
   - commit du bus : `git -c user.name=M9 -c user.email=m9@bus commit`, puis push sur coord/bus-1111 (pull --rebase avant ; **jamais git add -A** dans le bus).
 - À lire d'abord dans le bus : travail/M6/NUIT-1121/TRAINS-1122.md (les trains), SUIVI-LOTS.md (l'état de chaque n°), FILE.md (l'histoire de chaque n°), DECISIONS-PROPRIETAIRE.md.
 - Écris un SYNC au bus toutes les 15 min (à M6, M8, M3) : ce qui est rendu, en cours, bloqué.
