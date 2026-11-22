@@ -28,7 +28,7 @@ import { clean } from "../../lib/format.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { MINDEST_PFLICHT_AB } from "../../lib/lohn.js";
-import { setLohnSonderfaelle, lohnSonderfallKey } from "./logic.js"; import { lohnSonderfallNameSchreiben } from "./lohnGruppeMaId.js";   // M3.w13b · lohn:gruppe_maid_1122
+import { setLohnSonderfaelle, lohnSonderfallKey } from "./logic.js"; import { lohnSonderfallNameSchreiben } from "./lohnGruppeMaId.js";   // M3.w13b/w13c · lohn:gruppe_maid_1122
 import { tt } from "../../i18n.js";
 
 export const LOHN_SONDERFALL_KEY = "state:lohnsonderfall";
@@ -76,7 +76,7 @@ const _roh = {
     const mz = await monatZu(tag.slice(0, 7));
     if (mz) throw new Error(mz);
     const karte = await karteLesen();
-    const key = lohnSonderfallKey(await lohnSonderfallNameSchreiben({ name, maId, sdLesen: async () => (await import("../../lib/lohnsaetze.js")).stammdatenLesen() }), tag);   // M3.w13b : AUS = `name` (aucune lecture) ; AN et nom partagé, « #<maId> »
+    const key = lohnSonderfallKey(await lohnSonderfallNameSchreiben({ name, maId, alt: false, sdLesen: async () => (await import("../../lib/lohnsaetze.js")).stammdatenLesen() }), tag);   // M3.w13b : AUS = `name` (aucune lecture) ; AN et nom partagé, « #<maId> »
     const alt = karte[key] || null;
     const eintrag = { grund: clean(grund), akteur: akteurVon(akteur), ts: new Date().toISOString() };
     const neu = { ...karte, [key]: eintrag };
@@ -112,14 +112,14 @@ const _roh = {
    *  lever change la paie du jour autant que poser, et un geste d'argent sans
    *  grund n'est pas exploitable (relevé par la revue du train 2, 22.10 :
    *  la docstring promettait le motif, la porte ne l'exigeait pas — G1). */
-  async aufheben({ name, maId = null, datum, grund = "", akteur } = {}) {
+  async aufheben({ name, maId = null, alt: altName = false, datum, grund = "", akteur } = {}) {   // w13c : `alt` lève l'ANCIENNE entrée « nom|jour » (AN, nom partagé)
     const tag = tagVon(datum);
     if (!clean(name) || !tag) throw new Error(SONDERFALL_TAG_FEHLT);
     if (!clean(grund)) throw new Error(SONDERFALL_GRUND_FEHLT);
     const mz = await monatZu(tag.slice(0, 7));
     if (mz) throw new Error(mz);
     const karte = await karteLesen();
-    const key = lohnSonderfallKey(await lohnSonderfallNameSchreiben({ name, maId, sdLesen: async () => (await import("../../lib/lohnsaetze.js")).stammdatenLesen() }), tag);   // M3.w13b : AUS = `name` (aucune lecture) ; AN et nom partagé, « #<maId> »
+    const key = lohnSonderfallKey(await lohnSonderfallNameSchreiben({ name, maId, alt: altName, sdLesen: async () => (await import("../../lib/lohnsaetze.js")).stammdatenLesen() }), tag);   // M3.w13b : AUS = `name` (aucune lecture) ; AN et nom partagé, « #<maId> »
     const alt = karte[key] || null;
     if (!alt) return null; // rien à lever — pas d'acte vide au journal
     const neu = { ...karte };
