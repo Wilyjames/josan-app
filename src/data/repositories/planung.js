@@ -519,8 +519,8 @@ export function istRechtRefus(error) {
 /** La semaine dépliée relue des tables, ou `null` si elle n'y est pas encore
  *  — ou si le serveur refuse le droit de la lire (Mitarbeiter, Statistiker). */
 async function tabellenLesen(tag) {
-  const supabase = await sb();
-  const { data, error } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_woche_lesen", { p_tag: tag }), sig), tag);   // W2 S03 — lecture bornée, fetch coupé
+  const supabase = await sb(); const _efG = _efLesenStart(tag);   // M3 22.11 planung:schreiben_eine_in_flug_1122 (fin du fichier) : AUS → null, rien ne change
+  const { data, error } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_woche_lesen", { p_tag: tag }), sig), tag); if (!error && _efUeberholt(tag, _efG) && !arguments[1]) return tabellenLesen(tag, true);   // W2 S03 — lecture bornée, fetch coupé
   if (istRechtRefus(error)) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); return null; }
   wurf(error, "plan_woche_lesen");
   if (!data || !data.woche) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); return null; }
@@ -533,13 +533,13 @@ async function tabellenLesen(tag) {
  *  autres Kästen. Un refus lève une erreur qui porte son `code`. */
 async function tabellenSchreiben(tag, week, ...basisRejeu) {   // H2 · planung.js:1377 : `basisRejeu` = les empreintes de la MISE EN FILE (rejeu), jamais celles relues à l'instant
   const supabase = await sb();
-  const { data, error } = await _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
+  const { data, error } = await _efFlug(tag, () => _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
     p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: basisRejeu.length ? basisRejeu[0] : _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
-  });
+  }));   // M3 22.11 planung:schreiben_eine_in_flug_1122 (fin du fichier) : AN → une écriture en vol par semaine, p_gelesen lu au DÉPART ; AUS → appel immédiat, comme avant
   wurf(error, "plan_woche_schreiben");
   // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
   // empreintes, pour que l'essai suivant ne se refuse pas une seconde fois.
-  if (data && data.gelesen) { _gelesen.set(tag, data.gelesen); _rohMerken(tag, data); } kvVomServerMerken(tag, data);   // FRISCHE WOCHE · UMZUG D9 (fin du fichier)
+  if (data && data.gelesen) { _gelesen.set(tag, data.gelesen); _rohMerken(tag, data); _efGeschrieben(tag); } kvVomServerMerken(tag, data);   // FRISCHE WOCHE · UMZUG D9 (fin du fichier)
   if (!data || data.ok !== true) {
     const code = (data && data.code) || "unbekannt";
     const e = new Error((code === "monat_geschlossen" && data.meldung) || PLAN_TABELLEN_REFUS[code] || `plan_woche_schreiben: ${code}`);   // T14 : la phrase du serveur NOMME le mois ; archivage : sa phrase
@@ -913,7 +913,7 @@ const _planungRepositoryRoh = {
     // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
     const rf = await planRechtFehler(tag, week);
     if (rf) throw new Error(rf);
-    await wocheAblage.ablegen(tag, week); planGeschriebenMelden(tag);   // R3.3 · Perf P2 : même signal que wocheSchreiben
+    await _efGeste(tag, () => wocheAblage.ablegen(tag, week)); planGeschriebenMelden(tag);   // R3.3 · Perf P2 : même signal que wocheSchreiben
   },
 
   // ------------------------------------------------------------
@@ -949,10 +949,10 @@ const _planungRepositoryRoh = {
     // SANS BASE DE CONFIANCE, PAS DE FUSION. n°428 : une page périmée ne
     // réécrit pas sans condition — et la condition, c'est la base.
     if (!basis && !ausServer) {   // K4-DUPLIKAT : avec `ausServer`, la condition EST la relecture
-      const geschrieben = await wocheSchreiben(tag, week, "server");
+      const geschrieben = await _efGeste(tag, () => wocheSchreiben(tag, week, "server"));
       return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: kvHinweise(tag) };
     }
-    return sSeriell("plan:week:" + tag, async () => {
+    return _efGeste(tag, () => sSeriell("plan:week:" + tag, async () => {   // M3 22.11 (fin du fichier) : AN → la même file par semaine que writeWeek
       const server = await this.readWeek(tag, { ohneKv: true });   /* P122 : sous EIN, la sauvegarde ne relit pas la copie KV */ const meins = ausServer ? ausServer(server) : week; if (!meins) { basisZurueck(tag, basis); return { gespeichert: false, zusammengefuehrt: false, abgelehnt: true, woche: null, uebernommen: [], konflikte: [], hinweise: [] }; }   // K4-DUPLIKAT : deux postes dupliquent → le second ne fusionne pas sa copie par-dessus celle de l'autre
       // Le second enregistrement qui ne change rien ne part pas : il ne ferait
       // que consommer une version et réveiller le CAS du voisin (K1690).
@@ -985,7 +985,7 @@ const _planungRepositoryRoh = {
         gespeichert: true, zusammengefuehrt: true, woche: geschrieben || f.ergebnis,
         uebernommen: f.uebernommen, konflikte: f.konflikte, hinweise: [...f.hinweise, ...kvHinweise(tag)],
       };
-    });
+    }));
   },
 
   /** Les conflits que la dernière fusion de ce tag n'a pas tranchés — `null`
@@ -2149,3 +2149,78 @@ function _elGleichMerken(tag, ausTabellen, ausKv) {
 /** Banc : l'état des marques (lecture seule) et leur remise à zéro. */
 export function _elBekanntFuerBank(tag) { const m = _elBekannt.get(tag); return m ? { ...m } : null; }
 export function _elFuerBank() { _elBekannt.clear(); }
+
+// ============================================================
+//  M3 NUIT 22.11 · read_from["planung:schreiben_eine_in_flug_1122"] (AUS) —
+//  UNE ÉCRITURE EN VOL PAR SEMAINE ; UNE LECTURE PÉRIMÉE NE REMET PAS DE
+//  VIEILLES EMPREINTES.
+//
+//  LE DÉFAUT (mesuré sur la prod 1b24a72e31, bancs m4/hotfix-1115-plan-doppel
+//  et -perf) : `writeWeek` (persistAll, baustelleCascade, laufendeWoche…) part
+//  HORS de la file `sSeriell` de `writeWeekZusammengefuehrt` et rejoint
+//  `tabellenSchreiben` sans règle. Deux écritures du MÊME poste sur la même
+//  semaine volent ensemble avec les MÊMES empreintes (`_gelesen`) : le serveur
+//  (CAS par Kasten) prend la 1re et refuse la 2e `kasten_geaendert` — « von
+//  jemand anderem geändert … NICHT gespeichert ». Variante : une lecture partie
+//  AVANT ma propre écriture revient APRÈS et remet les empreintes d'avant ; la
+//  saisie suivante est refusée.
+//
+//  SOUS AN :
+//   ① `_efGeste` : writeWeek, la branche « sans base » et la file `sSeriell` de
+//     writeWeekZusammengefuehrt passent par UNE file par semaine (le geste
+//     entier : relecture, fusion, écriture). Une écriture directe ne se glisse
+//     plus entre la relecture et l'écriture d'une fusion. `sSeriell` n'est pas
+//     ré-entrant et rejoue (mitWiederholung) : writeWeek n'y entre PAS, la file
+//     ① l'entoure de l'extérieur. Aucun geste n'attend un geste du même tag de
+//     l'intérieur (pas d'interblocage).
+//   ② `_efFlug` : au point où TOUS les chemins se rejoignent (tabellenSchreiben,
+//     aussi le rapprochement de lecture et le rejeu hors ligne), un seul appel
+//     au serveur en vol par semaine ; `p_gelesen` est lu au DÉPART, donc les
+//     empreintes que l'écriture précédente vient de rendre. `basisRejeu` (rejeu
+//     de la file) reste tel quel.
+//   ③ `_efGen` : chaque réponse d'écriture qui pose des empreintes avance un
+//     compteur par semaine. Une lecture (`tabellenLesen`) dépassée par une telle
+//     réponse ne pose RIEN (ni empreintes, ni Kästen bruts) et relit une fois :
+//     semaine et empreintes rendues restent du même instant (jamais « semaine
+//     d'avant + empreintes neuves », qui écraserait ma saisie). Dépassée une
+//     seconde fois : comportement d'aujourd'hui.
+//   ④ Rien ne bloque l'écran : une semaine n'attend jamais une autre ; l'attente
+//     de l'écriture précédente est bornée (`_efWarteMs`) — au-delà, on part
+//     comme aujourd'hui. Un refus de la précédente ne bloque pas la suivante.
+//  LA GARDE RESTE : un AUTRE utilisateur qui a écrit entre-temps change les
+//  empreintes du serveur ; mon écriture part sur les miennes et reste refusée
+//  `kasten_geaendert`.
+//  AUS (clé absente, ou toute valeur autre que "an") : `_efGeste`/`_efFlug`
+//  appellent tout de suite, `_efLesenStart` rend null, `_efGeschrieben` ne fait
+//  rien — octet pour octet le comportement d'aujourd'hui.
+//  Fiche : docs/schalter/planung-schreiben-eine-in-flug-1122.md
+//  Banc  : src/__tests__/m3-nuit-plan-doppel-1122/plan-doppel-eine-in-flug.test.js
+//  Défini ici, en bas : les lignes du haut sont citées par numéro (remplacées une pour une).
+// ============================================================
+export const PLAN_EINE_IN_FLUG = "planung:schreiben_eine_in_flug_1122";
+export function planEineInFlugAn() { try { return !DEMO && _schalterAn(PLAN_EINE_IN_FLUG) === true; } catch { return false; } }
+const _efGesten = new Map();   // tag -> fin du dernier geste d'écriture (jamais rejetée)
+const _efFluege = new Map();   // tag -> fin du dernier appel d'écriture au serveur (jamais rejetée)
+const _efGen = new Map();      // tag -> nombre de réponses d'écriture qui ont posé des empreintes
+let _efWarteMs = 15000;        // borne de l'attente de la précédente (le serveur coupe à 8 s)
+function _efWarten(vorher) {
+  let t = null;
+  const frist = new Promise((r) => { t = setTimeout(r, _efWarteMs); });
+  return Promise.race([vorher, frist]).then(() => { clearTimeout(t); });
+}
+function _efKette(karte, tag, los) {
+  if (!planEineInFlugAn()) return los();
+  const vorher = karte.get(tag);
+  const p = vorher ? _efWarten(vorher).then(los) : (async () => los())();
+  const ende = p.then(() => {}, () => {});
+  karte.set(tag, ende);
+  ende.then(() => { if (karte.get(tag) === ende) karte.delete(tag); });
+  return p;
+}
+function _efGeste(tag, los) { return _efKette(_efGesten, tag, los); }
+function _efFlug(tag, los) { return _efKette(_efFluege, tag, los); }
+function _efGeschrieben(tag) { if (planEineInFlugAn()) _efGen.set(tag, (_efGen.get(tag) || 0) + 1); }
+function _efLesenStart(tag) { return planEineInFlugAn() ? (_efGen.get(tag) || 0) : null; }
+function _efUeberholt(tag, g) { return g !== null && g !== undefined && (_efGen.get(tag) || 0) !== g; }
+/** Banc : files et compteurs vidés ; `ms` = la borne d'attente. */
+export function _efFuerBank(ms) { _efGesten.clear(); _efFluege.clear(); _efGen.clear(); if (ms != null) _efWarteMs = ms; }
