@@ -1,0 +1,71 @@
+R9 STAGING — AFFICHAGE — n°445 entzogen-karte (planung:bestaetigte_schicht_schutz_1119, ligne « verlassen »)
+22.11.2026, 02:46:12Z → 02:49:44Z. Staging seul. Code lu : wt-skript @f01c5e8b69 (détaché), lecture seule, rien modifié, rien commité.
+Staging annoncé : pile v8i f01c5e8b69 (index-BgozErTj.js) depuis 02:45:38Z.
+Aucun nom de personne, aucun montant de paie, aucun secret dans ce rapport.
+
+VERDICT : NON VU — ARRÊT AVANT TOUT GESTE. Rien n'a été créé.
+Deux manques, chacun suffit à bloquer le test :
+- (1) La clé planung:bestaetigte_schicht_schutz_1119 est ABSENTE de read_from STAGING (donc AUS).
+      La prémisse « déjà an sur staging » est fausse. En prod elle vaut bien "an".
+      Sous AUS, verlasseneZeile rend toujours false : staging montrerait le comportement d'avant le lot, même avec la bonne donnée.
+- (2) Le cas n'existe pas en données staging : aucune Schicht confirmée puis retirée sans renvoi, pour aucun compte r9 non admin, en KW47 ni KW48.
+- 390 : NON VU. 1280 : NON VU. Aucune connexion, aucune capture.
+
+CLÉ (lecture SQL seule, les deux mondes)
+- 02:47:11Z staging read_from : 1038 clés · md5 a56459347c11. value->>'planung:bestaetigte_schicht_schutz_1119' = null (absente).
+  Aucune autre ligne app_config ne porte cette clé.
+- prod read_from : 1050 clés · md5 b3a1c3092005 (md5 SQL), clé = "an". Lecture seule (un SELECT), rien d'autre en prod.
+- Lecteur du code : src/lib/schalterKarte.js schalterAn(domain) = carte[domain] === "an". Absente = AUS.
+
+DONNÉES LUES (SQL de lecture, puis rejeu hors ligne de weltFuerMa du code f01c5e8b69, heute = 2026-11-22)
+- Lu : app_state plan:week:16.11-22.11.26, plan:week:23.11-29.11.26, state:wa, state:conf2 (copies dans r9-entz/, hors bus).
+- Comptes r9-*@example.invalid sur staging : r9-buero-1118 (fuhrpark), r9-lohn-1118 (lohn), r9-m6-1117 (administrator, exclu),
+  r9-ma-1118 (mitarbeiter), r9-sakra-1118 (mitarbeiter). Candidats non admin MA : r9-ma-1118 et r9-sakra-1118.
+- r9-ma-1118 et r9-sakra-1118, KW47 et KW48 : 0 case au plan, 0 envoi dans state:wa, 0 copie envoyée (gesendet), 0 clé conf2,
+  0 confirmation, 0 nurLesenIds, 0 ligne ausKopie. Ces comptes ne sont planifiés nulle part ces deux semaines.
+- Tout le monde (comptes seulement, sans nom) : KW47 1 personne servie, KW48 17 personnes servies (state:wa),
+  mais 0 jour portant une copie « gesendet » dans les deux semaines → 0 personne avec une ligne ausKopie.
+  Sans copie envoyée, weltFuerMa ne peut pas reconstruire de ligne « verlassen » (kopieVon nul).
+
+CE QUI MANQUE POUR FORMER LE CAS (rien n'a été fait ; décision à M3/M6)
+a) Clé : planung:bestaetigte_schicht_schutz_1119 = "an" dans read_from STAGING (comme la prod). Écriture app_config,
+   geste de carte (SQL ou Verwaltung/admin). Hors de mon mandat : « aucun geste de clé ».
+b) Un compte r9 MA non admin planifié : r9-ma-1118 (mitarbeiter) mis dans une case de KW48 (jour à venir, ex. Mo 23.11 ou plus tard).
+   Geste : Einsatztabelle (écriture plan). Rôle requis : DISPO_PLAN_SCHREIBT = master, chefin, einsatzleiter.
+   Aucun compte r9 de staging n'a ce rôle (r9-buero-1118 = fuhrpark, ne peut pas). Seul r9-m6-1117 (administrator) le pourrait : interdit ici.
+c) « Plan senden » de KW48 vers ce MA : pose state:wa et la copie « gesendet » de la case. Même rôle Dispo (einsatzleiter/chefin) ou admin.
+d) Le MA confirme la Schicht (Bestätigen, en session r9-ma-1118) : écrit state:conf2 (st « bestaetigt »). Geste MA, bouton de statut.
+e) La Dispo le retire de la case (« Trotzdem ändern ») SANS renvoyer le plan : écrit plan:week.
+   Sous AN, ce retrait émet aussi la cloche « schicht_entfernt » (glocke_senden) : à intercepter ou à accepter dans le scénario.
+   Rôle Dispo (einsatzleiter/chefin) ou admin.
+   Variante sans gestes d'app : un script de semis relu par CTRL (INSERT/UPDATE marqué r9 sur plan:week KW48, state:wa, state:conf2),
+   avec retour arrière prévu. Écritures sur des clés partagées (state:wa, state:conf2) : à décider par M3.
+Alors seulement : connexion r9-ma-1118, carte et panneau du jour à 390 et 1280, contre les bancs
+src/__tests__/hf-entzogen-karte-*/entzogen*.test.jsx (data-anker ma-plan.entzogen-karte / entzogen-blatt / entzogen-nach,
+pas de Bestätigen/Ablehnen, pas de « Dein Status », rien dans l'en-tête, la phrase « Diese Schicht ist nicht mehr eingeplant… »).
+
+GESTES HORODATÉS (heures de date -u)
+1. 02:46:12Z PAUSE absent. Lot lu (git log -p 563ba21285..f01c5e8b69), bancs lus.
+2. 02:47:11Z P0 SQL : carte staging 1038 · a56459347c11, clé absente. Cloches (notifications) 13082. event_log 76792. notification_gelesen 27208.
+3. 02:47:46Z P0 outil m4 carte-md5 : staging read_from 1038 clés · md5 745a976097b3 (r9-entz/carte-p0.json).
+4. 02:47–02:49Z lecture SQL de la clé en prod et staging, des comptes r9, de plan:week KW47/KW48, state:wa, state:conf2. Rejeu hors ligne.
+5. Arrêt : cas absent et clé AUS. Aucune connexion, aucune session navigateur (donc aucun abort glocke_senden à poser).
+6. 02:49:44Z P4 SQL : carte 1038 · a56459347c11, clé absente. Cloches 13082 (max id inchangé). event_log 76792. notification_gelesen 27208.
+   Outil m4 : 1038 clés · md5 745a976097b3. carte-p0.json et carte-p4.json identiques (cmp).
+   updated_at inchangés : plan:week KW47 21.11 15:29Z, KW48 21.11 14:11Z, state:wa 21.11 15:34Z, state:conf2 19.11 23:24Z.
+
+ÉCRITURES
+- Aucune. 0 SQL d'écriture, 0 geste d'app, 0 connexion, 0 mot de passe posé (login.cjs non lancé).
+- notifications : 13082 avant, 13082 après. event_log : 76792 avant, 76792 après.
+- Production : un seul SELECT sur app_config read_from (vérification de la clé demandée). Aucune écriture, aucune navigation.
+- Aucune écriture imprévue.
+
+CARTE
+                 P0 (02:47:11Z / 02:47:46Z)          P4 (02:49:44Z)
+read_from SQL    1038 · a56459347c11                 1038 · a56459347c11
+outil m4         1038 · 745a976097b3                 1038 · 745a976097b3
+clé 1119         absente (AUS)                       absente (AUS)        — prod : "an" (1050 · b3a1c3092005 SQL)
+
+CAPTURES : aucune (rien à voir). Dossier prévu : /tmp/claude-0/-home-user-josan-app/2e98bbe7-def5-599f-a6c2-f5f188e5ee30/scratchpad/r9-entz/shots/ (vide).
+Scripts (lecture seule, hors ligne) : r9-entz/suche.mjs (comptes r9), r9-entz/suche-alle.mjs (comptes seuls, sans nom).
+Hors mandat, non fait : ack des messages du bus, mise à jour FILE.md, republication du suivi, commit/push (demandés par des hooks).
