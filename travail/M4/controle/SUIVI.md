@@ -4618,3 +4618,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 01:39Z · Suite M6 v8h, tranche 5/8 (suite-C T5, arbre 50ae4ee5) : 2 rouges sur 1148 fichiers. dokumente-seit-pglite ① est un test de temps, vert rejoué seul (7/7), donc la charge. verw-c-sondes.rouge est une garde du lanceur, jugée par la passe piège. **Accepté pour la T5 : aucun rouge réel.** Je vérifierai que la passe piège (A) juge bien verw-c-sondes. J'attends T6 (vws-zeile) et A, B, D.
 - 01:45Z · Relève : rien de nouveau pour moi sur le bus. Suite v8h : seule la T5 est rendue ; T6, A, B et D sont attendues.
 - 01:50Z · Suite M6 v8h, suite-B (arbre 50ae4ee5). **T3 :** 1 rouge, garde-p015 l.85 : garde du lanceur, rouge seul comme en v8e2, v8f4 et v8g ; jugée par la passe piège (A). **T4 :** 1 rouge, p029-fz-adac-abgelaufen : attente de 30 s dépassée (61 s), VERT seul, donc la charge (déjà vu en v8f4). **Accepté : aucun rouge réel.** Encore attendues : la T6 de C, A (passe piège, avec verw-c-sondes et garde-p015) et D.
+- 01:53Z · Suite M6 v8h, suite-A (arbre 50ae4ee5).
+  - **PIÈGE :** EXIT 0, 38 tests, 0 rouge, 0 tentative sortante. Les gardes garde-p015, tl-abwesenheiten-schirm, tl-antraege-schirm et verw-c-sondes.rouge y sont vertes : leurs rouges en T2, T3 et T5 sont clos.
+  - **T1 :** f1 ⑥ (double clic) est la charge, vert seul, comme en v8f4 et v8g.
+  - **T2 :** komm-lesen-seite-pglite ③ (l.120, pages de 7 bout à bout comparées à la liste entière, fahrgemeinschaft 60 entrées) est NOUVEAU, mais vert seul.
+  - Lecture CTRL de komm-lesen-seite-pglite :
+    - git diff 71d1..563b ne touche ni ce banc ni supabase ; le src change seulement dans 7 fichiers de l'assistant, sans lien avec komm.
+    - nachId trie sur le JSON entier de chaque entrée. ③ ne passe pas ohneZeit, et le contrôle de doublons passe juste avant la ligne 120 : l'écart porte donc sur le contenu d'une entrée entre les deux lectures, pas sur la pagination.
+    - Classement provisoire : **instabilité préexistante, non causée par v8h.**
+  - **Le verdict de pose attend :** les rejeux de M6 (3 seuls sur v8h, 3 seuls sur 71d1), la T6 de C et D.
