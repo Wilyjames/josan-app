@@ -356,3 +356,5 @@ Plan MA : barre masquée après envoi sous schicht:nach_versand_streng (hors pai
 G20 banc réel : it.fails remplacé par le chemin réel sous AN (banc seul)	m8/nuit-g20-banc-reel-1122
 Langue Material : « 1 Vorschlag / n Vorschläge », « seit n Tagen » (hors paie, texte)	m8/nuit-material-deutsch-1122
 Outil 722 banc spieler : la phrase « Monat … geschlossen » s'arrête à la fin de phrase (outil, hors app)	m8/nuit-banc-monatzu-phrase-1122
+n°743 E2 RechteMatrix : double Haken, recherche, aria, catalogue (hors paie, clé AUS rechte:matrix_sicher_1122)	m8/nuit-e2-rechte-matrix-1122
+G15 Teil-Ablage (M3, RENDU PARTIEL, ne pas poser encore)	m3/nuit-g15-teil-ablage-1122
