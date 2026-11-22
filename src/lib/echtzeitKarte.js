@@ -87,6 +87,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:gilt_case_nach_plan_1119": [["abschluss"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:glocken_nur_lohn": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:grundlohn_je_satz": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
+  "lohn:gruppe_maid_1122": [["lohn"]],
   "lohn:ist_gilt_bestaetigt_1117": [["abschluss"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:ist_schritte_schreiben_1117": [["bestaetigung"],["unbestaetigt"],["zeitbefund"]],
   "lohn:klaerung_monat_real": [["lohn"]],

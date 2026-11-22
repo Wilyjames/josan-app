@@ -1,0 +1,131 @@
+// ============================================================
+//  22.11.2026 · M8 nuit, LOT PAIE (OUI CODER M3) — LA LIGNE DE PAIE SUIT LA FICHE, PAS LE NOM.
+//  Défaut préexistant : `berechneLohnMonat` (lohn/logic.js) range chaque Einsatz sous `namensSchluessel(e.name)`,
+//  et `lohnVoll` (lib/lohn.js) lit le taux par `lohnStamm(sd, e.name)` — le PREMIER homonyme. Deux fiches MA
+//  distinctes au même nom donnaient UNE ligne : heures et montants fusionnés, au taux du premier.
+//
+//  Clé : lohn:gruppe_maid_1122 — AUS par défaut, lue `schalterAn(...) === true`, repli false
+//  (docs/schalter/lohn-gruppe-maid-1122.md). AUS : chaque fonction rend `null` (ou le chemin d'aujourd'hui),
+//  et l'appelant garde son calcul, octet pour octet.
+//
+//  Sous AN, l'identité d'un Einsatz est le `maId` de la cellule (W1 : `abMaId` si substitué, `maId` sinon) :
+//   · maId connu (fiche vivante, sinon registre des départs) → la ligne de CETTE fiche, son taux, son contrat ;
+//   · sans maId (ou maId inconnu) → le nom, SEULEMENT s'il désigne une seule fiche ;
+//   · sans maId et nom partagé → une ligne À PART, sans fiche (sans taux : « ohne Satz »), JAMAIS l'homonyme deviné.
+//  La garde « nom partagé » lit LA MÊME source que l'identité : `sd.mitarbeiter` (vivants) puis `sd.austritte`
+//  (départs), dans l'ordre de `lohnStamm` — un nom porté par un vivant ne compte que les vivants.
+//  Tant que le nom ne désigne qu'une fiche et que la cellule la désigne aussi, le chemin est CELUI D'AUJOURD'HUI
+//  (même clé `namensSchluessel(e.name)`, mêmes `sd` et Einsatz) : un monde sans homonyme paie à l'octet pareil.
+// ============================================================
+import { schalterAn } from "../../data/backendFlag.js";
+import { lohnStamm } from "../../lib/lohn.js";
+import { clean, gleicherName, namensSchluessel } from "../../lib/format.js";
+
+export const LOHN_GRUPPE_MAID_SCHALTER = "lohn:gruppe_maid_1122";
+export function lohnGruppeMaIdAn() { try { return schalterAn(LOHN_GRUPPE_MAID_SCHALTER) === true; } catch { return false; } }
+
+const reg = (S) => (S && S.austritte && typeof S.austritte === "object" ? S.austritte : {});
+const lebende = (S) => (S && Array.isArray(S.mitarbeiter) ? S.mitarbeiter : []);
+
+/** Les ids des fiches qui portent ce nom — vivants d'abord ; les départs seulement si aucun vivant ne le porte
+ *  (la règle de `lohnStamm` / `ausgeschiedenerStamm`). */
+export function fichenMitNamen(sd, name) {
+  const S = sd || {};
+  const l = lebende(S).filter((m) => m && m.name && gleicherName(m.name, name)).map((m) => clean(m.id) || "");
+  if (l.length) return l;
+  return Object.entries(reg(S)).filter(([, e]) => e && e.datum && e.name && gleicherName(e.name, name)).map(([id]) => id);
+}
+
+/** Les Stammdaten VUES par une seule fiche : `lohnStamm(view, name)` ne peut rendre qu'elle. `null` = aucune. */
+function sicht(S, id) {
+  const m = lebende(S).find((x) => x && clean(x.id) === id);
+  if (m) return { sd: { ...S, mitarbeiter: [m], austritte: {} }, name: m.name };
+  const a = reg(S)[id];
+  if (a && a.datum) return { sd: { ...S, mitarbeiter: [], austritte: { [id]: a } }, name: clean(a.name) };
+  return null;
+}
+const OHNE_FICHE = (S) => ({ ...S, mitarbeiter: [], austritte: {} });
+
+/** Le résolveur du mois, ou `null` sous AUS. `G.einsatz(e)` → `{ key, sd, e }` ; `G.name(name)` → `{ key, sd }`
+ *  pour les portes qui n'ont qu'un nom (catégories, AZK, Ausgleich). `sd` / `e` sont ceux d'aujourd'hui tant que
+ *  la fiche est celle que le nom trouve. Mémorisé par fiche : les vues restent les mêmes objets. */
+export function lohnGruppeResolver(sd) {
+  if (!lohnGruppeMaIdAn()) return null;
+  const S = sd || {};   // pour lire ; les chemins d'aujourd'hui rendent `sd` LUI-MÊME
+  const sichten = new Map(); const ohne = OHNE_FICHE(S); const geteilt = new Map();
+  const sichtVon = (id) => { if (!sichten.has(id)) sichten.set(id, sicht(S, id)); return sichten.get(id); };
+  const istGeteilt = (name) => { const k = namensSchluessel(name); if (!geteilt.has(k)) geteilt.set(k, fichenMitNamen(S, name).length > 1); return geteilt.get(k); };
+  const nachName = (name) => (istGeteilt(name) ? { key: "?" + namensSchluessel(name), sd: ohne, offen: true } : { key: namensSchluessel(name), sd });
+  return {
+    S: sd, name: nachName,
+    einsatz(e) {
+      const id = clean(e && e.maId);
+      if (id) {
+        const heute = lohnStamm(S, e.name);
+        if (heute && heute.ma && clean(heute.ma.id) === id) return { key: namensSchluessel(e.name), sd, e };
+        const v = sichtVon(id);
+        if (v) {
+          const f = fichenMitNamen(S, v.name);
+          const key = f.length === 1 && f[0] === id ? namensSchluessel(v.name) : "#" + id;
+          return { key, sd: v.sd, e: { ...e, name: v.name } };
+        }
+      }
+      const n = nachName(e && e.name);
+      return { ...n, e };
+    },
+  };
+}
+
+/** La fiche d'une LIGNE de paie (`A` de `berechneLohnMonat`) pour les portes d'export : AUS, `lohnStamm(sd, A.name)`
+ *  — aujourd'hui ; AN, la fiche de `A.maId` (vivante, sinon le registre), et RIEN pour une ligne sans maId dont le
+ *  nom est partagé (la ligne à part : pas de Personalnummer devinée). */
+export function lohnStammZeile(sd, A) {
+  const name = A && A.name;
+  if (!lohnGruppeMaIdAn()) return lohnStamm(sd, name);
+  const S = sd || {};
+  const id = clean(A && A.maId);
+  if (id) { const v = sicht(S, id); if (v) return lohnStamm(v.sd, v.name); }
+  if (fichenMitNamen(S, name).length > 1) return null;
+  return lohnStamm(S, name);
+}
+
+/** La clé d'une ligne dans la carte legacy (`lohnMonatKarte`) : AUS, `namensSchluessel(A.name)` ; AN, la même tant
+ *  que ce nom retrouve CETTE fiche (`maByName`/`lohnStamm`, ce que lit LohnMonatView), sinon le maId de la ligne
+ *  (l'écran l'utilise alors tel quel comme id de Freigabe), et « ?nom » pour la ligne sans fiche. */
+export function lohnKarteSchluessel(sd, A) {
+  const k = namensSchluessel(A && A.name);
+  if (!sd || !lohnGruppeMaIdAn()) return k;
+  const st = lohnStamm(sd, A && A.name);
+  const nameId = (st && st.ma && st.ma.id) || null;
+  const maId = (A && A.maId) || null;
+  if (maId === nameId) return k;
+  return maId || "?" + k;
+}
+
+/** LohnMonatView (App.jsx) : la fiche d'une clé de ligne. AUS → `undefined` (l'appelant garde `maByName`). AN → la
+ *  fiche vivante dont l'id EST cette clé (clé de ligne d'un homonyme, voir `lohnKarteSchluessel`). */
+export function lohnKarteFiche(sd, n) {
+  if (!lohnGruppeMaIdAn()) return undefined;
+  return lebende(sd).find((m) => m && m.id && m.id === n);
+}
+
+/** LohnMonatView (App.jsx) : la ligne de la carte d'une fiche. AUS → l'expression d'aujourd'hui. AN → la ligne
+ *  dont le maId est celui de la fiche, sinon l'expression d'aujourd'hui. */
+export function lohnKarteZeile(rows, m, name) {
+  const heute = () => rows[namensSchluessel(m.name)] || rows[namensSchluessel(name)];
+  if (!lohnGruppeMaIdAn() || !m || !m.id) return heute();
+  return Object.values(rows || {}).find((v) => v && v.maId === m.id) || heute();
+}
+
+/** LohnMonatView (App.jsx) : ce que la garde des Personalnummern (`datevPnrPruefliste`) reçoit. AUS → les clés,
+ *  comme aujourd'hui. AN → la clé d'un nom telle quelle ; la ligne d'un homonyme par `{ maId, name }` ; la ligne
+ *  sans fiche est laissée à la question « sans Personalnummer » (datevOhnePnr), jamais à l'homonyme deviné. */
+export function lohnKartePrueflinge(rows) {
+  if (!lohnGruppeMaIdAn()) return Object.keys(rows || {});
+  const out = [];
+  for (const [k, v] of Object.entries(rows || {})) {
+    if (!v || k === namensSchluessel(v.name)) out.push(k);
+    else if (v.maId) out.push({ maId: v.maId, name: v.name });
+  }
+  return out;
+}
