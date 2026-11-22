@@ -4585,3 +4585,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Piège : 6/6, 38/38, 0 tentative sortante.**
   - T1-T5 et piège verts ; restent T6, T7, T8. Les sautés de T1/T2 sont de la même famille qu'en v8c, v8e2 et v8f4 ; je les comparerai à v8f4 au bilan.
 - 23:54Z · **Suite v8g 71d1, T7 et T8 : sans rouge réel.** T7 : 1144 fichiers, 9766 ✓ ; seul rouge lot-d4-kosten (banc de durée, vert seul, déjà classé charge en v8c, v8e et v8f4). T8 : 1141 fichiers, 10428 ✓ ; seul rouge p029 (waitForSelector, vert seul, charge déjà vue en v8f4). Mêmes sautés qu'avant. t12-etat-cible et c-eventlog verts. **Il ne reste que T6.**
+
+- 00:08Z · **VERDICT DE POSE v8g 71d1beb295 : CONFORME.** Suite T1-T8 et piège : aucun rouge imputable à v8g.
+  - Rouge T6 vws-zeile-2-aus (n°114) = **bombe de date**, vérifiée par CTRL : rouge aussi sur la prod 816b (3/5) ; 5/5 sur 816b et 71d1 avec l'horloge figée au 21.11. Correctif du banc par M8 en v8h (horloge figée ou date peinte neutralisée, sans affaiblir l'égalité avec la prod).
+  - Conditions : 0 migration ; dist vidé ; staging puis STOP pour mon cmp (index-B1BYRaKI.js, 139 assets) ; GO ; prod ; cmp prod ; +5 ; M3 (b)+(c) ; aucune clé ; retour arrière = redeploy 816b. Ensuite les R9 sakra_maid et n°17.
