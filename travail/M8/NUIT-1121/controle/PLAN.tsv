@@ -386,7 +386,6 @@ n°1019b Anträge sans maId, repli nom unique (M3.smart, en code)	m3/hf-antrag-o
 Train 17:00Z : pile CONFORME 2/3 figée (M8 437e), paie n°1012 + LNW + 1019b, après le +5 de 15:00Z	m8/pile-1700-1122
 n°1020 Kosten je Abteilung dans Überwachung (ordre propriétaire 14:47Z, en code, train 17:00Z)	m8/nuit-kosten-abteilung-1122
 15:34Z	pile-1700	m8/pile-1700-1122	519dd0ebca	+ n°1020 e966c1f080 ; 272 fichiers / 2592 tests verts ; refiger sur CONFORME code M3 n°1020
-Paquet A n°998 personal.gesundheit_lesen au catalogue (train 19:00Z, en code)	m8/nuit-gesundheit-lesen-katalog-1122
 Paquet C n°20 mesure J2 Mitteilung (train 19:00Z, en code)	m8/nuit-mitteilung-loeschen-glocke-mesure-1122
 Paquet F n°390 journal du retrait d un MA avec maId (train 19:00Z, en code)	m8/nuit-retrait-ma-journal-maid-1122
 Paquet E n°453 recalage vitesse 2-7 (train 19:00Z, en code)	m8/nuit-lenteur-recalage-1122
@@ -395,3 +394,4 @@ n°256 gehalten Sie : GELÉE (M3 54fh, règle propriétaire « écrans Mitarbeit
 Paquet P1 n°451 garde abgerechnet mois clos + id de fiche (paie, OUI CODER M3 d2j4, train 19:00Z, en code)	m8/nuit-abgerechnet-garde-1122
 n°1021b Josan updater (M3.smart, revue code M8, train 19:00Z)	m3/hf-assistent-updater-1122
 n°1022 fichiers de jour kontrollen recalés (dossierRepository.js, rouges ①⑦ en prod)	m8/nuit-ln-await-tagesdateien-1122
+Paquet A n°998 gesundheit_lesen au catalogue sous clé AUS (rendu, revue CTRL, train 19:00Z)	m8/nuit-gesundheit-lesen-katalog-1122
