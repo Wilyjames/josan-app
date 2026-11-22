@@ -11,3 +11,6 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - s2-05-erinnern (relevé 15:50:48Z) : VERDICT : IDENTIQUE
 - s2-06-chats-autor-knopf (relevé 15:56:26Z) : VERDICT : IDENTIQUE
 - s2-07-krank-datum (relevé 16:01:51Z) : VERDICT : IDENTIQUE
+- pile1700 @fd93c08627 (relevé 16:08:07Z, après la pose de 16:02:42Z) : VERDICT : IDENTIQUE
+- s3-01-kosten-abteilung (relevé 16:13:27Z) : VERDICT : IDENTIQUE
+- s3-02-pause-deklariert, paie + LNW ensemble (relevé 16:18:52Z) : VERDICT : IDENTIQUE
