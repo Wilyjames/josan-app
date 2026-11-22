@@ -1,11 +1,11 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 08:25 (Berlin). 971 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:26 (Berlin). 972 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 314 |
-| Décidé · lot à faire | 22 |
+| Décidé · lot à faire | 23 |
 | Rendu · prochain train | 6 |
 | Dans la pile v8j (en tests) | 5 |
 | Train styles.js | 0 |
@@ -339,7 +339,7 @@ Mis à jour : 22/11 08:25 (Berlin). 971 sujets. Page : https://claude.ai/artifac
 | 536 | [lot SMART-FIN 8/9, n°438] « in Germersheim » lu comme la Baustelle « Germersheim Bf » quand une seule Baustelle porte ce mot | m3/smart-fin-1121 @0fe64c72d7 (65a539f54f→cfcb26038c) | CODE EN PROD depuis v8h 563ba21285 (02:21:41Z), toujours en prod dans v8i ; clé josan:ort_teilname_1121 ÉTEINTE (ligne n°490) → invisible tant qu'elle n'est pas allumée (une à une, R9 + cmp + OUI carte M3) |
 | 537 | [lot SMART-FIN 9/9, n°438] quatre ordres de bureau ouvrent l'écran du geste (Nachtrag/Projekt anlegen, Aufgabe/Fahrzeug zuweisen, Fahrgemeinschaft) ; Josan n'écrit rien | m3/smart-fin-1121 @0fe64c72d7 (846b7d07c2→c6c4780bc7) | CODE EN PROD depuis v8h 563ba21285 (02:21:41Z), toujours en prod dans v8i ; clé josan:buero_auftraege_1121 ÉTEINTE (ligne n°487) → invisible tant qu'elle n'est pas allumée (une à une, R9 + cmp + OUI carte M3) |
 
-## Décidé · lot à faire (22)
+## Décidé · lot à faire (23)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -365,6 +365,7 @@ Mis à jour : 22/11 08:25 (Berlin). 971 sujets. Page : https://claude.ai/artifac
 | 451 | [constat] OUBLI n°449-4 PAIE : ob01-appjsx-2, partie u-app3-c — garde « abgerechnet » en mois clos (lohn:toggleab_garde_1119), id de la bonne fiche (App.jsx:16451 maByName… |  | m6/hf-oublis-ob01-appjsx-2-1119 / PAIE, app / (lot bus n451) EXCEPTION M3 « inerte » s3r0 (clés toggleab_garde + material_woche_verbrauch AUS) ; -1 remplacée par -2 (0f1s) ; aucun allumage sans recalage ; App.jsx:16451 maByName /  / name = risque latent ancien, recalage avec la garde sous AUS après v8j |
 | 453 | [constat] OUBLI n°449-5 : hf-lenteur-2-7-b, lots de vitesse 2 à 7 (5 clés perf AUS) ; CONFORME retiré (rf9b) | m6/hf-lenteur-2-7-b-1119 | (lot bus n453) EXCEPTION M3 « inerte » (rn1l) ; aucun allumage sans recalage |
 | 459 | [constat] TROU CLÉS (M8 qgrt 04:23Z) : 65 clés neuves _1121 lues par le code servi 3208, ABSENTES de la carte prod 1050 (AUS sans exception écrite) — 58 hors paie, 7 paie/temps ; ordre propriétaire 17.11 « tous les interrupteurs allumés » non tenu pour elles ; contrôles M8 v8g/v8h sans carte (corrigé) | — | (lot bus n459) TRI rendu ; 11 AUS voulus + gehalten_verlauf INERTE exceptés ; 25 PLANIFIÉES M3 ; 25 PLANIFIÉE M6/CTRL + 4 À TRANCHER (CTRL juge) ; clé 1 waechter : preuve (d) M8 CONFORME (CTRL qn2x, M3 w3bd) ; conséquence acceptée : rappels AU seulement si un profil qui écrit ouvre Abwesenheiten → conditions M3 (a) compte +24 h des Krank sans AU sans cloche (M6, contrôlé CTRL), (b) phrase au bilan du propriétaire ; reste : volet silence r9-buero staging, pg_proc, err24, cmp-paie, carte CTRL, OUI carte M3, GO CTRL ; après v8j + son +5 |
+| 972 | [DÉFAUT VIVANT EN PROD] ancien n°32 (G20) : l'Ergänzung d'un MA ne s'inscrit pas (côté MA) ; le banc de la prod le marque lui-même it.fails « OUVERT » (E2 M8 : 74/78) | fix/luecken-dokumente @92ba0aa9e5 | LOT NEUF (M3 iy2l/rjhw 07:22Z ; n°390 l'avait classé abandonné, M3 change) : M8 décrit en 3 lignes ce qu'est l'Ergänzung G20 et si elle touche les heures ; si temps/paie : clé AUS, R9, cmp-paie, OUI M3 ; sinon CTRL + M6 ; APRÈS n°81 |
 
 ## Rendu · prochain train (6)
 

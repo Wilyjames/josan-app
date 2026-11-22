@@ -38,3 +38,4 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:22	M8	BLOQUE maintenu : 163/165 encore périmés au commit 9f9537b1	déjà corrigés au commit 3e92e0b2 (08:22) ; renvoyé « STATUT À JOUR »	4-448
 08:22	M8	point M8	—	—
 08:23	M3	vérif 3e92 : n°440, n°81, verdicts, statuts M8	n°440 CLOSE ; les 3 autres points étaient déjà dans 980ca66c	440
+08:27	CTRL	manque une ligne propre pour n°32 (défaut vivant G20)	ligne n°972	972
