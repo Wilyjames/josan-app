@@ -4836,3 +4836,13 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - n°926/927 : la seule ligne « absente » est un import regroupé ; les 3 noms sont importés en prod (Plan.jsx l.35, l.162) → couverts.
   - Lignes retirées encore en prod pour n°551 et n°807 : commits de merge, bruit. n°735 : copie retirée → refactor (à confirmer). n°696/697 : « const recht = darfKaskade(drole) » retirée → à lire.
   - Demande : le fichier exact des lignes absentes par lot, tiré de l'historique complet par l'auteur de yml2 (M3), sans aucun nom de personne.
+- 08:32Z · **sakra ×3 : CLOSE CTRL.** Geste unique 08:11:43Z. Carte après (read_from-prod-sakra3.json) = ma carte cible, md5 d39987a8861a, 1053 = 1053, 0 écart, 0 josan:*. +5 VERT (42501 = 0). cmp-paie après IDENTIQUE 80919caad6d7. FILE n°503/507/509 EN PROD.
+- 08:32Z · n°167 : M6 a compté par jour, 01.11 = 0 (les 6 cas sont du 28 au 31.10) → condition « 0 + 0 » remplie pour novembre, selon la règle M3. Il reste le 2e cmp n°184.
+- 08:32Z · **HOTFIX Kontingent n°981 m3/hf-kontingent-monat-1122 @bcd2d6afe7 : À REPRENDRE, 2 rouges de forme.**
+  - e1 : 7 commits M3 sur 1b24 (base OK), 0 trailer, 17 fichiers, bornes non touchées.
+  - Migration 20261122090000 lue : greffe, 2 motifs comptés, marqueur, clé neuve acceptée seulement sous monat_1122 = an, pas de DELETE, pas de droit neuf. Inverse lu : il rend le commentaire mot pour mot à celui de 20261120130000. CONFORMES.
+  - Bancs (wt-n81, copie séparée) : 88 fichiers, 665/667.
+  - **ROUGE ① m2-t12/t12-etat-cible-pglite** : ETAT-CIBLE.json n'a pas « read_from|planung:vertrag_kontingent_monat_1122 », que la migration lit.
+  - **ROUGE ② lauf4/leser-anker-poser ⑬** : l'artefact n'a pas été régénéré (le compte des data-anker littéraux passe de 4 973 à 4 971).
+  - Les 2 bancs sont VERTS 27/27 sur la prod 1b24 : les 2 rouges viennent du lot.
+  - Constat : l'en-tête de la migration annonce une ACL postgres + authenticated, alors que la prod a aussi le rôle service (mesure M6). La greffe garde l'ACL en place, donc c'est sans effet ; corriger le texte.
