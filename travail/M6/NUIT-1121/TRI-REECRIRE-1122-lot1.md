@@ -1,0 +1,28 @@
+# Tri « À RÉÉCRIRE SUR LA PROD » — lot 1 (22.11)
+
+Base lue : prod @fd93c08627 (lecture seule : `git show/grep/diff`, et 2 bancs vitest rejoués en données de démo dans /home/user/wt-1700, aucune base, aucun fichier modifié).
+
+| n° | verdict | preuve courte (fichier:ligne sur fd93) | taille | paie ? |
+|---|---|---|---|---|
+| 538 | ABSORBÉ | ⓘ du registre NK et de l'Entscheidungsfeld : `audit/components/nkInfoZielStil.js:20-21`, `koordination/components/entscheidungsfeldZielStil.js:22-23` (posés par useInsertionEffect, NkRegister.jsx:138, Entscheidungsfeld.jsx:512) ; coquille : `navigation/zielZonen.css` identique à la branche, importé `navigation/Tastenblatt.jsx:9` | — | non |
+| 539 | ABSORBÉ | mêmes règles 44 px portées en JS : `smart/zieleStil.js:27-31` (Lage + assistent, clé smart.ziele_44), `fuhrpark/components/fuhrparkZieleStil.js:24` (FuhrparkBereich.jsx:1904) ; `stammZiele.css` et `statistikZiele.css` présents | — | non |
+| 540 | ABSORBÉ | `styles.js:18249, 18280, 18295` et `smart/verbunden.css.txt:45, 76, 91` lisent `--linie-weich` ; `styles.js:13619` lit `--t-text` ; `.fuss-fremd` corrigé autrement (`styles.js:4883`, `--flaeche-tief`) | — | non |
+| 543 | ABSORBÉ | `lib/verlaufTabelle.js:159` (tabelleLesenW1), `:343` (clé verlauf.ein_lesen) ; migration renumérotée `supabase/migrations/20261113433260_m3_verlauf_seite_brut.sql:1` | — | non (Verlauf, perf) |
+| 548 | DÉFAUT PRÉSENT | partie W1 en prod (`dateien/SpeicherView.jsx`, `speicherAlle.js`, App.jsx:14839) ; partie W2 absente : `MonatView` vit toujours dans `legacy/App.jsx:12527`, `modules/statistik/MonatView.jsx` n'existe pas — et son corps a changé depuis (R17 du 21.11, l.12528) : à réécrire, pas à recoller. Défaut de structure (taille d'App.jsx), pas de bug visible | gros (≈170 lignes déplacées + 6 bancs lecteurs) | oui, lecture : MonatView appelle berechneLohnMonat (déplacement seul, pas de calcul changé) |
+| 549 | DÉFAUT PRÉSENT | même lot que 548 (version du train 38) : même constat, `legacy/App.jsx:12527` | gros | oui, lecture (comme 548) |
+| 550 | INCERTAIN | `legacy/App.jsx:699` garde `faul(()=>import(KennzahlenSchirm))` (le lot voulait un import statique pour ne pas ajouter un fichier sous assets/). À mesurer : un build de fd93 et le nombre de fichiers sous dist/assets/ contre `MAX_ASSETS = 140` (`public/sw.js:38`) ; si ≤ 140, le défaut n'a pas d'effet | petit (1 ligne) | non |
+| 553 | ABSORBÉ | `lohn/components/AbwesenheitHinweise.jsx:37, 44` (UrlaubKuerzungEntscheidung sous urlaubKuerzungEntscheidungAn), `lohn/components/LohnBereich.jsx:1305` (drole, toast), `verlauf/aktionen.js:1063`, `lib/backup.js:320` ; `urlaubKuerzung.js`, `urlaubKuerzungRepository.js` présents | — | oui (Urlaub/Lohn), absorbé |
+| 554 | DÉFAUT PRÉSENT (AV-16 seul) | AV-19/20/22/23 verts sur fd93 ; AV-08 posé derrière la clé verwaltung:medizin_name_bewahren (`verwaltung/medizinOriginal.js:19-23, 36`). AV-16 reste faux : le bouton « × » s'ouvre par `stammGruppeDarf("mitarbeiter")` (`stammdaten/StammdatenSchirm.jsx:211`) et la porte refuse le Teamleiter (`StammdatenSchirm.jsx:453`) ; banc `av-16-…rouge.test.js` ROUGE sur fd93 (VERW_ROUGE=1). `mitarbeiterEntfernenDarf.js` absent | petit (prédicat ≈ 6 lignes + 1 ligne d'écran) | non |
+| 556 | ABSORBÉ | `lohn/components/LohnBereich.jsx:2780, 2804` (onglet Einstellungen sous lohnEinstellungenAn) ; `lohn/einstellungen/` (LohnEinstellungen, katalog, regel, repository) présents, plus récents | — | oui (Lohn › Einstellungen), absorbé |
+| 562 | SANS OBJET | l'archivage de semaine du plan (clé plan.woche_archivieren / F6, `lib/planWocheArchiv.js`) n'existe pas sur fd93 : aucune trace dans `data/repositories/planung.js` ni ailleurs dans src | — | non |
+| 565 | ABSORBÉ | `fuhrpark/tuevNeu.js:48` : `...tuevRufFeld(f.id, iso, berlinTag(now))` (clé d'envoi, `fuhrpark/ereignisIdempotentSchalter.js`) | — | non |
+| 567 | ABSORBÉ | `legacy/App.jsx:1351` : maId du compte de bureau, derrière la clé verlauf:akteur_ma_id (la branche le posait sans clé) | — | non |
+| 574 | ABSORBÉ | `modules/diagnose/sammler.js:64` (« spiegel-konto ») ; `AuthGate.jsx:403` (spiegelKontoPruefen) | — | non |
+| 576 | ABSORBÉ | `ma-profil/ProfilMaquette.jsx:258-259` (cloche Startpunkt dans l'écran vivant) ; deux clés exigées `notifications/startpunktMeldung.js:115-116`. La prod lit la carte (`readFromKarte`) au lieu de `schalterAn` : même résultat (`lib/schalterKarte.js:26`) | — | non |
+| 580 | ABSORBÉ | même constat que 576 (même contenu reposé sur hf/1125d) : `ProfilMaquette.jsx:258-259`, `startpunktMeldung.js:115-116` | — | non |
+| 579 | ABSORBÉ | libellé du code : `verlauf/aktionen.js:1343` (« Zeitspiegel-Lücke erkannt ») ; banc K-1676 (`verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js`) VERT sur fd93 (9/9) : le faux code ne gêne plus | — | non (temps, pas de calcul) |
+| 608 | DÉFAUT PRÉSENT (constat) | 29 ancres sur 39 présentes ; absentes : fuhrpark-protokoll-* ×8 (`fuhrpark/components/FahrzeugProtokollSheet.jsx`, 4 autres ancres seulement), kraftstoff-postfach-datei ; ma-profil-foto-datei volontairement non posée (`__tests__/t44-p53/p53-ancres-de-test.test.js:55-59`). Aucun code ni banc de src ne lit les 9 ancres manquantes (seulement docs ANC1.md et le skill du train) | petit (9 attributs) | non |
+| 627 | ABSORBÉ | `supabase/migrations/20260912155000_t10_tankbeleg_zuordnungen_vor_ihrem_nachbarn.sql:84` crée la table avant sa voisine 160000 | — | touche ln (schéma), pas de calcul |
+| 643 | ABSORBÉ | `supabase/migrations/20261030400100_ext33_s03_schreib_quittung.sql:124` : classe posée (« system », la branche disait « betrieb » ; décision M3 déjà notée) | — | non |
+
+Compte : ABSORBÉ 14 · DÉFAUT PRÉSENT 4 (548, 549, 554, 608) · SANS OBJET 1 (562) · INCERTAIN 1 (550).
