@@ -37,7 +37,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // « aucune » là où personne n'avait compté. Il compte désormais par la MÊME
 // porte que le cockpit de la Geschäftsführung — ou il se tait.
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
-import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
+import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx"; import KostenJeAbteilung from "./KostenJeAbteilung.jsx"; import { ueberwachungKostenAn } from "../kostenAbteilung.js";   // n°1020 (22.11) : Kosten je Abteilung, sous ueberwachung:kosten_abteilung_1122 (AUS : non rendu, rien lu)
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // P016-F2
 import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { nurUeberfaellige, anfragenLage, aufgabeUnterKreuz, aufgabeUnterDazu, aufgabeDateiDazu } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
@@ -1567,7 +1567,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
     <div className="ko-schirm ko-ueberwachung">
     {/* Wortlaut 19.07 : écarts Vorschlag ≠ gesendet côté Kraftstoff — visibles
         par Teamleitung, GF & Administrator (tous ont la vue Überwachung). */}
-    <KraftstoffAbweichungen toast={toast} />
+    <KraftstoffAbweichungen toast={toast} />{ueberwachungKostenAn() && <KostenJeAbteilung istErreichbar={istErreichbar} goto={goto} />/* n°1020 (22.11) : Kosten je Abteilung, lecture seule ; AUS : rien */}
     {/* Wortlaut #22 : Überwachung COMPLÈTE — l'état de TOUTES les Abteilungen
         d'un coup d'œil (offen / überfällig / kritisch / erledigt), pas
         seulement les tâches assignées. */}

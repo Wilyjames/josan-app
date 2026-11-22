@@ -1,0 +1,90 @@
+// ============================================================
+//  22.11.2026 · n°1020 — ÜBERWACHUNG : « KOSTEN JE ABTEILUNG ».
+//  Lecture seule. Rendu seulement sous la clé `ueberwachung:kosten_abteilung_1122`
+//  (la garde est chez l'appelant, UeberwachungTab) ; les sommes viennent toutes
+//  de `kostenAbteilung.js`, qui cite la porte existante de chacune.
+//
+//  UNE ABTEILUNG QUE LE PROFIL NE LIT PAS N'EST PAS LUE : sa requête reste
+//  éteinte (`enabled: false`) et sa ligne dit « nicht gemessen ».
+//  Les clés de requête sont celles des écrans propriétaires — même cache, pas
+//  de seconde lecture.
+// ============================================================
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { tt } from "../../../i18n.js";
+import { euro } from "../../../lib/format.js";
+import { heuteIso } from "../../../lib/dates.js";
+import { kraftstoffRepository } from "../../kraftstoff/repository.js";
+import { unterkunftRepository, unterkunftVertragRepository, unterkunftZahlungRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
+import { fuhrparkRepository } from "../../fuhrpark/repository.js";
+import { verwaltungRepository } from "../../verwaltung/repository.js";
+import {
+  KOSTEN_PERIODEN, KOSTEN_PERIODE_WORT, kostenPeriode, kostenPeriodeSchritt, kostenJeAbteilung, NICHT_GEMESSEN,
+} from "../kostenAbteilung.js";
+
+const bereit = (q) => !!q && q.isSuccess && q.data !== undefined;
+
+export default function KostenJeAbteilung({ istErreichbar = () => false, goto = null, heute = null, startPeriode = "woche" }) {
+  const [art, setArt] = useState(KOSTEN_PERIODEN.includes(startPeriode) ? startPeriode : "woche");
+  const [anker, setAnker] = useState(() => String(heute || heuteIso()).slice(0, 10));
+  const periode = useMemo(() => kostenPeriode(art, anker), [art, anker]);
+  const lesbar = (view) => { try { return istErreichbar(view) === true; } catch { return false; } };
+
+  const darfKf = lesbar("fuel"), darfUk = lesbar("unterkunft"), darfSchu = lesbar("kosten"), darfFp = lesbar("fzkosten");
+  const qKf = useQuery({ queryKey: ["kraftstoff", "leitstand"], queryFn: () => kraftstoffRepository.leitstand(), enabled: darfKf });
+  const qU = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: darfUk });
+  const qV = useQuery({ queryKey: ["unterkunft", "vertraege"], queryFn: () => unterkunftVertragRepository.liste(), enabled: darfUk });
+  const qZa = useQuery({ queryKey: ["unterkunft", "zahlungen"], queryFn: () => unterkunftZahlungRepository.liste(), enabled: darfUk });
+  const qVw = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht(), enabled: darfSchu });
+  const qFp = useQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht(), enabled: darfFp });
+
+  const quellen = {
+    kraftstoff: darfKf && bereit(qKf) ? { anfragen: (qKf.data && qKf.data.anfragen) || [] } : undefined,
+    unterkunft: darfUk && bereit(qU) && bereit(qV) && bereit(qZa)
+      ? { unterkuenfte: qU.data || [], vertraege: qV.data || [], zahlungen: qZa.data || [] } : undefined,
+    schulung: darfSchu && bereit(qVw) ? { kostenPositionen: (qVw.data && qVw.data.kostenPositionen) || [] } : undefined,
+    fuhrpark: darfFp && bereit(qFp) ? { kfzKosten: (qFp.data && qFp.data.kfzKosten) || [] } : undefined,
+  };
+  const t = kostenJeAbteilung({ periode, lesbar, quellen });
+
+  return (
+    <section className="sec" data-anker="kostenblick-abteilung" data-periode={art} data-von={periode ? periode.von : ""} data-bis={periode ? periode.bis : ""}>
+      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
+        <span className="sec-t">{tt("KOSTEN JE ABTEILUNG")}</span></div>
+      <div className="sec-b">
+        <div className="row" style={{ gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+          <div className="seg" role="group" aria-label={tt("Zeitraum")}>
+            {KOSTEN_PERIODEN.map((p) => (
+              <button key={p} type="button" className={art === p ? "on" : ""} aria-pressed={art === p}
+                data-anker={`kostenblick-abteilung.${p}`} onClick={() => setArt(p)}>{tt(KOSTEN_PERIODE_WORT[p])}</button>
+            ))}
+          </div>
+          <button type="button" className="btn-ghost sm" aria-label={tt("zurück")} data-anker="kostenblick-abteilung.zurueck"
+            onClick={() => setAnker(kostenPeriodeSchritt(art, anker, -1))}>‹</button>
+          <b data-anker="kostenblick-abteilung.zeitraum">{periode ? periode.label : "—"}</b>
+          <button type="button" className="btn-ghost sm" aria-label={tt("weiter")} data-anker="kostenblick-abteilung.weiter"
+            onClick={() => setAnker(kostenPeriodeSchritt(art, anker, 1))}>›</button>
+        </div>
+        <table className="tbl" style={{ marginTop: 8 }}>
+          <thead><tr><th>{tt("Abteilung")}</th><th>{tt("Kosten")}</th></tr></thead>
+          <tbody>
+            {t.zeilen.map((z) => (
+              <tr key={z.rolle} data-rolle={z.rolle} data-gemessen={z.gemessen ? "ja" : "nein"} title={tt("Quelle")+ ": " + z.quelle}>
+                <td>{z.gemessen && typeof goto === "function"
+                  ? <button type="button" className="btn-ghost sm" data-anker={`kostenblick-abteilung.oeffnen.${z.rolle}`}
+                    onClick={() => goto(z.view)}>{z.ic} {tt(z.titel)} ›</button>
+                  : <span>{z.ic} {tt(z.titel)}</span>}</td>
+                <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? euro(z.betrag) : <span className="hint">{tt(NICHT_GEMESSEN)}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot><tr data-rolle="gesamt"><th>{t.vollstaendig ? tt("Gesamt") : tt("Gesamt (gemessen)")}</th>
+            <th data-betrag={t.gesamt == null ? "" : t.gesamt.toFixed(2)}>{t.gesamt == null ? tt(NICHT_GEMESSEN) : euro(t.gesamt)}</th></tr></tfoot>
+        </table>
+        {!t.vollstaendig && <div className="hint">{tt("Nicht gemessen (kein Leserecht oder noch nicht gelesen)")}: {t.fehlend.map((x) => tt(x)).join(", ")}</div>}
+        <div className="hint">{tt("Kraftstoff zählt nur den gesendeten (freigegebenen) Betrag, nie den Vorschlag. Keine Lohnkosten, keine Beträge je Person.")}</div>
+      </div>
+    </section>
+  );
+}
