@@ -16448,7 +16448,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   // de « rien mesuré » ; la barre lit les mêmes cinq champs qu'avant.
   const tot=einheit.tot;
   const abM=lohnAb[mk]||{};
-  const toggleAb=async(name)=>{const id=maByName(sd,name)?.id||name;if(!abM[id]&&!darfLohn("lohn_freigabe",drole||"",(sd&&sd.schreibrechte)||null))return toast(tt("Für diesen Bereich hast du kein Schreibrecht."),"warn");
+  const toggleAb=async(name)=>{const lohnGarde=schalterAn("lohn:toggleab_garde_1119");if(lohnGarde&&(abM.zu||lohnMonatZentralZu))return toast(abM.zu?tt("Monat abgeschlossen — keine Änderung möglich"):lohnMonatSperrMotiv,"warn");const lohnTreffer=lohnGarde?((sd&&sd.mitarbeiter)||[]).filter(x=>x&&gleicherName(x.name,name)):null;if(lohnGarde&&lohnTreffer.length>1)return toast(tt("Name nicht eindeutig — Lohn nicht freigebbar"),"err");const id=lohnGarde?((lohnTreffer[0]&&lohnTreffer[0].id)||name):(maByName(sd,name)?.id||name);   /* n°451 · lohn:toggleab_garde_1119 (AUS = la ligne d hier) : sous « an », mois clos (Abschluss ou Sperre centrale) → refus, rien d écrit ; l id se lit dans LA liste qui compte les homonymes (sd.mitarbeiter + gleicherName = maByName) : nom unique → même id qu hier, deux fiches → refus. Aucun montant touché. Fiche docs/schalter/lohn-toggleab-garde-1119.md */if(!abM[id]&&!darfLohn("lohn_freigabe",drole||"",(sd&&sd.schreibrechte)||null))return toast(tt("Für diesen Bereich hast du kein Schreibrecht."),"warn");
     // AUDIT 06.08 (JOSAN-P1-047) — la case « abgerechnet » EST la libération du
     // salaire, par Mitarbeiter et par mois. Le §10 exige : « Son salaire ne
     // doit pas non plus pouvoir être libéré ou payé tant que la Verwaltung n'a
@@ -16743,7 +16743,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <td className="r">{v.count}</td><td className="r pet">{fmtH(v.net)}</td>
             <td className="r">{euro(v.grund)}</td><td className="r">{v.zu?euro(v.zu):"–"}</td>
             <td className="r b">{euro(v.brutto)}</td>
-            <td onClick={e=>e.stopPropagation()}><label className="chk"><input type="checkbox" checked={!!abM[id]} onChange={()=>toggleAb(n)}/>{abM[id]?"✓":""}</label></td>
+            <td onClick={e=>e.stopPropagation()}><label className="chk"><input type="checkbox" checked={!!abM[id]} disabled={schalterAn("lohn:toggleab_garde_1119")&&(!!abM.zu||lohnMonatZentralZu)} title={schalterAn("lohn:toggleab_garde_1119")&&(abM.zu||lohnMonatZentralZu)?(abM.zu?tt("Monat abgeschlossen — keine Änderung möglich"):lohnMonatSperrMotiv):undefined} onChange={()=>toggleAb(n)}/>{abM[id]?"✓":""}</label></td>
             <td className="r">{open[n]?"▴":"▾"}</td></tr>
           {open[n]&&v.rows.sort((a,b)=>a.date-b.date).map((r,i)=>(<tr key={i} className="lm-det">
             <td className="fns" style={{paddingLeft:22}}>{tt(DAYS_S[r.tag])} {dateLabel(r.date)} · {r.baustelle}{r.wirk.label?` · ${tt(r.wirk.label)}`:""}</td>
