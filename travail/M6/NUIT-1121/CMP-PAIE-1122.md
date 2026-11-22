@@ -17,3 +17,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - s3-03-gehalten-verlauf (relevé 16:24:14Z) : VERDICT : IDENTIQUE
 - s4-01-plan-vorab (relevé 16:59:10Z) : VERDICT : IDENTIQUE
 - s4-02-nachricht-vorab (relevé 17:06:56Z) : VERDICT : IDENTIQUE
+- s4-03-ma-antrag-maid (relevé 17:12:17Z) : VERDICT : IDENTIQUE
