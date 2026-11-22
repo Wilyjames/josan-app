@@ -310,3 +310,4 @@ entzogen-karte ×3 : défaut CONFIRMÉ sur prod (15/27 rouges) → recalage v8i 
 HF-ENTZOGEN-KARTE recalé sur v8h (4 lots M6 + ANKER) : 15/27 rouges avant sur prod, 81 fichiers 981/981 après (v8i)	m8/nuit-entzogen-karte-v8h-1122
 v8h EN PROD 563ba21285 02:21:41Z (o8ln ; cmp 140/140 ; +5 vert)	m6/pile-v8h-1122
 PÉRIMÈTRE 96 h : 50 OUBLIÉES (18–19.11) triées A 22 remplacées / B 9 bancs-docs / C 19 à trancher	m6/pile-v8h-1122
+CONTRÔLE PROD v8h 563ba21285 : n256 absent ; 48 h : 5 hors prod (v8i), 0 OUBLIÉE	m6/pile-v8h-1122
