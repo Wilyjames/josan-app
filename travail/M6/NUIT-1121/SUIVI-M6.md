@@ -1,12 +1,12 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 20:59 (Berlin). 1038 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 21:01 (Berlin). 1038 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
 | En prod | 434 |
 | En prod, clé à allumer | 51 |
-| Absorbé, provisoire (preuve J1) | 316 |
+| Absorbé, provisoire (preuve J1) | 317 |
 | Couvert par une autre version | 36 |
 | Prochaine pose (v8j) | 1 |
 | Prochain train (v8k) | 10 |
@@ -15,7 +15,7 @@ Mis à jour : 22/11 20:59 (Berlin). 1038 lots. Page : https://claude.ai/artifact
 | Retiré ou suspendu : réintégré | 6 |
 | À poser seul | 2 |
 | Train des bancs | 1 |
-| Condition avant geste | 26 |
+| Condition avant geste | 25 |
 | Constat à mesurer | 8 |
 | Votre décision | 10 |
 | Fermé · info | 117 |
@@ -515,7 +515,7 @@ Mis à jour : 22/11 20:59 (Berlin). 1038 lots. Page : https://claude.ai/artifact
 | 524 | [clé n°459] zeitbefund:ist_abweichung_glocke_1121 — Retire la cloche « Abweichung Ist/Soll » quand l'Ist est tranchée ; planifiée par M3 (bancs + lecture au +5, cmp IDENTIQUE) | (prod read_from) | ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 2/7 |
 | 525 | [clé n°459] zeitbefund:ist_abweichung_ok_refus_1121 — Même retrait après « bestätigen ✓ / ablehnen » du Cockpit et la Präsenz-Kontrolle ; planifiée par M3 après la précédente | (prod read_from) | ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 3/7 |
 
-## Absorbé, provisoire (preuve J1) (316)
+## Absorbé, provisoire (preuve J1) (317)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -524,6 +524,7 @@ Mis à jour : 22/11 20:59 (Berlin). 1038 lots. Page : https://claude.ai/artifact
 | 91 | fuhrpark-abzug-glocke : cloche Lohn « Lohnabzug prüfen » morte après retrait Fuhrpark ; gestes qui attendent leurs cloches (1cdl) | attend OUI M3 (paie) | DÉCISION (M3 q8nk) : ABSORBÉ — CLOS M3 par n°238 — avant : DÉCISION (M8.p2 m53p, M6) : ABSORBÉ — rouge → vert, 40/40 verts sur 444f — avant : M6 19:28:53Z : DÉCISION (M8.p2 m53p) : ABSORBÉ — preuve rouge → vert, 40/40 verts sur 444f — avant : OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 111 | questions de F3 : cibles tactiles 44 px (maison) ou 48 px (nuit) ? ; toute la Disposition lit state:projekte : voulu ? | — | DÉCISION (M8.p5 m53p, M6) : ABSORBÉ — 24/24 verts sur 444f — avant : M6 19:28:53Z : DÉCISION (M8.p5 m53p) : ABSORBÉ — 24/24 verts sur 444f (Chromium : 44 px, contraste ≥ 4,5:1) — avant : DÉCIDÉ 1A 44 px ; 2A voulu, on laisse |
 | 161 | [constat] Kraftstoff Leitstand 390 px : « Verlauf (1) ▾ » cible 24 px ; infobulle de la puce illisible au doigt (j0oa) | — | DÉCISION (M8.p5 m53p, M6) : ABSORBÉ — 24/24 verts sur 444f — avant : M6 19:28:53Z : DÉCISION (M8.p5 m53p) : ABSORBÉ — 24/24 verts sur 444f (Chromium : 44 px, contraste ≥ 4,5:1) — avant : RENDU css-mobile 7d690fc074 (F3 9hqo) → plan v8f. |
+| 213 | [constat] M3 : le serveur ne rend au Sakra que SES lignes de state:anwesen ; le motif reconduit et la garde « Sakra hebt Qualifizierung nicht auf » de melden lisent une case vide (f19u, envoyé à M3 par F3) | — | DÉCISION (M3.w1 jlnj, M6) : ABSORBÉ — aucun défaut serveur sur 444f ; le banc n°19b de M8 était mal monté (fonction « Monteur ») ; banc strict « 150 SA » VERT 4/4 ; m3/w1-sakra-anwesen-1122 @ac603fcd3e (banc seul) → T2b sur revue M8 ; risques au bilan (reconnaissance Sakra client 150/175 contre serveur SA…, autre Block-Tag non mesuré) — avant : M6 19:41:28Z : M3 passe à « essai » (9ktr, M3.w1) ; entre en T2 seulement si banc + inverse + cmp AUS prêts et relus à 20:45Z — avant : M6 19:31:46Z : NON pour T2 (M3 q8nk) → BILAN : correctif serveur + entrée de paie, impossible ce soir — avant : M6 19:28:53Z : DÉFAUT PRÉSENT (M8.p6 m53p, 4/4 PGlite) : state:anwesen d'un collègue lu vide côté Sakra ; correctif serveur (migration) et state:anwesen lu par la paie → OUI/NON M3 ; sans OUI avant 20:30Z → bilan — avant : OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 232 | [lot] bettGlocke.js l.24 : un imHintergrund par retrait — les jumeaux « Bett doppelt » restent posés (o5la, 3a06) | à coder F3 | DÉCISION (M8.p2 m53p, M6) : ABSORBÉ — rouge → vert, 40/40 verts sur 444f — avant : M6 19:28:53Z : DÉCISION (M8.p2 m53p) : ABSORBÉ — preuve rouge → vert, 40/40 verts sur 444f — avant : → projektierung m8/nuit-bett-glocke-jumeaux-1121 (clé AUS), rendu 12:45Z |
 | 299 | [lot] druck-hell : impression depuis le thème sombre — un seul bloc @media print qui remet les jetons du thème clair ; banc print des 66 vues ≥ 4,5:1 (M3 m1j7, tranché sans question) | — (à coder, F3 css-desktop) | DÉCISION (M8.p5 m53p, M6) : ABSORBÉ — 24/24 verts sur 444f — avant : M6 19:28:53Z : DÉCISION (M8.p5 m53p) : ABSORBÉ — 24/24 verts sur 444f (Chromium : 44 px, contraste ≥ 4,5:1) — avant : F3 lgw7 : remède beforeprint/afterprint (sichtbarDruck.js), 58/67 → 67/67 ; M3 azmd 10:11Z TRANCHE : ACCEPTÉ SANS CLÉ ; conditions : témoin retour au sombre gardé, rendu au focus/visibilitychange si afterprint manque, limite PDF headless au RENDU ; tête après HN6+7 avec n°190/206 ; revue CTRL |
 | 300 | [lot] n°206 à 1280 px : numéro coupé sous l'icône kopieren — réserver la place, ellipsis + title ; banc 1280 et 375 (M3 m1j7) | — (à coder, F3) | DÉCISION (M8.p5 m53p, M6) : ABSORBÉ — 24/24 verts sur 444f — avant : M6 19:28:53Z : DÉCISION (M8.p5 m53p) : ABSORBÉ — 24/24 verts sur 444f (Chromium : 44 px, contraste ≥ 4,5:1) — avant : OUI M3 ; prochaine tête après HN6+7, revue CTRL |
@@ -952,13 +953,12 @@ Mis à jour : 22/11 20:59 (Berlin). 1038 lots. Page : https://claude.ai/artifact
 |---|---|---|---|
 | 309 | [lot] R4 (ancien n°33) : banc de la prod rétabli tel quel, porte déjà G1 sous lohn:nachweis_eigene_zeilen_1114, 6/6 → ABSORBÉ (banc seul) | m8/nuit-r04-r34-lohn-g1-1121 @64c5315eac | train des bancs |
 
-## Condition avant geste (26)
+## Condition avant geste (25)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 169 | [condition] bancs du n°72 à rejouer avec CONF2-1 fusionné (aem1) | — | avant la pose de n°72 |
 | 177 | [question] anwesen du 12.10 (présence sous la case d une autre personne) : la paie d octobre est-elle touchée, corriger par l app ? (k3cg, rz3s) | — | M3 D : M6 compare en chiffres seuls la paie d'octobre des 2 fiches (avec / sans la ligne) ; écart 0 → clos ; sinon Nachberechnung par l'app |
-| 213 | [constat] M3 : le serveur ne rend au Sakra que SES lignes de state:anwesen ; le motif reconduit et la garde « Sakra hebt Qualifizierung nicht auf » de melden lisent une case vide (f19u, envoyé à M3 par F3) | — | M6 19:41:28Z : M3 passe à « essai » (9ktr, M3.w1) ; entre en T2 seulement si banc + inverse + cmp AUS prêts et relus à 20:45Z — avant : M6 19:31:46Z : NON pour T2 (M3 q8nk) → BILAN : correctif serveur + entrée de paie, impossible ce soir — avant : M6 19:28:53Z : DÉFAUT PRÉSENT (M8.p6 m53p, 4/4 PGlite) : state:anwesen d'un collègue lu vide côté Sakra ; correctif serveur (migration) et state:anwesen lu par la paie → OUI/NON M3 ; sans OUI avant 20:30Z → bilan — avant : OUI M3 (DECISIONS-36 A, mv4e 09:49Z) : n'attend plus M3 ; pile des seuls — tête = HN5 726322de76 + lot (F3), suite + build CTRL, pose une à une ; CONF2-1 en dernier |
 | 236 | [condition] rouge hérité lauf4/liens.test.js ⑧ (lien lokal:v2:bestaetigung:antwort_ohne_netz de CONF2-1, LIENS-PLAN en retard) : à refabriquer au train qui pose CONF2-1 (6qtd, skd3) | — | À LA POSE de CONF2-1 : chaîne LAUF 4 complète + liens ⑧ vert |
 | 247 | [condition] CTRL P4/P5 : CONF2-1 posé EN DERNIER, OUI M3 reconfirmé si la tête change ; migrations n°54 et n°5 en premier, seules (6ymz) | — | À LA POSE, VALABLE : migrations n°54 et n°5 seules et EN PREMIER (clients pas en prod), CONF2-1 en dernier |
 | 248 | [condition] M3 : pour G3, R9 + cmp paie novembre AN/AUS (chiffres seuls) préparés pendant la pose (0r1n, hj93) | — | G3 v8c (17:48Z) : n°114 carte CTRL 1046 e2105450e273, GO SOUS CONDITION R9 staging AVANT prod (agent R9 lancé, liste CTRL 4 points) ; n°184 carte 1046 733117a580d8 (CTRL) mais R9 staging d'abord (M3 ; agent prépare la liste en lecture) ; n°237, n°238, n°17 : OUI M3, carte demandée à CTRL pour les poser pendant le R9 de n°114. Tous cmp IDENTIQUE (39/39, Büro 0). · 18:03Z : n°237 EN PROD 17:53Z (+5 VERT) ; n°17 statistik:monat_ist_1121 R9 staging = ÉCHEC (390 px AN : .table-scroll déborde de 21 px, colonne Ist coupée ; 1280 OK, 0 €, AUS = prod) → correctif CSS demandé à M8, pas de pose (fausse alerte n°114 levée : la clé a été retirée par le R9 n°114 lui-même à 17:59:13Z). · 18:04Z : n°238 EN PROD 18:03:52Z (1047 2dbd9af4561e). n°114 R9 rendu : écran PASS, AUS=prod PASS, saisie PASS + hors bornes PASS mais journal +0 (verlauf:ganz=aus au staging, hors n°114) ; INCIDENT sentinelle AbwesenheitWaechter : 12 au_fehlt depuis la session r9-lohn à 17:59:49Z dont 5 vers profils non test, retirées 18:00:12Z, 0 lue, 0 push → décision CTRL. · 18:08Z CTRL 9rgl : n°238 cmp IDENTIQUE ; n°114 PASS QUALIFIÉ, GO après +5 n°238, carte 1048 3331e37e47d6 ; v8e2 POSE CONFORME (staging puis STOP cmp assets) ; R9 n°184 OUI option A ; règles R9 : un seul à la fois + abort rpc glocke_senden « au-fehlt » ; enquête retrait 18:00:12Z lancée (lecture seule). Ordre : n°238 ✓ → n°114 → v8e2 → R9 n°184 → n°17 (après css). · 18:10Z : +5 n°238 VERT ; n°114 EN PROD 18:09:59Z (1048 3331e37e47d6), +5 à 18:15Z. · 18:39Z : n°17 correctif 390 px 068900a8bb empilé v8f4 (dd7032eaa6) ; OUI carte M3 après ce correctif EN PROD + nouveau R9 390 PASS. Constat au_fehlt : lot c6bb66e3e9 (clé AUS abwesenheit:waechter_nicht_beim_lesen_1121) empilé v8f4 → 635dd99dd0 ; à trancher M3/CTRL : sous AN relances seulement à l'ouverture de l'écran des absences. · 18:45Z CTRL ql5l : 3 derniers étages v8f4 CONFORMES, au_fehlt accepté pour pose (allumage par R9 plus tard). · 18:50Z : n°184 EN PROD 18:49Z (1049 b12aa5a2cd25) ; G3 restant : n°17 (après v8f4 en prod + R9 390). v8f4 : LAUF-4 final commité 91fb41e1ff (portes 0/0, banc 14/361) ; suite complète lancée (A T1-2, B T3-4, C T5-6, D T7-8, M6 piège). · 19:35Z controle-prod (F3/M8) : 271 branches, 171 en prod, 14 exceptées dont 8 remplacées (decide_par M3, gtqo), 0 OUBLIÉE. Train v8g (après v8f4) : alignement n°148 seulement (au_fehlt déjà dans v8f4). |
