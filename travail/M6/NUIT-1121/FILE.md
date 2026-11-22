@@ -2,7 +2,7 @@
 
 | # | lot | tête | genre | état |
 |---|---|---|---|---|
-| 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | app + migration 191000 | EN PROD 00:29:01Z (Ccg612Db), +5 vert ; clé gf:abteilung_steuerung_1119 AUS jusqu à capture vue par le propriétaire |
+| 1 | T45.5 GF par Abteilung | m6/t45-5-gf-abteilung-1120 @3858760959 | app + migration 191000 | (T45.5) clé gf:abteilung_steuerung_1119 ALLUMÉE 15:11:33Z sur ordre du propriétaire — avant : EN PROD 00:29:01Z (Ccg612Db), +5 vert ; clé gf:abteilung_steuerung_1119 AUS jusqu à capture vue par le propriétaire |
 | 2 | L3 Wächter-Uhr | m6/l3-waechter-uhr-1120 @c6ea954065 (banc a23 évolué) — EN PROD 01:36:12Z, registre 01:40:19Z, CTRL CLOS (p67a) | migration 20261120233000 | EN PROD 01:36Z (migration 20261120233000), +10 vert, CLOS |
 | 3 | 2 clés ob01 (konto_verwaist, miete_ende_projekt) | — (prod read_from) | interrupteurs | EN PROD 00:49:00Z, carte 1021 abe497730558 ; lesefehler RETIRÉE (inerte) |
 | 4 | CONF2-1 Bestätigung hors position | m8/nuit-conf2-1-1121 @16cf0618bd (arbre 8fb50a9e95e0) | app, PAIE | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
@@ -161,7 +161,7 @@ TRAIN N2 EN PROD 05:04:49Z : @2fa30c8c64 = index-r_2VbG_5.js ; R9 C3 C5-C8 VU, C
 | 133 | ALLUMER verwaltung:anforderung_erledigt_1121 (clé du lot n°29) | arrive AUS avec le train N2 | read_from, une clé à la fois | EN PROD 05:34:42Z (banc PGlite fffd933392, CTRL CONFORME) ; +5 vert 05:40Z ; carte 1023 7f8ff03b0d0f |
 | 134 | ALLUMER verwaltung:pruefung_glocke_erledigt_1121 (clé du lot n°43) | arrive AUS avec le train N2 | read_from, une clé à la fois | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
 | 135 | ALLUMER verwaltung:wiederhergestellt_glocke_1121 (clé du lot n°49) | arrive AUS avec le train N2 | read_from, une clé à la fois | EN PROD 06:52:05Z (G1a-v, 1 UPDATE, verdict CTRL ay3p, voie A 8/8 + morsure) ; carte 1025 25b034e96c35 ; +5 06:57Z |
-| 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | read_from | ALLUMAGE en cours 15:11:29Z sur ORDRE PROPRIÉTAIRE (« allume urgemment ») + OUI carte M3 plrv + OUI F3 bldk : carte 1084 + gf:abteilung_steuerung_1119=an seule ; migration de droit 20261119191000 déjà posée — avant : après la capture vue par le propriétaire |
+| 136 | ALLUMER gf:abteilung_steuerung_1119 (T45.5, n°1) | EN PROD, AUS | read_from | ALLUMÉE 15:11:33Z (date -u) : carte 1085 a5bf5af1fcb1 = 1084 + gf:abteilung_steuerung_1119=an seule (carte-prod-gf-plus5.json) ; cmp-paie et +5 (15:16:33Z) en cours — avant : ALLUMAGE en cours 15:11:29Z sur ORDRE PROPRIÉTAIRE (« allume urgemment ») + OUI carte M3 plrv + OUI F3 bldk : carte 1084 + gf:abteilung_steuerung_1119=an seule ; migration de droit 20261119191000 déjà posée — avant : après la capture vue par le propriétaire |
 | 137 | ALLUMER kraftstoff:chat_zuruecknehmen_knopf_1121 (n°27) | à poser seul après N2, AUS | read_from | clé du n°27 ; arrive avec HN5 ; allumage : R9 bouton/refus/cloche + carte |
 
 ## AUDIT 04:35Z (relecture des 258 messages de la nuit) — sujets qui n avaient pas de ligne
