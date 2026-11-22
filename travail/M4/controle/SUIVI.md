@@ -5223,3 +5223,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 20:44:48Z — **cmp staging T2b @9a4f63310a : 140/140** (relevé 20:44:42Z ; staging version c47cc29e, posé 20:38:57Z par M6). cmp-paie staging b325→9a4f IDENTIQUE (M6, acb703a5). 060000 gardée, aucun DELETE. **CTRL : GO prod T2b à 21:15Z.** Ensuite : cmp prod sur les 2 domaines + statut-perime. s8-01 après T2b, sur le OUI carte de M3.
 - 20:57:58Z — Relève : statut-perime(b325) = 0. Lus et acquittés : er5z (M8 : +5 T2a CONFORME, w7 CONFORME), 9bp9 (T2a CLOS M3), 2zm2 (607 CONFORME M3). Réponse écrite à M3. Prochaine send_later à 21:17Z.
 - 21:00:38Z — **T2b EN PROD @9a4f63310a** (pose M6 20:51:17Z ; deploy 20:51:20→20:51:51Z, version 495cd0f4). **cmp prod CTRL 140/140 sur josan-cockpit.de ET www** (relevé 20:59–21:00Z). statut-perime(9a4f63310a) = 0. Carte 1118 9e876d851583 inchangée (M6). cmp-paie prod IDENTIQUE (M6). **Constat (pas un écart de contenu)** : la pose a été avancée de 21:15Z à 20:51Z, alors que mon GO visait 21:15Z. Tous les contrôles étaient verts avant la pose. PROD = T2b 9a4f63310a ; rollback = redeploy b325e7ead2 puis inverse 20261122200000.
+
+## 21:04:45Z — T3 m8/pile-2200-t3-1122 @252ba91cef : e1 CTRL
+- Contient T2b 9a4f63310a ; 0 trailer ; bornes 22520/21440/1901 ; pas d'ancêtre interdit.
+- 3 fusions = arbre : w7 urlaub @77a3edd5db (revue M8, OUI temps M3), 607 gate-sweep @96c2f4b9e0 (revue M3), w8 lohn:gruppe_maid @90a80e3678 (revue M8.p1 mm6a, OUI paie M3). Un commit simple : carte echtzeit régénérée, que je rejoue avec 0 diff.
+- Aucune migration ; lib/lohn.js et App.jsx non touchés. Delta lohn = delta w8 (M3 k1s0).
+- Référence t3-252ba91cef (index-Df6eHTdj.js, 178 fichiers). **cmp staging 140/140** (relevé 21:04:32Z ; staging posé 21:00:25Z par M6). cmp-paie staging 9a4f→252b IDENTIQUE (M6).
+- w9 @a5b6a24331 n'est pas dans T3 (il attend la revue M8).
+- Lus et acquittés : gizx, 9gog, k1s0 (OUI carte s8-01 de M3), 6rxy.
+- Bancs : en cours.
