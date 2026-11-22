@@ -306,3 +306,4 @@ EXCEPTIONS 5 lots remplacés inscrites (0450/xbzi) ; prod 71d1 : 2 hors prod, 0 
 POINT 01:55Z ; 0 non-accusé ; v8h en attente	m6/pile-v8h-1122
 Périmètre contrôle prod élargi (m8/*, m3/*, m6/* hors piles, 48 h) après CTRL m51z : 8 OUBLIÉES m6/*-1120 signalées (dont entzogen-karte ×3)	m6/pile-v8h-1122
 n°443 banc komm-lesen ③ : ronde rejouée si horloge serveur tourne ; rouge reproduit/vert (v8i)	m8/nuit-komm-lesen-horloge-1122
+entzogen-karte ×3 : défaut CONFIRMÉ sur prod (15/27 rouges) → recalage v8i en cours par M8	m6/hf-entzogen-karte-3-1120
