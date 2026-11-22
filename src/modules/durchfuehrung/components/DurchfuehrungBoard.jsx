@@ -586,7 +586,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                     {z.status !== "offen" &&
                       <div className="jt-tor" data-anker="einsatzleiter-durch-zuruecknehmen" data-id={zeilenId(z)}>
                       <button className="linkbtn" data-anker="df.zuruecknehmen" data-testid="chefin-durchfuehrung" disabled={df.busy} onClick={() => feststellungZuruecknehmen(z)}>
-                        ↩ {tt("Feststellung zurücknehmen")}
+                        <span data-anker="durchfuehrung.krank-df-zuruecknehmen">↩ {tt("Feststellung zurücknehmen")}</span>{/* T41 ba04-8 (K7, décision M4) : l'ancre du retrait de la Krankmeldung krank-df — même geste, aucun changement d'écran */}
                       </button>
                       </div>}
                   </div>}

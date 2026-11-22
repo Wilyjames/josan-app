@@ -22,6 +22,7 @@
 import { KOLLISION_MELDUNG } from "./storage.js";
 import { rechteKatalog } from "./rechteKatalog.js";
 import { kollisionsMeldung } from "./kollisionsText.js";
+import { schalterAn } from "./schalterKarte.js";   // P101 (42) : lecteur pur, posé par backendFlag ; sans lecteur = AUS
 
 const NETZ = "Keine Verbindung zum Server — bitte Internet prüfen und erneut versuchen.";
 const FRIST = "Der Server hat nicht rechtzeitig geantwortet — bitte erneut versuchen.";
@@ -230,6 +231,18 @@ const vorabSatz = (roh) => { for (const [muster, satz] of VORAB) if (muster.test
 const AKTE_HAT_KONTO = "Diese Personalakte hat bereits ein aktives Konto — erst jenes Konto lösen oder löschen.";
 const HINT_SATZ = Object.freeze({ akte_hat_konto: AKTE_HAT_KONTO });
 VORAB.push([/\bakte_hat_konto\b|Personalakte hat bereits ein aktives Konto/i, AKTE_HAT_KONTO]);
+// P101 (42) · 14.11.2026 · M6.a2-droits — un 42501 de DÉBIT n'est pas un « pas le droit ». A21 (20261113433740,
+// trg_15_a21_teamchat_garde) refuse plus de N envois du chat d'équipe en 60 s avec errcode 42501 et le message
+// « Team-Chat : zu viele Nachrichten in einer Minute (höchstens N) ». Sans ceci, codeSatz dit la phrase de droit.
+// Sous la MÊME clé que le serveur (AUS = le texte d'aujourd'hui) ; la question pure d'abord, la carte ensuite.
+// Tout autre 42501 (id d'un autre, RLS) garde la phrase de droit. Banc : src/__tests__/p101-klartext-1114/.
+const DROSSEL_SCHALTER = "chat:teamchat_id_drossel";
+const DROSSEL_MUSTER = /Team-Chat : zu viele Nachrichten in einer Minute \(höchstens (\d{1,3})\)/;
+const drosselSatz = (roh) => {
+  const m = roh.match(DROSSEL_MUSTER);
+  if (!m || !schalterAn(DROSSEL_SCHALTER)) return null;
+  return `Zu viele Nachrichten in einer Minute (höchstens ${m[1]}) — bitte kurz warten und dann erneut senden.`;
+};
 /** Satz aus `e.hint` (Postgres HINT, vom Server gesetzt), sonst `null`. */
 const hintSatz = (e) => { const h = e && typeof e === "object" && typeof e.hint === "string" ? e.hint.trim() : ""; return h && Object.prototype.hasOwnProperty.call(HINT_SATZ, h) ? HINT_SATZ[h] : null; };
 
@@ -293,7 +306,7 @@ export function fehlerKlartext(e) {
   if (typeof e !== "string" && roh === "[object Object]") return roh;
   const kopf = deutscherKopf(roh);
   const rest = ohnePraefix(kopf ? roh.slice(roh.indexOf(": ") + 2) : roh);
-  const satz = vorabSatz(roh) || hintSatz(e) || codeSatz(e) || satzFuer(rest);   // L-REFUS-3 · P100-11 : le code de l'erreur d'abord
+  const satz = drosselSatz(roh) || vorabSatz(roh) || hintSatz(e) || codeSatz(e) || satzFuer(rest);   // L-REFUS-3 · P100-11 : le code de l'erreur d'abord
   if (!satz) {
     // Nur ein Funktionspräfix vor einem deutschen Satz : das Präfix fällt weg.
     if (!kopf && rest !== roh && DEUTSCH.test(rest)) return merken(roh, ohneSchluessel(rest));
