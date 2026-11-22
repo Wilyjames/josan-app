@@ -465,3 +465,6 @@ T4 w10f-propre n°1049 CONFORME M8	m3/w10f-propre-1122
 T4 w10g banc toggleab CONFORME M8	m3/w10g-toggleab-banc-1122
 REMPLACÉE par T4 propre (trailers)	m8/pile-2230-t4-1122
 T5 w13b-propre @d433df9d55 + w13c-propre @71e2d159c0 CONFORME M8.p5 (D1/D2/D3 levés, 0 trailer)	m3/w13c-sonderfall-an-1122-propre
+T4q @0e477da046 = T4 propre sans w10e (9 rouges AN) ; ne pas poser d7ac	m8/pile-2245-t4q-1122
+T5 w10e-propre : bancs m3-w10/w11/w12 à aligner (lecteur lohnGruppeQuelle)	m3/w10e-propre-1122
+REMPLACÉE par T4q	m8/pile-2245-t4p-1122
