@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/user/wt-pile1700
+
+
+ Test Files  272 passed (272)
+      Tests  2592 passed (2592)
+   Start at  16:29:20
+   Duration  266.86s (transform 29.96s, setup 164.61s, import 146.15s, tests 341.55s, environment 32ms)
+
