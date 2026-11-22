@@ -1,0 +1,7 @@
+{"fremd":0}
+{"id":"homo-B","W":390,"duBistSakra":false,"praesenz":0,"navProfilSakra":false}
+{"id":"homo-B","W":1280,"duBistSakra":false,"praesenz":0,"navProfilSakra":false}
+{"id":"homo-A","W":390,"duBistSakra":true,"praesenz":1,"navProfilSakra":false}
+{"id":"homo-A","W":1280,"duBistSakra":true,"praesenz":1,"navProfilSakra":true}
+{"id":"umben-R","W":390,"duBistSakra":true,"praesenz":1,"navProfilSakra":false}
+{"id":"umben-R","W":1280,"duBistSakra":true,"praesenz":1,"navProfilSakra":true}

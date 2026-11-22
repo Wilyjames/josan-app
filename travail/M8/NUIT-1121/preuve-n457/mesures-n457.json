@@ -1,0 +1,242 @@
+{
+ "fremd": 0,
+ "fremdListe": [],
+ "aus": [
+  {
+   "id": "homo-B",
+   "W": 390,
+   "ecran": "plan",
+   "kopf": "7c57fac51df6090a16d5c743151c28b7",
+   "prod": "7c57fac51df6090a16d5c743151c28b7",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "homo-B",
+   "W": 390,
+   "ecran": "heute",
+   "kopf": "a36cbfe447caab4c9f8011845a3fb27e",
+   "prod": "a36cbfe447caab4c9f8011845a3fb27e",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "homo-B",
+   "W": 1280,
+   "ecran": "plan",
+   "kopf": "53404085e105f45b8b990b03cba1f174",
+   "prod": "53404085e105f45b8b990b03cba1f174",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "homo-B",
+   "W": 1280,
+   "ecran": "heute",
+   "kopf": "da24316aa62c3191b25208e87c331d54",
+   "prod": "da24316aa62c3191b25208e87c331d54",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "homo-A",
+   "W": 390,
+   "ecran": "plan",
+   "kopf": "d83a067264f6f7ea8d5bf33fc028275f",
+   "prod": "d83a067264f6f7ea8d5bf33fc028275f",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "homo-A",
+   "W": 390,
+   "ecran": "heute",
+   "kopf": "a36cbfe447caab4c9f8011845a3fb27e",
+   "prod": "a36cbfe447caab4c9f8011845a3fb27e",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "homo-A",
+   "W": 1280,
+   "ecran": "plan",
+   "kopf": "156dc80d41a546c4c71b03c54c061074",
+   "prod": "156dc80d41a546c4c71b03c54c061074",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "homo-A",
+   "W": 1280,
+   "ecran": "heute",
+   "kopf": "da24316aa62c3191b25208e87c331d54",
+   "prod": "da24316aa62c3191b25208e87c331d54",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "umben-R",
+   "W": 390,
+   "ecran": "plan",
+   "kopf": "c6668c3033db5c40fc80e47aa339d741",
+   "prod": "c6668c3033db5c40fc80e47aa339d741",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "umben-R",
+   "W": 390,
+   "ecran": "heute",
+   "kopf": "cd383f8615163c435930b50bce804fbe",
+   "prod": "cd383f8615163c435930b50bce804fbe",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "umben-R",
+   "W": 1280,
+   "ecran": "plan",
+   "kopf": "2b60153853cc08551c5b971e5c0df8c4",
+   "prod": "2b60153853cc08551c5b971e5c0df8c4",
+   "gleich": true,
+   "pageerror": []
+  },
+  {
+   "id": "umben-R",
+   "W": 1280,
+   "ecran": "heute",
+   "kopf": "23c1375a044c27f31e0a2cf6d559bf4a",
+   "prod": "23c1375a044c27f31e0a2cf6d559bf4a",
+   "gleich": true,
+   "pageerror": []
+  }
+ ],
+ "an": [
+  {
+   "id": "homo-B",
+   "W": 390,
+   "plan": {
+    "duBistSakra": false,
+    "praesenz": 0,
+    "navProfilSakra": false,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": null
+   },
+   "heute": {
+    "duBistSakra": false,
+    "praesenz": 0,
+    "navProfilSakra": false,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": "Testa Gleich"
+   },
+   "pageerror": []
+  },
+  {
+   "id": "homo-B",
+   "W": 1280,
+   "plan": {
+    "duBistSakra": false,
+    "praesenz": 0,
+    "navProfilSakra": false,
+    "navSakra": false,
+    "machtDerSakra": "Testa Gleich",
+    "sakraName": null
+   },
+   "heute": {
+    "duBistSakra": false,
+    "praesenz": 0,
+    "navProfilSakra": false,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": "Testa Gleich"
+   },
+   "pageerror": []
+  },
+  {
+   "id": "homo-A",
+   "W": 390,
+   "plan": {
+    "duBistSakra": false,
+    "praesenz": 0,
+    "navProfilSakra": false,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": null
+   },
+   "heute": {
+    "duBistSakra": true,
+    "praesenz": 2,
+    "navProfilSakra": false,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": null
+   },
+   "pageerror": []
+  },
+  {
+   "id": "homo-A",
+   "W": 1280,
+   "plan": {
+    "duBistSakra": true,
+    "praesenz": 0,
+    "navProfilSakra": true,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": null
+   },
+   "heute": {
+    "duBistSakra": true,
+    "praesenz": 2,
+    "navProfilSakra": true,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": null
+   },
+   "pageerror": []
+  },
+  {
+   "id": "umben-R",
+   "W": 390,
+   "plan": {
+    "duBistSakra": false,
+    "praesenz": 0,
+    "navProfilSakra": false,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": null
+   },
+   "heute": {
+    "duBistSakra": false,
+    "praesenz": 0,
+    "navProfilSakra": false,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": null
+   },
+   "pageerror": []
+  },
+  {
+   "id": "umben-R",
+   "W": 1280,
+   "plan": {
+    "duBistSakra": true,
+    "praesenz": 0,
+    "navProfilSakra": true,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": null
+   },
+   "heute": {
+    "duBistSakra": false,
+    "praesenz": 0,
+    "navProfilSakra": true,
+    "navSakra": false,
+    "machtDerSakra": null,
+    "sakraName": null
+   },
+   "pageerror": []
+  }
+ ]
+}
