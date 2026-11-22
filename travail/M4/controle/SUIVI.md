@@ -5017,3 +5017,15 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **ma:lohn_neu_marke : RETIRÉE de P3, d'accord.** Pas de preuve, et elle touche la paie (pastille du bulletin) : à M3.
 - 12:03Z · **P4-B, R9 lus par moi** : bestaetigung_plan_tor = OUI ; bestaetigung_kollision_gehalten = OUI avec une réserve d'affichage (un onglet resté ouvert montre « offen » 15 s après le retour du réseau ; la base est juste ; aucune perte, aucun double) ; durchfuehrung_plan_tor = IMPOSSIBLE → AUS.
   Cartes, à la suite de P1-5 (1084), une clé à la fois, avec OUI carte M3 et cmp-paie : P4B-1 bestaetigung:plan_tor = 1085 ; P4B-2 bestaetigung:kollision_gehalten = 1086 ; P4B-3 einsatzsteuerung:entfernt_wieder_senden = 1087.
+- 12:14Z · **Revues du groupe 3** : bancs rejoués par l'agent CTRL, rapport jugé par moi. J'ai refait l'e1 moi-même sur les 5 (1 commit M8, base 1b24, 0 trailer, App.jsx 22520, fichiers relus), et rejoué moi-même les 2 rouges G10 : 2 rouges sur 28.
+  - **CONFORME** :
+    - G24 Nachtrag @c47066e7f0 : clé AUS projekte:nachtrag_g24_1122 ; sous AUS, gardes neutres.
+    - n°753 ICS @ca274fe1a1 : clé AUS ics:alt_uid_bereinigung_1122. Avant l'allumage, l'essai iPhone/Android qu'exige la fiche.
+    - n°743 RechteMatrix @885abd10f7 : clé AUS, aucun droit changé.
+    - n°609 LN anmahnen @55516a083e : clé AUS ; sous AUS, le même geste.
+  - **À REPRENDRE : G10 @36ec10cbb1** (migration 20261122110000, greffe d'app_state_lesbar plus une fonction neuve réservée à service_role). Le code est conforme à la lecture : AUS = inchangé, pas de DELETE. Mais **5 bancs sont rouges sur le lot et verts sur la prod** :
+    - c15-e20-finanzen et r35-ma-nur-eigene-zeilen : l'ancre est absente dans les mondes sans 20261031160300 ;
+    - w4-reihenfolge-31-32 : le md5 dépend de l'ordre ;
+    - t2-app-state-lesen-sensible-schluessel ③ : la branche est en tête sans clé propre (rejoué par moi : rouge) ;
+    - fileindex-dispo ⑥ : le md5 épinglé ne correspond plus (rejoué par moi : rouge).
+    Correctif : exclure la migration des mondes qui omettent c15-e20 ; placer la branche ailleurs qu'en tête du case, ou la faire reconnaître dans les registres et les épingles ; rejouer tout le jeu app_state_lesbar. G10 est LATENT (M3 2wgi) : ce n'est pas bloquant pour aujourd'hui, et verlauf:kv reste aus.
