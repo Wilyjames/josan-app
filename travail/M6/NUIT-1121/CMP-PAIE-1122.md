@@ -24,3 +24,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - s4-07-wochentag-frage (relevé 17:33:57Z) : VERDICT : IDENTIQUE
 - s4-08-buero-auftraege (relevé 17:39:21Z) : VERDICT : IDENTIQUE
 - s6-01-sakra-p-plus-g (relevé 17:59:03Z) : VERDICT : IDENTIQUE
+- s6-02-kachel-nicht-gemessen (relevé 18:06:20Z) : VERDICT : IDENTIQUE
