@@ -20,7 +20,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { gleicherName, namensSchluessel, clean } from "../../lib/format.js";
+import { gleicherName, namensSchluessel, clean } from "../../lib/format.js"; import { lohnKarteZeile, lohnKarteFiche } from "../../modules/lohn/lohnGruppeMaId.js";   // n°1049 : la ligne toggleAb lit aussi lohnKarteZeile / lohnKarteFiche (lohn:gruppe_maid_1122, merge T3b) — les VRAIES, fournies au contexte
 
 const APP = readFileSync("src/legacy/App.jsx", "utf8").split("\n");
 const KEY = "lohn:toggleab_garde_1119";
@@ -47,7 +47,7 @@ async function fahre({ an = false, heute = false, mitarbeiter = [], name, abM = 
     sd: { mitarbeiter }, abM, lohnAb, mk,
     setLohnAb: (x) => geschrieben.push(x),
     toast: (t, k) => { toasts.push([t, k]); return "toast"; },
-    tt: (s) => s, maByName, gleicherName, namensSchluessel, clean,
+    tt: (s) => s, maByName, gleicherName, namensSchluessel, clean, lohnKarteZeile, lohnKarteFiche,
     darfLohn: () => darf, drole: "lohn", rows: {},
     vwLohn: { maDokumente: [], dokumentTypen: [] },
     maPlanbarFuerEinsaetze: () => ({ planbar: true }),
@@ -89,8 +89,8 @@ describe("n°451 (a) · mois clos : sous AN la case « abgerechnet » refuse le 
   });
   it("la case est grisée et nomme le motif seulement sous la clé (AUS : disabled false, title absent = DOM d'aujourd'hui)", () => {
     const z = APP.find((l) => l.includes("onChange={()=>toggleAb(n)}"));
-    expect(z).toContain(`disabled={schalterAn("${KEY}")&&(!!abM.zu||lohnMonatZentralZu)}`);
-    expect(z).toContain(`title={schalterAn("${KEY}")&&(abM.zu||lohnMonatZentralZu)?(abM.zu?tt("Monat abgeschlossen — keine Änderung möglich"):lohnMonatSperrMotiv):undefined}`);
+    expect(z).toContain(`disabled={(()=>{try{return schalterAn("${KEY}");}catch{return false;}})()&&(!!abM.zu||lohnMonatZentralZu)}`);   // n°1049 : la forme protégée exigée par t41 ④ (try/catch, repli AUS)
+    expect(z).toContain(`title={(()=>{try{return schalterAn("${KEY}");}catch{return false;}})()&&(abM.zu||lohnMonatZentralZu)?(abM.zu?tt("Monat abgeschlossen — keine Änderung möglich"):lohnMonatSperrMotiv):undefined}`);
   });
 });
 
