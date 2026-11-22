@@ -97,7 +97,18 @@ async function panne(karte, o = {}) {
   let lesungen = 0;
   const cache = QC.getQueryCache();
   const ab2 = cache.subscribe((ev) => { if (ev && ev.type === "updated" && ev.action && ev.action.type === "fetch" && JSON.stringify(ev.query.queryKey) === JSON.stringify(KEY)) lesungen += 1; });
-  ab = montieren(opt);
+  if (o.vorgelesen) {
+    //  « DÉJÀ LU, PUIS PANNE » (revue M8) : une première lecture RÉUSSIE — la requête garde ensuite sa
+    //  donnée, périmée, quand elle tombe en erreur ; les montages passent alors par refetchOnMount.
+    antwort = (url) => (url.includes("state%3Averwaltung")
+      ? json({ value: JSON.stringify({ dokumentTypen: [{ id: "t-v", name: "BANC-Vorher", kategorie: "schein" }] }), version: 5, updated_at: "2026-11-22T00:00:00Z" }, 200)
+      : json(null, 200));
+    ab = montieren(opt);
+    await vi.advanceTimersByTimeAsync(31000);   // lue, puis périmée (staleTime 30 s)
+    if (QC.getQueryState(KEY)?.status !== "success") throw new Error("banc : la première lecture devait réussir");
+    antwort = o.antwort || (() => json({ message: "bank" }, 503));
+    anfragen.length = 0; t0 = Date.now(); lesungen = 0;
+  } else ab = montieren(opt);
   const kurz = [];
   for (let ms = 0; ms < 60000; ms += 250) {
     await vi.advanceTimersByTimeAsync(250);
@@ -147,6 +158,17 @@ describe("n°251 · 60 s de panne (503) : AN n'émet pas plus de requêtes que A
 
   it("④ + un autre consommateur de useVerwaltung se monte toutes les 5 s : AN ≤ AUS", async () => {
     const { aus, an } = await messen("④ montages", { montagen: true });
+    expect(an.n, `AN ${an.n} (${an.lesungen} lectures) contre AUS ${aus.n} (${aus.lesungen})`).toBeLessThanOrEqual(aus.n);
+  }, 120000);
+
+  it("④b DÉJÀ LU, puis panne + un autre consommateur monté toutes les 5 s : AN ≤ AUS (la requête en erreur garde sa donnée)", async () => {
+    const { aus, an } = await messen("④b déjà lu + montages", { vorgelesen: true, montagen: true });
+    expect(an.n, `AN ${an.n} (${an.lesungen} lectures) contre AUS ${aus.n} (${aus.lesungen})`).toBeLessThanOrEqual(aus.n);
+    expect(an.lesungen).toBeLessThanOrEqual(aus.lesungen);
+  }, 120000);
+
+  it("④c DÉJÀ LU, puis panne, tout ensemble (focus, réseau, montages) : AN ≤ AUS", async () => {
+    const { aus, an } = await messen("④c déjà lu, tout", { vorgelesen: true, fokus: true, netz: true, montagen: true });
     expect(an.n, `AN ${an.n} (${an.lesungen} lectures) contre AUS ${aus.n} (${aus.lesungen})`).toBeLessThanOrEqual(aus.n);
   }, 120000);
 
