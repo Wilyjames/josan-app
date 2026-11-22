@@ -139,3 +139,4 @@ POSE v8e2 — m6/pile-v8e2-1121 @adf5082f8f (verdict CTRL 2aqv 18:05Z : POSE CON
 - 06:16Z bancs CTRL sur 1b24 VERTS (200 fichiers, 2630 tests, 0 rouge). M3 vl2f : 1b24 vérifiée, rien de paie ; OUI PAIE explicite demandé (CTRL l'attend pour son verdict). Il reste la T5 sur 1b24.
 - 07:07Z VERDICT CTRL 3idu : GO PROD v8j 1b24a72e31 (T5 1b24 non bloquante, continue après pose). Préavis M3 envoyé ; pose à partir de 07:21Z.
 - 07:07:34Z STAGING v8j refait 1b24a72e31 depuis wt-skript (rm -rf dist) : version 1faf64cb, index-_979IhsV.js ; témoin jusqu'à 07:37Z ; cmp CTRL demandé.
+- 07:35:26Z STAGING v8j refait (8bee4ea8, index-_979IhsV.js), après la levée du blocage CTRL 07:31Z ; porte jusqu'à 08:05Z ; cmp CTRL demandé.
