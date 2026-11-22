@@ -62,6 +62,7 @@ NACH_32.push("20261113433270");   // A14 (A.mig, train 41) : greffe le message d
 NACH_32.push("20261113433720");   // A20 (A.mig, train 42) : greffe app_state_schreibbar (ancre de 432350) et app_state_ma_datei (corps 111940/421980, dans NACH_32) — après, comme en Production
 NACH_32.push("20261113433730");   // A22 (A.mig, train 42) : greffe app_state_ma_kvd_nk_sicht (432270) et app_state_ma_wkarte_sicht (251000), dans NACH_32 — après, comme en Production
 NACH_32.push("20261113433740");   // A21 (A.mig, train 42) : greffe la liste d'edge_drossel_zaehlen et sa contrainte de 402160 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261122110000");   // G10-KV (M8, 22.11) : greffe app_state_lesbar sur l'ancre personal que 429930 (dans NACH_32) partage, et sur la tête de 432350 — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });

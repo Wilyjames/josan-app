@@ -1753,6 +1753,16 @@
    "fiche": "docs/schalter/sakra-grund-neutral-1122.md",
    "migration": "20261122100000_sakra_grund_neutral.sql",
    "bemerkung": "22.11 (M8, OUI CODER M3 temps) : retrait d'accès sous AUS, s'empile sur n°81 (indépendant de sa clé). app_state_ma_wkarte_sicht, branche équipe (state:durchfuehrung) : sous « an », le grundId non vide d'une Schicht de COLLÈGUE devient « abwesend » (affiché « Abwesend » par l'écran du Sakra, ni choisissable ni écrivable). Le MA lui-même, ses propres entrées, la Dispo et la ligne entière : le vrai motif. Absente (null) = la part d'aujourd'hui, octet pour octet. Inverse : supabase/rollback/20261122100000_sakra_grund_neutral_inverse.sql."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf:lohn_verdeckt_kv_1122",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/verlauf-lohn-verdeckt-kv-1122.md",
+   "migration": "20261122110000_g10_eventlog_kv_maske.sql",
+   "bemerkung": "22.11 (M8, défaut n°794 du relevé E2, paie : OUI M3 requis avant push) : retrait d'accès sous AUS. app_state_lesbar greffée : sous « an », une tranche du journal KV (state:eventlog, state:eventlog_tag_*, state:eventlog_archiv_tag_*) qui porte une ligne de Fixgehalt (buero_kondition, buero_kondition_entfernt) ou sa Richtigstellung n'est plus lisible par une session sans lohn.betraege_lesen (en prod : teamleiter et qm). Ferme le chemin KV que 431350 (verlauf:lohn_verdeckt) laisse ouvert. Absente (null) = lecture d'aujourd'hui, octet pour octet. Inverse : supabase/rollback/20261122110000_g10_eventlog_kv_maske_inverse.sql."
   }
  ]
 }
