@@ -442,3 +442,4 @@ T4 w10 LohnBereich reste a, OUI paie M3, revue M8.p1	m3/w10-lohnbereich-reste-a-
 T4 w11 LohnBereich reste b, OUI paie M3, revue M8.p4	m3/w11-lohnbereich-reste-b-1122
 T4 w12 firmenkosten, OUI paie M3, revue M8.p6	m3/w12-firmenkosten-gruppe-maid-1122
 T4 banc f2-datev (bouchon lohnKartePrueflinge), M8.p3	m8/nuit-f2-datev-banc-1122
+Relevé w13 lectures par nom (docs seul), bilan	m3/w13-releve-noms-1122
