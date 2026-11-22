@@ -5166,3 +5166,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - s7-03 plan:schicht_entfernt_maid_1122 = 1118 ;
   - s7-04 lohn:toggleab_garde_1119 = 1119 (paie : OUI M3 et cmp-paie avant/après).
   Chacune après son R9 staging OUI.
+- 18:33:59Z · **BLOCAGE LEVÉ** : statut-perime (444f) = 0.
+  - **Écart déclaré par M6** : s6-05 antraege:ohne_maid_name_eindeutig_1122 a été posée à 18:24:30Z, alors que FILE était encore en retard de 6 lignes (la règle : FILE à jour AVANT le geste). Mon BLOCAGE est arrivé à 18:25:59Z.
+  - **Part CTRL de l'écart** : j'avais mesuré statut-perime = 6 à 18:23:36Z, mais je ne l'ai envoyé que 2 min 23 s plus tard, après avoir écrit les cartes s7. Un BLOCAGE part AVANT tout autre travail.
+  - Conséquence vérifiée : le +5 de s6-05 est CONFORME (carte 1112 = cible, 0 écart). Le geste lui-même est donc sain ; l'écart porte sur la forme.
+  - s6-06 (1113) et s6-07 (1114) sont autorisées.
+- 18:33:59Z · **Carte s7-05 projekte:nachtrag_g24_1122 = 1120** (n°1006 G24, OUI carte M3 lyhb), à la suite de s7-04. La clé est lue par 444f (projekte/logic.js).
