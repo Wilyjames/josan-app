@@ -22,13 +22,14 @@ Erlös und Kosten der Summe ändern sich nicht (der unbekannte Lohn wird nicht e
 - `src/modules/statistik/lohnkosten.js` : in `mitLohnkosten` eine Zeile ersetzt (Markierung unter AN) ; am Dateiende `TEIL_ABLAGE_EHRLICH_SCHALTER`, `LOHNKOSTEN_FEHLEN_WORT`, `teilAblageEhrlichAn`, `lohnkostenFehlenAusSumme` (Schlussrechnung, idempotent).
 - Die Schlussrechnung läuft NACH allem, was die Summe noch neu rechnet (Firmen-Seaux, Marge auf Rechnungen `wirtschaft:marge_rechnung`) :
   - `src/modules/statistik/firmenkosten.js` › `ergebnisAusGeld` (liest : GF-Cockpit über `firmenErgebnis`, Wirtschaft über `firmenErgebnisse`) ;
-  - `src/modules/statistik/components/StatistikBereich.jsx` › `useRentabilitaet` (Statistik « Rentabilität », Lohnkosten-Ablage-Ansicht).
+  - `src/modules/statistik/components/StatistikBereich.jsx` › `useRentabilitaet` (Statistik « Rentabilität », Lohnkosten-Ablage-Ansicht) ;
+  - `src/modules/dokumentation/repository.js` › `LESER.statistik` (Wirtschaftsbuch der Dokumentation), nach der Marge auf Rechnungen.
 - Schirm Statistik (`StatistikBereich.jsx`, nur ersetzte Zeilen) : Zellen Gewinn/Marge, Hinweiszeile unter dem Titel, PDF-Zeile, Auswahl der Defizit-Analyse. CSV/Excel : Gewinn und Marge der Zeile leer.
+- Wirtschaftsbuch (`src/modules/dokumentation/buecher/statistik.js`, nur ersetzte Zeilen) : unter AN Zeile « Gewinn — Lohnkosten fehlen », « Marge — » (Tabelle und Untertitel), keine « Marge unter Ziel » / Defizit-Analyse für sie, Auffälligkeit « Lohnkosten fehlen » (« nicht in Gewinn und Marge der Summe ») ; Kennzahlen Gewinn/Marge = die der Schlussrechnung, also die des Schirms ; unter Fokus ebenso ohne die Zeile neu gerechnet (Marge auf dem Erlös der übrigen Zeilen ; nur solche Zeilen → « — Lohnkosten fehlen » / « — »). Bank `src/__tests__/m3-nuit-1122/g15-teil-ablage-wirtschaftsbuch.test.js` (AUS per Prüfsumme Byte für Byte).
 - GF-Cockpit (`GfCockpit.jsx`, ersetzte Zeilen) : unter AN Gewinn/Marge aus der ehrlichen Summe, Chip « N Baustelle(n): Lohnkosten fehlen — nicht in Gewinn und Marge ».
 
 ## Grenzen (bekannt, nicht in diesem Los)
 
-- Das Wirtschaftsbuch der Dokumentation (`src/modules/dokumentation/repository.js` → `buecher/statistik.js`) rechnet weiter wie heute (Zeile mit Lohn 0) : es druckt Zeilen-Gewinn mit `euro(z.gewinn || 0)` und rechnet unter Fokus Erlös − Kosten ; es braucht ein eigenes Los, damit es « Lohnkosten fehlen » sagt statt 0,00 €.
 - Ganz ohne Agregat (keine Ablage für die Periode) gilt weiter die bestehende Regel « Lohn nicht sichtbar » (`lohnUnbekannt`) — dieser Schalter ändert sie nicht.
 
 ## Umlegen (lokal, dann Staging, dann Produktion — nach dem Ja von M3)
