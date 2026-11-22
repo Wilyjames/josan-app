@@ -15,3 +15,7 @@
 - T8 : EXIT 1. 1 fichier en échec, 1143 passés, 5 sautés (1149). h4-vollbild-am-titel (délai de 90 s) : vert seul 10/10 → charge.
 ## Remède en cours
 Agent M6, chaîne LAUF-4 (étapes 3 à 6) sur 77c1 dans wt-bisect ; puis commit des docs seuls en M6 et avance rapide de la pile.
+## suite-B T4 — 05:38Z
+EXIT 0. 1148 fichiers passés, 1 sauté (1149). 10368 tests passés, 1 expected fail, 14 sautés. 0 rouge, 0 pending, 0 worker mort.
+## Conditions CTRL pour la nouvelle tête (77c1 + artefacts)
+Avance rapide ; diff limité aux artefacts générés (vérifié fichier par fichier) ; T3 et T7 rejouées en entier ; ses 52 bancs LAUF-4 ; le reste de la suite sur 77c1 vaut.
