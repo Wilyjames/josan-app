@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 19:54 (Berlin). 1034 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 19:55 (Berlin). 1034 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -862,7 +862,7 @@ Mis à jour : 22/11 19:54 (Berlin). 1034 lots. Page : https://claude.ai/artifact
 | 1013 | [LOT NEUF hors paie, RENDU M3 n4m0 09:46Z] n°766 GF › Zahlen-Cockpit : le clic sur un Mitarbeiter ouvre les Stammdaten sur la liste entière | m3/nuit-stamm-start-suche-1122 @0ecdb1c3a9 | (lot bus n1013, n766) RENDU M3 : sous stammdaten:start_suche (déjà an en prod → actif dès la pose) ; App.jsx 4 lignes remplacées ; banc 2/5 → 5/5 ; lot large 438/447 + 7 délais rejoués 33/33 ; build vert ; attend revue CTRL, train 11:00Z |
 | 1016 | [LOT NEUF hors paie, RENDU M8 jxy4 10:07Z] Rückweg : le toast de succès sortait après les remarques du Papierkorb | m8/nuit-rueckweg-toast-reihenfolge-1122 @7b4bf01745 | (lot bus n1016, petits-1122) RENDU : sans clé ; lignes remplacées ; 3→5/5 ; doute : le toast « conflits » passe aussi après le succès ; attend revue CTRL, train 11:00Z |
 | 1028 | [LOT NEUF données, trouvé par banc M3 n°585/974 17:45Z] le Sakra reçoit l'entrée Ist ENTIÈRE des collègues de sa Schicht (von, bis, pause, plan, geprueft.wer, meldung.wer), sous AUS comme sous P+G (source migration 20261106120000_droits_fuites_b1:318) | M3.smart | M6 18:38:39Z : CONFORME M8 (i4x5) @43dcf8d06c + OUI temps M3 (5ivj) → T2 ; arrêts md5 AVANT 15f86e85bec3, APRÈS daa3dda3743a ; migration 20261122190000 jamais posée (vérifié staging) — avant : (lot bus n1028) — avant : M6 18:14:47Z : NON CONFORME M8 (qeuz) + M3 (bsdf) : name doit rester dans la projection (istGehoertZu sous zeitbefund:ist_folgt_person) ; petit correctif, M3.smart. — avant : M6 18:04:00Z : RENDU M3.smart m3/hf-sakra-ist-projektion-1122 @c789342632 : migration neuve 20261122190000 + inverse, clé AUS sakra:ist_projektion_1122 ; md5 fonction AVANT 15f86e85bec3 → APRÈS cbfa72e9f213 à contrôler staging ET prod avant pose ; banc 21/21. Risque au retour seulement (faire recharger les postes Sakra). Revue code M8 ; T2. — avant : M6 17:47:57Z : projection Sakra de ist sous clé AUS neuve + migration et inverse ; revue M8, temps M3 ; T2. |
-| 1034 | [T2, hors paie] ui:material_woche_verbrauch_1119 (recalage de d34c48b3de, sorti de n°451) : bandeau Woche (material-4), MaterialLage une ligne par article et endroit (D7), Überbestand verbrauch30 (material-6) | m8/nuit-material-woche-verbrauch-1122 @d01d16565a | M6 18:53:51Z : RENDU M8 (1pui) : banc ROUGE 6/15 sur 444f → VERT 15/15, lauf4 verts ; revue de code M3 (k97p) demandée → T2 si relu avant 20:45Z |
+| 1034 | [T2, hors paie] ui:material_woche_verbrauch_1119 (recalage de d34c48b3de, sorti de n°451) : bandeau Woche (material-4), MaterialLage une ligne par article et endroit (D7), Überbestand verbrauch30 (material-6) | m8/nuit-material-woche-verbrauch-1122 @d01d16565a | M6 18:55:10Z : OUI code M3 (f4yv, k97p) → JOINT À T2, clé AUS ; bilan : seuil « immobil » sous-alerte (ligne la plus récente gardée) — avant : M6 18:53:51Z : RENDU M8 (1pui) : banc ROUGE 6/15 sur 444f → VERT 15/15, lauf4 verts ; revue de code M3 (k97p) demandée → T2 si relu avant 20:45Z |
 
 ## Lot neuf à faire (36)
 
