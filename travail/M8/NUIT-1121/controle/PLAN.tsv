@@ -403,6 +403,7 @@ T1 19:00Z tête relue (sur-5 + 1022 + 251/145)	m8/pile-1900-t1-1122
 17:48Z pile-1900-t1 @9e6025475e : bancs en cours ; 1022 et 251 CONFORME M8
 T1 19:00Z PILE FINALE (poussée 18:08Z)	m8/pile-1900-1122
 18:10Z T1 FINALE @444f0ee967 (+526) poussée
-T2 n°1003 rejeu sur prod	m8/nuit-freigabe-401-failclosed-sur-prod-1122
-T2 n°1006 rejeu sur prod	m8/nuit-g24-nachtrag-sur-prod-1122
+# n°1003 déjà en prod (d67e4161d9)
+# n°1006 déjà en prod (62d927d1c9)
 18:14Z T1 OUI M3 @444f0ee967 ; s6-01/02 CLOS ; n°1028 NON M8 (name) ; agent 1003+1006 lancé
+T2 material_woche_verbrauch	m8/nuit-material-woche-verbrauch-1122
