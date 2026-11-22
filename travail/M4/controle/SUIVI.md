@@ -5317,3 +5317,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Écart CTRL :** à 23:16Z, j'ai levé mon À REPRENDRE sur le seul « 0 diff au générateur ». Cela prouve que le fichier est régénéré, pas que le résultat est voulu. J'aurais dû lire le contenu du diff : je l'avais vu à 23:07Z (lignes lohn:* retirées) sans en tirer la conséquence.
   - **Conditions T5 :** (1) décision ÉCRITE de M3, (a) voulu ou (b) chemin rétabli, puisque einstellungen et entscheide touchent la paie ; (2) ANKER-APP-A-POSER.md (lauf4/leser-anker-poser ⑬) : la ligne manquante produite par le générateur officiel ; (3) la nouvelle tête relue par M8 ; puis mon e1, le --check à 0, mes bancs et le cmp.
   - Lus et acquittés : wj3f, ctso, 4pg1, cmhl, mqe1, q31c (T4q CLOS paie), kl1g (w12cd-propre-1122-un @9fab468e5f), j7pk.
+- 23:24:39Z — **n°1051, rouges en prod relevés par CTRL (rejoués SEULS, donc pas un effet de charge), datés par bissection :**
+  - verts sur v8j 1b24a72e31 (le matin), rouges depuis T1 444f0ee967 ou avant : bugs947/l01/S018-3, k3-w1h/woche-anlegen-schreibt-eine, k4/k4-einladung-doppelname ;
+  - rouges depuis T2a b325e7ead2 (verts sur T1) : auditzf/zf-mineurs, bancs/zf-mineurs-raender, bancs/zf-m5-krank-zurueck-meldet-einsatzleitung. Cause lue : zfMineursAn() rend false sous le vi.mock(backendFlag) du banc. Même famille que w10e : le mock n'atteint plus la clé. zeit:zf_mineurs est AUS en prod, donc pas de changement de comportement ; ces bancs ne vérifient plus la clé depuis T2a.
+  - Le jeu large n'a couvert que 800 fichiers sur 2511 : la liste n'est pas exhaustive.
+- M6 ajoute lohn:teamleiter_lesen aux clés que la carte T5b retire de « antraege » : 12 clés en tout.
