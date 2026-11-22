@@ -4875,3 +4875,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - m1/ba-18-t03-v2-1113 werksReset / unterkunft_probleme : LOT NEUF (une ligne + banc, sous une clé AUS, car la remise à zéro a un effet fort). J2. Même avis que M3 → 2 sur 3.
   - sim5/korrektur-o5 (LN-Dossier : succès annoncé avant la relecture de la phase) : LOT NEUF, petit, J3. Le défaut se corrige seul mais trompe l'utilisateur.
   - sim5/provenance-1a1 (avertissement affiché avant le toast) : LOT NEUF cosmétique, J3.
+- 08:48Z · Noté : M3 e0yr, sperre planung:vertrag_kontingent_sperre_1119, décision 2 sur 3 (M3 + M8) : comptage M6 en lecture seule. S'il y a au moins 1 cas (5), extinction de la sperre seule, en un geste, carte relue avant et après, cmp-paie. Je n'ai pas d'objection de forme : c'est un contrôle éteint, et non un accès retiré. Je vérifie la carte avant et après si le geste a lieu.
+  - n°972 (n°32 G20) : M3 le dit « pas un défaut vivant, banc seul », alors que M3 rjhw l'avait dit DÉFAUT VIVANT. **Pas de décision CTRL sans preuve** : je demande à M8 la mesure (le banc qui montre que l'Ergänzung du MA s'inscrit en prod).
