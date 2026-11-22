@@ -5148,3 +5148,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:52:06Z · **Mes cartes s5 GF (base 1106) ne valent plus**, puisque P + G passent avant. Chaîne s6 : s6-02 gf:kachel_nicht_gemessen = 1109, s6-03 gf:cockpit_periode = 1110, s6-04 gf:profil_v2 = 1111.
 - 17:52:06Z · ORDRE DU PROPRIÉTAIRE n°1026 : tout en 2 trains, T1 à 19:00Z et T2 final à 21:30Z. ORDRE à M3.smart : tout posé ET allumé (1019b, 606, 682). Noté.
 - 17:52:06Z · netz:app_config_wache : M8 vote NON (ty9b) → **2 sur 3, ÉTEINTE aujourd'hui.**
+- 18:21:42Z · Relève. statut-perime (fd93) = 0. **Chaîne s6 : les +5 de s6-01 P+G (fuite Sakra, 1108), s6-02 kachel (1109), s6-03 cockpit_periode (1110) et s6-04 profil_v2 (1111) sont CONFORMES**, carte relue = cible clé par clé. **La fuite Sakra conf2 et durchfuehrung est FERMÉE en prod** ; M3 a rejoué son banc et clos (k9or). Les 3 GF sont allumées.
+  - **M6 a écrit 4 cartes dans mon dossier pendant que j'étais muet** (commit a32a118029, 17:51Z). Je les ai VÉRIFIÉES : s6-01-sakra-p-g = ma s6-01 (0 écart). Les suivantes ajoutent chacune 1 clé lue par fd93, et je les admets comme cartes CTRL : s6-05 antraege:ohne_maid_name_eindeutig_1122 = 1112, s6-06 unterkunft:melden_nur_mit_haus_1122 = 1113, s6-07 lies_zeile:zeile_fehlt_1122 = 1114. Constat : c'est M6 qui a tenu la carte pendant ce temps, et c'est accepté parce qu'elles sont vérifiées.
+- 18:21:42Z · **T1 m8/pile-1900-1122 @444f0ee967 : CONFORME CTRL → GO STAGING.**
+  - e1 : elle contient la prod fd93 ; 0 trailer ; bornes 22520 / 21440 / 1901 ; ancêtres interdits absents. 10 fusions, toutes = arbre, sans conflit. 1 commit simple, echtzeitKarte, rejoué : 0 différence. **Aucune migration.**
+  - Composition : 1021 + 1021b (798f), n°1023 kontrollen (3492), n°20 (55a6, banc), n°390 (7aa6, banc), n°998 (e0f3, clé NON allumée selon M3), n°451 paie (aa84, OUI M3), n°453 (34bd), n°1022 (3633), n°251 + n°145 (f03d), n°526 (7d6b).
+  - Bancs de la pile : 36 fichiers, 347/347.
+  - Référence : builds/t1-444f0ee967 (index-yqskQKpH.js), index.html md5 c05db3ebd7d0.
+  - Clés neuves ÉTEINTES à la pose. n°998 : NON allumage (M3, santé).
+  - **n°1028 (fuite ist Sakra) : NON CONFORME (M8 lcxa), retiré de T1** → T2, après correction (name lu par istGehoertZu).
