@@ -360,3 +360,4 @@ n°743 E2 RechteMatrix : double Haken, recherche, aria, catalogue (hors paie, cl
 G15 Teil-Ablage FINALE 86ffff2e37 (M3, Wirtschaftsbuch branché ; train 13:00Z)	m3/nuit-g15-teil-ablage-1122
 n°609 E2 LN-Management : « Fehlende anmahnen » demande confirmation (clé AUS ln:anmahnen_bestaetigen_1122 ; revue M3)	m8/nuit-e2-ln-anmahnen-bestaetigen-1122
 n°862/863 plan-doppel : une écriture en vol par semaine (M3, hors paie, clé AUS planung:schreiben_eine_in_flug_1122)	m3/nuit-plan-doppel-1122
+k11 fusionné sur la prod 6fbf1afa6a (tête de pose du train 11:00Z)	m8/nuit-k11-sur-6fbf-1122
