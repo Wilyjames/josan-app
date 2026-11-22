@@ -1,11 +1,11 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 03:47 (Berlin). 448 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 03:48 (Berlin). 449 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
 | En prod | 213 |
-| Décidé · lot à faire | 19 |
+| Décidé · lot à faire | 20 |
 | Rendu · prochain train | 8 |
 | Dans la pile v8g (en tests) | 2 |
 | Train styles.js | 0 |
@@ -236,7 +236,7 @@ Mis à jour : 22/11 03:47 (Berlin). 448 sujets. Page : https://claude.ai/artifac
 | 437 | (lot bus n437) HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | CLOSE : en prod 22:35:09Z dans v8f4 816b6d8e4c ; +5 VERT |
 | 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @e1798eee0d (0ebe0671c9 remplacé : rouge agenten-bauB) | EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z |
 
-## Décidé · lot à faire (19)
+## Décidé · lot à faire (20)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -259,6 +259,7 @@ Mis à jour : 22/11 03:47 (Berlin). 448 sujets. Page : https://claude.ai/artifac
 | 441 | (lot bus n441) [banc] bombe de date : vws-zeile-2-aus (n°114) rouge partout depuis 00:00Z 22.11 (DatumFeld peint la date du jour, md5 figé le 21.11) — prod comprise, sans lien avec v8g | m8/nuit-vws-bombe-date-1122 (à faire) | (lot bus n441) EN PROD 02:21:41Z (v8h) ; vws-zeile-2-aus vert (M3 (b)) ; FERMÉE M3 |
 | 446 | [décision] hf3b (migration 20261120150000, retirer lohn au bureau) : branches m6/hf3b-cand1-1120 @cc926873a5 et m6/hf-kontingent-el-1120 @fa2afa8688 | — | (lot bus n446) EXCEPTION M3 diii « NE JAMAIS POSER » : refus du propriétaire 20.11 14:23Z, voie A hf3c 160000 en prod |
 | 447 | [constat] 4 candidats de hotfix du 20.11 hors prod : m6/hf-1120-hotfix-cand @a956297e0b, -cand2 @1254c91e98, -cand3 @47db538732, m6/hf-vws-zeile-1120 @8b87b56c65 (conflit avec 71d1, M8 : 76/90, 76/90, 121/136, 52/66 lignes en prod) | — | (lot bus n447) EXCEPTION M3 wcmu 02:23Z : REMPLACÉES par la prod 71d1 (forme n°114 approuvée et allumée) ; NE PAS poser (reviendrait en arrière sur la paie) |
+| 449 | [constat] contrôle M8 élargi à 96 h (hxs7) : 50 branches hors prod sans exception (18–19.11) — A 22 probablement remplacées (≥ 96 %), B 9 bancs/docs seuls, C ~19 presque absentes de la prod (homonym-server/-lesen, istH-monatview, oublis-41-42, oublis-ob01, lenteur, p17-festsatz, lohn-ist-schritte-recht, rollen-inventar-proj, eslint-central, r9-reserven) ; tableau travail/M8/NUIT-1121/controle/OUBLIEES-96H-0240Z.tsv | — | (lot bus n449) M6 : tri C+B en cours (agent, lecture seule : historique + équivalents en prod) ; M8 : rejeu des bancs C sur la prod demandé ; puis exception M3 ou recalage v8i/v8j |
 
 ## Rendu · prochain train (8)
 
