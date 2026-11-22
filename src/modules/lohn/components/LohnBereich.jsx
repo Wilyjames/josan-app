@@ -507,8 +507,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // avant clôture, ce qui n'est pas la même question.
   const fpAbzugAn = bussgeldAbzugAn(); const fpAbzQ = useQuery({ queryKey: ["lohn", "fuhrpark_abzug", "bestaetigt"], queryFn: () => fuhrparkAbzugRepository.bestaetigte(), enabled: fpAbzugAn }); const fpAbzListe = fpAbzugAn ? fpAbzQ.data : undefined; const resA = useMemo(   // T07 : les retenues Fuhrpark CONFIRMÉES par le Lohn — interrupteur fuhrpark:bussgeld_abzug ; AUS : pas de requête, liste vide, calcul inchangé
     () => mitAbzuegen(res, abzuegeJeMitarbeiter({
-      antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [] })),
-    [res, vorQ.data, az.liste, mk, fpAbzListe]
+      antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [], sd })),   // lohn:gruppe_maid_1122 (M3.w12b) : `sd` — sous AN, les retenues d'un nom partagé suivent la fiche ; AUS : sans effet
+    [res, vorQ.data, az.liste, mk, fpAbzListe, sd]
   );
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
