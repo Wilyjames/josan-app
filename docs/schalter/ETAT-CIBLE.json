@@ -1723,6 +1723,16 @@
    "fiche": "docs/schalter/planung-vertrag-kontingent-durchgehend-1120.md",
    "migration": "20261120094200_hf_vertrag_kontingent_durchgehend.sql",
    "bemerkung": "20.11 (M6, hotfix Planung nach Vertrag) : les 4 RPC (réglages, Freigabe, retrait, lecture) restent muettes tant que la clé n'est pas « an ». AUS (absente) = l'écran et la pastille d'hier. Sous AN, vertrag_kontingent_regelung_setzen écrit read_from planung:vertrag_kontingent_sperre_1119 et planung:vertrag_kontingent_toleranz_1120 depuis l'écran (admin + GF ; HF3 20.11, migration 20261120130000, ordre du propriétaire : + Einsatzleitung par le droit existant sonder.vertrag_kontingent_freigabe, qui ouvre aussi le seul champ mitarbeiter[].planKontingentH), avec trace au Verlauf (réserve de gouvernance CTRL v8dz)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:vertrag_kontingent_monat_1122",
+   "prod": "an",
+   "staging": "an",
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/planung-vertrag-kontingent-monat-1122.md",
+   "migration": "20261122090000_hf_vertrag_kontingent_basis.sql",
+   "bemerkung": "22.11 (M3.smart, hotfix Planung nach Vertrag, ordre du propriétaire : « livre ça avec la clé allumée ») : contrat au mois jugé au mois, réglage « Gezählt wird nach », lot jugé avant l'écriture. La greffe de vertrag_kontingent_regelung_setzen n'accepte la clé planung:vertrag_kontingent_basis_1122 que sous cette clé « an ». AUS (absente) = le jugement d'hier."
   }
  ]
 }
