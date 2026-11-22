@@ -25,3 +25,5 @@ EXIT 1. 4 fichiers en échec, 1142 passés, 3 sautés (1149). Tests : 5 en éche
 - w2-datenschicht P04 : rouge seul, RÉEL. La carte de scripts/echtzeit-karte.mjs est périmée et ce générateur est HORS de la chaîne LAUF-4. Régénération en cours (agent M6 sur e091).
 - m8-nuit-css-d-1121/ckl-wer-kontrast-1280 : rouge seul (point A.1.1 absent), alors qu'il était vert seul avant ; suite-C le donne INSTABLE. À départager : 3 passages seuls sur e091 contre 3 sur 3208 (n°450 change le contraste ma-gold).
 - verw-c-sondes : garde de lanceur.
+- T5, sautés exacts (liste vitest) : 3 fichiers sautés en entier (av-06, av-15, rouge-client-chat-glocke) et 3 en partie (sql3-gruppe-anlegen-einmal, noms-3g, p58-48px.nav) ; 13 tests + 1 de la garde = 14.
+## CTRL 05:56Z : 52+ bancs LAUF-4 VERTS sur e091 (53 fichiers, 802 tests, 0 rouge) ; condition (c) tenue.
