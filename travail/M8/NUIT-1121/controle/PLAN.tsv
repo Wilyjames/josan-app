@@ -293,3 +293,5 @@ POINT 23:27Z ; v8g 71d1 en attente suite CTRL	m6/pile-v8g-1121
 POINT 23:39Z ; suite v8g chez M6 (w538) ; SUIVI n°439 sha périmé signalé	m6/pile-v8g-1121
 POINT 23:50Z ; suite v8g M6 en cours depuis 23:01Z	m6/pile-v8g-1121
 POINT 00:02Z ; suite v8g : tout vert sauf T6 en cours	m6/pile-v8g-1121
+n°441 bombe de date banc vws-zeile-2-aus : horloge figée ; preuve 3 dates (v8h)	m8/nuit-vws-bombe-date-1122
+VERDICT DE POSE v8g CONFORME (ipfl), pose ≥ 00:24Z	m6/pile-v8g-1121
