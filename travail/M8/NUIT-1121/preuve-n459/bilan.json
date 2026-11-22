@@ -1,0 +1,12 @@
+{
+ "fremd": 6,
+ "fremdExtern": 0,
+ "fremdListe": [
+  "127.0.0.1:9/functions/v1"
+ ],
+ "websockets": [
+  "localhost:5193",
+  "127.0.0.1:9"
+ ],
+ "faelle": 50
+}
