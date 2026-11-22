@@ -153,3 +153,29 @@ describe("⑤ monde SANS homonyme : AUS = AN, à l'octet", () => {
 });
 // Relevée sur la base m8/pile-2130-t2a-1122 @ b325e7ead2 (AUS), AVANT le correctif.
 const EMPREINTE_BASE = { karte: "b9e856b8a52acd2b894b0d4f03d3b114", res: "e4a7ba313296621b867a88652dd7b623", azk: "6835b4c5ed9238689450d1ba67f5dc62", aus: "bcbe1af03bcaf06064f65a68af94f1c3", photo: "2db8397180471ff3b0ad8ba4ecfa0197" };
+
+// ⑥ lnAbgleichVergleich (affichage « vorher/nachher », scripts/daten/cmp-paie-nov.mjs) : une ligne par FICHE.
+import { lnAbgleichVergleich } from "../../modules/lohn/lnAbgleichVergleich.js";
+function sicherung(mitarbeiter, zeilen) {
+  const w = welt(mitarbeiter, zeilen);
+  const keys = { "plan:index": w.data.weeks.map((x) => x.tag), "app:stammdaten": { mitarbeiter }, "state:lohnsaetze": { loehne: LOEHNE }, "state:lohnkonfig": { nurBestaetigt: false } };
+  for (const x of w.data.weeks) keys["plan:week:" + x.tag] = x;
+  return keys;
+}
+describe("⑥ lnAbgleichVergleich — AN, deux homonymes", () => {
+  it("deux lignes « baustelle », une par fiche", () => {
+    setze(true);
+    const v = lnAbgleichVergleich({ keys: sicherung([H1, H2, SOLO], HOMONYM), monate: [MONAT], bezahltAlt: "aus" });
+    const gl = v.zeilen.filter((z) => z.bereich === "baustelle" && z.name === H1.name);
+    expect(gl.length).toBe(2);
+    expect(gl.map((z) => z.grundlohnNeu).sort((x, y) => x - y)).toEqual([7.5 * 15, 7.5 * 20]);
+  });
+  it("sans homonyme : AN = AUS, à l'octet", () => {
+    const k = () => sicherung([SOLO], OHNE);
+    setze(false); const aus = md5(lnAbgleichVergleich({ keys: k(), monate: [MONAT], bezahltAlt: "aus" }));
+    setze(true); const an = md5(lnAbgleichVergleich({ keys: k(), monate: [MONAT], bezahltAlt: "aus" }));
+    expect(an).toBe(aus);
+    expect(aus).toBe(EMPREINTE_LNABGLEICH_BASE);
+  });
+});
+const EMPREINTE_LNABGLEICH_BASE = "e75e1ce8d5236ef7f4d492d94d7b02bf";   // relevée sur la base b325e7ead2 (AUS), avant correctif
