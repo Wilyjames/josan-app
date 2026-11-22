@@ -1,9 +1,9 @@
 // ============================================================
-//  n°452 (M8, 22.11.2026) — RECALAGE de 20261119200000 en 20261122060000, et son INVERSE.
-//  Monde : TOUTES les migrations de la branche (dont les dix postérieures au 19.11) SAUF 20261122060000,
+//  n°452 (M8, 22.11.2026) — RECALAGE de 20261119200000 en 20261122200000, et son INVERSE.
+//  Monde : TOUTES les migrations de la branche (dont les dix postérieures au 19.11) SAUF 20261122200000,
 //  matrice RLS de PRODUCTION (m2-s-droits/_welt.js). PGlite en mémoire, DONNÉES INVENTÉES.
-//   ① md5(pg_get_functiondef) et ACL des fonctions : A (avant) → B (après 20261122060000) → C (après l'inverse,
-//      supabase/rollback/20261122060000_hf_homonym_server_lesen_recale_inverse.sql) : C = A à l'octet ;
+//   ① md5(pg_get_functiondef) et ACL des fonctions : A (avant) → B (après 20261122200000) → C (après l'inverse,
+//      supabase/rollback/20261122200000_hf_homonym_server_lesen_recale_inverse.sql) : C = A à l'octet ;
 //      B ne change QUE les 7 fonctions redéfinies (+ la neuve, fermée) ;
 //   ② clé ma:homonym_kein_namensrueckfall AUS (absente, puis « aus ») : bestaetigung_offen, _anwesend, la reprise
 //      entière, _aenderungen, les groupes, la parité, la garde v1 et la garde « vorbei » rendent EXACTEMENT la
@@ -16,9 +16,9 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 
-const DATEI = "20261122060000_hf_homonym_server_lesen_recale.sql";
+const DATEI = "20261122200000_hf_homonym_server_lesen_recale.sql";
 const PFAD = path.join(process.cwd(), "supabase/migrations", DATEI);
-const INVERSE = path.join(process.cwd(), "supabase/rollback", "20261122060000_hf_homonym_server_lesen_recale_inverse.sql");
+const INVERSE = path.join(process.cwd(), "supabase/rollback", "20261122200000_hf_homonym_server_lesen_recale_inverse.sql");
 const ANNA2 = { sub: "00000000-0000-4000-8000-000011110042", maId: "anna-b", name: "Anna Arndt" };
 const ERIK = { sub: "00000000-0000-4000-8000-000011110043", maId: "erik-e", name: "Erik Neu" };   // renommé : la cellule dit « Erik Alt »
 const TAG = "23.11-29.11.26";

@@ -12,7 +12,7 @@
 //   ④ reprise (uebernahme_bestaetigungen, _aenderungen, abweichende_gruppen) et parité : une clé maId qui
 //      porte `name` → namens_schluessel(name) et le bon mitarbeiter_id ;
 //   ⑤ AUS : chaque fonction rend EXACTEMENT ce que rendait l'ancienne définition, sur les mêmes données.
-//  Le monde : toutes les migrations SAUF 20261122060000, ex-20261119200000 (mesure de l'ancienne définition), puis le fichier
+//  Le monde : toutes les migrations SAUF 20261122200000, ex-20261119200000 (mesure de l'ancienne définition), puis le fichier
 //  s'il existe — sans lui, ①–④ sont rouges. Monde de la matrice RLS (droits de PRODUCTION). DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -21,7 +21,7 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 
-const DATEI = "20261122060000_hf_homonym_server_lesen_recale.sql";   // n°452 : recalée (ex-20261119200000), corps inchangés
+const DATEI = "20261122200000_hf_homonym_server_lesen_recale.sql";   // n°452 : recalée (ex-20261119200000), corps inchangés
 const PFAD = path.join(process.cwd(), "supabase/migrations", DATEI);
 const ANNA2 = { sub: "00000000-0000-4000-8000-000011110042", maId: "anna-b", name: "Anna Arndt" };   // l'homonyme de KONTEN.ma
 const TAG = "23.11-29.11.26";        // semaine à venir (plan), lundi 2026-11-23
