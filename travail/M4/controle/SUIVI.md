@@ -5157,3 +5157,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Référence : builds/t1-444f0ee967 (index-yqskQKpH.js), index.html md5 c05db3ebd7d0.
   - Clés neuves ÉTEINTES à la pose. n°998 : NON allumage (M3, santé).
   - **n°1028 (fuite ist Sakra) : NON CONFORME (M8 lcxa), retiré de T1** → T2, après correction (name lu par istGehoertZu).
+- 18:25:50Z · **T1 @444f0ee967 EN PROD** (M6 a posé à 18:17:54Z, sur le 2 sur 3 M3 + M8, avant mon GO de 18:21Z : la règle le permet). **Mon cmp, fait après coup : 140/140 IDENTIQUES au staging, sur josan-cockpit.de et sur www** (mesuré à 18:23:36Z). Carte 1111 inchangée (M6). cmp-paie fd93 → 444f IDENTIQUE sur les données de prod (39 lignes, 5000431551ac). Constat : le md5 de base de la paie n'est plus 80919caad6d7, parce que les données de novembre ont bougé dans la journée. La comparaison code contre code reste identique.
+  - **BLOCAGE : statut-perime (444f) = 6** : n°145, 251, 526, 998, 1021 et 1023 n'ont pas leur statut EN PROD dans FILE. Aucune clé ne s'allume avant 0.
+  - Retour code = redeploy fd93c08627.
+- 18:25:50Z · **Cartes s7**, à la suite de s6-07 (1114). Les clés sont lues par 444f ; le commit lese-reprise interdit a2f1d1f1de est ABSENT de la prod (n°202 : c'est un LOT NEUF).
+  - s7-01 josan:plan_bestaetigt_1122 + josan:plan_updater_warten_1122 (n°1021 et 1021b, même geste) = 1116 ;
+  - s7-02 personal:lese_reprise_1122 = 1117 ;
+  - s7-03 plan:schicht_entfernt_maid_1122 = 1118 ;
+  - s7-04 lohn:toggleab_garde_1119 = 1119 (paie : OUI M3 et cmp-paie avant/après).
+  Chacune après son R9 staging OUI.
