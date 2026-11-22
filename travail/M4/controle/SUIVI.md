@@ -5186,3 +5186,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Mes cartes s7-02 à s7-05 ne valent plus**, puisque la base a changé.
   - **Les cartes recalculées par M6 sont VÉRIFIÉES par moi** : s7-02b personal:lese_reprise = 1115 (prod 1114 + 1 clé), s7-03b plan:schicht_entfernt_maid = 1116 (+1 clé). R9 r9-m6 OUI pour les deux, lus (lese_reprise : erreur lisible et « Erneut versuchen » en 2,2 s ; schicht_entfernt : details.maId au Verlauf). **GO CTRL**, une à la fois.
   - n°452 : COND 2 verte au staging, COND 3 (cmp) en cours.
+- 19:34:09Z · **s7-02b lese_reprise (1115) et s7-03b schicht_entfernt_maid (1116) : +5 CONFORMES** (carte relue = cible, 0 écart). **s7-05b projekte:nachtrag_g24_1122 : carte M6 VÉRIFIÉE** (1117, 111e6e53ce3d = la carte réelle 1116 + 1 clé ; clé lue par 444f ; OUI carte M3 lyhb) → **GO CTRL**. s7-04 toggleab : R9 relancé, carte à vérifier ensuite.
