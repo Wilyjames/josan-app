@@ -16,3 +16,6 @@ deploy:staging 15:38:07 → 15:38:40Z code 0
 Current Version ID: 7ad4688e-9ea6-4728-940d-c6b1f3857249
 ✓ Témoin écrit : le staging a reçu index-CAgI4k_b.js (519dd0ebca) à 2026-11-22T15:38:40.260Z.
   La porte de production l'acceptera pendant trente minutes.
+Current Version ID: e483ce98-9642-4733-bc3c-f00969158af7
+✓ Témoin écrit : le staging a reçu index-CAgI4k_b.js (fd93c08627) à 2026-11-22T15:43:36.990Z.
+  La porte de production l'acceptera pendant trente minutes.
