@@ -72,3 +72,4 @@ m6/hf-lenteur-2-7-b-1119	INERTE (clés perf AUS) ; aucun allumage sans recalage 
 m3/lenteur-1118	INERTE (clés perf AUS) ; aucun allumage sans recalage posé et contrôlé ; n°453	M3	cqjh (20261122T030000Z-M3-M8-cqjh)
 m6/hf-oublis-ob01-appjsx-2-1119	INERTE n°451 (lohn:toggleab_garde_1119, ui:material_woche_verbrauch_1119 absentes de 1050) ; aucun allumage sans recalage ; App.jsx:16451 au bilan	M3	cqjh (20261122T030000Z-M3-M8-cqjh)
 m6/hf-p17-festsatz-1119	INERTE (P17) ; aucun allumage sans recalage posé et contrôlé	M3	l28o (20261122T025233Z-M3-M8-l28o)
+m6/hf-oublis-ob01-appjsx-1119	REMPLACÉE par la -2 (51/51 lignes dans la -2 ou la prod 563b) ; suit la -2 : inerte, même condition d'allumage	M3	oobk (20261122T031447Z-M3-M8-oobk)
