@@ -23,7 +23,7 @@ import { berlinDatum } from "../../../lib/dates.js";
 import { abwesenheitTor, zeilenSchreiber, SELBSTRUECKZUG_SCHALTER } from "../repository.js";
 import { abwesenheitUnentschieden } from "../logic.js"; import MaUrlaubAenderung from "./MaUrlaubAenderung.jsx"; import { aenderungAn } from "../aenderung.js";   // T06 (12.11) : un Urlaub GENEHMIGT a son geste à lui
 
-export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurLesen = false }) {
+export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurLesen = false, maId = null }) {   // M3.w12c : `maId` = la fiche de la session (abwesenheit:zurueckziehen_maid_1122)
   const [weg, setWeg] = useState(false);
   let an;
   try { an = schalterAn(SELBSTRUECKZUG_SCHALTER) === true; } catch { an = false; }
@@ -45,7 +45,7 @@ export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurL
       });
       const grund = z && z.ok ? String(z.text || "").trim() : "";
       if (!grund) return;
-      const r = await abwesenheitTor.zurueckziehen({ id: antrag.id, wer: name, grund, schreibe: zeilenSchreiber(antrag.id) });
+      const r = await abwesenheitTor.zurueckziehen({ id: antrag.id, wer: name, grund, schreibe: zeilenSchreiber(antrag.id), maId });
       if (r.ok) { setWeg(true); meld(tt("Antrag zurückgezogen")); return; }
       if (r.aus) meld(tt("Das Zurückziehen ist nicht freigeschaltet"), "err");
       else if (r.monatZu) meld(r.monatZu, "err");

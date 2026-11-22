@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-22T05:32:07.504Z",
+ "erzeugtAm": "2026-11-22T23:03:03.578Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 5995,
+  "liens": 5997,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8088,
   "gestesPorteurs": 6036,
-  "liensOuverts": 5995,
+  "liensOuverts": 5997,
   "liensFermes": 970,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -60825,6 +60825,8 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
       "lien:abwesenheitTor.zurueckziehen>tabelle:app_state",
       "lien:abwesenheitTor.zurueckziehen>tabelle:kv_dateien_stand",
@@ -60847,6 +60849,8 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
       "lien:abwesenheitTor.zurueckziehen>tabelle:app_state",
       "lien:abwesenheitTor.zurueckziehen>tabelle:kv_dateien_stand",
@@ -60871,6 +60875,8 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
       "lien:abwesenheitTor.zurueckziehen>tabelle:app_state",
       "lien:abwesenheitTor.zurueckziehen>tabelle:kv_dateien_stand",
@@ -61878,6 +61884,8 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
       "lien:abwesenheitTor.zurueckziehen>tabelle:app_state",
       "lien:abwesenheitTor.zurueckziehen>tabelle:kv_dateien_stand",
@@ -63504,6 +63512,8 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
       "lien:abwesenheitTor.zurueckziehen>tabelle:app_state",
       "lien:abwesenheitTor.zurueckziehen>tabelle:kv_dateien_stand",
@@ -67222,6 +67232,8 @@
     "abwesenheitTor.erfassen>tabelle:rechte_katalog",
     "abwesenheitTor.erfassen>tabelle:role_permissions",
     "abwesenheitTor.zurueckziehen>kv:state:eventlog",
+    "abwesenheitTor.zurueckziehen>lokal:v2:boot_auto_neu_laden",
+    "abwesenheitTor.zurueckziehen>lokal:v2:schalter_gemerkt",
     "abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
     "abwesenheitTor.zurueckziehen>tabelle:app_state",
     "abwesenheitTor.zurueckziehen>tabelle:kv_dateien_stand",
@@ -84843,6 +84855,8 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:abwesenheitTor.zurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
       "lien:abwesenheitTor.zurueckziehen>tabelle:app_state",
       "lien:abwesenheitTor.zurueckziehen>tabelle:kv_dateien_stand",
@@ -89099,6 +89113,8 @@
     "abschlussRepository.schliessen>tabelle:role_permissions",
     "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.zurueckziehen>kv:state:eventlog",
+    "abwesenheitTor.zurueckziehen>lokal:v2:boot_auto_neu_laden",
+    "abwesenheitTor.zurueckziehen>lokal:v2:schalter_gemerkt",
     "abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
     "abwesenheitTor.zurueckziehen>tabelle:app_state",
     "abwesenheitTor.zurueckziehen>tabelle:kv_dateien_stand",
