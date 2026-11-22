@@ -17,7 +17,7 @@
 import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten, azkVormonatAufbauFuer } from "./nachweis.js";
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js";
-import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js"; import { lohnFicheSchluessel, lohnGruppeResolver } from "./lohnGruppeMaId.js";   /* lohn:gruppe_maid_1122 (T3) */
+import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js"; import { lohnFicheSchluessel, lohnGruppeResolver } from "./lohnGruppeMaId.js"; import { nachweisFicheSicht } from "./nachweisFiche.js";   /* lohn:gruppe_maid_1122 (T3) */
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkImKontoGilt } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ①
 import { azkMonatsentscheidAm, ohneEntscheideDesMonats, monatVerschieben, aufbauAuszahlungStunden } from "./azkMonatsentscheidRegel.js";
@@ -44,7 +44,8 @@ export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist 
     const alle = kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd, ist, befund });
     return bereich !== "buero" ? alle.filter((k) => !istBueroKategorie(k)) : (nurBuero ? alle : alle.filter(istBueroKategorie));
   };
-  return azkGuthabenBezahlbarFuer({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, befund, bereich, sollStunden, azkKorrekturen, azkEinstellungen });
+  const v = nachweisFicheSicht(sd, einsaetze, ma);   // M3.w10d · lohn:gruppe_maid_1122 : AN et nom partagé, la vue de CETTE fiche et SES Einsätze (les catégories gardent le sd complet : porte w9) ; AUS = mêmes objets
+  return azkGuthabenBezahlbarFuer({ monat, name: ma.name, sd: v.sd, einsaetze: v.einsaetze, kategorienVon, merk, maId: ma.id, ist, befund, bereich, sollStunden, azkKorrekturen, azkEinstellungen });
 }
 
 /** LN-ABGLEICH 04.11.2026 — für den Nachweis-Schirm (nur Baustelle) : aus der Kette des Schirms der Aufbau
@@ -53,7 +54,8 @@ export function azkKetteSchirm({ monat, ma, sd, einsaetze = [], ist = {}, befund
   if (!ma) return { vormonatAufbau: 0, bezahlbar: 0 };
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd, ist, befund }).filter((k) => !istBueroKategorie(k));
-  const k = azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, befund, bereich: "baustelle", azkKorrekturen, azkEinstellungen, mitAufbau: true });
+  const v = nachweisFicheSicht(sd, einsaetze, ma);   // M3.w10d · lohn:gruppe_maid_1122 : comme ci-dessus
+  const k = azkVormonatAuto({ monat, name: ma.name, sd: v.sd, einsaetze: v.einsaetze, kategorienVon, merk, maId: ma.id, ist, befund, bereich: "baustelle", azkKorrekturen, azkEinstellungen, mitAufbau: true });
   return { vormonatAufbau: k.vormonatAufbau, bezahlbar: k.bezahlbar };
 }
 

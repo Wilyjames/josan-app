@@ -13,7 +13,7 @@ import { tt } from "../../i18n.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkMerkKey, istBueroKategorie, nachweisAufteilung } from "./nachweis.js";
 import { azkKorrekturenFuer } from "./azk.js";
 import { azkKetteSchirm, azkGuthabenBezahlbarSchirm } from "./azkAuszahlungMonat.js"; import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";   // K1-AZK : die AZK-Einstellungen (Soll, Startsaldo, Grenzen), wie NachweisTab
-import { istFreigegeben } from "./repository.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js";
+import { istFreigegeben } from "./repository.js"; import { nachweisFicheSicht } from "./nachweisFiche.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js";
 
 // ---------- 15-M6 ----------
 /** Die zweite Rückfrage vor der Freigabe, solange Schichten dieses Mitarbeiters auf ihr Konstat warten —
@@ -42,18 +42,19 @@ export function nachweisBaustelleFuer({ ma, monat, sd, einsaetze = [], ist = {},
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   const katVon = (m) => kategorienAusDaten({ monat: m, ma, antraege: q.antraege || [],
     schulungen: (q.verwaltung && q.verwaltung.schulungen) || [], buero: q.buero || [], feiertage, einsaetze, sd, ist, befund });
-  const aufteilung = nachweisAufteilung({ monat, name: ma.name, kategorien: katVon(monat), einsaetze });
+  const v = nachweisFicheSicht(sd, einsaetze, ma);   // M3.w10d · lohn:gruppe_maid_1122 : AN et nom partagé, la vue de CETTE fiche et SES Einsätze pour le moteur ; catégories et schirm gardent le sd complet (portes w9 / w10d) ; AUS = mêmes objets
+  const aufteilung = nachweisAufteilung({ monat, name: ma.name, kategorien: katVon(monat), einsaetze: v.einsaetze });
   if (aufteilung.nurBuero) return null;
   const merk = q.merk || {};
   const merkKey = azkMerkKey(ma.id, monat, "baustelle");
   const hand = merk[merkKey] != null ? +merk[merkKey].azkVormonat || 0 : null;
   const azkKorrekturen = azkKorrekturenFuer(q.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" });
   const azkEinstellungen = azkEinstellungenFuer(q.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" });   // K1-AZK (fix/azk-sammelpdf) : sonst rechnete das Sammel-PDF mit dem Vertrags-Soll, das Einzel-PDF mit der Einstellung
-  const azkVormonat = hand != null ? hand : (azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist, befund,
+  const azkVormonat = hand != null ? hand : (azkVormonatAuto({ monat, name: ma.name, sd: v.sd, einsaetze: v.einsaetze, ist, befund,
     kategorienVon: (m) => katVon(m).filter((k) => !istBueroKategorie(k)), merk, maId: ma.id, bereich: "baustelle",
     sollStunden: null, azkKorrekturen, azkEinstellungen }) || 0);
   const schirm = { monat, ma, sd, einsaetze, ist, befund, merk, antraege: q.antraege || [], schulungen: (q.verwaltung && q.verwaltung.schulungen) || [], buero: q.buero || [], azkEinstellungen, azkKorrekturen }; const kette = azkKetteSchirm(schirm);   // paie A2 : l'Aufbau du mois d'avant (versé ce mois) et le solde payable — les MÊMES que l'Einzel-Nachweis (NachweisTab) ; sans eux le Sammel-PDF imprimait un autre Gesamt que le Lohn-Monat
-  return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund, kategorien: aufteilung.baustelleKategorien, azkVormonat, azkKorrekturen, azkEinstellungen, azkVormonatAufbau: kette.vormonatAufbau, azkBezahlbar: kette.bezahlbar, azkGuthabenBezahlbar: azkGuthabenBezahlbarSchirm({ ...schirm, bereich: "baustelle", nurBuero: false, sollStunden: null }) });
+  return nachweisMonat({ monat, name: ma.name, sd: v.sd, einsaetze: v.einsaetze, ist, befund, kategorien: aufteilung.baustelleKategorien, azkVormonat, azkKorrekturen, azkEinstellungen, azkVormonatAufbau: kette.vormonatAufbau, azkBezahlbar: kette.bezahlbar, azkGuthabenBezahlbar: azkGuthabenBezahlbarSchirm({ ...schirm, bereich: "baustelle", nurBuero: false, sollStunden: null }) });
 }
 
 /** Die Nachweise für das Sammel-PDF : je Mitarbeiter, dessen Lohn für `monat` FREIGEGEBEN ist, sein
