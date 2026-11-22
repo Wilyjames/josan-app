@@ -5232,3 +5232,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - w9 @a5b6a24331 n'est pas dans T3 (il attend la revue M8).
 - Lus et acquittés : gizx, 9gog, k1s0 (OUI carte s8-01 de M3), 6rxy.
 - Bancs : en cours.
+- 21:10:54Z — **s8-01 sakra:ist_projektion_1122 = an (21:02:49Z, M6) : CONFORME.** carte-prod-s8-01-…-plus5 = cible 1119 clé à clé (0 diff) ; par rapport à 1118 : +1 clé seulement. La clé est lue par le code servi : fonction SQL de la migration 20261122190000, en prod depuis T2a. cmp-paie IDENTIQUE et +5 propre (M6). **La fuite ist vers le Sakra est FERMÉE en prod à 21:02:49Z.** Retour possible = la clé à AUS. Reste à faire : M3 rejoue son banc contre la prod.
