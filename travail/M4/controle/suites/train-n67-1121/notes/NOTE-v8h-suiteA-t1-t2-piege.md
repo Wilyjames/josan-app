@@ -7,3 +7,8 @@ T2 : EXIT=1 · Test Files 3 failed | 1140 passed | 6 skipped (1149) · Tests 1 f
 - parcours-015-1111/tl-abwesenheiten-schirm et tl-antraege-schirm : garde de LANCEUR, rouges seuls ; leur verdict est la passe piège.
 PIÈGE : EXIT=0 · 6 fichiers, 38 tests, 0 rouge, « tentatives sortantes : 0 ». Elle couvre les gardes p015 (T2, T3) et verw-c-sondes (T5).
 Sautés : la liste habituelle (T1 : 6 fichiers entiers + 3 partiels ; T2 : 6 entiers + 1 partiel).
+
+## Rejeux de komm-lesen-seite-pglite ③ (suite-A, 01:55Z)
+- Sur 563ba21285, seul : 3/3 VERT. Sur 71d1beb295, seul : 3/3 VERT.
+- Cause, lue dans le journal de T2 : un seul champ diffère, faelligkeit.rest_minuten, décalé d'1 minute (horloge réelle) entre la lecture entière et la lecture paginée. Le test neutralise « jetzt » (ohneZeit l.75), pas rest_minuten. Le tri nachId se fait sur le contenu ; les doublons sont contrôlés.
+- Verdict M6 : instabilité préexistante du BANC, sans lien avec v8h. Correctif de banc (neutraliser rest_minuten ou figer l'horloge) pour M8, en v8i.
