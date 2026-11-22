@@ -27,7 +27,15 @@ beforeAll(async () => {
 }, 240000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
+// 22.11 (M8) : sous charge, au PREMIER contexte (Vite froid), la fenêtre Checkliste ne s'ouvrait pas en 8 × 20 s
+// (« point A.1.1 absent — fenêtre : aucune », 2 fois sur 3 sur la prod 3208) ; le 2e contexte, serveur chaud, passait.
+// On rejoue UNE fois dans un contexte neuf — seulement sur cette absence ; la mesure du contraste ne change pas.
 async function trace(dunkel) {
+  try { return await traceEinmal(dunkel); }
+  catch (e) { if (!/point A\.1\.1 absent/.test(String(e && e.message))) throw e; return traceEinmal(dunkel); }
+}
+
+async function traceEinmal(dunkel) {
   const sel = ".ckl-ok-wer";
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, reducedMotion: "reduce", locale: "de-DE", timezoneId: "Europe/Berlin" });
   await ctx.addInitScript((d) => { try { if (d) localStorage.setItem("josan:anzeige", JSON.stringify({ theme: "dunkel" })); } catch { /* stockage refusé */ } }, dunkel);
@@ -50,7 +58,11 @@ async function trace(dunkel) {
     const voile = page.locator(".phc-voile");   // fenêtre ouverte sans liste : on la referme pour rouvrir au tour suivant
     if (await voile.count()) { await page.keyboard.press("Escape"); await page.waitForTimeout(500); if (await voile.count()) await voile.getByRole("button", { name: /✕|Schließen/ }).first().click({ timeout: 5000 }).catch(() => {}); }
   }
-  if (!(await punkt.count())) throw new Error("point A.1.1 absent — fenêtre : " + ((await page.locator(".phc-voile").first().innerText().catch(() => "aucune")) || "").replace(/\s+/g, " ").slice(0, 300));
+  if (!(await punkt.count())) {
+    const fenster = ((await page.locator(".phc-voile").first().innerText().catch(() => "aucune")) || "").replace(/\s+/g, " ").slice(0, 300);
+    await ctx.close().catch(() => {});
+    throw new Error("point A.1.1 absent — fenêtre : " + fenster);
+  }
   await punkt.scrollIntoViewIfNeeded({ timeout: 60000 });
   await punkt.click({ timeout: 60000 });   // monde local du banc, jeté à la fin
   await page.waitForSelector(".ckl-ok-wer", { timeout: 60000 });
