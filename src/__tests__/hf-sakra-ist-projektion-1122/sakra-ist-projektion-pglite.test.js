@@ -30,7 +30,7 @@ const KLE = "sakra:ist_projektion_1122";
 const F = "public.app_state_ma_ist_sicht(text,jsonb,text,text)";
 //  md5(pg_get_functiondef) — AVANT : la définition en place après toutes les migrations de fd93c08627 ; APRÈS : greffée.
 const MD5_VOR = "15f86e85bec3c6c38c20aab35f0f0d6b";
-const MD5_NACH = "cbfa72e9f2136c32d22fd018b66bd13b";
+const MD5_NACH = "daa3dda3743aeda0e656263807956608";
 
 const TAG = "KW47";
 const jetzt = new Date();

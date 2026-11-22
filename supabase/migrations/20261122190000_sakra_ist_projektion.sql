@@ -11,6 +11,8 @@
 --   · von, bis, pause ........ zeitbefund/repository.js istSetzen l.497 (la case attendue), Zeiterfassung.jsx (plage) ;
 --   · plan, st, ts ........... adapter.js l.139 / l.554 (Soll net, abgleich, horodatage) ;
 --   · maId, zugeordnet ....... repository.js l.498-501 (istMaIdFuer : la personne de la case, sa pose par la RPC) ;
+--   · name ................... adapter.js istGehoertZu l.592-597 (zeitbefund:ist_folgt_person, AN en prod) : un relevé SANS maId
+--                              n'est rendu qu'à la personne de ce nom (MaPlan saveIst l'écrit) ; le Sakra voit ce nom au plan ;
 --   · geprueft (OBJET ?) ..... maRecht.js istGeprueft l.55 : seule l'EXISTENCE de l'objet est lue (case en lecture
 --                              seule pour le Mitarbeiter, puce « ✓ geprüft ») — jamais von / rolle / wer ;
 --   · meldung.von / .bis ..... Zeiterfassung.jsx l.1120 (« Ist (Sakra/Team) », colonne cachée dans la vue Sakra,
@@ -62,8 +64,8 @@ $n1$;
   v_neu3 constant text := $n3$    select jsonb_object_agg(x.k,
              -- 22.11.2026 (sakra:ist_projektion_1122) : AUS → x.v, comme avant. AN → SES entrées (à sa maId, ou sa cellule
              -- sans maId d'un autre) entières ; l'entrée d'un COLLÈGUE (reçue par la seule branche Sakra) ne garde que ce
-             -- que l'écran du Sakra lit pour saisir et contrôler sa Schicht : von, bis, pause, plan, st, maId, zugeordnet,
-             -- ts ; « geprueft » réduit à { am } (la case reste « geprüft », sans le nom ni le rôle de qui a contrôlé) ;
+             -- que l'écran du Sakra lit pour saisir et contrôler sa Schicht : von, bis, pause, plan, st, maId, name, zugeordnet,
+             -- ts (« name » : istGehoertZu, adapter.js — sans lui un vieux relevé sans maId serait rendu au nouvel occupant, L25) ; « geprueft » réduit à { am } (la case reste « geprüft », sans le nom ni le rôle de qui a contrôlé) ;
              -- « meldung » réduite à { von, bis, ts } (sans « wer »). Tout autre champ tombe ; une entrée qui n'est pas
              -- un objet devient null (fail-closed).
              case when not v_proj
@@ -76,7 +78,7 @@ $n1$;
                                             when 'meldung'  then coalesce((select jsonb_object_agg(g.k, g.v) from jsonb_each(f.v) g(k, v) where g.k = any (array['von', 'bis', 'ts'])), '{}'::jsonb)
                                             else f.v end)
                                    from jsonb_each(x.v) f(k, v)
-                                  where f.k = any (array['von', 'bis', 'pause', 'plan', 'st', 'maId', 'zugeordnet', 'ts', 'geprueft', 'meldung'])
+                                  where f.k = any (array['von', 'bis', 'pause', 'plan', 'st', 'maId', 'name', 'zugeordnet', 'ts', 'geprueft', 'meldung'])
                                     and not (f.k in ('geprueft', 'meldung') and jsonb_typeof(f.v) <> 'object')), '{}'::jsonb)
                   else 'null'::jsonb end)
       from jsonb_each(p_wert) x(k, v)$n3$;
