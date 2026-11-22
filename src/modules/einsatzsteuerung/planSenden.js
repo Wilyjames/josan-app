@@ -26,7 +26,7 @@
 //  après la vérification d'un humain, parle aux hommes.
 // ============================================================
 import { frage } from "../../lib/frage.js"; import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
-import { tt } from "../../i18n.js"; import { schalterAn as karteSchalterAn } from "../../lib/schalterKarte.js"; export const NICHT_GESENDET_PLAN_AM = "plan:nicht_gesendet_plan_am"; const planAmAn = () => { try { return karteSchalterAn(NICHT_GESENDET_PLAN_AM) === true; } catch { return false; } };   // HF5 (16.11) : AUS = la marque d'hier
+import { tt } from "../../i18n.js"; import { schalterAn as karteSchalterAn } from "../../lib/schalterKarte.js"; import { planNichtGespeichert } from "./planSendenGespeichert.js"; export const NICHT_GESENDET_PLAN_AM = "plan:nicht_gesendet_plan_am"; const planAmAn = () => { try { return karteSchalterAn(NICHT_GESENDET_PLAN_AM) === true; } catch { return false; } };   // HF5 (16.11) : AUS = la marque d'hier
 import { uid, namensSchluessel, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
@@ -857,7 +857,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const sperre = String((week && week.tag) || "");
   if (LAUFEND.has(sperre)) return false;
   LAUFEND.add(sperre);
-  try {
+  try { { const ng = await planNichtGespeichert(week); if (ng) { toast(ng, "err"); return false; } }   // HF 22.11 (7, clé planung:senden_nur_gespeichert_1122, AUS : "" sans rien lire) : une Schicht de l'écran que le serveur n'a pas ne part pas — l'homme ne pourrait pas la confirmer (planSendenGespeichert.js)
   //  AUD-D05-G2-008 : une Schicht couverte par une AU bestätigt ou un Urlaub
   //  freigegeben ne part plus (« 6 eingeplante Mitarbeiter » comptait le malade
   //  et le congé) : ni dans la liste, ni dans le texte, ni dans la cloche.
