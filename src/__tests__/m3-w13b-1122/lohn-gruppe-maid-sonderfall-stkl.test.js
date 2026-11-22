@@ -110,3 +110,20 @@ describe("③ monde sans homonyme : AUS = AN", () => {
     }
   });
 });
+
+import { lohnSonderfallNameSchreiben } from "../../modules/lohn/lohnGruppeMaId.js";
+describe("④ écriture (sonderfall.js) : le nom de la clé", () => {
+  const sd = normSd({ mitarbeiter: [H1, H2, SOLO], loehne: LOEHNE });
+  let lu = 0; const sdLesen = async () => { lu += 1; return sd; };
+  it("AUS : le nom, sans lire les Stammdaten", async () => {
+    schalter.an = {}; lu = 0;
+    expect(await lohnSonderfallNameSchreiben({ name: H1.name, maId: H2.id, sdLesen })).toBe(H1.name);
+    expect(lu).toBe(0);
+  });
+  it("AN : nom partagé → « #maId » de la fiche donnée, sinon celle que le nom trouve ; nom seul → le nom", async () => {
+    schalter.an = { [KEY]: true };
+    expect(await lohnSonderfallNameSchreiben({ name: H1.name, maId: H2.id, sdLesen })).toBe("#" + H2.id);
+    expect(await lohnSonderfallNameSchreiben({ name: H1.name, sdLesen })).toBe("#" + H1.id);
+    expect(await lohnSonderfallNameSchreiben({ name: SOLO.name, maId: SOLO.id, sdLesen })).toBe(SOLO.name);
+  });
+});
