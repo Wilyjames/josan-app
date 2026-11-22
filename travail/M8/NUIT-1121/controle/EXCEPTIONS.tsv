@@ -34,3 +34,8 @@ m8/nuit-lese-reprise-1121	n°202 lese-reprise : NON M3, NE JAMAIS POSER	M3	zd6l 
 m8/nuit-pile-v6-chaine-1121	REMPLACÉE par la régénération LAUF-4 de la pile en prod (echtzeitKarte.js généré, contenu déjà en prod) : NE JAMAIS POSER	M3	sbkd (20261122T004115Z-M3-M8-sbkd)
 m8/nuit-pile-v8-chaine-1121	REMPLACÉE par la régénération LAUF-4 de la pile en prod (echtzeitKarte.js généré, contenu déjà en prod) : NE JAMAIS POSER	M3	sbkd (20261122T004115Z-M3-M8-sbkd)
 m8/nuit-pile-v8b-chaine-1121	REMPLACÉE par la régénération LAUF-4 de la pile en prod (echtzeitKarte.js généré, contenu déjà en prod) : NE JAMAIS POSER	M3	sbkd (20261122T004115Z-M3-M8-sbkd)
+m8/nuit-durchfuehrung-erwartet-1121	REMPLACÉE par la version en prod 8459a4f496 (n°237 refait, 71d1beb295) ; jamais à poser	M3	0450/xbzi (20261122T005204Z-M3-M8-0450)
+m8/nuit-fuelreq-ecart-vorbehalt-1121	REMPLACÉE par la version en prod 35ebd82872 (n°189, 71d1beb295) ; jamais à poser	M3	0450/xbzi (20261122T005204Z-M3-M8-0450)
+m8/nuit-gehalten-glocke-erledigt-1121	REMPLACÉE par la version en prod 4978ea43b6 (n°199 recalé, 71d1beb295) ; jamais à poser	M3	0450/xbzi (20261122T005204Z-M3-M8-0450)
+m8/nuit-gehalten-verlauf-1121	REMPLACÉE par la version en prod df4f8fb894 (n°200, 71d1beb295) ; jamais à poser	M3	0450/xbzi (20261122T005204Z-M3-M8-0450)
+m8/nuit-retrait-attend-envoi-uk212-1121	REMPLACÉE par la version en prod 0e7c32143c (recalé 0298197b5c, 71d1beb295) ; jamais à poser	M3	0450/xbzi (20261122T005204Z-M3-M8-0450)
