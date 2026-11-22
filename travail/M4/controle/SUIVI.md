@@ -4753,3 +4753,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - ckl-wer-kontrast-1280 : **INSTABLE**, pas une régression (3/3 vert seul sur e091 ; sur 3208, 1 rouge à froid puis 2 verts, même message ; la fenêtre ne s'ouvre pas, donc le contraste n'est jamais mesuré). Clos.
   - liens 11/11 sur e091.
 - 06:08Z · Référence de build v8j 1b24 : index-_979IhsV.js b5bbbeb4899c (= le témoin de M6), 139 assets. **Cmp staging 93ff3100 : 140 sur 140 IDENTIQUES.** Mes bancs echtzeit, papierkorb et drossel sur 1b24 tournent encore.
+- 06:10Z · **T6 v8j sur 77c1 : VERTE** (1145 passés, 4 sautés, 0 rouge). Elle vaut pour 1b24 : ACCEPTÉ, puisque 1b24 ne diffère de 77c1 que par les docs LAUF-4 (mes 53 bancs) et la ligne echtzeit (mes bancs en cours, plus la T5 sur 1b24).
