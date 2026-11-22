@@ -1,6 +1,6 @@
 # SUIVI M6 — NUIT-1121 (généré depuis FILE.md, ne pas éditer à la main)
 
-Mis à jour : 22/11 08:24 (Berlin). 971 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:25 (Berlin). 971 sujets. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | état | nombre |
 |---|---|
@@ -323,7 +323,7 @@ Mis à jour : 22/11 08:24 (Berlin). 971 sujets. Page : https://claude.ai/artifac
 | 437 | (lot bus n437) HOTFIX propriétaire 22:00 Berlin : LN onglet Sakra-Kanal renvoie au Team (le fil est dans Team depuis le 13.11) | m6/hotfix-sakra-team-1121 (base prod adf5082f8f) | CLOSE : en prod 22:35:09Z dans v8f4 816b6d8e4c ; +5 VERT |
 | 438 | ORDRE propriétaire à M3 (21:10Z) : « un agent qui programme jusqu'à la fin Smart » — M3.smart sur m3/smart-fin-1121 (base pile v8f4), clés AUS, ni staging ni prod | m3/smart-fin-1121 | (lot bus n438) EN PROD 02:21:41Z (v8h 563ba21285) — FERMÉE : CTRL, M3 paie, M8 controle-prod ; 9 lots détaillés n°529-537 ; les 8 clés josan:* ÉTEINTES (allumage une à une) ; lot 5 = défaut vivant en prod (question illisible) tant que josan:frage_lesbar_1121 est éteinte ; VÉRIFIÉ 06:49Z : base m6/pile-v8f4-1121 @816b6d8e4c ANCÊTRE de la prod 3208 (devant 0) → ses 220 commits sont tous EN PROD ; prod : 11 josan.* (9 ein, arbzg_tor et vorwarnen aus = exceptions écrites n°253) + 18 smart.* toutes allumées ; les 8 josan:*_1121 absentes = AUS |
 | 439 | (lot bus hotfix-1121) HOTFIX propriétaire (22:22 Berlin, via M8) : Stammdaten « Schreibrechte » vide au téléphone → cartes sous 620 px | m8/nuit-schreibrechte-karten-1121 @e1798eee0d (0ebe0671c9 remplacé : rouge agenten-bauB) | EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z |
-| 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z ; attend M3 (b)+(c) |
+| 440 | (lot bus n440) HOTFIX propriétaire (23:39 Berlin) : Wochenplan, faux « Überlappung » sur une ligne non « rund um die Uhr » (2 équipes aux mêmes heures) | m6/hotfix-deckung-rund-1121 (base prod 816b6d8e4c) | (lot bus n440) EN PROD 00:28:07Z dans v8g 71d1beb295 ; cmp CTRL IDENTIQUE ; +5 VERT 00:33Z ; CLOSE (M3 (b)+(c) verts, CTRL ; M3 is2o 07:23Z) |
 | 441 | (lot bus n441) [banc] bombe de date : vws-zeile-2-aus (n°114) rouge partout depuis 00:00Z 22.11 (DatumFeld peint la date du jour, md5 figé le 21.11) — prod comprise, sans lien avec v8g | m8/nuit-vws-bombe-date-1122 (à faire) | (lot bus n441) EN PROD 02:21:41Z (v8h) — FERMÉE |
 | 443 | [banc] komm-lesen-seite-pglite ③ instable : faelligkeit.rest_minuten (horloge réelle) non neutralisé, décalé d'1 min entre lecture entière et paginée (suite-A v8h T2 ; 6/6 verts seuls sur v8h et 71d1) | à ouvrir par M8 | (pile v8i 3208db2310) EN PROD 04:13:43Z — FERMÉE (CTRL, M3, M8) |
 | 444 | [info] branche du n°443 | m8/nuit-komm-lesen-horloge-1122 @c77238fd94 | EN PROD (contenu ancêtre de 3208db2310 ; contrôle M8 07:13Z) — clé éventuelle : voir CLES-M8-ETEINTES ; ancêtre vérifié par M6 07:21Z |
