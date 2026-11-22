@@ -21,6 +21,12 @@
 -- NICHT GEÄNDERT : aucune table, aucune policy, aucun droit, aucun DELETE.
 -- REJOUABLE : la greffe déjà posée est reconnue (rien n'est refait).
 -- ROLLBACK : la clé du mois retirée suffit ; corps : rejouer le bloc ① de 20261120130000.
+-- EMPREINTE (md5 de pg_get_functiondef, mesurée au PGlite sur la pile v8j 1b24a72e31 ;
+--  À CONFIRMER sur la base réelle avant la pose — jamais lue en staging ni en prod ici) :
+--    avant la greffe : a6f49d5189a678ef90d27043b2e34e7a
+--    après la greffe : 7a023889f4a62fc89685a353b78c485c
+--  ACL inchangée : {postgres=X/postgres,authenticated=X/postgres}.
+-- INVERSE : supabase/rollback/20261122090000_hf_vertrag_kontingent_basis_inverse.sql (md5 + ACL retrouvés, banc ⑤).
 -- Fiche : docs/schalter/planung-vertrag-kontingent-monat-1122.md
 -- Banc : src/__tests__/t42-sql/hf-kontingent-basis-1122-pglite.test.js
 -- =============================================================================

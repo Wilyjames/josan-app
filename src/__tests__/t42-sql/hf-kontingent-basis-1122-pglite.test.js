@@ -7,6 +7,7 @@
 //      valeur inconnue : 22023 ; sans le droit : 42501 ; Sperre et Toleranz comme hier ;
 //   ③ AUS (clé durchgehend absente) : rien ;
 //   ④ rejouable ; le fichier : aucun DELETE, aucun DROP, greffe gardée.
+//   ⑤ l'inverse (supabase/rollback) rend le corps d'avant : md5 + ACL.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -20,6 +21,8 @@ const DATEI = "20261122090000_hf_vertrag_kontingent_basis.sql";
 const ROH = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", DATEI), "utf8");
 const RECHT = "sonder.vertrag_kontingent_freigabe";
 const DURCH = "planung:vertrag_kontingent_durchgehend_1120", MONAT = "planung:vertrag_kontingent_monat_1122", BASIS = "planung:vertrag_kontingent_basis_1122";
+// md5 de pg_get_functiondef, mesurés au PGlite (toutes les migrations de la pile v8j 1b24a72e31) — à confirmer sur la base réelle avant la pose
+const MD5_VORHER = "a6f49d5189a678ef90d27043b2e34e7a", MD5_NACHHER = "7a023889f4a62fc89685a353b78c485c";
 const SPERRE = "planung:vertrag_kontingent_sperre_1119", TOL = "planung:vertrag_kontingent_toleranz_1120";
 
 let db;
@@ -82,5 +85,19 @@ describe("20261122090000 · le réglage « Gezählt wird nach »", () => {
     expect(/\bdrop\b/i.test(sql)).toBe(false);
     expect(sql).toMatch(/if v_def is null then/);
     expect(sql).toMatch(/motif de greffe introuvable ou multiple/);
+  });
+  it("⑤ l'inverse (supabase/rollback) : le corps d'avant, md5 et ACL retrouvés ; rejouable ; la greffe se repose", async () => {
+    const INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261122090000_hf_vertrag_kontingent_basis_inverse.sql"), "utf8");
+    const stand = async () => (await q("select md5(pg_get_functiondef(p.oid)) as m, p.proacl::text as acl from pg_proc p where p.oid = to_regprocedure('public.vertrag_kontingent_regelung_setzen(text,text)')"))[0];
+    const mit = await stand();
+    await db.exec(INV);
+    const ohne = await stand();
+    expect(ohne.m).toBe(MD5_VORHER); expect(mit.m).toBe(MD5_NACHHER);
+    expect(ohne.acl).toBe(mit.acl); expect(ohne.acl).not.toMatch(/anon|(^|[{,])=/);
+    await lese(DURCH, "an"); await lese(MONAT, "an");
+    expect(await regel("einsatzleiter", BASIS, "monat").catch((e) => e.code)).toBe("22023");
+    await db.exec(INV); expect((await stand()).m).toBe(MD5_VORHER);
+    await db.exec(ROH); expect((await stand()).m).toBe(MD5_NACHHER);
+    expect(/\bdelete\s+from\b/i.test(INV.replace(/--.*$/gm, ""))).toBe(false);
   });
 });
