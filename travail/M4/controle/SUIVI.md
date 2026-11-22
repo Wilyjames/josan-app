@@ -4667,3 +4667,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Garde « hors du cas, identique à la prod » :** le nouvel état « entzogen » ne naît que dans bstVon, quand verlasseneZeile est vrai (nurLesenIds + ausKopie + clé AN). Les états de bestaetigung/hooks.js (offen, bestaetigt, geaendert, validiert, verworfen, zurueckgenommen) ne produisent jamais « entzogen » ni « zeile ». Les nouvelles branches restent donc inertes hors du cas.
   - Aucune écriture neuve ; les boutons sont seulement masqués.
   - Bancs : 137 fichiers (appelants de Plan.jsx et de bestaetigteSchichtSchutz, textes figés, kartenStatus, heritage, banc-spielen, gate-sweep, ancres) en cours dans wt-h5.
+- 02:44Z · **n°445 f01c5e8b69 : CONFORME** (137 fichiers de bancs verts, 1417 tests passés, 0 rouge ; 4 conditions M3 tenues ; conflits relus). R9 d'affichage à faire au staging avant la pose v8i. Verdict envoyé à M8, M3 et M6 ; il répond aussi à w0na et avuk.
