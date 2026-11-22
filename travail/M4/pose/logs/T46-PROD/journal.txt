@@ -289,3 +289,16 @@ Deployed josan-app triggers (1.34 sec)
   josan-cockpit.de (custom domain)
   www.josan-cockpit.de (custom domain)
 Current Version ID: 51e417bf-8c6c-43fd-8ca4-d938f69ca63d
+== 16:01:58Z PROD pile 1700 fd93c08627
+16:01:59.186Z production avant: 8b10f37e5ad3
+16:01:59.188Z → 16:02:00.195Z production 1019b: []
+16:02:01.230Z production après 1019b: 040c00bde5a2
+16:02:01.232Z production acl: {postgres=X/postgres,svc=X/postgres}
+16:02:02.227Z production registre: [{"version":"20261122140000"}]
+16:02:03.218Z production fonction neuve: [{"m":"888440202c1b","acl":"{postgres=X/postgres,svc=X/postgres}"}]
+FINAL production 040c00bde5a2
+deploy PROD 16:02:04.295Z → 16:02:42.521Z code 0
+Deployed josan-app triggers (1.42 sec)
+  josan-cockpit.de (custom domain)
+  www.josan-cockpit.de (custom domain)
+Current Version ID: ffe67a09-a40d-4720-b6e0-6e6fe4fc8483
