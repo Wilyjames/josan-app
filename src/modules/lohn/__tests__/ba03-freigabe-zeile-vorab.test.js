@@ -28,7 +28,7 @@ describe("Freigabe d'une ligne : le refus de la porte, avant le clic", () => {
     expect(ruecknahmeVorabSperre({ monat: "2026-10", monatZu: false })).toBe("");
   });
   it("LohnBereich : la ligne reçoit ces refus et grise ses deux boutons", () => {
-    expect(LB).toMatch(/vorab=\{freigabeVorabSperre\(\{ monat: mk, monatZu: !!\(abschlussSatz && abschlussSatz\.status === "geschlossen"\)/);
+    expect(LB).toMatch(/vorab=\{lohnZeileVorab\(sd, A, \{ monat: mk, monatZu: !!\(abschlussSatz && abschlussSatz\.status === "geschlossen"\)/);   // M3.w11 : la ligne A (AUS = freigabeVorabSperre avec A.name, lohnGruppeZeile.js)
     expect(LB).toContain("const gesperrt = !!(dokSperre && dokSperre.length > 0) || !!vorab;");
     expect(LB).toContain("disabled={gesperrt || wartet}");
     expect(LB).toContain('onClick={onFreigabeZurueck} disabled={!!vorabZurueck} title={vorabZurueck || undefined}>');
