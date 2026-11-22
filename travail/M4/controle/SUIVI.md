@@ -4984,3 +4984,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - chat_zuruecknehmen_knopf : M3 dit OUI avec R9. CTRL maintient sa condition : R9 au staging AVEC le refus serveur mesuré d'une écriture sur le message d'un autre. Si les deux sont verts, ALLUMER. Sinon, LOT NEUF.
   - handbuch_deutsch_titel : M3 et CTRL d'accord, OUI si josan-16 et handbuch-deutsch-zuerst sont verts SOUS AN (preuve M8).
 - 11:25Z · Constat : le lot de bancs des 3 lots M3 a été tué (exit 144), avec mémoire 11/15 Go et load 17, à cause des 3 agents. À rejouer, plus petit, quand les agents finissent.
+- 11:25Z · **ÉCART CTRL** : mon message direct à M6 portait « 12:27Z » au lieu de 11:25Z. J'avais pris l'heure locale de la machine (uptime) sans date -u dans la même commande. Corrigé auprès de M6 à 11:25Z. Le bus portait la bonne heure. Règle rappelée : toute heure écrite vient de date -u, dans la même commande.
