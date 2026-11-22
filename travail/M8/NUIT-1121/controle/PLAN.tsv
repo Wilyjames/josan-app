@@ -314,3 +314,4 @@ CONTRÔLE PROD v8h 563ba21285 : n256 absent ; 48 h : 5 hors prod (v8i), 0 OUBLI�
 PREUVE (d) n°445 RENDUE 03:13Z sur 3208db2310 : 3 cas × AN/AUS × 390/1280, fremd=0, AUS=563b 12/12 → CTRL puis M3	m6/pile-v8i-1122
 EXCEPTIONS n°449 inscrites (M3 m0zd+cqjh+l28o : 28 branches) ; restent à recaler : n°450 oublis-41-42, n°452 homonym ×4, n°454 t44/t45 ; ob01-appjsx (v1) sans décision	m6/pile-v8i-1122
 n°454 bancs t44/t45 recalés sur 563b : m8/nuit-bancs-t44-t45-v8j-1122 @4b7995836a (2 fichiers, 9 verts + 1 it.fails attendu) ; n°450 recalage en cours (agent)	m8/nuit-bancs-t44-t45-v8j-1122
+POINT 03:25Z : n°445 (d) CONFORME CTRL fhbm + M3 umyg ; v8i attend la suite complète M6 sur 3208 ; n°450 recalage en cours (11 commits locaux) ; sakra_maid (d) en cours (agent)	m6/pile-v8i-1122
