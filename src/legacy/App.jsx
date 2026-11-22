@@ -8278,7 +8278,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         const r2=tagUebertragen(quelleNeu,6,neu?kastenFortsetzen(quelleNeu,emptyBlock()):w2.blocks[zielBi],0,
           {modus:bogen.modi[7],teile,kopiertVon:`${week.tag}:6`});
         let nachher2=null;const raus2=[];const ids2=new Set();
-        if(!r2.refus){const b2=r2.block;
+        if(!r2.refus&&!(()=>{const ks=kontingentWocheSperre({alt:w2,neu:{...w2,blocks:neu?[...(w2.blocks||[]),r2.block]:w2.blocks.map((x,i)=>i===zielBi?r2.block:x)},sd:data.stammdaten,tt});if(ks)toast(ks,"err");return ks;})()){const b2=r2.block;   /* HF 22.11 (4, clé planung:vertrag_kontingent_monat_1122, AUS : "") : le lundi de la semaine suivante est jugé AVANT l écriture et avant « bitte bestätigen » */
           (b2.pers||[]).forEach(pp=>{const pd=pp.perDay&&pp.perDay[0];if(!pd)return;
             for(const x of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,nw.montag,clean(pd.funktion),clean(pd.zweitfunktion))))
               raus2.push({name:x.name,tag:0,gruende:x.gruende});
