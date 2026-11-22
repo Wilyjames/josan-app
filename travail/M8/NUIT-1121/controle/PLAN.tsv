@@ -421,3 +421,5 @@ T2 n°1001 RENDU @13fa4823ed (revue M3/CTRL)	m8/nuit-rollenrechte-baseline-1122
 19:25Z 548 levée par propriétaire (Opus 5.5) ; p1/p4 reprises
 T2a PILE (prod 20:30Z)	m8/pile-2130-1122
 20:06Z T2a @bc08408faf = +452 +1029 +1001 ; bancs p2
+T2a PILE sans 452	m8/pile-2130-t2a-1122
+20:13Z T2a refaite @b325e7ead2 (452 hors ordre de migration → T2b redatée)
