@@ -56,6 +56,7 @@ Monde sans homonyme : AUS = AN = base (empreintes md5 relevées sur la base, ⑤
 ## Porte retenues (22.11, branche `m3/w12b-abzuege-fiche-1122`) — MÊME clé, AUS = base à l'octet
 - `abzuegeJeMitarbeiter` sommait par NOM et `mitAbzuegen` posait la somme sur la 1re ligne atteinte : la retenue d'un homonyme tombait sur la ligne de l'autre. Sous AN, et SEULEMENT pour un nom porté par plusieurs fiches (`fichenMitNamen` sur les Stammdaten COMPLÈTES, passées par `abzuegeJeMitarbeiter({ sd })`) : chaque retenue (Vorschuss, Kraftstoff, Fuhrpark) va à la ligne de SA fiche (maId) ; sans maId, à aucune ligne : `res.abzuegeOffen` (signalée, jamais devinée ; pas encore affichée).
 - Code : `src/modules/lohn/lohnGruppeAbzuege.js`. Dans `logic.js`, 5 lignes REMPLACÉES (import, signature, index non énumérables `einzeln` / `sd`, entrée de `mitAbzuegen`), aucune insérée. Appelants (`sd` passé, ligne remplacée) : LohnBereich.jsx (memo `resA`), dokumentation/repository.js.
+- Doppelzeile (w10b fusionné) : `berechneLohnMonat` passe `sd` à `doppelzeilenVon` (une ligne REMPLACÉE dans logic.js) : une cellule sans maId et une seule fiche homonyme avec maId dans le même Kasten ne font plus de cette fiche une Zweitzeile. Banc `src/__tests__/m3-w12b-1122/doppelzeile-sd.test.js` (1 rouge sur f659a61a61).
 - Banc : `src/__tests__/m3-w12b-1122/abzuege-fiche.test.js` (3 rouges sur la base 83797095b5, verts ensuite) ; md5 AUS (homonymes, sans `sd`, monde sans homonyme) = base.
 
 ## Réserve (reste à faire, AUS comme AN)
