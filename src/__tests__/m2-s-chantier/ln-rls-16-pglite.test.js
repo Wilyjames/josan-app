@@ -105,8 +105,14 @@ describe("lecture × 16 rôles (ordre : 15 profils Dispo, puis ma)", () => {
     expect(await zeile("ln_zeitraum_freigaben")).toEqual(je(LN_SELECT, 1, 0));
   });
   it("JUSTE : Rechnungen, Zuordnungen, Register, Handzuordnungen — ln.select seulement, jamais le Mitarbeiter", async () => {
-    for (const t of ["rechnungen", "rechnung_zuordnungen", "rechnung_handzuordnungen", "rechnung_register_importe", "rechnung_register_zeilen"]) {
+    for (const t of ["rechnungen", "rechnung_zuordnungen", "rechnung_handzuordnungen"]) {
       expect(await zeile(t), t).toEqual(je(LN_SELECT, 1, 0));
+    }
+    // n°1001 (22.11) : baseline = export prod du 22.11 (+71/−4 vs 03.11) ; [lohn, rechnung.register.import] fait partie des +71.
+    // La policy *_schreiben du registre est « for all » (20260912160000:943-954) : qui porte rechnung.register.import LIT
+    // aussi le registre, sans ln.select. ÉCART code↔prod signalé (non corrigé ici) : le rôle lohn lit le registre en prod.
+    for (const t of ["rechnung_register_importe", "rechnung_register_zeilen"]) {
+      expect(await zeile(t), t).toEqual(je([...LN_SELECT, "lohn"], 1, 0));
     }
   });
   it("JUSTE : les Klärungen — ln.select ou ln.klaerung.antworten (Einsatzleitung en plus), jamais le Mitarbeiter", async () => {
@@ -173,10 +179,11 @@ describe("écriture × 16 rôles", () => {
       expect(await geste(r, "insert into public.rechnungen (nummer, quelle) values ('R-8','import')"), "rechnung import " + r).toBe("42501");
     }
   });
-  it("JUSTE : le registre des Rechnungen — rechnung.register.import (master, chefin, lnb)", async () => {
+  // n°1001 (22.11) : [lohn, rechnung.register.import] fait partie des +71 de l'export prod du 22.11 (03.11 : master, chefin, lnb).
+  it("JUSTE : le registre des Rechnungen — rechnung.register.import (master, chefin, lnb ; lohn depuis la prod du 22.11)", async () => {
     for (const r of ALLE) {
       expect(await geste(r, "insert into public.rechnung_register_zeilen (import_id, nummer) values ($1,'R-77')", [o.I1]), r)
-        .toBe(["master", "chefin", "lnb"].includes(r) ? "ok:1" : "42501");
+        .toBe(["master", "chefin", "lnb", "lohn"].includes(r) ? "ok:1" : "42501");
     }
   });
 

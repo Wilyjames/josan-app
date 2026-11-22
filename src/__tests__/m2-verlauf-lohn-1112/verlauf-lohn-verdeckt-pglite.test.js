@@ -109,7 +109,9 @@ describe("431350 · la paie du Verlauf réservée à lohn.betraege_lesen", () =>
   });
 
   it("④ AN : TL et QM (la fuite mesurée en prod) lisaient la paie sous AUS et ne la lisent plus ; EL non plus par les RPC", () => {
-    expect(aus.einsatzleiter.seite.filter((n) => LOHN.has(n)).length, "einsatzleiter seite AUS").toBeGreaterThan(0);
+    // n°1001 (22.11) : baseline = export prod du 22.11 (+71/−4 vs 03.11) : [einsatzleiter, lohn.select] fait partie
+    // des 4 retraits (G40 posée en prod) — l'EL ne lit plus la paie, ni sous AUS ni sous AN (au 03.11 : > 0 sous AUS).
+    expect(aus.einsatzleiter.seite.filter((n) => LOHN.has(n)).length, "einsatzleiter seite AUS").toBe(0);
     for (const weg of WEGE) if (Array.isArray(an.einsatzleiter[weg])) expect(an.einsatzleiter[weg].filter((n) => LOHN.has(n)), `einsatzleiter ${weg}`).toEqual([]);
     for (const wer of ["teamleiter", "qm"]) {
       expect(aus[wer].direkt.filter((n) => LOHN.has(n)).length, wer).toBeGreaterThan(0);
