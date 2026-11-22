@@ -31,3 +31,6 @@ m8/nuit-refus-glocke-msgs-1121	REMPLACÉE par la variante -v8f4-1121 EN PROD (an
 m8/nuit-retrait-attend-envoi-1121	REMPLACÉE par la variante -v8f4-1121 EN PROD (ancêtre de 816b6d8e4c) ; base plus ancienne, sans les corrections des étages v8f4 : NE JAMAIS POSER	M3	5vlr (20261121T224242Z-M3-M8-5vlr)
 m8/nuit-sie-texte-n98-1121	n°256 : NON M3, NE JAMAIS POSER (ni aucune branche qui l'a pour ancêtre)	M3	zd6l (20261121T225132Z-M3-M8-zd6l)
 m8/nuit-lese-reprise-1121	n°202 lese-reprise : NON M3, NE JAMAIS POSER	M3	zd6l (20261121T225132Z-M3-M8-zd6l)
+m8/nuit-pile-v6-chaine-1121	REMPLACÉE par la régénération LAUF-4 de la pile en prod (echtzeitKarte.js généré, contenu déjà en prod) : NE JAMAIS POSER	M3	sbkd (20261122T004115Z-M3-M8-sbkd)
+m8/nuit-pile-v8-chaine-1121	REMPLACÉE par la régénération LAUF-4 de la pile en prod (echtzeitKarte.js généré, contenu déjà en prod) : NE JAMAIS POSER	M3	sbkd (20261122T004115Z-M3-M8-sbkd)
+m8/nuit-pile-v8b-chaine-1121	REMPLACÉE par la régénération LAUF-4 de la pile en prod (echtzeitKarte.js généré, contenu déjà en prod) : NE JAMAIS POSER	M3	sbkd (20261122T004115Z-M3-M8-sbkd)
