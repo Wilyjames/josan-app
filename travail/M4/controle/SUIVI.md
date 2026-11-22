@@ -5082,3 +5082,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
     Les 7 clés sont lues par le code servi bc4c ; la garde chats_autor est en prod (migration 20261121120000). Si l'ordre change : un NOUVEAU fichier, jamais une réécriture.
   - **Clés de la pile 15:00Z, contrainte d'ordre** : sakra:conf2_team_projektion_1122 (n°81) AVANT sakra:grund_neutral_1122. Je publie leurs cartes sur demande, à partir de la carte réelle du moment.
   - **E (M3 in7o)** : lohn:ist_schritte_schreiben_1117 LAISSÉE (remplacée par 1118) ; planung:vertrag_kontingent_toleranz_1120 est une valeur, LAISSÉE. CTRL d'accord → 2 sur 3, puis 3 sur 3.
+- 15:25:23Z · s2-01 handbuch allumé à 15:23:24Z, carte 1087 = cible (M6) ; le +5 est attendu. **Cartes publiées à la suite de s2-07 (1094)** :
+  - **s2-08 bestaetigung:gehalten_verlauf_1121 = 1095** (OUI M3 fhsk). Constat : elle est INERTE tant que verlauf:ganz = « aus », ce qui est le cas dans la carte. Allumer ne change rien à l'écran aujourd'hui.
+  - **s2-09 sakra:conf2_team_projektion_1122 = 1096** (n°81, lue côté SERVEUR seulement). Conditions M3, rappelées : OUI carte M3 écrit AVANT ; R9 staging en LECTURE (un MA mis Sakra sur une Schicht fictive voit la part réduite) ; cmp-paie ; +5.
+  - **s2-10 sakra:grund_neutral_1122 = 1097** : seulement APRÈS le +5 CONFORME de s2-09.
