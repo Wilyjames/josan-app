@@ -3,6 +3,9 @@
 -- COLLÈGUES (state:durchfuehrung, grundId) : il reçoit « abwesend ». RETRAIT D'ACCÈS : SOUS INTERRUPTEUR AUS.
 -- S'empile sur 20261122080000 (n°81) ; textuellement indépendant d'elle (aucune ancre de n°81 n'est touchée : ses
 --   deux sens, migration et inverse, restent jouables avec ou sans ce fichier).
+-- NOTE (M3 0mwg) : l'en-tête de 20261122080000 (n°81, l.48) cite encore src/__tests__/n81-sakra-conf2-1122/ ; ces bancs
+--   vivent désormais dans src/__tests__/sakra-conf2-1122/ (renommage, reprise CTRL vsbl). Le fichier de n°81 n'est pas
+--   retouché : sa tête 8c86a09301 est relue et son md5 de pose relevé ; la correction est consignée ici.
 -- =============================================================================
 -- CONSTAT (PGlite, monde de toutes les migrations de la branche) : app_state_ma_wkarte_sicht, branche équipe
 --   (p_team = true, projecteur « wkarte_team » : state:conf2 ET state:durchfuehrung), rend au Sakra, pour chaque
