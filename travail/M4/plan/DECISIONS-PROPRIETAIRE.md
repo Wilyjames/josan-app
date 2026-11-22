@@ -1647,3 +1647,7 @@ Application M6 (sans question, selon la recommandation) : non, ce n'est pas norm
 
 ## 2026-11-22T15:48Z — ordre (direct au M6)
 « À faire, avec une date 206… ça doit être touché et programmé en parallèle… même les fermés doivent être touchés… ça doit être parallélisé au maximum. » (texte reçu tel quel ; M6 le lit : traiter tous les lots ouverts ET vérifier les fermés, en parallèle maximal.)
+
+## 2026-11-22T17:33Z — ordre direct au M6
+« Les 206 arriveront quand en prod ? N est ce pas possible de faire un train qui rassemble tous les éléments ? Qui rassemble une fois tout ce qui reste à faire, on le fait en 1 ou 2 trains maximum. » (texte reçu tel quel)
+M6 le lit : tout ce qui reste à faire passe en 2 trains au plus aujourd hui — T1 19:00Z, T2 final 21:30Z — ; les allumages suivent chaque train, une clé par geste ; ce qui ne peut pas entrer (décision du propriétaire, test impossible) va au bilan avec sa raison.
