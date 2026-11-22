@@ -31,6 +31,18 @@ export function sakraBinIch(sak, { eins = [], block, tag } = {}, name, maId) {
 }
 
 export { meineZelleImTeam, lnZustaendigPerson } from "./sakraMaIdRein.js";   // complément n°148 : la version pure, lue par ln/logic.js
+import { istSakra, traegtLn } from "../modules/ln/logic.js";   // n°457 : sens unique (ln/logic.js n'importe pas ce module — Ergänzung 21.11 abends)
+import { weekEinsaetze } from "./woche.js";
+
+/** n°457 · le rôle « Sakra » de la nav MA (App.jsx, « Profil · Sakra »). AUS ou sans maId : `istSakra(data, name)`
+ *  (ln/logic.js), comme aujourd'hui. Sous la clé : Sakra si une de MES cases (`istMeineSchicht`, la règle du Plan)
+ *  porte une fonction `traegtLn` — un homonyme ne l'hérite plus, une personne renommée le garde. */
+export function istSakraRolle(data, name, maId) {
+  if (!sakraMaIdAktiv(maId)) return istSakra(data, name);
+  if (!data || !name) return false;
+  const ich = { id: clean(maId) };
+  return (data.weeks || []).some((week) => weekEinsaetze(week).some((e) => istMeineSchicht(e, ich, name) && traegtLn(e.funktion)));
+}
 
 /** « Cette case est-elle la mienne ? » pour l'équipe du Sakra (Anwesenheit). AUS ou sans maId :
  *  `gleicherName(x.name, name)`, comme aujourd'hui (un homonyme collègue disparaissait de la liste). */
