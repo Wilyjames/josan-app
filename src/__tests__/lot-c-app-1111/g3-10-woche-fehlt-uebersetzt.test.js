@@ -5,13 +5,14 @@
 // rend d »). L'app ne tourne pas en StrictMode : la fonction n'est jouée qu'une fois.
 import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "./_app.js";
+import { kontingentWocheSperre } from "../../lib/planung/kontingentDurchgehend.js";   // HF 22.11 (5) : updateWeek l'appelle (App.jsx l.2410) ; la vraie fonction, clé AUS → ""
 
 const code = block("const updateWeek=useCallback((i,mut)=>{", "return{...d,weeks};});},[toast]);");
 
 function welt(weeks) {
   const toasts = []; const gespeichert = [];
   let d = { weeks };
-  const updateWeek = ausfuehren(`${code}\nreturn updateWeek;`, { useCallback: (f) => f, setData: (f) => { d = f(d); },
+  const updateWeek = ausfuehren(`${code}\nreturn updateWeek;`, { useCallback: (f) => f, kontingentWocheSperre, setData: (f) => { d = f(d); },
     wochenIndex: (ws, i) => ws.findIndex((w) => w.tag === i), toast: (t, a) => toasts.push([t, a]),
     tt: (x) => "T:" + x, wocheAendern: (w, mut) => { const n = { ...w }; mut(n); return n; },
     saveWeekDebounced: (w) => gespeichert.push(w.tag) });
