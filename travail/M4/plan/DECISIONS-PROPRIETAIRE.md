@@ -1621,3 +1621,8 @@ Note : dans mes RENDU 26ub et vxc1, « 22:22 » est l'heure Berlin des captures,
 ## ~22:45Z (23:39 Berlin, heure de la capture) — HOTFIX Wochenplan « Überlappung »
 Propriétaire, verbatim (avec une capture du Wochenplan KW 48 : une Baustelle « MO–FR · DURCHGEHEND » sans étiquette « rund um die Uhr », avec « ⚠ <Tag> Überlappung … » chaque jour) : « Hotfix est ce normal? »
 Application M6 (sans question, selon la recommandation) : non, ce n'est pas normal. L'avertissement de couverture des 24 heures (Lücke / Überlappung) est calculé pour toute ligne de plus d'un Kasten, alors qu'il ne vaut que pour une ligne « rund um die Uhr ». Deux équipes parallèles aux mêmes heures reçoivent donc un faux « Überlappung ». Ce n'est pas une régression de v8f4 (code inchangé depuis adf5082f8f). Hotfix n°440 : l'avertissement seulement quand l'étiquette « ◷ rund um die Uhr » s'affiche. Le compteur « unvollständig » ne change pas. Affichage seul, aucune clé, aucune donnée.
+
+## 22.11 matin — ordres du propriétaire (verbatim, relayés)
+- 07:01Z, via F3/M8 (s1y5) : « Envoie tt ca a m6 et exige que ca aille immediatemnt en production » → FILE n°583, plan de travail.
+- 07:03Z, via F3/M8 (kot2) : « Oui allume » (ma:sakra_maid_1121, ma:homonym_rest_maid_1121, maheute:homonym_maid_1121 ensemble, après v8j et son +5) → FILE n°503 507 509.
+- 07:11Z, reçu par CTRL : « Tant que le statut du plan de travail n'est pas à jour, vous bloquez le travail de M6. Tant que son contrôle n'est pas à jour, il n'a pas le droit de continuer de travailler. » → FILE n°584 ; plan de travail en tête de la page de suivi.

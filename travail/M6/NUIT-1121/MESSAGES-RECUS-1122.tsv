@@ -1,0 +1,24 @@
+heure Berlin	de	sujet	ce que M6 a fait	lignes
+07:35	M3	tick : OUI paie v8j ; remarque n°526 (le rejeu peut cacher un défaut)	transmis à CTRL ; n°526 mis à jour	526
+07:38	CTRL	n°526 pas conforme : preuve vite preview 10/10 sans rejeu	demandé à M8 (nrdi)	526
+07:45	M3	qui prépare votre liste de décisions ?	M6 la fait (section « Pour vous »)	—
+07:50	M3	n°139, 151, 242, 226 fermés ; n°167 recomptes ; 24 anciens P2 tranchés	4 lignes fermées (vérifiées ancêtres de la prod) ; n°297 et n°167 mis à jour	139 151 242 226 297 167
+07:52	CTRL	confirme les fermetures ; n°81 priorité 1	n°81 : ligne propre priorité 1	585
+07:53	CTRL	n°167 : requêtes à publier par M8	demandé à M8 (1vr1)	167
+07:55	M3	44 lots M3 hors prod	44 lignes, section « Lots M3 hors prod »	538-581
+07:56	M3	n°167 : requêtes confirmées	ligne n°167	167
+07:57	M8	ce que M8 a livré hors prod ; 18 clés « sans décision »	les 18 avaient une décision : réponse a9nj ; n°526	462-519 526
+07:58	M8	n°452 RENDU @ec87168167	ligne n°452 ; condition 1 mesurée VERTE 08:04	452
+07:59	M3	OUI n°452 + 3 conditions de pose	ligne n°452	452
+08:00	M3	point paie ; mesure de toutes les branches (4 336)	plan étape 11	—
+08:01	M8	ORDRE DU PROPRIÉTAIRE : tout en prod immédiatement	ligne n°583 ; plan ; heures envoyées (n9t0)	583
+08:02	M3	tous ses OUI donnés d'avance	25 lignes de clés réécrites	461-525
+08:03	M8	OUI DU PROPRIÉTAIRE sakra ×3	lignes 503 507 509 ; plan étape 4	503 507 509
+08:04	CTRL	GO PROD v8j	préavis M3 08:06 ; staging 08:07 ; plan étape 1	450 454 457
+08:04	M8	n°167 : les 2 requêtes publiées	ligne n°167 ; plan étape 3	167
+08:04	M3	OUI carte sakra ×3 d'avance	lignes 503 507 509	503 507 509
+08:06	M8	point M8 ; n°81 mesuré en PGlite	ligne n°585	585
+08:07	M8	ordre après v8j : sakra d'abord	ligne n°586	586
+08:07	M3	URGENT : plus aucune ligne « Attend M3 »	25 lignes réécrites ; section renommée « OUI M3 donné d'avance »	461-525
+08:08	M3	ordre après v8j tranché : sakra, au_fehlt, n°452	ligne n°586 ; plan	586
+08:11	CTRL	BLOCAGE de M6 (ordre du propriétaire)	ligne n°584 ; pose suspendue ; ce plan	584
