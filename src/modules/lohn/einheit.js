@@ -61,7 +61,7 @@
 // ============================================================
 import { namensSchluessel } from "../../lib/format.js";
 import { geldLinie } from "../../lib/lohn.js";
-import { berechneLohnMonat } from "./logic.js";
+import { berechneLohnMonat } from "./logic.js"; import { lohnKarteSchluessel } from "./lohnGruppeMaId.js";
 
 /** LES QUATRE ENTRÉES, ET CE QUE CHACUNE FAIT SEULE (n°60, update 10).
  *  « Les quatre entrées restent avec des responsabilités exclusives
@@ -126,10 +126,10 @@ function beideNamen(L) {
  *  Les deux graphies de chaque champ voyagent ensemble — `net` et `netMin`,
  *  `zu` et `zuschlagSum`, `nom` et `name`, `noRate` et `ohneSatz` — pour
  *  qu'aucun lecteur, d'un côté ou de l'autre, n'ait à choisir sa graphie. */
-export function lohnMonatKarte(res) {
+export function lohnMonatKarte(res, sd = null) {   // lohn:gruppe_maid_1122 : `sd` — AN, la clé d'un homonyme est son maId (lohnGruppeMaId.js#lohnKarteSchluessel) ; AUS : la clé du nom
   const karte = {};
   for (const A of (res && res.rows) ? res.rows : []) {
-    karte[namensSchluessel(A.name)] = {
+    karte[lohnKarteSchluessel(sd, A)] = {
       nom: A.name, name: A.name, maId: A.maId,
       count: A.count,
       net: A.netMin, netMin: A.netMin, einsatzStd: A.einsatzStd,
@@ -180,7 +180,7 @@ export function lohnMonatSumme(res) {
  *  `berechneLohnMonat` : on n'invente pas une seconde signature. */
 export function lohnMonatEinheitlich(args = {}) {
   const res = berechneLohnMonat(args);
-  return { res, karte: lohnMonatKarte(res), tot: lohnMonatSumme(res) };
+  return { res, karte: lohnMonatKarte(res, args.sd), tot: lohnMonatSumme(res) };
 }
 
 /** UN ÉCART, NOMMÉ.
