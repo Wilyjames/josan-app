@@ -335,4 +335,5 @@ ORDRE PROPRIÉTAIRE 07:01Z : tout ce que M8 a livré en prod IMMÉDIATEMENT (v8j
 PROPRIÉTAIRE « Oui allume » 07:03Z : sakra_maid + homonym_rest_maid + maheute:homonym_maid ENSEMBLE après v8j (n°457) +5 et recomptage orphelines	m8/nuit-sakra-heute-1122
 BLOQUE M6 07:09Z (ordre propriétaire : statut à jour avant de continuer) : FILE.md en retard sur GO v8j 005k et n°167 5p7w	m6/pile-v8j-1122
 n°81 MESURÉ 07:12Z : EXPOSITION conf2 (Sakra reçoit grund/notiz/… du collègue) via app_state_ma_wkarte_sicht ; lot neuf proposé (OUI CODER M3 demandé)	3208db2310
-n°81 filtre conf2/durchfuehrung Sakra (RENDU 1d52, avant n°452, stratégie §2)	m8/nuit-sakra-conf2-filtre-1122
+n°81 filtre conf2/durchfuehrung Sakra (tête 2676f16aa0 après reprise CTRL vsbl ; OUI M3 nlf3 ; avant n°452)	m8/nuit-sakra-conf2-filtre-1122
+HOTFIX propriétaire Planung nach Vertrag (FILE n°981, OUI M3 4h01, clé an à la pose)	m3/hf-kontingent-monat-1122
