@@ -32,6 +32,7 @@ export const ECHTZEIT_KARTE = {
   "ln:abgelehnt_schliesst_1121": [["eventlog"],["ln"]],
   "ln:anforderung_schliessen": [["ln"]],
   "ln:anfrage_ma_erfuellt_1121": [["ln"]],
+  "ln:anmahnen_bestaetigen_1122": [["alle-profil"],["kraftstoff"],["team-gruppen-meine"]],
   "ln:annehmen_nach_zuordnung": [["dokumente"],["ln"]],
   "ln:auf_kommando": [["dokumente"]],
   "ln:bestellung_gebiert": [["alle-profil"],["eventlog"],["kraftstoff"],["ln"],["team-gruppen-meine"]],
