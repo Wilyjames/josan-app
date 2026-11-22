@@ -224,3 +224,26 @@ SCHICHT-WEG 0 groupes, alertes 0
 T-01 : state:ln 7918 octets ; dates 29.12.2025–04.01.2026 = 0
 /dev/vda        252G   54G   16G  78% /
 fin 10:54:02Z
+11:21:05Z PROD paquet 1 (5 clés) ; carte 1063 d1e5f205cf7a ; cmp-paie IDENTIQUE
+debut 11:26:10Z
+       wal->>'schema' as schema,
+       wal->>'table' as table,
+       COALESCE(wal->>'columns', '[]') as columns,
+
+42501: 0
+production read_from : 1063 clés · md5 d1e5f205cf7a
+10
+   6 POST | 409 | https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/smart_konto_schreiben | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, l
+   4 POST | 409 | https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/smart_konto_schreiben | Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec
+https://josan-cockpit.de/ méd 0.095 min 0.078 max 0.294
+https://josan-cockpit.de/assets/index-BLOZHjo2.js méd 0.157 min 0.116 max 0.416
+MESURE octets=18611 entrees=2 ms={111.2,78.0,75.6,70.5,68.8,79.3,68.3,68.4,68.7,68.9}
+SCHICHT-WEG 0 groupes, alertes 0
+T-01 : state:ln 7918 octets ; dates 29.12.2025–04.01.2026 = 0
+/dev/vda        252G   57G   13G  82% /
+fin 11:26:27Z
+cloches 11:26:27: [{"c10":0,"c30":0}]
+   5 | info | Hook ran successfully | api
+   1 | duration: #.# ms  plan:
+   1 | PoolingReplicationError: %Postgrex.Error{
+  CORRECTION M6 11:28Z : les heures des journaux Supabase sont en UTC sans « Z » ; mon outil les lisait en heure de Berlin (−1 h). Les 10 réponses 409 smart_konto_schreiben sont à 10:28–10:3xZ (et non 09:2x–09:3xZ) ; l'erreur PoolingReplicationError est à 10:59:22Z.
