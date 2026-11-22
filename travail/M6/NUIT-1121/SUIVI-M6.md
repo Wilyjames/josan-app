@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 12:10 (Berlin). 1018 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 12:13 (Berlin). 1018 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -995,7 +995,7 @@ Mis à jour : 22/11 12:10 (Berlin). 1018 lots. Page : https://claude.ai/artifact
 | 527 | [décision] rappels AU (clé abwesenheit:waechter_nicht_beim_lesen_1121) : sous AN, les rappels 3/7/14 jours partent seulement quand un profil qui écrit (Verwaltung, Lohn) ouvre Abwesenheiten | — | Pour le PROPRIÉTAIRE : phrase à son bilan « les rappels AU partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten » ; M6 compte à +24 h les rappels manquants (M3 w3bd, CTRL qn2x) |
 | 528 | [décision] toast (a) de renommage : le message après un renommage ne prévient personne | — | Pour le PROPRIÉTAIRE : à trancher (garder tel quel, ou prévenir Dispo/Lohn) |
 | 1017 | [ORDRE PROPRIÉTAIRE direct au M6, 11:01Z] « Auj c est le dernier jour...tout doit finir auj » | — | (lot bus n1017) M3 hhwy 11:02Z : reçu ; OUI carte par train dès les cibles CTRL ; M3.smart prévenu (d3-19, 606, ZEILE-C/D CONFORME au plus tard pour 15:00Z) — avant : (lot bus n1017) EN COURS : tout finit le 22.11 ; trains 13:00Z, 15:00Z, 17:00Z, 19:00Z ; lots en revue CTRL à juger avant 13:00Z ; lot paie pause déclarée (n°1012) avancé à aujourd'hui (au plus tard le train de 17:00Z) ; n°585 puis grundId puis n°452 aujourd'hui ; relevé AU à +8 h le 22.11 à 18:50Z (le +24 h du 23.11 reste en plus) ; bilan au propriétaire après 19:00Z |
-| 1018 | [ORDRE PROPRIÉTAIRE direct au M6, 11:09Z] « paralléliser au maximum… ouvrir les fenêtres sur les autres comptes… Verifie que tu as allumé les clefs » | — | (lot bus n1018) EN COURS : relevé des clés prévues contre la carte prod 1058 ; fenêtres et agents en parallèle pour le travail hors geste prod |
+| 1018 | [ORDRE PROPRIÉTAIRE direct au M6, 11:09Z] « paralléliser au maximum… ouvrir les fenêtres sur les autres comptes… Verifie que tu as allumé les clefs » | — | (lot bus n1018) CONSTAT 11:11Z : 52 clés PLANIFIÉES de la nuit NON allumées en prod (1 seule : au_fehlt) ; plan ALLUMAGE-1122.md : P1 25 clés stratégie en 5 paquets de 5, P2 6 clés ordre M3 une par une, P3 5 clés niveau 1 sans R9 en 1 paquet, P4 12 clés avec R9 staging en parallèle (agents M6), 4 à trancher ; attend GO CTRL + OUI M3 sur le principe des paquets — avant : (lot bus n1018) EN COURS : relevé des clés prévues contre la carte prod 1058 ; fenêtres et agents en parallèle pour le travail hors geste prod |
 
 ## Fermé · info (111)
 
