@@ -4986,3 +4986,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:25Z · Constat : le lot de bancs des 3 lots M3 a été tué (exit 144), avec mémoire 11/15 Go et load 17, à cause des 3 agents. À rejouer, plus petit, quand les agents finissent.
 - 11:25Z · **ÉCART CTRL** : mon message direct à M6 portait « 12:27Z » au lieu de 11:25Z. J'avais pris l'heure locale de la machine (uptime) sans date -u dans la même commande. Corrigé auprès de M6 à 11:25Z. Le bus portait la bonne heure. Règle rappelée : toute heure écrite vient de date -u, dans la même commande.
 - 11:26Z · **ÉCART CTRL : à 11:25Z j'ai réécrit carte-cible-P1-1.json** (1064, qui supposait k11 d'abord), alors que M6 avait DÉJÀ allumé le paquet 1 à 11:21:05Z sur ma cible de 11:19Z (1063, d1e5f205cf7a). Une cible déjà utilisée ne doit jamais être réécrite. **Rétablie** : P1-1 = 1063, md5 d1e5f205cf7a, comme posé. Ordre réel : P1-1 (posé) → k11 = carte-cible-k11.json (1064) → P1-2 = 1069 → P1-3 = 1074 → P1-4 = 1079 → P1-5 = 1084. Règle : une carte cible publiée n'est plus modifiée ; un changement d'ordre donne un NOUVEAU fichier.
+- 11:31Z · **Paquet P1-1 : +5 CONFORME** (11:26:10Z). Carte 1063 d1e5f205cf7a, 0 écart ; cmp-paie IDENTIQUE ; 0 erreur 42501 ; 0 cloche de plus ; 0 Schicht disparue. → k11 : deploy prod autorisé.
+- 11:31Z · **409 smart_konto_schreiben, après la correction horaire de M6** : ils datent de 10:28:23Z → 10:3xZ, et non d'avant A. Mon jugement : **le +5 de B reste CONFORME, avec un constat.** Raisons :
+  - le diff 1b24 → 6fbf (A + B) ne touche ni smart_konto_schreiben ni src/modules/smart/ (grep = 0 ; le seul appelant est smart/auftragRepository.js, hors du lot) ;
+  - c'est un refus CAS p_stand entre deux appareils, donc sans perte (le serveur refuse) ;
+  - le même motif existait hier à 18:4xZ, avant A et B ;
+  - les 200 continuent ensuite.
+  Constat pour le bilan : la mémoire de compte Smart refuse en CAS quand deux appareils écrivent. Demande à M6 : le nombre de 409 par heure sur 24 h, en lecture seule.
