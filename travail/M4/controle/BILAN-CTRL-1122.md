@@ -71,6 +71,8 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 
 7. **Deux bancs rouges en prod** (lot-c-app-1111) : f2-datev (depuis n°1029, T2a ; bouchon lohnKartePrueflinge manquant) et g3-10 (bouchon kontingentWocheSperre). Ce sont des bancs en retard ; l'écran n'est pas touché. Les correctifs sont des tests seuls (M3 CONFORME pour f2-datev, CTRL CONFORME pour g3-10) et vont en T4.
 7b. **n°1047, une edge menacée :** t40-regel-graph-rein est rouge en prod depuis T2a. lohn/logic.js importe backendFlag.js via lohnGruppeMaId.js, ce qui est interdit. Le prochain déploiement de l'edge ks-schaetz-waechter tirerait un module navigateur. Rien n'est cassé aujourd'hui : les poses ne redéploient pas l'edge. **Pas de déploiement de cette edge avant le correctif** (fenêtre M3, revue M8, T4 ou T5).
+7c. **n°1052 : la garde paie n°451 (lohn:toggleab_garde_1119, allumée à 19:44Z) n'est plus vérifiée par son banc depuis T2a.** Le banc est 6/13 rouge parce que son contexte n'a pas lohnKarteZeile. Le code servi l'importe et l'appelle (App.jsx:544 et 16469). Correctif M3 en cours.
+7d. **Liste des bancs rouges en prod** (n°1051, au moins 9) : f2-datev, g3-10, t40 (n°1047), t41 ④ (n°1049), agenten-konf2-s37 ⑦, n303 ⑰, S018-3, perf-0311/woche-entwurf-frappe, sim5-plan-champs-perdus, toggleab-garde (n°1052). Les grilles par diff (CTRL et M8) ne les ont pas vus. La liste exhaustive vient de mon vitest complet sur 8f8b.
 8. **lohn:gruppe_maid_1122 (homonymes en paie) reste AUS.** Les portes w8 et w9 sont en prod et les suivantes partent en T4. Il reste des lectures par nom (relevé w13). Les réserves d'allumage sont dans les rendus de M3.
 
 ## 5. Écarts CTRL du jour (reconnus, consignés)
