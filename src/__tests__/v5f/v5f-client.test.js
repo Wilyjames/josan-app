@@ -29,7 +29,11 @@
 //  restent ÉTEINTS ; il faut la clé neuve (une par geste) pour les allumer.
 //  Rouge sans la correction (2dd7d74147, avant les deux : ② et ③ ; e65c374f36,
 //  P60 a sans cb13 : ②), vert avec (1129c, c108776b9f : 6/6).
-//  ④ stammdaten:start_suche : son lecteur n'a aucun appelant (clé sans effet).
+//  ④ stammdaten:start_suche : au gel, son lecteur n'avait aucun appelant (clé sans effet).
+//     ACTE (22.11.2026, M3, VT2609 #26) : l'hôte le lit désormais — App.jsx, `go` (le nom reçu du
+//     Zahlen-Cockpit sème la recherche) et `<Stammdaten key startSuche>` ; ④ épingle cet ÉTAT VOULU
+//     (appelants exacts) et l'EXÉCUTION de la porte : AUS sous AVANT, AN sous APRÈS.
+//     Banc de l'hôte : src/modules/koordination/__tests__/f1-stamm-start-suche-host.test.js.
 // ============================================================
 import { describe, it, expect, afterAll } from "vitest";
 import fs from "node:fs";
@@ -40,6 +44,7 @@ import { schalterAn, readFromKarte } from "../../data/backendFlag.js";
 //  lecteur absent rend ② / ③ rouges, sans faire tomber ① et ④.
 import * as HK from "../../modules/einsatzsteuerung/maHeuteKarte.js";
 import * as SP from "../../modules/notifications/startpunktMeldung.js";
+import * as SZ from "../../modules/koordination/stammZiel.js";
 
 const WARUM = "V5F_KARTEN absent (dossier des cartes cibles V4/V5) : banc sauté, aucun vert inventé";
 afterAll(() => clientKarte(null));
@@ -132,9 +137,20 @@ describe.skipIf(!DA)(`V5.f · client, carte ENTIÈRE (${DA ? `V4 ${MD5.V4} → V
     expect(essai({ ...KARTEN.APRES, [P]: "ein" })).toEqual([0, 0]);     // l'autre valeur : rien
   });
 
-  it("④ stammdaten:start_suche : stammdatenStartSucheAn n'a aucun appelant", () => {
+  it("④ stammdaten:start_suche : le lecteur a pour seul appelant l'hôte (App.jsx : go + <Stammdaten>) ; AUS sous AVANT, AN sous APRÈS", () => {
     const l = execSync("git grep -n 'stammdatenStartSucheAn' -- src ':!src/__tests__' ':!**/__tests__/**'", { encoding: "utf8" }).trim().split("\n");
-    expect(l).toHaveLength(1);
-    expect(l[0]).toMatch(/stammZiel\.js:\d+:export function stammdatenStartSucheAn/);
+    expect(l).toHaveLength(4);
+    expect(l.filter((z) => /stammZiel\.js:\d+:export function stammdatenStartSucheAn\(\)/.test(z))).toHaveLength(1);
+    const app = l.filter((z) => z.startsWith("src/legacy/App.jsx:"));
+    expect(app).toHaveLength(3);
+    expect(app.filter((z) => z.includes('import { stammdatenStartSucheAn, stammStartSuche } from "../modules/koordination/stammZiel.js";'))).toHaveLength(1);
+    expect(app.filter((z) => z.includes('if(v==="stamm"&&stammdatenStartSucheAn()&&stammStartSetzen(ziel))'))).toHaveLength(1);
+    expect(app.filter((z) => z.includes('<Stammdaten key={stammdatenStartSucheAn()?"stamm|"+stammStart.n:undefined}') && z.includes("startSuche={stammdatenStartSucheAn()?stammStart.suche:undefined}"))).toHaveLength(1);
+    // exécution de la porte : la clé n'est pas dans V4, elle vaut « an » dans V5
+    expect(SZ.STAMM_START_SUCHE_SCHALTER).toBe("stammdaten:start_suche");
+    clientKarte(KARTEN.AVANT); expect(SZ.stammdatenStartSucheAn()).toBe(false);
+    clientKarte(KARTEN.APRES); expect(SZ.stammdatenStartSucheAn()).toBe(KARTEN.APRES[SZ.STAMM_START_SUCHE_SCHALTER] === "an");
+    clientKarte({ ...KARTEN.AVANT, [SZ.STAMM_START_SUCHE_SCHALTER]: "an" }); expect(SZ.stammdatenStartSucheAn()).toBe(true);
+    clientKarte({ ...KARTEN.AVANT, [SZ.STAMM_START_SUCHE_SCHALTER]: "ein" }); expect(SZ.stammdatenStartSucheAn()).toBe(false);
   });
 });
