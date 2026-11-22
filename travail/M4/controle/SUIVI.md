@@ -4917,3 +4917,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Décision CTRL demandée** : 607, l'outil gate-sweep (refusAmZustand absent) : ce n'est pas l'app. Ma décision : constat d'outillage, lot banc seul en J3, sans effet prod.
   - Clés à juger (M3 e2dm) : dokumente:korrektur_feld_recht, kraftstoff:rueckzahlung_ausnahme, unterkunft:zahlung_monat_fallback (hors paie, à CTRL) ; lohn:teamleiter_lesen (paie, à M3). En J1 avec les 4 clés déjà en attente.
   - Lus et acquittés un par un : si2u, oymq, lvcr, e2dm, pex9, flcw, no6k, 158h.
+- 09:58Z · **k11 m8/nuit-k11-ziel-teil-1122 @65e0aea494 : À REPRENDRE, 1 rouge de forme.**
+  - e1 : 1 commit M8 sur 1b24, 0 trailer ; App.jsx non touché.
+  - Code relu : la clé notifications:schicht_ziel_teil_1122 est lue en === true, illisible → AUS ; aucune Bestätigung touchée.
+  - Bancs : 724 fichiers, 5978 verts.
+  - **ROUGE lauf4/liens ⑦** : registre en retard sur le code. Les lignes notifications/logic.js 405, 743, 804 et 811 ne lisent plus app_config après le décalage de lignes ; il faut relancer node scripts/v10/lauf4/liens.mjs. Ce banc est VERT 11/11 sur la prod 1b24 : le rouge vient du lot.
+  - Les 2 rouges de lauf4/modelle-im-journal viennent de l'environnement (shallow), comme sur la prod.
