@@ -1,4 +1,4 @@
-# Stratégie M6 — à partir du dimanche 22.11 (heures de Berlin) — VALIDÉE par le propriétaire ; CONFORME CTRL (07:48Z) ; paie SIGNÉE M3 (07:49Z)
+# Stratégie M6 — à partir du dimanche 22.11 (heures de Berlin) — VALIDÉE par CTRL (07:49Z), M3 (paie, 07:49Z) et F3/M8 (07:52Z), sur ordre du propriétaire (n°977 : « C'est vous qui devez valider »)
 ## 1. Les hotfix passent avant tout
 - Un hotfix, qu'il vienne de vous ou de N'IMPORTE QUEL coordinateur (M3, M8, CTRL, F3…), prend le PROCHAIN créneau de prod, devant tout le reste. Un seul hotfix à la fois. Il est inscrit dans le plan dès qu'il arrive.
 - Délai visé : moins d'1 heure entre votre message et la prod. M8 écrit le lot, puis staging, contrôle CTRL, OUI M3 si c'est de la paie (avec une comparaison de paie avant et après), prod, contrôle à +5 min.
@@ -30,6 +30,8 @@ Total exact : 432 = 47 couverts + 119 absorbés + 265 à réécrire si défaut +
 - 119 absorbés (au moins 90 % du code est déjà en prod) : 66 paie : décision FINALE (M3, preuve 748k ; lignes absentes lues : 64 couverts, 2 où il ne manque que P54b, abandonné par vous le 17.11 à 23:15Z) ; les autres, hors paie : lecture CTRL avant 10:30. Une ligne qui change le comportement = le lot passe « à réécrire ».
 - 265 à réécrire si leur défaut existe encore (132 paie, 133 hors paie ; dont 88 au code périmé d'avant le 01.11) : décision CONDITIONNELLE, en attente de la mesure de M8 (E2). La paie à J1 (en commençant par les lots des 17 au 19.11), le reste à J2 et J3. Vert = déjà couvert ; rouge = lot neuf réécrit sur la prod.
 - 1 jamais posé tel quel (w477), mais son besoin est repris (voir 5).
+- Chiffres qui vont bouger : M8 trouve 67 des 432 lots déjà EN PROD (tête ancêtre de 3208 ou commits repris à l'identique, merge-base + cherry, 07:43Z). Dès sa liste, ils passent EN PROD (M3 contrôle 5 lots paie au hasard) et la somme de 432 est refaite.
+
 ## 5. Rien ne se perd
 - Retiré ou suspendu = réintégré, avec une date. Il y en a 9, plus v8j : n°20 (cloche des messages supprimés) J2 ; n°100 et n°286 couverts par des lots en prod ; n°256 : le BESOIN (les 4 phrases) est repris par un lot neuf au vouvoiement J2 ; le commit tutoyé 787766da52 reste exclu ; n°575 P54b : abandonné par vous (17.11 23:15Z), remplacé par les réglages congés Vollzeit 24 / Teilzeit 12, P54 d1/d2, en prod ; n°581 (lenteur) J3 ; n°600 w477 J2 ; v8j : pose dès votre OK.
 - Les lots abandonnés hier (n°390 : 61, 64, 68, 78/79, 85, 82, 86) sont repris (rien ne se perd) : mesure de M8 à J2, APRÈS les 85 « à réécrire » paie ; la décision d3ib de M3 reste valable tant que la mesure n'est pas rouge ; lot neuf si le défaut existe encore.
@@ -37,10 +39,13 @@ Total exact : 432 = 47 couverts + 119 absorbés + 265 à réécrire si défaut +
 - Le CODE de ces lots reste exclu, avec sa raison écrite, mais leur besoin est repris : n°202 lese-reprise (a2f1d1f1de), n°256 (787766da52), P54b (abandonné par vous le 17.11 23:15Z, remplacé par les réglages congés Vollzeit 24 / Teilzeit 12, P54 d1/d2, en prod), w477 (périmée).
 - VOS refus écrits restent exclus : hf3b et kontingent-el (20.11), la ligne Verlauf (15.11). Ils restent visibles ; un mot de vous suffit pour les réintégrer.
 - Constats ouverts, datés : n°81, la fuite est aussi à mesurer sur la Durchführung (J1) ; les 12 cases du plan sans maId (avant sakra ×3) ; n°443, banc instable à cause de l'horloge réelle (J2, M8).
+- Constats E2 : lot 01 m4/hotfix-1115-archiv-weg-sql = EXCEPTION M3 (« fonction retirée exprès en prod, rien à reprendre » : plan_woche_archivieren supprimée le 20261115100000 sur ordre du propriétaire, d'où 42883) ; les 17 lots m6/lohn-*-1117 sont ABSORBÉS (rouges d'import seulement, versions prod 21/21).
+
 ## 6. Clôture de novembre
 - Les 2 recomptes de n°167, en lecture seule (requêtes vérifiées par CTRL), et la 2e comparaison de paie de n°184, avant 10:00.
 - 0 + 0 + identique = OUI de M3 pour clôturer novembre.
 ## 7. Le contrôle
+- À chaque pose, M8 lance controle-prod-m8.sh <commit> <carte JSON> à +5 (branches de 48 h, clés de la nuit, audit 432 sans fenêtre de temps). M8 balaie aussi FILE.md à chaque POINT, toutes les lignes, sous-numéros compris (n°22b…). Un écart = blocage M8, au même titre que CTRL et M3.
 - La machine est nettoyée régulièrement (anciens dist, worktrees et fichiers temporaires inutiles), sans toucher wt-hf3, wt-n3, wt-skript ni wt-pose.
 - FILE.md et cette page sont mis à jour AVANT chaque geste.
 - À chaque pose, CTRL fait 3 contrôles : (a) toutes les branches poussées comparées à la prod, 0 sans décision ; (b) toutes les clés lues par le code servi comparées à la carte, 0 sans décision ; (c) le statut : 0 ligne périmée et une page égale à FILE.

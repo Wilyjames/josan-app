@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 22/11 08:52 (Berlin). 977 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 22/11 08:58 (Berlin). 979 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -16,9 +16,9 @@ Mis à jour : 22/11 08:52 (Berlin). 977 lots. Page : https://claude.ai/artifact/
 | À poser seul | 10 |
 | Train des bancs | 1 |
 | Condition avant geste | 20 |
-| Constat à mesurer | 9 |
+| Constat à mesurer | 10 |
 | Votre décision | 2 |
-| Fermé · info | 95 |
+| Fermé · info | 96 |
 
 ## En prod (323)
 
@@ -586,9 +586,9 @@ Mis à jour : 22/11 08:52 (Berlin). 977 lots. Page : https://claude.ai/artifact/
 
 | n° | sujet | branche | état |
 |---|---|---|---|
-| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) EN PROD v8j 1b24a72e31 (07:52:19Z, version 0751b8d4, index-_979IhsV.js = staging cmp 140/140) ; cmp prod CTRL et +5 (07:57Z) en cours ; retour arrière 3208db2310 |
-| 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) EN PROD v8j 1b24a72e31 (07:52:19Z, version 0751b8d4, index-_979IhsV.js = staging cmp 140/140) ; cmp prod CTRL et +5 (07:57Z) en cours ; retour arrière 3208db2310 |
-| 457 | [lot] complément sakra_maid : maHeute/logic.js:87 binSakra = gleicherName et App.jsx:19917 istSakra(data,name) jugent au nom — sous AN, l'homonyme B voit encore « du bist Sakra », Präsenz, Profil · Sakra (preuve (d) M8 9ig6) ; à passer par sakraBinIch + maId sous ma:sakra_maid_1121 (AUS identique) | à coder par M8 | (lot bus n457) EN PROD v8j 1b24a72e31 (07:52:19Z, version 0751b8d4, index-_979IhsV.js = staging cmp 140/140) ; cmp prod CTRL et +5 (07:57Z) en cours ; retour arrière 3208db2310 |
+| 450 | [constat] OUBLI n°449-3 : oublis-41-42-2 — sans clé : contraste du bouton or ma-gold, P75 MaPlan.upLn par lnPapier, ancre K7 krank-df ; sous clé : P101, G4, P36 | m6/hf-oublis-41-42-2-1119 | (lot bus n450) EN PROD v8j 1b24a72e31 (07:52:19Z, version 0751b8d4) : cmp prod CTRL 140/140 ×2 ; +5 VERT 07:57Z (0 erreur, 0 42501, carte 1050 md5 99af60080750 inchangée, 0 josan:*) ; (b) M3 VERT ; en attente (c) M3 et controle-prod M8 ; retour arrière 3208db2310 |
+| 454 | [constat] OUBLI n°449-6 : bancs de garde absents de la prod — t44-p90-umbenennen, t45-projektierung-rechte | m6/t44-p90-umbenennen-1119, m6/t45-projektierung-rechte-1119 | (lot bus n454) EN PROD v8j 1b24a72e31 (07:52:19Z, version 0751b8d4) : cmp prod CTRL 140/140 ×2 ; +5 VERT 07:57Z (0 erreur, 0 42501, carte 1050 md5 99af60080750 inchangée, 0 josan:*) ; (b) M3 VERT ; en attente (c) M3 et controle-prod M8 ; retour arrière 3208db2310 |
+| 457 | [lot] complément sakra_maid : maHeute/logic.js:87 binSakra = gleicherName et App.jsx:19917 istSakra(data,name) jugent au nom — sous AN, l'homonyme B voit encore « du bist Sakra », Präsenz, Profil · Sakra (preuve (d) M8 9ig6) ; à passer par sakraBinIch + maId sous ma:sakra_maid_1121 (AUS identique) | à coder par M8 | (lot bus n457) EN PROD v8j 1b24a72e31 (07:52:19Z, version 0751b8d4) : cmp prod CTRL 140/140 ×2 ; +5 VERT 07:57Z (0 erreur, 0 42501, carte 1050 md5 99af60080750 inchangée, 0 josan:*) ; (b) M3 VERT ; en attente (c) M3 et controle-prod M8 ; retour arrière 3208db2310 |
 | 458 | [info] branche du n°450 | m6/pile-v8j-1122 @e965b1bc21 | voir n°450 ; dans l'audit 432 (M3 yml2) parce que pas encore en prod : DÉCISION = POSÉ avec v8j (pile), pas un oubli |
 | 460 | [info] branche du n°457 | m8/nuit-sakra-heute-1122 @62006825d6 | voir n°457 ; dans l'audit 432 (M3 yml2) parce que pas encore en prod : DÉCISION = POSÉ avec v8j, pas un oubli |
 | 921 | [hors prod sans décision · PAIE/TEMPS, livré le 19.11] m6/hf-oublis-41-42-2-1119 : 35 lignes absentes de la prod sur 35 | m6/hf-oublis-41-42-2-1119 @02e3d0ecbd | DÉCISION M6 22.11 : POSÉ AVEC v8j — c'est la base de n°450 (oublis-41-42), recalée par M8 en m8/nuit-oublis-41-42-v8j-1122 @5cc6df3d56, dans la pile v8j 1b24a72e31 ; pas un oubli |
@@ -951,7 +951,7 @@ Mis à jour : 22/11 08:52 (Berlin). 977 lots. Page : https://claude.ai/artifact/
 | 498 | [clé n°459] kraftstoff:chat_zuruecknehmen_knopf_1121 — Accord du propriétaire (G4), mais la fiche laisse ouvert « Kein Server-Auslöser … vor dem Einschalten in Produktion zu entscheiden » et le R | (prod read_from) | ÉTEINTE en prod — À TRANCHER (M6/CTRL) : Accord du propriétaire (G4), mais la fiche laisse ouvert « Kein Server-Auslöser … vor dem Einschalten in Produktion zu entscheiden » et le R9 avec effet exigé par CTRL n'est pas fait ; porte kraftstof |
 | 515 | [clé n°459] storage:mem_version_geparkt_1121 — Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascule | (prod read_from) | ÉTEINTE en prod — À TRANCHER (M6/CTRL) : Noyau storage.js (base CAS de state:conf2, Bestätigung) : la fiche exige un contrôle CTRL renforcé, aucune trace écrite ; proche des bascules de stockage jamais posées sur « tout allumer » |
 
-## Constat à mesurer (9)
+## Constat à mesurer (10)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -964,6 +964,7 @@ Mis à jour : 22/11 08:52 (Berlin). 977 lots. Page : https://claude.ai/artifact/
 | 974 | [constat CTRL] n°81 : la fuite Sakra doit aussi être mesurée sur state:durchfuehrung (même projecteur wkarte_team) | m8/nuit-sakra-conf2-filtre-1122 | À MESURER J1 par M8 (avec le lot n°81) ; si exposition : dans le même correctif |
 | 975 | [constat CTRL] 12 cases du plan sans maId | — | À VÉRIFIER J1 AVANT sakra ×3 (recomptage des orphelines, lecture seule) : une case orpheline dans les semaines courantes ou futures = STOP + propriétaire |
 | 976 | [constat CTRL] n°443 : banc komm-lesen-seite-pglite ③ instable (horloge réelle faelligkeit.rest_minuten non neutralisée) | à ouvrir par M8 | À CORRIGER J2 par M8 (horloge figée dans le banc) ; le code est en prod (v8i) |
+| 979 | [constat M8 pv4j 07:58Z] 67 des 432 lots de l'audit déjà EN PROD (merge-base + cherry 07:43Z) ; 17 m6/lohn-*-1117 ABSORBÉS (21/21) | liste M8 à venir | À RECLASSER EN PROD dès la liste M8 (M3 : 5 lots paie au hasard), puis nouvelle somme de 432 |
 
 ## Votre décision (2)
 
@@ -972,7 +973,7 @@ Mis à jour : 22/11 08:52 (Berlin). 977 lots. Page : https://claude.ai/artifact/
 | 527 | [décision] rappels AU (clé abwesenheit:waechter_nicht_beim_lesen_1121) : sous AN, les rappels 3/7/14 jours partent seulement quand un profil qui écrit (Verwaltung, Lohn) ouvre Abwesenheiten | — | Pour le PROPRIÉTAIRE : phrase à son bilan « les rappels AU partent quand la Verwaltung ou le Lohn ouvre Abwesenheiten » ; M6 compte à +24 h les rappels manquants (M3 w3bd, CTRL qn2x) |
 | 528 | [décision] toast (a) de renommage : le message après un renommage ne prévient personne | — | Pour le PROPRIÉTAIRE : à trancher (garder tel quel, ou prévenir Dispo/Lohn) |
 
-## Fermé · info (95)
+## Fermé · info (96)
 
 | n° | sujet | branche | état |
 |---|---|---|---|
@@ -1071,3 +1072,4 @@ Mis à jour : 22/11 08:52 (Berlin). 977 lots. Page : https://claude.ai/artifact/
 | 971 | [info] audit E2 des 432 lots hors prod sans décision (M3 yml2, M8 jwdi) | — | (lot bus audit-e2) EN COURS : M8, 3 agents sur les 66 lots paie/temps les plus récents ; AUDIT-432-yml2.tsv dans controle-prod (OUVERT tant que non décidé) ; une ligne par lot dans la section « Lots hors prod sans décision » ; DÉCISIONS des 432 données par M6 07:35Z ; PAIE SIGNÉE par M3 (er4j 07:35Z) : J1 commence par les lots paie des 17-19.11, chaque rouge paie = ligne de constat à M3 ; hors paie : CTRL à signer (sans objection à 07:50Z, tient) |
 | 973 | [ORDRE DU PROPRIÉTAIRE 07:37Z, à M6] « Quel est le plan de travail précis? Tu vas suivre ce plan de travail. M3 a deja tt trancher pk n a tu pas changer de chiffres? artefact bien programmé, bien formaté… sur le téléphone. Ce qui est retiré doit être réintégré. Rien ne doit se perdre. Ce qui est suspendu doit être réintégré. Tant que tu ne m'as pas sorti une bonne stratégie, tu restes bloqué. Et dans ton plan, quelle est la place que tu accordes au hotfix? » | — | VALIDÉE PAR LE PROPRIÉTAIRE (07:4xZ) ; CONFORME CTRL (shri 07:48Z) ; paie SIGNÉE M3 (hs98 07:49Z, 5+2 corrections appliquées) → M6 DÉBLOQUÉ, plan suivi pas à pas |
 | 977 | [ORDRE PROPRIÉTAIRE, relayé par CTRL 07:50Z] « C'est vous qui devez valider. Toi, M3 et F3. C'est à vous que revient la décision. Je ne suis plus là. Faites comme si je ne suis pas là. » | — | APPLIQUÉ : les validations reviennent à CTRL, M3 et F3/M8 ; 2 sur 3 sans objection paie de M3 = débloqué. CTRL VALIDÉE, M3 paie SIGNÉE (hs98) → DÉBLOQUÉ. Ordre : v8j, sakra ×3, au_fehlt, n°81, n°452 |
+| 978 | [EXCEPTION M3 tqa1 07:58Z] E2 lot 01 m4/hotfix-1115-archiv-weg-sql : seul rouge de comportement (plan_woche_archivieren gardée par la branche, retirée en prod 20261115100000 sur ordre du propriétaire → 42883) | m4/hotfix-1115-archiv-weg-sql | EXCEPTION M3 : « fonction retirée exprès en prod, rien à reprendre » — CLOS, aucun geste |

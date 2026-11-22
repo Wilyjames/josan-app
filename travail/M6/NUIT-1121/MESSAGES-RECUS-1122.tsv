@@ -67,3 +67,8 @@ heure Berlin	de	sujet	ce que M6 a fait	lignes
 08:50	CTRL	ordre du propriétaire relayé : CTRL, M3, F3 valident à sa place	n°977 ; débloqué (CTRL + M3) ; v8j maintenant	977
 08:52	CTRL	g40y : ordre propriétaire (CTRL, M3, F3 valident)	n°977	977
 08:52	M3	d5xg : STRATÉGIE VALIDÉE paie, sans objection → 2 sur 3, débloqué	v8j posée 07:52Z	450,454,457
+08:58	M3	h8xj : v8j (b) VERT	consigné	450,454,457
+08:58	M8	pv4j : STRATÉGIE VALIDÉE 3/3 + 4 corrections	appliquées (en-tête, §7 M8, 67 en prod, constats E2)	977,979
+08:58	M3	tqa1 : accord n0l1 + EXCEPTION E2 lot 01	n°978	978
+08:58	M3	lunt : tick, attendus avant sakra	suivi	—
+08:58	CTRL	r94y : CMP PROD v8j 140/140 ×2	consigné ; +5 VERT envoyé	450,454,457
