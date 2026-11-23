@@ -1,0 +1,355 @@
+{
+ "blockiert": 0,
+ "modi": {
+  "AUS-2560": {
+   "r": {
+    "k502": {
+     "an": false,
+     "calls": []
+    },
+    "k504": {
+     "an": false,
+     "typen": [
+      "dokument_angefordert",
+      "lohn_verfuegbar"
+     ],
+     "neuAelter": false,
+     "neuJuengste": true
+    },
+    "k520": {
+     "an": false,
+     "calls": []
+    },
+    "k521": {
+     "an": false,
+     "calls": 0,
+     "text": "Die Disposition hat eine Uhrzeit deines Check-ins berichtigt. Fragen? Melde dich bei deiner Einsatzleitung.",
+     "uhrzeitImText": false,
+     "betragImText": false
+    },
+    "k481": {
+     "an": false
+    },
+    "k508": {
+     "an": false,
+     "zeilen": [
+      {
+       "id": "m-t1",
+       "ecran": 18.5,
+       "paie": 14.5,
+       "fiche": "m-t1"
+      },
+      {
+       "id": "m-t2",
+       "ecran": 18.5,
+       "paie": 4,
+       "fiche": "m-t1"
+      },
+      {
+       "id": "m-t3",
+       "ecran": 10.25,
+       "paie": 10.25,
+       "fiche": "m-t3"
+      }
+     ]
+    },
+    "k522": {
+     "an": false,
+     "fremd": null,
+     "fremdGeplant": null,
+     "adressen": [],
+     "adressenAndererTyp": [],
+     "adressenFremd": []
+    },
+    "k523": {
+     "an": false,
+     "fuerAlten": true,
+     "fuerNeuen": true,
+     "nurName": true,
+     "nackt": true,
+     "ohneNameEintrag": true
+    }
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AUS-390": {
+   "r": {
+    "k502": {
+     "an": false,
+     "calls": []
+    },
+    "k504": {
+     "an": false,
+     "typen": [
+      "dokument_angefordert",
+      "lohn_verfuegbar"
+     ],
+     "neuAelter": false,
+     "neuJuengste": true
+    },
+    "k520": {
+     "an": false,
+     "calls": []
+    },
+    "k521": {
+     "an": false,
+     "calls": 0,
+     "text": "Die Disposition hat eine Uhrzeit deines Check-ins berichtigt. Fragen? Melde dich bei deiner Einsatzleitung.",
+     "uhrzeitImText": false,
+     "betragImText": false
+    },
+    "k481": {
+     "an": false
+    },
+    "k508": {
+     "an": false,
+     "zeilen": [
+      {
+       "id": "m-t1",
+       "ecran": 18.5,
+       "paie": 14.5,
+       "fiche": "m-t1"
+      },
+      {
+       "id": "m-t2",
+       "ecran": 18.5,
+       "paie": 4,
+       "fiche": "m-t1"
+      },
+      {
+       "id": "m-t3",
+       "ecran": 10.25,
+       "paie": 10.25,
+       "fiche": "m-t3"
+      }
+     ]
+    },
+    "k522": {
+     "an": false,
+     "fremd": null,
+     "fremdGeplant": null,
+     "adressen": [],
+     "adressenAndererTyp": [],
+     "adressenFremd": []
+    },
+    "k523": {
+     "an": false,
+     "fuerAlten": true,
+     "fuerNeuen": true,
+     "nurName": true,
+     "nackt": true,
+     "ohneNameEintrag": true
+    }
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AN-2560": {
+   "r": {
+    "k502": {
+     "an": true,
+     "calls": [
+      [
+       "zurueckziehenAlle",
+       [
+        "lohn:ma-test-1:2026-10:f-test"
+       ]
+      ]
+     ]
+    },
+    "k504": {
+     "an": true,
+     "typen": [
+      "dokument_angefordert",
+      "lohn_verfuegbar",
+      "lohn_abrechnung"
+     ],
+     "neuAelter": true,
+     "neuJuengste": true
+    },
+    "k520": {
+     "an": true,
+     "calls": [
+      [
+       "zurueckziehenAlle",
+       [
+        "einsatzfreigabe-ma:antrag-test-7"
+       ]
+      ],
+      [
+       "zurueckziehenAlle",
+       [
+        "einsatzfreigabe-zurueck-antrag-test-7",
+        "einsatzfreigabe-zurueck-vw-antrag-test-7"
+       ]
+      ]
+     ]
+    },
+    "k521": {
+     "an": true,
+     "calls": 1,
+     "typ": "checkin_korrigiert",
+     "text": "Die Disposition hat eine Uhrzeit deines Check-ins berichtigt. Fragen? Melde dich bei deiner Einsatzleitung.",
+     "uhrzeitImText": false,
+     "betragImText": false
+    },
+    "k481": {
+     "an": true
+    },
+    "k508": {
+     "an": true,
+     "zeilen": [
+      {
+       "id": "m-t1",
+       "ecran": 14.5,
+       "paie": 14.5,
+       "fiche": "m-t1"
+      },
+      {
+       "id": "m-t2",
+       "ecran": 4,
+       "paie": 4,
+       "fiche": "m-t2"
+      },
+      {
+       "id": "m-t3",
+       "ecran": 10.25,
+       "paie": 10.25,
+       "fiche": "m-t3"
+      }
+     ]
+    },
+    "k522": {
+     "an": true,
+     "fremd": {
+      "wer": "Sakra Fiktiv",
+      "kanal": "sakra"
+     },
+     "fremdGeplant": null,
+     "adressen": [
+      "ma:sakra-t1",
+      "dispo:einsatzleiter"
+     ],
+     "adressenAndererTyp": [],
+     "adressenFremd": []
+    },
+    "k523": {
+     "an": true,
+     "fuerAlten": true,
+     "fuerNeuen": false,
+     "nurName": false,
+     "nackt": true,
+     "ohneNameEintrag": true
+    }
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AN-390": {
+   "r": {
+    "k502": {
+     "an": true,
+     "calls": [
+      [
+       "zurueckziehenAlle",
+       [
+        "lohn:ma-test-1:2026-10:f-test"
+       ]
+      ]
+     ]
+    },
+    "k504": {
+     "an": true,
+     "typen": [
+      "dokument_angefordert",
+      "lohn_verfuegbar",
+      "lohn_abrechnung"
+     ],
+     "neuAelter": true,
+     "neuJuengste": true
+    },
+    "k520": {
+     "an": true,
+     "calls": [
+      [
+       "zurueckziehenAlle",
+       [
+        "einsatzfreigabe-ma:antrag-test-7"
+       ]
+      ],
+      [
+       "zurueckziehenAlle",
+       [
+        "einsatzfreigabe-zurueck-antrag-test-7",
+        "einsatzfreigabe-zurueck-vw-antrag-test-7"
+       ]
+      ]
+     ]
+    },
+    "k521": {
+     "an": true,
+     "calls": 1,
+     "typ": "checkin_korrigiert",
+     "text": "Die Disposition hat eine Uhrzeit deines Check-ins berichtigt. Fragen? Melde dich bei deiner Einsatzleitung.",
+     "uhrzeitImText": false,
+     "betragImText": false
+    },
+    "k481": {
+     "an": true
+    },
+    "k508": {
+     "an": true,
+     "zeilen": [
+      {
+       "id": "m-t1",
+       "ecran": 14.5,
+       "paie": 14.5,
+       "fiche": "m-t1"
+      },
+      {
+       "id": "m-t2",
+       "ecran": 4,
+       "paie": 4,
+       "fiche": "m-t2"
+      },
+      {
+       "id": "m-t3",
+       "ecran": 10.25,
+       "paie": 10.25,
+       "fiche": "m-t3"
+      }
+     ]
+    },
+    "k522": {
+     "an": true,
+     "fremd": {
+      "wer": "Sakra Fiktiv",
+      "kanal": "sakra"
+     },
+     "fremdGeplant": null,
+     "adressen": [
+      "ma:sakra-t1",
+      "dispo:einsatzleiter"
+     ],
+     "adressenAndererTyp": [],
+     "adressenFremd": []
+    },
+    "k523": {
+     "an": true,
+     "fuerAlten": true,
+     "fuerNeuen": false,
+     "nurName": false,
+     "nackt": true,
+     "ohneNameEintrag": true
+    }
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  }
+ }
+}
