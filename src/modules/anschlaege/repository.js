@@ -15,10 +15,10 @@ import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
-import { dateienRepository } from "../dateien/repository.js";
-import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt, anschlagText, kurzTitel } from "./logic.js"; import { signaturWert, lesungZeit } from "./versionSigniert.js";   // n°94 : la signature porte la version vue (clé AUS)
+import { dateienRepository } from "../dateien/repository.js"; import { schalterAn as schalterAnKarte } from "../../lib/schalterKarte.js";   // n°606 d3-09
+import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt, anschlagText, kurzTitel, istGueltig } from "./logic.js"; import { signaturWert, lesungZeit } from "./versionSigniert.js";   // n°94 : la signature porte la version vue (clé AUS)
 import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
-
+function erstelltSpurAn() { try { return schalterAnKarte("anschlaege:erstellt_spur_1123") === true; } catch { return false; } }   // clé anschlaege:erstellt_spur_1123 ; AUS = la ligne d'avant, octet pour octet
 export const ANSCHLAEGE_KEY = "state:anschlaege";
 export const LESUNGEN_KEY = "state:anschlag_lesungen";
 export const ANSCHLAEGE_QK = ["anschlaege", "state"];
@@ -154,7 +154,7 @@ const _anschlaegeRepositoryRoh = {
     await logEreignis({
       domaene: "anschlaege", aktion: "anschlag_erstellt", akteur: von || null,
       rolle: vonRolle || null, ref: a.id,
-      details: { titel: a.titel, zielgruppe: a.zielgruppe, gueltigBis: a.gueltigBis || null },
+      details: { titel: a.titel, zielgruppe: a.zielgruppe, gueltigBis: a.gueltigBis || null }, ...(erstelltSpurAn() ? { nachher: a.titel, details: { titel: a.titel, zielgruppe: a.zielgruppe, gueltigBis: a.gueltigBis || null, lesebestaetigungFaellig: istGueltig(a) } } : {}),   // n°606 d3-09 : AN = ce qui est publié, et si une Lesebestätigung est demandée
     });
     // R16 A10 (02.09.2026, agents) — « LA RÉTENTION ÉVINÇAIT UNE ANNONCE ET
     // ABANDONNAIT SES QUITTANCES ». `.slice(-MAX)` coupait la tête de la liste
