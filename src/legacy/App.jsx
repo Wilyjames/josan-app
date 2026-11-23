@@ -634,7 +634,7 @@ const {useState,useMemo,useRef,useEffect,useCallback}=React;
 //  blanc, sans un mot. Il vit maintenant dans FaulerBildschirm.jsx, qui
 //  recharge une fois puis explique. Rien d'autre ne change.
 const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/KraftstoffBereich.jsx"));const KraftstoffEinstieg=faul(()=>import("../modules/maB3/KraftstoffEinstieg.jsx"));
-const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx")); import { enteteModellAn, enteteAlleAn, useModulBandMelden } from "../modules/gemeinsam/enteteModell.js"; import { KF_BEREICHE_AUSWERTUNG } from "../modules/kraftstoff/kfBereiche.js"; import { ksAuswertungSetzen } from "../modules/kraftstoff/ksAuswertung.js";   // n°1058-b
+const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx")); import { enteteModellAn, enteteAlleAn, useModulBandMelden } from "../modules/gemeinsam/enteteModell.js"; import { KF_BEREICHE_AUSWERTUNG } from "../modules/kraftstoff/kfBereiche.js"; import { useKsAuswertungPosen } from "../modules/kraftstoff/ksAuswertung.js";   // n°1058-b
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
 const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx")); const MaTeamKanaele=faul(()=>import("../modules/chat/maKanaele/MaTeamKanaele.jsx")); const MaGruppenNachweise=faul(()=>import("../modules/chat/components/TeamGruppen.jsx").then(m=>({default:m.GruppenNachweise}))); import { BrettAlsKanal } from "../modules/anschlaege/brettKanal.js";   // ma-v22-k5 J1 (jeton fyqo) : Team MA — Gruppen, Sakra-Kanal, Brett als Kanal, Nachweise
 // Wortlaut 526 ③ : les LN zugeordnet au pied de chaque Kasten du Wochenplan.
@@ -14987,7 +14987,7 @@ function KraftstoffFuelView(props){
   // genehmigt du repository (même query que le Leitstand, invalidée à chaque
   // Freigabe → la Wochen-Tabelle s'actualise sans recharger).
   const lt=useLeitstand({enabled:siehtLeitstand});
-  const[seg,setSeg]=useState(siehtLeitstand?"leitstand":"v1");const ksModell=enteteModellAn()&&enteteAlleAn();const[ksStart,setKsStart]=useState(undefined);ksAuswertungSetzen(ksModell&&siehtLeitstand?{start:ksStart,oeffnen:()=>{setKsStart(undefined);setSeg("v1");}}:null);useModulBandMelden("fuel",ksModell&&siehtLeitstand&&seg==="v1"?{bereiche:KF_BEREICHE_AUSWERTUNG,aktiv:"auswertung",onWahl:(x)=>{if(x==="v1")return;setKsStart(x);setSeg("leitstand");}}:null);// n°1058-b · ui:entete_alle_1123 (avec n°1055 AN) : la barre ks-ansicht quitte l'écran ; sous Auswertung, l'écran annonce lui-même les pastilles (le Leitstand est démonté)
+  const[seg,setSeg]=useState(siehtLeitstand?"leitstand":"v1");const ksModell=enteteModellAn()&&enteteAlleAn();const[ksStart,setKsStart]=useState(undefined);useKsAuswertungPosen(ksModell&&siehtLeitstand,ksStart,setKsStart,setSeg);useModulBandMelden("fuel",ksModell&&siehtLeitstand&&seg==="v1"?{bereiche:KF_BEREICHE_AUSWERTUNG,aktiv:"auswertung",onWahl:(x)=>{if(x==="v1")return;setKsStart(x);setSeg("leitstand");}}:null);// n°1058-b · ui:entete_alle_1123 (avec n°1055 AN) : la barre ks-ansicht quitte l'écran ; sous Auswertung, l'écran annonce lui-même les pastilles (le Leitstand est démonté)
   // Wortlaut 18.07 §111 : le Kraftstoff-Manager zuordnet les Tankbelege à une
   // Baustelle DANS SON Leitstand (manuel/auto/pauschal). Cibles = Baustellenkästen
   // de toutes les semaines ; la Zuordnung persiste dans le sidecar PARTAGÉ

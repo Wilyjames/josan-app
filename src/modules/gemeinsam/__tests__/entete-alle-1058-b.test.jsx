@@ -96,7 +96,46 @@ describe("n°1058-b · ② Kraftstoff (Leitstand)", () => {
     expect(app).toContain("const ksModell=enteteModellAn()&&enteteAlleAn();");
     expect(app).toContain('{ksModell?null:<div className="seg2 wide no-print ks-ansicht">');
     expect(app).toMatch(/useModulBandMelden\("fuel",ksModell&&siehtLeitstand&&seg==="v1"\?\{bereiche:KF_BEREICHE_AUSWERTUNG,aktiv:"auswertung"/);
-    expect(app).toContain('ksAuswertungSetzen(ksModell&&siehtLeitstand?{start:ksStart,oeffnen:()=>{setKsStart(undefined);setSeg("v1");}}:null);');
+    expect(app).toContain("useKsAuswertungPosen(ksModell&&siehtLeitstand,ksStart,setKsStart,setSeg);");
+    expect(app).not.toContain("ksAuswertungSetzen(");   // qz66 : plus aucune écriture de l'état pendant le rendu
+  });
+});
+
+describe("n°1058-b · ② bis — qz66 : l'état Auswertung se pose dans un effet et revient à null au démontage", () => {
+  // React simulé : useLayoutEffect joue son effet et garde son nettoyage (= le démontage de KraftstoffFuelView).
+  async function posen(aktiv, start) {
+    vi.resetModules(); const effekte = [];
+    vi.doMock("react", async (orig) => { const R = await orig(); return { ...R, useLayoutEffect: (f) => { effekte.push(f); }, useSyncExternalStore: (a, l) => l() }; });
+    const KA = await import("../../kraftstoff/ksAuswertung.js");
+    const gesetzt = []; const setStart = (x) => gesetzt.push(["start", x]), setSeg = (x) => gesetzt.push(["seg", x]);
+    KA.useKsAuswertungPosen(aktiv, start, setStart, setSeg);
+    const vorEffekt = KA.ksAuswertung();                       // le rendu seul n'écrit rien
+    const aufraeumen = effekte.map((f) => f()).filter(Boolean);
+    return { KA, vorEffekt, aufraeumen, gesetzt };
+  }
+  afterEach(() => { vi.doUnmock("react"); });
+  it("AN : rien pendant le rendu ; l'effet pose { start, oeffnen } ; oeffnen ramène à l'Auswertung", async () => {
+    const { KA, vorEffekt, gesetzt } = await posen(true, "belege");
+    expect(vorEffekt).toBe(null);
+    expect(KA.ksAuswertung().start).toBe("belege");
+    KA.ksAuswertung().oeffnen(); expect(gesetzt).toEqual([["start", undefined], ["seg", "v1"]]);
+  });
+  it("AN : au démontage, l'état revient à null ; la bande d'un autre écran ne reçoit aucune pastille Auswertung", async () => {
+    const { KA, aufraeumen } = await posen(true, "belege");
+    let rufe = 0;
+    aufraeumen.forEach((f) => f());
+    expect(KA.ksAuswertung()).toBe(null);
+    expect(KA.ksAuswertungBand(KA.ksAuswertung(), () => { rufe++; })).toEqual({});
+    expect(rufe).toBe(0);
+  });
+  it("AUS : l'effet ne pose rien et n'a rien à nettoyer", async () => {
+    const { KA, aufraeumen } = await posen(false, "belege");
+    expect(KA.ksAuswertung()).toBe(null); expect(aufraeumen).toEqual([]);
+  });
+  it("le Leitstand rendu APRÈS le démontage annonce les 4 Bereiche seuls (aucune annonce fantôme)", async () => {
+    const { meld } = await ks(AN, null);
+    const d = meld[meld.length - 1][1];
+    expect(d.bereiche.map((b) => b.id)).toEqual(["eingang", "belege", "analyse", "einstellungen"]);
   });
 });
 
