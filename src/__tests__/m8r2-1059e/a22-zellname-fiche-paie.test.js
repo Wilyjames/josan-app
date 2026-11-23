@@ -89,3 +89,50 @@ describe("1059-F — homonymes : l'entrée maId de B ne prend pas les Schichten 
     expect(wochenEintragFusion(k, TAG, NOM, "b", true)).toBe(k[`${TAG}_erfunden gleich`]);
   });
 });
+
+// 1059-G Q1 (e) — clé de Schicht SANS rang dans l'entrée par nom PARTAGÉE (sans maId) : écrite pour A, elle ne doit
+// jamais être fusionnée dans l'entrée maId de B (la porte lit proSchicht[sKey] || proSchicht["b:t"]).
+describe("1059-G Q1 (e) — homonymes : une clé « b:t » sans rang de l'entrée par nom n'entre pas chez B", () => {
+  const NOM = "Erfunden Gleich";
+  const w3 = () => { const w = woche(); const b = w.blocks[0]; const zeile = (mid) => ({ perDay: b.pers[0].perDay.map((c) => (c.gemeldet ? { ...c, gemeldet: NOM, maId: mid } : c)) });
+    return { ...w, blocks: [{ ...b, pers: [zeile("a"), zeile("b")] }] }; };
+  const c2 = (w) => { const es = weekEinsaetze(w); const bs = es.filter((e) => e.maId === "b");
+    return { [`${TAG}_erfunden gleich`]: { name: NOM, schichten: { [`b${bs[1].block}:t${bs[1].tag}`]: { st: "bestaetigt", ts: "2026-11-20T08:00:00.000Z" } } },   // écrite pour A, sans rang
+      [`${TAG}_b`]: { name: NOM, maId: "b", schichten: { [sKey(bs[0])]: { st: "bestaetigt", ts: "2026-11-21T08:00:00.000Z" } } } }; };
+  const stB = (a22) => { schalterLeserSetzen(() => (a22 ? { "ma:homonym_kein_namensrueckfall": "an" } : {})); const w = w3(); const m = wochenStatus(w, {}, c2(w));
+    return weekEinsaetze(w).filter((e) => e.maId === "b").map((e) => m.get(e.id).st); };
+  it("AN : B = [bestaetigt (sa réponse), offen, offen] — jamais la clé sans rang de l'entrée partagée (ROUGE sur 0ca311966d)", () => {
+    expect(stB(true)).toEqual(["bestaetigt", "offen", "offen"]);
+  });
+  it("AN : l'entrée par nom au maId de CETTE fiche fournit aussi ses clés sans rang", () => {
+    const k = { [`${TAG}_erfunden gleich`]: { maId: "b", schichten: { "b0:t1": { st: "bestaetigt" } } }, [`${TAG}_b`]: { maId: "b", schichten: { "b0:t0:p1": { st: "bestaetigt" } } } };
+    expect(Object.keys(wochenEintragFusion(k, TAG, NOM, "b", true).schichten).sort()).toEqual(["b0:t0:p1", "b0:t1"]);
+  });
+  it("AN : nom unique, entrée par nom sans maId — les Schichten À RANG complètent toujours l'entrée maId (P8)", () => {
+    const k = { [`${TAG}_erfunden solo`]: { schichten: { "b0:t1:p0": { st: "bestaetigt" }, "b0:t2:p0": { st: "bestaetigt" } } }, [`${TAG}_s`]: { maId: "s", schichten: { "b0:t0:p0": { st: "bestaetigt" } } } };
+    expect(Object.keys(wochenEintragFusion(k, TAG, "Erfunden Solo", "s", true).schichten).sort()).toEqual(["b0:t0:p0", "b0:t1:p0", "b0:t2:p0"]);
+  });
+});
+
+// 1059-G Q2 — conf v1 (« ts|canal », une chaîne par SEMAINE, sans maId ni rang). Sous AN, woche.js:166 lit
+// wochenEintrag(TOR.conf) : la v1 « <tag>_<maId> » si elle existe, sinon la v1 par nom. Un « trou » analogue existe
+// en principe : v1 maId plus ANCIENNE que la v1 par nom → la v1 par nom ne relève plus une entrée tri-état plus ancienne.
+// Il est LAISSÉ À DESSEIN : une v1 par nom ne dit ni la fiche ni la cellule ; la fusionner chez B rouvrirait la fuite
+// A22 (la semaine confirmée par A lue pour B). Ce banc FIXE le comportement (témoin), il ne le corrige pas.
+describe("1059-G Q2 — conf v1 maId / nom : comportement fixé", () => {
+  const NOM = "Erfunden Solo", MID = "s";
+  const w = () => ({ ...woche(), blocks: woche().blocks.map((b) => ({ ...b, pers: [{ perDay: b.pers[0].perDay.map((c) => (c.gemeldet ? { ...c, gemeldet: NOM, maId: MID } : c)) }] })) });
+  const zaehlt = (a22, conf) => { schalterLeserSetzen(() => (a22 ? { "ma:homonym_kein_namensrueckfall": "an" } : {})); const w0 = w();
+    const es = weekEinsaetze(w0); const s = {}; for (const e of es) s[sKey(e)] = { st: "abgelehnt", ts: "2026-11-10T08:00:00.000Z" };
+    setBestaetigungsTor({ conf, conf2: { [`${TAG}_erfunden solo`]: { name: NOM, schichten: s } }, ab: "2026-01-01" });
+    return weekEinsaetze(w()).filter((e) => e.wirk && e.wirk.lohn && !e.unbestaetigt).length; };
+  const NEU = "2026-11-20T08:00:00.000Z|app", ALT = "2026-11-05T08:00:00.000Z|app";
+  it("v1 par nom seule : AUS = AN (la v1 plus récente relève l'entrée tri-état, 3 Schichten)", () => {
+    const conf = { [`${TAG}_erfunden solo`]: NEU };
+    expect([zaehlt(false, conf), zaehlt(true, conf)]).toEqual([3, 3]);
+  });
+  it("v1 maId ANCIENNE + v1 par nom RÉCENTE : AUS 3, AN 0 — trou connu, laissé (la v1 ne porte ni fiche ni rang)", () => {
+    const conf = { [`${TAG}_erfunden solo`]: NEU, [`${TAG}_${MID}`]: ALT };
+    expect([zaehlt(false, conf), zaehlt(true, conf)]).toEqual([3, 0]);
+  });
+});
