@@ -1,0 +1,141 @@
+{
+ "390": {
+  "pageerror": [],
+  "AUS": {
+   "schalter": false,
+   "vorlageGefunden": true,
+   "doppelklick": {
+    "porte": 2,
+    "journal": 0,
+    "glocken": 2,
+    "resultats": [
+     "fulfilled:erteilt",
+     "fulfilled:unveraendert"
+    ],
+    "memeReponse": false,
+    "refLibre": true
+   },
+   "einfach": {
+    "porte": 1,
+    "art": "erteilt",
+    "glocken": 2,
+    "stand": 1
+   },
+   "refusDoppel": {
+    "porte": 2,
+    "journal": 0,
+    "glocken": 0,
+    "resultats": [
+     "rejected:Die Freigabe gilt einer anderen Vorlagen",
+     "rejected:Die Freigabe gilt einer anderen Vorlagen"
+    ],
+    "memeReponse": true,
+    "refLibre": true
+   }
+  },
+  "AN": {
+   "schalter": true,
+   "vorlageGefunden": true,
+   "doppelklick": {
+    "porte": 1,
+    "journal": 0,
+    "glocken": 2,
+    "resultats": [
+     "fulfilled:erteilt",
+     "fulfilled:erteilt"
+    ],
+    "memeReponse": true,
+    "refLibre": true
+   },
+   "einfach": {
+    "porte": 1,
+    "art": "erteilt",
+    "glocken": 2,
+    "stand": 1
+   },
+   "refusDoppel": {
+    "porte": 1,
+    "journal": 0,
+    "glocken": 0,
+    "resultats": [
+     "rejected:Die Freigabe gilt einer anderen Vorlagen",
+     "rejected:Die Freigabe gilt einer anderen Vorlagen"
+    ],
+    "memeReponse": true,
+    "refLibre": true
+   }
+  }
+ },
+ "2560": {
+  "pageerror": [],
+  "AUS": {
+   "schalter": false,
+   "vorlageGefunden": true,
+   "doppelklick": {
+    "porte": 2,
+    "journal": 0,
+    "glocken": 2,
+    "resultats": [
+     "fulfilled:erteilt",
+     "fulfilled:unveraendert"
+    ],
+    "memeReponse": false,
+    "refLibre": true
+   },
+   "einfach": {
+    "porte": 1,
+    "art": "erteilt",
+    "glocken": 2,
+    "stand": 1
+   },
+   "refusDoppel": {
+    "porte": 2,
+    "journal": 0,
+    "glocken": 0,
+    "resultats": [
+     "rejected:Die Freigabe gilt einer anderen Vorlagen",
+     "rejected:Die Freigabe gilt einer anderen Vorlagen"
+    ],
+    "memeReponse": true,
+    "refLibre": true
+   }
+  },
+  "AN": {
+   "schalter": true,
+   "vorlageGefunden": true,
+   "doppelklick": {
+    "porte": 1,
+    "journal": 0,
+    "glocken": 2,
+    "resultats": [
+     "fulfilled:erteilt",
+     "fulfilled:erteilt"
+    ],
+    "memeReponse": true,
+    "refLibre": true
+   },
+   "einfach": {
+    "porte": 1,
+    "art": "erteilt",
+    "glocken": 2,
+    "stand": 1
+   },
+   "refusDoppel": {
+    "porte": 1,
+    "journal": 0,
+    "glocken": 0,
+    "resultats": [
+     "rejected:Die Freigabe gilt einer anderen Vorlagen",
+     "rejected:Die Freigabe gilt einer anderen Vorlagen"
+    ],
+    "memeReponse": true,
+    "refLibre": true
+   }
+  }
+ },
+ "base": "007d46ec30",
+ "carteCles": 1152,
+ "valeurProd": "(absente)",
+ "blockiert": 0,
+ "nonGet": 0
+}

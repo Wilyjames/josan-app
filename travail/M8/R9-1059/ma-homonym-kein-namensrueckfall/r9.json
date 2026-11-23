@@ -1,0 +1,213 @@
+{
+ "390": {
+  "pageerror": [],
+  "AUS": {
+   "schalter": false,
+   "a22Lesen": false,
+   "cleEcrite": [
+    "<tag>_<nom>",
+    "<tag>_<nom>"
+   ],
+   "lecture": {
+    "A_ma_ha": {
+     "paieZaehlt": true,
+     "unbestaetigt": false,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    },
+    "B_ma_hb": {
+     "paieZaehlt": false,
+     "unbestaetigt": true,
+     "karte": "offen",
+     "zeitVersprechen": null
+    },
+    "C_sans_homonyme": {
+     "paieZaehlt": true,
+     "unbestaetigt": false,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    },
+    "fremdLohn": [
+     0
+    ]
+   },
+   "reprise": {
+    "B_dans_cellule_de_A": {
+     "paieZaehlt": true,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    }
+   }
+  },
+  "AN": {
+   "schalter": true,
+   "a22Lesen": true,
+   "cleEcrite": [
+    "<tag>_ma-ha",
+    "<tag>_ma-hc"
+   ],
+   "lecture": {
+    "A_ma_ha": {
+     "paieZaehlt": true,
+     "unbestaetigt": false,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    },
+    "B_ma_hb": {
+     "paieZaehlt": false,
+     "unbestaetigt": true,
+     "karte": "offen",
+     "zeitVersprechen": null
+    },
+    "C_sans_homonyme": {
+     "paieZaehlt": true,
+     "unbestaetigt": false,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    },
+    "fremdLohn": [
+     0
+    ]
+   },
+   "reprise": {
+    "B_dans_cellule_de_A": {
+     "paieZaehlt": false,
+     "karte": "offen",
+     "zeitVersprechen": null
+    }
+   }
+  },
+  "AN_relit_donnees_AUS": {
+   "ma-ha": {
+    "paieZaehlt": true,
+    "karte": "bestaetigt",
+    "zeit": "bestaetigt"
+   },
+   "ma-hb": {
+    "paieZaehlt": false,
+    "karte": "offen",
+    "zeit": null
+   },
+   "ma-hc": {
+    "paieZaehlt": true,
+    "karte": "bestaetigt",
+    "zeit": "bestaetigt"
+   },
+   "B_dans_cellule_de_A": {
+    "paieZaehlt": true,
+    "karte": "bestaetigt",
+    "zeit": "bestaetigt"
+   }
+  }
+ },
+ "2560": {
+  "pageerror": [],
+  "AUS": {
+   "schalter": false,
+   "a22Lesen": false,
+   "cleEcrite": [
+    "<tag>_<nom>",
+    "<tag>_<nom>"
+   ],
+   "lecture": {
+    "A_ma_ha": {
+     "paieZaehlt": true,
+     "unbestaetigt": false,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    },
+    "B_ma_hb": {
+     "paieZaehlt": false,
+     "unbestaetigt": true,
+     "karte": "offen",
+     "zeitVersprechen": null
+    },
+    "C_sans_homonyme": {
+     "paieZaehlt": true,
+     "unbestaetigt": false,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    },
+    "fremdLohn": [
+     0
+    ]
+   },
+   "reprise": {
+    "B_dans_cellule_de_A": {
+     "paieZaehlt": true,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    }
+   }
+  },
+  "AN": {
+   "schalter": true,
+   "a22Lesen": true,
+   "cleEcrite": [
+    "<tag>_ma-ha",
+    "<tag>_ma-hc"
+   ],
+   "lecture": {
+    "A_ma_ha": {
+     "paieZaehlt": true,
+     "unbestaetigt": false,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    },
+    "B_ma_hb": {
+     "paieZaehlt": false,
+     "unbestaetigt": true,
+     "karte": "offen",
+     "zeitVersprechen": null
+    },
+    "C_sans_homonyme": {
+     "paieZaehlt": true,
+     "unbestaetigt": false,
+     "karte": "bestaetigt",
+     "zeitVersprechen": "bestaetigt"
+    },
+    "fremdLohn": [
+     0
+    ]
+   },
+   "reprise": {
+    "B_dans_cellule_de_A": {
+     "paieZaehlt": false,
+     "karte": "offen",
+     "zeitVersprechen": null
+    }
+   }
+  },
+  "AN_relit_donnees_AUS": {
+   "ma-ha": {
+    "paieZaehlt": true,
+    "karte": "bestaetigt",
+    "zeit": "bestaetigt"
+   },
+   "ma-hb": {
+    "paieZaehlt": false,
+    "karte": "offen",
+    "zeit": null
+   },
+   "ma-hc": {
+    "paieZaehlt": true,
+    "karte": "bestaetigt",
+    "zeit": "bestaetigt"
+   },
+   "B_dans_cellule_de_A": {
+    "paieZaehlt": true,
+    "karte": "bestaetigt",
+    "zeit": "bestaetigt"
+   }
+  }
+ },
+ "base": "007d46ec30",
+ "carteCles": 1152,
+ "valeurProd": "aus",
+ "blockiert": 0,
+ "nonGet": 0,
+ "voisinsProd": {
+  "bestaetigung:zellname_fiche_1121": "(absente)",
+  "lohn:bestaetigt_ein_richter": "an"
+ }
+}

@@ -1,0 +1,101 @@
+
+ RUN  v4.1.11 /home/user/r9
+
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > l'entrée est écrite sous la clé par maId (le constat de l'essai réel) 12ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > la carte MA (wochenStatus, logic.js) lit « bestaetigt » 3ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > cellule SANS maId, maId de la session en tête (mae:client) : la carte lit aussi « bestaetigt » (balayage par le nom inscrit) 2ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > la porte de la paie (lib/woche.js, Bestätigungs-Tor) laisse passer la Schicht confirmée 1ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > la protection bestaetigteSchichtSchutz voit la confirmation — avec la maId et sans elle 2ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > la cloche « Aus Schicht entfernt » part (planZuruecknehmenTuer → hatteBestaetigt) 3ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > le Zeitbefund porte la promesse (versprechen) 2ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > « neu seit Bestätigung » (§3.4) lit la couverture sous la clé par maId 2ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > l'écran optimiste écrit sous la MÊME clé que le magasin, et la carte la lit 1ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AN · le Mitarbeiter avec maId confirme une semaine NEUVE > homonymes : la réponse de l'une n'est pas lue pour l'autre (A22 tient) 1ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AUS · rien ne change > l'entrée s'écrit sous le nom, et chaque lecteur la lit comme hier 1ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AUS · rien ne change > une entrée laissée sous la clé par maId (écrite sous AN) reste INVISIBLE sous AUS — exactement comme aujourd'hui 1ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lesen-nach-maid.test.js > AUS · rien ne change > l'écran optimiste écrit sous le nom 0ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lecteurs-annexes.test.js > ① une seule règle de lecture : wochenEintrag ≡ eintragLesen / wKeySuchen > AUS : même entrée pour chaque carte, avec et sans maId 8ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lecteurs-annexes.test.js > ① une seule règle de lecture : wochenEintrag ≡ eintragLesen / wKeySuchen > AN : même entrée pour chaque carte, avec et sans maId 1ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lecteurs-annexes.test.js > ① une seule règle de lecture : wochenEintrag ≡ eintragLesen / wKeySuchen > AUS : karte[wKey(tag, nom)] octet pour octet, même pour une carte nulle 1ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lecteurs-annexes.test.js > ② la marque v1 se déplie encore sous la clé par maId > AN : semaine marquée v1 (sous le nom), le MA refuse UNE Schicht → l'autre reste « bestaetigt » 20ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lecteurs-annexes.test.js > ② la marque v1 se déplie encore sous la clé par maId > AUS : même geste, même dépliage, sous le nom (comme hier) 8ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lecteurs-annexes.test.js > ③ les lecteurs qui parcourent la carte > dossier Verwaltung (bestaetigungenVon) : AN, la ligne sous la clé par maId apparaît ; AUS, non (comme hier) 7ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lecteurs-annexes.test.js > ③ les lecteurs qui parcourent la carte > Prüfassistent de la paie (fremdeBestaetigungenJeWoche) : AN, la clé par maId n'est pas « fremd » ; AUS, inchangé 1ms
+ ✓ |baenke| src/__tests__/hf-homonym-lesen-1119/lecteurs-annexes.test.js > ③ les lecteurs qui parcourent la carte > livre de l'Einsatzleitung (schichtenDerPeriode) : AN, la Zusage sous la clé par maId se lit 5ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ⓪ le monde > l'ancienne définition porte la faute sous AN (mesurée avant le fichier) 2ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ⓪ le monde > le fichier est posé 0ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ① bestaetigung_offen sous AN > une semaine confirmée sous « <tag>_<maId> » n'est plus « offen » (et la v1 sous la clé maId non plus) 69ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ① bestaetigung_offen sous AN > deux homonymes ne se lisent pas : l'entrée d'Anna A ne couvre jamais la cellule d'Anna B 14ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ① bestaetigung_offen sous AN > sans maId de cellule : la fiche UNIQUE à ce nom donne la maId ; sans fiche, le nom inscrit dans l'entrée 20ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ② conf_v1_ma_garde (trg_15y_conf_v1) sous AN > la v1 « <tag>_<nom> » du MA est admise quand SON entrée conf2 « <tag>_<maId> » est toute « bestaetigt » 74ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ② conf_v1_ma_garde (trg_15y_conf_v1) sous AN > …et refusée tant qu'une Schicht de son entrée maId n'est pas verte 58ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ② conf_v1_ma_garde (trg_15y_conf_v1) sous AN > un homonyme n'emprunte pas l'entrée verte de l'autre 218ms
+ ✓ |baenke| src/__tests__/t42-sql/hf-conf2-maid-schreiben-pglite.test.js > HF 19.11 · 141500 · conf2/conf : écrire « <tag>_<maId> » sous AN > ① AN sans 141500 : sa propre clé maId est refusée (la faute de prod) 358ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ③ conf2_vorbei_garde : la v1 matérialisée sous la clé maId (Schicht passée) > sous AN, la v1 « <tag>_<nom> » déjà en base couvre l'entrée conf2 « <tag>_<maId> » qui la recopie 135ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ④ reprise et parité sous AN : une clé maId qui porte `name` > uebernahme_bestaetigungen : namens_schluessel = celui du nom, mitarbeiter_id = la fiche de la maId 28ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ④ reprise et parité sous AN : une clé maId qui porte `name` > uebernahme_bestaetigungen_aenderungen : les mêmes réponses que la reprise entière 68ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ④ reprise et parité sous AN : une clé maId qui porte `name` > une clé maId SANS `name` garde l'ancienne lecture (rien de deviné) 31ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ⑤ AUS : exactement l'ancienne définition, sur les mêmes données > bestaetigung_offen, _anwesend, la reprise entière, _aenderungen, la parité, les groupes 242ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ⑤ AUS : exactement l'ancienne définition, sur les mêmes données > une valeur autre que « an » vaut AUS 319ms
+ ✓ |baenke| src/__tests__/t42-sql/hf-conf2-maid-schreiben-pglite.test.js > HF 19.11 · 141500 · conf2/conf : écrire « <tag>_<maId> » sous AN > ② AN avec 141500 : clé maId à soi acceptée ; maId d'un autre refusée ; clé au nom à soi acceptée 883ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ⑤ AUS : exactement l'ancienne définition, sur les mêmes données > AUS : la garde v1 et la garde « vorbei » jugent comme avant 344ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js > ⑤ AUS : exactement l'ancienne définition, sur les mêmes données > signature, SECURITY DEFINER, search_path, droits : ceux de l'ancienne définition ; la fonction neuve est fermée 3ms
+ ✓ |baenke| src/__tests__/t42-sql/hf-conf2-maid-schreiben-pglite.test.js > HF 19.11 · 141500 · conf2/conf : écrire « <tag>_<maId> » sous AN > ③ AUS (clé absente, ou « aus ») avec 141500 : comme avant 670ms
+ ✓ |baenke| src/__tests__/t42-sql/hf-conf2-maid-schreiben-pglite.test.js > HF 19.11 · 141500 · conf2/conf : écrire « <tag>_<maId> » sous AN > ④ wa et durchfuehrung (Nachzug seul) : même verdict avant et après 141500, AN comme AUS 298ms
+ ✓ |baenke| src/__tests__/t42-sql/hf-conf2-maid-schreiben-pglite.test.js > HF 19.11 · 141500 · conf2/conf : écrire « <tag>_<maId> » sous AN > ⑤ rejeu : une greffe ; fonction fermée 6ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AUS : rien ne change, les deux homonymes gardent la clé par le nom 4ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AN : deux homonymes écrivent deux clés DIFFÉRENTES 1ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AN sans maId : on retombe sur le nom, jamais sur rien 1ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AN : la lecture essaie le maId, puis l'ancien format 1ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AN : une entrée écrite AVANT l'allumage reste lisible (aucune donnée à migrer) 1ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AN : la clé par maId gagne sur l'ancienne quand les deux existent 0ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AN : LE CAS DE LA FAUTE — la réponse d'une homonyme n'est plus lue pour l'autre 0ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > carte absente ou vide : undefined, sans jeter 0ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AN : une entrée DÉJÀ écrite garde sa clé — on ne la dédouble jamais 1ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AN : une porte SANS maId retrouve l'entrée écrite sous la clé par maId, par le nom inscrit dedans 0ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > AUS : aucun nom n'est inscrit, et rien n'est balayé 0ms
+ ✓ |baenke| src/modules/bestaetigung/__tests__/a22-homonym-schluessel.test.js > A22 · clé de semaine par maId > le maId vient du PREMIER fällig qui en porte un, pas du premier tout court 0ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · clé AN : deux homonymes = deux lignes, deux numéros, deux maId > le board fait une ligne par homme (maId de la cellule), pas par nom 8ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · clé AN : deux homonymes = deux lignes, deux numéros, deux maId > telOf / maIdOf : le numéro et le maId de SA fiche, pas du premier homonyme 1ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · clé AN : deux homonymes = deux lignes, deux numéros, deux maId > le Board passe le maId de la ligne à telOf, maIdOf et à la relance groupée 1ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · clé AN : deux homonymes = deux lignes, deux numéros, deux maId > une cellule sans maId retombe sur le nom (comme hier) 1ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · témoin des cartes : tout sauf true = AUS = l'app d'hier (une ligne par nom) > clé = undefined : une ligne pour les deux homonymes ; telOf/maIdOf par le nom 1ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · témoin des cartes : tout sauf true = AUS = l'app d'hier (une ligne par nom) > clé = "" : une ligne pour les deux homonymes ; telOf/maIdOf par le nom 1ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · témoin des cartes : tout sauf true = AUS = l'app d'hier (une ligne par nom) > clé = "aus" : une ligne pour les deux homonymes ; telOf/maIdOf par le nom 1ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · témoin des cartes : tout sauf true = AUS = l'app d'hier (une ligne par nom) > clé = "ein" : une ligne pour les deux homonymes ; telOf/maIdOf par le nom 2ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · témoin des cartes : tout sauf true = AUS = l'app d'hier (une ligne par nom) > clé = true : une ligne pour les deux homonymes ; telOf/maIdOf par le nom 1ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/rueck-maid.test.js > n°149 · témoin des cartes : tout sauf true = AUS = l'app d'hier (une ligne par nom) > clé = "AN" : une ligne pour les deux homonymes ; telOf/maIdOf par le nom 0ms
+ ✓ |baenke| src/__tests__/t42-sql/a22-wkarte-maid-pglite.test.js > A22 bis · 433735 · « <tag>_<maId> » pour deux homonymes > ① AN sans 433735 : part vide pour les deux homonymes (le trou) 20ms
+ ✓ |baenke| src/__tests__/t42-sql/a22-wkarte-maid-pglite.test.js > A22 bis · 433735 · « <tag>_<maId> » pour deux homonymes > ② AN avec 433735 : chacun ses « <tag>_<maId> » ; l'entrée au nom partagé fermée ; le collègue unique inchangé 27ms
+ ✓ |baenke| src/__tests__/t42-sql/a22-wkarte-maid-pglite.test.js > A22 bis · 433735 · « <tag>_<maId> » pour deux homonymes > ③ AUS : comme aujourd'hui (au nom, pas à la maId) 30ms
+ ✓ |baenke| src/__tests__/t42-sql/a22-wkarte-maid-pglite.test.js > A22 bis · 433735 · « <tag>_<maId> » pour deux homonymes > ④ rejeu : une greffe ; fonction fermée 5ms
+stdout | src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js
+[n452-md5]
+public.bestaetigung_offen(timestamptz,jsonb,jsonb,jsonb) | f8a44cf386e77582605772785791e41d | 88a13904d1db20ff987bd6fa94a6f91a | f8a44cf386e77582605772785791e41d
+public.conf2_vorbei_garde() | fd4b09f8f25e2dffc284853f712f16de | 36a5a2e4aefe8f4378c177269470f4b5 | fd4b09f8f25e2dffc284853f712f16de
+public.conf_v1_ma_garde() | 4b5e6d0a012bdf0d6887c36536959026 | aa0ec55b46406b582397b520af170d08 | 4b5e6d0a012bdf0d6887c36536959026
+public.uebernahme_bestaetigungen() | 6a9487d500f4a90bcbcfde5d27cad6a3 | 84e3c27fd74a795a95d691bf9009add6 | 6a9487d500f4a90bcbcfde5d27cad6a3
+public.bestaetigungen_abweichende_gruppen(jsonb,jsonb) | 48993fb7b537c0890076d6eb71abdf7e | 61ec64a17b4cdc2d050a2f3a32e3af76 | 48993fb7b537c0890076d6eb71abdf7e
+public.uebernahme_bestaetigungen_aenderungen() | f1b8a8577118338a9bda96c159f712e8 | 229a067b426d5a316ad5723bd234d4f9 | f1b8a8577118338a9bda96c159f712e8
+public.kvs_bestaetigungen_paritaet() | 7f1eb12fc46f4239c2d7d9265a4c3d8e | 142d7d3ec6264af6443f0ae97928e3df | 7f1eb12fc46f4239c2d7d9265a4c3d8e
+public.a22_wochen_eintrag_schluessel(jsonb,text,text,text) | null | b26f7374ecb260da0bd44b95db8e64bc | null
+public.bestaetigung_offen_anwesend(timestamptz,jsonb,jsonb,jsonb,jsonb,jsonb) | 8963fde0f88800a73839af27b002fac6 | 8963fde0f88800a73839af27b002fac6 | 8963fde0f88800a73839af27b002fac6
+public.kvs_bestaetigungen_voll(text,text,bigint,text) | 9951e8f96531d960540e1b1c47c5297f | 9951e8f96531d960540e1b1c47c5297f | 9951e8f96531d960540e1b1c47c5297f
+
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js > ① définitions : A → migration → B → inverse → C > les fichiers existent ; la migration recalée est postérieure à toutes les autres 4ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js > ① définitions : A → migration → B → inverse → C > B change les 7 fonctions redéfinies, pose la neuve, et rien d'autre (ACL comprises) 2ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js > ① définitions : A → migration → B → inverse → C > C = A à l'octet : md5(pg_get_functiondef) et ACL des 7 fonctions, la neuve retirée 0ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js > ② clé AUS : mêmes résultats en A, B et C (homonyme et renommé compris) > clé absente : B = A et C = A 4ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js > ② clé AUS : mêmes résultats en A, B et C (homonyme et renommé compris) > clé « aus » : B = A et C = A 17ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js > ② clé AUS : mêmes résultats en A, B et C (homonyme et renommé compris) > témoin : sous AN, B diffère de A sur ces mêmes données (le jeu atteint le delta), et C revient à A 4ms
+ ✓ |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js > ② clé AUS : mêmes résultats en A, B et C (homonyme et renommé compris) > le jeu couvre vraiment l'homonyme et le renommé (témoins non vides) 1ms
+ ✓ |baenke| src/__tests__/t42-sql/a22-restes-audit-droits-pglite.test.js > A22 · 433730 · homonymes sans repli par le nom > ① AUS : avec un homonyme, la part rend les entrées au nom (comme aujourd'hui) 22ms
+ ✓ |baenke| src/__tests__/t42-sql/a22-restes-audit-droits-pglite.test.js > A22 · 433730 · homonymes sans repli par le nom > ② AN : homonyme → rien au nom (l'explication à sa maId reste) ; nom unique → inchangé 30ms
+ ✓ |baenke| src/__tests__/t42-sql/a22-restes-audit-droits-pglite.test.js > A22 · 433730 · homonymes sans repli par le nom > ③ rejeu : une greffe par corps ; fonction neuve fermée 16ms
+
+ Test Files  9 passed (9)
+      Tests  78 passed (78)
+   Start at  10:34:59
+   Duration  42.25s (transform 10.38s, setup 9.15s, import 14.35s, tests 121.02s, environment 1ms)
+
+EXIT 0

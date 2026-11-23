@@ -1,0 +1,129 @@
+{
+ "390": {
+  "pageerror": [],
+  "AUS": {
+   "schalter": false,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "fehl": [],
+   "glocken": 4,
+   "typen": [
+    "postfach_eingang",
+    "postfach_eingang",
+    "postfach_eingang",
+    "postfach_eingang"
+   ],
+   "texte": [
+    "Baustelle 2099-W10 · 1 · Foto Test 1",
+    "Baustelle 2099-W10 · 1 · Foto Test 2",
+    "Baustelle 2099-W10 · 1 · Foto Test 3",
+    "Baustelle 2099-W10 · 2 · Foto Test 1 · Test Admin"
+   ],
+   "ziele": [
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":1}"
+   ]
+  },
+  "AN": {
+   "schalter": true,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "fehl": [],
+   "glocken": 4,
+   "typen": [
+    "postfach_eingang",
+    "postfach_eingang",
+    "postfach_eingang",
+    "postfach_eingang"
+   ],
+   "texte": [
+    "Baustelle Gleis Nord Test · Foto Test 1",
+    "Baustelle 2099-W10 · 1 · Foto Test 2",
+    "Baustelle 2099-W10 · 1 · Foto Test 3",
+    "Baustelle Gleis Süd Test · Foto Test 1 · Test Admin"
+   ],
+   "ziele": [
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":1}"
+   ]
+  }
+ },
+ "2560": {
+  "pageerror": [],
+  "AUS": {
+   "schalter": false,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "fehl": [],
+   "glocken": 4,
+   "typen": [
+    "postfach_eingang",
+    "postfach_eingang",
+    "postfach_eingang",
+    "postfach_eingang"
+   ],
+   "texte": [
+    "Baustelle 2099-W10 · 1 · Foto Test 1",
+    "Baustelle 2099-W10 · 1 · Foto Test 2",
+    "Baustelle 2099-W10 · 1 · Foto Test 3",
+    "Baustelle 2099-W10 · 2 · Foto Test 1 · Test Admin"
+   ],
+   "ziele": [
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":1}"
+   ]
+  },
+  "AN": {
+   "schalter": true,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "fehl": [],
+   "glocken": 4,
+   "typen": [
+    "postfach_eingang",
+    "postfach_eingang",
+    "postfach_eingang",
+    "postfach_eingang"
+   ],
+   "texte": [
+    "Baustelle Gleis Nord Test · Foto Test 1",
+    "Baustelle 2099-W10 · 1 · Foto Test 2",
+    "Baustelle 2099-W10 · 1 · Foto Test 3",
+    "Baustelle Gleis Süd Test · Foto Test 1 · Test Admin"
+   ],
+   "ziele": [
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+    "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":1}"
+   ]
+  }
+ },
+ "base": "007d46ec30",
+ "carteCles": 1152,
+ "valeurProd": "(absente)",
+ "blockiert": 0,
+ "nonGet": 0
+}

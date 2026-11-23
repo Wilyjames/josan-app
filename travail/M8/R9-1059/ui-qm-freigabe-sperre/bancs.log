@@ -1,0 +1,18 @@
+
+ RUN  v4.1.11 /home/user/r9
+
+ ✓ |baenke| src/__tests__/m8-nuit-1121/qm-freigabe-sperre.test.js > n°241 — verrou « en cours » de freigabeGeste > "an" : deux clics pendant l'écriture → la porte une fois, les deux reçoivent le même résultat ; ensuite rouvert 15ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/qm-freigabe-sperre.test.js > n°241 — verrou « en cours » de freigabeGeste > "an" : un refus de la porte rouvre le verrou (le second clic voit le même refus) 1ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/qm-freigabe-sperre.test.js > n°241 — verrou « en cours » de freigabeGeste > ÉTEINTE (absente) : l'appel d'avant — deux clics, deux appels, aucun verrou posé 6ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/qm-freigabe-sperre.test.js > n°241 — verrou « en cours » de freigabeGeste > ÉTEINTE ("") : l'appel d'avant — deux clics, deux appels, aucun verrou posé 0ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/qm-freigabe-sperre.test.js > n°241 — verrou « en cours » de freigabeGeste > ÉTEINTE ("aus") : l'appel d'avant — deux clics, deux appels, aucun verrou posé 0ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/qm-freigabe-sperre.test.js > n°241 — verrou « en cours » de freigabeGeste > ÉTEINTE ("ein") : l'appel d'avant — deux clics, deux appels, aucun verrou posé 0ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/qm-freigabe-sperre.test.js > n°241 — verrou « en cours » de freigabeGeste > ÉTEINTE (true) : l'appel d'avant — deux clics, deux appels, aucun verrou posé 0ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/qm-freigabe-sperre.test.js > n°241 — verrou « en cours » de freigabeGeste > ÉTEINTE ("AN") : l'appel d'avant — deux clics, deux appels, aucun verrou posé 0ms
+ ✓ |baenke| src/__tests__/m8-nuit-1121/qm-freigabe-sperre.test.js > n°241 — verrou « en cours » de freigabeGeste > PhaseCSchirme.jsx : freigabeGeste passe par le verrou (useRef) 1ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  10:35:08
+   Duration  1.59s (transform 177ms, setup 1.11s, import 74ms, tests 27ms, environment 0ms)
+

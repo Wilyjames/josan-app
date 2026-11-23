@@ -1,0 +1,477 @@
+{
+ "390": {
+  "r": {
+   "AUS": {
+    "p1": {
+     "schalter": false,
+     "ok": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "fehl": [],
+     "glocken": 4,
+     "typen": [
+      "postfach_eingang",
+      "postfach_eingang",
+      "postfach_eingang",
+      "postfach_eingang"
+     ],
+     "texte": [
+      "Baustelle 2099-W10 · 1 · Foto Test 1",
+      "Baustelle 2099-W10 · 1 · Foto Test 2",
+      "Baustelle 2099-W10 · 1 · Foto Test 3",
+      "Baustelle 2099-W10 · 2 · Foto Test 1 · Test Admin"
+     ],
+     "ziele": [
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":1}"
+     ]
+    },
+    "p2": {
+     "schalter": false,
+     "vorlageGefunden": true,
+     "doppelklick": {
+      "porte": 2,
+      "journal": 0,
+      "glocken": 2,
+      "resultats": [
+       "fulfilled:erteilt",
+       "fulfilled:unveraendert"
+      ],
+      "memeReponse": false,
+      "refLibre": true
+     },
+     "einfach": {
+      "porte": 1,
+      "art": "erteilt",
+      "glocken": 2,
+      "stand": 1
+     },
+     "refusDoppel": {
+      "porte": 2,
+      "journal": 0,
+      "glocken": 0,
+      "resultats": [
+       "rejected:Die Freigabe gilt einer anderen Vorlagen",
+       "rejected:Die Freigabe gilt einer anderen Vorlagen"
+      ],
+      "memeReponse": true,
+      "refLibre": true
+     }
+    },
+    "p3": {
+     "schalter": false,
+     "a22Lesen": false,
+     "cleEcrite": [
+      "<tag>_<nom>",
+      "<tag>_<nom>"
+     ],
+     "lecture": {
+      "A_ma_ha": {
+       "paieZaehlt": true,
+       "unbestaetigt": false,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      },
+      "B_ma_hb": {
+       "paieZaehlt": false,
+       "unbestaetigt": true,
+       "karte": "offen",
+       "zeitVersprechen": null
+      },
+      "C_sans_homonyme": {
+       "paieZaehlt": true,
+       "unbestaetigt": false,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      },
+      "fremdLohn": [
+       0
+      ]
+     },
+     "reprise": {
+      "B_dans_cellule_de_A": {
+       "paieZaehlt": true,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      }
+     }
+    },
+    "p3_donneesProd": null
+   },
+   "AN": {
+    "p1": {
+     "schalter": true,
+     "ok": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "fehl": [],
+     "glocken": 4,
+     "typen": [
+      "postfach_eingang",
+      "postfach_eingang",
+      "postfach_eingang",
+      "postfach_eingang"
+     ],
+     "texte": [
+      "Baustelle Gleis Nord Test · Foto Test 1",
+      "Baustelle 2099-W10 · 1 · Foto Test 2",
+      "Baustelle 2099-W10 · 1 · Foto Test 3",
+      "Baustelle Gleis Süd Test · Foto Test 1 · Test Admin"
+     ],
+     "ziele": [
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":1}"
+     ]
+    },
+    "p2": {
+     "schalter": true,
+     "vorlageGefunden": true,
+     "doppelklick": {
+      "porte": 1,
+      "journal": 0,
+      "glocken": 2,
+      "resultats": [
+       "fulfilled:erteilt",
+       "fulfilled:erteilt"
+      ],
+      "memeReponse": true,
+      "refLibre": true
+     },
+     "einfach": {
+      "porte": 1,
+      "art": "erteilt",
+      "glocken": 2,
+      "stand": 1
+     },
+     "refusDoppel": {
+      "porte": 1,
+      "journal": 0,
+      "glocken": 0,
+      "resultats": [
+       "rejected:Die Freigabe gilt einer anderen Vorlagen",
+       "rejected:Die Freigabe gilt einer anderen Vorlagen"
+      ],
+      "memeReponse": true,
+      "refLibre": true
+     }
+    },
+    "p3": {
+     "schalter": true,
+     "a22Lesen": true,
+     "cleEcrite": [
+      "<tag>_ma-ha",
+      "<tag>_ma-hc"
+     ],
+     "lecture": {
+      "A_ma_ha": {
+       "paieZaehlt": true,
+       "unbestaetigt": false,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      },
+      "B_ma_hb": {
+       "paieZaehlt": false,
+       "unbestaetigt": true,
+       "karte": "offen",
+       "zeitVersprechen": null
+      },
+      "C_sans_homonyme": {
+       "paieZaehlt": true,
+       "unbestaetigt": false,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      },
+      "fremdLohn": [
+       0
+      ]
+     },
+     "reprise": {
+      "B_dans_cellule_de_A": {
+       "paieZaehlt": false,
+       "karte": "offen",
+       "zeitVersprechen": null
+      }
+     }
+    },
+    "p3_donneesProd": null
+   },
+   "AN_relit_donnees_AUS": {
+    "ma-ha": {
+     "paieZaehlt": true,
+     "karte": "bestaetigt",
+     "zeit": "bestaetigt"
+    },
+    "ma-hb": {
+     "paieZaehlt": false,
+     "karte": "offen",
+     "zeit": null
+    },
+    "ma-hc": {
+     "paieZaehlt": true,
+     "karte": "bestaetigt",
+     "zeit": "bestaetigt"
+    },
+    "B_dans_cellule_de_A": {
+     "paieZaehlt": true,
+     "karte": "bestaetigt",
+     "zeit": "bestaetigt"
+    }
+   }
+  },
+  "fehler": []
+ },
+ "2560": {
+  "r": {
+   "AUS": {
+    "p1": {
+     "schalter": false,
+     "ok": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "fehl": [],
+     "glocken": 4,
+     "typen": [
+      "postfach_eingang",
+      "postfach_eingang",
+      "postfach_eingang",
+      "postfach_eingang"
+     ],
+     "texte": [
+      "Baustelle 2099-W10 · 1 · Foto Test 1",
+      "Baustelle 2099-W10 · 1 · Foto Test 2",
+      "Baustelle 2099-W10 · 1 · Foto Test 3",
+      "Baustelle 2099-W10 · 2 · Foto Test 1 · Test Admin"
+     ],
+     "ziele": [
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":1}"
+     ]
+    },
+    "p2": {
+     "schalter": false,
+     "vorlageGefunden": true,
+     "doppelklick": {
+      "porte": 2,
+      "journal": 0,
+      "glocken": 2,
+      "resultats": [
+       "fulfilled:erteilt",
+       "fulfilled:unveraendert"
+      ],
+      "memeReponse": false,
+      "refLibre": true
+     },
+     "einfach": {
+      "porte": 1,
+      "art": "erteilt",
+      "glocken": 2,
+      "stand": 1
+     },
+     "refusDoppel": {
+      "porte": 2,
+      "journal": 0,
+      "glocken": 0,
+      "resultats": [
+       "rejected:Die Freigabe gilt einer anderen Vorlagen",
+       "rejected:Die Freigabe gilt einer anderen Vorlagen"
+      ],
+      "memeReponse": true,
+      "refLibre": true
+     }
+    },
+    "p3": {
+     "schalter": false,
+     "a22Lesen": false,
+     "cleEcrite": [
+      "<tag>_<nom>",
+      "<tag>_<nom>"
+     ],
+     "lecture": {
+      "A_ma_ha": {
+       "paieZaehlt": true,
+       "unbestaetigt": false,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      },
+      "B_ma_hb": {
+       "paieZaehlt": false,
+       "unbestaetigt": true,
+       "karte": "offen",
+       "zeitVersprechen": null
+      },
+      "C_sans_homonyme": {
+       "paieZaehlt": true,
+       "unbestaetigt": false,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      },
+      "fremdLohn": [
+       0
+      ]
+     },
+     "reprise": {
+      "B_dans_cellule_de_A": {
+       "paieZaehlt": true,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      }
+     }
+    },
+    "p3_donneesProd": null
+   },
+   "AN": {
+    "p1": {
+     "schalter": true,
+     "ok": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "fehl": [],
+     "glocken": 4,
+     "typen": [
+      "postfach_eingang",
+      "postfach_eingang",
+      "postfach_eingang",
+      "postfach_eingang"
+     ],
+     "texte": [
+      "Baustelle Gleis Nord Test · Foto Test 1",
+      "Baustelle 2099-W10 · 1 · Foto Test 2",
+      "Baustelle 2099-W10 · 1 · Foto Test 3",
+      "Baustelle Gleis Süd Test · Foto Test 1 · Test Admin"
+     ],
+     "ziele": [
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":0}",
+      "{\"view\":\"postfach\",\"weekTag\":\"2099-W10\",\"bi\":1}"
+     ]
+    },
+    "p2": {
+     "schalter": true,
+     "vorlageGefunden": true,
+     "doppelklick": {
+      "porte": 1,
+      "journal": 0,
+      "glocken": 2,
+      "resultats": [
+       "fulfilled:erteilt",
+       "fulfilled:erteilt"
+      ],
+      "memeReponse": true,
+      "refLibre": true
+     },
+     "einfach": {
+      "porte": 1,
+      "art": "erteilt",
+      "glocken": 2,
+      "stand": 1
+     },
+     "refusDoppel": {
+      "porte": 1,
+      "journal": 0,
+      "glocken": 0,
+      "resultats": [
+       "rejected:Die Freigabe gilt einer anderen Vorlagen",
+       "rejected:Die Freigabe gilt einer anderen Vorlagen"
+      ],
+      "memeReponse": true,
+      "refLibre": true
+     }
+    },
+    "p3": {
+     "schalter": true,
+     "a22Lesen": true,
+     "cleEcrite": [
+      "<tag>_ma-ha",
+      "<tag>_ma-hc"
+     ],
+     "lecture": {
+      "A_ma_ha": {
+       "paieZaehlt": true,
+       "unbestaetigt": false,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      },
+      "B_ma_hb": {
+       "paieZaehlt": false,
+       "unbestaetigt": true,
+       "karte": "offen",
+       "zeitVersprechen": null
+      },
+      "C_sans_homonyme": {
+       "paieZaehlt": true,
+       "unbestaetigt": false,
+       "karte": "bestaetigt",
+       "zeitVersprechen": "bestaetigt"
+      },
+      "fremdLohn": [
+       0
+      ]
+     },
+     "reprise": {
+      "B_dans_cellule_de_A": {
+       "paieZaehlt": false,
+       "karte": "offen",
+       "zeitVersprechen": null
+      }
+     }
+    },
+    "p3_donneesProd": null
+   },
+   "AN_relit_donnees_AUS": {
+    "ma-ha": {
+     "paieZaehlt": true,
+     "karte": "bestaetigt",
+     "zeit": "bestaetigt"
+    },
+    "ma-hb": {
+     "paieZaehlt": false,
+     "karte": "offen",
+     "zeit": null
+    },
+    "ma-hc": {
+     "paieZaehlt": true,
+     "karte": "bestaetigt",
+     "zeit": "bestaetigt"
+    },
+    "B_dans_cellule_de_A": {
+     "paieZaehlt": true,
+     "karte": "bestaetigt",
+     "zeit": "bestaetigt"
+    }
+   }
+  },
+  "fehler": []
+ },
+ "base": "007d46ec30",
+ "carteCles": 1152,
+ "prodWert": {
+  "p1": "(absente)",
+  "p2": "(absente)",
+  "p3": "aus"
+ },
+ "prodVoisins": {
+  "bestaetigung:zellname_fiche_1121": "(absente)",
+  "lohn:bestaetigt_ein_richter": "an"
+ },
+ "blockiert": 0,
+ "nonGet": []
+}

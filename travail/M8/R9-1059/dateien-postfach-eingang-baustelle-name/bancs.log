@@ -1,0 +1,19 @@
+
+ RUN  v4.1.11 /home/user/r9
+
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · clé « an » > ajout : « Baustelle Gleis Nord · Gleisbereich · Probe Eins », le ziel mène toujours au Kasten 60ms
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · clé « an » > retour du Papierkorb et déplacement : le nom du Kasten où la photo ARRIVE 13ms
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · clé « an » > sans nom (autre appelant, ancien écran) → le texte d'aujourd'hui, rien d'inventé 0ms
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · clé « an » > l'écran passe le nom du Kasten aux trois gestes (ajout, retour : kasten.title ; déplacement : ziel.title) 1ms
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · TÉMOIN — clé ÉTEINTE : la semaine et le rang, comme aujourd'hui > clé absente → « Baustelle 15.02-21.02.27 · 1 · … » même avec un nom 2ms
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · TÉMOIN — clé ÉTEINTE : la semaine et le rang, comme aujourd'hui > clé "" → « Baustelle 15.02-21.02.27 · 1 · … » même avec un nom 2ms
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · TÉMOIN — clé ÉTEINTE : la semaine et le rang, comme aujourd'hui > clé "aus" → « Baustelle 15.02-21.02.27 · 1 · … » même avec un nom 9ms
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · TÉMOIN — clé ÉTEINTE : la semaine et le rang, comme aujourd'hui > clé "ein" → « Baustelle 15.02-21.02.27 · 1 · … » même avec un nom 16ms
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · TÉMOIN — clé ÉTEINTE : la semaine et le rang, comme aujourd'hui > clé true → « Baustelle 15.02-21.02.27 · 1 · … » même avec un nom 12ms
+ ✓ |baenke| src/__tests__/nuit-1121-personal/n156c-postfach-baustelle-name.test.js > n°156c · TÉMOIN — clé ÉTEINTE : la semaine et le rang, comme aujourd'hui > clé "AN" → « Baustelle 15.02-21.02.27 · 1 · … » même avec un nom 2ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  10:34:59
+   Duration  7.45s (transform 5.39s, setup 1.16s, import 5.93s, tests 124ms, environment 0ms)
+
