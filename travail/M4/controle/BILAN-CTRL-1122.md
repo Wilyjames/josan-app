@@ -122,6 +122,8 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 | G1 → G1b (01:33–02:18Z) | carte 1121 → 1143 | les 18 clés « à allumer » du DERNIER TOUR qui étaient encore absentes (33 sur 51 étaient déjà « an »), 523 (cmp réel), n°1008 urlaub:op_gedaechtnis, les 3 clés de n°1025 | +5 = cible à chaque fois |
 | T7 (02:32Z) | e12efa560a | n°606 (t7c), d3-16, n°202 lese_reprise (AUS), n°734, n°528 | 140/140, carte inchangée |
 | G5 (03:06Z) | carte 1151 | les 8 clés neuves de T7 (netz:lese_reprise_einmal reste AUS, bilan) | +5 = cible |
+| **T8, dernier train (03:53Z)** | 007d46ec30 | n°1055 entête (clé AUS), d3-20 corrigé, les 7 bancs n°1051 ; LIENS régénéré après le NON M3 (350 liens mal attribués sur 8ad5 → 0) | 140/140, carte inchangée |
+| **G6 (04:08Z)** | carte 1152 | **ui:entete_modell_1123 = an : Kraftstoff, Unterkunft et Projekt sur la bande Personal** (prix accepté par le propriétaire) | +5 = cible |
 
 ### Vérifié et fermé
 - **n°1047** (edge ks-schaetz-waechter) : t40 vert depuis w10e2 (T5c). e1 de l'edge CONFORME sur bc5e ; interdiction de déploiement levée sous conditions (M3 conseille de ne pas redéployer cette nuit).
@@ -132,7 +134,7 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 
 ### Ordre direct du propriétaire à CTRL : HOTFIX ENTÊTE (n°1055)
 - Kraftstoff, Unterkunft et Projekt doivent suivre le modèle de la bande Personal. Diagnostic CTRL : zentraleBand.css:9 cache les onglets d'une bande data-kompakt + data-einzeln.
-- Lot M8 sous la clé ui:entete_modell_1123 (AUS), k97p M3, R9 local CONFORME. Il part dans **T8, le dernier train**.
+- Lot M8 sous la clé ui:entete_modell_1123 (AUS), k97p M3, R9 local CONFORME. Posé dans **T8** (03:53Z) et ALLUMÉ par G6 (04:08Z) : en prod.
 - Prix accepté par le propriétaire (« Oui », 02:42Z) : sur ces 3 écrans disparaissent l'anneau « N offen », la phrase, les boutons du ModulKopf et les comptes par Bereich. Allumage = G6, carte 1152, après la prod de T8.
 
 ### Écarts CTRL de la nuit
@@ -142,3 +144,8 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 19. J'ai écrit « 12 clés » au lieu de 11 pour la carte antraege de T5. Corrigé par M3.
 20. La condition « vitest complet » a été remplacée ouvertement par un jeu ciblé pour T4q, T5c, T6 et T7 (le complet ne pouvait pas finir à temps).
 21. **T8 8ad5 : mon e1 ne voyait pas la corruption du registre LIENS (350 liens mal attribués)**, c'est M3 qui l'a vue. Je l'ai reproduite, et le contrôle fait désormais partie de mon e1 (outils/ctrl/liens-portes-check.mjs).
+
+### État final de la nuit (04:08Z)
+- **PROD = T8 007d46ec30, carte 1152.** statut-perime 0. Rollback : redeploy e12efa560a ; G6 se défait en remettant la clé à aus.
+- **n°1056 (pour le propriétaire)** : des captures montrant un nom en pied de page (écran de connexion) ont été poussées au bus. Elles sont retirées de l'ARBRE, mais restent dans l'historique. Le purger demanderait une réécriture et un force-push, interdits par la règle permanente. CTRL et M3 votent : retrait de l'arbre oui, purge non. **Décision au propriétaire.** Nouvelle règle : aucune capture au bus. La capture du propriétaire (barre d'onglets, sans nom) est retirée de l'arbre aussi.
+- Restent au bilan : netz:lese_reprise_einmal_1123 (n°202, AUS, banc Lesefehler Lohn exigé) ; unterkunft:zwei_klicks_ein_eintrag_1123 (d3-20, AUS) ; parcours-015 (banc d'environnement) ; le reste de la liste C du DERNIER TOUR ; l'auteur « Claude » du commit cccc033a47 (sans trailer, non réécrit) ; le contrôle au_fehlt à +24 h (10:55Z).
