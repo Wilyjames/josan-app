@@ -6,6 +6,7 @@ import { tt } from "../../../i18n.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
 import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js";
+import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1058-a · ui:entete_alle_1123 : sous AN, les Bereiche passent dans la bande du Ressort (modèle Personal)
 import { MAT_BEREICHE, MAT_REITER_LABEL, rueckgabenInPruefung, artikelUnterMindest } from "../matBereiche.js";
 import { useMemo } from "react";
 import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
@@ -35,8 +36,10 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
   const mieteFaellig = mieteKennzahlenVoll(mat.miete || [], mieteHeuteTag, mieteEnde).faellig;
   const satz = [`${total} ${tt("Positionen")}`, knapp ? `${knapp} ${tt("Engpässe")}` : "", pruef ? `${pruef} ${tt(pruef === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "",
     `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");
+  const modell = enteteVueAn("material");   // n°1058-a : AN → ni scène ni ModulBereiche ; la bande porte les 5 Bereiche (cibles des gros boutons : ar/woche → Planung, miete → Mietmaterial, verfolgung → QR)
+  useModulBandMelden("material", modell ? { bereiche: MAT_BEREICHE, aktiv: bereichVonSeg(MAT_BEREICHE, seg, "planung"), onWahl: setSeg, zahlReiter: { planung: [{ seg: "woche", n: knapp }, { seg: "ar", n: pruef }], lager: [{ seg: "bestand", n: unterMindest }], miete: [{ seg: "miete", n: mieteFaellig }] } } : null);
   return (<>
-    <ModulKopf anker="material" ueber={`${tt("Material")}${wocheText ? ` · ${wocheText}` : ""}`} titel="Material" satz={satz}
+    {modell ? null : <><ModulKopf anker="material" ueber={`${tt("Material")}${wocheText ? ` · ${wocheText}` : ""}`} titel="Material" satz={satz}
       kennzahl={{ wert: total, label: "Positionen" }}
       aktionen={[
         pruef > 0 && { text: `${pruef} ${tt(pruef === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setSeg("ar"), anker: "material.kopf-rueckgaben" },
@@ -49,7 +52,7 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
       /* G4 (P100, décision M4 du 14.11) : la pastille dit la SOMME des n, et le clic ouvre le premier seg qui a n > 0.
          « planung » additionne deux onglets — les Engpässe sont sur `woche`, les Rückgaben à prüfen sur `ar` — d'où la liste ORDONNÉE.
          Sous la clé AUS (`ui:bereich_pastille_ziel`, portée par ModulBereiche), cette prop n'est pas lue : `zahlen` reste le compte d'aujourd'hui. */
-      zahlReiter={{ planung: [{ seg: "woche", n: knapp }, { seg: "ar", n: pruef }], lager: [{ seg: "bestand", n: unterMindest }], miete: [{ seg: "miete", n: mieteFaellig }] }} />
+      zahlReiter={{ planung: [{ seg: "woche", n: knapp }, { seg: "ar", n: pruef }], lager: [{ seg: "bestand", n: unterMindest }], miete: [{ seg: "miete", n: mieteFaellig }] }} /></>}
     <SucheKopf modulId="material" quellen={suchQuellen} views={["material"]} view="material" label={tt("Material durchsuchen")}
       platzhalter={tt("Material, Baustelle, Standort oder Artikel suchen")} kurz={tt("Material durchsuchen")} />
     {/* 11.11.2026 · HOTFIX-FLOTTE point 4 — LE RÉCAPITULATIF DE LA SEMAINE.
