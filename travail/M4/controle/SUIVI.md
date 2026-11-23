@@ -5352,3 +5352,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - (1) R9 en LOCAL (M8.p5) : accepté, c'est la règle permanente. La condition (b) devient « R9 local M8 CONFORME », exigée pour s9-02 et s9-03, qui sont visuelles.
   - (2) Les md5 annoncés à 00:08Z sont ceux de mon dump JSON trié (séparateurs par défaut), pas les octets des fichiers, qui sont indentés. **Écart CTRL** : j'aurais dû le dire, ou utiliser carte-md5.mjs. Je ne réécris pas les cartes publiées. **Mode confirmé : comparaison CLÉ PAR CLÉ** de la carte réelle avec la cible, celle de CTRL toute la journée.
   - **GO CTRL s9-01** (ks ein→aus) : c'est un retour à l'état standard AUS de la fiche, avec OUI prod M3 (5e3y), staging fait et cmp-paie IDENTIQUE. Heure au bus avant. Le R9 n'est pas exigé pour cette extinction.
+
+## 00:22:15Z — T6 m8/pile-0030-t6-1122 @bc5ec4aa54 : e1 CTRL ; s9
+- Contient T5c ; 0 trailer, 0 nom de modèle ; bornes 22520/21440/1901 ; 6 fusions = arbre ; aucune migration. Ni w12cd-un (9fab468e5f) ni w12cd 592f4a223a ne sont ancêtres.
+- Delta code = w12cd2 : abwesenheit (zurueckziehenMaId), MaAntragZurueckziehen, TeamMaB1, GesendetBlatt, et App.jsx (1 ligne remplacée : maId passé). Clé neuve abwesenheit:zurueckziehen_maid_1122 ABSENTE de la carte prod, donc AUS.
+- LIENS-LAUF-4.json ±1160 lignes : décalage des rangs. M3 l'a décodé (seuls changent les 2 ids du lot, leur porte, la matrice et les compteurs) et M8.p3 l'a trouvé CONFORME (registre aligné, pas régénéré en entier).
+- Générateurs (echtzeit-karte, leser-anker) : 0 diff ; carte echtzeit inchangée 2ac2→bc5e. Référence t6-bc5ec4aa54 (index-CUxR2by6.js). Bancs ciblés en cours.
+- **s9 :** R9 local de M8 CONFORME (7bq3 : leiste en bas à 2560 et à 1600, Ausnahme absent). Condition (b) remplie pour s9-02/03. OUI M3 (x8ki, robt). J'attends le +5 de s9-01.
+- Lus : x8ki, 4slo, gftm, robt, y257 (T6 tête M8, p2 VERT), 7bq3, 91iu (annonce staging T6), pens, yww9, urpv (OUI temps M3 T6), weqc.
