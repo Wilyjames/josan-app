@@ -527,3 +527,14 @@ T7 606 d3-05 (relecture)	m8/nuit-uk-leere-eingabe-1123
 T7 606 d3-09 (relecture)	m8/nuit-anschlag-spur-1123
 T7 606 d3-22 (relecture)	m8/nuit-dc-zeiger-zeile-1123
 T7 606 d3-04 (relecture)	m8/nuit-uk-tag-haus-fehlt-1123
+NE PAS POSER : doublon d3-23 (M3 gardé)	m8/nuit-fg-geklaert-id-1123
+NE PAS POSER : doublon d3-05 (M3 gardé)	m8/nuit-uk-leere-eingabe-1123
+NE PAS POSER : doublon d3-04 (M3 gardé)	m8/nuit-uk-tag-haus-fehlt-1123
+T7 606 d3-23 M3 (k97p M8 CONFORME)	m3/w10-606-d323-1123
+T7 606 d3-05 M3 (k97p M8 CONFORME)	m3/w10-606-d305-1123
+T7 606 d3-04 M3 (k97p M8 CONFORME)	m3/w12-606-d304-1123
+T7 606 d3-16 M3 (k97p M8 CONFORME)	m3/w13-606-d316-1123
+T7 606 d3-20 p9 (relecture)	m8/nuit-deux-lits-1123
+T7 606 d3-21 p9 (relecture)	m8/nuit-fahrer-selbst-1123
+T7 n°1055 hotfix entête (en cours)	m8/nuit-entete-modell-1123
+T7 n°283 druck dunkel (en cours)	m8/nuit-druck-dunkel-1123
