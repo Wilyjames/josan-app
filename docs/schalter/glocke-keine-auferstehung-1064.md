@@ -44,7 +44,7 @@ select md5(prosrc) from pg_proc where oid = to_regprocedure('public.glocke_sende
 ```sql
 update public.app_config set value = value || '{"glocke:keine_auferstehung_1064": "an"}'::jsonb where key = 'read_from';
 ```
-Rollback: remove the key (or any value other than `"an"`). Full rollback: the inverse file.
+Rollback: set the value to `"aus"` with the same kind of UPDATE (`value || '{"glocke:keine_auferstehung_1064": "aus"}'::jsonb`), never remove the key, never DELETE. Full rollback: the inverse file `supabase/rollback/20261123190000_glocke_garde_auferstehung_inverse.sql` (played on staging 23.11 19:27Z).
 
 ## Test
 `src/__tests__/m8-1064/glocke-garde-auferstehung-pglite.test.js` (all migrations replayed, RLS, real RPCs): GREEN 11/11; RED 2/11 with the old body in place of the migration (the md5, and the identical resend under `"an"`). Neighbouring glocke PGlite benches: 14 files, 164/164 green.
