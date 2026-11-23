@@ -44,3 +44,14 @@ Lecture M6 (plan dans DERNIER-TOUR-1123.md) :
 - les 68 = toutes les lignes de SUIVI-LOTS qui ne sont ni en prod, ni absorbées, ni couvertes, ni fermées, ni « votre décision » → UN dernier train **T7**, sur T6 ;
 - « même ce qui n'est pas allumé doit être allumé » = les **51 clés « en prod, à allumer »** (aucune n'est dans la liste des clés interdites) → une **chaîne d'allumage** par groupes, avec carte cible CTRL, R9 local M8 et OUI M3 pour celles qui touchent la paie ;
 - les clés de la liste interdite et les clés déjà tranchées NON par le propriétaire (Sie, santé Teamleiter, verlauf:ganz, ort_teilname, app_config_wache, perf ×5, zf_mineurs, urlaub_kuerzung, teamleiter_lesen, lohn_verdeckt sans kv) **restent AUS** : chacune a une raison écrite (risque paie, données de santé, ou mesure impossible). Elles ne s'allument que sur un ordre écrit du propriétaire, clé par clé.
+
+## 23.11.2026 00:54Z — ordre écrit du propriétaire (mot pour mot), inscrit par M6 à 00:54:41Z
+
+> Mes 2 a d3cider tu tranche srlon ton vorschlag.. Ça serait quand en production?
+
+Les 2 décisions ouvertes, tranchées par M6 selon sa recommandation :
+
+| n° | Question | Décision M6 | Suite |
+|---|---|---|---|
+| 648 | « Psychologische Untersuchung » obligatoire pour tout le monde (verwaltung/repository.js:381) | **on GARDE la prod telle qu'elle est** (obligatoire), car il n'existe aucun texte du propriétaire pour l'alléger (M3 78l3) ; l'ancienne branche feat/qcm-pa1 ne se pose pas | rien à poser ; n°648 FERMÉ |
+| liste C | les clés qui restent AUS (liste interdite, NON du propriétaire, NON paie de M3) | **elles restent AUS** (risque paie, données de santé, ou pas de preuve) | au bilan ; une clé ne s'allume que sur un ordre écrit, clé par clé |
