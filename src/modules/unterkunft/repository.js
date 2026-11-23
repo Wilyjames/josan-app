@@ -34,7 +34,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
 import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt, bettGlockeTraeger } from "./bettGlocke.js";
-import { schalterAn } from "../../data/backendFlag.js"; import { meldenOhneHausPruefen } from "./meldenNurMitHaus.js";   // UK-11 : unterkunft:austritt_monat_zu
+import { schalterAn } from "../../data/backendFlag.js"; import { meldenOhneHausPruefen } from "./meldenNurMitHaus.js"; import { belegungZwilling, zahlungZwilling } from "./zweiKlicks.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
 // une seule valeur, une seule autorité (voir _entscheidungRegeln.lesen).
@@ -385,7 +385,7 @@ const _roh = {
     //  re-sonne : la cloche du premier geste est deja partie.
     // ============================================================
     const ruf = clean(clientRequestId) || null;
-    const schon = ruf && (u.belegungen || []).find((x) => x && x.clientRequestId === ruf);
+    const schon = ruf ? (u.belegungen || []).find((x) => x && x.clientRequestId === ruf) : belegungZwilling(u, { maId, name, von, bis, bett });   // n°606 d3-20 : SANS clef seulement, la même occupation est rendue ; une clef neuve est un geste neuf (revue M3 ; AUS unterkunft:zwei_klicks_ein_eintrag_1123)
     if (schon) {
       const kSchon = bettKonflikte(u, schon, { ausser: schon.id });
       const hSchon = hausKonflikte(alt, schon, { ausserHaus: id, ausser: schon.id });
@@ -694,7 +694,7 @@ const _roh = {
     //  fait » d'un geste que la maison n'autorise plus.
     // ============================================================
     const ruf = clean(clientRequestId) || null;
-    const schon = ruf && (u.zahlungen || []).find((x) => x && x.clientRequestId === ruf);
+    const schon = ruf ? (u.zahlungen || []).find((x) => x && x.clientRequestId === ruf) : zahlungZwilling(u, { monat, betrag, bezahltAm: bezahltAm || heuteIso(), notiz });   // n°606 d3-20 : SANS clef seulement, le même paiement est rendu ; deux locataires, deux clefs = deux loyers (revue M3 ; AUS unterkunft:zwei_klicks_ein_eintrag_1123)
     if (schon) return schon;
     const z = { id: rid(), clientRequestId: ruf, monat, betrag: +betrag,
       bezahltAm: bezahltAm || heuteIso(), notiz, akteur: akteur || "Verwaltung" };
