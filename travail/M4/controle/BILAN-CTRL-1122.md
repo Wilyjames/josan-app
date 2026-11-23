@@ -110,3 +110,35 @@ Chaque clé a eu sa carte cible CTRL et un +5 comparé clé par clé. Toutes les
 - **Hors prod, au bilan :** w12cd (zurueckziehen par fiche, refait), w13e (durcissement des bancs zf), les 3 rouges T1 (corrigés, en T6), n°1040 et n°1035 (décision du propriétaire), lohn:teamleiter_lesen, zeit:zf_mineurs, netz:app_config_wache, les clés éteintes de la section 3.
 - **Un « T6 » n'est pas décidé** (il faut un 2/3 écrit).
 - **À faire :** le contrôle au_fehlt à +24 h, le 23.11 à 10:55Z ; le jeu large complet sur la prod ; les 334 accusés en retard, un par un.
+
+
+## 8. Nuit du 23.11 (après T5c) — complément
+
+### Posé en prod
+| Geste | Tête / carte | Contenu | Contrôle CTRL |
+|---|---|---|---|
+| s9-01 / s9-02 / s9-03 (00:25–00:51Z) | carte 1119 → 1121 | n°1040 kraftstoff:rueckzahlung_ausnahme ein→aus ; n°1035 leiste GF en bas (unten, puis 1119) | +5 = cible à chaque fois |
+| T6 (01:10Z) | bc5ec4aa54 | w12cd2 (zurueckziehen par fiche, clé AUS), w13e, les 3 bancs rouges de T1 (S018-3, k3-w1h, k4) | 140/140, carte inchangée |
+| G1 → G1b (01:33–02:18Z) | carte 1121 → 1143 | les 18 clés « à allumer » du DERNIER TOUR qui étaient encore absentes (33 sur 51 étaient déjà « an »), 523 (cmp réel), n°1008 urlaub:op_gedaechtnis, les 3 clés de n°1025 | +5 = cible à chaque fois |
+| T7 (02:32Z) | e12efa560a | n°606 (t7c), d3-16, n°202 lese_reprise (AUS), n°734, n°528 | 140/140, carte inchangée |
+| G5 (03:06Z) | carte 1151 | les 8 clés neuves de T7 (netz:lese_reprise_einmal reste AUS, bilan) | +5 = cible |
+
+### Vérifié et fermé
+- **n°1047** (edge ks-schaetz-waechter) : t40 vert depuis w10e2 (T5c). e1 de l'edge CONFORME sur bc5e ; interdiction de déploiement levée sous conditions (M3 conseille de ne pas redéployer cette nuit).
+- **n°1051** : jeu large complet (2511 fichiers) sur la prod T6, 2503 verts. 7 rouges réels datés (1 dès v8j, 5 depuis T1, 1 après T2a), plus 1 d'environnement. Tous sont des gardes de texte ; leurs correctifs partent en T8.
+- **Section D** : les 25 absorbés provisoires sont ABSORBÉ CONFIRMÉ (lignes absentes lues ; 873 et 777 vérifiés à la main).
+- **n°283** (impression du thème sombre) : ABSORBÉ par n°299, vérifié (code en prod, bancs verts sur bc5e).
+- **n°472** : effet paie réel relevé par CTRL (istGilt ne relève plus un refus repris). OUI paie M3 écrit nommant l'effet, banc AN 13/13, puis allumage en G2.
+
+### Ordre direct du propriétaire à CTRL : HOTFIX ENTÊTE (n°1055)
+- Kraftstoff, Unterkunft et Projekt doivent suivre le modèle de la bande Personal. Diagnostic CTRL : zentraleBand.css:9 cache les onglets d'une bande data-kompakt + data-einzeln.
+- Lot M8 sous la clé ui:entete_modell_1123 (AUS), k97p M3, R9 local CONFORME. Il part dans **T8, le dernier train**.
+- Prix accepté par le propriétaire (« Oui », 02:42Z) : sur ces 3 écrans disparaissent l'anneau « N offen », la phrase, les boutons du ModulKopf et les comptes par Bereich. Allumage = G6, carte 1152, après la prod de T8.
+
+### Écarts CTRL de la nuit
+16. J'ai levé trop vite mon À REPRENDRE sur T5b : c'est M8 qui a vu le changement de comportement. Corrigé.
+17. J'ai annoncé des md5 de cartes calculés sur un dump trié, pas sur les fichiers. La comparaison est passée clé à clé.
+18. J'ai d'abord dit PROPRE-ASM-40.md « introuvable » : ma recherche était tronquée. Corrigé dans la minute.
+19. J'ai écrit « 12 clés » au lieu de 11 pour la carte antraege de T5. Corrigé par M3.
+20. La condition « vitest complet » a été remplacée ouvertement par un jeu ciblé pour T4q, T5c, T6 et T7 (le complet ne pouvait pas finir à temps).
+21. **T8 8ad5 : mon e1 ne voyait pas la corruption du registre LIENS (350 liens mal attribués)**, c'est M3 qui l'a vue. Je l'ai reproduite, et le contrôle fait désormais partie de mon e1 (outils/ctrl/liens-portes-check.mjs).
