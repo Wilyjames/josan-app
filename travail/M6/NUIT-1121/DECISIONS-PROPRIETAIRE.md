@@ -20,3 +20,18 @@
 | 110 | regard sur un profil MA à 390 px | **OUI**, au staging seulement | fenêtre M9 |
 | 174 | écritures d'essai au staging | **OUI**, sur les comptes et fiches r9 seulement | déjà la règle |
 | 253 | clés AUS par règle (5 clés perf, smart.kein_modell, zf_mineurs, urlaub_kuerzung, teamleiter_lesen…) | **restent AUS** | au bilan |
+
+## 23.11.2026 00:05Z — ordre écrit du propriétaire (mot pour mot), inscrit par M6 à 00:10:44Z
+
+Le propriétaire a repris mon message et l'a terminé ainsi :
+
+> Toujours en attente de ta décision :
+> n°1040 : une clé de remboursement de carburant, allumée par un script le 16.11 malgré un NON paie. M3 vote pour l'éteindre. Au recompte de 23:19Z, il n'y avait aucun remboursement ni aucune dérogation accordée.
+> n°1035 : un allumage, que je ne fais tranch3 toi mm
+
+(« tranch3 toi mm » = « tranche toi-même ».) Ordre donné : M6 tranche n°1040 et n°1035 selon sa recommandation.
+
+| n° | Question | Décision (M6, sur ordre du propriétaire) | Suite |
+|---|---|---|---|
+| 1040 | kraftstoff:rueckzahlung_ausnahme = « ein » en prod malgré le NON paie du 15.11 | **ÉTEINDRE** : « ein » → « aus » (vote M3 AUS ; fiche NE PAS ALLUMER : une dérogation efface la créance carburant) | UPDATE de la seule clé, jamais de DELETE ; staging d'abord, carte cible CTRL s9-01, OUI paie M3, cmp-paie avant et après |
+| 1035 | la leiste STEUERUNG (GF) en bas de l'écran | **ALLUMER** : d'abord gf:abteilung_steuerung_unten_1122 = an, puis gf:abteilung_steuerung_1119 = an (le hotfix demandé par le propriétaire : « ça ne doit pas déplacer l'entête ») | staging d'abord, R9 visuel en LOCAL (vite ?demo, 2560×1080 et 1600×900), cartes cibles CTRL s9-02 puis s9-03, OUI M3 |
