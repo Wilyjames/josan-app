@@ -1,0 +1,16 @@
+
+ RUN  v4.1.11 /home/user/r9
+
+ ✓ |baenke| src/__tests__/m8-nuit-1122/werksreset-uk-probleme-schalter.test.js > M8 1122 · werksReset × state:unterkunft_probleme, sous demo:werksreset_uk_probleme_1122 > ① AUS (absent) : la clé survit, octet pour octet ; la liste et le compte du journal sont ceux d'hier 302ms
+ ✓ |baenke| src/__tests__/m8-nuit-1122/werksreset-uk-probleme-schalter.test.js > M8 1122 · werksReset × state:unterkunft_probleme, sous demo:werksreset_uk_probleme_1122 > ① AUS (« aus ») : la clé survit, octet pour octet ; la liste et le compte du journal sont ceux d'hier 13ms
+ ✓ |baenke| src/__tests__/m8-nuit-1122/werksreset-uk-probleme-schalter.test.js > M8 1122 · werksReset × state:unterkunft_probleme, sous demo:werksreset_uk_probleme_1122 > ① AUS (« ein » (pas « an »)) : la clé survit, octet pour octet ; la liste et le compte du journal sont ceux d'hier 4ms
+ ✓ |baenke| src/__tests__/m8-nuit-1122/werksreset-uk-probleme-schalter.test.js > M8 1122 · werksReset × state:unterkunft_probleme, sous demo:werksreset_uk_probleme_1122 > ② AUS : la photo d'avant le ménage porte déjà la clé (rien ne change de ce côté) 4ms
+ ✓ |baenke| src/__tests__/m8-nuit-1122/werksreset-uk-probleme-schalter.test.js > M8 1122 · werksReset × state:unterkunft_probleme, sous demo:werksreset_uk_probleme_1122 > ③ AN : après werksReset, state:unterkunft_probleme est vide (comme sa sœur) et lisible 6ms
+ ✓ |baenke| src/__tests__/m8-nuit-1122/werksreset-uk-probleme-schalter.test.js > M8 1122 · werksReset × state:unterkunft_probleme, sous demo:werksreset_uk_probleme_1122 > ④ AN : la photo prise AVANT le ménage porte les cas — l'acte reste réversible 3ms
+ ✓ |baenke| src/__tests__/m8-nuit-1122/werksreset-uk-probleme-schalter.test.js > M8 1122 · werksReset × state:unterkunft_probleme, sous demo:werksreset_uk_probleme_1122 > ⑤ AN : le journal compte une zone de plus, la liste exportée d'hier ne bouge pas 4ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  10:29:32
+   Duration  2.64s (transform 1.73s, setup 550ms, import 1.65s, tests 338ms, environment 0ms)
+

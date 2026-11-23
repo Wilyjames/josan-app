@@ -1,0 +1,24 @@
+
+ RUN  v4.1.11 /home/user/r9
+
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > préalables du jeu > stornoMaterial retient les 3 Schichten annulées (W47 : 1, W46 : 2) 2ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AUS (clé absente, "aus", "ein") : la prod d'aujourd'hui, octet pour octet > valeur undefined : bandeau Woche, cascade, positionen, bestand identiques à 444f0ee967 10ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AUS (clé absente, "aus", "ein") : la prod d'aujourd'hui, octet pour octet > valeur "aus" : bandeau Woche, cascade, positionen, bestand identiques à 444f0ee967 4ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AUS (clé absente, "aus", "ein") : la prod d'aujourd'hui, octet pour octet > valeur "ein" : bandeau Woche, cascade, positionen, bestand identiques à 444f0ee967 4ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AUS (clé absente, "aus", "ein") : la prod d'aujourd'hui, octet pour octet > valeur "AN" : bandeau Woche, cascade, positionen, bestand identiques à 444f0ee967 4ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AUS (clé absente, "aus", "ein") : la prod d'aujourd'hui, octet pour octet > le texte d'aujourd'hui reste la branche AUS (rien n'est réécrit hors de la clé) 1ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AN ("an") — material-4 : l'onglet Woche ne compte que la semaine affichée > bandeau Woche : 1 annulation (W47), pas 3 2ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AN ("an") — material-4 : l'onglet Woche ne compte que la semaine affichée > sans semaine (week null) : toutes, comme aujourd'hui 1ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AN ("an") — material-4 : l'onglet Woche ne compte que la semaine affichée > la cascade de l'onglet Bestand lit toutes les annulations (stornoMat), le bandeau Woche stornoMatWoche 3ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AN — D7 : une ligne par Material et Baustelle (la plus récente) > Kegel BS Nord une fois (le 20.11), Kegel BS Süd une fois (le 18.11), Bake defekt une fois 2ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AN — D7 : une ligne par Material et Baustelle (la plus récente) > AUS pour comparer : une ligne par jour planifié (Kegel BS Nord 3 fois) 2ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AN — material-6 : verbrauch30 produit du tiroir mat.verbrauch > Sprühfarbe 10 (6 + 4, sans storniert ni hors fenêtre), Kegel 3, Folie 0 (consommable sans ligne), Bake inconnue (durable) 3ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AN — material-6 : verbrauch30 produit du tiroir mat.verbrauch > les mouvements de `bewegungen` ne comptent pas (l'ancienne source) 2ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AN — material-6 : verbrauch30 produit du tiroir mat.verbrauch > tiroir pas encore lu (laedt) : inconnu partout, jamais un zéro inventé 2ms
+ ✓ |baenke| src/__tests__/m8-material-woche-verbrauch-1122/material-woche-verbrauch.test.js > AN — material-6 : verbrauch30 produit du tiroir mat.verbrauch > le reste de la ligne bestand ne bouge pas (menge, minMenge, nom) 3ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  10:29:28
+   Duration  2.92s (transform 1.91s, setup 549ms, import 2.20s, tests 51ms, environment 0ms)
+

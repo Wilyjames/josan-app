@@ -1,0 +1,20 @@
+
+ RUN  v4.1.11 /home/user/r9
+
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · `belegen` (clé AN) > deux appels séquentiels identiques posent UNE occupation, sans avis contre soi-même 11ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · `belegen` (clé AN) > deux clics en vol non plus 1ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · `belegen` (clé AN) > le légitime passe : autre personne, autre arrivée, autre lit = quatre séjours, conflit règle 15 toujours signalé 3ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · `zahlungErfassen` (clé AN) > le même encaissement deux fois est UN encaissement ; le solde du même mois passe 1ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · `zahlungErfassen` (clé AN) > deux clics en vol n'encaissent qu'une fois 1ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · `zahlungErfassen` (clé AN) > un montant, un jour, une note différents restent quatre paiements 1ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · une clientRequestId NEUVE est un geste neuf (revue M3, clé AN) > deux clés différentes, même séjour → deux occupations 1ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · une clientRequestId NEUVE est un geste neuf (revue M3, clé AN) > deux clés différentes, même loyer (deux locataires, même jour) → deux paiements 1ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · une clientRequestId NEUVE est un geste neuf (revue M3, clé AN) > la même clé reste un seul geste ; sans clé, le double clic reste un seul 1ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · clé AUS = d'avant > sans la clé, deux envois identiques empilent encore (occupation et paiement) 1ms
+ ✓ |baenke| src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js > d3-20 · clé AUS = d'avant > et le clientRequestId garde toujours, clé ou non 1ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  10:29:23
+   Duration  4.87s (transform 3.60s, setup 549ms, import 4.14s, tests 25ms, environment 0ms)
+

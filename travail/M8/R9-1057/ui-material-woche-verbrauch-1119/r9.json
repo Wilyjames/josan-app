@@ -1,0 +1,119 @@
+{
+ "390": {
+  "pageerror": [],
+  "AUS": {
+   "matWocheAn": false,
+   "bandeauWoche": 3,
+   "cascadeBestand": 3,
+   "positionen": 6,
+   "positionenDetail": [
+    "Kegel@BS Nord",
+    "Kegel@BS Nord",
+    "Kegel@BS Süd",
+    "Bake@BS Nord",
+    "Kegel@BS Süd",
+    "Kegel@BS Nord"
+   ],
+   "verbrauch30": [
+    "Kegel=undefined",
+    "Bake=undefined",
+    "Sprühfarbe=undefined",
+    "Folie=undefined"
+   ],
+   "lage": {
+    "ueberbestand": false,
+    "nieVerbraucht": false,
+    "laenge": 628,
+    "kegelNord": 1,
+    "lignes": 14,
+    "extrait": "BESTANDSLAGE418 Einheiten Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht. 378Verfügbar 38Geliefert 2Defekt 378frei verfügbar 38gebunden VOR DEM NEU-AUSGEBEN Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nac"
+   }
+  },
+  "AN": {
+   "matWocheAn": true,
+   "bandeauWoche": 1,
+   "cascadeBestand": 3,
+   "positionen": 3,
+   "positionenDetail": [
+    "Kegel@BS Nord",
+    "Kegel@BS Süd",
+    "Bake@BS Nord"
+   ],
+   "verbrauch30": [
+    "Kegel=3",
+    "Bake=undefined",
+    "Sprühfarbe=10",
+    "Folie=0"
+   ],
+   "lage": {
+    "ueberbestand": true,
+    "nieVerbraucht": true,
+    "laenge": 774,
+    "kegelNord": 1,
+    "lignes": 18,
+    "extrait": "BESTANDSLAGE394 Einheiten Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht. 378Verfügbar 14Geliefert 2Defekt 378frei verfügbar 14gebunden VOR DEM NEU-AUSGEBEN Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nac"
+   }
+  }
+ },
+ "2560": {
+  "pageerror": [],
+  "AUS": {
+   "matWocheAn": false,
+   "bandeauWoche": 3,
+   "cascadeBestand": 3,
+   "positionen": 6,
+   "positionenDetail": [
+    "Kegel@BS Nord",
+    "Kegel@BS Nord",
+    "Kegel@BS Süd",
+    "Bake@BS Nord",
+    "Kegel@BS Süd",
+    "Kegel@BS Nord"
+   ],
+   "verbrauch30": [
+    "Kegel=undefined",
+    "Bake=undefined",
+    "Sprühfarbe=undefined",
+    "Folie=undefined"
+   ],
+   "lage": {
+    "ueberbestand": false,
+    "nieVerbraucht": false,
+    "laenge": 628,
+    "kegelNord": 1,
+    "lignes": 14,
+    "extrait": "BESTANDSLAGE418 Einheiten Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht. 378Verfügbar 38Geliefert 2Defekt 378frei verfügbar 38gebunden VOR DEM NEU-AUSGEBEN Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nac"
+   }
+  },
+  "AN": {
+   "matWocheAn": true,
+   "bandeauWoche": 1,
+   "cascadeBestand": 3,
+   "positionen": 3,
+   "positionenDetail": [
+    "Kegel@BS Nord",
+    "Kegel@BS Süd",
+    "Bake@BS Nord"
+   ],
+   "verbrauch30": [
+    "Kegel=3",
+    "Bake=undefined",
+    "Sprühfarbe=10",
+    "Folie=0"
+   ],
+   "lage": {
+    "ueberbestand": true,
+    "nieVerbraucht": true,
+    "laenge": 774,
+    "kegelNord": 1,
+    "lignes": 18,
+    "extrait": "BESTANDSLAGE394 Einheiten Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht. 378Verfügbar 14Geliefert 2Defekt 378frei verfügbar 14gebunden VOR DEM NEU-AUSGEBEN Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nac"
+   }
+  }
+ },
+ "base": "007d46ec30",
+ "carteCles": 1152,
+ "dansCarteProd": false,
+ "blockiert": 0,
+ "nonGet": 0
+}

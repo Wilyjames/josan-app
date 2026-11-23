@@ -1,0 +1,353 @@
+{
+ "390": {
+  "r": {
+   "AUS": {
+    "o1": {
+     "schalter": false,
+     "belegen_doppel_sans_clef": 2,
+     "b2_doppelt": false,
+     "belegungen_total": 5,
+     "belegen_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "zahlung_doppel_sans_clef": 2,
+     "zahlungen_total": 5,
+     "zahlungen_summe": 2000,
+     "zahlung_ok": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "glocken": 8
+    },
+    "o5": {
+     "ok": true,
+     "listeLen": 70,
+     "exportLen": 70,
+     "listeHatUk": false,
+     "deltaListe": [],
+     "lohnDansDelta": [],
+     "lohnDansListe": [],
+     "ukApres": "{\"probleme\":[{\"id\":\"up-t1\",\"maId\":\"ma-t9\",\"von\":\"Probe Person\",\"text\":\"Heizung kalt\",\"status\":\"offen\"}]}",
+     "fgApres": "{}",
+     "lohnSentinellesApres": {
+      "lohn:test_sentinelle_a": "{\"sentinelle\":\"lohn:test_sentinelle_a\"}",
+      "lohn:test_sentinelle_b": "{\"sentinelle\":\"lohn:test_sentinelle_b\"}"
+     },
+     "backupPorteUk": true
+    },
+    "o2": {
+     "schalter": false,
+     "sakraMaid1121": true,
+     "lecteursAppJsx": 3,
+     "A_vraiSakra": true,
+     "B_homonyme": true,
+     "C_autre": false,
+     "app_A": true,
+     "app_B": true,
+     "app_C": false,
+     "prodNom_B": true
+    },
+    "o4": {
+     "matWocheAn": false,
+     "bandeauWoche": 3,
+     "cascadeBestand": 3,
+     "positionen": 6,
+     "positionenDetail": [
+      "Kegel@BS Nord",
+      "Kegel@BS Nord",
+      "Kegel@BS Süd",
+      "Bake@BS Nord",
+      "Kegel@BS Süd",
+      "Kegel@BS Nord"
+     ],
+     "verbrauch30": [
+      "Kegel=undefined",
+      "Bake=undefined",
+      "Sprühfarbe=undefined",
+      "Folie=undefined"
+     ],
+     "lage": {
+      "ueberbestand": false,
+      "nieVerbraucht": false,
+      "laenge": 628,
+      "kegelNord": 1,
+      "lignes": 14,
+      "extrait": "BESTANDSLAGE418 Einheiten Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht. 378Verfügbar 38Geliefert 2Defekt 378frei verfügbar 38gebunden VOR DEM NEU-AUSGEBEN Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nac"
+     }
+    }
+   },
+   "AN": {
+    "o1": {
+     "schalter": true,
+     "belegen_doppel_sans_clef": 1,
+     "b2_doppelt": true,
+     "belegungen_total": 4,
+     "belegen_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "zahlung_doppel_sans_clef": 1,
+     "zahlungen_total": 4,
+     "zahlungen_summe": 1600,
+     "zahlung_ok": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "glocken": 6
+    },
+    "o5": {
+     "ok": true,
+     "listeLen": 71,
+     "exportLen": 70,
+     "listeHatUk": true,
+     "deltaListe": [
+      "state:unterkunft_probleme"
+     ],
+     "lohnDansDelta": [],
+     "lohnDansListe": [],
+     "ukApres": "{}",
+     "fgApres": "{}",
+     "lohnSentinellesApres": {
+      "lohn:test_sentinelle_a": "{\"sentinelle\":\"lohn:test_sentinelle_a\"}",
+      "lohn:test_sentinelle_b": "{\"sentinelle\":\"lohn:test_sentinelle_b\"}"
+     },
+     "backupPorteUk": true
+    },
+    "o2": {
+     "schalter": true,
+     "sakraMaid1121": true,
+     "lecteursAppJsx": 3,
+     "A_vraiSakra": true,
+     "B_homonyme": false,
+     "C_autre": false,
+     "app_A": true,
+     "app_B": false,
+     "app_C": false,
+     "prodNom_B": true
+    },
+    "o4": {
+     "matWocheAn": true,
+     "bandeauWoche": 1,
+     "cascadeBestand": 3,
+     "positionen": 3,
+     "positionenDetail": [
+      "Kegel@BS Nord",
+      "Kegel@BS Süd",
+      "Bake@BS Nord"
+     ],
+     "verbrauch30": [
+      "Kegel=3",
+      "Bake=undefined",
+      "Sprühfarbe=10",
+      "Folie=0"
+     ],
+     "lage": {
+      "ueberbestand": true,
+      "nieVerbraucht": true,
+      "laenge": 774,
+      "kegelNord": 1,
+      "lignes": 18,
+      "extrait": "BESTANDSLAGE394 Einheiten Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht. 378Verfügbar 14Geliefert 2Defekt 378frei verfügbar 14gebunden VOR DEM NEU-AUSGEBEN Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nac"
+     }
+    }
+   }
+  },
+  "fehler": []
+ },
+ "2560": {
+  "r": {
+   "AUS": {
+    "o1": {
+     "schalter": false,
+     "belegen_doppel_sans_clef": 2,
+     "b2_doppelt": false,
+     "belegungen_total": 5,
+     "belegen_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "zahlung_doppel_sans_clef": 2,
+     "zahlungen_total": 5,
+     "zahlungen_summe": 2000,
+     "zahlung_ok": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "glocken": 8
+    },
+    "o5": {
+     "ok": true,
+     "listeLen": 70,
+     "exportLen": 70,
+     "listeHatUk": false,
+     "deltaListe": [],
+     "lohnDansDelta": [],
+     "lohnDansListe": [],
+     "ukApres": "{\"probleme\":[{\"id\":\"up-t1\",\"maId\":\"ma-t9\",\"von\":\"Probe Person\",\"text\":\"Heizung kalt\",\"status\":\"offen\"}]}",
+     "fgApres": "{}",
+     "lohnSentinellesApres": {
+      "lohn:test_sentinelle_a": "{\"sentinelle\":\"lohn:test_sentinelle_a\"}",
+      "lohn:test_sentinelle_b": "{\"sentinelle\":\"lohn:test_sentinelle_b\"}"
+     },
+     "backupPorteUk": true
+    },
+    "o2": {
+     "schalter": false,
+     "sakraMaid1121": true,
+     "lecteursAppJsx": 3,
+     "A_vraiSakra": true,
+     "B_homonyme": true,
+     "C_autre": false,
+     "app_A": true,
+     "app_B": true,
+     "app_C": false,
+     "prodNom_B": true
+    },
+    "o4": {
+     "matWocheAn": false,
+     "bandeauWoche": 3,
+     "cascadeBestand": 3,
+     "positionen": 6,
+     "positionenDetail": [
+      "Kegel@BS Nord",
+      "Kegel@BS Nord",
+      "Kegel@BS Süd",
+      "Bake@BS Nord",
+      "Kegel@BS Süd",
+      "Kegel@BS Nord"
+     ],
+     "verbrauch30": [
+      "Kegel=undefined",
+      "Bake=undefined",
+      "Sprühfarbe=undefined",
+      "Folie=undefined"
+     ],
+     "lage": {
+      "ueberbestand": false,
+      "nieVerbraucht": false,
+      "laenge": 628,
+      "kegelNord": 1,
+      "lignes": 14,
+      "extrait": "BESTANDSLAGE418 Einheiten Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht. 378Verfügbar 38Geliefert 2Defekt 378frei verfügbar 38gebunden VOR DEM NEU-AUSGEBEN Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nac"
+     }
+    }
+   },
+   "AN": {
+    "o1": {
+     "schalter": true,
+     "belegen_doppel_sans_clef": 1,
+     "b2_doppelt": true,
+     "belegungen_total": 4,
+     "belegen_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "zahlung_doppel_sans_clef": 1,
+     "zahlungen_total": 4,
+     "zahlungen_summe": 1600,
+     "zahlung_ok": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "glocken": 6
+    },
+    "o5": {
+     "ok": true,
+     "listeLen": 71,
+     "exportLen": 70,
+     "listeHatUk": true,
+     "deltaListe": [
+      "state:unterkunft_probleme"
+     ],
+     "lohnDansDelta": [],
+     "lohnDansListe": [],
+     "ukApres": "{}",
+     "fgApres": "{}",
+     "lohnSentinellesApres": {
+      "lohn:test_sentinelle_a": "{\"sentinelle\":\"lohn:test_sentinelle_a\"}",
+      "lohn:test_sentinelle_b": "{\"sentinelle\":\"lohn:test_sentinelle_b\"}"
+     },
+     "backupPorteUk": true
+    },
+    "o2": {
+     "schalter": true,
+     "sakraMaid1121": true,
+     "lecteursAppJsx": 3,
+     "A_vraiSakra": true,
+     "B_homonyme": false,
+     "C_autre": false,
+     "app_A": true,
+     "app_B": false,
+     "app_C": false,
+     "prodNom_B": true
+    },
+    "o4": {
+     "matWocheAn": true,
+     "bandeauWoche": 1,
+     "cascadeBestand": 3,
+     "positionen": 3,
+     "positionenDetail": [
+      "Kegel@BS Nord",
+      "Kegel@BS Süd",
+      "Bake@BS Nord"
+     ],
+     "verbrauch30": [
+      "Kegel=3",
+      "Bake=undefined",
+      "Sprühfarbe=10",
+      "Folie=0"
+     ],
+     "lage": {
+      "ueberbestand": true,
+      "nieVerbraucht": true,
+      "laenge": 774,
+      "kegelNord": 1,
+      "lignes": 18,
+      "extrait": "BESTANDSLAGE394 Einheiten Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht. 378Verfügbar 14Geliefert 2Defekt 378frei verfügbar 14gebunden VOR DEM NEU-AUSGEBEN Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nac"
+     }
+    }
+   }
+  },
+  "fehler": []
+ },
+ "base": "007d46ec30",
+ "carteCles": 1152,
+ "prodHat": {
+  "o1": false,
+  "o4": false,
+  "o5": false,
+  "o2": false
+ },
+ "prealable_o2_sakra_maid_1121": "an",
+ "blockiert": 0,
+ "nonGet": []
+}

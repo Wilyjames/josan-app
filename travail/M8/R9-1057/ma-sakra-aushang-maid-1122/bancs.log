@@ -1,0 +1,15 @@
+
+ RUN  v4.1.11 /home/user/r9
+
+ ✓ |baenke| src/__tests__/m3-w5-1122/sakra-aushang-maid.test.jsx > n°1038 · homonyme B (pas Sakra) — clé AN > le module existe et juge au maId : A Sakra, B non 8ms
+ ✓ |baenke| src/__tests__/m3-w5-1122/sakra-aushang-maid.test.jsx > n°1038 · homonyme B (pas Sakra) — clé AN > TeamRestZaehler : B n'est pas lecteur Sakra (Brett) et le Sakra-Kanal ne compte pas pour lui 8ms
+ ✓ |baenke| src/__tests__/m3-w5-1122/sakra-aushang-maid.test.jsx > n°1038 · homonyme B (pas Sakra) — clé AN > App.jsx : les trois lecteurs passent par la clé (heuteQuellen, MaAnschlaege ×2), plus aucun au nom seul 12ms
+ ✓ |baenke| src/__tests__/m3-w5-1122/sakra-aushang-maid.test.jsx > n°1038 · AUS = hier > clé absente (même avec ma:sakra_maid_1121 an) : B est Sakra par le nom, comme aujourd'hui 2ms
+ ✓ |baenke| src/__tests__/m3-w5-1122/sakra-aushang-maid.test.jsx > n°1038 · AUS = hier > seule la valeur « an » allume 0ms
+ ✓ |baenke| src/__tests__/m3-w5-1122/sakra-aushang-maid.test.jsx > n°1038 · AUS = hier > la branche AUS d'App.jsx est l'expression d'hier, octet pour octet ; TeamRestZaehler aussi 14ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  10:29:35
+   Duration  4.13s (transform 2.95s, setup 536ms, import 3.43s, tests 48ms, environment 0ms)
+

@@ -1,0 +1,81 @@
+{
+ "390": {
+  "pageerror": [],
+  "AUS": {
+   "ok": true,
+   "listeLen": 70,
+   "exportLen": 70,
+   "listeHatUk": false,
+   "deltaListe": [],
+   "lohnDansDelta": [],
+   "lohnDansListe": [],
+   "ukApres": "{\"probleme\":[{\"id\":\"up-t1\",\"maId\":\"ma-t9\",\"von\":\"Probe Person\",\"text\":\"Heizung kalt\",\"status\":\"offen\"}]}",
+   "fgApres": "{}",
+   "lohnSentinellesApres": {
+    "lohn:test_sentinelle_a": "{\"sentinelle\":\"lohn:test_sentinelle_a\"}",
+    "lohn:test_sentinelle_b": "{\"sentinelle\":\"lohn:test_sentinelle_b\"}"
+   },
+   "backupPorteUk": true
+  },
+  "AN": {
+   "ok": true,
+   "listeLen": 71,
+   "exportLen": 70,
+   "listeHatUk": true,
+   "deltaListe": [
+    "state:unterkunft_probleme"
+   ],
+   "lohnDansDelta": [],
+   "lohnDansListe": [],
+   "ukApres": "{}",
+   "fgApres": "{}",
+   "lohnSentinellesApres": {
+    "lohn:test_sentinelle_a": "{\"sentinelle\":\"lohn:test_sentinelle_a\"}",
+    "lohn:test_sentinelle_b": "{\"sentinelle\":\"lohn:test_sentinelle_b\"}"
+   },
+   "backupPorteUk": true
+  }
+ },
+ "2560": {
+  "pageerror": [],
+  "AUS": {
+   "ok": true,
+   "listeLen": 70,
+   "exportLen": 70,
+   "listeHatUk": false,
+   "deltaListe": [],
+   "lohnDansDelta": [],
+   "lohnDansListe": [],
+   "ukApres": "{\"probleme\":[{\"id\":\"up-t1\",\"maId\":\"ma-t9\",\"von\":\"Probe Person\",\"text\":\"Heizung kalt\",\"status\":\"offen\"}]}",
+   "fgApres": "{}",
+   "lohnSentinellesApres": {
+    "lohn:test_sentinelle_a": "{\"sentinelle\":\"lohn:test_sentinelle_a\"}",
+    "lohn:test_sentinelle_b": "{\"sentinelle\":\"lohn:test_sentinelle_b\"}"
+   },
+   "backupPorteUk": true
+  },
+  "AN": {
+   "ok": true,
+   "listeLen": 71,
+   "exportLen": 70,
+   "listeHatUk": true,
+   "deltaListe": [
+    "state:unterkunft_probleme"
+   ],
+   "lohnDansDelta": [],
+   "lohnDansListe": [],
+   "ukApres": "{}",
+   "fgApres": "{}",
+   "lohnSentinellesApres": {
+    "lohn:test_sentinelle_a": "{\"sentinelle\":\"lohn:test_sentinelle_a\"}",
+    "lohn:test_sentinelle_b": "{\"sentinelle\":\"lohn:test_sentinelle_b\"}"
+   },
+   "backupPorteUk": true
+  }
+ },
+ "base": "007d46ec30",
+ "carteCles": 1152,
+ "dansCarteProd": false,
+ "blockiert": 0,
+ "nonGet": 0
+}

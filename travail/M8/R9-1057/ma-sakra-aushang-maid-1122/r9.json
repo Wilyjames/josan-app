@@ -1,0 +1,62 @@
+{
+ "390": {
+  "pageerror": [],
+  "AUS": {
+   "schalter": false,
+   "sakraMaid1121": true,
+   "lecteursAppJsx": 3,
+   "A_vraiSakra": true,
+   "B_homonyme": true,
+   "C_autre": false,
+   "app_A": true,
+   "app_B": true,
+   "app_C": false,
+   "prodNom_B": true
+  },
+  "AN": {
+   "schalter": true,
+   "sakraMaid1121": true,
+   "lecteursAppJsx": 3,
+   "A_vraiSakra": true,
+   "B_homonyme": false,
+   "C_autre": false,
+   "app_A": true,
+   "app_B": false,
+   "app_C": false,
+   "prodNom_B": true
+  }
+ },
+ "2560": {
+  "pageerror": [],
+  "AUS": {
+   "schalter": false,
+   "sakraMaid1121": true,
+   "lecteursAppJsx": 3,
+   "A_vraiSakra": true,
+   "B_homonyme": true,
+   "C_autre": false,
+   "app_A": true,
+   "app_B": true,
+   "app_C": false,
+   "prodNom_B": true
+  },
+  "AN": {
+   "schalter": true,
+   "sakraMaid1121": true,
+   "lecteursAppJsx": 3,
+   "A_vraiSakra": true,
+   "B_homonyme": false,
+   "C_autre": false,
+   "app_A": true,
+   "app_B": false,
+   "app_C": false,
+   "prodNom_B": true
+  }
+ },
+ "base": "007d46ec30",
+ "carteCles": 1152,
+ "dansCarteProd": false,
+ "blockiert": 0,
+ "nonGet": 0,
+ "prealable_ma_sakra_maid_1121": "an"
+}
