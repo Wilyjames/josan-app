@@ -48,6 +48,9 @@ describe("n°528 · stammdaten:umbenennen_plan_melden_1123 — le renommage sans
     expect(lauf({ melden: true, antwort: { nichts: true } }).gemeldet).toEqual([]);
     expect(lauf({ melden: true, an: false }).gemeldet).toEqual([]);   // la clé mère éteinte : rien du tout, comme avant
   });
+  it("sans envoi utilisable : rien, sans erreur", () => {
+    expect(lauf({ melden: true, melde: null }).gemeldet).toEqual([]);
+  });
   it("la cloche ne casse jamais le geste : un envoi qui jette ou rejette est avalé", async () => {
     expect(lauf({ melden: true, melde: () => { throw new Error("x"); } }).r.art).toBe("ohne_recht");
     expect(lauf({ melden: true, melde: () => Promise.reject(new Error("y")) }).r.art).toBe("ohne_recht");
