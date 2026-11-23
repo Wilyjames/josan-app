@@ -33,7 +33,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
-import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt, bettGlockeTraeger } from "./bettGlocke.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt, bettGlockeTraeger } from "./bettGlocke.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
 import { schalterAn } from "../../data/backendFlag.js"; import { meldenOhneHausPruefen } from "./meldenNurMitHaus.js"; import { belegungZwilling, zahlungZwilling } from "./zweiKlicks.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
@@ -1026,7 +1026,7 @@ async function meldeAlle(liste) { try { imHintergrund(() => unterwegsMerken((lis
 async function melde(n, ausser = null) {
   try { imHintergrund(async () => { if (ausser && await ausser()) return; await unterwegsMerken(n && n.id, notificationsRepository.sende(n)); }, "[unterkunft] notification"); }   // NUIT 21.11 (n°158) · règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le geste ET la file du magasin ; `ausser` : la lecture « déjà là ? » (UK-10) se fait à la place de la cloche dans la file, derrière celles qui la précèdent
   catch (e) { console.warn("[unterkunft] notification", e); }
-} /* NUIT 21.11 (n°158, n°212) — LA FILE DES CLOCHES DU MODULE vit dans glockenReihe.js : UNE file pour repository.js, aufenthaltEntfernen.js, elPrime.js et kautionSchluessel.js (deux files perdraient l'ordre entre elles). */ import { imHintergrund, unterwegsMerken, nachUnterwegs } from "./glockenReihe.js"; export { UK_GLOCKE_FRIST_MS, _ukGlockenRuhe } from "./glockenReihe.js";
+} function ukZieheZurueck(ids) { if (!glockeErledigtRaeumtAn()) return; for (const id of ids) { try { imHintergrund(() => nachUnterwegs(id, () => notificationsRepository.zurueckziehen(id)), "[unterkunft] zurückziehen"); } catch (e) { console.warn("[unterkunft] zurückziehen", e); } } }   /* n°1061-a · même file que l'émission, après elle (nachUnterwegs) ; AUS : rien */ /* NUIT 21.11 (n°158, n°212) — LA FILE DES CLOCHES DU MODULE vit dans glockenReihe.js : UNE file pour repository.js, aufenthaltEntfernen.js, elPrime.js et kautionSchluessel.js (deux files perdraient l'ordre entre elles). */ import { imHintergrund, unterwegsMerken, nachUnterwegs } from "./glockenReihe.js"; export { UK_GLOCKE_FRIST_MS, _ukGlockenRuhe } from "./glockenReihe.js";
 /** AUDIT-KOSTEN K10/K10b — la cloche de l'homme (même id que `belegen` : remplacée, jamais doublée). */
 async function meldeBelegungMa(u, b, titel) {
   await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId, typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
@@ -1332,7 +1332,7 @@ const _zuordnungen = {
     invalidiere();
     await pruefeKapazitaet(z.unterkunftId, neu);
     for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_geaendert", prioritaet: "info",
+      await melde({ ...glockeIdWennAn(`uk-zuordnung-angelegt:${drole}:${z.id}`), an: "dispo:" + drole, typ: "unterkunft_zuordnung_geaendert", prioritaet: "info",   // n°1061-a : sous AN, un id (Zuordnung + destinataire), retiré quand elle se termine
         titel: `Unterkunft zugeordnet: ${z.baustelle}`,
         text: `${z.geplant} Mitarbeiter geplant, ${String(z.von || "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1")} → ${z.bis ? String(z.bis).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1") : "offen"}.`,   // P027-2
         ziel: { view: "unterkunft" } });
@@ -1425,7 +1425,7 @@ const _zuordnungen = {
     //  écraserait le premier et un seul profil recevrait quoi que ce soit
     //  (la leçon de `uk-kap:`, n°60).
     // ------------------------------------------------------------
-    for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
+    ukZieheZurueck(UNTERKUNFT_ZUORDNUNG_EMPFAENGER.flatMap((drole) => [`uk-zuordnung-angelegt:${drole}:${nz.id}`, `uk-zuordnung-offen:${drole}:${nz.id}`])); /* n°1061-a · glocke:erledigt_raeumt_1123 : beendet → « zugeordnet » et « wieder offen » s'éteignent */ for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
       await melde({ id: `uk-zuordnung-beendet:${drole}:${nz.id}`, an: "dispo:" + drole,
         typ: "unterkunft_zuordnung_beendet", prioritaet: "wichtig",
         titel: `Unterkunft-Zuordnung beendet: ${nz.baustelle}`,
@@ -1486,7 +1486,7 @@ const _zuordnungen = {
     // et c'est le seul chemin qui le crée sans passer par `anlegen`/`aendern`.
     await pruefeKapazitaet(nz.unterkunftId, neu);
     for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_wieder_geoeffnet",
+      await melde({ ...glockeIdWennAn(`uk-zuordnung-offen:${drole}:${nz.id}`), an: "dispo:" + drole, typ: "unterkunft_zuordnung_wieder_geoeffnet",   // n°1061-a : idem
         prioritaet: "wichtig", titel: `Unterkunft-Zuordnung wieder offen: ${nz.baustelle}`,
         text: `${datumDe(nz.von)} → ${nz.bis ? datumDe(nz.bis) : "offen"} — ${clean(grund)}.`,
         ziel: { view: "unterkunft" } });
@@ -1609,7 +1609,7 @@ const _vertraege = {
     // contrat, jamais l'UUID) — le fait est démenti auprès des mêmes gens.
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
     for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_wieder_geoeffnet",
+      await melde({ ...glockeIdWennAn(`uk-vertrag-offen:${drole}:${v.id}`), an: "dispo:" + drole, typ: "unterkunft_vertrag_wieder_geoeffnet",   // n°1061-a : sous AN, un id, retiré quand le Vertrag finit
         prioritaet: "wichtig", titel: "Unterkunft-Vertrag wieder geöffnet",
         text: `${vertragBezeichnung(v, haus)}: wieder aktiv — ${clean(grund)}.`,
         ziel: { view: "unterkunft" } });
@@ -1670,7 +1670,7 @@ const _vertraege = {
     // n°328, même famille : l'avis nommait le seul `partner`, et retombait sur
     // l'UUID quand il est vide — alors que la maison, elle, est toujours là.
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
-    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+    ukZieheZurueck(UNTERKUNFT_VERTRAG_EMPFAENGER.map((drole) => `uk-vertrag-offen:${drole}:${v.id}`)); /* n°1061-a : beendet → « wieder geöffnet » s'éteint */ for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_beendet", prioritaet: "info",
         titel: "Unterkunft-Vertrag beendet",
         text: `${vertragBezeichnung(v, haus)}: beendet zum ${datumDe(ende)}.`, ziel: { view: "unterkunft" } });
@@ -1696,7 +1696,7 @@ const _vertraege = {
       grund: clean(grund), ref: id, vorher: `${v.status || "Aktiv"} · ab ${v.von}`, nachher: VERTRAG_STORNIERT });
     await _zahlungenNeu.planAbgleichen(nv, akteur); invalidiere();   // MOD-1111 : ses échéances ouvertes partent avec lui, comme à `beenden`
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
-    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+    ukZieheZurueck(UNTERKUNFT_VERTRAG_EMPFAENGER.map((drole) => `uk-vertrag-offen:${drole}:${v.id}`)); /* n°1061-a : storniert → idem */ for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_storniert", prioritaet: "info",
         titel: "Unterkunft-Vertrag storniert",
         text: `${vertragBezeichnung(v, haus)}: vor Beginn (${datumDe(v.von)}) storniert — ${clean(grund)}.`,

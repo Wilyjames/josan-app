@@ -24,7 +24,7 @@ import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (S59) — la garde de rôle de ce module trace ses REFUS, comme
 // toutes celles de la maison : `zugriffVerweigert` (lib/verlauf.js).
 import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
 import { dayDate, isoDay } from "../../lib/dates.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 // 04.09.2026 — LE RETOUR : voir le bloc « TOUTE DÉCISION TRANCHÉE RESTE
 // REVISABLE » plus bas. La reprise d'une Freigabe est jugée comme la clôture
@@ -333,7 +333,7 @@ const rid = () =>
     : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: LOHN_KLAERUNG_QK }); } catch { /* hors React */ } };
-const melde = async (n) => { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[lohnklaerung]", e); } };
+const melde = async (n) => { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[lohnklaerung]", e); } }; const lkZieheZurueck = async (ids) => { if (!glockeErledigtRaeumtAn()) return; try { await notificationsRepository.zurueckziehenAlle(ids); } catch (e) { console.warn("[lohnklaerung] zurückziehen", e); } };   /* n°1061-a · glocke:erledigt_raeumt_1123 (AUS : rien). Paie : retrait de cloche seulement — aucun montant, aucun statut, aucune écriture de cas. */
 /** 05.09.2026 (26b) — « K-2026-09-014 · <titre> ». Un cas sans numéro (il n'en
  *  existe plus, mais une donnée d'hier peut passer) garde son titre nu. */
 const nummerVorne = (f, titel) =>
@@ -582,7 +582,7 @@ const _roh = {
       antwortTs: new Date().toISOString(), status: "Antwort erhalten" };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await klaerungSpur("lohnklaerung_beantwortet", neu, { akteur: neu.antwortVon, vorher: f.status, details: { antwort: neu.antwort } });
-    await melde({ an: "dispo:lohn", typ: "lohn_klaerung", prioritaet: "normal",
+    await lkZieheZurueck(["lohn-klaerung-frage:" + neu.id]); await melde({ ...glockeIdWennAn("lohn-klaerung-antwort:" + neu.id), an: "dispo:lohn", typ: "lohn_klaerung", prioritaet: "normal",   // n°1061-a (paie : RETRAIT seul, relu M3) : la question a sa réponse → sa cloche s'éteint ; la réponse porte un id
       titel: nummerVorne(neu, "Antwort der Einsatzleitung — " + neu.name),
       text: neu.antwort, ziel: { view: "lohn" } });
     invalidiere();
@@ -616,7 +616,7 @@ const _roh = {
       geklaertVon: akteur || "Lohn", geklaertTs: new Date().toISOString(),
       status: "geklärt" };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
-    await klaerungSpur("lohnklaerung_geklaert", neu, { akteur: neu.geklaertVon, vorher: f.status, details: { entscheidung: neu.entscheidung } });
+    await klaerungSpur("lohnklaerung_geklaert", neu, { akteur: neu.geklaertVon, vorher: f.status, details: { entscheidung: neu.entscheidung } }); await lkZieheZurueck(["lohn-klaerung-frage:" + neu.id, "lohn-klaerung-antwort:" + neu.id]);   // n°1061-a : geklärt → question et réponse s'éteignent
     invalidiere();
     return neu;
   },
@@ -725,7 +725,7 @@ const _roh = {
     // L'Einsatzleitung a pu recevoir la question : elle doit savoir qu'elle
     // n'a plus à y répondre. `id` déterministe — écarter deux fois ne sonne
     // qu'une fois (notifications/repository.js:270).
-    await melde({ an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "normal",
+    await lkZieheZurueck(["lohn-klaerung-frage:" + f.id, "lohn-klaerung-antwort:" + f.id]); await melde({ an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "normal",   // n°1061-a : verworfen → idem (l'avis « verworfen » reste, il dit pourquoi)
       id: `lohnklaerung-verworfen:${f.id}`,
       titel: nummerVorne(neu, tt("Fall verworfen") + " — " + neu.name),
       text: neu.verwerfGrund, ziel: { view: "durchfuehrung" } });   // R1-5 : idem

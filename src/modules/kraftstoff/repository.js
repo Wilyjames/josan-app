@@ -29,7 +29,7 @@ import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
 import { heuteMonat, berlinTag } from "../../lib/dates.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
 // 04.09.2026 — LA RÉVISION D'UNE DÉCISION TRANCHÉE (audit ENTSCHEIDUNGEN-OHNE-
 // RUECKWEG, § « 1. KRAFTSTOFF — le module le plus fermé »). Trois portes de
 // retour s'ouvrent plus bas ; toutes trois demandent la MÊME chose que le
@@ -812,7 +812,7 @@ const kv = {
         titel: `Tankbeleg-Differenz: ${euro(diff)}`,
         text: `Beleg ${euro(rund2(belegBetrag))} < gesendet ${euro(tx.betrag)} — die Differenz wird deinem Konto belastet.`,
         ziel: { tab: "antr" } });
-    await melde({ an: "dispo:kraftstoff", typ: "tankbeleg_eingereicht", prioritaet: "info",
+    await melde({ ...glockeIdWennAn("tankbeleg-eingereicht:" + beleg.id), an: "dispo:kraftstoff", typ: "tankbeleg_eingereicht", prioritaet: "info",   // n°1061-a : sous AN, un id qui nomme le Beleg (retiré par belegPruefen)
       titel: "Tankbeleg eingereicht — bitte prüfen",
       text: `Beleg ${euro(rund2(belegBetrag))} (gesendet ${euro(tx.betrag)})`
         + (ocrBetrag != null ? ` — OCR-Vorschlag ${euro(rund2(ocrBetrag))}` : "") + ".",
@@ -1531,7 +1531,7 @@ const kv = {
     // Le gestionnaire décide sur pièces : si une pièce arrive après qu'il a
     // ouvert la Prüfung, il doit l'apprendre — sinon il tranche sur un dossier
     // périmé (même raison que le n°242).
-    await melde({ an: "dispo:kraftstoff", typ: "tankbeleg_ergaenzt", prioritaet: "info",
+    await melde({ ...glockeIdWennAn("tankbeleg-ergaenzt:" + alt.id), an: "dispo:kraftstoff", typ: "tankbeleg_ergaenzt", prioritaet: "info",   // n°1061-a : idem
       titel: "Tankbeleg nachgereicht — bitte erneut prüfen",
       text: `${dateien.length} Datei(en) · Beleg jetzt ${euro(summe)} (gesendet ${euro(alt.betragGesendet)})`,
       ziel: { view: "fuel" } });
@@ -1908,7 +1908,7 @@ const kv = {
     //  clé + contenu neuf → la ligne est REMPLACÉE. L'homme ne porte donc
     //  jamais les deux avis contradictoires en même temps, et une Prüfung
     //  rejouée ne fait pas sonner une seconde cloche.
-    const pruefGlocke = "tankbeleg-pruefung:" + belegId;
+    const pruefGlocke = "tankbeleg-pruefung:" + belegId; if (glockeErledigtRaeumtAn()) { try { await notificationsRepository.zurueckziehenAlle(["tankbeleg-eingereicht:" + belegId, "tankbeleg-ergaenzt:" + belegId]); } catch (e) { console.warn("[kraftstoff] Prüf-Glocken zurückziehen", e); } }   // n°1061-a · glocke:erledigt_raeumt_1123 : geprüft → « eingereicht — bitte prüfen » et « nachgereicht » s'éteignent
     if (delta !== 0)
       await melde({ id: pruefGlocke,
         an: "ma:" + a.maId, typ: "tankbeleg_korrektur", prioritaet: "info",
