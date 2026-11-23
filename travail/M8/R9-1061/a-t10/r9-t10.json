@@ -1,0 +1,503 @@
+{
+ "carte": "carte-prod-g12-plus5.json (1163 clés)",
+ "blockiert": 0,
+ "netzSchreiben": [],
+ "modi": {
+  "AUS|2560": {
+   "backend": "demo",
+   "schalter": false,
+   "aufgabe": {
+    "erledigt": {
+     "vorher": 1,
+     "nachher": 1,
+     "statusIst": "erledigt",
+     "weg": "direkt"
+    },
+    "geprueft": {
+     "vorher": 1,
+     "nachher": 1,
+     "statusIst": "geprueft",
+     "weg": "direkt"
+    },
+    "storniert": {
+     "vorher": 1,
+     "nachher": 1,
+     "statusIst": "storniert",
+     "weg": "direkt"
+    },
+    "verworfen": {
+     "vorher": 1,
+     "nachher": 1,
+     "statusIst": "verworfen",
+     "weg": "direkt"
+    },
+    "andere": 1
+   },
+   "besen": {
+    "vorher": {
+     "altErledigt": 1,
+     "altOffen": 1,
+     "tankbelege": 2
+    },
+    "einsatzleiter": {
+     "entfernt": 2,
+     "geprueft": 0,
+     "uebersprungen": 26,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter"
+     ]
+    },
+    "kraftstoff": {
+     "entfernt": 0,
+     "geprueft": 0,
+     "uebersprungen": 5,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter"
+     ]
+    },
+    "nachher": {
+     "altErledigt": 1,
+     "altOffen": 1,
+     "tankbelege": 2
+    },
+    "familieLeer": {
+     "entfernt": 0,
+     "geprueft": 0,
+     "uebersprungen": 5,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter"
+     ],
+     "tankbelegeNachher": 2
+    }
+   },
+   "saatImGeste": 3078,
+   "r2": {
+    "nachErstemGelesen": [
+     {
+      "id": "nx-…",
+      "text": "2 Datei(en) · Beleg jetzt 15,00 € (gesendet 7,00 €)",
+      "gelesen": true
+     }
+    ],
+    "nachZweitem": [
+     {
+      "id": "nx-…",
+      "text": "2 Datei(en) · Beleg jetzt 15,00 € (gesendet 7,00 €)",
+      "gelesen": true
+     },
+     {
+      "id": "nx-…",
+      "text": "3 Datei(en) · Beleg jetzt 24,00 € (gesendet 7,00 €)",
+      "gelesen": false
+     }
+    ],
+    "ungelesenKraftstoff": 1
+   },
+   "schreibKeys": [],
+   "badge": "81",
+   "fehler": [],
+   "saatWartenMs": 6
+  },
+  "AUS|390": {
+   "backend": "demo",
+   "schalter": false,
+   "aufgabe": {
+    "erledigt": {
+     "vorher": 1,
+     "nachher": 1,
+     "statusIst": "erledigt",
+     "weg": "direkt"
+    },
+    "geprueft": {
+     "vorher": 1,
+     "nachher": 1,
+     "statusIst": "geprueft",
+     "weg": "direkt"
+    },
+    "storniert": {
+     "vorher": 1,
+     "nachher": 1,
+     "statusIst": "storniert",
+     "weg": "direkt"
+    },
+    "verworfen": {
+     "vorher": 1,
+     "nachher": 1,
+     "statusIst": "verworfen",
+     "weg": "direkt"
+    },
+    "andere": 1
+   },
+   "besen": {
+    "vorher": {
+     "altErledigt": 1,
+     "altOffen": 1,
+     "tankbelege": 2
+    },
+    "einsatzleiter": {
+     "entfernt": 2,
+     "geprueft": 0,
+     "uebersprungen": 26,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter"
+     ]
+    },
+    "kraftstoff": {
+     "entfernt": 0,
+     "geprueft": 0,
+     "uebersprungen": 5,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter"
+     ]
+    },
+    "nachher": {
+     "altErledigt": 1,
+     "altOffen": 1,
+     "tankbelege": 2
+    },
+    "familieLeer": {
+     "entfernt": 0,
+     "geprueft": 0,
+     "uebersprungen": 5,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter"
+     ],
+     "tankbelegeNachher": 2
+    }
+   },
+   "saatImGeste": 1154,
+   "r2": {
+    "nachErstemGelesen": [
+     {
+      "id": "nx-…",
+      "text": "2 Datei(en) · Beleg jetzt 15,00 € (gesendet 7,00 €)",
+      "gelesen": true
+     }
+    ],
+    "nachZweitem": [
+     {
+      "id": "nx-…",
+      "text": "2 Datei(en) · Beleg jetzt 15,00 € (gesendet 7,00 €)",
+      "gelesen": true
+     },
+     {
+      "id": "nx-…",
+      "text": "3 Datei(en) · Beleg jetzt 24,00 € (gesendet 7,00 €)",
+      "gelesen": false
+     }
+    ],
+    "ungelesenKraftstoff": 1
+   },
+   "schreibKeys": [],
+   "badge": "81",
+   "fehler": [],
+   "saatWartenMs": 9
+  },
+  "AN|2560": {
+   "backend": "demo",
+   "schalter": true,
+   "aufgabe": {
+    "erledigt": {
+     "vorher": 1,
+     "nachher": 0,
+     "statusIst": "erledigt",
+     "weg": "direkt"
+    },
+    "geprueft": {
+     "vorher": 1,
+     "nachher": 0,
+     "statusIst": "geprueft",
+     "weg": "direkt"
+    },
+    "storniert": {
+     "vorher": 1,
+     "nachher": 0,
+     "statusIst": "storniert",
+     "weg": "direkt"
+    },
+    "verworfen": {
+     "vorher": 1,
+     "nachher": 0,
+     "statusIst": "verworfen",
+     "weg": "direkt"
+    },
+    "andere": 1
+   },
+   "besen": {
+    "vorher": {
+     "altErledigt": 1,
+     "altOffen": 1,
+     "tankbelege": 2
+    },
+    "einsatzleiter": {
+     "entfernt": 3,
+     "geprueft": 3,
+     "uebersprungen": 19,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter",
+      "Aufgaben — zugewiesen, aber erledigt",
+      "Tankbelege — geprüft",
+      "Tankbelege nachgereicht — geprüft",
+      "LN-Klärungen — beantwortet",
+      "LN-Klärungen — abgeschlossen",
+      "Lohn-Klärungen — beantwortet",
+      "Lohn-Klärungen — geklärt",
+      "Unterkunft-Zuordnungen — beendet",
+      "Unterkunft-Zuordnungen (wieder offen) — beendet",
+      "Unterkunft-Verträge — beendet/storniert",
+      "Statistik-Befunde — abgeschlossen"
+     ]
+    },
+    "kraftstoff": {
+     "entfernt": 0,
+     "geprueft": 0,
+     "uebersprungen": 5,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter",
+      "Aufgaben — zugewiesen, aber erledigt",
+      "Tankbelege — geprüft",
+      "Tankbelege nachgereicht — geprüft",
+      "LN-Klärungen — beantwortet",
+      "LN-Klärungen — abgeschlossen",
+      "Lohn-Klärungen — beantwortet",
+      "Lohn-Klärungen — geklärt",
+      "Unterkunft-Zuordnungen — beendet",
+      "Unterkunft-Zuordnungen (wieder offen) — beendet",
+      "Unterkunft-Verträge — beendet/storniert",
+      "Statistik-Befunde — abgeschlossen"
+     ]
+    },
+    "nachher": {
+     "altErledigt": 0,
+     "altOffen": 1,
+     "tankbelege": 2
+    },
+    "familieLeer": {
+     "entfernt": 0,
+     "geprueft": 0,
+     "uebersprungen": 5,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter",
+      "Aufgaben — zugewiesen, aber erledigt",
+      "Tankbelege — geprüft",
+      "Tankbelege nachgereicht — geprüft",
+      "LN-Klärungen — beantwortet",
+      "LN-Klärungen — abgeschlossen",
+      "Lohn-Klärungen — beantwortet",
+      "Lohn-Klärungen — geklärt",
+      "Unterkunft-Zuordnungen — beendet",
+      "Unterkunft-Zuordnungen (wieder offen) — beendet",
+      "Unterkunft-Verträge — beendet/storniert",
+      "Statistik-Befunde — abgeschlossen"
+     ],
+     "tankbelegeNachher": 2
+    }
+   },
+   "saatImGeste": 251,
+   "r2": {
+    "nachErstemGelesen": [
+     {
+      "id": "tankbeleg-ergaenzt:<uuid>",
+      "text": "2 Datei(en) · Beleg jetzt 15,00 € (gesendet 7,00 €)",
+      "gelesen": true
+     }
+    ],
+    "nachZweitem": [
+     {
+      "id": "tankbeleg-ergaenzt:<uuid>",
+      "text": "3 Datei(en) · Beleg jetzt 24,00 € (gesendet 7,00 €)",
+      "gelesen": false
+     }
+    ],
+    "ungelesenKraftstoff": 1
+   },
+   "schreibKeys": [],
+   "badge": "48",
+   "fehler": [],
+   "saatWartenMs": 75
+  },
+  "AN|390": {
+   "backend": "demo",
+   "schalter": true,
+   "aufgabe": {
+    "erledigt": {
+     "vorher": 1,
+     "nachher": 0,
+     "statusIst": "erledigt",
+     "weg": "direkt"
+    },
+    "geprueft": {
+     "vorher": 1,
+     "nachher": 0,
+     "statusIst": "geprueft",
+     "weg": "direkt"
+    },
+    "storniert": {
+     "vorher": 1,
+     "nachher": 0,
+     "statusIst": "storniert",
+     "weg": "direkt"
+    },
+    "verworfen": {
+     "vorher": 1,
+     "nachher": 0,
+     "statusIst": "verworfen",
+     "weg": "direkt"
+    },
+    "andere": 1
+   },
+   "besen": {
+    "vorher": {
+     "altErledigt": 1,
+     "altOffen": 1,
+     "tankbelege": 2
+    },
+    "einsatzleiter": {
+     "entfernt": 3,
+     "geprueft": 3,
+     "uebersprungen": 19,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter",
+      "Aufgaben — zugewiesen, aber erledigt",
+      "Tankbelege — geprüft",
+      "Tankbelege nachgereicht — geprüft",
+      "LN-Klärungen — beantwortet",
+      "LN-Klärungen — abgeschlossen",
+      "Lohn-Klärungen — beantwortet",
+      "Lohn-Klärungen — geklärt",
+      "Unterkunft-Zuordnungen — beendet",
+      "Unterkunft-Zuordnungen (wieder offen) — beendet",
+      "Unterkunft-Verträge — beendet/storniert",
+      "Statistik-Befunde — abgeschlossen"
+     ]
+    },
+    "kraftstoff": {
+     "entfernt": 0,
+     "geprueft": 0,
+     "uebersprungen": 5,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter",
+      "Aufgaben — zugewiesen, aber erledigt",
+      "Tankbelege — geprüft",
+      "Tankbelege nachgereicht — geprüft",
+      "LN-Klärungen — beantwortet",
+      "LN-Klärungen — abgeschlossen",
+      "Lohn-Klärungen — beantwortet",
+      "Lohn-Klärungen — geklärt",
+      "Unterkunft-Zuordnungen — beendet",
+      "Unterkunft-Zuordnungen (wieder offen) — beendet",
+      "Unterkunft-Verträge — beendet/storniert",
+      "Statistik-Befunde — abgeschlossen"
+     ]
+    },
+    "nachher": {
+     "altErledigt": 0,
+     "altOffen": 1,
+     "tankbelege": 2
+    },
+    "familieLeer": {
+     "entfernt": 0,
+     "geprueft": 0,
+     "uebersprungen": 5,
+     "gescheitert": 0,
+     "familien": [
+      "Anträge (Vorschuss / Tausch)",
+      "Vorschuss — vom Lohn abziehen",
+      "fehlende Tankbelege",
+      "Schicht-Zuweisungen entfernter Mitarbeiter",
+      "Funktionen entfernter Mitarbeiter",
+      "Aufgaben — zugewiesen, aber erledigt",
+      "Tankbelege — geprüft",
+      "Tankbelege nachgereicht — geprüft",
+      "LN-Klärungen — beantwortet",
+      "LN-Klärungen — abgeschlossen",
+      "Lohn-Klärungen — beantwortet",
+      "Lohn-Klärungen — geklärt",
+      "Unterkunft-Zuordnungen — beendet",
+      "Unterkunft-Zuordnungen (wieder offen) — beendet",
+      "Unterkunft-Verträge — beendet/storniert",
+      "Statistik-Befunde — abgeschlossen"
+     ],
+     "tankbelegeNachher": 2
+    }
+   },
+   "saatImGeste": 251,
+   "r2": {
+    "nachErstemGelesen": [
+     {
+      "id": "tankbeleg-ergaenzt:<uuid>",
+      "text": "2 Datei(en) · Beleg jetzt 15,00 € (gesendet 7,00 €)",
+      "gelesen": true
+     }
+    ],
+    "nachZweitem": [
+     {
+      "id": "tankbeleg-ergaenzt:<uuid>",
+      "text": "3 Datei(en) · Beleg jetzt 24,00 € (gesendet 7,00 €)",
+      "gelesen": false
+     }
+    ],
+    "ungelesenKraftstoff": 1
+   },
+   "schreibKeys": [],
+   "badge": "64",
+   "fehler": [],
+   "saatWartenMs": 210
+  }
+ }
+}

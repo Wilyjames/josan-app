@@ -1,0 +1,13 @@
+const [W] = process.argv.slice(2);
+const { createServer } = await import(W + "/node_modules/vite/dist/node/index.js");
+const { chromium } = (await import("node:module")).createRequire(W + "/package.json")("playwright");
+const server = await createServer({ root: W, configFile: W + "/vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+await server.listen(); const basis = "http://127.0.0.1:" + server.httpServer.address().port;
+const browser = await chromium.launch(); const page = await (await browser.newContext()).newPage();
+await page.route("**/*", (r) => { const u = new URL(r.request().url()); if ((u.hostname === "127.0.0.1" && u.port !== "9") || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); return r.abort(); });
+await page.goto(basis + "/?dev=dispo", { waitUntil: "domcontentloaded" });
+await page.getByText("Administrator", { exact: true }).first().click({ timeout: 180000 });
+await page.waitForSelector("[data-anker=schale-glocke-knopf]", { state: "attached", timeout: 120000 }); await page.waitForTimeout(4000);
+console.log(JSON.stringify(await page.evaluate(async () => { const KS = (await import("/src/modules/kraftstoff/repository.js")).kraftstoffRepository; const lt = await KS.leitstand();
+  const b = (lt.anfragen || []).map((a) => a && a.beleg).filter(Boolean); return { belege: b.length, eingereicht: b.filter((x) => x.status === "eingereicht").length }; })));
+await browser.close(); await server.close(); process.exit(0);
