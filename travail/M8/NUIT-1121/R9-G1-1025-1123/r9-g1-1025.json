@@ -1,0 +1,153 @@
+{
+ "carte": "carte-prod-s9-03-plus5.json",
+ "cartePresentes": {
+  "statistik:datum_klartext": null,
+  "ui:responsive_gesamt_fein": null,
+  "audit:nk_abschluss_ma": null,
+  "ui:responsive_gesamt": "aus"
+ },
+ "blockiert": 0,
+ "nonGet": 0,
+ "modi": {
+  "AUS-2560": {
+   "r": {
+    "datum": {
+     "err": "Monat 2099-03 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss)."
+    },
+    "fein": {
+     "feinAn": false,
+     "r311An": false,
+     "attrR311": false,
+     "attrFein": false,
+     "fsMd": "13px",
+     "bodyFont": "16px",
+     "temoinAvecR311": {
+      "attrR311": true,
+      "attrFein": false
+     }
+    },
+    "nk": {
+     "an": false,
+     "erfasstMeldung": {},
+     "erfasstAndere": {},
+     "cloches": [],
+     "fuite": false,
+     "rendTelQuel": true
+    },
+    "sendeTotal": 0
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AUS-390": {
+   "r": {
+    "datum": {
+     "err": "Monat 2099-03 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss)."
+    },
+    "fein": {
+     "feinAn": false,
+     "r311An": false,
+     "attrR311": false,
+     "attrFein": false,
+     "fsMd": "13px",
+     "bodyFont": "16px",
+     "temoinAvecR311": {
+      "attrR311": true,
+      "attrFein": false
+     }
+    },
+    "nk": {
+     "an": false,
+     "erfasstMeldung": {},
+     "erfasstAndere": {},
+     "cloches": [],
+     "fuite": false,
+     "rendTelQuel": true
+    },
+    "sendeTotal": 0
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AN-2560": {
+   "r": {
+    "datum": {
+     "err": "Monat 2099-03 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss)."
+    },
+    "fein": {
+     "feinAn": true,
+     "r311An": false,
+     "attrR311": false,
+     "attrFein": false,
+     "fsMd": "13px",
+     "bodyFont": "16px",
+     "temoinAvecR311": {
+      "attrR311": true,
+      "attrFein": true
+     }
+    },
+    "nk": {
+     "an": true,
+     "erfasstMeldung": {},
+     "erfasstAndere": {},
+     "cloches": [
+      {
+       "id": "nk-abschluss-ma:NK-T1054",
+       "an": "ma:ma-test-9",
+       "typ": "nichtkonformitaet",
+       "titel": "Deine Meldung ist abgeschlossen",
+       "text": "Danke für deine Meldung — sie wurde bearbeitet und abgeschlossen."
+      }
+     ],
+     "fuite": false,
+     "rendTelQuel": true
+    },
+    "sendeTotal": 1
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AN-390": {
+   "r": {
+    "datum": {
+     "err": "Monat 2099-03 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss)."
+    },
+    "fein": {
+     "feinAn": true,
+     "r311An": false,
+     "attrR311": false,
+     "attrFein": false,
+     "fsMd": "13px",
+     "bodyFont": "16px",
+     "temoinAvecR311": {
+      "attrR311": true,
+      "attrFein": true
+     }
+    },
+    "nk": {
+     "an": true,
+     "erfasstMeldung": {},
+     "erfasstAndere": {},
+     "cloches": [
+      {
+       "id": "nk-abschluss-ma:NK-T1054",
+       "an": "ma:ma-test-9",
+       "typ": "nichtkonformitaet",
+       "titel": "Deine Meldung ist abgeschlossen",
+       "text": "Danke für deine Meldung — sie wurde bearbeitet und abgeschlossen."
+      }
+     ],
+     "fuite": false,
+     "rendTelQuel": true
+    },
+    "sendeTotal": 1
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  }
+ }
+}

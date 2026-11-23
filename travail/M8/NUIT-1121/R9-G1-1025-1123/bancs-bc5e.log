@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /tmp/claude-0/-home-user-josan-app/7b39fda2-4364-58e8-9c83-7c7fe111856f/scratchpad/w
+
+
+ Test Files  4 passed (4)
+      Tests  34 passed (34)
+   Start at  02:11:06
+   Duration  31.10s (transform 5.42s, setup 1.94s, import 6.41s, tests 30.84s, environment 0ms)
+
