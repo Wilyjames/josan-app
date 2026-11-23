@@ -5450,3 +5450,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 04:16:36Z — **FIN DU DERNIER TOUR.** G6 : +5 M6 vert (0 erreur, 0 cloche). PROD = T8 007d46ec30, carte 1152 (= cible G6). statut-perime(007d46ec30) = 0. Bilan final envoyé au propriétaire (BILAN-CTRL-1122.md).
 - 04:27:05Z — Relève : statut-perime(007d) = 0. G6 CLOS M3 (hi7y). Clôture M8 (xhiq) : +5 G6 CONFORME ; n°1056, 669 captures M8 retirées de l'arbre ; fenêtres archivées. Lus et acquittés : cjmi, hi7y, bxnz, xhiq. Prochaine relève 05:25Z.
 - 05:31:24Z — Relève : statut-perime(007d) = 0. M8 : grille d'archive T8 007d VERTE (817 fichiers, 7211/7211). Lus et acquittés : snq3, 7ymo, 8syr. Prochaine relève 06:25Z.
+- 06:31:00Z — Relève : statut-perime(007d) = 0. Rien de posé. Lu et acquitté : n81z. Prochaine relève 07:25Z.
