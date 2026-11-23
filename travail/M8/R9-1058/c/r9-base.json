@@ -1,0 +1,317 @@
+{
+ "blockiert": 0,
+ "modi": {
+  "AUS-2560-lage": {
+   "view": "lage",
+   "band": {
+    "h": 56,
+    "kompakt": "ja",
+    "titel": "Assistenz",
+    "glieder": [
+     {
+      "t": "Lage",
+      "an": true,
+      "anker": "zentrale.assistenz.lage"
+     },
+     {
+      "t": "Josan-Assistent",
+      "an": false,
+      "anker": "zentrale.assistenz.assistent"
+     },
+     {
+      "t": "Entscheidungen",
+      "an": false,
+      "anker": "zentrale.assistenz.entscheidungen"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": {
+    "top": 135,
+    "h": 116
+   },
+   "content": 57,
+   "navOk": true
+  },
+  "AUS-2560-ln": {
+   "view": "ln",
+   "band": {
+    "h": 56,
+    "kompakt": "ja",
+    "titel": "Leistungsnachweise",
+    "glieder": [
+     {
+      "t": "Leistungsnachweise",
+      "an": true,
+      "anker": "zentrale.leistungsnachweise.ln"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 69,
+   "navOk": true
+  },
+  "AUS-2560-projektierung": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": {
+    "top": 57,
+    "h": 146
+   },
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 57,
+   "navOk": true
+  },
+  "AUS-2560-msgs": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": {
+    "top": 57,
+    "h": 146
+   },
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 57,
+   "navOk": false
+  },
+  "AUS-2560": {
+   "fehler": [],
+   "schreib": []
+  },
+  "AUS-390-lage": {
+   "view": "lage",
+   "band": {
+    "h": 60,
+    "kompakt": "ja",
+    "titel": "Assistenz",
+    "glieder": [
+     {
+      "t": "Lage",
+      "an": true,
+      "anker": "zentrale.assistenz.lage"
+     },
+     {
+      "t": "Josan-Assistent",
+      "an": false,
+      "anker": "zentrale.assistenz.assistent"
+     },
+     {
+      "t": "Entscheidungen",
+      "an": false,
+      "anker": "zentrale.assistenz.entscheidungen"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": {
+    "top": 186,
+    "h": 133
+   },
+   "content": 116,
+   "navOk": true
+  },
+  "AUS-390-ln": {
+   "view": "ln",
+   "band": {
+    "h": 50,
+    "kompakt": "ja",
+    "titel": "Leistungsnachweise",
+    "glieder": [
+     {
+      "t": "Leistungsnachweise",
+      "an": true,
+      "anker": "zentrale.leistungsnachweise.ln"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 176,
+   "navOk": true
+  },
+  "AUS-390-projektierung": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 61,
+   "navOk": true
+  },
+  "AUS-390-msgs": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 61,
+   "navOk": false
+  },
+  "AUS-390": {
+   "fehler": [],
+   "schreib": []
+  },
+  "AN-2560-lage": {
+   "view": "lage",
+   "band": {
+    "h": 56,
+    "kompakt": "ja",
+    "titel": "Assistenz",
+    "glieder": [
+     {
+      "t": "Lage",
+      "an": true,
+      "anker": "zentrale.assistenz.lage"
+     },
+     {
+      "t": "Josan-Assistent",
+      "an": false,
+      "anker": "zentrale.assistenz.assistent"
+     },
+     {
+      "t": "Entscheidungen",
+      "an": false,
+      "anker": "zentrale.assistenz.entscheidungen"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": {
+    "top": 135,
+    "h": 116
+   },
+   "content": 57,
+   "navOk": true
+  },
+  "AN-2560-ln": {
+   "view": "ln",
+   "band": {
+    "h": 56,
+    "kompakt": "ja",
+    "titel": "Leistungsnachweise",
+    "glieder": [
+     {
+      "t": "Leistungsnachweise",
+      "an": true,
+      "anker": "zentrale.leistungsnachweise.ln"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 69,
+   "navOk": true
+  },
+  "AN-2560-projektierung": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": {
+    "top": 57,
+    "h": 146
+   },
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 57,
+   "navOk": true
+  },
+  "AN-2560-msgs": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": {
+    "top": 57,
+    "h": 146
+   },
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 57,
+   "navOk": false
+  },
+  "AN-2560": {
+   "fehler": [],
+   "schreib": []
+  },
+  "AN-390-lage": {
+   "view": "lage",
+   "band": {
+    "h": 60,
+    "kompakt": "ja",
+    "titel": "Assistenz",
+    "glieder": [
+     {
+      "t": "Lage",
+      "an": true,
+      "anker": "zentrale.assistenz.lage"
+     },
+     {
+      "t": "Josan-Assistent",
+      "an": false,
+      "anker": "zentrale.assistenz.assistent"
+     },
+     {
+      "t": "Entscheidungen",
+      "an": false,
+      "anker": "zentrale.assistenz.entscheidungen"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": {
+    "top": 186,
+    "h": 133
+   },
+   "content": 116,
+   "navOk": true
+  },
+  "AN-390-ln": {
+   "view": "ln",
+   "band": {
+    "h": 50,
+    "kompakt": "ja",
+    "titel": "Leistungsnachweise",
+    "glieder": [
+     {
+      "t": "Leistungsnachweise",
+      "an": true,
+      "anker": "zentrale.leistungsnachweise.ln"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 176,
+   "navOk": true
+  },
+  "AN-390-projektierung": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 61,
+   "navOk": true
+  },
+  "AN-390-msgs": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 61,
+   "navOk": false
+  },
+  "AN-390": {
+   "fehler": [],
+   "schreib": []
+  }
+ }
+}
