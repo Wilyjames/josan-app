@@ -1,0 +1,112 @@
+{
+ "AUS-2560": {
+  "leitstand": {
+   "bandUnten": 125,
+   "sucheTop": 211,
+   "ksAnsichtH": 38,
+   "vorInhalt": 142
+  },
+  "hinUndZurueckSchreib": [
+   "app:modulnav:kraftstoff"
+  ],
+  "nachRueckkehr": {
+   "gruppe": "eingang",
+   "auswertungPastille": false
+  }
+ },
+ "AUS-390": {
+  "leitstand": {
+   "bandUnten": 236,
+   "sucheTop": 327,
+   "ksAnsichtH": 55,
+   "vorInhalt": 151
+  },
+  "hinUndZurueckSchreib": [
+   "app:modulnav:kraftstoff"
+  ],
+  "nachRueckkehr": {
+   "gruppe": "eingang",
+   "auswertungPastille": false
+  }
+ },
+ "AN-2560": {
+  "leitstand": {
+   "bandUnten": 125,
+   "sucheTop": 147,
+   "ksAnsichtH": 0,
+   "vorInhalt": 78
+  },
+  "auswertung": {
+   "bandUnten": 125,
+   "sucheTop": 318,
+   "ksAnsichtH": 0,
+   "vorInhalt": 249
+  },
+  "hinUndZurueckSchreib": [
+   "app:modulnav:kraftstoff"
+  ],
+  "nachRueckkehr": {
+   "gruppe": "eingang",
+   "auswertungPastille": true
+  },
+  "andererSchirm": {
+   "ort": "/fzwartung",
+   "band": "zentrale.fuhrpark",
+   "fuelDa": false,
+   "ksAuswertungNull": true,
+   "pastillen": [
+    "fzliste",
+    "fzzuord",
+    "fzprotokoll",
+    "fzpostfach",
+    "fzfuehrerschein",
+    "fzadac",
+    "fzwartung",
+    "fzereignis",
+    "fzfahrten",
+    "fzversicherung",
+    "fzkosten"
+   ]
+  }
+ },
+ "AN-390": {
+  "leitstand": {
+   "bandUnten": 236,
+   "sucheTop": 246,
+   "ksAnsichtH": 0,
+   "vorInhalt": 70
+  },
+  "auswertung": {
+   "bandUnten": 236,
+   "sucheTop": 607,
+   "ksAnsichtH": 0,
+   "vorInhalt": 431
+  },
+  "hinUndZurueckSchreib": [
+   "app:modulnav:kraftstoff"
+  ],
+  "nachRueckkehr": {
+   "gruppe": "eingang",
+   "auswertungPastille": true
+  },
+  "andererSchirm": {
+   "ort": "/fzwartung",
+   "band": "zentrale.fuhrpark",
+   "fuelDa": false,
+   "ksAuswertungNull": true,
+   "pastillen": [
+    "fzliste",
+    "fzzuord",
+    "fzprotokoll",
+    "fzpostfach",
+    "fzfuehrerschein",
+    "fzadac",
+    "fzwartung",
+    "fzereignis",
+    "fzfahrten",
+    "fzversicherung",
+    "fzkosten"
+   ]
+  }
+ }
+}
