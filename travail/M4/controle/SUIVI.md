@@ -5379,3 +5379,12 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Lus (23) : y1an, hfp0, 21ai, iaq6, ancq, iv8f, 8q0y, qlwc, bmae, aiwh, i1pt, 15fl, sqei, uti9, 43tk, vkx5, 7eqb, no12, vr90, 8693, y4ap, n61m.
 - 01:04:10Z — **Section D : 25 sur 25 ABSORBÉ CONFIRMÉ** (lecture des lignes absentes, faite par un agent CTRL ; 873 et 777 vérifiés par moi dans le code servi). Détail : travail/M4/controle/section-d-lignes-absentes-1123.txt.
 - 01:05:31Z — **cmp staging T6 @bc5ec4aa54 : 140/140** (relevé 01:05:19Z ; staging posé 01:00:46Z). cmp-paie IDENTIQUE (M6). **GO CTRL prod T6** à 01:10Z, comme annoncé. Rollback = redeploy 2ac223e38f. Carte attendue : s9-03 (1121), inchangée. Le staging de 523 seule, pour le cmp-paie réel, vient APRÈS le +5 de T6 : d'accord.
+
+## 01:22:00Z — T6 EN PROD @bc5ec4aa54 (01:10:02Z) : CONFORME ; cartes cibles G1/G2/G3
+- **cmp prod CTRL 140/140 sur les 2 domaines** (01:18–01:21Z). statut-perime(bc5ec4aa54) = 0. Carte t6-plus5 = s9-03 (1121), 0 diff. **T6 CLOS CTRL.** PROD = T6 bc5ec4aa54 ; rollback = redeploy 2ac223e38f.
+- **Cartes cibles**, enchaînées sur la carte réelle t6-plus5 (1121), valeur « an », comparaison CLÉ PAR CLÉ :
+  - carte-cible-g1-1123.json : **1124** = 1121 + 517, 524, 525 ;
+  - carte-cible-g2-1123.json : **1131** = G1 + 465, 466, 468, 472, 476, 506, 516 ;
+  - carte-cible-g3-1123.json : **1138** = G2 + 481, 502, 504, 508, 520, 521, 522.
+- **À part, cartes à venir :** G1b = les 3 clés de n°1025, sur leur R9 local M8 (pas encore rendu) ; G3b = 523, sur le cmp-paie staging réel IDENTIQUE (M3). Chacune sera bâtie sur la carte réelle du moment.
+- **GO par groupe :** carte +5 du groupe précédent = sa cible, comparée par moi ; cmp-paie IDENTIQUE ; heure au bus avant ; un geste par groupe. G2 : cmp-paie staging avant/après pour 476 (M3).
