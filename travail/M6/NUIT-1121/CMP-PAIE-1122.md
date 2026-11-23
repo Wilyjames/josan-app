@@ -68,3 +68,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - G2 prod 01:43:05Z (465 466 468 472 476 506 516) : carte 1131 = cible G2 clé par clé ; cmp prod 1b24 HEAD IDENTIQUE ; 01:48:24Z +5 : erreurs hors hooks=0 ; 42501=0 ; cloches 0 (M6)
 - G4 staging 01:53Z, clé urlaub:op_gedaechtnis_1122 = an : AVANT 01:53:03Z md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) ; POSE 01:53:49Z ; APRÈS md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) → IDENTIQUE (M6)
 - G3 prod 01:52:01Z (481 502 504 508 520 521 522 ; n°102) : carte 1138 = cible G3 clé par clé ; cmp prod 1b24 HEAD IDENTIQUE ; 01:57:21Z +5 : erreurs hors hooks=0 ; 42501=0 ; cloches 0 (M6)
+- G1b staging 01:57Z, clés audit:nk_abschluss_ma, statistik:datum_klartext, ui:responsive_gesamt_fein = an : AVANT 01:57:04Z md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) ; POSE 01:58:00Z ; APRÈS 01:58:54Z md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) → IDENTIQUE (M6)
