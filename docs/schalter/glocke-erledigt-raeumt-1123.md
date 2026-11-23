@@ -47,7 +47,10 @@ Cause 1 (M8 investigation, 007d46ec30):
 
 ## Limits
 - **R2 (M3 review):** under AN, the stable id makes a cloche REPLACE the previous one with the same `typ`, the same recipient and the same element (`glocke_senden` upserts by `quelle_id`). Two successive notices about one element show as one cloche, carrying the latest text, unread again. This is the intended reading of « one element, one cloche ». The earlier notice remains in the journal (Verlauf); only its cloche line is overwritten. Notices that name no element keep a random id and stack as today.
-- Old cloches with no reference are only judged by family (see broom): while any element of the family is still open, none of them goes.
+- **R2 as seen in the browser (R9 T10, f556fc580b, vite + Chromium, 2560 and 390):** a Tankbeleg completed twice, with the first cloche marked read in between.
+  - AN: one cloche (`tankbeleg-ergaenzt:<beleg>`), carrying the second text, unread again; the unread count goes up by 1.
+  - AUS: two cloches, the first still read and the second new and unread; the unread count also goes up by 1.
+- Old cloches with no reference are only judged by family (see broom): while any element of the family is still open, none of them goes. R9 T10: two old Tankbeleg cloches stayed `übersprungen` because the demo world still had 2 of its 7 Belege `eingereicht`.
 - The prod path (`ohneKvMeldung`) can't be exercised in the local browser (DEMO forces the demo backend); it's covered by `glocke-erledigt-raeumt-1061a-tables.test.js`.
 
 ## Coming back from a resend (server side, described only: no migration in this lot)
