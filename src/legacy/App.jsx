@@ -1821,7 +1821,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // (storage.subscribe, juste dessous) porte les changements a l instant ;
     // le filet ne rattrape que ce qu il aurait manque. Deux minutes, et rien
     // tant que l onglet est cache : il relira tout en revenant au premier plan.
-    const toutTick=versionsTout({storage:window.storage,abgleich,planifie,versteckt:()=>typeof document!=="undefined"&&document.hidden,invalidieren:r=>queryClient.invalidateQueries({queryKey:[r]})});const t=setInterval(toutTick,120000);const tFrisch=tabellenFrischTakt({invalidieren:r=>queryClient.invalidateQueries({queryKey:[r]})});   // Lot 1061-b (glocke:frisch_1123, AUS : null) : tour court des tables, onglet visible · EGRESS-TOUT : d abord les versions, seules les clefs changées sont relues
+    const toutTick=versionsTout({storage:window.storage,abgleich,planifie,versteckt:()=>typeof document!=="undefined"&&document.hidden,invalidieren:r=>queryClient.invalidateQueries({queryKey:[r]})});const t=setInterval(toutTick,120000);const tFrisch=tabellenFrischTakt({invalidieren:(r,o)=>queryClient.invalidateQueries({queryKey:[r],...o})});   // Lot 1061-b (glocke:frisch_1123, AUS : null) : tour court des tables, onglet visible · EGRESS-TOUT : d abord les versions, seules les clefs changées sont relues
     const sichtbar=()=>{if(typeof document!=="undefined"&&!document.hidden)toutTick({sichtbar:true});};
     if(typeof document!=="undefined")document.addEventListener("visibilitychange",sichtbar);
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
