@@ -22,6 +22,7 @@ Ordre du propriétaire (relayé par M3, bus flgn, 09:15Z) : « Vous n'avez pas l
 
 ## Code
 - **Socle :** `enteteModell.js` (clé, liste, `enteteVueAn`) et `ZentraleBand.jsx`, qui juge par `enteteVueAn(view)`. Pour les vues de n°1055, la règle est la même qu'avant.
+- **Socle v2 :** sous AN 1058, la bande des vues 1058 n'est plus compacte (Lage : titre et pastilles, modèle Personal). Une vue sans Zentrale (Projektierung) peut annoncer son Ressort de repli `zentrale: { id, linie, titel, satz }`, lu seulement sous AN. Les vues de n°1055 ne changent pas.
 - **Écrans :** un lot par bloc (n°1058-a/b/c). Chaque écran garde son rendu AUS intact derrière `enteteVueAn("<vue>") ? … : …`.
 
 ## Banc

@@ -32,7 +32,7 @@ export function enteteVueAn(view) {
 
 let stand = Object.freeze({});
 const hoerer = new Set();
-/** L'écran (view) annonce `{ bereiche, aktiv, onWahl, da?, zahlReiter? }` ; `null` le retire. */
+/** L'écran (view) annonce `{ bereiche, aktiv, onWahl, da?, zahlReiter?, zentrale? }` ; `null` le retire. n°1058 : `zentrale` = `{ id, linie, titel, satz }`, le Ressort de repli d'une vue sans Zentrale (Projektierung), lu seulement sous AN. */
 export function modulBandMelden(view, daten) {
   if (stand[view] === daten) return;
   stand = Object.freeze({ ...stand, [view]: daten || null });
