@@ -15,7 +15,7 @@ import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen,
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 // VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
 // (`fuhrparkRechtFehler`) et Kraftstoff (`entscheidungsRechtFehler`).
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { schalterAn } from "../../data/backendFlag.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { schalterAn } from "../../data/backendFlag.js"; import { fahrerSelbstPerName } from "./fahrerSelbst1123.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 // 04.09.2026, constructeur R6 — le verrou du mois clos (audit
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG, § « LE MOIS CLOS » : 1 domaine sur 26 le
 // consultait). Une Fahrgemeinschaft d'un mois PAYÉ ne se rejuge plus en
@@ -1264,7 +1264,7 @@ const _fahrgemeinschaften = {
     // le conducteur partait sans savoir qui l'attend. L'id est déterministe
     // (une cloche par personne et par Fahrt) : elle se remplace, elle ne
     // s'empile pas.
-    if (fg.fahrer && fg.fahrer.maId && fg.fahrer.maId !== maId)
+    if (fg.fahrer && fg.fahrer.maId && fg.fahrer.maId !== maId && !fahrerSelbstPerName(fg, { maId, name }))   // n°606 d3-21 : le conducteur confirmé par son nom ne se sonne pas (AUS fahrgemeinschaft:fahrer_nicht_selbst_1123)
       await melde({ id: `fg-empfang:${id}:${wer}`, an: "ma:" + fg.fahrer.maId, zusage: neu.empfangen[wer],   // NUIT 21.11 : l'instant de la Zusage dans la cloche — une Zusage redonnée après un retrait est un second fait, elle re-sonne
         typ: "fahrgemeinschaft_empfang", prioritaet: "info",
         titel: "Mitfahrer bestätigt", ziel: { view: "fahrgemeinschaft" },
