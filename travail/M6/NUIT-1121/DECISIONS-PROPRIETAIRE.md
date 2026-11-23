@@ -55,3 +55,7 @@ Les 2 décisions ouvertes, tranchées par M6 selon sa recommandation :
 |---|---|---|---|
 | 648 | « Psychologische Untersuchung » obligatoire pour tout le monde (verwaltung/repository.js:381) | **on GARDE la prod telle qu'elle est** (obligatoire), car il n'existe aucun texte du propriétaire pour l'alléger (M3 78l3) ; l'ancienne branche feat/qcm-pa1 ne se pose pas | rien à poser ; n°648 FERMÉ |
 | liste C | les clés qui restent AUS (liste interdite, NON du propriétaire, NON paie de M3) | **elles restent AUS** (risque paie, données de santé, ou pas de preuve) | au bilan ; une clé ne s'allume que sur un ordre écrit, clé par clé |
+
+## 01:44Z — ordre du propriétaire (verbatim)
+« Ce que u as reintegrer doit alöer dans le dernier train »
+→ n°1008 (clé urlaub:op_gedaechtnis_1122, G4) et n°283 (impression thème sombre) entrent dans T7, le dernier train. Aucune sortie « sinon bilan » : T7 attend 283.
