@@ -45,3 +45,15 @@ describe("1059-E — A22 AN, nom unique, Bestätigung sous la fiche (CONF2-2 an)
     expect(paie(true).every((x) => x.lohn && !x.unbestaetigt)).toBe(true);
   });
 });
+
+// 1059-E (2) — SANS CONF2-2 : nom UNIQUE, une entrée « <tag>_<maId> » PARTIELLE masque l'entrée par nom sous A22 AN.
+// wochenEintragSchluessel rend la clé maId dès qu'elle existe, sans fusion (≠ zellEintrag : « la plus récente vaut »).
+describe("1059-E (2) — A22 AN, nom unique, entrée maId partielle à côté de l'entrée par nom", () => {
+  const NOM = "Erfunden Solo", MID = "f-solo";
+  const w2 = () => ({ ...woche(), blocks: woche().blocks.map((b) => ({ ...b, pers: [{ perDay: b.pers[0].perDay.map((c) => (c.gemeldet ? { ...c, gemeldet: NOM, maId: MID } : c)) }] })) });
+  const conf2 = (w) => { const es = weekEinsaetze(w), alle = {}; for (const e of es) alle[sKey(e)] = { st: "bestaetigt", ts: "2026-11-22T08:00:00.000Z" };
+    return { [`${TAG}_erfunden solo`]: { name: NOM, schichten: alle }, [`${TAG}_${MID}`]: { name: NOM, maId: MID, schichten: { [sKey(es[0])]: { st: "bestaetigt", ts: "2026-11-22T09:00:00.000Z" } } } }; };
+  const st = (a22) => { schalterLeserSetzen(() => (a22 ? { "ma:homonym_kein_namensrueckfall": "an" } : {})); const w = w2(); return [...wochenStatus(w, {}, conf2(w)).values()].map((s) => s && s.st); };
+  it("témoin A22 AUS : 3 bestätigt", () => { expect(st(false)).toEqual(["bestaetigt", "bestaetigt", "bestaetigt"]); });
+  it("A22 AN : toujours 3 bestätigt (ROUGE sur 007d : [bestaetigt, offen, offen])", () => { expect(st(true)).toEqual(["bestaetigt", "bestaetigt", "bestaetigt"]); });
+});

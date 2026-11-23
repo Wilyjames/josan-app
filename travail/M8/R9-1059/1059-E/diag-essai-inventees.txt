@@ -1,0 +1,21 @@
+diag 1059-E · 2026-11 · lignes qui changent : 1
+P1 : heures ligne AUS 12.00 → AN 4.00 · cellules du mois 3/3
+  maId cellule : true:3
+  abMaId = maId : true:3
+  fiche du maId trouvée : true:3
+  nom cellule === nom fiche (strict) : true:3
+  nom cellule ≡ fiche (namensSchluessel) : true:3
+  clé conf2 « <tag>_<maId> » existe : true:3
+  clé conf2 « <tag>_<nom brut> » existe : false:3
+  conf2 trouvée AUS : true:3
+  conf2 trouvée AN : true:3
+  forme de la clé AN : maId:3
+  même entrée AUS/AN : false:3
+  maId DANS l'entrée AN : =fiche:3
+  Schicht dans l'entrée AUS : true:3
+  Schicht dans l'entrée AN : true:1 false:2
+  conf v1 trouvée AUS : false:3
+  conf v1 trouvée AN : false:3
+  statut AUS : bestaetigt:3 · statut AN : bestaetigt:1 offen:2
+  comptée AUS : true:3 (12.00 h brutes uhrzeit) · comptée AN : true:1 false:2 (4.00 h brutes uhrzeit)
+  cellules comptées AUS et PAS AN : 2 (8.00 h brutes) · leur forme de clé AN : maId:2 · statut AN : offen:2
