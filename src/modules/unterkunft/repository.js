@@ -1425,8 +1425,7 @@ const _zuordnungen = {
     //  écraserait le premier et un seul profil recevrait quoi que ce soit
     //  (la leçon de `uk-kap:`, n°60).
     // ------------------------------------------------------------
-    ukZieheZurueck(UNTERKUNFT_ZUORDNUNG_EMPFAENGER.flatMap((drole) => [`uk-zuordnung-angelegt:${drole}:${nz.id}`, `uk-zuordnung-offen:${drole}:${nz.id}`]));   // n°1061-a · glocke:erledigt_raeumt_1123 : beendet → « zugeordnet » et « wieder offen » s'éteignent
-    for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
+    ukZieheZurueck(UNTERKUNFT_ZUORDNUNG_EMPFAENGER.flatMap((drole) => [`uk-zuordnung-angelegt:${drole}:${nz.id}`, `uk-zuordnung-offen:${drole}:${nz.id}`])); /* n°1061-a · glocke:erledigt_raeumt_1123 : beendet → « zugeordnet » et « wieder offen » s'éteignent */ for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
       await melde({ id: `uk-zuordnung-beendet:${drole}:${nz.id}`, an: "dispo:" + drole,
         typ: "unterkunft_zuordnung_beendet", prioritaet: "wichtig",
         titel: `Unterkunft-Zuordnung beendet: ${nz.baustelle}`,
@@ -1671,8 +1670,7 @@ const _vertraege = {
     // n°328, même famille : l'avis nommait le seul `partner`, et retombait sur
     // l'UUID quand il est vide — alors que la maison, elle, est toujours là.
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
-    ukZieheZurueck(UNTERKUNFT_VERTRAG_EMPFAENGER.map((drole) => `uk-vertrag-offen:${drole}:${v.id}`));   // n°1061-a : beendet → « wieder geöffnet » s'éteint
-    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+    ukZieheZurueck(UNTERKUNFT_VERTRAG_EMPFAENGER.map((drole) => `uk-vertrag-offen:${drole}:${v.id}`)); /* n°1061-a : beendet → « wieder geöffnet » s'éteint */ for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_beendet", prioritaet: "info",
         titel: "Unterkunft-Vertrag beendet",
         text: `${vertragBezeichnung(v, haus)}: beendet zum ${datumDe(ende)}.`, ziel: { view: "unterkunft" } });
@@ -1698,8 +1696,7 @@ const _vertraege = {
       grund: clean(grund), ref: id, vorher: `${v.status || "Aktiv"} · ab ${v.von}`, nachher: VERTRAG_STORNIERT });
     await _zahlungenNeu.planAbgleichen(nv, akteur); invalidiere();   // MOD-1111 : ses échéances ouvertes partent avec lui, comme à `beenden`
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
-    ukZieheZurueck(UNTERKUNFT_VERTRAG_EMPFAENGER.map((drole) => `uk-vertrag-offen:${drole}:${v.id}`));   // n°1061-a : storniert → idem
-    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+    ukZieheZurueck(UNTERKUNFT_VERTRAG_EMPFAENGER.map((drole) => `uk-vertrag-offen:${drole}:${v.id}`)); /* n°1061-a : storniert → idem */ for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_storniert", prioritaet: "info",
         titel: "Unterkunft-Vertrag storniert",
         text: `${vertragBezeichnung(v, haus)}: vor Beginn (${datumDe(v.von)}) storniert — ${clean(grund)}.`,
