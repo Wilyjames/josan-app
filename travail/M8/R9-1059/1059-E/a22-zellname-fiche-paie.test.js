@@ -57,3 +57,35 @@ describe("1059-E (2) — A22 AN, nom unique, entrée maId partielle à côté de
   it("témoin A22 AUS : 3 bestätigt", () => { expect(st(false)).toEqual(["bestaetigt", "bestaetigt", "bestaetigt"]); });
   it("A22 AN : toujours 3 bestätigt (ROUGE sur 007d : [bestaetigt, offen, offen])", () => { expect(st(true)).toEqual(["bestaetigt", "bestaetigt", "bestaetigt"]); });
 });
+
+// 1059-F — la fusion respecte la fiche : deux VRAIS homonymes A (rang p0, maId a) et B (rang p1, maId b) dans le même
+// Kasten, les mêmes jours. L'entrée par NOM (partagée) porte les réponses de A (sous les cellules de A) ; B a une entrée
+// « <tag>_b » partielle. Sous AN, B ne reçoit JAMAIS les Schichten de A.
+import { wochenEintragFusion } from "../../lib/wochenEintrag.js";
+describe("1059-F — homonymes : l'entrée maId de B ne prend pas les Schichten de A", () => {
+  const NOM = "Erfunden Gleich";
+  const w3 = () => { const w = woche(); const b = w.blocks[0]; const zeile = (mid) => ({ perDay: b.pers[0].perDay.map((c) => (c.gemeldet ? { ...c, gemeldet: NOM, maId: mid } : c)) });
+    return { ...w, blocks: [{ ...b, pers: [zeile("a"), zeile("b")] }] }; };
+  const c2 = (w) => { const es = weekEinsaetze(w); const vonA = {}, vonB = {};
+    for (const e of es) if (e.maId === "a") vonA[sKey(e)] = { st: "bestaetigt", ts: "2026-11-20T08:00:00.000Z" };
+    const b0 = es.find((e) => e.maId === "b"); vonB[sKey(b0)] = { st: "abgelehnt", ts: "2026-11-21T08:00:00.000Z" };
+    return { [`${TAG}_erfunden gleich`]: { name: NOM, schichten: vonA }, [`${TAG}_b`]: { name: NOM, maId: "b", schichten: vonB } }; };
+  const st = (a22) => { schalterLeserSetzen(() => (a22 ? { "ma:homonym_kein_namensrueckfall": "an" } : {})); const w = w3(); const m = wochenStatus(w, {}, c2(w));
+    const es = weekEinsaetze(w); return { A: es.filter((e) => e.maId === "a").map((e) => m.get(e.id).st), B: es.filter((e) => e.maId === "b").map((e) => m.get(e.id).st) }; };
+  it("AN : A garde ses 3 bestätigt ; B a SA réponse (abgelehnt) puis offen, offen — rien de A", () => {
+    expect(st(true)).toEqual({ A: ["bestaetigt", "bestaetigt", "bestaetigt"], B: ["abgelehnt", "offen", "offen"] });
+  });
+  it("une entrée par nom qui porte le maId d'une AUTRE fiche n'est jamais fusionnée", () => {
+    const k = { [`${TAG}_erfunden gleich`]: { maId: "a", schichten: { "b0:t1:p0": { st: "bestaetigt" } } }, [`${TAG}_b`]: { maId: "b", schichten: {} } };
+    expect(wochenEintragFusion(k, TAG, NOM, "b", true)).toBe(k[`${TAG}_b`]);
+  });
+  it("AUS : la lecture est conf2[wKey(tag, nom)], le MÊME objet (octet pour octet)", () => {
+    const k = { [`${TAG}_erfunden gleich`]: { schichten: { x: 1 } }, [`${TAG}_b`]: { schichten: { y: 1 } } };
+    expect(wochenEintragFusion(k, TAG, NOM, "b", false)).toBe(k[`${TAG}_erfunden gleich`]);
+    schalterLeserSetzen(() => ({})); expect(wochenEintragFusion(k, TAG, NOM, "b")).toBe(k[`${TAG}_erfunden gleich`]);
+  });
+  it("AN sans entrée maId : l'entrée par nom, le même objet qu'avant", () => {
+    const k = { [`${TAG}_erfunden gleich`]: { schichten: { x: 1 } } };
+    expect(wochenEintragFusion(k, TAG, NOM, "b", true)).toBe(k[`${TAG}_erfunden gleich`]);
+  });
+});

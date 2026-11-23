@@ -1,0 +1,8 @@
+     × A22 AN : le statut reste bestätigt (ROUGE sur 007d : offen) 6ms
+     × A22 AN : la paie compte toujours les 3 Schichten (ROUGE sur 007d : 0 heure) 1ms
+     × A22 AN : toujours 3 bestätigt (ROUGE sur 007d : [bestaetigt, offen, offen]) 1ms
+     × une entrée par nom qui porte le maId d'une AUTRE fiche n'est jamais fusionnée 0ms
+     × AUS : la lecture est conf2[wKey(tag, nom)], le MÊME objet (octet pour octet) 0ms
+     × AN sans entrée maId : l'entrée par nom, le même objet qu'avant 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 3 passed (9)
