@@ -8,9 +8,17 @@
 //  éteinte (`enabled: false`) et sa ligne dit « nicht gemessen ».
 //  Les clés de requête sont celles des écrans propriétaires — même cache, pas
 //  de seconde lecture.
+//
+//  23.11.2026 · n°1065 — LIGNE « MATERIAL » (Mietmaterial) sous la clé
+//  `ueberwachung:kosten_material_1123`. AUS : `useQueries` reçoit une liste
+//  VIDE — aucune requête créée, le rendu des quatre lignes à l'identique.
+//  AN : la requête de l'écran Mietmaterial (`material/hooks.js#useMaterial`,
+//  clé ["material","inventar"]), éteinte tant que le profil n'ouvre pas la
+//  vue « material » OU ne lit pas les montants du Mietmaterial
+//  (`mieteGeldSicht(drole)`, la règle de l'écran) : ligne « nicht gemessen ».
 // ============================================================
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueries } from "@tanstack/react-query";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -19,13 +27,15 @@ import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { unterkunftRepository, unterkunftVertragRepository, unterkunftZahlungRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
+import { materialRepository } from "../../material/repository.js";
+import { mieteGeldSicht, mieteHeute } from "../../material/miete.js";
 import {
-  KOSTEN_PERIODEN, KOSTEN_PERIODE_WORT, kostenPeriode, kostenPeriodeSchritt, kostenJeAbteilung, NICHT_GEMESSEN,
+  KOSTEN_PERIODEN, KOSTEN_PERIODE_WORT, kostenPeriode, kostenPeriodeSchritt, kostenJeAbteilung, NICHT_GEMESSEN, kostenMaterialAn,
 } from "../kostenAbteilung.js";
 
 const bereit = (q) => !!q && q.isSuccess && q.data !== undefined;
 
-export default function KostenJeAbteilung({ istErreichbar = () => false, goto = null, heute = null, startPeriode = "woche" }) {
+export default function KostenJeAbteilung({ istErreichbar = () => false, goto = null, heute = null, startPeriode = "woche", drole = null }) {
   const [art, setArt] = useState(KOSTEN_PERIODEN.includes(startPeriode) ? startPeriode : "woche");
   const [anker, setAnker] = useState(() => String(heute || heuteIso()).slice(0, 10));
   const periode = useMemo(() => kostenPeriode(art, anker), [art, anker]);
@@ -38,6 +48,12 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
   const qZa = useQuery({ queryKey: ["unterkunft", "zahlungen"], queryFn: () => unterkunftZahlungRepository.liste(), enabled: darfUk });
   const qVw = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht(), enabled: darfSchu });
   const qFp = useQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht(), enabled: darfFp });
+  // n°1065 : AUS → liste vide, aucune requête ; AN → la requête de l'écran Mietmaterial, éteinte sans droit de vue ou sans montants.
+  const matAn = kostenMaterialAn();
+  const darfMat = matAn && lesbar("material");
+  const geldMat = matAn && (() => { try { return mieteGeldSicht(drole) === true; } catch { return false; } })();
+  const [qMat] = useQueries({ queries: matAn
+    ? [{ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: darfMat && geldMat }] : [] });
 
   const quellen = {
     kraftstoff: darfKf && bereit(qKf) ? { anfragen: (qKf.data && qKf.data.anfragen) || [] } : undefined,
@@ -45,8 +61,10 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
       ? { unterkuenfte: qU.data || [], vertraege: qV.data || [], zahlungen: qZa.data || [] } : undefined,
     schulung: darfSchu && bereit(qVw) ? { kostenPositionen: (qVw.data && qVw.data.kostenPositionen) || [] } : undefined,
     fuhrpark: darfFp && bereit(qFp) ? { kfzKosten: (qFp.data && qFp.data.kfzKosten) || [] } : undefined,
+    ...(matAn ? { material: darfMat && geldMat && bereit(qMat) ? { miete: (qMat.data && qMat.data.miete) || [], heute: mieteHeute() } : undefined } : {}),
   };
-  const t = kostenJeAbteilung({ periode, lesbar, quellen });
+  const t = matAn ? kostenJeAbteilung({ periode, lesbar, quellen, material: true, geldSichtbar: geldMat })
+    : kostenJeAbteilung({ periode, lesbar, quellen });
 
   return (
     <section className="sec" data-anker="kostenblick-abteilung" data-periode={art} data-von={periode ? periode.von : ""} data-bis={periode ? periode.bis : ""}>
@@ -83,6 +101,7 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
             <th data-betrag={t.gesamt == null ? "" : t.gesamt.toFixed(2)}>{t.gesamt == null ? tt(NICHT_GEMESSEN) : euro(t.gesamt)}</th></tr></tfoot>
         </table>
         {!t.vollstaendig && <div className="hint">{tt("Nicht gemessen (kein Leserecht oder noch nicht gelesen)")}: {t.fehlend.map((x) => tt(x)).join(", ")}</div>}
+        {matAn && t.zeilen.some((z) => z.grund === "geld_verborgen") && <div className="hint" data-anker="kostenblick-abteilung.geld-verborgen">{tt("Material: Mietbeträge sind für dieses Profil verborgen.")}</div>}
         <div className="hint">{tt("Kraftstoff zählt nur den gesendeten (freigegebenen) Betrag, nie den Vorschlag. Keine Lohnkosten, keine Beträge je Person.")}</div>
       </div>
     </section>

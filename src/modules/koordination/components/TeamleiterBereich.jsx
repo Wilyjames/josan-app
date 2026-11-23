@@ -1567,7 +1567,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
     <div className="ko-schirm ko-ueberwachung">
     {/* Wortlaut 19.07 : écarts Vorschlag ≠ gesendet côté Kraftstoff — visibles
         par Teamleitung, GF & Administrator (tous ont la vue Überwachung). */}
-    <KraftstoffAbweichungen toast={toast} />{ueberwachungKostenAn() && <KostenJeAbteilung istErreichbar={istErreichbar} goto={goto} />/* n°1020 (22.11) : Kosten je Abteilung, lecture seule ; AUS : rien */}
+    <KraftstoffAbweichungen toast={toast} />{ueberwachungKostenAn() && <KostenJeAbteilung istErreichbar={istErreichbar} goto={goto} drole={akteur} />/* n°1020 (22.11) : Kosten je Abteilung, lecture seule ; AUS : rien — n°1065 : drole = le profil (akteur), pour la règle des montants du Mietmaterial */}
     {/* Wortlaut #22 : Überwachung COMPLÈTE — l'état de TOUTES les Abteilungen
         d'un coup d'œil (offen / überfällig / kritisch / erledigt), pas
         seulement les tâches assignées. */}
