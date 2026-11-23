@@ -5441,3 +5441,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Le reste de l'e1, fait sur 8ad5, tient pour 007d (code identique) : contient T7, bornes tenues, 0 migration, 9 fusions = arbre ; clés neuves ui:entete_modell_1123 et unterkunft:zwei_klicks_ein_eintrag_1123 AUS ; n°1055 relu, rendu AUS identique.
 - Bancs : 870/870 fichiers, 7198 verts sur 8ad5 (code identique) + lauf4 rejoué sur 007d, 251/251 (2402 verts).
 - **VERDICT : CONFORME.** Cmp staging dès que M6 a posé 007d ; GO prod ensuite.
+- 03:45:34Z — **cmp staging T8 @007d46ec30 : 140/140** (relevé 03:45:24Z). **GO CTRL prod T8** (dernier train), à trois conditions : GO banc M8 sur 007d, OUI paie M3 (cmp-paie staging), heure au bus avant. Carte attendue g5 (1151) inchangée ; rollback = redeploy e12efa560a. Ensuite G6 (1152).
