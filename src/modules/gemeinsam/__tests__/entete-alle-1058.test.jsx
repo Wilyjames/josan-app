@@ -5,7 +5,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 
-const NAV = [["FAHRGEMEINSCHAFT", [["fahrgemeinschaft", "Fahrgemeinschaften", null]]], ["KRAFTSTOFF", [["fuel", "Kraftstoff", null]]]];
+const NAV = [["FAHRGEMEINSCHAFT", [["fahrgemeinschaft", "Fahrgemeinschaften", null]]], ["KRAFTSTOFF", [["fuel", "Kraftstoff", null]]], ["ASSISTENZ", [["lage", "Lage", null], ["assistent", "Josan-Assistent", null]]], ["PLANUNG", [["projektierung", "Projektierung", null]]]];
 const BEREICHE = [{ id: "vorschlag", icon: "auto", titel: "Vorschläge", unter: "u1", segs: ["v"] }, { id: "bestaetigt", icon: "check", titel: "Bestätigt", unter: "u2", segs: ["b"] }];
 
 async function lade(karte) {
@@ -54,5 +54,32 @@ describe("n°1058 · ui:entete_alle_1123 (socle)", () => {
     const html = r(h(Z, { view: "fahrgemeinschaft", nav: NAV, go: () => {} }));
     expect(html).toBe(vorher);
     expect(html).not.toContain("zentrale.fahrgemeinschaft.bestaetigt");
+  });
+  it("v2 · Lage (vue sans Bereiche) : AN 1058, la bande n'est plus compacte (modèle Personal) ; AUS, compacte comme aujourd'hui", async () => {
+    const aus = r(h((await lade({ "ui:entete_modell_1123": "an" })).Z, { view: "lage", nav: NAV, go: () => {} }));
+    expect(aus).toContain('data-kompakt="ja"');
+    const an = r(h((await lade({ "ui:entete_alle_1123": "an" })).Z, { view: "lage", nav: NAV, go: () => {} }));
+    expect(an).not.toContain("data-kompakt");
+    expect(an).toContain('data-anker="zentrale.assistenz.lage"');
+    expect(an).toContain('data-anker="zentrale.assistenz.assistent"');
+  });
+  it("v2 · Kraftstoff (vue 1055) : la clé 1058 ne touche pas sa bande compacte sans annonce", async () => {
+    const html = r(h((await lade({ "ui:entete_modell_1123": "an", "ui:entete_alle_1123": "an" })).Z, { view: "fuel", nav: NAV, go: () => {} }));
+    expect(html).toContain('data-kompakt="ja"');
+  });
+  it("v2 · Projektierung (aucune Zentrale) : AN, le Ressort de repli annoncé porte la bande ; AUS, rien (comme aujourd'hui)", async () => {
+    const Z0 = { id: "projekt", linie: "doc", titel: "Projektierung", satz: "Schritte" };
+    const SCHRITTE = [{ id: "s1", icon: "doc", titel: "Erfassen", unter: "u", segs: ["a"] }, { id: "s2", icon: "doc", titel: "Prüfen", unter: "u", segs: ["b"] }];
+    const vorher = r(h((await lade({})).Z, { view: "projektierung", nav: NAV, go: () => {} }));
+    expect(vorher).toBe("");
+    const aus = await lade({});
+    aus.M.modulBandMelden("projektierung", { bereiche: SCHRITTE, aktiv: "s1", onWahl: () => {}, zentrale: Z0 });
+    expect(r(h(aus.Z, { view: "projektierung", nav: NAV, go: () => {} }))).toBe("");
+    const { M, Z } = await lade({ "ui:entete_alle_1123": "an" });
+    M.modulBandMelden("projektierung", { bereiche: SCHRITTE, aktiv: "s2", onWahl: () => {}, zentrale: Z0 });
+    const html = r(h(Z, { view: "projektierung", nav: NAV, go: () => {} }));
+    expect(html).toContain(">Projektierung</h2>");
+    expect(html).toMatch(/class="zentrale-glied an"[^>]*data-anker="zentrale.projekt.s2"/);
+    expect(html).toContain('data-anker="zentrale.projekt.s1"');
   });
 });
