@@ -1,0 +1,142 @@
+{
+ "carte": "carte-prod-t7-e12efa560a-plus5.json",
+ "cartePresentes": {
+  "anschlaege:erstellt_spur_1123": null,
+  "datencenter:zeiger_zeile_1123": null,
+  "fahrgemeinschaft:geklaert_id_1123": null
+ },
+ "blockiert": 0,
+ "nonGet": 0,
+ "modi": {
+  "AUS-2560": {
+   "r": {
+    "verlaufTotal": 0,
+    "verlaufAlle": 0,
+    "anschlag": {
+     "ok": true,
+     "lignes": []
+    },
+    "dc": {
+     "zeilen": 2,
+     "mitZeiger": [],
+     "longueur": 2782
+    },
+    "fg": {
+     "statistiker": {
+      "klar": 0,
+      "offen": 1,
+      "longueur": 1188
+     },
+     "admin": {
+      "klar": 0,
+      "offen": 1,
+      "longueur": 1188
+     }
+    },
+    "sendeTotal": 0
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AUS-390": {
+   "r": {
+    "verlaufTotal": 0,
+    "verlaufAlle": 0,
+    "anschlag": {
+     "ok": true,
+     "lignes": []
+    },
+    "dc": {
+     "zeilen": 2,
+     "mitZeiger": [],
+     "longueur": 2782
+    },
+    "fg": {
+     "statistiker": {
+      "klar": 0,
+      "offen": 1,
+      "longueur": 1188
+     },
+     "admin": {
+      "klar": 0,
+      "offen": 1,
+      "longueur": 1188
+     }
+    },
+    "sendeTotal": 0
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AN-2560": {
+   "r": {
+    "verlaufTotal": 0,
+    "verlaufAlle": 0,
+    "anschlag": {
+     "ok": true,
+     "lignes": []
+    },
+    "dc": {
+     "zeilen": 2,
+     "mitZeiger": [
+      "dr:q:re:RE-TEST-0001>kasten:TEST-B01>weistNach",
+      "dr:q:re:RE-TEST-0002>kasten:TEST-B02>weistNach"
+     ],
+     "longueur": 2916
+    },
+    "fg": {
+     "statistiker": {
+      "klar": 1,
+      "offen": 1,
+      "longueur": 1214
+     },
+     "admin": {
+      "klar": 1,
+      "offen": 1,
+      "longueur": 1214
+     }
+    },
+    "sendeTotal": 0
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AN-390": {
+   "r": {
+    "verlaufTotal": 0,
+    "verlaufAlle": 0,
+    "anschlag": {
+     "ok": true,
+     "lignes": []
+    },
+    "dc": {
+     "zeilen": 2,
+     "mitZeiger": [
+      "dr:q:re:RE-TEST-0001>kasten:TEST-B01>weistNach",
+      "dr:q:re:RE-TEST-0002>kasten:TEST-B02>weistNach"
+     ],
+     "longueur": 2916
+    },
+    "fg": {
+     "statistiker": {
+      "klar": 1,
+      "offen": 1,
+      "longueur": 1214
+     },
+     "admin": {
+      "klar": 1,
+      "offen": 1,
+      "longueur": 1214
+     }
+    },
+    "sendeTotal": 0
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  }
+ }
+}
