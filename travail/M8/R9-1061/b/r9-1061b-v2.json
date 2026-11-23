@@ -1,0 +1,132 @@
+{
+ "carteCles": 1161,
+ "cleDansCarte": "absente (AUS)",
+ "modes": {
+  "AUS-2560": {
+   "schalter": false,
+   "erledigt": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "nach500ms": "offen:OHNE FRIST / SONSTIGE",
+    "nach1500ms": "offen:OHNE FRIST / SONSTIGE",
+    "nach3000ms": "offen:OHNE FRIST / SONSTIGE"
+   },
+   "klick": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "knopf": 1,
+    "nach": "erledigt"
+   },
+   "glocke": {
+    "SUBSCRIBED": {
+     "inDerGlockeNachSek": null,
+     "fensterSek": 75
+    },
+    "CHANNEL_ERROR": {
+     "inDerGlockeNachSek": null,
+     "fensterSek": 30
+    }
+   },
+   "lesungenProMinute": {
+    "notifications": 1,
+    "total": 1
+   },
+   "verstecktLesungen40s": {},
+   "fehler": 0,
+   "fehlerText": [],
+   "extern": 0
+  },
+  "AUS-390": {
+   "schalter": false,
+   "erledigt": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "nach500ms": "offen:OHNE FRIST / SONSTIGE",
+    "nach1500ms": "offen:OHNE FRIST / SONSTIGE",
+    "nach3000ms": "offen:OHNE FRIST / SONSTIGE"
+   },
+   "klick": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "knopf": 1,
+    "nach": "erledigt"
+   },
+   "glocke": {
+    "SUBSCRIBED": {
+     "inDerGlockeNachSek": null,
+     "fensterSek": 75
+    },
+    "CHANNEL_ERROR": {
+     "inDerGlockeNachSek": null,
+     "fensterSek": 30
+    }
+   },
+   "lesungenProMinute": {
+    "notifications": 1,
+    "total": 1
+   },
+   "verstecktLesungen40s": {},
+   "fehler": 0,
+   "fehlerText": [],
+   "extern": 0
+  },
+  "AN-2560": {
+   "schalter": true,
+   "erledigt": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "nach500ms": "erledigt",
+    "nach1500ms": "erledigt",
+    "nach3000ms": "erledigt"
+   },
+   "klick": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "knopf": 1,
+    "nach": "erledigt"
+   },
+   "glocke": {
+    "SUBSCRIBED": {
+     "inDerGlockeNachSek": 68,
+     "fensterSek": 75
+    },
+    "CHANNEL_ERROR": {
+     "inDerGlockeNachSek": 28,
+     "fensterSek": 30
+    }
+   },
+   "lesungenProMinute": {
+    "total": 0
+   },
+   "verstecktLesungen40s": {},
+   "fehler": 0,
+   "fehlerText": [],
+   "extern": 0
+  },
+  "AN-390": {
+   "schalter": true,
+   "erledigt": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "nach500ms": "erledigt",
+    "nach1500ms": "erledigt",
+    "nach3000ms": "erledigt"
+   },
+   "klick": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "knopf": 1,
+    "nach": "erledigt"
+   },
+   "glocke": {
+    "SUBSCRIBED": {
+     "inDerGlockeNachSek": 68,
+     "fensterSek": 75
+    },
+    "CHANNEL_ERROR": {
+     "inDerGlockeNachSek": 28,
+     "fensterSek": 30
+    }
+   },
+   "lesungenProMinute": {
+    "total": 0
+   },
+   "verstecktLesungen40s": {},
+   "fehler": 0,
+   "fehlerText": [],
+   "extern": 0
+  }
+ }
+}

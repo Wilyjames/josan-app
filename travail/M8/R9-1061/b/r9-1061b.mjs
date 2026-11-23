@@ -62,26 +62,25 @@ for (const [m, karte] of [["AUS", prod], ["AN", { ...prod, [K]: "an" }]]) for (c
   const karte2 = page.locator("div,li,article").filter({ hasText: T2 }).filter({ has: page.getByRole("button", { name: /Erledigt/ }) }).last();
   o.klick = { vorher: await zone(page, T2), knopf: await karte2.count() };
   if (o.klick.knopf) { await karte2.getByRole("button", { name: /Erledigt/ }).first().click().catch(() => {}); await page.waitForTimeout(1500); o.klick.nach = await zone(page, T2); }
-  // 2 · la cloche, canal app_state_rt « SUBSCRIBED », un avis posé « par un autre appareil » (aucun signal)
-  await page.evaluate(async () => { const ks = await import("/src/lib/kanalstatus.js"); ks.kanalStatusLeser("app_state_rt")("SUBSCRIBED");
-    const { notificationsRepository: N } = await import("/src/modules/notifications/repository.js");
-    const alt = N.list.bind(N); window.__fremd = false;
+  // 2 · la cloche : un avis posé « par un autre appareil » (aucun signal), canal SUBSCRIBED puis canal mort
+  await page.evaluate(async () => { const { notificationsRepository: N } = await import("/src/modules/notifications/repository.js");
+    const alt = N.list.bind(N); window.__fremd = null;
     N.list = async (who) => { const l = await alt(who); if (!window.__fremd || !l.length) return l; const iso = new Date().toISOString();
-      const basis = l.find((n) => n && !n.gelesen_am && !n.bestaetigt_am) || l[0]; const k = { ...basis, id: "r9-fremd-1061b", titel: "R9 Fremdgerät Erfunden", gelesen_am: null, bestaetigt_am: null, ts: Date.now(), erstellt_am: iso, created_at: iso, zeit: iso }; return [k, ...l]; }; });
+      const basis = l.find((n) => n && !n.gelesen_am && !n.bestaetigt_am) || l[0]; return [{ ...basis, id: window.__fremd, titel: "R9 Fremdgerät Erfunden", gelesen_am: null, bestaetigt_am: null, ts: Date.now(), erstellt_am: iso, created_at: iso, zeit: iso }, ...l]; }; });
   await nav(page, "lage"); await page.waitForTimeout(2500);
-  const badge = () => page.evaluate(() => { const b = document.querySelector(".nbell-badge"); return b ? b.innerText : "0"; });
-  o.glocke = { vorher: await badge() };
-  const t0 = await jetzt(page); await page.evaluate(() => { window.__fremd = true; });
-  const imCache = () => page.evaluate(async () => { const { queryClient } = await import("/src/data/queryClient.js");
-    return queryClient.getQueriesData({ queryKey: ["notifications"] }).some(([, d]) => Array.isArray(d) && d.some((n) => n && n.id === "r9-fremd-1061b")); });
-  let gesehen = null; o.glocke.inDerGlockeNachSek = null; for (let s = 1; s <= 26; s++) { await page.waitForTimeout(1000);
-    if (o.glocke.inDerGlockeNachSek == null && await imCache()) o.glocke.inDerGlockeNachSek = s;
-    const b = await badge(); if (b !== o.glocke.vorher) { gesehen = s; o.glocke.nach = b; break; } }
-  o.glocke.sichtbarNachSek = gesehen; o.glocke.fensterSek = 26;
-  o.glocke.cache = await page.evaluate(async () => { const { queryClient } = await import("/src/data/queryClient.js");
-    return queryClient.getQueriesData({ queryKey: ["notifications"] }).map(([k, d]) => [JSON.stringify(k).slice(0, 60), Array.isArray(d) ? d.length : typeof d, Array.isArray(d) && d.some((n) => n && n.id === "r9-fremd-1061b")]); });
+  const imCache = (id) => page.evaluate(async (id) => { const { queryClient } = await import("/src/data/queryClient.js");
+    return queryClient.getQueriesData({ queryKey: ["notifications"] }).some(([, d]) => Array.isArray(d) && d.some((n) => n && n.id === id)); }, id);
+  o.glocke = {};
+  for (const [status, fenster] of [["SUBSCRIBED", 75], ["CHANNEL_ERROR", 30]]) {
+    await page.evaluate(async (st) => { (await import("/src/lib/kanalstatus.js")).kanalStatusLeser("app_state_rt")(st); }, status);
+    await page.waitForTimeout(1000);
+    const id = "r9-fremd-" + status; await page.evaluate((id) => { window.__fremd = id; }, id);
+    let s0 = null; for (let s = 1; s <= fenster; s++) { await page.waitForTimeout(1000); if (await imCache(id)) { s0 = s; break; } }
+    o.glocke[status] = { inDerGlockeNachSek: s0, fensterSek: fenster };
+  }
+  await page.evaluate(async () => { (await import("/src/lib/kanalstatus.js")).kanalStatusLeser("app_state_rt")("SUBSCRIBED"); });
   // 3 · lectures par minute, onglet visible, sans geste (canal SUBSCRIBED)
-  const s0 = await jetzt(page); await page.waitForTimeout(60000); o.lesungenProMinute = await zaehlen(page, s0);
+  const z0 = await jetzt(page); await page.waitForTimeout(Number(process.env.ZAEHL_MS || 60000)); o.lesungenProMinute = await zaehlen(page, z0);
   o.lesungenProMinute.total = Object.values(o.lesungenProMinute).reduce((a, b) => a + b, 0);
   // 4 · onglet caché 40 s : aucune lecture de la cloche ni des tables
   await page.evaluate(() => { Object.defineProperty(document, "hidden", { configurable: true, get: () => true }); Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" }); document.dispatchEvent(new Event("visibilitychange")); });

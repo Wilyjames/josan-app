@@ -83,6 +83,7 @@ async function profil(m, drole) {
   o.versteckt = { sek: Math.round(VERSTECKT_MS / 1000), anfragen: vn.length, schluessel: vz };
   o.visibleGesamtProMin = Math.round(Object.values(o.phasen).reduce((a, p) => a + p.proMin, 0) / Object.keys(o.phasen).length * 10) / 10;
   o.fehler = fehler.length; o.fehlerText = fehler.slice(0, 3); o.fremd = fremd.length; o.status4xx5xx = reqs.filter((x) => x.st >= 400).length;
+  o.status4xx5xxNachSchluessel = {}; for (const x of reqs) if (x.st >= 400) { const k = x.st + " " + x.k; o.status4xx5xxNachSchluessel[k] = (o.status4xx5xxNachSchluessel[k] || 0) + 1; }
   await ctx.close(); return o;
 }
 const res = { carte: path.basename(CARTE), carteCles: Object.keys(carte).length, an: AN_KEYS, phaseMs: PHASE_MS, verstecktMs: VERSTECKT_MS, modes: {} };

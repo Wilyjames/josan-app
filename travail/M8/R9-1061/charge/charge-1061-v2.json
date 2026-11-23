@@ -1,0 +1,538 @@
+{
+ "carte": "carte-prod-t9c-548be10957-plus5.json",
+ "carteCles": 1161,
+ "an": {
+  "glocke:frisch_1123": "an",
+  "glocke:erledigt_raeumt_1123": "an"
+ },
+ "phaseMs": 60000,
+ "verstecktMs": 120000,
+ "modes": {
+  "AUS-mitarbeiter": {
+   "rolle": "mitarbeiter",
+   "phasen": {
+    "glocke": {
+     "geste": true,
+     "proMin": 1,
+     "schluessel": {
+      "notifications": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "heute-fuerdich": {
+     "geste": true,
+     "proMin": 18.5,
+     "schluessel": {
+      "app_state": 1,
+      "notifications": 3,
+      "rpc/kv_zeilen_lesen": 3,
+      "app_state[(plan:index)]": 1,
+      "rpc/kv_tabellen_lesen": 3,
+      "rpc/chat_faden_bilanz": 3,
+      "app_state[state:verwaltung]": 1,
+      "rpc/app_state_eigen_viele_lesen": 1,
+      "rpc/dokumente_wahlkoepfe_seit": 1,
+      "rpc/team_alle_lesen": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "chat-todokarten": {
+     "geste": false,
+     "proMin": 6.2,
+     "schluessel": {
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3,
+      "rpc/team_gruppen_meine_schlank": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "kraftstoff": {
+     "geste": true,
+     "proMin": 15.4,
+     "schluessel": {
+      "app_state": 1,
+      "notifications": 3,
+      "rpc/kv_zeilen_lesen": 1,
+      "rpc/kv_tabellen_lesen": 2,
+      "app_state[(plan:index)]": 2,
+      "plan_wochen": 1,
+      "rpc/chat_faden_bilanz": 1,
+      "app_state[(state:verwaltung,plan:week:23.11-29.11.]": 1,
+      "rpc/app_state_eigen_viele_lesen": 1,
+      "rpc/plan_woche_lesen": 1,
+      "rpc/team_alle_lesen": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "chat": {
+     "geste": false,
+     "proMin": 2.1,
+     "schluessel": {
+      "app_config": 1,
+      "rpc/team_gruppen_meine_schlank": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    }
+   },
+   "versteckt": {
+    "sek": 120,
+    "anfragen": 0,
+    "schluessel": {}
+   },
+   "visibleGesamtProMin": 8.6,
+   "fehler": 0,
+   "fehlerText": [],
+   "fremd": 0,
+   "status4xx5xx": 12,
+   "status4xx5xxNachSchluessel": {
+    "400 notifications": 12
+   }
+  },
+  "AN-mitarbeiter": {
+   "rolle": "mitarbeiter",
+   "phasen": {
+    "glocke": {
+     "geste": true,
+     "proMin": 1,
+     "schluessel": {
+      "notifications": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "heute-fuerdich": {
+     "geste": true,
+     "proMin": 23.6,
+     "schluessel": {
+      "notifications": 6,
+      "app_state": 1,
+      "rpc/kv_zeilen_lesen": 4,
+      "app_state[(plan:index)]": 1,
+      "rpc/kv_tabellen_lesen": 3,
+      "app_state[state:verwaltung]": 1,
+      "rpc/app_state_eigen_viele_lesen": 1,
+      "rpc/chat_faden_bilanz": 4,
+      "rpc/dokumente_wahlkoepfe_seit": 1,
+      "rpc/team_alle_lesen": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "chat-todokarten": {
+     "geste": false,
+     "proMin": 9.2,
+     "schluessel": {
+      "notifications": 3,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3,
+      "rpc/team_gruppen_meine_schlank": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "kraftstoff": {
+     "geste": true,
+     "proMin": 17.4,
+     "schluessel": {
+      "app_state": 1,
+      "rpc/kv_zeilen_lesen": 2,
+      "app_state[(plan:index)]": 2,
+      "rpc/kv_tabellen_lesen": 2,
+      "notifications": 3,
+      "plan_wochen": 1,
+      "rpc/app_state_eigen_lesen": 2,
+      "rpc/chat_faden_bilanz": 2,
+      "rpc/plan_woche_lesen": 1,
+      "rpc/team_alle_lesen": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "chat": {
+     "geste": false,
+     "proMin": 5.1,
+     "schluessel": {
+      "app_config": 1,
+      "notifications": 3,
+      "rpc/team_gruppen_meine_schlank": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    }
+   },
+   "versteckt": {
+    "sek": 120,
+    "anfragen": 0,
+    "schluessel": {}
+   },
+   "visibleGesamtProMin": 11.3,
+   "fehler": 0,
+   "fehlerText": [],
+   "fremd": 0,
+   "status4xx5xx": 21,
+   "status4xx5xxNachSchluessel": {
+    "400 notifications": 21
+   }
+  },
+  "AN-teamleiter": {
+   "rolle": "teamleiter",
+   "phasen": {
+    "glocke": {
+     "geste": true,
+     "proMin": 6.2,
+     "schluessel": {
+      "notifications": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "team-anforderungen": {
+     "geste": false,
+     "proMin": 25.6,
+     "schluessel": {
+      "notifications": 4,
+      "app_state": 1,
+      "rpc/kv_zeilen_lesen": 3,
+      "rpc/kv_tabellen_lesen_versioniert": 3,
+      "rpc/kv_tabellen_lesen": 1,
+      "rpc/app_state_eigen_lesen": 1,
+      "app_state[state:verwaltung]": 1,
+      "app_state[state:dokumente]": 1,
+      "app_state[(state:verwaltung)]": 1,
+      "app_state[(app:stammdaten)]": 1,
+      "rpc/app_state_eigen_viele_lesen": 1,
+      "app_state[(state:lohn,state:lohnexporte)]": 1,
+      "rpc/planbar_medizinisch": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "team-gespraech": {
+     "geste": false,
+     "proMin": 8.2,
+     "schluessel": {
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3,
+      "notifications": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "kraftstoff": {
+     "geste": true,
+     "proMin": 13.3,
+     "schluessel": {
+      "app_state": 1,
+      "rpc/kv_zeilen_lesen": 1,
+      "rpc/kv_tabellen_lesen_versioniert": 1,
+      "notifications": 3,
+      "rpc/kv_tabellen_lesen": 1,
+      "rpc/app_state_eigen_lesen": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "chat": {
+     "geste": true,
+     "proMin": 4.1,
+     "schluessel": {
+      "rpc/chat_faden_bilanz": 1,
+      "notifications": 2,
+      "app_config": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    }
+   },
+   "versteckt": {
+    "sek": 120,
+    "anfragen": 10,
+    "schluessel": {
+     "rpc/smart_konto_schreiben": 4,
+     "rpc/josan_gedaechtnis_lesen": 6
+    }
+   },
+   "visibleGesamtProMin": 11.5,
+   "fehler": 0,
+   "fehlerText": [],
+   "fremd": 0,
+   "status4xx5xx": 21,
+   "status4xx5xxNachSchluessel": {
+    "400 notifications": 21
+   }
+  },
+  "AUS-master": {
+   "rolle": "master",
+   "phasen": {
+    "glocke": {
+     "geste": true,
+     "proMin": 6.2,
+     "schluessel": {
+      "notifications": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "team-anforderungen": {
+     "geste": false,
+     "proMin": 20.5,
+     "schluessel": {
+      "app_state": 1,
+      "notifications": 3,
+      "rpc/kv_zeilen_lesen": 5,
+      "rpc/kv_tabellen_lesen_versioniert": 3,
+      "app_state[state:verwaltung]": 1,
+      "app_state[app:stammdaten]": 1,
+      "app_state[state:dokumente]": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "team-gespraech": {
+     "geste": false,
+     "proMin": 5.1,
+     "schluessel": {
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "kraftstoff": {
+     "geste": true,
+     "proMin": 12.3,
+     "schluessel": {
+      "app_state": 1,
+      "notifications": 3,
+      "rpc/kv_zeilen_lesen": 1,
+      "rpc/kv_tabellen_lesen_versioniert": 1,
+      "app_state[state:verwaltung]": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "chat": {
+     "geste": true,
+     "proMin": 8.2,
+     "schluessel": {
+      "notifications": 2,
+      "app_config": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    }
+   },
+   "versteckt": {
+    "sek": 120,
+    "anfragen": 5,
+    "schluessel": {
+     "rpc/smart_konto_schreiben": 2,
+     "rpc/josan_gedaechtnis_lesen": 3
+    }
+   },
+   "visibleGesamtProMin": 10.5,
+   "fehler": 0,
+   "fehlerText": [],
+   "fremd": 0,
+   "status4xx5xx": 19,
+   "status4xx5xxNachSchluessel": {
+    "400 notifications": 18,
+    "400 app_state": 1
+   }
+  },
+  "AN-master": {
+   "rolle": "master",
+   "phasen": {
+    "glocke": {
+     "geste": true,
+     "proMin": 6.2,
+     "schluessel": {
+      "notifications": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "team-anforderungen": {
+     "geste": false,
+     "proMin": 22.6,
+     "schluessel": {
+      "notifications": 4,
+      "app_state": 1,
+      "rpc/kv_zeilen_lesen": 5,
+      "rpc/kv_tabellen_lesen_versioniert": 3,
+      "app_state[state:verwaltung]": 1,
+      "rpc/kv_tabellen_lesen": 1,
+      "app_state[app:stammdaten]": 1,
+      "app_state[state:dokumente]": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "team-gespraech": {
+     "geste": false,
+     "proMin": 8.2,
+     "schluessel": {
+      "notifications": 3,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "kraftstoff": {
+     "geste": true,
+     "proMin": 8.2,
+     "schluessel": {
+      "app_state": 1,
+      "rpc/kv_zeilen_lesen": 1,
+      "rpc/kv_tabellen_lesen_versioniert": 1,
+      "notifications": 3,
+      "app_state[state:verwaltung]": 1,
+      "rpc/kv_tabellen_lesen": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "chat": {
+     "geste": true,
+     "proMin": 3.1,
+     "schluessel": {
+      "notifications": 2,
+      "app_config": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    }
+   },
+   "versteckt": {
+    "sek": 120,
+    "anfragen": 10,
+    "schluessel": {
+     "rpc/smart_konto_schreiben": 4,
+     "rpc/josan_gedaechtnis_lesen": 6
+    }
+   },
+   "visibleGesamtProMin": 9.7,
+   "fehler": 0,
+   "fehlerText": [],
+   "fremd": 0,
+   "status4xx5xx": 22,
+   "status4xx5xxNachSchluessel": {
+    "400 app_state": 1,
+    "400 notifications": 21
+   }
+  },
+  "AUS-teamleiter": {
+   "rolle": "teamleiter",
+   "phasen": {
+    "glocke": {
+     "geste": true,
+     "proMin": 6.2,
+     "schluessel": {
+      "notifications": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "team-anforderungen": {
+     "geste": false,
+     "proMin": 21.5,
+     "schluessel": {
+      "app_state": 1,
+      "notifications": 3,
+      "rpc/kv_zeilen_lesen": 3,
+      "rpc/kv_tabellen_lesen_versioniert": 3,
+      "rpc/kv_tabellen_lesen": 1,
+      "rpc/app_state_eigen_lesen": 1,
+      "app_state[state:dokumente]": 1,
+      "app_state[(app:stammdaten)]": 1,
+      "rpc/app_state_eigen_viele_lesen": 1,
+      "app_state[(state:lohn,state:lohnexporte)]": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "team-gespraech": {
+     "geste": false,
+     "proMin": 5.1,
+     "schluessel": {
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "kraftstoff": {
+     "geste": true,
+     "proMin": 13.3,
+     "schluessel": {
+      "app_state": 1,
+      "notifications": 3,
+      "rpc/kv_zeilen_lesen": 1,
+      "rpc/kv_tabellen_lesen_versioniert": 1,
+      "rpc/kv_tabellen_lesen": 1,
+      "rpc/app_state_eigen_lesen": 1,
+      "rpc/smart_konto_schreiben": 2,
+      "rpc/josan_gedaechtnis_lesen": 3
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    },
+    "chat": {
+     "geste": true,
+     "proMin": 3.1,
+     "schluessel": {
+      "notifications": 2,
+      "app_config": 1
+     },
+     "anforderungenSichtbar": false,
+     "kanal": "SUBSCRIBED"
+    }
+   },
+   "versteckt": {
+    "sek": 120,
+    "anfragen": 10,
+    "schluessel": {
+     "rpc/smart_konto_schreiben": 4,
+     "rpc/josan_gedaechtnis_lesen": 6
+    }
+   },
+   "visibleGesamtProMin": 9.8,
+   "fehler": 0,
+   "fehlerText": [],
+   "fremd": 0,
+   "status4xx5xx": 16,
+   "status4xx5xxNachSchluessel": {
+    "400 notifications": 15,
+    "400 app_state": 1
+   }
+  }
+ }
+}
