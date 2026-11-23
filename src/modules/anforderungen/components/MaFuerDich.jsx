@@ -63,10 +63,10 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
 
   useEffect(() => {
     stilEinsetzen();
-    let tot = false;
+    let tot = false; if (frisch) return undefined;   // Lot 1061-b : AN = useQuery plus haut
     // Nur-Ansicht / viewAs : die RPC lesen auth.uid(), also das ANGEMELDETE Konto, nicht den angesehenen Mitarbeiter —
     // nichts davon lesen, nichts anzeigen (gleiche Regel wie k5).
-    if (nurLesen || frisch) return undefined;
+    if (nurLesen) return undefined;
     repo.fuerDich()
       .then((l) => { if (!tot) setAnsicht(fuerDichAnsicht(l)); })
       .catch(() => { if (!tot) setAnsicht(null); });   // Demo / ohne Netz : kein Block, nichts erfunden
