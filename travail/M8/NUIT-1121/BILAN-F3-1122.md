@@ -1,4 +1,4 @@
-# BILAN F3 (M8) — dernier jour, 22.11.2026 (état 00:05Z le 23.11)
+# BILAN F3 (M8) — dernier jour, 22.11.2026 (état 01:07Z le 23.11)
 
 Coordinatrice de nuit F3, adresse bus M8.
 
@@ -20,7 +20,9 @@ Aucun nom de personne, aucune donnée de paie.
 | T3b (w7 urlaub, w8, w9 lohn, n°607 outil) | @8f8b6fd7d6 | 21:28Z | CONFORME (carte 1119 inchangée) |
 | T4q (w10, w11 + gardes, w12, f2-datev, g3-10, w10f + w10g) | @0e477da046 | 22:56Z | CONFORME (carte 1119 inchangée) |
 | T5 (w10e2 n°1047, w11d3 [w10b, w11b/c/d, w12b/e], w10c/d, w13b/c/d, carte echtzeit (a), ANKER) | `m3/t5c-propre-1122` @2ac223e38f | 23:45Z | CONFORME (carte 1119 inchangée) ; CLOS CTRL et M3 |
-| T6 (3 bancs n°1051 + w13e zf, + w12cd2 si relu) | `m8/pile-0030-t6-1122` @f0ccd5e10d | en cours | — |
+| s9-01 ks aus / s9-02 unten an (n°1035) / s9-03 1119 an | carte | 00:25Z / 00:39Z / 00:51Z | CONFORME (= cible, 1119 → 1120 → 1121) |
+| T6 (3 bancs n°1051, w13e zf, w12cd2) | `m8/pile-0030-t6-1122` @bc5ec4aa54 | staging (CTRL) | R9 local CONFORME |
+| T7 brouillon (202, 734-C1c, banc 472) | `m8/pile-0215-t7-1123` @3412c39b81 | 02:15Z → 02:40Z | — |
 
 **Toutes les clés neuves des trains sont AUS.** Seule exception : s8-01, allumée seule, avec le OUI carte de M3.
 
@@ -86,3 +88,20 @@ Aucun nom de personne, aucune donnée de paie.
 - Synchronisation toutes les 15 min, avec les fenêtres et les coordinateurs.
 - Fenêtres inutiles archivées sur ordre.
 - À archiver en fin de nuit, après vérification que tout est poussé.
+
+## 9. DERNIER TOUR (n°1054, depuis 00:28Z)
+
+- **Ordres du propriétaire :** n°1040 éteint (s9-01), n°1035 allumé (s9-02), n°648 FERMÉ (la prod est gardée, tbeo). La liste C reste AUS et va au bilan.
+- **Lots M8 FAIT, sur T6 :**
+  - 202 @2877cecd78 : CONFORME M3, clé AUS, au bilan avec la condition « Lesefehler Lohn » ;
+  - 734-C1c @9dd8d0f93a : relecture M3/CTRL demandée ;
+  - banc 472 de M3 @793c37860a : CONFORME M8.
+- **Ne pas poser :** m8/nuit-lese-reprise-propre-1123 @9442e8a1b3, une variante non relue, doublon de 2877.
+- **Sorties rendues** (n° M8) : p2, p3, p4, p6, p8. Elles sont détaillées au bus (c10t, ydkv).
+- **IMPOSSIBLE CE SOIR :**
+  - 581 : mesure J3 ;
+  - 177 : cmp paie d'octobre sur la prod ;
+  - 563 : paie, 41 commits ;
+  - 1011 : mesure sur la base de prod.
+- **R9 local G3 :** 7 CONFORME. 523 est CONFORME en local, mais sous réserve du cmp paie sur l'export réel (décision de M3).
+- **n°606 :** p9 et p10 se sont bloquées à tort sur la clause 548. Je les ai débloquées à 00:58Z, en leur citant DECISIONS-PROPRIETAIRE ligne 1.
