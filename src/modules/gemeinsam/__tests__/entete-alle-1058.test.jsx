@@ -5,7 +5,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 
-const NAV = [["FAHRGEMEINSCHAFT", [["fahrgemeinschaft", "Fahrgemeinschaften", null]]], ["KRAFTSTOFF", [["fuel", "Kraftstoff", null]]], ["ASSISTENZ", [["lage", "Lage", null], ["assistent", "Josan-Assistent", null]]], ["PLANUNG", [["projektierung", "Projektierung", null]]]];
+const NAV = [["FAHRGEMEINSCHAFT", [["fahrgemeinschaft", "Fahrgemeinschaften", null]]], ["KRAFTSTOFF", [["fuel", "Kraftstoff", null]]], ["ASSISTENZ", [["lage", "Lage", null], ["assistent", "Josan-Assistent", null]]], ["PLANUNG", [["projektierung", "Projektierung", null]]], ["MATERIAL", [["material", "Material", null], ["matverfolgung", "Material-QR", null]]]];
 const BEREICHE = [{ id: "vorschlag", icon: "auto", titel: "Vorschläge", unter: "u1", segs: ["v"] }, { id: "bestaetigt", icon: "check", titel: "Bestätigt", unter: "u2", segs: ["b"] }];
 
 async function lade(karte) {
@@ -81,5 +81,14 @@ describe("n°1058 · ui:entete_alle_1123 (socle)", () => {
     expect(html).toContain(">Projektierung</h2>");
     expect(html).toMatch(/class="zentrale-glied an"[^>]*data-anker="zentrale.projekt.s2"/);
     expect(html).toContain('data-anker="zentrale.projekt.s1"');
+  });
+  it("v3 · Material (Ressort à 2 modules) : AN, les Bereiche annoncés PUIS le module voisin (matverfolgung) restent dans la bande", async () => {
+    const { M, Z } = await lade({ "ui:entete_alle_1123": "an" });
+    M.modulBandMelden("material", { bereiche: BEREICHE, aktiv: "vorschlag", onWahl: () => {} });
+    const html = r(h(Z, { view: "material", nav: NAV, go: () => {} }));
+    expect(html).toContain('data-anker="zentrale.material.vorschlag"');
+    expect(html).toContain('data-anker="zentrale.material.matverfolgung"');
+    expect(html).not.toContain('data-anker="zentrale.material.material"');
+    expect(html.indexOf("zentrale.material.bestaetigt")).toBeLessThan(html.indexOf("zentrale.material.matverfolgung"));
   });
 });
