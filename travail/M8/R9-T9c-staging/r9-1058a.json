@@ -1,0 +1,982 @@
+{
+ "blockiert": 0,
+ "schreiben": [],
+ "modi": {
+  "material|AUS|2560": {
+   "band": {
+    "kompakt": "ja",
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 56,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": true,
+    "kopfHoehe": 105,
+    "bereiche": true,
+    "bereicheHoehe": 64
+   },
+   "inhaltTop": 373,
+   "bandTop": 69,
+   "segOderGruppe": "woche",
+   "wochenRecap": false,
+   "rechteDa": false,
+   "htmlSha": "2129c6c49f493266",
+   "klicks": [],
+   "lageRechte": true,
+   "lage": {
+    "seg": "lage",
+    "recap": true,
+    "recapAnker": "material-woche-recap",
+    "htmlSha": "42263beee3cfa21b"
+   }
+  },
+  "matverfolgung|AUS|2560": {
+   "band": {
+    "kompakt": "ja",
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 56,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": true
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": true,
+    "kopfHoehe": 104,
+    "bereiche": true,
+    "bereicheHoehe": 64
+   },
+   "inhaltTop": 371,
+   "bandTop": 57,
+   "segOderGruppe": "ueberblick",
+   "wochenRecap": false,
+   "rechteDa": true,
+   "htmlSha": "2ce349c159fc1c7e",
+   "klicks": []
+  },
+  "fehler|AUS|2560": [],
+  "material|AUS|390": {
+   "band": {
+    "kompakt": "ja",
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 60,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": true,
+    "kopfHoehe": 0,
+    "bereiche": true,
+    "bereicheHoehe": 44
+   },
+   "inhaltTop": 498,
+   "bandTop": 176,
+   "segOderGruppe": "woche",
+   "wochenRecap": false,
+   "rechteDa": false,
+   "htmlSha": "f5e47a6fa7fd4271",
+   "klicks": [],
+   "lageRechte": true,
+   "lage": {
+    "seg": "lage",
+    "recap": true,
+    "recapAnker": "material-woche-recap",
+    "htmlSha": "79ec603b1754e993"
+   }
+  },
+  "matverfolgung|AUS|390": {
+   "band": {
+    "kompakt": "ja",
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 60,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": true
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": true,
+    "kopfHoehe": 0,
+    "bereiche": true,
+    "bereicheHoehe": 44
+   },
+   "inhaltTop": 312,
+   "bandTop": 116,
+   "segOderGruppe": "ueberblick",
+   "wochenRecap": false,
+   "rechteDa": true,
+   "htmlSha": "69620bb1eba3d16a",
+   "klicks": []
+  },
+  "fehler|AUS|390": [],
+  "material|AN|2560": {
+   "band": {
+    "kompakt": null,
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 56,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.planung",
+      "text": "Planung & Ausgabe",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.lager",
+      "text": "Lager & Bestand",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.analyse",
+      "text": "Lage & Verbrauch",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.verfolgung",
+      "text": "QR-Verfolgung & Verlauf",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.miete",
+      "text": "Mietmaterial",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": false,
+    "kopfHoehe": 0,
+    "bereiche": false,
+    "bereicheHoehe": 0
+   },
+   "inhaltTop": 212,
+   "bandTop": 69,
+   "segOderGruppe": "woche",
+   "wochenRecap": false,
+   "rechteDa": false,
+   "htmlSha": "2baf2a047c64f602",
+   "klicks": [
+    {
+     "pastille": "planung",
+     "seg": "woche",
+     "an": "zentrale.material.planung",
+     "kopf": false
+    },
+    {
+     "pastille": "lager",
+     "seg": "bestand",
+     "an": "zentrale.material.lager",
+     "kopf": false
+    },
+    {
+     "pastille": "analyse",
+     "seg": "verbrauch",
+     "an": "zentrale.material.analyse",
+     "kopf": false
+    },
+    {
+     "pastille": "verfolgung",
+     "seg": "verfolgung",
+     "an": "zentrale.material.verfolgung",
+     "kopf": false
+    },
+    {
+     "pastille": "miete",
+     "seg": "miete",
+     "an": "zentrale.material.miete",
+     "kopf": false
+    },
+    {
+     "pastille": "matverfolgung",
+     "seg": null,
+     "weg": true,
+     "an": "zentrale.material.ueberblick",
+     "offen": "matverfolgung",
+     "kopf": false
+    }
+   ],
+   "lageRechte": true,
+   "lage": {
+    "seg": "lage",
+    "recap": true,
+    "recapAnker": "material-woche-recap",
+    "htmlSha": "8e9921377e1a375a"
+   }
+  },
+  "matverfolgung|AN|2560": {
+   "band": {
+    "kompakt": null,
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 56,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.ueberblick",
+      "text": "Überblick",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.pruefen",
+      "text": "Prüfen & Entscheiden",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.archiv",
+      "text": "Journal & Artikel",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": false,
+    "kopfHoehe": 0,
+    "bereiche": false,
+    "bereicheHoehe": 0
+   },
+   "inhaltTop": 191,
+   "bandTop": 57,
+   "segOderGruppe": "ueberblick",
+   "wochenRecap": false,
+   "rechteDa": true,
+   "htmlSha": "ee1f1f3a8a5eee4c",
+   "klicks": [
+    {
+     "pastille": "ueberblick",
+     "seg": "ueberblick",
+     "an": "zentrale.material.ueberblick",
+     "kopf": false
+    },
+    {
+     "pastille": "pruefen",
+     "seg": "pruefen",
+     "an": "zentrale.material.pruefen",
+     "kopf": false
+    },
+    {
+     "pastille": "archiv",
+     "seg": "archiv",
+     "an": "zentrale.material.archiv",
+     "kopf": false
+    },
+    {
+     "pastille": "material",
+     "seg": null,
+     "weg": true,
+     "an": "zentrale.material.planung",
+     "offen": "material",
+     "kopf": false
+    }
+   ]
+  },
+  "fehler|AN|2560": [],
+  "material|AN|390": {
+   "band": {
+    "kompakt": null,
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 60,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.planung",
+      "text": "Planung & Ausgabe",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.lager",
+      "text": "Lager & Bestand",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.analyse",
+      "text": "Lage & Verbrauch",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.verfolgung",
+      "text": "QR-Verfolgung & Verlauf",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.miete",
+      "text": "Mietmaterial",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": false,
+    "kopfHoehe": 0,
+    "bereiche": false,
+    "bereicheHoehe": 0
+   },
+   "inhaltTop": 426,
+   "bandTop": 176,
+   "segOderGruppe": "woche",
+   "wochenRecap": false,
+   "rechteDa": false,
+   "htmlSha": "9974d09a2138f1c7",
+   "klicks": [
+    {
+     "pastille": "planung",
+     "seg": "woche",
+     "an": "zentrale.material.planung",
+     "kopf": false
+    },
+    {
+     "pastille": "lager",
+     "seg": "bestand",
+     "an": "zentrale.material.lager",
+     "kopf": false
+    },
+    {
+     "pastille": "analyse",
+     "seg": "verbrauch",
+     "an": "zentrale.material.analyse",
+     "kopf": false
+    },
+    {
+     "pastille": "verfolgung",
+     "seg": "verfolgung",
+     "an": "zentrale.material.verfolgung",
+     "kopf": false
+    },
+    {
+     "pastille": "miete",
+     "seg": "miete",
+     "an": "zentrale.material.miete",
+     "kopf": false
+    },
+    {
+     "pastille": "matverfolgung",
+     "seg": null,
+     "weg": true,
+     "an": "zentrale.material.ueberblick",
+     "offen": "matverfolgung",
+     "kopf": false
+    }
+   ],
+   "lageRechte": true,
+   "lage": {
+    "seg": "lage",
+    "recap": true,
+    "recapAnker": "material-woche-recap",
+    "htmlSha": "76aad371f328ae10"
+   }
+  },
+  "matverfolgung|AN|390": {
+   "band": {
+    "kompakt": null,
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 60,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.ueberblick",
+      "text": "Überblick",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.pruefen",
+      "text": "Prüfen & Entscheiden",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.archiv",
+      "text": "Journal & Artikel",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": false,
+    "kopfHoehe": 0,
+    "bereiche": false,
+    "bereicheHoehe": 0
+   },
+   "inhaltTop": 242,
+   "bandTop": 116,
+   "segOderGruppe": "ueberblick",
+   "wochenRecap": false,
+   "rechteDa": true,
+   "htmlSha": "27e1982f6b88d869",
+   "klicks": [
+    {
+     "pastille": "ueberblick",
+     "seg": "ueberblick",
+     "an": "zentrale.material.ueberblick",
+     "kopf": false
+    },
+    {
+     "pastille": "pruefen",
+     "seg": "pruefen",
+     "an": "zentrale.material.pruefen",
+     "kopf": false
+    },
+    {
+     "pastille": "archiv",
+     "seg": "archiv",
+     "an": "zentrale.material.archiv",
+     "kopf": false
+    },
+    {
+     "pastille": "material",
+     "seg": null,
+     "weg": true,
+     "an": "zentrale.material.planung",
+     "offen": "material",
+     "kopf": false
+    }
+   ]
+  },
+  "fehler|AN|390": [],
+  "material|AUS+wv|2560": {
+   "band": {
+    "kompakt": "ja",
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 56,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": true,
+    "kopfHoehe": 105,
+    "bereiche": true,
+    "bereicheHoehe": 64
+   },
+   "inhaltTop": 373,
+   "bandTop": 69,
+   "segOderGruppe": "woche",
+   "wochenRecap": false,
+   "rechteDa": false,
+   "htmlSha": "2129c6c49f493266",
+   "klicks": [],
+   "lageRechte": true,
+   "lage": {
+    "seg": "lage",
+    "recap": true,
+    "recapAnker": "material-woche-recap",
+    "htmlSha": "42263beee3cfa21b"
+   }
+  },
+  "matverfolgung|AUS+wv|2560": {
+   "band": {
+    "kompakt": "ja",
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 56,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": true
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": true,
+    "kopfHoehe": 104,
+    "bereiche": true,
+    "bereicheHoehe": 64
+   },
+   "inhaltTop": 371,
+   "bandTop": 57,
+   "segOderGruppe": "ueberblick",
+   "wochenRecap": false,
+   "rechteDa": true,
+   "htmlSha": "2ce349c159fc1c7e",
+   "klicks": []
+  },
+  "fehler|AUS+wv|2560": [],
+  "material|AUS+wv|390": {
+   "band": {
+    "kompakt": "ja",
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 60,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": true,
+    "kopfHoehe": 0,
+    "bereiche": true,
+    "bereicheHoehe": 44
+   },
+   "inhaltTop": 498,
+   "bandTop": 176,
+   "segOderGruppe": "woche",
+   "wochenRecap": false,
+   "rechteDa": false,
+   "htmlSha": "f5e47a6fa7fd4271",
+   "klicks": [],
+   "lageRechte": true,
+   "lage": {
+    "seg": "lage",
+    "recap": true,
+    "recapAnker": "material-woche-recap",
+    "htmlSha": "79ec603b1754e993"
+   }
+  },
+  "matverfolgung|AUS+wv|390": {
+   "band": {
+    "kompakt": "ja",
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 60,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": true
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": true,
+    "kopfHoehe": 0,
+    "bereiche": true,
+    "bereicheHoehe": 44
+   },
+   "inhaltTop": 312,
+   "bandTop": 116,
+   "segOderGruppe": "ueberblick",
+   "wochenRecap": false,
+   "rechteDa": true,
+   "htmlSha": "69620bb1eba3d16a",
+   "klicks": []
+  },
+  "fehler|AUS+wv|390": [],
+  "material|AN+wv|2560": {
+   "band": {
+    "kompakt": null,
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 56,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.planung",
+      "text": "Planung & Ausgabe",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.lager",
+      "text": "Lager & Bestand",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.analyse",
+      "text": "Lage & Verbrauch",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.verfolgung",
+      "text": "QR-Verfolgung & Verlauf",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.miete",
+      "text": "Mietmaterial",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": false,
+    "kopfHoehe": 0,
+    "bereiche": false,
+    "bereicheHoehe": 0
+   },
+   "inhaltTop": 212,
+   "bandTop": 69,
+   "segOderGruppe": "woche",
+   "wochenRecap": false,
+   "rechteDa": false,
+   "htmlSha": "2baf2a047c64f602",
+   "klicks": [
+    {
+     "pastille": "planung",
+     "seg": "woche",
+     "an": "zentrale.material.planung",
+     "kopf": false
+    },
+    {
+     "pastille": "lager",
+     "seg": "bestand",
+     "an": "zentrale.material.lager",
+     "kopf": false
+    },
+    {
+     "pastille": "analyse",
+     "seg": "verbrauch",
+     "an": "zentrale.material.analyse",
+     "kopf": false
+    },
+    {
+     "pastille": "verfolgung",
+     "seg": "verfolgung",
+     "an": "zentrale.material.verfolgung",
+     "kopf": false
+    },
+    {
+     "pastille": "miete",
+     "seg": "miete",
+     "an": "zentrale.material.miete",
+     "kopf": false
+    },
+    {
+     "pastille": "matverfolgung",
+     "seg": null,
+     "weg": true,
+     "an": "zentrale.material.ueberblick",
+     "offen": "matverfolgung",
+     "kopf": false
+    }
+   ],
+   "lageRechte": true,
+   "lage": {
+    "seg": "lage",
+    "recap": true,
+    "recapAnker": "material-woche-recap",
+    "htmlSha": "8e9921377e1a375a"
+   }
+  },
+  "matverfolgung|AN+wv|2560": {
+   "band": {
+    "kompakt": null,
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 56,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.ueberblick",
+      "text": "Überblick",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.pruefen",
+      "text": "Prüfen & Entscheiden",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.archiv",
+      "text": "Journal & Artikel",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": false,
+    "kopfHoehe": 0,
+    "bereiche": false,
+    "bereicheHoehe": 0
+   },
+   "inhaltTop": 191,
+   "bandTop": 57,
+   "segOderGruppe": "ueberblick",
+   "wochenRecap": false,
+   "rechteDa": true,
+   "htmlSha": "ee1f1f3a8a5eee4c",
+   "klicks": [
+    {
+     "pastille": "ueberblick",
+     "seg": "ueberblick",
+     "an": "zentrale.material.ueberblick",
+     "kopf": false
+    },
+    {
+     "pastille": "pruefen",
+     "seg": "pruefen",
+     "an": "zentrale.material.pruefen",
+     "kopf": false
+    },
+    {
+     "pastille": "archiv",
+     "seg": "archiv",
+     "an": "zentrale.material.archiv",
+     "kopf": false
+    },
+    {
+     "pastille": "material",
+     "seg": null,
+     "weg": true,
+     "an": "zentrale.material.planung",
+     "offen": "material",
+     "kopf": false
+    }
+   ]
+  },
+  "fehler|AN+wv|2560": [],
+  "material|AN+wv|390": {
+   "band": {
+    "kompakt": null,
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 60,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.planung",
+      "text": "Planung & Ausgabe",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.lager",
+      "text": "Lager & Bestand",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.analyse",
+      "text": "Lage & Verbrauch",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.verfolgung",
+      "text": "QR-Verfolgung & Verlauf",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.miete",
+      "text": "Mietmaterial",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.matverfolgung",
+      "text": "Material-QR",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": false,
+    "kopfHoehe": 0,
+    "bereiche": false,
+    "bereicheHoehe": 0
+   },
+   "inhaltTop": 426,
+   "bandTop": 176,
+   "segOderGruppe": "woche",
+   "wochenRecap": false,
+   "rechteDa": false,
+   "htmlSha": "9974d09a2138f1c7",
+   "klicks": [
+    {
+     "pastille": "planung",
+     "seg": "woche",
+     "an": "zentrale.material.planung",
+     "kopf": false
+    },
+    {
+     "pastille": "lager",
+     "seg": "bestand",
+     "an": "zentrale.material.lager",
+     "kopf": false
+    },
+    {
+     "pastille": "analyse",
+     "seg": "verbrauch",
+     "an": "zentrale.material.analyse",
+     "kopf": false
+    },
+    {
+     "pastille": "verfolgung",
+     "seg": "verfolgung",
+     "an": "zentrale.material.verfolgung",
+     "kopf": false
+    },
+    {
+     "pastille": "miete",
+     "seg": "miete",
+     "an": "zentrale.material.miete",
+     "kopf": false
+    },
+    {
+     "pastille": "matverfolgung",
+     "seg": null,
+     "weg": true,
+     "an": "zentrale.material.ueberblick",
+     "offen": "matverfolgung",
+     "kopf": false
+    }
+   ],
+   "lageRechte": true,
+   "lage": {
+    "seg": "lage",
+    "recap": true,
+    "recapAnker": "material-woche-recap",
+    "htmlSha": "76aad371f328ae10"
+   }
+  },
+  "matverfolgung|AN+wv|390": {
+   "band": {
+    "kompakt": null,
+    "einzeln": false,
+    "titel": "Material",
+    "hoehe": 60,
+    "pastillen": [
+     {
+      "anker": "zentrale.material.ueberblick",
+      "text": "Überblick",
+      "an": true
+     },
+     {
+      "anker": "zentrale.material.pruefen",
+      "text": "Prüfen & Entscheiden",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.archiv",
+      "text": "Journal & Artikel",
+      "an": false
+     },
+     {
+      "anker": "zentrale.material.material",
+      "text": "Material",
+      "an": false
+     }
+    ]
+   },
+   "grosEntete": {
+    "kopf": false,
+    "kopfHoehe": 0,
+    "bereiche": false,
+    "bereicheHoehe": 0
+   },
+   "inhaltTop": 242,
+   "bandTop": 116,
+   "segOderGruppe": "ueberblick",
+   "wochenRecap": false,
+   "rechteDa": true,
+   "htmlSha": "27e1982f6b88d869",
+   "klicks": [
+    {
+     "pastille": "ueberblick",
+     "seg": "ueberblick",
+     "an": "zentrale.material.ueberblick",
+     "kopf": false
+    },
+    {
+     "pastille": "pruefen",
+     "seg": "pruefen",
+     "an": "zentrale.material.pruefen",
+     "kopf": false
+    },
+    {
+     "pastille": "archiv",
+     "seg": "archiv",
+     "an": "zentrale.material.archiv",
+     "kopf": false
+    },
+    {
+     "pastille": "material",
+     "seg": null,
+     "weg": true,
+     "an": "zentrale.material.planung",
+     "offen": "material",
+     "kopf": false
+    }
+   ]
+  },
+  "fehler|AN+wv|390": []
+ }
+}
