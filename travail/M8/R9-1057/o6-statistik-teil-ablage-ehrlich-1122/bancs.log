@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/user/w1057
+
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  10:23:54
+   Duration  3.61s (transform 3.88s, setup 936ms, import 4.60s, tests 31ms, environment 0ms)
+

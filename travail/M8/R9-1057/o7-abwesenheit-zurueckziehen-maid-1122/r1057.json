@@ -1,0 +1,2880 @@
+{
+ "blockiert": 0,
+ "nonGet": 0,
+ "prodHat": {
+  "statistik:perioden_berlin_1122": null,
+  "statistik:teil_ablage_ehrlich_1122": null,
+  "abwesenheit:zurueckziehen_maid_1122": null
+ },
+ "voraus": {
+  "statistik.perioden_berlin_tag": "an",
+  "abwesenheit:selbstrueckzug": "an",
+  "wirtschaft:marge_rechnung": "ein"
+ },
+ "laeufe": {
+  "2560x1080@Europe/Berlin": {
+   "r": {
+    "AUS": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": "n/a(AUS retire)",
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "AN": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": true
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 700,
+       "marge": 70,
+       "defizitaer": 0,
+       "lohnkostenFehlen": {
+        "anzahl": 1,
+        "baustellen": [
+         "Testbau Sued"
+        ],
+        "erloes": 2000,
+        "kostenOhneLohn": 500
+       }
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        null,
+        null
+       ]
+      ],
+      "gleichesObjekt": false,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": true,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "eingereicht",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o6_AN_gross": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o6_ein": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o3_AN_ohne_ST06": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o3_AUS_ohne_ST06": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    }
+   },
+   "fehler": [],
+   "bodyLen": 309
+  },
+  "390x844@Europe/Berlin": {
+   "r": {
+    "AUS": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": "n/a(AUS retire)",
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "AN": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": true
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 700,
+       "marge": 70,
+       "defizitaer": 0,
+       "lohnkostenFehlen": {
+        "anzahl": 1,
+        "baustellen": [
+         "Testbau Sued"
+        ],
+        "erloes": 2000,
+        "kostenOhneLohn": 500
+       }
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        null,
+        null
+       ]
+      ],
+      "gleichesObjekt": false,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": true,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "eingereicht",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o6_AN_gross": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o6_ein": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o3_AN_ohne_ST06": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o3_AUS_ohne_ST06": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    }
+   },
+   "fehler": [],
+   "bodyLen": 218
+  },
+  "2560x1080@America/New_York": {
+   "r": {
+    "AUS": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      false,
+      false,
+      true,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": "n/a(AUS retire)",
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "AN": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": true
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 700,
+       "marge": 70,
+       "defizitaer": 0,
+       "lohnkostenFehlen": {
+        "anzahl": 1,
+        "baustellen": [
+         "Testbau Sued"
+        ],
+        "erloes": 2000,
+        "kostenOhneLohn": 500
+       }
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        null,
+        null
+       ]
+      ],
+      "gleichesObjekt": false,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": true,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "eingereicht",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o6_AN_gross": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      false,
+      false,
+      true,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o6_ein": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      false,
+      false,
+      true,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o3_AN_ohne_ST06": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o3_AUS_ohne_ST06": {
+     "o3_key": [
+      "2025",
+      "2025-12",
+      "2026-03",
+      "2026-Q1",
+      "2026",
+      "2026-W47",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-01-01",
+       "bis": "2026-03-31"
+      },
+      {
+       "von": "2025-01-01",
+       "bis": "2025-12-31"
+      }
+     ],
+     "o3_in": [
+      false,
+      false,
+      true,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    }
+   },
+   "fehler": [],
+   "bodyLen": 309
+  },
+  "2560x1080@UTC": {
+   "r": {
+    "AUS": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      false,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": "n/a(AUS retire)",
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "AN": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": true
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 700,
+       "marge": 70,
+       "defizitaer": 0,
+       "lohnkostenFehlen": {
+        "anzahl": 1,
+        "baustellen": [
+         "Testbau Sued"
+        ],
+        "erloes": 2000,
+        "kostenOhneLohn": 500
+       }
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        null,
+        null
+       ]
+      ],
+      "gleichesObjekt": false,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": false,
+      "fremd": true,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": true,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "eingereicht",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o6_AN_gross": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      false,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o6_ein": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      false,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o3_AN_ohne_ST06": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-04",
+      "2026-Q2",
+      "2027",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-04-01",
+       "bis": "2026-06-30"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    },
+    "o3_AUS_ohne_ST06": {
+     "o3_key": [
+      "2026",
+      "2026-01",
+      "2026-03",
+      "2026-Q1",
+      "2026",
+      "2026-W48",
+      "2026-11-23"
+     ],
+     "o3_fenster": [
+      {
+       "von": "2026-01-01",
+       "bis": "2026-03-31"
+      },
+      {
+       "von": "2026-01-01",
+       "bis": "2026-12-31"
+      }
+     ],
+     "o3_in": [
+      false,
+      true,
+      false,
+      false,
+      false
+     ],
+     "o3_date": "2026-01",
+     "o3_titel": "4. Quartal 2026",
+     "o6": {
+      "ergaenzt": 1,
+      "fehlend": 1,
+      "zeilen": [
+       {
+        "b": "Testbau Nord",
+        "lohn": 400,
+        "gewinn": 300,
+        "marge": 30,
+        "fehlen": false
+       },
+       {
+        "b": "Testbau Sued",
+        "lohn": 0,
+        "gewinn": 1500,
+        "marge": 75,
+        "fehlen": false
+       }
+      ],
+      "summe": {
+       "erloes": 3000,
+       "kosten": 800,
+       "gewinn": 2200,
+       "marge": 73.3,
+       "defizitaer": 0
+      },
+      "finZeilen": [
+       [
+        "Testbau Nord",
+        1000,
+        700,
+        300,
+        30
+       ],
+       [
+        "Testbau Sued",
+        2000,
+        500,
+        1500,
+        75
+       ]
+      ],
+      "gleichesObjekt": true,
+      "idempotent": true,
+      "vollstaendig": "{\"erloes\":3000,\"kosten\":800,\"gewinn\":2200,\"marge\":73.3,\"defizitaer\":0}",
+      "agregatUnveraendert": true,
+      "magasinUnveraendert": true,
+      "ablageAufrufe": 0
+     },
+     "o7_h1_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_ohneSession_auf_h2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_h1_auf_ohne": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_refus_rien_ecrit": false,
+     "o7_h2_eigenes": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_solo2": {
+      "ok": true,
+      "fremd": false,
+      "aus": false
+     },
+     "o7_status": {
+      "a-h2": "storniert",
+      "a-ohne": "storniert",
+      "a-solo": "storniert",
+      "a-solo2": "storniert"
+     },
+     "o7_glocken": 0
+    }
+   },
+   "fehler": [],
+   "bodyLen": 309
+  }
+ }
+}
