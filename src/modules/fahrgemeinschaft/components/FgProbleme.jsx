@@ -7,7 +7,7 @@ import { useState } from "react"; import { tt } from "../../../i18n.js"; import 
 import { fgProblemRepository } from "../repository.js"; import { tagDe } from "../fgTueren1111.js";   // rev 11.11 : la date lue en allemand
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { schalterAn } from "../../../data/backendFlag.js";   // n°606 d3-23 : fahrgemeinschaft:d3_23_1123
 // 04.09.2026, constructeur R6 — rouvrir un cas est une ÉCRITURE.
 import { darfSchreiben } from "../../../lib/roles.js";
 
@@ -99,7 +99,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               `.drow.dim`. Et le jeton ne portait qu'un « ✓ » de 12 px : la
               colonne d'état changeait de largeur d'une liste à l'autre. */}
           {geklaert.length > 8 && <button className="linkbtn no-print" data-anker="fg-problem-alle-geklaert" onClick={() => setAlleGeklaert((x) => !x)}>{alleGeklaert ? tt("nur die letzten 8 zeigen") : `${tt("alle geklärten Fälle zeigen")} (${geklaert.length})`}</button>}{(alleGeklaert ? geklaert : geklaert.slice(-8)).slice().reverse().map((p) => (
-            <div key={p.id} className="drow dim">
+            <div key={p.id} className="drow dim" data-id={(() => { try { return schalterAn("fahrgemeinschaft:d3_23_1123") === true; } catch { return false; } })() ? p.id : undefined}>
               <span className="w150 dchip"><span className="wchip green">✓ {tt("Geklärt")}</span></span>
               <span className="grow">{p.text}</span>
               {darfIchSchreiben &&
