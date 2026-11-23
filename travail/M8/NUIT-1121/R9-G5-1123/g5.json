@@ -1,129 +1,209 @@
 {
+ "390": {
+  "r": {
+   "AUS": {
+    "belegen_leer": {
+     "ok": false,
+     "typ": "TypeError",
+     "msg": "Cannot destructure property 'maId' of '(intermediate value)(intermediate value)(intermediate value)' as it is undefined."
+    },
+    "zahlung_leer": {
+     "ok": false,
+     "typ": "TypeError",
+     "msg": "Cannot destructure property 'monat' of '(intermediate value)(intermediate value)(intermediate value)' as it is undefined"
+    },
+    "leer_magasin_inchange": true,
+    "leer_glocken": 0,
+    "belegen_normal": {
+     "ok": true,
+     "v": "{\"id\":\"6dd4f2fc-e3d3-43f6-b4b3-1217d1e62bf1\",\"clientRequestI"
+    },
+    "tag_inconnu": {
+     "ok": true,
+     "v": "[{\"aktion\":\"umgezogen\",\"haus\":\"Testhaus Nord\",\"vorher\":\"2099"
+    },
+    "tag_magasin_inchange": false,
+    "tag_glocken": 1,
+    "tag_connu": {
+     "ok": true,
+     "v": "[{\"aktion\":\"tag_gesetzt\",\"haus\":\"Testhaus Nord\"}]"
+    },
+    "tag_vide": {
+     "ok": true,
+     "v": "[]"
+    },
+    "fz_ereignis": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat 2026-11 ist geschlossen — Ereignis loeschen nicht mehr moeglich. Erst den Monatsabschluss oeffnen."
+    },
+    "fz_kosten": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat 2026-11 ist geschlossen — Kfz-Kosten loeschen nicht mehr moeglich. Erst den Monatsabschluss oeffnen."
+    },
+    "fz_magasin_inchange": true,
+    "fz_mois_ouvert": {
+     "ok": true,
+     "v": "{\"id\":\"k1\"}"
+    }
+   },
+   "AN": {
+    "belegen_leer": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Beginn (von) ist Pflicht."
+    },
+    "zahlung_leer": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat ist Pflicht."
+    },
+    "leer_magasin_inchange": true,
+    "leer_glocken": 0,
+    "belegen_normal": {
+     "ok": true,
+     "v": "{\"id\":\"eac1480c-4c0a-49ef-9d20-dd072d90751e\",\"clientRequestI"
+    },
+    "tag_inconnu": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Unterkunft nicht gefunden."
+    },
+    "tag_magasin_inchange": true,
+    "tag_glocken": 0,
+    "tag_connu": {
+     "ok": true,
+     "v": "[]"
+    },
+    "tag_vide": {
+     "ok": true,
+     "v": "[{\"aktion\":\"umgezogen\",\"haus\":\"Testhaus Nord\",\"vorher\":\"2099"
+    },
+    "fz_ereignis": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat 2026-11 ist geschlossen — Ereignis löschen nicht mehr möglich. Erst den Monatsabschluss öffnen."
+    },
+    "fz_kosten": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat 2026-11 ist geschlossen — Kfz-Kosten löschen nicht mehr möglich. Erst den Monatsabschluss öffnen."
+    },
+    "fz_magasin_inchange": true,
+    "fz_mois_ouvert": {
+     "ok": true,
+     "v": "{\"id\":\"k1\"}"
+    }
+   }
+  },
+  "fehler": []
+ },
+ "2560": {
+  "r": {
+   "AUS": {
+    "belegen_leer": {
+     "ok": false,
+     "typ": "TypeError",
+     "msg": "Cannot destructure property 'maId' of '(intermediate value)(intermediate value)(intermediate value)' as it is undefined."
+    },
+    "zahlung_leer": {
+     "ok": false,
+     "typ": "TypeError",
+     "msg": "Cannot destructure property 'monat' of '(intermediate value)(intermediate value)(intermediate value)' as it is undefined"
+    },
+    "leer_magasin_inchange": true,
+    "leer_glocken": 0,
+    "belegen_normal": {
+     "ok": true,
+     "v": "{\"id\":\"82ea7dbb-437b-448f-8839-3d229053098d\",\"clientRequestI"
+    },
+    "tag_inconnu": {
+     "ok": true,
+     "v": "[{\"aktion\":\"umgezogen\",\"haus\":\"Testhaus Nord\",\"vorher\":\"2099"
+    },
+    "tag_magasin_inchange": false,
+    "tag_glocken": 1,
+    "tag_connu": {
+     "ok": true,
+     "v": "[{\"aktion\":\"tag_gesetzt\",\"haus\":\"Testhaus Nord\"}]"
+    },
+    "tag_vide": {
+     "ok": true,
+     "v": "[]"
+    },
+    "fz_ereignis": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat 2026-11 ist geschlossen — Ereignis loeschen nicht mehr moeglich. Erst den Monatsabschluss oeffnen."
+    },
+    "fz_kosten": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat 2026-11 ist geschlossen — Kfz-Kosten loeschen nicht mehr moeglich. Erst den Monatsabschluss oeffnen."
+    },
+    "fz_magasin_inchange": true,
+    "fz_mois_ouvert": {
+     "ok": true,
+     "v": "{\"id\":\"k1\"}"
+    }
+   },
+   "AN": {
+    "belegen_leer": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Beginn (von) ist Pflicht."
+    },
+    "zahlung_leer": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat ist Pflicht."
+    },
+    "leer_magasin_inchange": true,
+    "leer_glocken": 0,
+    "belegen_normal": {
+     "ok": true,
+     "v": "{\"id\":\"1e2dee9b-0e2c-422b-96d5-26119ca71d2f\",\"clientRequestI"
+    },
+    "tag_inconnu": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Unterkunft nicht gefunden."
+    },
+    "tag_magasin_inchange": true,
+    "tag_glocken": 0,
+    "tag_connu": {
+     "ok": true,
+     "v": "[]"
+    },
+    "tag_vide": {
+     "ok": true,
+     "v": "[{\"aktion\":\"umgezogen\",\"haus\":\"Testhaus Nord\",\"vorher\":\"2099"
+    },
+    "fz_ereignis": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat 2026-11 ist geschlossen — Ereignis löschen nicht mehr möglich. Erst den Monatsabschluss öffnen."
+    },
+    "fz_kosten": {
+     "ok": false,
+     "typ": "Error",
+     "msg": "Monat 2026-11 ist geschlossen — Kfz-Kosten löschen nicht mehr möglich. Erst den Monatsabschluss öffnen."
+    },
+    "fz_magasin_inchange": true,
+    "fz_mois_ouvert": {
+     "ok": true,
+     "v": "{\"id\":\"k1\"}"
+    }
+   }
+  },
+  "fehler": []
+ },
  "blockiert": 0,
- "modi": {
-  "AUS-2560": {
-   "r": {
-    "d321": {
-     "selbstOhneMaId": false,
-     "selbstGrossKlein": false,
-     "mitMaId": false,
-     "andererName": false,
-     "ohneFahrer": false
-    },
-    "n528": {
-     "nachziehenAn": true,
-     "meldenAn": false,
-     "ohneRecht": "ohne_recht",
-     "toast": [
-      "warn"
-     ],
-     "melde": [],
-     "mitRecht": "nachgezogen",
-     "schreibMitRecht": 1
-    }
-   },
-   "fehler": [
-    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
-   ]
-  },
-  "AUS-390": {
-   "r": {
-    "d321": {
-     "selbstOhneMaId": false,
-     "selbstGrossKlein": false,
-     "mitMaId": false,
-     "andererName": false,
-     "ohneFahrer": false
-    },
-    "n528": {
-     "nachziehenAn": true,
-     "meldenAn": false,
-     "ohneRecht": "ohne_recht",
-     "toast": [
-      "warn"
-     ],
-     "melde": [],
-     "mitRecht": "nachgezogen",
-     "schreibMitRecht": 1
-    }
-   },
-   "fehler": [
-    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
-   ]
-  },
-  "AN-2560": {
-   "r": {
-    "d321": {
-     "selbstOhneMaId": true,
-     "selbstGrossKlein": true,
-     "mitMaId": false,
-     "andererName": false,
-     "ohneFahrer": false
-    },
-    "n528": {
-     "nachziehenAn": true,
-     "meldenAn": true,
-     "ohneRecht": "ohne_recht",
-     "toast": [
-      "warn"
-     ],
-     "melde": [
-      {
-       "id": "umbenennen-plan:ma-t9:Neu Fiktiv",
-       "an": "dispo",
-       "typ": "umbenennen_plan_offen",
-       "prioritaet": "hoch",
-       "titel": "Umbenennung: Wochenplan nachziehen",
-       "text": "Alt Fiktiv heißt jetzt Neu Fiktiv. Der Wochenplan (2026-11-23, 2026-11-30) trägt noch den alten Namen — bitte im Plan nachziehen.",
-       "ziel": {
-        "view": "plan"
-       }
-      }
-     ],
-     "mitRecht": "nachgezogen",
-     "schreibMitRecht": 1
-    }
-   },
-   "fehler": [
-    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
-   ]
-  },
-  "AN-390": {
-   "r": {
-    "d321": {
-     "selbstOhneMaId": true,
-     "selbstGrossKlein": true,
-     "mitMaId": false,
-     "andererName": false,
-     "ohneFahrer": false
-    },
-    "n528": {
-     "nachziehenAn": true,
-     "meldenAn": true,
-     "ohneRecht": "ohne_recht",
-     "toast": [
-      "warn"
-     ],
-     "melde": [
-      {
-       "id": "umbenennen-plan:ma-t9:Neu Fiktiv",
-       "an": "dispo",
-       "typ": "umbenennen_plan_offen",
-       "prioritaet": "hoch",
-       "titel": "Umbenennung: Wochenplan nachziehen",
-       "text": "Alt Fiktiv heißt jetzt Neu Fiktiv. Der Wochenplan (2026-11-23, 2026-11-30) trägt noch den alten Namen — bitte im Plan nachziehen.",
-       "ziel": {
-        "view": "plan"
-       }
-      }
-     ],
-     "mitRecht": "nachgezogen",
-     "schreibMitRecht": 1
-    }
-   },
-   "fehler": [
-    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
-   ]
-  }
- }
+ "nonGet": 0,
+ "prodHat": [
+  false,
+  false,
+  false
+ ]
 }
