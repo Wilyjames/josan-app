@@ -339,7 +339,7 @@ const _roh = {
   },
 
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
-  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "" }, akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
+  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "" } = ((() => { try { return schalterAn("unterkunft:d3_05_1123") === true; } catch { return false; } })() ? {} : undefined), akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
     // ============================================================
     //  BUGS-947 · S199-6 — UNE FIN AVANT SON DÉBUT N'EST PAS UN SÉJOUR.
@@ -662,7 +662,7 @@ const _roh = {
   },
 
   // ---------- Le suivi des paiements (Wortlaut 45) ----------
-  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "", clientRequestId = null }, akteur) {
+  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "", clientRequestId = null } = ((() => { try { return schalterAn("unterkunft:d3_05_1123") === true; } catch { return false; } })() ? {} : undefined), akteur) {   // n°606 d3-05 : AN, sans objet → la garde « Monat ist Pflicht. » ; AUS, undefined → la TypeError d'aujourd'hui
     if (!monat) throw new Error("Monat ist Pflicht.");
     if (!(+betrag > 0)) throw new Error("Betrag muss positiv sein.");
     const alt = await _roh.liste();
