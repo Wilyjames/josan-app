@@ -5442,3 +5442,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Bancs : 870/870 fichiers, 7198 verts sur 8ad5 (code identique) + lauf4 rejoué sur 007d, 251/251 (2402 verts).
 - **VERDICT : CONFORME.** Cmp staging dès que M6 a posé 007d ; GO prod ensuite.
 - 03:45:34Z — **cmp staging T8 @007d46ec30 : 140/140** (relevé 03:45:24Z). **GO CTRL prod T8** (dernier train), à trois conditions : GO banc M8 sur 007d, OUI paie M3 (cmp-paie staging), heure au bus avant. Carte attendue g5 (1151) inchangée ; rollback = redeploy e12efa560a. Ensuite G6 (1152).
+- 03:47:33Z — Relève : statut-perime(e12e) = 0. T8 : GO banc M8 sur 007d (vjsp), OUI temps M3 (1a1r), cmp staging CTRL 140/140. Il manque le OUI paie M3 sur le cmp-paie staging, puis l'heure au bus. Lus et acquittés : fzyo, 1a1r, lbah, vjsp, wmo8.
