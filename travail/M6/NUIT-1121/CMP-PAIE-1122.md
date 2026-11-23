@@ -56,3 +56,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - T5 prod 23:45Z @2ac223e38f : cmp prod 1b24 HEAD IDENTIQUE ; 0e47→2ac2 IDENTIQUE ; carte 1119 INCHANGÉE ; +5 vert (M6)
 - s9 staging 00:10Z (ks aus, unten an, 1119 an) : cmp-paie staging 2ac2 IDENTIQUE (M6)
 - s9-01 prod 00:25Z (ks aus) : cmp prod 1b24 HEAD IDENTIQUE ; carte = cible clé par clé ; +5 vert (M6)
+- s9-02 prod 00:39Z (unten an) : cmp prod IDENTIQUE ; carte = cible ; 00:44:24Z s9-02 +5 : erreurs hors hooks=0 ; 42501=0 ; cloches 00:44:22: [{"c10":0,"c30":0}] (M6)
