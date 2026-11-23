@@ -1,0 +1,270 @@
+{
+ "baum": "<arbre>",
+ "blockiert": 0,
+ "schirme": {
+  "fahrgemeinschaft-AUS-2560": {
+   "band": {
+    "h": 56,
+    "kompakt": null,
+    "pastillen": [
+     "Fahrgemeinschaft*"
+    ]
+   },
+   "root": true,
+   "gross": [
+    {
+     "k": "mod-kopf",
+     "h": 105
+    },
+    {
+     "k": "mod-bereiche",
+     "h": 64
+    }
+   ],
+   "inhaltTop": 296,
+   "inhalt": "seg2 wide no-print",
+   "bandTop": 57,
+   "vorInhalt": 239,
+   "neueAnfragenVorReitern": null,
+   "ksAnsicht": false,
+   "domSha": "0247c6d93df2",
+   "klicks": [
+    {
+     "label": "Fahrgemeinschaft",
+     "anker": "fahrgemeinschaft",
+     "danach": "planen",
+     "an": true
+    }
+   ],
+   "schreib": [],
+   "fehler": []
+  },
+  "fahrgemeinschaft-AUS-390": {
+   "band": {
+    "h": 50,
+    "kompakt": null,
+    "pastillen": [
+     "FahrgemeinschaftFahrgemeinschaften vorschlagen und bestätigen.*"
+    ]
+   },
+   "root": true,
+   "gross": [
+    {
+     "k": "mod-bereiche",
+     "h": 44
+    }
+   ],
+   "inhaltTop": 248,
+   "inhalt": "seg2 wide no-print",
+   "bandTop": 116,
+   "vorInhalt": 132,
+   "neueAnfragenVorReitern": null,
+   "ksAnsicht": false,
+   "domSha": "0247c6d93df2",
+   "klicks": [
+    {
+     "anker": "fahrgemeinschaft",
+     "sichtbar": false
+    }
+   ],
+   "schreib": [],
+   "fehler": []
+  },
+  "fuel-AUS-2560": {
+   "band": {
+    "h": 56,
+    "kompakt": null,
+    "pastillen": [
+     "Anfragen & Ausgabe*",
+     "Belege & Geld",
+     "Verbrauch & Bericht",
+     "Einstellungen"
+    ]
+   },
+   "root": true,
+   "gross": [],
+   "inhaltTop": 147,
+   "inhalt": "seg2 wide no-print ks-ansicht",
+   "bandTop": 69,
+   "vorInhalt": 78,
+   "neueAnfragenVorReitern": null,
+   "ksAnsicht": true,
+   "domSha": "350e19767dc5",
+   "klicks": [
+    {
+     "label": "Anfragen & Ausgabe",
+     "anker": "eingang",
+     "danach": "eingang",
+     "an": true
+    },
+    {
+     "label": "Belege & Geld",
+     "anker": "belege",
+     "danach": "belege",
+     "an": true
+    },
+    {
+     "label": "Verbrauch & Bericht",
+     "anker": "analyse",
+     "danach": "analyse",
+     "an": true
+    },
+    {
+     "label": "Einstellungen",
+     "anker": "einstellungen",
+     "danach": "einstellungen",
+     "an": true
+    }
+   ],
+   "schreib": [],
+   "fehler": []
+  },
+  "fuel-AUS-390": {
+   "band": {
+    "h": 60,
+    "kompakt": null,
+    "pastillen": [
+     "Anfragen & Ausgabe*",
+     "Belege & Geld",
+     "Verbrauch & Bericht",
+     "Einstellungen"
+    ]
+   },
+   "root": true,
+   "gross": [],
+   "inhaltTop": 246,
+   "inhalt": "seg2 wide no-print ks-ansicht",
+   "bandTop": 176,
+   "vorInhalt": 70,
+   "neueAnfragenVorReitern": null,
+   "ksAnsicht": true,
+   "domSha": "3642652bc962",
+   "klicks": [
+    {
+     "label": "Anfragen & Ausgabe",
+     "anker": "eingang",
+     "danach": "eingang",
+     "an": true
+    },
+    {
+     "label": "Belege & Geld",
+     "anker": "belege",
+     "danach": "belege",
+     "an": true
+    },
+    {
+     "label": "Verbrauch & Bericht",
+     "anker": "analyse",
+     "danach": "analyse",
+     "an": true
+    },
+    {
+     "label": "Einstellungen",
+     "anker": "einstellungen",
+     "danach": "einstellungen",
+     "an": true
+    }
+   ],
+   "schreib": [],
+   "fehler": []
+  },
+  "unterkunft-AUS-2560": {
+   "band": {
+    "h": 56,
+    "kompakt": null,
+    "pastillen": [
+     "Entscheidung & Bedarf*",
+     "Unterkünfte & Belegung",
+     "Baustellen & Adressen",
+     "Verträge & Zahlungen"
+    ]
+   },
+   "root": true,
+   "gross": [],
+   "inhaltTop": 568,
+   "inhalt": "seg2 wide no-print",
+   "bandTop": 57,
+   "vorInhalt": 511,
+   "neueAnfragenVorReitern": true,
+   "ksAnsicht": false,
+   "domSha": "d0cc64512459",
+   "klicks": [
+    {
+     "label": "Entscheidung & Bedarf",
+     "anker": "entscheiden",
+     "danach": "entscheiden",
+     "an": true
+    },
+    {
+     "label": "Unterkünfte & Belegung",
+     "anker": "bestand",
+     "danach": "bestand",
+     "an": true
+    },
+    {
+     "label": "Baustellen & Adressen",
+     "anker": "baustellen",
+     "danach": "baustellen",
+     "an": true
+    },
+    {
+     "label": "Verträge & Zahlungen",
+     "anker": "vertraege",
+     "danach": "vertraege",
+     "an": true
+    }
+   ],
+   "schreib": [],
+   "fehler": []
+  },
+  "unterkunft-AUS-390": {
+   "band": {
+    "h": 60,
+    "kompakt": null,
+    "pastillen": [
+     "Entscheidung & Bedarf*",
+     "Unterkünfte & Belegung",
+     "Baustellen & Adressen",
+     "Verträge & Zahlungen"
+    ]
+   },
+   "root": true,
+   "gross": [],
+   "inhaltTop": 1496,
+   "inhalt": "seg2 wide no-print",
+   "bandTop": 116,
+   "vorInhalt": 1380,
+   "neueAnfragenVorReitern": true,
+   "ksAnsicht": false,
+   "domSha": "31aa8dd2a53a",
+   "klicks": [
+    {
+     "label": "Entscheidung & Bedarf",
+     "anker": "entscheiden",
+     "danach": "entscheiden",
+     "an": true
+    },
+    {
+     "label": "Unterkünfte & Belegung",
+     "anker": "bestand",
+     "danach": "bestand",
+     "an": true
+    },
+    {
+     "label": "Baustellen & Adressen",
+     "anker": "baustellen",
+     "danach": "baustellen",
+     "an": true
+    },
+    {
+     "label": "Verträge & Zahlungen",
+     "anker": "vertraege",
+     "danach": "vertraege",
+     "an": true
+    }
+   ],
+   "schreib": [],
+   "fehler": []
+  }
+ }
+}
