@@ -8,7 +8,7 @@
 //  keine Nummer, kein Emoji. Das geöffnete Modul ist die goldene Karte.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js";
+import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder } from "./enteteModell.js";   // n°1055 · ui:entete_modell_1123 (AUS : mb = null, la bande d'aujourd'hui)
 import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css"; import { ueberlauf } from "./ueberlauf.js";
 
 // REFONTE 11.2026 (canvas v32, Szene.dc.html) : le sigle du Ressort dans la pastille de gauche,
@@ -52,10 +52,10 @@ const zeigeAktiv = (el) => {
 
 export default function ZentraleBand({ view, nav, go, konto = null }) {
   // 04.11.2026 : « Mein Konto » trägt seine Zentrale — die Karten sind seine Abschnitte.
-  const z = konto ? kontoBand(konto) : zentraleBand(view, nav);
+  const mb = useModulBand(konto ? null : view); const z0 = konto ? kontoBand(konto) : zentraleBand(view, nav); const z = z0 && mb ? { ...z0, glieder: modulBandGlieder(mb) } : z0;   // n°1055 : sous AN, les Bereiche annoncés par l'écran deviennent les pastilles (modèle Personal)
   if (!z) return null;
   return (
-    <section className="zentrale no-print" ref={ueberlauf} data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={EIGENER_KOPF.includes(view) ? "ja" : undefined} data-einzeln={z.glieder.length === 1 && tt(z.glieder[0].label) === tt(z.titel) ? "" : undefined}>
+    <section className="zentrale no-print" ref={ueberlauf} data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={!mb && EIGENER_KOPF.includes(view) ? "ja" : undefined} data-einzeln={!mb && z.glieder.length === 1 && tt(z.glieder[0].label) === tt(z.titel) ? "" : undefined}>
       <div className="zentrale-kopf">
         <span className="zentrale-ic" aria-hidden="true" data-kurz={KURZ[z.id]}><LinienIcon name={z.linie} size={24} /></span>
         <div className="zentrale-text">
@@ -67,7 +67,7 @@ export default function ZentraleBand({ view, nav, go, konto = null }) {
       <nav className="zentrale-glieder" ref={ueberlauf} aria-label={tt("Module des Ressorts")}>
         {z.glieder.map((g) => (
           <button key={g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined} ref={g.an ? zeigeAktiv : undefined} title={g.unter ? tt(g.unter) : undefined}
-            data-anker={`zentrale.${z.id}.${g.view}`} onClick={(ev) => { if (konto) { zumAbschnitt(ev.currentTarget, g.titel); return; } if (!g.an && typeof go === "function") go(g.view); }}>
+            data-anker={`zentrale.${z.id}.${g.view}`} onClick={(ev) => { if (konto) { zumAbschnitt(ev.currentTarget, g.titel); return; } if (g.waehle) { g.waehle(); return; } if (!g.an && typeof go === "function") go(g.view); }}>
             <span className="zentrale-glied-ic" aria-hidden="true">{g.ikone || (g.linie ? <LinienIcon name={g.linie} size={18} /> : null)}</span>
             <span className="zentrale-glied-text">
               <b className="zentrale-glied-t">{tt(g.label)}</b>

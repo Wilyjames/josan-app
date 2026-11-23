@@ -70,4 +70,12 @@ describe("n°1055 · ui:entete_modell_1123", () => {
     expect(src).toMatch(/useModulBandMelden\("fuel", enteteModellAn\(\) \? \{ bereiche: KF_BEREICHE/);
     expect(src).toMatch(/\{enteteModellAn\(\) \? null : <><ModulKopf anker="kraftstoff"/);
   });
+  it("Unterkunft et Projekt : même câblage (annonce sous la clé, scène retirée sous la clé)", () => {
+    const uk = readFileSync(new URL("../../unterkunft/components/UnterkunftBereich.jsx", import.meta.url), "utf8");
+    expect(uk).toMatch(/useModulBandMelden\("unterkunft", enteteModellAn\(\) \? \{ bereiche: UK_BEREICHE/);
+    expect(uk).toMatch(/\{enteteModellAn\(\) \? null : <><ModulKopf anker="unterkunft"/);
+    const pj = readFileSync(new URL("../../projekte/components/ProjekteBereich.jsx", import.meta.url), "utf8");
+    expect(pj).toMatch(/useModulBandMelden\("projekte", enteteModellAn\(\) && !projekt \? \{ bereiche: PJ_BEREICHE/);
+    expect(pj).toMatch(/\{enteteModellAn\(\) \? null : <><ModulKopf anker="projekte"/);
+  });
 });
