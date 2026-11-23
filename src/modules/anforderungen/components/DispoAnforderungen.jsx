@@ -11,7 +11,7 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // n°124 · Wortlaut 459 · charte 15:05Z (Frist : champ de date de la maison + heure, plus de datetime-local natif)
-import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
+import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js"; import { glockeFrischAn, useFrischeLesung } from "../../../lib/glockeFrisch.js";   // Lot 1061-b
 import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN, fristStandardZeit, fristBeiDatumWechsel, AUSTRITT_FILTER_SCHALTER } from "../dispoAnsicht.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { heuteIso } from "../../../lib/dates.js";   // FAUTE-A2-partiels-30
 
 const STATUS_WORT = { offen: "offen", ueberfaellig: "überfällig", erledigt: "erledigt", abgelehnt: "abgelehnt" };
@@ -89,20 +89,20 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
 }
 
 export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository, bezug = null, startNeu = false }) {   // E8 : ouverte depuis un fil (＋ → Anforderung) = formulaire ouvert, source posée
-  const [lesung, setLesung] = useState(null);
-  const [fehler, setFehler] = useState("");
+  const [lesungS, setLesung] = useState(null);   // Lot 1061-b : `lesung` / `fehler` se lisent plus bas (AUS : ces deux états, comme hier)
+  const [fehlerS, setFehler] = useState("");
   const [filter, setFilter] = useState("alle");
   const [auf, setAuf] = useState(null);
   const [neu, setNeu] = useState(!!startNeu && !nurLesen);
   const [laeuft, setLaeuft] = useState(false); const sperre = useRef(false);   // synchron : der zweite Tipp im selben Augenblick sendet nichts
-  const [nachlauf, setNachlauf] = useState(0);
+  const [nachlauf, setNachlauf] = useState(0); const [frisch] = useState(glockeFrischAn); const fq = useFrischeLesung({ an: frisch, schluessel: ["anforderungen", "dispo"], lesen: () => repo.lesen(), nachlauf });   // Lot 1061-b : AN = useQuery (geste, focus, 30 s)
 
   useEffect(() => {
-    let tot = false;
+    if (frisch) return undefined; let tot = false;
     repo.lesen().then((d) => { if (!tot) { setLesung(d || { anforderungen: [] }); setFehler(""); } })
       .catch((e) => { if (!tot) setFehler(fehlerKlartext(e) || "Nicht geladen"); });
     return () => { tot = true; };
-  }, [repo, nachlauf]);
+  }, [repo, nachlauf, frisch]); const lesung = frisch ? (fq.data !== undefined ? (fq.data || { anforderungen: [] }) : null) : lesungS; const fehler = frisch ? (fq.data === undefined && fq.error ? (fehlerKlartext(fq.error) || "Nicht geladen") : "") : fehlerS;
 
   const ansicht = useMemo(() => anforderungenAnsicht(lesung, filter), [lesung, filter]);
   const tun = useCallback(async (fn, ok) => {
