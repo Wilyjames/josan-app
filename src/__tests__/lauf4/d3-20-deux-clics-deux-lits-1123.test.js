@@ -80,6 +80,29 @@ describe("d3-20 · `zahlungErfassen` (clé AN)", () => {
   });
 });
 
+describe("d3-20 · une clientRequestId NEUVE est un geste neuf (revue M3, clé AN)", () => {
+  it("deux clés différentes, même séjour → deux occupations", async () => {
+    await unterkunftRepository.belegen(U.id, { ...SEJOUR, clientRequestId: "uk-a" }, QUI);
+    await unterkunftRepository.belegen(U.id, { ...SEJOUR, clientRequestId: "uk-b" }, QUI);
+    expect((await maison()).belegungen.length).toBe(2);
+  });
+  it("deux clés différentes, même loyer (deux locataires, même jour) → deux paiements", async () => {
+    await unterkunftRepository.zahlungErfassen(U.id, { ...LOYER, clientRequestId: "z-a" }, QUI);
+    await unterkunftRepository.zahlungErfassen(U.id, { ...LOYER, clientRequestId: "z-b" }, QUI);
+    const u = await maison();
+    expect(u.zahlungen.length).toBe(2);
+    expect(u.zahlungen.reduce((s, z) => s + z.betrag, 0)).toBe(700);
+  });
+  it("la même clé reste un seul geste ; sans clé, le double clic reste un seul", async () => {
+    await unterkunftRepository.zahlungErfassen(U.id, { ...LOYER, clientRequestId: "z-a" }, QUI);
+    await unterkunftRepository.zahlungErfassen(U.id, { ...LOYER, clientRequestId: "z-a" }, QUI);
+    expect((await maison()).zahlungen.length).toBe(1);
+    await unterkunftRepository.belegen(U.id, { ...SEJOUR }, QUI);
+    await unterkunftRepository.belegen(U.id, { ...SEJOUR }, QUI);
+    expect((await maison()).belegungen.length).toBe(1);
+  });
+});
+
 describe("d3-20 · clé AUS = d'avant", () => {
   it("sans la clé, deux envois identiques empilent encore (occupation et paiement)", async () => {
     SCHALTER = {};
