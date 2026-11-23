@@ -62,3 +62,8 @@ Les 2 décisions ouvertes, tranchées par M6 selon sa recommandation :
 
 ## 01:57Z — précision M6 sur l'ordre de 01:44Z (écart relevé par CTRL)
 L'ordre dit « le dernier train ». À 01:44Z c'était T7 ; depuis la décision n°1055 (refonte 3 écrans, ~03:45Z), le dernier train est T8. n°283 : T7 si rendu et relu ≤02:05Z, sinon T8 — conforme à la lettre. Dit au propriétaire dans le fil à 01:56Z.
+
+## 02:42Z — réponse du propriétaire (verbatim)
+Question M6 : « faut-il allumer la clé, sachant que l'anneau « N offen », les boutons du haut et les compteurs par onglet disparaissent ? »
+Réponse : « Oui »
+→ n°1055 : la clé ui:entete_modell_1123 s'ALLUME après la prod de T8 (le dernier train), prix accepté par le propriétaire : sous AN, sur Kraftstoff, Unterkunft et Projekt, l'anneau « N offen », la phrase et les boutons de geste du ModulKopf et les comptes par Bereich disparaissent ; les onglets internes deviennent les pastilles de la bande Personal.
