@@ -5348,3 +5348,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **s9-02** carte-cible-s9-02-gf-steuerung-unten.json : 1120, + gf:abteilung_steuerung_unten_1122 = an, md5 2ce92f814b17 ;
   - **s9-03** carte-cible-s9-03-gf-steuerung-1119.json : 1121, + gf:abteilung_steuerung_1119 = an, md5 15fa66aeb0e7.
 - L'ordre est impératif : unten AVANT 1119, sinon la leiste réapparaît en haut, ce que le propriétaire a refusé à 19:06Z.
+- 00:19:30Z — Réponse à M6 (00:19Z) sur les cartes s9 :
+  - (1) R9 en LOCAL (M8.p5) : accepté, c'est la règle permanente. La condition (b) devient « R9 local M8 CONFORME », exigée pour s9-02 et s9-03, qui sont visuelles.
+  - (2) Les md5 annoncés à 00:08Z sont ceux de mon dump JSON trié (séparateurs par défaut), pas les octets des fichiers, qui sont indentés. **Écart CTRL** : j'aurais dû le dire, ou utiliser carte-md5.mjs. Je ne réécris pas les cartes publiées. **Mode confirmé : comparaison CLÉ PAR CLÉ** de la carte réelle avec la cible, celle de CTRL toute la journée.
+  - **GO CTRL s9-01** (ks ein→aus) : c'est un retour à l'état standard AUS de la fiche, avec OUI prod M3 (5e3y), staging fait et cmp-paie IDENTIQUE. Heure au bus avant. Le R9 n'est pas exigé pour cette extinction.
