@@ -1,0 +1,16 @@
+== voisins-sql (avant ajustement des 2 bancs hf-homonym pour voisins-sql)
+      Tests  1 failed | 142 passed | 23 skipped (166)
+ FAIL  |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js [ src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js ]
+ FAIL  |baenke| src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js [ src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js ]
+ FAIL  |baenke| src/__tests__/ma-erreichbarkeit/lot-d4-kosten-pglite.test.js > (1) coût borné > 350 cellules × 3000 antraege : le filtre en moins de 300 ms
+ Test Files  3 failed | 11 passed (14)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== voisins-sql-base (avant ajustement des 2 bancs hf-homonym pour voisins-sql)
+      Tests  1 failed | 156 passed (157)
+ FAIL  |baenke| src/__tests__/ma-erreichbarkeit/lot-d4-kosten-pglite.test.js > (1) coût borné > 350 cellules × 3000 antraege : le filtre en moins de 300 ms
+ Test Files  1 failed | 12 passed (13)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== voisins-client (avant ajustement des 2 bancs hf-homonym pour voisins-sql)
+      Tests  6168 passed (6168)
+ Test Files  582 passed (582)
+== après ajustement : hf-homonym-server-1119 + m8r2-1059g : 3/3 fichiers, 32/32

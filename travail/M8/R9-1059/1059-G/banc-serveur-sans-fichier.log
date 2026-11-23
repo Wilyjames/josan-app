@@ -1,0 +1,6 @@
+     × le fichier est posé 5ms
+     × P8 : l'entrée maId partielle ne masque plus l'entrée par nom (aucune cellule de solo-1 « offen ») 5ms
+     × 10 cartes : même résultat des deux côtés 2ms
+     × a22_wochen_eintrag_fusion : fermée à anon et authenticated 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 5 passed (9)

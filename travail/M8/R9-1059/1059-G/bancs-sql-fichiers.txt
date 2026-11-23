@@ -1,0 +1,14 @@
+src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js
+src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js
+src/__tests__/m8r2-1059g/homonym-conf2-fusion-pglite.test.js
+src/__tests__/ma-erreichbarkeit/d4-bestaetigung-erinnerung-pglite.test.js
+src/__tests__/ma-erreichbarkeit/lot-d4-abwesenheit-letzte-pglite.test.js
+src/__tests__/ma-erreichbarkeit/lot-d4-kosten-pglite.test.js
+src/__tests__/ma-erreichbarkeit/tour3-d4-r3-r4-r5-pglite.test.js
+src/__tests__/ma-erreichbarkeit/tour4-d4-p2-pglite.test.js
+src/__tests__/ps03/ps03-einsatzplanung-erinnerung-pglite.test.js
+src/__tests__/sakra-conf2-1122/sakra-conf2-projektion-pglite.test.js
+src/__tests__/sakra-grund-neutral-1122/sakra-grund-neutral-pglite.test.js
+src/__tests__/t42-sql/a22-restes-audit-droits-pglite.test.js
+src/__tests__/t42-sql/a22-wkarte-maid-pglite.test.js
+src/__tests__/t42-sql/hf-conf2-maid-schreiben-pglite.test.js

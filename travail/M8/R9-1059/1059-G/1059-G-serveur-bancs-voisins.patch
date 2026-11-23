@@ -1,0 +1,35 @@
+diff --git a/src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js b/src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js
+index fd31b4ead7..5621f66064 100644
+--- a/src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js
++++ b/src/__tests__/hf-homonym-server-1119/homonym-server-pglite.test.js
+@@ -165,7 +165,7 @@ async function allesMessen(tag) {
+ }
+ 
+ beforeAll(async () => {
+-  db = await weltAufbauen({ ohne: [DATEI] });   // l'ANCIENNE définition de chaque fonction
++  db = await weltAufbauen({ ohne: [DATEI, "20261123110000_homonym_conf2_fusion.sql"] });   // l'ANCIENNE définition de chaque fonction
+   const mail = `${ANNA2.maId}@m2droits.test`;
+   await db.query("insert into auth.users (id, email) values ($1, $2)", [ANNA2.sub, mail]);
+   await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, 'mitarbeiter', null, $3, $4, true)",
+diff --git a/src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js b/src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js
+index e961b4f1dd..914edec7e2 100644
+--- a/src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js
++++ b/src/__tests__/hf-homonym-server-1119/homonym-server-recale-inverse-pglite.test.js
+@@ -170,7 +170,7 @@ async function phase(tag) {
+ }
+ 
+ beforeAll(async () => {
+-  db = await weltAufbauen({ ohne: [DATEI] });
++  db = await weltAufbauen({ ohne: [DATEI, "20261123110000_homonym_conf2_fusion.sql"] });   // 1059-G : 110000 dépend de 200000
+   for (const k of [ANNA2, ERIK]) {
+     const mail = `${k.maId}@m2droits.test`;
+     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, mail]);
+@@ -208,7 +208,7 @@ describe("① définitions : A → migration → B → inverse → C", () => {
+     expect(fs.existsSync(PFAD)).toBe(true);
+     expect(fs.existsSync(INVERSE)).toBe(true);
+     const liste = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort();
+-    expect(liste[liste.length - 1]).toBe(DATEI);
++    expect(liste.filter((f) => f < "20261123").pop()).toBe(DATEI);   // 1059-G : la dernière AVANT les lots du 23.11 (20261123110000 dépend d'elle)
+     expect(liste).not.toContain("20261119200000_hf_homonym_server_lesen.sql");
+   });
+   it("B change les 7 fonctions redéfinies, pose la neuve, et rien d'autre (ACL comprises)", () => {
