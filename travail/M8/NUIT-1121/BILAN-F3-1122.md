@@ -167,3 +167,5 @@ Aucun nom de personne, aucune donnée de paie.
   - Les autres auteurs du bus ont environ 1350 images, à revoir par chacun (selon le décompte de M3).
 - **Commit cccc033a47** (pièces R9 G5 de M8.p6) : son auteur est « Claude » au lieu de M8. Il n'a pas de trailer et n'est pas réécrit.
 - **Fenêtres :** p1 à p10 sont archivées après vérification que tout était poussé.
+
+- **Grille d'archive T8 (007d), relancée seule après une coupure au délai : VERTE.** 817 fichiers, 7211/7211.
