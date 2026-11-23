@@ -1,0 +1,636 @@
+{
+ "tete": "358bb164da",
+ "basis": "de1b1cdadb",
+ "carte": "travail/M4/controle/carte-prod-g6-plus5.json",
+ "modi": "AUS=carte prod ; AN=+ui:entete_alle_1123 ; wv=+ui:material_woche_verbrauch_1119",
+ "schreiben": {
+  "basis": 0,
+  "branche": 0
+ },
+ "blockiert": {
+  "basis": 0,
+  "branche": 0
+ },
+ "ecrans": {
+  "material|AUS|2560": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 105,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 373,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [],
+    "lage": {
+     "recap": true,
+     "sha": "b4ff0e57ba58c566"
+    }
+   },
+   "branche": {
+    "grosEntete": true,
+    "kopfH": 105,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 373,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [],
+    "lage": {
+     "recap": true,
+     "sha": "443380240d3abc7a"
+    }
+   },
+   "htmlIdentique": true,
+   "lageIdentique": false
+  },
+  "matverfolgung|AUS|2560": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 104,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 371,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": []
+   },
+   "branche": {
+    "grosEntete": true,
+    "kopfH": 104,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 371,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": []
+   },
+   "htmlIdentique": true
+  },
+  "material|AUS|390": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 498,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [],
+    "lage": {
+     "recap": true,
+     "sha": "ed489cba87186467"
+    }
+   },
+   "branche": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 498,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [],
+    "lage": {
+     "recap": true,
+     "sha": "7018de260137f663"
+    }
+   },
+   "htmlIdentique": true,
+   "lageIdentique": false
+  },
+  "matverfolgung|AUS|390": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 312,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": []
+   },
+   "branche": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 312,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": []
+   },
+   "htmlIdentique": true
+  },
+  "material|AN|2560": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 105,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 373,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [
+     "material→woche+KOPF",
+     "matverfolgung→autre-vue"
+    ],
+    "lage": {
+     "recap": true,
+     "sha": "8e457debd3fe175a"
+    }
+   },
+   "branche": {
+    "grosEntete": false,
+    "kopfH": 0,
+    "bereicheH": 0,
+    "bandKompakt": null,
+    "bandH": 56,
+    "inhaltTop": 212,
+    "pastillen": [
+     "*Planung & Ausgabe",
+     "Lager & Bestand",
+     "Lage & Verbrauch",
+     "QR-Verfolgung & Verlauf",
+     "Mietmaterial"
+    ],
+    "klicks": [
+     "planung→woche",
+     "lager→bestand",
+     "analyse→verbrauch",
+     "verfolgung→verfolgung",
+     "miete→miete"
+    ],
+    "lage": {
+     "recap": true,
+     "sha": "8d7a07d20bbb2cd8"
+    }
+   },
+   "htmlIdentique": false,
+   "lageIdentique": false
+  },
+  "matverfolgung|AN|2560": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 104,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 371,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": [
+     "material→autre-vue",
+     "matverfolgung→ueberblick+KOPF"
+    ]
+   },
+   "branche": {
+    "grosEntete": false,
+    "kopfH": 0,
+    "bereicheH": 0,
+    "bandKompakt": null,
+    "bandH": 56,
+    "inhaltTop": 191,
+    "pastillen": [
+     "*Überblick",
+     "Prüfen & Entscheiden",
+     "Journal & Artikel"
+    ],
+    "klicks": [
+     "ueberblick→ueberblick",
+     "pruefen→pruefen",
+     "archiv→archiv"
+    ]
+   },
+   "htmlIdentique": false
+  },
+  "material|AN|390": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 498,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [
+     "material→woche+KOPF",
+     "matverfolgung→autre-vue"
+    ],
+    "lage": {
+     "recap": true,
+     "sha": "ed489cba87186467"
+    }
+   },
+   "branche": {
+    "grosEntete": false,
+    "kopfH": 0,
+    "bereicheH": 0,
+    "bandKompakt": null,
+    "bandH": 60,
+    "inhaltTop": 426,
+    "pastillen": [
+     "*Planung & Ausgabe",
+     "Lager & Bestand",
+     "Lage & Verbrauch",
+     "QR-Verfolgung & Verlauf",
+     "Mietmaterial"
+    ],
+    "klicks": [
+     "planung→woche",
+     "lager→bestand",
+     "analyse→verbrauch",
+     "verfolgung→verfolgung",
+     "miete→miete"
+    ],
+    "lage": {
+     "recap": true,
+     "sha": "a06800b23d8cbef9"
+    }
+   },
+   "htmlIdentique": false,
+   "lageIdentique": false
+  },
+  "matverfolgung|AN|390": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 312,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": [
+     "material→autre-vue",
+     "matverfolgung→ueberblick+KOPF"
+    ]
+   },
+   "branche": {
+    "grosEntete": false,
+    "kopfH": 0,
+    "bereicheH": 0,
+    "bandKompakt": null,
+    "bandH": 60,
+    "inhaltTop": 242,
+    "pastillen": [
+     "*Überblick",
+     "Prüfen & Entscheiden",
+     "Journal & Artikel"
+    ],
+    "klicks": [
+     "ueberblick→ueberblick",
+     "pruefen→pruefen",
+     "archiv→archiv"
+    ]
+   },
+   "htmlIdentique": false
+  },
+  "material|AUS+wv|2560": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 105,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 373,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [],
+    "lage": {
+     "recap": true,
+     "sha": "42263beee3cfa21b"
+    }
+   },
+   "branche": {
+    "grosEntete": true,
+    "kopfH": 105,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 373,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [],
+    "lage": {
+     "recap": true,
+     "sha": "bb0d0f5555aff9d5"
+    }
+   },
+   "htmlIdentique": true,
+   "lageIdentique": false
+  },
+  "matverfolgung|AUS+wv|2560": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 104,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 371,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": []
+   },
+   "branche": {
+    "grosEntete": true,
+    "kopfH": 104,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 371,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": []
+   },
+   "htmlIdentique": true
+  },
+  "material|AUS+wv|390": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 498,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [],
+    "lage": {
+     "recap": true,
+     "sha": "79ec603b1754e993"
+    }
+   },
+   "branche": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 498,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [],
+    "lage": {
+     "recap": true,
+     "sha": "d45846395b871778"
+    }
+   },
+   "htmlIdentique": true,
+   "lageIdentique": false
+  },
+  "matverfolgung|AUS+wv|390": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 312,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": []
+   },
+   "branche": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 312,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": []
+   },
+   "htmlIdentique": true
+  },
+  "material|AN+wv|2560": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 105,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 373,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [
+     "material→woche+KOPF",
+     "matverfolgung→autre-vue"
+    ],
+    "lage": {
+     "recap": true,
+     "sha": "42263beee3cfa21b"
+    }
+   },
+   "branche": {
+    "grosEntete": false,
+    "kopfH": 0,
+    "bereicheH": 0,
+    "bandKompakt": null,
+    "bandH": 56,
+    "inhaltTop": 212,
+    "pastillen": [
+     "*Planung & Ausgabe",
+     "Lager & Bestand",
+     "Lage & Verbrauch",
+     "QR-Verfolgung & Verlauf",
+     "Mietmaterial"
+    ],
+    "klicks": [
+     "planung→woche",
+     "lager→bestand",
+     "analyse→verbrauch",
+     "verfolgung→verfolgung",
+     "miete→miete"
+    ],
+    "lage": {
+     "recap": true,
+     "sha": "d98336f2835927dd"
+    }
+   },
+   "htmlIdentique": false,
+   "lageIdentique": false
+  },
+  "matverfolgung|AN+wv|2560": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 104,
+    "bereicheH": 64,
+    "bandKompakt": "ja",
+    "bandH": 56,
+    "inhaltTop": 371,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": [
+     "material→autre-vue",
+     "matverfolgung→ueberblick+KOPF"
+    ]
+   },
+   "branche": {
+    "grosEntete": false,
+    "kopfH": 0,
+    "bereicheH": 0,
+    "bandKompakt": null,
+    "bandH": 56,
+    "inhaltTop": 191,
+    "pastillen": [
+     "*Überblick",
+     "Prüfen & Entscheiden",
+     "Journal & Artikel"
+    ],
+    "klicks": [
+     "ueberblick→ueberblick",
+     "pruefen→pruefen",
+     "archiv→archiv"
+    ]
+   },
+   "htmlIdentique": false
+  },
+  "material|AN+wv|390": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 498,
+    "pastillen": [
+     "*Material",
+     "Material-QR"
+    ],
+    "klicks": [
+     "material→woche+KOPF",
+     "matverfolgung→autre-vue"
+    ],
+    "lage": {
+     "recap": true,
+     "sha": "79ec603b1754e993"
+    }
+   },
+   "branche": {
+    "grosEntete": false,
+    "kopfH": 0,
+    "bereicheH": 0,
+    "bandKompakt": null,
+    "bandH": 60,
+    "inhaltTop": 426,
+    "pastillen": [
+     "*Planung & Ausgabe",
+     "Lager & Bestand",
+     "Lage & Verbrauch",
+     "QR-Verfolgung & Verlauf",
+     "Mietmaterial"
+    ],
+    "klicks": [
+     "planung→woche",
+     "lager→bestand",
+     "analyse→verbrauch",
+     "verfolgung→verfolgung",
+     "miete→miete"
+    ],
+    "lage": {
+     "recap": true,
+     "sha": "6a89e8f8fc0b43a6"
+    }
+   },
+   "htmlIdentique": false,
+   "lageIdentique": false
+  },
+  "matverfolgung|AN+wv|390": {
+   "basis": {
+    "grosEntete": true,
+    "kopfH": 0,
+    "bereicheH": 44,
+    "bandKompakt": "ja",
+    "bandH": 60,
+    "inhaltTop": 312,
+    "pastillen": [
+     "Material",
+     "*Material-QR"
+    ],
+    "klicks": [
+     "material→autre-vue",
+     "matverfolgung→ueberblick+KOPF"
+    ]
+   },
+   "branche": {
+    "grosEntete": false,
+    "kopfH": 0,
+    "bereicheH": 0,
+    "bandKompakt": null,
+    "bandH": 60,
+    "inhaltTop": 242,
+    "pastillen": [
+     "*Überblick",
+     "Prüfen & Entscheiden",
+     "Journal & Artikel"
+    ],
+    "klicks": [
+     "ueberblick→ueberblick",
+     "pruefen→pruefen",
+     "archiv→archiv"
+    ]
+   },
+   "htmlIdentique": false
+  }
+ },
+ "fehler": {
+  "basis": [],
+  "branche": []
+ }
+}
