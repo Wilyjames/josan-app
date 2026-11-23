@@ -1,0 +1,43 @@
+ RUN  v4.1.11 <007d>
+ ❯ |baenke| src/__tests__/m8r2-1059e/a22-zellname-fiche-paie.test.js (3 tests | 2 failed) 20ms
+     × A22 AN : le statut reste bestätigt (ROUGE sur 007d : offen) 8ms
+     × A22 AN : la paie compte toujours les 3 Schichten (ROUGE sur 007d : 0 heure) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |baenke| src/__tests__/m8r2-1059e/a22-zellname-fiche-paie.test.js > 1059-E — A22 AN, nom unique, Bestätigung sous la fiche (CONF2-2 an) > A22 AN : le statut reste bestätigt (ROUGE sur 007d : offen)
+AssertionError: expected [ 'offen', 'offen', 'offen' ] to deeply equal [ 'bestaetigt', 'bestaetigt', …(1) ]
+- Expected
++ Received
+  [
+-   "bestaetigt",
+-   "bestaetigt",
+-   "bestaetigt",
++   "offen",
++   "offen",
++   "offen",
+  ]
+ ❯ src/__tests__/m8r2-1059e/a22-zellname-fiche-paie.test.js:42:26
+     40|   });
+     41|   it("A22 AN : le statut reste bestätigt (ROUGE sur 007d : offen)", ()…
+     42|     expect(status(true)).toEqual(["bestaetigt", "bestaetigt", "bestaet…
+       |                          ^
+     43|   });
+     44|   it("A22 AN : la paie compte toujours les 3 Schichten (ROUGE sur 007d…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  |baenke| src/__tests__/m8r2-1059e/a22-zellname-fiche-paie.test.js > 1059-E — A22 AN, nom unique, Bestätigung sous la fiche (CONF2-2 an) > A22 AN : la paie compte toujours les 3 Schichten (ROUGE sur 007d : 0 heure)
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ src/__tests__/m8r2-1059e/a22-zellname-fiche-paie.test.js:45:64
+     43|   });
+     44|   it("A22 AN : la paie compte toujours les 3 Schichten (ROUGE sur 007d…
+     45|     expect(paie(true).every((x) => x.lohn && !x.unbestaetigt)).toBe(tr…
+       |                                                                ^
+     46|   });
+     47| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  11:04:46
+   Duration  2.39s (transform 1.53s, setup 481ms, import 1.76s, tests 20ms, environment 0ms)
