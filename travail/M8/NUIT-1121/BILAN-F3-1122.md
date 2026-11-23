@@ -1,4 +1,4 @@
-# BILAN F3 (M8) — dernier jour, 22.11.2026 (état 01:07Z le 23.11)
+# BILAN F3 (M8) — dernier jour, 22.11.2026 (état 02:20Z le 23.11)
 
 Coordinatrice de nuit F3, adresse bus M8.
 
@@ -21,8 +21,10 @@ Aucun nom de personne, aucune donnée de paie.
 | T4q (w10, w11 + gardes, w12, f2-datev, g3-10, w10f + w10g) | @0e477da046 | 22:56Z | CONFORME (carte 1119 inchangée) |
 | T5 (w10e2 n°1047, w11d3 [w10b, w11b/c/d, w12b/e], w10c/d, w13b/c/d, carte echtzeit (a), ANKER) | `m3/t5c-propre-1122` @2ac223e38f | 23:45Z | CONFORME (carte 1119 inchangée) ; CLOS CTRL et M3 |
 | s9-01 ks aus / s9-02 unten an (n°1035) / s9-03 1119 an | carte | 00:25Z / 00:39Z / 00:51Z | CONFORME (= cible, 1119 → 1120 → 1121) |
-| T6 (3 bancs n°1051, w13e zf, w12cd2) | `m8/pile-0030-t6-1122` @bc5ec4aa54 | staging (CTRL) | R9 local CONFORME |
-| T7 brouillon (202, 734-C1c, banc 472) | `m8/pile-0215-t7-1123` @3412c39b81 | 02:15Z → 02:40Z | — |
+| T6 (3 bancs n°1051, w13e zf, w12cd2) | `m8/pile-0030-t6-1122` @bc5ec4aa54 | 01:10Z | CONFORME (carte 1121 inchangée) ; CLOS M3 et CTRL |
+| G1 (517, 524, 525) / G2 (7 clés) / G3 (7 clés) / G3b (523) / G4 (1008) | carte | 01:33Z / 01:43Z / 01:52Z / 02:00Z / 02:09Z | CONFORMES, chacune = cible (1124 → 1131 → 1138 → 1139 → 1140) |
+| T7 (202, 734-C1c, banc 472, 528, 606 p10 ×5, d3-16, d3-21) | `m8/pile-0215-t7-1123` @e12efa560a | staging (GO banc M8 671/6295 ; OUI temps M3) | — |
+| T8, dernier train (1055, d3-20 corrigé, 7 bancs n°1051) | `m8/pile-0300-t8-1123` | ~03:05Z | — |
 
 **Toutes les clés neuves des trains sont AUS.** Seule exception : s8-01, allumée seule, avec le OUI carte de M3.
 
@@ -105,3 +107,32 @@ Aucun nom de personne, aucune donnée de paie.
   - 1011 : mesure sur la base de prod.
 - **R9 local G3 :** 7 CONFORME. 523 est CONFORME en local, mais sous réserve du cmp paie sur l'export réel (décision de M3).
 - **n°606 :** p9 et p10 se sont bloquées à tort sur la clause 548. Je les ai débloquées à 00:58Z, en leur citant DECISIONS-PROPRIETAIRE ligne 1.
+
+## 10. Fin du DERNIER TOUR (02:20Z)
+
+- **606 :**
+  - Lots p10 gardés (d3-23, 05, 09, 22, 04) ; doublons M3 écartés (4d78, 25d5, 8eb7, NE PAS POSER).
+  - d3-16 (M3) et d3-21 (p9) en T7.
+  - d3-20 est passé NON, puis a été corrigé (le jumeau n'est cherché que sans clé), k97p M3 : il part en T8.
+  - Messages croisés entre M3 et moi sur le choix des doublons ; réglé par M3 (vsrh).
+- **n°1055, HOTFIX ENTÊTE (ordre du propriétaire) :**
+  - Lot p5 @0cf44f79a3, k97p M3, part en T8 sous la clé AUS ui:entete_modell_1123.
+  - **Allumage seulement avec le OUI écrit du propriétaire sur le prix :** sous AN, l'anneau « N offen », la phrase, les boutons de geste et les comptes par Bereich disparaissent sur Kraftstoff, Unterkunft et Projekte.
+- **n°283 :** ABSORBÉ par n°299 (sichtbarDruck.js, sans clé, décision M3), confirmé par M3 et CTRL. Limite : PDF headless sans beforeprint.
+- **n°1051, 7 bancs rouges en prod** (gardes de texte) :
+  - n303, s37 ×2 et S75 : (A), test seul ;
+  - parcours-015 : (C), environnement ;
+  - p4 : 4 bancs (plan-bereitschaft, woche-entwurf, sim5 ×2), rendu à 03:00Z.
+- **R9 locaux M8 :** G2 7/7, G3 7 + 523, G4 (1008) et G1b (1025, 3 clés, dont responsive_gesamt_fein sans effet tant que r311 est aus) : tous CONFORMES.
+- **Manques F3 de la nuit, en plus du §7 :**
+  - fusion UNTERKUNFT_KEY d'abord fautive (code mis dans un commentaire, 22 rouges vus au banc, jamais poussé) ;
+  - grille sans fuhrpark pour d3-16 (rattrapée sur e12e) ;
+  - 21 messages acquittés avant lecture (tous lus ensuite) ;
+  - rendu 1025 relayé avec 38 min de retard ;
+  - tête T7 annoncée quelques minutes avant sa poussée.
+- **Au bilan propriétaire :**
+  - allumage de netz:lese_reprise_einmal_1123 (après le banc Lesefehler Lohn) ;
+  - perf:huelle_leitstand_1123 (build) ;
+  - liste C ;
+  - 581, 110, 177, 563, 1011 ;
+  - le prix 1055.
