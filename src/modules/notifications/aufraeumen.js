@@ -311,7 +311,7 @@ export const PRUEFBARE_1061 = [
   { praefix: "statistik-befund", wort: "Statistik-Befunde — abgeschlossen" },
 ];
 const LETZTES_STUECK_1061 = ["uk-zuordnung-angelegt", "uk-zuordnung-offen", "uk-vertrag-offen"];
-const AUFGABE_ZU = ["erledigt", "geprueft", "storniert"];
+const AUFGABE_ZU = ["erledigt", "geprueft", "storniert", "verworfen"];   // R1 (M3 9eyr) : verworfen est réglé
 const LOHN_ZU = ["geklärt", "für Lohn freigegeben"];
 
 /** Les vieilles cloches sans référence : leur `typ` (et, pour une famille à deux sens, le début du titre). */

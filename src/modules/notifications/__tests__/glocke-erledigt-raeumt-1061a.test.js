@@ -183,3 +183,26 @@ describe("n°1061-a · le balai « Erledigte aufräumen » juge les familles n°
     expect((await offen("einsatzleiter", "aufgabe_zugewiesen", /T1061B Aufgabe B/)).length).toBe(1);
   });
 });
+
+// R1 (M3, k97p 9eyr) : une tâche VERWORFEN est réglée elle aussi — sa cloche « Neue Aufgabe zugewiesen » part (AN), comme l'Erinnerung.
+describe("n°1061-a · R1 — Aufgabe verworfen : « Neue Aufgabe zugewiesen » part aussi", () => {
+  const neu = (titel) => koordinationRepository.todoSpeichern({ besitzerRolle: "einsatzleiter", titel, prioritaet: "wichtig",
+    deadline: "2026-11-30T00:00:00.000Z", quelle: "zugewiesen", zugewiesenVon: "Test Chefin" });
+  beforeEach(() => setVerlaufAkteur({ name: "Test Chefin", rolle: "Geschäftsführung" }));
+  for (const [modus, an] of [["AUS", false], ["AN", true]]) it(`${modus}`, async () => {
+    karte(an);
+    const a = await neu("T1061V Aufgabe A"); await neu("T1061V Aufgabe B");
+    await koordinationRepository.todoStatus({ id: a.id, status: "verworfen", wer: "Test Chefin", rolle: "chefin", grund: "doppelt angelegt" });
+    const t = (await koordinationRepository.uebersicht()).todos.find((x) => x.id === a.id);
+    expect(t.status).toBe("verworfen");
+    expect((await offen("einsatzleiter", "aufgabe_zugewiesen", /T1061V Aufgabe A/)).length).toBe(an ? 0 : 1);
+    expect((await offen("einsatzleiter", "aufgabe_zugewiesen", /T1061V Aufgabe B/)).length).toBe(1);
+  });
+  it("le balai (AN) juge aussi verworfen réglé", async () => {
+    const { offeneFakten1061 } = await import("../aufraeumen.js");
+    const a = await neu("T1061V Aufgabe C");
+    await koordinationRepository.todoStatus({ id: a.id, status: "verworfen", wer: "Test Chefin", rolle: "chefin", grund: "doppelt angelegt" });
+    karte(true);
+    expect((await offeneFakten1061()).fakten.has(`aufgabe-zugewiesen:${a.id}`)).toBe(false);
+  });
+});

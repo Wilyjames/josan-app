@@ -594,7 +594,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
     // prochaine ouverture, et §11.1 l'interdit : on retire la cloche quand
     // le fait est réglé. Best-effort, comme les deux autres.
     if (["erledigt", "geprueft", "storniert", "verworfen"].includes(status))
-      await ziehZurueck(erinnerungsId(id)); if (glockeErledigtRaeumtAn() && ["erledigt", "geprueft", "storniert"].includes(status)) await ziehZurueck(aufgabeZugewiesenId(id, t.besitzerRolle));   // n°1061-a · glocke:erledigt_raeumt_1123 : la cloche « Neue Aufgabe zugewiesen » du porteur s'éteint avec le fait
+      await ziehZurueck(erinnerungsId(id)); if (glockeErledigtRaeumtAn() && ["erledigt", "geprueft", "storniert", "verworfen"].includes(status)) await ziehZurueck(aufgabeZugewiesenId(id, t.besitzerRolle));   // n°1061-a · glocke:erledigt_raeumt_1123 : la cloche « Neue Aufgabe zugewiesen » du porteur s'éteint avec le fait
     return neu;
   },
 

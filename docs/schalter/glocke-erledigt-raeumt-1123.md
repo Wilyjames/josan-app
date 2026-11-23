@@ -29,7 +29,7 @@ Cause 1 (M8 investigation, 007d46ec30):
 
 | Family | Cloche (id under AN) | Retracted when |
 |---|---|---|
-| Aufgabe | `aufgabe-zugewiesen:<aufgabe>:<rolle>` (already stable) | `todoStatus` erledigt / geprueft / storniert |
+| Aufgabe | `aufgabe-zugewiesen:<aufgabe>:<rolle>` (already stable) | `todoStatus` erledigt / geprueft / storniert / verworfen (verworfen added after M3's review R1: a discarded task is settled too, like its reminder) |
 | Tankbeleg | `tankbeleg-eingereicht:<beleg>`, `tankbeleg-ergaenzt:<beleg>` | `belegPruefen` |
 | LN-Klärung | `ln-klaerung-frage:<k>`, `ln-klaerung-antwort:<k>` | the answer retracts the question; `abschliessen` retracts both |
 | Lohn-Klärung (PAYROLL, cloche retraction only) | `lohn-klaerung-frage:<f>` (already stable), `lohn-klaerung-antwort:<f>` | the answer retracts the question; geklärt and verworfen retract both |
@@ -45,6 +45,11 @@ Cause 1 (M8 investigation, 007d46ec30):
 - The ledgers are read by dynamic import. Nothing is read under AUS.
 - Old cloches with no reference (random id) are judged by family: if no element of the family is still open, they are retracted. Otherwise they stay, counted as `übersprungen`.
 
+## Limits
+- **R2 (M3 review):** under AN, the stable id makes a cloche REPLACE the previous one with the same `typ`, the same recipient and the same element (`glocke_senden` upserts by `quelle_id`). Two successive notices about one element show as one cloche, carrying the latest text, unread again. This is the intended reading of « one element, one cloche ». The earlier notice remains in the journal (Verlauf); only its cloche line is overwritten. Notices that name no element keep a random id and stack as today.
+- Old cloches with no reference are only judged by family (see broom): while any element of the family is still open, none of them goes.
+- The prod path (`ohneKvMeldung`) can't be exercised in the local browser (DEMO forces the demo backend); it's covered by `glocke-erledigt-raeumt-1061a-tables.test.js`.
+
 ## Coming back from a resend (server side, described only: no migration in this lot)
 - `glocke_senden` (migration `20261107170000`, lines 478-490) puts `zurueckgezogen_am = null` back when the same `quelle_id` is re-emitted, if the content changed OR if the row had been retracted (`or n.zurueckgezogen_am is not null`).
 - On the client, `zurueckziehen` empties the `vergiss([id])` memo, so the session no longer knows it already sent that id.
@@ -55,7 +60,7 @@ Cause 1 (M8 investigation, 007d46ec30):
 ## Test
 `src/modules/notifications/__tests__/glocke-erledigt-raeumt-1061a.test.js`:
 - RED 11/17 on 007d46ec30 (the 6 AUS cases pass there);
-- GREEN 17/17.
+- GREEN 17/17; with R1 (verworfen): RED 2/20 on 2b3ffe9093, GREEN 20/20.
 
 ## Flipping it
 ```sql
