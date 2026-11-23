@@ -1,0 +1,12 @@
+/* HOTFIX CSS 23.11.2026 · ui:geraet_rechte_raster_1123 (AUS : la classe .geraet-raster n'est jamais posée).
+   Les 4 lignes partagent les MÊMES colonnes : libellé · état · geste. Centrées verticalement. */
+.lnp-liste.geraet-raster{display:grid;grid-template-columns:minmax(6.5rem,max-content) minmax(0,max-content) minmax(0,1fr);column-gap:var(--sp-3);row-gap:var(--sp-2)}
+.lnp-liste.geraet-raster>.lnp-akt{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;column-gap:var(--sp-3);row-gap:var(--sp-1)}
+.lnp-liste.geraet-raster>.lnp-akt>.lnp-label{font-size:var(--fs-sm);line-height:1.3}
+.lnp-liste.geraet-raster>.lnp-akt>.wchip{justify-self:start;white-space:nowrap}
+.lnp-liste.geraet-raster>.lnp-akt>button{justify-self:start;min-height:40px;width:auto}
+.lnp-liste.geraet-raster>.lnp-akt>.lnp-hinweis{grid-column:1/-1}
+@media(max-width:390px){
+ .lnp-liste.geraet-raster{grid-template-columns:minmax(0,1fr) max-content}
+ .lnp-liste.geraet-raster>.lnp-akt>button{grid-column:1/-1;width:100%;min-height:44px}
+}
