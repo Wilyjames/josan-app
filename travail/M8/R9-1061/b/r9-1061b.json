@@ -1,0 +1,164 @@
+{
+ "carteCles": 1161,
+ "cleDansCarte": "absente (AUS)",
+ "modes": {
+  "AUS-2560": {
+   "schalter": false,
+   "erledigt": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "nach500ms": "offen:OHNE FRIST / SONSTIGE",
+    "nach1500ms": "offen:OHNE FRIST / SONSTIGE",
+    "nach3000ms": "offen:OHNE FRIST / SONSTIGE"
+   },
+   "klick": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "knopf": 1,
+    "nach": "erledigt"
+   },
+   "glocke": {
+    "vorher": "2",
+    "inDerGlockeNachSek": null,
+    "sichtbarNachSek": null,
+    "fensterSek": 26,
+    "cache": [
+     [
+      "[\"notifications\",\"lesemarkierung-offen\",\"dispo:teamleiter\"]",
+      "undefined",
+      false
+     ],
+     [
+      "[\"notifications\",\"dispo:teamleiter|konto:dev-konto-dispo\"]",
+      23,
+      false
+     ]
+    ]
+   },
+   "lesungenProMinute": {
+    "total": 0
+   },
+   "verstecktLesungen40s": {},
+   "fehler": 0,
+   "fehlerText": [],
+   "extern": 0
+  },
+  "AUS-390": {
+   "schalter": false,
+   "erledigt": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "nach500ms": "offen:OHNE FRIST / SONSTIGE",
+    "nach1500ms": "offen:OHNE FRIST / SONSTIGE",
+    "nach3000ms": "offen:OHNE FRIST / SONSTIGE"
+   },
+   "klick": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "knopf": 1,
+    "nach": "erledigt"
+   },
+   "glocke": {
+    "vorher": "2",
+    "inDerGlockeNachSek": null,
+    "sichtbarNachSek": null,
+    "fensterSek": 26,
+    "cache": [
+     [
+      "[\"notifications\",\"lesemarkierung-offen\",\"dispo:teamleiter\"]",
+      "undefined",
+      false
+     ],
+     [
+      "[\"notifications\",\"dispo:teamleiter|konto:dev-konto-dispo\"]",
+      23,
+      false
+     ]
+    ]
+   },
+   "lesungenProMinute": {
+    "total": 0
+   },
+   "verstecktLesungen40s": {},
+   "fehler": 0,
+   "fehlerText": [],
+   "extern": 0
+  },
+  "AN-2560": {
+   "schalter": true,
+   "erledigt": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "nach500ms": "erledigt",
+    "nach1500ms": "erledigt",
+    "nach3000ms": "erledigt"
+   },
+   "klick": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "knopf": 1,
+    "nach": "erledigt"
+   },
+   "glocke": {
+    "vorher": "2",
+    "inDerGlockeNachSek": 16,
+    "sichtbarNachSek": null,
+    "fensterSek": 26,
+    "cache": [
+     [
+      "[\"notifications\",\"lesemarkierung-offen\",\"dispo:teamleiter\"]",
+      "undefined",
+      false
+     ],
+     [
+      "[\"notifications\",\"dispo:teamleiter|konto:dev-konto-dispo\"]",
+      24,
+      true
+     ]
+    ]
+   },
+   "lesungenProMinute": {
+    "notifications": 3,
+    "total": 3
+   },
+   "verstecktLesungen40s": {},
+   "fehler": 0,
+   "fehlerText": [],
+   "extern": 0
+  },
+  "AN-390": {
+   "schalter": true,
+   "erledigt": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "nach500ms": "erledigt",
+    "nach1500ms": "erledigt",
+    "nach3000ms": "erledigt"
+   },
+   "klick": {
+    "vorher": "offen:OHNE FRIST / SONSTIGE",
+    "knopf": 1,
+    "nach": "erledigt"
+   },
+   "glocke": {
+    "vorher": "2",
+    "inDerGlockeNachSek": 16,
+    "sichtbarNachSek": null,
+    "fensterSek": 26,
+    "cache": [
+     [
+      "[\"notifications\",\"lesemarkierung-offen\",\"dispo:teamleiter\"]",
+      "undefined",
+      false
+     ],
+     [
+      "[\"notifications\",\"dispo:teamleiter|konto:dev-konto-dispo\"]",
+      24,
+      true
+     ]
+    ]
+   },
+   "lesungenProMinute": {
+    "notifications": 3,
+    "total": 3
+   },
+   "verstecktLesungen40s": {},
+   "fehler": 0,
+   "fehlerText": [],
+   "extern": 0
+  }
+ }
+}
