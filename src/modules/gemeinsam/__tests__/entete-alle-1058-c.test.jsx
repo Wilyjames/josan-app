@@ -1,0 +1,129 @@
+// n°1058-c · ENTÊTES : LN et Lage sur le modèle de Personal, sous `ui:entete_alle_1123` (AUS par défaut).
+//  AN  : LN ne rend plus ses cartes de Bereiche (LnBereiche) ni le ModulKopf de la LN-Zentrale ; il annonce ses Bereiche
+//        à la bande du Ressort (useModulBandMelden("ln", …)), chaque pastille ouvre le même onglet que la carte d'hier.
+//        Lage ne rend plus son gros entête (header lage.kopf : date, KW, salut, phrase, « Aktualisiert ») ; il n'a aucun bouton.
+//  AUS : les trois fichiers, une fois les ajouts de n°1058-c retirés, sont ceux de la base de1b1cdadb, octet pour octet (md5).
+//  ROUGE sur de1b1cdadb (AN rend encore le gros entête ; aucune annonce), VERT avec le correctif. Données inventées.
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+const AN = { "ui:entete_alle_1123": "an" };
+const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
+const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
+const BASIS_MD5 = {   // git show de1b1cdadb:<fichier> | md5sum
+  "../../ln/components/LnManagementView.jsx": "e7ef29dd76b1adf761fa23ac444d59ca",
+  "../../ln/components/LnZentrale.jsx": "82ec49f933bcbd2025b9cacff5f7ac7e",
+  "../../smart/components/Lage.jsx": "1d196a3b3866385da5baef5b7355eef6",
+};
+/** Retire exactement les ajouts de n°1058-c ; ce qui reste doit être la base. */
+function ohne1058c(rel, s) {
+  if (rel.endsWith("LnManagementView.jsx")) {
+    s = s.replace(/ {2}const lnBandAn = enteteVueAn\("ln"\);[^\n]*/, "");   // posée sur la ligne vide d'hier : LnManagementView a un nombre de lignes figé (hf15/hf16)
+    s = s.replace(', LN_BEREICHE } from "../lnBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', ' } from "../lnBereiche.js";');
+    const i = s.indexOf("{lnBandAn ? null : <LnBereiche ");
+    if (i >= 0) { const j = s.indexOf("/>}", i); s = s.slice(0, i) + s.slice(i + "{lnBandAn ? null : ".length, j) + "/>" + s.slice(j + 3); }
+  }
+  if (rel.endsWith("LnZentrale.jsx")) {
+    s = s.replace(' && !enteteVueAn("ln") && <ModulKopf', " && <ModulKopf");
+    s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
+  }
+  if (rel.endsWith("Lage.jsx")) {
+    s = s.replace(/import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*\n/, "");
+    s = s.replace('{enteteVueAn("lage") ? null : <><header ', "<header ").replace("</header></>}", "</header>");
+  }
+  return s;
+}
+
+async function lade(karte) {
+  vi.resetModules();
+  const ls = new Map();
+  vi.stubGlobal("localStorage", { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; }, clear: () => ls.clear() });
+  const F = await import("../../../data/backendFlag.js");
+  F._readFromFuerBank(karte);
+  return F;
+}
+afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+
+describe("n°1058-c · AUS = la base, octet pour octet", () => {
+  for (const rel of Object.keys(BASIS_MD5)) {
+    it(`${rel.split("/").pop()} sans les ajouts de 1058-c = de1b1cdadb`, () => {
+      expect(md5(ohne1058c(rel, lies(rel)))).toBe(BASIS_MD5[rel]);
+    });
+  }
+});
+
+const JETZT = "2026-11-23T08:00:00.000Z";
+async function lageHtml(karte) {
+  await lade(karte);
+  const Lage = (await import("../../smart/components/Lage.jsx")).default;
+  const { lageFuer } = await import("../../../lib/smart/lage.js");
+  return r(h(Lage, { drole: "einsatzleiter", jetzt: JETZT, name: "Testa Muster",
+    lage: lageFuer("einsatzleiter", { jetzt: JETZT }, { jetzt: JETZT, aufschuebe: [], erlaubt: ["lage"], quellen: {} }) }));
+}
+
+describe("n°1058-c · Lage", () => {
+  it("AUS : le gros entête est là (lage.kopf)", async () => {
+    expect(await lageHtml({})).toContain('data-anker="lage.kopf"');
+  });
+  it("AN : plus de gros entête ; le reste de l'écran est celui d'AUS, sans un octet de plus", async () => {
+    const aus = await lageHtml({});
+    const an = await lageHtml(AN);
+    expect(an).not.toContain('data-anker="lage.kopf"');
+    expect(an).not.toContain('data-anker="start.gruss"');
+    const kopf = aus.match(/<header class="lage-kopf sx-kopf" data-anker="lage.kopf">[^]*?<\/header>/)[0];
+    expect(kopf).not.toMatch(/<button/);   // aucune cible perdue : l'entête n'a pas de bouton
+    expect(an).toBe(aus.replace(kopf, ""));
+  });
+});
+
+async function lnZentraleHtml(karte) {
+  await lade({ "ui:zentrale_kopf": "an", "ui:zentrale_kopf_kompakt": "an", ...karte });
+  const Z = (await import("../../ln/components/LnZentrale.jsx")).default;
+  return r(h(Z, { boxen: [], lnState: {} }));
+}
+
+describe("n°1058-c · LN", () => {
+  it("LN-Zentrale (onglet Ausgabe · Rückgabe) : AUS le ModulKopf, AN sans lui, le reste identique", async () => {
+    const aus = await lnZentraleHtml({});
+    const an = await lnZentraleHtml(AN);
+    const kopf = aus.match(/<header class="mod-kopf" data-anker="ln-zentrale.kopf"[^]*?<\/header>/);
+    expect(kopf).toBeTruthy();
+    expect(kopf[0]).not.toMatch(/<button/);
+    expect(an).toBe(aus.replace(kopf[0], ""));
+  });
+
+  it("l'écran LN : sous AN il annonce ses Bereiche et ne rend plus LnBereiche ; AUS la ligne d'hier", () => {
+    const src = lies("../../ln/components/LnManagementView.jsx");
+    expect(src).toMatch(/useModulBandMelden\("ln", lnBandAn \? \{ bereiche: ordreAn \? LN_ORDRE_GRUPPEN : LN_BEREICHE, aktiv: ordreAn \? gruppeVon\(seg\) : bereichVon\(seg\), onWahl: setSeg, da: /);
+    expect(src).toContain("{lnBandAn ? null : <LnBereiche aktiv={ordreAn ? gruppeVon(seg) : bereichVon(seg)}");
+    // l'annonce précède le seul retour anticipé (`if (!week) return …`) : le nombre de hooks ne dépend pas de la semaine
+    expect(src.indexOf('useModulBandMelden("ln"')).toBeLessThan(src.indexOf('if (!week) return <div className="empty">'));
+  });
+
+  for (const [ordre, gruppenMod, ersterName] of [["LN-ORDRE AN (prod)", "lnOrdre.js", "ersterOrdreReiter"], ["LN-ORDRE AUS", "lnBereiche.js", "ersterReiter"]]) {
+    it(`AN · ${ordre} : la bande porte chaque Bereich en pastille ; chaque clic ouvre l'onglet de la carte d'hier`, async () => {
+      await lade(AN);
+      const M = await import("../enteteModell.js");
+      const Z = (await import("../ZentraleBand.jsx")).default;
+      const mod = await import(`../../ln/${gruppenMod}`);
+      const gruppen = mod.LN_ORDRE_GRUPPEN || mod.LN_BEREICHE;
+      const erster = mod[ersterName];
+      const da = (s) => s !== "dossier" && s !== "klassisch";   // ni dossier ni vue classique ouverts
+      const gewaehlt = [];
+      const mb = { bereiche: gruppen, aktiv: gruppen[1].id, onWahl: (s) => gewaehlt.push(s), da };
+      M.modulBandMelden("ln", mb);
+      const NAV = [["LEISTUNGSNACHWEISE", [["ln", "Leistungsnachweise", null]]]];
+      const html = r(h(Z, { view: "ln", nav: NAV, go: () => {} }));
+      for (const b of gruppen) expect(html).toContain(`data-anker="zentrale.leistungsnachweise.${b.id}"`);
+      expect(html).toMatch(new RegExp(`class="zentrale-glied an"[^>]*data-anker="zentrale.leistungsnachweise.${gruppen[1].id}"`));
+      expect(html).not.toContain("data-kompakt");
+      expect(html).not.toContain("data-einzeln");
+      for (const g of M.modulBandGlieder(mb)) g.waehle();
+      expect(gewaehlt).toEqual(gruppen.map((b) => erster(b.id, da)));
+      M.modulBandMelden("ln", null);
+    });
+  }
+});
