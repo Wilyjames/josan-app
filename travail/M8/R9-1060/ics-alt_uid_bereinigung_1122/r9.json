@@ -1,0 +1,48 @@
+{
+ "cle": "ics:alt_uid_bereinigung_1122",
+ "base": "007d46ec30",
+ "carte": "carte-prod-g7a-plus5.json (1155 clés)",
+ "prealable": "absente (AUS)",
+ "r9": {
+  "AUS": {
+   "gleichBuildICS": true,
+   "events": 13,
+   "aktiv": 12,
+   "eventsBuildICS": 13,
+   "annulliert": 1,
+   "summaryAnnulliert": [
+    "ENTFÄLLT: Karlsruhe Gbf"
+   ],
+   "alarmeInAnnulliert": 0,
+   "uidDoppelt": 0,
+   "vcal": 1,
+   "ende": true,
+   "sha": 12430,
+   "seitenFehler": 0
+  },
+  "AN": {
+   "gleichBuildICS": false,
+   "events": 26,
+   "aktiv": 12,
+   "eventsBuildICS": 13,
+   "annulliert": 14,
+   "summaryAnnulliert": [
+    "ENTFÄLLT: Karlsruhe Gbf",
+    "Alter Eintrag (ersetzt)"
+   ],
+   "alarmeInAnnulliert": 0,
+   "uidDoppelt": 0,
+   "vcal": 1,
+   "ende": true,
+   "sha": 14526,
+   "seitenFehler": 0
+  }
+ },
+ "baenke": [
+  {
+   "datei": "__tests__/m8-ics-alt-uid-1122/ics-alt-uid-1122.test.js",
+   "vert": 14,
+   "total": 14
+  }
+ ]
+}

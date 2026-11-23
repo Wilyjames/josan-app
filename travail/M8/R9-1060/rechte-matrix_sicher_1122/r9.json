@@ -1,0 +1,67 @@
+{
+ "cle": "rechte:matrix_sicher_1122",
+ "base": "007d46ec30",
+ "carte": "carte-prod-g7a-plus5.json (1155 clés)",
+ "prealable": "absente (AUS)",
+ "r9": {
+  "AUS-2560": {
+   "sektion": true,
+   "haken": 0,
+   "gesetzt": 0,
+   "hakenMitAria": 0,
+   "sucheAria": null,
+   "text": "Alle Rechte — Lesen, Schreiben, Menüs, Sonderrechte Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die let",
+   "memDiff": [],
+   "lsSchreib": [],
+   "rpcVersuche": [],
+   "rechteSetzen": 0,
+   "fehler": 0
+  },
+  "AUS-390": {
+   "sektion": true,
+   "haken": 0,
+   "gesetzt": 0,
+   "hakenMitAria": 0,
+   "sucheAria": null,
+   "text": "Alle Rechte — Lesen, Schreiben, Menüs, Sonderrechte Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die let",
+   "memDiff": [],
+   "lsSchreib": [],
+   "rpcVersuche": [],
+   "rechteSetzen": 0,
+   "fehler": 0
+  },
+  "AN-2560": {
+   "sektion": true,
+   "haken": 0,
+   "gesetzt": 0,
+   "hakenMitAria": 0,
+   "sucheAria": null,
+   "text": "Alle Rechte — Lesen, Schreiben, Menüs, Sonderrechte Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die let",
+   "memDiff": [],
+   "lsSchreib": [],
+   "rpcVersuche": [],
+   "rechteSetzen": 0,
+   "fehler": 0
+  },
+  "AN-390": {
+   "sektion": true,
+   "haken": 0,
+   "gesetzt": 0,
+   "hakenMitAria": 0,
+   "sucheAria": null,
+   "text": "Alle Rechte — Lesen, Schreiben, Menüs, Sonderrechte Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die let",
+   "memDiff": [],
+   "lsSchreib": [],
+   "rpcVersuche": [],
+   "rechteSetzen": 0,
+   "fehler": 0
+  }
+ },
+ "baenke": [
+  {
+   "datei": "__tests__/m8-nuit-1122/e2-rechte-matrix/rechte-matrix-sicher.test.jsx",
+   "vert": 14,
+   "total": 14
+  }
+ ]
+}

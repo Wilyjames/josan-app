@@ -1,0 +1,69 @@
+{
+ "cle": "fahrgemeinschaft:keine_schreibung_ohne_lesung_1122",
+ "base": "007d46ec30",
+ "carte": "carte-prod-g7a-plus5.json (1155 clés)",
+ "prealable": "absente (AUS)",
+ "r9": {
+  "AUS-2560": {
+   "schirm": true,
+   "domSha": "0247c6d93df2",
+   "memDiff": [],
+   "lsSchreib": [
+    "josan:tutorial:angeboten-seiten"
+   ],
+   "warn": 0,
+   "fehler": 0,
+   "extern": 0
+  },
+  "AUS-390": {
+   "schirm": true,
+   "domSha": "0247c6d93df2",
+   "memDiff": [],
+   "lsSchreib": [
+    "josan:tutorial:angeboten-seiten"
+   ],
+   "warn": 0,
+   "fehler": 0,
+   "extern": 0
+  },
+  "AN-2560": {
+   "schirm": true,
+   "domSha": "0247c6d93df2",
+   "memDiff": [],
+   "lsSchreib": [
+    "josan:tutorial:angeboten-seiten"
+   ],
+   "warn": 0,
+   "fehler": 0,
+   "extern": 0
+  },
+  "AN-390": {
+   "schirm": true,
+   "domSha": "0247c6d93df2",
+   "memDiff": [],
+   "lsSchreib": [
+    "josan:tutorial:angeboten-seiten"
+   ],
+   "warn": 0,
+   "fehler": 0,
+   "extern": 0
+  }
+ },
+ "baenke": [
+  {
+   "datei": "__tests__/m8-nuit-1122/backup-ohne-filet-verlauf.test.js",
+   "vert": 5,
+   "total": 5
+  },
+  {
+   "datei": "__tests__/m8-nuit-1122/fg-keine-schreibung-ohne-lesung.test.js",
+   "vert": 10,
+   "total": 10
+  },
+  {
+   "datei": "__tests__/m8-nuit-1122/fg-team-lecture-tombee-cas.test.js",
+   "vert": 6,
+   "total": 6
+  }
+ ]
+}

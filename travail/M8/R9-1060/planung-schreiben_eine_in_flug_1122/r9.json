@@ -1,0 +1,47 @@
+{
+ "cle": "planung:schreiben_eine_in_flug_1122",
+ "base": "007d46ec30",
+ "carte": "carte-prod-g7a-plus5.json (1155 clés)",
+ "prealable": "absente (AUS)",
+ "r9": {
+  "AUS-2560": {
+   "nichtGespeichert": false,
+   "kaesten": 0,
+   "memDiff": [],
+   "lsSchreib": [],
+   "fehler": 0,
+   "extern": 0
+  },
+  "AUS-390": {
+   "nichtGespeichert": false,
+   "kaesten": 0,
+   "memDiff": [],
+   "lsSchreib": [],
+   "fehler": 0,
+   "extern": 0
+  },
+  "AN-2560": {
+   "nichtGespeichert": false,
+   "kaesten": 0,
+   "memDiff": [],
+   "lsSchreib": [],
+   "fehler": 0,
+   "extern": 0
+  },
+  "AN-390": {
+   "nichtGespeichert": false,
+   "kaesten": 0,
+   "memDiff": [],
+   "lsSchreib": [],
+   "fehler": 0,
+   "extern": 0
+  }
+ },
+ "baenke": [
+  {
+   "datei": "__tests__/m3-nuit-plan-doppel-1122/plan-doppel-eine-in-flug.test.js",
+   "vert": 8,
+   "total": 8
+  }
+ ]
+}
