@@ -17,6 +17,8 @@ const BASIS_MD5 = {   // git show de1b1cdadb:<fichier> | md5sum
   "../../ln/components/LnManagementView.jsx": "e7ef29dd76b1adf761fa23ac444d59ca",
   "../../ln/components/LnZentrale.jsx": "82ec49f933bcbd2025b9cacff5f7ac7e",
   "../../smart/components/Lage.jsx": "1d196a3b3866385da5baef5b7355eef6",
+  "../../projektierung/components/ProjektierungBereich.jsx": "838f0681319effa71a000c406dfe4445",
+  "../../mitteilungen/components/MitteilungenZentrale.jsx": "730ec5c363e8cf220d74acdbc738fc90",
 };
 /** Retire exactement les ajouts de n°1058-c ; ce qui reste doit être la base. */
 function ohne1058c(rel, s) {
@@ -33,6 +35,18 @@ function ohne1058c(rel, s) {
   if (rel.endsWith("Lage.jsx")) {
     s = s.replace(/import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*\n/, "");
     s = s.replace('{enteteVueAn("lage") ? null : <><header ', "<header ").replace("</header></>}", "</header>");
+  }
+  if (rel.endsWith("ProjektierungBereich.jsx")) {
+    s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', "");
+    s = s.replace(/\n {2}\/\/ n°1058-c · ui:entete_alle_1123 \(AUS[^]*?\} : null\);/, "");
+    s = s.replace('{bandAn ? null : <ModulKopf anker="projektierung"', '<ModulKopf anker="projektierung"').replace("]} />}", "]} />");
+    s = s.replace("{!faZiel && !bandAn && <Schritte ", "{!faZiel && <Schritte ");
+  }
+  if (rel.endsWith("MitteilungenZentrale.jsx")) {
+    s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 (garde) */', "");
+    s = s.replace(/ const bandAn = !imTeam && enteteVueAn\("msgs"\);[^\n]*/, "");
+    s = s.replace("{!imTeam && !bandAn && <ModulKopf", "{!imTeam && <ModulKopf");
+    s = s.replace('{bandAn ? null : <ModulBereiche anker="mitteilungen"', '<ModulBereiche anker="mitteilungen"').replace("onWahl={setBereich} />}", "onWahl={setBereich} />");
   }
   return s;
 }
@@ -126,4 +140,56 @@ describe("n°1058-c · LN", () => {
       M.modulBandMelden("ln", null);
     });
   }
+});
+
+describe("n°1058-c · Projektierung (Ressort de repli du socle v2)", () => {
+  it("l'écran : sous AN, annonce Schritte + Ressort de repli, ModulKopf et Schritte retirés ; AUS rien n'est annoncé", () => {
+    const src = lies("../../projektierung/components/ProjektierungBereich.jsx");
+    expect(src).toMatch(/useModulBandMelden\("projektierung", bandAn \? \{ bereiche: \[\.\.\.\(dossier \? \[\{ id: "liste", titel: "Alle Projektierungen"/);
+    expect(src).toContain('zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: ');
+    expect(src).toContain('{bandAn ? null : <ModulKopf anker="projektierung"');
+    expect(src).toContain("{!faZiel && !bandAn && <Schritte ");
+    expect(src.indexOf('useModulBandMelden("projektierung"')).toBeLessThan(src.indexOf('<div className="pj" data-anker="projektierung"'));
+  });
+  it("AN : la bande Projektierung (titre en or, phrase, pastilles) ; « Alle Projektierungen » appelle zurListe, les Schritte leur onglet", async () => {
+    await lade(AN);
+    const M = await import("../enteteModell.js");
+    const Z = (await import("../ZentraleBand.jsx")).default;
+    const wahl = [];
+    const bereiche = [{ id: "liste", titel: "Alle Projektierungen", segs: ["liste"] }, { id: "uebersicht", titel: "Ergebnis", segs: ["uebersicht"] },
+      { id: "pruefung", titel: "Prüfen und freigeben", segs: ["dossier", "angaben"] }, { id: "werkzeuge", titel: "Alle Funktionen", segs: ["funktionen", "tabelle"] }];
+    const mb = { bereiche, aktiv: "pruefung", da: (k) => k !== "liste", onWahl: (x) => wahl.push(x), zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: "PJ-1 · Entwurf · Version 2" } };
+    M.modulBandMelden("projektierung", mb);
+    const html = r(h(Z, { view: "projektierung", nav: [], go: () => {} }));
+    expect(html).toContain('data-anker="zentrale.projekt"');
+    expect(html).toContain(">Projektierung</h2>");
+    expect(html).toContain("PJ-1 · Entwurf · Version 2");
+    for (const b of bereiche) expect(html).toContain(`data-anker="zentrale.projekt.${b.id}"`);
+    expect(html).toMatch(/class="zentrale-glied an"[^>]*data-anker="zentrale.projekt.pruefung"/);
+    for (const g of M.modulBandGlieder(mb)) g.waehle();
+    expect(wahl).toEqual(["liste", "uebersicht", "dossier", "funktionen"]);
+    M.modulBandMelden("projektierung", null);
+  });
+  it("AUS : même annoncée, aucune bande pour Projektierung (la vue n'a pas de Zentrale)", async () => {
+    await lade({});
+    const M = await import("../enteteModell.js");
+    const Z = (await import("../ZentraleBand.jsx")).default;
+    M.modulBandMelden("projektierung", { bereiche: [], aktiv: "x", onWahl: () => {}, zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: "s" } });
+    expect(r(h(Z, { view: "projektierung", nav: [], go: () => {} }))).toBe("");
+  });
+});
+
+describe("n°1058-c · Mitteilungen (garde défensive)", () => {
+  it("`msgs` n'est jamais rendu seul : App.jsx l'envoie à Team ; l'écran n'est monté qu'avec imTeam", () => {
+    const app = lies("../../../legacy/App.jsx");
+    expect(app).toContain('if(sitzung.ansicht==="msgs"&&allow.includes("showroom")){setView("showroom");');
+    expect((app.match(/<MitteilungenZentrale /g) || []).length).toBe(1);
+    expect(app).toContain("<MitteilungenZentrale imTeam ");
+  });
+  it("la garde : sous AN hors Team, annonce ses Bereiche et retire ModulKopf + ModulBereiche ; dans Team (imTeam) rien ne change", () => {
+    const src = lies("../../mitteilungen/components/MitteilungenZentrale.jsx");
+    expect(src).toContain('const bandAn = !imTeam && enteteVueAn("msgs"); useModulBandMelden("msgs", bandAn ? { bereiche: MZ_BEREICHE, aktiv: bereich, onWahl: setBereich } : null);');
+    expect(src).toContain("{!imTeam && !bandAn && <ModulKopf");
+    expect(src).toContain('{bandAn ? null : <ModulBereiche anker="mitteilungen"');
+  });
 });

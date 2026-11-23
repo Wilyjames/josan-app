@@ -21,7 +21,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
-import { bereichVonSeg, bereichZiel } from "../../gemeinsam/modulBereiche.js";
+import { bereichVonSeg, bereichZiel } from "../../gemeinsam/modulBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */
 import { Schritte } from "./Schritte.jsx";
 import { FunktionenVerzeichnis } from "./FunktionenVerzeichnis.jsx";
 import UnterschriftenAbschnitt from "./UnterschriftenAbschnitt.jsx";
@@ -625,16 +625,24 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   async function zurListe() { letzteProjektierung.merken(null); await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setAuszug(false); setReiter("uebersicht"); listeLaden(); }
 
   const wochenplanTafel = <WochenplanTafel data={data} heute={heute} eintraege={liste} onOeffnen={oeffnen} oeffneZiel={oeffneZiel} geoeffnetId={dossier ? dossier.id : undefined} />;
+  // n°1058-c · ui:entete_alle_1123 (AUS : rien n'est annoncé, l'écran d'hier) : sous AN, plus de ModulKopf ni de Schritte ; la bande du
+  //  Ressort de repli « Projektierung » (la vue n'a pas de Zentrale) porte la phrase du ModulKopf et les Schritte en pastilles, plus
+  //  « Alle Projektierungen » quand un dossier est ouvert (le bouton du ModulKopf). « Sicherungsplan lesen (PDF) » reste sur la liste
+  //  (projektierung-start-lesen) et dans « Alle Funktionen » (projektierung-funktionen-lesen).
+  const bandAn = enteteVueAn("projektierung");
+  useModulBandMelden("projektierung", bandAn ? { bereiche: [...(dossier ? [{ id: "liste", titel: "Alle Projektierungen", segs: ["liste"] }] : []), ...(faZiel ? [] : [...schrittListe, ...(werkzeugBereich ? [werkzeugBereich] : [])].map((b) => ({ ...b, segs: b.segs || ["uebersicht"] })))],
+    aktiv: bereichAktiv, da, onWahl: (x) => { if (x === "liste") zurListe(); else setReiter(x); },
+    zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}` : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.") } } : null);
   return (
     <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>
-      <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
+      {bandAn ? null : <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
         satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}`
           : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.")}
         kennzahl={{ wert: liste.length, label: "Projektierungen" }}
         aktionen={[
           dossier ? { text: tt("Alle Projektierungen"), art: "ghost", anker: "projektierung-zur-liste", onClick: zurListe } : null,
           { text: liest ? tt("Der Sicherungsplan wird gelesen …") : tt("Sicherungsplan lesen (PDF)"), art: "prim", anker: "projektierung-datei-waehlen", onClick: () => { if (!liest && dateiFeld.current) dateiFeld.current.click(); } },
-        ]} />
+        ]} />}
       <input ref={dateiFeld} type="file" accept="application/pdf" hidden data-anker="projektierung-datei" disabled={liest}
         onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; dateiLesen(f); }} />
       {/* Téléphone (17.11.2026) : sous 640 px la coque masque l'en-tête du module, donc ses deux gestes.
@@ -643,7 +651,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <button type="button" className="pj-knopf zurueck" data-anker="projektierung-telefon-zur-liste" onClick={zurListe}>{tt("Alle Projektierungen")}</button>
         <span className="pj-telefon-nummer tnum">{dossier.nummer}</span>
       </div>}
-      {!faZiel && <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />}
+      {!faZiel && !bandAn && <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />}
       {!faZiel && bereichAktiv === "werkzeuge" && aktiv !== "funktionen" && <div className="pj-pfad no-print" data-anker="projektierung-pfad">
         <button type="button" className="pj-knopf zurueck" data-anker="projektierung-pfad-funktionen" onClick={() => setReiter("funktionen")}>{tt("Alle Funktionen")}</button>
         <span className="pj-pfad-titel">{tt(REITER_WORT[aktiv] || aktiv)}</span>
