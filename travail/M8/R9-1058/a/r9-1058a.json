@@ -1,157 +1,57 @@
 {
- "tete": "358bb164da",
- "basis": "de1b1cdadb",
+ "tete": "c8612de65b",
+ "basis": "c79c1b8936 (socle v3 = prod 007d + socle)",
  "carte": "travail/M4/controle/carte-prod-g6-plus5.json",
- "modi": "AUS=carte prod ; AN=+ui:entete_alle_1123 ; wv=+ui:material_woche_verbrauch_1119",
+ "methode": "vite+Chromium, réseau coupé hors 127.0.0.1, horloge installée 2026-11-23T10:00Z, attente des droits (VerlustMelden) avant chaque relevé ; AUS comparé sans capture (la capture Playwright laisse style=\"\" sur le champ de recherche)",
  "schreiben": {
-  "basis": 0,
-  "branche": 0
+  "branche": 0,
+  "basis": 0
  },
  "blockiert": {
-  "basis": 0,
-  "branche": 0
+  "branche": 0,
+  "basis": 0
  },
- "ecrans": {
+ "AUS_octet": {
   "material|AUS|2560": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 105,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 373,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
-    ],
-    "klicks": [],
-    "lage": {
-     "recap": true,
-     "sha": "b4ff0e57ba58c566"
-    }
-   },
-   "branche": {
-    "grosEntete": true,
-    "kopfH": 105,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 373,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
-    ],
-    "klicks": [],
-    "lage": {
-     "recap": true,
-     "sha": "443380240d3abc7a"
-    }
-   },
-   "htmlIdentique": true,
-   "lageIdentique": false
+   "base1_eq_base2": true,
+   "branche_eq_base": true
   },
   "matverfolgung|AUS|2560": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 104,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 371,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": []
-   },
-   "branche": {
-    "grosEntete": true,
-    "kopfH": 104,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 371,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": []
-   },
-   "htmlIdentique": true
+   "base1_eq_base2": true,
+   "branche_eq_base": true
   },
   "material|AUS|390": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 498,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
-    ],
-    "klicks": [],
-    "lage": {
-     "recap": true,
-     "sha": "ed489cba87186467"
-    }
-   },
-   "branche": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 498,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
-    ],
-    "klicks": [],
-    "lage": {
-     "recap": true,
-     "sha": "7018de260137f663"
-    }
-   },
-   "htmlIdentique": true,
-   "lageIdentique": false
+   "base1_eq_base2": true,
+   "branche_eq_base": true
   },
   "matverfolgung|AUS|390": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 312,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": []
-   },
-   "branche": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 312,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": []
-   },
-   "htmlIdentique": true
+   "base1_eq_base2": true,
+   "branche_eq_base": true
   },
+  "material|AUS+wv|2560": {
+   "base1_eq_base2": true,
+   "branche_eq_base": true
+  },
+  "matverfolgung|AUS+wv|2560": {
+   "base1_eq_base2": true,
+   "branche_eq_base": true
+  },
+  "material|AUS+wv|390": {
+   "base1_eq_base2": true,
+   "branche_eq_base": true
+  },
+  "matverfolgung|AUS+wv|390": {
+   "base1_eq_base2": true,
+   "branche_eq_base": true
+  }
+ },
+ "AN": {
   "material|AN|2560": {
    "basis": {
     "grosEntete": true,
     "kopfH": 105,
     "bereicheH": 64,
-    "bandKompakt": "ja",
+    "bandKompakt": null,
     "bandH": 56,
     "inhaltTop": 373,
     "pastillen": [
@@ -160,12 +60,11 @@
     ],
     "klicks": [
      "material→woche+KOPF",
-     "matverfolgung→autre-vue"
+     "matverfolgung→vue:matverfolgung+KOPF"
     ],
-    "lage": {
-     "recap": true,
-     "sha": "8e457debd3fe175a"
-    }
+    "htmlSha": "2129c6c49f493266",
+    "lageSha": "8e457debd3fe175a",
+    "recap": true
    },
    "branche": {
     "grosEntete": false,
@@ -179,29 +78,28 @@
      "Lager & Bestand",
      "Lage & Verbrauch",
      "QR-Verfolgung & Verlauf",
-     "Mietmaterial"
+     "Mietmaterial",
+     "Material-QR"
     ],
     "klicks": [
      "planung→woche",
      "lager→bestand",
      "analyse→verbrauch",
      "verfolgung→verfolgung",
-     "miete→miete"
+     "miete→miete",
+     "matverfolgung→vue:matverfolgung"
     ],
-    "lage": {
-     "recap": true,
-     "sha": "8d7a07d20bbb2cd8"
-    }
-   },
-   "htmlIdentique": false,
-   "lageIdentique": false
+    "htmlSha": "2baf2a047c64f602",
+    "lageSha": "13a4ca60a12ce210",
+    "recap": true
+   }
   },
   "matverfolgung|AN|2560": {
    "basis": {
     "grosEntete": true,
     "kopfH": 104,
     "bereicheH": 64,
-    "bandKompakt": "ja",
+    "bandKompakt": null,
     "bandH": 56,
     "inhaltTop": 371,
     "pastillen": [
@@ -209,9 +107,10 @@
      "*Material-QR"
     ],
     "klicks": [
-     "material→autre-vue",
+     "material→vue:material+KOPF",
      "matverfolgung→ueberblick+KOPF"
-    ]
+    ],
+    "htmlSha": "2ce349c159fc1c7e"
    },
    "branche": {
     "grosEntete": false,
@@ -223,22 +122,24 @@
     "pastillen": [
      "*Überblick",
      "Prüfen & Entscheiden",
-     "Journal & Artikel"
+     "Journal & Artikel",
+     "Material"
     ],
     "klicks": [
      "ueberblick→ueberblick",
      "pruefen→pruefen",
-     "archiv→archiv"
-    ]
-   },
-   "htmlIdentique": false
+     "archiv→archiv",
+     "material→vue:material"
+    ],
+    "htmlSha": "ee1f1f3a8a5eee4c"
+   }
   },
   "material|AN|390": {
    "basis": {
     "grosEntete": true,
     "kopfH": 0,
     "bereicheH": 44,
-    "bandKompakt": "ja",
+    "bandKompakt": null,
     "bandH": 60,
     "inhaltTop": 498,
     "pastillen": [
@@ -247,12 +148,11 @@
     ],
     "klicks": [
      "material→woche+KOPF",
-     "matverfolgung→autre-vue"
+     "matverfolgung→vue:matverfolgung+KOPF"
     ],
-    "lage": {
-     "recap": true,
-     "sha": "ed489cba87186467"
-    }
+    "htmlSha": "f5e47a6fa7fd4271",
+    "lageSha": "ed489cba87186467",
+    "recap": true
    },
    "branche": {
     "grosEntete": false,
@@ -266,29 +166,28 @@
      "Lager & Bestand",
      "Lage & Verbrauch",
      "QR-Verfolgung & Verlauf",
-     "Mietmaterial"
+     "Mietmaterial",
+     "Material-QR"
     ],
     "klicks": [
      "planung→woche",
      "lager→bestand",
      "analyse→verbrauch",
      "verfolgung→verfolgung",
-     "miete→miete"
+     "miete→miete",
+     "matverfolgung→vue:matverfolgung"
     ],
-    "lage": {
-     "recap": true,
-     "sha": "a06800b23d8cbef9"
-    }
-   },
-   "htmlIdentique": false,
-   "lageIdentique": false
+    "htmlSha": "9974d09a2138f1c7",
+    "lageSha": "544cca29b7192efa",
+    "recap": true
+   }
   },
   "matverfolgung|AN|390": {
    "basis": {
     "grosEntete": true,
     "kopfH": 0,
     "bereicheH": 44,
-    "bandKompakt": "ja",
+    "bandKompakt": null,
     "bandH": 60,
     "inhaltTop": 312,
     "pastillen": [
@@ -296,9 +195,10 @@
      "*Material-QR"
     ],
     "klicks": [
-     "material→autre-vue",
+     "material→vue:material+KOPF",
      "matverfolgung→ueberblick+KOPF"
-    ]
+    ],
+    "htmlSha": "69620bb1eba3d16a"
    },
    "branche": {
     "grosEntete": false,
@@ -310,171 +210,19 @@
     "pastillen": [
      "*Überblick",
      "Prüfen & Entscheiden",
-     "Journal & Artikel"
+     "Journal & Artikel",
+     "Material"
     ],
     "klicks": [
      "ueberblick→ueberblick",
      "pruefen→pruefen",
-     "archiv→archiv"
-    ]
-   },
-   "htmlIdentique": false
-  },
-  "material|AUS+wv|2560": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 105,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 373,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
+     "archiv→archiv",
+     "material→vue:material"
     ],
-    "klicks": [],
-    "lage": {
-     "recap": true,
-     "sha": "42263beee3cfa21b"
-    }
-   },
-   "branche": {
-    "grosEntete": true,
-    "kopfH": 105,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 373,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
-    ],
-    "klicks": [],
-    "lage": {
-     "recap": true,
-     "sha": "bb0d0f5555aff9d5"
-    }
-   },
-   "htmlIdentique": true,
-   "lageIdentique": false
-  },
-  "matverfolgung|AUS+wv|2560": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 104,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 371,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": []
-   },
-   "branche": {
-    "grosEntete": true,
-    "kopfH": 104,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 371,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": []
-   },
-   "htmlIdentique": true
-  },
-  "material|AUS+wv|390": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 498,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
-    ],
-    "klicks": [],
-    "lage": {
-     "recap": true,
-     "sha": "79ec603b1754e993"
-    }
-   },
-   "branche": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 498,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
-    ],
-    "klicks": [],
-    "lage": {
-     "recap": true,
-     "sha": "d45846395b871778"
-    }
-   },
-   "htmlIdentique": true,
-   "lageIdentique": false
-  },
-  "matverfolgung|AUS+wv|390": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 312,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": []
-   },
-   "branche": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 312,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": []
-   },
-   "htmlIdentique": true
+    "htmlSha": "27e1982f6b88d869"
+   }
   },
   "material|AN+wv|2560": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 105,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 373,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
-    ],
-    "klicks": [
-     "material→woche+KOPF",
-     "matverfolgung→autre-vue"
-    ],
-    "lage": {
-     "recap": true,
-     "sha": "42263beee3cfa21b"
-    }
-   },
    "branche": {
     "grosEntete": false,
     "kopfH": 0,
@@ -487,40 +235,23 @@
      "Lager & Bestand",
      "Lage & Verbrauch",
      "QR-Verfolgung & Verlauf",
-     "Mietmaterial"
+     "Mietmaterial",
+     "Material-QR"
     ],
     "klicks": [
      "planung→woche",
      "lager→bestand",
      "analyse→verbrauch",
      "verfolgung→verfolgung",
-     "miete→miete"
+     "miete→miete",
+     "matverfolgung→vue:matverfolgung"
     ],
-    "lage": {
-     "recap": true,
-     "sha": "d98336f2835927dd"
-    }
-   },
-   "htmlIdentique": false,
-   "lageIdentique": false
+    "htmlSha": "2baf2a047c64f602",
+    "lageSha": "8e9921377e1a375a",
+    "recap": true
+   }
   },
   "matverfolgung|AN+wv|2560": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 104,
-    "bereicheH": 64,
-    "bandKompakt": "ja",
-    "bandH": 56,
-    "inhaltTop": 371,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": [
-     "material→autre-vue",
-     "matverfolgung→ueberblick+KOPF"
-    ]
-   },
    "branche": {
     "grosEntete": false,
     "kopfH": 0,
@@ -531,37 +262,19 @@
     "pastillen": [
      "*Überblick",
      "Prüfen & Entscheiden",
-     "Journal & Artikel"
+     "Journal & Artikel",
+     "Material"
     ],
     "klicks": [
      "ueberblick→ueberblick",
      "pruefen→pruefen",
-     "archiv→archiv"
-    ]
-   },
-   "htmlIdentique": false
+     "archiv→archiv",
+     "material→vue:material"
+    ],
+    "htmlSha": "ee1f1f3a8a5eee4c"
+   }
   },
   "material|AN+wv|390": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 498,
-    "pastillen": [
-     "*Material",
-     "Material-QR"
-    ],
-    "klicks": [
-     "material→woche+KOPF",
-     "matverfolgung→autre-vue"
-    ],
-    "lage": {
-     "recap": true,
-     "sha": "79ec603b1754e993"
-    }
-   },
    "branche": {
     "grosEntete": false,
     "kopfH": 0,
@@ -574,40 +287,23 @@
      "Lager & Bestand",
      "Lage & Verbrauch",
      "QR-Verfolgung & Verlauf",
-     "Mietmaterial"
+     "Mietmaterial",
+     "Material-QR"
     ],
     "klicks": [
      "planung→woche",
      "lager→bestand",
      "analyse→verbrauch",
      "verfolgung→verfolgung",
-     "miete→miete"
+     "miete→miete",
+     "matverfolgung→vue:matverfolgung"
     ],
-    "lage": {
-     "recap": true,
-     "sha": "6a89e8f8fc0b43a6"
-    }
-   },
-   "htmlIdentique": false,
-   "lageIdentique": false
+    "htmlSha": "9974d09a2138f1c7",
+    "lageSha": "76aad371f328ae10",
+    "recap": true
+   }
   },
   "matverfolgung|AN+wv|390": {
-   "basis": {
-    "grosEntete": true,
-    "kopfH": 0,
-    "bereicheH": 44,
-    "bandKompakt": "ja",
-    "bandH": 60,
-    "inhaltTop": 312,
-    "pastillen": [
-     "Material",
-     "*Material-QR"
-    ],
-    "klicks": [
-     "material→autre-vue",
-     "matverfolgung→ueberblick+KOPF"
-    ]
-   },
    "branche": {
     "grosEntete": false,
     "kopfH": 0,
@@ -618,19 +314,18 @@
     "pastillen": [
      "*Überblick",
      "Prüfen & Entscheiden",
-     "Journal & Artikel"
+     "Journal & Artikel",
+     "Material"
     ],
     "klicks": [
      "ueberblick→ueberblick",
      "pruefen→pruefen",
-     "archiv→archiv"
-    ]
-   },
-   "htmlIdentique": false
+     "archiv→archiv",
+     "material→vue:material"
+    ],
+    "htmlSha": "27e1982f6b88d869"
+   }
   }
  },
- "fehler": {
-  "basis": [],
-  "branche": []
- }
+ "fehler": []
 }

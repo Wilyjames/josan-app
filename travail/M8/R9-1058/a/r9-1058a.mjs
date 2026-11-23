@@ -14,6 +14,7 @@ for (const [modus, plus] of MODI.filter(([m]) => !process.env.NUR || process.env
   const karte = { ...prod, ...plus };
   for (const [w, h] of [[2560, 1080], [390, 844]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, locale: "de-DE", timezoneId: "Europe/Berlin", serviceWorkers: "block", reducedMotion: "reduce" });
+    await ctx.clock.install({ time: new Date("2026-11-23T10:00:00Z") }); await ctx.clock.resume?.();
     const page = await ctx.newPage(); const fehler = [];
     page.on("pageerror", (e) => fehler.push(String(e.message).slice(0, 120)));
     page.on("request", (q) => { const m = q.method(); if (m !== "GET" && m !== "HEAD" && m !== "OPTIONS") res.schreiben.push(modus + " " + m + " " + q.url().slice(0, 80)); });
@@ -26,6 +27,8 @@ for (const [modus, plus] of MODI.filter(([m]) => !process.env.NUR || process.env
       await page.evaluate((v) => document.querySelector(`.side [data-view=${v}]`).click(), view);
       const wurzel = view === "material" ? ".mat-mod" : "[data-anker=matverfolgung]";
       await page.waitForSelector(wurzel, { timeout: 60000 }); await page.waitForTimeout(1500);
+      const rechte = () => page.waitForSelector("[data-anker=material-verlust-melden]", { state: "attached", timeout: 20000 }).then(() => true, () => false);   // les droits d'écriture arrivent en async (schreibRechteAktuell) : sans eux, VerlustMelden rend null
+      const rechteDa = await rechte();
       const mess = () => page.evaluate(({ view, wurzel }) => {
         const top = (el) => (el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : null);
         const hoch = (el) => (el ? Math.round(el.getBoundingClientRect().height) : 0);
@@ -41,7 +44,7 @@ for (const [modus, plus] of MODI.filter(([m]) => !process.env.NUR || process.env
           wochenRecap: !!document.querySelector('[data-anker^="material.wochen"], [data-anker*="wochenrecap"]'),
           html: w.outerHTML };
       }, { view, wurzel });
-      const m = await mess(); const html = m.html; delete m.html; m.htmlSha = sha(html.replace(/\s(id|aria-controls|aria-labelledby|for)="[^"]*"/g, ""));
+      const m = await mess(); m.rechteDa = rechteDa; const html = m.html; delete m.html; m.htmlSha = sha(html.replace(/\s(id|aria-controls|aria-labelledby|for)="[^"]*"/g, ""));
       if (CAP) await page.screenshot({ path: `${CAP}/${view}-${modus}-${w}.png` });
       // clic sur chaque pastille de la bande (sous AN : les Bereiche) → le bon Bereich
       m.klicks = [];
@@ -49,12 +52,12 @@ for (const [modus, plus] of MODI.filter(([m]) => !process.env.NUR || process.env
       if (modus.startsWith("AN")) for (let i = 0; i < n; i++) {
         const p = m.band.pastillen[i]; await page.evaluate((a) => document.querySelector(`[data-anker="${a}"]`).click(), p.anker); await page.waitForTimeout(500);
         const nach = await page.evaluate(({ view, wurzel }) => { const w = document.querySelector(wurzel); const an = document.querySelector("section.zentrale .zentrale-glied.an");
-          if (!w) return { seg: null, weg: true, an: an && an.getAttribute("data-anker") };
+          if (!w) return { seg: null, weg: true, an: an && an.getAttribute("data-anker"), offen: document.querySelector("[data-anker=matverfolgung]") ? "matverfolgung" : document.querySelector(".mat-mod") ? "material" : "?", kopf: !!document.querySelector('[data-anker="material.kopf"], [data-anker="material-qr.kopf"]') };
           return { seg: view === "material" ? w.getAttribute("data-mat-seg") : w.getAttribute("data-qr-gruppe"), an: an && an.getAttribute("data-anker"), kopf: !!document.querySelector(view === "material" ? '[data-anker="material.kopf"]' : '[data-anker="material-qr.kopf"]') }; }, { view, wurzel });
         m.klicks.push({ pastille: p.anker.split(".").pop(), ...nach }); if (nach.weg) { await page.evaluate((v) => document.querySelector(`.side [data-view=${v}]`).click(), view); await page.waitForSelector(wurzel, { timeout: 60000 }); await page.waitForTimeout(800); }
       }
       if (view === "material") {   // l'onglet « Lage & Analyse » : là vit MaterialWocheRecap (clé ui:material_woche_verbrauch_1119 ailleurs, n°1057)
-        await page.evaluate(() => [...document.querySelectorAll(".mat-reiter button")].find((b) => b.textContent.trim().endsWith("Lage & Analyse")).click()); await page.waitForTimeout(1200);
+        await page.evaluate(() => [...document.querySelectorAll(".mat-reiter button")].find((b) => b.textContent.trim().endsWith("Lage & Analyse")).click()); await page.waitForTimeout(1200); m.lageRechte = await rechte();
         m.lage = await page.evaluate(() => { const w = document.querySelector(".mat-mod"); const rc = document.querySelector("[data-anker=material-woche-recap]");
           return { seg: w.getAttribute("data-mat-seg"), recap: !!rc, recapAnker: rc && rc.getAttribute("data-anker"), html: w.outerHTML }; });
         if (process.env.DUMP) fs.writeFileSync(`${process.env.DUMP}/lage-${modus}-${w}.html`, m.lage.html); m.lage.htmlSha = sha(m.lage.html.replace(/\s(id|aria-controls|aria-labelledby|for)="[^"]*"/g, "")); delete m.lage.html;
