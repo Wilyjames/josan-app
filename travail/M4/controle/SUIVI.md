@@ -5432,3 +5432,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Écart CTRL :** mon e1 de 03:06Z disait CONFORME « jusqu'ici » sur les générateurs à 0 diff et le seul --stat de LIENS. Il n'avait pas ce contrôle de structure.
   - **Corrigé :** chaque e1 compte désormais les liens mal attribués de LIENS (0 exigé), en plus des générateurs.
   - Je refais l'e1 et les bancs sur la nouvelle tête T8 (LIENS régénéré par M8). Pas de staging T8 avant.
+- 03:27:21Z — Relève : statut-perime(e12e) = 0. PROD = T7 + G5 (1151, CLOS M3). T8 : la tête sur origin est toujours 8ad5eb1c88 (LIENS corrompu) ; j'attends le commit LIENS régénéré de M8. Lus et acquittés (16) : zboi, qneb, c089, 9e6r, rd6m, azud, wecf, ogfa, igfn, yiok, yc1o, 504d, qhjn, qjcb, dmvy, 2rx4.
