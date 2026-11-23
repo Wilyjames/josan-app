@@ -1,4 +1,4 @@
-# BILAN F3 (M8) — dernier jour, 22.11.2026 (état 22:55Z)
+# BILAN F3 (M8) — dernier jour, 22.11.2026 (état 00:05Z le 23.11)
 
 Coordinatrice de nuit F3, adresse bus M8.
 
@@ -18,16 +18,18 @@ Aucun nom de personne, aucune donnée de paie.
 | T2b (452 redaté, 1035, 213, 1038, G16) | @9a4f63310a | 20:51Z | CONFORME (carte vide, script : 0 clé éteinte sans exception) |
 | s8-01 `sakra:ist_projektion_1122` = an | carte | 21:02Z | CONFORME (1118 → 1119, cette clé seule) |
 | T3b (w7 urlaub, w8, w9 lohn, n°607 outil) | @8f8b6fd7d6 | 21:28Z | CONFORME (carte 1119 inchangée) |
-| T4q (w10, w11 + gardes, w12, f2-datev, g3-10, w10f + w10g) | @0e477da046 | en attente du GO CTRL | — |
+| T4q (w10, w11 + gardes, w12, f2-datev, g3-10, w10f + w10g) | @0e477da046 | 22:56Z | CONFORME (carte 1119 inchangée) |
+| T5 (w10e2 n°1047, w11d3 [w10b, w11b/c/d, w12b/e], w10c/d, w13b/c/d, carte echtzeit (a), ANKER) | `m3/t5c-propre-1122` @2ac223e38f | 23:45Z | CONFORME (carte 1119 inchangée) ; CLOS CTRL et M3 |
+| T6 (3 bancs n°1051 + w13e zf, + w12cd2 si relu) | `m8/pile-0030-t6-1122` @f0ccd5e10d | en cours | — |
 
 **Toutes les clés neuves des trains sont AUS.** Seule exception : s8-01, allumée seule, avec le OUI carte de M3.
 
 ## 2. Défauts ouverts en prod
 
-1. **n°1047, t40 :** l'edge `ks-schaetz-waechter` atteint `backendFlag` depuis n°1029 (T2a).
-   - Correctif : w10e2-propre @cbf3c754f0, CONFORME M8.p1, prévu en T5.
-   - **Ne pas redéployer l'edge avant T5.**
-2. **Bancs rouges préexistants en prod**, signalés par M3 et vérifiés sur 8f8b : agenten-konf2-s37 ⑦, n303 ⑰, S018-3, perf-0311/woche-entwurf-frappe, sim5-plan-champs-perdus.
+1. **n°1047, t40 : LEVÉ par T5** (w10e2, 23:45Z). Le redéploiement de l'edge `ks-schaetz-waechter` est à décider par CTRL et M6.
+2. **Bancs rouges préexistants en prod.**
+   - Signalés par M3 sur 8f8b : agenten-konf2-s37 ⑦, n303 ⑰, perf-0311/woche-entwurf-frappe, sim5-plan-champs-perdus.
+   - Datés par CTRL (n°1051) : S018-3, k3-w1h, k4-doppelname et les 3 zf. Ce sont des bancs en retard (HF 98d4283796, n°453, n°1029), corrigés en T6, test seul.
    - Ce sont des gardes de texte sur App.jsx et des bancs de perf.
    - À rattacher chacun à un lot ou à une exception écrite. La liste exhaustive suppose un vitest complet de la prod (9287 fichiers), **pas fait**.
 3. **n°1040, `kraftstoff:rueckzahlung_ausnahme` = ein :** apparu le 16.11 avec un rôle NUL. Le retour AUS a été refusé par un garde-fou et porté au propriétaire. 0 créance concernée.
