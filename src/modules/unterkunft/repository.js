@@ -4,7 +4,7 @@
 //  Chaque opération passe par la trace universelle (cahier §1) : quoi,
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
-import { sGet, sSet, seriellesRepository, aufSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, aufSchreiben } from "../../lib/storage.js"; import { tagSetzenHausPruefen } from "./d304.js";   /* n°606 D3-04 */
 import { torWache } from "../../lib/torwache.js";
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -596,7 +596,7 @@ const _roh = {
   async tagSetzen({ maId = null, name = "", datum, unterkunftId = null }, akteur) {
     if (!datum) throw new Error("Datum ist Pflicht.");
     const wer = (b) => (maId && b.maId === maId) || (name && gleicherName(b.name, name));
-    const alt = await _roh.liste(); for (const m of tagSetzenMonate({ liste: alt, maId, name, datum, unterkunftId })) await monatSperrePruefen(m, "Tag im Plan setzen"); // SIM5 O6 : la colonne deplace des NUITS — le meme verrou que belegen (l.460), bornes changees comme chez belegungPatchen
+    const alt = await _roh.liste(); tagSetzenHausPruefen(alt, unterkunftId); /* n°606 D3-04 (unterkunft:d3_04_1123 ; AUS : rien) */ for (const m of tagSetzenMonate({ liste: alt, maId, name, datum, unterkunftId })) await monatSperrePruefen(m, "Tag im Plan setzen"); // SIM5 O6 : la colonne deplace des NUITS — le meme verrou que belegen (l.460), bornes changees comme chez belegungPatchen
     const aktionen = [];
     // n°359 (Wortlaut 168) : ce geste est la SEULE autre porte qui fasse
     // disparaître une occupation — on note lesquelles partent entières
