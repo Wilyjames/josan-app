@@ -60,3 +60,5 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - s9-03 prod 00:51Z (1119 an) : cmp prod 1b24 HEAD IDENTIQUE ; carte 1121 = cible ; 00:56:23Z s9-03 +5 : erreurs hors hooks=0 ; 42501=0 ; cloches 00:56:21: [{"c10":0,"c30":0}] (M6)
 - T6 staging 01:00Z 2ac2→bc5ec4aa54 : IDENTIQUE (14 lignes, md5 acb703a5…) (M6)
 - T6 prod 01:10Z @bc5ec4aa54 : cmp prod 1b24 HEAD IDENTIQUE ; 2ac2→bc5e IDENTIQUE ; carte 1121 INCHANGÉE ; +5 vert (M6)
+- 523 staging 01:20Z, clé zeitbefund:anwesen_folgt_person_1121 = an : AVANT 01:20:02Z md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) ; POSE 01:20:45Z ; APRÈS 01:21:39Z md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) → IDENTIQUE (M6)
+- G1 staging 01:25Z, clés team:machat_glocke_gelesen_1121, zeitbefund:ist_abweichung_glocke_1121, zeitbefund:ist_abweichung_ok_refus_1121 = an : AVANT md5 acb703a5678dc71c8dfc6eba0d59e68f ; POSE 01:26:40Z ; APRÈS md5 acb703a5678dc71c8dfc6eba0d59e68f → IDENTIQUE (M6)
