@@ -22,11 +22,11 @@
 //  normalise avant de comparer — une virgule corrigée n'est pas un
 //  changement de Schicht, un changement de fonction en est un.
 // ============================================================
-import { dayDate } from "../../lib/dates.js"; import { zellEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11)
+import { dayDate } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11)
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
-import { wochenEintrag, wochenEintragSchluessel, a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : l'entrée d'une semaine se lit maId d'abord sous A22 ; AUS : conf2[wKey(tag, nom)], comme hier
+import { wochenEintrag, wochenEintragSchluessel, a22LesenAn, wochenEintragFusion } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : l'entrée d'une semaine se lit maId d'abord sous A22 ; AUS : conf2[wKey(tag, nom)], comme hier
 import { kopieVon, hatKopieInWoche, inhaltGleich, personInhalt } from "../../lib/planKopie.js"; import { planAm } from "../../lib/schichtStand.js";   // PLAN-MINEURS 07.11 · m1 PS-02
 
 // ============================================================
@@ -260,7 +260,7 @@ export function wochenStatus(week, conf, conf2) {
     // `unbestaetigt` (porte de confirmation) : la Schicht ne compte pas ENCORE,
     // mais elle doit rester dans la liste — c'est ici qu'on la confirme.
     if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
-    const wk = conf2 && (a22 ? wochenEintrag(conf2, week.tag, e.name, e.maId, a22) : zellEintrag(conf2, week.tag, e.name, e.maId));   // HF 19.11 : la clé par maId (A22) se lit aussi · CONF2-2 (21.11) : AUS = conf2[wKey(cellule)] ; AN : + l'entrée écrite sous la fiche pour cette cellule
+    const wk = conf2 && (a22 ? mitFicheEintrag(wochenEintragFusion(conf2, week.tag, e.name, e.maId, a22), conf2, week.tag, e.name, e.maId) : zellEintrag(conf2, week.tag, e.name, e.maId));   // HF 19.11 : la clé par maId (A22) se lit aussi · CONF2-2 (21.11) : AUS = conf2[wKey(cellule)] ; AN : + l'entrée écrite sous la fiche pour cette cellule
     const proSchicht = (wk && wk.schichten) || {};
     // clé exacte (kv, avec pers) puis clé sans pers (backend tables, P3)
     const eintrag = proSchicht[sKey(e)] || proSchicht[`b${e.block}:t${e.tag}`] || null;

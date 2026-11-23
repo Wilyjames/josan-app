@@ -96,3 +96,32 @@ export function schluesselGehoertZu(k, eintrag, name, maId = null, an = a22Lesen
   if (id) return rest === id || rest === namensSchluessel(id);   // maId connue : jamais la clé d'un autre maId
   return !!(eintrag && typeof eintrag === "object" && eintrag.name && gleicherName(eintrag.name, name));
 }
+
+// ============================================================
+//  1059-F (M8.r2, 23.11.2026) — SOUS A22, L'ENTRÉE « <tag>_<maId> » NE MASQUE PLUS L'ENTRÉE PAR NOM : ELLES SE FUSIONNENT.
+//  Mesuré en staging (diag 1059-E) : nom UNIQUE, 7 cellules dont le jour a une entrée « <tag>_<maId> » PARTIELLE à côté
+//  de l'entrée « <tag>_<nom> » ; `wochenEintrag` rendait la première SEULE → 5 Schichten « offen », hors paie (−12 h).
+//  Règle (AN seulement ; AUS : `karte[wKey(tag, nom)]`, octet pour octet) :
+//   · l'entrée lue est celle de `wochenEintragSchluessel` (inchangé) ; si c'est l'entrée maId et qu'une entrée par
+//     NOM existe aussi ce jour-là, ses Schichten complètent celles de l'entrée maId, Schicht par Schicht ;
+//     la Schicht présente dans l'entrée maId GAGNE (elle a été écrite pour CETTE fiche) ;
+//   · HOMONYMES : une entrée par nom qui porte un `maId` d'une AUTRE fiche n'est jamais fusionnée ; et la fusion se
+//     fait par clé de Schicht « b<block>:t<tag>:p<rang> » — la Schicht de A est rangée sous la cellule (le rang) de A,
+//     le lecteur de B lit la cellule de B : la réponse de A n'est jamais lue pour B (banc 1059-E, cas homonyme).
+//   · les autres champs (ts, name, maId…) restent ceux de l'entrée maId.
+// ============================================================
+export function wochenEintragFusion(karte, tag, name, maId = null, an = a22LesenAn()) {
+  if (!karte || typeof karte !== "object") return undefined;
+  if (!an) return karte[nameKey(tag, name)];
+  const k = wochenEintragSchluessel(karte, tag, name, maId, true);
+  const e = k == null ? undefined : karte[k];
+  const id = maIdText(maId), alt = nameKey(tag, name);
+  if (!id || k == null || k === alt || !hat(karte, alt)) return e;
+  const n = karte[alt];
+  if (!e || typeof e !== "object" || !n || typeof n !== "object") return e;
+  const nId = maIdText(n.maId);
+  if (nId && nId !== id && namensSchluessel(nId) !== namensSchluessel(id)) return e;   // l'entrée par nom d'une AUTRE fiche
+  const sn = (n.schichten && typeof n.schichten === "object") ? n.schichten : {};
+  if (!Object.keys(sn).length) return e;
+  return { ...e, schichten: { ...sn, ...((e.schichten && typeof e.schichten === "object") ? e.schichten : {}) } };
+}
