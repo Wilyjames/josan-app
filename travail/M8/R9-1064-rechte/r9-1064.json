@@ -1,0 +1,284 @@
+{
+ "base": "231076b346",
+ "carte": "1165 clés, rechte:matrix_sicher_1122 = absente",
+ "daten": {
+  "katalog": 340,
+  "permZeilen": 1949,
+  "profile": 15
+ },
+ "modi": {
+  "AUS-2560": {
+   "a": {
+    "zeilen": 340,
+    "vorschau": "Teamleiter: 208 / 340 Rechte"
+   },
+   "g": {
+    "gesetzt": 208,
+    "sha": "27b6da8ea0a8"
+   },
+   "h": {
+    "rechte_setzen": 0,
+    "module_setzen": 0,
+    "andere": [
+     "c15_tuer_zu"
+    ]
+   },
+   "d": {
+    "hakenMitAria": 0,
+    "haken": 340,
+    "beispielAria": null,
+    "sucheAria": null
+   },
+   "c": {
+    "\"Lohn\"": 27,
+    "\"Lohn \"": 5,
+    "\"   \"": 0,
+    "\"\"": 340
+   },
+   "i": {
+    "scrollBreite": 2560,
+    "fenster": 2560,
+    "elementeDraussen": 0,
+    "beispiele": []
+   },
+   "b": {
+    "rechte_setzen_gesamt": 3,
+    "fuerA": 2,
+    "fuerB": 1,
+    "maxGleichzeitigA": 2,
+    "aGesperrtWaehrendFlug": false
+   },
+   "fehler": [],
+   "f": {
+    "feld": true,
+    "angezeigt": "— wählen —\n▾",
+    "optionen": null,
+    "ist": "kein",
+    "stimmt": false
+   },
+   "fH": {
+    "rechte_setzen": 0,
+    "module_setzen": 0,
+    "andere": []
+   },
+   "fI": {
+    "scrollBreite": 2560,
+    "fenster": 2560,
+    "elementeDraussen": 0,
+    "beispiele": []
+   },
+   "fFehler": [],
+   "e": {
+    "zeilenMitNeuemKlient": 340,
+    "zeilenNachSpaeterAntwortDesAlten": 208,
+    "altLabelsSichtbar": 5
+   },
+   "eFehler": []
+  },
+  "AUS-390": {
+   "a": {
+    "zeilen": 340,
+    "vorschau": "Teamleiter: 208 / 340 Rechte"
+   },
+   "g": {
+    "gesetzt": 208,
+    "sha": "27b6da8ea0a8"
+   },
+   "h": {
+    "rechte_setzen": 0,
+    "module_setzen": 0,
+    "andere": [
+     "c15_tuer_zu"
+    ]
+   },
+   "d": {
+    "hakenMitAria": 0,
+    "haken": 340,
+    "beispielAria": null,
+    "sucheAria": null
+   },
+   "c": {
+    "\"Lohn\"": 27,
+    "\"Lohn \"": 5,
+    "\"   \"": 0,
+    "\"\"": 340
+   },
+   "i": {
+    "scrollBreite": 390,
+    "fenster": 390,
+    "elementeDraussen": 0,
+    "beispiele": []
+   },
+   "b": {
+    "rechte_setzen_gesamt": 3,
+    "fuerA": 2,
+    "fuerB": 1,
+    "maxGleichzeitigA": 2,
+    "aGesperrtWaehrendFlug": false
+   },
+   "fehler": [],
+   "f": {
+    "feld": true,
+    "angezeigt": "— wählen —\n▾",
+    "optionen": null,
+    "ist": "kein",
+    "stimmt": false
+   },
+   "fH": {
+    "rechte_setzen": 0,
+    "module_setzen": 0,
+    "andere": []
+   },
+   "fI": {
+    "scrollBreite": 390,
+    "fenster": 390,
+    "elementeDraussen": 0,
+    "beispiele": []
+   },
+   "fFehler": [],
+   "e": {
+    "zeilenMitNeuemKlient": 340,
+    "zeilenNachSpaeterAntwortDesAlten": 208,
+    "altLabelsSichtbar": 5
+   },
+   "eFehler": []
+  },
+  "AN-2560": {
+   "a": {
+    "zeilen": 340,
+    "vorschau": "Teamleiter: 208 / 340 Rechte"
+   },
+   "g": {
+    "gesetzt": 208,
+    "sha": "27b6da8ea0a8"
+   },
+   "h": {
+    "rechte_setzen": 0,
+    "module_setzen": 0,
+    "andere": [
+     "c15_tuer_zu"
+    ]
+   },
+   "d": {
+    "hakenMitAria": 340,
+    "haken": 340,
+    "beispielAria": "Rechte ändern",
+    "sucheAria": "Rechte suchen"
+   },
+   "c": {
+    "\"Lohn\"": 27,
+    "\"Lohn \"": 27,
+    "\"   \"": 340,
+    "\"\"": 340
+   },
+   "i": {
+    "scrollBreite": 2560,
+    "fenster": 2560,
+    "elementeDraussen": 0,
+    "beispiele": []
+   },
+   "b": {
+    "rechte_setzen_gesamt": 2,
+    "fuerA": 1,
+    "fuerB": 1,
+    "maxGleichzeitigA": 1,
+    "aGesperrtWaehrendFlug": true
+   },
+   "fehler": [],
+   "f": {
+    "feld": true,
+    "angezeigt": "Kein Zugriff\n▾",
+    "optionen": null,
+    "ist": "kein",
+    "stimmt": false
+   },
+   "fH": {
+    "rechte_setzen": 0,
+    "module_setzen": 0,
+    "andere": []
+   },
+   "fI": {
+    "scrollBreite": 2560,
+    "fenster": 2560,
+    "elementeDraussen": 0,
+    "beispiele": []
+   },
+   "fFehler": [],
+   "e": {
+    "zeilenMitNeuemKlient": 340,
+    "zeilenNachSpaeterAntwortDesAlten": 340,
+    "altLabelsSichtbar": 0
+   },
+   "eFehler": []
+  },
+  "AN-390": {
+   "a": {
+    "zeilen": 340,
+    "vorschau": "Teamleiter: 208 / 340 Rechte"
+   },
+   "g": {
+    "gesetzt": 208,
+    "sha": "27b6da8ea0a8"
+   },
+   "h": {
+    "rechte_setzen": 0,
+    "module_setzen": 0,
+    "andere": [
+     "c15_tuer_zu"
+    ]
+   },
+   "d": {
+    "hakenMitAria": 340,
+    "haken": 340,
+    "beispielAria": "Rechte ändern",
+    "sucheAria": "Rechte suchen"
+   },
+   "c": {
+    "\"Lohn\"": 27,
+    "\"Lohn \"": 27,
+    "\"   \"": 340,
+    "\"\"": 340
+   },
+   "i": {
+    "scrollBreite": 390,
+    "fenster": 390,
+    "elementeDraussen": 0,
+    "beispiele": []
+   },
+   "b": {
+    "rechte_setzen_gesamt": 2,
+    "fuerA": 1,
+    "fuerB": 1,
+    "maxGleichzeitigA": 1,
+    "aGesperrtWaehrendFlug": true
+   },
+   "fehler": [],
+   "f": {
+    "feld": true,
+    "angezeigt": "Kein Zugriff\n▾",
+    "optionen": null,
+    "ist": "kein",
+    "stimmt": false
+   },
+   "fH": {
+    "rechte_setzen": 0,
+    "module_setzen": 0,
+    "andere": []
+   },
+   "fI": {
+    "scrollBreite": 390,
+    "fenster": 390,
+    "elementeDraussen": 0,
+    "beispiele": []
+   },
+   "fFehler": [],
+   "e": {
+    "zeilenMitNeuemKlient": 340,
+    "zeilenNachSpaeterAntwortDesAlten": 340,
+    "altLabelsSichtbar": 0
+   },
+   "eFehler": []
+  }
+ },
+ "blockiert": 0
+}
