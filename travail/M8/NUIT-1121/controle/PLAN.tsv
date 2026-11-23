@@ -544,3 +544,6 @@ T8 1051 s37 portal (k97p)	m8/nuit-s37-portal-1123
 T8 1051 s37 schublade (k97p)	m8/nuit-s37-schublade-1123
 T8 1051 S75 barem (k97p)	m8/nuit-s75-barem-1123
 G4 EN PROD +5 CONFORME (1140)	carte
+T8 1051 perf-0311 (k97p)	m8/nuit-perf-0311-updateweek-1123
+T8 1051 sim5 (k97p)	m8/nuit-sim5-plan-melden-1123
+G1b EN PROD +5 CONFORME (1143)	carte
