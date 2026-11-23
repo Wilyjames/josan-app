@@ -300,7 +300,7 @@ describe("KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source ser
   it("[2] l'heure naît du GESTE — et `...payload` ne peut pas la rendre indefinie", () => {
     expect(APP).toMatch(/const erstelltIso=payload\.erstellt\|\|new Date\(\)\.toISOString\(\);/);
     expect(APP).toMatch(/delete payload\.entwurfId;delete payload\.erstellt;/);
-    const ligne = APP.match(/const neu=\{id:antragId,typ,name,status:"eingereicht",erstellt:erstelltIso,\.\.\.payload\};/);
+    const ligne = APP.match(/const neu=(?:antragMitMaId\()?\{id:antragId,typ,name,status:"eingereicht",erstellt:erstelltIso,\.\.\.payload\}(?:,me\))?;/);   // 23.11 : HF 22.11 (d9e14eee70) emballe l'objet dans antragMitMaId(…,me) — l'étalement reste après erstellt
     expect(ligne, "les deux champs de transport sortent AVANT l'etalement").toBeTruthy();
     // Cote modal : l'instant est pris avant le verrou d'envoi et avant le fichier.
     const ok = APP.match(/const erstellt=new Date\(\)\.toISOString\(\);[\s\S]{0,200}?sendetRef\.current=true;setBusy\(true\);/);
