@@ -1,0 +1,50 @@
+G1	117	bestaetigung:erinnern_glocke_1121	an	2		
+G1	137	kraftstoff:chat_zuruecknehmen_knopf_1121	an	2		
+G1	473	chat:bearbeitung_glocke_1121	an	2		
+G1	475	dispoteam:glocke_hintergrund_1121	an	1		
+G1	479	fahrgemeinschaft:handfahrten_glocken_1121	an	2		
+G1	480	fahrgemeinschaft:retraits_1121	an	2		
+G1	482	fuhrpark:anfrage_glocke_weg_1121	an	1		
+G1	483	fuhrpark:glocke_gegenteil_zurueck_1121	an	1		
+G1	486	glocke:retrait_attend_envoi_1121	an	4		
+G1	495	ketten:spaete_lesung_verworfen_1121	an	2		
+G1	496	kraftstoff:anfrage_glocke_weg_1121	an	1		
+G1	510	notifications:ma_ziel_unterkunft_anker_1121	an	1		
+G1	511	notifications:rueckzug_warteschlange_1121	an	2		
+G1	517	team:machat_glocke_gelesen_1121	ABSENTE	2		
+G1	519	unterkunft:bett_glocke_ein_traeger_1121	an	1		
+G1	524	zeitbefund:ist_abweichung_glocke_1121	ABSENTE	1		PAIE
+G1	525	zeitbefund:ist_abweichung_ok_refus_1121	ABSENTE	1		PAIE
+G2	462	anschlaege:version_signiert_1121	an	1		
+G2	464	bestaetigung:erinnern_glocke_1121	an	2		PAIE
+G2	465	bestaetigung:gehalten_chatzeile_1121	ABSENTE	2		PAIE
+G2	466	bestaetigung:gehalten_glocke_erledigt_1121	ABSENTE	2		PAIE
+G2	468	bestaetigung:gehalten_woche_glocke_1121	ABSENTE	2		PAIE
+G2	469	bestaetigung:kollision_gehalten_1121	an	2		PAIE
+G2	470	bestaetigung:plan_tor_1121	an	2		PAIE
+G2	472	bestaetigung:zuruecknehmen_refus_bleibt_1121	ABSENTE	1		PAIE
+G2	476	durchfuehrung:plan_tor_1121	ABSENTE	3		PAIE
+G2	478	einsatzsteuerung:entfernt_wieder_senden_1121	an	3		PAIE
+G2	505	ma:plan_pastille_n1_1121	an	2		
+G2	506	ma:refus_glocke_msgs_1121	ABSENTE	2		
+G2	512	planung:ersetzt_hinweis_1121	an	2		
+G2	513	planung:kasten_fluss_1121	an	2		
+G2	516	team:gesendet_zurueckziehen_1121	ABSENTE	2		PAIE
+G2	518	team:tausch_403_text_1121	an	3		
+G3	474	datum:klartext_gespeicherte_texte_1121	an	1		
+G3	477	einreichen:krank_datum_de_1121	an	2		PAIE
+G3	481	fuhrpark:abzug_glocke_zurueck_1121	ABSENTE	1		PAIE
+G3	484	fuhrpark:schaden_handfahrt_zaehlt_1121	an	1		
+G3	485	fuhrpark:schaden_monat_zu_warnung_1121	an	1		
+G3	497	kraftstoff:beleg_verlust_warnung_1121	an	2		
+G3	499	kraftstoff:offline_vorbehalt_1121	an	1		
+G3	500	ln:abgelehnt_schliesst_1121	an	3		
+G3	501	ln:entfernen_reihenfolge_1121	an	2		
+G3	502	lohn:abrechnung_loeschen_glocke_1121	ABSENTE	2		PAIE
+G3	504	ma:lohn_neu_marke_1121	ABSENTE	2		PAIE
+G3	508	ma:stunden_nach_fiche_1121	ABSENTE	2		PAIE
+G3	514	schulung:zuweisung_glocke_1121	an	2		
+G3	520	verwaltung:einsatzfreigabe_glocke_1121	ABSENTE	1		PAIE
+G3	521	zeit:checkin_korrektur_glocke_1121	ABSENTE	1		PAIE
+G3	522	zeit:ist_bestreiten_1121	ABSENTE	4		PAIE
+G3	523	zeitbefund:anwesen_folgt_person_1121	ABSENTE	1		PAIE
