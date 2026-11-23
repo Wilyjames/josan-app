@@ -1,1 +1,126 @@
-[banc-ohne-prod] adresse(s) Supabase réelle(s) remplacée(s) par http://127.0.0.1:9 : VITE_SUPABASE_URL_PRODUKTION, VITE_SUPABASE_URL_STAGING
+{
+ "blockiert": 0,
+ "prodGeraet": "an",
+ "AUS-2560": {
+  "klasse": "lnp-liste",
+  "zustand": [
+   "nicht_gefragt",
+   "nicht_gefragt",
+   "nicht_gefragt",
+   "verweigert"
+  ],
+  "chipX": [
+   58,
+   68,
+   64,
+   91
+  ],
+  "btnX": [
+   196,
+   206,
+   202,
+   null
+  ],
+  "versatzLabelChip": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "btnW": [
+   86,
+   null
+  ],
+  "ueberlauf": false,
+  "fehler": []
+ },
+ "AUS-390": {
+  "klasse": "lnp-liste",
+  "zustand": [
+   "nicht_gefragt",
+   "nicht_gefragt",
+   "nicht_gefragt",
+   "verweigert"
+  ],
+  "chipX": [
+   58,
+   68,
+   64,
+   91
+  ],
+  "btnX": [
+   196,
+   206,
+   202,
+   null
+  ],
+  "versatzLabelChip": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "btnW": [
+   86,
+   null
+  ],
+  "ueberlauf": false,
+  "fehler": []
+ },
+ "AN-2560": {
+  "klasse": "lnp-liste geraet-raster",
+  "zustand": [
+   "nicht_gefragt",
+   "nicht_gefragt",
+   "nicht_gefragt",
+   "verweigert"
+  ],
+  "chipX": [
+   104
+  ],
+  "btnX": [
+   242,
+   null
+  ],
+  "versatzLabelChip": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "btnW": [
+   86,
+   null
+  ],
+  "ueberlauf": false,
+  "fehler": []
+ },
+ "AN-390": {
+  "klasse": "lnp-liste geraet-raster",
+  "zustand": [
+   "nicht_gefragt",
+   "nicht_gefragt",
+   "nicht_gefragt",
+   "verweigert"
+  ],
+  "chipX": [
+   180
+  ],
+  "btnX": [
+   0,
+   null
+  ],
+  "versatzLabelChip": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "btnW": [
+   318,
+   null
+  ],
+  "ueberlauf": false,
+  "fehler": []
+ }
+}

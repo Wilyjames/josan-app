@@ -1,0 +1,785 @@
+{
+ "blockiert": 0,
+ "modi": {
+  "AUS-2560-lage": {
+   "view": "lage",
+   "band": {
+    "h": 56,
+    "kompakt": "ja",
+    "titel": "Assistenz",
+    "glieder": [
+     {
+      "t": "Lage",
+      "an": true,
+      "anker": "zentrale.assistenz.lage"
+     },
+     {
+      "t": "Josan-Assistent",
+      "an": false,
+      "anker": "zentrale.assistenz.assistent"
+     },
+     {
+      "t": "Entscheidungen",
+      "an": false,
+      "anker": "zentrale.assistenz.entscheidungen"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": {
+     "top": 434,
+     "h": 482
+    },
+    "ln": null,
+    "projektierung": null
+   },
+   "lageKopf2": {
+    "top": 135,
+    "h": 116
+   },
+   "bereiche": null,
+   "lageKopf": {
+    "top": 135,
+    "h": 116
+   },
+   "content": 57,
+   "navOk": true
+  },
+  "AUS-2560-ln": {
+   "view": "ln",
+   "band": {
+    "h": 56,
+    "kompakt": "ja",
+    "titel": "Leistungsnachweise",
+    "glieder": [
+     {
+      "t": "Leistungsnachweise",
+      "an": true,
+      "anker": "zentrale.leistungsnachweise.ln"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": {
+    "top": 231,
+    "h": 80
+   },
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": null,
+    "ln": {
+     "top": 325,
+     "h": 43
+    },
+    "projektierung": null
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 69,
+   "navOk": true
+  },
+  "AUS-2560-projektierung": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": {
+    "top": 57,
+    "h": 146
+   },
+   "lnBereiche": null,
+   "pjSchritte": {
+    "top": 219,
+    "h": 60
+   },
+   "inhalt": {
+    "lage": null,
+    "ln": null,
+    "projektierung": {
+     "top": 397,
+     "h": 19
+    }
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 57,
+   "navOk": true
+  },
+  "AUS-2560-msgs": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": {
+    "top": 57,
+    "h": 146
+   },
+   "lnBereiche": null,
+   "pjSchritte": {
+    "top": 219,
+    "h": 60
+   },
+   "inhalt": {
+    "lage": null,
+    "ln": null,
+    "projektierung": {
+     "top": 397,
+     "h": 19
+    }
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 57,
+   "navOk": false
+  },
+  "AUS-2560": {
+   "fehler": [],
+   "schreib": []
+  },
+  "AUS-390-lage": {
+   "view": "lage",
+   "band": {
+    "h": 60,
+    "kompakt": "ja",
+    "titel": "Assistenz",
+    "glieder": [
+     {
+      "t": "Lage",
+      "an": true,
+      "anker": "zentrale.assistenz.lage"
+     },
+     {
+      "t": "Josan-Assistent",
+      "an": false,
+      "anker": "zentrale.assistenz.assistent"
+     },
+     {
+      "t": "Entscheidungen",
+      "an": false,
+      "anker": "zentrale.assistenz.entscheidungen"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": {
+     "top": 535,
+     "h": 1201
+    },
+    "ln": null,
+    "projektierung": null
+   },
+   "lageKopf2": {
+    "top": 186,
+    "h": 133
+   },
+   "bereiche": null,
+   "lageKopf": {
+    "top": 186,
+    "h": 133
+   },
+   "content": 116,
+   "navOk": true
+  },
+  "AUS-390-ln": {
+   "view": "ln",
+   "band": {
+    "h": 50,
+    "kompakt": "ja",
+    "titel": "Leistungsnachweise",
+    "glieder": [
+     {
+      "t": "Leistungsnachweise",
+      "an": true,
+      "anker": "zentrale.leistungsnachweise.ln"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": {
+    "top": 320,
+    "h": 44
+   },
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": null,
+    "ln": {
+     "top": 378,
+     "h": 44
+    },
+    "projektierung": null
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 176,
+   "navOk": true
+  },
+  "AUS-390-projektierung": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": {
+    "top": 87,
+    "h": 58
+   },
+   "inhalt": {
+    "lage": null,
+    "ln": null,
+    "projektierung": {
+     "top": 250,
+     "h": 19
+    }
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 61,
+   "navOk": true
+  },
+  "AUS-390-msgs": {
+   "view": "projektierung",
+   "band": null,
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": {
+    "top": 87,
+    "h": 58
+   },
+   "inhalt": {
+    "lage": null,
+    "ln": null,
+    "projektierung": {
+     "top": 250,
+     "h": 19
+    }
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 61,
+   "navOk": false
+  },
+  "AUS-390": {
+   "fehler": [],
+   "schreib": []
+  },
+  "AN-2560-lage": {
+   "view": "lage",
+   "band": {
+    "h": 56,
+    "kompakt": null,
+    "titel": "Assistenz",
+    "glieder": [
+     {
+      "t": "Lage",
+      "an": true,
+      "anker": "zentrale.assistenz.lage"
+     },
+     {
+      "t": "Josan-Assistent",
+      "an": false,
+      "anker": "zentrale.assistenz.assistent"
+     },
+     {
+      "t": "Entscheidungen",
+      "an": false,
+      "anker": "zentrale.assistenz.entscheidungen"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": {
+     "top": 297,
+     "h": 482
+    },
+    "ln": null,
+    "projektierung": null
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 57,
+   "navOk": true,
+   "klicks": [
+    {
+     "an": "Lage",
+     "ordre": null,
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Josan-Assistent",
+     "ordre": null,
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Entscheidungen",
+     "ordre": null,
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    }
+   ]
+  },
+  "AN-2560-ln": {
+   "view": "ln",
+   "band": {
+    "h": 56,
+    "kompakt": null,
+    "titel": "Leistungsnachweise",
+    "glieder": [
+     {
+      "t": "Zu tun",
+      "an": true,
+      "anker": "zentrale.leistungsnachweise.zutun"
+     },
+     {
+      "t": "Baustellen",
+      "an": false,
+      "anker": "zentrale.leistungsnachweise.baustellen"
+     },
+     {
+      "t": "Abrechnung",
+      "an": false,
+      "anker": "zentrale.leistungsnachweise.abrechnung"
+     },
+     {
+      "t": "Mehr",
+      "an": false,
+      "anker": "zentrale.leistungsnachweise.mehr"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": null,
+    "ln": {
+     "top": 229,
+     "h": 43
+    },
+    "projektierung": null
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 69,
+   "navOk": true,
+   "klicks": [
+    {
+     "an": "Zu tun",
+     "ordre": "zutun",
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Baustellen",
+     "ordre": "baustellen",
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Abrechnung",
+     "ordre": "abrechnung",
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Mehr",
+     "ordre": "mehr",
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    }
+   ]
+  },
+  "AN-2560-projektierung": {
+   "view": "projektierung",
+   "band": {
+    "h": 56,
+    "kompakt": null,
+    "titel": "Projektierung",
+    "glieder": [
+     {
+      "t": "Projektierungen",
+      "an": true,
+      "anker": "zentrale.projekt.uebersicht"
+     },
+     {
+      "t": "Alle Funktionen",
+      "an": false,
+      "anker": "zentrale.projekt.werkzeuge"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": null,
+    "ln": null,
+    "projektierung": {
+     "top": 238,
+     "h": 19
+    }
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 57,
+   "navOk": true,
+   "klicks": [
+    {
+     "an": "Projektierungen",
+     "ordre": null,
+     "reiter": null,
+     "pj": "liste",
+     "pjFunktionen": false,
+     "pjStartLesen": true
+    },
+    {
+     "an": "Alle Funktionen",
+     "ordre": null,
+     "reiter": null,
+     "pj": "liste",
+     "pjFunktionen": true,
+     "pjStartLesen": false
+    }
+   ]
+  },
+  "AN-2560-msgs": {
+   "view": "projektierung",
+   "band": {
+    "h": 56,
+    "kompakt": null,
+    "titel": "Projektierung",
+    "glieder": [
+     {
+      "t": "Projektierungen",
+      "an": false,
+      "anker": "zentrale.projekt.uebersicht"
+     },
+     {
+      "t": "Alle Funktionen",
+      "an": true,
+      "anker": "zentrale.projekt.werkzeuge"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": null,
+    "ln": null,
+    "projektierung": null
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 57,
+   "navOk": false,
+   "klicks": [
+    {
+     "an": "Projektierungen",
+     "ordre": null,
+     "reiter": null,
+     "pj": "liste",
+     "pjFunktionen": false,
+     "pjStartLesen": true
+    },
+    {
+     "an": "Alle Funktionen",
+     "ordre": null,
+     "reiter": null,
+     "pj": "liste",
+     "pjFunktionen": true,
+     "pjStartLesen": false
+    }
+   ]
+  },
+  "AN-2560": {
+   "fehler": [],
+   "schreib": []
+  },
+  "AN-390-lage": {
+   "view": "lage",
+   "band": {
+    "h": 60,
+    "kompakt": null,
+    "titel": "Assistenz",
+    "glieder": [
+     {
+      "t": "Lage",
+      "an": true,
+      "anker": "zentrale.assistenz.lage"
+     },
+     {
+      "t": "Josan-Assistent",
+      "an": false,
+      "anker": "zentrale.assistenz.assistent"
+     },
+     {
+      "t": "Entscheidungen",
+      "an": false,
+      "anker": "zentrale.assistenz.entscheidungen"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": {
+     "top": 383,
+     "h": 1201
+    },
+    "ln": null,
+    "projektierung": null
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 116,
+   "navOk": true,
+   "klicks": [
+    {
+     "an": "Lage",
+     "ordre": null,
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Josan-Assistent",
+     "ordre": null,
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Entscheidungen",
+     "ordre": null,
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    }
+   ]
+  },
+  "AN-390-ln": {
+   "view": "ln",
+   "band": {
+    "h": 60,
+    "kompakt": null,
+    "titel": "Leistungsnachweise",
+    "glieder": [
+     {
+      "t": "Zu tun",
+      "an": true,
+      "anker": "zentrale.leistungsnachweise.zutun"
+     },
+     {
+      "t": "Baustellen",
+      "an": false,
+      "anker": "zentrale.leistungsnachweise.baustellen"
+     },
+     {
+      "t": "Abrechnung",
+      "an": false,
+      "anker": "zentrale.leistungsnachweise.abrechnung"
+     },
+     {
+      "t": "Mehr",
+      "an": false,
+      "anker": "zentrale.leistungsnachweise.mehr"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": null,
+    "ln": {
+     "top": 330,
+     "h": 44
+    },
+    "projektierung": null
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 176,
+   "navOk": true,
+   "klicks": [
+    {
+     "an": "Zu tun",
+     "ordre": "zutun",
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Baustellen",
+     "ordre": "baustellen",
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Abrechnung",
+     "ordre": "abrechnung",
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    },
+    {
+     "an": "Mehr",
+     "ordre": "mehr",
+     "reiter": null,
+     "pj": null,
+     "pjFunktionen": false,
+     "pjStartLesen": false
+    }
+   ]
+  },
+  "AN-390-projektierung": {
+   "view": "projektierung",
+   "band": {
+    "h": 60,
+    "kompakt": null,
+    "titel": "Projektierung",
+    "glieder": [
+     {
+      "t": "Projektierungen",
+      "an": true,
+      "anker": "zentrale.projekt.uebersicht"
+     },
+     {
+      "t": "Alle Funktionen",
+      "an": false,
+      "anker": "zentrale.projekt.werkzeuge"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": null,
+    "ln": null,
+    "projektierung": {
+     "top": 226,
+     "h": 19
+    }
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 61,
+   "navOk": true,
+   "klicks": [
+    {
+     "an": "Projektierungen",
+     "ordre": null,
+     "reiter": null,
+     "pj": "liste",
+     "pjFunktionen": false,
+     "pjStartLesen": true
+    },
+    {
+     "an": "Alle Funktionen",
+     "ordre": null,
+     "reiter": null,
+     "pj": "liste",
+     "pjFunktionen": true,
+     "pjStartLesen": false
+    }
+   ]
+  },
+  "AN-390-msgs": {
+   "view": "projektierung",
+   "band": {
+    "h": 60,
+    "kompakt": null,
+    "titel": "Projektierung",
+    "glieder": [
+     {
+      "t": "Projektierungen",
+      "an": false,
+      "anker": "zentrale.projekt.uebersicht"
+     },
+     {
+      "t": "Alle Funktionen",
+      "an": true,
+      "anker": "zentrale.projekt.werkzeuge"
+     }
+    ]
+   },
+   "modulKopf": null,
+   "lnBereiche": null,
+   "pjSchritte": null,
+   "inhalt": {
+    "lage": null,
+    "ln": null,
+    "projektierung": null
+   },
+   "lageKopf2": null,
+   "bereiche": null,
+   "lageKopf": null,
+   "content": 61,
+   "navOk": false,
+   "klicks": [
+    {
+     "an": "Projektierungen",
+     "ordre": null,
+     "reiter": null,
+     "pj": "liste",
+     "pjFunktionen": false,
+     "pjStartLesen": true
+    },
+    {
+     "an": "Alle Funktionen",
+     "ordre": null,
+     "reiter": null,
+     "pj": "liste",
+     "pjFunktionen": true,
+     "pjStartLesen": false
+    }
+   ]
+  },
+  "AN-390": {
+   "fehler": [],
+   "schreib": []
+  }
+ }
+}
