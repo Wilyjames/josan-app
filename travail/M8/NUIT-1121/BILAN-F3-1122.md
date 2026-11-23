@@ -1,4 +1,4 @@
-# BILAN F3 (M8) — dernier jour, 22.11.2026 (état 02:20Z le 23.11)
+# BILAN F3 (M8) — dernier jour, 22.11.2026 (état 03:48Z le 23.11)
 
 Coordinatrice de nuit F3, adresse bus M8.
 
@@ -23,8 +23,10 @@ Aucun nom de personne, aucune donnée de paie.
 | s9-01 ks aus / s9-02 unten an (n°1035) / s9-03 1119 an | carte | 00:25Z / 00:39Z / 00:51Z | CONFORME (= cible, 1119 → 1120 → 1121) |
 | T6 (3 bancs n°1051, w13e zf, w12cd2) | `m8/pile-0030-t6-1122` @bc5ec4aa54 | 01:10Z | CONFORME (carte 1121 inchangée) ; CLOS M3 et CTRL |
 | G1 (517, 524, 525) / G2 (7 clés) / G3 (7 clés) / G3b (523) / G4 (1008) | carte | 01:33Z / 01:43Z / 01:52Z / 02:00Z / 02:09Z | CONFORMES, chacune = cible (1124 → 1131 → 1138 → 1139 → 1140) |
-| T7 (202, 734-C1c, banc 472, 528, 606 p10 ×5, d3-16, d3-21) | `m8/pile-0215-t7-1123` @e12efa560a | staging (GO banc M8 671/6295 ; OUI temps M3) | — |
-| T8, dernier train (1055, d3-20 corrigé, 7 bancs n°1051) | `m8/pile-0300-t8-1123` | ~03:05Z | — |
+| T7 (202, 734-C1c, banc 472, 528, 606 p10 ×5, d3-16, d3-21) | `m8/pile-0215-t7-1123` @e12efa560a | 02:32Z | CONFORME (carte 1143 inchangée) ; CLOS M3 et CTRL |
+| G1b (1025, 3 clés) / G5 (8 clés neuves T7) | carte | 02:18Z / 03:06Z | CONFORMES (1143, 1151 = cible) |
+| T8, dernier train (1055 AUS, d3-20 corrigé, 7 bancs n°1051, LIENS régénéré) | `m8/pile-0300-t8-1123` @007d46ec30 | staging 03:44Z ; GO banc M8, e1 CTRL, OUI temps M3 | — |
+| G6 (ui:entete_modell_1123, OUI du propriétaire « Oui » sur le prix) | carte | après T8 | cible 1152 vérifiée |
 
 **Toutes les clés neuves des trains sont AUS.** Seule exception : s8-01, allumée seule, avec le OUI carte de M3.
 
@@ -136,3 +138,15 @@ Aucun nom de personne, aucune donnée de paie.
   - liste C ;
   - 581, 110, 177, 563, 1011 ;
   - le prix 1055.
+
+## 11. T8 et l'incident LIENS (03:00Z–03:45Z)
+
+- **Le défaut :** 835eac6444 (d3-20, p9) a inséré 4 liens à la main dans LIENS-LAUF-4.json (format 2, rangé par rang) sans décaler les rangs. Résultat : 350 liens attribués à la mauvaise porte (91 portes) et 419 fonctions faussées.
+- **Qui l'a trouvé :** M3 (qk71). Ni lauf4 ni les générateurs ne le voyaient, ni mes grilles, ni l'e1 de CTRL, ni le k97p de M3 sur d3-20.
+- **Le correctif M8**, 007d46ec30, un commit ajouté :
+  - le registre décodé de e12e, plus les 4 liens et les 2 portes du lot, écrit par alsTextKompakt ;
+  - 0 lien mal attribué ; fonctions = e12e ; LIENS-PLAN inchangé ;
+  - k97p M3 CONFORME, e1 CTRL CONFORME.
+- **Règle ajoutée à toute pile M8 :** « 0 lien mal attribué », c'est-à-dire que, pour chaque porte p du registre décodé, tous ses liens commencent par p+">". CTRL l'a mise dans son e1 (outils/ctrl/liens-portes-check.mjs).
+- **NE JAMAIS POSER SEULE :** m8/nuit-deux-lits-1123 (registre faux). C'est la tête T8 qui porte le registre juste.
+- **n°1051, les 7 rouges de prod :** 6 sont corrigés par le banc seul (n303, s37 ×2, S75, perf-0311, sim5), plus kontrast-1280 par une horloge figée. parcours-015 relève de l'environnement. Tous les lots ont un k97p M3.
