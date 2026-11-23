@@ -22,7 +22,7 @@
 import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler, kvAus, konfigWarten } from "../../data/backendFlag.js"; const konfigBereit = () => { try { return konfigWarten(); } catch { return null; /* banc sans konfigWarten : comme avant */ } };   // PERF-0311 (ligne neutre)
-import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
+import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js"; import { glockeErledigtRaeumtAn, stabileGlockeId } from "./erledigtRaeumt.js";   // n°1061-a
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
@@ -1940,7 +1940,7 @@ function serverUnveraendert(srv) {
  *  (même forme d'id, même défauts), sans la copie. */
 function ohneKvMeldung(n) {
   return {
-    id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    id: (glockeErledigtRaeumtAn() && stabileGlockeId(n)) || "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),   // n°1061-a · glocke:erledigt_raeumt_1123 : sous AN, l'id naît de l'élément (gx:<typ>:<an>:<ref>) — retirable ; sans référence, ou sous AUS, l'id aléatoire d'aujourd'hui
     created_at: new Date().toISOString(),
     prioritaet: "info",
     ...n,

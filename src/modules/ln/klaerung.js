@@ -19,7 +19,7 @@ import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
 import { weekEinsaetze } from "../../lib/woche.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund, pure.
 import { karteOder } from "../zeitbefund/leser.js";
@@ -33,7 +33,7 @@ const rid = () =>
     : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: KLAERUNG_QK }); } catch { /* hors React */ } };
-const melde = async (n) => { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[klaerung]", e); } };
+const melde = async (n) => { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[klaerung]", e); } }; const zieheZurueck = async (ids) => { if (!glockeErledigtRaeumtAn()) return; try { await notificationsRepository.zurueckziehenAlle(ids); } catch (e) { console.warn("[klaerung] zurückziehen", e); } };   /* n°1061-a · glocke:erledigt_raeumt_1123 (AUS : rien) */
 
 export const refKey = (ref) => `${ref.weekTag}|${ref.bi}|${ref.tag}`;
 
@@ -105,7 +105,7 @@ const _roh = {
     //  ne figure pas dans son allow, si bien qu'un `view:"ln"` aurait été
     //  silencieusement dévié vers un écran sans rapport par `sicheresZiel`.
     // ------------------------------------------------------------
-    await melde({ an: "dispo:einsatzleiter", typ: "ln_klaerung", prioritaet: "wichtig",
+    await melde({ ...glockeIdWennAn("ln-klaerung-frage:" + k.id), an: "dispo:einsatzleiter", typ: "ln_klaerung", prioritaet: "wichtig",   // n°1061-a : sous AN, la question porte un id (retirée à la réponse et à la clôture)
       titel: "Klärung zur Schicht " + (k.baustelle || refKey(k.ref)),
       text: k.frage,
       ziel: { view: "durchfuehrung", weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag } });
@@ -134,7 +134,7 @@ const _roh = {
     // n°52, l'autre sens : la réponse revenait tout aussi muette au
     // LN-Management. Sa vue à lui est `ln` — son propre écran, où le fil est
     // rattaché à la Schicht.
-    await melde({ an: "dispo:lnb", typ: "ln_klaerung", prioritaet: "normal",
+    await zieheZurueck(["ln-klaerung-frage:" + k.id]); await melde({ ...glockeIdWennAn("ln-klaerung-antwort:" + k.id), an: "dispo:lnb", typ: "ln_klaerung", prioritaet: "normal",   // n°1061-a : la question a sa réponse → sa cloche s'éteint chez l'Einsatzleitung ; la réponse porte un id
       titel: "Antwort der Einsatzleitung — " + (k.baustelle || refKey(k.ref)),
       text: neu.antwort,
       ziel: { view: "ln", weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag } });
@@ -160,7 +160,7 @@ const _roh = {
     // revenait au LN-Management (`antworten`) — et la DÉCISION finale, qui
     // clôt l'affaire, ne repartait vers personne : celui qui avait pris le
     // temps de répondre ne savait jamais ce qu'on en avait fait.
-    await melde({ an: "dispo:einsatzleiter", typ: "ln_klaerung",
+    await zieheZurueck(["ln-klaerung-frage:" + k.id, "ln-klaerung-antwort:" + k.id]); await melde({ an: "dispo:einsatzleiter", typ: "ln_klaerung",   // n°1061-a : abgeschlossen → question et réponse s'éteignent
       id: `ln-klaerung-zu:${k.id}`, prioritaet: "normal",
       titel: "Klärung abgeschlossen — " + (k.baustelle || refKey(k.ref)),
       text: neu.entscheidung,

@@ -1,0 +1,128 @@
+// n°1061-a · « la cloche s'éteint quand l'élément est erledigt » (ordre du propriétaire, 23.11.2026).
+// Clé NEUVE `glocke:erledigt_raeumt_1123`, AUS. Pour chaque famille : AUS = aujourd'hui (la cloche reste) ;
+// AN = la cloche de l'élément part quand il devient erledigt, et la cloche d'un AUTRE élément reste.
+// ROUGE sur 007d46ec30 (module erledigtRaeumt absent, aucun retrait), VERT avec le correctif.
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { notificationsRepository, _resetDemo } from "../repository.js";
+import { koordinationRepository } from "../../koordination/repository.js";
+import { klaerungRepository } from "../../ln/klaerung.js";
+import { befundRepository, _befundGlockenRuhe } from "../../statistik/befunde.js";
+import { unterkunftRepository as U, unterkunftZuordnungRepository as Z } from "../../unterkunft/repository.js";
+import { _ukGlockenRuhe } from "../../unterkunft/glockenReihe.js";
+import { kraftstoffRepository } from "../../kraftstoff/repository.js";
+import { nachPhasen } from "../../kraftstoff/logic.js";
+
+const KEY = "glocke:erledigt_raeumt_1123";
+const karte = (an) => _readFromFuerBank(an ? { [KEY]: "an" } : {});
+const offen = async (drole, typ, re = null) => (await notificationsRepository.list({ art: "dispo", drole }))
+  .filter((n) => n.typ === typ && !n.zurueckgezogen_am && (!re || re.test(`${n.titel || ""} ${n.text || ""}`)));
+
+beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setGlobalDemo(false); _resetDemo(); karte(false); });
+afterEach(() => { karte(false); for (const k of Object.keys(MEM)) delete MEM[k]; });
+
+describe("n°1061-a · l'id stable (cause 1)", () => {
+  it("le module, la clé, === an seulement", async () => {
+    const M = await import("../erledigtRaeumt.js");
+    expect(M.GLOCKE_ERLEDIGT_SCHALTER).toBe(KEY);
+    karte(true); expect(M.glockeErledigtRaeumtAn()).toBe(true);
+    for (const v of ["aus", "", "AN", "ein", true]) { _readFromFuerBank({ [KEY]: v }); expect(M.glockeErledigtRaeumtAn()).toBe(false); }
+  });
+  it("gx:<typ>:<an>:<ref> quand la cloche nomme un élément ; null sinon (l'id aléatoire reste)", async () => {
+    const { stabileGlockeId } = await import("../erledigtRaeumt.js");
+    expect(stabileGlockeId({ typ: "dokument", an: "dispo:lnb", ziel: { view: "ln", dokumentId: "d-7" } })).toBe("gx:dokument:dispo:lnb:dokumentId=d-7");
+    expect(stabileGlockeId({ typ: "ln_x", an: "dispo:lnb", ziel: { view: "ln", weekTag: "W48", bi: 2, tag: 0 } })).toBe("gx:ln_x:dispo:lnb:weekTag=W48|bi=2|tag=0");
+    expect(stabileGlockeId({ typ: "statistik_zuordnungen_zurueck", an: "dispo:statistiker", ziel: { view: "statistik" } })).toBe(null);
+    expect(stabileGlockeId({ typ: "x", an: "dispo:a", ziel: { view: "v", tag: 3 } })).toBe(null);   // un jour seul ne nomme pas une Schicht
+    expect(stabileGlockeId({ typ: "x", an: "dispo:a" })).toBe(null);
+  });
+  it("ohneKvMeldung (le chemin prod : notifications=tables, notifications:kv=aus) prend l'id stable sous AN, l'aléatoire sous AUS", () => {
+    const src = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
+    expect(src).toMatch(/function ohneKvMeldung\(n\) \{\n  return \{\n    id: \(glockeErledigtRaeumtAn\(\) && stabileGlockeId\(n\)\) \|\| "nx-" \+ Date\.now\(\)/);
+  });
+});
+
+describe("n°1061-a · Aufgabe : « Neue Aufgabe zugewiesen » part quand la tâche est erledigt/geprüft/storniert", () => {
+  const neu = (titel) => koordinationRepository.todoSpeichern({ besitzerRolle: "einsatzleiter", titel, prioritaet: "wichtig",
+    deadline: "2026-11-30T00:00:00.000Z", quelle: "zugewiesen", zugewiesenVon: "Test Chefin" });
+  beforeEach(() => setVerlaufAkteur({ name: "Test Chefin", rolle: "Geschäftsführung" }));
+  for (const [modus, an] of [["AUS", false], ["AN", true]]) it(`${modus}`, async () => {
+    karte(an);
+    const a = await neu("T1061 Aufgabe A"); await neu("T1061 Aufgabe B");
+    expect((await offen("einsatzleiter", "aufgabe_zugewiesen", /T1061 Aufgabe A/)).length).toBe(1);
+    await koordinationRepository.todoStatus({ id: a.id, status: "erledigt", wer: "Einsatzleitung", rolle: "einsatzleiter" });
+    expect((await offen("einsatzleiter", "aufgabe_zugewiesen", /T1061 Aufgabe A/)).length).toBe(an ? 0 : 1);
+    expect((await offen("einsatzleiter", "aufgabe_zugewiesen", /T1061 Aufgabe B/)).length).toBe(1);
+  });
+});
+
+describe("n°1061-a · LN-Klärung : la question part à la réponse, question et réponse partent à la clôture", () => {
+  const frage = (tag) => klaerungRepository.fragen({ ref: { weekTag: "23.11-29.11.26", bi: 0, tag }, baustelle: `T1061-BAU-${tag}`, frage: "Nacht?" }, "LN-Management");
+  for (const [modus, an] of [["AUS", false], ["AN", true]]) it(`${modus}`, async () => {
+    karte(an);
+    const k = await frage(1); await frage(2);
+    expect((await offen("einsatzleiter", "ln_klaerung", /T1061-BAU-1/)).length).toBe(1);
+    await klaerungRepository.antworten(k.id, "Ja, ganze Nacht.", "Einsatzleitung");
+    expect((await offen("einsatzleiter", "ln_klaerung", /Klärung zur Schicht T1061-BAU-1/)).length).toBe(an ? 0 : 1);
+    expect((await offen("lnb", "ln_klaerung", /T1061-BAU-1/)).length).toBe(1);
+    await klaerungRepository.abschliessen(k.id, "Nacht bestätigt.", "LN-Management");
+    expect((await offen("lnb", "ln_klaerung", /Antwort der Einsatzleitung — T1061-BAU-1/)).length).toBe(an ? 0 : 1);
+    expect((await offen("einsatzleiter", "ln_klaerung", /Klärung zur Schicht T1061-BAU-2/)).length).toBe(1);   // l'autre question reste
+  });
+});
+
+describe("n°1061-a · Statistik : la cloche d'un Befund part quand il est abgeschlossen", () => {
+  const BEFUND = (titel) => ({ baustelle: "T1061-NORD", titel, beschreibung: "x", besitzerRolle: "verwaltung", frist: "2026-12-10",
+    nachweis: "Eine Position storniert.", betrag: 100, vorherWert: -200, monat: "2026-11", belege: [{ art: "kostenposition", id: "KP-" + titel }],
+    ursacheArt: "bestaetigt" });
+  beforeEach(() => setVerlaufAkteur({ name: "Test", rolle: "Statistiker", drole: "statistiker" }));
+  for (const [modus, an] of [["AUS", false], ["AN", true]]) it(`${modus}`, async () => {
+    karte(an);
+    const b = await befundRepository.befundAnlegen(BEFUND("A1061"), "Test"); await befundRepository.befundAnlegen(BEFUND("B1061"), "Test");
+    await _befundGlockenRuhe();
+    expect((await offen("verwaltung", "statistik_befund", /Befund T1061-NORD: A1061/)).length).toBe(1);
+    await befundRepository.befundAbschliessen({ id: b.id, nachherWert: 0, grund: "korrigiert", akteur: "Test" });
+    await _befundGlockenRuhe();
+    expect((await offen("verwaltung", "statistik_befund", /Befund T1061-NORD: A1061/)).length).toBe(an ? 0 : 1);
+    expect((await offen("verwaltung", "statistik_befund", /Befund T1061-NORD: B1061/)).length).toBe(1);
+  });
+});
+
+describe("n°1061-a · Unterkunft : « zugeordnet » part quand la Zuordnung est beendet", () => {
+  beforeEach(() => setVerlaufAkteur({ name: "T1061", rolle: "Unterkunft" }));
+  for (const [modus, an] of [["AUS", false], ["AN", true]]) it(`${modus}`, async () => {
+    karte(an);
+    const u = await U.anlegen({ name: "T1061 Haus", adresse: "Teststr. 1", plaetze: 6, kostenMonat: 900 }, "T1061");
+    const z1 = await Z.anlegen({ unterkunftId: u.id, baustelle: "T1061-B1", von: "2026-11-01", geplant: 2 }, "T1061");
+    await Z.anlegen({ unterkunftId: u.id, baustelle: "T1061-B2", von: "2026-11-01", geplant: 2 }, "T1061");
+    await _ukGlockenRuhe();
+    expect((await offen("unterkunft", "unterkunft_zuordnung_geaendert", /T1061-B1/)).length).toBe(1);
+    await Z.beenden(z1.id, "2026-11-20", "T1061", "Bauphase vorbei");
+    await _ukGlockenRuhe();
+    expect((await offen("unterkunft", "unterkunft_zuordnung_geaendert", /T1061-B1/)).length).toBe(an ? 0 : 1);
+    expect((await offen("einsatzleiter", "unterkunft_zuordnung_geaendert", /T1061-B1/)).length).toBe(an ? 0 : 1);
+    expect((await offen("unterkunft", "unterkunft_zuordnung_geaendert", /T1061-B2/)).length).toBe(1);
+  });
+});
+
+describe("n°1061-a · Tankbeleg : « eingereicht — bitte prüfen » part quand le Beleg est geprüft", () => {
+  const MA = (n) => ({ id: "ma-t1061-" + n, name: "Testa Muster " + n });
+  const reichEin = async (ma) => {
+    const a = await kraftstoffRepository.einreichen({ maId: ma.id, name: ma.name, zielAdresse: "Speyer", km: 50, betragGeschaetzt: 8 });
+    await kraftstoffRepository.annehmen({ anfrageId: a.id, betragFreigegeben: 7, notiz: "T1061", bearbeiter: "Kraftstoff" });
+    const tx = (await kraftstoffRepository.uebersicht(ma.id)).anfragen.find((x) => x.id === a.id).transaktion;
+    await kraftstoffRepository.belegEinreichen({ maId: ma.id, transaktionId: tx.id, dateiId: "f-" + ma.id, belegBetrag: 7 });
+    return a.id;
+  };
+  for (const [modus, an] of [["AUS", false], ["AN", true]]) it(`${modus}`, async () => {
+    karte(an);
+    const a1 = await reichEin(MA(1)); await reichEin(MA(2));
+    expect((await offen("kraftstoff", "tankbeleg_eingereicht")).length).toBe(2);
+    const karteA1 = nachPhasen((await kraftstoffRepository.leitstand()).anfragen).beleg_erhalten.find((x) => x.id === a1);
+    await kraftstoffRepository.belegPruefen({ belegId: karteA1.beleg.id, bearbeiter: "Kraftstoff-Manager" });
+    expect((await offen("kraftstoff", "tankbeleg_eingereicht")).length).toBe(an ? 1 : 2);
+  });
+});

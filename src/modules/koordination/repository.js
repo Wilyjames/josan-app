@@ -114,7 +114,7 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // retrait sonnent chez le propriétaire du fait. Sans cloche, sa tâche
   // changerait d'état sans un mot, et le Gate Sweep le dit déjà (N1).
   entscheidungVertagtNotif, entscheidungAbgelehntNotif,
-  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js"; import { aufgabeZugewiesenId } from "../notifications/aufgabeZugewiesenId.js";
+  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js"; import { aufgabeZugewiesenId } from "../notifications/aufgabeZugewiesenId.js"; import { glockeErledigtRaeumtAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -594,7 +594,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
     // prochaine ouverture, et §11.1 l'interdit : on retire la cloche quand
     // le fait est réglé. Best-effort, comme les deux autres.
     if (["erledigt", "geprueft", "storniert", "verworfen"].includes(status))
-      await ziehZurueck(erinnerungsId(id));
+      await ziehZurueck(erinnerungsId(id)); if (glockeErledigtRaeumtAn() && ["erledigt", "geprueft", "storniert"].includes(status)) await ziehZurueck(aufgabeZugewiesenId(id, t.besitzerRolle));   // n°1061-a · glocke:erledigt_raeumt_1123 : la cloche « Neue Aufgabe zugewiesen » du porteur s'éteint avec le fait
     return neu;
   },
 
