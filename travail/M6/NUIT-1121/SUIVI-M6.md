@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 23/11 01:51 (Berlin). 1054 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 23/11 01:52 (Berlin). 1054 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -961,7 +961,7 @@ Mis à jour : 23/11 01:51 (Berlin). 1054 lots. Page : https://claude.ai/artifact
 | n° | sujet | branche | état |
 |---|---|---|---|
 | 102 | lohn-abrechnung-glocke : cloche du bulletin supprimé + pastille « neu » (bulletin A/B, App.jsx l.13879 réservée) (ctmb) | rien codé | OUI M3 de POSE (DECISIONS-36 B, 09:49Z) ; pile des seuls (72/96/193 puis 97/98 après CONF2-1 ; 201/222 AVEC CONF2-1 ; 102/221 clés AUS, allumage G3 ; 190 clé AUS) |
-| 202 | [lot] n°145 : une reprise au lieu de trois sur 503/520 (postgrest-js), src/supabase.js l.60, clé neuve AUS (1a7s) | m8/nuit-lese-reprise-1121 @a2f1d1f1de | RENDU (ocn5) ; clé netz:lese_reprise_einmal_1121 AUS ; OUI M3 POSE (8w7l) ; SEUL ; ALLUMAGE : banc « Lesefehler Lohn » à écrire par M8 (9qhd, HN6 : lecture échouée de state:conf2/ist/anwesen/zeitbefunde → état visible sur Lohn-Monat) |
+| 202 | [lot] n°145 : une reprise au lieu de trois sur 503/520 (postgrest-js), src/supabase.js l.60, clé neuve AUS (1a7s) | m8/nuit-lese-reprise-1121 @a2f1d1f1de | M6 00:51Z : lot NEUF m8/nuit-lese-reprise-1123 (M8.p3, sur T6 ; netz:lese_reprise_einmal_1121, clé AUS) — l'ancienne branche n°202 ne se pose jamais ; → T7 si relu. — avant : RENDU (ocn5) ; clé netz:lese_reprise_einmal_1121 AUS ; OUI M3 POSE (8w7l) ; SEUL ; ALLUMAGE : banc « Lesefehler Lohn » à écrire par M8 (9qhd, HN6 : lecture échouée de state:conf2/ist/anwesen/zeitbefunde → état visible sur Lohn-Monat) |
 
 ## Train des bancs (1)
 
