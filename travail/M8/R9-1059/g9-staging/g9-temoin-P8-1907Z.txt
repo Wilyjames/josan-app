@@ -1,0 +1,4 @@
+G9 1059 · staging · 2026-11 · code T12 9d24675a13 + migration 20261123110000 + clé AN · 19:06Z
+G9 1059 · lignes AUS 14 / AN 14 · lignes qui changent : 0
+TÉMOIN P8 (baustelle) : heures AUS 26.00 h · AN 26.00 h · ÉGALES · argent = · homonyme NON
+Q4 gagnants : aucun
