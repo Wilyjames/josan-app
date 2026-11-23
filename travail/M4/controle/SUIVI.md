@@ -5360,3 +5360,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Générateurs (echtzeit-karte, leser-anker) : 0 diff ; carte echtzeit inchangée 2ac2→bc5e. Référence t6-bc5ec4aa54 (index-CUxR2by6.js). Bancs ciblés en cours.
 - **s9 :** R9 local de M8 CONFORME (7bq3 : leiste en bas à 2560 et à 1600, Ausnahme absent). Condition (b) remplie pour s9-02/03. OUI M3 (x8ki, robt). J'attends le +5 de s9-01.
 - Lus : x8ki, 4slo, gftm, robt, y257 (T6 tête M8, p2 VERT), 7bq3, 91iu (annonce staging T6), pens, yww9, urpv (OUI temps M3 T6), weqc.
+- 00:30:52Z — Bancs CTRL T6 @bc5ec4aa54 : 516/517 fichiers, 3764 verts ; seul rouge lauf4/modelle-im-journal ×2 (environnemental). Verts : abwesenheit, maTeamB1, lot-c-app-1111, t40, t41, auditzf + bancs (zf), lauf4, jeu de base, et les 3 bancs n°1051 (S018-3, k3-w1h, k4). T6 attend le cmp staging CTRL, puis la pose après le +5 de s9-01.
