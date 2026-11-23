@@ -1,0 +1,17 @@
+diff --git a/src/lib/wochenEintrag.js b/src/lib/wochenEintrag.js
+index 3fb039a0a0..995014ffd7 100644
+--- a/src/lib/wochenEintrag.js
++++ b/src/lib/wochenEintrag.js
+@@ -121,7 +121,11 @@ export function wochenEintragFusion(karte, tag, name, maId = null, an = a22Lesen
+   if (!e || typeof e !== "object" || !n || typeof n !== "object") return e;
+   const nId = maIdText(n.maId);
+   if (nId && nId !== id && namensSchluessel(nId) !== namensSchluessel(id)) return e;   // l'entrée par nom d'une AUTRE fiche
+-  const sn = (n.schichten && typeof n.schichten === "object") ? n.schichten : {};
++  //  1059-G Q1 (M3) : une entrée par nom SANS maId (peut-être partagée) ne fournit QUE les Schichten À RANG
++  //  « b<bloc>:t<jour>:p<rang> ». Une clé sans rang « b<bloc>:t<jour> » y est ambiguë entre homonymes du même bloc et
++  //  du même jour : elle ne vient que de l'entrée maId. Entrée par nom au maId de CETTE fiche : toutes ses Schichten.
++  const sn0 = (n.schichten && typeof n.schichten === "object") ? n.schichten : {};
++  const sn = nId ? sn0 : Object.fromEntries(Object.entries(sn0).filter(([s]) => /:p\d+$/.test(s)));
+   if (!Object.keys(sn).length) return e;
+   return { ...e, schichten: { ...sn, ...((e.schichten && typeof e.schichten === "object") ? e.schichten : {}) } };
+ }

@@ -54,6 +54,8 @@ if (mode === "--lauf") {
           entreeAN_maId: eAn && eAn.maId ? (f && String(eAn.maId).trim() === f.id ? "=fiche" : "autre") : "sans",
           schichtAUS: !!(eAus && eAus.schichten && (eAus.schichten[sKey(e)] || eAus.schichten[`b${e.block}:t${e.tag}`])),
           schichtAN: !!(eAn && eAn.schichten && (eAn.schichten[sKey(e)] || eAn.schichten[`b${e.block}:t${e.tag}`])),
+          schichtAUSRang: eAus && eAus.schichten ? (eAus.schichten[sKey(e)] ? "avec rang" : (eAus.schichten[`b${e.block}:t${e.tag}`] ? "SANS rang" : "absente")) : "pas d'entrée",
+          v1MaIdExiste: !!(e.maId && (`${tag}_${String(e.maId).trim()}` in (keys["state:conf"] || {}) || `${tag}_${ns(e.maId)}` in c1)),
           confV1AUS: k1Aus, confV1AN: !!k1An, statut: st ? st.st : "fehlt", zaehlt: zaehltMit(e, konfig, sm), h: C(spanH(e.uhrzeit || (e.day && e.day.uhrzeit))), an });
       }
     }
@@ -88,11 +90,11 @@ for (const k of geaendert) {
   out.push(`${P.get(k)} : heures ligne AUS ${h((iA.get(k) || {}).st || 0)} → AN ${h((iN.get(k) || {}).st || 0)} · cellules du mois ${a.length}/${n.length}`);
   for (const [lab, f] of [["maId cellule", (x) => x.maIdZelle], ["abMaId = maId", (x) => x.abMaIdGleich], ["fiche du maId trouvée", (x) => x.ficheTrouvee], ["nom cellule === nom fiche (strict)", (x) => x.nomStrictFiche], ["nom cellule ≡ fiche (namensSchluessel)", (x) => x.nomNsFiche],
     ["clé conf2 « <tag>_<maId> » existe", (x) => x.clefMaIdExiste], ["clé conf2 « <tag>_<nom brut> » existe", (x) => x.clefNomBruteExiste], ["conf2 trouvée AUS", (x) => x.conf2AUS], ["conf2 trouvée AN", (x) => x.conf2AN], ["forme de la clé AN", (x) => x.artAN], ["même entrée AUS/AN", (x) => x.memeEntree],
-    ["maId DANS l'entrée AN", (x) => x.entreeAN_maId], ["Schicht dans l'entrée AUS", (x) => x.schichtAUS], ["Schicht dans l'entrée AN", (x) => x.schichtAN], ["conf v1 trouvée AUS", (x) => x.confV1AUS], ["conf v1 trouvée AN", (x) => x.confV1AN]])
+    ["maId DANS l'entrée AN", (x) => x.entreeAN_maId], ["Schicht dans l'entrée AUS", (x) => x.schichtAUS], ["Schicht dans l'entrée AN", (x) => x.schichtAN], ["clé de la Schicht dans l'entrée AUS", (x) => x.schichtAUSRang], ["clé conf v1 « <tag>_<maId> » existe", (x) => x.v1MaIdExiste], ["conf v1 trouvée AUS", (x) => x.confV1AUS], ["conf v1 trouvée AN", (x) => x.confV1AN]])
     out.push(`  ${lab} : ${zaehl(a, f)}`);
   out.push(`  statut AUS : ${zaehl(a, (x) => x.statut)} · statut AN : ${zaehl(n, (x) => x.statut)}`);
   out.push(`  comptée AUS : ${zaehl(a, (x) => x.zaehlt)} (${h(a.filter((x) => x.zaehlt).reduce((s, x) => s + x.h, 0))} h brutes uhrzeit) · comptée AN : ${zaehl(n, (x) => x.zaehlt)} (${h(n.filter((x) => x.zaehlt).reduce((s, x) => s + x.h, 0))} h brutes uhrzeit)`);
   const perdues = a.map((x, i) => [x, n[i]]).filter(([x, y]) => y && x.zaehlt && !y.zaehlt);
-  out.push(`  cellules comptées AUS et PAS AN : ${perdues.length} (${h(perdues.reduce((s, [x]) => s + x.h, 0))} h brutes) · leur forme de clé AN : ${zaehl(perdues.map(([x]) => x), (x) => x.artAN)} · statut AN : ${zaehl(perdues.map(([, y]) => y), (y) => y.statut)}`);
+  out.push(`  cellules comptées AUS et PAS AN : ${perdues.length} (${h(perdues.reduce((s, [x]) => s + x.h, 0))} h brutes) · leur forme de clé AN : ${zaehl(perdues.map(([x]) => x), (x) => x.artAN)} · statut AN : ${zaehl(perdues.map(([, y]) => y), (y) => y.statut)} · leur clé de Schicht sous AUS : ${zaehl(perdues.map(([x]) => x), (x) => x.schichtAUSRang)}`);
 }
 console.log(out.join("\n"));
