@@ -34,9 +34,9 @@ beforeEach(() => { queryClient.clear(); });
 afterEach(() => { aus(); vi.restoreAllMocks(); queryClient.clear(); });
 
 describe("① la cloche se relit pendant que l'onglet est visible", () => {
-  it("AN : 20 s même avec app_state_rt SUBSCRIBED ; caché : rien", () => {
+  it("AN : relue même avec app_state_rt SUBSCRIBED (60 s depuis la mesure de charge, 20 s canal mort) ; caché : rien", () => {
     an();
-    expect(glockeNetzIntervall({ kanal: { status: "SUBSCRIBED" }, versteckt: false })).toBe(GLOCKE_NETZ_MS);
+    expect(glockeNetzIntervall({ kanal: { status: "SUBSCRIBED" }, versteckt: false })).toBe(F.GLOCKE_FRISCH_RUHIG_MS);
     expect(glockeNetzIntervall({ kanal: null, versteckt: false })).toBe(GLOCKE_NETZ_MS);
     expect(glockeNetzIntervall({ kanal: { status: "SUBSCRIBED" }, versteckt: true })).toBe(false);
   });
@@ -58,20 +58,20 @@ describe("② le tour court des tables", () => {
     expect(F.tabellenFrischTakt({ invalidieren: () => {}, setI })).toBe(null);
     expect(setI).not.toHaveBeenCalled();
   });
-  it("AN : 60 s, toutes les racines des tables si visible, rien si caché ; l'arrêt efface l'intervalle", () => {
+  it("AN : 60 s, les racines des tables (hors notifications) si visible, rien si caché ; l'arrêt efface l'intervalle", () => {
     an();
     let tick = null; let ms = 0; const clearI = vi.fn();
     let versteckt = false; const inv = [];
     const stop = F.tabellenFrischTakt({ invalidieren: (r) => inv.push(r), wurzeln: ["notifications", "chat"], versteckt: () => versteckt,
       setI: (f, m) => { tick = f; ms = m; return 7; }, clearI });
     expect(ms).toBe(60_000);
-    tick(); expect(inv).toEqual(["notifications", "chat"]);
-    versteckt = true; tick(); expect(inv).toHaveLength(2);
+    tick(); expect(inv).toEqual(["chat"]);
+    versteckt = true; tick(); expect(inv).toHaveLength(1);
     stop(); expect(clearI).toHaveBeenCalledWith(7);
   });
   it("App.jsx pose le tour à côté du filet de 2 min, et l'arrête au démontage", () => {
     const src = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(src).toMatch(/const tFrisch=tabellenFrischTakt\(\{invalidieren:r=>queryClient\.invalidateQueries\(\{queryKey:\[r\]\}\)\}\)/);
+    expect(src).toContain("const tFrisch=tabellenFrischTakt({invalidieren:(r,o)=>queryClient.invalidateQueries({queryKey:[r],...o})});");
     expect(src).toMatch(/clearInterval\(t\);if\(tFrisch\)tFrisch\(\);/);
   });
 });

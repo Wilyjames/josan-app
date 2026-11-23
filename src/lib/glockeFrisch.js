@@ -9,10 +9,10 @@
 //  docs/schalter/glocke-frisch-1123.md). Éteinte : rien de ce module ne
 //  s'exécute, chaque appelant garde son chemin d'hier.
 //  Allumée :
-//   ① la cloche se relit toutes les 20 s tant que l'onglet est visible, même
-//     avec `app_state_rt` SUBSCRIBED (notifications/hooks.js) ;
-//   ② les listes adossées aux tables (racines `TABELLEN_WURZELN`) se relisent
-//     toutes les 60 s tant que l'onglet est visible (App.jsx, `tabellenFrischTakt`) ;
+//   ① la cloche se relit, onglet visible : 60 s si `app_state_rt` est SUBSCRIBED, 20 s sinon
+//     (notifications/hooks.js, `GLOCKE_FRISCH_RUHIG_MS`) ;
+//   ② les listes adossées aux tables (racines `TABELLEN_WURZELN` sauf `notifications`) : toutes les
+//     60 s, onglet visible, seules les requêtes actives lues il y a ≥ 60 s (App.jsx, `tabellenFrischTakt`) ;
 //   ③ une écriture faite hors du hook propriétaire invalide sa clé
 //     (`nachGesteFrisch`, p. ex. ["koordination"] après « Erledigt » dans Team) ;
 //   ④ les écrans qui lisaient en état local passent à `useQuery`
@@ -25,6 +25,8 @@ import { queryClient } from "../data/queryClient.js";
 import { TABELLEN_WURZELN } from "../data/realtimeTabellenKarte.js";
 
 export const GLOCKE_FRISCH = "glocke:frisch_1123";
+/** Cloche, clé allumée, canal temps réel vivant : une relecture par minute (mesure de charge 1061). */
+export const GLOCKE_FRISCH_RUHIG_MS = 60_000;
 /** La clé est-elle allumée ? Toute erreur de lecture = éteinte. */
 export function glockeFrischAn() {
   try { return schalterAn(GLOCKE_FRISCH) === true; } catch { return false; }
@@ -43,19 +45,29 @@ export function nachGesteFrisch(wurzeln, { an = glockeFrischAn, qc = queryClient
   return true;
 }
 
-// ② Le tour court des tables. Mesuré au banc (lenteur-1118, écran Lage) : un
-// tour des racines = 21 requêtes ; seules les requêtes ACTIVES repartent
-// (`invalidateQueries`, refetchType « active » par défaut). 60 s : ≈ 21 req/min
-// de plus sur l'écran le plus chargé, rien dans un onglet caché.
+// ② Le tour court des tables. Mesure de charge 1061 (bus x0ct, T10 f556fc580b) : invalider les 7 racines
+// entières doublait la charge (≈ 10 → 22 req/min par onglet visible ; `notifications` seule ≈ 2 → 9/min).
+// Ordre M8 14:52Z : le tour ne touche plus `notifications` (la cloche a sa propre horloge), et il
+// n'invalide qu'une requête ACTIVE (observée) dont la donnée a au moins `ms` (dataUpdatedAt) — une
+// requête relue entre-temps (focus, geste, temps réel) ne repart pas. Rien dans un onglet caché.
 export const TABELLEN_FRISCH_MS = 60_000;
-/** Pose le tour court (allumée seulement). Rend la fonction d'arrêt, ou null. */
+export const TABELLEN_FRISCH_OHNE = Object.freeze(["notifications"]);
+/** Une requête que le tour doit relire : observée, et lue il y a au moins `ms`. */
+export function frischFaellig(q, ms = TABELLEN_FRISCH_MS, jetzt = Date.now()) {
+  try { return !!q && q.getObserversCount() > 0 && jetzt - (Number(q.state && q.state.dataUpdatedAt) || 0) >= ms; } catch { return false; }
+}
+/** Pose le tour court (allumée seulement). Rend la fonction d'arrêt, ou null.
+ *  `invalidieren(racine, options)` : options = { refetchType: "active", predicate }. */
 export function tabellenFrischTakt({ an = glockeFrischAn, invalidieren, wurzeln = TABELLEN_WURZELN, ms = TABELLEN_FRISCH_MS,
-  versteckt = () => !sichtbar(), setI = setInterval, clearI = clearInterval } = {}) {
+  versteckt = () => !sichtbar(), setI = setInterval, clearI = clearInterval, jetztMs = () => Date.now() } = {}) {
   let ja = false; try { ja = !!an(); } catch { ja = false; }
   if (!ja || typeof invalidieren !== "function") return null;
+  const ziel = (Array.isArray(wurzeln) ? wurzeln : []).filter((r) => !TABELLEN_FRISCH_OHNE.includes(r));
   const tick = () => {
     if (versteckt()) return;
-    for (const r of wurzeln) { try { invalidieren(r); } catch { /* une racine ne doit pas arrêter le tour */ } }
+    const jetzt = jetztMs();
+    const opt = { refetchType: "active", predicate: (q) => frischFaellig(q, ms, jetzt) };
+    for (const r of ziel) { try { invalidieren(r, opt); } catch { /* une racine ne doit pas arrêter le tour */ } }
   };
   const id = setI(tick, ms);
   return () => clearI(id);
