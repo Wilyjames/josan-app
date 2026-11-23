@@ -5419,3 +5419,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Bancs CTRL : 1189/1189 fichiers, 10396 verts (bancs du diff, unterkunft, fahrgemeinschaft, fuhrpark, anschlaege, datencenter, lohn, lot-c-app-1111, t40, t41, lauf4, jeu de base).
 - Référence t7-e12efa560a (index-D3ORFcEO.js). **cmp staging 140/140** (02:27:33Z). cmp-paie staging bc5e→e12e : celui de M6. OUI temps M3 (ktyd).
 - **GO CTRL prod T7**, heure au bus avant. Carte attendue = la carte réelle du moment, inchangée par le deploy. Rollback = redeploy bc5ec4aa54.
+- 02:29:48Z — Relève : statut-perime(bc5e) = 0. **G1b EN PROD (02:18:06Z) : CONFORME**, carte-prod-g1b-plus5 = cible 1143 clé à clé, seules les 3 clés de n°1025. **Chaîne d'allumage du DERNIER TOUR CLOSE** : s9-01/02/03, G1, G2, G3, G3b, G4, G1b, tous conformes à leur cible. Carte prod 1121 → **1143**. Aucune clé « à allumer » ne reste (M6). T7 : OUI prod M3 (gd3r), GO CTRL 02:28Z.
