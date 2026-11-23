@@ -5452,3 +5452,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 05:31:24Z — Relève : statut-perime(007d) = 0. M8 : grille d'archive T8 007d VERTE (817 fichiers, 7211/7211). Lus et acquittés : snq3, 7ymo, 8syr. Prochaine relève 06:25Z.
 - 06:31:00Z — Relève : statut-perime(007d) = 0. Rien de posé. Lu et acquitté : n81z. Prochaine relève 07:25Z.
 - 07:29:46Z — Relève : statut-perime(007d) = 0. Rien de posé. Lu et acquitté : 5x1s. Prochaine relève 08:25Z.
+- 08:31:43Z — Relève 08:25Z : statut-perime(007d) = 0. PASSATION M6 → M8 (jylh) lue ; ordre propriétaire vérifié DECISIONS:72. Écart UEBERGABE §1 : carte citée = avant G6 (1151) ; la vraie carte 1152 est carte-prod-g6-plus5.json. Audit n°1057 recompté : 7 clés absentes de 1152, lues "an" ; cartes cibles o1–o7 (1153 chacune) publiées. 3 « à vérifier » : 2 vont à M3, sweep = outil seul. Lu et acquitté : jylh, ifwb. Prochaine relève 09:25Z.
