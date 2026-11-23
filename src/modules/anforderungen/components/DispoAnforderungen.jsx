@@ -90,12 +90,12 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
 
 export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository, bezug = null, startNeu = false }) {   // E8 : ouverte depuis un fil (＋ → Anforderung) = formulaire ouvert, source posée
   const [lesungS, setLesung] = useState(null);   // Lot 1061-b : `lesung` / `fehler` se lisent plus bas (AUS : ces deux états, comme hier)
-  const [fehlerS, setFehler] = useState(""); const [frisch] = useState(glockeFrischAn);
+  const [fehlerS, setFehler] = useState("");
   const [filter, setFilter] = useState("alle");
   const [auf, setAuf] = useState(null);
   const [neu, setNeu] = useState(!!startNeu && !nurLesen);
   const [laeuft, setLaeuft] = useState(false); const sperre = useRef(false);   // synchron : der zweite Tipp im selben Augenblick sendet nichts
-  const [nachlauf, setNachlauf] = useState(0); const fq = useFrischeLesung({ an: frisch, schluessel: ["anforderungen", "dispo"], lesen: () => repo.lesen(), nachlauf });   // Lot 1061-b : AN = useQuery (geste, focus, 30 s)
+  const [nachlauf, setNachlauf] = useState(0); const [frisch] = useState(glockeFrischAn); const fq = useFrischeLesung({ an: frisch, schluessel: ["anforderungen", "dispo"], lesen: () => repo.lesen(), nachlauf });   // Lot 1061-b : AN = useQuery (geste, focus, 30 s)
 
   useEffect(() => {
     if (frisch) return undefined; let tot = false;

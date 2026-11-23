@@ -44,10 +44,10 @@ function stilEinsetzen() {
 
 export default function MaTodoKarten({ konvId = null, abteilung = null, me = null, name = "", onZiel = null, onVorlage = null, toast = null,
   nurLesen = false, tt = ttStd, repo = anforderungenRepository, nkRepo = nichtkonformitaetenRepository, anfang = null }) {
-  const [kartenS, setKarten] = useState(anfang); const [frisch] = useState(glockeFrischAn);   // Lot 1061-b : `karten` se lit plus bas (AUS : cet état, comme hier)
+  const [kartenS, setKarten] = useState(anfang);   // Lot 1061-b : `karten` se lit plus bas (AUS : cet état, comme hier)
   const [haken, setHaken] = useState({});
   const [laeuft, setLaeuft] = useState("");
-  const [nachlauf, setNachlauf] = useState(0);
+  const [nachlauf, setNachlauf] = useState(0); const [frisch] = useState(glockeFrischAn);   // Lot 1061-b : après les états d'hier
   const meId = (me && me.id) || null;
   const meName = (me && me.name) || name || "";
   const fq = useFrischeLesung({ an: frisch, aktiv: !nurLesen, schluessel: ["anforderungen", "todo-karten", meId || "", meName], nachlauf, lesen: () => {   // Lot 1061-b : AN = useQuery (geste, focus, 30 s), même lecture que l'effet

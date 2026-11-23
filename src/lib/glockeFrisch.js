@@ -65,9 +65,8 @@ export function tabellenFrischTakt({ an = glockeFrischAn, invalidieren, wurzeln 
 export const LISTE_FRISCH_MS = 30_000;
 /**
  * `an` : lu UNE fois au montage par l'appelant (`useState(glockeFrischAn)`),
- * pour que l'ordre des hooks ne change jamais. Éteinte : la requête est
- * désactivée (aucune lecture, aucun intervalle) et l'appelant garde son
- * `useEffect` d'hier. `nachlauf` : le compteur que les gestes de l'écran
+ * pour que l'ordre des hooks ne change jamais. Éteinte : aucun hook, aucune
+ * lecture, aucun intervalle ; l'appelant garde son `useEffect` d'hier. `nachlauf` : le compteur que les gestes de l'écran
  * font déjà monter — chaque montée invalide la clé.
  */
 /** Les options de la requête (pure, pour les bancs). */
@@ -85,7 +84,11 @@ export function frischeAbfrage({ an, schluessel, lesen, aktiv = true, ms = LISTE
 }
 /** La racine que les gestes d'un écran invalident (tous les écrans d'une même racine se relisent). */
 export const frischWurzel = (schluessel) => ["frisch", schluessel[0]];
-export function useFrischeLesung({ an, schluessel, lesen, nachlauf = 0, aktiv = true, ms = LISTE_FRISCH_MS }) {
+// AUS : AUCUN hook appelé (ni useQuery, ni useEffect) — l'écran garde exactement ses hooks d'hier.
+// `an` est fixé au montage par l'appelant : pour une instance donnée, la branche ne change jamais.
+const AUS_LESUNG = Object.freeze({ data: undefined, error: null });
+export function useFrischeLesung(o) { return o && o.an ? frischeLesungAn(o) : AUS_LESUNG; }
+function frischeLesungAn({ an, schluessel, lesen, nachlauf = 0, aktiv = true, ms = LISTE_FRISCH_MS }) {
   const q = useQuery(frischeAbfrage({ an, schluessel, lesen, aktiv, ms }), queryClient);
   const erst = useRef(nachlauf);
   useEffect(() => {

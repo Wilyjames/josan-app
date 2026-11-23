@@ -49,7 +49,7 @@ function stilEinsetzen() {
 }
 
 export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anforderungenRepository, tauschRepo = tauschAntragRepository }) {
-  const [tauschS, setTausch] = useState([]); const [frisch] = useState(glockeFrischAn);   // Lot 1061-b : `tausch` / `ansicht` se lisent plus bas (AUS : ces états, comme hier)
+  const [tauschS, setTausch] = useState([]);   // Lot 1061-b : `tausch` / `ansicht` se lisent plus bas (AUS : ces états, comme hier)
   const laufend = useRef(new Set());              // ids im Versand : ein zweiter Tipp wird ignoriert (synchron, vor dem Rendern)
   const [sendet, setSendet] = useState({});       // dieselben ids für die Anzeige : Annehmen UND Ablehnen sind gesperrt
   const [ansichtS, setAnsicht] = useState(null);
@@ -57,6 +57,7 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
   const [haken, setHaken] = useState({});
 
   const [nachlauf, setNachlauf] = useState(0);   // zählt hoch, wenn neu gelesen werden soll
+  const [frisch] = useState(glockeFrischAn);   // Lot 1061-b : après les états d'hier (leur ordre ne bouge pas)
   const fqA = useFrischeLesung({ an: frisch, aktiv: !nurLesen, schluessel: ["anforderungen", "fuer-dich"], lesen: () => Promise.resolve().then(() => repo.fuerDich()).then(fuerDichAnsicht, () => null), nachlauf });   // Lot 1061-b : AN = useQuery (geste, focus, 30 s)
   const fqT = useFrischeLesung({ an: frisch, aktiv: !nurLesen, schluessel: ["anforderungen", "tausch-ma"], lesen: () => Promise.resolve().then(() => tauschRepo.lesen()).then((l) => tauschKarten(tauschFuerDich(l)), () => []), nachlauf });
 
