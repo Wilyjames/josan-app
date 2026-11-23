@@ -33,6 +33,8 @@
 
 /** Einstiegsnahe Module, die in den Start-Chunk gehören, obwohl der Einstieg sie dynamisch lädt. */
 export const START_DAZU = ["/src/lib/rechte.js"];
+export const HUELLE_LEITSTAND_SCHALTER = "perf:huelle_leitstand_1123";   // n°734 : interrupteur de build, voir HUELLE_DAZU
+const HUELLE_LEITSTAND_AN = typeof process !== "undefined" && !!process.env && process.env.PERF_HUELLE_LEITSTAND_1123 === "an";
 /** Faule Module, die App beim Boot ohne Geste lädt (gemessen 30.10., boot-zeit : 11 von 16 Rollen holen
  *  `planFolger` vor « bedienbar ») — ihre statische Hülle gehört zum Boot, sonst ziehen sie `geteilt-spaet` nach. */
 export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
@@ -40,7 +42,12 @@ export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
   // ZentraleBand, :5719 DispoTeamLeiste). Hors de la Hülle, leurs deux petits modules partagés
   // (gemeinsam/ueberlauf.js, dispoteam/TeamAvatar.jsx) tombaient dans geteilt-spaet : le démarrage tirait
   // tout geteilt-spaet (1,3 Mo bruts) avant « utilisable ». Banc : scripts/zero-pr-1111/pr-verw-l-03-boot-ohne-geteilt-spaet.mjs
-  "/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx"];
+  "/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx",
+  // n°734 (23.11.2026, A.l-perf C1c réécrit sur T6) — interrupteur de BUILD `perf:huelle_leitstand_1123`, AUS par défaut :
+  // PERF_HUELLE_LEITSTAND_1123=an au build (« an » seul). Sous AN, KraftstoffLeitstand.jsx, que kraftstoffVorladen.js
+  // précharge après « utilisable » (perf:start_nach_laden), entre dans la Hülle : son partagé ne tire plus geteilt-spaet.
+  // AUS : la liste d avant, le même découpage. Fiche : docs/schalter/perf-huelle-leitstand-1123.md.
+  ...(HUELLE_LEITSTAND_AN ? ["/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"] : [])];
 /** PR-ma-l-04 (13.11.2026) : les écrans du Mitarbeiter (onglets heute, team, tank, material, profil, dokument),
  *  chargés à la demande par legacy/App.jsx. Leur partagé tombait dans geteilt-spaet (≈ 378 Ko gz) : la 1re
  *  ouverture d'un écran MA tirait TOUT geteilt-spaet. Ce qu'ils partagent (≥ 2 morceaux) va dans `geteilt-ma`,
