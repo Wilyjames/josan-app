@@ -62,10 +62,11 @@ async function stammGesten({ schreiben }) {
   let n = 0;
   const fn = await modul("../../lib/funktionen.js");   // Meldung 10 (30.10) : la fiche neuve naît Helfer — `standardFunktion` est un import de App.jsx
   const an = await modul("../../modules/verwaltung/mitarbeiterAnlegen.js");   // K1-M16-BAU (31.10) : die Anlage ist ein Import von App.jsx (`ficheMitSpurAnlegen`)
-  const fabrik = new Function("mitarbeiterSchreiben", "setMaSuche", "toast", "tt", "schreibFehlerText", "neueFicheZeigen", "uid", "logEreignis", "stammNeueFiche", "standardFunktion", "ficheMitSpurAnlegen",
+  const zs = await modul("../../modules/stammdaten/stammMaZeilenSchalter.js");   // n°453 (22.11, perf:stamm_ma_zeilen) : `stammMaZeileSofort` ist ein Import von StammdatenSchirm.jsx — der Körper von `add` ruft ihn
+  const fabrik = new Function("mitarbeiterSchreiben", "setMaSuche", "toast", "tt", "schreibFehlerText", "neueFicheZeigen", "uid", "logEreignis", "stammNeueFiche", "standardFunktion", "ficheMitSpurAnlegen", "stammMaZeileSofort",
     `${koerper};\nreturn { add };`);
   return fabrik(schreiben, () => {}, () => {}, (s) => s, (e) => String(e), () => {}, () => "neu" + (++n),
-    () => Promise.resolve(), sperre, fn.standardFunktion, an.neuerMitarbeiterMitSpur);
+    () => Promise.resolve(), sperre, fn.standardFunktion, an.neuerMitarbeiterMitSpur, zs.stammMaZeileSofort);
 }
 
 describe("K4-BUERO-NAME ①–③ · « + Mitarbeiter » legt bei Doppelklick EINE Fiche an", () => {
