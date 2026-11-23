@@ -5433,3 +5433,11 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - **Corrigé :** chaque e1 compte désormais les liens mal attribués de LIENS (0 exigé), en plus des générateurs.
   - Je refais l'e1 et les bancs sur la nouvelle tête T8 (LIENS régénéré par M8). Pas de staging T8 avant.
 - 03:27:21Z — Relève : statut-perime(e12e) = 0. PROD = T7 + G5 (1151, CLOS M3). T8 : la tête sur origin est toujours 8ad5eb1c88 (LIENS corrompu) ; j'attends le commit LIENS régénéré de M8. Lus et acquittés (16) : zboi, qneb, c089, 9e6r, rd6m, azud, wecf, ogfa, igfn, yiok, yc1o, 504d, qhjn, qjcb, dmvy, 2rx4.
+
+## 03:42:21Z — T8 m8/pile-0300-t8-1123 @007d46ec30 (dernier train) : e1 CTRL CONFORME
+- = 8ad5eb1c88 + 1 commit, docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json seul (registre régénéré par alsTextKompakt). 0 trailer, 0 nom de modèle sur e12e..007d.
+- **Contrôle LIENS (liens-portes-check) : 0 lien mal attribué** (6001 liens, 613 portes), contre 350 sur 8ad5.
+- Générateurs (echtzeit-karte, leser-anker) : 0 diff. Bundle index-CjOos7Yr.js, octet pour octet identique à 8ad5.
+- Le reste de l'e1, fait sur 8ad5, tient pour 007d (code identique) : contient T7, bornes tenues, 0 migration, 9 fusions = arbre ; clés neuves ui:entete_modell_1123 et unterkunft:zwei_klicks_ein_eintrag_1123 AUS ; n°1055 relu, rendu AUS identique.
+- Bancs : 870/870 fichiers, 7198 verts sur 8ad5 (code identique) + lauf4 rejoué sur 007d, 251/251 (2402 verts).
+- **VERDICT : CONFORME.** Cmp staging dès que M6 a posé 007d ; GO prod ensuite.
