@@ -1,0 +1,129 @@
+{
+ "blockiert": 0,
+ "modi": {
+  "AUS-2560": {
+   "r": {
+    "d321": {
+     "selbstOhneMaId": false,
+     "selbstGrossKlein": false,
+     "mitMaId": false,
+     "andererName": false,
+     "ohneFahrer": false
+    },
+    "n528": {
+     "nachziehenAn": true,
+     "meldenAn": false,
+     "ohneRecht": "ohne_recht",
+     "toast": [
+      "warn"
+     ],
+     "melde": [],
+     "mitRecht": "nachgezogen",
+     "schreibMitRecht": 1
+    }
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AUS-390": {
+   "r": {
+    "d321": {
+     "selbstOhneMaId": false,
+     "selbstGrossKlein": false,
+     "mitMaId": false,
+     "andererName": false,
+     "ohneFahrer": false
+    },
+    "n528": {
+     "nachziehenAn": true,
+     "meldenAn": false,
+     "ohneRecht": "ohne_recht",
+     "toast": [
+      "warn"
+     ],
+     "melde": [],
+     "mitRecht": "nachgezogen",
+     "schreibMitRecht": 1
+    }
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AN-2560": {
+   "r": {
+    "d321": {
+     "selbstOhneMaId": true,
+     "selbstGrossKlein": true,
+     "mitMaId": false,
+     "andererName": false,
+     "ohneFahrer": false
+    },
+    "n528": {
+     "nachziehenAn": true,
+     "meldenAn": true,
+     "ohneRecht": "ohne_recht",
+     "toast": [
+      "warn"
+     ],
+     "melde": [
+      {
+       "id": "umbenennen-plan:ma-t9:Neu Fiktiv",
+       "an": "dispo",
+       "typ": "umbenennen_plan_offen",
+       "prioritaet": "hoch",
+       "titel": "Umbenennung: Wochenplan nachziehen",
+       "text": "Alt Fiktiv heißt jetzt Neu Fiktiv. Der Wochenplan (2026-11-23, 2026-11-30) trägt noch den alten Namen — bitte im Plan nachziehen.",
+       "ziel": {
+        "view": "plan"
+       }
+      }
+     ],
+     "mitRecht": "nachgezogen",
+     "schreibMitRecht": 1
+    }
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  },
+  "AN-390": {
+   "r": {
+    "d321": {
+     "selbstOhneMaId": true,
+     "selbstGrossKlein": true,
+     "mitMaId": false,
+     "andererName": false,
+     "ohneFahrer": false
+    },
+    "n528": {
+     "nachziehenAn": true,
+     "meldenAn": true,
+     "ohneRecht": "ohne_recht",
+     "toast": [
+      "warn"
+     ],
+     "melde": [
+      {
+       "id": "umbenennen-plan:ma-t9:Neu Fiktiv",
+       "an": "dispo",
+       "typ": "umbenennen_plan_offen",
+       "prioritaet": "hoch",
+       "titel": "Umbenennung: Wochenplan nachziehen",
+       "text": "Alt Fiktiv heißt jetzt Neu Fiktiv. Der Wochenplan (2026-11-23, 2026-11-30) trägt noch den alten Namen — bitte im Plan nachziehen.",
+       "ziel": {
+        "view": "plan"
+       }
+      }
+     ],
+     "mitRecht": "nachgezogen",
+     "schreibMitRecht": 1
+    }
+   },
+   "fehler": [
+    "WebSocket connection to 'ws://127.0.0.1:9/realtime/v1/websocket?apikey=sb_publishable_banc_ohne_prod&vsn=2.0.0' failed: "
+   ]
+  }
+ }
+}
