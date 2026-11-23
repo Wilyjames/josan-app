@@ -86,6 +86,9 @@ describe("n°1058-a · Material sous ui:entete_alle_1123", () => {
     const html = r(h(Z, { view: "material", nav: NAV, go: () => {} }));
     for (const id of ["planung", "lager", "analyse", "verfolgung", "miete"]) expect(html).toContain(`data-anker="zentrale.material.${id}"`);
     expect(html).toMatch(/class="zentrale-glied an"[^>]*data-anker="zentrale.material.planung"/);
+    // socle v3 : après les Bereiche, l'autre module du Ressort reste en pastille (Material-QR), et un clic passe par `go`
+    expect(html.indexOf('data-anker="zentrale.material.miete"')).toBeLessThan(html.indexOf('data-anker="zentrale.material.matverfolgung"'));
+    expect(html).not.toContain('data-anker="zentrale.material.material"');
     expect(html).not.toContain("data-kompakt");
     expect(html).not.toContain("data-einzeln");
     for (const g of M.modulBandGlieder(gemeldet.filter(([v, d]) => v === "material" && d).pop()[1])) g.waehle();
