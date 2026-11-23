@@ -16,7 +16,7 @@ import { dispoRpc } from "../nachrichtenRepository.js";
 import { DEMO } from "../../../lib/storage.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
-import { queryClient } from "../../../data/queryClient.js";
+import { queryClient } from "../../../data/queryClient.js"; import { nachGesteFrisch } from "../../../lib/glockeFrisch.js";   // Lot 1061-b
 import { dispoKontenLesen } from "../kontenLeser.js";
 import {
   teamListe, teamGruppen, anzeigeName, schnellwahl, leerTitel, offlineHinweis, faden, zuMarkieren, ungelesenJeAbsender,
@@ -480,13 +480,13 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   };
   const aufgabe = (m) => mit(async () => {
     const t = await koordinationRepository.todoSpeichern(empfehlungAlsAufgabe(m, { drole: ich.drole, name: ich.name, vonDrole: kollege.drole || null }));
-    const r = await dispoNachrichtenRepository.aufgabeVermerken(m.id, t && t.id);
+    const r = await dispoNachrichtenRepository.aufgabeVermerken(m.id, t && t.id); nachGesteFrisch(["koordination"]);   // Lot 1061-b (AUS : rien)
     toast && toast(tt("Aufgabe angelegt — unter „Meine Aufgaben“"));
     return r;
   }, "Aufgabe nicht angelegt");
   const onAntwort = (m, wert) => mit(() => dispoNachrichtenRepository.antworten(m.id, wert, { email: ich.email, id: ich.kontoId, name: ich.name }), "Antwort nicht gesendet");
   const onErledigt = (m) => mit(async () => {
-    await koordinationRepository.todoStatus({ id: m.aufgabe.id, status: "erledigt", wer: ich.name || null, rolle: ich.drole || null });
+    await koordinationRepository.todoStatus({ id: m.aufgabe.id, status: "erledigt", wer: ich.name || null, rolle: ich.drole || null }); nachGesteFrisch(["koordination"]);   // Lot 1061-b : TodoEcke / KommRubriken rangent la tâche dans « Erledigt » sans attendre l'écho (AUS : rien)
     return dispoNachrichtenRepository.aufgabeErledigt(m.id, { email: ich.email, id: ich.kontoId });
   }, "Nicht abgehakt");
   const onAbsagen = (m) => mit(() => dispoNachrichtenRepository.erinnerungAbsagen(m.id, { email: ich.email, id: ich.kontoId }), "Nicht abgesagt");
