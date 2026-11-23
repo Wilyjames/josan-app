@@ -1,0 +1,22 @@
+ETAT M8 — prod = T9c @548be10957 (deploy 13:39:12Z, bundle index-ZUclL-QD.js) + carte 1163 md5 120021f140b7 (après G12 14:10:06Z).
+Remplace ETAT-prod-9a4f-s801-2130Z (périmé). Deploy T10 @f556fc580b en cours (GO M8.ctrl cg43).
+
+POSÉ EN PROD le 23.11 (toutes cartes +5 = cible, relues M3 et M8.ctrl) :
+  G7a 10:04:04Z  1152→1155  statistik:perioden_berlin_1122, statistik:teil_ablage_ehrlich_1122, abwesenheit:zurueckziehen_maid_1122
+  G7b 10:23:17Z  1155→1159  unterkunft:zwei_klicks_ein_eintrag_1123, ma:sakra_aushang_maid_1122, ui:material_woche_verbrauch_1119, demo:werksreset_uk_probleme_1122
+  G8  10:44:55Z  1159→1161  dateien:postfach_eingang_baustelle_name, ui:qm_freigabe_sperre
+  T9c 13:39:12Z  code 007d→548be (entêtes 1058 a/b/c, correctif qz66, hotfix CSS), carte inchangée
+  G10 13:56:56Z  1161→1162  ui:entete_alle_1123
+  G12 14:10:06Z  1162→1163  ui:geraet_rechte_raster_1123
+
+STAGING (code f556fc580b = T10) : carte 1107 md5 dd919b25cf4c (+ G11 4 clés 1060, G10, G12, G13 glocke ×2).
+
+HORS PROD :
+  code   T10 f556fc580b (1061-a + 1061-b) — deploy prod en cours
+  code   m8/homonym-conf2-fusion-1123 @71064f89a0 (1059-F/G) — attend la migration 20261123110000 (propriétaire)
+  clés   G13a glocke:erledigt_raeumt_1123 — attend T10 prod + R9 1061-a (R2)
+  clés   G13b glocke:frisch_1123 — attend mesure de charge (g2)
+  clés   G11 ln:anmahnen_bestaetigen_1122, rechte:matrix_sicher_1122, planung:schreiben_eine_in_flug_1122, fahrgemeinschaft:keine_schreibung_ohne_lesung_1122 — le propriétaire doit les nommer (M3 repj) + R9 staging rechte
+  clés   G9 ma:homonym_kein_namensrueckfall — attend migration 1059-G
+  AUS volontaire : ics:alt_uid_bereinigung_1122 (test appareil exigé), liste C.
+QUESTIONS PROPRIÉTAIRE : 4 clés G11 ; migration 1059-G ; 2 migrations 1061 ; 3 clés allumées malgré son NON ; gf:kachel/gf:cockpit ; lohn:teamleiter_lesen ; P17 ; ics:alt_uid ; purge n°1056.
