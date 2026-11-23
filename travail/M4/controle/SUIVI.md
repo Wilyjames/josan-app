@@ -5378,3 +5378,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - T6 : R9 local CONFORME (i1pt). Staging à 01:00Z.
   - Lus (23) : y1an, hfp0, 21ai, iaq6, ancq, iv8f, 8q0y, qlwc, bmae, aiwh, i1pt, 15fl, sqei, uti9, 43tk, vkx5, 7eqb, no12, vr90, 8693, y4ap, n61m.
 - 01:04:10Z — **Section D : 25 sur 25 ABSORBÉ CONFIRMÉ** (lecture des lignes absentes, faite par un agent CTRL ; 873 et 777 vérifiés par moi dans le code servi). Détail : travail/M4/controle/section-d-lignes-absentes-1123.txt.
+- 01:05:31Z — **cmp staging T6 @bc5ec4aa54 : 140/140** (relevé 01:05:19Z ; staging posé 01:00:46Z). cmp-paie IDENTIQUE (M6). **GO CTRL prod T6** à 01:10Z, comme annoncé. Rollback = redeploy 2ac223e38f. Carte attendue : s9-03 (1121), inchangée. Le staging de 523 seule, pour le cmp-paie réel, vient APRÈS le +5 de T6 : d'accord.
