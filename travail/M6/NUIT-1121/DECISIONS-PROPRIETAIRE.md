@@ -67,3 +67,8 @@ L'ordre dit « le dernier train ». À 01:44Z c'était T7 ; depuis la décision 
 Question M6 : « faut-il allumer la clé, sachant que l'anneau « N offen », les boutons du haut et les compteurs par onglet disparaissent ? »
 Réponse : « Oui »
 → n°1055 : la clé ui:entete_modell_1123 s'ALLUME après la prod de T8 (le dernier train), prix accepté par le propriétaire : sous AN, sur Kraftstoff, Unterkunft et Projekt, l'anneau « N offen », la phrase et les boutons de geste du ModulKopf et les comptes par Bereich disparaissent ; les onglets internes deviennent les pastilles de la bande Personal.
+
+## ~08:1xZ — ordre du propriétaire (verbatim)
+« Donne l übergabe a M8...il doitmcontinuer ce qui manque »
+« Regarde si u n as rien oublier »
+→ M6 remet la coordination et la pose à M8 (UEBERGABE-M8-1123.md, écrite à 08:26Z). Audit des oublis : n°1057.
