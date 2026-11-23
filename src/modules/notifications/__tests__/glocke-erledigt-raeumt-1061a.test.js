@@ -15,6 +15,7 @@ import { unterkunftRepository as U, unterkunftZuordnungRepository as Z } from ".
 import { _ukGlockenRuhe } from "../../unterkunft/glockenReihe.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { nachPhasen } from "../../kraftstoff/logic.js";
+import { lohnKlaerungRepository } from "../../lohn/klaerung.js";
 
 const KEY = "glocke:erledigt_raeumt_1123";
 const karte = (an) => _readFromFuerBank(an ? { [KEY]: "an" } : {});
@@ -124,5 +125,24 @@ describe("n°1061-a · Tankbeleg : « eingereicht — bitte prüfen » part quan
     const karteA1 = nachPhasen((await kraftstoffRepository.leitstand()).anfragen).beleg_erhalten.find((x) => x.id === a1);
     await kraftstoffRepository.belegPruefen({ belegId: karteA1.beleg.id, bearbeiter: "Kraftstoff-Manager" });
     expect((await offen("kraftstoff", "tankbeleg_eingereicht")).length).toBe(an ? 1 : 2);
+  });
+});
+
+// PAIE (M3 relit) : retrait de cloche SEUL — aucun montant, aucun statut de cas, aucune écriture.
+describe("n°1061-a · Lohn-Klärung : la question part à la réponse, question et réponse partent à geklärt", () => {
+  const anlegen = (name) => lohnKlaerungRepository.anlegen({ name, monat: "2026-11", schicht: "Teststadt · 2026-11-12", grund: "T1061 ohne Nachweis" }, "Lohnbüro");
+  for (const [modus, an] of [["AUS", false], ["AN", true]]) it(`${modus}`, async () => {
+    karte(an);
+    const f = await anlegen("Testa Muster"); const g = await anlegen("Probe Beispiel");
+    await lohnKlaerungRepository.fragen(f.id, "Nachweis dabei?", "Lohnbüro"); await lohnKlaerungRepository.fragen(g.id, "Nachweis dabei?", "Lohnbüro");
+    expect((await offen("einsatzleiter", "lohn_klaerung", /Testa Muster/)).length).toBe(1);
+    await lohnKlaerungRepository.antworten(f.id, "Ja.", "Einsatzleitung");
+    expect((await offen("einsatzleiter", "lohn_klaerung", /Testa Muster/)).length).toBe(an ? 0 : 1);
+    expect((await offen("lohn", "lohn_klaerung", /Antwort der Einsatzleitung — Testa Muster/)).length).toBe(1);
+    await lohnKlaerungRepository.geklaert(f.id, "bezahlt", "Lohnbüro");
+    expect((await offen("lohn", "lohn_klaerung", /Antwort der Einsatzleitung — Testa Muster/)).length).toBe(an ? 0 : 1);
+    expect((await offen("einsatzleiter", "lohn_klaerung", /Probe Beispiel/)).length).toBe(1);   // l'autre cas garde sa question
+    const fall = (await lohnKlaerungRepository.liste()).find((x) => x.id === f.id);
+    expect(fall.status).toBe("geklärt");   // le cas lui-même : inchangé par la clé
   });
 });
