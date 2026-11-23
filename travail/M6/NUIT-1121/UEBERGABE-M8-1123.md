@@ -5,7 +5,7 @@ Ordre du propriétaire (verbatim) : « Donne l übergabe a M8...il doitmcontinue
 
 ## 1. État de la prod (mesuré)
 - Code : **T8 @007d46ec30** (clos CTRL + M3, grille archive M8 verte 7211/7211).
-- Carte read_from prod : **1152 clés**, md5 16f1364d788c ; copie : `travail/M4/controle/carte-prod-t8-007d46ec30-plus5.json`.
+- Carte read_from prod : **1152 clés**, md5 16f1364d788c ; copie : `travail/M4/controle/carte-prod-g6-plus5.json` (celle du T8, `carte-prod-t8-007d46ec30-plus5.json`, est d’avant G6 : 1151 clés — écart relevé par CTRL 08:32Z).
 - Clé G6 `ui:entete_modell_1123` = an (OUI du propriétaire 02:42Z, voir DECISIONS-PROPRIETAIRE.md).
 - Rollback code : redeploy **e12efa560a** (T7). Rollback G6 : remettre la clé à aus (un UPDATE, jamais DELETE).
 - cmp-paie : toutes les lignes dans `CMP-PAIE-1122.md` ; dernière prod IDENTIQUE.
