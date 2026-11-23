@@ -19,7 +19,7 @@ App.jsx : une ligne REMPLACÉE (`invalidieren:(r,o)=>…({queryKey:[r],...o})`),
 | mitarbeiter | 8,6 | 11,3 | +2,7 | 21,7 |
 - `notifications` sur 5 min : 9 → 13 (master, teamleiter), 7 → 16 (MA) — avant correctif 9 → 45.
 - Onglet caché 120 s : notifications 0 sous AN ; reste josan_gedaechtnis_lesen + smart_konto_schreiben dans les deux positions (préexistant).
-- 71 comptes actifs, un onglet visible chacun : ≈ 680 (AUS) → ≈ 760 req/min (AN) ; avant correctif ≈ 1 550.
+- 71 comptes actifs, un onglet visible chacun : ≈ 680 (AUS) → ≈ 770 req/min (AN) ; avant correctif ≈ 1 550.
 - 4xx ventilés : « 400 notifications » 12–18 AUS, 21 AN (+ 1 « 400 app_state ») : une lecture de la table notifications que le double PGlite refuse, PRÉEXISTANTE (présente sous AUS), proportionnelle au nombre de lectures. À regarder à part.
 Pièces : charge-1061-v2.json (ventilation par table / rpc / phase / 4xx), charge-1061.mjs.
 
