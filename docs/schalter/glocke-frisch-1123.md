@@ -14,18 +14,16 @@ Bank : `src/__tests__/m8-glocke-frisch-1061b/glocke-frisch.test.jsx` (rot auf 00
 ## Was der Schalter tut
 - AUS (Standard : kein Eintrag, `""`, `"aus"`, `"AN"`, `true` — jeder andere Wert als `"an"`) : wie heute. Kein zusätzliches Intervall, keine Invalidierung, die drei Bildschirme lesen über ihren `useEffect` von gestern (die neue Abfrage ist abgeschaltet : `enabled: false`, sie liest nie).
 - EIN (`"an"`) :
-  1. Glocke : alle 20 s neu gelesen, solange der Tab sichtbar ist — auch bei lebendem `app_state_rt`. Versteckter Tab : nichts. Die Lesung bleibt die inkrementelle (`glockeZeilen.js`) und die geteilte (`glockeGeteiltLesen`).
-  2. Tabellen-Listen : alle 60 s (sichtbarer Tab) werden die Wurzeln der Tabellen ungültig ; nur AKTIVE Abfragen lesen neu.
+  1. Glocke : neu gelesen, solange der Tab sichtbar ist — alle 60 s bei lebendem `app_state_rt` (SUBSCRIBED), alle 20 s sonst. Versteckter Tab : nichts. Die Lesung bleibt die inkrementelle (`glockeZeilen.js`) und die geteilte (`glockeGeteiltLesen`).
+  2. Tabellen-Listen : alle 60 s (sichtbarer Tab) die Wurzeln der Tabellen OHNE `notifications` (die Glocke hat ihre eigene Uhr) ; ungültig wird nur eine AKTIVE (beobachtete) Abfrage, deren Daten mindestens 60 s alt sind (`dataUpdatedAt`).
   3. Schreiben am Hook vorbei : `["koordination"]` wird direkt danach ungültig (Team « Erledigt » und « Als Aufgabe », LN « geprüft »).
   4. DispoAnforderungen, MaFuerDich, MaTodoKarten lesen über `useQuery` (Schlüssel `["frisch","anforderungen",…]`) : nach der eigenen Geste (dieselbe Wurzel, also auch die Nachbarn), beim Fokus und alle 30 s bei sichtbarem Tab.
 - Der Schalter wird beim Einhängen eines Bildschirms EINMAL gelesen : die Reihenfolge der Hooks ändert sich nie mitten im Leben einer Komponente.
 
 ## Kosten (Anfragen pro Minute, sichtbarer Tab)
-- Glocke : +3/min bei lebendem Kanal (inkrementell) ; bei totem Kanal wie heute.
-- Tabellen : ein Durchlauf = bis 21 Anfragen (Bank lenteur-1118, Bildschirm Lage) → ≈ +21/min auf dem schwersten Bildschirm, weniger auf allen anderen (nur aktive Abfragen).
-- DispoAnforderungen : +2/min ; MaFuerDich : +4/min ; MaTodoKarten : +4/min.
-- Versteckter Tab : 0.
-Gemessen lokal (R9) : `travail/M8/R9-1061/b/`.
+Messung 1061 (bus x0ct, T10 f556fc580b, lokal, PGlite-Double, Echtzeit SUBSCRIBED) mit der ERSTEN Fassung (alle Wurzeln, Glocke 20 s) :
+AUS ≈ 10 → AN ≈ 22 pro Tab ; `notifications` allein ≈ 2 → 9. Daher die jetzige Fassung (Ordre M8 14:52Z) : Ziel AN ≤ AUS + 4.
+Neue Messung : `travail/M8/R9-1061/charge/` (RENDU-charge-1061-v2.md). Versteckter Tab : 0.
 
 ## Grenzen (erklärt)
 - `starteTabellenRealtime` (Kanal `tabellen_rt`, `postgres_changes`) wird NICHT eingeschaltet : es braucht die elf Tabellen der `KARTE` in der Publikation `supabase_realtime`. Sie wurden durch AUD-BACK-G6-022 (Los E4, Migration `20261105030400_audit_e4_g6_022_realtime_publikation.sql`, Entscheid des Inhabers) herausgenommen. Das ist eine Server-Änderung : an den Inhaber zu tragen. Der 60-s-Durchlauf ersetzt es bis dahin.
