@@ -40,7 +40,7 @@ function ohne1058c(rel, s) {
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', "");
     s = s.replace(/\n {2}\/\/ n°1058-c · ui:entete_alle_1123 \(AUS[^]*?\} : null\);/, "");
     s = s.replace('{bandAn ? null : <ModulKopf anker="projektierung"', '<ModulKopf anker="projektierung"').replace("]} />}", "]} />");
-    s = s.replace("{!faZiel && !bandAn && <Schritte ", "{!faZiel && <Schritte ");
+    s = s.replace(/\{bandAn \? null : <>(\{!faZiel && <Schritte [^\n]*?\/>\})<\/>\}/, "$1");
   }
   if (rel.endsWith("MitteilungenZentrale.jsx")) {
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 (garde) */', "");
@@ -148,7 +148,7 @@ describe("n°1058-c · Projektierung (Ressort de repli du socle v2)", () => {
     expect(src).toMatch(/useModulBandMelden\("projektierung", bandAn \? \{ bereiche: \[\.\.\.\(dossier \? \[\{ id: "liste", titel: "Alle Projektierungen"/);
     expect(src).toContain('zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: ');
     expect(src).toContain('{bandAn ? null : <ModulKopf anker="projektierung"');
-    expect(src).toContain("{!faZiel && !bandAn && <Schritte ");
+    expect(src).toContain("{bandAn ? null : <>{!faZiel && <Schritte ");   // « {!faZiel && <Schritte » reste lisible (faFall.test.js)
     expect(src.indexOf('useModulBandMelden("projektierung"')).toBeLessThan(src.indexOf('<div className="pj" data-anker="projektierung"'));
   });
   it("AN : la bande Projektierung (titre en or, phrase, pastilles) ; « Alle Projektierungen » appelle zurListe, les Schritte leur onglet", async () => {
