@@ -146,3 +146,40 @@ describe("n°1061-a · Lohn-Klärung : la question part à la réponse, question
     expect(fall.status).toBe("geklärt");   // le cas lui-même : inchangé par la clé
   });
 });
+
+// Point 3 : les cloches ANCIENNES (posées sous AUS, id aléatoire ou déjà stable) — le balai MANUEL, sous AN seulement.
+describe("n°1061-a · le balai « Erledigte aufräumen » juge les familles n°1061 (AN), rien de plus sous AUS", () => {
+  const MA = (n) => ({ id: "ma-t1061b-" + n, name: "Probe Beispiel " + n });
+  const reichEin = async (ma) => {
+    const a = await kraftstoffRepository.einreichen({ maId: ma.id, name: ma.name, zielAdresse: "Speyer", km: 50, betragGeschaetzt: 8 });
+    await kraftstoffRepository.annehmen({ anfrageId: a.id, betragFreigegeben: 7, notiz: "T1061", bearbeiter: "Kraftstoff" });
+    const tx = (await kraftstoffRepository.uebersicht(ma.id)).anfragen.find((x) => x.id === a.id).transaktion;
+    await kraftstoffRepository.belegEinreichen({ maId: ma.id, transaktionId: tx.id, dateiId: "f-" + ma.id, belegBetrag: 7 });
+    return a.id;
+  };
+  const pruefe = async (aId) => { const k = nachPhasen((await kraftstoffRepository.leitstand()).anfragen).beleg_erhalten.find((x) => x.id === aId); await kraftstoffRepository.belegPruefen({ belegId: k.beleg.id, bearbeiter: "Kraftstoff-Manager" }); };
+  const besen = async (drole) => { setVerlaufAkteur({ name: "Test", drole: "master" }); const { aufraeumenAusfuehren } = await import("../aufraeumen.js"); return aufraeumenAusfuehren(await notificationsRepository.list({ art: "dispo", drole })); };
+
+  it("Tankbeleg sans id (posé sous AUS) : un Beleg encore à prüfen → la famille reste ; plus aucun → elle part (AN). AUS : le balai n'y touche pas", async () => {
+    const a1 = await reichEin(MA(1)); const a2 = await reichEin(MA(2));   // sous AUS : ids aléatoires
+    expect((await offen("kraftstoff", "tankbeleg_eingereicht")).some((n) => String(n.id).startsWith("tankbeleg-"))).toBe(false);
+    await pruefe(a1);
+    karte(true); await besen("kraftstoff");
+    expect((await offen("kraftstoff", "tankbeleg_eingereicht")).length).toBe(2);   // a2 attend encore : on ne sait pas laquelle est laquelle → aucune ne part
+    karte(false); await pruefe(a2); await besen("kraftstoff");
+    expect((await offen("kraftstoff", "tankbeleg_eingereicht")).length).toBe(2);   // AUS : le balai d'aujourd'hui ne connaît pas la famille
+    karte(true); const r = await besen("kraftstoff");
+    expect((await offen("kraftstoff", "tankbeleg_eingereicht")).length).toBe(0);
+    expect(r.familien).toContain("Tankbelege — geprüft");
+  });
+  it("Aufgabe close sous AUS : sa cloche (id stable aufgabe-zugewiesen) part au balai sous AN ; celle d'une tâche ouverte reste", async () => {
+    setVerlaufAkteur({ name: "Test Chefin", rolle: "Geschäftsführung" });
+    const neu = (titel) => koordinationRepository.todoSpeichern({ besitzerRolle: "einsatzleiter", titel, prioritaet: "wichtig", deadline: "2026-11-30T00:00:00.000Z", quelle: "zugewiesen", zugewiesenVon: "Test Chefin" });
+    const a = await neu("T1061B Aufgabe A"); await neu("T1061B Aufgabe B");
+    await koordinationRepository.todoStatus({ id: a.id, status: "erledigt", wer: "Einsatzleitung", rolle: "einsatzleiter" });   // AUS : la cloche reste
+    expect((await offen("einsatzleiter", "aufgabe_zugewiesen", /T1061B Aufgabe A/)).length).toBe(1);
+    karte(true); await besen("einsatzleiter");
+    expect((await offen("einsatzleiter", "aufgabe_zugewiesen", /T1061B Aufgabe A/)).length).toBe(0);
+    expect((await offen("einsatzleiter", "aufgabe_zugewiesen", /T1061B Aufgabe B/)).length).toBe(1);
+  });
+});

@@ -24,7 +24,7 @@ import { sonstigeAntraegeRepository } from "../antraege/repository.js";
 import { vorschussRest } from "../antraege/timeline.js";
 import { kraftstoffRepository } from "../kraftstoff/repository.js";
 import { belegFehlt } from "../kraftstoff/logic.js";
-import { notificationsRepository } from "./repository.js"; import { abwesenheitUnentschieden } from "../abwesenheit/logic.js"; import { berlinTag } from "../../lib/dates.js";
+import { notificationsRepository } from "./repository.js"; import { glockeErledigtRaeumtAn } from "./erledigtRaeumt.js";   /* n°1061-a */ import { abwesenheitUnentschieden } from "../abwesenheit/logic.js"; import { berlinTag } from "../../lib/dates.js";
 
 /** Les familles dont la condition de clôture est LISIBLE ici, et le nom
  *  qu'on en donne à l'écran. Ajouter une famille = savoir dire quand son
@@ -60,7 +60,7 @@ export const PRUEFBARE = [
   { praefix: "schicht-zuweisung", wort: "Schicht-Zuweisungen entfernter Mitarbeiter" },
   { praefix: "funktionen-bestaetigt", wort: "Funktionen entfernter Mitarbeiter" },
 ];
-const PRAEFIXE = PRUEFBARE.map((p) => p.praefix);
+const PRAEFIXE = PRUEFBARE.map((p) => p.praefix); const praefixe = () => (glockeErledigtRaeumtAn() ? [...PRAEFIXE, ...PRUEFBARE_1061.map((p) => p.praefix)] : PRAEFIXE);   // n°1061-a : sous AUS, la liste d'aujourd'hui
 
 /** `antrag:<id>` · `antrag:<id>:lohn` · `beleg-fehlt:<belegId>` — le préfixe
  *  dit la famille, le morceau suivant dit l'objet. */
@@ -68,8 +68,8 @@ export function zerlege(id) {
   const teile = String(id || "").split(":");
   if (teile.length < 2) return null;
   const praefix = clean(teile[0]);
-  if (!PRAEFIXE.includes(praefix)) return null;
-  return { praefix, refId: clean(teile[1]) };
+  if (!praefixe().includes(praefix)) return null;
+  return { praefix, refId: clean(LETZTES_STUECK_1061.includes(praefix) ? teile[teile.length - 1] : teile[1]) };   // n°1061-a : uk-*:<drole>:<id> — l'objet est le DERNIER morceau
 }
 
 /**
@@ -220,15 +220,15 @@ export async function aufraeumenAusfuehren(meldungen = []) {
   //  „meldungen“ (role_permissions `schreiben.meldungen`) räumt auf.
   const fehler = aufraeumenFehler();
   if (fehler) throw new Error(fehler);
-  const { fakten, gelesen } = await offeneFakten();
-  const beurteilbar = [], rest = [];
+  const { fakten, gelesen } = await offeneFakten(); const an1061 = glockeErledigtRaeumtAn(); const f1061 = an1061 ? await offeneFakten1061() : null; if (f1061) { for (const k of f1061.fakten) fakten.add(k); gelesen.push(...f1061.gelesen); }   // n°1061-a : sous AUS, rien de plus n'est lu
+  const beurteilbar = [], rest = [], familieErledigt = [];
   for (const n of meldungen || []) {
-    const z = zerlege(n && n.id);
+    const z = zerlege(n && n.id); const fam = !z && f1061 ? familieOhneId1061(n, f1061) : null; if (fam === "erledigt") { familieErledigt.push(n); continue; }   // n°1061-a : une vieille cloche sans référence se juge par sa famille
     (z && gelesen.includes(z.praefix) ? beurteilbar : rest)
       .push(z ? { ...n, __typ: z.praefix, __ref: z.refId } : n);
   }
-  const { erledigt } = meldungenAufraeumen(
-    beurteilbar.map((n) => ({ ...n, typ: n.__typ, refId: n.__ref })), fakten);
+  const { erledigt: erledigtRef } = meldungenAufraeumen(
+    beurteilbar.map((n) => ({ ...n, typ: n.__typ, refId: n.__ref })), fakten); const erledigt = familieErledigt.length ? [...erledigtRef, ...familieErledigt] : erledigtRef;
   const entfernt = [], gescheitert = [];
   for (const m of erledigt) {
     try {
@@ -258,9 +258,9 @@ export async function aufraeumenAusfuehren(meldungen = []) {
     }
   } catch (e) { console.warn("[aufraeumen] unerreichbare Empfänger", e); }
 
-  return { entfernt, geprueft: beurteilbar.length, uebersprungen: rest.length,
+  return { entfernt, geprueft: beurteilbar.length + familieErledigt.length, uebersprungen: rest.length,
     gescheitert: gescheitert.length, unerreichbar,
-    familien: PRUEFBARE.filter((p) => gelesen.includes(p.praefix)).map((p) => p.wort) };
+    familien: (an1061 ? [...PRUEFBARE, ...PRUEFBARE_1061] : PRUEFBARE).filter((p) => gelesen.includes(p.praefix)).map((p) => p.wort) };
 }
 
 // ------------------------------------------------------------
@@ -284,4 +284,93 @@ async function abwesenheitFakten(heute = berlinTag(new Date())) {
   return liste.filter((a) => a && a.id && (abwesenheitUnentschieden(a.status)
     || (a.typ === "krank" && a.status === "genehmigt" && String(a.bis || a.von || "").slice(0, 10) >= String(heute || ""))))
     .map((a) => `antrag:${clean(String(a.id).split(":")[0])}`);
+}
+
+// ============================================================
+//  n°1061-a · glocke:erledigt_raeumt_1123 (AN seulement) — LES FAMILLES DE L'ORDRE n°1061.
+//  Le balai reste un geste MANUEL (« Erledigte aufräumen ») ; sous AN il juge en plus :
+//   · par id (préfixe → l'élément) : les cloches posées sous AN, et `aufgabe-zugewiesen` / `lohn-klaerung-frage`
+//     qui portaient déjà un id stable ;
+//   · par FAMILLE, les vieilles cloches à id aléatoire qui ne nomment aucun élément (cause 1) : on ne sait pas
+//     laquelle va avec quel élément, donc on ne retire que si AUCUN élément de la famille n'est encore ouvert ;
+//     sinon elles restent, comptées « übersprungen ». « On ne juge que ce qu'on sait lire » (en-tête).
+//  Les livres se lisent par import dynamique : aucune dépendance statique neuve, et rien n'est lu sous AUS.
+//  Un livre illisible : sa famille n'entre pas dans `gelesen`, donc n'est pas jugée.
+// ============================================================
+export const PRUEFBARE_1061 = [
+  { praefix: "aufgabe-zugewiesen", wort: "Aufgaben — zugewiesen, aber erledigt" },
+  { praefix: "tankbeleg-eingereicht", wort: "Tankbelege — geprüft" },
+  { praefix: "tankbeleg-ergaenzt", wort: "Tankbelege nachgereicht — geprüft" },
+  { praefix: "ln-klaerung-frage", wort: "LN-Klärungen — beantwortet" },
+  { praefix: "ln-klaerung-antwort", wort: "LN-Klärungen — abgeschlossen" },
+  { praefix: "lohn-klaerung-frage", wort: "Lohn-Klärungen — beantwortet" },
+  { praefix: "lohn-klaerung-antwort", wort: "Lohn-Klärungen — geklärt" },
+  { praefix: "uk-zuordnung-angelegt", wort: "Unterkunft-Zuordnungen — beendet" },
+  { praefix: "uk-zuordnung-offen", wort: "Unterkunft-Zuordnungen (wieder offen) — beendet" },
+  { praefix: "uk-vertrag-offen", wort: "Unterkunft-Verträge — beendet/storniert" },
+  { praefix: "statistik-befund", wort: "Statistik-Befunde — abgeschlossen" },
+];
+const LETZTES_STUECK_1061 = ["uk-zuordnung-angelegt", "uk-zuordnung-offen", "uk-vertrag-offen"];
+const AUFGABE_ZU = ["erledigt", "geprueft", "storniert"];
+const LOHN_ZU = ["geklärt", "für Lohn freigegeben"];
+
+/** Les vieilles cloches sans référence : leur `typ` (et, pour une famille à deux sens, le début du titre). */
+const FAMILIE_OHNE_ID_1061 = [
+  { typ: "tankbeleg_eingereicht", familie: "tankbeleg-eingereicht" },
+  { typ: "tankbeleg_ergaenzt", familie: "tankbeleg-ergaenzt" },
+  { typ: "ln_klaerung", titel: /^Klärung zur Schicht/, familie: "ln-klaerung-frage" },
+  { typ: "ln_klaerung", titel: /^Antwort der Einsatzleitung/, familie: "ln-klaerung-antwort" },
+  { typ: "statistik_befund", titel: /^Befund (?!zurückgenommen|abgeschlossen|wieder)/, familie: "statistik-befund" },
+  { typ: "unterkunft_zuordnung_geaendert", familie: "uk-zuordnung-angelegt" },
+  { typ: "unterkunft_zuordnung_wieder_geoeffnet", familie: "uk-zuordnung-offen" },
+  { typ: "unterkunft_vertrag_wieder_geoeffnet", familie: "uk-vertrag-offen" },
+];
+/** « erledigt » si la cloche sans référence appartient à une famille lue dont AUCUN élément n'est ouvert ; sinon null. */
+export function familieOhneId1061(n, { gelesen = [], offenProFamilie = {} } = {}) {
+  const typ = clean(n && n.typ); const titel = String((n && n.titel) || "");
+  const f = FAMILIE_OHNE_ID_1061.find((x) => x.typ === typ && (!x.titel || x.titel.test(titel)));
+  if (!f || !gelesen.includes(f.familie)) return null;
+  return (offenProFamilie[f.familie] || 0) === 0 ? "erledigt" : null;
+}
+
+/** Les éléments ENCORE OUVERTS des familles n°1061 : `{ fakten, gelesen, offenProFamilie }`. */
+export async function offeneFakten1061() {
+  const fakten = new Set(); const gelesen = []; const offenProFamilie = {};
+  const zaehle = (praefix, ids) => { gelesen.push(praefix); offenProFamilie[praefix] = 0; for (const id of ids) { fakten.add(`${praefix}:${clean(id)}`); offenProFamilie[praefix]++; } };
+  try {
+    const { koordinationRepository } = await import("../koordination/repository.js");
+    const { todos } = await koordinationRepository.uebersicht();
+    zaehle("aufgabe-zugewiesen", (todos || []).filter((t) => t && t.id && !AUFGABE_ZU.includes(clean(t.status))).map((t) => t.id));
+  } catch (e) { console.warn("[aufraeumen] Aufgaben", e); }
+  try {
+    const lt = await kraftstoffRepository.leitstand();
+    const belege = ((lt && lt.anfragen) || []).map((a) => a && a.beleg).filter((b) => b && b.id && clean(b.status) === "eingereicht");
+    zaehle("tankbeleg-eingereicht", belege.map((b) => b.id)); zaehle("tankbeleg-ergaenzt", belege.map((b) => b.id));
+  } catch (e) { console.warn("[aufraeumen] Tankbelege", e); }
+  try {
+    const { klaerungRepository } = await import("../ln/klaerung.js");
+    const l = (await klaerungRepository.liste()) || [];
+    zaehle("ln-klaerung-frage", l.filter((k) => k && k.id && clean(k.status) === "offen").map((k) => k.id));
+    zaehle("ln-klaerung-antwort", l.filter((k) => k && k.id && clean(k.status) === "beantwortet").map((k) => k.id));
+  } catch (e) { console.warn("[aufraeumen] LN-Klärungen", e); }
+  try {   // PAIE : LECTURE seule des cas (statut), pour savoir si leur question attend encore — rien n'est écrit au cas
+    const { lohnKlaerungRepository } = await import("../lohn/klaerung.js");
+    const l = ((await lohnKlaerungRepository.liste()) || []).filter((f) => f && f.id && !f.verworfen && !LOHN_ZU.includes(clean(f.status)));
+    zaehle("lohn-klaerung-frage", l.filter((f) => clean(f.status) === "Frage gesendet").map((f) => f.id));
+    zaehle("lohn-klaerung-antwort", l.filter((f) => clean(f.status) === "Antwort erhalten").map((f) => f.id));
+  } catch (e) { console.warn("[aufraeumen] Lohn-Klärungen", e); }
+  try {
+    const U = await import("../unterkunft/repository.js");
+    const zs = (await U.unterkunftZuordnungRepository.liste()) || [];
+    const offenZ = zs.filter((z) => z && z.id && !z.beendet && clean(z.status) !== "Beendet").map((z) => z.id);
+    zaehle("uk-zuordnung-angelegt", offenZ); zaehle("uk-zuordnung-offen", offenZ);
+    const vs = (await U.unterkunftVertragRepository.liste()) || [];
+    zaehle("uk-vertrag-offen", vs.filter((v) => v && v.id && !["Beendet", "Storniert"].includes(clean(v.status))).map((v) => v.id));
+  } catch (e) { console.warn("[aufraeumen] Unterkunft", e); }
+  try {
+    const { befundRepository } = await import("../statistik/befunde.js");
+    const bs = (await befundRepository.liste()) || [];
+    zaehle("statistik-befund", (Array.isArray(bs) ? bs : (bs.befunde || [])).filter((b) => b && b.id && !["abgeschlossen", "zurueckgenommen"].includes(clean(b.status))).map((b) => b.id));
+  } catch (e) { console.warn("[aufraeumen] Statistik-Befunde", e); }
+  return { fakten, gelesen, offenProFamilie };
 }
