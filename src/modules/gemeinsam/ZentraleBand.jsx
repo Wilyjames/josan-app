@@ -8,7 +8,7 @@
 //  keine Nummer, kein Emoji. Das geöffnete Modul ist die goldene Karte.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteModellAn, ENTETE_MODELL_VIEWS } from "./enteteModell.js"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); }   // n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
+import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteVueAn } from "./enteteModell.js"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); }   // n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
 import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css"; import { ueberlauf } from "./ueberlauf.js";
 
 // REFONTE 11.2026 (canvas v32, Szene.dc.html) : le sigle du Ressort dans la pastille de gauche,
@@ -50,7 +50,7 @@ const zeigeAktiv = (el) => {
 // débordement est posé sur la bande (data-ueberlauf = start | mitte | ende), le fondu se met du côté qui déborde
 // (zentraleBand.css). Rien n'est posé quand tout tient (gemeinsam/ueberlauf.js).
 
-export default function ZentraleBand({ view, nav, go, konto = null, mb = undefined }) { if (mb === undefined && !konto && enteteModellAn() && ENTETE_MODELL_VIEWS.includes(view)) return <ZentraleBandModell view={view} nav={nav} go={go} />;
+export default function ZentraleBand({ view, nav, go, konto = null, mb = undefined }) { if (mb === undefined && !konto && enteteVueAn(view)) return <ZentraleBandModell view={view} nav={nav} go={go} />;
   // 04.11.2026 : « Mein Konto » trägt seine Zentrale — die Karten sind seine Abschnitte.
   const z0 = konto ? kontoBand(konto) : zentraleBand(view, nav); const z = z0 && mb ? { ...z0, glieder: modulBandGlieder(mb) } : z0;   // n°1055 : sous AN, les Bereiche annoncés par l'écran deviennent les pastilles (modèle Personal)
   if (!z) return null;

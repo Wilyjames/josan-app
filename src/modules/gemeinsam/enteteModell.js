@@ -16,6 +16,19 @@ import { bereichZiel } from "./modulBereiche.js";
 export const ENTETE_MODELL_SCHALTER = "ui:entete_modell_1123";
 export const ENTETE_MODELL_VIEWS = Object.freeze(["fuel", "unterkunft", "projekte"]);
 export function enteteModellAn() { try { return schalterAn(ENTETE_MODELL_SCHALTER) === true; } catch { return false; } }
+// n°1058 · ENTÊTES PARTOUT (ordre du propriétaire, 23.11.2026, « Tout ça doit être corrigé ») — le même modèle pour les
+//  écrans qui gardaient leur gros entête (EIGENER_KOPF, MaterialModulKopf, ModulKopf…). Clé NEUVE, STANDARD AUS :
+//  `read_from["ui:entete_alle_1123"] = "an"`. Les 3 vues de n°1055 restent sous leur clé, inchangées.
+//  Un écran demande `enteteVueAn(view)` : sous AUS (les deux clés), `false` — l'écran d'aujourd'hui, octet pour octet.
+//  Fiche : docs/schalter/ui-entete-alle-1123.md
+export const ENTETE_ALLE_SCHALTER = "ui:entete_alle_1123";
+export const ENTETE_ALLE_VIEWS = Object.freeze(["material", "matverfolgung", "fahrgemeinschaft", "msgs", "ln", "projektierung", "lage"]);
+export function enteteAlleAn() { try { return schalterAn(ENTETE_ALLE_SCHALTER) === true; } catch { return false; } }
+/** Le modèle s'applique-t-il à CETTE vue ? n°1055 (3 vues, sa clé) ou n°1058 (les autres, sa clé). */
+export function enteteVueAn(view) {
+  if (ENTETE_MODELL_VIEWS.includes(view)) return enteteModellAn();
+  return ENTETE_ALLE_VIEWS.includes(view) && enteteAlleAn();
+}
 
 let stand = Object.freeze({});
 const hoerer = new Set();
@@ -30,7 +43,7 @@ const lies = () => stand;
 /** Lu par ZentraleBand : les Bereiche annoncés pour CETTE vue, sous AN seulement ; sinon null. */
 export function useModulBand(view) {
   const s = useSyncExternalStore(abo, lies, lies);
-  return enteteModellAn() && ENTETE_MODELL_VIEWS.includes(view) ? (s[view] || null) : null;
+  return enteteVueAn(view) ? (s[view] || null) : null;   // n°1058 : même règle pour les vues de ui:entete_alle_1123
 }
 /** Appelé par l'écran à chaque rendu (`daten` = null sous AUS : rien n'est annoncé). */
 export function useModulBandMelden(view, daten) {
