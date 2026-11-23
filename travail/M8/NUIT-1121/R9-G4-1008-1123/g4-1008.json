@@ -1,0 +1,116 @@
+{
+ "390": {
+  "r": {
+   "AUS": {
+    "normal": "OK",
+    "normal_solde": {
+     "anspruch": 24,
+     "genommen": 2,
+     "uebertrag": 0
+    },
+    "normal_opsNr": null,
+    "rejeu": "OK",
+    "rejeu_genommen": {
+     "avant": 3,
+     "apres": 5
+    },
+    "rejeu_opsNr": null,
+    "ohneNr": "OK",
+    "ohneNr_genommen": {
+     "avant": 3,
+     "apres": 5
+    },
+    "borne20": "OK",
+    "serie33": {
+     "genommen": 2,
+     "ops": 20
+    }
+   },
+   "AN": {
+    "normal": "OK",
+    "normal_solde": {
+     "anspruch": 24,
+     "genommen": 2,
+     "uebertrag": 0
+    },
+    "normal_opsNr": 1,
+    "rejeu": "REFUS: Urlaubskonto veraltet, bitte neu laden",
+    "rejeu_genommen": {
+     "avant": 3,
+     "apres": 3
+    },
+    "rejeu_opsNr": 22,
+    "ohneNr": "REFUS: Urlaubskonto veraltet, bitte neu laden",
+    "ohneNr_genommen": {
+     "avant": 3,
+     "apres": 3
+    },
+    "borne20": "OK",
+    "serie33": {
+     "genommen": 2,
+     "ops": 20
+    }
+   }
+  },
+  "fehler": []
+ },
+ "2560": {
+  "r": {
+   "AUS": {
+    "normal": "OK",
+    "normal_solde": {
+     "anspruch": 24,
+     "genommen": 2,
+     "uebertrag": 0
+    },
+    "normal_opsNr": null,
+    "rejeu": "OK",
+    "rejeu_genommen": {
+     "avant": 3,
+     "apres": 5
+    },
+    "rejeu_opsNr": null,
+    "ohneNr": "OK",
+    "ohneNr_genommen": {
+     "avant": 3,
+     "apres": 5
+    },
+    "borne20": "OK",
+    "serie33": {
+     "genommen": 2,
+     "ops": 20
+    }
+   },
+   "AN": {
+    "normal": "OK",
+    "normal_solde": {
+     "anspruch": 24,
+     "genommen": 2,
+     "uebertrag": 0
+    },
+    "normal_opsNr": 1,
+    "rejeu": "REFUS: Urlaubskonto veraltet, bitte neu laden",
+    "rejeu_genommen": {
+     "avant": 3,
+     "apres": 3
+    },
+    "rejeu_opsNr": 22,
+    "ohneNr": "REFUS: Urlaubskonto veraltet, bitte neu laden",
+    "ohneNr_genommen": {
+     "avant": 3,
+     "apres": 3
+    },
+    "borne20": "OK",
+    "serie33": {
+     "genommen": 2,
+     "ops": 20
+    }
+   }
+  },
+  "fehler": []
+ },
+ "blockiert": 0,
+ "nonGetWrites": 0,
+ "prodHatG": false,
+ "prodOpIdEinmal": "an"
+}
