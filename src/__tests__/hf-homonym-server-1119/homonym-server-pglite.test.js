@@ -165,7 +165,7 @@ async function allesMessen(tag) {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [DATEI] });   // l'ANCIENNE définition de chaque fonction
+  db = await weltAufbauen({ ohne: [DATEI, "20261123110000_homonym_conf2_fusion.sql"] });   // l'ANCIENNE définition de chaque fonction
   const mail = `${ANNA2.maId}@m2droits.test`;
   await db.query("insert into auth.users (id, email) values ($1, $2)", [ANNA2.sub, mail]);
   await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, 'mitarbeiter', null, $3, $4, true)",
