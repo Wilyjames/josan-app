@@ -1,0 +1,5028 @@
+[
+ {
+  "recht": "abschluss.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "abschluss.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (abschluss.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "abschluss.summen_lesen",
+  "art": "lesen",
+  "gruppe": "Lohn",
+  "label": "Monatssummen und Rentabilität lesen",
+  "erklaerung": "Liest die Summen und die Rentabilität im Monatsfoto.",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "abschluss.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "abschluss.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (abschluss.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "anschlaege.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "anschlaege.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (anschlaege.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "anschlaege.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "anschlaege.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (anschlaege.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "ansicht.abweichungen",
+  "art": "ansicht",
+  "gruppe": "Qualität",
+  "label": "Menü: Abweichungen & Maßnahmen",
+  "erklaerung": "Sieht den Menüpunkt „Abweichungen & Maßnahmen“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.abwesenheiten",
+  "art": "ansicht",
+  "gruppe": "Kommunikation",
+  "label": "Menü: Abwesenheiten",
+  "erklaerung": "Sieht den Menüpunkt „Abwesenheiten“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "verwaltung",
+   "lohn",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.antr",
+  "art": "ansicht",
+  "gruppe": "Kommunikation",
+  "label": "Menü: Anträge",
+  "erklaerung": "Sieht den Menüpunkt „Anträge“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "verwaltung",
+   "lohn",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.assistent",
+  "art": "ansicht",
+  "gruppe": "Smart",
+  "label": "Menü: Josan-Assistent",
+  "erklaerung": "Sieht den Menüpunkt „Josan-Assistent“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.auditmappe",
+  "art": "ansicht",
+  "gruppe": "Qualität",
+  "label": "Menü: Audit-Mappe",
+  "erklaerung": "Sieht den Menüpunkt „Audit-Mappe“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.berichte",
+  "art": "ansicht",
+  "gruppe": "Geschäftsführung",
+  "label": "Menü: Berichte",
+  "erklaerung": "Sieht den Menüpunkt „Berichte“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.bestaetigungen",
+  "art": "ansicht",
+  "gruppe": "Personal & Kosten",
+  "label": "Menü: Bestätigungen (Personal)",
+  "erklaerung": "Sieht den Menüpunkt „Bestätigungen (Personal)“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.bilanz",
+  "art": "ansicht",
+  "gruppe": "Planung",
+  "label": "Menü: Wochenbilanz",
+  "erklaerung": "Sieht den Menüpunkt „Wochenbilanz“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.cockpit",
+  "art": "ansicht",
+  "gruppe": "Steuerung",
+  "label": "Menü: Cockpit",
+  "erklaerung": "Sieht den Menüpunkt „Cockpit“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.datencenter",
+  "art": "ansicht",
+  "gruppe": "Planung",
+  "label": "Menü: Datencenter",
+  "erklaerung": "Sieht den Menüpunkt „Datencenter“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.defizit",
+  "art": "ansicht",
+  "gruppe": "Statistik",
+  "label": "Menü: Wirtschaft",
+  "erklaerung": "Sieht den Menüpunkt „Wirtschaft“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "statistiker",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.diagnose",
+  "art": "ansicht",
+  "gruppe": "System",
+  "label": "Menü: System-Health",
+  "erklaerung": "Sieht den Menüpunkt „System-Health“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.dokumentation",
+  "art": "ansicht",
+  "gruppe": "Protokoll",
+  "label": "Menü: Dokumentation",
+  "erklaerung": "Sieht den Menüpunkt „Dokumentation“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.dokumente",
+  "art": "ansicht",
+  "gruppe": "Personal & Kosten",
+  "label": "Menü: Dokumente & Scheine",
+  "erklaerung": "Sieht den Menüpunkt „Dokumente & Scheine“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.durchfuehrung",
+  "art": "ansicht",
+  "gruppe": "Kommunikation",
+  "label": "Menü: Durchführung",
+  "erklaerung": "Sieht den Menüpunkt „Durchführung“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "lohn",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.entscheidungen",
+  "art": "ansicht",
+  "gruppe": "Smart",
+  "label": "Menü: Entscheidungen",
+  "erklaerung": "Sieht den Menüpunkt „Entscheidungen“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fahrgemeinschaft",
+  "art": "ansicht",
+  "gruppe": "Unterkunft & Fahrten",
+  "label": "Menü: Fahrgemeinschaft",
+  "erklaerung": "Sieht den Menüpunkt „Fahrgemeinschaft“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.finanzen",
+  "art": "ansicht",
+  "gruppe": "Steuerung",
+  "label": "Menü: Kosten & Erlöse",
+  "erklaerung": "Sieht den Menüpunkt „Kosten & Erlöse“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "statistiker",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fuel",
+  "art": "ansicht",
+  "gruppe": "Kraftstoff",
+  "label": "Menü: Kraftstoff",
+  "erklaerung": "Sieht den Menüpunkt „Kraftstoff“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "kraftstoff",
+   "lohn",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzadac",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: ADAC",
+  "erklaerung": "Sieht den Menüpunkt „ADAC“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "kraftstoff",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzereignis",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Ereignisse",
+  "erklaerung": "Sieht den Menüpunkt „Ereignisse“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "kraftstoff",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzfahrten",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Fahrten je Fahrzeug",
+  "erklaerung": "Sieht den Menüpunkt „Fahrten je Fahrzeug“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "kraftstoff",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzfuehrerschein",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Führerscheine",
+  "erklaerung": "Sieht den Menüpunkt „Führerscheine“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "kraftstoff",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzkosten",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Kfz-Kosten",
+  "erklaerung": "Sieht den Menüpunkt „Kfz-Kosten“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzliste",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Fahrzeugliste",
+  "erklaerung": "Sieht den Menüpunkt „Fahrzeugliste“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "fahrgemeinschaft",
+   "kraftstoff",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzpostfach",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Fahrzeugpostfach",
+  "erklaerung": "Sieht den Menüpunkt „Fahrzeugpostfach“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "kraftstoff",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzprotokoll",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Übergabe-Protokolle",
+  "erklaerung": "Sieht den Menüpunkt „Übergabe-Protokolle“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "kraftstoff",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzteam",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Fahrzeuge meines Teams",
+  "erklaerung": "Sieht den Menüpunkt „Fahrzeuge meines Teams“ und kann die Seite öffnen.",
+  "standard": [
+   "teamleiter"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzversicherung",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Versicherung",
+  "erklaerung": "Sieht den Menüpunkt „Versicherung“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzwartung",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: TÜV & Wartung",
+  "erklaerung": "Sieht den Menüpunkt „TÜV & Wartung“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "kraftstoff",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.fzzuord",
+  "art": "ansicht",
+  "gruppe": "Fuhrpark",
+  "label": "Menü: Auto ↔ Mitarbeiter",
+  "erklaerung": "Sieht den Menüpunkt „Auto ↔ Mitarbeiter“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "fahrgemeinschaft",
+   "kraftstoff",
+   "fuhrpark",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.gfcockpit",
+  "art": "ansicht",
+  "gruppe": "Geschäftsführung",
+  "label": "Menü: Zahlen-Cockpit",
+  "erklaerung": "Sieht den Menüpunkt „Zahlen-Cockpit“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.konto",
+  "art": "ansicht",
+  "gruppe": "Team",
+  "label": "Menü: Mein Konto",
+  "erklaerung": "Sieht den Menüpunkt „Mein Konto“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.koord",
+  "art": "ansicht",
+  "gruppe": "Koordination",
+  "label": "Menü: Koordination",
+  "erklaerung": "Sieht den Menüpunkt „Koordination“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.kosten",
+  "art": "ansicht",
+  "gruppe": "Personal & Kosten",
+  "label": "Menü: Kosten",
+  "erklaerung": "Sieht den Menüpunkt „Kosten“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.lage",
+  "art": "ansicht",
+  "gruppe": "Smart",
+  "label": "Menü: Lage",
+  "erklaerung": "Sieht den Menüpunkt „Lage“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.ln",
+  "art": "ansicht",
+  "gruppe": "Leistungsnachweise",
+  "label": "Menü: Leistungsnachweise",
+  "erklaerung": "Sieht den Menüpunkt „Leistungsnachweise“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "lnb",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.loehne",
+  "art": "ansicht",
+  "gruppe": "Lohn",
+  "label": "Menü: Stundenlöhne",
+  "erklaerung": "Sieht den Menüpunkt „Stundenlöhne“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.lohn",
+  "art": "ansicht",
+  "gruppe": "Lohn",
+  "label": "Menü: Lohnabrechnungen",
+  "erklaerung": "Sieht den Menüpunkt „Lohnabrechnungen“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.lohnauto",
+  "art": "ansicht",
+  "gruppe": "Lohn",
+  "label": "Menü: Lohn (automatisch)",
+  "erklaerung": "Sieht den Menüpunkt „Lohn (automatisch)“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.lohnmonat",
+  "art": "ansicht",
+  "gruppe": "Lohn",
+  "label": "Menü: Lohn-Monat",
+  "erklaerung": "Sieht den Menüpunkt „Lohn-Monat“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.material",
+  "art": "ansicht",
+  "gruppe": "Material",
+  "label": "Menü: Material",
+  "erklaerung": "Sieht den Menüpunkt „Material“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "material",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.matverfolgung",
+  "art": "ansicht",
+  "gruppe": "Material",
+  "label": "Menü: Material-QR",
+  "erklaerung": "Sieht den Menüpunkt „Material-QR“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "material",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.medizinisch",
+  "art": "ansicht",
+  "gruppe": "Personal & Kosten",
+  "label": "Menü: Medizin. Unterlagen",
+  "erklaerung": "Sieht den Menüpunkt „Medizin. Unterlagen“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.monat",
+  "art": "ansicht",
+  "gruppe": "Steuerung",
+  "label": "Menü: Monat & Statistik",
+  "erklaerung": "Sieht den Menüpunkt „Monat & Statistik“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.msgs",
+  "art": "ansicht",
+  "gruppe": "Kommunikation",
+  "label": "Menü: Mitteilungen",
+  "erklaerung": "Sieht den Menüpunkt „Mitteilungen“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.notation",
+  "art": "ansicht",
+  "gruppe": "Planung",
+  "label": "Menü: Notation & Stellungnahme",
+  "erklaerung": "Sieht den Menüpunkt „Notation & Stellungnahme“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.plan",
+  "art": "ansicht",
+  "gruppe": "Planung",
+  "label": "Menü: Wochenplan",
+  "erklaerung": "Sieht den Menüpunkt „Wochenplan“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.postfach",
+  "art": "ansicht",
+  "gruppe": "Planung",
+  "label": "Menü: Baustellen-Postfach",
+  "erklaerung": "Sieht den Menüpunkt „Baustellen-Postfach“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.projekte",
+  "art": "ansicht",
+  "gruppe": "Projekte",
+  "label": "Menü: Projekte & Nachträge",
+  "erklaerung": "Sieht den Menüpunkt „Projekte & Nachträge“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "statistiker",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.psakleidung",
+  "art": "ansicht",
+  "gruppe": "Personal & Kosten",
+  "label": "Menü: PSA & Kleidung",
+  "erklaerung": "Sieht den Menüpunkt „PSA & Kleidung“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.qmcockpit",
+  "art": "ansicht",
+  "gruppe": "Qualität",
+  "label": "Menü: QM-Übersicht",
+  "erklaerung": "Sieht den Menüpunkt „QM-Übersicht“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.quartal",
+  "art": "ansicht",
+  "gruppe": "Planung",
+  "label": "Menü: Wochen-Übersicht",
+  "erklaerung": "Sieht den Menüpunkt „Wochen-Übersicht“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.rentab",
+  "art": "ansicht",
+  "gruppe": "Statistik",
+  "label": "Menü: Rentabilität je Baustelle",
+  "erklaerung": "Sieht den Menüpunkt „Rentabilität je Baustelle“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "statistiker",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.schulungen",
+  "art": "ansicht",
+  "gruppe": "Personal & Kosten",
+  "label": "Menü: Schulungen",
+  "erklaerung": "Sieht den Menüpunkt „Schulungen“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.showroom",
+  "art": "ansicht",
+  "gruppe": "Team",
+  "label": "Menü: Showroom",
+  "erklaerung": "Sieht den Menüpunkt „Showroom“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.speicher",
+  "art": "ansicht",
+  "gruppe": "System",
+  "label": "Menü: Speicher",
+  "erklaerung": "Sieht den Menüpunkt „Speicher“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lnb",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.stamm",
+  "art": "ansicht",
+  "gruppe": "Verwaltung",
+  "label": "Menü: Stammdaten",
+  "erklaerung": "Sieht den Menüpunkt „Stammdaten“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "ansicht.statkosten",
+  "art": "ansicht",
+  "gruppe": "Statistik",
+  "label": "Menü: Kostenmodell",
+  "erklaerung": "Sieht den Menüpunkt „Kostenmodell“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "statistiker",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.statzuord",
+  "art": "ansicht",
+  "gruppe": "Statistik",
+  "label": "Menü: Kosten-Zuordnung",
+  "erklaerung": "Sieht den Menüpunkt „Kosten-Zuordnung“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "statistiker",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.todos",
+  "art": "ansicht",
+  "gruppe": "Koordination",
+  "label": "Menü: Meine Aufgaben",
+  "erklaerung": "Sieht den Menüpunkt „Meine Aufgaben“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.todosall",
+  "art": "ansicht",
+  "gruppe": "Koordination",
+  "label": "Menü: Alle Aufgaben",
+  "erklaerung": "Sieht den Menüpunkt „Alle Aufgaben“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm",
+   "einsatzleiter"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.ueberwachung",
+  "art": "ansicht",
+  "gruppe": "Koordination",
+  "label": "Menü: Überwachung",
+  "erklaerung": "Sieht den Menüpunkt „Überwachung“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.unbest",
+  "art": "ansicht",
+  "gruppe": "Kommunikation",
+  "label": "Menü: Bestätigungen",
+  "erklaerung": "Sieht den Menüpunkt „Bestätigungen“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "lohn",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.unterkunft",
+  "art": "ansicht",
+  "gruppe": "Unterkunft & Fahrten",
+  "label": "Menü: Unterkunft",
+  "erklaerung": "Sieht den Menüpunkt „Unterkunft“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "verwaltung",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.urlaubverw",
+  "art": "ansicht",
+  "gruppe": "Personal & Kosten",
+  "label": "Menü: Urlaub",
+  "erklaerung": "Sieht den Menüpunkt „Urlaub“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "qm",
+   "lohn"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.verlauf",
+  "art": "ansicht",
+  "gruppe": "Protokoll",
+  "label": "Menü: Verlauf (wer hat was getan)",
+  "erklaerung": "Sieht den Menüpunkt „Verlauf (wer hat was getan)“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.wa",
+  "art": "ansicht",
+  "gruppe": "Kommunikation",
+  "label": "Menü: WhatsApp",
+  "erklaerung": "Sieht den Menüpunkt „WhatsApp“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "ansicht.ziele",
+  "art": "ansicht",
+  "gruppe": "Koordination",
+  "label": "Menü: Ziele",
+  "erklaerung": "Sieht den Menüpunkt „Ziele“ und kann die Seite öffnen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ],
+  "unentziehbar": []
+ },
+ {
+  "recht": "antraege.daten_lesen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "antraege.daten_lesen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (antraege.daten_lesen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "antraege.sonstige.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "antraege.sonstige.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (antraege.sonstige.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "antraege.sonstige.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "antraege.sonstige.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (antraege.sonstige.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "antraege.vorschuss_betrag_sehen",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Vorschuss: Betrag fremder Anträge sehen",
+  "erklaerung": "Sieht den Betrag eines Vorschusses, den ein anderer Mitarbeiter beantragt hat. Den eigenen Betrag sieht jeder immer; die Einsatzleitung sieht fremde Beträge nie. Wirkt erst, wenn der Schalter geld_sicht.vorschuss eingeschaltet ist.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "antraege.vorschuss_entscheiden",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "antraege.vorschuss_entscheiden",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (antraege.vorschuss_entscheiden).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "anzeige.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "anzeige.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (anzeige.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "barem.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "barem.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (barem.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "baustellen.adresse_bearbeiten",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Baustellen-Adressen bearbeiten",
+  "erklaerung": "Trägt die Adresse jeder Baustelle ein (Straße, PLZ, Ort, Land) — im zentralen Panel, aus den Stammdaten, der Unterkunft und Kraftstoff. Prüft der Server.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "teamleiter",
+   "verwaltung",
+   "unterkunft"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "baustellen.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "baustellen.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (baustellen.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "berichte.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "berichte.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (berichte.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "bewertung.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "bewertung.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (bewertung.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "bewertung.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "bewertung.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (bewertung.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "chat.archiv.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "chat.archiv.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (chat.archiv.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "config.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "config.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (config.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dateien.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "dateien.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (dateien.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dateien.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "dateien.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (dateien.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dispo.kollegen_lesen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "dispo.kollegen_lesen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (dispo.kollegen_lesen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "distanz.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "distanz.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (distanz.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dokumentation.regeln.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "dokumentation.regeln.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (dokumentation.regeln.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dokumentation.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "dokumentation.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (dokumentation.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dokumentation.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "dokumentation.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (dokumentation.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dokumente.medizinisch.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "dokumente.medizinisch.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (dokumente.medizinisch.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dokumente.meta.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "dokumente.meta.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (dokumente.meta.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dokumente.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "dokumente.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (dokumente.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dokumente.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "dokumente.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (dokumente.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dokumentregel.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "dokumentregel.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (dokumentregel.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "dsgvo.export",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "dsgvo.export",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (dsgvo.export).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "durchfuehrung.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "durchfuehrung.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (durchfuehrung.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "durchfuehrung.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "durchfuehrung.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (durchfuehrung.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "einsatzsteuerung.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "einsatzsteuerung.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (einsatzsteuerung.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "erinnerungen.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "erinnerungen.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (erinnerungen.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "fahrgemeinschaft.regeln.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "fahrgemeinschaft.regeln.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (fahrgemeinschaft.regeln.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "fahrgemeinschaft.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "fahrgemeinschaft.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (fahrgemeinschaft.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "fahrgemeinschaft.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "fahrgemeinschaft.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (fahrgemeinschaft.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "finanzen.daten_lesen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "finanzen.daten_lesen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (finanzen.daten_lesen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "fuhrpark.daten_lesen",
+  "art": "lesen",
+  "gruppe": "Fuhrpark",
+  "label": "Fuhrpark-Daten vollständig lesen",
+  "erklaerung": "Liest alle Fuhrpark-Daten. Geht mit den Fuhrpark-Menüs; ohne sie die Dispo-Sicht (Fahrzeuge, Zuordnungen, Führerschein-Ablauf, TÜV). Ganz liest auch, wer den Monat abschließt (archiviert alle Bücher).",
+  "standard": [
+   "chefin",
+   "einsatzleiter",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "kraftstoff",
+   "master",
+   "qm",
+   "verwaltung"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "fuhrpark.kosten_lesen",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "fuhrpark.kosten_lesen",
+  "erklaerung": "Datenbank-Recht (fuhrpark.kosten_lesen).",
+  "standard": [],
+  "unentziehbar": []
+ },
+ {
+  "recht": "fuhrpark.kosten.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "fuhrpark.kosten.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (fuhrpark.kosten.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "fuhrpark.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "fuhrpark.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (fuhrpark.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "fuhrpark.voll_lesen",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "fuhrpark.voll_lesen",
+  "erklaerung": "Datenbank-Recht (fuhrpark.voll_lesen).",
+  "standard": [],
+  "unentziehbar": []
+ },
+ {
+  "recht": "fuhrpark.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "fuhrpark.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (fuhrpark.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "funktionen.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "funktionen.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (funktionen.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "interne_post.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "interne_post.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (interne_post.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "katalog.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "katalog.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (katalog.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "kosten.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "kosten.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (kosten.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "kosten.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "kosten.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (kosten.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "kosten.zuordnen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "kosten.zuordnen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (kosten.zuordnen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "kraftstoff.bearbeiten",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "kraftstoff.bearbeiten",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (kraftstoff.bearbeiten).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "kraftstoff.daten_lesen",
+  "art": "lesen",
+  "gruppe": "Kraftstoff",
+  "label": "Kraftstoff-Anfragen aller lesen",
+  "erklaerung": "Liest alle Kraftstoff-Anfragen; ohne dieses Recht nur die eigenen.",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "kraftstoff.doppelbeleg_freigeben",
+  "art": "sonder",
+  "gruppe": "Kraftstoff",
+  "label": "Doppelten Tankbeleg freigeben",
+  "erklaerung": "Gibt einen echten Zweit-Tankbeleg frei, der sonst als Doppel abgewiesen würde; Grund ist Pflicht.",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "kraftstoff.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "kraftstoff.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (kraftstoff.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.bilanz.01",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Wochenbilanz 01: Wochenübersicht",
+  "erklaerung": "Sieht in der Wochenbilanz den Block 01 („Wochenübersicht“).",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.bilanz.02",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Wochenbilanz 02: Stunden pro Funktion",
+  "erklaerung": "Sieht in der Wochenbilanz den Block 02 („Stunden pro Funktion“).",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.bilanz.03",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Wochenbilanz 03: Mitarbeiter der Woche",
+  "erklaerung": "Sieht in der Wochenbilanz den Block 03 („Mitarbeiter der Woche“).",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.bilanz.04",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Wochenbilanz 04: Kraftstoff (Euro-Beträge)",
+  "erklaerung": "Sieht in der Wochenbilanz den Block 04 („Kraftstoff (Euro-Beträge)“).",
+  "standard": [
+   "master",
+   "chefin",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.bilanz.05",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Wochenbilanz 05: Alle Einsätze pro Tag",
+  "erklaerung": "Sieht in der Wochenbilanz den Block 05 („Alle Einsätze pro Tag“).",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.bilanz.06",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Wochenbilanz 06: Material im Einsatz",
+  "erklaerung": "Sieht in der Wochenbilanz den Block 06 („Material im Einsatz“).",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "statistiker",
+   "material",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.bilanz.07",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Wochenbilanz 07: Ohne Leistungsnachweis",
+  "erklaerung": "Sieht in der Wochenbilanz den Block 07 („Ohne Leistungsnachweis“).",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "statistiker",
+   "lnb",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.bilanz.08",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Wochenbilanz 08: Ohne Rechnungsfreigabe",
+  "erklaerung": "Sieht in der Wochenbilanz den Block 08 („Ohne Rechnungsfreigabe“).",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "statistiker",
+   "lnb",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.bilanz.09",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Wochenbilanz 09: Doppelschichten",
+  "erklaerung": "Sieht in der Wochenbilanz den Block 09 („Doppelschichten“).",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.thema.allgemein",
+  "art": "lesen",
+  "gruppe": "Kommunikation",
+  "label": "Mitteilungen: Thema „Allgemein“",
+  "erklaerung": "Liest und schreibt Mitteilungen zum Thema „Allgemein“.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "verwaltung",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.thema.kraftstoff",
+  "art": "lesen",
+  "gruppe": "Kommunikation",
+  "label": "Mitteilungen: Thema „Kraftstoff“",
+  "erklaerung": "Liest und schreibt Mitteilungen zum Thema „Kraftstoff“.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "kraftstoff"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.thema.ln",
+  "art": "lesen",
+  "gruppe": "Kommunikation",
+  "label": "Mitteilungen: Thema „LN“",
+  "erklaerung": "Liest und schreibt Mitteilungen zum Thema „LN“.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "lnb"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.thema.lohn",
+  "art": "lesen",
+  "gruppe": "Kommunikation",
+  "label": "Mitteilungen: Thema „Lohn“",
+  "erklaerung": "Liest und schreibt Mitteilungen zum Thema „Lohn“.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.thema.material",
+  "art": "lesen",
+  "gruppe": "Kommunikation",
+  "label": "Mitteilungen: Thema „Material“",
+  "erklaerung": "Liest und schreibt Mitteilungen zum Thema „Material“.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "material"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.thema.problem",
+  "art": "lesen",
+  "gruppe": "Kommunikation",
+  "label": "Mitteilungen: Thema „Problem“",
+  "erklaerung": "Liest und schreibt Mitteilungen zum Thema „Problem“.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "verwaltung",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lesen.verbandbuch",
+  "art": "lesen",
+  "gruppe": "Verwaltung",
+  "label": "Verbandbuch (Arbeitsunfälle) lesen und exportieren",
+  "erklaerung": "Darf das Verbandbuch lesen : alle gemeldeten Arbeitsunfälle mit Hergang, verletztem Körperteil, Erster Hilfe und Arbeitsunfähigkeit, und es als PDF exportieren. Gesundheitsdaten : nur für Verwaltung und Lohn.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "ln.bearbeiten",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "ln.bearbeiten",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (ln.bearbeiten).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "ln.kanal.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "ln.kanal.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (ln.kanal.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "ln.klaerung.antworten",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "ln.klaerung.antworten",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (ln.klaerung.antworten).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "ln.sakra_aendern",
+  "art": "sonder",
+  "gruppe": "Leistungsnachweise",
+  "label": "Sakra: Leistungsnachweis der eigenen Baustelle ändern",
+  "erklaerung": "Der Sakra ändert den digitalen Leistungsnachweis seiner Baustelle (Zeiten, Personen, Material, Bemerkungen), solange der Kunde nicht unterschrieben und der LN-Manager ihn nicht angenommen hat. Jede Änderung wird eine neue Fassung; die alte bleibt erhalten.",
+  "standard": [
+   "mitarbeiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "ln.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "ln.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (ln.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.betraege_lesen",
+  "art": "lesen",
+  "gruppe": "Lohn",
+  "label": "Lohnbeträge je Person (Server)",
+  "erklaerung": "Der Server liefert Euro-Beträge je Person (Monatsabschluss, Zeitbefunde, Lohnabrechnungen, Lohnbuch). Gehört zu „Verdienst € je Person sehen“.",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.einstellungen_pflegen",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Lohn-Einstellungen pflegen",
+  "erklaerung": "Darf unter Lohn › Einstellungen eine neue Version einer Lohn-Einstellung anlegen (gültig ab einem Monat, mit Grund und Bestätigung). Alte Versionen bleiben, ein geschlossener Monat wird nie geändert. Ohne dieses Recht: nur lesen.",
+  "standard": [
+   "master",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.freigabe_brutto_lesen",
+  "art": "lesen",
+  "gruppe": "Lohn",
+  "label": "Lohn-Freigabe : freigegebenes Brutto je Person lesen",
+  "erklaerung": "Darf in der Lohn-Freigabe das freigegebene Brutto je Person sehen. Ohne dieses Recht bleibt die Freigabe lesbar (Status, Monat, Name, wer und wann), nur ohne Betrag.",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.saetze_lesen",
+  "art": "lesen",
+  "gruppe": "Lohn",
+  "label": "Stundensätze und Lohnkonditionen lesen",
+  "erklaerung": "Liest Stundensätze und Lohnkonditionen.",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.saetze_pflegen",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Stundensätze pflegen",
+  "erklaerung": "Ändert Stundenlöhne, Zuschläge, Funktionszuschläge, VMA und Konditionen mit „gültig ab“. Braucht zusätzlich das Leserecht der Stundensätze (lohn.saetze_lesen).",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "lohn.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (lohn.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.urlaubkuerzung_entscheiden",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Kürzung des Urlaubsanspruchs entscheiden",
+  "erklaerung": "Sieht im Lohn-Monat den Vorschlag „Urlaubsanspruch kürzen wegen unbezahlter Abwesenheit“ und entscheidet: Kürzung anwenden (Tage änderbar, Grund) oder nicht kürzen. Ohne dieses Recht: kein Vorschlag, keine Kürzung.",
+  "standard": [
+   "master",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.vertragsstunden_pflegen",
+  "art": "schreiben",
+  "gruppe": "Lohn",
+  "label": "Vertragsstunden pflegen",
+  "erklaerung": "Pflegt die vertraglichen Wochenstunden (Stundenkonto nach Vertrag).",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "lohn.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (lohn.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohn.zuschlaege_bearbeiten",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Zuschlagssätze bearbeiten",
+  "erklaerung": "Trägt die Zuschlagssätze (Nacht, Sonntag, Feiertag, ÜZ mit Tagesreferenz, Verpflegung) mit „gültig ab“ ein. Abrechnungen vor dem Datum bleiben unverändert.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "lohnklaerung.antworten",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "lohnklaerung.antworten",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (lohnklaerung.antworten).",
+  "standard": [],
+  "unentziehbar": []
+ },
+ {
+  "recht": "lohnsatz.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "lohnsatz.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (lohnsatz.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "material.katalog.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "material.katalog.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (material.katalog.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "material.miete_geld",
+  "art": "sonder",
+  "gruppe": "Material",
+  "label": "Mietmaterial: Beträge sehen",
+  "erklaerung": "Sieht beim Mietmaterial die Beträge: Mietpreis, Nebenkosten, Kaution, Endkosten und den Mietschein. Ohne dieses Recht stehen die Mietvorgänge da, die Beträge zeigen „—“.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn",
+   "material",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "material.planen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "material.planen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (material.planen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "material.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "material.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (material.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "material.status",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "material.status",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (material.status).",
+  "standard": [],
+  "unentziehbar": []
+ },
+ {
+  "recht": "mitarbeiter.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "mitarbeiter.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (mitarbeiter.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "mitarbeiter.write",
+  "art": "sonder",
+  "gruppe": "Personal & Kosten",
+  "label": "Mitarbeiter-Stammdaten pflegen",
+  "erklaerung": "Legt Mitarbeiter-Fichen an und ändert sie (Name, Telefon, Adresse, Funktionen). Prüft der Server.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "mitteilungen.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "mitteilungen.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (mitteilungen.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "mitteilungen.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "mitteilungen.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (mitteilungen.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "nachtrag.entscheiden",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "nachtrag.entscheiden",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (nachtrag.entscheiden).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "nachtrag.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "nachtrag.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (nachtrag.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "nachweise.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "nachweise.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (nachweise.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "nachweise.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "nachweise.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (nachweise.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "notation.daten_lesen",
+  "art": "lesen",
+  "gruppe": "Planung",
+  "label": "Notation vollständig lesen",
+  "erklaerung": "Liest die gesamte Notation (Bewertungen und Stellungnahmen). Geht mit dem Menü „Notation“; ohne es zeigt der Wochenplan die Dispo-Sicht (Zuverlässigkeit, offene Stellungnahmen). Ganz liest auch, wer Durchführung schreibt (bucht Bewertungen) oder den Monat abschließt (archiviert alle Bücher).",
+  "standard": [
+   "chefin",
+   "einsatzleiter",
+   "master",
+   "qm",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "notation.regeln.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "notation.regeln.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (notation.regeln.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "personal.akte_lesen",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "personal.akte_lesen",
+  "erklaerung": "Datenbank-Recht (personal.akte_lesen).",
+  "standard": [],
+  "unentziehbar": []
+ },
+ {
+  "recht": "personal.gesundheit_lesen",
+  "art": "lesen",
+  "gruppe": "Personal & Kosten",
+  "label": "Gesundheitsunterlagen lesen",
+  "erklaerung": "Liest die AU-Dateien der Krankmeldungen; medizinische Dokumente der Personalakte brauchen zusätzlich „Personal lesen“ (personal.select). Der Mitarbeiter liest seine eigene Datei immer.",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "personal.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "personal.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (personal.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "personal.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "personal.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (personal.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "personalkosten.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "personalkosten.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (personalkosten.select).",
+  "standard": [],
+  "unentziehbar": []
+ },
+ {
+  "recht": "plan.anlegen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "plan.anlegen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (plan.anlegen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "plan.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "plan.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (plan.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "plan.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "plan.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (plan.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "planungsfaelle.schreiben",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "planungsfaelle.schreiben",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (planungsfaelle.schreiben).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "planungsfaelle.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "planungsfaelle.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (planungsfaelle.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "presence.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "presence.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (presence.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "presence.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "presence.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (presence.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "projekte.daten_lesen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "projekte.daten_lesen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (projekte.daten_lesen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "projekte.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "projekte.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (projekte.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "projekte.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "projekte.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (projekte.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "psa.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "psa.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (psa.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "psa.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "psa.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (psa.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "rechnung.register.import",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "rechnung.register.import",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (rechnung.register.import).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "rechte.write",
+  "art": "sonder",
+  "gruppe": "Rechte",
+  "label": "Rechte ändern",
+  "erklaerung": "Darf diese Rechte-Tabelle ändern. Nur der Administrator — fest, in der Tabelle nicht einstellbar (Inhaber-Entscheid 27.10.2026).",
+  "standard": [
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "rentabilitaet.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "rentabilitaet.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (rentabilitaet.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "rueckmeldung.entscheiden",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "rueckmeldung.entscheiden",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (rueckmeldung.entscheiden).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "schreiben.abschluss",
+  "art": "schreiben",
+  "gruppe": "Lohn",
+  "label": "Monatsabschluss",
+  "erklaerung": "Darf im Bereich „Monatsabschluss“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.abwesenheit",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Abwesenheiten",
+  "erklaerung": "Darf im Bereich „Abwesenheiten“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "verwaltung",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.akte",
+  "art": "schreiben",
+  "gruppe": "Personal & Kosten",
+  "label": "Akte anlegen",
+  "erklaerung": "Darf im Bereich „Akte anlegen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.anschlaege",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Schwarzes Brett (Aushänge)",
+  "erklaerung": "Darf im Bereich „Schwarzes Brett (Aushänge)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "material",
+   "unterkunft",
+   "verwaltung",
+   "projektmanager"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.antraege",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Anträge (Urlaub, Tausch, Vorschuss)",
+  "erklaerung": "Darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "verwaltung",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.audit_mappe",
+  "art": "schreiben",
+  "gruppe": "Qualität",
+  "label": "Audit-Mappe vorbereiten",
+  "erklaerung": "Darf im Bereich „Audit-Mappe vorbereiten“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.berichte_lesen",
+  "art": "schreiben",
+  "gruppe": "Geschäftsführung",
+  "label": "Berichte lesen",
+  "erklaerung": "Darf im Bereich „Berichte lesen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.bestaetigung",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Bestätigungen (stellvertretend)",
+  "erklaerung": "Darf im Bereich „Bestätigungen (stellvertretend)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.buero",
+  "art": "schreiben",
+  "gruppe": "Lohn",
+  "label": "Büro-Stunden",
+  "erklaerung": "Darf im Bereich „Büro-Stunden“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.chat_anheften",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Nachrichten anheften (Team-Chat der Disposition)",
+  "erklaerung": "Darf im Team-Chat der Disposition eine Nachricht oben anheften und wieder loslösen — in den Unterhaltungen, an denen er beteiligt ist. Ohne dieses Recht sieht er angeheftete Nachrichten nur.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "schreiben.chat_gruppen",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Chat-Gruppen (anlegen, umbenennen, Mitglieder)",
+  "erklaerung": "Darf im Team-Chat Gruppen anlegen und die Gruppen, die er verwaltet, umbenennen, ihr Bild setzen, Mitglieder hinzufügen oder entfernen und Unterweisungen mit Lesebestätigung senden. Ohne dieses Recht nur in seinen Gruppen lesen und schreiben.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "schreiben.checkliste_abzeichnen",
+  "art": "schreiben",
+  "gruppe": "Allgemein",
+  "label": "Checkliste abzeichnen",
+  "erklaerung": "Darf im Bereich „Checkliste abzeichnen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "statistiker",
+   "projektmanager",
+   "qm",
+   "einsatzleiter",
+   "material"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.dateien",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Dateien & Postfach",
+  "erklaerung": "Darf im Bereich „Dateien & Postfach“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "lnb",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.dokument_archivieren",
+  "art": "schreiben",
+  "gruppe": "Leistungsnachweise",
+  "label": "Leistungsnachweis archivieren",
+  "erklaerung": "Darf im Bereich „Leistungsnachweis archivieren“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.dokument-senden",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Dokumente in der App senden",
+  "erklaerung": "Darf im Bereich „Dokumente in der App senden“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.dokumentation",
+  "art": "schreiben",
+  "gruppe": "Protokoll",
+  "label": "Dokumentation (erstellen & senden)",
+  "erklaerung": "Darf im Bereich „Dokumentation (erstellen & senden)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "projektmanager",
+   "lohn",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "material",
+   "lnb",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.dossier",
+  "art": "schreiben",
+  "gruppe": "Allgemein",
+  "label": "Entscheidungs-Dossiers",
+  "erklaerung": "Darf im Bereich „Entscheidungs-Dossiers“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "teamleiter",
+   "verwaltung",
+   "lohn",
+   "lnb",
+   "kraftstoff",
+   "fuhrpark",
+   "statistiker",
+   "projektmanager",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "material"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.durchfuehrung",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Durchführung",
+  "erklaerung": "Darf im Bereich „Durchführung“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "teamleiter",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.einsatz_freigabe",
+  "art": "schreiben",
+  "gruppe": "Planung",
+  "label": "Einsatz-Freigabe zurücknehmen",
+  "erklaerung": "Darf im Bereich „Einsatz-Freigabe zurücknehmen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.entscheidung",
+  "art": "schreiben",
+  "gruppe": "Smart",
+  "label": "Entscheidungen umsetzen",
+  "erklaerung": "Darf im Bereich „Entscheidungen umsetzen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.entscheidung_vorschlag",
+  "art": "schreiben",
+  "gruppe": "Smart",
+  "label": "Entscheidungen vorschlagen & berichtigen",
+  "erklaerung": "Darf im Bereich „Entscheidungen vorschlagen & berichtigen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "statistiker"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.erfahrung",
+  "art": "schreiben",
+  "gruppe": "Koordination",
+  "label": "Erfahrungsgedächtnis (Lehren)",
+  "erklaerung": "Darf im Bereich „Erfahrungsgedächtnis (Lehren)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.erloes_zuordnung",
+  "art": "schreiben",
+  "gruppe": "Statistik",
+  "label": "Erlös-Zuordnung (Rechnung → Schicht)",
+  "erklaerung": "Darf im Bereich „Erlös-Zuordnung (Rechnung → Schicht)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "statistiker",
+   "lnb"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.fahrgemeinschaft",
+  "art": "schreiben",
+  "gruppe": "Unterkunft & Fahrten",
+  "label": "Fahrgemeinschaften",
+  "erklaerung": "Darf im Bereich „Fahrgemeinschaften“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "fuhrpark",
+   "fahrgemeinschaft"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.fuhrpark",
+  "art": "schreiben",
+  "gruppe": "Fuhrpark",
+  "label": "Fuhrpark",
+  "erklaerung": "Darf im Bereich „Fuhrpark“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "fuhrpark"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.kette",
+  "art": "schreiben",
+  "gruppe": "Koordination",
+  "label": "Handlungsketten",
+  "erklaerung": "Darf im Bereich „Handlungsketten“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.koordination",
+  "art": "schreiben",
+  "gruppe": "Koordination",
+  "label": "Aufgaben & Berichte",
+  "erklaerung": "Darf im Bereich „Aufgaben & Berichte“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.kosten",
+  "art": "schreiben",
+  "gruppe": "Statistik",
+  "label": "Kosten-Zuordnung",
+  "erklaerung": "Darf im Bereich „Kosten-Zuordnung“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "statistiker"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.kraftstoff",
+  "art": "schreiben",
+  "gruppe": "Kraftstoff",
+  "label": "Kraftstoff",
+  "erklaerung": "Darf im Bereich „Kraftstoff“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "kraftstoff"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.leitlinien",
+  "art": "schreiben",
+  "gruppe": "Allgemein",
+  "label": "Unternehmensleitlinien (Geschäftsführung)",
+  "erklaerung": "Darf im Bereich „Unternehmensleitlinien (Geschäftsführung)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.lesequittung",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Lesebestätigungen",
+  "erklaerung": "Darf im Bereich „Lesebestätigungen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.ln",
+  "art": "schreiben",
+  "gruppe": "Leistungsnachweise",
+  "label": "Leistungsnachweise",
+  "erklaerung": "Darf im Bereich „Leistungsnachweise“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lnb"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.ln_anforderung",
+  "art": "schreiben",
+  "gruppe": "Leistungsnachweise",
+  "label": "LN anfordern",
+  "erklaerung": "Darf im Bereich „LN anfordern“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lnb",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.lohn",
+  "art": "schreiben",
+  "gruppe": "Lohn",
+  "label": "Lohn-Freigabe",
+  "erklaerung": "Darf im Bereich „Lohn-Freigabe“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.lohn_abzuege",
+  "art": "schreiben",
+  "gruppe": "Lohn",
+  "label": "Lohnabzüge",
+  "erklaerung": "Darf im Bereich „Lohnabzüge“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.lohn_export",
+  "art": "schreiben",
+  "gruppe": "Lohn",
+  "label": "Lohn-Export",
+  "erklaerung": "Darf im Bereich „Lohn-Export“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.lohnkosten_ablage",
+  "art": "schreiben",
+  "gruppe": "Statistik",
+  "label": "Lohnkosten-Ablage (Statistik)",
+  "erklaerung": "Darf im Bereich „Lohnkosten-Ablage (Statistik)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.material",
+  "art": "schreiben",
+  "gruppe": "Material",
+  "label": "Material",
+  "erklaerung": "Darf im Bereich „Material“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "material"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.meldungen",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Benachrichtigungen",
+  "erklaerung": "Darf im Bereich „Benachrichtigungen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.nachfassen",
+  "art": "schreiben",
+  "gruppe": "Qualität",
+  "label": "Nachfassen (Erinnerung ohne Entscheidung)",
+  "erklaerung": "Darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.nachrichten",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Nachrichten & Abteilungs-Postfach",
+  "erklaerung": "Darf im Bereich „Nachrichten & Abteilungs-Postfach“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.nachtrag",
+  "art": "schreiben",
+  "gruppe": "Projekte",
+  "label": "Nachträge einreichen",
+  "erklaerung": "Darf im Bereich „Nachträge einreichen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "projektmanager"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.nachtrag_entscheiden",
+  "art": "schreiben",
+  "gruppe": "Projekte",
+  "label": "Nachträge entscheiden",
+  "erklaerung": "Darf im Bereich „Nachträge entscheiden“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.nichtkonformitaet",
+  "art": "schreiben",
+  "gruppe": "Qualität",
+  "label": "Nichtkonformitäten bewerten & Maßnahmen (QM-Register)",
+  "erklaerung": "Darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.nichtkonformitaet_abschluss",
+  "art": "schreiben",
+  "gruppe": "Qualität",
+  "label": "Nichtkonformität abschließen",
+  "erklaerung": "Darf im Bereich „Nichtkonformität abschließen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.nichtkonformitaet_massnahme",
+  "art": "schreiben",
+  "gruppe": "Qualität",
+  "label": "Maßnahmen zu Nichtkonformitäten erfassen & melden",
+  "erklaerung": "Darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.nichtkonformitaet_melden",
+  "art": "schreiben",
+  "gruppe": "Qualität",
+  "label": "Nichtkonformität melden",
+  "erklaerung": "Darf im Bereich „Nichtkonformität melden“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "statistiker",
+   "kraftstoff",
+   "fuhrpark",
+   "verwaltung",
+   "lohn",
+   "material",
+   "lnb",
+   "projektmanager",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.notation",
+  "art": "schreiben",
+  "gruppe": "Planung",
+  "label": "Bewertungen & Schuldfrage",
+  "erklaerung": "Darf im Bereich „Bewertungen & Schuldfrage“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.plan",
+  "art": "schreiben",
+  "gruppe": "Planung",
+  "label": "Einsatztabelle",
+  "erklaerung": "Darf im Bereich „Einsatztabelle“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.projekte",
+  "art": "schreiben",
+  "gruppe": "Projekte",
+  "label": "Projekte & Kataloge",
+  "erklaerung": "Darf im Bereich „Projekte & Kataloge“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "statistiker",
+   "projektmanager"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.qm_freigabe",
+  "art": "schreiben",
+  "gruppe": "Qualität",
+  "label": "QM-Freigabe der Vorlagen",
+  "erklaerung": "Darf im Bereich „QM-Freigabe der Vorlagen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.sakra",
+  "art": "schreiben",
+  "gruppe": "Kommunikation",
+  "label": "Sakra-Kanal",
+  "erklaerung": "Darf im Bereich „Sakra-Kanal“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter",
+   "lnb"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.stammdaten_import",
+  "art": "schreiben",
+  "gruppe": "Personal & Kosten",
+  "label": "Stammdaten-Import (Excel, SharePoint)",
+  "erklaerung": "Darf im Bereich „Stammdaten-Import (Excel, SharePoint)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.tankbeleg_zuordnung",
+  "art": "schreiben",
+  "gruppe": "Kraftstoff",
+  "label": "Tankbeleg zuordnen",
+  "erklaerung": "Darf im Bereich „Tankbeleg zuordnen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "lnb",
+   "kraftstoff"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.unterkunft",
+  "art": "schreiben",
+  "gruppe": "Unterkunft & Fahrten",
+  "label": "Unterkunft",
+  "erklaerung": "Darf im Bereich „Unterkunft“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "verwaltung",
+   "unterkunft"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.urlaubkonto",
+  "art": "schreiben",
+  "gruppe": "Personal & Kosten",
+  "label": "Urlaubskonten (Anspruch, Übertrag)",
+  "erklaerung": "Darf im Bereich „Urlaubskonten (Anspruch, Übertrag)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.verlauf",
+  "art": "schreiben",
+  "gruppe": "Protokoll",
+  "label": "Verlauf richtigstellen",
+  "erklaerung": "Darf im Bereich „Verlauf richtigstellen“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.verwaltung",
+  "art": "schreiben",
+  "gruppe": "Personal & Kosten",
+  "label": "Personalakte & Verwaltung",
+  "erklaerung": "Darf im Bereich „Personalakte & Verwaltung“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.zeitbefund",
+  "art": "schreiben",
+  "gruppe": "Lohn",
+  "label": "Zeiterfassung",
+  "erklaerung": "Darf im Bereich „Zeiterfassung“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "teamleiter",
+   "lohn",
+   "lnb"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schreiben.ziele",
+  "art": "schreiben",
+  "gruppe": "Koordination",
+  "label": "Tages- & Wochenziele",
+  "erklaerung": "Darf im Bereich „Tages- & Wochenziele“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master",
+   "chefin"
+  ]
+ },
+ {
+  "recht": "schulungen.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "schulungen.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (schulungen.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "schulungen.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "schulungen.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (schulungen.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "showroom.moderieren",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "showroom.moderieren",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (showroom.moderieren).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.alle_postfaecher",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Alle Benachrichtigungs-Postfächer sehen",
+  "erklaerung": "Sieht die Benachrichtigungen aller Profile.",
+  "standard": [
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.antraege_alle_sehen",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Alle Anträge sehen",
+  "erklaerung": "Sieht alle Anträge (Tausch, Vorschuss …), auch ohne sie entscheiden zu dürfen.",
+  "standard": [
+   "verwaltung",
+   "einsatzleiter",
+   "lohn",
+   "chefin",
+   "teamleiter",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.antrag_krank",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Krankmeldung entscheiden",
+  "erklaerung": "Entscheidet über Krankmeldungen.",
+  "standard": [
+   "einsatzleiter",
+   "chefin",
+   "teamleiter",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.antrag_sonstige",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Sonstige Anträge entscheiden",
+  "erklaerung": "Entscheidet über die übrigen Anträge.",
+  "standard": [
+   "chefin",
+   "teamleiter",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.antrag_tausch",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Schicht-Tausch entscheiden",
+  "erklaerung": "Entscheidet über Schicht-Tausch-Anträge (genehmigen, ablehnen, rückgängig).",
+  "standard": [
+   "einsatzleiter",
+   "teamleiter",
+   "chefin",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.antrag_urlaub",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Urlaubsantrag entscheiden",
+  "erklaerung": "Entscheidet über Urlaubsanträge.",
+  "standard": [
+   "chefin",
+   "teamleiter",
+   "master",
+   "lohn",
+   "verwaltung"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.arbzg_ausnahme",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "ArbZG-Ausnahme setzen",
+  "erklaerung": "Setzt für eine Person und einen Tag eine Ausnahme von der ArbZG-Sperre (über 10 Stunden oder unter 11 Stunden Ruhe), mit schriftlicher Begründung und Rechtsgrundlage; sieht die gesetzten Ausnahmen. Prüft der Server.",
+  "standard": [
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.arbzg_regelung",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Arbeitszeitregelung ein- und ausschalten",
+  "erklaerung": "Schaltet die Arbeitszeitregelung (ArbZG-Prüfung) im Wochenplan an oder aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Jede Änderung steht im Verlauf. Prüft der Server.",
+  "standard": [
+   "chefin",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.aufgabe_geben",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Aufgaben geben (Team-Chat der Disposition)",
+  "erklaerung": "Darf im Team-Chat der Disposition eine Nachricht der Art „Aufgabe“ senden. Ohne dieses Recht: Nachricht, Frage, Empfehlung — keine Aufgabe.",
+  "standard": [
+   "chefin",
+   "teamleiter",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.baustelle_ueberall_loeschen",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Baustelle überall löschen",
+  "erklaerung": "Löscht eine Baustelle vollständig: alle Wochen und ihre Nebendaten (Chat, Dateien, Glocken, Tabellen). Abgeschlossene Lohnmonate und fremde Daten bleiben gesperrt.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.betriebsregeln",
+  "art": "sonder",
+  "gruppe": "Rechte",
+  "label": "Betriebsregeln einstellen",
+  "erklaerung": "Stellt die Betriebsregeln in den Stammdaten ein: eigene Funktionen, Doppelfunktionen, Kombinationen, Vorschau-Horizont.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.chat_alle_abteilungen",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Post aller Abteilungen lesen",
+  "erklaerung": "Liest die Abteilungs-Postfächer aller Abteilungen.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.datencenter_alles",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Datencenter: alle Kategorien",
+  "erklaerung": "Sieht im Datencenter alle Kategorien, auch die vertraulichen anderer Abteilungen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.doku_alle_abteilungen",
+  "art": "sonder",
+  "gruppe": "Protokoll",
+  "label": "Dokumentation aller Abteilungen",
+  "erklaerung": "Erstellt die Dokumentation für jede Abteilung, nicht nur die eigene.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.doku_schwellen",
+  "art": "sonder",
+  "gruppe": "Protokoll",
+  "label": "Dokumentation: Schwellen regeln",
+  "erklaerung": "Stellt die Schwellen der Dokumentation ein (ab wann eine Abweichung im Buch erscheint).",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.dokumentregel",
+  "art": "sonder",
+  "gruppe": "Personal & Kosten",
+  "label": "Sperrregel für Nachweise ändern",
+  "erklaerung": "Entscheidet, ob ein fehlender Nachweis einen Mitarbeiter für die Planung sperrt.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "verwaltung"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.fehlendes_geld_buchen",
+  "art": "sonder",
+  "gruppe": "Kraftstoff",
+  "label": "Fehlendes Geld / Belegverlust buchen",
+  "erklaerung": "Bucht fehlendes Geld oder einen verlorenen Tankbeleg.",
+  "standard": [
+   "kraftstoff",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.fuehrerschein_pflegen",
+  "art": "sonder",
+  "gruppe": "Fuhrpark",
+  "label": "Führerscheine pflegen",
+  "erklaerung": "Trägt Führerscheine ein, ändert Klassen und Ablaufdaten.",
+  "standard": [
+   "master",
+   "fuhrpark",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.gewinn_sehen",
+  "art": "sonder",
+  "gruppe": "Steuerung",
+  "label": "Gewinn je Woche sehen",
+  "erklaerung": "Sieht den Trend „Gewinn / Woche“ (Rechnungen − Lohn − Kraftstoff).",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.gf_abteilung_steuerung",
+  "art": "sonder",
+  "gruppe": "Rechte",
+  "label": "Steuerung je Abteilung (Geschäftsführung)",
+  "erklaerung": "Sieht oben in jedem Menü einer Abteilung (außer Disposition und Kommunikation) deren Lage, Aufgaben, Ziele und Berichte. Nur lesen. Wirkt erst mit dem Schalter gf:abteilung_steuerung_1119.",
+  "standard": [
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.ist_bestaetigen",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Ist-Zeiten bestätigen (Monat)",
+  "erklaerung": "Bestätigt offene Ist-Zeiten im Monatsblock.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.ist_freigabe",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Ist-Zeiten freigeben (Zeiterfassung)",
+  "erklaerung": "Gibt Ist-Zeiten in der Zeiterfassung für die Abrechnung frei.",
+  "standard": [
+   "lohn",
+   "chefin",
+   "master",
+   "lnb"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.ist_person_zuordnen",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Stunden ohne Person zuordnen",
+  "erklaerung": "Ordnet in der Zeiterfassung Stunden, die keiner Person zugeordnet sind, einer Person zu (nur Stunden ohne Person, nicht in einem abgeschlossenen Monat). Wirkt nur, wenn der Schalter „zeit:ist_person_zuordnen“ an ist.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.josan_bilanz",
+  "art": "sonder",
+  "gruppe": "Smart",
+  "label": "Josan-Bilanz sehen und anlegen",
+  "erklaerung": "Sieht in der Lage die Bilanz „Was hat Josan verhindert?“ und legt Momentaufnahmen an.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.josan_ki",
+  "art": "sonder",
+  "gruppe": "Smart",
+  "label": "Assistent KI ein-/ausschalten",
+  "erklaerung": "Schaltet im Josan-Assistenten die KI (Umformulierung durch das Sprachmodell) für alle ein oder aus. Wirkt nur, wenn der Schalter „smart.ki_knopf“ an ist.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.kontrolle_vorbereiten",
+  "art": "sonder",
+  "gruppe": "Qualität",
+  "label": "Baustellenkontrolle vorbereiten",
+  "erklaerung": "Bereitet den Kontrollbogen einer Baustelle aus dem aktuellen Plan vor und legt ihn ab, auch ohne das Schreibrecht „Dateien & Postfach“.",
+  "standard": [
+   "master",
+   "einsatzleiter",
+   "qm",
+   "projektmanager"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.koordination_ueber",
+  "art": "sonder",
+  "gruppe": "Koordination",
+  "label": "Aufgaben und Ziele aller prüfen",
+  "erklaerung": "Meldet, prüft und nimmt Aufgaben und Ziele zurück, auch ohne Träger oder Setzer zu sein.",
+  "standard": [
+   "chefin",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.korrektur_gesehen",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Zeitkorrektur als gesehen markieren",
+  "erklaerung": "Markiert eine Zeitkorrektur als gesehen.",
+  "standard": [
+   "chefin",
+   "teamleiter",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.lohnsperren_baustelle",
+  "art": "sonder",
+  "gruppe": "Qualität",
+  "label": "Lohnsperren einer Baustelle sehen (ohne Beträge)",
+  "erklaerung": "Sieht im Baustellen-Postfach, wessen Lohn-Freigabe gesperrt ist und warum (fehlende, abgelaufene oder ungeprüfte Nachweise). Keine Euro-Beträge.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter",
+   "qm"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.mitarbeiter_einladen",
+  "art": "sonder",
+  "gruppe": "Personal & Kosten",
+  "label": "Mitarbeiter-Zugang einladen",
+  "erklaerung": "Darf einem Mitarbeiter einen App-Zugang schicken (nie einen Dispositions-Zugang).",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.note_korrigieren",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Notenpunkt korrigieren",
+  "erklaerung": "Nimmt einen Punkt der Notation (Bewertung) zurück oder korrigiert ihn.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.papierkorb_lesen",
+  "art": "sonder",
+  "gruppe": "Personal & Kosten",
+  "label": "Papierkorb: gelöschte Dokumente sehen",
+  "erklaerung": "Sieht im Papierkorb die gelöschten Dokumente (braucht zusätzlich das Schreibrecht „Dateien“). Voller Zugriff sieht alles.",
+  "standard": [
+   "master",
+   "verwaltung"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.plan_lohnschaetzung",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Plan: Stunden und Lohnschätzung sehen",
+  "erklaerung": "Sieht im Plan das Band „Stunden geplant / Lohn geschätzt“.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.plan_mit_auto",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Plan: Spalte „mit Auto“ bearbeiten",
+  "erklaerung": "Bearbeitet im Wochenplan die Spalte „mit Auto“.",
+  "standard": [
+   "kraftstoff",
+   "master",
+   "chefin",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.postfach_foto",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Baustellen-Postfach: Foto hochladen",
+  "erklaerung": "Lädt Baustellenfotos ins Baustellen-Postfach.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.postfach_ln",
+  "art": "sonder",
+  "gruppe": "Leistungsnachweise",
+  "label": "Baustellen-Postfach: LN ablegen",
+  "erklaerung": "Legt Leistungsnachweise ins Baustellen-Postfach.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "lnb"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.postfach_rechnung",
+  "art": "sonder",
+  "gruppe": "Leistungsnachweise",
+  "label": "Baustellen-Postfach: Rechnung ablegen",
+  "erklaerung": "Legt Rechnungen ins Baustellen-Postfach.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "lnb"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.postfach_tankbeleg",
+  "art": "sonder",
+  "gruppe": "Kraftstoff",
+  "label": "Baustellen-Postfach: Tankbeleg ablegen",
+  "erklaerung": "Legt Tankbelege ins Baustellen-Postfach.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "kraftstoff",
+   "lnb"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.pruefung_aufheben",
+  "art": "sonder",
+  "gruppe": "Koordination",
+  "label": "Endabnahme aufheben",
+  "erklaerung": "Hebt die Endabnahme einer Aufgabe auf, auch wenn ein anderer sie abgenommen hat (mit Begründung). GF und Administrator dürfen das immer über „Aufgaben und Ziele aller prüfen“.",
+  "standard": [
+   "teamleiter",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.reparatur_freigeben",
+  "art": "sonder",
+  "gruppe": "Fuhrpark",
+  "label": "Reparatur freigeben",
+  "erklaerung": "Gibt eine Reparatur-Rechnung des Fuhrparks frei oder lehnt sie mit Grund ab. Erst danach kann der Fuhrpark die Reparatur als erledigt schließen.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.schicht_nachbearbeiten",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "Abgeschlossene Schicht ändern",
+  "erklaerung": "Ändert eine bereits abgeschlossene Schicht (mit Pflicht-Grund).",
+  "standard": [
+   "einsatzleiter",
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.smart_radar",
+  "art": "sonder",
+  "gruppe": "Smart",
+  "label": "Compliance-Radar in der Lage",
+  "erklaerung": "Sieht in der Lage den Radar (Ergebnis der letzten Audit-Probe je Baustelle) und legt das Ergebnis einer Audit-Probe ab.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter",
+   "qm",
+   "lnb",
+   "projektmanager"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.uk_suche_sehen",
+  "art": "sonder",
+  "gruppe": "Unterkunft & Fahrten",
+  "label": "Unterkunft: Suchaufgaben sehen",
+  "erklaerung": "Sieht die Tafel der offenen Unterkunfts-Suchen.",
+  "standard": [
+   "unterkunft"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.verdienst_eigen",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Eigenen Verdienst in € sehen (Mitarbeiter-App) — ohne Wirkung",
+  "erklaerung": "Ohne Wirkung : kein Bildschirm liest dieses Recht. Der Mitarbeiter sieht keine eigenen €-Beträge.",
+  "standard": [
+   "mitarbeiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.verdienst_je_person",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Verdienst € je Person sehen",
+  "erklaerung": "Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.",
+  "standard": [
+   "master",
+   "chefin",
+   "lohn"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.vertrag_kontingent_freigabe",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Wochenkontingent überschreiten freigeben",
+  "erklaerung": "Gibt einen Mitarbeiter für eine Woche frei, wenn seine geplanten Stunden mehr als 15 % über dem Wochenkontingent seines Vertrags liegen und die Sperre an ist. Die Freigabe wird im Verlauf festgehalten (wer, wann, Woche, Mitarbeiter). Wirkt nur im Bildschirm.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.verwaltung_rueckweg",
+  "art": "sonder",
+  "gruppe": "Personal & Kosten",
+  "label": "Verwaltung: Rückweg in die Akte",
+  "erklaerung": "Holt ein entferntes Stück in die Personalakte zurück.",
+  "standard": [
+   "master",
+   "chefin",
+   "verwaltung"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.vollzugriff",
+  "art": "sonder",
+  "gruppe": "Rechte",
+  "label": "Voller Zugriff (Administrator-Ebene)",
+  "erklaerung": "Sieht und bedient die Administrator-Funktionen der Oberfläche (Zugänge, Hausstandard, Sicherungen).",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.vorschlaege_alle",
+  "art": "sonder",
+  "gruppe": "Koordination",
+  "label": "Vorschläge aller Abteilungen sehen",
+  "erklaerung": "Sieht die Aufgaben-Vorschläge aller Abteilungen.",
+  "standard": [
+   "master",
+   "chefin",
+   "teamleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.wa_bestaetigen",
+  "art": "sonder",
+  "gruppe": "Kommunikation",
+  "label": "WhatsApp-Rückmeldungen als Bestätigung setzen",
+  "erklaerung": "Übernimmt WhatsApp-Rückmeldungen als Bestätigung.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.werksreset",
+  "art": "sonder",
+  "gruppe": "System",
+  "label": "Werksreset, Demo-Welt und Sicherung zurückspielen",
+  "erklaerung": "Setzt Daten zurück, schaltet die Demo-Welt und spielt Sicherungen zurück.",
+  "standard": [
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.woche_abrechnen",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Woche als abgerechnet markieren",
+  "erklaerung": "Markiert eine Woche als abgerechnet oder setzt sie zurück.",
+  "standard": [
+   "master",
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.wochenabschluss_sehen",
+  "art": "sonder",
+  "gruppe": "Planung",
+  "label": "Wochen-Abschluss sehen",
+  "erklaerung": "Sieht im Monat den Block „Wochen-Abschluss“.",
+  "standard": [
+   "master",
+   "chefin",
+   "einsatzleiter"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.zeit_abrechnen",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Zeiten abrechnen",
+  "erklaerung": "Rechnet erfasste Zeiten für den Lohn ab.",
+  "standard": [
+   "lohn",
+   "chefin",
+   "master"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "sonder.zeit_nachtrag",
+  "art": "sonder",
+  "gruppe": "Lohn",
+  "label": "Zeit-Nachtrag setzen",
+  "erklaerung": "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.",
+  "standard": [
+   "chefin"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "stammdaten.adressen_lesen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "stammdaten.adressen_lesen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (stammdaten.adressen_lesen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "statistik.regeln.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "statistik.regeln.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (statistik.regeln.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "statistik.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "statistik.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (statistik.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "statistik.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "statistik.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (statistik.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "stellungnahmen.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "stellungnahmen.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (stellungnahmen.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "stellungnahmen.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "stellungnahmen.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (stellungnahmen.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "todos.alle_lesen",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "todos.alle_lesen",
+  "erklaerung": "Datenbank-Recht (todos.alle_lesen).",
+  "standard": [],
+  "unentziehbar": []
+ },
+ {
+  "recht": "todos.uebersicht",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "todos.uebersicht",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (todos.uebersicht).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "todos.zuweisen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "todos.zuweisen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (todos.zuweisen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "unterkunft.daten_lesen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "unterkunft.daten_lesen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (unterkunft.daten_lesen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "unterkunft.regeln.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "unterkunft.regeln.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (unterkunft.regeln.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "unterkunft.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "unterkunft.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (unterkunft.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "unterkunft.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "unterkunft.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (unterkunft.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "urlaub.freigabe.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "urlaub.freigabe.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (urlaub.freigabe.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "urlaub.freigabe.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "urlaub.freigabe.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (urlaub.freigabe.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "urlaub.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "urlaub.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (urlaub.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "urlaub.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "urlaub.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (urlaub.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "verlauf.alle_lesen",
+  "art": "lesen",
+  "gruppe": "Protokoll",
+  "label": "Verlauf aller lesen",
+  "erklaerung": "Sieht im Verlauf alle Einträge; ohne dieses Recht nur die eigenen.",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "verlauf.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "verlauf.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (verlauf.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "verwaltung.daten_lesen",
+  "art": "lesen",
+  "gruppe": "Personal & Kosten",
+  "label": "Verwaltungs-Daten vollständig lesen",
+  "erklaerung": "Liest alle Daten der Verwaltung. Geht mit den Verwaltungs-Menüs; ohne sie die Dispo-Sicht (Dokument-Abläufe, Schulungen, Funktionen; Gesundheit maskiert). Ganz liest auch, wer den Monat abschließt (archiviert alle Bücher).",
+  "standard": [
+   "chefin",
+   "einsatzleiter",
+   "master",
+   "qm",
+   "teamleiter",
+   "verwaltung"
+  ],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "verwaltung.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "verwaltung.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (verwaltung.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "whatsapp.erfassen",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "whatsapp.erfassen",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (whatsapp.erfassen).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "whatsapp.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "whatsapp.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (whatsapp.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "whatsapp.validieren",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "whatsapp.validieren",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (whatsapp.validieren).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "woerterbuch.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "woerterbuch.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (woerterbuch.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "zeitbefund.select",
+  "art": "lesen",
+  "gruppe": "Datenbank",
+  "label": "zeitbefund.select",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server lesen (zeitbefund.select).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "zeitbefund.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "zeitbefund.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (zeitbefund.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ },
+ {
+  "recht": "ziele.write",
+  "art": "schreiben",
+  "gruppe": "Datenbank",
+  "label": "ziele.write",
+  "erklaerung": "Datenbank-Recht: darf diese Daten auf dem Server ändern (ziele.write).",
+  "standard": [],
+  "unentziehbar": [
+   "master"
+  ]
+ }
+]

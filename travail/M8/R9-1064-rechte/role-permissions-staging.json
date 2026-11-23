@@ -1,0 +1,7798 @@
+[
+ {
+  "rolle": "administrator",
+  "permission": "abschluss.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "abschluss.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "anschlaege.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "anschlaege.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.abwesenheiten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.antr"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.auditmappe"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.berichte"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.bestaetigungen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.cockpit"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.defizit"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.diagnose"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.dokumente"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.durchfuehrung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.entscheidungen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fahrgemeinschaft"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.finanzen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fuel"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzadac"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzereignis"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzfahrten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzfuehrerschein"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzkosten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzliste"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzpostfach"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzprotokoll"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzteam"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzversicherung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzwartung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.fzzuord"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.gfcockpit"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.koord"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.kosten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.ln"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.loehne"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.lohn"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.lohnauto"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.lohnmonat"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.material"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.matverfolgung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.medizinisch"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.notation"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.projekte"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.psakleidung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.qmcockpit"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.rentab"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.schulungen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.speicher"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.stamm"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.statkosten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.statzuord"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.todosall"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.ueberwachung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.unbest"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.unterkunft"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.urlaubverw"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.verlauf"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.wa"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ansicht.ziele"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "antraege.sonstige.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "antraege.sonstige.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "antraege.vorschuss_betrag_sehen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "antraege.vorschuss_entscheiden"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "anzeige.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "barem.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "baustellen.adresse_bearbeiten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "baustellen.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "berichte.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "bewertung.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "bewertung.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "chat.archiv.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "config.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "distanz.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dokumentation.regeln.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dokumente.medizinisch.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dokumente.meta.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dokumente.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dokumente.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dokumentregel.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "dsgvo.export"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "durchfuehrung.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "durchfuehrung.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "einsatzsteuerung.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "erinnerungen.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "fahrgemeinschaft.regeln.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "fahrgemeinschaft.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "fahrgemeinschaft.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "fuhrpark.daten_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "fuhrpark.kosten_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "fuhrpark.kosten.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "fuhrpark.voll_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "fuhrpark.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "funktionen.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "katalog.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "kosten.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "kosten.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "kosten.zuordnen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "kraftstoff.bearbeiten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "kraftstoff.doppelbeleg_freigeben"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "kraftstoff.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.bilanz.04"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.bilanz.06"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.bilanz.07"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.bilanz.08"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.thema.kraftstoff"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.thema.ln"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.thema.lohn"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.thema.material"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lesen.verbandbuch"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ln.bearbeiten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ln.kanal.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ln.klaerung.antworten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ln.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.betraege_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.einstellungen_pflegen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.freigabe_brutto_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.saetze_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.saetze_pflegen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.urlaubkuerzung_entscheiden"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.vertragsstunden_pflegen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohn.zuschlaege_bearbeiten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohnklaerung.antworten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "lohnsatz.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "material.katalog.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "material.miete_geld"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "material.planen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "material.status"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "mitarbeiter.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "nachtrag.entscheiden"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "nachtrag.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "nachweise.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "nachweise.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "notation.daten_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "notation.regeln.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "personal.akte_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "personal.gesundheit_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "personal.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "personal.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "personalkosten.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "plan.anlegen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "plan.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "planungsfaelle.schreiben"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "planungsfaelle.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "presence.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "presence.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "projekte.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "projekte.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "psa.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "psa.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "rechnung.register.import"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "rechte.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "rentabilitaet.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "rueckmeldung.entscheiden"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.abschluss"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.abwesenheit"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.anschlaege"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.antraege"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.audit_mappe"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.berichte_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.bestaetigung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.buero"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.chat_anheften"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.chat_gruppen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.checkliste_abzeichnen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.dateien"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.dokument_archivieren"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.durchfuehrung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.einsatz_freigabe"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.entscheidung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.entscheidung_vorschlag"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.erfahrung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.erloes_zuordnung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.fahrgemeinschaft"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.fuhrpark"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.kette"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.kosten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.kraftstoff"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.leitlinien"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.ln"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.ln_anforderung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.lohn"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.lohn_abzuege"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.lohn_export"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.lohnkosten_ablage"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.material"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.nachfassen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.nachtrag"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.nachtrag_entscheiden"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.nichtkonformitaet"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.nichtkonformitaet_abschluss"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.nichtkonformitaet_massnahme"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.notation"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.plan"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.projekte"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.qm_freigabe"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.sakra"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.stammdaten_import"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.tankbeleg_zuordnung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.unterkunft"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.urlaubkonto"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.verlauf"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.verwaltung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.zeitbefund"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schreiben.ziele"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schulungen.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "schulungen.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "showroom.moderieren"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.alle_postfaecher"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.antraege_alle_sehen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.antrag_krank"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.antrag_sonstige"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.antrag_tausch"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.antrag_urlaub"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.arbzg_ausnahme"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.arbzg_regelung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.aufgabe_geben"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.baustelle_ueberall_loeschen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.betriebsregeln"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.chat_alle_abteilungen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.datencenter_alles"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.doku_alle_abteilungen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.doku_schwellen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.dokumentregel"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.fehlendes_geld_buchen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.fuehrerschein_pflegen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.gewinn_sehen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.gf_abteilung_steuerung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.ist_bestaetigen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.ist_freigabe"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.ist_person_zuordnen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.josan_bilanz"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.josan_ki"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.kontrolle_vorbereiten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.koordination_ueber"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.korrektur_gesehen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.lohnsperren_baustelle"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.mitarbeiter_einladen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.note_korrigieren"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.papierkorb_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.plan_lohnschaetzung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.plan_mit_auto"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.postfach_foto"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.postfach_ln"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.postfach_rechnung"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.postfach_tankbeleg"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.pruefung_aufheben"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.reparatur_freigeben"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.schicht_nachbearbeiten"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.smart_radar"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.uk_suche_sehen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.verdienst_eigen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.verdienst_je_person"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.vertrag_kontingent_freigabe"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.verwaltung_rueckweg"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.vollzugriff"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.vorschlaege_alle"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.wa_bestaetigen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.werksreset"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.woche_abrechnen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.wochenabschluss_sehen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.zeit_abrechnen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "sonder.zeit_nachtrag"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "statistik.regeln.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "statistik.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "statistik.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "stellungnahmen.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "stellungnahmen.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "todos.alle_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "todos.uebersicht"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "todos.zuweisen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "unterkunft.regeln.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "unterkunft.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "urlaub.freigabe.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "urlaub.freigabe.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "urlaub.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "urlaub.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "verlauf.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "verwaltung.daten_lesen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "verwaltung.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "whatsapp.erfassen"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "whatsapp.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "whatsapp.validieren"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "woerterbuch.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "zeitbefund.select"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "zeitbefund.write"
+ },
+ {
+  "rolle": "administrator",
+  "permission": "ziele.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "abschluss.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "abschluss.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "anschlaege.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "anschlaege.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.abwesenheiten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.antr"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.auditmappe"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.berichte"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.bestaetigungen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.cockpit"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.defizit"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.dokumente"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.durchfuehrung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.entscheidungen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fahrgemeinschaft"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.finanzen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fuel"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzadac"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzereignis"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzfahrten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzfuehrerschein"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzkosten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzliste"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzpostfach"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzprotokoll"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzversicherung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzwartung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.fzzuord"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.gfcockpit"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.koord"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.kosten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.ln"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.loehne"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.lohn"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.lohnauto"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.lohnmonat"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.material"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.matverfolgung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.medizinisch"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.notation"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.projekte"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.psakleidung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.qmcockpit"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.rentab"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.schulungen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.speicher"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.stamm"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.statkosten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.statzuord"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.todosall"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.ueberwachung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.unbest"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.unterkunft"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.urlaubverw"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.verlauf"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.wa"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ansicht.ziele"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "antraege.sonstige.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "antraege.vorschuss_betrag_sehen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "antraege.vorschuss_entscheiden"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "barem.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "baustellen.adresse_bearbeiten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "baustellen.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "berichte.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "bewertung.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "bewertung.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "chat.archiv.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "config.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "distanz.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dokumentation.regeln.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dokumente.medizinisch.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dokumente.meta.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dokumente.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dokumentregel.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "dsgvo.export"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "durchfuehrung.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "durchfuehrung.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "einsatzsteuerung.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "erinnerungen.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "fahrgemeinschaft.regeln.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "fahrgemeinschaft.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "fahrgemeinschaft.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "fuhrpark.daten_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "fuhrpark.kosten_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "fuhrpark.voll_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "funktionen.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "katalog.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "kosten.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "kraftstoff.bearbeiten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "kraftstoff.doppelbeleg_freigeben"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "kraftstoff.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.bilanz.04"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.bilanz.06"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.bilanz.07"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.bilanz.08"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.thema.kraftstoff"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.thema.ln"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.thema.lohn"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.thema.material"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lesen.verbandbuch"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ln.kanal.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ln.klaerung.antworten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ln.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lohn.betraege_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lohn.freigabe_brutto_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lohn.saetze_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lohn.saetze_pflegen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lohn.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lohn.vertragsstunden_pflegen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lohn.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lohn.zuschlaege_bearbeiten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "lohnsatz.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "material.miete_geld"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "material.planen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "mitarbeiter.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "nachtrag.entscheiden"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "nachtrag.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "nachweise.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "notation.daten_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "notation.regeln.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "personal.akte_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "personal.gesundheit_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "personal.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "personalkosten.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "plan.anlegen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "plan.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "planungsfaelle.schreiben"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "planungsfaelle.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "presence.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "presence.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "projekte.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "projekte.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "psa.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "psa.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "rechnung.register.import"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "rentabilitaet.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "rueckmeldung.entscheiden"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.abschluss"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.abwesenheit"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.anschlaege"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.antraege"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.audit_mappe"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.berichte_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.bestaetigung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.buero"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.chat_anheften"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.chat_gruppen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.checkliste_abzeichnen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.dateien"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.dokument_archivieren"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.durchfuehrung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.einsatz_freigabe"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.entscheidung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.entscheidung_vorschlag"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.erfahrung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.erloes_zuordnung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.fahrgemeinschaft"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.fuhrpark"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.kette"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.kosten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.kraftstoff"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.leitlinien"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.ln"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.ln_anforderung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.lohn"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.lohn_abzuege"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.lohn_export"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.lohnkosten_ablage"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.material"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.nachfassen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.nachtrag"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.nachtrag_entscheiden"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.nichtkonformitaet"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.nichtkonformitaet_abschluss"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.nichtkonformitaet_massnahme"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.notation"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.plan"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.projekte"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.qm_freigabe"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.sakra"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.stammdaten_import"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.tankbeleg_zuordnung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.unterkunft"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.urlaubkonto"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.verlauf"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.verwaltung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.zeitbefund"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schreiben.ziele"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "schulungen.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "showroom.moderieren"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.alle_postfaecher"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.antraege_alle_sehen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.antrag_krank"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.antrag_sonstige"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.antrag_tausch"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.antrag_urlaub"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.arbzg_ausnahme"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.arbzg_regelung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.aufgabe_geben"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.baustelle_ueberall_loeschen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.betriebsregeln"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.chat_alle_abteilungen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.datencenter_alles"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.doku_alle_abteilungen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.doku_schwellen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.dokumentregel"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.fuehrerschein_pflegen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.gewinn_sehen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.gf_abteilung_steuerung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.ist_bestaetigen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.ist_freigabe"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.ist_person_zuordnen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.josan_bilanz"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.josan_ki"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.koordination_ueber"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.korrektur_gesehen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.lohnsperren_baustelle"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.mitarbeiter_einladen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.note_korrigieren"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.papierkorb_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.plan_lohnschaetzung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.plan_mit_auto"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.postfach_foto"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.postfach_ln"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.postfach_rechnung"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.postfach_tankbeleg"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.reparatur_freigeben"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.schicht_nachbearbeiten"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.smart_radar"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.verdienst_eigen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.verdienst_je_person"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.vertrag_kontingent_freigabe"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.verwaltung_rueckweg"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.vollzugriff"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.vorschlaege_alle"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.wa_bestaetigen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.woche_abrechnen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.wochenabschluss_sehen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.zeit_abrechnen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "sonder.zeit_nachtrag"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "statistik.regeln.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "statistik.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "statistik.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "stellungnahmen.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "stellungnahmen.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "todos.alle_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "todos.uebersicht"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "todos.zuweisen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "unterkunft.regeln.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "unterkunft.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "urlaub.freigabe.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "urlaub.freigabe.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "urlaub.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "verlauf.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "verwaltung.daten_lesen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "verwaltung.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "whatsapp.erfassen"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "whatsapp.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "whatsapp.validieren"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "zeitbefund.select"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "zeitbefund.write"
+ },
+ {
+  "rolle": "geschaeftsfuehrung",
+  "permission": "ziele.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "abschluss.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "anschlaege.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "anschlaege.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.abwesenheiten"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.antr"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.cockpit"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.durchfuehrung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.fahrgemeinschaft"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.finanzen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.fuel"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.fzteam"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.koord"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.ln"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.material"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.matverfolgung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.notation"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.projekte"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.rentab"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.stamm"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.todosall"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.ueberwachung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.unbest"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.unterkunft"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.verlauf"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.wa"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ansicht.ziele"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "antraege.sonstige.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "baustellen.adresse_bearbeiten"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "baustellen.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "berichte.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "bewertung.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "bewertung.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "chat.archiv.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "dokumente.meta.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "dokumentregel.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "durchfuehrung.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "durchfuehrung.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "einsatzsteuerung.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "erinnerungen.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "fahrgemeinschaft.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "kosten.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "kraftstoff.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.bilanz.06"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.bilanz.07"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.bilanz.08"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.thema.kraftstoff"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.thema.ln"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.thema.lohn"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.thema.material"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ln.kanal.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ln.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "lohn.vertragsstunden_pflegen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "material.planen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "mitarbeiter.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "nachtrag.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "nachweise.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "notation.daten_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "notation.regeln.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "personal.gesundheit_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "plan.anlegen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "plan.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "planungsfaelle.schreiben"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "planungsfaelle.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "presence.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "presence.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "projekte.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "psa.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "rentabilitaet.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.abschluss"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.abwesenheit"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.anschlaege"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.antraege"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.audit_mappe"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.berichte_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.bestaetigung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.buero"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.chat_anheften"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.chat_gruppen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.dateien"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.durchfuehrung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.entscheidung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.entscheidung_vorschlag"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.erfahrung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.kette"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.ln_anforderung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.lohn"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.lohn_abzuege"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.lohn_export"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.material"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.nachfassen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.nachtrag"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.nichtkonformitaet"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.nichtkonformitaet_abschluss"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.nichtkonformitaet_massnahme"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.notation"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.projekte"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.qm_freigabe"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.sakra"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.stammdaten_import"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.urlaubkonto"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.verlauf"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.verwaltung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.zeitbefund"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schreiben.ziele"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "schulungen.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "showroom.moderieren"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.antraege_alle_sehen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.antrag_krank"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.antrag_sonstige"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.antrag_tausch"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.antrag_urlaub"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.aufgabe_geben"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.betriebsregeln"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.datencenter_alles"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.dokumentregel"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.ist_bestaetigen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.ist_freigabe"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.josan_bilanz"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.korrektur_gesehen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.mitarbeiter_einladen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.note_korrigieren"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.papierkorb_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.plan_lohnschaetzung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.plan_mit_auto"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.postfach_foto"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.postfach_ln"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.postfach_rechnung"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.postfach_tankbeleg"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.pruefung_aufheben"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.schicht_nachbearbeiten"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.smart_radar"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.verdienst_eigen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.verdienst_je_person"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.verwaltung_rueckweg"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.vorschlaege_alle"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.woche_abrechnen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.wochenabschluss_sehen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.zeit_abrechnen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "sonder.zeit_nachtrag"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "statistik.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "stellungnahmen.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "stellungnahmen.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "todos.alle_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "todos.uebersicht"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "todos.zuweisen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "urlaub.freigabe.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "urlaub.freigabe.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "urlaub.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "verlauf.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "verwaltung.daten_lesen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "verwaltung.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "whatsapp.erfassen"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "whatsapp.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "whatsapp.validieren"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "zeitbefund.select"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "zeitbefund.write"
+ },
+ {
+  "rolle": "teamleiter",
+  "permission": "ziele.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "abschluss.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "anschlaege.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "anschlaege.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.abwesenheiten"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.antr"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.cockpit"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.durchfuehrung"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fahrgemeinschaft"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fzadac"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fzereignis"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fzfahrten"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fzfuehrerschein"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fzliste"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fzpostfach"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fzprotokoll"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fzwartung"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.fzzuord"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.material"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.matverfolgung"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.notation"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.stamm"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.todosall"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.unbest"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.unterkunft"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ansicht.wa"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "antraege.sonstige.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "antraege.sonstige.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "baustellen.adresse_bearbeiten"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "baustellen.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "bewertung.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "bewertung.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "chat.archiv.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "distanz.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "dokumente.meta.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "durchfuehrung.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "durchfuehrung.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "einsatzsteuerung.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "erinnerungen.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "fahrgemeinschaft.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "fahrgemeinschaft.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "fuhrpark.daten_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.bilanz.06"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.bilanz.07"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.bilanz.08"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "ln.klaerung.antworten"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "lohnklaerung.antworten"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "material.miete_geld"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "material.planen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "nachweise.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "nachweise.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "notation.daten_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "personal.gesundheit_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "plan.anlegen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "plan.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "planungsfaelle.schreiben"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "planungsfaelle.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "presence.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "projekte.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "rueckmeldung.entscheiden"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.abwesenheit"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.anschlaege"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.antraege"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.bestaetigung"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.chat_gruppen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.checkliste_abzeichnen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.dateien"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.durchfuehrung"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.einsatz_freigabe"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.fahrgemeinschaft"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.fuhrpark"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.kette"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.kraftstoff"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.ln"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.material"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.nachtrag"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.nichtkonformitaet_massnahme"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.notation"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.plan"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.projekte"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.sakra"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.unterkunft"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.urlaubkonto"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.verwaltung"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "schreiben.zeitbefund"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.antraege_alle_sehen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.antrag_krank"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.antrag_tausch"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.ist_bestaetigen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.kontrolle_vorbereiten"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.lohnsperren_baustelle"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.note_korrigieren"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.plan_mit_auto"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.postfach_foto"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.schicht_nachbearbeiten"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.vertrag_kontingent_freigabe"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.wa_bestaetigen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "sonder.wochenabschluss_sehen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "stellungnahmen.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "stellungnahmen.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "todos.alle_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "todos.zuweisen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "unterkunft.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "urlaub.freigabe.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "urlaub.freigabe.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "verwaltung.daten_lesen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "verwaltung.write"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "whatsapp.erfassen"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "whatsapp.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "whatsapp.validieren"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "zeitbefund.select"
+ },
+ {
+  "rolle": "einsatzleiter",
+  "permission": "zeitbefund.write"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "abschluss.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.defizit"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.finanzen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.projekte"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.rentab"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.statkosten"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.statzuord"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "chat.archiv.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "durchfuehrung.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "fahrgemeinschaft.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "fuhrpark.kosten_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "kosten.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "kosten.write"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "kosten.zuordnen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "kraftstoff.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "lesen.bilanz.04"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "lesen.bilanz.06"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "lesen.bilanz.07"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "lesen.bilanz.08"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "ln.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "personalkosten.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "projekte.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "psa.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "rentabilitaet.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.checkliste_abzeichnen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.entscheidung_vorschlag"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.erloes_zuordnung"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.kosten"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schreiben.projekte"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "schulungen.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "statistik.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "statistik.write"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "statistiker",
+  "permission": "zeitbefund.select"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fuel"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzadac"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzereignis"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzfahrten"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzfuehrerschein"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzkosten"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzliste"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzpostfach"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzprotokoll"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzversicherung"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzwartung"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.fzzuord"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "fuhrpark.daten_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "fuhrpark.voll_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "kraftstoff.bearbeiten"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "kraftstoff.doppelbeleg_freigeben"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "kraftstoff.select"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "lesen.bilanz.04"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "lesen.thema.kraftstoff"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "plan.write"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.dateien"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.kraftstoff"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "schreiben.tankbeleg_zuordnung"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "sonder.fehlendes_geld_buchen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "sonder.plan_mit_auto"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "sonder.postfach_tankbeleg"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "kraftstoff",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fahrgemeinschaft"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzadac"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzereignis"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzfahrten"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzfuehrerschein"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzkosten"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzliste"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzpostfach"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzprotokoll"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzversicherung"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzwartung"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.fzzuord"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "fahrgemeinschaft.select"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "fahrgemeinschaft.write"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "fuhrpark.daten_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "fuhrpark.kosten.write"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "fuhrpark.voll_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "fuhrpark.write"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "lesen.bilanz.04"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "plan.write"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.dateien"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.fahrgemeinschaft"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.fuhrpark"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.material"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "sonder.fuehrerschein_pflegen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "fuhrpark",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "anschlaege.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "anschlaege.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.abwesenheiten"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.antr"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.bestaetigungen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.dokumente"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.fzkosten"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.fzversicherung"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.kosten"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.medizinisch"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.psakleidung"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.schulungen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.stamm"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.unterkunft"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "ansicht.urlaubverw"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "antraege.sonstige.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "antraege.sonstige.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "baustellen.adresse_bearbeiten"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dokumente.medizinisch.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dokumente.meta.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dokumente.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dokumente.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dokumentregel.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "dsgvo.export"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "durchfuehrung.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "fuhrpark.daten_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "fuhrpark.kosten.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "fuhrpark.voll_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "funktionen.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "kosten.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "kosten.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "lesen.verbandbuch"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "mitarbeiter.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "nachweise.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "nachweise.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "personal.akte_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "personal.gesundheit_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "personal.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "personal.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "presence.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "presence.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "psa.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "psa.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.abwesenheit"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.anschlaege"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.antraege"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.dateien"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.unterkunft"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.urlaubkonto"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schreiben.verwaltung"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schulungen.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "schulungen.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "sonder.antraege_alle_sehen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "sonder.antrag_urlaub"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "sonder.dokumentregel"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "sonder.mitarbeiter_einladen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "sonder.papierkorb_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "sonder.verwaltung_rueckweg"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "unterkunft.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "urlaub.freigabe.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "urlaub.select"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "urlaub.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "verwaltung.daten_lesen"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "verwaltung.write"
+ },
+ {
+  "rolle": "verwaltung",
+  "permission": "zeitbefund.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "abschluss.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "abschluss.write"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.abwesenheiten"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.antr"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.durchfuehrung"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.fuel"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.loehne"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.lohn"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.lohnauto"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.lohnmonat"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.unbest"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "ansicht.urlaubverw"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "antraege.sonstige.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "antraege.sonstige.write"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "antraege.vorschuss_betrag_sehen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "antraege.vorschuss_entscheiden"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "durchfuehrung.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "fuhrpark.voll_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "kraftstoff.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lesen.thema.lohn"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lesen.verbandbuch"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.betraege_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.einstellungen_pflegen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.freigabe_brutto_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.saetze_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.saetze_pflegen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.urlaubkuerzung_entscheiden"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.vertragsstunden_pflegen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.write"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohn.zuschlaege_bearbeiten"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "lohnsatz.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "material.miete_geld"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "presence.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "projekte.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "rechnung.register.import"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "rentabilitaet.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.abschluss"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.abwesenheit"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.antraege"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.buero"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.dateien"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.durchfuehrung"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.lohn"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.lohn_abzuege"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.lohn_export"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.lohnkosten_ablage"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.urlaubkonto"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "schreiben.zeitbefund"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "sonder.antraege_alle_sehen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "sonder.antrag_urlaub"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "sonder.ist_freigabe"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "sonder.ist_person_zuordnen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "sonder.verdienst_je_person"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "sonder.zeit_abrechnen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "statistik.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "urlaub.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "verwaltung.daten_lesen"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "verwaltung.write"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "zeitbefund.select"
+ },
+ {
+  "rolle": "lohn",
+  "permission": "zeitbefund.write"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.material"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.matverfolgung"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "lesen.bilanz.06"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "lesen.thema.material"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "material.katalog.write"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "material.miete_geld"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "material.status"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "plan.write"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "psa.select"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.anschlaege"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.checkliste_abzeichnen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.material"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "materialwirtschaft",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "abschluss.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.ln"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.speicher"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ansicht.unterkunft"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "chat.archiv.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "dateien.write"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "durchfuehrung.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "interne_post.write"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "kraftstoff.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "lesen.bilanz.07"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "lesen.bilanz.08"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "lesen.thema.ln"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ln.bearbeiten"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ln.kanal.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "ln.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "mitteilungen.write"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "plan.write"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "projekte.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "rechnung.register.import"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.dateien"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.erloes_zuordnung"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.kosten"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.ln"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.ln_anforderung"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.sakra"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.tankbeleg_zuordnung"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.unterkunft"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "schreiben.zeitbefund"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "sonder.ist_freigabe"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "sonder.postfach_ln"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "sonder.postfach_rechnung"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "sonder.postfach_tankbeleg"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "sonder.smart_radar"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "zeitbefund.select"
+ },
+ {
+  "rolle": "ln_manager",
+  "permission": "zeitbefund.write"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.abwesenheiten"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.fahrgemeinschaft"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "ansicht.unterkunft"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "baustellen.adresse_bearbeiten"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "einsatzsteuerung.select"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "fahrgemeinschaft.select"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "presence.select"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.abwesenheit"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.anschlaege"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "schreiben.unterkunft"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "sonder.uk_suche_sehen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "unterkunft.regeln.write"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "unterkunft.write"
+ },
+ {
+  "rolle": "unterkunft",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.abwesenheiten"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.fahrgemeinschaft"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.fzliste"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.fzzuord"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "ansicht.unterkunft"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "einsatzsteuerung.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "fahrgemeinschaft.regeln.write"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "fahrgemeinschaft.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "fahrgemeinschaft.write"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "fuhrpark.daten_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "fuhrpark.voll_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "presence.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.abwesenheit"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.fahrgemeinschaft"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "fahrgemeinschaft",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.projekte"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.rentab"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "dokumentation.write"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "fuhrpark.kosten_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "katalog.write"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "nachtrag.write"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "personalkosten.select"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "projekte.select"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "projekte.write"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "rentabilitaet.select"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.akte"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.anschlaege"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.checkliste_abzeichnen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.dokument-senden"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.dossier"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.nachtrag"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "schreiben.projekte"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "sonder.kontrolle_vorbereiten"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "sonder.smart_radar"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "statistik.select"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "projektmanager",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "abschluss.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "abschluss.summen_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "anschlaege.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.abweichungen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.abwesenheiten"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.antr"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.assistent"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.auditmappe"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.berichte"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.bestaetigungen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.bilanz"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.cockpit"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.datencenter"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.defizit"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.diagnose"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.dokumentation"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.dokumente"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.durchfuehrung"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.entscheidungen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fahrgemeinschaft"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.finanzen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fuel"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzadac"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzereignis"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzfahrten"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzfuehrerschein"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzkosten"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzliste"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzpostfach"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzprotokoll"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzversicherung"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzwartung"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.fzzuord"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.gfcockpit"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.konto"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.koord"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.kosten"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.lage"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.ln"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.loehne"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.lohn"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.lohnauto"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.lohnmonat"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.material"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.matverfolgung"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.medizinisch"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.monat"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.msgs"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.notation"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.plan"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.postfach"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.projekte"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.psakleidung"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.qmcockpit"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.quartal"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.rentab"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.schulungen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.showroom"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.speicher"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.stamm"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.statkosten"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.statzuord"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.todos"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.todosall"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.ueberwachung"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.unbest"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.unterkunft"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.urlaubverw"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.verlauf"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.wa"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ansicht.ziele"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "antraege.daten_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "antraege.sonstige.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "berichte.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "bewertung.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "chat.archiv.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "dateien.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "dispo.kollegen_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "dokumentation.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "dokumente.meta.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "dokumente.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "durchfuehrung.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "einsatzsteuerung.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "erinnerungen.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "fahrgemeinschaft.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "finanzen.daten_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "fuhrpark.daten_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "fuhrpark.kosten_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "fuhrpark.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "fuhrpark.voll_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "kosten.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "kraftstoff.daten_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "kraftstoff.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.bilanz.01"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.bilanz.02"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.bilanz.03"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.bilanz.04"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.bilanz.05"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.bilanz.06"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.bilanz.07"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.bilanz.08"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.bilanz.09"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.thema.allgemein"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.thema.kraftstoff"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.thema.ln"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.thema.material"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "lesen.thema.problem"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ln.kanal.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "ln.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "material.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "mitarbeiter.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "mitteilungen.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "nachweise.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "notation.daten_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "personal.akte_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "personalkosten.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "plan.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "planungsfaelle.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "presence.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "projekte.daten_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "projekte.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "psa.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "rentabilitaet.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.audit_mappe"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.berichte_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.checkliste_abzeichnen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.dokumentation"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.koordination"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.lesequittung"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.meldungen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.nachfassen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.nachrichten"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.nichtkonformitaet"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.nichtkonformitaet_massnahme"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.nichtkonformitaet_melden"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schreiben.qm_freigabe"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "schulungen.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "sonder.josan_bilanz"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "sonder.kontrolle_vorbereiten"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "sonder.lohnsperren_baustelle"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "sonder.smart_radar"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "stammdaten.adressen_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "statistik.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "stellungnahmen.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "todos.alle_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "unterkunft.daten_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "unterkunft.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "urlaub.freigabe.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "urlaub.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "verlauf.alle_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "verlauf.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "verwaltung.daten_lesen"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "whatsapp.select"
+ },
+ {
+  "rolle": "qualitaetsmanagement",
+  "permission": "zeitbefund.select"
+ }
+]
