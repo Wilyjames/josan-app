@@ -50,7 +50,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
 import { abschlussRepository } from "../abschluss/repository.js"; import { planKontext, monateSperrePruefenMit, zahlungenPlanenMehrereMit } from "./planSammel.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT, kostenPatchMonate, loeschenMonate } from "./monatsTore.js";
 
-export const UNTERKUNFT_KEY = "state:unterkunft";
+export const UNTERKUNFT_KEY = "state:unterkunft";   /* n°606 d3-04 → */ import { schalterAn as schalterAnKarteTag } from "../../lib/schalterKarte.js"; function ukTagHausFehltAn() { try { return schalterAnKarteTag("unterkunft:tag_haus_fehlt_1123") === true; } catch { return false; } }
 export const UNTERKUNFT_QK = ["unterkunft"];
 
 /** 03.09.2026, agents (R13) — la borne de debut d'une Belegung, lue comme
@@ -597,7 +597,7 @@ const _roh = {
     if (!datum) throw new Error("Datum ist Pflicht.");
     const wer = (b) => (maId && b.maId === maId) || (name && gleicherName(b.name, name));
     const alt = await _roh.liste(); for (const m of tagSetzenMonate({ liste: alt, maId, name, datum, unterkunftId })) await monatSperrePruefen(m, "Tag im Plan setzen"); // SIM5 O6 : la colonne deplace des NUITS — le meme verrou que belegen (l.460), bornes changees comme chez belegungPatchen
-    const aktionen = [];
+    if (unterkunftId && ukTagHausFehltAn() && !alt.some((u) => u && u.id === unterkunftId)) throw new Error("Unterkunft nicht gefunden."); const aktionen = [];   // n°606 d3-04 : clé unterkunft:tag_haus_fehlt_1123 — une maison introuvable est refusée, pas tue (AUS : `[]` en silence, comme avant)
     // n°359 (Wortlaut 168) : ce geste est la SEULE autre porte qui fasse
     // disparaître une occupation — on note lesquelles partent entières
     // (leur cloche « ohne Konto » part avec) et lesquelles NAISSENT sans
