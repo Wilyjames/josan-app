@@ -506,3 +506,5 @@ T5 EN PROD 23:45Z @2ac223e38f ; +5 carte CONFORME ; n°1047 levé	m3/t5c-propre-
 T6 pile provisoire @f0ccd5e10d (3 bancs 1051 + w13e), banc p2	m8/pile-0030-t6-1122
 T6 w13e zf bancs CONFORME M8	m3/w13e-zf-bancs-propre-1122
 T6 w12cd2 (revue LIENS p3)	m3/w12cd2-propre-1122
+T6 @bc5ec4aa54 (+ w12cd2 CONFORME p3), p2 delta	m8/pile-0030-t6-1122
+T6 w12cd2 CONFORME M8.p3	m3/w12cd2-propre-1122
