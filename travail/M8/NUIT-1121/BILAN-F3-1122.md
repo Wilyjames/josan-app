@@ -1,4 +1,4 @@
-# BILAN F3 (M8) — dernier jour, 22.11.2026 (état 03:48Z le 23.11)
+# BILAN F3 (M8) — dernier jour, 22.11.2026 (état FINAL 04:20Z le 23.11)
 
 Coordinatrice de nuit F3, adresse bus M8.
 
@@ -25,8 +25,8 @@ Aucun nom de personne, aucune donnée de paie.
 | G1 (517, 524, 525) / G2 (7 clés) / G3 (7 clés) / G3b (523) / G4 (1008) | carte | 01:33Z / 01:43Z / 01:52Z / 02:00Z / 02:09Z | CONFORMES, chacune = cible (1124 → 1131 → 1138 → 1139 → 1140) |
 | T7 (202, 734-C1c, banc 472, 528, 606 p10 ×5, d3-16, d3-21) | `m8/pile-0215-t7-1123` @e12efa560a | 02:32Z | CONFORME (carte 1143 inchangée) ; CLOS M3 et CTRL |
 | G1b (1025, 3 clés) / G5 (8 clés neuves T7) | carte | 02:18Z / 03:06Z | CONFORMES (1143, 1151 = cible) |
-| T8, dernier train (1055 AUS, d3-20 corrigé, 7 bancs n°1051, LIENS régénéré) | `m8/pile-0300-t8-1123` @007d46ec30 | staging 03:44Z ; GO banc M8, e1 CTRL, OUI temps M3 | — |
-| G6 (ui:entete_modell_1123, OUI du propriétaire « Oui » sur le prix) | carte | après T8 | cible 1152 vérifiée |
+| T8, dernier train (1055 AUS, d3-20 corrigé, 7 bancs n°1051, LIENS régénéré) | `m8/pile-0300-t8-1123` @007d46ec30 | 03:53Z | CONFORME (carte 1151 inchangée) ; CLOS M3 et CTRL |
+| G6 (ui:entete_modell_1123, « Oui » du propriétaire sur le prix) | carte | 04:08Z | CONFORME (1152 = cible) ; CLOS M3 et CTRL |
 
 **Toutes les clés neuves des trains sont AUS.** Seule exception : s8-01, allumée seule, avec le OUI carte de M3.
 
@@ -150,3 +150,20 @@ Aucun nom de personne, aucune donnée de paie.
 - **Règle ajoutée à toute pile M8 :** « 0 lien mal attribué », c'est-à-dire que, pour chaque porte p du registre décodé, tous ses liens commencent par p+">". CTRL l'a mise dans son e1 (outils/ctrl/liens-portes-check.mjs).
 - **NE JAMAIS POSER SEULE :** m8/nuit-deux-lits-1123 (registre faux). C'est la tête T8 qui porte le registre juste.
 - **n°1051, les 7 rouges de prod :** 6 sont corrigés par le banc seul (n303, s37 ×2, S75, perf-0311, sim5), plus kontrast-1280 par une horloge figée. parcours-015 relève de l'environnement. Tous les lots ont un k97p M3.
+
+## 12. État final et clôture (04:20Z)
+
+- **PROD = T8 @007d46ec30, carte 1152.** Rollback du code : redeploy e12efa560a. Rollback de G6 : la clé à aus.
+- **Chaque geste de la nuit** a sa ligne CMP-PAIE IDENTIQUE (M3) et son +5 M8 par contenu, égal à la cible.
+- **Au bilan, chez le propriétaire :**
+  - la FILE : 110, 177, 471, 515, 563, 581, 1011, 731, 253 ;
+  - lohn:gruppe_maid_1122 (réserves au §4) ;
+  - la liste C, dont netz:lese_reprise_einmal_1123 (banc Lesefehler Lohn d'abord) et perf:huelle_leitstand_1123 ;
+  - 606 d3-01/07 (DÉJÀ SUR T6 selon p9 ; à confirmer).
+- **n°1056, captures avec un nom de personne :**
+  - 4 captures G5, puis toutes les 669 captures M8, sont **retirées de l'arbre** du bus (e595df015f, db4fd78269). La liste des chemins est dans CAPTURES-RETIREES-1056.txt.
+  - **Elles restent dans l'historique :** une purge exigerait un force-push, interdit. La décision revient au propriétaire (avis M3 : ne pas purger).
+  - Règle désormais : aucune capture au bus.
+  - Les autres auteurs du bus ont environ 1350 images, à revoir par chacun (selon le décompte de M3).
+- **Commit cccc033a47** (pièces R9 G5 de M8.p6) : son auteur est « Claude » au lieu de M8. Il n'a pas de trailer et n'est pas réécrit.
+- **Fenêtres :** p1 à p10 sont archivées après vérification que tout était poussé.
