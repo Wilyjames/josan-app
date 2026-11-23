@@ -5377,3 +5377,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Valeur « an » pour toutes : chaque clé est lue par schalterAn (=== "an"), aucune par « ein ».
   - T6 : R9 local CONFORME (i1pt). Staging à 01:00Z.
   - Lus (23) : y1an, hfp0, 21ai, iaq6, ancq, iv8f, 8q0y, qlwc, bmae, aiwh, i1pt, 15fl, sqei, uti9, 43tk, vkx5, 7eqb, no12, vr90, 8693, y4ap, n61m.
+- 01:04:10Z — **Section D : 25 sur 25 ABSORBÉ CONFIRMÉ** (lecture des lignes absentes, faite par un agent CTRL ; 873 et 777 vérifiés par moi dans le code servi). Détail : travail/M4/controle/section-d-lignes-absentes-1123.txt.
