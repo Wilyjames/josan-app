@@ -1,6 +1,6 @@
 // ============================================================
 //  n°202 (lot neuf sur T6, 23.11.2026, M8.p3 ; reprise de la nuit du 21.11) — UNE REPRISE AU LIEU DE TROIS,
-//  derrière `netz:lese_reprise_einmal_1123` (src/data/leseReprise.js).
+//  derrière `netz:lese_reprise_einmal_1123` (src/supabase.js l.60, einmalReprise).
 //  Le VRAI client de l'app (src/supabase.js, postgrest-js réel), la VRAIE
 //  carte des interrupteurs (backendFlag), un `fetch` de banc, l'horloge de
 //  vitest. Aucun réseau. DONNÉES INVENTÉES.
