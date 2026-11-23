@@ -1,6 +1,6 @@
 # SUIVI M6 (généré depuis FILE.md, ne pas éditer)
 
-Mis à jour : 23/11 02:22 (Berlin). 1054 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
+Mis à jour : 23/11 02:23 (Berlin). 1054 lots. Page : https://claude.ai/artifact/GcnTNuVdJm4vNH4HXq6t3S
 
 | catégorie | nombre |
 |---|---|
@@ -561,7 +561,7 @@ Mis à jour : 23/11 02:22 (Berlin). 1054 lots. Page : https://claude.ai/artifact
 | 520 | [clé n°459] verwaltung:einsatzfreigabe_glocke_1121 — Retire la cloche « Urlaub : … freigegeben / bleiben » périmée à la reprise de décision ; domaine urlaub → OUI M3 | (prod read_from) | ÉTEINTE en prod — OUI M3 DÉLÉGUÉ à CTRL/M6 — niveau 1 (M3 ceud/n6e3) : bancs + compte de cloches au +5 |
 | 521 | [clé n°459] zeit:checkin_korrektur_glocke_1121 — Check-in corrigé à quatre yeux → cloche au MA (sans heure) ; planifiée par M3 (G3, pas de R9 staging) | (prod read_from) | ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 5/7 |
 | 522 | [clé n°459] zeit:ist_bestreiten_1121 — Nouveau geste « Zeiten bestreiten » ; planifiée par M3 en dernier : R9 staging (1 reklamation, 0 écriture Ist/Lohn, ≤ 2 adresses) ; suppose | (prod read_from) | ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 7/7 : R9 avec un compte MA |
-| 523 | [clé n°459] zeitbefund:anwesen_folgt_person_1121 — TOUCHE LE CHEMIN DE LA PAIE (présence → paie) ; M3 : R9 staging + cmp-paie IDENTIQUE, sinon STOP | (prod read_from) | ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 6/7 : R9 nouvel occupant + cmp, STOP s'il y a un écart |
+| 523 | [clé n°459] zeitbefund:anwesen_folgt_person_1121 — TOUCHE LE CHEMIN DE LA PAIE (présence → paie) ; M3 : R9 staging + cmp-paie IDENTIQUE, sinon STOP | (prod read_from) | M6 01:22Z : cmp staging RÉEL clé an : avant IDENTIQUE, après IDENTIQUE (md5 acb703a5…) → 523 ENTRE EN G3. Staging garde an. — avant : ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 6/7 : R9 nouvel occupant + cmp, STOP s'il y a un écart |
 | 524 | [clé n°459] zeitbefund:ist_abweichung_glocke_1121 — Retire la cloche « Abweichung Ist/Soll » quand l'Ist est tranchée ; planifiée par M3 (bancs + lecture au +5, cmp IDENTIQUE) | (prod read_from) | ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 2/7 |
 | 525 | [clé n°459] zeitbefund:ist_abweichung_ok_refus_1121 — Même retrait après « bestätigen ✓ / ablehnen » du Cockpit et la Präsenz-Kontrolle ; planifiée par M3 après la précédente | (prod read_from) | ÉTEINTE en prod — OUI M3 DONNÉ D'AVANCE — G3 (M3 s1zj/n6e3 07:07Z) : cmp-paie avant/après IDENTIQUE + carte CTRL = 1050 + cette clé + R9/preuve prévue + relecture au +5 ; clé 3/7 |
 
