@@ -35,3 +35,12 @@ Le propriétaire a repris mon message et l'a terminé ainsi :
 |---|---|---|---|
 | 1040 | kraftstoff:rueckzahlung_ausnahme = « ein » en prod malgré le NON paie du 15.11 | **ÉTEINDRE** : « ein » → « aus » (vote M3 AUS ; fiche NE PAS ALLUMER : une dérogation efface la créance carburant) | UPDATE de la seule clé, jamais de DELETE ; staging d'abord, carte cible CTRL s9-01, OUI paie M3, cmp-paie avant et après |
 | 1035 | la leiste STEUERUNG (GF) en bas de l'écran | **ALLUMER** : d'abord gf:abteilung_steuerung_unten_1122 = an, puis gf:abteilung_steuerung_1119 = an (le hotfix demandé par le propriétaire : « ça ne doit pas déplacer l'entête ») | staging d'abord, R9 visuel en LOCAL (vite ?demo, 2560×1080 et 1600×900), cartes cibles CTRL s9-02 puis s9-03, OUI M3 |
+
+## 23.11.2026 00:28Z — ordre écrit du propriétaire (mot pour mot), inscrit par M6 à 00:29:56Z
+
+> Les 68 restants doivent aller dans un autre train. Je ne sais pas comment tu as planifié ça, mais les 68 restants doivent être faits tous en même temps, soit dans un train, soit je ne sais comment. Et tout ce qui doit être fait maintenant. Même ce qui n'est pas allumé doit être allumé. Tout doit être fait. Ça doit être le dernier tour.
+
+Lecture M6 (plan dans DERNIER-TOUR-1123.md) :
+- les 68 = toutes les lignes de SUIVI-LOTS qui ne sont ni en prod, ni absorbées, ni couvertes, ni fermées, ni « votre décision » → UN dernier train **T7**, sur T6 ;
+- « même ce qui n'est pas allumé doit être allumé » = les **51 clés « en prod, à allumer »** (aucune n'est dans la liste des clés interdites) → une **chaîne d'allumage** par groupes, avec carte cible CTRL, R9 local M8 et OUI M3 pour celles qui touchent la paie ;
+- les clés de la liste interdite et les clés déjà tranchées NON par le propriétaire (Sie, santé Teamleiter, verlauf:ganz, ort_teilname, app_config_wache, perf ×5, zf_mineurs, urlaub_kuerzung, teamleiter_lesen, lohn_verdeckt sans kv) **restent AUS** : chacune a une raison écrite (risque paie, données de santé, ou mesure impossible). Elles ne s'allument que sur un ordre écrit du propriétaire, clé par clé.
