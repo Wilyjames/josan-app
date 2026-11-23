@@ -50,7 +50,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
 import { abschlussRepository } from "../abschluss/repository.js"; import { planKontext, monateSperrePruefenMit, zahlungenPlanenMehrereMit } from "./planSammel.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT, kostenPatchMonate, loeschenMonate } from "./monatsTore.js";
 
-export const UNTERKUNFT_KEY = "state:unterkunft";
+export const UNTERKUNFT_KEY = "state:unterkunft";   /* n°606 d3-05 → */ import { schalterAn as schalterAnKarte } from "../../lib/schalterKarte.js"; function ukLeereEingabeAn() { try { return schalterAnKarte("unterkunft:leere_eingabe_1123") === true; } catch { return false; } }   // clé unterkunft:leere_eingabe_1123 : AN = à vide, le refus écrit (« Beginn (von) ist Pflicht. », « Monat ist Pflicht. ») ; AUS = le TypeError d'avant
 export const UNTERKUNFT_QK = ["unterkunft"];
 
 /** 03.09.2026, agents (R13) — la borne de debut d'une Belegung, lue comme
@@ -339,7 +339,7 @@ const _roh = {
   },
 
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
-  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "" }, akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
+  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "" } = (ukLeereEingabeAn() ? {} : undefined), akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
     // ============================================================
     //  BUGS-947 · S199-6 — UNE FIN AVANT SON DÉBUT N'EST PAS UN SÉJOUR.
@@ -662,7 +662,7 @@ const _roh = {
   },
 
   // ---------- Le suivi des paiements (Wortlaut 45) ----------
-  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "", clientRequestId = null }, akteur) {
+  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "", clientRequestId = null } = (ukLeereEingabeAn() ? {} : undefined), akteur) {
     if (!monat) throw new Error("Monat ist Pflicht.");
     if (!(+betrag > 0)) throw new Error("Betrag muss positiv sein.");
     const alt = await _roh.liste();
