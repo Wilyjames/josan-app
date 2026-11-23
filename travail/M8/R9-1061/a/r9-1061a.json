@@ -1,0 +1,268 @@
+{
+ "blockiert": 0,
+ "schreibenNetz": [],
+ "modi": {
+  "AUS|2560": {
+   "familien": {
+    "aufgabe": {
+     "geste": "todoStatus erledigt",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "43",
+     "badgeNachher": "47",
+     "badgeMs": 76
+    },
+    "ln": {
+     "geste": "antworten",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "72",
+     "badgeNachher": "73",
+     "badgeMs": 141
+    },
+    "tankbeleg": {
+     "geste": "belegPruefen",
+     "elementVorher": 2,
+     "elementNachher": 2,
+     "anderesVorher": null,
+     "anderesNachher": null,
+     "badgeVorher": "76",
+     "badgeNachher": "76",
+     "badgeMs": null
+    },
+    "unterkunft": {
+     "geste": "Zuordnung beenden",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "78",
+     "badgeNachher": "80",
+     "badgeMs": 2
+    },
+    "statistik": {
+     "geste": "befundAbschliessen",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "82",
+     "badgeNachher": "83",
+     "badgeMs": 92
+    },
+    "lohn": {
+     "geste": "antworten",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "85",
+     "badgeNachher": "86",
+     "badgeMs": 73
+    }
+   },
+   "fehler": []
+  },
+  "AUS|390": {
+   "familien": {
+    "aufgabe": {
+     "geste": "todoStatus erledigt",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "69",
+     "badgeNachher": "69",
+     "badgeMs": null
+    },
+    "ln": {
+     "geste": "antworten",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "71",
+     "badgeNachher": "72",
+     "badgeMs": 106
+    },
+    "tankbeleg": {
+     "geste": "belegPruefen",
+     "elementVorher": 2,
+     "elementNachher": 2,
+     "anderesVorher": null,
+     "anderesNachher": null,
+     "badgeVorher": "75",
+     "badgeNachher": "75",
+     "badgeMs": null
+    },
+    "unterkunft": {
+     "geste": "Zuordnung beenden",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "77",
+     "badgeNachher": "79",
+     "badgeMs": 5
+    },
+    "statistik": {
+     "geste": "befundAbschliessen",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "81",
+     "badgeNachher": "82",
+     "badgeMs": 73
+    },
+    "lohn": {
+     "geste": "antworten",
+     "elementVorher": 1,
+     "elementNachher": 1,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "84",
+     "badgeNachher": "85",
+     "badgeMs": 97
+    }
+   },
+   "fehler": []
+  },
+  "AN|2560": {
+   "familien": {
+    "aufgabe": {
+     "geste": "todoStatus erledigt",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "42",
+     "badgeNachher": "54",
+     "badgeMs": 615
+    },
+    "ln": {
+     "geste": "antworten",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "71",
+     "badgeNachher": "71",
+     "badgeMs": null
+    },
+    "tankbeleg": {
+     "geste": "belegPruefen",
+     "elementVorher": 2,
+     "elementNachher": 1,
+     "anderesVorher": null,
+     "anderesNachher": null,
+     "badgeVorher": "75",
+     "badgeNachher": "74",
+     "badgeMs": 71
+    },
+    "unterkunft": {
+     "geste": "Zuordnung beenden",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "76",
+     "badgeNachher": "77",
+     "badgeMs": 1
+    },
+    "statistik": {
+     "geste": "befundAbschliessen",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "79",
+     "badgeNachher": "79",
+     "badgeMs": null
+    },
+    "lohn": {
+     "geste": "antworten",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "81",
+     "badgeNachher": "81",
+     "badgeMs": null
+    }
+   },
+   "fehler": []
+  },
+  "AN|390": {
+   "familien": {
+    "aufgabe": {
+     "geste": "todoStatus erledigt",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "69",
+     "badgeNachher": "68",
+     "badgeMs": 20147
+    },
+    "ln": {
+     "geste": "antworten",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "70",
+     "badgeNachher": "70",
+     "badgeMs": null
+    },
+    "tankbeleg": {
+     "geste": "belegPruefen",
+     "elementVorher": 2,
+     "elementNachher": 1,
+     "anderesVorher": null,
+     "anderesNachher": null,
+     "badgeVorher": "74",
+     "badgeNachher": "73",
+     "badgeMs": 78
+    },
+    "unterkunft": {
+     "geste": "Zuordnung beenden",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "75",
+     "badgeNachher": "76",
+     "badgeMs": 4
+    },
+    "statistik": {
+     "geste": "befundAbschliessen",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "78",
+     "badgeNachher": "78",
+     "badgeMs": null
+    },
+    "lohn": {
+     "geste": "antworten",
+     "elementVorher": 1,
+     "elementNachher": 0,
+     "anderesVorher": 1,
+     "anderesNachher": 1,
+     "badgeVorher": "80",
+     "badgeNachher": "80",
+     "badgeMs": null
+    }
+   },
+   "fehler": []
+  }
+ },
+ "karteA": "carte prod g8 (1161 clés) moins notifications/notifications:kv",
+ "B": "retiré : en local DEMO=true force le backend demo (notificationsBackend), le chemin prod ohneKvMeldung ne se joue pas au navigateur — couvert au banc (tables + kv aus, rpc simulé)"
+}
