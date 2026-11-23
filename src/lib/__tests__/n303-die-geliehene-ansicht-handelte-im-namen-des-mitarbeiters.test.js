@@ -326,7 +326,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP).toMatch(/const a=maAnsichtAustritt\(viewAs\);/);
     expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
     // ③ le Schwarzes Brett garde SA garde — une seule règle pour un seul fait
-    expect(APP).toMatch(/<MaAnschlaege me=\{me\} istSakra=\{istSakra\(data,name\)\} toast=\{toast\} quittiert=\{quittiert\}\/>/);
+    expect(APP).toMatch(/<MaAnschlaege me=\{me\} istSakra=\{\(sakraAushangMaIdAn\(\)\?istSakraRolle\(data,name,me&&me\.id\):istSakra\(data,name\)\)\} toast=\{toast\} quittiert=\{quittiert\}\/>/);   // n°1051 (A) : n°1038 (098c4583f2) juge le Sakra au maId sous ma:sakra_aushang_maid_1122 ; AUS = istSakra(data,name), la garde d'avant ; quittiert reste celui de la vue (maAnsichtLesequittung)
     // ④ le LN du Sakra reste OUVRABLE en lecture : l'affichage ne se ferme pas.
     //
     //  23.10.2026 — CE POINT ÉPINGLAIT UNE SIGNATURE, PAS LA RÈGLE. Il exigeait
