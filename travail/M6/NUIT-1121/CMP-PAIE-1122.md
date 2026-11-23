@@ -80,3 +80,4 @@ Commande : cd wt-skript && node scripts/daten/cmp-paie-nov.mjs 1b24a72e31 HEAD -
 - T8 prod 03:53:06Z @007d46ec30 : deploy code 0 (03:53:37Z) ; carte 1151 INCHANGÉE ; cmp prod 1b24 HEAD IDENTIQUE ; e12e→007d IDENTIQUE ; 03:58:24Z +5 index-CjOos7Yr.js : erreurs hors hooks=0 ; 42501=0 ; cloches 0 (M6)
 - G6 staging 04:00Z (base 007d46ec30), clé ui:entete_modell_1123 = an : AVANT 04:00:00Z md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) ; POSE 04:00:48Z ; APRÈS 04:01:38Z md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) → IDENTIQUE (M6)
 - G6 prod 04:08:03Z (1055 ui:entete_modell_1123) : carte 1152 = cible G6 clé par clé ; cmp prod 1b24 HEAD IDENTIQUE ; 04:13:21Z +5 : erreurs hors hooks=0 ; 42501=0 ; cloches 0 (M6)
+- 1057 staging o3+o6+o7 (base 007d46ec30) : AVANT 09:30:40Z md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) ; POSE 09:32:00Z, carte 1090 → 1093 = avant + 3 clés ; APRÈS 09:32:03Z md5 acb703a5678dc71c8dfc6eba0d59e68f (14 lignes) → IDENTIQUE (M8)
