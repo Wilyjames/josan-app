@@ -11,12 +11,13 @@ Les deux portes ne se gardaient que par `clientRequestId`. Sans clef, un second 
 Comme avant, octet pour octet : seul `clientRequestId` garde ; deux envois identiques sans clef font deux entrées.
 
 ## AN (la seule valeur "an")
+- Seulement quand l'appel ne porte PAS de `clientRequestId` (revue M3, 23.11) : une clef neuve est toujours un geste neuf — deux locataires d'une même maison, même mois, même montant, même jour, même note, avec deux clefs = deux loyers. Une clef déjà vue rend, comme avant, l'entrée de cette clef.
 - `belegen` : une occupation déjà au magasin avec la même tête (maId, sinon nom), le même `von`, le même `bis` et le même lit est rendue (`doppelt: true`, faits de lecture recalculés comme pour un rejeu à clef). Rien n'est écrit, rien n'est tracé, personne ne sonne.
 - `zahlungErfassen` : un paiement déjà au magasin avec le même mois, le même montant, le même jour d'encaissement (le jour du jour si vide) et la même note est rendu. Le mois clos refuse toujours d'abord.
 - Une seule différence (autre personne, autre arrivée/départ, autre lit ; autre montant, jour ou note) = une entrée neuve. La règle 15 (conflit de lit signalé sans bloquer) est inchangée.
 
 ## Ce que la clé retire
-Sous AN, deux paiements STRICTEMENT identiques (même mois, montant, jour et note) ne peuvent plus être saisis : le second doit porter une note distincte.
+Sous AN, deux paiements STRICTEMENT identiques (même mois, montant, jour et note) envoyés SANS clef ne peuvent plus être saisis : le second doit porter une note distincte. L'écran envoie une clef par geste : il n'est pas touché.
 
 ## Écran à contrôler (clé AN)
 Unterkunft › Häuser : double clic sur « Zuordnen » ou sur « Zahlung erfassen » → une seule ligne.
