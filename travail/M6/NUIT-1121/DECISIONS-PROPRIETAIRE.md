@@ -59,3 +59,6 @@ Les 2 décisions ouvertes, tranchées par M6 selon sa recommandation :
 ## 01:44Z — ordre du propriétaire (verbatim)
 « Ce que u as reintegrer doit alöer dans le dernier train »
 → n°1008 (clé urlaub:op_gedaechtnis_1122, G4) et n°283 (impression thème sombre) entrent dans T7, le dernier train. Aucune sortie « sinon bilan » : T7 attend 283.
+
+## 01:57Z — précision M6 sur l'ordre de 01:44Z (écart relevé par CTRL)
+L'ordre dit « le dernier train ». À 01:44Z c'était T7 ; depuis la décision n°1055 (refonte 3 écrans, ~03:45Z), le dernier train est T8. n°283 : T7 si rendu et relu ≤02:05Z, sinon T8 — conforme à la lettre. Dit au propriétaire dans le fil à 01:56Z.
