@@ -295,7 +295,7 @@ function tagSchreibenAuf(s, ich, heute, datum, pTag, pVersion) {
     const thema = e.thema_id == null ? null : String(e.thema_id).toLowerCase();
     if (thema == null || ids.has(thema)) refus("Eintrag ungültig — Aufgabe fehlt oder doppelt", "22023");
     ids.add(thema);
-    for (const f of FELDER) if (String(e[f] == null ? "" : e[f]).length > TEXT_MAX) refus(`${f}: höchstens 4000 Zeichen`, "22023");
+    for (const f of FELDER) if (String(e[f] == null ? "" : e[f]).length > TEXT_MAX) refus(`${f}: höchstens ${TEXT_MAX} Zeichen`, "22023");
     const vorhanden = tag.eintraege.find((x) => x.thema_id === thema);
     if (!vorhanden && !erlaubt.has(thema)) refus("Diese Aufgabe gehört an diesem Tag nicht zu deinen Funktionen", "42501");
     const neu = { erledigt: leerAlsNull(e.erledigt), geplant: leerAlsNull(e.geplant), zielbezug: leerAlsNull(e.zielbezug) };

@@ -41,8 +41,8 @@ export const ZEIT_RASTER_MIN = 15;
 export const NACHTRAG_TAGE = 7;
 /** Les jours fériés suivent ce Land (comme le classeur : Rheinland-Pfalz). */
 export const FEIERTAG_LAND = "RP";
-/** Longueur maximale d'un champ (serveur : 4000). */
-export const TEXT_MAX = 4000;
+/** Longueur maximale d'un champ (serveur : 20000 ; ordre du propriétaire 24.11 : saisie riche, texte avec petite syntaxe, jamais d'HTML). */
+export const TEXT_MAX = 20000;
 /** Période maximale d'une lecture (serveur : 400 jours). */
 export const ZEITRAUM_MAX_TAGE = 400;
 

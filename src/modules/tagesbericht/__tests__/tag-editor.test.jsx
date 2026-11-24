@@ -7,6 +7,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { TEXT_MAX } from "../konstanten.js";
 
 const D = vi.hoisted(() => ({ schreib: null, neuLaden: null, zuruecksetzen: null }));
 
@@ -130,8 +131,8 @@ describe("① rendu réel (react-dom/server)", async () => {
     expect((h.match(/<label class="tb-feld-label" for=/g) || []).length).toBe(12 + 1 + 2);   // 12 champs + statut + von/bis
     expect(h).toContain("Erledigt — was genau? Ergebnis?");
     expect(h).toContain("Pro Thema konkret, mit Bezug und Ergebnis");
-    expect(h).toContain("14 / 4000");
-    expect(h).toContain('maxLength="4000"');
+    expect(h).toContain(`14 / ${TEXT_MAX}`);
+    expect(h).toContain(`maxLength="${TEXT_MAX}"`);
   });
 
   it("vertretung : le bloc de remplacement porte tb-funktion--vertretung et « Vertretung » — seulement le jour listé", () => {

@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { tagesberichtRepository as repo, istFehler, fehlerAus, tagNutzlast, OHNE_NETZ_TEXT } from "../repository.js";
+import { TEXT_MAX } from "../konstanten.js";
 import {
   demoSpeicherErstellen, _demoZuruecksetzen, demoStoerungSetzen, demoTagesbericht, DEMO_ICH, DEMO_PROFILE, DEMO_THEMEN,
 } from "../demo.js";
@@ -216,7 +217,7 @@ describe("③ la démo : même formes, mêmes règles, aucune requête", () => {
     expect(f(null)).toEqual({ fehler: "Eingabe ungültig — kein Tag", code: "22023" });
     expect(f({ eintraege: [{ thema_id: "kein-uuid" }] })).toMatchObject({ fehler: "Eintrag ungültig — keine Aufgabe" });
     expect(f({ eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung }, { thema_id: DEMO_THEMEN.einsatzplanung }] })).toMatchObject({ fehler: "Eintrag ungültig — Aufgabe fehlt oder doppelt" });
-    expect(f({ eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, erledigt: "x".repeat(4001) }] })).toEqual({ fehler: "erledigt: höchstens 4000 Zeichen", code: "22023" });
+    expect(f({ eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, erledigt: "x".repeat(TEXT_MAX + 1) }] })).toEqual({ fehler: `erledigt: höchstens ${TEXT_MAX} Zeichen`, code: "22023" });
     expect(s.lesen({ von: "2026-01-01", bis: "2027-03-01" })).toEqual({ fehler: "Zeitraum ungültig (höchstens 400 Tage)", code: "22023" });
     expect(s.lesen({ von: "2026-11-30", bis: "2026-11-01" })).toMatchObject({ code: "22023" });
   });
