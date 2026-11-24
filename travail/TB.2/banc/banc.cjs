@@ -44,10 +44,13 @@ const SZENEN = [
   { id: "mein-tag-heute", fehler: "40001", aktion: "konflikt", titel: "Mein · Tag 40001 (après Speichern)", name: "mein-40001" },
   { id: "mein-tag-heute", fehler: "offline", titel: "Mein · hors ligne", name: "mein-offline" },
   { id: "mein-tag-heute", fehler: "42501", titel: "Mein · 42501", name: "mein-42501" },
+  { id: "mein-schreibfeld", titel: "Mein · SchreibFeld (barre de mise en forme)", nur: [390] },
+  { id: "mein-gross", titel: "Mein · « Groß schreiben » (<dialog>)", nur: [390] },
   { id: "team-cockpit", titel: "Team · Cockpit" },
   { id: "team-kalender", titel: "Team · Kalender" },
   { id: "team-lesen", aktion: "person", titel: "Team · Lesen (personne ouverte)" },
   { id: "team-stamm", titel: "Team · Stamm" },
+  { id: "team-stand", titel: "Team · Stand (ErfassungsStand, A12)" },
   { id: "team-stamm", aktion: "vorschau", titel: "Team · Stamm « Was sich ändert »", name: "team-stamm-vorschau" },
 ];
 
@@ -115,7 +118,12 @@ function messen() {
   for (const el of document.querySelectorAll("#root *")) { const r = el.getBoundingClientRect(); if (r.right > iw + 1 && r.width > 0) ueber.push({ k: tbKlasse(el), tag: el.tagName.toLowerCase(), right: Math.round(r.right) }); }
   const ueberK = {}; for (const u of ueber) { const k = u.k || u.tag; ueberK[k] = Math.max(ueberK[k] || 0, u.right); }
   // 2. contraste
-  const rgba = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return [0, 0, 0, 0]; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+  // toute couleur CSS (oklch, oklab, color(srgb …), color-mix, nommée, rgba) → [r,g,b,a] par un canvas 1×1
+  const cnv = document.createElement("canvas"); cnv.width = cnv.height = 1; const cx = cnv.getContext("2d", { willReadFrequently: true });
+  const memo = new Map();
+  const rgba = (s) => { if (!s || s === "transparent") return [0, 0, 0, 0]; if (memo.has(s)) return memo.get(s);
+    cx.clearRect(0, 0, 1, 1); cx.fillStyle = "rgba(0,0,0,0)"; cx.fillStyle = s; cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data; const r = [d[0], d[1], d[2], d[3] / 255]; memo.set(s, r); return r; };
   const ueberlagern = (o, u) => { const a = o[3] + u[3] * (1 - o[3]); if (a === 0) return [0, 0, 0, 0]; return [0, 1, 2].map((i) => (o[i] * o[3] + u[i] * u[3] * (1 - o[3])) / a).concat(a); };
   const grund = (el) => { const kette = []; for (let e = el; e; e = e.parentElement) kette.push(e); let c = [255, 255, 255, 1]; const root = getComputedStyle(document.documentElement).backgroundColor; if (rgba(root)[3] > 0) c = ueberlagern(rgba(root), c); for (const e of kette.reverse()) { const b = rgba(getComputedStyle(e).backgroundColor); if (b[3] > 0) c = ueberlagern(b, c); } return c; };
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
@@ -147,6 +155,18 @@ function messen() {
     mainbarH: document.querySelector("header.mainbar") ? Math.round(document.querySelector("header.mainbar").getBoundingClientRect().height) : null,
     bandText: document.querySelector("header.mainbar") ? document.querySelector("header.mainbar").innerText.replace(/\s+/g, " ").slice(0, 90) : null,
   };
+  // KW : les cases du jour et leurs heures
+  const kwT = [...document.querySelectorAll(".tb-kw-tag")].filter(sichtbar).map((e) => e.getBoundingClientRect());
+  const kwS = [...document.querySelectorAll(".tb-kw-tag .tb-kw-stunden")].filter(sichtbar);
+  const kw = kwT.length ? { n: kwT.length, wMin: Math.round(Math.min(...kwT.map((r) => r.width))), hMin: Math.round(Math.min(...kwT.map((r) => r.height))),
+    stundenGekappt: kwS.filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > e.closest(".tb-kw-tag").getBoundingClientRect().right + 1).length, stundenN: kwS.length } : null;
+  // Lesen : une seule barre de période, un seul en-tête
+  const lesen = modulEl ? { navis: modulEl.querySelectorAll("nav.tb-navi").length, koepfe: modulEl.querySelectorAll(".tb-kopf").length, h2: modulEl.querySelectorAll("h2").length,
+    reiterReihen: modulEl.querySelectorAll(".tb-werkzeug[role=tablist]").length } : null;
+  // « Groß schreiben »
+  const dlg = document.querySelector("dialog.tb-schreib-blatt");
+  const blatt = dlg ? { open: dlg.open, w: Math.round(dlg.getBoundingClientRect().width), h: Math.round(dlg.getBoundingClientRect().height), iw: window.innerWidth, ih: window.innerHeight } : null;
+  const leiste = document.querySelector(".tb-werkzeugleiste"); const leisteInfo = leiste && sichtbar(leiste) ? { w: Math.round(leiste.getBoundingClientRect().width), sw: leiste.scrollWidth, cw: leiste.clientWidth, knoepfe: leiste.querySelectorAll("button").length } : null;
   // A9 : les cases du calendrier du mois
   const zellen = [...document.querySelectorAll("table .tb-monat-tag")].filter(sichtbar).map((e) => e.getBoundingClientRect());
   const med = (a) => { const b = [...a].sort((x, y) => x - y); return b.length ? Math.round(b[Math.floor(b.length / 2)] * 10) / 10 : null; };
@@ -160,7 +180,7 @@ function messen() {
     const ellipse = s.textOverflow === "ellipsis" && el.scrollWidth > el.clientWidth + 1;
     if (zuBreit || ellipse) gekappt.push({ k: tbKlasse(el), tag: el.tagName.toLowerCase(), t: t.slice(0, 30), sw: el.scrollWidth, cw: el.clientWidth });
   }
-  return { iw, sw, monat, ueberK, kontr: kontr.slice(0, 6), nKontr: kontr.length, klein: klein.slice(0, 8), nKlein: klein.length, nZiel: ziel.length, kopf: kopfInfo, gekappt: gekappt.slice(0, 6), nGekappt: gekappt.length, bodyText: document.body.innerText.slice(0, 200) };
+  return { iw, sw, monat, kw, lesen, blatt, leisteInfo, ueberK, kontr: kontr.slice(0, 6), nKontr: kontr.length, klein: klein.slice(0, 8), nKlein: klein.length, nZiel: ziel.length, kopf: kopfInfo, gekappt: gekappt.slice(0, 6), nGekappt: gekappt.length, bodyText: document.body.innerText.slice(0, 200) };
 }
 
 (async () => {
@@ -196,7 +216,7 @@ function messen() {
         const konsole = [];
         page.on("console", (m) => { if (m.type() === "error" && !HARNAIS_BRUIT.test(m.text())) konsole.push(m.text().slice(0, 160)); });
         page.on("pageerror", (e) => konsole.push("pageerror: " + String(e.message).slice(0, 160)));
-        if (breite === 360 && sz.id !== "mein-monat") { await page.close(); continue; }
+        if ((breite === 360 && sz.id !== "mein-monat") || (sz.nur && !sz.nur.includes(breite))) { await page.close(); continue; }
         const q = new URLSearchParams({ demo: "dispo", szene: sz.id, theme: thema }); if (sz.fehler) q.set("tb_fehler", sz.fehler);
         let fehler = null, m = null;
         try {
@@ -255,7 +275,7 @@ async function appFahren(page, sz, thema, BASE) {
     document.documentElement.dataset.theme = thema === "dunkel" ? "dark" : "light";
     try { localStorage.setItem("tagesbericht:ansicht", ansicht); } catch { /* */ }
     const bf = await import("/src/data/backendFlag.js");
-    const karte = { "tagesbericht:modul": "an" }; if (band) karte["ui:entete_modell_1123"] = "an";
+    const karte = { "tagesbericht:modul": "an", "tagesbericht:erinnerung": "an" }; if (band) { karte["ui:entete_modell_1123"] = "an"; karte["ui:entete_alle_1123"] = "an"; }
     bf._readFromFuerBank(karte);
     const demo = await import("/src/modules/tagesbericht/demo.js"); const dates = await import("/src/lib/dates.js");
     const heute = dates.heuteIso(); const vor = (n) => dates.berlinTagPlus(heute, -n);
@@ -286,6 +306,13 @@ async function appFahren(page, sz, thema, BASE) {
     await page.waitForTimeout(900); return ok;
   };
   if (sz.id === "team-kalender") await reiter("kalender", "Kalender");
+  if (sz.id === "team-stand") await reiter("stand", "Stand");
+  if (sz.id === "mein-schreibfeld" || sz.id === "mein-gross") {
+    await pfeil(info.nE, false);
+    const feld = page.locator(".tb-modul .tb-schreib-text, .tb-modul textarea").first();
+    if (await feld.count()) { await feld.scrollIntoViewIfNeeded(); await feld.click(); await page.waitForTimeout(400); }
+    if (sz.id === "mein-gross") { const g = page.locator('.tb-modul [data-knopf="gross"]').first(); if (await g.count()) { await g.click(); await page.waitForTimeout(800); } }
+  }
   if (sz.id === "team-stamm") await reiter("stamm", "Stamm");
   if (sz.id === "team-lesen") await reiter("lesen", "Lesen");
   if (sz.id === "mein-nurlesen") {
@@ -327,7 +354,14 @@ function bewerten(name, titel, breite, m, konsole, fehler) {
     z.push("ÉCART " + teile.join(", ") + " (components/MeinTagesbericht.jsx, components/TagesberichteTeam.jsx ; gemeinsam/enteteModell.js:25)");
   }
   // A9 (calendrier du mois) : rapporté dans la colonne libellés quand il y a des cases
-  const a9 = m.monat ? ` · cases du mois ${m.monat.n} : l ${m.monat.wMin}–${m.monat.wMed} px, h ${m.monat.hMin}–${m.monat.hMed} px${m.monat.hMin < 44 ? " (ÉCART A9 h<44 `tb-monat-tag`)" : ""}` : "";
+  const ann = breite === 360 ? "annonce A9 ≈39,7 de large" : breite === 390 ? "annonce A9 44×63–79" : "annonce A9 146×56–63";
+  const a9ok = m.monat && (breite === 360 ? m.monat.wMin >= 38 : breite === 390 ? m.monat.wMin >= 43 && m.monat.hMin >= 60 : m.monat.wMin >= 140 && m.monat.hMin >= 55) && m.monat.hMin >= 44;
+  let a9 = m.monat ? ` · cases du mois ${m.monat.n} : l ${m.monat.wMin}–${m.monat.wMed} px, h ${m.monat.hMin}–${m.monat.hMed} px (${ann} : ${a9ok ? "OK" : "ÉCART `tb-monat-tag`"})` : "";
+  if (m.kw) a9 += ` · \`tb-kw-tag\` ${m.kw.n} : l≥${m.kw.wMin} h≥${m.kw.hMin} px${m.kw.wMin < 44 || m.kw.hMin < 44 ? " (ÉCART <44)" : ""} ; \`tb-kw-stunden\` coupées ${m.kw.stundenGekappt}/${m.kw.stundenN}${m.kw.stundenGekappt ? " (ÉCART)" : ""}`;
+  if (m.blatt) a9 += ` · <dialog> ${m.blatt.open ? "ouvert" : "FERMÉ (ÉCART)"} ${m.blatt.w}×${m.blatt.h} / ${m.blatt.iw}×${m.blatt.ih}${m.blatt.w < m.blatt.iw - 2 || m.blatt.h < m.blatt.ih * 0.9 ? " (ne couvre pas l'écran : ÉCART `tb-schreib-blatt`)" : ""}`;
+  if (m.leisteInfo) a9 += ` · \`tb-werkzeugleiste\` ${m.leisteInfo.knoepfe} boutons, ${m.leisteInfo.sw > m.leisteInfo.cw + 1 ? `défile (${m.leisteInfo.sw}>${m.leisteInfo.cw})` : "tient"}`;
+  if (/lesen|nurlesen/.test(name) && m.lesen) a9 += ` · Lesen : ${m.lesen.navis} barre(s) de période, ${m.lesen.koepfe} \`tb-kopf\`, ${m.lesen.reiterReihen} rangée(s) d'onglets, ${m.lesen.h2} h2${m.lesen.navis > 1 || m.lesen.koepfe > 1 || m.lesen.reiterReihen > 0 ? " (ÉCART)" : " (OK)"}`;
+  const zusatzEcart = /ÉCART/.test(a9) ? 1 : 0;
   // libellés
   if (!m.nGekappt) z.push("OK" + a9);
   else z.push(`ÉCART ${m.nGekappt} : ` + m.gekappt.slice(0, 3).map((x) => `« ${x.t} » ${x.sw}>${x.cw} ${fk(x.k)}`).join(" ; ") + a9);
@@ -335,6 +369,8 @@ function bewerten(name, titel, breite, m, konsole, fehler) {
   if (fehler) z.push("ÉCART banc : " + fehler);
   else if (!konsole.length) z.push("OK");
   else z.push(`ÉCART ${konsole.length} : ` + konsole.slice(0, 2).map((c) => "« " + c.replace(/\|/g, "/") + " »").join(" ; "));
+  // les mesures propres (A9, KW, Lesen, dialog) comptent comme un écart de la colonne « libellés » si l'une échoue
+  if (zusatzEcart && z[4].startsWith("OK")) z[4] = "ÉCART" + z[4].slice(2);
   return { name, titel, zellen: z, ecarts: z.filter((c) => c.startsWith("ÉCART")).length };
 }
 
@@ -351,7 +387,7 @@ function schreiben(zeilen, details, meta) {
   L.push(APP ? `- Montage : la VRAIE coque (App.jsx de la copie jetable avec le patch A10), \`/?demo=dispo&tagesbericht=an\`, navigation par le menu (\`[data-view]\`) ; clé \`ui:entete_modell_1123\` ${BAND ? "posée AN comme en prod (bande du Ressort)" : "laissée AUS"} ; onglets Tag/KW/Monat/Jahr par l'onglet gardé (localStorage), jours par ◀ ▶, onglets d'équipe par la bande.` : "");
   if (!APP) L.push("- Montage : le module n'est pas câblé dans App.jsx (A10) ; le banc monte `MeinTagesbericht` / `TagesberichteTeam` dans `.app-bg > main.main > .content` avec la feuille de l'app (`AppStil css`), `?demo=dispo`, `data-theme=dark` pour le sombre.");
   L.push("- Critères : débord = `scrollWidth ≤ innerWidth` (390) · contraste = pire texte visible (hors désactivé) ≥ 4,5:1 · cibles = min(l,h) ≥ 44 px · en-tête = bande du Ressort, pas de `tb-kopf` ni d'onglets propres · libellés = ni scrollWidth > clientWidth (overflow ≠ visible) ni ellipsis · console = aucune erreur.");
-  L.push("", "| capture | débord 390 | contraste | cibles 44 px | en-tête | libellés | console |", "|---|---|---|---|---|---|---|");
+  L.push("", "| capture | débord 390 | contraste | cibles 44 px | en-tête | libellés · mesures propres (mois A9, KW, Lesen, dialog) | console |", "|---|---|---|---|---|---|---|");
   for (const z of zeilen) L.push(`| ${z.name}<br>${z.titel} | ${z.zellen.join(" | ")} |`);
   const total = zeilen.reduce((s, z) => s + z.ecarts, 0);
   L.push("", `**${zeilen.length} captures, ${total} écarts.**`, "", "## Détails (pires valeurs)", "");
