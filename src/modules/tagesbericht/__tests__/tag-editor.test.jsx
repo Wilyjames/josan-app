@@ -237,8 +237,7 @@ describe("② comportement (miniHooks)", async () => {
         eintraege: [
           { thema_id: T1, erledigt: "Karten geprüft", geplant: null, zielbezug: null },
           { thema_id: T2, erledigt: "Belege 1–12 abgeglichen", geplant: null, zielbezug: null },
-          { thema_id: T3, erledigt: null, geplant: null, zielbezug: null },
-          { thema_id: T4, erledigt: null, geplant: null, zielbezug: null },
+          // T3, T4 : vides et jamais écrites → ne partent pas (B1)
         ],
       },
     });
@@ -269,7 +268,7 @@ describe("② comportement (miniHooks)", async () => {
     const { tag } = D.schreib.mock.calls[0][0];
     expect(tag.status).toBeNull();
     expect(tag.eintraege.find((x) => x.thema_id === T1).erledigt).toBeNull();
-    expect(tag.eintraege.find((x) => x.thema_id === T3).zielbezug).toBeNull();
+    expect(tag.eintraege.find((x) => x.thema_id === T3)).toBeUndefined();   // de blancs et jamais écrite : ne part pas (B1)
 
     zuruecksetzen();
     const e2 = el(demoBericht(), DI);
@@ -638,6 +637,104 @@ describe("② comportement (miniHooks)", async () => {
       const b = await rendern(el(demoBericht(), MO, true), R);
       expect(text(b)).not.toContain("Fremder Entwurf");
       expect(finden(b, "data-anker", (v) => String(v).startsWith("tagesbericht.rest"))).toHaveLength(0);
+    });
+  });
+
+  // ④ BANC VISUEL TB.2 ------------------------------------------------------------------------------------
+  describe("④ B1 · jamais une entrée vide jamais écrite (fonction archivée → 42501)", () => {
+    // le double rend, comme le serveur, les entrées qui ont un contenu, plus celles qui existaient déjà
+    const echo = (vorher) => vi.fn(async ({ datum, version, tag }) => {
+      const da = new Set(vorher);
+      const eintraege = tag.eintraege.filter((x) => da.has(x.thema_id) || x.erledigt || x.geplant || x.zielbezug);
+      eintraege.forEach((x) => da.add(x.thema_id)); vorher.splice(0, vorher.length, ...da);
+      return gespeichert(datum, (version || 0) + 1, { eintraege });
+    });
+    it("n'envoie que les entrées qui ont un contenu, ou qui en avaient un au serveur (pour pouvoir les vider)", async () => {
+      D.schreib = echo([T1]);
+      const e = el(demoBericht(), MO);
+      let b = await rendern(e, R);
+      tippen(feld(b, T2, "erledigt"), "Neu"); b = await rendern(e, R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib.mock.calls[0][0].tag.eintraege.map((x) => x.thema_id)).toEqual([T1, T2]);   // T3, T4 vides : jamais envoyées
+      // vider T1 (au serveur) et T2 (écrite au tour d'avant) : elles partent, en null, pour être vidées
+      tippen(feld(b, T1, "erledigt"), ""); tippen(feld(b, T2, "erledigt"), "  "); await rendern(e, R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib.mock.calls[1][0].tag.eintraege).toEqual([
+        { thema_id: T1, erledigt: null, geplant: null, zielbezug: null },
+        { thema_id: T2, erledigt: null, geplant: null, zielbezug: null },
+      ]);
+    });
+    it("jour neuf : seule la tâche écrite part ; un champ tapé puis vidé avant l'envoi ne part pas", async () => {
+      D.schreib = echo([]);
+      const e = el(demoBericht(), DI);
+      let b = await rendern(e, R);
+      tippen(feld(b, T1, "erledigt"), "x"); tippen(feld(b, T1, "erledigt"), ""); tippen(feld(b, T3, "geplant"), "Postfach");
+      await rendern(e, R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib.mock.calls[0][0].tag.eintraege).toEqual([{ thema_id: T3, erledigt: null, geplant: "Postfach", zielbezug: null }]);
+    });
+  });
+
+  describe("④ B2 · conflit et relecture automatique", () => {
+    const anderes = (version, erledigt) => demoBericht([{ ...demoBericht().tage[0], version, eintraege: [{ thema_id: T2, erledigt, geplant: null, zielbezug: null }] }]);
+    it("(a) après un 40001, la relecture AUTOMATIQUE de hooks.js n'efface jamais le texte tapé : il reste proposé", async () => {
+      umgebung();
+      D.schreib = vi.fn(async () => ({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: "40001" }));
+      let bericht = demoBericht();
+      let b = await rendern(el(bericht, MO), R);
+      tippen(feld(b, T2, "erledigt"), "Mein Text"); await rendern(el(bericht, MO), R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      b = await rendern(el(bericht, MO), R, 1);
+      tippen(feld(b, T2, "erledigt"), "Mein Text, nach dem Konflikt weiter"); await rendern(el(bericht, MO), R, 1);
+      bericht = anderes(5, "Fremder Text");                                // hooks.js relit seul (onError 40001), sans clic
+      b = await rendern(el(bericht, MO), R, 2);
+      const imFeld = feld(b, T2, "erledigt").props.value;
+      const vorgeschlagen = rest(b, T2 + ":erledigt").map((n) => text(n)).join(" ");
+      expect(imFeld === "Mein Text, nach dem Konflikt weiter" || vorgeschlagen.includes("Mein Text, nach dem Konflikt weiter")).toBe(true);
+      expect(text(b)).not.toContain("Ein anderes Gerät war schneller");
+      expect(knopf(b, "Speichern").props.disabled).toBe(false);
+    });
+
+    it("(b) l'autre version relue PENDANT la frappe : après le 40001, l'éditeur ne reste pas coincé en conflit", async () => {
+      umgebung();
+      let bericht = demoBericht();
+      let b = await rendern(el(bericht, MO), R);
+      tippen(feld(b, T2, "erledigt"), "Mein Text"); await rendern(el(bericht, MO), R, 1);
+      bericht = anderes(5, "Fremder Text");                                // relu pendant la frappe (focus, autre écran…)
+      b = await rendern(el(bericht, MO), R, 2);
+      expect(feld(b, T2, "erledigt").props.value).toBe("Mein Text");       // la frappe reste
+      D.schreib = vi.fn(async () => ({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: "40001" }));
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib.mock.calls[0][0].version).toBe(3);
+      // la relecture de hooks.js rend la MÊME version 5, déjà connue : rien ne change dans les props
+      b = await rendern(el(bericht, MO), R, 2);
+      expect(text(b)).not.toContain("Ein anderes Gerät war schneller");
+      expect(feld(b, T2, "erledigt").props.value).toBe("Fremder Text");
+      expect(text(rest(b, T2 + ":erledigt")[0])).toContain("Mein Text");
+      D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, version + 1));
+      restKnopf(b, T2 + ":erledigt", "Übernehmen").props.onClick(); await rendern(el(bericht, MO), R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      expect(D.schreib.mock.calls[0][0].version).toBe(5);
+    });
+
+    it("(b) « Neu laden » relit (tagesberichtNeuLaden) et sort du conflit, même si la relecture ne change pas la version", async () => {
+      umgebung();
+      D.neuLaden = vi.fn(async () => {});
+      D.schreib = vi.fn(async () => ({ fehler: "Ein anderes Gerät war schneller — bitte neu laden", code: "40001" }));
+      const bericht = demoBericht();
+      const e = <TagEditor bericht={bericht} datum={MO} onGespeichert={onGespeichert} />;
+      let b = await rendern(e, R);
+      tippen(feld(b, T2, "erledigt"), "Mein Text"); await rendern(e, R, 1);
+      vi.advanceTimersByTime(1500); await ruhe();
+      b = await rendern(e, R, 1);
+      knopf(b, "Neu laden").props.onClick();
+      expect(D.neuLaden).toHaveBeenCalledTimes(1);
+      await ruhe(); vi.advanceTimersByTime(10); await ruhe();
+      b = await rendern(e, R, 2);
+      expect(text(b)).not.toContain("Ein anderes Gerät war schneller");
+      expect(knopf(b, "Speichern").props.disabled).toBe(false);
+      const imFeld = feld(b, T2, "erledigt").props.value;
+      expect(imFeld === "Mein Text" || text(rest(b, T2 + ":erledigt")[0] || "").includes("Mein Text")).toBe(true);
     });
   });
 });

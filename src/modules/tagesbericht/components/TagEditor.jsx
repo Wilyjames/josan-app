@@ -138,7 +138,10 @@ function startAus(serverTag, serverVersion, schluessel, mitAblage) {
 const leerZuNull = (s) => { const t = s == null ? "" : String(s); return istLeer(t) ? null : t; };
 
 /** p_tag tel que tagesbericht_tag_schreiben l'attend (contrat §2). */
-function pTagAus(entwurf, themaIds) {
+//  Banc visuel TB.2 (B1) : une entrée ne part que si elle a un contenu, OU si le serveur en a déjà une
+//  (pour pouvoir la vider). Jamais une entrée vide jamais écrite : la tâche d'une fonction archivée
+//  depuis ferait tomber CHAQUE enregistrement du jour en 42501.
+function pTagAus(entwurf, themaIds, geschrieben) {
   const ids = [...new Set([...themaIds, ...Object.keys(entwurf.eintraege)])];
   return {
     status: entwurf.status || null,
@@ -147,9 +150,12 @@ function pTagAus(entwurf, themaIds) {
     eintraege: ids.map((id) => {
       const e = entwurf.eintraege[id] || {};
       return { thema_id: id, erledigt: leerZuNull(e.erledigt), geplant: leerZuNull(e.geplant), zielbezug: leerZuNull(e.zielbezug) };
-    }),
+    }).filter((x) => x.erledigt !== null || x.geplant !== null || x.zielbezug !== null || (geschrieben && geschrieben.has(x.thema_id))),
   };
 }
+
+/** Les tâches qui ont une entrée au serveur ce jour-là (rendue par lesen ou par l'écriture). */
+const geschriebenAus = (tag) => new Set(((tag && tag.eintraege) || []).map((e) => e && e.thema_id).filter(Boolean));
 
 const hatText = (entwurf) => Object.values(entwurf.eintraege).some((e) => FELD_KEYS.some((k) => leerZuNull(e && e[k]) !== null));
 
@@ -226,7 +232,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   const box = useRef(null);
   if (box.current === null) {
     box.current = { entwurf: start.entwurf, version: serverVersion, serverVersion, datum, schluessel, dirty: start.dirty, beruehrt: new Set(start.beruehrt),
-      laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null, planen: null };
+      geschrieben: geschriebenAus(serverTag), serverTag,
+      laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null, planen: null, aufsetzen: null };
   }
 
   const speichern = async () => {
@@ -238,7 +245,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (offline()) { setStand("offline"); return; }             // le brouillon local attend l'événement online
     if (z.laeuft) { z.nochmal = true; return; }
     const gesendet = z.entwurf, tagDatum = z.datum;
-    const tag = imVoraus ? { status: gesendet.status || null, von: null, bis: null, eintraege: [] } : pTagAus(gesendet, themaIds);
+    const tag = imVoraus ? { status: gesendet.status || null, von: null, bis: null, eintraege: [] } : pTagAus(gesendet, themaIds, z.geschrieben);
     z.laeuft = true;
     setStand("speichert");
     let res, err;
@@ -250,6 +257,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       z.nochmal = false;
       if (out.code === KONFLIKT) {
         z.konflikt = true;
+        // B2 (b) : la version de l'autre appareil est DÉJÀ relue (pendant la frappe) — la relecture de
+        // hooks.js ne changera rien aux props ; on repart d'elle tout de suite, la saisie proposée.
+        if (z.serverVersion !== z.version && z.aufsetzen) { z.aufsetzen(); return; }
         if (z.timer) { clearTimeout(z.timer); z.timer = null; }
         setFehler(null);
         setStand("konflikt");
@@ -262,6 +272,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
       return;
     }
     if (out.tag.version != null) z.version = out.tag.version;
+    for (const id of geschriebenAus(out.tag)) z.geschrieben.add(id);
     setNachgetragen(!!out.tag.nachgetragen);
     setFehler(null);
     if (z.entwurf === gesendet) { z.dirty = false; z.beruehrt.clear(); ablageLoeschen(z.schluessel); setStand("gespeichert"); }
@@ -285,7 +296,24 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     z.timer = setTimeout(() => { z.timer = null; if (z.speichern) z.speichern(); }, PAUSE_MS);
   };
 
-  useEffect(() => { box.current.speichern = speichern; box.current.planen = planen; });
+  /** Repartir du serveur relu (z.serverTag) : il fait foi dans les champs ; ce qui avait été tapé et
+   *  diffère est PROPOSÉ sous ses champs (rest), jamais appliqué seul. Sort du conflit. */
+  const aufsetzen = () => {
+    const z = box.current;
+    const st = z.serverTag;
+    const server = entwurfAus(st);
+    const neuRest = restAus(z.entwurf, [...z.beruehrt], server);
+    if (z.timer) { clearTimeout(z.timer); z.timer = null; }
+    Object.assign(z, { version: z.serverVersion, dirty: false, beruehrt: new Set(), konflikt: false, nochmal: false, letztes: "",
+      entwurf: server, geschrieben: geschriebenAus(st) });
+    setEntwurf(server);
+    setRest((alt) => (neuRest ? { ...(alt || {}), ...neuRest } : alt));
+    setStand("gespeichert");
+    setFehler(null);
+    setNachgetragen(!!(st && st.nachgetragen));
+  };
+
+  useEffect(() => { Object.assign(box.current, { speichern, planen, aufsetzen, serverTag }); });
 
   // Un autre jour, ou une version neuve relue du serveur (après « Neu laden », ou d'un autre
   // appareil) : le brouillon repart du serveur — sauf pendant une frappe, et sauf notre propre écho.
@@ -301,16 +329,12 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (!tagWechsel && !z.konflikt && (z.dirty || serverVersion === z.version)) return;
     // Relecture du serveur : il fait foi dans les champs. Après un conflit, ce qui avait été tapé
     // n'est pas jeté : il est PROPOSÉ sous ses champs (rest), jamais appliqué seul.
-    let neu;
-    if (tagWechsel) neu = startAus(serverTag, serverVersion, schluessel, !nurLesen);
-    else {
-      const server = entwurfAus(serverTag);
-      neu = { entwurf: server, dirty: false, beruehrt: [], rest: z.konflikt ? restAus(z.entwurf, [...z.beruehrt], server) : null };
-    }
+    if (!tagWechsel) { aufsetzen(); return; }                  // B2 (a) : la relecture n'efface jamais la frappe
+    const neu = startAus(serverTag, serverVersion, schluessel, !nurLesen);
     Object.assign(z, { datum, schluessel, version: serverVersion, dirty: neu.dirty, beruehrt: new Set(neu.beruehrt),
-      konflikt: false, nochmal: false, letztes: "", entwurf: neu.entwurf });
+      konflikt: false, nochmal: false, letztes: "", entwurf: neu.entwurf, geschrieben: geschriebenAus(serverTag) });
     setEntwurf(z.entwurf);
-    setRest((alt) => (neu.rest || (tagWechsel ? null : alt)));
+    setRest(neu.rest);
     setStand(neu.dirty ? "ungespeichert" : "gespeichert");
     setFehler(null);
     setNachgetragen(!!(serverTag && serverTag.nachgetragen));
@@ -370,10 +394,18 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (!nehmen) { const z = box.current; if (z.dirty) ablegen(); else if (leer) ablageLoeschen(z.schluessel); }
   };
 
+  // « Neu laden » relit (prop, sinon tagesberichtNeuLaden du module) et SORT du conflit : tout de suite si
+  // une version plus neuve est déjà là ; sinon quand la relecture a rendu (même si elle ne change rien).
   const neuLaden = () => {
-    if (typeof onNeuLaden === "function") onNeuLaden(datum);
-    else if (typeof tagesberichtNeuLaden === "function") tagesberichtNeuLaden();   // relecture du module (hooks.js, A3)
+    const z = box.current;
+    let p = null;
+    try {
+      if (typeof onNeuLaden === "function") p = onNeuLaden(datum);
+      else if (typeof tagesberichtNeuLaden === "function") p = tagesberichtNeuLaden();   // relecture du module (hooks.js, A3)
+    } catch { p = null; }
     if (speicher && typeof speicher.zuruecksetzen === "function") speicher.zuruecksetzen();
+    if (z.konflikt && z.serverVersion !== z.version) { aufsetzen(); return; }
+    Promise.resolve(p).then(() => setTimeout(() => { const y = box.current; if (y.konflikt && y.aufsetzen) y.aufsetzen(); }, 0), () => {});
   };
 
   const stunden = sicher(() => tagStunden({ datum, von: entwurf.von, bis: entwurf.bis }), null);
