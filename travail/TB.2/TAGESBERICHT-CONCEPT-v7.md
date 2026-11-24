@@ -236,3 +236,7 @@ L'analyse juridique (BetrVG, DSGVO) est celle des agents T4/T8 ; **elle doit êt
 TB.2 ne programme rien sans votre accord écrit. Après accord : M8.ctrl découpe la première marche (A-fix), TB.2 rejoue la relecture et le banc visuel (`travail/TB.2/banc/banc.cjs`, démo seulement) à chaque « TB INTÉGRATION <sha> », et chaque étape suivante passe par sa clé, son lot, sa relecture M3 et la pose par M8 seul.
 
 droits : concept, relecture, banc visuel — aucune pose
+
+## Additif 25.11 ~00:00Z — décision du propriétaire sur le droit neuf du lot 5
+Question (TB.2, après relecture fbe7554b13, constat N1) : accepter le droit neuf `sonder.tagesbericht_stand` (suivi de saisie par personne, lot 5 rappel QM, clé `tagesbericht:erinnerung`) ?
+Réponse écrite du propriétaire : **« gf qm admin »** → droit neuf ACCEPTÉ, attribué à **geschaeftsfuehrung, qualitaetsmanagement et administrator**. Exception nommée à la règle « aucun droit neuf » du concept, limitée à ce droit. Le lot actuel ne le donne qu'à geschaeftsfuehrung et qualitaetsmanagement : l'administrator est à ajouter (migration, rechteKatalog.js, rechte-saat.mjs, bancs).
