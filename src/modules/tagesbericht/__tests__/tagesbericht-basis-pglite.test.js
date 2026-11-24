@@ -21,6 +21,9 @@
 //     la personne visée est un compte bureau ACTIF (clore / archiver l'affectation d'un parti reste possible)
 //   ⑮ op « signal » refusée en Stufe A (22023) ; ⑯ vertretung_aktiv borné à [heute − 7 ; heute + 90]
 //   ⑰ texte long : 20000 caractères par champ, 20001 → 22023 (check de table aussi)
+//   ⑱ B1 : fonction / tâche / affectation archivée ignorée en lecture (l'entrée passée garde son titre) ;
+//     une entrée vide pour une tâche non permise est ignorée, avec contenu → 42501
+//   ⑲ Q6 : deux titulaires — vertretung_aktiv seulement si TOUS les titulaires en vigueur sont absents
 //   ⑫ l'inverse : aller → retour (les RPC tombent, les données restent) → re-aller (les données se relisent)
 // ============================================================
 import fs from "node:fs";
@@ -304,8 +307,8 @@ describe("Tagesbericht · lot 1 · le serveur", () => {
     const nachher = await eins("select korrekturen k, version from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.bea.sub, tag(-1)]);
     expect(nachher).toEqual({ k: korrVorher, version: 2 });
     expect(await anzahl("tagesbericht_eintraege")).toBe(2);
-    // un rejeu qui porte une tâche interdite reste refusé
-    expect(await code(schreiben("bea", tag(-1), { ...neu, eintraege: [...neu.eintraege, { thema_id: T.ln1 }] }, 2))).toBe("42501");
+    // un rejeu qui porte une tâche interdite AVEC contenu reste refusé (sans contenu : ignorée, voir ⑱c)
+    expect(await code(schreiben("bea", tag(-1), { ...neu, eintraege: [...neu.eintraege, { thema_id: T.ln1, erledigt: "fremd" }] }, 2))).toBe("42501");
   });
 
   it("⑦ nachgetragen pour un jour de plus de 7 jours ; date future → 22023", async () => {
@@ -505,6 +508,113 @@ describe("Tagesbericht · lot 1 · le serveur", () => {
     // la table porte la même borne
     const tid = (await eins("select id from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.bea.sub, tag(-6)])).id;
     expect(await code(q("update public.tagesbericht_eintraege set erledigt = $2 where tag_id = $1", [tid, zuLang]))).toBe("23514");
+  });
+
+  // ⑱ · B1 (banc visuel TB.2) : l'archivé disparaît de la lecture, le passé reste ; une entrée vide n'est pas une faute
+  const FAKT = uid(31), Z_FAKT = uid(32);
+  it("⑱a B1 · fonction archivée : ni elle, ni ses tâches, ni l'affectation ne sont rendues — sauf l'entrée passée, avec son titre", async () => {
+    expect(await stammSchreiben("gf", [
+      { art: "funktion", id: "fakt", name: "Fakturierung", position: 3 },
+      { art: "thema", id: FAKT, funktion_id: "fakt", titel: "Rechnungen prüfen", position: 1, gueltig_ab: tag(-60) },
+      { art: "zuordnung", id: Z_FAKT, profil_id: K.bea.sub, funktion_id: "fakt", rolle: "haupt", gueltig_ab: tag(-60) },
+    ])).toEqual({ angewendet: 3 });
+    await schreiben("bea", tag(-14), { status: "buero", eintraege: [{ thema_id: FAKT, erledigt: "Rechnungen KW geprüft" }] });
+    expect((await lesen("bea", null, tag(-20), tag(0))).funktionen.map((f) => f.id)).toContain("fakt");
+    await stammSchreiben("gf", [{ art: "funktion", id: "fakt", name: "Fakturierung", position: 3, archiviert: true }]);
+    // période SANS entrée : plus rien de « fakt »
+    const ohne = await lesen("bea", null, tag(-10), tag(0));
+    expect(ohne.funktionen.map((f) => f.id)).toEqual(["tank"]);
+    expect(ohne.zuordnungen.map((z) => z.funktion_id)).toEqual(["tank"]);
+    expect(ohne.themen.map((t) => t.id)).not.toContain(FAKT);
+    // période AVEC l'entrée passée : la tâche est rendue avec son titre (et sa fonction pour le grouper),
+    // mais l'affectation archivée non — l'écran ne la propose plus aux autres jours
+    const mit = await lesen("bea", null, tag(-20), tag(0));
+    expect(mit.themen.find((t) => t.id === FAKT)).toMatchObject({ titel: "Rechnungen prüfen", funktion_id: "fakt" });
+    expect(mit.funktionen.find((f) => f.id === "fakt")).toMatchObject({ name: "Fakturierung" });
+    expect(mit.zuordnungen.map((z) => z.funktion_id)).toEqual(["tank"]);
+    expect(mit.tage.find((t) => t.datum === tag(-14)).eintraege).toEqual([{ thema_id: FAKT, erledigt: "Rechnungen KW geprüft", geplant: null, zielbezug: null }]);
+  });
+  it("⑱b B1 · tâche archivée et affectation archivée : ignorées en lecture, l'entrée passée garde son titre", async () => {
+    await stammSchreiben("gf", [{ art: "thema", id: T.tank1, funktion_id: "tank", titel: "Tankbelege prüfen", position: 1, gueltig_ab: tag(-60), archiviert: true }]);
+    try {
+      const b = await lesen("bea", null, tag(-1), tag(0));
+      expect(b.themen.find((t) => t.id === T.tank1), "entrée de J-1 : titre gardé").toMatchObject({ titel: "Tankbelege prüfen" });
+      expect((await lesen("bea", null, tag(0), tag(0))).themen.map((t) => t.id), "aujourd'hui, sans entrée").not.toContain(T.tank1);
+    } finally {
+      await stammSchreiben("gf", [{ art: "thema", id: T.tank1, funktion_id: "tank", titel: "Tankbelege prüfen", position: 1, gueltig_ab: tag(-60) }]);
+    }
+    await stammSchreiben("gf", [{ art: "zuordnung", id: Z.carl_ln, profil_id: K.carl.sub, funktion_id: "ln", rolle: "haupt", gueltig_ab: tag(-60), archiviert: true }]);
+    try {
+      const c = await lesen("carl", null, tag(0), tag(0));
+      expect(c.zuordnungen.map((z) => z.funktion_id)).toEqual(["tank"]);
+      expect(c.funktionen.map((f) => f.id)).toEqual(["tank"]);
+      expect(c.themen.map((t) => t.funktion_id)).not.toContain("ln");
+    } finally {
+      await stammSchreiben("gf", [{ art: "zuordnung", id: Z.carl_ln, profil_id: K.carl.sub, funktion_id: "ln", rolle: "haupt", gueltig_ab: tag(-60) }]);
+    }
+  });
+  it("⑱c B1 · tag_schreiben : une entrée VIDE pour une tâche non permise est ignorée (rien écrit) ; avec contenu → 42501", async () => {
+    const vorher = await anzahl("tagesbericht_eintraege");
+    const r = await schreiben("bea", tag(-15), { status: "buero", eintraege: [
+      { thema_id: T.tank1, erledigt: "Belege" },
+      { thema_id: FAKT, erledigt: null, geplant: null, zielbezug: null },   // fonction archivée
+      { thema_id: T.ln1, erledigt: "", geplant: "  ", zielbezug: null },    // fonction d'un autre
+      { thema_id: uid(77) },                                                // tâche inconnue
+    ] });
+    expect(r.eintraege.map((e) => e.thema_id)).toEqual([T.tank1]);
+    expect(await anzahl("tagesbericht_eintraege")).toBe(vorher + 1);
+    expect(await code(schreiben("bea", tag(-15), { status: "buero", eintraege: [{ thema_id: T.tank1, erledigt: "Belege" }, { thema_id: FAKT, erledigt: "doch" }] }, r.version))).toBe("42501");
+    expect(await code(schreiben("bea", tag(-15), { status: "buero", eintraege: [{ thema_id: T.ln1, zielbezug: "fremd" }] }, r.version))).toBe("42501");
+    expect(await anzahl("tagesbericht_eintraege")).toBe(vorher + 1);
+    // l'écran renvoie tout ce qu'il montre (entrée passée d'une fonction archivée incluse) : l'enregistrement passe
+    const alt = (await lesen("bea", null, tag(-14), tag(-14))).tage[0];
+    const n = await schreiben("bea", tag(-14), { status: "homeoffice", eintraege: [
+      { thema_id: FAKT, erledigt: "Rechnungen KW geprüft" }, { thema_id: T.tank1, erledigt: "" }] }, alt.version);
+    expect(n).toMatchObject({ status: "homeoffice", version: alt.version + 1 });
+  });
+
+  // ⑲ · Q6 (décision du propriétaire, 24.11) : une fonction peut avoir DEUX titulaires en même temps
+  const Z_KASSE = { bea: uid(41), gf: uid(42), carl: uid(43) };
+  const kasseTage = async () => (await lesen("carl", null, tag(-7), tag(0))).vertretung_aktiv
+    .filter((x) => x.funktion_id === "kasse").map((x) => x.datum).sort();
+  it("⑲a Q6 · deux haupt simultanés : aucune contrainte serveur ne l'interdit", async () => {
+    expect(await stammSchreiben("gf", [
+      { art: "funktion", id: "kasse", name: "Kasse", position: 4 },
+      { art: "thema", id: uid(44), funktion_id: "kasse", titel: "Kasse zählen", position: 1, gueltig_ab: tag(-60) },
+      { art: "zuordnung", id: Z_KASSE.bea, profil_id: K.bea.sub, funktion_id: "kasse", rolle: "haupt", gueltig_ab: tag(-60) },
+      { art: "zuordnung", id: Z_KASSE.gf, profil_id: K.gf.sub, funktion_id: "kasse", rolle: "haupt", gueltig_ab: tag(-60) },
+      { art: "zuordnung", id: Z_KASSE.carl, profil_id: K.carl.sub, funktion_id: "kasse", rolle: "vertretung", gueltig_ab: tag(-60) },
+    ])).toEqual({ angewendet: 5 });
+    expect((await eins("select count(*)::int n from public.tagesbericht_zuordnungen where funktion_id = 'kasse' and art = 'haupt' and archiviert_am is null")).n).toBe(2);
+    // ni index unique, ni contrainte d'exclusion sur (fonction, art) — seulement la clé primaire
+    const idx = await q(`select indexname, indexdef from pg_indexes where schemaname = 'public' and tablename = 'tagesbericht_zuordnungen' and indexdef ilike '%unique%'`);
+    expect(idx.map((x) => x.indexname)).toEqual(["tagesbericht_zuordnungen_pkey"]);
+    const con = await q(`select conname, contype from pg_constraint where conrelid = 'public.tagesbericht_zuordnungen'::regclass and contype in ('u', 'x')`);
+    expect(con).toEqual([]);
+    // et chacun écrit la tâche de la fonction le même jour
+    expect((await schreiben("gf", tag(-6), { status: "buero", eintraege: [{ thema_id: uid(44), erledigt: "Kasse gezählt (GF)" }] })).eintraege).toHaveLength(1);
+  });
+  it("⑲b Q6 · deux titulaires, un seul absent → pas de vertretung (le présent couvre la fonction)", async () => {
+    // J-2 : Bea krank, la GF sans jour écrit (= présente) ; J-5 : la GF urlaub, Bea au bureau
+    await schreiben("gf", tag(-5), { status: "urlaub" });
+    const t = await kasseTage();
+    expect(t).not.toContain(tag(-2));
+    expect(t).not.toContain(tag(-5));
+    expect(t).toEqual([]);
+  });
+  it("⑲c Q6 · les deux titulaires absents → vertretung ce jour-là (sans statut)", async () => {
+    await schreiben("gf", tag(-3), { status: "frei" });     // Bea : frei aussi ce jour-là
+    await schreiben("gf", tag(-7), { status: "krank" });    // Bea : urlaub ce jour-là
+    expect(await kasseTage()).toEqual([tag(-7), tag(-3)]);
+    const c = await lesen("carl", null, tag(-7), tag(0));
+    expect(JSON.stringify(c)).not.toMatch(/urlaub|krank|frei/);
+  });
+  it("⑲d Q6 · un seul titulaire absent → vertretung (inchangé)", async () => {
+    const tank = (await lesen("carl", null, tag(-7), tag(0))).vertretung_aktiv.filter((x) => x.funktion_id === "tank").map((x) => x.datum).sort();
+    expect(tank).toEqual([tag(-7), tag(-3), tag(-2)]);
+    // la borne [heute − 7 ; heute + 90] tient toujours : deux absents à J-8 ne sortent pas
+    await schreiben("gf", tag(-8), { status: "urlaub" });   // Bea : urlaub ce jour-là
+    expect((await lesen("carl", null, tag(-10), tag(0))).vertretung_aktiv.map((x) => x.datum)).not.toContain(tag(-8));
   });
 
   it("⑪ tables : RLS activée, aucune policy, aucun droit anon/authenticated ; role_permissions intact ; classes posées", async () => {

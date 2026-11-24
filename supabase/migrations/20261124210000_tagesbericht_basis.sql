@@ -49,10 +49,16 @@
 --    l'affectation existante d'une personne partie.
 --  ⑤d vertretung_aktiv (relecture TB.2) : borné à [heute − 7 ; heute + 90] (Berlin) ∩ la période demandée —
 --    le remplaçant ne reçoit jamais la carte annuelle des absences du titulaire.
+--    Q6 (décision du propriétaire, 24.11) : une fonction peut avoir DEUX titulaires (haupt) en même temps —
+--    aucune contrainte ne l'interdit (ni index unique, ni exclusion sur fonction/art) ; un jour n'est en
+--    vertretung que si TOUS les titulaires en vigueur ce jour-là sont absents (urlaub / krank / frei).
 --  ⑤e TEXTE (ordre du propriétaire, saisie riche) : erledigt / geplant / zielbezug jusqu'à 20000 caractères
 --    chacun (check de table ET tagesbericht_tag_schreiben). Le contenu est du TEXTE (petite syntaxe de mise
 --    en forme du client, jamais d'HTML) : le serveur ne le lit ni ne l'interprète jamais, il le rogne et
 --    le range tel quel.
+--  ⑤f B1 (banc visuel TB.2) : tagesbericht_lesen ne rend rien d'archivé (fonction, tâche, affectation) ;
+--    seule une tâche qui porte déjà une entrée de la période est rendue (avec sa fonction), le passé reste
+--    lisible. tag_schreiben ignore une entrée VIDE pour une tâche non permise ; avec contenu → 42501.
 --  ⑥ RPC :
 --    · tagesbericht_lesen(profil, von, bis)          soi, ou sonder.vollzugriff pour un autre
 --    · tagesbericht_tag_schreiben(datum, tag, version) soi seulement
@@ -356,6 +362,7 @@ declare
   v_konto text := public.tagesbericht_konto();
   v_wer uuid := coalesce(p_profil, auth.uid());
   v_funk text[];
+  v_mit_eintrag uuid[];
 begin
   if v_wer <> auth.uid() and v_konto <> 'leitung' then
     raise exception 'Keine Berechtigung — nur den eigenen Tagesbericht' using errcode = '42501';
@@ -363,38 +370,47 @@ begin
   if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 400 then
     raise exception 'Zeitraum ungültig (höchstens 400 Tage)' using errcode = '22023';
   end if;
+  -- B1 (banc visuel TB.2) : ce qui est archivé (fonction, tâche, affectation) n'est plus rendu, comme dans
+  -- tagesbericht_themen_am ; seule exception : une tâche (et sa fonction) qui porte déjà une ENTRÉE de la
+  -- personne dans la période — le passé reste lisible avec son titre.
   select coalesce(array_agg(distinct z.funktion_id), '{}') into v_funk
     from public.tagesbericht_zuordnungen z
+    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
    where z.profil_id = v_wer and z.archiviert_am is null
      and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von);
+  select coalesce(array_agg(distinct e.thema_id), '{}') into v_mit_eintrag
+    from public.tagesbericht_eintraege e join public.tagesbericht_tage g on g.id = e.tag_id
+   where g.profil_id = v_wer and g.archiviert_am is null and g.datum between p_von and p_bis;
   return jsonb_build_object(
     'profil_id', v_wer,
     'standard', (select e.wert from public.tagesbericht_einstellungen e where e.schluessel = 'standardzeit'),
     'person', (select jsonb_build_object('std_von', to_char(p.std_von, 'HH24:MI'), 'std_bis', to_char(p.std_bis, 'HH24:MI'), 'farbe', p.farbe)
                  from public.tagesbericht_personen p where p.profil_id = v_wer),
     'funktionen', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'name', f.name, 'position', f.position) order by f.position, f.id)
-                              from public.tagesbericht_funktionen f where f.id = any (v_funk)), '[]'::jsonb),
+                              from public.tagesbericht_funktionen f
+                             where f.id = any (v_funk)
+                                or f.id in (select t.funktion_id from public.tagesbericht_themen t where t.id = any (v_mit_eintrag))), '[]'::jsonb),
     'zuordnungen', coalesce((select jsonb_agg(jsonb_build_object('funktion_id', z.funktion_id, 'art', z.art,
                                 'gueltig_ab', z.gueltig_ab, 'gueltig_bis', z.gueltig_bis) order by z.gueltig_ab, z.funktion_id)
                                from public.tagesbericht_zuordnungen z
-                              where z.profil_id = v_wer and z.archiviert_am is null
+                              where z.profil_id = v_wer and z.archiviert_am is null and z.funktion_id = any (v_funk)
                                 and z.gueltig_ab <= p_bis and (z.gueltig_bis is null or z.gueltig_bis >= p_von)), '[]'::jsonb),
     'themen', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'funktion_id', t.funktion_id, 'titel', t.titel,
                            'position', t.position, 'gueltig_ab', t.gueltig_ab, 'gueltig_bis', t.gueltig_bis)
                            order by t.funktion_id, t.position, t.gueltig_ab)
                           from public.tagesbericht_themen t
-                         where t.archiviert_am is null
-                           and ((t.funktion_id = any (v_funk) and t.gueltig_ab <= p_bis and (t.gueltig_bis is null or t.gueltig_bis >= p_von))
-                             or exists (select 1 from public.tagesbericht_eintraege e join public.tagesbericht_tage g on g.id = e.tag_id
-                                         where e.thema_id = t.id and g.profil_id = v_wer and g.archiviert_am is null
-                                           and g.datum between p_von and p_bis))), '[]'::jsonb),
+                         where (t.archiviert_am is null and t.funktion_id = any (v_funk)
+                                and t.gueltig_ab <= p_bis and (t.gueltig_bis is null or t.gueltig_bis >= p_von))
+                            or t.id = any (v_mit_eintrag)), '[]'::jsonb),
     'tage', coalesce((select jsonb_agg(public.tagesbericht_tag_json(g.id) order by g.datum)
                         from public.tagesbericht_tage g
                        where g.profil_id = v_wer and g.archiviert_am is null and g.datum between p_von and p_bis), '[]'::jsonb),
-    -- les jours où la personne REMPLACE : le titulaire de la fonction est absent (sans dire pourquoi),
-    -- bornés à [heute − 7 ; heute + 90] (Berlin) ∩ la période demandée
+    -- les jours où la personne REMPLACE : TOUS les titulaires (haupt) en vigueur ce jour-là sont absents
+    -- (urlaub / krank / frei) — Q6 (24.11) : une fonction peut avoir deux titulaires, un présent la couvre.
+    -- Sans dire pourquoi (jamais le statut), bornés à [heute − 7 ; heute + 90] (Berlin) ∩ la période.
     'vertretung_aktiv', coalesce((select jsonb_agg(distinct jsonb_build_object('funktion_id', z.funktion_id, 'datum', g.datum))
                                     from public.tagesbericht_zuordnungen z
+                                    join public.tagesbericht_funktionen f on f.id = z.funktion_id and f.archiviert_am is null
                                     join public.tagesbericht_zuordnungen h on h.funktion_id = z.funktion_id and h.art = 'haupt'
                                          and h.archiviert_am is null and h.profil_id <> v_wer
                                     join public.tagesbericht_tage g on g.profil_id = h.profil_id and g.archiviert_am is null
@@ -404,7 +420,16 @@ begin
                                      -- relecture TB.2 : jamais la carte annuelle des absences du titulaire
                                      and g.datum between public.tagesbericht_heute() - 7 and public.tagesbericht_heute() + 90
                                      and g.datum >= z.gueltig_ab and (z.gueltig_bis is null or g.datum <= z.gueltig_bis)
-                                     and g.datum >= h.gueltig_ab and (h.gueltig_bis is null or g.datum <= h.gueltig_bis)), '[]'::jsonb)
+                                     and g.datum >= h.gueltig_ab and (h.gueltig_bis is null or g.datum <= h.gueltig_bis)
+                                     -- Q6 : aucun AUTRE titulaire en vigueur ce jour-là n'est présent (sans jour écrit = présent)
+                                     and not exists (
+                                       select 1 from public.tagesbericht_zuordnungen h2
+                                        where h2.funktion_id = z.funktion_id and h2.art = 'haupt' and h2.archiviert_am is null
+                                          and h2.profil_id <> v_wer
+                                          and h2.gueltig_ab <= g.datum and (h2.gueltig_bis is null or h2.gueltig_bis >= g.datum)
+                                          and not exists (select 1 from public.tagesbericht_tage g2
+                                                           where g2.profil_id = h2.profil_id and g2.datum = g.datum
+                                                             and g2.archiviert_am is null and g2.status in ('urlaub', 'krank', 'frei')))), '[]'::jsonb)
   );
 end;
 $$;
@@ -511,15 +536,20 @@ begin
         into v_alt_e
         from public.tagesbericht_eintraege e where e.tag_id = alt.id and e.thema_id = v_thema for update;
     end if;
-    -- une tâche qui a déjà son entrée ce jour-là reste corrigeable (le passé reste visible) ;
-    -- sinon, seulement une tâche d'une de SES fonctions en vigueur ce jour-là
-    if v_alt_e is null and not exists (select 1 from public.tagesbericht_themen_am(ich, p_datum) a where a.thema_id = v_thema) then
-      raise exception 'Diese Aufgabe gehört an diesem Tag nicht zu deinen Funktionen' using errcode = '42501';
-    end if;
     v_neu := jsonb_build_object(
       'erledigt', nullif(btrim(coalesce(v_e ->> 'erledigt', '')), ''),
       'geplant', nullif(btrim(coalesce(v_e ->> 'geplant', '')), ''),
       'zielbezug', nullif(btrim(coalesce(v_e ->> 'zielbezug', '')), ''));
+    -- une tâche qui a déjà son entrée ce jour-là reste corrigeable (le passé reste visible) ;
+    -- sinon, seulement une tâche d'une de SES fonctions en vigueur ce jour-là. B1 (banc visuel TB.2) :
+    -- une entrée VIDE (3 champs null) pour une tâche non permise n'est pas une faute — ignorée, rien écrit ;
+    -- seule une entrée avec contenu donne 42501.
+    if v_alt_e is null and not exists (select 1 from public.tagesbericht_themen_am(ich, p_datum) a where a.thema_id = v_thema) then
+      if v_neu ->> 'erledigt' is null and v_neu ->> 'geplant' is null and v_neu ->> 'zielbezug' is null then
+        continue;
+      end if;
+      raise exception 'Diese Aufgabe gehört an diesem Tag nicht zu deinen Funktionen' using errcode = '42501';
+    end if;
     v_liste := v_liste || jsonb_build_array(jsonb_build_object('thema_id', v_thema, 'alt', v_alt_e, 'neu', v_neu));
   end loop;
 
