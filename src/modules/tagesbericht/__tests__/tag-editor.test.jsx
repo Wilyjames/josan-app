@@ -93,8 +93,10 @@ describe("① rendu réel (react-dom/server)", async () => {
     const h = html(demoBericht(), MO);
     expect(h).toContain("Montag, 23. November 2026");
     expect(h).toContain("KW 48");
-    expect((h.match(/<option value="[a-z]*"/g) || []).length).toBe(11);
-    expect(h).toMatch(/<option value="buero" selected="">Büro<\/option>/);
+    expect(h).not.toContain("<select");                                  // Wortlaut 459 : JosanWahl, jamais le natif
+    const sid = /<label class="tb-feld-label" for="([^"]+-status)"/.exec(h)[1];
+    expect(h).toMatch(new RegExp(`<button[^>]*id="${sid}"[^>]*aria-haspopup="listbox"`));   // le label nomme le bouton de la liste
+    expect(h).toMatch(/class="jw-wert"[^>]*>Büro</);
     expect(h).toContain('aria-live="polite"');
     expect(h).toMatch(/class="tb-tag-stunden">—</);
     expect(h).not.toContain("tb-nachgetragen");
@@ -180,7 +182,7 @@ describe("② comportement (miniHooks)", async () => {
     onGespeichert = vi.fn(); onNeuLaden = vi.fn(); D.neuLaden = vi.fn(); D.zuruecksetzen = vi.fn();
     D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, (version || 0) + 1));
   });
-  afterEach(() => { vi.useRealTimers(); });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
   const el = (b, datum, nurLesen = false) => <TagEditor bericht={b} datum={datum} nurLesen={nurLesen} onGespeichert={onGespeichert} onNeuLaden={onNeuLaden} />;
 
   it("débounce : rien pendant la frappe, UN envoi 1,5 s après la dernière touche, avec la version LUE et p_tag complet", async () => {
@@ -222,8 +224,14 @@ describe("② comportement (miniHooks)", async () => {
     const e = el(demoBericht(), MO);
     let b = await rendern(e, R);
     tippen(feld(b, T1, "erledigt"), ""); tippen(feld(b, T3, "zielbezug"), "   ");
-    const sel = alle(b, (n) => n.type === "select")[0];
-    sel.props.onChange({ target: { value: "" } });
+    // JosanWahl ouverte écoute le « clic à côté » sur document (pas de DOM ici : un document minimal, sans body)
+    vi.stubGlobal("document", { addEventListener() {}, removeEventListener() {} });
+    // le statut passe par JosanWahl : ouvrir la liste (11 lignes : vide + les 10 STATUS), choisir la ligne vide
+    alle(b, (n) => n.type === "button" && String(n.props.id).endsWith("-status"))[0].props.onClick();
+    b = await rendern(e, R, 1);
+    const zeilen = alle(b, (n) => n.props && n.props.role === "option");
+    expect(zeilen.map((z) => z.props["data-wert"])).toEqual(["", "buero", "einsatz", "aussendienst", "bereitschaft", "schulung", "homeoffice", "urlaub", "krank", "frei", "feiertag"]);
+    zeilen[0].props.onClick();
     b = await rendern(e, R, 1);
     knopf(b, "Speichern").props.onClick(); await ruhe();
     const { tag } = D.schreib.mock.calls[0][0];

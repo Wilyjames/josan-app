@@ -5,7 +5,8 @@
 //  (+ onNeuLaden facultatif : relire le Bericht après un conflit 40001, voir plus bas).
 //
 //  CE QU'IL MONTRE.
-//   · L'en-tête du jour : date longue en allemand, KW (kwLabel), statut (liste STATUS + vide),
+//   · L'en-tête du jour : date longue en allemand, KW (kwLabel), statut (liste STATUS + vide, par
+//     JosanWahl : jamais de liste native, Wortlaut 459),
 //     Von/Bis (ZeitWahl), les heures (tagStunden → stundenText), le badge « Nachgetragen ».
 //   · Les blocs par fonction, tels que themenAmTag(bericht, datum) les rend (logic.js, A2) : un
 //     bloc de remplacement porte tb-funktion--vertretung et la mention « Vertretung ».
@@ -36,6 +37,7 @@ import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText } from "..
 import { useTagSpeichern, tagesberichtNeuLaden } from "../hooks.js";
 import ThemaKarte from "./ThemaKarte.jsx";
 import ZeitWahl from "./ZeitWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 
 /** La pause de frappe avant l'enregistrement automatique. */
 const PAUSE_MS = 1500;
@@ -273,9 +275,8 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         ) : (
           <span className="tb-tag-status">
             <label className="tb-feld-label" htmlFor={statusId}>{tt("Status")}</label>{" "}
-            <select
+            <JosanWahl
               id={statusId}
-              className="tb-feld-text"
               value={entwurf.status}
               aria-invalid={statusFehler ? "true" : undefined}
               aria-describedby={statusFehler ? statusId + "-fehler" : undefined}
@@ -283,7 +284,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
             >
               <option value="">{tt("— kein Status —")}</option>
               {STATUS.map((s) => <option key={s.key} value={s.key}>{tt(s.label)}</option>)}
-            </select>
+            </JosanWahl>
             {statusFehler ? <span id={statusId + "-fehler"} className="tb-fehler" role="alert">{statusFehler}</span> : null}
           </span>
         )}
