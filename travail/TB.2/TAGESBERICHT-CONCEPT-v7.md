@@ -1,9 +1,24 @@
-# Tagesbericht · CONCEPT v7 (TB.2, 24.11.2026)
+# Tagesbericht · CONCEPT v7 (TB.2, 24.11.2026) — avec les décisions du propriétaire (§0)
 
 Croisement des 10 axes T1–T10 (bus : `travail/TB.2/concept/T<n>-*.md`, `travail/TB.2/RELECTURE-stufe-a.md`, `travail/M8.ctrl/tagesbericht-css/stufe-a/`).
 Base lue : `claude/nice-brown-3bubyx` @ 20d67e1975 puis @ c3dcefb808 (TB INTÉGRATION).
 **Concept seulement.** Aucune ligne de code de production avant l'accord écrit du propriétaire. Aucun nom de personne, aucun montant, aucune donnée de paie. Les personnes sont désignées par leur rôle.
 Ce qui est décidé dans la v6 n'est pas rouvert (profil principal, fonctions → tâches, trois champs, Jahr/Monat/KW/Tag, GF et admin lisent tout, titulaire + remplaçants datés, `sonder.vollzugriff`, aucun droit neuf, aucun lien paie en Stufe A, une clé par étape).
+
+---
+
+## 0. Décisions du propriétaire (24.11.2026, réponses aux 8 questions du §7)
+
+| Q | Réponse | Conséquence dans le plan |
+|---|---|---|
+| 1 | **Pas de Betriebsrat, pas de Datenschutzbeauftragte** | Pas de codétermination §87/§94 : E4 et F2 ne l'attendent plus. Restent obligatoires : information Art. 13 (A+, signée par la Geschäftsführung), registre VVT (Art. 30) par étape, DSFA (Art. 35) pour F et G. À vérifier par la GF : l'obligation de désigner une DSB (§38 BDSG, à partir de 20 personnes traitant régulièrement des données) — point non tranché ici. |
+| 2 | **« Mein Tagesbericht » remplace le « Bericht an die Leitung » (période Tag)** de Meine Aufgaben | Nouveau lot **A-ersatz** : pour un compte bureau dont `tagesbericht:modul` est « an », la période Tag du Bericht an die Leitung disparaît (`TodoEcke.jsx:153-158`, `koordination/logic.js:694`) et « Berichte » de la GF renvoie vers « Tagesberichte Team ». Clé AUS = app d'hier. Hors module : fichiers de koordination/todo, jeton du coordinateur. Les Berichte déjà écrits restent lisibles. |
+| 3 | **Oui** : pas de `tagesbericht:modul` « an » en prod avant la correction de B1–B4 | Porte de pose pour M8. |
+| 4 | **Les deux** : objectifs de fonction **et** objectifs personnels de développement | E garde l'Entwicklungsziel (convenu en Zielgespräch, sans verdict, sans note ni classement, sans lien prime). Refus inchangés. |
+| 5 | **Conservation selon la proposition** : textes fin d'année + 3 ans ; propositions non reprises 90 j ; brouillons 14 j ; purge réelle à l'échéance | Lot purge (`tagesbericht_aufbewahrung_purgen`, service_role, à blanc par défaut) dans A+ ; sa pose reste un acte de M8, relu par M3. |
+| 6 | **Fonction partagée possible** (deux titulaires en même temps) | D : case « geteilte Funktion » ; la fonction n'est « zu vertreten » que si tous les titulaires sont absents ; sans la case, deux `haupt` qui se chevauchent sont refusés. |
+| 7 | **L'IA ne dérange pas** | F3 (Josan) peut utiliser le modèle de la maison pour le brouillon et la reformulation. Restent : Josan n'écrit jamais seul (proposé, validé par la personne), statut et heures jamais posés par l'IA, aucune donnée de paie envoyée, mention du modèle dans l'information Art. 13, contrat de sous-traitance (Art. 28) avec le fournisseur à vérifier par la GF. |
+| 8 | **Ordre accepté** : A-fix → A+ → F1 → D → C → B → E → F2+ → G | A-ersatz se range avec A+ (avant la clé « an »). OUI M3 toujours requis pour D6, C3, F2b. |
 
 ---
 
