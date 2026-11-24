@@ -72,6 +72,7 @@ import KachelReihe from "../components/KachelReihe.jsx";
 import PersonenKarten, { farbeFuer, monogramm } from "../components/PersonenKarten.jsx";
 import MonatsMatrix, { heatTage, heatStunden } from "../components/MonatsMatrix.jsx";
 import StatusSpiegel, { balkenTeile } from "../components/StatusSpiegel.jsx";
+import { TAGESBERICHT_CSS } from "../../../styles/tagesbericht.js";
 import { REGISTERFARBEN, STATUS } from "../konstanten.js";
 
 // ---------- la forme Team de démo (personnes inventées) ----------
@@ -353,11 +354,19 @@ describe("MonatsMatrix — personne × mois", () => {
     expect(team[3]).toBe(new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(total));
   });
 
-  it("téléphone : chaque grille défile dans son cadre (jamais la page)", () => {
+  it("téléphone : chaque grille défile dans son cadre (jamais la page) — par la feuille, sans style en ligne", () => {
+    // A9b (24.11, banc visuel TB.2) : le défilement passe des styles en ligne à la feuille (src/styles/tagesbericht.js).
     const h = renderToStaticMarkup(<MonatsMatrix art="tage" monate={[{ jahr: 2026, monat: 11, label: "Nov" }]} zeilen={[]} summe={{ proMonat: [{}], gesamt: {} }} />);
-    expect(h).toMatch(/class="tb-matrix"[^>]*style="overflow-x:auto;max-width:100%"/);
+    expect(h).toMatch(/class="tb-matrix"/);
+    expect(h).not.toMatch(/<div class="tb-matrix"[^>]*style=/);
     const s = renderToStaticMarkup(<StatusSpiegel zeilen={[]} />);
-    expect(s).toMatch(/class="tb-spiegel"[^>]*style="overflow-x:auto;max-width:100%"/);
+    expect(s).toMatch(/class="tb-spiegel"/);
+    expect(s).not.toMatch(/<div class="tb-spiegel"[^>]*style=/);
+    for (const k of ["tb-matrix", "tb-spiegel"]) {
+      const regel = TAGESBERICHT_CSS.match(new RegExp("\\n\\." + k + "\\{([^}]*)\\}"));
+      expect(regel && regel[1], k).toMatch(/overflow-x:auto/);
+      expect(regel && regel[1], k).toMatch(/max-width:100%/);
+    }
   });
 });
 

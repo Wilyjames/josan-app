@@ -65,8 +65,8 @@ export default function MonatsMatrix({ titel = "", art = "tage", monate = [], ze
   const heatSumme = (k) => (stunden ? heatStunden(wert(k), maxSumme) : heatTage(k));
 
   return (
-    // style : la mise en page seulement (le défilement dans le cadre), jamais une couleur.
-    <div className="tb-matrix" data-matrix={art} role="region" aria-label={titel} tabIndex={0} style={{ overflowX: "auto", maxWidth: "100%" }}>
+    // le défilement dans le cadre (téléphone) vient de la feuille : .tb-matrix{overflow-x:auto;max-width:100%}
+    <div className="tb-matrix" data-matrix={art} role="region" aria-label={titel} tabIndex={0}>
       <table>
         <thead className="tb-matrix-kopf">
           <tr>

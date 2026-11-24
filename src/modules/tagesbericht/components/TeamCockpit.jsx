@@ -186,7 +186,7 @@ function FilterListe({ daten, filter, onFilter, onPersonOeffnen }) {
   if (!kachel) return null;
   const zeilen = daten.personen.filter((p) => !kachel.nurMitWert || (Number(p.k[kachel.key]) || 0) > 0 || (kachel.daten && p.daten[kachel.daten].length > 0));
   return (
-    <div className="tb-matrix" data-filter={kachel.key} role="region" aria-label={tt(kachel.label)} style={{ overflowX: "auto", maxWidth: "100%" }}>
+    <div className="tb-matrix" data-filter={kachel.key} role="region" aria-label={tt(kachel.label)}>
       <div className="tb-werkzeug">
         <span className="tb-kopf-unter">{tt("Gefiltert")}: {tt(kachel.label)}</span>
         <button type="button" className="tb-knopf" onClick={() => onFilter && onFilter(null)}>{tt("Filter aufheben")}</button>

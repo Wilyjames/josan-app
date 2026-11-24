@@ -21,8 +21,9 @@
 //  (src/modules/tagesbericht/__tests__/styles.test.js), sur la feuille construite.
 //
 //  LE BALISAGE ATTENDU (pour A4–A8) :
-//   · tb-monat : grille de 7 colonnes (8 si des cellules tb-kw-seite y sont) ; enfants
-//     directs = tb-monat-kopf (un par jour de semaine), tb-kw-seite, tb-monat-tag.
+//   · tb-monat : le cadre (div) d'une <table role=grid> (thead tr.tb-monat-kopf ; td > button.tb-monat-tag ;
+//     td.tb-kw-seite > button.tb-knopf) et de sa légende ; tb-jahr-monat : la liste des douze mois
+//     (li > button.tb-jahr-zelle) ; tb-kw : p + div[role=toolbar] > button.tb-kw-tag (lot A9b, 24.11).
 //     Une <table class="tb-monat"> marche aussi.
 //   · tb-matrix / tb-teamkal : le CADRE qui défile ; tb-matrix-zeile / tb-teamkal-zeile
 //     = une rangée (<tr> ou bloc) ; la 1re cellule porte le nom.
@@ -150,44 +151,66 @@ ${STATUS_SEL}{--tb-st-fl:color-mix(in oklab,var(--tb-st) ${TB_FL_HELL}%,var(--fl
 .tb-navi-heute{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--sp-4);border:1px solid color-mix(in oklab,var(--akzent) 55%,var(--linie));border-radius:999px;background:color-mix(in oklab,var(--akzent) 8%,var(--flaeche));color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:650;cursor:pointer}
 
 /* — 4 · L'année : douze mois en cartes — */
-.tb-jahr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));gap:var(--sp-3)}
-.tb-jahr-monat{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:inherit;font:inherit;text-align:left;box-shadow:var(--sh-1);cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
-.tb-jahr-monat:hover{border-color:color-mix(in oklab,var(--akzent) 45%,var(--linie));box-shadow:var(--sh-2)}
-.tb-jahr-monat>:first-child{font-size:var(--fs-sm);font-weight:650;color:var(--tinte)}
-.tb-jahr-monat:has(.tb-jahr-zelle){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.tb-jahr-monat:has(.tb-jahr-zelle)>:not(.tb-jahr-zelle){grid-column:1/-1}
-.tb-jahr-zelle{display:grid;place-items:center;min-width:0;aspect-ratio:1;border-radius:6px;background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--fs-3xs);font-variant-numeric:tabular-nums;line-height:1}
+/* balisage (JahrAnsicht.jsx) : div.tb-jahr > ul.tb-jahr-monat (les douze) > li > button.tb-jahr-zelle.tb-heat-n
+   (strong = le mois, span = les heures, span = la quote) ; puis ul.tb-legende */
+.tb-jahr{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.tb-jahr-monat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-jahr-monat>li{display:flex;min-width:0;margin:0;padding:0}
+.tb-jahr-zelle{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;width:100%;min-width:0;min-height:4.5rem;padding:var(--sp-2) var(--sp-3);box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-xs);font-variant-numeric:tabular-nums;line-height:1.3;text-align:left;cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.tb-jahr-zelle:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie));box-shadow:var(--sh-1)}
+.tb-jahr-zelle>strong{font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word;max-width:100%}
+.tb-jahr-zelle>span{white-space:nowrap}
+.tb-jahr-zelle>span:last-child{font-size:var(--fs-md);font-weight:700}
+.tb-jahr-zelle[aria-current]{border-color:var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent)}
 
 /* — 5 · Le mois : la grille des jours, la colonne KW — */
-.tb-monat:not(table){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
-.tb-monat:not(table):has(>.tb-kw-seite){grid-template-columns:minmax(1.75rem,auto) repeat(7,minmax(0,1fr))}
-table.tb-monat{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
-.tb-monat-kopf{padding:var(--sp-1) 0;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:var(--tx-muted)}
-.tb-kw-seite{display:grid;place-items:center;min-height:var(--tap);padding:0 2px;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.04em;color:var(--akzent-tx);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tb-monat-tag{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:2px;min-width:0;min-height:max(var(--tap),3.5rem);padding:6px;box-sizing:border-box;border:1px solid var(--linie);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:600;font-variant-numeric:tabular-nums;text-align:left;line-height:1.2;cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+/* balisage (MonatKalender.jsx) : div.tb-monat > table[role=grid] (thead tr.tb-monat-kopf : 7 jours + KW ;
+   tbody : 7 td > button.tb-monat-tag, puis td.tb-kw-seite > button.tb-knopf) ; puis ul.tb-legende sous la table */
+.tb-monat{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;max-width:100%}
+.tb-monat>table,table.tb-monat{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px;margin:0}
+.tb-monat>table :is(th,td){padding:0;border:0;background:transparent;vertical-align:top}
+.tb-monat-kopf{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--tx-muted)}
+.tb-monat-kopf>th{padding:var(--sp-1) 0;font-weight:700;text-align:center}
+.tb-monat-kopf>th:last-child{width:6.5rem}
+/* toutes les cases d'une semaine à la même hauteur : la cellule a une hauteur (1px, étirée par la rangée), le bouton la remplit */
+.tb-monat>table td{height:1px}
+.tb-monat td>.tb-monat-tag,.tb-kw-seite>.tb-knopf{width:100%;height:100%}
+.tb-kw-seite{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.02em;color:var(--akzent-tx);font-variant-numeric:tabular-nums}
+.tb-kw-seite:not(td){display:grid;place-items:center;min-height:var(--tap)}
+td.tb-kw-seite{vertical-align:middle}
+.tb-kw-seite>.tb-knopf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;min-width:var(--tap);min-height:max(var(--tap),3.5rem);padding:var(--sp-1) 2px;border-radius:10px;font-size:var(--fs-3xs);line-height:1.2;white-space:normal;text-align:center}
+.tb-kw-seite>.tb-knopf>:first-child{color:var(--akzent-tx);font-weight:700;white-space:nowrap}
+.tb-kw-seite :is(.tb-kw-fortschritt,.tb-kw-stunden){font-size:var(--fs-3xs);font-weight:600;color:var(--tx-body);white-space:normal}
+.tb-monat-tag{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:2px;min-width:0;min-height:max(var(--tap),3.5rem);padding:4px 5px;box-sizing:border-box;border:1px solid var(--linie);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:600;overflow-wrap:break-word;font-variant-numeric:tabular-nums;text-align:left;line-height:1.2;cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
 .tb-monat-tag:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie))}
 .tb-monat-tag--erfasst{border-color:color-mix(in oklab,var(--st-ok) 40%,var(--flaeche));background:color-mix(in oklab,var(--st-ok) 8%,var(--flaeche))}
-.tb-monat-tag.tb-monat-tag--erfasst::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--st-ok)}
 .tb-monat-tag--offen{border-style:dashed;border-color:color-mix(in oklab,var(--st-warn) 60%,var(--flaeche))}
-.tb-monat-tag.tb-monat-tag--offen::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--st-warn)}
 .tb-monat-tag--we{background:var(--flaeche-tief);color:var(--tx-muted)}
 .tb-monat-tag--leer{border-color:transparent;background:transparent;color:var(--tx-muted);cursor:default;box-shadow:none}
 .tb-monat-tag--heute{border-color:var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent)}
 ${mitStatus(".tb-monat-tag")}{background:var(--tb-st-fl);border-color:var(--tb-st-rand);color:var(--tb-st)}
 .tb-monat-tag.tb-monat-tag--heute{border-color:var(--akzent)}
+.tb-monat-tag>small{font-size:var(--fs-3xs);font-weight:600;line-height:1.15}
 
 /* — 6 · La bande KW : sept jours, la progression, les heures — */
-.tb-kw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
-.tb-kw>:not(.tb-kw-tag){grid-column:1/-1}
-.tb-kw-tag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:max(var(--tap),3.75rem);padding:var(--sp-1) 2px;box-sizing:border-box;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-xs);font-weight:600;font-variant-numeric:tabular-nums;text-align:center;line-height:1.2;cursor:pointer;transition:border-color var(--tr-fix)}
+/* balisage (KwLeiste.jsx) : section.tb-kw > p (tb-kw-fortschritt « x / n Tage » · tb-kw-stunden) + div[role=toolbar] > 7 button.tb-kw-tag */
+.tb-kw{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-kw>p{margin:0;font-size:var(--fs-sm);color:var(--tx-body)}
+.tb-kw>[role=toolbar]{display:grid;grid-template-columns:repeat(7,minmax(var(--tap),1fr));gap:4px;min-width:0;max-width:100%;overflow-x:auto}
+.tb-kw-tag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:var(--tap);min-height:max(var(--tap),3.75rem);padding:var(--sp-1) 2px;box-sizing:border-box;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-xs);font-weight:600;font-variant-numeric:tabular-nums;text-align:center;line-height:1.2;overflow-wrap:break-word;hyphens:auto;cursor:pointer;transition:border-color var(--tr-fix)}
 .tb-kw-tag:hover{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie))}
 .tb-kw-tag:is(.tb-reiter-aktiv,[aria-current],[aria-pressed=true],[aria-selected=true]){border-color:var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent)}
+.tb-kw-tag.tb-monat-tag--erfasst{border-color:color-mix(in oklab,var(--st-ok) 40%,var(--flaeche));background:color-mix(in oklab,var(--st-ok) 8%,var(--flaeche))}
+.tb-kw-tag.tb-monat-tag--offen{border-style:dashed;border-color:color-mix(in oklab,var(--st-warn) 60%,var(--flaeche))}
+.tb-kw-tag.tb-monat-tag--we{background:var(--flaeche-tief);color:var(--tx-muted)}
+${mitStatus(".tb-kw-tag")}{background:var(--tb-st-fl);border-color:var(--tb-st-rand);color:var(--tb-st)}
+.tb-kw-tag.tb-monat-tag--heute{border-color:var(--akzent);box-shadow:inset 0 0 0 1px var(--akzent)}
+.tb-kw-tag .tb-kw-stunden{font-size:inherit;white-space:normal}
 progress.tb-kw-fortschritt{appearance:none;-webkit-appearance:none;display:block;width:100%;height:6px;border:0;border-radius:999px;background:var(--linie-weich);color:var(--akzent);overflow:hidden}
 progress.tb-kw-fortschritt::-webkit-progress-bar{background:var(--linie-weich);border-radius:999px}
 progress.tb-kw-fortschritt::-webkit-progress-value{background:var(--akzent);border-radius:999px}
 progress.tb-kw-fortschritt::-moz-progress-bar{background:var(--akzent);border-radius:999px}
-.tb-kw-fortschritt:not(progress){display:block;width:100%;height:6px;border-radius:999px;background:var(--linie-weich);overflow:hidden}
-.tb-kw-fortschritt:not(progress)>*{display:block;height:100%;max-width:100%;border-radius:inherit;background:var(--akzent);transition:width var(--tr-ein)}
+.tb-kw-fortschritt:not(progress){font-weight:650;color:var(--tinte);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tb-kw-stunden{font-size:var(--fs-sm);font-weight:650;color:var(--tinte);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* — 7 · Le jour : l'éditeur, les blocs de fonction, les cartes de tâche — */
@@ -288,6 +311,16 @@ button.tb-heat-4,.tb-heat-4{background:var(--akzent);color:var(--akzent-tinte)}
 .tb-legende-punkt.tb-monat-tag--we{background:var(--flaeche-tief);border:1px solid var(--linie-stark)}
 .tb-legende-punkt.tb-monat-tag--heute{background:transparent;box-shadow:inset 0 0 0 2px var(--akzent)}
 .tb-legende-punkt.tb-monat-tag--leer{background:transparent;border:1px solid var(--linie)}
+.tb-legende-punkt.tb-heat-0{background:var(--flaeche-tief);border:1px solid var(--linie-stark)}
+.tb-legende-punkt.tb-heat-1{background:color-mix(in oklab,var(--akzent) 20%,var(--flaeche))}
+.tb-legende-punkt.tb-heat-2{background:color-mix(in oklab,var(--akzent) 42%,var(--flaeche))}
+.tb-legende-punkt.tb-heat-3{background:color-mix(in oklab,var(--akzent) 70%,var(--flaeche))}
+.tb-legende-punkt.tb-heat-4{background:var(--akzent)}
+/* un point qui porte un glyphe (● ○ ▶, MonatKalender) : le glyphe seul, à la couleur de l'état */
+.tb-legende-punkt:not(:empty){width:auto;min-width:1em;height:auto;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:var(--fs-sm);line-height:1;text-align:center;color:var(--tx-body)}
+.tb-legende-punkt.tb-monat-tag--erfasst:not(:empty){color:var(--st-ok)}
+.tb-legende-punkt.tb-monat-tag--offen:not(:empty){color:var(--st-warn)}
+.tb-legende-punkt.tb-monat-tag--heute:not(:empty){color:var(--akzent-tx)}
 
 /* — 12 · Le calendrier d'équipe : une rangée par personne, le cadre défile — */
 .tb-teamkal{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);-webkit-overflow-scrolling:touch}
@@ -387,11 +420,17 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
 @media(max-width:640px){
   .tb-modul{gap:var(--sp-3)}
   .tb-kopf-titel{font-size:var(--fs-lg)}
-  .tb-monat:not(table){gap:3px}
-  .tb-monat-tag{padding:4px;border-radius:8px;font-size:var(--fs-xs)}
-  .tb-monat-tag.tb-monat-tag--erfasst::after,.tb-monat-tag.tb-monat-tag--offen::after{top:5px;right:5px;width:6px;height:6px}
-  .tb-kw{gap:3px}
-  .tb-kw-tag{border-radius:10px;font-size:var(--fs-3xs)}
+  .tb-navi{display:grid;grid-template-columns:var(--tap) minmax(0,1fr) var(--tap) auto;gap:var(--sp-1)}
+  .tb-navi>:not(.tb-navi-pfeil):not(.tb-navi-heute){font-size:var(--fs-md)}
+  .tb-navi-heute{padding:0 var(--sp-3)}
+  .tb-monat>table,table.tb-monat{border-spacing:2px}
+  .tb-monat-kopf{letter-spacing:.02em}
+  .tb-monat-kopf>th:last-child{width:var(--tap)}
+  .tb-monat-tag{padding:3px 2px;border-radius:8px;font-size:var(--fs-xs);align-items:center;text-align:center}
+  .tb-kw-seite>.tb-knopf{padding:3px 1px;letter-spacing:0}
+  .tb-kw>[role=toolbar]{gap:2px}
+  .tb-kw-tag{padding:var(--sp-1) 1px;border-radius:10px;font-size:var(--fs-3xs)}
+  .tb-jahr-zelle{min-height:4rem}
   .tb-tag-kopf,.tb-funktion{padding:var(--sp-3)}
   .tb-thema{padding:var(--sp-3)}
   .tb-kachel-reihe{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}

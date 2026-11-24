@@ -60,8 +60,8 @@ function Zeile({ id, name, k, summe }) {
  */
 export default function StatusSpiegel({ zeilen = [], summe }) {
   return (
-    // style : le défilement dans le cadre (téléphone), jamais une couleur.
-    <div className="tb-spiegel" role="region" aria-label={tt("Status-Spiegel")} tabIndex={0} style={{ overflowX: "auto", maxWidth: "100%" }}>
+    // le défilement dans le cadre (téléphone) vient de la feuille : .tb-spiegel{overflow-x:auto;max-width:100%}
+    <div className="tb-spiegel" role="region" aria-label={tt("Status-Spiegel")} tabIndex={0}>
       <table>
         <thead className="tb-matrix-kopf">
           <tr>

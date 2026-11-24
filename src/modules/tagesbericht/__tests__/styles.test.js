@@ -423,17 +423,59 @@ describe("⑤ le téléphone d'abord : 44 px, le cadre qui défile, le mouvement
     expect(zelle("tb-status-krank").get("color").wert).toBe("var(--tb-st)");
     expect(zelle("tb-monat-tag--heute").get("box-shadow").wert).toMatch(/var\(--akzent\)/);
     expect(zelle("tb-monat-kopf").get("background").wert).toBe("transparent");
-    const punkt = (...mods) => R.rechnen(PILE("hell", el("ul", "tb-legende"), el("li"), el("span", "tb-legende-punkt", ...mods)), { breite: 390 });
+    // un point VIDE (TeamKalender) : l'état « empty » est donné au résolveur, qui ne le devine pas
+    const punkt = (...mods) => R.rechnen(PILE("hell", el("ul", "tb-legende"), el("li"), { ...el("span", "tb-legende-punkt", ...mods), etat: ["empty"] }), { breite: 390 });
     expect(punkt("tb-monat-tag--erfasst").get("background").wert).toBe("var(--st-ok)");
     expect(punkt("tb-monat-tag--we").get("background").wert).toBe("var(--flaeche-tief)");
     expect(punkt("tb-monat-tag--heute").get("box-shadow").wert).toMatch(/var\(--akzent\)/);
     expect(punkt("tb-status-urlaub").get("background").wert).toMatch(/^var\(--tb-st/);
     expect(punkt("tb-status-urlaub").get("padding-top").wert).toBe("0");
+    // un point qui porte un glyphe (MonatKalender : ● ○ ▶) : le glyphe seul, à la couleur de l'état
+    const glyphe = (...mods) => R.rechnen(PILE("hell", el("ul", "tb-legende"), el("li"), el("span", "tb-legende-punkt", ...mods)), { breite: 390 });
+    expect(glyphe("tb-monat-tag--erfasst").get("background").wert).toBe("transparent");
+    expect(glyphe("tb-monat-tag--erfasst").get("color").wert).toBe("var(--st-ok)");
+    expect(glyphe("tb-monat-tag--offen").get("color").wert).toBe("var(--st-warn)");
+    // et la légende de l'année garde sa chaleur
+    expect(punkt("tb-heat-4").get("background").wert).toBe("var(--akzent)");
+    expect(punkt("tb-heat-2").get("background").wert).toMatch(/var\(--akzent\) 42%/);
     // leurs encres se lisent, clair et sombre
     for (const thema of THEMEN) {
       expect(kon(auswerten("var(--st-ok)", {}, thema), auswerten("color-mix(in oklab,var(--st-ok) 8%,var(--flaeche))", {}, thema)), thema).toBeGreaterThanOrEqual(4.5);
       expect(kon(auswerten("var(--st-warn)", {}, thema), fl(thema)), thema).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  it("A9b · le balisage réel des vues (TB.2 B3/B4) : mois = div > table + légende, année = liste, KW = 7 × 44 px", () => {
+    for (const breite of [360, 390, 1500]) {
+      const monat = R.rechnen(PILE("hell", el("div", "tb-monat")), { breite });
+      expect(monat.get("display").wert, "le cadre du mois n'est plus une grille " + breite).toBe("flex");
+      const tabelle = R.rechnen(PILE("hell", el("div", "tb-monat"), el("table")), { breite });
+      expect(tabelle.get("table-layout").wert).toBe("fixed");
+      expect(tabelle.get("width").wert).toBe("100%");
+      const kwTd = R.rechnen(PILE("hell", el("div", "tb-monat"), el("table"), el("tbody"), el("tr"), el("td", "tb-kw-seite")), { breite });
+      expect(kwTd.get("display"), "une cellule de table reste une cellule").toBeUndefined();
+      const kwKnopf = R.rechnen(PILE("hell", el("td", "tb-kw-seite"), el("button", "tb-knopf")), { breite });
+      expect(kwKnopf.get("min-width").wert).toBe("var(--tap)");
+      expect(kwKnopf.get("white-space").wert).toBe("normal");
+      const leiste = R.rechnen(PILE("hell", el("section", "tb-kw"), { tag: "div", classes: [], attrs: { role: "toolbar" }, etat: [] }), { breite });
+      expect(leiste.get("grid-template-columns").wert).toBe("repeat(7,minmax(var(--tap),1fr))");
+      expect(leiste.get("overflow-x").wert).toBe("auto");
+      const kwTag = R.rechnen(PILE("hell", el("button", "tb-kw-tag")), { breite });
+      expect(kwTag.get("min-width").wert).toBe("var(--tap)");
+      const jahr = R.rechnen(PILE("hell", el("div", "tb-jahr"), el("ul", "tb-jahr-monat")), { breite });
+      expect(jahr.get("display").wert).toBe("grid");
+      expect(jahr.get("list-style").wert).toBe("none");
+      const zelle = R.rechnen(PILE("hell", el("ul", "tb-jahr-monat"), el("li"), el("button", "tb-jahr-zelle")), { breite });
+      expect(zelle.get("width").wert).toBe("100%");
+      const quote = R.rechnen(PILE("hell", el("button", "tb-jahr-zelle"), el("span")), { breite });
+      expect(quote.get("white-space").wert, "« 0 % » n'est jamais coupé").toBe("nowrap");
+    }
+    const kopfKw = (breite) => R.rechnen(PILE("hell", el("table"), el("thead"), el("tr", "tb-monat-kopf"), el("th")), { breite });
+    // (le résolveur ne sait pas :last-child : la règle se lit dans la feuille)
+    expect(TAGESBERICHT_CSS).toMatch(/\.tb-monat-kopf>th:last-child\{width:var\(--tap\)\}/);
+    expect(kopfKw(390).get("text-align").wert).toBe("center");
+    // la colonne KW du mois a ses textes en clair, jamais une barre qui les cache
+    expect(TAGESBERICHT_CSS).not.toMatch(/\.tb-kw-fortschritt:not\(progress\)\{[^}]*height:6px/);
   });
 
   it("les matrices et le calendrier d'équipe défilent dans leur cadre, jamais la page", () => {
