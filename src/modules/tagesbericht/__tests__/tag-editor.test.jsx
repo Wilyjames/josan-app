@@ -68,7 +68,10 @@ function demoBericht(tage) {
   };
 }
 const HEUTE = new Date("2026-11-24T10:00:00Z");   // mardi 24.11.2026, jour de Berlin
-const MI = "2026-11-25";                          // demain : un jour futur
+const MI = "2026-11-25";                          // demain : un jour futur (≤ J+90)
+const GRENZE = "2027-02-22";                      // J+90 : encore une absence à l'avance
+const WEIT = "2027-02-23";                        // J+91 : au-delà, lecture seule
+const VORAUS = "Abwesenheit im Voraus eintragen — Aufgaben erst am Tag selbst";
 const gespeichert = (datum, version, extra = {}) => ({ datum, status: null, von: null, bis: null, version, nachgetragen: false, geaendert_am: "2026-11-24T10:00:00Z", eintraege: [], ...extra });
 
 // ① ------------------------------------------------------------------------------------------------
@@ -80,12 +83,27 @@ describe("① rendu réel (react-dom/server)", async () => {
   beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(HEUTE); });
   afterEach(() => { vi.useRealTimers(); });
 
-  it("jour futur : lecture forcée (aucun champ, aucun bouton) et le hinweis « Zukünftiger Tag »", () => {
-    const h = html(demoBericht(), MI);
+  it("jour futur ≤ J+90 : seul le statut s'ouvre (absence à l'avance), sans heures ni tâches, avec son hinweis", () => {
+    for (const tag of [MI, GRENZE]) {
+      const h = html(demoBericht(), tag);
+      expect(h, tag).toContain(VORAUS);
+      expect(h, tag).toContain("tb-hinweis tb-hinweis--zukunft");
+      expect(h, tag).not.toMatch(/<(textarea|input|select)\b/);
+      expect(h, tag).toMatch(/<button[^>]*id="[^"]+-status"[^>]*aria-haspopup="listbox"/);
+      expect(h, tag).not.toContain("Tankkarten prüfen");
+      expect(h, tag).not.toContain("tb-tag-stunden");
+      expect(h, tag).not.toContain("tb-funktion");
+      expect(h, tag).not.toContain("Zukünftiger Tag");
+    }
+  });
+
+  it("jour futur > J+90 : lecture forcée (aucun champ, aucun bouton) et le hinweis « Zukünftiger Tag »", () => {
+    const h = html(demoBericht(), WEIT);
     expect(h).toContain("Zukünftiger Tag — Planung bitte unter „Geplant“ am heutigen Tag");
     expect(h).not.toMatch(/<(textarea|input|select|button)\b/);
-    expect(h).toContain("Tankkarten prüfen");
+    expect(h).not.toContain(VORAUS);
     expect(html(demoBericht(), DI)).not.toContain("Zukünftiger Tag");   // aujourd'hui reste éditable
+    expect(html(demoBericht(), DI)).not.toContain(VORAUS);
     expect(html(demoBericht(), DI)).toContain("<textarea");
   });
 
@@ -345,8 +363,27 @@ describe("② comportement (miniHooks)", async () => {
     expect(q).not.toMatch(/location\.reload/);
   });
 
-  it("jour futur : même avec nurLesen=false, rien à saisir, Ctrl+S sans effet, aucun envoi", async () => {
+  it("jour futur ≤ J+90 : statut limité à vide · Urlaub · Frei ; part SANS heures ni entrées, version null", async () => {
+    vi.stubGlobal("document", { addEventListener() {}, removeEventListener() {} });
     const e = el(demoBericht(), MI);
+    let b = await rendern(e, R);
+    expect(alle(b, (n) => ["textarea", "input", "select"].includes(n.type))).toHaveLength(0);
+    alle(b, (n) => n.type === "button" && String(n.props.id).endsWith("-status"))[0].props.onClick();
+    b = await rendern(e, R, 1);
+    const zeilen = alle(b, (n) => n.props && n.props.role === "option");
+    expect(zeilen.map((z) => [z.props["data-wert"], text(z).replace("✓", "")])).toEqual([["", "— kein Status —"], ["urlaub", "Urlaub"], ["frei", "Frei"]]);
+    zeilen[1].props.onClick();
+    await rendern(e, R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    expect(D.schreib).toHaveBeenCalledWith({ datum: MI, version: null, tag: { status: "urlaub", von: null, bis: null, eintraege: [] } });
+    b = await rendern(e, R, 1);
+    expect(text(stand(b))).toBe("Gespeichert");
+    expect(knopf(b, "Speichern").props.disabled).toBe(false);
+  });
+
+  it("jour futur > J+90 : même avec nurLesen=false, rien à saisir, Ctrl+S sans effet, aucun envoi", async () => {
+    const e = el(demoBericht(), WEIT);
     const b = await rendern(e, R);
     expect(alle(b, (n) => ["textarea", "input", "select", "button"].includes(n.type))).toHaveLength(0);
     expect(finden(b, "data-anker", "tagesbericht.zukunft")).toHaveLength(1);

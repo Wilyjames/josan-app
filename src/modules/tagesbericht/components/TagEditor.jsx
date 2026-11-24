@@ -24,14 +24,17 @@
 //     dernier champ touché).
 //   · Une heure incomplète (Von sans Bis, Bis avant Von) ne part pas d'elle-même : le champ le dit.
 //
-//  nurLesen (la GF) : aucun champ éditable, aucun bouton, aucun envoi. Un jour FUTUR (datum > aujourd'hui,
-//  jour de Berlin : heuteIso de lib/dates.js) est toujours en lecture : la planification s'écrit dans
-//  « Geplant » du jour même, et le serveur refuserait la date (22023).
+//  nurLesen (la GF) : aucun champ éditable, aucun bouton, aucun envoi.
+//  Un jour FUTUR (datum > aujourd'hui, jour de Berlin : heuteIso de lib/dates.js) :
+//   · jusqu'à J+VORAUS_TAGE (90) : une absence à l'avance, rien d'autre — seul le statut s'ouvre, limité à
+//     VORAUS_STATUS (Urlaub, Frei) et vide ; ni heures, ni tâches ; p_tag part sans heures ni entrées
+//     (le serveur n'accepte pas plus, relecture TB.2 / T-1) ;
+//   · au-delà : lecture seule ; la planification s'écrit dans « Geplant » du jour même.
 //  Paie : aucun lien. Aucune couleur ici : seulement les classes tb-* du contrat (§4).
 // ============================================================
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
-import { formatFuer, heuteIso } from "../../../lib/dates.js";
+import { formatFuer, heuteIso, berlinTagPlus } from "../../../lib/dates.js";
 import { STATUS, FELDER, statusLabel } from "../konstanten.js";
 import { themenAmTag, tagStunden, zeitVorschlag, kwLabel, stundenText } from "../logic.js";
 import { useTagSpeichern, tagesberichtNeuLaden } from "../hooks.js";
@@ -43,6 +46,9 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamai
 const PAUSE_MS = 1500;
 const FELD_KEYS = FELDER.map((f) => f.key);
 const KONFLIKT = "40001";
+/** Un jour futur jusqu'à J+90 n'accepte qu'une absence à l'avance (serveur, relecture TB.2). */
+const VORAUS_TAGE = 90;
+const VORAUS_STATUS = Object.freeze(["urlaub", "frei"]);
 const UNGUELTIG = "22023";
 
 const tagAusBericht = (bericht, datum) => ((bericht && bericht.tage) || []).find((t) => t && t.datum === datum) || null;
@@ -124,8 +130,10 @@ function langesDatum(datum) {
 const sicher = (f, ersatz) => { try { const v = f(); return v == null ? ersatz : v; } catch { return ersatz; } };
 
 export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = false, onGespeichert, onNeuLaden }) {
-  const zukunft = /^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) && String(datum) > heuteIso();
-  const nurLesen = !!nurLesenProp || zukunft;
+  const heute = heuteIso();
+  const zukunft = /^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) && String(datum) > heute;
+  const imVoraus = zukunft && !nurLesenProp && String(datum) <= berlinTagPlus(heute, VORAUS_TAGE);   // absence à l'avance
+  const nurLesen = !!nurLesenProp || (zukunft && !imVoraus);
   const eigen = useId();
   const basis = "tb-tag-" + String(eigen).replace(/[^a-zA-Z0-9_-]/g, "") + "-" + String(datum || "");
   const speicher = useTagSpeichern();
@@ -155,7 +163,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (!schreib) { setStand("ungespeichert"); setFehler({ ziel: "", text: tt("Nicht gespeichert") }); return; }
     if (z.laeuft) { z.nochmal = true; return; }
     const gesendet = z.entwurf, tagDatum = z.datum;
-    const tag = pTagAus(gesendet, themaIds);
+    const tag = imVoraus ? { status: gesendet.status || null, von: null, bis: null, eintraege: [] } : pTagAus(gesendet, themaIds);
     z.laeuft = true;
     setStand("speichert");
     let res, err;
@@ -239,10 +247,10 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
   };
 
   const stunden = sicher(() => tagStunden({ datum, von: entwurf.von, bis: entwurf.bis }), null);
-  const zeitHinweis = nurLesen ? "" : zeitProblem(entwurf.von, entwurf.bis);
+  const zeitHinweis = nurLesen || imVoraus ? "" : zeitProblem(entwurf.von, entwurf.bis);
   const zeitFehler = fehler && fehler.ziel === "zeit" ? fehler.text : "";
   const statusFehler = fehler && fehler.ziel === "status" ? fehler.text : "";
-  const zeigeVorschlag = !nurLesen && vorschlag && vorschlag.von && vorschlag.bis && !entwurf.von && !entwurf.bis && hatText(entwurf);
+  const zeigeVorschlag = !nurLesen && !imVoraus && vorschlag && vorschlag.von && vorschlag.bis && !entwurf.von && !entwurf.bis && hatText(entwurf);
   const titelId = basis + "-titel";
   const statusId = basis + "-status";
   const zeitHinweisId = basis + "-zeit-hinweis";
@@ -283,12 +291,14 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
               onChange={(e) => { const v = e.target.value; aendern((alt) => ({ ...alt, status: v }), "status"); }}
             >
               <option value="">{tt("— kein Status —")}</option>
-              {STATUS.map((s) => <option key={s.key} value={s.key}>{tt(s.label)}</option>)}
+              {STATUS.filter((s) => !imVoraus || VORAUS_STATUS.includes(s.key) || s.key === entwurf.status)
+                .map((s) => <option key={s.key} value={s.key}>{tt(s.label)}</option>)}
             </JosanWahl>
             {statusFehler ? <span id={statusId + "-fehler"} className="tb-fehler" role="alert">{statusFehler}</span> : null}
           </span>
         )}
 
+        {imVoraus ? null : (<>
         <ZeitWahl id={basis + "-von"} label={tt("Von")} wert={entwurf.von} nurLesen={nurLesen}
           beschrieben={zeitHinweis ? zeitHinweisId : ""}
           onChange={(v) => aendern((alt) => ({ ...alt, von: v }), "zeit")} />
@@ -297,6 +307,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
           onChange={(v) => aendern((alt) => ({ ...alt, bis: v }), "zeit")} />
         <span className="tb-tag-stunden">{stunden == null ? "—" : sicher(() => stundenText(stunden), String(stunden))}</span>
         {zeitHinweis ? <span id={zeitHinweisId} className="tb-hinweis">{zeitHinweis}</span> : null}
+        </>)}
 
         {zeigeVorschlag ? (
           <span className="tb-hinweis" data-anker="tagesbericht.zeitvorschlag">
@@ -309,11 +320,12 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         ) : null}
       </header>
 
-      {zukunft ? <p className="tb-hinweis" data-anker="tagesbericht.zukunft">{tt("Zukünftiger Tag — Planung bitte unter „Geplant“ am heutigen Tag")}</p> : null}
+      {imVoraus ? <p className="tb-hinweis tb-hinweis--zukunft" data-anker="tagesbericht.voraus">{tt("Abwesenheit im Voraus eintragen — Aufgaben erst am Tag selbst")}</p> : null}
+      {zukunft && !imVoraus ? <p className="tb-hinweis tb-hinweis--zukunft" data-anker="tagesbericht.zukunft">{tt("Zukünftiger Tag — Planung bitte unter „Geplant“ am heutigen Tag")}</p> : null}
 
-      {bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
+      {!imVoraus && bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
 
-      {bloecke.map((b, bi) => {
+      {(imVoraus ? [] : bloecke).map((b, bi) => {
         const f = (b && b.funktion) || {};
         const kopfId = basis + "-f-" + String(f.id || bi);
         return (
