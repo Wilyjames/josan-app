@@ -23,7 +23,10 @@
 --      une tâche doit EXISTER, ne pas être archivée, et appartenir à une fonction que la personne a
 --      tenue un jour (haupt ou vertretung, affectation non archivée, à n'importe quelle date) :
 --      la reprise du passé ne se juge pas au jour près ;
---    · un jour qui EXISTE déjà (non archivé) n'est JAMAIS écrasé : il est compté « schon » ;
+--    · un jour qui EXISTE déjà (non archivé) n'est JAMAIS écrasé : il est compté « schon » — aussi quand il
+--      apparaît pendant l'appel (second import simultané, ou la personne dans l'app : l'unicité (profil, jour)
+--      répond 23505, rattrapé ici, jamais rendu brut) ; un champ texte qui n'est pas une chaîne → 22023
+--      « <feld>: Text erwartet », comme tagesbericht_tag_schreiben ;
 --    · un jour vide (ni statut, ni heure, ni texte) n'est pas écrit : compté « uebersprungen » ;
 --    · un jour neuf est écrit avec quelle = 'classeur', nachgetragen = false, version 1 ;
 --    · tout ou rien : une saisie invalide (22023) n'écrit aucun jour de l'appel ;
@@ -133,6 +136,9 @@ begin
       end if;
       v_ids := v_ids || v_thema;
       foreach f in array array['erledigt', 'geplant', 'zielbezug'] loop
+        if jsonb_typeof(v_e -> f) not in ('string', 'null') then
+          raise exception '%: Text erwartet', f using errcode = '22023';
+        end if;
         if length(coalesce(v_e ->> f, '')) > 20000 then
           raise exception '%: höchstens 20000 Zeichen', f using errcode = '22023';
         end if;
@@ -167,19 +173,26 @@ begin
       n_leer := n_leer + 1;
       continue;
     end if;
-    insert into public.tagesbericht_tage (profil_id, datum, status, von, bis, nachgetragen, quelle)
-    values (p_profil, v_datum, v_status, v_von, v_bis, false, 'classeur')
-    returning id into v_tag_id;
-    insert into public.tagesbericht_eintraege (tag_id, thema_id, erledigt, geplant, zielbezug)
-    select v_tag_id, (x ->> 'thema_id')::uuid,
-           nullif(btrim(coalesce(x ->> 'erledigt', '')), ''),
-           nullif(btrim(coalesce(x ->> 'geplant', '')), ''),
-           nullif(btrim(coalesce(x ->> 'zielbezug', '')), '')
-      from jsonb_array_elements(coalesce(v_t -> 'eintraege', '[]'::jsonb)) x
-     where nullif(btrim(coalesce(x ->> 'erledigt', '')), '') is not null
-        or nullif(btrim(coalesce(x ->> 'geplant', '')), '') is not null
-        or nullif(btrim(coalesce(x ->> 'zielbezug', '')), '') is not null;
-    n_neu := n_neu + 1;
+    begin
+      insert into public.tagesbericht_tage (profil_id, datum, status, von, bis, nachgetragen, quelle)
+      values (p_profil, v_datum, v_status, v_von, v_bis, false, 'classeur')
+      returning id into v_tag_id;
+      insert into public.tagesbericht_eintraege (tag_id, thema_id, erledigt, geplant, zielbezug)
+      select v_tag_id, (x ->> 'thema_id')::uuid,
+             nullif(btrim(coalesce(x ->> 'erledigt', '')), ''),
+             nullif(btrim(coalesce(x ->> 'geplant', '')), ''),
+             nullif(btrim(coalesce(x ->> 'zielbezug', '')), '')
+        from jsonb_array_elements(coalesce(v_t -> 'eintraege', '[]'::jsonb)) x
+       where nullif(btrim(coalesce(x ->> 'erledigt', '')), '') is not null
+          or nullif(btrim(coalesce(x ->> 'geplant', '')), '') is not null
+          or nullif(btrim(coalesce(x ->> 'zielbezug', '')), '') is not null;
+      n_neu := n_neu + 1;
+    exception when unique_violation then
+      -- le même jour vient d'être écrit par un autre appel (second import simultané, ou la personne dans
+      -- l'app) : il EXISTE, il n'est pas écrasé — « schon », comme au rejeu. Ce jour seul est défait
+      -- (sous-transaction) ; le reste de l'appel continue.
+      n_schon := n_schon + 1;
+    end;
   end loop;
   return jsonb_build_object('neu', n_neu, 'schon', n_schon, 'uebersprungen', n_leer);
 end;

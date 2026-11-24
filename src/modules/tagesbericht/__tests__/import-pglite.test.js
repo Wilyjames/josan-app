@@ -6,7 +6,8 @@
 //   ③ un jour neuf est importé : quelle = classeur, nachgetragen = false, version 1
 //   ④ un jour qui existe déjà n'est jamais écrasé (« schon ») ; un jour vide est « uebersprungen »
 //   ⑤ le rejeu ne change rien
-//   ⑥ la saisie est jugée (22023), tout ou rien
+//   ⑥ la saisie est jugée (22023), tout ou rien ; un texte qui n'est pas une chaîne → « Text erwartet » ;
+//     un jour écrit pendant l'appel (23505, import simultané) → « schon », jamais 23505 brut
 //   ⑦ l'inverse : aller / retour / re-aller ; aucune donnée perdue, aucun droit ni policy neufs
 //  Données inventées.
 // ============================================================
@@ -191,6 +192,52 @@ describe("Tagesbericht · reprise du classeur, au serveur", () => {
     expect(quelle).toContain("if length(coalesce(v_e ->> f, '')) > 20000 then");
     expect(quelle).toContain("'%: höchstens 20000 Zeichen'");
     expect(quelle).not.toMatch(/> 4000\b/);
+  });
+
+  it("⑥quater un champ texte qui n'est pas une chaîne → 22023 « <feld>: Text erwartet », rien n'est écrit", async () => {
+    const vor = await zaehlen();
+    for (const [feld, wert] of [["erledigt", 42], ["geplant", { text: "x" }], ["zielbezug", ["x"]], ["erledigt", true]]) {
+      const tage = [{ datum: "2026-05-18", status: "buero", eintraege: [{ thema_id: T1, [feld]: wert }] }];
+      let fehler = null;
+      try { await importieren(GF.sub, tom, tage); } catch (e) { fehler = e; }
+      expect(fehler && fehler.code, `${feld}=${JSON.stringify(wert)}`).toBe("22023");
+      expect(fehler.message).toBe(`${feld}: Text erwartet`);
+    }
+    // null et absent restent permis
+    expect(await importieren(GF.sub, tom, [{ datum: "2026-05-18", status: "buero", eintraege: [{ thema_id: T1, erledigt: "ok", geplant: null }] }]))
+      .toEqual({ neu: 1, schon: 0, uebersprungen: 0 });
+    expect((await zaehlen()).t).toBe(vor.t + 1);
+  });
+
+  it("⑥quinquies un jour écrit pendant l'appel (unicité 23505, import simultané) : compté « schon », jamais 23505 brut ; le reste de l'appel passe", async () => {
+    // La course de deux imports se rejoue sur une seule connexion : juste avant l'insertion du jour visé, un
+    // déclencheur pose le même (profil, jour) — l'index unique répond 23505 comme au second de deux appels.
+    await db.exec(`
+      create or replace function public.tb_banc_rivale() returns trigger language plpgsql as $f$
+      begin
+        if new.quelle = 'classeur' and new.datum = date '2026-05-25' and pg_trigger_depth() = 1 then
+          insert into public.tagesbericht_tage (profil_id, datum, status, quelle) values (new.profil_id, new.datum, 'buero', 'classeur');
+        end if;
+        return new;
+      end $f$;
+      create trigger tb_banc_rivale before insert on public.tagesbericht_tage for each row execute function public.tb_banc_rivale();`);
+    try {
+      const vor = await zaehlen();
+      const r = await importieren(GF.sub, tom, [
+        { datum: "2026-05-25", status: "buero", eintraege: [{ thema_id: T1, erledigt: "verloren gegen den Rivalen" }] },
+        { datum: "2026-05-26", status: "buero", eintraege: [{ thema_id: T1, erledigt: "geht durch" }] },
+      ]);
+      expect(r).toEqual({ neu: 1, schon: 1, uebersprungen: 0 });
+      const tage = await tageVon(tom);
+      expect(tage.find((t) => t.datum === "2026-05-26").eintraege[0].erledigt).toBe("geht durch");
+      // le jour perdu est défait seul (sous-transaction) : aucune entrée orpheline
+      expect((await zaehlen()).e).toBe(vor.e + 1);
+      expect((await q("select count(*)::int n from public.tagesbericht_eintraege where erledigt = 'verloren gegen den Rivalen'"))[0].n).toBe(0);
+    } finally {
+      await db.exec("drop trigger tb_banc_rivale on public.tagesbericht_tage; drop function public.tb_banc_rivale();");
+    }
+    const quelle = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    expect(quelle).toMatch(/exception when unique_violation then[\s\S]{0,400}n_schon := n_schon \+ 1;/);
   });
 
   it("⑦ l'inverse : aller / retour / re-aller ; aucune donnée perdue, aucun droit ni policy neufs", async () => {
