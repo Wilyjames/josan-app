@@ -244,8 +244,8 @@ as $$
 $$;
 comment on function public.tagesbericht_an() is
   'Tagesbericht : read_from["tagesbericht:modul"] = "an". Absent = AUS : jede Tagesbericht-RPC lehnt ab.';
-revoke all on function public.tagesbericht_an() from public, anon;
-grant execute on function public.tagesbericht_an() to authenticated, service_role;
+revoke all on function public.tagesbericht_an() from public, anon, authenticated;   -- interne (R1, relecture M8.ersatz-m3) : les RPC SECURITY DEFINER l'appellent comme propriétaires
+grant execute on function public.tagesbericht_an() to service_role;
 
 -- Le jour de Berlin (le bureau écrit en heure locale).
 create or replace function public.tagesbericht_heute()

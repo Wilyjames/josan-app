@@ -38,7 +38,7 @@ const TABELLEN = ["tagesbericht_funktionen", "tagesbericht_themen", "tagesberich
   "tagesbericht_einstellungen", "tagesbericht_tage", "tagesbericht_eintraege", "tagesbericht_signale"];
 const RPC = ["tagesbericht_lesen(uuid,date,date)", "tagesbericht_tag_schreiben(date,jsonb,integer)",
   "tagesbericht_team(date,date)", "tagesbericht_stamm_lesen()", "tagesbericht_stamm_schreiben(jsonb)"];
-const HELFER = ["tagesbericht_konto()", "tagesbericht_heute()", "tagesbericht_themen_am(uuid,date)",
+const HELFER = ["tagesbericht_an()", "tagesbericht_konto()", "tagesbericht_heute()", "tagesbericht_themen_am(uuid,date)",
   "tagesbericht_zeit(text,text)", "tagesbericht_tag_json(uuid)"];
 
 // Les comptes du banc (inventés) — en plus de ceux de _welt.js.
