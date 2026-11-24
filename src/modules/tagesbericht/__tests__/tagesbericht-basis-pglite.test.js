@@ -11,10 +11,16 @@
 //   ⑤ la GF (sonder.vollzugriff, testé AVANT le rôle) lit tout, team, stamm
 //   ⑥ version : dépassée → 40001, rien écrasé ; rejeu identique = sans effet (ni version, ni correction)
 //   ⑦ nachgetragen (> 7 jours) ; date future → 22023 ; corriger un jour écrit à temps ne le marque pas
-//   ⑧ korrekturen garde l'ancienne valeur
+//   ⑧ korrekturen garde l'ancienne valeur du statut et des heures ; d'un texte, rien que « text_geaendert » (Art. 17)
 //   ⑨ vertretung_aktiv : fonction + date quand le titulaire est absent, SANS le statut ; le remplaçant écrit
 //   ⑩ stamm_schreiben tout-ou-rien ; une affectation ne vise qu'un compte bureau ; saisie mal formée → 22023
 //   ⑪ RLS activée, aucune policy, aucun droit de table ; aucun droit role_permissions touché ; classes posées
+//   ⑬ T-1 absence d'avance : urlaub / frei jusqu'à J+90, sans heures ni texte ; tout autre futur → 22023 ;
+//     vertretung_aktiv s'allume ce jour-là chez le remplaçant (aucune lecture du module Urlaub)
+//   ⑭ T-7 op zuordnung : jamais d'autre personne ni d'autre fonction sur une affectation existante ;
+//     la personne visée est un compte bureau ACTIF (clore / archiver l'affectation d'un parti reste possible)
+//   ⑮ op « signal » refusée en Stufe A (22023) ; ⑯ vertretung_aktiv borné à [heute − 7 ; heute + 90]
+//   ⑰ texte long : 20000 caractères par champ, 20001 → 22023 (check de table aussi)
 //   ⑫ l'inverse : aller → retour (les RPC tombent, les données restent) → re-aller (les données se relisent)
 // ============================================================
 import fs from "node:fs";
@@ -195,7 +201,7 @@ describe("Tagesbericht · lot 1 · le serveur", () => {
     // saisie mal formée → 22023
     for (const schlecht of [{ status: "kaffee" }, { von: "08:00" }, { von: "14:00", bis: "08:00" }, { von: "8 Uhr", bis: "9 Uhr" },
       { eintraege: [{ thema_id: "x" }] }, { eintraege: [{ thema_id: T.tank1 }, { thema_id: T.tank1 }] },
-      { eintraege: [{ thema_id: T.tank1, erledigt: "x".repeat(4001) }] }]) {
+      { eintraege: [{ thema_id: T.tank1, erledigt: "x".repeat(20001) }] }]) {
       expect(await code(schreiben("bea", tag(-3), schlecht)), JSON.stringify(schlecht)).toBe("22023");
     }
   });
@@ -320,19 +326,34 @@ describe("Tagesbericht · lot 1 · le serveur", () => {
     expect((await schreiben("bea", tag(-10), { status: "buero", eintraege: [{ thema_id: T.tank1, erledigt: "spät, korrigiert" }] }, 1)).nachgetragen).toBe(true);
   });
 
-  it("⑧ korrekturen garde l'ancienne valeur (statut, heures, texte)", async () => {
-    const k = (await eins("select korrekturen k from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.bea.sub, tag(-1)])).k;
-    expect(k).toEqual([
-      expect.objectContaining({ feld: "zeit", vorher: { von: "08:00", bis: "14:30" } }),
-      expect.objectContaining({ feld: "erledigt", thema_id: T.tank1, vorher: "Belege KW geprüft" }),
-    ]);
+  it("⑧ korrekturen garde l'ancienne valeur du statut et des heures ; d'un texte, seulement qu'il a changé (Art. 17)", async () => {
+    const rueck = async () => (await eins("select korrekturen k from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.bea.sub, tag(-1)])).k;
+    const k = await rueck();
+    expect(k).toHaveLength(2);
+    expect(k[0]).toMatchObject({ feld: "zeit", vorher: { von: "08:00", bis: "14:30" } });
+    expect(Object.keys(k[1]).sort(), "un texte : ni vorher, ni nachher").toEqual(["am", "art", "feld", "thema_id"]);
+    expect(k[1]).toMatchObject({ feld: "erledigt", thema_id: T.tank1, art: "text_geaendert" });
     const v = (await lesen("bea", null, tag(-1), tag(-1))).tage[0].version;
     await schreiben("bea", tag(-1), { status: "homeoffice", von: "08:00", bis: "15:00", eintraege: [{ thema_id: T.tank1, erledigt: "" }] }, v);
-    const k2 = (await eins("select korrekturen k from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.bea.sub, tag(-1)])).k;
+    const k2 = await rueck();
     expect(k2.slice(2)).toEqual([
       expect.objectContaining({ feld: "status", vorher: "buero" }),
-      expect.objectContaining({ feld: "erledigt", thema_id: T.tank1, vorher: "Belege KW geprüft und gebucht" }),
+      { feld: "erledigt", thema_id: T.tank1, art: "text_geaendert", am: expect.any(String) },
     ]);
+  });
+
+  it("⑧b Art. 17 · un texte réécrit ou effacé n'apparaît plus nulle part dans la base du module", async () => {
+    const ALT = "Geheimnis-Altext 4711 bitte vergessen";
+    await schreiben("bea", tag(-5), { status: "buero", eintraege: [{ thema_id: T.tank1, erledigt: ALT, geplant: ALT + " (geplant)", zielbezug: ALT + " (ziel)" }] });
+    const v = (await lesen("bea", null, tag(-5), tag(-5))).tage[0].version;
+    await schreiben("bea", tag(-5), { status: "buero", eintraege: [{ thema_id: T.tank1, erledigt: "neu geschrieben", geplant: "", zielbezug: null }] }, v);
+    for (const t of TABELLEN) {
+      const n = await eins(`select count(*)::int n from public.${t} x where strpos(to_jsonb(x)::text, $1) > 0`, [ALT]);
+      expect(n.n, t).toBe(0);
+    }
+    const k = (await eins("select korrekturen k from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.bea.sub, tag(-5)])).k;
+    expect(k.map((x) => x.feld).sort()).toEqual(["erledigt", "geplant", "zielbezug"]);
+    expect(k.every((x) => x.art === "text_geaendert" && !("vorher" in x))).toBe(true);
   });
 
   it("⑨ vertretung_aktiv : la fonction et la date quand le titulaire est absent, sans le statut ; le remplaçant écrit", async () => {
@@ -352,6 +373,138 @@ describe("Tagesbericht · lot 1 · le serveur", () => {
     expect((await lesen("carl", null, tag(-4), tag(-4))).vertretung_aktiv).toEqual([]);
     // Carl ne lit toujours pas le rapport de Bea
     expect(await code(lesen("carl", K.bea.sub, tag(-2), tag(-2)))).toBe("42501");
+  });
+
+  // ⑬ · T-1 : poser à l'avance un jour d'absence (relecture TB.2)
+  it("⑬a T-1 · futur urlaub accepté (sans heures ni texte), jusqu'à J+90", async () => {
+    expect(await schreiben("bea", tag(3), { status: "urlaub" })).toMatchObject({ datum: tag(3), status: "urlaub",
+      von: null, bis: null, version: 1, nachgetragen: false, eintraege: [] });
+    expect((await schreiben("bea", tag(90), { status: "urlaub", von: "", bis: "", eintraege: [] })).status).toBe("urlaub");
+  });
+  it("⑬b T-1 · futur frei accepté", async () => {
+    expect(await schreiben("bea", tag(4), { status: "frei" })).toMatchObject({ datum: tag(4), status: "frei", version: 1 });
+  });
+  it("⑬c T-1 · futur krank → 22023", async () => {
+    expect(await code(schreiben("bea", tag(5), { status: "krank" }))).toBe("22023");
+  });
+  it("⑬d T-1 · futur avec texte → 22023", async () => {
+    expect(await code(schreiben("bea", tag(6), { status: "urlaub", eintraege: [{ thema_id: T.tank1, erledigt: "vorab" }] }))).toBe("22023");
+    expect(await code(schreiben("bea", tag(6), { status: "frei", eintraege: [{ thema_id: T.tank1, geplant: "nächste Woche" }] }))).toBe("22023");
+  });
+  it("⑬e T-1 · futur avec heures → 22023", async () => {
+    expect(await code(schreiben("bea", tag(6), { status: "urlaub", von: "08:00", bis: "12:00" }))).toBe("22023");
+  });
+  it("⑬f T-1 · J+91 → 22023 ; tout autre statut futur (ou aucun) → 22023 ; rien écrit", async () => {
+    expect(await code(schreiben("bea", tag(91), { status: "urlaub" }))).toBe("22023");
+    for (const st of ["buero", "homeoffice", "feiertag", null]) {
+      expect(await code(schreiben("bea", tag(7), { status: st })), String(st)).toBe("22023");
+    }
+    // un jour futur posé ne devient pas autre chose
+    expect(await code(schreiben("bea", tag(3), { status: "buero" }, 1))).toBe("22023");
+    expect(await code(schreiben("bea", tag(3), { status: "krank" }, 1))).toBe("22023");
+    const n = await eins("select count(*)::int n from public.tagesbericht_tage where profil_id = $1 and datum > $2", [K.bea.sub, tag(0)]);
+    expect(n.n, "J+3, J+4, J+90 seulement").toBe(3);
+    // il se change en l'autre absence d'avance (version tenue)
+    expect((await schreiben("bea", tag(3), { status: "frei" }, 1))).toMatchObject({ status: "frei", version: 2 });
+    expect((await schreiben("bea", tag(3), { status: "urlaub" }, 2))).toMatchObject({ status: "urlaub", version: 3 });
+  });
+  it("⑬g T-1 · vertretung_aktiv rendu ce jour-là chez le remplaçant (sans statut), le remplaçant n'écrit pas d'avance", async () => {
+    const c = await lesen("carl", null, tag(1), tag(10));
+    expect(c.vertretung_aktiv.sort((a, b) => a.datum.localeCompare(b.datum))).toEqual([
+      { funktion_id: "tank", datum: tag(3) }, { funktion_id: "tank", datum: tag(4) }]);
+    expect(JSON.stringify(c)).not.toMatch(/urlaub|frei/);
+    expect((await lesen("carl", null, tag(90), tag(90))).vertretung_aktiv).toEqual([{ funktion_id: "tank", datum: tag(90) }]);
+    // le remplaçant n'écrit pas d'avance (son jour futur n'a ni texte ni heures)
+    expect(await code(schreiben("carl", tag(3), { status: "buero", eintraege: [{ thema_id: T.tank1, erledigt: "vorab" }] }))).toBe("22023");
+  });
+
+  // ⑭ · T-7 : l'op zuordnung (relecture TB.2)
+  it("⑭a T-7 · même id, autre personne → 22023, rien changé", async () => {
+    const op = { art: "zuordnung", id: Z.bea_tank, profil_id: K.carl.sub, funktion_id: "tank", rolle: "haupt", gueltig_ab: tag(-60) };
+    await expect(stammSchreiben("gf", [op])).rejects.toMatchObject({ code: "22023", message: expect.stringMatching(/^Änderung Nr\. 1 ungültig/) });
+    expect(await eins("select profil_id, funktion_id from public.tagesbericht_zuordnungen where id = $1", [Z.bea_tank]))
+      .toEqual({ profil_id: K.bea.sub, funktion_id: "tank" });
+  });
+  it("⑭b T-7 · même id, autre fonction → 22023, rien changé (même au milieu d'un lot valide)", async () => {
+    const ok = { art: "funktion", id: "tank", name: "Tank neu", position: 1 };
+    const op = { art: "zuordnung", id: Z.bea_tank, profil_id: K.bea.sub, funktion_id: "ln", rolle: "haupt", gueltig_ab: tag(-60) };
+    await expect(stammSchreiben("gf", [ok, op])).rejects.toMatchObject({ code: "22023", message: expect.stringMatching(/^Änderung Nr\. 2 ungültig/) });
+    expect(await eins("select funktion_id from public.tagesbericht_zuordnungen where id = $1", [Z.bea_tank])).toEqual({ funktion_id: "tank" });
+    expect((await eins("select name from public.tagesbericht_funktionen where id = 'tank'")).name).toBe("Tank");
+  });
+  it("⑭c T-7 · même id : dates, rolle et archivage changent, personne et fonction restent", async () => {
+    const z = { art: "zuordnung", id: Z.carl_tank_v, profil_id: K.carl.sub, funktion_id: "tank" };
+    expect(await stammSchreiben("gf", [{ ...z, rolle: "haupt", gueltig_ab: tag(-50), gueltig_bis: tag(200) }])).toEqual({ angewendet: 1 });
+    expect(await eins("select art, gueltig_ab::text ab, gueltig_bis::text bis, archiviert_am is null offen from public.tagesbericht_zuordnungen where id = $1", [Z.carl_tank_v]))
+      .toEqual({ art: "haupt", ab: tag(-50), bis: tag(200), offen: true });
+    expect(await stammSchreiben("gf", [{ ...z, rolle: "vertretung", gueltig_ab: tag(-60) }])).toEqual({ angewendet: 1 });
+    expect(await eins("select art, gueltig_bis from public.tagesbericht_zuordnungen where id = $1", [Z.carl_tank_v])).toEqual({ art: "vertretung", gueltig_bis: null });
+  });
+  it("⑭d T-7 · une affectation neuve vise un compte bureau ACTIF, sinon 22023", async () => {
+    const neu = { art: "zuordnung", id: uid(80), profil_id: K.ina.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: tag(0) };
+    await expect(stammSchreiben("gf", [neu])).rejects.toMatchObject({ code: "22023", message: expect.stringMatching(/^Änderung Nr\. 1 ungültig/) });
+    expect(await code(stammSchreiben("gf", [{ ...neu, profil_id: K.mia.sub }])), "Mitarbeiter").toBe("22023");
+    expect(await code(stammSchreiben("gf", [{ ...neu, profil_id: uid(79) }])), "aucun profil").toBe("22023");
+    expect((await eins("select count(*)::int n from public.tagesbericht_zuordnungen where id = $1", [uid(80)])).n).toBe(0);
+  });
+  it("⑭e T-7 · la personne partie (inactive) : on peut clore ou archiver son affectation, rien d'autre", async () => {
+    const z = { art: "zuordnung", id: uid(81), profil_id: K.carl.sub, funktion_id: "ln", rolle: "vertretung", gueltig_ab: tag(-10) };
+    // (carl actif) — une affectation de plus, puis carl part
+    expect(await stammSchreiben("gf", [z])).toEqual({ angewendet: 1 });
+    await q("update public.profiles set aktiv = false where id = $1", [K.carl.sub]);
+    try {
+      expect(await code(stammSchreiben("gf", [{ ...z, rolle: "haupt" }])), "rouvrir / changer : non").toBe("22023");
+      expect(await code(stammSchreiben("gf", [{ ...z, gueltig_ab: tag(-20) }])), "pas de date sans fin").toBe("22023");
+      expect(await stammSchreiben("gf", [{ ...z, gueltig_bis: tag(-1) }]), "clore : oui").toEqual({ angewendet: 1 });
+      expect(await stammSchreiben("gf", [{ ...z, gueltig_bis: tag(-1), archiviert: true }]), "archiver : oui").toEqual({ angewendet: 1 });
+      expect(await eins("select art, gueltig_bis::text bis, archiviert_am is not null arch from public.tagesbericht_zuordnungen where id = $1", [uid(81)]))
+        .toEqual({ art: "vertretung", bis: tag(-1), arch: true });
+    } finally {
+      await q("update public.profiles set aktiv = true where id = $1", [K.carl.sub]);
+    }
+  });
+
+  it("⑮ op « signal » refusée en Stufe A → 22023 « Signale kommen erst mit Stufe C », la table reste vide", async () => {
+    const sig = { art: "signal", typ: "baustelle_rueckfrage", funktion_id: "tank", thema_id: T.tank1, aktiv: true };
+    await expect(stammSchreiben("gf", [sig])).rejects.toMatchObject({ code: "22023",
+      message: expect.stringMatching(/^Änderung Nr\. 1 ungültig — Signale kommen erst mit Stufe C/) });
+    await expect(stammSchreiben("gf", [{ art: "funktion", id: "tank", name: "Tank", position: 1 }, { art: "signal", typ: "lohn_abrechnung", funktion_id: "tank" }]))
+      .rejects.toMatchObject({ code: "22023", message: expect.stringMatching(/^Änderung Nr\. 2 ungültig/) });
+    expect(await anzahl("tagesbericht_signale")).toBe(0);
+    expect((await stammLesen("gf")).signale).toEqual([]);
+  });
+
+  it("⑯ vertretung_aktiv borné à [heute − 7 ; heute + 90] : une absence à heute − 30 n'apparaît pas", async () => {
+    await schreiben("bea", tag(-30), { status: "urlaub" });
+    await schreiben("bea", tag(-8), { status: "urlaub" });
+    await schreiben("bea", tag(-7), { status: "urlaub" });
+    const c = await lesen("carl", null, tag(-60), tag(100));
+    const daten = c.vertretung_aktiv.map((x) => x.datum).sort();
+    expect(daten).not.toContain(tag(-30));
+    expect(daten).not.toContain(tag(-8));
+    expect(daten).toEqual([tag(-7), tag(-3), tag(-2), tag(3), tag(4), tag(90)]);
+    expect((await lesen("carl", null, tag(-40), tag(-20))).vertretung_aktiv, "période toute passée").toEqual([]);
+    // la GF, qui lit le rapport de Carl, ne reçoit pas davantage
+    expect((await lesen("gf", K.carl.sub, tag(-60), tag(100))).vertretung_aktiv.map((x) => x.datum).sort()).toEqual(daten);
+  });
+
+  it("⑰ texte long : 20000 caractères par champ acceptés (rangés tels quels), 20001 → 22023", async () => {
+    // une petite syntaxe de mise en forme (paragraphes, souligné, surligneur) : le serveur n'y touche pas
+    const stueck = "Absatz mit __unterstrichen__ und ==markiert==.\n\n";
+    const lang = (stueck.repeat(Math.ceil(20000 / stueck.length)) + "<b>kein HTML</b>").slice(-20000);
+    expect(lang).toHaveLength(20000);
+    const r = await schreiben("bea", tag(-6), { status: "buero", eintraege: [{ thema_id: T.tank1, erledigt: lang, geplant: lang, zielbezug: lang }] });
+    expect(r.eintraege[0].erledigt.length).toBe(lang.trim().length);
+    expect(r.eintraege[0].geplant).toBe(lang.trim());
+    const zuLang = "y".repeat(20001);
+    for (const f of ["erledigt", "geplant", "zielbezug"]) {
+      await expect(schreiben("bea", tag(-6), { status: "buero", eintraege: [{ thema_id: T.tank1, [f]: zuLang }] }, r.version))
+        .rejects.toMatchObject({ code: "22023", message: `${f}: höchstens 20000 Zeichen` });
+    }
+    expect((await lesen("bea", null, tag(-6), tag(-6))).tage[0].version, "rien écrit").toBe(r.version);
+    // la table porte la même borne
+    const tid = (await eins("select id from public.tagesbericht_tage where profil_id = $1 and datum = $2", [K.bea.sub, tag(-6)])).id;
+    expect(await code(q("update public.tagesbericht_eintraege set erledigt = $2 where tag_id = $1", [tid, zuLang]))).toBe("23514");
   });
 
   it("⑪ tables : RLS activée, aucune policy, aucun droit anon/authenticated ; role_permissions intact ; classes posées", async () => {

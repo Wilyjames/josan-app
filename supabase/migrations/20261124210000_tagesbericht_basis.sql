@@ -10,7 +10,8 @@
 --
 -- CE QUE CE FICHIER POSE (rejouable ; AUCUNE donnée existante touchée ; AUCUN droit neuf ou retiré) :
 --  ① les tables, toutes RLS ACTIVÉE, AUCUNE policy, tout REVOKÉ (seules les RPC ci-dessous y vont) ;
---    jamais de DELETE : `archiviert_am` ; chaque correction garde l'ancienne valeur (`korrekturen`).
+--    jamais de DELETE : `archiviert_am` ; `korrekturen` garde l'ancienne valeur du statut et de von/bis ;
+--    d'un texte (erledigt, geplant, zielbezug) SEULEMENT qu'il a changé, jamais son contenu (DSGVO Art. 17).
 --    · tagesbericht_funktionen      une fonction du bureau (« tank », « ln », « verwaltung »…)
 --    · tagesbericht_themen          ses tâches, DATÉES (gueltig_ab / gueltig_bis) : une tâche renommée
 --                                   ou retirée garde son passé, les jours anciens gardent leurs tâches
@@ -20,7 +21,8 @@
 --    · tagesbericht_tage            un jour d'une personne : statut, von / bis, version
 --    · tagesbericht_eintraege       une tâche d'un jour : erledigt, geplant, zielbezug
 --    · tagesbericht_signale         la correspondance type de signal → fonction → tâche. VIDE ici,
---                                   lue par AUCUNE RPC de ce lot : elle sert l'étape C (réserve de la KW).
+--                                   lue par AUCUNE RPC de ce lot : elle sert l'étape C (réserve de la KW) ;
+--                                   l'op « signal » de stamm_schreiben est REFUSÉE en Stufe A (22023).
 --  ② l'interrupteur read_from["tagesbericht:modul"] = "an" ; ABSENT = AUS : toute RPC refuse (42501).
 --  ③ QUI (tagesbericht_konto, dans cet ordre — relecture M3) :
 --    · profil existant et ACTIF, sinon 42501 ;
@@ -39,6 +41,18 @@
 --    Deux jours neufs simultanés : le second reçoit 40001 (et non une violation d'unicité).
 --  ⑤ `nachgetragen` : posé quand un jour DEVIENT saisi (un texte, ou urlaub/krank/frei) plus de 7 jours
 --    après sa date ; corriger plus tard un jour saisi à temps ne le pose pas ; posé, il reste.
+--  ⑤b T-1 (relecture TB.2) : un jour FUTUR (≤ 90 jours, Berlin) n'accepte qu'une absence posée d'avance,
+--    'urlaub' ou 'frei' (jamais 'krank'), sans heures ni texte ; tout autre futur → 22023. Aucune lecture
+--    du module Urlaub / Abwesenheit.
+--  ⑤c T-7 (relecture TB.2) : l'op zuordnung ne réécrit jamais profil_id ni funktion_id d'une affectation
+--    existante (22023) ; la personne visée est un compte bureau ACTIF (22023), sauf pour clore ou archiver
+--    l'affectation existante d'une personne partie.
+--  ⑤d vertretung_aktiv (relecture TB.2) : borné à [heute − 7 ; heute + 90] (Berlin) ∩ la période demandée —
+--    le remplaçant ne reçoit jamais la carte annuelle des absences du titulaire.
+--  ⑤e TEXTE (ordre du propriétaire, saisie riche) : erledigt / geplant / zielbezug jusqu'à 20000 caractères
+--    chacun (check de table ET tagesbericht_tag_schreiben). Le contenu est du TEXTE (petite syntaxe de mise
+--    en forme du client, jamais d'HTML) : le serveur ne le lit ni ne l'interprète jamais, il le rogne et
+--    le range tel quel.
 --  ⑥ RPC :
 --    · tagesbericht_lesen(profil, von, bis)          soi, ou sonder.vollzugriff pour un autre
 --    · tagesbericht_tag_schreiben(datum, tag, version) soi seulement
@@ -152,9 +166,9 @@ create table if not exists public.tagesbericht_eintraege (
   id            uuid primary key default gen_random_uuid(),
   tag_id        uuid not null references public.tagesbericht_tage (id),
   thema_id      uuid not null references public.tagesbericht_themen (id),
-  erledigt      text check (erledigt is null or length(erledigt) <= 4000),
-  geplant       text check (geplant is null or length(geplant) <= 4000),
-  zielbezug     text check (zielbezug is null or length(zielbezug) <= 4000),
+  erledigt      text check (erledigt is null or length(erledigt) <= 20000),
+  geplant       text check (geplant is null or length(geplant) <= 20000),
+  zielbezug     text check (zielbezug is null or length(zielbezug) <= 20000),
   geaendert_am  timestamptz not null default now(),
   unique (tag_id, thema_id)
 );
@@ -377,7 +391,8 @@ begin
     'tage', coalesce((select jsonb_agg(public.tagesbericht_tag_json(g.id) order by g.datum)
                         from public.tagesbericht_tage g
                        where g.profil_id = v_wer and g.archiviert_am is null and g.datum between p_von and p_bis), '[]'::jsonb),
-    -- les jours où la personne REMPLACE : le titulaire de la fonction est absent (sans dire pourquoi)
+    -- les jours où la personne REMPLACE : le titulaire de la fonction est absent (sans dire pourquoi),
+    -- bornés à [heute − 7 ; heute + 90] (Berlin) ∩ la période demandée
     'vertretung_aktiv', coalesce((select jsonb_agg(distinct jsonb_build_object('funktion_id', z.funktion_id, 'datum', g.datum))
                                     from public.tagesbericht_zuordnungen z
                                     join public.tagesbericht_zuordnungen h on h.funktion_id = z.funktion_id and h.art = 'haupt'
@@ -386,6 +401,8 @@ begin
                                          and g.status in ('urlaub', 'krank', 'frei')
                                    where z.profil_id = v_wer and z.art = 'vertretung' and z.archiviert_am is null
                                      and g.datum between p_von and p_bis
+                                     -- relecture TB.2 : jamais la carte annuelle des absences du titulaire
+                                     and g.datum between public.tagesbericht_heute() - 7 and public.tagesbericht_heute() + 90
                                      and g.datum >= z.gueltig_ab and (z.gueltig_bis is null or g.datum <= z.gueltig_bis)
                                      and g.datum >= h.gueltig_ab and (h.gueltig_bis is null or g.datum <= h.gueltig_bis)), '[]'::jsonb)
   );
@@ -429,8 +446,8 @@ declare
 begin
   perform public.tagesbericht_konto();
   v_heute := public.tagesbericht_heute();
-  if p_datum is null or p_datum < date '2026-01-01' or p_datum > v_heute then
-    raise exception 'Datum ungültig — höchstens heute' using errcode = '22023';
+  if p_datum is null or p_datum < date '2026-01-01' or p_datum > v_heute + 90 then
+    raise exception 'Datum ungültig — bis heute, oder höchstens 90 Tage im Voraus (Urlaub, Frei)' using errcode = '22023';
   end if;
   if p_tag is null or jsonb_typeof(p_tag) <> 'object' then
     raise exception 'Eingabe ungültig — kein Tag' using errcode = '22023';
@@ -450,6 +467,16 @@ begin
   end if;
   if p_tag ? 'eintraege' and (jsonb_typeof(p_tag -> 'eintraege') <> 'array' or jsonb_array_length(p_tag -> 'eintraege') > 60) then
     raise exception 'Einträge: höchstens 60 Aufgaben' using errcode = '22023';
+  end if;
+  -- T-1 (relecture TB.2) : un jour FUTUR n'est qu'une absence posée d'avance — urlaub ou frei (jamais krank),
+  -- sans heures ni texte, au plus 90 jours devant (Berlin). Ainsi vertretung_aktiv s'allume le jour utile.
+  -- Aucune lecture du module Urlaub / Abwesenheit : c'est la personne qui le pose dans SON rapport.
+  if p_datum > v_heute and (v_status is null or v_status not in ('urlaub', 'frei') or v_von is not null
+      or exists (select 1 from jsonb_array_elements(coalesce(p_tag -> 'eintraege', '[]'::jsonb)) e
+                  where nullif(btrim(coalesce(e.value ->> 'erledigt', '')), '') is not null
+                     or nullif(btrim(coalesce(e.value ->> 'geplant', '')), '') is not null
+                     or nullif(btrim(coalesce(e.value ->> 'zielbezug', '')), '') is not null)) then
+    raise exception 'Im Voraus nur Urlaub oder Frei, ohne Uhrzeit und ohne Text' using errcode = '22023';
   end if;
 
   select * into alt from public.tagesbericht_tage g
@@ -474,8 +501,8 @@ begin
       if jsonb_typeof(v_e -> f) not in ('string', 'null') then
         raise exception '%: Text erwartet', f using errcode = '22023';
       end if;
-      if length(coalesce(v_e ->> f, '')) > 4000 then
-        raise exception '%: höchstens 4000 Zeichen', f using errcode = '22023';
+      if length(coalesce(v_e ->> f, '')) > 20000 then
+        raise exception '%: höchstens 20000 Zeichen', f using errcode = '22023';
       end if;
     end loop;
     v_alt_e := null;
@@ -539,7 +566,9 @@ begin
     end if;
   end if;
 
-  -- 2e passage : écrire ; chaque texte remplacé garde son ancienne valeur dans korrekturen.
+  -- 2e passage : écrire. Un texte remplacé ou effacé laisse dans korrekturen SEULEMENT qu'il a changé
+  -- ({ feld, thema_id, am, art:'text_geaendert' }), JAMAIS son contenu (DSGVO Art. 17 : ce que la personne
+  -- efface disparaît). L'ancienne valeur n'est gardée que pour status et von/bis.
   for v_e in select * from jsonb_array_elements(v_liste) loop
     v_thema := (v_e ->> 'thema_id')::uuid;
     v_alt_e := v_e -> 'alt';
@@ -554,7 +583,7 @@ begin
        or (v_alt_e ->> 'zielbezug') is distinct from (v_neu ->> 'zielbezug') then
       foreach f in array array['erledigt', 'geplant', 'zielbezug'] loop
         if (v_alt_e ->> f) is not null and (v_alt_e ->> f) is distinct from (v_neu ->> f) then
-          v_korr := v_korr || jsonb_build_object('feld', f, 'thema_id', v_thema, 'vorher', v_alt_e ->> f, 'am', now());
+          v_korr := v_korr || jsonb_build_object('feld', f, 'thema_id', v_thema, 'am', now(), 'art', 'text_geaendert');
         end if;
       end loop;
       update public.tagesbericht_eintraege e set erledigt = v_neu ->> 'erledigt', geplant = v_neu ->> 'geplant',
@@ -681,6 +710,10 @@ declare
   v_id uuid;
   v_von time;
   v_bis_t time;
+  v_z public.tagesbericht_zuordnungen;
+  v_role text;
+  v_aktiv boolean;
+  v_arch boolean;
 begin
   if public.tagesbericht_konto() <> 'leitung' then
     raise exception 'Keine Berechtigung' using errcode = '42501';
@@ -726,13 +759,32 @@ begin
          or not exists (select 1 from public.tagesbericht_funktionen f where f.id = o ->> 'funktion_id') then
         raise exception 'Zuordnung: Id, Funktion, Rolle (haupt/vertretung) und gültig ab nötig' using errcode = '22023';
       end if;
-      if not exists (select 1 from public.profiles p where p.id = (o ->> 'profil_id')::uuid and p.role = 'disposition') then
-        raise exception 'Zuordnung: nur ein Büro-Konto' using errcode = '22023';
+      v_arch := coalesce((o ->> 'archiviert')::boolean, false);
+      -- T-7 (relecture TB.2) : une affectation existante ne change JAMAIS de personne ni de fonction
+      -- (l'historique des jours écrits en dépend) ; seulement dates, rolle et archivage.
+      select * into v_z from public.tagesbericht_zuordnungen x where x.id = v_id for update;
+      if v_z.id is not null and (v_z.profil_id is distinct from (o ->> 'profil_id')::uuid
+                                 or v_z.funktion_id is distinct from o ->> 'funktion_id') then
+        raise exception 'Änderung Nr. % ungültig — eine Zuordnung wechselt nie Person oder Funktion (neue Zuordnung anlegen)', n + 1
+          using errcode = '22023';
+      end if;
+      -- la personne visée : un compte bureau ACTIF. Pour une personne partie (inactive), seule l'affectation
+      -- existante peut être close (gueltig_bis) ou archivée — même rolle, même début, jamais rouverte.
+      v_role := null;
+      v_aktiv := null;
+      select p.role, coalesce(p.aktiv, true) into v_role, v_aktiv from public.profiles p where p.id = (o ->> 'profil_id')::uuid;
+      if v_role is distinct from 'disposition' then
+        raise exception 'Änderung Nr. % ungültig — Zuordnung: nur ein Büro-Konto', n + 1 using errcode = '22023';
+      end if;
+      if not v_aktiv and not (v_z.id is not null and o ->> 'rolle' = v_z.art and v_ab = v_z.gueltig_ab
+                              and (v_arch or (v_bis is not null and v_z.archiviert_am is null))) then
+        raise exception 'Änderung Nr. % ungültig — Zuordnung: nur ein aktives Büro-Konto (eine bestehende wird nur beendet oder archiviert)', n + 1
+          using errcode = '22023';
       end if;
       insert into public.tagesbericht_zuordnungen as z (id, profil_id, funktion_id, art, gueltig_ab, gueltig_bis, geaendert_von, archiviert_am)
       values (v_id, (o ->> 'profil_id')::uuid, o ->> 'funktion_id', o ->> 'rolle', v_ab, v_bis, ich,
-              case when (o ->> 'archiviert')::boolean then now() end)
-      on conflict (id) do update set profil_id = excluded.profil_id, funktion_id = excluded.funktion_id, art = excluded.art,
+              case when v_arch then now() end)
+      on conflict (id) do update set art = excluded.art,
         gueltig_ab = excluded.gueltig_ab, gueltig_bis = excluded.gueltig_bis, geaendert_am = now(), geaendert_von = ich,
         archiviert_am = case when (o ->> 'archiviert')::boolean then coalesce(z.archiviert_am, now()) else null end;
     when 'person' then
@@ -752,16 +804,9 @@ begin
       on conflict (profil_id) do update set std_von = excluded.std_von, std_bis = excluded.std_bis, farbe = excluded.farbe,
         geaendert_am = now(), geaendert_von = ich;
     when 'signal' then
-      if coalesce(o ->> 'typ', '') !~ '^[a-z0-9_]{2,60}$'
-         or not exists (select 1 from public.tagesbericht_funktionen f where f.id = o ->> 'funktion_id')
-         or (nullif(o ->> 'thema_id', '') is not null and not exists (
-               select 1 from public.tagesbericht_themen t where t.id = (o ->> 'thema_id')::uuid and t.funktion_id = o ->> 'funktion_id')) then
-        raise exception 'Signal: Typ, Funktion und (optional) eine Aufgabe dieser Funktion nötig' using errcode = '22023';
-      end if;
-      insert into public.tagesbericht_signale as s (typ, funktion_id, thema_id, aktiv, geaendert_von)
-      values (o ->> 'typ', o ->> 'funktion_id', nullif(o ->> 'thema_id', '')::uuid, coalesce((o ->> 'aktiv')::boolean, true), ich)
-      on conflict (typ) do update set funktion_id = excluded.funktion_id, thema_id = excluded.thema_id, aktiv = excluded.aktiv,
-        geaendert_am = now(), geaendert_von = ich;
+      -- relecture TB.2 (DSGVO) : aucun écran de la Stufe A ne s'en sert ; un code libre (même de paie) ne
+      -- doit pas entrer. Refusée entièrement ; la table reste vide jusqu'à la Stufe C.
+      raise exception 'Änderung Nr. % ungültig — Signale kommen erst mit Stufe C', n + 1 using errcode = '22023';
     when 'einstellung' then
       if o ->> 'schluessel' is distinct from 'standardzeit' then
         raise exception 'Einstellung unbekannt' using errcode = '22023';
