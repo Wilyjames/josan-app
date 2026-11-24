@@ -1,0 +1,279 @@
+// ============================================================
+//  TAGESBERICHT · A10 — LE CÂBLAGE DE LA COQUE (docs/tagesbericht/A10-APP-PATCH.md) et LA PORTE (index.js).
+//  App.jsx se prend par jeton : A10 livre les remplacements exacts, ce banc les rejoue.
+//   ① le patch se pose : chaque « avant » est la ligne N d'App.jsx (ou chaque « après » une fois posé),
+//     remplacement seul (le nombre de lignes ne bouge pas), les épingles des autres bancs tiennent
+//   ② clé AUS : la session (menu, écran) et la nav peinte sont celles d'hier, à l'identique
+//   ③ clé AN : « tagesbericht » au profil principal seulement ; « tagesberichte_team » pour la leitung seulement
+//   ④ les vues : montées seulement par leur nom ; les deux écrans dans UN morceau ; le forçage local de démo
+//     n'existe qu'en DEV, sous ?demo=dispo&tagesbericht=an
+//   ⑤ index.js réexporte MeinTagesbericht, TagesberichteTeam et schalter.js
+//  Doubles : tagesberichtMenue / tagesberichtNav (A3) sont joués par des doubles au contrat (§5).
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, vi } from "vitest";
+import { istAdmin, istProfil, droleListe } from "../../../lib/roles.js";
+import { gfMenuGruppe } from "../../koordination/gfKontrolle.js";
+import { projektierungNav } from "../../projektierung/schalter.js";
+
+const ROOT = process.cwd();
+const lies = (...t) => fs.readFileSync(path.join(ROOT, ...t), "utf8");
+const APP = lies("src", "legacy", "App.jsx");
+const ZEILEN = APP.split("\n");
+const PATCH = lies("docs", "tagesbericht", "A10-APP-PATCH.md");
+
+/** Les blocs du patch : { n, vorher, nachher }. */
+function bloecke() {
+  const out = [];
+  const re = /## Ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/g;
+  for (const m of PATCH.matchAll(re)) out.push({ n: Number(m[1]), vorher: m[2], nachher: m[3] });
+  return out;
+}
+const B = bloecke();
+const block = (n) => B.find((b) => b.n === n);
+/** App.jsx une fois le patch posé (déjà posé : tel quel). */
+const GEPATCHT = ZEILEN.map((z, i) => { const b = B.find((x) => x.n === i + 1); return b && z === b.vorher ? b.nachher : z; }).join("\n");
+const VORHER = ZEILEN.map((z, i) => { const b = B.find((x) => x.n === i + 1); return b && z === b.nachher ? b.vorher : z; }).join("\n");
+
+// ---------------------------------------------------------------- doubles d'A3 (schalter.js, lu sur la branche d'intégration)
+const VUE = "tagesbericht", TEAM = "tagesberichte_team", GRUPPE = "TAGESBERICHT";
+let AN = false;
+const tagesberichtMenue = vi.fn((menu, drole, { istHauptprofil = false, istLeitung = false } = {}) => {
+  if (!Array.isArray(menu) || !AN || !istProfil(drole)) return menu;
+  const neu = [];
+  if (istHauptprofil === true && !menu.includes(VUE)) neu.push(VUE);
+  if (istLeitung === true && !menu.includes(TEAM)) neu.push(TEAM);
+  return neu.length ? [...menu, ...neu] : menu;
+});
+const hatKonto = (g) => Array.isArray(g) && Array.isArray(g[1]) && g[1].some((it) => it && it[0] === "konto");
+const tagesberichtNav = vi.fn((nav, allow, icon) => {
+  if (!Array.isArray(nav) || !Array.isArray(allow) || !AN) return nav;
+  const e = [];
+  if (allow.includes(VUE)) e.push([VUE, "Mein Tagesbericht", icon]);
+  if (allow.includes(TEAM)) e.push([TEAM, "Tagesberichte Team", icon]);
+  if (!e.length) return nav;
+  const k = nav.findIndex(hatKonto);
+  return k === -1 ? [...nav, [GRUPPE, e]] : [...nav.slice(0, k), [GRUPPE, e], ...nav.slice(k)];
+});
+const tagesberichtHauptprofil = (account, drole) => {
+  if (!account || !istProfil(drole)) return false;
+  if (account.role != null && account.role !== "disposition") return false;
+  return (istProfil(account.drole) ? account.drole : droleListe(account)[0]) === drole;
+};
+
+// ---------------------------------------------------------------- les fragments, rejoués
+const ANKER_SITZUNG = "ansicht:gewaehlteAnsicht});";
+const ANKER_NAV = "const[menuOpen,setMenuOpen]=useState(false);";
+const nachAnker = (zeile, anker) => { const rest = zeile.slice(zeile.indexOf(anker) + anker.length); const ende = rest.indexOf("   /*"); return ende === -1 ? rest : rest.slice(0, ende); };
+const SITZUNG_NEU = nachAnker(block(4037).nachher, ANKER_SITZUNG);
+const NAV_NEU = nachAnker(block(4041).nachher, ANKER_NAV);
+function sitzungSpielen({ menu, drole, ansicht = null, start = "lage", gewaehlt = null, account = null, code = SITZUNG_NEU }) {
+  const sitzung = { drole, entzogen: false, menu, start, ansicht: ansicht ?? start, schreibt: [] };
+  new Function("sitzung", "props", "gewaehlteAnsicht", "istAdmin", "tagesberichtMenue", "tagesberichtHauptprofil", code)(
+    sitzung, { account, droleList: account ? droleListe(account) : null }, gewaehlt, istAdmin, tagesberichtMenue, tagesberichtHauptprofil);
+  return sitzung;
+}
+const NAVG = [
+  ["SMART", [["lage", "Lage", "i"], ["assistent", "Josan-Assistent", "i"]]],
+  ["GESCHÄFTSFÜHRUNG", [["gfcockpit", "Zahlen-Cockpit", "i"], ["berichte", "Berichte", "i"]]],
+  ["PLANUNG", [["plan", "Wochenplan", "i"]]],
+  ["MEINE AUFGABEN", [["todos", "Meine Aufgaben", "i"]]],
+  ["TEAM", [["konto", "Mein Konto", "i"]]],
+];
+const I = { doc: "icon-doc", check: "icon-check", chart: "icon-chart" };
+/** La ligne 4040 (le NAV de la maison, intacte), puis la fin de la ligne 4041 (posée ou non). */
+function navSpielen(allow, { drole = "teamleiter", mitModul = true } = {}) {
+  const code = `${ZEILEN[4039]}\n${mitModul ? NAV_NEU : ""}\nreturn NAV;`;
+  return new Function("NAVG", "gfMenuGruppe", "kastenKarte", "I", "allow", "drole", "projektierungNav", "tagesberichtNav", code)(
+    NAVG, gfMenuGruppe, () => ({}), I, allow, drole, projektierungNav, tagesberichtNav);
+}
+const hat = (nav, v) => nav.some(([, items]) => items.some((it) => it[0] === v));
+
+describe("① le patch se pose", () => {
+  it("quatre remplacements, chacun sur la ligne qu'il nomme, aucun ajout de ligne", () => {
+    expect(B.map((b) => b.n)).toEqual([717, 4037, 4041, 6127]);
+    for (const b of B) {
+      const ist = ZEILEN[b.n - 1];
+      expect(ist === b.vorher || ist === b.nachher, `ligne ${b.n}`).toBe(true);
+      expect(b.vorher.includes("\n") || b.nachher.includes("\n"), `ligne ${b.n} : une ligne pour une ligne`).toBe(false);
+      expect(b.nachher).not.toBe(b.vorher);
+    }
+    expect(GEPATCHT.split("\n").length).toBe(ZEILEN.length);
+    expect(VORHER.split("\n").length).toBe(ZEILEN.length);
+    // seules ces lignes changent
+    const vor = VORHER.split("\n");
+    const diff = GEPATCHT.split("\n").map((z, i) => (z === vor[i] ? null : i + 1)).filter(Boolean);
+    expect(diff).toEqual([717, 4037, 4041, 6127]);
+  });
+
+  it("les épingles des autres bancs tiennent sur la coque posée", () => {
+    for (const s of [
+      "export const dispoSitzung=({drole,droleList=null,ansicht=null,schreibRechte=null}={})=>{",
+      "const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});",
+      "useProjektierungSchalter();const sitzung=dispoSitzung(",
+      "const allow=sitzung.menu;",
+      "const view=sitzung.ansicht;",
+      "const menu=ansichtenVon(wirksam);",
+      "const wirksam=gueltig?drole:(frisch[0]||KEIN_PROFIL);",
+      "  return((menu)=>({",
+      "  }))(projektierungMenue(menu,wirksam));\n",
+      "    drole:wirksam,entzogen:!gueltig,menu,start,\n",
+      "    ansicht:ansicht&&menu.includes(ansicht)?ansicht:start,\n",
+      "const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(",
+      "  const NAV=projektierungNav((()=>{  const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(",
+      ".filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);return NAV;})(),allow,I.doc);",
+      "const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));",
+      "const SonstigeAntraegeBereich=faul(()=>import(\"../modules/antraege/components/SonstigeAntraegeBereich.jsx\"));",
+      "week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter}/>}",
+    ]) expect(GEPATCHT, s).toContain(s);
+    // le module projektierung reste nommé sur ses 7 lignes (son banc les compte)
+    expect(GEPATCHT.split("\n").filter((z) => /rojektierung/.test(z)).length).toBe(VORHER.split("\n").filter((z) => /rojektierung/.test(z)).length);
+  });
+
+  it("ni roles.js ni styles.js ne nomment le module ; aucune vue neuve dans la matrice", () => {
+    expect(lies("src", "lib", "roles.js")).not.toMatch(/tagesbericht/i);
+    expect(VORHER).not.toMatch(/tagesbericht/i);
+    expect(PATCH).not.toMatch(/Co-Authored|Claude-Session/);
+  });
+});
+
+describe("② clé AUS : la coque d'hier", () => {
+  it("la session garde le même menu (même objet) et le même écran, pour tout profil", () => {
+    AN = false;
+    for (const [drole, menu] of [["master", ["lage", "todos", "konto"]], ["chefin", ["gfcockpit", "todos"]], ["teamleiter", ["koord"]], ["kein_profil", []]]) {
+      const s = sitzungSpielen({ menu, drole, gewaehlt: VUE, account: { role: "disposition", drole } });
+      expect(s.menu, drole).toBe(menu);
+      expect(s.ansicht, drole).toBe("lage");
+    }
+  });
+
+  it("la nav peinte est celle de la ligne 4040 seule, à l'identique ; NAV n'est pas touché", () => {
+    AN = false;
+    const allow = ["lage", "gfcockpit", "berichte", "plan", "todos", "konto"];
+    for (const drole of ["teamleiter", "chefin", "master"]) {
+      expect(navSpielen(allow, { drole }), drole).toEqual(navSpielen(allow, { drole, mitModul: false }));
+      expect(navSpielen([...allow, VUE, TEAM], { drole }), "une allow qui porterait les vues ne fait rien sans la clé").toEqual(navSpielen([...allow, VUE, TEAM], { drole, mitModul: false }));
+    }
+  });
+});
+
+describe("③ clé AN : le bon menu pour le bon profil", () => {
+  it("profil principal d'un compte bureau : « Mein Tagesbericht » ; sans sonder.vollzugriff, pas d'équipe", () => {
+    AN = true;
+    tagesberichtMenue.mockClear();
+    const s = sitzungSpielen({ menu: ["koord", "todos", "konto"], drole: "teamleiter", gewaehlt: VUE, account: { role: "disposition", drole: "teamleiter", droles: ["teamleiter", "lohn"] } });
+    expect(tagesberichtMenue).toHaveBeenCalledWith(["koord", "todos", "konto"], "teamleiter", { istHauptprofil: true, istLeitung: false });
+    expect(s.menu).toEqual(["koord", "todos", "konto", VUE]);
+    expect(s.ansicht, "l'écran choisi s'ouvre").toBe(VUE);
+    const nav = navSpielen(s.menu);
+    expect(nav.map((g) => g[0])).toEqual(["MEINE AUFGABEN", GRUPPE, "TEAM"]);
+    expect(nav.find((g) => g[0] === GRUPPE)[1]).toEqual([[VUE, "Mein Tagesbericht", I.doc]]);
+    expect(hat(nav, TEAM)).toBe(false);
+  });
+
+  it("un profil secondaire du même compte ne voit pas « Mein Tagesbericht » ; un compte Mitarbeiter jamais", () => {
+    AN = true;
+    tagesberichtMenue.mockClear();
+    const s = sitzungSpielen({ menu: ["lohnmonat"], drole: "lohn", gewaehlt: VUE, account: { role: "disposition", drole: "teamleiter", droles: ["teamleiter", "lohn"] } });
+    expect(tagesberichtMenue.mock.calls[0][2]).toEqual({ istHauptprofil: false, istLeitung: false });
+    expect(s.menu).toEqual(["lohnmonat"]);
+    expect(s.ansicht, "la vue hors menu retombe sur l'accueil").toBe("lage");
+    tagesberichtMenue.mockClear();
+    sitzungSpielen({ menu: [], drole: "lohn", account: null });
+    expect(tagesberichtMenue.mock.calls[0][2].istHauptprofil, "sans compte : personne n'est principal").toBe(false);
+    tagesberichtMenue.mockClear();
+    sitzungSpielen({ menu: [], drole: "lohn", account: { role: "mitarbeiter", drole: "lohn" } });
+    expect(tagesberichtMenue.mock.calls[0][2].istHauptprofil).toBe(false);
+  });
+
+  it("la leitung (chefin, master) : les deux vues, dans le groupe du module juste avant « Mein Konto »", () => {
+    AN = true;
+    for (const drole of ["chefin", "master"]) {
+      tagesberichtMenue.mockClear();
+      const s = sitzungSpielen({ menu: ["gfcockpit", "berichte", "todos", "konto"], drole, gewaehlt: TEAM, account: { role: "disposition", drole } });
+      expect(tagesberichtMenue.mock.calls[0][2], drole).toEqual({ istHauptprofil: true, istLeitung: true });
+      expect(s.ansicht).toBe(TEAM);
+      const nav = navSpielen(s.menu, { drole });
+      expect(nav.map((g) => g[0]), drole).toEqual(["GESCHÄFTSFÜHRUNG", "MEINE AUFGABEN", GRUPPE, "TEAM"]);
+      expect(nav.find((g) => g[0] === GRUPPE)[1].map((x) => x[0]), drole).toEqual([VUE, TEAM]);
+    }
+    // la leitung sur un profil secondaire : l'équipe seulement
+    tagesberichtMenue.mockClear();
+    const s = sitzungSpielen({ menu: ["gfcockpit", "konto"], drole: "chefin", account: { role: "disposition", drole: "teamleiter", droles: ["teamleiter", "chefin"] } });
+    expect(s.menu).toEqual(["gfcockpit", "konto", TEAM]);
+    AN = false;
+  });
+});
+
+describe("④ les vues, le morceau, la démo locale", () => {
+  it("les vues ne se montent que par leur nom ; les deux écrans viennent de index.js, chargé à la demande", () => {
+    const z = block(6127).nachher;
+    expect(z).toContain('{view==="tagesbericht"&&<MeinTagesbericht profil={null} nurLesen={false}/>}');
+    expect(z).toContain('{view==="tagesberichte_team"&&<TagesberichteTeam/>}');
+    const m = block(717).nachher;
+    expect(m).toContain('const MeinTagesbericht=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.MeinTagesbericht})));');
+    expect(m).toContain('const TagesberichteTeam=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.TagesberichteTeam})));');
+    expect(m).toContain('import{tagesberichtMenue,tagesberichtNav,istHauptprofil as tagesberichtHauptprofil}from"../modules/tagesbericht/schalter.js";');
+    // index.js n'est importé en dur nulle part : un seul morceau, à la demande
+    expect(GEPATCHT).not.toMatch(/from\s*"\.\.\/modules\/tagesbericht\/index\.js"/);
+    expect(GEPATCHT).not.toMatch(/modules\/tagesbericht\/components\//);
+    // aucun import de la paie par le câblage
+    for (const b of B) expect(b.nachher.slice(b.vorher.length > 0 && b.nachher.startsWith(b.vorher) ? b.vorher.length : 0)).not.toMatch(/lohn\/|abwesenheit\/|zeitbefund\/|stundenzettel/i);
+  });
+
+  it("le forçage de démo : DEV seulement, ?demo=dispo (ou ?dev=dispo) ET &tagesbericht=an", () => {
+    const m = block(717).nachher;
+    const stelle = m.slice(m.indexOf("if(import.meta.env.DEV"), m.indexOf("   /* Tagesbericht A10"));
+    expect(stelle).toMatch(/^if\(import\.meta\.env\.DEV&&.*tagesberichtDemoKarte\(\{"tagesbericht:modul":"an"\}\);$/);
+    const spielen = (dev, search) => {
+      const karte = vi.fn();
+      new Function("DEV", "location", "tagesberichtDemoKarte", stelle.replace("import.meta.env.DEV", "DEV"))(dev, { search }, karte);
+      return karte.mock.calls;
+    };
+    expect(spielen(true, "?demo=dispo&tagesbericht=an")).toEqual([[{ "tagesbericht:modul": "an" }]]);
+    expect(spielen(true, "?dev=dispo&tagesbericht=an")).toEqual([[{ "tagesbericht:modul": "an" }]]);
+    expect(spielen(false, "?demo=dispo&tagesbericht=an"), "jamais au build").toEqual([]);
+    expect(spielen(true, "?demo=dispo")).toEqual([]);
+    expect(spielen(true, "?tagesbericht=an")).toEqual([]);
+    expect(spielen(true, "?demo=ma&tagesbericht=an")).toEqual([]);
+    expect(spielen(true, "?demo=dispo&tagesbericht=ein")).toEqual([]);
+    expect(m).toContain('import{_readFromFuerBank as tagesberichtDemoKarte}from"../data/backendFlag.js";');
+  });
+});
+
+describe("④bis la bande du Ressort (enteteModell.js, seconde pièce du patch)", () => {
+  it("une ligne remplacée : les deux vues du module entrent dans ENTETE_MODELL_VIEWS, rien d'autre ne bouge", () => {
+    const m = PATCH.match(/## enteteModell\.js · ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/);
+    expect(m).toBeTruthy();
+    const em = lies("src", "modules", "gemeinsam", "enteteModell.js").split("\n");
+    const n = Number(m[1]);
+    expect(em[n - 1] === m[2] || em[n - 1] === m[3]).toBe(true);
+    expect(m[2]).toBe('export const ENTETE_MODELL_VIEWS = Object.freeze(["fuel", "unterkunft", "projekte"]);');
+    expect(m[3]).toBe('export const ENTETE_MODELL_VIEWS = Object.freeze(["fuel", "unterkunft", "projekte", "tagesbericht", "tagesberichte_team"]);');
+    expect(PATCH).toContain("entete-modell-1123.test.jsx:36");
+  });
+});
+
+describe("⑤ index.js, la porte du module", () => {
+  const QUELLE = lies("src", "modules", "tagesbericht", "index.js");
+  it("réexporte MeinTagesbericht, TagesberichteTeam et schalter.js, sans paie", () => {
+    expect(QUELLE).toMatch(/export const MeinTagesbericht = meinModul\.MeinTagesbericht \|\| meinModul\.default;/);
+    expect(QUELLE).toMatch(/export const TagesberichteTeam = teamModul\.TagesberichteTeam \|\| teamModul\.default;/);
+    expect(QUELLE).toContain('export * from "./schalter.js";');
+    expect(QUELLE).toContain("export const schalter = schalterModul;");
+    expect(QUELLE).not.toMatch(/lohn\/|abwesenheit\/|zeitbefund\/|stundenzettel/i);
+  });
+
+  const da = ["components/MeinTagesbericht.jsx", "components/TagesberichteTeam.jsx", "schalter.js"]
+    .every((f) => fs.existsSync(path.join(ROOT, "src", "modules", "tagesbericht", f)));
+  it.skipIf(!da)("une fois les lots A3, A5, A7 rassemblés : les exports se chargent", async () => {
+    const m = await import("../index.js");
+    expect(typeof m.MeinTagesbericht).toBe("function");
+    expect(typeof m.TagesberichteTeam).toBe("function");
+    expect(typeof m.tagesberichtMenue).toBe("function");
+    expect(typeof m.tagesberichtNav).toBe("function");
+    expect(m.schalter.tagesberichtMenue).toBe(m.tagesberichtMenue);
+  });
+});

@@ -1802,6 +1802,16 @@
    "fiche": "docs/schalter/sakra-ist-projektion-1122.md",
    "migration": "20261122190000_sakra_ist_projektion.sql",
    "bemerkung": "22.11 (M3.smart, constat 585, OUI CODER M3) : retrait d'accès sous AUS. app_state_ma_ist_sicht, branche Sakra (state:ist) : sous « an », l'entrée Ist d'un collègue de la Schicht du Sakra ne garde que von, bis, pause, plan, st, maId, zugeordnet, ts, geprueft { am }, meldung { von, bis, ts } ; ses propres entrées et celles du Mitarbeiter restent entières. Absente ou autre valeur : AUS, la sortie d'avant. Migration écrite, jamais exécutée par son auteur."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:modul",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-modul.md",
+   "migration": "20261124210000_tagesbericht_basis.sql",
+   "bemerkung": "24.11 (Tagesbericht Stufe A, SUIVI 1065n) : interrupteur du module, lu par toutes les RPC tagesbericht_* (20261124210000, et tagesbericht_import de 20261124220000 par tagesbericht_konto). Absente (null) = AUS : toute RPC refuse (42501), aucun écran neuf, cockpit d hier identique. Ordre du propriétaire : allumée À LA POSE par M8 dans le même passage (staging, sonde, prod) — cette ligne passe alors à \"an\" dans le même train. Retour : valeur \"aus\" par UPDATE, jamais de retrait de données."
   }
  ]
 }
