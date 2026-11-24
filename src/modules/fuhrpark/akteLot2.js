@@ -103,8 +103,30 @@ export function journalFuerFahrzeug(eintraege, fahrzeugId) {
   const id = s(fahrzeugId);
   if (!id) return [];
   return (Array.isArray(eintraege) ? eintraege : []).filter((e) => e && typeof e === "object"
+    && !journalLohnVerdeckt(e)
     && (e.domaene == null || e.domaene === "fuhrpark")
     && ((e.details && typeof e.details === "object" && s(e.details.fahrzeugId) === id) || s(e.ref) === id));
+}
+
+/** REVUE M3 r9i9 (paie, 24.11) — LA PAIE NE PASSE PAS PAR L'AKTE, quel que soit
+ *  le profil. Exclu avant tout rendu : toute entrée du domaine `lohn`, et toute
+ *  action qui nomme un Lohnabzug (`*lohnabzug*`). Actions réelles (mesurées dans
+ *  src au 24.11) : fuhrpark/abzugTuer.js `fuhrpark_lohnabzug_vorgeschlagen`,
+ *  `fuhrpark_lohnabzug_zurueckgezogen` (domaine fuhrpark) ; lohn/fuhrparkAbzug.js
+ *  `fuhrpark_lohnabzug_bestaetigt`, `fuhrpark_lohnabzug_abgelehnt` (domaine lohn) ;
+ *  kraftstoff/repository.js `lohnabzug_vorgeschlagen`, `lohnabzug_bestaetigt`,
+ *  `lohnabzug_abgelehnt`, `lohnabzug_storniert` (domaine kraftstoff). Une
+ *  Richtigstellung d'une telle entrée hérite le silence (elle recopie l'action
+ *  corrigée dans `details`). */
+export const JOURNAL_LOHN_MUSTER = /lohnabzug/i;
+export function journalLohnVerdeckt(e) {
+  if (!e || typeof e !== "object") return false;
+  if (s(e.domaene).toLowerCase() === "lohn") return true;
+  if (JOURNAL_LOHN_MUSTER.test(s(e.aktion))) return true;
+  const d = e.details && typeof e.details === "object" ? e.details : null;
+  if (!d) return false;
+  const vor = d.vorher && typeof d.vorher === "object" ? s(d.vorher.aktion) : "";
+  return JOURNAL_LOHN_MUSTER.test(s(d.korrigierteAktion)) || JOURNAL_LOHN_MUSTER.test(vor) || s(d.vorher && d.vorher.domaene).toLowerCase() === "lohn";
 }
 
 /** Aucun montant dans l'Akte (le masque des montants n'y est pas branché) :

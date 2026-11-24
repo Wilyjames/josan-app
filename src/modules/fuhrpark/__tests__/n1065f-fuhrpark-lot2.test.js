@@ -109,6 +109,24 @@ describe("① fuhrpark:akte_journal_1124", () => {
     expect(html).not.toMatch(/€|1\.234/);
     expect(html).not.toMatch(/fz-ANDERS|p-8/);
   });
+  it("revue M3 r9i9 : aucune entrée de Lohnabzug ni du domaine lohn, quel que soit le profil", () => {
+    const mitLohn = Object.assign([
+      ...JOURNAL,
+      { id: "l1", ts: at(6), domaene: "fuhrpark", aktion: "fuhrpark_lohnabzug_vorgeschlagen", akteur: "Fuhrpark-Manager", ref: "fz-1", nachher: "vorgeschlagen", details: { fahrzeugId: "fz-1", mitarbeiter: "Anna Test", grund: "Schaden" } },
+      { id: "l2", ts: at(6), domaene: "fuhrpark", aktion: "fuhrpark_lohnabzug_zurueckgezogen", ref: "ev-1", details: { fahrzeugId: "fz-1" } },
+      { id: "l3", ts: at(6), domaene: "lohn", aktion: "fuhrpark_lohnabzug_bestaetigt", ref: "fz-1", details: { fahrzeugId: "fz-1" } },
+      { id: "l4", ts: at(6), domaene: "lohn", aktion: "irgendwas_anderes", ref: "fz-1", details: { fahrzeugId: "fz-1" } },
+      { id: "l5", ts: at(6), domaene: null, aktion: "lohnabzug_bestaetigt", details: { fahrzeugId: "fz-1" } },
+      { id: "l6", ts: at(6), domaene: "fuhrpark", aktion: "eintrag_richtiggestellt", ref: "l1", details: { fahrzeugId: "fz-1", korrigierteAktion: "fuhrpark_lohnabzug_vorgeschlagen" } },
+    ], { unvollstaendig: false });
+    expect(journalFuerFahrzeug(mitLohn, "fz-1").map((e) => e.id)).toEqual(["e1", "e2", "e3"]);
+    for (const drole of ["chefin", "master", "qm"]) {
+      lot2Setzen(AKTE_JOURNAL_SCHALTER, true);
+      const html = mit(client({ journal: mitLohn }), createElement(AkteJournal, { f: FZ, maName })).replace(/<!-- -->/g, "");
+      expect(html, drole).toMatch(/Journal \(3\)/);
+      expect(html).not.toMatch(/lohnabzug|Lohnabzug|Schaden|vorgeschlagen|zurueckgezogen/i);
+    }
+  });
   it("une lecture incomplète se dit", () => {
     const html = mit(client({ journal: Object.assign([], { unvollstaendig: true }) }), createElement(AkteJournal, { f: FZ, maName }));
     expect(html).toMatch(/Journal unvollständig/);

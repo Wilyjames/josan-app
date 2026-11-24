@@ -19,6 +19,13 @@ filtré par `details.fahrzeugId` = id du véhicule, ou `ref` = id du véhicule (
 véhicule lui-même : `fahrzeug_angelegt/geaendert`, `zuordnung_*`, `zuordnung_nach_protokoll_offen`).
 Aucun montant affiché : un « … € » devient « ••• » (le masque des montants n'est pas branché dans l'Akte).
 
+**Paie exclue (revue M3 r9i9, 24.11), quel que soit le profil, avant tout rendu** (`akteLot2.js#journalLohnVerdeckt`) :
+toute entrée du domaine `lohn`, toute action qui contient `lohnabzug`, et la Richtigstellung d'une telle entrée.
+Actions réelles mesurées dans `src` : `fuhrpark_lohnabzug_vorgeschlagen`, `fuhrpark_lohnabzug_zurueckgezogen`
+(fuhrpark/abzugTuer.js, domaine fuhrpark) ; `fuhrpark_lohnabzug_bestaetigt`, `fuhrpark_lohnabzug_abgelehnt`
+(lohn/fuhrparkAbzug.js, domaine lohn) ; `lohnabzug_vorgeschlagen`, `lohnabzug_bestaetigt`, `lohnabzug_abgelehnt`,
+`lohnabzug_storniert` (kraftstoff/repository.js, domaine kraftstoff).
+
 ## Droits
 
 L'onglet n'existe que si la vue `verlauf` est au menu VIVANT du profil (`ansichtenVon`, = `ansicht.verlauf`
