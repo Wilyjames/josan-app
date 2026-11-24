@@ -48,8 +48,10 @@ update public.app_config set value = value || '{"verlauf:lohn_verdeckt_kv_1122":
 
 ## Revenir (immédiat)
 
+"aus" par UPDATE — **jamais de retrait de clé** (n°1065e, M3 8qz9 / M8.ctrl 7zyl). Seule "an" allume.
+
 ```sql
-update public.app_config set value = value - 'verlauf:lohn_verdeckt_kv_1122' where key = 'read_from';
+update public.app_config set value = value || '{"verlauf:lohn_verdeckt_kv_1122": "aus"}'::jsonb where key = 'read_from';
 ```
 
 Retour complet : jouer l'inverse (la greffe à l'envers, puis `verlauf_kv_fix_verdeckt_1122` retirée ; `app_state_lesbar`

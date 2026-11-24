@@ -1,4 +1,5 @@
 {
+ "statut": "NON TENU — instantané de départ (coord/train-ecrans-5), champs prod/staging périmés (161 écarts sur 175 au 24.11, M8.ctrl s82k) ; ne pas s'en servir pour corriger la prod ; seule la couverture des gardes lues par migration est tenue (test t12)",
  "version": 1,
  "base": "coord/train-ecrans-5 @bcf6e6d236 (prod 33a)",
  "regle": "Valeur VOULUE de chaque garde serveur, en prod et sur le staging. Absente de read_from/kv_spiegel = null (= AUS). Une bascule par A = une ligne changée ici, dans le même train, avec sa preuve. Écrit par M2.t-serveur (T12) ; valeurs de départ = défaut du dépôt (migrations + seed), A les confirme au premier passage de la sonde. · 12.11 (train 34) : +18 gardes read_from à leur état AUS (null = clé absente) ; « valeur_ein » = la valeur exacte qui les allume, lue dans leur migration.",
