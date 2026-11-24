@@ -20,9 +20,13 @@ titre « Fahrzeug ohne Übergabe-Protokoll », texte « <Kennzeichen> · <Name> 
 
 Véhicule non `stillgelegt`, au jour de Berlin :
 - `halterAbweichung` (`fahrzeugAkte.js`) = `ohne_protokoll` (attribué au dossier, jamais remis par
-  protocole) ou `frei_laut_protokoll` (rendu au protocole, encore attribué au dossier) ; ou
+  protocole) ; ou
 - `planGegenIst` = `ohne_uebergabe` ce jour-là : le Wochenplan le fait rouler (Einsatz « mit Auto »
   rattaché par `fahrtenJeFahrzeug`/Zuordnung) et personne ne le tient au protocole.
+
+Ne sonne PAS (décision M8, 24.11) : `frei_laut_protokoll` (rendu au protocole, encore attribué au
+dossier), `anderer`, `nicht_zugeordnet` — ce ne sont pas des véhicules sortis sans Übergabe ; ils restent
+affichés dans l'Akte et le Fahrtenbuch.
 
 ## Envoi, retrait, pas de résurrection
 

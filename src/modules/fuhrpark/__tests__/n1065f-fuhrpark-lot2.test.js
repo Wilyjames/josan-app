@@ -4,6 +4,7 @@
 //   ① fuhrpark:akte_journal_1124      — onglet Journal (profil qui lit déjà le Verlauf)
 //   ② fuhrpark:akte_unterkunft_1124   — Unterkunft du détenteur (profil qui a déjà la vue Unterkunft)
 //   ③ fuhrpark:glocke_ohne_uebergabe_1124 — cloche quotidienne au seul dispo:fuhrpark
+//   ④ fuhrpark:akte_wochenplan_1124   — correctif lot 1 : le Wochenplan arrive dans l'Akte
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createElement } from "react";
@@ -15,7 +16,7 @@ import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository
 import * as verlauf from "../../../lib/verlauf.js";
 import { fahrzeugAkteSetzen } from "../fahrzeugAkte.js";
 import {
-  lot2Setzen, AKTE_JOURNAL_SCHALTER, AKTE_UNTERKUNFT_SCHALTER, OHNE_UEBERGABE_SCHALTER,
+  lot2Setzen, AKTE_JOURNAL_SCHALTER, AKTE_UNTERKUNFT_SCHALTER, OHNE_UEBERGABE_SCHALTER, AKTE_WOCHENPLAN_SCHALTER, planEinsaetze, akteMitarbeiter,
   akteJournalSichtbar, akteUnterkunftSichtbar, journalFuerFahrzeug, journalWert, ohneBetrag,
   aktuellerHalter, halterUnterkunft, ohneUebergabeGlocken, ohneUebergabePlan, ohneUebergabeSender,
 } from "../akteLot2.js";
@@ -59,7 +60,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   fahrzeugAkteSetzen(null);
-  for (const k of [AKTE_JOURNAL_SCHALTER, AKTE_UNTERKUNFT_SCHALTER, OHNE_UEBERGABE_SCHALTER]) lot2Setzen(k, null);
+  for (const k of [AKTE_JOURNAL_SCHALTER, AKTE_UNTERKUNFT_SCHALTER, OHNE_UEBERGABE_SCHALTER, AKTE_WOCHENPLAN_SCHALTER]) lot2Setzen(k, null);
   vi.restoreAllMocks();
 });
 
@@ -158,10 +159,12 @@ describe("③ fuhrpark:glocke_ohne_uebergabe_1124", () => {
     expect(lot[0]).toMatchObject({ an: "dispo:fuhrpark", typ: "fz_ohne_uebergabe", ziel: { view: "fzprotokoll" } });
     expect(lot[0].text).toBe("XX-TS 700 · Testwagen — ausgegeben, aber ohne Übergabe-Protokoll (10.11.2026).");
   });
-  it("cohérent (Übernahme par l'attribué) → rien ; rendu au protocole mais encore attribué → cloche", () => {
+  it("cohérent → rien ; rendu au protocole mais encore attribué (frei_laut_protokoll) → rien ; autre détenteur → rien", () => {
     expect(ohneUebergabeGlocken({ fahrzeuge: [FZ], protokolle: [P("s1", "uebernahme", "ma-a", "Anna Test", 0, 1)], tag: TAG }).lot).toEqual([]);
     const r = [P("s1", "uebernahme", "ma-a", "Anna Test", 0, 1), P("s2", "rueckgabe", "ma-a", "Anna Test", 3, 2)];
-    expect(ohneUebergabeGlocken({ fahrzeuge: [FZ], protokolle: r, tag: TAG }).soll).toEqual(["fp-ohne-uebergabe:fz-1:2026-11-10"]);
+    expect(ohneUebergabeGlocken({ fahrzeuge: [FZ], protokolle: r, tag: TAG }).lot, "frei_laut_protokoll ne sonne pas").toEqual([]);
+    expect(ohneUebergabeGlocken({ fahrzeuge: [FZ], protokolle: [P("s1", "uebernahme", "ma-b", "Bert Test", 0, 1)], tag: TAG }).lot, "anderer ne sonne pas").toEqual([]);
+    expect(ohneUebergabeGlocken({ fahrzeuge: [{ ...FZ, mitarbeiterId: null }], protokolle: [P("s1", "uebernahme", "ma-b", "Bert Test", 0, 1)], tag: TAG }).lot, "nicht_zugeordnet ne sonne pas").toEqual([]);
   });
   it("Wochenplan : roule aujourd'hui sans détenteur au protocole → cloche ; même texte que l'écart du dossier", () => {
     const frei = { ...FZ, mitarbeiterId: null };
@@ -210,5 +213,35 @@ describe("③ fuhrpark:glocke_ohne_uebergabe_1124", () => {
     const r = await raeume.mock.results[0].value;
     expect(r.ids).toEqual(["fp-ohne-uebergabe:fz-1:2026-11-10"]);
     for (const n of gesendet) expect(String(n.an)).not.toMatch(/^ma:|^dispo:\*$|^dispo$/);
+  });
+});
+
+describe("④ fuhrpark:akte_wochenplan_1124 (correctif lot 1)", () => {
+  // Semaine du 09.11.2026 : Anna (détentrice au protocole) roule mardi, Bert (Zuordnung du véhicule) mercredi.
+  const DATA = {
+    weeks: [{ tag: "KW46", monday: "2026-11-09", blocks: [{ titles: [null, "Test-Baustelle", "Test-Baustelle"],
+      days: [{}, { uhrzeit: "07:00-15:00" }, { uhrzeit: "07:00-15:00" }],
+      pers: [{ perDay: [{}, { gemeldet: "Anna Test", auto: "x" }, {}] }, { perDay: [{}, {}, { gemeldet: "Bert Test", auto: "x" }] }] }] }],
+    stammdaten: { mitarbeiter: [{ id: "ma-a", name: "Anna Test" }, { id: "ma-b", name: "Bert Test" }] },
+  };
+  const ZU = [{ id: "z1", fahrzeugId: "fz-1", mitarbeiterId: "ma-b", von: "2026-11-11", bis: "2026-11-11" }];
+  const akte = (data) => mit(client(), createElement(FahrzeugAkteSheet, { fahrzeug: FZ, fp: fpDaten({ zuordnungen: ZU }), data, maName, toast: () => {}, onClose: () => {}, drole: "fuhrpark" })).replace(/<!-- -->/g, "");
+  it("le plan du banc porte deux Einsätze « mit Auto »", () => {
+    expect(planEinsaetze(DATA).map((e) => [e.name, e.datumIso])).toEqual([["Anna Test", "2026-11-10"], ["Bert Test", "2026-11-11"]]);
+  });
+  it("AUS : l'Akte d'aujourd'hui — liste vide, aucune ligne du Wochenplan (même markup que sans plan)", () => {
+    expect(akteMitarbeiter(DATA)).toEqual([]);
+    const html = akte(DATA);
+    expect(html).toBe(akte({}));
+    expect(html).not.toMatch(/Wochenplan \(mit Auto\)|data-anker="fp\.akte-plan"/);
+  });
+  it("AN : les lignes du Wochenplan entrent dans la chronique, et l'écart plan ↔ protocole se voit", () => {
+    lot2Setzen(AKTE_WOCHENPLAN_SCHALTER, true);
+    expect(akteMitarbeiter(DATA)).toBe(DATA.stammdaten.mitarbeiter);
+    const html = akte(DATA);
+    expect((html.match(/Wochenplan \(mit Auto\)/g) || []).length).toBe(2);
+    expect(html).toMatch(/data-anker="fp\.akte-plan"/);
+    expect(html).toMatch(/<b>11\.11\.2026<\/b> · geplant Bert Test · <span class="kf-chip orange">Fahrzeug bei Anna Test<\/span> · Test-Baustelle/);
+    expect(html, "Anna tient le véhicule le 10.11 : pas d'écart").not.toMatch(/10\.11\.2026<\/b> · geplant Anna Test/);
   });
 });

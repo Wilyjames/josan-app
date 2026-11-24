@@ -30,7 +30,7 @@ import { Knopf, Modal, ProtokollAnsicht, PapierAnsicht } from "../protokollAnsic
 import { fahrzeugAkteStil } from "./fahrzeugAkteStil.js";
 import {
   planEinsaetze, akteJournalSichtbar, akteUnterkunftSichtbar, journalFuerFahrzeug, journalWert, ohneBetrag,
-  aktuellerHalter, halterUnterkunft,
+  aktuellerHalter, halterUnterkunft, akteMitarbeiter,
 } from "../akteLot2.js";   // n°1065f (lot 2) : Journal, Unterkunft — chacun sous sa clé, AUS = rien de neuf
 
 // ------------------------------------------------------------
@@ -63,10 +63,11 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
   const [reiter, setReiter] = useState("akte");   // n°1065f ① : « akte » tant que l'onglet Journal n'existe pas (AUS / sans la vue Verlauf)
   const journalDa = akteJournalSichtbar(drole), ukDa = akteUnterkunftSichtbar(drole);
   const lt = useLeitstand({ enabled: true });
+  const personal = akteMitarbeiter(data);   // n°1065f ④ : `[]` sous AUS fuhrpark:akte_wochenplan_1124 (l'Akte d'aujourd'hui)
   const fahrten = useMemo(() => {
-    const zeile = fahrtenJeFahrzeug({ fahrzeuge: [f], mitarbeiter: [], einsaetze: planEinsaetze(data), anfragen: lt.anfragen, zuordnungen: fp.zuordnungen, periode: "monat", ankerIso: null })[0];
+    const zeile = fahrtenJeFahrzeug({ fahrzeuge: [f], mitarbeiter: personal, einsaetze: planEinsaetze(data), anfragen: lt.anfragen, zuordnungen: fp.zuordnungen, periode: "monat", ankerIso: null })[0];
     return zeile ? zeile.fahrten : [];
-  }, [f, data, lt.anfragen, fp.zuordnungen]);
+  }, [f, data, lt.anfragen, fp.zuordnungen, personal]);
   const letzte = letzteBewegung(fp.protokolle, f.id);
   const halter = haltePerioden(fp.protokolle, f.id);
   const chronik = akteChronik({ fahrzeugId: f.id, protokolle: fp.protokolle, dokumente: fp.dokumente, ereignisse: fp.ereignisse, zuordnungen: fp.zuordnungen, fahrten });

@@ -28,6 +28,10 @@ Tout ce qui est marqué **FAIT** vit sous `fuhrpark:fahrzeug_akte` (AUS), sans m
 24.11.2026 — M8 tranche (délégation du propriétaire) : trois sujets **CODÉS** au lot n°1065f
 (branche `m8/lot-1124-fuhrpark-lot2`, base `95d7347405`), chacun sous SA clé neuve, AUS, sans migration.
 Les trois autres restent comme écrits.
+Ajout du même lot : correctif du lot 1 — l'Akte passait `mitarbeiter: []` à `fahrtenJeFahrzeug`, donc aucune
+ligne du Wochenplan n'y arrivait ; corrigé sous `fuhrpark:akte_wochenplan_1124` (clé neuve, `fuhrpark:fahrzeug_akte`
+étant déjà AN en prod) — fiche `fuhrpark-akte-wochenplan-1124.md`. La cloche « ohne Übergabe » ne sonne que pour
+`ohne_protokoll` et le plan du jour (`frei_laut_protokoll` écarté, décision M8 24.11).
 
 | Sujet | Pourquoi pas maintenant | Proposition | État |
 |---|---|---|---|

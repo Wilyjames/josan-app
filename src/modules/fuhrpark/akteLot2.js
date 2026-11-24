@@ -28,6 +28,14 @@
 //      Texte stable dans la journée : une cloche retirée ne revient pas par
 //      une réémission identique (glocke:keine_auferstehung_1064).
 //
+//   ④ `fuhrpark:akte_wochenplan_1124` — correctif du lot 1 : l'Akte appelait
+//      `fahrtenJeFahrzeug` avec `mitarbeiter: []` ; le nom de l'Einsatz ne
+//      trouvait donc aucun id, et AUCUNE ligne du Wochenplan n'arrivait à la
+//      chronique ni à « Wochenplan und Tank gegen Protokoll ». AN : la liste
+//      du personnel (`data.stammdaten.mitarbeiter`, comme la cloche ③). Clé
+//      propre parce que `fuhrpark:fahrzeug_akte` est déjà AN en prod : la
+//      corriger sous elle changerait l'écran d'aujourd'hui sans bascule.
+//
 //  HORS LOT (le plan le garde) : montants Tank dans l'Akte, carburant chiffré,
 //  correction des écarts.
 // ============================================================
@@ -42,6 +50,7 @@ import { halterAbweichung, halterLautProtokoll, planGegenIst } from "./fahrzeugA
 export const AKTE_JOURNAL_SCHALTER = "fuhrpark:akte_journal_1124";
 export const AKTE_UNTERKUNFT_SCHALTER = "fuhrpark:akte_unterkunft_1124";
 export const OHNE_UEBERGABE_SCHALTER = "fuhrpark:glocke_ohne_uebergabe_1124";
+export const AKTE_WOCHENPLAN_SCHALTER = "fuhrpark:akte_wochenplan_1124";
 
 // Banc seulement : une clé forcée (true/false), `null` rend la main à la carte.
 const forciert = new Map();
@@ -56,6 +65,17 @@ function an(schluessel) {
 export const akteJournalAn = () => an(AKTE_JOURNAL_SCHALTER);
 export const akteUnterkunftAn = () => an(AKTE_UNTERKUNFT_SCHALTER);
 export const ohneUebergabeAn = () => an(OHNE_UEBERGABE_SCHALTER);
+export const akteWochenplanAn = () => an(AKTE_WOCHENPLAN_SCHALTER);
+
+/** ④ La liste du personnel que l'Akte donne à `fahrtenJeFahrzeug` : `[]` sous
+ *  AUS (l'Akte d'aujourd'hui, sans ligne de Wochenplan), le personnel du plan
+ *  sous AN. Aucune lecture neuve : `data` est déjà dans l'Akte. */
+export const ohneListe = Object.freeze([]);
+export function akteMitarbeiter(data) {
+  if (!akteWochenplanAn()) return ohneListe;
+  const l = data && data.stammdaten && data.stammdaten.mitarbeiter;
+  return Array.isArray(l) ? l : ohneListe;
+}
 
 const s = (x) => String(x == null ? "" : x).trim();
 /** La vue est-elle au menu VIVANT du profil (role_permissions, sinon la liste du code) ? */
@@ -135,8 +155,11 @@ export function halterUnterkunft(unterkuenfte, halter, datum) {
 export const OHNE_UEBERGABE_PRAEFIX = "fp-ohne-uebergabe:";
 export const OHNE_UEBERGABE_TYP = "fz_ohne_uebergabe";
 export const OHNE_UEBERGABE_EMPFAENGER = "dispo:fuhrpark";
-/** Écarts du dossier qui disent « attribué, mais personne ne le tient au protocole ». */
-export const OHNE_UEBERGABE_ARTEN = Object.freeze(["ohne_protokoll", "frei_laut_protokoll"]);
+/** L'écart du dossier qui dit « sorti sans Übergabe » : attribué, et JAMAIS remis
+ *  par protocole. (« frei_laut_protokoll », rendu au protocole mais encore
+ *  attribué, n'en est pas un : décision M8 du 24.11, la cloche dit exactement
+ *  « véhicule sorti sans Übergabe ».) */
+export const OHNE_UEBERGABE_ARTEN = Object.freeze(["ohne_protokoll"]);
 
 /** QUI SONNE : le Fuhrpark lui-même (`fuhrpark.write` — administrator, fuhrpark
  *  en prod). Un seul cercle d'émetteurs qui voit tout (protocoles, Zuordnungen) :
@@ -158,7 +181,7 @@ export function planEinsaetze(data) {
 /** Les cloches qu'émettrait la règle AUJOURD'HUI (`tag`, jour de Berlin) :
  *  une par véhicule (non stillgelegt) qui, ce jour-là,
  *   · est attribué au dossier sans détenteur au protocole (`halterAbweichung`
- *     « ohne_protokoll » / « frei_laut_protokoll »), ou
+ *     « ohne_protokoll » : attribué, jamais remis par protocole), ou
  *   · roule d'après le Wochenplan sans détenteur au protocole (`planGegenIst`
  *     « ohne_uebergabe » sur ce jour).
  *  Un seul destinataire, `dispo:fuhrpark`. Le texte ne dépend que du véhicule
