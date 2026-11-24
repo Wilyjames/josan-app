@@ -1,0 +1,143 @@
+// ============================================================
+//  TAGESBERICHT · BANC DE L'INTERRUPTEUR ET DU MENU (lot A3, 24.11.2026).
+//  ① AUS (clé absente, carte vide, autre valeur) : chaque fonction rend LE MÊME objet, rien d'ajouté ;
+//  ② AN : les deux vues entrent une seule fois (rejeu), « Mein Tagesbericht » pour le profil
+//     principal seulement, « Tagesberichte Team » pour la Leitung seulement ;
+//  ③ le groupe se range avant « Mein Konto » ;
+//  ④ istHauptprofil : profiles.drole, pas un profil secondaire ;
+//  ⑤ la carte de l'app (backendFlag) allume la même clé.
+//  Données inventées.
+// ============================================================
+import { describe, it, expect, afterEach } from "vitest";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { ALLE_PROFILE, ansichtenVon, DISPO_ALLOW } from "../../../lib/roles.js";
+import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
+import {
+  tagesberichtAn, tagesberichtMenue, tagesberichtNav, istHauptprofil,
+  TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
+} from "../schalter.js";
+
+const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
+const AN = { planung: "tables", [TAGESBERICHT_SCHALTER]: "an" };
+const NAV = [["PLANUNG", [["plan", "Wochenplan", "i"]]], ["TEAM", [["konto", "Mein Konto", "i"]]]];
+const BEIDE = { istHauptprofil: true, istLeitung: true };
+const PROFIL = "master";
+
+afterEach(() => karte(undefined));
+
+describe("① AUS : rien ne bouge, le même objet", () => {
+  it.each([["sans lecteur", undefined], ["carte vide", {}], ["autre valeur que « an »", { [TAGESBERICHT_SCHALTER]: "ein" }], ["lecteur en panne", "panne"]])(
+    "%s : éteint, menu et nav rendus tels quels", (_n, k) => {
+      if (k === "panne") schalterLeserSetzen(() => { throw new Error("kaputt"); });
+      else karte(k);
+      expect(tagesberichtAn()).toBe(false);
+      for (const profil of ALLE_PROFILE) {
+        const menu = ansichtenVon(profil);
+        expect(tagesberichtMenue(menu, profil, BEIDE), profil).toBe(menu);
+      }
+      const allow = ["plan", "konto", TAGESBERICHT_ANSICHT, TEAM_ANSICHT];
+      expect(tagesberichtNav(NAV, allow, "i")).toBe(NAV);
+      expect(NAV).toEqual([["PLANUNG", [["plan", "Wochenplan", "i"]]], ["TEAM", [["konto", "Mein Konto", "i"]]]]);
+    });
+
+  it("la clé est celle du contrat, et aucune vue n'est dans la matrice", () => {
+    expect(TAGESBERICHT_SCHALTER).toBe("tagesbericht:modul");
+    for (const p of ALLE_PROFILE) {
+      expect(DISPO_ALLOW[p], p).not.toContain(TAGESBERICHT_ANSICHT);
+      expect(DISPO_ALLOW[p], p).not.toContain(TEAM_ANSICHT);
+    }
+  });
+
+  it("ce qui n'est pas un tableau passe tel quel", () => {
+    karte(AN);
+    expect(tagesberichtMenue(undefined, PROFIL, BEIDE)).toBeUndefined();
+    expect(tagesberichtNav(null, [TAGESBERICHT_ANSICHT], "i")).toBeNull();
+    const nav = [["X", []]];
+    expect(tagesberichtNav(nav, undefined, "i")).toBe(nav);
+  });
+});
+
+describe("② AN : les bonnes vues, une seule fois", () => {
+  it("profil principal + Leitung : les deux vues, ajoutées à la fin, une fois (rejeu)", () => {
+    karte(AN);
+    expect(tagesberichtAn()).toBe(true);
+    const menu = ansichtenVon(PROFIL);
+    const eins = tagesberichtMenue(menu, PROFIL, BEIDE);
+    expect(eins).not.toBe(menu);
+    expect(eins).toEqual([...menu, TAGESBERICHT_ANSICHT, TEAM_ANSICHT]);
+    expect(menu).not.toContain(TAGESBERICHT_ANSICHT);   // le reçu n'est pas touché
+    const zwei = tagesberichtMenue(eins, PROFIL, BEIDE);
+    expect(zwei).toBe(eins);
+    expect(zwei.filter((v) => v === TAGESBERICHT_ANSICHT)).toHaveLength(1);
+    expect(zwei.filter((v) => v === TEAM_ANSICHT)).toHaveLength(1);
+  });
+
+  it("profil secondaire : pas de « Mein Tagesbericht » ; sans Leitung : pas de vue équipe", () => {
+    karte(AN);
+    const menu = ["plan", "konto"];
+    expect(tagesberichtMenue(menu, PROFIL, { istHauptprofil: false, istLeitung: false })).toBe(menu);
+    expect(tagesberichtMenue(menu, PROFIL)).toBe(menu);
+    expect(tagesberichtMenue(menu, PROFIL, { istHauptprofil: true, istLeitung: false })).toEqual(["plan", "konto", TAGESBERICHT_ANSICHT]);
+    expect(tagesberichtMenue(menu, PROFIL, { istHauptprofil: false, istLeitung: true })).toEqual(["plan", "konto", TEAM_ANSICHT]);
+    // une valeur « vraie » qui n'est pas true n'ouvre rien
+    expect(tagesberichtMenue(menu, PROFIL, { istHauptprofil: "ja", istLeitung: 1 })).toBe(menu);
+  });
+
+  it("ce qui n'est pas un profil ne voit rien", () => {
+    karte(AN);
+    const menu = [];
+    expect(tagesberichtMenue(menu, "kein_profil", BEIDE)).toBe(menu);
+    expect(tagesberichtMenue(menu, "toString", BEIDE)).toBe(menu);
+  });
+});
+
+describe("③ le groupe peint", () => {
+  it("avant « Mein Konto », avec les seules vues permises, une fois (rejeu)", () => {
+    karte(AN);
+    const allow = ["plan", "konto", TAGESBERICHT_ANSICHT, TEAM_ANSICHT];
+    const eins = tagesberichtNav(NAV, allow, "ic");
+    expect(eins.map((g) => g[0])).toEqual(["PLANUNG", MENUE_GRUPPE, "TEAM"]);
+    expect(eins[1]).toEqual([MENUE_GRUPPE, [[TAGESBERICHT_ANSICHT, MENUE_EINTRAG, "ic"], [TEAM_ANSICHT, MENUE_EINTRAG_TEAM, "ic"]]]);
+    expect(tagesberichtNav(eins, allow, "ic")).toBe(eins);
+    const nurMein = tagesberichtNav(NAV, ["plan", "konto", TAGESBERICHT_ANSICHT], "ic");
+    expect(nurMein[1]).toEqual([MENUE_GRUPPE, [[TAGESBERICHT_ANSICHT, MENUE_EINTRAG, "ic"]]]);
+    // sans « Mein Konto » : en dernier ; sans vue du module : le même objet
+    const ohne = [["PLANUNG", [["plan", "Wochenplan", "i"]]]];
+    expect(tagesberichtNav(ohne, [TEAM_ANSICHT], "ic").map((g) => g[0])).toEqual(["PLANUNG", MENUE_GRUPPE]);
+    expect(tagesberichtNav(NAV, ["plan", "konto"], "ic")).toBe(NAV);
+  });
+});
+
+describe("④ istHauptprofil", () => {
+  const konto = { role: "disposition", email: "anna.arndt@demo.invalid", drole: "chefin", droles: ["chefin", "master"] };
+  it("vrai pour profiles.drole, faux pour un profil secondaire", () => {
+    expect(istHauptprofil(konto, "chefin")).toBe(true);
+    expect(istHauptprofil(konto, "master")).toBe(false);
+  });
+  it("sans drole connu : le premier de la liste ; rien pour un compte Mitarbeiter, sans compte, ou un faux profil", () => {
+    expect(istHauptprofil({ role: "disposition", droles: ["einsatzleiter", "master"] }, "einsatzleiter")).toBe(true);
+    expect(istHauptprofil({ role: "disposition", droles: ["einsatzleiter", "master"] }, "master")).toBe(false);
+    expect(istHauptprofil({ role: "mitarbeiter", drole: "chefin" }, "chefin")).toBe(false);
+    expect(istHauptprofil(null, "chefin")).toBe(false);
+    expect(istHauptprofil(konto, "kein_profil")).toBe(false);
+    expect(istHauptprofil(konto, "constructor")).toBe(false);
+    expect(istHauptprofil({ role: "disposition" }, "kein_profil")).toBe(false);
+  });
+  it("joint au menu : le profil secondaire du même compte ne reçoit pas « Mein Tagesbericht »", () => {
+    karte(AN);
+    const fuer = (d) => tagesberichtMenue(["konto"], d, { istHauptprofil: istHauptprofil(konto, d), istLeitung: false });
+    expect(fuer("chefin")).toEqual(["konto", TAGESBERICHT_ANSICHT]);
+    expect(fuer("master")).toEqual(["konto"]);
+  });
+});
+
+describe("⑤ la carte de l'app", () => {
+  it("backendFlag pose son lecteur : la même clé allume le module", async () => {
+    const { _readFromFuerBank } = await import("../../../data/backendFlag.js");
+    _readFromFuerBank(AN);
+    expect(tagesberichtAn()).toBe(true);
+    _readFromFuerBank({ planung: "tables" });
+    expect(tagesberichtAn()).toBe(false);
+    _readFromFuerBank(null);
+  });
+});

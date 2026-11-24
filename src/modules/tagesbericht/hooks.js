@@ -1,0 +1,106 @@
+// ============================================================
+//  TAGESBERICHT — LES HOOKS DE DONNÉES (lot A3, 24.11.2026, SUIVI 1065n).
+//  TanStack Query autour de repository.js, comme la maison (koordination/hooks.js…), avec le
+//  client de l'app NOMMÉ (`useQuery(…, queryClient)`) : l'écran se rend aussi hors Provider
+//  (bancs), comme kraftstoff/LeitstandAnfragen.jsx et einsatzsteuerung/useWaOhne.js.
+//
+//    useBericht(profil, von, bis) → { bericht, laedt, fehler, neuLaden }
+//    useTagSpeichern()            → { speichern({ datum, tag, version }), laeuft, fehler, zuruecksetzen }
+//    useTeam(von, bis)            → { team, laedt, fehler, neuLaden }
+//    useStamm()                   → { stamm, laedt, fehler, neuLaden, schreiben(ops), laeuft, schreibFehler }
+//
+//  `fehler` vaut `{ fehler, code }` (le message allemand du serveur, le SQLSTATE) ou null.
+//  `speichern` et `schreiben` ne lèvent jamais : ils rendent la donnée du serveur, ou `{ fehler, code }`.
+//  Après une écriture acceptée — et après un 40001, pour que l'écran relise la version neuve —
+//  les lectures du Tagesbericht sont invalidées (["tagesbericht", …]). Un refus 22023/42501 ne
+//  relit rien : rien n'a changé au serveur.
+//  Les clés de cache ne portent pas le compte : le cache entier est vidé à chaque changement
+//  d'identité (data/queryClient.js, cacheIdentitaet).
+// ============================================================
+import { useCallback } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { tagesberichtRepository, istFehler, KONFLIKT_CODE } from "./repository.js";
+
+/** La racine de toutes les clés du module. */
+export const TB_SCHLUESSEL = Object.freeze(["tagesbericht"]);
+export const berichtSchluessel = (profil, von, bis) => ["tagesbericht", "bericht", profil || "ich", von || "", bis || ""];
+export const teamSchluessel = (von, bis) => ["tagesbericht", "team", von || "", bis || ""];
+export const stammSchluessel = () => ["tagesbericht", "stamm"];
+
+/** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
+function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
+const lesenOderWerfen = (fn) => async () => { const r = await fn(); if (istFehler(r)) throw alsFehler(r); return r; };
+/** Ce que l'écran lit d'une erreur. */
+function fehlerVon(e) {
+  if (!e) return null;
+  return { fehler: e.fehler || e.message || "Tagesbericht konnte nicht geladen werden.", code: e.code ?? null, ...(e.ohneNetz ? { ohneNetz: true } : {}) };
+}
+// Un refus du serveur ne se rejoue pas (droit, saisie, version) ; une chute du réseau, deux fois.
+const nochmal = (n, e) => !!(e && e.ohneNetz) && n < 2;
+
+/** Relire le Tagesbericht (rapports et équipe ; `alles` : le référentiel aussi). */
+export function tagesberichtNeuLaden({ alles = false } = {}, client = queryClient) {
+  const fertig = () => {};
+  const warn = (e) => console.warn("[tagesbericht] Auffrischung", e);
+  if (alles) return client.invalidateQueries({ queryKey: TB_SCHLUESSEL }).then(fertig, warn);
+  return Promise.all([
+    client.invalidateQueries({ queryKey: ["tagesbericht", "bericht"] }),
+    client.invalidateQueries({ queryKey: ["tagesbericht", "team"] }),
+  ]).then(fertig, warn);
+}
+
+function leseErgebnis(q) {
+  return { laedt: q.isLoading, fehler: fehlerVon(q.error), neuLaden: () => q.refetch() };
+}
+
+/** Le rapport d'une personne (`profil` null = soi) sur la période `von`–`bis` (« YYYY-MM-DD »). */
+export function useBericht(profil, von, bis) {
+  const q = useQuery({
+    queryKey: berichtSchluessel(profil, von, bis),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.lesen({ profil: profil || null, von, bis })),
+    enabled: !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { bericht: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Écrire un jour. `speichern` rend le Tag (version neuve) ou `{ fehler, code }` ; 40001 → relecture. */
+export function useTagSpeichern() {
+  const m = useMutation({
+    mutationFn: (args) => lesenOderWerfen(() => tagesberichtRepository.tagSchreiben(args || {}))(),
+    onSuccess: () => tagesberichtNeuLaden(),
+    onError: (e) => (e && e.code === KONFLIKT_CODE ? tagesberichtNeuLaden() : undefined),
+  }, queryClient);
+  const { mutateAsync, reset } = m;
+  const speichern = useCallback(({ datum, tag, version = null } = {}) =>
+    mutateAsync({ datum, tag, version }).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { speichern, laeuft: m.isPending, fehler: fehlerVon(m.error), zuruecksetzen: reset };
+}
+
+/** Le tableau d'équipe (GF) sur la période. */
+export function useTeam(von, bis) {
+  const q = useQuery({
+    queryKey: teamSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.team({ von, bis })),
+    enabled: !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { team: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Le référentiel (GF) : lecture et écriture en bloc. Une écriture acceptée relit tout le module. */
+export function useStamm() {
+  const q = useQuery({
+    queryKey: stammSchluessel(),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.stammLesen()),
+    retry: nochmal,
+  }, queryClient);
+  const m = useMutation({
+    mutationFn: (ops) => lesenOderWerfen(() => tagesberichtRepository.stammSchreiben(ops))(),
+    onSuccess: () => tagesberichtNeuLaden({ alles: true }),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const schreiben = useCallback((ops) => mutateAsync(ops).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  return { stamm: q.data || null, ...leseErgebnis(q), schreiben, laeuft: m.isPending, schreibFehler: fehlerVon(m.error) };
+}
