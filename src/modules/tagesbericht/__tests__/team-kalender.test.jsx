@@ -43,6 +43,10 @@ vi.mock("../../gemeinsam/enteteModell.js", () => ({
   enteteVueAn: vi.fn(() => B.an),
   useModulBandMelden: vi.fn((view, daten) => { B.meldungen.push([view, daten]); }),
 }));
+// lot 5 : la clé tagesbericht:erinnerung (schalter.js, A12) et l'écran du stand (A12) — doubles
+const S = vi.hoisted(() => ({ erinnerung: false }));
+vi.mock("../schalter.js", async (orig) => ({ ...(await orig()), tagesberichtErinnerungAn: vi.fn(() => S.erinnerung) }));
+vi.mock("../components/ErfassungsStand.jsx", () => ({ default: function ErfassungsStand() { return null; } }));
 vi.mock("../components/TeamCockpit.jsx", () => ({ default: function TeamCockpit() { return null; } }));
 vi.mock("../components/StammEditor.jsx", () => ({ default: function StammEditor() { return null; } }));
 vi.mock("../components/MeinTagesbericht.jsx", () => ({ default: function MeinTagesbericht() { return null; } }));
@@ -77,6 +81,8 @@ import PersonLeser from "../components/PersonLeser.jsx";
 import TeamCockpit from "../components/TeamCockpit.jsx";
 import StammEditor from "../components/StammEditor.jsx";
 import MeinTagesbericht from "../components/MeinTagesbericht.jsx";
+import ErfassungsStand from "../components/ErfassungsStand.jsx";
+import { tagesberichtErinnerungAn } from "../schalter.js";
 import { tagesberichtRepository } from "../repository.js";
 import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { sollTage } from "../logic.js";
@@ -114,7 +120,7 @@ const TEAM = { standard: { von: "09:00", bis: "17:30" }, personen: [
 ] };
 
 beforeEach(() => {
-  neu(); D.teamRes = undefined; B.an = false; B.meldungen.length = 0; D.team = TEAM; D.konten = null; D.schreiben.length = 0; L.soll.length = 0;
+  neu(); S.erinnerung = false; D.teamRes = undefined; B.an = false; B.meldungen.length = 0; D.team = TEAM; D.konten = null; D.schreiben.length = 0; L.soll.length = 0;
   vi.clearAllMocks();
 });
 
@@ -296,6 +302,43 @@ describe("TB.2 — Lesen : une seule barre de période, un seul en-tête", () =>
     vom(b, PersonLeser).props.onWahl(null);   // « Andere Person » : la barre revient
     b = rendern(TagesberichteTeam, { heute: HEUTE });
     expect(navi(b)).toBeTruthy();
+  });
+});
+
+// ===========================================================================
+describe("lot 5 — onglet « Stand » sous la clé tagesbericht:erinnerung", () => {
+  const tabs = (b) => b.filter((e) => e.props.role === "tab").map((t) => t.props["data-reiter"]);
+  const band = () => B.meldungen.at(-1)[1].bereiche.map((x) => x.id);
+  it("clé AUS : les quatre onglets d'hier, la bande d'hier, aucun Stand (même au démarrage demandé)", () => {
+    const b = rendern(TagesberichteTeam, { heute: HEUTE, start: "stand" });
+    expect(tagesberichtErinnerungAn).toHaveBeenCalled();
+    expect(tabs(b)).toEqual(["cockpit", "kalender", "lesen", "stamm"]);
+    expect(band()).toEqual(["cockpit", "kalender", "lesen", "stamm"]);
+    expect(vom(b, ErfassungsStand)).toBeUndefined();
+    expect(vom(b, TeamCockpit)).toBeTruthy();   // « stand » inconnu sous AUS : retour au Cockpit
+    B.meldungen.at(-1)[1].onWahl("stand");
+    expect(vom(rendern(TagesberichteTeam, { heute: HEUTE }), ErfassungsStand)).toBeUndefined();
+  });
+
+  it("clé an : l'onglet Stand en cinquième, annoncé à la bande ; il monte ErfassungsStand heute, sans barre de période", () => {
+    S.erinnerung = true;
+    let b = rendern(TagesberichteTeam, { heute: HEUTE });
+    expect(tabs(b)).toEqual(["cockpit", "kalender", "lesen", "stamm", "stand"]);
+    expect(text(reiter(b, "stand"))).toBe("Stand");
+    expect(B.meldungen.at(-1)[1].bereiche.at(-1)).toEqual({ id: "stand", icon: "doc", titel: "Stand",
+      unter: "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?", segs: ["stand"] });
+    B.meldungen.at(-1)[1].onWahl("stand");
+    b = rendern(TagesberichteTeam, { heute: HEUTE });
+    expect(vom(b, ErfassungsStand).props).toEqual({ heute: HEUTE });
+    expect(vom(b, TeamCockpit)).toBeUndefined();
+    expect(b.find((e) => e.props.className === "tb-navi")).toBeUndefined();
+    expect(reiter(b, "stand").props.className).toBe("tb-reiter tb-reiter-aktiv");
+    expect(B.meldungen.at(-1)[1].aktiv).toBe("stand");
+    S.erinnerung = false;   // la clé s'éteint : l'onglet part, l'écran retombe sur le Cockpit
+    b = rendern(TagesberichteTeam, { heute: HEUTE });
+    expect(vom(b, ErfassungsStand)).toBeUndefined();
+    expect(vom(b, TeamCockpit)).toBeTruthy();
+    expect(band()).toEqual(["cockpit", "kalender", "lesen", "stamm"]);
   });
 });
 

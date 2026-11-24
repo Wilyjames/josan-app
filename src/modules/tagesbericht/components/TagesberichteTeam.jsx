@@ -5,7 +5,8 @@
 //    · Cockpit  — <TeamCockpit von bis onPersonOeffnen onMonatOeffnen/> (A6) ;
 //    · Kalender — <TeamKalender/> (ici) : une ligne par personne, un jour par colonne ;
 //    · Lesen    — <PersonLeser/> (ici) → <MeinTagesbericht nurLesen/> (A5) ;
-//    · Stamm    — <StammEditor/> (A8).
+//    · Stamm    — <StammEditor/> (A8) ;
+//    · Stand    — <ErfassungsStand/> (A12, lot 5), SEULEMENT sous la clé tagesbericht:erinnerung = "an".
 //  Ouvrir une personne (cockpit, calendrier) bascule sur Lesen, à la
 //  bonne date. Les noms viennent de la liste des comptes existante
 //  (dispoKontenLesen, lecture seule) ; à défaut, de l'adresse.
@@ -25,10 +26,12 @@ import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
 import { LEITSATZ } from "../konstanten.js";
 import { useTeam } from "../hooks.js";
+import { tagesberichtErinnerungAn } from "../schalter.js";
 import TeamCockpit from "./TeamCockpit.jsx";
 import StammEditor from "./StammEditor.jsx";
 import TeamKalender from "./TeamKalender.jsx";
 import PersonLeser from "./PersonLeser.jsx";
+import ErfassungsStand from "./ErfassungsStand.jsx";
 
 const REITER = Object.freeze([
   { key: "cockpit", label: "Cockpit" },
@@ -45,6 +48,12 @@ const TB_BEREICHE = Object.freeze([
   { id: "lesen", icon: "doc", titel: "Lesen", unter: "Den Tagesbericht einer Person lesen.", segs: ["lesen"] },
   { id: "stamm", icon: "einstellungen", titel: "Stamm", unter: "Funktionen, Themen und Zuordnungen.", segs: ["stamm"] },
 ]);
+// Lot 5 (A12) : l'onglet « Stand » — SEULEMENT sous read_from["tagesbericht:erinnerung"] = "an".
+//  Clé AUS : REITER et TB_BEREICHE d'hier, les mêmes objets, rien d'ajouté.
+const REITER_MIT_STAND = Object.freeze([...REITER, { key: "stand", label: "Stand" }]);
+const TB_BEREICHE_MIT_STAND = Object.freeze([...TB_BEREICHE,
+  { id: "stand", icon: "doc", titel: "Stand", unter: "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?", segs: ["stand"] }]);
+const erinnerungAn = () => { try { return tagesberichtErinnerungAn() === true; } catch { return false; } };
 const PERIODEN = Object.freeze([
   { key: "jahr", label: "Jahr" },
   { key: "monat", label: "Monat" },
@@ -108,7 +117,11 @@ function namenAus(konten, personen) {
 /** @param {{ heute?: string, start?: string }} props — `heute` et `start` (onglet) servent aux bancs. */
 export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit" } = {}) {
   const heute = heuteVorgabe || heuteIso();
-  const [reiter, setReiter] = useState(REITER.some((r) => r.key === start) ? start : "cockpit");
+  const mitStand = erinnerungAn();
+  const reiterListe = mitStand ? REITER_MIT_STAND : REITER;
+  const [gewaehlt, setReiter] = useState(start);
+  // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
+  const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
   const [art, setArt] = useState("monat");
   const [anker, setAnker] = useState(heute);
   const [leser, setLeser] = useState({ profil: null, datum: null, ansicht: null });
@@ -131,12 +144,12 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const onPersonOeffnen = (profil_id) => lesen(profil_id, p.von, art);
   const onMonatOeffnen = (profil_id, jahr, monat) => lesen(profil_id, `${jahr}-${zwei(monat)}-01`, "monat");
   const onTagOeffnen = (profil_id, datum) => lesen(profil_id, datum, "tag");
-  const waehlen = (x) => { if (REITER.some((r) => r.key === x)) setReiter(x); };
+  const waehlen = (x) => { if (reiterListe.some((r) => r.key === x)) setReiter(x); };
 
   // La bande du Ressort porte les onglets ; l'écran ne rend plus son en-tête quand elle les montre.
   let bandAn;
   try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
-  useModulBandMelden(TB_TEAM_VIEW, { bereiche: TB_BEREICHE, aktiv: reiter, onWahl: waehlen,
+  useModulBandMelden(TB_TEAM_VIEW, { bereiche: mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE, aktiv: reiter, onWahl: waehlen,
     zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: LEITSATZ } });
 
   // TB.2 (banc visuel) : dans Lesen, une personne ouverte apporte SA période et SON en-tête
@@ -154,7 +167,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
 
       {!bandAn && (
         <div className="tb-werkzeug" role="tablist" aria-label={tt("Bereiche")}>
-          {REITER.map((r) => (
+          {reiterListe.map((r) => (
             <button key={r.key} type="button" role="tab" aria-selected={reiter === r.key} data-reiter={r.key}
               className={reiter === r.key ? "tb-reiter tb-reiter-aktiv" : "tb-reiter"} onClick={() => waehlen(r.key)}>
               {tt(r.label)}
@@ -163,7 +176,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         </div>
       )}
 
-      {reiter !== "stamm" && !liestPerson && (
+      {reiter !== "stamm" && reiter !== "stand" && !liestPerson && (
         <nav className="tb-navi" aria-label={tt("Zeitraum")}>
           {PERIODEN.map((x) => (
             <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
@@ -190,6 +203,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />
         )}
         {reiter === "stamm" && <StammEditor namen={namen} />}
+        {reiter === "stand" && <ErfassungsStand heute={heute} />}
       </div>
     </div>
   );
