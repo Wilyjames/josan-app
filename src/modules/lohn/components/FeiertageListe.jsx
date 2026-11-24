@@ -41,19 +41,24 @@ export default function FeiertageListe({ sd, setStammdaten, darf = true, toast =
           {eigen && darf ? <button type="button" className="btn sm ghost" data-testid="lohn-feiertage-kalender"
             onClick={() => anwenden(feiertagJahrZuruecksetzen(sd, jahr), `${jahr} · ${tt("zurück zum Kalender")}`, tt("eigene Liste"), tt("Kalender"))}>{tt("Zurück zum Kalender")}</button> : null}
         </div>
-        <fieldset disabled={!darf} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
-          <ul style={{ listStyle: "none", padding: 0, margin: "8px 0 0", display: "flex", flexDirection: "column", gap: 4 }} data-testid="lohn-feiertage-liste">
+        {/* hotfix CSS 24.11 : sur un écran large, « Entfernen » partait à 1 500 px du nom et le formulaire s'étirait en trois
+            colonnes égales. La liste et le formulaire tiennent dans 760 px ; date | nom | bouton en colonnes fixes. */}
+        <fieldset disabled={!darf} style={{ border: 0, padding: 0, margin: 0, minWidth: 0, maxWidth: 760 }}>
+          <ul style={{ listStyle: "none", padding: 0, margin: "10px 0 0", display: "flex", flexDirection: "column" }} data-testid="lohn-feiertage-liste">
             {tage.map((t) => (
-              <li key={t.datum} data-testid={`lohn-feiertag-${t.datum}`} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", gap: 8 }}>
-                <span><span className="tnum" style={{ display: "inline-block", minWidth: 118 }}>{deDatum(t.datum)}</span> <b style={{ overflowWrap: "anywhere" }}>{t.name || tt("(ohne Namen)")}</b></span>
+              <li key={t.datum} data-testid={`lohn-feiertag-${t.datum}`} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: 12, padding: "5px 0", borderBottom: "1px solid var(--bd-soft, rgba(0,0,0,.08))" }}>
+                <span style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", columnGap: 12, rowGap: 2, minWidth: 0 }}>
+                  <span className="tnum" style={{ flex: "0 0 8.5em", whiteSpace: "nowrap", color: "var(--tx-muted)" }}>{deDatum(t.datum)}</span>
+                  <b style={{ flex: "1 1 8em", minWidth: 0, overflowWrap: "break-word" }}>{t.name || tt("(ohne Namen)")}</b>
+                </span>
                 <button type="button" className="btn sm ghost" data-testid={`lohn-feiertag-weg-${t.datum}`} aria-label={`${tt("Entfernen")} ${anzeigeTag(t.datum)}`}
                   onClick={() => anwenden(feiertagEntfernen(sd, t.datum), `${tt("Feiertag entfernt")} · ${anzeigeTag(t.datum)}`, `${t.datum} ${t.name}`.trim(), "—")}>{tt("Entfernen")}</button>
               </li>))}
           </ul>
-          <div className="st-form" style={{ marginTop: 10 }}>
-            <label>{tt("Datum")}<DatumFeld className="inp" value={datum} data-testid="lohn-feiertag-datum" onChange={(e) => setDatum(e.target.value)} /></label>
-            <label>{tt("Name")}<input className="inp" value={name} maxLength={60} placeholder={tt("z. B. Betriebsfeiertag")} data-testid="lohn-feiertag-name" onChange={(e) => setName(e.target.value)} /></label>
-            <button type="button" className="btn sm ok" style={{ alignSelf: "end" }} disabled={!datum} title={!datum ? tt("Datum fehlt") : ""} data-testid="lohn-feiertag-hinzu" onClick={hinzu}>{tt("Hinzufügen")}</button>
+          <div className="st-form" style={{ marginTop: 14, display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: 12 }}>
+            <label style={{ flex: "0 1 190px", minWidth: 150 }}>{tt("Datum")}<DatumFeld className="inp" style={{ width: "100%", height: 42, boxSizing: "border-box" }} value={datum} data-testid="lohn-feiertag-datum" onChange={(e) => setDatum(e.target.value)} /></label>
+            <label style={{ flex: "1 1 220px", minWidth: 0 }}>{tt("Name")}<input className="inp" style={{ width: "100%", height: 42, boxSizing: "border-box" }} value={name} maxLength={60} placeholder={tt("z. B. Betriebsfeiertag")} data-testid="lohn-feiertag-name" onChange={(e) => setName(e.target.value)} /></label>
+            <button type="button" className="btn sm ok" style={{ flex: "0 0 auto", paddingInline: 18 }} disabled={!datum} title={!datum ? tt("Datum fehlt") : ""} data-testid="lohn-feiertag-hinzu" onClick={hinzu}>{tt("Hinzufügen")}</button>
           </div>
           {fehler ? <div className="hint orange" role="alert" data-testid="lohn-feiertage-fehler" style={{ marginTop: 6 }}>{fehler}</div> : null}
         </fieldset>
