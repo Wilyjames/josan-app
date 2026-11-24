@@ -92,7 +92,16 @@ describe("StammEditor · rendu", () => {
     for (const r of ["Funktionen", "Aufgaben", "Zuordnungen", "Funktion übergeben", "Personen", "Einstellungen"]) expect(html).toContain(r);
     expect(html).toContain('value="Tank"');
     const klassen = [...html.matchAll(/class="([^"]*)"/g)].flatMap((x) => x[1].split(/\s+/));
-    expect(klassen.filter((k) => !k.startsWith("tb-"))).toEqual([]);
+    // seules les classes tb-* du contrat, et celles de JosanWahl (jw-*) qui rend les listes de choix
+    expect(klassen.filter((k) => !k.startsWith("tb-") && !k.startsWith("jw-"))).toEqual([]);
+    // Wortlaut 459 : les listes de choix passent par JosanWahl, aucune liste native
+    for (const r of ["aufgaben", "zuordnungen", "uebergabe", "personen", "einstellungen"]) {
+      m.reiter(r);
+      const h = m.html();
+      expect(h, r).not.toContain("<select");
+      expect(h, r).toContain("jw-knopf");
+      expect([...h.matchAll(/class="([^"]*)"/g)].flatMap((x) => x[1].split(/\s+/)).filter((k) => !k.startsWith("tb-") && k !== "jw" && !k.startsWith("jw-")), r).toEqual([]);
+    }
     expect(html).not.toMatch(/style=/);
     expect(html).not.toContain("Was sich ändert");
   });

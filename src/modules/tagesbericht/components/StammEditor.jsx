@@ -14,10 +14,12 @@
 //  donne un, sinon tagesberichtRepository.stammSchreiben (repository.js, A3) ; après un
 //  envoi réussi, le hook est relu (refetch). Les noms : la prop `konten`, sinon l'e-mail.
 //  Tout l'état vit dans ce composant (les sections sont de simples fonctions de rendu).
-//  Styles : seulement les classes tb-* du contrat §4. Aucun lien avec la paie.
+//  Styles : seulement les classes tb-* du contrat §4 (les listes de choix : JosanWahl, Wortlaut 459,
+//  qui porte ses propres classes jw-*). Aucun lien avec la paie.
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { berlinTag } from "../../../lib/dates.js";
 import { useStamm } from "../hooks.js";
 import { tagesberichtRepository } from "../repository.js";
@@ -144,9 +146,9 @@ export function StammEditor({ konten = [] } = {}) {
   const auswahl = (label, k, vorgabe, optionen) => (
     <label className="tb-feld">
       <span className="tb-feld-label">{label}</span>
-      <select className="tb-feld-text" name={k} value={wert(k, vorgabe)} onChange={(e) => setze(k, e.target.value)}>
+      <JosanWahl className="tb-feld-text" name={k} aria-label={label} value={wert(k, vorgabe)} onChange={(e) => setze(k, e.target.value)}>
         {optionen.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
+      </JosanWahl>
     </label>
   );
   const personOptionen = (leer) => [...(leer ? [{ value: "", label: leer }] : []),
