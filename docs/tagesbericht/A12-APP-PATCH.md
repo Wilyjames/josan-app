@@ -98,7 +98,7 @@ A12 ne touche pas ce fichier. Si la Geschäftsführung doit aussi trouver le sta
 import ErfassungsStand from "./ErfassungsStand.jsx";
   { key: "stand", label: "Stand" },                                          // dans REITER, après « lesen »
   { id: "stand", icon: "doc", titel: "Stand", unter: "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?", segs: ["stand"] },   // dans TB_BEREICHE
-        {reiter === "stand" && <ErfassungsStand heute={heute} />}
+        {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
 ~~~~
 
 (la dernière ligne dans le `tabpanel`, après `reiter === "lesen"` ; la période de l'onglet est celle de l'écran Stand :

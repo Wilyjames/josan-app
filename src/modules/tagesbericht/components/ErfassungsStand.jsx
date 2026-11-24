@@ -16,7 +16,9 @@
 //      déjà été rappelée aujourd'hui (par qui que ce soit) ou quand c'est soi-même.
 //  Données : hooks.js (useStand, useErinnern) ; noms : dispoKontenLesen (lecture seule), comme TagesberichteTeam.
 //  EN-TÊTE : comme les autres vues du module, l'écran s'annonce à la bande du Ressort (useModulBandMelden) ;
-//  quand elle le porte, il ne rend pas sa ligne de titre.
+//  quand elle le porte, il ne rend pas sa ligne de titre. Monté comme onglet « Stand » de TagesberichteTeam (A7),
+//  il reçoit `bandMelden={false}` : il n'annonce RIEN (la bande est celle de l'écran d'équipe) et garde sa ligne
+//  de titre discrète, en repli — comme MeinTagesbericht (A5) en lecture.
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- les raisons, les noms et l'envoi sont exportés pour le banc erfassungs-stand */
 import { useEffect, useMemo, useState } from "react";
@@ -149,9 +151,10 @@ export function ErfassungsStandAnsicht({ art = "woche", onArt = () => {}, stand 
   );
 }
 
-/** @param {{ heute?: string, konto?: { id?: string, email?: string, name?: string }|null, start?: string }} props
- *  `heute` et `start` servent aux bancs ; `konto` = le compte connecté (l'expéditeur du message Team). */
-export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, start = "woche" } = {}) {
+/** @param {{ heute?: string, konto?: { id?: string, email?: string, name?: string }|null, start?: string, bandMelden?: boolean }} props
+ *  `heute` et `start` servent aux bancs ; `konto` = le compte connecté (l'expéditeur du message Team) ;
+ *  `bandMelden` (défaut true) : false = n'annonce rien à la bande (onglet d'un autre écran), ligne de titre en repli. */
+export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, start = "woche", bandMelden = true } = {}) {
   const heute = heuteVorgabe || heuteIso();
   const [art, setArt] = useState(STAND_ZEITRAEUME.some((z) => z.key === start) ? start : "woche");
   const [konten, setKonten] = useState(null);
@@ -173,9 +176,10 @@ export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, sta
   let ich = (konto && konto.id) || null;
   if (!ich) { try { ich = kontoAktuell() || null; } catch { ich = null; } }
 
-  let bandAn;
-  try { bandAn = enteteVueAn(STAND_ANSICHT) === true; } catch { bandAn = false; }
-  useModulBandMelden(STAND_ANSICHT, { bereiche: [], aktiv: null, onWahl: () => {},
+  const melden = bandMelden !== false;
+  let bandAn = false;
+  if (melden) { try { bandAn = enteteVueAn(STAND_ANSICHT) === true; } catch { bandAn = false; } }
+  useModulBandMelden(STAND_ANSICHT, !melden ? null : { bereiche: [], aktiv: null, onWahl: () => {},
     zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesbericht · Stand", satz: STAND_LEITSATZ } });
 
   const absender = { id: ich, email: (konto && konto.email) || "", name: (konto && konto.name) || "" };

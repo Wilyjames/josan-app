@@ -9,6 +9,8 @@
 //     tagesbericht_erinnerung_kanal ("team" ou "fehlgeschlagen") ; un refus du serveur n'envoie rien ;
 //   ④ l'écran : l'ordre, les pastilles, « n Tage offen », le bouton ≥ 44 px (tb-knopf), grisé avec sa raison
 //     (rappelé aujourd'hui, soi-même), l'aperçu puis « Über Team senden » ; jamais un texte, un statut, une heure ;
+//   ④bis la bande : par défaut l'écran s'annonce (« Tagesbericht · Stand ») ; bandMelden={false} (onglet « Stand » de
+//     TagesberichteTeam) n'annonce RIEN et garde sa ligne de titre discrète, même quand la bande serait allumée ;
 //   ⑤ le complément du câblage (docs/tagesbericht/A12-APP-PATCH.md) : chaque « avant » est l'« après » d'A10,
 //     une ligne pour une ligne, et l'« après » n'ajoute que le stand.
 //  Pas de DOM : react-dom/server pour le rendu, l'arbre des éléments pour les clics. Données inventées.
@@ -20,7 +22,11 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
-const Z = vi.hoisted(() => ({ demo: false, rpc: null, senden: null, stand: null, erinnern: null }));
+const Z = vi.hoisted(() => ({ demo: false, rpc: null, senden: null, stand: null, erinnern: null, band: false, meldungen: [], gefragt: 0 }));
+vi.mock("../../gemeinsam/enteteModell.js", () => ({
+  enteteVueAn: () => { Z.gefragt += 1; return Z.band; },
+  useModulBandMelden: (view, daten) => { Z.meldungen.push([view, daten]); },
+}));
 vi.mock("../../../lib/storage.js", async (original) => ({ ...(await original()), get DEMO() { return Z.demo; }, kontoAktuell: () => "konto-ich" }));
 vi.mock("../../dispoteam/nachrichtenRepository.js", () => ({ dispoNachrichtenRepository: { senden: (...a) => Z.senden(...a) } }));
 vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () => ({ konten: null, grund: "lokal" }) }));
@@ -39,6 +45,7 @@ let aufrufe;
 beforeEach(() => {
   aufrufe = [];
   Z.demo = false;
+  Z.band = false; Z.meldungen = []; Z.gefragt = 0;
   Z.rpc = async (name, args) => { aufrufe.push([name, args]); return { data: null, error: null }; };
   _bancClientSetzen({ rpc: (...a) => Z.rpc(...a) });
   _bancTeamSetzen(null);
@@ -382,6 +389,31 @@ describe("④ l'écran « Tagesbericht · Stand »", () => {
       expect(src, f).not.toMatch(/from\s+["'][^"']*(lohn|abwesenheit|zeitbefund|stundenzettel)[^"']*["']/i);
       expect(src, f).not.toMatch(/dangerouslySetInnerHTML|style=\{\{/);
     }
+  });
+});
+
+// ------------------------------------------------------------------ ④bis
+describe("④bis la bande : bandMelden (défaut true ; false = onglet de TagesberichteTeam, n'annonce rien)", () => {
+  const rendu = (props) => renderToStaticMarkup(createElement(ErfassungsStand, { heute: HEUTE, konto: { id: DEMO_ICH }, ...props }));
+  it("par défaut : l'écran s'annonce sous sa vue ; bande allumée → pas de ligne de titre propre", () => {
+    Z.demo = true; Z.band = true;
+    const html = rendu({});
+    expect(Z.meldungen).toHaveLength(1);
+    expect(Z.meldungen[0][0]).toBe("tagesbericht_stand");
+    expect(Z.meldungen[0][1]).toMatchObject({ bereiche: [], zentrale: { titel: "Tagesbericht · Stand" } });
+    expect(html).not.toContain('data-anker="tagesbericht.stand.titel"');
+  });
+  it("bandMelden={false} : RIEN n'est annoncé (null), la bande n'est pas consultée, la ligne de titre discrète reste", () => {
+    Z.demo = true; Z.band = true;
+    const html = rendu({ bandMelden: false });
+    expect(Z.meldungen).toEqual([["tagesbericht_stand", null]]);
+    expect(Z.gefragt).toBe(0);
+    expect(html).toContain('<p class="tb-kopf-unter" data-anker="tagesbericht.stand.titel"><strong>Tagesbericht · Stand</strong>');
+    expect(html).toContain('data-zeitraum="woche"');
+  });
+  it("bande éteinte : avec ou sans annonce, la ligne de titre se rend (repli)", () => {
+    Z.demo = true; Z.band = false;
+    for (const b of [true, false]) expect(rendu({ bandMelden: b }), String(b)).toContain('data-anker="tagesbericht.stand.titel"');
   });
 });
 
