@@ -4,7 +4,9 @@
 //  ② les refus : { fehler, code } — le message allemand du serveur, 40001 tel quel, réseau, technique ;
 //  ③ la démo : aucune requête, écrire / relire, version (40001), tâche hors fonction refusée (42501),
 //     saisie jugée comme au serveur, vertretung, équipe, référentiel tout-ou-rien ;
-//  ④ la démo montre chaque état d'écran ; les pannes se simulent.
+//  ④ la démo montre chaque état d'écran ; les pannes se simulent ;
+//  ⑤ alignée sur le serveur corrigé (relecture TB.2, A1 ⑧ ⑬ ⑭ ⑮ ⑯ ⑰) : jour futur, signal,
+//     korrekturen sans texte, zuordnung, vertretung bornée, rejeu identique.
 //  Supabase simulé (vi.mock) : aucun appel réseau. Données inventées.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -212,7 +214,7 @@ describe("③ la démo : même formes, mêmes règles, aucune requête", () => {
     expect(f({ von: "9:00", bis: "17:00" })).toEqual({ fehler: "Von: Uhrzeit als HH:MM", code: "22023" });
     expect(f({ von: "09:00" })).toEqual({ fehler: "Von und Bis gehören zusammen", code: "22023" });
     expect(f({ von: "10:00", bis: "10:00" })).toEqual({ fehler: "Bis muss nach Von liegen", code: "22023" });
-    expect(f({}, "2026-11-25")).toEqual({ fehler: "Datum ungültig — höchstens heute", code: "22023" });
+    expect(f({}, "2026-11-25")).toEqual({ fehler: "Im Voraus nur Urlaub oder Frei, ohne Uhrzeit und ohne Text", code: "22023" });
     expect(f({}, "2025-12-31")).toMatchObject({ code: "22023" });
     expect(f(null)).toEqual({ fehler: "Eingabe ungültig — kein Tag", code: "22023" });
     expect(f({ eintraege: [{ thema_id: "kein-uuid" }] })).toMatchObject({ fehler: "Eintrag ungültig — keine Aufgabe" });
@@ -222,13 +224,20 @@ describe("③ la démo : même formes, mêmes règles, aucune requête", () => {
     expect(s.lesen({ von: "2026-11-30", bis: "2026-11-01" })).toMatchObject({ code: "22023" });
   });
 
-  it("nachgetragen : un jour écrit plus de 7 jours après sa date", () => {
+  it("nachgetragen : le jour DEVIENT saisi plus de 7 jours après sa date (un statut seul ne suffit pas ; un jour déjà saisi ne le devient pas)", () => {
     const s = neu();
-    const alt = "2026-11-02";   // lundi, 22 jours avant
-    const v = s.lesen({ von: alt, bis: alt }).tage[0];
-    const r = s.tagSchreiben({ datum: alt, tag: { status: "buero" }, version: v ? v.version : null });
+    const b = s.lesen({ von: "2026-10-01", bis: "2026-11-15" });
+    const geschrieben = new Set(b.tage.map((g) => g.datum));
+    let leer = "2026-11-15";
+    while (geschrieben.has(leer) || [0, 6].includes(new Date(leer + "T00:00:00Z").getUTCDay())) leer = berlinTagPlus(leer, -1);
+    const nurStatus = s.tagSchreiben({ datum: leer, tag: { status: "buero" }, version: null });
+    expect(nurStatus.nachgetragen).toBe(false);
+    const r = s.tagSchreiben({ datum: leer, tag: { status: "buero", eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, erledigt: "Demo: spät" }] }, version: nurStatus.version });
     expect(r.nachgetragen).toBe(true);
-    const frisch = s.tagSchreiben({ datum: HEUTE, tag: { status: "buero" } });
+    const erfasst = b.tage.find((g) => !g.nachgetragen && g.eintraege.some((e) => e.erledigt) && g.datum < "2026-11-10");
+    const r2 = s.tagSchreiben({ datum: erfasst.datum, tag: { status: "buero", eintraege: [{ thema_id: erfasst.eintraege[0].thema_id, erledigt: "Demo: korrigiert" }] }, version: erfasst.version });
+    expect(r2.nachgetragen).toBe(false);
+    const frisch = s.tagSchreiben({ datum: HEUTE, tag: { status: "urlaub" } });
     expect(frisch.nachgetragen).toBe(false);
   });
 
@@ -249,7 +258,7 @@ describe("③ la démo : même formes, mêmes règles, aucune requête", () => {
       { art: "thema", id: ID, funktion_id: "disposition", titel: "Demo: neue Aufgabe", position: 40, gueltig_ab: "2026-11-01" },
       { art: "zuordnung", id: "7b000000-0000-4000-8000-00000000b0aa", profil_id: "7b000000-0000-4000-8000-00000000ffff", funktion_id: "disposition", rolle: "haupt", gueltig_ab: "2026-11-01" },
     ]);
-    expect(kaputt).toEqual({ fehler: "Zuordnung: nur ein Büro-Konto", code: "22023" });
+    expect(kaputt).toEqual({ fehler: "Änderung Nr. 2 ungültig — Zuordnung: nur ein Büro-Konto", code: "22023" });
     expect(s.stammLesen()).toEqual(vorher);
     expect(s.stammSchreiben([{ art: "thema", id: ID, funktion_id: "disposition", titel: "Demo: neue Aufgabe", position: 40, gueltig_ab: "2026-11-01" },
       { art: "einstellung", schluessel: "standardzeit", wert: { von: "08:00", bis: "16:30" } }])).toEqual({ angewendet: 2 });
@@ -297,7 +306,8 @@ describe("④ la démo montre chaque état ; les pannes se simulent", () => {
     expect(st.themen.some((x) => x.gueltig_bis)).toBe(true);
     expect(st.zuordnungen.some((z) => z.gueltig_bis)).toBe(true);
     expect(st.personen).toHaveLength(4);
-    expect(st.signale.length).toBeGreaterThan(0);
+    expect(st.signale).toEqual([]);   // vide jusqu'à la Stufe C
+    expect(st.zuordnungen.some((z) => z.archiviert || z.gueltig_bis)).toBe(true);
   });
 
   it("pannes simulées (démo) : 42501 partout, 40001 à l'écriture d'un jour, hors ligne partout ; retirées, tout repart", async () => {
@@ -319,6 +329,121 @@ describe("④ la démo montre chaque état ; les pannes se simulent", () => {
 
   it("aucun nom réel : les quatre comptes de démo seulement", () => {
     const st = s.stammLesen();
-    expect(new Set(st.zuordnungen.map((z) => z.email))).toEqual(new Set(["anna.arndt@demo.invalid", "ben.bauer@demo.invalid", "carla.conrad@demo.invalid", "david.dietz@demo.invalid"]));
+    expect(new Set(st.zuordnungen.map((z) => z.email))).toEqual(new Set(["anna.arndt@demo.invalid", "ben.bauer@demo.invalid", "carla.conrad@demo.invalid", "david.dietz@demo.invalid", "eva.ernst@demo.invalid"]));
+  });
+});
+
+describe("⑤ alignée sur le serveur corrigé (relecture TB.2)", () => {
+  const HEUTE = "2026-11-24";   // mardi
+  const neu = (o = {}) => demoSpeicherErstellen({ heute: HEUTE, ...o });
+  const VORAUS = "Im Voraus nur Urlaub oder Frei, ohne Uhrzeit und ohne Text";
+  const ZU_WEIT = "Datum ungültig — bis heute, oder höchstens 90 Tage im Voraus (Urlaub, Frei)";
+
+  it("TB2-1 jour futur : urlaub/frei sans heure ni texte jusqu'à J+90 ; sinon 22023 au mot près", () => {
+    const s = neu();
+    const f = (datum, tag) => s.tagSchreiben({ datum, tag, version: null });
+    const j1 = berlinTagPlus(HEUTE, 1), j90 = berlinTagPlus(HEUTE, 90), j91 = berlinTagPlus(HEUTE, 91);
+    expect(f(j1, { status: "urlaub" })).toMatchObject({ datum: j1, status: "urlaub", von: null, bis: null, version: 1 });
+    expect(f(j90, { status: "frei", eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, erledigt: "  " }] })).toMatchObject({ datum: j90, status: "frei", eintraege: [] });
+    expect(f(j91, { status: "urlaub" })).toEqual({ fehler: ZU_WEIT, code: "22023" });
+    const j2 = berlinTagPlus(HEUTE, 2);
+    expect(f(j2, { status: "krank" })).toEqual({ fehler: VORAUS, code: "22023" });
+    expect(f(j2, { status: "buero" })).toEqual({ fehler: VORAUS, code: "22023" });
+    expect(f(j2, {})).toEqual({ fehler: VORAUS, code: "22023" });
+    expect(f(j2, { status: "urlaub", von: "09:00", bis: "12:00" })).toEqual({ fehler: VORAUS, code: "22023" });
+    expect(f(j2, { status: "urlaub", eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, geplant: "Demo" }] })).toEqual({ fehler: VORAUS, code: "22023" });
+    expect(f("2025-12-31", {})).toEqual({ fehler: ZU_WEIT, code: "22023" });
+    expect(s.lesen({ von: j2, bis: j2 }).tage).toEqual([]);
+  });
+
+  it("TB2-2 op signal → 22023 « Änderung Nr. n ungültig — Signale kommen erst mit Stufe C », tout ou rien", () => {
+    const s = neu();
+    const vorher = s.stammLesen();
+    expect(s.stammSchreiben([
+      { art: "funktion", id: "neu_f", name: "Neu" },
+      { art: "signal", typ: "baustelle_rueckfrage", funktion_id: "disposition" },
+    ])).toEqual({ fehler: "Änderung Nr. 2 ungültig — Signale kommen erst mit Stufe C", code: "22023" });
+    expect(s.stammLesen()).toEqual(vorher);
+    expect(vorher.signale).toEqual([]);
+  });
+
+  it("TB2-3 korrekturen : un texte changé laisse { feld, thema_id, am, art:'text_geaendert' }, jamais son contenu ; status et von/bis gardent l'ancienne valeur", () => {
+    const s = neu();
+    const T = DEMO_THEMEN.einsatzplanung;
+    const t1 = s.tagSchreiben({ datum: HEUTE, tag: { status: "buero", von: "09:00", bis: "17:00", eintraege: [{ thema_id: T, erledigt: "Demo: GEHEIM-ALT", geplant: "Demo: plan" }] } });
+    s.tagSchreiben({ datum: HEUTE, tag: { status: "homeoffice", von: "08:00", bis: "16:00", eintraege: [{ thema_id: T, erledigt: "Demo: neu", geplant: "" }] }, version: t1.version });
+    const k = s._stand().tage.find((g) => g.datum === HEUTE && g.profil_id === DEMO_ICH).korrekturen;
+    expect(k.find((x) => x.feld === "status")).toMatchObject({ vorher: "buero" });
+    expect(k.find((x) => x.feld === "zeit")).toMatchObject({ vorher: { von: "09:00", bis: "17:00" } });
+    const texte = k.filter((x) => ["erledigt", "geplant", "zielbezug"].includes(x.feld));
+    expect(texte.map((x) => x.feld)).toEqual(["erledigt", "geplant"]);
+    for (const x of texte) {
+      expect(Object.keys(x)).toEqual(["feld", "thema_id", "am", "art"]);
+      expect(x).toMatchObject({ thema_id: T, art: "text_geaendert" });
+    }
+    expect(JSON.stringify(k)).not.toContain("GEHEIM-ALT");
+    expect(JSON.stringify(s._stand())).not.toContain("GEHEIM-ALT");
+  });
+
+  it("TB2-4 zuordnung : jamais d'autre personne ni fonction sur un id ; compte bureau actif ; une personne partie : seulement clore ou archiver", () => {
+    const s = neu();
+    const st = s.stammLesen();
+    const anna = st.zuordnungen.find((z) => z.profil_id === DEMO_ICH && z.funktion_id === "disposition");
+    const op = (o) => ({ art: "zuordnung", id: anna.id, profil_id: anna.profil_id, funktion_id: anna.funktion_id, rolle: anna.art, gueltig_ab: anna.gueltig_ab, ...o });
+    expect(s.stammSchreiben([op({ profil_id: DEMO_PROFILE.ben })])).toEqual({ fehler: "Änderung Nr. 1 ungültig — eine Zuordnung wechselt nie Person oder Funktion (neue Zuordnung anlegen)", code: "22023" });
+    expect(s.stammSchreiben([op({ funktion_id: "verwaltung" })])).toMatchObject({ code: "22023", fehler: expect.stringContaining("wechselt nie Person oder Funktion") });
+    expect(s.stammSchreiben([op({ gueltig_bis: "2026-12-31" })])).toEqual({ angewendet: 1 });
+    // la personne partie (compte inactif) : rien de neuf, rien de rouvert ; clore ou archiver l'existante seulement
+    const eva = st.zuordnungen.find((z) => z.profil_id === DEMO_PROFILE.eva);
+    expect(eva).toBeTruthy();
+    const NEU_ID = "7b000000-0000-4000-8000-00000000b0ee";
+    const AKTIV_NUR = "Änderung Nr. 1 ungültig — Zuordnung: nur ein aktives Büro-Konto (eine bestehende wird nur beendet oder archiviert)";
+    expect(s.stammSchreiben([{ art: "zuordnung", id: NEU_ID, profil_id: DEMO_PROFILE.eva, funktion_id: "verwaltung", rolle: "haupt", gueltig_ab: "2026-11-01" }])).toEqual({ fehler: AKTIV_NUR, code: "22023" });
+    const evaOp = (o) => ({ art: "zuordnung", id: eva.id, profil_id: eva.profil_id, funktion_id: eva.funktion_id, rolle: eva.art, gueltig_ab: eva.gueltig_ab, gueltig_bis: eva.gueltig_bis, ...o });
+    expect(s.stammSchreiben([evaOp({ gueltig_bis: null })])).toEqual({ fehler: AKTIV_NUR, code: "22023" });          // rouvrir
+    expect(s.stammSchreiben([evaOp({ rolle: "vertretung" })])).toEqual({ fehler: AKTIV_NUR, code: "22023" });         // autre rolle
+    expect(s.stammSchreiben([evaOp({ archiviert: true })])).toEqual({ angewendet: 1 });                               // archiver
+    expect(s.stammLesen().zuordnungen.find((z) => z.id === eva.id).archiviert).toBe(true);
+    // une valeur mal formée : le message générique du serveur, numéroté
+    expect(s.stammSchreiben([{ art: "funktion", id: "ok_f", name: "Ok" }, op({ gueltig_ab: "2026-13-40" })])).toEqual({ fehler: "Änderung Nr. 2 ungültig — Kennung, Datum, Zahl oder Ja/Nein prüfen", code: "22023" });
+  });
+
+  it("TB2-5 vertretung_aktiv borné à [heute−7 ; heute+90] ∩ période", () => {
+    const s = neu();
+    const b = s.lesen({ von: "2026-08-01", bis: "2027-03-31" });
+    expect(b.vertretung_aktiv.length).toBeGreaterThan(0);
+    for (const v of b.vertretung_aktiv) {
+      expect(v.datum >= berlinTagPlus(HEUTE, -7), v.datum).toBe(true);
+      expect(v.datum <= berlinTagPlus(HEUTE, 90), v.datum).toBe(true);
+    }
+    expect(b.vertretung_aktiv.some((v) => v.datum > HEUTE)).toBe(true);   // l'absence posée d'avance du titulaire
+    // une absence ancienne du titulaire existe bien, mais ne sort plus
+    const alt = s._stand().tage.filter((g) => g.profil_id === DEMO_PROFILE.ben && g.status === "urlaub" && g.datum < berlinTagPlus(HEUTE, -7));
+    expect(alt.length).toBeGreaterThan(0);
+    const eng = s.lesen({ von: HEUTE, bis: HEUTE });
+    for (const v of eng.vertretung_aktiv) expect(v.datum).toBe(HEUTE);
+  });
+
+  it("TB2-6 rejeu identique → le Tag actuel, même avec une version dépassée (plus de 40001) ; un vrai changement sur version dépassée → 40001", () => {
+    const s = neu();
+    const tag = { status: "buero", von: "09:00", bis: "17:00", eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, erledigt: "Demo: fertig" }] };
+    const t1 = s.tagSchreiben({ datum: HEUTE, tag, version: null });
+    expect(s.tagSchreiben({ datum: HEUTE, tag, version: null })).toEqual(t1);   // le même envoi, rejoué
+    expect(s.tagSchreiben({ datum: HEUTE, tag: { ...tag, eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, erledigt: " Demo: fertig " }] }, version: 0 })).toEqual(t1);
+    const t2 = s.tagSchreiben({ datum: HEUTE, tag: { ...tag, status: "homeoffice" }, version: 1 });
+    expect(t2.version).toBe(2);
+    expect(s.tagSchreiben({ datum: HEUTE, tag: { ...tag, status: "homeoffice" }, version: 1 })).toEqual(t2);
+    expect(s.tagSchreiben({ datum: HEUTE, tag: { ...tag, status: "einsatz" }, version: 1 })).toEqual({ fehler: KONFLIKT, code: "40001" });
+    // le rejeu passe après le droit : une tâche hors fonction reste refusée
+    expect(s.tagSchreiben({ datum: HEUTE, tag: { ...tag, eintraege: [...tag.eintraege, { thema_id: DEMO_THEMEN.post }] }, version: 2 })).toMatchObject({ code: "42501" });
+  });
+
+  it("TB2-7 TEXT_MAX lu (20000) ; un champ qui n'est pas du texte → « Text erwartet »", () => {
+    const s = neu();
+    expect(TEXT_MAX).toBe(20000);
+    const f = (e) => s.tagSchreiben({ datum: HEUTE, tag: { eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, ...e }] } });
+    expect(istFehler(f({ erledigt: "x".repeat(TEXT_MAX) }))).toBe(false);
+    const s2 = neu();
+    expect(s2.tagSchreiben({ datum: HEUTE, tag: { eintraege: [{ thema_id: DEMO_THEMEN.einsatzplanung, geplant: 42 }] } })).toEqual({ fehler: "geplant: Text erwartet", code: "22023" });
   });
 });

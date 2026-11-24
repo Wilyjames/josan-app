@@ -19,11 +19,15 @@
 //  Urlaub, Krank, Feiertag (le férié réel de RP, ou un jour au statut « feiertag » si la fenêtre
 //  n'en a pas), un week-end saisi, des heures manquantes ; une équipe de quatre personnes aux
 //  couleurs différentes ; un référentiel complet (tâche close, tâche archivée, affectation close,
-//  un signal). Les pannes se simulent : `demoStoerungSetzen("42501" | "40001" | "offline")`, ou
-//  l'adresse `?tb_fehler=…` — repository.js les rend comme le serveur.
+//  une personne partie — Eva Ernst, compte inactif ; aucun signal : Stufe C) ; des absences posées
+//  d'avance (jours futurs, urlaub/frei). Les pannes se simulent :
+//  `demoStoerungSetzen("42501" | "40001" | "offline")`, ou l'adresse `?tb_fehler=…` — repository.js les rend comme le serveur.
+//
+//  Règles alignées sur le serveur corrigé (relecture TB.2) : jour futur, signal refusé, korrekturen sans
+//  texte, zuordnung (jamais d'autre personne ni fonction, compte actif), vertretung bornée, rejeu identique.
 //
 //  DONNÉES INVENTÉES : trois fonctions, huit tâches en vigueur (+ deux d'historique), quatre
-//  personnes de démo. Aucun nom réel, aucune donnée du classeur. Rien n'est écrit au serveur ni sur
+//  personnes de démo en activité et une partie. Aucun nom réel, aucune donnée du classeur. Rien n'est écrit au serveur ni sur
 //  l'appareil : un rechargement de la page repart du magasin d'origine.
 // ============================================================
 import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
@@ -35,15 +39,17 @@ const pid = (n) => `7b000000-0000-4000-8000-00000000a00${n}`;
 const tid = (n) => `7b000000-0000-4000-8000-0000000000${String(n).padStart(2, "0")}`;
 const zid = (n) => `7b000000-0000-4000-8000-00000000b0${String(n).padStart(2, "0")}`;
 
-export const DEMO_PROFILE = Object.freeze({ anna: pid(1), ben: pid(2), carla: pid(3), david: pid(4) });
+export const DEMO_PROFILE = Object.freeze({ anna: pid(1), ben: pid(2), carla: pid(3), david: pid(4), eva: pid(5) });
 /** La personne de démo connectée. */
 export const DEMO_ICH = DEMO_PROFILE.anna;
-/** Les noms de démo, pour l'écran (la maison les lit d'ordinaire par la liste des comptes). */
+/** Les comptes bureau de démo, pour l'écran (la maison les lit d'ordinaire par la liste des comptes).
+ *  Eva Ernst est PARTIE (compte inactif) : son affectation close reste au référentiel. */
 export const DEMO_KONTEN = Object.freeze([
-  { profil_id: DEMO_PROFILE.anna, email: "anna.arndt@demo.invalid", name: "Anna Arndt" },
-  { profil_id: DEMO_PROFILE.ben, email: "ben.bauer@demo.invalid", name: "Ben Bauer" },
-  { profil_id: DEMO_PROFILE.carla, email: "carla.conrad@demo.invalid", name: "Carla Conrad" },
-  { profil_id: DEMO_PROFILE.david, email: "david.dietz@demo.invalid", name: "David Dietz" },
+  { profil_id: DEMO_PROFILE.anna, email: "anna.arndt@demo.invalid", name: "Anna Arndt", aktiv: true },
+  { profil_id: DEMO_PROFILE.ben, email: "ben.bauer@demo.invalid", name: "Ben Bauer", aktiv: true },
+  { profil_id: DEMO_PROFILE.carla, email: "carla.conrad@demo.invalid", name: "Carla Conrad", aktiv: true },
+  { profil_id: DEMO_PROFILE.david, email: "david.dietz@demo.invalid", name: "David Dietz", aktiv: true },
+  { profil_id: DEMO_PROFILE.eva, email: "eva.ernst@demo.invalid", name: "Eva Ernst", aktiv: false },
 ]);
 export const DEMO_THEMEN = Object.freeze({
   einsatzplanung: tid(1), rueckfragen: tid(2), fahrzeuge: tid(3),
@@ -58,6 +64,8 @@ const DATUM_RE = /^\d{4}-\d{2}-\d{2}$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const FELDER = ["erledigt", "geplant", "zielbezug"];
 const START = "2026-01-01";
+/** Un jour futur : au plus 90 jours devant (serveur : heute + 90). */
+const VORAUS_TAGE = 90;
 
 const kopie = (x) => (x == null ? x : JSON.parse(JSON.stringify(x)));
 const fehler = (fehlerText, code) => ({ fehler: fehlerText, code });
@@ -111,6 +119,8 @@ function anfang(heute) {
     zu(6, P.david, "disposition", "haupt"), zu(7, P.david, "verwaltung", "vertretung"),
     // une affectation close (le passé reste visible au référentiel)
     zu(8, P.david, "abrechnung", "vertretung", { gueltig_bis: "2026-06-30" }),
+    // une personne partie (compte inactif) : son affectation close reste visible
+    zu(9, P.eva, "verwaltung", "haupt", { gueltig_bis: "2026-05-31" }),
   ];
   const personen = [
     { profil_id: P.anna, std_von: null, std_bis: null, farbe: "tuerkisblau" },
@@ -118,7 +128,7 @@ function anfang(heute) {
     { profil_id: P.carla, std_von: "09:00", std_bis: "13:00", farbe: "smaragd" },
     { profil_id: P.david, std_von: null, std_bis: null, farbe: "amethyst" },
   ];
-  const signale = [{ typ: "baustelle_rueckfrage", funktion_id: "disposition", thema_id: T.rueckfragen, aktiv: true }];
+  const signale = [];   // vide jusqu'à la Stufe C (le serveur refuse l'op « signal » en Stufe A)
 
   // ---- les jours : les SECHZIG derniers jours (aujourd'hui exclu : il reste à écrire) ----
   // Chaque état d'écran y est (captures en démo) : vide, rempli, corrigé, nachgetragen, Urlaub,
@@ -142,9 +152,13 @@ function anfang(heute) {
     tage.push(g);
     return g;
   };
-  const korrigiert = (datum, n, feld, vorher) => ({
+  // korrekturen comme le serveur : l'ancienne valeur pour status et von/bis seulement ; un texte changé
+  // ne laisse que { feld, thema_id, am, art: "text_geaendert" }, jamais son contenu.
+  const korrigiert = (datum, n, feld, vorher, thema_id = null) => ({
     version: 1 + n, geaendert_am: stempel(datum, 1),
-    korrekturen: Array.from({ length: n }, () => ({ feld, vorher, am: stempel(datum, 1) })),
+    korrekturen: Array.from({ length: n }, () => (FELDER.includes(feld)
+      ? { feld, thema_id, am: stempel(datum, 1), art: "text_geaendert" }
+      : { feld, vorher, am: stempel(datum, 1) })),
   });
   const nachgetragen = (datum) => ({ nachgetragen: true, geaendert_am: stempel(datum, 9) });
   const STATI = ["buero", "buero", "homeoffice", "buero", "einsatz", "buero", "schulung", "aussendienst"];
@@ -159,7 +173,7 @@ function anfang(heute) {
     if (k === 6 || k === 7) { tag(P.anna, d, "urlaub", null, null, []); return; }
     if (k === 12) { tag(P.anna, d, "krank", null, null, []); return; }
     const zeitlos = k === 4 || k === 18;                           // heure manquante
-    const extra = k === 1 ? korrigiert(d, 1, "erledigt", "Demo: erste Fassung")
+    const extra = k === 1 ? korrigiert(d, 1, "erledigt", null, T.einsatzplanung)
       : k === 5 ? korrigiert(d, 2, "zeit", { von: "08:30", bis: "16:00" })
       : k === 10 || k === 11 ? nachgetragen(d) : {};
     tag(P.anna, d, STATI[k % STATI.length], zeitlos ? null : k % 5 === 2 ? "08:15" : "09:00", zeitlos ? null : k % 5 === 2 ? "16:45" : "17:30", [
@@ -182,6 +196,12 @@ function anfang(heute) {
       [T.rechnungen, k % 2 ? "Demo: Sammelrechnung vorbereitet" : "", "", k === 1 ? "Demo: wartet auf Freigabe" : ""],
     ], k === 25 ? nachgetragen(d) : {});
   });
+  // Une absence posée d'avance (jours futurs : urlaub/frei, sans heure ni texte) : Ben dans 8 et 9 jours
+  // ouvrés — la vertretung d'Anna s'annonce ; Anna, un jour « frei » dans 3 jours ouvrés.
+  const kuenftig = [];
+  for (let n = 1; kuenftig.length < 10 && n <= 30; n += 1) { const d = berlinTagPlus(heute, n); if (wochentag(d) % 6 !== 0 && !feiertage.has(d)) kuenftig.push(d); }
+  for (const d of [kuenftig[7], kuenftig[8]]) if (d) tag(P.ben, d, "urlaub", null, null, [], { geaendert_am: stempel(heute) });
+  if (kuenftig[2]) tag(P.anna, kuenftig[2], "frei", null, null, [], { geaendert_am: stempel(heute) });
   // Les jours de vertretung d'Anna : elle écrit aussi pour l'Abrechnung.
   for (const k of [2, 14]) {
     const a = tage.find((x) => x.profil_id === P.anna && x.datum === werktage[k] && x.eintraege.length);
@@ -232,7 +252,7 @@ function zeitraum(von, bis) {
   if (!istDatum(von) || !istDatum(bis) || bis < von || tageZwischen(von, bis) > ZEITRAUM_MAX_TAGE) refus("Zeitraum ungültig (höchstens 400 Tage)", "22023");
 }
 
-function berichtLesen(s, wer, von, bis) {
+function berichtLesen(s, wer, von, bis, heute) {
   zeitraum(von, bis);
   const zu = s.zuordnungen.filter((z) => z.profil_id === wer && !z.archiviert_am && ueberlappt(z, von, bis));
   const funk = new Set(zu.map((z) => z.funktion_id));
@@ -242,7 +262,9 @@ function berichtLesen(s, wer, von, bis) {
   for (const z of zu.filter((x) => x.art === "vertretung")) {
     for (const h of s.zuordnungen.filter((x) => x.funktion_id === z.funktion_id && x.art === "haupt" && !x.archiviert_am && x.profil_id !== wer)) {
       for (const g of s.tage.filter((x) => x.profil_id === h.profil_id && STATUS_OHNE_BERICHT.includes(x.status))) {
-        if (g.datum >= von && g.datum <= bis && gilt(z, g.datum) && gilt(h, g.datum)) vertretung.set(`${g.datum}|${z.funktion_id}`, { funktion_id: z.funktion_id, datum: g.datum });
+        // relecture TB.2 : jamais la carte annuelle des absences du titulaire — [heute − 7 ; heute + 90]
+        if (g.datum >= von && g.datum <= bis && g.datum >= berlinTagPlus(heute, -7) && g.datum <= berlinTagPlus(heute, 90)
+          && gilt(z, g.datum) && gilt(h, g.datum)) vertretung.set(`${g.datum}|${z.funktion_id}`, { funktion_id: z.funktion_id, datum: g.datum });
       }
     }
   }
@@ -262,7 +284,8 @@ function berichtLesen(s, wer, von, bis) {
 }
 
 function tagSchreibenAuf(s, ich, heute, datum, pTag, pVersion) {
-  if (!istDatum(datum) || datum < START || datum > heute) refus("Datum ungültig — höchstens heute", "22023");
+  // Les étapes et les messages suivent tagesbericht_tag_schreiben (relecture TB.2), dans le même ordre.
+  if (!istDatum(datum) || datum < START || datum > berlinTagPlus(heute, VORAUS_TAGE)) refus("Datum ungültig — bis heute, oder höchstens 90 Tage im Voraus (Urlaub, Frei)", "22023");
   if (!pTag || typeof pTag !== "object" || Array.isArray(pTag)) refus("Eingabe ungültig — kein Tag", "22023");
   const status = leerAlsNull(pTag.status);
   if (status != null && !STATUS_KEYS.includes(status)) refus("Status: bitte aus der Liste wählen", "22023");
@@ -271,43 +294,69 @@ function tagSchreibenAuf(s, ich, heute, datum, pTag, pVersion) {
   if ((von == null) !== (bis == null)) refus("Von und Bis gehören zusammen", "22023");
   if (bis != null && bis <= von) refus("Bis muss nach Von liegen", "22023");
   if ("eintraege" in pTag && (!Array.isArray(pTag.eintraege) || pTag.eintraege.length > 60)) refus("Einträge: höchstens 60 Aufgaben", "22023");
+  const eintraege = Array.isArray(pTag.eintraege) ? pTag.eintraege : [];
+  // T-1 : un jour FUTUR n'est qu'une absence posée d'avance — urlaub ou frei, sans heures ni texte.
+  const textVon = (e) => e && typeof e === "object" && FELDER.some((f) => typeof e[f] === "string" && e[f].trim() !== "");
+  if (datum > heute && (!["urlaub", "frei"].includes(status) || von != null || eintraege.some(textVon))) refus("Im Voraus nur Urlaub oder Frei, ohne Uhrzeit und ohne Text", "22023");
 
-  const nach = tageZwischen(datum, heute) > NACHTRAG_TAGE;
   const alt = s.tage.find((g) => g.profil_id === ich && g.datum === datum);
-  const version = pVersion == null ? null : Number(pVersion);
-  if (!alt) {
-    if ((version || 0) !== 0) refus(KONFLIKT, "40001");
-  } else if (version !== alt.version) refus(KONFLIKT, "40001");
-
-  // On travaille sur une COPIE du jour : un refus au milieu des entrées ne laisse rien à moitié écrit (le serveur est une transaction).
-  const tag = alt ? kopie(alt) : { profil_id: ich, datum, status: null, von: null, bis: null, version: 1, nachgetragen: nach, geaendert_am: null, korrekturen: [], eintraege: [] };
-  const jetzt = new Date().toISOString();
-  // La correction garde l'ancienne valeur (comme le serveur, `korrekturen`) — non rendue dans Tag.
-  if (alt) {
-    if (alt.status !== status) tag.korrekturen.push({ feld: "status", vorher: alt.status, am: jetzt });
-    if (alt.von !== von || alt.bis !== bis) tag.korrekturen.push({ feld: "zeit", vorher: { von: alt.von, bis: alt.bis }, am: jetzt });
-  }
   const erlaubt = themenAm(s, ich, datum);
+  // 1er passage : forme et droit de chaque entrée, sans rien écrire.
   const ids = new Set();
-  for (const e of pTag.eintraege || []) {
+  const liste = [];
+  for (const e of eintraege) {
     if (!e || typeof e !== "object" || Array.isArray(e)) refus("Eintrag ungültig", "22023");
     if (e.thema_id != null && !UUID_RE.test(String(e.thema_id))) refus("Eintrag ungültig — keine Aufgabe", "22023");
     const thema = e.thema_id == null ? null : String(e.thema_id).toLowerCase();
     if (thema == null || ids.has(thema)) refus("Eintrag ungültig — Aufgabe fehlt oder doppelt", "22023");
     ids.add(thema);
-    for (const f of FELDER) if (String(e[f] == null ? "" : e[f]).length > TEXT_MAX) refus(`${f}: höchstens ${TEXT_MAX} Zeichen`, "22023");
-    const vorhanden = tag.eintraege.find((x) => x.thema_id === thema);
-    if (!vorhanden && !erlaubt.has(thema)) refus("Diese Aufgabe gehört an diesem Tag nicht zu deinen Funktionen", "42501");
-    const neu = { erledigt: leerAlsNull(e.erledigt), geplant: leerAlsNull(e.geplant), zielbezug: leerAlsNull(e.zielbezug) };
-    if (vorhanden) {
-      for (const f of FELDER) if (vorhanden[f] != null && vorhanden[f] !== neu[f]) tag.korrekturen.push({ feld: f, thema_id: thema, vorher: vorhanden[f], am: jetzt });
-      Object.assign(vorhanden, neu);
+    for (const f of FELDER) {
+      if (e[f] != null && typeof e[f] !== "string") refus(`${f}: Text erwartet`, "22023");
+      if (String(e[f] == null ? "" : e[f]).length > TEXT_MAX) refus(`${f}: höchstens ${TEXT_MAX} Zeichen`, "22023");
     }
-    else if (neu.erledigt != null || neu.geplant != null || neu.zielbezug != null) tag.eintraege.push({ thema_id: thema, ...neu });
+    const vorhanden = alt ? alt.eintraege.find((x) => x.thema_id === thema) || null : null;
+    if (!vorhanden && !erlaubt.has(thema)) refus("Diese Aufgabe gehört an diesem Tag nicht zu deinen Funktionen", "42501");
+    liste.push({ thema, vorhanden, neu: { erledigt: leerAlsNull(e.erledigt), geplant: leerAlsNull(e.geplant), zielbezug: leerAlsNull(e.zielbezug) } });
+  }
+
+  // Rejeu identique (même contenu que le jour tel qu'il est) : rien ne bouge, le jour est rendu — sans 40001.
+  if (alt) {
+    const gleich = alt.status === status && alt.von === von && alt.bis === bis
+      && liste.every(({ vorhanden, neu }) => FELDER.every((f) => (vorhanden ? vorhanden[f] : null) === neu[f]));
+    if (gleich) return tagJson(alt);
+  }
+  const version = pVersion == null ? null : Number(pVersion);
+  if (!alt) {
+    if ((version || 0) !== 0) refus(KONFLIKT, "40001");
+  } else if (version !== alt.version) refus(KONFLIKT, "40001");
+
+  // On travaille sur une COPIE du jour : rien n'est à moitié écrit (le serveur est une transaction).
+  const tag = alt ? kopie(alt) : { profil_id: ich, datum, status: null, von: null, bis: null, version: 1, nachgetragen: false, geaendert_am: null, korrekturen: [], eintraege: [] };
+  const jetzt = new Date().toISOString();
+  const istErfasst = (g) => STATUS_OHNE_BERICHT.includes(g.status) || g.eintraege.some((e) => FELDER.some((f) => e[f] != null));
+  const warErfasst = alt ? istErfasst(alt) : false;
+  // korrekturen : l'ancienne valeur pour status et von/bis ; un texte changé ne laisse que le fait (Art. 17).
+  if (alt) {
+    if (alt.status !== status) tag.korrekturen.push({ feld: "status", vorher: alt.status, am: jetzt });
+    if (alt.von !== von || alt.bis !== bis) tag.korrekturen.push({ feld: "zeit", vorher: { von: alt.von, bis: alt.bis }, am: jetzt });
+  }
+  // 2e passage : écrire.
+  for (const { thema, vorhanden, neu } of liste) {
+    if (!vorhanden) {
+      if (neu.erledigt != null || neu.geplant != null || neu.zielbezug != null) tag.eintraege.push({ thema_id: thema, ...neu });
+      continue;
+    }
+    const ziel = tag.eintraege.find((x) => x.thema_id === thema);
+    if (FELDER.every((f) => ziel[f] === neu[f])) continue;
+    for (const f of FELDER) if (ziel[f] != null && ziel[f] !== neu[f]) tag.korrekturen.push({ feld: f, thema_id: thema, am: jetzt, art: "text_geaendert" });
+    Object.assign(ziel, neu);
   }
   tag.status = status; tag.von = von; tag.bis = bis;
   tag.geaendert_am = jetzt;
-  if (alt) { tag.version += 1; tag.nachgetragen = tag.nachgetragen || nach; s.tage[s.tage.indexOf(alt)] = tag; }
+  // nachgetragen : le jour DEVIENT saisi, plus de 7 jours après sa date (une fois pour toutes).
+  const nach = tageZwischen(datum, heute) > NACHTRAG_TAGE && !warErfasst && istErfasst(tag);
+  tag.nachgetragen = tag.nachgetragen || nach;
+  if (alt) { tag.version += 1; s.tage[s.tage.indexOf(alt)] = tag; }
   else s.tage.push(tag);
   return tagJson(tag);
 }
@@ -349,10 +398,14 @@ function stammJson(s) {
   };
 }
 
-function opAnwenden(s, o, jetzt) {
+/** Une op du référentiel ; `nr` = son rang (1…), pour les messages « Änderung Nr. n ungültig … » du serveur. */
+function opAnwenden(s, o, jetzt, nr) {
   if (!o || typeof o !== "object" || Array.isArray(o)) refus("Änderung ungültig", "22023");
+  // une valeur mal formée (uuid, date…) ou hors des bornes des tables : le message générique du serveur
+  const ungueltig = () => refus(`Änderung Nr. ${nr} ungültig — Kennung, Datum, Zahl oder Ja/Nein prüfen`, "22023");
   const archiv = (alt) => (o.archiviert === true ? alt || jetzt : null);
-  const datum = (d) => (d == null || d === "" ? null : istDatum(String(d)) ? String(d) : refus("Datum ungültig", "22023"));
+  const datum = (d) => (d == null || d === "" ? null : istDatum(String(d)) ? String(d) : ungueltig());
+  const uuid = (v) => (v == null ? null : UUID_RE.test(String(v)) ? String(v).toLowerCase() : ungueltig());
   const funktionDa = (id) => s.funktionen.some((f) => f.id === id);
   const bueroKonto = (id) => DEMO_KONTEN.some((k) => k.profil_id === id);
   switch (o.art) {
@@ -367,10 +420,9 @@ function opAnwenden(s, o, jetzt) {
     }
     case "thema": {
       const titel = String(o.titel == null ? "" : o.titel).trim();
-      const ab = datum(o.gueltig_ab), bis = datum(o.gueltig_bis);
-      if (!UUID_RE.test(String(o.id || "")) || ab == null || titel.length < 1 || titel.length > 120 || !funktionDa(o.funktion_id)) refus("Aufgabe: Id, Funktion, Titel und gültig ab nötig", "22023");
-      if (bis != null && bis < ab) refus("Aufgabe: gültig bis vor gültig ab", "22023");
-      const id = String(o.id).toLowerCase();
+      const id = uuid(o.id), ab = datum(o.gueltig_ab), bis = datum(o.gueltig_bis);
+      if (id == null || ab == null || titel.length < 1 || titel.length > 120 || !funktionDa(o.funktion_id)) refus("Aufgabe: Id, Funktion, Titel und gültig ab nötig", "22023");
+      if (bis != null && bis < ab) ungueltig();   // check de la table
       const alt = s.themen.find((t) => t.id === id);
       const neu = { id, funktion_id: o.funktion_id, titel, position: Number(o.position) || 0, gueltig_ab: ab, gueltig_bis: bis };
       if (alt) Object.assign(alt, neu, { archiviert_am: archiv(alt.archiviert_am) });
@@ -378,13 +430,21 @@ function opAnwenden(s, o, jetzt) {
       return;
     }
     case "zuordnung": {
-      const ab = datum(o.gueltig_ab), bis = datum(o.gueltig_bis);
-      if (!UUID_RE.test(String(o.id || "")) || ab == null || !["haupt", "vertretung"].includes(o.rolle) || !funktionDa(o.funktion_id)) refus("Zuordnung: Id, Funktion, Rolle (haupt/vertretung) und gültig ab nötig", "22023");
-      if (!bueroKonto(o.profil_id)) refus("Zuordnung: nur ein Büro-Konto", "22023");
-      if (bis != null && bis < ab) refus("Zuordnung: gültig bis vor gültig ab", "22023");
-      const id = String(o.id).toLowerCase();
+      const id = uuid(o.id), ab = datum(o.gueltig_ab), bis = datum(o.gueltig_bis);
+      if (id == null || ab == null || !["haupt", "vertretung"].includes(o.rolle) || !funktionDa(o.funktion_id)) refus("Zuordnung: Id, Funktion, Rolle (haupt/vertretung) und gültig ab nötig", "22023");
+      const profil = uuid(o.profil_id);
       const alt = s.zuordnungen.find((z) => z.id === id);
-      const neu = { id, profil_id: o.profil_id, funktion_id: o.funktion_id, art: o.rolle, gueltig_ab: ab, gueltig_bis: bis };
+      // T-7 : une affectation existante ne change JAMAIS de personne ni de fonction
+      if (alt && (alt.profil_id !== profil || alt.funktion_id !== o.funktion_id)) refus(`Änderung Nr. ${nr} ungültig — eine Zuordnung wechselt nie Person oder Funktion (neue Zuordnung anlegen)`, "22023");
+      const konto = DEMO_KONTEN.find((k) => k.profil_id === profil);
+      if (!konto) refus(`Änderung Nr. ${nr} ungültig — Zuordnung: nur ein Büro-Konto`, "22023");
+      // une personne partie (compte inactif) : l'affectation existante seulement close ou archivée — même rolle, même début
+      const arch = o.archiviert === true;
+      if (!konto.aktiv && !(alt && o.rolle === alt.art && ab === alt.gueltig_ab && (arch || (bis != null && !alt.archiviert_am)))) {
+        refus(`Änderung Nr. ${nr} ungültig — Zuordnung: nur ein aktives Büro-Konto (eine bestehende wird nur beendet oder archiviert)`, "22023");
+      }
+      if (bis != null && bis < ab) ungueltig();   // check de la table
+      const neu = { id, profil_id: profil, funktion_id: o.funktion_id, art: o.rolle, gueltig_ab: ab, gueltig_bis: bis };
       if (alt) Object.assign(alt, neu, { archiviert_am: archiv(alt.archiviert_am) });
       else s.zuordnungen.push({ ...neu, archiviert_am: archiv(null) });
       return;
@@ -399,15 +459,10 @@ function opAnwenden(s, o, jetzt) {
       if (alt) Object.assign(alt, neu); else s.personen.push(neu);
       return;
     }
-    case "signal": {
-      const thema = o.thema_id == null || o.thema_id === "" ? null : String(o.thema_id).toLowerCase();
-      if (!/^[a-z0-9_]{2,60}$/.test(String(o.typ || "")) || !funktionDa(o.funktion_id)
-        || (thema != null && !s.themen.some((t) => t.id === thema && t.funktion_id === o.funktion_id))) refus("Signal: Typ, Funktion und (optional) eine Aufgabe dieser Funktion nötig", "22023");
-      const neu = { typ: o.typ, funktion_id: o.funktion_id, thema_id: thema, aktiv: o.aktiv == null ? true : !!o.aktiv };
-      const alt = s.signale.find((x) => x.typ === o.typ);
-      if (alt) Object.assign(alt, neu); else s.signale.push(neu);
+    case "signal":
+      // relecture TB.2 : aucun écran de la Stufe A ne s'en sert ; refusée entièrement jusqu'à la Stufe C.
+      refus(`Änderung Nr. ${nr} ungültig — Signale kommen erst mit Stufe C`, "22023");
       return;
-    }
     case "einstellung": {
       if (o.schluessel !== "standardzeit") refus("Einstellung unbekannt", "22023");
       const w = o.wert || {};
@@ -437,7 +492,7 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
     lesen: ({ profil = null, von, bis } = {}) => tor(() => {
       const wer = profil || ich;
       if (wer !== ich && !leitung) refus("Keine Berechtigung — nur den eigenen Tagesbericht", "42501");
-      return berichtLesen(s, wer, von, bis);
+      return berichtLesen(s, wer, von, bis, heuteJetzt());
     }),
     tagSchreiben: ({ datum, tag, version = null } = {}) => tor(() => tagSchreibenAuf(s, ich, heuteJetzt(), datum, tag, version)),
     team: ({ von, bis } = {}) => tor(() => { nurLeitung(); return teamLesen(s, von, bis); }),
@@ -448,7 +503,7 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
       if (!Array.isArray(ops) || ops.length === 0 || ops.length > 500) refus("Eingabe ungültig — 1 bis 500 Änderungen", "22023");
       const neu = kopie(s);
       const jetzt = new Date().toISOString();
-      for (const o of ops) opAnwenden(neu, o, jetzt);
+      ops.forEach((o, i) => opAnwenden(neu, o, jetzt, i + 1));
       s = neu;
       return { angewendet: ops.length };
     }),
