@@ -13,7 +13,7 @@ Nur Client (`src/lib/roles.js`, `ansichtenLive`, eine ersetzte Zeile l.570). Wer
 - Server : A11 (433690) gibt unter demselben Schlüssel die drei Lese-Rechte ; `lohn.betraege_lesen` bleibt ausgeschlossen.
 - Ausschalten (n°1065) : **zwei Gesten, nie den Schlüssel entfernen.**
   1. `update public.app_config set value = value || '{"lohn:teamleiter_lesen": "aus"}'::jsonb where key = 'read_from';` → sofort das Menü von heute (`roles.js` prüft `=== "an"`).
-  2. Die drei Server-Rechte (lohn.select, lohnsatz.select, lohn.saetze_lesen) bleiben nach "aus" bestehen : sie werden über die Rechte-Seite (`rechte_setzen`, im Journal) für teamleiter entzogen. Nie ein DELETE von Hand.
+  2. Die drei Server-Rechte (lohn.select, lohnsatz.select, lohn.saetze_lesen) bleiben nach "aus" bestehen : sie werden über die Rechte-Seite (`rechte_setzen`, im Journal) für teamleiter entzogen — **nur durch einen Administrator** (das Recht „Rechte ändern“ hat nur der Administrator, fest). Festgestellt am 24.11.2026 in staging : unter geschaeftsfuehrung lehnt `rechte_setzen` mit 42501 ab (« Rechte ändern darf nur, wer das Recht „Rechte ändern“ hat »). In production : der Inhaber (Administrator). Nie ein DELETE von Hand.
 - Einschalten (n°1065) : ebenfalls zwei Gesten : Schlüssel auf "an" (`value || …`), dann A11 (20261113433690, `on conflict do nothing`) erneut ausführen.
 
 Bank : `src/__tests__/p47-1114/teamleiter-lohn-lesen.test.js` (6 Fälle).
