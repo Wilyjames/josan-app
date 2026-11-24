@@ -468,8 +468,8 @@ async function fichenZuerst(basis, neuSd) {
   if (!geaendert.length && !weg.length) return;
   const altFiche = new Map(((basis && basis.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
   const neuFiche = new Map(((neuSd && neuSd.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
-  let ist;
-  try { ist = await fichenZeilenLesen([...geaendert, ...weg]); }
+  let ist; const sansPinCachee = (f) => (f && f.pin == null && Object.prototype.hasOwnProperty.call(f, "pin") ? Object.fromEntries(Object.entries(f).filter(([k]) => k !== "pin")) : f);   // HOTFIX 24.11 : une PIN que le serveur cache (null hors config.write) n'est pas une différence ; le serveur garde la PIN (20261124150000)
+  try { ist = await fichenZeilenLesen([...geaendert, ...weg]); for (const z of ist.values()) if (z) z.fiche = sansPinCachee(z.fiche); }
   catch (e) { rueckschlagMerken(RECHT_FICHEN, e);
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     throw e;
