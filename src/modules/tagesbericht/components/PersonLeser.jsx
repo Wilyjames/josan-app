@@ -1,0 +1,72 @@
+// ============================================================
+//  TAGESBERICHT · PERSONLESER (lot A7, Stufe A, 24.11.2026).
+//  La Geschäftsführung lit le rapport d'une personne : d'abord le choix
+//  (une carte par personne), puis le rapport de la personne choisie, monté
+//  par <MeinTagesbericht nurLesen> (A5) — jamais en écriture.
+//  `datum` / `ansicht` disent où ouvrir (le jour cliqué au calendrier, le
+//  mois ouvert depuis le cockpit) ; la clé React remonte la vue à chaque
+//  ouverture neuve.
+//  bandMelden={false} : la vue lue ne ré-annonce pas la bande du Ressort
+//  (TagesberichteTeam l'a déjà annoncée).
+//  Contrôlé par le parent (profil + onWahl) ; seul, il garde son choix.
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import MeinTagesbericht from "./MeinTagesbericht.jsx";
+import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
+import { REGISTERFARBEN } from "../konstanten.js";
+
+// Les mêmes règles d'affichage que TeamKalender.jsx (un fichier .jsx n'exporte que son composant).
+const FARBEN = new Set(REGISTERFARBEN.map((f) => f.key));
+const personAnzeige = (p, namen) => nameSauber((namen || {})[p && p.profil_id])
+  || nameAusEmail(String((p && p.email) || "").trim()) || String((p && p.email) || "").trim() || tt("Person");
+const monogramm = (name) => { const w = String(name || "").trim().split(/[\s.-]+/).filter(Boolean);
+  return w.length ? (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase() : "?"; };
+const farbKlasse = (p) => { const f = p && p.person && p.person.farbe; return FARBEN.has(f) ? `tb-farbe-${f}` : ""; };
+
+/**
+ * @param {{ profil?: string|null, personen?: Array<{profil_id:string, email?:string, person?:object}>,
+ *           namen?: Object<string,string>, onWahl?: (profil_id: string|null) => void,
+ *           datum?: string|null, ansicht?: string|null, laden?: boolean }} props
+ */
+export default function PersonLeser({ profil, personen = [], namen = {}, onWahl, datum = null, ansicht = null, laden = false }) {
+  const [eigen, setEigen] = useState(null);
+  const gesteuert = profil !== undefined;
+  const aktiv = gesteuert ? profil : eigen;
+  const waehlen = (id) => { if (!gesteuert) setEigen(id); if (onWahl) onWahl(id); };
+
+  const liste = Array.isArray(personen) ? personen : [];
+  const gewaehlt = aktiv ? liste.find((p) => p && p.profil_id === aktiv) || { profil_id: aktiv } : null;
+
+  if (gewaehlt) {
+    const name = personAnzeige(gewaehlt, namen);
+    return (
+      <section className="tb-tag" aria-label={tt("Tagesbericht lesen")} data-anker="tagesbericht.leser">
+        <div className="tb-werkzeug">
+          <button type="button" className="tb-knopf" onClick={() => waehlen(null)}>{tt("‹ Andere Person")}</button>
+          <span className={`tb-monogramm ${farbKlasse(gewaehlt)}`.trim()} aria-hidden="true">{monogramm(name)}</span>
+          <span className="tb-person-name">{name}</span>
+          <span className="tb-hinweis">{tt("Nur lesen")}</span>
+        </div>
+        <MeinTagesbericht key={`${aktiv}|${datum || ""}|${ansicht || ""}`} profil={aktiv} nurLesen
+          nameAnzeige={name} bandMelden={false} datum={datum || undefined} ansicht={ansicht || undefined} />
+      </section>
+    );
+  }
+
+  return (
+    <section className="tb-personen" aria-label={tt("Person wählen")} data-anker="tagesbericht.leser.wahl">
+      <p className="tb-hinweis">{laden ? tt("Personen werden geladen …") : liste.length ? tt("Wessen Tagesbericht möchten Sie lesen?") : tt("Keine Personen mit Tagesbericht in diesem Zeitraum.")}</p>
+      {liste.map((p) => {
+        const name = personAnzeige(p, namen);
+        return (
+          <button key={p.profil_id} type="button" className={`tb-person-karte ${farbKlasse(p)}`.trim()}
+            data-profil={p.profil_id} onClick={() => waehlen(p.profil_id)}>
+            <span className={`tb-monogramm ${farbKlasse(p)}`.trim()} aria-hidden="true">{monogramm(name)}</span>
+            <span className="tb-person-name">{name}</span>
+          </button>
+        );
+      })}
+    </section>
+  );
+}

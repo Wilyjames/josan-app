@@ -1,0 +1,191 @@
+// ============================================================
+//  TAGESBERICHT · « TAGESBERICHTE · TEAM » (lot A7, Stufe A, 24.11.2026).
+//  L'espace de la Geschäftsführung (vue "tagesberichte_team", leitung) :
+//  une période commune (Jahr / Monat / KW, flèches et « Heute ») et quatre onglets :
+//    · Cockpit  — <TeamCockpit von bis onPersonOeffnen onMonatOeffnen/> (A6) ;
+//    · Kalender — <TeamKalender/> (ici) : une ligne par personne, un jour par colonne ;
+//    · Lesen    — <PersonLeser/> (ici) → <MeinTagesbericht nurLesen/> (A5) ;
+//    · Stamm    — <StammEditor/> (A8).
+//  Ouvrir une personne (cockpit, calendrier) bascule sur Lesen, à la
+//  bonne date. Les noms viennent de la liste des comptes existante
+//  (dispoKontenLesen, lecture seule) ; à défaut, de l'adresse.
+//  Cet écran n'écrit rien : seules les RPC de lecture passent par les hooks.
+//  EN-TÊTE (ordre du propriétaire relayé par M3, 24.11) : PAS de gros en-tête
+//  propre. Comme les autres modules (UnterkunftBereich, gemeinsam/enteteModell.js,
+//  docs/schalter/ui-entete-alle-1123.md), l'écran ANNONCE ses quatre onglets à la
+//  bande du Ressort (useModulBandMelden("tagesberichte_team", …)) ; la bande les
+//  porte en pastilles quand enteteVueAn(vue) est vrai. Sinon (repli) : une ligne de
+//  titre discrète et la rangée d'onglets de l'écran.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { MONATE, berlinTagPlus, heuteIso, isoWeek } from "../../../lib/dates.js";
+import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
+import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";
+import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
+import { LEITSATZ } from "../konstanten.js";
+import { useTeam } from "../hooks.js";
+import TeamCockpit from "./TeamCockpit.jsx";
+import StammEditor from "./StammEditor.jsx";
+import TeamKalender from "./TeamKalender.jsx";
+import PersonLeser from "./PersonLeser.jsx";
+
+const REITER = Object.freeze([
+  { key: "cockpit", label: "Cockpit" },
+  { key: "kalender", label: "Kalender" },
+  { key: "lesen", label: "Lesen" },
+  { key: "stamm", label: "Stamm" },
+]);
+/** La vue du shell (contrat §5, A3/A10). */
+export const TB_TEAM_VIEW = "tagesberichte_team";
+/** Les onglets au format des Bereiche de la bande (un onglet = un Bereich = un seg). */
+const TB_BEREICHE = Object.freeze([
+  { id: "cockpit", icon: "cockpit", titel: "Cockpit", unter: "Quoten, Stunden und offene Tage des Teams.", segs: ["cockpit"] },
+  { id: "kalender", icon: "plan", titel: "Kalender", unter: "Eine Zeile je Person, ein Feld je Tag.", segs: ["kalender"] },
+  { id: "lesen", icon: "doc", titel: "Lesen", unter: "Den Tagesbericht einer Person lesen.", segs: ["lesen"] },
+  { id: "stamm", icon: "einstellungen", titel: "Stamm", unter: "Funktionen, Themen und Zuordnungen.", segs: ["stamm"] },
+]);
+const PERIODEN = Object.freeze([
+  { key: "jahr", label: "Jahr" },
+  { key: "monat", label: "Monat" },
+  { key: "kw", label: "KW" },
+]);
+
+const zwei = (n) => String(n).padStart(2, "0");
+/** Le jour de la semaine (0 = lundi) — arithmétique UTC, seule la date compte. */
+const wochentag = (iso) => (new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))).getUTCDay() + 6) % 7;
+const letzterTag = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
+
+/** La période d'un ancrage : { von, bis, label }. `anker` = un jour « YYYY-MM-DD ». */
+function periode(art, anker) {
+  const j = +anker.slice(0, 4), m = +anker.slice(5, 7);
+  if (art === "jahr") return { von: `${j}-01-01`, bis: `${j}-12-31`, label: String(j) };
+  if (art === "kw") {
+    const von = berlinTagPlus(anker, -Math.max(0, wochentag(anker)));
+    const bis = berlinTagPlus(von, 6);
+    const jahrDerKw = +berlinTagPlus(von, 3).slice(0, 4);   // l'année d'une KW est celle de son jeudi
+    return { von, bis, label: `${tt("KW")} ${isoWeek(new Date(`${berlinTagPlus(von, 3)}T12:00:00Z`))} · ${jahrDerKw}` };
+  }
+  return { von: `${j}-${zwei(m)}-01`, bis: `${j}-${zwei(m)}-${zwei(letzterTag(j, m))}`, label: `${tt(MONATE[m - 1])} ${j}` };
+}
+
+/** L'ancrage suivant (+1) ou précédent (−1). */
+function verschieben(art, anker, schritt) {
+  const j = +anker.slice(0, 4), m = +anker.slice(5, 7);
+  if (art === "jahr") return `${j + schritt}-01-01`;
+  if (art === "kw") return berlinTagPlus(anker, 7 * schritt);
+  const d = new Date(Date.UTC(j, m - 1 + schritt, 1));
+  return d.toISOString().slice(0, 10);
+}
+
+/** Le résultat d'un hook de lecture, quelle que soit sa forme (daten | data | l'objet même). */
+function teamAus(r) {
+  if (!r) return { team: null, laden: false, fehler: null };
+  const team = r.daten ?? r.data ?? r.team ?? (Array.isArray(r.personen) ? r : null);
+  const f = r.fehler ?? r.error ?? null;
+  return { team: team || null, laden: !!(r.laden ?? r.isLoading ?? r.laedt), fehler: f ? (f.fehler || f.message || String(f)) : null };
+}
+
+/** { profil_id: nom } : les comptes (nom, sinon nom tiré de l'adresse, sinon l'adresse), puis les
+ *  personnes du rapport que la liste des comptes ne connaît pas. */
+function namenAus(konten, personen) {
+  const out = {};
+  for (const k of Array.isArray(konten) ? konten : []) {
+    if (!k || !k.id) continue;
+    const e = String(k.email || "").trim();
+    const n = nameSauber(k.name) || nameAusEmail(e) || e;
+    if (n) out[k.id] = n;
+  }
+  for (const p of Array.isArray(personen) ? personen : []) {
+    if (!p || !p.profil_id || out[p.profil_id]) continue;
+    const e = String(p.email || "").trim();
+    const n = nameAusEmail(e) || e;
+    if (n) out[p.profil_id] = n;
+  }
+  return out;
+}
+
+/** @param {{ heute?: string, start?: string }} props — `heute` et `start` (onglet) servent aux bancs. */
+export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit" } = {}) {
+  const heute = heuteVorgabe || heuteIso();
+  const [reiter, setReiter] = useState(REITER.some((r) => r.key === start) ? start : "cockpit");
+  const [art, setArt] = useState("monat");
+  const [anker, setAnker] = useState(heute);
+  const [leser, setLeser] = useState({ profil: null, datum: null, ansicht: null });
+  const [konten, setKonten] = useState(null);
+
+  useEffect(() => {
+    let lebt = true;
+    Promise.resolve().then(() => dispoKontenLesen()).then(
+      (r) => { if (lebt) setKonten((r && r.konten) || null); },
+      () => { if (lebt) setKonten(null); });
+    return () => { lebt = false; };
+  }, []);
+
+  const p = useMemo(() => periode(art, anker), [art, anker]);
+  const { team, laden, fehler } = teamAus(useTeam(p.von, p.bis));
+  const personen = useMemo(() => ((team && Array.isArray(team.personen)) ? team.personen : []), [team]);
+  const namen = useMemo(() => namenAus(konten, personen), [konten, personen]);
+
+  const lesen = (profil, datum, ansicht) => { setLeser({ profil: profil || null, datum: datum || null, ansicht: ansicht || null }); setReiter("lesen"); };
+  const onPersonOeffnen = (profil_id) => lesen(profil_id, p.von, art);
+  const onMonatOeffnen = (profil_id, jahr, monat) => lesen(profil_id, `${jahr}-${zwei(monat)}-01`, "monat");
+  const onTagOeffnen = (profil_id, datum) => lesen(profil_id, datum, "tag");
+  const waehlen = (x) => { if (REITER.some((r) => r.key === x)) setReiter(x); };
+
+  // La bande du Ressort porte les onglets ; l'écran ne rend plus son en-tête quand elle les montre.
+  let bandAn;
+  try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
+  useModulBandMelden(TB_TEAM_VIEW, { bereiche: TB_BEREICHE, aktiv: reiter, onWahl: waehlen,
+    zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: LEITSATZ } });
+
+  return (
+    <div className="tb-modul" data-anker="tagesbericht.team">
+      {!bandAn && (
+        <p className="tb-kopf-unter" data-anker="tagesbericht.team.titel">
+          <strong>{tt("Tagesberichte · Team")}</strong> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span>
+        </p>
+      )}
+
+      {!bandAn && (
+        <div className="tb-werkzeug" role="tablist" aria-label={tt("Bereiche")}>
+          {REITER.map((r) => (
+            <button key={r.key} type="button" role="tab" aria-selected={reiter === r.key} data-reiter={r.key}
+              className={reiter === r.key ? "tb-reiter tb-reiter-aktiv" : "tb-reiter"} onClick={() => waehlen(r.key)}>
+              {tt(r.label)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {reiter !== "stamm" && (
+        <nav className="tb-navi" aria-label={tt("Zeitraum")}>
+          {PERIODEN.map((x) => (
+            <button key={x.key} type="button" aria-pressed={art === x.key} data-periode={x.key}
+              className={art === x.key ? "tb-knopf tb-knopf-prim" : "tb-knopf"} onClick={() => setArt(x.key)}>
+              {tt(x.label)}
+            </button>
+          ))}
+          <button type="button" className="tb-navi-pfeil" aria-label={tt("Zurück")} data-schritt="-1" onClick={() => setAnker(verschieben(art, anker, -1))}>‹</button>
+          <strong aria-live="polite">{p.label}</strong>
+          <button type="button" className="tb-navi-pfeil" aria-label={tt("Weiter")} data-schritt="1" onClick={() => setAnker(verschieben(art, anker, 1))}>›</button>
+          <button type="button" className="tb-navi-heute" onClick={() => setAnker(heute)}>{tt("Heute")}</button>
+        </nav>
+      )}
+
+      <div role="tabpanel" data-panel={reiter}>
+        {reiter === "cockpit" && (
+          <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
+        )}
+        {reiter === "kalender" && (
+          <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen} />
+        )}
+        {reiter === "lesen" && (
+          <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
+            datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />
+        )}
+        {reiter === "stamm" && <StammEditor namen={namen} />}
+      </div>
+    </div>
+  );
+}
