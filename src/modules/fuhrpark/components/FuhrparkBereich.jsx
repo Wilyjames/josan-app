@@ -1353,7 +1353,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
         </div>
       </div>
     </section>
-    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} oeffnenAkte={setAkte} /><UebergabeAkteBereich fp={fp} data={data} maName={(id) => (maVon(id) || {}).name || null} akte={akte} setAkte={setAkte} toast={toast} Eingabe={LeseFeld} />
+    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} oeffnenAkte={setAkte} /><UebergabeAkteBereich fp={fp} data={data} maName={(id) => (maVon(id) || {}).name || null} akte={akte} setAkte={setAkte} toast={toast} Eingabe={LeseFeld} drole={drole} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
         écran EST celui du Fuhrpark — la SIGNATURE du protocole nomme donc son
         rôle (wer="Fuhrpark-Manager", juste en dessous), et le flux QR

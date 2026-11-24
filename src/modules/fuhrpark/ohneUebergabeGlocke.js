@@ -1,0 +1,34 @@
+// ============================================================
+//  n°1065f · FUHRPARK LOT 2 ③ — la cloche « Fahrzeug ohne Übergabe-Protokoll ».
+//  Modèle : bedarfGlocke.js (tor + sollSignatur + raeumeAuf), appelé par
+//  FuhrparkWaechter, qui a déjà le plan (`data`) et le jour de Berlin (`tag`).
+//  Derrière `fuhrpark:glocke_ohne_uebergabe_1124` (AUS : aucun appel).
+//  La règle et ses gardes vivent dans akteLot2.js#ohneUebergabePlan (pur).
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { notificationsRepository } from "../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../notifications/waechterTor.js";
+import { hatRecht } from "../../lib/rechte.js";
+import { ohneUebergabePlan, OHNE_UEBERGABE_PRAEFIX, OHNE_UEBERGABE_TYP } from "./akteLot2.js";
+
+/** Envoie le lot puis retire les `fp-ohne-uebergabe:` hors soll (écart réglé,
+ *  jour passé). Une cloche retirée, réémise à l'identique, reste retirée
+ *  (glocke:keine_auferstehung_1064) : le texte ne change pas dans la journée. */
+export async function ohneUebergabeSenden(plan, repo = notificationsRepository) {
+  if (!plan) return false;
+  if (plan.lot.length) await repo.sendeAlle(plan.lot);
+  await repo.raeumeAuf({ praefix: OHNE_UEBERGABE_PRAEFIX, typen: [OHNE_UEBERGABE_TYP], sollIds: plan.soll });
+  return true;
+}
+
+export function useOhneUebergabeGlocke({ fp, data = null, tag } = {}) {
+  const [tor] = useState(() => waechterTor());
+  const fahrzeuge = fp && fp.fahrzeuge, protokolle = fp && fp.protokolle, zuordnungen = fp && fp.zuordnungen, geladen = !!(fp && fp.geladen);
+  const plan = useMemo(() => ohneUebergabePlan({ fp: { geladen, fahrzeuge, protokolle, zuordnungen }, data, tag, darf: (r) => hatRecht(r) }),
+    [geladen, fahrzeuge, protokolle, zuordnungen, data, tag]);
+  useEffect(() => {
+    if (!plan) return;
+    tor.lauf(sollSignatur(plan.soll, plan.lot.map((x) => x.text)), () => ohneUebergabeSenden(plan))
+      .catch((e) => console.warn("[fuhrpark] ohne-uebergabe notification", e));
+  }, [plan, tor]);
+}
