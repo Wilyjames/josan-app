@@ -1,0 +1,211 @@
+// ============================================================
+//  TAGESBERICHT · « MEIN TAGESBERICHT » (lot A5, Stufe A).
+//  L'écran d'une personne : en-tête (titre, fonctions, Leitsatz), onglets
+//  Jahr · Monat · KW · Tag, navigation de période, et la vue choisie.
+//  Les données : `useBericht(profil, von, bis)` (A3) sur la période
+//  AFFICHÉE — l'année pour Jahr ; la grille du mois (du lundi de la
+//  première semaine au dimanche de la dernière, colonne KW comprise) pour
+//  Monat et Tag ; la semaine pour KW. L'onglet Tag monte `TagEditor` (A4).
+//  `nurLesen` : la Geschäftsführung lit le rapport d'un autre (PersonLeser,
+//  A7) ; ce fichier n'écrit jamais, il transmet le drapeau à TagEditor.
+//  On arrive sur l'onglet Tag d'aujourd'hui ; l'onglet choisi est gardé
+//  dans le navigateur (localStorage, sous try/catch : absent = Tag).
+//  L'EN-TÊTE suit le gabarit des autres modules (ordre du propriétaire,
+//  relayé par M3 ; modèle UnterkunftBereich + gemeinsam/enteteModell.js) :
+//  pas de gros en-tête propre. L'écran annonce ses onglets Jahr · Monat ·
+//  KW · Tag à la bande du Ressort (`useModulBandMelden("tagesbericht", …)`) ;
+//  quand la bande les porte (`enteteVueAn("tagesbericht")`), l'écran ne rend
+//  ni titre ni onglets, seulement le Leitsatz en petite ligne. Bande absente
+//  (repli) : une ligne de titre discrète et les onglets de l'écran.
+//  En lecture (`nurLesen`, dans TagesberichteTeam) rien n'est annoncé : la
+//  bande appartient à l'écran d'équipe qui monte celui-ci.
+// ============================================================
+import { useEffect, useId, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { berlinTagPlus, heuteIso } from "../../../lib/dates.js";
+import { ANSICHTEN, LEITSATZ } from "../konstanten.js";
+import { useBericht } from "../hooks.js";
+import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";
+import { kwVon, monatsGitter } from "../logic.js";
+import TagEditor from "./TagEditor.jsx";
+import PeriodenNavi from "./PeriodenNavi.jsx";
+import JahrAnsicht from "./JahrAnsicht.jsx";
+import MonatKalender from "./MonatKalender.jsx";
+import KwLeiste from "./KwLeiste.jsx";
+
+const SPEICHER_KEY = "tagesbericht:ansicht";
+const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
+const BAND_VIEW = "tagesbericht";
+/** Les onglets, au format des Bereiche de la bande (gemeinsam/modulBereiche.js) : un Bereich = un onglet. */
+const BEREICHE = Object.freeze([
+  { id: "jahr", icon: "chart", titel: "Jahr", unter: "Zwölf Monate, Quote und Stunden.", segs: ["jahr"] },
+  { id: "monat", icon: "plan", titel: "Monat", unter: "Der Kalender des Monats mit den Kalenderwochen.", segs: ["monat"] },
+  { id: "kw", icon: "liste", titel: "KW", unter: "Die sieben Tage der Woche.", segs: ["kw"] },
+  { id: "tag", icon: "stift", titel: "Tag", unter: "Der Bericht des Tages.", segs: ["tag"] },
+]);
+const zwei = (n) => String(n).padStart(2, "0");
+const teile = (iso) => String(iso).split("-").map(Number);
+const letzterTag = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
+
+/** La bande du Ressort porte-t-elle les onglets de cette vue ? Illisible = non (repli). */
+function bandTraegt() {
+  try { return enteteVueAn(BAND_VIEW) === true; } catch { return false; }
+}
+
+function ansichtLesen(key) {
+  try {
+    const v = globalThis.localStorage?.getItem(key);
+    return ANSICHTEN.includes(v) ? v : "tag";
+  } catch { return "tag"; }
+}
+function ansichtSchreiben(key, v) {
+  try { globalThis.localStorage?.setItem(key, v); } catch { /* navigateur sans stockage */ }
+}
+
+/** Un mois plus loin (ou plus tôt), le jour borné à la fin du mois (31.01 + 1 → 28.02). */
+function monatPlus(iso, n) {
+  const [j, m, t] = teile(iso);
+  const idx = j * 12 + (m - 1) + n;
+  const nj = Math.floor(idx / 12), nm = (idx % 12) + 1;
+  return `${nj}-${zwei(nm)}-${zwei(Math.min(t, letzterTag(nj, nm)))}`;
+}
+
+/** Le pas de ◀ ▶ selon l'onglet. */
+function verschieben(ansicht, datum, schritt) {
+  if (ansicht === "jahr") return monatPlus(datum, 12 * schritt);
+  if (ansicht === "monat") return monatPlus(datum, schritt);
+  if (ansicht === "kw") return berlinTagPlus(datum, 7 * schritt);
+  return berlinTagPlus(datum, schritt);
+}
+
+/** La période à charger pour l'onglet et la date affichés. */
+function zeitraum(ansicht, datum) {
+  const [j, m] = teile(datum);
+  if (ansicht === "jahr") return { von: `${j}-01-01`, bis: `${j}-12-31` };
+  if (ansicht === "kw") { const von = kwVon(datum); return { von, bis: berlinTagPlus(von, 6) }; }
+  const gitter = monatsGitter(j, m) || [];
+  const erste = gitter[0]?.[0]?.datum, letzte = gitter.at(-1)?.[6]?.datum;
+  return { von: erste || `${j}-${zwei(m)}-01`, bis: letzte || `${j}-${zwei(m)}-${zwei(letzterTag(j, m))}` };
+}
+
+/** La réponse de useBericht, quelle que soit sa forme (objet de requête ou objet maison). */
+function berichtZustand(q) {
+  const r = q || {};
+  return {
+    bericht: r.data ?? r.bericht ?? null,
+    laedt: !!(r.isLoading ?? r.laedt),
+    fehler: r.error ?? r.fehler ?? null,
+    neuLaden: typeof r.refetch === "function" ? r.refetch : typeof r.neuLaden === "function" ? r.neuLaden : null,
+  };
+}
+
+/** Le texte d'une erreur de lecture (repository : { fehler, code } ; sinon Error). */
+function fehlerText(f) {
+  if (!f) return "";
+  if (f.code === "42501") return tt("Kein Zugriff auf diesen Tagesbericht.");
+  const msg = typeof f === "string" ? f : f.fehler || f.message;
+  return msg ? String(msg) : tt("Der Tagesbericht konnte nicht geladen werden.");
+}
+
+/** Les fonctions de la personne à une date : titulaire d'abord, puis remplacements. */
+function funktionenText(bericht, datum) {
+  if (!bericht) return "";
+  const namen = new Map((bericht.funktionen || []).map((f) => [f.id, f]));
+  const gilt = (z) => (!z.gueltig_ab || z.gueltig_ab <= datum) && (!z.gueltig_bis || z.gueltig_bis >= datum);
+  const nachPos = (a, b) => (namen.get(a.funktion_id)?.position ?? 0) - (namen.get(b.funktion_id)?.position ?? 0);
+  const aktiv = (bericht.zuordnungen || []).filter(gilt).sort(nachPos);
+  const haupt = [...new Set(aktiv.filter((z) => z.art === "haupt").map((z) => namen.get(z.funktion_id)?.name).filter(Boolean))];
+  const vertr = [...new Set(aktiv.filter((z) => z.art === "vertretung").map((z) => namen.get(z.funktion_id)?.name).filter(Boolean))]
+    .filter((n) => !haupt.includes(n));
+  return [...haupt, ...vertr.map((n) => `${n} (${tt("Vertretung")})`)].join(" · ");
+}
+
+/**
+ * @param {{ profil:string|null, nurLesen?:boolean, nameAnzeige?:string, heute?:string }} props
+ *   profil null = soi ; nameAnzeige : le nom de la personne lue (sinon « Mein Tagesbericht ») ;
+ *   heute : le jour de Berlin (par défaut aujourd'hui ; sert aux bancs).
+ */
+export default function MeinTagesbericht({ profil = null, nurLesen = false, nameAnzeige, heute: heuteProp }) {
+  const heute = heuteProp || heuteIso();
+  const speicherKey = nurLesen ? SPEICHER_KEY + ":lesen" : SPEICHER_KEY;
+  const [ansicht, setAnsicht] = useState(() => ansichtLesen(speicherKey));
+  const [datum, setDatum] = useState(heute);
+  const basisId = useId();
+
+  useEffect(() => { ansichtSchreiben(speicherKey, ansicht); }, [speicherKey, ansicht]);
+
+  const { von, bis } = zeitraum(ansicht, datum);
+  const { bericht, laedt, fehler, neuLaden } = berichtZustand(useBericht(profil, von, bis));
+  const [j, m] = teile(datum);
+
+  const tagOeffnen = (d) => { setDatum(d); setAnsicht("tag"); };
+  const titel = nameAnzeige ? String(nameAnzeige) : tt("Mein Tagesbericht");
+  const unter = [funktionenText(bericht, heute), nurLesen ? tt("Nur lesen") : ""].filter(Boolean).join(" · ");
+  const panelId = `${basisId}-panel`;
+
+  // La bande du Ressort : annoncée à chaque rendu (onglet actif à jour), jamais en lecture.
+  const wahl = (x) => { if (ANSICHTEN.includes(x)) setAnsicht(x); };
+  useModulBandMelden(BAND_VIEW, nurLesen ? null : {
+    bereiche: BEREICHE, aktiv: ansicht, onWahl: wahl,
+    zentrale: { id: BAND_VIEW, linie: "doc", titel: "Mein Tagesbericht", satz: unter || tt(LEITSATZ) },
+  });
+  const bandDa = !nurLesen && bandTraegt();
+
+  function reiterTaste(e) {
+    const i = ANSICHTEN.indexOf(ansicht);
+    const ziel = e.key === "ArrowRight" ? ANSICHTEN[(i + 1) % ANSICHTEN.length]
+      : e.key === "ArrowLeft" ? ANSICHTEN[(i + ANSICHTEN.length - 1) % ANSICHTEN.length]
+        : e.key === "Home" ? ANSICHTEN[0] : e.key === "End" ? ANSICHTEN.at(-1) : null;
+    if (!ziel) return;
+    e.preventDefault();
+    setAnsicht(ziel);
+    const knopf = e.currentTarget?.querySelector?.(`[data-ansicht="${ziel}"]`);
+    if (knopf && typeof knopf.focus === "function") knopf.focus();
+  }
+
+  let inhalt;
+  if (fehler) inhalt = <p className="tb-fehler" role="alert">{fehlerText(fehler)}</p>;
+  else if (laedt || !bericht) inhalt = <p className="tb-hinweis" role="status">{tt("Tagesbericht wird geladen …")}</p>;
+  else if (ansicht === "jahr")
+    inhalt = <JahrAnsicht bericht={bericht} jahr={j} heute={heute}
+      onMonatOeffnen={(monat) => { setDatum(heute.slice(0, 7) === `${j}-${zwei(monat)}` ? heute : `${j}-${zwei(monat)}-01`); setAnsicht("monat"); }} />;
+  else if (ansicht === "monat")
+    inhalt = <MonatKalender key={`${j}-${m}`} bericht={bericht} jahr={j} monat={m} heute={heute} fokusDatum={datum}
+      onTagOeffnen={tagOeffnen} onKwOeffnen={(montag) => { setDatum(montag); setAnsicht("kw"); }} />;
+  else if (ansicht === "kw")
+    inhalt = <KwLeiste key={kwVon(datum)} bericht={bericht} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
+  else
+    inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen}
+      onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} />;
+
+  return (
+    <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
+      {bandDa ? null : (
+        <div className="tb-kopf" data-repli="ja">
+          <h2 className="tb-kopf-titel">{titel}</h2>
+          {unter ? <span className="tb-kopf-unter">{unter}</span> : null}
+        </div>
+      )}
+      <p className="tb-leitsatz">{tt(LEITSATZ)}</p>
+      {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
+        {ANSICHTEN.map((a) => (
+          <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}
+            className={a === ansicht ? "tb-reiter tb-reiter-aktiv" : "tb-reiter"}
+            aria-selected={a === ansicht} aria-controls={panelId} tabIndex={a === ansicht ? 0 : -1}
+            onClick={() => setAnsicht(a)}>
+            {tt(REITER_TEXT[a])}
+          </button>
+        ))}
+      </div>}
+      <PeriodenNavi ansicht={ansicht} datum={datum} istHeute={datum === heute}
+        onZurueck={() => setDatum((d) => verschieben(ansicht, d, -1))}
+        onVor={() => setDatum((d) => verschieben(ansicht, d, 1))}
+        onHeute={() => setDatum(heute)} />
+      <div role={bandDa ? "region" : "tabpanel"} id={panelId}
+        aria-labelledby={bandDa ? undefined : `${basisId}-${ansicht}`}
+        aria-label={bandDa ? `${titel} · ${tt(REITER_TEXT[ansicht])}` : undefined}>
+        {inhalt}
+      </div>
+    </div>
+  );
+}
