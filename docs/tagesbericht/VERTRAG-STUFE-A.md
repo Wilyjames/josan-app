@@ -1,0 +1,140 @@
+# Tagesbericht · Stufe A — le contrat commun des 10 lots (24.11.2026, SUIVI 1065n)
+
+Ordre direct du propriétaire. Concept : v6 (au bus, `travail/M8.ctrl/TAGESBERICHT-CONCEPT-v6.md`).
+Ce fichier fixe ce que les 10 agents partagent. **Un agent ne touche QUE ses fichiers** (§5).
+
+## 1. Règles pour chaque agent (non négociables)
+
+- Aucun nom de personne réelle, aucune donnée du classeur Excel, dans le code, les bancs, les commentaires ou les commits. Noms de démo seulement (« Anna Arndt », « Ben Bauer »… ou « Person A »).
+- Aucun secret. Aucune pose : ni migration, ni deploy, ni écriture en staging ou en prod. Aucun appel réseau vers Supabase.
+- Commits : `git -c user.name=M8.ctrl -c user.email=m8ctrl@bus commit -m "…"`. **Aucune ligne Co-Authored-By, Claude-Session ni nom de modèle.** Jamais `git add -A`, jamais `--no-verify`, jamais `git stash`, jamais de force-push.
+- Le module est éteint tant que `read_from["tagesbericht:modul"]` n'est pas `"an"` : sans la clé, AUCUN écran neuf ne se monte et le cockpit d'hier reste identique octet pour octet.
+- Textes d'écran en allemand, passés par `tt()` (`src/i18n.js`). Commentaires en français, comme la maison.
+- Styles : seulement les classes `tb-*` de §4, aucune couleur en dur dans les composants (pas de hex, pas de style en ligne de couleur).
+- **Paie** : aucun import de `lohn/`, `abwesenheit/`, `zeitbefund/`, `stundenzettel`, ni lecture d'Urlaub. Les heures du rapport ne vont dans aucun calcul.
+- `src/legacy/App.jsx`, `src/styles.js`, `src/lib/roles.js` : **seul l'agent A10** y touche, et seulement en REMPLAÇANT des lignes existantes (jamais d'insertion), dans les bornes de `.claude/skills/lauf4-lot/SKILL.md`.
+- Bancs : vitest, `TZ=Europe/Berlin`. Un banc par fichier livré. Le banc doit être vert, et le reste de la suite ne doit pas rougir à cause du lot.
+
+## 2. Le serveur (lot 1, `supabase/migrations/20261124210000_tagesbericht_basis.sql`)
+
+Toutes les RPC refusent (42501) sans la clé. Appel client : `supabase.rpc(nom, params)`.
+
+| RPC | Paramètres | Qui | Rend |
+|---|---|---|---|
+| `tagesbericht_lesen` | `p_profil uuid|null, p_von date, p_bis date` (≤ 400 j) | soi ; un autre avec `sonder.vollzugriff` | `Bericht` |
+| `tagesbericht_tag_schreiben` | `p_datum date, p_tag jsonb, p_version int|null` | soi | `Tag` |
+| `tagesbericht_team` | `p_von date, p_bis date` | `sonder.vollzugriff` | `Team` |
+| `tagesbericht_stamm_lesen` | — | `sonder.vollzugriff` | `Stamm` |
+| `tagesbericht_stamm_schreiben` | `p_ops jsonb` (1–500 ops, tout ou rien) | `sonder.vollzugriff` | `{ angewendet: n }` |
+
+Erreurs : `42501` pas le droit / clé AUS · `22023` saisie invalide (le message est en allemand, à montrer tel quel) · `40001` « Ein anderes Gerät war schneller — bitte neu laden » (recharger, ne jamais écraser).
+
+### Formes (JSON)
+
+```
+Tag      = { datum:"YYYY-MM-DD", status: <STATUS_KEYS>|null, von:"HH:MM"|null, bis:"HH:MM"|null,
+             version:int, nachgetragen:bool, geaendert_am:iso,
+             eintraege:[{ thema_id:uuid, erledigt:str|null, geplant:str|null, zielbezug:str|null }] }
+Bericht  = { profil_id, standard:{von,bis}, person:{std_von,std_bis,farbe}|null,
+             funktionen:[{id,name,position}], zuordnungen:[{funktion_id, art:"haupt"|"vertretung", gueltig_ab, gueltig_bis}],
+             themen:[{id,funktion_id,titel,position,gueltig_ab,gueltig_bis}], tage:[Tag],
+             vertretung_aktiv:[{funktion_id, datum}] }          // jours où la personne remplace (titulaire absent)
+Team     = { standard, personen:[{ profil_id, email, person|null, funktionen:[{funktion_id,art,gueltig_ab,gueltig_bis}],
+             tage:[{datum,status,von,bis,nachgetragen,n_erledigt,n_geplant,n_ziel}] }] }
+Stamm    = { einstellungen:{standardzeit:{von,bis}}, funktionen:[{id,name,position,archiviert}],
+             themen:[{id,funktion_id,titel,position,gueltig_ab,gueltig_bis,archiviert}],
+             zuordnungen:[{id,profil_id,email,funktion_id,art,gueltig_ab,gueltig_bis,archiviert}],
+             personen:[{profil_id,std_von,std_bis,farbe}], signale:[{typ,funktion_id,thema_id,aktiv}] }
+p_tag    = { status, von, bis, eintraege:[{thema_id, erledigt, geplant, zielbezug}] }   // texte vide = null
+op       = { art:"funktion", id, name, position, archiviert? }
+         | { art:"thema", id, funktion_id, titel, position, gueltig_ab, gueltig_bis?, archiviert? }
+         | { art:"zuordnung", id, profil_id, funktion_id, rolle:"haupt"|"vertretung", gueltig_ab, gueltig_bis?, archiviert? }
+         | { art:"person", profil_id, std_von?, std_bis?, farbe? }
+         | { art:"signal", typ, funktion_id, thema_id?, aktiv? }
+         | { art:"einstellung", schluessel:"standardzeit", wert:{von,bis} }
+```
+
+**Tâches d'un jour** (règle, à appliquer côté client par `logic.js`) : les tâches des fonctions où la personne est
+`haupt` ce jour-là (zuordnung et thema en vigueur, `gueltig_ab ≤ jour ≤ gueltig_bis|∞`), triées par position de
+fonction puis de tâche ; + les tâches des fonctions `vertretung` **les jours listés dans `vertretung_aktiv`** ;
++ toute tâche qui a déjà une entrée ce jour-là (le passé reste visible).
+
+## 3. Les règles de calcul (classeur, corrigées) — `logic.js`, lot A2
+
+- **Saisi** : un jour avec au moins un texte (erledigt, geplant ou zielbezug) OU un statut de `STATUS_OHNE_BERICHT`. Un statut seul ne suffit pas.
+- **Soll** : les jours du lundi au vendredi, sans `feiertageLand(jahr, "RP")` (`src/lib/feiertageLand.js`), jusqu'à aujourd'hui inclus, sans les jours avant la première affectation de la personne. Un jour au statut `feiertag` sort aussi du Soll.
+- **Week-end** : facultatif, compté à part (jamais dans le Soll, ni dans « saisi en jours ouvrés »). Ses heures comptent dans les totaux.
+- **Heures** : `bis − von` en heures décimales (8.5). **Heure manquante** : un jour saisi sans von/bis, compté à part, jamais dans la moyenne.
+- **Ø h/jour** = heures / jours avec heure. **Quote** = jours ouvrés saisis / Soll (borne à 1).
+- **Offen** : jours du Soll non saisis. **Nachgetragen** : rendu par le serveur.
+- **Proposition d'heure** : celle de la personne (`person.std_von/std_bis`), sinon `standard`, sinon `STANDARDZEIT`, dès que le jour a un contenu.
+- Les dates : jour de Berlin (`src/lib/dates.js`, `berlinTag`, `isoWeek`) ; une KW = lundi–dimanche.
+
+## 4. Les classes de style (`src/styles/tagesbericht.js`, lot A9)
+
+Préfixe `tb-`. Les composants n'utilisent que celles-ci (en ajouter = demander dans le RENDU, A9 les pose au lot suivant) :
+
+```
+tb-modul tb-kopf tb-kopf-titel tb-kopf-unter tb-leitsatz tb-reiter tb-reiter-aktiv tb-werkzeug tb-knopf tb-knopf-prim
+tb-navi tb-navi-pfeil tb-navi-heute
+tb-jahr tb-jahr-monat tb-jahr-zelle
+tb-monat tb-monat-kopf tb-monat-tag tb-monat-tag--erfasst tb-monat-tag--offen tb-monat-tag--heute tb-monat-tag--we
+tb-monat-tag--feiertag tb-monat-tag--urlaub tb-monat-tag--krank tb-monat-tag--frei tb-monat-tag--leer tb-kw-seite
+tb-kw tb-kw-tag tb-kw-fortschritt tb-kw-stunden
+tb-tag tb-tag-kopf tb-tag-status tb-tag-zeit tb-tag-stunden tb-funktion tb-funktion-kopf tb-funktion--vertretung
+tb-thema tb-thema-kopf tb-thema-nr tb-feld tb-feld-label tb-feld-text tb-hinweis tb-fehler tb-gespeichert tb-nachgetragen
+tb-kachel-reihe tb-kachel tb-kachel-wert tb-kachel-label
+tb-personen tb-person-karte tb-monogramm tb-person-name tb-person-quote
+tb-matrix tb-matrix-kopf tb-matrix-zeile tb-matrix-zelle tb-matrix-summe tb-heat-0 tb-heat-1 tb-heat-2 tb-heat-3 tb-heat-4
+tb-spiegel tb-spiegel-balken tb-legende tb-legende-punkt
+tb-teamkal tb-teamkal-zeile tb-teamkal-name tb-teamkal-zelle
+tb-stamm tb-stamm-liste tb-stamm-zeile tb-stamm-form
+tb-farbe-<REGISTERFARBEN.key>     (12 classes : bordure et monogramme)
+tb-status-<STATUS_KEYS>           (10 classes : pastille et case de calendrier)
+```
+
+## 5. Le découpage : un agent = ses fichiers
+
+Tous sous `src/modules/tagesbericht/` sauf mention. Base de chaque agent : la tête de `claude/nice-brown-3bubyx` au lancement.
+
+| Agent | Lot | Fichiers (à lui seul) |
+|---|---|---|
+| **A1** | 1 · serveur | `supabase/migrations/20261124210000_tagesbericht_basis.sql`, `supabase/rollback/20261124210000_tagesbericht_basis_inverse.sql`, `__tests__/tagesbericht-basis-pglite.test.js` |
+| **A2** | 1 · logique | `logic.js`, `__tests__/logic.test.js` |
+| **A3** | 1 · données | `repository.js`, `hooks.js`, `schalter.js`, `demo.js`, `__tests__/repository.test.js`, `__tests__/schalter.test.js` |
+| **A4** | 2 · jour | `components/TagEditor.jsx`, `components/ThemaKarte.jsx`, `components/ZeitWahl.jsx`, `__tests__/tag-editor.test.jsx` |
+| **A5** | 2 · vues | `components/MeinTagesbericht.jsx`, `components/JahrAnsicht.jsx`, `components/MonatKalender.jsx`, `components/KwLeiste.jsx`, `components/PeriodenNavi.jsx`, `__tests__/ansichten.test.jsx` |
+| **A6** | 3 · cockpit | `components/TeamCockpit.jsx`, `components/KachelReihe.jsx`, `components/PersonenKarten.jsx`, `components/MonatsMatrix.jsx`, `components/StatusSpiegel.jsx`, `__tests__/team-cockpit.test.jsx` |
+| **A7** | 3 · calendrier GF | `components/TeamKalender.jsx`, `components/PersonLeser.jsx`, `components/TagesberichteTeam.jsx`, `__tests__/team-kalender.test.jsx` |
+| **A8** | 3 · référentiel | `components/StammEditor.jsx`, `stammOps.js`, `__tests__/stamm-editor.test.jsx`, `__tests__/stamm-ops.test.js` |
+| **A9** | 2-3 · style | `src/styles/tagesbericht.js`, une ligne dans `src/styles/qualitaet.js` (remplacement), `__tests__/styles.test.js` |
+| **A10** | 2-4 · câblage + reprise | `index.js`, la ligne de menu / de vue dans `App.jsx` (remplacement) et si besoin `roles.js` (remplacement), `docs/schalter/tagesbericht-modul.md`, `supabase/migrations/20261124220000_tagesbericht_import.sql` + son inverse + banc PGlite, `scripts/tagesbericht/classeur-ops.mjs` (lit un .xlsx LOCAL passé en argument, écrit un JSON d'ops ; ne lit aucun fichier du dépôt ; aucun appel réseau), `__tests__/import-pglite.test.js`, `__tests__/classeur-ops.test.js` |
+
+### Les interfaces entre agents (à respecter à la lettre)
+
+- **A2 `logic.js`** exporte au moins : `themenAmTag(bericht, datum)` → `[{ funktion, themen:[thema], vertretung:bool }]` ;
+  `tagErfasst(tag)` ; `tagStunden(tag)` → nombre|null ; `zeitVorschlag(bericht)` → `{von,bis}` ;
+  `sollTage(von, bis, { heute, ab })` → `["YYYY-MM-DD"]` ; `monatsKennzahlen(bericht, jahr, monat, heute)` et
+  `periodenKennzahlen(tage, von, bis, { heute, ab })` → `{ erfasst, soll, offen, wochenende, stunden, tageMitZeit, ohneZeit, schnitt, quote, einsatz, status:{<key>:n}, themen, geplant, ziel, nachgetragen }` ;
+  `teamKennzahlen(team, von, bis, heute)` → par personne et total, mêmes clés ;
+  `monatsGitter(jahr, monat)` → semaines (lundi d'abord) de jours `{ datum, imMonat, wochenende, feiertag }` ;
+  `kwVon(datum)`, `kwLabel(datum)`, `stundenText(n)` (« 8,5 Std. »), `zeitRaster()` → `["05:00",…,"23:00"]`.
+- **A3 `repository.js`** exporte `tagesberichtRepository` : `lesen({profil, von, bis})`, `tagSchreiben({datum, tag, version})`,
+  `team({von, bis})`, `stammLesen()`, `stammSchreiben(ops)` ; erreurs rendues `{ fehler, code }` (code SQLSTATE).
+  Sous `?demo=` : `demo.js` (données inventées, rien au serveur). **`hooks.js`** : `useBericht(profil, von, bis)`,
+  `useTagSpeichern()`, `useTeam(von, bis)`, `useStamm()`. **`schalter.js`** : `tagesberichtAn()`,
+  `tagesberichtMenue(menu, drole, { istHauptprofil, istLeitung })` et `tagesberichtNav(nav, allow, icon)` sur le modèle de
+  `src/modules/projektierung/schalter.js` (clé AUS = l'entrée telle quelle, même objet).
+  Vues : `"tagesbericht"` (Mein Tagesbericht, **profil principal seulement**) et `"tagesberichte_team"` (leitung).
+- **A4** : `<TagEditor bericht={Bericht} datum="YYYY-MM-DD" nurLesen={bool} onGespeichert={(tag)=>…} />`.
+- **A5** : `<MeinTagesbericht profil={uuid|null} nurLesen={bool} />` (contient PeriodenNavi + Jahr/Monat/KW/Tag, et monte `TagEditor`).
+- **A6** : `<TeamCockpit von bis onPersonOeffnen={(profil_id)=>…} onMonatOeffnen={(profil_id, jahr, monat)=>…} />`.
+- **A7** : `<TagesberichteTeam />` = onglets Cockpit (A6) · Kalender · Lesen (`PersonLeser` monte `MeinTagesbericht nurLesen`) · Stamm (A8).
+- **A8** : `<StammEditor />` ; `stammOps.js` exporte les constructeurs d'ops et `funktionUebergeben({funktion_id, von_profil, an_profil, ab})` (clôt l'affectation haupt à la veille, en ouvre une neuve, garde l'historique).
+- **A10** : `index.js` réexporte `MeinTagesbericht`, `TagesberichteTeam`, `schalter`. Le noms des personnes s'affiche par la liste des comptes existante (`dispoKontenLesen`, `src/modules/dispoteam/kontenLeser.js`) ; à défaut l'e-mail.
+
+## 6. Le rendu de chaque agent
+
+Une branche locale `tb-aN` (dans son worktree), un ou plusieurs commits M8.ctrl|M8.ctrl, et un compte rendu :
+fichiers, bancs lancés avec leur code de sortie, ce qui reste ouvert, toute classe de style ou export manquant demandé.
+M8.ctrl rassemble les branches sur `claude/nice-brown-3bubyx`, relance tous les bancs, puis remet le RENDU à M8 et M3.
