@@ -14,7 +14,8 @@ import { KwFortschritt, TagKnopf } from "./MonatKalender.jsx";
 /** Les sept jours de la semaine de `datum`, tels que monatsGitter les rend
  *  (fériés compris) ; à défaut, reconstruits (lundi d'abord). */
 function wocheVon(datum) {
-  const montag = kwVon(datum);
+  const w = kwVon(datum);   // { kw, jahr, von, bis, tage } (logic.js) ; une chaîne « lundi » est acceptée aussi
+  const montag = typeof w === "string" ? w : w?.von;
   const [j, m] = String(montag).split("-").map(Number);
   const woche = (monatsGitter(j, m) || []).find((w) => w[0]?.datum === montag);
   if (woche) return woche;
@@ -33,7 +34,7 @@ export default function KwLeiste({ bericht, datum, heute, fokusDatum, onTagOeffn
   const aktiv = tage.includes(fokus) ? fokus : start;
   const wurzel = useRef(null);
   const perTaste = useRef(false);
-  const kw = kwLabel(woche[0].datum);
+  const kw = kwLabel(woche[0].datum);   // « KW 48 · 23.11.2026 – 29.11.2026 »
 
   useEffect(() => {
     if (!perTaste.current) return;

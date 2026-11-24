@@ -78,50 +78,15 @@ vi.mock("../components/TagEditor.jsx", async () => {
   const { createElement: ce } = await import("react");
   return { default: function TagEditor(p) { D.editor.push(p); return ce("div", { "data-tageditor": p.datum, "data-nurlesen": String(p.nurLesen) }, "TagEditor"); } };
 });
-vi.mock("../logic.js", async () => {
+// logic.js : LES VRAIES REGLES d'A2 (formes réelles), espionnées ; les trois aides peuvent être
+// retirées (D.hilfen = false) pour juger le repli sur les fonctions du contrat.
+vi.mock("../logic.js", async (orig) => {
   const { vi: v } = await import("vitest");
-  const FEIER = new Set(["2026-01-01", "2026-12-25", "2026-12-26", "2026-10-03"]);
-  const OHNE = ["urlaub", "krank", "frei"];
-  const plus = (iso, n) => { const [j, m, t] = iso.split("-").map(Number); return new Date(Date.UTC(j, m - 1, t + n)).toISOString().slice(0, 10); };
-  const wt = (iso) => { const [j, m, t] = iso.split("-").map(Number); return (new Date(Date.UTC(j, m - 1, t)).getUTCDay() + 6) % 7; };
-  const kwVon = (iso) => plus(iso, -wt(iso));
-  const isoKw = (iso) => { const [j, m, t] = iso.split("-").map(Number); const x = new Date(Date.UTC(j, m - 1, t)); x.setUTCDate(x.getUTCDate() + 3 - ((x.getUTCDay() + 6) % 7)); const w1 = new Date(Date.UTC(x.getUTCFullYear(), 0, 4)); return 1 + Math.round(((x - w1) / 864e5 - 3 + ((w1.getUTCDay() + 6) % 7)) / 7); };
-  const tagErfasst = (t) => !!t && ((t.eintraege || []).some((e) => e.erledigt || e.geplant || e.zielbezug) || OHNE.includes(t.status));
-  const minuten = (s) => { const [h, mi] = s.split(":").map(Number); return h * 60 + mi; };
-  const tagStunden = (t) => (t && t.von && t.bis ? (minuten(t.bis) - minuten(t.von)) / 60 : null);
-  const monatsGitter = (j, m) => {
-    const erster = `${j}-${String(m).padStart(2, "0")}-01`;
-    const letzter = new Date(Date.UTC(j, m, 0)).toISOString().slice(0, 10);
-    const wochen = [];
-    for (let mo = kwVon(erster); mo <= letzter; mo = plus(mo, 7))
-      wochen.push(Array.from({ length: 7 }, (_, i) => { const d = plus(mo, i); return { datum: d, imMonat: d.slice(0, 7) === erster.slice(0, 7), wochenende: i >= 5, feiertag: FEIER.has(d) }; }));
-    return wochen;
-  };
-  const periodenKennzahlen = (tage, von, bis, { heute, ab } = {}) => {
-    let erfasst = 0, soll = 0, stunden = 0;
-    for (let d = von; d <= bis; d = plus(d, 1)) {
-      const t = tage.find((x) => x.datum === d);
-      const werk = wt(d) < 5 && !FEIER.has(d);
-      if (werk && d <= heute && (!ab || d >= ab)) soll += 1;
-      if (t && tagErfasst(t)) { if (werk) erfasst += 1; stunden += tagStunden(t) || 0; }
-    }
-    return { erfasst, soll, offen: soll - erfasst, stunden, quote: soll ? Math.min(1, erfasst / soll) : 0 };
-  };
-  D.spione.jahresUebersicht = v.fn((bericht, jahr, heute) => Array.from({ length: 12 }, (_, i) => {
-    const m = i + 1, von = `${jahr}-${String(m).padStart(2, "0")}-01`, bis = new Date(Date.UTC(jahr, m, 0)).toISOString().slice(0, 10);
-    return { monat: m, ...periodenKennzahlen(bericht.tage, von, bis, { heute, ab: "2026-01-01" }) };
-  }));
-  D.spione.tagStatusKlasse = v.fn(() => null);   // null = « je ne sais pas » : le composant décide (même règle que l'aide)
-  D.spione.kwUebersicht = v.fn((bericht, montag, heute) => periodenKennzahlen(bericht.tage, montag, plus(montag, 6), { heute, ab: "2026-01-01" }));
-  const mod = {
-    monatsGitter, kwVon, kwLabel: (iso) => "KW " + isoKw(iso),
-    stundenText: (n) => `${String(Math.round(n * 100) / 100).replace(".", ",")} Std.`,
-    tagErfasst, tagStunden, periodenKennzahlen, sollTage: v.fn(() => []), themenAmTag: v.fn(() => []),
-    zeitVorschlag: () => ({ von: "09:00", bis: "17:30" }), monatsKennzahlen: v.fn(), teamKennzahlen: v.fn(),
-    zeitRaster: () => [],
-  };
+  const R = await orig();
+  for (const k of ["jahresUebersicht", "tagStatusKlasse", "kwUebersicht"]) D.spione[k] = v.fn(R[k]);
+  const mod = { ...R };
   for (const k of ["jahresUebersicht", "tagStatusKlasse", "kwUebersicht"])
-    Object.defineProperty(mod, k, { enumerable: true, get: () => (D.hilfen ? D.spione[k] : undefined) });
+    Object.defineProperty(mod, k, { enumerable: true, configurable: true, get: () => (D.hilfen ? D.spione[k] : undefined) });
   return mod;
 });
 
@@ -252,6 +217,7 @@ describe("MeinTagesbericht · l'arrivée : onglet Tag d'aujourd'hui", () => {
     expect(p.bericht).toBe(BERICHT);
     expect(p.nurLesen).toBe(false);
     expect(typeof p.onGespeichert).toBe("function");
+    expect(p.onNeuLaden).toBe(neuLaden);                          // 40001 : TagEditor relit
     expect(periode(app)).toBe("Dienstag, 24.11.2026");
   });
 
@@ -354,6 +320,40 @@ describe("l'en-tête suit le gabarit des modules : la bande du Ressort", () => {
 });
 
 // ============================================================
+describe("les besoins de PersonLeser (A7) : datum, ansicht, bandMelden, nameAnzeige", () => {
+  it("datum + ansicht ouvrent ce jour dans cette vue (sans toucher à l'onglet gardé de la personne)", () => {
+    let app = montieren(<MeinTagesbericht profil="p-ben" nurLesen bandMelden={false} nameAnzeige="Ben Bauer" datum="2026-10-14" ansicht="monat" heute={HEUTE} />);
+    expect(reiter(app, "monat").props["aria-selected"]).toBe(true);
+    expect(periode(app)).toBe("Oktober 2026");
+    expect(letzterLesen()).toEqual(["p-ben", "2026-09-28", "2026-11-01"]);
+    expect(tag(app, "2026-10-14").props.tabIndex).toBe(0);
+    H.store.clear();
+    app = montieren(<MeinTagesbericht profil="p-ben" nurLesen bandMelden={false} datum="2026-10-14" heute={HEUTE} />);
+    expect(reiter(app, "tag").props["aria-selected"]).toBe(true);   // sans ansicht : l'onglet gardé (Tag)
+    expect(D.editor.at(-1)).toMatchObject({ datum: "2026-10-14", nurLesen: true });
+    H.store.clear();
+    app = montieren(<MeinTagesbericht datum="quatsch" ansicht="quatsch" heute={HEUTE} />);
+    expect(reiter(app, "tag").props["aria-selected"]).toBe(true);
+    expect(D.editor.at(-1).datum).toBe(HEUTE);
+  });
+
+  it("bandMelden={false} : rien n'est annoncé, même hors lecture ; l'écran garde ses onglets", () => {
+    D.bandAn = true;
+    const app = montieren(<MeinTagesbericht bandMelden={false} heute={HEUTE} />);
+    expect(D.melden.mock.calls.every((c) => c[1] === null)).toBe(true);
+    expect(app.finde((x) => x.props.role === "tablist")).toBeTruthy();
+    expect(app.finde((x) => klassen(x).includes("tb-kopf"))).toBeTruthy();
+  });
+
+  it("une key neuve (PersonLeser) rouvre sur le jour demandé", () => {
+    const app = montieren(<MeinTagesbericht key="a|2026-11-02|kw" profil="p-ben" nurLesen bandMelden={false} datum="2026-11-02" ansicht="kw" heute={HEUTE} />);
+    expect(periode(app)).toBe("KW 45 · 02.11.2026 – 08.11.2026");
+    montieren(<MeinTagesbericht key="a|2026-11-24|tag" profil="p-ben" nurLesen bandMelden={false} datum="2026-11-24" ansicht="tag" heute={HEUTE} />);
+    expect(D.editor.at(-1).datum).toBe("2026-11-24");
+  });
+});
+
+// ============================================================
 describe("onglet Jahr : douze mois en carte de chaleur", () => {
   it("charge l'année entière ; 12 cases tb-heat-0..4 avec heures et quote ; jahresUebersicht est lue", () => {
     let app = montieren(<MeinTagesbericht heute={HEUTE} />);
@@ -403,7 +403,7 @@ describe("onglet Monat : le calendrier", () => {
     expect(k("2026-11-24")).toEqual(expect.arrayContaining(["tb-monat-tag--erfasst", "tb-monat-tag--heute"]));
     expect(k("2026-11-25")).toContain("tb-monat-tag--leer");       // à venir
     expect(k("2026-10-26")).toContain("tb-monat-tag--leer");       // hors du mois
-    expect(D.spione.tagStatusKlasse).toHaveBeenCalledWith(BERICHT, "2026-11-05", HEUTE);
+    expect(D.spione.tagStatusKlasse).toHaveBeenCalledWith(BERICHT.tage[3], "2026-11-05", null, HEUTE, { zuordnungen: BERICHT.zuordnungen });
   });
 
   it("● erfasst · ○ offen · ▶ heute ; heures du jour ; aria-label allemand", () => {
@@ -491,7 +491,7 @@ describe("onglet KW : la bande de la semaine", () => {
   it("charge la semaine ; 7 jours lundi–dimanche avec statut, heures ; progression et total", () => {
     const app = kw();
     expect(letzterLesen()).toEqual([null, "2026-11-23", "2026-11-29"]);
-    expect(periode(app)).toBe("KW 48 · 2026");
+    expect(periode(app)).toBe("KW 48 · 23.11.2026 – 29.11.2026");
     const tage = app.alle().filter((x) => klassen(x).includes("tb-kw-tag"));
     expect(tage.map((x) => x.props["data-datum"])).toEqual(["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"]);
     expect(text(tage[0])).toBe("Mo23.11.●Büro8,5 Std.");
@@ -499,7 +499,7 @@ describe("onglet KW : la bande de la semaine", () => {
     expect(klassen(tage[1])).toEqual(expect.arrayContaining(["tb-monat-tag--erfasst", "tb-monat-tag--heute", "tb-status-homeoffice"]));
     expect(klassen(tage[5])).toContain("tb-monat-tag--we");
     const kopf = app.finde((x) => klassen(x).includes("tb-kw"));
-    expect(kopf.props["aria-label"]).toBe("KW 48");
+    expect(kopf.props["aria-label"]).toBe("KW 48 · 23.11.2026 – 29.11.2026");
     expect(text(app.finde((x) => klassen(x).includes("tb-kw-fortschritt")))).toBe("2 / 5 Tage");
     expect(text(app.finde((x) => klassen(x).includes("tb-kw-stunden")))).toBe("12,5 Std.");
   });
@@ -552,10 +552,10 @@ describe("PeriodenNavi : ◀ ▶ Heute dans chaque onglet", () => {
     let app = montieren(<MeinTagesbericht heute={HEUTE} />);
     app = app.klick(reiter(app, "kw"));
     app = app.klick(navi(app, "Nächste Kalenderwoche"));
-    expect(periode(app)).toBe("KW 49 · 2026");
+    expect(periode(app)).toBe("KW 49 · 30.11.2026 – 06.12.2026");
     expect(letzterLesen()).toEqual([null, "2026-11-30", "2026-12-06"]);
     app = app.klick(navi(app, "Zu heute springen"));
-    expect(periode(app)).toBe("KW 48 · 2026");
+    expect(periode(app)).toBe("KW 48 · 23.11.2026 – 29.11.2026");
   });
 
   it("Tag : ◀ la veille, ▶ ▶ le lendemain, TagEditor suit ; passer le mois relit le mois suivant", () => {
@@ -587,7 +587,7 @@ describe("PeriodenNavi : ◀ ▶ Heute dans chaque onglet", () => {
     app = montieren(<MeinTagesbericht heute="2026-12-28" />);
     app = app.klick(reiter(app, "kw"));
     app = app.klick(navi(app, "Nächste Kalenderwoche"));
-    expect(periode(app)).toBe("KW 1 · 2027");
+    expect(periode(app)).toBe("KW 1 · 04.01.2027 – 10.01.2027");
     expect(letzterLesen()).toEqual([null, "2027-01-04", "2027-01-10"]);
     app = app.klick(navi(app, "Vorherige Kalenderwoche"));
     app = app.klick(reiter(app, "tag"));
@@ -596,7 +596,7 @@ describe("PeriodenNavi : ◀ ▶ Heute dans chaque onglet", () => {
     app = app.klick(navi(app, "Nächster Tag"));
     app = app.klick(navi(app, "Nächster Tag"));                 // Fr 01.01.2027 : encore la KW 53 de 2026
     app = app.klick(reiter(app, "kw"));
-    expect(periode(app)).toBe("KW 53 · 2026");
+    expect(periode(app)).toBe("KW 53 · 28.12.2026 – 03.01.2027");
   });
 });
 
@@ -626,7 +626,7 @@ describe("onglets : clavier et mémoire du navigateur", () => {
     H.store.clear();
     app = montieren(<MeinTagesbericht heute={HEUTE} />);
     expect(reiter(app, "kw").props["aria-selected"]).toBe(true);
-    expect(periode(app)).toBe("KW 48 · 2026");                  // la date reste aujourd'hui
+    expect(periode(app)).toBe("KW 48 · 23.11.2026 – 29.11.2026");                  // la date reste aujourd'hui
 
     H.store.clear();
     globalThis.localStorage = { getItem: () => { throw new Error("blockiert"); }, setItem: () => { throw new Error("blockiert"); } };

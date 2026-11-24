@@ -6,23 +6,31 @@
 //  Clavier : flèches (jour ± 1, semaine ± 1), Pos1/Ende (début/fin de
 //  semaine), Entrée ou Espace ouvre le jour. Un seul jour est dans l'ordre
 //  de tabulation (tabindex mobile), comme une grille ARIA.
-//  Les règles de calcul sont celles de logic.js (A2) ; si une aide
-//  facultative n'y est pas encore (tagStatusKlasse, kwUebersicht), ce
-//  fichier retombe sur les fonctions du contrat (§5).
+//  Les règles de calcul sont celles de logic.js (A2) : tagStatusKlasse
+//  (tag, datum, feiertage, heute, { zuordnungen }) et kwUebersicht(bericht,
+//  datum, heute) ; si l'une manquait, ce fichier retombe sur les fonctions
+//  du contrat (§5) avec la même règle.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DAYS, DAYS_S, berlinTagPlus, formatFuer } from "../../../lib/dates.js";
 import { STATUS_OHNE_BERICHT, statusLabel } from "../konstanten.js";
 import * as L from "../logic.js";
-import { kwLabel, monatsGitter, periodenKennzahlen, stundenText, tagErfasst, tagStunden } from "../logic.js";
+import { kwLabel, kwVon, monatsGitter, periodenKennzahlen, stundenText, tagErfasst, tagStunden } from "../logic.js";
 
 /** Les suffixes d'état que la feuille connaît (contrat §4). */
-const ZUSTAENDE = ["erfasst", "offen", "we", "feiertag", "urlaub", "krank", "frei", "leer"];
+const ZUSTAENDE = ["erfasst", "offen", "heute", "we", "feiertag", "urlaub", "krank", "frei", "leer"];
 const ZUSTAND_TEXT = {
-  erfasst: "erfasst", offen: "offen", we: "Wochenende", feiertag: "Feiertag",
+  erfasst: "erfasst", offen: "offen", heute: "", we: "Wochenende", feiertag: "Feiertag",
   urlaub: "Urlaub", krank: "Krank", frei: "Frei", leer: "",
 };
+
+/** « KW 48 » : le numéro seul (kwVon rend { kw, jahr, von, bis, tage }). */
+function kwKurz(datum) {
+  const w = kwVon(datum);
+  if (w && typeof w === "object" && w.kw != null) return `KW ${w.kw}`;
+  return String(kwLabel(datum) || "").split(" · ")[0];
+}
 
 /** Le premier jour d'affectation de la personne (avant : hors Soll). */
 function erstesAb(bericht) {
@@ -36,39 +44,42 @@ function tagVon(bericht, datum) {
 }
 
 /** L'état d'un jour de la grille : suffixe de classe, saisi, ouvert, heures.
- *  `tagStatusKlasse(bericht, datum, heute)` de logic.js décide s'il existe ;
- *  sinon : statut d'absence > saisi > week-end > férié > ouvert (dans le Soll) > vide. */
+ *  `tagStatusKlasse(tag, datum, null, heute, { zuordnungen })` de logic.js décide
+ *  (null = fériés RP calculés par logic.js) ; sinon la même règle ici : statut
+ *  d'absence > férié > saisi > aujourd'hui > week-end > ouvert (passé, dans le Soll) > vide. */
 function tagZustand(bericht, info, heute) {
   const tag = tagVon(bericht, info.datum);
   const erfasst = !!(tag && tagErfasst(tag));
   const stunden = tag ? tagStunden(tag) : null;
   let klasse = null;
   if (typeof L.tagStatusKlasse === "function") {
-    const k = String(L.tagStatusKlasse(bericht, info.datum, heute) || "").replace(/^tb-monat-tag--/, "");
+    const k = String(L.tagStatusKlasse(tag, info.datum, null, heute, { zuordnungen: bericht?.zuordnungen || null }) || "")
+      .replace(/^tb-monat-tag--/, "");
     if (ZUSTAENDE.includes(k)) klasse = k;
   }
   if (!klasse) {
     const ab = erstesAb(bericht);
     const status = tag?.status || null;
     if (status && (STATUS_OHNE_BERICHT.includes(status) || status === "feiertag")) klasse = status;
-    else if (erfasst) klasse = "erfasst";
-    else if (info.wochenende) klasse = "we";
     else if (info.feiertag) klasse = "feiertag";
-    else if (heute && info.datum <= heute && (!ab || info.datum >= ab)) klasse = "offen";
+    else if (erfasst) klasse = "erfasst";
+    else if (heute && info.datum === heute) klasse = "heute";
+    else if (info.wochenende) klasse = "we";
+    else if (heute && info.datum < heute && (!ab || info.datum >= ab)) klasse = "offen";
     else klasse = "leer";
   }
   if (info.imMonat === false && klasse !== "erfasst") klasse = "leer";
   return { klasse, erfasst, offen: klasse === "offen", tag, stunden };
 }
 
-/** Les chiffres d'une semaine : kwUebersicht(bericht, montag, heute) si logic.js l'a,
+/** Les chiffres d'une semaine : kwUebersicht(bericht, montag, heute).kennzahlen si logic.js l'a,
  *  sinon periodenKennzahlen sur les jours de la semaine. `arbeitstage` = lundi–vendredi
  *  sans les fériés de la grille : le dénominateur de « x / n Tage ». */
 function wochenZahlen(bericht, woche, heute) {
   const montag = woche[0].datum, sonntag = woche[6].datum;
   let k = null;
-  if (typeof L.kwUebersicht === "function") k = L.kwUebersicht(bericht, montag, heute);
-  if (!k) k = periodenKennzahlen(bericht?.tage || [], montag, sonntag, { heute, ab: erstesAb(bericht) });
+  if (typeof L.kwUebersicht === "function") { const u = L.kwUebersicht(bericht, montag, heute); k = u ? (u.kennzahlen || u) : null; }
+  if (!k) k = periodenKennzahlen(bericht?.tage || [], montag, sonntag, { heute, zuordnungen: bericht?.zuordnungen || [] });
   const arbeitstage = woche.filter((d) => !d.wochenende && !d.feiertag).length;
   return { erfasst: Number(k?.erfasst) || 0, stunden: Number(k?.stunden) || 0, arbeitstage, montag };
 }
@@ -93,8 +104,8 @@ function tagAriaLabel(datum, z, heute) {
 
 /** Les classes d'un jour (case de calendrier ou tuile de semaine). */
 function tagKlassen(basis, z, datum, heute) {
-  return [basis, "tb-monat-tag--" + z.klasse, datum === heute ? "tb-monat-tag--heute" : "",
-    z.tag?.status ? "tb-status-" + z.tag.status : ""].filter(Boolean).join(" ");
+  return [...new Set([basis, "tb-monat-tag--" + z.klasse, datum === heute ? "tb-monat-tag--heute" : "",
+    z.tag?.status ? "tb-status-" + z.tag.status : ""].filter(Boolean))].join(" ");
 }
 
 /** Les marques visibles : ▶ heute, ● erfasst, ○ offen. */
@@ -137,7 +148,7 @@ export function TagKnopf({ variante = "monat", bericht, info, heute, aktiv, onOe
  *  (colonne KW du calendrier) ; sans : une ligne d'état (en-tête de la bande de semaine). */
 export function KwFortschritt({ bericht, woche, heute, onOeffnen }) {
   const w = wochenZahlen(bericht, woche, heute);
-  const kw = kwLabel(w.montag);
+  const kw = kwKurz(w.montag);
   const fortschritt = `${w.erfasst} / ${w.arbeitstage} ${tt("Tage")}`;
   const satz = `${w.erfasst} ${tt("von")} ${w.arbeitstage} ${tt("Arbeitstagen erfasst")} · ${stundenText(w.stunden)}`;
   if (onOeffnen) return (

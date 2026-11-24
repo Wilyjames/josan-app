@@ -20,7 +20,7 @@
 //  En lecture (`nurLesen`, dans TagesberichteTeam) rien n'est annoncé : la
 //  bande appartient à l'écran d'équipe qui monte celui-ci.
 // ============================================================
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTagPlus, heuteIso } from "../../../lib/dates.js";
 import { ANSICHTEN, LEITSATZ } from "../konstanten.js";
@@ -52,7 +52,8 @@ function bandTraegt() {
   try { return enteteVueAn(BAND_VIEW) === true; } catch { return false; }
 }
 
-function ansichtLesen(key) {
+function ansichtLesen(key, vorgabe) {
+  if (ANSICHTEN.includes(vorgabe)) return vorgabe;
   try {
     const v = globalThis.localStorage?.getItem(key);
     return ANSICHTEN.includes(v) ? v : "tag";
@@ -70,6 +71,14 @@ function monatPlus(iso, n) {
   return `${nj}-${zwei(nm)}-${zwei(Math.min(t, letzterTag(nj, nm)))}`;
 }
 
+/** Le lundi de la semaine (kwVon rend { kw, jahr, von, bis, tage } ; une chaîne est acceptée). */
+function montagVon(datum) {
+  const w = kwVon(datum);
+  return typeof w === "string" ? w : w?.von || datum;
+}
+
+const istTag = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || ""));
+
 /** Le pas de ◀ ▶ selon l'onglet. */
 function verschieben(ansicht, datum, schritt) {
   if (ansicht === "jahr") return monatPlus(datum, 12 * schritt);
@@ -82,7 +91,7 @@ function verschieben(ansicht, datum, schritt) {
 function zeitraum(ansicht, datum) {
   const [j, m] = teile(datum);
   if (ansicht === "jahr") return { von: `${j}-01-01`, bis: `${j}-12-31` };
-  if (ansicht === "kw") { const von = kwVon(datum); return { von, bis: berlinTagPlus(von, 6) }; }
+  if (ansicht === "kw") { const von = montagVon(datum); return { von, bis: berlinTagPlus(von, 6) }; }
   const gitter = monatsGitter(j, m) || [];
   const erste = gitter[0]?.[0]?.datum, letzte = gitter.at(-1)?.[6]?.datum;
   return { von: erste || `${j}-${zwei(m)}-01`, bis: letzte || `${j}-${zwei(m)}-${zwei(letzterTag(j, m))}` };
@@ -121,18 +130,25 @@ function funktionenText(bericht, datum) {
 }
 
 /**
- * @param {{ profil:string|null, nurLesen?:boolean, nameAnzeige?:string, heute?:string }} props
- *   profil null = soi ; nameAnzeige : le nom de la personne lue (sinon « Mein Tagesbericht ») ;
+ * @param {{ profil:string|null, nurLesen?:boolean, nameAnzeige?:string, bandMelden?:boolean,
+ *           datum?:string, ansicht?:"jahr"|"monat"|"kw"|"tag", heute?:string }} props
+ *   profil null = soi ; nameAnzeige : le texte du titre (sinon « Mein Tagesbericht ») ;
+ *   bandMelden : false = rien n'est annoncé à la bande (défaut : oui, sauf en nurLesen) ;
+ *   datum / ansicht : le jour et la vue d'ouverture (PersonLeser, A7 : l'appelant change la `key`
+ *   pour rouvrir) ; sans eux : aujourd'hui, et l'onglet gardé (Tag par défaut) ;
  *   heute : le jour de Berlin (par défaut aujourd'hui ; sert aux bancs).
  */
-export default function MeinTagesbericht({ profil = null, nurLesen = false, nameAnzeige, heute: heuteProp }) {
+export default function MeinTagesbericht({ profil = null, nurLesen = false, nameAnzeige, bandMelden, datum: startDatum,
+  ansicht: startAnsicht, heute: heuteProp }) {
   const heute = heuteProp || heuteIso();
   const speicherKey = nurLesen ? SPEICHER_KEY + ":lesen" : SPEICHER_KEY;
-  const [ansicht, setAnsicht] = useState(() => ansichtLesen(speicherKey));
-  const [datum, setDatum] = useState(heute);
+  const [ansicht, setAnsichtRoh] = useState(() => ansichtLesen(speicherKey, startAnsicht));
+  const [datum, setDatum] = useState(() => (istTag(startDatum) ? startDatum : heute));
+  const melden = bandMelden === undefined ? !nurLesen : !!bandMelden;
   const basisId = useId();
 
-  useEffect(() => { ansichtSchreiben(speicherKey, ansicht); }, [speicherKey, ansicht]);
+  // Seul un choix de la personne est gardé : la vue imposée par l'appelant (`ansicht`) ne l'écrase pas.
+  const setAnsicht = (a) => { setAnsichtRoh(a); ansichtSchreiben(speicherKey, a); };
 
   const { von, bis } = zeitraum(ansicht, datum);
   const { bericht, laedt, fehler, neuLaden } = berichtZustand(useBericht(profil, von, bis));
@@ -145,11 +161,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
 
   // La bande du Ressort : annoncée à chaque rendu (onglet actif à jour), jamais en lecture.
   const wahl = (x) => { if (ANSICHTEN.includes(x)) setAnsicht(x); };
-  useModulBandMelden(BAND_VIEW, nurLesen ? null : {
+  useModulBandMelden(BAND_VIEW, !melden ? null : {
     bereiche: BEREICHE, aktiv: ansicht, onWahl: wahl,
     zentrale: { id: BAND_VIEW, linie: "doc", titel: "Mein Tagesbericht", satz: unter || tt(LEITSATZ) },
   });
-  const bandDa = !nurLesen && bandTraegt();
+  const bandDa = melden && bandTraegt();
 
   function reiterTaste(e) {
     const i = ANSICHTEN.indexOf(ansicht);
@@ -173,9 +189,9 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     inhalt = <MonatKalender key={`${j}-${m}`} bericht={bericht} jahr={j} monat={m} heute={heute} fokusDatum={datum}
       onTagOeffnen={tagOeffnen} onKwOeffnen={(montag) => { setDatum(montag); setAnsicht("kw"); }} />;
   else if (ansicht === "kw")
-    inhalt = <KwLeiste key={kwVon(datum)} bericht={bericht} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
+    inhalt = <KwLeiste key={montagVon(datum)} bericht={bericht} datum={datum} heute={heute} fokusDatum={datum} onTagOeffnen={tagOeffnen} />;
   else
-    inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen}
+    inhalt = <TagEditor bericht={bericht} datum={datum} nurLesen={!!nurLesen} onNeuLaden={neuLaden || undefined}
       onGespeichert={nurLesen ? undefined : () => { if (neuLaden) neuLaden(); }} />;
 
   return (

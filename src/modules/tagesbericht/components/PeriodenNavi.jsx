@@ -5,7 +5,7 @@
 //  ce fichier ne fait qu'afficher et rendre les trois clics.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { DAYS, berlinTagPlus, formatFuer } from "../../../lib/dates.js";
+import { DAYS, formatFuer } from "../../../lib/dates.js";
 import { kwLabel, kwVon } from "../logic.js";
 
 /** « 2026-11-24 » → [2026, 11, 24]. */
@@ -28,8 +28,14 @@ function periodenText(ansicht, datum) {
   const [j, m] = teile(datum);
   if (ansicht === "jahr") return String(j);
   if (ansicht === "monat") return `${tt(monatsName(j, m))} ${j}`;
-  // L'année d'une KW est celle de son jeudi (le 01.01.2027 est en KW 53 de 2026).
-  if (ansicht === "kw") return `${kwLabel(datum)} · ${berlinTagPlus(kwVon(datum), 3).slice(0, 4)}`;
+  // « KW 53 · 28.12.2026 – 03.01.2027 » (logic.js) ; un libellé sans année reçoit
+  // l'année ISO, celle du jeudi (le 01.01.2027 est en KW 53 de 2026).
+  if (ansicht === "kw") {
+    const l = String(kwLabel(datum) || "");
+    if (/\d{4}/.test(l)) return l;
+    const w = kwVon(datum);
+    return `${l} · ${w && typeof w === "object" && w.jahr ? w.jahr : j}`;
+  }
   return tagText(datum);
 }
 
