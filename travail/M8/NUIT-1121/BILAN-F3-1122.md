@@ -166,6 +166,7 @@ Aucun nom de personne, aucune donnée de paie.
   - Règle désormais : aucune capture au bus.
   - Les autres auteurs du bus ont environ 1350 images, à revoir par chacun (selon le décompte de M3).
 - **Commit cccc033a47** (pièces R9 G5 de M8.p6) : son auteur est « Claude » au lieu de M8. Il n'a pas de trailer et n'est pas réécrit.
+- **Commit bus 875f80a194** (SUIVI 1065m, 24.11 19:59Z) : auteur M8, committer « Claude ». Un `pull --rebase` l'a réécrit avec l'identité globale après un `-c user.name` qui ne valait que pour le commit. Pas de trailer, et c'est un commit du bus, pas du code. Il n'est pas réécrit, puisqu'il faudrait un force-push. Corrigé pour la suite : identité M8 dans la configuration du dépôt et GIT_COMMITTER_* exportés (09a432d585 et la suite sont M8|M8). Vu par M3 (b9et).
 - **Fenêtres :** p1 à p10 sont archivées après vérification que tout était poussé.
 
 - **Grille d'archive T8 (007d), relancée seule après une coupure au délai : VERTE.** 817 fichiers, 7211/7211.
