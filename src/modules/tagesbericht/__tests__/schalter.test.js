@@ -8,6 +8,8 @@
 //  ⑤ la carte de l'app (backendFlag) allume la même clé ;
 //  ⑥ useTagesberichtSchalter : abonnement (repeinte une fois à l'arrivée de la carte),
 //     désabonnement (plus rien après le nettoyage), AUS inchangé.
+//  ⑦ lot 5 (A12) : « Tagesbericht · Stand » seulement avec les DEUX clés et le droit (QM, leitung) ;
+//     une clé absente = le menu et le nav d'hier, LE MÊME objet.
 //  Données inventées.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -26,6 +28,7 @@ import { TAGESBERICHT_SCHALTER } from "../konstanten.js";
 import {
   tagesberichtAn, tagesberichtMenue, tagesberichtNav, istHauptprofil, useTagesberichtSchalter, tagesberichtKartenAnkunft,
   TAGESBERICHT_ANSICHT, TEAM_ANSICHT, MENUE_GRUPPE, MENUE_EINTRAG, MENUE_EINTRAG_TEAM,
+  STAND_ANSICHT, ERINNERUNG_SCHALTER, MENUE_EINTRAG_STAND, tagesberichtErinnerungAn, darfTagesberichtStand,
 } from "../schalter.js";
 
 const karte = (k) => schalterLeserSetzen(k === undefined ? null : () => k);
@@ -212,5 +215,59 @@ describe("⑥ useTagesberichtSchalter : la coque repeinte à l'arrivée de la ca
     karte(AN);
     renderToStaticMarkup(React.createElement(Kopf));
     expect(wert).toBe(true);
+  });
+});
+
+describe("⑦ lot 5 : « Tagesbericht · Stand » — les deux clés, le droit, sinon le même objet", () => {
+  const BEIDE_AN = { [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "an" };
+  it("la clé propre est « tagesbericht:erinnerung », la vue « tagesbericht_stand », hors de la matrice", () => {
+    expect(ERINNERUNG_SCHALTER).toBe("tagesbericht:erinnerung");
+    expect(STAND_ANSICHT).toBe("tagesbericht_stand");
+    for (const p of ALLE_PROFILE) expect(DISPO_ALLOW[p], p).not.toContain(STAND_ANSICHT);
+  });
+  it("le droit : QM et GF par le standard (sonder.tagesbericht_stand), Administrator par sonder.vollzugriff ; les autres non", () => {
+    expect(darfTagesberichtStand("qm")).toBe(true);
+    expect(darfTagesberichtStand("chefin")).toBe(true);
+    expect(darfTagesberichtStand("master")).toBe(true);
+    for (const p of ALLE_PROFILE.filter((x) => !["qm", "chefin", "master"].includes(x))) expect(darfTagesberichtStand(p), p).toBe(false);
+    expect(darfTagesberichtStand("kein_profil")).toBe(false);
+    expect(darfTagesberichtStand(undefined)).toBe(false);
+  });
+  it.each([
+    ["aucune clé", {}],
+    ["seulement le module", { [TAGESBERICHT_SCHALTER]: "an" }],
+    ["seulement la clé propre", { [ERINNERUNG_SCHALTER]: "an" }],
+    ["clé propre « aus »", { [TAGESBERICHT_SCHALTER]: "an", [ERINNERUNG_SCHALTER]: "aus" }],
+  ])("%s : le menu et le nav d'hier, le MÊME objet, pour tous", (_n, k) => {
+    karte(k);
+    for (const profil of ALLE_PROFILE) {
+      const menu = ansichtenVon(profil);
+      const opt = { darfStand: darfTagesberichtStand(profil) };
+      expect(tagesberichtMenue(menu, profil, opt), profil).toBe(menu);
+      // avec la clé du module seule, le lot 1 reste exactement celui d'hier
+      const mitTeam = tagesberichtMenue(menu, profil, { istLeitung: true, ...opt });
+      expect(mitTeam.includes(STAND_ANSICHT), profil).toBe(false);
+    }
+    const allow = ["plan", "konto", STAND_ANSICHT];
+    expect(tagesberichtNav(NAV, allow, "i")).toBe(NAV);
+  });
+  it("les deux clés AN : la vue entre au menu du QM et de la leitung seulement, une fois ; le nav la range dans le groupe", () => {
+    karte(BEIDE_AN);
+    expect(tagesberichtErinnerungAn()).toBe(true);
+    for (const profil of ALLE_PROFILE) {
+      const menu = ansichtenVon(profil);
+      const r = tagesberichtMenue(menu, profil, { darfStand: darfTagesberichtStand(profil) });
+      const soll = ["qm", "chefin", "master"].includes(profil);
+      expect(r.includes(STAND_ANSICHT), profil).toBe(soll);
+      if (!soll) expect(r, profil).toBe(menu);
+      expect(tagesberichtMenue(r, profil, { darfStand: true }).filter((v) => v === STAND_ANSICHT).length, "une seule fois, rejeu compris").toBe(1);
+    }
+    const nav = tagesberichtNav(NAV, ["plan", "konto", TEAM_ANSICHT, STAND_ANSICHT], "i");
+    expect(nav).toEqual([["PLANUNG", [["plan", "Wochenplan", "i"]]],
+      [MENUE_GRUPPE, [[TEAM_ANSICHT, MENUE_EINTRAG_TEAM, "i"], [STAND_ANSICHT, MENUE_EINTRAG_STAND, "i"]]],
+      ["TEAM", [["konto", "Mein Konto", "i"]]]]);
+    expect(tagesberichtNav(nav, ["plan", "konto", TEAM_ANSICHT, STAND_ANSICHT], "i"), "rejeu").toBe(nav);
+    expect(MENUE_EINTRAG_STAND).toBe("Tagesbericht · Stand");
+    void MENUE_EINTRAG;
   });
 });

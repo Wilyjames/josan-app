@@ -26,6 +26,9 @@ Toutes les RPC refusent (42501) sans la clé. Appel client : `supabase.rpc(nom, 
 | `tagesbericht_team` | `p_von date, p_bis date` | `sonder.vollzugriff` | `Team` |
 | `tagesbericht_stamm_lesen` | — | `sonder.vollzugriff` | `Stamm` |
 | `tagesbericht_stamm_schreiben` | `p_ops jsonb` (1–500 ops, tout ou rien) | `sonder.vollzugriff` | `{ angewendet: n }` |
+| `tagesbericht_stand` (lot 5, A12) | `p_von date, p_bis date` (≤ 62 j) | `sonder.tagesbericht_stand` (compte bureau : QM, GF) ou `sonder.vollzugriff` ; clés `tagesbericht:modul` ET `tagesbericht:erinnerung` | `Stand` |
+| `tagesbericht_erinnern` (lot 5) | `p_profil uuid, p_tage date[]` (1–62 jours réellement ouverts ; un rappel par personne et jour de Berlin ; jamais soi-même) | idem | `{ id, text }` |
+| `tagesbericht_erinnerung_kanal` (lot 5) | `p_id uuid, p_kanal "team"\|"fehlgeschlagen"` | l'expéditeur seul | `{ id, kanal }` |
 
 Erreurs : `42501` pas le droit / clé AUS · `22023` saisie invalide (le message est en allemand, à montrer tel quel) · `40001` « Ein anderes Gerät war schneller — bitte neu laden » (recharger, ne jamais écraser).
 
@@ -46,6 +49,10 @@ Stamm    = { einstellungen:{standardzeit:{von,bis}}, funktionen:[{id,name,positi
              zuordnungen:[{id,profil_id,email,funktion_id,art,gueltig_ab,gueltig_bis,archiviert}],
              personen:[{profil_id,std_von,std_bis,farbe}], signale:[{typ,funktion_id,thema_id,aktiv}] }
 p_tag    = { status, von, bis, eintraege:[{thema_id, erledigt, geplant, zielbezug}] }   // texte vide = null
+Stand    = { heute, von, bis, personen:[{ profil_id, email, offen:["YYYY-MM-DD"], erfasst:int, soll:int,
+             letzter_tag:"YYYY-MM-DD"|null, letzte_erinnerung:iso|null, heute_erinnert:bool }] }
+             // lot 5 : JAMAIS un texte, un statut ou une heure ; offen = dû (logic.js sollTage, fériés RP au serveur,
+             // jusqu'à HIER) et non saisi (tagErfasst) ; text du rappel = erinnerung.js erinnerungText, mot pour mot
 op       = { art:"funktion", id, name, position, archiviert? }
          | { art:"thema", id, funktion_id, titel, position, gueltig_ab, gueltig_bis?, archiviert? }
          | { art:"zuordnung", id, profil_id, funktion_id, rolle:"haupt"|"vertretung", gueltig_ab, gueltig_bis?, archiviert? }
@@ -124,6 +131,9 @@ tb-schreib tb-werkzeugleiste tb-schreib-knopf tb-schreib-knopf--trenner tb-schre
 tb-schreib-zaehler--nah tb-schreib-anzeige tb-schreib-anzeige--leer tb-schreib-vorschau tb-schreib-liste tb-schreib-check
 tb-schreib-haken tb-schreib-blatt tb-schreib-blatt-kopf tb-schreib-blatt-koerper tb-schreib-blatt-koerper--zwei
 tb-marker-gelb tb-marker-gruen tb-marker-blau tb-marker-rosa       (A11 : le champ d'écriture, §2 bis ; button.tb-hinweis = 44 px)
+tb-stand tb-stand-filter tb-stand-gruppe tb-stand-gruppe-titel tb-stand-liste tb-stand-person tb-stand-person--offen
+tb-stand-person--ok tb-stand-kopf tb-stand-name tb-stand-zahl tb-stand-tage tb-stand-chip tb-stand-meta tb-stand-aktion
+tb-stand-grund tb-stand-vorschau tb-stand-an tb-stand-text tb-stand-meldung   (A12 : la vue « Tagesbericht · Stand », §17)
 ```
 
 ## 5. Le découpage : un agent = ses fichiers
@@ -142,6 +152,7 @@ Tous sous `src/modules/tagesbericht/` sauf mention. Base de chaque agent : la t�
 | **A8** | 3 · référentiel | `components/StammEditor.jsx`, `stammOps.js`, `__tests__/stamm-editor.test.jsx`, `__tests__/stamm-ops.test.js` |
 | **A9** | 2-3 · style | `src/styles/tagesbericht.js`, une ligne dans `src/styles/qualitaet.js` (remplacement), `__tests__/styles.test.js` |
 | **A11** | 4 · texte riche | `textFormat.js`, `components/SchreibFeld.jsx`, `components/TextAnzeige.jsx`, `__tests__/text-format.test.js`, `__tests__/schreib-feld.test.jsx` ; pour ce lot : `components/ThemaKarte.jsx`, la règle `hatText` de `logic.js`, `src/styles/tagesbericht.js` + `__tests__/styles.test.js`, ce contrat (§2 bis, §4) |
+| **A12** | 5 · stand & rappel | `supabase/migrations/20261124230000_tagesbericht_erinnerung.sql` + son inverse + `__tests__/erinnerung-pglite.test.js`, `erinnerung.js`, `components/ErfassungsStand.jsx`, `__tests__/erfassungs-stand.test.jsx` ; pour ce lot : `repository.js`, `hooks.js`, `schalter.js`, `demo.js` (+ leurs bancs), §17 de `src/styles/tagesbericht.js` (+ `styles.test.js`), `docs/schalter/tagesbericht-erinnerung.md`, `docs/tagesbericht/A12-APP-PATCH.md` |
 | **A10** | 2-4 · câblage + reprise | `index.js`, la ligne de menu / de vue dans `App.jsx` (remplacement) et si besoin `roles.js` (remplacement), `docs/schalter/tagesbericht-modul.md`, `supabase/migrations/20261124220000_tagesbericht_import.sql` + son inverse + banc PGlite, `scripts/tagesbericht/classeur-ops.mjs` (lit un .xlsx LOCAL passé en argument, écrit un JSON d'ops ; ne lit aucun fichier du dépôt ; aucun appel réseau), `__tests__/import-pglite.test.js`, `__tests__/classeur-ops.test.js` |
 
 ### Les interfaces entre agents (à respecter à la lettre)

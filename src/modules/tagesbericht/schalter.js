@@ -15,11 +15,18 @@
 //  data/backendFlag.js), dans un try/catch comme `ortTeilnameAn` : sans carte, éteint.
 //  La carte arrive après le premier rendu : `useTagesberichtSchalter()` (même modèle que
 //  `useProjektierungSchalter`) repeint la coque quand la première lecture a répondu.
+//
+//  LOT 5 (A12, ordre direct du propriétaire 24.11.2026) — « Tagesbericht · Stand » (vue `tagesbericht_stand`) :
+//  pour le Qualitätsmanagement (droit neuf sonder.tagesbericht_stand, standard chefin + qm) et la Leitung
+//  (sonder.vollzugriff), SEULEMENT si les DEUX clés sont "an" : `tagesbericht:modul` ET `tagesbericht:erinnerung`.
+//  L'une absente : le menu d'hier, LE MÊME objet. Le droit est jugé par l'appelant (`darfTagesberichtStand`,
+//  rechtOderStandard comme istAdmin), et de toute façon par le serveur (tagesbericht_erinnerung_konto).
 // ============================================================
 import { useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { konfigWarten } from "../../data/backendFlag.js";
-import { droleListe, istProfil } from "../../lib/roles.js";
+import { droleListe, istProfil, istAdmin } from "../../lib/roles.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { TAGESBERICHT_SCHALTER } from "./konstanten.js";
 
 export const TAGESBERICHT_ANSICHT = "tagesbericht";
@@ -28,10 +35,30 @@ export const TEAM_ANSICHT = "tagesberichte_team";
 export const MENUE_GRUPPE = "TAGESBERICHT";
 export const MENUE_EINTRAG = "Mein Tagesbericht";
 export const MENUE_EINTRAG_TEAM = "Tagesberichte Team";
+/** Lot 5 : la vue du stand de saisie, sa clé propre, son droit et son entrée de menu. */
+export const STAND_ANSICHT = "tagesbericht_stand";
+export const ERINNERUNG_SCHALTER = "tagesbericht:erinnerung";
+export const STAND_RECHT = "sonder.tagesbericht_stand";
+/** Le standard du code, tant que la table des droits n'est pas lue (comme le catalogue serveur, 20261124230000). */
+export const STAND_STANDARD = Object.freeze(["chefin", "qm"]);
+export const MENUE_EINTRAG_STAND = "Tagesbericht · Stand";
 
 /** Le module est-il allumé ? Sans carte (démo sans carte, banc, carte pas encore lue, lecteur en panne) : éteint. */
 export function tagesberichtAn() {
   try { return schalterAn(TAGESBERICHT_SCHALTER) === true; } catch { return false; }
+}
+
+/** Lot 5 : la clé propre du stand est-elle allumée ? (seule, elle n'ouvre rien : il faut aussi la clé du module) */
+export function tagesberichtErinnerungAn() {
+  try { return schalterAn(ERINNERUNG_SCHALTER) === true; } catch { return false; }
+}
+
+/** Lot 5 : le profil peut-il ouvrir « Tagesbericht · Stand » ? Leitung (sonder.vollzugriff) ou sonder.tagesbericht_stand. */
+export function darfTagesberichtStand(drole) {
+  try {
+    if (!istProfil(drole)) return false;
+    return istAdmin(drole) === true || rechtOderStandard(STAND_RECHT, drole, STAND_STANDARD) === true;
+  } catch { return false; }
 }
 
 /**
@@ -52,11 +79,13 @@ export function istHauptprofil(account, drole) {
  * Le menu (liste des vues permises) d'un profil, module compris quand la clé est allumée.
  * Éteinte, ou rien à ajouter : le tableau REÇU, le même. Chaque vue n'entre qu'une fois (rejeu).
  */
-export function tagesberichtMenue(menu, drole, { istHauptprofil: haupt = false, istLeitung = false } = {}) {
+export function tagesberichtMenue(menu, drole, { istHauptprofil: haupt = false, istLeitung = false, darfStand = false } = {}) {
   if (!Array.isArray(menu) || !tagesberichtAn() || !istProfil(drole)) return menu;
   const neu = [];
   if (haupt === true && !menu.includes(TAGESBERICHT_ANSICHT)) neu.push(TAGESBERICHT_ANSICHT);
   if (istLeitung === true && !menu.includes(TEAM_ANSICHT)) neu.push(TEAM_ANSICHT);
+  // lot 5 : le stand, sous la clé propre en plus (darfStand = darfTagesberichtStand(drole), jugé par l'appelant)
+  if (darfStand === true && tagesberichtErinnerungAn() && !menu.includes(STAND_ANSICHT)) neu.push(STAND_ANSICHT);
   return neu.length ? [...menu, ...neu] : menu;
 }
 
@@ -74,6 +103,7 @@ export function tagesberichtNav(nav, allow, icon) {
   const eintraege = [];
   if (allow.includes(TAGESBERICHT_ANSICHT) && !hatEintrag(nav, TAGESBERICHT_ANSICHT)) eintraege.push([TAGESBERICHT_ANSICHT, MENUE_EINTRAG, icon]);
   if (allow.includes(TEAM_ANSICHT) && !hatEintrag(nav, TEAM_ANSICHT)) eintraege.push([TEAM_ANSICHT, MENUE_EINTRAG_TEAM, icon]);
+  if (allow.includes(STAND_ANSICHT) && tagesberichtErinnerungAn() && !hatEintrag(nav, STAND_ANSICHT)) eintraege.push([STAND_ANSICHT, MENUE_EINTRAG_STAND, icon]);
   if (!eintraege.length) return nav;
   const gruppe = [MENUE_GRUPPE, eintraege];
   const k = nav.findIndex(hatKonto);

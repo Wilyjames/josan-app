@@ -84,7 +84,6 @@ const RECHTE = "select permission, rolle::text r from public.role_permissions or
 const schl = (x) => x.permission + "|" + x.r;
 const anzahl = async () => (await eins("select count(*)::int n from public.tagesbericht_erinnerungen")).n;
 const person = (s, wer) => s.personen.find((p) => p.profil_id === K[wer].sub);
-const text = (e) => ({ erledigt: e });
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);

@@ -19,6 +19,16 @@
 //  Une panne simulée en démo (`demoStoerungSetzen`, ou `?tb_fehler=42501|40001|offline`) est
 //  rendue ici exactement comme le serveur ou le réseau la rendraient.
 //  PAIE : aucun lien (aucun import de lohn/, abwesenheit/, zeitbefund/, du Stundenzettel).
+//
+//  LOT 5 (A12, ordre direct du propriétaire 24.11.2026) — Erfassungsstand & Erinnerung
+//  (20261124230000_tagesbericht_erinnerung.sql, clés tagesbericht:modul ET tagesbericht:erinnerung) :
+//    · standLesen({ von, bis })  → Stand { heute, von, bis, personen:[{ profil_id, email, offen, erfasst, soll,
+//      letzter_tag, letzte_erinnerung, heute_erinnert }] } (QM et leitung ; ≤ 62 jours) ;
+//    · erinnern({ profil, email, tage, absender }) : ① tagesbericht_erinnern écrit la ligne et rend { id, text } ;
+//      ② le CLIENT envoie `text` par le Dispo-Team, AU NOM DE L'EXPÉDITEUR (dispoNachrichtenRepository.senden →
+//      la geste serveur existante dispo_nachricht_senden, avec sa cloche) ; ③ tagesbericht_erinnerung_kanal note
+//      le canal réel : "team", ou "fehlgeschlagen" (la ligne est archivée : le rappel peut repartir).
+//      Rend { id, text, kanal } ou { fehler, code } (et `id`, `kanal` quand le Team a échoué).
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
@@ -132,4 +142,67 @@ export const tagesberichtRepository = Object.freeze({
     if (demoAktiv()) return demo(() => demoTagesbericht().stammSchreiben(ops));
     return aufruf(GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_stamm_schreiben", { p_ops: ops }));
   },
+  /** Lot 5 · le stand de saisie (QM, leitung) sur la période (≤ 62 jours). → Stand */
+  standLesen({ von, bis } = {}) {
+    if (demoAktiv()) return demo(() => demoTagesbericht().standLesen({ von, bis }));
+    return aufruf(STAND_NICHT, (supabase) => supabase.rpc("tagesbericht_stand", { p_von: von, p_bis: bis }));
+  },
+  /** Lot 5 · rappeler à `profil` (e-mail `email`) ses jours `tage` : la ligne au serveur, puis le message par le
+   *  Dispo-Team au nom de `absender` ({ id, email, name }), puis le canal noté. → { id, text, kanal } | { fehler, code } */
+  async erinnern({ profil, email = null, tage, absender = null } = {}) {
+    const liste = Array.isArray(tage) ? [...tage] : [];
+    const demoAn = demoAktiv();
+    const r = demoAn
+      ? await demo(() => demoTagesbericht().erinnern({ profil, tage: liste }), { schreibt: true })
+      : await aufruf(ERINNERT_NICHT, (supabase) => supabase.rpc("tagesbericht_erinnern", { p_profil: profil, p_tage: liste }));
+    if (istFehler(r)) return r;
+    let kanal = "team";
+    let teamFehler = null;
+    try {
+      const senden = bancTeam || (demoAn ? (n) => demoTagesbericht().teamSenden(n) : teamSendenEcht);
+      await senden({ id: TEAM_ID_PREFIX + r.id, absender, an: { id: profil, email }, text: r.text });
+    } catch (e) {
+      kanal = "fehlgeschlagen";
+      teamFehler = e;
+    }
+    const k = demoAn
+      ? await demo(() => demoTagesbericht().erinnerungKanal({ id: r.id, kanal }))
+      : await aufruf(ERINNERT_NICHT, (supabase) => supabase.rpc("tagesbericht_erinnerung_kanal", { p_id: r.id, p_kanal: kanal }));
+    if (teamFehler) {
+      const grund = teamFehler && typeof teamFehler.message === "string" && teamFehler.message.trim() ? teamFehler.message.trim() : "";
+      return { fehler: TEAM_NICHT + (grund ? ` (${grund})` : ""), code: null, id: r.id, kanal };
+    }
+    // le message est parti : un vermerk manqué n'en fait pas un échec (la ligne reste « ausstehend » et compte
+    // pour le jour — personne ne rappelle deux fois) ; l'écran dit « gesendet »
+    if (istFehler(k)) return { id: r.id, text: r.text, kanal, vermerkFehlt: true };
+    return { id: r.id, text: r.text, kanal };
+  },
 });
+
+// ---- lot 5 · le canal Team ----
+const STAND_NICHT = "Tagesbericht-Stand konnte nicht geladen werden.";
+const ERINNERT_NICHT = "Erinnerung nicht gesendet — bitte erneut versuchen.";
+export const TEAM_NICHT = "Über Team nicht gesendet — bitte erneut versuchen.";
+/** L'identifiant du message dans le Team : le même rappel envoyé deux fois = un seul message (la maison dédoublonne). */
+export const TEAM_ID_PREFIX = "tb-erinnerung-";
+/** Le lien du message : il ouvre « Mein Tagesbericht » chez la personne. */
+export const TEAM_BEZUG = Object.freeze({ view: "tagesbericht", titel: "Mein Tagesbericht" });
+
+let bancTeam = null;
+/** Bancs : poser un canal Team simulé (fn({ id, absender, an, text })), sinon le Dispo-Team réel. */
+export function _bancTeamSetzen(fn) { bancTeam = typeof fn === "function" ? fn : null; }
+
+/** Le message direct du Dispo-Team, au nom de l'expéditeur (la geste serveur dispo_nachricht_senden pose
+ *  l'expéditeur = auth.uid() ; la cloche part comme pour tout message direct). Lève si le Team refuse. */
+async function teamSendenEcht({ id, absender, an, text }) {
+  const { dispoNachrichtenRepository } = await import("../dispoteam/nachrichtenRepository.js");
+  const ich = absender && typeof absender === "object" ? absender : {};
+  let kontoId = ich.id || "";
+  if (!kontoId) { try { kontoId = (await import("../../lib/storage.js")).kontoAktuell() || ""; } catch { kontoId = ""; } }
+  const r = await dispoNachrichtenRepository.senden({
+    id, von: { id: kontoId, email: ich.email || "" }, vonName: ich.name || "",
+    an: [{ id: an.id, email: an.email || "" }], text, art: "nachricht", bezug: TEAM_BEZUG,
+  });
+  if (!r || !r.nachricht) throw new Error("Team hat die Nachricht nicht angenommen");
+  return r;
+}

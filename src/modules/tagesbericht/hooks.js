@@ -8,6 +8,10 @@
 //    useTagSpeichern()            → { speichern({ datum, tag, version }), laeuft, fehler, zuruecksetzen }
 //    useTeam(von, bis)            → { team, laedt, fehler, neuLaden }
 //    useStamm()                   → { stamm, laedt, fehler, neuLaden, schreiben(ops), laeuft, schreibFehler }
+//    useStand(von, bis)           → { stand, laedt, fehler, neuLaden }                       (lot 5, QM et leitung)
+//    useErinnern()                → { erinnern({ profil, email, tage, absender }), laeuft, fehler }   (lot 5)
+//      `erinnern` ne lève jamais : { id, text, kanal } ou { fehler, code } ; après chaque essai (accepté ou
+//      refusé : « Heute schon erinnert », jours plus ouverts…), le stand est relu.
 //
 //  `fehler` vaut `{ fehler, code }` (le message allemand du serveur, le SQLSTATE) ou null.
 //  `speichern` et `schreiben` ne lèvent jamais : ils rendent la donnée du serveur, ou `{ fehler, code }`.
@@ -27,6 +31,7 @@ export const TB_SCHLUESSEL = Object.freeze(["tagesbericht"]);
 export const berichtSchluessel = (profil, von, bis) => ["tagesbericht", "bericht", profil || "ich", von || "", bis || ""];
 export const teamSchluessel = (von, bis) => ["tagesbericht", "team", von || "", bis || ""];
 export const stammSchluessel = () => ["tagesbericht", "stamm"];
+export const standSchluessel = (von, bis) => ["tagesbericht", "stand", von || "", bis || ""];
 
 /** Un refus devient une erreur de requête, qui garde `fehler` et `code`. */
 function alsFehler(r) { return Object.assign(new Error(r.fehler), { fehler: r.fehler, code: r.code ?? null, ohneNetz: !!r.ohneNetz }); }
@@ -103,4 +108,28 @@ export function useStamm() {
   const { mutateAsync } = m;
   const schreiben = useCallback((ops) => mutateAsync(ops).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
   return { stamm: q.data || null, ...leseErgebnis(q), schreiben, laeuft: m.isPending, schreibFehler: fehlerVon(m.error) };
+}
+
+/** Lot 5 · le stand de saisie (QM, leitung) sur la période. */
+export function useStand(von, bis) {
+  const q = useQuery({
+    queryKey: standSchluessel(von, bis),
+    queryFn: lesenOderWerfen(() => tagesberichtRepository.standLesen({ von, bis })),
+    enabled: !!von && !!bis,
+    retry: nochmal,
+  }, queryClient);
+  return { stand: q.data || null, ...leseErgebnis(q) };
+}
+
+/** Lot 5 · rappeler (serveur, puis Team au nom de l'expéditeur, puis canal). Le stand est relu après chaque essai. */
+export function useErinnern() {
+  const m = useMutation({
+    // le refus reste une DONNÉE ({ fehler, code, id?, kanal? }) : il garde l'id et le canal d'un Team en échec
+    mutationFn: (args) => tagesberichtRepository.erinnern(args || {}),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["tagesbericht", "stand"] }).then(() => {}, (e) => console.warn("[tagesbericht] Auffrischung", e)),
+  }, queryClient);
+  const { mutateAsync } = m;
+  const erinnern = useCallback((args) => mutateAsync(args).then((r) => r, (e) => fehlerVon(e)), [mutateAsync]);
+  const fehler = istFehler(m.data) ? m.data : fehlerVon(m.error);
+  return { erinnern, laeuft: m.isPending, fehler };
 }

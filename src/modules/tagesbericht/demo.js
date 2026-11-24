@@ -26,6 +26,13 @@
 //  Règles alignées sur le serveur corrigé (relecture TB.2) : jour futur, signal refusé, korrekturen sans
 //  texte, zuordnung (jamais d'autre personne ni fonction, compte actif), vertretung bornée, rejeu identique.
 //
+//  LOT 5 (A12, ordre direct du propriétaire 24.11) — Erfassungsstand & Erinnerung : `standLesen`, `erinnern`,
+//  `erinnerungKanal` suivent tagesbericht_stand / tagesbericht_erinnern / tagesbericht_erinnerung_kanal
+//  (20261124230000), mêmes règles et messages MOT POUR MOT ; le calcul « dû / saisi » est celui de logic.js
+//  (sollTage jusqu'à HIER, tagErfasst) ; `teamSenden` est le canal Team SIMULÉ (rien ne part : la liste
+//  `teamPost` du magasin). La démo montre des personnes en retard (David, Anna, Ben) et une à jour (Carla, sur
+//  les trente derniers jours) ; David a été rappelé avant-hier, Ben aujourd'hui (bouton grisé).
+//
 //  DONNÉES INVENTÉES : trois fonctions, huit tâches en vigueur (+ deux d'historique), quatre
 //  personnes de démo en activité et une partie. Aucun nom réel, aucune donnée du classeur. Rien n'est écrit au serveur ni sur
 //  l'appareil : un rechargement de la page repart du magasin d'origine.
@@ -33,11 +40,14 @@
 import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
 import { feiertageLand } from "../../lib/feiertageLand.js";
 import { STATUS_KEYS, STATUS_OHNE_BERICHT, STANDARDZEIT, TEXT_MAX, ZEITRAUM_MAX_TAGE, NACHTRAG_TAGE, FEIERTAG_LAND } from "./konstanten.js";
+import { sollTage, tagErfasst } from "./logic.js";
+import { erinnerungText } from "./erinnerung.js";
 
 // ---- les identifiants de démo (uuid valides, inventés) ----
 const pid = (n) => `7b000000-0000-4000-8000-00000000a00${n}`;
 const tid = (n) => `7b000000-0000-4000-8000-0000000000${String(n).padStart(2, "0")}`;
 const zid = (n) => `7b000000-0000-4000-8000-00000000b0${String(n).padStart(2, "0")}`;
+const eid = (n) => `7b000000-0000-4000-8000-0000000e${String(n).padStart(4, "0")}`;
 
 export const DEMO_PROFILE = Object.freeze({ anna: pid(1), ben: pid(2), carla: pid(3), david: pid(4), eva: pid(5) });
 /** La personne de démo connectée. */
@@ -210,7 +220,7 @@ function anfang(heute) {
 
   // Carla Conrad : Verwaltung (haupt), temps partiel ; souvent sans heure.
   werktage.forEach((d, k) => {
-    if (feiertage.has(d) || k % 5 === 4) return;
+    if (feiertage.has(d) || (k % 5 === 4 && k > 23)) return;   // lot 5 : à jour sur les trente derniers jours (vue Stand)
     const zeitlos = k % 3 === 0;
     tag(P.carla, d, "buero", zeitlos ? null : "09:00", zeitlos ? null : "13:00", [
       [T.post, "Demo: Eingangspost verteilt", "", ""],
@@ -229,6 +239,14 @@ function anfang(heute) {
   return {
     einstellungen: { standardzeit: { von: STANDARDZEIT.von, bis: STANDARDZEIT.bis } },
     funktionen, themen, zuordnungen, personen, signale, tage,
+    // lot 5 : David rappelé avant-hier (ses jours vides d'alors), Ben aujourd'hui (le bouton se grise)
+    erinnerungen: [
+      { id: eid(1), an_profil: P.david, von_profil: P.anna, tage: [werktage[2], werktage[4]].filter(Boolean).sort(), tag: berlinTagPlus(heute, -2),
+        gesendet_am: `${berlinTagPlus(heute, -2)}T08:40:00.000Z`, kanal: "team", archiviert_am: null },
+      { id: eid(2), an_profil: P.ben, von_profil: P.anna, tage: [werktage[9]].filter(Boolean), tag: heute,
+        gesendet_am: `${heute}T07:15:00.000Z`, kanal: "team", archiviert_am: null },
+    ],
+    teamPost: [],
   };
 }
 
@@ -482,11 +500,67 @@ function opAnwenden(s, o, jetzt, nr) {
  * vrai par défaut ; faux = un compte bureau simple, l'équipe et le référentiel refusent 42501).
  * Chaque méthode rend la forme du serveur, ou `{ fehler, code }`. Tout ce qui sort est une copie.
  */
-export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true } = {}) {
+// ---- lot 5 · Erfassungsstand & Erinnerung (mêmes règles et messages que 20261124230000) ----
+const STAND_MAX_TAGE = 62;
+const STAND_NUR = "Keine Berechtigung — der Tagesbericht-Stand gehört zum Qualitätsmanagement und zur Leitung";
+const aktivesKonto = (profil) => DEMO_KONTEN.find((k) => k.profil_id === profil && k.aktiv) || null;
+/** Les jours dus d'une personne sur [von, min(bis, hier)] et ceux qui sont saisis (logic.js). */
+function sollVon(s, profil, von, bis, heute) {
+  const zuordnungen = s.zuordnungen.filter((z) => z.profil_id === profil && !z.archiviert_am);
+  const tage = s.tage.filter((g) => g.profil_id === profil && g.datum >= von && g.datum <= bis);
+  const soll = sollTage(von, bis, { heute: berlinTagPlus(heute, -1), zuordnungen, tage });
+  const offen = soll.filter((d) => !tagErfasst(tage.find((g) => g.datum === d)));
+  return { soll, offen };
+}
+function standAuf(s, heute, von, bis) {
+  if (!istDatum(von) || !istDatum(bis) || bis < von || tageZwischen(von, bis) > STAND_MAX_TAGE) refus("Zeitraum ungültig (höchstens 62 Tage)", "22023");
+  const aktiv = (r) => !r.archiviert_am;
+  const personen = DEMO_KONTEN.filter((k) => k.aktiv && s.zuordnungen.some((z) => z.profil_id === k.profil_id && !z.archiviert_am && ueberlappt(z, von, bis)))
+    .sort((a, b) => nachTyp(a.profil_id, b.profil_id))
+    .map((k) => {
+      const { soll, offen } = sollVon(s, k.profil_id, von, bis, heute);
+      const erfasst = s.tage.filter((g) => g.profil_id === k.profil_id && g.datum <= heute && tagErfasst(g)).map((g) => g.datum).sort();
+      const r = s.erinnerungen.filter((x) => x.an_profil === k.profil_id && aktiv(x));
+      return {
+        profil_id: k.profil_id, email: k.email, offen, erfasst: soll.length - offen.length, soll: soll.length,
+        letzter_tag: erfasst.length ? erfasst[erfasst.length - 1] : null,
+        letzte_erinnerung: r.length ? r.map((x) => x.gesendet_am).sort().at(-1) : null,
+        heute_erinnert: r.some((x) => x.tag === heute),
+      };
+    });
+  return { heute, von, bis, personen };
+}
+function erinnernAuf(s, ich, heute, profil, tage) {
+  if (!profil || !Array.isArray(tage) || tage.length === 0 || tage.length > STAND_MAX_TAGE || tage.some((d) => d == null || !istDatum(d))) refus("Tage ungültig — 1 bis 62 Tage", "22023");
+  const v = [...new Set(tage)].sort();
+  if (tageZwischen(v[0], v[v.length - 1]) > 400) refus("Tage ungültig — 1 bis 62 Tage", "22023");
+  if (profil === ich) refus("Keine Erinnerung an dich selbst", "22023");
+  if (!aktivesKonto(profil)) refus("Person unbekannt oder kein aktives Büro-Konto", "22023");
+  if (s.erinnerungen.some((x) => x.an_profil === profil && x.tag === heute && !x.archiviert_am)) refus("Heute schon erinnert", "22023");
+  const { offen } = sollVon(s, profil, v[0], v[v.length - 1], heute);
+  if (v.some((d) => !offen.includes(d))) refus("Diese Tage sind nicht offen — bitte neu laden", "22023");
+  const id = eid(s.erinnerungen.length + 1);
+  s.erinnerungen.push({ id, an_profil: profil, von_profil: ich, tage: v, tag: heute, gesendet_am: new Date().toISOString(), kanal: "ausstehend", archiviert_am: null });
+  return { id, text: erinnerungText(v) };
+}
+function kanalAuf(s, ich, id, kanal) {
+  if (kanal !== "team" && kanal !== "fehlgeschlagen") refus("Kanal ungültig (team oder fehlgeschlagen)", "22023");
+  const r = s.erinnerungen.find((x) => x.id === id);
+  if (!r) refus("Erinnerung unbekannt", "22023");
+  if (r.von_profil !== ich) refus("Keine Berechtigung — nur der Absender vermerkt den Kanal", "42501");
+  if (r.kanal === kanal) return { id: r.id, kanal: r.kanal };
+  if (r.kanal !== "ausstehend") refus("Kanal schon vermerkt", "22023");
+  r.kanal = kanal;
+  if (kanal === "fehlgeschlagen") r.archiviert_am = new Date().toISOString();
+  return { id: r.id, kanal };
+}
+
+export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitung = true, qm = false } = {}) {
   const heuteJetzt = () => (typeof heute === "function" ? heute() : heute);
   let s = anfang(heuteJetzt());
   const tor = (fn) => { try { return kopie(fn()); } catch (e) { if (e instanceof Refus) return fehler(e.message, e.code); throw e; } };
   const nurLeitung = () => { if (!leitung) refus("Keine Berechtigung", "42501"); };
+  const nurStand = () => { if (!leitung && !qm) refus(STAND_NUR, "42501"); };
   return Object.freeze({
     ich,
     lesen: ({ profil = null, von, bis } = {}) => tor(() => {
@@ -507,6 +581,20 @@ export function demoSpeicherErstellen({ heute = heuteIso, ich = DEMO_ICH, leitun
       s = neu;
       return { angewendet: ops.length };
     }),
+    /** Lot 5 · le stand de saisie (QM ou leitung). */
+    standLesen: ({ von, bis } = {}) => tor(() => { nurStand(); return standAuf(s, heuteJetzt(), von, bis); }),
+    /** Lot 5 · un rappel : la ligne (kanal « ausstehend ») et le message. */
+    erinnern: ({ profil, tage } = {}) => tor(() => { nurStand(); return erinnernAuf(s, ich, heuteJetzt(), profil, tage); }),
+    /** Lot 5 · le canal réellement utilisé (l'expéditeur seul). */
+    erinnerungKanal: ({ id, kanal } = {}) => tor(() => { nurStand(); return kanalAuf(s, ich, id, kanal); }),
+    /** Lot 5 · le canal Team SIMULÉ : le message est rangé dans `teamPost`, rien ne part. Même id = un seul message. */
+    teamSenden: ({ id, an, text } = {}) => {
+      const schon = s.teamPost.find((m) => m.id === id);
+      if (schon) return { nachricht: kopie(schon), wiederholung: true };
+      const m = { id, an: an ? { id: an.id, email: an.email || null } : null, text, ts: new Date().toISOString() };
+      s.teamPost.push(m);
+      return { nachricht: kopie(m) };
+    },
     /** Bancs : l'état brut (copie). */
     _stand: () => kopie(s),
   });

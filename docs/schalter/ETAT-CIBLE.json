@@ -1812,6 +1812,16 @@
    "fiche": "docs/schalter/tagesbericht-modul.md",
    "migration": "20261124210000_tagesbericht_basis.sql",
    "bemerkung": "24.11 (Tagesbericht Stufe A, SUIVI 1065n) : interrupteur du module, lu par toutes les RPC tagesbericht_* (20261124210000, et tagesbericht_import de 20261124220000 par tagesbericht_konto). Absente (null) = AUS : toute RPC refuse (42501), aucun écran neuf, cockpit d hier identique. Ordre du propriétaire : allumée À LA POSE par M8 dans le même passage (staging, sonde, prod) — cette ligne passe alors à \"an\" dans le même train. Retour : valeur \"aus\" par UPDATE, jamais de retrait de données."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "tagesbericht:erinnerung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/tagesbericht-erinnerung.md",
+   "migration": "20261124230000_tagesbericht_erinnerung.sql",
+   "bemerkung": "24.11 (Tagesbericht lot 5, ordre direct du propriétaire : Erfassungsstand & Erinnerung) : clé PROPRE, lue EN PLUS de tagesbericht:modul par tagesbericht_stand, tagesbericht_erinnern et tagesbericht_erinnerung_kanal (tagesbericht_erinnerung_konto). Absente (null) = AUS : 42501, rien écrit, la vue tagesbericht_stand n entre dans aucun menu (menu d hier, même objet). Valeur d allumage \"an\", posée par M8 à la pose, après la relecture M3 du droit neuf sonder.tagesbericht_stand. Retour : valeur \"aus\" par UPDATE, jamais de retrait de données."
   }
  ]
 }

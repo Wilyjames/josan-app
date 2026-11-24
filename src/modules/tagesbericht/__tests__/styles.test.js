@@ -15,6 +15,9 @@
 //     sombre, se voient sur la surface et se distinguent ; la zone d'écriture (≥ 16 px, 1,6, 8 lignes),
 //     la barre (44 px, défile dans son cadre), la feuille <dialog> sans position fixe ni z-index ;
 //     button.tb-hinweis (A5) atteint 44 px.
+//   ⑦ A12, le stand de saisie (§17) : les classes tb-stand-* sont au contrat §4 et déclarées ; les pastilles de
+//     jours ouverts et les comptes se lisent (4,5:1, clair ET sombre) ; « Erinnern » et « Über Team senden »
+//     font 44 px (375 et 1500 px) ; la section est la DERNIÈRE de la feuille.
 //  Un banc n'est pas un navigateur : la capture à 390 et 1500 px reste à faire à l'écran.
 //  Chaque garde a son TÉMOIN POSITIF (elle sait dire non).
 // ============================================================
@@ -589,5 +592,55 @@ describe("⑥ A11 : le champ d'écriture, ses feutres, sa barre, sa feuille", ()
     expect(DECLS.some((d) => d.sel === ".tb-schreib-anzeige :is(p,li)" && d.prop === "white-space" && d.value === "pre-wrap")).toBe(true);
     expect(DECLS.some((d) => d.sel === "ul.tb-schreib-liste" && d.prop === "list-style-type" && d.value === '"– "')).toBe(true);
     expect(TAGESBERICHT_CSS).not.toMatch(/overflow-wrap:\s*anywhere/);
+  });
+});
+
+// ------------------------------------------------------------------ A12 · le stand de saisie
+describe("⑦ A12 : le stand de saisie (§17)", () => {
+  const STAND = ["tb-stand", "tb-stand-filter", "tb-stand-gruppe", "tb-stand-gruppe-titel", "tb-stand-liste", "tb-stand-person",
+    "tb-stand-person--offen", "tb-stand-person--ok", "tb-stand-kopf", "tb-stand-name", "tb-stand-zahl", "tb-stand-tage", "tb-stand-chip",
+    "tb-stand-meta", "tb-stand-aktion", "tb-stand-grund", "tb-stand-vorschau", "tb-stand-an", "tb-stand-text", "tb-stand-meldung"];
+  it("les classes tb-stand-* sont au contrat §4 et déclarées, dans la feuille du module et dans celle de l'app", () => {
+    expect(STAND.filter((k) => !KLASSEN.includes(k))).toEqual([]);
+    expect(KLASSEN.filter((k) => k.startsWith("tb-stand")).sort()).toEqual([...STAND].sort());
+    expect(STAND.filter((k) => !deklariert(TAGESBERICHT_CSS, k) || !deklariert(css, k))).toEqual([]);
+  });
+  it("la section 17 est la dernière de la chaîne (A9 corrige les autres en parallèle)", () => {
+    const nu = TAGESBERICHT_CSS;
+    const a = nu.indexOf("/* — 17 ·");
+    expect(a).toBeGreaterThan(nu.indexOf("/* — 15 ·"));
+    expect(nu.slice(a).match(/\/\* — \d+ ·/g)).toEqual(["/* — 17 ·"]);
+    expect(nu.slice(0, a)).not.toMatch(/tb-stand/);
+  });
+  for (const thema of THEMEN) {
+    it(`[${thema}] une pastille de jour ouvert, les comptes en retard / à jour et la raison grisée se lisent (≥ 4,5:1)`, () => {
+      const chip = DECLS.find((d) => d.sel === ".tb-stand-chip" && d.prop === "background");
+      expect(chip.value).toMatch(/^color-mix\(in oklab,var\(--st-warn\) \d+%,var\(--flaeche\)\)$/);
+      const fond = auswerten(chip.value, {}, thema);
+      expect(kon(auswerten("var(--tinte)", {}, thema), fond), "encre de la pastille").toBeGreaterThanOrEqual(4.5);
+      for (const farbe of ["var(--st-warn)", "var(--st-ok)", "var(--tx-muted)", "var(--tinte)"]) {
+        expect(kon(auswerten(farbe, {}, thema), fl(thema)), farbe + " sur la surface").toBeGreaterThanOrEqual(4.5);
+      }
+      expect(kon(auswerten("var(--tinte)", {}, thema), hexRgb(jetonMemo("--flaeche-hoch", thema))), "texte de l'aperçu").toBeGreaterThanOrEqual(4.5);
+    });
+  }
+  it("« Erinnern », « Über Team senden » et les filtres font 44 px (375 et 1500 px, cascade de toute l'app)", () => {
+    for (const breite of [375, 1500]) {
+      for (const k of ["tb-knopf", "tb-knopf-prim"]) {
+        const m = R.rechnen(PILE("hell", el("div", "tb-stand"), el("ul", "tb-stand-liste"), el("li", "tb-stand-person"), el("div", "tb-stand-aktion"), el("button", k)), { breite });
+        expect(m.get("min-height").wert, k + " @" + breite).toBe("var(--tap)");
+        expect(m.get("min-width").wert, k + " @" + breite).toBe("var(--tap)");
+        const f = R.rechnen(PILE("hell", el("div", "tb-stand"), el("div", "tb-werkzeug", "tb-stand-filter"), el("button", k)), { breite });
+        expect(f.get("min-height").wert, "filtre " + k + " @" + breite).toBe("var(--tap)");
+      }
+    }
+    expect(R.jeton("--tap", "hell")).toMatch(/^(4[4-9]|[5-9]\d)px$/);
+  });
+  it("la pastille ne coupe jamais une date, le nom passe à la ligne, rien ne sort du cadre", () => {
+    expect(DECLS.find((d) => d.sel === ".tb-stand-chip" && d.prop === "white-space").value).toBe("nowrap");
+    expect(DECLS.find((d) => d.sel === ".tb-stand-name" && d.prop === "overflow-wrap").value).toBe("break-word");
+    for (const k of [".tb-stand-person", ".tb-stand-liste", ".tb-stand-tage", ".tb-stand-vorschau"]) {
+      expect(DECLS.find((d) => d.sel === k && d.prop === "min-width").value, k).toBe("0");
+    }
   });
 });

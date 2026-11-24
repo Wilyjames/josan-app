@@ -411,4 +411,33 @@ ${MARKER_SEL}{padding:0 .12em;border-radius:.2em;background:var(--tb-mk);color:v
   .tb-schreib-blatt,.tb-schreib-blatt *{transition:none;animation:none}
   .tb-gespeichert{animation:none}
 }
+
+/* — 17 · Le stand de saisie (lot 5, A12) : qui n'est pas à jour, ses jours ouverts en pastilles, le rappel par le Team — */
+.tb-stand .tb-stand-gruppe+.tb-stand-gruppe{margin-top:var(--sp-2)}
+.tb-stand-filter{flex-wrap:wrap}
+.tb-stand-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tb-stand-gruppe-titel{margin:0;font-size:var(--fs-sm);font-weight:650;line-height:1.35;color:var(--tx-body)}
+.tb-stand-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.tb-stand-person{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);box-sizing:border-box;border:1px solid var(--linie);border-inline-start:4px solid var(--linie-stark);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
+.tb-stand-person--offen{border-inline-start-color:var(--st-warn)}
+.tb-stand-person--ok{border-inline-start-color:var(--st-ok)}
+.tb-stand-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
+.tb-stand-name{min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;overflow-wrap:break-word}
+.tb-stand-zahl{font-size:var(--fs-sm);font-weight:650;color:var(--tx-body);font-variant-numeric:tabular-nums}
+.tb-stand-person--offen .tb-stand-zahl{color:var(--st-warn)}
+.tb-stand-person--ok .tb-stand-zahl{color:var(--st-ok)}
+.tb-stand-tage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0;margin:0;padding:0;list-style:none}
+.tb-stand-chip{display:inline-flex;align-items:center;padding:2px 10px;border:1px solid color-mix(in oklab,var(--st-warn) 35%,var(--flaeche));border-radius:999px;background:color-mix(in oklab,var(--st-warn) 10%,var(--flaeche));color:var(--tinte);font-size:var(--fs-xs);font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb-stand-meta{display:flex;flex-wrap:wrap;gap:0 var(--sp-1);margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
+.tb-stand-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);min-width:0}
+.tb-stand-aktion>:is(.tb-knopf,.tb-knopf-prim){min-height:var(--tap);min-width:var(--tap)}
+.tb-stand-grund{font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
+.tb-stand-vorschau{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);box-sizing:border-box;border:1px dashed var(--linie-stark);border-radius:12px;background:var(--flaeche-hoch)}
+.tb-stand-an{margin:0;font-size:var(--fs-xs);line-height:1.45;color:var(--tx-muted)}
+.tb-stand-text{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
+.tb-stand-meldung{align-self:flex-start}
+@media(max-width:640px){
+  .tb-stand-person{padding:var(--sp-3)}
+  .tb-stand-aktion>:is(.tb-knopf,.tb-knopf-prim){flex:1 1 auto}
+}
 `;

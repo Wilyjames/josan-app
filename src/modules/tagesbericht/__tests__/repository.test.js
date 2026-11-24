@@ -66,12 +66,14 @@ describe("① les RPC du contrat", () => {
     ]);
   });
 
-  it("les cinq noms sont écrits EN LITTÉRAL dans le code (relevés de la maison), et chacun existe dans la migration", () => {
+  it("les noms sont écrits EN LITTÉRAL dans le code (relevés de la maison), et chacun existe dans SA migration (lot 1, lot 5)", () => {
     const quelle = fs.readFileSync(path.resolve(process.cwd(), "src/modules/tagesbericht/repository.js"), "utf8");
     const genannt = [...quelle.matchAll(/supabase\.rpc\("([a-z_]+)"/g)].map((m) => m[1]).sort();
-    expect(genannt).toEqual(["tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_tag_schreiben", "tagesbericht_team"]);
+    const LOT5 = ["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_stand"];
+    expect(genannt).toEqual(["tagesbericht_erinnern", "tagesbericht_erinnerung_kanal", "tagesbericht_lesen", "tagesbericht_stamm_lesen", "tagesbericht_stamm_schreiben", "tagesbericht_stand", "tagesbericht_tag_schreiben", "tagesbericht_team"]);
     const mig = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124210000_tagesbericht_basis.sql"), "utf8");
-    for (const n of genannt) expect(mig, n).toContain(`create or replace function public.${n}(`);
+    const mig5 = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql"), "utf8");
+    for (const n of genannt) expect(LOT5.includes(n) ? mig5 : mig, n).toContain(`create or replace function public.${n}(`);
   });
 
   it("stammSchreiben : 0 ou plus de 500 opérations → refus sans requête", async () => {
